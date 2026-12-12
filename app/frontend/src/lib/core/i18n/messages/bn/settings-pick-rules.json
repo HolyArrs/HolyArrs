@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "আপনার লাইব্রেরির কোনো টাইটেলের সাথে মেলে না। তবুও বিচার করতে ওপরে একটি কোয়ালিটি সেট বাছুন।",
 	"settings.pickRules.check.noAlbum": "{name}-এর সাথে মেলে, কিন্তু এর কোনো অ্যালবামের সাথে নয়।",
 	"settings.pickRules.check.noCopies": "এই টাইটেলের বিচার করার মতো কোনো কপি নেই।",
-	"settings.pickRules.check.hasFile": "ফাইল আছে"
+	"settings.pickRules.check.hasFile": "ফাইল আছে",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

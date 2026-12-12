@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "आपकी लाइब्रेरी के किसी टाइटल से मेल नहीं खाता। फिर भी परखने के लिए ऊपर एक क्वालिटी सेट चुनें।",
 	"settings.pickRules.check.noAlbum": "{name} से मेल खाता है, पर उसके किसी एल्बम से नहीं।",
 	"settings.pickRules.check.noCopies": "इस टाइटल की परखने लायक कोई कॉपी नहीं है।",
-	"settings.pickRules.check.hasFile": "फ़ाइल है"
+	"settings.pickRules.check.hasFile": "फ़ाइल है",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

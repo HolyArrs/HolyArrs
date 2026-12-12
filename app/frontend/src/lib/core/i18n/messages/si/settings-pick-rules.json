@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "ඔබේ පුස්තකාලයේ කිසිදු මාතෘකාවක් සමඟ නොගැළපේ. කෙසේ වෙතත් විනිශ්චය කිරීමට ඉහතින් ගුණාත්මක කට්ටලයක් තෝරන්න.",
 	"settings.pickRules.check.noAlbum": "{name} සමඟ ගැළපේ, නමුත් එහි කිසිදු ඇල්බමයක් සමඟ නොවේ.",
 	"settings.pickRules.check.noCopies": "මෙම මාතෘකාවට විනිශ්චය කිරීමට පිටපත් නැත.",
-	"settings.pickRules.check.hasFile": "ගොනුවක් ඇත"
+	"settings.pickRules.check.hasFile": "ගොනුවක් ඇත",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

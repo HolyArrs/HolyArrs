@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "មិនត្រូវនឹងចំណងជើងណាមួយក្នុងបណ្ណាល័យរបស់អ្នកទេ។ រើសសំណុំគុណភាពខាងលើដើម្បីវាយតម្លៃវាទោះយ៉ាងណា។",
 	"settings.pickRules.check.noAlbum": "ត្រូវនឹង {name} ប៉ុន្តែមិនត្រូវនឹងអាល់ប៊ុមណាមួយរបស់វាទេ។",
 	"settings.pickRules.check.noCopies": "ចំណងជើងនេះគ្មានច្បាប់ដើម្បីវាយតម្លៃទេ។",
-	"settings.pickRules.check.hasFile": "មានឯកសារ"
+	"settings.pickRules.check.hasFile": "មានឯកសារ",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

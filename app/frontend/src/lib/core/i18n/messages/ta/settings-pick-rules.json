@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "உங்கள் நூலகத்தில் எந்தத் தலைப்புடனும் பொருந்தவில்லை. இருந்தாலும் மதிப்பிட மேலே ஒரு தரத் தொகுப்பைத் தேர்ந்தெடுக்கவும்.",
 	"settings.pickRules.check.noAlbum": "{name} உடன் பொருந்துகிறது, ஆனால் அதன் எந்த ஆல்பத்துடனும் இல்லை.",
 	"settings.pickRules.check.noCopies": "இந்தத் தலைப்பில் மதிப்பிட நகல்கள் இல்லை.",
-	"settings.pickRules.check.hasFile": "கோப்பு உள்ளது"
+	"settings.pickRules.check.hasFile": "கோப்பு உள்ளது",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

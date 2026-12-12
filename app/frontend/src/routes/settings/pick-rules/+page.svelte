@@ -26,6 +26,9 @@
 	let rules = $state<PickRulesView[] | null>(null);
 	let error = $state('');
 	let loading = $state(false);
+	// One tab per media type; a rule set for every type shows on each tab.
+	let tab = $state('all');
+	const shownRules = $derived((rules ?? []).filter((r) => tab === 'all' || !r.kinds.length || r.kinds.includes(tab as never)));
 	const kinds = (r: PickRulesView) => (r.kinds.length ? r.kinds.map((k) => kindChoices.find(([c]) => c === k)?.[1] ?? k).join(', ') : t('settings.pickRules.everyKind'));
 
 	// Remove asks first; the server refuses rules that something still uses.
@@ -97,8 +100,14 @@
 		{#if rules.length === 0}
 			<EmptyState icon="star" title={t('settings.pickRules.none')} text={t('settings.pickRules.noneText')} action={mayEdit ? { label: t('settings.pickRules.add'), href: to('/settings/pick-rules/new'), icon: 'plus' } : undefined} />
 		{:else}
+			<div class="tabs" role="tablist" aria-label={t('settings.pickRules.types')}>
+				<button type="button" role="tab" aria-selected={tab === 'all'} class:on={tab === 'all'} onclick={() => (tab = 'all')}>{t('settings.pickRules.allTypes')}</button>
+				{#each kindChoices as [k, word] (k)}
+					<button type="button" role="tab" aria-selected={tab === k} class:on={tab === k} onclick={() => (tab = k)}>{word}</button>
+				{/each}
+			</div>
 			<ul class="rows" data-testid="pick-rules">
-				{#each rules as r (r.id)}
+				{#each shownRules as r (r.id)}
 					<li data-testid="pick-rule">
 						<span class="grow">
 							<b>{r.name}</b>
@@ -136,6 +145,13 @@
 		</ul>
 		{#if !mayEdit}<p class="hint" data-testid="read-only">{t('settings.pickRules.readOnly')}</p>{/if}
 	</SettingsCard>
+
+	<SettingsCard id="default-sizes" title={t('settings.pickRules.sizes')} description={t('settings.pickRules.sizesDesc')}>
+		<label class="checkline" aria-disabled="true">
+			<input type="checkbox" disabled />
+			<span><b>{t('settings.pickRules.sizesUse')}</b><br /><span class="hint" data-testid="not-yet">{t('settings.pickRules.notYet')}</span></span>
+		</label>
+	</SettingsCard>
 {/if}
 
 <Sheet bind:open={removeOpen} title={t('settings.pickRules.removeTitle')} description={removing?.name} size="sm">
@@ -153,6 +169,9 @@
 </Sheet>
 
 <style>
+	.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 10px; }
+	.tabs button { min-height: 36px; padding: 0 14px; border-radius: var(--r-pill); color: var(--text-muted); font: var(--t-callout); font-weight: 500; }
+	.tabs button.on { color: var(--text); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); }
 	.where { display: flex; flex-direction: column; gap: 8px; font: var(--t-callout); }
 	.where :global(a) { color: var(--accent-text); font-weight: 600; }
 	.meta { display: block; }

@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Neatitinka jokio pavadinimo jūsų Bibliotekoje. Viršuje pasirinkite kokybės rinkinį, kad vis tiek įvertintumėte.",
 	"settings.pickRules.check.noAlbum": "Atitinka: {name}, bet nė vieno jo albumo.",
 	"settings.pickRules.check.noCopies": "Šis pavadinimas neturi kopijų vertinti.",
-	"settings.pickRules.check.hasFile": "Turi failą"
+	"settings.pickRules.check.hasFile": "Turi failą",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

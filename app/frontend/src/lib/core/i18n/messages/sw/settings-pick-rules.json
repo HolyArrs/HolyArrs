@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Halilingani na jina lolote katika Maktaba yako. Chagua seti ya ubora juu ili kulipima hata hivyo.",
 	"settings.pickRules.check.noAlbum": "Linalingana na {name}, lakini si albamu zake zozote.",
 	"settings.pickRules.check.noCopies": "Jina hili halina nakala za kupima.",
-	"settings.pickRules.check.hasFile": "Lina faili"
+	"settings.pickRules.check.hasFile": "Lina faili",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

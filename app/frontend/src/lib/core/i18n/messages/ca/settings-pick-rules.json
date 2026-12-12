@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "No coincideix amb cap títol de la teva Biblioteca. Tria a dalt un conjunt de qualitat per jutjar-lo igualment.",
 	"settings.pickRules.check.noAlbum": "Coincideix amb {name}, però amb cap dels seus àlbums.",
 	"settings.pickRules.check.noCopies": "Aquest títol no té còpies per jutjar.",
-	"settings.pickRules.check.hasFile": "Té un fitxer"
+	"settings.pickRules.check.hasFile": "Té un fitxer",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

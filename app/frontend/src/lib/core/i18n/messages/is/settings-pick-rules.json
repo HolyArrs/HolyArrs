@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Passar ekki við neinn titil í Safninu þínu. Veldu gæðasett hér fyrir ofan til að meta það samt.",
 	"settings.pickRules.check.noAlbum": "Passar við {name}, en ekkert af plötum þess.",
 	"settings.pickRules.check.noCopies": "Þessi titill hefur engin afrit til að meta.",
-	"settings.pickRules.check.hasFile": "Er með skrá"
+	"settings.pickRules.check.hasFile": "Er með skrá",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

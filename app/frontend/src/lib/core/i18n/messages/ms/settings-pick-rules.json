@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Tidak sepadan dengan mana-mana tajuk dalam Pustaka anda. Pilih set kualiti di atas untuk menilainya juga.",
 	"settings.pickRules.check.noAlbum": "Sepadan dengan {name}, tetapi tidak dengan mana-mana albumnya.",
 	"settings.pickRules.check.noCopies": "Tajuk ini tiada salinan untuk dinilai.",
-	"settings.pickRules.check.hasFile": "Ada fail"
+	"settings.pickRules.check.hasFile": "Ada fail",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

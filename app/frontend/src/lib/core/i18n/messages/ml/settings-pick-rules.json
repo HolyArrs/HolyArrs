@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "നിങ്ങളുടെ ലൈബ്രറിയിലെ ഒരു ടൈറ്റിലുമായും പൊരുത്തമില്ല. എന്നിട്ടും വിലയിരുത്താൻ മുകളിൽ ഒരു ഗുണമേന്മ സെറ്റ് തിരഞ്ഞെടുക്കുക.",
 	"settings.pickRules.check.noAlbum": "{name} എന്നതുമായി പൊരുത്തമുണ്ട്, പക്ഷേ അതിന്റെ ആൽബങ്ങളൊന്നുമായും ഇല്ല.",
 	"settings.pickRules.check.noCopies": "ഈ ടൈറ്റിലിന് വിലയിരുത്താൻ പകർപ്പുകളില്ല.",
-	"settings.pickRules.check.hasFile": "ഫയലുണ്ട്"
+	"settings.pickRules.check.hasFile": "ഫയലുണ്ട്",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

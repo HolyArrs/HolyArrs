@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "သင့် Library ရှိ မည်သည့်ခေါင်းစဉ်နှင့်မျှ မကိုက်ညီပါ။ အကဲဖြတ်ရန် အပေါ်တွင် အရည်အသွေးအစု ရွေးပါ။",
 	"settings.pickRules.check.noAlbum": "{name} နှင့် ကိုက်ညီသော်လည်း ၎င်း၏အယ်လ်ဘမ်တစ်ခုနှင့်မျှ မကိုက်ညီပါ။",
 	"settings.pickRules.check.noCopies": "ဤခေါင်းစဉ်တွင် အကဲဖြတ်ရန် မိတ္တူမရှိပါ။",
-	"settings.pickRules.check.hasFile": "ဖိုင်ရှိသည်"
+	"settings.pickRules.check.hasFile": "ဖိုင်ရှိသည်",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

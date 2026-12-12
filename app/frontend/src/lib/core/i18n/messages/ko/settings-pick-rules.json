@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "라이브러리의 어떤 타이틀과도 일치하지 않습니다. 그래도 판단하려면 위에서 품질 세트를 고르세요.",
 	"settings.pickRules.check.noAlbum": "{name}와 일치하지만 어떤 앨범과도 일치하지 않습니다.",
 	"settings.pickRules.check.noCopies": "이 타이틀에는 판단할 사본이 없습니다.",
-	"settings.pickRules.check.hasFile": "파일 있음"
+	"settings.pickRules.check.hasFile": "파일 있음",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

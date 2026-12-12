@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "ستاسو په کتابتون کې له هیڅ سرلیک سره سمون نه لري. د ارزونې لپاره پورته یو کیفیت سیټ وټاکئ.",
 	"settings.pickRules.check.noAlbum": "له {name} سره سمون لري، خو له هیڅ البوم یې سره نه.",
 	"settings.pickRules.check.noCopies": "دا سرلیک د ارزونې لپاره هیڅ کاپي نه لري.",
-	"settings.pickRules.check.hasFile": "فایل لري"
+	"settings.pickRules.check.hasFile": "فایل لري",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

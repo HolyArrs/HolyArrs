@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Nie pasuje do żadnego tytułu w Twojej Bibliotece. Wybierz powyżej zestaw jakości, aby mimo to ją ocenić.",
 	"settings.pickRules.check.noAlbum": "Pasuje do {name}, ale do żadnego z jego albumów.",
 	"settings.pickRules.check.noCopies": "Ten tytuł nie ma kopii do oceny.",
-	"settings.pickRules.check.hasFile": "Ma plik"
+	"settings.pickRules.check.hasFile": "Ma plik",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Ne correspond à aucun titre de votre Bibliothèque. Choisissez un jeu de qualité ci-dessus pour le juger quand même.",
 	"settings.pickRules.check.noAlbum": "Correspond à {name}, mais à aucun de ses albums.",
 	"settings.pickRules.check.noCopies": "Ce titre n'a aucune copie à juger.",
-	"settings.pickRules.check.hasFile": "A un fichier"
+	"settings.pickRules.check.hasFile": "A un fichier",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

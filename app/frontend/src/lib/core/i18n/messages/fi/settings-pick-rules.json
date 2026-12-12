@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Ei vastaa mitään Kirjastosi nimikettä. Valitse yllä laatuasetus arvioidaksesi sen silti.",
 	"settings.pickRules.check.noAlbum": "Vastaa nimikettä {name}, mutta ei mitään sen albumia.",
 	"settings.pickRules.check.noCopies": "Tällä nimikkeellä ei ole arvioitavia kopioita.",
-	"settings.pickRules.check.hasFile": "Tiedosto on olemassa"
+	"settings.pickRules.check.hasFile": "Tiedosto on olemassa",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

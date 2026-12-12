@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "તમારી લાઇબ્રેરીના કોઈ શીર્ષક સાથે મેળ ખાતું નથી. છતાં માપવા ઉપર ગુણવત્તા સેટ પસંદ કરો.",
 	"settings.pickRules.check.noAlbum": "{name} સાથે મેળ ખાય છે, પણ તેના કોઈ આલ્બમ સાથે નહીં.",
 	"settings.pickRules.check.noCopies": "આ શીર્ષક પાસે માપવા કોઈ કૉપિ નથી.",
-	"settings.pickRules.check.hasFile": "ફાઇલ છે"
+	"settings.pickRules.check.hasFile": "ફાઇલ છે",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

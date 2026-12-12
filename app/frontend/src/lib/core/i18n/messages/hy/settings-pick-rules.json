@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Ձեր Գրադարանում ոչ մի վերնագրի հետ չի համընկնում։ Ընտրեք որակի հավաքածու վերևում՝ այնուամենայնիվ գնահատելու համար։",
 	"settings.pickRules.check.noAlbum": "Համընկնում է {name}-ի հետ, բայց ոչ մի ալբոմի հետ։",
 	"settings.pickRules.check.noCopies": "Այս վերնագիրը գնահատելու տարբերակներ չունի։",
-	"settings.pickRules.check.hasFile": "Ունի ֆայլ"
+	"settings.pickRules.check.hasFile": "Ունի ֆայլ",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

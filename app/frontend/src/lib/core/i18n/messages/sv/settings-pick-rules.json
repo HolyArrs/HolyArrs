@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Passar ingen titel i ditt Bibliotek. Välj en kvalitetsuppsättning ovan för att bedöma det ändå.",
 	"settings.pickRules.check.noAlbum": "Passar {name}, men inget av dess album.",
 	"settings.pickRules.check.noCopies": "Den här titeln har inga kopior att bedöma.",
-	"settings.pickRules.check.hasFile": "Har en fil"
+	"settings.pickRules.check.hasFile": "Har en fil",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

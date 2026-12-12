@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "没有匹配媒体库中的任何作品。在上方选择一个画质方案，仍可评判。",
 	"settings.pickRules.check.noAlbum": "匹配 {name}，但没有匹配其任何专辑。",
 	"settings.pickRules.check.noCopies": "这个作品没有可评判的副本。",
-	"settings.pickRules.check.hasFile": "已有文件"
+	"settings.pickRules.check.hasFile": "已有文件",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

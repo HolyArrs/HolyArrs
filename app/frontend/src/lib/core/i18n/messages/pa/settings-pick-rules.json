@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਦੇ ਕਿਸੇ ਸਿਰਲੇਖ ਨਾਲ ਨਹੀਂ ਮਿਲਦਾ। ਫਿਰ ਵੀ ਪਰਖਣ ਲਈ ਉੱਪਰ ਕੁਆਲਿਟੀ ਸੈੱਟ ਚੁਣੋ।",
 	"settings.pickRules.check.noAlbum": "{name} ਨਾਲ ਮਿਲਦਾ ਹੈ, ਪਰ ਇਸਦੇ ਕਿਸੇ ਐਲਬਮ ਨਾਲ ਨਹੀਂ।",
 	"settings.pickRules.check.noCopies": "ਇਸ ਸਿਰਲੇਖ ਦੀ ਪਰਖਣ ਲਈ ਕੋਈ ਕਾਪੀ ਨਹੀਂ।",
-	"settings.pickRules.check.hasFile": "ਫ਼ਾਈਲ ਹੈ"
+	"settings.pickRules.check.hasFile": "ਫ਼ਾਈਲ ਹੈ",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

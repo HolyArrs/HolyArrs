@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Nuk përputhet me asnjë titull në Bibliotekën tuaj. Zgjidhni një grup cilësie më sipër për ta gjykuar gjithsesi.",
 	"settings.pickRules.check.noAlbum": "Përputhet me {name}, por me asnjë nga albumet e tij.",
 	"settings.pickRules.check.noCopies": "Ky titull nuk ka kopje për t'u gjykuar.",
-	"settings.pickRules.check.hasFile": "Ka një skedar"
+	"settings.pickRules.check.hasFile": "Ka një skedar",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

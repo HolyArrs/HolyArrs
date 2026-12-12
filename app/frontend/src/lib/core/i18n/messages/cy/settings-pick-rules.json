@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Nid yw'n cyfateb i unrhyw deitl yn eich Llyfrgell. Dewiswch set ansawdd uchod i'w farnu beth bynnag.",
 	"settings.pickRules.check.noAlbum": "Yn cyfateb i {name}, ond dim un o'i albymau.",
 	"settings.pickRules.check.noCopies": "Nid oes gan y teitl hwn gopïau i'w barnu.",
-	"settings.pickRules.check.hasFile": "Mae ganddo ffeil"
+	"settings.pickRules.check.hasFile": "Mae ganddo ffeil",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

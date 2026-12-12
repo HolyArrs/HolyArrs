@@ -39,5 +39,11 @@
 	"settings.pickRules.check.noTitle": "Neatbilst nevienam nosaukumam tavā Bibliotēkā. Izvēlies kvalitātes kopu augstāk, lai to tomēr novērtētu.",
 	"settings.pickRules.check.noAlbum": "Atbilst: {name}, bet nevienam tā albumam.",
 	"settings.pickRules.check.noCopies": "Šim nosaukumam nav kopiju, ko vērtēt.",
-	"settings.pickRules.check.hasFile": "Ir fails"
+	"settings.pickRules.check.hasFile": "Ir fails",
+	"settings.pickRules.types": "Media types",
+	"settings.pickRules.allTypes": "All",
+	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesUse": "Use size limits",
+	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }
