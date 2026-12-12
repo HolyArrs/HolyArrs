@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "تشغيل قواعد التنظيف",
 	"server.health.search-for-missing": "البحث عن الناقص",
 	"server.health.try-held-releases-again": "إعادة محاولة الإصدارات المؤجَّلة",
-	"server.health.undo-import": "التراجع عن الاستيراد"
+	"server.health.undo-import": "التراجع عن الاستيراد",
+	"server.health.the-downloader-stalled-and-has-not": "برنامج التنزيل {name} توقف ولم يتقدم منذ ذلك الحين"
 }

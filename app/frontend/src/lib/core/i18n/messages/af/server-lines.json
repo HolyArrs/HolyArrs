@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Voer opruimreëls uit",
 	"server.health.search-for-missing": "Soek wat ontbreek",
 	"server.health.try-held-releases-again": "Probeer Teruggehou vrystellings weer",
-	"server.health.undo-import": "Ontdoen invoer"
+	"server.health.undo-import": "Ontdoen invoer",
+	"server.health.the-downloader-stalled-and-has-not": "Die Aflaaier {name} het vasgesit en het sedertdien nie beweeg nie"
 }

@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Rhedeg rheolau clirio",
 	"server.health.search-for-missing": "Chwilio am y rhai ar goll",
 	"server.health.try-held-releases-again": "Ailgynnig rhyddhadau wedi'u dal",
-	"server.health.undo-import": "Dadwneud mewnforio"
+	"server.health.undo-import": "Dadwneud mewnforio",
+	"server.health.the-downloader-stalled-and-has-not": "Mae'r Lawrlwythwr {name} wedi aros yn ei unfan a heb symud ers hynny"
 }

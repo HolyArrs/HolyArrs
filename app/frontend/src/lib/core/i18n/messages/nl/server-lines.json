@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Opruimregels uitvoeren",
 	"server.health.search-for-missing": "Ontbrekende zoeken",
 	"server.health.try-held-releases-again": "Vastgehouden releases opnieuw proberen",
-	"server.health.undo-import": "Import ongedaan maken"
+	"server.health.undo-import": "Import ongedaan maken",
+	"server.health.the-downloader-stalled-and-has-not": "De Downloader {name} is vastgelopen en sindsdien niet verder gekomen"
 }

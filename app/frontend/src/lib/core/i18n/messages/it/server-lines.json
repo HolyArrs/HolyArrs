@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Esegui regole di pulizia",
 	"server.health.search-for-missing": "Cerca mancanti",
 	"server.health.try-held-releases-again": "Riprova release in attesa",
-	"server.health.undo-import": "Annulla l'importazione"
+	"server.health.undo-import": "Annulla l'importazione",
+	"server.health.the-downloader-stalled-and-has-not": "Il downloader {name} si è bloccato e da allora non è andato avanti"
 }

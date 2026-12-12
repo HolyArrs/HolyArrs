@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "執行清理規則",
 	"server.health.search-for-missing": "搜尋缺少的項目",
 	"server.health.try-held-releases-again": "重試暫緩的資源",
-	"server.health.undo-import": "復原匯入"
+	"server.health.undo-import": "復原匯入",
+	"server.health.the-downloader-stalled-and-has-not": "下載器 {name} 已停滯，此後沒有任何進展"
 }

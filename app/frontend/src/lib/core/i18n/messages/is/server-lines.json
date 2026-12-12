@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Keyra hreinsunarreglur",
 	"server.health.search-for-missing": "Leita að því sem vantar",
 	"server.health.try-held-releases-again": "Reyna aftur útgáfur í bið",
-	"server.health.undo-import": "Afturkalla innflutning"
+	"server.health.undo-import": "Afturkalla innflutning",
+	"server.health.the-downloader-stalled-and-has-not": "Niðurhalarinn {name} stöðvaðist og hefur ekki hreyfst síðan"
 }

@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "सफ़ाई नियम चलाएँ",
 	"server.health.search-for-missing": "बाकी चीज़ें खोजें",
 	"server.health.try-held-releases-again": "रोकी गई रिलीज़ फिर आज़माएँ",
-	"server.health.undo-import": "इंपोर्ट वापस लें"
+	"server.health.undo-import": "इंपोर्ट वापस लें",
+	"server.health.the-downloader-stalled-and-has-not": "डाउनलोडर {name} अटक गया है और तब से आगे नहीं बढ़ा"
 }

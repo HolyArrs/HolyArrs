@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Spustiť pravidlá čistenia",
 	"server.health.search-for-missing": "Hľadať chýbajúce",
 	"server.health.try-held-releases-again": "Znova skúsiť Pozastavené vydania",
-	"server.health.undo-import": "Vrátiť import"
+	"server.health.undo-import": "Vrátiť import",
+	"server.health.the-downloader-stalled-and-has-not": "Sťahovač {name} sa zasekol a odvtedy sa nepohol"
 }

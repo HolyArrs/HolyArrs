@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "הרצת כללי ניקוי",
 	"server.health.search-for-missing": "חיפוש פריטים חסרים",
 	"server.health.try-held-releases-again": "ניסיון חוזר לריליזים מוחזקים",
-	"server.health.undo-import": "ביטול ייבוא"
+	"server.health.undo-import": "ביטול ייבוא",
+	"server.health.the-downloader-stalled-and-has-not": "המוריד {name} נתקע ולא התקדם מאז"
 }

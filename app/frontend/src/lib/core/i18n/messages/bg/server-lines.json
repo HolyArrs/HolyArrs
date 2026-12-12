@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Изпълни правилата за почистване",
 	"server.health.search-for-missing": "Търси липсващото",
 	"server.health.try-held-releases-again": "Опитай отново задържаните релийзи",
-	"server.health.undo-import": "Отмяна на импорта"
+	"server.health.undo-import": "Отмяна на импорта",
+	"server.health.the-downloader-stalled-and-has-not": "Програмата за изтегляне {name} блокира и оттогава не е напреднала"
 }

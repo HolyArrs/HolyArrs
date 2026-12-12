@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Rulează regulile de curățare",
 	"server.health.search-for-missing": "Caută ce lipsește",
 	"server.health.try-held-releases-again": "Reîncearcă Lansările reținute",
-	"server.health.undo-import": "Anulează importul"
+	"server.health.undo-import": "Anulează importul",
+	"server.health.the-downloader-stalled-and-has-not": "Programul de descărcare {name} s-a blocat și nu a mai avansat de atunci"
 }

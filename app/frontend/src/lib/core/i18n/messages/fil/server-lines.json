@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Patakbuhin ang mga panuntunan sa paglilinis",
 	"server.health.search-for-missing": "Hanapin ang nawawala",
 	"server.health.try-held-releases-again": "Subukang muli ang mga Naka-hold na release",
-	"server.health.undo-import": "I-undo ang import"
+	"server.health.undo-import": "I-undo ang import",
+	"server.health.the-downloader-stalled-and-has-not": "Natigil ang Downloader na {name} at hindi na umusad mula noon"
 }
