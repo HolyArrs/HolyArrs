@@ -87,8 +87,9 @@ export const sections: Section[] = [
 	{ href: '/settings/storage', group: 'system', hidden: true, tint: 'blue', get label() { return t('core.settings.storage.label'); }, icon: 'gauge', get about() { return t('core.settings.storage.about'); }, need: 'owner' },
 
 	{ href: '/settings/account', group: 'profile', tint: 'gray', get label() { return t('core.settings.account.label'); }, icon: 'user', get about() { return t('core.settings.account.about'); }, need: 'self' },
-	{ href: '/settings/security', group: 'profile', tint: 'graphite', get label() { return t('core.settings.security.label'); }, icon: 'shield', get about() { return t('core.settings.security.about'); }, need: 'self' },
+	{ href: '/settings/security', group: 'profile', hidden: true, tint: 'graphite', get label() { return t('core.settings.security.label'); }, icon: 'shield', get about() { return t('core.settings.security.about'); }, need: 'self' },
 	{ href: '/settings/appearance', group: 'profile', tint: 'indigo', get label() { return t('core.settings.appearance.label'); }, icon: 'appearance', get about() { return t('core.settings.appearance.about'); }, need: 'self' },
+	{ href: '/settings/home-explore', group: 'profile', tint: 'orange', get label() { return t('core.settings.homeExplore.label'); }, icon: 'compass', get about() { return t('core.settings.homeExplore.about'); }, need: 'self' },
 	{ href: '/settings/my-alerts', group: 'profile', tint: 'red', get label() { return t('core.settings.myAlerts.label'); }, icon: 'bell', get about() { return t('core.settings.myAlerts.about'); }, need: 'self' }
 ];
 

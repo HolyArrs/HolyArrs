@@ -77,7 +77,7 @@ describe('settings groups', () => {
 		const ids = new Set(groups.map((g) => g.id));
 		for (const s of sections) expect(ids.has(s.group)).toBe(true);
 		const none = visible(sections, () => false).map((s) => s.href);
-		expect(none).toEqual(['/settings/account', '/settings/security', '/settings/appearance', '/settings/my-alerts']);
+		expect(none).toEqual(['/settings/account', '/settings/security', '/settings/appearance', '/settings/home-explore', '/settings/my-alerts']);
 	});
 
 	it('makes seven home sections in the locked order, Profile apart', () => {

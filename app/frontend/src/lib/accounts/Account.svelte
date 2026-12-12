@@ -37,7 +37,8 @@
 	// Profile splits this page into four: Account, Security & Devices, Look & Language, Alerts. 'all' keeps every card.
 	type Part = 'all' | 'account' | 'security' | 'look' | 'alerts';
 	let { part = 'all' }: { part?: Part } = $props();
-	const shows = (p: Exclude<Part, 'all'>) => part === 'all' || part === p;
+	// Account also holds password, two-factor and devices.
+	const shows = (p: Exclude<Part, 'all'>) => part === 'all' || part === p || (part === 'account' && p === 'security');
 	// Where a movie or show opens: from the Library (Library tab unless chosen otherwise) and from every other page (Overview unless chosen otherwise).
 	const titleOpening = $derived(views.get('library.title.open') === 'overview' ? 'overview' : 'library');
 	const otherOpening = $derived(views.get('title.open') === 'library' ? 'library' : 'overview');
@@ -82,6 +83,8 @@
 
 	// Where Alerts reach this person (email, Discord).
 	let emailReady = $state(true);
+	// The Discord name only matters once a Discord place exists; staff can see the places, and a name already set stays shown.
+	let discordPlace = $state(false);
 	let targets = $state<{ email: string; discord_id: string; pushover_key?: string; new_episodes?: boolean }>({ email: '', discord_id: '', pushover_key: '', new_episodes: true });
 	// Follow: everything I follow. Library titles, movies and shows not in it yet (by TMDB id, named here), and albums. `unfollow` is the address that stops one.
 	type Followed = { title_id: number; kind: string; name: string; year?: number; tmdb_id?: string; mbid?: string; artist?: string; unfollow: string };
@@ -183,7 +186,7 @@
 		if (session.can('settings'))
 			api
 				.get<{ alerts: { kind: string; enabled?: boolean }[] }>('/alerts')
-				.then((r) => (emailReady = r.alerts.some((a) => a.kind === 'email' && a.enabled !== false)))
+				.then((r) => { emailReady = r.alerts.some((a) => a.kind === 'email' && a.enabled !== false); discordPlace = r.alerts.some((a) => a.kind === 'discord'); })
 				.catch(() => {});
 		api
 			.get<PlexWatchlist>('/my/plex-watchlist')
@@ -460,10 +463,12 @@
 			<div class="txt"><label for="tg-email">{t('accounts.account.email')}</label><span class="hint">{emailReady ? t('accounts.account.emailNeeds') : t('accounts.account.emailNot')}</span></div>
 			<div class="ctl"><input id="tg-email" class="input" type="email" bind:value={targets.email} autocomplete="email" placeholder={t('accounts.account.emailPlaceholder')} disabled={!emailReady && !targets.email} /></div>
 		</div>
+		{#if discordPlace || targets.discord_id}
 		<div class="srow">
 			<div class="txt"><label for="tg-discord">{t('accounts.account.discord')}</label><span class="hint" title={t('accounts.account.discordTip')}>{t('accounts.account.discordHint')}</span></div>
 			<div class="ctl"><input id="tg-discord" class="input mono" inputmode="numeric" bind:value={targets.discord_id} autocomplete="off" placeholder={t('accounts.account.discordPlaceholder')} /></div>
 		</div>
+		{/if}
 		<div class="srow">
 			<div class="txt"><label for="tg-pushover">{t('accounts.account.pushover')}</label><span class="hint">{t('accounts.account.pushoverHint')}</span></div>
 			<div class="ctl"><input id="tg-pushover" class="input mono" bind:value={targets.pushover_key} autocomplete="off" spellcheck="false" maxlength="50" /></div>

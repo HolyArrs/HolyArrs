@@ -58,6 +58,7 @@ var screenOwners = map[string]Owner{
 	"/settings/request-apps":         Core,
 	"/settings/download-apps":        Core,
 	"/settings/appearance":           Core,
+	"/settings/home-explore":         Core,
 	"/settings/danger":               Core,
 	"/settings/health":               Core,
 	"/settings/alerts":               Core,
