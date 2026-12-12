@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Áttundi áratugurinn",
 	"server.suggest.80s": "Níundi áratugurinn",
 	"server.suggest.90s": "Tíundi áratugurinn",
-	"server.suggest.90s-family": "Fjölskylda tíunda áratugarins"
+	"server.suggest.90s-family": "Fjölskylda tíunda áratugarins",
+	"server.mediafiles.is-the-original-language": "frummál: {language}",
+	"server.mediafiles.is-wanted": "tungumál {language}: óskað",
+	"server.mediafiles.also-has-the-original-language": "hefur líka frummálið",
+	"server.mediafiles.dual-or-multi-audio-with-no": "tví- eða fjölhljóð án tilgreinds tungumáls; hljóðmál eru athuguð við innflutning",
+	"server.mediafiles.language-not-wanted": "tungumál {language}: ekki óskað",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI eða DUAL gæti innihaldið hljóð á {language}; skoðaði miðillinn ræður við innflutning",
+	"server.mediafiles.no-language-in-the-name-assumed": "ekkert tungumál í nafninu; gert ráð fyrir frummáli",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "ekkert tungumál í nafninu; gert ráð fyrir frummáli ({language}), ekki óskað",
+	"server.mediafiles.release-names-do-not-show-audio": "útgáfunöfn sýna ekki hljóð á {language}; skoðaði miðillinn ræður við innflutning",
+	"server.mediafiles.the-name-has-no-audio-which": "nafnið hefur ekki hljóð á {language}, sem þetta afbrigði þarf"
 }

@@ -321,3 +321,12 @@ describe('serverWords and Explore tiles (#2053)', () => {
 		expect(serverWords('S02E01-E22, 22 episodes')).toBe(es['server.downloads.e-episodes'].replace('{name}', 'S02E01').replace('{episode}', '22').replace('{n}', '22'));
 	});
 });
+
+describe('serverWords and a Release language reason (#2053)', () => {
+	it('names the language in the picked language, and leaves an unknown word alone', () => {
+		speak({ 'server.mediafiles.is-wanted': 'Idioma {language}: deseado' });
+		lang.value = 'es';
+		expect(serverWords('Spanish is wanted')).toBe(`Idioma ${new Intl.DisplayNames('es', { type: 'language' }).of('es')}: deseado`);
+		expect(serverWords('Better quality is wanted')).toBe('Better quality is wanted');
+	});
+});

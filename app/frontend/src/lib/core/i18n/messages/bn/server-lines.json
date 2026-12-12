@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "৭০-এর দশক",
 	"server.suggest.80s": "৮০-এর দশক",
 	"server.suggest.90s": "৯০-এর দশক",
-	"server.suggest.90s-family": "৯০-এর পারিবারিক"
+	"server.suggest.90s-family": "৯০-এর পারিবারিক",
+	"server.mediafiles.is-the-original-language": "{language} মূল ভাষা",
+	"server.mediafiles.is-wanted": "ভাষা {language}: কাঙ্ক্ষিত",
+	"server.mediafiles.also-has-the-original-language": "মূল ভাষাও আছে",
+	"server.mediafiles.dual-or-multi-audio-with-no": "কোনো ভাষার নাম ছাড়া ডুয়াল বা মাল্টি অডিও; ইমপোর্টের সময় অডিও ভাষা যাচাই হয়",
+	"server.mediafiles.language-not-wanted": "ভাষা {language}: কাঙ্ক্ষিত নয়",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI বা DUAL-এ {language} অডিও থাকতে পারে; ইমপোর্টের সময় যাচাই করা মিডিয়া সিদ্ধান্ত নেয়",
+	"server.mediafiles.no-language-in-the-name-assumed": "নামে কোনো ভাষা নেই; মূল ভাষা ধরে নেওয়া হয়েছে",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "নামে কোনো ভাষা নেই; মূল ভাষা ({language}) ধরে নেওয়া হয়েছে, যা কাঙ্ক্ষিত নয়",
+	"server.mediafiles.release-names-do-not-show-audio": "রিলিজের নামে {language} অডিও দেখা যায় না; ইমপোর্টের সময় যাচাই করা মিডিয়া সিদ্ধান্ত নেয়",
+	"server.mediafiles.the-name-has-no-audio-which": "নামে {language} অডিও নেই, যা এই ভার্সনের দরকার"
 }

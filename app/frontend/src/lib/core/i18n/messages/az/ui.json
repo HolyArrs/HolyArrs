@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "kənarda qalıb",
 	"ui.awards.winner": "{award} qalibi",
 	"ui.awards.nominee": "{award} namizədi",
+	"ui.awards.count": "{n} {award} mükafatı",
 	"ui.reviews.rating": "{n} qiymət",
 	"ui.reviews.ratings": "{n} qiymət"
 }

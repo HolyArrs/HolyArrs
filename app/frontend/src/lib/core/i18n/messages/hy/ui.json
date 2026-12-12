@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "բացառված",
 	"ui.awards.winner": "{award}-ի դափնեկիր",
 	"ui.awards.nominee": "{award}-ի հավակնորդ",
+	"ui.awards.count": "{n} {award} մրցանակ",
 	"ui.reviews.rating": "{n} գնահատական",
 	"ui.reviews.ratings": "{n} գնահատական"
 }

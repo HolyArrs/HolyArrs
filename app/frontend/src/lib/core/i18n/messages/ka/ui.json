@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "გამოტოვებული",
 	"ui.awards.winner": "{award}-ის გამარჯვებული",
 	"ui.awards.nominee": "{award}-ის ნომინანტი",
+	"ui.awards.count": "{n} {award}-ის ჯილდო",
 	"ui.reviews.rating": "{n} შეფასება",
 	"ui.reviews.ratings": "{n} შეფასება"
 }

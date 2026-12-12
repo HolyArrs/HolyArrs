@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "praleista",
 	"ui.awards.winner": "{award} laimėtojas",
 	"ui.awards.nominee": "{award} nominantas",
+	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} įvertinimas",
 	"ui.reviews.ratings": "Įvertinimų: {n}"
 }

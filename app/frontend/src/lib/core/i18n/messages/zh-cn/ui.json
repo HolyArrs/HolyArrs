@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "已排除",
 	"ui.awards.winner": "{award}获奖",
 	"ui.awards.nominee": "{award}提名",
+	"ui.awards.count": "{n} 项{award}",
 	"ui.reviews.rating": "{n} 个评分",
 	"ui.reviews.ratings": "{n} 个评分"
 }

@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "बाहर रखा गया",
 	"ui.awards.winner": "{award} विजेता",
 	"ui.awards.nominee": "{award} नामांकित",
+	"ui.awards.count": "{n} {award} पुरस्कार",
 	"ui.reviews.rating": "{n} रेटिंग",
 	"ui.reviews.ratings": "{n} रेटिंग"
 }

@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "خارج",
 	"ui.awards.winner": "{award} فاتح",
 	"ui.awards.nominee": "{award} نامزد",
+	"ui.awards.count": "{n} {award} ایوارڈ",
 	"ui.reviews.rating": "{n} ریٹنگ",
 	"ui.reviews.ratings": "{n} ریٹنگز"
 }

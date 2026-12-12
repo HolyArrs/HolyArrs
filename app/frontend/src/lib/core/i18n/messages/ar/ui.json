@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "مستبعد",
 	"ui.awards.winner": "الفائز بجائزة {award}",
 	"ui.awards.nominee": "مرشح لجائزة {award}",
+	"ui.awards.count": "{n} من جوائز {award}",
 	"ui.reviews.rating": "{n} تقييم",
 	"ui.reviews.ratings": "{n} تقييمات"
 }

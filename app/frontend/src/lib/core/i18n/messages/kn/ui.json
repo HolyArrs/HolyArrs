@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "ಹೊರಗಿಡಲಾಗಿದೆ",
 	"ui.awards.winner": "{award} ವಿಜೇತ",
 	"ui.awards.nominee": "{award} ನಾಮನಿರ್ದೇಶಿತ",
+	"ui.awards.count": "{n} {award} ಪ್ರಶಸ್ತಿಗಳು",
 	"ui.reviews.rating": "{n} ರೇಟಿಂಗ್",
 	"ui.reviews.ratings": "{n} ರೇಟಿಂಗ್‌ಗಳು"
 }

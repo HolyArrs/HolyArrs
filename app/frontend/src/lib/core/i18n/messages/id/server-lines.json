@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-an",
 	"server.suggest.80s": "80-an",
 	"server.suggest.90s": "90-an",
-	"server.suggest.90s-family": "Keluarga 90-an"
+	"server.suggest.90s-family": "Keluarga 90-an",
+	"server.mediafiles.is-the-original-language": "{language} adalah bahasa asli",
+	"server.mediafiles.is-wanted": "bahasa {language}: diinginkan",
+	"server.mediafiles.also-has-the-original-language": "juga memiliki bahasa asli",
+	"server.mediafiles.dual-or-multi-audio-with-no": "audio ganda atau multi tanpa bahasa disebut; bahasa audio diperiksa saat impor",
+	"server.mediafiles.language-not-wanted": "bahasa {language}: tidak diinginkan",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI atau DUAL mungkin berisi audio {language}; media yang diperiksa menentukan saat impor",
+	"server.mediafiles.no-language-in-the-name-assumed": "tidak ada bahasa di nama; diasumsikan bahasa asli",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "tidak ada bahasa di nama; diasumsikan bahasa asli ({language}), tidak diinginkan",
+	"server.mediafiles.release-names-do-not-show-audio": "nama rilis tidak menunjukkan audio {language}; media yang diperiksa menentukan saat impor",
+	"server.mediafiles.the-name-has-no-audio-which": "nama tidak memiliki audio {language}, yang dibutuhkan Versi ini"
 }

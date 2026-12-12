@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "kanpoan utzita",
 	"ui.awards.winner": "{award} irabazlea",
 	"ui.awards.nominee": "{award} hautagaia",
+	"ui.awards.count": "{n} {award} sari",
 	"ui.reviews.rating": "{n} balorazio",
 	"ui.reviews.ratings": "{n} balorazio"
 }

@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "sleppt",
 	"ui.awards.winner": "{award}-verðlaunahafi",
 	"ui.awards.nominee": "Tilnefnt til {award}",
+	"ui.awards.count": "{n} {award}-verðlaun",
 	"ui.reviews.rating": "{n} einkunn",
 	"ui.reviews.ratings": "{n} einkunnir"
 }

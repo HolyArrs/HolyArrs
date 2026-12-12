@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "εξαιρείται",
 	"ui.awards.winner": "Νικητής {award}",
 	"ui.awards.nominee": "Υποψήφιος για {award}",
+	"ui.awards.count": "{n} βραβεία {award}",
 	"ui.reviews.rating": "{n} βαθμολογία",
 	"ui.reviews.ratings": "{n} βαθμολογίες"
 }

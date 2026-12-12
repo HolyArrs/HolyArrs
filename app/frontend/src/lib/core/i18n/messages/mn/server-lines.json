@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-аад он",
 	"server.suggest.80s": "80-аад он",
 	"server.suggest.90s": "90-ээд он",
-	"server.suggest.90s-family": "90-ээд оны гэр бүлийн"
+	"server.suggest.90s-family": "90-ээд оны гэр бүлийн",
+	"server.mediafiles.is-the-original-language": "эх хэл: {language}",
+	"server.mediafiles.is-wanted": "хэл {language}: хүссэн",
+	"server.mediafiles.also-has-the-original-language": "эх хэл бас бий",
+	"server.mediafiles.dual-or-multi-audio-with-no": "хэл заагаагүй хос эсвэл олон аудио; аудионы хэлийг импортлохдоо шалгана",
+	"server.mediafiles.language-not-wanted": "хэл {language}: хүсээгүй",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI эсвэл DUAL-д {language} аудио байж болно; импортлохдоо шалгасан медиа шийднэ",
+	"server.mediafiles.no-language-in-the-name-assumed": "нэрэнд хэл алга; эх хэл гэж үзсэн",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "нэрэнд хэл алга; эх хэл ({language}) гэж үзсэн, хүсээгүй",
+	"server.mediafiles.release-names-do-not-show-audio": "гаргалтын нэрс {language} аудиог харуулдаггүй; импортлохдоо шалгасан медиа шийднэ",
+	"server.mediafiles.the-name-has-no-audio-which": "нэрэнд энэ Хувилбарт хэрэгтэй {language} аудио алга"
 }

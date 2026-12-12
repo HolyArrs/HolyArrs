@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "isključeno",
 	"ui.awards.winner": "Dobitnik nagrade {award}",
 	"ui.awards.nominee": "Nominacija za {award}",
+	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} ocjena",
 	"ui.reviews.ratings": "{n} ocjena"
 }

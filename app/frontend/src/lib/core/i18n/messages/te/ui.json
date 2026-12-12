@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "మినహాయించబడింది",
 	"ui.awards.winner": "{award} విజేత",
 	"ui.awards.nominee": "{award} నామినేషన్",
+	"ui.awards.count": "{n} {award} అవార్డులు",
 	"ui.reviews.rating": "{n} రేటింగ్",
 	"ui.reviews.ratings": "{n} రేటింగ్‌లు"
 }

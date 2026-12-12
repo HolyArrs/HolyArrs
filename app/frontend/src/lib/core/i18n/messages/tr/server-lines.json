@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70'ler",
 	"server.suggest.80s": "80'ler",
 	"server.suggest.90s": "90'lar",
-	"server.suggest.90s-family": "90'lar aile"
+	"server.suggest.90s-family": "90'lar aile",
+	"server.mediafiles.is-the-original-language": "orijinal dil: {language}",
+	"server.mediafiles.is-wanted": "dil {language}: isteniyor",
+	"server.mediafiles.also-has-the-original-language": "orijinal dili de var",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dil belirtilmemiş ikili veya çoklu ses; ses dilleri içe aktarırken denetlenir",
+	"server.mediafiles.language-not-wanted": "dil {language}: istenmiyor",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI veya DUAL {language} ses içerebilir; içe aktarırken incelenen medya karar verir",
+	"server.mediafiles.no-language-in-the-name-assumed": "adda dil yok; orijinal dil varsayıldı",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "adda dil yok; orijinal dil ({language}) varsayıldı, istenmiyor",
+	"server.mediafiles.release-names-do-not-show-audio": "sürüm adları {language} sesi göstermiyor; içe aktarırken incelenen medya karar verir",
+	"server.mediafiles.the-name-has-no-audio-which": "adda bu versiyonun gerektirdiği {language} ses yok"
 }

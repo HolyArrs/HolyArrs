@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "välja jäetud",
 	"ui.awards.winner": "{award} võitja",
 	"ui.awards.nominee": "{award} nominent",
+	"ui.awards.count": "{n} {award}-auhinda",
 	"ui.reviews.rating": "{n} hinnang",
 	"ui.reviews.ratings": "{n} hinnangut"
 }

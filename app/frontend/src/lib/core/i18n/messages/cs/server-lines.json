@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70. léta",
 	"server.suggest.80s": "80. léta",
 	"server.suggest.90s": "90. léta",
-	"server.suggest.90s-family": "Rodinné z 90. let"
+	"server.suggest.90s-family": "Rodinné z 90. let",
+	"server.mediafiles.is-the-original-language": "{language} je původní jazyk",
+	"server.mediafiles.is-wanted": "jazyk {language}: žádoucí",
+	"server.mediafiles.also-has-the-original-language": "obsahuje i původní jazyk",
+	"server.mediafiles.dual-or-multi-audio-with-no": "duální nebo vícejazyčný zvuk bez uvedeného jazyka; jazyky zvuku se ověří při importu",
+	"server.mediafiles.language-not-wanted": "jazyk {language}: nežádoucí",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI nebo DUAL může obsahovat zvuk v jazyce {language}; o výsledku rozhodne kontrola médií při importu",
+	"server.mediafiles.no-language-in-the-name-assumed": "v názvu není jazyk; předpokládá se původní jazyk",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "v názvu není jazyk; předpokládá se původní jazyk ({language}), který není žádoucí",
+	"server.mediafiles.release-names-do-not-show-audio": "názvy vydání neukazují zvuk v jazyce {language}; o výsledku rozhodne kontrola médií při importu",
+	"server.mediafiles.the-name-has-no-audio-which": "název nemá zvuk v jazyce {language}, který tato Verze potřebuje"
 }

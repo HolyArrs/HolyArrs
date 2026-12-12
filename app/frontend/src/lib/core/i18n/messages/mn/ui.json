@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "хассан",
 	"ui.awards.winner": "{award} шагналт",
 	"ui.awards.nominee": "{award} нэр дэвшигч",
+	"ui.awards.count": "{n} {award} шагнал",
 	"ui.reviews.rating": "{n} үнэлгээ",
 	"ui.reviews.ratings": "{n} үнэлгээ"
 }

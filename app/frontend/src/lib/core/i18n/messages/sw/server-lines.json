@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Miaka ya 70",
 	"server.suggest.80s": "Miaka ya 80",
 	"server.suggest.90s": "Miaka ya 90",
-	"server.suggest.90s-family": "Familia ya miaka ya 90"
+	"server.suggest.90s-family": "Familia ya miaka ya 90",
+	"server.mediafiles.is-the-original-language": "{language} ndiyo lugha asili",
+	"server.mediafiles.is-wanted": "lugha {language}: inatakiwa",
+	"server.mediafiles.also-has-the-original-language": "pia ina lugha asili",
+	"server.mediafiles.dual-or-multi-audio-with-no": "sauti mbili au nyingi bila lugha kutajwa; lugha za sauti hukaguliwa wakati wa kuingiza",
+	"server.mediafiles.language-not-wanted": "lugha {language}: haitakiwi",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI au DUAL inaweza kuwa na sauti ya {language}; faili iliyokaguliwa huamua wakati wa kuingiza",
+	"server.mediafiles.no-language-in-the-name-assumed": "hakuna lugha kwenye jina; imechukuliwa kuwa lugha asili",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "hakuna lugha kwenye jina; imechukuliwa kuwa lugha asili ({language}), haitakiwi",
+	"server.mediafiles.release-names-do-not-show-audio": "majina ya matoleo hayaonyeshi sauti ya {language}; faili iliyokaguliwa huamua wakati wa kuingiza",
+	"server.mediafiles.the-name-has-no-audio-which": "jina halina sauti ya {language}, ambayo Toleo hili linahitaji"
 }

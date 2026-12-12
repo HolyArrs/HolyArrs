@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "除外",
 	"ui.awards.winner": "{award}受賞",
 	"ui.awards.nominee": "{award}ノミネート",
+	"ui.awards.count": "{award} {n}回",
 	"ui.reviews.rating": "{n}件の評価",
 	"ui.reviews.ratings": "{n}件の評価"
 }

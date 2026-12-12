@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-жылдар",
 	"server.suggest.80s": "80-жылдар",
 	"server.suggest.90s": "90-жылдар",
-	"server.suggest.90s-family": "90-жылдардың отбасылық"
+	"server.suggest.90s-family": "90-жылдардың отбасылық",
+	"server.mediafiles.is-the-original-language": "{language} — түпнұсқа тіл",
+	"server.mediafiles.is-wanted": "тіл {language}: қажет",
+	"server.mediafiles.also-has-the-original-language": "түпнұсқа тіл де бар",
+	"server.mediafiles.dual-or-multi-audio-with-no": "тілі көрсетілмеген қос не көп дыбыс; дыбыс тілдері импорт кезінде тексеріледі",
+	"server.mediafiles.language-not-wanted": "тіл {language}: қажет емес",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI не DUAL ішінде {language} дыбысы болуы мүмкін; импорт кезінде тексерілген медиа шешеді",
+	"server.mediafiles.no-language-in-the-name-assumed": "атауда тіл жоқ; түпнұсқа тіл деп есептелді",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "атауда тіл жоқ; түпнұсқа тіл ({language}) деп есептелді, қажет емес",
+	"server.mediafiles.release-names-do-not-show-audio": "шығарылым атаулары {language} дыбысын көрсетпейді; импорт кезінде тексерілген медиа шешеді",
+	"server.mediafiles.the-name-has-no-audio-which": "атауда осы Нұсқаға керек {language} дыбысы жоқ"
 }

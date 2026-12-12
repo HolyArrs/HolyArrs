@@ -36,6 +36,10 @@ const shaped = new Set([
 	// Card strips and a download's episode or track line: days, dates and counts only.
 	'server.suggest.coming', 'server.suggest.premieres', 'server.suggest.season-coming',
 	'server.downloads.e-episodes', 'server.downloads.episodes', 'server.downloads.tracks', 'server.downloads.discs-tracks',
+	// A Release's audio language reasons: their gap must be a language's English name.
+	'server.mediafiles.is-the-original-language', 'server.mediafiles.is-wanted', 'server.mediafiles.language-not-wanted',
+	'server.mediafiles.multi-or-dual-may-hold-audio', 'server.mediafiles.no-language-in-the-name-assumed-2',
+	'server.mediafiles.release-names-do-not-show-audio', 'server.mediafiles.the-name-has-no-audio-which',
 	// A show's season count ("S01 (8 episodes)"): numbers only, so a download's "S01E01, S01E03 (2 episodes)" is not read as it.
 	'server.shows.s-episodes',
 	// A Release's points lines: their gaps are numbers, so no other line ending in "points" is half-matched.
@@ -167,6 +171,7 @@ function shapedSlot(slot: string, v: string): string | undefined {
 	if (slot === 'day' && WEEKDAYS.includes(v)) return weekday(v);
 	if (slot === 'date' || slot === 'day') return shortDate.test(v) ? dayMonth(v) : slot === 'day' ? look(v, 2) : undefined;
 	if (slot === 'country') return country(v);
+	if (slot === 'language') return language(v);
 	// A music style ("Dance", "K-pop") reads as written unless it is a known genre: one to three words, no sentence marks.
 	if (/^style\d?$/.test(slot)) {
 		if (exact.has(v) || lower.has(v.toLowerCase())) return shapedSlot('genre', v);
@@ -212,6 +217,27 @@ function country(v: string): string | undefined {
 	// The server writes a few names its own way ("the US", "the Netherlands", "Turkey").
 	const code = countries.get(v) ?? countries.get(v.replace(/^the /, '')) ?? { US: 'US', UK: 'GB', Turkey: 'TR' }[v.replace(/^the /, '')];
 	return code ? new Intl.DisplayNames(appLocale() ?? 'en', { type: 'region' }).of(code) : undefined;
+}
+
+// A language's English name ("Spanish", as a Release's reasons write it) in the app's language, or undefined when it is not one.
+let languages: Map<string, string> | undefined;
+function language(v: string): string | undefined {
+	if (!languages) {
+		languages = new Map();
+		const en = new Intl.DisplayNames('en', { type: 'language' });
+		const codes = ['fil'];
+		for (let a = 97; a <= 122; a++) for (let b = 97; b <= 122; b++) codes.push(String.fromCharCode(a, b));
+		for (const code of codes) {
+			try {
+				const name = en.of(code);
+				if (name && name !== code && !languages.has(name)) languages.set(name, code);
+			} catch {
+				// Not a language code.
+			}
+		}
+	}
+	const code = languages.get(v);
+	return code ? new Intl.DisplayNames(appLocale() ?? 'en', { type: 'language' }).of(code) : undefined;
 }
 
 // "Nov 11" as the app's language writes a day and month. The year is the one that puts the day nearest today.

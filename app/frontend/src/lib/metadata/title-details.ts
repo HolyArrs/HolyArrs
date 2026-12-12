@@ -38,6 +38,8 @@ export interface TitleDetails {
 	genres: string[];
 	runtime?: number;
 	rating?: string;
+	/** The age rating of the reader's country, by app language, where it differs from rating (shown only; Kids limits read rating). */
+	ratings?: Record<string, string>;
 	network?: string;
 	cast: DetailPerson[];
 	similar: DetailCard[];

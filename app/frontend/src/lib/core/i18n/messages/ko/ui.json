@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "제외됨",
 	"ui.awards.winner": "{award} 수상",
 	"ui.awards.nominee": "{award} 후보",
+	"ui.awards.count": "{award} {n}회",
 	"ui.reviews.rating": "평가 {n}개",
 	"ui.reviews.ratings": "평가 {n}개"
 }

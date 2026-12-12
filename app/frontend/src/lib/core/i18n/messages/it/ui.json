@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "escluso",
 	"ui.awards.winner": "Vincitore {award}",
 	"ui.awards.nominee": "Candidato {award}",
+	"ui.awards.count": "{n} premi {award}",
 	"ui.reviews.rating": "{n} valutazione",
 	"ui.reviews.ratings": "{n} valutazioni"
 }

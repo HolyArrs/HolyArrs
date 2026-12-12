@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Anys 70",
 	"server.suggest.80s": "Anys 80",
 	"server.suggest.90s": "Anys 90",
-	"server.suggest.90s-family": "Familiars dels 90"
+	"server.suggest.90s-family": "Familiars dels 90",
+	"server.mediafiles.is-the-original-language": "{language} és l'idioma original",
+	"server.mediafiles.is-wanted": "idioma {language}: desitjat",
+	"server.mediafiles.also-has-the-original-language": "també té l'idioma original",
+	"server.mediafiles.dual-or-multi-audio-with-no": "àudio dual o múltiple sense cap idioma indicat; els idiomes d'àudio es comproven en importar",
+	"server.mediafiles.language-not-wanted": "idioma {language}: no desitjat",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI o DUAL pot contenir àudio en {language}; el mitjà inspeccionat decideix en importar",
+	"server.mediafiles.no-language-in-the-name-assumed": "cap idioma al nom; s'assumeix l'idioma original",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "cap idioma al nom; s'assumeix l'idioma original ({language}), no desitjat",
+	"server.mediafiles.release-names-do-not-show-audio": "els noms de llançament no mostren àudio en {language}; el mitjà inspeccionat decideix en importar",
+	"server.mediafiles.the-name-has-no-audio-which": "el nom no té àudio en {language}, que aquesta Versió necessita"
 }

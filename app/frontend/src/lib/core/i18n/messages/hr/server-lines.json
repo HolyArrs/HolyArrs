@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-e",
 	"server.suggest.80s": "80-e",
 	"server.suggest.90s": "90-e",
-	"server.suggest.90s-family": "Obiteljsko 90-ih"
+	"server.suggest.90s-family": "Obiteljsko 90-ih",
+	"server.mediafiles.is-the-original-language": "{language} je izvorni jezik",
+	"server.mediafiles.is-wanted": "jezik {language}: željen",
+	"server.mediafiles.also-has-the-original-language": "ima i izvorni jezik",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dvostruki ili višestruki zvuk bez navedenog jezika; jezici zvuka provjeravaju se pri uvozu",
+	"server.mediafiles.language-not-wanted": "jezik {language}: nije željen",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ili DUAL može sadržavati zvuk na jeziku {language}; pregledani mediji odlučuju pri uvozu",
+	"server.mediafiles.no-language-in-the-name-assumed": "nema jezika u nazivu; pretpostavljen izvorni jezik",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "nema jezika u nazivu; pretpostavljen izvorni jezik ({language}), nije željen",
+	"server.mediafiles.release-names-do-not-show-audio": "nazivi izdanja ne prikazuju zvuk na jeziku {language}; pregledani mediji odlučuju pri uvozu",
+	"server.mediafiles.the-name-has-no-audio-which": "naziv nema zvuk na jeziku {language}, koji ova verzija treba"
 }

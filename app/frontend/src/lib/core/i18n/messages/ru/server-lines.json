@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-е",
 	"server.suggest.80s": "80-е",
 	"server.suggest.90s": "90-е",
-	"server.suggest.90s-family": "Семейное 90-х"
+	"server.suggest.90s-family": "Семейное 90-х",
+	"server.mediafiles.is-the-original-language": "язык оригинала: {language}",
+	"server.mediafiles.is-wanted": "язык {language}: нужен",
+	"server.mediafiles.also-has-the-original-language": "есть и язык оригинала",
+	"server.mediafiles.dual-or-multi-audio-with-no": "двойная или многоязычная дорожка без указания языка; языки звука проверяются при импорте",
+	"server.mediafiles.language-not-wanted": "язык {language}: не нужен",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI или DUAL может содержать звук на языке {language}; при импорте решает проверка файла",
+	"server.mediafiles.no-language-in-the-name-assumed": "в названии нет языка; принят язык оригинала",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "в названии нет языка; принят язык оригинала ({language}), он не нужен",
+	"server.mediafiles.release-names-do-not-show-audio": "названия релизов не показывают звук на языке {language}; при импорте решает проверка файла",
+	"server.mediafiles.the-name-has-no-audio-which": "в названии нет звука на языке {language}, который нужен этому варианту"
 }

@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70 දශකය",
 	"server.suggest.80s": "80 දශකය",
 	"server.suggest.90s": "90 දශකය",
-	"server.suggest.90s-family": "90 දශකයේ පවුල්"
+	"server.suggest.90s-family": "90 දශකයේ පවුල්",
+	"server.mediafiles.is-the-original-language": "{language} මුල් භාෂාවයි",
+	"server.mediafiles.is-wanted": "භාෂාව {language}: අවශ්‍යයි",
+	"server.mediafiles.also-has-the-original-language": "මුල් භාෂාවද ඇත",
+	"server.mediafiles.dual-or-multi-audio-with-no": "භාෂාවක් නම් නොකළ ද්විත්ව හෝ බහු ශ්‍රව්‍ය; ආයාත කිරීමේදී ශ්‍රව්‍ය භාෂා පරීක්ෂා කෙරේ",
+	"server.mediafiles.language-not-wanted": "භාෂාව {language}: අවශ්‍ය නැත",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI හෝ DUAL හි {language} ශ්‍රව්‍ය තිබිය හැක; ආයාත කිරීමේදී පරීක්ෂා කළ මාධ්‍යය තීරණය කරයි",
+	"server.mediafiles.no-language-in-the-name-assumed": "නමේ භාෂාවක් නැත; මුල් භාෂාව යැයි උපකල්පනය කළා",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "නමේ භාෂාවක් නැත; මුල් භාෂාව ({language}) යැයි උපකල්පනය කළා, අවශ්‍ය නැත",
+	"server.mediafiles.release-names-do-not-show-audio": "Release නම්වල {language} ශ්‍රව්‍ය නොපෙන්වයි; ආයාත කිරීමේදී පරීක්ෂා කළ මාධ්‍යය තීරණය කරයි",
+	"server.mediafiles.the-name-has-no-audio-which": "මෙම Version එකට අවශ්‍ය {language} ශ්‍රව්‍ය නමේ නැත"
 }

@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "کنار گذاشته شده",
 	"ui.awards.winner": "برنده {award}",
 	"ui.awards.nominee": "نامزد {award}",
+	"ui.awards.count": "{n} جایزهٔ {award}",
 	"ui.reviews.rating": "{n} امتیاز",
 	"ui.reviews.ratings": "{n} امتیاز"
 }

@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "የተተወ",
 	"ui.awards.winner": "የ{award} አሸናፊ",
 	"ui.awards.nominee": "የ{award} እጩ",
+	"ui.awards.count": "{n} {award} ሽልማቶች",
 	"ui.reviews.rating": "{n} ደረጃ",
 	"ui.reviews.ratings": "{n} ደረጃዎች"
 }

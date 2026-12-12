@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "jätetty pois",
 	"ui.awards.winner": "{award}-voittaja",
 	"ui.awards.nominee": "{award}-ehdokas",
+	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} arvio",
 	"ui.reviews.ratings": "{n} arviota"
 }

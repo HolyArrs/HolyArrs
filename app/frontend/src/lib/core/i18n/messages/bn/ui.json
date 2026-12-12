@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "বাদ দেওয়া",
 	"ui.awards.winner": "{award} বিজয়ী",
 	"ui.awards.nominee": "{award} মনোনীত",
+	"ui.awards.count": "{n}টি {award} পুরস্কার",
 	"ui.reviews.rating": "{n}টি রেটিং",
 	"ui.reviews.ratings": "{n}টি রেটিং"
 }

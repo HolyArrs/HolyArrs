@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "kizárva",
 	"ui.awards.winner": "{award}-díjas",
 	"ui.awards.nominee": "{award}-jelölt",
+	"ui.awards.count": "{n} {award}-díj",
 	"ui.reviews.rating": "{n} értékelés",
 	"ui.reviews.ratings": "{n} értékelés"
 }

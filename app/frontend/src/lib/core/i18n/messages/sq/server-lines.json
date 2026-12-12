@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Vitet '70",
 	"server.suggest.80s": "Vitet '80",
 	"server.suggest.90s": "Vitet '90",
-	"server.suggest.90s-family": "Familjare e viteve '90"
+	"server.suggest.90s-family": "Familjare e viteve '90",
+	"server.mediafiles.is-the-original-language": "gjuha origjinale: {language}",
+	"server.mediafiles.is-wanted": "gjuha {language}: e dëshiruar",
+	"server.mediafiles.also-has-the-original-language": "ka edhe gjuhën origjinale",
+	"server.mediafiles.dual-or-multi-audio-with-no": "audio e dyfishtë ose e shumëfishtë pa gjuhë të emërtuar; gjuhët e audios kontrollohen gjatë importit",
+	"server.mediafiles.language-not-wanted": "gjuha {language}: e padëshiruar",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ose DUAL mund të ketë audio në {language}; media e kontrolluar vendos gjatë importit",
+	"server.mediafiles.no-language-in-the-name-assumed": "asnjë gjuhë në emër; u supozua gjuha origjinale",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "asnjë gjuhë në emër; u supozua gjuha origjinale ({language}), e padëshiruar",
+	"server.mediafiles.release-names-do-not-show-audio": "emrat e publikimeve nuk tregojnë audio në {language}; media e kontrolluar vendos gjatë importit",
+	"server.mediafiles.the-name-has-no-audio-which": "emri nuk ka audio në {language}, që i nevojitet këtij Versioni"
 }

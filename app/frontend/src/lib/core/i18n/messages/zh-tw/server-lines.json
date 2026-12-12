@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70 年代",
 	"server.suggest.80s": "80 年代",
 	"server.suggest.90s": "90 年代",
-	"server.suggest.90s-family": "90 年代家庭"
+	"server.suggest.90s-family": "90 年代家庭",
+	"server.mediafiles.is-the-original-language": "{language}是原始語言",
+	"server.mediafiles.is-wanted": "語言{language}：需要",
+	"server.mediafiles.also-has-the-original-language": "也含原始語言",
+	"server.mediafiles.dual-or-multi-audio-with-no": "雙語或多語音軌，未註明語言；匯入時檢查音軌語言",
+	"server.mediafiles.language-not-wanted": "語言{language}：不需要",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI 或 DUAL 可能含{language}音軌；匯入時由檢查的媒體決定",
+	"server.mediafiles.no-language-in-the-name-assumed": "名稱中無語言；假定為原始語言",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "名稱中無語言；假定為原始語言（{language}），不需要",
+	"server.mediafiles.release-names-do-not-show-audio": "發行名稱未顯示{language}音軌；匯入時由檢查的媒體決定",
+	"server.mediafiles.the-name-has-no-audio-which": "名稱中沒有此版本所需的{language}音軌"
 }

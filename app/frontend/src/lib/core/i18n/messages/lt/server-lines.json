@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "8-asis dešimtmetis",
 	"server.suggest.80s": "9-asis dešimtmetis",
 	"server.suggest.90s": "10-asis dešimtmetis",
-	"server.suggest.90s-family": "10-ojo dešimtmečio šeimai"
+	"server.suggest.90s-family": "10-ojo dešimtmečio šeimai",
+	"server.mediafiles.is-the-original-language": "originalo kalba: {language}",
+	"server.mediafiles.is-wanted": "kalba {language}: pageidaujama",
+	"server.mediafiles.also-has-the-original-language": "turi ir originalo kalbą",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dvigubas ar kelių kalbų garsas be nurodytos kalbos; garso kalbos tikrinamos importuojant",
+	"server.mediafiles.language-not-wanted": "kalba {language}: nepageidaujama",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ar DUAL gali turėti garsą kalba {language}; importuojant sprendžia patikrinta medija",
+	"server.mediafiles.no-language-in-the-name-assumed": "pavadinime nėra kalbos; laikoma originalo kalba",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "pavadinime nėra kalbos; laikoma originalo kalba ({language}), nepageidaujama",
+	"server.mediafiles.release-names-do-not-show-audio": "leidimų pavadinimai nerodo garso kalba {language}; importuojant sprendžia patikrinta medija",
+	"server.mediafiles.the-name-has-no-audio-which": "pavadinime nėra garso kalba {language}, kurio reikia šiai Versijai"
 }

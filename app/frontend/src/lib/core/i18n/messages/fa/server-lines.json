@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "دهه ۷۰",
 	"server.suggest.80s": "دهه ۸۰",
 	"server.suggest.90s": "دهه ۹۰",
-	"server.suggest.90s-family": "خانوادگی دهه ۹۰"
+	"server.suggest.90s-family": "خانوادگی دهه ۹۰",
+	"server.mediafiles.is-the-original-language": "{language} زبان اصلی است",
+	"server.mediafiles.is-wanted": "زبان {language}: مطلوب",
+	"server.mediafiles.also-has-the-original-language": "زبان اصلی را هم دارد",
+	"server.mediafiles.dual-or-multi-audio-with-no": "صدای دوگانه یا چندگانه بدون نام زبان؛ زبان‌های صدا هنگام وارد کردن بررسی می‌شوند",
+	"server.mediafiles.language-not-wanted": "زبان {language}: نامطلوب",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI یا DUAL ممکن است صدای {language} داشته باشد؛ رسانهٔ بررسی‌شده هنگام وارد کردن تصمیم می‌گیرد",
+	"server.mediafiles.no-language-in-the-name-assumed": "زبانی در نام نیست؛ زبان اصلی فرض شد",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "زبانی در نام نیست؛ زبان اصلی ({language}) فرض شد که مطلوب نیست",
+	"server.mediafiles.release-names-do-not-show-audio": "نام‌های انتشار صدای {language} را نشان نمی‌دهند؛ رسانهٔ بررسی‌شده هنگام وارد کردن تصمیم می‌گیرد",
+	"server.mediafiles.the-name-has-no-audio-which": "نام صدای {language} را که این نسخه لازم دارد ندارد"
 }

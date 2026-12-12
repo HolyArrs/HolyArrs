@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-es évek",
 	"server.suggest.80s": "80-as évek",
 	"server.suggest.90s": "90-es évek",
-	"server.suggest.90s-family": "90-es évek családi"
+	"server.suggest.90s-family": "90-es évek családi",
+	"server.mediafiles.is-the-original-language": "eredeti nyelv: {language}",
+	"server.mediafiles.is-wanted": "nyelv ({language}): kívánt",
+	"server.mediafiles.also-has-the-original-language": "az eredeti nyelvet is tartalmazza",
+	"server.mediafiles.dual-or-multi-audio-with-no": "kettős vagy több hangsáv megnevezett nyelv nélkül; a hangnyelveket importáláskor ellenőrizzük",
+	"server.mediafiles.language-not-wanted": "nyelv ({language}): nem kívánt",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "a MULTI vagy DUAL tartalmazhat hangot ezen a nyelven: {language}; importáláskor a vizsgált média dönt",
+	"server.mediafiles.no-language-in-the-name-assumed": "nincs nyelv a névben; az eredeti nyelvet feltételezzük",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "nincs nyelv a névben; az eredeti nyelvet ({language}) feltételezzük, ami nem kívánt",
+	"server.mediafiles.release-names-do-not-show-audio": "a kiadásnevek nem mutatnak hangot ezen a nyelven: {language}; importáláskor a vizsgált média dönt",
+	"server.mediafiles.the-name-has-no-audio-which": "a névben nincs hang ezen a nyelven: {language}, pedig ez a Változat igényli"
 }

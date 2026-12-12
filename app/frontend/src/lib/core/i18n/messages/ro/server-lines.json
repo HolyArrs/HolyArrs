@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Anii '70",
 	"server.suggest.80s": "Anii '80",
 	"server.suggest.90s": "Anii '90",
-	"server.suggest.90s-family": "Familie anii '90"
+	"server.suggest.90s-family": "Familie anii '90",
+	"server.mediafiles.is-the-original-language": "limba originală: {language}",
+	"server.mediafiles.is-wanted": "limba {language}: dorită",
+	"server.mediafiles.also-has-the-original-language": "are și limba originală",
+	"server.mediafiles.dual-or-multi-audio-with-no": "audio dublu sau multiplu fără limbă indicată; limbile audio se verifică la import",
+	"server.mediafiles.language-not-wanted": "limba {language}: nedorită",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI sau DUAL poate conține audio în {language}; fișierul verificat decide la import",
+	"server.mediafiles.no-language-in-the-name-assumed": "nicio limbă în nume; s-a presupus limba originală",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "nicio limbă în nume; s-a presupus limba originală ({language}), nedorită",
+	"server.mediafiles.release-names-do-not-show-audio": "numele lansărilor nu arată audio în {language}; fișierul verificat decide la import",
+	"server.mediafiles.the-name-has-no-audio-which": "numele nu are audio în {language}, de care are nevoie această Versiune"
 }

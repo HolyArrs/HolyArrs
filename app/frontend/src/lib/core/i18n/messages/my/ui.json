@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "ချန်ထားသည်",
 	"ui.awards.winner": "{award} ဆုရှင်",
 	"ui.awards.nominee": "{award} ဆန်ခါတင်",
+	"ui.awards.count": "{award} ဆု {n} ခု",
 	"ui.reviews.rating": "အဆင့်သတ်မှတ်ချက် {n} ခု",
 	"ui.reviews.ratings": "အဆင့်သတ်မှတ်ချက် {n} ခု"
 }

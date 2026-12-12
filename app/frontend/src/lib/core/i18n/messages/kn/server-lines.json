@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70ರ ದಶಕ",
 	"server.suggest.80s": "80ರ ದಶಕ",
 	"server.suggest.90s": "90ರ ದಶಕ",
-	"server.suggest.90s-family": "90ರ ದಶಕದ ಕುಟುಂಬ"
+	"server.suggest.90s-family": "90ರ ದಶಕದ ಕುಟುಂಬ",
+	"server.mediafiles.is-the-original-language": "{language} ಮೂಲ ಭಾಷೆ",
+	"server.mediafiles.is-wanted": "ಭಾಷೆ {language}: ಬೇಕು",
+	"server.mediafiles.also-has-the-original-language": "ಮೂಲ ಭಾಷೆಯೂ ಇದೆ",
+	"server.mediafiles.dual-or-multi-audio-with-no": "ಭಾಷೆಯ ಹೆಸರಿಲ್ಲದ ಡ್ಯುಯಲ್ ಅಥವಾ ಮಲ್ಟಿ ಆಡಿಯೋ; ಆಮದು ಮಾಡುವಾಗ ಆಡಿಯೋ ಭಾಷೆಗಳನ್ನು ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ",
+	"server.mediafiles.language-not-wanted": "ಭಾಷೆ {language}: ಬೇಡ",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ಅಥವಾ DUAL ನಲ್ಲಿ {language} ಆಡಿಯೋ ಇರಬಹುದು; ಆಮದು ಮಾಡುವಾಗ ಪರಿಶೀಲಿಸಿದ ಮೀಡಿಯಾ ನಿರ್ಧರಿಸುತ್ತದೆ",
+	"server.mediafiles.no-language-in-the-name-assumed": "ಹೆಸರಿನಲ್ಲಿ ಭಾಷೆ ಇಲ್ಲ; ಮೂಲ ಭಾಷೆ ಎಂದು ಊಹಿಸಲಾಗಿದೆ",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "ಹೆಸರಿನಲ್ಲಿ ಭಾಷೆ ಇಲ್ಲ; ಮೂಲ ಭಾಷೆ ({language}) ಎಂದು ಊಹಿಸಲಾಗಿದೆ, ಅದು ಬೇಡ",
+	"server.mediafiles.release-names-do-not-show-audio": "ಬಿಡುಗಡೆ ಹೆಸರುಗಳು {language} ಆಡಿಯೋ ತೋರಿಸುವುದಿಲ್ಲ; ಆಮದು ಮಾಡುವಾಗ ಪರಿಶೀಲಿಸಿದ ಮೀಡಿಯಾ ನಿರ್ಧರಿಸುತ್ತದೆ",
+	"server.mediafiles.the-name-has-no-audio-which": "ಈ ಆವೃತ್ತಿಗೆ ಬೇಕಾದ {language} ಆಡಿಯೋ ಹೆಸರಿನಲ್ಲಿ ಇಲ್ಲ"
 }

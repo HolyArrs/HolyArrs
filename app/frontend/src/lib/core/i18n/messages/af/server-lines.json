@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70's",
 	"server.suggest.80s": "80's",
 	"server.suggest.90s": "90's",
-	"server.suggest.90s-family": "90's gesin"
+	"server.suggest.90s-family": "90's gesin",
+	"server.mediafiles.is-the-original-language": "{language} is die oorspronklike taal",
+	"server.mediafiles.is-wanted": "taal {language}: gewens",
+	"server.mediafiles.also-has-the-original-language": "het ook die oorspronklike taal",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dubbel- of multi-klank sonder 'n taal genoem; klanktale word by invoer nagegaan",
+	"server.mediafiles.language-not-wanted": "taal {language}: nie gewens nie",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI of DUAL kan {language}-klank bevat; die nagegaande media besluit by invoer",
+	"server.mediafiles.no-language-in-the-name-assumed": "geen taal in die naam nie; oorspronklike taal aangeneem",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "geen taal in die naam nie; oorspronklike taal ({language}) aangeneem, nie gewens nie",
+	"server.mediafiles.release-names-do-not-show-audio": "vrystellingname wys nie {language}-klank nie; die nagegaande media besluit by invoer",
+	"server.mediafiles.the-name-has-no-audio-which": "die naam het geen {language}-klank nie, wat hierdie Weergawe nodig het"
 }

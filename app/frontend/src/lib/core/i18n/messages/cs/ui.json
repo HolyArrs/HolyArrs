@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "vyřazeno",
 	"ui.awards.winner": "Vítěz {award}",
 	"ui.awards.nominee": "Nominace {award}",
+	"ui.awards.count": "{n}× {award}",
 	"ui.reviews.rating": "{n} hodnocení",
 	"ui.reviews.ratings": "{n} hodnocení"
 }

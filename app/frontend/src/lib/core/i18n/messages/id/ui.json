@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "dikecualikan",
 	"ui.awards.winner": "Pemenang {award}",
 	"ui.awards.nominee": "Nomine {award}",
+	"ui.awards.count": "{n} {award}",
 	"ui.reviews.rating": "{n} penilaian",
 	"ui.reviews.ratings": "{n} penilaian"
 }

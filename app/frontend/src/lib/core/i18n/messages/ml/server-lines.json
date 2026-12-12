@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-കൾ",
 	"server.suggest.80s": "80-കൾ",
 	"server.suggest.90s": "90-കൾ",
-	"server.suggest.90s-family": "90-കളിലെ കുടുംബ ചിത്രങ്ങൾ"
+	"server.suggest.90s-family": "90-കളിലെ കുടുംബ ചിത്രങ്ങൾ",
+	"server.mediafiles.is-the-original-language": "{language} ആണ് മൂല ഭാഷ",
+	"server.mediafiles.is-wanted": "ഭാഷ {language}: വേണം",
+	"server.mediafiles.also-has-the-original-language": "മൂല ഭാഷയും ഉണ്ട്",
+	"server.mediafiles.dual-or-multi-audio-with-no": "ഭാഷ പറയാത്ത ഡ്യുവൽ അല്ലെങ്കിൽ മൾട്ടി ഓഡിയോ; ഇംപോർട്ടിൽ ഓഡിയോ ഭാഷകൾ പരിശോധിക്കും",
+	"server.mediafiles.language-not-wanted": "ഭാഷ {language}: വേണ്ട",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI അല്ലെങ്കിൽ DUAL ൽ {language} ഓഡിയോ ഉണ്ടാകാം; ഇംപോർട്ടിൽ പരിശോധിച്ച മീഡിയ തീരുമാനിക്കും",
+	"server.mediafiles.no-language-in-the-name-assumed": "പേരിൽ ഭാഷയില്ല; മൂല ഭാഷ എന്ന് കരുതി",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "പേരിൽ ഭാഷയില്ല; മൂല ഭാഷ ({language}) എന്ന് കരുതി, അത് വേണ്ട",
+	"server.mediafiles.release-names-do-not-show-audio": "റിലീസ് പേരുകൾ {language} ഓഡിയോ കാണിക്കുന്നില്ല; ഇംപോർട്ടിൽ പരിശോധിച്ച മീഡിയ തീരുമാനിക്കും",
+	"server.mediafiles.the-name-has-no-audio-which": "ഈ പതിപ്പിന് വേണ്ട {language} ഓഡിയോ പേരിൽ ഇല്ല"
 }

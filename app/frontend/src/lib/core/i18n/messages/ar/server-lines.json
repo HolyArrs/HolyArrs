@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "السبعينيات",
 	"server.suggest.80s": "الثمانينيات",
 	"server.suggest.90s": "التسعينيات",
-	"server.suggest.90s-family": "عائلية من التسعينيات"
+	"server.suggest.90s-family": "عائلية من التسعينيات",
+	"server.mediafiles.is-the-original-language": "{language} هي اللغة الأصلية",
+	"server.mediafiles.is-wanted": "اللغة {language}: مطلوبة",
+	"server.mediafiles.also-has-the-original-language": "يتضمن اللغة الأصلية أيضًا",
+	"server.mediafiles.dual-or-multi-audio-with-no": "صوت مزدوج أو متعدد دون ذكر لغة؛ تُفحص لغات الصوت عند الاستيراد",
+	"server.mediafiles.language-not-wanted": "اللغة {language}: غير مطلوبة",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "قد يحتوي MULTI أو DUAL على صوت {language}؛ تحسم الوسائط المفحوصة الأمر عند الاستيراد",
+	"server.mediafiles.no-language-in-the-name-assumed": "لا لغة في الاسم؛ افتُرضت اللغة الأصلية",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "لا لغة في الاسم؛ افتُرضت اللغة الأصلية ({language})، وهي غير مطلوبة",
+	"server.mediafiles.release-names-do-not-show-audio": "أسماء الإصدارات لا تُظهر صوت {language}؛ تحسم الوسائط المفحوصة الأمر عند الاستيراد",
+	"server.mediafiles.the-name-has-no-audio-which": "الاسم لا يتضمن صوت {language} الذي تحتاجه هذه النسخة"
 }

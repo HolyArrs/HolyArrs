@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-yillar",
 	"server.suggest.80s": "80-yillar",
 	"server.suggest.90s": "90-yillar",
-	"server.suggest.90s-family": "90-yillar oilaviy"
+	"server.suggest.90s-family": "90-yillar oilaviy",
+	"server.mediafiles.is-the-original-language": "asl til: {language}",
+	"server.mediafiles.is-wanted": "til {language}: kerak",
+	"server.mediafiles.also-has-the-original-language": "asl til ham bor",
+	"server.mediafiles.dual-or-multi-audio-with-no": "til ko‘rsatilmagan ikki yoki ko‘p ovozli; ovoz tillari import paytida tekshiriladi",
+	"server.mediafiles.language-not-wanted": "til {language}: kerak emas",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI yoki DUAL ichida {language} ovozi bo‘lishi mumkin; import paytida tekshirilgan media hal qiladi",
+	"server.mediafiles.no-language-in-the-name-assumed": "nomda til yo‘q; asl til deb olindi",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "nomda til yo‘q; asl til ({language}) deb olindi, kerak emas",
+	"server.mediafiles.release-names-do-not-show-audio": "chiqarilish nomlari {language} ovozini ko‘rsatmaydi; import paytida tekshirilgan media hal qiladi",
+	"server.mediafiles.the-name-has-no-audio-which": "nomda bu Versiyaga kerak bo‘lgan {language} ovozi yo‘q"
 }

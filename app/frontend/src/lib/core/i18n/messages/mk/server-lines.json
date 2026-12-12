@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-ти",
 	"server.suggest.80s": "80-ти",
 	"server.suggest.90s": "90-ти",
-	"server.suggest.90s-family": "Семејни од 90-тите"
+	"server.suggest.90s-family": "Семејни од 90-тите",
+	"server.mediafiles.is-the-original-language": "{language} е оригиналниот јазик",
+	"server.mediafiles.is-wanted": "јазик {language}: посакуван",
+	"server.mediafiles.also-has-the-original-language": "го има и оригиналниот јазик",
+	"server.mediafiles.dual-or-multi-audio-with-no": "двоен или повеќекратен звук без наведен јазик; јазиците на звукот се проверуваат при увоз",
+	"server.mediafiles.language-not-wanted": "јазик {language}: непосакуван",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI или DUAL може да содржи звук на {language}; прегледаните медиуми одлучуваат при увоз",
+	"server.mediafiles.no-language-in-the-name-assumed": "нема јазик во името; претпоставен оригиналниот јазик",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "нема јазик во името; претпоставен оригиналниот јазик ({language}), непосакуван",
+	"server.mediafiles.release-names-do-not-show-audio": "имињата на изданијата не покажуваат звук на {language}; прегледаните медиуми одлучуваат при увоз",
+	"server.mediafiles.the-name-has-no-audio-which": "името нема звук на {language}, кој оваа Верзија го бара"
 }

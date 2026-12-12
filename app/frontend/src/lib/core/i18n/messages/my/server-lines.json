@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "၇၀ ခုနှစ်များ",
 	"server.suggest.80s": "၈၀ ခုနှစ်များ",
 	"server.suggest.90s": "၉၀ ခုနှစ်များ",
-	"server.suggest.90s-family": "၉၀ ခုနှစ် မိသားစု"
+	"server.suggest.90s-family": "၉၀ ခုနှစ် မိသားစု",
+	"server.mediafiles.is-the-original-language": "{language} သည် မူရင်းဘာသာစကားဖြစ်သည်",
+	"server.mediafiles.is-wanted": "ဘာသာစကား {language}: လိုချင်သည်",
+	"server.mediafiles.also-has-the-original-language": "မူရင်းဘာသာစကားလည်း ပါသည်",
+	"server.mediafiles.dual-or-multi-audio-with-no": "ဘာသာစကား မဖော်ပြထားသော dual သို့မဟုတ် multi အသံ; တင်သွင်းချိန်တွင် အသံဘာသာစကားများကို စစ်ဆေးသည်",
+	"server.mediafiles.language-not-wanted": "ဘာသာစကား {language}: မလိုချင်ပါ",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI သို့မဟုတ် DUAL တွင် {language} အသံ ပါနိုင်သည်; တင်သွင်းချိန်တွင် စစ်ဆေးထားသော မီဒီယာက ဆုံးဖြတ်သည်",
+	"server.mediafiles.no-language-in-the-name-assumed": "အမည်တွင် ဘာသာစကား မပါ; မူရင်းဘာသာစကားဟု ယူဆသည်",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "အမည်တွင် ဘာသာစကား မပါ; မူရင်းဘာသာစကား ({language}) ဟု ယူဆသည်၊ မလိုချင်ပါ",
+	"server.mediafiles.release-names-do-not-show-audio": "Release အမည်များတွင် {language} အသံ မပြပါ; တင်သွင်းချိန်တွင် စစ်ဆေးထားသော မီဒီယာက ဆုံးဖြတ်သည်",
+	"server.mediafiles.the-name-has-no-audio-which": "ဤ Version လိုအပ်သော {language} အသံ အမည်တွင် မပါပါ"
 }

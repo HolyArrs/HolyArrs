@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "ទសវត្សរ៍ 70",
 	"server.suggest.80s": "ទសវត្សរ៍ 80",
 	"server.suggest.90s": "ទសវត្សរ៍ 90",
-	"server.suggest.90s-family": "គ្រួសារទសវត្សរ៍ 90"
+	"server.suggest.90s-family": "គ្រួសារទសវត្សរ៍ 90",
+	"server.mediafiles.is-the-original-language": "{language} ជាភាសាដើម",
+	"server.mediafiles.is-wanted": "ភាសា {language}៖ ចង់បាន",
+	"server.mediafiles.also-has-the-original-language": "មានភាសាដើមផងដែរ",
+	"server.mediafiles.dual-or-multi-audio-with-no": "សំឡេងពីរ ឬច្រើនដោយគ្មានឈ្មោះភាសា; ភាសាសំឡេងត្រូវពិនិត្យពេលនាំចូល",
+	"server.mediafiles.language-not-wanted": "ភាសា {language}៖ មិនចង់បាន",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ឬ DUAL អាចមានសំឡេង {language}; មេឌៀដែលបានពិនិត្យសម្រេចពេលនាំចូល",
+	"server.mediafiles.no-language-in-the-name-assumed": "គ្មានភាសាក្នុងឈ្មោះ; សន្មតថាជាភាសាដើម",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "គ្មានភាសាក្នុងឈ្មោះ; សន្មតថាជាភាសាដើម ({language}) ដែលមិនចង់បាន",
+	"server.mediafiles.release-names-do-not-show-audio": "ឈ្មោះ Release មិនបង្ហាញសំឡេង {language}; មេឌៀដែលបានពិនិត្យសម្រេចពេលនាំចូល",
+	"server.mediafiles.the-name-has-no-audio-which": "ឈ្មោះគ្មានសំឡេង {language} ដែល Version នេះត្រូវការ"
 }

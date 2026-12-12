@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "kushiywe ngaphandle",
 	"ui.awards.winner": "Owine i-{award}",
 	"ui.awards.nominee": "Ophakanyiselwe i-{award}",
+	"ui.awards.count": "imiklomelo ye-{award} engu-{n}",
 	"ui.reviews.rating": "Isilinganiso esingu-{n}",
 	"ui.reviews.ratings": "Izilinganiso ezingu-{n}"
 }

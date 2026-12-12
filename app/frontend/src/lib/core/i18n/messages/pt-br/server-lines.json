@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Anos 70",
 	"server.suggest.80s": "Anos 80",
 	"server.suggest.90s": "Anos 90",
-	"server.suggest.90s-family": "Família anos 90"
+	"server.suggest.90s-family": "Família anos 90",
+	"server.mediafiles.is-the-original-language": "idioma original: {language}",
+	"server.mediafiles.is-wanted": "idioma {language}: desejado",
+	"server.mediafiles.also-has-the-original-language": "também tem o idioma original",
+	"server.mediafiles.dual-or-multi-audio-with-no": "áudio dual ou múltiplo sem idioma indicado; os idiomas do áudio são verificados ao importar",
+	"server.mediafiles.language-not-wanted": "idioma {language}: não desejado",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ou DUAL pode conter áudio em {language}; a mídia inspecionada decide ao importar",
+	"server.mediafiles.no-language-in-the-name-assumed": "sem idioma no nome; assumido o idioma original",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "sem idioma no nome; assumido o idioma original ({language}), não desejado",
+	"server.mediafiles.release-names-do-not-show-audio": "os nomes de lançamento não mostram áudio em {language}; a mídia inspecionada decide ao importar",
+	"server.mediafiles.the-name-has-no-audio-which": "o nome não tem áudio em {language}, que esta Versão precisa"
 }

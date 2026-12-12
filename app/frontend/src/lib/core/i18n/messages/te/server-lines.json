@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70లు",
 	"server.suggest.80s": "80లు",
 	"server.suggest.90s": "90లు",
-	"server.suggest.90s-family": "90ల కుటుంబ చిత్రాలు"
+	"server.suggest.90s-family": "90ల కుటుంబ చిత్రాలు",
+	"server.mediafiles.is-the-original-language": "{language} అసలు భాష",
+	"server.mediafiles.is-wanted": "భాష {language}: కావాలి",
+	"server.mediafiles.also-has-the-original-language": "అసలు భాష కూడా ఉంది",
+	"server.mediafiles.dual-or-multi-audio-with-no": "భాష పేరు లేని డ్యూయల్ లేదా మల్టీ ఆడియో; దిగుమతి సమయంలో ఆడియో భాషలు తనిఖీ చేయబడతాయి",
+	"server.mediafiles.language-not-wanted": "భాష {language}: వద్దు",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI లేదా DUAL లో {language} ఆడియో ఉండవచ్చు; దిగుమతి సమయంలో తనిఖీ చేసిన మీడియా నిర్ణయిస్తుంది",
+	"server.mediafiles.no-language-in-the-name-assumed": "పేరులో భాష లేదు; అసలు భాషగా భావించబడింది",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "పేరులో భాష లేదు; అసలు భాష ({language})గా భావించబడింది, అది వద్దు",
+	"server.mediafiles.release-names-do-not-show-audio": "విడుదల పేర్లు {language} ఆడియోను చూపవు; దిగుమతి సమయంలో తనిఖీ చేసిన మీడియా నిర్ణయిస్తుంది",
+	"server.mediafiles.the-name-has-no-audio-which": "ఈ వెర్షన్‌కు కావాల్సిన {language} ఆడియో పేరులో లేదు"
 }

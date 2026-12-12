@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "ยุค 70",
 	"server.suggest.80s": "ยุค 80",
 	"server.suggest.90s": "ยุค 90",
-	"server.suggest.90s-family": "ครอบครัวยุค 90"
+	"server.suggest.90s-family": "ครอบครัวยุค 90",
+	"server.mediafiles.is-the-original-language": "{language} เป็นภาษาต้นฉบับ",
+	"server.mediafiles.is-wanted": "ภาษา{language}: ต้องการ",
+	"server.mediafiles.also-has-the-original-language": "มีภาษาต้นฉบับด้วย",
+	"server.mediafiles.dual-or-multi-audio-with-no": "เสียงคู่หรือหลายเสียงโดยไม่ระบุภาษา จะตรวจภาษาเสียงตอนนำเข้า",
+	"server.mediafiles.language-not-wanted": "ภาษา{language}: ไม่ต้องการ",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI หรือ DUAL อาจมีเสียง{language} สื่อที่ตรวจแล้วจะตัดสินตอนนำเข้า",
+	"server.mediafiles.no-language-in-the-name-assumed": "ไม่มีภาษาในชื่อ ถือว่าเป็นภาษาต้นฉบับ",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "ไม่มีภาษาในชื่อ ถือว่าเป็นภาษาต้นฉบับ ({language}) ซึ่งไม่ต้องการ",
+	"server.mediafiles.release-names-do-not-show-audio": "ชื่อรีลีสไม่แสดงเสียง{language} สื่อที่ตรวจแล้วจะตัดสินตอนนำเข้า",
+	"server.mediafiles.the-name-has-no-audio-which": "ชื่อไม่มีเสียง{language} ที่เวอร์ชันนี้ต้องการ"
 }

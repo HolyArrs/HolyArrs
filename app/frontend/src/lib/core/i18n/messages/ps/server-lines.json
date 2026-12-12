@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "۷۰مې لسیزه",
 	"server.suggest.80s": "۸۰مې لسیزه",
 	"server.suggest.90s": "۹۰مې لسیزه",
-	"server.suggest.90s-family": "د ۹۰مې لسیزې کورنۍ"
+	"server.suggest.90s-family": "د ۹۰مې لسیزې کورنۍ",
+	"server.mediafiles.is-the-original-language": "{language} اصلي ژبه ده",
+	"server.mediafiles.is-wanted": "ژبه {language}: غوښتل شوې",
+	"server.mediafiles.also-has-the-original-language": "اصلي ژبه هم لري",
+	"server.mediafiles.dual-or-multi-audio-with-no": "دوه ګونی یا څو ګونی غږ پرته له ژبې نوم؛ د غږ ژبې د واردولو پر مهال کتل کېږي",
+	"server.mediafiles.language-not-wanted": "ژبه {language}: نه غوښتل کېږي",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI یا DUAL کې ښايي {language} غږ وي؛ د واردولو پر مهال کتل شوې رسنۍ پرېکړه کوي",
+	"server.mediafiles.no-language-in-the-name-assumed": "په نوم کې ژبه نشته؛ اصلي ژبه ګڼل شوې",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "په نوم کې ژبه نشته؛ اصلي ژبه ({language}) ګڼل شوې، نه غوښتل کېږي",
+	"server.mediafiles.release-names-do-not-show-audio": "د Release نومونه {language} غږ نه ښيي؛ د واردولو پر مهال کتل شوې رسنۍ پرېکړه کوي",
+	"server.mediafiles.the-name-has-no-audio-which": "نوم هغه {language} غږ نه لري چې دا Version ورته اړتیا لري"
 }

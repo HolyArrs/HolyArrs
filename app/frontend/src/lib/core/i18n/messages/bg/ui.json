@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "изключен",
 	"ui.awards.winner": "Носител на {award}",
 	"ui.awards.nominee": "Номинация за {award}",
+	"ui.awards.count": "{n} награди {award}",
 	"ui.reviews.rating": "{n} оценка",
 	"ui.reviews.ratings": "{n} оценки"
 }

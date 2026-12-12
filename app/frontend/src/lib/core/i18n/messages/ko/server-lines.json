@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70년대",
 	"server.suggest.80s": "80년대",
 	"server.suggest.90s": "90년대",
-	"server.suggest.90s-family": "90년대 가족"
+	"server.suggest.90s-family": "90년대 가족",
+	"server.mediafiles.is-the-original-language": "{language}: 원어",
+	"server.mediafiles.is-wanted": "언어 {language}: 원함",
+	"server.mediafiles.also-has-the-original-language": "원어도 포함",
+	"server.mediafiles.dual-or-multi-audio-with-no": "언어 표시 없는 이중/다중 오디오, 오디오 언어는 가져올 때 확인",
+	"server.mediafiles.language-not-wanted": "언어 {language}: 원하지 않음",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI 또는 DUAL에 {language} 오디오가 있을 수 있음, 가져올 때 검사한 미디어로 결정",
+	"server.mediafiles.no-language-in-the-name-assumed": "이름에 언어 없음, 원어로 간주",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "이름에 언어 없음, 원어({language})로 간주했지만 원하지 않음",
+	"server.mediafiles.release-names-do-not-show-audio": "릴리스 이름에 {language} 오디오 표시 없음, 가져올 때 검사한 미디어로 결정",
+	"server.mediafiles.the-name-has-no-audio-which": "이 버전에 필요한 {language} 오디오가 이름에 없음"
 }

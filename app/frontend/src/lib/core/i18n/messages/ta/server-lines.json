@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70கள்",
 	"server.suggest.80s": "80கள்",
 	"server.suggest.90s": "90கள்",
-	"server.suggest.90s-family": "90களின் குடும்பம்"
+	"server.suggest.90s-family": "90களின் குடும்பம்",
+	"server.mediafiles.is-the-original-language": "{language} மூல மொழி",
+	"server.mediafiles.is-wanted": "மொழி {language}: வேண்டும்",
+	"server.mediafiles.also-has-the-original-language": "மூல மொழியும் உள்ளது",
+	"server.mediafiles.dual-or-multi-audio-with-no": "மொழி குறிப்பிடாத இரட்டை அல்லது பல ஆடியோ; இறக்குமதியின்போது ஆடியோ மொழிகள் சரிபார்க்கப்படும்",
+	"server.mediafiles.language-not-wanted": "மொழி {language}: வேண்டாம்",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI அல்லது DUAL இல் {language} ஆடியோ இருக்கலாம்; இறக்குமதியின்போது சரிபார்த்த மீடியா முடிவு செய்யும்",
+	"server.mediafiles.no-language-in-the-name-assumed": "பெயரில் மொழி இல்லை; மூல மொழி என்று கருதப்பட்டது",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "பெயரில் மொழி இல்லை; மூல மொழி ({language}) என்று கருதப்பட்டது, வேண்டாம்",
+	"server.mediafiles.release-names-do-not-show-audio": "வெளியீட்டுப் பெயர்கள் {language} ஆடியோவைக் காட்டவில்லை; இறக்குமதியின்போது சரிபார்த்த மீடியா முடிவு செய்யும்",
+	"server.mediafiles.the-name-has-no-audio-which": "இந்தப் பதிப்புக்குத் தேவையான {language} ஆடியோ பெயரில் இல்லை"
 }

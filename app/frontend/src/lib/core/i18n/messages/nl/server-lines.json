@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Jaren 70",
 	"server.suggest.80s": "Jaren 80",
 	"server.suggest.90s": "Jaren 90",
-	"server.suggest.90s-family": "Jaren 90 familie"
+	"server.suggest.90s-family": "Familie, jaren 90",
+	"server.mediafiles.is-the-original-language": "originele taal: {language}",
+	"server.mediafiles.is-wanted": "taal {language}: gewenst",
+	"server.mediafiles.also-has-the-original-language": "heeft ook de originele taal",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dubbele of meervoudige audio zonder genoemde taal; audiotalen worden bij import gecontroleerd",
+	"server.mediafiles.language-not-wanted": "taal {language}: niet gewenst",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI of DUAL kan audio in het {language} bevatten; de gecontroleerde media beslissen bij import",
+	"server.mediafiles.no-language-in-the-name-assumed": "geen taal in de naam; originele taal aangenomen",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "geen taal in de naam; originele taal ({language}) aangenomen, niet gewenst",
+	"server.mediafiles.release-names-do-not-show-audio": "releasenamen tonen geen audio in het {language}; de gecontroleerde media beslissen bij import",
+	"server.mediafiles.the-name-has-no-audio-which": "de naam heeft geen audio in het {language}, die deze variant nodig heeft"
 }

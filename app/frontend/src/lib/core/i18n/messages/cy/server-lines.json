@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Y 70au",
 	"server.suggest.80s": "Yr 80au",
 	"server.suggest.90s": "Y 90au",
-	"server.suggest.90s-family": "Teulu'r 90au"
+	"server.suggest.90s-family": "Teulu'r 90au",
+	"server.mediafiles.is-the-original-language": "{language} yw'r iaith wreiddiol",
+	"server.mediafiles.is-wanted": "iaith {language}: yn eisiau",
+	"server.mediafiles.also-has-the-original-language": "mae ganddo'r iaith wreiddiol hefyd",
+	"server.mediafiles.dual-or-multi-audio-with-no": "sain ddeuol neu aml heb enwi iaith; caiff ieithoedd sain eu gwirio wrth fewnforio",
+	"server.mediafiles.language-not-wanted": "iaith {language}: dim eisiau",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "gall MULTI neu DUAL gynnwys sain {language}; y cyfryngau a archwilir sy'n penderfynu wrth fewnforio",
+	"server.mediafiles.no-language-in-the-name-assumed": "dim iaith yn yr enw; tybiwyd yr iaith wreiddiol",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "dim iaith yn yr enw; tybiwyd yr iaith wreiddiol ({language}), dim eisiau",
+	"server.mediafiles.release-names-do-not-show-audio": "nid yw enwau rhyddhau yn dangos sain {language}; y cyfryngau a archwilir sy'n penderfynu wrth fewnforio",
+	"server.mediafiles.the-name-has-no-audio-which": "nid oes sain {language} yn yr enw, sydd ei hangen ar y Fersiwn hon"
 }

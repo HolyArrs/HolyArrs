@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70ndad",
 	"server.suggest.80s": "80ndad",
 	"server.suggest.90s": "90ndad",
-	"server.suggest.90s-family": "90ndate pere"
+	"server.suggest.90s-family": "90ndate pere",
+	"server.mediafiles.is-the-original-language": "{language} on originaalkeel",
+	"server.mediafiles.is-wanted": "keel {language}: soovitud",
+	"server.mediafiles.also-has-the-original-language": "sisaldab ka originaalkeelt",
+	"server.mediafiles.dual-or-multi-audio-with-no": "kahe- või mitmekeelne heli ilma keelt nimetamata; helikeeled kontrollitakse importimisel",
+	"server.mediafiles.language-not-wanted": "keel {language}: soovimatu",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI või DUAL võib sisaldada heli keeles {language}; kontrollitud meedia otsustab importimisel",
+	"server.mediafiles.no-language-in-the-name-assumed": "nimes pole keelt; eeldatakse originaalkeelt",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "nimes pole keelt; eeldatakse originaalkeelt ({language}), mis pole soovitud",
+	"server.mediafiles.release-names-do-not-show-audio": "väljalaske nimed ei näita heli keeles {language}; kontrollitud meedia otsustab importimisel",
+	"server.mediafiles.the-name-has-no-audio-which": "nimes pole heli keeles {language}, mida see versioon vajab"
 }

@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-talet",
 	"server.suggest.80s": "80-talet",
 	"server.suggest.90s": "90-talet",
-	"server.suggest.90s-family": "90-talsfamilj"
+	"server.suggest.90s-family": "90-talsfamilj",
+	"server.mediafiles.is-the-original-language": "originalspråk: {language}",
+	"server.mediafiles.is-wanted": "språk {language}: önskat",
+	"server.mediafiles.also-has-the-original-language": "har även originalspråket",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dubbel- eller multiljud utan angivet språk; ljudspråk kontrolleras vid import",
+	"server.mediafiles.language-not-wanted": "språk {language}: inte önskat",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI eller DUAL kan innehålla ljud på {language}; den granskade median avgör vid import",
+	"server.mediafiles.no-language-in-the-name-assumed": "inget språk i namnet; originalspråket antas",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "inget språk i namnet; originalspråket ({language}) antas, inte önskat",
+	"server.mediafiles.release-names-do-not-show-audio": "releasenamn visar inte ljud på {language}; den granskade median avgör vid import",
+	"server.mediafiles.the-name-has-no-audio-which": "namnet har inget ljud på {language}, som den här versionen behöver"
 }

@@ -243,6 +243,13 @@ for (const line of ['plugin not running', 'the plugin gave {n} watch history row
 for (const line of ['{name}-E{episode}, {n} episodes', '{names} ({n} episodes)', '{n} tracks', '{count} discs, {n} tracks']) handLines[line] = 'downloads';
 // suggest fresh.go: a card's strip whose words are put together at run time.
 for (const line of ['Coming {day}', 'Premieres {date}', 'Season {season} coming', '70s', '80s', '90s', '2000s', '2010s', '90s family']) handLines[line] = 'suggest';
+// mediafiles judge_steps.go and sources copy_choices.go: a Release's audio language reasons; {language} is the English
+// name LanguageName gives, which server-words.ts shows in the picked language.
+for (const line of ['{language} is wanted', '{language} is the original language', 'language {language} not wanted',
+	'no language in the name; assumed the original language, {language}, not wanted', 'no language in the name; assumed the original language',
+	'dual or multi audio with no language named; audio languages get checked at import', 'also has the original language',
+	'Release names do not show {language} audio; inspected media decides at import', 'MULTI or DUAL may hold {language} audio; inspected media decides at import',
+	'the name has no {language} audio, which this Version needs']) handLines[line] = 'mediafiles';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).
 const display = /(accounts[\\/]events|discover[\\/](home|explore_np|title_view)|shows[\\/]episode_labels|requests[\\/](episodes|follows\w*|reports)|health[\\/](health|routes_settings_status)|migrate[\\/]plan_\w+|metadata[\\/]moods)\.go$/;
 

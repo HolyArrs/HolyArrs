@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70年代",
 	"server.suggest.80s": "80年代",
 	"server.suggest.90s": "90年代",
-	"server.suggest.90s-family": "90年代ファミリー"
+	"server.suggest.90s-family": "90年代ファミリー",
+	"server.mediafiles.is-the-original-language": "{language}がオリジナル言語です",
+	"server.mediafiles.is-wanted": "言語「{language}」: 希望",
+	"server.mediafiles.also-has-the-original-language": "オリジナル言語も含む",
+	"server.mediafiles.dual-or-multi-audio-with-no": "言語名のないデュアル/マルチ音声。音声言語はインポート時に確認します",
+	"server.mediafiles.language-not-wanted": "言語「{language}」: 不要",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI または DUAL に{language}音声が含まれる可能性があります。インポート時に確認したメディアで判断します",
+	"server.mediafiles.no-language-in-the-name-assumed": "名前に言語なし。オリジナル言語とみなしました",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "名前に言語なし。オリジナル言語({language})とみなしましたが、不要です",
+	"server.mediafiles.release-names-do-not-show-audio": "リリース名に{language}音声が示されていません。インポート時に確認したメディアで判断します",
+	"server.mediafiles.the-name-has-no-audio-which": "このバージョンに必要な{language}音声が名前にありません"
 }

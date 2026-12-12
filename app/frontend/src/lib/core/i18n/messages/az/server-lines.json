@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-ci illər",
 	"server.suggest.80s": "80-ci illər",
 	"server.suggest.90s": "90-cı illər",
-	"server.suggest.90s-family": "90-ların ailə filmləri"
+	"server.suggest.90s-family": "90-ların ailə filmləri",
+	"server.mediafiles.is-the-original-language": "{language} orijinal dildir",
+	"server.mediafiles.is-wanted": "dil {language}: istənilir",
+	"server.mediafiles.also-has-the-original-language": "orijinal dil də var",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dil göstərilməyən ikili və ya çoxlu səs; səs dilləri idxal zamanı yoxlanılır",
+	"server.mediafiles.language-not-wanted": "dil {language}: istənilmir",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI və ya DUAL {language} səsi saxlaya bilər; idxal zamanı yoxlanılan media qərar verir",
+	"server.mediafiles.no-language-in-the-name-assumed": "adda dil yoxdur; orijinal dil qəbul edildi",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "adda dil yoxdur; orijinal dil ({language}) qəbul edildi, istənilmir",
+	"server.mediafiles.release-names-do-not-show-audio": "buraxılış adları {language} səsini göstərmir; idxal zamanı yoxlanılan media qərar verir",
+	"server.mediafiles.the-name-has-no-audio-which": "adda bu Versiyanın tələb etdiyi {language} səsi yoxdur"
 }

@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-luku",
 	"server.suggest.80s": "80-luku",
 	"server.suggest.90s": "90-luku",
-	"server.suggest.90s-family": "90-luvun perhe"
+	"server.suggest.90s-family": "90-luvun perhe",
+	"server.mediafiles.is-the-original-language": "alkuperäinen kieli: {language}",
+	"server.mediafiles.is-wanted": "kieli {language}: toivottu",
+	"server.mediafiles.also-has-the-original-language": "sisältää myös alkuperäisen kielen",
+	"server.mediafiles.dual-or-multi-audio-with-no": "kaksois- tai moniääni ilman mainittua kieltä; äänikielet tarkistetaan tuonnissa",
+	"server.mediafiles.language-not-wanted": "kieli {language}: ei toivottu",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI tai DUAL voi sisältää ääntä kielellä {language}; tarkistettu media ratkaisee tuonnissa",
+	"server.mediafiles.no-language-in-the-name-assumed": "nimessä ei ole kieltä; oletetaan alkuperäinen kieli",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "nimessä ei ole kieltä; oletetaan alkuperäinen kieli ({language}), jota ei toivota",
+	"server.mediafiles.release-names-do-not-show-audio": "julkaisujen nimet eivät näytä ääntä kielellä {language}; tarkistettu media ratkaisee tuonnissa",
+	"server.mediafiles.the-name-has-no-audio-which": "nimessä ei ole ääntä kielellä {language}, jota tämä versio tarvitsee"
 }

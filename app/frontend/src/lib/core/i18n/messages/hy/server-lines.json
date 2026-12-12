@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-ականներ",
 	"server.suggest.80s": "80-ականներ",
 	"server.suggest.90s": "90-ականներ",
-	"server.suggest.90s-family": "90-ականների ընտանեկան"
+	"server.suggest.90s-family": "90-ականների ընտանեկան",
+	"server.mediafiles.is-the-original-language": "{language} բնօրինակ լեզուն է",
+	"server.mediafiles.is-wanted": "լեզու {language}՝ ցանկալի",
+	"server.mediafiles.also-has-the-original-language": "ունի նաև բնօրինակ լեզուն",
+	"server.mediafiles.dual-or-multi-audio-with-no": "կրկնակի կամ բազմակի ձայն՝ առանց լեզվի նշման. ձայնի լեզուները ստուգվում են ներմուծելիս",
+	"server.mediafiles.language-not-wanted": "լեզու {language}՝ անցանկալի",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI կամ DUAL-ը կարող է պարունակել {language} ձայն. ներմուծելիս որոշում է ստուգված մեդիան",
+	"server.mediafiles.no-language-in-the-name-assumed": "անվանման մեջ լեզու չկա. ենթադրվել է բնօրինակ լեզուն",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "անվանման մեջ լեզու չկա. ենթադրվել է բնօրինակ լեզուն ({language}), անցանկալի",
+	"server.mediafiles.release-names-do-not-show-audio": "թողարկումների անունները {language} ձայն ցույց չեն տալիս. ներմուծելիս որոշում է ստուգված մեդիան",
+	"server.mediafiles.the-name-has-no-audio-which": "անվանման մեջ չկա {language} ձայն, որն անհրաժեշտ է այս Տարբերակին"
 }

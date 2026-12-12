@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70-იანები",
 	"server.suggest.80s": "80-იანები",
 	"server.suggest.90s": "90-იანები",
-	"server.suggest.90s-family": "90-იანების საოჯახო"
+	"server.suggest.90s-family": "90-იანების საოჯახო",
+	"server.mediafiles.is-the-original-language": "{language} ორიგინალი ენაა",
+	"server.mediafiles.is-wanted": "ენა {language}: სასურველია",
+	"server.mediafiles.also-has-the-original-language": "ორიგინალი ენაც აქვს",
+	"server.mediafiles.dual-or-multi-audio-with-no": "ორმაგი ან მრავალი აუდიო ენის მითითების გარეშე; აუდიოს ენები იმპორტისას მოწმდება",
+	"server.mediafiles.language-not-wanted": "ენა {language}: არასასურველია",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ან DUAL შეიძლება შეიცავდეს {language} აუდიოს; იმპორტისას შემოწმებული მედია წყვეტს",
+	"server.mediafiles.no-language-in-the-name-assumed": "სახელში ენა არ არის; ნავარაუდევია ორიგინალი ენა",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "სახელში ენა არ არის; ნავარაუდევია ორიგინალი ენა ({language}), არასასურველია",
+	"server.mediafiles.release-names-do-not-show-audio": "გამოშვების სახელები {language} აუდიოს არ აჩვენებს; იმპორტისას შემოწმებული მედია წყვეტს",
+	"server.mediafiles.the-name-has-no-audio-which": "სახელში არ არის {language} აუდიო, რომელიც ამ ვერსიას სჭირდება"
 }

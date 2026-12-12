@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "ඉවත් කළ",
 	"ui.awards.winner": "{award} ජයග්‍රාහකයා",
 	"ui.awards.nominee": "{award} නාමයෝජිත",
+	"ui.awards.count": "{award} සම්මාන {n}",
 	"ui.reviews.rating": "ශ්‍රේණිගත කිරීම් {n}",
 	"ui.reviews.ratings": "ශ්‍රේණිගත කිරීම් {n}"
 }

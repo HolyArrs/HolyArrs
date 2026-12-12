@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Iminyaka yama-70",
 	"server.suggest.80s": "Iminyaka yama-80",
 	"server.suggest.90s": "Iminyaka yama-90",
-	"server.suggest.90s-family": "Umndeni weminyaka yama-90"
+	"server.suggest.90s-family": "Umndeni weminyaka yama-90",
+	"server.mediafiles.is-the-original-language": "{language} wulimi lwangempela",
+	"server.mediafiles.is-wanted": "ulimi {language}: luyafunwa",
+	"server.mediafiles.also-has-the-original-language": "lunolimi lwangempela futhi",
+	"server.mediafiles.dual-or-multi-audio-with-no": "umsindo okabili noma oningi ngaphandle kolimi olushiwoyo; izilimi zomsindo zihlolwa lapho kungeniswa",
+	"server.mediafiles.language-not-wanted": "ulimi {language}: alufunwa",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "i-MULTI noma i-DUAL ingaba nomsindo we-{language}; imidiya ehloliwe inquma lapho kungeniswa",
+	"server.mediafiles.no-language-in-the-name-assumed": "alukho ulimi egameni; kuthathwe ulimi lwangempela",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "alukho ulimi egameni; kuthathwe ulimi lwangempela ({language}), alufunwa",
+	"server.mediafiles.release-names-do-not-show-audio": "amagama okukhishwa awabonisi umsindo we-{language}; imidiya ehloliwe inquma lapho kungeniswa",
+	"server.mediafiles.the-name-has-no-audio-which": "igama alinawo umsindo we-{language}, odingwa yile Nguqulo"
 }

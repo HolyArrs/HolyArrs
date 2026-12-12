@@ -1,7 +1,7 @@
 <script lang="ts">
 	import PluginCards from '#lib/ui/PluginCards.svelte';
 	import { titleSections, type PluginCard } from '#lib/ui/plugin-cards.ts';
-	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, appLocale, lang as appLang } from '#lib/core/i18n/i18n.svelte.ts';
 	import '#lib/ui/title-page.css';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { countryName, langName, statusWord } from './title-words.ts';
@@ -418,7 +418,8 @@
 	const topScores = $derived(picked.scores);
 	const topTmdb = $derived(picked.tmdb);
 	const tags = $derived((info?.keywords ?? []).slice(0, 10));
-	const cert = $derived(details ? (rich?.certification ?? certOf(details.rating) ?? '') : '');
+	// The reader's own country's rating first (Spain's "7", not "PG"), then the US one.
+	const cert = $derived(details ? (details.ratings?.[appLang.value] ?? rich?.certification ?? certOf(details.rating) ?? '') : '');
 	// About band: every score this title has (first is the big one), the award count, and three fact columns.
 	const allScores = $derived.by(() => {
 		const out: { name: string; value: string; votes: string }[] = [];
@@ -517,7 +518,7 @@
 			showFacts={false}
 			ratings={false}
 			tagline={info?.tagline}
-			certification={rich?.certification ?? certOf(d.rating)}
+			certification={cert || undefined}
 			score={rich?.score ?? scoreOf(d.rating)}
 			status={hiddenShown(d) ? 'turned_down' : ownedOn ? 'in_library' : d.neverAdd || d.ask ? heroPill(d).kind : undefined}
 			statusLabel={hiddenShown(d) ? hiddenPill(d.hides ?? [], people) : ownedOn ? ownedOnWords(ownedOn) : d.neverAdd || d.ask ? heroPill(d).label : undefined}

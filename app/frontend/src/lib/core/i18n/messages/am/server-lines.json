@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70ዎቹ",
 	"server.suggest.80s": "80ዎቹ",
 	"server.suggest.90s": "90ዎቹ",
-	"server.suggest.90s-family": "የ90ዎቹ ቤተሰብ"
+	"server.suggest.90s-family": "የ90ዎቹ ቤተሰብ",
+	"server.mediafiles.is-the-original-language": "{language} ዋናው ቋንቋ ነው",
+	"server.mediafiles.is-wanted": "ቋንቋ {language}: የሚፈለግ",
+	"server.mediafiles.also-has-the-original-language": "ዋናውንም ቋንቋ ይዟል",
+	"server.mediafiles.dual-or-multi-audio-with-no": "ቋንቋ ያልተጠቀሰበት ድርብ ወይም ብዙ ድምፅ፤ የድምፅ ቋንቋዎች በማስገባት ጊዜ ይፈተሻሉ",
+	"server.mediafiles.language-not-wanted": "ቋንቋ {language}: አይፈለግም",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ወይም DUAL የ{language} ድምፅ ሊይዝ ይችላል፤ በማስገባት ጊዜ የተፈተሸው ሚዲያ ይወስናል",
+	"server.mediafiles.no-language-in-the-name-assumed": "በስሙ ውስጥ ቋንቋ የለም፤ ዋናው ቋንቋ ተገምቷል",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "በስሙ ውስጥ ቋንቋ የለም፤ ዋናው ቋንቋ ({language}) ተገምቷል፣ አይፈለግም",
+	"server.mediafiles.release-names-do-not-show-audio": "የልቀት ስሞች የ{language} ድምፅ አያሳዩም፤ በማስገባት ጊዜ የተፈተሸው ሚዲያ ይወስናል",
+	"server.mediafiles.the-name-has-no-audio-which": "ስሙ ይህ ስሪት የሚፈልገውን የ{language} ድምፅ አልያዘም"
 }

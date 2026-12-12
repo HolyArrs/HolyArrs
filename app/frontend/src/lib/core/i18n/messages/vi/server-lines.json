@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Thập niên 70",
 	"server.suggest.80s": "Thập niên 80",
 	"server.suggest.90s": "Thập niên 90",
-	"server.suggest.90s-family": "Gia đình thập niên 90"
+	"server.suggest.90s-family": "Gia đình thập niên 90",
+	"server.mediafiles.is-the-original-language": "ngôn ngữ gốc: {language}",
+	"server.mediafiles.is-wanted": "ngôn ngữ {language}: muốn có",
+	"server.mediafiles.also-has-the-original-language": "cũng có ngôn ngữ gốc",
+	"server.mediafiles.dual-or-multi-audio-with-no": "âm thanh kép hoặc đa ngôn ngữ không ghi rõ ngôn ngữ; ngôn ngữ âm thanh được kiểm tra khi nhập",
+	"server.mediafiles.language-not-wanted": "ngôn ngữ {language}: không muốn",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI hoặc DUAL có thể chứa âm thanh {language}; tệp được kiểm tra sẽ quyết định khi nhập",
+	"server.mediafiles.no-language-in-the-name-assumed": "không có ngôn ngữ trong tên; giả định là ngôn ngữ gốc",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "không có ngôn ngữ trong tên; giả định là ngôn ngữ gốc ({language}), không muốn",
+	"server.mediafiles.release-names-do-not-show-audio": "tên bản phát hành không cho thấy âm thanh {language}; tệp được kiểm tra sẽ quyết định khi nhập",
+	"server.mediafiles.the-name-has-no-audio-which": "tên không có âm thanh {language} mà Phiên bản này cần"
 }

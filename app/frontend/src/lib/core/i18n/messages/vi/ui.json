@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "đã loại trừ",
 	"ui.awards.winner": "Đoạt giải {award}",
 	"ui.awards.nominee": "Đề cử {award}",
+	"ui.awards.count": "{n} giải {award}",
 	"ui.reviews.rating": "{n} đánh giá",
 	"ui.reviews.ratings": "{n} đánh giá"
 }

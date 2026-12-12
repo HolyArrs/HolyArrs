@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "שנות ה-70",
 	"server.suggest.80s": "שנות ה-80",
 	"server.suggest.90s": "שנות ה-90",
-	"server.suggest.90s-family": "משפחה משנות ה-90"
+	"server.suggest.90s-family": "משפחה משנות ה-90",
+	"server.mediafiles.is-the-original-language": "{language} היא שפת המקור",
+	"server.mediafiles.is-wanted": "שפה {language}: רצויה",
+	"server.mediafiles.also-has-the-original-language": "כולל גם את שפת המקור",
+	"server.mediafiles.dual-or-multi-audio-with-no": "שמע כפול או מרובה בלי שפה מצוינת; שפות השמע נבדקות בייבוא",
+	"server.mediafiles.language-not-wanted": "שפה {language}: לא רצויה",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI או DUAL עשוי לכלול שמע בשפה {language}; המדיה הנבדקת מכריעה בייבוא",
+	"server.mediafiles.no-language-in-the-name-assumed": "אין שפה בשם; הונחה שפת המקור",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "אין שפה בשם; הונחה שפת המקור ({language}), לא רצויה",
+	"server.mediafiles.release-names-do-not-show-audio": "שמות היציאות לא מראים שמע בשפה {language}; המדיה הנבדקת מכריעה בייבוא",
+	"server.mediafiles.the-name-has-no-audio-which": "בשם אין שמע בשפה {language}, שהגרסה הזו צריכה"
 }

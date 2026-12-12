@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "шығарылған",
 	"ui.awards.winner": "{award} жеңімпазы",
 	"ui.awards.nominee": "{award} номинанты",
+	"ui.awards.count": "{n} {award} сыйлығы",
 	"ui.reviews.rating": "{n} баға",
 	"ui.reviews.ratings": "{n} баға"
 }

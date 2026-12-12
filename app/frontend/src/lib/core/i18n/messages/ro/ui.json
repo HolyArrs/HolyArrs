@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "exclus",
 	"ui.awards.winner": "Câștigător {award}",
 	"ui.awards.nominee": "Nominalizat {award}",
+	"ui.awards.count": "{n} premii {award}",
 	"ui.reviews.rating": "{n} evaluare",
 	"ui.reviews.ratings": "{n} evaluări"
 }

@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "izslēgts",
 	"ui.awards.winner": "{award} ieguvējs",
 	"ui.awards.nominee": "{award} nominants",
+	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} vērtējums",
 	"ui.reviews.ratings": "Vērtējumi: {n}"
 }

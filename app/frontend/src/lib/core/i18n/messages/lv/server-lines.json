@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70. gadi",
 	"server.suggest.80s": "80. gadi",
 	"server.suggest.90s": "90. gadi",
-	"server.suggest.90s-family": "90. gadu ģimenei"
+	"server.suggest.90s-family": "90. gadu ģimenei",
+	"server.mediafiles.is-the-original-language": "oriģinālvaloda: {language}",
+	"server.mediafiles.is-wanted": "valoda {language}: vēlama",
+	"server.mediafiles.also-has-the-original-language": "ir arī oriģinālvaloda",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dubults vai vairāku valodu audio bez norādītas valodas; audio valodas pārbauda importējot",
+	"server.mediafiles.language-not-wanted": "valoda {language}: nav vēlama",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI vai DUAL var saturēt audio valodā {language}; importējot izlemj pārbaudītais medijs",
+	"server.mediafiles.no-language-in-the-name-assumed": "nosaukumā nav valodas; pieņemta oriģinālvaloda",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "nosaukumā nav valodas; pieņemta oriģinālvaloda ({language}), nav vēlama",
+	"server.mediafiles.release-names-do-not-show-audio": "izlaidumu nosaukumi nerāda audio valodā {language}; importējot izlemj pārbaudītais medijs",
+	"server.mediafiles.the-name-has-no-audio-which": "nosaukumā nav audio valodā {language}, kas vajadzīgs šai Versijai"
 }

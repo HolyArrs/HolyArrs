@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70. leta",
 	"server.suggest.80s": "80. leta",
 	"server.suggest.90s": "90. leta",
-	"server.suggest.90s-family": "Družinsko iz 90. let"
+	"server.suggest.90s-family": "Družinsko iz 90. let",
+	"server.mediafiles.is-the-original-language": "izvirni jezik: {language}",
+	"server.mediafiles.is-wanted": "jezik {language}: zaželen",
+	"server.mediafiles.also-has-the-original-language": "ima tudi izvirni jezik",
+	"server.mediafiles.dual-or-multi-audio-with-no": "dvojni ali večkratni zvok brez navedenega jezika; jeziki zvoka se preverijo ob uvozu",
+	"server.mediafiles.language-not-wanted": "jezik {language}: ni zaželen",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI ali DUAL lahko vsebuje zvok v jeziku {language}; ob uvozu odloči pregledani medij",
+	"server.mediafiles.no-language-in-the-name-assumed": "v imenu ni jezika; predpostavljen izvirni jezik",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "v imenu ni jezika; predpostavljen izvirni jezik ({language}), ni zaželen",
+	"server.mediafiles.release-names-do-not-show-audio": "imena izdaj ne kažejo zvoka v jeziku {language}; ob uvozu odloči pregledani medij",
+	"server.mediafiles.the-name-has-no-audio-which": "ime nima zvoka v jeziku {language}, ki ga ta različica potrebuje"
 }

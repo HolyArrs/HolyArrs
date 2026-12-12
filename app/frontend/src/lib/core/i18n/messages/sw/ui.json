@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "imeachwa",
 	"ui.awards.winner": "Mshindi wa {award}",
 	"ui.awards.nominee": "Aliyeteuliwa {award}",
+	"ui.awards.count": "tuzo {n} za {award}",
 	"ui.reviews.rating": "Ukadiriaji {n}",
 	"ui.reviews.ratings": "Ukadiriaji {n}"
 }

@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "hindi kasama",
 	"ui.awards.winner": "Nanalo ng {award}",
 	"ui.awards.nominee": "Nominado sa {award}",
+	"ui.awards.count": "{n} {award}",
 	"ui.reviews.rating": "{n} rating",
 	"ui.reviews.ratings": "{n} rating"
 }

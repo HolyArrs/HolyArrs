@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "ਬਾਹਰ ਰੱਖਿਆ",
 	"ui.awards.winner": "{award} ਜੇਤੂ",
 	"ui.awards.nominee": "{award} ਨਾਮਜ਼ਦ",
+	"ui.awards.count": "{n} {award} ਪੁਰਸਕਾਰ",
 	"ui.reviews.rating": "{n} ਰੇਟਿੰਗ",
 	"ui.reviews.ratings": "{n} ਰੇਟਿੰਗਾਂ"
 }

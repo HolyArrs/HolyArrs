@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "uitgelaat",
 	"ui.awards.winner": "{award}-wenner",
 	"ui.awards.nominee": "{award}-benoeming",
+	"ui.awards.count": "{n} {award}-toekennings",
 	"ui.reviews.rating": "{n} gradering",
 	"ui.reviews.ratings": "{n} graderings"
 }

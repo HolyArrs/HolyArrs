@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "Δεκαετία 70",
 	"server.suggest.80s": "Δεκαετία 80",
 	"server.suggest.90s": "Δεκαετία 90",
-	"server.suggest.90s-family": "Οικογενειακά 90s"
+	"server.suggest.90s-family": "Οικογενειακά 90s",
+	"server.mediafiles.is-the-original-language": "Η γλώσσα {language} είναι η πρωτότυπη",
+	"server.mediafiles.is-wanted": "γλώσσα {language}: επιθυμητή",
+	"server.mediafiles.also-has-the-original-language": "έχει και την πρωτότυπη γλώσσα",
+	"server.mediafiles.dual-or-multi-audio-with-no": "διπλός ή πολλαπλός ήχος χωρίς δηλωμένη γλώσσα· οι γλώσσες ήχου ελέγχονται κατά την εισαγωγή",
+	"server.mediafiles.language-not-wanted": "γλώσσα {language}: ανεπιθύμητη",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "Το MULTI ή DUAL μπορεί να έχει ήχο σε {language}· τα ελεγμένα μέσα αποφασίζουν κατά την εισαγωγή",
+	"server.mediafiles.no-language-in-the-name-assumed": "καμία γλώσσα στο όνομα· θεωρήθηκε η πρωτότυπη γλώσσα",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "καμία γλώσσα στο όνομα· θεωρήθηκε η πρωτότυπη γλώσσα ({language}), ανεπιθύμητη",
+	"server.mediafiles.release-names-do-not-show-audio": "τα ονόματα κυκλοφορίας δεν δείχνουν ήχο σε {language}· τα ελεγμένα μέσα αποφασίζουν κατά την εισαγωγή",
+	"server.mediafiles.the-name-has-no-audio-which": "το όνομα δεν έχει ήχο σε {language}, που χρειάζεται αυτή η παραλλαγή"
 }

@@ -2693,5 +2693,15 @@
 	"server.suggest.70s": "70eko hamarkada",
 	"server.suggest.80s": "80ko hamarkada",
 	"server.suggest.90s": "90eko hamarkada",
-	"server.suggest.90s-family": "90eko familia"
+	"server.suggest.90s-family": "90eko familia",
+	"server.mediafiles.is-the-original-language": "{language} da jatorrizko hizkuntza",
+	"server.mediafiles.is-wanted": "hizkuntza ({language}): nahi da",
+	"server.mediafiles.also-has-the-original-language": "jatorrizko hizkuntza ere badu",
+	"server.mediafiles.dual-or-multi-audio-with-no": "audio dual edo anitza, hizkuntzarik adierazi gabe; audio-hizkuntzak inportatzean egiaztatzen dira",
+	"server.mediafiles.language-not-wanted": "hizkuntza ({language}): ez da nahi",
+	"server.mediafiles.multi-or-dual-may-hold-audio": "MULTI edo DUAL izenak {language} audioa izan dezake; inportatzean aztertutako multimediak erabakitzen du",
+	"server.mediafiles.no-language-in-the-name-assumed": "izenean ez dago hizkuntzarik; jatorrizko hizkuntza suposatu da",
+	"server.mediafiles.no-language-in-the-name-assumed-2": "izenean ez dago hizkuntzarik; jatorrizko hizkuntza ({language}) suposatu da, ez da nahi",
+	"server.mediafiles.release-names-do-not-show-audio": "argitalpen-izenek ez dute {language} audiorik erakusten; inportatzean aztertutako multimediak erabakitzen du",
+	"server.mediafiles.the-name-has-no-audio-which": "izenak ez du Bertsio honek behar duen {language} audiorik"
 }

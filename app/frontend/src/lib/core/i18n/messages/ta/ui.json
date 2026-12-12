@@ -239,6 +239,7 @@
 	"ui.chip.excluded": "விலக்கப்பட்டது",
 	"ui.awards.winner": "{award} வென்றது",
 	"ui.awards.nominee": "{award} பரிந்துரை",
+	"ui.awards.count": "{n} {award} விருதுகள்",
 	"ui.reviews.rating": "{n} மதிப்பீடு",
 	"ui.reviews.ratings": "{n} மதிப்பீடுகள்"
 }
