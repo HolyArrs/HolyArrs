@@ -7,6 +7,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"sort"
 	"strconv"
 	"strings"
 	"time"
@@ -191,7 +192,12 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 	last := len(p.Held) - 1
 	// Each folder's own, once no media of it stays. A season delete takes
 	// from the show folder only the art named for that season.
+	dirs := make([]string, 0, len(folders))
 	for dir := range folders {
+		dirs = append(dirs, dir)
+	}
+	sort.Strings(dirs) // the dry run lists them as the delete does
+	for _, dir := range dirs {
 		if _, top := tops[dir]; top && !whole {
 			if t.Kind != "show" || season == nil || mediaStays(dir, going, ofSeason.MatchString) || seasonStays(dir, seasons, going) {
 				continue
