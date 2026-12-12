@@ -1,10 +1,10 @@
 <script lang="ts">
-	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2, 10, Frames and Compact (Frames with smaller sizes). Not translated on purpose. ?look=2 / ?look=10 / ?look=frames / ?look=compact in the address picks one; the choice is kept in this browser.
+	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2, 10, Frames, Compact (Frames with smaller sizes), Wide (Frames with wide controls, help under them) and Lined (no frames, headings with a line, right-aligned labels). Not translated on purpose. ?look=2 / ?look=10 / ?look=frames / ?look=compact / ?look=wide / ?look=lined in the address picks one; the choice is kept in this browser.
 	import { onMount } from 'svelte';
 
 	const KEY = 'holyarrs.preview.settingsLook';
-	const looks = ['', '2', '10', 'frames', 'compact'] as const;
-	const names: Record<string, string> = { '': 'Current', frames: 'Frames', compact: 'Compact' };
+	const looks = ['', '2', '10', 'frames', 'compact', 'wide', 'lined'] as const;
+	const names: Record<string, string> = { '': 'Current', frames: 'Frames', compact: 'Compact', wide: 'Wide', lined: 'Lined' };
 	let { look = $bindable('') }: { look?: string } = $props();
 
 	onMount(() => {
@@ -41,7 +41,7 @@
 </div>
 
 <style>
-	.lk { display: inline-flex; align-items: center; gap: 2px; max-width: 100%; margin: 0 0 12px; padding: 2px; border-radius: 999px; background: var(--surface-2); font: 500 12px/1 var(--font-ui); }
+	.lk { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 2px; max-width: 100%; margin: 0 0 12px; padding: 2px; border-radius: 999px; background: var(--surface-2); font: 500 12px/1 var(--font-ui); }
 	.lk-name { padding: 0 8px; color: var(--text-muted); }
 	button { min-height: 28px; padding: 0 12px; border: 0; border-radius: 999px; background: none; color: var(--text-muted); font: inherit; cursor: pointer; }
 	button[aria-pressed='true'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); }

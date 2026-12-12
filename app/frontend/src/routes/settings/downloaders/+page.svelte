@@ -467,7 +467,7 @@
 								<Field id="dl-seed-ratio" label={t('settings.downloaders.seedRatio')} hint={t('settings.downloaders.seedRatioHint', { app })}>
 										<input id="dl-seed-ratio" class="input" type="number" min="0" step="any" inputmode="decimal" bind:value={form.seed_ratio} />
 									</Field>
-									<Field id="dl-seed-hours" label={t('settings.downloaders.seedHours')} hint={t('settings.downloaders.seedHoursHint')}>
+									<Field id="dl-seed-hours" label={t('settings.downloaders.seedHours')} hint={t('settings.downloaders.seedHoursHint')} unit={t('health.unit.hours')}>
 										<input id="dl-seed-hours" class="input" type="number" min="0" step="any" inputmode="decimal" bind:value={form.seed_hours} />
 									</Field>
 							{/if}
@@ -619,7 +619,7 @@
 					<option value="torrent">{t('settings.downloaders.preferTorrent')}</option>
 				</select>
 			</Field>
-			<Field id="st-wait-other" label={t('settings.downloaders.waitOther')} hint={t('settings.downloaders.waitOtherHint')}>
+			<Field id="st-wait-other" label={t('settings.downloaders.waitOther')} hint={t('settings.downloaders.waitOtherHint')} unit={t('health.unit.minutes')}>
 				<input id="st-wait-other" class="input" type="number" min="0" max="10080" step="1" bind:value={settings.wait_other_minutes} disabled={settings.prefer_kind === 'either'} aria-describedby="st-wait-other-hint" />
 			</Field>
 		</SettingGroup>
@@ -630,13 +630,13 @@
 				<span><b>{t('settings.downloaders.deadRule')}</b><br /><span class="hint">{t('settings.downloaders.deadRuleHint')}</span></span>
 			</label>
 			{#if deadOn}
-					<Field id="st-dead-min" label={t('settings.downloaders.deadMinutes')} hint={t('settings.downloaders.deadMinutesHint')}>
+					<Field id="st-dead-min" label={t('settings.downloaders.deadMinutes')} hint={t('settings.downloaders.deadMinutesHint')} unit={t('health.unit.minutes')}>
 						<input id="st-dead-min" class="input" type="number" min="0" max="1440" step="1" bind:value={settings.dead_metadata_minutes} aria-describedby="st-dead-min-hint" />
 					</Field>
-						<Field id="st-crawl-kbps" label={t('settings.downloaders.crawlKbps')}>
+						<Field id="st-crawl-kbps" label={t('settings.downloaders.crawlKbps')} unit={t('settings.downloaders.unitKbps')}>
 							<input id="st-crawl-kbps" class="input" type="number" min="0" max="100000" step="1" bind:value={settings.crawl_kbps} />
 						</Field>
-						<Field id="st-crawl-hours" label={t('settings.downloaders.crawlHours')}>
+						<Field id="st-crawl-hours" label={t('settings.downloaders.crawlHours')} unit={t('health.unit.hours')}>
 							<input id="st-crawl-hours" class="input" type="number" min="0" max="168" step="1" bind:value={settings.crawl_hours} />
 						</Field>
 					<p class="hint">{t('settings.downloaders.crawlHint')}</p>

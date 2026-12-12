@@ -40,10 +40,10 @@
 </script>
 
 <!-- An edit to either field takes the message away (input fires only on edits, never as the cursor leaves). -->
-<Field id="st-stall" label={t('settings.downloaders.stalledAfter')} hint={t('settings.downloaders.stalledAfterHint')}>
+<Field id="st-stall" label={t('settings.downloaders.stalledAfter')} hint={t('settings.downloaders.stalledAfterHint')} unit={t('health.unit.hours')}>
 	<input id="st-stall" class="input" type="number" min="0.1" max="168" step="any" bind:value={after} oninput={follow} />
 </Field>
-<Field id="st-act" label={t('settings.downloaders.tryNext')} hint={t('settings.downloaders.tryNextHint')} {error}>
+<Field id="st-act" label={t('settings.downloaders.tryNext')} hint={t('settings.downloaders.tryNextHint')} unit={t('health.unit.hours')} {error}>
 	<input
 		bind:this={actInput}
 		id="st-act"
