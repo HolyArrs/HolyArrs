@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
+	import Icon from '#lib/ui/Icon.svelte';
 	import SidebarItem from './SidebarItem.svelte';
 	import type { NavItem, NavSection } from './nav.ts';
 	import type { Snippet } from 'svelte';
@@ -19,7 +20,8 @@
 		onpick,
 		toggle = $bindable(),
 		footer,
-		dotPanel
+		dotPanel,
+		accordion = false
 	}: {
 		id?: string;
 		sections: NavSection[];
@@ -38,7 +40,14 @@
 		footer?: Snippet;
 		/** The list a row's red dot opens. */
 		dotPanel?: Snippet<[() => void]>;
+		/** Settings: one row per section, only the open section shows its pages, so the menu never scrolls. */
+		accordion?: boolean;
 	} = $props();
+
+	// The open section follows the page you are on; clicking another section opens it and closes this one.
+	const hereSection = $derived(sections.find((s) => s.items.some((i) => i.href === currentHref))?.id ?? null);
+	let openId = $state<string | null>(null);
+	$effect(() => { openId = hereSection; });
 
 	let list = $state<HTMLElement>();
 	let pill = $state<{ top: number; height: number; on: boolean; still: boolean }>({ top: 0, height: 0, on: false, still: true });
@@ -86,15 +95,24 @@
 		<div class="list" bind:this={list}>
 			<span class="pill" class:on={pill.on} class:still={pill.still} style="transform: translateY({pill.top}px); height: {pill.height}px" aria-hidden="true"></span>
 			{#each sections as s (s.id)}
-				<div class="section">
-					{#if s.label}<div class="sec" id="{id}-sec-{s.id}"><span class="t">{s.label}</span><span class="div" aria-hidden="true"></span></div>{/if}
-					<ul aria-labelledby={s.label ? `${id}-sec-${s.id}` : undefined}>
+				<div class="section" class:acc={accordion}>
+					{#if accordion}
+						<button type="button" class="acc-row" class:open={openId === s.id} id="{id}-sec-{s.id}" aria-expanded={openId === s.id} aria-controls="{id}-list-{s.id}" aria-label={collapsed ? (s.label ?? undefined) : undefined} data-testid="settings-menu-section" onclick={() => (openId = openId === s.id ? null : s.id)}>
+							{#if s.icon}<span class="ic"><Icon name={s.icon} size={19} /></span>{/if}
+							<span class="label">{s.label}</span>
+							{#if s.items.some((i) => i.dot) && openId !== s.id}<span class="flag" aria-hidden="true"></span>{/if}
+							<span class="chev" aria-hidden="true"><Icon name={openId === s.id ? 'chevronUp' : 'chevronDown'} size={14} /></span>
+						</button>
+					{:else if s.label}<div class="sec" id="{id}-sec-{s.id}"><span class="t">{s.label}</span><span class="div" aria-hidden="true"></span></div>{/if}
+					{#if !accordion || openId === s.id}
+					<ul id="{id}-list-{s.id}" class:sub={accordion} aria-labelledby={s.label ? `${id}-sec-${s.id}` : undefined}>
 						{#each s.items as item (key(s, item))}
 							<li>
 								<SidebarItem href={link(item.href)} label={item.label} icon={item.icon} current={currentHref === item.href} {collapsed} badge={item.badge} badgeLabel={item.badgeLabel} ring={item.ring} dot={item.dot} {dotPanel} badgeTestid={item.href === '/downloads' ? 'nav-decide' : undefined} onclick={onpick} />
 							</li>
 						{/each}
 					</ul>
+					{/if}
 				</div>
 			{/each}
 		</div>
@@ -150,6 +168,19 @@
 	@media (max-height: 800px) { .scroll.more { scrollbar-width: thin; scrollbar-color: var(--text-muted) transparent; } }
 	ul { display: flex; flex-direction: column; gap: 2px; }
 	li { position: relative; }
+	/* Settings accordion: section rows, the open one's pages indented under it. */
+	.acc + .acc { margin-top: 2px; }
+	.acc-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--text); font: 600 14px/1.2 var(--font-ui); text-align: start; cursor: pointer; }
+	.acc-row:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
+	.acc-row:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	.acc-row .ic { display: grid; place-items: center; width: 22px; color: var(--text-muted); }
+	.acc-row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.acc-row .chev { color: var(--text-muted); }
+	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
+	.collapsed .acc-row { justify-content: center; padding: 0; }
+	.collapsed .acc-row :is(.label, .chev) { display: none; }
+	ul.sub { margin: 2px 0 6px; padding-inline-start: 12px; }
+	.collapsed ul.sub { padding-inline-start: 0; }
 	.foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 	/* Short windows (1366x768 and below, phones sideways): tighter rows so more of the menu shows above the account bar. */
 	@media (max-height: 800px) {

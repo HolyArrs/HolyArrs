@@ -26,7 +26,7 @@
 	import { decisionPins, feedPins, startBellFeeds } from './(frame)/bell-feeds.svelte.ts';
 	import { inbox, refreshInbox } from '#lib/core/inbox.svelte.ts';
 	import { partsNow, refreshParts, offPartName } from '#lib/mediafiles/index.ts';
-	import { settingsNow, refreshSettingsStatus, needsAttention, dotReasons, DotList, alertFixes, alertItems, bellBadge, bellUrgent } from '#lib/alerts/index.ts';
+	import { settingsNow, pageState, refreshSettingsStatus, needsAttention, dotReasons, DotList, alertFixes, alertItems, bellBadge, bellUrgent } from '#lib/alerts/index.ts';
 	import { navigateWithTransition } from '#lib/core/motion.ts';
 	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, arrived, leaving } from '#lib/discover/index.ts';
 	import { forgetMusicPrefetch, installMusicPrefetch, prefetchMusicOnScreen, installArtistVideoPrefetch } from '#lib/music/index.ts';
@@ -129,7 +129,7 @@
 		const inProfile = settingsSectionFor(open, path)?.group === 'profile' || path === settingsGroupPath('profile');
 		return settingsGrouped(open)
 			.filter((g) => (g.group.id === 'profile') === inProfile)
-			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null })) }));
+			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, icon: g.group.icon, items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null, ...(settingsNow.answer && pageState(settingsNow.answer, s.href).state === 'attention' ? { dot: true } : {}) })) }));
 	});
 	const menu = $derived(inSettings ? settingsMenu : sections);
 	const allItems = $derived(sections.flatMap((s) => s.items));
@@ -564,6 +564,7 @@
 			<Sidebar
 				id="sidebar"
 				sections={menu}
+				accordion={inSettings}
 				{collapsed}
 				{overlay}
 				currentHref={here}
