@@ -100,7 +100,7 @@ test('a SABnzbd is added and tested, a wrong key is said in plain words, it paus
 // The two stall fields and Save, on a fresh load of the page with Advanced open. The card shows
 // once the settings load, so it is waited for before Advanced is opened.
 async function stallFields() {
-	await page.goto('/settings/downloaders');
+	await page.goto('/settings/download-handling');
 	await expect(page.locator('#wrong-card details.advanced > summary')).toBeVisible();
 	await openAdvanced(page.locator('#wrong-card'));
 	return {

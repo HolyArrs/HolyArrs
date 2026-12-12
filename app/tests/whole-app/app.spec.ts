@@ -226,20 +226,24 @@ test('empty pages say what to do next', async () => {
 test('searching Settings for Leaving soon opens Clean-up rules', async () => {
 	await page.goto('/settings?q=leaving+soon');
 	await page.getByTestId('setting-result').filter({ hasText: 'Clean-up rules' }).click();
-	await expect(page).toHaveURL(/\/settings\/library-folders#cleanup$/);
+	await expect(page).toHaveURL(/\/settings\/cleanup#cleanup$/);
 	await expect(page.locator('#cleanup')).toBeInViewport();
 });
 
 test('settings pages render their forms', async () => {
 	const pages: [string, string][] = [
-		['/settings/library-folders', 'Library folders'],
-		['/settings/sources', 'Sources'],
+		['/settings/library-folders', 'Folders'],
+		['/settings/sources', 'Indexers'],
 		['/settings/downloaders', 'Downloaders'],
-		['/settings/tmdb', 'Metadata'],
+		['/settings/download-handling', 'Download Handling'],
+		['/settings/tmdb', 'Posters & Info'],
+		['/settings/cleanup', 'Cleanup'],
 		['/settings/backups', 'Backups'],
 		['/settings/sign-in', 'Sign-in'],
-		['/settings/account', 'My account'],
-		['/settings/this-app', 'This app']
+		['/settings/account', 'Account'],
+		['/settings/home-explore', 'Home & Explore'],
+		['/settings/email', 'Email'],
+		['/settings/this-app', 'Address & Port']
 	];
 	for (const [url, heading] of pages) {
 		await page.goto(url);

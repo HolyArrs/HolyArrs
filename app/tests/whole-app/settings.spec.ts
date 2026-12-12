@@ -131,7 +131,7 @@ test('leaving with unsaved changes asks first; Stay keeps them, Leave goes', asy
 	await page.getByLabel('Movie requests', { exact: true }).fill('7');
 	await expect(page.getByTestId('savebar')).toBeVisible();
 	// Another page of the People group, from its capsule row.
-	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Sign-in and security' }).click();
+	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Sign-in' }).click();
 	const ask = page.getByRole('dialog', { name: 'Leave without saving?' });
 	await expect(ask).toBeVisible();
 	await ask.getByRole('button', { name: 'Stay' }).click();
@@ -140,9 +140,9 @@ test('leaving with unsaved changes asks first; Stay keeps them, Leave goes', asy
 	await expect(page.getByLabel('Movie requests', { exact: true })).toHaveValue('7');
 
 	// Another page of the People group, from its capsule row.
-	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Sign-in and security' }).click();
+	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Sign-in' }).click();
 	await page.getByRole('dialog', { name: 'Leave without saving?' }).getByRole('button', { name: 'Leave without saving' }).click();
-	await expect(page.getByRole('heading', { name: 'Sign-in and security', level: 1 })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Sign-in', level: 1 })).toBeVisible();
 	await page.goto('/settings/requests');
 	await expect(page.getByLabel('Movie requests', { exact: true })).not.toHaveValue('7');
 });
@@ -202,7 +202,7 @@ test('Advanced starts closed and stays as the person left it', async () => {
 
 test('Movies and TV defaults: saved choices are where the add movie dialog starts', async () => {
 	await page.goto('/settings/title-defaults');
-	await expect(page.getByRole('heading', { name: 'Movies and TV defaults', level: 1 })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'New Titles', level: 1 })).toBeVisible();
 	const movies = page.locator('#movie-defaults');
 	const folder = movies.getByLabel('Library folder');
 	await expect(folder).toHaveValue('0');

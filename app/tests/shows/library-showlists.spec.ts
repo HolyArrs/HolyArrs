@@ -103,7 +103,7 @@ async function addList(name: string, kind: 'tmdb_list' | 'trakt_list', ref: stri
 
 test('a TMDB show list adds its shows with the first season kept, skips the Never-add list and looks for episodes', async () => {
 	await page.goto('/settings/outside-lists');
-	await expect(page.getByRole('heading', { level: 1, name: 'Outside lists' })).toBeVisible();
+	await expect(page.getByRole('heading', { level: 1, name: 'Lists & Tracking' })).toBeVisible();
 
 	// Cinder Lane must never be added.
 	await page.getByLabel('Movie or show').selectOption('show');

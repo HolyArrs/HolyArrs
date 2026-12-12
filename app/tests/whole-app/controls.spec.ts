@@ -93,9 +93,9 @@ test('pause and resume a stage, reconnect a linked app', async () => {
 });
 
 test('the whole-app restart asks first and can be cancelled', async () => {
-	// It lives on System > Danger zone; Parts links there.
-	await page.getByTestId('settings-links').getByRole('link', { name: /Danger zone/ }).click();
-	await expect(page.getByRole('heading', { name: 'Danger zone', level: 1 })).toBeVisible();
+	// It lives on System > Updates & Restart; Parts links there.
+	await page.getByTestId('settings-links').getByRole('link', { name: /Updates & Restart/ }).click();
+	await expect(page.getByRole('heading', { name: 'Updates & Restart', level: 1 })).toBeVisible();
 	const app = page.getByTestId('control-app');
 	await expect(app).toContainText("Docker's restart policy");
 	await app.getByRole('button', { name: 'Restart HolyArrs' }).click();
@@ -106,7 +106,7 @@ test('the whole-app restart asks first and can be cancelled', async () => {
 	await expect(box).toHaveCount(0);
 	// Still running.
 	await page.reload();
-	await expect(page.getByRole('heading', { name: 'Danger zone', level: 1 })).toBeVisible();
+	await expect(page.getByRole('heading', { name: 'Updates & Restart', level: 1 })).toBeVisible();
 });
 
 test('the parts step turns parts off, and everything comes back', async () => {
