@@ -319,7 +319,7 @@
 	.bd { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; filter: saturate(1.1) brightness(.75); }
 	.bd.square { object-position: center 35%; }
 	.bd.blur { filter: blur(40px) saturate(1.3) brightness(.6); transform: scale(1.2); }
-	.cover { display: block; width: clamp(120px, 14vw, 220px); aspect-ratio: 1; object-fit: cover; border-radius: var(--r-card); box-shadow: 0 12px 40px rgb(0 0 0 / 50%); margin-bottom: 12px; }
+	.cover { display: block; width: clamp(120px, 14vw, 220px); aspect-ratio: 1; object-fit: cover; border-radius: var(--r-card); box-shadow: 0 12px 40px color-mix(in srgb, var(--shade, #000) 50%, transparent); margin-bottom: 12px; }
 	.ui-thero :global(.bb-name.short) { min-height: 0; }
 	/* lifts the hero above later sections while a popover is open */
 	.ui-thero:has(:global(.ui-pop > .panel)) { position: relative; z-index: 10; }

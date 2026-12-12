@@ -1,5 +1,26 @@
 <!-- Modal dialog that adapts to a centered box, bottom sheet, drawer or side panel. -->
+<script lang="ts" module>
+	// One history entry for the sheet step on screen, so Back (browser, Android) goes back a step instead of leaving the page.
+	// Sheets swap in one go (a step closes as the list opens), so the entry is synced once per tick: pushed, swapped or dropped.
+	let want: string | null = null;
+	let have: string | null = null;
+	let queued = false;
+	function sync() {
+		if (queued) return;
+		queued = true;
+		setTimeout(() => {
+			queued = false;
+			if (want === have) return;
+			if (want && !have) pushState('', { sheetStep: want });
+			else if (want && have) replaceState('', { sheetStep: want });
+			else history.back();
+			have = want;
+		});
+	}
+</script>
+
 <script lang="ts">
+	import { pushState, replaceState } from '$app/navigation';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { Snippet } from 'svelte';
 	import IconButton from './IconButton.svelte';
@@ -21,6 +42,8 @@
 		children,
 		footer,
 		onclose,
+		onback,
+		backLabel = t('frame.top.back'),
 		dialog = $bindable()
 	}: {
 		open?: boolean;
@@ -35,10 +58,35 @@
 		children: Snippet;
 		footer?: Snippet;
 		onclose?: () => void;
+		/** A step inside a flow: a back arrow left of the title, Backspace and Back return to the step before. Escape still closes. */
+		onback?: () => void;
+		backLabel?: string;
 		dialog?: HTMLDialogElement;
 	} = $props();
 
 	const id = $props.id();
+	$effect(() => {
+		if (open && onback) want = id;
+		else if (want === id) want = null;
+		else return;
+		sync();
+	});
+	function popped() {
+		if (!open || have !== id) return;
+		have = want = null;
+		onback?.();
+	}
+	function back() {
+		if (have === id) return history.back();
+		onback?.();
+	}
+	function keys(e: KeyboardEvent) {
+		if (!onback || e.key !== 'Backspace' || e.defaultPrevented) return;
+		const el = e.target as HTMLElement | null;
+		if (el?.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])')) return;
+		e.preventDefault();
+		back();
+	}
 	let closing = $state(false);
 	// Fallback timer so the dialog closes even if the exit animation never ends.
 	let shutTimer: ReturnType<typeof setTimeout> | undefined;
@@ -79,8 +127,10 @@
 		if (open) open = false;
 		onclose?.();
 	}
-	// Escape closes through `open` so the exit animation runs.
+	// Escape closes through `open` so the exit animation runs. A file picker's Cancel also fires 'cancel' on its input,
+	// which bubbles up here: only the dialog's own cancel (Escape) closes it.
 	function cancel(e: Event) {
+		if (e.target !== dialog) return;
 		e.preventDefault();
 		open = false;
 	}
@@ -118,6 +168,8 @@
 	}
 </script>
 
+<svelte:window onpopstate={onback ? popped : undefined} />
+
 <dialog
 	bind:this={dialog}
 	class="ui-sheet {size} at-{placement}"
@@ -131,11 +183,13 @@
 	onpointerup={(e) => outside.up(e.target)}
 	onpointercancel={() => outside.up(null)}
 	onclick={backdrop}
+	onkeydown={keys}
 >
 	<!-- The grab handle and title row are a drag surface for touch; Escape and the close button do the same from the keyboard. -->
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="inner" onpointerdown={dragStart} onpointermove={dragMove} onpointerup={dragEnd} onpointercancel={dragEnd}>
 		<header class:sr={hideTitle}>
+			{#if onback && !hideTitle}<span class="back"><IconButton icon="chevronLeft" label={backLabel} variant="tinted" size="sm" tooltip={false} onclick={back} data-testid="sheet-back" /></span>{/if}
 			<div class="titles">
 				<h2 id="{id}-t" class:sr-only={hideTitle}><Isolated text={title} /></h2>
 				{#if description}<p id="{id}-d" class:sr-only={hideTitle}>{description}</p>{/if}
@@ -161,6 +215,8 @@
 	@media (min-width: 768px) { .steady.at-auto, .steady.at-center { height: min(86dvh, 820px); } .steady .inner { height: 100%; } }
 	header { display: flex; align-items: flex-start; gap: 12px; padding: 18px 18px 8px 22px; }
 	header.sr { padding: 0; }
+	.back { flex: none; margin-inline-start: -6px; }
+	:global([dir='rtl']) .back :global(svg) { transform: scaleX(-1); }
 	.titles { flex: 1; min-width: 0; padding-top: 4px; }
 	h2 { font: var(--t-title3); letter-spacing: var(--t-title3-track); }
 	p { margin-top: 4px; color: var(--text-muted); font: var(--t-callout); }

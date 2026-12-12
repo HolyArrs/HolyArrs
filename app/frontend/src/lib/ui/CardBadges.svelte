@@ -53,7 +53,7 @@
 		display: grid; place-items: center;
 		border-radius: 50%;
 		color: var(--mark-ink);
-		box-shadow: 0 0 0 1.5px var(--mark-ring), 0 1px 4px rgb(0 0 0 / 35%);
+		box-shadow: 0 0 0 1.5px var(--mark-ring), 0 1px 4px color-mix(in srgb, var(--shade, #000) 35%, transparent);
 	}
 	.mark :global(svg) { width: 16px; height: 16px; }
 	.mark.downloading :global(svg) { width: 23px; height: 23px; }

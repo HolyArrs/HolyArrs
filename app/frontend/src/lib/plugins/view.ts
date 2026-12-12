@@ -403,7 +403,7 @@ const iconUrlRe = /^images\/([a-z0-9][a-z0-9-]{0,63})\/icon-256\.webp$/;
 export function pluginIcon(p: Pick<Plugin, 'id' | 'icon' | 'icon_url'>, size = 64): string {
 	const m = p.icon_url ? iconUrlRe.exec(p.icon_url) : null;
 	if (m && m[1] === p.id) return toOwn(`/api/v1/plugin-images/images/${p.id}/icon-${size <= 64 ? 128 : 256}.webp`);
-	return p.icon?.startsWith('data:image/') ? p.icon : '';
+	return p.icon?.startsWith('data:image/') || p.icon?.startsWith('/api/v1/public/theme-assets/') ? p.icon : '';
 }
 
 /** A developer's picture, as the robot copied it from GitHub; '' for a name that is not a GitHub login. */

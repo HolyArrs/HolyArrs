@@ -520,7 +520,7 @@
 		}
 	}
 
-	const detail = $derived(path.split('/').filter(Boolean).length >= 2);
+	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && path !== '/add-ons/themes'); // MOCK (18732): Themes is a tab of Add-ons, so its top bar matches Plugins.
 </script>
 
 <svelte:window onkeydown={keys} />
@@ -562,7 +562,7 @@
 {#if bare}
 	{@render children()}
 {:else if !ready}
-	<div class="boot" aria-busy="true" aria-label={t('frame.layout.loading')}><BrandMark size={40} /></div>
+	<div class="boot" aria-busy="true" aria-label={t('frame.layout.loading')}><BrandMark size={40} at="loading" /></div>
 {:else if firstRunWelcome}
 	<main id="main">{@render children()}</main>
 {:else if session.s.setupOpen && path !== '/login'}
