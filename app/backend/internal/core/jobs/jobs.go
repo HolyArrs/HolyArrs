@@ -113,6 +113,7 @@ type Run struct {
 	prepared any
 	app      context.Context // the queue's own context: done when the app stops
 	ctx      context.Context // this attempt's context
+	again    time.Duration   // set by RunAgain
 }
 
 type preparedJob struct {
@@ -293,6 +294,11 @@ func ProgressOf(ctx context.Context, q database.Querier, id int64) (float64, str
 	err := q.QueryRowContext(ctx, "SELECT progress, COALESCE(progress_note, '') FROM jobs WHERE id = ?", id).Scan(&progress, &note)
 	return progress, note, err
 }
+
+// RunAgain puts a Job that ends without an error back in the queue to run
+// after wait, as the same try: waiting on something else is not a failure.
+// The result set so far is kept for the next run.
+func (r *Run) RunAgain(wait time.Duration) { r.again = wait }
 
 // SetResult stores a result to save when the Job is done.
 func (r *Run) SetResult(v map[string]any) { r.result = v }
@@ -704,7 +710,33 @@ func (q *Queue) run(ctx context.Context, j Job) {
 		slowJobLog("job %s #%d took %s", j.Kind, j.ID, took.Round(time.Second))
 	}
 	logs.Verbosef("job %s #%d: finished (ok %t, cancelled %t)", j.Kind, j.ID, err == nil, cancelled)
+	if err == nil && !cancelled && r.again > 0 {
+		q.requeue(j, r.result, r.again)
+		return
+	}
 	q.finish(j, r.result, err, code, cancelled)
+}
+
+// requeue is finish for a Job that asked to run again.
+func (q *Queue) requeue(j Job, result map[string]any, wait time.Duration) {
+	ctx := context.Background()
+	now := time.Now().UTC()
+	res, err := json.Marshal(result)
+	if err != nil || result == nil {
+		res = []byte("{}")
+	}
+	if err := q.s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE jobs SET state = 'queued', attempt = attempt - 1, run_after = ?, result = ?, error = NULL, updated_at = ? WHERE id = ?",
+			database.FormatTime(now.Add(wait)), string(res), database.FormatTime(now), j.ID)
+		return err
+	}); err != nil {
+		log.Printf("job %s #%d: could not queue it again: %v", j.Kind, j.ID, err)
+		return
+	}
+	var fresh Job
+	if database.Get(ctx, q.s.Read(), "jobs", j.ID, &fresh) == nil {
+		q.notify(fresh)
+	}
 }
 
 // slowJobLog writes the line for a Job that ran past slowPass, the same

@@ -1,5 +1,6 @@
 {
 	"plugins.warn.artwork": "Can change the posters and background pictures of your titles",
+	"plugins.warn.import-replace": "Can change what is imported: it can put its own files in place of a finished download's",
 	"plugins.warn.notify": "Can send you messages through your alerts",
 	"plugins.warn.ratings": "Adds ratings shown on title pages",
 	"plugins.warn.subtitles": "Adds subtitles it makes beside your videos",

@@ -21,6 +21,10 @@ const (
 	CheckPass   = "pass"
 	CheckReview = "review"
 	CheckReject = "reject"
+	// CheckWait: still working on it, ask again later.
+	CheckWait = "wait"
+	// CheckReplace: import the files in Folder at Path instead.
+	CheckReplace = "replace"
 )
 
 const (
@@ -62,6 +66,10 @@ type ImportCheckJob struct {
 type ImportCheckAnswer struct {
 	Answer string `json:"answer"`
 	Reason string `json:"reason,omitempty"`
+	// Folder and Path (replace) name a folder of the plugin's own that
+	// holds the whole download as it should be imported.
+	Folder string `json:"folder,omitempty"`
+	Path   string `json:"path,omitempty"`
 }
 
 // CheckImport asks plugin about one finished download. An answer that is
@@ -79,9 +87,13 @@ func CheckImport(ctx context.Context, b *Broker, plugin string, job ImportCheckJ
 	}
 	a.Answer = strings.ToLower(strings.TrimSpace(a.Answer))
 	switch a.Answer {
-	case CheckPass, CheckReview, CheckReject:
+	case CheckPass, CheckReview, CheckReject, CheckWait:
+	case CheckReplace:
+		if a.Folder == "" || a.Path == "" {
+			return ImportCheckAnswer{}, errors.New("the plugin's answer named no folder to import")
+		}
 	default:
-		return ImportCheckAnswer{}, errors.New("the plugin's answer was not pass, review or reject")
+		return ImportCheckAnswer{}, errors.New("the plugin's answer was not pass, wait, replace, review or reject")
 	}
 	a.Reason = clip(a.Reason, 300)
 	return a, nil

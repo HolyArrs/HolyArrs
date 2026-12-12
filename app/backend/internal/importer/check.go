@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"path/filepath"
 	"strconv"
 	"strings"
@@ -16,6 +17,10 @@ const (
 	CheckPass   = "pass"
 	CheckReview = "review"
 	CheckReject = "reject"
+	// CheckWait: a plugin is still working on the download; ask again later.
+	CheckWait = "wait"
+	// CheckReplace: import the files in Dir in place of the download's.
+	CheckReplace = "replace"
 )
 
 // ReviewHeldPrefix starts the reason of a Slot a check held in Review. Import
@@ -34,6 +39,8 @@ type CheckAsk struct {
 	// HolyArrs expects, in disc and track order.
 	Album  string
 	Tracks []CheckTrack
+	// Waiting are the plugins that answered wait the last time.
+	Waiting []string
 }
 
 // CheckTrack is one track an album download should hold.
@@ -47,6 +54,10 @@ type CheckTrack struct {
 type CheckAnswer struct {
 	Answer string
 	Reason string
+	// Dir holds the replacement files (replace).
+	Dir string
+	// Waiting are the plugins to wait for (wait).
+	Waiting []string
 }
 
 // askCheck puts the download to the plugins and returns the strictest
@@ -66,14 +77,23 @@ func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, d domain.D
 	if kind == "album" {
 		ask.Album, ask.Tracks = albumTracks(ctx, im.Store.Read(), sl.ItemID)
 	}
-	return im.Check(ctx, ask)
+	w := waitingFrom(ctx)
+	if !w.giveUp {
+		ask.Waiting = w.plugins
+	}
+	ans := im.Check(ctx, ask)
+	if ans.Answer == CheckWait && w.giveUp {
+		return CheckAnswer{Answer: CheckPass}
+	}
+	return ans
 }
 
 // checkBeforeImport runs the plugin check for a download about to be
 // imported. handled is true when it ended the import: the files stay
 // where they are and the Slot goes to Review (review) or the Release is
-// turned down and searched again (reject).
-func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr domain.Downloader, sl mediafiles.Slot, kind string, by domain.Actor) (imp *mediafiles.Import, handled bool, err error) {
+// turned down and searched again (reject). repl is set when a plugin handed
+// back files to import instead; a ProcessingError says one is still working.
+func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr domain.Downloader, sl mediafiles.Slot, kind string, by domain.Actor) (imp *mediafiles.Import, handled bool, repl *replacement, err error) {
 	// Ask when any Slot of the download still waits for it, not only the
 	// first one: the others of a pack or album may be live while it is not.
 	live := false
@@ -86,11 +106,11 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 		}
 	}
 	if !live {
-		return nil, false, nil // the import's own checks answer these
+		return nil, false, nil, nil // the import's own checks answer these
 	}
 	root, ok := domain.MapPath(d.SavePath, dr.PathMap)
 	if !ok {
-		return nil, false, nil
+		return nil, false, nil, nil
 	}
 	ans := im.askCheck(ctx, sl, d, dr, kind, titleOf(ctx, im.Store.Read(), sl.ItemID), root, by)
 	if ans.Answer == CheckReview || ans.Answer == CheckReject {
@@ -99,6 +119,14 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 		defer im.Store.LockFiles()()
 	}
 	switch ans.Answer {
+	case CheckWait:
+		return nil, false, nil, &ProcessingError{Plugins: ans.Waiting, Reason: ans.Reason}
+	case CheckReplace:
+		files, err := replacementFiles(ans.Dir)
+		if err != nil {
+			return nil, false, nil, fmt.Errorf("reading the files a plugin handed back: %w", err)
+		}
+		return nil, false, &replacement{dir: ans.Dir, files: files}, nil
 	case CheckReview:
 		why := ReviewHeldPrefix
 		if ans.Reason != "" {
@@ -124,12 +152,12 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 			return nil
 		})
 		if err != nil {
-			return nil, true, err
+			return nil, true, nil, err
 		}
 		for _, id := range d.SlotIDs {
 			im.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotNeedsADecision, "reason": why})
 		}
-		return imp, true, nil
+		return imp, true, nil, nil
 	case CheckReject:
 		lie := "a plugin turned the download down"
 		if ans.Reason != "" {
@@ -144,7 +172,7 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 			i := &mediafiles.Import{DownloadID: &d.ID, FromPath: root, Kind: kind, Plan: []mediafiles.PlanStep{}, Result: []mediafiles.PlaceResult{}, Mode: "auto", State: "planned"}
 			to, err := im.reject(ctx, i, s, d, lie, by, s.FileID != nil, mediafiles.SlotKept(s, false, false))
 			if err != nil {
-				return i, true, err
+				return i, true, nil, err
 			}
 			imp = i
 			slotID, dlID := s.ID, d.ID
@@ -160,12 +188,12 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 			}
 		}
 		if imp == nil {
-			return nil, false, nil
+			return nil, false, nil, nil
 		}
 		if d.ReleaseID != nil && im.OnDownloadRejected != nil {
 			im.OnDownloadRejected(ctx, d.ID)
 		}
-		return imp, true, nil
+		return imp, true, nil, nil
 	}
-	return nil, false, nil
+	return nil, false, nil, nil
 }

@@ -71,7 +71,8 @@
   }
  ],
  "new": [
-  "network.forward"
+  "network.forward",
+  "sources.import-replace"
  ],
  "routes": {
   "DELETE /api/v1/asks/{id}": "requests.change",

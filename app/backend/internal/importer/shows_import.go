@@ -27,7 +27,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		if showImportEntered != nil {
 			showImportEntered(d.ID)
 		}
-		if err := database.Get(ctx, im.Store.Read(), "downloads", d.ID, &d); err != nil {
+		if err := im.reload(ctx, &d, &dr); err != nil {
 			return nil, err
 		}
 	}

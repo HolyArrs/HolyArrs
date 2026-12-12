@@ -155,11 +155,19 @@ The plugin asks for the `sources.import-check` action. The Plugins page shows it
 
 - `GET /api/v1/plugin-hooks/import-check` waits up to 25 seconds and answers `200` with a job, or `204` when none came. Ask again.
 - The job's `payload` has `download_id`, `release_id`, `protocol`, `kind` (`movie`, `show` or `album`), `title`; for an album also `artist`, `album` and `tracks` (`disc`, `number`, `title`, `seconds` when known, in order); and `files`: each file as `folder` and `path`, only where it sits in a folder the owner gave this plugin (the `access.folders` setting). A file outside every approved folder is not listed.
-- `POST /api/v1/plugin-hooks/import-check` with `{"job": "<id>", "data": {"answer": "pass" | "review" | "reject", "reason": "<short why>"}}`, or `{"job": "<id>", "error": "<why>"}`.
+- `POST /api/v1/plugin-hooks/import-check` with `{"job": "<id>", "data": {"answer": "pass" | "wait" | "replace" | "review" | "reject", "reason": "<short why>"}}`, or `{"job": "<id>", "error": "<why>"}`.
 
-`pass` imports as usual. `review` leaves the files where they are and puts the download in Review with the reason; a person importing it again skips the check. `reject` turns the Release down and searches again, like any other rejected import, and the reason names the plugin. With several plugins the strictest answer wins (reject, then review, then pass).
+`pass` imports as usual. `review` leaves the files where they are and puts the download in Review with the reason; a person importing it again skips the check. `reject` turns the Release down and searches again, like any other rejected import, and the reason names the plugin. With several plugins the strictest answer wins (reject, review, wait, replace, then pass).
 
 Every plugin is asked at once, and an import waits up to 10 minutes for the answers. When a plugin is stopped, too slow, or answers with an error or anything else, Health shows a warning for that plugin until its next good answer, and the import goes on unchecked. The owner can turn on **Hold downloads when it can't check them** for the plugin on the Plugins page; the download then waits in Review instead.
+
+### Working on a download first
+
+A plugin can change what is imported, for example by re-encoding the video. The download itself is never touched.
+
+`wait` says the plugin is still working. Nothing is placed, and HolyArrs asks again in a minute without holding anything up, so start the work and answer straight away. Ask by `download_id` whether it is done. A plugin that answered `wait` is still waited for while it restarts or answers with an error. After 48 hours the original is imported.
+
+`replace` hands back the files to import: `{"answer": "replace", "folder": "<name>", "path": "<folder inside it>"}`. It needs the `sources.import-replace` action as well, and `folder` must be a folder from `access.folders` with read and write access. Everything under `path` is imported as the download, so copy over the files you did not change. The files are moved into the Library, so do not hand back links into the download. If the original download is far smaller than its Release claimed, it is imported instead and refused as usual.
 
 ## Subtitle site hook
 

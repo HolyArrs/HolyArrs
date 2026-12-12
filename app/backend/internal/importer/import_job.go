@@ -6,6 +6,7 @@ import (
 	"errors"
 	"log"
 	"slices"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
@@ -30,6 +31,10 @@ func (im *Importer) HandleJob(ctx context.Context, r *jobs.Run) error {
 	dry, _ := r.Job.Params["dry_run"].(bool)
 	by := domain.Actor{Kind: "job", ID: r.Job.ID}
 	coming, _ := im.packState(ctx, r.Job.Subject.ID)
+	waiting, since := waitingResult(r.Job.Result)
+	if len(waiting) > 0 {
+		ctx = withWaiting(ctx, waiting, time.Since(since) > maxProcessing)
+	}
 	imp, err := im.Import(ctx, r.Job.Subject.ID, dry, by)
 	if _, done := im.packState(ctx, r.Job.Subject.ID); coming && done && (err == nil || errors.Is(err, ErrPackWaiting)) {
 		// The torrent finished while this job placed its first episodes, and the
@@ -40,6 +45,18 @@ func (im *Importer) HandleJob(ctx context.Context, r *jobs.Run) error {
 	}
 	if coming && errors.Is(err, errNotFinished) {
 		err = ErrPackWaiting // paused, queued or switched off since it was asked for
+	}
+	var busy *ProcessingError
+	if errors.As(err, &busy) {
+		if since.IsZero() {
+			since = time.Now()
+		}
+		r.SetResult(map[string]any{"waiting_on": busy.Plugins, "waiting_since": since.UTC().Format(time.RFC3339)})
+		if err := r.Progress(ctx, 0, busy.Error()); err != nil {
+			return err
+		}
+		r.RunAgain(recheckEvery)
+		return nil
 	}
 	if errors.Is(err, ErrEpisodeImport) || errors.Is(err, ErrAlbumImport) || errors.Is(err, ErrPackWaiting) || errors.Is(err, ErrFolderNotThere) || errors.Is(err, ErrAllImported) {
 		r.SetResult(map[string]any{"waiting": err.Error()})

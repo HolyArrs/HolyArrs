@@ -83,7 +83,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		// A check can take minutes: other imports must not wait behind it.
 		unlock()
 		unlock = func() {} // a panic in the check must not unlock twice
-		imp, handled, err := im.checkBeforeImport(ctx, d, dr, sl, checkKind, by)
+		imp, handled, repl, err := im.checkBeforeImport(ctx, d, dr, sl, checkKind, by)
 		unlock = im.Store.LockFiles()
 		if handled || err != nil {
 			return imp, err
@@ -99,6 +99,12 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			(d2.State != "finished" && d2.State != "seeding") || s2.State != sl.State ||
 			(s2.ActiveDownloadID == nil) != (sl.ActiveDownloadID == nil) {
 			return nil, errors.New("the download changed while a plugin checked it; importing it again")
+		}
+		// Replacement files are smaller by design, so the originals answer
+		// the check against the size the Release claimed.
+		if repl != nil && im.originalsMatch(ctx, db, d) {
+			repl.apply(&d, &dr)
+			ctx = withReplacement(ctx, repl)
 		}
 	}
 	if kind == "artist" {
