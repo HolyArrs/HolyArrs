@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Новые тайтлы попадают в папки по очереди, в порядке ниже, а затем снова с начала. Папка без места пропускается. Распределяет по числу тайтлов, а не по размеру.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs не выбирает: при добавлении тайтла вы выбираете одну из папок этой группы.",
 	"mediafiles.storage.minFreeHint": "Папка пропускается, если на её диске после текущих загрузок осталось бы меньше этого. 0 оставляет только то, что уже оставляет импорт.",
-	"mediafiles.storage.minFree": "Оставлять свободным (ГБ)",
+	"mediafiles.storage.minFree": "Оставлять свободным",
 	"mediafiles.storage.enabled": "Вкл.",
 	"mediafiles.storage.folders": "Папки",
 	"mediafiles.storage.inOther": "в {group}",

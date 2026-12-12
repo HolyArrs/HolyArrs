@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Jaunie nosaukumi nonāk mapēs pēc kārtas, zemāk norādītajā secībā, un tad atkal no sākuma. Mape bez vietas tiek izlaista. Sadala pēc nosaukumu skaita, nevis izmēra.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs neizvēlas: pievienojot nosaukumu, jūs izvēlaties vienu no šīs grupas mapēm.",
 	"mediafiles.storage.minFreeHint": "Mape tiek izlaista, ja tās diskā pēc notiekošajām lejupielādēm paliktu mazāk par šo. 0 patur tikai to, ko imports jau patur.",
-	"mediafiles.storage.minFree": "Patureamā brīvā vieta (GB)",
+	"mediafiles.storage.minFree": "Patureamā brīvā vieta",
 	"mediafiles.storage.enabled": "Ieslēgta",
 	"mediafiles.storage.folders": "Mapes",
 	"mediafiles.storage.inOther": "grupā {group}",

@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nové tituly idú do priečinkov postupne, v poradí nižšie, a potom znova od začiatku. Priečinok bez miesta sa preskočí. Rozdeľuje podľa počtu titulov, nie veľkosti.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs nevyberá: pri pridaní titulu vyberiete jeden z priečinkov tejto skupiny.",
 	"mediafiles.storage.minFreeHint": "Priečinok sa preskočí, keď by na jeho disku po prebiehajúcich sťahovaniach zostalo menej ako toto. 0 ponechá len to, čo ponechávajú importy.",
-	"mediafiles.storage.minFree": "Voľné miesto na ponechanie (GB)",
+	"mediafiles.storage.minFree": "Voľné miesto na ponechanie",
 	"mediafiles.storage.enabled": "Zapnuté",
 	"mediafiles.storage.folders": "Priečinky",
 	"mediafiles.storage.inOther": "v skupine {group}",

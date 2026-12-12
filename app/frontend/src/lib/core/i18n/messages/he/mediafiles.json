@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "כותרים חדשים נכנסים לתיקיות לפי תור, בסדר שלמטה, ואז מתחילים שוב מההתחלה. תיקייה בלי מקום מדולגת. מחלק לפי מספר הכותרים, לא לפי הגודל.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs לא בוחר: כשמוסיפים כותר, בוחרים אחת מהתיקיות של הקבוצה.",
 	"mediafiles.storage.minFreeHint": "תיקייה מדולגת אם בכונן שלה יישאר פחות מזה אחרי ההורדות שרצות. 0 שומר רק את מה שהייבוא כבר שומר.",
-	"mediafiles.storage.minFree": "מקום פנוי לשמור (GB)",
+	"mediafiles.storage.minFree": "מקום פנוי לשמור",
 	"mediafiles.storage.enabled": "פעילה",
 	"mediafiles.storage.folders": "תיקיות",
 	"mediafiles.storage.inOther": "ב{group}",

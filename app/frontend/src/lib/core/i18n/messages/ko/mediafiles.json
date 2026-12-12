@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "새 작품은 아래 순서대로 폴더에 번갈아 들어가고, 끝나면 처음부터 다시 시작합니다. 공간이 없는 폴더는 건너뜁니다. 크기가 아니라 작품 수로 나눕니다.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs가 고르지 않습니다. 타이틀을 추가할 때 이 그룹의 폴더 중 하나를 직접 고릅니다.",
 	"mediafiles.storage.minFreeHint": "진행 중인 다운로드 후 드라이브에 이보다 적게 남으면 그 폴더는 건너뜁니다. 0이면 가져오기가 이미 남기는 만큼만 남깁니다.",
-	"mediafiles.storage.minFree": "비워 둘 공간(GB)",
+	"mediafiles.storage.minFree": "비워 둘 공간",
 	"mediafiles.storage.enabled": "켜짐",
 	"mediafiles.storage.folders": "폴더",
 	"mediafiles.storage.inOther": "{group}에 있음",

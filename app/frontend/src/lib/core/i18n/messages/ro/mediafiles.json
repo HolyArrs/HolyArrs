@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Titlurile noi merg în foldere pe rând, în ordinea de mai jos, apoi reiau de la început. Un folder fără loc este sărit. Împarte după numărul de titluri, nu după mărime.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs nu alege: când adaugi un titlu, alegi unul dintre dosarele acestui grup.",
 	"mediafiles.storage.minFreeHint": "Un dosar este sărit dacă discului i-ar rămâne mai puțin decât atât după descărcările în curs. 0 păstrează doar ce păstrează deja importurile.",
-	"mediafiles.storage.minFree": "Spațiu liber de păstrat (GB)",
+	"mediafiles.storage.minFree": "Spațiu liber de păstrat",
 	"mediafiles.storage.enabled": "Pornit",
 	"mediafiles.storage.folders": "Foldere",
 	"mediafiles.storage.inOther": "în {group}",

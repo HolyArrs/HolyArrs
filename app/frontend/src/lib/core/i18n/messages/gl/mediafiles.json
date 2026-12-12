@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Os títulos novos van aos cartafoles por quendas, na orde de abaixo, e despois volven empezar polo primeiro. Un cartafol sen sitio sáltase. Reparte os títulos por número, non por tamaño.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs non escolle: cando engades un título, escolles un dos cartafoles deste grupo.",
 	"mediafiles.storage.minFreeHint": "Un cartafol sáltase cando ao seu disco lle quedaría menos ca isto, despois das descargas aínda en curso. 0 só deixa o que xa deixan as importacións.",
-	"mediafiles.storage.minFree": "Espazo libre que deixar (GB)",
+	"mediafiles.storage.minFree": "Espazo libre que deixar",
 	"mediafiles.storage.enabled": "Activado",
 	"mediafiles.storage.folders": "Cartafoles",
 	"mediafiles.storage.inOther": "en {group}",

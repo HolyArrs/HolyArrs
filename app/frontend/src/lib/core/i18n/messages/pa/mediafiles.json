@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "ਨਵੇਂ ਟਾਈਟਲ ਵਾਰੀ-ਵਾਰੀ ਹੇਠਲੇ ਕ੍ਰਮ ਵਿੱਚ ਫ਼ੋਲਡਰਾਂ ਵਿੱਚ ਜਾਂਦੇ ਹਨ, ਫਿਰ ਉੱਪਰੋਂ ਸ਼ੁਰੂ ਹੁੰਦੇ ਹਨ। ਬਿਨਾਂ ਥਾਂ ਵਾਲਾ ਫ਼ੋਲਡਰ ਛੱਡਿਆ ਜਾਂਦਾ ਹੈ। ਟਾਈਟਲ ਗਿਣਤੀ ਅਨੁਸਾਰ ਵੰਡਦਾ ਹੈ, ਆਕਾਰ ਅਨੁਸਾਰ ਨਹੀਂ।",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ਨਹੀਂ ਚੁਣਦਾ: ਟਾਈਟਲ ਜੋੜਨ ਵੇਲੇ ਤੁਸੀਂ ਇਸ ਗਰੁੱਪ ਦਾ ਕੋਈ ਫ਼ੋਲਡਰ ਚੁਣਦੇ ਹੋ।",
 	"mediafiles.storage.minFreeHint": "ਫ਼ੋਲਡਰ ਛੱਡਿਆ ਜਾਂਦਾ ਹੈ ਜਦੋਂ ਚੱਲ ਰਹੇ ਡਾਊਨਲੋਡਾਂ ਤੋਂ ਬਾਅਦ ਇਸ ਦੀ ਡਰਾਈਵ 'ਤੇ ਇਸ ਤੋਂ ਘੱਟ ਬਚੇ। 0 ਸਿਰਫ਼ ਉਹੀ ਰੱਖਦਾ ਹੈ ਜੋ ਇੰਪੋਰਟ ਪਹਿਲਾਂ ਹੀ ਰੱਖਦੇ ਹਨ।",
-	"mediafiles.storage.minFree": "ਰੱਖਣ ਲਈ ਖਾਲੀ ਥਾਂ (GB)",
+	"mediafiles.storage.minFree": "ਰੱਖਣ ਲਈ ਖਾਲੀ ਥਾਂ",
 	"mediafiles.storage.enabled": "ਚਾਲੂ",
 	"mediafiles.storage.folders": "ਫ਼ੋਲਡਰ",
 	"mediafiles.storage.inOther": "{group} ਵਿੱਚ",

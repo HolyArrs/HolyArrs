@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "নতুন টাইটেলগুলো পালা করে ফোল্ডারে যায়, নিচের ক্রমে, তারপর আবার শুরু থেকে। জায়গা নেই এমন ফোল্ডার বাদ যায়। টাইটেলের সংখ্যা ধরে ভাগ করে, মাপ ধরে নয়।",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs বাছে না: টাইটেল যোগ করার সময় আপনি এই গ্রুপের একটি ফোল্ডার বাছবেন।",
 	"mediafiles.storage.minFreeHint": "চলমান ডাউনলোডের পর ড্রাইভে এর চেয়ে কম থাকলে ফোল্ডারটি বাদ যায়। 0 হলে শুধু ইমপোর্ট যা রাখে তা-ই রাখা হয়।",
-	"mediafiles.storage.minFree": "খালি রাখার জায়গা (GB)",
+	"mediafiles.storage.minFree": "খালি রাখার জায়গা",
 	"mediafiles.storage.enabled": "চালু",
 	"mediafiles.storage.folders": "ফোল্ডার",
 	"mediafiles.storage.inOther": "{group}-এ",

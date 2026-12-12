@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "አዲስ ርዕሶች ከታች ባለው ቅደም ተከተል በተራ ወደ አቃፊዎቹ ይሄዳሉ፣ ከዚያ ከላይ እንደገና ይጀምራሉ። ቦታ የሌለው አቃፊ ይዘለላል። ርዕሶችን በብዛት ያከፋፍላል እንጂ በመጠን አይደለም።",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs አይመርጥም፦ ርዕስ ሲያክሉ ከዚህ ቡድን አቃፊዎች አንዱን ይመርጣሉ።",
 	"mediafiles.storage.minFreeHint": "በሂደት ላይ ካሉ ማውረዶች በኋላ ድራይቩ ከዚህ ያነሰ ቢቀረው አቃፊው ይዘለላል። 0 ማስገባቶች የሚያቆዩትን ብቻ ያቆያል።",
-	"mediafiles.storage.minFree": "የሚቆይ ነፃ ቦታ (GB)",
+	"mediafiles.storage.minFree": "የሚቆይ ነፃ ቦታ",
 	"mediafiles.storage.enabled": "በርቷል",
 	"mediafiles.storage.folders": "አቃፊዎች",
 	"mediafiles.storage.inOther": "በ{group}",

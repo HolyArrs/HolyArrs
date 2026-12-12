@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Izihloko ezintsha ziya emafolda ngokushintshana, ngokulandelana okungezansi, bese ziqala futhi phezulu. Ifolda engenasikhala iyeqiwa. Isabalalisa izihloko ngenani, hhayi ngosayizi.",
 	"mediafiles.storage.strategyHint.manual": "I-HolyArrs ayikhethi: uma wengeza isihloko, ukhetha eyodwa yamafolda aleli qembu.",
 	"mediafiles.storage.minFreeHint": "Ifolda iyeqiwa uma idrayivu yayo izosala nokuncane kunalokhu, ngemva kokulanda okusaqhubeka. U-0 ugcina kuphela lokho ukungenisa okusekugcina kakade.",
-	"mediafiles.storage.minFree": "Isikhala esikhululekile okufanele sigcinwe (GB)",
+	"mediafiles.storage.minFree": "Isikhala esikhululekile okufanele sigcinwe",
 	"mediafiles.storage.enabled": "Kuvuliwe",
 	"mediafiles.storage.folders": "Amafolda",
 	"mediafiles.storage.inOther": "ku-{group}",

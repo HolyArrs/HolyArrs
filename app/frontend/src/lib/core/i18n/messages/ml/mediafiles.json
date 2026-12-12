@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "പുതിയ ടൈറ്റിലുകൾ താഴെയുള്ള ക്രമത്തിൽ ഊഴമനുസരിച്ച് ഫോൾഡറുകളിലേക്ക് പോകും, പിന്നെ വീണ്ടും മുകളിൽ നിന്ന് തുടങ്ങും. സ്ഥലമില്ലാത്ത ഫോൾഡർ ഒഴിവാക്കും. വലുപ്പം നോക്കിയല്ല, ടൈറ്റിലുകളുടെ എണ്ണം നോക്കിയാണ് വിതരണം.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs തിരഞ്ഞെടുക്കില്ല: ടൈറ്റിൽ ചേർക്കുമ്പോൾ ഈ ഗ്രൂപ്പിലെ ഒരു ഫോൾഡർ നിങ്ങൾ തിരഞ്ഞെടുക്കുക.",
 	"mediafiles.storage.minFreeHint": "നടന്നുകൊണ്ടിരിക്കുന്ന ഡൗൺലോഡുകൾക്ക് ശേഷം ഡ്രൈവിൽ ഇതിലും കുറവ് ബാക്കിയാകുമെങ്കിൽ ഫോൾഡർ ഒഴിവാക്കും. 0 ആണെങ്കിൽ ഇംപോർട്ടുകൾ സൂക്ഷിക്കുന്നത് മാത്രം.",
-	"mediafiles.storage.minFree": "സൂക്ഷിക്കേണ്ട ഒഴിവ് (GB)",
+	"mediafiles.storage.minFree": "സൂക്ഷിക്കേണ്ട ഒഴിവ്",
 	"mediafiles.storage.enabled": "ഓൺ",
 	"mediafiles.storage.folders": "ഫോൾഡറുകൾ",
 	"mediafiles.storage.inOther": "{group}-ൽ",

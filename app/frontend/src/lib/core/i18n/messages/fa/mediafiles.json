@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "عنوان‌های جدید به نوبت، به ترتیب پایین، به پوشه‌ها می‌روند و بعد دوباره از اول. پوشهٔ بدون جا رد می‌شود. بر اساس تعداد عنوان‌ها پخش می‌کند، نه اندازه.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs انتخاب نمی‌کند: هنگام افزودن عنوان، خودتان یکی از پوشه‌های این گروه را برمی‌گزینید.",
 	"mediafiles.storage.minFreeHint": "اگر پس از دانلودهای در جریان کمتر از این مقدار روی دیسک بماند، آن پوشه رد می‌شود. ۰ فقط همان را نگه می‌دارد که درون‌ریزی نگه می‌دارد.",
-	"mediafiles.storage.minFree": "فضای خالی برای نگه‌داشتن (GB)",
+	"mediafiles.storage.minFree": "فضای خالی برای نگه‌داشتن",
 	"mediafiles.storage.enabled": "روشن",
 	"mediafiles.storage.folders": "پوشه‌ها",
 	"mediafiles.storage.inOther": "در {group}",

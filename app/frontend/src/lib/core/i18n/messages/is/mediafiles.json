@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nýir titlar fara í möppurnar til skiptis, í röðinni hér að neðan, og byrja svo aftur efst. Mappa án pláss er hoppað yfir. Dreifir eftir fjölda titla, ekki stærð.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs velur ekki: þegar þú bætir við titli velur þú eina af möppum hópsins.",
 	"mediafiles.storage.minFreeHint": "Möppu er sleppt ef drifið hefði minna en þetta laust eftir niðurhölin sem eru í gangi. 0 heldur aðeins frá því sem innflutningur heldur þegar frá.",
-	"mediafiles.storage.minFree": "Laust pláss sem á að halda (GB)",
+	"mediafiles.storage.minFree": "Laust pláss sem á að halda",
 	"mediafiles.storage.enabled": "Kveikt",
 	"mediafiles.storage.folders": "Möppur",
 	"mediafiles.storage.inOther": "í {group}",

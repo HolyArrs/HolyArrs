@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Жаңа туындылар қалталарға төмендегі ретпен кезекпен түседі, содан кейін қайта басынан басталады. Орны жоқ қалта өткізіледі. Туындыларды өлшемі бойынша емес, саны бойынша бөледі.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs таңдамайды: туынды қосқанда осы топтың қалталарының бірін өзіңіз таңдайсыз.",
 	"mediafiles.storage.minFreeHint": "Жүріп жатқан жүктеулерден кейін дискіде бұдан аз қалатын болса, қалта өткізіледі. 0 — тек импорт сақтайтын орын қалады.",
-	"mediafiles.storage.minFree": "Сақталатын бос орын (GB)",
+	"mediafiles.storage.minFree": "Сақталатын бос орын",
 	"mediafiles.storage.enabled": "Қосулы",
 	"mediafiles.storage.folders": "Қалталар",
 	"mediafiles.storage.inOther": "{group} ішінде",

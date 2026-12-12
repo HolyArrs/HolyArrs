@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "కొత్త టైటిల్‌లు కింది క్రమంలో వంతుల వారీగా ఫోల్డర్‌లకు వెళ్తాయి, తర్వాత మళ్లీ పై నుండి మొదలవుతుంది. స్థలం లేని ఫోల్డర్ దాటవేయబడుతుంది. పరిమాణం బట్టి కాకుండా టైటిల్‌ల సంఖ్య బట్టి పంచుతుంది.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ఎంచుకోదు: మీరు టైటిల్ జోడించినప్పుడు, ఈ గ్రూప్ ఫోల్డర్‌లలో ఒకటి మీరే ఎంచుకుంటారు.",
 	"mediafiles.storage.minFreeHint": "నడుస్తున్న డౌన్‌లోడ్‌ల తర్వాత డ్రైవ్‌లో ఇంతకంటే తక్కువ మిగిలితే ఫోల్డర్ దాటవేయబడుతుంది. 0 అయితే దిగుమతులు ఇప్పటికే ఉంచేది మాత్రమే ఉంచుతుంది.",
-	"mediafiles.storage.minFree": "ఉంచాల్సిన ఖాళీ స్థలం (GB)",
+	"mediafiles.storage.minFree": "ఉంచాల్సిన ఖాళీ స్థలం",
 	"mediafiles.storage.enabled": "ఆన్",
 	"mediafiles.storage.folders": "ఫోల్డర్‌లు",
 	"mediafiles.storage.inOther": "{group}లో",

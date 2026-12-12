@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nowe tytuły trafiają do folderów po kolei, w kolejności poniżej, a potem znów od początku. Folder bez miejsca jest pomijany. Dzieli według liczby tytułów, nie rozmiaru.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs nie wybiera: przy dodawaniu tytułu wybierasz jeden z folderów tej grupy.",
 	"mediafiles.storage.minFreeHint": "Folder jest pomijany, gdy na jego dysku po trwających pobraniach zostałoby mniej niż tyle. 0 zostawia tylko to, co i tak zostawiają importy.",
-	"mediafiles.storage.minFree": "Wolne miejsce do zostawienia (GB)",
+	"mediafiles.storage.minFree": "Wolne miejsce do zostawienia",
 	"mediafiles.storage.enabled": "Włączona",
 	"mediafiles.storage.folders": "Foldery",
 	"mediafiles.storage.inOther": "w {group}",

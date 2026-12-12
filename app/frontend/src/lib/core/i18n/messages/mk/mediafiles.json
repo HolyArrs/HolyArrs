@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Новите наслови одат во папките по ред, по редоследот подолу, па пак почнуваат од врвот. Папка без место се прескокнува. Ги распределува насловите по број, не по големина.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs не избира: кога додавате наслов, вие избирате една од папките на оваа група.",
 	"mediafiles.storage.minFreeHint": "Папка се прескокнува кога на нејзиниот диск би останало помалку од ова, по преземањата што сè уште траат. 0 чува само она што увозите веќе го чуваат.",
-	"mediafiles.storage.minFree": "Слободен простор за чување (GB)",
+	"mediafiles.storage.minFree": "Слободен простор за чување",
 	"mediafiles.storage.enabled": "Вклучено",
 	"mediafiles.storage.folders": "Папки",
 	"mediafiles.storage.inOther": "во {group}",

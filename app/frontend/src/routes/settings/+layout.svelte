@@ -1,9 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import '../(frame)/settings-content.css';
-	// PREVIEW ONLY (remove before PR): trial Settings looks 2 and 10.
-	import '../(frame)/settings-looks.css';
-	import SettingsLookPreview from './SettingsLookPreview.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import StatusPill from '#lib/ui/StatusPill.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
@@ -38,7 +35,6 @@
 	};
 
 	let { children }: { children: Snippet } = $props();
-	let previewLook = $state('lined'); // PREVIEW ONLY (Lined is the default look)
 	const current = $derived(appPath(page.url.pathname));
 	const home = $derived(current === '/settings');
 	const currentSection = $derived(sectionFor(sections, current));
@@ -190,8 +186,7 @@
 	</div>
 {/if}
 
-<div class="settings-shell look-fold" class:home data-settings-look={previewLook || undefined}>
-	<SettingsLookPreview bind:look={previewLook} /><!-- PREVIEW ONLY -->
+<div class="settings-shell look-fold" class:home>
 	{#if !home}
 		<div class="group-top">
 			<!-- Settings home is for staff; a member on their own pages goes back Home instead of being bounced. -->
@@ -431,7 +426,7 @@
 	.settings-content :global(:is(.field, .srow):has(textarea)) { align-items: start !important; }
 	.settings-content :global(:is(.field, .srow):has(textarea) > :is(label, .txt)) { padding-top: 10px; }
 	/* Row words, the same sizes as the Library folders rows. */
-	.settings-content :global(section.ui-settings :is(.srow > .txt > .hint, .field > .hint, label.switch .hint, .checkline .hint)) { font: 400 12px/1.35 var(--font-ui) !important; color: var(--text-muted); }
+	.settings-content :global(section.ui-settings :is(.srow > .txt > .hint, .field > .hint, label.switch .hint, .checkline .hint)) { font: 400 13px/1.4 var(--font-ui) !important; color: var(--text-muted); }
 	/* Helper lines written as small muted text are hints too: one 12px size. */
 	.settings-content :global(section.ui-settings .small.muted:not(.lead)) { font-size: 12px; line-height: 1.35; }
 	/* Every field with a control gets the same half-row control column, so controls in one card start on one edge and long values (patterns, addresses, paths) are never cut off. */

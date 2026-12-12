@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nuwe titels gaan om die beurt na die vouers, in die volgorde hieronder, en begin dan weer bo. 'n Vouer sonder plek word oorgeslaan. Versprei titels volgens getal, nie volgens grootte nie.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs kies nie: wanneer jy 'n titel byvoeg, kies jy een van hierdie groep se vouers.",
 	"mediafiles.storage.minFreeHint": "'n Vouer word oorgeslaan wanneer sy skyf minder as dit oor sou hê, ná die aflaaie wat nog loop. 0 hou net wat invoere reeds hou.",
-	"mediafiles.storage.minFree": "Vrye spasie om te hou (GB)",
+	"mediafiles.storage.minFree": "Vrye spasie om te hou",
 	"mediafiles.storage.enabled": "Aan",
 	"mediafiles.storage.folders": "Vouers",
 	"mediafiles.storage.inOther": "in {group}",

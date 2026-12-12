@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Tajuk baharu masuk ke folder secara bergilir, mengikut susunan di bawah, kemudian bermula semula dari atas. Folder tanpa ruang dilangkau. Membahagi mengikut bilangan tajuk, bukan saiz.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs tidak memilih: semasa menambah tajuk, anda memilih salah satu folder kumpulan ini.",
 	"mediafiles.storage.minFreeHint": "Folder dilangkau jika pemacunya akan tinggal kurang daripada ini selepas muat turun yang sedang berjalan. 0 hanya menyimpan apa yang import sudah simpan.",
-	"mediafiles.storage.minFree": "Ruang kosong untuk disimpan (GB)",
+	"mediafiles.storage.minFree": "Ruang kosong untuk disimpan",
 	"mediafiles.storage.enabled": "Hidup",
 	"mediafiles.storage.folders": "Folder",
 	"mediafiles.storage.inOther": "dalam {group}",

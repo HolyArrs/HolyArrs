@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Izenburu berriak karpetetara txandaka doaz, beheko ordenan, eta gero berriro goitik hasten dira. Lekurik gabeko karpeta bat saltatu egiten da. Izenburu kopuruaren arabera banatzen ditu, ez tamainaren arabera.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs-ek ez du aukeratzen: izenburu bat gehitzean, zuk aukeratzen duzu talde honetako karpetetako bat.",
 	"mediafiles.storage.minFreeHint": "Karpeta bat saltatu egiten da bere diskoan hau baino gutxiago geratuko balitz, martxan dauden deskargen ondoren. 0 balioak inportazioek gordetzen dutena bakarrik gordetzen du.",
-	"mediafiles.storage.minFree": "Gorde beharreko leku librea (GB)",
+	"mediafiles.storage.minFree": "Gorde beharreko leku librea",
 	"mediafiles.storage.enabled": "Piztuta",
 	"mediafiles.storage.folders": "Karpetak",
 	"mediafiles.storage.inOther": "taldean: {group}",

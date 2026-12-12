@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Neue Titel verteilen sich der Reihe nach auf die Ordner, in der Reihenfolge unten, danach geht es von vorn los. Ein Ordner ohne genug Platz wird übersprungen. Verteilt nach Anzahl der Titel, nicht nach ihrer Größe.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs wählt nicht selbst: Beim Hinzufügen eines Titels wählst du einen Ordner aus dieser Gruppe.",
 	"mediafiles.storage.minFreeHint": "Ein Ordner wird übersprungen, wenn auf seinem Laufwerk nach den laufenden Downloads weniger als dieser Wert frei bliebe. Bei 0 bleibt nur der Platz frei, den Importe ohnehin freihalten.",
-	"mediafiles.storage.minFree": "Mindestens frei lassen (GB)",
+	"mediafiles.storage.minFree": "Mindestens frei lassen",
 	"mediafiles.storage.enabled": "Aktiv",
 	"mediafiles.storage.folders": "Ordner",
 	"mediafiles.storage.inOther": "schon in {group}",

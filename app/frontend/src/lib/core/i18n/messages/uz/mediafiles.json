@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Yangi nomlar papkalarga quyidagi tartibda navbat bilan tushadi, so'ng yana boshidan boshlanadi. Joyi yo'q papka o'tkazib yuboriladi. Nomlarni hajm bo'yicha emas, soni bo'yicha taqsimlaydi.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs tanlamaydi: nom qo'shganingizda, bu guruh papkalaridan birini o'zingiz tanlaysiz.",
 	"mediafiles.storage.minFreeHint": "Davom etayotgan yuklamalardan keyin diskda bundan kam joy qolsa, papka o'tkazib yuboriladi. 0 faqat importlar qoldiradigan joyni saqlaydi.",
-	"mediafiles.storage.minFree": "Qoldiriladigan bo'sh joy (GB)",
+	"mediafiles.storage.minFree": "Qoldiriladigan bo'sh joy",
 	"mediafiles.storage.enabled": "Yoqilgan",
 	"mediafiles.storage.folders": "Papkalar",
 	"mediafiles.storage.inOther": "{group} da",

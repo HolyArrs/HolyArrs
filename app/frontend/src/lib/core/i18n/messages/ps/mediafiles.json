@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "نوي سرلیکونه په نوبت فولډرونو ته ځي، په لاندې ترتیب، بیا له سره پیل کېږي. بې ځایه فولډر پرېښودل کېږي. سرلیکونه د شمېر له مخې وېشي، نه د اندازې.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs نه ټاکي: کله چې سرلیک ورزیاتوئ، تاسو د دې ګروپ له فولډرونو یو ټاکئ.",
 	"mediafiles.storage.minFreeHint": "فولډر هغه وخت پرېښودل کېږي چې ډرایو یې له روانو ښکته کولو وروسته له دې لږ پاتې ولري. 0 یوازې هغه ساتي چې راوړل یې دمخه ساتي.",
-	"mediafiles.storage.minFree": "د ساتلو خالي ځای (GB)",
+	"mediafiles.storage.minFree": "د ساتلو خالي ځای",
 	"mediafiles.storage.enabled": "روښانه",
 	"mediafiles.storage.folders": "فولډرونه",
 	"mediafiles.storage.inOther": "په {group} کې",

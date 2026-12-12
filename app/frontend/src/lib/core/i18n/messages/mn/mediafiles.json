@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Шинэ гарчгууд доорх дарааллаар хавтсууд руу ээлжээр очиж, дараа нь дахин эхнээс эхэлнэ. Зайгүй хавтсыг алгасна. Гарчгийг хэмжээгээр биш, тоогоор тараана.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs сонгохгүй: гарчиг нэмэхдээ та энэ бүлгийн хавтсуудаас нэгийг сонгоно.",
 	"mediafiles.storage.minFreeHint": "Ажиллаж буй таталтуудын дараа дискэнд үүнээс бага үлдэх бол хавтсыг алгасна. 0 бол зөвхөн оруулалтын үлдээдэг зайг хадгална.",
-	"mediafiles.storage.minFree": "Үлдээх сул зай (GB)",
+	"mediafiles.storage.minFree": "Үлдээх сул зай",
 	"mediafiles.storage.enabled": "Асаалттай",
 	"mediafiles.storage.folders": "Хавтсууд",
 	"mediafiles.storage.inOther": "{group}-д",

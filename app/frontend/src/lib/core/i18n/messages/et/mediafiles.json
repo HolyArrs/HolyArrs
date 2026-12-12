@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Uued pealkirjad lähevad kaustadesse kordamööda, allolevas järjekorras, ja siis algusest uuesti. Ruumita kaust jäetakse vahele. Jagab pealkirjade arvu, mitte suuruse järgi.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ei vali: pealkirja lisamisel valid ise ühe selle rühma kaustadest.",
 	"mediafiles.storage.minFreeHint": "Kaust jäetakse vahele, kui selle kettale jääks pärast käimasolevaid allalaadimisi vähem kui see. 0 hoiab vaid seda, mida importimine juba hoiab.",
-	"mediafiles.storage.minFree": "Vabana hoitav ruum (GB)",
+	"mediafiles.storage.minFree": "Vabana hoitav ruum",
 	"mediafiles.storage.enabled": "Sees",
 	"mediafiles.storage.folders": "Kaustad",
 	"mediafiles.storage.inOther": "grupis {group}",

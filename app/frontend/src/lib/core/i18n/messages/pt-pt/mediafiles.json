@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Os títulos novos vão para as pastas à vez, pela ordem abaixo, e depois recomeçam do início. Uma pasta sem espaço é ignorada. Distribui pelo número de títulos, não pelo tamanho.",
 	"mediafiles.storage.strategyHint.manual": "O HolyArrs não escolhe: ao adicionar um título, escolhe uma das pastas deste grupo.",
 	"mediafiles.storage.minFreeHint": "Uma pasta é ignorada quando o disco ficaria com menos do que isto após as transferências em curso. 0 reserva só o que as importações já reservam.",
-	"mediafiles.storage.minFree": "Espaço livre a manter (GB)",
+	"mediafiles.storage.minFree": "Espaço livre a manter",
 	"mediafiles.storage.enabled": "Ligado",
 	"mediafiles.storage.folders": "Pastas",
 	"mediafiles.storage.inOther": "em {group}",

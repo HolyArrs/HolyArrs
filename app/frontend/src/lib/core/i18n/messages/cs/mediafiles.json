@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nové tituly jdou do složek postupně, v pořadí níže, a pak znovu od začátku. Složka bez místa se přeskočí. Rozděluje podle počtu titulů, ne podle velikosti.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs nevybírá: při přidání titulu vyberete jednu ze složek této skupiny.",
 	"mediafiles.storage.minFreeHint": "Složka se přeskočí, když by na jejím disku po běžících staženích zbylo méně než toto. 0 ponechá jen to, co ponechávají importy.",
-	"mediafiles.storage.minFree": "Volné místo k ponechání (GB)",
+	"mediafiles.storage.minFree": "Volné místo k ponechání",
 	"mediafiles.storage.enabled": "Zapnuto",
 	"mediafiles.storage.folders": "Složky",
 	"mediafiles.storage.inOther": "ve skupině {group}",

@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Les nouveaux titres vont dans les dossiers à tour de rôle, dans l'ordre ci-dessous, puis recommencent en haut. Un dossier sans place est sauté. Répartit les titres par nombre, pas par taille.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ne choisit pas : quand vous ajoutez un titre, vous choisissez un des dossiers de ce groupe.",
 	"mediafiles.storage.minFreeHint": "Un dossier est sauté quand son disque aurait moins que ceci de libre, après les téléchargements encore en cours. 0 garde seulement ce que les importations gardent déjà.",
-	"mediafiles.storage.minFree": "Espace libre à garder (Go)",
+	"mediafiles.storage.minFree": "Espace libre à garder",
 	"mediafiles.storage.enabled": "Activé",
 	"mediafiles.storage.folders": "Dossiers",
 	"mediafiles.storage.inOther": "dans {group}",

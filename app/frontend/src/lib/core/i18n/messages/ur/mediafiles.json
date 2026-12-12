@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "نئے ٹائٹلز نیچے دی گئی ترتیب میں باری باری فولڈرز میں جاتے ہیں، پھر اوپر سے دوبارہ شروع ہوتے ہیں۔ جگہ کے بغیر فولڈر چھوڑ دیا جاتا ہے۔ ٹائٹلز کو گنتی سے بانٹتا ہے، سائز سے نہیں۔",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs نہیں چنتا: ٹائٹل شامل کرتے وقت آپ اس گروپ کا ایک فولڈر چنتے ہیں۔",
 	"mediafiles.storage.minFreeHint": "جاری ڈاؤن لوڈز کے بعد اگر کسی فولڈر کی ڈرائیو پر اس سے کم بچے تو وہ چھوڑ دیا جاتا ہے۔ 0 صرف اتنا رکھتا ہے جتنا امپورٹ پہلے ہی رکھتے ہیں۔",
-	"mediafiles.storage.minFree": "رکھنے کے لیے خالی جگہ (GB)",
+	"mediafiles.storage.minFree": "رکھنے کے لیے خالی جگہ",
 	"mediafiles.storage.enabled": "آن",
 	"mediafiles.storage.folders": "فولڈرز",
 	"mediafiles.storage.inOther": "{group} میں",

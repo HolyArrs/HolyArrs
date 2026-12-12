@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Mae teitlau newydd yn mynd i'r ffolderi yn eu tro, yn y drefn isod, yna'n dechrau eto ar y brig. Mae ffolder heb le yn cael ei hepgor. Yn rhannu teitlau yn ôl nifer, nid yn ôl maint.",
 	"mediafiles.storage.strategyHint.manual": "Dydy HolyArrs ddim yn dewis: pan fyddwch chi'n ychwanegu teitl, rydych chi'n dewis un o ffolderi'r grŵp hwn.",
 	"mediafiles.storage.minFreeHint": "Mae ffolder yn cael ei hepgor pan fyddai gan ei yriant lai na hyn ar ôl, ar ôl y lawrlwythiadau sy'n dal i redeg. Mae 0 yn cadw dim ond yr hyn y mae mewnforion eisoes yn ei gadw.",
-	"mediafiles.storage.minFree": "Lle rhydd i'w gadw (GB)",
+	"mediafiles.storage.minFree": "Lle rhydd i'w gadw",
 	"mediafiles.storage.enabled": "Ymlaen",
 	"mediafiles.storage.folders": "Ffolderi",
 	"mediafiles.storage.inOther": "yn {group}",

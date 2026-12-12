@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Els títols nous van a les carpetes per torns, en l'ordre de sota, i després tornen a començar. Se salta una carpeta sense espai. Reparteix per nombre de títols, no per mida.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs no tria: quan afegeixes un títol, tries una de les carpetes d'aquest grup.",
 	"mediafiles.storage.minFreeHint": "Se salta una carpeta si al seu disc li quedaria menys que això després de les baixades en curs. 0 només reserva el que ja reserven les importacions.",
-	"mediafiles.storage.minFree": "Espai lliure que cal deixar (GB)",
+	"mediafiles.storage.minFree": "Espai lliure que cal deixar",
 	"mediafiles.storage.enabled": "Activat",
 	"mediafiles.storage.folders": "Carpetes",
 	"mediafiles.storage.inOther": "a {group}",

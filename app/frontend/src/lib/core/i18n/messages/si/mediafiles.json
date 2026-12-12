@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "නව මාතෘකා පහත අනුපිළිවෙළට වාරයෙන් වාරය ෆෝල්ඩරවලට යයි, පසුව නැවත ඉහළින් ආරම්භ වේ. ඉඩ නැති ෆෝල්ඩරයක් මඟ හැරේ. මාතෘකා බෙදන්නේ ගණන අනුව මිස ප්‍රමාණය අනුව නොවේ.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs නොතෝරයි: ඔබ මාතෘකාවක් එක් කරන විට, මෙම කණ්ඩායමේ ෆෝල්ඩරයක් ඔබ තෝරයි.",
 	"mediafiles.storage.minFreeHint": "තවම ධාවනය වන බාගැනීම්වලින් පසු එහි ධාවකයේ මෙයට වඩා අඩුවෙන් ඉතිරි වේ නම් ෆෝල්ඩරයක් මඟ හැරේ. 0 නම් ආයාත දැනටමත් තබන දේ පමණක් තබයි.",
-	"mediafiles.storage.minFree": "තබා ගත යුතු නිදහස් ඉඩ (GB)",
+	"mediafiles.storage.minFree": "තබා ගත යුතු නිදහස් ඉඩ",
 	"mediafiles.storage.enabled": "සක්‍රිය",
 	"mediafiles.storage.folders": "ෆෝල්ඩර",
 	"mediafiles.storage.inOther": "{group} හි",

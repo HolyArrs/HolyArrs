@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Novi naslovi idu u mape redom, prema poretku ispod, pa opet ispočetka. Mapa bez mjesta se preskače. Raspoređuje prema broju naslova, ne veličini.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ne bira: kad dodaješ naslov, biraš jednu od mapa ove grupe.",
 	"mediafiles.storage.minFreeHint": "Mapa se preskače ako bi njezinu disku nakon preuzimanja u tijeku ostalo manje od ovoga. 0 čuva samo ono što uvozi već čuvaju.",
-	"mediafiles.storage.minFree": "Slobodno mjesto za čuvanje (GB)",
+	"mediafiles.storage.minFree": "Slobodno mjesto za čuvanje",
 	"mediafiles.storage.enabled": "Uključeno",
 	"mediafiles.storage.folders": "Mape",
 	"mediafiles.storage.inOther": "u grupi {group}",

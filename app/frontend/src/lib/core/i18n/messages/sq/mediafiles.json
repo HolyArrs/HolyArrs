@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Titujt e rinj shkojnë te dosjet me radhë, sipas renditjes më poshtë, pastaj nisin sërish nga lart. Një dosje pa vend anashkalohet. I shpërndan titujt sipas numrit, jo sipas madhësisë.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs nuk zgjedh: kur shton një titull, zgjedh ti një nga dosjet e këtij grupi.",
 	"mediafiles.storage.minFreeHint": "Një dosje anashkalohet kur disku i saj do të kishte më pak se kaq, pas shkarkimeve që ende po ecin. 0 mban vetëm atë që mbajnë tashmë importet.",
-	"mediafiles.storage.minFree": "Hapësira e lirë për t'u mbajtur (GB)",
+	"mediafiles.storage.minFree": "Hapësira e lirë për t'u mbajtur",
 	"mediafiles.storage.enabled": "Ndezur",
 	"mediafiles.storage.folders": "Dosjet",
 	"mediafiles.storage.inOther": "në {group}",

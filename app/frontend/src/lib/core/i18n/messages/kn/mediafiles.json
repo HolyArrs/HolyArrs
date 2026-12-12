@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "ಹೊಸ ಶೀರ್ಷಿಕೆಗಳು ಕೆಳಗಿನ ಕ್ರಮದಲ್ಲಿ ಸರದಿಯಂತೆ ಫೋಲ್ಡರ್‌ಗಳಿಗೆ ಹೋಗುತ್ತವೆ, ನಂತರ ಮತ್ತೆ ಮೇಲಿನಿಂದ ಆರಂಭಿಸುತ್ತವೆ. ಜಾಗವಿಲ್ಲದ ಫೋಲ್ಡರ್ ಬಿಡಲಾಗುತ್ತದೆ. ಗಾತ್ರದಿಂದಲ್ಲ, ಸಂಖ್ಯೆಯಿಂದ ಶೀರ್ಷಿಕೆಗಳನ್ನು ಹಂಚುತ್ತದೆ.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ಆರಿಸುವುದಿಲ್ಲ: ನೀವು ಶೀರ್ಷಿಕೆ ಸೇರಿಸುವಾಗ, ಈ ಗುಂಪಿನ ಫೋಲ್ಡರ್‌ಗಳಲ್ಲಿ ಒಂದನ್ನು ಆರಿಸುತ್ತೀರಿ.",
 	"mediafiles.storage.minFreeHint": "ನಡೆಯುತ್ತಿರುವ ಡೌನ್‌ಲೋಡ್‌ಗಳ ನಂತರ ಡ್ರೈವ್‌ನಲ್ಲಿ ಇದಕ್ಕಿಂತ ಕಡಿಮೆ ಉಳಿಯುವುದಾದರೆ ಫೋಲ್ಡರ್ ಬಿಡಲಾಗುತ್ತದೆ. 0 ಆದರೆ ಆಮದುಗಳು ಈಗಾಗಲೇ ಇಡುವಷ್ಟನ್ನು ಮಾತ್ರ ಇಡುತ್ತದೆ.",
-	"mediafiles.storage.minFree": "ಇಡಬೇಕಾದ ಖಾಲಿ ಜಾಗ (GB)",
+	"mediafiles.storage.minFree": "ಇಡಬೇಕಾದ ಖಾಲಿ ಜಾಗ",
 	"mediafiles.storage.enabled": "ಆನ್",
 	"mediafiles.storage.folders": "ಫೋಲ್ಡರ್‌ಗಳು",
 	"mediafiles.storage.inOther": "{group} ನಲ್ಲಿ",

@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "I nuovi titoli vanno nelle cartelle a turno, nell'ordine qui sotto, poi ricominciano dall'inizio. Una cartella senza spazio viene saltata. Ripartisce per numero di titoli, non per dimensione.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs non sceglie: quando aggiungi un titolo, scegli una delle cartelle di questo gruppo.",
 	"mediafiles.storage.minFreeHint": "Una cartella viene saltata se al suo disco resterebbe meno di questo dopo i download in corso. 0 tiene solo ciò che le importazioni tengono già.",
-	"mediafiles.storage.minFree": "Spazio libero da lasciare (GB)",
+	"mediafiles.storage.minFree": "Spazio libero da lasciare",
 	"mediafiles.storage.enabled": "Attivo",
 	"mediafiles.storage.folders": "Cartelle",
 	"mediafiles.storage.inOther": "in {group}",

@@ -104,7 +104,7 @@ test('Remove asks first, starts from the settings and can block the release and 
 	const dialog = page.getByRole('dialog');
 	await expect(dialog.getByRole('heading', { name: 'Remove this download?' })).toBeVisible();
 	await expect(dialog.getByRole('radio', { name: /^Remove it/ })).toBeChecked();
-	await expect(dialog.getByRole('radio', { name: 'Block it and search again' })).toBeChecked();
+	await expect(dialog.getByRole('radio', { name: 'Block, search again' })).toBeChecked();
 	await expect(dialog.getByRole('radio', { name: /^Leave it there/ })).not.toBeChecked();
 	await dialog.getByRole('button', { name: 'Cancel' }).click();
 	await expect(dialog).toBeHidden();
@@ -124,6 +124,8 @@ test('Remove asks first, starts from the settings and can block the release and 
 });
 
 test('Needs a decision says why and offers every choice in the row\'s details; stopping clears it', async () => {
+	// Search again runs a real search round and Stop looking waits for the next refresh: more than the default 30 s in all.
+	test.setTimeout(90_000);
 	await decideChip().click();
 	const r = page.getByTestId('dl-table-row').filter({ hasText: 'Iron Lullaby' }).filter({ hasText: 'Review' });
 	await r.getByTestId('dl-line').click();

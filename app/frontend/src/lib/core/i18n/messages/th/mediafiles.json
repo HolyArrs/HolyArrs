@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "ชื่อเรื่องใหม่จะไปยังโฟลเดอร์ทีละโฟลเดอร์ตามลำดับด้านล่าง แล้ววนกลับไปเริ่มใหม่ โฟลเดอร์ที่ไม่มีที่ว่างจะถูกข้าม แบ่งตามจำนวนชื่อเรื่อง ไม่ใช่ตามขนาด",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ไม่เลือกให้: เมื่อเพิ่มชื่อเรื่อง คุณจะเลือกหนึ่งในโฟลเดอร์ของกลุ่มนี้เอง",
 	"mediafiles.storage.minFreeHint": "โฟลเดอร์จะถูกข้ามหากไดรฟ์เหลือพื้นที่น้อยกว่านี้หลังการดาวน์โหลดที่กำลังทำอยู่ 0 จะเว้นไว้เฉพาะที่การนำเข้าเว้นไว้อยู่แล้ว",
-	"mediafiles.storage.minFree": "ที่ว่างที่ต้องเว้นไว้ (GB)",
+	"mediafiles.storage.minFree": "ที่ว่างที่ต้องเว้นไว้",
 	"mediafiles.storage.enabled": "เปิด",
 	"mediafiles.storage.folders": "โฟลเดอร์",
 	"mediafiles.storage.inOther": "ใน {group}",

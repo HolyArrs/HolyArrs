@@ -76,7 +76,7 @@ test('history on the movie page links to the movie in History', async () => {
 
 test('health: checks run on Maintenance, show on Home, and their settings are saved', async () => {
 	await page.goto('/settings/this-app');
-	await page.getByRole('link', { name: 'Maintenance', exact: true }).click();
+	await page.getByTestId('settings-nav').getByRole('link', { name: 'Maintenance', exact: true }).click();
 	await expect(page.getByRole('heading', { name: 'Maintenance', level: 1 })).toBeVisible();
 	await page.getByRole('button', { name: 'Check again' }).click();
 	const checks = page.getByTestId('health-check');
@@ -224,8 +224,9 @@ test('alerts: add an ntfy topic, send a test, the topic gets the text', async ()
 
 test('media servers: add Jellyfin, test it, a wrong key is said plainly', async () => {
 	await page.goto('/settings');
-	// The Linked apps card opens on Media servers.
-	await page.getByTestId('settings-group').filter({ hasText: 'Linked apps' }).click();
+	// The Connected Apps card opens its section; Media Servers is its first page.
+	await page.getByTestId('settings-group').filter({ hasText: 'Connected Apps' }).click();
+	await page.locator('main').getByRole('link', { name: /^Media Servers/ }).first().click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Media Servers' })).toBeVisible();
 	await page.getByRole('button', { name: 'Add a media server' }).first().click();
 	await page.getByLabel('Name', { exact: true }).fill('Lab Jellyfin');

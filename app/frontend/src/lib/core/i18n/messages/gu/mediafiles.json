@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "નવાં ટાઇટલ નીચેના ક્રમમાં વારાફરતી ફોલ્ડરમાં જાય છે, પછી ફરી ઉપરથી શરૂ થાય છે. જગ્યા વગરનું ફોલ્ડર છોડી દેવાય છે. ટાઇટલ કદ પ્રમાણે નહીં, સંખ્યા પ્રમાણે વહેંચાય છે.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs પસંદ કરતું નથી: તમે ટાઇટલ ઉમેરો ત્યારે આ જૂથનું એક ફોલ્ડર પસંદ કરો છો.",
 	"mediafiles.storage.minFreeHint": "ચાલુ ડાઉનલોડ પછી ડ્રાઇવ પર આના કરતાં ઓછું બચે તો ફોલ્ડર છોડી દેવાય છે. 0 એટલે આયાત જેટલું રાખે છે તેટલું જ.",
-	"mediafiles.storage.minFree": "રાખવાની ખાલી જગ્યા (GB)",
+	"mediafiles.storage.minFree": "રાખવાની ખાલી જગ્યા",
 	"mediafiles.storage.enabled": "ચાલુ",
 	"mediafiles.storage.folders": "ફોલ્ડર",
 	"mediafiles.storage.inOther": "{group} માં",

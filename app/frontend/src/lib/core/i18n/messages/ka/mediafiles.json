@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "ახალი სათაურები საქაღალდეებში რიგრიგობით მიდის, ქვემოთ მოცემული წესრიგით, შემდეგ თავიდან იწყება. საქაღალდე ადგილის გარეშე გამოტოვდება. ანაწილებს სათაურების რაოდენობით და არა ზომით.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs არ ირჩევს: სათაურის დამატებისას თქვენ ირჩევთ ამ ჯგუფის ერთ-ერთ საქაღალდეს.",
 	"mediafiles.storage.minFreeHint": "საქაღალდე გამოტოვდება, თუ მის დისკზე მიმდინარე ჩამოტვირთვების შემდეგ ამაზე ნაკლები დარჩება. 0 ტოვებს მხოლოდ იმას, რასაც შემოტანა ისედაც ტოვებს.",
-	"mediafiles.storage.minFree": "დასატოვებელი თავისუფალი ადგილი (GB)",
+	"mediafiles.storage.minFree": "დასატოვებელი თავისუფალი ადგილი",
 	"mediafiles.storage.enabled": "ჩართული",
 	"mediafiles.storage.folders": "საქაღალდეები",
 	"mediafiles.storage.inOther": "ჯგუფში {group}",

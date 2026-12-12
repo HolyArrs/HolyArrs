@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nauji pavadinimai patenka į aplankus paeiliui, žemiau nurodyta tvarka, paskui vėl nuo pradžių. Aplankas be vietos praleidžiamas. Skirsto pagal pavadinimų skaičių, ne dydį.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs nerenka: pridėdami pavadinimą, pasirenkate vieną šios grupės aplankų.",
 	"mediafiles.storage.minFreeHint": "Aplankas praleidžiamas, jei jo diske po vykstančių atsisiuntimų liktų mažiau nei tiek. 0 palieka tik tai, ką importai jau palieka.",
-	"mediafiles.storage.minFree": "Paliekama laisva vieta (GB)",
+	"mediafiles.storage.minFree": "Paliekama laisva vieta",
 	"mediafiles.storage.enabled": "Įjungta",
 	"mediafiles.storage.folders": "Aplankai",
 	"mediafiles.storage.inOther": "grupėje {group}",

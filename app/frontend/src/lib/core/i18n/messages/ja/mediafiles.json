@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "新しいタイトルは、下の順番でフォルダーに順に入り、最後まで行くと最初に戻ります。空きのないフォルダーは飛ばされます。サイズではなくタイトルの数で振り分けます。",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs は選びません。タイトルを追加するときに、このグループのフォルダーから選びます。",
 	"mediafiles.storage.minFreeHint": "実行中のダウンロード後にドライブの空きがこれより少なくなるフォルダーは飛ばされます。0 ではインポートが確保する分だけを残します。",
-	"mediafiles.storage.minFree": "空けておく容量（GB）",
+	"mediafiles.storage.minFree": "空けておく容量",
 	"mediafiles.storage.enabled": "オン",
 	"mediafiles.storage.folders": "フォルダー",
 	"mediafiles.storage.inOther": "{group} 内",

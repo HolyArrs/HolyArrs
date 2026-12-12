@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Judul baru masuk ke folder secara bergiliran, sesuai urutan di bawah, lalu mulai lagi dari atas. Folder tanpa ruang dilewati. Membagi menurut jumlah judul, bukan ukuran.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs tidak memilih: saat menambahkan judul, Anda memilih salah satu folder grup ini.",
 	"mediafiles.storage.minFreeHint": "Folder dilewati bila drive-nya akan tersisa kurang dari ini setelah unduhan yang berjalan. 0 hanya menyisakan yang sudah disisakan impor.",
-	"mediafiles.storage.minFree": "Ruang kosong yang disisakan (GB)",
+	"mediafiles.storage.minFree": "Ruang kosong yang disisakan",
 	"mediafiles.storage.enabled": "Nyala",
 	"mediafiles.storage.folders": "Folder",
 	"mediafiles.storage.inOther": "di {group}",

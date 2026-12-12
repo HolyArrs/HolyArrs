@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Ang mga bagong title ay pupunta sa mga folder nang salitan, ayon sa pagkakasunod sa ibaba, saka uulit mula sa simula. Nilalaktawan ang folder na walang espasyo. Hinahati ayon sa dami ng title, hindi sa laki.",
 	"mediafiles.storage.strategyHint.manual": "Hindi pumipili ang HolyArrs: kapag nagdagdag ka ng title, ikaw ang pipili ng isa sa mga folder ng group na ito.",
 	"mediafiles.storage.minFreeHint": "Nilalaktawan ang folder kung mas kaunti pa rito ang matitira sa drive nito pagkatapos ng mga tumatakbong download. Sa 0, ang itinatabi lang ay ang itinatabi na ng import.",
-	"mediafiles.storage.minFree": "Espasyong ititira (GB)",
+	"mediafiles.storage.minFree": "Espasyong ititira",
 	"mediafiles.storage.enabled": "Naka-on",
 	"mediafiles.storage.folders": "Mga folder",
 	"mediafiles.storage.inOther": "sa {group}",

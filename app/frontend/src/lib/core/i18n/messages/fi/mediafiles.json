@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Uudet nimikkeet menevät kansioihin vuorotellen, alla olevassa järjestyksessä, ja sitten taas alusta. Kansio, jossa ei ole tilaa, ohitetaan. Jakaa nimikkeiden määrän, ei koon mukaan.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ei valitse: kun lisäät nimikkeen, valitset jonkin tämän ryhmän kansioista.",
 	"mediafiles.storage.minFreeHint": "Kansio ohitetaan, jos sen asemalle jäisi käynnissä olevien latausten jälkeen vähemmän kuin tämä. 0 varaa vain sen, minkä tuonnit jo varaavat.",
-	"mediafiles.storage.minFree": "Vapaana pidettävä tila (Gt)",
+	"mediafiles.storage.minFree": "Vapaana pidettävä tila",
 	"mediafiles.storage.enabled": "Päällä",
 	"mediafiles.storage.folders": "Kansiot",
 	"mediafiles.storage.inOther": "ryhmässä {group}",

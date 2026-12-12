@@ -148,6 +148,7 @@ test('Settings > Search has the season pack choices', async () => {
 	await page.getByRole('button', { name: 'Save' }).click();
 	// Scan once the saved note is in, not while it fades in.
 	await expect(page.getByRole('status')).toContainText('Search settings saved');
+	await page.evaluate(() => window.scrollTo(0, 0));
 	await axe(page, 'search settings');
 });
 

@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nya titlar går till mapparna i tur och ordning, i ordningen nedan, och börjar sedan om från toppen. En mapp utan plats hoppas över. Fördelar efter antal titlar, inte storlek.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs väljer inte: när du lägger till en titel väljer du en av gruppens mappar.",
 	"mediafiles.storage.minFreeHint": "En mapp hoppas över om dess disk skulle ha mindre än detta kvar efter pågående nedladdningar. 0 håller bara undan det som importer redan håller undan.",
-	"mediafiles.storage.minFree": "Ledigt utrymme att behålla (GB)",
+	"mediafiles.storage.minFree": "Ledigt utrymme att behålla",
 	"mediafiles.storage.enabled": "På",
 	"mediafiles.storage.folders": "Mappar",
 	"mediafiles.storage.inOther": "i {group}",

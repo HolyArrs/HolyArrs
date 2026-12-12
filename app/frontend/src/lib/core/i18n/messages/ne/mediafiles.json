@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "नयाँ शीर्षकहरू तलको क्रममा फोल्डरहरूमा पालैपालो जान्छन्, अनि फेरि माथिबाट सुरु हुन्छ। ठाउँ नभएको फोल्डर छुटाइन्छ। शीर्षकलाई सङ्ख्याअनुसार फैलाउँछ, आकारअनुसार होइन।",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs ले छान्दैन: शीर्षक थप्दा तपाईं यो समूहको एउटा फोल्डर छान्नुहुन्छ।",
 	"mediafiles.storage.minFreeHint": "चलिरहेका डाउनलोडपछि ड्राइभमा यसभन्दा कम बाँकी रहने भए फोल्डर छुटाइन्छ। 0 ले आयातले पहिले नै राख्ने मात्र राख्छ।",
-	"mediafiles.storage.minFree": "राख्ने खाली ठाउँ (GB)",
+	"mediafiles.storage.minFree": "राख्ने खाली ठाउँ",
 	"mediafiles.storage.enabled": "खुला",
 	"mediafiles.storage.folders": "फोल्डरहरू",
 	"mediafiles.storage.inOther": "{group} मा",

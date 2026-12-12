@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Vichwa vipya vinaenda kwenye folda kwa zamu, kwa mpangilio ulio hapa chini, kisha vinaanza tena juu. Folda isiyo na nafasi inarukwa. Inagawa vichwa kwa idadi, si kwa ukubwa.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs haichagui: unapoongeza kichwa, unachagua moja ya folda za kikundi hiki.",
 	"mediafiles.storage.minFreeHint": "Folda inarukwa wakati diski yake ingebaki na chini ya kiasi hiki, baada ya upakuaji unaoendelea. 0 inabakiza tu kile ambacho uingizaji tayari unabakiza.",
-	"mediafiles.storage.minFree": "Nafasi wazi ya kubakiza (GB)",
+	"mediafiles.storage.minFree": "Nafasi wazi ya kubakiza",
 	"mediafiles.storage.enabled": "Imewashwa",
 	"mediafiles.storage.folders": "Folda",
 	"mediafiles.storage.inOther": "katika {group}",

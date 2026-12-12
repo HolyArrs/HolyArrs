@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "ခေါင်းစဉ်အသစ်များသည် အောက်ပါအစီအစဉ်အတိုင်း ဖိုင်တွဲများသို့ အလှည့်ကျ သွားပြီး ထိပ်မှ ပြန်စမည်။ နေရာမရှိသော ဖိုင်တွဲကို ကျော်မည်။ အရွယ်အစားဖြင့်မဟုတ်ဘဲ အရေအတွက်ဖြင့် ဖြန့်သည်။",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs က မရွေးပါ: ခေါင်းစဉ်ထည့်သောအခါ ဤအုပ်စု၏ ဖိုင်တွဲတစ်ခုကို သင်ရွေးပါ။",
 	"mediafiles.storage.minFreeHint": "ဆက်လုပ်နေသော ဒေါင်းလုဒ်များပြီးနောက် drive တွင် ဤပမာဏထက် နည်းနည်းသာ ကျန်မည်ဆိုလျှင် ဖိုင်တွဲကို ကျော်မည်။ 0 ဆိုလျှင် တင်သွင်းမှုများ ထားပြီးသားကိုသာ ထားမည်။",
-	"mediafiles.storage.minFree": "ထားရန် နေရာလွတ် (GB)",
+	"mediafiles.storage.minFree": "ထားရန် နေရာလွတ်",
 	"mediafiles.storage.enabled": "ဖွင့်",
 	"mediafiles.storage.folders": "ဖိုင်တွဲများ",
 	"mediafiles.storage.inOther": "{group} ထဲတွင်",

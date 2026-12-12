@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Нові тайтли потрапляють у папки по черзі, у порядку нижче, а потім знову з початку. Папку без місця пропущено. Розподіляє за кількістю тайтлів, а не за розміром.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs не вибирає: додаючи назву, ви обираєте одну з тек цієї групи.",
 	"mediafiles.storage.minFreeHint": "Теку пропускається, якщо на її диску після поточних завантажень залишилося б менше за це. 0 залишає лише те, що вже залишає імпорт.",
-	"mediafiles.storage.minFree": "Лишати вільним (ГБ)",
+	"mediafiles.storage.minFree": "Лишати вільним",
 	"mediafiles.storage.enabled": "Увімк.",
 	"mediafiles.storage.folders": "Теки",
 	"mediafiles.storage.inOther": "у {group}",

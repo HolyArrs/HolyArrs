@@ -7,6 +7,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import Field from '#lib/ui/Field.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -227,10 +228,9 @@
 			</select>
 			<span class="xs muted" data-testid="storage-strategy-hint">{strategyHint(draft.strategy)}</span>
 		</label>
-		<label class="row-f">{t('mediafiles.storage.minFree')}
-			<input class="input num" type="number" min="0" step="0.1" inputmode="decimal" bind:value={draft.minFreeGB} data-testid="storage-min-free" />
-			<span class="xs muted">{t('mediafiles.storage.minFreeHint')}</span>
-		</label>
+		<Field id="storage-min-free" label={t('mediafiles.storage.minFree')} hint={t('mediafiles.storage.minFreeHint')} unit={t('health.unit.gb')}>
+			<input id="storage-min-free" class="input num" type="number" min="0" step="0.1" inputmode="decimal" bind:value={draft.minFreeGB} aria-describedby="storage-min-free-hint" data-testid="storage-min-free" />
+		</Field>
 		<label class="cond"><input type="checkbox" bind:checked={draft.enabled} /> {t('mediafiles.storage.enabled')}</label>
 		<fieldset>
 			<legend>{t('mediafiles.storage.folders')}</legend>

@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Нови наслови иду у фасцикле редом, по редоследу испод, па поново од почетка. Фасцикла без места се прескаче. Расподељује по броју наслова, не по величини.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs не бира: када додаш наслов, бираш једну од фасцикли ове групе.",
 	"mediafiles.storage.minFreeHint": "Фасцикла се прескаче ако би њеном диску после преузимања у току остало мање од овога. 0 чува само оно што увози већ чувају.",
-	"mediafiles.storage.minFree": "Слободно место за чување (GB)",
+	"mediafiles.storage.minFree": "Слободно место за чување",
 	"mediafiles.storage.enabled": "Укључено",
 	"mediafiles.storage.folders": "Фасцикле",
 	"mediafiles.storage.inOther": "у групи {group}",

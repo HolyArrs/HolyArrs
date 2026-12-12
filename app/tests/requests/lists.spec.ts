@@ -16,8 +16,8 @@ test.beforeAll(async ({ browser }) => {
 
 test('a TMDB list adds its movies by itself and skips the Never-add list', async () => {
 	await page.goto('/settings');
-	await page.getByTestId('settings-group').filter({ hasText: 'Library' }).click();
-	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Lists & Tracking', exact: true }).click();
+	await page.getByTestId('settings-group').filter({ hasText: 'Connected Apps' }).click();
+	await page.locator('main').getByRole('link', { name: /^Lists & Tracking/ }).first().click();
 	await expect(page.getByRole('heading', { level: 1, name: 'Lists & Tracking' })).toBeVisible();
 	await expect(page.getByText('No Outside lists', { exact: true })).toBeVisible();
 

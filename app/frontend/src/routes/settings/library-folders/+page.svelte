@@ -729,23 +729,23 @@
 	.fl-add { display: flex; }
 
 	/* Lined look: each kind is a plain table under its title line: Path · Free space · Quality · Status · actions; no sheet, no tiles. */
-	:global(.settings-shell[data-settings-look='lined']) .fl-group h3 { margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line); font: 600 17px/1.3 var(--font-ui); color: var(--text); }
-	:global(.settings-shell[data-settings-look='lined']) .fl-group h3 :global(svg), :global(.settings-shell[data-settings-look='lined']) .fl-group h3 .cnt { display: none; }
-	:global(.settings-shell[data-settings-look='lined']) .fl { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
-	:global(.settings-shell[data-settings-look='lined']) .fl .folder { padding: 10px 0; min-height: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
-	:global(.settings-shell[data-settings-look='lined']) .fl .folder:hover { background: none; }
-	:global(.settings-shell[data-settings-look='lined']) .ic { display: none; }
-	:global(.settings-shell[data-settings-look='lined']) .fl-groups { gap: 32px; }
-	:global(.settings-shell[data-settings-look='lined']) .fl-add { margin-top: -20px; }
+	:global(.settings-shell.settings-shell) .fl-group h3 { margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line); font: 600 18px/1.3 var(--font-ui); color: var(--text); }
+	:global(.settings-shell.settings-shell) .fl-group h3 :global(svg), :global(.settings-shell.settings-shell) .fl-group h3 .cnt { display: none; }
+	:global(.settings-shell.settings-shell) .fl { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+	:global(.settings-shell.settings-shell) .fl .folder { padding: 10px 0; min-height: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
+	:global(.settings-shell.settings-shell) .fl .folder:hover { background: none; }
+	:global(.settings-shell.settings-shell) .ic { display: none; }
+	:global(.settings-shell.settings-shell) .fl-groups { gap: 32px; }
+	:global(.settings-shell.settings-shell) .fl-add { margin-top: -20px; }
 	@container settings (min-width: 820.02px) {
-		:global(.settings-shell[data-settings-look='lined']) .fl-group { --fl-cols: minmax(0, 1fr) 120px 232px 180px auto; }
-		:global(.settings-shell[data-settings-look='lined']) .fl-group:not(:has(.qpick)) { --fl-cols: minmax(0, 1fr) 120px 180px auto; }
-		:global(.settings-shell[data-settings-look='lined']) .fl-head { display: grid; grid-template-columns: var(--fl-cols); column-gap: 16px; padding: 8px 0 6px; border-bottom: 1px solid var(--line); color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); }
-		:global(.settings-shell[data-settings-look='lined']) .fl-head .r { text-align: end; }
-		:global(.settings-shell[data-settings-look='lined']) .folder { grid-template-columns: var(--fl-cols); }
-		:global(.settings-shell[data-settings-look='lined']) .folder .nt, :global(.settings-shell[data-settings-look='lined']) .folder .mv { grid-column: 1 / -1; }
-		:global(.settings-shell[data-settings-look='lined']) .qpick { width: auto; }
-		:global(.settings-shell[data-settings-look='lined']) .qpick :global(.trigger.row), :global(.settings-shell[data-settings-look='lined']) .qro { padding-inline: 0; }
+		:global(.settings-shell.settings-shell) .fl-group { --fl-cols: minmax(0, 1fr) 120px 232px 180px auto; }
+		:global(.settings-shell.settings-shell) .fl-group:not(:has(.qpick)) { --fl-cols: minmax(0, 1fr) 120px 180px auto; }
+		:global(.settings-shell.settings-shell) .fl-head { display: grid; grid-template-columns: var(--fl-cols); column-gap: 16px; padding: 8px 0 6px; border-bottom: 1px solid var(--line); color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); }
+		:global(.settings-shell.settings-shell) .fl-head .r { text-align: end; }
+		:global(.settings-shell.settings-shell) .folder { grid-template-columns: var(--fl-cols); }
+		:global(.settings-shell.settings-shell) .folder .nt, :global(.settings-shell.settings-shell) .folder .mv { grid-column: 1 / -1; }
+		:global(.settings-shell.settings-shell) .qpick { width: auto; }
+		:global(.settings-shell.settings-shell) .qpick :global(.trigger.row), :global(.settings-shell.settings-shell) .qro { padding-inline: 0; }
 	}
 
 	@container settings (max-width: 820px) {

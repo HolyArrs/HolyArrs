@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nye titler går til mapperne på skift, i rækkefølgen nedenfor, og starter så forfra. En mappe uden plads springes over. Fordeler efter antal titler, ikke størrelse.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs vælger ikke: når du tilføjer en titel, vælger du en af gruppens mapper.",
 	"mediafiles.storage.minFreeHint": "En mappe springes over, hvis dens drev ville have mindre end dette tilbage efter de igangværende downloads. 0 holder kun det fri, som importer allerede gør.",
-	"mediafiles.storage.minFree": "Ledig plads der skal holdes (GB)",
+	"mediafiles.storage.minFree": "Ledig plads der skal holdes",
 	"mediafiles.storage.enabled": "Til",
 	"mediafiles.storage.folders": "Mapper",
 	"mediafiles.storage.inOther": "i {group}",

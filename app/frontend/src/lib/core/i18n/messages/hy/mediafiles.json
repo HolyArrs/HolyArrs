@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Նոր վերնագրերը հերթով գնում են թղթապանակներ՝ ստորև նշված կարգով, ապա նորից սկսում վերևից։ Առանց տեղի թղթապանակը բաց է թողնվում։ Վերնագրերը բաշխում է ըստ քանակի, ոչ թե չափի։",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs-ը չի ընտրում. վերնագիր ավելացնելիս դուք եք ընտրում այս խմբի թղթապանակներից մեկը։",
 	"mediafiles.storage.minFreeHint": "Թղթապանակը բաց է թողնվում, եթե դրա սկավառակում սրանից քիչ կմնա՝ դեռ ընթացող ներբեռնումներից հետո։ 0-ն պահում է միայն այն, ինչ ներմուծումներն արդեն պահում են։",
-	"mediafiles.storage.minFree": "Պահվող ազատ տեղ (GB)",
+	"mediafiles.storage.minFree": "Պահվող ազատ տեղ",
 	"mediafiles.storage.enabled": "Միացված",
 	"mediafiles.storage.folders": "Թղթապանակներ",
 	"mediafiles.storage.inOther": "{group}-ում",

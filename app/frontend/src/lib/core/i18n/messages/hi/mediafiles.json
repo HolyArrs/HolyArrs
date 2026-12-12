@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "नए टाइटल बारी-बारी से फ़ोल्डरों में जाते हैं, नीचे दिए क्रम में, फिर शुरू से दोबारा। बिना जगह वाला फ़ोल्डर छोड़ दिया जाता है। टाइटलों की गिनती से बाँटता है, साइज़ से नहीं।",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs नहीं चुनता: टाइटल जोड़ते समय आप इस समूह का एक फ़ोल्डर चुनते हैं।",
 	"mediafiles.storage.minFreeHint": "चल रहे डाउनलोड के बाद ड्राइव पर इससे कम बचे तो फ़ोल्डर छोड़ दिया जाता है। 0 पर सिर्फ़ उतना बचाया जाता है जितना इम्पोर्ट पहले से बचाते हैं।",
-	"mediafiles.storage.minFree": "खाली रखने की जगह (GB)",
+	"mediafiles.storage.minFree": "खाली रखने की जगह",
 	"mediafiles.storage.enabled": "चालू",
 	"mediafiles.storage.folders": "फ़ोल्डर",
 	"mediafiles.storage.inOther": "{group} में",

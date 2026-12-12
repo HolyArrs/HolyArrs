@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Az új címek sorban kerülnek a mappákba, az alábbi sorrendben, aztán újra elölről. A hely nélküli mappa kimarad. A címek száma szerint oszt el, nem a méretük szerint.",
 	"mediafiles.storage.strategyHint.manual": "A HolyArrs nem választ: cím hozzáadásakor te választod ki a csoport egyik mappáját.",
 	"mediafiles.storage.minFreeHint": "Egy mappa kimarad, ha a meghajtóján a futó letöltések után ennél kevesebb maradna. 0 esetén csak annyi marad, amennyit az importálás amúgy is meghagy.",
-	"mediafiles.storage.minFree": "Szabadon hagyandó hely (GB)",
+	"mediafiles.storage.minFree": "Szabadon hagyandó hely",
 	"mediafiles.storage.enabled": "Be",
 	"mediafiles.storage.folders": "Mappák",
 	"mediafiles.storage.inOther": "itt: {group}",

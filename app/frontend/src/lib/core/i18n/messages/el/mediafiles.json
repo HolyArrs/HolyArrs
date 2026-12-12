@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Οι νέοι τίτλοι πηγαίνουν στους φακέλους εκ περιτροπής, με τη σειρά παρακάτω, και μετά ξανά από την αρχή. Ένας φάκελος χωρίς χώρο παραλείπεται. Μοιράζει κατά πλήθος τίτλων, όχι κατά μέγεθος.",
 	"mediafiles.storage.strategyHint.manual": "Το HolyArrs δεν επιλέγει: όταν προσθέτετε τίτλο, διαλέγετε έναν από τους φακέλους της ομάδας.",
 	"mediafiles.storage.minFreeHint": "Ένας φάκελος παραλείπεται αν ο δίσκος του θα είχε λιγότερο από αυτό μετά τις λήψεις σε εξέλιξη. Το 0 κρατά μόνο ό,τι κρατούν ήδη οι εισαγωγές.",
-	"mediafiles.storage.minFree": "Ελεύθερος χώρος που κρατιέται (GB)",
+	"mediafiles.storage.minFree": "Ελεύθερος χώρος που κρατιέται",
 	"mediafiles.storage.enabled": "Ενεργή",
 	"mediafiles.storage.folders": "Φάκελοι",
 	"mediafiles.storage.inOther": "στην {group}",

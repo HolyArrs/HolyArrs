@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "नवी टायटल खालील क्रमाने फोल्डरमध्ये आळीपाळीने जातात, मग पुन्हा वरून सुरू होतात. जागा नसलेला फोल्डर वगळला जातो. टायटल आकारानुसार नव्हे, संख्येनुसार पसरवते.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs निवडत नाही: टायटल जोडताना तुम्ही या गटातील एक फोल्डर निवडता.",
 	"mediafiles.storage.minFreeHint": "चालू डाउनलोडनंतर ड्राइव्हवर यापेक्षा कमी जागा उरणार असल्यास फोल्डर वगळला जातो. 0 फक्त आयात आधीच ठेवते तेवढेच ठेवते.",
-	"mediafiles.storage.minFree": "ठेवायची मोकळी जागा (GB)",
+	"mediafiles.storage.minFree": "ठेवायची मोकळी जागा",
 	"mediafiles.storage.enabled": "चालू",
 	"mediafiles.storage.folders": "फोल्डर",
 	"mediafiles.storage.inOther": "{group} मध्ये",

@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Nieuwe titels gaan om de beurt naar de mappen, in de volgorde hieronder, en beginnen dan weer bovenaan. Een map zonder ruimte wordt overgeslagen. Verdeelt op aantal titels, niet op grootte.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs kiest niet: bij het toevoegen van een titel kies je een van de mappen van deze groep.",
 	"mediafiles.storage.minFreeHint": "Een map wordt overgeslagen als er op de schijf na de lopende downloads minder dan dit over zou zijn. 0 houdt alleen vrij wat imports al vrijhouden.",
-	"mediafiles.storage.minFree": "Vrij te houden ruimte (GB)",
+	"mediafiles.storage.minFree": "Vrij te houden ruimte",
 	"mediafiles.storage.enabled": "Aan",
 	"mediafiles.storage.folders": "Mappen",
 	"mediafiles.storage.inOther": "in {group}",

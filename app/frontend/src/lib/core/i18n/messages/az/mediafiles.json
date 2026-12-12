@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "Yeni başlıqlar aşağıdakı sıra ilə növbə ilə qovluqlara gedir, sonra yenidən yuxarıdan başlayır. Yeri olmayan qovluq ötürülür. Başlıqları ölçüyə görə yox, sayına görə paylayır.",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs seçmir: başlıq əlavə edəndə bu qrupun qovluqlarından birini siz seçirsiniz.",
 	"mediafiles.storage.minFreeHint": "Hələ gedən yükləmələrdən sonra diskdə bundan az qalacaqsa, qovluq ötürülür. 0 yalnız idxalın onsuz da saxladığını saxlayır.",
-	"mediafiles.storage.minFree": "Saxlanılacaq boş yer (GB)",
+	"mediafiles.storage.minFree": "Saxlanılacaq boş yer",
 	"mediafiles.storage.enabled": "Açıq",
 	"mediafiles.storage.folders": "Qovluqlar",
 	"mediafiles.storage.inOther": "{group} qrupunda",

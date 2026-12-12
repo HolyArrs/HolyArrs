@@ -737,7 +737,7 @@
 	"mediafiles.storage.strategyHint.round_robin": "ចំណងជើងថ្មីទៅថតតាមវេន តាមលំដាប់ខាងក្រោម បន្ទាប់មកចាប់ផ្ដើមពីលើវិញ។ ថតដែលគ្មានកន្លែងត្រូវរំលង។ ចែកចំណងជើងតាមចំនួន មិនមែនតាមទំហំទេ។",
 	"mediafiles.storage.strategyHint.manual": "HolyArrs មិនជ្រើសទេ៖ ពេលអ្នកបន្ថែមចំណងជើង អ្នកជ្រើសថតមួយរបស់ក្រុមនេះ។",
 	"mediafiles.storage.minFreeHint": "ថតត្រូវរំលងពេលដ្រាយរបស់វានឹងនៅសល់តិចជាងនេះ បន្ទាប់ពីការទាញយកដែលកំពុងដំណើរការ។ 0 ទុកតែអ្វីដែលការនាំចូលទុករួចហើយ។",
-	"mediafiles.storage.minFree": "ទំហំទំនេរដែលត្រូវទុក (GB)",
+	"mediafiles.storage.minFree": "ទំហំទំនេរដែលត្រូវទុក",
 	"mediafiles.storage.enabled": "បើក",
 	"mediafiles.storage.folders": "ថត",
 	"mediafiles.storage.inOther": "នៅក្នុង {group}",
