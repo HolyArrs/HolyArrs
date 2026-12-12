@@ -16,13 +16,30 @@ var pinnedKeys = []string{
 	"dmodZ/Y7L1QCT4EqPgZCxDhe1ZpWz1xhCgnl6PJ/uNQ=", // backup
 }
 
+// pinnedLanguageKeys are the ed25519 public keys (base64) the language list
+// may also be signed with. The key lives only in the HolyArrs-Languages
+// repo's language-signing environment; if it is lost, a release pins a new
+// one. The list stays signed with a plugin key until apps from before 1.4.0
+// are gone, so those keep their packs.
+var pinnedLanguageKeys = []string{
+	"VqYFAXmgKlC8GJ2sWkMiqagZdR5o7UxwfgwsjYpZoVw=",
+}
+
+// LanguageKeys returns the keys the language list may be signed with: the
+// language keys first, then the given plugin keys.
+func LanguageKeys(plugin []ed25519.PublicKey) []ed25519.PublicKey {
+	return append(decodeKeys(pinnedLanguageKeys), plugin...)
+}
+
 // PinnedKeyStrings returns the pinned keys as written (base64).
 func PinnedKeyStrings() []string { return append([]string(nil), pinnedKeys...) }
 
 // PinnedKeys returns the pinned public keys, skipping any that is malformed.
-func PinnedKeys() []ed25519.PublicKey {
+func PinnedKeys() []ed25519.PublicKey { return decodeKeys(pinnedKeys) }
+
+func decodeKeys(in []string) []ed25519.PublicKey {
 	var keys []ed25519.PublicKey
-	for _, k := range pinnedKeys {
+	for _, k := range in {
 		b, err := base64.StdEncoding.DecodeString(k)
 		if err != nil || len(b) != ed25519.PublicKeySize {
 			log.Printf("plugins: pinned key %q is not an ed25519 public key; skipped", k)
