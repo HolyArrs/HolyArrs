@@ -215,6 +215,9 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 			Data:    map[string]any{"library_folder_id": lf.ID, "path": lf.Path, "reason": why}})
 		return nil
 	}
+	if err := s.followCaseRenames(ctx, lf, files, func(fn func() error) error { return fn() }, by); err != nil {
+		return err
+	}
 	knownPaths := map[string]bool{}
 	type change struct {
 		f  mediafiles.File

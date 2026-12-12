@@ -117,6 +117,10 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		return nil
 	}
 
+	if err := s.followCaseRenames(ctx, lf, files, func(fn func() error) error { return s.withRescanLocks(ctx, fn) }, by); err != nil {
+		return err
+	}
+
 	type fileChange struct {
 		f  mediafiles.File
 		to string
