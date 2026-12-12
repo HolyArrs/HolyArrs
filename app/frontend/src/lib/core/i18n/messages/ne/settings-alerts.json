@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "आफ्ना सूचनाहरू पूरा गर्नुहोस्",
 	"settings.alerts.finishLead": "यी सूचनाहरू बन्द अवस्थामा आए। हरेकलाई चाहिने कुरा लेख्नुहोस्, परीक्षण पठाउनुहोस्, अनि खोल्नुहोस्।",
 	"settings.alerts.turnOn": "खोल्नुहोस्",
-	"settings.alerts.turnedOn": "{name} खुला छ"
+	"settings.alerts.turnedOn": "{name} खुला छ",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

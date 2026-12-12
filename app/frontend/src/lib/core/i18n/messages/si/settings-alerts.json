@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "ඔබේ දැනුම්දීම් සම්පූර්ණ කරන්න",
 	"settings.alerts.finishLead": "මෙම දැනුම්දීම් අක්‍රියව පැමිණියා. එක් එකකට අවශ්‍ය දේ ටයිප් කර, පරීක්ෂණයක් යවා, පසුව ක්‍රියාත්මක කරන්න.",
 	"settings.alerts.turnOn": "ක්‍රියාත්මක කරන්න",
-	"settings.alerts.turnedOn": "{name} ක්‍රියාත්මකයි"
+	"settings.alerts.turnedOn": "{name} ක්‍රියාත්මකයි",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

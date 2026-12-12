@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Dokončaj opozorila",
 	"settings.alerts.finishLead": "Ta opozorila so bila prenesena izklopljena. Vnesi, kar vsako potrebuje, pošlji preizkus, nato ga vklopi.",
 	"settings.alerts.turnOn": "Vklopi",
-	"settings.alerts.turnedOn": "{name} je vklopljeno"
+	"settings.alerts.turnedOn": "{name} je vklopljeno",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

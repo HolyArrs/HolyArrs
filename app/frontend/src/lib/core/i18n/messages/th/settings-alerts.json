@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "ตั้งค่าการแจ้งเตือนให้เสร็จ",
 	"settings.alerts.finishLead": "การแจ้งเตือนเหล่านี้ย้ายมาแบบปิดอยู่ พิมพ์สิ่งที่แต่ละอันต้องใช้ ส่งข้อความทดสอบ แล้วเปิดใช้งาน",
 	"settings.alerts.turnOn": "เปิด",
-	"settings.alerts.turnedOn": "{name} เปิดอยู่"
+	"settings.alerts.turnedOn": "{name} เปิดอยู่",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

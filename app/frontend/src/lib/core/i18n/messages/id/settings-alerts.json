@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Selesaikan Peringatan Anda",
 	"settings.alerts.finishLead": "Peringatan ini datang dalam keadaan mati. Ketik yang dibutuhkan masing-masing, kirim uji coba, lalu nyalakan.",
 	"settings.alerts.turnOn": "Nyalakan",
-	"settings.alerts.turnedOn": "{name} menyala"
+	"settings.alerts.turnedOn": "{name} menyala",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

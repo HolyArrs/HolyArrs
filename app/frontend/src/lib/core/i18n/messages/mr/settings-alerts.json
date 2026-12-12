@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "तुमच्या सूचना पूर्ण करा",
 	"settings.alerts.finishLead": "या सूचना बंद स्थितीत आल्या. प्रत्येकीला लागणारे टाइप करा, चाचणी पाठवा, मग ती चालू करा.",
 	"settings.alerts.turnOn": "चालू करा",
-	"settings.alerts.turnedOn": "{name} चालू आहे"
+	"settings.alerts.turnedOn": "{name} चालू आहे",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

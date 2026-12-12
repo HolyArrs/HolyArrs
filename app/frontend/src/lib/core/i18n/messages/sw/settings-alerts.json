@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Kamilisha Arifa zako",
 	"settings.alerts.finishLead": "Arifa hizi zilikuja zikiwa zimezimwa. Andika kinachohitajika kwa kila moja, tuma jaribio, kisha iwashe.",
 	"settings.alerts.turnOn": "Washa",
-	"settings.alerts.turnedOn": "{name} imewashwa"
+	"settings.alerts.turnedOn": "{name} imewashwa",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

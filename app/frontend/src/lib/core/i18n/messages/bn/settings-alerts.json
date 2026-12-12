@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "আপনার অ্যালার্টগুলো শেষ করুন",
 	"settings.alerts.finishLead": "এই অ্যালার্টগুলো বন্ধ অবস্থায় এসেছে। প্রতিটির যা দরকার লিখুন, একটি টেস্ট পাঠান, তারপর চালু করুন।",
 	"settings.alerts.turnOn": "চালু করুন",
-	"settings.alerts.turnedOn": "{name} চালু আছে"
+	"settings.alerts.turnedOn": "{name} চালু আছে",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

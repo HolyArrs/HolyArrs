@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "完成通知設定",
 	"settings.alerts.finishLead": "這些通知匯入後是關閉的。填好每則所需內容，傳送測試，然後開啟。",
 	"settings.alerts.turnOn": "開啟",
-	"settings.alerts.turnedOn": "{name} 已開啟"
+	"settings.alerts.turnedOn": "{name} 已開啟",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

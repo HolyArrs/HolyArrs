@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Termine seus Alertas",
 	"settings.alerts.finishLead": "Estes Alertas chegaram desligados. Digite o que cada um precisa, envie um teste e depois ligue.",
 	"settings.alerts.turnOn": "Ligar",
-	"settings.alerts.turnedOn": "{name} está ligado"
+	"settings.alerts.turnedOn": "{name} está ligado",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

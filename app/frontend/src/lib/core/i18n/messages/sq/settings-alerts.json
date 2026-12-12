@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Përfundo Njoftimet",
 	"settings.alerts.finishLead": "Këto Njoftime erdhën të fikura. Shkruaj çfarë i duhet secilit, dërgo një provë, pastaj ndize.",
 	"settings.alerts.turnOn": "Ndize",
-	"settings.alerts.turnedOn": "{name} është ndezur"
+	"settings.alerts.turnedOn": "{name} është ndezur",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

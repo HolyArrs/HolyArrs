@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "അലേർട്ടുകൾ പൂർത്തിയാക്കുക",
 	"settings.alerts.finishLead": "ഈ അലേർട്ടുകൾ ഓഫ് ആയി വന്നു. ഓരോന്നിനും വേണ്ടത് ടൈപ്പ് ചെയ്ത്, ടെസ്റ്റ് അയച്ച്, ഓണാക്കുക.",
 	"settings.alerts.turnOn": "ഓണാക്കുക",
-	"settings.alerts.turnedOn": "{name} ഓൺ ആണ്"
+	"settings.alerts.turnedOn": "{name} ഓൺ ആണ്",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

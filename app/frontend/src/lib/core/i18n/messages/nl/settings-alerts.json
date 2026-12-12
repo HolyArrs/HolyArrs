@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Maak je meldingen af",
 	"settings.alerts.finishLead": "Deze meldingen kwamen uitgeschakeld over. Typ wat elke melding nodig heeft, stuur een test en zet hem dan aan.",
 	"settings.alerts.turnOn": "Aanzetten",
-	"settings.alerts.turnedOn": "{name} staat aan"
+	"settings.alerts.turnedOn": "{name} staat aan",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

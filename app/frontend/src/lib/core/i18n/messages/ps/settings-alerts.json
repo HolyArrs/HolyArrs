@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "خپلې خبرتیاوې بشپړې کړئ",
 	"settings.alerts.finishLead": "دا خبرتیاوې بندې راغلې. هرې ته چې څه پکار دي ولیکئ، ازمېښت ولېږئ، بیا یې چالانه کړئ.",
 	"settings.alerts.turnOn": "چالانول",
-	"settings.alerts.turnedOn": "{name} چالان دی"
+	"settings.alerts.turnedOn": "{name} چالان دی",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Voltooi jou Waarskuwings",
 	"settings.alerts.finishLead": "Hierdie Waarskuwings het af oorgekom. Tik wat elkeen nodig het, stuur 'n toets en skakel dit dan aan.",
 	"settings.alerts.turnOn": "Skakel aan",
-	"settings.alerts.turnedOn": "{name} is aan"
+	"settings.alerts.turnedOn": "{name} is aan",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

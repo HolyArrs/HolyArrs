@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Мэдэгдлүүдээ дуусгах",
 	"settings.alerts.finishLead": "Эдгээр мэдэгдэл унтраастай орж ирсэн. Тус бүрд хэрэгтэйг бичээд, туршилт илгээж, дараа нь асаана уу.",
 	"settings.alerts.turnOn": "Асаах",
-	"settings.alerts.turnedOn": "{name} асаалттай"
+	"settings.alerts.turnedOn": "{name} асаалттай",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

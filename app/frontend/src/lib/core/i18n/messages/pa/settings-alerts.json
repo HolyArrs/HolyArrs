@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "ਆਪਣੇ ਅਲਰਟ ਪੂਰੇ ਕਰੋ",
 	"settings.alerts.finishLead": "ਇਹ ਅਲਰਟ ਬੰਦ ਹਾਲਤ ਵਿੱਚ ਆਏ ਹਨ। ਹਰ ਇੱਕ ਨੂੰ ਜੋ ਚਾਹੀਦਾ ਹੈ ਲਿਖੋ, ਟੈਸਟ ਭੇਜੋ, ਫਿਰ ਚਾਲੂ ਕਰੋ।",
 	"settings.alerts.turnOn": "ਚਾਲੂ ਕਰੋ",
-	"settings.alerts.turnedOn": "{name} ਚਾਲੂ ਹੈ"
+	"settings.alerts.turnedOn": "{name} ਚਾਲੂ ਹੈ",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "သတိပေးချက်များကို အပြီးသတ်ပါ",
 	"settings.alerts.finishLead": "ဤသတိပေးချက်များ ပိတ်ထားလျက် ရောက်လာသည်။ တစ်ခုစီ လိုအပ်တာကို ရိုက်ထည့်၊ စမ်းသပ်ပို့ပြီး ဖွင့်ပါ။",
 	"settings.alerts.turnOn": "ဖွင့်ရန်",
-	"settings.alerts.turnedOn": "{name} ဖွင့်ထားသည်"
+	"settings.alerts.turnedOn": "{name} ဖွင့်ထားသည်",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Хабарламаларды аяқтаңыз",
 	"settings.alerts.finishLead": "Бұл хабарламалар өшірулі күйде келді. Әрқайсысына қажетін енгізіп, сынақ жіберіңіз, сосын қосыңыз.",
 	"settings.alerts.turnOn": "Қосу",
-	"settings.alerts.turnedOn": "{name} қосулы"
+	"settings.alerts.turnedOn": "{name} қосулы",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

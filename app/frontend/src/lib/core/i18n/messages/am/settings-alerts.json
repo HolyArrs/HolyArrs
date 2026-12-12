@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "ማንቂያዎችዎን ይጨርሱ",
 	"settings.alerts.finishLead": "እነዚህ ማንቂያዎች ጠፍተው መጥተዋል። እያንዳንዱ የሚያስፈልገውን ይጻፉ፣ ሙከራ ይላኩ፣ ከዚያ ያብሩት።",
 	"settings.alerts.turnOn": "አብራ",
-	"settings.alerts.turnedOn": "{name} በርቷል"
+	"settings.alerts.turnedOn": "{name} በርቷል",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

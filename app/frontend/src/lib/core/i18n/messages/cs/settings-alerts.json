@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Dokončete svá Upozornění",
 	"settings.alerts.finishLead": "Tato Upozornění přišla vypnutá. Zadejte, co každé potřebuje, pošlete test a pak ho zapněte.",
 	"settings.alerts.turnOn": "Zapnout",
-	"settings.alerts.turnedOn": "{name} je zapnuté"
+	"settings.alerts.turnedOn": "{name} je zapnuté",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Termina tus avisos",
 	"settings.alerts.finishLead": "Estos avisos llegaron apagados. Escribe lo que necesita cada uno, envía una prueba y luego enciéndelo.",
 	"settings.alerts.turnOn": "Encender",
-	"settings.alerts.turnedOn": "{name} está encendido"
+	"settings.alerts.turnedOn": "{name} está encendido",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Acaba els teus Avisos",
 	"settings.alerts.finishLead": "Aquests Avisos han arribat desactivats. Escriu el que necessita cadascun, envia una prova i activa'l.",
 	"settings.alerts.turnOn": "Activa",
-	"settings.alerts.turnedOn": "{name} està activat"
+	"settings.alerts.turnedOn": "{name} està activat",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

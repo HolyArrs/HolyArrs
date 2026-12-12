@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Kláraðu tilkynningarnar þínar",
 	"settings.alerts.finishLead": "Þessar tilkynningar komu yfir slökktar. Sláðu inn það sem hver þarf, sendu prófun og kveiktu svo á henni.",
 	"settings.alerts.turnOn": "Kveikja",
-	"settings.alerts.turnedOn": "Kveikt er á {name}"
+	"settings.alerts.turnedOn": "Kveikt er á {name}",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

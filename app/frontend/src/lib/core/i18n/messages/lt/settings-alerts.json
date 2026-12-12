@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Užbaikite savo Pranešimus",
 	"settings.alerts.finishLead": "Šie Pranešimai atkeliavo išjungti. Įveskite, ko reikia kiekvienam, nusiųskite bandomąjį ir tada įjunkite.",
 	"settings.alerts.turnOn": "Įjungti",
-	"settings.alerts.turnedOn": "{name} įjungtas"
+	"settings.alerts.turnedOn": "{name} įjungtas",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

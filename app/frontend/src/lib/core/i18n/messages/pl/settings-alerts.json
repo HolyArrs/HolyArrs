@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Dokończ swoje powiadomienia",
 	"settings.alerts.finishLead": "Te powiadomienia przeszły wyłączone. Wpisz, czego każde potrzebuje, wyślij test, a potem je włącz.",
 	"settings.alerts.turnOn": "Włącz",
-	"settings.alerts.turnedOn": "{name} jest włączone"
+	"settings.alerts.turnedOn": "{name} jest włączone",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

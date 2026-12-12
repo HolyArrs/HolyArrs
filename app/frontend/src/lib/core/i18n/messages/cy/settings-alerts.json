@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Gorffen eich Rhybuddion",
 	"settings.alerts.finishLead": "Daeth y Rhybuddion hyn drosodd wedi'u diffodd. Teipiwch beth sydd ei angen ar bob un, anfonwch brawf, yna trowch ef ymlaen.",
 	"settings.alerts.turnOn": "Troi ymlaen",
-	"settings.alerts.turnedOn": "Mae {name} ymlaen"
+	"settings.alerts.turnedOn": "Mae {name} ymlaen",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

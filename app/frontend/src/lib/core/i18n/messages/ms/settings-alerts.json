@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Selesaikan Makluman anda",
 	"settings.alerts.finishLead": "Makluman ini datang dalam keadaan mati. Taip apa yang setiap satu perlukan, hantar ujian, kemudian hidupkan.",
 	"settings.alerts.turnOn": "Hidupkan",
-	"settings.alerts.turnedOn": "{name} hidup"
+	"settings.alerts.turnedOn": "{name} hidup",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

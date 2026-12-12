@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "أكمل تنبيهاتك",
 	"settings.alerts.finishLead": "وصلت هذه التنبيهات متوقفة. اكتب ما يحتاجه كل منها، وأرسل اختبارًا، ثم شغّله.",
 	"settings.alerts.turnOn": "تشغيل",
-	"settings.alerts.turnedOn": "{name} يعمل"
+	"settings.alerts.turnedOn": "{name} يعمل",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

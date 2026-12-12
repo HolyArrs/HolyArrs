@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Довършете известията си",
 	"settings.alerts.finishLead": "Тези известия дойдоха изключени. Въведете какво е нужно на всяко, изпратете тест и го включете.",
 	"settings.alerts.turnOn": "Включване",
-	"settings.alerts.turnedOn": "{name} е включено"
+	"settings.alerts.turnedOn": "{name} е включено",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

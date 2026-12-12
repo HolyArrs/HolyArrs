@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Xabarlaringizni tugating",
 	"settings.alerts.finishLead": "Bu xabarlar o'chiq holda ko'chib keldi. Har biriga kerakli narsani kiriting, sinov yuboring, so'ng yoqing.",
 	"settings.alerts.turnOn": "Yoqish",
-	"settings.alerts.turnedOn": "{name} yoqildi"
+	"settings.alerts.turnedOn": "{name} yoqildi",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

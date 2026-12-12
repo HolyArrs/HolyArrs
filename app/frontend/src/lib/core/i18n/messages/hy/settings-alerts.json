@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Ավարտեք ձեր ծանուցումները",
 	"settings.alerts.finishLead": "Այս ծանուցումները եկել են անջատված։ Մուտքագրեք այն, ինչ պետք է յուրաքանչյուրին, ուղարկեք փորձնական, ապա միացրեք։",
 	"settings.alerts.turnOn": "Միացնել",
-	"settings.alerts.turnedOn": "{name}-ը միացված է"
+	"settings.alerts.turnedOn": "{name}-ը միացված է",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

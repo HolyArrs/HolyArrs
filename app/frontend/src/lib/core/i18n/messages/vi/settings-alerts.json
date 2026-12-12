@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Hoàn tất Cảnh báo của bạn",
 	"settings.alerts.finishLead": "Các Cảnh báo này chuyển sang ở trạng thái tắt. Nhập thứ mỗi cái cần, gửi thử, rồi bật lên.",
 	"settings.alerts.turnOn": "Bật",
-	"settings.alerts.turnedOn": "{name} đang bật"
+	"settings.alerts.turnedOn": "{name} đang bật",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

@@ -61,6 +61,7 @@ var screenOwners = map[string]Owner{
 	"/settings/danger":               Core,
 	"/settings/health":               Core,
 	"/settings/alerts":               Core,
+	"/settings/email":                Core,
 	"/settings/backups":              Core,
 	"/settings/storage":              Core,
 	"/plugins":                       Core,

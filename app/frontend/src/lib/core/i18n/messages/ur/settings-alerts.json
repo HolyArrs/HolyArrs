@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "اپنے الرٹس مکمل کریں",
 	"settings.alerts.finishLead": "یہ الرٹس بند حالت میں آئے ہیں۔ ہر ایک کی ضرورت لکھیں، ٹیسٹ بھیجیں، پھر اسے چالو کریں۔",
 	"settings.alerts.turnOn": "چالو کریں",
-	"settings.alerts.turnedOn": "{name} چالو ہے"
+	"settings.alerts.turnedOn": "{name} چالو ہے",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

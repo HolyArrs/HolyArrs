@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "ನಿಮ್ಮ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",
 	"settings.alerts.finishLead": "ಈ ಎಚ್ಚರಿಕೆಗಳು ಆಫ್ ಆಗಿ ಬಂದಿವೆ. ಪ್ರತಿಯೊಂದಕ್ಕೆ ಬೇಕಾದುದನ್ನು ಟೈಪ್ ಮಾಡಿ, ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿ, ನಂತರ ಆನ್ ಮಾಡಿ.",
 	"settings.alerts.turnOn": "ಆನ್ ಮಾಡಿ",
-	"settings.alerts.turnedOn": "{name} ಆನ್ ಆಗಿದೆ"
+	"settings.alerts.turnedOn": "{name} ಆನ್ ಆಗಿದೆ",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

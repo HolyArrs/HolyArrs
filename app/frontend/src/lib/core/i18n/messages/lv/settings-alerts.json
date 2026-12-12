@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Pabeidziet savus paziņojumus",
 	"settings.alerts.finishLead": "Šie paziņojumi atnāca izslēgti. Ierakstiet, kas katram vajadzīgs, nosūtiet testu un tad ieslēdziet.",
 	"settings.alerts.turnOn": "Ieslēgt",
-	"settings.alerts.turnedOn": "{name} ir ieslēgts"
+	"settings.alerts.turnedOn": "{name} ir ieslēgts",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

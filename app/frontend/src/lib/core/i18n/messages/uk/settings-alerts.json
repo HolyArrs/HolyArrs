@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Доналаштуйте сповіщення",
 	"settings.alerts.finishLead": "Ці сповіщення перенесено вимкненими. Введіть, що потрібно кожному, надішліть тест і ввімкніть його.",
 	"settings.alerts.turnOn": "Увімкнути",
-	"settings.alerts.turnedOn": "{name} увімкнено"
+	"settings.alerts.turnedOn": "{name} увімкнено",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

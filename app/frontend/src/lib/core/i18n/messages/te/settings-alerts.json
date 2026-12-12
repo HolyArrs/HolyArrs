@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "మీ హెచ్చరికలు పూర్తి చేయండి",
 	"settings.alerts.finishLead": "ఈ హెచ్చరికలు ఆఫ్‌లో వచ్చాయి. ఒక్కోదానికి అవసరమైనది టైప్ చేసి, టెస్ట్ పంపి, ఆన్ చేయండి.",
 	"settings.alerts.turnOn": "ఆన్ చేయి",
-	"settings.alerts.turnedOn": "{name} ఆన్‌లో ఉంది"
+	"settings.alerts.turnedOn": "{name} ఆన్‌లో ఉంది",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

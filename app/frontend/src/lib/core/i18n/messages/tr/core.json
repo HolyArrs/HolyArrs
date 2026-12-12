@@ -195,5 +195,7 @@
 	"core.settings.cleanup.label": "Cleanup",
 	"core.settings.cleanup.about": "Rules that remove watched or old titles, previewed first",
 	"core.settings.downloadHandling.label": "Download Handling",
-	"core.settings.downloadHandling.about": "When a download finishes, stalls or fails"
+	"core.settings.downloadHandling.about": "When a download finishes, stalls or fails",
+	"core.settings.email.label": "Email",
+	"core.settings.email.about": "Mail server for alerts and invites"
 }

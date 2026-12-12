@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Dovršite svoje obavijesti",
 	"settings.alerts.finishLead": "Ove obavijesti stigle su isključene. Upišite što svaka treba, pošaljite probnu, pa je uključite.",
 	"settings.alerts.turnOn": "Uključi",
-	"settings.alerts.turnedOn": "{name} je uključena"
+	"settings.alerts.turnedOn": "{name} je uključena",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

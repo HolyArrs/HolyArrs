@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Gør dine Underretninger færdige",
 	"settings.alerts.finishLead": "Disse Underretninger kom over slået fra. Skriv det, hver enkelt mangler, send en test, og slå den så til.",
 	"settings.alerts.turnOn": "Slå til",
-	"settings.alerts.turnedOn": "{name} er slået til"
+	"settings.alerts.turnedOn": "{name} er slået til",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

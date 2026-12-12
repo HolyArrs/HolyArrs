@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Remata os teus avisos",
 	"settings.alerts.finishLead": "Estes avisos chegaron desactivados. Escribe o que precisa cada un, envía unha proba e despois actívao.",
 	"settings.alerts.turnOn": "Activar",
-	"settings.alerts.turnedOn": "{name} está activado"
+	"settings.alerts.turnedOn": "{name} está activado",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

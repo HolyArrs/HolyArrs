@@ -76,6 +76,7 @@ export const sections: Section[] = [
 	{ href: '/settings/download-apps', group: 'apps', tint: 'green', get label() { return t('core.settings.downloadApps.label'); }, icon: 'downloader', get about() { return t('core.settings.downloadApps.about'); } },
 
 	{ href: '/settings/alerts', group: 'notifications', tint: 'red', get label() { return t('core.settings.alerts.label'); }, icon: 'bell', get about() { return t('core.settings.alerts.about'); } },
+	{ href: '/settings/email', group: 'notifications', tint: 'blue', get label() { return t('core.settings.email.label'); }, icon: 'inbox', get about() { return t('core.settings.email.about'); } },
 
 	{ href: '/settings/parts', group: 'system', tint: 'graphite', get label() { return t('core.settings.parts.label'); }, icon: 'grid', get about() { return t('core.settings.parts.about'); }, need: 'users' },
 	{ href: '/settings/backups', group: 'system', tint: 'blue', get label() { return t('core.settings.backups.label'); }, icon: 'archive', get about() { return t('core.settings.backups.about'); } },

@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Completa i tuoi avvisi",
 	"settings.alerts.finishLead": "Questi avvisi sono arrivati spenti. Scrivi quello che serve a ciascuno, invia una prova, poi accendilo.",
 	"settings.alerts.turnOn": "Accendi",
-	"settings.alerts.turnedOn": "{name} è acceso"
+	"settings.alerts.turnedOn": "{name} è acceso",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

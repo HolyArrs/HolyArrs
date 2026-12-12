@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "உங்கள் அறிவிப்புகளை முடியுங்கள்",
 	"settings.alerts.finishLead": "இந்த அறிவிப்புகள் அணைந்த நிலையில் வந்தன. ஒவ்வொன்றுக்கும் தேவையானதைத் தட்டச்சு செய்து, சோதனையை அனுப்பி, பிறகு இயக்குங்கள்.",
 	"settings.alerts.turnOn": "இயக்கு",
-	"settings.alerts.turnedOn": "{name} இயங்குகிறது"
+	"settings.alerts.turnedOn": "{name} இயங்குகிறது",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

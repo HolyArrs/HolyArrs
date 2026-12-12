@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "هشدارهایتان را کامل کنید",
 	"settings.alerts.finishLead": "این هشدارها خاموش آمدند. آنچه هر کدام لازم دارد را بنویسید، آزمایشی بفرستید و بعد روشنش کنید.",
 	"settings.alerts.turnOn": "روشن کردن",
-	"settings.alerts.turnedOn": "{name} روشن است"
+	"settings.alerts.turnedOn": "{name} روشن است",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Uyarılarınızı tamamlayın",
 	"settings.alerts.finishLead": "Bu uyarılar kapalı geldi. Her birinin ihtiyacını yazın, deneme gönderin, sonra açın.",
 	"settings.alerts.turnOn": "Aç",
-	"settings.alerts.turnedOn": "{name} açık"
+	"settings.alerts.turnedOn": "{name} açık",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

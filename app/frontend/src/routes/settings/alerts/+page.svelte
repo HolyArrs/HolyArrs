@@ -29,7 +29,10 @@
 		{ id: 'library', label: t('settings.alerts.groupLibrary'), hint: t('settings.alerts.groupLibraryHint'), moments: libraryMoments }
 	]);
 	const kindWord = $derived<Record<Kind, string>>({ discord: 'Discord', email: t('settings.alerts.email'), webhook: 'Webhook', telegram: 'Telegram', ntfy: 'ntfy', gotify: 'Gotify', pushover: 'Pushover' });
-	let alerts = $state<AlertView[]>([]);
+	// The same page serves Notifications › Email: only email places, and a new one starts as email.
+	let { emailOnly = false }: { emailOnly?: boolean } = $props();
+	let all = $state<AlertView[]>([]);
+	const alerts = $derived(emailOnly ? all.filter((a) => a.kind === 'email') : all);
 	let loaded = $state(false);
 	let hasData = $state(false);
 	let error = $state('');
@@ -99,7 +102,7 @@
 
 	async function load() {
 		try {
-			alerts = (await api.get<{ alerts: AlertView[] }>('/alerts')).alerts;
+			all = (await api.get<{ alerts: AlertView[] }>('/alerts')).alerts;
 			hasData = true;
 			error = '';
 		} catch (e) {
@@ -115,8 +118,9 @@
 
 	function startAdd() {
 		isNew = true;
-		editing = { id: 0, name: '', kind: 'discord', enabled: true, moments: [...startMoments] };
-		form = { name: '', kind: 'discord', enabled: true, moments: [...startMoments], url: '', smtp_host: '', smtp_port: 587, smtp_security: 'starttls', smtp_from: '', smtp_user: '', smtp_pass: '', staff_to: '', secret: '', webhook_auth: 'sign', bot_token: '', chat_id: '', thread_id: '', server_url: '', topic: '', user_key: '', app_token: '', clear_app_token: false, allow_local_network: false };
+		const kind: Kind = emailOnly ? 'email' : 'discord';
+		editing = { id: 0, name: '', kind, enabled: true, moments: [...startMoments] };
+		form = { name: '', kind, enabled: true, moments: [...startMoments], url: '', smtp_host: '', smtp_port: 587, smtp_security: 'starttls', smtp_from: '', smtp_user: '', smtp_pass: '', staff_to: '', secret: '', webhook_auth: 'sign', bot_token: '', chat_id: '', thread_id: '', server_url: '', topic: '', user_key: '', app_token: '', clear_app_token: false, allow_local_network: false };
 		formError = '';
 	}
 
@@ -182,16 +186,16 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.alerts.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{emailOnly ? t('core.settings.email.label') : t('core.settings.alerts.label')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('core.settings.alerts.label')}>
+<PageHeader title={emailOnly ? t('core.settings.email.label') : t('core.settings.alerts.label')}>
 	{#snippet actions()}
 		{#if !editing && alerts.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.alerts.add')}</Button>{/if}
 	{/snippet}
 </PageHeader>
 
 <p class="small muted lead">
-	{t('settings.alerts.lead')}
+	{emailOnly ? t('settings.alerts.emailLead') : t('settings.alerts.lead')}
 </p>
 
 {#if editing}
@@ -370,7 +374,8 @@
 {/if}
 
 <!-- when both loads fail, the one error above retries both -->
-{#if !(loaded && !hasData && packError)}
+{#if !emailOnly && !(loaded && !hasData && packError)}
+<h2 class="every" id="every-place">{t('settings.alerts.everyPlace')}</h2>
 <div class="packs" data-testid="pack-alerts">
 <SettingsCard id="pack-alerts" title={t('settings.alerts.packs')} description={t('settings.alerts.packsNote')}>
 	{#if pack === null}
@@ -397,6 +402,7 @@
 {/if}
 
 <style>
+	.every { margin: 32px 0 12px; font: var(--t-headline); }
 	/* One gap between the intro, the list and the Season packs card. */
 	.packs {
 		margin-top: var(--s-4);

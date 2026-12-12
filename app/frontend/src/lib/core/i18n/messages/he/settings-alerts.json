@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "סיימו את ההתראות שלכם",
 	"settings.alerts.finishLead": "ההתראות האלה הגיעו כבויות. הקלידו מה שכל אחת צריכה, שלחו בדיקה ואז הפעילו אותה.",
 	"settings.alerts.turnOn": "הפעלה",
-	"settings.alerts.turnedOn": "{name} פועלת"
+	"settings.alerts.turnedOn": "{name} פועלת",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

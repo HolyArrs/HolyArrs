@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Fejezd be az értesítéseidet",
 	"settings.alerts.finishLead": "Ezek az értesítések kikapcsolva érkeztek. Írd be, ami mindegyiknek kell, küldj tesztet, aztán kapcsold be.",
 	"settings.alerts.turnOn": "Bekapcsolás",
-	"settings.alerts.turnedOn": "{name} be van kapcsolva"
+	"settings.alerts.turnedOn": "{name} be van kapcsolva",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

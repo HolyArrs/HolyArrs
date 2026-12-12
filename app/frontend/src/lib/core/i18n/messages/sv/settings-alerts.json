@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Gör klart dina aviseringar",
 	"settings.alerts.finishLead": "De här aviseringarna kom över avstängda. Skriv in det varje behöver, skicka ett test och slå sedan på den.",
 	"settings.alerts.turnOn": "Slå på",
-	"settings.alerts.turnedOn": "{name} är på"
+	"settings.alerts.turnedOn": "{name} är på",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

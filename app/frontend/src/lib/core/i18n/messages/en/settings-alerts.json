@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Finish your Alerts",
 	"settings.alerts.finishLead": "These Alerts came over off. Type what each one needs, send a test, then turn it on.",
 	"settings.alerts.turnOn": "Turn on",
-	"settings.alerts.turnedOn": "{name} is on"
+	"settings.alerts.turnedOn": "{name} is on",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }

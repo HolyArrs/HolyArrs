@@ -103,5 +103,7 @@
 	"settings.alerts.finishTitle": "Tapusin ang iyong mga Alerto",
 	"settings.alerts.finishLead": "Naka-off nang dumating ang mga Alertong ito. I-type ang kailangan ng bawat isa, magpadala ng test, saka i-on.",
 	"settings.alerts.turnOn": "I-on",
-	"settings.alerts.turnedOn": "Naka-on ang {name}"
+	"settings.alerts.turnedOn": "Naka-on ang {name}",
+	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.everyPlace": "For every place"
 }
