@@ -198,7 +198,7 @@ func videoStays(dir string, going map[string]bool, name func(string) bool) bool 
 				return filepath.SkipDir
 			}
 			return nil
-		case !importer.IsVideo(filepath.Ext(p)) && !strings.EqualFold(filepath.Ext(p), ".strm"):
+		case !importer.IsMedia(filepath.Ext(p)) && !strings.EqualFold(filepath.Ext(p), ".strm"):
 			return nil
 		case !going[p] && (name == nil || name(d.Name())):
 			found = true
