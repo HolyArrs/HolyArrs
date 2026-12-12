@@ -167,7 +167,7 @@
 			await session.oidcLinkFinish();
 			toasts.push(t('accounts.security.ssoLinked'), 'ok');
 			await loadLinks();
-			await goto(to('/settings/account'), { replace: true });
+			await goto(to('/settings/security'), { replace: true });
 		} catch (err) {
 			linkError = message(err);
 		} finally {

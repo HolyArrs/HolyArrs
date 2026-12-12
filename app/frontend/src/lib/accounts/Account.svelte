@@ -33,6 +33,11 @@
 	import { autoplayPref, previewPref, setAutoplayPref, setPreviewPref, type AutoplayPref, type PreviewPref } from '../core/trailer/trailer.ts';
 	import { minimalLook } from '../core/look.svelte.ts';
 	import { views } from '#lib/core/views.svelte.ts';
+
+	// Profile splits this page into four: Account, Security & Devices, Look & Language, Alerts. 'all' keeps every card.
+	type Part = 'all' | 'account' | 'security' | 'look' | 'alerts';
+	let { part = 'all' }: { part?: Part } = $props();
+	const shows = (p: Exclude<Part, 'all'>) => part === 'all' || part === p;
 	// Where a movie or show opens: from the Library (Library tab unless chosen otherwise) and from every other page (Overview unless chosen otherwise).
 	const titleOpening = $derived(views.get('library.title.open') === 'overview' ? 'overview' : 'library');
 	const otherOpening = $derived(views.get('title.open') === 'library' ? 'library' : 'overview');
@@ -315,13 +320,14 @@
 	}
 </script>
 
-<PageHeader title={t('accounts.account.title')} />
+{#if part !== 'look'}<PageHeader title={part === 'security' ? t('core.settings.security.label') : part === 'alerts' ? t('core.settings.myAlerts.label') : part === 'account' ? t('core.settings.account.label') : t('accounts.account.title')} />{/if}
 <div class="acct">
 
 {#if session.s.mustTwoFactor}
 	<p class="notice warn" role="alert">{t('accounts.account.mustTf')}</p>
 {/if}
 
+{#if shows('account')}
 <SettingsCard id="profile-me" title={t('accounts.account.profile')} icon="user">
 	<div class="pfp">
 		<Avatar name={shownName(profile.displayName, personName(session.s.name, t('accounts.account.you')))} src={preview || session.s.avatar} size={44} label={t('accounts.account.yourPicture')} />
@@ -409,13 +415,17 @@
 		</div>
 	</div>
 </SettingsCard>
+{/if}
 
+{#if shows('look')}
 <SettingsCard id="preferences-me" title={t('accounts.account.preferences')} icon="appearance">
+	{#if part !== 'look'}
 	<div class="srow" id="language-row-me">
 		<div class="txt"><span class="label" id="language-me-label">{t('accounts.language.label')}</span><span class="hint">{t('accounts.language.hint')}</span></div>
 		<div class="ctl"><LanguagePicker id="language-me" align="end" /></div>
 		<LanguageRetry />
 	</div>
+	{/if}
 	<div class="srow" id="opens-on-me">
 		<div class="txt"><span class="label">{t('accounts.account.opensOn')}</span><span class="hint" title={t('accounts.account.opensOnHint')}>{t('accounts.account.opensOnHint')}</span></div>
 		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.opensOn')} options={[{ value: 'home', label: t('frame.nav.home') }, { value: 'explore', label: t('frame.nav.explore') }, { value: 'popular', label: t('frame.nav.newPopular') }, { value: 'library', label: t('frame.nav.library') }] as { value: OpensOn; label: string }[]} bind:value={opensOn} onchange={(v) => void pickOpensOn(v)} /></div>
@@ -441,7 +451,8 @@
 		<div class="ctl"><Button variant="secondary" onclick={resetRecommendations} busy={resetBusy} data-testid="reset-recommendations">{t('accounts.account.reset')}</Button></div>
 	</div>
 </SettingsCard>
-<AccountSecurity />
+{/if}
+{#if shows('security')}<AccountSecurity />{/if}
 
 {#snippet alertsBody()}
 	<form id="alerts-form" class="rows" onsubmit={saveTargets} novalidate>
@@ -484,9 +495,9 @@
 		{/if}
 	</div>
 {/snippet}
-<SettingsCard id="alerts-me" title={t('accounts.account.alerts')} description={t('accounts.account.alertsDesc')} icon="bell" children={plain ? undefined : alertsBody} advanced={plain ? alertsBody : undefined} />
+{#if shows('alerts')}<SettingsCard id="alerts-me" title={t('accounts.account.alerts')} description={t('accounts.account.alertsDesc')} icon="bell" children={plain ? undefined : alertsBody} advanced={plain ? alertsBody : undefined} />{/if}
 
-{#if showWatchlistCard(watch) && watch}
+{#if shows('account') && showWatchlistCard(watch) && watch}
 	<SettingsCard id="watchlist-me" title={t('accounts.account.watchlist')} description={t('accounts.account.watchlistDesc')} icon="requests">
 		{#if !watch.can_read}
 			<p class="hint" data-testid="watchlist-cannot-read">{t('accounts.account.linkPlex')}</p>
@@ -545,7 +556,7 @@
 	</SettingsCard>
 {/if}
 
-{#if showFavouritesCard(watch) && watch}
+{#if shows('account') && showFavouritesCard(watch) && watch}
 	<SettingsCard id="favourites-me" title={t('accounts.account.favourites', { server: watch.favourite_server ?? '' })} icon="requests">
 		<div class="srow">
 			<div class="txt"><span class="label">{t('accounts.account.favouriteAdd')}</span><span class="hint">{t('accounts.account.favouriteAddHint')}</span></div>
@@ -559,17 +570,17 @@
 	</SettingsCard>
 {/if}
 
-<TraktCard />
-<SimklCard />
+{#if shows('account')}<TraktCard />
+<SimklCard />{/if}
 
 {#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} /><AppTokens path="/auth/app-tokens" />{/snippet}
-<SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />
+{#if shows('security')}<SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />{/if}
 
 {#snippet pluginsBody()}<PluginLinks />{/snippet}
-<SettingsCard id="plugin-links" title={t('accounts.pluginLinks.title')} description={t('accounts.pluginLinks.desc')} icon="plug" children={plain ? undefined : pluginsBody} advanced={plain ? pluginsBody : undefined} />
+{#if shows('account')}<SettingsCard id="plugin-links" title={t('accounts.pluginLinks.title')} description={t('accounts.pluginLinks.desc')} icon="plug" children={plain ? undefined : pluginsBody} advanced={plain ? pluginsBody : undefined} />{/if}
 </div>
 
-<SaveBar dirty={alertsDirty} form="alerts-form" saving={tgBusy} ondiscard={() => (targets = JSON.parse(savedTargets))} />
+<SaveBar dirty={shows('alerts') && alertsDirty} form="alerts-form" saving={tgBusy} ondiscard={() => (targets = JSON.parse(savedTargets))} />
 
 <style>
 	/* One column, like every Settings page. */
