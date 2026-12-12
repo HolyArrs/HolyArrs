@@ -412,6 +412,32 @@
 			</Field>
 		</SettingsCard>
 
+		<SettingsCard id="rules-wait" title={t('settings.pickRuleEdit.waiting')} description={t('settings.pickRuleEdit.waitingDesc')}>
+			<div class="field" id="pr-prefer">
+				<span class="label">{t('settings.pickRuleEdit.prefer')}</span>
+				<div><SegmentedControl label={t('settings.pickRuleEdit.prefer')} options={preferChoices} bind:value={form.body.protocol.prefer} /></div>
+				<span class="hint">{t('settings.pickRuleEdit.winsTie')}</span>
+			</div>
+			{#if form.body.protocol.prefer !== 'either'}
+				<label class="checkline">
+					<input id="pr-protocol-first" type="checkbox" bind:checked={form.body.protocol.first} />
+					<span><b>{t('settings.pickRuleEdit.protocolFirst')}</b><br /><span class="hint">{t('settings.pickRuleEdit.protocolFirstHint')}</span></span>
+				</label>
+			{/if}
+			<div class="pair">
+				<Field id="pr-wait-torrent" label={t('settings.pickRuleEdit.waitTorrent')} error={errors.wait_minutes_torrent}>
+					<input id="pr-wait-torrent" class="input" type="number" min="0" max="10080" step="1" bind:value={form.body.protocol.wait_minutes_torrent} {...bad('wait_minutes_torrent')} />
+				</Field>
+				<Field id="pr-wait-usenet" label={t('settings.pickRuleEdit.waitUsenet')} error={errors.wait_minutes_usenet}>
+					<input id="pr-wait-usenet" class="input" type="number" min="0" max="10080" step="1" bind:value={form.body.protocol.wait_minutes_usenet} {...bad('wait_minutes_usenet')} />
+				</Field>
+			</div>
+			<label class="checkline">
+				<input id="pr-skip-wait" type="checkbox" bind:checked={form.body.protocol.skip_wait_at_good_enough} />
+				<span><b>{t('settings.pickRuleEdit.skipWait')}</b></span>
+			</label>
+		</SettingsCard>
+
 		{#snippet options(list: string[])}
 			{#each list.filter((t) => !isOwnTrait(t)) as t (t)}<option value={t}>{label(t)}</option>{/each}
 			{#if list.some(isOwnTrait)}<optgroup label={t('settings.pickRuleEdit.yourTraits')}>{#each list.filter(isOwnTrait) as t (t)}<option value={t}>{label(t)}</option>{/each}</optgroup>{/if}
@@ -572,6 +598,51 @@
 			{/if}
 		</SettingsCard>
 
+		<SettingsCard id="rules-language" title={t('settings.pickRuleEdit.language')} description={t('settings.pickRuleEdit.languageDesc')}>
+			<div class="field">
+				<span class="label" id="lang-label">{t('settings.pickRuleEdit.languages')}</span>
+				<div class="chips" role="group" id="pr-languages" aria-labelledby="lang-label">
+					{#each languages as [code, l] (code)}<Chip label={l} selected={form.body.language.wanted.includes(code)} onclick={() => toggleLanguage(code)} />{/each}
+				</div>
+				{#if errors.language}<span class="field-error" id="pr-languages-error" role="alert">{errors.language}</span>{/if}
+			</div>
+			{#if form.body.language.wanted.includes('fr')}
+				<div class="field">
+					<span class="label" id="fr-version-label">{t('settings.pickRuleEdit.frenchVersions')}</span>
+					<div class="chips" role="group" id="pr-french-versions" aria-labelledby="fr-version-label" aria-describedby="fr-version-hint">
+						{#each frenchVersions as fv (fv)}<Chip label={fv} selected={form.body.language.french_versions?.includes(fv) ?? false} onclick={() => toggleFrench(fv)} />{/each}
+					</div>
+					<span class="hint" id="fr-version-hint">{t('settings.pickRuleEdit.frenchVersionsHint')}</span>
+				</div>
+			{/if}
+			{#if form.body.language.wanted.includes('es')}
+				<div class="field">
+					<span class="label" id="es-version-label">{t('settings.pickRuleEdit.spanishVersions')}</span>
+					<div class="chips" role="group" id="pr-spanish-versions" aria-labelledby="es-version-label" aria-describedby="es-version-hint">
+						{#each spanishVersions as [sv, l] (sv)}<Chip label={l} selected={form.body.language.spanish_versions?.includes(sv) ?? false} onclick={() => toggleSpanish(sv)} />{/each}
+					</div>
+					<span class="hint" id="es-version-hint">{t('settings.pickRuleEdit.spanishVersionsHint')}</span>
+				</div>
+			{/if}
+			<label class="checkline">
+				<input id="pr-original" type="checkbox" bind:checked={form.body.language.original_ok} />
+				<span><b>{t('settings.pickRuleEdit.original')}</b><br /><span class="hint">{t('settings.pickRuleEdit.originalHint')}</span></span>
+			</label>
+			{#if form.body.language.original_ok && form.body.language.wanted.length}
+				<Field id="pr-lang-wait" label={t('settings.pickRuleEdit.langWait')} hint={t('settings.pickRuleEdit.langWaitHint')} error={errors.wait_days}>
+					<input id="pr-lang-wait" class="input" type="number" min="0" max="90" step="1" inputmode="numeric" placeholder="0" bind:value={form.body.language.wait_days} {...bad('wait_days')} />
+				</Field>
+			{/if}
+		</SettingsCard>
+
+		{#if !music}
+			<SettingsCard id="rules-sources" title={t('settings.pickRuleEdit.sourcesTitle')} description={t('settings.pickRuleEdit.sourcesDesc')}>
+				<Field id="pr-tags" label={t('settings.pickRuleEdit.tags')}>
+					<TagInput id="pr-tags" bind:value={form.body.tags} testid="pr-tags" />
+				</Field>
+			</SettingsCard>
+		{/if}
+
 		<SettingsCard id="rules-size" title={t('settings.pickRuleEdit.size')} description={music ? t('settings.pickRuleEdit.sizeMusic') : t('settings.pickRuleEdit.sizeVideo')}>
 			<div class="pair">
 				<Field id="pr-size-min" label={t('settings.pickRuleEdit.smallest')} error={errors.size_limits}>
@@ -612,77 +683,6 @@
 				<input id="pr-replace-small" type="checkbox" bind:checked={form.body.replace_under_min} />
 				<span><b>{t('settings.pickRuleEdit.replaceSmall')}</b><br /><span class="hint">{t('settings.pickRuleEdit.replaceSmallHint')}</span></span>
 			</label>
-		</SettingsCard>
-
-		<SettingsCard id="rules-wait" title={t('settings.pickRuleEdit.waiting')} description={t('settings.pickRuleEdit.waitingDesc')}>
-			<div class="field" id="pr-prefer">
-				<span class="label">{t('settings.pickRuleEdit.prefer')}</span>
-				<div><SegmentedControl label={t('settings.pickRuleEdit.prefer')} options={preferChoices} bind:value={form.body.protocol.prefer} /></div>
-				<span class="hint">{t('settings.pickRuleEdit.winsTie')}</span>
-			</div>
-			{#if form.body.protocol.prefer !== 'either'}
-				<label class="checkline">
-					<input id="pr-protocol-first" type="checkbox" bind:checked={form.body.protocol.first} />
-					<span><b>{t('settings.pickRuleEdit.protocolFirst')}</b><br /><span class="hint">{t('settings.pickRuleEdit.protocolFirstHint')}</span></span>
-				</label>
-			{/if}
-			<div class="pair">
-				<Field id="pr-wait-torrent" label={t('settings.pickRuleEdit.waitTorrent')} error={errors.wait_minutes_torrent}>
-					<input id="pr-wait-torrent" class="input" type="number" min="0" max="10080" step="1" bind:value={form.body.protocol.wait_minutes_torrent} {...bad('wait_minutes_torrent')} />
-				</Field>
-				<Field id="pr-wait-usenet" label={t('settings.pickRuleEdit.waitUsenet')} error={errors.wait_minutes_usenet}>
-					<input id="pr-wait-usenet" class="input" type="number" min="0" max="10080" step="1" bind:value={form.body.protocol.wait_minutes_usenet} {...bad('wait_minutes_usenet')} />
-				</Field>
-			</div>
-			<label class="checkline">
-				<input id="pr-skip-wait" type="checkbox" bind:checked={form.body.protocol.skip_wait_at_good_enough} />
-				<span><b>{t('settings.pickRuleEdit.skipWait')}</b></span>
-			</label>
-		</SettingsCard>
-
-		{#if !music}
-			<SettingsCard id="rules-sources" title={t('settings.pickRuleEdit.sourcesTitle')} description={t('settings.pickRuleEdit.sourcesDesc')}>
-				<Field id="pr-tags" label={t('settings.pickRuleEdit.tags')}>
-					<TagInput id="pr-tags" bind:value={form.body.tags} testid="pr-tags" />
-				</Field>
-			</SettingsCard>
-		{/if}
-
-		<SettingsCard id="rules-language" title={t('settings.pickRuleEdit.language')} description={t('settings.pickRuleEdit.languageDesc')}>
-			<div class="field">
-				<span class="label" id="lang-label">{t('settings.pickRuleEdit.languages')}</span>
-				<div class="chips" role="group" id="pr-languages" aria-labelledby="lang-label">
-					{#each languages as [code, l] (code)}<Chip label={l} selected={form.body.language.wanted.includes(code)} onclick={() => toggleLanguage(code)} />{/each}
-				</div>
-				{#if errors.language}<span class="field-error" id="pr-languages-error" role="alert">{errors.language}</span>{/if}
-			</div>
-			{#if form.body.language.wanted.includes('fr')}
-				<div class="field">
-					<span class="label" id="fr-version-label">{t('settings.pickRuleEdit.frenchVersions')}</span>
-					<div class="chips" role="group" id="pr-french-versions" aria-labelledby="fr-version-label" aria-describedby="fr-version-hint">
-						{#each frenchVersions as fv (fv)}<Chip label={fv} selected={form.body.language.french_versions?.includes(fv) ?? false} onclick={() => toggleFrench(fv)} />{/each}
-					</div>
-					<span class="hint" id="fr-version-hint">{t('settings.pickRuleEdit.frenchVersionsHint')}</span>
-				</div>
-			{/if}
-			{#if form.body.language.wanted.includes('es')}
-				<div class="field">
-					<span class="label" id="es-version-label">{t('settings.pickRuleEdit.spanishVersions')}</span>
-					<div class="chips" role="group" id="pr-spanish-versions" aria-labelledby="es-version-label" aria-describedby="es-version-hint">
-						{#each spanishVersions as [sv, l] (sv)}<Chip label={l} selected={form.body.language.spanish_versions?.includes(sv) ?? false} onclick={() => toggleSpanish(sv)} />{/each}
-					</div>
-					<span class="hint" id="es-version-hint">{t('settings.pickRuleEdit.spanishVersionsHint')}</span>
-				</div>
-			{/if}
-			<label class="checkline">
-				<input id="pr-original" type="checkbox" bind:checked={form.body.language.original_ok} />
-				<span><b>{t('settings.pickRuleEdit.original')}</b><br /><span class="hint">{t('settings.pickRuleEdit.originalHint')}</span></span>
-			</label>
-			{#if form.body.language.original_ok && form.body.language.wanted.length}
-				<Field id="pr-lang-wait" label={t('settings.pickRuleEdit.langWait')} hint={t('settings.pickRuleEdit.langWaitHint')} error={errors.wait_days}>
-					<input id="pr-lang-wait" class="input" type="number" min="0" max="90" step="1" inputmode="numeric" placeholder="0" bind:value={form.body.language.wait_days} {...bad('wait_days')} />
-				</Field>
-			{/if}
 		</SettingsCard>
 
 	</fieldset>

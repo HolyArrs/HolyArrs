@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "Removed on the {word} server, so turned off here",
 	"settings.users.delete": "Delete",
 	"settings.users.deleteName": "Delete {name}",
-	"settings.users.confirmDelete": "Delete {name}? They're signed out for good and their keys go. Their requests stay, shown as a removed person.",
+	"settings.users.confirmDelete": "Delete {name}? They can no longer sign in. Their requests stay. To pause someone instead, turn their account off.",
 	"settings.users.deleteYes": "Delete person",
 	"settings.users.keep": "Keep",
 	"settings.users.deleted": "{name} deleted",

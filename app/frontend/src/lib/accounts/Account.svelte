@@ -499,6 +499,13 @@
 			</ul>
 		{/if}
 	</div>
+	<!-- Owner and admins only: staff alerts are set up for everyone in Notifications, so this group points there. -->
+	{#if !plain}
+		<div class="srow" id="admin-alerts" data-testid="admin-alerts">
+			<div class="txt"><span class="label">{t('accounts.account.asAdmin')}</span><span class="hint">{t('accounts.account.asAdminHint')}</span></div>
+			<div class="ctl links"><a href={to('/settings/alerts')}>{t('accounts.account.asAdminPlaces')}</a> <a href={to('/settings/email')}>{t('accounts.account.asAdminEmail')}</a></div>
+		</div>
+	{/if}
 {/snippet}
 {#if shows('alerts')}<SettingsCard id="alerts-me" title={t('accounts.account.alerts')} description={t('accounts.account.alertsDesc')} icon="bell" children={plain ? undefined : alertsBody} advanced={plain ? alertsBody : undefined} />{/if}
 
@@ -588,6 +595,7 @@
 <SaveBar dirty={shows('alerts') && alertsDirty} form="alerts-form" saving={tgBusy} ondiscard={() => (targets = JSON.parse(savedTargets))} />
 
 <style>
+	.ctl.links { display: flex; flex-wrap: wrap; gap: 12px; }
 	/* One column, like every Settings page. */
 	.acct { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
 	.acct > :global(*) { margin: 0; }

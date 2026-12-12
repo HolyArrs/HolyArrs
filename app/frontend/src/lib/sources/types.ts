@@ -83,6 +83,8 @@ export interface SourceView {
 	// no_language_languages: language codes a release here carries when its name shows none.
 	no_language_languages?: string[];
 	downloader_id?: number;
+	// via: the app that made this Source (a Jackett bridge or Prowlarr's sync); absent when added here.
+	via?: 'jackett' | 'prowlarr';
 	state: string;
 	health: SourceHealth;
 	priority: number;

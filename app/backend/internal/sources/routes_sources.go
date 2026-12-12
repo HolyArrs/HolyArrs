@@ -56,13 +56,29 @@ type SourceView struct {
 	NoLanguageLanguages []string `json:"no_language_languages"`
 	// DownloaderID is the one Downloader this Source's grabs go to; 0 is any.
 	DownloaderID int64 `json:"downloader_id"`
+	// Via names the app that made this Source: "jackett" for a Jackett
+	// bridge site, "prowlarr" for one Prowlarr's app sync wrote; empty when
+	// it was added here.
+	Via string `json:"via,omitempty"`
+}
+
+// viaOf says which app made x (see SourceView.Via). "old_app" is the mark
+// the old-app indexer routes leave on a Source Prowlarr wrote.
+func viaOf(x domain.Source) string {
+	switch {
+	case x.Extra[extraBridge] != "":
+		return "jackett"
+	case x.Extra["old_app"] != "":
+		return "prowlarr"
+	}
+	return ""
 }
 
 // SourceViewOf is x as the API shows it, with its summary.
 func SourceViewOf(x domain.Source, sum Summary) SourceView {
 	v := SourceView{ID: x.ID, Name: x.Name, Protocol: x.Protocol, Format: x.Format, Site: x.Extra[extraSiteKind], SiteUser: x.Extra[extraSiteUser], SiteLogin: x.Extra[extraSiteLogin], SiteAgent: x.Extra[extraSiteAgent], URL: MaskURL(x.URL), UseFor: x.UseFor, OnlyIfEmpty: onlyIfEmpty(x), Kinds: x.Kinds,
 		Categories: x.Categories, MinSeeders: x.MinSeeders, Limits: x.Limits, Priority: x.Priority, State: x.State, Health: HealthOf(x),
-		AllowLocal: x.AllowLocal, Proxy: x.ProxyURL, ProxyAllowLocal: x.ProxyAllowLocal, Summary: sum, Tags: x.Tags, MultiLanguages: x.MultiLanguages, NoLanguageLanguages: x.NoLanguageLanguages}
+		AllowLocal: x.AllowLocal, Proxy: x.ProxyURL, ProxyAllowLocal: x.ProxyAllowLocal, Summary: sum, Tags: x.Tags, MultiLanguages: x.MultiLanguages, NoLanguageLanguages: x.NoLanguageLanguages, Via: viaOf(x)}
 	if v.NoLanguageLanguages == nil {
 		v.NoLanguageLanguages = []string{}
 	}
