@@ -21,6 +21,7 @@
 	import { to } from '#lib/core/paths.ts';
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
+	import { partOff } from '#lib/mediafiles/index.ts';
 	import { session, type Perm, type Role } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { shownPerson } from '#lib/core/plain.ts';
@@ -140,7 +141,9 @@
 	const roleOptions = $derived<{ value: 'admin' | 'member'; label: string }[]>([{ value: 'member', label: t('settings.users.member') }, ...(isOwner ? [{ value: 'admin' as const, label: t('settings.users.admin') }] : [])]);
 	const names = $derived(new Map(users.map((u) => [u.id, u.name])));
 	// Admins hand out only what they hold.
-	const grantable = $derived(allPerms.filter((p) => session.can(p)));
+	// With Requests turned off in Features, the request parts (switches, weekly limits) hide; what people hold is kept.
+	const requestsOff = $derived(partOff('wishlist'));
+	const grantable = $derived(allPerms.filter((p) => session.can(p) && !(requestsOff && /^(ask|auto_approve|approve)/.test(p))));
 
 	async function load() {
 		try {
@@ -462,7 +465,7 @@
 							</ul>
 						{/if}
 						{#if limits[u.id] && u.role !== 'owner'}
-							<div class="xs muted" data-testid="user-limits">{t('settings.users.thisWeek', { limits: limitWords(limits[u.id]) })}</div>
+							{#if !requestsOff}<div class="xs muted" data-testid="user-limits">{t('settings.users.thisWeek', { limits: limitWords(limits[u.id]) })}</div>{/if}
 						{/if}
 					</div>
 					{#if mayChange(u) || maySeeDevices(u) || isOwner}
@@ -607,7 +610,7 @@
 				{/each}
 			</fieldset>
 			{@render libraryAccess(editHidden, (next) => (editHidden = next), 'edit-access')}
-			{#if limits[editing.id] && !limits[editing.id].no_limit}
+			{#if !requestsOff && limits[editing.id] && !limits[editing.id].no_limit}
 				<fieldset class="field" aria-describedby="limits-hint">
 					<legend class="label">{t('settings.users.weeklyLimit')}</legend>
 					<div class="limit-row">
