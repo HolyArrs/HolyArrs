@@ -9,7 +9,9 @@ const en = (file: string): Record<string, string> => JSON.parse(read(`app/fronte
 describe('built-in sites are told about', () => {
 	it('lists the same sites as the server', () => {
 		const go = read('app/backend/internal/sources/sites.go');
-		const ids = [...go.matchAll(/\{ID: "(\w+)", Name: "([^"]+)"/g)].map((m) => `${m[1]}:${m[2]}`);
+		const cards: { id: string; name: string }[] = JSON.parse(read('app/backend/internal/sources/cards/cards.json')).cards;
+		const rows = go.matchAll(/\{ID: "(\w+)", Name: "([^"]+)"|cardSite\("(\w+)"\)/g);
+		const ids = [...rows].map((m) => `${m[1] ?? m[3]}:${m[2] ?? cards.find((c) => c.id === m[3])?.name}`);
 		expect(builtInSites.map((s) => `${s.id}:${s.name}`)).toEqual(ids);
 	});
 

@@ -170,6 +170,10 @@ export const builtInSites = [
 	{ id: 'subsplease', user: false, name: 'SubsPlease', url: 'https://subsplease.org', key: false, kinds: ['tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: 'nyaa', user: false, name: 'Nyaa', url: 'https://nyaa.si', key: false, kinds: ['movie', 'tv'], gap_ms: 5000, per_hour: 200, timeout_s: 20 },
 	{ id: 'yts', user: false, name: 'YTS', url: 'https://movies-api.accel.li', key: false, kinds: ['movie'], gap_ms: 2500, per_hour: 100, timeout_s: 20 },
+	{ id: 'acgrip', user: false, name: 'ACG.RIP', url: 'https://acg.rip', key: false, kinds: ['movie', 'tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
+	{ id: 'eztv', user: false, name: 'EZTV', url: 'https://eztvx.to', key: false, kinds: ['tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
+	{ id: 'internetarchive', user: false, name: 'Internet Archive', url: 'https://archive.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
+	{ id: 'mikan', user: false, name: 'Mikan', url: 'https://mikanani.me', key: false, kinds: ['movie', 'tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
 	{ id: 'iptorrents', user: true, name: 'IPTorrents', url: 'https://iptorrents.com', key: true, kinds: ['movie', 'tv', 'music'], gap_ms: 3000, per_hour: 60, timeout_s: 30 },
 	{ id: 'thepiratebay', user: false, name: 'The Pirate Bay', url: 'https://apibay.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: 'limetorrents', user: false, name: 'LimeTorrents', url: 'https://www.limetorrents.lol', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
@@ -178,11 +182,7 @@ export const builtInSites = [
 	{ id: 'torrentdownload', user: false, name: 'TorrentDownload', url: 'https://www.torrentdownload.info', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: '1337x', user: false, name: '1337x', url: 'https://1337x.to', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: 'torrent9', user: false, name: 'Torrent9', url: 'https://www7.torrent9.to', key: false, kinds: ['movie', 'tv'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
-	{ id: 'bigfangroup', user: false, name: 'BigFANGroup', url: 'https://bigfangroup.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
-	{ id: 'acgrip', user: false, name: 'ACG.RIP', url: 'https://acg.rip', key: false, kinds: ['movie', 'tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
-	{ id: 'eztv', user: false, name: 'EZTV', url: 'https://eztvx.to', key: false, kinds: ['tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
-	{ id: 'internetarchive', user: false, name: 'Internet Archive', url: 'https://archive.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
-	{ id: 'mikan', user: false, name: 'Mikan', url: 'https://mikanani.me', key: false, kinds: ['movie', 'tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 }
+	{ id: 'bigfangroup', user: false, name: 'BigFANGroup', url: 'https://bigfangroup.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 }
 ] as const;
 
 // pickSite fills a new form with a built-in site's address and limits.
