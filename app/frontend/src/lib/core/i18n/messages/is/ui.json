@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Merkja sem mistókst",
 	"ui.ask.reset": "Endurstilla",
 	"ui.ask.import": "Flytja inn",
-	"ui.chip.excluded": "sleppt"
+	"ui.chip.excluded": "sleppt",
+	"ui.awards.winner": "{award}-verðlaunahafi",
+	"ui.awards.nominee": "Tilnefnt til {award}",
+	"ui.reviews.rating": "{n} einkunn",
+	"ui.reviews.ratings": "{n} einkunnir"
 }

@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "ব্যর্থ চিহ্নিত করুন",
 	"ui.ask.reset": "রিসেট",
 	"ui.ask.import": "ইমপোর্ট",
-	"ui.chip.excluded": "বাদ দেওয়া"
+	"ui.chip.excluded": "বাদ দেওয়া",
+	"ui.awards.winner": "{award} বিজয়ী",
+	"ui.awards.nominee": "{award} মনোনীত",
+	"ui.reviews.rating": "{n}টি রেটিং",
+	"ui.reviews.ratings": "{n}টি রেটিং"
 }

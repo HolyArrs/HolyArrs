@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Marcar como falhada",
 	"ui.ask.reset": "Repor",
 	"ui.ask.import": "Importar",
-	"ui.chip.excluded": "excluído"
+	"ui.chip.excluded": "excluído",
+	"ui.awards.winner": "Vencedor do {award}",
+	"ui.awards.nominee": "Nomeado para {award}",
+	"ui.reviews.rating": "{n} avaliação",
+	"ui.reviews.ratings": "{n} avaliações"
 }

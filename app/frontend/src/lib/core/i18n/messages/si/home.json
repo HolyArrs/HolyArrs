@@ -58,6 +58,7 @@
 	"home.health": "සෞඛ්‍යය",
 	"home.homeCouldNotCheck": "මුල් පිටුවට මේ මොහොතේ {what} පරීක්ෂා කළ නොහැකි විය.",
 	"home.needADecision": "{n} කට තීරණයක් අවශ්‍යයි",
+	"home.needADecisionOne": "{n} තීරණයක් බලාපොරොත්තුවෙන්",
 	"home.downloadsFailed": "බාගැනීම් {n} ක් අසාර්ථක විය",
 	"home.moreOnHealth": "සෞඛ්‍යයේ තවත් {n}",
 	"home.moreOnStatus": "තත්ත්වයේ තවත් {n}",

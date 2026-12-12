@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Markeren als mislukt",
 	"ui.ask.reset": "Resetten",
 	"ui.ask.import": "Importeren",
-	"ui.chip.excluded": "uitgesloten"
+	"ui.chip.excluded": "uitgesloten",
+	"ui.awards.winner": "{award}-winnaar",
+	"ui.awards.nominee": "{award}-genomineerd",
+	"ui.reviews.rating": "{n} beoordeling",
+	"ui.reviews.ratings": "{n} beoordelingen"
 }

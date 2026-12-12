@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Nenda kwa",
 	"frame.nav.active": "{n} zinaendelea, {percent}%",
 	"frame.nav.decide": "{n} zinahitaji uamuzi",
+	"frame.nav.decideOne": "{n} inahitaji uamuzi",
 	"frame.bell.approved": "Ombi limekubaliwa",
 	"frame.bell.turnedDown": "Ombi limekataliwa",
 	"frame.bell.ready": "Tayari kutazama",

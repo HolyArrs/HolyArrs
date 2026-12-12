@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Shëno si të dështuar",
 	"ui.ask.reset": "Rivendos",
 	"ui.ask.import": "Importo",
-	"ui.chip.excluded": "lënë jashtë"
+	"ui.chip.excluded": "lënë jashtë",
+	"ui.awards.winner": "Fitues i {award}",
+	"ui.awards.nominee": "Nominuar për {award}",
+	"ui.reviews.rating": "{n} vlerësim",
+	"ui.reviews.ratings": "{n} vlerësime"
 }

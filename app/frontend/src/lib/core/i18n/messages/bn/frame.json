@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "যান",
 	"frame.nav.active": "{n}টি সক্রিয়, {percent}%",
 	"frame.nav.decide": "{n}টির সিদ্ধান্ত দরকার",
+	"frame.nav.decideOne": "{n}টির সিদ্ধান্ত দরকার",
 	"frame.bell.approved": "রিকোয়েস্ট অনুমোদিত",
 	"frame.bell.turnedDown": "রিকোয়েস্ট বাতিল",
 	"frame.bell.ready": "দেখার জন্য প্রস্তুত",

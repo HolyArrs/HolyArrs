@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Prejsť na",
 	"frame.nav.active": "Aktívne: {n}, {percent} %",
 	"frame.nav.decide": "Vyžaduje rozhodnutie: {n}",
+	"frame.nav.decideOne": "{n} čaká na rozhodnutie",
 	"frame.bell.approved": "Žiadosť schválená",
 	"frame.bell.turnedDown": "Žiadosť zamietnutá",
 	"frame.bell.ready": "Pripravené na pozeranie",

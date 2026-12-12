@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "እንዳልተሳካ ምልክት አድርግ",
 	"ui.ask.reset": "ዳግም አስጀምር",
 	"ui.ask.import": "አስመጣ",
-	"ui.chip.excluded": "የተተወ"
+	"ui.chip.excluded": "የተተወ",
+	"ui.awards.winner": "የ{award} አሸናፊ",
+	"ui.awards.nominee": "የ{award} እጩ",
+	"ui.reviews.rating": "{n} ደረጃ",
+	"ui.reviews.ratings": "{n} ደረጃዎች"
 }

@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Означи како неуспешно",
 	"ui.ask.reset": "Ресетирај",
 	"ui.ask.import": "Увези",
-	"ui.chip.excluded": "изоставено"
+	"ui.chip.excluded": "изоставено",
+	"ui.awards.winner": "Добитник на {award}",
+	"ui.awards.nominee": "Номиниран за {award}",
+	"ui.reviews.rating": "{n} оценка",
+	"ui.reviews.ratings": "{n} оценки"
 }

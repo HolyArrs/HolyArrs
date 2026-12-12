@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Tandakan gagal",
 	"ui.ask.reset": "Tetap semula",
 	"ui.ask.import": "Import",
-	"ui.chip.excluded": "dikecualikan"
+	"ui.chip.excluded": "dikecualikan",
+	"ui.awards.winner": "Pemenang {award}",
+	"ui.awards.nominee": "Calon {award}",
+	"ui.reviews.rating": "{n} penilaian",
+	"ui.reviews.ratings": "{n} penilaian"
 }

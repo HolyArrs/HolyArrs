@@ -58,6 +58,7 @@
 	"home.health": "Zustand",
 	"home.homeCouldNotCheck": "Start konnte {what} gerade nicht prüfen.",
 	"home.needADecision": "{n} brauchen eine Entscheidung",
+	"home.needADecisionOne": "{n} braucht eine Entscheidung",
 	"home.downloadsFailed": "{n} Downloads fehlgeschlagen",
 	"home.moreOnHealth": "{n} weitere unter Zustand",
 	"home.moreOnStatus": "{n} weitere unter Status",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Beliebte Neuerscheinungen dieser Woche",
 	"home.peopleCheck": "Personenprüfung",
 	"home.cantReadUsers": "Benutzerliste nicht lesbar",
+	"home.pluginImportCheck": "Import-Prüfung durch Plugin",
 	"home.joined.title": "Willkommen, {name}",
 	"home.joined.find": "Finde etwas unter {explore} oder {search}.",
 	"home.joined.ask": "Tippe bei einem Titel auf {request}, um ihn zu bekommen. Du kannst anfragen:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Verstanden",
 	"home.joined.explore": "{explore} öffnen",
 	"home.joined.watch": "Auf {server} schauen: melde dich als {account} an.",
-	"home.joined.open": "{server} öffnen",
-	"home.pluginImportCheck": "Import-Prüfung durch Plugin"
+	"home.joined.open": "{server} öffnen"
 }

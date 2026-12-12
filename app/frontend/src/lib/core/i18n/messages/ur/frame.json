@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "جائیں",
 	"frame.nav.active": "{n} فعال، {percent}%",
 	"frame.nav.decide": "{n} کو فیصلہ درکار ہے",
+	"frame.nav.decideOne": "{n} فیصلے کا منتظر",
 	"frame.bell.approved": "درخواست منظور",
 	"frame.bell.turnedDown": "درخواست مسترد",
 	"frame.bell.ready": "دیکھنے کے لیے تیار",

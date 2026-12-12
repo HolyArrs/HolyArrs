@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Maka njengokwehlulekile",
 	"ui.ask.reset": "Setha kabusha",
 	"ui.ask.import": "Ngenisa",
-	"ui.chip.excluded": "kushiywe ngaphandle"
+	"ui.chip.excluded": "kushiywe ngaphandle",
+	"ui.awards.winner": "Owine i-{award}",
+	"ui.awards.nominee": "Ophakanyiselwe i-{award}",
+	"ui.reviews.rating": "Isilinganiso esingu-{n}",
+	"ui.reviews.ratings": "Izilinganiso ezingu-{n}"
 }

@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "יאבד אם הקונטיינר ייווצר מחדש",
 	"home.downloads": "הורדות",
 	"home.waitingForTheirFiles": "ממתינות לקבצים שלהן",
+	"home.waitingToBeCleared": "ממתין לניקוי",
+	"home.noSaveFolder": "אין תיקיית שמירה",
+	"home.noSaveFolderMany": "אין תיקיית שמירה",
 	"home.masterKey": "מפתח אב",
 	"home.noKeyKitSaved": "לא נשמרה ערכת מפתח",
 	"home.trailers": "טריילרים",
@@ -55,6 +58,7 @@
 	"home.health": "תקינות",
 	"home.homeCouldNotCheck": "הבית לא הצליח לבדוק את {what} כרגע.",
 	"home.needADecision": "{n} דורשים החלטה",
+	"home.needADecisionOne": "{n} ממתין להחלטה",
 	"home.downloadsFailed": "{n} הורדות נכשלו",
 	"home.moreOnHealth": "עוד {n} בתקינות",
 	"home.moreOnStatus": "עוד {n} בסטטוס",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "שרת המטא־דאטה למטה",
 	"home.metadataServerOnline": "שרת המטא־דאטה פועל",
 	"home.homeCouldNotRead3": "הבית לא הצליח לקרוא הורדות כרגע.",
-	"home.waitingToBeCleared": "ממתין לניקוי",
-	"home.noSaveFolder": "אין תיקיית שמירה",
-	"home.noSaveFolderMany": "אין תיקיית שמירה",
 	"home.off": "כבוי",
 	"home.sourcesOff": "כבוי ב\"רכיבים\"",
 	"home.noneForSources": "חסר עבור מה שהמקורות שלך מוצאים",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "יציאות פופולריות שמגיעות השבוע",
 	"home.peopleCheck": "בדיקת אנשים",
 	"home.cantReadUsers": "לא ניתן לקרוא את רשימת המשתמשים",
+	"home.pluginImportCheck": "בדיקת ייבוא של תוסף",
 	"home.joined.title": "ברוך הבא, {name}",
 	"home.joined.find": "מצאו משהו ב{explore} או ב{search}.",
 	"home.joined.ask": "הקישו {request} על כותר כדי לקבל אותו. אפשר לבקש:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "הבנתי",
 	"home.joined.explore": "פתיחת {explore}",
 	"home.joined.watch": "לצפייה ב־{server}: התחבר בתור {account}.",
-	"home.joined.open": "פתיחת {server}",
-	"home.pluginImportCheck": "בדיקת ייבוא של תוסף"
+	"home.joined.open": "פתיחת {server}"
 }

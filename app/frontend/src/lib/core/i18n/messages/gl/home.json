@@ -58,6 +58,7 @@
 	"home.health": "o estado",
 	"home.homeCouldNotCheck": "Inicio non puido comprobar {what} agora.",
 	"home.needADecision": "{n} precisan unha decisión",
+	"home.needADecisionOne": "{n} precisa unha decisión",
 	"home.downloadsFailed": "{n} descargas fallaron",
 	"home.moreOnHealth": "{n} máis en Estado",
 	"home.moreOnStatus": "{n} máis en Estado",

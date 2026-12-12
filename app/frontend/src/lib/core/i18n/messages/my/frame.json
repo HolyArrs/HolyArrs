@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "သွားရန်",
 	"frame.nav.active": "{n} ခု လုပ်ဆောင်နေ၊ {percent}%",
 	"frame.nav.decide": "{n} ခု ဆုံးဖြတ်ရန် လိုသည်",
+	"frame.nav.decideOne": "{n} ခု ဆုံးဖြတ်ရန် လိုသည်",
 	"frame.bell.approved": "တောင်းဆိုချက် အတည်ပြုပြီး",
 	"frame.bell.turnedDown": "တောင်းဆိုချက် ငြင်းပယ်ခံရသည်",
 	"frame.bell.ready": "ကြည့်ရန် အသင့်",

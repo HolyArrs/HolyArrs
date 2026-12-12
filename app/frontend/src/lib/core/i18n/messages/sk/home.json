@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "stratia sa pri opätovnom vytvorení kontajnera",
 	"home.downloads": "Sťahovania",
 	"home.waitingForTheirFiles": "čakajú na svoje súbory",
+	"home.waitingToBeCleared": "čaká na vyčistenie",
+	"home.noSaveFolder": "nemá priečinok na ukladanie",
+	"home.noSaveFolderMany": "nemajú priečinok na ukladanie",
 	"home.masterKey": "Hlavný kľúč",
 	"home.noKeyKitSaved": "žiadna uložená súprava kľúča",
 	"home.trailers": "Ukážky",
@@ -55,6 +58,7 @@
 	"home.health": "stav",
 	"home.homeCouldNotCheck": "Domov teraz nedokázal skontrolovať: {what}.",
 	"home.needADecision": "Vyžaduje rozhodnutie: {n}",
+	"home.needADecisionOne": "{n} čaká na rozhodnutie",
 	"home.downloadsFailed": "Zlyhané sťahovania: {n}",
 	"home.moreOnHealth": "Ďalších v Stave: {n}",
 	"home.moreOnStatus": "Ďalších v Stave: {n}",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Server metadát nefunguje",
 	"home.metadataServerOnline": "Server metadát je online",
 	"home.homeCouldNotRead3": "Domov teraz nedokázal prečítať sťahovania.",
-	"home.waitingToBeCleared": "čaká na vyčistenie",
-	"home.noSaveFolder": "nemá priečinok na ukladanie",
-	"home.noSaveFolderMany": "nemajú priečinok na ukladanie",
 	"home.off": "Vypnuté",
 	"home.sourcesOff": "Vypnuté v Častiach",
 	"home.noneForSources": "chýba pre to, čo nachádzajú vaše zdroje",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Obľúbené novinky, ktoré vyjdú tento týždeň",
 	"home.peopleCheck": "Kontrola ľudí",
 	"home.cantReadUsers": "zoznam používateľov sa nedá prečítať",
+	"home.pluginImportCheck": "Kontrola importu doplnkom",
 	"home.joined.title": "Vitajte, {name}",
 	"home.joined.find": "Nájdite niečo v {explore} alebo {search}.",
 	"home.joined.ask": "Ťuknite pri titule na {request} a získate ho. Môžete žiadať o:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Rozumiem",
 	"home.joined.explore": "Otvoriť {explore}",
 	"home.joined.watch": "Pozeraj na {server}: prihlás sa ako {account}.",
-	"home.joined.open": "Otvoriť {server}",
-	"home.pluginImportCheck": "Kontrola importu doplnkom"
+	"home.joined.open": "Otvoriť {server}"
 }

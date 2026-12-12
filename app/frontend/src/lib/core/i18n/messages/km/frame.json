@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "ទៅកាន់",
 	"frame.nav.active": "{n} សកម្ម, {percent}%",
 	"frame.nav.decide": "{n} ត្រូវការការសម្រេចចិត្ត",
+	"frame.nav.decideOne": "{n} ត្រូវការការសម្រេចចិត្ត",
 	"frame.bell.approved": "សំណើត្រូវបានអនុម័ត",
 	"frame.bell.turnedDown": "សំណើត្រូវបានបដិសេធ",
 	"frame.bell.ready": "រួចរាល់សម្រាប់មើល",

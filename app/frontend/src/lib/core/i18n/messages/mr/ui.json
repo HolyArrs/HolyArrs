@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "अयशस्वी म्हणून चिन्हांकित करा",
 	"ui.ask.reset": "रीसेट करा",
 	"ui.ask.import": "आयात करा",
-	"ui.chip.excluded": "वगळले"
+	"ui.chip.excluded": "वगळले",
+	"ui.awards.winner": "{award} विजेते",
+	"ui.awards.nominee": "{award} नामांकन",
+	"ui.reviews.rating": "{n} रेटिंग",
+	"ui.reviews.ratings": "{n} रेटिंग्ज"
 }

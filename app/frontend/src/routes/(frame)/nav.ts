@@ -208,5 +208,5 @@ export function homeHref(): string {
 function downloadsBadge(input: NavInput): Pick<NavItem, 'badge' | 'badgeLabel' | 'ring'> {
 	const a = input.active;
 	if (a && a.count > 0) return { badge: a.count, badgeLabel: t('frame.nav.active', { n: a.count, percent: a.percent }), ring: a.percent };
-	return { badge: input.decisions, badgeLabel: t('frame.nav.decide', { n: input.decisions }) };
+	return { badge: input.decisions, badgeLabel: t(input.decisions === 1 ? 'frame.nav.decideOne' : 'frame.nav.decide', { n: input.decisions }) };
 }

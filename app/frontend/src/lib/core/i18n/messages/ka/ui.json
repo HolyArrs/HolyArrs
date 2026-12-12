@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "წარუმატებლად მონიშვნა",
 	"ui.ask.reset": "გადატვირთვა",
 	"ui.ask.import": "იმპორტი",
-	"ui.chip.excluded": "გამოტოვებული"
+	"ui.chip.excluded": "გამოტოვებული",
+	"ui.awards.winner": "{award}-ის გამარჯვებული",
+	"ui.awards.nominee": "{award}-ის ნომინანტი",
+	"ui.reviews.rating": "{n} შეფასება",
+	"ui.reviews.ratings": "{n} შეფასება"
 }

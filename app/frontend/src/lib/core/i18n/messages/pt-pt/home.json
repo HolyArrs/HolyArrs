@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "perdida se o contentor for recriado",
 	"home.downloads": "Downloads",
 	"home.waitingForTheirFiles": "a aguardar os ficheiros",
+	"home.waitingToBeCleared": "à espera de limpeza",
+	"home.noSaveFolder": "não tem pasta de salvamento",
+	"home.noSaveFolderMany": "não têm pasta de salvamento",
 	"home.masterKey": "Chave mestra",
 	"home.noKeyKitSaved": "nenhum kit de chave guardado",
 	"home.trailers": "Trailers",
@@ -55,6 +58,7 @@
 	"home.health": "saúde",
 	"home.homeCouldNotCheck": "O Início não conseguiu verificar {what} agora.",
 	"home.needADecision": "{n} precisam de uma decisão",
+	"home.needADecisionOne": "{n} precisa de decisão",
 	"home.downloadsFailed": "{n} downloads falharam",
 	"home.moreOnHealth": "Mais {n} em Saúde",
 	"home.moreOnStatus": "Mais {n} em Estado",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Servidor de metadados fora do ar",
 	"home.metadataServerOnline": "Servidor de metadados no ar",
 	"home.homeCouldNotRead3": "O Início não conseguiu ler os downloads agora.",
-	"home.waitingToBeCleared": "à espera de limpeza",
-	"home.noSaveFolder": "não tem pasta de salvamento",
-	"home.noSaveFolderMany": "não têm pasta de salvamento",
 	"home.off": "Desativado",
 	"home.sourcesOff": "Desativado em Partes",
 	"home.noneForSources": "falta para o que as suas fontes encontram",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Lançamentos populares que chegam esta semana",
 	"home.peopleCheck": "Verificação de pessoas",
 	"home.cantReadUsers": "não é possível ler a lista de utilizadores",
+	"home.pluginImportCheck": "Verificação de importação do plugin",
 	"home.joined.title": "Bem-vindo, {name}",
 	"home.joined.find": "Encontre algo em {explore} ou {search}.",
 	"home.joined.ask": "Toque em {request} num título para o obter. Pode pedir:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Percebi",
 	"home.joined.explore": "Abrir {explore}",
 	"home.joined.watch": "Veja no {server}: inicie sessão como {account}.",
-	"home.joined.open": "Abrir {server}",
-	"home.pluginImportCheck": "Verificação de importação do plugin"
+	"home.joined.open": "Abrir {server}"
 }

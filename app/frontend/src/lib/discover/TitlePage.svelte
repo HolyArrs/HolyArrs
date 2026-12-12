@@ -3,6 +3,8 @@
 	import { titleSections, type PluginCard } from '#lib/ui/plugin-cards.ts';
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import '#lib/ui/title-page.css';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
+	import { countryName, langName, statusWord } from './title-words.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import TitleHero, { richMetadata, runtimeWords, type RichMeta } from '#lib/ui/TitleHero.svelte';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
@@ -13,7 +15,7 @@
 	import { ownedOnWords, tmdbArtName } from '#lib/ui/title-cards.ts';
 	import { loadExtras, scoreName, type OutsideScore } from '#lib/ui/outside-ratings.ts';
 	import { ratingPicks, shownRatings } from '#lib/ui/rating-picks.svelte.ts';
-	import { loadWikiFacts, type WikiAward } from '#lib/ui/wiki-facts.ts';
+	import { awardWord, loadWikiFacts, type WikiAward } from '#lib/ui/wiki-facts.ts';
 	import ActionMenu from '#lib/ui/ActionMenu.svelte';
 	import PersonCircle from '#lib/ui/PersonCircle.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -381,22 +383,7 @@
 	const madeBy = $derived(kind === 'show' ? t('discover.titlePage.createdBy') : t('discover.titlePage.directedBy'));
 	const stars = $derived((details?.cast ?? []).slice(0, 3).map((p) => ({ name: p.name, id: p.id })));
 	const heroFacts = (d: TitleDetails) =>
-		[d.year ? String(d.year) : '', d.kind === 'show' && regular ? `${regular} ${regular === 1 ? 'season' : 'seasons'}` : d.kind === 'movie' ? runtimeWords(d.runtime) : '', ...d.genres.slice(0, d.kind === 'show' ? 2 : 3)].filter(Boolean);
-	const langName = (code?: string) => {
-		if (!code) return '';
-		try {
-			return new Intl.DisplayNames(['en'], { type: 'language' }).of(code) ?? code;
-		} catch {
-			return code;
-		}
-	};
-	const countryName = (code: string) => {
-		try {
-			return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) ?? code;
-		} catch {
-			return code;
-		}
-	};
+		[d.year ? String(d.year) : '', d.kind === 'show' && regular ? t(regular === 1 ? 'home.season' : 'home.seasons', { n: regular }) : d.kind === 'movie' ? runtimeWords(d.runtime) : '', ...d.genres.slice(0, d.kind === 'show' ? 2 : 3).map((g) => serverWords(g))].filter(Boolean);
 	const lang = $derived(langName(info?.originalLanguage));
 	const countries = $derived((info?.originCountry ?? []).map(countryName));
 	const network = $derived(details ? networkOf(details) : '');
@@ -416,7 +403,6 @@
 	// The second row of facts: dates, where the title stands, studio, money, awards, original title.
 	const fmtDay = (d?: string) => (d ? new Date(`${d}T00:00:00Z`).toLocaleDateString(appLocale(), { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }) : '');
 	const money = (n?: number) => (n ? new Intl.NumberFormat(appLocale('en-US'), { style: 'currency', currency: 'USD', notation: 'compact', maximumFractionDigits: 1 }).format(n) : '');
-	const statusWord = (s?: string) => (!s || s === 'Released' ? '' : s.charAt(0) + s.slice(1).toLowerCase());
 	// Award badges ("3 Oscars"), in the hero or under it with the facts line.
 	let awards = $state<WikiAward[]>([]);
 	let awardBadges = $state<string[]>([]);
@@ -637,7 +623,7 @@
 			<dl class="side-credits">
 				{#if makers.length}<div><dt>{madeBy}</dt><dd>{@render names(makers, 2)}</dd></div>{/if}
 				{#if stars.length}<div><dt>{t('discover.titlePage.starring')}</dt><dd>{@render names(stars, 3)}</dd></div>{/if}
-				{#if d.genres.length}<div><dt>{t('discover.titlePage.genres')}</dt><dd>{d.genres.slice(0, 3).join(', ')}</dd></div>{/if}
+				{#if d.genres.length}<div><dt>{t('discover.titlePage.genres')}</dt><dd>{d.genres.slice(0, 3).map((g) => serverWords(g)).join(', ')}</dd></div>{/if}
 				{#if info?.contentNotes.length}<div data-testid="title-content-notes"><dt>{t('discover.titlePage.contains')}</dt><dd>{info.contentNotes.join(', ')}</dd></div>{/if}
 				{#if network}<div><dt>{t('discover.titlePage.network')}</dt><dd>{network}</dd></div>
 				{:else if info?.studios.length}<div><dt>{t('discover.titlePage.studio')}</dt><dd>{info.studios[0]}</dd></div>{/if}
@@ -665,7 +651,7 @@
 					{:else}
 					<article class="atv-card">
 						<h3>{d.name}</h3>
-						<p class="atv-cap">{d.genres.slice(0, 2).join(', ') || (d.kind === 'show' ? t('discover.titlePage.tvShow') : t('discover.titlePage.movie'))}</p>
+						<p class="atv-cap">{d.genres.slice(0, 2).map((g) => serverWords(g)).join(', ') || (d.kind === 'show' ? t('discover.titlePage.tvShow') : t('discover.titlePage.movie'))}</p>
 						{#if d.overview}<p class="atv-text clamp">{d.overview}</p>{/if}
 					</article>
 					{/if}
@@ -677,7 +663,7 @@
 					{/if}
 					{#if awards.length}
 						<article class="atv-card">
-							<h3>{awardBadges[0] ?? t('discover.titlePage.winsCount', { n: awardWins })}</h3>
+							<h3>{awardBadges[0] ? awardWord(awardBadges[0]) : t('discover.titlePage.winsCount', { n: awardWins })}</h3>
 								<dl class="atv-rows">
 									<div><dt>{t('discover.titlePage.wins')}</dt><dd>{awardWins}</dd></div>
 									<div><dt>{t('discover.titlePage.nominations')}</dt><dd>{awards.length - awardWins}</dd></div>

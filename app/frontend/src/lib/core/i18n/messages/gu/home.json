@@ -58,6 +58,7 @@
 	"home.health": "આરોગ્ય",
 	"home.homeCouldNotCheck": "હોમ હમણાં {what} તપાસી શક્યું નહીં.",
 	"home.needADecision": "{n} પર નિર્ણય જોઈએ",
+	"home.needADecisionOne": "{n} પર નિર્ણય બાકી છે",
 	"home.downloadsFailed": "{n} ડાઉનલોડ નિષ્ફળ",
 	"home.moreOnHealth": "આરોગ્યમાં {n} વધુ",
 	"home.moreOnStatus": "સ્થિતિમાં {n} વધુ",

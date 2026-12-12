@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "សម្គាល់ថាបរាជ័យ",
 	"ui.ask.reset": "កំណត់ឡើងវិញ",
 	"ui.ask.import": "នាំចូល",
-	"ui.chip.excluded": "មិនរាប់បញ្ចូល"
+	"ui.chip.excluded": "មិនរាប់បញ្ចូល",
+	"ui.awards.winner": "ឈ្នះ {award}",
+	"ui.awards.nominee": "បេក្ខភាព {award}",
+	"ui.reviews.rating": "ការវាយតម្លៃ {n}",
+	"ui.reviews.ratings": "ការវាយតម្លៃ {n}"
 }

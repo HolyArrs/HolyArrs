@@ -73,3 +73,9 @@ function personImage(v: string): string | undefined {
 	if (ownPhoto.test(v)) return to(v);
 	return /^https:\/\/(upload\.wikimedia\.org|static\.tvmaze\.com)\//.test(v) ? v : undefined;
 }
+
+/** An award badge in the app's language: "BAFTA winner" and "Emmy nominee" are translated, a count ("3 Oscars") is shown as sent. */
+export function awardWord(badge: string): string {
+	const m = /^(.+) (winner|nominee)$/.exec(badge);
+	return m ? t(`ui.awards.${m[2]}`, { award: m[1] }) : badge;
+}

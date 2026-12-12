@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "bus prarasta, jei konteineris bus sukurtas iš naujo",
 	"home.downloads": "Atsisiuntimai",
 	"home.waitingForTheirFiles": "laukia savo failų",
+	"home.waitingToBeCleared": "laukia išvalymo",
+	"home.noSaveFolder": "neturi išsaugojimo aplanko",
+	"home.noSaveFolderMany": "neturi išsaugojimo aplanko",
 	"home.masterKey": "Pagrindinis raktas",
 	"home.noKeyKitSaved": "raktų rinkinys neišsaugotas",
 	"home.trailers": "Anonsai",
@@ -55,6 +58,7 @@
 	"home.health": "būklė",
 	"home.homeCouldNotCheck": "Pradžia dabar negalėjo patikrinti: {what}.",
 	"home.needADecision": "Reikia sprendimo: {n}",
+	"home.needADecisionOne": "{n} laukia sprendimo",
 	"home.downloadsFailed": "Atsisiuntimų nepavyko: {n}",
 	"home.moreOnHealth": "Dar {n} skiltyje Būklė",
 	"home.moreOnStatus": "Dar {n} skiltyje Būsena",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Metaduomenų serveris neveikia",
 	"home.metadataServerOnline": "Metaduomenų serveris veikia",
 	"home.homeCouldNotRead3": "Pradžia dabar negalėjo nuskaityti atsisiuntimų.",
-	"home.waitingToBeCleared": "laukia išvalymo",
-	"home.noSaveFolder": "neturi išsaugojimo aplanko",
-	"home.noSaveFolderMany": "neturi išsaugojimo aplanko",
 	"home.off": "Išjungta",
 	"home.sourcesOff": "Išjungta Dalyse",
 	"home.noneForSources": "trūksta tam, ką randa jūsų šaltiniai",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Šią savaitę pasirodantys populiarūs leidimai",
 	"home.peopleCheck": "Žmonių patikra",
 	"home.cantReadUsers": "nepavyksta perskaityti naudotojų sąrašo",
+	"home.pluginImportCheck": "Papildinio importo patikra",
 	"home.joined.title": "Sveiki, {name}",
 	"home.joined.find": "Raskite ką nors skiltyje {explore} arba {search}.",
 	"home.joined.ask": "Bakstelėkite {request} prie pavadinimo, kad jį gautumėte. Galite prašyti:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Supratau",
 	"home.joined.explore": "Atidaryti {explore}",
 	"home.joined.watch": "Žiūrėk serveryje {server}: prisijunk kaip {account}.",
-	"home.joined.open": "Atidaryti {server}",
-	"home.pluginImportCheck": "Papildinio importo patikra"
+	"home.joined.open": "Atidaryti {server}"
 }

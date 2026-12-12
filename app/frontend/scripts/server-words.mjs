@@ -239,6 +239,10 @@ for (const line of ['the server did not answer', 'the server is on the local net
 	handLines[line] = 'mediaservers';
 // mediaservers plugin_server.go: a media server served by a plugin that is stopped, and a watch history read that looked broken (markError).
 for (const line of ['plugin not running', 'the plugin gave {n} watch history rows, down from {had}; the old ones are kept']) handLines[line] = 'mediaservers';
+// downloads Covers: the short line naming what a season or album download holds.
+for (const line of ['{name}-E{episode}, {n} episodes', '{names} ({n} episodes)', '{n} tracks', '{count} discs, {n} tracks']) handLines[line] = 'downloads';
+// suggest fresh.go: a card's strip whose words are put together at run time.
+for (const line of ['Coming {day}', 'Premieres {date}', 'Season {season} coming', '70s', '80s', '90s', '2000s', '2010s', '90s family']) handLines[line] = 'suggest';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).
 const display = /(accounts[\\/]events|discover[\\/](home|explore_np|title_view)|shows[\\/]episode_labels|requests[\\/](episodes|follows\w*|reports)|health[\\/](health|routes_settings_status)|migrate[\\/]plan_\w+|metadata[\\/]moods)\.go$/;
 
@@ -487,6 +491,9 @@ for (const file of walk(root)) {
 	// Health lines.
 	at(/\bStatusItem\{\s*[^,]+,\s*[^,]+,\s*/g, (i) => add(file, template(expr(src, i))));
 	if (migrateFile.test(file)) migratePass(file, src, (t) => t && migrateKeep(t) && add(file, t, true));
+	// Explore category and section names, and a card strip's fixed words.
+	if (/suggest[\\/]browse_categories\.go$/.test(file)) for (const v of src.matchAll(/(?:(?:\w*[cC]at|split)\("[\w-]+", (?:"\w+", )?|Name: |\{"[a-z]+", )"([^"]+)"/g)) add(file, v[1]);
+	if (/suggest[\\/]fresh\.go$/.test(file)) for (const v of src.matchAll(/Text: "([^"+]+)"\}/g)) add(file, v[1]);
 	if (display.test(file)) {
 		at(/(?=fmt\.Sprintf\()/g, (i) => add(file, template(expr(src, i))));
 		at(/\breturn\s+(?=")/g, (i) => add(file, template(expr(src, i))));

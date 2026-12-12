@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Označit jako neúspěšné",
 	"ui.ask.reset": "Resetovat",
 	"ui.ask.import": "Importovat",
-	"ui.chip.excluded": "vyřazeno"
+	"ui.chip.excluded": "vyřazeno",
+	"ui.awards.winner": "Vítěz {award}",
+	"ui.awards.nominee": "Nominace {award}",
+	"ui.reviews.rating": "{n} hodnocení",
+	"ui.reviews.ratings": "{n} hodnocení"
 }

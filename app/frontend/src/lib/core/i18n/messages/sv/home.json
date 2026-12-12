@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "går förlorad om containern skapas om",
 	"home.downloads": "Nedladdningar",
 	"home.waitingForTheirFiles": "väntar på sina filer",
+	"home.waitingToBeCleared": "väntar på att rensas",
+	"home.noSaveFolder": "har ingen sparmapp",
+	"home.noSaveFolderMany": "har ingen sparmapp",
 	"home.masterKey": "Huvudnyckel",
 	"home.noKeyKitSaved": "inget nyckelpaket sparat",
 	"home.trailers": "Trailers",
@@ -55,6 +58,7 @@
 	"home.health": "hälsa",
 	"home.homeCouldNotCheck": "Hem kunde inte kontrollera {what} just nu.",
 	"home.needADecision": "{n} behöver ett beslut",
+	"home.needADecisionOne": "{n} behöver ett beslut",
 	"home.downloadsFailed": "{n} nedladdningar misslyckades",
 	"home.moreOnHealth": "{n} till under Hälsa",
 	"home.moreOnStatus": "{n} till under Status",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Metadataservern ligger nere",
 	"home.metadataServerOnline": "Metadataservern är uppe",
 	"home.homeCouldNotRead3": "Hem kunde inte läsa nedladdningar just nu.",
-	"home.waitingToBeCleared": "väntar på att rensas",
-	"home.noSaveFolder": "har ingen sparmapp",
-	"home.noSaveFolderMany": "har ingen sparmapp",
 	"home.off": "Av",
 	"home.sourcesOff": "Avstängd i Delar",
 	"home.noneForSources": "saknas för det dina källor hittar",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Populära släpp som kommer den här veckan",
 	"home.peopleCheck": "Personkontroll",
 	"home.cantReadUsers": "användarlistan kan inte läsas",
+	"home.pluginImportCheck": "Importkontroll från plugin",
 	"home.joined.title": "Välkommen, {name}",
 	"home.joined.find": "Hitta något i {explore} eller {search}.",
 	"home.joined.ask": "Tryck på {request} på en titel för att få den. Du kan be om:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Uppfattat",
 	"home.joined.explore": "Öppna {explore}",
 	"home.joined.watch": "Titta på {server}: logga in som {account}.",
-	"home.joined.open": "Öppna {server}",
-	"home.pluginImportCheck": "Importkontroll från plugin"
+	"home.joined.open": "Öppna {server}"
 }

@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Позначити як невдале",
 	"ui.ask.reset": "Скинути",
 	"ui.ask.import": "Імпортувати",
-	"ui.chip.excluded": "виключено"
+	"ui.chip.excluded": "виключено",
+	"ui.awards.winner": "Переможець {award}",
+	"ui.awards.nominee": "Номінант {award}",
+	"ui.reviews.rating": "Оцінок: {n}",
+	"ui.reviews.ratings": "Оцінок: {n}"
 }

@@ -58,6 +58,7 @@
 	"home.health": "روغتیا",
 	"home.homeCouldNotCheck": "کور اوس {what} ونه شو کتلی.",
 	"home.needADecision": "{n} پرېکړې ته اړتیا لري",
+	"home.needADecisionOne": "{n} پرېکړې ته اړتیا لري",
 	"home.downloadsFailed": "{n} ډاونلوډونه ناکام شول",
 	"home.moreOnHealth": "{n} نور په روغتیا کې",
 	"home.moreOnStatus": "{n} نور په حالت کې",

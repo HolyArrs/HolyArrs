@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Pažymėti kaip nepavykusį",
 	"ui.ask.reset": "Atstatyti",
 	"ui.ask.import": "Importuoti",
-	"ui.chip.excluded": "praleista"
+	"ui.chip.excluded": "praleista",
+	"ui.awards.winner": "{award} laimėtojas",
+	"ui.awards.nominee": "{award} nominantas",
+	"ui.reviews.rating": "{n} įvertinimas",
+	"ui.reviews.ratings": "Įvertinimų: {n}"
 }

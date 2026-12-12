@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "標記為失敗",
 	"ui.ask.reset": "重設",
 	"ui.ask.import": "匯入",
-	"ui.chip.excluded": "已排除"
+	"ui.chip.excluded": "已排除",
+	"ui.awards.winner": "{award}得獎",
+	"ui.awards.nominee": "{award}提名",
+	"ui.reviews.rating": "{n} 個評分",
+	"ui.reviews.ratings": "{n} 個評分"
 }

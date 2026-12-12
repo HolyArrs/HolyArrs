@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Siirry",
 	"frame.nav.active": "{n} aktiivista, {percent} %",
 	"frame.nav.decide": "{n} vaatii päätöksen",
+	"frame.nav.decideOne": "{n} vaatii päätöksen",
 	"frame.bell.approved": "Pyyntö hyväksytty",
 	"frame.bell.turnedDown": "Pyyntö hylätty",
 	"frame.bell.ready": "Valmis katsottavaksi",

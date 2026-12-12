@@ -58,6 +58,7 @@
 	"home.health": "स्वास्थ्य",
 	"home.homeCouldNotCheck": "गृहले अहिले {what} जाँच्न सकेन।",
 	"home.needADecision": "{n} लाई निर्णय चाहिन्छ",
+	"home.needADecisionOne": "{n} लाई निर्णय चाहिन्छ",
 	"home.downloadsFailed": "{n} डाउनलोड असफल",
 	"home.moreOnHealth": "स्वास्थ्यमा {n} थप",
 	"home.moreOnStatus": "स्थितिमा {n} थप",

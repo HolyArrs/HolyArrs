@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "ವಿಫಲ ಎಂದು ಗುರುತಿಸಿ",
 	"ui.ask.reset": "ಮರುಹೊಂದಿಸಿ",
 	"ui.ask.import": "ಆಮದು ಮಾಡಿ",
-	"ui.chip.excluded": "ಹೊರಗಿಡಲಾಗಿದೆ"
+	"ui.chip.excluded": "ಹೊರಗಿಡಲಾಗಿದೆ",
+	"ui.awards.winner": "{award} ವಿಜೇತ",
+	"ui.awards.nominee": "{award} ನಾಮನಿರ್ದೇಶಿತ",
+	"ui.reviews.rating": "{n} ರೇಟಿಂಗ್",
+	"ui.reviews.ratings": "{n} ರೇಟಿಂಗ್‌ಗಳು"
 }

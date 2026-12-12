@@ -307,3 +307,15 @@ describe('serverWords', () => {
 		expect(serverWords('Waiting for approval')).toBe('Waiting for approval');
 	});
 });
+
+describe('serverWords and Explore tiles (#2053)', () => {
+	const es = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/es/*.json', { eager: true })).map((f) => f.default)) as Record<string, string>;
+
+	it('reads card strips and category names as whole lines, never as half of a music title', () => {
+		speak(es);
+		for (const [line, key] of [['New Release', 'new-release'], ['Recently Added', 'recently-added'], ['Classic animation', 'classic-animation'], ['High school', 'high-school'], ['Heists', 'heists']])
+			expect(serverWords(line)).toBe(es[`server.suggest.${key}`]);
+		expect(serverWords('Premieres Jan 22')).not.toContain('Premieres');
+		expect(serverWords('S02E01-E22, 22 episodes')).toBe(es['server.downloads.e-episodes'].replace('{name}', 'S02E01').replace('{episode}', '22').replace('{n}', '22'));
+	});
+});

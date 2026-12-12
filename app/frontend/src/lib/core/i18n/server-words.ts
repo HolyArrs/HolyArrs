@@ -33,6 +33,9 @@ const shaped = new Set([
 	'server.suggest.because-you-asked-for', 'server.suggest.more-from', 'server.suggest.picks-for-you', 'server.suggest.popular', 'server.suggest.popular-s',
 	'server.suggest.s', 'server.suggest.this-week-mostly', 'server.discover.trending', 'server.discover.best-new', 'server.discover.top-rated-classics',
 	'server.discover.out', 'server.discover.added-d-ago', 'server.discover.season-2', 'server.discover.s-e', 'server.discover.season',
+	// Card strips and a download's episode or track line: days, dates and counts only.
+	'server.suggest.coming', 'server.suggest.premieres', 'server.suggest.season-coming',
+	'server.downloads.e-episodes', 'server.downloads.episodes', 'server.downloads.tracks', 'server.downloads.discs-tracks',
 	// A Release's points lines: their gaps are numbers, so no other line ending in "points" is half-matched.
 	'server.mediafiles.points-2', 'server.mediafiles.points-needs-at-least', 'server.mediafiles.points-needs-at-least-2',
 	'server.mediafiles.below-good-enough-which-needs-points',

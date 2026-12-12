@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "Նշել որպես ձախողված",
 	"ui.ask.reset": "Վերակայել",
 	"ui.ask.import": "Ներմուծել",
-	"ui.chip.excluded": "բացառված"
+	"ui.chip.excluded": "բացառված",
+	"ui.awards.winner": "{award}-ի դափնեկիր",
+	"ui.awards.nominee": "{award}-ի հավակնորդ",
+	"ui.reviews.rating": "{n} գնահատական",
+	"ui.reviews.ratings": "{n} գնահատական"
 }

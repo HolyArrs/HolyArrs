@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Өту",
 	"frame.nav.active": "{n} белсенді, {percent}%",
 	"frame.nav.decide": "{n} шешім күтуде",
+	"frame.nav.decideOne": "{n} шешім күтуде",
 	"frame.bell.approved": "Сұраныс мақұлданды",
 	"frame.bell.turnedDown": "Сұраныс қабылданбады",
 	"frame.bell.ready": "Көруге дайын",

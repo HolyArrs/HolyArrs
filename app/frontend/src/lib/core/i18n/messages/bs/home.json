@@ -58,6 +58,7 @@
 	"home.health": "stanje",
 	"home.homeCouldNotCheck": "Početna sada nije mogla provjeriti: {what}.",
 	"home.needADecision": "Odluku čeka: {n}",
+	"home.needADecisionOne": "{n} traži odluku",
 	"home.downloadsFailed": "Preuzimanja koja nisu uspjela: {n}",
 	"home.moreOnHealth": "još {n} na Stanju",
 	"home.moreOnStatus": "još {n} na Statusu",

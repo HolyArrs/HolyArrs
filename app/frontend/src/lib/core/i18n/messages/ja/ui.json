@@ -236,5 +236,9 @@
 	"ui.ask.markFailed": "失敗にする",
 	"ui.ask.reset": "リセット",
 	"ui.ask.import": "インポート",
-	"ui.chip.excluded": "除外"
+	"ui.chip.excluded": "除外",
+	"ui.awards.winner": "{award}受賞",
+	"ui.awards.nominee": "{award}ノミネート",
+	"ui.reviews.rating": "{n}件の評価",
+	"ui.reviews.ratings": "{n}件の評価"
 }

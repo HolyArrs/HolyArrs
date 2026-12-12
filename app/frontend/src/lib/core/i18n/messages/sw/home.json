@@ -58,6 +58,7 @@
 	"home.health": "afya",
 	"home.homeCouldNotCheck": "Nyumbani haikuweza kukagua {what} kwa sasa.",
 	"home.needADecision": "{n} zinahitaji uamuzi",
+	"home.needADecisionOne": "{n} inahitaji uamuzi",
 	"home.downloadsFailed": "Vipakuliwa {n} vimeshindwa",
 	"home.moreOnHealth": "{n} zaidi kwenye Afya",
 	"home.moreOnStatus": "{n} zaidi kwenye Hali",

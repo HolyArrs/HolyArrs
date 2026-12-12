@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Ugrás ide:",
 	"frame.nav.active": "{n} aktív, {percent}%",
 	"frame.nav.decide": "{n} döntésre vár",
+	"frame.nav.decideOne": "{n} döntésre vár",
 	"frame.bell.approved": "Kérés jóváhagyva",
 	"frame.bell.turnedDown": "Kérés elutasítva",
 	"frame.bell.ready": "Megnézhető",
