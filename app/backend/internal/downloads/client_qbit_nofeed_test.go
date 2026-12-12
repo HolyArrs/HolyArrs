@@ -2,11 +2,20 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
 	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"reflect"
+	"sort"
 	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 const noFeedHash = "c7c04066c7c04066c7c04066c7c04066c7c04066"
@@ -17,12 +26,18 @@ type noFeedQbit struct {
 	feed, list int
 	listDown   bool
 	gone       bool
+	hasFeed    bool
+	progress   float64
 }
 
 func (f *noFeedQbit) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	switch r.URL.Path {
 	case "/api/v2/sync/maindata":
 		f.feed++
+		if f.hasFeed {
+			_, _ = w.Write([]byte(`{"rid":1,"full_update":true,"torrents":{}}`))
+			return
+		}
 		http.NotFound(w, r)
 	case "/api/v2/torrents/info":
 		f.list++
@@ -32,8 +47,12 @@ func (f *noFeedQbit) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		case f.gone:
 			_, _ = w.Write([]byte(`[]`))
 		default:
-			fmt.Fprintf(w, `[{"hash":%q,"name":"Show.S01E01.WEB-GRP","category":"holyarrs","state":"pausedUP","progress":1,"size":10,`+
-				`"save_path":"/data/holyarrs","content_path":"/data/holyarrs/Show.S01E01.WEB-GRP"}]`, noFeedHash)
+			p, st := 1.0, "pausedUP"
+			if f.progress > 0 {
+				p, st = f.progress, "downloading"
+			}
+			fmt.Fprintf(w, `[{"hash":%q,"name":"Show.S01E01.WEB-GRP","category":"holyarrs","state":%q,"progress":%v,"size":10,`+
+				`"save_path":"/data/holyarrs","content_path":"/data/holyarrs/Show.S01E01.WEB-GRP"}]`, noFeedHash, st, p)
 		}
 	case "/api/v2/torrents/files":
 		_, _ = w.Write([]byte(`[{"name":"Show.S01E01.WEB-GRP.mkv","size":10,"progress":1}]`))
@@ -87,15 +106,84 @@ func TestQbitFeedIsKeptWhenTheListIsMissingToo(t *testing.T) {
 	}
 }
 
-func TestQbitWithoutAChangeFeedFindsTheFileInItsFolder(t *testing.T) {
+// A stand-in's own file names are not used: once its missing feed is seen,
+// Get leaves the files out, so the import reads the finished download from
+// disk at its content path, as Sonarr does.
+func TestQbitWithoutAChangeFeedLeavesFilesToTheDisk(t *testing.T) {
 	q := noFeedClient(t, &noFeedQbit{})
-	// Before any background read, as right after a restart.
-	j, err := q.Get(context.Background(), noFeedHash)
-	if err != nil {
-		t.Fatalf("Get: %v", err)
+	var c Cursors
+	if _, err := c.Poll(context.Background(), 1, 1, q); err != nil {
+		t.Fatalf("poll: %v", err)
 	}
-	if want := "Show.S01E01.WEB-GRP/Show.S01E01.WEB-GRP.mkv"; len(j.Files) != 1 || j.Files[0].Name != want {
-		t.Fatalf("files %q, want %q", fileNames(j.Files), want)
+	j, err := q.Get(context.Background(), noFeedHash)
+	if err != nil || len(j.Files) != 0 || j.ContentPath == "" {
+		t.Fatalf("Get: files %q, content %q, %v", fileNames(j.Files), j.ContentPath, err)
+	}
+}
+
+// While a stand-in still downloads, its names serve the fake-file check.
+func TestQbitWithoutAChangeFeedListsFilesWhileDownloading(t *testing.T) {
+	q := noFeedClient(t, &noFeedQbit{progress: 0.5})
+	if _, err := q.SyncMain(context.Background(), 0); err != nil {
+		t.Fatal(err)
+	}
+	j, err := q.Get(context.Background(), noFeedHash)
+	if err != nil || len(j.Files) != 1 {
+		t.Fatalf("files %q, %v", fileNames(j.Files), err)
+	}
+}
+
+// A 404 is not for ever: after a while the feed is asked again, and once it
+// answers it is used, so a real qBittorrent behind a proxy that once
+// stumbled gets its feed back.
+func TestQbitFeedIsAskedAgainLater(t *testing.T) {
+	f := &noFeedQbit{}
+	q := noFeedClient(t, f)
+	if _, err := q.SyncMain(context.Background(), 0); err != nil {
+		t.Fatal(err)
+	}
+	f.hasFeed = true
+	if _, err := q.SyncMain(context.Background(), 0); err != nil || f.feed != 1 {
+		t.Fatalf("inside the wait: feed asked %d times, %v", f.feed, err)
+	}
+	q.noFeedAt.Store(time.Now().Add(-noFeedRetry - time.Second).Unix())
+	if _, err := q.SyncMain(context.Background(), 0); err != nil || f.feed != 2 || q.noFeedAt.Load() != 0 {
+		t.Fatalf("after the wait: feed asked %d times, flag %d, %v", f.feed, q.noFeedAt.Load(), err)
+	}
+}
+
+// Every shape a stand-in leaves on disk is found from the content path,
+// including a folder named exactly like the one file inside it.
+func TestStandInShapesReadFromDisk(t *testing.T) {
+	root := t.TempDir()
+	write := func(rel string) {
+		p := filepath.Join(root, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(p), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(p, make([]byte, 4096), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("Show.S01E01.WEB-GRP/Show.S01E01.WEB-GRP.mkv")
+	write("Movie.2026.mkv/Movie.2026.mkv")
+	write("Plain.2026.mkv")
+	write("Show.S02.WEB-GRP/e1.mkv")
+	write("Show.S02.WEB-GRP/Subs/en.srt")
+	cases := map[string][]string{
+		"Show.S01E01.WEB-GRP": {"Show.S01E01.WEB-GRP/Show.S01E01.WEB-GRP.mkv"},
+		"Movie.2026.mkv":      {"Movie.2026.mkv/Movie.2026.mkv"},
+		"Plain.2026.mkv":      {"Plain.2026.mkv"},
+		"Show.S02.WEB-GRP":    {"Show.S02.WEB-GRP/Subs/en.srt", "Show.S02.WEB-GRP/e1.mkv"},
+	}
+	for content, want := range cases {
+		j := Job{SavePath: root, ContentPath: filepath.Join(root, content)}
+		save, files := readFinished(j, nil, root)
+		got := fileNames(files)
+		sort.Strings(got)
+		if filepath.Clean(save) != filepath.Clean(root) || !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: save %q files %q, want %q", content, save, got, want)
+		}
 	}
 }
 
@@ -106,9 +194,9 @@ func TestQbitWithoutAChangeFeedStillHasAStatus(t *testing.T) {
 	}
 }
 
-// Real qBittorrent has the feed, so a bare name beside a differently named
-// content path is left alone, such as an unfinished file with its ".!qB" end.
-func TestQbitWithAChangeFeedKeepsBareNames(t *testing.T) {
+// Real qBittorrent keeps its own file names, and Get adds no feed read that
+// would reset the background reader's cursor.
+func TestQbitWithAChangeFeedKeepsItsFileNames(t *testing.T) {
 	feed := 0
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
@@ -123,14 +211,49 @@ func TestQbitWithAChangeFeedKeepsBareNames(t *testing.T) {
 	}))
 	defer srv.Close()
 	q := NewQbittorrent(srv.URL, srv.Client())
-	for i := 0; i < 2; i++ {
-		j, err := q.Get(context.Background(), noFeedHash)
-		if err != nil || len(j.Files) != 1 || j.Files[0].Name != "a.mkv" {
-			t.Fatalf("files %q, %v", fileNames(j.Files), err)
-		}
+	if _, err := q.SyncMain(context.Background(), 0); err != nil {
+		t.Fatal(err)
 	}
-	// A second full read would reset the background reader's cursor.
+	j, err := q.Get(context.Background(), noFeedHash)
+	if err != nil || len(j.Files) != 1 || j.Files[0].Name != "a.mkv" {
+		t.Fatalf("files %q, %v", fileNames(j.Files), err)
+	}
 	if feed != 1 {
 		t.Errorf("asked the feed %d times, want 1", feed)
+	}
+}
+
+// The background read of a stand-in succeeds, so the Downloader is never
+// marked unreachable and put in back-off (which steered new grabs away from
+// it) on every poll.
+func TestStandInReadKeepsTheDownloaderHealthy(t *testing.T) {
+	r := newRig(t)
+	q := noFeedClient(t, &noFeedQbit{})
+	r.m.Engine = func(domain.Downloader) (Engine, error) { return q, nil }
+	if err := r.db.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE downloaders SET adapter = 'qbittorrent' WHERE id = ?", r.dlID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	for i := 0; i < 3; i++ {
+		ds, err := database.Select[domain.Downloader](context.Background(), r.db.Read(), "downloaders", "id = ?", r.dlID)
+		if err != nil || len(ds) != 1 {
+			t.Fatalf("downloader: %v", err)
+		}
+		if err := r.s.read(context.Background(), ds[0]); err != nil {
+			t.Fatalf("read %d: %v", i, err)
+		}
+	}
+	var state string
+	var fails int
+	if err := r.db.Read().QueryRow("SELECT state, fail_count FROM downloaders WHERE id = ?", r.dlID).Scan(&state, &fails); err != nil {
+		t.Fatal(err)
+	}
+	if state != "ok" || fails != 0 {
+		t.Fatalf("downloader %s with %d fails, want ok and 0", state, fails)
+	}
+	if items := r.s.Store.Current(r.dlID).Items; len(items) != 1 {
+		t.Fatalf("%d items seen, want 1", len(items))
 	}
 }

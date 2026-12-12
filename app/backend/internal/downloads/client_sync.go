@@ -8,9 +8,9 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
-	"path"
 	"strconv"
 	"strings"
+	"time"
 )
 
 // ErrSyncParse is returned when a change feed cannot be parsed.
@@ -59,10 +59,15 @@ type HistoryPage struct {
 	Jobs    []Job
 }
 
+// noFeedRetry is how long a client without the change feed is read through
+// its list before the feed is asked for again, so a proxy that once answered
+// 404, or a stand-in that gains the feed, gets it back.
+var noFeedRetry = 10 * time.Minute
+
 // SyncMain fetches changes since rid. A stand-in without the change feed has
 // its whole list read instead, every time.
 func (q *Qbittorrent) SyncMain(ctx context.Context, rid int64) (MainData, error) {
-	if q.noFeed.Load() {
+	if at := q.noFeedAt.Load(); at != 0 && time.Since(time.Unix(at, 0)) < noFeedRetry {
 		return q.listMain(ctx)
 	}
 	b, err := q.call(ctx, http.MethodGet, "sync/maindata", url.Values{"rid": {strconv.FormatInt(rid, 10)}})
@@ -70,14 +75,14 @@ func (q *Qbittorrent) SyncMain(ctx context.Context, rid int64) (MainData, error)
 		// Only a list that answers proves it: a proxy whose app is down
 		// says 404 to both.
 		if d, lerr := q.listMain(ctx); lerr == nil {
-			q.noFeed.Store(true)
+			q.noFeedAt.Store(time.Now().Unix())
 			return d, nil
 		}
 	}
 	if err != nil {
 		return MainData{}, err
 	}
-	q.hasFeed.Store(true)
+	q.noFeedAt.Store(0)
 	return parseMainData(b)
 }
 
@@ -99,27 +104,6 @@ func (q *Qbittorrent) listMain(ctx context.Context) (MainData, error) {
 		}
 	}
 	return d, nil
-}
-
-// standInFolder reports a stand-in's single file sitting in a folder it names
-// only as the content path, with no trailing slash. qBittorrent itself puts
-// the folder in the file name, so it is left alone.
-func (q *Qbittorrent) standInFolder(ctx context.Context, files []File, content string) bool {
-	if len(files) != 1 || content == "" {
-		return false
-	}
-	name := strings.ReplaceAll(files[0].Name, `\`, "/")
-	c := path.Base(strings.ReplaceAll(content, `\`, "/"))
-	if strings.Contains(name, "/") || c == name {
-		return false
-	}
-	if !q.noFeed.Load() && !q.hasFeed.Load() {
-		// Not read yet since the start: ask, as this shape is rare.
-		if _, err := q.SyncMain(ctx, 0); err != nil {
-			return false
-		}
-	}
-	return q.noFeed.Load()
 }
 
 // Apply merges d into the state and returns the changed job ids.

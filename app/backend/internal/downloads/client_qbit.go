@@ -52,11 +52,10 @@ type Qbittorrent struct {
 	verMu      sync.Mutex
 	ver        [3]int
 	verAt      time.Time
-	// noFeed is set once the client turns out to have no change feed: a
-	// qBittorrent stand-in such as Decypharr or zurg.
-	noFeed atomic.Bool
-	// hasFeed is set once the feed has answered.
-	hasFeed atomic.Bool
+	// noFeedAt is when the client last turned out to have no change feed (a
+	// qBittorrent stand-in such as Decypharr or zurg), in Unix seconds; 0
+	// while it has one.
+	noFeedAt atomic.Int64
 	// cats are the Downloader's own categories; Pause all and Resume all
 	// touch only torrents in them.
 	cats []string
@@ -320,6 +319,12 @@ func (q *Qbittorrent) Get(ctx context.Context, id string) (Job, error) {
 		return Job{}, ErrNotFound
 	}
 	j := js[0]
+	if q.noFeedAt.Load() != 0 && j.Progress >= 1 {
+		// Stand-ins name files in their own ways, so a finished download is
+		// read from disk at its content path instead. Until then the names
+		// still serve the fake-file check.
+		return j, nil
+	}
 	b, err := q.call(ctx, http.MethodGet, "torrents/files", url.Values{"hash": {j.ID}})
 	if err != nil {
 		if errors.Is(err, ErrNotFound) {
@@ -330,11 +335,7 @@ func (q *Qbittorrent) Get(ctx context.Context, id string) (Job, error) {
 	if err := json.Unmarshal(b, &j.Files); err != nil {
 		return Job{}, fmt.Errorf("qbittorrent torrents/files: %w", err)
 	}
-	content := j.ContentPath
-	if q.standInFolder(ctx, j.Files, content) {
-		content += "/"
-	}
-	j.Files = rootedFileNames(j.Files, j.SavePath, content)
+	j.Files = rootedFileNames(j.Files, j.SavePath, j.ContentPath)
 	return j, nil
 }
 
