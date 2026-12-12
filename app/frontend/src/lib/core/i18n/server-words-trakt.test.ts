@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import en from './messages/en/server-lines.json';
-import de from './messages/de/server-lines.json';
+import de from './test-words/de/server-lines.json';
 import { lang } from './i18n.svelte.ts';
 import { serverWords } from './server-words.ts';
 

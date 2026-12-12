@@ -28,7 +28,7 @@ describe('decision fix', () => {
 		try {
 			lang.value = 'en';
 			expect(refusedLine(reason)).toBe(reason);
-			const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+			const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 			lang.value = 'de';
 			lang.words = { ...(en as Record<string, string>), ...de };
 			expect(refusedLine(reason)).toBe('HolyArrs hat Show.S01E01.mkv abgelehnt: Der Downloader meldete eine Datei außerhalb des Download-Ordners.');
@@ -160,7 +160,7 @@ describe('decision fix', () => {
 		lang.words = start.words;
 	});
 	it('keeps the cut-down lead of a system reason in the picked language', () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		const start = { value: lang.value, words: lang.words };
 		lang.value = 'de';
 		lang.words = de;
@@ -170,8 +170,8 @@ describe('decision fix', () => {
 		lang.value = start.value;
 		lang.words = start.words;
 	});
-	const packs = import.meta.glob<{ default: Record<string, string> }>('../core/i18n/messages/*/server-lines.json', { eager: true });
-	const pack = (code: string) => ({ ...packs[`../core/i18n/messages/${code}/server-lines.json`].default });
+	const packs = import.meta.glob<{ default: Record<string, string> }>('../core/i18n/test-words/*/server-lines.json', { eager: true });
+	const pack = (code: string) => ({ ...packs[`../core/i18n/test-words/${code}/server-lines.json`].default });
 	it('shows the unread-files line and the no-match lines wholly in German, ending as the English one does', () => {
 		const start = { value: lang.value, words: lang.words };
 		lang.value = 'de';

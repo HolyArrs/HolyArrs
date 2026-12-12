@@ -3,7 +3,7 @@ import { groupDownloads } from './history.ts';
 import { describe, expect, it } from 'vitest';
 import { lang } from '../core/i18n/i18n.svelte.ts';
 import { serverWords } from '../core/i18n/server-words.ts';
-import de from '../core/i18n/messages/de/server-lines.json';
+import de from '../core/i18n/test-words/de/server-lines.json';
 import en from '../core/i18n/messages/en/server-lines.json';
 import type { EventRecord } from '../core/types.ts';
 

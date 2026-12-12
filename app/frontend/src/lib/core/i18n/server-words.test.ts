@@ -19,7 +19,7 @@ function speak(words: Record<string, string>) {
 
 describe('serverWords', () => {
 	it('shows the import line for album choices it could not use in the picked language, album names as written (#1354)', () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/*.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/*.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		const tail = '; skipped 2 album choices that are not here yet: Arrival; Super Trouper. Once they appear, set them on the artist page';
 		const deTail = '; 2 Albumauswahlen sind noch nicht hier und wurden übersprungen: Arrival; Super Trouper. Sobald sie erscheinen, lege sie auf der Künstlerseite fest';
@@ -31,13 +31,13 @@ describe('serverWords', () => {
 	});
 
 	it('knows every card line and badge the server sends', async () => {
-		const it_ = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/it/*.json', { eager: true })).map((f) => f.default));
+		const it_ = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/it/*.json', { eager: true })).map((f) => f.default));
 		speak(it_);
 		for (const [line, want] of [['New movie', 'Nuovo film'], ['New show', 'Nuova serie'], ['New episode Mon', 'Nuovo episodio · lun'], ['Coming Friday', 'Arriva venerdì'], ['New season', 'Nuova stagione']]) expect(serverWords(line)).toBe(want);
 	});
 
 	it('shows Home and Explore row titles, badges, dates and departments in the picked language', async () => {
-		const fr = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/fr/*.json', { eager: true })).map((f) => f.default));
+		const fr = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/fr/*.json', { eager: true })).map((f) => f.default));
 		speak(fr);
 		const nov11 = new Intl.DateTimeFormat('fr', { month: 'short', day: 'numeric' }).format(new Date(2026, 10, 11));
 		for (const [line, want] of [
@@ -64,7 +64,7 @@ describe('serverWords', () => {
 	});
 
 	it("shows a Release's step and points reasons with the step named as the Pick rules page names it", () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>(['./messages/de/server-lines.json', './messages/de/downloads.json'], { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>(['./test-words/de/server-lines.json', './test-words/de/downloads.json'], { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('4K Blu-ray (2160p) is allowed')).toBe('4K Blu-ray (2160p) ist erlaubt');
 		expect(serverWords('SD from disc (DVD, Blu-ray) is not allowed in these Pick rules')).toBe(`${de['downloads.pr.steps.sd_dvd']} ist in diesen Auswahlregeln nicht erlaubt`);
@@ -78,7 +78,7 @@ describe('serverWords', () => {
 	});
 
 	it('shows what a name turned into in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords("qbittorrent → not found. HolyArrs can't find this name. Use the IP instead.")).toBe('qbittorrent → nicht gefunden. HolyArrs findet diesen Namen nicht. Nimm stattdessen die IP.');
 		expect(serverWords('qbittorrent → 172.18.0.5 → refused on port 8080. The name works, but nothing answers on that port. Check the port.')).toBe(
@@ -87,7 +87,7 @@ describe('serverWords', () => {
 	});
 
 	it('says why a save on an unknown host name is blocked, in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords("Saving is blocked because HolyArrs doesn't know the name media.example.com. Open HolyArrs at its local address and add this name under Settings > Sign-in and security > Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.")).toBe(
 			'Speichern ist blockiert, weil HolyArrs den Namen media.example.com nicht kennt. Öffne HolyArrs über seine lokale Adresse und füge den Namen unter Einstellungen > Anmeldung und Sicherheit > Erlaubte Hostnamen hinzu, oder trage ihn in HOLYARRS_ALLOWED_HOSTS ein.'
@@ -95,7 +95,7 @@ describe('serverWords', () => {
 	});
 
 	it('says the Import by hand folder refusal in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords("Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings > Library folders: /data/tv, /downloads")).toBe(
 			'Der Import von Hand liest nur aus den Bibliotheksordnern, den Ordnern der Downloader und den zusätzlichen Import-Ordnern unter Einstellungen > Bibliotheksordner: /data/tv, /downloads'
@@ -103,13 +103,13 @@ describe('serverWords', () => {
 	});
 
 	it('says why a request whose title was deleted from the Library will not arrive, in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('It was deleted from the Library after it was approved.')).toBe('Es wurde nach der Genehmigung aus der Bibliothek gelöscht.');
 	});
 
 	it('says why a file was not placed in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('a file with the same name that HolyArrs did not place is already in the folder; move it out of the folder, then import again')).toBe(
 			'Im Ordner liegt schon eine Datei mit demselben Namen, die HolyArrs nicht abgelegt hat; verschiebe sie aus dem Ordner und importiere erneut'
@@ -140,7 +140,7 @@ describe('serverWords', () => {
 	});
 
 	it('says the in-app update refusals and failures in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('the download does not match the update list, so it was deleted')).toBe('der Download passt nicht zur Update-Liste und wurde deshalb gelöscht');
 		expect(serverWords('still busy with 3 imports; try again when it finishes')).toBe('noch mit 3 Importen beschäftigt; versuche es erneut, wenn sie fertig sind');
@@ -149,7 +149,7 @@ describe('serverWords', () => {
 	});
 
 	it('shows the Because you have row and the short download reasons in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('Because you have Slow Horses')).toBe('Weil du Slow Horses hast');
 		expect(serverWords('Because you have Scary Movie')).toBe('Weil du Scary Movie hast');
@@ -158,7 +158,7 @@ describe('serverWords', () => {
 	});
 
 	it('says a finished download removal, why its files stayed and the Downloader refusal in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('Download removed; its files were kept: /data/media is a Library folder or is in or around one')).toBe(
 			'Download entfernt; seine Dateien wurden behalten: /data/media ist ein Bibliotheksordner oder liegt in oder um einen'
@@ -174,14 +174,14 @@ describe('serverWords', () => {
 	});
 
 	it('shows a Release reason in the picked language', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('holds S01E01, not what was searched for')).toBe('enthält S01E01, nicht das Gesuchte');
 		expect(serverWords('no Title in the library is called "Dune"')).toBe('kein Titel in der Bibliothek heißt "Dune"');
 	});
 
 	it('names the file a folder path change stopped at', async () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('Dune (2021)/Dune.mkv is not at the new path')).toBe('Dune (2021)/Dune.mkv liegt nicht am neuen Pfad');
 		expect(serverWords('a.mkv is 10 bytes at the new path, but 11 bytes in the Library')).toBe('a.mkv hat am neuen Pfad 10 Bytes, in der Bibliothek aber 11 Bytes');
@@ -190,7 +190,7 @@ describe('serverWords', () => {
 	});
 
 	it('says what a Jellyfin or Emby Test answered in the picked language', () => {
-		const packs = import.meta.glob<{ default: Record<string, string> }>('./messages/{de,ar,ja}/server-lines.json', { eager: true });
+		const packs = import.meta.glob<{ default: Record<string, string> }>('./test-words/{de,ar,ja}/server-lines.json', { eager: true });
 		const lines = [
 			'The server did not answer at this address.',
 			'Something answered, but it does not look like Emby.',
@@ -212,7 +212,7 @@ describe('serverWords', () => {
 		];
 		const said: Record<string, string[]> = {};
 		for (const code of ['de', 'ar', 'ja']) {
-			speak(packs[`./messages/${code}/server-lines.json`].default);
+			speak(packs[`./test-words/${code}/server-lines.json`].default);
 			said[code] = lines.map((line) => serverWords(line));
 			said[code].forEach((got, i) => expect(got, `${code}: ${lines[i]}`).not.toBe(lines[i]));
 		}
@@ -226,23 +226,23 @@ describe('serverWords', () => {
 	});
 
 	it('tells someone their account is turned off on the Jellyfin or Emby server', () => {
-		const packs = import.meta.glob<{ default: Record<string, string> }>('./messages/{de,ar,ja}/server-lines.json', { eager: true });
+		const packs = import.meta.glob<{ default: Record<string, string> }>('./test-words/{de,ar,ja}/server-lines.json', { eager: true });
 		const line = (word: string) => `Your account is turned off on the ${word} server. Ask the person who runs it to turn it back on.`;
-		speak(packs['./messages/de/server-lines.json'].default);
+		speak(packs['./test-words/de/server-lines.json'].default);
 		expect(serverWords(line('Emby'))).toBe('Dein Konto ist auf dem Emby-Server deaktiviert. Bitte die Person, die den Server betreibt, es wieder zu aktivieren.');
 		expect(serverWords(line('Jellyfin'))).toContain('Jellyfin-Server');
-		speak(packs['./messages/ar/server-lines.json'].default);
+		speak(packs['./test-words/ar/server-lines.json'].default);
 		expect(serverWords(line('Emby'))).toBe('حسابك متوقف على خادم Emby. اطلب ممن يدير الخادم أن يعيد تفعيله.');
-		speak(packs['./messages/ja/server-lines.json'].default);
+		speak(packs['./test-words/ja/server-lines.json'].default);
 		expect(serverWords(line('Jellyfin'))).toBe('あなたのアカウントは、Jellyfin サーバーでオフになっています。サーバーの管理者に、オンに戻すよう依頼してください。');
 	});
 
 	it('says the Jellyfin or Emby server refused the sign-in without claiming why (#529)', () => {
-		const packs = import.meta.glob<{ default: Record<string, string> }>('./messages/{fr,de}/server-lines.json', { eager: true });
+		const packs = import.meta.glob<{ default: Record<string, string> }>('./test-words/{fr,de}/server-lines.json', { eager: true });
 		const line = (word: string) => `The ${word} server refused the sign-in. Your account may be turned off there, or not allowed to connect from this address. Ask the person who runs it.`;
-		speak(packs['./messages/fr/server-lines.json'].default);
+		speak(packs['./test-words/fr/server-lines.json'].default);
 		expect(serverWords(line('Jellyfin'))).toBe("Le serveur Jellyfin a refusé la connexion. Votre compte y est peut-être désactivé, ou n'a pas le droit de se connecter depuis cette adresse. Demandez à la personne qui le gère.");
-		speak(packs['./messages/de/server-lines.json'].default);
+		speak(packs['./test-words/de/server-lines.json'].default);
 		expect(serverWords(line('Emby'))).toContain('Emby-Server');
 	});
 
@@ -262,7 +262,7 @@ describe('serverWords', () => {
 	});
 
 	it('shows the newer server lines in the picked language', () => {
-		const fr = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/fr/*.json', { eager: true })).map((f) => f.default));
+		const fr = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/fr/*.json', { eager: true })).map((f) => f.default));
 		speak(fr);
 		expect(serverWords('TMDB could not be read: timeout')).toBe("TMDB n'a pas pu être lu : timeout");
 		expect(serverWords('Ana unlinked the trusted proxy sign-in of Ben')).toBe('Ana a délié la connexion trusted proxy de Ben');
@@ -275,7 +275,7 @@ describe('serverWords', () => {
 	});
 
 	it('shows a pick warning, a refused send and a system line in German', () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('sent although it failed: it was turned down for this episode: no Release passed')).toContain('trotzdem gesendet, obwohl es durchgefallen ist: es wurde für diese Folge abgelehnt: ');
 		expect(serverWords('this Version already has a good enough copy; the new one will replace it')).toBe('Diese Variante hat schon eine gut genügende Kopie; die neue ersetzt sie');
@@ -310,7 +310,7 @@ describe('serverWords', () => {
 });
 
 describe('serverWords and Explore tiles (#2053)', () => {
-	const es = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/es/*.json', { eager: true })).map((f) => f.default)) as Record<string, string>;
+	const es = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./test-words/es/*.json', { eager: true })).map((f) => f.default)) as Record<string, string>;
 
 	it('reads card strips and category names as whole lines, never as half of a music title', () => {
 		speak(es);

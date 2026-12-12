@@ -9,7 +9,7 @@ afterEach(() => {
 });
 
 // Every word file of one language, merged.
-const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/messages/de/*.json', { eager: true })).map((f) => f.default));
+const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/test-words/de/*.json', { eager: true })).map((f) => f.default));
 
 describe('job names', () => {
 	it('names the import from other apps, with or without a running job', () => {
