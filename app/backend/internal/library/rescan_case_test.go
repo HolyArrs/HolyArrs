@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"database/sql"
 	"os"
 	"path"
 	"path/filepath"
@@ -130,5 +131,40 @@ func TestCaseMatch(t *testing.T) {
 		if got := caseMatch(root, rel, map[string][]os.DirEntry{}); got != want {
 			t.Errorf("%q: got %q, want %q", rel, got, want)
 		}
+	}
+}
+
+// A name another record already has is not taken over.
+func TestRescanCaseLeavesAnotherRecordsFile(t *testing.T) {
+	skipUnlessCaseSensitive(t)
+	s := open(t)
+	lf := addFolder(t, s)
+	adoptTree(t, lf.Path)
+	svc := &Service{Store: s, Metadata: adoptTMDB, Now: func() time.Time { return now }}
+	ctx := context.Background()
+	if _, err := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Dune - Part Two (2024)", TMDB: "693134"}}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var rel string
+	if err := s.Read().QueryRow("SELECT relative_path FROM files WHERE state = 'present'").Scan(&rel); err != nil {
+		t.Fatal(err)
+	}
+	other := path.Join(path.Dir(rel), strings.ToLower(path.Base(rel)))
+	if err := os.Rename(filepath.Join(lf.Path, filepath.FromSlash(rel)), filepath.Join(lf.Path, filepath.FromSlash(other))); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by)
+			SELECT created_at, created_by, updated_at, updated_by, '[]', version_id, ?, size, added_at, 'adopted', 'none' FROM files`, other)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := svc.Rescan(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var n int
+	if err := s.Read().QueryRow("SELECT count(*) FROM files WHERE relative_path = ? AND state = 'missing'", rel).Scan(&n); err != nil || n != 1 {
+		t.Fatalf("old record: %d %v", n, err)
 	}
 }
