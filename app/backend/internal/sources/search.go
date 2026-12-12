@@ -428,7 +428,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err := judge(prev); err != nil {
 				return err
 			}
-			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
+			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && !stallHeld(vs[w], now) && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
 				all, winner, answered = prev, w, 0
 				note = "picked from the last search's results"
 			}
@@ -594,7 +594,10 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 	case winner >= 0 && vs[winner].Outcome == "held":
 		name := all[winner].item.Title
-		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); errors.Is(err, ErrBusy) {
+		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); errors.Is(err, errKeptLooking) {
+			s.reportKeptLooking(ctx, r, result, by, ti.ID, slotID, ids[winner], name, *vs[winner].HoldUntil, note)
+			return nil
+		} else if errors.Is(err, ErrBusy) {
 			result["skipped"] = err.Error()
 			r.SetResult(result)
 			return nil

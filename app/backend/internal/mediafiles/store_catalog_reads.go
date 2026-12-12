@@ -270,6 +270,20 @@ func HeldSlotsDue(ctx context.Context, q database.Lister, now time.Time) ([]Slot
 		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ? ORDER BY next_try_at, id", database.FormatTime(now))
 }
 
+// HeldSlotsWaiting lists the Slots that hold a Release on a timed wait that
+// is not over yet.
+func HeldSlotsWaiting(ctx context.Context, q database.Lister, now time.Time) ([]Slot, error) {
+	return database.Select[Slot](ctx, q, "slots",
+		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at > ? ORDER BY id", database.FormatTime(now))
+}
+
+// SlotHasFileTx says whether a Slot has a file in place.
+func SlotHasFileTx(tx *sql.Tx, slotID int64) (bool, error) {
+	var has bool
+	err := tx.QueryRow("SELECT file_id IS NOT NULL FROM slots WHERE id = ?", slotID).Scan(&has)
+	return has, err
+}
+
 // ItemTitleID is the Title an Item belongs to.
 func ItemTitleID(ctx context.Context, q database.Querier, itemID int64) (int64, error) {
 	var id int64

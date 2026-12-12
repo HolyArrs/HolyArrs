@@ -650,7 +650,15 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 			order = append(order, i)
 		}
 	}
-	sort.SliceStable(order, func(a, b int) bool { return vs[order[a]].Rank < vs[order[b]].Rank })
+	// A Release held for stalling goes after every other one while its hold
+	// lasts, as in pickWinner: the next best one takes its episodes meanwhile.
+	sort.SliceStable(order, func(a, b int) bool {
+		x, y := vs[order[a]], vs[order[b]]
+		if hx, hy := stallHeld(x, now), stallHeld(y, now); hx != hy {
+			return hy
+		}
+		return x.Rank < y.Rank
+	})
 	taken := map[int64]bool{}
 	var out []showPick
 	for _, i := range order {

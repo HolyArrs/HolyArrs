@@ -44,8 +44,9 @@ func TestStalledReleaseWaitsLongerEachTime(t *testing.T) {
 		return got != nil && got.Sub(time.Now().Add(want)).Abs() < 5*time.Minute
 	}
 
+	// The Release waits; its Slot keeps looking for another one meanwhile.
 	stalled(1, time.Hour)
-	if sl, r := search(); sl.State != mediafiles.SlotHeld || r.State != "held" || !near(r.HoldUntil, 23*time.Hour) {
+	if sl, r := search(); sl.State != mediafiles.SlotWanted || r.State != "held" || !near(r.HoldUntil, 23*time.Hour) {
 		t.Fatalf("one stall: slot %s, release %s until %v", sl.State, r.State, r.HoldUntil)
 	}
 	stalled(2, 0)
