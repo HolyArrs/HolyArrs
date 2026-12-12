@@ -62,6 +62,7 @@ func TestSearch_NeverReadsAPrivateSitesLinks(t *testing.T) {
 		`<torznab:attr name="minimumratio" value="1"/>`,
 		`<torznab:attr name="minimumseedtime" value="172800"/>`,
 		`<prowlarrindexer id="3" type="private">TorrentDay</prowlarrindexer>`,
+		`<prowlarrindexer id="4" type="semi-private">Some site</prowlarrindexer>`,
 	} {
 		f := seed(t, feedServer(t, hashlessFeed(mark)))
 		var lg linkLog

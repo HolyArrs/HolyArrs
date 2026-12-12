@@ -18,7 +18,7 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 	for _, it := range x.Items {
 		i := Item{Title: strings.TrimSpace(it.Title), GUID: it.GUID, Link: it.Enclosure.URL, Size: it.Enclosure.Length, Protocol: protocol,
 			InfoURL: itemInfoURL(it.Comments, it.GUID),
-			Private: strings.EqualFold(it.Prowlarr.Type, "private")}
+			Private: strings.EqualFold(it.Prowlarr.Type, "private") || strings.EqualFold(it.Prowlarr.Type, "semi-private")}
 		if i.Link == "" {
 			i.Link = strings.TrimSpace(it.Link)
 		}
