@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "For titles below Good enough",
 	"settings.search.episodes": "Search for missing episodes too",
 	"settings.search.episodesHint": "Aired episodes; a whole season when several are missing",
-	"settings.search.feedMinutes": "Check Source feeds every (minutes)",
+	"settings.search.feedMinutes": "Check Indexer feeds every (minutes)",
 	"settings.search.feedMinutesHint": "10–120; 0 turns them off",
 	"settings.search.early": "Early and fake Releases",
 	"settings.search.earlyDesc": "Turned down before they download",

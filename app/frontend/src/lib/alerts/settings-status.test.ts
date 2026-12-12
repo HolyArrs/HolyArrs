@@ -117,7 +117,7 @@ describe('searchSettings', () => {
 	});
 
 	it('matches the group name too', () => {
-		const g = searchSettings('downloads sources', all, (h) => (sections.find((s) => s.href === h)?.group === 'downloads' ? 'Downloads' : ''));
+		const g = searchSettings('downloads indexers', all, (h) => (sections.find((s) => s.href === h)?.group === 'downloads' ? 'Downloads' : ''));
 		expect(g[0].href).toBe('/settings/sources');
 	});
 

@@ -237,7 +237,7 @@ test('settings pages render their forms', async () => {
 		['/settings/downloaders', 'Downloaders'],
 		['/settings/download-handling', 'Download Handling'],
 		['/settings/tmdb', 'Posters & Info'],
-		['/settings/cleanup', 'Cleanup'],
+		['/settings/cleanup', 'Free up space'],
 		['/settings/backups', 'Backups'],
 		['/settings/sign-in', 'Sign-in'],
 		['/settings/account', 'Account'],
