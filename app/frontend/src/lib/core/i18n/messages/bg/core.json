@@ -191,5 +191,7 @@
 	"core.settings.sec.system.about": "general server maintenance backup update health",
 	"core.settings.sec.profile.label": "Profile",
 	"core.settings.sec.profile.line": "Your own settings. Only you see them",
-	"core.settings.sec.profile.about": "my settings appearance dark mode ui account theme language"
+	"core.settings.sec.profile.about": "my settings appearance dark mode ui account theme language",
+	"core.settings.cleanup.label": "Cleanup",
+	"core.settings.cleanup.about": "Rules that remove watched or old titles, previewed first"
 }

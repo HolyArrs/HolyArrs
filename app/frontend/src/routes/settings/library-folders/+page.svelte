@@ -17,7 +17,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { CleanupRules, StorageGroups } from '#lib/mediafiles/index.ts';
+	import { StorageGroups } from '#lib/mediafiles/index.ts';
 	import { folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -43,7 +43,8 @@
 	const canEdit = $derived(session.can('settings'));
 	let error = $state('');
 
-	let adding = $state(false);
+	// "+ Add library" on the Libraries page opens the form straight away.
+	let adding = $state(typeof location !== 'undefined' && new URLSearchParams(location.search).has('add'));
 	let path = $state('');
 	let label = $state('');
 	let kind = $state<'movie' | 'show' | 'music'>('movie');
@@ -483,7 +484,7 @@
 	<EmptyState icon="folder" title={t('settings.libraryFolders.none')} text={t('settings.libraryFolders.noneText')} action={{ label: t('settings.libraryFolders.add'), icon: 'plus', onclick: () => (adding = true) }} />
 {:else if folders.length}
 	{#snippet row(f: LibraryFolder)}
-		<li class="folder k-{f.kind || 'movie'}" title="{f.path}{f.health_checked_at ? ` · ${t('settings.libraryFolders.checkedAt', { when: dateTime(f.health_checked_at) })}` : ''}">
+		<li class="folder k-{f.kind || 'movie'}" id="folder-{f.id}" title="{f.path}{f.health_checked_at ? ` · ${t('settings.libraryFolders.checkedAt', { when: dateTime(f.health_checked_at) })}` : ''}">
 			<span class="ic"><Icon name="folder" size={20} /></span>
 			<div class="grow">
 				{#if editing === f.id}
@@ -591,14 +592,6 @@
 	<div class="sc-form extra">
 		<SettingsCard id="storage-groups" title={t('mediafiles.storage.title')} description={t('mediafiles.storage.desc')}>
 			<StorageGroups {folders} {canEdit} />
-		</SettingsCard>
-	</div>
-{/if}
-
-{#if session.can('users') && folders.length}
-	<div class="sc-form extra">
-		<SettingsCard id="cleanup" title={t('mediafiles.cleanup.title')} description={t('mediafiles.cleanup.desc')}>
-			<CleanupRules {folders} />
 		</SettingsCard>
 	</div>
 {/if}

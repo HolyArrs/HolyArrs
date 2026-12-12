@@ -8,7 +8,7 @@ const index: SettingEntry[] = [...sections.map((s) => ({ label: s.label, href: s
 describe('Clean-up rules in Settings search', () => {
 	it.each(['clean-up', 'clean up', 'cleanup', 'leaving soon'])('finds the rules card for "%s"', (query) => {
 		expect(searchSettings(query, () => true, () => '', index)).toContainEqual(
-			expect.objectContaining({ href: '/settings/library-folders', anchor: 'cleanup' })
+			expect.objectContaining({ href: '/settings/cleanup', anchor: 'cleanup' })
 		);
 	});
 });

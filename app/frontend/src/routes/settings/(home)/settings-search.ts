@@ -65,7 +65,7 @@ export const settingIndex: SettingEntry[] = [
 
 	e('/settings/library-folders', '', 'Library folders', 'root folder path movies folder shows folder music folder where files live add folder'),
 	{
-		href: '/settings/library-folders',
+		href: '/settings/cleanup',
 		anchor: 'cleanup',
 		need: 'users',
 		get label() { return t('mediafiles.cleanup.title'); },

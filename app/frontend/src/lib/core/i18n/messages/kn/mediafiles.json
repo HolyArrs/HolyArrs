@@ -800,5 +800,16 @@
 	"mediafiles.ownTitle.original": "ಮೂಲ: {name}",
 	"mediafiles.ownTitle.useOriginal": "ಮೂಲ ಶೀರ್ಷಿಕೆ ಬಳಸಿ",
 	"mediafiles.ownTitle.change": "ಬದಲಿಸಿ",
-	"mediafiles.ownTitle.renameNote": "ಲೈಬ್ರರಿಯಲ್ಲಿರುವ ಫೈಲ್‌ಗಳು ನೀವು {action} ಬಳಸುವವರೆಗೆ ತಮ್ಮ ಹೆಸರುಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತವೆ."
+	"mediafiles.ownTitle.renameNote": "ಲೈಬ್ರರಿಯಲ್ಲಿರುವ ಫೈಲ್‌ಗಳು ನೀವು {action} ಬಳಸುವವರೆಗೆ ತಮ್ಮ ಹೆಸರುಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತವೆ.",
+	"mediafiles.libraryCards.title": "Your libraries",
+	"mediafiles.libraryCards.types": "Media types",
+	"mediafiles.libraryCards.all": "All",
+	"mediafiles.libraryCards.movies": "Movies",
+	"mediafiles.libraryCards.shows": "Shows",
+	"mediafiles.libraryCards.music": "Music",
+	"mediafiles.libraryCards.free": "{size} free",
+	"mediafiles.libraryCards.add": "Add library",
+	"mediafiles.libraryCards.turnOn": "Off. Turn it on in System › Features",
+	"mediafiles.libraryCards.newTitles": "Defaults for new titles",
+	"mediafiles.libraryCards.newMusic": "Defaults for new music"
 }

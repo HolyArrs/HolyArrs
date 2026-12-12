@@ -800,5 +800,16 @@
 	"mediafiles.ownTitle.original": "Оригінал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Використати оригінальну назву",
 	"mediafiles.ownTitle.change": "Змінити",
-	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}»."
+	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}».",
+	"mediafiles.libraryCards.title": "Your libraries",
+	"mediafiles.libraryCards.types": "Media types",
+	"mediafiles.libraryCards.all": "All",
+	"mediafiles.libraryCards.movies": "Movies",
+	"mediafiles.libraryCards.shows": "Shows",
+	"mediafiles.libraryCards.music": "Music",
+	"mediafiles.libraryCards.free": "{size} free",
+	"mediafiles.libraryCards.add": "Add library",
+	"mediafiles.libraryCards.turnOn": "Off. Turn it on in System › Features",
+	"mediafiles.libraryCards.newTitles": "Defaults for new titles",
+	"mediafiles.libraryCards.newMusic": "Defaults for new music"
 }

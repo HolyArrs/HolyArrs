@@ -2,7 +2,7 @@
 	// A section's own page: one row per page inside it. The layout draws the back link and the section's name above.
 	import Icon from '#lib/ui/Icon.svelte';
 	import SettingsTile from '#lib/ui/SettingsTile.svelte';
-	import { partsNow, offPartName } from '#lib/mediafiles/index.ts';
+	import { partsNow, offPartName, LibraryCards } from '#lib/mediafiles/index.ts';
 	import { settingsNow, pageState } from '#lib/alerts/index.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -12,11 +12,13 @@
 	let { data }: { data: { id: GroupId } } = $props();
 
 	const group = $derived(groupOf(data.id));
-	const items = $derived(visible(all, session.can).filter((s) => s.group === data.id && !offPartName(partsNow.answer, s.href)));
+	const items = $derived(visible(all, session.can).filter((s) => s.group === data.id && !s.hidden && !offPartName(partsNow.answer, s.href)));
 	const flagged = (href: string) => !!settingsNow.answer && pageState(settingsNow.answer, href).state === 'attention';
 </script>
 
 <svelte:head><title>{group?.label ?? ''} · HolyArrs</title></svelte:head>
+
+{#if data.id === 'libraries' && session.can('settings')}<LibraryCards />{/if}
 
 <ul class="pages card" data-testid="section-pages">
 	{#each items as s (s.href)}

@@ -68,6 +68,7 @@ var screenOwners = map[string]Owner{
 	"/settings/move":                 Core,
 	"/settings/downloaders":          Core,
 	"/settings/library-folders":      Core,
+	"/settings/cleanup":              Core,
 	"/settings/media-servers":        Core,
 	"/settings/parts":                Core,
 	"/settings/sign-in":              Core,

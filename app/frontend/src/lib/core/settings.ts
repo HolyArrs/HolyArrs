@@ -17,6 +17,8 @@ export interface Section {
 	tint: Tint;
 	need?: 'users' | 'self' | 'library' | 'owner';
 	feature?: string;
+	// Opened from inside another page (a library card, a link), not listed in its section.
+	hidden?: boolean;
 }
 
 export interface Group {
@@ -45,12 +47,13 @@ export const groups: Group[] = [
 ];
 
 export const sections: Section[] = [
-	{ href: '/settings/library-folders', group: 'libraries', tint: 'blue', get label() { return t('core.settings.libraryFolders.label'); }, icon: 'folder', get about() { return t('core.settings.libraryFolders.about'); } },
 	{ href: '/settings/naming', group: 'libraries', tint: 'teal', get label() { return t('core.settings.naming.label'); }, icon: 'film', get about() { return t('core.settings.naming.about'); } },
 	{ href: '/settings/tmdb', group: 'libraries', tint: 'purple', get label() { return t('core.settings.tmdb.label'); }, icon: 'sparkle', get about() { return t('core.settings.tmdb.about'); } },
 	{ href: '/settings/subtitles', group: 'libraries', tint: 'amber', get label() { return t('core.settings.subtitles.label'); }, icon: 'subtitle', get about() { return t('core.settings.subtitles.about'); } },
-	{ href: '/settings/title-defaults', group: 'libraries', tint: 'orange', get label() { return t('core.settings.titleDefaults.label'); }, icon: 'tv', get about() { return t('core.settings.titleDefaults.about'); }, need: 'library' },
-	{ href: '/settings/music', group: 'libraries', tint: 'pink', get label() { return t('core.settings.music.label'); }, icon: 'music', get about() { return t('core.settings.music.about'); } },
+	{ href: '/settings/cleanup', group: 'libraries', tint: 'red', get label() { return t('core.settings.cleanup.label'); }, icon: 'archive', get about() { return t('core.settings.cleanup.about'); }, need: 'users' },
+	{ href: '/settings/library-folders', group: 'libraries', hidden: true, tint: 'blue', get label() { return t('core.settings.libraryFolders.label'); }, icon: 'folder', get about() { return t('core.settings.libraryFolders.about'); } },
+	{ href: '/settings/title-defaults', group: 'libraries', hidden: true, tint: 'orange', get label() { return t('core.settings.titleDefaults.label'); }, icon: 'tv', get about() { return t('core.settings.titleDefaults.about'); }, need: 'library' },
+	{ href: '/settings/music', group: 'libraries', hidden: true, tint: 'pink', get label() { return t('core.settings.music.label'); }, icon: 'music', get about() { return t('core.settings.music.about'); } },
 
 	{ href: '/settings/sources', group: 'downloads', tint: 'blue', get label() { return t('core.settings.sources.label'); }, icon: 'source', get about() { return t('core.settings.sources.about'); } },
 	{ href: '/settings/downloaders', group: 'downloads', tint: 'green', get label() { return t('core.settings.downloaders.label'); }, icon: 'downloader', get about() { return t('core.settings.downloaders.about'); } },
@@ -114,7 +117,7 @@ export function sectionFor(all: Section[], path: string): Section | undefined {
 }
 
 export function grouped(all: Section[]): { group: Group; items: Section[] }[] {
-	return groups.map((group) => ({ group, items: all.filter((s) => s.group === group.id) })).filter((g) => g.items.length > 0);
+	return groups.map((group) => ({ group, items: all.filter((s) => s.group === group.id && !s.hidden) })).filter((g) => g.items.length > 0);
 }
 
 export function groupOf(id: GroupId | undefined): Group | undefined {

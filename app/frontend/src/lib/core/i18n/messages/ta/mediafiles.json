@@ -800,5 +800,16 @@
 	"mediafiles.ownTitle.original": "மூலம்: {name}",
 	"mediafiles.ownTitle.useOriginal": "மூலத் தலைப்பைப் பயன்படுத்து",
 	"mediafiles.ownTitle.change": "மாற்று",
-	"mediafiles.ownTitle.renameNote": "நூலகத்தில் உள்ள கோப்புகள் நீங்கள் {action} பயன்படுத்தும் வரை தங்கள் பெயரை வைத்திருக்கும்."
+	"mediafiles.ownTitle.renameNote": "நூலகத்தில் உள்ள கோப்புகள் நீங்கள் {action} பயன்படுத்தும் வரை தங்கள் பெயரை வைத்திருக்கும்.",
+	"mediafiles.libraryCards.title": "Your libraries",
+	"mediafiles.libraryCards.types": "Media types",
+	"mediafiles.libraryCards.all": "All",
+	"mediafiles.libraryCards.movies": "Movies",
+	"mediafiles.libraryCards.shows": "Shows",
+	"mediafiles.libraryCards.music": "Music",
+	"mediafiles.libraryCards.free": "{size} free",
+	"mediafiles.libraryCards.add": "Add library",
+	"mediafiles.libraryCards.turnOn": "Off. Turn it on in System › Features",
+	"mediafiles.libraryCards.newTitles": "Defaults for new titles",
+	"mediafiles.libraryCards.newMusic": "Defaults for new music"
 }
