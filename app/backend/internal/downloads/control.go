@@ -359,6 +359,17 @@ func (q *Qbittorrent) SetSpeedLimit(ctx context.Context, down, up int64) error {
 // space and all-time totals appear.
 func (q *Qbittorrent) Status(ctx context.Context) (ClientStatus, error) {
 	b, err := q.call(ctx, http.MethodGet, "sync/maindata", url.Values{"rid": {"0"}})
+	if errors.Is(err, ErrNotFound) {
+		d, err := q.SyncMain(ctx, 0)
+		if err != nil {
+			return ClientStatus{}, err
+		}
+		var s MainState
+		if _, err := s.Apply(d); err != nil {
+			return ClientStatus{}, err
+		}
+		return StatusFromMain(&s), nil
+	}
 	if err != nil {
 		return ClientStatus{}, err
 	}
