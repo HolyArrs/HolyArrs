@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/url"
+	"path"
 	"strconv"
 	"strings"
 )
@@ -58,13 +59,67 @@ type HistoryPage struct {
 	Jobs    []Job
 }
 
-// SyncMain fetches changes since rid.
+// SyncMain fetches changes since rid. A stand-in without the change feed has
+// its whole list read instead, every time.
 func (q *Qbittorrent) SyncMain(ctx context.Context, rid int64) (MainData, error) {
+	if q.noFeed.Load() {
+		return q.listMain(ctx)
+	}
 	b, err := q.call(ctx, http.MethodGet, "sync/maindata", url.Values{"rid": {strconv.FormatInt(rid, 10)}})
+	if errors.Is(err, ErrNotFound) {
+		// Only a list that answers proves it: a proxy whose app is down
+		// says 404 to both.
+		if d, lerr := q.listMain(ctx); lerr == nil {
+			q.noFeed.Store(true)
+			return d, nil
+		}
+	}
 	if err != nil {
 		return MainData{}, err
 	}
+	q.hasFeed.Store(true)
 	return parseMainData(b)
+}
+
+// listMain reads torrents/info as a full change feed reply.
+func (q *Qbittorrent) listMain(ctx context.Context) (MainData, error) {
+	b, err := q.call(ctx, http.MethodGet, "torrents/info", nil)
+	if err != nil {
+		return MainData{}, err
+	}
+	var rows []map[string]json.RawMessage
+	if err := json.Unmarshal(b, &rows); err != nil {
+		return MainData{}, fmt.Errorf("%w: qbittorrent torrents/info: %v", ErrSyncParse, err)
+	}
+	d := MainData{FullUpdate: true, Torrents: make(map[string]map[string]json.RawMessage, len(rows)), Bytes: len(b)}
+	for _, r := range rows {
+		var hash string
+		if json.Unmarshal(r["hash"], &hash) == nil && hash != "" {
+			d.Torrents[hash] = r
+		}
+	}
+	return d, nil
+}
+
+// standInFolder reports a stand-in's single file sitting in a folder it names
+// only as the content path, with no trailing slash. qBittorrent itself puts
+// the folder in the file name, so it is left alone.
+func (q *Qbittorrent) standInFolder(ctx context.Context, files []File, content string) bool {
+	if len(files) != 1 || content == "" {
+		return false
+	}
+	name := strings.ReplaceAll(files[0].Name, `\`, "/")
+	c := path.Base(strings.ReplaceAll(content, `\`, "/"))
+	if strings.Contains(name, "/") || c == name {
+		return false
+	}
+	if !q.noFeed.Load() && !q.hasFeed.Load() {
+		// Not read yet since the start: ask, as this shape is rare.
+		if _, err := q.SyncMain(ctx, 0); err != nil {
+			return false
+		}
+	}
+	return q.noFeed.Load()
 }
 
 // Apply merges d into the state and returns the changed job ids.
