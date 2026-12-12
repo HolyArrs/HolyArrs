@@ -423,7 +423,7 @@
 	.tile.art .sm { color: rgb(255 255 255 / 82%); }
 
 	.ask-stack { margin-top: auto; display: flex; align-items: center; }
-	.ask-stack img { width: 38px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: calc(7px * var(--radius-scale, 1)); margin-inline-start: -12px; background: var(--surface-3); box-shadow: 0 0 0 2.5px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
+	.ask-stack img { width: 38px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: calc(7px * var(--radius-scale, 1)); margin-inline-start: -12px; background: var(--surface-3); box-shadow: 0 0 0 2.5px var(--sheet-b), 0 6px 14px -4px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.ask-stack img:first-child { margin-inline-start: 0; }
 	.ask-stack b { min-width: 30px; height: 30px; margin-inline-start: 10px; padding: 0 8px; display: grid; place-items: center; border-radius: var(--r-pill); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); color: var(--text); font: var(--t-footnote); font-weight: 700; font-variant-numeric: tabular-nums; }
 
@@ -431,7 +431,7 @@
 	.wk { margin-top: auto; display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; min-width: 0; }
 	.wk .num { margin-top: 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 	.wk-pics { flex: none; display: flex; }
-	.wk-pics img { width: 30px; height: 45px; object-fit: cover; border-radius: var(--r-sm); margin-inline-start: -10px; background: var(--surface-3); box-shadow: 0 0 0 2px var(--sheet-b), 0 6px 14px -4px rgb(0 0 0 / 35%); }
+	.wk-pics img { width: 30px; height: 45px; object-fit: cover; border-radius: var(--r-sm); margin-inline-start: -10px; background: var(--surface-3); box-shadow: 0 0 0 2px var(--sheet-b), 0 6px 14px -4px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.wk-pics img:first-child { margin-inline-start: 0; }
 	.dl .num, .dl > .word { margin-top: 14px; }
 	.flow { list-style: none; margin: 14px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-radius: var(--r-card); background: var(--well); box-shadow: inset 0 0 0 1px var(--line); }

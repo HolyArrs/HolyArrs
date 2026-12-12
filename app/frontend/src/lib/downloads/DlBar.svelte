@@ -252,7 +252,7 @@
 	.grp, .seg { display: flex; flex: none; align-items: center; gap: 2px; padding: 0; margin: 0; border: 0; background: none; }
 	.aw, .tw2 { display: inline-flex; align-items: center; flex: none; }
 
-	.cap { display: flex; flex: none; align-items: center; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
+	.cap { display: flex; flex: none; align-items: center; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.cap > .grp, .cap > .seg { height: 44px; min-height: 0; align-items: stretch; }
 	.dlbar .seg > .it, .dlbar .grp > .aw { margin: 0; }
 
@@ -277,7 +277,7 @@
 	.dlbar .it.on .ic { color: var(--text); }
 
 	.seg { position: relative; }
-	.plate { position: absolute; z-index: 0; left: 0; top: 0; width: var(--iw, 0); height: var(--ih, 0); border-radius: var(--r-btn); background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.08); opacity: var(--io, 0); transform: translate(var(--ix, 0), var(--iy, 0)); transition: transform 320ms var(--ez), width 320ms var(--ez), opacity 160ms var(--ease-out); pointer-events: none; }
+	.plate { position: absolute; z-index: 0; left: 0; top: 0; width: var(--iw, 0); height: var(--ih, 0); border-radius: var(--r-btn); background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent), 0 2px 8px color-mix(in srgb, var(--shade, #000) 8%, transparent); opacity: var(--io, 0); transform: translate(var(--ix, 0), var(--iy, 0)); transition: transform 320ms var(--ez), width 320ms var(--ez), opacity 160ms var(--ease-out); pointer-events: none; }
 	.dlbar .seg .it.on:hover { background: none; }
 	.dlbar .aw { position: relative; }
 	/* The corner caret keeps a 24px target (WCAG 2.2 target size); its arrow stays small. */

@@ -799,7 +799,7 @@
 	.lib-vers { width: fit-content; max-width: 100%; margin-bottom: 10px; }
 	.lib-vers > button { min-width: 72px; padding: 0 14px; }
 	.q-seg > button:hover:not(.on), .q-more:not(.on) :global(.trigger:hover) { color: var(--text); }
-	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px rgb(0 0 0 / .2); }
+	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--shade, #000) 20%, transparent); }
 	.q-more { flex: 1 1 auto; min-width: 0; max-width: 100%; display: flex; }
 	.q-more :global(.ui-pop) { display: flex; flex: 1 1 auto; min-width: 0; }
 	.q-more :global(.trigger) { width: 100%; }

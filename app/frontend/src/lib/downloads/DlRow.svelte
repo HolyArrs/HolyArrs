@@ -219,7 +219,7 @@
 	.post { transition: opacity var(--dur-fast) var(--ease-out); }
 	.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--wait); }
 	.dot:global(.ok) { background: var(--ok); box-shadow: 0 0 0 3px color-mix(in srgb, var(--ok) 25%, transparent); }
-	.drow.sel > .dline { position: relative; z-index: 1; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent), 0 5px 10px -6px rgb(0 0 0 / 0.4), 0 -5px 10px -6px rgb(0 0 0 / 0.22); }
+	.drow.sel > .dline { position: relative; z-index: 1; background: var(--surface-2); box-shadow: inset 3px 0 0 var(--accent), 0 5px 10px -6px color-mix(in srgb, var(--shade, #000) 40%, transparent), 0 -5px 10px -6px color-mix(in srgb, var(--shade, #000) 22%, transparent); }
 	.drow.sel > .dline:hover { background: var(--surface-2); }
 	.pt { flex: 0 1 380px; min-width: 0; margin: 0; }
 	.pt span { font: var(--t-callout); }
@@ -278,7 +278,7 @@
 		.pcell:not(.named) > .pm, .dline > .post, .kcell > .kt:not(.wide) { transform: translateX(calc(var(--gap) / 2 - 4px)); }
 		:global(.dlrows) .drow:last-child { border-bottom: 0; }
 		:global(.dlrows) .drow:nth-child(even) > .dline { background: color-mix(in srgb, var(--surface-3) 28%, var(--surface-2)); }
-		:global(.dlrows) .drow > .dline:hover { background: var(--surface-3); box-shadow: 0 2px 8px -4px rgb(0 0 0 / 0.25); }
+		:global(.dlrows) .drow > .dline:hover { background: var(--surface-3); box-shadow: 0 2px 8px -4px color-mix(in srgb, var(--shade, #000) 25%, transparent); }
 		:global(.dlrows) .drow.picked > .dline { background: color-mix(in srgb, var(--accent) 9%, var(--surface-2)); }
 		:global(.dlrows) .drow.sel > .dline, :global(.dlrows) .drow.sel > .dline:hover { background: var(--surface-1); box-shadow: inset 3px 0 0 var(--accent), var(--shadow-card); }
 	.tg:has(> .pk) { display: flex !important; align-items: center; justify-content: center; min-width: 28px; padding: 0 !important; }

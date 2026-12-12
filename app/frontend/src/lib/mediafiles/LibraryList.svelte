@@ -644,7 +644,7 @@
 	@keyframes last-ring { 0%, 65% { outline-color: color-mix(in srgb, var(--text-muted) 60%, transparent); } 100% { outline-color: transparent; } }
 	.state { display: grid; place-items: center; }
 	/* The banner is a picture set into the sheet: rounded, lit on its top edge, a short shadow under it. */
-	.art { position: relative; display: block; min-width: 0; align-self: center; --banner-r: calc(12px * var(--radius-scale, 1)); border-radius: var(--r-card); box-shadow: 0 1px 2px light-dark(rgb(20 24 40 / 12%), rgb(0 0 0 / 50%)), 0 10px 18px -12px light-dark(rgb(20 24 40 / 50%), rgb(0 0 0 / 90%)); transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+	.art { position: relative; display: block; min-width: 0; align-self: center; --banner-r: calc(12px * var(--radius-scale, 1)); border-radius: var(--r-card); box-shadow: 0 1px 2px light-dark(rgb(20 24 40 / 12%), color-mix(in srgb, var(--shade, #000) 50%, transparent)), 0 10px 18px -12px light-dark(rgb(20 24 40 / 50%), color-mix(in srgb, var(--shade, #000) 90%, transparent)); transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
 	.art::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), inset 0 0 0 1px rgb(255 255 255 / 7%); pointer-events: none; }
 	.art :global(img:not(.logo)) { transition: opacity var(--dur) var(--ease-out), filter var(--dur-fast) var(--ease-out), scale var(--dur-slow) var(--ease-out); }
 	.entry:hover .art :global(img:not(.logo)) { filter: brightness(1.12) saturate(1.05); }

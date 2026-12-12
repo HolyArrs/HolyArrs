@@ -386,7 +386,7 @@
 	.rs-seg button { height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: none; color: var(--text); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
 	.rs-seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	@media (pointer: coarse) { .rs-seg button { height: 40px; } }
-	.rs-seg button.on { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 18%); }
+	.rs-seg button.on { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 18%, transparent); }
 	.rs-search, .rs-primary { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
 	.rs-primary { height: 40px; padding: 0 18px; background: var(--text); color: var(--bg); font-size: 14px; }
 	.rs-run { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r-card); background: color-mix(in srgb, var(--info) 12%, transparent); font: 500 13px/1.3 var(--font-ui); }

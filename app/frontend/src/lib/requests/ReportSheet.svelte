@@ -209,7 +209,7 @@
 	.rs-tile > span { color: var(--text); transition: color 200ms var(--ease-out); }
 	.rs-tile:hover:not(.on) { background: var(--surface-3); color: var(--text); }
 	.rs-tile:active { transform: scale(0.96); }
-	.rs-tile.on { background: var(--text); box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.5); color: var(--bg); }
+	.rs-tile.on { background: var(--text); box-shadow: 0 8px 18px -10px color-mix(in srgb, var(--shade, #000) 50%, transparent); color: var(--bg); }
 	.rs-tile.on > span { color: var(--bg); }
 	.rs-tile:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 	.rs-hint { min-height: 18px; margin: 9px 0 0; color: var(--text-muted); font: 500 13px/1.35 var(--font-ui); }

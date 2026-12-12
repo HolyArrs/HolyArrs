@@ -385,7 +385,7 @@
 	button { font: inherit; color: inherit; }
 	button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 
-	.frame { position: relative; height: var(--h); border-radius: calc(24px * var(--radius-scale, 1)); overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px rgb(0 0 0 / 0.7); }
+	.frame { position: relative; height: var(--h); border-radius: calc(24px * var(--radius-scale, 1)); overflow: hidden; isolation: isolate; box-shadow: 0 0 0 1px var(--line), 0 40px 80px -40px color-mix(in srgb, var(--shade, #000) 70%, transparent); }
 	.frame :global(.ui-billboard) { height: 100%; min-height: 0; margin: 0; border-radius: calc(24px * var(--radius-scale, 1)); }
 	/* Trailers ship letterboxed (wide films in a 16:9 file) and the tall frame would show the bands, so zoom past them. */
 	.frame :global(.ui-billboard .art video), .frame :global(.ui-billboard .art iframe) { scale: 1.34; }
@@ -410,8 +410,8 @@
 	.acts.gone { opacity: 0; transform: translateY(8px); pointer-events: none; }
 	.act { display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 50px; padding: 0 22px; border: 0; border-radius: var(--r-pill); font: var(--t-headline); cursor: pointer; transition: transform 160ms var(--ease-out), background 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 	.act:active { transform: scale(0.96); }
-	.act.primary { background: #fff; color: #0b0b0c; box-shadow: 0 10px 30px -10px rgb(0 0 0 / 0.6); }
-	.act.primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px rgb(0 0 0 / 0.7); }
+	.act.primary { background: #fff; color: #0b0b0c; box-shadow: 0 10px 30px -10px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
+	.act.primary:hover { transform: translateY(-1px); box-shadow: 0 14px 34px -10px color-mix(in srgb, var(--shade, #000) 70%, transparent); }
 	.act.primary:disabled { opacity: 0.4; cursor: default; transform: none; }
 	.act.glass { background: rgb(255 255 255 / 0.18); color: #fff; box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.16); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); }
 	.act.glass:hover { background: rgb(255 255 255 / 0.28); }
@@ -429,7 +429,7 @@
 	.tone-bad .fill { background: var(--fail, #e5484d); }
 	@keyframes flow { to { background-position: -200% 0; } }
 
-	.sheet { position: absolute; left: 14px; right: 14px; top: var(--sheet-top, 180px); bottom: 14px; z-index: 4; display: flex; flex-direction: column; border-radius: var(--r-modal); background: color-mix(in srgb, var(--bg) 84%, transparent); color: var(--text); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 60px -20px rgb(0 0 0 / 0.7); -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5); }
+	.sheet { position: absolute; left: 14px; right: 14px; top: var(--sheet-top, 180px); bottom: 14px; z-index: 4; display: flex; flex-direction: column; border-radius: var(--r-modal); background: color-mix(in srgb, var(--bg) 84%, transparent); color: var(--text); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.08), 0 30px 60px -20px color-mix(in srgb, var(--shade, #000) 70%, transparent); -webkit-backdrop-filter: blur(30px) saturate(1.5); backdrop-filter: blur(30px) saturate(1.5); }
 	.sh-h { display: flex; align-items: center; justify-content: space-between; padding: 10px 10px 6px 16px; }
 	.sh-h h3 { font: var(--t-headline); }
 	.sh-h h3:has(.sh-title) { display: flex; align-items: baseline; gap: 10px; min-width: 0; }

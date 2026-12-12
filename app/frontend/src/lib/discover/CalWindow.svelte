@@ -98,7 +98,7 @@
 	.ep-art { position: relative; border-radius: var(--r-btn); overflow: hidden; }
 	.ep-still { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
 	.ep-art.album .ep-still { object-position: center 30%; }
-	.ep-art.album { aspect-ratio: 16 / 9; box-shadow: 0 20px 50px rgb(0 0 0 / .35); }
+	.ep-art.album { aspect-ratio: 16 / 9; box-shadow: 0 20px 50px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.ep-when.tag { align-self: flex-start; padding: 5px 10px; border-radius: var(--r-pill); background: var(--surface-2); font: 700 12px/1 var(--font-ui); text-transform: uppercase; letter-spacing: .06em; }
 	.ep-artist { margin: 0; color: var(--text); font: 700 20px/1.25 var(--font-display); letter-spacing: -.01em; }
 	.ep-when { margin: 0; color: var(--text); font: var(--t-subhead); font-weight: 700; font-variant-numeric: tabular-nums; }

@@ -84,7 +84,7 @@
 	.line { display: flex; align-items: center; gap: 8px; min-width: 0; }
 	.wide { flex-wrap: wrap; }
 	.wide > :global(.dlfind) { flex: 1 1 220px; min-width: 180px; }
-	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
+	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.cap.pv { margin-inline-start: auto; --vs-bg: transparent; }
 	.cap.pv :global(.vs) { padding: 0; gap: 2px; }
 	.cap.pv :global(.vs button[role='radio']) { min-height: 44px; min-width: 44px; }
@@ -108,6 +108,6 @@
 	/* Long labels (German, Finnish, Tamil) wrap to a second line instead of running off the edge. */
 	.phone .chips { flex: 1; flex-wrap: wrap; padding: 2px; border-radius: var(--r-btn); background: var(--surface-2); }
 	.phone .chips button { flex: 1 0 auto; justify-content: center; height: 40px; padding: 0 8px; border-radius: calc(8px * var(--radius-scale, 1)); }
-	.phone .chips button[aria-pressed='true'] { background: var(--seg-thumb); box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 0 0 0.5px rgb(0 0 0 / 4%); }
+	.phone .chips button[aria-pressed='true'] { background: var(--seg-thumb); box-shadow: 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--shade, #000) 4%, transparent); }
 	@media (prefers-reduced-motion: reduce) { .chips button { transition: none; } }
 </style>

@@ -25,7 +25,7 @@
 	.tp-count { color: var(--text-muted); font: 500 14px/1 var(--font-ui); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 	.tp :global(.tp-gap) { flex: 1 1 auto; }
 	/* Control capsule; the 44px children keep touch targets large. */
-	.tp :global(.tp-cap) { display: flex; flex: none; align-items: center; gap: 2px; min-width: 0; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
+	.tp :global(.tp-cap) { display: flex; flex: none; align-items: center; gap: 2px; min-width: 0; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.tp :global(.tp-cap:empty) { display: none; }
 	.tp :global(.tp-cap .ui-btn.secondary), .tp :global(.tp-cap .trigger.button) { height: 44px; min-height: 44px; padding-inline: 12px; border-radius: var(--r-btn); background: none; box-shadow: none; }
 	.tp :global(.tp-cap .ui-btn.primary), .tp :global(.tp-cap .ui-btn.destructive) { height: 44px; min-height: 44px; border-radius: var(--r-btn); }

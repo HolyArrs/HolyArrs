@@ -164,7 +164,7 @@
 	.fl { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 	.seg { display: flex; flex-wrap: wrap; gap: 4px; padding: 3px; border-radius: var(--r-btn); background: var(--surface-2); border: 1px solid var(--line-strong); }
 	.seg button { flex: 1 1 auto; min-height: 36px; padding: 0 10px; border: 0; border-radius: calc(8px * var(--radius-scale, 1)); background: none; color: var(--text-muted); font: var(--t-callout); cursor: pointer; }
-	.seg button.on { background: var(--seg-thumb); color: var(--text); box-shadow: var(--shadow-1, 0 1px 2px rgb(0 0 0 / 0.12)); }
+	.seg button.on { background: var(--seg-thumb); color: var(--text); box-shadow: var(--shadow-1, 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent)); }
 	.seg button:focus-visible, input:focus-visible, select:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.val { display: flex; align-items: center; gap: 10px; color: var(--text-muted); font: var(--t-callout); min-width: 0; }
 	.opt { opacity: 0.75; }
