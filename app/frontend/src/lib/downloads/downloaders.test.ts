@@ -242,7 +242,7 @@ describe('removeFilesWords', () => {
 	it('names the folder of one row, or its files in the client', () => {
 		expect(removeFilesWords([{ path: '/downloads/Film.2020', downloader: 'qBittorrent' }])).toBe('Deletes /downloads/Film.2020 in qBittorrent.');
 		expect(removeFilesWords([{ downloader: 'SABnzbd' }])).toBe('Deletes its files in SABnzbd.');
-		expect(removeFilesWords([{ downloader: '' }])).toBe('Deletes its files in the Downloader.');
+		expect(removeFilesWords([{ downloader: '' }])).toBe('Deletes its files in the downloader.');
 	});
 	it('lists up to three folders for many rows', () => {
 		const rows = ['/a', '/b', '/c', '/d'].map((path) => ({ path, downloader: 'qBittorrent' }));

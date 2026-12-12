@@ -1368,7 +1368,7 @@
 	"downloads.rm.partSeeding": "එහි කොටසක් ඔබේ පුස්තකාලයේ ඇත. ඉවත් කිරීමෙන් {name} හි seeding නතර වේ; පුස්තකාලයේ ඇති දේ රැඳේ.",
 	"downloads.rm.partIdle": "එහි කොටසක් ඔබේ පුස්තකාලයේ ඇත. ඉවත් කිරීමෙන් එය {name} වෙතින් ඉවත් වේ; පුස්තකාලයේ ඇති දේ රැඳේ.",
 	"downloads.rm.libraryStays": "ඔබේ පුස්තකාල පිටපත රැඳේ.",
-	"downloads.rm.clientRefused": "මෙතැනින් ඉවත් කළා; Downloader තුළ එය තවමත් ඇත",
+	"downloads.rm.clientRefused": "මෙතැනින් ඉවත් කළා; downloader තුළ එය තවමත් ඇත",
 	"downloads.status.doneSeeding": "අවසන් · seeding",
 	"downloads.rm.keepsPath": "{path} තබා ගනී: එය පුස්තකාල ෆෝල්ඩරයක් තුළ හෝ ආසන්නයේ ඇත.",
 	"downloads.rm.keepsSome": "පුස්තකාල ෆෝල්ඩරයක් තුළ හෝ ආසන්නයේ ඇති ගොනු තබා ගනී.",

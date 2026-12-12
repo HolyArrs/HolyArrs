@@ -1368,7 +1368,7 @@
 	"downloads.rm.partSeeding": "တစ်စိတ်တစ်ပိုင်း သင့် Library ထဲတွင် ရှိသည်။ ဖယ်ရှားလျှင် {name} တွင် seed လုပ်ခြင်း ရပ်မည်။ Library ထဲရှိသည်များ ကျန်ရှိမည်။",
 	"downloads.rm.partIdle": "တစ်စိတ်တစ်ပိုင်း သင့် Library ထဲတွင် ရှိသည်။ ဖယ်ရှားလျှင် {name} မှ ရှင်းလင်းမည်။ Library ထဲရှိသည်များ ကျန်ရှိမည်။",
 	"downloads.rm.libraryStays": "သင့် Library မိတ္တူ ကျန်ရှိမည်။",
-	"downloads.rm.clientRefused": "ဤနေရာမှ ဖယ်ရှားပြီး၊ Downloader တွင် ရှိနေဆဲ",
+	"downloads.rm.clientRefused": "ဤနေရာမှ ဖယ်ရှားပြီး၊ downloader တွင် ရှိနေဆဲ",
 	"downloads.status.doneSeeding": "ပြီးပြီ · seed လုပ်နေသည်",
 	"downloads.rm.keepsPath": "{path} ကို ထားမည်- Library ဖိုင်တွဲ အတွင်း သို့မဟုတ် အနီးတွင် ရှိသည်။",
 	"downloads.rm.keepsSome": "Library ဖိုင်တွဲ အတွင်း သို့မဟုတ် အနီးရှိ ဖိုင်များကို ထားမည်။",

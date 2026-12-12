@@ -92,7 +92,7 @@
 	"settings.downloaders.needsDecision": "Kudinga isinqumo",
 	"settings.downloaders.checkArrived": "Hlola ukuthi lokhu okulandwayo kufikile yini",
 	"settings.downloaders.couldNotConfirm": "I-HolyArrs ayikwazanga ukuqinisekisa ukuthi i-{app} ikwamukele yini. Hlola i-{app} ngaphambi kokukhetha Ukukhishwa okuhlukile.",
-	"settings.downloaders.attemptLine": "Ukukhishwa {release} · Slot {slot} · kuqale {ago}",
+	"settings.downloaders.attemptLine": "Ukukhishwa {release} · slot {slot} · kuqale {ago}",
 	"settings.downloaders.giveUp": "Kuyeke",
 	"settings.downloaders.wontRetry": "I-HolyArrs ngeke iphinde izame lokhu Kukhishwa. Okulandwayo ku-{app} kuyasala.",
 	"settings.downloaders.couldNotCheck": "Akukwazanga ukuhlola ukuthunyelwa okungaqinisekile: {error}",

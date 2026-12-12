@@ -92,7 +92,7 @@
 	"settings.downloaders.needsDecision": "Vyžaduje rozhodnutie",
 	"settings.downloaders.checkArrived": "Skontrolovať, či toto sťahovanie dorazilo",
 	"settings.downloaders.couldNotConfirm": "HolyArrs nedokázal potvrdiť, či {app} sťahovanie prijal. Pred výberom iného Vydania skontrolujte {app}.",
-	"settings.downloaders.attemptLine": "Vydanie {release} · Slot {slot} · začalo {ago}",
+	"settings.downloaders.attemptLine": "Vydanie {release} · slot {slot} · začalo {ago}",
 	"settings.downloaders.giveUp": "Vzdať sa ho",
 	"settings.downloaders.wontRetry": "HolyArrs toto Vydanie nezopakuje. Sťahovanie v {app} zostane.",
 	"settings.downloaders.couldNotCheck": "Neistá odoslanie sa nepodarilo skontrolovať: {error}",

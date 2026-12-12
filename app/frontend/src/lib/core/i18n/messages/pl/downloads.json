@@ -1368,7 +1368,7 @@
 	"downloads.rm.partSeeding": "Część jest w twojej bibliotece. Usunięcie zatrzyma udostępnianie w {name}; to, co jest w bibliotece, zostaje.",
 	"downloads.rm.partIdle": "Część jest w twojej bibliotece. Usunięcie wyczyści go z {name}; to, co jest w bibliotece, zostaje.",
 	"downloads.rm.libraryStays": "Kopia w bibliotece zostaje.",
-	"downloads.rm.clientRefused": "Usunięto tutaj; Downloader nadal go ma",
+	"downloads.rm.clientRefused": "Usunięto tutaj; downloader nadal go ma",
 	"downloads.status.doneSeeding": "Gotowe · seedowanie",
 	"downloads.rm.keepsPath": "Zachowuje {path}: leży w folderze biblioteki lub wokół niego.",
 	"downloads.rm.keepsSome": "Zachowuje pliki, które leżą w folderze biblioteki lub wokół niego.",

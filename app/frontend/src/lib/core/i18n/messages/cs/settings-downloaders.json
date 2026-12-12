@@ -92,7 +92,7 @@
 	"settings.downloaders.needsDecision": "Vyžaduje rozhodnutí",
 	"settings.downloaders.checkArrived": "Zkontrolujte, zda toto stahování dorazilo",
 	"settings.downloaders.couldNotConfirm": "HolyArrs nemohl potvrdit, zda {app} stahování přijal. Před výběrem jiného release zkontrolujte {app}.",
-	"settings.downloaders.attemptLine": "Release {release} · Slot {slot} · zahájeno {ago}",
+	"settings.downloaders.attemptLine": "Release {release} · slot {slot} · zahájeno {ago}",
 	"settings.downloaders.giveUp": "Vzdát to",
 	"settings.downloaders.wontRetry": "HolyArrs toto release nezkusí znovu. Stahování v {app} zůstane.",
 	"settings.downloaders.couldNotCheck": "Nejisté odeslání se nepodařilo zkontrolovat: {error}",

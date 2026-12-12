@@ -92,7 +92,7 @@
 	"settings.downloaders.needsDecision": "Qaror kerak",
 	"settings.downloaders.checkArrived": "Bu yuklama yetib kelganini tekshiring",
 	"settings.downloaders.couldNotConfirm": "HolyArrs {app} uni qabul qilganini tasdiqlay olmadi. Boshqa reliz tanlashdan oldin {app} ni tekshiring.",
-	"settings.downloaders.attemptLine": "Reliz {release} · Slot {slot} · boshlangan: {ago}",
+	"settings.downloaders.attemptLine": "Reliz {release} · slot {slot} · boshlangan: {ago}",
 	"settings.downloaders.giveUp": "Undan voz kechish",
 	"settings.downloaders.wontRetry": "HolyArrs bu relizni qayta urinmaydi. {app} dagi yuklama qoladi.",
 	"settings.downloaders.couldNotCheck": "Noaniq yuborishlarni tekshirib bo'lmadi: {error}",
