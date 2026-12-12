@@ -1,6 +1,7 @@
 // Turns a checked theme into CSS values for <html>. The base mode still sets data-theme, so every fixed colour that is right for light or dark stays right; a theme only swaps the palette inside that mode.
 
-import { SCHEMA, assetUrl, contrast, formatColour, nudge, over, parseColour, readBackgrounds, sectionValue, type Mode, type ThemeFile, BUILT_IN } from './theme-file.ts';
+import { customVars } from './theme-custom.svelte.ts';
+import { SCHEMA, assetUrl, contrast, formatColour, nudge, over, parseColour, readBackgrounds, sectionValue, type Mode, type ThemeFile, BUILT_IN, AUTO_KEYS, autoColour } from './theme-file.ts';
 
 export interface ApplyOptions {
 	/** Any #rrggbb on top of the theme. */
@@ -26,7 +27,7 @@ const COLOUR_BLIND: Record<Mode, Record<string, string>> = {
 /** Every <html> switch a theme may set; app.html allows only these. */
 export const FLAGS = ['glass', 'glow', 'pattern', 'themeMotion', 'colourBlind', 'shadow', 'border', 'titleCase', 'particles', 'particlesAmount', 'frosted', 'logo', 'controls', 'iconTiles', 'pickedStyle', 'shelfHalo', 'displayFit', 'glassLit', 'floatingBars'];
 
-const FONTS: Record<string, string> = {
+export const FONTS: Record<string, string> = {
 	geist: "'Geist Variable', 'Geist', -apple-system, BlinkMacSystemFont, ui-sans-serif, system-ui, sans-serif",
 	anton: "'Anton', Impact, 'Arial Narrow', sans-serif",
 	chakra: "'Chakra Petch', 'Arial Narrow', sans-serif",
@@ -54,6 +55,7 @@ export function paint(t: ThemeFile, o: ApplyOptions = {}): Painted {
 		const own = df && typeof df.family === 'string' && typeof df.file === 'string' ? df.family : '';
 		shared['--font-title'] = own ? `'${own}', ${FONTS[t.type.display] ?? FONTS.geist}` : (FONTS[t.type.display] ?? FONTS.geist);
 		shared['--font-ui'] = FONTS[t.type.ui] ?? FONTS.geist;
+		Object.assign(shared, customVars(t.custom, shared['--font-title'], shared['--font-ui']));
 		shared['--radius-scale'] = String(Math.round((t.shape.radius / 12) * 1000) / 1000);
 		shared['--border-w'] = `${t.shape.border}px`;
 		shared['--shadow-style'] = t.shape.shadow;
@@ -136,6 +138,8 @@ export function isFrosted(t: ThemeFile): boolean {
 function modeVars(t: ThemeFile, mode: Mode, o: ApplyOptions): Record<string, string> {
 	const pal = { ...t[mode]! };
 	if (o.colourBlind) Object.assign(pal, COLOUR_BLIND[mode]);
+	// A palette saved without its automatic colours (inverse and the rest) gets them worked out, never the word "undefined".
+	for (const k of AUTO_KEYS) if (!pal[k]) pal[k] = formatColour(autoColour(k, Object.fromEntries(Object.entries(pal).map(([n, v]) => [n, parseColour(v)])), mode));
 	const bgs = readBackgrounds(Object.fromEntries(SCHEMA.readOn.map((k) => [k, parseColour(pal[k])])));
 	const accent = o.accent ? parseColour(o.accent) : null;
 	if (accent && accent[3] === 1) {
@@ -193,5 +197,17 @@ function modeVars(t: ThemeFile, mode: Mode, o: ApplyOptions): Record<string, str
 	for (const k of ['ok', 'wait', 'fail', 'info']) {
 		out[`--${k}-text`] = formatColour(nudge(parseColour(pal[k])!, bgs, SCHEMA.minContrast));
 	}
+	// MOCK (18732): the 17-colour plan. Words on accent buttons, toasts, badges, the switch thumb and shadows follow the palette.
+	out['--text-on-red'] = 'var(--on-accent)';
+	out['--inverse-text'] = 'var(--bg)';
+	const okc = parseColour(pal.ok) ?? [31, 122, 53, 1];
+	let okf = 88;
+	while (okf > 30 && contrast([255, 255, 255, 1], [okc[0] * okf / 100, okc[1] * okf / 100, okc[2] * okf / 100, 1]) < 4.5) okf -= 2;
+	out['--ok-fill'] = `color-mix(in srgb, ${pal.ok} ${okf}%, #000)`;
+	out['--ok-fill-hover'] = `color-mix(in srgb, ${pal.ok} ${okf - 6}%, #000)`;
+	out['--mark-have'] = 'var(--ok)'; out['--mark-dl'] = 'var(--info)'; out['--mark-ask'] = 'var(--wait)'; out['--mark-no'] = 'var(--fail)';
+	out['--seg-thumb'] = mode === 'dark' ? 'var(--surface-3)' : 'var(--surface-1)';
+	const sh = parseColour(out['--scrim']) ?? [0, 0, 0, 1];
+	out['--shade'] = `rgb(${Math.round(sh[0])} ${Math.round(sh[1])} ${Math.round(sh[2])})`;
 	return out;
 }

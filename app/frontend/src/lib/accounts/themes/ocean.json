@@ -4,6 +4,7 @@
 	"name": "Ocean",
 	"author": "HolyArrs",
 	"version": "1",
+	"description": "An underwater aquarium with fish drifting past. Deep teal and sea blue, calm and slow, like watching a tank.",
 	"light": {
 		"bg": "#dff6fa",
 		"surface-1": "#f7feff",
@@ -79,9 +80,6 @@
 	"surface": {
 		"bar": 40,
 		"sidebar": 38
-	},
-	"particles": {
-		"sprites": "fish/"
 	},
 	"backdrop": {
 		"light": {

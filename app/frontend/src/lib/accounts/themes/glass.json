@@ -4,6 +4,7 @@
 	"name": "Glass",
 	"author": "HolyArrs",
 	"version": "1",
+	"description": "Frosted see-through panels over a soft blurred backdrop. Light, airy and modern, with gentle shine on every card.",
 	"light": {
 		"bg": "#eef1f8",
 		"surface-1": "rgb(255 255 255 / 62%)",

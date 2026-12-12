@@ -5,7 +5,7 @@
 	"nameMax": 40,
 	"authorMax": 40,
 	"versionMax": 16,
-	"palette": ["bg", "surface-1", "surface-2", "surface-3", "line", "line-strong", "text", "text-muted", "text-faint", "accent", "accent-text", "ok", "wait", "fail", "info", "scrim", "logo-red", "logo-grey", "logo-base", "logo-star", "logo-edge", "logo-ring", "logo-track"],
+	"palette": ["bg", "surface-1", "surface-2", "surface-3", "inverse", "line", "line-strong", "text", "text-muted", "text-faint", "accent", "accent-text", "on-accent", "ok", "wait", "fail", "info", "scrim", "logo-red", "logo-grey", "logo-base", "logo-star", "logo-edge", "logo-ring", "logo-track"],
 	"mustRead": ["text", "text-muted", "accent-text"],
 	"readOn": ["bg", "surface-1"],
 	"minContrast": 4.5,
@@ -27,7 +27,7 @@
 		"glow": false,
 		"pattern": ["none", "grid", "dots"],
 		"motion": ["normal", "calm", "lively"],
-		"particles": ["none", "snow", "rain", "stars", "fireflies", "embers", "petals", "leaves", "bubbles", "code", "confetti", "aurora", "scanlines", "neon", "orbs", "aquarium", "pixels"],
+		"particles": ["none", "snow", "rain", "stars", "fireflies", "leaves", "orbs", "code", "aquarium"],
 		"amount": [0, 100, 50],
 		"logo": ["none", "santa-hat"]
 	},

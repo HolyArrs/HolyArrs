@@ -4,6 +4,7 @@ import { api } from '#lib/core/api.ts';
 import { session } from '#lib/core/session.svelte.ts';
 import { BUILT_IN, checkTheme, formatColour, rgbHsl, type ThemeFile } from './theme-file.ts';
 import { applyPainted, paint, pickMode, type Painted } from './theme-apply.ts';
+import { overrides } from './theme-overrides.svelte.ts';
 
 export type Theme = 'light' | 'dark';
 export type ThemeChoice = Theme | 'system';
@@ -101,7 +102,11 @@ export function pickKey(p: { id: string; mine?: number; plugin?: string }): stri
 
 if (initial?.file) {
 	const c = checkTheme(initial.file);
-	if (c.ok) known.set(pickKey({ id: c.theme.id, mine: initial.mine, plugin: initial.plugin }), c.theme);
+	if (c.ok) {
+		const k = pickKey({ id: c.theme.id, mine: initial.mine, plugin: initial.plugin });
+		// MOCK (18732): a built-in kept with the person's changes is not the theme itself (Reset to original must find the real one).
+		if (!(overrides[k] && BUILT_IN.some((b) => b.id === k))) known.set(k, c.theme);
+	}
 }
 // The editor's draft, shown on the page while it is open and never kept.
 let preview: ThemeFile | null = null;
@@ -147,6 +152,9 @@ export function currentPick(): ThemePick {
 
 /** The theme file in use: a built-in, one passed to setThemePick, or HolyArrs when unknown. */
 export function activeTheme(): ThemeFile {
+	// MOCK (18732): the person's own changes to this theme win.
+	const own = overrides[pickKey(theme)];
+	if (own) return own;
 	// A file given for this pick (an own theme, a plugin's, or a theme pack that replaces a built-in) wins; then the built-in.
 	return known.get(pickKey(theme)) ?? (theme.mine || theme.plugin ? undefined : BUILT_IN.find((t) => t.id === theme.id)) ?? BUILT_IN[0];
 }

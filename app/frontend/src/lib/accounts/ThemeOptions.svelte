@@ -41,18 +41,7 @@
 		<div class="say"><b id="th-mode">{t('accounts.theme.mode')}</b><span class="hint">{t('accounts.theme.modeDesc')}</span></div>
 		<div class="ctl"><SegmentedControl label={t('accounts.theme.mode')} options={modes} bind:value={mode} testid="theme-mode" onchange={(v) => switchTheme({ mode: v })} /></div>
 	</div>
-	<div class="row">
-		<div class="say"><b>{t('accounts.theme.accent')}</b><span class="hint">{t('accounts.theme.accentDesc')}</span></div>
-		<div class="ctl accent">
-			<SegmentedControl label={t('accounts.theme.accent')} options={ways} bind:value={way} size="sm" wrap testid="theme-accent" onchange={setWay} />
-			{#if way === 'custom'}
-				<label class="swatch" title={t('accounts.theme.accentPick')}>
-					<input type="color" value={colour} aria-label={t('accounts.theme.accentPick')} data-testid="theme-accent-colour" oninput={(e) => liveColour(e.currentTarget.value)} onchange={(e) => switchTheme({ accent: e.currentTarget.value })} />
-					<span class="hex" dir="ltr">{colour}</span>
-				</label>
-			{/if}
-		</div>
-	</div>
+	<!-- MOCK (18732): no accent setting; every theme uses its own accent. -->
 	<div class="row">
 		<label class="switch">
 			<input type="checkbox" checked={theme.colourBlind} data-testid="theme-colour-blind" onchange={(e) => switchTheme({ colourBlind: e.currentTarget.checked }, false)} />

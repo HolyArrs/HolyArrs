@@ -195,6 +195,9 @@ export interface FishArt {
 }
 
 /** Starts loading the six pictures; they draw as soon as each one has arrived. */
+/** The built-in fish pictures, used when a theme picks the tank without its own (any theme can pick Fish tank). */
+export const DEFAULT_FISH = '/particles/fish/';
+
 export function loadFishArt(base: string): FishArt {
 	const art: FishArt = { imgs: SPECIES.map(() => null), cache: new Map() };
 	SPECIES.forEach((name, i) => {

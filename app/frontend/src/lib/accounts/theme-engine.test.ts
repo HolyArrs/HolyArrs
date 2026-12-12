@@ -71,13 +71,14 @@ describe('built-in looks come from their JSON', () => {
 		expect(p.vars.dark!['--surface-1']).not.toContain('--card-veil');
 	});
 
-	it('Ocean and Christmas: lighter bars; Ocean fish from its own folder', () => {
+	it('Ocean and Christmas: lighter bars; Ocean fish from the shared folder', () => {
 		for (const id of ['ocean', 'christmas']) {
 			const p = paint(byId(id));
 			expect(p.vars.dark!['--glass-bar-mix']).toBe('40%');
 			expect(p.vars.light!['--glass-sidebar-mix']).toBe('38%');
 		}
-		expect(paint(byId('ocean')).vars.dark!['--particles-sprites']).toBe('"/themes/ocean/fish/"');
+		// The fish pictures are shared (static/particles/fish/), so Ocean names no sprites folder of its own.
+		expect(paint(byId('ocean')).vars.dark!['--particles-sprites']).toBeUndefined();
 	});
 
 	it('Matrix: tinted picks, accent tiles, shelf halo and fitted display words', () => {

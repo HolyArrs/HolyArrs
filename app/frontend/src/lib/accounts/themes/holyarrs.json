@@ -4,6 +4,7 @@
 	"name": "HolyArrs Default",
 	"author": "HolyArrs",
 	"version": "1",
+	"description": "The classic HolyArrs look. Clean black and white with the red accent, no effects. Fast, calm and easy to read.",
 	"light": {
 		"bg": "#ffffff",
 		"surface-1": "#ffffff",

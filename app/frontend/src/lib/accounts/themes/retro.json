@@ -4,6 +4,7 @@
 	"name": "Retro",
 	"author": "HolyArrs",
 	"version": "1",
+	"description": "Old desktop computer style. Grey windows, sharp black borders and pixel fonts, like the 90s all over again.",
 	"light": {
 		"bg": "#f4f1ea",
 		"surface-1": "#fbfaf6",
