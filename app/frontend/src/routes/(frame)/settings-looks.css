@@ -112,7 +112,7 @@ html[data-theme='dark'] .settings-shell[data-settings-look='2'] .settings-conten
 	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask > *, .row-fields > *) { grid-template-columns: minmax(0, 1fr) var(--fr-slot) !important; column-gap: var(--fr-gap); }
 	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow { grid-template-columns: minmax(0, 1fr) var(--fr-slot); column-gap: var(--fr-gap); }
 	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content section.ui-settings .srow > .ctl { width: var(--fr-slot) !important; max-width: none; flex: none; justify-self: end; justify-content: flex-end; }
-	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow > .ctl > .input { width: 100%; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow > .ctl > .input { width: 100%; max-width: 240px; }
 	/* Switch lines: words take the words column only; the switch sits at the slot's right edge. */
 	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .checkline:not(.box) { gap: var(--fr-gap); }
 	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .checkline:not(.box) > :not(input) { flex: 0 1 calc(100% - var(--fr-slot) - var(--fr-gap)); max-width: calc(100% - var(--fr-slot) - var(--fr-gap)); }
@@ -120,6 +120,20 @@ html[data-theme='dark'] .settings-shell[data-settings-look='2'] .settings-conten
 }
 /* Every field control fills the slot exactly: dropdowns, number and text boxes, one width and one height. */
 .settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { width: 100% !important; max-width: none !important; height: 40px; min-height: 40px; box-sizing: border-box; justify-self: stretch; }
+/* Narrow controls, right-aligned like the switches (Luis): numbers 72px, dropdowns fit their content (120-240px), text up to 240px. All end at the slot's right edge. */
+@container settings (min-width: 600px) {
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { justify-self: end; max-width: 240px !important; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > select.input.input:not([multiple]),
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow > .ctl > select.input.input:not([multiple]) { width: max-content !important; min-width: 120px; max-width: 240px !important; }
+}
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > input.input[type='number'],
+.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content .srow > .ctl > input.input[type='number'] { width: 72px !important; max-width: 72px !important; justify-self: end; text-align: end; }
+/* Phone: number boxes stay small, beside their label; help text stays in the words column. */
+@container settings (max-width: 599.98px) {
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *):has(> input.input[type='number']) { display: grid; grid-template-columns: minmax(0, 1fr) 72px; column-gap: 12px; align-items: center; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *):has(> input.input[type='number']) > * { grid-column: 1; }
+	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *):has(> input.input[type='number']) > input.input[type='number'] { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
+}
 @media (pointer: coarse) {
 	.settings-shell:is([data-settings-look='frames'], [data-settings-look='compact']) .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *) > :is(input.input:not([type='checkbox'], [type='radio']), select.input) { height: 44px; min-height: 44px; }
 }
