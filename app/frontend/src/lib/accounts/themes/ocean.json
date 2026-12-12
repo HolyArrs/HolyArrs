@@ -17,6 +17,8 @@
 		"text-faint": "#4f7a85",
 		"accent": "#0089a8",
 		"accent-text": "#00708a",
+		"on-accent": "#ffffff",
+		"inverse": "#052a33",
 		"ok": "#1f7a35",
 		"wait": "#8a5200",
 		"fail": "#c0001a",
@@ -42,6 +44,8 @@
 		"text-faint": "#74a4a7",
 		"accent": "#2bd4c8",
 		"accent-text": "#3fe0d4",
+		"on-accent": "#000000",
+		"inverse": "#e4fbfb",
 		"ok": "#4cd471",
 		"wait": "#ffc04d",
 		"fail": "#ff7a70",
@@ -75,7 +79,10 @@
 		"motion": "calm",
 		"particles": "aquarium",
 		"amount": 50,
-		"logo": "none"
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
 	},
 	"surface": {
 		"bar": 40,

@@ -32,7 +32,7 @@ const (
 	maxThemeMP4       = 2 << 20
 	maxThemeJSON      = 8 << 10
 	maxThemeFont      = 256 << 10
-	maxThemeBundle    = 5 << 20 // an offline bundle or a lone .theme brought by hand
+	maxThemeBundle    = 50 << 20 // a .holytheme file, an offline bundle or a lone .theme brought by hand
 	themeListName     = "themes.json"
 	themeStateFile    = "state.json"
 	themeSourceRepo   = "repo"
@@ -74,6 +74,8 @@ type ThemePacks struct {
 	// last is the last list that checked out, kept for when the list
 	// address can't be reached.
 	last *List
+	// statEng fetches and keeps stats.json from the theme list address.
+	statEng *Engine
 }
 
 type themeState struct {
@@ -102,6 +104,16 @@ type ThemePackRow struct {
 	NeedsApp  string `json:"needs_app,omitempty"`
 	Source    string `json:"source,omitempty"`
 	AssetBase string `json:"asset_base,omitempty"`
+	// Downloads and Stats are the public numbers from the list's stats.json,
+	// as plugins have them; the page shows New and Trending from them.
+	Downloads *int64          `json:"downloads,omitempty"`
+	Stats     *ThemePackStats `json:"stats,omitempty"`
+}
+
+// ThemePackStats is when a pack was first listed and its downloads this week.
+type ThemePackStats struct {
+	Listed string `json:"listed,omitempty"`
+	Week   *int64 `json:"week,omitempty"`
 }
 
 // ThemePackList is the list and, when the list address could not be
@@ -123,6 +135,7 @@ func (t *ThemePacks) List(ctx context.Context) ThemePackList {
 	if err != nil {
 		out.Error = shortReason(err)
 	}
+	stats := t.stats(list)
 	t.mu.Lock()
 	defer t.mu.Unlock()
 	st := t.load()
@@ -140,6 +153,12 @@ func (t *ThemePacks) List(ctx context.Context) ThemePackList {
 				row.State, row.Installed, row.Source = "installed", p.Version, p.Source
 				row.Update = p.Version != en.Version && newerVersion(en.Version, p.Version) && !t.tooOld(en.MinAppVersion)
 				row.AssetBase = AssetBase(en.ID, p.Version)
+			}
+			if s, ok := stats[en.ID]; ok {
+				row.Downloads = s.Downloads
+				if s.Listed != "" || s.Week != nil {
+					row.Stats = &ThemePackStats{Listed: s.Listed, Week: s.Week}
+				}
 			}
 			seen[en.ID] = true
 			out.Packs = append(out.Packs, row)
@@ -599,6 +618,21 @@ func (t *ThemePacks) fetchList(ctx context.Context) (*List, error) {
 }
 
 // fetcher is the engine's client pointed at the theme list address.
+// stats gives the theme list's public numbers, fetched like the plugin
+// list's; none when the list itself could not be read.
+func (t *ThemePacks) stats(list *List) map[string]Stat {
+	if list == nil || t.Engine == nil || t.ListURL == "" {
+		return nil
+	}
+	t.mu.Lock()
+	if t.statEng == nil {
+		t.statEng = t.fetcher()
+	}
+	e := t.statEng
+	t.mu.Unlock()
+	return e.stats()
+}
+
 func (t *ThemePacks) fetcher() *Engine {
 	return &Engine{ListURL: t.ListURL, HTTP: t.Engine.HTTP}
 }

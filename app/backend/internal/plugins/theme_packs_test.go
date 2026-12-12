@@ -494,3 +494,23 @@ func TestThemeListEntryFields(t *testing.T) {
 		t.Fatalf("no hash: %v", err)
 	}
 }
+
+// The theme list carries the public numbers from stats.json next to it, as
+// the plugin list does; a pack with none shows none.
+func TestThemeListStats(t *testing.T) {
+	ts := newThemeServer(t)
+	ts.publish(t, 1, map[string][]byte{"ocean@1.0.0": oceanPack(t), "glass@1.0.0": oceanPack(t)})
+	ts.set("stats.json", []byte(`{"ocean":{"downloads":1234,"week":56,"listed":"2026-12-01"}}`))
+	l := ts.packs(t).List(context.Background())
+	got := map[string]plugins.ThemePackRow{}
+	for _, r := range l.Packs {
+		got[r.ID] = r
+	}
+	o := got["ocean"]
+	if o.Downloads == nil || *o.Downloads != 1234 || o.Stats == nil || o.Stats.Listed != "2026-12-01" || o.Stats.Week == nil || *o.Stats.Week != 56 {
+		t.Fatalf("ocean %+v %+v", o.Downloads, o.Stats)
+	}
+	if g := got["glass"]; g.Downloads != nil || g.Stats != nil {
+		t.Fatalf("glass %+v %+v", g.Downloads, g.Stats)
+	}
+}

@@ -29,7 +29,10 @@
 		"motion": ["normal", "calm", "lively"],
 		"particles": ["none", "snow", "rain", "stars", "fireflies", "leaves", "orbs", "code", "aquarium"],
 		"amount": [0, 100, 50],
-		"logo": ["none", "santa-hat"]
+		"logo": ["none", "santa-hat"],
+		"size": [0.5, 2.5, 1],
+		"speed": [0.2, 3, 1],
+		"tint": ["own", "accent", "text", "custom"]
 	},
 	"sections": {
 		"displayFont": {

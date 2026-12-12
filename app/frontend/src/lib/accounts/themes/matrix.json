@@ -17,6 +17,8 @@
 		"text-faint": "#52685a",
 		"accent": "#2b8a4e",
 		"accent-text": "#1f7140",
+		"on-accent": "#ffffff",
+		"inverse": "#0c2412",
 		"ok": "#1c7030",
 		"wait": "#9a4a00",
 		"fail": "#c0001a",
@@ -42,6 +44,8 @@
 		"text-faint": "#5fa66c",
 		"accent": "#34a05a",
 		"accent-text": "#3fb468",
+		"on-accent": "#000000",
+		"inverse": "#c7ffd0",
 		"ok": "#4cd471",
 		"wait": "#ffb340",
 		"fail": "#ff6b60",
@@ -75,7 +79,10 @@
 		"motion": "calm",
 		"particles": "code",
 		"amount": 50,
-		"logo": "none"
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
 	},
 	"displayFont": {
 		"widthEm": 0.55,

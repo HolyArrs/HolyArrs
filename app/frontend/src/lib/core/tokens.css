@@ -139,6 +139,8 @@
    reports them as color(srgb …) instead of rgb(), so a later theme engine
    swaps them in one go rather than changing how today's look computes. */
 :root, [data-theme='light'] {
+  --on-accent: #ffffff;
+  --inverse: #1d1d1f;
   --logo-red: #f23a2e; --logo-grey: #55585e; --logo-base: #1c1d21; --logo-star: #ffffff; --logo-edge: rgb(58 61 68 / 0%); --logo-ring: #e5352b; --logo-track: rgb(124 124 128 / 30%);
   --bg: #ffffff;
   --sidebar-bg: rgb(246 246 247 / 86%);
@@ -211,6 +213,8 @@
 }
 /* …or picked by the person (theme.svelte.ts), or set on a wrapper (the /ui catalog). */
 :root[data-theme='dark'], [data-theme='dark'] {
+  --on-accent: #000000;
+  --inverse: #f5f5f7;
   --logo-red: #f23a2e; --logo-grey: #55585e; --logo-base: #1c1d21; --logo-star: #ffffff; --logo-edge: #3a3d44; --logo-ring: #ff453a; --logo-track: rgb(124 124 128 / 30%);
   --bg: #0b0b0c;
   --sidebar-bg: rgb(22 22 24 / 86%);
@@ -629,7 +633,7 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
 :root[data-controls='classic'] .tagchips li { border-color: var(--cl-ink); }
 :root[data-controls] .ui-pop .trigger.icon.icon { border-radius: 0; }
 
-/* MOCK (18732): windows and menus are always solid, even on see-through themes (Glass): the theme's raised colour laid over its page colour, no blur through the panel. The page behind a window is dimmed hard and lightly blurred. */
+/* Windows and menus are always solid, even on see-through themes (Glass): the theme's raised colour laid over its page colour, no blur through the panel. The page behind a window is dimmed hard and lightly blurred. */
 :root:root:root:root :is(.ui-sheet, .ui-pop > .panel, .editor[data-testid='theme-editor']) {
   background-color: var(--bg) !important; background-image: linear-gradient(var(--surface-1), var(--surface-1)) !important;
   -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
@@ -637,5 +641,5 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
 :root:root .ui-sheet::backdrop { background: rgb(0 0 0 / 0.65); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 :root:root .ed-dim { background: rgb(0 0 0 / 0.65); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
 
-/* MOCK (18732): the 17-colour plan fallbacks. */
+/* The 17-colour plan fallbacks. */
 :root { --inverse: var(--text); --inverse-text: var(--bg); --on-accent: #fff; --shade: #000; }

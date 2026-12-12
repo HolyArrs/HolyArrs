@@ -45,7 +45,7 @@ describe('importing hostile theme JSON', () => {
 		expect(r.theme.light!.bg).toBe(BUILT_IN[0].light!.bg);
 		expect(r.theme.type).toEqual({ display: 'geist', ui: 'geist', weight: 900, uppercase: false, tracking: -0.05 });
 		expect(r.theme.shape).toEqual({ radius: 0, border: 2, shadow: 'soft', controls: 'modern' });
-		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal', particles: 'none', amount: 50, logo: 'none' });
+		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal', particles: 'none', amount: 50, logo: 'none', size: 1, speed: 1, tint: 'own' });
 		expect(r.nudged.map((n) => n.key)).toEqual(expect.arrayContaining(['bg', 'accent', 'text']));
 	});
 
