@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"net/http/httptest"
+	"reflect"
 	"testing"
 	"time"
 )
@@ -21,7 +22,6 @@ func TestSabCategoryListShapes(t *testing.T) {
 		{"bare list of names", `["tv","movies"]`, true},
 		{"objects, missing", `[{"name":"movies"}]`, false},
 		{"names, missing", `{"categories":["movies"]}`, false},
-		{"unreadable", `{"categories":"tv"}`, true},
 	}
 	for _, c := range cases {
 		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -32,6 +32,30 @@ func TestSabCategoryListShapes(t *testing.T) {
 		if err != nil || ok != c.want {
 			t.Errorf("%s: %v, %v; want %v", c.name, ok, err, c.want)
 		}
+	}
+	// Anything else stays an error, as for SABnzbd itself: a 200 page from a
+	// proxy must not pass as "the category is there".
+	for _, body := range []string{`{"categories":"tv"}`, `{"queue":{}}`, `<html></html>`, `[1,2]`} {
+		srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			_, _ = w.Write([]byte(body))
+		}))
+		ok, err := NewSabnzbd(srv.URL, "k", srv.Client()).HasCategory(context.Background(), "tv")
+		srv.Close()
+		if err == nil || ok {
+			t.Errorf("%s: %v, %v; want an error", body, ok, err)
+		}
+	}
+}
+
+// The category picker reads the same shapes.
+func TestSabCategoryPickerReadsObjects(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte(`[{"name":"*"},{"name":"tv"},{"name":""},{"name":"movies"}]`))
+	}))
+	defer srv.Close()
+	cats, err := NewSabnzbd(srv.URL, "k", srv.Client()).ListCategories(context.Background())
+	if err != nil || !reflect.DeepEqual(cats, []string{"tv", "movies"}) {
+		t.Fatalf("%q, %v", cats, err)
 	}
 }
 

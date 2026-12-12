@@ -124,37 +124,41 @@ func (s *Sabnzbd) HasCategory(ctx context.Context, cat string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	cats, ok := sabCategories(b)
-	if !ok {
-		return true, nil // a list in a shape we cannot read; let the add decide
+	cats, err := sabCategories(b)
+	if err != nil {
+		return false, err
 	}
 	return hasCategory(cats, cat), nil
 }
 
 // sabCategories reads a category list: SABnzbd's {"categories": [names]},
-// or the bare lists and lists of {"name": ...} objects SAB-like apps send.
-func sabCategories(b []byte) ([]string, bool) {
+// or the {"name": ...} objects and bare lists SAB-like apps such as
+// Decypharr send. Any other answer is an error, as before.
+func sabCategories(b []byte) ([]string, error) {
 	raw := json.RawMessage(b)
-	var wrapped struct {
-		Categories json.RawMessage `json:"categories"`
-	}
-	if json.Unmarshal(b, &wrapped) == nil && len(wrapped.Categories) > 0 {
+	if t := bytes.TrimSpace(b); len(t) == 0 || t[0] != '[' {
+		var wrapped struct {
+			Categories json.RawMessage `json:"categories"`
+		}
+		if err := json.Unmarshal(b, &wrapped); err != nil || len(wrapped.Categories) == 0 {
+			return nil, fmt.Errorf("sabnzbd get_cats: no category list in the answer")
+		}
 		raw = wrapped.Categories
 	}
 	var names []string
 	if json.Unmarshal(raw, &names) == nil {
-		return names, true
+		return names, nil
 	}
 	var objs []struct {
 		Name string `json:"name"`
 	}
-	if json.Unmarshal(raw, &objs) != nil {
-		return nil, false
+	if err := json.Unmarshal(raw, &objs); err != nil {
+		return nil, fmt.Errorf("sabnzbd get_cats: %w", err)
 	}
 	for _, o := range objs {
 		names = append(names, o.Name)
 	}
-	return names, true
+	return names, nil
 }
 
 // finishedFolders tells where SABnzbd puts finished jobs, as it sees them: its
