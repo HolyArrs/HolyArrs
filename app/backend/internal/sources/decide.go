@@ -278,12 +278,21 @@ func (s *Searcher) overGrabLimit(ctx context.Context, src domain.Source, now tim
 }
 
 // stallHeld reports whether the Release waits out a hold for stalled downloads.
-func stallHeld(v mediafiles.Verdict, now time.Time) bool {
+func stallHeld(v mediafiles.Verdict, now time.Time) bool { return heldFor(v, now, "stalled") }
+
+// givesWay reports whether the Release waits out a hold that another Release
+// may not have: its own stalls, or a Downloader route that stalled. Such a
+// Release goes after the others while the hold lasts.
+func givesWay(v mediafiles.Verdict, now time.Time) bool {
+	return heldFor(v, now, "stalled", "dead_route")
+}
+
+func heldFor(v mediafiles.Verdict, now time.Time, rules ...string) bool {
 	if v.HoldUntil == nil || !now.Before(*v.HoldUntil) {
 		return false
 	}
 	for _, r := range v.Reasons {
-		if r.Rule == "stalled" {
+		if slices.Contains(rules, r.Rule) {
 			return true
 		}
 	}
@@ -315,15 +324,15 @@ func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.
 		}
 		order = append(order, i)
 	}
-	// A Release held because its downloads keep stalling goes last while its
-	// hold lasts: the next best Release is sent meanwhile, and the stalled
-	// one is still held when nothing else is left.
+	// A Release held because its downloads or its route keep stalling goes
+	// last while its hold lasts: the next best Release is sent meanwhile, and
+	// the stalled one is still held when nothing else is left.
 	top := -1
 	if len(order) > 0 {
 		top = order[0]
 	}
 	slices.SortStableFunc(order, func(a, b int) int {
-		return cmpBool(stallHeld(vs[a], now), stallHeld(vs[b], now))
+		return cmpBool(givesWay(vs[a], now), givesWay(vs[b], now))
 	})
 	for _, i := range order {
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {

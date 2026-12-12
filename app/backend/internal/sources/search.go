@@ -40,6 +40,8 @@ type Searcher struct {
 	// SourcesOn says the Sources part is on. Off, only searches a person asks
 	// for run (see sourcesOff). Nil means on.
 	SourcesOn func() bool
+	// DeadRoutes says which protocols have no Downloader that is moving after a stall, and until when a Release for them waits. Nil means none.
+	DeadRoutes func(ctx context.Context, now time.Time) (map[string]time.Time, error)
 	// HasDownloader says a Downloader takes the protocol. Nil means yes.
 	HasDownloader func(ctx context.Context, protocol string) bool
 	// SendWait is how long a pick by hand waits for its send, so the page can
@@ -594,12 +596,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 	case winner >= 0 && vs[winner].Outcome == "held":
 		name := all[winner].item.Title
-		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); errors.Is(err, errKeptLooking) {
-			s.reportKeptLooking(ctx, r, result, by, ti.ID, slotID, ids[winner], name, *vs[winner].HoldUntil, note)
-			return nil
-		} else if errors.Is(err, ErrBusy) {
-			result["skipped"] = err.Error()
-			r.SetResult(result)
+		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); s.heldUnsettled(ctx, r, result, err, by, ti.ID, slotID, ids[winner], name, vs[winner].HoldUntil, note) {
 			return nil
 		} else if err != nil {
 			return err

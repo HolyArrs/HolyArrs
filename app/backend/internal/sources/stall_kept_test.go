@@ -163,3 +163,33 @@ func TestKeepLookingLeavesAnotherHold(t *testing.T) {
 		t.Fatalf("slot %s holding %v, want still held for release %d", sl.State, sl.HeldReleaseID, other.ID)
 	}
 }
+
+// A Release held because every Downloader of its protocol stalled gives way to
+// a passing Release of the other protocol; with only dead-route Releases, the
+// best of them is still held, as before.
+func TestDeadRouteGivesWayToOtherProtocol(t *testing.T) {
+	f := seed(t, (&liveFeed{}).url(t))
+	until := time.Now().Add(20 * time.Hour)
+	dead := func() mediafiles.Verdict {
+		return mediafiles.Verdict{Passed: true, HoldUntil: &until, Outcome: "held", SlotIDs: []int64{1},
+			Reasons: []mediafiles.Reason{{Step: "wait", Rule: "dead_route", Effect: "hold"}}}
+	}
+	sr := &Searcher{Store: f.s}
+	all := []found{{item: Item{Title: "torrent top", Protocol: "torrent"}}, {item: Item{Title: "usenet next", Protocol: "usenet"}}}
+	vs := []mediafiles.Verdict{dead(), {Passed: true, SlotIDs: []int64{1}}}
+	vs[0].Rank, vs[1].Rank = 1, 2
+	if w := sr.pickWinner(context.Background(), all, vs, time.Now()); w != 1 || vs[1].Outcome != "chosen" {
+		t.Fatalf("single pick: winner %d outcome %q, want the Usenet one chosen", w, vs[1].Outcome)
+	}
+	vs = []mediafiles.Verdict{dead(), {Passed: true, SlotIDs: []int64{1}}}
+	vs[0].Rank, vs[1].Rank = 1, 2
+	if picks := sr.pickShow(context.Background(), all, vs, time.Now()); len(picks) != 1 || picks[0].idx != 1 || picks[0].held {
+		t.Fatalf("show pick: %+v, want the Usenet one, not held", picks)
+	}
+	all[1].item.Protocol = "torrent"
+	vs = []mediafiles.Verdict{dead(), dead()}
+	vs[0].Rank, vs[1].Rank = 1, 2
+	if w := sr.pickWinner(context.Background(), all, vs, time.Now()); w != 0 || vs[0].HoldUntil == nil {
+		t.Fatalf("both on the dead route: winner %d, want the top one, still held", w)
+	}
+}

@@ -28,6 +28,7 @@ func (s *Searcher) holdStalled(ctx context.Context, rels []mediafiles.ReleaseFac
 			names = append(names, rels[i].Name)
 		}
 	}
+	s.holdDeadRoutes(ctx, rels, vs, now)
 	stalls, err := mediafiles.StallStreaks(ctx, s.Store.Read(), names)
 	if err != nil || len(stalls) == 0 {
 		return
@@ -116,6 +117,22 @@ func (s *Searcher) reportKeptLooking(ctx context.Context, r *jobs.Run, result ma
 	r.SetResult(result)
 }
 
+// heldUnsettled finishes a search whose held winner did not hold its Slots:
+// they were left looking (errKeptLooking) or became busy (ErrBusy). It
+// reports false for any other result.
+func (s *Searcher) heldUnsettled(ctx context.Context, r *jobs.Run, result map[string]any, err error, by domain.Actor, titleID, slotID, releaseID int64, name string, until *time.Time, note string) bool {
+	switch {
+	case errors.Is(err, errKeptLooking) && until != nil:
+		s.reportKeptLooking(ctx, r, result, by, titleID, slotID, releaseID, name, *until, note)
+	case errors.Is(err, ErrBusy):
+		result["skipped"] = err.Error()
+		r.SetResult(result)
+	default:
+		return false
+	}
+	return true
+}
+
 // freeStallHeld sends back to looking the Slots that hold a Release only for
 // its stall hold, as an older build left them; such a Slot would otherwise sit
 // out the whole wait unsearched. A Slot whose wait ends later than the stall
@@ -154,4 +171,27 @@ func (s *Searcher) freeStallHeld(ctx context.Context, by domain.Actor, now time.
 		}
 	}
 	return nil
+}
+
+// holdDeadRoutes holds every passing Release whose protocol has no Downloader
+// that is moving: each one had a Download stall within the last day and none
+// has moved since (a dead VPN). Sending the next Release there would stall
+// the same way, so it waits with the stalled one. Not turned down.
+func (s *Searcher) holdDeadRoutes(ctx context.Context, rels []mediafiles.ReleaseFacts, vs []mediafiles.Verdict, now time.Time) {
+	if s.DeadRoutes == nil {
+		return
+	}
+	dead, err := s.DeadRoutes(ctx, now)
+	if err != nil || len(dead) == 0 {
+		return
+	}
+	for i := range vs {
+		until, ok := dead[rels[i].Protocol]
+		if !ok || !vs[i].Passed || vs[i].HoldUntil != nil && !vs[i].HoldUntil.Before(until) {
+			continue
+		}
+		vs[i].Outcome, vs[i].HoldUntil = "held", &until
+		vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "wait", Rule: "dead_route", Effect: "hold",
+			Detail: fmt.Sprintf("held until %s: the Downloader for it stalled and has not moved since", until.UTC().Format(time.RFC3339))})
+	}
 }
