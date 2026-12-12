@@ -168,3 +168,69 @@ func TestRescanCaseLeavesAnotherRecordsFile(t *testing.T) {
 		t.Fatalf("old record: %d %v", n, err)
 	}
 }
+
+// Music: an artist folder and a track renamed only in case keep their
+// records and tracks, and nothing is recorded as found.
+func TestRescanMusicFollowsCaseOnlyRename(t *testing.T) {
+	skipUnlessCaseSensitive(t)
+	svc, s, _, lf := musicService(t)
+	ctx := context.Background()
+	labMusicFolder(t, lf.Path)
+	if _, err := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Lab Band", ID: "mbid:" + labArtist}}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	// A first rescan records what the adopt left as found, so the second sees only the rename.
+	if _, err := svc.Rescan(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	before := caseRows(t, s)
+	track := filepath.Join(lf.Path, "Lab Band", "Lab Band - Middle (2018)", "01 - Song m1.mp3")
+	if err := os.Rename(track, filepath.Join(filepath.Dir(track), "01 - song M1.mp3")); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(filepath.Join(lf.Path, "Lab Band"), filepath.Join(lf.Path, "LAB BAND")); err != nil {
+		t.Fatal(err)
+	}
+	r, err := svc.Rescan(ctx, domain.System)
+	if err != nil || r.Missing != 0 || r.Found != 0 || r.Unreachable != 0 {
+		t.Fatalf("%+v %v", r, err)
+	}
+	after := caseRows(t, s)
+	if len(after) != len(before) {
+		t.Fatalf("%d rows, want %d", len(after), len(before))
+	}
+	for id, b := range before {
+		a := after[id]
+		want := "LAB BAND" + strings.TrimPrefix(b.path, "Lab Band")
+		want = strings.Replace(want, "01 - Song m1.mp3", "01 - song M1.mp3", 1)
+		if a.path != want || a.state != "present" || a.slots != b.slots {
+			t.Errorf("file %d: %+v, want %q present %s", id, a, want, b.slots)
+		}
+	}
+	var folder string
+	_ = s.Read().QueryRow("SELECT folder_name FROM versions WHERE library_folder_id = ?", lf.ID).Scan(&folder)
+	if folder != "LAB BAND" {
+		t.Errorf("folder_name %q", folder)
+	}
+}
+
+type caseRow struct{ path, state, slots string }
+
+func caseRows(t *testing.T, s *database.Store) map[int64]caseRow {
+	t.Helper()
+	rows, err := s.Read().Query("SELECT id, relative_path, state, slot_ids FROM files")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	out := map[int64]caseRow{}
+	for rows.Next() {
+		var id int64
+		var r caseRow
+		if err := rows.Scan(&id, &r.path, &r.state, &r.slots); err != nil {
+			t.Fatal(err)
+		}
+		out[id] = r
+	}
+	return out
+}
