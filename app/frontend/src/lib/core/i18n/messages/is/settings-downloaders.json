@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Eyða líka skrám þess",
 	"settings.downloaders.seedDeleteHint": "Aldrei þegar Safnmappan þín er inni í niðurhalinu, eða annað niðurhal notar sömu skrár.",
 	"settings.downloaders.deadRule": "Gefast fyrr upp á dauðum torrentum",
-	"settings.downloaders.deadRuleHint": "Slökkt sjálfgefið. Merkir torrent sem misheppnað og leitar aftur þegar það festist svona:",
+	"settings.downloaders.deadRuleHint": "Slökkt sjálfgefið. Merkir torrent sem misheppnað og leitar aftur ef það finnur engar skrár of lengi eða er áfram of hægt.",
 	"settings.downloaders.deadMinutes": "Fast án skráa (mínútur)",
 	"settings.downloaders.deadMinutesHint": "0 slekkur á þessari athugun; annars 5 til 1440.",
 	"settings.downloaders.crawlKbps": "Hægara en (KB/s)",

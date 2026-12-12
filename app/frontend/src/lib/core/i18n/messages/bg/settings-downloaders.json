@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Изтрий и файловете му",
 	"settings.downloaders.seedDeleteHint": "Никога, когато папката на Библиотеката е вътре в изтеглянето или друго изтегляне ползва същите файлове.",
 	"settings.downloaders.deadRule": "Отказване от мъртви торенти по-рано",
-	"settings.downloaders.deadRuleHint": "Изключено по подразбиране. Отбелязва торент като неуспешен и търси отново, когато заседне така:",
+	"settings.downloaders.deadRuleHint": "Изключено по подразбиране. Отбелязва торента като неуспешен и търси отново, ако твърде дълго не намира файлове или остава твърде бавен.",
 	"settings.downloaders.deadMinutes": "Заседнало без файлове (минути)",
 	"settings.downloaders.deadMinutesHint": "0 изключва тази проверка; иначе от 5 до 1440.",
 	"settings.downloaders.crawlKbps": "По-бавно от (KB/s)",

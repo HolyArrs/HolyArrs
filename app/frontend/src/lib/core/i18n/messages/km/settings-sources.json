@@ -80,7 +80,7 @@
 	"settings.sources.remove": "ដកចេញ",
 	"settings.sources.bridge": "ភ្ជាប់ Jackett ឬ Prowlarr",
 	"settings.sources.off": "ប្រភពត្រូវបានបិទ",
-	"settings.sources.offText": "HolyArrs មិនស្វែងរក ឬចាប់យកទេ។ ការទាញយកដែលអ្នកបន្ថែមក្នុង Downloader របស់អ្នកនៅតែនាំចូល។",
+	"settings.sources.offText": "HolyArrs មិនស្វែងរក ឬចាប់យកទេ។ ការទាញយកដែលអ្នកបន្ថែមក្នុង downloader របស់អ្នកនៅតែនាំចូល។",
 	"settings.sources.openParts": "បើក ផ្នែក",
 	"settings.sources.offState": "បិទ",
 	"settings.sources.site": "គេហទំព័រភ្ជាប់មកស្រាប់",

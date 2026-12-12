@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "इसकी फ़ाइलें भी मिटाएँ",
 	"settings.downloaders.seedDeleteHint": "कभी नहीं, जब आपका Library फ़ोल्डर डाउनलोड के अंदर हो या कोई दूसरा डाउनलोड वही फ़ाइलें इस्तेमाल करे।",
 	"settings.downloaders.deadRule": "मरे हुए टॉरेंट जल्दी छोड़ें",
-	"settings.downloaders.deadRuleHint": "डिफ़ॉल्ट रूप से बंद। ऐसे अटका रहे तो टॉरेंट को विफल करके फिर से खोजता है:",
+	"settings.downloaders.deadRuleHint": "डिफ़ॉल्ट रूप से बंद। टोरेंट बहुत देर तक कोई फ़ाइल न पाए या बहुत धीमा रहे, तो उसे विफल करके फिर से खोजता है।",
 	"settings.downloaders.deadMinutes": "बिना फ़ाइलों के अटका (मिनट)",
 	"settings.downloaders.deadMinutesHint": "0 यह जाँच बंद करता है; वरना 5 से 1440।",
 	"settings.downloaders.crawlKbps": "इससे धीमा (KB/s)",

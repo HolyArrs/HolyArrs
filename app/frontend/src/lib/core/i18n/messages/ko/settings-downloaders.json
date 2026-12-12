@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "파일도 삭제",
 	"settings.downloaders.seedDeleteHint": "Library 폴더가 다운로드 안에 있거나 다른 다운로드가 같은 파일을 쓰면 삭제하지 않습니다.",
 	"settings.downloaders.deadRule": "죽은 토렌트를 더 빨리 포기",
-	"settings.downloaders.deadRuleHint": "기본값은 꺼짐. 이렇게 멈춰 있으면 토렌트를 실패로 두고 다시 검색합니다:",
+	"settings.downloaders.deadRuleHint": "기본값은 꺼짐입니다. 토렌트가 너무 오래 파일을 찾지 못하거나 계속 너무 느리면 실패로 처리하고 다시 검색합니다.",
 	"settings.downloaders.deadMinutes": "파일 없이 멈춤(분)",
 	"settings.downloaders.deadMinutesHint": "0이면 꺼짐, 아니면 5~1440.",
 	"settings.downloaders.crawlKbps": "이보다 느림(KB/s)",

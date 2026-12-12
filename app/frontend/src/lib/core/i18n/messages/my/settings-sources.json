@@ -102,7 +102,7 @@
 	"settings.sources.siteAgentHint": "မဖြစ်မနေမဟုတ်ပါ။ cookie ရယူခဲ့သော browser ၏ user agent။",
 	"settings.sources.sendTo": "ဒေါင်းလုဒ်များ ပို့မည့်နေရာ",
 	"settings.sources.sendToAny": "မည်သည့် Downloader မဆို",
-	"settings.sources.sendToHint": "ဤ Source မှ ရွေးသမျှ ဤ Downloader သို့သာ သွားသည်။ ၎င်း ပျက်နေပါက စောင့်မည်။",
+	"settings.sources.sendToHint": "ဤ Source မှ ရွေးသမျှ ဤ downloader သို့သာ သွားသည်။ ၎င်း ပျက်နေပါက စောင့်မည်။",
 	"settings.sources.sendToGone": "ရွေးထားသော Downloader ကို ဖယ်ရှားလိုက်သည်။ ဤ Source မှ ဒေါင်းလုဒ်များ ယခု မည်သည့် Downloader သို့မဆို သွားမည်။",
 	"settings.sources.multiLanguages": "MULTi ၏ အဓိပ္ပာယ်",
 	"settings.sources.multiLanguagesHint": "ဤနေရာရှိ MULTi release တွင် ပါသော ဘာသာစကား code များ၊ ဥပမာ fr, en။ အလွတ်ဆိုလျှင် အမည်တွင် ပြသော ဘာသာစကားများကို ထားသည်။",

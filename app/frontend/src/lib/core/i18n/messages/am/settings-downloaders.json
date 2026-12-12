@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "ፋይሎቹንም ሰርዝ",
 	"settings.downloaders.seedDeleteHint": "የቤተ መጽሐፍት አቃፊዎ በማውረዱ ውስጥ ሲሆን፣ ወይም ሌላ ማውረድ ተመሳሳይ ፋይሎችን ሲጠቀም በጭራሽ።",
 	"settings.downloaders.deadRule": "የሞቱ ቶረንቶችን ቶሎ ተው",
-	"settings.downloaders.deadRuleHint": "በነባሪ ጠፍቷል። ቶረንት እንደዚህ ተጣብቆ ሲቆይ ያወድቀዋል እና እንደገና ይፈልጋል፦",
+	"settings.downloaders.deadRuleHint": "በነባሪ ጠፍቷል። ቶረንቱ ለረጅም ጊዜ ፋይሎችን ካላገኘ ወይም በጣም ቀርፋፋ ከቆየ እንዳልተሳካ ያደርገዋል እና እንደገና ይፈልጋል።",
 	"settings.downloaders.deadMinutes": "ያለ ፋይሎች ተጣብቋል (ደቂቃዎች)",
 	"settings.downloaders.deadMinutesHint": "0 ይህን ፍተሻ ያጠፋል፤ ካልሆነ ከ5 እስከ 1440።",
 	"settings.downloaders.crawlKbps": "ከዚህ ቀርፋፋ (KB/s)",

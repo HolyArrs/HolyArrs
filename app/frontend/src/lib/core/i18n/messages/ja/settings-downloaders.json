@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "ファイルも削除",
 	"settings.downloaders.seedDeleteHint": "Libraryフォルダーがダウンロード内にあるときや、別のダウンロードが同じファイルを使うときは削除しません。",
 	"settings.downloaders.deadRule": "止まったトレントを早めにあきらめる",
-	"settings.downloaders.deadRuleHint": "既定はオフ。次の状態が続くとトレントを失敗にして再検索します：",
+	"settings.downloaders.deadRuleHint": "既定はオフ。ファイルが見つからない状態が長く続くか、遅すぎるままだと、トレントを失敗にして再検索します。",
 	"settings.downloaders.deadMinutes": "ファイルなしで停止（分）",
 	"settings.downloaders.deadMinutesHint": "0でオフ。それ以外は5〜1440。",
 	"settings.downloaders.crawlKbps": "この速度未満（KB/s）",

@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Izbriši i njegove datoteke",
 	"settings.downloaders.seedDeleteHint": "Nikad kad je vaša mapa Biblioteke unutar preuzimanja ili drugo preuzimanje koristi iste datoteke.",
 	"settings.downloaders.deadRule": "Ranije odustani od mrtvih torrenta",
-	"settings.downloaders.deadRuleHint": "Prema zadanim postavkama isključeno. Označava torrent neuspjelim i ponovno traži kad se ovako zaglavi:",
+	"settings.downloaders.deadRuleHint": "Zadano isključeno. Označava torrent kao neuspješan i ponovno traži ako predugo ne pronađe datoteke ili ostane presporo.",
 	"settings.downloaders.deadMinutes": "Zaglavljeno bez datoteka (minute)",
 	"settings.downloaders.deadMinutesHint": "0 isključuje ovu provjeru; inače 5 do 1440.",
 	"settings.downloaders.crawlKbps": "Sporije od (KB/s)",

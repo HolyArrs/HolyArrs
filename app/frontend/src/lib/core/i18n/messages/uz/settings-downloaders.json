@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Uning fayllarini ham o'chirish",
 	"settings.downloaders.seedDeleteHint": "Kutubxona papkangiz yuklama ichida bo'lsa yoki boshqa yuklama shu fayllardan foydalansa, hech qachon.",
 	"settings.downloaders.deadRule": "O'lik torrentlardan tezroq voz kechish",
-	"settings.downloaders.deadRuleHint": "Odatda o'chiq. Torrent shunday tiqilib qolsa, uni muvaffaqiyatsiz deb belgilab, qayta qidiradi:",
+	"settings.downloaders.deadRuleHint": "Standart holatda o‘chiq. Torrent juda uzoq vaqt fayl topmasa yoki juda sekin qolsa, uni muvaffaqiyatsiz deb belgilab, qayta qidiradi.",
 	"settings.downloaders.deadMinutes": "Fayllarsiz tiqilib qolgan (daqiqa)",
 	"settings.downloaders.deadMinutesHint": "0 bu tekshiruvni o'chiradi; aks holda 5 dan 1440 gacha.",
 	"settings.downloaders.crawlKbps": "Bundan sekin (KB/s)",

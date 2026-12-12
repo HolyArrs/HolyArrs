@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "ಅದರ ಫೈಲ್‌ಗಳನ್ನೂ ಅಳಿಸಿ",
 	"settings.downloaders.seedDeleteHint": "ನಿಮ್ಮ ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್ ಡೌನ್‌ಲೋಡ್ ಒಳಗಿದ್ದರೆ, ಅಥವಾ ಬೇರೆ ಡೌನ್‌ಲೋಡ್ ಅದೇ ಫೈಲ್‌ಗಳನ್ನು ಬಳಸಿದರೆ ಎಂದಿಗೂ ಇಲ್ಲ.",
 	"settings.downloaders.deadRule": "ಸತ್ತ ಟೊರೆಂಟ್‌ಗಳನ್ನು ಬೇಗ ಕೈಬಿಡಿ",
-	"settings.downloaders.deadRuleHint": "ಮೂಲತಃ ಆಫ್. ಟೊರೆಂಟ್ ಹೀಗೆ ಸಿಲುಕಿದ್ದರೆ ಅದನ್ನು ವಿಫಲಗೊಳಿಸಿ ಮತ್ತೆ ಹುಡುಕುತ್ತದೆ:",
+	"settings.downloaders.deadRuleHint": "ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್. ಟೊರೆಂಟ್ ತುಂಬಾ ಹೊತ್ತು ಫೈಲ್‌ಗಳನ್ನು ಕಂಡುಹಿಡಿಯದಿದ್ದರೆ ಅಥವಾ ತುಂಬಾ ನಿಧಾನವಾಗಿಯೇ ಇದ್ದರೆ, ಅದನ್ನು ವಿಫಲಗೊಳಿಸಿ ಮತ್ತೆ ಹುಡುಕುತ್ತದೆ.",
 	"settings.downloaders.deadMinutes": "ಫೈಲ್‌ಗಳಿಲ್ಲದೆ ಸಿಲುಕಿದೆ (ನಿಮಿಷಗಳು)",
 	"settings.downloaders.deadMinutesHint": "0 ಈ ಪರಿಶೀಲನೆ ಆಫ್ ಮಾಡುತ್ತದೆ; ಇಲ್ಲದಿದ್ದರೆ 5 ರಿಂದ 1440.",
 	"settings.downloaders.crawlKbps": "ಇದಕ್ಕಿಂತ ನಿಧಾನ (KB/s)",

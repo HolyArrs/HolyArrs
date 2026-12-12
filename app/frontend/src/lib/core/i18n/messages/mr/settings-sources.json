@@ -40,7 +40,7 @@
 	"settings.sources.tags": "टॅग",
 	"settings.sources.tagsHint": "जुळणारा टॅग असलेली शीर्षकेच हे वापरतात",
 	"settings.sources.seedGoal": "सीडिंग लक्ष्य",
-	"settings.sources.seedGoalHint": "या Source मधील टॉरंट पुरेसे सीड झाले केव्हा. रिकामे असल्यास Downloader चे लक्ष्य वापरले जाते. Prowlarr हे indexer मधून भरते.",
+	"settings.sources.seedGoalHint": "या Source मधील टॉरंट पुरेसे सीड झाले केव्हा. रिकामे असल्यास downloader चे लक्ष्य वापरले जाते. Prowlarr हे indexer मधून भरते.",
 	"settings.sources.seedRatio": "रेशो लक्ष्य",
 	"settings.sources.seedHours": "सीड वेळ लक्ष्य (तास)",
 	"settings.sources.packHours": "सीझन पॅक किंवा डिस्कोग्राफी (तास)",

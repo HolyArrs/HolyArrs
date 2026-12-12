@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "فایل‌هایش هم حذف شود",
 	"settings.downloaders.seedDeleteHint": "هرگز وقتی پوشه کتابخانه شما داخل دانلود است، یا دانلود دیگری از همان فایل‌ها استفاده می‌کند.",
 	"settings.downloaders.deadRule": "زودتر از تورنت‌های مرده صرف‌نظر کن",
-	"settings.downloaders.deadRuleHint": "به‌طور پیش‌فرض خاموش. وقتی تورنتی این‌طور گیر کند، آن را ناموفق می‌کند و دوباره جست‌وجو می‌کند:",
+	"settings.downloaders.deadRuleHint": "به‌طور پیش‌فرض خاموش است. اگر تورنت مدت زیادی فایلی پیدا نکند یا خیلی کند بماند، آن را ناموفق می‌کند و دوباره جست‌وجو می‌کند.",
 	"settings.downloaders.deadMinutes": "گیرکرده بدون فایل (دقیقه)",
 	"settings.downloaders.deadMinutesHint": "۰ این بررسی را خاموش می‌کند؛ در غیر این صورت ۵ تا ۱۴۴۰.",
 	"settings.downloaders.crawlKbps": "کندتر از (KB/s)",

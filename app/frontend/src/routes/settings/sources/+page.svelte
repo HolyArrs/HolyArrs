@@ -9,6 +9,7 @@
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { forgetTags } from '#lib/ui/tags.ts';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
+	import SettingGroup from '#lib/ui/SettingGroup.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
@@ -226,10 +227,9 @@
 {#if editing}
 	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
 		<SettingsCard title={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
-			<Field id="so-name" label={t('settings.sources.name')} style="margin-top: var(--s-4)">
+			<Field id="so-name" label={t('settings.sources.name')}>
 				<input id="so-name" class="input" bind:value={form.name} maxlength="80" required />
 			</Field>
-			<div class="two">
 				<Field id="so-format" label={t('settings.sources.feedKind')}>
 					<select id="so-format" class="input" value={form.format} disabled={!isNew && form.format === 'site'} onchange={(e) => setFormat(e.currentTarget.value)}>
 						<option value="torznab">{t('settings.sources.torznab')}</option>
@@ -252,7 +252,6 @@
 						</select>
 					</Field>
 				{/if}
-			</div>
 			<Field id="so-url" label={t('settings.sources.address')}>
 				<input id="so-url" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" required placeholder={form.format === 'rss' ? 'https://example.org/rss?passkey=…' : 'https://example.org/api'} />
 				<span class="hint">
@@ -290,22 +289,19 @@
 					<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 				</Field>
 			{/if}
-			<fieldset class="group">
-				<legend class="label">{t('settings.sources.useFor')}</legend>
+			<SettingGroup label={t('settings.sources.useFor')}>
 				<label class="checkline"><input type="checkbox" bind:checked={form.feed} /><span><b>{t('settings.sources.newest')}</b></span></label>
 				{#if form.format !== 'rss'}
 					<label class="checkline"><input type="checkbox" bind:checked={form.auto_search} /><span><b>{t('settings.sources.auto')}</b></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.hand_search} /><span><b>{t('settings.sources.hand')}</b></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.only_if_empty} data-testid="so-only-if-empty" /><span><b>{t('settings.sources.onlyIfEmpty')}</b><br /><span class="hint">{t('settings.sources.onlyIfEmptyHint')}</span></span></label>
 				{/if}
-			</fieldset>
-			<fieldset class="group">
-				<legend class="label">{t('settings.sources.media')}</legend>
+			</SettingGroup>
+			<SettingGroup label={t('settings.sources.media')}>
 				{#each [['movie', t('settings.sources.movies')], ['tv', t('settings.sources.tvShows')], ['music', t('settings.sources.music')]] as [k, label] (k)}
 					<label class="checkline"><input type="checkbox" checked={form.kinds.includes(k)} onchange={(e) => toggleKind(k, e.currentTarget.checked)} /><span>{label}</span></label>
 				{/each}
-			</fieldset>
-			<div class="two">
+			</SettingGroup>
 				<Field id="so-prio" label={t('settings.sources.priority')} hint={t('settings.sources.priorityHint')}>
 					<input id="so-prio" class="input" type="number" min="1" max="50" bind:value={form.priority} />
 				</Field>
@@ -314,7 +310,6 @@
 						<input id="so-seed" class="input" type="number" min="0" bind:value={form.min_seeders} />
 					</Field>
 				{/if}
-			</div>
 			{#if form.protocol === 'torrent' && form.format === 'torznab'}
 				<label class="checkline"><input type="checkbox" bind:checked={form.freeleech_only} data-testid="so-freeleech" /><span><b>{t('settings.sources.freeleech')}</b><br /><span class="hint">{t('settings.sources.freeleechHint')}</span></span></label>
 			{/if}
@@ -338,7 +333,6 @@
 			</Field>
 			<details class="more">
 				<summary>{t('settings.sources.limits')}</summary>
-				<div class="two">
 					<Field id="so-cap" label={t('settings.sources.cap')} hint={t('settings.sources.capHint')}>
 						<input id="so-cap" class="input" type="number" min="0" bind:value={form.searches_per_window} />
 					</Field>
@@ -351,13 +345,11 @@
 					<Field id="so-timeout" label={t('settings.sources.timeout')}>
 						<input id="so-timeout" class="input" type="number" min="1" max="300" bind:value={form.timeout_s} />
 					</Field>
-				</div>
 			</details>
 			{#if form.protocol === 'torrent' || form.format === 'site'}
 				<details class="more" open={!!(form.seed_ratio || form.seed_hours || form.pack_hours)} data-testid="so-seed-goal">
 					<summary>{t('settings.sources.seedGoal')}</summary>
 					<p class="hint">{t('settings.sources.seedGoalHint')}</p>
-					<div class="two">
 						<Field id="so-seed-ratio" label={t('settings.sources.seedRatio')}>
 							<input id="so-seed-ratio" class="input" type="number" min="0" max="1000" step="0.1" bind:value={form.seed_ratio} data-testid="so-seed-ratio" />
 						</Field>
@@ -367,7 +359,6 @@
 						<Field id="so-pack-hours" label={t('settings.sources.packHours')}>
 							<input id="so-pack-hours" class="input" type="number" min="0" max="8760" step="0.5" bind:value={form.pack_hours} data-testid="so-pack-hours" />
 						</Field>
-					</div>
 				</details>
 			{/if}
 			<details class="more" open={!!form.proxy}>
@@ -465,13 +456,13 @@
 	<form class="sc-form limits" onsubmit={saveLimits} data-testid="source-limits">
 		<SettingsCard id="limits-card" title={t('settings.sources.limits')}>
 			<Field id="lim-age" label={t('settings.sources.minAge')} hint={t('settings.sources.minAgeHint')}>
-				<input id="lim-age" class="input narrow" type="number" min="0" max="1440" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.minimum_age_minutes} aria-describedby="lim-age-hint" />
+				<input id="lim-age" class="input" type="number" min="0" max="1440" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.minimum_age_minutes} aria-describedby="lim-age-hint" />
 			</Field>
 			<Field id="lim-ret" label={t('settings.sources.retention')} hint={t('settings.sources.retentionHint')}>
-				<input id="lim-ret" class="input narrow" type="number" min="0" max="36500" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.retention_days} aria-describedby="lim-ret-hint" />
+				<input id="lim-ret" class="input" type="number" min="0" max="36500" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.retention_days} aria-describedby="lim-ret-hint" />
 			</Field>
 			<Field id="lim-size" label={t('settings.sources.maxSize')} hint={limits.maximum_size_mb ? t('settings.sources.maxSizeHint') : t('settings.sources.noLimit')}>
-				<input id="lim-size" class="input narrow" type="number" min="0" max="10000000" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.maximum_size_mb} aria-describedby="lim-size-hint" />
+				<input id="lim-size" class="input" type="number" min="0" max="10000000" step="1" placeholder={t('settings.sources.noLimit')} bind:value={limits.maximum_size_mb} aria-describedby="lim-size-hint" />
 			</Field>
 			{#if limitsError}<p class="form-error" role="alert">{limitsError}</p>{/if}
 			{#if limitsDirty}<FormActions save={t('settings.sources.save')} busy={limitsBusy} oncancel={() => (limits = JSON.parse(limitsSaved))} cancelLabel={t('settings.sources.cancel')} />{/if}
@@ -480,11 +471,7 @@
 {/if}
 
 <style>
-	.limits { margin-top: var(--s-6, 32px); }
 	.testline { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
-	.lead {
-		margin-bottom: var(--s-4);
-	}
 	.list {
 		display: flex;
 		flex-direction: column;
@@ -513,37 +500,11 @@
 		margin-top: var(--s-3);
 		flex-wrap: wrap;
 	}
-	.two {
-		display: grid;
-		grid-template-columns: 1fr 1fr;
-		gap: var(--s-3);
-		margin-top: var(--s-4);
-	}
-	.two :global(.field + .field) {
-		margin-top: 0;
-	}
-	.group {
-		border: 0;
-		padding: 0;
-		margin: var(--s-5) 0 0;
-	}
-	.more {
-		margin-top: var(--s-5);
-	}
-	.more summary {
-		cursor: pointer;
-		font-weight: var(--weight-semibold);
-	}
 	.bad-text {
 		color: var(--fail-text);
 	}
 	.ok-text {
 		color: var(--ok-text, inherit);
-	}
-	@media (max-width: 600px) {
-		.two {
-			grid-template-columns: 1fr;
-		}
 	}
 	@media (max-width: 767px) and (pointer: coarse) {
 		.name { display: inline-flex; align-items: center; min-height: 44px; }

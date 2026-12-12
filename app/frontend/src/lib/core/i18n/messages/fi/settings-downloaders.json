@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Poista myös sen tiedostot",
 	"settings.downloaders.seedDeleteHint": "Ei koskaan, kun Kirjastokansiosi on latauksen sisällä tai toinen lataus käyttää samoja tiedostoja.",
 	"settings.downloaders.deadRule": "Luovuta kuolleista torrenteista nopeammin",
-	"settings.downloaders.deadRuleHint": "Oletuksena pois. Merkitsee torrentin epäonnistuneeksi ja hakee uudelleen, kun se jumittuu näin:",
+	"settings.downloaders.deadRuleHint": "Oletuksena pois. Merkitsee torrentin epäonnistuneeksi ja hakee uudelleen, jos se ei löydä tiedostoja liian pitkään tai pysyy liian hitaana.",
 	"settings.downloaders.deadMinutes": "Jumissa ilman tiedostoja (minuuttia)",
 	"settings.downloaders.deadMinutesHint": "0 poistaa tämän tarkistuksen käytöstä; muuten 5–1440.",
 	"settings.downloaders.crawlKbps": "Hitaampi kuin (KB/s)",

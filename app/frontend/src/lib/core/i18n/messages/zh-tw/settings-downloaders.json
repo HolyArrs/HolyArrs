@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "同時刪除其檔案",
 	"settings.downloaders.seedDeleteHint": "當你的媒體庫資料夾位於下載內，或其他下載使用相同檔案時，絕不刪除。",
 	"settings.downloaders.deadRule": "更早放棄失效的種子",
-	"settings.downloaders.deadRuleHint": "預設關閉。當種子像這樣卡住時，會將它標為失敗並重新搜尋：",
+	"settings.downloaders.deadRuleHint": "預設關閉。種子太久找不到檔案或一直太慢時，將其標為失敗並重新搜尋。",
 	"settings.downloaders.deadMinutes": "沒有檔案而卡住（分鐘）",
 	"settings.downloaders.deadMinutesHint": "0 會關閉此檢查；否則為 5 到 1440。",
 	"settings.downloaders.crawlKbps": "速度低於（KB/s）",

@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "მისი ფაილების წაშლაც",
 	"settings.downloaders.seedDeleteHint": "არასდროს, როცა ბიბლიოთეკის საქაღალდე ჩამოტვირთვის შიგნითაა, ან სხვა ჩამოტვირთვა იმავე ფაილებს იყენებს.",
 	"settings.downloaders.deadRule": "მკვდარ ტორენტებზე ადრე უარის თქმა",
-	"settings.downloaders.deadRuleHint": "ნაგულისხმევად გამორთულია. ტორენტს აგდებს და ხელახლა ეძებს, როცა ასე რჩება გაჭედილი:",
+	"settings.downloaders.deadRuleHint": "ნაგულისხმევად გამორთულია. ტორენტს წარუმატებლად მონიშნავს და თავიდან ეძებს, თუ ძალიან დიდხანს ვერ პოულობს ფაილებს ან ძალიან ნელი რჩება.",
 	"settings.downloaders.deadMinutes": "გაჭედილი ფაილების გარეშე (წუთი)",
 	"settings.downloaders.deadMinutesHint": "0 ამ შემოწმებას თიშავს; სხვა შემთხვევაში 5-დან 1440-მდე.",
 	"settings.downloaders.crawlKbps": "უფრო ნელი, ვიდრე (KB/s)",

@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Auch seine Dateien löschen",
 	"settings.downloaders.seedDeleteHint": "Nie, wenn dein Library-Ordner im Download liegt oder ein anderer Download dieselben Dateien nutzt.",
 	"settings.downloaders.deadRule": "Tote Torrents früher aufgeben",
-	"settings.downloaders.deadRuleHint": "Standardmäßig aus. Lässt einen Torrent scheitern und sucht neu, wenn er so hängen bleibt:",
+	"settings.downloaders.deadRuleHint": "Standardmäßig aus. Markiert einen Torrent als fehlgeschlagen und sucht erneut, wenn er zu lange keine Dateien findet oder zu langsam bleibt.",
 	"settings.downloaders.deadMinutes": "Hängt ohne Dateien fest (Minuten)",
 	"settings.downloaders.deadMinutesHint": "0 schaltet die Prüfung aus, sonst 5 bis 1440.",
 	"settings.downloaders.crawlKbps": "Langsamer als (KB/s)",

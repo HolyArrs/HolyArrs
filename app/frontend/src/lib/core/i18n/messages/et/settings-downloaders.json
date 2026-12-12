@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Kustuta ka selle failid",
 	"settings.downloaders.seedDeleteHint": "Mitte kunagi, kui sinu Meediakogu kaust on allalaadimise sees või sama faile kasutab mõni teine allalaadimine.",
 	"settings.downloaders.deadRule": "Loobu surnud torrentitest varem",
-	"settings.downloaders.deadRuleHint": "Vaikimisi väljas. Märgib torrenti ebaõnnestunuks ja otsib uuesti, kui see jääb nii kinni:",
+	"settings.downloaders.deadRuleHint": "Vaikimisi väljas. Märgib torrenti nurjunuks ja otsib uuesti, kui see liiga kaua faile ei leia või jääb liiga aeglaseks.",
 	"settings.downloaders.deadMinutes": "Kinni ilma failideta (minutit)",
 	"settings.downloaders.deadMinutesHint": "0 lülitab selle kontrolli välja; muidu 5 kuni 1440.",
 	"settings.downloaders.crawlKbps": "Aeglasem kui (KB/s)",

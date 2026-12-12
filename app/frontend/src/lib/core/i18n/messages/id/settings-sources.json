@@ -40,7 +40,7 @@
 	"settings.sources.tags": "Tag",
 	"settings.sources.tagsHint": "Hanya judul dengan tag yang cocok yang memakainya",
 	"settings.sources.seedGoal": "Target seeding",
-	"settings.sources.seedGoalHint": "Kapan torrent dari Source ini sudah cukup di-seed. Kosong memakai target Downloader. Prowlarr mengisinya dari indexer.",
+	"settings.sources.seedGoalHint": "Kapan torrent dari Source ini sudah cukup di-seed. Kosong memakai target downloader. Prowlarr mengisinya dari indexer.",
 	"settings.sources.seedRatio": "Target rasio",
 	"settings.sources.seedHours": "Target waktu seeding (jam)",
 	"settings.sources.packHours": "Paket musim atau diskografi (jam)",

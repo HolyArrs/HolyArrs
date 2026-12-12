@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "এর ফাইলও মুছুন",
 	"settings.downloaders.seedDeleteHint": "আপনার লাইব্রেরি ফোল্ডার ডাউনলোডের ভেতরে থাকলে, বা অন্য ডাউনলোড একই ফাইল ব্যবহার করলে কখনোই নয়।",
 	"settings.downloaders.deadRule": "মৃত টরেন্ট আগেই ছেড়ে দিন",
-	"settings.downloaders.deadRuleHint": "ডিফল্টে বন্ধ। টরেন্ট এভাবে আটকে গেলে এটি ব্যর্থ করে আবার সার্চ করে:",
+	"settings.downloaders.deadRuleHint": "ডিফল্টভাবে বন্ধ। টরেন্ট অনেকক্ষণ কোনো ফাইল না পেলে বা খুব ধীর থাকলে সেটিকে ব্যর্থ করে আবার খোঁজে।",
 	"settings.downloaders.deadMinutes": "ফাইল ছাড়া আটকে আছে (মিনিট)",
 	"settings.downloaders.deadMinutesHint": "০ এই পরীক্ষা বন্ধ করে; নইলে ৫ থেকে ১৪৪০।",
 	"settings.downloaders.crawlKbps": "এর চেয়ে ধীর (KB/s)",

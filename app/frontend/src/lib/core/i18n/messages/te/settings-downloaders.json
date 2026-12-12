@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "దాని ఫైల్‌లు కూడా తొలగించు",
 	"settings.downloaders.seedDeleteHint": "మీ లైబ్రరీ ఫోల్డర్ డౌన్‌లోడ్ లోపల ఉన్నప్పుడు, లేదా మరో డౌన్‌లోడ్ అవే ఫైల్‌లు వాడుతున్నప్పుడు ఎప్పుడూ కాదు.",
 	"settings.downloaders.deadRule": "చనిపోయిన torrentలను త్వరగా వదిలేయి",
-	"settings.downloaders.deadRuleHint": "డిఫాల్ట్‌గా ఆఫ్. torrent ఇలా చిక్కుకుపోతే విఫలం చేసి మళ్లీ శోధిస్తుంది:",
+	"settings.downloaders.deadRuleHint": "డిఫాల్ట్‌గా ఆఫ్. టొరెంట్ చాలా సేపు ఫైల్‌లను కనుగొనకపోతే లేదా చాలా నెమ్మదిగానే ఉంటే, దాన్ని విఫలం చేసి మళ్లీ వెతుకుతుంది.",
 	"settings.downloaders.deadMinutes": "ఫైల్‌లు లేకుండా చిక్కుకుంది (నిమిషాలు)",
 	"settings.downloaders.deadMinutesHint": "0 ఈ తనిఖీని ఆఫ్ చేస్తుంది; లేకపోతే 5 నుండి 1440.",
 	"settings.downloaders.crawlKbps": "ఇంత కంటే నెమ్మదిగా (KB/s)",

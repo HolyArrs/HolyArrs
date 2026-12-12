@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Izbriši tudi njegove datoteke",
 	"settings.downloaders.seedDeleteHint": "Nikoli, ko je mapa knjižnice znotraj prenosa ali iste datoteke uporablja drug prenos.",
 	"settings.downloaders.deadRule": "Prej opusti mrtve torrente",
-	"settings.downloaders.deadRuleHint": "Privzeto izklopljeno. Torrent označi kot neuspel in išče znova, ko takole obtiči:",
+	"settings.downloaders.deadRuleHint": "Privzeto izklopljeno. Označi torrent kot neuspešen in znova išče, če predolgo ne najde datotek ali ostane prepočasen.",
 	"settings.downloaders.deadMinutes": "Obtičal brez datotek (minute)",
 	"settings.downloaders.deadMinutesHint": "0 izklopi to preverjanje; sicer od 5 do 1440.",
 	"settings.downloaders.crawlKbps": "Počasneje kot (KB/s)",

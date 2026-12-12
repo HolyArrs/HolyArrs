@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Файлуудыг нь мөн устгах",
 	"settings.downloaders.seedDeleteHint": "Сангийн хавтас татан авалт дотор байх, эсвэл өөр татан авалт ижил файл ашиглах үед хэзээ ч үгүй.",
 	"settings.downloaders.deadRule": "Үхмэл торрентыг эрт орхих",
-	"settings.downloaders.deadRuleHint": "Анхдагчаар унтраастай. Торрент ингэж гацвал амжилтгүй болгоод дахин хайна:",
+	"settings.downloaders.deadRuleHint": "Анхдагчаар унтраалттай. Торрент хэт удаан файл олохгүй эсвэл хэт удаан хэвээр байвал түүнийг амжилтгүй гэж тэмдэглээд дахин хайна.",
 	"settings.downloaders.deadMinutes": "Файлгүй гацсан (минут)",
 	"settings.downloaders.deadMinutesHint": "0 нь энэ шалгалтыг унтраана; бусад тохиолдолд 5-аас 1440.",
 	"settings.downloaders.crawlKbps": "Үүнээс удаан (KB/s)",

@@ -391,9 +391,9 @@
 	.settings-content :global(section.ui-settings .srow > .txt) { align-self: center; }
 	/* A table inside a sheet uses the sheet's surface; no second box. */
 	.settings-content :global(section.ui-settings > .body > .ui-table) { margin: 4px -18px; padding: 0 8px; border-radius: 0; background: none; box-shadow: none; }
-	/* Groups of choices inside a sheet: the group name is a small sub-heading, never cut by a border. */
+	/* Groups of choices inside a sheet: the group name is the one in-box group label (SettingGroup), never cut by a border. */
 	.settings-content :global(section.ui-settings fieldset) { border: 0; margin: 0; padding: 0; min-width: 0; }
-	.settings-content :global(section.ui-settings fieldset > legend) { float: left; width: 100%; padding: 16px 0 8px; color: var(--text-muted); font: 600 11px/1.2 var(--font-ui); letter-spacing: 0.08em; text-transform: uppercase; }
+	.settings-content :global(section.ui-settings fieldset > legend) { float: left; width: 100%; padding: 16px 0 8px; color: var(--text-muted); font: 600 15px/1.35 var(--font-ui); letter-spacing: normal; text-transform: none; }
 	.settings-content :global(section.ui-settings fieldset > legend :is(b, strong)) { font-weight: 600; color: var(--text-muted); }
 	.settings-content :global(section.ui-settings fieldset > legend + *) { clear: both; }
 	/* A hint inside a group label reads as a normal sentence on its own line, not more caps run into the label. */
@@ -429,12 +429,9 @@
 	.settings-content :global(section.ui-settings :is(.srow > .txt > .hint, .field > .hint, label.switch .hint, .checkline .hint)) { font: 400 12px/1.35 var(--font-ui) !important; color: var(--text-muted); }
 	/* Helper lines written as small muted text are hints too: one 12px size. */
 	.settings-content :global(section.ui-settings .small.muted:not(.lead)) { font-size: 12px; line-height: 1.35; }
-	/* A field row's label lines up with its box, not with box and hint. */
-	.settings-content :global(section.ui-settings :is(.srow, .field):not(.ask > *, .row-fields > *):has(> .ctl :is(input, select), > :is(input, select), > .ctl > .input)) { align-items: start !important; }
-	.settings-content :global(section.ui-settings :is(.srow, .field):not(.ask > *, .row-fields > *):has(> .ctl :is(input, select), > :is(input, select), > .ctl > .input) > :is(.txt, label:first-child)) { padding-top: 10px; }
 	/* Every field with a control gets the same half-row control column, so controls in one card start on one edge and long values (patterns, addresses, paths) are never cut off. */
 	@container settings (min-width: 600px) {
-		.settings-content :global(.field:not(.ask > *, .row-fields > *):has(> :is(input.input, select.input, textarea.input, .row)):not(:has(> .narrow))) { grid-template-columns: minmax(0, 1fr) minmax(0, 50%) !important; }
+		.settings-content :global(.field:not(.ask > *, .row-fields > *)) { grid-template-columns: minmax(0, 1fr) minmax(0, 50%) !important; }
 		.settings-content :global(section.ui-settings .srow:has(> .ctl > input:is([type='text'], [type='url'], :not([type])):not(.narrow)) > .ctl) { width: 50%; max-width: none; flex: 0 0 50%; }
 	}
 	/* Inner panels (examples, notes) sit inside the row padding with their own soft fill. */

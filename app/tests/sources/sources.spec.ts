@@ -172,7 +172,7 @@ test('a Source whose chosen Downloader is gone says so and goes back to any', as
 	const row = page.getByTestId('source').filter({ hasText: 'Lab Torznab' });
 	await row.hover();
 	await row.getByRole('button', { name: 'Change' }).click();
-	await expect(page.getByTestId('so-send-gone')).toContainText('The chosen Downloader was removed');
+	await expect(page.getByTestId('so-send-gone')).toContainText('The chosen downloader was removed');
 	await expect(page.getByLabel('Send downloads to')).toHaveValue('0');
 	// Read it back only once the save has answered (the row is visible before and after).
 	const put = page.waitForResponse((r) => r.url().includes(`/api/v1/sources/${src.id}`) && r.request().method() === 'PUT');

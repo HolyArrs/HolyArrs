@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "למחוק גם את הקבצים שלה",
 	"settings.downloaders.seedDeleteHint": "אף פעם כשתיקיית הספרייה שלכם בתוך ההורדה, או כשהורדה אחרת משתמשת באותם קבצים.",
 	"settings.downloaders.deadRule": "לוותר מוקדם יותר על טורנטים מתים",
-	"settings.downloaders.deadRuleHint": "כבוי כברירת מחדל. מכשיל טורנט ומחפש שוב כשהוא תקוע כך:",
+	"settings.downloaders.deadRuleHint": "כבוי כברירת מחדל. מסמן טורנט ככושל ומחפש שוב כשהוא לא מוצא קבצים זמן רב מדי או נשאר איטי מדי.",
 	"settings.downloaders.deadMinutes": "תקוע בלי קבצים (דקות)",
 	"settings.downloaders.deadMinutesHint": "0 מכבה את הבדיקה הזו; אחרת 5 עד 1440.",
 	"settings.downloaders.crawlKbps": "איטי מ-(KB/s)",

@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "اس کی فائلیں بھی حذف کریں",
 	"settings.downloaders.seedDeleteHint": "کبھی نہیں جب آپ کا لائبریری فولڈر ڈاؤن لوڈ کے اندر ہو، یا کوئی اور ڈاؤن لوڈ وہی فائلیں استعمال کرے۔",
 	"settings.downloaders.deadRule": "مردہ ٹورینٹس کو جلد چھوڑ دیں",
-	"settings.downloaders.deadRuleHint": "پہلے سے بند۔ جب ٹورینٹ اس طرح پھنسا رہے تو اسے ناکام کر کے دوبارہ تلاش کرتا ہے:",
+	"settings.downloaders.deadRuleHint": "بطورِ طے شدہ بند۔ اگر ٹورنٹ بہت دیر تک فائلیں نہ پائے یا بہت سست رہے تو اسے ناکام کر کے دوبارہ تلاش کرتا ہے۔",
 	"settings.downloaders.deadMinutes": "فائلوں کے بغیر پھنسا (منٹ)",
 	"settings.downloaders.deadMinutesHint": "0 اس جانچ کو بند کرتا ہے؛ ورنہ 5 سے 1440۔",
 	"settings.downloaders.crawlKbps": "اس سے سست (KB/s)",

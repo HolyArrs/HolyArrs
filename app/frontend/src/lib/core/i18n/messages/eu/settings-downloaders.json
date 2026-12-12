@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Ezabatu bere fitxategiak ere",
 	"settings.downloaders.seedDeleteHint": "Inoiz ez zure liburutegiko karpeta deskargaren barruan dagoenean, edo beste deskarga batek fitxategi berak erabiltzen dituenean.",
 	"settings.downloaders.deadRule": "Utzi torrent hilak lehenago",
-	"settings.downloaders.deadRuleHint": "Lehenespenez desaktibatuta. Torrent bati huts eragiten dio eta berriro bilatzen du honela trabatuta geratzen denean:",
+	"settings.downloaders.deadRuleHint": "Lehenetsiz desaktibatuta. Torrenta hutsegitetzat jotzen du eta berriro bilatzen du fitxategirik aurkitu gabe denbora gehiegi badago edo motelegi jarraitzen badu.",
 	"settings.downloaders.deadMinutes": "Fitxategirik gabe trabatuta (minutuak)",
 	"settings.downloaders.deadMinutesHint": "0k egiaztapen hau desaktibatzen du; bestela, 5etik 1440ra.",
 	"settings.downloaders.crawlKbps": "Hau baino motelago (KB/s)",

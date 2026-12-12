@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "ਇਸ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਵੀ ਮਿਟਾਓ",
 	"settings.downloaders.seedDeleteHint": "ਕਦੇ ਨਹੀਂ ਜਦੋਂ ਤੁਹਾਡਾ ਲਾਇਬ੍ਰੇਰੀ ਫੋਲਡਰ ਡਾਊਨਲੋਡ ਦੇ ਅੰਦਰ ਹੋਵੇ, ਜਾਂ ਕੋਈ ਹੋਰ ਡਾਊਨਲੋਡ ਉਹੀ ਫ਼ਾਈਲਾਂ ਵਰਤੇ।",
 	"settings.downloaders.deadRule": "ਮੁਰਦਾ ਟੋਰੈਂਟ ਜਲਦੀ ਛੱਡ ਦਿਓ",
-	"settings.downloaders.deadRuleHint": "ਮੂਲ ਰੂਪ ਵਿੱਚ ਬੰਦ। ਜਦੋਂ ਟੋਰੈਂਟ ਇਸ ਤਰ੍ਹਾਂ ਅਟਕਿਆ ਰਹੇ ਤਾਂ ਉਸ ਨੂੰ ਨਾਕਾਮ ਕਰਕੇ ਫਿਰ ਖੋਜਦਾ ਹੈ:",
+	"settings.downloaders.deadRuleHint": "ਮੂਲ ਰੂਪ ਵਿੱਚ ਬੰਦ। ਟੋਰੈਂਟ ਨੂੰ ਬਹੁਤ ਦੇਰ ਤੱਕ ਫ਼ਾਈਲਾਂ ਨਾ ਮਿਲਣ ਜਾਂ ਉਹ ਬਹੁਤ ਹੌਲੀ ਰਹੇ ਤਾਂ ਉਸਨੂੰ ਅਸਫਲ ਕਰਕੇ ਮੁੜ ਖੋਜਦਾ ਹੈ।",
 	"settings.downloaders.deadMinutes": "ਫ਼ਾਈਲਾਂ ਬਿਨਾਂ ਅਟਕਿਆ (ਮਿੰਟ)",
 	"settings.downloaders.deadMinutesHint": "0 ਇਹ ਜਾਂਚ ਬੰਦ ਕਰਦਾ ਹੈ; ਨਹੀਂ ਤਾਂ 5 ਤੋਂ 1440।",
 	"settings.downloaders.crawlKbps": "ਇਸ ਤੋਂ ਹੌਲੀ (KB/s)",

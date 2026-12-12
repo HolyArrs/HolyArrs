@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Dosyalarını da sil",
 	"settings.downloaders.seedDeleteHint": "Library klasörün indirmenin içindeyse ya da başka bir indirme aynı dosyaları kullanıyorsa asla.",
 	"settings.downloaders.deadRule": "Ölü torrentlerden daha erken vazgeç",
-	"settings.downloaders.deadRuleHint": "Varsayılan olarak kapalı. Torrent böyle takılı kalırsa başarısız sayar ve yeniden arar:",
+	"settings.downloaders.deadRuleHint": "Varsayılan olarak kapalı. Torrent çok uzun süre dosya bulamazsa veya çok yavaş kalırsa başarısız sayar ve yeniden arar.",
 	"settings.downloaders.deadMinutes": "Dosyasız takılı (dakika)",
 	"settings.downloaders.deadMinutesHint": "0 bu kontrolü kapatır; yoksa 5 ile 1440 arası.",
 	"settings.downloaders.crawlKbps": "Şundan yavaş (KB/s)",

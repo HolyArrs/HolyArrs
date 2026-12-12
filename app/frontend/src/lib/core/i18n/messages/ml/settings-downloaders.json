@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "അതിന്റെ ഫയലുകളും ഇല്ലാതാക്കുക",
 	"settings.downloaders.seedDeleteHint": "നിങ്ങളുടെ ലൈബ്രറി ഫോൾഡർ ഡൗൺലോഡിനുള്ളിലാണെങ്കിലോ മറ്റൊരു ഡൗൺലോഡ് അതേ ഫയലുകൾ ഉപയോഗിക്കുന്നെങ്കിലോ ഒരിക്കലുമില്ല.",
 	"settings.downloaders.deadRule": "നിർജീവ torrent-കൾ നേരത്തെ ഉപേക്ഷിക്കുക",
-	"settings.downloaders.deadRuleHint": "ഡിഫോൾട്ടായി ഓഫ്. ഇങ്ങനെ കുടുങ്ങിക്കിടന്നാൽ torrent പരാജയപ്പെടുത്തി വീണ്ടും തിരയും:",
+	"settings.downloaders.deadRuleHint": "ഡിഫോൾട്ടായി ഓഫ്. ടോറന്റ് വളരെ നേരം ഫയലുകൾ കണ്ടെത്താതിരിക്കുകയോ വളരെ മന്ദഗതിയിൽ തുടരുകയോ ചെയ്താൽ അതിനെ പരാജയപ്പെടുത്തി വീണ്ടും തിരയുന്നു.",
 	"settings.downloaders.deadMinutes": "ഫയലുകളില്ലാതെ കുടുങ്ങി (മിനിറ്റ്)",
 	"settings.downloaders.deadMinutesHint": "0 ഈ പരിശോധന ഓഫാക്കും; അല്ലെങ്കിൽ 5 മുതൽ 1440 വരെ.",
 	"settings.downloaders.crawlKbps": "ഇതിലും വേഗം കുറവ് (KB/s)",

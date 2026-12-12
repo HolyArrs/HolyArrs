@@ -147,7 +147,7 @@
 	"settings.downloaders.seedDelete": "Supprimer aussi ses fichiers",
 	"settings.downloaders.seedDeleteHint": "Jamais quand votre dossier de bibliothèque est dans le téléchargement, ou qu'un autre téléchargement utilise les mêmes fichiers.",
 	"settings.downloaders.deadRule": "Abandonner plus tôt les torrents morts",
-	"settings.downloaders.deadRuleHint": "Désactivé par défaut. Fait échouer un torrent et relance la recherche quand il reste bloqué ainsi :",
+	"settings.downloaders.deadRuleHint": "Désactivé par défaut. Met le torrent en échec et relance une recherche s’il ne trouve aucun fichier trop longtemps ou reste trop lent.",
 	"settings.downloaders.deadMinutes": "Bloqué sans fichiers (minutes)",
 	"settings.downloaders.deadMinutesHint": "0 désactive cette vérification; sinon de 5 à 1440.",
 	"settings.downloaders.crawlKbps": "Plus lent que (Ko/s)",
