@@ -72,6 +72,10 @@ func TestRescanFollowsCaseOnlyRename(t *testing.T) {
 				}
 				want = wantTop + strings.TrimPrefix(want, top)
 			}
+			// As reported: the file on disk is another size than recorded.
+			if err := os.WriteFile(filepath.Join(lf.Path, filepath.FromSlash(want)), []byte("a different, longer file"), 0o644); err != nil {
+				t.Fatal(err)
+			}
 			if tc.start == "missing" {
 				if err := svc.setFileState(ctx, f, "missing", domain.System); err != nil {
 					t.Fatal(err)
@@ -89,8 +93,8 @@ func TestRescanFollowsCaseOnlyRename(t *testing.T) {
 			if err != nil || len(after) != 1 {
 				t.Fatalf("one file row: %d %v", len(after), err)
 			}
-			if after[0].ID != f.ID || after[0].RelativePath != want || after[0].State != "present" {
-				t.Fatalf("got %d %q %s, want %d %q present", after[0].ID, after[0].RelativePath, after[0].State, f.ID, want)
+			if after[0].ID != f.ID || after[0].RelativePath != want || after[0].State != "present" || after[0].Size != 24 {
+				t.Fatalf("got %d %q %s size %d, want %d %q present", after[0].ID, after[0].RelativePath, after[0].State, after[0].Size, f.ID, want)
 			}
 			var folder string
 			if err := s.Read().QueryRow("SELECT folder_name FROM versions WHERE id = ?", f.VersionID).Scan(&folder); err != nil || folder != wantTop {
@@ -123,7 +127,7 @@ func TestCaseMatch(t *testing.T) {
 		"Movie":             "", // a folder is not a file
 		"../x.mkv":          "",
 	} {
-		if got := caseMatch(root, rel); got != want {
+		if got := caseMatch(root, rel, map[string][]os.DirEntry{}); got != want {
 			t.Errorf("%q: got %q, want %q", rel, got, want)
 		}
 	}

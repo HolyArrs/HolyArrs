@@ -18,6 +18,8 @@ import (
 // match. A case-insensitive filesystem still finds the old name, so nothing
 // changes there. write runs a change under the locks the rescan needs.
 func (s *Service) followCaseRenames(ctx context.Context, lf mediafiles.LibraryFolder, files []mediafiles.File, write func(func() error) error, by domain.Actor) error {
+	// Folder listings are read once: many missing files share their parents.
+	dirs := map[string][]os.DirEntry{}
 	for i, f := range files {
 		if err := ctx.Err(); err != nil {
 			return err
@@ -25,7 +27,7 @@ func (s *Service) followCaseRenames(ctx context.Context, lf mediafiles.LibraryFo
 		if _, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))); !errors.Is(err, os.ErrNotExist) {
 			continue
 		}
-		to := caseMatch(lf.Path, f.RelativePath)
+		to := caseMatch(lf.Path, f.RelativePath, dirs)
 		if to == "" {
 			continue
 		}
@@ -86,7 +88,7 @@ func (s *Service) followCaseRename(ctx context.Context, lf mediafiles.LibraryFol
 
 // caseMatch is the path under root of the one file that differs from relative
 // only in letter case, or "" when there is none or more than one.
-func caseMatch(root, relative string) string {
+func caseMatch(root, relative string, dirs map[string][]os.DirEntry) string {
 	if !filepath.IsLocal(filepath.FromSlash(relative)) {
 		return ""
 	}
@@ -94,9 +96,12 @@ func caseMatch(root, relative string) string {
 	parts := strings.Split(relative, "/")
 	for i, part := range parts {
 		if _, err := os.Lstat(filepath.Join(dir, part)); errors.Is(err, os.ErrNotExist) {
-			ents, err := os.ReadDir(dir)
-			if err != nil {
-				return ""
+			ents, seen := dirs[dir]
+			if !seen {
+				if ents, err = os.ReadDir(dir); err != nil {
+					return ""
+				}
+				dirs[dir] = ents
 			}
 			found := ""
 			for _, e := range ents {
