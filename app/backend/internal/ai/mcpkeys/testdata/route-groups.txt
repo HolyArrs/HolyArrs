@@ -42,6 +42,7 @@ DELETE /api/v1/settings/trakt-signin delete
 DELETE /api/v1/sources/{id} delete
 DELETE /api/v1/storage-groups/{id} delete
 DELETE /api/v1/subtitle-sites/{id} delete
+DELETE /api/v1/theme-packs/{id} delete
 DELETE /api/v1/titles/{id}/follow delete
 DELETE /api/v1/titles/{id}/leftovers/{fid} delete
 DELETE /api/v1/titles/{id}/versions/{vid} delete
@@ -269,6 +270,7 @@ GET /api/v1/public/custom.css see
 GET /api/v1/public/languages see
 GET /api/v1/public/signin-art see
 GET /api/v1/public/signin-pic/t/p/{size}/{file} see
+GET /api/v1/public/theme-assets/{id}/{version}/{file...} see
 GET /api/v1/release-files/{id} control
 GET /api/v1/releases/check/{id} see
 GET /api/v1/rename see
@@ -325,6 +327,7 @@ GET /api/v1/subtitles/languages see
 GET /api/v1/subtitles/missing see
 GET /api/v1/support/bundle admin
 GET /api/v1/tags see
+GET /api/v1/theme-packs see
 GET /api/v1/titles see
 GET /api/v1/titles/lookup see
 GET /api/v1/titles/owned see
@@ -685,6 +688,8 @@ POST /api/v1/subtitles/{id}/sync control
 POST /api/v1/subtitles/{id}/sync/undo control
 POST /api/v1/subtitles/{id}/turn-down control
 POST /api/v1/system/key-kit admin
+POST /api/v1/theme-packs/import add
+POST /api/v1/theme-packs/{id} add
 POST /api/v1/titles add
 POST /api/v1/titles/delete delete
 POST /api/v1/titles/refresh add
