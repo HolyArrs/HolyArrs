@@ -251,10 +251,8 @@ func planRemoveEpisodes(ctx context.Context, db Reader, titleID int64, sc Remove
 		}
 		p.Held = []RemoveFile{}
 	}
-	if !sc.music() {
-		if err := addSeasonLeftovers(ctx, db, &p, t, sc.Season, now); err != nil {
-			return p, t, nil, err
-		}
+	if err := addLeftovers(ctx, db, &p, t, sc.Season, false, now); err != nil {
+		return p, t, nil, err
 	}
 	_ = db.QueryRowContext(ctx, `SELECT count(*) FROM downloads WHERE state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
 		AND EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value WHERE s.item_id IN (SELECT id FROM items WHERE title_id = ? AND `+
@@ -406,7 +404,7 @@ func (s *Service) RemoveEpisodes(ctx context.Context, titleID int64, sc RemoveSc
 	}
 	if c.DeleteFiles {
 		s.removeEmptyFolders(ctx, t.ID, p.Held, false)
-		removeTrickplayDirs(p.Held)
+		removeLeftoverDirs(p.Held)
 	}
 	p.Applied = true
 	what := t.Name + " " + strings.Join(p.Episodes, ", ")

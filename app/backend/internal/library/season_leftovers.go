@@ -2,7 +2,6 @@ package library
 
 import (
 	"context"
-	"errors"
 	"io/fs"
 	"os"
 	"path"
@@ -17,23 +16,31 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// A media server writes artwork and metadata beside a show's videos. Left
-// behind by a delete they keep the emptied season folder, and the server
-// keeps showing the season (#2063). They leave with the videos, through the
-// same list as the subtitles, so they are restored and emptied with them.
-// Only the names media servers write are taken: anything else is a person's.
+// A media server (Jellyfin, Emby, Plex, Kodi) or an arr app writes artwork
+// and metadata beside the videos and tracks. Left behind by a delete they
+// keep the emptied folder, and the server keeps showing the season, movie
+// or album (#2063). They leave with the held files, through the same list
+// as the subtitles, so they are restored, emptied and deleted at once with
+// them. Only the names these apps write are taken; anything else is a
+// person's own and stays, and so does its folder.
 
 var (
-	// episodeExtra follows an episode video's name: its .nfo, thumbnail,
+	// fileExtra follows a video's name: its .nfo, thumbnail, artwork,
 	// preview index or trickplay folder.
-	episodeExtra = regexp.MustCompile(`(?i)^(\.nfo|(-thumb)?\.(jpe?g|png|tbn|webp)|(-\d+-\d+)?\.bif|\.trickplay)$`)
-	// seasonArt is a season folder's own artwork and metadata.
-	seasonArt = regexp.MustCompile(`(?i)^(season\.nfo|(folder|poster|banner|fanart|backdrop\d*|landscape|thumb|logo|clearlogo|clearart|season(\d+|-specials)-(poster|banner|fanart|landscape))\.(jpe?g|png|tbn|webp))$`)
+	fileExtra = regexp.MustCompile(`(?i)^(\.nfo|(-(thumb|poster|fanart|banner|landscape|clearlogo|clearart|disc|discart|logo))?\.(jpe?g|png|tbn|webp)|(-\d+-\d+)?\.bif|\.trickplay)$`)
+	// folderArt is a folder's own artwork and metadata once no media of it
+	// is left: a season, movie, show or album folder.
+	folderArt = regexp.MustCompile(`(?i)^((season|tvshow|movie|album|artist)\.nfo|(folder|poster|cover|front|back|banner|fanart|backdrop\d*|background|landscape|thumb|logo|clearlogo|clearart|disc|discart|cdart|season(\d+|-specials|-all)-(poster|banner|fanart|landscape|thumb))\.(jpe?g|png|tbn|webp))$`)
+	// serverDirs hold artwork a server keeps in a folder of its own.
+	serverDirs = map[string]bool{"metadata": true, "extrafanart": true, "extrathumbs": true, ".actors": true}
+	// imageOrNFO is what may be taken from a server's own folder.
+	imageOrNFO = regexp.MustCompile(`(?i)\.(jpe?g|png|tbn|webp|nfo|bif)$`)
 )
 
-// addSeasonLeftovers puts the artwork and metadata of the deleted episodes
-// in the plan, and for a season the season's own once no video of it stays.
-func addSeasonLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title, season *int, now time.Time) error {
+// addLeftovers puts in the plan the artwork and metadata that belong to the
+// held files: each file's own, then each folder's once no media of it stays.
+// season names a season delete; whole is a whole-title delete.
+func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title, season *int, whole bool, now time.Time) error {
 	if len(p.Held) == 0 {
 		return nil
 	}
@@ -43,7 +50,6 @@ func addSeasonLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafi
 	}
 	add := func(i int, full string) {
 		h := &p.Held[i]
-		// A trickplay folder goes file by file.
 		_ = filepath.WalkDir(full, func(f string, d fs.DirEntry, err error) error {
 			if err != nil || !d.Type().IsRegular() || going[f] || !importer.InsideReal(h.root, filepath.Dir(f)) {
 				return nil
@@ -68,126 +74,170 @@ func addSeasonLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafi
 		})
 	}
 
+	// Each held file's own: name.nfo, name-thumb.jpg, metadata/name.jpg.
+	folders := map[string]int{} // folders a held file came from: a held file of each
 	for i, h := range p.Held {
 		dir := filepath.Join(h.root, filepath.FromSlash(path.Dir(h.Path)))
+		if dir != filepath.Clean(h.root) { // never the Library folder's own art
+			folders[dir] = i
+		}
+		if t.Kind == "artist" {
+			continue
+		}
 		base := strings.TrimSuffix(path.Base(h.Path), path.Ext(h.Path))
-		ents, err := os.ReadDir(dir)
-		if err != nil {
-			continue
+		if mediaStays(dir, going, func(n string) bool { return strings.EqualFold(strings.TrimSuffix(n, filepath.Ext(n)), base) }) {
+			continue // a copy of the same name stays and uses them
 		}
-		// Another video of the same name that stays still uses them.
-		if videoStays(dir, going, func(name string) bool {
-			return strings.EqualFold(strings.TrimSuffix(name, filepath.Ext(name)), base)
-		}) {
-			continue
-		}
-		for _, e := range ents {
-			n := e.Name()
-			if len(n) > len(base) && strings.EqualFold(n[:len(base)], base) && episodeExtra.MatchString(n[len(base):]) {
-				add(i, filepath.Join(dir, n))
+		for _, d := range []string{dir, filepath.Join(dir, "metadata")} {
+			ents, _ := os.ReadDir(d)
+			for _, e := range ents {
+				n := e.Name()
+				if len(n) > len(base) && strings.EqualFold(n[:len(base)], base) && fileExtra.MatchString(n[len(base):]) {
+					add(i, filepath.Join(d, n))
+				}
 			}
 		}
 	}
-	if season == nil {
-		return nil
-	}
 
-	// A kept file of the season still on disk keeps the season's artwork.
-	for _, k := range p.Kept {
-		if _, err := os.Lstat(filepath.Join(k.root, filepath.FromSlash(k.Path))); !errors.Is(err, fs.ErrNotExist) {
-			return nil
-		}
-	}
-	naming, err := mediafiles.ReadNaming(ctx, db)
-	if err != nil {
-		return err
-	}
-	naming = naming.ForShow(t)
-	facts := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]}
-	if t.Year != nil {
-		facts.Year = *t.Year
-	}
-	folders := map[string]bool{}
-	for _, n := range []string{mediafiles.SeasonFolder(naming, facts, *season), "Season " + strconv.Itoa(*season), "Season 0" + strconv.Itoa(*season)} {
-		if n != "" {
-			folders[strings.ToLower(n)] = true
-		}
-	}
-	nn := strconv.Itoa(*season)
-	if *season < 10 {
-		nn = "0" + nn
-	}
-	rootArt := "season" + nn + "-"
-	if *season == 0 {
-		rootArt = "season-specials-"
-	}
-	ofSeason := regexp.MustCompile(`(?i)s0*` + strconv.Itoa(*season) + `e\d+`)
-	// An episode's thumbnail or .nfo under a name its video no longer has.
-	orphan := regexp.MustCompile(`(?i)(-thumb\.(jpe?g|png|tbn|webp)|\.nfo|\.trickplay)$`)
-
-	vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ?", t.ID)
-	if err != nil {
-		return err
-	}
-	for _, v := range vs {
-		if v.FolderName == "" || v.SharedFolder {
-			continue
-		}
-		dir, _, err := versionFolder(ctx, db, v)
+	// The show or movie folders, for season art in them and a whole delete.
+	tops := map[string]int{}
+	if t.Kind == "show" || whole {
+		vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ?", t.ID)
 		if err != nil {
-			continue
+			return err
 		}
-		dir = filepath.Clean(dir)
-		// They travel with a video deleted from this show folder.
-		at := -1
-		for i, h := range p.Held {
-			if h.LibraryFolderID == v.LibraryFolderID && strings.HasPrefix(filepath.Join(h.root, filepath.FromSlash(h.Path)), dir+string(filepath.Separator)) {
-				at = i
+		for _, v := range vs {
+			if v.FolderName == "" || v.SharedFolder {
+				continue
+			}
+			dir, _, err := versionFolder(ctx, db, v)
+			if err != nil {
+				continue
+			}
+			dir = filepath.Clean(dir)
+			for i, h := range p.Held {
+				if h.LibraryFolderID == v.LibraryFolderID && strings.HasPrefix(filepath.Join(h.root, filepath.FromSlash(h.Path)), dir+string(filepath.Separator)) {
+					tops[dir] = i
+				}
 			}
 		}
-		if at < 0 {
-			continue
+	}
+	seasons := map[string]bool{} // season folder names of the seasons going
+	var ofSeason *regexp.Regexp
+	rootArt := ""
+	if t.Kind == "show" && (season != nil || whole) {
+		var nums []int
+		if season != nil {
+			nums = []int{*season}
+		} else {
+			rows, err := db.QueryContext(ctx, "SELECT DISTINCT json_extract(numbers, '$.season') FROM items WHERE title_id = ? AND json_extract(numbers, '$.season') IS NOT NULL", t.ID)
+			if err != nil {
+				return err
+			}
+			for rows.Next() {
+				var n int
+				if rows.Scan(&n) == nil {
+					nums = append(nums, n)
+				}
+			}
+			rows.Close()
 		}
-		ents, err := os.ReadDir(dir)
+		naming, err := mediafiles.ReadNaming(ctx, db)
 		if err != nil {
-			continue
+			return err
 		}
-		stays := videoStays(dir, going, ofSeason.MatchString)
-		var art []string
-		for _, e := range ents {
-			n := e.Name()
-			full := filepath.Join(dir, n)
-			if e.IsDir() && folders[strings.ToLower(n)] {
-				if videoStays(full, going, nil) {
-					stays = true
-					continue
+		naming = naming.ForShow(t)
+		facts := mediafiles.NameFacts{Title: t.Name, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]}
+		if t.Year != nil {
+			facts.Year = *t.Year
+		}
+		for _, n := range nums {
+			for _, name := range []string{mediafiles.SeasonFolder(naming, facts, n), "Season " + strconv.Itoa(n), "Season 0" + strconv.Itoa(n)} {
+				if name != "" {
+					seasons[strings.ToLower(name)] = true
 				}
-				inside, err := os.ReadDir(full)
-				if err != nil {
-					continue
-				}
-				for _, f := range inside {
-					if seasonArt.MatchString(f.Name()) || ofSeason.MatchString(f.Name()) && orphan.MatchString(f.Name()) {
-						add(at, filepath.Join(full, f.Name()))
+			}
+		}
+		if season != nil {
+			ofSeason = regexp.MustCompile(`(?i)s0*` + strconv.Itoa(*season) + `e\d+`)
+			rootArt = "season" + twoDigits(*season) + "-"
+			if *season == 0 {
+				rootArt = "season-specials-"
+			}
+		}
+		for dir, i := range tops {
+			ents, _ := os.ReadDir(dir)
+			for _, e := range ents {
+				if e.IsDir() && seasons[strings.ToLower(e.Name())] {
+					if _, ok := folders[filepath.Join(dir, e.Name())]; !ok {
+						folders[filepath.Join(dir, e.Name())] = i
 					}
 				}
-			} else if strings.HasPrefix(strings.ToLower(n), rootArt) && seasonArt.MatchString(n) {
-				art = append(art, full)
 			}
 		}
-		if !stays {
-			for _, full := range art {
-				add(at, full)
+	}
+	// An episode's thumbnail or .nfo under a name its video no longer has.
+	orphan := regexp.MustCompile(`(?i)s\d+e\d+.*(-thumb\.(jpe?g|png|tbn|webp)|\.nfo|\.trickplay)$`)
+	if whole || season != nil {
+		for dir, i := range tops {
+			folders[dir] = i
+		}
+	}
+
+	// Each folder's own, once no media of it stays. A season delete takes
+	// from the show folder only the art named for that season.
+	for dir, i := range folders {
+		if _, top := tops[dir]; top && !whole {
+			if t.Kind != "show" || season == nil || mediaStays(dir, going, ofSeason.MatchString) {
+				continue
+			}
+			ents, _ := os.ReadDir(dir)
+			for _, e := range ents {
+				if n := e.Name(); strings.HasPrefix(strings.ToLower(n), rootArt) && folderArt.MatchString(n) {
+					add(i, filepath.Join(dir, n))
+				}
+			}
+			continue
+		}
+		if mediaStays(dir, going, nil) {
+			continue
+		}
+		ents, err := os.ReadDir(dir)
+		if err != nil {
+			continue
+		}
+		for _, e := range ents {
+			n, full := e.Name(), filepath.Join(dir, e.Name())
+			switch {
+			case e.IsDir() && serverDirs[strings.ToLower(n)]:
+				_ = filepath.WalkDir(full, func(f string, d fs.DirEntry, err error) error {
+					if err == nil && d.Type().IsRegular() && imageOrNFO.MatchString(f) {
+						add(i, f)
+					}
+					return nil
+				})
+			case e.IsDir() && strings.HasSuffix(strings.ToLower(n), ".trickplay"):
+				add(i, full)
+			case e.IsDir():
+			case folderArt.MatchString(n), t.Kind == "show" && orphan.MatchString(n):
+				add(i, full)
 			}
 		}
 	}
 	return nil
 }
 
-// videoStays says a video in dir, or below it, is not among the files going.
-// With name set only dir itself is read, and only the names it accepts count.
-// A folder that cannot be read counts as holding one.
-func videoStays(dir string, going map[string]bool, name func(string) bool) bool {
+func twoDigits(n int) string {
+	if n < 10 {
+		return "0" + strconv.Itoa(n)
+	}
+	return strconv.Itoa(n)
+}
+
+// mediaStays says a video or track in dir, or below it, is not among the
+// files going. With name set only dir itself is read, and only the names
+// it accepts count. A folder that cannot be read counts as holding one.
+func mediaStays(dir string, going map[string]bool, name func(string) bool) bool {
 	found := false
 	_ = filepath.WalkDir(dir, func(p string, d fs.DirEntry, err error) error {
 		switch {
@@ -210,12 +260,20 @@ func videoStays(dir string, going map[string]bool, name func(string) bool) bool 
 	return found
 }
 
-// removeTrickplayDirs removes the trickplay folders the moved files emptied.
-func removeTrickplayDirs(held []RemoveFile) {
+// removeLeftoverDirs removes the folders the moved artwork left empty
+// (a trickplay or metadata folder), never a folder a held file was in or
+// above: those are for removeEmptyFolders.
+func removeLeftoverDirs(held []RemoveFile) {
 	for _, h := range held {
+		own := filepath.Join(h.root, filepath.FromSlash(path.Dir(h.Path)))
 		for _, m := range h.Subtitles {
-			for d := path.Dir(m.From); strings.Contains(strings.ToLower(d), ".trickplay"); d = path.Dir(d) {
-				_ = os.Remove(filepath.Join(h.root, filepath.FromSlash(d))) // only an empty one goes
+			for d := filepath.Join(h.root, filepath.FromSlash(path.Dir(m.From))); importer.InsideReal(h.root, d) && d != h.root; d = filepath.Dir(d) {
+				if rel, err := filepath.Rel(d, own); err == nil && !strings.HasPrefix(rel, "..") {
+					break // d holds the held file's folder
+				}
+				if os.Remove(d) != nil {
+					break // only an empty one goes
+				}
 			}
 		}
 	}

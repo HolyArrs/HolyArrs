@@ -115,3 +115,32 @@ func TestDeleteEpisodeTakesItsSidecarsOnly(t *testing.T) {
 		t.Error("sidecars")
 	}
 }
+
+// Deleting the whole show takes every season's art and the show's own, so
+// the show folder goes; an Emby metadata folder goes with its episode.
+func TestDeleteShowTakesAllArtwork(t *testing.T) {
+	svc, _, lf, id := showDeleteWorld(t)
+	ctx := context.Background()
+	// Only adopted files: the found ones would keep their folders.
+	if err := os.RemoveAll(filepath.Join(lf.Path, filepath.FromSlash(s2+"Sample"))); err != nil {
+		t.Fatal(err)
+	}
+	show := "Lab Show (2025)/"
+	art := []string{show + "tvshow.nfo", show + "poster.jpg", show + "season-all-poster.jpg", show + "season01-poster.jpg",
+		show + ".actors/Some_One.jpg", s2 + "folder.jpg", s2 + "metadata/Lab.Show.S02E01E02.720p.HDTV.x264-GRP.jpg"}
+	writeAll(t, lf.Path, art...)
+	p, err := svc.Remove(ctx, id, library.RemoveChoice{DeleteFiles: true}, true, domain.System)
+	if err != nil || len(p.Held) != 3 {
+		t.Fatalf("%v %+v", err, p)
+	}
+	// Season 1 keeps found videos: its own art and the show's stay.
+	for _, f := range art {
+		want := f == s2+"folder.jpg" || f == s2+"metadata/Lab.Show.S02E01E02.720p.HDTV.x264-GRP.jpg"
+		if onDisk(lf, f) == want {
+			t.Errorf("%s on disk = %v", f, onDisk(lf, f))
+		}
+	}
+	if onDisk(lf, s2+"metadata") {
+		t.Error("the emptied metadata folder stayed")
+	}
+}
