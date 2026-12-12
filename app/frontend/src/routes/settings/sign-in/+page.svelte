@@ -10,6 +10,7 @@
 	import SettingsLinks from '#lib/ui/SettingsLinks.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
@@ -528,18 +529,18 @@
 	{/if}
 	{#if importNote}<p class="notice warn" role="alert">{importNote}</p>{/if}
 	{#snippet footer()}
-		<Button variant="plain" type="button" onclick={() => (importOpen = false)}>{t('settings.signIn.cancel')}</Button>
-		{#if candidates && candidates.length}
-			<Button variant="primary" type="button" onclick={runImport} disabled={importBusy || pickedCount === 0} aria-busy={importBusy}>{t('settings.signIn.importN', { n: pickedCount })}</Button>
-		{/if}
+		<FormActions oncancel={() => (importOpen = false)} cancelLabel={t('settings.signIn.cancel')}>
+			{#snippet primary()}{#if candidates && candidates.length}<Button variant="primary" type="button" onclick={runImport} disabled={importBusy || pickedCount === 0} aria-busy={importBusy}>{t('settings.signIn.importN', { n: pickedCount })}</Button>{/if}{/snippet}
+		</FormActions>
 	{/snippet}
 </Sheet>
 
 <Sheet bind:open={everyoneOpen} title={t('settings.signIn.letEveryone')} size="sm">
 	{#if everyoneFor}<p class="small">{everyoneText(everyoneFor)}</p>{/if}
 	{#snippet footer()}
-		<Button variant="plain" type="button" onclick={() => (everyoneOpen = false)}>{t('settings.signIn.cancel')}</Button>
-		<Button variant="primary" type="button" onclick={() => everyoneFor && saveWay(everyoneFor, undefined, true)}>{t('settings.signIn.letEveryoneButton')}</Button>
+		<FormActions oncancel={() => (everyoneOpen = false)} cancelLabel={t('settings.signIn.cancel')}>
+			{#snippet primary()}<Button variant="primary" type="button" onclick={() => everyoneFor && saveWay(everyoneFor, undefined, true)}>{t('settings.signIn.letEveryoneButton')}</Button>{/snippet}
+		</FormActions>
 	{/snippet}
 </Sheet>
 

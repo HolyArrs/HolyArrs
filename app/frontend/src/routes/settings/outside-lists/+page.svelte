@@ -7,6 +7,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import Words from '#lib/ui/Words.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -404,10 +405,7 @@
 			</label>
 			{#if kind === 'trakt_list' && !traktMasked}<p class="notice warn">{t('settings.outsideLists.needKey')}</p>{/if}
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
-			<div class="row" style="margin-top: var(--s-5)">
-				<Button variant="primary" type="submit" disabled={saving || kindFolders.length === 0} aria-busy={saving}>{t('settings.outsideLists.save')}</Button>
-				<Button variant="plain" type="button" onclick={() => (formOpen = false)}>{t('settings.outsideLists.cancel')}</Button>
-			</div>
+			<FormActions save={t('settings.outsideLists.save')} disabled={kindFolders.length === 0} busy={saving} oncancel={() => (formOpen = false)} cancelLabel={t('settings.outsideLists.cancel')} />
 		</SettingsCard>
 	</form>
 {/if}

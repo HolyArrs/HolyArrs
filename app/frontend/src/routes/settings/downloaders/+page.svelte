@@ -12,6 +12,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -457,12 +458,12 @@
 			{/if}
 			{/if}
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
-			<div class="row" style="margin-top: var(--s-5)">
-				{#if !isNew || kindChosen}<Button variant="primary" type="submit" disabled={busy || !form.name.trim() || !form.url.trim()} aria-busy={busy}>{t('settings.downloaders.save')}</Button>{/if}
-				<Button variant="secondary" type="button" onclick={() => (editing = null)}>{t('settings.downloaders.cancel')}</Button>
-				{#if !isNew && editing}{@const cur = editing}<Button variant="secondary" type="button" disabled={testing === cur.id} aria-busy={testing === cur.id} onclick={() => test(cur, testBody(form, cur))} data-testid="dl-form-test">{t('settings.downloaders.test')}</Button>{/if}
-				{#if !isNew && editing && results[editing.id]}{@const r = results[editing.id]}<TestTag ok={r.ok} text={r.text} app={kindWords[editing.kind]} />{#if !r.ok}<span class="small bad-text">{r.text}</span>{/if}{/if}
-			</div>
+			<FormActions save={!isNew || kindChosen ? t('settings.downloaders.save') : undefined} disabled={!form.name.trim() || !form.url.trim()} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.downloaders.cancel')}>
+				{#snippet start()}
+					{#if !isNew && editing}{@const cur = editing}<Button variant="secondary" type="button" disabled={testing === cur.id} aria-busy={testing === cur.id} onclick={() => test(cur, testBody(form, cur))} data-testid="dl-form-test">{t('settings.downloaders.test')}</Button>{/if}
+					{#if !isNew && editing && results[editing.id]}{@const r = results[editing.id]}<TestTag ok={r.ok} text={r.text} app={kindWords[editing.kind]} />{#if !r.ok}<span class="small bad-text">{r.text}</span>{/if}{/if}
+				{/snippet}
+			</FormActions>
 		</SettingsCard>
 	</form>
 {/if}

@@ -11,6 +11,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
@@ -351,10 +352,7 @@
 				<span><b>{t('settings.sources.local')}</b><br /><span class="hint">{t('settings.sources.localHint')}</span></span>
 			</label>
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
-			<div class="row" style="margin-top: var(--s-5)">
-				<Button variant="primary" type="submit" disabled={busy || !form.name.trim() || !form.url.trim()} aria-busy={busy}>{t('settings.sources.save')}</Button>
-				<Button variant="secondary" type="button" onclick={() => (editing = null)}>{t('settings.sources.cancel')}</Button>
-			</div>
+			<FormActions save={t('settings.sources.save')} disabled={!form.name.trim() || !form.url.trim()} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.sources.cancel')} />
 		</SettingsCard>
 	</form>
 {/if}

@@ -6,6 +6,7 @@
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { runTone, runWord, busyNow, dot, every, groupSchedules, lastSeen, mayRun, skipLinks, skipWords, stateWords, unit, until, type LoopRow, type ScheduleRow } from '#lib/health/index.ts';
@@ -266,11 +267,9 @@
 											</div>
 										{/if}
 										{#if editError}<p class="form-error" role="alert">{editError}</p>{/if}
-										<div class="ed-acts">
-											{#if s.settings}<a class="its" href={to(s.settings)}>{t('settings.schedules.settings')}<Icon name="chevronRight" size={14} /></a>{/if}
-											<Button variant="primary" type="submit" busy={busy === s.kind} disabled={busy === s.kind}>{t('settings.schedules.save')}</Button>
-											<Button variant="plain" type="button" onclick={() => closeEditor(s)}>{t('settings.schedules.cancel')}</Button>
-										</div>
+										<FormActions save={t('settings.schedules.save')} busy={busy === s.kind} oncancel={() => closeEditor(s)} cancelLabel={t('settings.schedules.cancel')}>
+											{#snippet start()}{#if s.settings}<a class="its" href={to(s.settings)}>{t('settings.schedules.settings')}<Icon name="chevronRight" size={14} /></a>{/if}{/snippet}
+										</FormActions>
 									</form>
 								{/if}
 							</li>
@@ -381,7 +380,6 @@
 	.ed-about { margin-bottom: 6px; color: var(--text-muted); font: var(--t-footnote); font-weight: 400; }
 	.ed-copy label, .ed-copy b { font: var(--t-callout); font-weight: 600; }
 	.ed-row .input { width: 110px; flex: none; }
-	.ed-acts { display: flex; align-items: center; justify-content: flex-end; gap: 6px; flex-wrap: wrap; }
 	.its { display: inline-flex; align-items: center; gap: 2px; margin-right: auto; color: var(--accent-text); font: var(--t-callout); font-weight: 600; }
 
 	/* Narrow cards (phones, small windows): name and actions on top, the times on one line under them with their labels showing. */

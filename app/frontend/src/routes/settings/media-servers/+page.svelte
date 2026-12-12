@@ -9,6 +9,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -416,10 +417,7 @@
 				<span><b>{t('settings.mediaServers.send')}</b></span>
 			</label>
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
-			<div class="row" style="margin-top: var(--s-5)">
-				<Button variant="primary" type="submit" disabled={busy || !form.name.trim() || (isNew && form.kind === 'plugin' && !form.url)} aria-busy={busy}>{t('settings.mediaServers.save')}</Button>
-				<Button variant="plain" type="button" onclick={() => (editing = null)}>{t('settings.mediaServers.cancel')}</Button>
-			</div>
+			<FormActions save={t('settings.mediaServers.save')} disabled={!form.name.trim() || (isNew && form.kind === 'plugin' && !form.url)} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.mediaServers.cancel')} />
 		</SettingsCard>
 	</form>
 {/if}

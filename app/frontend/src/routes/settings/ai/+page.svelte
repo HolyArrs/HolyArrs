@@ -6,6 +6,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { DEFAULT_MCP_GROUPS, MCP_GROUPS, aiKeyBody, aiKeyGroupsBody, aiURL, isAIKey, type McpGroup } from '#lib/ai/index.ts';
@@ -264,7 +265,7 @@
 	</SettingsCard>
 
 	<Sheet bind:open={editOpen} size="sm" title={editing ? t('settings.ai.editName', { name: editing.label }) : t('settings.ai.edit')} description={t('settings.ai.editDesc')}>
-		<form onsubmit={saveEdit}>
+		<form id="ai-key-edit" onsubmit={saveEdit}>
 			<fieldset class="groups" data-testid="ai-key-edit-form">
 				<legend>{t('settings.ai.groupsLegend')}</legend>
 				{#each MCP_GROUPS as g (g)}
@@ -274,18 +275,13 @@
 					</label>
 				{/each}
 			</fieldset>
-			<div class="confirm-actions">
-				<Button variant="plain" type="button" onclick={() => (editOpen = false)}>{t('settings.ai.keepIt')}</Button>
-				<Button type="submit" disabled={editBusy} aria-busy={editBusy}>{t('settings.ai.saveGroups')}</Button>
-			</div>
 		</form>
+		{#snippet footer()}<FormActions save={t('settings.ai.saveGroups')} form="ai-key-edit" busy={editBusy} oncancel={() => (editOpen = false)} cancelLabel={t('settings.ai.keepIt')} />{/snippet}
 	</Sheet>
 
-	<Sheet bind:open={revokeOpen} size="sm" title={revoking ? t('settings.ai.revokeName', { name: revoking.label }) : t('settings.ai.revoke')} description={t('settings.ai.revokeDesc')}>
-		<div class="confirm-actions">
-			<Button variant="plain" type="button" onclick={() => (revokeOpen = false)}>{t('settings.ai.keepIt')}</Button>
-			<Button variant="destructive" type="button" disabled={revokeBusy} onclick={() => revoking && void revoke(revoking)}>{t('settings.ai.revoke')}</Button>
-		</div>
+	<Sheet bind:open={revokeOpen} size="sm" title={revoking ? t('settings.ai.revokeName', { name: revoking.label }) : t('settings.ai.revoke')}>
+		<p class="hint">{t('settings.ai.revokeDesc')}</p>
+		{#snippet footer()}<FormActions oncancel={() => (revokeOpen = false)} cancelLabel={t('settings.ai.keepIt')}>{#snippet primary()}<Button variant="destructive" type="button" disabled={revokeBusy} onclick={() => revoking && void revoke(revoking)}>{t('settings.ai.revoke')}</Button>{/snippet}</FormActions>{/snippet}
 	</Sheet>
 {/if}
 
@@ -351,13 +347,6 @@
 		gap: var(--s-2);
 		flex-wrap: wrap;
 		margin-top: var(--s-2);
-	}
-	.confirm-actions {
-		display: flex;
-		justify-content: flex-end;
-		flex-wrap: wrap;
-		gap: 8px;
-		margin-top: 6px;
 	}
 	/* AI address card: no divider between a label and its value. */
 	:global(#ai-connect > .body) { gap: 8px !important; padding-top: 16px !important; padding-bottom: 18px !important; }

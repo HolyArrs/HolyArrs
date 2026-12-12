@@ -7,6 +7,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import Menu from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import { OwnTraits } from '#lib/downloads/index.ts';
@@ -163,8 +164,7 @@
 		{/if}
 	</form>
 	{#snippet footer()}
-		<Button variant="plain" onclick={() => (removeOpen = false)}>{t('settings.pickRules.cancel')}</Button>
-		<Button variant="destructive" type="submit" form="remove-rules" busy={removeBusy}>{t('settings.pickRules.remove')}</Button>
+		<FormActions save={t('settings.pickRules.remove')} danger form="remove-rules" busy={removeBusy} oncancel={() => (removeOpen = false)} cancelLabel={t('settings.pickRules.cancel')} />
 	{/snippet}
 </Sheet>
 

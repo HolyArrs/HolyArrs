@@ -3,6 +3,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
+	import FormActions from '#lib/ui/FormActions.svelte';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
@@ -405,10 +406,7 @@
 						<label class="sr-only" for="pw-again">{t('accounts.account.confirmPasswordLabel')}</label>
 						<input id="pw-again" class="input" type="password" placeholder={t('accounts.account.confirmPasswordLabel')} bind:value={again} autocomplete="new-password" />
 						{#if pwError}<p class="form-error" role="alert">{pwError}</p>{/if}
-						<div class="row acts">
-							<Button variant="primary" type="submit" disabled={pwBusy || !next} busy={pwBusy}>{session.s.hasPassword ? t('accounts.account.changePasswordLabel') : t('accounts.account.setPasswordLabel')}</Button>
-							<Button variant="plain" type="button" onclick={() => (pwOpen = false)}>{t('accounts.signin.cancel')}</Button>
-						</div>
+						<FormActions save={session.s.hasPassword ? t('accounts.account.changePasswordLabel') : t('accounts.account.setPasswordLabel')} disabled={!next} busy={pwBusy} oncancel={() => (pwOpen = false)} cancelLabel={t('accounts.signin.cancel')} />
 						<span class="hint">{session.s.hasPassword ? t('accounts.account.signsOut') : t('accounts.account.keepsWorking', { method: authMethodWord(session.s.authMethod) })}</span>
 					</form>
 				</Confirm>
@@ -624,7 +622,6 @@
 	.dn .input { flex: 1 1 200px; min-width: 0; }
 	/* One input height across My account, the Settings size. */
 	.acct :global(.input:not(textarea)) { height: 40px; min-height: 40px; padding-block: 0; }
-	.acts { gap: 8px; flex-wrap: wrap; align-items: center; }
 	.pw { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 	.pw { width: min(100%, 360px); }
 	.rows { display: contents; }
