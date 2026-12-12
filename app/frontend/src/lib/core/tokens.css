@@ -68,8 +68,21 @@
   --gutter: clamp(16px, 3vw, 40px);
   --shelf-gap: 16px;
 
-  /* Shape. */
-  --r-sm: 6px; --r-btn: 10px; --r-card: 12px; --r-panel: 16px; --r-modal: 20px; --r-pill: 999px;
+  /* Shape. --radius-scale rounds every corner at once (1 = today's look);
+     --border-w is the hairline width; --shadow-style is a hook a theme can set
+     (soft today, nothing reads it yet). */
+  --radius-scale: 1;
+  --r-sm: calc(6px * var(--radius-scale)); --r-btn: calc(10px * var(--radius-scale)); --r-card: calc(12px * var(--radius-scale));
+  --r-panel: calc(16px * var(--radius-scale)); --r-modal: calc(20px * var(--radius-scale)); --r-pill: 999px;
+  --border-w: 1px;
+  --shadow-style: soft;
+
+  /* Effect hooks: data-glass and data-glow on <html> flip these; nothing uses them yet. */
+  --glass: 0;
+  --glow: 0;
+
+  /* Pixel fonts need air: see [data-font-pixel] below. */
+  --pixel-tracking: .16em;
 
   /* Layout. */
   --tap: 44px;
@@ -118,7 +131,13 @@
   }
 }
 
-/* Light (default). Also usable on any element with data-theme="light". */
+/* Light (default). Also usable on any element with data-theme="light".
+   The public palette, per mode: bg, surface-1/2/3, line, line-strong, text,
+   text-muted, text-faint, accent, accent-text, ok, wait, fail, info, scrim.
+   Every other colour points at one of these where it is the same value.
+   Shades and tints stay literal: color-mix() lands on the same numbers but
+   reports them as color(srgb …) instead of rgb(), so a later theme engine
+   swaps them in one go rather than changing how today's look computes. */
 :root, [data-theme='light'] {
   --bg: #ffffff;
   --sidebar-bg: rgb(246 246 247 / 86%);
@@ -147,7 +166,7 @@
   --shadow-lift: 0 2px 4px rgb(0 0 0 / 8%), 0 12px 28px rgb(0 0 0 / 14%);
   --shadow-modal: 0 24px 64px rgb(0 0 0 / 24%);
   --ring-dark: 0 0 0 0 transparent;
-  --seg-thumb: #ffffff;
+  --seg-thumb: var(--surface-1);
   /* A control that is off fades enough to read as off, but stays more readable than the old fade. */
   --disabled-opacity: .6;
   color-scheme: light;
@@ -158,7 +177,7 @@
   :root:not([data-theme='light']) {
     --bg: #0b0b0c;
     --sidebar-bg: rgb(22 22 24 / 86%);
-    --sidebar-solid: #161618;
+    --sidebar-solid: var(--surface-1);
     --surface-1: #161618;
     --surface-2: #1e1e21;
     --surface-3: #2a2a2e;
@@ -169,7 +188,7 @@
     --text-faint: #7c7c80;
     --accent: #ff453a;
     --accent-soft: rgb(255 69 58 / 16%);
-    --accent-text: #ff453a;
+    --accent-text: var(--accent);
     --accent-fill: #d42d24;
     --accent-fill-hover: #c42a21;
     --text-on-red: #ffffff;
@@ -177,7 +196,7 @@
     --ok-fill: #1f7a35;
     --ok-fill-hover: #1a6e2e;
     --ok: #30d158; --wait: #ffb340; --fail: #ff6961; --info: #409cff;
-  --ok-text: #30d158; --wait-text: #ffb340; --fail-text: #ff6961; --info-text: #409cff;
+  --ok-text: var(--ok); --wait-text: var(--wait); --fail-text: var(--fail); --info-text: var(--info);
     --scrim: rgb(0 0 0 / 60%);
     --ring-dark: 0 0 0 1px var(--line);
   --seg-thumb: #5a5a5f;
@@ -192,7 +211,7 @@
 :root[data-theme='dark'], [data-theme='dark'] {
   --bg: #0b0b0c;
   --sidebar-bg: rgb(22 22 24 / 86%);
-  --sidebar-solid: #161618;
+  --sidebar-solid: var(--surface-1);
   --surface-1: #161618;
   --surface-2: #1e1e21;
   --surface-3: #2a2a2e;
@@ -203,7 +222,7 @@
   --text-faint: #7c7c80;
   --accent: #ff453a;
   --accent-soft: rgb(255 69 58 / 16%);
-  --accent-text: #ff453a;
+  --accent-text: var(--accent);
   --accent-fill: #d42d24;
   --accent-fill-hover: #c42a21;
   --text-on-red: #ffffff;
@@ -211,7 +230,7 @@
   --ok-fill: #1f7a35;
   --ok-fill-hover: #1a6e2e;
   --ok: #30d158; --wait: #ffb340; --fail: #ff6961; --info: #409cff;
-  --ok-text: #30d158; --wait-text: #ffb340; --fail-text: #ff6961; --info-text: #409cff;
+  --ok-text: var(--ok); --wait-text: var(--wait); --fail-text: var(--fail); --info-text: var(--info);
   --scrim: rgb(0 0 0 / 60%);
   --ring-dark: 0 0 0 1px var(--line);
   --seg-thumb: #5a5a5f;
@@ -240,6 +259,13 @@
 @media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { --sk-hi-mix: 8%; } }
 :root[data-theme='dark'], [data-theme='dark'] { --sk-hi-mix: 8%; }
 [data-theme='light'] { --sk-hi-mix: 10%; }
+
+/* Effect hooks (theme engine): set on <html>, read by nothing yet. */
+:root[data-glass] { --glass: 1; }
+:root[data-glow] { --glow: 1; }
+
+/* A pixel font is never set tight: the tracking is forced here, not by a theme. */
+[data-font-pixel], [data-font-pixel] * { letter-spacing: var(--pixel-tracking) !important; word-spacing: .2em; }
 
 /* Silhouette (lib/ui/sk): every placeholder shares one sweep. The gradient is
    fixed to the viewport, so all tiles light up together as one band. It is in
