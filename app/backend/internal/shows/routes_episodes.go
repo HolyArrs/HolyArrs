@@ -13,6 +13,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 )
 
 // EpisodeSlot is one episode in one Version.
@@ -183,8 +184,15 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 			webserver.Internal(w, "api", err)
 			return
 		}
+		shown := make([]*mediafiles.File, len(fs))
 		for i := range fs {
-			files[fs[i].ID] = &fs[i]
+			files[fs[i].ID], shown[i] = &fs[i], &fs[i]
+		}
+		if wantFiles {
+			if err := subtitles.AddBeside(r.Context(), db, shown...); err != nil {
+				webserver.Internal(w, "api", err)
+				return
+			}
 		}
 	}
 	score := slotScorer(r.Context(), db, t, vs)
