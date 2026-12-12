@@ -1,4 +1,7 @@
 <script lang="ts">
+	import Embed from '../(home)/Embed.svelte';
+	import Schedules from '../schedules/+page.svelte';
+	import Storage from '../storage/+page.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Field from '#lib/ui/Field.svelte';
@@ -197,6 +200,12 @@
 		<SaveBar {dirty} form="health-form" {saving} ondiscard={() => (settings = JSON.parse(saved))} />
 	{/if}
 {/if}
+
+<!-- Maintenance also holds the job timers and the storage settings, each under its own heading. -->
+<Embed>
+	<Schedules />
+	{#if session.can('owner')}<Storage />{/if}
+</Embed>
 
 <style>
 	/* One grid for every result: name and message, then the status in a fixed column, then the time. */

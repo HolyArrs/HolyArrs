@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { embedded } from '#lib/ui/embedded.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -12,6 +13,8 @@
 	import { bytes } from '#lib/core/format.ts';
 	import { COLORS, percent, slices, type PartId, type StoragePart, type StorageReport } from '#lib/storage/index.ts';
 
+	// Shown inside Maintenance, this page leaves the tab title to it.
+	const inner = embedded();
 	let report = $state<StorageReport | null>(null);
 	let error = $state('');
 	let busy = $state('');
@@ -83,7 +86,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.storage.title')} · HolyArrs</title></svelte:head>
+<svelte:head>{#if !inner}<title>{t('settings.storage.title')} · HolyArrs</title>{/if}</svelte:head>
 
 <PageHeader title={t('settings.storage.title')} subtitle={t('settings.storage.subtitle')} />
 

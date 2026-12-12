@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { embedded } from '#lib/ui/embedded.ts';
 	import Words from '#lib/ui/Words.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
@@ -17,6 +18,8 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { ago, dateTime, duration } from '#lib/core/format.ts';
 
+	// Shown inside Maintenance, this page leaves the tab title to it.
+	const inner = embedded();
 	let rows = $state<ScheduleRow[] | null>(null);
 	let loops = $state<LoopRow[]>([]);
 	let safeMode = $state(false);
@@ -146,7 +149,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('settings.schedules.title')} · HolyArrs</title></svelte:head>
+<svelte:head>{#if !inner}<title>{t('settings.schedules.title')} · HolyArrs</title>{/if}</svelte:head>
 
 <PageHeader title={t('core.settings.schedules.label')} />
 

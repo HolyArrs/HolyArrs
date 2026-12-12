@@ -80,11 +80,11 @@ export const sections: Section[] = [
 
 	{ href: '/settings/parts', group: 'system', tint: 'graphite', get label() { return t('core.settings.parts.label'); }, icon: 'grid', get about() { return t('core.settings.parts.about'); }, need: 'users' },
 	{ href: '/settings/backups', group: 'system', tint: 'blue', get label() { return t('core.settings.backups.label'); }, icon: 'archive', get about() { return t('core.settings.backups.about'); } },
-	{ href: '/settings/this-app', group: 'system', tint: 'gray', get label() { return t('core.settings.thisApp.label'); }, icon: 'info', get about() { return t('core.settings.thisApp.about'); } },
 	{ href: '/settings/danger', group: 'system', tint: 'red', get label() { return t('core.settings.danger.label'); }, icon: 'alert', get about() { return t('core.settings.danger.about'); }, need: 'users' },
+	{ href: '/settings/this-app', group: 'system', tint: 'gray', get label() { return t('core.settings.thisApp.label'); }, icon: 'info', get about() { return t('core.settings.thisApp.about'); } },
 	{ href: '/settings/health', group: 'system', tint: 'green', get label() { return t('core.settings.health.label'); }, icon: 'check', get about() { return t('core.settings.health.about'); } },
-	{ href: '/settings/schedules', group: 'system', tint: 'orange', get label() { return t('core.settings.schedules.label'); }, icon: 'clock', get about() { return t('core.settings.schedules.about'); } },
-	{ href: '/settings/storage', group: 'system', tint: 'blue', get label() { return t('core.settings.storage.label'); }, icon: 'gauge', get about() { return t('core.settings.storage.about'); }, need: 'owner' },
+	{ href: '/settings/schedules', group: 'system', hidden: true, tint: 'orange', get label() { return t('core.settings.schedules.label'); }, icon: 'clock', get about() { return t('core.settings.schedules.about'); } },
+	{ href: '/settings/storage', group: 'system', hidden: true, tint: 'blue', get label() { return t('core.settings.storage.label'); }, icon: 'gauge', get about() { return t('core.settings.storage.about'); }, need: 'owner' },
 
 	{ href: '/settings/account', group: 'profile', tint: 'gray', get label() { return t('core.settings.account.label'); }, icon: 'user', get about() { return t('core.settings.account.about'); }, need: 'self' },
 	{ href: '/settings/security', group: 'profile', tint: 'graphite', get label() { return t('core.settings.security.label'); }, icon: 'shield', get about() { return t('core.settings.security.about'); }, need: 'self' },
