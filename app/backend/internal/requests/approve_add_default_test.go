@@ -15,10 +15,15 @@ func TestApproveFallsBackToAddDefaultFolder(t *testing.T) {
 	ctx := context.Background()
 	movies, shows := personFolder(t, r, "movie", "Default movies"), personFolder(t, r, "show", "Default shows")
 	asked := personFolder(t, r, "movie", "Request movies")
-	defs := library.TitleDefaults{Movie: library.KindDefaults{LibraryFolderID: movies}, Show: library.KindDefaults{LibraryFolderID: shows}}
-	if err := library.SetTitleDefaults(ctx, r.st, defs, []string{"movie_library_folder_id", "show_library_folder_id"}, domain.System); err != nil {
+	var rules int64
+	if err := r.st.Read().QueryRow("SELECT id FROM pick_rules WHERE name != '4K' ORDER BY id DESC LIMIT 1").Scan(&rules); err != nil {
 		t.Fatal(err)
 	}
+	defs := library.TitleDefaults{Movie: library.KindDefaults{LibraryFolderID: movies, PickRulesID: rules}, Show: library.KindDefaults{LibraryFolderID: shows}}
+	if err := library.SetTitleDefaults(ctx, r.st, defs, []string{"movie_library_folder_id", "movie_pick_rules_id", "show_library_folder_id"}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var lastRules int64
 	folderOf := func(res Result, err error) int64 {
 		t.Helper()
 		if err != nil {
@@ -28,10 +33,12 @@ func TestApproveFallsBackToAddDefaultFolder(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		return copies(t, r, *a.TitleID)[0].folder
+		c := copies(t, r, *a.TitleID)[0]
+		lastRules = c.rules
+		return c.folder
 	}
-	if f := folderOf(r.svc.Ask(ctx, r.ana, "900002")); f != movies {
-		t.Fatalf("movie in folder %d, want add default %d", f, movies)
+	if f := folderOf(r.svc.Ask(ctx, r.ana, "900002")); f != movies || lastRules != rules {
+		t.Fatalf("movie in folder %d rules %d, want add defaults %d / %d", f, lastRules, movies, rules)
 	}
 	if f := folderOf(r.svc.AskShow(ctx, r.ana, "tmdb:100", nil)); f != shows {
 		t.Fatalf("show in folder %d, want add default %d", f, shows)

@@ -399,8 +399,8 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	return tid, false, err
 }
 
-// withAddDefaults fills a movie or show request folder left at 0 with the
-// saved Movies and TV default, while that folder can still be used. A 4K
+// withAddDefaults fills a movie or show request folder or Pick rules left
+// at 0 with the saved Movies and TV default, while it can still be used. A 4K
 // ask is left alone: the default would take it from a 4K storage group.
 func (s *Service) withAddDefaults(ctx context.Context, a domain.Ask, set Settings) (Settings, error) {
 	if a.FourK {
@@ -416,6 +416,12 @@ func (s *Service) withAddDefaults(ctx context.Context, a domain.Ask, set Setting
 	}
 	if set.ShowLibraryFolderID == 0 && library.UsableDefault(ctx, db, "library_folders", "show", d.Show.LibraryFolderID) {
 		set.ShowLibraryFolderID = d.Show.LibraryFolderID
+	}
+	if set.PickRulesID == 0 && library.UsableDefault(ctx, db, "pick_rules", "movie", d.Movie.PickRulesID) {
+		set.PickRulesID = d.Movie.PickRulesID
+	}
+	if set.ShowPickRulesID == 0 && library.UsableDefault(ctx, db, "pick_rules", "show", d.Show.PickRulesID) {
+		set.ShowPickRulesID = d.Show.PickRulesID
 	}
 	return set, nil
 }
