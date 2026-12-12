@@ -43,6 +43,44 @@ export const resultKey = (entry: SettingEntry): string => entry.id ?? `${entry.h
 /** The words a person might type for it, in their language. */
 export const entryWords = (entry: SettingEntry): string => (entry.id ? said(`${entry.id}.words`, entry.words ?? '') : (entry.words ?? ''));
 
+/** Words from the old apps (Sonarr, Radarr, Prowlarr, Bazarr, Seerr) for each page, so a page is found by the name people know it by. */
+export const pageWords: Record<string, string> = {
+	'/settings/naming': 'media management file naming rename episode format',
+	'/settings/library-folders': 'root folders media management',
+	'/settings/tmdb': 'metadata nfo images posters',
+	'/settings/subtitles': 'bazarr subtitle providers languages profiles',
+	'/settings/cleanup': 'maintainerr delete watched',
+	'/settings/sources': 'indexers prowlarr jackett trackers search sites',
+	'/settings/downloaders': 'download clients qbittorrent sabnzbd nzbget transmission deluge',
+	'/settings/download-handling': 'completed download handling failed download handling remote path mappings',
+	'/settings/pick-rules': 'quality profiles custom formats cutoff delay profiles release profiles quality definitions',
+	'/settings/search': 'missing search rss sync cutoff unmet',
+	'/settings/users': 'users permissions roles',
+	'/settings/requests': 'request limits quotas auto approve',
+	'/settings/sign-in': 'authentication security 2fa sso',
+	'/settings/remote-access': 'tailscale vpn',
+	'/settings/media-servers': 'connect plex jellyfin emby',
+	'/settings/outside-lists': 'import lists trakt',
+	'/settings/request-apps': 'overseerr jellyseerr ombi seerr',
+	'/settings/move': 'migrate sonarr radarr lidarr',
+	'/settings/api': 'api key general',
+	'/settings/download-apps': 'prowlarr jackett apps',
+	'/settings/alerts': 'connect notifications webhooks',
+	'/settings/email': 'smtp mail',
+	'/settings/parts': 'general media types',
+	'/settings/backups': 'backup restore',
+	'/settings/danger': 'updates update restart shutdown',
+	'/settings/this-app': 'general host port url base proxy',
+	'/settings/health': 'system status health tasks',
+	'/settings/schedules': 'tasks scheduled jobs',
+	'/settings/storage': 'disk space',
+	'/settings/appearance': 'ui theme language',
+	'/settings/account': 'profile password'
+};
+
+/** Pages shown inside Maintenance: search opens Maintenance at their heading. */
+export const inMaintenance: Record<string, string> = { '/settings/schedules': 'jobs', '/settings/storage': 'storage' };
+
 export const settingIndex: SettingEntry[] = [
 	e('/settings/appearance', 'theme', 'Theme', 'appearance light dark automatic mode colours colors night'),
 	e('/settings/appearance', 'look', 'Look', 'minimal plain simple calm no photos no glow autoplay'),
@@ -52,7 +90,6 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/appearance', 'discreet-signin', 'Discreet sign-in', 'plain login hide posters artwork logo remembered accounts privacy'),
 	e('/settings/appearance', 'row-titles-card', 'Explore row titles', 'explore rows titles names layers taste'),
 	e('/settings/appearance', 'ratings', 'Ratings', 'ratings scores imdb rotten tomatoes critics audience metacritic letterboxd trakt tmdb'),
-	e('/settings/storage', 'storage-chart', 'Storage', 'disk space data folder database artwork metadata cache chart limit clear wipe clean up shrink size'),
 	e('/settings/this-app', 'storage-card', 'Storage', 'paths config folder disk free space where things are stored', true),
 	e('/settings/this-app', 'count-install', 'Count this install', 'install count country privacy metadata server', true),
 	e('/settings/this-app', 'picture-storage', 'Picture storage', 'picture cache artwork posters covers gb', true),
@@ -61,7 +98,6 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/parts', 'parts-card', 'Turn parts on or off', 'parts movies shows music subtitles wishlist switch off disable enable'),
 	e('/settings/parts', 'stages-card', 'Pause or restart a stage', 'stages background work stuck restart pause resume'),
 	e('/settings/parts', 'links-card', 'Reconnect a linked app', 'reconnect downloader test source media server subtitle site'),
-	e('/settings/schedules', '', 'Schedules', 'timer every run now how often refresh jobs tasks interval'),
 
 	e('/settings/library-folders', '', 'Library folders', 'root folder path movies folder shows folder music folder where files live add folder'),
 	{
@@ -222,13 +258,14 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/backups', 'backup-key', 'Master key', 'master key kit encryption secrets restore another server'),
 	e('/settings/backups', 'backup-often', 'How often backups are made', 'backup schedule'),
 	e('/settings/backups', 'backup-list', 'Restore from a backup', 'restore backup download delete'),
-	e('/settings/logs', 'lg-level', 'Logs', 'log level errors warnings debug download log'),
+	e('/settings/logs', '', 'Logs', 'status log level errors warnings debug download log files trace'),
 	e('/settings/health', 'health-checks-card', 'Health check results', 'health checks problems check again'),
 	e('/settings/health', 'hs-every', 'Check health every', 'health minutes interval', true),
 	e('/settings/health', 'hs-guard', 'Alert after this many runs in a row', 'health flap', true),
 	e('/settings/health', 'hs-low', 'Warn when free space is under', 'free space low disk MB', true),
 	e('/settings/health', 'hs-days', 'Check for a newer HolyArrs', 'update check daily every days'),
 	e('/settings/health', 'hs-upd', 'Release feed', 'update feed url', true),
+	e('/settings/health', 'hs-pre', 'Update channel', 'update channel beta prerelease preview develop nightly branch test builds'),
 	e('/settings/danger', 'danger-card', 'Restart or shut down HolyArrs', 'restart reboot shutdown safe mode stop danger'),
 
 	e('/settings/account', 'pw-current', 'Change my password', 'password my account change'),

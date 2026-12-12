@@ -193,7 +193,7 @@
 						<input id="hs-upd" class="input mono" bind:value={settings!.update_check_url} placeholder={settings!.update_check_default} autocomplete="off" />
 					</Field>
 					<label class="checkline"><input type="checkbox" bind:checked={settings!.update_check_local} /> {t('settings.health.feedLocal')}</label>
-					<label class="checkline"><input type="checkbox" bind:checked={settings!.update_prerelease} /> {t('settings.health.prerelease')}</label>
+					<label class="checkline"><input id="hs-pre" type="checkbox" bind:checked={settings!.update_prerelease} /> {t('settings.health.prerelease')}</label>
 				{/snippet}
 			</SettingsCard>
 		</form>
@@ -203,8 +203,8 @@
 
 <!-- Maintenance also holds the job timers and the storage settings, each under its own heading. -->
 <Embed>
-	<Schedules />
-	{#if session.can('owner')}<Storage />{/if}
+	<div id="jobs" tabindex="-1"><Schedules /></div>
+	{#if session.can('owner')}<div id="storage" tabindex="-1"><Storage /></div>{/if}
 </Embed>
 
 <style>

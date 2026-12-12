@@ -6,7 +6,7 @@
 	import SettingsTile from '#lib/ui/SettingsTile.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import { entryLabel, resultKey, searchSettings, settingIndex, type SettingEntry } from './(home)/settings-search.ts';
+	import { entryLabel, inMaintenance, pageWords, resultKey, searchSettings, settingIndex, type SettingEntry } from './(home)/settings-search.ts';
 	import GroupArt from './(home)/GroupArt.svelte';
 	import { homeArt } from './(home)/art.svelte.ts';
 	import { cancelOpen, push, settingsNav, zoomBack, zoomOpen, clearFlight } from './(home)/zoom.ts';
@@ -30,7 +30,7 @@
 	const groupLabel = (href: string) => allGroups.find((g) => g.id === sectionOf(href)?.group)?.label ?? '';
 
 	// Pages are results too, so "subtitles" finds the page as well as its fields.
-	const index = $derived<SettingEntry[]>([...groups.map((g) => ({ label: g.group.label, href: groupPath(g.group.id), anchor: '', words: g.group.about })), ...sections.map((s) => ({ label: s.label, href: s.href, anchor: '', words: s.about })), ...settingIndex.filter((entry) => !entry.need || session.can(entry.need))]);
+	const index = $derived<SettingEntry[]>([...groups.map((g) => ({ label: g.group.label, href: groupPath(g.group.id), anchor: '', words: g.group.about })), ...sections.map((s) => ({ label: s.label, href: inMaintenance[s.href] ? '/settings/health' : s.href, anchor: inMaintenance[s.href] ?? '', words: `${s.about} ${pageWords[s.href] ?? ''}` })), ...settingIndex.filter((entry) => !entry.need || session.can(entry.need))]);
 
 	// The top bar's "Search settings" (or the field below on a phone) hands over ?q= too.
 	const q0 = page.url.searchParams.get('q');
