@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "ရှင်းလင်းရေး စည်းမျဉ်းများ လုပ်ဆောင်ရန်",
 	"server.health.search-for-missing": "ပျောက်နေသည်များကို ရှာရန်",
 	"server.health.try-held-releases-again": "ဆိုင်းထားသော ထုတ်ဝေမှုများ ထပ်ကြိုးစားရန်",
-	"server.health.undo-import": "Import ပြန်ဖျက်ရန်"
+	"server.health.undo-import": "Import ပြန်ဖျက်ရန်",
+	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} ရပ်တန့်သွားပြီး ထိုအချိန်မှစ၍ ရှေ့မဆက်ခဲ့ပါ"
 }

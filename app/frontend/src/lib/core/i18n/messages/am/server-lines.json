@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "የማጽጃ ደንቦችን አስኪድ",
 	"server.health.search-for-missing": "የጎደሉትን ፈልግ",
 	"server.health.try-held-releases-again": "የተያዙ ልቀቶችን እንደገና ሞክር",
-	"server.health.undo-import": "ማስገባትን ቀልብስ"
+	"server.health.undo-import": "ማስገባትን ቀልብስ",
+	"server.health.the-downloader-stalled-and-has-not": "አውራጁ {name} ቆሟል እና ከዚያ ወዲህ አልተንቀሳቀሰም"
 }

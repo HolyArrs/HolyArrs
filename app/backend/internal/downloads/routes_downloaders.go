@@ -135,9 +135,12 @@ func (a *Web) listDownloaders(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	rows.Close()
+	stalled, _, _ := StalledDownloaders(ctx, db, time.Now()) // no answer leaves the health as it is
 	out := []DownloaderView{}
 	for _, d := range dls {
-		out = append(out, downloaderView(d, counts[d.ID]))
+		v := downloaderView(d, counts[d.ID])
+		v.Health = StalledHealth(v.Health, stalled[d.ID])
+		out = append(out, v)
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"downloaders": out})
 }

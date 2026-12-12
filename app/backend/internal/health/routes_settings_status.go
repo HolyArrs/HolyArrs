@@ -197,6 +197,9 @@ func SettingsStatus(in StatusInput) StatusAnswer {
 			if d.State == "not_answering" || d.State == "sign_in_refused" {
 				add(StatusItem{"copies", "/settings/downloaders", "The Downloader " + d.Name + " is not answering", "error"}, "downloader:"+d.Name)
 			}
+			if d.State == "stalled" {
+				add(StatusItem{"copies", "/settings/downloaders", "The Downloader " + d.Name + " stalled and has not moved since", "warning"}, "downloader:"+d.Name)
+			}
 		}
 	}
 	a.MetadataUp = in.MetadataUp == nil || *in.MetadataUp
@@ -433,9 +436,10 @@ func (a *StatusHandlers) statusInput(ctx context.Context, now time.Time) (Status
 	if err != nil {
 		return in, err
 	}
+	stalled, _, _ := downloads.StalledDownloaders(ctx, db, now) // no answer leaves the health as it is
 	in.Downloaders = []NamedState{}
 	for _, d := range dls {
-		in.Downloaders = append(in.Downloaders, NamedState{d.Name, downloads.HealthOf(d, now).State})
+		in.Downloaders = append(in.Downloaders, NamedState{d.Name, downloads.StalledHealth(downloads.HealthOf(d, now), stalled[d.ID]).State})
 	}
 	if a.NewestBackup != nil {
 		if newest, ok := a.NewestBackup(); ok {

@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Executar regras de limpeza",
 	"server.health.search-for-missing": "Buscar ausentes",
 	"server.health.try-held-releases-again": "Tentar Lançamentos em espera de novo",
-	"server.health.undo-import": "Desfazer importação"
+	"server.health.undo-import": "Desfazer importação",
+	"server.health.the-downloader-stalled-and-has-not": "O gerenciador de downloads {name} travou e não avançou desde então"
 }

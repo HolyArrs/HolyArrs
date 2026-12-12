@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Ekzekuto rregullat e pastrimit",
 	"server.health.search-for-missing": "Kërko ato që mungojnë",
 	"server.health.try-held-releases-again": "Riprovo Daljet e mbajtura",
-	"server.health.undo-import": "Zhbëj importin"
+	"server.health.undo-import": "Zhbëj importin",
+	"server.health.the-downloader-stalled-and-has-not": "Shkarkuesi {name} ngeci dhe që atëherë nuk ka lëvizur"
 }

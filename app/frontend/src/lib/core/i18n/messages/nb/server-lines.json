@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Kjør opprydningsregler",
 	"server.health.search-for-missing": "Søk etter manglende",
 	"server.health.try-held-releases-again": "Prøv tilbakeholdte utgivelser igjen",
-	"server.health.undo-import": "Angre import"
+	"server.health.undo-import": "Angre import",
+	"server.health.the-downloader-stalled-and-has-not": "Nedlasteren {name} stoppet opp og har ikke kommet videre siden"
 }

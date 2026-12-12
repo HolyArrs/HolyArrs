@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Takarítási szabályok futtatása",
 	"server.health.search-for-missing": "Hiányzók keresése",
 	"server.health.try-held-releases-again": "Visszatartott release-ek újrapróbálása",
-	"server.health.undo-import": "Importálás visszavonása"
+	"server.health.undo-import": "Importálás visszavonása",
+	"server.health.the-downloader-stalled-and-has-not": "A(z) {name} Letöltő elakadt, és azóta nem haladt"
 }

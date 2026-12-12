@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "გასუფთავების წესების გაშვება",
 	"server.health.search-for-missing": "აკლებულის ძებნა",
 	"server.health.try-held-releases-again": "შეჩერებული გამოშვებების ხელახლა ცდა",
-	"server.health.undo-import": "იმპორტის გაუქმება"
+	"server.health.undo-import": "იმპორტის გაუქმება",
+	"server.health.the-downloader-stalled-and-has-not": "ჩამომტვირთველი {name} გაჩერდა და მას შემდეგ არ წასულა წინ"
 }

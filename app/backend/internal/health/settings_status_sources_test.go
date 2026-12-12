@@ -37,3 +37,13 @@ func TestSettingsStatusStrandedTitles(t *testing.T) {
 		t.Fatalf("said with no Sources: %+v", a.Items)
 	}
 }
+
+// #2046: a Downloader that stalled and moved no byte since is a warning, not Working.
+func TestSettingsStatusStalledDownloader(t *testing.T) {
+	t.Parallel()
+	a := SettingsStatus(StatusInput{Downloaders: []NamedState{{"Vpn", "stalled"}, {"Ok", "working"}}, Now: time.Date(2026, 12, 12, 12, 0, 0, 0, time.UTC)})
+	want := []StatusItem{{"copies", "/settings/downloaders", "The Downloader Vpn stalled and has not moved since", "warning"}}
+	if !slices.Equal(a.Items, want) {
+		t.Fatalf("got  %+v\nwant %+v", a.Items, want)
+	}
+}

@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"strings"
 	"testing"
 	"time"
 
@@ -71,6 +72,13 @@ func TestDeadRoutes(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	// The health line says Stalled for a, not Working; b still works.
+	if h := StalledHealth(HealthOf(a, now), st[a.ID]); h.State != "stalled" || h.Label != "Stalled" {
+		t.Fatalf("health of the stalled one: %+v", h)
+	}
+	if h := StalledHealth(HealthOf(b, now), st[b.ID]); h.State != "working" {
+		t.Fatalf("health of the working one: %+v", h)
+	}
 	if got := stalledLast([]domain.Downloader{a, b}, st); got[0].ID != b.ID || got[1].ID != a.ID {
 		t.Fatalf("order: %d, %d; want the working one first", got[0].ID, got[1].ID)
 	}
@@ -105,5 +113,22 @@ func TestDeadRoutesOldStall(t *testing.T) {
 	}
 	if d, err := (&Manager{Store: s}).DeadRoutes(ctx, time.Now()); err != nil || len(d) != 0 {
 		t.Fatalf("old stall: %v %v", d, err)
+	}
+}
+
+// A health that already says more (paused, resting, not answering) is kept.
+func TestStalledHealthKeepsOtherStates(t *testing.T) {
+	now := time.Now()
+	until := now.Add(time.Hour)
+	if h := StalledHealth(HealthView{State: "working", Label: "Working"}, time.Time{}); h.State != "working" {
+		t.Fatalf("no stall: %+v", h)
+	}
+	for _, st := range []string{"paused", "resting", "not_answering", "sign_in_refused"} {
+		if h := StalledHealth(HealthView{State: st}, until); h.State != st {
+			t.Fatalf("%s became %+v", st, h)
+		}
+	}
+	if h := StalledHealth(HealthView{State: "working"}, until); !strings.Contains(h.Text, until.UTC().Format("15:04 UTC")) {
+		t.Fatalf("text: %q", h.Text)
 	}
 }

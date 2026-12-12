@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Təmizləmə qaydalarını işlət",
 	"server.health.search-for-missing": "Çatışmayanları axtar",
 	"server.health.try-held-releases-again": "Saxlanılan buraxılışları yenidən sına",
-	"server.health.undo-import": "İdxalı geri al"
+	"server.health.undo-import": "İdxalı geri al",
+	"server.health.the-downloader-stalled-and-has-not": "{name} Endiricisi ilişib və o vaxtdan irəliləməyib"
 }

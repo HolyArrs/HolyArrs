@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Покрени правила чишћења",
 	"server.health.search-for-missing": "Тражи оно што недостаје",
 	"server.health.try-held-releases-again": "Поново покушај задржана издања",
-	"server.health.undo-import": "Поништи увоз"
+	"server.health.undo-import": "Поништи увоз",
+	"server.health.the-downloader-stalled-and-has-not": "Преузимач {name} је запео и од тада се није померио"
 }

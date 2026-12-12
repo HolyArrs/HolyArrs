@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Qalisa imithetho yokuhlanza",
 	"server.health.search-for-missing": "Sesha okungekho",
 	"server.health.try-held-releases-again": "Zama futhi Okukhishwayo okubanjiwe",
-	"server.health.undo-import": "Hlehlisa ukungenisa"
+	"server.health.undo-import": "Hlehlisa ukungenisa",
+	"server.health.the-downloader-stalled-and-has-not": "I-Downloader {name} ibambekile futhi ayikaze inyakaze kusukela lapho"
 }

@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "Executar regras de limpeza",
 	"server.health.search-for-missing": "Buscar o que falta",
 	"server.health.try-held-releases-again": "Reintentar lanzamentos retidos",
-	"server.health.undo-import": "Desfacer importación"
+	"server.health.undo-import": "Desfacer importación",
+	"server.health.the-downloader-stalled-and-has-not": "O Descargador {name} quedou parado e non avanzou desde entón"
 }

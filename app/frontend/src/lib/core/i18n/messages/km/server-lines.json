@@ -2578,5 +2578,6 @@
 	"server.health.run-clean-up-rules": "ដំណើរការច្បាប់សម្អាត",
 	"server.health.search-for-missing": "ស្វែងរកអ្វីដែលខ្វះ",
 	"server.health.try-held-releases-again": "សាកល្បងការចេញផ្សាយដែលបានទុកម្ដងទៀត",
-	"server.health.undo-import": "មិនធ្វើការនាំចូលវិញ"
+	"server.health.undo-import": "មិនធ្វើការនាំចូលវិញ",
+	"server.health.the-downloader-stalled-and-has-not": "កម្មវិធីទាញយក {name} បានជាប់គាំង ហើយមិនបានដើរទៅមុខទៀតទេចាប់តាំងពីពេលនោះ"
 }
