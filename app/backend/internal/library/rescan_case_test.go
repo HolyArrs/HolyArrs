@@ -1,0 +1,130 @@
+package library
+
+import (
+	"context"
+	"os"
+	"path"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+)
+
+func skipUnlessCaseSensitive(t *testing.T) {
+	t.Helper()
+	dir := t.TempDir()
+	if err := os.WriteFile(filepath.Join(dir, "a"), nil, 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := os.Stat(filepath.Join(dir, "A")); err == nil {
+		t.Skip("case-insensitive filesystem")
+	}
+}
+
+// A file whose name on disk differs from the recorded one only in letter
+// case is the same file (#2057): a rescan follows it instead of leaving it
+// missing forever.
+func TestRescanFollowsCaseOnlyRename(t *testing.T) {
+	skipUnlessCaseSensitive(t)
+	for _, tc := range []struct {
+		name   string
+		folder bool // the title folder's case differs too
+		title  bool // rescan from the title's page
+		start  string
+	}{
+		{"file, library rescan", false, false, "present"},
+		{"file already missing, title rescan", false, true, "missing"},
+		{"folder and file, library rescan", true, false, "present"},
+		{"folder and file, title rescan", true, true, "missing"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			s := open(t)
+			lf := addFolder(t, s)
+			adoptTree(t, lf.Path)
+			svc := &Service{Store: s, Metadata: adoptTMDB, Now: func() time.Time { return now }}
+			ctx := context.Background()
+			res, err := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: "Dune - Part Two (2024)", TMDB: "693134"}}, domain.System)
+			if err != nil || res[0].TitleID == 0 {
+				t.Fatalf("%+v %v", res, err)
+			}
+			files, err := database.Select[mediafiles.File](ctx, s.Read(), "files", "state = 'present'")
+			if err != nil || len(files) != 1 {
+				t.Fatalf("files %d %v", len(files), err)
+			}
+			f := files[0]
+			top, rest, _ := strings.Cut(f.RelativePath, "/")
+			want := path.Join(path.Dir(f.RelativePath), strings.ToLower(path.Base(rest)))
+			if want == f.RelativePath {
+				t.Fatalf("nothing to rename in %q", want)
+			}
+			if err := os.Rename(filepath.Join(lf.Path, top, rest), filepath.Join(lf.Path, filepath.FromSlash(want))); err != nil {
+				t.Fatal(err)
+			}
+			wantTop := top
+			if tc.folder {
+				wantTop = strings.ToUpper(top)
+				if err := os.Rename(filepath.Join(lf.Path, top), filepath.Join(lf.Path, wantTop)); err != nil {
+					t.Fatal(err)
+				}
+				want = wantTop + strings.TrimPrefix(want, top)
+			}
+			if tc.start == "missing" {
+				if err := svc.setFileState(ctx, f, "missing", domain.System); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if tc.title {
+				_, err = svc.RescanTitle(ctx, res[0].TitleID, domain.System)
+			} else {
+				_, err = svc.Rescan(ctx, domain.System)
+			}
+			if err != nil {
+				t.Fatal(err)
+			}
+			after, err := database.Select[mediafiles.File](ctx, s.Read(), "files", "1 = 1")
+			if err != nil || len(after) != 1 {
+				t.Fatalf("one file row: %d %v", len(after), err)
+			}
+			if after[0].ID != f.ID || after[0].RelativePath != want || after[0].State != "present" {
+				t.Fatalf("got %d %q %s, want %d %q present", after[0].ID, after[0].RelativePath, after[0].State, f.ID, want)
+			}
+			var folder string
+			if err := s.Read().QueryRow("SELECT folder_name FROM versions WHERE id = ?", f.VersionID).Scan(&folder); err != nil || folder != wantTop {
+				t.Fatalf("folder_name %q want %q %v", folder, wantTop, err)
+			}
+		})
+	}
+}
+
+// Two files on disk that both differ only in case are not guessed between.
+func TestCaseMatch(t *testing.T) {
+	skipUnlessCaseSensitive(t)
+	root := t.TempDir()
+	write := func(rel string) {
+		full := filepath.Join(root, filepath.FromSlash(rel))
+		if err := os.MkdirAll(filepath.Dir(full), 0o755); err != nil {
+			t.Fatal(err)
+		}
+		if err := os.WriteFile(full, []byte("x"), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+	write("Movie/example.mkv")
+	write("Movie/two.mkv")
+	write("Movie/TWO.mkv")
+	for rel, want := range map[string]string{
+		"movie/Example.mkv": "Movie/example.mkv",
+		"Movie/Two.mkv":     "",
+		"Movie/other.mkv":   "",
+		"Movie":             "", // a folder is not a file
+		"../x.mkv":          "",
+	} {
+		if got := caseMatch(root, rel); got != want {
+			t.Errorf("%q: got %q, want %q", rel, got, want)
+		}
+	}
+}
