@@ -40,6 +40,8 @@ type Searcher struct {
 	// SourcesOn says the Sources part is on. Off, only searches a person asks
 	// for run (see sourcesOff). Nil means on.
 	SourcesOn func() bool
+	// DeadRoutes says which protocols have no Downloader that is moving after a stall, and until when a Release for them waits. Nil means none.
+	DeadRoutes func(ctx context.Context, now time.Time) (map[string]time.Time, error)
 	// HasDownloader says a Downloader takes the protocol. Nil means yes.
 	HasDownloader func(ctx context.Context, protocol string) bool
 	// SendWait is how long a pick by hand waits for its send, so the page can

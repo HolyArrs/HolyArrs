@@ -22,6 +22,7 @@ func (s *Searcher) holdStalled(ctx context.Context, rels []mediafiles.ReleaseFac
 			names = append(names, rels[i].Name)
 		}
 	}
+	s.holdDeadRoutes(ctx, rels, vs, now)
 	stalls, err := mediafiles.StallStreaks(ctx, s.Store.Read(), names)
 	if err != nil || len(stalls) == 0 {
 		return
@@ -35,5 +36,28 @@ func (s *Searcher) holdStalled(ctx context.Context, rels []mediafiles.ReleaseFac
 		vs[i].Outcome, vs[i].HoldUntil = "held", &until
 		vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "wait", Rule: "stalled", Effect: "hold",
 			Detail: fmt.Sprintf("held until %s: its download stalled %d times in a row", until.UTC().Format(time.RFC3339), st.Count)})
+	}
+}
+
+// holdDeadRoutes holds every passing Release whose protocol has no Downloader
+// that is moving: each one had a Download stall within the last day and none
+// has moved since (a dead VPN). Sending the next Release there would stall
+// the same way, so it waits with the stalled one. Not turned down.
+func (s *Searcher) holdDeadRoutes(ctx context.Context, rels []mediafiles.ReleaseFacts, vs []mediafiles.Verdict, now time.Time) {
+	if s.DeadRoutes == nil {
+		return
+	}
+	dead, err := s.DeadRoutes(ctx, now)
+	if err != nil || len(dead) == 0 {
+		return
+	}
+	for i := range vs {
+		until, ok := dead[rels[i].Protocol]
+		if !ok || !vs[i].Passed || vs[i].HoldUntil != nil && !vs[i].HoldUntil.Before(until) {
+			continue
+		}
+		vs[i].Outcome, vs[i].HoldUntil = "held", &until
+		vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "wait", Rule: "dead_route", Effect: "hold",
+			Detail: fmt.Sprintf("held until %s: the Downloader for it stalled and has not moved since", until.UTC().Format(time.RFC3339))})
 	}
 }
