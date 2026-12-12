@@ -10,12 +10,13 @@ import (
 
 // Only present subtitle files count, each language once, and the facts read
 // from the video are left as they were (batched views share them).
-func TestAddBeside(t *testing.T) {
+func TestAddPresent(t *testing.T) {
 	f := newFix(t)
 	for _, r := range []struct {
 		lang, place, state string
 		forced             int
 	}{
+		{"en", "built_in", "present", 0},
 		{"de", "beside", "present", 0},
 		{"de", "beside", "present", 1},
 		{"en", "beside", "present", 0},
@@ -30,11 +31,15 @@ func TestAddBeside(t *testing.T) {
 	with.ID = f.movieFile
 	without := &mediafiles.File{}
 	without.ID = f.ep1File
-	if err := AddBeside(context.Background(), f.st.Read(), with, without); err != nil {
+	if err := AddPresent(context.Background(), f.st.Read(), with, without); err != nil {
 		t.Fatal(err)
 	}
 	if got := with.MediaInfo["subtitle_languages"].([]string); !slices.Equal(got, []string{"en", "de"}) {
 		t.Fatalf("languages: %v", got)
+	}
+	src, _ := with.MediaInfo["subtitle_sources"].([]Source)
+	if len(src) != 4 || src[0].Place != "built_in" || src[1].Language != "de" || !src[2].Forced {
+		t.Fatalf("sources: %+v", src)
 	}
 	if len(stored["subtitle_languages"].([]any)) != 1 || without.MediaInfo != nil {
 		t.Fatalf("stored facts changed: %v %v", stored, without.MediaInfo)

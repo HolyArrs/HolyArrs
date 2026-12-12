@@ -189,7 +189,7 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 			files[fs[i].ID], shown[i] = &fs[i], &fs[i]
 		}
 		if wantFiles {
-			if err := subtitles.AddBeside(r.Context(), db, shown...); err != nil {
+			if err := subtitles.AddPresent(r.Context(), db, shown...); err != nil {
 				webserver.Internal(w, "api", err)
 				return
 			}

@@ -339,7 +339,7 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 				files = append(files, f)
 			}
 		}
-		if err := subtitles.AddBeside(ctx, db, files...); err != nil {
+		if err := subtitles.AddPresent(ctx, db, files...); err != nil {
 			return v, err
 		}
 	}

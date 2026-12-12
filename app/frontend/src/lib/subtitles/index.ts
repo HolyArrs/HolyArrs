@@ -24,3 +24,4 @@ export type { CleanSteps, SubtitleSettings } from './api.ts';
 export type { TitleSubtitles } from './api.ts';
 export type { Translator } from './api.ts';
 export type { TranslatorForm } from './api.ts';
+export { subtitleChips } from './chips.ts';
