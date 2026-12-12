@@ -29,6 +29,13 @@
 		settingsFind.term = v;
 		if (appPath(page.url.pathname) !== '/settings' && v.trim()) void goto(to('/settings')).then(() => el?.focus());
 	}
+	// In Settings, "/" anywhere outside a field jumps to this search field.
+	function slash(e: KeyboardEvent) {
+		if (!settings || e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || !el?.offsetParent) return;
+		if ((e.target as HTMLElement | null)?.closest('input, textarea, select, [contenteditable="true"]')) return;
+		e.preventDefault();
+		el.focus();
+	}
 	function settingsKey(e: KeyboardEvent) {
 		if (e.key === 'Enter') {
 			e.preventDefault();
@@ -162,13 +169,15 @@
 	}
 </script>
 
+<svelte:window onkeydown={slash} />
+
 <form class="ui-search" role="search" onsubmit={submitted}>
 	<span class="glow" aria-hidden="true"></span>
 	<span class="ic" aria-hidden="true"><Icon name="search" size={18} /></span>
 	<label class="sr-only" for={id}>{settings ? t('discover.searchField.searchSettings') : t('discover.searchField.searchForATitle')}</label>
 	{#if settings}
 	<input {id} bind:this={el} type="search" value={shown} oninput={(e) => settingsTyped(e.currentTarget.value)} onkeydown={settingsKey} placeholder={t('discover.searchField.searchSettings')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
-	{#if shown}<button type="button" class="clear" tabindex="-1" aria-label={t('discover.searchField.clearTheSearch')} onclick={() => { settingsFind.term = ''; el?.focus(); }}><Icon name="x" size={14} /></button>{:else}<kbd class="hint" aria-hidden="true">{searchKey}</kbd>{/if}
+	{#if shown}<button type="button" class="clear" tabindex="-1" aria-label={t('discover.searchField.clearTheSearch')} onclick={() => { settingsFind.term = ''; el?.focus(); }}><Icon name="x" size={14} /></button>{:else}<kbd class="hint" aria-hidden="true" data-testid="slash-hint">/</kbd>{/if}
 	{:else}
 	<input {id} class:dlscoped={dlScoped} bind:this={el} type="search" value={shown} oninput={(e) => { if (scoped) scope.term = e.currentTarget.value; else { searchField.term = e.currentTarget.value; typed(); } }} onclick={focused} onblur={() => { close(); searchHooks.blur?.(); }} role="combobox" aria-expanded={!!answer} aria-controls={answer ? listId : undefined} aria-autocomplete="list" aria-activedescendant={answer && active >= 0 ? `${listId}-${active}` : undefined} onkeydown={keyed} placeholder={plScoped ? t('plugins.search') : scoped ? t('discover.searchField.searchDownloads') : t('discover.searchField.showsMoviesPeople')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
 	{#if dlScoped}<span class="scope" data-testid="dl-scope-chip">{t('discover.searchField.downloads')}<button type="button" aria-label={t('discover.searchField.searchAllOfHolyArrs')} title={t('discover.searchField.searchAllOfHolyArrs2')} onclick={leaveScope} data-testid="dl-scope-chip-x"><Icon name="x" size={11} /></button></span>{/if}
