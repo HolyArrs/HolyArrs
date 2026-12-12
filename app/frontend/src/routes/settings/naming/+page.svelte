@@ -71,10 +71,10 @@
 			group_by_letter: ns.group_by_letter ?? false,
 			show_group_by_letter: ns.show_group_by_letter ?? false,
 			letter_keep_articles: ns.letter_keep_articles ?? false,
-			show_colon: ns.show_colon,
-			show_illegal: ns.show_illegal,
-			music_colon: ns.music_colon,
-			music_illegal: ns.music_illegal,
+			show_colon: ns.colon,
+			show_illegal: ns.illegal,
+			music_colon: ns.colon,
+			music_illegal: ns.illegal,
 			title_language: ns.title_language ?? '',
 			show_folder_pattern: ns.show_folder_pattern,
 			season_folders: ns.season_folders,
@@ -138,7 +138,7 @@
 		}
 		busy = true;
 		try {
-			const n = await api.put<NamingView>('/settings/naming', { ...ns, adopt_scan_limit: scanLimit, music_adopt_scan_limit: musicLimit });
+			const n = await api.put<NamingView>('/settings/naming', { ...ns, adopt_scan_limit: scanLimit, music_adopt_scan_limit: musicLimit, show_colon: ns.colon, music_colon: ns.colon, show_illegal: ns.illegal, music_illegal: ns.illegal });
 			ns = n.naming;
 			fr = await api.put<FileRules>('/settings/files', { holding_days: days, delete_at_once: fr.delete_at_once, min_free_mb: floor, skip_free_space_check: fr.skip_free_space_check, unkeep_deleted_movies: fr.unkeep_deleted_movies, unkeep_deleted_episodes: fr.unkeep_deleted_episodes, look_again_deleted_movies: fr.look_again_deleted_movies, look_again_deleted_episodes: fr.look_again_deleted_episodes, id_files: fr.id_files });
 			saved = snapshot();
@@ -240,19 +240,19 @@
 				</select>
 			</Field>
 			{#snippet advanced()}
-			<Field id="scan-limit" label={t('settings.naming.scanLimit')} hint={t('settings.naming.scanLimitHint')}>
-				<input id="scan-limit" class="input narrow" type="number" min="10" max="100000" bind:value={ns.adopt_scan_limit} />
-			</Field>
-			<Field id="music-scan-limit" label={t('settings.naming.musicScanLimit')} hint={t('settings.naming.musicScanLimitHint')}>
-				<input id="music-scan-limit" class="input narrow" type="number" min="10" max="100000" bind:value={ns.music_adopt_scan_limit} />
-			</Field>
 			<Field id="min-free" label={t('settings.naming.minFree')} hint={t('settings.naming.minFreeHint')}>
 				<input id="min-free" class="input narrow" type="number" min="100" bind:value={fr.min_free_mb} />
 			</Field>
-			<label class="checkline">
-				<input id="skip-free-check" type="checkbox" bind:checked={fr.skip_free_space_check} />
-				<span><b>{t('settings.naming.skipCheck')}</b><br /><span class="hint">{t('settings.naming.skipCheckHint')}</span></span>
-			</label>
+			<Field id="colon" label={t('settings.naming.colon')} hint={t('settings.naming.colonHint')}>
+				<select id="colon" class="input" bind:value={ns.colon}>
+					{#each colonChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
+				</select>
+			</Field>
+			<Field id="illegal" label={t('settings.naming.illegal')} hint={t('settings.naming.illegalHint')}>
+				<select id="illegal" class="input" bind:value={ns.illegal}>
+					{#each illegalChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
+				</select>
+			</Field>
 			{/snippet}
 		</SettingsCard>
 
@@ -277,7 +277,7 @@
 				<span><b>{t('settings.naming.groupByGenre')}</b><br /><span class="hint">{t('settings.naming.groupByGenreHint')} {t('settings.naming.groupFlatNote')}</span></span>
 			</label>
 			<label class="checkline" data-testid="group-by-letter">
-				<input id="group-by-letter" type="checkbox" bind:checked={ns.group_by_letter} onchange={() => ns.group_by_letter && (ns.group_by_genre = false)} />
+				<input id="group-by-letter" type="checkbox" checked={ns.group_by_letter || ns.show_group_by_letter} onchange={(e) => { const on = e.currentTarget.checked; ns.group_by_letter = on; ns.show_group_by_letter = on; if (on) ns.group_by_genre = false; }} />
 				<span><b>{t('settings.naming.groupByLetter')}</b><br /><span class="hint">{t('settings.naming.groupByLetterHint')}</span></span>
 			</label>
 			<label class="checkline" data-testid="keep-articles">
@@ -311,28 +311,12 @@
 					{/each}
 				</dl>
 			</details>
-			{#snippet advanced()}
-			<Field id="colon" label={t('settings.naming.colon')} hint={t('settings.naming.colonHint')}>
-				<select id="colon" class="input" bind:value={ns.colon}>
-					{#each colonChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
-				</select>
-			</Field>
-			<Field id="illegal" label={t('settings.naming.illegal')} hint={t('settings.naming.illegalHint')}>
-				<select id="illegal" class="input" bind:value={ns.illegal}>
-					{#each illegalChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
-				</select>
-			</Field>
-			{/snippet}
 		</SettingsCard>
 
 		<SettingsCard id="show-names" title={t('settings.naming.showNames')}>
 			<Field id="show-folder-pattern" label={t('settings.naming.showFolder')} hint={t('settings.naming.showFolderHint')}>
 				<input id="show-folder-pattern" class="input mono" bind:value={ns.show_folder_pattern} autocomplete="off" spellcheck="false" />
 			</Field>
-			<label class="checkline" data-testid="show-group-by-letter">
-				<input id="show-group-by-letter" type="checkbox" bind:checked={ns.show_group_by_letter} />
-				<span><b>{t('settings.naming.groupByLetter')}</b><br /><span class="hint">{t('settings.naming.showGroupByLetterHint')}</span></span>
-			</label>
 			<label class="checkline">
 				<input id="season-folders" type="checkbox" bind:checked={ns.season_folders} />
 				<span><b>{t('settings.naming.seasonFolders')}</b></span>
@@ -373,16 +357,6 @@
 				</dl>
 			</details>
 			{#snippet advanced()}
-			<Field id="show-colon" label={t('settings.naming.colon')} hint={t('settings.naming.colonHint')}>
-				<select id="show-colon" class="input" bind:value={ns.show_colon}>
-					{#each colonChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
-				</select>
-			</Field>
-			<Field id="show-illegal" label={t('settings.naming.illegal')} hint={t('settings.naming.illegalHint')}>
-				<select id="show-illegal" class="input" bind:value={ns.show_illegal}>
-					{#each illegalChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
-				</select>
-			</Field>
 			<Field id="specials-folder" label={t('settings.naming.specials')} hint={t('settings.naming.specialsHint')}>
 				<input id="specials-folder" class="input mono" bind:value={ns.specials_folder} autocomplete="off" spellcheck="false" disabled={!ns.season_folders} />
 			</Field>
@@ -454,16 +428,6 @@
 					</dl>
 				</details>
 				{#snippet advanced()}
-				<Field id="music-colon" label={t('settings.naming.colon')} hint={t('settings.naming.colonHint')}>
-					<select id="music-colon" class="input" bind:value={ns.music_colon}>
-						{#each colonChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
-					</select>
-				</Field>
-				<Field id="music-illegal" label={t('settings.naming.illegal')} hint={t('settings.naming.illegalHint')}>
-					<select id="music-illegal" class="input" bind:value={ns.music_illegal}>
-						{#each illegalChoices as [v, label] (v)}<option value={v}>{label}</option>{/each}
-					</select>
-				</Field>
 				<Field id="multi-disc-pattern" label={t('settings.naming.multiDisc')}>
 					<input id="multi-disc-pattern" class="input mono" bind:value={ns.multi_disc_track_pattern} autocomplete="off" spellcheck="false" disabled={ns.disc_folders} />
 					<span class="hint">{t('settings.naming.multiDiscHint')}</span>

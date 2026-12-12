@@ -96,7 +96,7 @@
 	"settings.naming.groupByGenreHint": "Put each movie folder in a folder of its first genre, like Drama/Heat (1995). New movies and renames follow it.",
 	"settings.naming.groupFlatNote": "Movies in a folder set to keep them as files are never grouped.",
 	"settings.naming.groupByLetter": "Group by first letter",
-	"settings.naming.groupByLetterHint": "Put each movie folder in a folder of its first letter, like H/Heat (1995). New movies and renames follow it.",
+	"settings.naming.groupByLetterHint": "Put each movie and show folder in a folder of its first letter, like H/Heat (1995). New titles and renames follow it.",
 	"settings.naming.keepArticles": "Keep The, A and An in the letter",
 	"settings.naming.keepArticlesHint": "Use the first letter of the name as written: T for The Matrix, not M. Movies and shows. Folders already made move only on a rename.",
 	"settings.naming.showGroupByLetterHint": "Put each new show folder in a folder of its first letter, like O/The Office (2005).",

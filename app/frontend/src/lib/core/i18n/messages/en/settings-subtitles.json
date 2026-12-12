@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "Translator saved",
 	"settings.subtitles.machineMade": "Machine-made subtitles",
 	"settings.subtitles.machineMadeHint": "Used only when no file made by a person exists. A person's file replaces it later.",
-	"settings.subtitles.clean": "Cleanup",
+	"settings.subtitles.clean": "Tidy subtitles",
 	"settings.subtitles.cleanDesc": "Runs on every subtitle HolyArrs saves. Each language can have its own steps.",
 	"settings.subtitles.cleanAds": "Remove ad and credit lines",
 	"settings.subtitles.cleanAdsHint": "Lines like “Subtitles by”, site names and links at the start and end.",
