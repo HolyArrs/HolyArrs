@@ -19,7 +19,7 @@
 	"settings.naming.scanLimitHint": "較大的媒體庫會分批掃描",
 	"settings.naming.musicScanLimit": "每次音樂掃描讀取的藝人資料夾數",
 	"settings.naming.musicScanLimitHint": "數值較低，因為 MusicBrainz 每秒只允許查詢一次",
-	"settings.naming.minFree": "始終保留這麼多可用空間（MB）",
+	"settings.naming.minFree": "始終保留這麼多可用空間",
 	"settings.naming.minFreeHint": "低於此值時停止匯入。最小 100 MB。",
 	"settings.naming.skipCheck": "跳過可用空間檢查",
 	"settings.naming.skipCheckHint": "適用於會謊報可用空間的磁碟",

@@ -425,10 +425,10 @@
 				</label>
 			{/if}
 			<div class="pair">
-				<Field id="pr-wait-torrent" label={t('settings.pickRuleEdit.waitTorrent')} error={errors.wait_minutes_torrent}>
+				<Field id="pr-wait-torrent" label={t('settings.pickRuleEdit.waitTorrent')} error={errors.wait_minutes_torrent} unit={t('health.unit.minutes')}>
 					<input id="pr-wait-torrent" class="input" type="number" min="0" max="10080" step="1" bind:value={form.body.protocol.wait_minutes_torrent} {...bad('wait_minutes_torrent')} />
 				</Field>
-				<Field id="pr-wait-usenet" label={t('settings.pickRuleEdit.waitUsenet')} error={errors.wait_minutes_usenet}>
+				<Field id="pr-wait-usenet" label={t('settings.pickRuleEdit.waitUsenet')} error={errors.wait_minutes_usenet} unit={t('health.unit.minutes')}>
 					<input id="pr-wait-usenet" class="input" type="number" min="0" max="10080" step="1" bind:value={form.body.protocol.wait_minutes_usenet} {...bad('wait_minutes_usenet')} />
 				</Field>
 			</div>
@@ -629,7 +629,7 @@
 				<span><b>{t('settings.pickRuleEdit.original')}</b><br /><span class="hint">{t('settings.pickRuleEdit.originalHint')}</span></span>
 			</label>
 			{#if form.body.language.original_ok && form.body.language.wanted.length}
-				<Field id="pr-lang-wait" label={t('settings.pickRuleEdit.langWait')} hint={t('settings.pickRuleEdit.langWaitHint')} error={errors.wait_days}>
+				<Field id="pr-lang-wait" label={t('settings.pickRuleEdit.langWait')} hint={t('settings.pickRuleEdit.langWaitHint')} error={errors.wait_days} unit={t('health.unit.days')}>
 					<input id="pr-lang-wait" class="input" type="number" min="0" max="90" step="1" inputmode="numeric" placeholder="0" bind:value={form.body.language.wait_days} {...bad('wait_days')} />
 				</Field>
 			{/if}
@@ -645,10 +645,10 @@
 
 		<SettingsCard id="rules-size" title={t('settings.pickRuleEdit.size')} description={music ? t('settings.pickRuleEdit.sizeMusic') : t('settings.pickRuleEdit.sizeVideo')}>
 			<div class="pair">
-				<Field id="pr-size-min" label={t('settings.pickRuleEdit.smallest')} error={errors.size_limits}>
+				<Field id="pr-size-min" label={t('settings.pickRuleEdit.smallest')} error={errors.size_limits} unit={t('health.unit.gbPerHour')}>
 					<input id="pr-size-min" class="input" type="number" min="0" step="0.01" inputmode="decimal" placeholder={t('settings.pickRuleEdit.noLimit')} value={form.size.min} oninput={(e) => setSize('min', e.currentTarget.value)} {...bad('size_limits')} />
 				</Field>
-				<Field id="pr-size-max" label={t('settings.pickRuleEdit.largest')}>
+				<Field id="pr-size-max" label={t('settings.pickRuleEdit.largest')} unit={t('health.unit.gbPerHour')}>
 					<input id="pr-size-max" class="input" type="number" min="0" step="0.01" inputmode="decimal" placeholder={t('settings.pickRuleEdit.noLimit')} value={form.size.max} oninput={(e) => setSize('max', e.currentTarget.value)} />
 				</Field>
 			</div>
@@ -659,11 +659,11 @@
 					{#each form.steps as r, i (r.step)}
 						<li>
 							<span class="step-size-name">{stepLabel(r.step)}</span>
-							<label class="sr-only" for="size-min-{i}">{stepLabel(r.step)}: {t('settings.pickRuleEdit.smallest')}</label>
+							<label class="sr-only" for="size-min-{i}">{stepLabel(r.step)}: {t('settings.pickRuleEdit.smallest')}, {t('health.unit.gbPerHour')}</label>
 							<input id="size-min-{i}" class="input points" type="number" min="0" step="0.01" inputmode="decimal" placeholder={t('settings.pickRuleEdit.noLimit')} value={r.min} oninput={(e) => setStepSize(i, 'min', e.currentTarget.value)} />
 							<label class="sr-only" for="size-pref-{i}">{stepLabel(r.step)}: {t('settings.pickRuleEdit.preferred')}</label>
 							<input id="size-pref-{i}" class="input points" type="number" min="0" step="0.01" inputmode="decimal" placeholder={t('settings.pickRuleEdit.noPreferred')} value={r.preferred} oninput={(e) => setStepSize(i, 'preferred', e.currentTarget.value)} />
-							<label class="sr-only" for="size-max-{i}">{stepLabel(r.step)}: {t('settings.pickRuleEdit.largest')}</label>
+							<label class="sr-only" for="size-max-{i}">{stepLabel(r.step)}: {t('settings.pickRuleEdit.largest')}, {t('health.unit.gbPerHour')}</label>
 							<input id="size-max-{i}" class="input points" type="number" min="0" step="0.01" inputmode="decimal" placeholder={t('settings.pickRuleEdit.noLimit')} value={r.max} oninput={(e) => setStepSize(i, 'max', e.currentTarget.value)} />
 							<IconButton icon="trash" label={t('settings.pickRuleEdit.removeStepSize', { step: stepLabel(r.step) })} tooltip={false} onclick={() => (form.steps = form.steps.filter((x) => x.step !== r.step))} />
 						</li>

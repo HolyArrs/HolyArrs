@@ -210,17 +210,17 @@ test('Settings > Search: the three settings are saved and a wrong interval is re
 	await page.goto('/settings/search');
 	await expect(page.getByRole('heading', { level: 1, name: 'Search' })).toBeVisible();
 	await openAdvanced(page);
-	await expect(page.getByLabel('Check Indexer feeds every (minutes)')).toHaveValue('15');
-	await page.getByLabel('Check Indexer feeds every (minutes)').fill('5');
+	await expect(page.getByLabel('Check Indexer feeds every')).toHaveValue('15');
+	await page.getByLabel('Check Indexer feeds every').fill('5');
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByRole('alert')).toContainText('10 to 120');
-	await page.getByLabel('Check Indexer feeds every (minutes)').fill('30');
+	await page.getByLabel('Check Indexer feeds every').fill('30');
 	await page.getByLabel('Titles to search each night').fill('7');
 	await page.getByLabel('Also find better copies each night').check();
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('Search settings saved')).toBeVisible();
 	await page.reload();
-	await expect(page.getByLabel('Check Indexer feeds every (minutes)')).toHaveValue('30');
+	await expect(page.getByLabel('Check Indexer feeds every')).toHaveValue('30');
 	await expect(page.getByLabel('Titles to search each night')).toHaveValue('7');
 	await expect(page.getByLabel('Also find better copies each night')).toBeChecked();
 });
@@ -234,8 +234,8 @@ test('Settings > Search: the early and fake switches are saved', async () => {
 	await openAdvanced(page);
 	await expect(page.getByTestId('hold-unknown')).not.toBeChecked();
 	await page.getByLabel('Hours a Release may be early').fill('48');
-	await page.getByLabel('Smallest video file to place (MB)').fill('0');
-	await page.getByLabel('Episode length when not known (minutes)').fill('30');
+	await page.getByLabel('Smallest video file to place').fill('0');
+	await page.getByLabel('Episode length when not known').fill('30');
 	// The downloads in these tests are tiny stand-in files: the size floors
 	// at import stay off from here on (the Go tests cover them).
 	await page.getByTestId('import-floors').uncheck();
@@ -243,10 +243,10 @@ test('Settings > Search: the early and fake switches are saved', async () => {
 	await expect(page.getByText('Search settings saved')).toBeVisible();
 	await page.reload();
 	await expect(page.getByLabel('Hours a Release may be early')).toHaveValue('48');
-	await expect(page.getByLabel('Episode length when not known (minutes)')).toHaveValue('30');
+	await expect(page.getByLabel('Episode length when not known')).toHaveValue('30');
 	await expect(page.getByTestId('import-floors')).not.toBeChecked();
 	await page.getByLabel('Hours a Release may be early').fill('24');
-	await page.getByLabel('Episode length when not known (minutes)').fill('20');
+	await page.getByLabel('Episode length when not known').fill('20');
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('Search settings saved').first()).toBeVisible();
 });

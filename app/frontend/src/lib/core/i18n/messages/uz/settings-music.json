@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz manzili",
 	"settings.music.optional": "(ixtiyoriy)",
 	"settings.music.mbHint": "Bo‘sh bo‘lsa musicbrainz.org ishlatiladi; oynalar ham ishlaydi",
-	"settings.music.cache": "Javoblarni keshda saqlash (soat)",
+	"settings.music.cache": "Javoblarni keshda saqlash",
 	"settings.music.existing": "Kutubxonadagi mavjud ijrochilar",
 	"settings.music.existingDesc": "Ularga yuqoridagi sozlamalarni bering. Qo‘lda tanlagan albom va nashrlaringiz o‘zgarmaydi.",
 	"settings.music.existingMonitor": "Bu qo‘shadigan albomlar ham kerak",

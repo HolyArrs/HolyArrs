@@ -136,7 +136,7 @@
 					>
 				</label>
 			{#snippet advanced()}
-						<Field id="feed-minutes" label={t('settings.search.feedMinutes')} hint={t('settings.search.feedMinutesHint')}>
+						<Field id="feed-minutes" label={t('settings.search.feedMinutes')} hint={t('settings.search.feedMinutesHint')} unit={t('health.unit.minutes')}>
 							<input id="feed-minutes" class="input narrow" type="number" min="0" max="120" bind:value={settings.feed_check_minutes} />
 						</Field>
 			{/snippet}
@@ -179,15 +179,15 @@
 								></span
 							>
 						</label>
-						<Field id="min-video" label={t('settings.search.minVideo')}>
+						<Field id="min-video" label={t('settings.search.minVideo')} unit={t('health.unit.mb')}>
 							<input id="min-video" class="input narrow" type="number" min="0" max="10000" bind:value={settings.import_min_video_mb} />
 							<p class="hint">{t('settings.search.minVideoHint')}</p>
 						</Field>
-						<Field id="min-track" label={t('settings.search.minTrack')}>
+						<Field id="min-track" label={t('settings.search.minTrack')} unit={t('health.unit.kb')}>
 							<input id="min-track" class="input narrow" type="number" min="0" max="100000" bind:value={settings.import_min_track_kb} />
 							<p class="hint">{t('settings.search.minTrackHint')}</p>
 						</Field>
-						<Field id="episode-minutes" label={t('settings.search.episodeMinutes')}>
+						<Field id="episode-minutes" label={t('settings.search.episodeMinutes')} unit={t('health.unit.minutes')}>
 							<input id="episode-minutes" class="input narrow" type="number" min="1" max="240" bind:value={settings.episode_default_minutes} />
 							<p class="hint">{t('settings.search.episodeMinutesHint')}</p>
 						</Field>

@@ -104,8 +104,8 @@ async function stallFields() {
 	await expect(page.locator('#wrong-card details.advanced > summary')).toBeVisible();
 	await openAdvanced(page.locator('#wrong-card'));
 	return {
-		stalled: page.getByLabel('Stalled after (hours)'),
-		tryNext: page.getByLabel('Try the next Release after (hours)'),
+		stalled: page.getByLabel('Stalled after'),
+		tryNext: page.getByLabel('Try the next Release after'),
 		save: page.getByTestId('savebar').getByRole('button', { name: 'Save' }),
 		saved: page.getByText('Downloader settings saved')
 	};

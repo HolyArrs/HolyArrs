@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz पत्ता",
 	"settings.music.optional": "(पर्यायी)",
 	"settings.music.mbHint": "रिकामे ठेवल्यास musicbrainz.org वापरले जाते; मिरर चालतात",
-	"settings.music.cache": "उत्तरे इतका वेळ कॅशे करा (तास)",
+	"settings.music.cache": "उत्तरे इतका वेळ कॅशे करा",
 	"settings.music.existing": "लायब्ररीत आधीपासून असलेले कलाकार",
 	"settings.music.existingDesc": "त्यांना वरील सेटिंग्ज द्या. तुम्ही हाताने निवडलेले अल्बम आणि Pressings आहेत तसेच राहतील.",
 	"settings.music.existingMonitor": "यामुळे जोडले जाणारे अल्बमही हवेत",

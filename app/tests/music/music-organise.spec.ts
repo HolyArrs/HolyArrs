@@ -55,7 +55,9 @@ test('Settings > Naming has music patterns with a live example', async () => {
 	await expect(card.getByRole('heading', { name: 'Music names' })).toBeVisible();
 	const ex = card.getByTestId('music-examples');
 	await expect(ex).toContainText('The Lab Lanterns/Small Hours (2025)/03 - Harbour Light.flac');
-	await expect(ex).toContainText('Long Night (2025)/2-04 - Second Wind.flac');
+	// Each pattern has its own example line; the two-disc album shows under its own pattern.
+	const multi = card.getByTestId('multi-disc-pattern-example');
+	await expect(multi).toContainText('Long Night (2025)/2-04 - Second Wind.flac');
 	await card.getByRole('textbox', { name: 'Artist folder pattern', exact: true }).fill('{artist_sort}');
 	await expect(ex).toContainText('Lab Lanterns, The/Small Hours (2025)/03 - Harbour Light.flac');
 	await card.getByRole('textbox', { name: 'Artist folder pattern', exact: true }).fill('{artist}');
@@ -63,7 +65,7 @@ test('Settings > Naming has music patterns with a live example', async () => {
 	await expect(ex).toContainText('The Lab Lanterns/2025 - Small Hours/03 - Harbour Light.flac');
 	await openAdvanced(card);
 	await card.getByRole('checkbox', { name: /A folder for each disc/ }).check();
-	await expect(ex).toContainText('2025 - Long Night/Disc 2/04 - Second Wind.flac');
+	await expect(multi).toContainText('2025 - Long Night/Disc 2/04 - Second Wind.flac');
 	await card.getByRole('checkbox', { name: /A folder for each disc/ }).uncheck();
 	await card.getByRole('textbox', { name: 'Track file name pattern', exact: true }).fill('{track_title}');
 	// The page shows one problem in one place (under Movie names); the music examples point there.

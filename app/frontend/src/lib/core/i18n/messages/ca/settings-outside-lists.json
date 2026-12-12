@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Deixa-les desactivades",
 	"settings.outsideLists.futureHint": "Només temporades futures manté al dia només les temporades noves.",
 	"settings.outsideLists.laterHint": "El que passa amb una temporada que s'estrena més endavant.",
-	"settings.outsideLists.hours": "Llegeix cada (hores)",
+	"settings.outsideLists.hours": "Llegeix cada",
 	"settings.outsideLists.hoursHint": "De 6 a 168 hores. En desar, es llegeix ara.",
 	"settings.outsideLists.keep": "Mantén al dia",
 	"settings.outsideLists.keepShows": "HolyArrs s'ocupa de les temporades triades més amunt.",

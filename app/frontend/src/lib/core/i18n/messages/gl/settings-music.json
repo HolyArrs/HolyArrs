@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Enderezo de MusicBrainz",
 	"settings.music.optional": "(opcional)",
 	"settings.music.mbHint": "Baleiro usa musicbrainz.org; os espellos funcionan",
-	"settings.music.cache": "Gardar as respostas durante (horas)",
+	"settings.music.cache": "Gardar as respostas durante",
 	"settings.music.existing": "Artistas que xa están na Biblioteca",
 	"settings.music.existingDesc": "Dálles os axustes de arriba. Os álbums e Edicións que escolliches a man quedan como están.",
 	"settings.music.existingMonitor": "Querer tamén os álbums que isto engade",

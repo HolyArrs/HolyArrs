@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Ostavi ih isključenima",
 	"settings.outsideLists.futureHint": "Samo buduće sezone drže ažurnima samo nove sezone.",
 	"settings.outsideLists.laterHint": "Što se događa sa sezonom koja izađe kasnije.",
-	"settings.outsideLists.hours": "Čitaj svakih (sati)",
+	"settings.outsideLists.hours": "Čitaj svakih",
 	"settings.outsideLists.hoursHint": "6 do 168 sati. Spremanje ga odmah čita.",
 	"settings.outsideLists.keep": "Drži ažurnim",
 	"settings.outsideLists.keepShows": "HolyArrs brine o gore odabranim sezonama.",

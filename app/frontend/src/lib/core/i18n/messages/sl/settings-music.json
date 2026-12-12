@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Naslov MusicBrainz",
 	"settings.music.optional": "(neobvezno)",
 	"settings.music.mbHint": "Prazno uporabi musicbrainz.org; zrcala delujejo",
-	"settings.music.cache": "Predpomni odgovore za (ure)",
+	"settings.music.cache": "Predpomni odgovore za",
 	"settings.music.existing": "Izvajalci, ki so že v knjižnici",
 	"settings.music.existingDesc": "Daj jim zgornje nastavitve. Albumi in natisi, ki si jih izbral ročno, ostanejo, kot so.",
 	"settings.music.existingMonitor": "Želim tudi albume, ki jih to doda",

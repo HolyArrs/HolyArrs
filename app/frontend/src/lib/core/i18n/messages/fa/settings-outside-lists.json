@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "خاموش بمانند",
 	"settings.outsideLists.futureHint": "«فقط فصل‌های آینده» فقط فصل‌های تازه را به‌روز نگه می‌دارد.",
 	"settings.outsideLists.laterHint": "اتفاقی که برای فصلی که بعداً می‌آید می‌افتد.",
-	"settings.outsideLists.hours": "خواندن هر (ساعت)",
+	"settings.outsideLists.hours": "خواندن هر",
 	"settings.outsideLists.hoursHint": "6 تا 168 ساعت. ذخیره کردن همین حالا می‌خواند.",
 	"settings.outsideLists.keep": "به‌روز نگه داشتن",
 	"settings.outsideLists.keepShows": "HolyArrs فصل‌های انتخاب‌شده بالا را مراقبت می‌کند.",

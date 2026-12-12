@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz-osoite",
 	"settings.music.optional": "(valinnainen)",
 	"settings.music.mbHint": "Tyhjä käyttää osoitetta musicbrainz.org; peilit toimivat",
-	"settings.music.cache": "Tallenna vastaukset välimuistiin (tuntia)",
+	"settings.music.cache": "Tallenna vastaukset välimuistiin",
 	"settings.music.existing": "Artistit, jotka ovat jo Kirjastossa",
 	"settings.music.existingDesc": "Anna heille yllä olevat asetukset. Käsin valitsemasi albumit ja levytykset pysyvät ennallaan.",
 	"settings.music.existingMonitor": "Halua myös albumit, jotka tämä lisää",

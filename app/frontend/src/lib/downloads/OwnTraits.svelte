@@ -272,8 +272,8 @@
 							</select>
 						{:else if r.kind === 'size' || r.kind === 'year'}
 							<div class="pair">
-								<input class="input" inputmode={r.kind === 'size' ? 'decimal' : 'numeric'} autocomplete="off" aria-label={r.kind === 'size' ? t('downloads.ot.over') : t('downloads.ot.from')} placeholder={r.kind === 'size' ? t('downloads.ot.over') : t('downloads.ot.from')} bind:value={rows[i].lo} />
-								<input class="input" inputmode={r.kind === 'size' ? 'decimal' : 'numeric'} autocomplete="off" aria-label={r.kind === 'size' ? t('downloads.ot.upTo') : t('downloads.ot.to')} placeholder={r.kind === 'size' ? t('downloads.ot.upTo') : t('downloads.ot.to')} bind:value={rows[i].hi} />
+								<input class="input" inputmode={r.kind === 'size' ? 'decimal' : 'numeric'} autocomplete="off" aria-label={r.kind === 'size' ? `${t('downloads.ot.over')} (${t('health.unit.gb')})` : t('downloads.ot.from')} placeholder={r.kind === 'size' ? `${t('downloads.ot.over')} (${t('health.unit.gb')})` : t('downloads.ot.from')} bind:value={rows[i].lo} />
+								<input class="input" inputmode={r.kind === 'size' ? 'decimal' : 'numeric'} autocomplete="off" aria-label={r.kind === 'size' ? `${t('downloads.ot.upTo')} (${t('health.unit.gb')})` : t('downloads.ot.to')} placeholder={r.kind === 'size' ? `${t('downloads.ot.upTo')} (${t('health.unit.gb')})` : t('downloads.ot.to')} bind:value={rows[i].hi} />
 							</div>
 						{:else}
 							<input class="input mono" spellcheck="false" autocomplete="off" aria-label={t('downloads.ot.value')} placeholder={r.kind === 'group' ? 'HOLYARRS' : '\\bCASTELLANO\\b'} bind:value={rows[i].value} />
@@ -290,10 +290,10 @@
 			</fieldset>
 		{:else if match === 'size'}
 			<div class="pair">
-				<Field id="ot-over" label={t('downloads.ot.over')} error={errors.terms}>
+				<Field id="ot-over" label={t('downloads.ot.over')} error={errors.terms} unit={t('health.unit.gb')}>
 					<input id="ot-over" class="input" inputmode="decimal" autocomplete="off" bind:value={over} aria-invalid={errors.terms ? 'true' : undefined} aria-describedby={errors.terms ? 'ot-over-error' : undefined} />
 				</Field>
-				<Field id="ot-upto" label={t('downloads.ot.upTo')}>
+				<Field id="ot-upto" label={t('downloads.ot.upTo')} unit={t('health.unit.gb')}>
 					<input id="ot-upto" class="input" inputmode="decimal" autocomplete="off" bind:value={upTo} />
 				</Field>
 			</div>

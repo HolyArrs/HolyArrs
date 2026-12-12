@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz-ის მისამართი",
 	"settings.music.optional": "(არასავალდებულო)",
 	"settings.music.mbHint": "ცარიელი იყენებს musicbrainz.org-ს; სარკეებიც მუშაობს",
-	"settings.music.cache": "პასუხების ქეშირება (საათი)",
+	"settings.music.cache": "პასუხების ქეშირება",
 	"settings.music.existing": "ბიბლიოთეკაში უკვე არსებული შემსრულებლები",
 	"settings.music.existingDesc": "მიეცით მათ ზემოთ მოცემული პარამეტრები. ხელით არჩეული ალბომები და გამოცემები უცვლელი რჩება.",
 	"settings.music.existingMonitor": "ასევე მინდა ამით დამატებული ალბომები",

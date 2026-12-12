@@ -19,7 +19,7 @@
 	"settings.naming.scanLimitHint": "పెద్ద లైబ్రరీలు భాగాలుగా స్కాన్ అవుతాయి",
 	"settings.naming.musicScanLimit": "ఒక సంగీతం స్కాన్‌కు చదివే కళాకారుల ఫోల్డర్‌లు",
 	"settings.naming.musicScanLimitHint": "MusicBrainz సెకనుకు ఒక లుకప్ మాత్రమే అనుమతిస్తుంది కాబట్టి తక్కువ",
-	"settings.naming.minFree": "ఎప్పుడూ ఇంత ఖాళీ స్థలం వదలండి (MB)",
+	"settings.naming.minFree": "ఎప్పుడూ ఇంత ఖాళీ స్థలం వదలండి",
 	"settings.naming.minFreeHint": "దీని కంటే తక్కువైతే దిగుమతులు ఆగుతాయి. కనీసం 100 MB.",
 	"settings.naming.skipCheck": "ఖాళీ స్థలం తనిఖీ దాటవేయండి",
 	"settings.naming.skipCheckHint": "ఖాళీ స్థలాన్ని తప్పుగా చూపే డిస్క్‌ల కోసం",

@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz ලිපිනය",
 	"settings.music.optional": "(විකල්ප)",
 	"settings.music.mbHint": "හිස් නම් musicbrainz.org භාවිත වේ; mirrors ද ක්‍රියා කරයි",
-	"settings.music.cache": "පිළිතුරු cache කරන කාලය (පැය)",
+	"settings.music.cache": "පිළිතුරු cache කරන කාලය",
 	"settings.music.existing": "දැනටමත් පුස්තකාලයේ ඇති කලාකරුවන්",
 	"settings.music.existingDesc": "ඔවුන්ට ඉහත සැකසුම් දෙන්න. ඔබ අතින් තෝරාගත් ඇල්බම සහ මුද්‍රණ එලෙසම පවතී.",
 	"settings.music.existingMonitor": "මෙය එක් කරන ඇල්බමද අවශ්‍යයි",

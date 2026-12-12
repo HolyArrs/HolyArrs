@@ -19,7 +19,7 @@
 	"settings.naming.scanLimitHint": "ਵੱਡੀਆਂ ਲਾਇਬ੍ਰੇਰੀਆਂ ਹਿੱਸਿਆਂ ਵਿੱਚ ਸਕੈਨ ਹੁੰਦੀਆਂ ਹਨ",
 	"settings.naming.musicScanLimit": "ਹਰ ਸੰਗੀਤ ਸਕੈਨ ਵਿੱਚ ਪੜ੍ਹੇ ਕਲਾਕਾਰ ਫ਼ੋਲਡਰ",
 	"settings.naming.musicScanLimitHint": "ਘੱਟ, ਕਿਉਂਕਿ MusicBrainz ਇੱਕ ਸਕਿੰਟ ਵਿੱਚ ਇੱਕ ਖੋਜ ਦਿੰਦਾ ਹੈ",
-	"settings.naming.minFree": "ਹਮੇਸ਼ਾ ਇੰਨੀ ਖਾਲੀ ਥਾਂ ਛੱਡੋ (MB)",
+	"settings.naming.minFree": "ਹਮੇਸ਼ਾ ਇੰਨੀ ਖਾਲੀ ਥਾਂ ਛੱਡੋ",
 	"settings.naming.minFreeHint": "ਇਸ ਤੋਂ ਹੇਠਾਂ ਇੰਪੋਰਟ ਰੁਕ ਜਾਂਦੇ ਹਨ। ਘੱਟੋ-ਘੱਟ 100 MB।",
 	"settings.naming.skipCheck": "ਖਾਲੀ ਥਾਂ ਦੀ ਜਾਂਚ ਛੱਡੋ",
 	"settings.naming.skipCheckHint": "ਉਨ੍ਹਾਂ ਡਿਸਕਾਂ ਲਈ ਜੋ ਖਾਲੀ ਥਾਂ ਗਲਤ ਦੱਸਦੀਆਂ ਹਨ",

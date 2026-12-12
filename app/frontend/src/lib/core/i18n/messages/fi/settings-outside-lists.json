@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Jätä ne pois",
 	"settings.outsideLists.futureHint": "Vain tulevat kaudet pitää vain uudet kaudet ajan tasalla.",
 	"settings.outsideLists.laterHint": "Mitä tapahtuu myöhemmin ilmestyvälle kaudelle.",
-	"settings.outsideLists.hours": "Lue joka (tuntia)",
+	"settings.outsideLists.hours": "Lue joka",
 	"settings.outsideLists.hoursHint": "6–168 tuntia. Tallentaminen lukee sen nyt.",
 	"settings.outsideLists.keep": "Pidä ajan tasalla",
 	"settings.outsideLists.keepShows": "HolyArrs huolehtii yllä valituista kausista.",

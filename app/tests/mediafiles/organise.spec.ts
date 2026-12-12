@@ -162,6 +162,9 @@ test('settings: patterns show a live example, a bad word is caught, and the choi
 	await expect(page.getByRole('heading', { level: 1, name: 'Naming' })).toBeVisible();
 	const ex = page.getByTestId('naming-example');
 	await expect(ex).toContainText('Dune - Part Two (2024)/Dune - Part Two (2024) 1080p BluRay.mkv');
+	// The "?" at the end of a pattern box opens the words list for it.
+	await page.getByTestId('file-pattern-help').click();
+	await expect(page.locator('details.words').first()).toHaveAttribute('open', '');
 	await page.getByLabel('File name pattern', { exact: true }).fill('{title} [{year}]');
 	await expect(ex).toContainText('Dune - Part Two [2024].mkv');
 	await openAdvanced(page);
@@ -172,14 +175,14 @@ test('settings: patterns show a live example, a bad word is caught, and the choi
 	await expect(page.getByRole('button', { name: 'Save' })).toBeDisabled();
 	await page.getByLabel('File name pattern', { exact: true }).fill('{title} ({year}) {quality}');
 	await page.getByRole('region', { name: 'Movie names' }).getByLabel('A colon in a name becomes').selectOption('smart');
-	await page.getByLabel('Keep deleted files for (days)').fill('14');
-	await page.getByLabel('Always leave this much free space (MB)').fill('250');
+	await page.getByLabel('Keep deleted files for').fill('14');
+	await page.getByLabel('Always leave this much free space').fill('250');
 	await expect(page.getByRole('button', { name: 'Save' })).toBeEnabled();
 	await page.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('Naming settings saved')).toBeVisible();
 	await page.reload();
-	await expect(page.getByLabel('Keep deleted files for (days)')).toHaveValue('14');
-	await expect(page.getByLabel('Always leave this much free space (MB)')).toHaveValue('250');
+	await expect(page.getByLabel('Keep deleted files for')).toHaveValue('14');
+	await expect(page.getByLabel('Always leave this much free space')).toHaveValue('250');
 	// 5.1.7: the folders one Import a library scan reads.
 	await expect(page.getByLabel('Folders read per library scan')).toHaveValue('5000');
 	await page.getByLabel('Folders read per library scan').fill('5');

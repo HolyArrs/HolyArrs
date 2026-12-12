@@ -18,7 +18,7 @@
 	"settings.health.every": "అప్‌డేట్‌ల కోసం తనిఖీ ప్రతి",
 	"settings.health.day": "రోజు",
 	"settings.health.days": "{n} రోజులు",
-	"settings.health.lowSpace": "ఖాళీ స్థలం ఇంత కంటే తక్కువైతే హెచ్చరించు (MB)",
+	"settings.health.lowSpace": "ఖాళీ స్థలం ఇంత కంటే తక్కువైతే హెచ్చరించు",
 	"settings.health.lowSpaceHint": "ఒక్కో లైబ్రరీ ఫోల్డర్ డిస్క్‌కు",
 	"settings.health.minutes": "ప్రతి ఇన్ని నిమిషాలకు తనిఖీ",
 	"settings.health.guard": "వరుసగా ఇన్ని రన్‌ల తర్వాత హెచ్చరించు",

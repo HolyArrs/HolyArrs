@@ -19,7 +19,7 @@
 	"settings.naming.scanLimitHint": "मोठ्या Libraries भागांमध्ये स्कॅन होतात",
 	"settings.naming.musicScanLimit": "प्रत्येक संगीत स्कॅनमध्ये वाचले जाणारे कलाकार फोल्डर",
 	"settings.naming.musicScanLimitHint": "कमी, कारण MusicBrainz सेकंदाला एकच शोध देते",
-	"settings.naming.minFree": "नेहमी इतकी मोकळी जागा ठेवा (MB)",
+	"settings.naming.minFree": "नेहमी इतकी मोकळी जागा ठेवा",
 	"settings.naming.minFreeHint": "याखाली इम्पोर्ट थांबतात. किमान 100 MB.",
 	"settings.naming.skipCheck": "मोकळ्या जागेची तपासणी वगळा",
 	"settings.naming.skipCheckHint": "मोकळी जागा चुकीची सांगणाऱ्या डिस्कसाठी",

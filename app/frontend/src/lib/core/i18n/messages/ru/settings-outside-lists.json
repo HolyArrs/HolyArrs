@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Не отслеживать",
 	"settings.outsideLists.futureHint": "Вариант «Только будущие сезоны» держит актуальными только новые сезоны.",
 	"settings.outsideLists.laterHint": "Что делать с сезоном, который выйдет позже.",
-	"settings.outsideLists.hours": "Читать каждые (часов)",
+	"settings.outsideLists.hours": "Читать каждые",
 	"settings.outsideLists.hoursHint": "От 6 до 168 часов. При сохранении список читается сразу.",
 	"settings.outsideLists.keep": "Держать актуальным",
 	"settings.outsideLists.keepShows": "HolyArrs следит за сезонами, выбранными выше.",

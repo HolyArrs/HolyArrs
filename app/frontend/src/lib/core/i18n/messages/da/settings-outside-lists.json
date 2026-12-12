@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Lad dem være slået fra",
 	"settings.outsideLists.futureHint": "Kun fremtidige sæsoner holder kun nye sæsoner opdateret.",
 	"settings.outsideLists.laterHint": "Hvad der sker med en sæson, der udkommer senere.",
-	"settings.outsideLists.hours": "Læs hver (timer)",
+	"settings.outsideLists.hours": "Læs hver",
 	"settings.outsideLists.hoursHint": "6 til 168 timer. Når du gemmer, læses den nu.",
 	"settings.outsideLists.keep": "Hold opdateret",
 	"settings.outsideLists.keepShows": "HolyArrs passer de sæsoner, der er valgt ovenfor.",

@@ -1,11 +1,11 @@
 <script lang="ts">
-	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2, 10, Frames, Compact (Frames with smaller sizes), Wide (Frames with wide controls, help under them) and Lined (no frames, headings with a line, right-aligned labels). Not translated on purpose. ?look=2 / ?look=10 / ?look=frames / ?look=compact / ?look=wide / ?look=lined in the address picks one; the choice is kept in this browser.
+	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2, 10, Frames, Compact (Frames with smaller sizes), Wide (Frames with wide controls, help under them) and Lined (no frames, headings with a line, right-aligned labels). Not translated on purpose. ?look=2 / ?look=10 / ?look=frames / ?look=compact / ?look=wide / ?look=lined in the address picks one; the choice is kept in this browser. Lined is the default (Luis picked it); ?look=current shows the old look.
 	import { onMount } from 'svelte';
 
 	const KEY = 'holyarrs.preview.settingsLook';
 	const looks = ['', '2', '10', 'frames', 'compact', 'wide', 'lined'] as const;
 	const names: Record<string, string> = { '': 'Current', frames: 'Frames', compact: 'Compact', wide: 'Wide', lined: 'Lined' };
-	let { look = $bindable('') }: { look?: string } = $props();
+	let { look = $bindable('lined') }: { look?: string } = $props();
 
 	onMount(() => {
 		const asked = new URLSearchParams(location.search).get('look');
@@ -15,14 +15,15 @@
 		} catch {
 			// Storage blocked: the current look.
 		}
-		const pick = asked === 'current' ? '' : (asked ?? saved ?? '');
-		look = (looks as readonly string[]).includes(pick) ? pick : '';
+		const raw = asked ?? saved ?? 'lined';
+		const pick = raw === 'current' ? '' : raw;
+		look = (looks as readonly string[]).includes(pick) ? pick : 'lined';
 		if (asked !== null) keep(look);
 	});
 	function keep(v: string) {
 		try {
-			if (v) localStorage.setItem(KEY, v);
-			else localStorage.removeItem(KEY);
+			if (v === 'lined') localStorage.removeItem(KEY);
+			else localStorage.setItem(KEY, v || 'current');
 		} catch {
 			// Remembering is optional.
 		}

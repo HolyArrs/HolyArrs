@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "ปล่อยไว้ก่อน",
 	"settings.outsideLists.futureHint": "ซีซันอนาคตเท่านั้นจะอัปเดตเฉพาะซีซันใหม่ให้ทันสมัย",
 	"settings.outsideLists.laterHint": "สิ่งที่เกิดกับซีซันที่ออกในภายหลัง",
-	"settings.outsideLists.hours": "อ่านทุก (ชั่วโมง)",
+	"settings.outsideLists.hours": "อ่านทุก",
 	"settings.outsideLists.hoursHint": "6 ถึง 168 ชั่วโมง การบันทึกจะอ่านทันที",
 	"settings.outsideLists.keep": "อัปเดตให้ทันสมัย",
 	"settings.outsideLists.keepShows": "HolyArrs ดูแลซีซันที่เลือกไว้ด้านบน",

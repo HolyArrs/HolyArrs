@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Jäta need välja",
 	"settings.outsideLists.futureHint": "Ainult tulevased hooajad hoiab ajakohasena ainult uusi hooaegu.",
 	"settings.outsideLists.laterHint": "Mis juhtub hiljem ilmuva hooajaga.",
-	"settings.outsideLists.hours": "Loe iga (tundi)",
+	"settings.outsideLists.hours": "Loe iga",
 	"settings.outsideLists.hoursHint": "6 kuni 168 tundi. Salvestamine loeb selle kohe.",
 	"settings.outsideLists.keep": "Hoia ajakohasena",
 	"settings.outsideLists.keepShows": "HolyArrs hoolitseb ülal valitud hooaegade eest.",

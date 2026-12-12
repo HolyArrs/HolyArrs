@@ -295,7 +295,7 @@ test('accessibility: Settings home, a search and a page with the save bar', asyn
 	await page.getByTestId('search-box').fill('password');
 	expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
 	await page.goto('/settings/naming');
-	await page.getByLabel('Keep deleted files for (days)').fill('8');
+	await page.getByLabel('Keep deleted files for').fill('8');
 	await expect(page.getByTestId('savebar')).toBeVisible();
 	// Scan the bar once it has finished rising in, not halfway through its fade.
 	await page.getByTestId('savebar').evaluate((el) => Promise.all(el.getAnimations({ subtree: true }).map((x) => x.finished)));

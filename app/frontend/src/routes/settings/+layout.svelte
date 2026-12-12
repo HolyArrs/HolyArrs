@@ -38,7 +38,7 @@
 	};
 
 	let { children }: { children: Snippet } = $props();
-	let previewLook = $state(''); // PREVIEW ONLY
+	let previewLook = $state('lined'); // PREVIEW ONLY (Lined is the default look)
 	const current = $derived(appPath(page.url.pathname));
 	const home = $derived(current === '/settings');
 	const currentSection = $derived(sectionFor(sections, current));

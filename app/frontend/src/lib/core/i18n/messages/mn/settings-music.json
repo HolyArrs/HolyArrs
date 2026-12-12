@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz хаяг",
 	"settings.music.optional": "(заавал биш)",
 	"settings.music.mbHint": "Хоосон бол musicbrainz.org-ыг ашиглана; толин сервер ажиллана",
-	"settings.music.cache": "Хариултыг кэшлэх хугацаа (цаг)",
+	"settings.music.cache": "Хариултыг кэшлэх хугацаа",
 	"settings.music.existing": "Санд аль хэдийн байгаа уран бүтээлчид",
 	"settings.music.existingDesc": "Дээрх тохиргоог тэдэнд өгнө. Гараар сонгосон Цомог болон Хэвлэлүүд хэвээр үлдэнэ.",
 	"settings.music.existingMonitor": "Үүний нэмэх цомгуудыг бас авах",

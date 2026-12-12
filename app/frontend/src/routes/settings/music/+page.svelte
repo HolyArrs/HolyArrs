@@ -158,7 +158,7 @@
 					<input id="m-url" class="input mono" bind:value={settings.musicbrainz_url} placeholder="https://musicbrainz.org" autocomplete="off" spellcheck="false" />
 					<span class="hint">{t('settings.music.mbHint')}</span>
 				</div>
-				<Field id="m-hours" label={t('settings.music.cache')}>
+				<Field id="m-hours" label={t('settings.music.cache')} unit={t('health.unit.hours')}>
 					<input id="m-hours" class="input narrow" type="number" min="1" max="720" bind:value={settings.cache_hours} />
 				</Field>
 			{/snippet}

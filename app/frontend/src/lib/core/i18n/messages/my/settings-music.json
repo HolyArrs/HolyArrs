@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz လိပ်စာ",
 	"settings.music.optional": "(ရွေးချယ်နိုင်)",
 	"settings.music.mbHint": "အလွတ်ဆိုလျှင် musicbrainz.org ကို သုံးမည်၊ mirror များလည်း အလုပ်လုပ်သည်",
-	"settings.music.cache": "အဖြေများကို cache ထားမည့်ကြာချိန် (နာရီ)",
+	"settings.music.cache": "အဖြေများကို cache ထားမည့်ကြာချိန်",
 	"settings.music.existing": "Library ထဲ ရှိပြီးသား အနုပညာရှင်များ",
 	"settings.music.existingDesc": "အပေါ်ကဆက်တင်များကို ၎င်းတို့ထံပေးပါ။ သင်ကိုယ်တိုင်ရွေးထားသော အယ်လ်ဘမ်များနှင့် ထုတ်ဝေမှုများ မပြောင်းပါ။",
 	"settings.music.existingMonitor": "၎င်းထည့်သော အယ်လ်ဘမ်များကိုလည်း လိုချင်သည်",

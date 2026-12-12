@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Endereço do MusicBrainz",
 	"settings.music.optional": "(opcional)",
 	"settings.music.mbHint": "Vazio usa musicbrainz.org; espelhos funcionam",
-	"settings.music.cache": "Guardar respostas por (horas)",
+	"settings.music.cache": "Guardar respostas por",
 	"settings.music.existing": "Artistas que já estão na Biblioteca",
 	"settings.music.existingDesc": "Dê-lhes as definições acima. Os álbuns e Edições que escolheu à mão ficam como estão.",
 	"settings.music.existingMonitor": "Querer também os álbuns que isto adiciona",

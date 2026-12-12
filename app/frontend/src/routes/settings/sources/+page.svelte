@@ -336,13 +336,13 @@
 					<Field id="so-cap" label={t('settings.sources.cap')} hint={t('settings.sources.capHint')}>
 						<input id="so-cap" class="input" type="number" min="0" bind:value={form.searches_per_window} />
 					</Field>
-					<Field id="so-win" label={t('settings.sources.window')}>
+					<Field id="so-win" label={t('settings.sources.window')} unit={t('health.unit.hours')}>
 						<input id="so-win" class="input" type="number" min="0" step="0.5" bind:value={form.window_hours} />
 					</Field>
-					<Field id="so-gap" label={t('settings.sources.gap')}>
+					<Field id="so-gap" label={t('settings.sources.gap')} unit={t('health.unit.ms')}>
 						<input id="so-gap" class="input" type="number" min="0" bind:value={form.gap_ms} />
 					</Field>
-					<Field id="so-timeout" label={t('settings.sources.timeout')}>
+					<Field id="so-timeout" label={t('settings.sources.timeout')} unit={t('health.unit.seconds')}>
 						<input id="so-timeout" class="input" type="number" min="1" max="300" bind:value={form.timeout_s} />
 					</Field>
 			</details>
@@ -353,10 +353,10 @@
 						<Field id="so-seed-ratio" label={t('settings.sources.seedRatio')}>
 							<input id="so-seed-ratio" class="input" type="number" min="0" max="1000" step="0.1" bind:value={form.seed_ratio} data-testid="so-seed-ratio" />
 						</Field>
-						<Field id="so-seed-hours" label={t('settings.sources.seedHours')}>
+						<Field id="so-seed-hours" label={t('settings.sources.seedHours')} unit={t('health.unit.hours')}>
 							<input id="so-seed-hours" class="input" type="number" min="0" max="8760" step="0.5" bind:value={form.seed_hours} data-testid="so-seed-hours" />
 						</Field>
-						<Field id="so-pack-hours" label={t('settings.sources.packHours')}>
+						<Field id="so-pack-hours" label={t('settings.sources.packHours')} unit={t('health.unit.hours')}>
 							<input id="so-pack-hours" class="input" type="number" min="0" max="8760" step="0.5" bind:value={form.pack_hours} data-testid="so-pack-hours" />
 						</Field>
 				</details>

@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Dejarlas desactivadas",
 	"settings.outsideLists.futureHint": "Solo temporadas futuras mantiene al día únicamente las temporadas nuevas.",
 	"settings.outsideLists.laterHint": "Qué pasa con una temporada que sale más adelante.",
-	"settings.outsideLists.hours": "Leer cada (horas)",
+	"settings.outsideLists.hours": "Leer cada",
 	"settings.outsideLists.hoursHint": "De 6 a 168 horas. Al guardar se lee ahora.",
 	"settings.outsideLists.keep": "Mantener al día",
 	"settings.outsideLists.keepShows": "HolyArrs se ocupa de las temporadas elegidas arriba.",

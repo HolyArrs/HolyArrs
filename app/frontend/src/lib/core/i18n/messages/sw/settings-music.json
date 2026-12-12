@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Anwani ya MusicBrainz",
 	"settings.music.optional": "(si lazima)",
 	"settings.music.mbHint": "Tupu hutumia musicbrainz.org; vioo vinafanya kazi",
-	"settings.music.cache": "Hifadhi majibu kwa (saa)",
+	"settings.music.cache": "Hifadhi majibu kwa",
 	"settings.music.existing": "Wasanii walio tayari kwenye Maktaba",
 	"settings.music.existingDesc": "Wape mipangilio iliyo juu. Albamu na Matoleo uliyochagua kwa mkono yanabaki kama yalivyo.",
 	"settings.music.existingMonitor": "Pia taka albamu ambazo hii inaongeza",

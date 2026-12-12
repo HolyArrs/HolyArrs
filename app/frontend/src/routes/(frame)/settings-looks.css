@@ -381,3 +381,23 @@ html[data-theme='dark'] .settings-shell[data-settings-look='2'] .settings-conten
 .settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content :is(section.ui-settings, .card, .ui-sheet) :is(.field, .checkline:not(.box), .srow):not(.ask *, .row-fields *, .pm *) { border-top: 0 !important; box-shadow: none !important; padding-inline: 0 !important; background: none; }
 .settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) > :not(.field, .checkline, .srow) { padding-inline: 0 !important; }
 .settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content section.ui-settings .ui-group > :not(legend) { padding-inline: 0 !important; }
+
+/* Lined: pattern boxes (Naming) hold a "?" at their end and their own example under them; they get the wide path width. */
+@container settings (min-width: 600px) {
+	.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *, .pm *):has(> .pat) { grid-template-columns: var(--l-w) minmax(0, var(--c-wide)) !important; }
+}
+.settings-shell:is([data-settings-look='wide'], [data-settings-look='lined']) .settings-content.settings-content.settings-content .field > .pat .pat-box > input.input { height: var(--c-h); min-height: var(--c-h); border-radius: 8px; }
+/* Lined: tables inside sections (folder paths of a Downloader) lose their frame; the column names keep one line. */
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content .pm-wrap { border-radius: 0; box-shadow: none; }
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content .pm :is(th, td):first-child { padding-inline-start: 0; }
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content .pm :is(th, td):last-child { padding-inline-end: 0; }
+/* Lined: lists, tables and empty notes inside Settings lose their frame too; rows keep their hairlines. */
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content :is(.ui-tablewrap, .ui-empty, ul.fl) { border: 0; border-radius: 0; background: none; box-shadow: none; }
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content .ui-empty { padding-inline: 0; }
+@container settings (min-width: 600px) {
+	.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content :is(.ui-settings, .card, .ui-sheet) .field:not(.ask *, .row-fields *, .pm *):has(> textarea.input.mono) { grid-template-columns: var(--l-w) minmax(0, var(--c-wide)) !important; }
+}
+/* Lined: nested fieldsets (Sign-in ways) and the request quality lines sit on the page's left edge with no tile behind them. */
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content section.ui-settings fieldset:not(.ui-group) { padding-inline: 0; margin-inline: 0; border: 0; }
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content .q-box { padding-inline: 0; border-radius: 0; background: none; border-bottom: 1px solid var(--line); }
+.settings-shell[data-settings-look='lined'] .settings-content.settings-content.settings-content .q-box .input { background: var(--input-bg, var(--surface-1)); }

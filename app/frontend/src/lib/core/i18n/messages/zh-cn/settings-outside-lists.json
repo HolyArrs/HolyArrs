@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "不追踪",
 	"settings.outsideLists.futureHint": "“仅未来的季”只会持续追踪新的一季。",
 	"settings.outsideLists.laterHint": "之后上线的一季会怎么处理。",
-	"settings.outsideLists.hours": "读取间隔（小时）",
+	"settings.outsideLists.hours": "读取间隔",
 	"settings.outsideLists.hoursHint": "6 到 168 小时。保存后会立即读取一次。",
 	"settings.outsideLists.keep": "持续追踪",
 	"settings.outsideLists.keepShows": "HolyArrs 会照看上面选定的季。",

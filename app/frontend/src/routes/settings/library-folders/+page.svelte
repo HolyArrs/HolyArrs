@@ -415,11 +415,7 @@
 
 <svelte:head><title>{t('core.settings.libraryFolders.label')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('core.settings.libraryFolders.label')}>
-	{#snippet actions()}
-		{#if !adding && folders.length}<Button icon="plus" variant="primary" type="button" onclick={() => (adding = true)}>{t('settings.libraryFolders.add')}</Button>{/if}
-	{/snippet}
-</PageHeader>
+<PageHeader title={t('core.settings.libraryFolders.label')} />
 
 {#if session.can('owner')}
 	<div class="sc-form hands" data-testid="hands-off">
@@ -580,9 +576,12 @@
 		{#each byKind as g (g.k)}
 			<section class="fl-group">
 				<h3><Icon name={kindIcon(g.k)} size={15} />{kindWord(g.k)}<span class="cnt">{g.items.length}</span></h3>
+				<!-- Column names for the table view (Lined look); each row still names its own parts for screen readers. -->
+				<div class="fl-head" aria-hidden="true"><span>{t('settings.libraryFolders.path')}</span><span class="r">{t('health.check.freeSpace')}</span>{#if rules.length}<span>{t('settings.libraryFolders.quality')}</span>{/if}<span>{t('downloads.col.status')}</span><span></span></div>
 				<ul class="fl" data-view="3">{#each g.items as f (f.id)}{@render row(f)}{/each}</ul>
 			</section>
 		{/each}
+		{#if !adding}<div class="fl-add"><Button icon="plus" type="button" onclick={() => (adding = true)}>{t('settings.libraryFolders.add')}</Button></div>{/if}
 	</div>
 {/if}
 
@@ -726,6 +725,28 @@
 	.fl-group h3 { display: flex; align-items: center; gap: 8px; margin: 0 0 8px 6px; }
 	.fl-group h3 .cnt { padding: 3px 8px; border-radius: var(--r-pill); background: var(--surface-2); font-size: 11px; font-variant-numeric: tabular-nums; }
 	.kind { display: none; }
+	.fl-head { display: none; }
+	.fl-add { display: flex; }
+
+	/* Lined look: each kind is a plain table under its title line: Path · Free space · Quality · Status · actions; no sheet, no tiles. */
+	:global(.settings-shell[data-settings-look='lined']) .fl-group h3 { margin: 0; padding: 0 0 8px; border-bottom: 1px solid var(--line); font: 600 17px/1.3 var(--font-ui); color: var(--text); }
+	:global(.settings-shell[data-settings-look='lined']) .fl-group h3 :global(svg), :global(.settings-shell[data-settings-look='lined']) .fl-group h3 .cnt { display: none; }
+	:global(.settings-shell[data-settings-look='lined']) .fl { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+	:global(.settings-shell[data-settings-look='lined']) .fl .folder { padding: 10px 0; min-height: 0; box-shadow: none; border-bottom: 1px solid var(--line); }
+	:global(.settings-shell[data-settings-look='lined']) .fl .folder:hover { background: none; }
+	:global(.settings-shell[data-settings-look='lined']) .ic { display: none; }
+	:global(.settings-shell[data-settings-look='lined']) .fl-groups { gap: 32px; }
+	:global(.settings-shell[data-settings-look='lined']) .fl-add { margin-top: -20px; }
+	@container settings (min-width: 820.02px) {
+		:global(.settings-shell[data-settings-look='lined']) .fl-group { --fl-cols: minmax(0, 1fr) 120px 232px 180px auto; }
+		:global(.settings-shell[data-settings-look='lined']) .fl-group:not(:has(.qpick)) { --fl-cols: minmax(0, 1fr) 120px 180px auto; }
+		:global(.settings-shell[data-settings-look='lined']) .fl-head { display: grid; grid-template-columns: var(--fl-cols); column-gap: 16px; padding: 8px 0 6px; border-bottom: 1px solid var(--line); color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); }
+		:global(.settings-shell[data-settings-look='lined']) .fl-head .r { text-align: end; }
+		:global(.settings-shell[data-settings-look='lined']) .folder { grid-template-columns: var(--fl-cols); }
+		:global(.settings-shell[data-settings-look='lined']) .folder .nt, :global(.settings-shell[data-settings-look='lined']) .folder .mv { grid-column: 1 / -1; }
+		:global(.settings-shell[data-settings-look='lined']) .qpick { width: auto; }
+		:global(.settings-shell[data-settings-look='lined']) .qpick :global(.trigger.row), :global(.settings-shell[data-settings-look='lined']) .qro { padding-inline: 0; }
+	}
 
 	@container settings (max-width: 820px) {
 		.folder { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: 'ic grow grow' 'ic st st' 'ic q q' 'ic free acts' 'ic nt nt' 'ic na na' 'ic lo lo' 'ic flt flt'; row-gap: 6px; }

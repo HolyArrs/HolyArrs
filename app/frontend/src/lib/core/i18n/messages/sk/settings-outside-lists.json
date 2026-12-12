@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Nechať vypnuté",
 	"settings.outsideLists.futureHint": "Iba budúce série udržiava aktuálne len nové série.",
 	"settings.outsideLists.laterHint": "Čo sa stane so sériou, ktorá vyjde neskôr.",
-	"settings.outsideLists.hours": "Čítať každých (hodín)",
+	"settings.outsideLists.hours": "Čítať každých",
 	"settings.outsideLists.hoursHint": "6 až 168 hodín. Uloženie ho prečíta hneď.",
 	"settings.outsideLists.keep": "Udržiavať aktuálne",
 	"settings.outsideLists.keepShows": "HolyArrs sa stará o série vybrané vyššie.",

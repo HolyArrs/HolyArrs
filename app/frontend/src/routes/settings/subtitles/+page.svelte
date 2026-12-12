@@ -515,16 +515,16 @@
 			</label>
 			{#snippet advanced()}
 			<div class="two">
-				<Field id="s-hours" label={t('settings.subtitles.searchHours')}>
+				<Field id="s-hours" label={t('settings.subtitles.searchHours')} unit={t('health.unit.hours')}>
 					<input id="s-hours" form="subtitle-form" class="input narrow" type="number" min="1" max="168" bind:value={settings!.search_hours} />
 				</Field>
 			</div>
 				{#if settings!.better}
 					<div class="two">
-						<Field id="b-hours" label={t('settings.subtitles.everyHours')}>
+						<Field id="b-hours" label={t('settings.subtitles.everyHours')} unit={t('health.unit.hours')}>
 							<input id="b-hours" form="subtitle-form" class="input narrow" type="number" min="6" max="168" bind:value={settings!.better_hours} />
 						</Field>
-						<Field id="b-days" label={t('settings.subtitles.lastDays')}>
+						<Field id="b-days" label={t('settings.subtitles.lastDays')} unit={t('health.unit.days')}>
 							<input id="b-days" form="subtitle-form" class="input narrow" type="number" min="0" max="30" bind:value={settings!.better_days} />
 						</Field>
 					</div>
@@ -588,7 +588,7 @@
 				</p>
 				{#snippet advanced()}
 					<div class="three">
-						<Field id="sy-step" label={t('settings.subtitles.shift')}>
+						<Field id="sy-step" label={t('settings.subtitles.shift')} unit={t('health.unit.ms')}>
 							<input id="sy-step" form="subtitle-form" class="input narrow" type="number" min="10" max="60000" bind:value={settings!.sync_step_ms} />
 						</Field>
 						<Field id="sy-from" label={t('settings.subtitles.fpsFrom')}>

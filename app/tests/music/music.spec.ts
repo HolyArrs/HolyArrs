@@ -69,11 +69,11 @@ test('the owner adds a music folder and looks at Settings > Music', async () => 
 	await openAdvanced(own);
 	await expect(own.getByRole('checkbox', { name: 'Live', exact: true })).not.toBeChecked();
 	await expect(own.getByLabel('Which Pressing an album follows')).toHaveValue('common');
-	await own.getByLabel('Cache answers for (hours)').fill('48');
+	await own.getByLabel('Cache answers for').fill('48');
 	await own.getByRole('button', { name: 'Save' }).click();
 	await expect(own.getByRole('status')).toContainText('Music settings saved');
 	await own.reload();
-	await expect(own.getByLabel('Cache answers for (hours)')).toHaveValue('48');
+	await expect(own.getByLabel('Cache answers for')).toHaveValue('48');
 	await axe(own, 'settings music');
 });
 

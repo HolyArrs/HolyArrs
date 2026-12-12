@@ -18,7 +18,7 @@
 	"settings.health.every": "अपडेट की जांच हर",
 	"settings.health.day": "दिन",
 	"settings.health.days": "{n} दिन",
-	"settings.health.lowSpace": "खाली जगह इससे कम होने पर चेतावनी दें (MB)",
+	"settings.health.lowSpace": "खाली जगह इससे कम होने पर चेतावनी दें",
 	"settings.health.lowSpaceHint": "हर लाइब्रेरी फ़ोल्डर की डिस्क के लिए",
 	"settings.health.minutes": "हर कितने मिनट पर जांचें",
 	"settings.health.guard": "लगातार इतनी बार चलने के बाद अलर्ट दें",

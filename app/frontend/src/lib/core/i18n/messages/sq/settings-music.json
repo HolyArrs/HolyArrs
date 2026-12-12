@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Adresa e MusicBrainz",
 	"settings.music.optional": "(opsionale)",
 	"settings.music.mbHint": "Bosh përdor musicbrainz.org; pasqyrat funksionojnë",
-	"settings.music.cache": "Mbaj përgjigjet për (orë)",
+	"settings.music.cache": "Mbaj përgjigjet për",
 	"settings.music.existing": "Artistët që janë tashmë në Bibliotekë",
 	"settings.music.existingDesc": "Jepuni atyre cilësimet më sipër. Albumet dhe Botimet që zgjodhët me dorë mbeten siç janë.",
 	"settings.music.existingMonitor": "Dua edhe albumet që shton kjo",

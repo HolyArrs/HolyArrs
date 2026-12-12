@@ -176,13 +176,13 @@
 						<option value={30}>{t('settings.health.days', { n: 30 })}</option>
 					</select>
 				</Field>
-				<Field id="hs-low" label={t('settings.health.lowSpace')} hint={t('settings.health.lowSpaceHint')}>
+				<Field id="hs-low" label={t('settings.health.lowSpace')} hint={t('settings.health.lowSpaceHint')} unit={t('health.unit.mb')}>
 					<input id="hs-low" class="input" type="number" min="0" bind:value={settings.low_space_mb} />
 				</Field>
 				{#if settingsError}<p class="form-error" role="alert">{settingsError}</p>{/if}
 				{#snippet advanced()}
 					<div class="two">
-						<Field id="hs-every" label={t('settings.health.minutes')}>
+						<Field id="hs-every" label={t('settings.health.minutes')} unit={t('health.unit.minutes')}>
 							<input id="hs-every" class="input" type="number" min="1" max="1440" bind:value={settings!.every_minutes} />
 						</Field>
 						<Field id="hs-guard" label={t('settings.health.guard')} hint={t('settings.health.guardHint')}>

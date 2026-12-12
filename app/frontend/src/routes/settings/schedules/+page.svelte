@@ -323,6 +323,13 @@
 	/* Same sheet as every other Settings section. */
 	.sched-card { container-type: inline-size; overflow: hidden; border: var(--sheet-edge); border-radius: var(--sheet-r); background: var(--sheet-bg); box-shadow: var(--sheet-shadow); }
 	.sched-card ul { margin: 0; padding: 0; list-style: none; }
+	/* Lined look: job tables lose their own frame; the column names keep their line and rows run to the page edge. */
+	:global(.settings-shell[data-settings-look='lined']) .s-card, :global(.settings-shell[data-settings-look='lined']) .sched-card, :global(.settings-shell[data-settings-look='lined']) .now-card { border: 0; border-radius: 0; background: none; box-shadow: none; overflow: visible; }
+	:global(.settings-shell[data-settings-look='lined']) .cols { padding-inline: 0; }
+	:global(.settings-shell[data-settings-look='lined']) .group-head { margin-inline: 0; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
+	:global(.settings-shell[data-settings-look='lined']) .line { padding-inline: 0; }
+	:global(.settings-shell[data-settings-look='lined']) .now-card li { padding-inline: 0; }
+	:global(.settings-shell[data-settings-look='lined']) li + li::before { left: 0; }
 
 	.now { margin-bottom: 22px; }
 	.now-card { padding: 4px 0; list-style: none; box-shadow: 0 0 0 1px color-mix(in srgb, var(--wait) 40%, var(--line)); }

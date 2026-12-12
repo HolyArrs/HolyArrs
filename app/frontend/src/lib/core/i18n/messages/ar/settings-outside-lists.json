@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "اتركها متوقفة",
 	"settings.outsideLists.futureHint": "خيار المواسم المستقبلية يبقي المواسم الجديدة فقط محدّثة.",
 	"settings.outsideLists.laterHint": "ما يحدث لموسم يصدر لاحقًا.",
-	"settings.outsideLists.hours": "اقرأ كل (ساعة)",
+	"settings.outsideLists.hours": "اقرأ كل",
 	"settings.outsideLists.hoursHint": "من 6 إلى 168 ساعة. الحفظ يقرأها الآن.",
 	"settings.outsideLists.keep": "مواكبة الجديد",
 	"settings.outsideLists.keepShows": "يعتني HolyArrs بالمواسم المختارة أعلاه.",

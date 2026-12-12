@@ -18,7 +18,7 @@
 	"settings.health.every": "Frissítések ellenőrzése",
 	"settings.health.day": "naponta",
 	"settings.health.days": "{n} naponta",
-	"settings.health.lowSpace": "Figyelmeztetés, ha a szabad hely kevesebb ennél (MB)",
+	"settings.health.lowSpace": "Figyelmeztetés, ha a szabad hely kevesebb ennél",
 	"settings.health.lowSpaceHint": "Médiatár-mappánként a lemezen",
 	"settings.health.minutes": "Ellenőrzés ennyi percenként",
 	"settings.health.guard": "Értesítés ennyi egymást követő futás után",

@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz-vistfang",
 	"settings.music.optional": "(valfrjálst)",
 	"settings.music.mbHint": "Tómt notar musicbrainz.org; speglar virka",
-	"settings.music.cache": "Geyma svör í (klst.)",
+	"settings.music.cache": "Geyma svör í",
 	"settings.music.existing": "Flytjendur sem eru þegar í safninu",
 	"settings.music.existingDesc": "Gefðu þeim stillingarnar hér að ofan. Plötur og pressanir sem þú valdir handvirkt haldast óbreyttar.",
 	"settings.music.existingMonitor": "Vilja líka plöturnar sem þetta bætir við",

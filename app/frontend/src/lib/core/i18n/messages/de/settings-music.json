@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz-Adresse",
 	"settings.music.optional": "(optional)",
 	"settings.music.mbHint": "Leer nutzt musicbrainz.org; Spiegelserver gehen auch",
-	"settings.music.cache": "Antworten zwischenspeichern für (Stunden)",
+	"settings.music.cache": "Antworten zwischenspeichern für",
 	"settings.music.existing": "Künstler, die schon in der Bibliothek sind",
 	"settings.music.existingDesc": "Gib ihnen die Einstellungen oben. Alben und Ausgaben, die du von Hand gewählt hast, bleiben, wie sie sind.",
 	"settings.music.existingMonitor": "Auch die Alben wünschen, die dadurch hinzukommen",

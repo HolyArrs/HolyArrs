@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "オフのままにする",
 	"settings.outsideLists.futureHint": "「今後のシーズンのみ」は、新しいシーズンだけを最新に保ちます。",
 	"settings.outsideLists.laterHint": "あとから公開されるシーズンの扱いです。",
-	"settings.outsideLists.hours": "読み取り間隔(時間)",
+	"settings.outsideLists.hours": "読み取り間隔",
 	"settings.outsideLists.hoursHint": "6 ~ 168 時間。保存するとすぐに読み取ります。",
 	"settings.outsideLists.keep": "最新に保つ",
 	"settings.outsideLists.keepShows": "上で選んだシーズンを HolyArrs が管理します。",

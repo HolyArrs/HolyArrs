@@ -19,7 +19,7 @@
 	"settings.naming.scanLimitHint": "பெரிய நூலகங்கள் பகுதி பகுதியாக ஸ்கேன் ஆகும்",
 	"settings.naming.musicScanLimit": "ஒவ்வொரு இசை ஸ்கேனிலும் படிக்கும் கலைஞர் கோப்புறைகள்",
 	"settings.naming.musicScanLimitHint": "MusicBrainz வினாடிக்கு ஒரு தேடலை மட்டுமே அனுமதிப்பதால் குறைவு",
-	"settings.naming.minFree": "எப்போதும் இவ்வளவு காலி இடத்தை விட்டு வையுங்கள் (MB)",
+	"settings.naming.minFree": "எப்போதும் இவ்வளவு காலி இடத்தை விட்டு வையுங்கள்",
 	"settings.naming.minFreeHint": "இதற்குக் கீழே இறக்குமதிகள் நிற்கும். குறைந்தது 100 MB.",
 	"settings.naming.skipCheck": "காலி இடச் சோதனையைத் தவிர்",
 	"settings.naming.skipCheckHint": "காலி இடத்தைத் தவறாகக் காட்டும் வட்டுகளுக்கு",

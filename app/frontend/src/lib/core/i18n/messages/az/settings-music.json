@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz ünvanı",
 	"settings.music.optional": "(istəyə bağlı)",
 	"settings.music.mbHint": "Boş olsa musicbrainz.org istifadə olunur; güzgülər də işləyir",
-	"settings.music.cache": "Cavabları keşdə saxla (saat)",
+	"settings.music.cache": "Cavabları keşdə saxla",
 	"settings.music.existing": "Artıq Kitabxanada olan ifaçılar",
 	"settings.music.existingDesc": "Onlara yuxarıdakı ayarları verin. Əl ilə seçdiyiniz albomlar və nəşrlər olduğu kimi qalır.",
 	"settings.music.existingMonitor": "Bunun əlavə etdiyi albomları da istəyirəm",

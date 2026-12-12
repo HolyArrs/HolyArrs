@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "끄기",
 	"settings.outsideLists.futureHint": "앞으로 나올 시즌만 선택하면 새 시즌만 최신 상태로 유지합니다.",
 	"settings.outsideLists.laterHint": "나중에 나오는 시즌을 어떻게 처리할지 정합니다.",
-	"settings.outsideLists.hours": "읽기 주기 (시간)",
+	"settings.outsideLists.hours": "읽기 주기",
 	"settings.outsideLists.hoursHint": "6~168시간. 저장하면 지금 읽습니다.",
 	"settings.outsideLists.keep": "최신 상태 유지",
 	"settings.outsideLists.keepShows": "HolyArrs가 위에서 고른 시즌을 관리합니다.",

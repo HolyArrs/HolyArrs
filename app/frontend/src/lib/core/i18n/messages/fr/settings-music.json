@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Adresse MusicBrainz",
 	"settings.music.optional": "(facultatif)",
 	"settings.music.mbHint": "Vide : musicbrainz.org ; les miroirs fonctionnent",
-	"settings.music.cache": "Garder les réponses en cache (heures)",
+	"settings.music.cache": "Garder les réponses en cache",
 	"settings.music.existing": "Artistes déjà dans la Bibliothèque",
 	"settings.music.existingDesc": "Leur donner les réglages ci-dessus. Les albums et pressages choisis à la main restent tels quels.",
 	"settings.music.existingMonitor": "Vouloir aussi les albums ajoutés",

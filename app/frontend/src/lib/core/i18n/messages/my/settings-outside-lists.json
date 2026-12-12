@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "ပိတ်ထားရန်",
 	"settings.outsideLists.futureHint": "အနာဂတ်ရာသီများသာ ဆိုလျှင် ရာသီအသစ်များကိုသာ နောက်ဆုံးအခြေအနေထိန်းသည်။",
 	"settings.outsideLists.laterHint": "နောက်မှထွက်လာသော ရာသီအတွက် ဖြစ်မည့်အရာ။",
-	"settings.outsideLists.hours": "ဖတ်မည့်ကြားကာလ (နာရီ)",
+	"settings.outsideLists.hours": "ဖတ်မည့်ကြားကာလ",
 	"settings.outsideLists.hoursHint": "6 မှ 168 နာရီ။ သိမ်းလျှင် ယခုဖတ်မည်။",
 	"settings.outsideLists.keep": "နောက်ဆုံးအခြေအနေ ထိန်းရန်",
 	"settings.outsideLists.keepShows": "HolyArrs က အပေါ်တွင်ရွေးထားသော ရာသီများကို ထိန်းသည်။",

@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz-adres",
 	"settings.music.optional": "(opsioneel)",
 	"settings.music.mbHint": "Leeg gebruik musicbrainz.org; spieëls werk",
-	"settings.music.cache": "Hou antwoorde in kas vir (ure)",
+	"settings.music.cache": "Hou antwoorde in kas vir",
 	"settings.music.existing": "Kunstenaars reeds in die Biblioteek",
 	"settings.music.existingDesc": "Gee hulle die instellings hierbo. Albums en Uitgawes wat jy self gekies het, bly soos hulle is.",
 	"settings.music.existingMonitor": "Wil ook die albums hê wat dit byvoeg",

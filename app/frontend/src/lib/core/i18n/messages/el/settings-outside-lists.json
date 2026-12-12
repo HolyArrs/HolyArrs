@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Να μένουν απενεργοποιημένες",
 	"settings.outsideLists.futureHint": "Με την επιλογή «Μόνο μελλοντικές σεζόν» ενημερώνονται μόνο οι νέες σεζόν.",
 	"settings.outsideLists.laterHint": "Τι γίνεται με μια σεζόν που θα κυκλοφορήσει αργότερα.",
-	"settings.outsideLists.hours": "Ανάγνωση κάθε (ώρες)",
+	"settings.outsideLists.hours": "Ανάγνωση κάθε",
 	"settings.outsideLists.hoursHint": "6 έως 168 ώρες. Η αποθήκευση τη διαβάζει αμέσως.",
 	"settings.outsideLists.keep": "Διατήρηση ενημερωμένου",
 	"settings.outsideLists.keepShows": "Το HolyArrs φροντίζει τις σεζόν που επιλέξατε παραπάνω.",

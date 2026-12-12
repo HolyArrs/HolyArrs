@@ -19,7 +19,7 @@
 	"settings.naming.scanLimitHint": "വലിയ ലൈബ്രറികൾ ഭാഗങ്ങളായി സ്കാൻ ചെയ്യും",
 	"settings.naming.musicScanLimit": "ഓരോ സംഗീത സ്കാനിലും വായിക്കുന്ന കലാകാരൻ ഫോൾഡറുകൾ",
 	"settings.naming.musicScanLimitHint": "MusicBrainz സെക്കൻഡിൽ ഒരു ലുക്കപ്പ് മാത്രം അനുവദിക്കുന്നതിനാൽ കുറവ്",
-	"settings.naming.minFree": "എപ്പോഴും ഇത്രയും സ്ഥലം ഒഴിവാക്കുക (MB)",
+	"settings.naming.minFree": "എപ്പോഴും ഇത്രയും സ്ഥലം ഒഴിവാക്കുക",
 	"settings.naming.minFreeHint": "ഇതിന് താഴെയെത്തിയാൽ ഇംപോർട്ടുകൾ നിലയ്ക്കും. കുറഞ്ഞത് 100 MB.",
 	"settings.naming.skipCheck": "ഒഴിഞ്ഞ സ്ഥല പരിശോധന ഒഴിവാക്കുക",
 	"settings.naming.skipCheckHint": "ഒഴിഞ്ഞ സ്ഥലം തെറ്റായി കാണിക്കുന്ന ഡിസ്കുകൾക്ക്",

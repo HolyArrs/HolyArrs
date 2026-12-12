@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Kapalı bırak",
 	"settings.outsideLists.futureHint": "Yalnızca gelecek sezonlar, yeni sezonları güncel tutar.",
 	"settings.outsideLists.laterHint": "Sonradan çıkan bir sezona ne olacağı.",
-	"settings.outsideLists.hours": "Okuma sıklığı (saat)",
+	"settings.outsideLists.hours": "Okuma sıklığı",
 	"settings.outsideLists.hoursHint": "6 ile 168 saat arası. Kaydedince şimdi okur.",
 	"settings.outsideLists.keep": "Güncel tut",
 	"settings.outsideLists.keepShows": "HolyArrs yukarıda seçilen sezonlara göz kulak olur.",

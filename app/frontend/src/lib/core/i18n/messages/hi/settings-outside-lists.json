@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "उन्हें बंद रखें",
 	"settings.outsideLists.futureHint": "सिर्फ़ आने वाले सीज़न चुनने पर केवल नए सीज़न अप-टू-डेट रखे जाते हैं।",
 	"settings.outsideLists.laterHint": "बाद में आने वाले सीज़न के साथ क्या हो।",
-	"settings.outsideLists.hours": "हर इतने घंटे में पढ़ें (घंटे)",
+	"settings.outsideLists.hours": "हर इतने घंटे में पढ़ें",
 	"settings.outsideLists.hoursHint": "6 से 168 घंटे। सेव करते ही अभी पढ़ी जाती है।",
 	"settings.outsideLists.keep": "अप-टू-डेट रखना",
 	"settings.outsideLists.keepShows": "ऊपर चुने गए सीज़न की देखभाल HolyArrs करता है।",

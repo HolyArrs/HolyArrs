@@ -100,7 +100,7 @@ test('change, turn off and remove a list; take a movie off the Never-add list', 
 	await page.goto('/settings/outside-lists');
 	const row = page.getByTestId('outside-list').filter({ hasText: 'Lab list' });
 	await row.getByRole('button', { name: 'Change' }).click();
-	await page.getByLabel('Read every (hours)').fill('48');
+	await page.getByLabel('Read every').fill('48');
 	await page.getByRole('checkbox', { name: /^Read this list/ }).uncheck();
 	await page.locator('form.sc-form').getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(row).toContainText('every 2 days');

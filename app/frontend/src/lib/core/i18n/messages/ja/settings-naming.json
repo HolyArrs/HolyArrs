@@ -19,7 +19,7 @@
 	"settings.naming.scanLimitHint": "大きなライブラリは、何回かに分けてスキャンします",
 	"settings.naming.musicScanLimit": "音楽のスキャン 1 回で読むアーティストフォルダー数",
 	"settings.naming.musicScanLimitHint": "MusicBrainz は 1 秒に 1 回の問い合わせまでのため、少なめです",
-	"settings.naming.minFree": "常に残しておく空き容量(MB)",
+	"settings.naming.minFree": "常に残しておく空き容量",
 	"settings.naming.minFreeHint": "これを下回るとインポートが止まります。最小は 100 MB。",
 	"settings.naming.skipCheck": "空き容量の確認をスキップ",
 	"settings.naming.skipCheckHint": "空き容量を正しく報告しないディスク用",

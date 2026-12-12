@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "د MusicBrainz پته",
 	"settings.music.optional": "(اختیاري)",
 	"settings.music.mbHint": "خالي musicbrainz.org کاروي؛ هینداري هم کار کوي",
-	"settings.music.cache": "ځوابونه وساته تر (ساعتونه)",
+	"settings.music.cache": "ځوابونه وساته تر",
 	"settings.music.existing": "هغه هنرمندان چې دمخه په کتابتون کې دي",
 	"settings.music.existingDesc": "پورته ترتیبات ورته ورکړئ. هغه البومونه او چاپونه چې تاسو په لاس ټاکلي، همداسې پاتې کیږي.",
 	"settings.music.existingMonitor": "هغه البومونه هم وغواړئ چې دا یې زیاتوي",

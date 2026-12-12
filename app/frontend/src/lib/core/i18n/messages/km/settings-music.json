@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "អាសយដ្ឋាន MusicBrainz",
 	"settings.music.optional": "(ស្រេចចិត្ត)",
 	"settings.music.mbHint": "ទុកទទេប្រើ musicbrainz.org; mirror ក៏ដំណើរការ",
-	"settings.music.cache": "រក្សាចម្លើយរយៈពេល (ម៉ោង)",
+	"settings.music.cache": "រក្សាចម្លើយរយៈពេល",
 	"settings.music.existing": "សិល្បករដែលមានក្នុងបណ្ណាល័យរួចហើយ",
 	"settings.music.existingDesc": "ផ្តល់ការកំណត់ខាងលើដល់ពួកគេ។ អាល់ប៊ុម និង Pressing ដែលអ្នកបានរើសដោយដៃ នៅដដែល។",
 	"settings.music.existingMonitor": "ចង់បានអាល់ប៊ុមដែលវាបន្ថែមផងដែរ",

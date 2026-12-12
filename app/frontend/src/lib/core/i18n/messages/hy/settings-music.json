@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz-ի հասցե",
 	"settings.music.optional": "(ըստ ցանկության)",
 	"settings.music.mbHint": "Դատարկը օգտագործում է musicbrainz.org. հայելիները նույնպես աշխատում են",
-	"settings.music.cache": "Պահել պատասխանները (ժամ)",
+	"settings.music.cache": "Պահել պատասխանները",
 	"settings.music.existing": "Գրադարանում արդեն եղած կատարողները",
 	"settings.music.existingDesc": "Տվեք նրանց վերևի կարգավորումները։ Ձեռքով ընտրված ալբոմներն ու թողարկումները կմնան նույնը։",
 	"settings.music.existingMonitor": "Ցանկանալ նաև սրանով ավելացված ալբոմները",

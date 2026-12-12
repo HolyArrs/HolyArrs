@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Cyfeiriad MusicBrainz",
 	"settings.music.optional": "(dewisol)",
 	"settings.music.mbHint": "Mae gwag yn defnyddio musicbrainz.org; mae drychau'n gweithio",
-	"settings.music.cache": "Storio atebion am (oriau)",
+	"settings.music.cache": "Storio atebion am",
 	"settings.music.existing": "Artistiaid sydd eisoes yn y Llyfrgell",
 	"settings.music.existingDesc": "Rhowch y gosodiadau uchod iddyn nhw. Mae Albymau a Gwasgiadau a ddewisoch â llaw yn aros fel y maen nhw.",
 	"settings.music.existingMonitor": "Eisiau'r albymau mae hyn yn eu hychwanegu hefyd",

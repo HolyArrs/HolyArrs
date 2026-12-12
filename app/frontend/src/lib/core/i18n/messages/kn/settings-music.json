@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz ವಿಳಾಸ",
 	"settings.music.optional": "(ಐಚ್ಛಿಕ)",
 	"settings.music.mbHint": "ಖಾಲಿಯಾದರೆ musicbrainz.org ಬಳಸುತ್ತದೆ; ಮಿರರ್‌ಗಳು ಕೆಲಸ ಮಾಡುತ್ತವೆ",
-	"settings.music.cache": "ಉತ್ತರಗಳನ್ನು ಕ್ಯಾಶ್ ಮಾಡುವ ಅವಧಿ (ಗಂಟೆಗಳು)",
+	"settings.music.cache": "ಉತ್ತರಗಳನ್ನು ಕ್ಯಾಶ್ ಮಾಡುವ ಅವಧಿ",
 	"settings.music.existing": "ಈಗಾಗಲೇ ಲೈಬ್ರರಿಯಲ್ಲಿರುವ ಕಲಾವಿದರು",
 	"settings.music.existingDesc": "ಮೇಲಿನ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅವರಿಗೆ ಕೊಡಿ. ನೀವು ಕೈಯಾರೆ ಆರಿಸಿದ ಆಲ್ಬಂಗಳು ಮತ್ತು ಪ್ರೆಸ್ಸಿಂಗ್‌ಗಳು ಹಾಗೆಯೇ ಉಳಿಯುತ್ತವೆ.",
 	"settings.music.existingMonitor": "ಇದು ಸೇರಿಸುವ ಆಲ್ಬಂಗಳೂ ಬೇಕು",

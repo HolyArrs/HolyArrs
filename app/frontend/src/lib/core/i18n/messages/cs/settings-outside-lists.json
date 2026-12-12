@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Nechat je vypnuté",
 	"settings.outsideLists.futureHint": "Jen budoucí řady udržuje aktuální jen nové řady.",
 	"settings.outsideLists.laterHint": "Co se stane s řadou, která vyjde později.",
-	"settings.outsideLists.hours": "Číst každých (hodin)",
+	"settings.outsideLists.hours": "Číst každých",
 	"settings.outsideLists.hoursHint": "6 až 168 hodin. Uložením se seznam přečte hned.",
 	"settings.outsideLists.keep": "Udržovat aktuální",
 	"settings.outsideLists.keepShows": "HolyArrs se stará o řady vybrané výše.",
