@@ -370,12 +370,16 @@ func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bo
 		if ge && pr.Body.ReplaceUnderMin {
 			ge = !underMinTx(ctx, tx, v, sl, name, f, pr.Body)
 		}
-		var live, itemKept bool
-		if err := tx.QueryRowContext(ctx, `SELECT p.dropped_at IS NULL, i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1)
-			FROM items i LEFT JOIN parts p ON p.id = i.part_id WHERE i.id = ?`, sl.ItemID).Scan(&live, &itemKept); err != nil {
+		var live, itemKept, album bool
+		if err := tx.QueryRowContext(ctx, `SELECT p.dropped_at IS NULL, COALESCE(p.kind = 'album', 0), i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1 AND (p.kind != 'album' OR p.included = 1))
+			FROM items i LEFT JOIN parts p ON p.id = i.part_id WHERE i.id = ?`, sl.ItemID).Scan(&live, &album, &itemKept); err != nil {
 			return nil, err
 		}
 		kept := keep && live && mediafiles.SlotKept(sl, itemKept, v.KeepUpToDate)
+		if album {
+			// Album search has no per-copy choice, so a track follows its album.
+			kept = keep && live && itemKept && v.KeepUpToDate
+		}
 		to := sl.State
 		switch {
 		case sl.State == mediafiles.SlotInLibrary && !ge && kept:
@@ -397,6 +401,26 @@ func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bo
 		out = append(out, SlotChange{SlotID: sl.ID, From: string(sl.State), To: string(to), GoodEnoughFrom: sl.GoodEnough, GoodEnoughTo: ge})
 	}
 	return out, nil
+}
+
+// RecheckGoodEnoughTx runs goodEnoughTx on every Version of a title. It is
+// for a switched season, episode or copy choice, which changes which Slots
+// are kept without changing the title.
+func RecheckGoodEnoughTx(ctx context.Context, tx *sql.Tx, titleID int64, by domain.Actor) error {
+	var t mediafiles.Title
+	if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
+		return err
+	}
+	vs, err := database.Select[mediafiles.Version](ctx, tx, "versions", "title_id = ?", titleID)
+	if err != nil {
+		return err
+	}
+	for _, v := range vs {
+		if _, err := goodEnoughTx(ctx, tx, v, t.KeepUpToDate, by); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func fileMeetsVersionChoices(v mediafiles.Version, f mediafiles.File) bool {
