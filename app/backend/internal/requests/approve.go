@@ -362,6 +362,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
 		return 0, false, err
 	}
+	if set, err = s.withAddDefaults(ctx, a, set); err != nil {
+		return 0, false, err
+	}
 	if err := askedRules(ctx, db, a, &opt, set.FourKLibraryFolderID, set.FourKPickRulesID, set.LibraryFolderID); err != nil {
 		return 0, false, err
 	}
@@ -394,6 +397,33 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 		return dup.TitleID, kept, err
 	}
 	return tid, false, err
+}
+
+// withAddDefaults fills a movie or show request folder or Pick rules left
+// at 0 with the saved Movies and TV default, while it can still be used. A 4K
+// ask is left alone: the default would take it from a 4K storage group.
+func (s *Service) withAddDefaults(ctx context.Context, a domain.Ask, set Settings) (Settings, error) {
+	if a.FourK {
+		return set, nil
+	}
+	db := s.Store.Read()
+	d, _, err := library.ReadTitleDefaults(ctx, db)
+	if err != nil {
+		return set, err
+	}
+	if set.LibraryFolderID == 0 && library.UsableDefault(ctx, db, "library_folders", "movie", d.Movie.LibraryFolderID) {
+		set.LibraryFolderID = d.Movie.LibraryFolderID
+	}
+	if set.ShowLibraryFolderID == 0 && library.UsableDefault(ctx, db, "library_folders", "show", d.Show.LibraryFolderID) {
+		set.ShowLibraryFolderID = d.Show.LibraryFolderID
+	}
+	if set.PickRulesID == 0 && library.UsableDefault(ctx, db, "pick_rules", "movie", d.Movie.PickRulesID) {
+		set.PickRulesID = d.Movie.PickRulesID
+	}
+	if set.ShowPickRulesID == 0 && library.UsableDefault(ctx, db, "pick_rules", "show", d.Show.PickRulesID) {
+		set.ShowPickRulesID = d.Show.PickRulesID
+	}
+	return set, nil
 }
 
 // animePlace answers the Request settings an ask is approved with. For an

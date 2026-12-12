@@ -9,6 +9,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - Adding HolyArrs to a phone's home screen now names it HolyArrs, not "Home · HolyArrs". ([#1859](https://github.com/HolyArrs/HolyArrs/issues/1859)) [@JefCurtis]
 - A search no longer downloads .torrent files for releases your Pick rules would turn down, or from private sites, so it stops using up a tracker's daily download limit. ([#2048](https://github.com/HolyArrs/HolyArrs/issues/2048)) [@brydenryder1987-cyber]
 - Shows on TheTVDB details work without a TheTVDB key of your own: HolyArrs reads TheTVDB through its metadata server, and shows imported from Sonarr come in on TheTVDB so their episode numbers match the file names. ([#482](https://github.com/HolyArrs/HolyArrs/issues/482)) [sittingmongoose]
+- Approved requests go to your default Library folder when no request folder is set. ([#2055](https://github.com/HolyArrs/HolyArrs/issues/2055))
 - Shows imported from Sonarr no longer leave files unattached, or put them on the wrong episode, when TheTVDB and TMDB number episodes differently. ([#2009](https://github.com/HolyArrs/HolyArrs/issues/2009)) [sittingmongoose]
 - A Source that fails now says why in the container log, so a failing Prowlarr site can be traced. ([#1871](https://github.com/HolyArrs/HolyArrs/issues/1871)) [@loadamasta]
 - The container log shows each step while HolyArrs updates its data. ([#1324](https://github.com/HolyArrs/HolyArrs/issues/1324))
