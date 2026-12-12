@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "губи се, ако контейнерът се създаде отново",
 	"home.downloads": "Изтегляния",
 	"home.waitingForTheirFiles": "чакат файловете си",
+	"home.waitingToBeCleared": "чака изчистване",
+	"home.noSaveFolder": "няма папка за запис",
+	"home.noSaveFolderMany": "нямат папка за запис",
 	"home.masterKey": "Главен ключ",
 	"home.noKeyKitSaved": "няма запазен комплект с ключове",
 	"home.trailers": "Трейлъри",
@@ -55,6 +58,7 @@
 	"home.health": "състоянието",
 	"home.homeCouldNotCheck": "„Начало“ не можа да провери {what} в момента.",
 	"home.needADecision": "{n} чакат решение",
+	"home.needADecisionOne": "{n} чака решение",
 	"home.downloadsFailed": "{n} изтегляния не успяха",
 	"home.moreOnHealth": "Още {n} в „Състояние“",
 	"home.moreOnStatus": "Още {n} в „Състояние“",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Сървърът за метаданни не работи",
 	"home.metadataServerOnline": "Сървърът за метаданни е достъпен",
 	"home.homeCouldNotRead3": "„Начало“ не можа да прочете изтеглянията в момента.",
-	"home.waitingToBeCleared": "чака изчистване",
-	"home.noSaveFolder": "няма папка за запис",
-	"home.noSaveFolderMany": "нямат папка за запис",
 	"home.off": "Изключено",
 	"home.sourcesOff": "Изключено в Части",
 	"home.noneForSources": "липсва за това, което намират източниците ви",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Популярни заглавия, които излизат тази седмица",
 	"home.peopleCheck": "Проверка на хората",
 	"home.cantReadUsers": "списъкът с потребители не може да се прочете",
+	"home.pluginImportCheck": "Проверка при внасяне от плъгин",
 	"home.joined.title": "Добре дошли, {name}",
 	"home.joined.find": "Намерете нещо в {explore} или {search}.",
 	"home.joined.ask": "Докоснете {request} при заглавие, за да го получите. Можете да поискате:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Разбрах",
 	"home.joined.explore": "Отвори {explore}",
 	"home.joined.watch": "Гледай в {server}: влез като {account}.",
-	"home.joined.open": "Отвори {server}",
-	"home.pluginImportCheck": "Проверка при внасяне от плъгин"
+	"home.joined.open": "Отвори {server}"
 }

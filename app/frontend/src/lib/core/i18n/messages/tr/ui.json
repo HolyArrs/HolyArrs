@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Başarısız olarak işaretle",
 	"ui.ask.reset": "Sıfırla",
 	"ui.ask.import": "İçe aktar",
-	"ui.chip.excluded": "hariç"
+	"ui.chip.excluded": "hariç",
+	"ui.awards.winner": "{award} kazananı",
+	"ui.awards.nominee": "{award} adayı",
+	"ui.awards.count": "{n} {award} ödülü",
+	"ui.reviews.rating": "{n} puan",
+	"ui.reviews.ratings": "{n} puan"
 }

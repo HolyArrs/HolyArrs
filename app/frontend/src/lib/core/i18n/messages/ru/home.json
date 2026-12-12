@@ -58,6 +58,7 @@
 	"home.health": "исправность",
 	"home.homeCouldNotCheck": "Главной сейчас не удалось проверить: {what}.",
 	"home.needADecision": "Требуют решения: {n}",
+	"home.needADecisionOne": "{n} ждёт решения",
 	"home.downloadsFailed": "Загрузок не удалось: {n}",
 	"home.moreOnHealth": "Ещё {n} в разделе «Исправность»",
 	"home.moreOnStatus": "Ещё {n} в разделе «Статус»",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Популярные премьеры этой недели",
 	"home.peopleCheck": "Проверка людей",
 	"home.cantReadUsers": "не удаётся прочитать список пользователей",
+	"home.pluginImportCheck": "Проверка импорта плагином",
 	"home.joined.title": "Добро пожаловать, {name}",
 	"home.joined.find": "Найдите что-нибудь в разделе {explore} или {search}.",
 	"home.joined.ask": "Нажмите {request} на странице, чтобы получить. Можно запросить:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Понятно",
 	"home.joined.explore": "Открыть {explore}",
 	"home.joined.watch": "Смотри на {server}: входи как {account}.",
-	"home.joined.open": "Открыть {server}",
-	"home.pluginImportCheck": "Проверка импорта плагином"
+	"home.joined.open": "Открыть {server}"
 }

@@ -245,6 +245,10 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			}
 			cands = fit
 			dls, skipped = m.order(fit, now)
+			// A Downloader whose Download just stalled (a dead VPN) is tried last.
+			if stalled, _, err := m.stalledDownloaders(ctx, now); err == nil {
+				dls = stalledLast(dls, stalled)
+			}
 			// Each Downloader sends with its category for the title's kind.
 			for i := range dls {
 				dls[i].Category = dls[i].CategoryFor(kind)

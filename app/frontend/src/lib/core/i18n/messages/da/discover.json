@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} episoder",
 	"discover.titlePage.rated": "Aldersgrænse",
 	"discover.titlePage.status": "Status",
+	"discover.titlePage.status.returning": "Fortsætter",
+	"discover.titlePage.status.ended": "Afsluttet",
+	"discover.titlePage.status.canceled": "Aflyst",
+	"discover.titlePage.status.inProduction": "I produktion",
+	"discover.titlePage.status.planned": "Planlagt",
+	"discover.titlePage.status.pilot": "Pilot",
 	"discover.titlePage.regionsOfOrigin": "Oprindelsesregioner",
 	"discover.titlePage.regionOfOrigin": "Oprindelsesregion",
 	"discover.titlePage.originalLanguage": "Originalsprog",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Genrer",
 	"discover.searchFilters.genresNote": "Tryk én gang for at medtage, igen for at udelade, igen for at rydde",
 	"discover.searchPlain.ratedRange": "bedømt {from} til {to}",
-	"discover.searchPlain.ratedUpTo": "bedømt op til {n}"
+	"discover.searchPlain.ratedUpTo": "bedømt op til {n}",
+	"discover.calWindow.goToAlbum": "Gå til album",
+	"discover.calWindow.goToShow": "Gå til serie",
+	"discover.calWindow.goToMovie": "Gå til film"
 }

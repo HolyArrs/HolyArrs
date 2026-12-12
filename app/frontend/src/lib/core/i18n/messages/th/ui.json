@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "ทำเครื่องหมายว่าล้มเหลว",
 	"ui.ask.reset": "รีเซ็ต",
 	"ui.ask.import": "นำเข้า",
-	"ui.chip.excluded": "ไม่รวม"
+	"ui.chip.excluded": "ไม่รวม",
+	"ui.awards.winner": "ผู้ชนะ {award}",
+	"ui.awards.nominee": "เข้าชิง {award}",
+	"ui.awards.count": "รางวัล {award} {n} รางวัล",
+	"ui.reviews.rating": "{n} คะแนน",
+	"ui.reviews.ratings": "{n} คะแนน"
 }

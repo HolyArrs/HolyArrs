@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "செல்",
 	"frame.nav.active": "{n} செயலில், {percent}%",
 	"frame.nav.decide": "{n} க்கு முடிவு தேவை",
+	"frame.nav.decideOne": "{n} முடிவுக்குக் காத்திருக்கிறது",
 	"frame.bell.approved": "கோரிக்கை அங்கீகரிக்கப்பட்டது",
 	"frame.bell.turnedDown": "கோரிக்கை நிராகரிக்கப்பட்டது",
 	"frame.bell.ready": "பார்க்கத் தயார்",

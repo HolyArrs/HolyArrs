@@ -58,6 +58,7 @@
 	"home.health": "健康状况",
 	"home.homeCouldNotCheck": "首页暂时无法检查{what}。",
 	"home.needADecision": "{n} 项待你决定",
+	"home.needADecisionOne": "{n} 项待决定",
 	"home.downloadsFailed": "{n} 个下载失败",
 	"home.moreOnHealth": "“健康状况”中还有 {n} 项",
 	"home.moreOnStatus": "“状态”中还有 {n} 项",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "本周上线的热门作品",
 	"home.peopleCheck": "人员检查",
 	"home.cantReadUsers": "无法读取用户列表",
+	"home.pluginImportCheck": "插件导入检查",
 	"home.joined.title": "欢迎，{name}",
 	"home.joined.find": "在{explore}或{search}中查找内容。",
 	"home.joined.ask": "在作品上点按{request}即可获取。你可以请求：",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "知道了",
 	"home.joined.explore": "打开{explore}",
 	"home.joined.watch": "在 {server} 上观看：以 {account} 登录。",
-	"home.joined.open": "打开 {server}",
-	"home.pluginImportCheck": "插件导入检查"
+	"home.joined.open": "打开 {server}"
 }

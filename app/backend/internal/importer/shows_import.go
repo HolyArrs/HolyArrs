@@ -237,6 +237,13 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			delete(olds, i)
 			continue
 		}
+		if w := wholeAlbumFile(music, plan[i], slots, cands); w != "" {
+			markLied(slots, allSlotIDs(slots), w) // the whole download is the wrong shape, not this one track
+			plan[i].Method, plan[i].TargetPath = "refuse", ""
+			plan[i].Why = append(plan[i].Why, w)
+			delete(olds, i)
+			continue
+		}
 		why, err := fakes.fakeFileOf(plan[i].SourceFile, music, max(minutes, 0), relName)
 		if err != nil {
 			plan[i].Method, plan[i].TargetPath = "refuse", ""
@@ -705,7 +712,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 		if len(downFor) > 0 && d.ReleaseID != nil {
-			if err := turnDownForTx(tx, *d.ReleaseID, downFor, by); err != nil {
+			if err := turnDownForTx(tx, *d.ReleaseID, downFor, downReason(slots, downFor, music), by); err != nil {
 				return err
 			}
 		}
@@ -744,6 +751,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	if im.Store.AddEvent(ctx, e) == nil {
 		im.publish("event", e)
 	}
+	var replacedBatch []ReplacedFile
 	for oldID, newID := range newFiles {
 		var f mediafiles.File
 		if database.Get(ctx, im.Store.Read(), "files", oldID, &f) != nil || f.State != "replaced" {
@@ -752,13 +760,17 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		e := &domain.Event{Actor: by, Kind: "file_replaced", TitleID: &titleID, SlotID: &firstSlot, DownloadID: &dlID, GroupKey: group,
 			Summary: "Replaced " + fileName(f) + " with a better copy", Data: map[string]any{"old_file_id": oldID, "new_file_id": newID, "moved_to": replacedTo[oldID], "from": oldRels[oldID]}}
 		im.upgradeFacts(ctx, e.Data, oldID, newID)
+		rf := replacedFileBefore(lf.Path, replacedTo[oldID], oldRels[oldID], titleID, f.Size)
 		dropReplaced(ctx, im.Store, oldID, e.Data, by)
 		if im.Store.AddEvent(ctx, e) == nil {
 			im.publish("event", e)
 		}
-		if !dryRun && im.OnReplaced != nil {
-			im.OnReplaced(ctx, lf.Path, oldRels[oldID])
+		if !dryRun {
+			replacedBatch = append(replacedBatch, rf)
 		}
+	}
+	if !dryRun {
+		im.notifyReplaced(ctx, replacedBatch)
 	}
 	im.publish("import", imp)
 	if len(waiting) > 0 {

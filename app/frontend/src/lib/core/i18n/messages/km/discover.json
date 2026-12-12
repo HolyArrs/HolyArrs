@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} ភាគ",
 	"discover.titlePage.rated": "ចំណាត់ថ្នាក់អាយុ",
 	"discover.titlePage.status": "ស្ថានភាព",
+	"discover.titlePage.status.returning": "កំពុងបន្ត",
+	"discover.titlePage.status.ended": "បានបញ្ចប់",
+	"discover.titlePage.status.canceled": "បានលុបចោល",
+	"discover.titlePage.status.inProduction": "កំពុងផលិត",
+	"discover.titlePage.status.planned": "បានគ្រោងទុក",
+	"discover.titlePage.status.pilot": "ភាគសាកល្បង",
 	"discover.titlePage.regionsOfOrigin": "តំបន់ដើម",
 	"discover.titlePage.regionOfOrigin": "តំបន់ដើម",
 	"discover.titlePage.originalLanguage": "ភាសាដើម",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "ប្រភេទ",
 	"discover.searchFilters.genresNote": "ចុចម្ដងដើម្បីរួមបញ្ចូល ម្ដងទៀតដើម្បីដកចេញ ម្ដងទៀតដើម្បីសម្អាត",
 	"discover.searchPlain.ratedRange": "ពិន្ទុ {from} ដល់ {to}",
-	"discover.searchPlain.ratedUpTo": "ពិន្ទុរហូតដល់ {n}"
+	"discover.searchPlain.ratedUpTo": "ពិន្ទុរហូតដល់ {n}",
+	"discover.calWindow.goToAlbum": "ទៅអាល់ប៊ុម",
+	"discover.calWindow.goToShow": "ទៅកម្មវិធី",
+	"discover.calWindow.goToMovie": "ទៅភាពយន្ត"
 }

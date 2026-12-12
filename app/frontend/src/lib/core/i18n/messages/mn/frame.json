@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Очих",
 	"frame.nav.active": "{n} идэвхтэй, {percent}%",
 	"frame.nav.decide": "{n} шийдвэр хүлээж байна",
+	"frame.nav.decideOne": "{n} шийдвэр хүлээж байна",
 	"frame.bell.approved": "Хүсэлт зөвшөөрөгдсөн",
 	"frame.bell.turnedDown": "Хүсэлт татгалзсан",
 	"frame.bell.ready": "Үзэхэд бэлэн",

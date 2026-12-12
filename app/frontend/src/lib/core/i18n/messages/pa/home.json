@@ -58,6 +58,7 @@
 	"home.health": "ਸਿਹਤ",
 	"home.homeCouldNotCheck": "ਹੋਮ ਇਸ ਵੇਲੇ {what} ਜਾਂਚ ਨਹੀਂ ਸਕਿਆ।",
 	"home.needADecision": "{n} ਲਈ ਫੈਸਲਾ ਚਾਹੀਦਾ ਹੈ",
+	"home.needADecisionOne": "{n} ਲਈ ਫੈਸਲਾ ਚਾਹੀਦਾ ਹੈ",
 	"home.downloadsFailed": "{n} ਡਾਊਨਲੋਡ ਅਸਫਲ",
 	"home.moreOnHealth": "ਸਿਹਤ 'ਤੇ {n} ਹੋਰ",
 	"home.moreOnStatus": "ਸਥਿਤੀ 'ਤੇ {n} ਹੋਰ",

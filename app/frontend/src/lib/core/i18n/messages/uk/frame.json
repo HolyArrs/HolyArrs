@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Перейти до",
 	"frame.nav.active": "{n} активних, {percent}%",
 	"frame.nav.decide": "{n} потребують рішення",
+	"frame.nav.decideOne": "{n} чекає рішення",
 	"frame.bell.approved": "Запит схвалено",
 	"frame.bell.turnedDown": "Запит відхилено",
 	"frame.bell.ready": "Можна дивитися",

@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "انتقل إلى",
 	"frame.nav.active": "{n} نشط، {percent}%",
 	"frame.nav.decide": "{n} بحاجة إلى قرار",
+	"frame.nav.decideOne": "{n} يحتاج إلى قرار",
 	"frame.bell.approved": "تمت الموافقة على الطلب",
 	"frame.bell.turnedDown": "تم استبعاد الطلب",
 	"frame.bell.ready": "جاهز للمشاهدة",

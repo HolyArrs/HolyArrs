@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "ማውረዶች ሲበላሹ",
 	"settings.downloaders.removeFailedDl": "ያልተሳኩ ማውረዶችን ከአውራጁ አስወግድ",
 	"settings.downloaders.removeFailedHint": "ፋይሎቻቸውንም ይሰርዛል",
+	"settings.downloaders.removeStalled": "የቆሙና የሞቱ ቶረንቶችንም አስወግድ",
+	"settings.downloaders.removeStalledHint": "ከጠፋ ማጋራታቸውን ይቀጥላሉ። holyarrs-keep የሚል መለያ ያለው ቶረንት በመቆሙ ምክንያት አይከሽፍም።",
 	"settings.downloaders.failedNothing": "ማውረድ ሲወድቅ እና ሌላ ምንም ሳያልፍ",
 	"settings.downloaders.failedNothingHint": "ምንም ቅጂ በቦታው ከሌለ ብቻ። መጠበቅ አዳዲስ ልቀቶችን መፈለግ ይቀጥላል።",
 	"settings.downloaders.failedAsk": "ጠይቀኝ",

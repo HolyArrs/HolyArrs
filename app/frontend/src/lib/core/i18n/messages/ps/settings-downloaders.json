@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "کله چې ډاونلوډونه خراب شي",
 	"settings.downloaders.removeFailedDl": "ناکام ډاونلوډونه له ډاونلوډر لرې کړئ",
 	"settings.downloaders.removeFailedHint": "فایلونه یې هم ړنګوي",
+	"settings.downloaders.removeStalled": "ولاړ او مړه ټورنټونه هم لرې کړئ",
+	"settings.downloaders.removeStalledHint": "که بند وي، هغوی سیډ کولو ته دوام ورکوي. د holyarrs-keep ټګ لرونکی ټورنټ د درېدو له امله هیڅکله ناکام نه ګڼل کیږي.",
 	"settings.downloaders.failedNothing": "کله چې ډاونلوډ ناکام شي او بل هېڅ نه تېرېږي",
 	"settings.downloaders.failedNothingHint": "یوازې کله چې هېڅ کاپي نه وي. انتظار ته دوام نوي Releases ګوري.",
 	"settings.downloaders.failedAsk": "له ما وپوښتئ",

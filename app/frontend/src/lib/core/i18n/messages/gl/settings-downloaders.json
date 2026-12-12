@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Cando as descargas saen mal",
 	"settings.downloaders.removeFailedDl": "Quitar do Descargador as descargas fallidas",
 	"settings.downloaders.removeFailedHint": "Tamén elimina os seus ficheiros",
+	"settings.downloaders.removeStalled": "Retirar tamén os torrents atascados e mortos",
+	"settings.downloaders.removeStalledHint": "Desactivado, seguen compartindo. Un torrent coa etiqueta holyarrs-keep nunca falla por quedar atascado.",
 	"settings.downloaders.failedNothing": "Cando falla unha descarga e non pasa ningunha outra",
 	"settings.downloaders.failedNothingHint": "Só cando non hai ningunha copia no sitio. Seguir agardando segue mirando novas Versións.",
 	"settings.downloaders.failedAsk": "Preguntarme",

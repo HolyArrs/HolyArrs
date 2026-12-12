@@ -58,6 +58,7 @@
 	"home.health": "صحت",
 	"home.homeCouldNotCheck": "ہوم ابھی {what} جانچ نہیں سکا۔",
 	"home.needADecision": "{n} کو فیصلہ درکار ہے",
+	"home.needADecisionOne": "{n} فیصلے کا منتظر",
 	"home.downloadsFailed": "{n} ڈاؤن لوڈز ناکام",
 	"home.moreOnHealth": "صحت میں {n} مزید",
 	"home.moreOnStatus": "اسٹیٹس میں {n} مزید",

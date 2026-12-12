@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "tapast ef gámurinn er endurskapaður",
 	"home.downloads": "Niðurhal",
 	"home.waitingForTheirFiles": "bíða eftir skrám sínum",
+	"home.waitingToBeCleared": "bíður hreinsunar",
+	"home.noSaveFolder": "er ekki með vistunarmöppu",
+	"home.noSaveFolderMany": "eru ekki með vistunarmöppu",
 	"home.masterKey": "Aðallykill",
 	"home.noKeyKitSaved": "enginn lyklapakki vistaður",
 	"home.trailers": "Stiklur",
@@ -55,6 +58,7 @@
 	"home.health": "ástand",
 	"home.homeCouldNotCheck": "Heim gat ekki athugað {what} núna.",
 	"home.needADecision": "{n} þarfnast ákvörðunar",
+	"home.needADecisionOne": "{n} bíður ákvörðunar",
 	"home.downloadsFailed": "{n} niðurhöl mistókust",
 	"home.moreOnHealth": "{n} fleiri í Ástandi",
 	"home.moreOnStatus": "{n} fleiri í Stöðu",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Lýsigagnaþjónn niðri",
 	"home.metadataServerOnline": "Lýsigagnaþjónn tengdur",
 	"home.homeCouldNotRead3": "Heim gat ekki lesið niðurhöl núna.",
-	"home.waitingToBeCleared": "bíður hreinsunar",
-	"home.noSaveFolder": "er ekki með vistunarmöppu",
-	"home.noSaveFolderMany": "eru ekki með vistunarmöppu",
 	"home.off": "Af",
 	"home.sourcesOff": "Slökkt í Hlutum",
 	"home.noneForSources": "vantar fyrir það sem veiturnar þínar finna",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Vinsælar útgáfur sem koma í þessari viku",
 	"home.peopleCheck": "Athugun á fólki",
 	"home.cantReadUsers": "ekki hægt að lesa notendalistann",
+	"home.pluginImportCheck": "Innflutningsathugun viðbótar",
 	"home.joined.title": "Velkomin(n), {name}",
 	"home.joined.find": "Finndu eitthvað í {explore} eða {search}.",
 	"home.joined.ask": "Ýttu á {request} á titli til að fá hann. Þú getur beðið um:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Skilið",
 	"home.joined.explore": "Opna {explore}",
 	"home.joined.watch": "Horfðu á {server}: skráðu þig inn sem {account}.",
-	"home.joined.open": "Opna {server}",
-	"home.pluginImportCheck": "Innflutningsathugun viðbótar"
+	"home.joined.open": "Opna {server}"
 }

@@ -359,6 +359,17 @@ func (q *Qbittorrent) SetSpeedLimit(ctx context.Context, down, up int64) error {
 // space and all-time totals appear.
 func (q *Qbittorrent) Status(ctx context.Context) (ClientStatus, error) {
 	b, err := q.call(ctx, http.MethodGet, "sync/maindata", url.Values{"rid": {"0"}})
+	if errors.Is(err, ErrNotFound) {
+		d, err := q.SyncMain(ctx, 0)
+		if err != nil {
+			return ClientStatus{}, err
+		}
+		var s MainState
+		if _, err := s.Apply(d); err != nil {
+			return ClientStatus{}, err
+		}
+		return StatusFromMain(&s), nil
+	}
 	if err != nil {
 		return ClientStatus{}, err
 	}
@@ -656,7 +667,7 @@ func (s *Sabnzbd) Status(ctx context.Context) (ClientStatus, error) {
 		free = f2
 	}
 	st := ClientStatus{Paused: qu.Queue.Paused, Speed: int64(num(qu.Queue.KBPerSec) * 1024), SpeedLimit: int64(num(qu.Queue.Limit)), FreeSpace: free, TimeLeft: clock(qu.Queue.TimeLeft)}
-	b, err = s.call(ctx, "server_stats", nil, true)
+	b, err = s.serverStats(ctx)
 	if err != nil {
 		return st, nil // The counters are extra; the header is enough.
 	}

@@ -58,6 +58,7 @@
 	"home.health": "impilo",
 	"home.homeCouldNotCheck": "Ikhaya alikwazanga ukuhlola {what} manje.",
 	"home.needADecision": "{n} kudinga isinqumo",
+	"home.needADecisionOne": "{n} idinga isinqumo",
 	"home.downloadsFailed": "Ukulanda okungu-{n} kuhlulekile",
 	"home.moreOnHealth": "{n} okunye kuMpilo",
 	"home.moreOnStatus": "{n} okunye kuSimo",

@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} pennod",
 	"discover.titlePage.rated": "Gradd",
 	"discover.titlePage.status": "Statws",
+	"discover.titlePage.status.returning": "Yn dychwelyd",
+	"discover.titlePage.status.ended": "Wedi dod i ben",
+	"discover.titlePage.status.canceled": "Wedi'i chanslo",
+	"discover.titlePage.status.inProduction": "Yn cael ei chynhyrchu",
+	"discover.titlePage.status.planned": "Wedi'i chynllunio",
+	"discover.titlePage.status.pilot": "Peilot",
 	"discover.titlePage.regionsOfOrigin": "Gwledydd Tarddiad",
 	"discover.titlePage.regionOfOrigin": "Gwlad Tarddiad",
 	"discover.titlePage.originalLanguage": "Iaith Wreiddiol",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Genres",
 	"discover.searchFilters.genresNote": "Tapiwch unwaith i gynnwys, eto i adael allan, eto i glirio",
 	"discover.searchPlain.ratedRange": "sgôr {from} i {to}",
-	"discover.searchPlain.ratedUpTo": "sgôr hyd at {n}"
+	"discover.searchPlain.ratedUpTo": "sgôr hyd at {n}",
+	"discover.calWindow.goToAlbum": "Mynd i'r albwm",
+	"discover.calWindow.goToShow": "Mynd i'r gyfres",
+	"discover.calWindow.goToMovie": "Mynd i'r ffilm"
 }

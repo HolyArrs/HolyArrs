@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Przejdź do",
 	"frame.nav.active": "Aktywne: {n}, {percent}%",
 	"frame.nav.decide": "Czeka na decyzję: {n}",
+	"frame.nav.decideOne": "{n} czeka na decyzję",
 	"frame.bell.approved": "Prośba zatwierdzona",
 	"frame.bell.turnedDown": "Prośba odrzucona na stałe",
 	"frame.bell.ready": "Gotowe do oglądania",

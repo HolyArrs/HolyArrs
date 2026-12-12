@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "이동",
 	"frame.nav.active": "{n}건 진행 중, {percent}%",
 	"frame.nav.decide": "{n}건 결정 필요",
+	"frame.nav.decideOne": "{n}개 결정 필요",
 	"frame.bell.approved": "요청이 승인되었습니다",
 	"frame.bell.turnedDown": "요청이 거부되었습니다",
 	"frame.bell.ready": "시청 준비 완료",

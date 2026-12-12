@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} حلقة",
 	"discover.titlePage.rated": "التصنيف",
 	"discover.titlePage.status": "الحالة",
+	"discover.titlePage.status.returning": "مستمر",
+	"discover.titlePage.status.ended": "انتهى",
+	"discover.titlePage.status.canceled": "أُلغي",
+	"discover.titlePage.status.inProduction": "قيد الإنتاج",
+	"discover.titlePage.status.planned": "مخطط له",
+	"discover.titlePage.status.pilot": "حلقة تجريبية",
 	"discover.titlePage.regionsOfOrigin": "بلدان المنشأ",
 	"discover.titlePage.regionOfOrigin": "بلد المنشأ",
 	"discover.titlePage.originalLanguage": "اللغة الأصلية",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "الأنواع",
 	"discover.searchFilters.genresNote": "اضغط مرة للتضمين، ومرة للاستبعاد، ومرة للمسح",
 	"discover.searchPlain.ratedRange": "تقييم من {from} إلى {to}",
-	"discover.searchPlain.ratedUpTo": "تقييم حتى {n}"
+	"discover.searchPlain.ratedUpTo": "تقييم حتى {n}",
+	"discover.calWindow.goToAlbum": "الانتقال إلى الألبوم",
+	"discover.calWindow.goToShow": "الانتقال إلى المسلسل",
+	"discover.calWindow.goToMovie": "الانتقال إلى الفيلم"
 }

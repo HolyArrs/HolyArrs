@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · серий: {eps}",
 	"discover.titlePage.rated": "Рейтинг",
 	"discover.titlePage.status": "Статус",
+	"discover.titlePage.status.returning": "Продолжается",
+	"discover.titlePage.status.ended": "Завершён",
+	"discover.titlePage.status.canceled": "Отменён",
+	"discover.titlePage.status.inProduction": "В производстве",
+	"discover.titlePage.status.planned": "Запланирован",
+	"discover.titlePage.status.pilot": "Пилот",
 	"discover.titlePage.regionsOfOrigin": "Страны производства",
 	"discover.titlePage.regionOfOrigin": "Страна производства",
 	"discover.titlePage.originalLanguage": "Язык оригинала",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Жанры",
 	"discover.searchFilters.genresNote": "Нажмите раз, чтобы включить, ещё раз — исключить, ещё раз — сбросить",
 	"discover.searchPlain.ratedRange": "рейтинг от {from} до {to}",
-	"discover.searchPlain.ratedUpTo": "рейтинг до {n}"
+	"discover.searchPlain.ratedUpTo": "рейтинг до {n}",
+	"discover.calWindow.goToAlbum": "Перейти к альбому",
+	"discover.calWindow.goToShow": "Перейти к сериалу",
+	"discover.calWindow.goToMovie": "Перейти к фильму"
 }

@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Gå til",
 	"frame.nav.active": "{n} aktive, {percent} %",
 	"frame.nav.decide": "{n} kræver en beslutning",
+	"frame.nav.decideOne": "{n} kræver en beslutning",
 	"frame.bell.approved": "Anmodning godkendt",
 	"frame.bell.turnedDown": "Anmodning afvist",
 	"frame.bell.ready": "Klar til at se",

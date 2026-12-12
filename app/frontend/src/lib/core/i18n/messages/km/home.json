@@ -58,6 +58,7 @@
 	"home.health": "សុខភាព",
 	"home.homeCouldNotCheck": "ទំព័រដើមមិនអាចពិនិត្យ {what} ឥឡូវនេះបានទេ។",
 	"home.needADecision": "{n} ត្រូវការការសម្រេចចិត្ត",
+	"home.needADecisionOne": "{n} ត្រូវការការសម្រេចចិត្ត",
 	"home.downloadsFailed": "ការទាញយក {n} បរាជ័យ",
 	"home.moreOnHealth": "{n} ទៀតនៅក្នុងសុខភាព",
 	"home.moreOnStatus": "{n} ទៀតនៅក្នុងស្ថានភាព",
