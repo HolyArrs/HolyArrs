@@ -113,7 +113,7 @@ func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, 
 	if err != nil {
 		return nil, err
 	}
-	items, err := parseCard(card, raw)
+	items, err := parseCard(card, base, raw)
 	if err != nil {
 		return nil, err
 	}
@@ -127,9 +127,9 @@ func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, 
 	return items, nil
 }
 
-// parseCard reads a site's answer with its card.
-func parseCard(card *cards.Card, raw []byte) ([]Item, error) {
-	r, err := readers.Compile(card.Reader, card.Addresses[0])
+// parseCard reads a site's answer with its card; base is the Source's address.
+func parseCard(card *cards.Card, base string, raw []byte) ([]Item, error) {
+	r, err := readers.Compile(card.Reader, base)
 	if err != nil {
 		return nil, &Error{Kind: KindBroken, Msg: card.Name + " has a site card HolyArrs cannot use"}
 	}

@@ -129,7 +129,7 @@ func TestSubsPleaseSearch(t *testing.T) {
 	if len(seen) != 2 || !strings.Contains(seen[0], "f=search") || !strings.Contains(seen[0], "s=Sousou+no+Frieren") || !strings.Contains(seen[1], "f=latest") {
 		t.Fatalf("calls %v", seen)
 	}
-	if got, _ := parseCard(cards.Builtin()["subsplease"], []byte("[]")); len(got) != 0 {
+	if got, _ := parseCard(cards.Builtin()["subsplease"], "https://example.org", []byte("[]")); len(got) != 0 {
 		t.Fatal("empty answer")
 	}
 }

@@ -88,13 +88,13 @@ func TestYTSRefusesUnrelatedIDResults(t *testing.T) {
 func TestYTSResponseErrorsAndEmptyResults(t *testing.T) {
 	t.Parallel()
 	for _, raw := range []string{`<html>bot check</html>`, `{}`, `null`, `{"status":"error","status_message":"bad request"}`, `{"status":"ok"}`, `{"status":"ok","data":[]}`} {
-		if _, err := parseCard(cards.Builtin()["yts"], []byte(raw)); err == nil {
+		if _, err := parseCard(cards.Builtin()["yts"], "https://example.org", []byte(raw)); err == nil {
 			t.Errorf("accepted invalid response %s", raw)
 		}
 	}
 	// The API may report matches without listing movies or torrents.
 	for _, raw := range []string{`{"status":"ok","data":{"movie_count":0}}`, `{"status":"ok","data":{"movie_count":1,"movies":[]}}`} {
-		if items, err := parseCard(cards.Builtin()["yts"], []byte(raw)); err != nil || len(items) != 0 {
+		if items, err := parseCard(cards.Builtin()["yts"], "https://example.org", []byte(raw)); err != nil || len(items) != 0 {
 			t.Errorf("empty response: %+v %v", items, err)
 		}
 	}

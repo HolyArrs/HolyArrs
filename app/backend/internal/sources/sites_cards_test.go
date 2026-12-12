@@ -27,7 +27,7 @@ func TestNewCardSites(t *testing.T) {
 			"item_size":2048,"publicdate":"2026-10-17T23:42:00Z"}]}}`,
 			"https://archive.org/download/copper-valley/copper-valley_archive.torrent"},
 	} {
-		items, err := parseCard(cards.Builtin()[id], []byte(c.raw))
+		items, err := parseCard(cards.Builtin()[id], "https://example.org", []byte(c.raw))
 		if err != nil || len(items) != 1 {
 			t.Errorf("%s: %+v %v", id, items, err)
 			continue

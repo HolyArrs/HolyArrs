@@ -387,7 +387,7 @@ func (r *Reader) abs(s string) string {
 		return ""
 	}
 	u = r.base.ResolveReference(u)
-	if u.Scheme != "https" && !(u.Scheme == "http" && u.Host == r.base.Host) {
+	if u.Scheme != "https" && u.Scheme != "http" {
 		return ""
 	}
 	return u.String()
