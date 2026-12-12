@@ -17,7 +17,7 @@
 	let front = $state<HTMLCanvasElement | null>(null);
 	let kind = $state<Kind | null>(null);
 	let themeAmount = $state(50);
-	// Mock (18732): the editor's shared Size and Speed (draft.effects.size/speed), handed over on the page root.
+	// The editor's shared Size and Speed (draft.effects.size/speed), handed over on the page root.
 	let pSize = $state(1), pSpeed = $state(1);
 	let still = $state(false);
 	let hidden = $state(false);

@@ -1,7 +1,7 @@
 <script lang="ts">
 	// The HolyArrs mark drawn inline, so each part takes the theme's logo colours (--logo-* in tokens.css).
 	// The theme's logo decoration (effects.logo) shows from the <html data-logo> flag; `logo` overrides it (the theme editor's preview).
-	let { size = 28, edge = true, logo, at }: { size?: number; edge?: boolean; logo?: string; /** MOCK (18732): where this mark sits, for a person's own decoration (--logo-deco-*). 'always' shows it whenever one is set. */ at?: 'sidebar' | 'loading' | 'always' } = $props();
+	let { size = 28, edge = true, logo, at }: { size?: number; edge?: boolean; logo?: string; /** Where this mark sits, for a person's own decoration (--logo-deco-*). 'always' shows it whenever one is set. */ at?: 'sidebar' | 'loading' | 'always' } = $props();
 	const id = $props.id();
 </script>
 
@@ -27,7 +27,7 @@
 	:global(html[data-logo='santa-hat']) .bm:not(.hat-off) .hat, .bm.hat-on .hat { display: block; }
 	/* Reduce motion in the app (not only the device) gets the still hat too. */
 	:global(html[data-motion='reduce']) .hat img { content: url('/brand/xmas/hat_still.webp'); }
-	/* MOCK (18732): a person's own decoration, drawn as a background picture (never inline SVG). */
+	/* A person's own decoration, drawn as a background picture (never inline SVG). */
 	.deco { position: absolute; z-index: 3; left: var(--logo-deco-x, 0); top: var(--logo-deco-y, 0); width: var(--logo-deco-size, 100%); aspect-ratio: 1; background: var(--logo-deco, none) center / contain no-repeat; rotate: var(--logo-deco-rot, 0deg); pointer-events: none; display: none; }
 	.deco.at-sidebar { display: var(--logo-deco-sidebar, none); }
 	.deco.at-loading { display: var(--logo-deco-loading, none); }

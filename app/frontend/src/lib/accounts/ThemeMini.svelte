@@ -1,4 +1,4 @@
-<!-- MOCK (18732): a theme's live mini-render. The real Home (routes/(home)/DemoHome.svelte: the same parts and styles, demo data)
+<!-- A theme's live mini-render. The real Home (routes/(frame)/MiniShell.svelte with DemoHome: the same parts and styles, demo data)
      drawn right here in the page, laid out at 1280×720 and scaled to the card. No frame and no second app: the theme is put on the
      card's own root (mini-scope.ts), so each card shows its theme while the page keeps yours. Cards are drawn once they come near the
      screen; at most three move at once (the big preview first, then the hovered card, then the first on screen), the rest hold a
@@ -54,11 +54,9 @@
 
 <script lang="ts">
 	import { onMount } from 'svelte';
-	import AppShell from '../../routes/(frame)/AppShell.svelte';
-	import Sidebar from '../../routes/(frame)/Sidebar.svelte';
-	import { buildNav } from '../../routes/(frame)/nav.ts';
-	import DemoHome from '../../routes/(home)/DemoHome.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { miniShell } from '#lib/ui/mini-shell.svelte.ts';
 	import ThemeBackdrop from './ThemeBackdrop.svelte';
 	import MiniParticles from './MiniParticles.svelte';
 	import { BUILT_IN, type ThemeFile } from './theme-file.ts';
@@ -66,7 +64,7 @@
 	import OwnParticles from './OwnParticles.svelte';
 	import { theme } from './theme.svelte.ts';
 
-	let { k, file, mode = '', big = false, label = '', alerts = false }: { k: string; file?: ThemeFile; mode?: string; big?: boolean; label?: string; /** MOCK (18732): the editor's preview also shows an open alerts menu, so every colour has a place. */ alerts?: boolean } = $props();
+	let { k, file, mode = '', big = false, label = '', alerts = false }: { k: string; file?: ThemeFile; mode?: string; big?: boolean; label?: string; /** The editor's preview also shows an open alerts menu, so every colour has a place. */ alerts?: boolean } = $props();
 
 	const id = ++seq;
 	let box = $state<HTMLElement | null>(null);
@@ -79,7 +77,6 @@
 	const f = $derived(file ?? BUILT_IN.find((b) => b.id === k) ?? BUILT_IN[0]);
 	// The theme's own page colour behind the card until it is drawn.
 	const bg = $derived(f[f.dark ? 'dark' : 'light']?.bg ?? 'var(--surface-2)');
-	const sections = buildNav({ allowed: () => true, off: () => false, kinds: ['movie', 'show', 'artist'], waitingAsks: 3, decisions: 0, unread: 0 });
 
 	// The theme on the card's root, before the page inside draws.
 	$effect(() => {
@@ -140,29 +137,24 @@
 <div class="tmini" class:big bind:this={box} bind:clientWidth={w} style:--mini-bg={bg} style:--s={scale} aria-hidden="true" data-testid="theme-mini" data-key={k} data-drawn={near && w ? '' : undefined} title={label}>
 	{#if near && w}
 		<div class="stage" class:play={playing} bind:this={stage} inert>
-			{#if f.backdrop || f.custom?.bg}<div style="display: contents" data-part="Background scene"><ThemeBackdrop file={f} {dark} still={!playing} hidden={false} /></div>{/if}
-			<!-- MOCK (18732): the editor's preview is too small to show effects at page density; the Effects tab carries them. -->{#if stage && !alerts}{#if f.custom?.particles?.on}<OwnParticles spec={f.custom.particles} amount={f.effects?.amount ?? 50} play={playing} fixed={false} />{:else}<MiniParticles root={stage} play={playing} {scale} k={f.effects?.particles} amount={f.effects?.amount ?? 50} />{/if}{/if}
+			{#if f.backdrop || f.custom?.bg}<div style="display: contents" data-part="background"><ThemeBackdrop file={f} {dark} still={!playing} hidden={false} /></div>{/if}
+			<!-- The editor's preview is too small to show effects at page density; the Effects page carries them. -->{#if stage && !alerts}{#if f.custom?.particles?.on}<OwnParticles spec={f.custom.particles} amount={f.effects?.amount ?? 50} play={playing} fixed={false} />{:else}<MiniParticles root={stage} play={playing} {scale} k={f.effects?.particles} amount={f.effects?.amount ?? 50} />{/if}{/if}
 			<div class="shell">
-				<AppShell collapsed={false}>
-					{#snippet sidebar()}
-						<Sidebar id="mini-side-{id}" {sections} collapsed={false} currentHref="/" link={(h) => h} brandHref="/" markSrc="/brand/mark-color.svg" ontoggle={() => {}} />
-					{/snippet}
-					{#snippet topbar()}
-						<header class="ui-topbar bar" data-part="Top bar"><span class="find" data-part="Search"><Icon name="search" size={16} />Search for a title, an artist or a person</span>{#if alerts}<span class="bell" class:open={alerts} data-part="Bell"><Icon name="bell" size={18} /><i class="bdot" data-part="Alert dot"></i></span>{/if}</header>
-						{#if alerts}
-							<div class="amenu" data-part="Alerts menu">
-								<div class="ahead"><b>Alerts</b><span class="atime">Now</span></div>
-								<div class="arow hov" data-part="Alert row (pressed)"><i class="sdot fail" data-part="Status dot"></i><span class="atext">1 download failed</span><span class="spill fail" data-part="Status pill">Failed</span></div>
-								<div class="arow"><i class="sdot wait" data-part="Status dot"></i><span class="atext">Waiting for a source</span><span class="spill wait" data-part="Status pill">Waiting</span></div>
-								<div class="arow"><i class="sdot info" data-part="Status dot"></i><span class="atext">An update is ready</span><span class="spill info" data-part="Status pill">Info</span></div>
-								<div class="arow"><i class="sdot ok" data-part="Status dot"></i><span class="atext">Dune finished</span><span class="atime" data-part="Time">2 min ago</span><span class="spill ok" data-part="Status pill">Done</span></div>
-								<div class="afoot" data-part="Divider"><span class="alink" data-part="Link">See all alerts</span><span class="abtn" data-part="Accent button">Retry all</span></div>
-							</div>
-							<div class="mtoast" data-part="Toast"><b>Added to your library</b><span>Dune: Part Two</span></div>
-						{/if}
-					{/snippet}
-					<main class="page"><DemoHome {k} small={!big} /></main>
-				</AppShell>
+				{#snippet topbar()}
+					<header class="ui-topbar bar" data-part="topbar"><span class="find" data-part="search"><Icon name="search" size={16} />{t('accounts.theme.mini.search')}</span>{#if alerts}<span class="bell" class:open={alerts} data-part="bell"><Icon name="bell" size={18} /><i class="bdot" data-part="dot"></i></span>{/if}</header>
+					{#if alerts}
+						<div class="amenu" data-part="alerts">
+							<div class="ahead"><b>{t('accounts.theme.mini.alerts')}</b><span class="atime">{t('accounts.theme.mini.now')}</span></div>
+							<div class="arow hov" data-part="alertRow"><i class="sdot fail" data-part="dot"></i><span class="atext">{t('accounts.theme.mini.failedText')}</span><span class="spill fail" data-part="pill">{t('accounts.theme.mini.failed')}</span></div>
+							<div class="arow"><i class="sdot wait" data-part="dot"></i><span class="atext">{t('accounts.theme.mini.waitText')}</span><span class="spill wait" data-part="pill">{t('accounts.theme.mini.wait')}</span></div>
+							<div class="arow"><i class="sdot info" data-part="dot"></i><span class="atext">{t('accounts.theme.mini.infoText')}</span><span class="spill info" data-part="pill">{t('accounts.theme.mini.info')}</span></div>
+							<div class="arow"><i class="sdot ok" data-part="dot"></i><span class="atext">{t('accounts.theme.mini.okText')}</span><span class="atime" data-part="time">{t('accounts.theme.mini.ago')}</span><span class="spill ok" data-part="pill">{t('accounts.theme.mini.ok')}</span></div>
+							<div class="afoot" data-part="divider"><span class="alink" data-part="link">{t('accounts.theme.mini.seeAll')}</span><span class="abtn" data-part="accentButton">{t('accounts.theme.mini.retryAll')}</span></div>
+						</div>
+						<div class="mtoast" data-part="toast"><b>{t('accounts.theme.mini.toast')}</b><span>{t('accounts.theme.mini.toastTitle')}</span></div>
+					{/if}
+				{/snippet}
+				{#if miniShell.part}<miniShell.part {id} {k} small={!big} {topbar} />{/if}
 			</div>
 		</div>
 	{/if}
@@ -181,8 +173,7 @@
 	.shell :global(.ui-shell), .shell :global(.content) { min-height: 720px; }
 	.bar { position: sticky; top: 0; z-index: 30; display: flex; align-items: center; justify-content: center; height: var(--topbar, 60px); padding: 0 24px; background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid var(--line); }
 	.find { display: inline-flex; align-items: center; gap: 8px; width: min(520px, 60%); height: 40px; padding: 0 14px; border-radius: var(--r-pill); background: var(--surface-1); box-shadow: 0 0 0 var(--border-w, 1px) var(--line); color: var(--text-muted); font-size: 14px; }
-	.page { padding: var(--s-6) var(--gutter) var(--s-16); }
-	/* MOCK (18732): the open alerts menu in the editor's preview: raised panel, a pressed row, status dots and pills, faint times, a strong divider, a link, and the shade under it. */
+	/* The open alerts menu in the editor's preview: raised panel, a pressed row, status dots and pills, faint times, a strong divider, a link, and the shade under it. */
 	.bell { position: absolute; inset-inline-end: 24px; top: 10px; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-3); color: var(--text); }
 	.bdot { position: absolute; top: 8px; right: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--fail); box-shadow: 0 0 0 2px var(--bg); }
 	.amenu { position: absolute; z-index: 40; top: 58px; right: 20px; width: 300px; padding: 6px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 14px 34px var(--scrim); font-size: 13px; }

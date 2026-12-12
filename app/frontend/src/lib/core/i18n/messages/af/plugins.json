@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Admins",
 	"plugins.pageForEveryone": "Almal wat aangemeld is",
 	"plugins.pageForKids": "Almal, ook kinders",
-	"plugins.scope.mediaServersProvider": "Tree op as 'n mediabediener: verfris sy biblioteek, lys sy mense en deel wat hulle gekyk het"
+	"plugins.scope.mediaServersProvider": "Tree op as 'n mediabediener: verfris sy biblioteek, lys sy mense en deel wat hulle gekyk het",
+	"plugins.info.overview": "Oorsig",
+	"plugins.info.access": "Het toegang tot · {n}",
+	"plugins.info.events": "{n} gebeure",
+	"plugins.info.privacy": "Privaatheid",
+	"plugins.info.more": "Meer"
 }

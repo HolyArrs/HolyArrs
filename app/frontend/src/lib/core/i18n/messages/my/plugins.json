@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Admin များ",
 	"plugins.pageForEveryone": "အကောင့်ဝင်ထားသူ အားလုံး",
 	"plugins.pageForKids": "ကလေးများအပါအဝင် အားလုံး",
-	"plugins.scope.mediaServersProvider": "မီဒီယာဆာဗာအဖြစ် လုပ်ဆောင်ရန်- ၎င်း၏ စာကြည့်တိုက်ကို ပြန်လည်ဆန်းသစ်ခြင်း၊ ၎င်း၏ လူများကို စာရင်းပြုခြင်းနှင့် ၎င်းတို့ ကြည့်ခဲ့သည်များကို မျှဝေခြင်း"
+	"plugins.scope.mediaServersProvider": "မီဒီယာဆာဗာအဖြစ် လုပ်ဆောင်ရန်- ၎င်း၏ စာကြည့်တိုက်ကို ပြန်လည်ဆန်းသစ်ခြင်း၊ ၎င်း၏ လူများကို စာရင်းပြုခြင်းနှင့် ၎င်းတို့ ကြည့်ခဲ့သည်များကို မျှဝေခြင်း",
+	"plugins.info.overview": "ခြုံငုံသုံးသပ်ချက်",
+	"plugins.info.access": "ဝင်ရောက်နိုင်သည် · {n}",
+	"plugins.info.events": "ဖြစ်ရပ် {n} ခု",
+	"plugins.info.privacy": "ကိုယ်ရေးလုံခြုံမှု",
+	"plugins.info.more": "နောက်ထပ်"
 }

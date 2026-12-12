@@ -1,4 +1,4 @@
-<!-- MOCK (18732): a person's own particles (theme "custom.particles"): their pictures, a quick shape or a character, moving one of
+<!-- A person's own particles (theme "custom.particles"): their pictures, a quick shape or a character, moving one of
      five ways. At most 150. Still under Reduce motion (device or app) and while the tab is hidden. Decorative: no pointer, hidden from
      screen readers. -->
 <script lang="ts">
@@ -91,7 +91,7 @@
 	});
 </script>
 
-<canvas bind:this={cv} class="own-parts" class:fixed aria-hidden="true" data-testid="own-particles" data-part="Particles"></canvas>
+<canvas bind:this={cv} class="own-parts" class:fixed aria-hidden="true" data-testid="own-particles" data-part="particles"></canvas>
 
 <style>
 	.own-parts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }

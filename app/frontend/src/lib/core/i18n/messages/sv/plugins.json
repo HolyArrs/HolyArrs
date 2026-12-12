@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Administratörer",
 	"plugins.pageForEveryone": "Alla som är inloggade",
 	"plugins.pageForKids": "Alla, även barn",
-	"plugins.scope.mediaServersProvider": "Fungera som medieserver: uppdatera sitt bibliotek, lista sina personer och dela vad de har tittat på"
+	"plugins.scope.mediaServersProvider": "Fungera som medieserver: uppdatera sitt bibliotek, lista sina personer och dela vad de har tittat på",
+	"plugins.info.overview": "Översikt",
+	"plugins.info.access": "Har åtkomst · {n}",
+	"plugins.info.events": "{n} händelser",
+	"plugins.info.privacy": "Integritet",
+	"plugins.info.more": "Mer"
 }

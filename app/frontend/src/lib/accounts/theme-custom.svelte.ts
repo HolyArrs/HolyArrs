@@ -1,6 +1,8 @@
-// MOCK (18732): a person's own background, logo decoration, particles and fonts for a theme ("custom" in the theme file).
+// A person's own background, logo decoration, particles and fonts for a theme ("custom" in the theme file).
 // Files live in this browser's IndexedDB (never localStorage); the theme keeps only "idb:<id>" keys and the settings.
 // Media is always drawn as a picture, video or CSS background, never inlined, so an SVG cannot run anything.
+
+import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 export type BgSpec = { type: 'none' | 'picture' | 'video'; file?: string; wash: number; fit: 'cover' | 'contain'; pos: string; blur: number; drift: boolean };
 export type LogoSpec = { on: boolean; file?: string; size: number; x: number; y: number; rot: number; sidebar: boolean; loading: boolean; tab: boolean };
@@ -64,8 +66,8 @@ export function mediaUrl(key: string | undefined): string {
 export function fileOK(f: File, kind: 'image' | 'video' | 'logo' | 'sprite' | 'font'): string {
 	const ext = f.name.split('.').pop()?.toLowerCase() ?? '';
 	const types: Record<string, string[]> = { image: ['jpg', 'jpeg', 'png', 'webp', 'avif'], video: ['mp4', 'webm'], logo: ['png', 'webp', 'svg'], sprite: ['png', 'webp', 'svg'], font: ['woff2', 'woff', 'ttf', 'otf'] };
-	if (!types[kind].includes(ext)) return `Use ${types[kind].join(', ').toUpperCase()}`;
-	if (f.size > LIMITS[kind]) return `Too big: up to ${Math.round(LIMITS[kind] / 1024 / 1024 * 10) / 10 >= 1 ? `${LIMITS[kind] / 1024 / 1024} MB` : `${LIMITS[kind] / 1024} KB`}`;
+	if (!types[kind].includes(ext)) return t('accounts.theme.file.use', { types: types[kind].join(', ').toUpperCase() });
+	if (f.size > LIMITS[kind]) return t('accounts.theme.file.tooBig', { max: LIMITS[kind] >= 1024 * 1024 ? `${LIMITS[kind] / 1024 / 1024} MB` : `${LIMITS[kind] / 1024} KB` });
 	return '';
 }
 
@@ -147,7 +149,7 @@ export function tabIcon(c: Custom | undefined) {
 	deco.src = lu;
 }
 
-/** MOCK (18732): the size of a stored file in bytes (0 when missing), for the share window's file list. */
+/** The size of a stored file in bytes (0 when missing), for the share window's file list. */
 export async function fileSize(key: string | undefined): Promise<number> {
 	if (!key || !key.startsWith('idb:') || typeof indexedDB === 'undefined') return 0;
 	const d = await db();

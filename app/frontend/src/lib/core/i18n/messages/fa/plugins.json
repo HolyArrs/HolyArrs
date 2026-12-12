@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "مدیران",
 	"plugins.pageForEveryone": "همه افراد واردشده",
 	"plugins.pageForKids": "همه، کودکان هم",
-	"plugins.scope.mediaServersProvider": "کار به‌عنوان سرور رسانه: تازه‌کردن کتابخانه‌اش، فهرست افرادش و اشتراک آنچه تماشا کرده‌اند"
+	"plugins.scope.mediaServersProvider": "کار به‌عنوان سرور رسانه: تازه‌کردن کتابخانه‌اش، فهرست افرادش و اشتراک آنچه تماشا کرده‌اند",
+	"plugins.info.overview": "نمای کلی",
+	"plugins.info.access": "دسترسی دارد · {n}",
+	"plugins.info.events": "{n} رویداد",
+	"plugins.info.privacy": "حریم خصوصی",
+	"plugins.info.more": "بیشتر"
 }

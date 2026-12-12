@@ -1,4 +1,8 @@
 <script lang="ts">
+	import { miniShell } from '#lib/ui/mini-shell.svelte.ts';
+	import MiniShell from './(frame)/MiniShell.svelte';
+	// The theme previews draw the app's frame from here (lib parts cannot import pages).
+	miniShell.part = MiniShell;
 	import BrandMark from '#lib/ui/BrandMark.svelte';
 	import { t, startLang, langPack } from '#lib/core/i18n/i18n.svelte.ts';
 	import { resolve } from '$app/paths';
@@ -520,7 +524,7 @@
 		}
 	}
 
-	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && path !== '/add-ons/themes'); // MOCK (18732): Themes is a tab of Add-ons, so its top bar matches Plugins.
+	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && path !== '/add-ons/themes'); // Themes is a tab of Add-ons, so its top bar matches Plugins.
 </script>
 
 <svelte:window onkeydown={keys} />

@@ -131,9 +131,9 @@
 	let creating = $state(false);
 	let createProblem = $state('');
 	let touched = $state(false);
-	const options = $derived<Start[]>([{ key: 'blank', name: 'Blank', file: BLANK }, ...starts]);
+	const options = $derived<Start[]>([{ key: 'blank', name: t('accounts.theme.add.blank'), file: BLANK }, ...starts]);
 	const taken = $derived(new Set(ownNames.map((n) => n.trim().toLowerCase())));
-	const nameError = $derived(!name.trim() ? (touched ? 'Give your theme a name.' : '') : taken.has(name.trim().toLowerCase()) ? 'You already have a theme with this name.' : '');
+	const nameError = $derived(!name.trim() ? (touched ? t('accounts.theme.add.nameNeeded') : '') : taken.has(name.trim().toLowerCase()) ? t('accounts.theme.add.nameTaken') : '');
 	const valid = $derived(!!name.trim() && !taken.has(name.trim().toLowerCase()));
 	function startCreate() {
 		name = '';
@@ -191,9 +191,9 @@
 	}
 
 	const choices: AddChoice[] = $derived([
-		{ id: 'edit', icon: 'pencil', title: t('accounts.theme.makeOwn'), body: 'Name it, pick a theme to start from, then change it', testid: 'themes-add-edit' },
-		{ id: 'ai', icon: 'sparkle', title: t('accounts.theme.buildAi'), body: 'Copy a prompt into any AI chat, then import what it writes', testid: 'themes-add-ai' },
-		{ id: 'import', icon: 'upload', title: t('accounts.theme.importPack'), body: 'Add a .holytheme file someone shared', testid: 'themes-add-import' }
+		{ id: 'edit', icon: 'pencil', title: t('accounts.theme.makeOwn'), body: t('accounts.theme.add.editBody'), testid: 'themes-add-edit' },
+		{ id: 'ai', icon: 'sparkle', title: t('accounts.theme.buildAi'), body: t('accounts.theme.add.aiBody'), testid: 'themes-add-ai' },
+		{ id: 'import', icon: 'upload', title: t('accounts.theme.importPack'), body: t('accounts.theme.add.importBody'), testid: 'themes-add-import' }
 	]);
 	function onpick(id: string) {
 		if (id === 'import') startImport();
@@ -205,37 +205,37 @@
 	}
 </script>
 
-<Sheet bind:open size="md" title={step === 'create' ? t('accounts.theme.makeOwn') : step === 'import' ? t('accounts.theme.importTitle') : 'Add a theme'} onback={step === 'create' ? backToList : step === 'import' ? backFromImport : undefined}>
+<Sheet bind:open size="md" title={step === 'create' ? t('accounts.theme.makeOwn') : step === 'import' ? t('accounts.theme.importTitle') : t('accounts.theme.hub.add')} onback={step === 'create' ? backToList : step === 'import' ? backFromImport : undefined}>
 	{#if step === 'create'}
 		<form class="create" data-testid="themes-create" novalidate onsubmit={(e) => (e.preventDefault(), void create())}>
 			<div class="fld">
-				<div class="lrow"><label for="tc-name">Name</label>{#if name.length >= NAME_MAX - 10}<span class="count" class:full={name.length >= NAME_MAX} aria-live="polite">{name.length}/{NAME_MAX}</span>{/if}</div>
+				<div class="lrow"><label for="tc-name">{t('accounts.theme.add.name')}</label>{#if name.length >= NAME_MAX - 10}<span class="count" class:full={name.length >= NAME_MAX} aria-live="polite">{name.length}/{NAME_MAX}</span>{/if}</div>
 				<input id="tc-name" class="input" bind:value={name} maxlength={NAME_MAX} autocomplete="off" spellcheck="false" aria-invalid={!!nameError} aria-describedby={nameError ? 'tc-name-err' : undefined} onblur={() => (touched = true)} data-testid="themes-create-name" />
 				{#if nameError}<span class="err" id="tc-name-err" role="alert">{nameError}</span>{/if}
 			</div>
 			<div class="fld">
-				<div class="lrow"><label for="tc-desc">Description <span class="opt">(optional)</span></label>{#if desc.length >= DESC_MAX - 20}<span class="count" class:full={desc.length >= DESC_MAX}>{desc.length}/{DESC_MAX}</span>{/if}</div>
+				<div class="lrow"><label for="tc-desc">{t('accounts.theme.hub.description')} <span class="opt">{t('accounts.theme.add.optional')}</span></label>{#if desc.length >= DESC_MAX - 20}<span class="count" class:full={desc.length >= DESC_MAX}>{desc.length}/{DESC_MAX}</span>{/if}</div>
 				<textarea id="tc-desc" class="input" rows="2" bind:value={desc} maxlength={DESC_MAX} data-testid="themes-create-desc"></textarea>
 			</div>
 			<div class="fld">
-				<span class="lbl" id="tc-from">Start from</span>
+				<span class="lbl" id="tc-from">{t('accounts.theme.add.startFrom')}</span>
 				<!-- svelte-ignore a11y_interactive_supports_focus -->
 				<div class="starts" role="radiogroup" aria-labelledby="tc-from" onkeydown={startKeys} data-testid="themes-create-from">
 					{#each options as o (o.key)}
 						<button type="button" role="radio" class="start" aria-checked={from === o.key} tabindex={from === o.key ? 0 : -1} onclick={() => (from = o.key)} data-testid="themes-create-from-{o.key}">
-							<span class="sm">{#if o.key === 'blank'}<span class="blank"><Icon name="plus" size={18} /></span>{:else}<ThemeMini k={`start-${o.key}`} file={o.file} label={`${o.name} preview`} />{/if}</span>
+							<span class="sm">{#if o.key === 'blank'}<span class="blank"><Icon name="plus" size={18} /></span>{:else}<ThemeMini k={`start-${o.key}`} file={o.file} label={t('accounts.theme.hub.preview', { name: o.name })} />{/if}</span>
 							<span class="sn" title={o.name}>{o.name}</span>
 						</button>
 					{/each}
 				</div>
 			</div>
 			<div class="fld">
-				<span class="lbl">Modes</span>
-				<SegmentedControl label="Modes" size="sm" bind:value={modes} testid="themes-create-modes" options={[{ value: 'both', label: 'Light + Dark' }, { value: 'dark', label: 'Dark only', icon: 'moon' }, { value: 'light', label: 'Light only', icon: 'sun' }]} />
+				<span class="lbl">{t('accounts.theme.add.modes')}</span>
+				<SegmentedControl label={t('accounts.theme.add.modes')} size="sm" bind:value={modes} testid="themes-create-modes" options={[{ value: 'both', label: t('accounts.theme.add.both') }, { value: 'dark', label: t('accounts.theme.darkOnly'), icon: 'moon' }, { value: 'light', label: t('accounts.theme.lightOnly'), icon: 'sun' }]} />
 			</div>
 			{#if createProblem}<p class="err" role="alert">{createProblem}</p>{/if}
 			<div class="acts end">
-				<Button type="submit" variant="primary" busy={creating} disabled={!valid || creating} data-testid="themes-create-go">Create and edit</Button>
+				<Button type="submit" variant="primary" busy={creating} disabled={!valid || creating} data-testid="themes-create-go">{t('accounts.theme.add.create')}</Button>
 			</div>
 		</form>
 	{:else if step === 'import'}
@@ -243,8 +243,8 @@
 			<!-- svelte-ignore a11y_no_static_element_interactions -->
 			<div class="drop" class:over ondragover={(e) => (e.preventDefault(), (over = true))} ondragleave={() => (over = false)} ondrop={(e) => (e.preventDefault(), (over = false), take(e.dataTransfer?.files?.[0]))} data-testid="themes-import-drop">
 				<Icon name="upload" size={28} />
-				<span class="dt" class:hint={!file} dir="auto">{file ? file.name : 'Drop a file here, or'}</span>
-				<Button variant={file ? 'secondary' : 'primary'} onclick={() => fileInput?.click()} data-testid="themes-import-choose">{file ? 'Choose another file' : 'Choose a .holytheme file'}</Button>
+				<span class="dt" class:hint={!file} dir="auto">{file ? file.name : t('accounts.theme.add.drop')}</span>
+				<Button variant={file ? 'secondary' : 'primary'} onclick={() => fileInput?.click()} data-testid="themes-import-choose">{file ? t('accounts.theme.add.chooseAnother') : t('accounts.theme.add.choose')}</Button>
 				<span class="ds small muted">{t('accounts.theme.importPackBody')}</span>
 				<input bind:this={fileInput} type="file" hidden accept=".holytheme,.json,.theme,.zip" onchange={(e) => take((e.currentTarget as HTMLInputElement).files?.[0])} data-testid="themes-import-file" />
 			</div>
@@ -258,8 +258,8 @@
 		</section>
 	{:else}
 		<div class="addsheet" data-testid="themes-add-sheet">
-			<p class="small muted">Make a theme of your own, or add one someone shared with you.</p>
-			<AddChoices label="Add a theme" items={choices} {onpick} />
+			<p class="small muted">{t('accounts.theme.add.intro')}</p>
+			<AddChoices label={t('accounts.theme.hub.add')} items={choices} {onpick} />
 		</div>
 	{/if}
 </Sheet>

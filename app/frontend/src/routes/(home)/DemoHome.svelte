@@ -1,4 +1,4 @@
-<!-- MOCK (18732): the real Home page, drawn with demo data for a Themes card (lib/accounts/ThemeMini.svelte). The same parts as
+<!-- The real Home page, drawn with demo data for a Themes card (lib/accounts/ThemeMini.svelte). The same parts as
      +page.svelte (greeting, Home/System switch, HomeOverview's bento, the Just arrived row and Coming up) and the same styles, copied
      below from +page.svelte, fed with free films and shows from demo-titles.ts instead of the server. Nothing here calls the server. -->
 <script lang="ts">
@@ -23,7 +23,7 @@
 	import type { Fresh } from '#lib/ui/fresh.ts';
 	import type { Ask, LibraryFolder } from '#lib/core/types.ts';
 	import type { Health } from '#lib/health/index.ts';
-	import { demoFor, type Demo } from '#lib/accounts/demo-titles.ts';
+	import { demoFor, type Demo } from '#lib/accounts/index.ts';
 
 	let { k, small = true }: { k: string; small?: boolean } = $props();
 
@@ -44,9 +44,9 @@
 		rows: ['attention', 'arrived', 'new_season', 'discover'] as HomeRow[],
 		owner: true,
 		kid: false,
-		new_seasons: shows.slice(0, 1).map((d) => card(d, 'Season 2 added')),
+		new_seasons: shows.slice(0, 1).map((d) => card(d, t('accounts.theme.demo.seasonAdded'))),
 		arrived: movies.filter((d) => !d.p).slice(0, 7).map((d, i) => card(d, undefined, iso(-(i + 1) * 5 * 3600000))),
-		soon: [...withPoster.slice(0, 3).map((d, i) => card(d, `Movie · ${i ? 'In cinemas' : 'Digital release'}`, iso((i + 1) * day))), ...shows.slice(1, 3).map((d, i) => card(d, `S1 E${i + 3}`, iso((i + 2) * day)))],
+		soon: [...withPoster.slice(0, 3).map((d, i) => card(d, t(i ? 'accounts.theme.demo.inCinemas' : 'accounts.theme.demo.digital'), iso((i + 1) * day))), ...shows.slice(1, 3).map((d, i) => card(d, t('accounts.theme.demo.episode', { n: i + 3 }), iso((i + 2) * day)))],
 		following: [],
 		missing_count: 0,
 		ask_progress: {},
@@ -176,8 +176,6 @@
 	.sm { margin-top: 5px; font: var(--t-footnote); color: var(--text-muted); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
 	.sm.two > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.sk { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
-	.sk i { display: block; height: 12px; border-radius: var(--r-sm); background: var(--sk-base); }
-	.sk i + i { width: 60%; }
 
 	/* Picture tiles: the picture fills the tile; a glass pill says what it is and the title sits on a dark fade at the foot (white in both themes). */
 	.pic { justify-content: flex-end; color: #fff; background: #17181d; box-shadow: var(--drop); }
@@ -265,12 +263,8 @@
 	.setup-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; }
 	.setup-title { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 	.kicker { color: var(--text-muted); font: var(--t-subhead); font-variant-numeric: tabular-nums; }
-	.setup h2 { font: var(--t-title2); letter-spacing: var(--t-title2-track); }
 	.segs { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 4px; width: 100%; }
-	.segs i { height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); background: var(--track); }
-	.segs i.on { background: var(--ok); }
 	.steps { list-style: none; margin: 0 -10px -6px; padding: 0; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 4px; }
-	.steps li { min-width: 0; }
 	.steps a { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 10px; border-radius: var(--r-btn); color: var(--text); font: var(--t-subhead); font-weight: 500; }
 	.steps a:hover { background: var(--well); }
 	.steps a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -279,7 +273,7 @@
 	.steps .done .dot { background: var(--ok); color: var(--on-art); outline: none; }
 	.grow { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	/* A narrow window: two steps a row. A phone: the bar and the next-step button say it; the steps fold away. */
-	@container home (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } .steps li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+	@container home (max-width: 900px) { .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@container home (max-width: 560px) {
 		.steps { display: none; }
 		.welcome-acts { width: 100%; }
@@ -287,8 +281,6 @@
 	}
 
 	.prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: clamp(18px, 3vw, 28px); border-radius: calc(20px * var(--radius-scale)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); box-shadow: var(--edge), var(--drop); }
-	.prompt h2 { font: var(--t-title2); letter-spacing: var(--t-title2-track); }
-	.prompt p { color: var(--text-muted); max-width: 56ch; margin-top: 4px; }
 
 	.welcome-acts { display: flex; flex-wrap: wrap; gap: 8px; }
 

@@ -1,4 +1,4 @@
-<!-- MOCK (18732): a theme's particles inside one Themes card. The same drawing as ThemeParticles.svelte (particles.ts, snow.ts,
+<!-- A theme's particles inside one Themes card. The same drawing as ThemeParticles.svelte (particles.ts, snow.ts,
      the Glass orbs), sized to the card's 1280×720 page and drawn at the card's real pixel size, so a small card costs little.
      `play` false: one frame is drawn and held (snow and orbs hold still). Off under Reduce motion (device or app). -->
 <script lang="ts">
@@ -92,13 +92,13 @@
 
 {#if kind && !reduced}
 	{#if kind === 'snow' && tiles}
-		<div class="xs-sky" class:held={!playing} class:tinted={!!tint} style:--tint={tint} style:--sz={size} style:--sp={speed} aria-hidden="true" data-part="Snow">
+		<div class="xs-sky" class:held={!playing} class:tinted={!!tint} style:--tint={tint} style:--sz={size} style:--sp={speed} aria-hidden="true" data-part="snow">
 			<div class="xs-snow f" style:background-image={tint ? undefined : tiles.f} style:--tile={tiles.f}></div>{#if lvl !== 'barely'}<div class="xs-snow m" style:background-image={tint ? undefined : tiles.m} style:--tile={tiles.m}></div><div class="xs-snow n" style:background-image={tint ? undefined : tiles.n} style:--tile={tiles.n}></div>{/if}
 		</div>
 	{:else if kind === 'orbs'}
-		<div class="orbs" class:held={!playing} style={tint ? `--accent:${tint};--info:${tint};--fail:${tint}` : undefined} style:--orb-s={0.95 * size} style:--sp={speed} aria-hidden="true" data-part="Background glow"><i class="o1"></i>{#if a >= 0.4}<i class="o2"></i>{/if}{#if a >= 0.8}<i class="o3"></i>{/if}{#if a >= 1.3}<i class="o4"></i>{/if}</div>
+		<div class="orbs" class:held={!playing} style={tint ? `--accent:${tint};--info:${tint};--fail:${tint}` : undefined} style:--orb-s={0.95 * size} style:--sp={speed} aria-hidden="true" data-part="background"><i class="o1"></i>{#if a >= 0.4}<i class="o2"></i>{/if}{#if a >= 0.8}<i class="o3"></i>{/if}{#if a >= 1.3}<i class="o4"></i>{/if}</div>
 	{:else}
-		<canvas bind:this={canvas} class="particles" aria-hidden="true" data-part="Particles"></canvas>
+		<canvas bind:this={canvas} class="particles" aria-hidden="true" data-part="particles"></canvas>
 	{/if}
 {/if}
 

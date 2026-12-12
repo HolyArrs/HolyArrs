@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Administratorlar",
 	"plugins.pageForEveryone": "Kirgan hamma",
 	"plugins.pageForKids": "Hamma, bolalar ham",
-	"plugins.scope.mediaServersProvider": "Media server sifatida ishlash: uning kutubxonasini yangilash, odamlarini ro'yxatlash va ular nima ko'rganini ulashish"
+	"plugins.scope.mediaServersProvider": "Media server sifatida ishlash: uning kutubxonasini yangilash, odamlarini ro'yxatlash va ular nima ko'rganini ulashish",
+	"plugins.info.overview": "Umumiy ko'rinish",
+	"plugins.info.access": "Kirish huquqi · {n}",
+	"plugins.info.events": "{n} ta hodisa",
+	"plugins.info.privacy": "Maxfiylik",
+	"plugins.info.more": "Ko'proq"
 }

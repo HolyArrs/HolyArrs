@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Ylläpitäjät",
 	"plugins.pageForEveryone": "Kaikki kirjautuneet",
 	"plugins.pageForKids": "Kaikki, myös lapset",
-	"plugins.scope.mediaServersProvider": "Toimia mediapalvelimena: päivittää kirjastonsa, listata ihmisensä ja kertoa, mitä he katsoivat"
+	"plugins.scope.mediaServersProvider": "Toimia mediapalvelimena: päivittää kirjastonsa, listata ihmisensä ja kertoa, mitä he katsoivat",
+	"plugins.info.overview": "Yleiskatsaus",
+	"plugins.info.access": "Pääsy · {n}",
+	"plugins.info.events": "{n} tapahtumaa",
+	"plugins.info.privacy": "Tietosuoja",
+	"plugins.info.more": "Lisää"
 }

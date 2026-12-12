@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "ઍડમિન",
 	"plugins.pageForEveryone": "સાઇન ઇન થયેલા બધા",
 	"plugins.pageForKids": "બધા, બાળકો પણ",
-	"plugins.scope.mediaServersProvider": "મીડિયા સર્વર તરીકે કામ કરો: તેની લાઇબ્રેરી તાજી કરો, તેના લોકોની યાદી આપો અને તેમણે શું જોયું તે જણાવો"
+	"plugins.scope.mediaServersProvider": "મીડિયા સર્વર તરીકે કામ કરો: તેની લાઇબ્રેરી તાજી કરો, તેના લોકોની યાદી આપો અને તેમણે શું જોયું તે જણાવો",
+	"plugins.info.overview": "ઝાંખી",
+	"plugins.info.access": "ઍક્સેસ કરી શકે · {n}",
+	"plugins.info.events": "{n} ઇવેન્ટ",
+	"plugins.info.privacy": "ગોપનીયતા",
+	"plugins.info.more": "વધુ"
 }

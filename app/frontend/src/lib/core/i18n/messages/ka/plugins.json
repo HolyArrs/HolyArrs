@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "ადმინები",
 	"plugins.pageForEveryone": "ყველა შესული",
 	"plugins.pageForKids": "ყველა, ბავშვებიც",
-	"plugins.scope.mediaServersProvider": "მედია სერვერად მუშაობა: მისი ბიბლიოთეკის განახლება, მისი ადამიანების ჩამონათვალი და იმის გაზიარება, რაც უყურეს"
+	"plugins.scope.mediaServersProvider": "მედია სერვერად მუშაობა: მისი ბიბლიოთეკის განახლება, მისი ადამიანების ჩამონათვალი და იმის გაზიარება, რაც უყურეს",
+	"plugins.info.overview": "მიმოხილვა",
+	"plugins.info.access": "აქვს წვდომა · {n}",
+	"plugins.info.events": "{n} მოვლენა",
+	"plugins.info.privacy": "კონფიდენციალურობა",
+	"plugins.info.more": "მეტი"
 }

@@ -104,7 +104,7 @@ if (initial?.file) {
 	const c = checkTheme(initial.file);
 	if (c.ok) {
 		const k = pickKey({ id: c.theme.id, mine: initial.mine, plugin: initial.plugin });
-		// MOCK (18732): a built-in kept with the person's changes is not the theme itself (Reset to original must find the real one).
+		// A built-in kept with the person's changes is not the theme itself (Reset to original must find the real one).
 		if (!(overrides[k] && BUILT_IN.some((b) => b.id === k))) known.set(k, c.theme);
 	}
 }
@@ -152,7 +152,7 @@ export function currentPick(): ThemePick {
 
 /** The theme file in use: a built-in, one passed to setThemePick, or HolyArrs when unknown. */
 export function activeTheme(): ThemeFile {
-	// MOCK (18732): the person's own changes to this theme win.
+	// The person's own changes to this theme win.
 	const own = overrides[pickKey(theme)];
 	if (own) return own;
 	// A file given for this pick (an own theme, a plugin's, or a theme pack that replaces a built-in) wins; then the built-in.

@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "المسؤولون",
 	"plugins.pageForEveryone": "كل من سجّل الدخول",
 	"plugins.pageForKids": "الجميع، والأطفال أيضًا",
-	"plugins.scope.mediaServersProvider": "العمل كخادم وسائط: تحديث مكتبته وعرض أشخاصه ومشاركة ما شاهدوه"
+	"plugins.scope.mediaServersProvider": "العمل كخادم وسائط: تحديث مكتبته وعرض أشخاصه ومشاركة ما شاهدوه",
+	"plugins.info.overview": "نظرة عامة",
+	"plugins.info.access": "يمكنه الوصول · {n}",
+	"plugins.info.events": "{n} أحداث",
+	"plugins.info.privacy": "الخصوصية",
+	"plugins.info.more": "المزيد"
 }

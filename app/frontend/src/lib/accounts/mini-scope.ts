@@ -1,4 +1,4 @@
-// MOCK (18732): lets a theme apply to one element (a Themes card) instead of the whole page. The app's theme rules are written for
+// Lets a theme apply to one element (a Themes card) instead of the whole page. The app's theme rules are written for
 // <html> (":root[data-frosted] .card", "[data-theme='dark'] …"). Once per stylesheet, every such rule gets a copy for ".tmini-scope"
 // (the card's root, which carries that theme's values and switches), and the page's own rule is kept out of the cards, so the theme
 // in use never leaks into a card and a card never leaks into the page.

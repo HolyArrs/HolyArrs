@@ -197,7 +197,7 @@ function modeVars(t: ThemeFile, mode: Mode, o: ApplyOptions): Record<string, str
 	for (const k of ['ok', 'wait', 'fail', 'info']) {
 		out[`--${k}-text`] = formatColour(nudge(parseColour(pal[k])!, bgs, SCHEMA.minContrast));
 	}
-	// MOCK (18732): the 17-colour plan. Words on accent buttons, toasts, badges, the switch thumb and shadows follow the palette.
+	// The 17-colour plan. Words on accent buttons, toasts, badges, the switch thumb and shadows follow the palette.
 	out['--text-on-red'] = 'var(--on-accent)';
 	out['--inverse-text'] = 'var(--bg)';
 	const okc = parseColour(pal.ok) ?? [31, 122, 53, 1];

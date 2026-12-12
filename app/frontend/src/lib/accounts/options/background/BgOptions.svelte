@@ -1,6 +1,7 @@
-<!-- MOCK (18732): the theme editor's Background page, "Stage" layout (a live preview of the page next to the controls), layout 2d (Focus). It drives the bgSet/upload/fixWash functions. -->
+<!-- The theme editor's Background page: a big stage that shows the background behind a sketch of the app, and the controls beside it, one group at a time (Look or Framing). -->
 <script lang="ts">
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { Snippet } from 'svelte';
 	import type { BgSpec } from '../../theme-custom.svelte.ts';
 	import { demoFor, tint } from '../../demo-titles.ts';
@@ -42,21 +43,21 @@
 	} = $props();
 
 	const POS = ['0% 0%', '50% 0%', '100% 0%', '0% 50%', '50% 50%', '100% 50%', '0% 100%', '50% 100%', '100% 100%'];
-	const POSN = ['Top left', 'Top', 'Top right', 'Left', 'Centre', 'Right', 'Bottom left', 'Bottom', 'Bottom right'];
-	const TYPES = [{ value: 'none', label: 'None' }, { value: 'picture', label: 'Picture' }, { value: 'video', label: 'Video' }];
-	const FITS = [{ value: 'cover', label: 'Cover' }, { value: 'contain', label: 'Contain' }];
+	const POSN = $derived(['topLeft', 'top', 'topRight', 'left', 'centre', 'right', 'bottomLeft', 'bottom', 'bottomRight'].map((p) => t('accounts.theme.bg.pos.' + p)));
+	const TYPES = $derived([{ value: 'none', label: t('accounts.theme.none') }, { value: 'picture', label: t('accounts.theme.bg.picture') }, { value: 'video', label: t('accounts.theme.bg.video') }]);
+	const FITS = $derived([{ value: 'cover', label: t('accounts.theme.bg.cover') }, { value: 'contain', label: t('accounts.theme.bg.contain') }]);
 	const on = $derived(!!bgm && bgm.type !== 'none');
 	const type = $derived(bgm?.type ?? 'none');
 	const wash = $derived(bgm?.wash ?? 40);
 	const blur = $derived(bgm?.blur ?? 0);
 	const low = $derived(!!readable && readable < 4.5);
-	const posName = $derived(POSN[POS.indexOf(bgm?.pos ?? '50% 50%')] ?? 'Centre');
+	const posName = $derived(POSN[POS.indexOf(bgm?.pos ?? '50% 50%')] ?? POSN[4]);
 	// One group of controls at a time.
 	let group = $state<'look' | 'frame'>('look');
 	// The app sketch is drawn at one fixed size and scaled to the stage, so text never rewraps.
 	let sw = $state(640), sh = $state(360);
 	const k = $derived(sw / 640);
-	const NAV = ['Home', 'Explore', 'New & Popular', 'Movies', 'TV shows', 'Music', 'Requests', 'Calendar', 'Downloads'];
+	const NAV = $derived(['home', 'explore', 'newPopular', 'movies', 'shows', 'music', 'requests', 'calendar', 'downloads'].map((n) => t('frame.nav.' + n)));
 	// The free demo catalogue (public domain / open films): posters first, then titles with a still.
 	const pool = demoFor('background', 24);
 	const POSTERS = [...pool.filter((t) => t.p), ...pool.filter((t) => !t.p && t.b)].slice(0, 6);
@@ -79,13 +80,13 @@
 		<span class="app" style:transform={`scale(${k})`} style:height={`${sh / k}px`}>
 			<span class="side"><b class="logo">HolyArrs</b>{#each NAV as n, i (n)}<span class="nv" class:cur={i === 0}>{n}</span>{/each}</span>
 			<span class="main">
-				<span class="hi"><b>Good evening</b><span class="sw2"><span class="cur">Home</span><span>System</span></span></span>
-				<span class="lbl">Recently added</span>
+				<span class="hi"><b>{t('home.goodEvening2')}</b><span class="sw2"><span class="cur">{t('home.home')}</span><span>{t('home.system')}</span></span></span>
+				<span class="lbl">{t('home.recentlyAdded2')}</span>
 				<span class="row">{#each POSTERS as p (p.n)}{@const tc = tint(p)}<span class="pc" style:background={`linear-gradient(160deg, ${tc[0]}, ${tc[1]})`}>{#if !broken[p.n]}<img src={p.p || p.b} alt="" loading="lazy" decoding="async" onerror={() => (broken[p.n] = true)} />{/if}<b>{p.n}</b><small>{p.y ?? ''}</small></span>{/each}</span>
 				<span class="bento">
-					<span class="tile"><small>Downloads</small><b>2 active</b>{#each DL as d (d.t.n)}<span class="it"><span class="nm">{d.t.n}</span><span class="pr"><i style:width="{d.pct}%"></i></span><span class="pct">{d.pct}%</span></span>{/each}</span>
-					<span class="tile"><small>Up next</small><b>3 this week</b>{#each NEXT as n, i (n.n)}<span class="it nx"><span class="nm">{n.n}</span><span class="when">{i ? 'Sat' : 'Thu'}</span></span>{/each}</span>
-					<span class="tile"><small>Storage</small><b>1.2 TB free</b><span class="pr st"><i style:width="70%"></i></span><span class="sub">2.8 of 4 TB used</span></span>
+					<span class="tile"><small>{t('home.downloads')}</small><b>{t('accounts.theme.demo.active', { n: 2 })}</b>{#each DL as d (d.t.n)}<span class="it"><span class="nm">{d.t.n}</span><span class="pr"><i style:width="{d.pct}%"></i></span><span class="pct">{d.pct}%</span></span>{/each}</span>
+					<span class="tile"><small>{t('accounts.theme.demo.upNext')}</small><b>{t('accounts.theme.demo.thisWeek', { n: 3 })}</b>{#each NEXT as n, i (n.n)}<span class="it nx"><span class="nm">{n.n}</span><span class="when">{i ? t('accounts.theme.demo.sat') : t('accounts.theme.demo.thu')}</span></span>{/each}</span>
+					<span class="tile"><small>{t('accounts.theme.demo.storage')}</small><b>{t('accounts.theme.demo.free')}</b><span class="pr st"><i style:width="70%"></i></span><span class="sub">{t('accounts.theme.demo.used')}</span></span>
 				</span>
 			</span>
 		</span>
@@ -93,44 +94,44 @@
 {/snippet}
 {#snippet dropzone()}
 	<button type="button" class="dz" class:fill={!on && !!colour} style:background-color={!on && colour ? colour : undefined} disabled={!on} ondragover={(e) => e.preventDefault()} ondrop={drop} onclick={pick} data-testid="theme-editor-bg-drop">
-		<b>{on ? `Drop a ${type} here or browse` : 'Pick Picture or Video first'}</b>
-		<span>{on ? limitText : `Your own background for ${modeName} mode`}</span>
+		<b>{on ? t(type === 'video' ? 'accounts.theme.bg.dropVideo' : 'accounts.theme.bg.dropPicture') : t('accounts.theme.bg.pickFirst')}</b>
+		<span>{on ? limitText : t(modeName === 'dark' ? 'accounts.theme.bg.forDark' : 'accounts.theme.bg.forLight')}</span>
 	</button>
 {/snippet}
 {#snippet fileacts()}
-	<span class="acts"><button type="button" class="btn" onclick={pick}>Replace</button>{#if own}<button type="button" class="btn" onclick={remove}>Remove</button>{/if}</span>
+	<span class="acts"><button type="button" class="btn" onclick={pick}>{t('accounts.theme.ed.replace')}</button>{#if own}<button type="button" class="btn" onclick={remove}>{t('accounts.theme.ed.remove')}</button>{/if}</span>
 {/snippet}
 {#snippet fixchip()}
-	{#if low}<span class="warn">Text {readable}:1</span><button type="button" class="lnk" onclick={fixWash} data-testid="theme-editor-bg-fix">Fix</button>{/if}
+	{#if low}<span class="warn">{t('accounts.theme.bg.textRatio', { ratio: readable })}</span><button type="button" class="lnk" onclick={fixWash} data-testid="theme-editor-bg-fix">{t('accounts.theme.bg.fix')}</button>{/if}
 {/snippet}
-{#snippet washS(label = 'Wash')}
+{#snippet washS(label = t('accounts.theme.bg.wash'))}
 	<label class="rng">
 		<span class="lb">{label}{@render fixchip()}</span>
 		<input type="range" min="0" max="80" step="5" value={wash} disabled={!on} oninput={(e) => set('wash', +e.currentTarget.value)} data-testid="theme-editor-bg-wash" />
 		<output>{wash}%</output>
 	</label>
 {/snippet}
-{#snippet blurS(label = 'Blur')}
+{#snippet blurS(label = t('accounts.theme.bg.blur'))}
 	<label class="rng"><span class="lb">{label}</span><input type="range" min="0" max="20" step="1" value={blur} disabled={!on} oninput={(e) => set('blur', +e.currentTarget.value)} /><output>{blur}px</output></label>
 {/snippet}
 {#snippet fitS()}
-	<SegmentedControl label="Fit" size="sm" options={FITS} value={bgm?.fit ?? 'cover'} onchange={(x: string) => set('fit', x as Fit)} />
+	<SegmentedControl label={t('accounts.theme.bg.fit')} size="sm" options={FITS} value={bgm?.fit ?? 'cover'} onchange={(x: string) => set('fit', x as Fit)} />
 {/snippet}
 {#snippet posS()}
-	<div class="pos" role="radiogroup" aria-label="Position">{#each POS as p, i (p)}<button type="button" role="radio" disabled={!on} aria-checked={bgm?.pos === p} aria-label={POSN[i]} class:on={bgm?.pos === p} onclick={() => set('pos', p)}></button>{/each}</div>
+	<div class="pos" role="radiogroup" aria-label={t('accounts.theme.bg.position')}>{#each POS as p, i (p)}<button type="button" role="radio" disabled={!on} aria-checked={bgm?.pos === p} aria-label={POSN[i]} class:on={bgm?.pos === p} onclick={() => set('pos', p)}></button>{/each}</div>
 {/snippet}
 {#snippet moveS()}
-	<label class="sw"><input type="checkbox" disabled={!on} checked={bgm?.drift ?? false} onchange={(e) => set('drift', e.currentTarget.checked)} /><span class="knob" aria-hidden="true"></span><span>Move slowly</span></label>
+	<label class="sw"><input type="checkbox" disabled={!on} checked={bgm?.drift ?? false} onchange={(e) => set('drift', e.currentTarget.checked)} /><span class="knob" aria-hidden="true"></span><span>{t('accounts.theme.bg.drift')}</span></label>
 {/snippet}
 {#snippet typeS()}
-	<SegmentedControl label="Background type" size="sm" options={TYPES} value={type} onchange={(x: string) => set('type', x)} />
+	<SegmentedControl label={t('accounts.theme.bg.type')} size="sm" options={TYPES} value={type} onchange={(x: string) => set('type', x)} />
 {/snippet}
 {#snippet behindG()}
 	<!-- The pattern only shows behind no picture: for Picture and Video it is hidden (the saved value is kept). -->
-	{#if behind && !on}<div class="behind" role="group" aria-label="Backdrop"><span class="small">Backdrop</span>{@render behind()}</div>{/if}
+	{#if behind && !on}<div class="behind" role="group" aria-label={t('accounts.theme.bg.backdrop')}><span class="small">{t('accounts.theme.bg.backdrop')}</span>{@render behind()}</div>{/if}
 {/snippet}
 {#snippet locked()}
-	{#if !on}<p class="hint">Pick Picture or Video to use your own background in {modeName} mode.</p>{/if}
+	{#if !on}<p class="hint">{t(modeName === 'dark' ? 'accounts.theme.bg.lockedDark' : 'accounts.theme.bg.lockedLight')}</p>{/if}
 {/snippet}
 
 <div class="bgo">
@@ -139,16 +140,16 @@
 		<div class="col"><div class="stage" class:plain={!on} class:lt={modeName === 'light'} data-pat={on ? undefined : pattern} style:background-color={!on && colour ? colour : undefined}>{#if on && url}{@render media()}{@render fakeui()}{:else if !on}{@render fakeui()}{:else}{@render dropzone()}{/if}</div></div>
 		<div class="col" class:none={!on}>
 			{@render typeS()}
-			{#if on && url}<div class="row between"><span class="small">{type === 'video' ? 'Your video' : 'Your picture'}</span>{@render fileacts()}</div>{/if}
+			{#if on && url}<div class="row between"><span class="small">{t(type === 'video' ? 'accounts.theme.bg.yourVideo' : 'accounts.theme.bg.yourPicture')}</span>{@render fileacts()}</div>{/if}
 			{#if on}
-			<div class="gtabs" role="group" aria-label="Background settings">
-				<button type="button" aria-pressed={group === 'look'} disabled={!on} onclick={() => (group = 'look')}>Look<small>{wash}% · {blur}px</small></button>
-				<button type="button" aria-pressed={group === 'frame'} disabled={!on} onclick={() => (group = 'frame')}>Framing<small>{bgm?.fit ?? 'cover'} · {posName}</small></button>
+			<div class="gtabs" role="group" aria-label={t('accounts.theme.bg.settings')}>
+				<button type="button" aria-pressed={group === 'look'} disabled={!on} onclick={() => (group = 'look')}>{t('accounts.theme.bg.look')}<small>{wash}% · {blur}px</small></button>
+				<button type="button" aria-pressed={group === 'frame'} disabled={!on} onclick={() => (group = 'frame')}>{t('accounts.theme.bg.framing')}<small>{(bgm?.fit ?? 'cover') === 'cover' ? FITS[0].label : FITS[1].label} · {posName}</small></button>
 			</div>
 			<fieldset disabled={!on} class="gbody">
 				{#if group === 'look'}{@render washS()}{@render blurS()}{@render moveS()}{:else}<div class="row between">{@render fitS()}{@render posS()}</div>{/if}
 			</fieldset>
-			{:else}{@render behindG()}<div class="nodz"><b>Use your own background</b><span>A picture or a short video behind the app</span><span class="acts"><button type="button" class="btn" onclick={() => set('type', 'picture')}>Picture</button><button type="button" class="btn" onclick={() => set('type', 'video')}>Video</button></span></div>{/if}
+			{:else}{@render behindG()}<div class="nodz"><b>{t('accounts.theme.bg.useOwn')}</b><span>{t('accounts.theme.bg.useOwnText')}</span><span class="acts"><button type="button" class="btn" onclick={() => set('type', 'picture')}>{t('accounts.theme.bg.picture')}</button><button type="button" class="btn" onclick={() => set('type', 'video')}>{t('accounts.theme.bg.video')}</button></span></div>{/if}
 			{@render locked()}
 		</div>
 	</div>
@@ -156,7 +157,7 @@
 </div>
 
 <style>
-	/* The Mode switcher row and section shell live in ThemeEditor; styled here to keep that file's edit small. */
+	/* The section around this page lives in ThemeEditor. */
 	:global(.bgpills) { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; padding-block: 8px 0; }
 	:global(.bgpills .bgmode) { margin-inline-start: auto; }
 	:global(section.bgx) { grid-column: 1 / -1; min-width: 0; }
@@ -164,7 +165,7 @@
 
 	.bgo { container-type: inline-size; display: grid; gap: 12px; min-width: 0; }
 	fieldset { display: grid; gap: 8px; min-width: 0; margin: 0; padding: 0; border: 0; }
-	fieldset:disabled, .dim { opacity: 0.45; }
+	fieldset:disabled { opacity: 0.45; }
 	.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; min-width: 0; }
 	.between { justify-content: space-between; }
 	.split { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: 16px; align-items: start; }
@@ -243,7 +244,7 @@
 		.split { grid-template-columns: minmax(0, 1fr); }
 		.stage { height: 168px; }
 	}
-	/* MOCK (18732): the editor body has one fixed height; the preview grows to fill it. */
+	/* The editor body has one fixed height; the preview grows to fill it. */
 	@media (min-width: 768px) {
 		:global(.editor section.bgx) { align-content: stretch; }
 		.bgo { grid-template-rows: minmax(0, 1fr); }

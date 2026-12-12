@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Administradores",
 	"plugins.pageForEveryone": "Todos que entraram",
 	"plugins.pageForKids": "Todos, crianças também",
-	"plugins.scope.mediaServersProvider": "Funcionar como servidor de mídia: atualizar a biblioteca, listar as pessoas e compartilhar o que elas assistiram"
+	"plugins.scope.mediaServersProvider": "Funcionar como servidor de mídia: atualizar a biblioteca, listar as pessoas e compartilhar o que elas assistiram",
+	"plugins.info.overview": "Visão geral",
+	"plugins.info.access": "Pode acessar · {n}",
+	"plugins.info.events": "{n} eventos",
+	"plugins.info.privacy": "Privacidade",
+	"plugins.info.more": "Mais"
 }

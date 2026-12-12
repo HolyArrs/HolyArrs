@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "اډمینان",
 	"plugins.pageForEveryone": "ټول ننوتي کسان",
 	"plugins.pageForKids": "هر څوک، ماشومان هم",
-	"plugins.scope.mediaServersProvider": "د میډیا سرور په توګه کار وکړي: د هغه کتابتون تازه کړي، د هغه خلک لیست کړي او ووایي چې هغوی څه کتلي"
+	"plugins.scope.mediaServersProvider": "د میډیا سرور په توګه کار وکړي: د هغه کتابتون تازه کړي، د هغه خلک لیست کړي او ووایي چې هغوی څه کتلي",
+	"plugins.info.overview": "لنډیز",
+	"plugins.info.access": "لاسرسی لري · {n}",
+	"plugins.info.events": "{n} پېښې",
+	"plugins.info.privacy": "محرمیت",
+	"plugins.info.more": "نور"
 }

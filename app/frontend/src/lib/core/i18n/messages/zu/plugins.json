@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Abaphathi",
 	"plugins.pageForEveryone": "Wonke umuntu ongenile",
 	"plugins.pageForKids": "Wonke umuntu, nezingane futhi",
-	"plugins.scope.mediaServersProvider": "Ukusebenza njengeseva yemidiya: ukuvuselela umtapo wayo, ukubala abantu bayo nokwabelana ngalokho abakubukile"
+	"plugins.scope.mediaServersProvider": "Ukusebenza njengeseva yemidiya: ukuvuselela umtapo wayo, ukubala abantu bayo nokwabelana ngalokho abakubukile",
+	"plugins.info.overview": "Ukubuka konke",
+	"plugins.info.access": "Ingafinyelela · {n}",
+	"plugins.info.events": "Imicimbi engu-{n}",
+	"plugins.info.privacy": "Ubumfihlo",
+	"plugins.info.more": "Okwengeziwe"
 }

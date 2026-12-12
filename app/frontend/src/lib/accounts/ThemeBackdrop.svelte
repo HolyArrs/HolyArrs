@@ -27,7 +27,7 @@
 		stops.push(mix(b.washEnd));
 		return `linear-gradient(${stops.join(', ')})`;
 	});
-	// MOCK (18732): a person's own picture or video for this mode, in place of the theme's.
+	// A person's own picture or video for this mode, in place of the theme's.
 	const own = $derived(file.custom?.bg?.[mode]);
 	const ownUrl = $derived(own && own.type !== 'none' ? mediaUrl(own.file) : '');
 	const reduce = typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches;

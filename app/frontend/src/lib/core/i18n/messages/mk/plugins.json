@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Администратори",
 	"plugins.pageForEveryone": "Сите најавени",
 	"plugins.pageForKids": "Сите, и децата",
-	"plugins.scope.mediaServersProvider": "Да работи како медиумски сервер: да ја освежи неговата библиотека, да ги наведе неговите луѓе и да сподели што гледале"
+	"plugins.scope.mediaServersProvider": "Да работи како медиумски сервер: да ја освежи неговата библиотека, да ги наведе неговите луѓе и да сподели што гледале",
+	"plugins.info.overview": "Преглед",
+	"plugins.info.access": "Може да пристапи · {n}",
+	"plugins.info.events": "Настани: {n}",
+	"plugins.info.privacy": "Приватност",
+	"plugins.info.more": "Повеќе"
 }

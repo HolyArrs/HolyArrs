@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Správcovia",
 	"plugins.pageForEveryone": "Všetci prihlásení",
 	"plugins.pageForKids": "Všetci, aj deti",
-	"plugins.scope.mediaServersProvider": "Fungovať ako mediálny server: obnoviť svoju knižnicu, vypísať svojich ľudí a zdieľať, čo pozerali"
+	"plugins.scope.mediaServersProvider": "Fungovať ako mediálny server: obnoviť svoju knižnicu, vypísať svojich ľudí a zdieľať, čo pozerali",
+	"plugins.info.overview": "Prehľad",
+	"plugins.info.access": "Má prístup · {n}",
+	"plugins.info.events": "{n} udalostí",
+	"plugins.info.privacy": "Súkromie",
+	"plugins.info.more": "Viac"
 }

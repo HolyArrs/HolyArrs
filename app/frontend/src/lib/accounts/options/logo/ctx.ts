@@ -1,4 +1,4 @@
-// MOCK (18732): shared shape every Logo-decoration option receives from ThemeEditor.
+// What every part of the Logo decoration block receives from ThemeEditor.
 import type { LogoSpec } from '../../theme-custom.svelte.ts';
 export type LogoCtx = {
 	lg: LogoSpec | undefined;

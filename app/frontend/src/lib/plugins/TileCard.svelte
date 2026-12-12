@@ -1,7 +1,7 @@
 <!-- The compact add-on card (Plugins and Themes "Cards" view): icon at the side, name, two lines of words, author, then a footer with chips and the main action. -->
 <script lang="ts">
 	import type { Snippet } from 'svelte';
-	import { tagRoom } from '#lib/plugins/actions.ts';
+	import { tagRoom } from './actions.ts';
 
 	let {
 		label,
@@ -66,9 +66,9 @@
 	.card > :global(.udot) { position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface-1); pointer-events: none; }
 	.card > :global(.full), .card > :global(.ierr), .card > :global(.nolock) { grid-column: 1 / -1; }
 	/* Long names: the tag moves under the name, then the name steps down a size (set by tagRoom). */
-	:global(.card.longname) > .pname { font-size: 13px; }
-	:global(.card.longername) > .pname { font-size: 12px; }
-	:global(.card.tagdown) > .one { display: block; }
+	.card:global(.longname) > .pname { font-size: 13px; }
+	.card:global(.longername) > .pname { font-size: 12px; }
+	.card:global(.tagdown) > .one { display: block; }
 	/* The bezel tray surface, with a faint wash of the icon colour (--tint) across the top. */
 	.s3 { border-radius: var(--r-modal); padding: 16px; box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line), inset 0 7px 0 -1px rgb(255 255 255 / 0.05), 0 0 0 1px var(--line), 0 14px 32px -20px color-mix(in srgb, var(--shade, #000) 45%, transparent); }
 	.s4 { background: linear-gradient(180deg, color-mix(in srgb, var(--tint, var(--surface-1)) 12%, var(--surface-1)) 0%, var(--surface-1) 45%); }

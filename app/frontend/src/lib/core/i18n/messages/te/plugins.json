@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "అడ్మిన్‌లు",
 	"plugins.pageForEveryone": "సైన్ ఇన్ అయిన అందరూ",
 	"plugins.pageForKids": "అందరూ, పిల్లలు కూడా",
-	"plugins.scope.mediaServersProvider": "మీడియా సర్వర్‌లా పనిచేయడం: దాని లైబ్రరీని రిఫ్రెష్ చేయడం, దాని వ్యక్తులను జాబితా చేయడం, వారు చూసినదాన్ని పంచుకోవడం"
+	"plugins.scope.mediaServersProvider": "మీడియా సర్వర్‌లా పనిచేయడం: దాని లైబ్రరీని రిఫ్రెష్ చేయడం, దాని వ్యక్తులను జాబితా చేయడం, వారు చూసినదాన్ని పంచుకోవడం",
+	"plugins.info.overview": "అవలోకనం",
+	"plugins.info.access": "యాక్సెస్ ఉంది · {n}",
+	"plugins.info.events": "{n} ఈవెంట్‌లు",
+	"plugins.info.privacy": "గోప్యత",
+	"plugins.info.more": "మరిన్ని"
 }

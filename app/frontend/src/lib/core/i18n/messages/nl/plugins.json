@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Beheerders",
 	"plugins.pageForEveryone": "Iedereen die is ingelogd",
 	"plugins.pageForKids": "Iedereen, ook kinderen",
-	"plugins.scope.mediaServersProvider": "Als mediaserver werken: de bibliotheek vernieuwen, de mensen opsommen en delen wat ze hebben gekeken"
+	"plugins.scope.mediaServersProvider": "Als mediaserver werken: de bibliotheek vernieuwen, de mensen opsommen en delen wat ze hebben gekeken",
+	"plugins.info.overview": "Overzicht",
+	"plugins.info.access": "Heeft toegang tot · {n}",
+	"plugins.info.events": "{n} gebeurtenissen",
+	"plugins.info.privacy": "Privacy",
+	"plugins.info.more": "Meer"
 }

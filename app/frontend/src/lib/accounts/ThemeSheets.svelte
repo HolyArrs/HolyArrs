@@ -17,8 +17,7 @@
 	let copied = $state<Record<string, '' | 'ok' | 'fail'>>({});
 	let promptBox = $state<HTMLElement | null>(null);
 	let fileEl = $state<HTMLElement | null>(null);
-	// MOCK (18732): own files (uploaded background, logo, font, particle pictures) travel inside the .holytheme file.
-	// Backend TODO (PR D): build and import that bundle.
+	// Own files (uploaded background, logo, font, particle pictures) count toward the size a .holytheme file may reach.
 	type Own = { what: string; key?: string; size: number };
 	let own = $state<Own[]>([]);
 	const CAP = 50 * 1024 * 1024;
@@ -30,12 +29,12 @@
 		const c = f.custom, out: Own[] = [];
 		for (const m of ['dark', 'light'] as const) {
 			const b = c?.bg?.[m];
-			if (b && b.type !== 'none' && b.file) out.push({ what: `${m === 'dark' ? 'Dark' : 'Light'} mode background ${b.type}`, key: b.file, size: 0 });
+			if (b && b.type !== 'none' && b.file) out.push({ what: t(`accounts.theme.share.bg-${m}-${b.type === 'video' ? 'video' : 'picture'}`), key: b.file, size: 0 });
 		}
-		if (c?.logo?.file) out.push({ what: 'Logo', key: c.logo.file, size: 0 });
-		if (c?.fonts?.display?.file) out.push({ what: `Title font (${c.fonts.display.name})`, key: c.fonts.display.file, size: 0 });
-		if (c?.fonts?.ui?.file) out.push({ what: `Text font (${c.fonts.ui.name})`, key: c.fonts.ui.file, size: 0 });
-		(c?.particles?.files ?? []).forEach((k, i) => out.push({ what: `Particle picture ${i + 1}`, key: k, size: 0 }));
+		if (c?.logo?.file) out.push({ what: t('accounts.theme.share.logo'), key: c.logo.file, size: 0 });
+		if (c?.fonts?.display?.file) out.push({ what: t('accounts.theme.share.titleFont', { name: c.fonts.display.name }), key: c.fonts.display.file, size: 0 });
+		if (c?.fonts?.ui?.file) out.push({ what: t('accounts.theme.share.textFont', { name: c.fonts.ui.name }), key: c.fonts.ui.file, size: 0 });
+		(c?.particles?.files ?? []).forEach((k, i) => out.push({ what: t('accounts.theme.share.particle', { n: i + 1 }), key: k, size: 0 }));
 		// Dev-only stand-ins to see the states: ?shareOwn=1 (a video) or ?shareOwn=big (over the cap).
 		const q = typeof location !== 'undefined' ? new URLSearchParams(location.search).get('shareOwn') : null;
 		if (import.meta.env.DEV && q && !out.length) out.push({ what: 'Dark mode background video', size: q === 'big' ? 62 * 1048576 : 14.2 * 1048576 }, { what: 'Logo', size: 184 * 1024 });
@@ -97,20 +96,20 @@
 	<div class="sheet share" data-testid="theme-share-sheet">
 		{#if sharing}
 			<div class="who">
-				<span class="mini"><ThemeMini k={`share-${sharing.id}`} file={sharing} label={`${sharing.name} preview`} /></span>
+				<span class="mini"><ThemeMini k={`share-${sharing.id}`} file={sharing} label={t('accounts.theme.hub.preview', { name: sharing.name })} /></span>
 				<div class="wt"><b dir="auto">{sharing.name}</b>{#if sharing.description}<span class="muted one" dir="auto" title={sharing.description}>{sharing.description}</span>{/if}</div>
 			</div>
-			<ul class="files" aria-label="Included in the file">
-				<li><span>Theme settings</span><span class="num">{bytes(settingsSize)}</span></li>
+			<ul class="files" aria-label={t('accounts.theme.share.included')}>
+				<li><span>{t('accounts.theme.share.settings')}</span><span class="num">{bytes(settingsSize)}</span></li>
 				{#each own as f (f.what)}<li><span>{f.what}</span><span class="num">{f.size ? bytes(f.size) : '…'}</span></li>{/each}
-				{#if own.length}<li class="tot"><span>Total</span><span class="num">{bytes(total)}</span></li>{/if}
+				{#if own.length}<li class="tot"><span>{t('accounts.theme.share.total')}</span><span class="num">{bytes(total)}</span></li>{/if}
 			</ul>
-			{#if total > CAP}<p class="cap" role="alert"><Icon name="alert" size={16} />This file is {bytes(total)}, over the {bytes(CAP)} limit. Use a smaller background video or picture, then share again.</p>{/if}
+			{#if total > CAP}<p class="cap" role="alert"><Icon name="alert" size={16} />{t('accounts.theme.share.tooBig', { size: bytes(total), cap: bytes(CAP) })}</p>{/if}
 			<div class="dl">
 				<span class="fname mono" title={fileName} dir="ltr">{fileName}</span>
 				<span bind:this={fileEl} class="dlbtn"><Button variant="primary" icon="download" disabled={total > CAP} onclick={() => sharing && downloadTheme(sharing)} data-testid="theme-share-download">{t('accounts.theme.download')}</Button></span>
 			</div>
-			<p class="foot muted">Anyone with HolyArrs can add it from Themes → Add → Import a theme file.</p>
+			<p class="foot muted">{t('accounts.theme.share.foot')}</p>
 		{/if}
 	</div>
 </Sheet>

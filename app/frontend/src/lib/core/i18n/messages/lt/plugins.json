@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Administratoriai",
 	"plugins.pageForEveryone": "Visi prisijungę",
 	"plugins.pageForKids": "Visi, ir vaikai",
-	"plugins.scope.mediaServersProvider": "Veikti kaip medijos serveris: atnaujinti savo biblioteką, išvardyti savo žmones ir pasidalyti, ką jie žiūrėjo"
+	"plugins.scope.mediaServersProvider": "Veikti kaip medijos serveris: atnaujinti savo biblioteką, išvardyti savo žmones ir pasidalyti, ką jie žiūrėjo",
+	"plugins.info.overview": "Apžvalga",
+	"plugins.info.access": "Gali pasiekti · {n}",
+	"plugins.info.events": "Įvykių: {n}",
+	"plugins.info.privacy": "Privatumas",
+	"plugins.info.more": "Daugiau"
 }

@@ -3,9 +3,9 @@
 	import type { Snippet } from 'svelte';
 	import { reducedMotion } from '#lib/core/motion.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import { wheelSideways } from '#lib/plugins/actions.ts';
-	import { dragScroll } from './drag-scroll.ts';
-	import IconButton from './IconButton.svelte';
+	import { wheelSideways } from './actions.ts';
+	import { dragScroll } from '#lib/ui/drag-scroll.ts';
+	import IconButton from '#lib/ui/IconButton.svelte';
 
 	let { label, class: cls = '', testid, children }: { label: string; class?: string; testid?: string; children: Snippet } = $props();
 

@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "நிர்வாகிகள்",
 	"plugins.pageForEveryone": "உள்நுழைந்த அனைவரும்",
 	"plugins.pageForKids": "அனைவரும், குழந்தைகளும்",
-	"plugins.scope.mediaServersProvider": "மீடியா சேவையகமாகச் செயல்படுதல்: அதன் நூலகத்தைப் புதுப்பித்தல், அதன் நபர்களைப் பட்டியலிடுதல், அவர்கள் பார்த்தவற்றைப் பகிர்தல்"
+	"plugins.scope.mediaServersProvider": "மீடியா சேவையகமாகச் செயல்படுதல்: அதன் நூலகத்தைப் புதுப்பித்தல், அதன் நபர்களைப் பட்டியலிடுதல், அவர்கள் பார்த்தவற்றைப் பகிர்தல்",
+	"plugins.info.overview": "மேலோட்டம்",
+	"plugins.info.access": "அணுகலாம் · {n}",
+	"plugins.info.events": "{n} நிகழ்வுகள்",
+	"plugins.info.privacy": "தனியுரிமை",
+	"plugins.info.more": "மேலும்"
 }

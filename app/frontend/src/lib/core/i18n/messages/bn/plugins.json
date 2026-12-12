@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "অ্যাডমিন",
 	"plugins.pageForEveryone": "সাইন ইন করা সবাই",
 	"plugins.pageForKids": "সবাই, বাচ্চারাও",
-	"plugins.scope.mediaServersProvider": "মিডিয়া সার্ভার হিসেবে কাজ করা: লাইব্রেরি রিফ্রেশ করা, মানুষদের তালিকা দেখানো এবং তারা কী দেখেছে তা জানানো"
+	"plugins.scope.mediaServersProvider": "মিডিয়া সার্ভার হিসেবে কাজ করা: লাইব্রেরি রিফ্রেশ করা, মানুষদের তালিকা দেখানো এবং তারা কী দেখেছে তা জানানো",
+	"plugins.info.overview": "সংক্ষেপ",
+	"plugins.info.access": "অ্যাক্সেস করতে পারে · {n}",
+	"plugins.info.events": "{n}টি ইভেন্ট",
+	"plugins.info.privacy": "গোপনীয়তা",
+	"plugins.info.more": "আরও"
 }

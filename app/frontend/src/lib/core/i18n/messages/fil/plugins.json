@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Mga admin",
 	"plugins.pageForEveryone": "Lahat ng naka-sign in",
 	"plugins.pageForKids": "Lahat, pati mga bata",
-	"plugins.scope.mediaServersProvider": "Gumana bilang media server: i-refresh ang library nito, ilista ang mga tao nito at ibahagi ang mga napanood nila"
+	"plugins.scope.mediaServersProvider": "Gumana bilang media server: i-refresh ang library nito, ilista ang mga tao nito at ibahagi ang mga napanood nila",
+	"plugins.info.overview": "Overview",
+	"plugins.info.access": "May access sa · {n}",
+	"plugins.info.events": "{n} event",
+	"plugins.info.privacy": "Privacy",
+	"plugins.info.more": "Iba pa"
 }

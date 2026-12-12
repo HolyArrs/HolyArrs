@@ -1,7 +1,8 @@
 <script lang="ts">
-	// MOCK (18732): Text & shape = live specimen (Luis picked 3a). The specimen is a picture of the theme, not a control.
+	// The theme editor's Text & shape page: a live specimen of the theme (a picture, not a control) beside the font and shape controls.
 	// The parent passes its own controls as snippets, so bindings, the locked state, uploads and "Save as new theme" keep working.
 	import type { Snippet } from 'svelte';
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { ThemeFile } from '../../theme-file.ts';
 	import { FONTS } from '../../theme-apply.ts';
 	import ThemeMini from '../../ThemeMini.svelte';
@@ -52,26 +53,27 @@
 	const fname = $derived(fontOpts.find((o) => o.value === draft.type.display)?.label ?? draft.type.display);
 	const caps = $derived(draft.type.uppercase ? 'uppercase' : 'none');
 	// Read-only font showcase for locked themes: category and weights per built-in font.
+	// Category names (Sans, Serif, Mono, Display) and weights are font terms and stay as they are.
 	const META: Record<string, { cat: string; w: string }> = {
-		geist: { cat: 'Sans', w: 'Regular 400 · Medium 500 · Bold 700' },
-		anton: { cat: 'Display', w: 'Regular 400' },
-		chakra: { cat: 'Sans', w: 'Regular 400 · Semibold 600 · Bold 700' },
-		vt323: { cat: 'Mono', w: 'Regular 400' },
-		serif: { cat: 'Serif', w: 'Regular 400 · Bold 700' },
-		system: { cat: 'Sans', w: 'Regular 400 · Semibold 600 · Bold 700' }
+		geist: { cat: 'Sans', w: '400 · 500 · 700' },
+		anton: { cat: 'Display', w: '400' },
+		chakra: { cat: 'Sans', w: '400 · 600 · 700' },
+		vt323: { cat: 'Mono', w: '400' },
+		serif: { cat: 'Serif', w: '400 · 700' },
+		system: { cat: 'Sans', w: '400 · 600 · 700' }
 	};
 	const showcase = $derived([
-		{ k: 'Title font', id: draft.type.display, name: fname, fam, big: draft.name || 'Aa', line: 'The Grand Budapest Hotel', tt: caps },
-		{ k: 'Body font', id: draft.type.ui, name: draft.type.ui === 'system' ? 'System' : 'Geist', fam: FONTS[draft.type.ui] ?? FONTS.geist, big: 'Aa', line: 'Three new episodes are ready to watch tonight, in 4K with subtitles.', tt: 'none' }
+		{ k: t('accounts.theme.ts.titleFont'), id: draft.type.display, name: fname, fam, big: draft.name || 'Aa', line: t('accounts.theme.ts.titleLine'), tt: caps },
+		{ k: t('accounts.theme.ts.bodyFont'), id: draft.type.ui, name: draft.type.ui === 'system' ? t('accounts.theme.system') : 'Geist', fam: FONTS[draft.type.ui] ?? FONTS.geist, big: 'Aa', line: t('accounts.theme.ts.bodyLine'), tt: 'none' }
 	]);
 	const r = $derived(draft.shape.radius);
-	const sh = $derived(draft.shape.shadow === 'soft' ? '0 8px 20px -8px rgb(0 0 0 / .55)' : draft.shape.shadow === 'hard' ? '4px 4px 0 rgb(0 0 0 / .75)' : '0 0 0 transparent');
+	const sh = $derived(draft.shape.shadow === 'soft' ? '0 8px 20px -8px color-mix(in srgb, var(--shade, #000) 55%, transparent)' : draft.shape.shadow === 'hard' ? '4px 4px 0 color-mix(in srgb, var(--shade, #000) 75%, transparent)' : '0 0 0 transparent');
 	const bw = $derived(draft.shape.border > 1 ? 2 : 1);
 	const cr = $derived(draft.shape.controls === 'modern' ? 999 : draft.shape.controls === 'square' ? 2 : 6);
 	const cardStyle = $derived(`border-radius:${r}px;box-shadow:${sh}, inset 0 0 0 ${bw}px var(--line-strong)`);
 </script>
 
-{#snippet lockedNote(label = 'Save as new theme to use your own font')}
+{#snippet lockedNote(label = t('accounts.theme.ts.saveNewFont'))}
 	<div class="lk" data-testid="theme-editor-font-showcase">
 		{#each showcase as f (f.k)}
 			{@const m = META[f.id] ?? { cat: 'Sans', w: '' }}
@@ -92,15 +94,15 @@
 {/snippet}
 {#snippet btns()}
 	<span class="sp-row">
-		<span class="sp-btn" style:border-radius="{cr}px">Play</span>
-		<span class="sp-btn ghost" style:border-radius="{cr}px" style:box-shadow="inset 0 0 0 {bw}px var(--line-strong)">Later</span>
+		<span class="sp-btn" style:border-radius="{cr}px">{t('accounts.theme.ts.play')}</span>
+		<span class="sp-btn ghost" style:border-radius="{cr}px" style:box-shadow="inset 0 0 0 {bw}px var(--line-strong)">{t('accounts.theme.ts.later')}</span>
 	</span>
 {/snippet}
 {#snippet input()}
-	<span class="sp-in" style:border-radius="{Math.min(cr, 18)}px" style:box-shadow="inset 0 0 0 {bw}px var(--line-strong)">Search titles</span>
+	<span class="sp-in" style:border-radius="{Math.min(cr, 18)}px" style:box-shadow="inset 0 0 0 {bw}px var(--line-strong)">{t('accounts.theme.ts.search')}</span>
 {/snippet}
 {#snippet title()}
-	<span class="sp-t" style:font-family={fam} style:text-transform={caps}>Good evening, Alex</span>
+	<span class="sp-t" style:font-family={fam} style:text-transform={caps}>{t('accounts.theme.ts.greeting')}</span>
 {/snippet}
 
 <div class="tso" style="grid-column: 1 / -1" data-testid="theme-editor-text-shape">
@@ -111,18 +113,18 @@
 				{#if bgUrl}{#if bgType === 'video'}<video class="bgm" src={bgUrl} muted playsinline preload="metadata" aria-hidden="true"></video>{:else}<img class="bgm" src={bgUrl} alt="" />{/if}{/if}
 				{#if file}<div class="real" bind:clientWidth={pw} inert aria-hidden="true"><div class="rz" style:width="{pw}px" style:transform={zoom}><ThemeMini k="editor-text" {file} {mode} label="" /></div></div>
 				{:else}
-				<div class="screen" role="img" aria-label="Preview of title and body fonts, corners, shadow and buttons" inert>
+				<div class="screen" role="img" aria-label={t('accounts.theme.ts.previewLabel')} inert>
 					<div class="sp-top">{@render title()}{@render input()}</div>
-					<span class="sp-lbl">Recently added</span>
+					<span class="sp-lbl">{t('home.recentlyAdded2')}</span>
 					<div class="sp-posters">
 						{#each POSTERS as p (p.n)}
 								<span class="sp-pc" style:border-radius="{Math.max(4, r * 0.6)}px" style:box-shadow={sh} style:background="linear-gradient(160deg, {tint(p)[0]}, {tint(p)[1]})"><img class="sp-img" src={p.p || p.b} alt="" loading="lazy" decoding="async" onerror={(e) => e.currentTarget.remove()} /><b style:font-family={fam} style:text-transform={caps}>{p.n}</b><small>{p.y ?? ''}</small></span>
 							{/each}
 					</div>
-					<div class="sp-card" style={cardStyle}><span class="sp-ct" style:font-family={fam} style:text-transform={caps}>Charade</span><span class="sp-b">3 new episodes are ready.</span>{@render btns()}</div>
+					<div class="sp-card" style={cardStyle}><span class="sp-ct" style:font-family={fam} style:text-transform={caps}>{t('accounts.theme.ts.cardTitle')}</span><span class="sp-b">{t('accounts.theme.ts.cardBody')}</span>{@render btns()}</div>
 				</div>
 				{/if}
-				<figcaption class="tag">Preview</figcaption>
+				<figcaption class="tag">{t('accounts.theme.ed.preview')}</figcaption>
 			</figure>
 			<div class="shp">{@render radius()}{@render controls()}{@render shadow()}{@render edges()}</div>
 		</section>

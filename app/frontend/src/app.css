@@ -533,6 +533,6 @@ html[data-tint='album'] .ui-tabbar { background: color-mix(in srgb, var(--tint-b
 .fit-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--fit-lines, 4); line-clamp: var(--fit-lines, 4); overflow: hidden; }
 .fit-one { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* MOCK (18732): selection and scrollbars follow the theme. */
+/* Selection and scrollbars follow the theme. */
 ::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--text); }
 :root { scrollbar-color: var(--line-strong) transparent; }

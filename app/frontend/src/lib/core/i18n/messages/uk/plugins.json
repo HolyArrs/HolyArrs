@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Адміністратори",
 	"plugins.pageForEveryone": "Усі, хто ввійшов",
 	"plugins.pageForKids": "Усі, і діти теж",
-	"plugins.scope.mediaServersProvider": "Працювати як медіасервер: оновлювати свою бібліотеку, показувати своїх людей і ділитися тим, що вони дивилися"
+	"plugins.scope.mediaServersProvider": "Працювати як медіасервер: оновлювати свою бібліотеку, показувати своїх людей і ділитися тим, що вони дивилися",
+	"plugins.info.overview": "Огляд",
+	"plugins.info.access": "Має доступ · {n}",
+	"plugins.info.events": "Подій: {n}",
+	"plugins.info.privacy": "Приватність",
+	"plugins.info.more": "Більше"
 }

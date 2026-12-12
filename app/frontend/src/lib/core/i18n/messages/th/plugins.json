@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "ผู้ดูแล",
 	"plugins.pageForEveryone": "ทุกคนที่ลงชื่อเข้าใช้",
 	"plugins.pageForKids": "ทุกคน รวมถึงเด็ก",
-	"plugins.scope.mediaServersProvider": "ทำงานเป็นเซิร์ฟเวอร์สื่อ: รีเฟรชคลัง แสดงรายชื่อผู้ใช้ และบอกว่าพวกเขาดูอะไรไปแล้ว"
+	"plugins.scope.mediaServersProvider": "ทำงานเป็นเซิร์ฟเวอร์สื่อ: รีเฟรชคลัง แสดงรายชื่อผู้ใช้ และบอกว่าพวกเขาดูอะไรไปแล้ว",
+	"plugins.info.overview": "ภาพรวม",
+	"plugins.info.access": "เข้าถึงได้ · {n}",
+	"plugins.info.events": "{n} เหตุการณ์",
+	"plugins.info.privacy": "ความเป็นส่วนตัว",
+	"plugins.info.more": "เพิ่มเติม"
 }

@@ -1,5 +1,5 @@
 <script lang="ts">
-	/* MOCK (18732): Effects, big live stage with particle chips on the right and every control below. Mock only. */
+	// The theme editor's Effects page: a big live stage with the particle kinds beside it and every control below.
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import { mediaUrl } from '../../theme-custom.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -17,12 +17,12 @@
 	const kind = $derived(ownParts ? '__own' : draft.effects.particles);
 	const on = $derived(kind !== 'none');
 	const KINDS = $derived([...(SCHEMA.effects.particles as readonly string[]), '__own']);
-	const name = (p: string) => (p === '__own' ? 'Your own' : p === 'none' ? t('accounts.theme.none') : t('accounts.theme.p.' + p));
+	const name = (p: string) => (p === '__own' ? t('accounts.theme.ed.yourOwn') : p === 'none' ? t('accounts.theme.none') : t('accounts.theme.p.' + p));
 	const GLYPH: Record<string, string> = { none: '∅', snow: '❄', aquarium: '🐟', stars: '✦', fireflies: '✺', leaves: '❦', rain: '╱', code: '⌗', orbs: '●', __own: '✎' };
 	const glyph = (p: string) => GLYPH[p] ?? '•';
 
-	// The particle's colour: its own palette colours (default), or one colour for all of it. Mock: kept on the draft only.
-	const TINTS = [{ value: 'own', label: 'Default' }, { value: 'accent', label: 'Accent' }, { value: 'text', label: 'Text' }, { value: 'custom', label: 'Custom' }];
+	// The particle's colour: its own palette colours (default), or one colour for all of it.
+	const TINTS = $derived(['own', 'accent', 'text', 'custom'].map((value) => ({ value, label: t('accounts.theme.fx.tint.' + value) })));
 	const tintMode = $derived<string>(draft.effects.tint ?? 'own');
 	let fxo = $state<HTMLElement | null>(null);
 	const tintC = $derived.by(() => {
@@ -51,7 +51,7 @@
 	const fx = $derived({ size: draft.effects.size ?? 1, speed: draft.effects.speed ?? 1 });
 	let spd = 1;
 	$effect(() => { spd = fx.speed; });
-	// The real page layer (ThemeParticles) reads Size and Speed from the page root. Mock only.
+	// The page's own particle layer (ThemeParticles) reads Size and Speed from the page root, so the page behind follows too.
 	$effect(() => {
 		const r = document.documentElement.dataset;
 		r.particlesSize = String(fx.size); r.particlesSpeed = String(fx.speed);
@@ -97,7 +97,7 @@
 		return { destroy: () => minis.delete(m) };
 	}
 	const canvasKind = (p: string): Kind | null => (isKind(p) && p !== 'orbs' ? p : null);
-	const MOVES = [{ value: 'fall', label: 'Fall' }, { value: 'rise', label: 'Rise' }, { value: 'drift', label: 'Drift' }, { value: 'float', label: 'Float' }, { value: 'twinkle', label: 'Twinkle' }];
+	const MOVES = $derived(['fall', 'rise', 'drift', 'float', 'twinkle'].map((value) => ({ value, label: t('accounts.theme.fx.move.' + value) })));
 	const SHAPES = [{ value: 'dot', label: '●' }, { value: 'star', label: '★' }, { value: 'heart', label: '♥' }, { value: 'leaf', label: '❦' }, { value: 'sparkle', label: '✦' }];
 	const shapeVal = $derived(pt ? (pt.char || pt.files.length ? '' : pt.shape) : '');
 	const setShape = (v: string) => { if (pt) { pt.shape = v; pt.char = ''; pt.files = []; } };
@@ -108,17 +108,17 @@
 </script>
 
 {#snippet amount()}<label class="amt"><span class="sl">{t('accounts.theme.amount')}</span><input type="range" min={SCHEMA.effects.amount[0]} max={SCHEMA.effects.amount[1]} step="5" bind:value={draft.effects.amount} data-testid="theme-editor-amount" /><output>{amountText()}</output></label>{/snippet}
-{#snippet size()}<label class="amt"><span class="sl">Size</span><input type="range" min="0.5" max="2.5" step="0.1" value={fx.size} oninput={(e) => (draft.effects.size = +e.currentTarget.value)} /><output>×{fx.size}</output></label>{/snippet}
-{#snippet speed()}<label class="amt"><span class="sl">Speed</span><input type="range" min="0.2" max="3" step="0.1" value={fx.speed} oninput={(e) => (draft.effects.speed = +e.currentTarget.value)} /><output>×{fx.speed}</output></label>{/snippet}
-{#snippet tint()}<div class="tseg" role="radiogroup" aria-label="Colour">{#each TINTS as o (o.value)}{@const on = tintMode === o.value}{#if o.value === 'custom'}<label class="tb" class:on><input type="radio" class="vh" name="fx-tint" checked={on} onchange={() => (draft.effects.tint = 'custom')} /><i class="dot" class:neutral={!draft.effects.tintColour} style:background={draft.effects.tintColour}></i>{o.label}<input type="color" class="vh" value={draft.effects.tintColour ?? '#ffffff'} onclick={() => (draft.effects.tint = 'custom')} oninput={(e) => { draft.effects.tint = 'custom'; draft.effects.tintColour = e.currentTarget.value; }} aria-label="Custom particle colour" /></label>{:else}<label class="tb" class:on><input type="radio" class="vh" name="fx-tint" checked={on} onchange={() => (draft.effects.tint = o.value)} /><i class="dot" class:multi={o.value === 'own'} style:background={o.value === 'accent' ? 'var(--accent)' : o.value === 'text' ? 'var(--text)' : undefined}></i>{o.label}</label>{/if}{/each}</div>{/snippet}
+{#snippet size()}<label class="amt"><span class="sl">{t('accounts.theme.fx.size')}</span><input type="range" min="0.5" max="2.5" step="0.1" value={fx.size} oninput={(e) => (draft.effects.size = +e.currentTarget.value)} /><output>×{fx.size}</output></label>{/snippet}
+{#snippet speed()}<label class="amt"><span class="sl">{t('accounts.theme.fx.speed')}</span><input type="range" min="0.2" max="3" step="0.1" value={fx.speed} oninput={(e) => (draft.effects.speed = +e.currentTarget.value)} /><output>×{fx.speed}</output></label>{/snippet}
+{#snippet tint()}<div class="tseg" role="radiogroup" aria-label={t('accounts.theme.fx.colour')}>{#each TINTS as o (o.value)}{@const on = tintMode === o.value}{#if o.value === 'custom'}<label class="tb" class:on><input type="radio" class="vh" name="fx-tint" checked={on} onchange={() => (draft.effects.tint = 'custom')} /><i class="dot" class:neutral={!draft.effects.tintColour} style:background={draft.effects.tintColour}></i>{o.label}<input type="color" class="vh" value={draft.effects.tintColour ?? '#ffffff'} onclick={() => (draft.effects.tint = 'custom')} oninput={(e) => { draft.effects.tint = 'custom'; draft.effects.tintColour = e.currentTarget.value; }} aria-label={t('accounts.theme.fx.customColour')} /></label>{:else}<label class="tb" class:on><input type="radio" class="vh" name="fx-tint" checked={on} onchange={() => (draft.effects.tint = o.value)} /><i class="dot" class:multi={o.value === 'own'} style:background={o.value === 'accent' ? 'var(--accent)' : o.value === 'text' ? 'var(--text)' : undefined}></i>{o.label}</label>{/if}{/each}</div>{/snippet}
 {#snippet shapeCtl()}
-	<div class="shp"><SegmentedControl label="Shape" size="sm" options={SHAPES} value={shapeVal} onchange={setShape} />
-		<input class="pick chr" maxlength="2" placeholder="🎃" aria-label="A character or emoji" value={pt.char} oninput={(e) => { pt.char = e.currentTarget.value; }} />
-		<button type="button" class="pick up" onclick={spriteUpload} title="PNG, WebP or SVG with transparency, up to 256 KB each, 1–3 pictures">{pt.files.length ? `${pt.files.length} pic${pt.files.length > 1 ? 's' : ''}` : 'Upload'}</button></div>
+	<div class="shp"><SegmentedControl label={t('accounts.theme.fx.shape')} size="sm" options={SHAPES} value={shapeVal} onchange={setShape} />
+		<input class="pick chr" maxlength="2" placeholder="🎃" aria-label={t('accounts.theme.fx.char')} value={pt.char} oninput={(e) => { pt.char = e.currentTarget.value; }} />
+		<button type="button" class="pick up" onclick={spriteUpload} title={t('accounts.theme.fx.uploadTip')}>{pt.files.length ? t('accounts.theme.fx.pics', { n: pt.files.length }) : t('accounts.theme.fx.upload')}</button></div>
 {/snippet}
-{#snippet moveSel()}<select class="pick" bind:value={pt.move} aria-label="Movement">{#each MOVES as m (m.value)}<option value={m.value}>{m.label}</option>{/each}</select>{/snippet}
-{#snippet opacity()}<label class="amt"><span class="sl">Opacity</span><input type="range" min="10" max="100" step="5" bind:value={pt.opacity} /><output>{pt.opacity}%</output></label>{/snippet}
-{#snippet spin()}<label class="switch"><input type="checkbox" bind:checked={pt.spin} /><span class="sw" aria-hidden="true"></span><span>Spin</span></label>{/snippet}
+{#snippet moveSel()}<select class="pick" bind:value={pt.move} aria-label={t('accounts.theme.fx.movement')}>{#each MOVES as m (m.value)}<option value={m.value}>{m.label}</option>{/each}</select>{/snippet}
+{#snippet opacity()}<label class="amt"><span class="sl">{t('accounts.theme.fx.opacity')}</span><input type="range" min="10" max="100" step="5" bind:value={pt.opacity} /><output>{pt.opacity}%</output></label>{/snippet}
+{#snippet spin()}<label class="switch"><input type="checkbox" bind:checked={pt.spin} /><span class="sw" aria-hidden="true"></span><span>{t('accounts.theme.fx.spin')}</span></label>{/snippet}
 
 {#snippet stage(k: string, cls = '', cap = 24)}
 	<div class="stage {cls}" class:lt={cls === 'big' && mode === 'light'} style:--stage-bg={cls === 'big' ? (draft[mode]?.bg ?? null) : null} bind:clientWidth={sw} bind:clientHeight={sh} class:glass={draft.effects.glass} class:glow={draft.effects.glow} data-pat={draft.effects.pattern} data-move={k === '__own' && pt?.on ? pt.move : 'fall'} aria-hidden="true" style="--sp:{fx.speed};--op:{k === '__own' && pt?.on ? pt.opacity / 100 : 0.8}{tintC ? `;--accent:${tintC}` : ''}">
@@ -129,7 +129,7 @@
 
 <div class="fxo" bind:this={fxo}>
 	<div class="lay">
-		<div class="stwrap">{@render stage(kind, 'big', 48)}<button type="button" class="off" aria-pressed={!on} onclick={() => setParticles(on ? 'none' : 'snow')}>{on ? 'Turn off' : 'Off'}</button></div>
+		<div class="stwrap">{@render stage(kind, 'big', 48)}<button type="button" class="off" aria-pressed={!on} onclick={() => setParticles(on ? 'none' : 'snow')}>{on ? t('accounts.theme.fx.turnOff') : t('accounts.theme.fx.off')}</button></div>
 		<div class="chips" role="radiogroup" aria-label={t('accounts.theme.particles')} data-testid="theme-editor-particles">{#each KINDS.filter((x) => x !== 'none') as p (p)}<button type="button" role="radio" aria-checked={kind === p} class:on={kind === p} onclick={() => setParticles(p)}><span class="g" aria-hidden="true">{#if canvasKind(p)}<canvas use:chip={canvasKind(p)!}></canvas>{:else if p === 'orbs'}<i class="corbs" style={tintC ? `--accent:${tintC};--info:${tintC}` : undefined}></i>{:else}<b>{p === '__own' && ownGlyph ? ownGlyph : glyph(p)}</b>{/if}</span><span class="n">{name(p)}</span></button>{/each}</div>
 	</div>
 	<div class="ctl">
@@ -204,7 +204,7 @@
 		.shp { flex-wrap: wrap; }
 	}
 	@container fx (max-width: 480px) { .shared { grid-template-columns: minmax(0, 1fr); } }
-	/* MOCK (18732): the editor body has one fixed height; the stage and tiles grow to fill it. */
+	/* The editor body has one fixed height; the stage and tiles grow to fill it. */
 	@media (min-width: 768px) {
 		:global(.editor section.fx) { align-content: stretch; grid-template-rows: minmax(0, 1fr); }
 		.fxo { grid-template-rows: minmax(0, 1fr) auto; min-height: 0; }
@@ -221,7 +221,7 @@
 	.dot.neutral { background: repeating-conic-gradient(var(--surface-3, #888) 0 25%, var(--surface-1) 0 50%) 50% / 6px 6px; }
 	.vh { position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden; clip-path: inset(50%); }
 	.tb input[type='color'].vh { inset: 0; width: 100%; height: 100%; clip-path: none; cursor: pointer; }
-	/* Effects layout (2026-12 pass): a smaller stage (40%), the effects as a 3×3 grid of larger tiles, Off on the stage itself. */
+	/* Effects layout: a smaller stage (40%), the effects as a 3×3 grid of larger tiles, Off on the stage itself. */
 	.stwrap { position: relative; display: grid; min-width: 0; min-height: 0; }
 	.stwrap > .stage { min-height: 0; }
 	.off { position: absolute; inset-block-start: 8px; inset-inline-end: 8px; height: 24px; padding: 0 10px; border: 1px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--surface-1) 78%, transparent); box-shadow: 0 0 0 1px var(--line-strong); color: var(--text-muted); font: 600 11px/1 var(--font-ui); cursor: pointer; transition: color 150ms ease-out, background-color 150ms ease-out; }

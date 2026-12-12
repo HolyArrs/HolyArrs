@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Rendszergazdák",
 	"plugins.pageForEveryone": "Minden bejelentkezett",
 	"plugins.pageForKids": "Mindenki, a gyerekek is",
-	"plugins.scope.mediaServersProvider": "Médiaszerverként működni: frissíteni a könyvtárát, listázni az embereit és megosztani, mit néztek"
+	"plugins.scope.mediaServersProvider": "Médiaszerverként működni: frissíteni a könyvtárát, listázni az embereit és megosztani, mit néztek",
+	"plugins.info.overview": "Áttekintés",
+	"plugins.info.access": "Hozzáfér · {n}",
+	"plugins.info.events": "{n} esemény",
+	"plugins.info.privacy": "Adatvédelem",
+	"plugins.info.more": "Több"
 }

@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Ադմիններ",
 	"plugins.pageForEveryone": "Բոլոր մուտք գործածները",
 	"plugins.pageForKids": "Բոլորը, երեխաները նույնպես",
-	"plugins.scope.mediaServersProvider": "Աշխատել որպես մեդիա սերվեր՝ թարմացնել նրա գրադարանը, թվարկել նրա մարդկանց և կիսվել, թե ինչ են նրանք դիտել"
+	"plugins.scope.mediaServersProvider": "Աշխատել որպես մեդիա սերվեր՝ թարմացնել նրա գրադարանը, թվարկել նրա մարդկանց և կիսվել, թե ինչ են նրանք դիտել",
+	"plugins.info.overview": "Ընդհանուր",
+	"plugins.info.access": "Կարող է մուտք գործել · {n}",
+	"plugins.info.events": "{n} իրադարձություն",
+	"plugins.info.privacy": "Գաղտնիություն",
+	"plugins.info.more": "Ավելին"
 }

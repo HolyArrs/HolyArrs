@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Administratori",
 	"plugins.pageForEveryone": "Toți cei conectați",
 	"plugins.pageForKids": "Toată lumea, și copiii",
-	"plugins.scope.mediaServersProvider": "Funcționare drept server media: reîmprospătarea bibliotecii, lista persoanelor și ce au urmărit acestea"
+	"plugins.scope.mediaServersProvider": "Funcționare drept server media: reîmprospătarea bibliotecii, lista persoanelor și ce au urmărit acestea",
+	"plugins.info.overview": "Prezentare generală",
+	"plugins.info.access": "Are acces la · {n}",
+	"plugins.info.events": "{n} evenimente",
+	"plugins.info.privacy": "Confidențialitate",
+	"plugins.info.more": "Mai mult"
 }

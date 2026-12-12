@@ -420,5 +420,10 @@
 	"plugins.pageForAdmins": "Stjórnendur",
 	"plugins.pageForEveryone": "Allir innskráðir",
 	"plugins.pageForKids": "Allir, líka börn",
-	"plugins.scope.mediaServersProvider": "Virka sem miðlaraþjónn: uppfæra safnið sitt, telja upp fólkið sitt og deila því sem það horfði á"
+	"plugins.scope.mediaServersProvider": "Virka sem miðlaraþjónn: uppfæra safnið sitt, telja upp fólkið sitt og deila því sem það horfði á",
+	"plugins.info.overview": "Yfirlit",
+	"plugins.info.access": "Hefur aðgang · {n}",
+	"plugins.info.events": "{n} atburðir",
+	"plugins.info.privacy": "Persónuvernd",
+	"plugins.info.more": "Meira"
 }

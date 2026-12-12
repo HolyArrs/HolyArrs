@@ -23,7 +23,7 @@
 	const name = $derived(shownName(p));
 	const devs = $derived(developers(p));
 	const can = $derived(canGiven ?? abilities(p));
-	// MOCK (18732): each permission once, in plain words, never what Can access already says, and no raw ids.
+	// Each permission once, in plain words, never what Can access already says, and no raw ids.
 	const details = $derived([...new Set(scopeLines(p.scope_groups).map((x) => x.line))].filter((l) => !can.includes(l)));
 	const repo = $derived(safeLink(p.repo));
 	const shortRepo = $derived(repo ? repo.replace(/^https:\/\/(www\.)?(github\.com\/)?/, '') : '');
@@ -57,7 +57,7 @@
 	const updatedOn = $derived(p.updated ? date(p.updated + 'T12:00:00Z') : '');
 	const updatedShort = $derived(p.updated ? shortDate(p.updated, appLocale()) : '');
 
-	// MOCK (18732): Overview / Can access tabs, Install top right beside close, facts line at the bottom.
+	// Overview / Can access tabs, Install top right beside close, facts line at the bottom.
 	type Tab = 'overview' | 'access';
 	let tab = $state<Tab>('overview');
 	// The events line ("Be told right away when: a, b, c…") becomes a short line with a count and the events one tap away.
@@ -69,7 +69,7 @@
 	}).concat(scopeWarnings(p.scope_groups).map((w) => ({ text: w, privacy: true }))));
 	// What it asks for in memory and processes stays a plain muted line under the list.
 	const asked = $derived(resourcesLine(p.resources));
-	const tabs = $derived<[Tab, string][]>([['overview', 'Overview'], ['access', `Can access · ${items.length}`]]);
+	const tabs = $derived<[Tab, string][]>([['overview', t('plugins.info.overview')], ['access', t('plugins.info.access', { n: items.length })]]);
 	let tabEls: HTMLButtonElement[] = $state([]);
 	function tabKey(e: KeyboardEvent, i: number) {
 		const n = tabs.length;
@@ -92,8 +92,8 @@
 {#snippet accessPane()}
 	<ul class="can small">
 		{#each items as i (i.text)}
-			{#if i.events}<li class="evi"><details><summary><Icon name="check" size={15} /><span>{i.text}</span><span class="cnt">{i.events.length} events</span><Icon name="chevronDown" size={14} /></summary>{@render evList(i.events)}</details></li>
-			{:else if i.privacy}<li class="priv"><Icon name="info" size={15} /><span dir="auto">{i.text}</span><span class="ptag">Privacy</span></li>
+			{#if i.events}<li class="evi"><details><summary><Icon name="check" size={15} /><span>{i.text}</span><span class="cnt">{t('plugins.info.events', { n: i.events.length })}</span><Icon name="chevronDown" size={14} /></summary>{@render evList(i.events)}</details></li>
+			{:else if i.privacy}<li class="priv"><Icon name="info" size={15} /><span dir="auto">{i.text}</span><span class="ptag">{t('plugins.info.privacy')}</span></li>
 			{:else}<li class:chg={i.change}><Icon name="check" size={15} /><span dir="auto">{i.text}</span></li>{/if}
 		{/each}
 	</ul>
@@ -255,7 +255,7 @@
 
 	}
 
-	/* MOCK (18732): one clean window like the theme window: no boxed band, close top right, actions beside the name, one facts line, About | Can access. */
+	/* One clean window like the theme window: no boxed band, close top right, actions beside the name, one facts line, About | Can access. */
 	.clean { position: relative; display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: 'hd ac' 'fc fc' 'ab rc' 'sc sc' 'ex ex'; align-items: start; }
 	.clean .dhead { grid-area: hd; align-items: center; padding-inline-end: 0; }
 	.clean .acts { grid-area: ac; justify-self: end; align-self: center; align-items: center; gap: 8px; margin-inline-end: 44px; }
@@ -269,6 +269,8 @@
 	.factline dt { display: none; }
 	.factline dd { margin: 0; display: inline-flex; align-items: center; white-space: nowrap; }
 	.factline dd + dt + dd::before { content: '·'; margin-inline: 10px; color: var(--text-muted); }
+	/* A phone wraps the line, and a wrapped line must not start with a dot: the facts sit apart by gaps alone. */
+	@media (max-width: 600px) { .factline { gap: 4px 14px; } .factline dd + dt + dd::before { content: none; } }
 	.factline .dnum { display: none; }
 	.factline .src { min-height: 0; padding: 0; background: none; box-shadow: none; color: var(--text); font-weight: 500; }
 	.factline .src:hover { background: none; box-shadow: none; text-decoration: underline; }
@@ -288,7 +290,7 @@
 		.clean .acts :global(.ui-btn) { height: 40px; min-height: 40px; }
 		.clean .acts :global(.dtools .ui-ibtn), .clean .acts :global(.dtools .trigger) { width: 44px; height: 44px; }
 	}
-	/* MOCK (18732): the tabbed window. */
+	/* The tabbed window. */
 	.clean.tabbed { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'hd' 'bd' 'ex'; }
 	.tabbed .dhead { padding-inline-end: 48px; }
 	.a-body { grid-area: bd; display: grid; gap: var(--s-4); min-width: 0; align-content: start; }

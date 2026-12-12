@@ -6,10 +6,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
-	import ScrollRow from '#lib/ui/ScrollRow.svelte';
-	import TileCard from '#lib/ui/TileCard.svelte';
-	import LargeCard from '#lib/ui/LargeCard.svelte';
-	import ListRow from '#lib/ui/ListRow.svelte';
+	import { ScrollRow, TileCard, LargeCard, ListRow } from '#lib/plugins/index.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -33,9 +30,9 @@
 	import { barTools, barLead, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { views as savedViews } from '#lib/core/views.svelte.ts';
-	import { switchTheme, theme } from '#lib/accounts/theme.svelte.ts';
+	import { switchTheme, theme } from '#lib/accounts/index.ts';
 	// The same Mode button as Themes, so the top bar stays put between the two pages.
-	const MODES = [{ v: 'light', icon: 'sun', label: 'Light mode' }, { v: 'dark', icon: 'moon', label: 'Dark mode' }, { v: 'system', icon: 'contrast', label: 'Auto' }] as const;
+	const MODES = [{ v: 'light', icon: 'sun', label: 'accounts.theme.hub.modeLight' }, { v: 'dark', icon: 'moon', label: 'accounts.theme.hub.modeDark' }, { v: 'system', icon: 'contrast', label: 'accounts.theme.hub.modeAuto' }] as const;
 	const modeNow = $derived(MODES.find((m) => m.v === theme.choice) ?? MODES[2]);
 	function nextMode() {
 		const i = MODES.findIndex((m) => m.v === theme.choice);
@@ -135,7 +132,7 @@
 	);
 	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
 	const LINUX_SEEN = 'holyarrs-plugins-linux-seen', linuxNote = $derived(t('plugins.linuxOnly'));
-	// MOCK (18732): every page note (list error, Linux-only, dev mode, refresh error) goes to the bell once per visit; nothing stays on the page.
+	// Every page note (list error, Linux-only, dev mode, refresh error) goes to the bell once per visit; nothing stays on the page.
 	function moreItems(sel: Plugin): MenuItem[] {
 		const s = pluginState(sel), up = hasUpdate(sel) && !sel.needs_app;
 		const out: MenuItem[] = [{ label: t('settings.logs.title'), icon: 'list', href: to(`/settings/logs?q=${encodeURIComponent(sel.id)}`) }];
@@ -145,7 +142,7 @@
 		return out;
 	}
 	function tellOnce(k: string, title: string, tone: 'fail' | 'info', body: string) {
-		const key = 'holyarrs.mock.plugin-told.' + k;
+		const key = 'holyarrs.plugin-told.' + k;
 		if (sessionStorage.getItem(key)) return;
 		sessionStorage.setItem(key, '1');
 		toasts.record(title, tone, { body });
@@ -488,11 +485,11 @@
 		{:else}
 			<Button variant="primary" aria-label={t('plugins.startName', { name })} title={foldersMissing(sel) ? t('plugins.chooseFolders') : s === 'off' && !startable(sel) ? stateLabel(sel) : undefined} disabled={!ov?.can_run || !!busy || foldersMissing(sel) || (s === 'off' && !startable(sel))} busy={busy === sel.id && !removing} onclick={() => act(sel, () => api.post(`${path(sel)}/start`), 'plugins.started', 'plugins.startFailed')} data-testid="plugin-main-start">{t('plugins.start')}</Button>
 		{/if}
-		<!-- MOCK (18732): the theme pattern: primary pill, a gear for settings, and a More menu for the rest. -->
+		<!-- The theme pattern: primary pill, a gear for settings, and a More menu for the rest. -->
 		<span class="dtools">
 			{#if settingsPage(sel)}<IconButton icon="settings" variant="tinted" size="sm" label={t('plugins.settings')} aria-label={t('plugins.settingsName', { name })} href={to(settingsPage(sel))} data-testid="plugin-settings" />
 			{:else if sel.settings?.length}<IconButton icon="settings" variant="tinted" size="sm" label={t('plugins.settings')} aria-label={t('plugins.settingsName', { name })} onclick={() => (editing = sel.id)} data-testid="plugin-settings" />{/if}
-			<Menu label="More" variant="icon" icon="more" align="end" width={200} items={moreItems(sel)} />
+			<Menu label={t('plugins.info.more')} variant="icon" icon="more" align="end" width={200} items={moreItems(sel)} />
 		</span>
 		{#if sel.needs_app && hasUpdate(sel)}<span class="xs muted need" data-testid="plugin-needs-app">{t('plugins.needsApp', { version: sel.needs_app })}</span>{/if}
 	{/if}
@@ -595,7 +592,7 @@
 {#snippet pageTools()}
 	<span class="cap" data-testid="plugins-refresh"><RefreshButton onlist={(x) => (ov = x)} /></span>
 	<span class="cap" data-testid="plugins-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>
-	<span class="cap" data-testid="plugins-mode"><IconButton icon={modeNow.icon} label={modeNow.label} onclick={nextMode} /></span>
+	<span class="cap" data-testid="plugins-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
 	{#if updates.length}<span class="cap" data-testid="plugins-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!canInstall || !!busy} onclick={updateAll} />{:else}<Button icon="download" disabled={!canInstall || !!busy} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
 {/snippet}
 
@@ -724,7 +721,9 @@
 	@media (min-width: 1100px) { :global(.ui-sheet.lg:has(.info.pv11)), :global(.ui-sheet.lg:has(.ps)) { --w: 1180px; } }
 	/* Settings with many fields get a wider dialog, so the two-column form fits without scrolling. */
 	:global(.ui-sheet.lg:has(.ps .prow:nth-child(4))) { --w: 1240px; }
-	:global(.ui-sheet.lg:has(.info.clean)) { --w: 880px; max-height: min(86dvh, 820px); } /* MOCK (18732): the plugin window, like the theme window. */
+	:global(.ui-sheet.lg:has(.info.clean)) { --w: 880px; max-height: min(86dvh, 820px); } /* The plugin window, like the theme window. */
+	/* On a phone the window opens full screen, so the desktop height cap must not cut it short. */
+	:global(.ui-sheet.lg.at-full:has(.info.clean)) { max-height: 100dvh; }
 	:global(.ui-sheet.lg:has(.info.s3)) { border-radius: calc(32px * var(--radius-scale, 1)); background: var(--surface-2); }
 	@media (max-width: 600px) { :global(.ui-sheet.lg:has(.info.modal)) { border-radius: 0; } }
 
@@ -783,7 +782,7 @@
 	.get { white-space: nowrap; }
 	.udot.inl { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 
-	/* MOCK (18732) symmetry pass: one card radius, equal card heights, one window inset. */
+	/* Symmetry pass: one card radius, equal card heights, one window inset. */
 	.tiles.cards:not(.large) { grid-auto-rows: 1fr; }
 	.card.s3 { border-radius: var(--r-modal); }
 	.chips .chip, .st .nchip { height: 20px; line-height: 20px; }

@@ -1,8 +1,8 @@
-// MOCK (18732): a person's changes to a theme, kept per theme on this device and used whenever that theme is shown. Reset to
+// A person's changes to a theme, kept per theme on this device and used whenever that theme is shown. Reset to
 // original drops them. Keyed like the theme pick (pickKey): a built-in or pack by its id, an own theme as mine:N, a plugin's as plugin:P:id.
 import type { ThemeFile } from './theme-file.ts';
 
-const KEY = 'holyarrs.mock.theme-overrides';
+const KEY = 'holyarrs.theme-overrides';
 
 function read(): Record<string, ThemeFile> {
 	try {
