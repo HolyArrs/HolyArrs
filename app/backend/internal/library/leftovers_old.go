@@ -11,7 +11,6 @@ import (
 	"time"
 	"unicode"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -41,17 +40,15 @@ func (s *Service) PlaceByOldEpisodes(ctx context.Context, titleID, libraryFolder
 	if len(old) == 0 {
 		return 0, 0, nil
 	}
-	files, err := database.Select[mediafiles.File](ctx, s.Store.Read(), "files", `state = 'present' AND role = 'main'
-		AND version_id IN (SELECT id FROM versions WHERE title_id = ? AND library_folder_id = ? AND folder_name = ?)
-		ORDER BY relative_path`, titleID, libraryFolderID, folder)
+	files, err := mediafiles.ShowFolderMainFiles(ctx, s.Store.Read(), titleID, libraryFolderID, folder)
 	if err != nil {
 		return 0, 0, err
 	}
-	eps, err := database.Select[mediafiles.Item](ctx, s.Store.Read(), "items", "title_id = ? AND kind = 'episode' AND dropped_at IS NULL", titleID)
+	eps, err := mediafiles.TitleEpisodes(ctx, s.Store.Read(), titleID)
 	if err != nil {
 		return 0, 0, err
 	}
-	held, err := s.heldEpisodes(ctx, titleID)
+	held, err := mediafiles.HeldEpisodes(ctx, s.Store.Read(), titleID)
 	if err != nil {
 		return 0, 0, err
 	}
@@ -102,25 +99,6 @@ func (s *Service) letGo(ctx context.Context, files []mediafiles.File, held map[i
 		}
 		return nil
 	})
-}
-
-// heldEpisodes is the episodes each file of the title fills now.
-func (s *Service) heldEpisodes(ctx context.Context, titleID int64) (map[int64][]int64, error) {
-	rows, err := s.Store.Read().QueryContext(ctx, `SELECT s.file_id, s.item_id FROM slots s JOIN items i ON i.id = s.item_id
-		WHERE i.title_id = ? AND s.file_id IS NOT NULL ORDER BY s.item_id`, titleID)
-	if err != nil {
-		return nil, err
-	}
-	defer rows.Close()
-	out := map[int64][]int64{}
-	for rows.Next() {
-		var f, e int64
-		if err := rows.Scan(&f, &e); err != nil {
-			return nil, err
-		}
-		out[f] = append(out[f], e)
-	}
-	return out, rows.Err()
 }
 
 // planOldEpisodes says which files to place where (want) and which attached

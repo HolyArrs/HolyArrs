@@ -2,6 +2,9 @@ package discover
 
 import (
 	"context"
+	"database/sql"
+	"encoding/json"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -31,60 +34,139 @@ func batchOf(ctx context.Context) *titleBatch {
 
 // WithTitleBatch reads the batch for the selected Titles and keeps it on ctx for View.
 func (h *ViewHandlers) WithTitleBatch(ctx context.Context, selection mediafiles.TitleSelection) (context.Context, error) {
+	return h.withTitleBatch(ctx, selection, false)
+}
+
+// WithTitleBatchGrid reads the same batch as WithTitleBatch, but projects only
+// the File columns the Library grid keeps (id, state, quality) so large
+// media_info JSON blobs are not read or decoded for every movie.
+func (h *ViewHandlers) WithTitleBatchGrid(ctx context.Context, selection mediafiles.TitleSelection) (context.Context, error) {
+	return h.withTitleBatch(ctx, selection, true)
+}
+
+func (h *ViewHandlers) withTitleBatch(ctx context.Context, selection mediafiles.TitleSelection, grid bool) (context.Context, error) {
 	db := h.Store.Read()
 	b := &titleBatch{slots: map[int64][]mediafiles.Slot{}, downloads: map[int64]domain.Download{}, files: map[int64]mediafiles.File{},
 		labels: map[int64]mediafiles.Version{}, asks: map[int64][]requests.View{}}
-	itemTitle := map[int64]int64{}
 	movieItems := " FROM items i JOIN titles t ON t.id = i.title_id WHERE t.kind = 'movie'" + selection.And("t.id")
 	args := selection.Args()
 	var err error
 	if selection.Holds("movie") {
-		rows, err := db.QueryContext(ctx, "SELECT i.id, i.title_id"+movieItems, args...)
+		// Scan only the Slot columns View uses instead of decoding every column
+		// and JSON actor field via reflection for tens of thousands of slots.
+		slotRows, err := db.QueryContext(ctx, `SELECT i.title_id, s.id, s.item_id, s.version_id, s.state, s.active_download_id, s.file_id, s.last_reason, s.chosen_release_id, s.updated_at
+			FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
+			WHERE t.kind = 'movie'`+selection.And("t.id")+` ORDER BY s.id`, args...)
 		if err != nil {
 			return ctx, err
 		}
-		for rows.Next() {
-			var item, title int64
-			if err := rows.Scan(&item, &title); err != nil {
-				rows.Close()
+		hasActiveDL := false
+		hasFiles := false
+		for slotRows.Next() {
+			var titleID int64
+			var s mediafiles.Slot
+			var activeDL, fileID, chosenRel sql.NullInt64
+			var lastReason sql.NullString
+			var updatedAt string
+			if err := slotRows.Scan(&titleID, &s.ID, &s.ItemID, &s.VersionID, &s.State, &activeDL, &fileID, &lastReason, &chosenRel, &updatedAt); err != nil {
+				slotRows.Close()
 				return ctx, err
 			}
-			itemTitle[item] = title
+			if activeDL.Valid {
+				v := activeDL.Int64
+				s.ActiveDownloadID = &v
+				hasActiveDL = true
+			}
+			if fileID.Valid {
+				v := fileID.Int64
+				s.FileID = &v
+				hasFiles = true
+			}
+			if lastReason.Valid {
+				v := lastReason.String
+				s.LastReason = &v
+			}
+			if chosenRel.Valid {
+				v := chosenRel.Int64
+				s.ChosenReleaseID = &v
+			}
+			// RFC3339Nano, like the shared row reader: it also takes times written
+			// with fewer fraction digits (SQL strftime), so a stuck pick still shows.
+			if t, err := time.Parse(time.RFC3339Nano, updatedAt); err == nil {
+				s.UpdatedAt = t
+			}
+			b.slots[titleID] = append(b.slots[titleID], s)
 		}
-		rows.Close()
-		if err := rows.Err(); err != nil {
+		if err := slotRows.Err(); err != nil {
+			slotRows.Close()
 			return ctx, err
 		}
-	}
-	if len(itemTitle) > 0 {
+		slotRows.Close()
+
 		movieSlots := "item_id IN (SELECT i.id" + movieItems + ")"
-		ss, err := database.Select[mediafiles.Slot](ctx, db, "slots", movieSlots+" ORDER BY id", args...)
-		if err != nil {
-			return ctx, err
+		if hasActiveDL {
+			ds, err := database.Select[domain.Download](ctx, db, "downloads", "id IN (SELECT active_download_id FROM slots WHERE "+movieSlots+")", args...)
+			if err != nil {
+				return ctx, err
+			}
+			for _, d := range ds {
+				b.downloads[d.ID] = d
+			}
 		}
-		for _, s := range ss {
-			b.slots[itemTitle[s.ItemID]] = append(b.slots[itemTitle[s.ItemID]], s)
+		if hasFiles {
+			if grid {
+				fileRows, err := db.QueryContext(ctx, `SELECT f.id, f.state, f.quality,
+					CASE WHEN json_valid(f.media_info) THEN json_extract(f.media_info, '$.runtime_seconds') END
+					FROM files f WHERE f.id IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
+						WHERE t.kind = 'movie'`+selection.And("t.id")+` AND s.file_id IS NOT NULL)`, args...)
+				if err != nil {
+					return ctx, err
+				}
+				for fileRows.Next() {
+					var f mediafiles.File
+					var qRaw string
+					var runtime any // for the play-length mark (#1968)
+					if err := fileRows.Scan(&f.ID, &f.State, &qRaw, &runtime); err != nil {
+						fileRows.Close()
+						return ctx, err
+					}
+					if qRaw != "" {
+						_ = json.Unmarshal([]byte(qRaw), &f.Quality)
+					}
+					f.MediaInfo = map[string]any{"runtime_seconds": runtime}
+					b.files[f.ID] = f
+				}
+				if err := fileRows.Err(); err != nil {
+					fileRows.Close()
+					return ctx, err
+				}
+				fileRows.Close()
+			} else {
+				fs, err := database.Select[mediafiles.File](ctx, db, "files", "id IN (SELECT file_id FROM slots WHERE "+movieSlots+")", args...)
+				if err != nil {
+					return ctx, err
+				}
+				for _, f := range fs {
+					b.files[f.ID] = f
+				}
+			}
 		}
-		ds, err := database.Select[domain.Download](ctx, db, "downloads", "id IN (SELECT active_download_id FROM slots WHERE "+movieSlots+")", args...)
-		if err != nil {
-			return ctx, err
-		}
-		for _, d := range ds {
-			b.downloads[d.ID] = d
-		}
-		fs, err := database.Select[mediafiles.File](ctx, db, "files", "id IN (SELECT file_id FROM slots WHERE "+movieSlots+")", args...)
-		if err != nil {
-			return ctx, err
-		}
-		for _, f := range fs {
-			b.files[f.ID] = f
-		}
-		vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id IN (SELECT id FROM titles WHERE kind = 'movie')"+selection.And("title_id"), args...)
-		if err != nil {
-			return ctx, err
-		}
-		for _, v := range vs {
-			b.labels[v.ID] = v
+		// Reuse versions already loaded by WithTitleFacts when present so we do
+		// not query and decode every movie Version a second time.
+		if f := factsOf(ctx); f != nil {
+			for _, vs := range f.versions {
+				for _, v := range vs {
+					b.labels[v.ID] = v
+				}
+			}
+		} else {
+			vs, err := database.Select[mediafiles.Version](ctx, db, "versions", "title_id IN (SELECT id FROM titles WHERE kind = 'movie')"+selection.And("title_id"), args...)
+			if err != nil {
+				return ctx, err
+			}
+			for _, v := range vs {
+				b.labels[v.ID] = v
+			}
 		}
 	}
 	// Asks: the same rules as titleAsks, in one read.

@@ -37,7 +37,7 @@
 	.ui-btn {
 		display: inline-flex; align-items: center; justify-content: center; gap: 8px;
 		border: 1px solid transparent; border-radius: var(--r-btn);
-		font: var(--t-headline); font-size: 15px; letter-spacing: -0.01em; white-space: nowrap;
+		font: var(--t-headline); font-size: 15px; letter-spacing: -0.01em; white-space: nowrap; overflow-wrap: normal; flex-shrink: 0;
 		cursor: pointer; user-select: none; text-decoration: none;
 	}
 	.ui-btn > span { overflow: hidden; text-overflow: ellipsis; }

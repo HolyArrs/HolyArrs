@@ -699,14 +699,7 @@ export interface DownloadRow extends DownloadView {
 	/** A grouped row: every torrent in its group, this one included. */
 	members?: DownloadRow[];
 	// A season pack taken a few episodes at a time: the episodes switched on and how many of the pack's episodes that is.
-	pack?: PackRange;
-}
-
-export interface PackRange {
-	from: number;
-	to: number;
-	taken: number;
-	total: number;
+	pack?: { from: number; to: number; taken: number; total: number };
 }
 
 export interface EpisodeLine {

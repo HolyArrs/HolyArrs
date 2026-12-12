@@ -501,9 +501,7 @@ func (r *run) finishMovedTitle(id int64, key string, t *TitlePlan) string {
 	// copy had it, as the title's own step does.
 	other := ""
 	if t.Kind == "show" {
-		var name string
-		var year int
-		_ = r.m.Store.Read().QueryRowContext(r.ctx, "SELECT name, COALESCE(year, 0) FROM titles WHERE id = ?", id).Scan(&name, &year)
+		name, year := titleNameYear(r.ctx, r.m.Store.Read(), id)
 		if !sameName(metadata.Show{Name: name, Year: year}, t.Folder, t.Year) {
 			other = name
 		}
