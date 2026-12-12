@@ -82,7 +82,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.pickRules.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.pickRules.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.pickRules.label')}>
 	{#snippet actions()}

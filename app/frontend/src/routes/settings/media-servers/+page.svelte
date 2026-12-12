@@ -303,7 +303,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.mediaServers.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.mediaServers.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.mediaServers.label')}>
 	{#snippet actions()}

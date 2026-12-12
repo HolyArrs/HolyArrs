@@ -412,7 +412,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.libraryFolders.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.libraryFolders.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.libraryFolders.label')}>
 	{#snippet actions()}

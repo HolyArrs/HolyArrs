@@ -328,7 +328,7 @@
 
 </script>
 
-<svelte:head><title>{t('settings.signIn.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.signIn.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.signIn.label')} />
 

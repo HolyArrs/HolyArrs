@@ -274,7 +274,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.subtitles.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.subtitles.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('settings.subtitles.title')} />
 

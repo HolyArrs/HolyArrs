@@ -181,7 +181,7 @@
 	{/if}
 {/snippet}
 
-<svelte:head><title>{t('settings.ai.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.ai.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('settings.ai.title')} />
 

@@ -298,7 +298,7 @@
 	}
 </script>
 
-<svelte:head><title>{handling ? t('core.settings.downloadHandling.label') : t('settings.downloaders.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{handling ? t('core.settings.downloadHandling.label') : t('core.settings.downloaders.label')} · HolyArrs</title></svelte:head>
 
 {#if handling}
 <PageHeader title={t('core.settings.downloadHandling.label')} />

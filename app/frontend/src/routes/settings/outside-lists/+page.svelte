@@ -332,7 +332,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.outsideLists.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.outsideLists.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.outsideLists.label')}>
 	{#snippet actions()}

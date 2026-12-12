@@ -101,7 +101,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.health.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.health.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.health.label')}>
 	{#snippet actions()}

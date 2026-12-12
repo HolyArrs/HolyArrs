@@ -159,7 +159,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.requests.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.requests.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.requests.label')} />
 

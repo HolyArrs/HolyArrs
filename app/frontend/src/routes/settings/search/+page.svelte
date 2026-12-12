@@ -100,7 +100,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.search.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.search.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.search.label')}>
 	{#snippet actions()}

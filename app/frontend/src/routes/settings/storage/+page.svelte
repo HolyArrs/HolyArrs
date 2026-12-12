@@ -86,7 +86,7 @@
 	}
 </script>
 
-<svelte:head>{#if !inner}<title>{t('settings.storage.title')} · HolyArrs</title>{/if}</svelte:head>
+<svelte:head>{#if !inner}<title>{t('core.settings.storage.label')} · HolyArrs</title>{/if}</svelte:head>
 
 <PageHeader title={t('settings.storage.title')} subtitle={t('settings.storage.subtitle')} />
 

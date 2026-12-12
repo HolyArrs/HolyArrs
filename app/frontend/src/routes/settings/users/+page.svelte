@@ -406,7 +406,7 @@
 
 </script>
 
-<svelte:head><title>{t('settings.users.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.users.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.users.label')}>
 	{#snippet actions()}

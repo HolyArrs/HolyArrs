@@ -149,7 +149,7 @@
 	});
 </script>
 
-<svelte:head>{#if !inner}<title>{t('settings.schedules.title')} · HolyArrs</title>{/if}</svelte:head>
+<svelte:head>{#if !inner}<title>{t('core.settings.schedules.label')} · HolyArrs</title>{/if}</svelte:head>
 
 <PageHeader title={t('core.settings.schedules.label')} />
 

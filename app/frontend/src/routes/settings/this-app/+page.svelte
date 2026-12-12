@@ -170,7 +170,7 @@
 	});
 </script>
 
-<svelte:head><title>{t('settings.thisApp.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.thisApp.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.thisApp.label')} />
 

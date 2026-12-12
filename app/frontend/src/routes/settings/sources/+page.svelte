@@ -171,7 +171,7 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.sources.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.sources.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.sources.label')}>
 	{#snippet actions()}

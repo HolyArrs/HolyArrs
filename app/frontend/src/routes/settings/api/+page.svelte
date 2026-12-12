@@ -59,7 +59,7 @@
 	onMount(load);
 </script>
 
-<svelte:head><title>{t('settings.api.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{t('core.settings.api.label')} · HolyArrs</title></svelte:head>
 
 <PageHeader title={t('core.settings.api.label')}>
 	{#snippet actions()}
