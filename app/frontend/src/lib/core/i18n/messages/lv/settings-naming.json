@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows un daudzi koplietojumi nevar saglabāt kolus",
 	"settings.naming.illegal": "Citas rakstzīmes, ko disks nevar saturēt",
 	"settings.naming.illegalHint": "Priekš ? * un līdzīgām",
+	"settings.naming.mergedNote": "Seriāli un mūzika tagad ievēro tālāk esošos filmu noteikumus. Saglabāšana aizstāj to vecos noteikumus: {old}",
 	"settings.naming.titleLanguage": "Nosaukuma valoda",
 	"settings.naming.titleLanguageHint": "Filmu, seriālu un sēriju nosaukumi jaunās mapēs un failos; esošie mainās tikai pārdēvējot",
 	"settings.naming.titleLanguageDefault": "Angļu (noklusējums)",

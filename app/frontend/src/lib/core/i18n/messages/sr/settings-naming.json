@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows и многи дељени дискови не могу да чувају двотачке",
 	"settings.naming.illegal": "Остали знакови које диск не може да садржи",
 	"settings.naming.illegalHint": "За ? * и слично",
+	"settings.naming.mergedNote": "Серије и музика сада прате правила за филмове испод. Чување замењује њихова стара правила: {old}",
 	"settings.naming.titleLanguage": "Jezik naziva",
 	"settings.naming.titleLanguageHint": "Nazivi filmova, serija i epizoda u novim fasciklama i datotekama; postojeći se menjaju samo preimenovanjem",
 	"settings.naming.titleLanguageDefault": "Engleski (podrazumevano)",

@@ -43,6 +43,7 @@
 		try {
 			const [n, f] = await Promise.all([api.get<NamingView>('/settings/naming'), api.get<FileRules>('/settings/files')]);
 			ns = n.naming;
+			mergedNote = mergeNote(n.naming);
 			words = n.words;
 			example = n.example;
 			exampleFolder = n.example_folder;
@@ -57,6 +58,19 @@
 		}
 	}
 	onMount(load);
+
+	// Shows and music now follow the movie colon and character rules. When their saved
+	// rules differed, say once which old values the next save replaces.
+	let mergedNote = $state('');
+	function mergeNote(n: NamingSettings): string {
+		const name = (list: [string, string][], v: string) => list.find(([k]) => k === v)?.[1] ?? v;
+		const old: string[] = [];
+		for (const [kind, colon, illegal] of [[t('arrapi.seerr.shows'), n.show_colon, n.show_illegal], [t('arrapi.seerr.music'), n.music_colon, n.music_illegal]] as const) {
+			if (colon && colon !== n.colon) old.push(`${kind}: ${name(colonChoices, colon)}`);
+			if (illegal && illegal !== n.illegal) old.push(`${kind}: ${name(illegalChoices, illegal)}`);
+		}
+		return old.length ? t('settings.naming.mergedNote', { old: old.join(' · ') }) : '';
+	}
 
 	// The live example: what the patterns on screen would name a sample movie. Nothing is saved.
 	$effect(() => {
@@ -140,6 +154,7 @@
 		try {
 			const n = await api.put<NamingView>('/settings/naming', { ...ns, adopt_scan_limit: scanLimit, music_adopt_scan_limit: musicLimit, show_colon: ns.colon, music_colon: ns.colon, show_illegal: ns.illegal, music_illegal: ns.illegal });
 			ns = n.naming;
+			mergedNote = mergeNote(n.naming);
 			fr = await api.put<FileRules>('/settings/files', { holding_days: days, delete_at_once: fr.delete_at_once, min_free_mb: floor, skip_free_space_check: fr.skip_free_space_check, unkeep_deleted_movies: fr.unkeep_deleted_movies, unkeep_deleted_episodes: fr.unkeep_deleted_episodes, look_again_deleted_movies: fr.look_again_deleted_movies, look_again_deleted_episodes: fr.look_again_deleted_episodes, id_files: fr.id_files });
 			saved = snapshot();
 			toasts.push(t('settings.naming.saved'), 'ok');
@@ -212,6 +227,7 @@
 {:else}
 	<form class="sc-form stack" id="naming-form" onsubmit={save} aria-label={t('settings.naming.title')}>
 		<SettingsCard id="where-files-go" title={t('settings.naming.where')}>
+			{#if mergedNote}<p class="hint" role="status" data-testid="naming-merged-note">{mergedNote}</p>{/if}
 			<Field id="holding-days" label={t('settings.naming.holdingDays')}>
 				<input id="holding-days" class="input narrow" type="number" min="0" max="3650" bind:value={fr.holding_days} />
 				<span class="hint" title={t('settings.naming.holdingTitle')}>{t('settings.naming.holdingHint')}</span>
@@ -509,9 +525,6 @@
 	}
 	.words dd {
 		margin: 0;
-	}
-	.checkline {
-		margin-top: var(--s-4);
 	}
 	.rename-parts {
 		border: 0;

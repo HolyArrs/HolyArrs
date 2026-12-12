@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows और कई शेयर कोलन सेव नहीं कर पाते",
 	"settings.naming.illegal": "वे दूसरे अक्षर जो डिस्क नहीं रख सकती",
 	"settings.naming.illegalHint": "? * और ऐसे ही अक्षरों के लिए",
+	"settings.naming.mergedNote": "शो और संगीत अब नीचे दिए फ़िल्म नियम मानते हैं। सहेजने पर उनके पुराने नियम बदल जाते हैं: {old}",
 	"settings.naming.titleLanguage": "नाम की भाषा",
 	"settings.naming.titleLanguageHint": "नए फ़ोल्डर और फ़ाइलों में फ़िल्म, शो और एपिसोड के नाम; पुराने सिर्फ़ नाम बदलने पर बदलते हैं",
 	"settings.naming.titleLanguageDefault": "अंग्रेज़ी (डिफ़ॉल्ट)",

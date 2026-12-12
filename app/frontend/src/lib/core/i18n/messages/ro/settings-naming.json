@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows și multe partajări nu pot stoca două puncte",
 	"settings.naming.illegal": "Alte caractere pe care un disc nu le poate stoca",
 	"settings.naming.illegalHint": "Pentru ? * și similare",
+	"settings.naming.mergedNote": "Serialele și muzica urmează acum regulile pentru filme de mai jos. Salvarea înlocuiește regulile lor vechi: {old}",
 	"settings.naming.titleLanguage": "Limba numelui",
 	"settings.naming.titleLanguageHint": "Numele filmelor, serialelor și episoadelor în foldere și fișiere noi; cele existente se schimbă doar la redenumire",
 	"settings.naming.titleLanguageDefault": "Engleză (implicit)",

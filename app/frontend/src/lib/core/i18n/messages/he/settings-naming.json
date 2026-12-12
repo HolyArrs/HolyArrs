@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ושיתופים רבים לא יכולים לשמור נקודתיים",
 	"settings.naming.illegal": "תווים אחרים שדיסק לא יכול להחזיק",
 	"settings.naming.illegalHint": "עבור ? * ודומיהם",
+	"settings.naming.mergedNote": "סדרות ומוזיקה פועלות עכשיו לפי כללי הסרטים שלמטה. שמירה מחליפה את הכללים הישנים שלהן: {old}",
 	"settings.naming.titleLanguage": "שפת השם",
 	"settings.naming.titleLanguageHint": "שמות סרטים, סדרות ופרקים בתיקיות וקבצים חדשים; קיימים משתנים רק בשינוי שם",
 	"settings.naming.titleLanguageDefault": "אנגלית (ברירת מחדל)",

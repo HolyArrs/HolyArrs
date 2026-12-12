@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows සහ බොහෝ බෙදාගැනීම්වලට කොලන ගබඩා කළ නොහැක",
 	"settings.naming.illegal": "තැටියකට දැරිය නොහැකි වෙනත් අක්ෂර",
 	"settings.naming.illegalHint": "? * සහ ඒ හා සමාන දේ සඳහා",
+	"settings.naming.mergedNote": "සංදර්ශන සහ සංගීතය දැන් පහත චිත්‍රපට නීති අනුගමනය කරයි. සුරැකීමෙන් පැරණි නීති ප්‍රතිස්ථාපනය වේ: {old}",
 	"settings.naming.titleLanguage": "නාම භාෂාව",
 	"settings.naming.titleLanguageHint": "නව ෆෝල්ඩර සහ ගොනුවල චිත්‍රපට, දර්ශන සහ කථාංග නම්; දැනට ඇති ඒවා වෙනස් වන්නේ නැවත නම් කළ විට පමණි",
 	"settings.naming.titleLanguageDefault": "ඉංග්‍රීසි (පෙරනිමි)",

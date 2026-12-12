@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows et de nombreux partages ne peuvent pas stocker les deux-points",
 	"settings.naming.illegal": "Autres caractères qu'un disque ne peut pas contenir",
 	"settings.naming.illegalHint": "Pour ? * et similaires",
+	"settings.naming.mergedNote": "Les séries et la musique suivent désormais les règles des films ci-dessous. Enregistrer remplace leurs anciennes règles : {old}",
 	"settings.naming.titleLanguage": "Langue du nom",
 	"settings.naming.titleLanguageHint": "Noms des films, séries et épisodes dans les nouveaux dossiers et fichiers ; les existants ne changent qu'au renommage",
 	"settings.naming.titleLanguageDefault": "Anglais (par défaut)",

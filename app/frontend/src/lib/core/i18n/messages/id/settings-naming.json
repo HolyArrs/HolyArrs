@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows dan banyak share tidak bisa menyimpan titik dua",
 	"settings.naming.illegal": "Karakter lain yang tidak bisa dimuat disk",
 	"settings.naming.illegalHint": "Untuk ? * dan sejenisnya",
+	"settings.naming.mergedNote": "Serial dan musik kini mengikuti aturan film di bawah. Menyimpan mengganti aturan lama mereka: {old}",
 	"settings.naming.titleLanguage": "Bahasa nama",
 	"settings.naming.titleLanguageHint": "Nama film, serial, dan episode di folder dan file baru; yang sudah ada hanya berubah saat diganti nama",
 	"settings.naming.titleLanguageDefault": "Inggris (bawaan)",

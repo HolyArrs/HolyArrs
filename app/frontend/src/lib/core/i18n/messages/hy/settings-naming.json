@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows-ը և շատ ցանցային թղթապանակներ չեն կարող պահել երկու կետ",
 	"settings.naming.illegal": "Այլ նշաններ, որոնք սկավառակը չի կարող պահել",
 	"settings.naming.illegalHint": "? * և նմանատիպերի համար",
+	"settings.naming.mergedNote": "Սերիալներն ու երաժշտությունն այժմ հետևում են ստորև ֆիլմերի կանոններին։ Պահպանելը փոխարինում է հին կանոնները՝ {old}",
 	"settings.naming.titleLanguage": "Անվան լեզու",
 	"settings.naming.titleLanguageHint": "Ֆիլմերի, սերիալների և սերիաների անունները նոր թղթապանակներում և ֆայլերում; առկաները փոխվում են միայն վերանվանելիս",
 	"settings.naming.titleLanguageDefault": "Անգլերեն (լռելյայն)",

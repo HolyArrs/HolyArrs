@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows และโฟลเดอร์แชร์หลายแห่งเก็บเครื่องหมายทวิภาคไม่ได้",
 	"settings.naming.illegal": "อักขระอื่นที่ดิสก์เก็บไม่ได้",
 	"settings.naming.illegalHint": "สำหรับ ? * และอักขระที่คล้ายกัน",
+	"settings.naming.mergedNote": "ซีรีส์และเพลงใช้กฎของภาพยนตร์ด้านล่างแล้ว การบันทึกจะแทนที่กฎเดิม: {old}",
 	"settings.naming.titleLanguage": "ภาษาของชื่อ",
 	"settings.naming.titleLanguageHint": "ชื่อภาพยนตร์ ซีรีส์ และตอนในโฟลเดอร์และไฟล์ใหม่ ส่วนที่มีอยู่จะเปลี่ยนเมื่อเปลี่ยนชื่อเท่านั้น",
 	"settings.naming.titleLanguageDefault": "อังกฤษ (ค่าเริ่มต้น)",

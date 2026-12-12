@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows en veel shares kunnen geen dubbele punten opslaan",
 	"settings.naming.illegal": "Andere tekens die een schijf niet kan bevatten",
 	"settings.naming.illegalHint": "Voor ? * en dergelijke",
+	"settings.naming.mergedNote": "Series en muziek volgen nu de filmregels hieronder. Opslaan vervangt hun oude regels: {old}",
 	"settings.naming.titleLanguage": "Taal van de naam",
 	"settings.naming.titleLanguageHint": "Film-, serie- en afleveringsnamen in nieuwe mappen en bestanden; bestaande veranderen alleen bij hernoemen",
 	"settings.naming.titleLanguageDefault": "Engels (standaard)",

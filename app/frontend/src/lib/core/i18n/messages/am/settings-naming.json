@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows እና ብዙ ማጋሪያዎች ኮሎን መያዝ አይችሉም",
 	"settings.naming.illegal": "ዲስክ መያዝ የማይችላቸው ሌሎች ቁምፊዎች",
 	"settings.naming.illegalHint": "ለ ? * እና ተመሳሳዮች",
+	"settings.naming.mergedNote": "ተከታታዮች እና ሙዚቃ አሁን ከታች ያሉትን የፊልም ደንቦች ይከተላሉ። ማስቀመጥ የቀድሞ ደንቦቻቸውን ይተካል፦ {old}",
 	"settings.naming.titleLanguage": "የስም ቋንቋ",
 	"settings.naming.titleLanguageHint": "በአዲስ አቃፊዎች እና ፋይሎች ውስጥ የፊልም፣ የትዕይንት እና የክፍል ስሞች፤ ነባሮቹ የሚቀየሩት እንደገና ሲሰየሙ ብቻ ነው",
 	"settings.naming.titleLanguageDefault": "እንግሊዝኛ (ነባሪ)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows や多くの共有では、コロンを保存できません",
 	"settings.naming.illegal": "ディスクで使えないその他の文字",
 	"settings.naming.illegalHint": "? * などの文字用",
+	"settings.naming.mergedNote": "番組と音楽は下の映画のルールに従うようになりました。保存すると以前のルールが置き換わります: {old}",
 	"settings.naming.titleLanguage": "名前の言語",
 	"settings.naming.titleLanguageHint": "新しいフォルダーとファイルの映画・番組・エピソード名。既存のものは名前を変更したときだけ変わります",
 	"settings.naming.titleLanguageDefault": "英語（既定）",

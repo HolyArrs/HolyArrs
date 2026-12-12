@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows နှင့် share အများအပြားတွင် colon မသိမ်းနိုင်ပါ",
 	"settings.naming.illegal": "ဒစ်တွင် မသိမ်းနိုင်သော အခြားအက္ခရာများ",
 	"settings.naming.illegalHint": "? * နှင့် ဆင်တူသောများအတွက်",
+	"settings.naming.mergedNote": "ရှိုးများနှင့် ဂီတသည် အောက်ပါ ရုပ်ရှင်စည်းမျဉ်းများကို ယခု လိုက်နာသည်။ သိမ်းဆည်းပါက စည်းမျဉ်းဟောင်းများကို အစားထိုးမည်- {old}",
 	"settings.naming.titleLanguage": "အမည်ဘာသာစကား",
 	"settings.naming.titleLanguageHint": "ဖိုင်တွဲနှင့်ဖိုင်အသစ်များရှိ ရုပ်ရှင်၊ ရှိုးနှင့် အပိုင်းအမည်များ; ရှိပြီးသားများကို အမည်ပြောင်းမှသာ ပြောင်းမည်",
 	"settings.naming.titleLanguageDefault": "English (မူလ)",

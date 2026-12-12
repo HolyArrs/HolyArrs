@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows და ბევრი გაზიარებული საქაღალდე ორწერტილს ვერ ინახავს",
 	"settings.naming.illegal": "სხვა სიმბოლოები, რომლებსაც დისკი ვერ ინახავს",
 	"settings.naming.illegalHint": "? * და მსგავსებისთვის",
+	"settings.naming.mergedNote": "სერიალები და მუსიკა ახლა ქვემოთ მოცემულ ფილმების წესებს მიჰყვება. შენახვა ძველ წესებს ცვლის: {old}",
 	"settings.naming.titleLanguage": "სახელების ენა",
 	"settings.naming.titleLanguageHint": "ფილმების, სერიალებისა და ეპიზოდების სახელები ახალ საქაღალდეებსა და ფაილებში; არსებულები მხოლოდ გადარქმევისას იცვლება",
 	"settings.naming.titleLanguageDefault": "ინგლისური (ნაგულისხმევი)",

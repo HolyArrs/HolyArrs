@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows пен көп желілік қалталар қос нүктені сақтай алмайды",
 	"settings.naming.illegal": "Диск сақтай алмайтын басқа таңбалар",
 	"settings.naming.illegalHint": "? * және сол сияқтылар үшін",
+	"settings.naming.mergedNote": "Сериалдар мен музыка енді төмендегі фильм ережелерін ұстанады. Сақтау ескі ережелерін ауыстырады: {old}",
 	"settings.naming.titleLanguage": "Атау тілі",
 	"settings.naming.titleLanguageHint": "Жаңа қалталар мен файлдардағы фильм, сериал және эпизод атаулары; барлары тек қайта аталғанда өзгереді",
 	"settings.naming.titleLanguageDefault": "Ағылшын (әдепкі)",

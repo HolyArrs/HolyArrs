@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows və bir çox paylaşımlar iki nöqtəni saxlaya bilmir",
 	"settings.naming.illegal": "Diskin saxlaya bilmədiyi digər simvollar",
 	"settings.naming.illegalHint": "? * və oxşarları üçün",
+	"settings.naming.mergedNote": "Seriallar və musiqi indi aşağıdakı film qaydalarına uyur. Yadda saxlamaq köhnə qaydaları əvəz edir: {old}",
 	"settings.naming.titleLanguage": "Ad dili",
 	"settings.naming.titleLanguageHint": "Yeni qovluq və fayllarda film, serial və epizod adları; mövcud olanlar yalnız adı dəyişəndə dəyişir",
 	"settings.naming.titleLanguageDefault": "İngilis dili (standart)",

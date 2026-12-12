@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows અને ઘણા શેર કોલન રાખી શકતા નથી",
 	"settings.naming.illegal": "ડિસ્ક ન રાખી શકે તેવા બીજા અક્ષરો",
 	"settings.naming.illegalHint": "? * અને એવા માટે",
+	"settings.naming.mergedNote": "શો અને સંગીત હવે નીચેના ફિલ્મ નિયમો અનુસરે છે. સાચવવાથી તેમના જૂના નિયમો બદલાય છે: {old}",
 	"settings.naming.titleLanguage": "નામની ભાષા",
 	"settings.naming.titleLanguageHint": "નવા ફોલ્ડર અને ફાઇલોમાં મૂવી, શો અને એપિસોડના નામ; હાલના ફક્ત નામ બદલતા બદલાય છે",
 	"settings.naming.titleLanguageDefault": "અંગ્રેજી (ડિફોલ્ટ)",

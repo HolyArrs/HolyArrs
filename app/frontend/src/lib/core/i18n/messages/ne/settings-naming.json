@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows र धेरै सेयरहरूले कोलन राख्न सक्दैनन्",
 	"settings.naming.illegal": "डिस्कले राख्न नसक्ने अन्य अक्षरहरू",
 	"settings.naming.illegalHint": "? * र यस्तैका लागि",
+	"settings.naming.mergedNote": "शो र सङ्गीत अब तलका चलचित्र नियम पालना गर्छन्। सुरक्षित गर्दा पुराना नियम बदलिन्छन्: {old}",
 	"settings.naming.titleLanguage": "नामको भाषा",
 	"settings.naming.titleLanguageHint": "नयाँ फोल्डर र फाइलहरूमा फिल्म, सो र एपिसोडका नामहरू; भइरहेकाहरू नाम बदल्दा मात्र बदलिन्छन्",
 	"settings.naming.titleLanguageDefault": "अंग्रेजी (पूर्वनिर्धारित)",

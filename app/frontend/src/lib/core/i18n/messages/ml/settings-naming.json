@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows-നും പല ഷെയറുകൾക്കും കോളൻ സൂക്ഷിക്കാനാകില്ല",
 	"settings.naming.illegal": "ഡിസ്കിന് സൂക്ഷിക്കാനാകാത്ത മറ്റ് അക്ഷരങ്ങൾ",
 	"settings.naming.illegalHint": "? * പോലുള്ളവയ്ക്ക്",
+	"settings.naming.mergedNote": "ഷോകളും സംഗീതവും ഇപ്പോൾ താഴെയുള്ള സിനിമ നിയമങ്ങൾ പാലിക്കുന്നു. സേവ് ചെയ്താൽ പഴയ നിയമങ്ങൾ മാറും: {old}",
 	"settings.naming.titleLanguage": "പേരിന്റെ ഭാഷ",
 	"settings.naming.titleLanguageHint": "പുതിയ ഫോൾഡറുകളിലെയും ഫയലുകളിലെയും സിനിമ, ഷോ, എപ്പിസോഡ് പേരുകൾ; നിലവിലുള്ളവ പേരുമാറ്റുമ്പോൾ മാത്രം മാറും",
 	"settings.naming.titleLanguageDefault": "ഇംഗ്ലീഷ് (ഡിഫോൾട്ട്)",

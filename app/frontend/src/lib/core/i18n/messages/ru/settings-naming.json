@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows и многие сетевые папки не поддерживают двоеточия",
 	"settings.naming.illegal": "Остальные символы, которые диск не принимает",
 	"settings.naming.illegalHint": "Для ? * и подобных",
+	"settings.naming.mergedNote": "Сериалы и музыка теперь следуют правилам для фильмов ниже. Сохранение заменит их старые правила: {old}",
 	"settings.naming.titleLanguage": "Язык названия",
 	"settings.naming.titleLanguageHint": "Названия фильмов, сериалов и серий в новых папках и файлах; существующие меняются только при переименовании",
 	"settings.naming.titleLanguageDefault": "Английский (по умолчанию)",

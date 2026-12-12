@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows او ډېرې شریکې ځایونه کولون نشي ساتلی",
 	"settings.naming.illegal": "نور توري چې ډیسک یې نشي ساتلی",
 	"settings.naming.illegalHint": "د ? * او ورته لپاره",
+	"settings.naming.mergedNote": "خپرونې او موسيقي اوس لاندې د فلم قواعد تعقيبوي. خوندي کول د هغوی زاړه قواعد بدلوي: {old}",
 	"settings.naming.titleLanguage": "د نوم ژبه",
 	"settings.naming.titleLanguageHint": "په نویو فولډرونو او فایلونو کې د فلم، خپرونې او برخې نومونه؛ موجوده یوازې د نوم بدلولو پر مهال بدلیږي",
 	"settings.naming.titleLanguageDefault": "انګلیسي (ډیفالټ)",

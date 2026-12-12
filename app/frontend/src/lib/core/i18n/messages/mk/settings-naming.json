@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows и многу споделени папки не можат да чуваат две точки",
 	"settings.naming.illegal": "Други знаци што дискот не ги прифаќа",
 	"settings.naming.illegalHint": "За ? * и слично",
+	"settings.naming.mergedNote": "Сериите и музиката сега ги следат правилата за филмови подолу. Зачувувањето ги заменува старите правила: {old}",
 	"settings.naming.titleLanguage": "Јазик на имињата",
 	"settings.naming.titleLanguageHint": "Имиња на филмови, серии и епизоди во нови папки и датотеки; постоечките се менуваат само при преименување",
 	"settings.naming.titleLanguageDefault": "Англиски (стандардно)",

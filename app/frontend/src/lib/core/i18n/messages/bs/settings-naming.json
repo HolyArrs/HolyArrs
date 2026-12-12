@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows i mnogi dijeljeni resursi ne mogu sačuvati dvotačke",
 	"settings.naming.illegal": "Ostali znakovi koje disk ne može sačuvati",
 	"settings.naming.illegalHint": "Za ? * i slično",
+	"settings.naming.mergedNote": "Serije i muzika sada prate pravila za filmove ispod. Spremanje zamjenjuje njihova stara pravila: {old}",
 	"settings.naming.titleLanguage": "Jezik naziva",
 	"settings.naming.titleLanguageHint": "Nazivi filmova, serija i epizoda u novim folderima i datotekama; postojeći se mijenjaju samo preimenovanjem",
 	"settings.naming.titleLanguageDefault": "Engleski (zadano)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows និងថតចែករំលែកជាច្រើនមិនអាចរក្សាសញ្ញាចុចពីរបានទេ",
 	"settings.naming.illegal": "តួអក្សរផ្សេងទៀតដែលថាសមិនអាចរក្សាបាន",
 	"settings.naming.illegalHint": "សម្រាប់ ? * និងតួអក្សរស្រដៀងគ្នា",
+	"settings.naming.mergedNote": "កម្មវិធី និងតន្ត្រី ឥឡូវធ្វើតាមច្បាប់ភាពយន្តខាងក្រោម។ ការរក្សាទុកជំនួសច្បាប់ចាស់៖ {old}",
 	"settings.naming.titleLanguage": "ភាសាឈ្មោះ",
 	"settings.naming.titleLanguageHint": "ឈ្មោះភាពយន្ត កម្មវិធី និងភាគ ក្នុងថត និងឯកសារថ្មី; ឈ្មោះដែលមានស្រាប់ប្តូរតែពេលប្តូរឈ្មោះ",
 	"settings.naming.titleLanguageDefault": "អង់គ្លេស (លំនាំដើម)",

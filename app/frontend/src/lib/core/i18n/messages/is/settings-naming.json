@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows og margar sameignir geta ekki geymt tvípunkta",
 	"settings.naming.illegal": "Aðrir stafir sem diskur getur ekki geymt",
 	"settings.naming.illegalHint": "Fyrir ? * og þess háttar",
+	"settings.naming.mergedNote": "Þættir og tónlist fylgja nú kvikmyndareglunum hér að neðan. Vistun kemur í stað gömlu reglnanna: {old}",
 	"settings.naming.titleLanguage": "Tungumál nafns",
 	"settings.naming.titleLanguageHint": "Nöfn kvikmynda, þátta og þáttahluta í nýjum möppum og skrám; eldri breytast aðeins við endurnefningu",
 	"settings.naming.titleLanguageDefault": "Enska (sjálfgefið)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows a mnoho sdílených disků dvojtečky neuloží",
 	"settings.naming.illegal": "Další znaky, které disk neuloží",
 	"settings.naming.illegalHint": "Pro ? * a podobné",
+	"settings.naming.mergedNote": "Seriály a hudba se teď řídí pravidly pro filmy níže. Uložení nahradí jejich stará pravidla: {old}",
 	"settings.naming.titleLanguage": "Jazyk názvu",
 	"settings.naming.titleLanguageHint": "Názvy filmů, seriálů a epizod v nových složkách a souborech; stávající se mění jen při přejmenování",
 	"settings.naming.titleLanguageDefault": "Angličtina (výchozí)",

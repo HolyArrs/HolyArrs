@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows-ek eta partekatze askok ezin dute bi punturik gorde",
 	"settings.naming.illegal": "Disko batek gorde ezin dituen beste karaktereak",
 	"settings.naming.illegalHint": "? * eta antzekoentzat",
+	"settings.naming.mergedNote": "Telesailek eta musikak beheko filmen arauak jarraitzen dituzte orain. Gordetzeak arau zaharrak ordezten ditu: {old}",
 	"settings.naming.titleLanguage": "Izenen hizkuntza",
 	"settings.naming.titleLanguageHint": "Film, telesail eta atalen izenak karpeta eta fitxategi berrietan; daudenak berrizendatzean soilik aldatzen dira",
 	"settings.naming.titleLanguageDefault": "Ingelesa (lehenetsia)",

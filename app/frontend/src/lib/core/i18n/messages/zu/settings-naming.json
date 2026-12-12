@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "IWindows nezabelo eziningi azikwazi ukugcina amakholoni",
 	"settings.naming.illegal": "Ezinye izinhlamvu idiski engakwazi ukuzigcina",
 	"settings.naming.illegalHint": "Ku-? * nokunye okufanayo",
+	"settings.naming.mergedNote": "Izinhlelo nomculo manje kulandela imithetho yamafilimu engezansi. Ukulondoloza kushintsha imithetho yakudala: {old}",
 	"settings.naming.titleLanguage": "Ulimi lwamagama",
 	"settings.naming.titleLanguageHint": "Amagama amamuvi, ezinhlelo neziqephu kumafolda namafayela amasha; akhona ashintsha kuphela uma eqanjwa kabusha",
 	"settings.naming.titleLanguageDefault": "IsiNgisi (okuzenzakalelayo)",

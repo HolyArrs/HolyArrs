@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ಮತ್ತು ಹಲವು ಶೇರ್‌ಗಳು ಕೋಲನ್ ಇಡಲಾರವು",
 	"settings.naming.illegal": "ಡಿಸ್ಕ್ ಇಡಲಾರದ ಇತರ ಅಕ್ಷರಗಳು",
 	"settings.naming.illegalHint": "? * ಮತ್ತು ಅಂತಹವುಗಳಿಗೆ",
+	"settings.naming.mergedNote": "ಶೋಗಳು ಮತ್ತು ಸಂಗೀತ ಈಗ ಕೆಳಗಿನ ಚಲನಚಿತ್ರ ನಿಯಮಗಳನ್ನು ಅನುಸರಿಸುತ್ತವೆ. ಉಳಿಸಿದರೆ ಹಳೆಯ ನಿಯಮಗಳು ಬದಲಾಗುತ್ತವೆ: {old}",
 	"settings.naming.titleLanguage": "ಹೆಸರಿನ ಭಾಷೆ",
 	"settings.naming.titleLanguageHint": "ಹೊಸ ಫೋಲ್ಡರ್ ಮತ್ತು ಫೈಲ್‌ಗಳಲ್ಲಿ ಸಿನಿಮಾ, ಶೋ ಮತ್ತು ಎಪಿಸೋಡ್ ಹೆಸರುಗಳು; ಈಗಿರುವವು ಮರುಹೆಸರಿಸಿದಾಗ ಮಾತ್ರ ಬದಲಾಗುತ್ತವೆ",
 	"settings.naming.titleLanguageDefault": "ಇಂಗ್ಲಿಷ್ (ಡೀಫಾಲ್ಟ್)",

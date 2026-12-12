@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows e moitos recursos compartidos non admiten dous puntos",
 	"settings.naming.illegal": "Outros caracteres que un disco non admite",
 	"settings.naming.illegalHint": "Para ? * e similares",
+	"settings.naming.mergedNote": "As series e a música seguen agora as regras das películas de abaixo. Gardar substitúe as súas regras antigas: {old}",
 	"settings.naming.titleLanguage": "Idioma dos nomes",
 	"settings.naming.titleLanguageHint": "Nomes de películas, series e episodios en cartafoles e ficheiros novos; os existentes só cambian ao renomear",
 	"settings.naming.titleLanguageDefault": "Inglés (predeterminado)",

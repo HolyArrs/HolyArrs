@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Τα Windows και πολλά κοινόχρηστα δεν μπορούν να αποθηκεύσουν άνω και κάτω τελείες",
 	"settings.naming.illegal": "Άλλοι χαρακτήρες που ένας δίσκος δεν μπορεί να κρατήσει",
 	"settings.naming.illegalHint": "Για ? * και παρόμοιους",
+	"settings.naming.mergedNote": "Οι σειρές και η μουσική ακολουθούν πλέον τους κανόνες ταινιών παρακάτω. Η αποθήκευση αντικαθιστά τους παλιούς κανόνες: {old}",
 	"settings.naming.titleLanguage": "Γλώσσα ονόματος",
 	"settings.naming.titleLanguageHint": "Ονόματα ταινιών, σειρών και επεισοδίων σε νέους φακέλους και αρχεία· τα υπάρχοντα αλλάζουν μόνο με μετονομασία",
 	"settings.naming.titleLanguageDefault": "Αγγλικά (προεπιλογή)",

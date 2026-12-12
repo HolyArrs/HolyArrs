@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows и много споделени папки не могат да пазят двоеточия",
 	"settings.naming.illegal": "Други знаци, които дискът не може да побере",
 	"settings.naming.illegalHint": "За ? * и подобни",
+	"settings.naming.mergedNote": "Сериалите и музиката вече следват правилата за филми по-долу. Запазването заменя старите им правила: {old}",
 	"settings.naming.titleLanguage": "Език на името",
 	"settings.naming.titleLanguageHint": "Имена на филми, сериали и епизоди в нови папки и файлове; старите се сменят само при преименуване",
 	"settings.naming.titleLanguageDefault": "Английски (по подразбиране)",

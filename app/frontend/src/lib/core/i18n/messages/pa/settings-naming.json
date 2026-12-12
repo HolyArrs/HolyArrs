@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ਅਤੇ ਕਈ ਸ਼ੇਅਰ ਕੋਲਨ ਨਹੀਂ ਰੱਖ ਸਕਦੇ",
 	"settings.naming.illegal": "ਹੋਰ ਅੱਖਰ ਜੋ ਡਿਸਕ ਨਹੀਂ ਰੱਖ ਸਕਦੀ",
 	"settings.naming.illegalHint": "? * ਅਤੇ ਇਹੋ ਜਿਹੇ ਲਈ",
+	"settings.naming.mergedNote": "ਸ਼ੋਅ ਅਤੇ ਸੰਗੀਤ ਹੁਣ ਹੇਠਾਂ ਦਿੱਤੇ ਫ਼ਿਲਮ ਨਿਯਮ ਮੰਨਦੇ ਹਨ। ਸੇਵ ਕਰਨ ਨਾਲ ਪੁਰਾਣੇ ਨਿਯਮ ਬਦਲ ਜਾਂਦੇ ਹਨ: {old}",
 	"settings.naming.titleLanguage": "ਨਾਂ ਦੀ ਭਾਸ਼ਾ",
 	"settings.naming.titleLanguageHint": "ਨਵੇਂ ਫ਼ੋਲਡਰਾਂ ਅਤੇ ਫ਼ਾਈਲਾਂ ਵਿੱਚ ਫ਼ਿਲਮ, ਸ਼ੋਅ ਅਤੇ ਐਪੀਸੋਡ ਦੇ ਨਾਂ; ਮੌਜੂਦਾ ਸਿਰਫ਼ ਨਾਂ ਬਦਲਣ 'ਤੇ ਬਦਲਦੇ ਹਨ",
 	"settings.naming.titleLanguageDefault": "ਅੰਗਰੇਜ਼ੀ (ਡਿਫ਼ੌਲਟ)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ও অনেক শেয়ার কোলন রাখতে পারে না",
 	"settings.naming.illegal": "ডিস্ক যে অন্য অক্ষর রাখতে পারে না",
 	"settings.naming.illegalHint": "? * ও এমন অক্ষরের জন্য",
+	"settings.naming.mergedNote": "শো ও গান এখন নিচের মুভির নিয়ম মানে। সংরক্ষণ করলে পুরোনো নিয়ম বদলে যায়: {old}",
 	"settings.naming.titleLanguage": "নামের ভাষা",
 	"settings.naming.titleLanguageHint": "নতুন ফোল্ডার ও ফাইলে সিনেমা, শো ও পর্বের নাম; পুরোনোগুলো শুধু নাম বদলালে বদলায়",
 	"settings.naming.titleLanguageDefault": "ইংরেজি (ডিফল্ট)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows болон олон хуваалцсан хавтас хоёр цэг хадгалж чаддаггүй",
 	"settings.naming.illegal": "Диск хадгалж чадахгүй бусад тэмдэгт",
 	"settings.naming.illegalHint": "? * болон төстэй тэмдэгтэд",
+	"settings.naming.mergedNote": "Цуврал болон хөгжим одоо доорх киноны дүрмийг дагана. Хадгалах нь хуучин дүрмийг солино: {old}",
 	"settings.naming.titleLanguage": "Нэрийн хэл",
 	"settings.naming.titleLanguageHint": "Шинэ хавтас, файл дахь кино, шоу, ангийн нэрс; одоо байгаа нь зөвхөн нэр солиход өөрчлөгдөнө",
 	"settings.naming.titleLanguageDefault": "Англи (үндсэн)",

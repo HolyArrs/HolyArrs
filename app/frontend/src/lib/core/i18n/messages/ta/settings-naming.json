@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows மற்றும் பல பகிர்வுகளில் இரட்டைப்புள்ளிகளைச் சேமிக்க முடியாது",
 	"settings.naming.illegal": "வட்டு ஏற்க முடியாத மற்ற எழுத்துகள்",
 	"settings.naming.illegalHint": "? * மற்றும் ஒத்தவற்றுக்கு",
+	"settings.naming.mergedNote": "நிகழ்ச்சிகளும் இசையும் இப்போது கீழே உள்ள திரைப்பட விதிகளைப் பின்பற்றுகின்றன. சேமித்தால் பழைய விதிகள் மாறும்: {old}",
 	"settings.naming.titleLanguage": "பெயர் மொழி",
 	"settings.naming.titleLanguageHint": "புதிய கோப்புறைகள் மற்றும் கோப்புகளில் திரைப்படம், தொடர், அத்தியாயப் பெயர்கள்; பழையவை பெயர் மாற்றும்போது மட்டுமே மாறும்",
 	"settings.naming.titleLanguageDefault": "ஆங்கிலம் (இயல்பு)",

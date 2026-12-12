@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows dhe shumë ndarje nuk mund të ruajnë dy pika",
 	"settings.naming.illegal": "Shenja të tjera që disku nuk i mban",
 	"settings.naming.illegalHint": "Për ? * dhe të ngjashme",
+	"settings.naming.mergedNote": "Serialet dhe muzika tani ndjekin rregullat e filmave më poshtë. Ruajtja zëvendëson rregullat e tyre të vjetra: {old}",
 	"settings.naming.titleLanguage": "Gjuha e emrave",
 	"settings.naming.titleLanguageHint": "Emrat e filmave, serialeve dhe episodeve në dosje dhe skedarë të rinj; ato ekzistuese ndryshojnë vetëm kur riemërtohen",
 	"settings.naming.titleLanguageDefault": "Anglisht (parazgjedhje)",

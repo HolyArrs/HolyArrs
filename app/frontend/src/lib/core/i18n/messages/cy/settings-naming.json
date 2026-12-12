@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Ni all Windows a llawer o gyfrannau storio colonau",
 	"settings.naming.illegal": "Nodau eraill na all disg eu dal",
 	"settings.naming.illegalHint": "Ar gyfer ? * a rhai tebyg",
+	"settings.naming.mergedNote": "Mae cyfresi a cherddoriaeth nawr yn dilyn y rheolau ffilm isod. Mae cadw yn disodli'r hen reolau: {old}",
 	"settings.naming.titleLanguage": "Iaith yr enwau",
 	"settings.naming.titleLanguageHint": "Enwau ffilmiau, sioeau a phenodau mewn ffolderi a ffeiliau newydd; dim ond wrth ailenwi y mae rhai presennol yn newid",
 	"settings.naming.titleLanguageDefault": "Saesneg (diofyn)",

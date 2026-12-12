@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ir daugelis bendrinamų aplankų dvitaškių negali saugoti",
 	"settings.naming.illegal": "Kiti simboliai, kurių diskas negali laikyti",
 	"settings.naming.illegalHint": "Pvz., ? * ir panašiems",
+	"settings.naming.mergedNote": "Serialai ir muzika dabar laikosi toliau pateiktų filmų taisyklių. Įrašius pakeičiamos senosios taisyklės: {old}",
 	"settings.naming.titleLanguage": "Pavadinimo kalba",
 	"settings.naming.titleLanguageHint": "Filmų, serialų ir serijų pavadinimai naujuose aplankuose ir failuose; esami keičiasi tik pervadinus",
 	"settings.naming.titleLanguageDefault": "Anglų (numatytoji)",

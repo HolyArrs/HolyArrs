@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows og mange delinger kan ikke gemme kolon",
 	"settings.naming.illegal": "Andre tegn, en disk ikke kan rumme",
 	"settings.naming.illegalHint": "Til ? * og lignende",
+	"settings.naming.mergedNote": "Serier og musik følger nu filmreglerne nedenfor. Gem erstatter deres gamle regler: {old}",
 	"settings.naming.titleLanguage": "Navnesprog",
 	"settings.naming.titleLanguageHint": "Film-, serie- og afsnitsnavne i nye mapper og filer; eksisterende ændres kun ved omdøbning",
 	"settings.naming.titleLanguageDefault": "Engelsk (standard)",

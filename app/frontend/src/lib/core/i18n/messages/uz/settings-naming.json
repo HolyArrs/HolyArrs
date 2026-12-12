@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows va ko‘p tarmoq papkalari ikki nuqtani saqlay olmaydi",
 	"settings.naming.illegal": "Disk saqlay olmaydigan boshqa belgilar",
 	"settings.naming.illegalHint": "? * va shunga o‘xshashlar uchun",
+	"settings.naming.mergedNote": "Seriallar va musiqa endi quyidagi film qoidalariga amal qiladi. Saqlash eski qoidalarni almashtiradi: {old}",
 	"settings.naming.titleLanguage": "Nom tili",
 	"settings.naming.titleLanguageHint": "Yangi papka va fayllardagi film, serial va epizod nomlari; mavjudlari faqat qayta nomlanganda o‘zgaradi",
 	"settings.naming.titleLanguageDefault": "Ingliz tili (standart)",

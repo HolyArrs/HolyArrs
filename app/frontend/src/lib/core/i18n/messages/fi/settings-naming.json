@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ja monet jaetut kansiot eivät voi tallentaa kaksoispisteitä",
 	"settings.naming.illegal": "Muut merkit, joita levy ei voi sisältää",
 	"settings.naming.illegalHint": "Merkeille ? * ja vastaaville",
+	"settings.naming.mergedNote": "Sarjat ja musiikki noudattavat nyt alla olevia elokuvasääntöjä. Tallennus korvaa niiden vanhat säännöt: {old}",
 	"settings.naming.titleLanguage": "Nimen kieli",
 	"settings.naming.titleLanguageHint": "Elokuvien, sarjojen ja jaksojen nimet uusissa kansioissa ja tiedostoissa; vanhat muuttuvat vain uudelleennimettäessä",
 	"settings.naming.titleLanguageDefault": "Englanti (oletus)",

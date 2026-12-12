@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows і багато мережевих ресурсів не можуть зберігати двокрапки",
 	"settings.naming.illegal": "Інші символи, які диск не може зберегти",
 	"settings.naming.illegalHint": "Для ? * та подібних",
+	"settings.naming.mergedNote": "Серіали й музика тепер дотримуються правил для фільмів нижче. Збереження замінить їхні старі правила: {old}",
 	"settings.naming.titleLanguage": "Мова назви",
 	"settings.naming.titleLanguageHint": "Назви фільмів, серіалів і серій у нових теках і файлах; наявні змінюються лише під час перейменування",
 	"settings.naming.titleLanguageDefault": "Англійська (типово)",

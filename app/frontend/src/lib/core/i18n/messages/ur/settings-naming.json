@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows اور کئی شیئر کولن محفوظ نہیں کر سکتے",
 	"settings.naming.illegal": "دوسرے حروف جو ڈسک پر نہیں رہ سکتے",
 	"settings.naming.illegalHint": "? * اور ان جیسے حروف کے لیے",
+	"settings.naming.mergedNote": "شوز اور موسیقی اب نیچے دیے گئے فلمی اصول مانتے ہیں۔ محفوظ کرنے سے ان کے پرانے اصول بدل جاتے ہیں: {old}",
 	"settings.naming.titleLanguage": "نام کی زبان",
 	"settings.naming.titleLanguageHint": "نئے فولڈروں اور فائلوں میں فلم، شو اور قسط کے نام؛ موجودہ صرف نام بدلنے پر بدلتے ہیں",
 	"settings.naming.titleLanguageDefault": "انگریزی (طے شدہ)",

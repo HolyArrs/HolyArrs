@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows 和許多共享目錄無法儲存冒號",
 	"settings.naming.illegal": "磁碟無法儲存的其他字元",
 	"settings.naming.illegalHint": "例如 ? * 及類似字元",
+	"settings.naming.mergedNote": "影集和音樂現在遵循下方的電影規則。儲存會取代它們的舊規則：{old}",
 	"settings.naming.titleLanguage": "名稱語言",
 	"settings.naming.titleLanguageHint": "新資料夾和檔案中的電影、影集與單集名稱；既有的僅在重新命名時變更",
 	"settings.naming.titleLanguageDefault": "英文（預設）",

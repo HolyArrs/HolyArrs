@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows in številne skupne rabe ne morejo shraniti dvopičij",
 	"settings.naming.illegal": "Drugi znaki, ki jih disk ne more shraniti",
 	"settings.naming.illegalHint": "Za ? * in podobne",
+	"settings.naming.mergedNote": "Serije in glasba zdaj sledijo spodnjim pravilom za filme. Shranjevanje zamenja njihova stara pravila: {old}",
 	"settings.naming.titleLanguage": "Jezik imen",
 	"settings.naming.titleLanguageHint": "Imena filmov, serij in epizod v novih mapah in datotekah; obstoječa se spremenijo le ob preimenovanju",
 	"settings.naming.titleLanguageDefault": "Angleščina (privzeto)",

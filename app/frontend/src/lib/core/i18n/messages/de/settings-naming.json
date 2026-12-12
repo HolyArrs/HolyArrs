@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows und viele Freigaben können keine Doppelpunkte speichern",
 	"settings.naming.illegal": "Andere Zeichen, die ein Datenträger nicht speichern kann",
 	"settings.naming.illegalHint": "Für ? * und Ähnliches",
+	"settings.naming.mergedNote": "Serien und Musik folgen jetzt den Filmregeln unten. Speichern ersetzt ihre alten Regeln: {old}",
 	"settings.naming.titleLanguage": "Sprache der Namen",
 	"settings.naming.titleLanguageHint": "Film-, Serien- und Episodennamen in neuen Ordnern und Dateien; vorhandene ändern sich nur beim Umbenennen",
 	"settings.naming.titleLanguageDefault": "Englisch (Standard)",

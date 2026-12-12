@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows a mnohé zdieľania nedokážu ukladať dvojbodky",
 	"settings.naming.illegal": "Ďalšie znaky, ktoré disk neudrží",
 	"settings.naming.illegalHint": "Pre ? * a podobné",
+	"settings.naming.mergedNote": "Seriály a hudba sa teraz riadia pravidlami pre filmy nižšie. Uloženie nahradí ich staré pravidlá: {old}",
 	"settings.naming.titleLanguage": "Jazyk názvu",
 	"settings.naming.titleLanguageHint": "Názvy filmov, seriálov a epizód v nových priečinkoch a súboroch; existujúce sa menia len pri premenovaní",
 	"settings.naming.titleLanguageDefault": "Angličtina (predvolené)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ja paljud jagatud kaustad ei suuda koolonit salvestada",
 	"settings.naming.illegal": "Muud märgid, mida ketas ei suuda hoida",
 	"settings.naming.illegalHint": "Märkidele ? * ja sarnastele",
+	"settings.naming.mergedNote": "Sarjad ja muusika järgivad nüüd allolevaid filmireegleid. Salvestamine asendab vanad reeglid: {old}",
 	"settings.naming.titleLanguage": "Nime keel",
 	"settings.naming.titleLanguageHint": "Filmide, sarjade ja osade nimed uutes kaustades ja failides; olemasolevad muutuvad ainult ümbernimetamisel",
 	"settings.naming.titleLanguageDefault": "Inglise (vaikimisi)",

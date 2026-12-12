@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows og mange delinger kan ikke lagre kolon",
 	"settings.naming.illegal": "Andre tegn en disk ikke kan lagre",
 	"settings.naming.illegalHint": "For ? * og lignende",
+	"settings.naming.mergedNote": "Serier og musikk følger nå filmreglene nedenfor. Lagring erstatter de gamle reglene deres: {old}",
 	"settings.naming.titleLanguage": "Navnespråk",
 	"settings.naming.titleLanguageHint": "Film-, serie- og episodenavn i nye mapper og filer; eksisterende endres bare ved nytt navn",
 	"settings.naming.titleLanguageDefault": "Engelsk (standard)",

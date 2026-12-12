@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows, చాలా షేర్‌లు కోలన్‌లను ఉంచలేవు",
 	"settings.naming.illegal": "డిస్క్ ఉంచలేని ఇతర అక్షరాలు",
 	"settings.naming.illegalHint": "? * లాంటివాటి కోసం",
+	"settings.naming.mergedNote": "షోలు, సంగీతం ఇప్పుడు కింది సినిమా నియమాలను పాటిస్తాయి. సేవ్ చేస్తే పాత నియమాలు మారతాయి: {old}",
 	"settings.naming.titleLanguage": "పేరు భాష",
 	"settings.naming.titleLanguageHint": "కొత్త ఫోల్డర్‌లు, ఫైల్‌లలో సినిమా, షో, ఎపిసోడ్ పేర్లు; ఉన్నవి పేరు మార్చినప్పుడే మారతాయి",
 	"settings.naming.titleLanguageDefault": "ఇంగ్లీష్ (డిఫాల్ట్)",

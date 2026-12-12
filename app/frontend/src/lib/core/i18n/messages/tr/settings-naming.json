@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows ve birçok paylaşım iki nokta saklayamaz",
 	"settings.naming.illegal": "Bir diskin tutamadığı diğer karakterler",
 	"settings.naming.illegalHint": "? * ve benzerleri için",
+	"settings.naming.mergedNote": "Diziler ve müzik artık aşağıdaki film kurallarını izliyor. Kaydetmek eski kurallarının yerini alır: {old}",
 	"settings.naming.titleLanguage": "Ad dili",
 	"settings.naming.titleLanguageHint": "Yeni klasör ve dosyalarda film, dizi ve bölüm adları; mevcut olanlar yalnızca yeniden adlandırılınca değişir",
 	"settings.naming.titleLanguageDefault": "İngilizce (varsayılan)",

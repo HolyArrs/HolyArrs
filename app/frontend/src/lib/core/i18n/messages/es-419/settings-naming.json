@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows y muchos recursos compartidos no admiten dos puntos",
 	"settings.naming.illegal": "Otros caracteres que un disco no admite",
 	"settings.naming.illegalHint": "Para ? * y similares",
+	"settings.naming.mergedNote": "Las series y la música ahora siguen las reglas de películas de abajo. Guardar reemplaza sus reglas anteriores: {old}",
 	"settings.naming.titleLanguage": "Idioma del nombre",
 	"settings.naming.titleLanguageHint": "Nombres de películas, series y episodios en carpetas y archivos nuevos; los existentes solo cambian al renombrar",
 	"settings.naming.titleLanguageDefault": "Inglés (predeterminado)",

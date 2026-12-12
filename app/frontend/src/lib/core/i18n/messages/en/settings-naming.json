@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows and many shares can't store colons",
 	"settings.naming.illegal": "Other characters a disk cannot hold",
 	"settings.naming.illegalHint": "For ? * and similar",
+	"settings.naming.mergedNote": "Shows and music now follow the movie rules below. Saving replaces their old rules: {old}",
 	"settings.naming.titleLanguage": "Name language",
 	"settings.naming.titleLanguageHint": "Movie, show and episode names in new folders and files; existing ones change only when renamed",
 	"settings.naming.titleLanguageDefault": "English (default)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "ویندوز و بسیاری از اشتراک‌ها نمی‌توانند دونقطه را ذخیره کنند",
 	"settings.naming.illegal": "نویسه‌های دیگری که دیسک نمی‌تواند نگه دارد",
 	"settings.naming.illegalHint": "برای ? * و مشابه",
+	"settings.naming.mergedNote": "سریال‌ها و موسیقی اکنون از قواعد فیلم در پایین پیروی می‌کنند. ذخیره، قواعد قدیمی آن‌ها را جایگزین می‌کند: {old}",
 	"settings.naming.titleLanguage": "زبان نام",
 	"settings.naming.titleLanguageHint": "نام فیلم‌ها، سریال‌ها و قسمت‌ها در پوشه‌ها و فایل‌های جدید؛ موارد موجود فقط با تغییر نام عوض می‌شوند",
 	"settings.naming.titleLanguageDefault": "انگلیسی (پیش‌فرض)",

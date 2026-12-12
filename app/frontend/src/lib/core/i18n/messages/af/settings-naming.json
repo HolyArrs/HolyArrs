@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows en baie gedeelde vouers kan nie dubbelpunte stoor nie",
 	"settings.naming.illegal": "Ander karakters wat ’n skyf nie kan hou nie",
 	"settings.naming.illegalHint": "Vir ? * en soortgelyke",
+	"settings.naming.mergedNote": "Reekse en musiek volg nou die fliekreëls hieronder. Stoor vervang hul ou reëls: {old}",
 	"settings.naming.titleLanguage": "Naamtaal",
 	"settings.naming.titleLanguageHint": "Fliek-, reeks- en episodename in nuwe vouers en lêers; bestaande verander net wanneer hernoem",
 	"settings.naming.titleLanguageDefault": "Engels (verstek)",

@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "لا يستطيع Windows والعديد من المشاركات تخزين النقطتين",
 	"settings.naming.illegal": "أحرف أخرى لا يقبلها القرص",
 	"settings.naming.illegalHint": "مثل ? * وما شابهها",
+	"settings.naming.mergedNote": "تتبع المسلسلات والموسيقى الآن قواعد الأفلام أدناه. الحفظ يستبدل قواعدها القديمة: {old}",
 	"settings.naming.titleLanguage": "لغة الاسم",
 	"settings.naming.titleLanguageHint": "أسماء الأفلام والمسلسلات والحلقات في المجلدات والملفات الجديدة؛ القديمة تتغير فقط عند إعادة التسمية",
 	"settings.naming.titleLanguageDefault": "الإنجليزية (افتراضي)",

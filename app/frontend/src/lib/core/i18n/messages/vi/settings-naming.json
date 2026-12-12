@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows và nhiều thư mục chia sẻ không lưu được dấu hai chấm",
 	"settings.naming.illegal": "Các ký tự khác mà ổ đĩa không lưu được",
 	"settings.naming.illegalHint": "Cho ? * và các ký tự tương tự",
+	"settings.naming.mergedNote": "Phim bộ và nhạc giờ theo quy tắc phim lẻ bên dưới. Lưu sẽ thay quy tắc cũ của chúng: {old}",
 	"settings.naming.titleLanguage": "Ngôn ngữ của tên",
 	"settings.naming.titleLanguageHint": "Tên phim, chương trình và tập trong thư mục và tệp mới; tên cũ chỉ đổi khi đổi tên",
 	"settings.naming.titleLanguageDefault": "Tiếng Anh (mặc định)",

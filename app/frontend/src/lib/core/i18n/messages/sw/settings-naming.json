@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows na hifadhi nyingi za pamoja haziwezi kuhifadhi nukta mbili",
 	"settings.naming.illegal": "Herufi nyingine ambazo diski haiwezi kuhifadhi",
 	"settings.naming.illegalHint": "Kwa ? * na zinazofanana",
+	"settings.naming.mergedNote": "Vipindi na muziki sasa vinafuata kanuni za filamu hapa chini. Kuhifadhi kunabadilisha kanuni zao za zamani: {old}",
 	"settings.naming.titleLanguage": "Lugha ya majina",
 	"settings.naming.titleLanguageHint": "Majina ya filamu, vipindi na sehemu katika folda na faili mpya; zilizopo hubadilika tu zikibadilishwa majina",
 	"settings.naming.titleLanguageDefault": "Kiingereza (chaguomsingi)",

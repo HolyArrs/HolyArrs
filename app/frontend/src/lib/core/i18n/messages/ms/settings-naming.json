@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows dan banyak kongsi tidak dapat menyimpan titik bertindih",
 	"settings.naming.illegal": "Aksara lain yang tidak dapat disimpan oleh cakera",
 	"settings.naming.illegalHint": "Untuk ? * dan yang serupa",
+	"settings.naming.mergedNote": "Rancangan dan muzik kini mengikut peraturan filem di bawah. Menyimpan menggantikan peraturan lama mereka: {old}",
 	"settings.naming.titleLanguage": "Bahasa nama",
 	"settings.naming.titleLanguageHint": "Nama filem, rancangan dan episod dalam folder dan fail baharu; yang sedia ada hanya berubah apabila dinamakan semula",
 	"settings.naming.titleLanguageDefault": "Inggeris (lalai)",

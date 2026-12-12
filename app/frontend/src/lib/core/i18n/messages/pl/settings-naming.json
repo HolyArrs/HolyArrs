@@ -35,6 +35,7 @@
 	"settings.naming.colonHint": "Windows i wiele udziałów nie potrafi zapisać dwukropków",
 	"settings.naming.illegal": "Inne znaki, których dysk nie przyjmie",
 	"settings.naming.illegalHint": "Dla ? * i podobnych",
+	"settings.naming.mergedNote": "Seriale i muzyka stosują teraz poniższe zasady filmów. Zapisanie zastępuje ich stare zasady: {old}",
 	"settings.naming.titleLanguage": "Język nazwy",
 	"settings.naming.titleLanguageHint": "Nazwy filmów, seriali i odcinków w nowych folderach i plikach; istniejące zmieniają się tylko po zmianie nazwy",
 	"settings.naming.titleLanguageDefault": "Angielski (domyślny)",
