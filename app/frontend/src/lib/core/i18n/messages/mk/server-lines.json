@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "нема јазик во името; претпоставен оригиналниот јазик",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "нема јазик во името; претпоставен оригиналниот јазик ({language}), непосакуван",
 	"server.mediafiles.release-names-do-not-show-audio": "имињата на изданијата не покажуваат звук на {language}; прегледаните медиуми одлучуваат при увоз",
-	"server.mediafiles.the-name-has-no-audio-which": "името нема звук на {language}, кој оваа Верзија го бара"
+	"server.mediafiles.the-name-has-no-audio-which": "името нема звук на {language}, кој оваа Верзија го бара",
+	"server.downloads.left-in-to-keep-seeding-remove": "Оставено во {name} за да продолжи сидувањето (Отстрани заглавени и мртви торенти е исклучено)"
 }

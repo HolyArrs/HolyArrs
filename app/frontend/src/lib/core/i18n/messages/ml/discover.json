@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ജോണറുകൾ",
 	"discover.searchFilters.genresNote": "ഉൾപ്പെടുത്താൻ ഒരിക്കൽ ടാപ്പ് ചെയ്യുക, ഒഴിവാക്കാൻ വീണ്ടും, മായ്ക്കാൻ വീണ്ടും",
 	"discover.searchPlain.ratedRange": "റേറ്റിംഗ് {from} മുതൽ {to} വരെ",
-	"discover.searchPlain.ratedUpTo": "റേറ്റിംഗ് {n} വരെ"
+	"discover.searchPlain.ratedUpTo": "റേറ്റിംഗ് {n} വരെ",
+	"discover.calWindow.goToAlbum": "ആൽബത്തിലേക്ക് പോകുക",
+	"discover.calWindow.goToShow": "ഷോയിലേക്ക് പോകുക",
+	"discover.calWindow.goToMovie": "സിനിമയിലേക്ക് പോകുക"
 }

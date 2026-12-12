@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "शैलियाँ",
 	"discover.searchFilters.genresNote": "शामिल करने के लिए एक बार टैप करें, हटाने के लिए फिर से, साफ़ करने के लिए फिर से",
 	"discover.searchPlain.ratedRange": "रेटिंग {from} से {to}",
-	"discover.searchPlain.ratedUpTo": "रेटिंग {n} तक"
+	"discover.searchPlain.ratedUpTo": "रेटिंग {n} तक",
+	"discover.calWindow.goToAlbum": "एल्बम पर जाएँ",
+	"discover.calWindow.goToShow": "शो पर जाएँ",
+	"discover.calWindow.goToMovie": "फ़िल्म पर जाएँ"
 }

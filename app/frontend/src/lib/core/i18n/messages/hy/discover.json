@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Ժանրեր",
 	"discover.searchFilters.genresNote": "Մեկ հպում՝ ներառել, կրկին՝ բացառել, կրկին՝ մաքրել",
 	"discover.searchPlain.ratedRange": "գնահատական {from}-ից {to}",
-	"discover.searchPlain.ratedUpTo": "գնահատական մինչև {n}"
+	"discover.searchPlain.ratedUpTo": "գնահատական մինչև {n}",
+	"discover.calWindow.goToAlbum": "Անցնել ալբոմին",
+	"discover.calWindow.goToShow": "Անցնել սերիալին",
+	"discover.calWindow.goToMovie": "Անցնել ֆիլմին"
 }

@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "オーナーは削除できません",
 	"server.accounts.you-cannot-delete-yourself": "自分自身は削除できません",
 	"server.requests.give-every-quality-you-added-a": "追加した品質すべてに名前を付けてください",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "別コピーとして保持する画質には、メインのコピーや別に保持する他の画質とは別のフォルダーまたは画質が必要です",
 	"server.requests.movies-and-shows-can-have-at": "映画とシリーズの品質はそれぞれ 8 つまでです",
 	"server.requests.leave-at-least-one-quality-this": "この人が選べる画質を映画と番組でそれぞれ少なくとも1つ残してください",
 	"server.discover.added-d-ago": "{n}日前に追加",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "名前に言語なし。オリジナル言語とみなしました",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "名前に言語なし。オリジナル言語({language})とみなしましたが、不要です",
 	"server.mediafiles.release-names-do-not-show-audio": "リリース名に{language}音声が示されていません。インポート時に確認したメディアで判断します",
-	"server.mediafiles.the-name-has-no-audio-which": "このバージョンに必要な{language}音声が名前にありません"
+	"server.mediafiles.the-name-has-no-audio-which": "このバージョンに必要な{language}音声が名前にありません",
+	"server.downloads.left-in-to-keep-seeding-remove": "シードを続けるため {name} に残しています（停止・デッドのトレントを削除 はオフ）"
 }

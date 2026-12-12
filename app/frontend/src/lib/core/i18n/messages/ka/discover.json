@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ჟანრები",
 	"discover.searchFilters.genresNote": "ერთხელ შეეხეთ ჩასართავად, კიდევ ერთხელ გამოსარიცხად, კიდევ ერთხელ გასასუფთავებლად",
 	"discover.searchPlain.ratedRange": "რეიტინგი {from}-დან {to}-მდე",
-	"discover.searchPlain.ratedUpTo": "რეიტინგი {n}-მდე"
+	"discover.searchPlain.ratedUpTo": "რეიტინგი {n}-მდე",
+	"discover.calWindow.goToAlbum": "ალბომზე გადასვლა",
+	"discover.calWindow.goToShow": "სერიალზე გადასვლა",
+	"discover.calWindow.goToMovie": "ფილმზე გადასვლა"
 }

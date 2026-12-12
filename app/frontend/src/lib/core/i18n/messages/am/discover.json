@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ዘውጎች",
 	"discover.searchFilters.genresNote": "ለማካተት አንዴ፣ ለማስወጣት እንደገና፣ ለማጽዳት እንደገና ይንኩ",
 	"discover.searchPlain.ratedRange": "ደረጃ ከ{from} እስከ {to}",
-	"discover.searchPlain.ratedUpTo": "ደረጃ እስከ {n}"
+	"discover.searchPlain.ratedUpTo": "ደረጃ እስከ {n}",
+	"discover.calWindow.goToAlbum": "ወደ አልበም ሂድ",
+	"discover.calWindow.goToShow": "ወደ ተከታታይ ሂድ",
+	"discover.calWindow.goToMovie": "ወደ ፊልም ሂድ"
 }

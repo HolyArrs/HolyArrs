@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "geen taal in die naam nie; oorspronklike taal aangeneem",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "geen taal in die naam nie; oorspronklike taal ({language}) aangeneem, nie gewens nie",
 	"server.mediafiles.release-names-do-not-show-audio": "vrystellingname wys nie {language}-klank nie; die nagegaande media besluit by invoer",
-	"server.mediafiles.the-name-has-no-audio-which": "die naam het geen {language}-klank nie, wat hierdie Weergawe nodig het"
+	"server.mediafiles.the-name-has-no-audio-which": "die naam het geen {language}-klank nie, wat hierdie Weergawe nodig het",
+	"server.downloads.left-in-to-keep-seeding-remove": "In {name} gelaat om aan te hou saai (Verwyder vasgevalde en dooie torrents is af)"
 }

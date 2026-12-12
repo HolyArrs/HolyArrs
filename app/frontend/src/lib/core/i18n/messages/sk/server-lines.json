@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "vlastníka nemožno odstrániť",
 	"server.accounts.you-cannot-delete-yourself": "seba odstrániť nemôžete",
 	"server.requests.give-every-quality-you-added-a": "pomenujte každú pridanú kvalitu",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "kvalita ponechaná ako samostatná kópia potrebuje vlastný priečinok alebo kvalitu, oddelenú od hlavnej kópie a ostatných samostatne ponechaných kvalít",
 	"server.requests.movies-and-shows-can-have-at": "filmy aj seriály môžu mať najviac 8 kvalít",
 	"server.requests.leave-at-least-one-quality-this": "nechaj aspoň jednu kvalitu, ktorú si tento človek môže vybrať pre filmy, a jednu pre seriály",
 	"server.discover.added-d-ago": "Pridané pred {n} d",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "v názve nie je jazyk; predpokladá sa pôvodný jazyk",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "v názve nie je jazyk; predpokladá sa pôvodný jazyk ({language}), ktorý nie je želaný",
 	"server.mediafiles.release-names-do-not-show-audio": "názvy vydaní neukazujú zvuk v jazyku {language}; pri importe rozhodne kontrola médií",
-	"server.mediafiles.the-name-has-no-audio-which": "názov nemá zvuk v jazyku {language}, ktorý táto Verzia potrebuje"
+	"server.mediafiles.the-name-has-no-audio-which": "názov nemá zvuk v jazyku {language}, ktorý táto Verzia potrebuje",
+	"server.downloads.left-in-to-keep-seeding-remove": "Ponechané v {name} kvôli ďalšiemu seedovaniu (Odstrániť zaseknuté a mŕtve torrenty je vypnuté)"
 }

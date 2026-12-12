@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "اصناف",
 	"discover.searchFilters.genresNote": "شامل کرنے کے لیے ایک بار ٹیپ کریں، نکالنے کے لیے دوبارہ، صاف کرنے کے لیے پھر",
 	"discover.searchPlain.ratedRange": "ریٹنگ {from} سے {to}",
-	"discover.searchPlain.ratedUpTo": "ریٹنگ {n} تک"
+	"discover.searchPlain.ratedUpTo": "ریٹنگ {n} تک",
+	"discover.calWindow.goToAlbum": "البم پر جائیں",
+	"discover.calWindow.goToShow": "شو پر جائیں",
+	"discover.calWindow.goToMovie": "فلم پر جائیں"
 }

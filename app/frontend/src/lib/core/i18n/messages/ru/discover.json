@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Жанры",
 	"discover.searchFilters.genresNote": "Нажмите раз, чтобы включить, ещё раз — исключить, ещё раз — сбросить",
 	"discover.searchPlain.ratedRange": "рейтинг от {from} до {to}",
-	"discover.searchPlain.ratedUpTo": "рейтинг до {n}"
+	"discover.searchPlain.ratedUpTo": "рейтинг до {n}",
+	"discover.calWindow.goToAlbum": "Перейти к альбому",
+	"discover.calWindow.goToShow": "Перейти к сериалу",
+	"discover.calWindow.goToMovie": "Перейти к фильму"
 }

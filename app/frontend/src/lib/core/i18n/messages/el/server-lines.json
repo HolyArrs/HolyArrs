@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ο κάτοχος δεν μπορεί να διαγραφεί",
 	"server.accounts.you-cannot-delete-yourself": "δεν μπορείτε να διαγράψετε τον εαυτό σας",
 	"server.requests.give-every-quality-you-added-a": "δώστε όνομα σε κάθε ποιότητα που προσθέσατε",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "μια ποιότητα που διατηρείται ως ξεχωριστό αντίγραφο χρειάζεται δικό της φάκελο ή ποιότητα, χωριστά από το κύριο αντίγραφο και τις άλλες ξεχωριστές ποιότητες",
 	"server.requests.movies-and-shows-can-have-at": "οι ταινίες και οι σειρές μπορούν να έχουν έως 8 ποιότητες η καθεμία",
 	"server.requests.leave-at-least-one-quality-this": "άφησε τουλάχιστον μία ποιότητα που μπορεί να διαλέξει αυτό το άτομο για ταινίες και μία για σειρές",
 	"server.discover.added-d-ago": "Προστέθηκε πριν από {n} ημ.",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "καμία γλώσσα στο όνομα· θεωρήθηκε η πρωτότυπη γλώσσα",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "καμία γλώσσα στο όνομα· θεωρήθηκε η πρωτότυπη γλώσσα ({language}), ανεπιθύμητη",
 	"server.mediafiles.release-names-do-not-show-audio": "τα ονόματα κυκλοφορίας δεν δείχνουν ήχο σε {language}· τα ελεγμένα μέσα αποφασίζουν κατά την εισαγωγή",
-	"server.mediafiles.the-name-has-no-audio-which": "το όνομα δεν έχει ήχο σε {language}, που χρειάζεται αυτή η παραλλαγή"
+	"server.mediafiles.the-name-has-no-audio-which": "το όνομα δεν έχει ήχο σε {language}, που χρειάζεται αυτή η παραλλαγή",
+	"server.downloads.left-in-to-keep-seeding-remove": "Παραμένει στο {name} για να συνεχίσει το seeding (Η Αφαίρεση κολλημένων και νεκρών torrent είναι ανενεργή)"
 }

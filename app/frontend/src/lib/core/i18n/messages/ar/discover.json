@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "الأنواع",
 	"discover.searchFilters.genresNote": "اضغط مرة للتضمين، ومرة للاستبعاد، ومرة للمسح",
 	"discover.searchPlain.ratedRange": "تقييم من {from} إلى {to}",
-	"discover.searchPlain.ratedUpTo": "تقييم حتى {n}"
+	"discover.searchPlain.ratedUpTo": "تقييم حتى {n}",
+	"discover.calWindow.goToAlbum": "الانتقال إلى الألبوم",
+	"discover.calWindow.goToShow": "الانتقال إلى المسلسل",
+	"discover.calWindow.goToMovie": "الانتقال إلى الفيلم"
 }

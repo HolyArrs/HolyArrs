@@ -336,9 +336,9 @@
 	"settings.index.account.sessions-me.my-signed-in-devices.label": "我已登录的设备",
 	"settings.index.account.sessions-me.my-signed-in-devices.words": "会话 设备 全部退出登录 sessions devices sign out everywhere",
 	"settings.index.tmdb.metadata-mode.where-details-come-from.label": "详情来源",
-	"settings.index.tmdb.metadata-mode.where-details-come-from.words": "metadata mode own keys off lookups privacy server independent",
+	"settings.index.tmdb.metadata-mode.where-details-come-from.words": "元数据 模式 自有 密钥 关闭 查询 隐私 服务器 独立",
 	"settings.index.tmdb.metadata-keys.your-own-keys.label": "你自己的密钥",
-	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb token tvdb pin mdblist fanart key api",
+	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb 令牌 tvdb pin mdblist fanart 密钥 api",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.label": "防火墙地址",
-	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.words": "firewall hosts outside addresses allow list"
+	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.words": "防火墙 主机 外部 地址 允许 列表 白名单"
 }

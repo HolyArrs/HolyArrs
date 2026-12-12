@@ -338,7 +338,7 @@
 	"settings.index.tmdb.metadata-mode.where-details-come-from.label": "ព័ត៌មានលម្អិតមកពីណា",
 	"settings.index.tmdb.metadata-mode.where-details-come-from.words": "ទិន្នន័យ របៀប កូនសោផ្ទាល់ខ្លួន បិទការស្វែងរក ឯកជនភាព ម៉ាស៊ីនមេ ឯករាជ្យ",
 	"settings.index.tmdb.metadata-keys.your-own-keys.label": "កូនសោផ្ទាល់ខ្លួនរបស់អ្នក",
-	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb token tvdb pin mdblist fanart key api",
+	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb ថូខឹន tvdb pin mdblist fanart សោ api",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.label": "អាសយដ្ឋានសម្រាប់ firewall របស់អ្នក",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.words": "firewall ម៉ាស៊ីន អាសយដ្ឋានខាងក្រៅ បញ្ជីអនុញ្ញាត"
 }

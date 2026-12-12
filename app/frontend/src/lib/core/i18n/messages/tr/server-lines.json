@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "sahip silinemez",
 	"server.accounts.you-cannot-delete-yourself": "kendinizi silemezsiniz",
 	"server.requests.give-every-quality-you-added-a": "eklediğiniz her kaliteye bir ad verin",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "ayrı kopya olarak saklanan kalitenin ana kopyadan ve ayrı tutulan diğer kalitelerden bağımsız kendi klasörü veya kalitesi olmalı",
 	"server.requests.movies-and-shows-can-have-at": "filmlerin ve dizilerin her birinde en fazla 8 kalite olabilir",
 	"server.requests.leave-at-least-one-quality-this": "bu kişinin filmler için seçebileceği en az bir kalite ve diziler için bir kalite bırak",
 	"server.discover.added-d-ago": "{n} gün önce eklendi",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "adda dil yok; orijinal dil varsayıldı",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "adda dil yok; orijinal dil ({language}) varsayıldı, istenmiyor",
 	"server.mediafiles.release-names-do-not-show-audio": "sürüm adları {language} sesi göstermiyor; içe aktarırken incelenen medya karar verir",
-	"server.mediafiles.the-name-has-no-audio-which": "adda bu versiyonun gerektirdiği {language} ses yok"
+	"server.mediafiles.the-name-has-no-audio-which": "adda bu versiyonun gerektirdiği {language} ses yok",
+	"server.downloads.left-in-to-keep-seeding-remove": "Paylaşmaya devam etmesi için {name} içinde bırakıldı (Takılan ve ölü torrentleri kaldır kapalı)"
 }

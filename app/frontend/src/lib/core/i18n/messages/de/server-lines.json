@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "der Besitzer kann nicht gelöscht werden",
 	"server.accounts.you-cannot-delete-yourself": "du kannst dich nicht selbst löschen",
 	"server.requests.give-every-quality-you-added-a": "gib jeder hinzugefügten Qualität einen Namen",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "eine als eigene Kopie behaltene Qualität braucht einen eigenen Ordner oder eine eigene Qualität, getrennt von der Hauptkopie und den anderen getrennt behaltenen Qualitäten",
 	"server.requests.movies-and-shows-can-have-at": "Filme und Serien können jeweils höchstens 8 Qualitäten haben",
 	"server.requests.leave-at-least-one-quality-this": "lass mindestens eine Qualität, die diese Person wählen kann, für Filme und eine für Serien",
 	"server.discover.added-d-ago": "Vor {n} T. hinzugefügt",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "keine Sprache im Namen; Originalsprache angenommen",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "keine Sprache im Namen; Originalsprache ({language}) angenommen, nicht gewünscht",
 	"server.mediafiles.release-names-do-not-show-audio": "Release-Namen zeigen keinen Ton in {language}; die geprüften Medien entscheiden beim Import",
-	"server.mediafiles.the-name-has-no-audio-which": "der Name hat keinen Ton in {language}, den diese Variante braucht"
+	"server.mediafiles.the-name-has-no-audio-which": "der Name hat keinen Ton in {language}, den diese Variante braucht",
+	"server.downloads.left-in-to-keep-seeding-remove": "In {name} belassen, um weiter zu seeden (Hängende und tote Torrents entfernen ist aus)"
 }

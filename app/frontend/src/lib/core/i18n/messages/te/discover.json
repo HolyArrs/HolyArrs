@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "జానర్లు",
 	"discover.searchFilters.genresNote": "చేర్చడానికి ఒకసారి నొక్కండి, మినహాయించడానికి మళ్లీ, తీసివేయడానికి మళ్లీ",
 	"discover.searchPlain.ratedRange": "రేటింగ్ {from} నుండి {to}",
-	"discover.searchPlain.ratedUpTo": "రేటింగ్ {n} వరకు"
+	"discover.searchPlain.ratedUpTo": "రేటింగ్ {n} వరకు",
+	"discover.calWindow.goToAlbum": "ఆల్బమ్‌కు వెళ్ళండి",
+	"discover.calWindow.goToShow": "షోకు వెళ్ళండి",
+	"discover.calWindow.goToMovie": "సినిమాకు వెళ్ళండి"
 }

@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "không thể xóa chủ sở hữu",
 	"server.accounts.you-cannot-delete-yourself": "bạn không thể tự xóa mình",
 	"server.requests.give-every-quality-you-added-a": "hãy đặt tên cho mỗi chất lượng bạn đã thêm",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "chất lượng giữ thành bản sao riêng cần thư mục hoặc chất lượng riêng, tách khỏi bản chính và các chất lượng khác được giữ riêng",
 	"server.requests.movies-and-shows-can-have-at": "phim lẻ và phim bộ mỗi loại có tối đa 8 chất lượng",
 	"server.requests.leave-at-least-one-quality-this": "hãy để lại ít nhất một chất lượng người này có thể chọn cho phim và một cho chương trình",
 	"server.discover.added-d-ago": "Đã thêm {n} ngày trước",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "không có ngôn ngữ trong tên; giả định là ngôn ngữ gốc",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "không có ngôn ngữ trong tên; giả định là ngôn ngữ gốc ({language}), không muốn",
 	"server.mediafiles.release-names-do-not-show-audio": "tên bản phát hành không cho thấy âm thanh {language}; tệp được kiểm tra sẽ quyết định khi nhập",
-	"server.mediafiles.the-name-has-no-audio-which": "tên không có âm thanh {language} mà Phiên bản này cần"
+	"server.mediafiles.the-name-has-no-audio-which": "tên không có âm thanh {language} mà Phiên bản này cần",
+	"server.downloads.left-in-to-keep-seeding-remove": "Giữ lại trong {name} để tiếp tục seed (Xóa torrent bị kẹt và chết đang tắt)"
 }

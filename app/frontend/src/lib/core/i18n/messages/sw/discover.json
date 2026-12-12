@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Aina",
 	"discover.searchFilters.genresNote": "Gusa mara moja kujumuisha, tena kuacha nje, tena kufuta",
 	"discover.searchPlain.ratedRange": "ukadiriaji {from} hadi {to}",
-	"discover.searchPlain.ratedUpTo": "ukadiriaji hadi {n}"
+	"discover.searchPlain.ratedUpTo": "ukadiriaji hadi {n}",
+	"discover.calWindow.goToAlbum": "Nenda kwenye albamu",
+	"discover.calWindow.goToShow": "Nenda kwenye kipindi",
+	"discover.calWindow.goToMovie": "Nenda kwenye filamu"
 }

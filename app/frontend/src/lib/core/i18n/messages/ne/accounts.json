@@ -137,7 +137,7 @@
 	"accounts.sso.on": "खुला",
 	"accounts.sso.off": "बन्द",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "क्लाइन्ट ID",
 	"accounts.sso.callback": "कलब्याक",
 	"accounts.sso.newPeople": "नयाँ व्यक्तिहरू",
 	"accounts.sso.mayJoin": "सामेल हुन सक्छन्",

@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Жанрови",
 	"discover.searchFilters.genresNote": "Допрете еднаш за вклучување, повторно за исклучување, повторно за чистење",
 	"discover.searchPlain.ratedRange": "оценка од {from} до {to}",
-	"discover.searchPlain.ratedUpTo": "оценка до {n}"
+	"discover.searchPlain.ratedUpTo": "оценка до {n}",
+	"discover.calWindow.goToAlbum": "Оди на албумот",
+	"discover.calWindow.goToShow": "Оди на серијата",
+	"discover.calWindow.goToMovie": "Оди на филмот"
 }

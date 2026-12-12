@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "உரிமையாளரை நீக்க முடியாது",
 	"server.accounts.you-cannot-delete-yourself": "உங்களை நீங்களே நீக்க முடியாது",
 	"server.requests.give-every-quality-you-added-a": "நீங்கள் சேர்த்த ஒவ்வொரு தரத்திற்கும் ஒரு பெயர் கொடுக்கவும்",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "தனி நகலாக வைக்கப்படும் தரத்துக்கு முதன்மை நகலிலிருந்தும் தனியாக வைக்கப்பட்ட மற்ற தரங்களிலிருந்தும் வேறான தனி கோப்புறை அல்லது தரம் தேவை",
 	"server.requests.movies-and-shows-can-have-at": "திரைப்படங்களுக்கும் தொடர்களுக்கும் தலா அதிகபட்சம் 8 தரங்கள் இருக்கலாம்",
 	"server.requests.leave-at-least-one-quality-this": "இந்த நபர் திரைப்படங்களுக்குத் தேர்வு செய்யக்கூடிய ஒரு தரத்தையும் தொடர்களுக்கு ஒன்றையும் விட்டு வையுங்கள்",
 	"server.discover.added-d-ago": "{n} நாள் முன் சேர்க்கப்பட்டது",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "பெயரில் மொழி இல்லை; மூல மொழி என்று கருதப்பட்டது",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "பெயரில் மொழி இல்லை; மூல மொழி ({language}) என்று கருதப்பட்டது, வேண்டாம்",
 	"server.mediafiles.release-names-do-not-show-audio": "வெளியீட்டுப் பெயர்கள் {language} ஆடியோவைக் காட்டவில்லை; இறக்குமதியின்போது சரிபார்த்த மீடியா முடிவு செய்யும்",
-	"server.mediafiles.the-name-has-no-audio-which": "இந்தப் பதிப்புக்குத் தேவையான {language} ஆடியோ பெயரில் இல்லை"
+	"server.mediafiles.the-name-has-no-audio-which": "இந்தப் பதிப்புக்குத் தேவையான {language} ஆடியோ பெயரில் இல்லை",
+	"server.downloads.left-in-to-keep-seeding-remove": "சீடிங் தொடர {name}-இல் விடப்பட்டது (முடங்கிய மற்றும் இறந்த டொரன்ட்களை அகற்று அணைக்கப்பட்டுள்ளது)"
 }

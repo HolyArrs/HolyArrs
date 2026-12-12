@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ägaren kan inte tas bort",
 	"server.accounts.you-cannot-delete-yourself": "du kan inte ta bort dig själv",
 	"server.requests.give-every-quality-you-added-a": "ge varje kvalitet du har lagt till ett namn",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "en kvalitet som behålls som egen kopia behöver en egen mapp eller kvalitet, skild från huvudkopian och de andra kvaliteterna som hålls isär",
 	"server.requests.movies-and-shows-can-have-at": "filmer och serier kan ha högst 8 kvaliteter var",
 	"server.requests.leave-at-least-one-quality-this": "lämna minst en kvalitet som den här personen kan välja för filmer och en för serier",
 	"server.discover.added-d-ago": "Tillagd för {n} d sedan",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "inget språk i namnet; originalspråket antas",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "inget språk i namnet; originalspråket ({language}) antas, inte önskat",
 	"server.mediafiles.release-names-do-not-show-audio": "releasenamn visar inte ljud på {language}; den granskade median avgör vid import",
-	"server.mediafiles.the-name-has-no-audio-which": "namnet har inget ljud på {language}, som den här versionen behöver"
+	"server.mediafiles.the-name-has-no-audio-which": "namnet har inget ljud på {language}, som den här versionen behöver",
+	"server.downloads.left-in-to-keep-seeding-remove": "Lämnad i {name} för att fortsätta seeda (Ta bort fastnade och döda torrenter är av)"
 }

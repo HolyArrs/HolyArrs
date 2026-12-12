@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Žanri",
 	"discover.searchFilters.genresNote": "Tapnite enkrat za vključitev, znova za izključitev, znova za počistitev",
 	"discover.searchPlain.ratedRange": "ocena od {from} do {to}",
-	"discover.searchPlain.ratedUpTo": "ocena do {n}"
+	"discover.searchPlain.ratedUpTo": "ocena do {n}",
+	"discover.calWindow.goToAlbum": "Pojdi na album",
+	"discover.calWindow.goToShow": "Pojdi na serijo",
+	"discover.calWindow.goToMovie": "Pojdi na film"
 }

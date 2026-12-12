@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "sen idioma no nome; asúmese o idioma orixinal",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "sen idioma no nome; asúmese o idioma orixinal ({language}), non desexado",
 	"server.mediafiles.release-names-do-not-show-audio": "os nomes de lanzamento non amosan audio en {language}; o contido inspeccionado decide ao importar",
-	"server.mediafiles.the-name-has-no-audio-which": "o nome non ten audio en {language}, que esta Versión precisa"
+	"server.mediafiles.the-name-has-no-audio-which": "o nome non ten audio en {language}, que esta Versión precisa",
+	"server.downloads.left-in-to-keep-seeding-remove": "Deixado en {name} para seguir compartindo (Quitar torrents atascados e mortos está desactivado)"
 }

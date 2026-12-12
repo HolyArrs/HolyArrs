@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "வகைகள்",
 	"discover.searchFilters.genresNote": "சேர்க்க ஒருமுறை தட்டவும், விலக்க மீண்டும், அழிக்க மீண்டும்",
 	"discover.searchPlain.ratedRange": "மதிப்பீடு {from} முதல் {to} வரை",
-	"discover.searchPlain.ratedUpTo": "மதிப்பீடு {n} வரை"
+	"discover.searchPlain.ratedUpTo": "மதிப்பீடு {n} வரை",
+	"discover.calWindow.goToAlbum": "ஆல்பத்துக்குச் செல்",
+	"discover.calWindow.goToShow": "தொடருக்குச் செல்",
+	"discover.calWindow.goToMovie": "திரைப்படத்துக்குச் செல்"
 }

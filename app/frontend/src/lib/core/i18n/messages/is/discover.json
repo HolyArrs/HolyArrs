@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Tegundir",
 	"discover.searchFilters.genresNote": "Ýttu einu sinni til að taka með, aftur til að sleppa, aftur til að hreinsa",
 	"discover.searchPlain.ratedRange": "einkunn {from} til {to}",
-	"discover.searchPlain.ratedUpTo": "einkunn allt að {n}"
+	"discover.searchPlain.ratedUpTo": "einkunn allt að {n}",
+	"discover.calWindow.goToAlbum": "Fara í plötu",
+	"discover.calWindow.goToShow": "Fara í þátt",
+	"discover.calWindow.goToMovie": "Fara í kvikmynd"
 }

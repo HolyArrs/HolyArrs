@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Genres",
 	"discover.searchFilters.genresNote": "Tapiwch unwaith i gynnwys, eto i adael allan, eto i glirio",
 	"discover.searchPlain.ratedRange": "sgôr {from} i {to}",
-	"discover.searchPlain.ratedUpTo": "sgôr hyd at {n}"
+	"discover.searchPlain.ratedUpTo": "sgôr hyd at {n}",
+	"discover.calWindow.goToAlbum": "Mynd i'r albwm",
+	"discover.calWindow.goToShow": "Mynd i'r gyfres",
+	"discover.calWindow.goToMovie": "Mynd i'r ffilm"
 }

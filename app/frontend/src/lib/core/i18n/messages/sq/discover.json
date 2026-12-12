@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Zhanre",
 	"discover.searchFilters.genresNote": "Prekni një herë për ta përfshirë, sërish për ta përjashtuar, sërish për ta pastruar",
 	"discover.searchPlain.ratedRange": "vlerësuar nga {from} deri {to}",
-	"discover.searchPlain.ratedUpTo": "vlerësuar deri në {n}"
+	"discover.searchPlain.ratedUpTo": "vlerësuar deri në {n}",
+	"discover.calWindow.goToAlbum": "Shko te albumi",
+	"discover.calWindow.goToShow": "Shko te seriali",
+	"discover.calWindow.goToMovie": "Shko te filmi"
 }

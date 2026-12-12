@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "គ្មានភាសាក្នុងឈ្មោះ; សន្មតថាជាភាសាដើម",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "គ្មានភាសាក្នុងឈ្មោះ; សន្មតថាជាភាសាដើម ({language}) ដែលមិនចង់បាន",
 	"server.mediafiles.release-names-do-not-show-audio": "ឈ្មោះ Release មិនបង្ហាញសំឡេង {language}; មេឌៀដែលបានពិនិត្យសម្រេចពេលនាំចូល",
-	"server.mediafiles.the-name-has-no-audio-which": "ឈ្មោះគ្មានសំឡេង {language} ដែល Version នេះត្រូវការ"
+	"server.mediafiles.the-name-has-no-audio-which": "ឈ្មោះគ្មានសំឡេង {language} ដែល Version នេះត្រូវការ",
+	"server.downloads.left-in-to-keep-seeding-remove": "ទុកក្នុង {name} ដើម្បីបន្ត seed (ដកតូរ៉េនដែលជាប់គាំង និងស្លាប់ ត្រូវបានបិទ)"
 }

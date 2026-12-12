@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "անվանման մեջ լեզու չկա. ենթադրվել է բնօրինակ լեզուն",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "անվանման մեջ լեզու չկա. ենթադրվել է բնօրինակ լեզուն ({language}), անցանկալի",
 	"server.mediafiles.release-names-do-not-show-audio": "թողարկումների անունները {language} ձայն ցույց չեն տալիս. ներմուծելիս որոշում է ստուգված մեդիան",
-	"server.mediafiles.the-name-has-no-audio-which": "անվանման մեջ չկա {language} ձայն, որն անհրաժեշտ է այս Տարբերակին"
+	"server.mediafiles.the-name-has-no-audio-which": "անվանման մեջ չկա {language} ձայն, որն անհրաժեշտ է այս Տարբերակին",
+	"server.downloads.left-in-to-keep-seeding-remove": "Թողնվել է {name}-ում՝ բաշխումը շարունակելու համար (Կանգնած և մեռած թորենթների հեռացումն անջատված է)"
 }

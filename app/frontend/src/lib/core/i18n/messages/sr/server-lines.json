@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "власник не може да се обрише",
 	"server.accounts.you-cannot-delete-yourself": "не можете да обришете себе",
 	"server.requests.give-every-quality-you-added-a": "дај назив сваком квалитету који си додао",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "квалитет задржан као засебна копија треба сопствену фасциклу или квалитет, одвојено од главне копије и осталих засебно задржаних квалитета",
 	"server.requests.movies-and-shows-can-have-at": "филмови и серије могу имати највише по 8 квалитета",
 	"server.requests.leave-at-least-one-quality-this": "ostavi bar jedan kvalitet koji ova osoba može da izabere za filmove i jedan za serije",
 	"server.discover.added-d-ago": "Додато пре {n} д",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "нема језика у називу; претпостављен изворни језик",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "нема језика у називу; претпостављен изворни језик ({language}), није жељен",
 	"server.mediafiles.release-names-do-not-show-audio": "називи издања не приказују звук на језику {language}; прегледани медији одлучују при увозу",
-	"server.mediafiles.the-name-has-no-audio-which": "назив нема звук на језику {language}, који ова Верзија тражи"
+	"server.mediafiles.the-name-has-no-audio-which": "назив нема звук на језику {language}, који ова Верзија тражи",
+	"server.downloads.left-in-to-keep-seeding-remove": "Остављено у {name} ради даљег сидовања (Уклони заглављене и мртве торенте је искључено)"
 }

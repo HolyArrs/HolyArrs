@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "a tulajdonos nem törölhető",
 	"server.accounts.you-cannot-delete-yourself": "saját magadat nem törölheted",
 	"server.requests.give-every-quality-you-added-a": "adjon nevet minden hozzáadott minőségnek",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "a külön példányként megtartott minőséghez saját mappa vagy minőség kell, a fő példánytól és a többi külön megtartott minőségtől elkülönítve",
 	"server.requests.movies-and-shows-can-have-at": "a filmekhez és a sorozatokhoz egyenként legfeljebb 8 minőség tartozhat",
 	"server.requests.leave-at-least-one-quality-this": "hagyj legalább egy minőséget, amelyet ez a személy választhat filmekhez, és egyet sorozatokhoz",
 	"server.discover.added-d-ago": "{n} napja hozzáadva",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "nincs nyelv a névben; az eredeti nyelvet feltételezzük",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nincs nyelv a névben; az eredeti nyelvet ({language}) feltételezzük, ami nem kívánt",
 	"server.mediafiles.release-names-do-not-show-audio": "a kiadásnevek nem mutatnak hangot ezen a nyelven: {language}; importáláskor a vizsgált média dönt",
-	"server.mediafiles.the-name-has-no-audio-which": "a névben nincs hang ezen a nyelven: {language}, pedig ez a Változat igényli"
+	"server.mediafiles.the-name-has-no-audio-which": "a névben nincs hang ezen a nyelven: {language}, pedig ez a Változat igényli",
+	"server.downloads.left-in-to-keep-seeding-remove": "A(z) {name} kliensben maradt a további seedeléshez (Az Elakadt és halott torrentek eltávolítása ki van kapcsolva)"
 }

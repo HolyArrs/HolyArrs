@@ -185,3 +185,61 @@ func seasonText(eps []metadata.DetailEpisode, texts map[int]metadata.TitleText) 
 	}
 	return out
 }
+
+// localNames gives Library movies' and shows' names in the asking page's
+// language from their kept texts, for lists that read names straight from
+// the titles table (Home, Calendar). A title with the user's own name, or
+// without kept text, is left out and keeps its name.
+func (h *Handlers) localNames(r *http.Request, ids []int64) map[int64]string {
+	lang := metadata.TextLanguage(r)
+	if lang == "en" || h.Metadata == nil || len(ids) == 0 {
+		return nil
+	}
+	texter, ok := metadata.TexterFor(r.Context(), h.Metadata)
+	if !ok {
+		return nil
+	}
+	refOf := map[int64][2]string{}
+	var refs [][2]string
+	db := h.Store.Read()
+	for len(ids) > 0 {
+		chunk := ids[:min(len(ids), 500)]
+		ids = ids[len(chunk):]
+		args := make([]any, len(chunk))
+		for i, id := range chunk {
+			args[i] = id
+		}
+		q, err := db.QueryContext(r.Context(), `SELECT id, kind, COALESCE(CAST(json_extract(source_ids, '$.tmdb') AS TEXT), '') FROM titles
+			WHERE custom_name IS NULL AND kind IN ('movie', 'show') AND id IN (?`+strings.Repeat(", ?", len(chunk)-1)+`)`, args...)
+		if err != nil {
+			return nil
+		}
+		for q.Next() {
+			var id int64
+			var kind, tmdb string
+			if q.Scan(&id, &kind, &tmdb) == nil && tmdb != "" {
+				refOf[id] = [2]string{kind, tmdb}
+				refs = append(refs, refOf[id])
+			}
+		}
+		_ = q.Close()
+	}
+	var texts map[[2]string]metadata.TitleText
+	if bt, ok := texter.(metadata.BatchTexter); ok {
+		texts = bt.KeptTexts(r.Context(), refs, lang)
+	} else {
+		texts = map[[2]string]metadata.TitleText{}
+		for _, ref := range refs {
+			if x, ok := texter.KeptText(r.Context(), ref[0], ref[1], lang); ok {
+				texts[ref] = x
+			}
+		}
+	}
+	out := map[int64]string{}
+	for id, ref := range refOf {
+		if n := texts[ref].Name; n != "" {
+			out[id] = n
+		}
+	}
+	return out
+}

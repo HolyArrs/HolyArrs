@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Žanrai",
 	"discover.searchFilters.genresNote": "Bakstelėkite kartą įtraukti, dar kartą – praleisti, dar kartą – išvalyti",
 	"discover.searchPlain.ratedRange": "įvertinimas nuo {from} iki {to}",
-	"discover.searchPlain.ratedUpTo": "įvertinimas iki {n}"
+	"discover.searchPlain.ratedUpTo": "įvertinimas iki {n}",
+	"discover.calWindow.goToAlbum": "Eiti į albumą",
+	"discover.calWindow.goToShow": "Eiti į serialą",
+	"discover.calWindow.goToMovie": "Eiti į filmą"
 }

@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "dim iaith yn yr enw; tybiwyd yr iaith wreiddiol",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "dim iaith yn yr enw; tybiwyd yr iaith wreiddiol ({language}), dim eisiau",
 	"server.mediafiles.release-names-do-not-show-audio": "nid yw enwau rhyddhau yn dangos sain {language}; y cyfryngau a archwilir sy'n penderfynu wrth fewnforio",
-	"server.mediafiles.the-name-has-no-audio-which": "nid oes sain {language} yn yr enw, sydd ei hangen ar y Fersiwn hon"
+	"server.mediafiles.the-name-has-no-audio-which": "nid oes sain {language} yn yr enw, sydd ei hangen ar y Fersiwn hon",
+	"server.downloads.left-in-to-keep-seeding-remove": "Wedi'i adael yn {name} i barhau i hadu (Mae Tynnu torrents sydd wedi aros a marw i ffwrdd)"
 }

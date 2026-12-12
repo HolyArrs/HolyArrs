@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ਸ਼ੈਲੀਆਂ",
 	"discover.searchFilters.genresNote": "ਸ਼ਾਮਲ ਕਰਨ ਲਈ ਇੱਕ ਵਾਰ ਟੈਪ ਕਰੋ, ਬਾਹਰ ਰੱਖਣ ਲਈ ਫਿਰ, ਸਾਫ਼ ਕਰਨ ਲਈ ਫਿਰ",
 	"discover.searchPlain.ratedRange": "ਰੇਟਿੰਗ {from} ਤੋਂ {to}",
-	"discover.searchPlain.ratedUpTo": "ਰੇਟਿੰਗ {n} ਤੱਕ"
+	"discover.searchPlain.ratedUpTo": "ਰੇਟਿੰਗ {n} ਤੱਕ",
+	"discover.calWindow.goToAlbum": "ਐਲਬਮ 'ਤੇ ਜਾਓ",
+	"discover.calWindow.goToShow": "ਸ਼ੋਅ 'ਤੇ ਜਾਓ",
+	"discover.calWindow.goToMovie": "ਫ਼ਿਲਮ 'ਤੇ ਜਾਓ"
 }

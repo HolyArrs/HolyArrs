@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "pemilik tidak boleh dipadam",
 	"server.accounts.you-cannot-delete-yourself": "anda tidak boleh memadam diri sendiri",
 	"server.requests.give-every-quality-you-added-a": "berikan nama kepada setiap kualiti yang anda tambah",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "kualiti yang disimpan sebagai salinan tersendiri memerlukan folder atau kualiti sendiri, berasingan daripada salinan utama dan kualiti lain yang disimpan berasingan",
 	"server.requests.movies-and-shows-can-have-at": "filem dan rancangan masing-masing boleh mempunyai paling banyak 8 kualiti",
 	"server.requests.leave-at-least-one-quality-this": "tinggalkan sekurang-kurangnya satu kualiti yang boleh dipilih oleh orang ini untuk filem dan satu untuk rancangan",
 	"server.discover.added-d-ago": "Ditambah {n} hari lalu",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "tiada bahasa dalam nama; bahasa asal diandaikan",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "tiada bahasa dalam nama; bahasa asal ({language}) diandaikan, tidak dikehendaki",
 	"server.mediafiles.release-names-do-not-show-audio": "nama keluaran tidak menunjukkan audio {language}; media yang disemak menentukan semasa import",
-	"server.mediafiles.the-name-has-no-audio-which": "nama tiada audio {language}, yang diperlukan oleh Versi ini"
+	"server.mediafiles.the-name-has-no-audio-which": "nama tiada audio {language}, yang diperlukan oleh Versi ini",
+	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan dalam {name} untuk terus seeding (Buang torrent tersekat dan mati dimatikan)"
 }

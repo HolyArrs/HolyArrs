@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "పేరులో భాష లేదు; అసలు భాషగా భావించబడింది",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "పేరులో భాష లేదు; అసలు భాష ({language})గా భావించబడింది, అది వద్దు",
 	"server.mediafiles.release-names-do-not-show-audio": "విడుదల పేర్లు {language} ఆడియోను చూపవు; దిగుమతి సమయంలో తనిఖీ చేసిన మీడియా నిర్ణయిస్తుంది",
-	"server.mediafiles.the-name-has-no-audio-which": "ఈ వెర్షన్‌కు కావాల్సిన {language} ఆడియో పేరులో లేదు"
+	"server.mediafiles.the-name-has-no-audio-which": "ఈ వెర్షన్‌కు కావాల్సిన {language} ఆడియో పేరులో లేదు",
+	"server.downloads.left-in-to-keep-seeding-remove": "సీడింగ్ కొనసాగించడానికి {name}లో ఉంచబడింది (నిలిచిపోయిన మరియు చనిపోయిన టొరెంట్‌లను తీసివేయి ఆఫ్‌లో ఉంది)"
 }

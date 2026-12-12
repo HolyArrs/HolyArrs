@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "v imenu ni jezika; predpostavljen izvirni jezik",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "v imenu ni jezika; predpostavljen izvirni jezik ({language}), ni zaželen",
 	"server.mediafiles.release-names-do-not-show-audio": "imena izdaj ne kažejo zvoka v jeziku {language}; ob uvozu odloči pregledani medij",
-	"server.mediafiles.the-name-has-no-audio-which": "ime nima zvoka v jeziku {language}, ki ga ta različica potrebuje"
+	"server.mediafiles.the-name-has-no-audio-which": "ime nima zvoka v jeziku {language}, ki ga ta različica potrebuje",
+	"server.downloads.left-in-to-keep-seeding-remove": "Puščeno v {name} za nadaljnje sejanje (Odstrani zastale in mrtve torrente je izklopljeno)"
 }

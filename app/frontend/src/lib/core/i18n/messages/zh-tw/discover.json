@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "類型",
 	"discover.searchFilters.genresNote": "點一下包含,再點排除,再點清除",
 	"discover.searchPlain.ratedRange": "評分 {from} 至 {to}",
-	"discover.searchPlain.ratedUpTo": "評分不超過 {n}"
+	"discover.searchPlain.ratedUpTo": "評分不超過 {n}",
+	"discover.calWindow.goToAlbum": "前往專輯",
+	"discover.calWindow.goToShow": "前往節目",
+	"discover.calWindow.goToMovie": "前往電影"
 }

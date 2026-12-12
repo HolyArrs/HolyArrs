@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "el propietario no se puede eliminar",
 	"server.accounts.you-cannot-delete-yourself": "no puedes eliminarte a ti mismo",
 	"server.requests.give-every-quality-you-added-a": "ponle un nombre a cada calidad que has añadido",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "una calidad conservada como copia propia necesita su propia carpeta o calidad, aparte de la copia principal y de las demás calidades conservadas aparte",
 	"server.requests.movies-and-shows-can-have-at": "las películas y las series pueden tener como máximo 8 calidades cada una",
 	"server.requests.leave-at-least-one-quality-this": "deja al menos una calidad que esta persona pueda elegir para películas y una para series",
 	"server.discover.added-d-ago": "Añadido hace {n} d",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "sin idioma en el nombre; se asume el idioma original",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "sin idioma en el nombre; se asume el idioma original ({language}), no deseado",
 	"server.mediafiles.release-names-do-not-show-audio": "los nombres de lanzamiento no muestran audio en {language}; el contenido inspeccionado decide al importar",
-	"server.mediafiles.the-name-has-no-audio-which": "el nombre no tiene audio en {language}, que esta Versión necesita"
+	"server.mediafiles.the-name-has-no-audio-which": "el nombre no tiene audio en {language}, que esta Versión necesita",
+	"server.downloads.left-in-to-keep-seeding-remove": "Se deja en {name} para seguir compartiendo (Quitar torrents atascados y muertos está desactivado)"
 }

@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "nema jezika u nazivu; pretpostavljen originalni jezik",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nema jezika u nazivu; pretpostavljen originalni jezik ({language}), nije željen",
 	"server.mediafiles.release-names-do-not-show-audio": "nazivi izdanja ne prikazuju zvuk na jeziku {language}; pregledani mediji odlučuju pri uvozu",
-	"server.mediafiles.the-name-has-no-audio-which": "naziv nema zvuk na jeziku {language}, koji ova verzija treba"
+	"server.mediafiles.the-name-has-no-audio-which": "naziv nema zvuk na jeziku {language}, koji ova verzija treba",
+	"server.downloads.left-in-to-keep-seeding-remove": "Ostavljeno u {name} radi daljeg seedanja (Ukloni zastale i mrtve torente je isključeno)"
 }

@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "владельца удалить нельзя",
 	"server.accounts.you-cannot-delete-yourself": "нельзя удалить себя",
 	"server.requests.give-every-quality-you-added-a": "дайте название каждому добавленному качеству",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "качеству, хранимому как отдельная копия, нужна своя папка или своё качество, отдельно от основной копии и других отдельно хранимых качеств",
 	"server.requests.movies-and-shows-can-have-at": "у фильмов и у сериалов может быть не больше 8 качеств",
 	"server.requests.leave-at-least-one-quality-this": "оставьте хотя бы одно качество, которое этот человек может выбрать для фильмов, и одно для сериалов",
 	"server.discover.added-d-ago": "Добавлено {n} дн. назад",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "в названии нет языка; принят язык оригинала",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "в названии нет языка; принят язык оригинала ({language}), он не нужен",
 	"server.mediafiles.release-names-do-not-show-audio": "названия релизов не показывают звук на языке {language}; при импорте решает проверка файла",
-	"server.mediafiles.the-name-has-no-audio-which": "в названии нет звука на языке {language}, который нужен этому варианту"
+	"server.mediafiles.the-name-has-no-audio-which": "в названии нет звука на языке {language}, который нужен этому варианту",
+	"server.downloads.left-in-to-keep-seeding-remove": "Оставлено в {name} для продолжения раздачи (Удалять зависшие и мёртвые торренты выключено)"
 }

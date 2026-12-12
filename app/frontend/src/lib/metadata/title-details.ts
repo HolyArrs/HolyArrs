@@ -2,6 +2,7 @@ import { ApiError } from '../core/api.ts';
 import { detailPath } from '../core/paths.ts';
 import { shownScore } from '../core/rating.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
+import { serverWords } from '../core/i18n/server-words.ts';
 import type { AskBrief, Hide, LookupMovie, LookupShow, TitleView } from '../core/types.ts';
 
 /** A movie lookup in the Library also says which request lines its copies answer ("main" for the plain copy). */
@@ -194,7 +195,7 @@ export function metaLine(d: Pick<TitleDetails, 'kind' | 'year' | 'runtime' | 'ge
 	else out.push(t('metadata.details.movie'));
 	if (d.runtime) out.push(d.runtime >= 60 ? `${Math.floor(d.runtime / 60)}h ${d.runtime % 60 ? `${d.runtime % 60}m` : ''}`.trim() : `${d.runtime}m`);
 	if (d.network) out.push(d.network);
-	return [...out, ...d.genres.slice(0, 3)];
+	return [...out, ...d.genres.slice(0, 3).map((g) => serverWords(g))];
 }
 
 export function installHeroPrefetch(preload: (backdrop: string | null | undefined) => void): () => void {

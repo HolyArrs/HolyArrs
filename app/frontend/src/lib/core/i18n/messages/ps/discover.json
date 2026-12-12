@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ژانرونه",
 	"discover.searchFilters.genresNote": "یو ځل ټک وهئ چې شامل شي، بیا چې پرېښودل شي، بیا چې پاک شي",
 	"discover.searchPlain.ratedRange": "درجه له {from} تر {to}",
-	"discover.searchPlain.ratedUpTo": "درجه تر {n} پورې"
+	"discover.searchPlain.ratedUpTo": "درجه تر {n} پورې",
+	"discover.calWindow.goToAlbum": "البم ته لاړ شئ",
+	"discover.calWindow.goToShow": "خپرونې ته لاړ شئ",
+	"discover.calWindow.goToMovie": "فلم ته لاړ شئ"
 }

@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "विधाहरू",
 	"discover.searchFilters.genresNote": "समावेश गर्न एक पटक, बाहिर राख्न फेरि, खाली गर्न फेरि थिच्नुहोस्",
 	"discover.searchPlain.ratedRange": "{from} देखि {to} रेटिङ",
-	"discover.searchPlain.ratedUpTo": "{n} सम्म रेटिङ"
+	"discover.searchPlain.ratedUpTo": "{n} सम्म रेटिङ",
+	"discover.calWindow.goToAlbum": "एल्बममा जानुहोस्",
+	"discover.calWindow.goToShow": "शोमा जानुहोस्",
+	"discover.calWindow.goToMovie": "चलचित्रमा जानुहोस्"
 }

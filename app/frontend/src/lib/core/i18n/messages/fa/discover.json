@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ژانرها",
 	"discover.searchFilters.genresNote": "یک بار بزنید تا اضافه شود، دوباره تا حذف شود، دوباره تا پاک شود",
 	"discover.searchPlain.ratedRange": "امتیاز {from} تا {to}",
-	"discover.searchPlain.ratedUpTo": "امتیاز تا {n}"
+	"discover.searchPlain.ratedUpTo": "امتیاز تا {n}",
+	"discover.calWindow.goToAlbum": "رفتن به آلبوم",
+	"discover.calWindow.goToShow": "رفتن به سریال",
+	"discover.calWindow.goToMovie": "رفتن به فیلم"
 }

@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Gèneres",
 	"discover.searchFilters.genresNote": "Toca un cop per incloure, un altre per excloure i un altre per esborrar",
 	"discover.searchPlain.ratedRange": "valorades de {from} a {to}",
-	"discover.searchPlain.ratedUpTo": "valorades fins a {n}"
+	"discover.searchPlain.ratedUpTo": "valorades fins a {n}",
+	"discover.calWindow.goToAlbum": "Ves a l'àlbum",
+	"discover.calWindow.goToShow": "Ves a la sèrie",
+	"discover.calWindow.goToMovie": "Ves a la pel·lícula"
 }

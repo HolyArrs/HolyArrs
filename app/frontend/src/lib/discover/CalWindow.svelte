@@ -87,7 +87,7 @@
 		</div>
 		{#snippet footer()}
 			{#if canManage && wanted.length}<Button icon="search" busy={searching} onclick={search} data-testid="cal-search">{t('discover.calWindow.searchNow')}</Button>{/if}
-			<Button variant="primary" href={page}>Go to {e.kind === 'album' ? 'album' : e.kind === 'episode' ? 'show' : 'movie'}</Button>
+			<Button variant="primary" href={page}>{e.kind === 'album' ? t('discover.calWindow.goToAlbum') : e.kind === 'episode' ? t('discover.calWindow.goToShow') : t('discover.calWindow.goToMovie')}</Button>
 			<Button onclick={() => (open = false)}>{t('discover.calWindow.close')}</Button>
 		{/snippet}
 </Sheet>

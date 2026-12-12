@@ -5,7 +5,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { episodeWord, hasFile, kindHint, kindIcon, makeReport, noteMax, partWords, reportKinds, type ReportKind, type ReportView } from './reports.ts';
-	import { seasonName } from '#lib/shows/index.ts';
+	import { shownSeasonName } from '#lib/shows/index.ts';
 	import { untrack } from 'svelte';
 	import { fade } from 'svelte/transition';
 	import { api, message } from '#lib/core/api.ts';
@@ -144,7 +144,7 @@
 						<span>{t('requests.reportSheet.season')}</span>
 						<select bind:value={pickSeason} onchange={seasonPicked}>
 							<option value="">{t('requests.reportSheet.wholeShow')}</option>
-							{#each seasons as s (s.number)}<option value={String(s.number)}>{s.name || seasonName(s.number)}</option>{/each}
+							{#each seasons as s (s.number)}<option value={String(s.number)}>{shownSeasonName(s.number, s.name)}</option>{/each}
 						</select>
 					</label>
 					{#if pickSeason !== ''}

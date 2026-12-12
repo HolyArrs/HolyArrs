@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Төрлүүд",
 	"discover.searchFilters.genresNote": "Нэг дарвал оруулна, дахин дарвал хасна, дахин дарвал цэвэрлэнэ",
 	"discover.searchPlain.ratedRange": "үнэлгээ {from}-с {to}",
-	"discover.searchPlain.ratedUpTo": "үнэлгээ {n} хүртэл"
+	"discover.searchPlain.ratedUpTo": "үнэлгээ {n} хүртэл",
+	"discover.calWindow.goToAlbum": "Цомог руу очих",
+	"discover.calWindow.goToShow": "Цуврал руу очих",
+	"discover.calWindow.goToMovie": "Кино руу очих"
 }

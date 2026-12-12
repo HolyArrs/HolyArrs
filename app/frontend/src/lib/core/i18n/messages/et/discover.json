@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Žanrid",
 	"discover.searchFilters.genresNote": "Puuduta kord lisamiseks, uuesti välja jätmiseks, uuesti tühjendamiseks",
 	"discover.searchPlain.ratedRange": "hinnang {from} kuni {to}",
-	"discover.searchPlain.ratedUpTo": "hinnang kuni {n}"
+	"discover.searchPlain.ratedUpTo": "hinnang kuni {n}",
+	"discover.calWindow.goToAlbum": "Mine albumi juurde",
+	"discover.calWindow.goToShow": "Mine sarja juurde",
+	"discover.calWindow.goToMovie": "Mine filmi juurde"
 }

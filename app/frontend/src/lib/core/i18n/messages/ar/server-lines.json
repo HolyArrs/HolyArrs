@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "لا يمكن حذف المالك",
 	"server.accounts.you-cannot-delete-yourself": "لا يمكنك حذف نفسك",
 	"server.requests.give-every-quality-you-added-a": "أعطِ كل جودة أضفتها اسمًا",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "الجودة المحتفظ بها كنسخة مستقلة تحتاج إلى مجلد أو جودة خاصة بها، بمعزل عن النسخة الرئيسية والجودات الأخرى المحتفظ بها بشكل منفصل",
 	"server.requests.movies-and-shows-can-have-at": "يمكن أن يكون للأفلام وللمسلسلات 8 جودات على الأكثر لكل منهما",
 	"server.requests.leave-at-least-one-quality-this": "اترك جودة واحدة على الأقل يمكن لهذا الشخص اختيارها للأفلام وواحدة للمسلسلات",
 	"server.discover.added-d-ago": "أُضيف قبل {n} يوم",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "لا لغة في الاسم؛ افتُرضت اللغة الأصلية",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "لا لغة في الاسم؛ افتُرضت اللغة الأصلية ({language})، وهي غير مطلوبة",
 	"server.mediafiles.release-names-do-not-show-audio": "أسماء الإصدارات لا تُظهر صوت {language}؛ تحسم الوسائط المفحوصة الأمر عند الاستيراد",
-	"server.mediafiles.the-name-has-no-audio-which": "الاسم لا يتضمن صوت {language} الذي تحتاجه هذه النسخة"
+	"server.mediafiles.the-name-has-no-audio-which": "الاسم لا يتضمن صوت {language} الذي تحتاجه هذه النسخة",
+	"server.downloads.left-in-to-keep-seeding-remove": "تُرك في {name} لمواصلة البذر (إزالة التورنتات المتوقفة والميتة معطّل)"
 }

@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Жанрлар",
 	"discover.searchFilters.genresNote": "Қосу үшін бір рет, шығару үшін тағы бір рет, тазалау үшін тағы бір рет басыңыз",
 	"discover.searchPlain.ratedRange": "рейтингі {from}–{to}",
-	"discover.searchPlain.ratedUpTo": "рейтингі {n} дейін"
+	"discover.searchPlain.ratedUpTo": "рейтингі {n} дейін",
+	"discover.calWindow.goToAlbum": "Альбомға өту",
+	"discover.calWindow.goToShow": "Сериалға өту",
+	"discover.calWindow.goToMovie": "Фильмге өту"
 }
