@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
-	// The Status page body: four tabs of plates (Status, Jobs, Updates, About).
+	// The Status page body: tabs of plates (Status, Jobs, Logs, Updates, Support, About).
 	import '#lib/ui/plate.css';
 	import AdminLinkButton from '#lib/ui/AdminLinkButton.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -9,6 +9,7 @@
 	import PartsRail from './PartsRail.svelte';
 	import RunsTimeline from './RunsTimeline.svelte';
 	import WhyNote from './WhyNote.svelte';
+	import LogsView from './LogsView.svelte';
 	import { supportLinks } from './support-links.ts';
 	import { nextRun, until } from './schedules.ts';
 	import type { Health } from './types.ts';
@@ -30,6 +31,7 @@
 	const tabs = $derived([
 		{ id: 'parts', label: t('health.sections.tabStatus') },
 		{ id: 'jobs', label: t('health.sections.tabJobs') },
+		...(session.can('users') ? [{ id: 'logs', label: t('health.sections.tabLogs') }] : []),
 		{ id: 'updates', label: t('health.sections.tabUpdates') },
 		{ id: 'support', label: t('health.sections.tabSupport') },
 		{ id: 'about', label: t('health.sections.tabAbout') }
@@ -282,6 +284,8 @@
 			</table>
 			{/if}
 		</section>
+	{:else if tab === 'logs'}
+		<LogsView />
 	{:else if tab === 'updates'}
 		{#if updFailed && !upd}
 			<section class="st-plate" aria-labelledby="s-upd">

@@ -1,13 +1,13 @@
 <script lang="ts">
+	// The Status page's Logs tab: what gets written, and the lines to read or download.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
-	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import AdminLinkButton from '#lib/ui/AdminLinkButton.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { emptyFilter, levelTone, levelWord, logQuery, pageWords, type LogFilter, type LogPage } from '#lib/health/index.ts';
+	import { emptyFilter, levelTone, levelWord, logQuery, pageWords, type LogFilter, type LogPage } from './logs.ts';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
@@ -91,13 +91,8 @@
 	});
 </script>
 
-<svelte:head><title>{t('settings.logs.title')} · HolyArrs</title></svelte:head>
-
-<PageHeader title={t('settings.logs.title')}>
-	{#snippet actions()}
-		<AdminLinkButton href={to(`/api/v1/logs/download`)} download>{t('settings.logs.download')}</AdminLinkButton>
-	{/snippet}
-</PageHeader>
+<div class="settings-content logs-view" data-testid="status-logs">
+<div class="dl"><AdminLinkButton href={to(`/api/v1/logs/download`)} download>{t('settings.logs.download')}</AdminLinkButton></div>
 
 <SettingsCard title={t('settings.logs.writeTitle')}>
 	<div class="field">
@@ -169,8 +164,11 @@
 		</SettingsCard>
 	</div>
 {/if}
+</div>
 
 <style>
+	.logs-view { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+	.dl { display: flex; justify-content: flex-end; }
 	/* Filters: one row, small labels above each control, buttons at the end. */
 	.filters { padding: 14px 18px !important; }
 	.row-fields { display: grid; grid-template-columns: 190px minmax(0, 1fr) 160px 160px auto; gap: 12px; align-items: end; }
