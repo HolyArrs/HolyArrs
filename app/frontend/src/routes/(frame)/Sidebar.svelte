@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import Icon from '#lib/ui/Icon.svelte';
 	import SidebarItem from './SidebarItem.svelte';
 	import type { NavItem, NavSection } from './nav.ts';
 	import type { Snippet } from 'svelte';
@@ -40,14 +39,9 @@
 		footer?: Snippet;
 		/** The list a row's red dot opens. */
 		dotPanel?: Snippet<[() => void]>;
-		/** Settings: one row per section, only the open section shows its pages, so the menu never scrolls. */
+		/** Settings: small section headings with every page shown under them, in tighter rows. */
 		accordion?: boolean;
 	} = $props();
-
-	// The open section follows the page you are on; clicking another section opens it and closes this one.
-	const hereSection = $derived(sections.find((s) => s.items.some((i) => i.href === currentHref))?.id ?? null);
-	let openId = $state<string | null>(null);
-	$effect(() => { openId = hereSection; });
 
 	let list = $state<HTMLElement>();
 	let pill = $state<{ top: number; height: number; on: boolean; still: boolean }>({ top: 0, height: 0, on: false, still: true });
@@ -97,14 +91,11 @@
 			{#each sections as s (s.id)}
 				<div class="section" class:acc={accordion}>
 					{#if accordion}
-						<button type="button" class="acc-row" class:open={openId === s.id} id="{id}-sec-{s.id}" aria-expanded={openId === s.id} aria-controls="{id}-list-{s.id}" aria-label={collapsed ? (s.label ?? undefined) : undefined} data-testid="settings-menu-section" onclick={() => (openId = openId === s.id ? null : s.id)}>
-							{#if s.icon}<span class="ic"><Icon name={s.icon} size={19} /></span>{/if}
+						<div class="acc-row" id="{id}-sec-{s.id}" title={collapsed ? (s.label ?? undefined) : undefined} data-testid="settings-menu-section">
 							<span class="label">{s.label}</span>
-							{#if s.items.some((i) => i.dot) && openId !== s.id}<span class="flag" aria-hidden="true"></span>{/if}
-							<span class="chev" aria-hidden="true"><Icon name={openId === s.id ? 'chevronUp' : 'chevronDown'} size={14} /></span>
-						</button>
+							{#if s.items.some((i) => i.dot)}<span class="flag" aria-hidden="true"></span>{/if}
+						</div>
 					{:else if s.label}<div class="sec" id="{id}-sec-{s.id}"><span class="t">{s.label}</span><span class="div" aria-hidden="true"></span></div>{/if}
-					{#if !accordion || openId === s.id}
 					<ul id="{id}-list-{s.id}" class:sub={accordion} aria-labelledby={s.label ? `${id}-sec-${s.id}` : undefined}>
 						{#each s.items as item (key(s, item))}
 							<li>
@@ -112,7 +103,6 @@
 							</li>
 						{/each}
 					</ul>
-					{/if}
 				</div>
 			{/each}
 		</div>
@@ -168,19 +158,18 @@
 	@media (max-height: 800px) { .scroll.more { scrollbar-width: thin; scrollbar-color: var(--text-muted) transparent; } }
 	ul { display: flex; flex-direction: column; gap: 2px; }
 	li { position: relative; }
-	/* Settings accordion: section rows, the open one's pages indented under it. */
-	.acc + .acc { margin-top: 2px; }
-	.acc-row { position: relative; z-index: 1; display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: 9px; background: none; color: var(--text); font: 600 14px/1.2 var(--font-ui); text-align: start; cursor: pointer; }
-	.acc-row:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
-	.acc-row:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.acc-row .ic { display: grid; place-items: center; width: 22px; color: var(--text-muted); }
-	.acc-row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.acc-row .chev { color: var(--text-muted); }
+	/* Settings: every section open, a small heading with its icon, pages in tighter rows; the menu scrolls on its own when the window is short. */
+	.acc + .acc { margin-top: 16px; }
+	.acc-row { display: flex; align-items: center; gap: 8px; height: 18px; margin-bottom: 4px; padding: 0 12px; color: var(--text-muted); font: 600 12px/1.2 var(--font-ui); white-space: nowrap; }
+	.acc-row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
-	.collapsed .acc-row { justify-content: center; padding: 0; }
-	.collapsed .acc-row :is(.label, .chev) { display: none; }
-	ul.sub { margin: 2px 0 6px; padding-inline-start: 12px; }
-	.collapsed ul.sub { padding-inline-start: 0; }
+	.collapsed .acc-row { justify-content: center; padding: 0; height: 14px; }
+	.collapsed .acc-row .label { display: none; }
+	.collapsed .acc + .acc { margin-top: 2px; border-top: 1px solid var(--line-strong); padding-top: 2px; }
+	ul.sub { gap: 0; }
+	ul.sub :global(.ui-sbi) { min-height: 28px; font-size: 14px; font-weight: 400; }
+	ul.sub :global(.ui-sbi.current) { font-weight: 500; }
+	@media (pointer: coarse) { ul.sub :global(.ui-sbi) { min-height: 44px; } }
 	.foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 	/* Short windows (1366x768 and below, phones sideways): tighter rows so more of the menu shows above the account bar. */
 	@media (max-height: 800px) {
