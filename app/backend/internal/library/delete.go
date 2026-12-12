@@ -62,7 +62,8 @@ type RemoveFile struct {
 	// artist), such as "Old Days: track 03 Song".
 	Episodes []string `json:"episodes,omitempty"`
 	// Subtitles are the subtitle files beside a held video; they go to the
-	// holding folder with it.
+	// holding folder with it. For an episode, the artwork and metadata a
+	// media server wrote are listed here too (addSeasonLeftovers).
 	Subtitles []SubtitleMove `json:"subtitles,omitempty"`
 	root      string
 }
