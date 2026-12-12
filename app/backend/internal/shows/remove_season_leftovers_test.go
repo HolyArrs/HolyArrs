@@ -90,13 +90,13 @@ func TestDeleteSeasonLeavesOwnFiles(t *testing.T) {
 		if err := os.RemoveAll(filepath.Join(lf.Path, filepath.FromSlash(s2+"Sample"))); err != nil {
 			t.Fatal(err)
 		}
-		writeAll(t, lf.Path, extra, s2+"folder.jpg", s2+"family photo.jpg")
+		writeAll(t, lf.Path, extra, s2+"folder.jpg", s2+"family photo.jpg", "Lab Show (2025)/season02-poster.jpg")
 		two := 2
 		if _, err := svc.RemoveEpisodes(context.Background(), id, library.RemoveScope{Season: &two}, library.RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil {
 			t.Fatal(err)
 		}
 		video := filepath.Ext(extra) == ".mkv"
-		if !onDisk(lf, extra) || !onDisk(lf, s2+"family photo.jpg") || onDisk(lf, s2+"folder.jpg") != video {
+		if !onDisk(lf, extra) || !onDisk(lf, s2+"family photo.jpg") || onDisk(lf, s2+"folder.jpg") != video || onDisk(lf, "Lab Show (2025)/season02-poster.jpg") != video {
 			t.Errorf("%s: folder.jpg stayed = %v", extra, onDisk(lf, s2+"folder.jpg"))
 		}
 	}

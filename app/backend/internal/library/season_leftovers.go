@@ -78,9 +78,11 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 	folders := map[string]int{} // folders a held file came from: a held file of each
 	for i, h := range p.Held {
 		dir := filepath.Join(h.root, filepath.FromSlash(path.Dir(h.Path)))
-		if dir != filepath.Clean(h.root) { // never the Library folder's own art
-			folders[dir] = i
+		// A flat Library folder (files loose in it) keeps everything else.
+		if dir == filepath.Clean(h.root) {
+			continue
 		}
+		folders[dir] = i
 		if t.Kind == "artist" {
 			continue
 		}
@@ -184,17 +186,20 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 		}
 	}
 
+	// A folder's art goes with the last held file, which moves only once
+	// every other one has: a move that fails stops before it.
+	last := len(p.Held) - 1
 	// Each folder's own, once no media of it stays. A season delete takes
 	// from the show folder only the art named for that season.
-	for dir, i := range folders {
+	for dir := range folders {
 		if _, top := tops[dir]; top && !whole {
-			if t.Kind != "show" || season == nil || mediaStays(dir, going, ofSeason.MatchString) {
+			if t.Kind != "show" || season == nil || mediaStays(dir, going, ofSeason.MatchString) || seasonStays(dir, seasons, going) {
 				continue
 			}
 			ents, _ := os.ReadDir(dir)
 			for _, e := range ents {
 				if n := e.Name(); strings.HasPrefix(strings.ToLower(n), rootArt) && folderArt.MatchString(n) {
-					add(i, filepath.Join(dir, n))
+					add(last, filepath.Join(dir, n))
 				}
 			}
 			continue
@@ -212,19 +217,31 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 			case e.IsDir() && serverDirs[strings.ToLower(n)]:
 				_ = filepath.WalkDir(full, func(f string, d fs.DirEntry, err error) error {
 					if err == nil && d.Type().IsRegular() && imageOrNFO.MatchString(f) {
-						add(i, f)
+						add(last, f)
 					}
 					return nil
 				})
 			case e.IsDir() && strings.HasSuffix(strings.ToLower(n), ".trickplay"):
-				add(i, full)
+				add(last, full)
 			case e.IsDir():
 			case folderArt.MatchString(n), t.Kind == "show" && orphan.MatchString(n):
-				add(i, full)
+				add(last, full)
 			}
 		}
 	}
 	return nil
+}
+
+// seasonStays says a season folder of the season going, in the show
+// folder dir, still holds media.
+func seasonStays(dir string, seasons map[string]bool, going map[string]bool) bool {
+	ents, _ := os.ReadDir(dir)
+	for _, e := range ents {
+		if e.IsDir() && seasons[strings.ToLower(e.Name())] && mediaStays(filepath.Join(dir, e.Name()), going, nil) {
+			return true
+		}
+	}
+	return false
 }
 
 func twoDigits(n int) string {
