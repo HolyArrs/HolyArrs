@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Buscar lo que falta",
 	"server.health.try-held-releases-again": "Reintentar lanzamientos en espera",
 	"server.health.undo-import": "Deshacer importación",
-	"server.health.the-downloader-stalled-and-has-not": "El gestor de descargas {name} se atascó y no ha avanzado desde entonces"
+	"server.health.the-downloader-stalled-and-has-not": "El gestor de descargas {name} se atascó y no ha avanzado desde entonces",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} movido a {cat} después de reemplazar su archivo"
 }

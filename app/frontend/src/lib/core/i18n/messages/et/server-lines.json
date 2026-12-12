@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Otsi puuduvat",
 	"server.health.try-held-releases-again": "Proovi ootel väljalaskeid uuesti",
 	"server.health.undo-import": "Võta import tagasi",
-	"server.health.the-downloader-stalled-and-has-not": "Allalaadija {name} jäi seisma ega ole sellest ajast edasi liikunud"
+	"server.health.the-downloader-stalled-and-has-not": "Allalaadija {name} jäi seisma ega ole sellest ajast edasi liikunud",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} viidud kategooriasse {cat} pärast faili asendamist"
 }

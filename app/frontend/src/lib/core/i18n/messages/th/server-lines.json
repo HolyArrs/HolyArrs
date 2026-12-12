@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "ค้นหารายการที่ขาด",
 	"server.health.try-held-releases-again": "ลองรีลีสที่พักไว้อีกครั้ง",
 	"server.health.undo-import": "เลิกทำการนำเข้า",
-	"server.health.the-downloader-stalled-and-has-not": "ตัวดาวน์โหลด {name} หยุดนิ่งและไม่คืบหน้าตั้งแต่นั้น"
+	"server.health.the-downloader-stalled-and-has-not": "ตัวดาวน์โหลด {name} หยุดนิ่งและไม่คืบหน้าตั้งแต่นั้น",
+	"server.downloads.moved-to-after-its-file-was-2": "ย้าย {name} ไปที่ {cat} หลังจากไฟล์ถูกแทนที่"
 }

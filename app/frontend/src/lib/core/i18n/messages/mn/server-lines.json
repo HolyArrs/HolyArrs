@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Дутууг хайх",
 	"server.health.try-held-releases-again": "Түр барьсан гаргалтуудыг дахин оролдох",
 	"server.health.undo-import": "Импортыг буцаах",
-	"server.health.the-downloader-stalled-and-has-not": "{name} Татагч гацсан бөгөөд түүнээс хойш урагшлаагүй байна"
+	"server.health.the-downloader-stalled-and-has-not": "{name} Татагч гацсан бөгөөд түүнээс хойш урагшлаагүй байна",
+	"server.downloads.moved-to-after-its-file-was-2": "Файл нь солигдсоны дараа {name}-г {cat} руу зөөлөө"
 }

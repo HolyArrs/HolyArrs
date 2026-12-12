@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Meklēt trūkstošo",
 	"server.health.try-held-releases-again": "Vēlreiz mēģināt aizturētos izlaidumus",
 	"server.health.undo-import": "Atsaukt importu",
-	"server.health.the-downloader-stalled-and-has-not": "Lejupielādētājs {name} ir iestrēdzis un kopš tā laika nav virzījies"
+	"server.health.the-downloader-stalled-and-has-not": "Lejupielādētājs {name} ir iestrēdzis un kopš tā laika nav virzījies",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} pārvietots uz {cat} pēc faila aizstāšanas"
 }

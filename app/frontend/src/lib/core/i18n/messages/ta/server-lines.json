@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "விடுபட்டவற்றைத் தேடு",
 	"server.health.try-held-releases-again": "நிறுத்தி வைத்த வெளியீடுகளை மீண்டும் முயல்",
 	"server.health.undo-import": "இறக்குமதியைச் செயல்தவிர்",
-	"server.health.the-downloader-stalled-and-has-not": "பதிவிறக்கி {name} தேங்கிவிட்டது, அதன்பின் முன்னேறவில்லை"
+	"server.health.the-downloader-stalled-and-has-not": "பதிவிறக்கி {name} தேங்கிவிட்டது, அதன்பின் முன்னேறவில்லை",
+	"server.downloads.moved-to-after-its-file-was-2": "கோப்பு மாற்றப்பட்ட பிறகு {name} {cat}-க்கு நகர்த்தப்பட்டது"
 }

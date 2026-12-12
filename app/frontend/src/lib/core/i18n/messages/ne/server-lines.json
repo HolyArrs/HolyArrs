@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "छुटेका खोज्नुहोस्",
 	"server.health.try-held-releases-again": "रोकिएका रिलिजहरू फेरि प्रयास गर्नुहोस्",
 	"server.health.undo-import": "आयात पूर्ववत गर्नुहोस्",
-	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} अड्कियो र त्यसपछि अघि बढेको छैन"
+	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} अड्कियो र त्यसपछि अघि बढेको छैन",
+	"server.downloads.moved-to-after-its-file-was-2": "फाइल बदलिएपछि {name} {cat} मा सारियो"
 }

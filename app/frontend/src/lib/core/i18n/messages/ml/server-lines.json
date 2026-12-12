@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "ലഭ്യമല്ലാത്തവ തിരയുക",
 	"server.health.try-held-releases-again": "തടഞ്ഞുവെച്ച റിലീസുകൾ വീണ്ടും ശ്രമിക്കുക",
 	"server.health.undo-import": "ഇംപോർട്ട് പഴയപടിയാക്കുക",
-	"server.health.the-downloader-stalled-and-has-not": "ഡൗൺലോഡർ {name} നിലച്ചു, അതിനുശേഷം മുന്നോട്ട് നീങ്ങിയിട്ടില്ല"
+	"server.health.the-downloader-stalled-and-has-not": "ഡൗൺലോഡർ {name} നിലച്ചു, അതിനുശേഷം മുന്നോട്ട് നീങ്ങിയിട്ടില്ല",
+	"server.downloads.moved-to-after-its-file-was-2": "ഫയൽ മാറ്റിസ്ഥാപിച്ച ശേഷം {name} {cat}-ലേക്ക് നീക്കി"
 }

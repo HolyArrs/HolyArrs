@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Cari yang hilang",
 	"server.health.try-held-releases-again": "Coba lagi rilis yang ditahan",
 	"server.health.undo-import": "Urungkan impor",
-	"server.health.the-downloader-stalled-and-has-not": "Pengunduh {name} macet dan belum bergerak sejak itu"
+	"server.health.the-downloader-stalled-and-has-not": "Pengunduh {name} macet dan belum bergerak sejak itu",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} dipindahkan ke {cat} setelah file-nya diganti"
 }

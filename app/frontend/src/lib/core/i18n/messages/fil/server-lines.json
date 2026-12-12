@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Hanapin ang nawawala",
 	"server.health.try-held-releases-again": "Subukang muli ang mga Naka-hold na release",
 	"server.health.undo-import": "I-undo ang import",
-	"server.health.the-downloader-stalled-and-has-not": "Natigil ang Downloader na {name} at hindi na umusad mula noon"
+	"server.health.the-downloader-stalled-and-has-not": "Natigil ang Downloader na {name} at hindi na umusad mula noon",
+	"server.downloads.moved-to-after-its-file-was-2": "Inilipat ang {name} sa {cat} matapos mapalitan ang file nito"
 }

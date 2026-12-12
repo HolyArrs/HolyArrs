@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Тражи оно што недостаје",
 	"server.health.try-held-releases-again": "Поново покушај задржана издања",
 	"server.health.undo-import": "Поништи увоз",
-	"server.health.the-downloader-stalled-and-has-not": "Преузимач {name} је запео и од тада се није померио"
+	"server.health.the-downloader-stalled-and-has-not": "Преузимач {name} је запео и од тада се није померио",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} премештено у {cat} након замене датотеке"
 }

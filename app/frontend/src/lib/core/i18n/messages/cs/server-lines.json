@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Hledat chybějící",
 	"server.health.try-held-releases-again": "Znovu zkusit odložené release",
 	"server.health.undo-import": "Vrátit import",
-	"server.health.the-downloader-stalled-and-has-not": "Stahovač {name} se zasekl a od té doby se nepohnul"
+	"server.health.the-downloader-stalled-and-has-not": "Stahovač {name} se zasekl a od té doby se nepohnul",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} přesunuto do {cat} po nahrazení jeho souboru"
 }

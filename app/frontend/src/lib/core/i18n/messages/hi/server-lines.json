@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "बाकी चीज़ें खोजें",
 	"server.health.try-held-releases-again": "रोकी गई रिलीज़ फिर आज़माएँ",
 	"server.health.undo-import": "इंपोर्ट वापस लें",
-	"server.health.the-downloader-stalled-and-has-not": "डाउनलोडर {name} अटक गया है और तब से आगे नहीं बढ़ा"
+	"server.health.the-downloader-stalled-and-has-not": "डाउनलोडर {name} अटक गया है और तब से आगे नहीं बढ़ा",
+	"server.downloads.moved-to-after-its-file-was-2": "फ़ाइल बदले जाने के बाद {name} को {cat} में ले जाया गया"
 }

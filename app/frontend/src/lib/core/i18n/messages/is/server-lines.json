@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Leita að því sem vantar",
 	"server.health.try-held-releases-again": "Reyna aftur útgáfur í bið",
 	"server.health.undo-import": "Afturkalla innflutning",
-	"server.health.the-downloader-stalled-and-has-not": "Niðurhalarinn {name} stöðvaðist og hefur ekki hreyfst síðan"
+	"server.health.the-downloader-stalled-and-has-not": "Niðurhalarinn {name} stöðvaðist og hefur ekki hreyfst síðan",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} fært í {cat} eftir að skránni var skipt út"
 }

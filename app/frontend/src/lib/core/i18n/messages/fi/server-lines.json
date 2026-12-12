@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Etsi puuttuvia",
 	"server.health.try-held-releases-again": "Yritä pidätettyjä julkaisuja uudelleen",
 	"server.health.undo-import": "Kumoa tuonti",
-	"server.health.the-downloader-stalled-and-has-not": "Lataaja {name} jumittui eikä ole edennyt sen jälkeen"
+	"server.health.the-downloader-stalled-and-has-not": "Lataaja {name} jumittui eikä ole edennyt sen jälkeen",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} siirretty luokkaan {cat}, kun sen tiedosto korvattiin"
 }

@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Αναζήτηση όσων λείπουν",
 	"server.health.try-held-releases-again": "Νέα προσπάθεια για κυκλοφορίες σε αναμονή",
 	"server.health.undo-import": "Αναίρεση εισαγωγής",
-	"server.health.the-downloader-stalled-and-has-not": "Το Πρόγραμμα λήψης «{name}» κόλλησε και δεν έχει προχωρήσει από τότε"
+	"server.health.the-downloader-stalled-and-has-not": "Το Πρόγραμμα λήψης «{name}» κόλλησε και δεν έχει προχωρήσει από τότε",
+	"server.downloads.moved-to-after-its-file-was-2": "Το {name} μετακινήθηκε στο {cat} αφού αντικαταστάθηκε το αρχείο του"
 }

@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Hiányzók keresése",
 	"server.health.try-held-releases-again": "Visszatartott release-ek újrapróbálása",
 	"server.health.undo-import": "Importálás visszavonása",
-	"server.health.the-downloader-stalled-and-has-not": "A(z) {name} Letöltő elakadt, és azóta nem haladt"
+	"server.health.the-downloader-stalled-and-has-not": "A(z) {name} Letöltő elakadt, és azóta nem haladt",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} áthelyezve ide: {cat}, miután a fájlját lecserélték"
 }

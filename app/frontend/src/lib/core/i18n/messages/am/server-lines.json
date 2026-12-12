@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "የጎደሉትን ፈልግ",
 	"server.health.try-held-releases-again": "የተያዙ ልቀቶችን እንደገና ሞክር",
 	"server.health.undo-import": "ማስገባትን ቀልብስ",
-	"server.health.the-downloader-stalled-and-has-not": "አውራጁ {name} ቆሟል እና ከዚያ ወዲህ አልተንቀሳቀሰም"
+	"server.health.the-downloader-stalled-and-has-not": "አውራጁ {name} ቆሟል እና ከዚያ ወዲህ አልተንቀሳቀሰም",
+	"server.downloads.moved-to-after-its-file-was-2": "ፋይሉ ከተተካ በኋላ {name} ወደ {cat} ተዛውሯል"
 }

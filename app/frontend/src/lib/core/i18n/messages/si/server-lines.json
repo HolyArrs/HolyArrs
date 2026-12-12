@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "නැති දේ සොයන්න",
 	"server.health.try-held-releases-again": "රඳවා ඇති නිකුතු නැවත උත්සාහ කරන්න",
 	"server.health.undo-import": "ආයාතය අහෝසි කරන්න",
-	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} නතර වී ඇති අතර එතැන් සිට ඉදිරියට ගොස් නැත"
+	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} නතර වී ඇති අතර එතැන් සිට ඉදිරියට ගොස් නැත",
+	"server.downloads.moved-to-after-its-file-was-2": "එහි ගොනුව ප්‍රතිස්ථාපනය කළ පසු {name} {cat} වෙත ගෙන ගියා"
 }

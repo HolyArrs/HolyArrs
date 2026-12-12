@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Buscar o que falta",
 	"server.health.try-held-releases-again": "Reintentar lanzamentos retidos",
 	"server.health.undo-import": "Desfacer importación",
-	"server.health.the-downloader-stalled-and-has-not": "O Descargador {name} quedou parado e non avanzou desde entón"
+	"server.health.the-downloader-stalled-and-has-not": "O Descargador {name} quedou parado e non avanzou desde entón",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} movido a {cat} despois de substituír o seu ficheiro"
 }

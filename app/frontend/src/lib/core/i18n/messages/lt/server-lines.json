@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Ieškoti trūkstamų",
 	"server.health.try-held-releases-again": "Vėl bandyti sulaikytus leidimus",
 	"server.health.undo-import": "Atšaukti importą",
-	"server.health.the-downloader-stalled-and-has-not": "Atsisiuntėjas {name} užstrigo ir nuo to laiko nepajudėjo"
+	"server.health.the-downloader-stalled-and-has-not": "Atsisiuntėjas {name} užstrigo ir nuo to laiko nepajudėjo",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} perkelta į {cat}, kai buvo pakeistas jo failas"
 }

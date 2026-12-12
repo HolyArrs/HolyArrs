@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Procurar em falta",
 	"server.health.try-held-releases-again": "Tentar novamente Lançamentos em espera",
 	"server.health.undo-import": "Desfazer importação",
-	"server.health.the-downloader-stalled-and-has-not": "O gestor de downloads {name} encravou e não avançou desde então"
+	"server.health.the-downloader-stalled-and-has-not": "O gestor de downloads {name} encravou e não avançou desde então",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} movido para {cat} depois de o ficheiro ter sido substituído"
 }

@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "ပျောက်နေသည်များကို ရှာရန်",
 	"server.health.try-held-releases-again": "ဆိုင်းထားသော ထုတ်ဝေမှုများ ထပ်ကြိုးစားရန်",
 	"server.health.undo-import": "Import ပြန်ဖျက်ရန်",
-	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} ရပ်တန့်သွားပြီး ထိုအချိန်မှစ၍ ရှေ့မဆက်ခဲ့ပါ"
+	"server.health.the-downloader-stalled-and-has-not": "Downloader {name} ရပ်တန့်သွားပြီး ထိုအချိန်မှစ၍ ရှေ့မဆက်ခဲ့ပါ",
+	"server.downloads.moved-to-after-its-file-was-2": "၎င်း၏ဖိုင်ကို အစားထိုးပြီးနောက် {name} ကို {cat} သို့ ရွှေ့ခဲ့သည်"
 }

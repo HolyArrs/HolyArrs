@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Барај што недостасува",
 	"server.health.try-held-releases-again": "Повторно обиди ги задржаните изданија",
 	"server.health.undo-import": "Врати увоз",
-	"server.health.the-downloader-stalled-and-has-not": "Преземачот {name} заглави и оттогаш не се помрднал"
+	"server.health.the-downloader-stalled-and-has-not": "Преземачот {name} заглави и оттогаш не се помрднал",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} е преместено во {cat} откако неговата датотека беше заменета"
 }

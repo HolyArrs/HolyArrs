@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "ស្វែងរកអ្វីដែលខ្វះ",
 	"server.health.try-held-releases-again": "សាកល្បងការចេញផ្សាយដែលបានទុកម្ដងទៀត",
 	"server.health.undo-import": "មិនធ្វើការនាំចូលវិញ",
-	"server.health.the-downloader-stalled-and-has-not": "កម្មវិធីទាញយក {name} បានជាប់គាំង ហើយមិនបានដើរទៅមុខទៀតទេចាប់តាំងពីពេលនោះ"
+	"server.health.the-downloader-stalled-and-has-not": "កម្មវិធីទាញយក {name} បានជាប់គាំង ហើយមិនបានដើរទៅមុខទៀតទេចាប់តាំងពីពេលនោះ",
+	"server.downloads.moved-to-after-its-file-was-2": "បានផ្លាស់ទី {name} ទៅ {cat} បន្ទាប់ពីឯកសាររបស់វាត្រូវបានជំនួស"
 }

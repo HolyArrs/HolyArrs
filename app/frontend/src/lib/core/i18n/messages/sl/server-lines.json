@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Poišči manjkajoče",
 	"server.health.try-held-releases-again": "Znova poskusi zadržane izdaje",
 	"server.health.undo-import": "Razveljavi uvoz",
-	"server.health.the-downloader-stalled-and-has-not": "Prenašalnik {name} se je zataknil in od takrat ni napredoval"
+	"server.health.the-downloader-stalled-and-has-not": "Prenašalnik {name} se je zataknil in od takrat ni napredoval",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} premaknjeno v {cat}, ko je bila datoteka zamenjana"
 }

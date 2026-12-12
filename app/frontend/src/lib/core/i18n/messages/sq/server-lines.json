@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Kërko ato që mungojnë",
 	"server.health.try-held-releases-again": "Riprovo Daljet e mbajtura",
 	"server.health.undo-import": "Zhbëj importin",
-	"server.health.the-downloader-stalled-and-has-not": "Shkarkuesi {name} ngeci dhe që atëherë nuk ka lëvizur"
+	"server.health.the-downloader-stalled-and-has-not": "Shkarkuesi {name} ngeci dhe që atëherë nuk ka lëvizur",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} u zhvendos te {cat} pasi skedari i tij u zëvendësua"
 }

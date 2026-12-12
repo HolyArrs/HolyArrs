@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "যা নেই তা সার্চ করুন",
 	"server.health.try-held-releases-again": "আটকে রাখা রিলিজ আবার চেষ্টা করুন",
 	"server.health.undo-import": "ইমপোর্ট আনডু করুন",
-	"server.health.the-downloader-stalled-and-has-not": "ডাউনলোডার {name} আটকে গেছে এবং তারপর থেকে এগোয়নি"
+	"server.health.the-downloader-stalled-and-has-not": "ডাউনলোডার {name} আটকে গেছে এবং তারপর থেকে এগোয়নি",
+	"server.downloads.moved-to-after-its-file-was-2": "ফাইল প্রতিস্থাপিত হওয়ার পর {name} {cat}-এ সরানো হয়েছে"
 }

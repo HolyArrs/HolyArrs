@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Жетіспейтіндерді іздеу",
 	"server.health.try-held-releases-again": "Ұсталған шығарылымдарды қайталау",
 	"server.health.undo-import": "Импортты болдырмау",
-	"server.health.the-downloader-stalled-and-has-not": "{name} Жүктегіші тоқтап қалды және содан бері алға жылжымады"
+	"server.health.the-downloader-stalled-and-has-not": "{name} Жүктегіші тоқтап қалды және содан бері алға жылжымады",
+	"server.downloads.moved-to-after-its-file-was-2": "Файлы ауыстырылғаннан кейін {name} {cat} санатына жылжытылды"
 }

@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "חיפוש פריטים חסרים",
 	"server.health.try-held-releases-again": "ניסיון חוזר לריליזים מוחזקים",
 	"server.health.undo-import": "ביטול ייבוא",
-	"server.health.the-downloader-stalled-and-has-not": "המוריד {name} נתקע ולא התקדם מאז"
+	"server.health.the-downloader-stalled-and-has-not": "המוריד {name} נתקע ולא התקדם מאז",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} הועבר אל {cat} אחרי שהקובץ שלו הוחלף"
 }

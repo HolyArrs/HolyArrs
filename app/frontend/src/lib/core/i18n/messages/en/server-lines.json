@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Search for missing",
 	"server.health.try-held-releases-again": "Try Held releases again",
 	"server.health.undo-import": "Undo import",
-	"server.health.the-downloader-stalled-and-has-not": "The Downloader {name} stalled and has not moved since"
+	"server.health.the-downloader-stalled-and-has-not": "The Downloader {name} stalled and has not moved since",
+	"server.downloads.moved-to-after-its-file-was-2": "Moved {name} to {cat} after its file was replaced"
 }

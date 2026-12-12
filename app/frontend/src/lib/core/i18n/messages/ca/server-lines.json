@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Cerca el que falta",
 	"server.health.try-held-releases-again": "Torna a provar els llançaments en espera",
 	"server.health.undo-import": "Desfés la importació",
-	"server.health.the-downloader-stalled-and-has-not": "El Gestor de baixades {name} s'ha encallat i no ha avançat des d'aleshores"
+	"server.health.the-downloader-stalled-and-has-not": "El Gestor de baixades {name} s'ha encallat i no ha avançat des d'aleshores",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} s’ha mogut a {cat} després que se’n substituís el fitxer"
 }

@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Hľadať chýbajúce",
 	"server.health.try-held-releases-again": "Znova skúsiť Pozastavené vydania",
 	"server.health.undo-import": "Vrátiť import",
-	"server.health.the-downloader-stalled-and-has-not": "Sťahovač {name} sa zasekol a odvtedy sa nepohol"
+	"server.health.the-downloader-stalled-and-has-not": "Sťahovač {name} sa zasekol a odvtedy sa nepohol",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} presunuté do {cat} po nahradení jeho súboru"
 }

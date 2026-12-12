@@ -2579,5 +2579,6 @@
 	"server.health.search-for-missing": "Cerca mancanti",
 	"server.health.try-held-releases-again": "Riprova release in attesa",
 	"server.health.undo-import": "Annulla l'importazione",
-	"server.health.the-downloader-stalled-and-has-not": "Il downloader {name} si è bloccato e da allora non è andato avanti"
+	"server.health.the-downloader-stalled-and-has-not": "Il downloader {name} si è bloccato e da allora non è andato avanti",
+	"server.downloads.moved-to-after-its-file-was-2": "{name} spostato in {cat} dopo la sostituzione del suo file"
 }
