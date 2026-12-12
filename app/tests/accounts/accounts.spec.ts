@@ -52,7 +52,7 @@ test.beforeAll(async ({ browser }) => {
 test('the owner invites a member with a one-time link', async ({ browser }) => {
 	await own.goto('/settings/users');
 	await own.getByRole('button', { name: 'Invite someone' }).click();
-	await expect(own.getByRole('heading', { level: 1, name: 'Users' })).toBeVisible();
+	await expect(own.getByRole('heading', { level: 1, name: 'People' })).toBeVisible();
 	await own.getByLabel('Note for yourself').fill('Ana');
 	await own.getByRole('button', { name: 'Make an invite link' }).click();
 	const link = (await own.locator('.fresh code').textContent())!.trim();
@@ -111,6 +111,8 @@ test('a member links their Plex account from My account for the watchlist, and u
 });
 
 test('a member sees Home, the Library, Search, Requests and My account only', async () => {
+	// Inside Settings the menu lists the Settings pages, so start from Home.
+	await ana.goto('/');
 	const nav = ana.getByRole('navigation', { name: 'Main' }).first();
 	for (const label of ['Home', 'Explore', 'Movies', 'Requests']) await expect(nav.getByRole('link', { name: label, exact: true })).toBeVisible();
 	await expect(ana.getByTestId('search-box')).toBeVisible();
@@ -130,7 +132,7 @@ test('a member sees Home, the Library, Search, Requests and My account only', as
 	}
 	await expect(ana.getByRole('heading', { level: 1, name: 'Home' })).toBeVisible();
 	await ana.goto('/requests');
-	await expect(ana.getByRole('heading', { name: 'Nothing on the Requests page yet' })).toBeVisible();
+	await expect(ana.getByRole('heading', { name: 'No requests yet' })).toBeVisible();
 	await ana.goto('/search?q=Dune');
 	await expect(ana.getByRole('heading', { level: 2 }).first()).toBeVisible();
 	await expect(ana.getByRole('button', { name: 'Add' })).toHaveCount(0);
@@ -176,7 +178,7 @@ test('the owner changes what a member may do, and can turn them off', async () =
 	await dlg.getByLabel('Run the Library').check();
 	await dlg.getByRole('button', { name: 'Save' }).click();
 	await expect(own.getByText('ana saved')).toBeVisible();
-	await ana.reload();
+	await ana.goto('/');
 	await expect(ana.getByRole('navigation', { name: 'Main' }).first().getByRole('link', { name: 'Downloads' })).toBeVisible();
 
 	await own.getByRole('button', { name: 'Reset two-factor sign-in for ana' }).click({ trial: true });
