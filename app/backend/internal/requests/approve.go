@@ -120,9 +120,6 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	if err != nil {
 		return a, false, err
 	}
-	if set, err = withAddDefaults(ctx, db, set); err != nil {
-		return a, false, err
-	}
 	// The line approved: the one asked for, or the approver's pick (any line
 	// of the kind, shown or not), with its name as it is now.
 	var line QualityLine
@@ -365,6 +362,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
 		return 0, false, err
 	}
+	if set, err = s.withAddDefaults(ctx, a, set); err != nil {
+		return 0, false, err
+	}
 	if err := askedRules(ctx, db, a, &opt, set.FourKLibraryFolderID, set.FourKPickRulesID, set.LibraryFolderID); err != nil {
 		return 0, false, err
 	}
@@ -400,8 +400,13 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 }
 
 // withAddDefaults fills a movie or show request folder left at 0 with the
-// saved Movies and TV default, while that folder can still be used.
-func withAddDefaults(ctx context.Context, db *sql.DB, set Settings) (Settings, error) {
+// saved Movies and TV default, while that folder can still be used. A 4K
+// ask is left alone: the default would take it from a 4K storage group.
+func (s *Service) withAddDefaults(ctx context.Context, a domain.Ask, set Settings) (Settings, error) {
+	if a.FourK {
+		return set, nil
+	}
+	db := s.Store.Read()
 	d, _, err := library.ReadTitleDefaults(ctx, db)
 	if err != nil {
 		return set, err

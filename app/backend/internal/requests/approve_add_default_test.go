@@ -36,6 +36,11 @@ func TestApproveFallsBackToAddDefaultFolder(t *testing.T) {
 	if f := folderOf(r.svc.AskShow(ctx, r.ana, "tmdb:100", nil)); f != shows {
 		t.Fatalf("show in folder %d, want add default %d", f, shows)
 	}
+	// A 4K ask keeps its old pick, not the default folder.
+	res, err := r.svc.Ask4K(ctx, r.bo, "693134")
+	if f := folderOf(res, err); f == movies {
+		t.Fatalf("4K ask went to the add default folder")
+	}
 	set, err := ReadSettings(ctx, r.st.Read())
 	if err != nil {
 		t.Fatal(err)
