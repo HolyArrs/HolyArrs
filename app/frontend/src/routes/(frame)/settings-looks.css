@@ -69,3 +69,32 @@ html[data-theme='dark'] .settings-shell[data-settings-look='2'] .settings-conten
 /* On/off row names (bold in the current look) follow each look's label style. */
 .settings-shell[data-settings-look='2'] .settings-content.settings-content.settings-content .checkline:not(.box) > span > :is(b, strong) { font: 400 15px/1.3 var(--font-ui); }
 .settings-shell[data-settings-look='10'] .settings-content.settings-content.settings-content .checkline:not(.box) > span > :is(b, strong) { font: 500 13px/1.3 var(--font-ui); }
+
+/* ===== Look "frames": every group in a box breaks out into its own small frame, its name above the frame like a section title. =====
+   The box (section.ui-settings) loses its own surface; its leading rows, each SettingGroup, Advanced and the footer each get one. Rows keep the current look. */
+.settings-shell[data-settings-look='frames'] .settings-content { row-gap: 24px; }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings { --fr-bg: var(--surface-1); --fr-edge: var(--line); background: none; box-shadow: none; border-radius: 0; overflow: visible; }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings.danger { --fr-edge: var(--fail); }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings:focus-visible { box-shadow: var(--focus-ring); border-radius: 12px; }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body { padding: 0; gap: 0; }
+/* Group names sit above their frame, in the section title style. */
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings .ui-group { display: block; }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings .ui-group > .ui-group-label { float: none; width: 100%; padding: 0 0 8px; font: var(--t-headline); font-size: 15px; font-weight: 600; color: var(--text); }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group:not(:first-child),
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > :is(.advanced, footer) { margin-top: 24px; }
+/* Frame surface: leading rows (a run of rows outside any group), each group's rows, Advanced, footer. Corners and edges only on the ends of each run. */
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group),
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > :not(legend) { background: var(--fr-bg); padding-inline: 14px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge); }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:first-child, .ui-group + *),
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > legend + * { border-top: 0; border-start-start-radius: 12px; border-start-end-radius: 12px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge), inset 0 1px var(--fr-edge); }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:last-child, :has(+ .ui-group)),
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > :last-child:not(legend) { border-end-start-radius: 12px; border-end-end-radius: 12px; box-shadow: inset 1px 0 var(--fr-edge), inset -1px 0 var(--fr-edge), inset 0 -1px var(--fr-edge); }
+/* A run of one row is both ends. */
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > :not(.ui-group):is(:first-child, .ui-group + *):is(:last-child, :has(+ .ui-group)),
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .body > .ui-group > legend + :last-child { border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fr-edge); }
+/* Advanced: its own frame, the toggle is the title row. Footer: its own frame. */
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > :is(.advanced, footer) { background: var(--fr-bg); border: 0; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--fr-edge); }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced[open] > summary { border-bottom: 1px solid var(--line); }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary:focus-visible { outline: none; border-radius: 12px; box-shadow: var(--focus-ring); }
+.settings-shell[data-settings-look='frames'] .settings-content.settings-content.settings-content section.ui-settings > .advanced > .adv-body > :first-child { border-top: 0; }

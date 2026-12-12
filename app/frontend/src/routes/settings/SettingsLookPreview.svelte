@@ -1,9 +1,10 @@
 <script lang="ts">
-	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2 and 10. Not translated on purpose. ?look=2 / ?look=10 in the address picks one; the choice is kept in this browser.
+	// PREVIEW ONLY (remove before PR, with settings-looks.css): a dev switch between the current Settings look and trial looks 2, 10 and Frames. Not translated on purpose. ?look=2 / ?look=10 / ?look=frames in the address picks one; the choice is kept in this browser.
 	import { onMount } from 'svelte';
 
 	const KEY = 'holyarrs.preview.settingsLook';
-	const looks = ['', '2', '10'] as const;
+	const looks = ['', '2', '10', 'frames'] as const;
+	const names: Record<string, string> = { '': 'Current', frames: 'Frames' };
 	let { look = $bindable('') }: { look?: string } = $props();
 
 	onMount(() => {
@@ -35,7 +36,7 @@
 <div class="lk" role="group" aria-label="Look (preview)" data-testid="settings-look-preview">
 	<span class="lk-name">Look</span>
 	{#each looks as v (v)}
-		<button type="button" aria-pressed={look === v} onclick={() => choose(v)}>{v || 'Current'}</button>
+		<button type="button" aria-pressed={look === v} onclick={() => choose(v)}>{names[v] ?? v}</button>
 	{/each}
 </div>
 
