@@ -15,7 +15,7 @@ function target(fn: () => unknown): string {
 describe('old addresses keep the URL base', () => {
 	it('account keeps the base and its query', async () => {
 		const { load } = await import('../../routes/account/+page.ts');
-		expect(target(() => load({ url: new URL('http://x/holyarrs/account?sso=finish') }))).toBe('/holyarrs/settings/security?sso=finish');
+		expect(target(() => load({ url: new URL('http://x/holyarrs/account?sso=finish') }))).toBe('/holyarrs/settings/account?sso=finish');
 	});
 	it('people keeps the base and the search words', async () => {
 		const { load } = await import('../../routes/people/+page.ts');
