@@ -623,7 +623,7 @@
 <svelte:head>{#if !embedded}<title>{t('settings.move.title')} · HolyArrs</title>{/if}</svelte:head>
 
 {#if !embedded}
-	<PageHeader title={t('settings.move.title')} subtitle={t('settings.move.subtitle')} />
+	<PageHeader title={t('core.settings.move.label')} subtitle={t('settings.move.subtitle')} />
 {/if}
 
 {#if !loaded}

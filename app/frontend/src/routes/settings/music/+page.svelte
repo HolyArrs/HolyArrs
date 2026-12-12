@@ -91,7 +91,7 @@
 
 <svelte:head><title>{t('settings.music.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.music.title')} />
+<PageHeader title={t('core.settings.music.label')} />
 
 {#if !loaded}
 	<SkSettings rows={3} />

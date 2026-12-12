@@ -305,7 +305,7 @@
 
 <svelte:head><title>{t('settings.mediaServers.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.mediaServers.title')}>
+<PageHeader title={t('core.settings.mediaServers.label')}>
 	{#snippet actions()}
 		{#if !editing && servers.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.mediaServers.add')}</Button>{/if}
 	{/snippet}

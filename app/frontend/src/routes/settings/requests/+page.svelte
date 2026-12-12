@@ -161,7 +161,7 @@
 
 <svelte:head><title>{t('settings.requests.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.requests.title')} />
+<PageHeader title={t('core.settings.requests.label')} />
 
 {#if !loaded}
 	<SkSettings rows={3} />

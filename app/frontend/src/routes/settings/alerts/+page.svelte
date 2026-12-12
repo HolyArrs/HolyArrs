@@ -184,7 +184,7 @@
 
 <svelte:head><title>{t('settings.alerts.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.alerts.title')}>
+<PageHeader title={t('core.settings.alerts.label')}>
 	{#snippet actions()}
 		{#if !editing && alerts.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.alerts.add')}</Button>{/if}
 	{/snippet}

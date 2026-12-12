@@ -413,7 +413,7 @@
 
 <svelte:head><title>{t('settings.libraryFolders.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.libraryFolders.title')}>
+<PageHeader title={t('core.settings.libraryFolders.label')}>
 	{#snippet actions()}
 		{#if !adding && folders.length}<Button icon="plus" variant="primary" type="button" onclick={() => (adding = true)}>{t('settings.libraryFolders.add')}</Button>{/if}
 	{/snippet}

@@ -102,7 +102,7 @@
 
 <svelte:head><title>{t('settings.search.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.search.title')}>
+<PageHeader title={t('core.settings.search.label')}>
 	{#snippet actions()}
 		{#if loaded && !loadError}
 			<span class="now" id="search-now">

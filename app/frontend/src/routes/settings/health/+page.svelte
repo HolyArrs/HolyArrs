@@ -100,7 +100,7 @@
 
 <svelte:head><title>{t('settings.health.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.health.title')}>
+<PageHeader title={t('core.settings.health.label')}>
 	{#snippet actions()}
 		<Button type="button" onclick={runNow} disabled={running} aria-busy={running}>{t('settings.health.checkAgain')}</Button>
 	{/snippet}

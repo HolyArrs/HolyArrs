@@ -58,7 +58,7 @@
 
 <svelte:head><title>{t('settings.danger.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.danger.title')} />
+<PageHeader title={t('core.settings.danger.label')} />
 
 {#if !allowed}
 	<p class="notice warn">{t('settings.danger.ownerOnly')}</p>

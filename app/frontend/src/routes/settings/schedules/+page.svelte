@@ -148,7 +148,7 @@
 
 <svelte:head><title>{t('settings.schedules.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.schedules.title')} />
+<PageHeader title={t('core.settings.schedules.label')} />
 
 {#if safeMode}<p class="notice warn">{t('settings.schedules.safeMode')}</p>{/if}
 

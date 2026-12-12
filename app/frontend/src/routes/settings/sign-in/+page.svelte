@@ -330,7 +330,7 @@
 
 <svelte:head><title>{t('settings.signIn.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.signIn.title')} />
+<PageHeader title={t('core.settings.signIn.label')} />
 
 <div class="sign-in-page">
 {#if !loaded}

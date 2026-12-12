@@ -61,7 +61,7 @@
 
 <svelte:head><title>{t('settings.api.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.api.title')}>
+<PageHeader title={t('core.settings.api.label')}>
 	{#snippet actions()}
 		<AdminLinkButton href={to(`/api/v1/openapi.json`)} target="_blank" rel="noopener">{t('settings.api.openapi')}</AdminLinkButton>
 	{/snippet}

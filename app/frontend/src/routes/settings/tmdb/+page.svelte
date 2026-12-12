@@ -170,7 +170,7 @@
 
 <svelte:head><title>{t('settings.tmdb.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.tmdb.title')} />
+<PageHeader title={t('core.settings.tmdb.label')} />
 
 {#if !answer && !loadError}
 	<SkSettings rows={3} />

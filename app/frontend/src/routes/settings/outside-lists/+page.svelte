@@ -334,7 +334,7 @@
 
 <svelte:head><title>{t('settings.outsideLists.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.outsideLists.title')}>
+<PageHeader title={t('core.settings.outsideLists.label')}>
 	{#snippet actions()}
 		{#if !formOpen && loaded && hasData && lists.length}<Button icon="plus" variant="primary" type="button" onclick={() => openForm()}>{t('settings.outsideLists.add')}</Button>{/if}
 	{/snippet}

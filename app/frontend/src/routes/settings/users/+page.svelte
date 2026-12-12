@@ -405,7 +405,7 @@
 
 <svelte:head><title>{t('settings.users.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.users.title')}>
+<PageHeader title={t('core.settings.users.label')}>
 	{#snippet actions()}
 		{#if loaded && hasData}<Button icon="plus" variant="primary" type="button" onclick={() => (inviteOpen = true)}>{t('settings.users.invite')}</Button>{/if}
 	{/snippet}

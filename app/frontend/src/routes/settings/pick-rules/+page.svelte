@@ -81,7 +81,7 @@
 
 <svelte:head><title>{t('settings.pickRules.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.pickRules.title')}>
+<PageHeader title={t('core.settings.pickRules.label')}>
 	{#snippet actions()}
 		{#if mayEdit}<Button variant="primary" icon="plus" href={to('/settings/pick-rules/new')}>{t('settings.pickRules.add')}</Button>{/if}
 	{/snippet}

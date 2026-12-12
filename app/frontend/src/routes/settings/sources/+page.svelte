@@ -173,7 +173,7 @@
 
 <svelte:head><title>{t('settings.sources.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.sources.title')}>
+<PageHeader title={t('core.settings.sources.label')}>
 	{#snippet actions()}
 		{#if !editing && sources.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.sources.add')}</Button>{/if}
 	{/snippet}

@@ -203,7 +203,7 @@
 
 <svelte:head><title>{t('settings.naming.title')} · HolyArrs</title></svelte:head>
 
-<PageHeader title={t('settings.naming.title')} />
+<PageHeader title={t('core.settings.naming.label')} />
 
 {#if !loaded}
 	<SkSettings rows={4} />
