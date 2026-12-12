@@ -185,8 +185,12 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		return nil
 	}
 	all := dedupe(fs)
-	s.realSeeders(ctx, all)
 	rules := s.musicRules(ctx)
+	judged := func(l []found) []mediafiles.Verdict {
+		_, v := s.judgeAlbum(ctx, set, l, hand, skipGate, rules)
+		return v
+	}
+	s.realSeeders(ctx, all, judged)
 	rels, vs := s.judgeAlbum(ctx, set, all, hand, skipGate, rules)
 	now := time.Now().UTC()
 	var picks []showPick
@@ -201,7 +205,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		}
 		failures, skipped, answered = append(failures, f2...), append(skipped, s2...), answered+n2
 		if len(more) > 0 {
-			s.realSeeders(ctx, more)
+			s.realSeeders(ctx, more, judged)
 			all = dedupe(append(all, more...))
 			rels, vs = s.judgeAlbum(ctx, set, all, hand, skipGate, rules)
 			picks = s.pickShow(ctx, all, vs, now)

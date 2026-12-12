@@ -497,6 +497,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
 			return nil
 		}
+		judged := s.pickRulesView(ctx, c, isShow, shows, out, handSearch, skipGate)
 		weigh := func() error {
 			if err := judge(all); err != nil {
 				return err
@@ -507,7 +508,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return nil
 		}
 		all = dedupe(got.found)
-		s.realSeeders(ctx, all)
+		s.realSeeders(ctx, all, judged)
 		if err := weigh(); err != nil {
 			return err
 		}
@@ -517,7 +518,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err != nil {
 				return err
 			}
-			s.realSeeders(ctx, kept.found)
+			s.realSeeders(ctx, kept.found, judged)
 			got = got.and(kept)
 			if len(kept.found) > 0 {
 				all = dedupe(append(all, kept.found...))
