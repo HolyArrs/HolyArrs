@@ -341,7 +341,8 @@ func setCustomName(t *mediafiles.Title, n string) {
 
 // goodEnoughTx works out the Good enough flag of each of the Version's Slots
 // with a File, and swaps in_library and better_wanted to match. keep says
-// the title is kept up to date; each Slot then follows mediafiles.SlotKept.
+// the title is kept up to date; each Slot then follows mediafiles.SlotKept
+// with its episode's and season's switches, as search does.
 func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bool, by domain.Actor) ([]SlotChange, error) {
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
@@ -369,7 +370,12 @@ func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bo
 		if ge && pr.Body.ReplaceUnderMin {
 			ge = !underMinTx(ctx, tx, v, sl, name, f, pr.Body)
 		}
-		kept := keep && mediafiles.SlotKept(sl, true, v.KeepUpToDate)
+		var live, itemKept bool
+		if err := tx.QueryRowContext(ctx, `SELECT p.dropped_at IS NULL, i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1)
+			FROM items i LEFT JOIN parts p ON p.id = i.part_id WHERE i.id = ?`, sl.ItemID).Scan(&live, &itemKept); err != nil {
+			return nil, err
+		}
+		kept := keep && live && mediafiles.SlotKept(sl, itemKept, v.KeepUpToDate)
 		to := sl.State
 		switch {
 		case sl.State == mediafiles.SlotInLibrary && !ge && kept:
