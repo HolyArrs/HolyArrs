@@ -9550,6 +9550,10 @@
                     ],
                     "type": "string"
                   },
+                  "library_folder_id": {
+                    "description": "The Library folder of the title's kind it lands in when approved, such as an anime folder (GET /library-folders lists them). People who manage the Library only (403 otherwise); a folder of another kind or a look-only folder answers 400. Missing or 0: the usual folder.",
+                    "type": "integer"
+                  },
                   "seasons": {
                     "description": "A show's seasons; empty or missing asks for the whole show (every season but specials).",
                     "items": {
