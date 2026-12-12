@@ -5,6 +5,8 @@ import (
 	"database/sql"
 	"testing"
 	"time"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 func TestRemoveStalledOffLeavesTheTorrent(t *testing.T) {
@@ -45,5 +47,23 @@ func TestKeepTagIsNeverFailedForStalling(t *testing.T) {
 	_, _ = m.SyncOnce(context.Background())
 	if d := w.download(t, id); d.State != "stalled" || len(w.fake.deleted) != 0 {
 		t.Fatalf("%s, removed %v", d.State, w.fake.deleted)
+	}
+}
+
+// A tagged torrent never fails, so it must not count as a sign that the whole
+// Downloader stopped: that would hold every other clock for good.
+func TestKeptTorrentDoesNotHoldTheOthers(t *testing.T) {
+	now := time.Now()
+	old := now.Add(-48 * time.Hour)
+	list := []domain.Download{
+		{ExternalID: "a", State: "stalled", Progress: 0.5, ProgressAt: &old},
+		{ExternalID: "b", State: "stalled", Progress: 0.5, ProgressAt: &old},
+	}
+	have := map[string]Job{
+		"a": {State: StateDownloading, Progress: 0.5, Tags: []string{KeepTag}},
+		"b": {State: StateDownloading, Progress: 0.5},
+	}
+	if downloaderStuck(list, have, 6*time.Hour, now) {
+		t.Fatal("a kept torrent counted toward a stuck Downloader")
 	}
 }
