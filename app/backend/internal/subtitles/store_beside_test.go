@@ -1,0 +1,42 @@
+package subtitles
+
+import (
+	"context"
+	"slices"
+	"testing"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+)
+
+// Only present subtitle files count, each language once, and the facts read
+// from the video are left as they were (batched views share them).
+func TestAddBeside(t *testing.T) {
+	f := newFix(t)
+	for _, r := range []struct {
+		lang, place, state string
+		forced             int
+	}{
+		{"de", "beside", "present", 0},
+		{"de", "beside", "present", 1},
+		{"en", "beside", "present", 0},
+		{"fr", "beside", "gone", 0},
+		{"es", "wish", "wanted", 0},
+	} {
+		subPinExec(t, f.st, `INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, forced, place, origin, state)
+			VALUES ('2020-01-01T00:00:00.000Z', '{}', '2020-01-01T00:00:00.000Z', '{}', ?, ?, ?, ?, 'found', ?)`, f.movieFile, r.lang, r.forced, r.place, r.state)
+	}
+	stored := map[string]any{"subtitle_languages": []any{"en"}}
+	with := &mediafiles.File{MediaInfo: stored}
+	with.ID = f.movieFile
+	without := &mediafiles.File{}
+	without.ID = f.ep1File
+	if err := AddBeside(context.Background(), f.st.Read(), with, without); err != nil {
+		t.Fatal(err)
+	}
+	if got := with.MediaInfo["subtitle_languages"].([]string); !slices.Equal(got, []string{"en", "de"}) {
+		t.Fatalf("languages: %v", got)
+	}
+	if len(stored["subtitle_languages"].([]any)) != 1 || without.MediaInfo != nil {
+		t.Fatalf("stored facts changed: %v %v", stored, without.MediaInfo)
+	}
+}
