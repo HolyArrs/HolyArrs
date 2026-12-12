@@ -152,7 +152,7 @@ func TestInstalledAppNameUnderAURLBase(t *testing.T) {
 		return w
 	}
 	page := get("/holyarrs/").Body.String()
-	for _, want := range []string{`href="/holyarrs/brand/manifest.json"`, `name="apple-mobile-web-app-title" content="HolyArrs"`} {
+	for _, want := range []string{`href="/holyarrs/brand/manifest.json" crossorigin="use-credentials"`, `name="apple-mobile-web-app-title" content="HolyArrs"`} {
 		if !strings.Contains(page, want) {
 			t.Errorf("page is missing %s", want)
 		}
