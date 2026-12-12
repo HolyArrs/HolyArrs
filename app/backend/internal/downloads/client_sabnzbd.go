@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
@@ -36,7 +37,14 @@ type Sabnzbd struct {
 	http  *http.Client
 	meter sabMeter
 	now   func() time.Time // nil is time.Now
+	// noStatsAt is when server_stats last answered 404, in Unix seconds; 0
+	// while it answers. SAB-like apps such as Decypharr have no such call.
+	noStatsAt atomic.Int64
 }
+
+// sabStatsRetry is how long a client without server_stats is not asked for
+// it again.
+const sabStatsRetry = 10 * time.Minute
 
 type sabQueue struct {
 	Queue struct {
@@ -116,13 +124,37 @@ func (s *Sabnzbd) HasCategory(ctx context.Context, cat string) (bool, error) {
 	if err != nil {
 		return false, err
 	}
-	var c struct {
-		Categories []string `json:"categories"`
+	cats, ok := sabCategories(b)
+	if !ok {
+		return true, nil // a list in a shape we cannot read; let the add decide
 	}
-	if err := json.Unmarshal(b, &c); err != nil {
-		return false, fmt.Errorf("sabnzbd get_cats: %w", err)
+	return hasCategory(cats, cat), nil
+}
+
+// sabCategories reads a category list: SABnzbd's {"categories": [names]},
+// or the bare lists and lists of {"name": ...} objects SAB-like apps send.
+func sabCategories(b []byte) ([]string, bool) {
+	raw := json.RawMessage(b)
+	var wrapped struct {
+		Categories json.RawMessage `json:"categories"`
 	}
-	return hasCategory(c.Categories, cat), nil
+	if json.Unmarshal(b, &wrapped) == nil && len(wrapped.Categories) > 0 {
+		raw = wrapped.Categories
+	}
+	var names []string
+	if json.Unmarshal(raw, &names) == nil {
+		return names, true
+	}
+	var objs []struct {
+		Name string `json:"name"`
+	}
+	if json.Unmarshal(raw, &objs) != nil {
+		return nil, false
+	}
+	for _, o := range objs {
+		names = append(names, o.Name)
+	}
+	return names, true
 }
 
 // finishedFolders tells where SABnzbd puts finished jobs, as it sees them: its
