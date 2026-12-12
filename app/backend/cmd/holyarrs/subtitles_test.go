@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -191,6 +192,20 @@ func TestSubtitleRoutes(t *testing.T) {
 	}
 	if _, err := os.Stat(filepath.Join(lib, filepath.FromSlash(saved.Path))); err != nil {
 		t.Fatal(err)
+	}
+	// The title page's copy details name the external file's language too.
+	var page struct {
+		Slots []struct {
+			File struct {
+				MediaInfo struct {
+					Subs []string `json:"subtitle_languages"`
+				}
+			} `json:"file"`
+		} `json:"slots"`
+	}
+	decodeJSON(t, do(t, "GET", u+"/titles/"+itoa(titleID), "", 200), &page)
+	if len(page.Slots) != 1 || !slices.Contains(page.Slots[0].File.MediaInfo.Subs, "en") {
+		t.Fatalf("copy subtitle languages: %+v", page)
 	}
 	// The missing list has Spanish; search all queues it.
 	var miss struct {
