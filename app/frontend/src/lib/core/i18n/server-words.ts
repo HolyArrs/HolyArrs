@@ -36,6 +36,8 @@ const shaped = new Set([
 	// Card strips and a download's episode or track line: days, dates and counts only.
 	'server.suggest.coming', 'server.suggest.premieres', 'server.suggest.season-coming',
 	'server.downloads.e-episodes', 'server.downloads.episodes', 'server.downloads.tracks', 'server.downloads.discs-tracks',
+	// A show's season count ("S01 (8 episodes)"): numbers only, so a download's "S01E01, S01E03 (2 episodes)" is not read as it.
+	'server.shows.s-episodes',
 	// A Release's points lines: their gaps are numbers, so no other line ending in "points" is half-matched.
 	'server.mediafiles.points-2', 'server.mediafiles.points-needs-at-least', 'server.mediafiles.points-needs-at-least-2',
 	'server.mediafiles.below-good-enough-which-needs-points',
@@ -161,7 +163,7 @@ function shapedSlot(slot: string, v: string): string | undefined {
 	// A list of episode labels may end "and 3 more".
 	if (slot === 'names') return v.replace(/\band (\d+) more$/, (_, count: string) => t('ui.wikiFacts.andMore', { count }));
 	if (names.has(slot)) return v;
-	if (slot === 'n' || slot === 'min' || slot === 'season' || slot === 'episode' || slot === 'decade' || slot === 'count' || slot === 'year') return number.test(v) ? v : undefined;
+	if (slot === 'n' || slot === 'min' || slot === 'season' || slot === 'episode' || slot === 'decade' || slot === 'count' || slot === 'year' || slot === 'k' || slot === 'k2') return number.test(v) ? v : undefined;
 	if (slot === 'day' && WEEKDAYS.includes(v)) return weekday(v);
 	if (slot === 'date' || slot === 'day') return shortDate.test(v) ? dayMonth(v) : slot === 'day' ? look(v, 2) : undefined;
 	if (slot === 'country') return country(v);
