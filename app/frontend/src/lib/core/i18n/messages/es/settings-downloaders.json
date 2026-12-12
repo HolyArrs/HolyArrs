@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Contraseña de SABnzbd",
 	"settings.downloaders.keyWrongLogin": "SABnzbd no aceptó ese usuario y contraseña.",
 	"settings.downloaders.keyNotFound": "No se pudo leer la clave. Usa Obtener clave y cópiala desde ahí.",
-	"settings.downloaders.pluginKind": "Plugin"
+	"settings.downloaders.pluginKind": "Plugin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

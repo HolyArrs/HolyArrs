@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Nywila ya SABnzbd",
 	"settings.downloaders.keyWrongLogin": "SABnzbd haikukubali jina hilo la mtumiaji na nywila.",
 	"settings.downloaders.keyNotFound": "Imeshindwa kusoma ufunguo. Tumia Pata ufunguo na uunakili kutoka hapo.",
-	"settings.downloaders.pluginKind": "Plugin"
+	"settings.downloaders.pluginKind": "Plugin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

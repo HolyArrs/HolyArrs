@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd-ի գաղտնաբառ",
 	"settings.downloaders.keyWrongLogin": "SABnzbd-ը չընդունեց այդ օգտանունն ու գաղտնաբառը։",
 	"settings.downloaders.keyNotFound": "Չհաջողվեց կարդալ բանալին։ Օգտագործեք «Ստանալ բանալի» և պատճենեք այնտեղից։",
-	"settings.downloaders.pluginKind": "Պլագին"
+	"settings.downloaders.pluginKind": "Պլագին",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "የSABnzbd የይለፍ ቃል",
 	"settings.downloaders.keyWrongLogin": "SABnzbd ያንን የተጠቃሚ ስም እና የይለፍ ቃል አልተቀበለም።",
 	"settings.downloaders.keyNotFound": "ቁልፉን ማንበብ አልተቻለም። ቁልፍ አግኝን ይጠቀሙ እና ከዚያ ይቅዱት።",
-	"settings.downloaders.pluginKind": "ፕለጊን"
+	"settings.downloaders.pluginKind": "ፕለጊን",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

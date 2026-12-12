@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd-wagwoord",
 	"settings.downloaders.keyWrongLogin": "SABnzbd het nie daardie gebruikersnaam en wagwoord aanvaar nie.",
 	"settings.downloaders.keyNotFound": "Kon nie die sleutel lees nie. Gebruik Kry sleutel en kopieer dit daarvandaan.",
-	"settings.downloaders.pluginKind": "Inprop"
+	"settings.downloaders.pluginKind": "Inprop",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

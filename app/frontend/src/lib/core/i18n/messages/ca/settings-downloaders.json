@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Contrasenya de SABnzbd",
 	"settings.downloaders.keyWrongLogin": "SABnzbd no ha acceptat aquest usuari i contrasenya.",
 	"settings.downloaders.keyNotFound": "No s'ha pogut llegir la clau. Fes servir Obtén la clau i copia-la d'allà.",
-	"settings.downloaders.pluginKind": "Connector"
+	"settings.downloaders.pluginKind": "Connector",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

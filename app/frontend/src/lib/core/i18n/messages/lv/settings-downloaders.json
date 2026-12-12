@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd parole",
 	"settings.downloaders.keyWrongLogin": "SABnzbd nepieņēma šo lietotājvārdu un paroli.",
 	"settings.downloaders.keyNotFound": "Neizdevās nolasīt atslēgu. Izmantojiet “Iegūt atslēgu” un nokopējiet to no turienes.",
-	"settings.downloaders.pluginKind": "Spraudnis"
+	"settings.downloaders.pluginKind": "Spraudnis",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

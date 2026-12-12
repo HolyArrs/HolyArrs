@@ -28,6 +28,9 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 
+	// The same page also serves Downloads › Download Handling, showing only the "when it finishes or fails" settings.
+	let { handling = false }: { handling?: boolean } = $props();
+
 	let list = $state<DownloaderView[]>([]);
 	let loaded = $state(false);
 	let listOk = $state(false);
@@ -295,8 +298,12 @@
 	}
 </script>
 
-<svelte:head><title>{t('settings.downloaders.title')} · HolyArrs</title></svelte:head>
+<svelte:head><title>{handling ? t('core.settings.downloadHandling.label') : t('settings.downloaders.title')} · HolyArrs</title></svelte:head>
 
+{#if handling}
+<PageHeader title={t('core.settings.downloadHandling.label')} />
+<p class="small muted lead">{t('settings.downloaders.handlingLead')}</p>
+{:else}
 <PageHeader title={t('settings.downloaders.title')}>
 	{#snippet actions()}
 		{#if !editing && list.length}<Button icon="plus" variant="primary" type="button" onclick={startAdd}>{t('settings.downloaders.add')}</Button>{/if}
@@ -307,6 +314,7 @@
 	{t('settings.downloaders.lead')}
 </p>
 {#if !editing}<FromPlugin kind="downloader" taken={list.map((d) => d.url)} onadded={load} />{/if}
+{/if}
 
 {#snippet moreFields()}
 <div class="two">
@@ -459,6 +467,7 @@
 	</form>
 {/if}
 
+{#if !handling}
 {#if !loaded}
 	<SkSettings rows={1} />
 {:else if error && !listOk}
@@ -523,6 +532,9 @@
 	</ul>
 {/if}
 
+{/if}
+
+{#if handling}
 {#if !saved}
 	{#if setLoadError && error && !listOk}
 		<!-- the list's error above already offers one retry for both -->
@@ -619,6 +631,7 @@
 	{#if setError}<p class="form-error" role="alert">{setError}</p>{/if}
 </form>
 <SaveBar {dirty} form="wrong-form" saving={setBusy} ondiscard={() => ((settings = JSON.parse(saved)), stallFields?.clear())} />
+{/if}
 {/if}
 
 <style>

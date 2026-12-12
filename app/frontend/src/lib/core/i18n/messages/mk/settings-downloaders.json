@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd лозинка",
 	"settings.downloaders.keyWrongLogin": "SABnzbd не ги прифати тоа корисничко име и лозинка.",
 	"settings.downloaders.keyNotFound": "Клучот не можеше да се прочита. Користете Добиј клуч и копирајте го од таму.",
-	"settings.downloaders.pluginKind": "Приклучок"
+	"settings.downloaders.pluginKind": "Приклучок",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

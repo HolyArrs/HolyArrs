@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd нууц үг",
 	"settings.downloaders.keyWrongLogin": "SABnzbd тэр хэрэглэгчийн нэр, нууц үгийг хүлээж авсангүй.",
 	"settings.downloaders.keyNotFound": "Түлхүүрийг уншиж чадсангүй. Түлхүүр авах-г ашиглаад тэндээс хуул.",
-	"settings.downloaders.pluginKind": "Plugin"
+	"settings.downloaders.pluginKind": "Plugin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

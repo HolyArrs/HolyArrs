@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Kata sandi SABnzbd",
 	"settings.downloaders.keyWrongLogin": "SABnzbd tidak menerima nama pengguna dan kata sandi itu.",
 	"settings.downloaders.keyNotFound": "Kunci tidak bisa dibaca. Pakai Ambil kunci dan salin dari sana.",
-	"settings.downloaders.pluginKind": "Plugin"
+	"settings.downloaders.pluginKind": "Plugin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Iphasiwedi ye-SABnzbd",
 	"settings.downloaders.keyWrongLogin": "I-SABnzbd ayilamukelanga lelo gama lomsebenzisi nephasiwedi.",
 	"settings.downloaders.keyNotFound": "Akukwazanga ukufunda ukhiye. Sebenzisa u-Thola ukhiye bese uwukopisha lapho.",
-	"settings.downloaders.pluginKind": "I-plugin"
+	"settings.downloaders.pluginKind": "I-plugin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

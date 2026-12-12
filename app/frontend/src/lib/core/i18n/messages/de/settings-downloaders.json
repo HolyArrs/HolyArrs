@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd-Passwort",
 	"settings.downloaders.keyWrongLogin": "SABnzbd hat Benutzername und Passwort nicht akzeptiert.",
 	"settings.downloaders.keyNotFound": "Schlüssel konnte nicht gelesen werden. Nutze Schlüssel holen und kopier ihn von dort.",
-	"settings.downloaders.pluginKind": "Plugin"
+	"settings.downloaders.pluginKind": "Plugin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

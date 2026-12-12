@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd parolası",
 	"settings.downloaders.keyWrongLogin": "SABnzbd bu kullanıcı adını ve parolayı kabul etmedi.",
 	"settings.downloaders.keyNotFound": "Anahtar okunamadı. Anahtarı al ile oradan kopyala.",
-	"settings.downloaders.pluginKind": "Eklenti"
+	"settings.downloaders.pluginKind": "Eklenti",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

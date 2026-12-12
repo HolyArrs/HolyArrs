@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Password ng SABnzbd",
 	"settings.downloaders.keyWrongLogin": "Hindi tinanggap ng SABnzbd ang username at password na iyon.",
 	"settings.downloaders.keyNotFound": "Hindi mabasa ang key. Gamitin ang Kunin ang key at kopyahin ito mula roon.",
-	"settings.downloaders.pluginKind": "Plugin"
+	"settings.downloaders.pluginKind": "Plugin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd 密码",
 	"settings.downloaders.keyWrongLogin": "SABnzbd 不接受这个用户名和密码。",
 	"settings.downloaders.keyNotFound": "无法读取密钥。请用“获取密钥”并从那里复制。",
-	"settings.downloaders.pluginKind": "插件"
+	"settings.downloaders.pluginKind": "插件",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

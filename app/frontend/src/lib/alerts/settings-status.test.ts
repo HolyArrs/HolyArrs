@@ -140,11 +140,14 @@ describe('every setting a search finds is on its page', () => {
 			// A page's own parts (other .svelte files beside it) count too; My account is split across its parts in lib/accounts.
 			const parts = readdirSync(dirname(file)).filter((f) => f.endsWith('.svelte') && f !== (e.href === '/settings/account' ? 'Account.svelte' : e.href === '/settings/logs' ? 'LogsView.svelte' : '+page.svelte'));
 			// Parts the page takes from a module's index.ts count too.
-			const page = readFileSync(file, 'utf8');
+			const own = readFileSync(file, 'utf8');
+			// A page that shows another page's parts (Download Handling shows the Downloaders page's settings) counts that page too.
+			const wrapped = [...own.matchAll(/from '(\.\.\/[a-z-]+\/\+page\.svelte)'/g)].map(([, rel]) => join(dirname(file), rel));
+			const page = [own, ...wrapped.map((f) => readFileSync(f, 'utf8'))].join('\n');
 			const fromModules = [...page.matchAll(/import \{([^}]*)\} from '#lib\/([a-z]+)\/index\.ts'/g)].flatMap(([, names, m]) =>
 				names.split(',').map((n) => join(root, 'lib', m, n.trim() + '.svelte'))
 			);
-			const text = [file, ...parts.map((f) => join(dirname(file), f)), ...fromModules.filter((f) => existsSync(f))].map((f) => readFileSync(f, 'utf8')).join('\n');
+			const text = [file, ...wrapped, ...parts.map((f) => join(dirname(file), f)), ...fromModules.filter((f) => existsSync(f))].map((f) => readFileSync(f, 'utf8')).join('\n');
 			const way = e.anchor.match(/^(plex|jellyfin|emby|silo)-card$/);
 			const found = text.includes(`id="${e.anchor}"`) || text.includes(`id: '${e.anchor}'`) || (way && text.includes('id="{w}-card"'));
 			if (!found) missing.push(`${e.href}#${e.anchor}`);

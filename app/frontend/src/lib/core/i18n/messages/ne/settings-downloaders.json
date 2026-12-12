@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd पासवर्ड",
 	"settings.downloaders.keyWrongLogin": "SABnzbd ले त्यो प्रयोगकर्ता नाम र पासवर्ड स्वीकारेन।",
 	"settings.downloaders.keyNotFound": "कुञ्जी पढ्न सकिएन। 'कुञ्जी लिनुहोस्' प्रयोग गरेर त्यहाँबाट कपी गर्नुहोस्।",
-	"settings.downloaders.pluginKind": "प्लगइन"
+	"settings.downloaders.pluginKind": "प्लगइन",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

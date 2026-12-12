@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Heslo SABnzbd",
 	"settings.downloaders.keyWrongLogin": "SABnzbd neprijal toto používateľské meno a heslo.",
 	"settings.downloaders.keyNotFound": "Kľúč sa nepodarilo prečítať. Použite Získať kľúč a skopírujte ho odtiaľ.",
-	"settings.downloaders.pluginKind": "Doplnok"
+	"settings.downloaders.pluginKind": "Doplnok",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

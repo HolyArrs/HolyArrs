@@ -67,6 +67,7 @@ var screenOwners = map[string]Owner{
 	"/plugins/[plugin]/[page]":       Core,
 	"/settings/move":                 Core,
 	"/settings/downloaders":          Core,
+	"/settings/download-handling":    Core,
 	"/settings/library-folders":      Core,
 	"/settings/cleanup":              Core,
 	"/settings/media-servers":        Core,

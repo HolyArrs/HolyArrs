@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Cyfrinair SABnzbd",
 	"settings.downloaders.keyWrongLogin": "Ni dderbyniodd SABnzbd yr enw defnyddiwr a'r cyfrinair hynny.",
 	"settings.downloaders.keyNotFound": "Methu darllen yr allwedd. Defnyddiwch Cael allwedd a'i chopïo oddi yno.",
-	"settings.downloaders.pluginKind": "Ategyn"
+	"settings.downloaders.pluginKind": "Ategyn",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

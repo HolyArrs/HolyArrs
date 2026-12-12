@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd paroli",
 	"settings.downloaders.keyWrongLogin": "SABnzbd bu foydalanuvchi nomi va parolni qabul qilmadi.",
 	"settings.downloaders.keyNotFound": "Kalitni o'qib bo'lmadi. «Kalitni olish» dan foydalaning va uni o'sha yerdan nusxalang.",
-	"settings.downloaders.pluginKind": "Plagin"
+	"settings.downloaders.pluginKind": "Plagin",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

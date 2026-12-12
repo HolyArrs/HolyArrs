@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Lykilorð SABnzbd",
 	"settings.downloaders.keyWrongLogin": "SABnzbd samþykkti ekki þetta notandanafn og lykilorð.",
 	"settings.downloaders.keyNotFound": "Ekki tókst að lesa lykilinn. Notaðu Sækja lykil og afritaðu hann þaðan.",
-	"settings.downloaders.pluginKind": "Viðbót"
+	"settings.downloaders.pluginKind": "Viðbót",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

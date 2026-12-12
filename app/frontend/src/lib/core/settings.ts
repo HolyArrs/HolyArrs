@@ -57,6 +57,7 @@ export const sections: Section[] = [
 
 	{ href: '/settings/sources', group: 'downloads', tint: 'blue', get label() { return t('core.settings.sources.label'); }, icon: 'source', get about() { return t('core.settings.sources.about'); } },
 	{ href: '/settings/downloaders', group: 'downloads', tint: 'green', get label() { return t('core.settings.downloaders.label'); }, icon: 'downloader', get about() { return t('core.settings.downloaders.about'); } },
+	{ href: '/settings/download-handling', group: 'downloads', tint: 'orange', get label() { return t('core.settings.downloadHandling.label'); }, icon: 'check', get about() { return t('core.settings.downloadHandling.about'); } },
 
 	{ href: '/settings/pick-rules', group: 'quality', tint: 'amber', get label() { return t('core.settings.pickRules.label'); }, icon: 'star', get about() { return t('core.settings.pickRules.about'); }, need: 'library' },
 	{ href: '/settings/search', group: 'quality', tint: 'indigo', get label() { return t('core.settings.search.label'); }, icon: 'search', get about() { return t('core.settings.search.about'); } },

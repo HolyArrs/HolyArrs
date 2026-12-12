@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "SABnzbd slaptažodis",
 	"settings.downloaders.keyWrongLogin": "SABnzbd nepriėmė šio vartotojo vardo ir slaptažodžio.",
 	"settings.downloaders.keyNotFound": "Nepavyko nuskaityti rakto. Naudokite „Gauti raktą“ ir nukopijuokite jį iš ten.",
-	"settings.downloaders.pluginKind": "Papildinys"
+	"settings.downloaders.pluginKind": "Papildinys",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

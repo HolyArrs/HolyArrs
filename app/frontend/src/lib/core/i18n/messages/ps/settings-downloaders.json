@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "د SABnzbd پاسورډ",
 	"settings.downloaders.keyWrongLogin": "SABnzbd هغه کارن نوم او پاسورډ ونه مانه.",
 	"settings.downloaders.keyNotFound": "کیلي ونه لوستل شوه. Get key وکاروئ او له هغه ځایه یې کاپي کړئ.",
-	"settings.downloaders.pluginKind": "پلګ ان"
+	"settings.downloaders.pluginKind": "پلګ ان",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }

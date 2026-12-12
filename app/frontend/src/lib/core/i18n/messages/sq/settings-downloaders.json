@@ -176,5 +176,6 @@
 	"settings.downloaders.sabPass": "Fjalëkalimi SABnzbd",
 	"settings.downloaders.keyWrongLogin": "SABnzbd nuk e pranoi atë emër përdoruesi dhe fjalëkalim.",
 	"settings.downloaders.keyNotFound": "Çelësi nuk u lexua. Përdor Merr çelësin dhe kopjoje prej andej.",
-	"settings.downloaders.pluginKind": "Shtojcë"
+	"settings.downloaders.pluginKind": "Shtojcë",
+	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader."
 }
