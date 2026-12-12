@@ -155,10 +155,13 @@ func sabCategories(b []byte) ([]string, error) {
 	if err := json.Unmarshal(raw, &objs); err != nil {
 		return nil, fmt.Errorf("sabnzbd get_cats: %w", err)
 	}
+	out := []string{}
 	for _, o := range objs {
-		names = append(names, o.Name)
+		if o.Name != "" {
+			out = append(out, o.Name)
+		}
 	}
-	return names, nil
+	return out, nil
 }
 
 // finishedFolders tells where SABnzbd puts finished jobs, as it sees them: its

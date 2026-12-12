@@ -47,6 +47,21 @@ func TestSabCategoryListShapes(t *testing.T) {
 	}
 }
 
+// A list of objects gives exactly their names, none left over from the
+// first reading as plain names.
+func TestSabCategoryObjectsGiveOnlyTheirNames(t *testing.T) {
+	for body, want := range map[string][]string{
+		`[{"name":"Fílmes"}]`:                    {"Fílmes"},
+		`{"categories":[{"name":"tv"},{"x":1}]}`: {"tv"},
+		`[{"name":null}]`:                        {},
+	} {
+		got, err := sabCategories([]byte(body))
+		if err != nil || !reflect.DeepEqual(got, want) {
+			t.Errorf("%s: %q, %v; want %q", body, got, err, want)
+		}
+	}
+}
+
 // The category picker reads the same shapes.
 func TestSabCategoryPickerReadsObjects(t *testing.T) {
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
