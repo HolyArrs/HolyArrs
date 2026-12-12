@@ -21,10 +21,10 @@
 	import { page } from '$app/state';
 	import { afterNavigate, goto, onNavigate } from '$app/navigation';
 	import { to, appPath } from '#lib/core/paths.ts';
-	import { grouped, mayOpen, sectionFor, sections as all, visible } from '#lib/core/settings.ts';
+	import { groupAt, groupOf, groupPath, grouped, mayOpen, sectionFor, sections as all, visible } from '#lib/core/settings.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 
-	// Settings: the home is five group cards over a still, blurred wall of this Library's posters; a page shows its group's name and a row of capsules for the group's pages. The top bar's field searches settings while you are here.
+	// Settings: the home is one card per section over a still, blurred wall of this Library's posters; a section's own page lists its pages; a page shows its section's name and a row of capsules for the section's pages. Every page has one back link to its parent. The top bar's field searches settings while you are here.
 
 	const sections = $derived(visible(all, session.can).filter((section) => !offPartName(partsNow.answer, section.href)));
 	const groups = $derived(grouped(sections));
@@ -44,6 +44,15 @@
 		return !!sec && !mayOpen(sec, session.can);
 	});
 	const currentGroup = $derived(groups.find((g) => g.group.id === currentSection?.group));
+	// A section's own page (/settings/downloads): its parent is the Settings home.
+	const sectionPage = $derived(groupAt(current));
+	const staff = $derived(session.can('settings') || session.can('users'));
+	// Always the parent page, never history: a page goes to its section, a section to Settings; members have no Settings home, so Profile goes Home.
+	const back = $derived.by(() => {
+		const id = sectionPage?.id ?? currentSection?.group;
+		if (sectionPage || !id) return id === 'profile' && !staff ? { href: '/', name: t('settings.layout.home') } : { href: '/settings', name: t('settings.layout.settings') };
+		return { href: groupPath(id), name: groupOf(id)?.label ?? t('settings.layout.settings') };
+	});
 	const tiles = $derived(wall(homeArt.posters));
 	let workspace = $state<HTMLElement>();
 	let capsRow = $state<HTMLElement>();
@@ -56,17 +65,19 @@
 		if (!b.startsWith('/settings')) return;
 		const fromSec = sectionFor(all, a);
 		const toSec = sectionFor(all, b);
-		if (b === '/settings' && fromSec) {
+		const fromGroup = fromSec?.group ?? groupAt(a)?.id;
+		const toGroup = toSec?.group ?? groupAt(b)?.id;
+		if (b === '/settings' && fromGroup) {
 			settingsNav.move = 'back';
-			settingsNav.group = fromSec.group;
+			settingsNav.group = fromGroup;
 			// A blank sheet covers the page first, so the home mounts unseen and the sheet shrinks into its card.
-			return coverPage(fromSec.group);
-		} else if (a === '/settings' && toSec) {
+			return coverPage(fromGroup);
+		} else if (a === '/settings' && toGroup) {
 			settingsNav.move = 'open';
-			settingsNav.group = toSec.group;
-		} else if (fromSec && toSec && fromSec.href !== toSec.href) {
+			settingsNav.group = toGroup;
+		} else if (a !== b && toGroup) {
 			settingsNav.move = 'swap';
-			settingsNav.group = toSec.group;
+			settingsNav.group = toGroup;
 		}
 	});
 	function moved() {
@@ -88,7 +99,7 @@
 		if (target?.closest('input, textarea, select, [contenteditable="true"], dialog, [role="menu"], [role="listbox"], [role="dialog"]')) return;
 		if (document.querySelector('dialog[open], [role="dialog"], [role="menu"]')) return;
 		e.preventDefault();
-		void goto(to('/settings'));
+		void goto(to(back.href));
 	}
 
 	// Risky actions (keys, passwords, roles, backups, single sign-on) want the password typed again. The server answers 403 "reauth"; instead of leaving that bare error on the page, ask here, then load the page again. A failed save keeps the page (and its edits) under the box.
@@ -109,7 +120,7 @@
 			const method = detail?.method ?? 'GET';
 			session.s.localRecent = false;
 			// My account asks inline, next to the control that needs it, and so does Jackett or Prowlarr, above its Connect button.
-			if (currentSection?.group === 'account' || detail?.path?.startsWith('/bridges')) return;
+			if (currentSection?.group === 'profile' || detail?.path?.startsWith('/bridges')) return;
 			// Move from other apps shows its own set-a-password card in the step.
 			if (!session.s.hasPassword && detail?.path?.startsWith('/migrate')) return;
 			const open = reauth !== null;
@@ -179,10 +190,13 @@
 	{#if !home}
 		<div class="group-top">
 			<!-- Settings home is for staff; a member on their own pages goes back Home instead of being bounced. -->
-			{#if session.can('settings') || session.can('users')}<a class="back-home" href={to('/settings')} data-testid="settings-back"><Icon name="chevronLeft" size={17} />{t('settings.layout.settings')}</a>{:else}<a class="back-home" href={to('/')} data-testid="settings-back"><Icon name="chevronLeft" size={17} />{t('settings.layout.home')}</a>{/if}
+			<a class="back-home" href={to(back.href)} data-testid="settings-back" aria-label={t('settings.layout.backTo', { name: back.name })}><Icon name="chevronLeft" size={17} /><span class="back-name">{back.name}</span></a>
 			{@render pill()}
 		</div>
-		{#if currentGroup}
+		{#if sectionPage}
+			<h1 class="group-name" data-testid="settings-group-name">{sectionPage.label}</h1>
+			<p class="group-line">{sectionPage.line}</p>
+		{:else if currentGroup}
 			<p class="group-name" data-testid="settings-group-name">{currentGroup.group.label}</p>
 			{#if currentGroup.items.length > 1}
 				<nav class="caps" aria-label={t('settings.layout.sections')} data-testid="settings-nav" bind:this={capsRow}>
@@ -243,7 +257,9 @@
 	.flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
 	.group-top { display: flex; align-items: center; gap: 12px; min-height: 36px; }
 	.page-status { margin-left: auto; }
-	.back-home { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -6px; padding: 0 12px 0 4px; border-radius: var(--r-pill); color: var(--accent-text); font: var(--t-callout); font-weight: 500; transition: background var(--dur-fast) var(--ease-out); }
+	.back-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.group-line { margin: -8px 0 18px; color: var(--text-muted); font: var(--t-subhead); }
+	.back-home { max-width: 100%; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -6px; padding: 0 12px 0 4px; border-radius: var(--r-pill); color: var(--accent-text); font: var(--t-callout); font-weight: 500; transition: background var(--dur-fast) var(--ease-out); }
 	.back-home:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
 	.back-home:focus-visible, .cap:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.group-name { margin: 2px 0 12px; font: 700 30px/1.12 var(--font-display, var(--font-ui)); letter-spacing: -0.022em; }

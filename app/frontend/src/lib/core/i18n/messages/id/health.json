@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Pemeriksaan orang",
 	"health.check.peopleCheck": "Pemeriksaan orang",
 	"health.kind.pluginImportCheck": "Pemeriksaan impor plugin",
-	"health.check.pluginImportCheck": "Pemeriksaan impor plugin"
+	"health.check.pluginImportCheck": "Pemeriksaan impor plugin",
+	"health.sections.tabLogs": "Logs"
 }

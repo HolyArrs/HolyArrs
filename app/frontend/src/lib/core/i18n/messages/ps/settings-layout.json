@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "پاسورډ وټاکئ",
 	"settings.layout.signInAgainTitle": "لومړی بیا ننوځئ",
 	"settings.layout.confirmPasswordLabel": "خپل پاسورډ تایید کړئ",
-	"settings.layout.confirmPasswordDesc": "کیلي، پاسورډونه، خلک او بیک اپونه ستاسو پاسورډ ته اړتیا لري. تر ۱۰ دقیقو اعتبار لري."
+	"settings.layout.confirmPasswordDesc": "کیلي، پاسورډونه، خلک او بیک اپونه ستاسو پاسورډ ته اړتیا لري. تر ۱۰ دقیقو اعتبار لري.",
+	"settings.layout.backTo": "Back to {name}"
 }

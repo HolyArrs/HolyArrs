@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "የሰዎች ፍተሻ",
 	"health.kind.pluginImportCheck": "የተሰኪ ማስመጣት ፍተሻ",
 	"health.check.peopleCheck": "የሰዎች ፍተሻ",
-	"health.check.pluginImportCheck": "የተሰኪ ማስመጣት ፍተሻ"
+	"health.check.pluginImportCheck": "የተሰኪ ማስመጣት ፍተሻ",
+	"health.sections.tabLogs": "Logs"
 }

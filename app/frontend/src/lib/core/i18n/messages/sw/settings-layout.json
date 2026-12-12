@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Weka nenosiri",
 	"settings.layout.signInAgainTitle": "Ingia tena kwanza",
 	"settings.layout.confirmPasswordLabel": "Thibitisha nenosiri lako",
-	"settings.layout.confirmPasswordDesc": "Funguo, manenosiri, watu na nakala rudufu zinahitaji nenosiri lako. Linafaa kwa dakika 10."
+	"settings.layout.confirmPasswordDesc": "Funguo, manenosiri, watu na nakala rudufu zinahitaji nenosiri lako. Linafaa kwa dakika 10.",
+	"settings.layout.backTo": "Back to {name}"
 }

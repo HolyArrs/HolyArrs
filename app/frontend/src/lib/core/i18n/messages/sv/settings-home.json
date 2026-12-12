@@ -6,5 +6,6 @@
 	"settings.home.matching": "Matchande inställningar",
 	"settings.home.noMatch": "Inga matchande inställningar",
 	"settings.home.noMatchText": "Prova ett annat ord, som mapp, nyckel eller lösenord.",
-	"settings.home.clear": "Rensa sökningen"
+	"settings.home.clear": "Rensa sökningen",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

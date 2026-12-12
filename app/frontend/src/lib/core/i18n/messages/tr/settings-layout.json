@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Parola belirle",
 	"settings.layout.signInAgainTitle": "Önce yeniden giriş yap",
 	"settings.layout.confirmPasswordLabel": "Parolanı doğrula",
-	"settings.layout.confirmPasswordDesc": "Anahtarlar, parolalar, kişiler ve yedekler için parolan gerekir. 10 dakika geçerli."
+	"settings.layout.confirmPasswordDesc": "Anahtarlar, parolalar, kişiler ve yedekler için parolan gerekir. 10 dakika geçerli.",
+	"settings.layout.backTo": "Back to {name}"
 }

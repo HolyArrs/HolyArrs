@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Gosod cyfrinair",
 	"settings.layout.signInAgainTitle": "Mewngofnodwch eto yn gyntaf",
 	"settings.layout.confirmPasswordLabel": "Cadarnhewch eich cyfrinair",
-	"settings.layout.confirmPasswordDesc": "Mae angen eich cyfrinair ar gyfer allweddi, cyfrineiriau, pobl a chopïau wrth gefn. Yn ddilys am 10 munud."
+	"settings.layout.confirmPasswordDesc": "Mae angen eich cyfrinair ar gyfer allweddi, cyfrineiriau, pobl a chopïau wrth gefn. Yn ddilys am 10 munud.",
+	"settings.layout.backTo": "Back to {name}"
 }

@@ -6,5 +6,6 @@
 	"settings.home.matching": "การตั้งค่าที่ตรงกัน",
 	"settings.home.noMatch": "ไม่พบการตั้งค่าที่ตรงกัน",
 	"settings.home.noMatchText": "ลองคำอื่น เช่น โฟลเดอร์ คีย์ หรือรหัสผ่าน",
-	"settings.home.clear": "ล้างการค้นหา"
+	"settings.home.clear": "ล้างการค้นหา",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

@@ -6,5 +6,6 @@
 	"settings.home.matching": "Cilësimet që përputhen",
 	"settings.home.noMatch": "Asnjë cilësim që përputhet",
 	"settings.home.noMatchText": "Provo një fjalë tjetër, si dosje, çelës ose fjalëkalim.",
-	"settings.home.clear": "Pastro kërkimin"
+	"settings.home.clear": "Pastro kërkimin",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

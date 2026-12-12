@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Մարդկանց ստուգում",
 	"health.kind.pluginImportCheck": "Պլագինների ներմուծման ստուգում",
 	"health.check.peopleCheck": "Մարդկանց ստուգում",
-	"health.check.pluginImportCheck": "Պլագինների ներմուծման ստուգում"
+	"health.check.pluginImportCheck": "Պլագինների ներմուծման ստուգում",
+	"health.sections.tabLogs": "Logs"
 }

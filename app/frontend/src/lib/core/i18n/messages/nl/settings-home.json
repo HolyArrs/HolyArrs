@@ -6,5 +6,6 @@
 	"settings.home.matching": "Passende instellingen",
 	"settings.home.noMatch": "Geen passende instellingen",
 	"settings.home.noMatchText": "Probeer een ander woord, zoals map, sleutel of wachtwoord.",
-	"settings.home.clear": "Zoekopdracht wissen"
+	"settings.home.clear": "Zoekopdracht wissen",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

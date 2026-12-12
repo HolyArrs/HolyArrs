@@ -6,5 +6,6 @@
 	"settings.home.matching": "Configurações encontradas",
 	"settings.home.noMatch": "Nenhuma configuração encontrada",
 	"settings.home.noMatchText": "Tente outra palavra, como pasta, chave ou senha.",
-	"settings.home.clear": "Limpar a busca"
+	"settings.home.clear": "Limpar a busca",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

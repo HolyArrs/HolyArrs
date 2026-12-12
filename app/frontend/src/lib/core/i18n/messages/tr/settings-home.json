@@ -6,5 +6,6 @@
 	"settings.home.matching": "Eşleşen ayarlar",
 	"settings.home.noMatch": "Eşleşen ayar yok",
 	"settings.home.noMatchText": "Klasör, anahtar ya da parola gibi başka bir kelime dene.",
-	"settings.home.clear": "Aramayı temizle"
+	"settings.home.clear": "Aramayı temizle",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "ಜನರ ಪರಿಶೀಲನೆ",
 	"health.kind.pluginImportCheck": "ಪ್ಲಗಿನ್ ಆಮದು ಪರಿಶೀಲನೆ",
 	"health.check.peopleCheck": "ಜನರ ಪರಿಶೀಲನೆ",
-	"health.check.pluginImportCheck": "ಪ್ಲಗಿನ್ ಆಮದು ಪರಿಶೀಲನೆ"
+	"health.check.pluginImportCheck": "ಪ್ಲಗಿನ್ ಆಮದು ಪರಿಶೀಲನೆ",
+	"health.sections.tabLogs": "Logs"
 }

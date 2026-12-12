@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Foydalanuvchilar tekshiruvi",
 	"health.kind.pluginImportCheck": "Plagin importi tekshiruvi",
 	"health.check.peopleCheck": "Foydalanuvchilar tekshiruvi",
-	"health.check.pluginImportCheck": "Plagin importi tekshiruvi"
+	"health.check.pluginImportCheck": "Plagin importi tekshiruvi",
+	"health.sections.tabLogs": "Logs"
 }

@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Henkilötarkistus",
 	"health.check.peopleCheck": "Henkilötarkistus",
 	"health.kind.pluginImportCheck": "Laajennuksen tuontitarkistus",
-	"health.check.pluginImportCheck": "Laajennuksen tuontitarkistus"
+	"health.check.pluginImportCheck": "Laajennuksen tuontitarkistus",
+	"health.sections.tabLogs": "Logs"
 }

@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Mensetoets",
 	"health.kind.pluginImportCheck": "Inprop-invoertoets",
 	"health.check.peopleCheck": "Mensetoets",
-	"health.check.pluginImportCheck": "Inprop-invoertoets"
+	"health.check.pluginImportCheck": "Inprop-invoertoets",
+	"health.sections.tabLogs": "Logs"
 }

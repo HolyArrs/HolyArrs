@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Құпиясөз орнату",
 	"settings.layout.signInAgainTitle": "Алдымен қайта кіріңіз",
 	"settings.layout.confirmPasswordLabel": "Құпиясөзіңізді растаңыз",
-	"settings.layout.confirmPasswordDesc": "Кілттер, құпиясөздер, адамдар мен сақтық көшірмелер үшін құпиясөзіңіз керек. 10 минутқа жарамды."
+	"settings.layout.confirmPasswordDesc": "Кілттер, құпиясөздер, адамдар мен сақтық көшірмелер үшін құпиясөзіңіз керек. 10 минутқа жарамды.",
+	"settings.layout.backTo": "Back to {name}"
 }

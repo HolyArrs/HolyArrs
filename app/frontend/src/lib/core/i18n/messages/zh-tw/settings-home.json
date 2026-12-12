@@ -6,5 +6,6 @@
 	"settings.home.matching": "符合的設定",
 	"settings.home.noMatch": "沒有符合的設定",
 	"settings.home.noMatchText": "換個詞試試，比如資料夾、金鑰或密碼。",
-	"settings.home.clear": "清除搜尋"
+	"settings.home.clear": "清除搜尋",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

@@ -6,5 +6,6 @@
 	"settings.home.matching": "મેળ ખાતી સેટિંગ્સ",
 	"settings.home.noMatch": "કોઈ મેળ ખાતી સેટિંગ નથી",
 	"settings.home.noMatchText": "બીજો શબ્દ અજમાવો, જેમ કે ફોલ્ડર, કી કે પાસવર્ડ.",
-	"settings.home.clear": "શોધ સાફ કરો"
+	"settings.home.clear": "શોધ સાફ કરો",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

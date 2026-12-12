@@ -6,5 +6,6 @@
 	"settings.home.matching": "Тохирох тохиргоо",
 	"settings.home.noMatch": "Тохирох тохиргоо алга",
 	"settings.home.noMatchText": "Хавтас, түлхүүр, нууц үг гэх мэт өөр үг оролдоно уу.",
-	"settings.home.clear": "Хайлтыг цэвэрлэх"
+	"settings.home.clear": "Хайлтыг цэвэрлэх",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

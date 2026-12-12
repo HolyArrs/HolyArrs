@@ -6,5 +6,6 @@
 	"settings.home.matching": "Gosodiadau cyfatebol",
 	"settings.home.noMatch": "Dim gosodiadau cyfatebol",
 	"settings.home.noMatchText": "Rhowch gynnig ar air arall, fel ffolder, allwedd neu gyfrinair.",
-	"settings.home.clear": "Clirio'r chwiliad"
+	"settings.home.clear": "Clirio'r chwiliad",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

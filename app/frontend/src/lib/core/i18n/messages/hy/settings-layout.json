@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Սահմանել գաղտնաբառ",
 	"settings.layout.signInAgainTitle": "Նախ կրկին մուտք գործեք",
 	"settings.layout.confirmPasswordLabel": "Հաստատեք ձեր գաղտնաբառը",
-	"settings.layout.confirmPasswordDesc": "Բանալիների, գաղտնաբառերի, մարդկանց և պահուստների համար պետք է ձեր գաղտնաբառը։ Գործում է 10 րոպե։"
+	"settings.layout.confirmPasswordDesc": "Բանալիների, գաղտնաբառերի, մարդկանց և պահուստների համար պետք է ձեր գաղտնաբառը։ Գործում է 10 րոպե։",
+	"settings.layout.backTo": "Back to {name}"
 }

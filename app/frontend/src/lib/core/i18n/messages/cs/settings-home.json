@@ -6,5 +6,6 @@
 	"settings.home.matching": "Odpovídající nastavení",
 	"settings.home.noMatch": "Žádné odpovídající nastavení",
 	"settings.home.noMatchText": "Zkuste jiné slovo, třeba složka, klíč nebo heslo.",
-	"settings.home.clear": "Vymazat hledání"
+	"settings.home.clear": "Vymazat hledání",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

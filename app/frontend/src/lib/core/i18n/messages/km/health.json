@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "ការពិនិត្យមនុស្ស",
 	"health.kind.pluginImportCheck": "ការពិនិត្យការនាំចូលកម្មវិធីជំនួយ",
 	"health.check.peopleCheck": "ការពិនិត្យមនុស្ស",
-	"health.check.pluginImportCheck": "ការពិនិត្យការនាំចូលកម្មវិធីជំនួយ"
+	"health.check.pluginImportCheck": "ការពិនិត្យការនាំចូលកម្មវិធីជំនួយ",
+	"health.sections.tabLogs": "Logs"
 }

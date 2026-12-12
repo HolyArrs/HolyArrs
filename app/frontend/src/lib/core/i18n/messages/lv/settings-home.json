@@ -6,5 +6,6 @@
 	"settings.home.matching": "Atbilstošie iestatījumi",
 	"settings.home.noMatch": "Nav atbilstošu iestatījumu",
 	"settings.home.noMatchText": "Izmēģini citu vārdu, piemēram, mape, atslēga vai parole.",
-	"settings.home.clear": "Notīrīt meklēšanu"
+	"settings.home.clear": "Notīrīt meklēšanu",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

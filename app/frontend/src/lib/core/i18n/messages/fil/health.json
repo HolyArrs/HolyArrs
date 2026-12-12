@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Pagsusuri ng mga tao",
 	"health.check.peopleCheck": "Pagsusuri ng mga tao",
 	"health.kind.pluginImportCheck": "Pagsusuri ng plugin bago mag-import",
-	"health.check.pluginImportCheck": "Pagsusuri ng plugin bago mag-import"
+	"health.check.pluginImportCheck": "Pagsusuri ng plugin bago mag-import",
+	"health.sections.tabLogs": "Logs"
 }

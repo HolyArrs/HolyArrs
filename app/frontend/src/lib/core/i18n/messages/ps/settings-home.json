@@ -6,5 +6,6 @@
 	"settings.home.matching": "برابر تنظیمات",
 	"settings.home.noMatch": "هېڅ برابر تنظیم نشته",
 	"settings.home.noMatchText": "بله کلمه هڅه کړئ، لکه فولډر، کیلي یا پاسورډ.",
-	"settings.home.clear": "لټون پاک کړئ"
+	"settings.home.clear": "لټون پاک کړئ",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

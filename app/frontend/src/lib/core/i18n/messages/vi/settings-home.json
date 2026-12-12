@@ -6,5 +6,6 @@
 	"settings.home.matching": "Cài đặt phù hợp",
 	"settings.home.noMatch": "Không có cài đặt phù hợp",
 	"settings.home.noMatchText": "Hãy thử từ khác, như thư mục, khóa hoặc mật khẩu.",
-	"settings.home.clear": "Xóa tìm kiếm"
+	"settings.home.clear": "Xóa tìm kiếm",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

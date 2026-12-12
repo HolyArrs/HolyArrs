@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Athugun á fólki",
 	"health.check.peopleCheck": "Athugun á fólki",
 	"health.kind.pluginImportCheck": "Innflutningsathugun viðbótar",
-	"health.check.pluginImportCheck": "Innflutningsathugun viðbótar"
+	"health.check.pluginImportCheck": "Innflutningsathugun viðbótar",
+	"health.sections.tabLogs": "Logs"
 }

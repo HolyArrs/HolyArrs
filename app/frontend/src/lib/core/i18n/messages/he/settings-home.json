@@ -6,5 +6,6 @@
 	"settings.home.matching": "הגדרות תואמות",
 	"settings.home.noMatch": "אין הגדרות תואמות",
 	"settings.home.noMatchText": "נסה מילה אחרת, כמו תיקייה, מפתח או סיסמה.",
-	"settings.home.clear": "ניקוי החיפוש"
+	"settings.home.clear": "ניקוי החיפוש",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

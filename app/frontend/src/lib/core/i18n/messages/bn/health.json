@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "মানুষ পরীক্ষা",
 	"health.check.peopleCheck": "মানুষ পরীক্ষা",
 	"health.kind.pluginImportCheck": "প্লাগইন ইমপোর্ট যাচাই",
-	"health.check.pluginImportCheck": "প্লাগইন ইমপোর্ট যাচাই"
+	"health.check.pluginImportCheck": "প্লাগইন ইমপোর্ট যাচাই",
+	"health.sections.tabLogs": "Logs"
 }

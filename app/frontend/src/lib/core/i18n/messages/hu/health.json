@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Személyek ellenőrzése",
 	"health.check.peopleCheck": "Személyek ellenőrzése",
 	"health.kind.pluginImportCheck": "Bővítmény importellenőrzése",
-	"health.check.pluginImportCheck": "Bővítmény importellenőrzése"
+	"health.check.pluginImportCheck": "Bővítmény importellenőrzése",
+	"health.sections.tabLogs": "Logs"
 }

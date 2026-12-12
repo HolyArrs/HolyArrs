@@ -6,5 +6,6 @@
 	"settings.home.matching": "Passende Einstellungen",
 	"settings.home.noMatch": "Keine passenden Einstellungen",
 	"settings.home.noMatchText": "Versuch ein anderes Wort, etwa Ordner, Schlüssel oder Passwort.",
-	"settings.home.clear": "Suche löschen"
+	"settings.home.clear": "Suche löschen",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

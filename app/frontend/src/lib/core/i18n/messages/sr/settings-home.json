@@ -6,5 +6,6 @@
 	"settings.home.matching": "Одговарајућа подешавања",
 	"settings.home.noMatch": "Нема одговарајућих подешавања",
 	"settings.home.noMatchText": "Пробај другу реч, на пример фасцикла, кључ или лозинка.",
-	"settings.home.clear": "Обриши претрагу"
+	"settings.home.clear": "Обриши претрагу",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

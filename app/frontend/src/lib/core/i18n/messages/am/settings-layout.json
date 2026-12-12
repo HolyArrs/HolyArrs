@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "የይለፍ ቃል አዘጋጅ",
 	"settings.layout.signInAgainTitle": "መጀመሪያ እንደገና ግባ",
 	"settings.layout.confirmPasswordLabel": "የይለፍ ቃልህን አረጋግጥ",
-	"settings.layout.confirmPasswordDesc": "ቁልፎች፣ የይለፍ ቃሎች፣ ሰዎች እና ምትኬዎች የይለፍ ቃልህን ይፈልጋሉ። ለ10 ደቂቃ ያገለግላል።"
+	"settings.layout.confirmPasswordDesc": "ቁልፎች፣ የይለፍ ቃሎች፣ ሰዎች እና ምትኬዎች የይለፍ ቃልህን ይፈልጋሉ። ለ10 ደቂቃ ያገለግላል።",
+	"settings.layout.backTo": "Back to {name}"
 }

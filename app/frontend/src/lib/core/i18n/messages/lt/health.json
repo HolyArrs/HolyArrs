@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Žmonių patikra",
 	"health.check.peopleCheck": "Žmonių patikra",
 	"health.kind.pluginImportCheck": "Papildinio importo patikra",
-	"health.check.pluginImportCheck": "Papildinio importo patikra"
+	"health.check.pluginImportCheck": "Papildinio importo patikra",
+	"health.sections.tabLogs": "Logs"
 }

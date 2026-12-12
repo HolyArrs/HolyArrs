@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Jendearen egiaztapena",
 	"health.kind.pluginImportCheck": "Pluginen inportazio-egiaztapena",
 	"health.check.peopleCheck": "Jendearen egiaztapena",
-	"health.check.pluginImportCheck": "Pluginen inportazio-egiaztapena"
+	"health.check.pluginImportCheck": "Pluginen inportazio-egiaztapena",
+	"health.sections.tabLogs": "Logs"
 }

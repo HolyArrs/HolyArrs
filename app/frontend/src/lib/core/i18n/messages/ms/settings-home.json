@@ -6,5 +6,6 @@
 	"settings.home.matching": "Tetapan yang sepadan",
 	"settings.home.noMatch": "Tiada tetapan yang sepadan",
 	"settings.home.noMatchText": "Cuba perkataan lain, seperti folder, kunci atau kata laluan.",
-	"settings.home.clear": "Kosongkan carian"
+	"settings.home.clear": "Kosongkan carian",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

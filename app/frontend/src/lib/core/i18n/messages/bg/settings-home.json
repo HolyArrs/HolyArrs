@@ -6,5 +6,6 @@
 	"settings.home.matching": "Намерени настройки",
 	"settings.home.noMatch": "Няма съвпадащи настройки",
 	"settings.home.noMatchText": "Опитайте с друга дума, например папка, ключ или парола.",
-	"settings.home.clear": "Изчистване на търсенето"
+	"settings.home.clear": "Изчистване на търсенето",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

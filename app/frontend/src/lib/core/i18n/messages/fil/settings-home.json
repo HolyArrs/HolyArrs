@@ -6,5 +6,6 @@
 	"settings.home.matching": "Mga tugmang setting",
 	"settings.home.noMatch": "Walang tugmang setting",
 	"settings.home.noMatchText": "Subukan ang ibang salita, tulad ng folder, key o password.",
-	"settings.home.clear": "I-clear ang paghahanap"
+	"settings.home.clear": "I-clear ang paghahanap",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

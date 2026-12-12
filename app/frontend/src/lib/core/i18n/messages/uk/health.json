@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Перевірка людей",
 	"health.check.peopleCheck": "Перевірка людей",
 	"health.kind.pluginImportCheck": "Перевірка імпорту плагіном",
-	"health.check.pluginImportCheck": "Перевірка імпорту плагіном"
+	"health.check.pluginImportCheck": "Перевірка імпорту плагіном",
+	"health.sections.tabLogs": "Logs"
 }

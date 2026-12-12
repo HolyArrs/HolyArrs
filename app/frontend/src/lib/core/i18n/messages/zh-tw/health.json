@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "人員檢查",
 	"health.check.peopleCheck": "人員檢查",
 	"health.kind.pluginImportCheck": "外掛匯入檢查",
-	"health.check.pluginImportCheck": "外掛匯入檢查"
+	"health.check.pluginImportCheck": "外掛匯入檢查",
+	"health.sections.tabLogs": "Logs"
 }

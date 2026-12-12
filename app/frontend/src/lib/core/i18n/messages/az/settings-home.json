@@ -6,5 +6,6 @@
 	"settings.home.matching": "Uyğun ayarlar",
 	"settings.home.noMatch": "Uyğun ayar yoxdur",
 	"settings.home.noMatchText": "Başqa söz sınayın, məsələn qovluq, açar və ya parol.",
-	"settings.home.clear": "Axtarışı təmizlə"
+	"settings.home.clear": "Axtarışı təmizlə",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

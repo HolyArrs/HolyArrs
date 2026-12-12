@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Gwiriad pobl",
 	"health.kind.pluginImportCheck": "Gwiriad mewnforio ategion",
 	"health.check.peopleCheck": "Gwiriad pobl",
-	"health.check.pluginImportCheck": "Gwiriad mewnforio ategion"
+	"health.check.pluginImportCheck": "Gwiriad mewnforio ategion",
+	"health.sections.tabLogs": "Logs"
 }

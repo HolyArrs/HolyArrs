@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Ukuhlolwa kwabantu",
 	"health.kind.pluginImportCheck": "Ukuhlolwa kokungeniswa kwe-plugin",
 	"health.check.peopleCheck": "Ukuhlolwa kwabantu",
-	"health.check.pluginImportCheck": "Ukuhlolwa kokungeniswa kwe-plugin"
+	"health.check.pluginImportCheck": "Ukuhlolwa kokungeniswa kwe-plugin",
+	"health.sections.tabLogs": "Logs"
 }

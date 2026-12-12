@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "पासवर्ड सेट करा",
 	"settings.layout.signInAgainTitle": "आधी पुन्हा साइन इन करा",
 	"settings.layout.confirmPasswordLabel": "तुमचा पासवर्ड पुष्टी करा",
-	"settings.layout.confirmPasswordDesc": "की, पासवर्ड, लोक आणि बॅकअपसाठी तुमचा पासवर्ड लागतो. 10 मिनिटे वैध."
+	"settings.layout.confirmPasswordDesc": "की, पासवर्ड, लोक आणि बॅकअपसाठी तुमचा पासवर्ड लागतो. 10 मिनिटे वैध.",
+	"settings.layout.backTo": "Back to {name}"
 }

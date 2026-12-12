@@ -6,5 +6,6 @@
 	"settings.home.matching": "Találatok a beállításokban",
 	"settings.home.noMatch": "Nincs találat",
 	"settings.home.noMatchText": "Próbáljon másik szót, például mappa, kulcs vagy jelszó.",
-	"settings.home.clear": "Keresés törlése"
+	"settings.home.clear": "Keresés törlése",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

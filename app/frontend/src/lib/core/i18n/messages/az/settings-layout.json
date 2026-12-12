@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Parol təyin et",
 	"settings.layout.signInAgainTitle": "Əvvəlcə yenidən daxil olun",
 	"settings.layout.confirmPasswordLabel": "Parolunuzu təsdiqləyin",
-	"settings.layout.confirmPasswordDesc": "Açarlar, parollar, insanlar və ehtiyat nüsxələr üçün parolunuz lazımdır. 10 dəqiqə etibarlıdır."
+	"settings.layout.confirmPasswordDesc": "Açarlar, parollar, insanlar və ehtiyat nüsxələr üçün parolunuz lazımdır. 10 dəqiqə etibarlıdır.",
+	"settings.layout.backTo": "Back to {name}"
 }

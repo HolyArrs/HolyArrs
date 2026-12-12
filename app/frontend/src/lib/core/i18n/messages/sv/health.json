@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Personkontroll",
 	"health.check.peopleCheck": "Personkontroll",
 	"health.kind.pluginImportCheck": "Importkontroll från plugin",
-	"health.check.pluginImportCheck": "Importkontroll från plugin"
+	"health.check.pluginImportCheck": "Importkontroll från plugin",
+	"health.sections.tabLogs": "Logs"
 }

@@ -6,5 +6,6 @@
 	"settings.home.matching": "Postavke koje odgovaraju",
 	"settings.home.noMatch": "Nema postavki koje odgovaraju",
 	"settings.home.noMatchText": "Probaj drugu riječ, na primjer mapa, ključ ili lozinka.",
-	"settings.home.clear": "Očisti pretragu"
+	"settings.home.clear": "Očisti pretragu",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

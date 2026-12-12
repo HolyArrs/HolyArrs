@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "ਲੋਕ ਜਾਂਚ",
 	"health.kind.pluginImportCheck": "ਪਲੱਗਇਨ ਇੰਪੋਰਟ ਜਾਂਚ",
 	"health.check.peopleCheck": "ਲੋਕ ਜਾਂਚ",
-	"health.check.pluginImportCheck": "ਪਲੱਗਇਨ ਇੰਪੋਰਟ ਜਾਂਚ"
+	"health.check.pluginImportCheck": "ਪਲੱਗਇਨ ਇੰਪੋਰਟ ਜਾਂਚ",
+	"health.sections.tabLogs": "Logs"
 }

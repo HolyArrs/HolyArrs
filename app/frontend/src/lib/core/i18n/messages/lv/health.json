@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Cilvēku pārbaude",
 	"health.check.peopleCheck": "Cilvēku pārbaude",
 	"health.kind.pluginImportCheck": "Spraudņa importa pārbaude",
-	"health.check.pluginImportCheck": "Spraudņa importa pārbaude"
+	"health.check.pluginImportCheck": "Spraudņa importa pārbaude",
+	"health.sections.tabLogs": "Logs"
 }

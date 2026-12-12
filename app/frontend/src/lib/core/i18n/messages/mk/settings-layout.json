@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Постави лозинка",
 	"settings.layout.signInAgainTitle": "Прво најавете се повторно",
 	"settings.layout.confirmPasswordLabel": "Потврдете ја лозинката",
-	"settings.layout.confirmPasswordDesc": "Клучевите, лозинките, луѓето и резервните копии бараат ваша лозинка. Важи 10 минути."
+	"settings.layout.confirmPasswordDesc": "Клучевите, лозинките, луѓето и резервните копии бараат ваша лозинка. Важи 10 минути.",
+	"settings.layout.backTo": "Back to {name}"
 }

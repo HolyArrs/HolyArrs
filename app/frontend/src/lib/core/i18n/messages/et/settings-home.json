@@ -6,5 +6,6 @@
 	"settings.home.matching": "Sobivad seaded",
 	"settings.home.noMatch": "Sobivaid seadeid pole",
 	"settings.home.noMatchText": "Proovi mõnda teist sõna, näiteks kaust, võti või parool.",
-	"settings.home.clear": "Tühjenda otsing"
+	"settings.home.clear": "Tühjenda otsing",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

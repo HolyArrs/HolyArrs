@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "بررسی افراد",
 	"health.check.peopleCheck": "بررسی افراد",
 	"health.kind.pluginImportCheck": "بررسی ورود با افزونه",
-	"health.check.pluginImportCheck": "بررسی ورود با افزونه"
+	"health.check.pluginImportCheck": "بررسی ورود با افزونه",
+	"health.sections.tabLogs": "Logs"
 }

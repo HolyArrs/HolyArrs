@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Semakan orang",
 	"health.check.peopleCheck": "Semakan orang",
 	"health.kind.pluginImportCheck": "Semakan import plugin",
-	"health.check.pluginImportCheck": "Semakan import plugin"
+	"health.check.pluginImportCheck": "Semakan import plugin",
+	"health.sections.tabLogs": "Logs"
 }

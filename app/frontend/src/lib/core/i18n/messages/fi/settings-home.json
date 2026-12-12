@@ -6,5 +6,6 @@
 	"settings.home.matching": "Hakua vastaavat asetukset",
 	"settings.home.noMatch": "Ei vastaavia asetuksia",
 	"settings.home.noMatchText": "Kokeile toista sanaa, esimerkiksi kansio, avain tai salasana.",
-	"settings.home.clear": "Tyhjennä haku"
+	"settings.home.clear": "Tyhjennä haku",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

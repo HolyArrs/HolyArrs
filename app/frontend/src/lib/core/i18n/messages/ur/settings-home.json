@@ -6,5 +6,6 @@
 	"settings.home.matching": "ملتی سیٹنگز",
 	"settings.home.noMatch": "کوئی ملتی سیٹنگ نہیں",
 	"settings.home.noMatchText": "کوئی اور لفظ آزمائیں، جیسے فولڈر، کی یا پاس ورڈ۔",
-	"settings.home.clear": "تلاش صاف کریں"
+	"settings.home.clear": "تلاش صاف کریں",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

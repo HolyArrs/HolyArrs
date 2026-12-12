@@ -6,5 +6,6 @@
 	"settings.home.matching": "মিলে যাওয়া সেটিংস",
 	"settings.home.noMatch": "কোনো সেটিংস মেলেনি",
 	"settings.home.noMatchText": "অন্য একটি শব্দ চেষ্টা করুন, যেমন ফোল্ডার, কী বা পাসওয়ার্ড।",
-	"settings.home.clear": "সার্চ মুছুন"
+	"settings.home.clear": "সার্চ মুছুন",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

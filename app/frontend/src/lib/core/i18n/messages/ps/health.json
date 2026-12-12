@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "د خلکو ازموینه",
 	"health.kind.pluginImportCheck": "د پلګین د واردولو ازموینه",
 	"health.check.peopleCheck": "د خلکو ازموینه",
-	"health.check.pluginImportCheck": "د پلګین د واردولو ازموینه"
+	"health.check.pluginImportCheck": "د پلګین د واردولو ازموینه",
+	"health.sections.tabLogs": "Logs"
 }

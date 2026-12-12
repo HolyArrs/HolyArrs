@@ -6,5 +6,6 @@
 	"settings.home.matching": "الإعدادات المطابقة",
 	"settings.home.noMatch": "لا توجد إعدادات مطابقة",
 	"settings.home.noMatchText": "جرّب كلمة أخرى، مثل مجلد أو مفتاح أو كلمة المرور.",
-	"settings.home.clear": "امسح البحث"
+	"settings.home.clear": "امسح البحث",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

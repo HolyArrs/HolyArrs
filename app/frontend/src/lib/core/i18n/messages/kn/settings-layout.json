@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "ಪಾಸ್‌ವರ್ಡ್ ಹೊಂದಿಸಿ",
 	"settings.layout.signInAgainTitle": "ಮೊದಲು ಮತ್ತೆ ಸೈನ್ ಇನ್ ಮಾಡಿ",
 	"settings.layout.confirmPasswordLabel": "ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ದೃಢೀಕರಿಸಿ",
-	"settings.layout.confirmPasswordDesc": "ಕೀಗಳು, ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಜನರು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳಿಗೆ ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು. 10 ನಿಮಿಷಗಳವರೆಗೆ ಮಾನ್ಯ."
+	"settings.layout.confirmPasswordDesc": "ಕೀಗಳು, ಪಾಸ್‌ವರ್ಡ್‌ಗಳು, ಜನರು ಮತ್ತು ಬ್ಯಾಕಪ್‌ಗಳಿಗೆ ನಿಮ್ಮ ಪಾಸ್‌ವರ್ಡ್ ಬೇಕು. 10 ನಿಮಿಷಗಳವರೆಗೆ ಮಾನ್ಯ.",
+	"settings.layout.backTo": "Back to {name}"
 }

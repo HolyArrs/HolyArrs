@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Stel 'n wagwoord",
 	"settings.layout.signInAgainTitle": "Meld eers weer aan",
 	"settings.layout.confirmPasswordLabel": "Bevestig jou wagwoord",
-	"settings.layout.confirmPasswordDesc": "Sleutels, wagwoorde, mense en rugsteune het jou wagwoord nodig. Geldig vir 10 minute."
+	"settings.layout.confirmPasswordDesc": "Sleutels, wagwoorde, mense en rugsteune het jou wagwoord nodig. Geldig vir 10 minute.",
+	"settings.layout.backTo": "Back to {name}"
 }

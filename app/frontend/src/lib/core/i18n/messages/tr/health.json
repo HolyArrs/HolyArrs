@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Kişi denetimi",
 	"health.check.peopleCheck": "Kişi denetimi",
 	"health.kind.pluginImportCheck": "Eklenti içe aktarma denetimi",
-	"health.check.pluginImportCheck": "Eklenti içe aktarma denetimi"
+	"health.check.pluginImportCheck": "Eklenti içe aktarma denetimi",
+	"health.sections.tabLogs": "Logs"
 }

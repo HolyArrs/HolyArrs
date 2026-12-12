@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { FinishSetupCard } from '#lib/setup/index.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	// Settings home: five group cards in a Bento grid over the blurred wall of this Library's posters. Each card shows what lives inside it and opens on its first page (a zoom on wider screens, a push on phones). My account is in the account menu.
+	// Settings home: one card per section in a Bento grid over the blurred wall of this Library's posters, Libraries big and first, the cards arriving one after another. Each card opens its section's page (a zoom on wider screens). Phones get a plain list. Profile is the sidebar's own card.
 	import Icon from '#lib/ui/Icon.svelte';
 	import SettingsTile from '#lib/ui/SettingsTile.svelte';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
@@ -16,18 +16,21 @@
 	import { goto, preloadData } from '$app/navigation';
 	import { onMount, tick } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
-	import { grouped, groups as allGroups, sections as all, visible } from '#lib/core/settings.ts';
+	import { groupPath, grouped, groups as allGroups, sections as all, visible } from '#lib/core/settings.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { settingsFind } from '#lib/core/settings-find.svelte.ts';
 
 	const sections = $derived(visible(all, session.can).filter((section) => !offPartName(partsNow.answer, section.href)));
-	const groups = $derived(grouped(sections).filter((g) => g.group.id !== 'account'));
-	const open = $derived(new Set(sections.map((s) => s.href)));
+	const groups = $derived(grouped(sections).filter((g) => g.group.id !== 'profile'));
+	// The drawings were made for the first five groups; the newer sections borrow the nearest one.
+	const ART: Record<string, string> = { libraries: 'library', downloads: 'downloads', access: 'users', apps: 'connections', system: 'system' };
+	// Logs live on the Status page now; searching for them still finds them there.
+	const open = $derived(new Set([...sections.map((s) => s.href), ...groups.map((g) => groupPath(g.group.id)), ...(session.can('users') ? ['/settings/logs'] : [])]));
 	const sectionOf = (href: string) => all.find((s) => s.href === href);
 	const groupLabel = (href: string) => allGroups.find((g) => g.id === sectionOf(href)?.group)?.label ?? '';
 
 	// Pages are results too, so "subtitles" finds the page as well as its fields.
-	const index = $derived<SettingEntry[]>([...sections.map((s) => ({ label: s.label, href: s.href, anchor: '', words: s.about })), ...settingIndex.filter((entry) => !entry.need || session.can(entry.need))]);
+	const index = $derived<SettingEntry[]>([...groups.map((g) => ({ label: g.group.label, href: groupPath(g.group.id), anchor: '', words: g.group.about })), ...sections.map((s) => ({ label: s.label, href: s.href, anchor: '', words: s.about })), ...settingIndex.filter((entry) => !entry.need || session.can(entry.need))]);
 
 	// The top bar's "Search settings" (or the field below on a phone) hands over ?q= too.
 	const q0 = page.url.searchParams.get('q');
@@ -41,7 +44,9 @@
 	const answer = $derived(settingsNow.answer);
 
 	const tone = (s: GroupState) => (s === 'attention' ? 'fail' : s === 'unset' ? 'wait' : s === 'ok' ? 'ok' : '');
-	const link = (r: SettingEntry) => to(r.href) + (r.anchor ? `#${r.anchor}` : '');
+	// Cards that moved to their own Profile page, and Logs on Status.
+	const moved: Record<string, string> = { 'twofactor-me': '/settings/security', 'sessions-me': '/settings/security', 'alerts-me': '/settings/my-alerts' };
+	const link = (r: SettingEntry) => (r.href === '/settings/logs' ? to('/health') + '?tab=logs' : to(moved[r.anchor] ?? r.href) + (r.anchor ? `#${r.anchor}` : ''));
 
 	let home = $state<HTMLElement>();
 
@@ -124,7 +129,7 @@
 							<SettingsTile icon={s?.icon ?? 'settings'} tint={s?.tint ?? 'gray'} />
 							<span class="setting-copy">
 								<strong>{entryLabel(r)}</strong>
-								<span>{r.anchor ? `${groupLabel(r.href)} › ${s?.label ?? ''}${r.advanced ? ' › ' + t('settings.home.advanced') : ''}` : t('settings.home.page', { group: groupLabel(r.href) })}</span>
+								<span>{r.href === '/settings/logs' ? t('settings.home.statusLogs') : r.anchor ? `${groupLabel(r.href)} › ${s?.label ?? ''}${r.advanced ? ' › ' + t('settings.home.advanced') : ''}` : t('settings.home.page', { group: groupLabel(r.href) })}</span>
 							</span>
 							<Icon name="chevronRight" size={16} />
 						</a>
@@ -137,10 +142,10 @@
 	{:else}
 		<!-- Problems show in the alerts panel and as the group's chip on its card, not as a banner here. -->
 		<div class="bento" data-count={groups.length}>
-			{#each groups as { group, items } (group.id)}
+			{#each groups as { group, items }, i (group.id)}
 				{@const gs = answer ? groupState(answer, items.map((i) => i.href)) : null}
-				{@const href = to(items[0].href)}
-				<a class="sx-card" {href} data-group={group.id} data-testid="settings-group" aria-describedby="line-{group.id}" onclick={(e) => openGroup(e, group.id, href)} onpointerenter={() => warm(href)} onpointerdown={() => warm(href)} onfocus={() => warm(href)}>
+				{@const href = to(groupPath(group.id))}
+				<a class="sx-card" {href} data-group={group.id} data-testid="settings-group" style="--i: {i}" aria-describedby="line-{group.id}" onclick={(e) => openGroup(e, group.id, href)} onpointerenter={() => warm(href)} onpointerdown={() => warm(href)} onfocus={() => warm(href)}>
 					<span class="sx-face">
 						<span class="lift" aria-hidden="true"></span>
 						<span class="words">
@@ -148,11 +153,24 @@
 							<span class="pp" id="line-{group.id}">{group.line}</span>
 						</span>
 						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state)}" data-testid="group-status">{stateWords(gs)}</span>{/if}
-						<span class="art-hold"><GroupArt group={group.id} posters={homeArt.posters} people={homeArt.people} /></span>
+						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} people={homeArt.people} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} stroke={1.4} /></span>{/if}
 					</span>
 				</a>
 			{/each}
 		</div>
+		<ul class="phone-list card" data-testid="settings-list">
+			{#each groups as { group, items } (group.id)}
+				{@const gs = answer ? groupState(answer, items.map((i) => i.href)) : null}
+				<li>
+					<a href={to(groupPath(group.id))} data-testid="settings-list-item">
+						<Icon name={group.icon} size={20} />
+						<span class="li-txt"><strong>{group.label}</strong><span>{group.line}</span></span>
+						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state)}">{stateWords(gs)}</span>{/if}
+						<Icon name="chevronRight" size={16} />
+					</a>
+				</li>
+			{/each}
+		</ul>
 	{/if}
 </div>
 
@@ -171,10 +189,25 @@
 
 	.fix { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 6px 0 12px; color: var(--accent-text); font: var(--t-callout); font-weight: 600; }
 
-	/* Bento: Library tall on the left, four around it. */
-	.bento { flex: 0 1 auto; height: min(820px, 100%); display: grid; grid-template-columns: 1.35fr 1fr 1fr; grid-template-rows: minmax(150px, 1fr) minmax(150px, 1fr); gap: 14px; min-height: 0; }
+	/* Bento: Libraries tall on the left, the other sections around it. */
+	.bento { flex: 0 1 auto; height: min(820px, 100%); display: grid; grid-template-columns: 1.35fr repeat(3, 1fr); grid-template-rows: minmax(150px, 1fr) minmax(150px, 1fr); gap: 14px; min-height: 0; }
+	/* The cards arrive one after another: Libraries first and furthest, the rest as a wave with shrinking gaps. */
+	.sx-card { animation: sx-in 620ms cubic-bezier(0.22, 1, 0.36, 1) backwards; animation-delay: calc(60ms + var(--i, 0) * 55ms - var(--i, 0) * var(--i, 0) * 2.5ms); }
+	.sx-card:first-child { animation-name: sx-lead; animation-duration: 760ms; }
+	@keyframes sx-in { from { opacity: 0; transform: translateY(14px) scale(0.985); } }
+	@keyframes sx-lead { from { opacity: 0; transform: translateY(26px) scale(0.97); } }
+	.art-icon { position: absolute; right: 22px; bottom: 18px; color: color-mix(in srgb, var(--text) 22%, transparent); }
+	.phone-list { display: none; margin: 0; padding: 4px 0 !important; list-style: none; }
+	.phone-list li + li { box-shadow: inset 0 1px 0 var(--line); }
+	.phone-list a { display: flex; align-items: center; gap: 14px; min-height: 60px; padding: 10px 14px; color: var(--text); text-decoration: none; }
+	.phone-list a > :global(.icon:first-child) { color: var(--accent-text); flex: none; }
+	.phone-list a > :global(.icon:last-child) { color: var(--text-muted); flex: none; }
+	.li-txt { display: block; min-width: 0; flex: 1; }
+	.li-txt strong { display: block; font: 600 16px/1.3 var(--font-ui); }
+	.li-txt span { display: block; margin-top: 2px; color: var(--text-muted); font: 400 13px/1.35 var(--font-ui); }
+	.phone-list .chip { position: static; flex: none; }
 	.sx-card { position: relative; display: block; min-width: 0; border-radius: var(--r-panel); color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; }
-	.sx-card[data-group='library'] { grid-row: span 2; }
+	.sx-card[data-group='libraries'] { grid-row: span 2; }
 	.sx-card:focus-visible { outline: none; }
 	.sx-card:focus-visible .sx-face { box-shadow: var(--focus-ring), 0 1px 2px rgb(0 0 0 / 0.12); }
 	/* The link box never moves (so the pointer never slips off its edge and the hover never flickers); the face inside it lifts. */
@@ -192,7 +225,7 @@
 	.words { position: relative; z-index: 2; display: block; }
 	.nm { font: 700 22px/1.2 var(--font-display, var(--font-ui)); letter-spacing: -0.018em; }
 	.pp { display: block; margin-top: 4px; color: var(--text-muted); font: var(--t-subhead); }
-	.sx-card[data-group='library'] .nm { font-size: 30px; letter-spacing: -0.022em; }
+	.sx-card[data-group='libraries'] .nm { font-size: 30px; letter-spacing: -0.022em; }
 	.chip { position: absolute; z-index: 2; top: 20px; right: 20px; }
 	.art-hold :global(.sx-art) { transition: transform 700ms var(--ease-out); }
 	@media (hover: hover) {
@@ -205,13 +238,16 @@
 	/* Tablet: Library across the top, two by two under it. */
 	@media (min-width: 768px) and (max-width: 1100px) {
 		.sx-home { height: auto; }
-		.bento { grid-template-columns: 1fr 1fr; grid-template-rows: 260px repeat(2, 220px); min-height: 0; flex: none; height: auto; }
-		.sx-card[data-group='library'] { grid-row: auto; grid-column: span 2; }
+		.bento { grid-template-columns: 1fr 1fr; grid-template-rows: 260px; grid-auto-rows: 220px; min-height: 0; flex: none; height: auto; }
+		.sx-card[data-group='libraries'] { grid-row: auto; grid-column: span 2; }
 	}
 	/* Phone: two columns, Library wide on top. */
 	@media (max-width: 767px) {
 		.sx-home { min-height: 0; height: auto; }
 		.lede { margin: -10px 0 16px; }
+		/* Phones: a plain list of the sections instead of the cards. */
+		.bento { display: none !important; }
+		.phone-list { display: block; }
 		.bento { grid-template-columns: 1fr 1fr; grid-template-rows: 210px; grid-auto-rows: 168px; gap: 12px; min-height: 0; flex: none; height: auto; }
 		.sx-card[data-group='library'] { grid-row: auto; grid-column: span 2; }
 		/* Words first, the drawing after them: a long line (Finnish, Hungarian) pushes the drawing down instead of running under it. */
@@ -227,6 +263,7 @@
 	.bento[data-count='4'] .sx-card:last-child { grid-column: span 2; }
 
 	@media (prefers-reduced-motion: reduce) {
+		.sx-card { animation: none; }
 		.sx-face, .lift, .art-hold :global(.sx-art) { transition: none; }
 		.sx-card:hover .sx-face, .sx-card:active .sx-face { transform: none; }
 		.sx-card:hover .art-hold :global(.sx-art) { transform: none; }

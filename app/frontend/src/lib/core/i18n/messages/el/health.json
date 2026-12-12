@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Έλεγχος ατόμων",
 	"health.check.peopleCheck": "Έλεγχος ατόμων",
 	"health.kind.pluginImportCheck": "Έλεγχος εισαγωγής από πρόσθετο",
-	"health.check.pluginImportCheck": "Έλεγχος εισαγωγής από πρόσθετο"
+	"health.check.pluginImportCheck": "Έλεγχος εισαγωγής από πρόσθετο",
+	"health.sections.tabLogs": "Logs"
 }

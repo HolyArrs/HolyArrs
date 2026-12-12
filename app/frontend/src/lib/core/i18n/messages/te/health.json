@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "వ్యక్తుల తనిఖీ",
 	"health.kind.pluginImportCheck": "ప్లగిన్ దిగుమతి తనిఖీ",
 	"health.check.peopleCheck": "వ్యక్తుల తనిఖీ",
-	"health.check.pluginImportCheck": "ప్లగిన్ దిగుమతి తనిఖీ"
+	"health.check.pluginImportCheck": "ప్లగిన్ దిగుమతి తనిఖీ",
+	"health.sections.tabLogs": "Logs"
 }

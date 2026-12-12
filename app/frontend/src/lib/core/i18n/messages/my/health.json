@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "လူများ စစ်ဆေးမှု",
 	"health.kind.pluginImportCheck": "Plugin import စစ်ဆေးမှု",
 	"health.check.peopleCheck": "လူများ စစ်ဆေးမှု",
-	"health.check.pluginImportCheck": "Plugin import စစ်ဆေးမှု"
+	"health.check.pluginImportCheck": "Plugin import စစ်ဆေးမှု",
+	"health.sections.tabLogs": "Logs"
 }

@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "මුරපදයක් සකසන්න",
 	"settings.layout.signInAgainTitle": "මුලින්ම නැවත පුරනය වන්න",
 	"settings.layout.confirmPasswordLabel": "ඔබේ මුරපදය තහවුරු කරන්න",
-	"settings.layout.confirmPasswordDesc": "යතුරු, මුරපද, පුද්ගලයන් සහ උපස්ථ සඳහා ඔබේ මුරපදය අවශ්‍යයි. මිනිත්තු 10ක් වලංගුයි."
+	"settings.layout.confirmPasswordDesc": "යතුරු, මුරපද, පුද්ගලයන් සහ උපස්ථ සඳහා ඔබේ මුරපදය අවශ්‍යයි. මිනිත්තු 10ක් වලංගුයි.",
+	"settings.layout.backTo": "Back to {name}"
 }

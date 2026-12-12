@@ -6,5 +6,6 @@
 	"settings.home.matching": "შესაბამისი პარამეტრები",
 	"settings.home.noMatch": "შესაბამისი პარამეტრები არ არის",
 	"settings.home.noMatchText": "სცადეთ სხვა სიტყვა, მაგ. საქაღალდე, გასაღები ან პაროლი.",
-	"settings.home.clear": "ძებნის გასუფთავება"
+	"settings.home.clear": "ძებნის გასუფთავება",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

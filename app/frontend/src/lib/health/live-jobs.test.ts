@@ -14,7 +14,7 @@ const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record
 describe('job names', () => {
 	it('names the import from other apps, with or without a running job', () => {
 		const lj = new LiveJobs();
-		expect(lj.nameOf('migrate_move')).toBe('Import from other apps');
+		expect(lj.nameOf('migrate_move')).toBe('Import from Old Apps');
 		expect(lj.nameOf('migrate_undo')).toBe('Undo import');
 		expect(lj.nameOf('something_new')).toBe('something new');
 	});

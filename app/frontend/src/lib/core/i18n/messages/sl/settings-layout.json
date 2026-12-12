@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Nastavi geslo",
 	"settings.layout.signInAgainTitle": "Najprej se znova prijavi",
 	"settings.layout.confirmPasswordLabel": "Potrdi svoje geslo",
-	"settings.layout.confirmPasswordDesc": "Ključi, gesla, ljudje in varnostne kopije zahtevajo tvoje geslo. Velja 10 minut."
+	"settings.layout.confirmPasswordDesc": "Ključi, gesla, ljudje in varnostne kopije zahtevajo tvoje geslo. Velja 10 minut.",
+	"settings.layout.backTo": "Back to {name}"
 }

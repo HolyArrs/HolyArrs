@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Ukaguzi wa watu",
 	"health.kind.pluginImportCheck": "Ukaguzi wa uletaji wa programu-jalizi",
 	"health.check.peopleCheck": "Ukaguzi wa watu",
-	"health.check.pluginImportCheck": "Ukaguzi wa uletaji wa programu-jalizi"
+	"health.check.pluginImportCheck": "Ukaguzi wa uletaji wa programu-jalizi",
+	"health.sections.tabLogs": "Logs"
 }

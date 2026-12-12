@@ -6,5 +6,6 @@
 	"settings.home.matching": "Treff i innstillinger",
 	"settings.home.noMatch": "Ingen treff i innstillinger",
 	"settings.home.noMatchText": "Prøv et annet ord, for eksempel mappe, nøkkel eller passord.",
-	"settings.home.clear": "Tøm søket"
+	"settings.home.clear": "Tøm søket",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

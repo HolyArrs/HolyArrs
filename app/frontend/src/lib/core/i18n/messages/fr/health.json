@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Vérification des personnes",
 	"health.check.peopleCheck": "Vérification des personnes",
 	"health.kind.pluginImportCheck": "Vérification d'import par plugin",
-	"health.check.pluginImportCheck": "Vérification d'import par plugin"
+	"health.check.pluginImportCheck": "Vérification d'import par plugin",
+	"health.sections.tabLogs": "Logs"
 }

@@ -6,5 +6,6 @@
 	"settings.home.matching": "ការកំណត់ដែលត្រូវគ្នា",
 	"settings.home.noMatch": "គ្មានការកំណត់ដែលត្រូវគ្នា",
 	"settings.home.noMatchText": "សាកពាក្យផ្សេង ដូចជា ថត key ឬពាក្យសម្ងាត់។",
-	"settings.home.clear": "សម្អាតការស្វែងរក"
+	"settings.home.clear": "សម្អាតការស្វែងរក",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

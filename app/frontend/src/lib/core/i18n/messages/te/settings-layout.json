@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "పాస్‌వర్డ్ సెట్ చేయండి",
 	"settings.layout.signInAgainTitle": "ముందు మళ్లీ సైన్ ఇన్ చేయండి",
 	"settings.layout.confirmPasswordLabel": "మీ పాస్‌వర్డ్ నిర్ధారించండి",
-	"settings.layout.confirmPasswordDesc": "కీలు, పాస్‌వర్డ్‌లు, వ్యక్తులు, బ్యాకప్‌లకు మీ పాస్‌వర్డ్ అవసరం. 10 నిమిషాలు చెల్లుతుంది."
+	"settings.layout.confirmPasswordDesc": "కీలు, పాస్‌వర్డ్‌లు, వ్యక్తులు, బ్యాకప్‌లకు మీ పాస్‌వర్డ్ అవసరం. 10 నిమిషాలు చెల్లుతుంది.",
+	"settings.layout.backTo": "Back to {name}"
 }

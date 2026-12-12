@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Нууц үг тохируулах",
 	"settings.layout.signInAgainTitle": "Эхлээд дахин нэвтэрнэ үү",
 	"settings.layout.confirmPasswordLabel": "Нууц үгээ баталгаажуулна уу",
-	"settings.layout.confirmPasswordDesc": "Түлхүүр, нууц үг, хүмүүс, нөөцөд таны нууц үг хэрэгтэй. 10 минут хүчинтэй."
+	"settings.layout.confirmPasswordDesc": "Түлхүүр, нууц үг, хүмүүс, нөөцөд таны нууц үг хэрэгтэй. 10 минут хүчинтэй.",
+	"settings.layout.backTo": "Back to {name}"
 }

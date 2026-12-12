@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "Pór un contrasinal",
 	"settings.layout.signInAgainTitle": "Primeiro inicia sesión de novo",
 	"settings.layout.confirmPasswordLabel": "Confirma o teu contrasinal",
-	"settings.layout.confirmPasswordDesc": "As chaves, os contrasinais, as persoas e as copias de seguranza precisan o teu contrasinal. Vale durante 10 minutos."
+	"settings.layout.confirmPasswordDesc": "As chaves, os contrasinais, as persoas e as copias de seguranza precisan o teu contrasinal. Vale durante 10 minutos.",
+	"settings.layout.backTo": "Back to {name}"
 }

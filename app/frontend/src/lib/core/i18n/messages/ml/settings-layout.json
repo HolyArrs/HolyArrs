@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "പാസ്‌വേഡ് സജ്ജമാക്കുക",
 	"settings.layout.signInAgainTitle": "ആദ്യം വീണ്ടും സൈൻ ഇൻ ചെയ്യുക",
 	"settings.layout.confirmPasswordLabel": "പാസ്‌വേഡ് സ്ഥിരീകരിക്കുക",
-	"settings.layout.confirmPasswordDesc": "കീകൾ, പാസ്‌വേഡുകൾ, ആളുകൾ, ബാക്കപ്പുകൾ എന്നിവയ്ക്ക് നിങ്ങളുടെ പാസ്‌വേഡ് വേണം. 10 മിനിറ്റ് സാധുവാണ്."
+	"settings.layout.confirmPasswordDesc": "കീകൾ, പാസ്‌വേഡുകൾ, ആളുകൾ, ബാക്കപ്പുകൾ എന്നിവയ്ക്ക് നിങ്ങളുടെ പാസ്‌വേഡ് വേണം. 10 മിനിറ്റ് സാധുവാണ്.",
+	"settings.layout.backTo": "Back to {name}"
 }

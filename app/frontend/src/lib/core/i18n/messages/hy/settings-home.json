@@ -6,5 +6,6 @@
 	"settings.home.matching": "Համապատասխան կարգավորումներ",
 	"settings.home.noMatch": "Համապատասխան կարգավորումներ չկան",
 	"settings.home.noMatchText": "Փորձեք այլ բառ, օրինակ՝ թղթապանակ, բանալի կամ գաղտնաբառ։",
-	"settings.home.clear": "Մաքրել որոնումը"
+	"settings.home.clear": "Մաքրել որոնումը",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

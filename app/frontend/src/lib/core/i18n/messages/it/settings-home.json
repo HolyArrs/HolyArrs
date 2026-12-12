@@ -6,5 +6,6 @@
 	"settings.home.matching": "Impostazioni corrispondenti",
 	"settings.home.noMatch": "Nessuna impostazione corrispondente",
 	"settings.home.noMatchText": "Prova un'altra parola, tipo cartella, chiave o password.",
-	"settings.home.clear": "Cancella la ricerca"
+	"settings.home.clear": "Cancella la ricerca",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

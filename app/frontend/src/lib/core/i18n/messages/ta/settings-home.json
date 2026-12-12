@@ -6,5 +6,6 @@
 	"settings.home.matching": "பொருந்தும் அமைப்புகள்",
 	"settings.home.noMatch": "பொருந்தும் அமைப்புகள் இல்லை",
 	"settings.home.noMatchText": "கோப்புறை, விசை அல்லது கடவுச்சொல் போன்ற வேறொரு சொல்லை முயலுங்கள்.",
-	"settings.home.clear": "தேடலை அழி"
+	"settings.home.clear": "தேடலை அழி",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

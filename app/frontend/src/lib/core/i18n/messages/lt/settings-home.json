@@ -6,5 +6,6 @@
 	"settings.home.matching": "Atitinkantys nustatymai",
 	"settings.home.noMatch": "Atitinkančių nustatymų nėra",
 	"settings.home.noMatchText": "Pabandykite kitą žodį, pavyzdžiui aplankas, raktas ar slaptažodis.",
-	"settings.home.clear": "Išvalyti paiešką"
+	"settings.home.clear": "Išvalyti paiešką",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

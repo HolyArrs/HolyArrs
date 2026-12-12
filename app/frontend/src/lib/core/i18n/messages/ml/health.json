@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "ആളുകളുടെ പരിശോധന",
 	"health.kind.pluginImportCheck": "പ്ലഗിൻ ഇംപോർട്ട് പരിശോധന",
 	"health.check.peopleCheck": "ആളുകളുടെ പരിശോധന",
-	"health.check.pluginImportCheck": "പ്ലഗിൻ ഇംപോർട്ട് പരിശോധന"
+	"health.check.pluginImportCheck": "പ്ലഗിൻ ഇംപോർട്ട് പരിശോധന",
+	"health.sections.tabLogs": "Logs"
 }

@@ -6,5 +6,6 @@
 	"settings.home.matching": "Setări potrivite",
 	"settings.home.noMatch": "Nicio setare potrivită",
 	"settings.home.noMatchText": "Încearcă alt cuvânt, de exemplu dosar, cheie sau parolă.",
-	"settings.home.clear": "Șterge căutarea"
+	"settings.home.clear": "Șterge căutarea",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

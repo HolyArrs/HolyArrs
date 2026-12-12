@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "Preverjanje oseb",
 	"health.kind.pluginImportCheck": "Preverjanje uvoza vtičnika",
 	"health.check.peopleCheck": "Preverjanje oseb",
-	"health.check.pluginImportCheck": "Preverjanje uvoza vtičnika"
+	"health.check.pluginImportCheck": "Preverjanje uvoza vtičnika",
+	"health.sections.tabLogs": "Logs"
 }

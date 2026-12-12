@@ -11,5 +11,6 @@
 	"settings.layout.setPasswordLabel": "ਪਾਸਵਰਡ ਬਣਾਓ",
 	"settings.layout.signInAgainTitle": "ਪਹਿਲਾਂ ਮੁੜ ਸਾਈਨ ਇਨ ਕਰੋ",
 	"settings.layout.confirmPasswordLabel": "ਆਪਣਾ ਪਾਸਵਰਡ ਪੁਸ਼ਟੀ ਕਰੋ",
-	"settings.layout.confirmPasswordDesc": "ਕੁੰਜੀਆਂ, ਪਾਸਵਰਡ, ਲੋਕ ਅਤੇ ਬੈਕਅੱਪ ਲਈ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ। 10 ਮਿੰਟ ਲਈ ਚੱਲਦਾ ਹੈ।"
+	"settings.layout.confirmPasswordDesc": "ਕੁੰਜੀਆਂ, ਪਾਸਵਰਡ, ਲੋਕ ਅਤੇ ਬੈਕਅੱਪ ਲਈ ਤੁਹਾਡਾ ਪਾਸਵਰਡ ਚਾਹੀਦਾ ਹੈ। 10 ਮਿੰਟ ਲਈ ਚੱਲਦਾ ਹੈ।",
+	"settings.layout.backTo": "Back to {name}"
 }

@@ -54,7 +54,7 @@ describe('status rows', () => {
 		expect(jobTone(job({ state: 'part_off' }), NOW).word).toBe('Part is off');
 		expect(jobTone(job({ state: 'safe_mode' }), NOW).word).toBe('Safe mode');
 		// A check that found nothing to do counts as seen, with its reason.
-		expect(jobTone(job({ kind: 'sync_plex_watchlists', last_checked: '2026-11-02T09:59:00Z', last_skip: 'setting_off' }), NOW)).toMatchObject({ tone: 'ok', word: 'OK', reason: 'Off: turn on Request from Plex watchlists in Request rules' });
+		expect(jobTone(job({ kind: 'sync_plex_watchlists', last_checked: '2026-11-02T09:59:00Z', last_skip: 'setting_off' }), NOW)).toMatchObject({ tone: 'ok', word: 'OK', reason: 'Off: turn on Request from Plex watchlists in Requests' });
 		expect(buildRows({ schedules: [job({ last_checked: '2026-11-02T09:59:00Z', last_skip: 'nothing' })] })[0].lastRun).toBe('2026-11-02T09:59:00Z');
 	});
 

@@ -295,5 +295,6 @@
 	"health.kind.peopleCheck": "صارفین کی جانچ",
 	"health.kind.pluginImportCheck": "پلگ ان امپورٹ جانچ",
 	"health.check.peopleCheck": "صارفین کی جانچ",
-	"health.check.pluginImportCheck": "پلگ ان امپورٹ جانچ"
+	"health.check.pluginImportCheck": "پلگ ان امپورٹ جانچ",
+	"health.sections.tabLogs": "Logs"
 }

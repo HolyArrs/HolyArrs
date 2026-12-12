@@ -6,5 +6,6 @@
 	"settings.home.matching": "मेल खाती सेटिंग",
 	"settings.home.noMatch": "कोई सेटिंग नहीं मिली",
 	"settings.home.noMatchText": "कोई और शब्द आज़माएं, जैसे फ़ोल्डर, कुंजी या पासवर्ड।",
-	"settings.home.clear": "खोज साफ़ करें"
+	"settings.home.clear": "खोज साफ़ करें",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }

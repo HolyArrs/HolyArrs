@@ -6,5 +6,6 @@
 	"settings.home.matching": "Paramètres correspondants",
 	"settings.home.noMatch": "Aucun paramètre correspondant",
 	"settings.home.noMatchText": "Essayez un autre mot, comme dossier, clé ou mot de passe.",
-	"settings.home.clear": "Effacer la recherche"
+	"settings.home.clear": "Effacer la recherche",
+	"settings.home.statusLogs": "Status › Logs (outside Settings)"
 }
