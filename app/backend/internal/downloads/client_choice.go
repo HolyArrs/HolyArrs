@@ -63,6 +63,8 @@ type settings struct {
 	replaceVanished      bool
 	// removeStalled off leaves stalled and dead torrents in the Downloader to seed.
 	removeStalled bool
+	// deadRule marks a failure from the dead or crawling torrent rule (set by failDead).
+	deadRule bool
 	// downloaderStuck is set per Downloader for one sync (see downloaderStuck).
 	downloaderStuck bool
 	// The dead or crawling torrent rule; zero is off.

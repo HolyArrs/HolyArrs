@@ -533,7 +533,11 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		}
 	}
 	m.eventWith(ctx, &next, kind, summary, extra)
-	if next.State == "failed" && st.removeFailed && (st.removeStalled || !stalled) {
+	leave := next.State == "failed" && st.removeFailed && !st.removeStalled && (stalled || st.deadRule)
+	if leave {
+		m.event(ctx, &next, "download_changed", "Left in "+dr.Name+" to keep seeding (Remove stalled and dead torrents is off)")
+	}
+	if next.State == "failed" && st.removeFailed && !leave {
 		if e, err := m.engine(ctx, dr); err == nil {
 			// Keep the files when the client itself reported the failure, so the user can look at them.
 			// A stall keeps them too: the download may only have paused.
@@ -570,7 +574,7 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 func (m *Manager) failDead(ctx context.Context, dr domain.Downloader, d domain.Download, reason string, st settings) {
 	next := d
 	next.State, next.StateReason = "failed", &reason
-	st.removeFailed = st.removeFailed && st.removeStalled
+	st.deadRule = true
 	m.failed(ctx, dr, d, next, st, domain.System)
 }
 

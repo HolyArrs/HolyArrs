@@ -34,6 +34,9 @@ func TestRemoveStalledOffLeavesTheTorrent(t *testing.T) {
 		if len(w.fake.deleted) != 0 {
 			t.Fatalf("dead %v: removed %v", dead, w.fake.deleted)
 		}
+		if countEvents(t, w, "download_changed", id) != 1 {
+			t.Fatalf("dead %v: no History note that it was left to seed", dead)
+		}
 	}
 }
 
