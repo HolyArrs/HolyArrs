@@ -5,8 +5,10 @@ import (
 	"encoding/json"
 	"maps"
 	"slices"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -45,6 +47,9 @@ func AddPresent(ctx context.Context, q database.Lister, files ...*mediafiles.Fil
 		return err
 	}
 	defer rows.Close()
+	// The subtitle panel, which names sites, is for people who manage the Library.
+	who, signedIn := webserver.From(ctx)
+	hideSite := signedIn && !who.Has(webserver.PermManageLibrary)
 	found := map[int64][]Source{}
 	for rows.Next() {
 		var id int64
@@ -52,6 +57,10 @@ func AddPresent(ctx context.Context, q database.Lister, files ...*mediafiles.Fil
 		if err := rows.Scan(&id, &s.Language, &s.Place, &s.Origin, &s.Site, &s.Codec, &s.Forced, &s.HearingImpaired); err != nil {
 			return err
 		}
+		if hideSite {
+			s.Site = ""
+		}
+		s.Language = strings.ToLower(s.Language)
 		found[id] = append(found[id], s)
 	}
 	if err := rows.Err(); err != nil {
@@ -63,16 +72,32 @@ func AddPresent(ctx context.Context, q database.Lister, files ...*mediafiles.Fil
 			continue
 		}
 		var langs []string
-		have, _ := f.MediaInfo["subtitle_languages"].([]any)
-		for _, v := range have {
-			if s, ok := v.(string); ok && s != "" && !slices.Contains(langs, s) {
-				langs = append(langs, s)
+		add := func(l string) {
+			if l = strings.ToLower(strings.TrimSpace(l)); l != "" && !slices.Contains(langs, l) {
+				langs = append(langs, l)
+			}
+		}
+		// Facts from older versions keep the languages under "subtitles", as a list or "en/fr".
+		for _, key := range []string{"subtitle_languages", "subtitles"} {
+			switch v := f.MediaInfo[key].(type) {
+			case []any:
+				for _, x := range v {
+					if s, ok := x.(string); ok {
+						add(s)
+					}
+				}
+			case []string:
+				for _, s := range v {
+					add(s)
+				}
+			case string:
+				for _, s := range strings.FieldsFunc(v, func(r rune) bool { return r == '/' || r == ',' }) {
+					add(s)
+				}
 			}
 		}
 		for _, s := range src {
-			if !slices.Contains(langs, s.Language) {
-				langs = append(langs, s.Language)
-			}
+			add(s.Language)
 		}
 		// A copy: batched reads share the map between views.
 		info := maps.Clone(f.MediaInfo)

@@ -25,3 +25,4 @@ export type { TitleSubtitles } from './api.ts';
 export type { Translator } from './api.ts';
 export type { TranslatorForm } from './api.ts';
 export { subtitleChips } from './chips.ts';
+export { default as SubtitleChips } from './SubtitleChips.svelte';

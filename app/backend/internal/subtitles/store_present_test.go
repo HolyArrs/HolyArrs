@@ -5,6 +5,7 @@ import (
 	"slices"
 	"testing"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -43,5 +44,34 @@ func TestAddPresent(t *testing.T) {
 	}
 	if len(stored["subtitle_languages"].([]any)) != 1 || without.MediaInfo != nil {
 		t.Fatalf("stored facts changed: %v %v", stored, without.MediaInfo)
+	}
+}
+
+// Older facts keep their languages under "subtitles" ("en/fr"); case differs;
+// a member is not told which site a file came from (the subtitle panel is
+// for people who manage the Library).
+func TestAddPresentOldFactsAndMembers(t *testing.T) {
+	f := newFix(t)
+	subPinExec(t, f.st, `INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, origin, state, site_name)
+		VALUES ('2020-01-01T00:00:00.000Z', '{}', '2020-01-01T00:00:00.000Z', '{}', ?, 'de', 'beside', 'fetched', 'present', 'OpenSubtitles')`, f.movieFile)
+	old := &mediafiles.File{MediaInfo: map[string]any{"subtitles": "EN/fr"}}
+	old.ID = f.movieFile
+	member := webserver.ContextWith(context.Background(), webserver.Caller{UserID: 2, Role: "member", Perms: []webserver.Perm{webserver.PermAsk}})
+	if err := AddPresent(member, f.st.Read(), old); err != nil {
+		t.Fatal(err)
+	}
+	if got := old.MediaInfo["subtitle_languages"].([]string); !slices.Equal(got, []string{"en", "fr", "de"}) {
+		t.Fatalf("languages: %v", got)
+	}
+	if src := old.MediaInfo["subtitle_sources"].([]Source); src[0].Site != "" {
+		t.Fatalf("member sees the site: %+v", src)
+	}
+	owner := &mediafiles.File{}
+	owner.ID = f.movieFile
+	if err := AddPresent(context.Background(), f.st.Read(), owner); err != nil {
+		t.Fatal(err)
+	}
+	if src := owner.MediaInfo["subtitle_sources"].([]Source); src[0].Site != "OpenSubtitles" {
+		t.Fatalf("manager loses the site: %+v", src)
 	}
 }
