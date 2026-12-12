@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "장르",
 	"discover.searchFilters.genresNote": "한 번 누르면 포함, 다시 누르면 제외, 한 번 더 누르면 해제",
 	"discover.searchPlain.ratedRange": "평점 {from}~{to}",
-	"discover.searchPlain.ratedUpTo": "평점 {n} 이하"
+	"discover.searchPlain.ratedUpTo": "평점 {n} 이하",
+	"discover.calWindow.goToAlbum": "앨범으로 이동",
+	"discover.calWindow.goToShow": "시리즈로 이동",
+	"discover.calWindow.goToMovie": "영화로 이동"
 }

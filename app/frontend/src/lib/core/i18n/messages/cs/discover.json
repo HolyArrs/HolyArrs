@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Žánry",
 	"discover.searchFilters.genresNote": "Klepnutím zahrnete, dalším vyřadíte, dalším zrušíte",
 	"discover.searchPlain.ratedRange": "hodnocení {from} až {to}",
-	"discover.searchPlain.ratedUpTo": "hodnocení do {n}"
+	"discover.searchPlain.ratedUpTo": "hodnocení do {n}",
+	"discover.calWindow.goToAlbum": "Přejít na album",
+	"discover.calWindow.goToShow": "Přejít na seriál",
+	"discover.calWindow.goToMovie": "Přejít na film"
 }

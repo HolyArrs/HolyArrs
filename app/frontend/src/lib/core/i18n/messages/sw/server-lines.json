@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "hakuna lugha kwenye jina; imechukuliwa kuwa lugha asili",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "hakuna lugha kwenye jina; imechukuliwa kuwa lugha asili ({language}), haitakiwi",
 	"server.mediafiles.release-names-do-not-show-audio": "majina ya matoleo hayaonyeshi sauti ya {language}; faili iliyokaguliwa huamua wakati wa kuingiza",
-	"server.mediafiles.the-name-has-no-audio-which": "jina halina sauti ya {language}, ambayo Toleo hili linahitaji"
+	"server.mediafiles.the-name-has-no-audio-which": "jina halina sauti ya {language}, ambayo Toleo hili linahitaji",
+	"server.downloads.left-in-to-keep-seeding-remove": "Imeachwa kwenye {name} ili iendelee ku-seed (Ondoa torrent zilizokwama na zilizokufa imezimwa)"
 }

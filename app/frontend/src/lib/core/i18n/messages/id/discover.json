@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Genre",
 	"discover.searchFilters.genresNote": "Ketuk sekali untuk menyertakan, lagi untuk mengecualikan, lagi untuk menghapus",
 	"discover.searchPlain.ratedRange": "rating {from} sampai {to}",
-	"discover.searchPlain.ratedUpTo": "rating hingga {n}"
+	"discover.searchPlain.ratedUpTo": "rating hingga {n}",
+	"discover.calWindow.goToAlbum": "Buka album",
+	"discover.calWindow.goToShow": "Buka acara",
+	"discover.calWindow.goToMovie": "Buka film"
 }

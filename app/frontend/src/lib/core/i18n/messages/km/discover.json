@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ប្រភេទ",
 	"discover.searchFilters.genresNote": "ចុចម្ដងដើម្បីរួមបញ្ចូល ម្ដងទៀតដើម្បីដកចេញ ម្ដងទៀតដើម្បីសម្អាត",
 	"discover.searchPlain.ratedRange": "ពិន្ទុ {from} ដល់ {to}",
-	"discover.searchPlain.ratedUpTo": "ពិន្ទុរហូតដល់ {n}"
+	"discover.searchPlain.ratedUpTo": "ពិន្ទុរហូតដល់ {n}",
+	"discover.calWindow.goToAlbum": "ទៅអាល់ប៊ុម",
+	"discover.calWindow.goToShow": "ទៅកម្មវិធី",
+	"discover.calWindow.goToMovie": "ទៅភាពយន្ត"
 }

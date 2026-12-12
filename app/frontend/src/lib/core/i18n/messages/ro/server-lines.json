@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "proprietarul nu poate fi șters",
 	"server.accounts.you-cannot-delete-yourself": "nu te poți șterge pe tine",
 	"server.requests.give-every-quality-you-added-a": "dă un nume fiecărei calități adăugate",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "o calitate păstrată ca copie separată are nevoie de propriul dosar sau propria calitate, separat de copia principală și de celelalte calități păstrate separat",
 	"server.requests.movies-and-shows-can-have-at": "filmele și serialele pot avea cel mult 8 calități fiecare",
 	"server.requests.leave-at-least-one-quality-this": "lasă cel puțin o calitate pe care această persoană o poate alege pentru filme și una pentru seriale",
 	"server.discover.added-d-ago": "Adăugat acum {n} z",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "nicio limbă în nume; s-a presupus limba originală",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nicio limbă în nume; s-a presupus limba originală ({language}), nedorită",
 	"server.mediafiles.release-names-do-not-show-audio": "numele lansărilor nu arată audio în {language}; fișierul verificat decide la import",
-	"server.mediafiles.the-name-has-no-audio-which": "numele nu are audio în {language}, de care are nevoie această Versiune"
+	"server.mediafiles.the-name-has-no-audio-which": "numele nu are audio în {language}, de care are nevoie această Versiune",
+	"server.downloads.left-in-to-keep-seeding-remove": "Lăsat în {name} pentru a continua seeding-ul (Elimină torrentele blocate și moarte este dezactivat)"
 }

@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "ਨਾਂ ਵਿੱਚ ਕੋਈ ਭਾਸ਼ਾ ਨਹੀਂ; ਮੂਲ ਭਾਸ਼ਾ ਮੰਨੀ ਗਈ",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "ਨਾਂ ਵਿੱਚ ਕੋਈ ਭਾਸ਼ਾ ਨਹੀਂ; ਮੂਲ ਭਾਸ਼ਾ ({language}) ਮੰਨੀ ਗਈ, ਜੋ ਨਹੀਂ ਚਾਹੀਦੀ",
 	"server.mediafiles.release-names-do-not-show-audio": "ਰਿਲੀਜ਼ ਨਾਂ {language} ਆਡੀਓ ਨਹੀਂ ਦਿਖਾਉਂਦੇ; ਇੰਪੋਰਟ ਵੇਲੇ ਜਾਂਚਿਆ ਮੀਡੀਆ ਫ਼ੈਸਲਾ ਕਰਦਾ ਹੈ",
-	"server.mediafiles.the-name-has-no-audio-which": "ਨਾਂ ਵਿੱਚ {language} ਆਡੀਓ ਨਹੀਂ, ਜੋ ਇਸ ਵਰਜਨ ਨੂੰ ਚਾਹੀਦਾ ਹੈ"
+	"server.mediafiles.the-name-has-no-audio-which": "ਨਾਂ ਵਿੱਚ {language} ਆਡੀਓ ਨਹੀਂ, ਜੋ ਇਸ ਵਰਜਨ ਨੂੰ ਚਾਹੀਦਾ ਹੈ",
+	"server.downloads.left-in-to-keep-seeding-remove": "ਸੀਡਿੰਗ ਜਾਰੀ ਰੱਖਣ ਲਈ {name} ਵਿੱਚ ਛੱਡਿਆ (ਅਟਕੇ ਅਤੇ ਮਰੇ ਟੋਰੈਂਟ ਹਟਾਓ ਬੰਦ ਹੈ)"
 }

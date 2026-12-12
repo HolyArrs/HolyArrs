@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "無法刪除擁有者",
 	"server.accounts.you-cannot-delete-yourself": "無法刪除自己",
 	"server.requests.give-every-quality-you-added-a": "請為新增的每個畫質命名",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "保留為獨立副本的畫質需要自己的資料夾或畫質，與主要副本及其他獨立保留的畫質分開",
 	"server.requests.movies-and-shows-can-have-at": "電影和影集各自最多可有 8 個畫質",
 	"server.requests.leave-at-least-one-quality-this": "請為此人至少保留一個可選的電影畫質和一個影集畫質",
 	"server.discover.added-d-ago": "{n} 天前加入",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "名稱中無語言；假定為原始語言",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "名稱中無語言；假定為原始語言（{language}），不需要",
 	"server.mediafiles.release-names-do-not-show-audio": "發行名稱未顯示{language}音軌；匯入時由檢查的媒體決定",
-	"server.mediafiles.the-name-has-no-audio-which": "名稱中沒有此版本所需的{language}音軌"
+	"server.mediafiles.the-name-has-no-audio-which": "名稱中沒有此版本所需的{language}音軌",
+	"server.downloads.left-in-to-keep-seeding-remove": "保留在 {name} 中繼續做種（「移除停滯和失效的種子」已關閉）"
 }

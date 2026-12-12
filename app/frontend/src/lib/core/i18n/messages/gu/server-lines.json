@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "નામમાં કોઈ ભાષા નથી; મૂળ ભાષા માની લીધી",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "નામમાં કોઈ ભાષા નથી; મૂળ ભાષા ({language}) માની લીધી, જે જોઈતી નથી",
 	"server.mediafiles.release-names-do-not-show-audio": "રિલીઝ નામો {language} ઑડિયો બતાવતા નથી; ઇમ્પોર્ટ વખતે તપાસેલું મીડિયા નક્કી કરે છે",
-	"server.mediafiles.the-name-has-no-audio-which": "નામમાં {language} ઑડિયો નથી, જે આ આવૃત્તિને જોઈએ છે"
+	"server.mediafiles.the-name-has-no-audio-which": "નામમાં {language} ઑડિયો નથી, જે આ આવૃત્તિને જોઈએ છે",
+	"server.downloads.left-in-to-keep-seeding-remove": "સીડિંગ ચાલુ રાખવા {name}માં રાખ્યું (અટકેલા અને મૃત ટોરેન્ટ દૂર કરો બંધ છે)"
 }

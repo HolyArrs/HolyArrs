@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ಪ್ರಕಾರಗಳು",
 	"discover.searchFilters.genresNote": "ಸೇರಿಸಲು ಒಮ್ಮೆ ಒತ್ತಿ, ಹೊರಗಿಡಲು ಮತ್ತೆ, ತೆರವುಗೊಳಿಸಲು ಮತ್ತೆ ಒತ್ತಿ",
 	"discover.searchPlain.ratedRange": "ರೇಟಿಂಗ್ {from} ರಿಂದ {to}",
-	"discover.searchPlain.ratedUpTo": "ರೇಟಿಂಗ್ {n} ವರೆಗೆ"
+	"discover.searchPlain.ratedUpTo": "ರೇಟಿಂಗ್ {n} ವರೆಗೆ",
+	"discover.calWindow.goToAlbum": "ಆಲ್ಬಮ್‌ಗೆ ಹೋಗಿ",
+	"discover.calWindow.goToShow": "ಸರಣಿಗೆ ಹೋಗಿ",
+	"discover.calWindow.goToMovie": "ಚಲನಚಿತ್ರಕ್ಕೆ ಹೋಗಿ"
 }

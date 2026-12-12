@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "aucune langue dans le nom; langue originale supposée",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "aucune langue dans le nom; langue originale supposée ({language}), non souhaitée",
 	"server.mediafiles.release-names-do-not-show-audio": "les noms de sortie n'indiquent pas d'audio en {language}; le média inspecté tranche à l'importation",
-	"server.mediafiles.the-name-has-no-audio-which": "le nom n'a pas d'audio en {language}, requis par cette Version"
+	"server.mediafiles.the-name-has-no-audio-which": "le nom n'a pas d'audio en {language}, requis par cette Version",
+	"server.downloads.left-in-to-keep-seeding-remove": "Laissé dans {name} pour continuer le partage (Retirer les torrents bloqués et morts est désactivé)"
 }

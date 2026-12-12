@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Genres",
 	"discover.searchFilters.genresNote": "Tik één keer om op te nemen, nog eens om uit te sluiten, nog eens om te wissen",
 	"discover.searchPlain.ratedRange": "beoordeeld {from} tot {to}",
-	"discover.searchPlain.ratedUpTo": "beoordeeld tot {n}"
+	"discover.searchPlain.ratedUpTo": "beoordeeld tot {n}",
+	"discover.calWindow.goToAlbum": "Naar album",
+	"discover.calWindow.goToShow": "Naar serie",
+	"discover.calWindow.goToMovie": "Naar film"
 }

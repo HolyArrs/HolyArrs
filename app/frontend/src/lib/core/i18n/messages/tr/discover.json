@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Türler",
 	"discover.searchFilters.genresNote": "Eklemek için bir kez, hariç tutmak için tekrar, temizlemek için tekrar dokun",
 	"discover.searchPlain.ratedRange": "puanı {from} ile {to} arası",
-	"discover.searchPlain.ratedUpTo": "puanı en fazla {n}"
+	"discover.searchPlain.ratedUpTo": "puanı en fazla {n}",
+	"discover.calWindow.goToAlbum": "Albüme git",
+	"discover.calWindow.goToShow": "Diziye git",
+	"discover.calWindow.goToMovie": "Filme git"
 }

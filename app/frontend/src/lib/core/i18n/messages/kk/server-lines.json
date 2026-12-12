@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "атауда тіл жоқ; түпнұсқа тіл деп есептелді",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "атауда тіл жоқ; түпнұсқа тіл ({language}) деп есептелді, қажет емес",
 	"server.mediafiles.release-names-do-not-show-audio": "шығарылым атаулары {language} дыбысын көрсетпейді; импорт кезінде тексерілген медиа шешеді",
-	"server.mediafiles.the-name-has-no-audio-which": "атауда осы Нұсқаға керек {language} дыбысы жоқ"
+	"server.mediafiles.the-name-has-no-audio-which": "атауда осы Нұсқаға керек {language} дыбысы жоқ",
+	"server.downloads.left-in-to-keep-seeding-remove": "Таратуды жалғастыру үшін {name} ішінде қалдырылды (Тоқтап қалған және өлі торренттерді жою өшірулі)"
 }

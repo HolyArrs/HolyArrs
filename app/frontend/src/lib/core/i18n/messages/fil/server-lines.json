@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "hindi mabubura ang may-ari",
 	"server.accounts.you-cannot-delete-yourself": "hindi mo mabubura ang sarili mo",
 	"server.requests.give-every-quality-you-added-a": "bigyan ng pangalan ang bawat kalidad na idinagdag mo",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "ang kalidad na itinatago bilang sariling kopya ay kailangan ng sariling folder o kalidad, hiwalay sa pangunahing kopya at sa iba pang kalidad na nakahiwalay",
 	"server.requests.movies-and-shows-can-have-at": "hanggang 8 kalidad lang ang bawat isa sa mga pelikula at palabas",
 	"server.requests.leave-at-least-one-quality-this": "mag-iwan ng kahit isang kalidad na mapipili ng taong ito para sa mga pelikula at isa para sa mga palabas",
 	"server.discover.added-d-ago": "Idinagdag {n} araw na ang nakalipas",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "walang wika sa pangalan; ipinalagay ang orihinal na wika",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "walang wika sa pangalan; ipinalagay ang orihinal na wika ({language}), hindi gusto",
 	"server.mediafiles.release-names-do-not-show-audio": "hindi ipinapakita ng mga pangalan ng release ang {language} audio; ang sinuring media ang magpapasya sa pag-import",
-	"server.mediafiles.the-name-has-no-audio-which": "walang {language} audio ang pangalan, na kailangan ng Bersyong ito"
+	"server.mediafiles.the-name-has-no-audio-which": "walang {language} audio ang pangalan, na kailangan ng Bersyong ito",
+	"server.downloads.left-in-to-keep-seeding-remove": "Iniwan sa {name} para patuloy na mag-seed (Naka-off ang Alisin ang mga stalled at patay na torrent)"
 }

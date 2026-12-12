@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "izenean ez dago hizkuntzarik; jatorrizko hizkuntza suposatu da",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "izenean ez dago hizkuntzarik; jatorrizko hizkuntza ({language}) suposatu da, ez da nahi",
 	"server.mediafiles.release-names-do-not-show-audio": "argitalpen-izenek ez dute {language} audiorik erakusten; inportatzean aztertutako multimediak erabakitzen du",
-	"server.mediafiles.the-name-has-no-audio-which": "izenak ez du Bertsio honek behar duen {language} audiorik"
+	"server.mediafiles.the-name-has-no-audio-which": "izenak ez du Bertsio honek behar duen {language} audiorik",
+	"server.downloads.left-in-to-keep-seeding-remove": "{name}-n utzita partekatzen jarraitzeko (Kendu trabatutako eta hildako torrentak desaktibatuta dago)"
 }

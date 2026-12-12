@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "de eigenaar kan niet worden verwijderd",
 	"server.accounts.you-cannot-delete-yourself": "je kunt jezelf niet verwijderen",
 	"server.requests.give-every-quality-you-added-a": "geef elke toegevoegde kwaliteit een naam",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "een kwaliteit die als eigen kopie wordt bewaard heeft een eigen map of kwaliteit nodig, los van de hoofdkopie en de andere apart bewaarde kwaliteiten",
 	"server.requests.movies-and-shows-can-have-at": "films en series kunnen elk hoogstens 8 kwaliteiten hebben",
 	"server.requests.leave-at-least-one-quality-this": "laat minstens één kwaliteit die deze persoon kan kiezen voor films en één voor series",
 	"server.discover.added-d-ago": "{n} d geleden toegevoegd",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "geen taal in de naam; originele taal aangenomen",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "geen taal in de naam; originele taal ({language}) aangenomen, niet gewenst",
 	"server.mediafiles.release-names-do-not-show-audio": "releasenamen tonen geen audio in het {language}; de gecontroleerde media beslissen bij import",
-	"server.mediafiles.the-name-has-no-audio-which": "de naam heeft geen audio in het {language}, die deze variant nodig heeft"
+	"server.mediafiles.the-name-has-no-audio-which": "de naam heeft geen audio in het {language}, die deze variant nodig heeft",
+	"server.downloads.left-in-to-keep-seeding-remove": "In {name} gelaten om te blijven seeden (Vastgelopen en dode torrents verwijderen staat uit)"
 }

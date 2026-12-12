@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "нэрэнд хэл алга; эх хэл гэж үзсэн",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "нэрэнд хэл алга; эх хэл ({language}) гэж үзсэн, хүсээгүй",
 	"server.mediafiles.release-names-do-not-show-audio": "гаргалтын нэрс {language} аудиог харуулдаггүй; импортлохдоо шалгасан медиа шийднэ",
-	"server.mediafiles.the-name-has-no-audio-which": "нэрэнд энэ Хувилбарт хэрэгтэй {language} аудио алга"
+	"server.mediafiles.the-name-has-no-audio-which": "нэрэнд энэ Хувилбарт хэрэгтэй {language} аудио алга",
+	"server.downloads.left-in-to-keep-seeding-remove": "Түгээлтийг үргэлжлүүлэхээр {name}-д үлдээсэн (Гацсан болон үхсэн торрентуудыг устгах унтраалттай)"
 }

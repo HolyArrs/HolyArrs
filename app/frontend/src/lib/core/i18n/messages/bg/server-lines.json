@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "собственикът не може да бъде изтрит",
 	"server.accounts.you-cannot-delete-yourself": "не можете да изтриете себе си",
 	"server.requests.give-every-quality-you-added-a": "дайте име на всяко добавено качество",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "качество, запазено като отделно копие, се нуждае от собствена папка или качество, отделно от основното копие и другите отделно запазени качества",
 	"server.requests.movies-and-shows-can-have-at": "филмите и сериалите могат да имат най-много по 8 качества",
 	"server.requests.leave-at-least-one-quality-this": "остави поне едно качество, което този човек може да избере за филми, и едно за сериали",
 	"server.discover.added-d-ago": "Добавено преди {n} д.",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "няма език в името; приет е оригиналният език",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "няма език в името; приет е оригиналният език ({language}), който е нежелан",
 	"server.mediafiles.release-names-do-not-show-audio": "имената на изданията не показват аудио на {language}; проверената медия решава при импортиране",
-	"server.mediafiles.the-name-has-no-audio-which": "в името няма аудио на {language}, което този вариант изисква"
+	"server.mediafiles.the-name-has-no-audio-which": "в името няма аудио на {language}, което този вариант изисква",
+	"server.downloads.left-in-to-keep-seeding-remove": "Оставен в {name}, за да продължи да раздава (Премахване на блокирали и мъртви торенти е изключено)"
 }

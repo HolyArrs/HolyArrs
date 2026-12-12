@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "სახელში ენა არ არის; ნავარაუდევია ორიგინალი ენა",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "სახელში ენა არ არის; ნავარაუდევია ორიგინალი ენა ({language}), არასასურველია",
 	"server.mediafiles.release-names-do-not-show-audio": "გამოშვების სახელები {language} აუდიოს არ აჩვენებს; იმპორტისას შემოწმებული მედია წყვეტს",
-	"server.mediafiles.the-name-has-no-audio-which": "სახელში არ არის {language} აუდიო, რომელიც ამ ვერსიას სჭირდება"
+	"server.mediafiles.the-name-has-no-audio-which": "სახელში არ არის {language} აუდიო, რომელიც ამ ვერსიას სჭირდება",
+	"server.downloads.left-in-to-keep-seeding-remove": "დატოვებულია {name}-ში გაზიარების გასაგრძელებლად (გაჭედილი და მკვდარი ტორენტების წაშლა გამორთულია)"
 }

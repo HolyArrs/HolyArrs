@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "adda dil yoxdur; orijinal dil qəbul edildi",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "adda dil yoxdur; orijinal dil ({language}) qəbul edildi, istənilmir",
 	"server.mediafiles.release-names-do-not-show-audio": "buraxılış adları {language} səsini göstərmir; idxal zamanı yoxlanılan media qərar verir",
-	"server.mediafiles.the-name-has-no-audio-which": "adda bu Versiyanın tələb etdiyi {language} səsi yoxdur"
+	"server.mediafiles.the-name-has-no-audio-which": "adda bu Versiyanın tələb etdiyi {language} səsi yoxdur",
+	"server.downloads.left-in-to-keep-seeding-remove": "Paylamağa davam etmək üçün {name}-də saxlanıldı (Dayanmış və ölü torrentləri sil söndürülüb)"
 }

@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "نام میں کوئی زبان نہیں؛ اصل زبان فرض کی گئی",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "نام میں کوئی زبان نہیں؛ اصل زبان ({language}) فرض کی گئی، جو مطلوب نہیں",
 	"server.mediafiles.release-names-do-not-show-audio": "ریلیز کے نام {language} آڈیو نہیں دکھاتے؛ امپورٹ پر جانچا گیا میڈیا فیصلہ کرتا ہے",
-	"server.mediafiles.the-name-has-no-audio-which": "نام میں {language} آڈیو نہیں، جو اس ورژن کو چاہیے"
+	"server.mediafiles.the-name-has-no-audio-which": "نام میں {language} آڈیو نہیں، جو اس ورژن کو چاہیے",
+	"server.downloads.left-in-to-keep-seeding-remove": "سیڈنگ جاری رکھنے کے لیے {name} میں چھوڑا گیا (رکے ہوئے اور مردہ ٹورینٹ ہٹائیں بند ہے)"
 }

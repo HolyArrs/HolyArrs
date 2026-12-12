@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "মালিককে মোছা যায় না",
 	"server.accounts.you-cannot-delete-yourself": "আপনি নিজেকে মুছতে পারবেন না",
 	"server.requests.give-every-quality-you-added-a": "আপনার যোগ করা প্রতিটি কোয়ালিটির একটি নাম দিন",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "নিজস্ব কপি হিসেবে রাখা কোয়ালিটির জন্য নিজস্ব ফোল্ডার বা কোয়ালিটি লাগবে, মূল কপি ও আলাদা রাখা অন্য কোয়ালিটি থেকে আলাদা",
 	"server.requests.movies-and-shows-can-have-at": "সিনেমা ও সিরিজের প্রতিটির সর্বোচ্চ 8টি কোয়ালিটি থাকতে পারে",
 	"server.requests.leave-at-least-one-quality-this": "এই ব্যক্তি মুভির জন্য অন্তত একটি এবং শোয়ের জন্য একটি কোয়ালিটি বেছে নিতে পারে এমন রাখুন",
 	"server.discover.added-d-ago": "{n} দিন আগে যোগ হয়েছে",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "নামে কোনো ভাষা নেই; মূল ভাষা ধরে নেওয়া হয়েছে",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "নামে কোনো ভাষা নেই; মূল ভাষা ({language}) ধরে নেওয়া হয়েছে, যা কাঙ্ক্ষিত নয়",
 	"server.mediafiles.release-names-do-not-show-audio": "রিলিজের নামে {language} অডিও দেখা যায় না; ইমপোর্টের সময় যাচাই করা মিডিয়া সিদ্ধান্ত নেয়",
-	"server.mediafiles.the-name-has-no-audio-which": "নামে {language} অডিও নেই, যা এই ভার্সনের দরকার"
+	"server.mediafiles.the-name-has-no-audio-which": "নামে {language} অডিও নেই, যা এই ভার্সনের দরকার",
+	"server.downloads.left-in-to-keep-seeding-remove": "সিডিং চালিয়ে যেতে {name}-এ রাখা হয়েছে (আটকে থাকা ও মৃত টরেন্ট সরান বন্ধ আছে)"
 }

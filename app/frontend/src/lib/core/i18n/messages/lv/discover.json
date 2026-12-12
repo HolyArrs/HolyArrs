@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Žanri",
 	"discover.searchFilters.genresNote": "Pieskaries vienreiz, lai iekļautu, vēlreiz, lai izslēgtu, vēlreiz, lai notīrītu",
 	"discover.searchPlain.ratedRange": "vērtējums no {from} līdz {to}",
-	"discover.searchPlain.ratedUpTo": "vērtējums līdz {n}"
+	"discover.searchPlain.ratedUpTo": "vērtējums līdz {n}",
+	"discover.calWindow.goToAlbum": "Doties uz albumu",
+	"discover.calWindow.goToShow": "Doties uz seriālu",
+	"discover.calWindow.goToMovie": "Doties uz filmu"
 }

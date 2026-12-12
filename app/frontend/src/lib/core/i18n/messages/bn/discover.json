@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "জনরা",
 	"discover.searchFilters.genresNote": "একবার চাপুন যোগ করতে, আবার বাদ দিতে, আবার মুছতে",
 	"discover.searchPlain.ratedRange": "রেটিং {from} থেকে {to}",
-	"discover.searchPlain.ratedUpTo": "রেটিং {n} পর্যন্ত"
+	"discover.searchPlain.ratedUpTo": "রেটিং {n} পর্যন্ত",
+	"discover.calWindow.goToAlbum": "অ্যালবামে যান",
+	"discover.calWindow.goToShow": "শোতে যান",
+	"discover.calWindow.goToMovie": "সিনেমায় যান"
 }

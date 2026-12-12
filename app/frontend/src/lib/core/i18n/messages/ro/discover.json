@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Genuri",
 	"discover.searchFilters.genresNote": "Atinge o dată pentru a include, încă o dată pentru a exclude, încă o dată pentru a șterge",
 	"discover.searchPlain.ratedRange": "notă între {from} și {to}",
-	"discover.searchPlain.ratedUpTo": "notă până la {n}"
+	"discover.searchPlain.ratedUpTo": "notă până la {n}",
+	"discover.calWindow.goToAlbum": "Mergi la album",
+	"discover.calWindow.goToShow": "Mergi la serial",
+	"discover.calWindow.goToMovie": "Mergi la film"
 }

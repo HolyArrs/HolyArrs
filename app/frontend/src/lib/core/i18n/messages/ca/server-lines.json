@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "el propietari no es pot suprimir",
 	"server.accounts.you-cannot-delete-yourself": "no et pots suprimir a tu mateix",
 	"server.requests.give-every-quality-you-added-a": "posa un nom a cada qualitat que has afegit",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "una qualitat conservada com a còpia pròpia necessita la seva pròpia carpeta o qualitat, separada de la còpia principal i de les altres qualitats conservades a part",
 	"server.requests.movies-and-shows-can-have-at": "les pel·lícules i les sèries poden tenir com a màxim 8 qualitats cadascuna",
 	"server.requests.leave-at-least-one-quality-this": "deixa almenys una qualitat que aquesta persona pugui triar per a pel·lícules i una per a sèries",
 	"server.discover.added-d-ago": "Afegit fa {n} d",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "cap idioma al nom; s'assumeix l'idioma original",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "cap idioma al nom; s'assumeix l'idioma original ({language}), no desitjat",
 	"server.mediafiles.release-names-do-not-show-audio": "els noms de llançament no mostren àudio en {language}; el mitjà inspeccionat decideix en importar",
-	"server.mediafiles.the-name-has-no-audio-which": "el nom no té àudio en {language}, que aquesta Versió necessita"
+	"server.mediafiles.the-name-has-no-audio-which": "el nom no té àudio en {language}, que aquesta Versió necessita",
+	"server.downloads.left-in-to-keep-seeding-remove": "Deixat a {name} per continuar compartint (Elimina els torrents encallats i morts està desactivat)"
 }

@@ -336,9 +336,9 @@
 	"settings.index.account.sessions-me.my-signed-in-devices.label": "로그인된 내 기기",
 	"settings.index.account.sessions-me.my-signed-in-devices.words": "세션 기기 모든 곳에서 로그아웃 sessions devices sign out everywhere",
 	"settings.index.tmdb.metadata-mode.where-details-come-from.label": "세부 정보 출처",
-	"settings.index.tmdb.metadata-mode.where-details-come-from.words": "metadata mode own keys off lookups privacy server independent",
+	"settings.index.tmdb.metadata-mode.where-details-come-from.words": "메타데이터 모드 자체 키 끄기 조회 개인정보 서버 독립",
 	"settings.index.tmdb.metadata-keys.your-own-keys.label": "내 키",
-	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb token tvdb pin mdblist fanart key api",
+	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb 토큰 tvdb 핀 mdblist fanart 키 api",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.label": "방화벽용 주소",
-	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.words": "firewall hosts outside addresses allow list"
+	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.words": "방화벽 호스트 외부 주소 허용 목록"
 }

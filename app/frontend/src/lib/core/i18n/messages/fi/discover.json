@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Lajityypit",
 	"discover.searchFilters.genresNote": "Napauta kerran sisällyttääksesi, uudelleen jättääksesi pois, uudelleen tyhjentääksesi",
 	"discover.searchPlain.ratedRange": "arvio {from}–{to}",
-	"discover.searchPlain.ratedUpTo": "arvio enintään {n}"
+	"discover.searchPlain.ratedUpTo": "arvio enintään {n}",
+	"discover.calWindow.goToAlbum": "Siirry albumiin",
+	"discover.calWindow.goToShow": "Siirry sarjaan",
+	"discover.calWindow.goToMovie": "Siirry elokuvaan"
 }

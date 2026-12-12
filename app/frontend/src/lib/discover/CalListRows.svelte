@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import Badge from '#lib/ui/Badge.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { entryHref, itemDot, type Follows } from './calendar.ts';
@@ -50,7 +51,7 @@
 		const parts = ep ? [w.lines.find((l) => l === epw) ?? '', w.lines.find((l) => l !== e.network && l !== epw) ?? ''] : w.lines.slice(0, 2);
 		const [a, b] = parts.filter(Boolean).concat(['', '']);
 		const sub = [a, b].filter(Boolean).join(' · ');
-		const chip = ep ? (channelShown(e.network, look) ? (e.network ?? '') : '') : e.kind === 'album' ? '' : (e.genres?.[0] ?? '');
+		const chip = ep ? (channelShown(e.network, look) ? (e.network ?? '') : '') : e.kind === 'album' ? '' : serverWords(e.genres?.[0] ?? '');
 		// Narrow rows say "S36 E9" in place of "Season 36, Episode 9", so the episode number is never cut off.
 		const eps = ep ? [...g.entries].sort((x, y) => (x.season ?? 0) - (y.season ?? 0) || (x.episode ?? 0) - (y.episode ?? 0)) : [];
 		const last = eps.at(-1);

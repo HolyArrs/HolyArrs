@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "le propriétaire ne peut pas être supprimé",
 	"server.accounts.you-cannot-delete-yourself": "vous ne pouvez pas vous supprimer vous-même",
 	"server.requests.give-every-quality-you-added-a": "donnez un nom à chaque qualité ajoutée",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "une qualité gardée comme copie distincte doit avoir son propre dossier ou sa propre qualité, à part de la copie principale et des autres qualités gardées à part",
 	"server.requests.movies-and-shows-can-have-at": "les films et les séries peuvent avoir au plus 8 qualités chacun",
 	"server.requests.leave-at-least-one-quality-this": "laisse au moins une qualité que cette personne peut choisir pour les films et une pour les séries",
 	"server.discover.added-d-ago": "Ajouté il y a {n} j",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "aucune langue dans le nom ; langue originale supposée",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "aucune langue dans le nom ; langue originale supposée ({language}), non souhaitée",
 	"server.mediafiles.release-names-do-not-show-audio": "les noms de sortie n'indiquent pas d'audio en {language} ; le média inspecté tranche à l'import",
-	"server.mediafiles.the-name-has-no-audio-which": "le nom n'a pas d'audio en {language}, requis par cette version"
+	"server.mediafiles.the-name-has-no-audio-which": "le nom n'a pas d'audio en {language}, requis par cette version",
+	"server.downloads.left-in-to-keep-seeding-remove": "Laissé dans {name} pour continuer le partage (Supprimer les torrents bloqués et morts est désactivé)"
 }

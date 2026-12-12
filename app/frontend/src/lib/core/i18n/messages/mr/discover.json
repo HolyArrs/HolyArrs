@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "प्रकार",
 	"discover.searchFilters.genresNote": "समाविष्ट करण्यासाठी एकदा टॅप करा, वगळण्यासाठी पुन्हा, साफ करण्यासाठी पुन्हा",
 	"discover.searchPlain.ratedRange": "रेटिंग {from} ते {to}",
-	"discover.searchPlain.ratedUpTo": "रेटिंग {n} पर्यंत"
+	"discover.searchPlain.ratedUpTo": "रेटिंग {n} पर्यंत",
+	"discover.calWindow.goToAlbum": "अल्बमवर जा",
+	"discover.calWindow.goToShow": "शोवर जा",
+	"discover.calWindow.goToMovie": "चित्रपटावर जा"
 }

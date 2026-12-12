@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "အမျိုးအစားများ",
 	"discover.searchFilters.genresNote": "ထည့်ရန် တစ်ချက်၊ ချန်ရန် နောက်တစ်ချက်၊ ရှင်းရန် နောက်တစ်ချက် နှိပ်ပါ",
 	"discover.searchPlain.ratedRange": "အဆင့် {from} မှ {to}",
-	"discover.searchPlain.ratedUpTo": "အဆင့် {n} အထိ"
+	"discover.searchPlain.ratedUpTo": "အဆင့် {n} အထိ",
+	"discover.calWindow.goToAlbum": "အယ်လ်ဘမ်သို့ သွားရန်",
+	"discover.calWindow.goToShow": "ရှိုးသို့ သွားရန်",
+	"discover.calWindow.goToMovie": "ရုပ်ရှင်သို့ သွားရန်"
 }

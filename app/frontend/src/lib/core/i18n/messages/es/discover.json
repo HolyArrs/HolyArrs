@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Géneros",
 	"discover.searchFilters.genresNote": "Toca una vez para incluir, otra para excluir y otra para quitar",
 	"discover.searchPlain.ratedRange": "valoradas de {from} a {to}",
-	"discover.searchPlain.ratedUpTo": "valoradas hasta {n}"
+	"discover.searchPlain.ratedUpTo": "valoradas hasta {n}",
+	"discover.calWindow.goToAlbum": "Ir al álbum",
+	"discover.calWindow.goToShow": "Ir a la serie",
+	"discover.calWindow.goToMovie": "Ir a la película"
 }

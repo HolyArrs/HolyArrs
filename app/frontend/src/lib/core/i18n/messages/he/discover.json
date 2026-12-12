@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ז׳אנרים",
 	"discover.searchFilters.genresNote": "הקש פעם אחת כדי לכלול, שוב כדי להוציא, שוב כדי לנקות",
 	"discover.searchPlain.ratedRange": "דירוג {from} עד {to}",
-	"discover.searchPlain.ratedUpTo": "דירוג עד {n}"
+	"discover.searchPlain.ratedUpTo": "דירוג עד {n}",
+	"discover.calWindow.goToAlbum": "מעבר לאלבום",
+	"discover.calWindow.goToShow": "מעבר לסדרה",
+	"discover.calWindow.goToMovie": "מעבר לסרט"
 }

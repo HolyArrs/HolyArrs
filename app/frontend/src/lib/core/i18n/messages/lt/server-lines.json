@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "savininko ištrinti negalima",
 	"server.accounts.you-cannot-delete-yourself": "savęs ištrinti negalite",
 	"server.requests.give-every-quality-you-added-a": "suteikite pavadinimą kiekvienai pridėtai kokybei",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "kokybei, laikomai kaip atskira kopija, reikia savo aplanko ar kokybės, atskirai nuo pagrindinės kopijos ir kitų atskirai laikomų kokybių",
 	"server.requests.movies-and-shows-can-have-at": "filmai ir serialai gali turėti ne daugiau kaip po 8 kokybes",
 	"server.requests.leave-at-least-one-quality-this": "palik bent vieną kokybę, kurią šis žmogus gali rinktis filmams, ir vieną serialams",
 	"server.discover.added-d-ago": "Pridėta prieš {n} d.",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "pavadinime nėra kalbos; laikoma originalo kalba",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "pavadinime nėra kalbos; laikoma originalo kalba ({language}), nepageidaujama",
 	"server.mediafiles.release-names-do-not-show-audio": "leidimų pavadinimai nerodo garso kalba {language}; importuojant sprendžia patikrinta medija",
-	"server.mediafiles.the-name-has-no-audio-which": "pavadinime nėra garso kalba {language}, kurio reikia šiai Versijai"
+	"server.mediafiles.the-name-has-no-audio-which": "pavadinime nėra garso kalba {language}, kurio reikia šiai Versijai",
+	"server.downloads.left-in-to-keep-seeding-remove": "Palikta {name}, kad būtų toliau dalijamasi (Šalinti užstrigusius ir negyvus torentus išjungta)"
 }

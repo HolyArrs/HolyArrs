@@ -30,7 +30,7 @@ const items = new Set([
 // The row titles and card badges the server puts together (suggest rows, Explore, card strips): their gaps must hold what
 // the slot name says (a known genre, a number, a "Jan 2" date), so a plain English title such as "Popular now" is never half-matched.
 const shaped = new Set([
-	'server.suggest.because-you-asked-for', 'server.suggest.more-from', 'server.suggest.picks-for-you', 'server.suggest.popular', 'server.suggest.popular-s',
+	'server.suggest.because-you-asked-for', 'server.suggest.because-you-have', 'server.suggest.more-from', 'server.suggest.picks-for-you', 'server.suggest.popular', 'server.suggest.popular-s',
 	'server.suggest.s', 'server.suggest.this-week-mostly', 'server.discover.trending', 'server.discover.best-new', 'server.discover.top-rated-classics',
 	'server.discover.out', 'server.discover.added-d-ago', 'server.discover.season-2', 'server.discover.s-e', 'server.discover.season',
 	// Card strips and a download's episode or track line: days, dates and counts only.

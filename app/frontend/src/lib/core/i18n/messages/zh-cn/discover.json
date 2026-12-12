@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "类型",
 	"discover.searchFilters.genresNote": "点按一次包含,再点排除,再点清除",
 	"discover.searchPlain.ratedRange": "评分 {from} 至 {to}",
-	"discover.searchPlain.ratedUpTo": "评分不超过 {n}"
+	"discover.searchPlain.ratedUpTo": "评分不超过 {n}",
+	"discover.calWindow.goToAlbum": "前往专辑",
+	"discover.calWindow.goToShow": "前往剧集",
+	"discover.calWindow.goToMovie": "前往电影"
 }

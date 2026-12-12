@@ -137,7 +137,7 @@
 	"accounts.sso.on": "ჩართული",
 	"accounts.sso.off": "გამორთული",
 	"accounts.sso.issuer": "გამცემი",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "კლიენტის ID",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "ახალი ადამიანები",
 	"accounts.sso.mayJoin": "შეუძლიათ შემოსვლა",

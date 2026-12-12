@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "په نوم کې ژبه نشته؛ اصلي ژبه ګڼل شوې",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "په نوم کې ژبه نشته؛ اصلي ژبه ({language}) ګڼل شوې، نه غوښتل کېږي",
 	"server.mediafiles.release-names-do-not-show-audio": "د Release نومونه {language} غږ نه ښيي؛ د واردولو پر مهال کتل شوې رسنۍ پرېکړه کوي",
-	"server.mediafiles.the-name-has-no-audio-which": "نوم هغه {language} غږ نه لري چې دا Version ورته اړتیا لري"
+	"server.mediafiles.the-name-has-no-audio-which": "نوم هغه {language} غږ نه لري چې دا Version ورته اړتیا لري",
+	"server.downloads.left-in-to-keep-seeding-remove": "د سیډ دوام لپاره په {name} کې پرېښودل شو (بند او مړه تورنټونه لرې کړئ بند دی)"
 }

@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Janrlar",
 	"discover.searchFilters.genresNote": "Bir bosish qo‘shadi, yana bosish chiqaradi, yana bosish tozalaydi",
 	"discover.searchPlain.ratedRange": "reyting {from} dan {to} gacha",
-	"discover.searchPlain.ratedUpTo": "reyting {n} gacha"
+	"discover.searchPlain.ratedUpTo": "reyting {n} gacha",
+	"discover.calWindow.goToAlbum": "Albomga o‘tish",
+	"discover.calWindow.goToShow": "Serialga o‘tish",
+	"discover.calWindow.goToMovie": "Filmga o‘tish"
 }

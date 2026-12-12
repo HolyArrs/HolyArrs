@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Műfajok",
 	"discover.searchFilters.genresNote": "Koppints egyszer a hozzáadáshoz, újra a kizáráshoz, újra a törléshez",
 	"discover.searchPlain.ratedRange": "{from}–{to} értékelés",
-	"discover.searchPlain.ratedUpTo": "legfeljebb {n} értékelés"
+	"discover.searchPlain.ratedUpTo": "legfeljebb {n} értékelés",
+	"discover.calWindow.goToAlbum": "Ugrás az albumra",
+	"discover.calWindow.goToShow": "Ugrás a sorozatra",
+	"discover.calWindow.goToMovie": "Ugrás a filmre"
 }

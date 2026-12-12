@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ジャンル",
 	"discover.searchFilters.genresNote": "1回タップで含める、もう1回で除外、さらにもう1回で解除",
 	"discover.searchPlain.ratedRange": "評価 {from}~{to}",
-	"discover.searchPlain.ratedUpTo": "評価 {n} まで"
+	"discover.searchPlain.ratedUpTo": "評価 {n} まで",
+	"discover.calWindow.goToAlbum": "アルバムへ移動",
+	"discover.calWindow.goToShow": "番組へ移動",
+	"discover.calWindow.goToMovie": "映画へ移動"
 }

@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "nomda til yo‘q; asl til deb olindi",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nomda til yo‘q; asl til ({language}) deb olindi, kerak emas",
 	"server.mediafiles.release-names-do-not-show-audio": "chiqarilish nomlari {language} ovozini ko‘rsatmaydi; import paytida tekshirilgan media hal qiladi",
-	"server.mediafiles.the-name-has-no-audio-which": "nomda bu Versiyaga kerak bo‘lgan {language} ovozi yo‘q"
+	"server.mediafiles.the-name-has-no-audio-which": "nomda bu Versiyaga kerak bo‘lgan {language} ovozi yo‘q",
+	"server.downloads.left-in-to-keep-seeding-remove": "Tarqatishni davom ettirish uchun {name}da qoldirildi (Toʻxtab qolgan va oʻlik torrentlarni olib tashlash oʻchiq)"
 }

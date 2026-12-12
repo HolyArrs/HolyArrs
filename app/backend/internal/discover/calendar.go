@@ -94,6 +94,19 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 	if titles == library.CalendarAll || titles == library.CalendarShows {
 		out = append(out, h.waitingEpisodes(r.Context(), from, to, h.KidMax(r))...)
 	}
+	ids := make([]int64, 0, len(out))
+	for _, e := range out {
+		if e.Kind != "album" {
+			ids = append(ids, e.TitleID)
+		}
+	}
+	if names := h.localNames(r, ids); len(names) > 0 {
+		for i := range out {
+			if n, ok := names[out[i].TitleID]; ok && out[i].Kind != "album" {
+				out[i].Name = n
+			}
+		}
+	}
 	h.calendarArt(r, out)
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
 		"my_follows": mine, "people": people})

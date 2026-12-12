@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "omistajaa ei voi poistaa",
 	"server.accounts.you-cannot-delete-yourself": "et voi poistaa itseäsi",
 	"server.requests.give-every-quality-you-added-a": "anna jokaiselle lisäämällesi laadulle nimi",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "omana kopionaan säilytetty laatu tarvitsee oman kansion tai laadun, erillään pääkopiosta ja muista erikseen säilytetyistä laaduista",
 	"server.requests.movies-and-shows-can-have-at": "elokuvilla ja sarjoilla voi kummallakin olla enintään 8 laatua",
 	"server.requests.leave-at-least-one-quality-this": "jätä vähintään yksi laatu, jonka tämä henkilö voi valita elokuville, ja yksi sarjoille",
 	"server.discover.added-d-ago": "Lisätty {n} pv sitten",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "nimessä ei ole kieltä; oletetaan alkuperäinen kieli",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nimessä ei ole kieltä; oletetaan alkuperäinen kieli ({language}), jota ei toivota",
 	"server.mediafiles.release-names-do-not-show-audio": "julkaisujen nimet eivät näytä ääntä kielellä {language}; tarkistettu media ratkaisee tuonnissa",
-	"server.mediafiles.the-name-has-no-audio-which": "nimessä ei ole ääntä kielellä {language}, jota tämä versio tarvitsee"
+	"server.mediafiles.the-name-has-no-audio-which": "nimessä ei ole ääntä kielellä {language}, jota tämä versio tarvitsee",
+	"server.downloads.left-in-to-keep-seeding-remove": "Jätetty {name}-sovellukseen jakamista varten (Poista jumittuneet ja kuolleet torrentit on pois päältä)"
 }

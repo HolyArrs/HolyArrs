@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "il proprietario non può essere eliminato",
 	"server.accounts.you-cannot-delete-yourself": "non puoi eliminare te stesso",
 	"server.requests.give-every-quality-you-added-a": "dai un nome a ogni qualità che hai aggiunto",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "una qualità mantenuta come copia a sé richiede una propria cartella o qualità, separata dalla copia principale e dalle altre qualità tenute a parte",
 	"server.requests.movies-and-shows-can-have-at": "i film e le serie possono avere al massimo 8 qualità ciascuno",
 	"server.requests.leave-at-least-one-quality-this": "lascia almeno una qualità che questa persona può scegliere per i film e una per le serie",
 	"server.discover.added-d-ago": "Aggiunto {n} g fa",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "nessuna lingua nel nome; presunta la lingua originale",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nessuna lingua nel nome; presunta la lingua originale ({language}), non desiderata",
 	"server.mediafiles.release-names-do-not-show-audio": "i nomi delle release non mostrano audio in {language}; il file esaminato decide all'importazione",
-	"server.mediafiles.the-name-has-no-audio-which": "il nome non ha audio in {language}, richiesto da questa Versione"
+	"server.mediafiles.the-name-has-no-audio-which": "il nome non ha audio in {language}, richiesto da questa Versione",
+	"server.downloads.left-in-to-keep-seeding-remove": "Lasciato in {name} per continuare il seeding (Rimuovi torrent bloccati e morti è disattivato)"
 }

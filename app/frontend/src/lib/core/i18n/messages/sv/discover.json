@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Genrer",
 	"discover.searchFilters.genresNote": "Tryck en gång för att ta med, igen för att utesluta, igen för att rensa",
 	"discover.searchPlain.ratedRange": "betyg {from} till {to}",
-	"discover.searchPlain.ratedUpTo": "betyg upp till {n}"
+	"discover.searchPlain.ratedUpTo": "betyg upp till {n}",
+	"discover.calWindow.goToAlbum": "Gå till album",
+	"discover.calWindow.goToShow": "Gå till serie",
+	"discover.calWindow.goToMovie": "Gå till film"
 }

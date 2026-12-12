@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "asnjë gjuhë në emër; u supozua gjuha origjinale",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "asnjë gjuhë në emër; u supozua gjuha origjinale ({language}), e padëshiruar",
 	"server.mediafiles.release-names-do-not-show-audio": "emrat e publikimeve nuk tregojnë audio në {language}; media e kontrolluar vendos gjatë importit",
-	"server.mediafiles.the-name-has-no-audio-which": "emri nuk ka audio në {language}, që i nevojitet këtij Versioni"
+	"server.mediafiles.the-name-has-no-audio-which": "emri nuk ka audio në {language}, që i nevojitet këtij Versioni",
+	"server.downloads.left-in-to-keep-seeding-remove": "Lënë në {name} për të vazhduar ndarjen (Hiq torrentet e ngecura dhe të vdekura është joaktiv)"
 }

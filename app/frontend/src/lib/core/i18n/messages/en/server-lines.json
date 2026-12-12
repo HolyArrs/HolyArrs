@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "no language in the name; assumed the original language",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "no language in the name; assumed the original language, {language}, not wanted",
 	"server.mediafiles.release-names-do-not-show-audio": "Release names do not show {language} audio; inspected media decides at import",
-	"server.mediafiles.the-name-has-no-audio-which": "the name has no {language} audio, which this Version needs"
+	"server.mediafiles.the-name-has-no-audio-which": "the name has no {language} audio, which this Version needs",
+	"server.downloads.left-in-to-keep-seeding-remove": "Left in {name} to keep seeding (Remove stalled and dead torrents is off)"
 }

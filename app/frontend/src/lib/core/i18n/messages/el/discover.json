@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Είδη",
 	"discover.searchFilters.genresNote": "Πάτα μία φορά για συμπερίληψη, ξανά για εξαίρεση, ξανά για εκκαθάριση",
 	"discover.searchPlain.ratedRange": "βαθμολογία {from} έως {to}",
-	"discover.searchPlain.ratedUpTo": "βαθμολογία έως {n}"
+	"discover.searchPlain.ratedUpTo": "βαθμολογία έως {n}",
+	"discover.calWindow.goToAlbum": "Μετάβαση στο άλμπουμ",
+	"discover.calWindow.goToShow": "Μετάβαση στη σειρά",
+	"discover.calWindow.goToMovie": "Μετάβαση στην ταινία"
 }

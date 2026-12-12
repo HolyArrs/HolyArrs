@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "właściciela nie można usunąć",
 	"server.accounts.you-cannot-delete-yourself": "nie możesz usunąć siebie",
 	"server.requests.give-every-quality-you-added-a": "nadaj nazwę każdej dodanej jakości",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "jakość zachowana jako osobna kopia wymaga własnego folderu lub jakości, oddzielnie od kopii głównej i innych osobno zachowanych jakości",
 	"server.requests.movies-and-shows-can-have-at": "filmy i seriale mogą mieć najwyżej po 8 jakości",
 	"server.requests.leave-at-least-one-quality-this": "zostaw co najmniej jedną jakość, którą ta osoba może wybrać dla filmów, i jedną dla seriali",
 	"server.discover.added-d-ago": "Dodano {n} d. temu",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "brak języka w nazwie; przyjęto język oryginalny",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "brak języka w nazwie; przyjęto język oryginalny ({language}), niepożądany",
 	"server.mediafiles.release-names-do-not-show-audio": "nazwy wydań nie pokazują dźwięku w języku {language}; o wyniku decyduje sprawdzony plik przy imporcie",
-	"server.mediafiles.the-name-has-no-audio-which": "w nazwie brak dźwięku w języku {language}, którego wymaga ta Odmiana"
+	"server.mediafiles.the-name-has-no-audio-which": "w nazwie brak dźwięku w języku {language}, którego wymaga ta Odmiana",
+	"server.downloads.left-in-to-keep-seeding-remove": "Pozostawiono w {name}, aby dalej seedować (Usuwanie zablokowanych i martwych torrentów jest wyłączone)"
 }

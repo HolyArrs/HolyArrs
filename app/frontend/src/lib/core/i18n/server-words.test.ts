@@ -152,6 +152,7 @@ describe('serverWords', () => {
 		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords('Because you have Slow Horses')).toBe('Weil du Slow Horses hast');
+		expect(serverWords('Because you have Scary Movie')).toBe('Weil du Scary Movie hast');
 		expect(serverWords('Deleted by hand')).toBe('Von Hand gelöscht');
 		expect(serverWords('Marked bad')).toBe('Als fehlerhaft markiert');
 	});

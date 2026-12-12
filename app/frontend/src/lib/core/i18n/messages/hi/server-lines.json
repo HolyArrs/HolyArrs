@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "मालिक को हटाया नहीं जा सकता",
 	"server.accounts.you-cannot-delete-yourself": "आप खुद को नहीं हटा सकते",
 	"server.requests.give-every-quality-you-added-a": "अपनी जोड़ी हर क्वालिटी को एक नाम दें",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "अलग कॉपी के रूप में रखी गई क्वालिटी को अपना फ़ोल्डर या क्वालिटी चाहिए, मुख्य कॉपी और अलग रखी गई अन्य क्वालिटी से अलग",
 	"server.requests.movies-and-shows-can-have-at": "फ़िल्मों और सीरीज़ में से हर एक की ज़्यादा से ज़्यादा 8 क्वालिटी हो सकती हैं",
 	"server.requests.leave-at-least-one-quality-this": "फ़िल्मों के लिए कम से कम एक और शो के लिए एक क्वालिटी रखें जिसे यह व्यक्ति चुन सके",
 	"server.discover.added-d-ago": "{n} दिन पहले जोड़ा गया",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "नाम में कोई भाषा नहीं; मूल भाषा मानी गई",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "नाम में कोई भाषा नहीं; मूल भाषा ({language}) मानी गई, जो नहीं चाहिए",
 	"server.mediafiles.release-names-do-not-show-audio": "रिलीज़ के नाम {language} ऑडियो नहीं दिखाते; इम्पोर्ट पर जाँचा गया मीडिया तय करता है",
-	"server.mediafiles.the-name-has-no-audio-which": "नाम में {language} ऑडियो नहीं है, जो इस वर्ज़न को चाहिए"
+	"server.mediafiles.the-name-has-no-audio-which": "नाम में {language} ऑडियो नहीं है, जो इस वर्ज़न को चाहिए",
+	"server.downloads.left-in-to-keep-seeding-remove": "सीडिंग जारी रखने के लिए {name} में छोड़ा गया (अटके और मृत टॉरेंट हटाएँ बंद है)"
 }

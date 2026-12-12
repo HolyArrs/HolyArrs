@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "소유자는 삭제할 수 없습니다",
 	"server.accounts.you-cannot-delete-yourself": "자신을 삭제할 수 없습니다",
 	"server.requests.give-every-quality-you-added-a": "추가한 품질마다 이름을 지정하세요",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "별도 사본으로 보관하는 화질은 기본 사본 및 따로 보관하는 다른 화질과 구분되는 자체 폴더나 화질이 필요합니다",
 	"server.requests.movies-and-shows-can-have-at": "영화와 시리즈는 각각 최대 8개의 품질을 가질 수 있습니다",
 	"server.requests.leave-at-least-one-quality-this": "이 사람이 고를 수 있는 화질을 영화와 시리즈에 각각 하나 이상 남겨 두세요",
 	"server.discover.added-d-ago": "{n}일 전 추가",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "이름에 언어 없음, 원어로 간주",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "이름에 언어 없음, 원어({language})로 간주했지만 원하지 않음",
 	"server.mediafiles.release-names-do-not-show-audio": "릴리스 이름에 {language} 오디오 표시 없음, 가져올 때 검사한 미디어로 결정",
-	"server.mediafiles.the-name-has-no-audio-which": "이 버전에 필요한 {language} 오디오가 이름에 없음"
+	"server.mediafiles.the-name-has-no-audio-which": "이 버전에 필요한 {language} 오디오가 이름에 없음",
+	"server.downloads.left-in-to-keep-seeding-remove": "시딩을 계속하도록 {name}에 남겨 둠 (멈춘 토렌트 및 죽은 토렌트 제거 꺼짐)"
 }

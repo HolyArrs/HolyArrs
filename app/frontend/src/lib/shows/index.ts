@@ -11,7 +11,7 @@ export { detailsSources } from './labels.ts';
 export { episodeLabel } from './labels.ts';
 export { episodeOrders } from './labels.ts';
 export { seasonChoices } from './labels.ts';
-export { seasonName } from './labels.ts';
+export { seasonName, shownSeasonName } from './labels.ts';
 export { seasonWords } from './labels.ts';
 export { showProgress } from './labels.ts';
 export type { SheetEpisode } from './EpisodeSheet.svelte';

@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "പേരിൽ ഭാഷയില്ല; മൂല ഭാഷ എന്ന് കരുതി",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "പേരിൽ ഭാഷയില്ല; മൂല ഭാഷ ({language}) എന്ന് കരുതി, അത് വേണ്ട",
 	"server.mediafiles.release-names-do-not-show-audio": "റിലീസ് പേരുകൾ {language} ഓഡിയോ കാണിക്കുന്നില്ല; ഇംപോർട്ടിൽ പരിശോധിച്ച മീഡിയ തീരുമാനിക്കും",
-	"server.mediafiles.the-name-has-no-audio-which": "ഈ പതിപ്പിന് വേണ്ട {language} ഓഡിയോ പേരിൽ ഇല്ല"
+	"server.mediafiles.the-name-has-no-audio-which": "ഈ പതിപ്പിന് വേണ്ട {language} ഓഡിയോ പേരിൽ ഇല്ല",
+	"server.downloads.left-in-to-keep-seeding-remove": "സീഡിംഗ് തുടരാൻ {name}-ൽ വിട്ടു (നിലച്ചതും മരിച്ചതുമായ ടോറന്റുകൾ നീക്കുക ഓഫാണ്)"
 }

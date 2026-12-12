@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ประเภท",
 	"discover.searchFilters.genresNote": "แตะครั้งเดียวเพื่อรวม แตะอีกครั้งเพื่อไม่รวม แตะอีกครั้งเพื่อล้าง",
 	"discover.searchPlain.ratedRange": "คะแนน {from} ถึง {to}",
-	"discover.searchPlain.ratedUpTo": "คะแนนไม่เกิน {n}"
+	"discover.searchPlain.ratedUpTo": "คะแนนไม่เกิน {n}",
+	"discover.calWindow.goToAlbum": "ไปที่อัลบั้ม",
+	"discover.calWindow.goToShow": "ไปที่รายการ",
+	"discover.calWindow.goToMovie": "ไปที่ภาพยนตร์"
 }

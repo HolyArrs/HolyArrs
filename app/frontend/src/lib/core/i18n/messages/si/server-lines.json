@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "නමේ භාෂාවක් නැත; මුල් භාෂාව යැයි උපකල්පනය කළා",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "නමේ භාෂාවක් නැත; මුල් භාෂාව ({language}) යැයි උපකල්පනය කළා, අවශ්‍ය නැත",
 	"server.mediafiles.release-names-do-not-show-audio": "Release නම්වල {language} ශ්‍රව්‍ය නොපෙන්වයි; ආයාත කිරීමේදී පරීක්ෂා කළ මාධ්‍යය තීරණය කරයි",
-	"server.mediafiles.the-name-has-no-audio-which": "මෙම Version එකට අවශ්‍ය {language} ශ්‍රව්‍ය නමේ නැත"
+	"server.mediafiles.the-name-has-no-audio-which": "මෙම Version එකට අවශ්‍ය {language} ශ්‍රව්‍ය නමේ නැත",
+	"server.downloads.left-in-to-keep-seeding-remove": "සීඩ් කිරීම දිගටම කරගෙන යාමට {name} තුළ තබා ඇත (හිරවූ සහ මිය ගිය ටොරන්ට් ඉවත් කරන්න අක්‍රියයි)"
 }

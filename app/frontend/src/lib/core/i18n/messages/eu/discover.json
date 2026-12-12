@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Generoak",
 	"discover.searchFilters.genresNote": "Sakatu behin sartzeko, berriz kanpoan uzteko, berriz garbitzeko",
 	"discover.searchPlain.ratedRange": "{from} eta {to} arteko balorazioa",
-	"discover.searchPlain.ratedUpTo": "{n} arteko balorazioa"
+	"discover.searchPlain.ratedUpTo": "{n} arteko balorazioa",
+	"discover.calWindow.goToAlbum": "Joan albumera",
+	"discover.calWindow.goToShow": "Joan saiora",
+	"discover.calWindow.goToMovie": "Joan filmera"
 }

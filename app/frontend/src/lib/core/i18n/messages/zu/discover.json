@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Izinhlobo",
 	"discover.searchFilters.genresNote": "Thepha kanye ukufaka, futhi ukushiya ngaphandle, futhi ukusula",
 	"discover.searchPlain.ratedRange": "kulinganiswe ku-{from} kuya ku-{to}",
-	"discover.searchPlain.ratedUpTo": "kulinganiswe kuze kufike ku-{n}"
+	"discover.searchPlain.ratedUpTo": "kulinganiswe kuze kufike ku-{n}",
+	"discover.calWindow.goToAlbum": "Iya ku-albhamu",
+	"discover.calWindow.goToShow": "Iya ochungechungeni",
+	"discover.calWindow.goToMovie": "Iya kumuvi"
 }

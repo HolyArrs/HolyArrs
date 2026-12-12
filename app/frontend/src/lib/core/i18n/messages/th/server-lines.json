@@ -1537,7 +1537,7 @@
 	"server.accounts.the-owner-cannot-be-deleted": "ลบเจ้าของไม่ได้",
 	"server.accounts.you-cannot-delete-yourself": "คุณลบตัวเองไม่ได้",
 	"server.requests.give-every-quality-you-added-a": "ตั้งชื่อให้ทุกคุณภาพที่คุณเพิ่ม",
-	"server.requests.a-quality-kept-as-its-own": "a quality kept as its own copy needs its own folder or quality, apart from the main copy and the other qualities kept apart",
+	"server.requests.a-quality-kept-as-its-own": "คุณภาพที่เก็บเป็นสำเนาแยกต้องมีโฟลเดอร์หรือคุณภาพของตัวเอง แยกจากสำเนาหลักและคุณภาพอื่นที่เก็บแยกไว้",
 	"server.requests.movies-and-shows-can-have-at": "ภาพยนตร์และซีรีส์มีคุณภาพได้อย่างละไม่เกิน 8 แบบ",
 	"server.requests.leave-at-least-one-quality-this": "เหลือคุณภาพที่คนนี้เลือกได้อย่างน้อยหนึ่งอย่างสำหรับภาพยนตร์ และหนึ่งอย่างสำหรับซีรีส์",
 	"server.discover.added-d-ago": "เพิ่มเมื่อ {n} วันก่อน",
@@ -2703,5 +2703,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed": "ไม่มีภาษาในชื่อ ถือว่าเป็นภาษาต้นฉบับ",
 	"server.mediafiles.no-language-in-the-name-assumed-2": "ไม่มีภาษาในชื่อ ถือว่าเป็นภาษาต้นฉบับ ({language}) ซึ่งไม่ต้องการ",
 	"server.mediafiles.release-names-do-not-show-audio": "ชื่อรีลีสไม่แสดงเสียง{language} สื่อที่ตรวจแล้วจะตัดสินตอนนำเข้า",
-	"server.mediafiles.the-name-has-no-audio-which": "ชื่อไม่มีเสียง{language} ที่เวอร์ชันนี้ต้องการ"
+	"server.mediafiles.the-name-has-no-audio-which": "ชื่อไม่มีเสียง{language} ที่เวอร์ชันนี้ต้องการ",
+	"server.downloads.left-in-to-keep-seeding-remove": "เก็บไว้ใน {name} เพื่อซีดต่อ (ปิด ลบทอร์เรนต์ที่ค้างและตาย อยู่)"
 }

@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "ප්‍රභේද",
 	"discover.searchFilters.genresNote": "ඇතුළත් කිරීමට වරක් තට්ටු කරන්න, බැහැර කිරීමට නැවත, හිස් කිරීමට නැවත",
 	"discover.searchPlain.ratedRange": "ශ්‍රේණිය {from} සිට {to} දක්වා",
-	"discover.searchPlain.ratedUpTo": "ශ්‍රේණිය {n} දක්වා"
+	"discover.searchPlain.ratedUpTo": "ශ්‍රේණිය {n} දක්වා",
+	"discover.calWindow.goToAlbum": "ඇල්බමයට යන්න",
+	"discover.calWindow.goToShow": "වැඩසටහනට යන්න",
+	"discover.calWindow.goToMovie": "චිත්‍රපටයට යන්න"
 }

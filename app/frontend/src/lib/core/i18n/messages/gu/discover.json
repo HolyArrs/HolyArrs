@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "શૈલીઓ",
 	"discover.searchFilters.genresNote": "સમાવવા એક વાર ટેપ કરો, બાકાત રાખવા ફરી, સાફ કરવા ફરી",
 	"discover.searchPlain.ratedRange": "રેટિંગ {from} થી {to}",
-	"discover.searchPlain.ratedUpTo": "રેટિંગ {n} સુધી"
+	"discover.searchPlain.ratedUpTo": "રેટિંગ {n} સુધી",
+	"discover.calWindow.goToAlbum": "આલ્બમ પર જાઓ",
+	"discover.calWindow.goToShow": "શો પર જાઓ",
+	"discover.calWindow.goToMovie": "ફિલ્મ પર જાઓ"
 }

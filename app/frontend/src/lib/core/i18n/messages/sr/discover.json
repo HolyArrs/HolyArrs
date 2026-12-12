@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Žanrovi",
 	"discover.searchFilters.genresNote": "Dodirni jednom za uključivanje, opet za isključivanje, opet za brisanje",
 	"discover.searchPlain.ratedRange": "ocena od {from} do {to}",
-	"discover.searchPlain.ratedUpTo": "ocena do {n}"
+	"discover.searchPlain.ratedUpTo": "ocena do {n}",
+	"discover.calWindow.goToAlbum": "Иди на албум",
+	"discover.calWindow.goToShow": "Иди на серију",
+	"discover.calWindow.goToMovie": "Иди на филм"
 }

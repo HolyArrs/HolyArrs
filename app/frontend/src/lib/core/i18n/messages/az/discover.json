@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Janrlar",
 	"discover.searchFilters.genresNote": "Daxil etmək üçün bir dəfə, çıxarmaq üçün yenə, təmizləmək üçün yenə toxunun",
 	"discover.searchPlain.ratedRange": "reytinq {from} - {to}",
-	"discover.searchPlain.ratedUpTo": "reytinq {n}-ə qədər"
+	"discover.searchPlain.ratedUpTo": "reytinq {n}-ə qədər",
+	"discover.calWindow.goToAlbum": "Albuma keç",
+	"discover.calWindow.goToShow": "Seriala keç",
+	"discover.calWindow.goToMovie": "Filmə keç"
 }

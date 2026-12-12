@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Жанрове",
 	"discover.searchFilters.genresNote": "Докосни веднъж за включване, пак за изключване, пак за изчистване",
 	"discover.searchPlain.ratedRange": "с оценка от {from} до {to}",
-	"discover.searchPlain.ratedUpTo": "с оценка до {n}"
+	"discover.searchPlain.ratedUpTo": "с оценка до {n}",
+	"discover.calWindow.goToAlbum": "Към албума",
+	"discover.calWindow.goToShow": "Към сериала",
+	"discover.calWindow.goToMovie": "Към филма"
 }

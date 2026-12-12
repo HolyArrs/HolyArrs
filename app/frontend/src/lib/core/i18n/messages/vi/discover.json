@@ -866,5 +866,8 @@
 	"discover.searchFilters.genres": "Thể loại",
 	"discover.searchFilters.genresNote": "Chạm một lần để chọn, lần nữa để loại trừ, lần nữa để bỏ chọn",
 	"discover.searchPlain.ratedRange": "điểm từ {from} đến {to}",
-	"discover.searchPlain.ratedUpTo": "điểm tối đa {n}"
+	"discover.searchPlain.ratedUpTo": "điểm tối đa {n}",
+	"discover.calWindow.goToAlbum": "Đến album",
+	"discover.calWindow.goToShow": "Đến chương trình",
+	"discover.calWindow.goToMovie": "Đến phim"
 }
