@@ -118,5 +118,7 @@ describe('season count', () => {
 	it('stays quiet with no count or across two seasons', () => {
 		expect(of(ep(2))).toBeNull();
 		expect(of(ep(1, 1, 2), ep(2, 1, 2))).toBeNull();
+		// A followed show not in the Library yet has a total but no Library line.
+		expect(of({ ...ep(2, undefined, 10), title_id: 0 })).toBeNull();
 	});
 });
