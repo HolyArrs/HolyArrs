@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nové řady",
 	"shows.versions.newSeasonsGo": "Stáhnout chybějící díly",
 	"shows.versions.newSeasonsSearching": "Hledají se chybějící díly seriálu {name}",
-	"shows.versions.newSeasonsNoFolder": "Nejdřív přidejte jinou složku seriálů, do které HolyArrs smí zapisovat (Nastavení > Složky knihovny).",
+	"shows.versions.newSeasonsNoFolder": "Nejdřív přidejte jinou složku seriálů, do které HolyArrs smí zapisovat (Nastavení › Knihovny).",
 	"shows.sheet.noSubs": "Bez titulků",
 	"shows.sheet.default": "Výchozí",
 	"shows.sheet.noneSet": "{head} · nenastaveno",

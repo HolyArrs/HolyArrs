@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Tempadas novas",
 	"shows.versions.newSeasonsGo": "Obter os episodios que faltan",
 	"shows.versions.newSeasonsSearching": "Buscando os episodios que faltan de {name}",
-	"shows.versions.newSeasonsNoFolder": "Engade primeiro outro cartafol de series no que HolyArrs poida escribir (Configuración > Cartafoles da biblioteca).",
+	"shows.versions.newSeasonsNoFolder": "Engade primeiro outro cartafol de series no que HolyArrs poida escribir (Axustes › Bibliotecas).",
 	"shows.sheet.noSubs": "Sen subtítulos",
 	"shows.sheet.default": "Predeterminado",
 	"shows.sheet.noneSet": "{head} · ningún definido",

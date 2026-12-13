@@ -14,7 +14,7 @@
 	"settings.ai.shownOnce": "{name}: u faqat bir marta ko'rsatiladi. Yo'qotsangiz, yangisini yarating.",
 	"settings.ai.copy": "Nusxalash",
 	"settings.ai.close": "Yopish",
-	"settings.ai.title": "AI ilovalari",
+	"settings.ai.title": "AI ilovalar",
 	"settings.ai.intro": "Claude, ChatGPT yoki Cursor kabi AI ilovalari kutubxonangiz, taqvimingiz va yuklamalaringizni ko'rib, siz uchun nomlarni so'rashi mumkin. Ular faqat siz ruxsat bergan ishni qiladi va ularning har bir so'rovi Tarixda ko'rinadi.",
 	"settings.ai.letConnect": "AI ilovalariga ulanishga ruxsat berish",
 	"settings.ai.ownerOnly": "Buni faqat egasi yoqishi yoki o'chirishi mumkin.",

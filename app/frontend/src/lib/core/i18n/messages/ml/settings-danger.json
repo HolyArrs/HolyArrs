@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs നിർത്തുന്നു.",
 	"settings.danger.couldnt": "ചെയ്യാനായില്ല: {action}",
-	"settings.danger.title": "അപകട മേഖല",
+	"settings.danger.title": "റീസ്റ്റാർട്ട് & ഷട്ട് ഡൗൺ",
 	"settings.danger.ownerOnly": "ഉടമയ്ക്കും അഡ്മിനുകൾക്കും മാത്രം",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "അതെ, {action}",

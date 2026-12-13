@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "ටොරන්ට්",
 	"settings.downloaders.preferNone": "කැමැත්තක් නැත",
 	"settings.downloaders.waitOther": "අනෙක් වර්ගය එනතුරු රැඳෙන්න",
-	"settings.downloaders.waitOtherHint": "අනෙක් වර්ගයේ නිකුතුවක් රැඳී සිටින මිනිත්තු, ඔබ කැමති වර්ගයේ එකක් මුලින් පෙනී සිටීමට. තමන්ගේම රැඳීමක් ඇති තේරීම් නීති එය තබා ගනී.",
-	"settings.downloaders.waitTitle": "ගැනීමට පෙර රැඳෙන්න",
+	"settings.downloaders.waitOtherHint": "අනෙක් වර්ගයේ නිකුතුවක් රැඳී සිටින මිනිත්තු, ඔබ කැමති වර්ගයේ එකක් මුලින් පෙනී සිටීමට. තමන්ගේම රැඳීමක් ඇති ගුණත්ව කට්ටල එය තබා ගනී.",
+	"settings.downloaders.waitTitle": "බාගැනීමට පෙර රැඳෙන්න",
 	"settings.downloaders.outsideJobs": "වෙනත් යෙදුම් එවූ කාර්යයන් පෙන්වන්න",
 	"settings.downloaders.downloadingOff": "බාගැනීම අක්‍රියයි. අලුත් කිසිවක් ආරම්භ නොවේ.",
 	"settings.downloaders.completed": "සම්පූර්ණ වූ බාගැනීම්",
 	"settings.downloaders.completedRemove": "එය ඉවත් කරන්න",
 	"settings.downloaders.completedHide": "සීඩ් කිරීම දිගටම, HolyArrs වෙතින් සඟවන්න",
 	"settings.downloaders.completedKeep": "තබාගෙන දිගටම පෙන්වන්න",
-	"settings.downloaders.folderPaths": "ෆෝල්ඩර මාර්ග",
+	"settings.downloaders.folderPaths": "මාර්ග සිතියම්කරණය",
 	"settings.downloaders.colTheirs": "{app} දකින දේ",
 	"settings.downloaders.colOurs": "HolyArrs දකින දේ"
 }

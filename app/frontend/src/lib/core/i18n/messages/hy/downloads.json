@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Դեռ {app}-ում է",
 	"downloads.dp.openDownloaders": "Բացել Ներբեռնիչները",
 	"downloads.ot.fromOldApps": "Հին հավելվածներից ({n})",
-	"downloads.ot.importAgain": "Նորից ներմուծեք՝ դրանց թեստերը թարմացնելու համար, միավորները կարելի է փոխել Ընտրության կանոններում",
+	"downloads.ot.importAgain": "Նորից ներմուծեք՝ դրանց թեստերը թարմացնելու համար, միավորները կարելի է փոխել Որակ բաժնում",
 	"downloads.ot.fromApp": "{app}-ից",
 	"downloads.ot.kindEdition": "հրատարակություն",
 	"downloads.ot.kindLanguage": "լեզու",

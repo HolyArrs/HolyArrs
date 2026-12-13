@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Entfernen",
 	"settings.pickRules.where": "Wo die Qualität gewählt wird",
 	"settings.pickRules.whereFolders": "<a>Bibliotheksordner</a>: Jeder Ordner hat ein eigenes Qualitätsset, das jeder neue Titel dort bekommt.",
-	"settings.pickRules.whereDefaults": "<a>Standards für Filme und Serien</a>: die Regeln, die ein neuer Film oder eine neue Serie bekommt.",
+	"settings.pickRules.whereDefaults": "<a>Standards für neue Titel</a>: die Regeln, die ein neuer Film oder eine neue Serie bekommt.",
 	"settings.pickRules.whereRequests": "<a>Anfrageregeln</a>: die Regeln, die genehmigte Anfragen bekommen.",
 	"settings.pickRules.whereLists": "<a>Externe Listen</a>: die Regeln, die Titel aus einer Liste bekommen.",
 	"settings.pickRules.whereTitle": "Die Seite eines Titels, nur für diesen Titel",

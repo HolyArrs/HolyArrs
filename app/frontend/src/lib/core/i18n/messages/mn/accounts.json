@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Сонгогдлоо. Хуулахын тулд Ctrl+C дарна уу.",
 	"accounts.signin.cant": "Нэвтэрч чадахгүй байна уу?",
 	"accounts.signin.useServer": "Та энэ серверийг ашигладаг",
-	"accounts.signin.askOwner": "Эзэмшигчээс асуугаарай. Тэр Тохиргоо › Хэрэглэгчид хэсэгт танд шинэ нууц үг өгч чадна.",
+	"accounts.signin.askOwner": "Эзэмшигчээс асуугаарай. Тэр Тохиргоо › Хэрэглэгч ба үүрэг хэсэгт танд шинэ нууц үг өгч чадна.",
 	"accounts.signin.runServer": "Та энэ серверийг ажиллуулдаг",
 	"accounts.signin.runThis": "HolyArrs ажиллаж буй газарт үүнийг ажиллуулна уу:",
 	"accounts.signin.copied": "Хуулагдлаа",

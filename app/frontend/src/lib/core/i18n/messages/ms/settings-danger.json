@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs sedang berhenti.",
 	"settings.danger.couldnt": "Tidak dapat {action}",
-	"settings.danger.title": "Zon bahaya",
+	"settings.danger.title": "Mula Semula & Tutup",
 	"settings.danger.ownerOnly": "Pemilik dan pentadbir sahaja",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ya, {action}",

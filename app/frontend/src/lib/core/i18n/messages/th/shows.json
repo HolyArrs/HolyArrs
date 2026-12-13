@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "ซีซันใหม่",
 	"shows.versions.newSeasonsGo": "ดาวน์โหลดตอนที่ขาด",
 	"shows.versions.newSeasonsSearching": "กำลังหาตอนที่ขาดของ {name}",
-	"shows.versions.newSeasonsNoFolder": "เพิ่มโฟลเดอร์ซีรีส์อื่นที่ HolyArrs เขียนได้ก่อน (การตั้งค่า > โฟลเดอร์คลัง)",
+	"shows.versions.newSeasonsNoFolder": "เพิ่มโฟลเดอร์ซีรีส์อื่นที่ HolyArrs เขียนได้ก่อน (ตั้งค่า › คลังสื่อ)",
 	"shows.sheet.noSubs": "ไม่มีคำบรรยาย",
 	"shows.sheet.default": "ค่าเริ่มต้น",
 	"shows.sheet.noneSet": "{head} · ยังไม่ได้ตั้ง",

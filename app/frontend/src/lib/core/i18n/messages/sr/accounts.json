@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Изабрано. Притисни Ctrl+C да копираш.",
 	"accounts.signin.cant": "Не можеш да се пријавиш?",
 	"accounts.signin.useServer": "Користиш овај сервер",
-	"accounts.signin.askOwner": "Питај власника. Може да ти да нову лозинку у Подешавања › Корисници.",
+	"accounts.signin.askOwner": "Питај власника. Може да ти да нову лозинку у Подешавања › Корисници и улоге.",
 	"accounts.signin.runServer": "Ти водиш овај сервер",
 	"accounts.signin.runThis": "Покрени ово тамо где ради HolyArrs:",
 	"accounts.signin.copied": "Копирано",

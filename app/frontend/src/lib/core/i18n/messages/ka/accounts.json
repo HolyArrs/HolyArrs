@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "მონიშნულია. დასაკოპირებლად დააჭირეთ Ctrl+C-ს.",
 	"accounts.signin.cant": "ვერ შედიხართ?",
 	"accounts.signin.useServer": "თქვენ ამ სერვერს იყენებთ",
-	"accounts.signin.askOwner": "მიმართეთ მფლობელს. მას შეუძლია ახალი პაროლი მოგცეთ პარამეტრები › მომხმარებლები-ში.",
+	"accounts.signin.askOwner": "მიმართეთ მფლობელს. მას შეუძლია ახალი პაროლი მოგცეთ პარამეტრები › მომხმარებლები და როლები-ში.",
 	"accounts.signin.runServer": "თქვენ ამ სერვერს მართავთ",
 	"accounts.signin.runThis": "გაუშვით ეს იქ, სადაც HolyArrs მუშაობს:",
 	"accounts.signin.copied": "დაკოპირდა",

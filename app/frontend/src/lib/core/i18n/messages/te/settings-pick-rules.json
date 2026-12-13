@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "తీసివేయండి",
 	"settings.pickRules.where": "నాణ్యత ఎక్కడ ఎంచుకోబడుతుంది",
 	"settings.pickRules.whereFolders": "<a>లైబ్రరీ ఫోల్డర్‌లు</a>: ప్రతి ఫోల్డర్‌కు సొంత నాణ్యత సెట్ ఉంది, అక్కడి ప్రతి కొత్త టైటిల్‌కు అది వస్తుంది.",
-	"settings.pickRules.whereDefaults": "<a>సినిమాలు, టీవీ డిఫాల్ట్‌లు</a>: కొత్త సినిమా లేదా షోకు వచ్చే నియమాలు.",
+	"settings.pickRules.whereDefaults": "<a>కొత్త టైటిల్స్‌కు డిఫాల్ట్‌లు</a>: కొత్త సినిమా లేదా షోకు వచ్చే నియమాలు.",
 	"settings.pickRules.whereRequests": "<a>అభ్యర్థన నియమాలు</a>: ఆమోదించిన అభ్యర్థనలకు వచ్చే నియమాలు.",
 	"settings.pickRules.whereLists": "<a>బయటి జాబితాలు</a>: జాబితా నుండి వచ్చే టైటిల్‌లకు వచ్చే నియమాలు.",
 	"settings.pickRules.whereTitle": "టైటిల్ పేజీ, ఆ టైటిల్‌కు మాత్రమే",

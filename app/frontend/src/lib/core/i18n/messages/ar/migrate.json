@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "جارٍ المحاولة من جديد",
 	"migrate.moveProgress": "تقدّم الاستيراد",
 	"migrate.youCanLeaveThis": "يمكنك مغادرة هذه الصفحة. يستمر الاستيراد.",
-	"migrate.holyarrsStartedInSafe2": "بدأ HolyArrs في الوضع الآمن. أعد تشغيله بشكل عادي للاستيراد أو التراجع. <a>منطقة الخطر</a>",
+	"migrate.holyarrsStartedInSafe2": "بدأ HolyArrs في الوضع الآمن. أعد تشغيله بشكل عادي للاستيراد أو التراجع. <a>إعادة التشغيل والإيقاف</a>",
 	"migrate.sourcesAndDownloadersArrive": "تصل المصادر وبرامج التنزيل موقوفة مؤقتًا. لا تستطيع الوصول إلى شبكتك المنزلية حتى تفعّل «قد يصل إلى الشبكة المحلية».",
 	"migrate.keyOrPasswordTo": "{n} مفتاح أو كلمة مرور يلزم كتابتها من جديد بعد ذلك",
 	"migrate.keysAndPasswordsTo": "{n} مفاتيح وكلمات مرور يلزم كتابتها من جديد بعد ذلك",

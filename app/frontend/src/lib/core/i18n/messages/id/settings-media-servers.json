@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Server Plex kamu",
 	"settings.mediaServers.plexAddress": "Alamat yang dipakai",
 	"settings.mediaServers.plexRelay": "relay, lambat",
-	"settings.mediaServers.plexNotLinked": "Tautkan akun Plex kamu di Setelan > Masuk untuk memilih dari server kamu.",
+	"settings.mediaServers.plexNotLinked": "Tautkan akun Plex kamu di Pengaturan › Masuk dan keamanan untuk memilih dari server kamu.",
 	"settings.mediaServers.plexUsesSignIn": "Memakai login Plex kamu, jadi tidak perlu token.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Pilih plugin",

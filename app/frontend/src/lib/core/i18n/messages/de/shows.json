@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Neue Staffeln",
 	"shows.versions.newSeasonsGo": "Fehlende Folgen holen",
 	"shows.versions.newSeasonsSearching": "Suche nach den fehlenden Folgen von {name}",
-	"shows.versions.newSeasonsNoFolder": "Füge zuerst einen anderen Serienordner hinzu, in den HolyArrs schreiben darf (Einstellungen > Bibliotheksordner).",
+	"shows.versions.newSeasonsNoFolder": "Füge zuerst einen anderen Serienordner hinzu, in den HolyArrs schreiben darf (Einstellungen › Bibliotheken).",
 	"shows.sheet.noSubs": "Keine Untertitel",
 	"shows.sheet.default": "Standard",
 	"shows.sheet.noneSet": "{head} · nichts festgelegt",

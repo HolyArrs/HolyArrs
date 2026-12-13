@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "لا هم په {app} کې",
 	"downloads.dp.openDownloaders": "ډاونلوډرونه پرانیزه",
 	"downloads.ot.fromOldApps": "له زړو اپونو څخه ({n})",
-	"downloads.ot.importAgain": "د ازموینو د تازه کولو لپاره یې بیا وارد کړئ؛ نمرې یې په انتخاب قواعدو کې بدلېدای شي",
+	"downloads.ot.importAgain": "د ازموینو د تازه کولو لپاره یې بیا وارد کړئ؛ نمرې یې په د کیفیت قواعدو کې بدلېدای شي",
 	"downloads.ot.fromApp": "له {app} څخه",
 	"downloads.ot.kindEdition": "نسخه",
 	"downloads.ot.kindLanguage": "ژبه",

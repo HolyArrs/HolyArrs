@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Eltávolítás",
 	"settings.pickRules.where": "Hol választható a minőség",
 	"settings.pickRules.whereFolders": "<a>Médiatár-mappák</a>: minden mappának saját minőségi készlete van, amelyet minden ottani új cím megkap.",
-	"settings.pickRules.whereDefaults": "<a>Filmek és sorozatok alapbeállításai</a>: a szabályok, amelyeket egy új film vagy sorozat kap.",
+	"settings.pickRules.whereDefaults": "<a>Film- és sorozat-alapértékek</a>: a szabályok, amelyeket egy új film vagy sorozat kap.",
 	"settings.pickRules.whereRequests": "<a>Kérési szabályok</a>: a szabályok, amelyeket a jóváhagyott kérések kapnak.",
 	"settings.pickRules.whereLists": "<a>Külső listák</a>: a szabályok, amelyeket a listáról érkező címek kapnak.",
 	"settings.pickRules.whereTitle": "A cím oldala, csak annak a címnek",

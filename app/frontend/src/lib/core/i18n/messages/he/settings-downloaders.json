@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "טורנט",
 	"settings.downloaders.preferNone": "ללא העדפה",
 	"settings.downloaders.waitOther": "להמתין לסוג השני",
-	"settings.downloaders.waitOtherHint": "דקות שגרסה מהסוג השני ממתינה, כדי שגרסה מהסוג המועדף עליך תוכל להופיע קודם. כללי בחירה עם המתנה משלהם שומרים עליה.",
-	"settings.downloaders.waitTitle": "המתנה לפני לקיחה",
+	"settings.downloaders.waitOtherHint": "דקות שגרסה מהסוג השני ממתינה, כדי שגרסה מהסוג המועדף עליך תוכל להופיע קודם. ערכות איכות עם המתנה משלהן שומרות עליה.",
+	"settings.downloaders.waitTitle": "המתנה לפני הורדה",
 	"settings.downloaders.outsideJobs": "הצגת משימות שאפליקציות אחרות שלחו",
 	"settings.downloaders.downloadingOff": "ההורדות כבויות. שום דבר חדש לא יתחיל.",
 	"settings.downloaders.completed": "הורדות שהושלמו",
 	"settings.downloaders.completedRemove": "להסיר",
 	"settings.downloaders.completedHide": "להמשיך לשתף, להסתיר מ-HolyArrs",
 	"settings.downloaders.completedKeep": "לשמור ולהמשיך להציג",
-	"settings.downloaders.folderPaths": "נתיבי תיקיות",
+	"settings.downloaders.folderPaths": "מיפוי נתיבים",
 	"settings.downloaders.colTheirs": "מה {app} רואה",
 	"settings.downloaders.colOurs": "מה HolyArrs רואה"
 }

@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "თქვენი Plex სერვერები",
 	"settings.mediaServers.plexAddress": "გამოსაყენებელი მისამართი",
 	"settings.mediaServers.plexRelay": "რელე, ნელი",
-	"settings.mediaServers.plexNotLinked": "დააკავშირეთ Plex ანგარიში პარამეტრები > შესვლა-ში, რომ სერვერებიდან აირჩიოთ.",
+	"settings.mediaServers.plexNotLinked": "დააკავშირეთ Plex ანგარიში პარამეტრები › შესვლა და უსაფრთხოება-ში, რომ სერვერებიდან აირჩიოთ.",
 	"settings.mediaServers.plexUsesSignIn": "იყენებს თქვენს Plex შესვლას, ამიტომ ტოკენი არ სჭირდება.",
 	"settings.mediaServers.pluginLabel": "პლაგინი",
 	"settings.mediaServers.pluginPick": "აირჩიეთ პლაგინი",

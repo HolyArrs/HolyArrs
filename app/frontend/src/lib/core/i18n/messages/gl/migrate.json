@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "tentando de novo",
 	"migrate.moveProgress": "Progreso da importación",
 	"migrate.youCanLeaveThis": "Podes saír desta páxina. A importación continúa.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs iniciou en modo seguro. Reinícao normalmente para importar ou desfacer. <a>Zona de perigo</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs iniciou en modo seguro. Reinícao normalmente para importar ou desfacer. <a>Reiniciar e apagar</a>",
 	"migrate.sourcesAndDownloadersArrive": "As Fontes e os Descargadores chegan en pausa. Non poden acceder á túa rede local ata que actives Pode acceder á rede local.",
 	"migrate.keyOrPasswordTo": "{n} chave ou contrasinal para escribir de novo despois",
 	"migrate.keysAndPasswordsTo": "{n} chaves e contrasinais para escribir de novo despois",

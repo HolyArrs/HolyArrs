@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "ඔබේ Plex සේවාදායක",
 	"settings.mediaServers.plexAddress": "භාවිත කළ යුතු ලිපිනය",
 	"settings.mediaServers.plexRelay": "relay, මන්දගාමී",
-	"settings.mediaServers.plexNotLinked": "ඔබේ සේවාදායක වලින් තෝරා ගැනීමට සැකසුම් > පුරනය තුළ ඔබේ Plex ගිණුම සම්බන්ධ කරන්න.",
+	"settings.mediaServers.plexNotLinked": "ඔබේ සේවාදායක වලින් තෝරා ගැනීමට සැකසුම් › පුරනය වීම සහ ආරක්ෂාව තුළ ඔබේ Plex ගිණුම සම්බන්ධ කරන්න.",
 	"settings.mediaServers.plexUsesSignIn": "ඔබේ Plex පුරනය භාවිත කරයි, එබැවින් token එකක් අවශ්‍ය නැත.",
 	"settings.mediaServers.pluginLabel": "ප්ලගිනය",
 	"settings.mediaServers.pluginPick": "ප්ලගිනයක් තෝරන්න",

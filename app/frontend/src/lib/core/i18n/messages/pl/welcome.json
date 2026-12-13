@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Dodaj folder",
 	"welcome.folders.remove": "Usuń {path}",
 	"welcome.folders.addPart": "Włącz i dodaj folder",
-	"welcome.folders.inUse": "Ten folder zawiera już zaimportowane tytuły, więc nie można go usunąć podczas konfiguracji. Możesz je przenieść później w Ustawienia › Foldery biblioteki.",
+	"welcome.folders.inUse": "Ten folder zawiera już zaimportowane tytuły, więc nie można go usunąć podczas konfiguracji. Możesz je przenieść później w Ustawienia › Biblioteki.",
 	"welcome.choose.nIndexers": "Indekserów: {n}",
 	"welcome.skipSetup": "Pomiń konfigurację na razie",
 	"welcome.finishSetup": "Dokończ konfigurację",

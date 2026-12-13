@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "inajaribu tena",
 	"migrate.moveProgress": "Maendeleo ya uingizaji",
 	"migrate.youCanLeaveThis": "Unaweza kuondoka kwenye ukurasa huu. Uingizaji unaendelea.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs imeanza katika hali salama. Iwashe upya kawaida ili kuingiza au kutendua. <a>Eneo la hatari</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs imeanza katika hali salama. Iwashe upya kawaida ili kuingiza au kutendua. <a>Anzisha upya na Zima</a>",
 	"migrate.sourcesAndDownloadersArrive": "Vyanzo na Vipakuzi vinafika vikiwa vimesitishwa. Haviwezi kufikia mtandao wako wa nyumbani hadi uwashe Inaweza kufikia mtandao wa ndani.",
 	"migrate.keyOrPasswordTo": "Ufunguo au nenosiri {n} la kuandika tena baadaye",
 	"migrate.keysAndPasswordsTo": "Funguo na nenosiri {n} za kuandika tena baadaye",

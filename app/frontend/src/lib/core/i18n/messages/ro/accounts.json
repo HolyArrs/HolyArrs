@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Selectat. Apasă Ctrl+C pentru a copia.",
 	"accounts.signin.cant": "Nu te poți autentifica?",
 	"accounts.signin.useServer": "Folosești acest server",
-	"accounts.signin.askOwner": "Întreabă proprietarul. Îți poate da o parolă nouă în Setări › Utilizatori.",
+	"accounts.signin.askOwner": "Întreabă proprietarul. Îți poate da o parolă nouă în Setări › Utilizatori și roluri.",
 	"accounts.signin.runServer": "Tu rulezi acest server",
 	"accounts.signin.runThis": "Rulează asta acolo unde rulează HolyArrs:",
 	"accounts.signin.copied": "Copiat",

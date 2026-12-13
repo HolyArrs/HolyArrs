@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Նոր եթերաշրջաններ",
 	"shows.versions.newSeasonsGo": "Ստանալ բացակայող դրվագները",
 	"shows.versions.newSeasonsSearching": "Փնտրում ենք {name}-ի բացակայող դրվագները",
-	"shows.versions.newSeasonsNoFolder": "Նախ ավելացրեք սերիալների ևս մեկ թղթապանակ, որտեղ HolyArrs-ը կարող է գրել (Կարգավորումներ > Գրադարանի թղթապանակներ)։",
+	"shows.versions.newSeasonsNoFolder": "Նախ ավելացրեք սերիալների ևս մեկ թղթապանակ, որտեղ HolyArrs-ը կարող է գրել (Կարգավորումներ › Գրադարանի թղթապանակներ)։",
 	"shows.sheet.noSubs": "Ենթագրեր չկան",
 	"shows.sheet.default": "Լռելյայն",
 	"shows.sheet.noneSet": "{head} · ոչինչ սահմանված չէ",

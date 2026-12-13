@@ -14,7 +14,7 @@
 "settings.ai.shownOnce": "{name}: zobrazí sa iba raz. Ak ho stratíte, vytvorte nový.",
 "settings.ai.copy": "Kopírovať",
 "settings.ai.close": "Zavrieť",
-"settings.ai.title": "Aplikácie AI",
+	"settings.ai.title": "Aplikácie AI",
 "settings.ai.intro": "Aplikácie AI ako Claude, ChatGPT alebo Cursor vedia nahliadnuť do vašej knižnice, kalendára a sťahovaní a žiadať za vás tituly. Môžu robiť len to, čo im dovolíte, a každá ich požiadavka sa zobrazí v Histórii.",
 "settings.ai.letConnect": "Povoliť pripájanie aplikácií AI",
 "settings.ai.ownerOnly": "Toto môže zapnúť alebo vypnúť iba vlastník.",

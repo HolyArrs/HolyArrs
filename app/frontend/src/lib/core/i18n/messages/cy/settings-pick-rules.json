@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Tynnu",
 	"settings.pickRules.where": "Ble mae ansawdd yn cael ei ddewis",
 	"settings.pickRules.whereFolders": "<a>Ffolderi Llyfrgell</a>: mae gan bob ffolder ei set ansawdd ei hun, y mae pob teitl newydd yno'n ei chael.",
-	"settings.pickRules.whereDefaults": "<a>Rhagosodiadau Ffilmiau a Theledu</a>: y rheolau y mae ffilm neu sioe newydd yn eu cael.",
+	"settings.pickRules.whereDefaults": "<a>Rhagosodiadau ar gyfer teitlau newydd</a>: y rheolau y mae ffilm neu sioe newydd yn eu cael.",
 	"settings.pickRules.whereRequests": "<a>Rheolau ceisiadau</a>: y rheolau y mae ceisiadau a gymeradwywyd yn eu cael.",
 	"settings.pickRules.whereLists": "<a>Rhestrau allanol</a>: y rheolau y mae teitlau o restr yn eu cael.",
 	"settings.pickRules.whereTitle": "Tudalen teitl, ar gyfer y teitl hwnnw yn unig",

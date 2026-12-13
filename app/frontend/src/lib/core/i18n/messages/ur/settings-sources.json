@@ -80,7 +80,7 @@
 	"settings.sources.remove": "ہٹائیں",
 	"settings.sources.bridge": "Jackett یا Prowlarr جوڑیں",
 	"settings.sources.off": "تلاش بند ہے",
-	"settings.sources.offText": "HolyArrs نہ تلاش کرتا ہے نہ اٹھاتا ہے۔ آپ کے downloader میں ڈالی گئی ڈاؤن لوڈز پھر بھی امپورٹ ہوتی ہیں۔",
+	"settings.sources.offText": "HolyArrs نہ تلاش کرتا ہے نہ ڈاؤن لوڈ کرتا ہے۔ آپ کے downloader میں ڈالی گئی ڈاؤن لوڈز پھر بھی امپورٹ ہوتی ہیں۔",
 	"settings.sources.openParts": "Parts کھولیں",
 	"settings.sources.offState": "بند",
 	"settings.sources.site": "بلٹ ان سائٹ",

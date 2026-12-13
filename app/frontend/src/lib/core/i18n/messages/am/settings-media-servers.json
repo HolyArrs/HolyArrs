@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "የPlex አገልጋዮችህ",
 	"settings.mediaServers.plexAddress": "የሚጠቀመው አድራሻ",
 	"settings.mediaServers.plexRelay": "relay፣ ቀርፋፋ",
-	"settings.mediaServers.plexNotLinked": "ከአገልጋዮችህ ለመምረጥ የPlex መለያህን በቅንብሮች > መግቢያ ውስጥ አገናኝ።",
+	"settings.mediaServers.plexNotLinked": "ከአገልጋዮችህ ለመምረጥ የPlex መለያህን በቅንብሮች › መግቢያ እና ደህንነት ውስጥ አገናኝ።",
 	"settings.mediaServers.plexUsesSignIn": "የPlex መግቢያህን ይጠቀማል፣ ስለዚህ ቶከን አያስፈልግም።",
 	"settings.mediaServers.pluginLabel": "ተሰኪ",
 	"settings.mediaServers.pluginPick": "ተሰኪ ይምረጡ",

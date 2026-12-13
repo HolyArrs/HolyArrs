@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Novas temporadas",
 	"shows.versions.newSeasonsGo": "Obter episódios em falta",
 	"shows.versions.newSeasonsSearching": "A procurar os episódios em falta de {name}",
-	"shows.versions.newSeasonsNoFolder": "Primeiro adicione outra pasta de séries onde o HolyArrs possa escrever (Definições > Pastas da biblioteca).",
+	"shows.versions.newSeasonsNoFolder": "Primeiro adicione outra pasta de séries onde o HolyArrs possa escrever (Definições › Bibliotecas).",
 	"shows.sheet.noSubs": "Sem legendas",
 	"shows.sheet.default": "Padrão",
 	"shows.sheet.noneSet": "{head} · nenhuma definida",

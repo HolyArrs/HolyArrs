@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs peatub.",
 	"settings.danger.couldnt": "Ei õnnestunud: {action}",
-	"settings.danger.title": "Ohutsoon",
+	"settings.danger.title": "Taaskäivita ja lülita välja",
 	"settings.danger.ownerOnly": "Ainult omanikule ja administraatoritele",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Jah, {action}",

@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs درېږي.",
 	"settings.danger.couldnt": "{action} ونه شو",
-	"settings.danger.title": "خطرناکه سیمه",
+	"settings.danger.title": "بیا پیل او بندول",
 	"settings.danger.ownerOnly": "یوازې مالک او اډمینان",
 	"settings.danger.ask": "{label}؟",
 	"settings.danger.yes": "هو، {action}",

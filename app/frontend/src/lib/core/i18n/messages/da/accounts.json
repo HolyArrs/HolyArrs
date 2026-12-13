@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Markeret. Tryk Ctrl+C for at kopiere.",
 	"accounts.signin.cant": "Kan du ikke logge ind?",
 	"accounts.signin.useServer": "Du bruger denne server",
-	"accounts.signin.askOwner": "Spørg ejeren. Vedkommende kan give dig en ny adgangskode under Indstillinger › Brugere.",
+	"accounts.signin.askOwner": "Spørg ejeren. Vedkommende kan give dig en ny adgangskode under Indstillinger › Brugere og roller.",
 	"accounts.signin.runServer": "Du driver denne server",
 	"accounts.signin.runThis": "Kør dette, hvor HolyArrs kører:",
 	"accounts.signin.copied": "Kopieret",

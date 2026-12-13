@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Engeza ifolda",
 	"welcome.folders.remove": "Susa i-{path}",
 	"welcome.folders.addPart": "Vula bese wengeza ifolda",
-	"welcome.folders.inUse": "Le folda isivele inezihloko ezingenisiwe, ngakho ayikwazi ukususwa ngesikhathi sokusetha. Ungazihambisa kamuva ku-Izilungiselelo › Amafolda omtapo.",
+	"welcome.folders.inUse": "Le folda isivele inezihloko ezingenisiwe, ngakho ayikwazi ukususwa ngesikhathi sokusetha. Ungazihambisa kamuva ku-Izilungiselelo › Imitapo.",
 	"welcome.choose.nIndexers": "Ama-indexer angu-{n}",
 	"welcome.skipSetup": "Yeqa ukusetha okwamanje",
 	"welcome.finishSetup": "Qeda ukusetha",

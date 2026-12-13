@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "עונות חדשות",
 	"shows.versions.newSeasonsGo": "הורד פרקים חסרים",
 	"shows.versions.newSeasonsSearching": "מחפש את הפרקים החסרים של {name}",
-	"shows.versions.newSeasonsNoFolder": "קודם הוסף תיקיית סדרות אחרת ש-HolyArrs יכול לכתוב אליה (הגדרות > תיקיות ספרייה).",
+	"shows.versions.newSeasonsNoFolder": "קודם הוסף תיקיית סדרות אחרת ש-HolyArrs יכול לכתוב אליה (הגדרות › ספריות).",
 	"shows.sheet.noSubs": "אין כתוביות",
 	"shows.sheet.default": "ברירת מחדל",
 	"shows.sheet.noneSet": "{head} · לא הוגדר",

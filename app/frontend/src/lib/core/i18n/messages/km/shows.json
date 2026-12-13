@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "រដូវកាលថ្មី",
 	"shows.versions.newSeasonsGo": "យកភាគដែលបាត់",
 	"shows.versions.newSeasonsSearching": "កំពុងរកភាគដែលបាត់នៃ {name}",
-	"shows.versions.newSeasonsNoFolder": "បន្ថែមថតកម្មវិធីមួយទៀតដែល HolyArrs អាចសរសេរបានជាមុនសិន (ការកំណត់ > ថតបណ្ណាល័យ)។",
+	"shows.versions.newSeasonsNoFolder": "បន្ថែមថតកម្មវិធីមួយទៀតដែល HolyArrs អាចសរសេរបានជាមុនសិន (ការកំណត់ › ថតបណ្ណាល័យ)។",
 	"shows.sheet.noSubs": "គ្មានអក្សររត់",
 	"shows.sheet.default": "លំនាំដើម",
 	"shows.sheet.noneSet": "{head} · មិនបានកំណត់",

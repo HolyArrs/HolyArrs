@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Торент",
 	"settings.downloaders.preferNone": "Без переваги",
 	"settings.downloaders.waitOther": "Чекати на інший тип",
-	"settings.downloaders.waitOtherHint": "Скільки хвилин реліз іншого типу чекає, щоб спершу міг з'явитися реліз бажаного типу. Правила вибору з власним очікуванням зберігають його.",
-	"settings.downloaders.waitTitle": "Очікування перед захопленням",
+	"settings.downloaders.waitOtherHint": "Скільки хвилин реліз іншого типу чекає, щоб спершу міг з'явитися реліз бажаного типу. Набори якості з власним очікуванням зберігають його.",
+	"settings.downloaders.waitTitle": "Очікування перед завантаженням",
 	"settings.downloaders.outsideJobs": "Показувати завдання від інших застосунків",
 	"settings.downloaders.downloadingOff": "Завантаження вимкнено. Нічого нового не почнеться.",
 	"settings.downloaders.completed": "Завершені завантаження",
 	"settings.downloaders.completedRemove": "Видалити",
 	"settings.downloaders.completedHide": "Далі роздавати, приховати з HolyArrs",
 	"settings.downloaders.completedKeep": "Залишити й далі показувати",
-	"settings.downloaders.folderPaths": "Шляхи до тек",
+	"settings.downloaders.folderPaths": "Зіставлення шляхів",
 	"settings.downloaders.colTheirs": "Що бачить {app}",
 	"settings.downloaders.colOurs": "Що бачить HolyArrs"
 }

@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "منتخب ہو گیا۔ کاپی کرنے کے لیے Ctrl+C دبائیں۔",
 	"accounts.signin.cant": "سائن اِن نہیں ہو رہا؟",
 	"accounts.signin.useServer": "آپ یہ سرور استعمال کرتے ہیں",
-	"accounts.signin.askOwner": "مالک سے پوچھیں۔ وہ ترتیبات › Users میں آپ کو نیا پاس ورڈ دے سکتے ہیں۔",
+	"accounts.signin.askOwner": "مالک سے پوچھیں۔ وہ ترتیبات › صارفین اور کردار میں آپ کو نیا پاس ورڈ دے سکتے ہیں۔",
 	"accounts.signin.runServer": "آپ یہ سرور چلاتے ہیں",
 	"accounts.signin.runThis": "جہاں HolyArrs چلتا ہے وہاں یہ چلائیں:",
 	"accounts.signin.copied": "کاپی ہو گیا",

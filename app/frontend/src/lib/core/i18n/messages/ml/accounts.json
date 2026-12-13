@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "തിരഞ്ഞെടുത്തു. പകർത്താൻ Ctrl+C അമർത്തുക.",
 	"accounts.signin.cant": "സൈൻ ഇൻ ചെയ്യാനാകുന്നില്ലേ?",
 	"accounts.signin.useServer": "നിങ്ങൾ ഈ സെർവർ ഉപയോഗിക്കുന്നു",
-	"accounts.signin.askOwner": "ഉടമയോട് ചോദിക്കുക. ക്രമീകരണങ്ങൾ › ഉപയോക്താക്കൾ എന്നതിൽ അവർക്ക് പുതിയ പാസ്‌വേഡ് നൽകാം.",
+	"accounts.signin.askOwner": "ഉടമയോട് ചോദിക്കുക. ക്രമീകരണങ്ങൾ › ഉപയോക്താക്കളും റോളുകളും എന്നതിൽ അവർക്ക് പുതിയ പാസ്‌വേഡ് നൽകാം.",
 	"accounts.signin.runServer": "നിങ്ങൾ ഈ സെർവർ പ്രവർത്തിപ്പിക്കുന്നു",
 	"accounts.signin.runThis": "HolyArrs പ്രവർത്തിക്കുന്നിടത്ത് ഇത് റൺ ചെയ്യുക:",
 	"accounts.signin.copied": "പകർത്തി",

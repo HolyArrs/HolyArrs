@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "ستاسو Plex سرورونه",
 	"settings.mediaServers.plexAddress": "د کارولو پته",
 	"settings.mediaServers.plexRelay": "relay، ورو",
-	"settings.mediaServers.plexNotLinked": "خپل Plex حساب په ترتیبات > ننوتل کې ونښلوئ چې له خپلو سرورونو وټاکئ.",
+	"settings.mediaServers.plexNotLinked": "خپل Plex حساب په تنظیمات › ننوتل او امنیت کې ونښلوئ چې له خپلو سرورونو وټاکئ.",
 	"settings.mediaServers.plexUsesSignIn": "ستاسو د Plex ننوتل کاروي، نو ټوکن ته اړتیا نشته.",
 	"settings.mediaServers.pluginLabel": "پلګ ان",
 	"settings.mediaServers.pluginPick": "یو پلګ ان وټاکئ",

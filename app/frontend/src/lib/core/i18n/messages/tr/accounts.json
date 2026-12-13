@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Seçildi. Kopyalamak için Ctrl+C'ye bas.",
 	"accounts.signin.cant": "Giriş yapamıyor musun?",
 	"accounts.signin.useServer": "Bu sunucuyu kullanıyorsun",
-	"accounts.signin.askOwner": "Sahibine sor. Sana Ayarlar › Kullanıcılar'dan yeni bir parola verebilir.",
+	"accounts.signin.askOwner": "Sahibine sor. Sana Ayarlar › Kullanıcılar ve roller'den yeni bir parola verebilir.",
 	"accounts.signin.runServer": "Bu sunucuyu sen çalıştırıyorsun",
 	"accounts.signin.runThis": "Bunu HolyArrs'ın çalıştığı yerde çalıştır:",
 	"accounts.signin.copied": "Kopyalandı",

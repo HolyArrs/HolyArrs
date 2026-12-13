@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs đang dừng.",
 	"settings.danger.couldnt": "Không thể {action}",
-	"settings.danger.title": "Vùng nguy hiểm",
+	"settings.danger.title": "Khởi động lại & Tắt",
 	"settings.danger.ownerOnly": "Chỉ chủ sở hữu và quản trị viên",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Có, {action}",

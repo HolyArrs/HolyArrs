@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "yenidən cəhd edilir",
 	"migrate.moveProgress": "İdxalın gedişi",
 	"migrate.youCanLeaveThis": "Bu səhifədən çıxa bilərsiniz. İdxal davam edir.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs təhlükəsiz rejimdə başladı. İdxal etmək və ya geri qaytarmaq üçün onu adi qaydada yenidən başladın. <a>Təhlükəli zona</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs təhlükəsiz rejimdə başladı. İdxal etmək və ya geri qaytarmaq üçün onu adi qaydada yenidən başladın. <a>Yenidən başlat və söndür</a>",
 	"migrate.sourcesAndDownloadersArrive": "Mənbələr və Yükləyicilər dayandırılmış gəlir. Siz Yerli şəbəkəyə çata bilər seçimini yandırana qədər ev şəbəkənizə çata bilməzlər.",
 	"migrate.keyOrPasswordTo": "Sonra yenidən yazılmalı {n} açar və ya parol",
 	"migrate.keysAndPasswordsTo": "Sonra yenidən yazılmalı {n} açar və parol",

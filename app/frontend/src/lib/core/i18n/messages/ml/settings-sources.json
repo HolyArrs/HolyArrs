@@ -80,7 +80,7 @@
 	"settings.sources.remove": "നീക്കം ചെയ്യുക",
 	"settings.sources.bridge": "Jackett അല്ലെങ്കിൽ Prowlarr ലിങ്ക് ചെയ്യുക",
 	"settings.sources.off": "തിരയൽ ഓഫാണ്",
-	"settings.sources.offText": "HolyArrs തിരയുകയോ എടുക്കുകയോ ചെയ്യില്ല. ഡൗൺലോഡറിൽ നിങ്ങൾ ചേർക്കുന്ന ഡൗൺലോഡുകൾ ഇപ്പോഴും ഇംപോർട്ട് ചെയ്യും.",
+	"settings.sources.offText": "HolyArrs തിരയുകയോ ഡൗൺലോഡ് ചെയ്യുകയോ ചെയ്യില്ല. ഡൗൺലോഡറിൽ നിങ്ങൾ ചേർക്കുന്ന ഡൗൺലോഡുകൾ ഇപ്പോഴും ഇംപോർട്ട് ചെയ്യും.",
 	"settings.sources.openParts": "ഭാഗങ്ങൾ തുറക്കുക",
 	"settings.sources.offState": "ഓഫ്",
 	"settings.sources.site": "ബിൽറ്റ്-ഇൻ സൈറ്റ്",

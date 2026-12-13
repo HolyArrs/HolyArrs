@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "U përzgjodh. Shtyp Ctrl+C për ta kopjuar.",
 	"accounts.signin.cant": "Nuk mund të hysh?",
 	"accounts.signin.useServer": "Ti e përdor këtë server",
-	"accounts.signin.askOwner": "Pyet pronarin. Ai mund të të japë një fjalëkalim të ri te Cilësimet › Përdoruesit.",
+	"accounts.signin.askOwner": "Pyet pronarin. Ai mund të të japë një fjalëkalim të ri te Cilësimet › Përdoruesit dhe rolet.",
 	"accounts.signin.runServer": "Ti e drejton këtë server",
 	"accounts.signin.runThis": "Ekzekuto këtë aty ku punon HolyArrs:",
 	"accounts.signin.copied": "U kopjua",

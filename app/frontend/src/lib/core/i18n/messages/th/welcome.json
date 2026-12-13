@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "เพิ่มโฟลเดอร์",
 	"welcome.folders.remove": "ลบ {path}",
 	"welcome.folders.addPart": "เปิดและเพิ่มโฟลเดอร์",
-	"welcome.folders.inUse": "โฟลเดอร์นี้มีรายการที่นำเข้าแล้ว จึงลบระหว่างการตั้งค่าไม่ได้ คุณย้ายรายการเหล่านั้นได้ภายหลังใน ตั้งค่า › โฟลเดอร์ไลบรารี",
+	"welcome.folders.inUse": "โฟลเดอร์นี้มีเรื่องที่นำเข้าแล้ว จึงลบระหว่างการตั้งค่าไม่ได้ คุณย้ายได้ภายหลังใน ตั้งค่า › คลังสื่อ",
 	"welcome.choose.nIndexers": "{n} ตัวทำดัชนี",
 	"welcome.skipSetup": "ข้ามการตั้งค่าไปก่อน",
 	"welcome.finishSetup": "ตั้งค่าให้เสร็จ",

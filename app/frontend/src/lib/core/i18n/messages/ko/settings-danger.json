@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs를 종료하는 중입니다.",
 	"settings.danger.couldnt": "{action}할 수 없습니다",
-	"settings.danger.title": "위험 구역",
+	"settings.danger.title": "다시 시작 및 종료",
 	"settings.danger.ownerOnly": "소유자와 관리자만",
 	"settings.danger.ask": "{label}할까요?",
 	"settings.danger.yes": "예, {action}",

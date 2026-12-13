@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Yeni sezonlar",
 	"shows.versions.newSeasonsGo": "Eksik bölümleri al",
 	"shows.versions.newSeasonsSearching": "{name} için eksik bölümler aranıyor",
-	"shows.versions.newSeasonsNoFolder": "Önce HolyArrs'ın yazabileceği başka bir dizi klasörü ekle (Ayarlar > Kütüphane klasörleri).",
+	"shows.versions.newSeasonsNoFolder": "Önce HolyArrs'ın yazabileceği başka bir dizi klasörü ekle (Ayarlar › Kütüphaneler).",
 	"shows.sheet.noSubs": "Altyazı yok",
 	"shows.sheet.default": "Varsayılan",
 	"shows.sheet.noneSet": "{head} · ayarlanmadı",

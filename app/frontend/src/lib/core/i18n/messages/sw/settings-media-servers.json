@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Seva zako za Plex",
 	"settings.mediaServers.plexAddress": "Anwani ya kutumia",
 	"settings.mediaServers.plexRelay": "relay, polepole",
-	"settings.mediaServers.plexNotLinked": "Unganisha akaunti yako ya Plex kwenye Mipangilio > Kuingia ili kuchagua kutoka seva zako.",
+	"settings.mediaServers.plexNotLinked": "Unganisha akaunti yako ya Plex kwenye Mipangilio › Kuingia na usalama ili kuchagua kutoka seva zako.",
 	"settings.mediaServers.plexUsesSignIn": "Inatumia kuingia kwako kwa Plex, hivyo hakuna token inayohitajika.",
 	"settings.mediaServers.pluginLabel": "Programu-jalizi",
 	"settings.mediaServers.pluginPick": "Chagua programu-jalizi",

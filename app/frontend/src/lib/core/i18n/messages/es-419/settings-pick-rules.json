@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Eliminar",
 	"settings.pickRules.where": "Dónde se elige la calidad",
 	"settings.pickRules.whereFolders": "<a>Carpetas de la Biblioteca</a>: cada carpeta tiene su propio conjunto de calidad, que recibe todo título nuevo de ella.",
-	"settings.pickRules.whereDefaults": "<a>Valores de películas y series</a>: las reglas que recibe una película o serie nueva.",
+	"settings.pickRules.whereDefaults": "<a>Valores para títulos nuevos</a>: las reglas que recibe una película o serie nueva.",
 	"settings.pickRules.whereRequests": "<a>Reglas de solicitudes</a>: las reglas que reciben las solicitudes aprobadas.",
 	"settings.pickRules.whereLists": "<a>Listas externas</a>: las reglas que reciben los títulos de una lista.",
 	"settings.pickRules.whereTitle": "La página de un título, solo para ese título",

@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Jild qo'shish",
 	"welcome.folders.remove": "{path} ni olib tashlash",
 	"welcome.folders.addPart": "Yoqish va jild qo'shish",
-	"welcome.folders.inUse": "Bu jildda import qilingan nomlar bor, shuning uchun sozlash paytida uni olib tashlab bo'lmaydi. Ularni keyin Sozlamalar › Kutubxona jildlari bo'limida ko'chirishingiz mumkin.",
+	"welcome.folders.inUse": "Bu jildda import qilingan nomlar bor, shuning uchun sozlash paytida uni olib tashlab bo'lmaydi. Ularni keyin Sozlamalar › Kutubxonalar bo'limida ko'chirishingiz mumkin.",
 	"welcome.choose.nIndexers": "{n} ta indekser",
 	"welcome.skipSetup": "Sozlashni hozircha o'tkazib yuborish",
 	"welcome.finishSetup": "Sozlashni tugatish",

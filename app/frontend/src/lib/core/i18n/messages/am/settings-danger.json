@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs እየቆመ ነው።",
 	"settings.danger.couldnt": "{action} አልተቻለም",
-	"settings.danger.title": "የአደጋ ቀጠና",
+	"settings.danger.title": "እንደገና አስጀምር እና አጥፋ",
 	"settings.danger.ownerOnly": "ለባለቤቱ እና ለአስተዳዳሪዎች ብቻ",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "አዎ፣ {action}",

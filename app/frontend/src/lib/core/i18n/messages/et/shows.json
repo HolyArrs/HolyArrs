@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Uued hooajad",
 	"shows.versions.newSeasonsGo": "Too puuduvad osad",
 	"shows.versions.newSeasonsSearching": "Otsitakse sarja {name} puuduvaid osi",
-	"shows.versions.newSeasonsNoFolder": "Lisa esmalt teine sarjade kaust, kuhu HolyArrs tohib kirjutada (Seaded > Kogu kaustad).",
+	"shows.versions.newSeasonsNoFolder": "Lisa esmalt teine sarjade kaust, kuhu HolyArrs tohib kirjutada (Seaded › Meediakogud).",
 	"shows.sheet.noSubs": "Subtiitreid pole",
 	"shows.sheet.default": "Vaikimisi",
 	"shows.sheet.noneSet": "{head} · pole määratud",

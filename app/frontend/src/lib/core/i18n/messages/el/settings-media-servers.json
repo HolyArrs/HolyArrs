@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Οι διακομιστές σας Plex",
 	"settings.mediaServers.plexAddress": "Διεύθυνση προς χρήση",
 	"settings.mediaServers.plexRelay": "αναμετάδοση, αργή",
-	"settings.mediaServers.plexNotLinked": "Συνδέστε τον λογαριασμό Plex στις Ρυθμίσεις > Σύνδεση για να επιλέξετε από τους διακομιστές σας.",
+	"settings.mediaServers.plexNotLinked": "Συνδέστε τον λογαριασμό Plex στις Ρυθμίσεις › Σύνδεση και ασφάλεια για να επιλέξετε από τους διακομιστές σας.",
 	"settings.mediaServers.plexUsesSignIn": "Χρησιμοποιεί τη σύνδεσή σας στο Plex, οπότε δεν χρειάζεται token.",
 	"settings.mediaServers.pluginLabel": "Πρόσθετο",
 	"settings.mediaServers.pluginPick": "Επιλέξτε πρόσθετο",

@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Jou Plex-bedieners",
 	"settings.mediaServers.plexAddress": "Adres om te gebruik",
 	"settings.mediaServers.plexRelay": "relay, stadig",
-	"settings.mediaServers.plexNotLinked": "Koppel jou Plex-rekening in Instellings > Aanmelding om uit jou bedieners te kies.",
+	"settings.mediaServers.plexNotLinked": "Koppel jou Plex-rekening in Instellings › Aanmelding en sekuriteit om uit jou bedieners te kies.",
 	"settings.mediaServers.plexUsesSignIn": "Gebruik jou Plex-aanmelding, so geen token is nodig nie.",
 	"settings.mediaServers.pluginLabel": "Inprop",
 	"settings.mediaServers.pluginPick": "Kies 'n inprop",

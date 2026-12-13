@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "שרתי ה-Plex שלך",
 	"settings.mediaServers.plexAddress": "כתובת לשימוש",
 	"settings.mediaServers.plexRelay": "ממסר, איטי",
-	"settings.mediaServers.plexNotLinked": "קשרו את חשבון ה-Plex בהגדרות > התחברות כדי לבחור מבין השרתים שלכם.",
+	"settings.mediaServers.plexNotLinked": "קשרו את חשבון ה-Plex בהגדרות › התחברות ואבטחה כדי לבחור מבין השרתים שלכם.",
 	"settings.mediaServers.plexUsesSignIn": "משתמש בהתחברות שלך ל-Plex, כך שאין צורך באסימון.",
 	"settings.mediaServers.pluginLabel": "תוסף",
 	"settings.mediaServers.pluginPick": "בחרו תוסף",

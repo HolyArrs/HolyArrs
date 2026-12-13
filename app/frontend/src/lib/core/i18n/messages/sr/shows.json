@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Нове сезоне",
 	"shows.versions.newSeasonsGo": "Преузми епизоде које недостају",
 	"shows.versions.newSeasonsSearching": "Траже се епизоде које недостају за {name}",
-	"shows.versions.newSeasonsNoFolder": "Прво додајте другу фасциклу серија у коју HolyArrs сме да пише (Подешавања > Фасцикле библиотеке).",
+	"shows.versions.newSeasonsNoFolder": "Прво додајте другу фасциклу серија у коју HolyArrs сме да пише (Подешавања › Библиотеке).",
 	"shows.sheet.noSubs": "Без титлова",
 	"shows.sheet.default": "Подразумевано",
 	"shows.sheet.noneSet": "{head} · ниједан подешен",

@@ -184,7 +184,7 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Bez prednosti",
 	"settings.downloaders.waitOther": "Čekaj drugu vrstu",
-	"settings.downloaders.waitOtherHint": "Minute koliko izdanje druge vrste čeka, kako bi se prvo moglo pojaviti izdanje vrste kojoj daješ prednost. Pravila izbora s vlastitim čekanjem zadržavaju svoje.",
+	"settings.downloaders.waitOtherHint": "Minute koliko izdanje druge vrste čeka, kako bi se prvo moglo pojaviti izdanje vrste kojoj daješ prednost. Skupovi kvaliteta s vlastitim čekanjem zadržavaju svoje.",
 	"settings.downloaders.waitTitle": "Čekaj prije preuzimanja",
 	"settings.downloaders.outsideJobs": "Prikaži poslove koje su poslale druge aplikacije",
 	"settings.downloaders.downloadingOff": "Preuzimanje je isključeno. Ništa novo neće početi.",
@@ -192,7 +192,7 @@
 	"settings.downloaders.completedRemove": "Ukloni ga",
 	"settings.downloaders.completedHide": "Nastavi dijeliti, sakrij iz HolyArrs",
 	"settings.downloaders.completedKeep": "Zadrži ga i nastavi prikazivati",
-	"settings.downloaders.folderPaths": "Putanje mapa",
+	"settings.downloaders.folderPaths": "Mapiranje putanja",
 	"settings.downloaders.colTheirs": "Šta vidi {app}",
 	"settings.downloaders.colOurs": "Šta vidi HolyArrs"
 }

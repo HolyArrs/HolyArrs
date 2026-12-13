@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Imechaguliwa. Bonyeza Ctrl+C kunakili.",
 	"accounts.signin.cant": "Huwezi kuingia?",
 	"accounts.signin.useServer": "Unatumia seva hii",
-	"accounts.signin.askOwner": "Muulize mmiliki. Anaweza kukupa nenosiri jipya katika Mipangilio › Watumiaji.",
+	"accounts.signin.askOwner": "Muulize mmiliki. Anaweza kukupa nenosiri jipya katika Mipangilio › Watumiaji na majukumu.",
 	"accounts.signin.runServer": "Unaendesha seva hii",
 	"accounts.signin.runThis": "Endesha hii mahali HolyArrs inapoendesha:",
 	"accounts.signin.copied": "Imenakiliwa",

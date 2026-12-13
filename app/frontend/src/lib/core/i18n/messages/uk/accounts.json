@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Виділено. Натисни Ctrl+C, щоб скопіювати.",
 	"accounts.signin.cant": "Не вдається увійти?",
 	"accounts.signin.useServer": "Ти користуєтеся цим сервером",
-	"accounts.signin.askOwner": "Звернись до власника. Він може дати тобі новий пароль у «Налаштування › Користувачі».",
+	"accounts.signin.askOwner": "Звернись до власника. Він може дати тобі новий пароль у «Налаштування › Користувачі та ролі».",
 	"accounts.signin.runServer": "Ти керуєш цим сервером",
 	"accounts.signin.runThis": "Виконай це там, де працює HolyArrs:",
 	"accounts.signin.copied": "Скопійовано",

@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Markiert. Drück Ctrl+C zum Kopieren.",
 	"accounts.signin.cant": "Anmeldung nicht möglich?",
 	"accounts.signin.useServer": "Du nutzt diesen Server",
-	"accounts.signin.askOwner": "Frag den Besitzer. Er kann dir unter Einstellungen › Benutzer ein neues Passwort geben.",
+	"accounts.signin.askOwner": "Frag den Besitzer. Er kann dir unter Einstellungen › Benutzer und Rollen ein neues Passwort geben.",
 	"accounts.signin.runServer": "Du betreibst diesen Server",
 	"accounts.signin.runThis": "Führ das dort aus, wo HolyArrs läuft:",
 	"accounts.signin.copied": "Kopiert",

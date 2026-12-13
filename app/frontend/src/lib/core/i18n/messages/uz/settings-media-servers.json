@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Plex serverlaringiz",
 	"settings.mediaServers.plexAddress": "Foydalaniladigan manzil",
 	"settings.mediaServers.plexRelay": "relay, sekin",
-	"settings.mediaServers.plexNotLinked": "Serverlaringizdan tanlash uchun Plex hisobingizni Sozlamalar > Kirish bo‘limida ulang.",
+	"settings.mediaServers.plexNotLinked": "Serverlaringizdan tanlash uchun Plex hisobingizni Sozlamalar › Kirish va xavfsizlik bo‘limida ulang.",
 	"settings.mediaServers.plexUsesSignIn": "Plex kirishingizdan foydalanadi, shuning uchun token kerak emas.",
 	"settings.mediaServers.pluginLabel": "Plagin",
 	"settings.mediaServers.pluginPick": "Plaginni tanlang",

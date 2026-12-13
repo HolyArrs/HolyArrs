@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Seleccionado. Preme Ctrl+C para copiar.",
 	"accounts.signin.cant": "Non podes iniciar sesión?",
 	"accounts.signin.useServer": "Usas este servidor",
-	"accounts.signin.askOwner": "Pregúntalle ao propietario. Pode darche un contrasinal novo en Axustes › Usuarios.",
+	"accounts.signin.askOwner": "Pregúntalle ao propietario. Pode darche un contrasinal novo en Axustes › Usuarios e roles.",
 	"accounts.signin.runServer": "Xestionas este servidor",
 	"accounts.signin.runThis": "Executa isto onde se executa HolyArrs:",
 	"accounts.signin.copied": "Copiado",

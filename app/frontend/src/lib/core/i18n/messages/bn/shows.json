@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "নতুন সিজন",
 	"shows.versions.newSeasonsGo": "অনুপস্থিত পর্ব আনুন",
 	"shows.versions.newSeasonsSearching": "{name}-এর অনুপস্থিত পর্ব খোঁজা হচ্ছে",
-	"shows.versions.newSeasonsNoFolder": "আগে এমন আরেকটি শো ফোল্ডার যোগ করুন যেখানে HolyArrs লিখতে পারে (Settings > Library folders)।",
+	"shows.versions.newSeasonsNoFolder": "আগে এমন আরেকটি শো ফোল্ডার যোগ করুন যেখানে HolyArrs লিখতে পারে (সেটিংস › লাইব্রেরি)।",
 	"shows.sheet.noSubs": "কোনো সাবটাইটেল নেই",
 	"shows.sheet.default": "ডিফল্ট",
 	"shows.sheet.noneSet": "{head} · কিছু সেট করা নেই",

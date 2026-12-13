@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "دوبارہ کوشش ہو رہی ہے",
 	"migrate.moveProgress": "امپورٹ کی پیش رفت",
 	"migrate.youCanLeaveThis": "آپ یہ صفحہ چھوڑ سکتے ہیں۔ امپورٹ جاری رہے گا۔",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs سیف موڈ میں شروع ہوا۔ امپورٹ یا واپسی کے لیے اسے عام طریقے سے ری اسٹارٹ کریں۔ <a>خطرے کا علاقہ</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs سیف موڈ میں شروع ہوا۔ امپورٹ یا واپسی کے لیے اسے عام طریقے سے ری اسٹارٹ کریں۔ <a>ری اسٹارٹ اور بند کریں</a>",
 	"migrate.sourcesAndDownloadersArrive": "سورسز اور ڈاؤن لوڈرز رکے ہوئے آتے ہیں۔ جب تک آپ \"مقامی نیٹ ورک تک پہنچ سکتا ہے\" آن نہ کریں، یہ آپ کے گھریلو نیٹ ورک تک نہیں پہنچ سکتے۔",
 	"migrate.keyOrPasswordTo": "{n} کی یا پاس ورڈ بعد میں دوبارہ لکھنا ہے",
 	"migrate.keysAndPasswordsTo": "{n} کیز اور پاس ورڈ بعد میں دوبارہ لکھنے ہیں",

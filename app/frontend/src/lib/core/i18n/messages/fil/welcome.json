@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Magdagdag ng folder",
 	"welcome.folders.remove": "Alisin ang {path}",
 	"welcome.folders.addPart": "I-on at magdagdag ng folder",
-	"welcome.folders.inUse": "May mga na-import nang title sa folder na ito, kaya hindi ito maaalis habang nagse-setup. Mailipat mo sila mamaya sa Mga Setting › Mga Library folder.",
+	"welcome.folders.inUse": "May mga na-import nang title sa folder na ito, kaya hindi ito maaalis habang nagse-setup. Mailipat mo sila mamaya sa Mga Setting › Mga Library.",
 	"welcome.choose.nIndexers": "{n} indexer",
 	"welcome.skipSetup": "Laktawan muna ang setup",
 	"welcome.finishSetup": "Tapusin ang setup",

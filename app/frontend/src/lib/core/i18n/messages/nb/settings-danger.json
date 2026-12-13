@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs stopper.",
 	"settings.danger.couldnt": "Kunne ikke {action}",
-	"settings.danger.title": "Faresone",
+	"settings.danger.title": "Start på nytt og slå av",
 	"settings.danger.ownerOnly": "Bare eier og administratorer",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ja, {action}",

@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Wedi'i ddewis. Pwyswch Ctrl+C i gopïo.",
 	"accounts.signin.cant": "Methu mewngofnodi?",
 	"accounts.signin.useServer": "Rydych yn defnyddio'r gweinydd hwn",
-	"accounts.signin.askOwner": "Gofynnwch i'r perchennog. Gallan nhw roi cyfrinair newydd i chi yn Gosodiadau › Defnyddwyr.",
+	"accounts.signin.askOwner": "Gofynnwch i'r perchennog. Gallan nhw roi cyfrinair newydd i chi yn Gosodiadau › Defnyddwyr a rolau.",
 	"accounts.signin.runServer": "Chi sy'n rhedeg y gweinydd hwn",
 	"accounts.signin.runThis": "Rhedwch hwn lle mae HolyArrs yn rhedeg:",
 	"accounts.signin.copied": "Wedi copïo",

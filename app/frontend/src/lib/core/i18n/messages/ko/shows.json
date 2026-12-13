@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "새 시즌",
 	"shows.versions.newSeasonsGo": "빠진 에피소드 받기",
 	"shows.versions.newSeasonsSearching": "{name}의 빠진 에피소드를 찾는 중",
-	"shows.versions.newSeasonsNoFolder": "먼저 HolyArrs가 쓸 수 있는 다른 프로그램 폴더를 추가하세요(설정 > 라이브러리 폴더).",
+	"shows.versions.newSeasonsNoFolder": "먼저 HolyArrs가 쓸 수 있는 다른 프로그램 폴더를 추가하세요(설정 › 라이브러리 폴더).",
 	"shows.sheet.noSubs": "자막 없음",
 	"shows.sheet.default": "기본",
 	"shows.sheet.noneSet": "{head} · 설정 안 됨",

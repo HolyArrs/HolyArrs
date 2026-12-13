@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "ફરી પ્રયાસ કરી રહ્યા છીએ",
 	"migrate.moveProgress": "ઇમ્પોર્ટની પ્રગતિ",
 	"migrate.youCanLeaveThis": "તમે આ પેજ છોડી શકો છો. ઇમ્પોર્ટ ચાલુ રહે છે.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs સેફ મોડમાં શરૂ થયું. ઇમ્પોર્ટ કે પાછું કરવા માટે તેને સામાન્ય રીતે ફરી શરૂ કરો. <a>જોખમી વિભાગ</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs સેફ મોડમાં શરૂ થયું. ઇમ્પોર્ટ કે પાછું કરવા માટે તેને સામાન્ય રીતે ફરી શરૂ કરો. <a>ફરી શરૂ કરો અને બંધ કરો</a>",
 	"migrate.sourcesAndDownloadersArrive": "Sources અને Downloaders થોભાવેલા આવે છે. તમે 'સ્થાનિક નેટવર્ક સુધી પહોંચી શકે' ચાલુ ન કરો ત્યાં સુધી તેઓ તમારા ઘરના નેટવર્ક સુધી પહોંચી શકતા નથી.",
 	"migrate.keyOrPasswordTo": "{n} કી અથવા પાસવર્ડ પછીથી ફરી લખવાનો",
 	"migrate.keysAndPasswordsTo": "{n} કી અને પાસવર્ડ પછીથી ફરી લખવાના",

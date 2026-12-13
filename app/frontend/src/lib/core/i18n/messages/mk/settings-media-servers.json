@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Вашите Plex сервери",
 	"settings.mediaServers.plexAddress": "Адреса за користење",
 	"settings.mediaServers.plexRelay": "релеј, бавно",
-	"settings.mediaServers.plexNotLinked": "Поврзете го вашиот Plex профил во Поставки > Најава за да избирате од вашите сервери.",
+	"settings.mediaServers.plexNotLinked": "Поврзете го вашиот Plex профил во Поставки › Најава и безбедност за да избирате од вашите сервери.",
 	"settings.mediaServers.plexUsesSignIn": "Ја користи вашата Plex најава, па не е потребен токен.",
 	"settings.mediaServers.pluginLabel": "Приклучок",
 	"settings.mediaServers.pluginPick": "Изберете приклучок",

@@ -80,7 +80,7 @@
 	"settings.sources.remove": "አስወግድ",
 	"settings.sources.bridge": "Jackett ወይም Prowlarrን አገናኝ",
 	"settings.sources.off": "ፍለጋ ጠፍቷል",
-	"settings.sources.offText": "HolyArrs አይፈልግም ወይም አይወስድም። በDownloader ውስጥ የሚያክሏቸው ውርዶች አሁንም ይገባሉ።",
+	"settings.sources.offText": "HolyArrs አይፈልግም ወይም አያወርድም። በDownloader ውስጥ የሚያክሏቸው ውርዶች አሁንም ይገባሉ።",
 	"settings.sources.openParts": "Partsን ክፈት",
 	"settings.sources.offState": "ጠፍቷል",
 	"settings.sources.site": "አብሮ የተሰራ ጣቢያ",

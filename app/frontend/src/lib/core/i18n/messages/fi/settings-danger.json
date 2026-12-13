@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs pysähtyy.",
 	"settings.danger.couldnt": "Toiminto epäonnistui: {action}",
-	"settings.danger.title": "Vaaravyöhyke",
+	"settings.danger.title": "Uudelleenkäynnistys ja sammutus",
 	"settings.danger.ownerOnly": "Vain omistaja ja ylläpitäjät",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Kyllä, {action}",

@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Finns kvar i {app}",
 	"downloads.dp.openDownloaders": "Öppna Nedladdare",
 	"downloads.ot.fromOldApps": "Från gamla appar ({n})",
-	"downloads.ot.importAgain": "Importera igen för att uppdatera deras tester; poängen kan ändras i varje uppsättning Valregler",
+	"downloads.ot.importAgain": "Importera igen för att uppdatera deras tester; poängen kan ändras i Kvalitet",
 	"downloads.ot.fromApp": "Från {app}",
 	"downloads.ot.kindEdition": "utgåva",
 	"downloads.ot.kindLanguage": "språk",

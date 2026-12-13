@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "ჯერ კიდევ {app}-შია",
 	"downloads.dp.openDownloaders": "ჩამომტვირთავების გახსნა",
 	"downloads.ot.fromOldApps": "ძველი აპებიდან ({n})",
-	"downloads.ot.importAgain": "ტესტების განსაახლებლად ხელახლა გააკეთეთ იმპორტი; მათი ქულები შეიძლება შეიცვალოს არჩევის წესებში",
+	"downloads.ot.importAgain": "ტესტების განსაახლებლად ხელახლა გააკეთეთ იმპორტი; მათი ქულები შეიძლება შეიცვალოს ხარისხში",
 	"downloads.ot.fromApp": "{app}-დან",
 	"downloads.ot.kindEdition": "გამოცემა",
 	"downloads.ot.kindLanguage": "ენა",

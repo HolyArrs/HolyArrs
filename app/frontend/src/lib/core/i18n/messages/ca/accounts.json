@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Seleccionat. Prem Ctrl+C per copiar.",
 	"accounts.signin.cant": "No pots iniciar la sessió?",
 	"accounts.signin.useServer": "Fas servir aquest servidor",
-	"accounts.signin.askOwner": "Demana-ho al propietari. Et pot donar una contrasenya nova a Configuració › Usuaris.",
+	"accounts.signin.askOwner": "Demana-ho al propietari. Et pot donar una contrasenya nova a Configuració › Usuaris i rols.",
 	"accounts.signin.runServer": "Tu gestiones aquest servidor",
 	"accounts.signin.runThis": "Executa això allà on s'executa HolyArrs:",
 	"accounts.signin.copied": "Copiat",

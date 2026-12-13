@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs se oprește.",
 	"settings.danger.couldnt": "Nu s-a putut {action}",
-	"settings.danger.title": "Zonă periculoasă",
+	"settings.danger.title": "Repornire și oprire",
 	"settings.danger.ownerOnly": "Doar proprietarul și administratorii",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Da, {action}",

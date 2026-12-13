@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs estase a deter.",
 	"settings.danger.couldnt": "Non se puido {action}",
-	"settings.danger.title": "Zona de perigo",
+	"settings.danger.title": "Reiniciar e apagar",
 	"settings.danger.ownerOnly": "Só propietario e administradores",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Si, {action}",

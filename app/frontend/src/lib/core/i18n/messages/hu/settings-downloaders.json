@@ -184,7 +184,7 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Nincs előny",
 	"settings.downloaders.waitOther": "Várj a másik fajtára",
-	"settings.downloaders.waitOtherHint": "Ennyi percet vár a másik fajta kiadása, hogy előbb megjelenhessen egy az általad előnyben részesített fajtából. A saját várakozással rendelkező választási szabályok azt tartják meg.",
+	"settings.downloaders.waitOtherHint": "Ennyi percet vár a másik fajta kiadása, hogy előbb megjelenhessen egy az általad előnyben részesített fajtából. A saját várakozással rendelkező minőségi készletek azt tartják meg.",
 	"settings.downloaders.waitTitle": "Várakozás letöltés előtt",
 	"settings.downloaders.outsideJobs": "Más alkalmazások által küldött feladatok mutatása",
 	"settings.downloaders.downloadingOff": "A letöltés ki van kapcsolva. Semmi új nem indul.",
@@ -192,7 +192,7 @@
 	"settings.downloaders.completedRemove": "Eltávolítás",
 	"settings.downloaders.completedHide": "Seedelés tovább, elrejtés a HolyArrsban",
 	"settings.downloaders.completedKeep": "Megtartás és további megjelenítés",
-	"settings.downloaders.folderPaths": "Mappaútvonalak",
+	"settings.downloaders.folderPaths": "Útvonal-leképezés",
 	"settings.downloaders.colTheirs": "Amit a(z) {app} lát",
 	"settings.downloaders.colOurs": "Amit a HolyArrs lát"
 }

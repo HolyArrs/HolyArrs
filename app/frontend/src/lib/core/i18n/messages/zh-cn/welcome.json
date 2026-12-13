@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "添加文件夹",
 	"welcome.folders.remove": "移除 {path}",
 	"welcome.folders.addPart": "开启并添加文件夹",
-	"welcome.folders.inUse": "此文件夹中已有导入的影片，因此在设置期间无法移除。你可以稍后在“设置 › 媒体库文件夹”中移动它们。",
+	"welcome.folders.inUse": "此文件夹中已有导入的影片，因此在设置期间无法移除。你可以稍后在“设置 › 媒体库”中移动它们。",
 	"welcome.choose.nIndexers": "{n} 个索引器",
 	"welcome.skipSetup": "暂时跳过设置",
 	"welcome.finishSetup": "完成设置",

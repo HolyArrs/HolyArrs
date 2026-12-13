@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs sustoja.",
 	"settings.danger.couldnt": "Nepavyko: {action}",
-	"settings.danger.title": "Pavojinga zona",
+	"settings.danger.title": "Paleidimas iš naujo ir išjungimas",
 	"settings.danger.ownerOnly": "Tik savininkui ir administratoriams",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Taip: {action}",

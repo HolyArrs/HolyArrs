@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "تورنت",
 	"settings.downloaders.preferNone": "بلا تفضيل",
 	"settings.downloaders.waitOther": "انتظر النوع الآخر",
-	"settings.downloaders.waitOtherHint": "عدد الدقائق التي ينتظرها إصدار من النوع الآخر، حتى يظهر أولًا إصدار من النوع الذي تفضّله. قواعد الاختيار التي لها انتظار خاص بها تحتفظ به.",
-	"settings.downloaders.waitTitle": "الانتظار قبل الالتقاط",
+	"settings.downloaders.waitOtherHint": "عدد الدقائق التي ينتظرها إصدار من النوع الآخر، حتى يظهر أولًا إصدار من النوع الذي تفضّله. مجموعات الجودة التي لها انتظار خاص بها تحتفظ به.",
+	"settings.downloaders.waitTitle": "الانتظار قبل التنزيل",
 	"settings.downloaders.outsideJobs": "إظهار المهام التي أرسلتها تطبيقات أخرى",
 	"settings.downloaders.downloadingOff": "التنزيل متوقف. لن يبدأ أي شيء جديد.",
 	"settings.downloaders.completed": "التنزيلات المكتملة",
 	"settings.downloaders.completedRemove": "أزله",
 	"settings.downloaders.completedHide": "واصل البذر، وأخفه عن HolyArrs",
 	"settings.downloaders.completedKeep": "احتفظ به واستمر في عرضه",
-	"settings.downloaders.folderPaths": "مسارات المجلدات",
+	"settings.downloaders.folderPaths": "ربط المسارات",
 	"settings.downloaders.colTheirs": "ما يراه {app}",
 	"settings.downloaders.colOurs": "ما يراه HolyArrs"
 }

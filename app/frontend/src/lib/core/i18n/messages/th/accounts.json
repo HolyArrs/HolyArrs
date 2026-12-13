@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "เลือกแล้ว กด Ctrl+C เพื่อคัดลอก",
 	"accounts.signin.cant": "เข้าสู่ระบบไม่ได้ใช่ไหม",
 	"accounts.signin.useServer": "คุณใช้เซิร์ฟเวอร์นี้",
-	"accounts.signin.askOwner": "ถามเจ้าของ เขาให้รหัสผ่านใหม่คุณได้ในการตั้งค่า › ผู้ใช้",
+	"accounts.signin.askOwner": "ถามเจ้าของ เจ้าของตั้งรหัสผ่านใหม่ให้คุณได้ใน ตั้งค่า › ผู้ใช้และบทบาท",
 	"accounts.signin.runServer": "คุณเป็นผู้รันเซิร์ฟเวอร์นี้",
 	"accounts.signin.runThis": "รันคำสั่งนี้ในที่ที่ HolyArrs ทำงาน:",
 	"accounts.signin.copied": "คัดลอกแล้ว",

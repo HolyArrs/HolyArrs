@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "නව වාර",
 	"shows.versions.newSeasonsGo": "නැති කථාංග ගන්න",
 	"shows.versions.newSeasonsSearching": "{name} හි නැති කථාංග සොයමින්",
-	"shows.versions.newSeasonsNoFolder": "පළමුව HolyArrs ට ලිවිය හැකි තවත් වැඩසටහන් ෆෝල්ඩරයක් එක් කරන්න (සැකසුම් > පුස්තකාල ෆෝල්ඩර).",
+	"shows.versions.newSeasonsNoFolder": "පළමුව HolyArrs ට ලිවිය හැකි තවත් වැඩසටහන් ෆෝල්ඩරයක් එක් කරන්න (සැකසුම් › පුස්තකාල).",
 	"shows.sheet.noSubs": "උපසිරැසි නැත",
 	"shows.sheet.default": "පෙරනිමිය",
 	"shows.sheet.noneSet": "{head} · කිසිවක් සකසා නැත",

@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "ရာသီအသစ်များ",
 	"shows.versions.newSeasonsGo": "မရှိသော အပိုင်းများ ယူရန်",
 	"shows.versions.newSeasonsSearching": "{name} ၏ မရှိသော အပိုင်းများကို ရှာနေသည်",
-	"shows.versions.newSeasonsNoFolder": "HolyArrs ရေးနိုင်သော နောက်ထပ် ရှိုးဖိုဒါကို အရင်ထည့်ပါ (ဆက်တင်များ > Library ဖိုဒါများ)။",
+	"shows.versions.newSeasonsNoFolder": "HolyArrs ရေးနိုင်သော နောက်ထပ် ရှိုးဖိုဒါကို အရင်ထည့်ပါ (ဆက်တင်များ › စာကြည့်တိုက် ဖိုင်တွဲများ)။",
 	"shows.sheet.noSubs": "စာတန်းထိုး မရှိ",
 	"shows.sheet.default": "မူလ",
 	"shows.sheet.noneSet": "{head} · သတ်မှတ်မထား",

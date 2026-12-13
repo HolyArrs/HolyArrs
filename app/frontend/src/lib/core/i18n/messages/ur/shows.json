@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "نئے سیزن",
 	"shows.versions.newSeasonsGo": "غائب اقساط لیں",
 	"shows.versions.newSeasonsSearching": "{name} کی غائب اقساط تلاش ہو رہی ہیں",
-	"shows.versions.newSeasonsNoFolder": "پہلے ایک اور شو فولڈر شامل کریں جس میں HolyArrs لکھ سکے (ترتیبات > لائبریری فولڈر)۔",
+	"shows.versions.newSeasonsNoFolder": "پہلے ایک اور شو فولڈر شامل کریں جس میں HolyArrs لکھ سکے (ترتیبات › لائبریریاں)۔",
 	"shows.sheet.noSubs": "کوئی سب ٹائٹل نہیں",
 	"shows.sheet.default": "طے شدہ",
 	"shows.sheet.noneSet": "{head} · کوئی سیٹ نہیں",

@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "ഇപ്പോഴും {app}-ൽ",
 	"downloads.dp.openDownloaders": "ഡൗൺലോഡറുകൾ തുറക്കുക",
 	"downloads.ot.fromOldApps": "പഴയ ആപ്പുകളിൽ നിന്ന് ({n})",
-	"downloads.ot.importAgain": "അവയുടെ പരിശോധനകൾ അപ്‌ഡേറ്റ് ചെയ്യാൻ വീണ്ടും ഇംപോർട്ട് ചെയ്യുക; പോയിന്റുകൾ തിരഞ്ഞെടുക്കൽ നിയമങ്ങളിൽ മാറ്റാം",
+	"downloads.ot.importAgain": "അവയുടെ പരിശോധനകൾ അപ്‌ഡേറ്റ് ചെയ്യാൻ വീണ്ടും ഇംപോർട്ട് ചെയ്യുക; പോയിന്റുകൾ ഗുണനിലവാരം എന്നതിൽ മാറ്റാം",
 	"downloads.ot.fromApp": "{app}-ൽ നിന്ന്",
 	"downloads.ot.kindEdition": "എഡിഷൻ",
 	"downloads.ot.kindLanguage": "ഭാഷ",

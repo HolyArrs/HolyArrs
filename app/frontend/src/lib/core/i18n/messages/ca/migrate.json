@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "tornant-ho a provar",
 	"migrate.moveProgress": "Progrés de la importació",
 	"migrate.youCanLeaveThis": "Pots sortir d'aquesta pàgina. La importació continua.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs s'ha iniciat en mode segur. Reinicia'l amb normalitat per importar o desfer. <a>Zona de perill</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs s'ha iniciat en mode segur. Reinicia'l amb normalitat per importar o desfer. <a>Reinicia i atura</a>",
 	"migrate.sourcesAndDownloadersArrive": "Les Fonts i els Gestors de baixades arriben en pausa. No poden accedir a la teva xarxa de casa fins que activis Pot accedir a la xarxa local.",
 	"migrate.keyOrPasswordTo": "{n} clau o contrasenya per tornar a escriure després",
 	"migrate.keysAndPasswordsTo": "{n} claus i contrasenyes per tornar a escriure després",

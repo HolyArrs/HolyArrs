@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Denboraldi berriak",
 	"shows.versions.newSeasonsGo": "Lortu falta diren atalak",
 	"shows.versions.newSeasonsSearching": "{name}(r)en falta diren atalak bilatzen",
-	"shows.versions.newSeasonsNoFolder": "Gehitu lehenik HolyArrs-ek idatz dezakeen beste serie-karpeta bat (Ezarpenak > Liburutegiko karpetak).",
+	"shows.versions.newSeasonsNoFolder": "Gehitu lehenik HolyArrs-ek idatz dezakeen beste serie-karpeta bat (Ezarpenak › Liburutegiak).",
 	"shows.sheet.noSubs": "Azpititulurik ez",
 	"shows.sheet.default": "Lehenetsia",
 	"shows.sheet.noneSet": "{head} · bat ere ez ezarrita",

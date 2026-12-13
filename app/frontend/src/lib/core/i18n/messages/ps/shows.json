@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "نوي فصلونه",
 	"shows.versions.newSeasonsGo": "ورک قسطونه ترلاسه کړئ",
 	"shows.versions.newSeasonsSearching": "د {name} ورک قسطونه لټول کېږي",
-	"shows.versions.newSeasonsNoFolder": "لومړی د سریال بل فولډر زیات کړئ چې HolyArrs پکې لیکلی شي (تنظیمات > د کتابتون فولډرونه).",
+	"shows.versions.newSeasonsNoFolder": "لومړی د سریال بل فولډر زیات کړئ چې HolyArrs پکې لیکلی شي (تنظیمات › کتابتونونه).",
 	"shows.sheet.noSubs": "ژباړې لیکونه نشته",
 	"shows.sheet.default": "ډیفالټ",
 	"shows.sheet.noneSet": "{head} · هېڅ نه دي ټاکل شوي",

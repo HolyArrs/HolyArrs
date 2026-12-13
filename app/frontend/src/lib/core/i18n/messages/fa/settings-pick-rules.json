@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "حذف",
 	"settings.pickRules.where": "کیفیت از کجا انتخاب می‌شود",
 	"settings.pickRules.whereFolders": "<a>پوشه‌های کتابخانه</a>: هر پوشه مجموعه کیفیت خودش را دارد و هر عنوان تازه آنجا همان را می‌گیرد.",
-	"settings.pickRules.whereDefaults": "<a>پیش‌فرض‌های فیلم و سریال</a>: قوانینی که فیلم یا سریال تازه می‌گیرد.",
+	"settings.pickRules.whereDefaults": "<a>پیش‌فرض‌های عنوان‌های تازه</a>: قوانینی که فیلم یا سریال تازه می‌گیرد.",
 	"settings.pickRules.whereRequests": "<a>قوانین درخواست</a>: قوانینی که درخواست‌های تأییدشده می‌گیرند.",
 	"settings.pickRules.whereLists": "<a>فهرست‌های بیرونی</a>: قوانینی که عنوان‌های یک فهرست می‌گیرند.",
 	"settings.pickRules.whereTitle": "صفحه خود عنوان، فقط برای همان عنوان",

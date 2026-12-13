@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Afzallik yo‘q",
 	"settings.downloaders.waitOther": "Boshqa turni kutish",
-	"settings.downloaders.waitOtherHint": "Boshqa turdagi reliz kutadigan daqiqalar, shunda siz afzal ko‘rgan turdagisi oldin chiqishi mumkin. O‘z kutish vaqti bor tanlov qoidalari uni saqlaydi.",
-	"settings.downloaders.waitTitle": "Olishdan oldin kutish",
+	"settings.downloaders.waitOtherHint": "Boshqa turdagi reliz kutadigan daqiqalar, shunda siz afzal ko‘rgan turdagisi oldin chiqishi mumkin. O‘z kutish vaqti bor sifat to‘plamlari uni saqlaydi.",
+	"settings.downloaders.waitTitle": "Yuklab olishdan oldin kutish",
 	"settings.downloaders.outsideJobs": "Boshqa ilovalar yuborgan ishlarni ko‘rsatish",
 	"settings.downloaders.downloadingOff": "Yuklab olish o‘chirilgan. Yangi hech narsa boshlanmaydi.",
 	"settings.downloaders.completed": "Tugallangan yuklamalar",
 	"settings.downloaders.completedRemove": "Olib tashlash",
 	"settings.downloaders.completedHide": "Tarqatishda davom etish, HolyArrs’dan yashirish",
 	"settings.downloaders.completedKeep": "Saqlash va ko‘rsatishda davom etish",
-	"settings.downloaders.folderPaths": "Jild yo‘llari",
+	"settings.downloaders.folderPaths": "Yo‘llarni moslash",
 	"settings.downloaders.colTheirs": "{app} nimani ko‘radi",
 	"settings.downloaders.colOurs": "HolyArrs nimani ko‘radi"
 }

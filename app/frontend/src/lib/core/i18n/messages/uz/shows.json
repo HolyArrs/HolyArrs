@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Yangi mavsumlar",
 	"shows.versions.newSeasonsGo": "Yetishmayotgan epizodlarni olish",
 	"shows.versions.newSeasonsSearching": "{name} ning yetishmayotgan epizodlari qidirilmoqda",
-	"shows.versions.newSeasonsNoFolder": "Avval HolyArrs yoza oladigan yana bir serial papkasini qo'shing (Sozlamalar > Kutubxona papkalari).",
+	"shows.versions.newSeasonsNoFolder": "Avval HolyArrs yoza oladigan yana bir serial papkasini qo'shing (Sozlamalar › Kutubxonalar).",
 	"shows.sheet.noSubs": "Subtitrsiz",
 	"shows.sheet.default": "Standart",
 	"shows.sheet.noneSet": "{head} · belgilanmagan",

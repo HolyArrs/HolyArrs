@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "निवडले. कॉपी करण्यासाठी Ctrl+C दाबा.",
 	"accounts.signin.cant": "साइन इन करता येत नाही?",
 	"accounts.signin.useServer": "तुम्ही हा सर्व्हर वापरता",
-	"accounts.signin.askOwner": "मालकाला विचारा. ते सेटिंग्ज › Users मध्ये तुम्हाला नवीन पासवर्ड देऊ शकतात.",
+	"accounts.signin.askOwner": "मालकाला विचारा. ते सेटिंग्ज › वापरकर्ते आणि भूमिका मध्ये तुम्हाला नवीन पासवर्ड देऊ शकतात.",
 	"accounts.signin.runServer": "तुम्ही हा सर्व्हर चालवता",
 	"accounts.signin.runThis": "HolyArrs जिथे चालतो तिथे हे चालवा:",
 	"accounts.signin.copied": "कॉपी केले",

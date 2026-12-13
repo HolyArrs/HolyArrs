@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "Το HolyArrs τερματίζεται.",
 	"settings.danger.couldnt": "Δεν ήταν δυνατή η ενέργεια: {action}",
-	"settings.danger.title": "Επικίνδυνη ζώνη",
+	"settings.danger.title": "Επανεκκίνηση & Τερματισμός",
 	"settings.danger.ownerOnly": "Μόνο ο ιδιοκτήτης και οι διαχειριστές",
 	"settings.danger.ask": "{label};",
 	"settings.danger.yes": "Ναι, {action}",

@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs ನಿಲ್ಲುತ್ತಿದೆ.",
 	"settings.danger.couldnt": "{action} ಮಾಡಲು ಆಗಲಿಲ್ಲ",
-	"settings.danger.title": "ಅಪಾಯ ವಲಯ",
+	"settings.danger.title": "ಮರುಪ್ರಾರಂಭ ಮತ್ತು ಸ್ಥಗಿತ",
 	"settings.danger.ownerOnly": "ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರಿಗೆ ಮಾತ್ರ",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "ಹೌದು, {action}",

@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Сè уште во {app}",
 	"downloads.dp.openDownloaders": "Отвори преземачи",
 	"downloads.ot.fromOldApps": "Од старите апликации ({n})",
-	"downloads.ot.importAgain": "Увезете повторно за да ги ажурирате нивните тестови; нивните поени може да се менуваат во правилата за избор",
+	"downloads.ot.importAgain": "Увезете повторно за да ги ажурирате нивните тестови; нивните поени може да се менуваат во Квалитет",
 	"downloads.ot.fromApp": "Од {app}",
 	"downloads.ot.kindEdition": "издание",
 	"downloads.ot.kindLanguage": "јазик",

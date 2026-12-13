@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs s'està aturant.",
 	"settings.danger.couldnt": "No s'ha pogut {action}",
-	"settings.danger.title": "Zona de perill",
+	"settings.danger.title": "Reinicia i atura",
 	"settings.danger.ownerOnly": "Només el propietari i els administradors",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Sí, {action}",

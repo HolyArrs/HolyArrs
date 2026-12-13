@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Sil",
 	"settings.pickRules.where": "Keyfiyyət harada seçilir",
 	"settings.pickRules.whereFolders": "<a>Kitabxana qovluqları</a>: hər qovluğun öz keyfiyyət dəsti var, oradakı hər yeni ad onu alır.",
-	"settings.pickRules.whereDefaults": "<a>Film və TV standartları</a>: yeni film və ya serialın aldığı qaydalar.",
+	"settings.pickRules.whereDefaults": "<a>Yeni başlıqlar üçün standartlar</a>: yeni film və ya serialın aldığı qaydalar.",
 	"settings.pickRules.whereRequests": "<a>Sorğu qaydaları</a>: təsdiqlənmiş sorğuların aldığı qaydalar.",
 	"settings.pickRules.whereLists": "<a>Kənar siyahılar</a>: siyahıdan gələn adların aldığı qaydalar.",
 	"settings.pickRules.whereTitle": "Adın səhifəsi, yalnız o ad üçün",

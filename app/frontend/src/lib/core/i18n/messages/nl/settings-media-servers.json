@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Je Plex-servers",
 	"settings.mediaServers.plexAddress": "Te gebruiken adres",
 	"settings.mediaServers.plexRelay": "relay, traag",
-	"settings.mediaServers.plexNotLinked": "Koppel je Plex-account bij Instellingen > Inloggen om uit je servers te kiezen.",
+	"settings.mediaServers.plexNotLinked": "Koppel je Plex-account bij Instellingen › Aanmelden en beveiliging om uit je servers te kiezen.",
 	"settings.mediaServers.plexUsesSignIn": "Gebruikt je Plex-aanmelding, dus er is geen token nodig.",
 	"settings.mediaServers.pluginLabel": "Plug-in",
 	"settings.mediaServers.pluginPick": "Kies een plug-in",

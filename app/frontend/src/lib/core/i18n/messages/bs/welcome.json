@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Dodaj folder",
 	"welcome.folders.remove": "Ukloni {path}",
 	"welcome.folders.addPart": "Uključi i dodaj folder",
-	"welcome.folders.inUse": "Ovaj folder već sadrži uvezene naslove, pa se ne može ukloniti tokom postavljanja. Možeš ih kasnije premjestiti u Postavke › Folderi biblioteke.",
+	"welcome.folders.inUse": "Ovaj folder već sadrži uvezene naslove, pa se ne može ukloniti tokom postavljanja. Možeš ih kasnije premjestiti u Postavke › Biblioteke.",
 	"welcome.choose.nIndexers": "Indekseri: {n}",
 	"welcome.skipSetup": "Preskoči postavljanje za sada",
 	"welcome.finishSetup": "Završi postavljanje",

@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "டொரன்ட்",
 	"settings.downloaders.preferNone": "விருப்பம் இல்லை",
 	"settings.downloaders.waitOther": "மற்ற வகைக்குக் காத்திரு",
-	"settings.downloaders.waitOtherHint": "மற்ற வகை வெளியீடு காத்திருக்கும் நிமிடங்கள், நீங்கள் விரும்பும் வகையில் ஒன்று முதலில் வர. சொந்தக் காத்திருப்பு கொண்ட தேர்வு விதிகள் அதையே வைத்திருக்கும்.",
-	"settings.downloaders.waitTitle": "எடுப்பதற்கு முன் காத்திரு",
+	"settings.downloaders.waitOtherHint": "நீங்கள் விரும்பும் வகை முதலில் வர, மற்ற வகை வெளியீடு காத்திருக்கும் நிமிடங்கள். சொந்தக் காத்திருப்பு கொண்ட தரத் தொகுப்புகள் அதையே வைத்திருக்கும்.",
+	"settings.downloaders.waitTitle": "பதிவிறக்கும் முன் காத்திரு",
 	"settings.downloaders.outsideJobs": "மற்ற ஆப்கள் அனுப்பிய வேலைகளைக் காட்டு",
 	"settings.downloaders.downloadingOff": "பதிவிறக்கம் முடக்கப்பட்டுள்ளது. புதிதாக எதுவும் தொடங்காது.",
 	"settings.downloaders.completed": "முடிந்த பதிவிறக்கங்கள்",
 	"settings.downloaders.completedRemove": "இதை அகற்று",
 	"settings.downloaders.completedHide": "சீடிங்கைத் தொடர், HolyArrs இலிருந்து மறை",
 	"settings.downloaders.completedKeep": "வைத்து, தொடர்ந்து காட்டு",
-	"settings.downloaders.folderPaths": "கோப்புறை பாதைகள்",
+	"settings.downloaders.folderPaths": "பாதை பொருத்தம்",
 	"settings.downloaders.colTheirs": "{app} பார்ப்பது",
 	"settings.downloaders.colOurs": "HolyArrs பார்ப்பது"
 }

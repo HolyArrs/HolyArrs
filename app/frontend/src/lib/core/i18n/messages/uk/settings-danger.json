@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs зупиняється.",
 	"settings.danger.couldnt": "Не вдалося виконати: {action}",
-	"settings.danger.title": "Небезпечна зона",
+	"settings.danger.title": "Перезапуск і вимкнення",
 	"settings.danger.ownerOnly": "Лише власник і адміни",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Так: {action}",

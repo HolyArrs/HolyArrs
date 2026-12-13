@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Dine Plex-servere",
 	"settings.mediaServers.plexAddress": "Adresse der bruges",
 	"settings.mediaServers.plexRelay": "relæ, langsom",
-	"settings.mediaServers.plexNotLinked": "Forbind din Plex-konto under Indstillinger > Log ind for at vælge blandt dine servere.",
+	"settings.mediaServers.plexNotLinked": "Forbind din Plex-konto under Indstillinger › Login og sikkerhed for at vælge blandt dine servere.",
 	"settings.mediaServers.plexUsesSignIn": "Bruger dit Plex-login, så der skal ikke bruges en token.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Vælg et plugin",

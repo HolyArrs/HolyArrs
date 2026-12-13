@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "Hihinto na ang HolyArrs.",
 	"settings.danger.couldnt": "Hindi nagawang {action}",
-	"settings.danger.title": "Danger zone",
+	"settings.danger.title": "I-restart at I-shut Down",
 	"settings.danger.ownerOnly": "Para lang sa owner at mga admin",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Oo, {action}",

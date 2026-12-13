@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Hautatuta. Sakatu Ctrl+C kopiatzeko.",
 	"accounts.signin.cant": "Ezin duzu saioa hasi?",
 	"accounts.signin.useServer": "Zerbitzari hau erabiltzen duzu",
-	"accounts.signin.askOwner": "Galdetu jabeari. Pasahitz berri bat eman diezazuke Ezarpenak › Erabiltzaileak atalean.",
+	"accounts.signin.askOwner": "Galdetu jabeari. Pasahitz berri bat eman diezazuke Ezarpenak › Erabiltzaileak eta rolak atalean.",
 	"accounts.signin.runServer": "Zerbitzari hau zuk kudeatzen duzu",
 	"accounts.signin.runThis": "Exekutatu hau HolyArrs dabilen lekuan:",
 	"accounts.signin.copied": "Kopiatuta",

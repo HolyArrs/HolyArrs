@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "選択しました。Ctrl+C でコピーします。",
 	"accounts.signin.cant": "サインインできませんか?",
 	"accounts.signin.useServer": "このサーバーを使う側の場合",
-	"accounts.signin.askOwner": "オーナーに依頼してください。設定 › ユーザーで新しいパスワードを発行できます。",
+	"accounts.signin.askOwner": "オーナーに依頼してください。設定 › ユーザーと役割で新しいパスワードを発行できます。",
 	"accounts.signin.runServer": "このサーバーを運用する側の場合",
 	"accounts.signin.runThis": "HolyArrs が動いている場所で、次を実行します:",
 	"accounts.signin.copied": "コピーしました",

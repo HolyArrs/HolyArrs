@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "再試行中",
 	"migrate.moveProgress": "インポートの進行状況",
 	"migrate.youCanLeaveThis": "このページを離れても、インポートは続きます。",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs はセーフモードで起動しました。インポートや取り消しをするには、通常モードで再起動してください。<a>危険な操作</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs はセーフモードで起動しました。インポートや取り消しをするには、通常モードで再起動してください。<a>再起動とシャットダウン</a>",
 	"migrate.sourcesAndDownloadersArrive": "ソースとダウンローダーは一時停止状態で届きます。「ローカルネットワークに接続可」をオンにするまで、自宅のネットワークには接続できません。",
 	"migrate.keyOrPasswordTo": "あとで再入力するキーまたはパスワード {n} 件",
 	"migrate.keysAndPasswordsTo": "あとで再入力するキーとパスワード {n} 件",

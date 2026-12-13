@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "नयाँ सिजनहरू",
 	"shows.versions.newSeasonsGo": "छुटेका एपिसोडहरू ल्याउनुहोस्",
 	"shows.versions.newSeasonsSearching": "{name} का छुटेका एपिसोडहरू खोज्दै",
-	"shows.versions.newSeasonsNoFolder": "पहिले HolyArrs ले लेख्न सक्ने अर्को शो फोल्डर थप्नुहोस् (सेटिङ > लाइब्रेरी फोल्डरहरू)।",
+	"shows.versions.newSeasonsNoFolder": "पहिले HolyArrs ले लेख्न सक्ने अर्को शो फोल्डर थप्नुहोस् (सेटिङ › लाइब्रेरी फोल्डरहरू)।",
 	"shows.sheet.noSubs": "उपशीर्षक छैन",
 	"shows.sheet.default": "पूर्वनिर्धारित",
 	"shows.sheet.noneSet": "{head} · केही राखिएको छैन",

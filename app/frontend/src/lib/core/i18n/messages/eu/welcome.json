@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Gehitu karpeta",
 	"welcome.folders.remove": "Kendu: {path}",
 	"welcome.folders.addPart": "Piztu eta gehitu karpeta bat",
-	"welcome.folders.inUse": "Karpeta honek inportatutako izenburuak ditu jada, beraz ezin da kendu konfigurazioan. Geroago mugi ditzakezu Ezarpenak › Liburutegiko karpetak atalean.",
+	"welcome.folders.inUse": "Karpeta honek inportatutako izenburuak ditu jada, beraz ezin da kendu konfigurazioan. Geroago mugi ditzakezu Ezarpenak › Liburutegiak atalean.",
 	"welcome.choose.nIndexers": "{n} indexatzaile",
 	"welcome.skipSetup": "Saltatu konfigurazioa oraingoz",
 	"welcome.finishSetup": "Amaitu konfigurazioa",

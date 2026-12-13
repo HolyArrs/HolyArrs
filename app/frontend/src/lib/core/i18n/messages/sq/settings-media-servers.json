@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Serverët e tu Plex",
 	"settings.mediaServers.plexAddress": "Adresa për t'u përdorur",
 	"settings.mediaServers.plexRelay": "relay, i ngadaltë",
-	"settings.mediaServers.plexNotLinked": "Lidh llogarinë tënde Plex te Cilësimet > Hyrja për të zgjedhur nga serverët e tu.",
+	"settings.mediaServers.plexNotLinked": "Lidh llogarinë tënde Plex te Cilësimet › Hyrja dhe siguria për të zgjedhur nga serverët e tu.",
 	"settings.mediaServers.plexUsesSignIn": "Përdor hyrjen tënde në Plex, ndaj nuk duhet token.",
 	"settings.mediaServers.pluginLabel": "Shtojcë",
 	"settings.mediaServers.pluginPick": "Zgjidh një shtojcë",

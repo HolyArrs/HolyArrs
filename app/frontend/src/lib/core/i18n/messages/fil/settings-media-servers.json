@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Ang mga Plex server mo",
 	"settings.mediaServers.plexAddress": "Address na gagamitin",
 	"settings.mediaServers.plexRelay": "relay, mabagal",
-	"settings.mediaServers.plexNotLinked": "I-link ang Plex account mo sa Settings > Sign-in para pumili mula sa mga server mo.",
+	"settings.mediaServers.plexNotLinked": "I-link ang Plex account mo sa Mga Setting › Sign-in at seguridad para pumili mula sa mga server mo.",
 	"settings.mediaServers.plexUsesSignIn": "Ginagamit ang Plex sign-in mo, kaya hindi kailangan ng token.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Pumili ng plugin",

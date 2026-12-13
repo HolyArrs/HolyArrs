@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Ingen preferanse",
 	"settings.downloaders.waitOther": "Vent på den andre typen",
-	"settings.downloaders.waitOtherHint": "Minutter en utgivelse av den andre typen venter, så en av typen du foretrekker kan dukke opp først. Valgregler med egen ventetid beholder den.",
-	"settings.downloaders.waitTitle": "Vent før henting",
+	"settings.downloaders.waitOtherHint": "Minutter en utgivelse av den andre typen venter, så en av typen du foretrekker kan dukke opp først. Kvalitetssett med egen ventetid beholder den.",
+	"settings.downloaders.waitTitle": "Vent før nedlasting",
 	"settings.downloaders.outsideJobs": "Vis jobber sendt av andre apper",
 	"settings.downloaders.downloadingOff": "Nedlasting er av. Ingenting nytt starter.",
 	"settings.downloaders.completed": "Fullførte nedlastinger",
 	"settings.downloaders.completedRemove": "Fjern den",
 	"settings.downloaders.completedHide": "Fortsett å seede, skjul i HolyArrs",
 	"settings.downloaders.completedKeep": "Behold den og fortsett å vise den",
-	"settings.downloaders.folderPaths": "Mappestier",
+	"settings.downloaders.folderPaths": "Stikobling",
 	"settings.downloaders.colTheirs": "Hva {app} ser",
 	"settings.downloaders.colOurs": "Hva HolyArrs ser"
 }

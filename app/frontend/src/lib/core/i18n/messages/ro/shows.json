@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Sezoane noi",
 	"shows.versions.newSeasonsGo": "Ia episoadele lipsă",
 	"shows.versions.newSeasonsSearching": "Se caută episoadele lipsă din {name}",
-	"shows.versions.newSeasonsNoFolder": "Adaugă mai întâi alt dosar de seriale în care HolyArrs poate scrie (Setări > Dosarele bibliotecii).",
+	"shows.versions.newSeasonsNoFolder": "Adaugă mai întâi alt dosar de seriale în care HolyArrs poate scrie (Setări › Biblioteci).",
 	"shows.sheet.noSubs": "Fără subtitrări",
 	"shows.sheet.default": "Implicit",
 	"shows.sheet.noneSet": "{head} · niciuna setată",

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "yn rhoi cynnig arall",
 	"migrate.moveProgress": "Cynnydd mewnforio",
 	"migrate.youCanLeaveThis": "Gallwch adael y dudalen hon. Mae'r mewnforio'n parhau.",
-	"migrate.holyarrsStartedInSafe2": "Dechreuodd HolyArrs yn y modd diogel. Ailgychwynnwch fel arfer i fewnforio neu ddadwneud. <a>Parth perygl</a>",
+	"migrate.holyarrsStartedInSafe2": "Dechreuodd HolyArrs yn y modd diogel. Ailgychwynnwch fel arfer i fewnforio neu ddadwneud. <a>Ailgychwyn a Diffodd</a>",
 	"migrate.sourcesAndDownloadersArrive": "Mae Ffynonellau a Lawrlwythwyr yn cyrraedd wedi'u seibio. Ni allant gyrraedd eich rhwydwaith cartref nes i chi droi Caniatáu cyrraedd y rhwydwaith lleol ymlaen.",
 	"migrate.keyOrPasswordTo": "{n} allwedd neu gyfrinair i'w deipio eto wedyn",
 	"migrate.keysAndPasswordsTo": "{n} allwedd a chyfrinair i'w teipio eto wedyn",

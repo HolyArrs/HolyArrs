@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "سرورهای Plex شما",
 	"settings.mediaServers.plexAddress": "نشانی مورد استفاده",
 	"settings.mediaServers.plexRelay": "رله، کند",
-	"settings.mediaServers.plexNotLinked": "حساب Plex خود را در تنظیمات > ورود پیوند دهید تا از میان سرورهایتان انتخاب کنید.",
+	"settings.mediaServers.plexNotLinked": "حساب Plex خود را در تنظیمات › ورود و امنیت پیوند دهید تا از میان سرورهایتان انتخاب کنید.",
 	"settings.mediaServers.plexUsesSignIn": "از ورود Plex شما استفاده می‌کند، پس توکن لازم نیست.",
 	"settings.mediaServers.pluginLabel": "افزونه",
 	"settings.mediaServers.pluginPick": "یک افزونه انتخاب کنید",

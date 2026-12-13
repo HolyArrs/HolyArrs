@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "種子",
 	"settings.downloaders.preferNone": "無偏好",
 	"settings.downloaders.waitOther": "等待另一種",
-	"settings.downloaders.waitOtherHint": "另一種發行需要等待的分鐘數，讓你偏好的那種可以先出現。有自己等待時間的選擇規則會保留它。",
-	"settings.downloaders.waitTitle": "抓取前等待",
+	"settings.downloaders.waitOtherHint": "另一種發行需要等待的分鐘數，讓你偏好的那種可以先出現。有自己等待時間的畫質設定會保留它。",
+	"settings.downloaders.waitTitle": "下載前等待",
 	"settings.downloaders.outsideJobs": "顯示其他應用程式送來的工作",
 	"settings.downloaders.downloadingOff": "下載已關閉，不會開始新的工作。",
 	"settings.downloaders.completed": "已完成的下載",
 	"settings.downloaders.completedRemove": "移除",
 	"settings.downloaders.completedHide": "繼續做種，在 HolyArrs 中隱藏",
 	"settings.downloaders.completedKeep": "保留並繼續顯示",
-	"settings.downloaders.folderPaths": "資料夾路徑",
+	"settings.downloaders.folderPaths": "路徑對應",
 	"settings.downloaders.colTheirs": "{app} 看到的路徑",
 	"settings.downloaders.colOurs": "HolyArrs 看到的路徑"
 }

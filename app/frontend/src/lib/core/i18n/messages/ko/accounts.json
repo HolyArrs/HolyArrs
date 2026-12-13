@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "선택되었습니다. Ctrl+C를 눌러 복사하세요.",
 	"accounts.signin.cant": "로그인할 수 없나요?",
 	"accounts.signin.useServer": "이 서버를 사용하는 경우",
-	"accounts.signin.askOwner": "소유자에게 문의하세요. 소유자가 설정 › 사용자에서 새 비밀번호를 줄 수 있습니다.",
+	"accounts.signin.askOwner": "소유자에게 문의하세요. 소유자가 설정 › 사용자 및 역할에서 새 비밀번호를 줄 수 있습니다.",
 	"accounts.signin.runServer": "이 서버를 직접 운영하는 경우",
 	"accounts.signin.runThis": "HolyArrs가 실행되는 곳에서 다음을 실행하세요.",
 	"accounts.signin.copied": "복사됨",

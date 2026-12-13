@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Tilføj mappe",
 	"welcome.folders.remove": "Fjern {path}",
 	"welcome.folders.addPart": "Slå til og tilføj en mappe",
-	"welcome.folders.inUse": "Denne mappe indeholder allerede importerede titler, så den kan ikke fjernes under opsætningen. Du kan flytte dem senere under Indstillinger › Biblioteksmapper.",
+	"welcome.folders.inUse": "Denne mappe indeholder allerede importerede titler, så den kan ikke fjernes under opsætningen. Du kan flytte dem senere under Indstillinger › Biblioteker.",
 	"welcome.choose.nIndexers": "{n} indekserere",
 	"welcome.skipSetup": "Spring opsætningen over for nu",
 	"welcome.finishSetup": "Afslut opsætningen",

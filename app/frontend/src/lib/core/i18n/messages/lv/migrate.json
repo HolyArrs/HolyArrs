@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "mēģina vēlreiz",
 	"migrate.moveProgress": "Importa progress",
 	"migrate.youCanLeaveThis": "Šo lapu vari pamest. Imports turpinās.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs startēja drošajā režīmā. Lai importētu vai atsauktu, restartē to normāli. <a>Bīstamā zona</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs startēja drošajā režīmā. Lai importētu vai atsauktu, restartē to normāli. <a>Restartēšana un izslēgšana</a>",
 	"migrate.sourcesAndDownloadersArrive": "Avoti un Lejupielādētāji ierodas apturēti. Tie nevar sasniegt tavu mājas tīklu, līdz ieslēdz Var piekļūt vietējam tīklam.",
 	"migrate.keyOrPasswordTo": "{n} atslēga vai parole jāievada vēlreiz pēc tam",
 	"migrate.keysAndPasswordsTo": "Atslēgas un paroles, ko jāievada vēlreiz pēc tam: {n}",

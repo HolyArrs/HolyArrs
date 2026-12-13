@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "တောရန့်",
 	"settings.downloaders.preferNone": "ဦးစားပေးမရှိ",
 	"settings.downloaders.waitOther": "အခြားအမျိုးအစားကို စောင့်ရန်",
-	"settings.downloaders.waitOtherHint": "အခြားအမျိုးအစား ထုတ်ဝေမှုက စောင့်ရမည့် မိနစ်များ၊ သင်ဦးစားပေးသော အမျိုးအစားမှ တစ်ခု အရင်ပေါ်လာနိုင်ရန်။ ကိုယ်ပိုင်စောင့်ချိန်ရှိသော ရွေးချယ်မှုစည်းမျဉ်းများက ၎င်းကို ဆက်ထားသည်။",
-	"settings.downloaders.waitTitle": "မယူမီ စောင့်ရန်",
+	"settings.downloaders.waitOtherHint": "အခြားအမျိုးအစား ထုတ်ဝေမှုက စောင့်ရမည့် မိနစ်များ၊ သင်ဦးစားပေးသော အမျိုးအစားမှ တစ်ခု အရင်ပေါ်လာနိုင်ရန်။ ကိုယ်ပိုင်စောင့်ချိန်ရှိသော အရည်အသွေးအစုများက ၎င်းကို ဆက်ထားသည်။",
+	"settings.downloaders.waitTitle": "မဒေါင်းလုဒ်မီ စောင့်ရန်",
 	"settings.downloaders.outsideJobs": "အခြားအက်ပ်များ ပို့သော အလုပ်များကို ပြရန်",
 	"settings.downloaders.downloadingOff": "ဒေါင်းလုဒ် ပိတ်ထားသည်။ အသစ် ဘာမှ မစတင်ပါ။",
 	"settings.downloaders.completed": "ပြီးဆုံးသော ဒေါင်းလုဒ်များ",
 	"settings.downloaders.completedRemove": "ဖယ်ရှားရန်",
 	"settings.downloaders.completedHide": "ဆက် seed လုပ်ပြီး HolyArrs မှ ဖျောက်ရန်",
 	"settings.downloaders.completedKeep": "ထားပြီး ဆက်ပြရန်",
-	"settings.downloaders.folderPaths": "ဖိုဒါလမ်းကြောင်းများ",
+	"settings.downloaders.folderPaths": "လမ်းကြောင်း ချိတ်ဆက်မှု",
 	"settings.downloaders.colTheirs": "{app} မြင်သည့်အရာ",
 	"settings.downloaders.colOurs": "HolyArrs မြင်သည့်အရာ"
 }

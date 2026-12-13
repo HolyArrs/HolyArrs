@@ -80,7 +80,7 @@
 	"settings.sources.remove": "काढा",
 	"settings.sources.bridge": "Jackett किंवा Prowlarr जोडा",
 	"settings.sources.off": "शोध बंद आहे",
-	"settings.sources.offText": "HolyArrs शोधत किंवा घेत नाही. तुम्ही Downloader मध्ये जोडलेले डाउनलोड तरीही इम्पोर्ट होतात.",
+	"settings.sources.offText": "HolyArrs शोधत किंवा डाउनलोड करत नाही. तुम्ही Downloader मध्ये जोडलेले डाउनलोड तरीही इम्पोर्ट होतात.",
 	"settings.sources.openParts": "Parts उघडा",
 	"settings.sources.offState": "बंद",
 	"settings.sources.site": "अंगभूत साइट",

@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Ընտրված է։ Սեղմեք Ctrl+C՝ պատճենելու համար։",
 	"accounts.signin.cant": "Չե՞ք կարողանում մուտք գործել",
 	"accounts.signin.useServer": "Դուք օգտագործում եք այս սերվերը",
-	"accounts.signin.askOwner": "Դիմեք սեփականատիրոջը։ Նա կարող է նոր գաղտնաբառ տալ Կարգավորումներ › Օգտատերեր բաժնում։",
+	"accounts.signin.askOwner": "Դիմեք սեփականատիրոջը։ Նա կարող է նոր գաղտնաբառ տալ Կարգավորումներ › Օգտատերեր և դերեր բաժնում։",
 	"accounts.signin.runServer": "Դուք եք աշխատեցնում այս սերվերը",
 	"accounts.signin.runThis": "Գործարկեք սա այնտեղ, որտեղ աշխատում է HolyArrs-ը․",
 	"accounts.signin.copied": "Պատճենված է",

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "se reîncearcă",
 	"migrate.moveProgress": "Progresul importului",
 	"migrate.youCanLeaveThis": "Poți părăsi această pagină. Importul continuă.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs a pornit în mod sigur. Repornește-l normal ca să imporți sau să anulezi. <a>Zona periculoasă</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs a pornit în mod sigur. Repornește-l normal ca să imporți sau să anulezi. <a>Repornire și oprire</a>",
 	"migrate.sourcesAndDownloadersArrive": "Sursele și Programele de descărcare sosesc pe pauză. Nu pot accesa rețeaua ta de acasă până nu pornești Poate accesa rețeaua locală.",
 	"migrate.keyOrPasswordTo": "{n} cheie sau parolă de scris din nou după aceea",
 	"migrate.keysAndPasswordsTo": "{n} chei și parole de scris din nou după aceea",

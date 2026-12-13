@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "بیا هڅه کېږي",
 	"migrate.moveProgress": "د راوړلو پرمختګ",
 	"migrate.youCanLeaveThis": "تاسو کولی شئ دا پاڼه پرېږدئ. راوړل دوام کوي.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs په خوندي حالت کې پیل شو. د راوړلو یا بېرته اړولو لپاره یې په عادي ډول بیا پیل کړئ. <a>د خطر سیمه</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs په خوندي حالت کې پیل شو. د راوړلو یا بېرته اړولو لپاره یې په عادي ډول بیا پیل کړئ. <a>بیا پیل او بندول</a>",
 	"migrate.sourcesAndDownloadersArrive": "سرچینې او ډاونلوډرونه ودرول شوي راځي. تر هغه چې «May reach the local network» فعال نه کړئ، ستاسو کور شبکې ته نشي رسېدلی.",
 	"migrate.keyOrPasswordTo": "{n} کیلي یا پاسورډ چې وروسته بیا ولیکل شي",
 	"migrate.keysAndPasswordsTo": "{n} کیلي ګانې او پاسورډونه چې وروسته بیا ولیکل شي",

@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Adaugă dosar",
 	"welcome.folders.remove": "Elimină {path}",
 	"welcome.folders.addPart": "Activează și adaugă un dosar",
-	"welcome.folders.inUse": "Acest dosar conține deja titluri importate, așa că nu poate fi eliminat în timpul configurării. Le poți muta mai târziu din Setări › Dosarele Bibliotecii.",
+	"welcome.folders.inUse": "Acest dosar conține deja titluri importate, așa că nu poate fi eliminat în timpul configurării. Le poți muta mai târziu din Setări › Biblioteci.",
 	"welcome.choose.nIndexers": "{n} indexatori",
 	"welcome.skipSetup": "Sari peste configurare deocamdată",
 	"welcome.finishSetup": "Finalizează configurarea",

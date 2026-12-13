@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs stop.",
 	"settings.danger.couldnt": "Kon nie {action} nie",
-	"settings.danger.title": "Gevaarsone",
+	"settings.danger.title": "Herbegin en sluit af",
 	"settings.danger.ownerOnly": "Net eienaar en administrateurs",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ja, {action}",

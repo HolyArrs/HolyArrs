@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "הוספת תיקייה",
 	"welcome.folders.remove": "הסרת {path}",
 	"welcome.folders.addPart": "הפעלה והוספת תיקייה",
-	"welcome.folders.inUse": "בתיקייה הזו כבר יש כותרים מיובאים, ולכן אי אפשר להסיר אותה במהלך ההגדרה. אפשר להעביר אותם מאוחר יותר בהגדרות › תיקיות ספרייה.",
+	"welcome.folders.inUse": "בתיקייה הזו כבר יש כותרים מיובאים, ולכן אי אפשר להסיר אותה במהלך ההגדרה. אפשר להעביר אותם מאוחר יותר בהגדרות › ספריות.",
 	"welcome.choose.nIndexers": "אינדקסרים: {n}",
 	"welcome.skipSetup": "דלג על ההגדרה בינתיים",
 	"welcome.finishSetup": "סיום ההגדרה",

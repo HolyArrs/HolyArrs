@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Još u {app}",
 	"downloads.dp.openDownloaders": "Otvori Programe za preuzimanje",
 	"downloads.ot.fromOldApps": "Iz starih aplikacija ({n})",
-	"downloads.ot.importAgain": "Uvezi ponovo da bi se ažurirali njihovi testovi; bodovi im se mogu mijenjati u svakim Pravilima odabira",
+	"downloads.ot.importAgain": "Uvezi ponovo da bi se ažurirali njihovi testovi; bodovi im se mogu mijenjati u Kvalitet",
 	"downloads.ot.fromApp": "Iz {app}",
 	"downloads.ot.kindEdition": "izdanje",
 	"downloads.ot.kindLanguage": "jezik",

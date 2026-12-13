@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Ongeza folda",
 	"welcome.folders.remove": "Ondoa {path}",
 	"welcome.folders.addPart": "Washa na uongeze folda",
-	"welcome.folders.inUse": "Folda hii tayari ina vichwa vilivyoletwa, kwa hiyo haiwezi kuondolewa wakati wa usanidi. Unaweza kuvihamisha baadaye katika Mipangilio › Folda za maktaba.",
+	"welcome.folders.inUse": "Folda hii tayari ina vichwa vilivyoletwa, kwa hiyo haiwezi kuondolewa wakati wa usanidi. Unaweza kuvihamisha baadaye katika Mipangilio › Maktaba.",
 	"welcome.choose.nIndexers": "Indexer {n}",
 	"welcome.skipSetup": "Ruka usanidi kwa sasa",
 	"welcome.finishSetup": "Maliza usanidi",

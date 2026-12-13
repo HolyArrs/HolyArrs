@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs er að stöðvast.",
 	"settings.danger.couldnt": "Tókst ekki: {action}",
-	"settings.danger.title": "Hættusvæði",
+	"settings.danger.title": "Endurræsa og slökkva",
 	"settings.danger.ownerOnly": "Aðeins eigandi og stjórnendur",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Já, {action}",

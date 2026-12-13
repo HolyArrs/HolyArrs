@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "po provohet sërish",
 	"migrate.moveProgress": "Ecuria e importit",
 	"migrate.youCanLeaveThis": "Mund ta lësh këtë faqe. Importi vazhdon.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs u nis në modalitetin e sigurt. Rinise normalisht për të importuar ose zhbërë. <a>Zona e rrezikut</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs u nis në modalitetin e sigurt. Rinise normalisht për të importuar ose zhbërë. <a>Rinisja dhe fikja</a>",
 	"migrate.sourcesAndDownloadersArrive": "Burimet dhe Shkarkuesit vijnë të pezulluar. Nuk mund të arrijnë rrjetin e shtëpisë derisa të aktivizosh Mund të arrijë rrjetin lokal.",
 	"migrate.keyOrPasswordTo": "{n} çelës ose fjalëkalim për t'u shkruar sërish më pas",
 	"migrate.keysAndPasswordsTo": "{n} çelësa dhe fjalëkalime për t'u shkruar sërish më pas",

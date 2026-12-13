@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "מנסה שוב",
 	"migrate.moveProgress": "התקדמות הייבוא",
 	"migrate.youCanLeaveThis": "אפשר לעזוב את העמוד. הייבוא ממשיך.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs הופעל במצב בטוח. הפעל אותו מחדש כרגיל כדי לייבא או לבטל. <a>אזור מסוכן</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs הופעל במצב בטוח. הפעל אותו מחדש כרגיל כדי לייבא או לבטל. <a>הפעלה מחדש וכיבוי</a>",
 	"migrate.sourcesAndDownloadersArrive": "מקורות ומורידים מגיעים מושהים. הם לא יכולים להגיע לרשת הביתית שלך עד שתפעיל \"יכול לגשת לרשת המקומית\".",
 	"migrate.keyOrPasswordTo": "{n} מפתח או סיסמה להקלדה מחדש אחר כך",
 	"migrate.keysAndPasswordsTo": "{n} מפתחות וסיסמאות להקלדה מחדש אחר כך",

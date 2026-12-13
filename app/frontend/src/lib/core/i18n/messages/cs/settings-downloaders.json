@@ -184,7 +184,7 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Bez preference",
 	"settings.downloaders.waitOther": "Počkat na druhý typ",
-	"settings.downloaders.waitOtherHint": "Kolik minut čeká vydání druhého typu, aby se nejdřív mohlo objevit vydání typu, který upřednostňujete. Pravidla výběru s vlastním čekáním si ho ponechají.",
+	"settings.downloaders.waitOtherHint": "Kolik minut čeká vydání druhého typu, aby se nejdřív mohlo objevit vydání typu, který upřednostňujete. Sady kvality s vlastním čekáním si ho ponechají.",
 	"settings.downloaders.waitTitle": "Čekat před stažením",
 	"settings.downloaders.outsideJobs": "Zobrazit úlohy odeslané jinými aplikacemi",
 	"settings.downloaders.downloadingOff": "Stahování je vypnuté. Nic nového se nespustí.",
@@ -192,7 +192,7 @@
 	"settings.downloaders.completedRemove": "Odebrat",
 	"settings.downloaders.completedHide": "Dál sdílet, skrýt z HolyArrs",
 	"settings.downloaders.completedKeep": "Ponechat a dál zobrazovat",
-	"settings.downloaders.folderPaths": "Cesty ke složkám",
+	"settings.downloaders.folderPaths": "Mapování cest",
 	"settings.downloaders.colTheirs": "Co vidí {app}",
 	"settings.downloaders.colOurs": "Co vidí HolyArrs"
 }

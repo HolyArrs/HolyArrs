@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs بند ہو رہا ہے۔",
 	"settings.danger.couldnt": "{action} نہیں ہو سکا",
-	"settings.danger.title": "خطرے کا علاقہ",
+	"settings.danger.title": "ری اسٹارٹ اور بند کریں",
 	"settings.danger.ownerOnly": "صرف مالک اور ایڈمنز",
 	"settings.danger.ask": "{label}؟",
 	"settings.danger.yes": "ہاں، {action}",

@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "新增資料夾",
 	"welcome.folders.remove": "移除 {path}",
 	"welcome.folders.addPart": "開啟並新增資料夾",
-	"welcome.folders.inUse": "此資料夾已有匯入的作品，因此在設定期間無法移除。你可以稍後在「設定 › 媒體庫資料夾」中移動它們。",
+	"welcome.folders.inUse": "此資料夾已有匯入的作品，因此在設定期間無法移除。你可以稍後在「設定 › 媒體庫」中移動它們。",
 	"welcome.choose.nIndexers": "{n} 個索引器",
 	"welcome.skipSetup": "暫時跳過設定",
 	"welcome.finishSetup": "完成設定",

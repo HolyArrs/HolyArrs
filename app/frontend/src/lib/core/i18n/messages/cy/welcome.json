@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Ychwanegu ffolder",
 	"welcome.folders.remove": "Tynnu {path}",
 	"welcome.folders.addPart": "Troi ymlaen ac ychwanegu ffolder",
-	"welcome.folders.inUse": "Mae'r ffolder hon eisoes yn dal teitlau wedi'u mewnforio, felly ni ellir ei thynnu yn ystod y gosod. Gallwch eu symud yn nes ymlaen yn Gosodiadau › Ffolderi llyfrgell.",
+	"welcome.folders.inUse": "Mae'r ffolder hon eisoes yn dal teitlau wedi'u mewnforio, felly ni ellir ei thynnu yn ystod y gosod. Gallwch eu symud yn nes ymlaen yn Gosodiadau › Llyfrgelloedd.",
 	"welcome.choose.nIndexers": "{n} mynegai",
 	"welcome.skipSetup": "Hepgor y gosod am nawr",
 	"welcome.finishSetup": "Gorffen y gosod",

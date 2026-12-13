@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Ajouter un dossier",
 	"welcome.folders.remove": "Retirer {path}",
 	"welcome.folders.addPart": "Activer et ajouter un dossier",
-	"welcome.folders.inUse": "Ce dossier contient déjà des titres importés, il ne peut donc pas être retiré pendant la configuration. Vous pourrez les déplacer plus tard dans Paramètres › Dossiers de bibliothèque.",
+	"welcome.folders.inUse": "Ce dossier contient déjà des titres importés, il ne peut donc pas être retiré pendant la configuration. Vous pourrez les déplacer plus tard dans Paramètres › Bibliothèques.",
 	"welcome.choose.nIndexers": "{n} indexeurs",
 	"welcome.skipSetup": "Passer la configuration pour l'instant",
 	"welcome.finishSetup": "Terminer la configuration",

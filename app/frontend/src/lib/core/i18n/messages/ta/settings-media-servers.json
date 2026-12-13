@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "உங்கள் Plex சர்வர்கள்",
 	"settings.mediaServers.plexAddress": "பயன்படுத்தும் முகவரி",
 	"settings.mediaServers.plexRelay": "ரிலே, மெதுவானது",
-	"settings.mediaServers.plexNotLinked": "உங்கள் சர்வர்களில் இருந்து தேர்வு செய்ய அமைப்புகள் > உள்நுழைவு பகுதியில் Plex கணக்கை இணைக்கவும்.",
+	"settings.mediaServers.plexNotLinked": "உங்கள் சேவையகங்களிலிருந்து தேர்வு செய்ய அமைப்புகள் › உள்நுழைவும் பாதுகாப்பும் இல் உங்கள் Plex கணக்கை இணையுங்கள்.",
 	"settings.mediaServers.plexUsesSignIn": "உங்கள் Plex உள்நுழைவைப் பயன்படுத்துகிறது, எனவே டோக்கன் தேவையில்லை.",
 	"settings.mediaServers.pluginLabel": "செருகுநிரல்",
 	"settings.mediaServers.pluginPick": "ஒரு செருகுநிரலைத் தேர்ந்தெடுக்கவும்",

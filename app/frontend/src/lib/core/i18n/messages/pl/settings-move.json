@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Ustaw hasło i zaimportuj",
 	"settings.move.moveItems": "Zaimportować: {items}?",
 	"settings.move.from": "Z: {apps}.",
-	"settings.move.undoLaterEmbedded": "Wstrzymane elementy zostają wstrzymane. Możesz to cofnąć później we Wcześniejszych importach na następnym ekranie albo po konfiguracji w Ustawieniach › Import z innych aplikacji.",
+	"settings.move.undoLaterEmbedded": "Wstrzymane elementy zostają wstrzymane. Możesz to cofnąć później we Wcześniejszych importach na następnym ekranie albo po konfiguracji w Ustawienia › Import z innych aplikacji.",
 	"settings.move.undoLaterPage": "Wstrzymane elementy zostają wstrzymane. Możesz to cofnąć później we Wcześniejszych importach na tej stronie.",
 	"settings.move.undoId": "Cofnąć import {id}?",
 	"settings.move.undoQuestion": "Cofnąć ten import?",

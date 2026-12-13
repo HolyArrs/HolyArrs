@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "තෝරා ඇත. පිටපත් කිරීමට Ctrl+C ඔබන්න.",
 	"accounts.signin.cant": "පුරනය විය නොහැකිද?",
 	"accounts.signin.useServer": "ඔබ මෙම සේවාදායකය භාවිත කරයි",
-	"accounts.signin.askOwner": "හිමිකරුගෙන් අසන්න. ඔවුන්ට සැකසුම් › Users හි ඔබට නව මුරපදයක් දිය හැක.",
+	"accounts.signin.askOwner": "හිමිකරුගෙන් අසන්න. ඔවුන්ට සැකසුම් › පරිශීලකයින් සහ භූමිකා හි ඔබට නව මුරපදයක් දිය හැක.",
 	"accounts.signin.runServer": "ඔබ මෙම සේවාදායකය ධාවනය කරයි",
 	"accounts.signin.runThis": "HolyArrs ධාවනය වන තැන මෙය ධාවනය කරන්න:",
 	"accounts.signin.copied": "පිටපත් කළා",

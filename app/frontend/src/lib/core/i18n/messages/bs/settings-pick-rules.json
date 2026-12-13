@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Ukloni",
 	"settings.pickRules.where": "Gdje se bira kvalitet",
 	"settings.pickRules.whereFolders": "<a>Folderi biblioteke</a>: svaki folder ima svoj skup kvaliteta koji dobija svaki novi naslov u njemu.",
-	"settings.pickRules.whereDefaults": "<a>Zadane postavke za filmove i serije</a>: pravila koja dobija novi film ili serija.",
+	"settings.pickRules.whereDefaults": "<a>Zadane postavke za nove naslove</a>: pravila koja dobija novi film ili serija.",
 	"settings.pickRules.whereRequests": "<a>Pravila zahtjeva</a>: pravila koja dobijaju odobreni zahtjevi.",
 	"settings.pickRules.whereLists": "<a>Vanjske liste</a>: pravila koja dobijaju naslovi s lista.",
 	"settings.pickRules.whereTitle": "Stranica naslova, samo za taj naslov",

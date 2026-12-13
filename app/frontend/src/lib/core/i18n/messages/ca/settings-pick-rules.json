@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Elimina",
 	"settings.pickRules.where": "On es tria la qualitat",
 	"settings.pickRules.whereFolders": "<a>Carpetes de la Biblioteca</a>: cada carpeta té el seu propi conjunt de qualitat, que rep cada títol nou d'aquesta carpeta.",
-	"settings.pickRules.whereDefaults": "<a>Valors per defecte de pel·lícules i sèries</a>: les regles que rep una pel·lícula o sèrie nova.",
+	"settings.pickRules.whereDefaults": "<a>Valors per defecte per a títols nous</a>: les regles que rep una pel·lícula o sèrie nova.",
 	"settings.pickRules.whereRequests": "<a>Regles de sol·licitud</a>: les regles que reben les sol·licituds aprovades.",
 	"settings.pickRules.whereLists": "<a>Llistes externes</a>: les regles que reben els títols d'una llista.",
 	"settings.pickRules.whereTitle": "La pàgina d'un títol, només per a aquest títol",

@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Dipilih. Tekan Ctrl+C untuk menyalin.",
 	"accounts.signin.cant": "Tidak dapat log masuk?",
 	"accounts.signin.useServer": "Anda menggunakan pelayan ini",
-	"accounts.signin.askOwner": "Tanya pemilik. Mereka boleh memberi anda kata laluan baharu dalam Tetapan › Pengguna.",
+	"accounts.signin.askOwner": "Tanya pemilik. Mereka boleh memberi anda kata laluan baharu dalam Tetapan › Pengguna dan peranan.",
 	"accounts.signin.runServer": "Anda menjalankan pelayan ini",
 	"accounts.signin.runThis": "Jalankan ini di tempat HolyArrs berjalan:",
 	"accounts.signin.copied": "Disalin",

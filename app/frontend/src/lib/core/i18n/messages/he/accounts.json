@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "נבחר. הקש Ctrl+C להעתקה.",
 	"accounts.signin.cant": "לא מצליח להתחבר?",
 	"accounts.signin.useServer": "אתה משתמש בשרת הזה",
-	"accounts.signin.askOwner": "בקש מהבעלים. הוא יכול לתת לך סיסמה חדשה בהגדרות › משתמשים.",
+	"accounts.signin.askOwner": "בקש מהבעלים. הוא יכול לתת לך סיסמה חדשה בהגדרות › משתמשים ותפקידים.",
 	"accounts.signin.runServer": "אתה מפעיל את השרת הזה",
 	"accounts.signin.runThis": "הפעל את זה במקום שבו HolyArrs רץ:",
 	"accounts.signin.copied": "הועתק",

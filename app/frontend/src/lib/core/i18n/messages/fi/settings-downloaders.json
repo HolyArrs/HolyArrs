@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Ei suosikkia",
 	"settings.downloaders.waitOther": "Odota toista tyyppiä",
-	"settings.downloaders.waitOtherHint": "Minuutit, jotka toisen tyypin julkaisu odottaa, jotta suosimasi tyypin julkaisu ehtii ilmestyä ensin. Valintasäännöt, joilla on oma odotus, pitävät sen.",
-	"settings.downloaders.waitTitle": "Odota ennen noutoa",
+	"settings.downloaders.waitOtherHint": "Minuutit, jotka toisen tyypin julkaisu odottaa, jotta suosimasi tyypin julkaisu ehtii ilmestyä ensin. Laatusarjat, joilla on oma odotus, pitävät sen.",
+	"settings.downloaders.waitTitle": "Odota ennen latausta",
 	"settings.downloaders.outsideJobs": "Näytä muiden sovellusten lähettämät työt",
 	"settings.downloaders.downloadingOff": "Lataus on pois päältä. Mitään uutta ei aloiteta.",
 	"settings.downloaders.completed": "Valmiit lataukset",
 	"settings.downloaders.completedRemove": "Poista se",
 	"settings.downloaders.completedHide": "Jatka jakamista, piilota HolyArrsista",
 	"settings.downloaders.completedKeep": "Säilytä ja näytä edelleen",
-	"settings.downloaders.folderPaths": "Kansiopolut",
+	"settings.downloaders.folderPaths": "Polkujen vastaavuus",
 	"settings.downloaders.colTheirs": "Mitä {app} näkee",
 	"settings.downloaders.colOurs": "Mitä HolyArrs näkee"
 }

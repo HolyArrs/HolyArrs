@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Թորենթ",
 	"settings.downloaders.preferNone": "Միևնույն է",
 	"settings.downloaders.waitOther": "Սպասել մյուս տեսակին",
-	"settings.downloaders.waitOtherHint": "Րոպեներ, որոնք սպասում է մյուս տեսակի թողարկումը, որպեսզի ձեր նախընտրած տեսակից մեկը կարողանա առաջինը հայտնվել։ Սեփական սպասում ունեցող ընտրության կանոնները պահում են այն։",
-	"settings.downloaders.waitTitle": "Սպասել վերցնելուց առաջ",
+	"settings.downloaders.waitOtherHint": "Րոպեներ, որոնք սպասում է մյուս տեսակի թողարկումը, որպեսզի ձեր նախընտրած տեսակից մեկը կարողանա առաջինը հայտնվել։ Սեփական սպասում ունեցող որակի հավաքածուները պահում են այն։",
+	"settings.downloaders.waitTitle": "Սպասել ներբեռնելուց առաջ",
 	"settings.downloaders.outsideJobs": "Ցույց տալ այլ հավելվածների ուղարկած աշխատանքները",
 	"settings.downloaders.downloadingOff": "Ներբեռնումն անջատված է։ Նոր ոչինչ չի սկսվի։",
 	"settings.downloaders.completed": "Ավարտված ներբեռնումներ",
 	"settings.downloaders.completedRemove": "Հեռացնել",
 	"settings.downloaders.completedHide": "Շարունակել տարածել, թաքցնել HolyArrs-ից",
 	"settings.downloaders.completedKeep": "Պահել և շարունակել ցույց տալ",
-	"settings.downloaders.folderPaths": "Թղթապանակների ուղիներ",
+	"settings.downloaders.folderPaths": "Ուղիների համապատասխանեցում",
 	"settings.downloaders.colTheirs": "Ինչ է տեսնում {app}-ը",
 	"settings.downloaders.colOurs": "Ինչ է տեսնում HolyArrs-ը"
 }

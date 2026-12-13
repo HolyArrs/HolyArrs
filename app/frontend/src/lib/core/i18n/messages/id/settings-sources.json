@@ -80,7 +80,7 @@
 	"settings.sources.remove": "Hapus",
 	"settings.sources.bridge": "Tautkan Jackett atau Prowlarr",
 	"settings.sources.off": "Pencarian mati",
-	"settings.sources.offText": "HolyArrs tidak mencari dan tidak mengambil. Unduhan yang Anda tambahkan di Pengunduh tetap diimpor.",
+	"settings.sources.offText": "HolyArrs tidak mencari dan tidak mengunduh. Unduhan yang Anda tambahkan di Pengunduh tetap diimpor.",
 	"settings.sources.openParts": "Buka Bagian",
 	"settings.sources.offState": "Mati",
 	"settings.sources.site": "Situs bawaan",

@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Lägg till mapp",
 	"welcome.folders.remove": "Ta bort {path}",
 	"welcome.folders.addPart": "Slå på och lägg till en mapp",
-	"welcome.folders.inUse": "Den här mappen har redan importerade titlar, så den kan inte tas bort under installationen. Du kan flytta dem senare under Inställningar › Biblioteksmappar.",
+	"welcome.folders.inUse": "Den här mappen har redan importerade titlar, så den kan inte tas bort under installationen. Du kan flytta dem senare under Inställningar › Bibliotek.",
 	"welcome.choose.nIndexers": "{n} indexerare",
 	"welcome.skipSetup": "Hoppa över installationen just nu",
 	"welcome.finishSetup": "Slutför installationen",

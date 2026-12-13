@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Valitud. Kopeerimiseks vajuta Ctrl+C.",
 	"accounts.signin.cant": "Ei saa sisse logida?",
 	"accounts.signin.useServer": "Sa kasutad seda serverit",
-	"accounts.signin.askOwner": "Küsi omanikult. Ta saab anda sulle uue parooli jaotises Seaded › Kasutajad.",
+	"accounts.signin.askOwner": "Küsi omanikult. Ta saab anda sulle uue parooli jaotises Seaded › Kasutajad ja rollid.",
 	"accounts.signin.runServer": "Sa haldad seda serverit",
 	"accounts.signin.runThis": "Käivita see seal, kus HolyArrs töötab:",
 	"accounts.signin.copied": "Kopeeritud",

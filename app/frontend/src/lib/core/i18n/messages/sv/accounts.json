@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Markerat. Tryck Ctrl+C för att kopiera.",
 	"accounts.signin.cant": "Kan du inte logga in?",
 	"accounts.signin.useServer": "Du använder den här servern",
-	"accounts.signin.askOwner": "Fråga ägaren. Hen kan ge dig ett nytt lösenord under Inställningar › Användare.",
+	"accounts.signin.askOwner": "Fråga ägaren. Hen kan ge dig ett nytt lösenord under Inställningar › Användare och roller.",
 	"accounts.signin.runServer": "Du kör den här servern",
 	"accounts.signin.runThis": "Kör det här där HolyArrs körs:",
 	"accounts.signin.copied": "Kopierat",

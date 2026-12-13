@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Hali {app} da",
 	"downloads.dp.openDownloaders": "Yuklovchilarni ochish",
 	"downloads.ot.fromOldApps": "Eski ilovalardan ({n})",
-	"downloads.ot.importAgain": "Testlarini yangilash uchun qayta import qiling; ballarini Tanlash qoidalarida o'zgartirish mumkin",
+	"downloads.ot.importAgain": "Testlarini yangilash uchun qayta import qiling; ballarini Sifat qoidalarida o'zgartirish mumkin",
 	"downloads.ot.fromApp": "{app} dan",
 	"downloads.ot.kindEdition": "nashr",
 	"downloads.ot.kindLanguage": "til",

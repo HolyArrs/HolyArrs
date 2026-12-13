@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "ఎంచుకోబడింది. కాపీ చేయడానికి Ctrl+C నొక్కండి.",
 	"accounts.signin.cant": "సైన్ ఇన్ కావడం లేదా?",
 	"accounts.signin.useServer": "మీరు ఈ సర్వర్‌ను వాడుతున్నారు",
-	"accounts.signin.askOwner": "యజమానిని అడగండి. వారు సెట్టింగ్‌లు › యూజర్లులో కొత్త పాస్‌వర్డ్ ఇవ్వగలరు.",
+	"accounts.signin.askOwner": "యజమానిని అడగండి. వారు సెట్టింగ్‌లు › యూజర్లు, పాత్రలు లో మీకు కొత్త పాస్‌వర్డ్ ఇవ్వగలరు.",
 	"accounts.signin.runServer": "మీరు ఈ సర్వర్‌ను నడుపుతున్నారు",
 	"accounts.signin.runThis": "HolyArrs నడిచే చోట దీన్ని రన్ చేయండి:",
 	"accounts.signin.copied": "కాపీ అయింది",

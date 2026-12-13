@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "เซิร์ฟเวอร์ Plex ของคุณ",
 	"settings.mediaServers.plexAddress": "ที่อยู่ที่จะใช้",
 	"settings.mediaServers.plexRelay": "รีเลย์ ช้า",
-	"settings.mediaServers.plexNotLinked": "เชื่อมบัญชี Plex ใน การตั้งค่า > ลงชื่อเข้าใช้ เพื่อเลือกจากเซิร์ฟเวอร์ของคุณ",
+	"settings.mediaServers.plexNotLinked": "เชื่อมบัญชี Plex ใน ตั้งค่า › การเข้าสู่ระบบและความปลอดภัย เพื่อเลือกจากเซิร์ฟเวอร์ของคุณ",
 	"settings.mediaServers.plexUsesSignIn": "ใช้การลงชื่อเข้าใช้ Plex ของคุณ จึงไม่ต้องใช้โทเค็น",
 	"settings.mediaServers.pluginLabel": "ปลั๊กอิน",
 	"settings.mediaServers.pluginPick": "เลือกปลั๊กอิน",

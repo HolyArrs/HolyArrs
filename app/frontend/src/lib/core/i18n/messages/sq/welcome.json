@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Shto dosje",
 	"welcome.folders.remove": "Hiq {path}",
 	"welcome.folders.addPart": "Ndize dhe shto një dosje",
-	"welcome.folders.inUse": "Kjo dosje përmban tashmë tituj të importuar, ndaj nuk mund të hiqet gjatë konfigurimit. Mund t'i zhvendosësh më vonë te Cilësimet › Dosjet e bibliotekës.",
+	"welcome.folders.inUse": "Kjo dosje përmban tashmë tituj të importuar, ndaj nuk mund të hiqet gjatë konfigurimit. Mund t'i zhvendosësh më vonë te Cilësimet › Bibliotekat.",
 	"welcome.choose.nIndexers": "{n} indeksues",
 	"welcome.skipSetup": "Kapërce konfigurimin tani për tani",
 	"welcome.finishSetup": "Përfundo konfigurimin",

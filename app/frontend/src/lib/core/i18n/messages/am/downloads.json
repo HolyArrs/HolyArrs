@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "አሁንም በ{app} ውስጥ",
 	"downloads.dp.openDownloaders": "አውራጆችን ክፈት",
 	"downloads.ot.fromOldApps": "ከድሮ መተግበሪያዎች ({n})",
-	"downloads.ot.importAgain": "ፈተናዎቻቸውን ለማዘመን እንደገና ያስገቡ፤ ነጥቦቻቸው በምርጫ ደንቦች ውስጥ ሊቀየሩ ይችላሉ",
+	"downloads.ot.importAgain": "ፈተናዎቻቸውን ለማዘመን እንደገና ያስገቡ፤ ነጥቦቻቸው በጥራት ውስጥ ሊቀየሩ ይችላሉ",
 	"downloads.ot.fromApp": "ከ{app}",
 	"downloads.ot.kindEdition": "እትም",
 	"downloads.ot.kindLanguage": "ቋንቋ",

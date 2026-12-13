@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Uudet kaudet",
 	"shows.versions.newSeasonsGo": "Hae puuttuvat jaksot",
 	"shows.versions.newSeasonsSearching": "Haetaan sarjan {name} puuttuvia jaksoja",
-	"shows.versions.newSeasonsNoFolder": "Lisää ensin toinen sarjakansio, johon HolyArrs saa kirjoittaa (Asetukset > Kirjaston kansiot).",
+	"shows.versions.newSeasonsNoFolder": "Lisää ensin toinen sarjakansio, johon HolyArrs saa kirjoittaa (Asetukset › Kirjastot).",
 	"shows.sheet.noSubs": "Ei tekstityksiä",
 	"shows.sheet.default": "Oletus",
 	"shows.sheet.noneSet": "{head} · ei asetettu",

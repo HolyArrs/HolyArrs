@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Избрано. Натиснете Ctrl+C за копиране.",
 	"accounts.signin.cant": "Не можете да влезете?",
 	"accounts.signin.useServer": "Ползвате този сървър",
-	"accounts.signin.askOwner": "Попитайте собственика. Той може да ви даде нова парола в „Настройки › Потребители“.",
+	"accounts.signin.askOwner": "Попитайте собственика. Той може да ви даде нова парола в „Настройки › Потребители и роли“.",
 	"accounts.signin.runServer": "Вие управлявате този сървър",
 	"accounts.signin.runThis": "Изпълнете това там, където работи HolyArrs:",
 	"accounts.signin.copied": "Копирано",

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "আবার চেষ্টা হচ্ছে",
 	"migrate.moveProgress": "ইমপোর্টের অগ্রগতি",
 	"migrate.youCanLeaveThis": "আপনি এই পেজ ছেড়ে যেতে পারেন। ইমপোর্ট চলতে থাকে।",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs সেফ মোডে চালু হয়েছে। ইমপোর্ট বা আনডু করতে এটি স্বাভাবিকভাবে রিস্টার্ট করুন। <a>ডেঞ্জার জোন</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs সেফ মোডে চালু হয়েছে। ইমপোর্ট বা আনডু করতে এটি স্বাভাবিকভাবে রিস্টার্ট করুন। <a>রিস্টার্ট ও বন্ধ</a>",
 	"migrate.sourcesAndDownloadersArrive": "সোর্স ও ডাউনলোডার থামানো অবস্থায় আসে। লোকাল নেটওয়ার্কে পৌঁছাতে পারে চালু না করা পর্যন্ত এরা আপনার বাড়ির নেটওয়ার্কে পৌঁছাতে পারে না।",
 	"migrate.keyOrPasswordTo": "পরে আবার লিখতে হবে {n}টি কী বা পাসওয়ার্ড",
 	"migrate.keysAndPasswordsTo": "পরে আবার লিখতে হবে {n}টি কী ও পাসওয়ার্ড",

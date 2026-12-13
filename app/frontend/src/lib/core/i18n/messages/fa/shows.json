@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "فصل‌های تازه",
 	"shows.versions.newSeasonsGo": "گرفتن قسمت‌های جاافتاده",
 	"shows.versions.newSeasonsSearching": "در حال جست‌وجوی قسمت‌های جاافتاده {name}",
-	"shows.versions.newSeasonsNoFolder": "اول یک پوشه سریال دیگر که HolyArrs اجازه نوشتن در آن را دارد اضافه کنید (تنظیمات > پوشه‌های کتابخانه).",
+	"shows.versions.newSeasonsNoFolder": "اول یک پوشه سریال دیگر که HolyArrs اجازه نوشتن در آن را دارد اضافه کنید (تنظیمات › کتابخانه‌ها).",
 	"shows.sheet.noSubs": "بدون زیرنویس",
 	"shows.sheet.default": "پیش‌فرض",
 	"shows.sheet.noneSet": "{head} · تنظیم نشده",

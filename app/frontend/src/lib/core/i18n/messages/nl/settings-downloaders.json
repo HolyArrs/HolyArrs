@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Geen voorkeur",
 	"settings.downloaders.waitOther": "Wachten op het andere soort",
-	"settings.downloaders.waitOtherHint": "Minuten dat een release van het andere soort wacht, zodat er eerst een van het soort dat je verkiest kan verschijnen. Keuzeregels met een eigen wachttijd houden die.",
-	"settings.downloaders.waitTitle": "Wachten voor het pakken",
+	"settings.downloaders.waitOtherHint": "Minuten dat een release van het andere soort wacht, zodat er eerst een van het soort dat je verkiest kan verschijnen. Kwaliteitssets met een eigen wachttijd houden die.",
+	"settings.downloaders.waitTitle": "Wachten voor het downloaden",
 	"settings.downloaders.outsideJobs": "Taken van andere apps tonen",
 	"settings.downloaders.downloadingOff": "Downloaden staat uit. Er start niets nieuws.",
 	"settings.downloaders.completed": "Voltooide downloads",
 	"settings.downloaders.completedRemove": "Verwijderen",
 	"settings.downloaders.completedHide": "Blijven seeden, verbergen in HolyArrs",
 	"settings.downloaders.completedKeep": "Houden en blijven tonen",
-	"settings.downloaders.folderPaths": "Mappaden",
+	"settings.downloaders.folderPaths": "Padkoppeling",
 	"settings.downloaders.colTheirs": "Wat {app} ziet",
 	"settings.downloaders.colOurs": "Wat HolyArrs ziet"
 }

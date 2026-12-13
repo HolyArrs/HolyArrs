@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Tercih yok",
 	"settings.downloaders.waitOther": "Diğer türü bekle",
-	"settings.downloaders.waitOtherHint": "Diğer türden bir sürümün beklediği dakika; böylece tercih ettiğin türden biri önce görünebilir. Kendi bekleme süresi olan seçim kuralları onu korur.",
-	"settings.downloaders.waitTitle": "Almadan önce bekle",
+	"settings.downloaders.waitOtherHint": "Diğer türden bir sürümün beklediği dakika; böylece tercih ettiğin türden biri önce görünebilir. Kendi bekleme süresi olan kalite setleri onu korur.",
+	"settings.downloaders.waitTitle": "İndirmeden önce bekle",
 	"settings.downloaders.outsideJobs": "Diğer uygulamaların gönderdiği işleri göster",
 	"settings.downloaders.downloadingOff": "İndirme kapalı. Yeni bir şey başlamayacak.",
 	"settings.downloaders.completed": "Tamamlanan indirmeler",
 	"settings.downloaders.completedRemove": "Kaldır",
 	"settings.downloaders.completedHide": "Paylaşmaya devam et, HolyArrs'ta gizle",
 	"settings.downloaders.completedKeep": "Tut ve göstermeye devam et",
-	"settings.downloaders.folderPaths": "Klasör yolları",
+	"settings.downloaders.folderPaths": "Yol eşleme",
 	"settings.downloaders.colTheirs": "{app} ne görüyor",
 	"settings.downloaders.colOurs": "HolyArrs ne görüyor"
 }

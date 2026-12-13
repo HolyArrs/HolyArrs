@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Keine Vorliebe",
 	"settings.downloaders.waitOther": "Auf die andere Art warten",
-	"settings.downloaders.waitOtherHint": "Minuten, die ein Release der anderen Art wartet, damit zuerst eines der bevorzugten Art auftauchen kann. Auswahlregeln mit eigener Wartezeit behalten diese.",
-	"settings.downloaders.waitTitle": "Vor dem Holen warten",
+	"settings.downloaders.waitOtherHint": "Minuten, die ein Release der anderen Art wartet, damit zuerst eines der bevorzugten Art auftauchen kann. Qualitätssets mit eigener Wartezeit behalten diese.",
+	"settings.downloaders.waitTitle": "Vor dem Herunterladen warten",
 	"settings.downloaders.outsideJobs": "Aufträge anderer Apps anzeigen",
 	"settings.downloaders.downloadingOff": "Downloads sind aus. Nichts Neues startet.",
 	"settings.downloaders.completed": "Fertige Downloads",
 	"settings.downloaders.completedRemove": "Entfernen",
 	"settings.downloaders.completedHide": "Weiter seeden, in HolyArrs ausblenden",
 	"settings.downloaders.completedKeep": "Behalten und weiter anzeigen",
-	"settings.downloaders.folderPaths": "Ordnerpfade",
+	"settings.downloaders.folderPaths": "Pfadzuordnung",
 	"settings.downloaders.colTheirs": "Was {app} sieht",
 	"settings.downloaders.colOurs": "Was HolyArrs sieht"
 }

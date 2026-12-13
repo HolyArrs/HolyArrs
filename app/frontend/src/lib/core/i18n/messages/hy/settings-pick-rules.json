@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Հեռացնել",
 	"settings.pickRules.where": "Որտեղ է ընտրվում որակը",
 	"settings.pickRules.whereFolders": "<a>Գրադարանի թղթապանակներ</a>՝ յուրաքանչյուր թղթապանակ ունի իր որակի հավաքածուն, որը ստանում է այնտեղի ամեն նոր վերնագիր։",
-	"settings.pickRules.whereDefaults": "<a>Ֆիլմերի և TV լռելյայններ</a>՝ կանոնները, որոնք ստանում է նոր ֆիլմը կամ սերիալը։",
+	"settings.pickRules.whereDefaults": "<a>Ֆիլմերի և սերիալների լռելյայններ</a>՝ կանոնները, որոնք ստանում է նոր ֆիլմը կամ սերիալը։",
 	"settings.pickRules.whereRequests": "<a>Հարցումների կանոններ</a>՝ կանոնները, որոնք ստանում են հաստատված հարցումները։",
 	"settings.pickRules.whereLists": "<a>Արտաքին ցանկեր</a>՝ կանոնները, որոնք ստանում են ցանկի վերնագրերը։",
 	"settings.pickRules.whereTitle": "Վերնագրի էջը՝ միայն այդ վերնագրի համար",

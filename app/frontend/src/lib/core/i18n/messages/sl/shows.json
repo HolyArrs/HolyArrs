@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nove sezone",
 	"shows.versions.newSeasonsGo": "Pridobi manjkajoče epizode",
 	"shows.versions.newSeasonsSearching": "Iščejo se manjkajoče epizode za {name}",
-	"shows.versions.newSeasonsNoFolder": "Najprej dodajte drugo mapo serij, v katero lahko HolyArrs piše (Nastavitve > Mape knjižnice).",
+	"shows.versions.newSeasonsNoFolder": "Najprej dodajte drugo mapo serij, v katero lahko HolyArrs piše (Nastavitve › Knjižnice).",
 	"shows.sheet.noSubs": "Brez podnapisov",
 	"shows.sheet.default": "Privzeto",
 	"shows.sheet.noneSet": "{head} · nič nastavljeno",

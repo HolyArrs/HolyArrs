@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Enn í {app}",
 	"downloads.dp.openDownloaders": "Opna Niðurhalara",
 	"downloads.ot.fromOldApps": "Úr gömlum öppum ({n})",
-	"downloads.ot.importAgain": "Fluttu inn aftur til að uppfæra prófin þeirra; stigunum má breyta í hverjum Valreglum",
+	"downloads.ot.importAgain": "Fluttu inn aftur til að uppfæra prófin þeirra; stigunum má breyta undir Gæði",
 	"downloads.ot.fromApp": "Úr {app}",
 	"downloads.ot.kindEdition": "útgáfa",
 	"downloads.ot.kindLanguage": "tungumál",

@@ -85,7 +85,7 @@
   "settings.mediaServers.plexPick": "Plex-serverne dine",
   "settings.mediaServers.plexAddress": "Adresse som brukes",
   "settings.mediaServers.plexRelay": "relé, tregt",
-  "settings.mediaServers.plexNotLinked": "Koble Plex-kontoen din under Innstillinger > Pålogging for å velge blant serverne dine.",
+  "settings.mediaServers.plexNotLinked": "Koble Plex-kontoen din under Innstillinger › Innlogging og sikkerhet for å velge blant serverne dine.",
   "settings.mediaServers.plexUsesSignIn": "Bruker Plex-påloggingen din, så du trenger ingen token.",
 	"settings.mediaServers.pluginLabel": "Utvidelse",
 	"settings.mediaServers.pluginPick": "Velg en utvidelse",

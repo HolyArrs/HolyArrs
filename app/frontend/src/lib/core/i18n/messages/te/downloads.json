@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "ఇంకా {app}లో ఉంది",
 	"downloads.dp.openDownloaders": "డౌన్‌లోడర్‌లు తెరువు",
 	"downloads.ot.fromOldApps": "పాత యాప్‌ల నుండి ({n})",
-	"downloads.ot.importAgain": "వాటి పరీక్షలను అప్‌డేట్ చేయడానికి మళ్లీ దిగుమతి చేయండి; వాటి పాయింట్లను ఎంపిక నియమాలలో మార్చవచ్చు",
+	"downloads.ot.importAgain": "వాటి పరీక్షలను నవీకరించడానికి మళ్లీ దిగుమతి చేయండి; వాటి పాయింట్లను నాణ్యత లో మార్చవచ్చు",
 	"downloads.ot.fromApp": "{app} నుండి",
 	"downloads.ot.kindEdition": "ఎడిషన్",
 	"downloads.ot.kindLanguage": "భాష",

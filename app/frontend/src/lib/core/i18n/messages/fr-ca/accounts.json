@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Sélectionné. Appuyez sur Ctrl+C pour copier.",
 	"accounts.signin.cant": "Impossible de vous connecter?",
 	"accounts.signin.useServer": "Vous utilisez ce serveur",
-	"accounts.signin.askOwner": "Demandez au propriétaire. Il peut vous donner un nouveau mot de passe dans Paramètres › Utilisateurs.",
+	"accounts.signin.askOwner": "Demandez au propriétaire. Il peut vous donner un nouveau mot de passe dans Paramètres › Utilisateurs et rôles.",
 	"accounts.signin.runServer": "Vous gérez ce serveur",
 	"accounts.signin.runThis": "Lancez ceci là où HolyArrs tourne :",
 	"accounts.signin.copied": "Copié",

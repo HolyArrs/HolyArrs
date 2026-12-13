@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs நிறுத்தப்படுகிறது.",
 	"settings.danger.couldnt": "{action} முடியவில்லை",
-	"settings.danger.title": "ஆபத்துப் பகுதி",
+	"settings.danger.title": "மறுதொடக்கம் & நிறுத்தம்",
 	"settings.danger.ownerOnly": "உரிமையாளரும் நிர்வாகிகளும் மட்டும்",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "ஆம், {action}",

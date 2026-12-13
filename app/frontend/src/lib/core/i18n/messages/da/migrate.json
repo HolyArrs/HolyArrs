@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "prøver igen",
 	"migrate.moveProgress": "Importfremdrift",
 	"migrate.youCanLeaveThis": "Du kan forlade denne side. Importen fortsætter.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs startede i sikker tilstand. Genstart den normalt for at importere eller fortryde. <a>Farezone</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs startede i sikker tilstand. Genstart den normalt for at importere eller fortryde. <a>Genstart og luk ned</a>",
 	"migrate.sourcesAndDownloadersArrive": "Kilder og Downloadere kommer ind på pause. De kan ikke nå dit hjemmenetværk, før du slår Må nå det lokale netværk til.",
 	"migrate.keyOrPasswordTo": "{n} nøgle eller adgangskode at skrive igen bagefter",
 	"migrate.keysAndPasswordsTo": "{n} nøgler og adgangskoder at skrive igen bagefter",

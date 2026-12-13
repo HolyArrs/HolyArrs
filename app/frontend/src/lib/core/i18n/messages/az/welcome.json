@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Qovluq əlavə et",
 	"welcome.folders.remove": "{path} sil",
 	"welcome.folders.addPart": "Aç və qovluq əlavə et",
-	"welcome.folders.inUse": "Bu qovluqda artıq idxal edilmiş başlıqlar var, ona görə quraşdırma zamanı silinə bilməz. Onları sonra Ayarlar › Kitabxana qovluqları bölməsində köçürə bilərsiniz.",
+	"welcome.folders.inUse": "Bu qovluqda artıq idxal edilmiş başlıqlar var, ona görə quraşdırma zamanı silinə bilməz. Onları sonra Ayarlar › Kitabxanalar bölməsində köçürə bilərsiniz.",
 	"welcome.choose.nIndexers": "{n} indeksator",
 	"welcome.skipSetup": "Quraşdırmanı hələlik keç",
 	"welcome.finishSetup": "Quraşdırmanı bitir",

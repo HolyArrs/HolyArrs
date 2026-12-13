@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Plex-þjónarnir þínir",
 	"settings.mediaServers.plexAddress": "Vistfang sem er notað",
 	"settings.mediaServers.plexRelay": "endurvarp, hægt",
-	"settings.mediaServers.plexNotLinked": "Tengdu Plex-aðganginn þinn í Stillingar > Innskráning til að velja úr þjónunum þínum.",
+	"settings.mediaServers.plexNotLinked": "Tengdu Plex-aðganginn þinn í Stillingar › Innskráning og öryggi til að velja úr þjónunum þínum.",
 	"settings.mediaServers.plexUsesSignIn": "Notar Plex-innskráninguna þína, svo ekki þarf tóka.",
 	"settings.mediaServers.pluginLabel": "Viðbót",
 	"settings.mediaServers.pluginPick": "Veldu viðbót",

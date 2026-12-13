@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "अझै {app} मा",
 	"downloads.dp.openDownloaders": "डाउनलोडरहरू खोल्नुहोस्",
 	"downloads.ot.fromOldApps": "पुराना एपहरूबाट ({n})",
-	"downloads.ot.importAgain": "तिनका जाँच अपडेट गर्न फेरि इम्पोर्ट गर्नुहोस्; तिनका अङ्क छनोट नियममा बदल्न सकिन्छ",
+	"downloads.ot.importAgain": "तिनका जाँच अपडेट गर्न फेरि इम्पोर्ट गर्नुहोस्; तिनका अङ्क गुणस्तर मा बदल्न सकिन्छ",
 	"downloads.ot.fromApp": "{app} बाट",
 	"downloads.ot.kindEdition": "संस्करण",
 	"downloads.ot.kindLanguage": "भाषा",

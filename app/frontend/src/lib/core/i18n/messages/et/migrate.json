@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "proovin uuesti",
 	"migrate.moveProgress": "Impordi edenemine",
 	"migrate.youCanLeaveThis": "Võid sellelt lehelt lahkuda. Import jätkub.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs käivitus turvarežiimis. Importimiseks või tagasivõtmiseks taaskäivita see tavapäraselt. <a>Ohutsoon</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs käivitus turvarežiimis. Importimiseks või tagasivõtmiseks taaskäivita see tavapäraselt. <a>Taaskäivita ja lülita välja</a>",
 	"migrate.sourcesAndDownloadersArrive": "Allikad ja allalaadijad saabuvad peatatuna. Nad ei pääse sinu koduvõrku ligi, kuni lülitad sisse valiku Võib ligi pääseda kohtvõrku.",
 	"migrate.keyOrPasswordTo": "{n} võti või parool tuleb pärast uuesti sisestada",
 	"migrate.keysAndPasswordsTo": "{n} võtit ja parooli tuleb pärast uuesti sisestada",

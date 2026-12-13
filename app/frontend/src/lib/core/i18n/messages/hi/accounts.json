@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "चुना गया। कॉपी करने के लिए Ctrl+C दबाएं।",
 	"accounts.signin.cant": "साइन इन नहीं हो रहा?",
 	"accounts.signin.useServer": "आप यह सर्वर इस्तेमाल करते हैं",
-	"accounts.signin.askOwner": "ओनर से कहें। वे सेटिंग › यूज़र में नया पासवर्ड दे सकते हैं।",
+	"accounts.signin.askOwner": "ओनर से कहें। वे सेटिंग › यूज़र और रोल में नया पासवर्ड दे सकते हैं।",
 	"accounts.signin.runServer": "आप यह सर्वर चलाते हैं",
 	"accounts.signin.runThis": "इसे वहां चलाएं जहां HolyArrs चलता है:",
 	"accounts.signin.copied": "कॉपी हो गया",

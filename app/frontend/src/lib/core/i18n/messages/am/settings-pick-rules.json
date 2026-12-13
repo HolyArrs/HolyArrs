@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "አስወግድ",
 	"settings.pickRules.where": "ጥራት የሚመረጥበት",
 	"settings.pickRules.whereFolders": "<a>የቤተ መጻሕፍት አቃፊዎች</a>፦ እያንዳንዱ አቃፊ የራሱ የጥራት ስብስብ አለው፣ እዚያ ያለ እያንዳንዱ አዲስ ርዕስ ያገኘዋል።",
-	"settings.pickRules.whereDefaults": "<a>የፊልሞች እና የቲቪ ነባሪዎች</a>፦ አዲስ ፊልም ወይም ትዕይንት የሚያገኛቸው ደንቦች።",
+	"settings.pickRules.whereDefaults": "<a>ለአዲስ ርዕሶች ነባሪዎች</a>፦ አዲስ ፊልም ወይም ትዕይንት የሚያገኛቸው ደንቦች።",
 	"settings.pickRules.whereRequests": "<a>የጥያቄ ደንቦች</a>፦ የጸደቁ ጥያቄዎች የሚያገኛቸው ደንቦች።",
 	"settings.pickRules.whereLists": "<a>የውጭ ዝርዝሮች</a>፦ ከዝርዝር የሚመጡ ርዕሶች የሚያገኛቸው ደንቦች።",
 	"settings.pickRules.whereTitle": "የርዕስ ገጽ፣ ለዚያ ርዕስ ብቻ",

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "正在重試",
 	"migrate.moveProgress": "匯入進度",
 	"migrate.youCanLeaveThis": "你可以離開此頁面，匯入會繼續進行。",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs 已以安全模式啟動。請正常重新啟動後再匯入或復原。<a>危險操作</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs 已以安全模式啟動。請正常重新啟動後再匯入或復原。<a>重新啟動和關機</a>",
 	"migrate.sourcesAndDownloadersArrive": "來源和下載器遷入時處於暫停狀態。在你開啟「可存取區域網路」之前，它們無法存取你的家庭網路。",
 	"migrate.keyOrPasswordTo": "之後有 {n} 個金鑰或密碼需要重新輸入",
 	"migrate.keysAndPasswordsTo": "之後有 {n} 個金鑰和密碼需要重新輸入",

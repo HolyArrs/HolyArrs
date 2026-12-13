@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Kijelölve. A másoláshoz nyomja meg a Ctrl+C-t.",
 	"accounts.signin.cant": "Nem tud bejelentkezni?",
 	"accounts.signin.useServer": "Ön használja ezt a szervert",
-	"accounts.signin.askOwner": "Kérdezze a tulajdonost. Új jelszót adhat a Beállítások › Felhasználók alatt.",
+	"accounts.signin.askOwner": "Kérdezze a tulajdonost. Új jelszót adhat a Beállítások › Felhasználók és szerepkörök alatt.",
 	"accounts.signin.runServer": "Ön üzemelteti ezt a szervert",
 	"accounts.signin.runThis": "Futtassa ott, ahol a HolyArrs fut:",
 	"accounts.signin.copied": "Másolva",

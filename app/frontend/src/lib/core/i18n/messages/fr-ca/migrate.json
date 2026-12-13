@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "nouvel essai",
 	"migrate.moveProgress": "Progression de l'importation",
 	"migrate.youCanLeaveThis": "Vous pouvez quitter cette page. L'importation continue.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs a démarré en mode sans échec. Redémarrez-le normalement pour importer ou annuler. <a>Zone de danger</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs a démarré en mode sans échec. Redémarrez-le normalement pour importer ou annuler. <a>Redémarrer et arrêter</a>",
 	"migrate.sourcesAndDownloadersArrive": "Les sources et les téléchargeurs arrivent en pause. Ils ne peuvent pas joindre votre réseau domestique tant que vous n'activez pas Peut joindre le réseau local.",
 	"migrate.keyOrPasswordTo": "{n} clé ou mot de passe à retaper ensuite",
 	"migrate.keysAndPasswordsTo": "{n} clés et mots de passe à retaper ensuite",

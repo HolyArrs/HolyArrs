@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Pažymėta. Spauskite Ctrl+C, kad nukopijuotumėte.",
 	"accounts.signin.cant": "Nepavyksta prisijungti?",
 	"accounts.signin.useServer": "Jūs naudojate šį serverį",
-	"accounts.signin.askOwner": "Paklauskite savininko. Jis gali suteikti naują slaptažodį skiltyje Nustatymai › Naudotojai.",
+	"accounts.signin.askOwner": "Paklauskite savininko. Jis gali suteikti naują slaptažodį skiltyje Nustatymai › Naudotojai ir rolės.",
 	"accounts.signin.runServer": "Jūs valdote šį serverį",
 	"accounts.signin.runThis": "Paleiskite tai ten, kur veikia HolyArrs:",
 	"accounts.signin.copied": "Nukopijuota",

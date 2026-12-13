@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Gekies. Druk Ctrl+C om te kopieer.",
 	"accounts.signin.cant": "Kan jy nie aanmeld nie?",
 	"accounts.signin.useServer": "Jy gebruik hierdie bediener",
-	"accounts.signin.askOwner": "Vra die eienaar. Hulle kan jou ’n nuwe wagwoord gee in Instellings › Gebruikers.",
+	"accounts.signin.askOwner": "Vra die eienaar. Hulle kan jou ’n nuwe wagwoord gee in Instellings › Gebruikers en rolle.",
 	"accounts.signin.runServer": "Jy bestuur hierdie bediener",
 	"accounts.signin.runThis": "Voer dit uit waar HolyArrs loop:",
 	"accounts.signin.copied": "Gekopieer",

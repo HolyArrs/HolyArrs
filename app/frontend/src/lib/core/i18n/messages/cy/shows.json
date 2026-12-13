@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Cyfresi newydd",
 	"shows.versions.newSeasonsGo": "Cael penodau coll",
 	"shows.versions.newSeasonsSearching": "Yn chwilio am benodau coll {name}",
-	"shows.versions.newSeasonsNoFolder": "Ychwanegwch ffolder sioeau arall y caiff HolyArrs ysgrifennu iddo yn gyntaf (Gosodiadau > Ffolderi'r Llyfrgell).",
+	"shows.versions.newSeasonsNoFolder": "Ychwanegwch ffolder sioeau arall y caiff HolyArrs ysgrifennu iddo yn gyntaf (Gosodiadau › Llyfrgelloedd).",
 	"shows.sheet.noSubs": "Dim isdeitlau",
 	"shows.sheet.default": "Rhagosodiad",
 	"shows.sheet.noneSet": "{head} · dim wedi'u gosod",

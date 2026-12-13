@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "дахин оролдож байна",
 	"migrate.moveProgress": "Импортын явц",
 	"migrate.youCanLeaveThis": "Та энэ хуудаснаас гарч болно. Импорт үргэлжилнэ.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs аюулгүй горимд асчээ. Импортлох эсвэл буцаахын тулд хэвийнээр дахин асаана уу. <a>Аюултай бүс</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs аюулгүй горимд асчээ. Импортлох эсвэл буцаахын тулд хэвийнээр дахин асаана уу. <a>Дахин эхлүүлэх ба унтраах</a>",
 	"migrate.sourcesAndDownloadersArrive": "Эх сурвалж, Татагчид түр зогссон байдлаар ирнэ. Та Дотоод сүлжээнд хүрч болно-г асаах хүртэл тэд гэрийн сүлжээнд хүрэхгүй.",
 	"migrate.keyOrPasswordTo": "Дараа нь дахин оруулах {n} түлхүүр эсвэл нууц үг",
 	"migrate.keysAndPasswordsTo": "Дараа нь дахин оруулах {n} түлхүүр болон нууц үг",

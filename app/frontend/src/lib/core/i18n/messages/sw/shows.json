@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Misimu mipya",
 	"shows.versions.newSeasonsGo": "Pata vipindi vinavyokosekana",
 	"shows.versions.newSeasonsSearching": "Inatafuta vipindi vinavyokosekana vya {name}",
-	"shows.versions.newSeasonsNoFolder": "Kwanza ongeza folda nyingine ya vipindi ambayo HolyArrs inaweza kuandika (Mipangilio > Folda za maktaba).",
+	"shows.versions.newSeasonsNoFolder": "Kwanza ongeza folda nyingine ya vipindi ambayo HolyArrs inaweza kuandika (Mipangilio › Maktaba).",
 	"shows.sheet.noSubs": "Hakuna manukuu",
 	"shows.sheet.default": "Chaguo-msingi",
 	"shows.sheet.noneSet": "{head} · hakuna iliyowekwa",

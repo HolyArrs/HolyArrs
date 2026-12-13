@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Fjern",
 	"settings.pickRules.where": "Hvor kvalitet vælges",
 	"settings.pickRules.whereFolders": "<a>Biblioteksmapper</a>: hver mappe har sit eget kvalitetssæt, som hver ny titel dér får.",
-	"settings.pickRules.whereDefaults": "<a>Standarder for film og tv</a>: de regler, en ny film eller serie får.",
+	"settings.pickRules.whereDefaults": "<a>Standarder for nye titler</a>: de regler, en ny film eller serie får.",
 	"settings.pickRules.whereRequests": "<a>Anmodningsregler</a>: de regler, godkendte anmodninger får.",
 	"settings.pickRules.whereLists": "<a>Eksterne lister</a>: de regler, titler fra en liste får.",
 	"settings.pickRules.whereTitle": "En titels egen side, kun for den titel",

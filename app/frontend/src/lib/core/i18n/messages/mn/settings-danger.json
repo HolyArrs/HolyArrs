@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs зогсож байна.",
 	"settings.danger.couldnt": "{action} чадсангүй",
-	"settings.danger.title": "Аюултай бүс",
+	"settings.danger.title": "Дахин эхлүүлэх ба унтраах",
 	"settings.danger.ownerOnly": "Зөвхөн эзэмшигч ба админ",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Тийм, {action}",

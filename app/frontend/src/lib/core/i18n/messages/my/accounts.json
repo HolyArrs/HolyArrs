@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "ရွေးပြီး။ ကူးရန် Ctrl+C နှိပ်ပါ။",
 	"accounts.signin.cant": "ဝင်၍ မရဘူးလား?",
 	"accounts.signin.useServer": "သင်သည် ဤဆာဗာကို သုံးသူ",
-	"accounts.signin.askOwner": "ပိုင်ရှင်ကို မေးပါ။ ဆက်တင်များ › Users တွင် စကားဝှက်အသစ် ပေးနိုင်သည်။",
+	"accounts.signin.askOwner": "ပိုင်ရှင်ကို မေးပါ။ ဆက်တင်များ › အသုံးပြုသူများနှင့် အခန်းကဏ္ဍများ တွင် စကားဝှက်အသစ် ပေးနိုင်သည်။",
 	"accounts.signin.runServer": "သင်သည် ဤဆာဗာကို လည်ပတ်သူ",
 	"accounts.signin.runThis": "HolyArrs လည်ပတ်နေသည့်နေရာတွင် ဤအရာကို run ပါ:",
 	"accounts.signin.copied": "ကူးပြီး",

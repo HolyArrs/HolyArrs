@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Añadir carpeta",
 	"welcome.folders.remove": "Quitar {path}",
 	"welcome.folders.addPart": "Activar y añadir una carpeta",
-	"welcome.folders.inUse": "Esta carpeta ya tiene títulos importados, así que no se puede quitar durante la configuración. Puedes moverlos más tarde en Ajustes › Carpetas de la Biblioteca.",
+	"welcome.folders.inUse": "Esta carpeta ya tiene títulos importados, así que no se puede quitar durante la configuración. Puedes moverlos más tarde en Ajustes › Bibliotecas.",
 	"welcome.choose.nIndexers": "{n} indexadores",
 	"welcome.skipSetup": "Omitir la configuración por ahora",
 	"welcome.finishSetup": "Terminar la configuración",

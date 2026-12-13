@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "آپ کے Plex سرور",
 	"settings.mediaServers.plexAddress": "استعمال ہونے والا پتا",
 	"settings.mediaServers.plexRelay": "ریلے، سست",
-	"settings.mediaServers.plexNotLinked": "اپنے سرورز میں سے چننے کے لیے ترتیبات > سائن اِن میں اپنا Plex اکاؤنٹ جوڑیں۔",
+	"settings.mediaServers.plexNotLinked": "اپنے سرورز میں سے چننے کے لیے ترتیبات › سائن اِن اور سکیورٹی میں اپنا Plex اکاؤنٹ جوڑیں۔",
 	"settings.mediaServers.plexUsesSignIn": "آپ کا Plex سائن اِن استعمال ہوتا ہے، اس لیے ٹوکن کی ضرورت نہیں۔",
 	"settings.mediaServers.pluginLabel": "پلگ ان",
 	"settings.mediaServers.pluginPick": "پلگ ان چنیں",

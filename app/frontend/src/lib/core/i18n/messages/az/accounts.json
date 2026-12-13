@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Seçildi. Kopyalamaq üçün Ctrl+C basın.",
 	"accounts.signin.cant": "Daxil ola bilmirsiniz?",
 	"accounts.signin.useServer": "Bu serverdən istifadə edirsiniz",
-	"accounts.signin.askOwner": "Sahibdən soruşun. O, Ayarlar › İstifadəçilər bölməsində sizə yeni parol verə bilər.",
+	"accounts.signin.askOwner": "Sahibdən soruşun. O, Ayarlar › İstifadəçilər və rollar bölməsində sizə yeni parol verə bilər.",
 	"accounts.signin.runServer": "Bu serveri siz işlədirsiniz",
 	"accounts.signin.runThis": "HolyArrs işləyən yerdə bunu icra edin:",
 	"accounts.signin.copied": "Kopyalandı",

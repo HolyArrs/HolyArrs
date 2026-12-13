@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "നിങ്ങളുടെ Plex സെർവറുകൾ",
 	"settings.mediaServers.plexAddress": "ഉപയോഗിക്കേണ്ട വിലാസം",
 	"settings.mediaServers.plexRelay": "റിലേ, വേഗം കുറവ്",
-	"settings.mediaServers.plexNotLinked": "നിങ്ങളുടെ സെർവറുകളിൽ നിന്ന് തിരഞ്ഞെടുക്കാൻ ക്രമീകരണങ്ങൾ > സൈൻ ഇൻ എന്നതിൽ Plex അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക.",
+	"settings.mediaServers.plexNotLinked": "നിങ്ങളുടെ സെർവറുകളിൽ നിന്ന് തിരഞ്ഞെടുക്കാൻ ക്രമീകരണങ്ങൾ › സൈൻ-ഇൻ, സുരക്ഷ എന്നതിൽ Plex അക്കൗണ്ട് ലിങ്ക് ചെയ്യുക.",
 	"settings.mediaServers.plexUsesSignIn": "നിങ്ങളുടെ Plex സൈൻ ഇൻ ഉപയോഗിക്കുന്നു, ടോക്കൺ വേണ്ട.",
 	"settings.mediaServers.pluginLabel": "പ്ലഗിൻ",
 	"settings.mediaServers.pluginPick": "ഒരു പ്ലഗിൻ തിരഞ്ഞെടുക്കുക",

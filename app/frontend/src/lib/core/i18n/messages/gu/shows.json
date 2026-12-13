@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "નવી સીઝન",
 	"shows.versions.newSeasonsGo": "ખૂટતા એપિસોડ મેળવો",
 	"shows.versions.newSeasonsSearching": "{name} ના ખૂટતા એપિસોડ શોધી રહ્યા છીએ",
-	"shows.versions.newSeasonsNoFolder": "પહેલાં બીજું શો ફોલ્ડર ઉમેરો જેમાં HolyArrs લખી શકે (સેટિંગ્સ > લાઇબ્રેરી folders).",
+	"shows.versions.newSeasonsNoFolder": "પહેલાં બીજું શો ફોલ્ડર ઉમેરો જેમાં HolyArrs લખી શકે (સેટિંગ્સ › લાઇબ્રેરીઓ).",
 	"shows.sheet.noSubs": "સબટાઇટલ નથી",
 	"shows.sheet.default": "ડિફૉલ્ટ",
 	"shows.sheet.noneSet": "{head} · કંઈ સેટ નથી",

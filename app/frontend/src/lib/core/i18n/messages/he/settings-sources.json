@@ -80,7 +80,7 @@
 	"settings.sources.remove": "הסרה",
 	"settings.sources.bridge": "קישור Jackett או Prowlarr",
 	"settings.sources.off": "החיפוש כבוי",
-	"settings.sources.offText": "HolyArrs לא מחפש ולא תופס. הורדות שאתם מוסיפים במוריד שלכם עדיין מיובאות.",
+	"settings.sources.offText": "HolyArrs לא מחפש ולא מוריד. הורדות שאתם מוסיפים במוריד שלכם עדיין מיובאות.",
 	"settings.sources.openParts": "פתיחת רכיבים",
 	"settings.sources.offState": "כבוי",
 	"settings.sources.site": "אתר מובנה",

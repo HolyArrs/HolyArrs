@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "محدد. اضغط Ctrl+C للنسخ.",
 	"accounts.signin.cant": "لا تستطيع تسجيل الدخول؟",
 	"accounts.signin.useServer": "أنت تستخدم هذا الخادم",
-	"accounts.signin.askOwner": "اسأل المالك. يستطيع أن يمنحك كلمة مرور جديدة من الإعدادات › المستخدمون.",
+	"accounts.signin.askOwner": "اسأل المالك. يستطيع أن يمنحك كلمة مرور جديدة من الإعدادات › المستخدمون والأدوار.",
 	"accounts.signin.runServer": "أنت تدير هذا الخادم",
 	"accounts.signin.runThis": "شغّل هذا حيث يعمل HolyArrs:",
 	"accounts.signin.copied": "تم النسخ",

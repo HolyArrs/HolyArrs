@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs ఆగిపోతోంది.",
 	"settings.danger.couldnt": "{action} చేయలేకపోయాం",
-	"settings.danger.title": "ప్రమాద జోన్",
+	"settings.danger.title": "రీస్టార్ట్ & షట్ డౌన్",
 	"settings.danger.ownerOnly": "యజమాని, అడ్మిన్‌లు మాత్రమే",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "అవును, {action}",

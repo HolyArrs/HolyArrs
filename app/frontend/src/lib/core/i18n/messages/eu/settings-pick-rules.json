@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Kendu",
 	"settings.pickRules.where": "Kalitatea non aukeratzen den",
 	"settings.pickRules.whereFolders": "<a>Liburutegiko karpetak</a>: karpeta bakoitzak bere kalitate-multzoa du, eta bertako izenburu berri guztiek hartzen dute.",
-	"settings.pickRules.whereDefaults": "<a>Film eta telesailen lehenetsiak</a>: film edo telesail berri batek hartzen dituen arauak.",
+	"settings.pickRules.whereDefaults": "<a>Izenburu berrien lehenetsiak</a>: film edo telesail berri batek hartzen dituen arauak.",
 	"settings.pickRules.whereRequests": "<a>Eskaera-arauak</a>: onartutako eskaerek hartzen dituzten arauak.",
 	"settings.pickRules.whereLists": "<a>Kanpoko zerrendak</a>: zerrenda bateko izenburuek hartzen dituzten arauak.",
 	"settings.pickRules.whereTitle": "Izenburu baten orria, izenburu horrentzat soilik",

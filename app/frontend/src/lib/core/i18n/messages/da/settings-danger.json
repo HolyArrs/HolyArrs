@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs stopper.",
 	"settings.danger.couldnt": "Kunne ikke {action}",
-	"settings.danger.title": "Farezone",
+	"settings.danger.title": "Genstart og luk ned",
 	"settings.danger.ownerOnly": "Kun ejer og administratorer",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ja, {action}",

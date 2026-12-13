@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "种子",
 	"settings.downloaders.preferNone": "无偏好",
 	"settings.downloaders.waitOther": "等待另一种",
-	"settings.downloaders.waitOtherHint": "另一种发布需要等待的分钟数，以便你偏好的那种可以先出现。有自己等待时间的选择规则会保留它。",
-	"settings.downloaders.waitTitle": "抓取前等待",
+	"settings.downloaders.waitOtherHint": "另一种发布需要等待的分钟数，以便你偏好的那种可以先出现。有自己等待时间的画质设置会保留它。",
+	"settings.downloaders.waitTitle": "下载前等待",
 	"settings.downloaders.outsideJobs": "显示其他应用发送的任务",
 	"settings.downloaders.downloadingOff": "下载已关闭，不会开始新的任务。",
 	"settings.downloaders.completed": "已完成的下载",
 	"settings.downloaders.completedRemove": "移除",
 	"settings.downloaders.completedHide": "继续做种，在 HolyArrs 中隐藏",
 	"settings.downloaders.completedKeep": "保留并继续显示",
-	"settings.downloaders.folderPaths": "文件夹路径",
+	"settings.downloaders.folderPaths": "路径映射",
 	"settings.downloaders.colTheirs": "{app} 看到的路径",
 	"settings.downloaders.colOurs": "HolyArrs 看到的路径"
 }

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "در حال تلاش دوباره",
 	"migrate.moveProgress": "پیشرفت ورود",
 	"migrate.youCanLeaveThis": "می‌توانی این صفحه را ترک کنی. ورود ادامه پیدا می‌کند.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs در حالت امن شروع شد. برای وارد کردن یا برگرداندن آن را عادی دوباره راه‌اندازی کن. <a>منطقه خطر</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs در حالت امن شروع شد. برای وارد کردن یا برگرداندن آن را عادی دوباره راه‌اندازی کن. <a>راه‌اندازی مجدد و خاموش کردن</a>",
 	"migrate.sourcesAndDownloadersArrive": "منبع‌ها و دانلودرها متوقف می‌رسند. تا وقتی «می‌تواند به شبکه محلی برسد» را روشن نکنی، به شبکه خانگی‌ات دسترسی ندارند.",
 	"migrate.keyOrPasswordTo": "{n} کلید یا رمز عبور که بعداً باید دوباره وارد شود",
 	"migrate.keysAndPasswordsTo": "{n} کلید و رمز عبور که بعداً باید دوباره وارد شوند",

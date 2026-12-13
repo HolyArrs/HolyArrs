@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Торрент",
 	"settings.downloaders.preferNone": "Басымдық жоқ",
 	"settings.downloaders.waitOther": "Басқа түрін күту",
-	"settings.downloaders.waitOtherHint": "Басқа түрдегі шығарылым күтетін минуттар, сіз қалайтын түрдегісі алдымен шыға алуы үшін. Өз күтуі бар таңдау ережелері соны сақтайды.",
-	"settings.downloaders.waitTitle": "Алмас бұрын күту",
+	"settings.downloaders.waitOtherHint": "Басқа түрдегі шығарылым күтетін минуттар, сіз қалайтын түрдегісі алдымен шыға алуы үшін. Өз күтуі бар сапа жиындары соны сақтайды.",
+	"settings.downloaders.waitTitle": "Жүктеп алмас бұрын күту",
 	"settings.downloaders.outsideJobs": "Басқа қолданбалар жіберген тапсырмаларды көрсету",
 	"settings.downloaders.downloadingOff": "Жүктеу өшірулі. Жаңа ештеңе басталмайды.",
 	"settings.downloaders.completed": "Аяқталған жүктеулер",
 	"settings.downloaders.completedRemove": "Өшіру",
 	"settings.downloaders.completedHide": "Таратуды жалғастыру, HolyArrs-тан жасыру",
 	"settings.downloaders.completedKeep": "Сақтау және көрсете беру",
-	"settings.downloaders.folderPaths": "Қалта жолдары",
+	"settings.downloaders.folderPaths": "Жолдарды сәйкестендіру",
 	"settings.downloaders.colTheirs": "{app} не көреді",
 	"settings.downloaders.colOurs": "HolyArrs не көреді"
 }

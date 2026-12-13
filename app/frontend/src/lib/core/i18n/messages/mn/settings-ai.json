@@ -14,7 +14,7 @@
 	"settings.ai.shownOnce": "{name}: зөвхөн нэг удаа харагдана. Алдвал шинийг үүсгээрэй.",
 	"settings.ai.copy": "Хуулах",
 	"settings.ai.close": "Хаах",
-	"settings.ai.title": "AI апп",
+	"settings.ai.title": "AI аппууд",
 	"settings.ai.intro": "Claude, ChatGPT эсвэл Cursor зэрэг AI апп таны сан, хуанли, татлагыг шалгаж, танд гарчиг хүсэлт гаргаж чадна. Тэд зөвхөн таны зөвшөөрсөн зүйлийг хийх бөгөөд тэдний хүсэлт бүр History-д харагдана.",
 	"settings.ai.letConnect": "AI апп-ыг холбогдохыг зөвшөөрөх",
 	"settings.ai.ownerOnly": "Үүнийг зөвхөн эзэмшигч асааж, унтрааж чадна.",

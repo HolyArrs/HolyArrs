@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "مواسم جديدة",
 	"shows.versions.newSeasonsGo": "نزّل الحلقات الناقصة",
 	"shows.versions.newSeasonsSearching": "جارٍ البحث عن الحلقات الناقصة من {name}",
-	"shows.versions.newSeasonsNoFolder": "أضف أولًا مجلد مسلسلات آخر يمكن لـ HolyArrs الكتابة فيه (الإعدادات > مجلدات المكتبة).",
+	"shows.versions.newSeasonsNoFolder": "أضف أولًا مجلد مسلسلات آخر يمكن لـ HolyArrs الكتابة فيه (الإعدادات › المكتبات).",
 	"shows.sheet.noSubs": "بلا ترجمات",
 	"shows.sheet.default": "الافتراضي",
 	"shows.sheet.noneSet": "{head} · لا شيء معيَّن",

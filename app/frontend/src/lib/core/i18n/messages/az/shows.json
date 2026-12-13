@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Yeni mövsümlər",
 	"shows.versions.newSeasonsGo": "Çatışmayan epizodları al",
 	"shows.versions.newSeasonsSearching": "{name} üçün çatışmayan epizodlar axtarılır",
-	"shows.versions.newSeasonsNoFolder": "Əvvəlcə HolyArrs-ın yaza biləcəyi başqa serial qovluğu əlavə edin (Ayarlar > Kitabxana qovluqları).",
+	"shows.versions.newSeasonsNoFolder": "Əvvəlcə HolyArrs-ın yaza biləcəyi başqa serial qovluğu əlavə edin (Ayarlar › Kitabxanalar).",
 	"shows.sheet.noSubs": "Altyazı yoxdur",
 	"shows.sheet.default": "Standart",
 	"shows.sheet.noneSet": "{head} · təyin edilməyib",

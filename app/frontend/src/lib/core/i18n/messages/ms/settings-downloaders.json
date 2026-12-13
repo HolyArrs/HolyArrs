@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Tiada keutamaan",
 	"settings.downloaders.waitOther": "Tunggu jenis yang lain",
-	"settings.downloaders.waitOtherHint": "Minit keluaran jenis lain menunggu, supaya keluaran jenis yang anda utamakan boleh muncul dahulu. Peraturan pilihan dengan masa tunggu sendiri mengekalkannya.",
-	"settings.downloaders.waitTitle": "Tunggu sebelum mengambil",
+	"settings.downloaders.waitOtherHint": "Minit keluaran jenis lain menunggu, supaya keluaran jenis yang anda utamakan boleh muncul dahulu. Set kualiti dengan masa tunggu sendiri mengekalkannya.",
+	"settings.downloaders.waitTitle": "Tunggu sebelum memuat turun",
 	"settings.downloaders.outsideJobs": "Tunjukkan kerja yang dihantar apl lain",
 	"settings.downloaders.downloadingOff": "Muat turun dimatikan. Tiada yang baharu akan bermula.",
 	"settings.downloaders.completed": "Muat turun selesai",
 	"settings.downloaders.completedRemove": "Buang",
 	"settings.downloaders.completedHide": "Terus seeding, sembunyikan daripada HolyArrs",
 	"settings.downloaders.completedKeep": "Simpan dan terus tunjukkan",
-	"settings.downloaders.folderPaths": "Laluan folder",
+	"settings.downloaders.folderPaths": "Pemetaan laluan",
 	"settings.downloaders.colTheirs": "Apa yang {app} lihat",
 	"settings.downloaders.colOurs": "Apa yang HolyArrs lihat"
 }

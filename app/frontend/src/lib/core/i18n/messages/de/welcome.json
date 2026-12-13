@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Ordner hinzufügen",
 	"welcome.folders.remove": "{path} entfernen",
 	"welcome.folders.addPart": "Einschalten und Ordner hinzufügen",
-	"welcome.folders.inUse": "In diesem Ordner liegen schon importierte Titel, daher kann er während der Einrichtung nicht entfernt werden. Du kannst sie später unter Einstellungen › Bibliotheksordner verschieben.",
+	"welcome.folders.inUse": "In diesem Ordner liegen schon importierte Titel, daher kann er während der Einrichtung nicht entfernt werden. Du kannst sie später unter Einstellungen › Bibliotheken verschieben.",
 	"welcome.choose.nIndexers": "{n} Indexer",
 	"welcome.skipSetup": "Einrichtung vorerst überspringen",
 	"welcome.finishSetup": "Einrichtung abschließen",

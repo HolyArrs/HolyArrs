@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Vaši Plex poslužitelji",
 	"settings.mediaServers.plexAddress": "Adresa za korištenje",
 	"settings.mediaServers.plexRelay": "relej, sporo",
-	"settings.mediaServers.plexNotLinked": "Povežite Plex račun u Postavke > Prijava kako biste birali među svojim poslužiteljima.",
+	"settings.mediaServers.plexNotLinked": "Povežite Plex račun u Postavke › Prijava i sigurnost kako biste birali među svojim poslužiteljima.",
 	"settings.mediaServers.plexUsesSignIn": "Koristi vašu Plex prijavu, pa token nije potreban.",
 	"settings.mediaServers.pluginLabel": "Dodatak",
 	"settings.mediaServers.pluginPick": "Odaberite dodatak",

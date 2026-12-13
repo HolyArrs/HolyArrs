@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Vielä sovelluksessa {app}",
 	"downloads.dp.openDownloaders": "Avaa Lataajat",
 	"downloads.ot.fromOldApps": "Vanhoista sovelluksista ({n})",
-	"downloads.ot.importAgain": "Tuo uudelleen päivittääksesi niiden testit; niiden pisteitä voi muuttaa kaikissa Valintasäännöissä",
+	"downloads.ot.importAgain": "Tuo uudelleen päivittääksesi niiden testit; niiden pisteitä voi muuttaa kohdassa Laatu",
 	"downloads.ot.fromApp": "Sovelluksesta {app}",
 	"downloads.ot.kindEdition": "versio",
 	"downloads.ot.kindLanguage": "kieli",

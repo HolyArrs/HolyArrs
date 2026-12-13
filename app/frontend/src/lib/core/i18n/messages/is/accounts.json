@@ -73,7 +73,7 @@
   "accounts.signin.selected": "Valið. Ýttu á Ctrl+C til að afrita.",
   "accounts.signin.cant": "Kemstu ekki inn?",
   "accounts.signin.useServer": "Þú notar þennan þjón",
-  "accounts.signin.askOwner": "Spurðu eigandann. Hann getur gefið þér nýtt lykilorð í Stillingar › Notendur.",
+  "accounts.signin.askOwner": "Spurðu eigandann. Hann getur gefið þér nýtt lykilorð í Stillingar › Notendur og hlutverk.",
   "accounts.signin.runServer": "Þú rekur þennan þjón",
   "accounts.signin.runThis": "Keyrðu þetta þar sem HolyArrs keyrir:",
   "accounts.signin.copied": "Afritað",

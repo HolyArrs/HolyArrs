@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "mencuba semula",
 	"migrate.moveProgress": "Kemajuan import",
 	"migrate.youCanLeaveThis": "Anda boleh meninggalkan halaman ini. Import diteruskan.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs bermula dalam mod selamat. Mulakan semula secara biasa untuk mengimport atau membuat asal. <a>Zon bahaya</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs bermula dalam mod selamat. Mulakan semula secara biasa untuk mengimport atau membuat asal. <a>Mula Semula & Tutup</a>",
 	"migrate.sourcesAndDownloadersArrive": "Sumber dan Pemuat turun tiba dalam keadaan dijeda. Ia tidak dapat mencapai rangkaian rumah anda sehingga anda menghidupkan Boleh mencapai rangkaian setempat.",
 	"migrate.keyOrPasswordTo": "{n} kunci atau kata laluan untuk ditaip semula selepas itu",
 	"migrate.keysAndPasswordsTo": "{n} kunci dan kata laluan untuk ditaip semula selepas itu",

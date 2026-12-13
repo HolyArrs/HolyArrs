@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Els teus servidors Plex",
 	"settings.mediaServers.plexAddress": "Adreça que s'usarà",
 	"settings.mediaServers.plexRelay": "relé, lent",
-	"settings.mediaServers.plexNotLinked": "Enllaça el teu compte de Plex a Configuració > Inici de sessió per triar entre els teus servidors.",
+	"settings.mediaServers.plexNotLinked": "Enllaça el teu compte de Plex a Configuració › Inici de sessió i seguretat per triar entre els teus servidors.",
 	"settings.mediaServers.plexUsesSignIn": "Fa servir el teu inici de sessió de Plex, així que no cal cap token.",
 	"settings.mediaServers.pluginLabel": "Complement",
 	"settings.mediaServers.pluginPick": "Tria un complement",

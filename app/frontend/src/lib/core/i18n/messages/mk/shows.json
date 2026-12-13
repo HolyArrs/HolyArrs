@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Нови сезони",
 	"shows.versions.newSeasonsGo": "Земи ги епизодите што недостасуваат",
 	"shows.versions.newSeasonsSearching": "Се бараат епизодите што недостасуваат од {name}",
-	"shows.versions.newSeasonsNoFolder": "Прво додајте уште една папка за серии каде HolyArrs може да запишува (Поставки > Папки на библиотеката).",
+	"shows.versions.newSeasonsNoFolder": "Прво додајте уште една папка за серии каде HolyArrs може да запишува (Поставки › Папки на библиотеката).",
 	"shows.sheet.noSubs": "Без преводи",
 	"shows.sheet.default": "Стандардно",
 	"shows.sheet.noneSet": "{head} · ништо поставено",

@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "चयन भयो। कपी गर्न Ctrl+C थिच्नुहोस्।",
 	"accounts.signin.cant": "साइन इन गर्न सक्नुहुन्न?",
 	"accounts.signin.useServer": "तपाईं यो सर्भर प्रयोग गर्नुहुन्छ",
-	"accounts.signin.askOwner": "मालिकलाई सोध्नुहोस्। उहाँले सेटिङ › Users मा नयाँ पासवर्ड दिन सक्नुहुन्छ।",
+	"accounts.signin.askOwner": "मालिकलाई सोध्नुहोस्। उहाँले सेटिङ › प्रयोगकर्ता र भूमिकाहरू मा नयाँ पासवर्ड दिन सक्नुहुन्छ।",
 	"accounts.signin.runServer": "तपाईं यो सर्भर चलाउनुहुन्छ",
 	"accounts.signin.runThis": "HolyArrs चल्ने ठाउँमा यो चलाउनुहोस्:",
 	"accounts.signin.copied": "कपी भयो",

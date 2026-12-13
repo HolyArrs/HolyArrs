@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nya säsonger",
 	"shows.versions.newSeasonsGo": "Hämta saknade avsnitt",
 	"shows.versions.newSeasonsSearching": "Letar efter saknade avsnitt av {name}",
-	"shows.versions.newSeasonsNoFolder": "Lägg först till en annan seriemapp som HolyArrs får skriva i (Inställningar > Biblioteksmappar).",
+	"shows.versions.newSeasonsNoFolder": "Lägg först till en annan seriemapp som HolyArrs får skriva i (Inställningar › Bibliotek).",
 	"shows.sheet.noSubs": "Inga undertexter",
 	"shows.sheet.default": "Standard",
 	"shows.sheet.noneSet": "{head} · ingen angiven",

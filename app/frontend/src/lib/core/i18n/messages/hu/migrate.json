@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "újrapróbálkozás",
 	"migrate.moveProgress": "Importálás előrehaladása",
 	"migrate.youCanLeaveThis": "Elhagyhatja ezt az oldalt. Az importálás tovább fut.",
-	"migrate.holyarrsStartedInSafe2": "A HolyArrs biztonságos módban indult. Az importáláshoz vagy visszavonáshoz indítsa újra normálisan. <a>Veszélyzóna</a>",
+	"migrate.holyarrsStartedInSafe2": "A HolyArrs biztonságos módban indult. Az importáláshoz vagy visszavonáshoz indítsa újra normálisan. <a>Újraindítás és leállítás</a>",
 	"migrate.sourcesAndDownloadersArrive": "A Források és a Letöltők szüneteltetve érkeznek. Nem érik el az otthoni hálózatát, amíg be nem kapcsolja a Elérheti a helyi hálózatot lehetőséget.",
 	"migrate.keyOrPasswordTo": "{n} kulcs vagy jelszó utólag újra beírandó",
 	"migrate.keysAndPasswordsTo": "{n} kulcs és jelszó utólag újra beírandó",

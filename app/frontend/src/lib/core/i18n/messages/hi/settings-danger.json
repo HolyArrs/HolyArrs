@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs बंद हो रहा है।",
 	"settings.danger.couldnt": "{action} नहीं हो सका",
-	"settings.danger.title": "डेंजर ज़ोन",
+	"settings.danger.title": "रीस्टार्ट और शट डाउन",
 	"settings.danger.ownerOnly": "सिर्फ़ ओनर और एडमिन",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "हां, {action}",

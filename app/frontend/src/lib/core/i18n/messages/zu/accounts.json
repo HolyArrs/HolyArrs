@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Kukhethiwe. Cindezela u-Ctrl+C ukuze ukopishe.",
 	"accounts.signin.cant": "Awukwazi ukungena?",
 	"accounts.signin.useServer": "Usebenzisa le seva",
-	"accounts.signin.askOwner": "Buza umnikazi. Angakunika iphasiwedi entsha ku-Izilungiselelo › Abasebenzisi.",
+	"accounts.signin.askOwner": "Buza umnikazi. Angakunika iphasiwedi entsha ku-Izilungiselelo › Abasebenzisi nezindima.",
 	"accounts.signin.runServer": "Uqhuba le seva",
 	"accounts.signin.runThis": "Qhuba lokhu lapho i-HolyArrs isebenza khona:",
 	"accounts.signin.copied": "Kukopishiwe",

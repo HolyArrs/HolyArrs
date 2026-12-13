@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nouvelles saisons",
 	"shows.versions.newSeasonsGo": "Récupérer les épisodes manquants",
 	"shows.versions.newSeasonsSearching": "Recherche des épisodes manquants de {name}",
-	"shows.versions.newSeasonsNoFolder": "Ajoutez d'abord un autre dossier de séries où HolyArrs peut écrire (Réglages > Dossiers de la bibliothèque).",
+	"shows.versions.newSeasonsNoFolder": "Ajoutez d'abord un autre dossier de séries où HolyArrs peut écrire (Paramètres › Bibliothèques).",
 	"shows.sheet.noSubs": "Pas de sous-titres",
 	"shows.sheet.default": "Par défaut",
 	"shows.sheet.noneSet": "{head} · aucun défini",

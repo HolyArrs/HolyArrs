@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs বন্ধ হচ্ছে।",
 	"settings.danger.couldnt": "{action} করা যায়নি",
-	"settings.danger.title": "ডেঞ্জার জোন",
+	"settings.danger.title": "রিস্টার্ট ও বন্ধ",
 	"settings.danger.ownerOnly": "শুধু ওনার ও অ্যাডমিন",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "হ্যাঁ, {action}",

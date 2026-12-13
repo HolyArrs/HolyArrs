@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "إضافة مجلد",
 	"welcome.folders.remove": "إزالة {path}",
 	"welcome.folders.addPart": "التفعيل وإضافة مجلد",
-	"welcome.folders.inUse": "يحتوي هذا المجلد على عناوين مستوردة بالفعل، لذا لا يمكن إزالته أثناء الإعداد. يمكنك نقلها لاحقًا من الإعدادات › مجلدات المكتبة.",
+	"welcome.folders.inUse": "يحتوي هذا المجلد على عناوين مستوردة بالفعل، لذا لا يمكن إزالته أثناء الإعداد. يمكنك نقلها لاحقًا من الإعدادات › المكتبات.",
 	"welcome.choose.nIndexers": "المفهرسات: {n}",
 	"welcome.skipSetup": "تخطَّ الإعداد الآن",
 	"welcome.finishSetup": "إنهاء الإعداد",

@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Napili. Pindutin ang Ctrl+C para kopyahin.",
 	"accounts.signin.cant": "Hindi makapag-sign in?",
 	"accounts.signin.useServer": "Gumagamit ka ng server na ito",
-	"accounts.signin.askOwner": "Tanungin ang owner. Puwede ka nilang bigyan ng bagong password sa Mga Setting › Mga User.",
+	"accounts.signin.askOwner": "Tanungin ang owner. Puwede ka nilang bigyan ng bagong password sa Mga Setting › Mga user at role.",
 	"accounts.signin.runServer": "Ikaw ang nagpapatakbo ng server na ito",
 	"accounts.signin.runThis": "Patakbuhin ito kung saan tumatakbo ang HolyArrs:",
 	"accounts.signin.copied": "Nakopya",

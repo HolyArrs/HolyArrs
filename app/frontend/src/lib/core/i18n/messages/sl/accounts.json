@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Izbrano. Pritisni Ctrl+C za kopiranje.",
 	"accounts.signin.cant": "Ne moreš se prijaviti?",
 	"accounts.signin.useServer": "Uporabljaš ta strežnik",
-	"accounts.signin.askOwner": "Vprašaj lastnika. Novo geslo ti lahko nastavi v Nastavitve › Uporabniki.",
+	"accounts.signin.askOwner": "Vprašaj lastnika. Novo geslo ti lahko nastavi v Nastavitve › Uporabniki in vloge.",
 	"accounts.signin.runServer": "Upravljaš ta strežnik",
 	"accounts.signin.runThis": "To zaženi tam, kjer teče HolyArrs:",
 	"accounts.signin.copied": "Kopirano",

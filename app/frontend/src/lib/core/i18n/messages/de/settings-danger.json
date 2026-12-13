@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs wird beendet.",
 	"settings.danger.couldnt": "Fehlgeschlagen: {action}",
-	"settings.danger.title": "Gefahrenbereich",
+	"settings.danger.title": "Neu starten & Beenden",
 	"settings.danger.ownerOnly": "Nur Besitzer und Admins",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ja, {action}",

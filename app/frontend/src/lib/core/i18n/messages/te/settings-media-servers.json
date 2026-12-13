@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "మీ Plex సర్వర్‌లు",
 	"settings.mediaServers.plexAddress": "వాడాల్సిన చిరునామా",
 	"settings.mediaServers.plexRelay": "రిలే, నెమ్మది",
-	"settings.mediaServers.plexNotLinked": "మీ సర్వర్‌ల నుండి ఎంచుకోవడానికి సెట్టింగ్‌లు > సైన్ ఇన్‌లో మీ Plex ఖాతాను లింక్ చేయండి.",
+	"settings.mediaServers.plexNotLinked": "మీ సర్వర్ల నుండి ఎంచుకోవడానికి సెట్టింగ్‌లు › సైన్-ఇన్, భద్రత లో మీ Plex ఖాతాను లింక్ చేయండి.",
 	"settings.mediaServers.plexUsesSignIn": "మీ Plex సైన్ ఇన్ వాడుతుంది, కాబట్టి టోకెన్ అవసరం లేదు.",
 	"settings.mediaServers.pluginLabel": "ప్లగిన్",
 	"settings.mediaServers.pluginPick": "ఒక ప్లగిన్‌ను ఎంచుకోండి",

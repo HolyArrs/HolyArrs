@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Imposta la password e importa",
 	"settings.move.moveItems": "Importare {items}?",
 	"settings.move.from": "Da {apps}.",
-	"settings.move.undoLaterEmbedded": "Gli elementi in pausa restano in pausa. Puoi annullare più tardi da Importazioni precedenti nella schermata successiva, oppure dopo la configurazione in Impostazioni › Importare da altre app.",
+	"settings.move.undoLaterEmbedded": "Gli elementi in pausa restano in pausa. Puoi annullare più tardi da Importazioni precedenti nella schermata successiva, oppure dopo la configurazione in Impostazioni › Importa da altre app.",
 	"settings.move.undoLaterPage": "Gli elementi in pausa restano in pausa. Puoi annullare più tardi da Importazioni precedenti in questa pagina.",
 	"settings.move.undoId": "Annullare l'importazione {id}?",
 	"settings.move.undoQuestion": "Annullare questa importazione?",

@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs 正在停止。",
 	"settings.danger.couldnt": "無法{action}",
-	"settings.danger.title": "危險操作",
+	"settings.danger.title": "重新啟動和關機",
 	"settings.danger.ownerOnly": "僅限擁有者和管理員",
 	"settings.danger.ask": "確定要{label}嗎？",
 	"settings.danger.yes": "是，{action}",

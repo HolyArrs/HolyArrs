@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Fără preferință",
 	"settings.downloaders.waitOther": "Așteaptă celălalt tip",
-	"settings.downloaders.waitOtherHint": "Minutele în care o lansare de celălalt tip așteaptă, ca una de tipul preferat să poată apărea mai întâi. Regulile de alegere cu propria așteptare o păstrează.",
-	"settings.downloaders.waitTitle": "Așteaptă înainte de preluare",
+	"settings.downloaders.waitOtherHint": "Minutele în care o lansare de celălalt tip așteaptă, ca una de tipul preferat să poată apărea mai întâi. Seturile de calitate cu propria așteptare o păstrează.",
+	"settings.downloaders.waitTitle": "Așteaptă înainte de descărcare",
 	"settings.downloaders.outsideJobs": "Arată sarcinile trimise de alte aplicații",
 	"settings.downloaders.downloadingOff": "Descărcarea este oprită. Nimic nou nu va începe.",
 	"settings.downloaders.completed": "Descărcări finalizate",
 	"settings.downloaders.completedRemove": "Elimină-l",
 	"settings.downloaders.completedHide": "Continuă seeding-ul, ascunde din HolyArrs",
 	"settings.downloaders.completedKeep": "Păstrează-l și continuă să-l arăți",
-	"settings.downloaders.folderPaths": "Căile folderelor",
+	"settings.downloaders.folderPaths": "Maparea căilor",
 	"settings.downloaders.colTheirs": "Ce vede {app}",
 	"settings.downloaders.colOurs": "Ce vede HolyArrs"
 }

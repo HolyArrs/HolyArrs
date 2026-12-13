@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs กำลังหยุดทำงาน",
 	"settings.danger.couldnt": "ไม่สามารถ{action}ได้",
-	"settings.danger.title": "โซนอันตราย",
+	"settings.danger.title": "รีสตาร์ตและปิดระบบ",
 	"settings.danger.ownerOnly": "เฉพาะเจ้าของและผู้ดูแล",
 	"settings.danger.ask": "{label}ไหม",
 	"settings.danger.yes": "ใช่ {action}",

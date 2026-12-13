@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs در حال توقف است.",
 	"settings.danger.couldnt": "انجام نشد: {action}",
-	"settings.danger.title": "منطقه خطر",
+	"settings.danger.title": "راه‌اندازی مجدد و خاموش کردن",
 	"settings.danger.ownerOnly": "فقط مالک و مدیران",
 	"settings.danger.ask": "{label}؟",
 	"settings.danger.yes": "بله، {action}",

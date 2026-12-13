@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "እንደገና በመሞከር ላይ",
 	"migrate.moveProgress": "የማስመጣት ሂደት",
 	"migrate.youCanLeaveThis": "ይህን ገጽ መተው ይችላሉ። ማስመጣቱ ይቀጥላል።",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs በደህንነት ሁነታ ተጀምሯል። ለማስመጣት ወይም ለመቀልበስ በመደበኛ ሁኔታ ዳግም ያስጀምሩት። <a>የአደጋ ቀጠና</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs በደህንነት ሁነታ ተጀምሯል። ለማስመጣት ወይም ለመቀልበስ በመደበኛ ሁኔታ ዳግም ያስጀምሩት። <a>እንደገና አስጀምር እና አጥፋ</a>",
 	"migrate.sourcesAndDownloadersArrive": "ምንጮችና አውራጆች ቆመው ይደርሳሉ። «የአካባቢውን አውታረ መረብ ሊደርስ ይችላል»ን እስኪያበሩ ድረስ የቤትዎን አውታረ መረብ መድረስ አይችሉም።",
 	"migrate.keyOrPasswordTo": "ከዚያ በኋላ እንደገና የሚተየብ {n} ቁልፍ ወይም የይለፍ ቃል",
 	"migrate.keysAndPasswordsTo": "ከዚያ በኋላ እንደገና የሚተየቡ {n} ቁልፎችና የይለፍ ቃላት",

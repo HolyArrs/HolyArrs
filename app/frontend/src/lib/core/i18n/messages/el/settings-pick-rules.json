@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Αφαίρεση",
 	"settings.pickRules.where": "Πού επιλέγεται η ποιότητα",
 	"settings.pickRules.whereFolders": "<a>Φάκελοι βιβλιοθήκης</a>: κάθε φάκελος έχει το δικό του σύνολο ποιότητας, που παίρνει κάθε νέος τίτλος εκεί.",
-	"settings.pickRules.whereDefaults": "<a>Προεπιλογές για ταινίες και σειρές</a>: οι κανόνες που παίρνει μια νέα ταινία ή σειρά.",
+	"settings.pickRules.whereDefaults": "<a>Προεπιλογές για νέους τίτλους</a>: οι κανόνες που παίρνει μια νέα ταινία ή σειρά.",
 	"settings.pickRules.whereRequests": "<a>Κανόνες αιτημάτων</a>: οι κανόνες που παίρνουν τα εγκεκριμένα αιτήματα.",
 	"settings.pickRules.whereLists": "<a>Εξωτερικές λίστες</a>: οι κανόνες που παίρνουν οι τίτλοι μιας λίστας.",
 	"settings.pickRules.whereTitle": "Η σελίδα ενός τίτλου, μόνο για αυτόν τον τίτλο",

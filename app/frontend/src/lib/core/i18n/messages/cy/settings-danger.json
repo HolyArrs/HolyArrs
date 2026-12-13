@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "Mae HolyArrs yn stopio.",
 	"settings.danger.couldnt": "Methu {action}",
-	"settings.danger.title": "Parth perygl",
+	"settings.danger.title": "Ailgychwyn a Diffodd",
 	"settings.danger.ownerOnly": "Perchennog a gweinyddwyr yn unig",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ie, {action}",

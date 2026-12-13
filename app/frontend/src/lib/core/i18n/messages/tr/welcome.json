@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Klasör ekle",
 	"welcome.folders.remove": "{path} kaldır",
 	"welcome.folders.addPart": "Aç ve bir klasör ekle",
-	"welcome.folders.inUse": "Bu klasörde zaten içe aktarılmış yapımlar var, bu yüzden kurulum sırasında kaldırılamaz. Bunları daha sonra Ayarlar › Kütüphane klasörleri bölümünden taşıyabilirsin.",
+	"welcome.folders.inUse": "Bu klasörde zaten içe aktarılmış yapımlar var, bu yüzden kurulum sırasında kaldırılamaz. Bunları daha sonra Ayarlar › Kütüphaneler bölümünden taşıyabilirsin.",
 	"welcome.choose.nIndexers": "{n} indeksleyici",
 	"welcome.skipSetup": "Kurulumu şimdilik geç",
 	"welcome.finishSetup": "Kurulumu bitir",

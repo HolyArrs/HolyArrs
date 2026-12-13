@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Sinu Plexi serverid",
 	"settings.mediaServers.plexAddress": "Kasutatav aadress",
 	"settings.mediaServers.plexRelay": "relee, aeglane",
-	"settings.mediaServers.plexNotLinked": "Seo oma Plexi konto menüüs Seaded > Sisselogimine, et oma serverite seast valida.",
+	"settings.mediaServers.plexNotLinked": "Seo oma Plexi konto jaotises Seaded › Sisselogimine ja turvalisus, et oma serverite seast valida.",
 	"settings.mediaServers.plexUsesSignIn": "Kasutab sinu Plexi sisselogimist, seega tokenit pole vaja.",
 	"settings.mediaServers.pluginLabel": "Pistikprogramm",
 	"settings.mediaServers.pluginPick": "Vali pistikprogramm",

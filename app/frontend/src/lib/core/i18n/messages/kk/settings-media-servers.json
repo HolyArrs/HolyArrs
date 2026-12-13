@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Plex серверлеріңіз",
 	"settings.mediaServers.plexAddress": "Қолданылатын мекенжай",
 	"settings.mediaServers.plexRelay": "ретранслятор, баяу",
-	"settings.mediaServers.plexNotLinked": "Серверлеріңізден таңдау үшін Plex тіркелгіңізді Баптаулар > Кіру бөлімінде байланыстырыңыз.",
+	"settings.mediaServers.plexNotLinked": "Серверлеріңізден таңдау үшін Plex тіркелгіңізді Баптаулар › Кіру және қауіпсіздік бөлімінде байланыстырыңыз.",
 	"settings.mediaServers.plexUsesSignIn": "Plex кіруіңізді қолданады, сондықтан токен керек емес.",
 	"settings.mediaServers.pluginLabel": "Плагин",
 	"settings.mediaServers.pluginPick": "Плагинді таңдаңыз",

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "กำลังลองใหม่",
 	"migrate.moveProgress": "ความคืบหน้าการนำเข้า",
 	"migrate.youCanLeaveThis": "คุณออกจากหน้านี้ได้ การนำเข้ายังทำงานต่อ",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs เริ่มในโหมดปลอดภัย รีสตาร์ตตามปกติเพื่อนำเข้าหรือย้อนกลับ <a>เขตอันตราย</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs เริ่มในโหมดปลอดภัย รีสตาร์ตตามปกติเพื่อนำเข้าหรือยกเลิก <a>รีสตาร์ตและปิดระบบ</a>",
 	"migrate.sourcesAndDownloadersArrive": "แหล่งที่มาและตัวดาวน์โหลดจะมาแบบหยุดชั่วคราว เข้าถึงเครือข่ายภายในบ้านไม่ได้จนกว่าคุณจะเปิดอนุญาตให้เข้าถึงเครือข่ายภายใน",
 	"migrate.keyOrPasswordTo": "{n} คีย์หรือรหัสผ่านที่ต้องพิมพ์ใหม่ภายหลัง",
 	"migrate.keysAndPasswordsTo": "{n} คีย์และรหัสผ่านที่ต้องพิมพ์ใหม่ภายหลัง",

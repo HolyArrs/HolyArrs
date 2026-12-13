@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "poskušam znova",
 	"migrate.moveProgress": "Napredek uvoza",
 	"migrate.youCanLeaveThis": "To stran lahko zapustiš. Uvoz teče naprej.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs se je zagnal v varnem načinu. Zaženi ga normalno, da uvoziš ali razveljaviš. <a>Nevarno območje</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs se je zagnal v varnem načinu. Zaženi ga normalno, da uvoziš ali razveljaviš. <a>Ponovni zagon in izklop</a>",
 	"migrate.sourcesAndDownloadersArrive": "Viri in Prenašalniki pridejo zaustavljeni. Tvojega domačega omrežja ne dosežejo, dokler ne vklopiš Sme dostopati do lokalnega omrežja.",
 	"migrate.keyOrPasswordTo": "Ključi ali gesla za ponovni vnos pozneje: {n}",
 	"migrate.keysAndPasswordsTo": "Ključi in gesla za ponovni vnos pozneje: {n}",

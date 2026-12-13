@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "আপনার Plex সার্ভার",
 	"settings.mediaServers.plexAddress": "ব্যবহারের ঠিকানা",
 	"settings.mediaServers.plexRelay": "রিলে, ধীর",
-	"settings.mediaServers.plexNotLinked": "আপনার সার্ভার থেকে বেছে নিতে সেটিংস > সাইন-ইন এ আপনার Plex অ্যাকাউন্ট যুক্ত করুন।",
+	"settings.mediaServers.plexNotLinked": "আপনার সার্ভার থেকে বেছে নিতে সেটিংস › সাইন ইন ও নিরাপত্তা-এ আপনার Plex অ্যাকাউন্ট যুক্ত করুন।",
 	"settings.mediaServers.plexUsesSignIn": "আপনার Plex সাইন-ইন ব্যবহার করে, তাই টোকেন লাগে না।",
 	"settings.mediaServers.pluginLabel": "প্লাগইন",
 	"settings.mediaServers.pluginPick": "একটি প্লাগইন বেছে নিন",

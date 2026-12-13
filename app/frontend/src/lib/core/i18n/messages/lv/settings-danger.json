@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs apstājas.",
 	"settings.danger.couldnt": "Neizdevās: {action}",
-	"settings.danger.title": "Bīstamā zona",
+	"settings.danger.title": "Restartēšana un izslēgšana",
 	"settings.danger.ownerOnly": "Tikai īpašniekam un adminiem",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Jā: {action}",

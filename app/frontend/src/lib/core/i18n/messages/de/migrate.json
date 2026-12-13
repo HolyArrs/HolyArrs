@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "versucht es erneut",
 	"migrate.moveProgress": "Fortschritt des Imports",
 	"migrate.youCanLeaveThis": "Du kannst diese Seite verlassen. Der Import läuft weiter.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs wurde im abgesicherten Modus gestartet. Starte es normal neu, um zu importieren oder rückgängig zu machen. <a>Gefahrenbereich</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs wurde im abgesicherten Modus gestartet. Starte es normal neu, um zu importieren oder rückgängig zu machen. <a>Neu starten & Beenden</a>",
 	"migrate.sourcesAndDownloadersArrive": "Quellen und Downloader kommen pausiert an. Sie erreichen dein Heimnetz nicht, bis du Darf das lokale Netzwerk erreichen einschaltest.",
 	"migrate.keyOrPasswordTo": "{n} Schlüssel oder Passwort danach erneut eingeben",
 	"migrate.keysAndPasswordsTo": "{n} Schlüssel und Passwörter danach erneut eingeben",

@@ -1,7 +1,7 @@
 {
 "settings.danger.stopping": "HolyArrs sa zastavuje.",
 "settings.danger.couldnt": "Nepodarilo sa: {action}",
-"settings.danger.title": "Nebezpečná zóna",
+	"settings.danger.title": "Reštart a vypnutie",
 "settings.danger.ownerOnly": "Iba vlastník a správcovia",
 "settings.danger.ask": "{label}?",
 "settings.danger.yes": "Áno, {action}",

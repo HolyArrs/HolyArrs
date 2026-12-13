@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Voeg vouer by",
 	"welcome.folders.remove": "Verwyder {path}",
 	"welcome.folders.addPart": "Skakel aan en voeg 'n vouer by",
-	"welcome.folders.inUse": "Hierdie vouer hou reeds ingevoerde titels, dus kan dit nie tydens opstelling verwyder word nie. Jy kan hulle later skuif in Instellings › Biblioteekvouers.",
+	"welcome.folders.inUse": "Hierdie vouer hou reeds ingevoerde titels, dus kan dit nie tydens opstelling verwyder word nie. Jy kan hulle later skuif in Instellings › Biblioteke.",
 	"welcome.choose.nIndexers": "{n} indekseerders",
 	"welcome.skipSetup": "Slaan opstelling vir nou oor",
 	"welcome.finishSetup": "Maak opstelling klaar",

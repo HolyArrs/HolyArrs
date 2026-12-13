@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nuwe seisoene",
 	"shows.versions.newSeasonsGo": "Kry ontbrekende episodes",
 	"shows.versions.newSeasonsSearching": "Soek na die ontbrekende episodes van {name}",
-	"shows.versions.newSeasonsNoFolder": "Voeg eers nog 'n reeksvouer by waarin HolyArrs mag skryf (Instellings > Biblioteekvouers).",
+	"shows.versions.newSeasonsNoFolder": "Voeg eers nog 'n reeksvouer by waarin HolyArrs mag skryf (Instellings › Biblioteke).",
 	"shows.sheet.noSubs": "Geen onderskrifte nie",
 	"shows.sheet.default": "Verstek",
 	"shows.sheet.noneSet": "{head} · niks gestel nie",

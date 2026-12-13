@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "ෆෝල්ඩරය එක් කරන්න",
 	"welcome.folders.remove": "{path} ඉවත් කරන්න",
 	"welcome.folders.addPart": "සක්‍රිය කර ෆෝල්ඩරයක් එක් කරන්න",
-	"welcome.folders.inUse": "මෙම ෆෝල්ඩරයේ දැනටමත් ආයාත කළ මාතෘකා ඇති නිසා සැකසුම අතරතුර එය ඉවත් කළ නොහැක. ඔබට ඒවා පසුව සැකසුම් › පුස්තකාල ෆෝල්ඩර තුළ ගෙන යා හැක.",
+	"welcome.folders.inUse": "මෙම ෆෝල්ඩරයේ දැනටමත් ආයාත කළ මාතෘකා ඇති නිසා සැකසුම අතරතුර එය ඉවත් කළ නොහැක. ඔබට ඒවා පසුව සැකසුම් › පුස්තකාල තුළ ගෙන යා හැක.",
 	"welcome.choose.nIndexers": "Indexers {n}",
 	"welcome.skipSetup": "දැනට සැකසුම මඟ හරින්න",
 	"welcome.finishSetup": "සැකසුම අවසන් කරන්න",

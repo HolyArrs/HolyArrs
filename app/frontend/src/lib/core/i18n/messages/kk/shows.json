@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Жаңа маусымдар",
 	"shows.versions.newSeasonsGo": "Жоқ эпизодтарды алу",
 	"shows.versions.newSeasonsSearching": "{name} жоқ эпизодтары ізделуде",
-	"shows.versions.newSeasonsNoFolder": "Алдымен HolyArrs жаза алатын тағы бір сериал қалтасын қосыңыз (Баптаулар > Кітапхана қалталары).",
+	"shows.versions.newSeasonsNoFolder": "Алдымен HolyArrs жаза алатын тағы бір сериал қалтасын қосыңыз (Баптаулар › Кітапхана қалталары).",
 	"shows.sheet.noSubs": "Субтитр жоқ",
 	"shows.sheet.default": "Әдепкі",
 	"shows.sheet.noneSet": "{head} · орнатылмаған",

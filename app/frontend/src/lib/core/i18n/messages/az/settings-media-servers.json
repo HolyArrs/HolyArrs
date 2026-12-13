@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Plex serverləriniz",
 	"settings.mediaServers.plexAddress": "İstifadə olunacaq ünvan",
 	"settings.mediaServers.plexRelay": "relay, yavaş",
-	"settings.mediaServers.plexNotLinked": "Serverlərinizdən seçmək üçün Plex hesabınızı Ayarlar > Giriş bölməsində bağlayın.",
+	"settings.mediaServers.plexNotLinked": "Serverlərinizdən seçmək üçün Plex hesabınızı Ayarlar › Giriş və təhlükəsizlik bölməsində bağlayın.",
 	"settings.mediaServers.plexUsesSignIn": "Plex girişinizdən istifadə edir, token lazım deyil.",
 	"settings.mediaServers.pluginLabel": "Plagin",
 	"settings.mediaServers.pluginPick": "Plagin seçin",

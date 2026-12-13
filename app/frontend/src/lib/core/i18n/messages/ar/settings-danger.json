@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs يتوقف.",
 	"settings.danger.couldnt": "تعذّر تنفيذ: {action}",
-	"settings.danger.title": "منطقة الخطر",
+	"settings.danger.title": "إعادة التشغيل والإيقاف",
 	"settings.danger.ownerOnly": "للمالك والمشرفين فقط",
 	"settings.danger.ask": "{label}؟",
 	"settings.danger.yes": "نعم، {action}",

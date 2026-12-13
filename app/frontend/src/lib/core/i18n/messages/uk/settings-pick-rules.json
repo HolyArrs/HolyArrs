@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Прибрати",
 	"settings.pickRules.where": "Де вибирається якість",
 	"settings.pickRules.whereFolders": "<a>Теки бібліотеки</a>: кожна тека має власний набір якості, який отримує кожен новий тайтл у ній.",
-	"settings.pickRules.whereDefaults": "<a>Типові для фільмів і серіалів</a>: правила, які отримує новий фільм чи серіал.",
+	"settings.pickRules.whereDefaults": "<a>Типові для нових назв</a>: правила, які отримує новий фільм чи серіал.",
 	"settings.pickRules.whereRequests": "<a>Правила запитів</a>: правила, які отримують схвалені запити.",
 	"settings.pickRules.whereLists": "<a>Зовнішні списки</a>: правила, які отримують тайтли зі списку.",
 	"settings.pickRules.whereTitle": "Сторінка тайтла — лише для цього тайтла",

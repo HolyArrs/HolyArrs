@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "টরেন্ট",
 	"settings.downloaders.preferNone": "কোনো পছন্দ নেই",
 	"settings.downloaders.waitOther": "অন্য ধরনের জন্য অপেক্ষা",
-	"settings.downloaders.waitOtherHint": "অন্য ধরনের রিলিজ কত মিনিট অপেক্ষা করবে, যাতে আপনার পছন্দের ধরনের একটি আগে আসতে পারে। নিজস্ব অপেক্ষা থাকা বাছাই নিয়মগুলো সেটিই রাখে।",
-	"settings.downloaders.waitTitle": "নেওয়ার আগে অপেক্ষা",
+	"settings.downloaders.waitOtherHint": "অন্য ধরনের রিলিজ কত মিনিট অপেক্ষা করবে, যাতে আপনার পছন্দের ধরনের একটি আগে আসতে পারে। নিজস্ব অপেক্ষা থাকা কোয়ালিটি সেটগুলো সেটিই রাখে।",
+	"settings.downloaders.waitTitle": "ডাউনলোডের আগে অপেক্ষা",
 	"settings.downloaders.outsideJobs": "অন্য অ্যাপের পাঠানো কাজ দেখান",
 	"settings.downloaders.downloadingOff": "ডাউনলোড বন্ধ। নতুন কিছু শুরু হবে না।",
 	"settings.downloaders.completed": "সম্পন্ন ডাউনলোড",
 	"settings.downloaders.completedRemove": "এটি সরান",
 	"settings.downloaders.completedHide": "সিড চালিয়ে যান, HolyArrs থেকে লুকান",
 	"settings.downloaders.completedKeep": "রাখুন এবং দেখাতে থাকুন",
-	"settings.downloaders.folderPaths": "ফোল্ডারের পাথ",
+	"settings.downloaders.folderPaths": "পাথ ম্যাপিং",
 	"settings.downloaders.colTheirs": "{app} যা দেখে",
 	"settings.downloaders.colOurs": "HolyArrs যা দেখে"
 }

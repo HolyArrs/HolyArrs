@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs to'xtamoqda.",
 	"settings.danger.couldnt": "Bajarib bo'lmadi: {action}",
-	"settings.danger.title": "Xavfli hudud",
+	"settings.danger.title": "Qayta ishga tushirish va o'chirish",
 	"settings.danger.ownerOnly": "Faqat egasi va adminlar",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ha, {action}",

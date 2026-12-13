@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "تورنت",
 	"settings.downloaders.preferNone": "بدون ترجیح",
 	"settings.downloaders.waitOther": "منتظر نوع دیگر بمان",
-	"settings.downloaders.waitOtherHint": "دقیقه‌هایی که انتشاری از نوع دیگر صبر می‌کند تا یکی از نوع دلخواه شما اول پیدا شود. قوانین انتخابی که انتظار خودشان را دارند همان را نگه می‌دارند.",
-	"settings.downloaders.waitTitle": "انتظار پیش از برداشتن",
+	"settings.downloaders.waitOtherHint": "دقیقه‌هایی که انتشاری از نوع دیگر صبر می‌کند تا یکی از نوع دلخواه شما اول پیدا شود. مجموعه‌های کیفیتی که انتظار خودشان را دارند همان را نگه می‌دارند.",
+	"settings.downloaders.waitTitle": "انتظار پیش از دانلود",
 	"settings.downloaders.outsideJobs": "نمایش کارهایی که برنامه‌های دیگر فرستاده‌اند",
 	"settings.downloaders.downloadingOff": "دانلود خاموش است. چیز تازه‌ای شروع نمی‌شود.",
 	"settings.downloaders.completed": "دانلودهای تکمیل‌شده",
 	"settings.downloaders.completedRemove": "حذفش کن",
 	"settings.downloaders.completedHide": "به سید دادن ادامه بده، از HolyArrs پنهان کن",
 	"settings.downloaders.completedKeep": "نگهش دار و همچنان نشانش بده",
-	"settings.downloaders.folderPaths": "مسیر پوشه‌ها",
+	"settings.downloaders.folderPaths": "نگاشت مسیر",
 	"settings.downloaders.colTheirs": "آنچه {app} می‌بیند",
 	"settings.downloaders.colOurs": "آنچه HolyArrs می‌بیند"
 }

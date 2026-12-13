@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs duruyor.",
 	"settings.danger.couldnt": "Yapılamadı: {action}",
-	"settings.danger.title": "Tehlikeli bölge",
+	"settings.danger.title": "Yeniden Başlat ve Kapat",
 	"settings.danger.ownerOnly": "Yalnızca sahip ve yöneticiler",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Evet, {action}",

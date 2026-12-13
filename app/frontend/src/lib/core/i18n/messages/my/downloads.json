@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "{app} ထဲတွင် ရှိနေဆဲ",
 	"downloads.dp.openDownloaders": "Downloader များ ဖွင့်ရန်",
 	"downloads.ot.fromOldApps": "အက်ပ်ဟောင်းများမှ ({n})",
-	"downloads.ot.importAgain": "၎င်းတို့၏ စစ်ဆေးချက်များ အပ်ဒိတ်ရန် ပြန်ထည့်သွင်းပါ၊ အမှတ်များကို Pick rule တွင် ပြောင်းနိုင်သည်",
+	"downloads.ot.importAgain": "၎င်းတို့၏ စစ်ဆေးချက်များ အပ်ဒိတ်ရန် ပြန်ထည့်သွင်းပါ၊ အမှတ်များကို အရည်အသွေး တွင် ပြောင်းနိုင်သည်",
 	"downloads.ot.fromApp": "{app} မှ",
 	"downloads.ot.kindEdition": "ထုတ်ဝေမှု",
 	"downloads.ot.kindLanguage": "ဘာသာစကား",

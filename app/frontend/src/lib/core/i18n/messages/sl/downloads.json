@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Še v {app}",
 	"downloads.dp.openDownloaders": "Odpri prenašalnike",
 	"downloads.ot.fromOldApps": "Iz starih aplikacij ({n})",
-	"downloads.ot.importAgain": "Znova uvozi, da posodobiš njihove teste; njihove točke lahko spremeniš v Pravilih izbire",
+	"downloads.ot.importAgain": "Znova uvozi, da posodobiš njihove teste; njihove točke lahko spremeniš v Kakovost",
 	"downloads.ot.fromApp": "Iz {app}",
 	"downloads.ot.kindEdition": "izdaja filma",
 	"downloads.ot.kindLanguage": "jezik",

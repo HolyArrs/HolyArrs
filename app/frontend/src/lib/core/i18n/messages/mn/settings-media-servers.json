@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Таны Plex серверүүд",
 	"settings.mediaServers.plexAddress": "Ашиглах хаяг",
 	"settings.mediaServers.plexRelay": "relay, удаан",
-	"settings.mediaServers.plexNotLinked": "Серверүүдээсээ сонгохын тулд Тохиргоо > Нэвтрэлт хэсэгт Plex бүртгэлээ холбоно уу.",
+	"settings.mediaServers.plexNotLinked": "Серверүүдээсээ сонгохын тулд Тохиргоо › Нэвтрэлт ба аюулгүй байдал хэсэгт Plex бүртгэлээ холбоно уу.",
 	"settings.mediaServers.plexUsesSignIn": "Таны Plex нэвтрэлтийг ашигладаг тул токен шаардлагагүй.",
 	"settings.mediaServers.pluginLabel": "Плагин",
 	"settings.mediaServers.pluginPick": "Плагин сонгох",

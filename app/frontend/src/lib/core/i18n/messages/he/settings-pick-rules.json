@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "הסרה",
 	"settings.pickRules.where": "איפה נבחרת האיכות",
 	"settings.pickRules.whereFolders": "<a>תיקיות ספרייה</a>: לכל תיקייה יש ערכת איכות משלה, שכל כותר חדש בה מקבל.",
-	"settings.pickRules.whereDefaults": "<a>ברירות מחדל לסרטים וסדרות</a>: הכללים שסרט או סדרה חדשים מקבלים.",
+	"settings.pickRules.whereDefaults": "<a>ברירות מחדל לכותרים חדשים</a>: הכללים שסרט או סדרה חדשים מקבלים.",
 	"settings.pickRules.whereRequests": "<a>כללי בקשות</a>: הכללים שבקשות מאושרות מקבלות.",
 	"settings.pickRules.whereLists": "<a>רשימות חיצוניות</a>: הכללים שכותרים מרשימה מקבלים.",
 	"settings.pickRules.whereTitle": "העמוד של הכותר, עבור אותו כותר בלבד",

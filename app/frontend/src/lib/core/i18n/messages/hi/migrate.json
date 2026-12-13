@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "फिर कोशिश हो रही है",
 	"migrate.moveProgress": "इंपोर्ट की प्रगति",
 	"migrate.youCanLeaveThis": "आप यह पेज छोड़ सकते हैं। इंपोर्ट चलता रहेगा।",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs सेफ़ मोड में शुरू हुआ। इंपोर्ट या वापस करने के लिए इसे सामान्य तरह से दोबारा चालू करें। <a>डेंजर ज़ोन</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs सेफ़ मोड में शुरू हुआ। इंपोर्ट या वापस करने के लिए इसे सामान्य तरह से दोबारा चालू करें। <a>रीस्टार्ट और शट डाउन</a>",
 	"migrate.sourcesAndDownloadersArrive": "सोर्स और डाउनलोडर रुके हुए आते हैं। जब तक आप \"लोकल नेटवर्क तक पहुंचने दें\" चालू नहीं करते, वे आपके घर के नेटवर्क तक नहीं पहुंच सकते।",
 	"migrate.keyOrPasswordTo": "बाद में दोबारा लिखने के लिए {n} कुंजी या पासवर्ड",
 	"migrate.keysAndPasswordsTo": "बाद में दोबारा लिखने के लिए {n} कुंजियां और पासवर्ड",

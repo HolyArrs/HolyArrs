@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "försöker igen",
 	"migrate.moveProgress": "Importförlopp",
 	"migrate.youCanLeaveThis": "Du kan lämna den här sidan. Importen fortsätter.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs startade i felsäkert läge. Starta om det normalt för att importera eller ångra. <a>Farozon</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs startade i felsäkert läge. Starta om det normalt för att importera eller ångra. <a>Starta om och stäng av</a>",
 	"migrate.sourcesAndDownloadersArrive": "Källor och Nedladdare kommer pausade. De når inte ditt hemmanätverk förrän du slår på Får nå det lokala nätverket.",
 	"migrate.keyOrPasswordTo": "{n} nyckel eller lösenord att skriva in igen efteråt",
 	"migrate.keysAndPasswordsTo": "{n} nycklar och lösenord att skriva in igen efteråt",

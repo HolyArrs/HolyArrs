@@ -73,7 +73,7 @@
   "accounts.signin.selected": "Vybrané. Skopírujete stlačením Ctrl+C.",
   "accounts.signin.cant": "Nemôžete sa prihlásiť?",
   "accounts.signin.useServer": "Tento server používate",
-  "accounts.signin.askOwner": "Požiadajte vlastníka. V Nastaveniach › Používatelia vám môže dať nové heslo.",
+	"accounts.signin.askOwner": "Požiadajte vlastníka. V Nastaveniach › Používatelia a roly vám môže dať nové heslo.",
   "accounts.signin.runServer": "Tento server prevádzkujete",
   "accounts.signin.runThis": "Spustite toto tam, kde beží HolyArrs:",
   "accounts.signin.copied": "Skopírované",

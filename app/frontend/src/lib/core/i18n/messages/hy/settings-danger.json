@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs-ը կանգ է առնում։",
 	"settings.danger.couldnt": "Չհաջողվեց՝ {action}",
-	"settings.danger.title": "Վտանգավոր գոտի",
+	"settings.danger.title": "Վերագործարկում և անջատում",
 	"settings.danger.ownerOnly": "Միայն տիրոջ և ադմինների համար",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Այո, {action}",

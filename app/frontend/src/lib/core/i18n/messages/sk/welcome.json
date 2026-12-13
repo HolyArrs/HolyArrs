@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Pridať priečinok",
 	"welcome.folders.remove": "Odstrániť {path}",
 	"welcome.folders.addPart": "Zapnúť a pridať priečinok",
-	"welcome.folders.inUse": "V tomto priečinku už sú importované tituly, preto ho počas nastavenia nemožno odstrániť. Neskôr ich môžete presunúť v Nastavenia › Priečinky Knižnice.",
+	"welcome.folders.inUse": "V tomto priečinku už sú importované tituly, preto ho počas nastavenia nemožno odstrániť. Neskôr ich môžete presunúť v Nastavenia › Knižnice.",
 	"welcome.choose.nIndexers": "Indexerov: {n}",
 	"welcome.skipSetup": "Zatiaľ preskočiť nastavenie",
 	"welcome.finishSetup": "Dokončiť nastavenie",

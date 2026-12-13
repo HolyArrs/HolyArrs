@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs тоқтап жатыр.",
 	"settings.danger.couldnt": "Мүмкін болмады: {action}",
-	"settings.danger.title": "Қауіпті аймақ",
+	"settings.danger.title": "Қайта іске қосу және өшіру",
 	"settings.danger.ownerOnly": "Тек иесі мен әкімшілер",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Иә, {action}",

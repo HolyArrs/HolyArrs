@@ -184,7 +184,7 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Καμία προτίμηση",
 	"settings.downloaders.waitOther": "Αναμονή για το άλλο είδος",
-	"settings.downloaders.waitOtherHint": "Λεπτά που περιμένει μια κυκλοφορία του άλλου είδους, ώστε να εμφανιστεί πρώτα μία του είδους που προτιμάς. Οι κανόνες επιλογής με δική τους αναμονή την κρατούν.",
+	"settings.downloaders.waitOtherHint": "Λεπτά που περιμένει μια κυκλοφορία του άλλου είδους, ώστε να εμφανιστεί πρώτα μία του είδους που προτιμάς. Τα σύνολα ποιότητας με δική τους αναμονή την κρατούν.",
 	"settings.downloaders.waitTitle": "Αναμονή πριν τη λήψη",
 	"settings.downloaders.outsideJobs": "Εμφάνιση εργασιών από άλλες εφαρμογές",
 	"settings.downloaders.downloadingOff": "Οι λήψεις είναι απενεργοποιημένες. Τίποτα νέο δεν θα ξεκινήσει.",
@@ -192,7 +192,7 @@
 	"settings.downloaders.completedRemove": "Αφαίρεσέ το",
 	"settings.downloaders.completedHide": "Συνέχισε το seeding, κρύψ' το από το HolyArrs",
 	"settings.downloaders.completedKeep": "Κράτα το και συνέχισε να το δείχνεις",
-	"settings.downloaders.folderPaths": "Διαδρομές φακέλων",
+	"settings.downloaders.folderPaths": "Αντιστοίχιση διαδρομών",
 	"settings.downloaders.colTheirs": "Τι βλέπει το {app}",
 	"settings.downloaders.colOurs": "Τι βλέπει το HolyArrs"
 }

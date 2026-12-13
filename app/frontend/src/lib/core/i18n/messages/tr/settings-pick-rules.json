@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Kaldır",
 	"settings.pickRules.where": "Kalite nerede seçilir",
 	"settings.pickRules.whereFolders": "<a>Kütüphane klasörleri</a>: her klasörün kendi kalite seti vardır, oradaki her yeni başlık onu alır.",
-	"settings.pickRules.whereDefaults": "<a>Film ve dizi varsayılanları</a>: yeni bir film ya da dizinin aldığı kurallar.",
+	"settings.pickRules.whereDefaults": "<a>Yeni yapımlar için varsayılanlar</a>: yeni bir film ya da dizinin aldığı kurallar.",
 	"settings.pickRules.whereRequests": "<a>İstek kuralları</a>: onaylanan isteklerin aldığı kurallar.",
 	"settings.pickRules.whereLists": "<a>Dış listeler</a>: bir listeden gelen başlıkların aldığı kurallar.",
 	"settings.pickRules.whereTitle": "Bir başlığın sayfası, yalnızca o başlık için",

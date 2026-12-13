@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "አቃፊ ጨምር",
 	"welcome.folders.remove": "{path}ን አስወግድ",
 	"welcome.folders.addPart": "አብራ እና አቃፊ ጨምር",
-	"welcome.folders.inUse": "ይህ አቃፊ አስቀድሞ የገቡ ርዕሶችን ይዟል፣ ስለዚህ በማዋቀር ጊዜ ሊወገድ አይችልም። በኋላ በቅንብሮች › የቤተ መጻሕፍት አቃፊዎች ውስጥ ልታንቀሳቅሳቸው ትችላለህ።",
+	"welcome.folders.inUse": "ይህ አቃፊ አስቀድሞ የገቡ ርዕሶችን ይዟል፣ ስለዚህ በማዋቀር ጊዜ ሊወገድ አይችልም። በኋላ በቅንብሮች › ስብስቦች ውስጥ ልታንቀሳቅሳቸው ትችላለህ።",
 	"welcome.choose.nIndexers": "{n} ኢንዴክሰሮች",
 	"welcome.skipSetup": "ማዋቀሩን ለአሁን ዝለል",
 	"welcome.finishSetup": "ማዋቀሩን ጨርስ",

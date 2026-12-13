@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Νέες σεζόν",
 	"shows.versions.newSeasonsGo": "Λήψη επεισοδίων που λείπουν",
 	"shows.versions.newSeasonsSearching": "Αναζήτηση επεισοδίων που λείπουν από {name}",
-	"shows.versions.newSeasonsNoFolder": "Πρόσθεσε πρώτα άλλον φάκελο σειρών όπου μπορεί να γράφει το HolyArrs (Ρυθμίσεις > Φάκελοι βιβλιοθήκης).",
+	"shows.versions.newSeasonsNoFolder": "Πρόσθεσε πρώτα άλλον φάκελο σειρών όπου μπορεί να γράφει το HolyArrs (Ρυθμίσεις › Βιβλιοθήκες).",
 	"shows.sheet.noSubs": "Χωρίς υπότιτλους",
 	"shows.sheet.default": "Προεπιλογή",
 	"shows.sheet.noneSet": "{head} · δεν έχει οριστεί τίποτα",

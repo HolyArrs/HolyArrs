@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Mga bagong season",
 	"shows.versions.newSeasonsGo": "Kunin ang mga kulang na episode",
 	"shows.versions.newSeasonsSearching": "Hinahanap ang mga kulang na episode ng {name}",
-	"shows.versions.newSeasonsNoFolder": "Magdagdag muna ng ibang show folder na puwedeng sulatan ng HolyArrs (Settings > Library folders).",
+	"shows.versions.newSeasonsNoFolder": "Magdagdag muna ng ibang show folder na puwedeng sulatan ng HolyArrs (Mga Setting › Mga Library).",
 	"shows.sheet.noSubs": "Walang subtitle",
 	"shows.sheet.default": "Default",
 	"shows.sheet.noneSet": "{head} · wala pang naitakda",

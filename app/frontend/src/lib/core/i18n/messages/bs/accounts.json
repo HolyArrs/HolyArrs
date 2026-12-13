@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Odabrano. Pritisni Ctrl+C za kopiranje.",
 	"accounts.signin.cant": "Ne možeš se prijaviti?",
 	"accounts.signin.useServer": "Koristiš ovaj server",
-	"accounts.signin.askOwner": "Pitaj vlasnika. Može ti dati novu lozinku u Postavke › Korisnici.",
+	"accounts.signin.askOwner": "Pitaj vlasnika. Može ti dati novu lozinku u Postavke › Korisnici i uloge.",
 	"accounts.signin.runServer": "Ti pokrećeš ovaj server",
 	"accounts.signin.runThis": "Pokreni ovo gdje radi HolyArrs:",
 	"accounts.signin.copied": "Kopirano",

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "prøver igjen",
 	"migrate.moveProgress": "Importfremdrift",
 	"migrate.youCanLeaveThis": "Du kan forlate denne siden. Importen fortsetter.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs startet i sikkermodus. Start den på nytt på vanlig måte for å importere eller angre. <a>Faresonen</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs startet i sikkermodus. Start den på nytt på vanlig måte for å importere eller angre. <a>Start på nytt og slå av</a>",
 	"migrate.sourcesAndDownloadersArrive": "Kilder og nedlastere kommer på pause. De kan ikke nå hjemmenettverket ditt før du slår på Kan nå det lokale nettverket.",
 	"migrate.keyOrPasswordTo": "{n} nøkkel eller passord å skrive inn igjen etterpå",
 	"migrate.keysAndPasswordsTo": "{n} nøkler og passord å skrive inn igjen etterpå",

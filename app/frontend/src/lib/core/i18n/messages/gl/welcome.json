@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Engadir cartafol",
 	"welcome.folders.remove": "Quitar {path}",
 	"welcome.folders.addPart": "Activar e engadir un cartafol",
-	"welcome.folders.inUse": "Este cartafol xa ten títulos importados, así que non se pode quitar durante a configuración. Podes movelos despois en Axustes › Cartafoles da biblioteca.",
+	"welcome.folders.inUse": "Este cartafol xa ten títulos importados, así que non se pode quitar durante a configuración. Podes movelos despois en Axustes › Bibliotecas.",
 	"welcome.choose.nIndexers": "{n} indexadores",
 	"welcome.skipSetup": "Omitir a configuración por agora",
 	"welcome.finishSetup": "Rematar a configuración",

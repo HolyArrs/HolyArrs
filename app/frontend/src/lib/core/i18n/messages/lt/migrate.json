@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "bandoma dar kartą",
 	"migrate.moveProgress": "Importo eiga",
 	"migrate.youCanLeaveThis": "Galite palikti šį puslapį. Importas tęsiasi.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs paleistas saugiuoju režimu. Paleiskite jį iš naujo įprastai, kad importuotumėte ar atšauktumėte. <a>Pavojinga zona</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs paleistas saugiuoju režimu. Paleiskite jį iš naujo įprastai, kad importuotumėte ar atšauktumėte. <a>Paleidimas iš naujo ir išjungimas</a>",
 	"migrate.sourcesAndDownloadersArrive": "Šaltiniai ir Atsisiuntėjai atkeliauja pristabdyti. Jie nepasieks jūsų namų tinklo, kol neįjungsite Gali pasiekti vietinį tinklą.",
 	"migrate.keyOrPasswordTo": "{n} raktą ar slaptažodį reikės įvesti vėliau",
 	"migrate.keysAndPasswordsTo": "Raktų ir slaptažodžių, kuriuos reikės įvesti vėliau: {n}",

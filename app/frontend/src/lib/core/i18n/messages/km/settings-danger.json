@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs កំពុងបញ្ឈប់។",
 	"settings.danger.couldnt": "មិនអាច {action} បាន",
-	"settings.danger.title": "តំបន់គ្រោះថ្នាក់",
+	"settings.danger.title": "ចាប់ផ្ដើមឡើងវិញ និងបិទ",
 	"settings.danger.ownerOnly": "សម្រាប់តែម្ចាស់ និងអ្នកគ្រប់គ្រង",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "បាទ/ចាស {action}",

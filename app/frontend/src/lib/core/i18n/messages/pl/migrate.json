@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "próbuję ponownie",
 	"migrate.moveProgress": "Postęp importu",
 	"migrate.youCanLeaveThis": "Możesz opuścić tę stronę. Import trwa dalej.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs uruchomił się w trybie awaryjnym. Uruchom go normalnie, aby importować lub cofnąć. <a>Strefa zagrożenia</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs uruchomił się w trybie awaryjnym. Uruchom go normalnie, aby importować lub cofnąć. <a>Restart i wyłączenie</a>",
 	"migrate.sourcesAndDownloadersArrive": "Źródła i Downloadery pojawiają się wstrzymane. Nie sięgną do twojej sieci domowej, dopóki nie włączysz Dostępu do sieci lokalnej.",
 	"migrate.keyOrPasswordTo": "{n} klucz lub hasło do ponownego wpisania potem",
 	"migrate.keysAndPasswordsTo": "Kluczy i haseł do ponownego wpisania potem: {n}",

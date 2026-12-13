@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Adicionar pasta",
 	"welcome.folders.remove": "Remover {path}",
 	"welcome.folders.addPart": "Ativar e adicionar uma pasta",
-	"welcome.folders.inUse": "Esta pasta já tem títulos importados, por isso não pode ser removida durante a configuração. Pode movê-los mais tarde em Definições › Pastas da Biblioteca.",
+	"welcome.folders.inUse": "Esta pasta já tem títulos importados, por isso não pode ser removida durante a configuração. Pode movê-los mais tarde em Definições › Bibliotecas.",
 	"welcome.choose.nIndexers": "{n} indexadores",
 	"welcome.skipSetup": "Saltar a configuração por enquanto",
 	"welcome.finishSetup": "Concluir a configuração",

@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "ยังอยู่ใน {app}",
 	"downloads.dp.openDownloaders": "เปิดตัวดาวน์โหลด",
 	"downloads.ot.fromOldApps": "จากแอปเก่า ({n})",
-	"downloads.ot.importAgain": "นำเข้าอีกครั้งเพื่ออัปเดตการทดสอบ ส่วนคะแนนเปลี่ยนได้ในกฎการเลือกแต่ละชุด",
+	"downloads.ot.importAgain": "นำเข้าอีกครั้งเพื่ออัปเดตการทดสอบ คะแนนเปลี่ยนได้ใน คุณภาพ",
 	"downloads.ot.fromApp": "จาก {app}",
 	"downloads.ot.kindEdition": "ฉบับ",
 	"downloads.ot.kindLanguage": "ภาษา",

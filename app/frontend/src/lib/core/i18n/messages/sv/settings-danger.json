@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs stoppas.",
 	"settings.danger.couldnt": "Det gick inte att {action}",
-	"settings.danger.title": "Farozon",
+	"settings.danger.title": "Starta om och stäng av",
 	"settings.danger.ownerOnly": "Bara ägare och admins",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Ja, {action}",

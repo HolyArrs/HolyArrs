@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "ทอร์เรนต์",
 	"settings.downloaders.preferNone": "ไม่มีที่ชอบ",
 	"settings.downloaders.waitOther": "รอแบบอื่น",
-	"settings.downloaders.waitOtherHint": "จำนวนนาทีที่รีลีสแบบอื่นรอ เพื่อให้รีลีสแบบที่คุณชอบมีโอกาสปรากฏก่อน กฎการเลือกที่มีเวลารอของตัวเองจะใช้ค่านั้น",
-	"settings.downloaders.waitTitle": "รอก่อนดึง",
+	"settings.downloaders.waitOtherHint": "จำนวนนาทีที่รีลีสอีกประเภทรอ เพื่อให้รีลีสประเภทที่คุณชอบมาก่อน ชุดคุณภาพที่มีเวลารอของตัวเองจะใช้ค่านั้น",
+	"settings.downloaders.waitTitle": "รอก่อนดาวน์โหลด",
 	"settings.downloaders.outsideJobs": "แสดงงานที่แอปอื่นส่งมา",
 	"settings.downloaders.downloadingOff": "ปิดการดาวน์โหลดอยู่ จะไม่มีอะไรใหม่เริ่ม",
 	"settings.downloaders.completed": "ดาวน์โหลดที่เสร็จแล้ว",
 	"settings.downloaders.completedRemove": "ลบออก",
 	"settings.downloaders.completedHide": "ซีดต่อ แต่ซ่อนจาก HolyArrs",
 	"settings.downloaders.completedKeep": "เก็บไว้และแสดงต่อ",
-	"settings.downloaders.folderPaths": "พาธโฟลเดอร์",
+	"settings.downloaders.folderPaths": "การจับคู่พาธ",
 	"settings.downloaders.colTheirs": "สิ่งที่ {app} เห็น",
 	"settings.downloaders.colOurs": "สิ่งที่ HolyArrs เห็น"
 }

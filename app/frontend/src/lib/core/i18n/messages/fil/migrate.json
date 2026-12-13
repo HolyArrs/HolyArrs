@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "sinusubukan ulit",
 	"migrate.moveProgress": "Progress ng import",
 	"migrate.youCanLeaveThis": "Puwede kang umalis sa pahinang ito. Magpapatuloy ang import.",
-	"migrate.holyarrsStartedInSafe2": "Nagsimula ang HolyArrs sa safe mode. I-restart ito nang normal para mag-import o mag-undo. <a>Danger zone</a>",
+	"migrate.holyarrsStartedInSafe2": "Nagsimula ang HolyArrs sa safe mode. I-restart ito nang normal para mag-import o mag-undo. <a>I-restart at I-shut Down</a>",
 	"migrate.sourcesAndDownloadersArrive": "Naka-pause pagdating ang mga Source at Downloader. Hindi nila maaabot ang home network mo hangga't hindi mo ino-on ang Abutin ang local network.",
 	"migrate.keyOrPasswordTo": "{n} key o password na ita-type ulit pagkatapos",
 	"migrate.keysAndPasswordsTo": "{n} key at password na ita-type ulit pagkatapos",

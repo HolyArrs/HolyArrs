@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "ਚੁਣਿਆ ਗਿਆ। ਕਾਪੀ ਕਰਨ ਲਈ Ctrl+C ਦਬਾਓ।",
 	"accounts.signin.cant": "ਸਾਈਨ ਇਨ ਨਹੀਂ ਹੋ ਰਿਹਾ?",
 	"accounts.signin.useServer": "ਤੁਸੀਂ ਇਹ ਸਰਵਰ ਵਰਤਦੇ ਹੋ",
-	"accounts.signin.askOwner": "ਮਾਲਕ ਨੂੰ ਪੁੱਛੋ। ਉਹ ਤੁਹਾਨੂੰ ਸੈਟਿੰਗਾਂ › ਯੂਜ਼ਰ ਵਿੱਚ ਨਵਾਂ ਪਾਸਵਰਡ ਦੇ ਸਕਦੇ ਹਨ।",
+	"accounts.signin.askOwner": "ਮਾਲਕ ਨੂੰ ਪੁੱਛੋ। ਉਹ ਤੁਹਾਨੂੰ ਸੈਟਿੰਗਾਂ › ਯੂਜ਼ਰ ਅਤੇ ਭੂਮਿਕਾਵਾਂ ਵਿੱਚ ਨਵਾਂ ਪਾਸਵਰਡ ਦੇ ਸਕਦੇ ਹਨ।",
 	"accounts.signin.runServer": "ਤੁਸੀਂ ਇਹ ਸਰਵਰ ਚਲਾਉਂਦੇ ਹੋ",
 	"accounts.signin.runThis": "ਇਹ ਉੱਥੇ ਚਲਾਓ ਜਿੱਥੇ HolyArrs ਚੱਲਦਾ ਹੈ:",
 	"accounts.signin.copied": "ਕਾਪੀ ਹੋ ਗਿਆ",

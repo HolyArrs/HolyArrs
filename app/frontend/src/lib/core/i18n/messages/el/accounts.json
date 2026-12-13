@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Επιλέχθηκε. Πατήστε Ctrl+C για αντιγραφή.",
 	"accounts.signin.cant": "Δεν μπορείτε να συνδεθείτε;",
 	"accounts.signin.useServer": "Χρησιμοποιείτε αυτόν τον διακομιστή",
-	"accounts.signin.askOwner": "Ρωτήστε τον ιδιοκτήτη. Μπορεί να σας δώσει νέο κωδικό στις Ρυθμίσεις › Χρήστες.",
+	"accounts.signin.askOwner": "Ρωτήστε τον ιδιοκτήτη. Μπορεί να σας δώσει νέο κωδικό στις Ρυθμίσεις › Χρήστες και ρόλοι.",
 	"accounts.signin.runServer": "Εσείς τρέχετε αυτόν τον διακομιστή",
 	"accounts.signin.runThis": "Εκτελέστε αυτό εκεί όπου τρέχει το HolyArrs:",
 	"accounts.signin.copied": "Αντιγράφηκε",

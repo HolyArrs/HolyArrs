@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Vaše servery Plex",
 	"settings.mediaServers.plexAddress": "Adresa k použití",
 	"settings.mediaServers.plexRelay": "relay, pomalé",
-	"settings.mediaServers.plexNotLinked": "Propojte účet Plex v Nastavení > Přihlášení a vyberte ze svých serverů.",
+	"settings.mediaServers.plexNotLinked": "Propojte účet Plex v Nastavení › Přihlášení a zabezpečení a vyberte ze svých serverů.",
 	"settings.mediaServers.plexUsesSignIn": "Používá vaše přihlášení do Plexu, takže token není potřeba.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Vyberte plugin",

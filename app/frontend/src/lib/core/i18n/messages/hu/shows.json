@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Új évadok",
 	"shows.versions.newSeasonsGo": "Hiányzó részek letöltése",
 	"shows.versions.newSeasonsSearching": "{name} hiányzó részeinek keresése",
-	"shows.versions.newSeasonsNoFolder": "Előbb adj hozzá egy másik sorozatmappát, amelybe a HolyArrs írhat (Beállítások > Könyvtármappák).",
+	"shows.versions.newSeasonsNoFolder": "Előbb adj hozzá egy másik sorozatmappát, amelybe a HolyArrs írhat (Beállítások › Médiatár-mappák).",
 	"shows.sheet.noSubs": "Nincs felirat",
 	"shows.sheet.default": "Alapértelmezett",
 	"shows.sheet.noneSet": "{head} · nincs beállítva",

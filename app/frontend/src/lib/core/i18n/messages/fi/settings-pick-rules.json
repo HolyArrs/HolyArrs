@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Poista",
 	"settings.pickRules.where": "Missä laatu valitaan",
 	"settings.pickRules.whereFolders": "<a>Kirjastokansiot</a>: jokaisella kansiolla on oma laatuasetus, jonka kaikki sinne tulevat uudet nimikkeet saavat.",
-	"settings.pickRules.whereDefaults": "<a>Elokuvien ja sarjojen oletukset</a>: säännöt, jotka uusi elokuva tai sarja saa.",
+	"settings.pickRules.whereDefaults": "<a>Uusien nimikkeiden oletukset</a>: säännöt, jotka uusi elokuva tai sarja saa.",
 	"settings.pickRules.whereRequests": "<a>Pyyntösäännöt</a>: säännöt, jotka hyväksytyt pyynnöt saavat.",
 	"settings.pickRules.whereLists": "<a>Ulkoiset listat</a>: säännöt, jotka listalta tulevat nimikkeet saavat.",
 	"settings.pickRules.whereTitle": "Nimikkeen sivu, vain kyseiselle nimikkeelle",

@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Přidat složku",
 	"welcome.folders.remove": "Odebrat {path}",
 	"welcome.folders.addPart": "Zapnout a přidat složku",
-	"welcome.folders.inUse": "V této složce už jsou importované tituly, proto ji během nastavení nelze odebrat. Později je můžete přesunout v Nastavení › Složky knihovny.",
+	"welcome.folders.inUse": "V této složce už jsou importované tituly, proto ji během nastavení nelze odebrat. Později je můžete přesunout v Nastavení › Knihovny.",
 	"welcome.choose.nIndexers": "Indexerů: {n}",
 	"welcome.skipSetup": "Zatím přeskočit nastavení",
 	"welcome.finishSetup": "Dokončit nastavení",

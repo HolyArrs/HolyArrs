@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Afegeix una carpeta",
 	"welcome.folders.remove": "Elimina {path}",
 	"welcome.folders.addPart": "Activa i afegeix una carpeta",
-	"welcome.folders.inUse": "Aquesta carpeta ja té títols importats, així que no es pot eliminar durant la configuració. Els pots moure més endavant a Configuració › Carpetes de la Biblioteca.",
+	"welcome.folders.inUse": "Aquesta carpeta ja té títols importats, així que no es pot eliminar durant la configuració. Els pots moure més endavant a Configuració › Biblioteques.",
 	"welcome.choose.nIndexers": "{n} indexadors",
 	"welcome.skipSetup": "Omet la configuració per ara",
 	"welcome.finishSetup": "Acaba la configuració",

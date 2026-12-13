@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "టోరెంట్",
 	"settings.downloaders.preferNone": "ప్రాధాన్యత లేదు",
 	"settings.downloaders.waitOther": "మరో రకం కోసం వేచి ఉండండి",
-	"settings.downloaders.waitOtherHint": "మరో రకం విడుదల వేచి ఉండే నిమిషాలు, మీరు ఇష్టపడే రకంలోది ముందుగా కనిపించేందుకు. సొంత నిరీక్షణ ఉన్న ఎంపిక నియమాలు దాన్నే ఉంచుతాయి.",
-	"settings.downloaders.waitTitle": "తీసుకునే ముందు వేచి ఉండండి",
+	"settings.downloaders.waitOtherHint": "మీకు నచ్చిన రకం ముందుగా రావడానికి, మరో రకం రిలీజ్ వేచి ఉండే నిమిషాలు. సొంత వేచి ఉండే సమయం ఉన్న నాణ్యత సెట్‌లు దాన్నే ఉంచుకుంటాయి.",
+	"settings.downloaders.waitTitle": "డౌన్‌లోడ్ చేసే ముందు వేచి ఉండు",
 	"settings.downloaders.outsideJobs": "ఇతర యాప్‌లు పంపిన పనులను చూపించు",
 	"settings.downloaders.downloadingOff": "డౌన్‌లోడ్ ఆఫ్‌లో ఉంది. కొత్తది ఏదీ మొదలవదు.",
 	"settings.downloaders.completed": "పూర్తయిన డౌన్‌లోడ్‌లు",
 	"settings.downloaders.completedRemove": "దీన్ని తీసివేయండి",
 	"settings.downloaders.completedHide": "సీడింగ్ కొనసాగించండి, HolyArrs నుండి దాచండి",
 	"settings.downloaders.completedKeep": "ఉంచి, చూపిస్తూ ఉండండి",
-	"settings.downloaders.folderPaths": "ఫోల్డర్ పాత్‌లు",
+	"settings.downloaders.folderPaths": "పాత్ మ్యాపింగ్",
 	"settings.downloaders.colTheirs": "{app} చూసేది",
 	"settings.downloaders.colOurs": "HolyArrs చూసేది"
 }

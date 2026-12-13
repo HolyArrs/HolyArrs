@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Lisa kaust",
 	"welcome.folders.remove": "Eemalda {path}",
 	"welcome.folders.addPart": "Lülita sisse ja lisa kaust",
-	"welcome.folders.inUse": "Selles kaustas on juba imporditud pealkirju, seega ei saa seda seadistamise ajal eemaldada. Saad need hiljem teisaldada jaotises Seaded › Meediakogu kaustad.",
+	"welcome.folders.inUse": "Selles kaustas on juba imporditud pealkirju, seega ei saa seda seadistamise ajal eemaldada. Saad need hiljem teisaldada jaotises Seaded › Meediakogud.",
 	"welcome.choose.nIndexers": "{n} indekseerijat",
 	"welcome.skipSetup": "Jäta seadistamine praegu vahele",
 	"welcome.finishSetup": "Lõpeta seadistamine",

@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "ਫਿਰ ਕੋਸ਼ਿਸ਼ ਕਰ ਰਹੇ ਹਾਂ",
 	"migrate.moveProgress": "ਇੰਪੋਰਟ ਦੀ ਤਰੱਕੀ",
 	"migrate.youCanLeaveThis": "ਤੁਸੀਂ ਇਹ ਪੰਨਾ ਛੱਡ ਸਕਦੇ ਹੋ। ਇੰਪੋਰਟ ਚੱਲਦਾ ਰਹੇਗਾ।",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs ਸੁਰੱਖਿਅਤ ਮੋਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਇਆ। ਇੰਪੋਰਟ ਜਾਂ ਵਾਪਸ ਕਰਨ ਲਈ ਇਸ ਨੂੰ ਆਮ ਵਾਂਗ ਮੁੜ ਚਾਲੂ ਕਰੋ। <a>ਖ਼ਤਰੇ ਵਾਲਾ ਹਿੱਸਾ</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs ਸੁਰੱਖਿਅਤ ਮੋਡ ਵਿੱਚ ਸ਼ੁਰੂ ਹੋਇਆ। ਇੰਪੋਰਟ ਜਾਂ ਵਾਪਸ ਕਰਨ ਲਈ ਇਸ ਨੂੰ ਆਮ ਵਾਂਗ ਮੁੜ ਚਾਲੂ ਕਰੋ। <a>ਮੁੜ ਚਾਲੂ ਅਤੇ ਬੰਦ</a>",
 	"migrate.sourcesAndDownloadersArrive": "ਸਰੋਤ ਅਤੇ ਡਾਊਨਲੋਡਰ ਰੁਕੇ ਹੋਏ ਆਉਂਦੇ ਹਨ। ਜਦੋਂ ਤੱਕ ਤੁਸੀਂ 'ਲੋਕਲ ਨੈੱਟਵਰਕ ਤੱਕ ਪਹੁੰਚ ਸਕਦਾ ਹੈ' ਚਾਲੂ ਨਹੀਂ ਕਰਦੇ, ਉਹ ਤੁਹਾਡੇ ਘਰੇਲੂ ਨੈੱਟਵਰਕ ਤੱਕ ਨਹੀਂ ਪਹੁੰਚ ਸਕਦੇ।",
 	"migrate.keyOrPasswordTo": "ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਲਿਖਣ ਲਈ {n} ਕੁੰਜੀ ਜਾਂ ਪਾਸਵਰਡ",
 	"migrate.keysAndPasswordsTo": "ਬਾਅਦ ਵਿੱਚ ਦੁਬਾਰਾ ਲਿਖਣ ਲਈ {n} ਕੁੰਜੀਆਂ ਅਤੇ ਪਾਸਵਰਡ",

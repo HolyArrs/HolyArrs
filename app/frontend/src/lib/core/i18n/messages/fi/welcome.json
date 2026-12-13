@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Lisää kansio",
 	"welcome.folders.remove": "Poista {path}",
 	"welcome.folders.addPart": "Ota käyttöön ja lisää kansio",
-	"welcome.folders.inUse": "Tässä kansiossa on jo tuotuja nimikkeitä, joten sitä ei voi poistaa asennuksen aikana. Voit siirtää ne myöhemmin kohdassa Asetukset › Kirjastokansiot.",
+	"welcome.folders.inUse": "Tässä kansiossa on jo tuotuja nimikkeitä, joten sitä ei voi poistaa asennuksen aikana. Voit siirtää ne myöhemmin kohdassa Asetukset › Kirjastot.",
 	"welcome.choose.nIndexers": "{n} indeksoijaa",
 	"welcome.skipSetup": "Ohita käyttöönotto toistaiseksi",
 	"welcome.finishSetup": "Viimeistele käyttöönotto",

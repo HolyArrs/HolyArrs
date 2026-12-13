@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Definir palavra-passe e importar",
 	"settings.move.moveItems": "Importar {items}?",
 	"settings.move.from": "De {apps}.",
-	"settings.move.undoLaterEmbedded": "Itens pausados continuam pausados. Pode desfazer depois em Importações anteriores na próxima ecrã, ou após a configuração em Definições › Importar de outras apps.",
+	"settings.move.undoLaterEmbedded": "Itens pausados continuam pausados. Pode desfazer depois em Importações anteriores no próximo ecrã, ou após a configuração em Definições › Importar de outras apps.",
 	"settings.move.undoLaterPage": "Itens pausados continuam pausados. Pode desfazer depois em Importações anteriores nesta página.",
 	"settings.move.undoId": "Desfazer a importação {id}?",
 	"settings.move.undoQuestion": "Desfazer esta importação?",

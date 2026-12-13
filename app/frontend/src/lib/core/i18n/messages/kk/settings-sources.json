@@ -80,7 +80,7 @@
 	"settings.sources.remove": "Жою",
 	"settings.sources.bridge": "Jackett не Prowlarr байланыстыру",
 	"settings.sources.off": "Іздеу өшірулі",
-	"settings.sources.offText": "HolyArrs іздемейді және алмайды. Downloader-ге өзіңіз қосқан жүктеулер бәрібір импортталады.",
+	"settings.sources.offText": "HolyArrs іздемейді және жүктемейді. Downloader-ге өзіңіз қосқан жүктеулер бәрібір импортталады.",
 	"settings.sources.openParts": "Parts ашу",
 	"settings.sources.offState": "Өшірулі",
 	"settings.sources.site": "Кіріктірілген сайт",

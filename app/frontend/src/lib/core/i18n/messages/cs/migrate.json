@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "zkouší se znovu",
 	"migrate.moveProgress": "Průběh importu",
 	"migrate.youCanLeaveThis": "Tuto stránku můžete opustit. Import běží dál.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs se spustil v nouzovém režimu. Pro import nebo vrácení zpět ho restartujte normálně. <a>Nebezpečná zóna</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs se spustil v nouzovém režimu. Pro import nebo vrácení zpět ho restartujte normálně. <a>Restart a vypnutí</a>",
 	"migrate.sourcesAndDownloadersArrive": "Zdroje a Stahovače přijdou pozastavené. K vaší domácí síti se nedostanou, dokud nezapnete Smí dosáhnout na místní síť.",
 	"migrate.keyOrPasswordTo": "{n} klíč nebo heslo k opětovnému zadání potom",
 	"migrate.keysAndPasswordsTo": "Klíčů a hesel k opětovnému zadání potom: {n}",

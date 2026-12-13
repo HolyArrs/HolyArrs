@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Eelistus puudub",
 	"settings.downloaders.waitOther": "Oota teist liiki",
-	"settings.downloaders.waitOtherHint": "Minutid, mida teist liiki väljalase ootab, et eelistatud liigi oma saaks enne ilmuda. Oma ooteajaga valikureeglid jätavad selle alles.",
-	"settings.downloaders.waitTitle": "Oota enne haaramist",
+	"settings.downloaders.waitOtherHint": "Minutid, mida teist liiki väljalase ootab, et eelistatud liigi oma saaks enne ilmuda. Oma ooteajaga kvaliteedikomplektid jätavad selle alles.",
+	"settings.downloaders.waitTitle": "Oota enne allalaadimist",
 	"settings.downloaders.outsideJobs": "Näita teiste rakenduste saadetud töid",
 	"settings.downloaders.downloadingOff": "Allalaadimine on väljas. Midagi uut ei alga.",
 	"settings.downloaders.completed": "Lõpetatud allalaadimised",
 	"settings.downloaders.completedRemove": "Eemalda see",
 	"settings.downloaders.completedHide": "Jätka jagamist, peida HolyArrsist",
 	"settings.downloaders.completedKeep": "Jäta alles ja näita edasi",
-	"settings.downloaders.folderPaths": "Kaustade teed",
+	"settings.downloaders.folderPaths": "Teede vastendus",
 	"settings.downloaders.colTheirs": "Mida {app} näeb",
 	"settings.downloaders.colOurs": "Mida HolyArrs näeb"
 }

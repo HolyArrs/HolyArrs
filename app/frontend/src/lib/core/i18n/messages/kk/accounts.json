@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Таңдалды. Көшіру үшін Ctrl+C басыңыз.",
 	"accounts.signin.cant": "Кіре алмайсыз ба?",
 	"accounts.signin.useServer": "Сіз бұл серверді қолданасыз",
-	"accounts.signin.askOwner": "Иесінен сұраңыз. Ол сізге Settings › Users ішінде жаңа құпиясөз бере алады.",
+	"accounts.signin.askOwner": "Иесінен сұраңыз. Ол сізге Баптаулар › Пайдаланушылар мен рөлдер ішінде жаңа құпиясөз бере алады.",
 	"accounts.signin.runServer": "Сіз бұл серверді басқарасыз",
 	"accounts.signin.runThis": "HolyArrs жұмыс істейтін жерде мұны іске қосыңыз:",
 	"accounts.signin.copied": "Көшірілді",

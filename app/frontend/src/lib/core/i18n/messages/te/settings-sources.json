@@ -80,7 +80,7 @@
 	"settings.sources.remove": "తీసివేయండి",
 	"settings.sources.bridge": "Jackett లేదా Prowlarr లింక్ చేయండి",
 	"settings.sources.off": "శోధన ఆఫ్‌లో ఉంది",
-	"settings.sources.offText": "HolyArrs వెతకదు, తీసుకోదు. మీ డౌన్‌లోడర్‌లో మీరు జోడించిన డౌన్‌లోడ్‌లు ఇంకా దిగుమతి అవుతాయి.",
+	"settings.sources.offText": "HolyArrs వెతకదు, డౌన్‌లోడ్ చేయదు. మీ డౌన్‌లోడర్‌లో మీరు జోడించే డౌన్‌లోడ్‌లు ఇప్పటికీ దిగుమతి అవుతాయి.",
 	"settings.sources.openParts": "భాగాలు తెరువు",
 	"settings.sources.offState": "ఆఫ్",
 	"settings.sources.site": "అంతర్నిర్మిత సైట్",

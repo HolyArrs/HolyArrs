@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Amasizini amasha",
 	"shows.versions.newSeasonsGo": "Thola iziqephu ezishodayo",
 	"shows.versions.newSeasonsSearching": "Kufunwa iziqephu ezishodayo ze-{name}",
-	"shows.versions.newSeasonsNoFolder": "Engeza kuqala enye ifolda yezinhlelo i-HolyArrs engabhala kuyo (Izilungiselelo > Amafolda oMtapo).",
+	"shows.versions.newSeasonsNoFolder": "Engeza kuqala enye ifolda yezinhlelo i-HolyArrs engabhala kuyo (Izilungiselelo › Imitapo).",
 	"shows.sheet.noSubs": "Ayikho imibhalo engezansi",
 	"shows.sheet.default": "Okuzenzakalelayo",
 	"shows.sheet.noneSet": "{head} · akukho okusethiwe",

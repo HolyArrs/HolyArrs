@@ -80,7 +80,7 @@
 	"settings.sources.remove": "ඉවත් කරන්න",
 	"settings.sources.bridge": "Jackett හෝ Prowlarr සම්බන්ධ කරන්න",
 	"settings.sources.off": "සෙවීම අක්‍රියයි",
-	"settings.sources.offText": "HolyArrs සොයන්නේ හෝ ගන්නේ නැත. ඔබේ Downloader හි ඔබ එක් කරන බාගැනීම් තවමත් ආයාත වේ.",
+	"settings.sources.offText": "HolyArrs සොයන්නේ හෝ බාගන්නේ නැත. ඔබේ Downloader හි ඔබ එක් කරන බාගැනීම් තවමත් ආයාත වේ.",
 	"settings.sources.openParts": "Parts විවෘත කරන්න",
 	"settings.sources.offState": "අක්‍රිය",
 	"settings.sources.site": "බිල්ට්-ඉන් අඩවිය",

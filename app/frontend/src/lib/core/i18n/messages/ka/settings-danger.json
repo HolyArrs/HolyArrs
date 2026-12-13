@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs ჩერდება.",
 	"settings.danger.couldnt": "ვერ მოხერხდა: {action}",
-	"settings.danger.title": "საშიში ზონა",
+	"settings.danger.title": "გადატვირთვა და გამორთვა",
 	"settings.danger.ownerOnly": "მხოლოდ მფლობელი და ადმინები",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "დიახ, {action}",

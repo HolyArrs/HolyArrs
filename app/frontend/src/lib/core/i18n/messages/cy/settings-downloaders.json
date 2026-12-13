@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Dim ffafriaeth",
 	"settings.downloaders.waitOther": "Aros am y math arall",
-	"settings.downloaders.waitOtherHint": "Munudau mae rhyddhad o'r math arall yn aros, fel y gall un o'r math rydych chi'n ei ffafrio ymddangos yn gyntaf. Mae rheolau dewis sydd â'u haros eu hunain yn ei gadw.",
-	"settings.downloaders.waitTitle": "Aros cyn cydio",
+	"settings.downloaders.waitOtherHint": "Munudau mae rhyddhad o'r math arall yn aros, fel y gall un o'r math rydych chi'n ei ffafrio ymddangos yn gyntaf. Mae setiau ansawdd sydd â'u haros eu hunain yn ei gadw.",
+	"settings.downloaders.waitTitle": "Aros cyn lawrlwytho",
 	"settings.downloaders.outsideJobs": "Dangos swyddi a anfonwyd gan apiau eraill",
 	"settings.downloaders.downloadingOff": "Mae lawrlwytho i ffwrdd. Fydd dim byd newydd yn dechrau.",
 	"settings.downloaders.completed": "Lawrlwythiadau wedi'u cwblhau",
 	"settings.downloaders.completedRemove": "Ei dynnu",
 	"settings.downloaders.completedHide": "Dal i hadu, cuddio rhag HolyArrs",
 	"settings.downloaders.completedKeep": "Ei gadw a dal i'w ddangos",
-	"settings.downloaders.folderPaths": "Llwybrau ffolderi",
+	"settings.downloaders.folderPaths": "Mapio llwybrau",
 	"settings.downloaders.colTheirs": "Beth mae {app} yn ei weld",
 	"settings.downloaders.colOurs": "Beth mae HolyArrs yn ei weld"
 }

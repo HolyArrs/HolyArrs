@@ -80,7 +80,7 @@
 	"settings.sources.remove": "Ondoa",
 	"settings.sources.bridge": "Unganisha Jackett au Prowlarr",
 	"settings.sources.off": "Utafutaji umezimwa",
-	"settings.sources.offText": "HolyArrs haitafuti wala kunyakua. Vipakuliwa unavyoongeza kwenye kipakuzi chako bado vinaingizwa.",
+	"settings.sources.offText": "HolyArrs haitafuti wala kupakua. Vipakuliwa unavyoongeza kwenye kipakuzi chako bado vinaingizwa.",
 	"settings.sources.openParts": "Fungua Sehemu",
 	"settings.sources.offState": "Imezimwa",
 	"settings.sources.site": "Tovuti iliyojengwa ndani",

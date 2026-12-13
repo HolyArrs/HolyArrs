@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "ટોરેન્ટ",
 	"settings.downloaders.preferNone": "કોઈ પસંદગી નથી",
 	"settings.downloaders.waitOther": "બીજા પ્રકારની રાહ જુઓ",
-	"settings.downloaders.waitOtherHint": "બીજા પ્રકારની રિલીઝ કેટલી મિનિટ રાહ જુએ, જેથી તમારી પસંદગીના પ્રકારની રિલીઝ પહેલાં આવી શકે. પોતાની રાહ ધરાવતા પસંદગી નિયમો તે જ રાખે છે.",
-	"settings.downloaders.waitTitle": "લેતાં પહેલાં રાહ જુઓ",
+	"settings.downloaders.waitOtherHint": "બીજા પ્રકારની રિલીઝ કેટલી મિનિટ રાહ જુએ, જેથી તમારી પસંદગીના પ્રકારની રિલીઝ પહેલાં આવી શકે. પોતાની રાહ ધરાવતા ગુણવત્તા સેટ તે જ રાખે છે.",
+	"settings.downloaders.waitTitle": "ડાઉનલોડ કરતાં પહેલાં રાહ જુઓ",
 	"settings.downloaders.outsideJobs": "બીજી ઍપે મોકલેલાં કામ બતાવો",
 	"settings.downloaders.downloadingOff": "ડાઉનલોડ બંધ છે. કંઈ નવું શરૂ નહીં થાય.",
 	"settings.downloaders.completed": "પૂર્ણ થયેલા ડાઉનલોડ",
 	"settings.downloaders.completedRemove": "તેને દૂર કરો",
 	"settings.downloaders.completedHide": "સીડિંગ ચાલુ રાખો, HolyArrsથી છુપાવો",
 	"settings.downloaders.completedKeep": "રાખો અને બતાવતા રહો",
-	"settings.downloaders.folderPaths": "ફોલ્ડર પાથ",
+	"settings.downloaders.folderPaths": "પાથ મેપિંગ",
 	"settings.downloaders.colTheirs": "{app} શું જુએ છે",
 	"settings.downloaders.colOurs": "HolyArrs શું જુએ છે"
 }

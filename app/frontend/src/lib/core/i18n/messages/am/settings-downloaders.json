@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "ቶረንት",
 	"settings.downloaders.preferNone": "ምርጫ የለም",
 	"settings.downloaders.waitOther": "ሌላውን ዓይነት ጠብቅ",
-	"settings.downloaders.waitOtherHint": "የሌላው ዓይነት ልቀት የሚጠብቀው ደቂቃ፣ የመረጥከው ዓይነት መጀመሪያ እንዲታይ። የራሳቸው መጠበቂያ ያላቸው የመምረጫ ደንቦች ያንን ይይዛሉ።",
-	"settings.downloaders.waitTitle": "ከመውሰድ በፊት ጠብቅ",
+	"settings.downloaders.waitOtherHint": "የሌላው ዓይነት ልቀት የሚጠብቀው ደቂቃ፣ የመረጥከው ዓይነት መጀመሪያ እንዲታይ። የራሳቸው መጠበቂያ ያላቸው የጥራት ስብስቦች ያንን ይይዛሉ።",
+	"settings.downloaders.waitTitle": "ከማውረድ በፊት ጠብቅ",
 	"settings.downloaders.outsideJobs": "ሌሎች መተግበሪያዎች የላኳቸውን ስራዎች አሳይ",
 	"settings.downloaders.downloadingOff": "ማውረድ ጠፍቷል። ምንም አዲስ አይጀምርም።",
 	"settings.downloaders.completed": "የተጠናቀቁ ውርዶች",
 	"settings.downloaders.completedRemove": "አስወግደው",
 	"settings.downloaders.completedHide": "ማጋራቱን ቀጥል፣ ከHolyArrs ደብቅ",
 	"settings.downloaders.completedKeep": "አቆየውና ማሳየቱን ቀጥል",
-	"settings.downloaders.folderPaths": "የአቃፊ ዱካዎች",
+	"settings.downloaders.folderPaths": "የዱካ ካርታ",
 	"settings.downloaders.colTheirs": "{app} የሚያየው",
 	"settings.downloaders.colOurs": "HolyArrs የሚያየው"
 }

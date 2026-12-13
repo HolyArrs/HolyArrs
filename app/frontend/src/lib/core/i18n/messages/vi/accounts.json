@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Đã chọn. Nhấn Ctrl+C để sao chép.",
 	"accounts.signin.cant": "Không đăng nhập được?",
 	"accounts.signin.useServer": "Bạn dùng máy chủ này",
-	"accounts.signin.askOwner": "Hãy hỏi chủ sở hữu. Họ có thể cấp cho bạn mật khẩu mới trong Cài đặt › Người dùng.",
+	"accounts.signin.askOwner": "Hãy hỏi chủ sở hữu. Họ có thể cấp cho bạn mật khẩu mới trong Cài đặt › Người dùng và vai trò.",
 	"accounts.signin.runServer": "Bạn quản lý máy chủ này",
 	"accounts.signin.runThis": "Chạy lệnh này ở nơi HolyArrs đang chạy:",
 	"accounts.signin.copied": "Đã sao chép",

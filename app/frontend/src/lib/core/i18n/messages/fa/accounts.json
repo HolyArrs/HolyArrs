@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "انتخاب شد. برای کپی Ctrl+C را بزن.",
 	"accounts.signin.cant": "نمی‌توانی وارد شوی؟",
 	"accounts.signin.useServer": "تو از این سرور استفاده می‌کنی",
-	"accounts.signin.askOwner": "از مالک بپرس. او می‌تواند در تنظیمات › کاربران رمز عبور تازه‌ای به تو بدهد.",
+	"accounts.signin.askOwner": "از مالک بپرس. او می‌تواند در تنظیمات › کاربران و نقش‌ها رمز عبور تازه‌ای به تو بدهد.",
 	"accounts.signin.runServer": "تو این سرور را اجرا می‌کنی",
 	"accounts.signin.runThis": "این را همان‌جا که HolyArrs اجرا می‌شود اجرا کن:",
 	"accounts.signin.copied": "کپی شد",

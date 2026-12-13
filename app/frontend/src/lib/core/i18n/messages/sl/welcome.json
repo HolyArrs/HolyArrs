@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Dodaj mapo",
 	"welcome.folders.remove": "Odstrani {path}",
 	"welcome.folders.addPart": "Vklopi in dodaj mapo",
-	"welcome.folders.inUse": "Ta mapa že vsebuje uvožene naslove, zato je med nastavitvijo ni mogoče odstraniti. Pozneje jih lahko premakneš v Nastavitve › Mape knjižnice.",
+	"welcome.folders.inUse": "Ta mapa že vsebuje uvožene naslove, zato je med nastavitvijo ni mogoče odstraniti. Pozneje jih lahko premakneš v Nastavitve › Knjižnice.",
 	"welcome.choose.nIndexers": "Indeksatorji: {n}",
 	"welcome.skipSetup": "Zaenkrat preskoči nastavitev",
 	"welcome.finishSetup": "Dokončaj nastavitev",

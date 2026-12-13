@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Pa parapëlqim",
 	"settings.downloaders.waitOther": "Prit llojin tjetër",
-	"settings.downloaders.waitOtherHint": "Minutat që pret një publikim i llojit tjetër, që të mund të shfaqet më parë një i llojit që parapëlqen. Rregullat e zgjedhjes me pritjen e tyre e mbajnë atë.",
-	"settings.downloaders.waitTitle": "Prit para marrjes",
+	"settings.downloaders.waitOtherHint": "Minutat që pret një publikim i llojit tjetër, që të mund të shfaqet më parë një i llojit që parapëlqen. Grupet e cilësisë me pritjen e tyre e mbajnë atë.",
+	"settings.downloaders.waitTitle": "Prit para shkarkimit",
 	"settings.downloaders.outsideJobs": "Shfaq punët e dërguara nga aplikacione të tjera",
 	"settings.downloaders.downloadingOff": "Shkarkimi është i fikur. Asgjë e re nuk do të nisë.",
 	"settings.downloaders.completed": "Shkarkimet e përfunduara",
 	"settings.downloaders.completedRemove": "Hiqe",
 	"settings.downloaders.completedHide": "Vazhdo ndarjen, fshihe nga HolyArrs",
 	"settings.downloaders.completedKeep": "Mbaje dhe vazhdo ta shfaqësh",
-	"settings.downloaders.folderPaths": "Shtigjet e dosjeve",
+	"settings.downloaders.folderPaths": "Përputhja e shtigjeve",
 	"settings.downloaders.colTheirs": "Çfarë sheh {app}",
 	"settings.downloaders.colOurs": "Çfarë sheh HolyArrs"
 }

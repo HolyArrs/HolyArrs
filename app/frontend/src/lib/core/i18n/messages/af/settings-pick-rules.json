@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Verwyder",
 	"settings.pickRules.where": "Waar kwaliteit gekies word",
 	"settings.pickRules.whereFolders": "<a>Biblioteekvouers</a>: elke vouer het sy eie kwaliteitstel, wat elke nuwe titel daar kry.",
-	"settings.pickRules.whereDefaults": "<a>Flieks- en TV-verstekke</a>: die reëls wat ’n nuwe fliek of reeks kry.",
+	"settings.pickRules.whereDefaults": "<a>Verstekke vir nuwe titels</a>: die reëls wat ’n nuwe fliek of reeks kry.",
 	"settings.pickRules.whereRequests": "<a>Versoekreëls</a>: die reëls wat goedgekeurde versoeke kry.",
 	"settings.pickRules.whereLists": "<a>Buitelyste</a>: die reëls wat titels van ’n lys kry.",
 	"settings.pickRules.whereTitle": "’n Titel se bladsy, net vir daardie titel",

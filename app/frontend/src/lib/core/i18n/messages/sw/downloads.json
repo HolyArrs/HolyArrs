@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "Bado iko katika {app}",
 	"downloads.dp.openDownloaders": "Fungua Vipakuzi",
 	"downloads.ot.fromOldApps": "Kutoka programu za zamani ({n})",
-	"downloads.ot.importAgain": "Ingiza tena ili kusasisha majaribio yao; pointi zao zinaweza kubadilishwa katika sheria za Kuchagua",
+	"downloads.ot.importAgain": "Ingiza tena ili kusasisha majaribio yao; pointi zao zinaweza kubadilishwa katika Ubora",
 	"downloads.ot.fromApp": "Kutoka {app}",
 	"downloads.ot.kindEdition": "toleo maalum",
 	"downloads.ot.kindLanguage": "lugha",

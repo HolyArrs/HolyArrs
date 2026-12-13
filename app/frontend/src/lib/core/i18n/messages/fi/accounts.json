@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Valittu. Kopioi painamalla Ctrl+C.",
 	"accounts.signin.cant": "Etkö pääse kirjautumaan?",
 	"accounts.signin.useServer": "Käytät tätä palvelinta",
-	"accounts.signin.askOwner": "Kysy omistajalta. Hän voi antaa sinulle uuden salasanan kohdassa Asetukset › Käyttäjät.",
+	"accounts.signin.askOwner": "Kysy omistajalta. Hän voi antaa sinulle uuden salasanan kohdassa Asetukset › Käyttäjät ja roolit.",
 	"accounts.signin.runServer": "Ylläpidät tätä palvelinta",
 	"accounts.signin.runThis": "Aja tämä siellä, missä HolyArrs pyörii:",
 	"accounts.signin.copied": "Kopioitu",

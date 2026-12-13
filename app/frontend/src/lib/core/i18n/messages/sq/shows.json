@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Sezonet e reja",
 	"shows.versions.newSeasonsGo": "Merr episodet që mungojnë",
 	"shows.versions.newSeasonsSearching": "Po kërkohen episodet që mungojnë të {name}",
-	"shows.versions.newSeasonsNoFolder": "Shto fillimisht një dosje tjetër serialesh ku HolyArrs mund të shkruajë (Cilësimet > Dosjet e Bibliotekës).",
+	"shows.versions.newSeasonsNoFolder": "Shto fillimisht një dosje tjetër serialesh ku HolyArrs mund të shkruajë (Cilësimet › Bibliotekat).",
 	"shows.sheet.noSubs": "Pa titra",
 	"shows.sheet.default": "Parazgjedhje",
 	"shows.sheet.noneSet": "{head} · asnjë e vendosur",

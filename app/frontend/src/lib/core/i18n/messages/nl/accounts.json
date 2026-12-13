@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Geselecteerd. Druk op Ctrl+C om te kopiëren.",
 	"accounts.signin.cant": "Kun je je niet aanmelden?",
 	"accounts.signin.useServer": "Je gebruikt deze server",
-	"accounts.signin.askOwner": "Vraag het de eigenaar. Die kan je een nieuw wachtwoord geven in Instellingen › Gebruikers.",
+	"accounts.signin.askOwner": "Vraag het de eigenaar. Die kan je een nieuw wachtwoord geven in Instellingen › Gebruikers en rollen.",
 	"accounts.signin.runServer": "Jij beheert deze server",
 	"accounts.signin.runThis": "Voer dit uit waar HolyArrs draait:",
 	"accounts.signin.copied": "Gekopieerd",

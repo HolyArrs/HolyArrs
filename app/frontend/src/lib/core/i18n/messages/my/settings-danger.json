@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs ရပ်နေသည်။",
 	"settings.danger.couldnt": "{action} မလုပ်နိုင်ပါ",
-	"settings.danger.title": "အန္တရာယ်ဇုန်",
+	"settings.danger.title": "ပြန်စ နှင့် ပိတ်",
 	"settings.danger.ownerOnly": "ပိုင်ရှင်နှင့် admin များသာ",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "ဟုတ်ကဲ့၊ {action}",

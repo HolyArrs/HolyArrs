@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "आपके Plex सर्वर",
 	"settings.mediaServers.plexAddress": "उपयोग का पता",
 	"settings.mediaServers.plexRelay": "रिले, धीमा",
-	"settings.mediaServers.plexNotLinked": "अपने सर्वरों में से चुनने के लिए सेटिंग्स > साइन-इन में अपना Plex खाता जोड़ें।",
+	"settings.mediaServers.plexNotLinked": "अपने सर्वरों में से चुनने के लिए सेटिंग्स › साइन इन और सुरक्षा में अपना Plex खाता जोड़ें।",
 	"settings.mediaServers.plexUsesSignIn": "आपके Plex साइन-इन का उपयोग करता है, इसलिए टोकन की ज़रूरत नहीं।",
 	"settings.mediaServers.pluginLabel": "प्लगइन",
 	"settings.mediaServers.pluginPick": "प्लगइन चुनें",

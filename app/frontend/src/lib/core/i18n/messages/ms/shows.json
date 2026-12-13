@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Musim baharu",
 	"shows.versions.newSeasonsGo": "Dapatkan episod yang tiada",
 	"shows.versions.newSeasonsSearching": "Mencari episod yang tiada bagi {name}",
-	"shows.versions.newSeasonsNoFolder": "Tambah dahulu folder rancangan lain yang boleh ditulis oleh HolyArrs (Tetapan > Folder pustaka).",
+	"shows.versions.newSeasonsNoFolder": "Tambah dahulu folder rancangan lain yang boleh ditulis oleh HolyArrs (Tetapan › Folder pustaka).",
 	"shows.sheet.noSubs": "Tiada sari kata",
 	"shows.sheet.default": "Lalai",
 	"shows.sheet.noneSet": "{head} · tiada ditetapkan",

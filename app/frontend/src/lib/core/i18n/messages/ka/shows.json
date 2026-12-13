@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "ახალი სეზონები",
 	"shows.versions.newSeasonsGo": "დაკლებული ეპიზოდების მიღება",
 	"shows.versions.newSeasonsSearching": "ვეძებთ {name}-ის დაკლებულ ეპიზოდებს",
-	"shows.versions.newSeasonsNoFolder": "ჯერ დაამატეთ სერიალების სხვა საქაღალდე, სადაც HolyArrs-ს ჩაწერა შეუძლია (პარამეტრები > ბიბლიოთეკის საქაღალდეები).",
+	"shows.versions.newSeasonsNoFolder": "ჯერ დაამატეთ სერიალების სხვა საქაღალდე, სადაც HolyArrs-ს ჩაწერა შეუძლია (პარამეტრები › ბიბლიოთეკის საქაღალდეები).",
 	"shows.sheet.noSubs": "სუბტიტრები არ არის",
 	"shows.sheet.default": "ნაგულისხმევი",
 	"shows.sheet.noneSet": "{head} · არაფერია დაყენებული",

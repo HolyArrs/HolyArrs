@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "Eemalda",
 	"settings.pickRules.where": "Kus kvaliteeti valitakse",
 	"settings.pickRules.whereFolders": "<a>Meediakogu kaustad</a>: igal kaustal on oma kvaliteedikomplekt, mille iga sinna lisatud uus pealkiri saab.",
-	"settings.pickRules.whereDefaults": "<a>Filmide ja telesarjade vaikeväärtused</a>: reeglid, mille uus film või sari saab.",
+	"settings.pickRules.whereDefaults": "<a>Vaikeväärtused uutele pealkirjadele</a>: reeglid, mille uus film või sari saab.",
 	"settings.pickRules.whereRequests": "<a>Taotluste reeglid</a>: reeglid, mille heaks kiidetud taotlused saavad.",
 	"settings.pickRules.whereLists": "<a>Välised nimekirjad</a>: reeglid, mille nimekirjast pärit pealkirjad saavad.",
 	"settings.pickRules.whereTitle": "Pealkirja leht, ainult selle pealkirja jaoks",

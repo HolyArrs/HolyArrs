@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Plex-palvelimesi",
 	"settings.mediaServers.plexAddress": "Käytettävä osoite",
 	"settings.mediaServers.plexRelay": "välitys, hidas",
-	"settings.mediaServers.plexNotLinked": "Yhdistä Plex-tilisi kohdassa Asetukset > Kirjautuminen valitaksesi palvelimistasi.",
+	"settings.mediaServers.plexNotLinked": "Yhdistä Plex-tilisi kohdassa Asetukset › Kirjautuminen ja turvallisuus valitaksesi palvelimistasi.",
 	"settings.mediaServers.plexUsesSignIn": "Käyttää Plex-kirjautumistasi, joten tunnusta ei tarvita.",
 	"settings.mediaServers.pluginLabel": "Laajennus",
 	"settings.mediaServers.pluginPick": "Valitse laajennus",

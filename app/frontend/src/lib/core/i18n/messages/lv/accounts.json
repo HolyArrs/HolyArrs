@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Atlasīts. Nospied Ctrl+C, lai kopētu.",
 	"accounts.signin.cant": "Nevar pieteikties?",
 	"accounts.signin.useServer": "Tu izmanto šo serveri",
-	"accounts.signin.askOwner": "Pajautā īpašniekam. Viņš var iedot tev jaunu paroli sadaļā Iestatījumi › Lietotāji.",
+	"accounts.signin.askOwner": "Pajautā īpašniekam. Viņš var iedot tev jaunu paroli sadaļā Iestatījumi › Lietotāji un lomas.",
 	"accounts.signin.runServer": "Tu uztur šo serveri",
 	"accounts.signin.runThis": "Palaid to tur, kur darbojas HolyArrs:",
 	"accounts.signin.copied": "Nokopēts",

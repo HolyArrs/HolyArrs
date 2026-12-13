@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "トレント",
 	"settings.downloaders.preferNone": "優先なし",
 	"settings.downloaders.waitOther": "もう一方を待つ",
-	"settings.downloaders.waitOtherHint": "もう一方の種類のリリースが待機する分数。その間に優先する種類のリリースが先に見つかるようにします。独自の待機時間を持つ選択ルールはそれを使います。",
-	"settings.downloaders.waitTitle": "取得前の待機",
+	"settings.downloaders.waitOtherHint": "もう一方の種類のリリースが待機する分数。その間に優先する種類のリリースが先に見つかるようにします。独自の待機時間を持つ品質セットはそれを使います。",
+	"settings.downloaders.waitTitle": "ダウンロード前の待機",
 	"settings.downloaders.outsideJobs": "他のアプリから送られたジョブを表示",
 	"settings.downloaders.downloadingOff": "ダウンロードはオフです。新しいものは開始されません。",
 	"settings.downloaders.completed": "完了したダウンロード",
 	"settings.downloaders.completedRemove": "削除する",
 	"settings.downloaders.completedHide": "シードを続け、HolyArrs から隠す",
 	"settings.downloaders.completedKeep": "残して表示し続ける",
-	"settings.downloaders.folderPaths": "フォルダーのパス",
+	"settings.downloaders.folderPaths": "パスの対応付け",
 	"settings.downloaders.colTheirs": "{app} から見たパス",
 	"settings.downloaders.colOurs": "HolyArrs から見たパス"
 }

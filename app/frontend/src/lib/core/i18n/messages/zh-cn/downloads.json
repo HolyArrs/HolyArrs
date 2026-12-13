@@ -1324,7 +1324,7 @@
 	"downloads.row.stillIn": "仍在 {app} 中",
 	"downloads.dp.openDownloaders": "打开下载器",
 	"downloads.ot.fromOldApps": "来自旧应用（{n}）",
-	"downloads.ot.importAgain": "再次导入可更新它们的测试；分数可在每套挑选规则中更改",
+	"downloads.ot.importAgain": "再次导入可更新它们的测试；分数可在画质规则中更改",
 	"downloads.ot.fromApp": "来自 {app}",
 	"downloads.ot.kindEdition": "版本",
 	"downloads.ot.kindLanguage": "语言",

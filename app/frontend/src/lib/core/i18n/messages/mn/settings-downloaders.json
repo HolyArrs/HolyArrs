@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Торрент",
 	"settings.downloaders.preferNone": "Сонголтгүй",
 	"settings.downloaders.waitOther": "Нөгөө төрлийг хүлээх",
-	"settings.downloaders.waitOtherHint": "Нөгөө төрлийн хувилбар хүлээх минут, ингэснээр таны илүүд үздэг төрлийнх эхэлж гарч ирж болно. Өөрийн хүлээлттэй сонголтын дүрмүүд түүнийгээ хадгална.",
-	"settings.downloaders.waitTitle": "Авахаас өмнө хүлээх",
+	"settings.downloaders.waitOtherHint": "Нөгөө төрлийн хувилбар хүлээх минут, ингэснээр таны илүүд үздэг төрлийнх эхэлж гарч ирж болно. Өөрийн хүлээлттэй чанарын багцууд түүнийгээ хадгална.",
+	"settings.downloaders.waitTitle": "Татахаас өмнө хүлээх",
 	"settings.downloaders.outsideJobs": "Бусад аппын илгээсэн ажлуудыг харуулах",
 	"settings.downloaders.downloadingOff": "Татах унтраалттай. Шинэ юу ч эхлэхгүй.",
 	"settings.downloaders.completed": "Дууссан татлагууд",
 	"settings.downloaders.completedRemove": "Устгах",
 	"settings.downloaders.completedHide": "Түгээсээр байх, HolyArrs-аас нуух",
 	"settings.downloaders.completedKeep": "Хадгалж, харуулсаар байх",
-	"settings.downloaders.folderPaths": "Хавтасны замууд",
+	"settings.downloaders.folderPaths": "Замын харгалзуулалт",
 	"settings.downloaders.colTheirs": "{app} юу хардаг",
 	"settings.downloaders.colOurs": "HolyArrs юу хардаг"
 }

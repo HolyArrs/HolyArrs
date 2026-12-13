@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "покушавам поново",
 	"migrate.moveProgress": "Напредак увоза",
 	"migrate.youCanLeaveThis": "Можеш да напустиш ову страницу. Увоз се наставља.",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs је покренут у безбедном режиму. Поново га покрени нормално да увезеш или поништиш. <a>Опасна зона</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs је покренут у безбедном режиму. Поново га покрени нормално да увезеш или поништиш. <a>Поновно покретање и гашење</a>",
 	"migrate.sourcesAndDownloadersArrive": "Извори и Преузимачи стижу паузирани. Не могу да допру до твоје кућне мреже док не укључиш Може да допре до локалне мреже.",
 	"migrate.keyOrPasswordTo": "{n} кључ или лозинка за поновни унос после",
 	"migrate.keysAndPasswordsTo": "{n} кључева и лозинки за поновни унос после",

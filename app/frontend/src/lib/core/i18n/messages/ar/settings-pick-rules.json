@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "إزالة",
 	"settings.pickRules.where": "أين تُختار الجودة",
 	"settings.pickRules.whereFolders": "<a>مجلدات المكتبة</a>: لكل مجلد مجموعة جودة خاصة به، يحصل عليها كل عمل جديد فيه.",
-	"settings.pickRules.whereDefaults": "<a>الإعدادات الافتراضية للأفلام والمسلسلات</a>: القواعد التي يحصل عليها الفيلم أو المسلسل الجديد.",
+	"settings.pickRules.whereDefaults": "<a>الإعدادات الافتراضية للعناوين الجديدة</a>: القواعد التي يحصل عليها الفيلم أو المسلسل الجديد.",
 	"settings.pickRules.whereRequests": "<a>قواعد الطلبات</a>: القواعد التي تحصل عليها الطلبات الموافق عليها.",
 	"settings.pickRules.whereLists": "<a>القوائم الخارجية</a>: القواعد التي تحصل عليها الأعمال القادمة من قائمة.",
 	"settings.pickRules.whereTitle": "صفحة العمل، لهذا العمل فقط",

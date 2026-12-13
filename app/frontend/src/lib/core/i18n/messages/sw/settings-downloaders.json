@@ -184,15 +184,15 @@
 	"settings.downloaders.preferTorrent": "Torrent",
 	"settings.downloaders.preferNone": "Hakuna upendeleo",
 	"settings.downloaders.waitOther": "Subiri aina nyingine",
-	"settings.downloaders.waitOtherHint": "Dakika ambazo toleo la aina nyingine husubiri, ili toleo la aina unayopendelea lionekane kwanza. Kanuni za kuchagua zenye muda wao wa kusubiri huubakiza.",
-	"settings.downloaders.waitTitle": "Subiri kabla ya kuchukua",
+	"settings.downloaders.waitOtherHint": "Dakika ambazo toleo la aina nyingine husubiri, ili toleo la aina unayopendelea lionekane kwanza. Seti za ubora zenye muda wao wa kusubiri huubakiza.",
+	"settings.downloaders.waitTitle": "Subiri kabla ya kupakua",
 	"settings.downloaders.outsideJobs": "Onyesha kazi zilizotumwa na programu nyingine",
 	"settings.downloaders.downloadingOff": "Upakuaji umezimwa. Hakuna jipya litakaloanza.",
 	"settings.downloaders.completed": "Vipakuliwa vilivyokamilika",
 	"settings.downloaders.completedRemove": "Iondoe",
 	"settings.downloaders.completedHide": "Endelea kusambaza, ificha kutoka HolyArrs",
 	"settings.downloaders.completedKeep": "Iweke na uendelee kuionyesha",
-	"settings.downloaders.folderPaths": "Njia za folda",
+	"settings.downloaders.folderPaths": "Upangaji wa njia",
 	"settings.downloaders.colTheirs": "Kile {app} inaona",
 	"settings.downloaders.colOurs": "Kile HolyArrs inaona"
 }

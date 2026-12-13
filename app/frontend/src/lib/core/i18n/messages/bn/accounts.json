@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "নির্বাচিত। কপি করতে Ctrl+C চাপুন।",
 	"accounts.signin.cant": "সাইন ইন করতে পারছেন না?",
 	"accounts.signin.useServer": "আপনি এই সার্ভার ব্যবহার করেন",
-	"accounts.signin.askOwner": "ওনারকে বলুন। তিনি সেটিংস › ইউজার থেকে নতুন পাসওয়ার্ড দিতে পারেন।",
+	"accounts.signin.askOwner": "ওনারকে বলুন। তিনি সেটিংস › ইউজার ও ভূমিকা থেকে নতুন পাসওয়ার্ড দিতে পারেন।",
 	"accounts.signin.runServer": "আপনি এই সার্ভার চালান",
 	"accounts.signin.runThis": "HolyArrs যেখানে চলে সেখানে এটি চালান:",
 	"accounts.signin.copied": "কপি হয়েছে",

@@ -80,7 +80,7 @@
 	"settings.sources.remove": "Retirer",
 	"settings.sources.bridge": "Lier Jackett ou Prowlarr",
 	"settings.sources.off": "La recherche est désactivée",
-	"settings.sources.offText": "HolyArrs ne cherche ni ne récupère rien. Les téléchargements ajoutés dans ton téléchargeur sont toujours importés.",
+	"settings.sources.offText": "HolyArrs ne cherche ni ne télécharge rien. Les téléchargements ajoutés dans ton téléchargeur sont toujours importés.",
 	"settings.sources.openParts": "Ouvrir Parties",
 	"settings.sources.offState": "Désactivé",
 	"settings.sources.site": "Site intégré",

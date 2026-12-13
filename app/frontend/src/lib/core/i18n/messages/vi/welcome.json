@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Thêm thư mục",
 	"welcome.folders.remove": "Gỡ {path}",
 	"welcome.folders.addPart": "Bật và thêm thư mục",
-	"welcome.folders.inUse": "Thư mục này đã có các tựa đề được nhập, nên không thể gỡ trong lúc thiết lập. Bạn có thể chuyển chúng sau trong Cài đặt › Thư mục thư viện.",
+	"welcome.folders.inUse": "Thư mục này đã có các tựa đề được nhập, nên không thể gỡ trong lúc thiết lập. Bạn có thể chuyển chúng sau trong Cài đặt › Thư viện.",
 	"welcome.choose.nIndexers": "{n} indexer",
 	"welcome.skipSetup": "Bỏ qua thiết lập lúc này",
 	"welcome.finishSetup": "Hoàn tất thiết lập",

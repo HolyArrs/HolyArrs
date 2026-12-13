@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "ಆಯ್ಕೆಯಾಗಿದೆ. ನಕಲಿಸಲು Ctrl+C ಒತ್ತಿ.",
 	"accounts.signin.cant": "ಸೈನ್ ಇನ್ ಆಗುತ್ತಿಲ್ಲವೇ?",
 	"accounts.signin.useServer": "ನೀವು ಈ ಸರ್ವರ್ ಬಳಸುತ್ತೀರಿ",
-	"accounts.signin.askOwner": "ಮಾಲೀಕರನ್ನು ಕೇಳಿ. ಅವರು ಸೆಟ್ಟಿಂಗ್‌ಗಳು › ಬಳಕೆದಾರರು ಇಲ್ಲಿ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಕೊಡಬಹುದು.",
+	"accounts.signin.askOwner": "ಮಾಲೀಕರನ್ನು ಕೇಳಿ. ಅವರು ಸೆಟ್ಟಿಂಗ್‌ಗಳು › ಬಳಕೆದಾರರು ಮತ್ತು ಪಾತ್ರಗಳು ಇಲ್ಲಿ ಹೊಸ ಪಾಸ್‌ವರ್ಡ್ ಕೊಡಬಹುದು.",
 	"accounts.signin.runServer": "ನೀವು ಈ ಸರ್ವರ್ ನಡೆಸುತ್ತೀರಿ",
 	"accounts.signin.runThis": "HolyArrs ನಡೆಯುವಲ್ಲಿ ಇದನ್ನು ಚಲಾಯಿಸಿ:",
 	"accounts.signin.copied": "ನಕಲಿಸಲಾಗಿದೆ",

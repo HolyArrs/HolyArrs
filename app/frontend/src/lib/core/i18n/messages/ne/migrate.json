@@ -195,7 +195,7 @@
 	"migrate.tryingAgain": "फेरि प्रयास गर्दै",
 	"migrate.moveProgress": "आयात प्रगति",
 	"migrate.youCanLeaveThis": "तपाईं यो पृष्ठ छोड्न सक्नुहुन्छ। आयात जारी रहन्छ।",
-	"migrate.holyarrsStartedInSafe2": "HolyArrs सुरक्षित मोडमा सुरु भयो। आयात वा पूर्ववत गर्न यसलाई सामान्य रूपमा पुनः सुरु गर्नुहोस्। <a>खतरा क्षेत्र</a>",
+	"migrate.holyarrsStartedInSafe2": "HolyArrs सुरक्षित मोडमा सुरु भयो। आयात वा पूर्ववत गर्न यसलाई सामान्य रूपमा पुनः सुरु गर्नुहोस्। <a>पुनः सुरु र बन्द</a>",
 	"migrate.sourcesAndDownloadersArrive": "Sources र Downloaders रोकिएको अवस्थामा आउँछन्। तपाईंले स्थानीय नेटवर्कमा पुग्न सक्छ खोल्नुअघि ती तपाईंको घरको नेटवर्कमा पुग्न सक्दैनन्।",
 	"migrate.keyOrPasswordTo": "पछि फेरि टाइप गर्नुपर्ने {n} कुञ्जी वा पासवर्ड",
 	"migrate.keysAndPasswordsTo": "पछि फेरि टाइप गर्नुपर्ने {n} कुञ्जी र पासवर्डहरू",

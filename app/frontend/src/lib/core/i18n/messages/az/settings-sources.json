@@ -80,7 +80,7 @@
 	"settings.sources.remove": "Sil",
 	"settings.sources.bridge": "Jackett və ya Prowlarr bağla",
 	"settings.sources.off": "Axtarış söndürülüb",
-	"settings.sources.offText": "HolyArrs axtarmır və götürmür. Yükləyicinizdə əlavə etdiyiniz yükləmələr yenə idxal olunur.",
+	"settings.sources.offText": "HolyArrs axtarmır və yükləmir. Yükləyicinizdə əlavə etdiyiniz yükləmələr yenə idxal olunur.",
 	"settings.sources.openParts": "Hissələri aç",
 	"settings.sources.offState": "Söndürülüb",
 	"settings.sources.site": "Daxili sayt",

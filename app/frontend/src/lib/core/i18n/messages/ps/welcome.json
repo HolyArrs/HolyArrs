@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "فولډر زیات کړئ",
 	"welcome.folders.remove": "{path} لرې کړئ",
 	"welcome.folders.addPart": "روښانه کړئ او فولډر زیات کړئ",
-	"welcome.folders.inUse": "په دې فولډر کې مخکې وارد شوي سرلیکونه دي، نو د جوړښت پر مهال نه شي لرې کېدای. تاسو یې وروسته په تنظیمات › د کتابتون فولډرونه کې لېږدولی شئ.",
+	"welcome.folders.inUse": "په دې فولډر کې مخکې وارد شوي سرلیکونه دي، نو د جوړښت پر مهال نه شي لرې کېدای. تاسو یې وروسته په تنظیمات › کتابتونونه کې لېږدولی شئ.",
 	"welcome.choose.nIndexers": "{n} indexers",
 	"welcome.skipSetup": "جوړښت اوس پرېږدئ",
 	"welcome.finishSetup": "جوړښت بشپړ کړئ",

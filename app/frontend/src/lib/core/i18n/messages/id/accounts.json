@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Terpilih. Tekan Ctrl+C untuk menyalin.",
 	"accounts.signin.cant": "Tidak bisa masuk?",
 	"accounts.signin.useServer": "Kamu memakai server ini",
-	"accounts.signin.askOwner": "Tanyakan pada pemilik. Dia bisa memberimu kata sandi baru di Pengaturan › Pengguna.",
+	"accounts.signin.askOwner": "Tanyakan pada pemilik. Dia bisa memberimu kata sandi baru di Pengaturan › Pengguna dan peran.",
 	"accounts.signin.runServer": "Kamu yang menjalankan server ini",
 	"accounts.signin.runThis": "Jalankan ini di tempat HolyArrs berjalan:",
 	"accounts.signin.copied": "Disalin",

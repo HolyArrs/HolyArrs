@@ -15,7 +15,7 @@
 	"settings.pickRules.remove": "ลบ",
 	"settings.pickRules.where": "ที่ที่เลือกคุณภาพ",
 	"settings.pickRules.whereFolders": "<a>โฟลเดอร์ไลบรารี</a>: แต่ละโฟลเดอร์มีชุดคุณภาพของตัวเอง และทุกเรื่องใหม่ในนั้นจะใช้ชุดนี้",
-	"settings.pickRules.whereDefaults": "<a>ค่าเริ่มต้นของภาพยนตร์และซีรีส์</a>: กฎที่ภาพยนตร์หรือซีรีส์ใหม่ได้รับ",
+	"settings.pickRules.whereDefaults": "<a>ค่าเริ่มต้นสำหรับเรื่องใหม่</a>: กฎที่ภาพยนตร์หรือซีรีส์ใหม่ได้รับ",
 	"settings.pickRules.whereRequests": "<a>กฎการขอ</a>: กฎที่คำขอที่อนุมัติแล้วได้รับ",
 	"settings.pickRules.whereLists": "<a>รายการภายนอก</a>: กฎที่เรื่องจากรายการได้รับ",
 	"settings.pickRules.whereTitle": "หน้าของเรื่องนั้น สำหรับเรื่องนั้นเท่านั้น",

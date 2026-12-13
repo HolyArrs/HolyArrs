@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Jūsu Plex serveri",
 	"settings.mediaServers.plexAddress": "Izmantojamā adrese",
 	"settings.mediaServers.plexRelay": "retranslācija, lēna",
-	"settings.mediaServers.plexNotLinked": "Sasaistiet Plex kontu sadaļā Iestatījumi > Pierakstīšanās, lai izvēlētos no saviem serveriem.",
+	"settings.mediaServers.plexNotLinked": "Sasaistiet Plex kontu sadaļā Iestatījumi › Pieteikšanās un drošība, lai izvēlētos no saviem serveriem.",
 	"settings.mediaServers.plexUsesSignIn": "Izmanto jūsu Plex pierakstīšanos, tāpēc marķieris nav vajadzīgs.",
 	"settings.mediaServers.pluginLabel": "Spraudnis",
 	"settings.mediaServers.pluginPick": "Izvēlieties spraudni",

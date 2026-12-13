@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Tanlandi. Nusxalash uchun Ctrl+C bosing.",
 	"accounts.signin.cant": "Kira olmayapsizmi?",
 	"accounts.signin.useServer": "Siz bu serverdan foydalanasiz",
-	"accounts.signin.askOwner": "Egasidan so‘rang. U sizga Sozlamalar › Foydalanuvchilar bo‘limida yangi parol berishi mumkin.",
+	"accounts.signin.askOwner": "Egasidan so‘rang. U sizga Sozlamalar › Foydalanuvchilar va rollar bo‘limida yangi parol berishi mumkin.",
 	"accounts.signin.runServer": "Siz bu serverni boshqarasiz",
 	"accounts.signin.runThis": "Buni HolyArrs ishlayotgan joyda bajaring:",
 	"accounts.signin.copied": "Nusxalandi",

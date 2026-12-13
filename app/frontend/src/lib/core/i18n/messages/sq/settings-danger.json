@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs po ndalet.",
 	"settings.danger.couldnt": "Nuk u arrit: {action}",
-	"settings.danger.title": "Zona e rrezikut",
+	"settings.danger.title": "Rinisja dhe fikja",
 	"settings.danger.ownerOnly": "Vetëm pronari dhe administratorët",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Po, {action}",

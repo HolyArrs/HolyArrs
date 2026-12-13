@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs ਬੰਦ ਹੋ ਰਿਹਾ ਹੈ।",
 	"settings.danger.couldnt": "{action} ਨਹੀਂ ਹੋ ਸਕਿਆ",
-	"settings.danger.title": "ਖ਼ਤਰੇ ਵਾਲਾ ਖੇਤਰ",
+	"settings.danger.title": "ਮੁੜ ਚਾਲੂ ਅਤੇ ਬੰਦ",
 	"settings.danger.ownerOnly": "ਸਿਰਫ਼ ਮਾਲਕ ਅਤੇ ਐਡਮਿਨ",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "ਹਾਂ, {action}",

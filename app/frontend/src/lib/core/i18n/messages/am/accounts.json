@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "ተመርጧል። ለመቅዳት Ctrl+C ይጫኑ።",
 	"accounts.signin.cant": "መግባት አልቻሉም?",
 	"accounts.signin.useServer": "ይህን አገልጋይ ይጠቀማሉ",
-	"accounts.signin.askOwner": "ባለቤቱን ይጠይቁ። በቅንብሮች › ተጠቃሚዎች ውስጥ አዲስ የይለፍ ቃል ሊሰጥዎት ይችላል።",
+	"accounts.signin.askOwner": "ባለቤቱን ይጠይቁ። በቅንብሮች › ተጠቃሚዎች እና ሚናዎች ውስጥ አዲስ የይለፍ ቃል ሊሰጥዎት ይችላል።",
 	"accounts.signin.runServer": "ይህን አገልጋይ የሚያስኬዱት እርስዎ ነዎት",
 	"accounts.signin.runThis": "HolyArrs በሚሠራበት ቦታ ይህን ያስኪዱ፦",
 	"accounts.signin.copied": "ተቀድቷል",

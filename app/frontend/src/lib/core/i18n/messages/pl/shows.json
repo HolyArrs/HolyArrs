@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nowe sezony",
 	"shows.versions.newSeasonsGo": "Pobierz brakujące odcinki",
 	"shows.versions.newSeasonsSearching": "Szukanie brakujących odcinków: {name}",
-	"shows.versions.newSeasonsNoFolder": "Najpierw dodaj inny folder seriali, do którego HolyArrs może zapisywać (Ustawienia > Foldery biblioteki).",
+	"shows.versions.newSeasonsNoFolder": "Najpierw dodaj inny folder seriali, do którego HolyArrs może zapisywać (Ustawienia › Biblioteki).",
 	"shows.sheet.noSubs": "Brak napisów",
 	"shows.sheet.default": "Domyślne",
 	"shows.sheet.noneSet": "{head} · nic nie ustawiono",

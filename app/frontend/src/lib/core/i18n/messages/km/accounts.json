@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "បានជ្រើស។ ចុច Ctrl+C ដើម្បីចម្លង។",
 	"accounts.signin.cant": "មិនអាចចូលបាន?",
 	"accounts.signin.useServer": "អ្នកប្រើម៉ាស៊ីនមេនេះ",
-	"accounts.signin.askOwner": "សួរម្ចាស់។ គាត់អាចផ្ដល់ពាក្យសម្ងាត់ថ្មីដល់អ្នកនៅក្នុង ការកំណត់ › អ្នកប្រើ។",
+	"accounts.signin.askOwner": "សួរម្ចាស់។ គាត់អាចផ្ដល់ពាក្យសម្ងាត់ថ្មីដល់អ្នកនៅក្នុង ការកំណត់ › អ្នកប្រើ និងតួនាទី។",
 	"accounts.signin.runServer": "អ្នកដំណើរការម៉ាស៊ីនមេនេះ",
 	"accounts.signin.runThis": "ដំណើរការនេះនៅកន្លែងដែល HolyArrs ដំណើរការ៖",
 	"accounts.signin.copied": "បានចម្លង",

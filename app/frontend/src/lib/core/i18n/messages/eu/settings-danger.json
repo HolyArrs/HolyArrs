@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs gelditzen ari da.",
 	"settings.danger.couldnt": "Ezin izan da egin: {action}",
-	"settings.danger.title": "Arrisku-eremua",
+	"settings.danger.title": "Berrabiarazi eta itzali",
 	"settings.danger.ownerOnly": "Jabea eta administratzaileak soilik",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Bai: {action}",
