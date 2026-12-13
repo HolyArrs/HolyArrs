@@ -145,12 +145,15 @@ func (p *bpfProg) build() ([]unix.SockFilter, error) {
 }
 
 // buildFilter returns the plugin's seccomp program for one mode.
-func buildFilter(mode string) ([]unix.SockFilter, error) {
-	return buildFilterFor(mode, runtime.GOARCH)
+func buildFilter(mode string, mayListen bool) ([]unix.SockFilter, error) {
+	return buildFilterFor(mode, runtime.GOARCH, mayListen)
 }
 
 // buildFilterFor builds the program for one GOARCH's kernel ABI.
-func buildFilterFor(mode, goarch string) ([]unix.SockFilter, error) {
+// mayListen is for a plugin using the graphics card: NVIDIA's library
+// listens on a local socket as it starts, and the filter cannot tell which
+// kind of socket a listen is for.
+func buildFilterFor(mode, goarch string, mayListen bool) ([]unix.SockFilter, error) {
 	t, ok := sysTables[goarch]
 	if !ok {
 		return nil, fmt.Errorf("plugin network lock: no seccomp filter for %s", goarch)
@@ -180,7 +183,9 @@ func buildFilterFor(mode, goarch string) ([]unix.SockFilter, error) {
 	// A listening socket would let anyone who reaches the port talk to the
 	// plugin past the host list; plugins never need one (tsnet listens in
 	// its own userspace stack).
-	p.jump(jeq, t.listen, "eacces", "")
+	if !mayListen {
+		p.jump(jeq, t.listen, "eacces", "")
+	}
 	for _, nr := range t.eperm {
 		p.jump(jeq, nr, "eperm", "")
 	}
@@ -248,8 +253,8 @@ func buildFilterFor(mode, goarch string) ([]unix.SockFilter, error) {
 
 // installFilter loads the filter on the calling thread (no_new_privs must
 // be set). With notify it returns the listener fd, else -1.
-func installFilter(mode string) (int, error) {
-	ins, err := buildFilter(mode)
+func installFilter(mode string, mayListen bool) (int, error) {
+	ins, err := buildFilter(mode, mayListen)
 	if err != nil {
 		return -1, err
 	}

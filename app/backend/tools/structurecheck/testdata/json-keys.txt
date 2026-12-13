@@ -926,6 +926,7 @@ good_enough_changes
 good_enough_from
 good_enough_points
 good_enough_to
+gpu
 grab_spacing_seconds
 grabs
 grabs_30d
@@ -1210,6 +1211,7 @@ library_folder_id
 library_folder_ids
 library_folders
 library_id
+libs
 licence
 license
 license_url
@@ -1793,6 +1795,7 @@ primary_type
 priority
 private
 problem
+proc
 processes
 production_companies
 profile

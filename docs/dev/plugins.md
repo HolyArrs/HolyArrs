@@ -405,6 +405,20 @@ The memory, processor and process caps need cgroups v2 and a cgroup HolyArrs may
 
 Stopping: HolyArrs sends the plugin's process group SIGTERM and waits up to 5 seconds, so it can finish writing its files and exit. Anything still running after that is killed with SIGKILL, along with everything it started. Handle SIGTERM in your plugin.
 
+### Graphics card
+
+A plugin that asks for the `system.gpu` action can use the graphics card once the owner approves it and HolyArrs runs with `HOLYARRS_PLUGIN_GPU=true`. Without that setting the plugin starts without the card, and the log says so. With it, the sandbox also lets the plugin:
+
+- open `/dev/nvidia*` and `/dev/dri`;
+- read and run files in the system library folders (`/lib`, `/lib64`, `/usr/lib`, `/usr/lib64`), so a driver and a dynamically linked program load;
+- read `/proc` and the hardware folders under `/sys` that drivers look at;
+- write files that already exist under `/proc`, because NVIDIA's library names its threads there. The plugin can then change a few settings of other processes of the same user, HolyArrs among them, such as which is stopped first when memory runs out. It still cannot read their memory or open their files;
+- call `listen()`, which NVIDIA's library needs on a local socket as it starts. The filter cannot tell socket kinds apart, so such a plugin can also accept network connections.
+
+This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
+
+In Docker, also start HolyArrs with NVIDIA's container toolkit (`--gpus all`, or `runtime: nvidia`) and set `NVIDIA_VISIBLE_DEVICES=all` and `NVIDIA_DRIVER_CAPABILITIES=compute,video,utility`. The image has no system libraries: a plugin brings its own glibc.
+
 ## Developer mode
 
 Developer mode lets you run a plugin you're building on your own server, without publishing or signing it.
