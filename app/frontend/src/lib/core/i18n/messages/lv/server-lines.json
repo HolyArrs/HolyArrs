@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "izlaidumu nosaukumi nerāda audio valodā {language}; importējot izlemj pārbaudītais medijs",
 	"server.mediafiles.the-name-has-no-audio-which": "nosaukumā nav audio valodā {language}, kas vajadzīgs šai Versijai",
 	"server.downloads.left-in-to-keep-seeding-remove": "Atstāts {name}, lai turpinātu koplietot (Noņemt iestrēgušos un mirušos torentus ir izslēgts)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubults vai vairāku valodu audio bez norādītas valodas; neviena vēlamā valoda nav apstiprināta"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubults vai vairāku valodu audio bez norādītas valodas; neviena vēlamā valoda nav apstiprināta",
 	"server.health.the-disk-holding-is-filling-up": "Disks, kurā ir {name}, piepildās. Dienas līdz piepildīšanai šādā tempā: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

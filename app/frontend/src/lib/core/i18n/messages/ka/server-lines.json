@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "გამოშვების სახელები {language} აუდიოს არ აჩვენებს; იმპორტისას შემოწმებული მედია წყვეტს",
 	"server.mediafiles.the-name-has-no-audio-which": "სახელში არ არის {language} აუდიო, რომელიც ამ ვერსიას სჭირდება",
 	"server.downloads.left-in-to-keep-seeding-remove": "დატოვებულია {name}-ში გაზიარების გასაგრძელებლად (გაჭედილი და მკვდარი ტორენტების წაშლა გამორთულია)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "ორმაგი ან მრავალი აუდიო ენის მითითების გარეშე; სასურველი ენა არ დასტურდება"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "ორმაგი ან მრავალი აუდიო ენის მითითების გარეშე; სასურველი ენა არ დასტურდება",
 	"server.health.the-disk-holding-is-filling-up": "დისკი, სადაც {name} დევს, ივსება. ამ ტემპით გავსებამდე დარჩენილი დღეები: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

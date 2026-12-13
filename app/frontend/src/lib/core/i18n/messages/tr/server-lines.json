@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "sürüm adları {language} sesi göstermiyor; içe aktarırken incelenen medya karar verir",
 	"server.mediafiles.the-name-has-no-audio-which": "adda bu versiyonun gerektirdiği {language} ses yok",
 	"server.downloads.left-in-to-keep-seeding-remove": "Paylaşmaya devam etmesi için {name} içinde bırakıldı (Takılan ve ölü torrentleri kaldır kapalı)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "dil belirtilmemiş ikili veya çoklu ses; istenen bir dil doğrulanamadı"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "dil belirtilmemiş ikili veya çoklu ses; istenen bir dil doğrulanamadı",
 	"server.health.the-disk-holding-is-filling-up": "{name} klasörünün bulunduğu disk doluyor. Bu hızla dolmasına kalan gün: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "أسماء الإصدارات لا تُظهر صوت {language}؛ تحسم الوسائط المفحوصة الأمر عند الاستيراد",
 	"server.mediafiles.the-name-has-no-audio-which": "الاسم لا يتضمن صوت {language} الذي تحتاجه هذه النسخة",
 	"server.downloads.left-in-to-keep-seeding-remove": "تُرك في {name} لمواصلة البذر (إزالة التورنتات المتوقفة والميتة معطّل)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "صوت مزدوج أو متعدد دون ذكر لغة؛ لم تتأكد أي لغة مطلوبة"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "صوت مزدوج أو متعدد دون ذكر لغة؛ لم تتأكد أي لغة مطلوبة",
 	"server.health.the-disk-holding-is-filling-up": "القرص الذي يحوي {name} يمتلئ. الأيام المتبقية حتى امتلائه بهذه الوتيرة: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

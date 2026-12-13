@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "názvy vydání neukazují zvuk v jazyce {language}; o výsledku rozhodne kontrola médií při importu",
 	"server.mediafiles.the-name-has-no-audio-which": "název nemá zvuk v jazyce {language}, který tato Verze potřebuje",
 	"server.downloads.left-in-to-keep-seeding-remove": "Ponecháno v {name} kvůli dalšímu seedování (Odebrat zaseknuté a mrtvé torrenty je vypnuto)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "duální nebo vícejazyčný zvuk bez uvedeného jazyka; žádný požadovaný jazyk není potvrzen"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "duální nebo vícejazyčný zvuk bez uvedeného jazyka; žádný požadovaný jazyk není potvrzen",
 	"server.health.the-disk-holding-is-filling-up": "Disk s {name} se zaplňuje. Počet dní do zaplnění tímto tempem: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

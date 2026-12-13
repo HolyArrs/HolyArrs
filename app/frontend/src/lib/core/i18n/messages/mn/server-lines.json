@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "гаргалтын нэрс {language} аудиог харуулдаггүй; импортлохдоо шалгасан медиа шийднэ",
 	"server.mediafiles.the-name-has-no-audio-which": "нэрэнд энэ Хувилбарт хэрэгтэй {language} аудио алга",
 	"server.downloads.left-in-to-keep-seeding-remove": "Түгээлтийг үргэлжлүүлэхээр {name}-д үлдээсэн (Гацсан болон үхсэн торрентуудыг устгах унтраалттай)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "хэл заагаагүй хос эсвэл олон аудио; хүссэн хэл батлагдаагүй"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "хэл заагаагүй хос эсвэл олон аудио; хүссэн хэл батлагдаагүй",
 	"server.health.the-disk-holding-is-filling-up": "{name} байрлах диск дүүрч байна. Энэ хурдаар дүүрэх хүртэлх хоног: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

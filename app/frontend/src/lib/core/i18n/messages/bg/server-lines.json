@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "имената на изданията не показват аудио на {language}; проверената медия решава при импортиране",
 	"server.mediafiles.the-name-has-no-audio-which": "в името няма аудио на {language}, което този вариант изисква",
 	"server.downloads.left-in-to-keep-seeding-remove": "Оставен в {name}, за да продължи да раздава (Премахване на блокирали и мъртви торенти е изключено)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "двойно или многоезично аудио без посочен език; не е потвърден желан език"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "двойно или многоезично аудио без посочен език; не е потвърден желан език",
 	"server.health.the-disk-holding-is-filling-up": "Дискът с {name} се запълва. Дни до запълване при това темпо: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "Release အမည်များတွင် {language} အသံ မပြပါ; တင်သွင်းချိန်တွင် စစ်ဆေးထားသော မီဒီယာက ဆုံးဖြတ်သည်",
 	"server.mediafiles.the-name-has-no-audio-which": "ဤ Version လိုအပ်သော {language} အသံ အမည်တွင် မပါပါ",
 	"server.downloads.left-in-to-keep-seeding-remove": "ဆက်လက် seed လုပ်ရန် {name} တွင် ချန်ထားသည် (ရပ်တန့်နေသော နှင့် သေနေသော torrent များကို ဖယ်ရှားရန် ပိတ်ထားသည်)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "ဘာသာစကား မဖော်ပြထားသော dual သို့မဟုတ် multi အသံ; လိုချင်သော ဘာသာစကား အတည်မပြုနိုင်ပါ"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "ဘာသာစကား မဖော်ပြထားသော dual သို့မဟုတ် multi အသံ; လိုချင်သော ဘာသာစကား အတည်မပြုနိုင်ပါ",
 	"server.health.the-disk-holding-is-filling-up": "{name} ရှိသော ဒစ်ခ် ပြည့်လာနေသည်။ ဤနှုန်းဖြင့် ပြည့်ရန် ကျန်ရက်: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

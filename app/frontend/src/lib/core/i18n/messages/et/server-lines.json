@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "väljalaske nimed ei näita heli keeles {language}; kontrollitud meedia otsustab importimisel",
 	"server.mediafiles.the-name-has-no-audio-which": "nimes pole heli keeles {language}, mida see versioon vajab",
 	"server.downloads.left-in-to-keep-seeding-remove": "Jäetud {name} alla jagamise jätkamiseks (Eemalda takerdunud ja surnud torrentid on väljas)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "kahe- või mitmekeelne heli ilma keelt nimetamata; soovitud keel pole kinnitatud"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "kahe- või mitmekeelne heli ilma keelt nimetamata; soovitud keel pole kinnitatud",
 	"server.health.the-disk-holding-is-filling-up": "Ketas, millel on {name}, hakkab täis saama. Päevi täitumiseni selle tempoga: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

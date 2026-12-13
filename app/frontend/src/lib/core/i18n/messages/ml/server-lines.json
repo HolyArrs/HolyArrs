@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "റിലീസ് പേരുകൾ {language} ഓഡിയോ കാണിക്കുന്നില്ല; ഇംപോർട്ടിൽ പരിശോധിച്ച മീഡിയ തീരുമാനിക്കും",
 	"server.mediafiles.the-name-has-no-audio-which": "ഈ പതിപ്പിന് വേണ്ട {language} ഓഡിയോ പേരിൽ ഇല്ല",
 	"server.downloads.left-in-to-keep-seeding-remove": "സീഡിംഗ് തുടരാൻ {name}-ൽ വിട്ടു (നിലച്ചതും മരിച്ചതുമായ ടോറന്റുകൾ നീക്കുക ഓഫാണ്)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "ഭാഷ പറയാത്ത ഡ്യുവൽ അല്ലെങ്കിൽ മൾട്ടി ഓഡിയോ; ആവശ്യമുള്ള ഭാഷ സ്ഥിരീകരിച്ചിട്ടില്ല"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "ഭാഷ പറയാത്ത ഡ്യുവൽ അല്ലെങ്കിൽ മൾട്ടി ഓഡിയോ; ആവശ്യമുള്ള ഭാഷ സ്ഥിരീകരിച്ചിട്ടില്ല",
 	"server.health.the-disk-holding-is-filling-up": "{name} ഉള്ള ഡിസ്ക് നിറയുകയാണ്. ഈ വേഗത്തിൽ നിറയാൻ ബാക്കിയുള്ള ദിവസം: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "发布名称未显示{language}音轨；导入时由检查的媒体决定",
 	"server.mediafiles.the-name-has-no-audio-which": "名称中没有此版本所需的{language}音轨",
 	"server.downloads.left-in-to-keep-seeding-remove": "保留在 {name} 中继续做种（“移除停滞和失效的种子”已关闭）",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "双语或多语音轨，未注明语言；无法确认含有想要的语言"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "双语或多语音轨，未注明语言；无法确认含有想要的语言",
 	"server.health.the-disk-holding-is-filling-up": "{name} 所在磁盘正在变满。按此速度距写满的天数：{days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

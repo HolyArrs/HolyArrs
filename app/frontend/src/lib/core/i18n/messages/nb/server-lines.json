@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "utgivelsesnavn viser ikke lyd på {language}; det undersøkte mediet avgjør ved import",
 	"server.mediafiles.the-name-has-no-audio-which": "navnet har ikke lyd på {language}, som denne versjonen trenger",
 	"server.downloads.left-in-to-keep-seeding-remove": "Latt være i {name} for å fortsette å seede (Fjern fastlåste og døde torrenter er av)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "dobbel- eller multilyd uten oppgitt språk; ingen ønsket språk bekreftet"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "dobbel- eller multilyd uten oppgitt språk; ingen ønsket språk bekreftet",
 	"server.health.the-disk-holding-is-filling-up": "Disken med {name} fylles opp. Dager til den er full med dette tempoet: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

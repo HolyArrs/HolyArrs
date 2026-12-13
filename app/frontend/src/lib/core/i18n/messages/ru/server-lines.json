@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "названия релизов не показывают звук на языке {language}; при импорте решает проверка файла",
 	"server.mediafiles.the-name-has-no-audio-which": "в названии нет звука на языке {language}, который нужен этому варианту",
 	"server.downloads.left-in-to-keep-seeding-remove": "Оставлено в {name} для продолжения раздачи (Удалять зависшие и мёртвые торренты выключено)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "двойная или многоязычная дорожка без указания языка; ни один нужный язык не подтверждён"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "двойная или многоязычная дорожка без указания языка; ни один нужный язык не подтверждён",
 	"server.health.the-disk-holding-is-filling-up": "Диск с {name} заполняется. Дней до заполнения при таком темпе: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

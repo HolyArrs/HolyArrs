@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "የልቀት ስሞች የ{language} ድምፅ አያሳዩም፤ በማስገባት ጊዜ የተፈተሸው ሚዲያ ይወስናል",
 	"server.mediafiles.the-name-has-no-audio-which": "ስሙ ይህ ስሪት የሚፈልገውን የ{language} ድምፅ አልያዘም",
 	"server.downloads.left-in-to-keep-seeding-remove": "ማጋራቱን ለመቀጠል በ{name} ውስጥ ቀርቷል (የቆሙ እና የሞቱ ቶረንቶችን አስወግድ ጠፍቷል)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "ቋንቋ ያልተጠቀሰበት ድርብ ወይም ብዙ ድምፅ፤ የሚፈለግ ቋንቋ አልተረጋገጠም"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "ቋንቋ ያልተጠቀሰበት ድርብ ወይም ብዙ ድምፅ፤ የሚፈለግ ቋንቋ አልተረጋገጠም",
 	"server.health.the-disk-holding-is-filling-up": "{name}ን የያዘው ዲስክ እየሞላ ነው። በዚህ ፍጥነት እስኪሞላ የቀሩ ቀናት፦ {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

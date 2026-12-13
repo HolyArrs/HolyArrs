@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "назви релізів не показують звук мовою {language}; під час імпорту вирішує перевірка файлу",
 	"server.mediafiles.the-name-has-no-audio-which": "у назві немає звуку мовою {language}, потрібного цьому Варіанту",
 	"server.downloads.left-in-to-keep-seeding-remove": "Залишено в {name} для продовження роздачі (Видаляти завислі та мертві торенти вимкнено)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "подвійна або багатомовна доріжка без зазначеної мови; жодну потрібну мову не підтверджено"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "подвійна або багатомовна доріжка без зазначеної мови; жодну потрібну мову не підтверджено",
 	"server.health.the-disk-holding-is-filling-up": "Диск із {name} заповнюється. Днів до заповнення за такого темпу: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "রিলিজের নামে {language} অডিও দেখা যায় না; ইমপোর্টের সময় যাচাই করা মিডিয়া সিদ্ধান্ত নেয়",
 	"server.mediafiles.the-name-has-no-audio-which": "নামে {language} অডিও নেই, যা এই ভার্সনের দরকার",
 	"server.downloads.left-in-to-keep-seeding-remove": "সিডিং চালিয়ে যেতে {name}-এ রাখা হয়েছে (আটকে থাকা ও মৃত টরেন্ট সরান বন্ধ আছে)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "কোনো ভাষার নাম ছাড়া ডুয়াল বা মাল্টি অডিও; কোনো কাঙ্ক্ষিত ভাষা নিশ্চিত নয়"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "কোনো ভাষার নাম ছাড়া ডুয়াল বা মাল্টি অডিও; কোনো কাঙ্ক্ষিত ভাষা নিশ্চিত নয়",
 	"server.health.the-disk-holding-is-filling-up": "{name} যে ডিস্কে আছে সেটি ভরে যাচ্ছে। এই গতিতে ভরতে বাকি দিন: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

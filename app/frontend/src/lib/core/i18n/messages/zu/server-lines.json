@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "amagama okukhishwa awabonisi umsindo we-{language}; imidiya ehloliwe inquma lapho kungeniswa",
 	"server.mediafiles.the-name-has-no-audio-which": "igama alinawo umsindo we-{language}, odingwa yile Nguqulo",
 	"server.downloads.left-in-to-keep-seeding-remove": "Kushiywe ku-{name} ukuze kuqhubeke kusakazwa (Susa ama-torrent amile nafile kuvaliwe)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "umsindo okabili noma oningi ngaphandle kolimi olushiwoyo; alukho ulimi olufunwayo oluqinisekisiwe"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "umsindo okabili noma oningi ngaphandle kolimi olushiwoyo; alukho ulimi olufunwayo oluqinisekisiwe",
 	"server.health.the-disk-holding-is-filling-up": "Idiski ephethe u-{name} iyagcwala. Izinsuku ezisele ize igcwale ngaleli jubane: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

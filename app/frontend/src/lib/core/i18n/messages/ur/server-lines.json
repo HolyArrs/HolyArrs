@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "ریلیز کے نام {language} آڈیو نہیں دکھاتے؛ امپورٹ پر جانچا گیا میڈیا فیصلہ کرتا ہے",
 	"server.mediafiles.the-name-has-no-audio-which": "نام میں {language} آڈیو نہیں، جو اس ورژن کو چاہیے",
 	"server.downloads.left-in-to-keep-seeding-remove": "سیڈنگ جاری رکھنے کے لیے {name} میں چھوڑا گیا (رکے ہوئے اور مردہ ٹورینٹ ہٹائیں بند ہے)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "بغیر زبان کے نام والا ڈوئل یا ملٹی آڈیو؛ کسی مطلوبہ زبان کی تصدیق نہیں"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "بغیر زبان کے نام والا ڈوئل یا ملٹی آڈیو؛ کسی مطلوبہ زبان کی تصدیق نہیں",
 	"server.health.the-disk-holding-is-filling-up": "{name} والی ڈسک بھر رہی ہے۔ اس رفتار سے بھرنے میں باقی دن: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

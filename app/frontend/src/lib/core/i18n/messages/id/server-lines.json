@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "nama rilis tidak menunjukkan audio {language}; media yang diperiksa menentukan saat impor",
 	"server.mediafiles.the-name-has-no-audio-which": "nama tidak memiliki audio {language}, yang dibutuhkan Versi ini",
 	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan di {name} agar tetap seeding (Hapus torrent macet dan mati nonaktif)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio ganda atau multi tanpa bahasa disebut; tidak ada bahasa yang diinginkan terkonfirmasi"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio ganda atau multi tanpa bahasa disebut; tidak ada bahasa yang diinginkan terkonfirmasi",
 	"server.health.the-disk-holding-is-filling-up": "Disk yang menampung {name} mulai penuh. Hari sampai penuh dengan laju ini: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

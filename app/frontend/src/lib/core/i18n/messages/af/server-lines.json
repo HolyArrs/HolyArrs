@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "vrystellingname wys nie {language}-klank nie; die nagegaande media besluit by invoer",
 	"server.mediafiles.the-name-has-no-audio-which": "die naam het geen {language}-klank nie, wat hierdie Weergawe nodig het",
 	"server.downloads.left-in-to-keep-seeding-remove": "In {name} gelaat om aan te hou saai (Verwyder vasgevalde en dooie torrents is af)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubbel- of multi-klank sonder 'n taal genoem; geen gewenste taal bevestig nie"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubbel- of multi-klank sonder 'n taal genoem; geen gewenste taal bevestig nie",
 	"server.health.the-disk-holding-is-filling-up": "Die skyf met {name} raak vol. Dae totdat dit teen hierdie tempo vol is: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

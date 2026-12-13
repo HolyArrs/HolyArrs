@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "tên bản phát hành không cho thấy âm thanh {language}; tệp được kiểm tra sẽ quyết định khi nhập",
 	"server.mediafiles.the-name-has-no-audio-which": "tên không có âm thanh {language} mà Phiên bản này cần",
 	"server.downloads.left-in-to-keep-seeding-remove": "Giữ lại trong {name} để tiếp tục seed (Xóa torrent bị kẹt và chết đang tắt)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "âm thanh kép hoặc đa ngôn ngữ không ghi rõ ngôn ngữ; không xác nhận được ngôn ngữ mong muốn"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "âm thanh kép hoặc đa ngôn ngữ không ghi rõ ngôn ngữ; không xác nhận được ngôn ngữ mong muốn",
 	"server.health.the-disk-holding-is-filling-up": "Ổ đĩa chứa {name} đang đầy dần. Số ngày đến khi đầy với tốc độ này: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

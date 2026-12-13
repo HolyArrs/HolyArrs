@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "ชื่อรีลีสไม่แสดงเสียง{language} สื่อที่ตรวจแล้วจะตัดสินตอนนำเข้า",
 	"server.mediafiles.the-name-has-no-audio-which": "ชื่อไม่มีเสียง{language} ที่เวอร์ชันนี้ต้องการ",
 	"server.downloads.left-in-to-keep-seeding-remove": "เก็บไว้ใน {name} เพื่อซีดต่อ (ปิด ลบทอร์เรนต์ที่ค้างและตาย อยู่)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "เสียงคู่หรือหลายเสียงโดยไม่ระบุภาษา ยืนยันภาษาที่ต้องการไม่ได้"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "เสียงคู่หรือหลายเสียงโดยไม่ระบุภาษา ยืนยันภาษาที่ต้องการไม่ได้",
 	"server.health.the-disk-holding-is-filling-up": "ดิสก์ที่เก็บ {name} กำลังจะเต็ม จำนวนวันจนกว่าจะเต็มตามอัตรานี้: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

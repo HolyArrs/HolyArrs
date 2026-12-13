@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "majina ya matoleo hayaonyeshi sauti ya {language}; faili iliyokaguliwa huamua wakati wa kuingiza",
 	"server.mediafiles.the-name-has-no-audio-which": "jina halina sauti ya {language}, ambayo Toleo hili linahitaji",
 	"server.downloads.left-in-to-keep-seeding-remove": "Imeachwa kwenye {name} ili iendelee ku-seed (Ondoa torrent zilizokwama na zilizokufa imezimwa)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "sauti mbili au nyingi bila lugha kutajwa; hakuna lugha inayotakiwa iliyothibitishwa"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "sauti mbili au nyingi bila lugha kutajwa; hakuna lugha inayotakiwa iliyothibitishwa",
 	"server.health.the-disk-holding-is-filling-up": "Diski yenye {name} inajaa. Siku hadi ijae kwa kasi hii: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

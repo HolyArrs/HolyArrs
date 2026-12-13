@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "リリース名に{language}音声が示されていません。インポート時に確認したメディアで判断します",
 	"server.mediafiles.the-name-has-no-audio-which": "このバージョンに必要な{language}音声が名前にありません",
 	"server.downloads.left-in-to-keep-seeding-remove": "シードを続けるため {name} に残しています（停止・デッドのトレントを削除 はオフ）",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "言語名のないデュアル/マルチ音声。希望の言語を確認できません"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "言語名のないデュアル/マルチ音声。希望の言語を確認できません",
 	"server.health.the-disk-holding-is-filling-up": "{name} があるディスクがいっぱいになりつつあります。このペースで満杯になるまでの日数: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

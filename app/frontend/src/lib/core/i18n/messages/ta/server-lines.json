@@ -2727,9 +2727,6 @@
 	"server.mediafiles.release-names-do-not-show-audio": "வெளியீட்டுப் பெயர்கள் {language} ஆடியோவைக் காட்டவில்லை; இறக்குமதியின்போது சரிபார்த்த மீடியா முடிவு செய்யும்",
 	"server.mediafiles.the-name-has-no-audio-which": "இந்தப் பதிப்புக்குத் தேவையான {language} ஆடியோ பெயரில் இல்லை",
 	"server.downloads.left-in-to-keep-seeding-remove": "சீடிங் தொடர {name}-இல் விடப்பட்டது (முடங்கிய மற்றும் இறந்த டொரன்ட்களை அகற்று அணைக்கப்பட்டுள்ளது)",
-<<<<<<< HEAD
-	"server.mediafiles.dual-or-multi-audio-with-no-2": "மொழி குறிப்பிடாத இரட்டை அல்லது பல ஆடியோ; விரும்பிய மொழி எதுவும் உறுதியாகவில்லை"
-=======
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "மொழி குறிப்பிடாத இரட்டை அல்லது பல ஆடியோ; விரும்பிய மொழி எதுவும் உறுதியாகவில்லை",
 	"server.health.the-disk-holding-is-filling-up": "{name} உள்ள வட்டு நிரம்பி வருகிறது. இந்த வேகத்தில் நிரம்ப மீதமுள்ள நாட்கள்: {days}"
->>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }
