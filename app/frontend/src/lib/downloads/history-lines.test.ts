@@ -273,3 +273,10 @@ describe('a newer release (#1554)', () => {
 		expect(eventText(ev('health_broken', { TitleID: undefined, title_name: undefined, Summary: msg, Data: { check: 'update', state: 'warning', subject: 'HolyArrs 1.3.23', message: msg } }), ctx).line).toBe('HolyArrs 1.3.27 is out');
 	});
 });
+
+describe('a title shown in another language (#2053)', () => {
+	it('takes the English title off the stored summary', () => {
+		const e = ev('episodes_removed', { title_name: 'La casa', title_original: 'The House', Summary: 'The House: removed 2 episodes' });
+		expect(eventText(e, {}).line).toBe('Removed 2 episodes');
+	});
+});
