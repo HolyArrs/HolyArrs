@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "فعلاً راه‌اندازی را رد کن",
 	"welcome.finishSetup": "تمام کردن راه‌اندازی",
 	"welcome.finishSetupAbout": "راه‌اندازی را از همان جایی که ماندی ادامه بده.",
+	"welcome.finishSetupHide": "پنهان کردن",
 	"welcome.bar.goTo": "رفتن به {step}",
 	"welcome.dl.find": "جست‌وجوی {name} در این شبکه",
 	"welcome.dl.notFound": "{name} در این شبکه پیدا نشد. نشانی آن را بنویسید.",

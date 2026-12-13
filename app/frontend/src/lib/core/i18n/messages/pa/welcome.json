@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "ਹੁਣ ਲਈ ਸੈੱਟਅੱਪ ਛੱਡੋ",
 	"welcome.finishSetup": "ਸੈੱਟਅੱਪ ਪੂਰਾ ਕਰੋ",
 	"welcome.finishSetupAbout": "ਸੈੱਟਅੱਪ ਉੱਥੋਂ ਜਾਰੀ ਰੱਖੋ ਜਿੱਥੇ ਛੱਡਿਆ ਸੀ।",
+	"welcome.finishSetupHide": "ਲੁਕਾਓ",
 	"welcome.bar.goTo": "{step} 'ਤੇ ਜਾਓ",
 	"welcome.dl.find": "ਇਸ ਨੈੱਟਵਰਕ 'ਤੇ {name} ਲੱਭੋ",
 	"welcome.dl.notFound": "ਇਸ ਨੈੱਟਵਰਕ 'ਤੇ {name} ਨਹੀਂ ਮਿਲਿਆ। ਇਸਦਾ ਪਤਾ ਲਿਖੋ।",

@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "រំលងការរៀបចំសិន",
 	"welcome.finishSetup": "បញ្ចប់ការរៀបចំ",
 	"welcome.finishSetupAbout": "បន្តការរៀបចំពីកន្លែងដែលអ្នកបានឈប់។",
+	"welcome.finishSetupHide": "លាក់",
 	"welcome.bar.goTo": "ទៅកាន់ {step}",
 	"welcome.dl.find": "ស្វែងរក {name} ក្នុងបណ្ដាញនេះ",
 	"welcome.dl.notFound": "រកមិនឃើញ {name} ក្នុងបណ្ដាញនេះទេ។ វាយអាសយដ្ឋានរបស់វា។",

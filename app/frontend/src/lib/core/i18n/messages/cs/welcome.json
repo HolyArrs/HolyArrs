@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Zatím přeskočit nastavení",
 	"welcome.finishSetup": "Dokončit nastavení",
 	"welcome.finishSetupAbout": "Pokračujte v nastavení tam, kde jste skončili.",
+	"welcome.finishSetupHide": "Skrýt",
 	"welcome.bar.goTo": "Přejít na {step}",
 	"welcome.dl.find": "Hledat {name} v této síti",
 	"welcome.dl.notFound": "{name} v této síti nebyl nalezen. Zadejte jeho adresu.",

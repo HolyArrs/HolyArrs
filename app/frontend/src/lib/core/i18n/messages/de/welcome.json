@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Einrichtung vorerst überspringen",
 	"welcome.finishSetup": "Einrichtung abschließen",
 	"welcome.finishSetupAbout": "Mach mit der Einrichtung dort weiter, wo du aufgehört hast.",
+	"welcome.finishSetupHide": "Ausblenden",
 	"welcome.bar.goTo": "Zu {step}",
 	"welcome.dl.find": "Dieses Netzwerk nach {name} durchsuchen",
 	"welcome.dl.notFound": "{name} wurde in diesem Netzwerk nicht gefunden. Gib die Adresse ein.",

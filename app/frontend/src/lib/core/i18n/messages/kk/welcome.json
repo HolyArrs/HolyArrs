@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Баптауды әзірге өткізу",
 	"welcome.finishSetup": "Баптауды аяқтау",
 	"welcome.finishSetupAbout": "Баптауды тоқтаған жерден жалғастырыңыз.",
+	"welcome.finishSetupHide": "Жасыру",
 	"welcome.bar.goTo": "{step} қадамына өту",
 	"welcome.dl.find": "Бұл желіден {name} іздеу",
 	"welcome.dl.notFound": "Бұл желіден {name} табылмады. Мекенжайын жазыңыз.",

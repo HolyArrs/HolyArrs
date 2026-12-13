@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "暫時跳過設定",
 	"welcome.finishSetup": "完成設定",
 	"welcome.finishSetupAbout": "從上次中斷的地方繼續設定。",
+	"welcome.finishSetupHide": "隱藏",
 	"welcome.bar.goTo": "前往{step}",
 	"welcome.dl.find": "在此網路中搜尋 {name}",
 	"welcome.dl.notFound": "在此網路中找不到 {name}。請輸入它的位址。",

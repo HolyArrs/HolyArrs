@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Slaan opstelling vir nou oor",
 	"welcome.finishSetup": "Maak opstelling klaar",
 	"welcome.finishSetupAbout": "Gaan voort met opstelling waar jy opgehou het.",
+	"welcome.finishSetupHide": "Versteek",
 	"welcome.bar.goTo": "Gaan na {step}",
 	"welcome.dl.find": "Soek hierdie netwerk vir {name}",
 	"welcome.dl.notFound": "Kon {name} nie op hierdie netwerk vind nie. Tik sy adres in.",

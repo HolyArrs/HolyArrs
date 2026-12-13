@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Jäta seadistamine praegu vahele",
 	"welcome.finishSetup": "Lõpeta seadistamine",
 	"welcome.finishSetupAbout": "Jätka seadistamist sealt, kus pooleli jäi.",
+	"welcome.finishSetupHide": "Peida",
 	"welcome.bar.goTo": "Mine: {step}",
 	"welcome.dl.find": "Otsi sellest võrgust {name}",
 	"welcome.dl.notFound": "{name} ei leitud sellest võrgust. Sisesta selle aadress.",

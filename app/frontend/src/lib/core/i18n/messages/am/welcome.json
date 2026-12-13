@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "ማዋቀሩን ለአሁን ዝለል",
 	"welcome.finishSetup": "ማዋቀሩን ጨርስ",
 	"welcome.finishSetupAbout": "ማዋቀሩን ካቆምክበት ቀጥል።",
+	"welcome.finishSetupHide": "ደብቅ",
 	"welcome.bar.goTo": "ወደ {step} ሂድ",
 	"welcome.dl.find": "በዚህ አውታረ መረብ ላይ {name}ን ፈልግ",
 	"welcome.dl.notFound": "{name} በዚህ አውታረ መረብ ላይ አልተገኘም። አድራሻውን ጻፍ።",

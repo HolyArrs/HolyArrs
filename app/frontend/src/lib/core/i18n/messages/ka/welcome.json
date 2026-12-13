@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "დაყენების ახლა გამოტოვება",
 	"welcome.finishSetup": "დაყენების დასრულება",
 	"welcome.finishSetupAbout": "განაგრძეთ დაყენება იქიდან, სადაც შეჩერდით.",
+	"welcome.finishSetupHide": "დამალვა",
 	"welcome.bar.goTo": "გადასვლა: {step}",
 	"welcome.dl.find": "{name}-ის ძებნა ამ ქსელში",
 	"welcome.dl.notFound": "{name} ამ ქსელში ვერ მოიძებნა. აკრიფეთ მისი მისამართი.",

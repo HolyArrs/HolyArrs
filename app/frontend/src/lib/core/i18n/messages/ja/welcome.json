@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "今はセットアップをスキップ",
 	"welcome.finishSetup": "セットアップを完了",
 	"welcome.finishSetupAbout": "中断したところからセットアップを再開します。",
+	"welcome.finishSetupHide": "非表示",
 	"welcome.bar.goTo": "{step} へ移動",
 	"welcome.dl.find": "このネットワークで {name} を探す",
 	"welcome.dl.notFound": "このネットワークで {name} が見つかりませんでした。アドレスを入力してください。",

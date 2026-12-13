@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Ruka usanidi kwa sasa",
 	"welcome.finishSetup": "Maliza usanidi",
 	"welcome.finishSetupAbout": "Endelea na usanidi ulipoachia.",
+	"welcome.finishSetupHide": "Ficha",
 	"welcome.bar.goTo": "Nenda kwa {step}",
 	"welcome.dl.find": "Tafuta {name} kwenye mtandao huu",
 	"welcome.dl.notFound": "Haikupata {name} kwenye mtandao huu. Andika anwani yake.",

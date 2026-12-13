@@ -349,7 +349,7 @@ func (a *Auth) me(w http.ResponseWriter, r *http.Request) {
 	setupOpen, setupSkipped := false, false
 	if who.Role == webserver.RoleOwner {
 		setupOpen = database.SettingOr(r.Context(), a.s.Read(), settingsGroup, settingFirstRunDone, "") != "1"
-		setupSkipped = !setupOpen && database.SettingOr(r.Context(), a.s.Read(), settingsGroup, settingFirstRunSkipped, "") == "1"
+		setupSkipped = !setupOpen && database.SettingOr(r.Context(), a.s.Read(), settingsGroup, settingFirstRunSkipped, "") == "1" && !a.setupCardHidden.Load()
 	}
 	writeJSON(w, http.StatusOK, map[string]any{"id": who.UserID, "name": who.Name, "via": who.Via, "csrf": who.CSRF, "role": who.Role,
 		"perms": who.Effective(), "two_factor": who.TwoFactor, "must_two_factor": who.MustTwoFactor, "auth_method": who.AuthMethod,

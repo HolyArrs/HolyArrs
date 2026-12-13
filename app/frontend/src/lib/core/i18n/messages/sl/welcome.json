@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Zaenkrat preskoči nastavitev",
 	"welcome.finishSetup": "Dokončaj nastavitev",
 	"welcome.finishSetupAbout": "Nadaljuj nastavitev, kjer si ostal.",
+	"welcome.finishSetupHide": "Skrij",
 	"welcome.bar.goTo": "Pojdi na {step}",
 	"welcome.dl.find": "Poišči {name} v tem omrežju",
 	"welcome.dl.notFound": "{name} ni bil najden v tem omrežju. Vnesi njegov naslov.",

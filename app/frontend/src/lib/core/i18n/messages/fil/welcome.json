@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Laktawan muna ang setup",
 	"welcome.finishSetup": "Tapusin ang setup",
 	"welcome.finishSetupAbout": "Ituloy ang setup kung saan ka huminto.",
+	"welcome.finishSetupHide": "Itago",
 	"welcome.bar.goTo": "Pumunta sa {step}",
 	"welcome.dl.find": "Hanapin ang {name} sa network na ito",
 	"welcome.dl.notFound": "Hindi nakita ang {name} sa network na ito. I-type ang address nito.",

@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "ข้ามการตั้งค่าไปก่อน",
 	"welcome.finishSetup": "ตั้งค่าให้เสร็จ",
 	"welcome.finishSetupAbout": "ตั้งค่าต่อจากที่ค้างไว้",
+	"welcome.finishSetupHide": "ซ่อน",
 	"welcome.bar.goTo": "ไปที่ {step}",
 	"welcome.dl.find": "ค้นหา {name} ในเครือข่ายนี้",
 	"welcome.dl.notFound": "ไม่พบ {name} ในเครือข่ายนี้ พิมพ์ที่อยู่ของมัน",

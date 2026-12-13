@@ -86,6 +86,7 @@ type Auth struct {
 	now             func() time.Time
 	hash            hashParams
 	skipLocal       atomic.Bool
+	setupCardHidden atomic.Bool // the owner hid the Finish setup card; never saved, so a restart shows it again
 	localNets       atomic.Pointer[localNets]
 	localPerson     atomic.Int64 // who local visitors become; 0 is the owner (local_person.go)
 	dummy           string

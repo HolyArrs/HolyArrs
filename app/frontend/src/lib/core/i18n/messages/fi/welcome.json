@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Ohita käyttöönotto toistaiseksi",
 	"welcome.finishSetup": "Viimeistele käyttöönotto",
 	"welcome.finishSetupAbout": "Jatka käyttöönottoa siitä, mihin jäit.",
+	"welcome.finishSetupHide": "Piilota",
 	"welcome.bar.goTo": "Siirry: {step}",
 	"welcome.dl.find": "Etsi {name} tästä verkosta",
 	"welcome.dl.notFound": "{name} ei löytynyt tästä verkosta. Kirjoita sen osoite.",

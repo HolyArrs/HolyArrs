@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Bỏ qua thiết lập lúc này",
 	"welcome.finishSetup": "Hoàn tất thiết lập",
 	"welcome.finishSetupAbout": "Tiếp tục thiết lập từ chỗ bạn đã dừng.",
+	"welcome.finishSetupHide": "Ẩn",
 	"welcome.bar.goTo": "Đi tới {step}",
 	"welcome.dl.find": "Tìm {name} trong mạng này",
 	"welcome.dl.notFound": "Không tìm thấy {name} trong mạng này. Nhập địa chỉ của nó.",

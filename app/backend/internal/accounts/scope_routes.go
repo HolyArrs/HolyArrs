@@ -120,6 +120,7 @@ var RouteScopes = map[string]string{
 	"POST /api/v1/auth/keys":                    webserver.ScopeAdmin,
 	"POST /api/v1/auth/reauth":                  webserver.ScopeAdmin,
 	"POST /api/v1/auth/setup/done":              webserver.ScopeAdmin,
+	"POST /api/v1/auth/setup/hide-card":         webserver.ScopeAdmin,
 	"POST /api/v1/auth/oidc/link":               webserver.ScopeAdmin,
 	"GET /api/v1/media-servers/{id}/libraries":  webserver.ScopeAdmin,
 	"GET /api/v1/auth/plex/servers":             webserver.ScopeAdmin,

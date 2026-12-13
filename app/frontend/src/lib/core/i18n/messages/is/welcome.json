@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Sleppa uppsetningu í bili",
 	"welcome.finishSetup": "Ljúka uppsetningu",
 	"welcome.finishSetupAbout": "Haltu áfram með uppsetninguna þar sem frá var horfið.",
+	"welcome.finishSetupHide": "Fela",
 	"welcome.bar.goTo": "Fara í {step}",
 	"welcome.dl.find": "Leita að {name} á þessu neti",
 	"welcome.dl.notFound": "{name} fannst ekki á þessu neti. Sláðu inn vistfangið.",

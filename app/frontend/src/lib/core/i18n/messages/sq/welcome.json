@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Kapërce konfigurimin tani për tani",
 	"welcome.finishSetup": "Përfundo konfigurimin",
 	"welcome.finishSetupAbout": "Vazhdo konfigurimin aty ku e le.",
+	"welcome.finishSetupHide": "Fshih",
 	"welcome.bar.goTo": "Shko te {step}",
 	"welcome.dl.find": "Kërko {name} në këtë rrjet",
 	"welcome.dl.notFound": "{name} nuk u gjet në këtë rrjet. Shkruaj adresën e tij.",

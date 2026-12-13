@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Configuratie nu overslaan",
 	"welcome.finishSetup": "Configuratie afronden",
 	"welcome.finishSetupAbout": "Ga verder met de configuratie waar je gebleven was.",
+	"welcome.finishSetupHide": "Verbergen",
 	"welcome.bar.goTo": "Naar {step}",
 	"welcome.dl.find": "Zoek {name} op dit netwerk",
 	"welcome.dl.notFound": "{name} niet gevonden op dit netwerk. Typ het adres.",

@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Yeqa ukusetha okwamanje",
 	"welcome.finishSetup": "Qeda ukusetha",
 	"welcome.finishSetupAbout": "Qhubeka nokusetha lapho ubugcine khona.",
+	"welcome.finishSetupHide": "Fihla",
 	"welcome.bar.goTo": "Iya ku-{step}",
 	"welcome.dl.find": "Sesha le nethiwekhi ukuthola i-{name}",
 	"welcome.dl.notFound": "Ayitholakalanga i-{name} kule nethiwekhi. Bhala ikheli layo.",

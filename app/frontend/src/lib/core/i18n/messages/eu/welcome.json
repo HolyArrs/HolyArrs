@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Saltatu konfigurazioa oraingoz",
 	"welcome.finishSetup": "Amaitu konfigurazioa",
 	"welcome.finishSetupAbout": "Jarraitu konfigurazioa utzi zenuen lekutik.",
+	"welcome.finishSetupHide": "Ezkutatu",
 	"welcome.bar.goTo": "Joan hona: {step}",
 	"welcome.dl.find": "Bilatu sare honetan: {name}",
 	"welcome.dl.notFound": "Ez da aurkitu sare honetan: {name}. Idatzi bere helbidea.",

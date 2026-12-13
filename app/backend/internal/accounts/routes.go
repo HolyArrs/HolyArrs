@@ -17,6 +17,7 @@ func (a *Auth) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/auth/logout", a.logout)
 	m.HandleFunc("POST /api/v1/auth/reauth", a.reauth)
 	m.HandleFunc("POST /api/v1/auth/setup/done", a.setupDone)
+	m.HandleFunc("POST /api/v1/auth/setup/hide-card", a.hideSetupCard)
 	m.HandleFunc("POST /api/v1/auth/setup/link/{kind}", a.setupLink)
 	m.HandleFunc("PUT /api/v1/auth/setup/account", a.setupAccount)
 	m.HandleFunc("GET /api/v1/auth/me", a.me)

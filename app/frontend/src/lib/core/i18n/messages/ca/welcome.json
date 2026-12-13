@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Omet la configuració per ara",
 	"welcome.finishSetup": "Acaba la configuració",
 	"welcome.finishSetupAbout": "Continua la configuració on la vas deixar.",
+	"welcome.finishSetupHide": "Amaga",
 	"welcome.bar.goTo": "Ves a {step}",
 	"welcome.dl.find": "Cerca {name} en aquesta xarxa",
 	"welcome.dl.notFound": "No s'ha trobat {name} en aquesta xarxa. Escriu-ne l'adreça.",

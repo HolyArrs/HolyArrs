@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Hoppa över installationen just nu",
 	"welcome.finishSetup": "Slutför installationen",
 	"welcome.finishSetupAbout": "Fortsätt installationen där du slutade.",
+	"welcome.finishSetupHide": "Dölj",
 	"welcome.bar.goTo": "Gå till {step}",
 	"welcome.dl.find": "Sök efter {name} i det här nätverket",
 	"welcome.dl.notFound": "Hittade inte {name} i det här nätverket. Skriv in adressen.",

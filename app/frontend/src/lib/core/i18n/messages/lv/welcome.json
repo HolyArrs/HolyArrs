@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Pagaidām izlaist iestatīšanu",
 	"welcome.finishSetup": "Pabeigt iestatīšanu",
 	"welcome.finishSetupAbout": "Turpini iestatīšanu no vietas, kur apstājies.",
+	"welcome.finishSetupHide": "Paslēpt",
 	"welcome.bar.goTo": "Pāriet uz {step}",
 	"welcome.dl.find": "Meklēt {name} šajā tīklā",
 	"welcome.dl.notFound": "{name} šajā tīklā netika atrasts. Ierakstiet tā adresi.",

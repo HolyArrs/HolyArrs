@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "초기 설정은 나중에",
 	"welcome.finishSetup": "초기 설정 마치기",
 	"welcome.finishSetupAbout": "중단한 곳부터 초기 설정을 이어서 진행하세요.",
+	"welcome.finishSetupHide": "숨기기",
 	"welcome.bar.goTo": "{step}(으)로 이동",
 	"welcome.dl.find": "이 네트워크에서 {name} 찾기",
 	"welcome.dl.notFound": "이 네트워크에서 {name}을(를) 찾지 못했습니다. 주소를 입력하세요.",

@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Lewati penyiapan dulu",
 	"welcome.finishSetup": "Selesaikan penyiapan",
 	"welcome.finishSetupAbout": "Lanjutkan penyiapan dari bagian terakhir.",
+	"welcome.finishSetupHide": "Sembunyikan",
 	"welcome.bar.goTo": "Ke {step}",
 	"welcome.dl.find": "Cari {name} di jaringan ini",
 	"welcome.dl.notFound": "{name} tidak ditemukan di jaringan ini. Ketik alamatnya.",

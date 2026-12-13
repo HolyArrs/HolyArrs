@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "സജ്ജീകരണം ഇപ്പോൾ ഒഴിവാക്കുക",
 	"welcome.finishSetup": "സജ്ജീകരണം പൂർത്തിയാക്കുക",
 	"welcome.finishSetupAbout": "നിർത്തിയിടത്ത് നിന്ന് സജ്ജീകരണം തുടരുക.",
+	"welcome.finishSetupHide": "മറയ്ക്കുക",
 	"welcome.bar.goTo": "{step}-ലേക്ക് പോകുക",
 	"welcome.dl.find": "ഈ നെറ്റ്‌വർക്കിൽ {name} തിരയുക",
 	"welcome.dl.notFound": "ഈ നെറ്റ്‌വർക്കിൽ {name} കണ്ടെത്തിയില്ല. അതിന്റെ വിലാസം ടൈപ്പ് ചെയ്യുക.",

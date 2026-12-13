@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Прескокни го поставувањето засега",
 	"welcome.finishSetup": "Заврши го поставувањето",
 	"welcome.finishSetupAbout": "Продолжи го поставувањето од каде што застана.",
+	"welcome.finishSetupHide": "Сокриј",
 	"welcome.bar.goTo": "Оди на {step}",
 	"welcome.dl.find": "Барај {name} на оваа мрежа",
 	"welcome.dl.notFound": "{name} не е најден на оваа мрежа. Внеси ја неговата адреса.",

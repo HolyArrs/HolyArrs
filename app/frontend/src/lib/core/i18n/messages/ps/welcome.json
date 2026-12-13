@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "جوړښت اوس پرېږدئ",
 	"welcome.finishSetup": "جوړښت بشپړ کړئ",
 	"welcome.finishSetupAbout": "جوړښت له هماغه ځایه پیل کړئ چې پرېښی مو و.",
+	"welcome.finishSetupHide": "پټ کړئ",
 	"welcome.bar.goTo": "{step} ته لاړ شئ",
 	"welcome.dl.find": "په دې شبکه کې {name} ولټوئ",
 	"welcome.dl.notFound": "{name} په دې شبکه کې ونه موندل شو. پته یې ولیکئ.",

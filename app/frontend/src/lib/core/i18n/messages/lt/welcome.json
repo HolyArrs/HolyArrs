@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Kol kas praleisti nustatymą",
 	"welcome.finishSetup": "Baigti nustatymą",
 	"welcome.finishSetupAbout": "Tęskite nustatymą nuo ten, kur sustojote.",
+	"welcome.finishSetupHide": "Slėpti",
 	"welcome.bar.goTo": "Eiti į {step}",
 	"welcome.dl.find": "Ieškoti {name} šiame tinkle",
 	"welcome.dl.notFound": "{name} šiame tinkle nerastas. Įveskite jo adresą.",

@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Παράλειψη ρύθμισης προς το παρόν",
 	"welcome.finishSetup": "Ολοκλήρωση ρύθμισης",
 	"welcome.finishSetupAbout": "Συνεχίστε τη ρύθμιση από εκεί που σταματήσατε.",
+	"welcome.finishSetupHide": "Απόκρυψη",
 	"welcome.bar.goTo": "Μετάβαση σε {step}",
 	"welcome.dl.find": "Αναζήτηση του {name} σε αυτό το δίκτυο",
 	"welcome.dl.notFound": "Το {name} δεν βρέθηκε σε αυτό το δίκτυο. Γράψτε τη διεύθυνσή του.",

@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Sozlashni hozircha o'tkazib yuborish",
 	"welcome.finishSetup": "Sozlashni tugatish",
 	"welcome.finishSetupAbout": "Sozlashni to'xtagan joyingizdan davom ettiring.",
+	"welcome.finishSetupHide": "Yashirish",
 	"welcome.bar.goTo": "{step} ga o'tish",
 	"welcome.dl.find": "Bu tarmoqdan {name} ni qidirish",
 	"welcome.dl.notFound": "Bu tarmoqda {name} topilmadi. Uning manzilini yozing.",

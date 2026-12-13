@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "ఇప్పటికి సెటప్ దాటవేయి",
 	"welcome.finishSetup": "సెటప్ పూర్తి చేయి",
 	"welcome.finishSetupAbout": "మీరు ఆపిన చోటు నుండి సెటప్ కొనసాగించండి.",
+	"welcome.finishSetupHide": "దాచు",
 	"welcome.bar.goTo": "{step}కు వెళ్లండి",
 	"welcome.dl.find": "ఈ నెట్‌వర్క్‌లో {name} కోసం వెతకండి",
 	"welcome.dl.notFound": "ఈ నెట్‌వర్క్‌లో {name} దొరకలేదు. దాని చిరునామా టైప్ చేయండి.",

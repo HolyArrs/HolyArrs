@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Quraşdırmanı hələlik keç",
 	"welcome.finishSetup": "Quraşdırmanı bitir",
 	"welcome.finishSetupAbout": "Quraşdırmanı qaldığınız yerdən davam etdirin.",
+	"welcome.finishSetupHide": "Gizlət",
 	"welcome.bar.goTo": "{step} addımına keç",
 	"welcome.dl.find": "Bu şəbəkədə {name} axtar",
 	"welcome.dl.notFound": "{name} bu şəbəkədə tapılmadı. Ünvanını yazın.",

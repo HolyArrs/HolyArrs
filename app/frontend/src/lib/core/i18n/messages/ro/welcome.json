@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Sari peste configurare deocamdată",
 	"welcome.finishSetup": "Finalizează configurarea",
 	"welcome.finishSetupAbout": "Continuă configurarea de unde ai rămas.",
+	"welcome.finishSetupHide": "Ascunde",
 	"welcome.bar.goTo": "Mergi la {step}",
 	"welcome.dl.find": "Caută {name} în această rețea",
 	"welcome.dl.notFound": "{name} nu a fost găsit în această rețea. Scrie-i adresa.",

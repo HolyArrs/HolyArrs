@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "تخطَّ الإعداد الآن",
 	"welcome.finishSetup": "إنهاء الإعداد",
 	"welcome.finishSetupAbout": "تابع الإعداد من حيث توقفت.",
+	"welcome.finishSetupHide": "إخفاء",
 	"welcome.bar.goTo": "الانتقال إلى {step}",
 	"welcome.dl.find": "ابحث عن {name} في هذه الشبكة",
 	"welcome.dl.notFound": "لم يُعثر على {name} في هذه الشبكة. اكتب عنوانه.",

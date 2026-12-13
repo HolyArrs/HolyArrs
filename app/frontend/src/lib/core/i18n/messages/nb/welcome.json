@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Hopp over oppsettet for nå",
 	"welcome.finishSetup": "Fullfør oppsettet",
 	"welcome.finishSetupAbout": "Fortsett oppsettet der du slapp.",
+	"welcome.finishSetupHide": "Skjul",
 	"welcome.bar.goTo": "Gå til {step}",
 	"welcome.dl.find": "Søk etter {name} på dette nettverket",
 	"welcome.dl.notFound": "Fant ikke {name} på dette nettverket. Skriv inn adressen.",

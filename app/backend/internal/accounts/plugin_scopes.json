@@ -614,6 +614,7 @@
   "POST /api/v1/auth/reauth",
   "POST /api/v1/auth/setup",
   "POST /api/v1/auth/setup/done",
+  "POST /api/v1/auth/setup/hide-card",
   "POST /api/v1/auth/setup/language/{code}",
   "POST /api/v1/auth/setup/link/{kind}",
   "POST /api/v1/auth/setup/media-server/{kind}",

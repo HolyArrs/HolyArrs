@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Առայժմ բաց թողնել կարգավորումը",
 	"welcome.finishSetup": "Ավարտել կարգավորումը",
 	"welcome.finishSetupAbout": "Շարունակեք կարգավորումը այնտեղից, որտեղ կանգ էիք առել։",
+	"welcome.finishSetupHide": "Թաքցնել",
 	"welcome.bar.goTo": "Անցնել {step}",
 	"welcome.dl.find": "Որոնել {name}-ը այս ցանցում",
 	"welcome.dl.notFound": "{name}-ը այս ցանցում չգտնվեց։ Մուտքագրեք դրա հասցեն։",

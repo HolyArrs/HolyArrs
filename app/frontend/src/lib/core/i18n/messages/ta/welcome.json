@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "இப்போதைக்கு அமைப்பைத் தவிர்",
 	"welcome.finishSetup": "அமைப்பை முடி",
 	"welcome.finishSetupAbout": "விட்ட இடத்திலிருந்து அமைப்பைத் தொடருங்கள்.",
+	"welcome.finishSetupHide": "மறை",
 	"welcome.bar.goTo": "{step} க்குச் செல்",
 	"welcome.dl.find": "இந்த நெட்வொர்க்கில் {name}-ஐத் தேடு",
 	"welcome.dl.notFound": "இந்த நெட்வொர்க்கில் {name} கிடைக்கவில்லை. அதன் முகவரியை உள்ளிடுங்கள்.",

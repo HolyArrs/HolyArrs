@@ -290,3 +290,13 @@ func (a *Auth) setupDone(w http.ResponseWriter, r *http.Request) {
 	}
 	writeJSON(w, http.StatusOK, map[string]bool{"done": true})
 }
+
+// hideSetupCard hides the Finish setup card until the next restart.
+func (a *Auth) hideSetupCard(w http.ResponseWriter, r *http.Request) {
+	if who, ok := webserver.From(r.Context()); !ok || who.Role != webserver.RoleOwner {
+		fail(w, http.StatusForbidden, "only the owner finishes first-run setup")
+		return
+	}
+	a.setupCardHidden.Store(true)
+	w.WriteHeader(http.StatusNoContent)
+}

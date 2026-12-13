@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Langkau persediaan buat masa ini",
 	"welcome.finishSetup": "Selesaikan persediaan",
 	"welcome.finishSetupAbout": "Sambung persediaan dari tempat anda berhenti.",
+	"welcome.finishSetupHide": "Sembunyikan",
 	"welcome.bar.goTo": "Pergi ke {step}",
 	"welcome.dl.find": "Cari {name} dalam rangkaian ini",
 	"welcome.dl.notFound": "{name} tidak ditemui dalam rangkaian ini. Taip alamatnya.",

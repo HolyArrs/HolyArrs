@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Hepgor y gosod am nawr",
 	"welcome.finishSetup": "Gorffen y gosod",
 	"welcome.finishSetupAbout": "Ailafael yn y gosod lle gwnaethoch adael.",
+	"welcome.finishSetupHide": "Cuddio",
 	"welcome.bar.goTo": "Mynd i {step}",
 	"welcome.dl.find": "Chwilio'r rhwydwaith hwn am {name}",
 	"welcome.dl.notFound": "Heb ddod o hyd i {name} ar y rhwydwaith hwn. Teipiwch ei gyfeiriad.",

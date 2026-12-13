@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "စနစ်ထည့်သွင်းမှုကို ယခု ကျော်ရန်",
 	"welcome.finishSetup": "စနစ်ထည့်သွင်းမှု ပြီးစေရန်",
 	"welcome.finishSetupAbout": "ရပ်ခဲ့သည့်နေရာမှ စနစ်ထည့်သွင်းမှုကို ဆက်လုပ်ပါ။",
+	"welcome.finishSetupHide": "ဖျောက်ရန်",
 	"welcome.bar.goTo": "{step} သို့ သွားရန်",
 	"welcome.dl.find": "ဤကွန်ရက်တွင် {name} ကို ရှာရန်",
 	"welcome.dl.notFound": "ဤကွန်ရက်တွင် {name} ကို မတွေ့ပါ။ ၎င်း၏လိပ်စာ ရိုက်ပါ။",

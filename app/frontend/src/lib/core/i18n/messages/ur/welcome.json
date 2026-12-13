@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "ابھی سیٹ اپ چھوڑیں",
 	"welcome.finishSetup": "سیٹ اپ مکمل کریں",
 	"welcome.finishSetupAbout": "سیٹ اپ وہیں سے جاری رکھیں جہاں چھوڑا تھا۔",
+	"welcome.finishSetupHide": "چھپائیں",
 	"welcome.bar.goTo": "{step} پر جائیں",
 	"welcome.dl.find": "اس نیٹ ورک پر {name} تلاش کریں",
 	"welcome.dl.notFound": "اس نیٹ ورک پر {name} نہیں ملا۔ اس کا پتہ لکھیں۔",

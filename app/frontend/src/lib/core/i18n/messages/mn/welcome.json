@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Тохиргоог одоохондоо алгасах",
 	"welcome.finishSetup": "Тохиргоог дуусгах",
 	"welcome.finishSetupAbout": "Тохиргоог орхисон газраасаа үргэлжлүүлнэ үү.",
+	"welcome.finishSetupHide": "Нуух",
 	"welcome.bar.goTo": "{step} руу очих",
 	"welcome.dl.find": "Энэ сүлжээнээс {name}-г хайх",
 	"welcome.dl.notFound": "Энэ сүлжээнээс {name} олдсонгүй. Хаягийг нь бичнэ үү.",

@@ -455,6 +455,11 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		},
 		loadMinPassword,
 		loadWays,
+		// The X on the Finish setup card: gone at once; the server forgets it on restart.
+		async hideSetupCard() {
+			s.setupSkipped = false;
+			await client.post('/auth/setup/hide-card');
+		},
 		// The Settings switch saved a new hands-off mode.
 		setHandsOff(on: boolean) {
 			s.handsOff = on;

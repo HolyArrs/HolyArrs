@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Finish setup later",
 	"welcome.finishSetup": "Finish setup",
 	"welcome.finishSetupAbout": "Pick up setup where you left off.",
+	"welcome.finishSetupHide": "Hide",
 	"welcome.bar.goTo": "Go to {step}",
 	"welcome.dl.find": "Search this network for {name}",
 	"welcome.dl.notFound": "Didn't find {name} on this network. Type its address.",

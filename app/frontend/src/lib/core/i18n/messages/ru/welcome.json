@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Пропустить настройку",
 	"welcome.finishSetup": "Завершить настройку",
 	"welcome.finishSetupAbout": "Продолжите настройку с того места, где остановились.",
+	"welcome.finishSetupHide": "Скрыть",
 	"welcome.bar.goTo": "Перейти: {step}",
 	"welcome.dl.find": "Искать {name} в этой сети",
 	"welcome.dl.notFound": "{name} не найден в этой сети. Введите его адрес.",

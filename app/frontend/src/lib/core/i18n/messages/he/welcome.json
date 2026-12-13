@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "דלג על ההגדרה בינתיים",
 	"welcome.finishSetup": "סיום ההגדרה",
 	"welcome.finishSetupAbout": "המשך את ההגדרה מהמקום שבו עצרת.",
+	"welcome.finishSetupHide": "הסתרה",
 	"welcome.bar.goTo": "מעבר אל {step}",
 	"welcome.dl.find": "חיפוש {name} ברשת הזו",
 	"welcome.dl.notFound": "{name} לא נמצא ברשת הזו. הקלידו את הכתובת שלו.",

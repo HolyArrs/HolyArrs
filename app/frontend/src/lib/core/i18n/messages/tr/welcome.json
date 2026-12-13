@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Kurulumu şimdilik geç",
 	"welcome.finishSetup": "Kurulumu bitir",
 	"welcome.finishSetupAbout": "Kuruluma kaldığın yerden devam et.",
+	"welcome.finishSetupHide": "Gizle",
 	"welcome.bar.goTo": "{step} adımına git",
 	"welcome.dl.find": "Bu ağda {name} ara",
 	"welcome.dl.notFound": "{name} bu ağda bulunamadı. Adresini yaz.",

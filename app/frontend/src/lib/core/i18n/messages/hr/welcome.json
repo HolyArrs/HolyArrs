@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Preskoči postavljanje za sada",
 	"welcome.finishSetup": "Dovrši postavljanje",
 	"welcome.finishSetupAbout": "Nastavi postavljanje tamo gdje si stao.",
+	"welcome.finishSetupHide": "Sakrij",
 	"welcome.bar.goTo": "Idi na {step}",
 	"welcome.dl.find": "Potraži {name} na ovoj mreži",
 	"welcome.dl.notFound": "{name} nije pronađen na ovoj mreži. Upišite njegovu adresu.",

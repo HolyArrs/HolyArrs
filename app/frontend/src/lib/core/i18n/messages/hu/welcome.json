@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Most kihagyom a beállítást",
 	"welcome.finishSetup": "Beállítás befejezése",
 	"welcome.finishSetupAbout": "Folytassa a beállítást ott, ahol abbahagyta.",
+	"welcome.finishSetupHide": "Elrejtés",
 	"welcome.bar.goTo": "Ugrás: {step}",
 	"welcome.dl.find": "{name} keresése ezen a hálózaton",
 	"welcome.dl.notFound": "A(z) {name} nem található ezen a hálózaton. Írd be a címét.",

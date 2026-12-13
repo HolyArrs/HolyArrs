@@ -257,6 +257,7 @@
 	"welcome.skipSetup": "Pomiń konfigurację na razie",
 	"welcome.finishSetup": "Dokończ konfigurację",
 	"welcome.finishSetupAbout": "Wróć do konfiguracji tam, gdzie skończyłeś.",
+	"welcome.finishSetupHide": "Ukryj",
 	"welcome.bar.goTo": "Przejdź do: {step}",
 	"welcome.dl.find": "Szukaj {name} w tej sieci",
 	"welcome.dl.notFound": "Nie znaleziono {name} w tej sieci. Wpisz jego adres.",
