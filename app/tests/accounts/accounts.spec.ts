@@ -614,7 +614,7 @@ test('a save on a host name HolyArrs does not know says why and where to add the
 	await page.getByLabel('Password', { exact: true }).fill(owner().password);
 	await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 	await expect(page.getByText("Saving is blocked because HolyArrs doesn't know the name unknown-name.localhost.")).toBeVisible();
-	await expect(page.getByText(/Settings > Sign-in and security > Allowed host names/)).toBeVisible();
+	await expect(page.getByText(/Settings › Sign-in › Allowed host names/).first()).toBeVisible();
 	await expect(page).toHaveURL(/\/login/);
 	await page.context().close();
 });
