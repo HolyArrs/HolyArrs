@@ -4,6 +4,7 @@ import (
 	"context"
 	"net/http"
 	"path"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -69,6 +70,7 @@ func (h *Handlers) heldBetter(ctx context.Context, t mediafiles.Title) ([]HeldBe
 	for _, id := range order {
 		row := HeldBetter{Files: []HeldFile{}}
 		var replaced []int64
+		var labels []string
 		seen := map[int64]bool{}
 		for _, s := range bySlot[id] {
 			if s.FileID == nil {
@@ -84,7 +86,9 @@ func (h *Handlers) heldBetter(ctx context.Context, t mediafiles.Title) ([]HeldBe
 				continue
 			}
 			replaced = append(replaced, s.ID)
-			row.Version = v.Label
+			if !slices.Contains(labels, v.Label) {
+				labels = append(labels, v.Label)
+			}
 			// One file can fill several episodes; it is compared once.
 			if seen[f.ID] {
 				continue
@@ -101,6 +105,7 @@ func (h *Handlers) heldBetter(ctx context.Context, t mediafiles.Title) ([]HeldBe
 		if len(replaced) == 0 {
 			continue
 		}
+		row.Version = strings.Join(labels, ", ")
 		var rel domain.Release
 		if err := database.Get(ctx, db, "releases", id, &rel); err != nil {
 			return nil, err
