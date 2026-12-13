@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Shkon te {folder} ({group}).",
 	"requests.add.autoNone": "Asnjë grup ruajtjeje nuk ka dosje me hapësirë për momentin.",
 	"requests.lists.simkl": "Listë Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Dosja e zakonshme"
 }

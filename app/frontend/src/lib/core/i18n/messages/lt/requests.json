@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Patenka į {folder} ({group}).",
 	"requests.add.autoNone": "Šiuo metu nė viena saugyklų grupė neturi aplanko su vieta.",
 	"requests.lists.simkl": "Simkl sąrašas",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Įprastas aplankas"
 }

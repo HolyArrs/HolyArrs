@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "ទុកក្នុង {name} ដើម្បីបន្ត seed (ដកតូរ៉េនដែលជាប់គាំង និងស្លាប់ ត្រូវបានបិទ)",
 	"server.library.deleted-the-files-of": "បានលុបឯកសារ {label} របស់ {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "សំឡេងពីរ ឬច្រើនដោយគ្មានឈ្មោះភាសា; មិនមានភាសាដែលចង់បានត្រូវបានបញ្ជាក់",
-	"server.health.the-disk-holding-is-filling-up": "ថាសដែលផ្ទុក {name} ជិតពេញហើយ។ ចំនួនថ្ងៃរហូតដល់ពេញតាមល្បឿននេះ៖ {days}"
+	"server.health.the-disk-holding-is-filling-up": "ថាសដែលផ្ទុក {name} ជិតពេញហើយ។ ចំនួនថ្ងៃរហូតដល់ពេញតាមល្បឿននេះ៖ {days}",
+	"server.requests.the-request-was-approved-but-the": "សំណើត្រូវបានអនុម័ត ប៉ុន្តែមិនអាចបន្ថែមច្បាប់ចម្លងមួយទៀតបានទេ។ បន្ថែមវាពីទំព័រចំណងជើង។"
 }

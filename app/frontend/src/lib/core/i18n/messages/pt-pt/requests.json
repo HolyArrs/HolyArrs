@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Vai para {folder} ({group}).",
 	"requests.add.autoNone": "Nenhum grupo de armazenamento tem agora uma pasta com espaço.",
 	"requests.lists.simkl": "Lista do Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Pasta habitual"
 }

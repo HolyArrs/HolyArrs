@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "সিডিং চালিয়ে যেতে {name}-এ রাখা হয়েছে (আটকে থাকা ও মৃত টরেন্ট সরান বন্ধ আছে)",
 	"server.library.deleted-the-files-of": "{name}-এর {label} ফাইল মোছা হয়েছে",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "কোনো ভাষার নাম ছাড়া ডুয়াল বা মাল্টি অডিও; কোনো কাঙ্ক্ষিত ভাষা নিশ্চিত নয়",
-	"server.health.the-disk-holding-is-filling-up": "{name} যে ডিস্কে আছে সেটি ভরে যাচ্ছে। এই গতিতে ভরতে বাকি দিন: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} যে ডিস্কে আছে সেটি ভরে যাচ্ছে। এই গতিতে ভরতে বাকি দিন: {days}",
+	"server.requests.the-request-was-approved-but-the": "অনুরোধটি অনুমোদিত হয়েছে, কিন্তু অন্য কপিটি যোগ করা যায়নি। টাইটেলের পৃষ্ঠা থেকে সেটি যোগ করুন।"
 }

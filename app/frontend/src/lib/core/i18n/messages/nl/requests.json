@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Gaat naar {folder} ({group}).",
 	"requests.add.autoNone": "Geen enkele opslaggroep heeft nu een map met ruimte.",
 	"requests.lists.simkl": "Simkl-lijst",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Gebruikelijke map"
 }

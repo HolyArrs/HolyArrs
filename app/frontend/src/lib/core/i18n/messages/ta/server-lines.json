@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "சீடிங் தொடர {name}-இல் விடப்பட்டது (முடங்கிய மற்றும் இறந்த டொரன்ட்களை அகற்று அணைக்கப்பட்டுள்ளது)",
 	"server.library.deleted-the-files-of": "{name} இன் {label} கோப்புகள் நீக்கப்பட்டன",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "மொழி குறிப்பிடாத இரட்டை அல்லது பல ஆடியோ; விரும்பிய மொழி எதுவும் உறுதியாகவில்லை",
-	"server.health.the-disk-holding-is-filling-up": "{name} உள்ள வட்டு நிரம்பி வருகிறது. இந்த வேகத்தில் நிரம்ப மீதமுள்ள நாட்கள்: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} உள்ள வட்டு நிரம்பி வருகிறது. இந்த வேகத்தில் நிரம்ப மீதமுள்ள நாட்கள்: {days}",
+	"server.requests.the-request-was-approved-but-the": "கோரிக்கை அங்கீகரிக்கப்பட்டது, ஆனால் மற்றொரு நகலைச் சேர்க்க முடியவில்லை. தலைப்பின் பக்கத்திலிருந்து அதைச் சேர்க்கவும்."
 }

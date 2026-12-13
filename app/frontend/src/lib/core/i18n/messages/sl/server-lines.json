@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Puščeno v {name} za nadaljnje sejanje (Odstrani zastale in mrtve torrente je izklopljeno)",
 	"server.library.deleted-the-files-of": "Izbrisane datoteke {label} za {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dvojni ali večkratni zvok brez navedenega jezika; noben želeni jezik ni potrjen",
-	"server.health.the-disk-holding-is-filling-up": "Disk z mapo {name} se polni. Dnevi do zapolnitve s tem tempom: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Disk z mapo {name} se polni. Dnevi do zapolnitve s tem tempom: {days}",
+	"server.requests.the-request-was-approved-but-the": "Zahteva je bila odobrena, vendar druge kopije ni bilo mogoče dodati. Dodajte jo s strani naslova."
 }

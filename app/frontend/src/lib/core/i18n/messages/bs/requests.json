@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Ide u {folder} ({group}).",
 	"requests.add.autoNone": "Trenutno nijedna grupa pohrane nema folder s mjestom.",
 	"requests.lists.simkl": "Simkl lista",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Uobičajeni folder"
 }

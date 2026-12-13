@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Mantido no {name} para continuar semeando (Remover torrents travados e mortos está desligado)",
 	"server.library.deleted-the-files-of": "Arquivos {label} de {name} excluídos",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "áudio dual ou múltiplo sem idioma indicado; nenhum idioma desejado confirmado",
-	"server.health.the-disk-holding-is-filling-up": "O disco que contém {name} está enchendo. Dias até ficar cheio neste ritmo: {days}"
+	"server.health.the-disk-holding-is-filling-up": "O disco que contém {name} está enchendo. Dias até ficar cheio neste ritmo: {days}",
+	"server.requests.the-request-was-approved-but-the": "O pedido foi aprovado, mas não foi possível adicionar a outra cópia. Adicione-a pela página do título."
 }

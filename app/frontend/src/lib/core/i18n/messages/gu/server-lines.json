@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "સીડિંગ ચાલુ રાખવા {name}માં રાખ્યું (અટકેલા અને મૃત ટોરેન્ટ દૂર કરો બંધ છે)",
 	"server.library.deleted-the-files-of": "{name} ની {label} ફાઇલો કાઢી નાખી",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "કોઈ ભાષાના નામ વિના ડ્યુઅલ અથવા મલ્ટી ઑડિયો; કોઈ ઇચ્છિત ભાષાની પુષ્ટિ નથી",
-	"server.health.the-disk-holding-is-filling-up": "{name} ધરાવતી ડિસ્ક ભરાઈ રહી છે. આ ઝડપે ભરાવામાં બાકી દિવસ: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} ધરાવતી ડિસ્ક ભરાઈ રહી છે. આ ઝડપે ભરાવામાં બાકી દિવસ: {days}",
+	"server.requests.the-request-was-approved-but-the": "વિનંતી મંજૂર થઈ, પણ બીજી કૉપિ ઉમેરી શકાઈ નહીં. તેને ટાઇટલના પેજ પરથી ઉમેરો."
 }

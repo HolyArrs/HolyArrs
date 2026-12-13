@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) ga boradi.",
 	"requests.add.autoNone": "Hozir hech bir saqlash guruhida bo‘sh joyli papka yo‘q.",
 	"requests.lists.simkl": "Simkl ro‘yxati",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Odatiy jild"
 }

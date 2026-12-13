@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Va dans {folder} ({group}).",
 	"requests.add.autoNone": "Aucun groupe de stockage n'a de dossier avec de la place pour l'instant.",
 	"requests.lists.simkl": "Liste Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Dossier habituel"
 }

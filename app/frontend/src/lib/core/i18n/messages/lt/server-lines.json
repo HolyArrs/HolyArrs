@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Palikta {name}, kad būtų toliau dalijamasi (Šalinti užstrigusius ir negyvus torentus išjungta)",
 	"server.library.deleted-the-files-of": "Ištrinti {name} {label} failai",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dvigubas ar kelių kalbų garsas be nurodytos kalbos; nepatvirtinta nė viena norima kalba",
-	"server.health.the-disk-holding-is-filling-up": "Diskas, kuriame yra {name}, pildosi. Dienų iki užsipildymo tokiu tempu: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Diskas, kuriame yra {name}, pildosi. Dienų iki užsipildymo tokiu tempu: {days}",
+	"server.requests.the-request-was-approved-but-the": "Prašymas patvirtintas, bet kitos kopijos pridėti nepavyko. Pridėkite ją iš pavadinimo puslapio."
 }

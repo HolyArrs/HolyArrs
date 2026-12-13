@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan di {name} agar tetap seeding (Hapus torrent macet dan mati nonaktif)",
 	"server.library.deleted-the-files-of": "File {label} dari {name} dihapus",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio ganda atau multi tanpa bahasa disebut; tidak ada bahasa yang diinginkan terkonfirmasi",
-	"server.health.the-disk-holding-is-filling-up": "Disk yang menampung {name} mulai penuh. Hari sampai penuh dengan laju ini: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Disk yang menampung {name} mulai penuh. Hari sampai penuh dengan laju ini: {days}",
+	"server.requests.the-request-was-approved-but-the": "Permintaan disetujui, tetapi salinan lainnya tidak dapat ditambahkan. Tambahkan dari halaman judul."
 }

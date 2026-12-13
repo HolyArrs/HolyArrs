@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Hona doa: {folder} ({group}).",
 	"requests.add.autoNone": "Une honetan ez dago lekua duen karpetarik biltegi-talde batean ere.",
 	"requests.lists.simkl": "Simkl zerrenda",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Ohiko karpeta"
 }

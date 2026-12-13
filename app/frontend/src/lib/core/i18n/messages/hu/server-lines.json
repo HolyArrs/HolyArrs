@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "A(z) {name} kliensben maradt a további seedeléshez (Az Elakadt és halott torrentek eltávolítása ki van kapcsolva)",
 	"server.library.deleted-the-files-of": "Törölve: {name} {label} fájljai",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "kettős vagy több hangsáv megnevezett nyelv nélkül; egyik kívánt nyelv sem igazolt",
-	"server.health.the-disk-holding-is-filling-up": "A(z) {name} mappát tartalmazó lemez telik. Napok a megtelésig ezzel az ütemmel: {days}"
+	"server.health.the-disk-holding-is-filling-up": "A(z) {name} mappát tartalmazó lemez telik. Napok a megtelésig ezzel az ütemmel: {days}",
+	"server.requests.the-request-was-approved-but-the": "A kérést jóváhagyták, de a másik példányt nem sikerült hozzáadni. Adja hozzá a cím oldaláról."
 }

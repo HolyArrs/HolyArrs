@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "सीडिंग सुरू ठेवण्यासाठी {name} मध्ये ठेवले (अडकलेले आणि मृत टॉरेंट काढा बंद आहे)",
 	"server.library.deleted-the-files-of": "{name} च्या {label} फाइल्स हटवल्या",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "भाषेचे नाव नसलेला ड्युअल किंवा मल्टी ऑडिओ; हव्या असलेल्या भाषेची खात्री नाही",
-	"server.health.the-disk-holding-is-filling-up": "{name} असलेली डिस्क भरत आहे. या वेगाने भरायला उरलेले दिवस: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} असलेली डिस्क भरत आहे. या वेगाने भरायला उरलेले दिवस: {days}",
+	"server.requests.the-request-was-approved-but-the": "विनंती मंजूर झाली, पण दुसरी प्रत जोडता आली नाही. ती शीर्षकाच्या पानावरून जोडा."
 }

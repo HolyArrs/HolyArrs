@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "In {name} belassen, um weiter zu seeden (Hängende und tote Torrents entfernen ist aus)",
 	"server.library.deleted-the-files-of": "{label}-Dateien von {name} gelöscht",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "Dual- oder Multi-Ton ohne genannte Sprache; keine gewünschte Sprache bestätigt",
-	"server.health.the-disk-holding-is-filling-up": "Das Laufwerk mit {name} füllt sich. Tage, bis es bei diesem Tempo voll ist: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Das Laufwerk mit {name} füllt sich. Tage, bis es bei diesem Tempo voll ist: {days}",
+	"server.requests.the-request-was-approved-but-the": "Die Anfrage wurde genehmigt, aber die andere Kopie konnte nicht hinzugefügt werden. Füge sie auf der Seite des Titels hinzu."
 }

@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} klasörüne gider ({group}).",
 	"requests.add.autoNone": "Şu anda hiçbir depolama grubunda yeri olan klasör yok.",
 	"requests.lists.simkl": "Simkl listesi",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Her zamanki klasör"
 }

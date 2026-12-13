@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) သို့ သွားမည်။",
 	"requests.add.autoNone": "ယခု နေရာလွတ်ရှိသော ဖိုင်တွဲပါသည့် သိုလှောင်မှုအုပ်စု မရှိပါ။",
 	"requests.lists.simkl": "Simkl စာရင်း",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "ပုံမှန်ဖိုင်တွဲ"
 }

@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "सीडिंग जारी रखने के लिए {name} में छोड़ा गया (अटके और मृत टॉरेंट हटाएँ बंद है)",
 	"server.library.deleted-the-files-of": "{name} की {label} फ़ाइलें डिलीट की गईं",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "बिना भाषा के नाम वाला डुअल या मल्टी ऑडियो; किसी चाही गई भाषा की पुष्टि नहीं",
-	"server.health.the-disk-holding-is-filling-up": "{name} वाली डिस्क भर रही है। इस रफ़्तार से भरने में बचे दिन: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} वाली डिस्क भर रही है। इस रफ़्तार से भरने में बचे दिन: {days}",
+	"server.requests.the-request-was-approved-but-the": "अनुरोध स्वीकार हो गया, लेकिन दूसरी कॉपी नहीं जोड़ी जा सकी। उसे टाइटल के पेज से जोड़ें।"
 }

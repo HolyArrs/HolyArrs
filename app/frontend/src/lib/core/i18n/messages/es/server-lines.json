@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Se deja en {name} para seguir compartiendo (Quitar torrents atascados y muertos está desactivado)",
 	"server.library.deleted-the-files-of": "Se eliminaron los archivos {label} de {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dual o múltiple sin idioma indicado; no se confirma ningún idioma deseado",
-	"server.health.the-disk-holding-is-filling-up": "El disco que contiene {name} se está llenando. Días hasta llenarse a este ritmo: {days}"
+	"server.health.the-disk-holding-is-filling-up": "El disco que contiene {name} se está llenando. Días hasta llenarse a este ritmo: {days}",
+	"server.requests.the-request-was-approved-but-the": "La solicitud se aprobó, pero no se pudo añadir la otra copia. Añádela desde la página del título."
 }

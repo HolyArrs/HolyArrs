@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Ide u {folder} ({group}).",
 	"requests.add.autoNone": "Trenutačno nijedna grupa pohrane nema mapu s mjestom.",
 	"requests.lists.simkl": "Simkl popis",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Uobičajena mapa"
 }

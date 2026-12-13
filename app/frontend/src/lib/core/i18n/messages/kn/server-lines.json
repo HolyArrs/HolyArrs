@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "ಸೀಡಿಂಗ್ ಮುಂದುವರಿಸಲು {name} ನಲ್ಲಿ ಬಿಡಲಾಗಿದೆ (ನಿಂತ ಮತ್ತು ಸತ್ತ ಟೊರೆಂಟ್‌ಗಳನ್ನು ತೆಗೆದುಹಾಕಿ ಆಫ್ ಆಗಿದೆ)",
 	"server.library.deleted-the-files-of": "{name} ನ {label} ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಲಾಗಿದೆ",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "ಭಾಷೆಯ ಹೆಸರಿಲ್ಲದ ಡ್ಯುಯಲ್ ಅಥವಾ ಮಲ್ಟಿ ಆಡಿಯೋ; ಬೇಕಾದ ಯಾವ ಭಾಷೆಯೂ ದೃಢಪಟ್ಟಿಲ್ಲ",
-	"server.health.the-disk-holding-is-filling-up": "{name} ಇರುವ ಡಿಸ್ಕ್ ತುಂಬುತ್ತಿದೆ. ಈ ವೇಗದಲ್ಲಿ ತುಂಬಲು ಉಳಿದ ದಿನಗಳು: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} ಇರುವ ಡಿಸ್ಕ್ ತುಂಬುತ್ತಿದೆ. ಈ ವೇಗದಲ್ಲಿ ತುಂಬಲು ಉಳಿದ ದಿನಗಳು: {days}",
+	"server.requests.the-request-was-approved-but-the": "ವಿನಂತಿಯನ್ನು ಅನುಮೋದಿಸಲಾಗಿದೆ, ಆದರೆ ಇನ್ನೊಂದು ಪ್ರತಿಯನ್ನು ಸೇರಿಸಲಾಗಲಿಲ್ಲ. ಶೀರ್ಷಿಕೆಯ ಪುಟದಿಂದ ಅದನ್ನು ಸೇರಿಸಿ."
 }

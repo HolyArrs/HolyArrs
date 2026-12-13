@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Оставлено в {name} для продолжения раздачи (Удалять зависшие и мёртвые торренты выключено)",
 	"server.library.deleted-the-files-of": "Удалены файлы {label} для {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "двойная или многоязычная дорожка без указания языка; ни один нужный язык не подтверждён",
-	"server.health.the-disk-holding-is-filling-up": "Диск с {name} заполняется. Дней до заполнения при таком темпе: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Диск с {name} заполняется. Дней до заполнения при таком темпе: {days}",
+	"server.requests.the-request-was-approved-but-the": "Запрос одобрен, но вторую копию добавить не удалось. Добавьте её на странице тайтла."
 }

@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Skilið eftir í {name} til að halda áfram að deila (Fjarlægja fastar og dauðar torrent-skrár er óvirkt)",
 	"server.library.deleted-the-files-of": "Eyddi {label}-skrám {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "tví- eða fjölhljóð án tilgreinds tungumáls; ekkert óskað tungumál staðfest",
-	"server.health.the-disk-holding-is-filling-up": "Diskurinn sem geymir {name} er að fyllast. Dagar þar til hann fyllist með þessum hraða: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Diskurinn sem geymir {name} er að fyllast. Dagar þar til hann fyllist með þessum hraða: {days}",
+	"server.requests.the-request-was-approved-but-the": "Beiðnin var samþykkt en ekki tókst að bæta hinu eintakinu við. Bættu því við af síðu titilsins."
 }

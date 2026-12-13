@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "ទៅ {folder} ({group})។",
 	"requests.add.autoNone": "ឥឡូវនេះគ្មានក្រុមផ្ទុកណាមួយមានថតដែលមានទំហំទេ។",
 	"requests.lists.simkl": "បញ្ជី Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "ថតធម្មតា"
 }

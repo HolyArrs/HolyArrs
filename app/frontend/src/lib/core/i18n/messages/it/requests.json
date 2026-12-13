@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Va in {folder} ({group}).",
 	"requests.add.autoNone": "Al momento nessun gruppo di archiviazione ha una cartella con spazio.",
 	"requests.lists.simkl": "Lista Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Cartella consueta"
 }

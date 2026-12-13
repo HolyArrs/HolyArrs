@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder}కి వెళ్తుంది ({group}).",
 	"requests.add.autoNone": "ప్రస్తుతం ఏ స్టోరేజ్ గ్రూప్‌లోనూ స్థలం ఉన్న ఫోల్డర్ లేదు.",
 	"requests.lists.simkl": "Simkl జాబితా",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "సాధారణ ఫోల్డర్"
 }

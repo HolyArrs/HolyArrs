@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "सिडिङ जारी राख्न {name} मा छोडियो (अड्किएका र मृत टोरेन्ट हटाउनुहोस् बन्द छ)",
 	"server.library.deleted-the-files-of": "{name} का {label} फाइलहरू मेटाइए",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "भाषाको नाम नभएको डुअल वा मल्टी अडियो; कुनै चाहिएको भाषा पुष्टि भएन",
-	"server.health.the-disk-holding-is-filling-up": "{name} भएको डिस्क भरिँदै छ। यो गतिमा भरिन बाँकी दिन: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} भएको डिस्क भरिँदै छ। यो गतिमा भरिन बाँकी दिन: {days}",
+	"server.requests.the-request-was-approved-but-the": "अनुरोध स्वीकृत भयो, तर अर्को प्रतिलिपि थप्न सकिएन। यसलाई शीर्षकको पृष्ठबाट थप्नुहोस्।"
 }

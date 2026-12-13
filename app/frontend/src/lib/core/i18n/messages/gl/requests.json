@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Vai a {folder} ({group}).",
 	"requests.add.autoNone": "Agora mesmo ningún grupo de almacenamento ten un cartafol con espazo.",
 	"requests.lists.simkl": "Lista de Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Cartafol habitual"
 }

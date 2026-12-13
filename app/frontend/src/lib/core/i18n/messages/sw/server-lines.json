@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Imeachwa kwenye {name} ili iendelee ku-seed (Ondoa torrent zilizokwama na zilizokufa imezimwa)",
 	"server.library.deleted-the-files-of": "Faili za {label} za {name} zimefutwa",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "sauti mbili au nyingi bila lugha kutajwa; hakuna lugha inayotakiwa iliyothibitishwa",
-	"server.health.the-disk-holding-is-filling-up": "Diski yenye {name} inajaa. Siku hadi ijae kwa kasi hii: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Diski yenye {name} inajaa. Siku hadi ijae kwa kasi hii: {days}",
+	"server.requests.the-request-was-approved-but-the": "Ombi limeidhinishwa, lakini nakala nyingine haikuweza kuongezwa. Iongeze kutoka ukurasa wa jina."
 }

@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} க்குச் செல்லும் ({group}).",
 	"requests.add.autoNone": "இப்போது எந்தச் சேமிப்புக் குழுவிலும் இடமுள்ள கோப்புறை இல்லை.",
 	"requests.lists.simkl": "Simkl பட்டியல்",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "வழக்கமான கோப்புறை"
 }

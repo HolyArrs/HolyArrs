@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "In {name} gelaten om te blijven seeden (Vastgelopen en dode torrents verwijderen staat uit)",
 	"server.library.deleted-the-files-of": "De {label}-bestanden van {name} verwijderd",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubbele of meervoudige audio zonder genoemde taal; geen gewenste taal bevestigd",
-	"server.health.the-disk-holding-is-filling-up": "De schijf met {name} raakt vol. Dagen tot hij in dit tempo vol is: {days}"
+	"server.health.the-disk-holding-is-filling-up": "De schijf met {name} raakt vol. Dagen tot hij in dit tempo vol is: {days}",
+	"server.requests.the-request-was-approved-but-the": "Het verzoek is goedgekeurd, maar de andere kopie kon niet worden toegevoegd. Voeg die toe via de pagina van de titel."
 }

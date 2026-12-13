@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Sẽ vào {folder} ({group}).",
 	"requests.add.autoNone": "Hiện không nhóm lưu trữ nào có thư mục còn chỗ.",
 	"requests.lists.simkl": "Danh sách Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Thư mục thường dùng"
 }

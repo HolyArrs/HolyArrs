@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Түгээлтийг үргэлжлүүлэхээр {name}-д үлдээсэн (Гацсан болон үхсэн торрентуудыг устгах унтраалттай)",
 	"server.library.deleted-the-files-of": "{name}-ийн {label} файлуудыг устгалаа",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "хэл заагаагүй хос эсвэл олон аудио; хүссэн хэл батлагдаагүй",
-	"server.health.the-disk-holding-is-filling-up": "{name} байрлах диск дүүрч байна. Энэ хурдаар дүүрэх хүртэлх хоног: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} байрлах диск дүүрч байна. Энэ хурдаар дүүрэх хүртэлх хоног: {days}",
+	"server.requests.the-request-was-approved-but-the": "Хүсэлтийг зөвшөөрсөн боловч нөгөө хуулбарыг нэмж чадсангүй. Үүнийг гарчгийн хуудаснаас нэмнэ үү."
 }

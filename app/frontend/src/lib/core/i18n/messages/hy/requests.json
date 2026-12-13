@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Գնում է {folder} ({group})։",
 	"requests.add.autoNone": "Այս պահին ոչ մի պահեստային խումբ ազատ տեղով թղթապանակ չունի։",
 	"requests.lists.simkl": "Simkl ցուցակ",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Սովորական պանակը"
 }

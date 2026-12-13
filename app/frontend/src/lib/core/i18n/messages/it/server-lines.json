@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Lasciato in {name} per continuare il seeding (Rimuovi torrent bloccati e morti è disattivato)",
 	"server.library.deleted-the-files-of": "Eliminati i file {label} di {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio doppio o multiplo senza lingua indicata; nessuna lingua voluta confermata",
-	"server.health.the-disk-holding-is-filling-up": "Il disco che contiene {name} si sta riempiendo. Giorni prima che sia pieno a questo ritmo: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Il disco che contiene {name} si sta riempiendo. Giorni prima che sia pieno a questo ritmo: {days}",
+	"server.requests.the-request-was-approved-but-the": "La richiesta è stata approvata, ma non è stato possibile aggiungere l’altra copia. Aggiungila dalla pagina del titolo."
 }

@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "In {name} gelaat om aan te hou saai (Verwyder vasgevalde en dooie torrents is af)",
 	"server.library.deleted-the-files-of": "Het die {label}-lêers van {name} uitgevee",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubbel- of multi-klank sonder 'n taal genoem; geen gewenste taal bevestig nie",
-	"server.health.the-disk-holding-is-filling-up": "Die skyf met {name} raak vol. Dae totdat dit teen hierdie tempo vol is: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Die skyf met {name} raak vol. Dae totdat dit teen hierdie tempo vol is: {days}",
+	"server.requests.the-request-was-approved-but-the": "Die versoek is goedgekeur, maar die ander kopie kon nie bygevoeg word nie. Voeg dit van die titel se bladsy af by."
 }

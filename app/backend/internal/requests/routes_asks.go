@@ -492,7 +492,7 @@ func (h *AskHandlers) approveAsk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var opt ApproveOptions
-	if !webserver.DecodeOptional(w, r, &opt, `send {} or any of library_folder_id, pick_rules_id, quality, audio_languages, seasons, episodes, albums, note`) {
+	if !webserver.DecodeOptional(w, r, &opt, `send {} or any of library_folder_id, pick_rules_id, quality, audio_languages, seasons, episodes, albums, also_copies, note`) {
 		return
 	}
 	_, said, err := h.Svc.ApproveSaying(r.Context(), v.ID, h.Person(r), opt)

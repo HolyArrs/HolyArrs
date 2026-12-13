@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Trafi do {folder} ({group}).",
 	"requests.add.autoNone": "Żadna grupa magazynu nie ma teraz folderu z miejscem.",
 	"requests.lists.simkl": "Lista Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Zwykły folder"
 }

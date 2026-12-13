@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) руу очно.",
 	"requests.add.autoNone": "Одоогоор аль ч хадгалах бүлэгт зай бүхий хавтас алга.",
 	"requests.lists.simkl": "Simkl жагсаалт",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Ердийн хавтас"
 }

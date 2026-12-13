@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Yn mynd i {folder} ({group}).",
 	"requests.add.autoNone": "Does gan yr un grŵp storio ffolder gyda lle ar hyn o bryd.",
 	"requests.lists.simkl": "Rhestr Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Y ffolder arferol"
 }

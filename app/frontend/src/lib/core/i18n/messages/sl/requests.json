@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Gre v {folder} ({group}).",
 	"requests.add.autoNone": "Trenutno nobena skupina shrambe nima mape s prostorom.",
 	"requests.lists.simkl": "Seznam Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Običajna mapa"
 }

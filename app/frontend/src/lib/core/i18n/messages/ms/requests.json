@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Masuk ke {folder} ({group}).",
 	"requests.add.autoNone": "Buat masa ini tiada kumpulan storan yang mempunyai folder dengan ruang.",
 	"requests.lists.simkl": "Senarai Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Folder biasa"
 }

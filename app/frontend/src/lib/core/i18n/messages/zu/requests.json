@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Iya ku-{folder} ({group}).",
 	"requests.add.autoNone": "Alikho iqembu lokugcina elinefolda enendawo okwamanje.",
 	"requests.lists.simkl": "Uhlu lwe-Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Ifolda evamile"
 }

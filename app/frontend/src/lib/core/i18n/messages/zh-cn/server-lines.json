@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "保留在 {name} 中继续做种（“移除停滞和失效的种子”已关闭）",
 	"server.library.deleted-the-files-of": "已删除 {name} 的 {label} 文件",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "双语或多语音轨，未注明语言；无法确认含有想要的语言",
-	"server.health.the-disk-holding-is-filling-up": "{name} 所在磁盘正在变满。按此速度距写满的天数：{days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} 所在磁盘正在变满。按此速度距写满的天数：{days}",
+	"server.requests.the-request-was-approved-but-the": "请求已批准，但无法添加另一个副本。请在作品页面添加。"
 }

@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Παραμένει στο {name} για να συνεχίσει το seeding (Η Αφαίρεση κολλημένων και νεκρών torrent είναι ανενεργή)",
 	"server.library.deleted-the-files-of": "Διαγράφηκαν τα αρχεία {label} του {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "διπλός ή πολλαπλός ήχος χωρίς δηλωμένη γλώσσα· δεν επιβεβαιώνεται καμία επιθυμητή γλώσσα",
-	"server.health.the-disk-holding-is-filling-up": "Ο δίσκος με το {name} γεμίζει. Ημέρες μέχρι να γεμίσει με αυτόν τον ρυθμό: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Ο δίσκος με το {name} γεμίζει. Ημέρες μέχρι να γεμίσει με αυτόν τον ρυθμό: {days}",
+	"server.requests.the-request-was-approved-but-the": "Το αίτημα εγκρίθηκε, αλλά το άλλο αντίγραφο δεν μπόρεσε να προστεθεί. Προσθέστε το από τη σελίδα του τίτλου."
 }

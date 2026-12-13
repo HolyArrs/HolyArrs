@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) मा जान्छ।",
 	"requests.add.autoNone": "अहिले कुनै भण्डारण समूहमा ठाउँ भएको फोल्डर छैन।",
 	"requests.lists.simkl": "Simkl सूची",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "सामान्य फोल्डर"
 }

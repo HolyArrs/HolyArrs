@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Läheb kausta {folder} ({group}).",
 	"requests.add.autoNone": "Praegu pole ühelgi salvestusrühmal ruumiga kausta.",
 	"requests.lists.simkl": "Simkl-i nimekiri",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Tavaline kaust"
 }

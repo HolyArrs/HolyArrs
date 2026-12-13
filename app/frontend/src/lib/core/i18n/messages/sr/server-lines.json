@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Остављено у {name} ради даљег сидовања (Уклони заглављене и мртве торенте је искључено)",
 	"server.library.deleted-the-files-of": "Обрисане {label} датотеке за {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "двоструки или вишеструки звук без наведеног језика; ниједан жељени језик није потврђен",
-	"server.health.the-disk-holding-is-filling-up": "Диск на ком је {name} пуни се. Дана до попуњавања овим темпом: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Диск на ком је {name} пуни се. Дана до попуњавања овим темпом: {days}",
+	"server.requests.the-request-was-approved-but-the": "Захтев је одобрен, али другу копију није било могуће додати. Додајте је са странице наслова."
 }

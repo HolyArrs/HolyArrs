@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Merge în {folder} ({group}).",
 	"requests.add.autoNone": "Acum niciun grup de stocare nu are un dosar cu loc.",
 	"requests.lists.simkl": "Listă Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Dosarul obișnuit"
 }

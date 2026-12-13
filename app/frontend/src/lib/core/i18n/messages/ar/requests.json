@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "يذهب إلى {folder} ({group}).",
 	"requests.add.autoNone": "لا توجد حالياً مجموعة تخزين لديها مجلد فيه مساحة.",
 	"requests.lists.simkl": "قائمة Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "المجلد المعتاد"
 }

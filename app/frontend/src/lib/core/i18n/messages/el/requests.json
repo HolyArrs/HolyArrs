@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Πηγαίνει στο {folder} ({group}).",
 	"requests.add.autoNone": "Καμία ομάδα αποθήκευσης δεν έχει φάκελο με χώρο αυτή τη στιγμή.",
 	"requests.lists.simkl": "Λίστα Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Συνηθισμένος φάκελος"
 }

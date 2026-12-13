@@ -297,6 +297,48 @@ test('4K: a member asks for a 4K copy of a movie and of one in the Library; the 
 	}
 });
 
+test('approving picks the copies and the Library folder; an unticked 4K request is declined', async ({ browser }) => {
+	test.setTimeout(120_000);
+	const gus = await member(browser, 'ivy');
+	// New members start without the 4K permission.
+	const admin = await api(own);
+	const { users } = (await (await admin('GET', '/users')).json()) as { users: { id: number; name: string }[] };
+	const allowed = await admin('PUT', `/users/${users.find((u) => u.name === 'ivy')!.id}`, { perms: ['ask', 'ask_four_k'] });
+	expect(allowed.ok(), await allowed.text()).toBe(true);
+	const ask = await askButton(gus, 'heron', 'Heron Clockwork');
+	await ask.click();
+	const sheet = gus.getByRole('dialog', { name: /^Ask for Heron Clockwork/ });
+	await sheet.getByRole('button', { name: 'Ask for Heron Clockwork', exact: true }).click();
+	await expect(sheet).toBeHidden();
+	const asked = await (await api(gus))('POST', '/asks', { id: 'tmdb:900037', four_k: true });
+	expect(asked.ok(), await asked.text()).toBe(true);
+
+	const call = await api(own);
+	const path = join(tmp, 'old-movies');
+	mkdirSync(path, { recursive: true });
+	const made = await call('POST', '/library-folders', { path, kind: 'movie', label: 'Old movies' });
+	expect(made.ok(), await made.text()).toBe(true);
+
+	await own.goto('/requests');
+	await own.getByRole('button', { name: /^Waiting/ }).click();
+	await card(own, 'Heron Clockwork').first().getByRole('button', { name: /^Open Heron Clockwork/ }).click();
+	const win = own.getByRole('dialog', { name: 'Heron Clockwork' });
+	const main = win.getByTestId('copy-row').getByRole('checkbox', { name: 'Main copy' });
+	const uhd = win.getByTestId('copy-row').getByRole('checkbox', { name: '4K' });
+	await expect(main).toBeChecked();
+	await expect(uhd).toBeChecked();
+	await uhd.click();
+	await win.getByTestId('ask-folder').selectOption({ label: 'Old movies' });
+	await noSidewaysScroll(own);
+	await win.getByRole('button', { name: 'Approve', exact: true }).last().click();
+
+	const states = async () => {
+		const { asks } = (await (await call('GET', '/asks')).json()) as { asks: { name: string; four_k?: boolean; state: string }[] };
+		return asks.filter((a) => a.name === 'Heron Clockwork').map((a) => `${a.four_k ? '4k' : 'main'}:${a.state === 'turned_down' ? 'turned_down' : 'approved'}`).sort();
+	};
+	await expect.poll(states, { timeout: 20_000 }).toEqual(['4k:turned_down', 'main:approved']);
+});
+
 test('a failed ask says why: the member and the approver read the reason', async ({ browser }) => {
 	test.setTimeout(90_000);
 	const pip = await member(browser, 'pip');

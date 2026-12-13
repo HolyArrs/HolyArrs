@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Оди во {folder} ({group}).",
 	"requests.add.autoNone": "Во моментов ниедна група за складирање нема папка со место.",
 	"requests.lists.simkl": "Simkl листа",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Вообичаената папка"
 }

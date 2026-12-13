@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Jätetty {name}-sovellukseen jakamista varten (Poista jumittuneet ja kuolleet torrentit on pois päältä)",
 	"server.library.deleted-the-files-of": "Kohteen {name} {label}-tiedostot poistettiin",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "kaksois- tai moniääni ilman mainittua kieltä; toivottua kieltä ei ole vahvistettu",
-	"server.health.the-disk-holding-is-filling-up": "Levy, jolla {name} on, täyttyy. Päiviä täyttymiseen tällä tahdilla: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Levy, jolla {name} on, täyttyy. Päiviä täyttymiseen tällä tahdilla: {days}",
+	"server.requests.the-request-was-approved-but-the": "Pyyntö hyväksyttiin, mutta toista kopiota ei voitu lisätä. Lisää se nimikkeen sivulta."
 }

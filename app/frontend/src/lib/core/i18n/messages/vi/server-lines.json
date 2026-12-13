@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Giữ lại trong {name} để tiếp tục seed (Xóa torrent bị kẹt và chết đang tắt)",
 	"server.library.deleted-the-files-of": "Đã xóa các tệp {label} của {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "âm thanh kép hoặc đa ngôn ngữ không ghi rõ ngôn ngữ; không xác nhận được ngôn ngữ mong muốn",
-	"server.health.the-disk-holding-is-filling-up": "Ổ đĩa chứa {name} đang đầy dần. Số ngày đến khi đầy với tốc độ này: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Ổ đĩa chứa {name} đang đầy dần. Số ngày đến khi đầy với tốc độ này: {days}",
+	"server.requests.the-request-was-approved-but-the": "Yêu cầu đã được duyệt, nhưng không thể thêm bản sao kia. Hãy thêm từ trang của tựa phim."
 }

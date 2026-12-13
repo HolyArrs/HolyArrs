@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Iniwan sa {name} para patuloy na mag-seed (Naka-off ang Alisin ang mga stalled at patay na torrent)",
 	"server.library.deleted-the-files-of": "Binura ang mga {label} na file ng {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dual o multi audio na walang nakasaad na wika; walang nakumpirmang gustong wika",
-	"server.health.the-disk-holding-is-filling-up": "Napupuno na ang disk na may {name}. Mga araw bago mapuno sa bilis na ito: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Napupuno na ang disk na may {name}. Mga araw bago mapuno sa bilis na ito: {days}",
+	"server.requests.the-request-was-approved-but-the": "Naaprubahan ang kahilingan, pero hindi naidagdag ang isa pang kopya. Idagdag ito mula sa pahina ng pamagat."
 }

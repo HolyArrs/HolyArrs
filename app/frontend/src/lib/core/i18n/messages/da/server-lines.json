@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Efterladt i {name} for at blive ved med at seede (Fjern hængende og døde torrents er slået fra)",
 	"server.library.deleted-the-files-of": "Slettede {label}-filerne for {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dobbelt- eller multilyd uden angivet sprog; intet ønsket sprog bekræftet",
-	"server.health.the-disk-holding-is-filling-up": "Disken med {name} er ved at blive fyldt. Dage til den er fuld i dette tempo: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Disken med {name} er ved at blive fyldt. Dage til den er fuld i dette tempo: {days}",
+	"server.requests.the-request-was-approved-but-the": "Anmodningen blev godkendt, men den anden kopi kunne ikke tilføjes. Tilføj den fra titlens side."
 }

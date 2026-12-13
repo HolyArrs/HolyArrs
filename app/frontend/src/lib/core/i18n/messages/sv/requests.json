@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Hamnar i {folder} ({group}).",
 	"requests.add.autoNone": "Ingen lagringsgrupp har en mapp med plats just nu.",
 	"requests.lists.simkl": "Simkl-lista",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Vanlig mapp"
 }

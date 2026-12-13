@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Jäetud {name} alla jagamise jätkamiseks (Eemalda takerdunud ja surnud torrentid on väljas)",
 	"server.library.deleted-the-files-of": "{name} {label}-failid kustutati",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "kahe- või mitmekeelne heli ilma keelt nimetamata; soovitud keel pole kinnitatud",
-	"server.health.the-disk-holding-is-filling-up": "Ketas, millel on {name}, hakkab täis saama. Päevi täitumiseni selle tempoga: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Ketas, millel on {name}, hakkab täis saama. Päevi täitumiseni selle tempoga: {days}",
+	"server.requests.the-request-was-approved-but-the": "Taotlus kinnitati, kuid teist koopiat ei õnnestunud lisada. Lisage see pealkirja lehelt."
 }

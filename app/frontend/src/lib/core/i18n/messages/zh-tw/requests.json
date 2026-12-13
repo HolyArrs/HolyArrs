@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "將進入 {folder}（{group}）。",
 	"requests.add.autoNone": "目前沒有儲存群組的資料夾還有空間。",
 	"requests.lists.simkl": "Simkl 清單",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "常用資料夾"
 }

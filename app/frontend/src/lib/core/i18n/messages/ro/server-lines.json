@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Lăsat în {name} pentru a continua seeding-ul (Elimină torrentele blocate și moarte este dezactivat)",
 	"server.library.deleted-the-files-of": "Fișierele {label} ale {name} au fost șterse",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dublu sau multiplu fără limbă indicată; nicio limbă dorită confirmată",
-	"server.health.the-disk-holding-is-filling-up": "Discul care conține {name} se umple. Zile până se umple în acest ritm: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Discul care conține {name} se umple. Zile până se umple în acest ritm: {days}",
+	"server.requests.the-request-was-approved-but-the": "Cererea a fost aprobată, dar cealaltă copie nu a putut fi adăugată. Adăugați-o din pagina titlului."
 }

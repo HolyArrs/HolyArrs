@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Paylaşmaya devam etmesi için {name} içinde bırakıldı (Takılan ve ölü torrentleri kaldır kapalı)",
 	"server.library.deleted-the-files-of": "{name} için {label} dosyaları silindi",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dil belirtilmemiş ikili veya çoklu ses; istenen bir dil doğrulanamadı",
-	"server.health.the-disk-holding-is-filling-up": "{name} klasörünün bulunduğu disk doluyor. Bu hızla dolmasına kalan gün: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} klasörünün bulunduğu disk doluyor. Bu hızla dolmasına kalan gün: {days}",
+	"server.requests.the-request-was-approved-but-the": "İstek onaylandı, ancak diğer kopya eklenemedi. Onu yapımın sayfasından ekleyin."
 }

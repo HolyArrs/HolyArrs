@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Оставен в {name}, за да продължи да раздава (Премахване на блокирали и мъртви торенти е изключено)",
 	"server.library.deleted-the-files-of": "Изтрити са файловете {label} на {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "двойно или многоезично аудио без посочен език; не е потвърден желан език",
-	"server.health.the-disk-holding-is-filling-up": "Дискът с {name} се запълва. Дни до запълване при това темпо: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Дискът с {name} се запълва. Дни до запълване при това темпо: {days}",
+	"server.requests.the-request-was-approved-but-the": "Заявката е одобрена, но другото копие не можа да бъде добавено. Добавете го от страницата на заглавието."
 }

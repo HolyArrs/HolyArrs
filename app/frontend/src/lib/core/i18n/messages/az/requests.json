@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} qovluğuna gedir ({group}).",
 	"requests.add.autoNone": "Hazırda heç bir saxlama qrupunda yeri olan qovluq yoxdur.",
 	"requests.lists.simkl": "Simkl siyahısı",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Adi qovluq"
 }

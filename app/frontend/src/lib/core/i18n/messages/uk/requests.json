@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Потрапить до {folder} ({group}).",
 	"requests.add.autoNone": "Зараз жодна група сховищ не має теки з місцем.",
 	"requests.lists.simkl": "Список Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Звичайна тека"
 }

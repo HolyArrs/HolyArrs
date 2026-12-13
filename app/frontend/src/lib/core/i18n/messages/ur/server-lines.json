@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "سیڈنگ جاری رکھنے کے لیے {name} میں چھوڑا گیا (رکے ہوئے اور مردہ ٹورینٹ ہٹائیں بند ہے)",
 	"server.library.deleted-the-files-of": "{name} کی {label} فائلیں حذف کر دی گئیں",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "بغیر زبان کے نام والا ڈوئل یا ملٹی آڈیو؛ کسی مطلوبہ زبان کی تصدیق نہیں",
-	"server.health.the-disk-holding-is-filling-up": "{name} والی ڈسک بھر رہی ہے۔ اس رفتار سے بھرنے میں باقی دن: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} والی ڈسک بھر رہی ہے۔ اس رفتار سے بھرنے میں باقی دن: {days}",
+	"server.requests.the-request-was-approved-but-the": "درخواست منظور ہو گئی، لیکن دوسری کاپی شامل نہیں ہو سکی۔ اسے ٹائٹل کے صفحے سے شامل کریں۔"
 }

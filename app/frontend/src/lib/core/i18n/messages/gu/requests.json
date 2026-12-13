@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) માં જાય છે.",
 	"requests.add.autoNone": "અત્યારે કોઈ સ્ટોરેજ જૂથમાં જગ્યાવાળું ફોલ્ડર નથી.",
 	"requests.lists.simkl": "Simkl યાદી",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "સામાન્ય ફોલ્ડર"
 }

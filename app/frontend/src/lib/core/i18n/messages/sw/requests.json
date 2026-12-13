@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Inaenda {folder} ({group}).",
 	"requests.add.autoNone": "Hakuna kikundi cha hifadhi chenye folda yenye nafasi kwa sasa.",
 	"requests.lists.simkl": "Orodha ya Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Folda ya kawaida"
 }

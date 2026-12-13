@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "시딩을 계속하도록 {name}에 남겨 둠 (멈춘 토렌트 및 죽은 토렌트 제거 꺼짐)",
 	"server.library.deleted-the-files-of": "{name}의 {label} 파일을 삭제했습니다",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "언어 표시 없는 이중/다중 오디오, 원하는 언어가 확인되지 않음",
-	"server.health.the-disk-holding-is-filling-up": "{name}이(가) 있는 디스크가 차고 있습니다. 이 속도로 가득 찰 때까지 남은 일수: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name}이(가) 있는 디스크가 차고 있습니다. 이 속도로 가득 찰 때까지 남은 일수: {days}",
+	"server.requests.the-request-was-approved-but-the": "요청이 승인되었지만 다른 사본을 추가하지 못했습니다. 작품 페이지에서 추가하세요."
 }

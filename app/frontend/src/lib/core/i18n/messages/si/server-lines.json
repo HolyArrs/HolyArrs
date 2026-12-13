@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "සීඩ් කිරීම දිගටම කරගෙන යාමට {name} තුළ තබා ඇත (හිරවූ සහ මිය ගිය ටොරන්ට් ඉවත් කරන්න අක්‍රියයි)",
 	"server.library.deleted-the-files-of": "{name} හි {label} ගොනු මකා දැමිණි",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "භාෂාවක් නම් නොකළ ද්විත්ව හෝ බහු ශ්‍රව්‍ය; අවශ්‍ය භාෂාවක් තහවුරු නොවීය",
-	"server.health.the-disk-holding-is-filling-up": "{name} ඇති තැටිය පිරෙමින් පවතී. මේ වේගයෙන් පිරීමට ඉතිරි දින: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} ඇති තැටිය පිරෙමින් පවතී. මේ වේගයෙන් පිරීමට ඉතිරි දින: {days}",
+	"server.requests.the-request-was-approved-but-the": "ඉල්ලීම අනුමත විය, නමුත් අනෙක් පිටපත එක් කළ නොහැකි විය. එය මාතෘකාවේ පිටුවෙන් එක් කරන්න."
 }

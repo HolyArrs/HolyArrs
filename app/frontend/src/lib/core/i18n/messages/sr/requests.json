@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Иде у {folder} ({group}).",
 	"requests.add.autoNone": "Тренутно ниједна група складишта нема фасциклу са местом.",
 	"requests.lists.simkl": "Simkl листа",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Уобичајена фасцикла"
 }

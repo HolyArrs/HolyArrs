@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Ponecháno v {name} kvůli dalšímu seedování (Odebrat zaseknuté a mrtvé torrenty je vypnuto)",
 	"server.library.deleted-the-files-of": "Smazány soubory {label} titulu {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "duální nebo vícejazyčný zvuk bez uvedeného jazyka; žádný požadovaný jazyk není potvrzen",
-	"server.health.the-disk-holding-is-filling-up": "Disk s {name} se zaplňuje. Počet dní do zaplnění tímto tempem: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Disk s {name} se zaplňuje. Počet dní do zaplnění tímto tempem: {days}",
+	"server.requests.the-request-was-approved-but-the": "Žádost byla schválena, ale druhou kopii se nepodařilo přidat. Přidejte ji ze stránky titulu."
 }

@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Gaan na {folder} ({group}).",
 	"requests.add.autoNone": "Geen bergingsgroep het nou 'n vouer met plek nie.",
 	"requests.lists.simkl": "Simkl-lys",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Gewone gids"
 }

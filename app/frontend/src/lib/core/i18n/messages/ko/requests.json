@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder}(으)로 갑니다 ({group}).",
 	"requests.add.autoNone": "지금은 공간이 있는 폴더를 가진 저장소 그룹이 없습니다.",
 	"requests.lists.simkl": "Simkl 목록",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "기본 폴더"
 }

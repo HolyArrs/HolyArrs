@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) වෙත යයි.",
 	"requests.add.autoNone": "දැනට කිසිදු ගබඩා කණ්ඩායමක ඉඩ ඇති ෆෝල්ඩරයක් නැත.",
 	"requests.lists.simkl": "Simkl ලැයිස්තුව",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "සුපුරුදු ෆෝල්ඩරය"
 }

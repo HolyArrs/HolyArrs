@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "{name}-n utzita partekatzen jarraitzeko (Kendu trabatutako eta hildako torrentak desaktibatuta dago)",
 	"server.library.deleted-the-files-of": "{name}(r)en {label} fitxategiak ezabatu dira",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dual edo anitza, hizkuntzarik adierazi gabe; ez da nahi den hizkuntzarik baieztatu",
-	"server.health.the-disk-holding-is-filling-up": "{name} duen diskoa betetzen ari da. Erritmo honetan bete arte falta diren egunak: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} duen diskoa betetzen ari da. Erritmo honetan bete arte falta diren egunak: {days}",
+	"server.requests.the-request-was-approved-but-the": "Eskaera onartu da, baina ezin izan da beste kopia gehitu. Gehitu izenburuaren orritik."
 }

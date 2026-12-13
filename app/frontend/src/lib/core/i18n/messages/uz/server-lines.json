@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Tarqatishni davom ettirish uchun {name}da qoldirildi (Toʻxtab qolgan va oʻlik torrentlarni olib tashlash oʻchiq)",
 	"server.library.deleted-the-files-of": "{name} ning {label} fayllari o‘chirildi",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "til ko‘rsatilmagan ikki yoki ko‘p ovozli; kerakli til tasdiqlanmadi",
-	"server.health.the-disk-holding-is-filling-up": "{name} joylashgan disk to‘lib bormoqda. Shu sur’atda to‘lishiga qolgan kun: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} joylashgan disk to‘lib bormoqda. Shu sur’atda to‘lishiga qolgan kun: {days}",
+	"server.requests.the-request-was-approved-but-the": "So‘rov tasdiqlandi, lekin boshqa nusxani qo‘shib bo‘lmadi. Uni nom sahifasidan qo‘shing."
 }

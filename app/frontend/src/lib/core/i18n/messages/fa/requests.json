@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "به {folder} می‌رود ({group}).",
 	"requests.add.autoNone": "اکنون هیچ گروه ذخیره‌سازی پوشه‌ای با جای خالی ندارد.",
 	"requests.lists.simkl": "فهرست Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "پوشه معمول"
 }

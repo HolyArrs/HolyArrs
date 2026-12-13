@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Таратуды жалғастыру үшін {name} ішінде қалдырылды (Тоқтап қалған және өлі торренттерді жою өшірулі)",
 	"server.library.deleted-the-files-of": "{name} үшін {label} файлдары жойылды",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "тілі көрсетілмеген қос не көп дыбыс; қалаулы тіл расталмады",
-	"server.health.the-disk-holding-is-filling-up": "{name} орналасқан диск толып барады. Осы қарқынмен толуына қалған күн: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} орналасқан диск толып барады. Осы қарқынмен толуына қалған күн: {days}",
+	"server.requests.the-request-was-approved-but-the": "Сұрау мақұлданды, бірақ басқа көшірмені қосу мүмкін болмады. Оны атау бетінен қосыңыз."
 }

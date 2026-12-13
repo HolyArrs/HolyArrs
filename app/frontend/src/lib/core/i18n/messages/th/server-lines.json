@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "เก็บไว้ใน {name} เพื่อซีดต่อ (ปิด ลบทอร์เรนต์ที่ค้างและตาย อยู่)",
 	"server.library.deleted-the-files-of": "ลบไฟล์ {label} ของ {name} แล้ว",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "เสียงคู่หรือหลายเสียงโดยไม่ระบุภาษา ยืนยันภาษาที่ต้องการไม่ได้",
-	"server.health.the-disk-holding-is-filling-up": "ดิสก์ที่เก็บ {name} กำลังจะเต็ม จำนวนวันจนกว่าจะเต็มตามอัตรานี้: {days}"
+	"server.health.the-disk-holding-is-filling-up": "ดิสก์ที่เก็บ {name} กำลังจะเต็ม จำนวนวันจนกว่าจะเต็มตามอัตรานี้: {days}",
+	"server.requests.the-request-was-approved-but-the": "อนุมัติคำขอแล้ว แต่เพิ่มสำเนาอีกชุดไม่ได้ เพิ่มได้จากหน้าของเรื่อง"
 }

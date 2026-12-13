@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Kushiywe ku-{name} ukuze kuqhubeke kusakazwa (Susa ama-torrent amile nafile kuvaliwe)",
 	"server.library.deleted-the-files-of": "Kususwe amafayela e-{label} ka-{name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "umsindo okabili noma oningi ngaphandle kolimi olushiwoyo; alukho ulimi olufunwayo oluqinisekisiwe",
-	"server.health.the-disk-holding-is-filling-up": "Idiski ephethe u-{name} iyagcwala. Izinsuku ezisele ize igcwale ngaleli jubane: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Idiski ephethe u-{name} iyagcwala. Izinsuku ezisele ize igcwale ngaleli jubane: {days}",
+	"server.requests.the-request-was-approved-but-the": "Isicelo sigunyaziwe, kodwa enye ikhophi ayikwazanga ukwengezwa. Yengeze ekhasini lesihloko."
 }

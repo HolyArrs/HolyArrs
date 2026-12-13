@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Deixat a {name} per continuar compartint (Elimina els torrents encallats i morts està desactivat)",
 	"server.library.deleted-the-files-of": "S'han suprimit els fitxers {label} de {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "àudio dual o múltiple sense cap idioma indicat; no es confirma cap idioma desitjat",
-	"server.health.the-disk-holding-is-filling-up": "El disc on hi ha {name} s'està omplint. Dies fins que sigui ple a aquest ritme: {days}"
+	"server.health.the-disk-holding-is-filling-up": "El disc on hi ha {name} s'està omplint. Dies fins que sigui ple a aquest ritme: {days}",
+	"server.requests.the-request-was-approved-but-the": "La petició s'ha aprovat, però no s'ha pogut afegir l'altra còpia. Afegiu-la des de la pàgina del títol."
 }

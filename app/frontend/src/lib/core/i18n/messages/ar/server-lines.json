@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "تُرك في {name} لمواصلة البذر (إزالة التورنتات المتوقفة والميتة معطّل)",
 	"server.library.deleted-the-files-of": "حُذفت ملفات {label} الخاصة بـ {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "صوت مزدوج أو متعدد دون ذكر لغة؛ لم تتأكد أي لغة مطلوبة",
-	"server.health.the-disk-holding-is-filling-up": "القرص الذي يحوي {name} يمتلئ. الأيام المتبقية حتى امتلائه بهذه الوتيرة: {days}"
+	"server.health.the-disk-holding-is-filling-up": "القرص الذي يحوي {name} يمتلئ. الأيام المتبقية حتى امتلائه بهذه الوتيرة: {days}",
+	"server.requests.the-request-was-approved-but-the": "تمت الموافقة على الطلب، لكن تعذّرت إضافة النسخة الأخرى. أضفها من صفحة العنوان."
 }

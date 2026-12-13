@@ -19,7 +19,8 @@
 	import { askHref } from './board.ts';
 	import { askedFor } from './asked-for.ts';
 	import QualityPills from './QualityPills.svelte';
-	import { qualityTag } from './quality-row.ts';
+	import { askedQuality, qualityTag } from './quality-row.ts';
+	import { copyKey, copyPills, MAIN, planApprove } from './approve-copies.ts';
 	import type { PartsPick } from './ask-parts.ts';
 	import { watchlistLine } from '../accounts/index.ts';
 	import { tick, untrack } from 'svelte';
@@ -165,15 +166,36 @@
 	// The Quality row: the line that was asked is picked; the approver may change it before approving.
 	const row = $derived(ctx.qualityRow(picked));
 	let quality = $state('');
-	const chosen = $derived(row.pills.find((p) => p.key === quality) ?? row.pills.find((p) => p.key === row.asked));
+	// The copies: one tick each for the main copy and every copy kept apart, on for what was asked (also in another request).
+	const others = $derived(waiting(picked) ? ctx.siblings(picked) : []);
+	const copies = $derived(copyPills(row.pills, t('discover.titleLibrary.mainCopy')));
+	const askedCopies = $derived([...new Set([picked, ...others].map((a) => copyKey(row.pills, a)))]);
+	let copy = $state('');
+	let moreCopies = $state<string[]>([]);
+	const ticked = $derived(copies.length ? [copy, ...moreCopies].filter(Boolean) : []);
+	const withMain = $derived(!copies.length || ticked.includes(MAIN));
+	// With copies to tick, Quality is the main copy's alone.
+	const qualities = $derived(copies.length ? row.pills.filter((p) => !p.extra) : row.pills);
+	const mainAsked = $derived([picked, ...others].find((a) => copyKey(row.pills, a) === MAIN));
 	const askedLabel = $derived(row.pills.find((p) => p.key === row.asked)?.label ?? '');
+	const askedNames = $derived(others.length ? [...new Set([picked, ...others].sort((a, b) => Number(copyKey(row.pills, b) === MAIN) - Number(copyKey(row.pills, a) === MAIN)).map((a) => row.pills.find((p) => p.key === askedQuality(a))?.label ?? askedLabel))].join(' + ') : askedLabel);
+	const folders = $derived(ctx.foldersFor(picked));
+	let folderId = $state(0);
+	function resetChoices() {
+		const asked = untrack(() => askedCopies);
+		copy = asked[0] ?? '';
+		moreCopies = asked.slice(1);
+		quality = untrack(() => (mainAsked ? ctx.qualityRow(mainAsked).asked : (row.pills.find((p) => !p.extra)?.key ?? row.asked)));
+		folderId = untrack(() => picked.library_folder_id ?? 0);
+	}
+	const chosen = $derived(row.pills.find((p) => p.key === quality) ?? row.pills.find((p) => p.key === row.asked));
 	// Keyed on the id value only: a list refresh hands a new object for the same ask and must not throw away the ticks and the Quality pick.
 	const pid = $derived(picked.id);
 	$effect(() => {
 		void pid;
 		untrack(() => {
 			pick = { seasons: null, albums: null, empty: false };
-			quality = row.asked;
+			resetChoices();
 			// Stepping from one waiting ask to the next keeps What to add open (no half close).
 			if (!(choosing && waiting(picked) && !status)) choosing = false;
 		});
@@ -230,16 +252,17 @@
 	const changed = $derived(!!(pick.seasons || pick.episodes || pick.albums || pick.songs));
 	function approveChosen() {
 		if (pick.empty) return;
-		ctx.approveWith(picked, {
-			...(chosen ? { quality: chosen.quality } : {}),
-			rulesId: chosen?.rulesId ?? 0,
+		const base = {
+			rulesId: 0,
 			langs: [],
 			note: '',
 			...(pick.seasons ? { seasons: pick.seasons } : {}),
 			...(pick.episodes ? { episodes: pick.episodes } : {}),
 			...(pick.albums ? { albums: pick.albums } : {}),
 			...(pick.songs ? { songs: pick.songs } : {})
-		});
+		};
+		if (copies.length) ctx.decide(planApprove({ ask: picked, others, pills: row.pills, ticked, main: chosen, folderId, base }));
+		else ctx.approveWith(picked, { ...base, ...(chosen ? { quality: chosen.quality } : {}), rulesId: chosen?.rulesId ?? 0, folderId });
 		closeSheet();
 	}
 	// Closing the sheet hands focus back to the button that opens it (or the window).
@@ -248,7 +271,7 @@
 		// Hide drops the ticks with the list, so the Quality pick goes with them: reopening always starts from what was asked, never half of an earlier choice.
 		if (!status) {
 			pick = { seasons: null, albums: null, empty: false };
-			quality = row.asked;
+			resetChoices();
 		}
 		choosing = false;
 		void tick().then(() => {
@@ -356,10 +379,19 @@
 								<AskParts {ctx} a={picked} editable unfolded layout="split" bind:pick />
 							{/if}
 						{/if}
-						{#if row.pills.length && !status}
+						{#if !status && (row.pills.length || folders.length > 1)}
 							<div class="quality">
-								<QualityPills pills={row.pills} bind:selected={quality} />
-								<p class="q-line" data-testid="quality-asked"><PersonText text={t('requests.window.askedFor', { name: ctx.who(picked).name, quality: askedLabel })} />{#if chosen?.extra}{' '}{t('requests.window.addsOnly', { quality: chosen.label })}{/if}</p>
+								{#if copies.length}<QualityPills pills={copies} bind:selected={copy} bind:more={moreCopies} multi hint={false} label={t('mediafiles.copies.heading')} testid="copy-row" />{/if}
+								{#if qualities.length && withMain}<QualityPills pills={qualities} bind:selected={quality} />{/if}
+								{#if row.pills.length}<p class="q-line" data-testid="quality-asked"><PersonText text={t('requests.window.askedFor', { name: ctx.who(picked).name, quality: askedNames })} />{#if !copies.length && chosen?.extra}{' '}{t('requests.window.addsOnly', { quality: chosen.label })}{/if}</p>{/if}
+								{#if folders.length > 1}
+									<label class="fold"><span>{t('requests.add.folder')}</span>
+										<select class="input" bind:value={folderId} data-testid="ask-folder">
+											<option value={0}>{t('requests.window.usualFolder')}</option>
+											{#each folders as f (f.id)}<option value={f.id}>{f.label || f.path}</option>{/each}
+										</select>
+									</label>
+								{/if}
 							</div>
 						{/if}
 					</div>
@@ -476,6 +508,9 @@
 	.sh-body > :global(.parts) { flex: none; }
 	.quality { flex: none; display: flex; flex-direction: column; gap: 8px; }
 	.q-line { color: var(--text-muted); font: var(--t-footnote); }
+	.fold { display: flex; align-items: center; gap: var(--s-2); margin-top: var(--s-2); color: var(--text-muted); font: var(--t-footnote); font-weight: 600; }
+	.fold select { flex: 1; min-width: 0; min-height: 36px; font: var(--t-subhead); }
+	@media (pointer: coarse) { .fold select { min-height: 44px; } }
 	.one { display: flex; align-items: center; gap: 14px; padding: 10px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); }
 	.one-pic { width: 44px; border-radius: var(--r-sm); overflow: hidden; --poster-ratio: 2 / 3; }
 	.one div { flex: 1; display: flex; flex-direction: column; font: var(--t-callout); }

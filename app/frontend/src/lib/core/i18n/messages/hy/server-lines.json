@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Թողնվել է {name}-ում՝ բաշխումը շարունակելու համար (Կանգնած և մեռած թորենթների հեռացումն անջատված է)",
 	"server.library.deleted-the-files-of": "{name}-ի {label} ֆայլերը ջնջվեցին",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "կրկնակի կամ բազմակի ձայն՝ առանց լեզվի նշման. ցանկալի լեզու չի հաստատվել",
-	"server.health.the-disk-holding-is-filling-up": "{name} պարունակող սկավառակը լցվում է։ Այս տեմպով լցվելուն մնացած օրերը՝ {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} պարունակող սկավառակը լցվում է։ Այս տեմպով լցվելուն մնացած օրերը՝ {days}",
+	"server.requests.the-request-was-approved-but-the": "Հարցումը հաստատվեց, բայց մյուս պատճենը չհաջողվեց ավելացնել։ Ավելացրեք այն վերնագրի էջից։"
 }

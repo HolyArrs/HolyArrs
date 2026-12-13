@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder}-এ যাবে ({group})।",
 	"requests.add.autoNone": "এখন কোনো স্টোরেজ গ্রুপে জায়গা থাকা ফোল্ডার নেই।",
 	"requests.lists.simkl": "Simkl তালিকা",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "সাধারণ ফোল্ডার"
 }

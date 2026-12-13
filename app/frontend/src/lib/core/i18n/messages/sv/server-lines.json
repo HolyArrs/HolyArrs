@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Lämnad i {name} för att fortsätta seeda (Ta bort fastnade och döda torrenter är av)",
 	"server.library.deleted-the-files-of": "Raderade {label}-filerna för {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubbel- eller multiljud utan angivet språk; inget önskat språk bekräftat",
-	"server.health.the-disk-holding-is-filling-up": "Disken med {name} håller på att fyllas. Dagar tills den är full i den här takten: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Disken med {name} håller på att fyllas. Dagar tills den är full i den här takten: {days}",
+	"server.requests.the-request-was-approved-but-the": "Förfrågan godkändes, men den andra kopian kunde inte läggas till. Lägg till den från titelns sida."
 }

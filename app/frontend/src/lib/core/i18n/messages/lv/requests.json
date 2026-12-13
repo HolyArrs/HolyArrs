@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Nonāk mapē {folder} ({group}).",
 	"requests.add.autoNone": "Pašlaik nevienai krātuves grupai nav mapes ar vietu.",
 	"requests.lists.simkl": "Simkl saraksts",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Parastā mape"
 }

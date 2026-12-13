@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "సీడింగ్ కొనసాగించడానికి {name}లో ఉంచబడింది (నిలిచిపోయిన మరియు చనిపోయిన టొరెంట్‌లను తీసివేయి ఆఫ్‌లో ఉంది)",
 	"server.library.deleted-the-files-of": "{name} యొక్క {label} ఫైళ్లు తొలగించబడ్డాయి",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "భాష పేరు లేని డ్యూయల్ లేదా మల్టీ ఆడియో; కావలసిన భాష ఏదీ నిర్ధారణ కాలేదు",
-	"server.health.the-disk-holding-is-filling-up": "{name} ఉన్న డిస్క్ నిండుతోంది. ఈ వేగంతో నిండడానికి మిగిలిన రోజులు: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} ఉన్న డిస్క్ నిండుతోంది. ఈ వేగంతో నిండడానికి మిగిలిన రోజులు: {days}",
+	"server.requests.the-request-was-approved-but-the": "అభ్యర్థన ఆమోదించబడింది, కానీ మరో కాపీని జోడించలేకపోయాం. టైటిల్ పేజీ నుండి దాన్ని జోడించండి."
 }

@@ -180,6 +180,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'leave at least one quality this person can pick for movies and one for shows': 'requests',
 	'that quality cannot be asked for': 'requests', 'someone already asked for this movie in that quality; decide their ask instead': 'requests',
 	'The quality you picked was not used: this title already has that copy.': 'requests',
+	'The request was approved, but the other copy could not be added. Add it from the title\'s page.': 'requests',
 	// accounts hosts.go hostRefusedMsg: the name and the env name are joined in.
 	"Saving is blocked because HolyArrs doesn't know the name {host}. Open HolyArrs at its local address and add this name under Settings > Sign-in and security > Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.": 'accounts',
 	// sources ask_sources.go folderTagsNote: a search that passed over its Library folder's tags.

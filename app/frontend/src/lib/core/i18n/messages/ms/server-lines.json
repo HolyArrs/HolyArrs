@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan dalam {name} untuk terus seeding (Buang torrent tersekat dan mati dimatikan)",
 	"server.library.deleted-the-files-of": "Fail {label} bagi {name} telah dipadam",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dwi atau berbilang tanpa bahasa dinamakan; tiada bahasa yang dikehendaki disahkan",
-	"server.health.the-disk-holding-is-filling-up": "Cakera yang menyimpan {name} semakin penuh. Hari sebelum penuh pada kadar ini: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Cakera yang menyimpan {name} semakin penuh. Hari sebelum penuh pada kadar ini: {days}",
+	"server.requests.the-request-was-approved-but-the": "Permintaan diluluskan, tetapi salinan lain tidak dapat ditambah. Tambahkannya dari halaman tajuk."
 }

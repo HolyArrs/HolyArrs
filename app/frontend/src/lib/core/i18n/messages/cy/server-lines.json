@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Wedi'i adael yn {name} i barhau i hadu (Mae Tynnu torrents sydd wedi aros a marw i ffwrdd)",
 	"server.library.deleted-the-files-of": "Wedi dileu ffeiliau {label} {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "sain ddeuol neu aml heb enwi iaith; heb gadarnhau iaith a ddymunir",
-	"server.health.the-disk-holding-is-filling-up": "Mae'r disg sy'n dal {name} yn llenwi. Diwrnodau nes ei fod yn llawn ar y cyflymder hwn: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Mae'r disg sy'n dal {name} yn llenwi. Diwrnodau nes ei fod yn llawn ar y cyflymder hwn: {days}",
+	"server.requests.the-request-was-approved-but-the": "Cymeradwywyd y cais, ond ni ellid ychwanegu'r copi arall. Ychwanegwch ef o dudalen y teitl."
 }

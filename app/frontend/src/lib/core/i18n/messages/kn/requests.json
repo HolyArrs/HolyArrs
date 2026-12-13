@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ಗೆ ಹೋಗುತ್ತದೆ ({group}).",
 	"requests.add.autoNone": "ಈಗ ಯಾವ ಸಂಗ್ರಹಣಾ ಗುಂಪಿನಲ್ಲೂ ಸ್ಥಳವಿರುವ ಫೋಲ್ಡರ್ ಇಲ್ಲ.",
 	"requests.lists.simkl": "Simkl ಪಟ್ಟಿ",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "ಸಾಮಾನ್ಯ ಫೋಲ್ಡರ್"
 }

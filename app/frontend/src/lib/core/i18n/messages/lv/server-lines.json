@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Atstāts {name}, lai turpinātu koplietot (Noņemt iestrēgušos un mirušos torentus ir izslēgts)",
 	"server.library.deleted-the-files-of": "Dzēsti {name} {label} faili",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubults vai vairāku valodu audio bez norādītas valodas; neviena vēlamā valoda nav apstiprināta",
-	"server.health.the-disk-holding-is-filling-up": "Disks, kurā ir {name}, piepildās. Dienas līdz piepildīšanai šādā tempā: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Disks, kurā ir {name}, piepildās. Dienas līdz piepildīšanai šādā tempā: {days}",
+	"server.requests.the-request-was-approved-but-the": "Pieprasījums tika apstiprināts, taču otru kopiju neizdevās pievienot. Pievienojiet to no nosaukuma lapas."
 }

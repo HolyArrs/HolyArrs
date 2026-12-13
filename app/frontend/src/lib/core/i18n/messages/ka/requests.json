@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "მიდის {folder}-ში ({group}).",
 	"requests.add.autoNone": "ახლა არცერთ საცავის ჯგუფს არ აქვს საქაღალდე თავისუფალი ადგილით.",
 	"requests.lists.simkl": "Simkl სია",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "ჩვეული საქაღალდე"
 }

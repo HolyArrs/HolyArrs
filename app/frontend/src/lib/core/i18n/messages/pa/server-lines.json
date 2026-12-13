@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "ਸੀਡਿੰਗ ਜਾਰੀ ਰੱਖਣ ਲਈ {name} ਵਿੱਚ ਛੱਡਿਆ (ਅਟਕੇ ਅਤੇ ਮਰੇ ਟੋਰੈਂਟ ਹਟਾਓ ਬੰਦ ਹੈ)",
 	"server.library.deleted-the-files-of": "{name} ਦੀਆਂ {label} ਫ਼ਾਈਲਾਂ ਮਿਟਾਈਆਂ",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "ਭਾਸ਼ਾ ਦੇ ਨਾਂ ਤੋਂ ਬਿਨਾਂ ਡੁਅਲ ਜਾਂ ਮਲਟੀ ਆਡੀਓ; ਕਿਸੇ ਚਾਹੀਦੀ ਭਾਸ਼ਾ ਦੀ ਪੁਸ਼ਟੀ ਨਹੀਂ",
-	"server.health.the-disk-holding-is-filling-up": "{name} ਵਾਲੀ ਡਿਸਕ ਭਰ ਰਹੀ ਹੈ। ਇਸ ਰਫ਼ਤਾਰ ਨਾਲ ਭਰਨ ਵਿੱਚ ਬਾਕੀ ਦਿਨ: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} ਵਾਲੀ ਡਿਸਕ ਭਰ ਰਹੀ ਹੈ। ਇਸ ਰਫ਼ਤਾਰ ਨਾਲ ਭਰਨ ਵਿੱਚ ਬਾਕੀ ਦਿਨ: {days}",
+	"server.requests.the-request-was-approved-but-the": "ਬੇਨਤੀ ਮਨਜ਼ੂਰ ਹੋ ਗਈ, ਪਰ ਦੂਜੀ ਕਾਪੀ ਜੋੜੀ ਨਹੀਂ ਜਾ ਸਕੀ। ਇਸਨੂੰ ਟਾਈਟਲ ਦੇ ਪੰਨੇ ਤੋਂ ਜੋੜੋ।"
 }

@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "シードを続けるため {name} に残しています（停止・デッドのトレントを削除 はオフ）",
 	"server.library.deleted-the-files-of": "{name} の {label} ファイルを削除しました",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "言語名のないデュアル/マルチ音声。希望の言語を確認できません",
-	"server.health.the-disk-holding-is-filling-up": "{name} があるディスクがいっぱいになりつつあります。このペースで満杯になるまでの日数: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} があるディスクがいっぱいになりつつあります。このペースで満杯になるまでの日数: {days}",
+	"server.requests.the-request-was-approved-but-the": "リクエストは承認されましたが、もう一方のコピーを追加できませんでした。作品のページから追加してください。"
 }

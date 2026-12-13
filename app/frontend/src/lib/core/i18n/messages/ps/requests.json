@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) ته ځي.",
 	"requests.add.autoNone": "اوس هېڅ د زېرمې ډله داسې فولډر نه لري چې ځای ولري.",
 	"requests.lists.simkl": "د Simkl لیست",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "معمول پوښۍ"
 }

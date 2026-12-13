@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "Goes to {folder} ({group}).",
 	"requests.add.autoNone": "No storage group has a folder with room right now.",
 	"requests.lists.simkl": "Simkl list",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Usual folder"
 }

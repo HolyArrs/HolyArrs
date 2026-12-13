@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Mantido no {name} para continuar a semear (Remover torrents parados e mortos está desativado)",
 	"server.library.deleted-the-files-of": "Ficheiros {label} de {name} eliminados",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "áudio dual ou múltiplo sem idioma indicado; nenhum idioma desejado confirmado",
-	"server.health.the-disk-holding-is-filling-up": "O disco que contém {name} está a encher. Dias até ficar cheio a este ritmo: {days}"
+	"server.health.the-disk-holding-is-filling-up": "O disco que contém {name} está a encher. Dias até ficar cheio a este ritmo: {days}",
+	"server.requests.the-request-was-approved-but-the": "O pedido foi aprovado, mas não foi possível adicionar a outra cópia. Adicione-a a partir da página do título."
 }

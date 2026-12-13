@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "Залишено в {name} для продовження роздачі (Видаляти завислі та мертві торенти вимкнено)",
 	"server.library.deleted-the-files-of": "Видалено файли {label} для {name}",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "подвійна або багатомовна доріжка без зазначеної мови; жодну потрібну мову не підтверджено",
-	"server.health.the-disk-holding-is-filling-up": "Диск із {name} заповнюється. Днів до заповнення за такого темпу: {days}"
+	"server.health.the-disk-holding-is-filling-up": "Диск із {name} заповнюється. Днів до заповнення за такого темпу: {days}",
+	"server.requests.the-request-was-approved-but-the": "Запит схвалено, але другу копію не вдалося додати. Додайте її на сторінці назви."
 }

@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} ({group}) ਵਿੱਚ ਜਾਂਦਾ ਹੈ।",
 	"requests.add.autoNone": "ਇਸ ਵੇਲੇ ਕਿਸੇ ਸਟੋਰੇਜ ਗਰੁੱਪ ਵਿੱਚ ਜਗ੍ਹਾ ਵਾਲਾ ਫੋਲਡਰ ਨਹੀਂ।",
 	"requests.lists.simkl": "Simkl ਸੂਚੀ",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "ਆਮ ਫੋਲਡਰ"
 }

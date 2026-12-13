@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "സീഡിംഗ് തുടരാൻ {name}-ൽ വിട്ടു (നിലച്ചതും മരിച്ചതുമായ ടോറന്റുകൾ നീക്കുക ഓഫാണ്)",
 	"server.library.deleted-the-files-of": "{name}-ന്റെ {label} ഫയലുകൾ ഇല്ലാതാക്കി",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "ഭാഷ പറയാത്ത ഡ്യുവൽ അല്ലെങ്കിൽ മൾട്ടി ഓഡിയോ; ആവശ്യമുള്ള ഭാഷ സ്ഥിരീകരിച്ചിട്ടില്ല",
-	"server.health.the-disk-holding-is-filling-up": "{name} ഉള്ള ഡിസ്ക് നിറയുകയാണ്. ഈ വേഗത്തിൽ നിറയാൻ ബാക്കിയുള്ള ദിവസം: {days}"
+	"server.health.the-disk-holding-is-filling-up": "{name} ഉള്ള ഡിസ്ക് നിറയുകയാണ്. ഈ വേഗത്തിൽ നിറയാൻ ബാക്കിയുള്ള ദിവസം: {days}",
+	"server.requests.the-request-was-approved-but-the": "അഭ്യർത്ഥന അംഗീകരിച്ചു, എന്നാൽ മറ്റേ പകർപ്പ് ചേർക്കാനായില്ല. ടൈറ്റിലിന്റെ പേജിൽ നിന്ന് അത് ചേർക്കുക."
 }

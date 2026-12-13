@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "{folder} に入ります（{group}）。",
 	"requests.add.autoNone": "今は空きのあるフォルダーを持つストレージグループがありません。",
 	"requests.lists.simkl": "Simkl リスト",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "通常のフォルダー"
 }

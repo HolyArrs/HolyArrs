@@ -2729,5 +2729,6 @@
 	"server.downloads.left-in-to-keep-seeding-remove": "დატოვებულია {name}-ში გაზიარების გასაგრძელებლად (გაჭედილი და მკვდარი ტორენტების წაშლა გამორთულია)",
 	"server.library.deleted-the-files-of": "წაიშალა {name}-ის {label} ფაილები",
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "ორმაგი ან მრავალი აუდიო ენის მითითების გარეშე; სასურველი ენა არ დასტურდება",
-	"server.health.the-disk-holding-is-filling-up": "დისკი, სადაც {name} დევს, ივსება. ამ ტემპით გავსებამდე დარჩენილი დღეები: {days}"
+	"server.health.the-disk-holding-is-filling-up": "დისკი, სადაც {name} დევს, ივსება. ამ ტემპით გავსებამდე დარჩენილი დღეები: {days}",
+	"server.requests.the-request-was-approved-but-the": "მოთხოვნა დამტკიცდა, მაგრამ მეორე ასლის დამატება ვერ მოხერხდა. დაამატეთ ის სათაურის გვერდიდან."
 }

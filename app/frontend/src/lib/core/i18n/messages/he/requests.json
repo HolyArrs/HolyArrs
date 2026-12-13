@@ -640,5 +640,6 @@
 	"requests.add.autoGoes": "עובר אל {folder} ({group}).",
 	"requests.add.autoNone": "כרגע לאף קבוצת אחסון אין תיקייה עם מקום.",
 	"requests.lists.simkl": "רשימת Simkl",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "התיקייה הרגילה"
 }
