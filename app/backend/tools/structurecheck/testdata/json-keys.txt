@@ -1353,6 +1353,7 @@ movieId
 movieIds
 movieMetadataId
 movieRequested
+movie_both
 movie_days
 movie_folder_id
 movie_limit
@@ -2044,6 +2045,7 @@ share_ratio
 shelf
 show
 show_anime_library_folder_id
+show_both
 show_colon
 show_days
 show_folder_id
