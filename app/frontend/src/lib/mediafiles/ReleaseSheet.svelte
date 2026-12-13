@@ -334,6 +334,7 @@
 								<span>{bytes(r.size)}</span>
 								{#if r.seeders != null}<span class:low={r.seeders < 5}>{t('mediafiles.release.seeders', { n: r.seeders })}</span>{/if}
 								{#if r.freeleech}<span class="rs-free" data-testid="release-freeleech">{t('mediafiles.release.freeleech')}</span>{/if}
+								{#if r.double_upload}<span class="rs-free" data-testid="release-double-upload">{t('mediafiles.release.doubleUpload')}</span>{/if}
 								{#if r.protocol === 'torrent' && r.id > 0}<button type="button" class="rs-filesbtn" aria-expanded={filesId === r.id} aria-controls={filesId === r.id ? `rs-files-${r.id}` : undefined} onclick={() => toggleFiles(r)} data-testid="release-files">{fileCount(r) ? tn('mediafiles.unit.file', fileCount(r)) : t('mediafiles.releaseSheet.files')}<Icon name={filesId === r.id ? 'chevronUp' : 'chevronDown'} size={12} /></button>{:else if fileCount(r)}<span>{tn('mediafiles.unit.file', fileCount(r))}</span>{/if}
 								<span>{r.source_name}</span>
 								<span>{r.protocol === 'usenet' ? 'Usenet' : 'Torrent'}</span>

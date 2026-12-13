@@ -553,6 +553,7 @@ department
 description
 desktop
 detail
+details_link
 details_source
 dev
 dev_dir
@@ -601,6 +602,7 @@ docker
 docker_value
 done
 done_at
+double_upload
 down
 download
 downloadAllowed
@@ -614,6 +616,7 @@ download_clients
 download_count
 download_dir
 download_id
+download_link
 download_path
 download_payload_rate
 download_types
@@ -1225,6 +1228,7 @@ machine_translated
 made
 made_by
 magnet
+magnet_link
 magnet_name
 main
 maintainers
@@ -1266,6 +1270,7 @@ media
 mediaInfo
 mediaServerType
 media_favourites
+media_info
 media_item_id
 media_libraries
 media_server
@@ -1474,6 +1479,7 @@ notifications
 nth
 numSeeders
 num_complete
+num_file
 num_incomplete
 num_leechs
 num_peers

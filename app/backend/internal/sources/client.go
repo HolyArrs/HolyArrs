@@ -517,6 +517,8 @@ type Item struct {
 	Peers          *int
 	// Freeleech: the site said the download does not count against the ratio.
 	Freeleech bool
+	// DoubleUpload: the site counts what is uploaded twice.
+	DoubleUpload bool
 	Published time.Time
 	InfoHash  string
 	Files     int

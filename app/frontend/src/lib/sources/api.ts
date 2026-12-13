@@ -174,6 +174,7 @@ export const builtInSites = [
 	{ id: 'eztv', user: false, name: 'EZTV', url: 'https://eztvx.to', key: false, kinds: ['tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
 	{ id: 'internetarchive', user: false, name: 'Internet Archive', url: 'https://archive.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
 	{ id: 'mikan', user: false, name: 'Mikan', url: 'https://mikanani.me', key: false, kinds: ['movie', 'tv'], gap_ms: 3000, per_hour: 100, timeout_s: 20 },
+	{ id: 'unit3d', user: false, name: 'UNIT3D', url: '', key: true, kinds: ['movie', 'tv'], gap_ms: 2500, per_hour: 100, timeout_s: 30 },
 	{ id: 'iptorrents', user: true, name: 'IPTorrents', url: 'https://iptorrents.com', key: true, kinds: ['movie', 'tv', 'music'], gap_ms: 3000, per_hour: 60, timeout_s: 30 },
 	{ id: 'thepiratebay', user: false, name: 'The Pirate Bay', url: 'https://apibay.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
 	{ id: 'limetorrents', user: false, name: 'LimeTorrents', url: 'https://www.limetorrents.lol', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 },
@@ -202,7 +203,8 @@ const fold = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 // A site that came in through Jackett or Prowlarr is an ordinary feed, so it is
 // also known by its name.
 export function siteChoices(have: readonly { site?: string; name: string }[]): SiteChoice[] {
-	const taken = (s: (typeof builtInSites)[number]) => have.some((h) => h.site === s.id || fold(h.name).startsWith(fold(s.name)));
+	// Any number of UNIT3D trackers can be added.
+	const taken = (s: (typeof builtInSites)[number]) => s.id !== 'unit3d' && have.some((h) => h.site === s.id || fold(h.name).startsWith(fold(s.name)));
 	return builtInSites
 		.filter((s) => !taken(s))
 		.map((s) => ({ ...s, anime: animeSites.includes(s.id), language: siteLanguage[s.id] ?? '', suggested: suggested.includes(s.id) }))
