@@ -500,7 +500,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		r.SetResult(map[string]any{"removed": n, "packed": packed, "dropped": dropped})
 		return errors.Join(err, serr)
 	})
-	cleanup := newCleanup(s, q, lib) // clean-up rules: their daily run
+	cleanup, saved := newCleanup(s, q, lib), newSavedTrailers(s, q, pc) // clean-up rules and saved trailers
 	// Old search results: once a day, Releases nothing needs.
 	q.Handle(sources.KindCleanReleases, func(ctx context.Context, r *jobs.Run) error {
 		n, err := sources.PruneReleases(ctx, s, time.Now().UTC())
@@ -731,7 +731,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	for _, l := range a.MusicLoops() {
 		optional(l)
 	}
-	for _, l := range a.Trailers().Loops() {
+	for _, l := range append(a.Trailers().Loops(), saved.loop(a.Trailers())) {
 		optional(l)
 	}
 	startTrailers(a.Trailers(), he)

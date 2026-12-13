@@ -92,6 +92,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	a.dlh.CopyRoutes(m)
 	(&movies.Handlers{Lib: a.s.Library, KidMax: a.kidMax, AllowedTitleIDs: a.allowedTitleIDs}).Routes(m)
 	a.mf.Routes(m)
+	mediafiles.TrailerRoutes{Store: a.s.Store, Queue: a.s.Queue}.Routes(m)
 	a.dl.Routes(m)
 	(&library.OrganiseHandlers{OrganiseDeps: library.OrganiseDeps{Store: a.s.Store, Lib: a.s.Library, Queue: a.s.Queue, TitleID: a.titleID, Fail: library.WriteError}}).Routes(m)
 	(&library.FileSaveHandlers{Store: a.s.Store}).Routes(m)

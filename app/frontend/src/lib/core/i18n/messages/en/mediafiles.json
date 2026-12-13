@@ -838,5 +838,16 @@
 	"mediafiles.heldBetter.why": "Why it counts as better",
 	"mediafiles.heldBetter.replace": "Replace with the better copy",
 	"mediafiles.searchWords.label": "Search words",
-	"mediafiles.searchWords.hint": "Automatic search also looks for these. Up to 3."
+	"mediafiles.searchWords.hint": "Automatic search also looks for these. Up to 3.",
+	"mediafiles.trailer.title": "Trailer",
+	"mediafiles.trailer.download": "Download",
+	"mediafiles.trailer.again": "Download again",
+	"mediafiles.trailer.missing": "No trailer file saved yet",
+	"mediafiles.trailer.saving": "Downloading…",
+	"mediafiles.trailer.saved": "Saved with your files",
+	"mediafiles.trailer.savedAt": "Saved with your files in {quality}",
+	"mediafiles.trailer.present": "A trailer file is already there",
+	"mediafiles.trailer.none": "No trailer found for this title",
+	"mediafiles.trailer.failed": "Couldn't download it. Try again later.",
+	"mediafiles.trailer.couldNot": "Couldn't start the download"
 }

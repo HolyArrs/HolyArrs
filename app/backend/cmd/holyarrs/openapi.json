@@ -33413,6 +33413,115 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/settings/trailers": {
+      "get": {
+        "operationId": "getTrailerSettings",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "language": {
+                      "description": "Two letters; empty means each title's original language.",
+                      "type": "string"
+                    },
+                    "movies": {
+                      "type": "boolean"
+                    },
+                    "quality": {
+                      "enum": [
+                        720,
+                        1080
+                      ],
+                      "type": "integer"
+                    },
+                    "shows": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The settings."
+          }
+        },
+        "summary": "Saved trailer settings",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "operationId": "putTrailerSettings",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "language": {
+                    "description": "Two letters; empty means each title's original language.",
+                    "type": "string"
+                  },
+                  "movies": {
+                    "type": "boolean"
+                  },
+                  "quality": {
+                    "enum": [
+                      720,
+                      1080
+                    ],
+                    "type": "integer"
+                  },
+                  "shows": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "language": {
+                      "description": "Two letters; empty means each title's original language.",
+                      "type": "string"
+                    },
+                    "movies": {
+                      "type": "boolean"
+                    },
+                    "quality": {
+                      "enum": [
+                        720,
+                        1080
+                      ],
+                      "type": "integer"
+                    },
+                    "shows": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The settings."
+          },
+          "400": {
+            "description": "A value is not allowed."
+          }
+        },
+        "summary": "Change saved trailer settings",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/settings/trakt-key": {
       "get": {
         "description": "Never sent in full.",
@@ -39866,6 +39975,110 @@
         },
         "summary": "Clean a title's subtitles again",
         "x-holyarrs-part": "subtitles",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/trailer": {
+      "get": {
+        "operationId": "getTitleTrailer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "can": {
+                      "description": "The title has files to put a trailer beside.",
+                      "type": "boolean"
+                    },
+                    "height": {
+                      "type": "integer"
+                    },
+                    "state": {
+                      "enum": [
+                        "",
+                        "saving",
+                        "saved",
+                        "present",
+                        "none",
+                        "failed"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "What is beside the title."
+          }
+        },
+        "summary": "A title's saved trailer",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Downloads the trailer beside the title's files, replacing one HolyArrs saved. The work runs in the background.",
+        "operationId": "saveTitleTrailer",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "can": {
+                      "description": "The title has files to put a trailer beside.",
+                      "type": "boolean"
+                    },
+                    "height": {
+                      "type": "integer"
+                    },
+                    "state": {
+                      "enum": [
+                        "",
+                        "saving",
+                        "saved",
+                        "present",
+                        "none",
+                        "failed"
+                      ],
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Started."
+          },
+          "409": {
+            "description": "No files to put a trailer beside, or hands-off mode is on."
+          }
+        },
+        "summary": "Download a title's trailer",
+        "x-holyarrs-part": "title",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
       }

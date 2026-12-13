@@ -2801,5 +2801,11 @@
 	"server.importer.a-sample-not-the-full-video": "a sample, not the full video",
 	"server.importer.a-sample-not-the-full-video-2": "a sample, not the full video (it plays {n} minutes)",
 	"server.importer.a-sample-not-the-full-video-3": "a sample, not the full video (it plays {n} seconds)",
-	"server.importer.holds": "holds {names}"
+	"server.importer.holds": "holds {names}",
+	"server.mediafiles.could-not-read-the-trailer": "could not read the trailer",
+	"server.mediafiles.could-not-save-the-setting": "could not save the setting",
+	"server.mediafiles.could-not-start-the-download": "could not start the download",
+	"server.mediafiles.quality-must-be-720-or-1080": "quality must be 720 or 1080, language two letters or empty",
+	"server.mediafiles.this-title-has-no-files-to": "this title has no files to put a trailer beside",
+	"server.mediafiles.trailer-downloads": "Trailer downloads"
 }

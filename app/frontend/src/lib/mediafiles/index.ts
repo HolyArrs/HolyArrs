@@ -275,6 +275,8 @@ export { folderMissing } from './folder-missing.ts';
 export { qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice } from './folder-quality.ts';
 export { heldOfReason, soonestExpiry, type RestoreHow } from './holding.ts';
 export { default as TitleHeldCopies } from './TitleHeldCopies.svelte';
+export { default as SavedTrailerRow } from './SavedTrailerRow.svelte';
+export { default as SavedTrailersCard } from './SavedTrailersCard.svelte';
 export type { ReleaseCheck } from './releases.ts';
 export { chosenToast } from './chosen-toast.ts';
 export { daysUntil, whyWords, type LeavingTitle } from './cleanup-rules.ts';

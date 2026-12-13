@@ -261,6 +261,8 @@ attr
 attributes
 attribution
 audio
+audioIsDefault
+audioTrack
 audio_channels
 audio_languages
 audio_tracks
@@ -358,6 +360,7 @@ cache_hours
 callback_url
 calls
 calls_24h
+can
 can_act
 can_import
 can_read
@@ -470,6 +473,7 @@ connections
 contact
 container
 content
+contentLength
 content_id
 content_notes
 content_path
@@ -1038,6 +1042,7 @@ interval
 ip
 isAlias
 isAvailable
+isDrc
 isUpgrade
 is_finished
 is_private

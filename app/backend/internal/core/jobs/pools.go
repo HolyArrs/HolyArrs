@@ -56,6 +56,7 @@ var kindPools = map[string]Pool{
 	"sync_outside_lists":   PoolIO,
 	"sync_plex_watchlists": PoolIO,
 	"check_bridges":        PoolIO,
+	"save_trailer":         PoolIO,
 	"refresh_title":        PoolIO,
 	"refresh_titles":       PoolIO,
 	"refresh_shows":        PoolIO,
