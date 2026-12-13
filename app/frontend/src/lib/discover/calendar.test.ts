@@ -1,4 +1,4 @@
-import { addDays, rangeChunks, titlesFromAddress, itemDot, oneMovieDate, movieFacts, followsOk, followerNames, withFollow, startFollows, readFollows, saveFollows, type MovieFacts, byDay, monthGrid, monthRange, shiftMonth, ymd, weekStart, readView, saveView, startView, viewFromAddress, entryArt, bannerArt, startMovieDate, saveMovieDate, movieDay, canSearch, searchBody, missingToSearch, type BannerEntry } from './calendar.ts';
+import { dayMarks, addDays, rangeChunks, titlesFromAddress, itemDot, oneMovieDate, movieFacts, followsOk, followerNames, withFollow, startFollows, readFollows, saveFollows, type MovieFacts, byDay, monthGrid, monthRange, shiftMonth, ymd, weekStart, readView, saveView, startView, viewFromAddress, entryArt, bannerArt, startMovieDate, saveMovieDate, movieDay, canSearch, searchBody, missingToSearch, type BannerEntry } from './calendar.ts';
 import { describe, expect, it } from 'vitest';
 import type { CalendarEntry } from '../core/types.ts';
 
@@ -252,5 +252,14 @@ describe('bannerArt', () => {
 	});
 	it('music: the artist wide picture, else the cover', () => {
 		expect(bannerArt({ title_id: 2, name: 'A', kind: 'album', date: '2026-10-20', banner: 'w', poster: 'c', still: 's' }).images).toEqual(['w', 'c']);
+	});
+});
+
+describe('dayMarks', () => {
+	it('gives each kind of date on a day one dot, in a fixed order', () => {
+		const day = (...kinds: CalendarEntry['kind'][]) => kinds.map((kind) => ({ kind }));
+		expect(dayMarks(day('album', 'physical', 'episode', 'cinema', 'episode', 'digital'))).toEqual(['cinema', 'digital', 'physical', 'episode', 'album']);
+		expect(dayMarks(day('digital', 'digital'))).toEqual(['digital']);
+		expect(dayMarks([])).toEqual([]);
 	});
 });

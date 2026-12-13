@@ -93,13 +93,13 @@ func InspectFacts(file string) map[string]any {
 
 // FactsVersion is bumped when the stored fact keys change or the reader
 // learns a new container (4: AVI and MPEG-TS/M2TS; 5: untagged Matroska
-// tracks read as eng; 6: a cover stored as a video track is skipped), so old facts get
-// read again.
-const FactsVersion = 6
+// tracks read as eng; 6: a cover stored as a video track is skipped; 7: the Dolby
+// Vision profile), so old facts get read again.
+const FactsVersion = 7
 
 // HeaderFactKeys lists the fact keys that come from the file header.
 var HeaderFactKeys = []string{"resolution", "width", "height", "display_width", "runtime_seconds", "audio_channels", "audio_codec",
-	"hdr", "bit_depth", "frame_rate", "bitrate"}
+	"hdr", "dv_profile", "bit_depth", "frame_rate", "bitrate"}
 
 func factsOf(i mediafiles.Info) map[string]any {
 	facts := map[string]any{"inspection_status": i.Status, "container": i.Container, "video_codec": i.VideoCodec,
@@ -160,6 +160,9 @@ func factsOf(i mediafiles.Info) map[string]any {
 	}
 	if i.HDR != "" {
 		facts["hdr"] = i.HDR
+	}
+	if i.DVProfile > 0 {
+		facts["dv_profile"] = i.DVProfile
 	}
 	if i.BitDepth > 0 {
 		facts["bit_depth"] = i.BitDepth

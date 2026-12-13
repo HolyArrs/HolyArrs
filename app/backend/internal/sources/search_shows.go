@@ -431,6 +431,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			// Judge compares one Slot's copy: the advice for that Slot.
 			rels[i].PolicyUpgrade = set.upgrades[ss.SlotIDs[0]]
 		}
+		rels[i].WholeMinutes = ss.WholeMinutes
 		vs[i] = copyChoiceVerdict(set.ti, set.ver, rels[i], mediafiles.Judge(rels[i], ss, body))
 	}
 	if set.window > 0 {
@@ -520,11 +521,15 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("not_asked", "holds "+coverLabel(covered)+", not what was searched for"))
 		return
 	}
-	runtime := 0
+	runtime, whole := 0, past == ""
 	for _, e := range covered {
 		runtime += e.runtime
+		whole = whole && e.runtime > 0
 	}
 	ss.RuntimeMinutes = runtime
+	if whole {
+		ss.WholeMinutes = runtime
+	}
 	// No length known: count the episodes instead.
 	if runtime == 0 {
 		ss.FloorEpisodes = len(covered)

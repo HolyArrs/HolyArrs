@@ -191,6 +191,7 @@ func (a *handlers) pluginHookRoutes(m *http.ServeMux) {
 	}
 	h := &hooks.Handlers{Reg: reg, ValidScope: accounts.ValidPluginScope}
 	if a.s.Plugins != nil {
+		h.Name = a.s.Plugins.DisplayName
 		h.HostOK = a.s.Plugins.LinkHostOK // widget rows may link to the websites the owner approved
 	}
 	if a.s.Auth != nil {

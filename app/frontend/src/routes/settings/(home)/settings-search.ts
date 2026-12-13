@@ -190,6 +190,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/requests', 'ask-rules', 'Quality for approved requests', 'wishlist approved pick rules quality', true),
 	e('/settings/requests', 'search-approved', 'Search when approved', 'wishlist approved search'),
 	e('/settings/requests', 'plex-watchlists', 'Request from Plex watchlists', 'plex watchlist requests everyone automatic'),
+	e('/settings/requests', 'wetrakr-watchlists', 'WeTrakr watchlists', 'wetrakr watchlist requests client id app key'),
 	e('/settings/requests', 'media-favourites', 'Jellyfin and Emby favourites', 'jellyfin emby favorites favourites requests'),
 	e('/settings/users', 'inv-note', 'Invite someone', 'invite link add user family friend new user'),
 	e('/settings/users', 'people-card', 'Users and roles', 'users people roles permissions admin member kid preset devices'),
@@ -236,6 +237,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/account', 'twofactor-me', 'My two-factor sign-in', '2fa two-factor otp authenticator backup codes'),
 	e('/settings/account', 'alerts-me', 'Alerts for me', 'my email discord notifications'),
 	e('/settings/account', 'watchlist-me', 'My Plex watchlist', 'plex watchlist requests my account'),
+	e('/settings/account', 'wetrakr-me', 'My WeTrakr watchlist', 'wetrakr watchlist requests sign in my account'),
 	e('/settings/account', 'sessions-me', 'My signed-in devices', 'sessions devices sign out everywhere')
 ];
 

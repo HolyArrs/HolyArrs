@@ -9,7 +9,7 @@
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import { api, ApiError, message } from '../core/api.ts';
 	import { bytes, date, tone, words } from '../core/format.ts';
-	import { RelinkFolder, removeCopy, secondVersion, stopItems } from '../mediafiles/index.ts';
+	import { fileDetails, RelinkFolder, removeCopy, secondVersion, stopItems } from '../mediafiles/index.ts';
 	import { copyActions, editionDevice, editionProblem, editionRefused, saveThenReload, showSaved } from './copy-menu.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -239,6 +239,7 @@
 					<span class="xs muted">{v.edition || t('movies.versions.anyEdition')} · {v.audio_languages?.length ? t('movies.versions.audio', { languages: v.audio_languages.join(', ') }) : t('movies.versions.anyAudio')} · {v.pick_rules_name}{v.keep_up_to_date ? '' : ` · ${t('movies.versions.notKeptUp')}`}</span>
 					{#if f}
 						<span class="xs muted">{bytes(f.Size)}{#if f.Quality?.resolution} · {f.Quality.resolution}p{f.Quality.source ? ` ${words(String(f.Quality.source))}` : ''}{/if} · {t('movies.versions.added', { date: date(f.AddedAt) })}</span>
+						{#if fileDetails(f).length}<span class="xs muted" data-testid="file-details">{fileDetails(f).join(' · ')}</span>{/if}
 					{:else}
 						<span class="xs muted">{t('movies.versions.noFile')}</span>
 					{/if}

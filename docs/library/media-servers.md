@@ -82,6 +82,12 @@ Plex only. Turn on **Label requested titles** and HolyArrs adds a label to every
 
 Labels already on a title in Plex stay.
 
+### Libraries HolyArrs reads
+
+Plex only. On the server's card, select **Libraries HolyArrs reads**, switch off the libraries you want left alone, and select **Save**. Watch history, default tracks and Plex labels then skip them. With none switched off, every movie and TV library is read, new ones too.
+
+HolyArrs keeps the load on Plex low: background jobs send a few requests at a time and slow down when Plex answers slowly. They read only what changed since last time, with a full read once a day. A play you delete in Plex can take up to a day to go here too.
+
 ### Count libraries as owned
 
 Plex, Jellyfin, Emby and Silo, all the same way. On the server's card, select **Count libraries as owned**, switch on the movie and TV libraries to count, and select **Save**. Use it for libraries HolyArrs cannot manage: a debrid mount (zurg, Decypharr, rclone), `.strm` files, or a server on another machine.

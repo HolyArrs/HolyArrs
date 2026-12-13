@@ -144,6 +144,15 @@ export function monthGrid(year: number, month: number, entries: CalendarEntry[],
 	return out;
 }
 
+/** The colours a day's dots can take: one per movie date type, one for shows, one for music. */
+export type DayMark = 'cinema' | 'digital' | 'physical' | 'episode' | 'album';
+const markOrder: DayMark[] = ['cinema', 'digital', 'physical', 'episode', 'album'];
+
+/** Which dot colours a set of dates needs, each once, in a fixed order. */
+export function dayMarks(entries: Pick<CalendarEntry, 'kind'>[]): DayMark[] {
+	return markOrder.filter((m) => entries.some((e) => e.kind === m));
+}
+
 /** Groups dates by calendar day for the list, in day order. */
 // One order inside every day: movies (In theaters, then Streaming), then TV (All day, then by air time), then music; the name breaks ties.
 const kindRank: Record<string, number> = { cinema: 0, digital: 1, physical: 1, episode: 2, album: 3 };
