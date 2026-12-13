@@ -7155,6 +7155,15 @@
       },
       "SubtitleWant": {
         "properties": {
+          "audio": {
+            "description": "When the language is wanted, judged per file by the audio tracks read from it: left out or always, missing (only without audio in this language) or present (only with it). Audio that could not be read keeps the language wanted.",
+            "enum": [
+              "always",
+              "missing",
+              "present"
+            ],
+            "type": "string"
+          },
           "forced": {
             "type": "boolean"
           },
@@ -20496,6 +20505,95 @@
           "Library folders"
         ],
         "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/library-folders/{id}/disk-check": {
+      "get": {
+        "description": "Compares the File records of one Library folder with the disk. gone lists files recorded as present that are not there, back lists files recorded as missing that are there, titles lists titles with no file on disk, no_files counts titles using the folder that have no file record. Each list holds at most 500 entries; the totals count all. reason is set, and nothing compared, when the folder cannot be read. Nothing changes.",
+        "operationId": "checkDisk",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The report."
+          },
+          "404": {
+            "description": "No such Library folder."
+          }
+        },
+        "summary": "Check files against disk",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Marks the named files missing or present, as a rescan does, after looking at each again; records that no longer fit are counted as skipped. No file is touched and no record is deleted.",
+        "operationId": "fixDisk",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "folder_empty": {
+                    "description": "Needed to mark files missing when the folder is empty.",
+                    "type": "boolean"
+                  },
+                  "missing": {
+                    "description": "File ids to mark missing.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "present": {
+                    "description": "File ids to mark present.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "What changed."
+          },
+          "404": {
+            "description": "No such Library folder."
+          },
+          "409": {
+            "description": "The folder is empty and folder_empty was not sent."
+          }
+        },
+        "summary": "Correct records after a disk check",
+        "x-holyarrs-part": "media",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"
       }
@@ -41277,7 +41375,7 @@
     },
     "/api/v1/users/invite-media": {
       "get": {
-        "description": "Owner only: the connected Jellyfin and Emby servers an invite can make accounts on, each with the libraries a new account can be given (id and name). A server that did not answer carries error and no libraries.",
+        "description": "Owner only: the connected Jellyfin and Emby servers an invite can make accounts on, and the Plex servers it can share, each with its libraries (id and name; a Plex id is the one plex.tv uses). A server that did not answer carries error and no libraries.",
         "operationId": "inviteMediaServers",
         "responses": {
           "200": {
@@ -41325,7 +41423,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\" media_server (owner only) makes each person who joins with a name and password an account with the same name and password on that Jellyfin or Emby server, linked to them; media_libraries lists the library ids from GET /api/v1/users/invite-media it may see, or is left out for every library.",
+        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\" media_server (owner only) makes each person who joins with a name and password an account with the same name and password on that Jellyfin or Emby server, linked to them; media_libraries lists the library ids from GET /api/v1/users/invite-media it may see, or is left out for every library. media_copy_from (Jellyfin and Emby) instead names an account on that server, not an administrator, whose libraries, age limit and playback settings the new account starts with. A Plex media_server shares the libraries with each person, who then joins with Plex (sign-in with Plex must be on).",
         "operationId": "makeInvite",
         "requestBody": {
           "content": {
@@ -41414,9 +41512,24 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "description": "Owner only. off also turns off the media server accounts and Plex shares invites made; the answer is then 200 with media_off (how many) and media_failed (server names).",
+            "in": "query",
+            "name": "media",
+            "required": false,
+            "schema": {
+              "enum": [
+                "off"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
+          "200": {
+            "description": "With media=off: what was turned off."
+          },
           "204": {
             "description": "Done, no body."
           },
@@ -41605,9 +41718,24 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Owner only. off also turns off the media server accounts and Plex shares invites made; the answer is then 200 with media_off (how many) and media_failed (server names).",
+            "in": "query",
+            "name": "media",
+            "required": false,
+            "schema": {
+              "enum": [
+                "off"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
+          "200": {
+            "description": "With media=off: what was turned off."
+          },
           "204": {
             "description": "Removed"
           }
@@ -41823,6 +41951,34 @@
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/users/{id}/invite-accounts": {
+      "get": {
+        "description": "Owner only: the media servers where an invite made this person an account or a share that is still on.",
+        "operationId": "userInviteAccounts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "servers: the server names."
+          }
+        },
+        "summary": "A person's invite accounts",
+        "tags": [
+          "People"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/users/{id}/media-link": {

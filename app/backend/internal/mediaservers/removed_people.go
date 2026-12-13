@@ -16,6 +16,7 @@ import (
 // CheckPeopleAndHistory is the scheduled media-server read: removed people
 // first, then the watched marks to send, then the watch history.
 func (l *Linker) CheckPeopleAndHistory(ctx context.Context) error {
+	ctx = background(ctx)
 	return errors.Join(l.CheckRemovedPeople(ctx), l.PushWatched(ctx), l.ReadWatchHistory(ctx))
 }
 

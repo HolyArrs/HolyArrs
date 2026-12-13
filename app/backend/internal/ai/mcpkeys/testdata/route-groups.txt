@@ -363,6 +363,7 @@ GET /api/v1/users admin
 GET /api/v1/users/invite-media admin
 GET /api/v1/users/invites admin
 GET /api/v1/users/media-accounts admin
+GET /api/v1/users/{id}/invite-accounts admin
 GET /api/v1/users/{id}/app-tokens admin
 GET /api/v1/users/{id}/avatar admin
 GET /api/v1/users/{id}/sessions admin

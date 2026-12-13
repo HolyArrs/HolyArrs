@@ -178,6 +178,7 @@ GET /api/v1/jobs/{id} auth=manage_library scope=read assurance=false part=core
 GET /api/v1/languages auth=signed_in scope=read assurance=false part=core
 GET /api/v1/languages/{code}/pack auth=public scope=admin assurance=false part=core
 GET /api/v1/library-folders auth=manage_library scope=read assurance=false part=core
+GET /api/v1/library-folders/{id}/disk-check auth=manage_library scope=read assurance=false part=media
 GET /api/v1/library-folders/{id}/tidy auth=manage_library scope=read assurance=false part=media
 GET /api/v1/library/cleanup-rules auth=users scope=admin assurance=false part=media
 GET /api/v1/library/cleanup-rules/{id}/preview auth=users scope=admin assurance=false part=media
@@ -366,6 +367,7 @@ GET /api/v1/users auth=users scope=admin assurance=false part=core
 GET /api/v1/users/invite-media auth=owner scope=admin assurance=false part=core
 GET /api/v1/users/invites auth=users scope=admin assurance=false part=core
 GET /api/v1/users/media-accounts auth=owner scope=admin assurance=false part=core
+GET /api/v1/users/{id}/invite-accounts auth=owner scope=admin assurance=false part=core
 GET /api/v1/users/{id}/app-tokens auth=users scope=admin assurance=false part=core
 GET /api/v1/users/{id}/avatar auth=signed_in scope=read assurance=false part=core
 GET /api/v1/users/{id}/sessions auth=users scope=admin assurance=false part=core
@@ -575,6 +577,7 @@ POST /api/v1/languages/{code} auth=signed_in scope=write assurance=false part=co
 POST /api/v1/library-folders auth=settings scope=write assurance=false part=core
 POST /api/v1/library-folders/{id}/adopt auth=manage_library scope=write assurance=false part=media
 POST /api/v1/library-folders/{id}/check auth=manage_library scope=write assurance=false part=core
+POST /api/v1/library-folders/{id}/disk-check auth=manage_library scope=write assurance=false part=media
 POST /api/v1/library-folders/{id}/scan auth=manage_library scope=write assurance=false part=media
 POST /api/v1/library-folders/{id}/tidy auth=manage_library scope=write assurance=false part=media
 POST /api/v1/library-folders/{id}/tidy/undo auth=manage_library scope=write assurance=false part=media

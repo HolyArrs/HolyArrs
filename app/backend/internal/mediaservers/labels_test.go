@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"net/url"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -25,7 +26,7 @@ type plexLabelServer struct {
 	hidden map[string]bool     // ratingKey not scanned yet
 	fourK  bool                // a second movie section holds the movie too (key 51)
 	puts   []url.Values
-	lists  []string // "full" or "newest" for each read of the TV library
+	lists  []string // "full" or "changed" for each read of the TV library
 	// scanning, when set, gets a value as a scan reaches Plex, which then
 	// answers only once release is closed, so a test can act mid-send.
 	scanning chan struct{}
@@ -49,7 +50,7 @@ func newPlexLabelServer(t *testing.T) *plexLabelServer {
 			if p.hidden[rk] {
 				return ""
 			}
-			return `<` + tag + ` ratingKey="` + rk + `" guid="plex://x/` + rk + `"><Guid id="` + guid + `"/></` + tag + `>`
+			return `<` + tag + ` updatedAt="100" ratingKey="` + rk + `" guid="plex://x/` + rk + `"><Guid id="` + guid + `"/></` + tag + `>`
 		}
 		switch {
 		case r.Method == http.MethodGet && r.URL.Path == "/library/sections":
@@ -63,12 +64,16 @@ func newPlexLabelServer(t *testing.T) *plexLabelServer {
 		case r.Method == http.MethodGet && r.URL.Path == "/library/sections/1/all":
 			_, _ = w.Write([]byte(`<MediaContainer>` + item("Video", "50", "tmdb://603") + `</MediaContainer>`))
 		case r.Method == http.MethodGet && r.URL.Path == "/library/sections/2/all":
-			how := "full"
-			if r.URL.Query().Get("sort") == "addedAt:desc" && r.URL.Query().Get("X-Plex-Container-Size") == "50" {
-				how = "newest"
+			// Another show is always there, so a later read can ask for changes.
+			shows := `<Directory ratingKey="8" updatedAt="50"/>` + item("Directory", "7", "tvdb://100")
+			if r.URL.Query().Get("X-Plex-Container-Size") != "0" {
+				how := "full"
+				if r.URL.Query().Has("updatedAt>") {
+					how = "changed"
+				}
+				p.lists = append(p.lists, how)
 			}
-			p.lists = append(p.lists, how)
-			_, _ = w.Write([]byte(`<MediaContainer>` + item("Directory", "7", "tvdb://100") + `</MediaContainer>`))
+			_, _ = w.Write([]byte(`<MediaContainer totalSize="` + strconv.Itoa(strings.Count(shows, "ratingKey")) + `">` + shows + `</MediaContainer>`))
 		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/library/metadata/"):
 			rk := strings.TrimPrefix(r.URL.Path, "/library/metadata/")
 			tag := "Video"
@@ -307,8 +312,8 @@ func scanNew(t *testing.T, w *world, l *Linker) {
 }
 
 // A new title is labelled by itself once Plex has it: the first try (whole
-// library) finds the show not scanned yet, the next one (newest items only,
-// one call) labels it; no 15-minute wait.
+// library) finds the show not scanned yet, the next one (only what changed)
+// labels it; no 15-minute wait.
 func TestPlexLabelsAfterScanOfNewTitle(t *testing.T) {
 	w, p, l, _ := labelWorld(t)
 	labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
@@ -328,13 +333,13 @@ func TestPlexLabelsAfterScanOfNewTitle(t *testing.T) {
 	}
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	if !slices.Equal(p.lists, []string{"full", "newest"}) {
-		t.Fatalf("TV library reads %v, want a whole read then one newest read and nothing after", p.lists)
+	if !slices.Equal(p.lists, []string{"full", "changed"}) {
+		t.Fatalf("TV library reads %v, want a whole read then one read of the changes and nothing after", p.lists)
 	}
 }
 
-// A title Plex never shows: the first and last tries read the whole library,
-// those between only the newest page, and then the tries stop.
+// A title Plex never shows: the first try reads the whole library, the rest
+// only what changed, and then the tries stop.
 func TestPlexLabelsAfterScanGiveUpToTheLoop(t *testing.T) {
 	w, p, l, _ := labelWorld(t)
 	labelsOn(t, w, LabelSettings{Enabled: true, Label: "holyarrs"})
@@ -346,7 +351,7 @@ func TestPlexLabelsAfterScanGiveUpToTheLoop(t *testing.T) {
 	l.Wait()
 	p.mu.Lock()
 	defer p.mu.Unlock()
-	if !slices.Equal(p.lists, []string{"full", "newest", "newest", "full"}) {
+	if !slices.Equal(p.lists, []string{"full", "changed", "changed", "changed"}) {
 		t.Fatalf("TV library reads %v", p.lists)
 	}
 	if len(p.labels["7"]) != 0 {

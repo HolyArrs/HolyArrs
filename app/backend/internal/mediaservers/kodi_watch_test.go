@@ -240,7 +240,7 @@ func TestPutWatched(t *testing.T) {
 
 func TestKodiAdvanceReadsPlayedEpisodes(t *testing.T) {
 	_, l, m, _, _ := kodiWorld(t, kodiAnswers())
-	got, err := l.watchedEpisodes(context.Background(), &watchedOn{m: m}, []string{"tvdb:70900"})
+	got, err := l.watchedEpisodes(context.Background(), &watchedOn{m: m}, 0, []string{"tvdb:70900"})
 	if err != nil || !slices.Equal(got, [][2]int{{1, 2}}) {
 		t.Fatalf("%v %v", got, err)
 	}

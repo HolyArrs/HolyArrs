@@ -21,6 +21,8 @@ Guid
 HistoryTime
 IPv6
 Id
+IndexNumber
+IndexNumberEnd
 IsAdministrator
 IsDisabled
 IsFavorite
@@ -42,6 +44,7 @@ NZBName
 Name
 ParStatus
 Parameters
+ParentIndexNumber
 Path
 PlayCount
 Policy
@@ -264,7 +267,9 @@ attributes
 attribution
 audio
 audio_channels
+audio_exclude
 audio_languages
+audio_only_include
 audio_tracks
 audio_unknown
 authToken
@@ -293,6 +298,7 @@ avg_ms_24h
 awards
 azp
 back
+back_total
 backdrop
 backdrop_path
 backdrops
@@ -659,6 +665,7 @@ email
 emby
 emoji
 emptied
+empty
 enable_torrent
 enable_usenet
 enabled
@@ -808,6 +815,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_empty
 folder_from
 folder_id
 folder_kept
@@ -888,6 +896,8 @@ gid
 glass
 glow
 go
+gone
+gone_total
 good_enough
 good_enough_at
 good_enough_changes
@@ -927,6 +937,7 @@ has_secret
 has_tracker_error
 has_tracker_warning
 hash
+hash_match
 hash_string
 hashes
 have
@@ -1272,6 +1283,8 @@ me
 media
 mediaInfo
 mediaServerType
+media_accounts
+media_copy_from
 media_favourites
 media_item_id
 media_libraries
@@ -1360,6 +1373,7 @@ movieId
 movieIds
 movieMetadataId
 movieRequested
+movie_both
 movie_days
 movie_folder_id
 movie_limit
@@ -1459,6 +1473,7 @@ no_caps
 no_downloader
 no_file_lock
 no_file_lock_asked
+no_files
 no_formats
 no_hardlink
 no_language_languages
@@ -2033,6 +2048,7 @@ server
 serverAbrStreamingUrl
 serverVersion
 server_admin
+server_copy
 server_id
 server_kind
 server_state
@@ -2055,6 +2071,7 @@ share_ratio
 shelf
 show
 show_anime_library_folder_id
+show_both
 show_colon
 show_days
 show_files
@@ -2303,6 +2320,7 @@ title_layer
 title_name
 title_original
 titles
+titles_total
 tls
 tmdb
 tmdbId
@@ -2453,9 +2471,11 @@ update_check_url
 update_prerelease
 updated
 updated_at
+upgrade
 upgradeAllowed
 upgrade_allowed
 upgrade_min_points
+upgrade_over_server
 upgrades
 uploadLength
 uploadSpeed
@@ -2554,6 +2574,7 @@ weight
 what
 whats_new
 where
+whole
 why
 why_added
 wide

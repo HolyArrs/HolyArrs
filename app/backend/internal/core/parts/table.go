@@ -230,6 +230,7 @@ var routeOwners = map[string]Owner{
 	"DELETE /api/v1/auth/media-link/{kind}":           Core,
 	"GET /api/v1/users/media-accounts":                Core,
 	"GET /api/v1/users/invite-media":                  Core,
+	"GET /api/v1/users/{id}/invite-accounts":          Core,
 	"PUT /api/v1/users/{id}/media-link":               Core,
 	"DELETE /api/v1/users/{id}/media-link/{kind}":     Core,
 	"POST /api/v1/users/{id}/sso/unlink":              Core,
@@ -286,6 +287,8 @@ var routeOwners = map[string]Owner{
 	"GET /metrics":                             Core,
 	"GET /api/v1/settings/health":              Core,
 	"PUT /api/v1/settings/health":              Core,
+	"GET /api/v1/settings/ip-check":            Core,
+	"PUT /api/v1/settings/ip-check":            Core,
 	"GET /api/v1/settings/alerts":              Core,
 	"PUT /api/v1/settings/alerts":              Core,
 	"GET /api/v1/settings/url-base":            Core,
@@ -682,8 +685,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/settings/release-gate":                    movies,
 	"PUT /api/v1/settings/release-gate":                    movies,
 
-	// The arr API (decision 0008): the Sonarr side is TV shows, the
-	// Radarr side Movies; its settings are core.
+	// The arr API (decision 0008): Sonarr side TV shows, Radarr side Movies, settings core.
 	"GET /sonarr/":    shows,
 	"POST /sonarr/":   shows,
 	"PUT /sonarr/":    shows,
