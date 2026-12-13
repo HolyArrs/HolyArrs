@@ -368,7 +368,7 @@
 				<input type="checkbox" bind:checked={makeRequests} />
 				<span><b>{t('settings.outsideLists.makeRequests')}</b><br /><span class="hint">{t('settings.outsideLists.makeRequestsHint')}</span></span>
 			</label>
-			<div hidden={makeRequests} class="library-only">
+			{#if !makeRequests}
 			<Field id="ol-folder" label={t('settings.outsideLists.folder')}>
 				<select id="ol-folder" class="input" bind:value={folderId}>
 					{#each kindFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
@@ -396,18 +396,20 @@
 					<span class="hint" id="ol-new-hint">{seasons === 'future' ? t('settings.outsideLists.futureHint') : t('settings.outsideLists.laterHint')}</span>
 				</Field>
 			{/if}
-			</div>
+			{/if}
 			<Field id="ol-hours" label={t('settings.outsideLists.hours')} hint={t('settings.outsideLists.hoursHint')}>
 				<input id="ol-hours" class="input" type="number" min="6" max="168" bind:value={hours} />
 			</Field>
-			<label class="checkline" hidden={makeRequests}>
-				<input type="checkbox" bind:checked={keep} />
-				<span><b>{t('settings.outsideLists.keep')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.keepShows') : t('settings.outsideLists.keepMovies')}</span></span>
-			</label>
-			<label class="checkline" hidden={makeRequests}>
-				<input type="checkbox" bind:checked={searchOnAdd} />
-				<span><b>{t('settings.outsideLists.search')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.searchShows') : t('settings.outsideLists.searchMovies')}</span></span>
-			</label>
+			{#if !makeRequests}
+				<label class="checkline">
+					<input type="checkbox" bind:checked={keep} />
+					<span><b>{t('settings.outsideLists.keep')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.keepShows') : t('settings.outsideLists.keepMovies')}</span></span>
+				</label>
+				<label class="checkline">
+					<input type="checkbox" bind:checked={searchOnAdd} />
+					<span><b>{t('settings.outsideLists.search')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.searchShows') : t('settings.outsideLists.searchMovies')}</span></span>
+				</label>
+			{/if}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={enabled} />
 				<span><b>{t('settings.outsideLists.readThis')}</b></span>
@@ -578,13 +580,6 @@
 	/* Same inner padding as the Never-add card: the card gives the side space, each row only its top and bottom. */
 	.lists-card {
 		padding-block: var(--s-1);
-	}
-	/* Hidden parts of the form stay hidden; checkline and the wrapper set their own display. */
-	.library-only {
-		display: contents;
-	}
-	[hidden] {
-		display: none !important;
 	}
 	.list {
 		display: flex;
