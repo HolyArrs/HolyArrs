@@ -62,6 +62,7 @@ type Candidate struct {
 	Season       int      `json:"season,omitempty"`
 	Episode      int      `json:"episode,omitempty"`
 	MatchedByID  bool     `json:"matched_by_id,omitempty"` // the site found it by the title's own id
+	HashMatch    bool     `json:"hash_match,omitempty"`    // the site found it by this video file's hash
 	Uploader     string   `json:"uploader,omitempty"`
 	Trusted      bool     `json:"trusted,omitempty"`
 	FPS          float64  `json:"fps,omitempty"`

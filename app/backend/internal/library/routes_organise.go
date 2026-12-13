@@ -48,6 +48,8 @@ func (h *OrganiseHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/holding/clean", h.cleanHolding)
 	m.HandleFunc("POST /api/v1/library-folders/{id}/scan", h.scanFolder)
 	m.HandleFunc("POST /api/v1/library-folders/{id}/adopt", h.adoptFolders)
+	m.HandleFunc("GET /api/v1/library-folders/{id}/disk-check", h.checkDisk)
+	m.HandleFunc("POST /api/v1/library-folders/{id}/disk-check", h.fixDisk)
 	m.HandleFunc("GET /api/v1/titles/{id}/leftovers", h.listLeftovers)
 	m.HandleFunc("GET /api/v1/titles/{id}/points", h.slotPoints)
 	m.HandleFunc("GET /api/v1/library/unmatched-music", h.listUnmatchedMusic)

@@ -44,7 +44,7 @@
 		return last && gateChoices.some(([g]) => g === last) ? last : gateDefault;
 	};
 	const post: AskAllPost = (body) => adding
-		? api.post<{ title: TitleView }>('/titles', { ...body, library_folder_id: folderToSend(folderId), pick_rules_id: rulesId, release_gate: gateOf(), keep_up_to_date: keep, search_on_add: searchOnAdd, more_versions: [] })
+		? api.post<{ title: TitleView }>('/titles', { ...body, library_folder_id: folderToSend(folderId), pick_rules_id: rulesId, release_gate: gateOf(), keep_up_to_date: keep, search_on_add: searchOnAdd })
 		: api.post('/asks', body);
 	const requested = $derived(countOf(lines, 'requested'));
 	const skipped = $derived(countOf(lines, 'skipped'));

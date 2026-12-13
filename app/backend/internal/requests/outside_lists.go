@@ -32,15 +32,16 @@ const SeasonsFirst = "first"
 
 // Errors returned when a list is saved or read.
 var (
-	ErrName       = errors.New("a list needs a name of at most 80 characters")
-	ErrNameTaken  = errors.New("another Outside list has that name")
-	ErrKind       = errors.New("kind must be tmdb_list, trakt_list or mdblist_list")
-	ErrRef        = errors.New("for TMDB give the list number or its link; for Trakt give user/list, user/watchlist, a chart (trending, popular, anticipated, boxoffice, watched-weekly) or the link; for MDBList give user/list or the link")
-	ErrEvery      = errors.New("sync_every_hours must be between 6 and 168")
-	ErrTitleKind  = errors.New("title_kind must be movie or show")
-	ErrSeasons    = errors.New("seasons must be all, future, latest, first or none, and new_seasons all or none")
-	ErrRulesKind  = errors.New("those Pick rules are not for this kind of list: pick rules made for its movies or shows")
-	ErrNoTraktKey = errors.New("add your Trakt key (the client id of your Trakt app) in Outside lists settings first")
+	ErrName        = errors.New("a list needs a name of at most 80 characters")
+	ErrNameTaken   = errors.New("another Outside list has that name")
+	ErrKind        = errors.New("kind must be tmdb_list, trakt_list or mdblist_list")
+	ErrRef         = errors.New("for TMDB give the list number or its link; for Trakt give user/list, user/watchlist, a chart (trending, popular, anticipated, boxoffice, watched-weekly) or the link; for MDBList give user/list or the link")
+	ErrEvery       = errors.New("sync_every_hours must be between 6 and 168")
+	ErrTitleKind   = errors.New("title_kind must be movie or show")
+	ErrSeasons     = errors.New("seasons must be all, future, latest, first or none, and new_seasons all or none")
+	ErrRulesKind   = errors.New("those Pick rules are not for this kind of list: pick rules made for its movies or shows")
+	ErrFourKChoice = errors.New("the 4K choice must be empty, on or off")
+	ErrNoTraktKey  = errors.New("add your Trakt key (the client id of your Trakt app) in Outside lists settings first")
 )
 
 // Patterns for the list links and short forms people paste.
@@ -67,12 +68,17 @@ type OutsideListInput struct {
 	SearchOnAdd     bool   `json:"search_on_add"`
 	// MakeRequests makes Requests instead of adding to the Library; an edit
 	// that leaves it out keeps what the list already does.
-	MakeRequests   *bool  `json:"make_requests"`
-	ReleaseGate    string `json:"release_gate"`
-	Seasons        string `json:"seasons"`
-	NewSeasons     string `json:"new_seasons"`
-	Enabled        *bool  `json:"enabled"`
-	SyncEveryHours int    `json:"sync_every_hours"`
+	MakeRequests *bool `json:"make_requests"`
+	// FourK ("" follows the Movies and TV defaults, on, off) and where the
+	// 4K copy goes; an edit that leaves them out keeps them.
+	FourK                *string `json:"four_k"`
+	FourKLibraryFolderID *int64  `json:"four_k_library_folder_id"`
+	FourKPickRulesID     *int64  `json:"four_k_pick_rules_id"`
+	ReleaseGate          string  `json:"release_gate"`
+	Seasons              string  `json:"seasons"`
+	NewSeasons           string  `json:"new_seasons"`
+	Enabled              *bool   `json:"enabled"`
+	SyncEveryHours       int     `json:"sync_every_hours"`
 }
 
 // NormalListRef turns what a person pasted into the stored list reference.
@@ -269,6 +275,9 @@ func fill(ctx context.Context, tx *sql.Tx, in OutsideListInput, l *domain.Outsid
 		id := in.PickRulesID
 		rules = &id
 	}
+	if err := fillFourK(ctx, tx, in, kind, l); err != nil {
+		return err
+	}
 	var taken int
 	if err := tx.QueryRow(fillSQL2, name, l.ID).Scan(&taken); err != nil {
 		return err
@@ -284,6 +293,39 @@ func fill(ctx context.Context, tx *sql.Tx, in OutsideListInput, l *domain.Outsid
 	if in.MakeRequests != nil {
 		l.MakeRequests = *in.MakeRequests
 	}
+	return nil
+}
+
+// fillFourK checks the list's own 4K choice and writes it into l.
+func fillFourK(ctx context.Context, tx *sql.Tx, in OutsideListInput, kind string, l *domain.OutsideList) error {
+	choice, folder, rules := l.FourK, l.FourKLibraryFolderID, l.FourKPickRulesID
+	if in.FourK != nil {
+		choice = *in.FourK
+	}
+	if in.FourKLibraryFolderID != nil {
+		folder = *in.FourKLibraryFolderID
+	}
+	if in.FourKPickRulesID != nil {
+		rules = *in.FourKPickRulesID
+	}
+	if choice != "" && choice != FourKOn && choice != FourKOff {
+		return ErrFourKChoice
+	}
+	if choice != FourKOn {
+		folder, rules = 0, 0
+	}
+	if folder != 0 && !library.UsableDefault(ctx, tx, "library_folders", kind, folder) {
+		if kind == "show" {
+			return library.ErrNotShowFolder
+		}
+		return library.ErrNotMovieFolder
+	}
+	if rules != 0 {
+		if err := library.PickRulesFor(tx, &rules, kind); err != nil {
+			return err
+		}
+	}
+	l.FourK, l.FourKLibraryFolderID, l.FourKPickRulesID = choice, folder, rules
 	return nil
 }
 

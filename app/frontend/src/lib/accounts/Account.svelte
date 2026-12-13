@@ -11,6 +11,7 @@
 	import AppTokens from './AppTokens.svelte';
 	import PluginLinks from './PluginLinks.svelte';
 	import TraktCard from './TraktCard.svelte';
+	import WetrakrCard from './WetrakrCard.svelte';
 	import SimklCard from './SimklCard.svelte';
 	import CalendarLinkCard from './CalendarLinkCard.svelte';
 	import LanguagePicker from './LanguagePicker.svelte';
@@ -560,6 +561,7 @@
 	</SettingsCard>
 {/if}
 
+<WetrakrCard />
 <TraktCard />
 <SimklCard />
 <CalendarLinkCard />
