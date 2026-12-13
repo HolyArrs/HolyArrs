@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import PersonText from '#lib/ui/PersonText.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -237,7 +238,7 @@
 
 	async function copyLink() {
 		try {
-			await navigator.clipboard.writeText(link);
+			if (!(await copyText(link))) throw new Error('copy');
 			toasts.push(t('settings.users.linkCopied'), 'ok');
 		} catch {
 			toasts.push(t('settings.users.copyFailed'), 'fail', { body: t('settings.users.selectInstead') });

@@ -1,6 +1,7 @@
 <script lang="ts">
 	// My account's calendar link: the person's own feed address for Google Calendar, Apple Calendar or Thunderbird.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { onMount } from 'svelte';
@@ -46,7 +47,7 @@
 
 	async function copy() {
 		try {
-			await navigator.clipboard.writeText(address);
+			if (!(await copyText(address))) throw new Error('copy');
 			toasts.push(t('settings.users.linkCopied'), 'ok');
 		} catch {
 			toasts.push(t('settings.users.copyFailed'), 'fail');

@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import { dragScroll } from '#lib/ui/drag-scroll.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
@@ -196,7 +197,7 @@
 		}
 	}
 	function copy(text: string, done: string, failed: string) {
-		void navigator.clipboard?.writeText(text).then(() => toasts.push(done, 'ok'), () => toasts.push(failed, 'fail', { body: t('music.selectItInstead') }));
+		void copyText(text).then((ok) => (ok ? toasts.push(done, 'ok') : toasts.push(failed, 'fail', { body: t('music.selectItInstead') })));
 	}
 	const albumLink = $derived(typeof location === 'undefined' ? '' : location.href);
 	function trackItems(tr: PageTrack): MenuItem[] {

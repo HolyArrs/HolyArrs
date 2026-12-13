@@ -17,6 +17,7 @@
 
 <script lang="ts">
 	import { dragScroll } from '#lib/ui/drag-scroll.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
@@ -402,7 +403,7 @@
 
 	async function copyLink(href: string) {
 		try {
-			await navigator.clipboard.writeText(new URL(href, location.href).href);
+			if (!(await copyText(new URL(href, location.href).href))) throw new Error('copy');
 			toasts.push(t('music.linkCopied'), 'ok');
 		} catch {
 			toasts.push(t('music.couldnTCopyLink'), 'fail', { body: t('music.selectItInstead') });

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Words from '#lib/ui/Words.svelte';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -153,7 +154,7 @@
 
 	async function copy(text: string) {
 		try {
-			await navigator.clipboard.writeText(text);
+			if (!(await copyText(text))) throw new Error('copy');
 			toasts.push(t('settings.ai.textCopied'), 'ok');
 		} catch {
 			toasts.push(t('settings.ai.copyFailed'), 'fail', { body: t('settings.ai.selectInstead') });

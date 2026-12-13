@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { RESET_CMD } from './reset-owner.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import { closePlexWindow, openPlexWindow, sendToPlex } from './plex-window.ts';
 	import Words from '#lib/ui/Words.svelte';
 	import { ltr, t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -103,7 +104,7 @@
 
 	async function copyCodes() {
 		try {
-			await navigator.clipboard.writeText(codes.join('\n'));
+			if (!(await copyText(codes.join('\n')))) throw new Error('copy');
 			toasts.push(t('accounts.security.copied'), 'ok');
 		} catch {
 			toasts.push(t('accounts.sso.copyFailed'), 'fail', { body: t('accounts.security.writeDown') });
@@ -245,7 +246,7 @@
 	let resetCopied = $state(false);
 	async function copyReset() {
 		try {
-			await navigator.clipboard.writeText(RESET_CMD);
+			if (!(await copyText(RESET_CMD))) throw new Error('copy');
 			resetCopied = true;
 			setTimeout(() => (resetCopied = false), 1500);
 		} catch {

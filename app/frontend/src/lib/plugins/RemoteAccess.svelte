@@ -1,6 +1,7 @@
 <script lang="ts">
 	// Remote access: a forwarding plugin's state (Tailscale, NetBird, a tunnel), Connect (sign-in link and QR) while not connected, facts, and Disconnect / Sign out once connected. Refreshes every 5 s while shown.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Badge from '#lib/ui/Badge.svelte';
@@ -93,7 +94,7 @@
 	}
 	async function copyAddress() {
 		try {
-			await navigator.clipboard.writeText(aiAddress);
+			if (!(await copyText(aiAddress))) throw new Error('copy');
 			toasts.push(t('plugins.remoteFunnelCopied'), 'ok');
 		} catch {
 			/* Plain http has no clipboard; the address stays selectable. */

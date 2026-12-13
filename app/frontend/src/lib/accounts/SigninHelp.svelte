@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import { RESET_CMD } from './reset-owner.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	// onforgot opens "Forgot password?" when the server offers it.
@@ -10,7 +11,7 @@
 	let cmdEl = $state<HTMLElement>();
 	async function copyCmd() {
 		try {
-			await navigator.clipboard.writeText(RESET_CMD);
+			if (!(await copyText(RESET_CMD))) throw new Error('copy');
 			copied = true;
 			setTimeout(() => (copied = false), 1500);
 		} catch {

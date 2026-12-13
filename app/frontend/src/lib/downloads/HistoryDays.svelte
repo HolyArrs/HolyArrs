@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PersonText from '#lib/ui/PersonText.svelte';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	// History grouped by day. Each day has a sticky header with a tally, rows sit on a rail with their clock time, and runs of routine work fold into one line that opens in place. On wide screens the picked row shows in a details panel (arrow keys or j and k move); narrower screens open it in a sheet.
@@ -212,7 +213,7 @@
 	const view = $derived(picked && wide ? panelView(picked, { titles: titleById, people, me }) : null);
 	async function copy(path: string) {
 		try {
-			await navigator.clipboard.writeText(path);
+			if (!(await copyText(path))) throw new Error('copy');
 			toasts.push(t('downloads.hes.copied'), 'ok');
 		} catch {
 			toasts.push(t('downloads.hes.copyFailed'), 'fail', { body: t('updates.goBack.copyFailedBody') });

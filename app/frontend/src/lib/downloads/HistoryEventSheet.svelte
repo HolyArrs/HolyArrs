@@ -1,5 +1,6 @@
 <script lang="ts">
 	import PersonText from '#lib/ui/PersonText.svelte';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import { personText } from '#lib/core/plain.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -26,7 +27,7 @@
 	const titleLink = $derived(v?.actions.find((a) => a.key === 'title'));
 	async function copy(path: string) {
 		try {
-			await navigator.clipboard.writeText(path);
+			if (!(await copyText(path))) throw new Error('copy');
 			toasts.push(t('downloads.hes.copied'), 'ok');
 		} catch {
 			toasts.push(t('downloads.hes.copyFailed'), 'fail', { body: t('updates.goBack.copyFailedBody') });
