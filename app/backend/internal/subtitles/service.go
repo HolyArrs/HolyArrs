@@ -142,6 +142,7 @@ func (fc *fileCtx) videoFacts() Video {
 	if fc.file.ReleaseName != nil && *fc.file.ReleaseName != "" {
 		v.ReleaseName = *fc.file.ReleaseName
 	}
+	v.FPS, _ = fc.file.MediaInfo["frame_rate"].(float64)
 	return v
 }
 

@@ -31,6 +31,7 @@ Locations
 MarkStatus
 MaxParentalRating
 MediaContainer
+MediaInfo
 Metadata
 Metascore
 MinPostTime
@@ -47,6 +48,7 @@ Policy
 ProductName
 Progress
 ProviderIds
+Quality
 Ratings
 RemainingSizeHi
 RemainingSizeLo
@@ -708,6 +710,7 @@ errorMessage
 error_kind
 error_string
 errors
+est_bitrate
 estimatedCompletionTime
 eta
 event
@@ -924,9 +927,11 @@ has_file
 has_key
 has_more
 has_other_announce_error
+has_secret
 has_tracker_error
 has_tracker_warning
 hash
+hash_match
 hash_string
 hashes
 have
@@ -1135,6 +1140,7 @@ last_success
 last_sync
 last_synced_at
 last_took_s
+last_tracking_planning_at
 last_tried_at
 last_updated
 last_used_at
@@ -1358,6 +1364,7 @@ movieId
 movieIds
 movieMetadataId
 movieRequested
+movie_both
 movie_days
 movie_folder_id
 movie_limit
@@ -1469,6 +1476,7 @@ nominations
 nonce
 noofslots
 noofslots_total
+notFound
 not_media
 not_moved
 not_out_yet
@@ -1508,6 +1516,7 @@ on_delete
 on_disk
 on_import
 on_rename
+on_titles
 one_way
 only
 only_if_empty
@@ -2050,8 +2059,10 @@ share_ratio
 shelf
 show
 show_anime_library_folder_id
+show_both
 show_colon
 show_days
+show_files
 show_folder_id
 show_folder_pattern
 show_folders

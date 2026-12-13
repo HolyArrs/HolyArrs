@@ -136,6 +136,9 @@ export interface NeverAddEntry {
 export interface PersonQualities {
 	movie: string[] | null;
 	show: string[] | null;
+	/** Every request of theirs gets the standard and the 4K copy. */
+	movie_both?: boolean;
+	show_both?: boolean;
 }
 
 /** One person's row of weekly limits, their quality choice and their folders, as the person editor reads it. */

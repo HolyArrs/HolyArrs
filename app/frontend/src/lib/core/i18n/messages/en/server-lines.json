@@ -2802,5 +2802,9 @@
 	"server.importer.a-sample-not-the-full-video-2": "a sample, not the full video (it plays {n} minutes)",
 	"server.importer.a-sample-not-the-full-video-3": "a sample, not the full video (it plays {n} seconds)",
 	"server.importer.holds": "holds {names}",
+	"server.health.read-wetrakr-watchlists": "Read WeTrakr watchlists",
+	"server.requests.holyarrs-is-still-starting-try-again": "HolyArrs is still starting; try again",
+	"server.requests.sign-in-with-wetrakr-first": "sign in with WeTrakr first",
+	"server.requests.your-account-may-not-use-wetrakr": "your account may not use WeTrakr here",
 	"server.library.send-missing-file-id-present-file": "send {\"missing\": [<file id>, ...], \"present\": [<file id>, ...]}"
 }

@@ -152,6 +152,8 @@ type TitleView struct {
 	// Show holds a show's choices and season summaries (shows only; their
 	// episodes and Slots come from /titles/{id}/episodes, so Slots is empty).
 	Show *shows.Info `json:"show,omitempty"`
+	// ShowFiles are the different qualities among a show's files.
+	ShowFiles []FileQuality `json:"show_files,omitempty"`
 	// Artist holds an artist's choices and counts (artists only; albums,
 	// Pressings and tracks come from /titles/{id}/albums and /albums/{id}).
 	Artist *ArtistInfo `json:"artist,omitempty"`
@@ -271,6 +273,12 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 			}
 		}
 		shows.NameEpisodeGroup(ctx, h.Groups, t, v.Show)
+		// One title's page only; lists don't show quality badges.
+		if batch == nil && showBatchOf(ctx) == nil {
+			if v.ShowFiles, err = showFileQualities(ctx, db, t.ID); err != nil {
+				return v, err
+			}
+		}
 		v.Asks, err = titleAsks()
 		return TrimForViewer(ctx, v), err
 	}
@@ -324,6 +332,7 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 				found = database.Get(ctx, db, "files", *s.FileID, &f) == nil
 			}
 			if found {
+				mediafiles.NameAudio(&f)
 				sv.File = &f
 				if t.Kind == "movie" && f.State == "present" {
 					sv.LengthOff = importer.LengthOff(f.MediaInfo, t.RuntimeMinutes)

@@ -152,6 +152,13 @@ describe('scores, sync and progress', () => {
 			{ text: '+34 name matches', matched: true },
 			{ text: 'release group does not match', matched: false }
 		]);
+		expect(
+			scoreLines([
+				{ name: 'hash', points: 0, matched: true, state: 'match' },
+				{ name: 'group', points: 0, matched: false, state: 'unknown' },
+				{ name: 'sync', points: 3, matched: false, state: 'unknown' }
+			]).map((l) => l.text)
+		).toEqual(['made for this exact video file', 'release group unknown', '+3 frame rate unknown']);
 		expect(passes(70, 70)).toBe(true);
 		expect(passes(69, 70)).toBe(false);
 	});
