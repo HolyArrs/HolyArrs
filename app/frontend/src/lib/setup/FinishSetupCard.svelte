@@ -62,13 +62,14 @@
 	.card {
 		--r: 16px;
 		--edge: color-mix(in srgb, var(--accent) 22%, transparent);
-		position: relative; display: flex; align-items: center; border-radius: var(--r); border: 1px solid transparent; isolation: isolate;
-		background: color-mix(in srgb, var(--accent) 9%, var(--surface-1));
-		box-shadow: 0 0 0 1px var(--edge), inset 0 1px 0 rgb(255 255 255 / 0.5);
+		position: relative; display: flex; align-items: center; border-radius: var(--r-panel); border: 1px solid transparent; isolation: isolate;
+		/* Same glass face as the Settings cards below it. */
+		background: color-mix(in srgb, var(--surface-1) 52%, transparent);
+		-webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 20px 50px -30px rgb(0 0 0 / 0.5);
 		transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 	}
-	:global([data-theme='dark']) .card { background: color-mix(in srgb, var(--accent) 8%, var(--surface-1)); box-shadow: 0 0 0 1px var(--edge), inset 0 1px 0 rgb(255 255 255 / 0.06); }
-	.go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 64px; padding: 12px 12px 12px 14px; color: inherit; text-decoration: none; border-radius: calc(var(--r) - 1px); -webkit-tap-highlight-color: transparent; outline: none; }
+	.go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 12px 14px 23px; color: inherit; text-decoration: none; border-radius: calc(var(--r-panel) - 1px); -webkit-tap-highlight-color: transparent; outline: none; }
 	.go:focus-visible { box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px var(--accent); }
 	.ic { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--surface-1); color: var(--accent-text); box-shadow: 0 0 0 1px var(--edge), 0 2px 6px -3px color-mix(in srgb, var(--accent) 50%, transparent); }
 	.tx { flex: 1; min-width: 0; display: grid; gap: 1px; }
@@ -78,7 +79,7 @@
 	.btn { flex: none; display: flex; align-items: center; gap: 8px; height: 34px; padding: 0 4px 0 14px; border-radius: 999px; background: var(--text); color: var(--bg); font: 600 13px/1 var(--font-ui); white-space: nowrap; transition: transform 0.15s var(--ease-out); }
 	.btn b { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; background: color-mix(in srgb, var(--bg) 16%, transparent); transition: transform 0.25s var(--ease-out); }
 	.rail { flex: none; width: 1px; height: 28px; background: var(--edge); }
-	.x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: 0 10px 0 8px; padding: 0; border: 0; border-radius: 9px; background: none; color: color-mix(in srgb, var(--text) 55%, var(--accent)); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s ease, transform 0.15s var(--ease-out); }
+	.x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: 0 15px 0 8px; padding: 0; border: 0; border-radius: 9px; background: none; color: color-mix(in srgb, var(--text) 55%, var(--accent)); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s ease, transform 0.15s var(--ease-out); }
 	.x:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 	@media (hover: hover) and (pointer: fine) {
 		.card:has(.go:hover) { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), 0 12px 24px -14px color-mix(in srgb, var(--accent) 55%, transparent); }
