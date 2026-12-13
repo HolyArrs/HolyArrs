@@ -66,6 +66,8 @@ type OutsideLists struct {
 	// Asks makes the Requests of lists set to request instead of add.
 	// It gives nil while the server is still starting.
 	Asks func() *Service
+	// RequestsOn says the Requests part is on (nil: on).
+	RequestsOn func() bool
 }
 
 // ErrListsOff means TMDB lists are not read: lookups are off on this install.
@@ -119,7 +121,12 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 		if s.Asks == nil || s.Asks() == nil {
 			return res, nil // still starting: the list stays due
 		}
-		if asker, err = s.asker(ctx, l); err != nil {
+		if s.RequestsOn != nil && !s.RequestsOn() {
+			err = errRequestsOff
+		} else {
+			asker, err = s.asker(ctx, l)
+		}
+		if err != nil {
 			s.record(ctx, l, res, err.Error(), by)
 			return res, err
 		}

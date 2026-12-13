@@ -106,6 +106,16 @@ func TestSync_RequestListFollowsAutoApproveAndSkipsTurnedDown(t *testing.T) {
 	}
 }
 
+func TestSync_RequestListWithRequestsOff(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+	l := requestList(t, e, OutsideListInput{Name: "Lab list", Kind: ListTMDB, Ref: "42"}, "owner", "")
+	e.svc.RequestsOn = func() bool { return false }
+	if _, err := e.svc.Sync(ctx, l.ID, domain.System); err == nil || len(allAsks(t, e)) != 0 || len(titles(t, e.s)) != 0 {
+		t.Fatalf("synced with Requests off: %v", err)
+	}
+}
+
 func TestSync_RequestListShows(t *testing.T) {
 	e, _ := showEnv(t)
 	ctx := context.Background()

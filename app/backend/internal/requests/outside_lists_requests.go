@@ -18,6 +18,9 @@ import (
 // errNoAsker says nobody is left to make a list's Requests as.
 var errNoAsker = errors.New("the person who saved this list may not make Requests; open the list and save it again")
 
+// errRequestsOff means the Requests part is off, so nobody would see them.
+var errRequestsOff = errors.New("Requests are turned off; turn them on, or set this list to add to the Library")
+
 // asker is who a list's Requests are made as: the person who last saved it,
 // or the owner when something else saved it.
 func (s *OutsideLists) asker(ctx context.Context, l domain.OutsideList) (*Person, error) {
@@ -94,6 +97,11 @@ func (s *OutsideLists) request(ctx context.Context, p Person, l domain.OutsideLi
 	for k, v := range ids {
 		or = append(or, "json_extract(source_ids, '$."+k+"') = ?")
 		args = append(args, v)
+	}
+	// Older rows may hold the TMDB number only in their own column.
+	if ids["tmdb"] != "" {
+		or = append(or, "tmdb_id = ?")
+		args = append(args, ids["tmdb"])
 	}
 	var n int
 	if err := db.QueryRowContext(ctx, anyAskSQL+strings.Join(or, " OR ")+")", args...).Scan(&n); err != nil {
