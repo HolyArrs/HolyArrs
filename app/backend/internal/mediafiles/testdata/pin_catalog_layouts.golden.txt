@@ -142,6 +142,8 @@ IsMain bool `db:"is_main"`
 Edition string `db:"edition"`
 AudioLanguages []string `db:"audio_languages,json"`
 FourK bool `db:"four_k"`
+DownloaderID *int64 `db:"downloader_id"`
+Category string `db:"category"`
 AskLine string `db:"ask_line"`
 SharedFolder bool `db:"shared_folder"`
 NewEpisodes *string `db:"new_episodes"`
