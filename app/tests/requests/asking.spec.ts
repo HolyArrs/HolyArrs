@@ -36,9 +36,9 @@ test.beforeAll(async ({ browser }) => {
 
 test('the owner adds a Discord Alert and sends a test', async () => {
 	await own.goto('/settings/alerts');
-	await expect(own.getByRole('heading', { level: 1, name: 'Alerts' })).toBeVisible();
+	await expect(own.getByRole('heading', { level: 1, name: 'Where to Send' })).toBeVisible();
 	await expect(own.getByText('No Alerts')).toBeVisible();
-	await own.getByRole('button', { name: 'Add an alert' }).first().click();
+	await own.getByRole('button', { name: 'Add an Alert' }).first().click();
 	await own.getByLabel('Name', { exact: true }).fill('Family Discord');
 	await own.getByLabel('Discord link').fill(`http://127.0.0.1:${discordPort}/api/webhooks/1/stand-in`);
 	await own.getByLabel('Reach the local network').check();

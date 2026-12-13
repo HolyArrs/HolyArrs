@@ -170,7 +170,6 @@ test('the desktop menu reaches every destination and Back works', async () => {
 		['Downloads', /\/downloads$/, 'Downloads'],
 		['Calendar', /\/calendar(\?view=[a-z]+)?$/, 'Calendar'],
 		['History', /\/downloads\/history$/, 'History'],
-		['Settings', /\/settings$/, 'Settings'],
 		['Home', /\/$/, 'Home']
 	];
 	// A menu link may carry a status ("Settings, needs attention": a fresh
@@ -192,14 +191,13 @@ test('the desktop menu reaches every destination and Back works', async () => {
 	await page.goto('/downloads/decide');
 	await expect(page).toHaveURL(/\/downloads\?show=problems\.decide$/);
 	await expect(page.getByRole('heading', { level: 1 })).toContainText('Downloads');
+	// Settings swaps the side panel for its own sections, so it is checked here, not in the loop above.
 	await link('Settings').click();
-	// Open the Linked apps card first.
-	await page.getByTestId('settings-group').filter({ hasText: 'Linked apps' }).click();
-	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Alerts' }).click();
+	await expect(page).toHaveURL(/\/settings$/);
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('Settings');
+	await page.getByRole('navigation', { name: 'Main' }).first().getByRole('link', { name: 'Where to Send', exact: true }).click();
 	await expect(page).toHaveURL(/\/settings\/alerts$/);
-	await expect(page.getByRole('heading', { level: 1 })).toContainText('Alerts');
-	await page.goBack();
-	await expect(page).toHaveURL(/\/settings\/media-servers$/);
+	await expect(page.getByRole('heading', { level: 1 })).toContainText('Where to Send');
 	await page.goBack();
 	await expect(page).toHaveURL(/\/settings$/);
 	await page.goBack();
@@ -243,7 +241,7 @@ test('settings pages render their forms', async () => {
 		['/settings/account', 'Account'],
 		['/settings/home-explore', 'Home & Explore'],
 		['/settings/email', 'Email'],
-		['/settings/this-app', 'Address & Port']
+		['/settings/this-app', 'General']
 	];
 	for (const [url, heading] of pages) {
 		await page.goto(url);
@@ -267,7 +265,7 @@ test('settings pages render their forms', async () => {
 	await expect(page.getByText('0.0.0-skeleton', { exact: true })).toBeVisible();
 	await page.goto('/settings/parts');
 	const stages = page.getByTestId('control-stages');
-	await expect(stages.getByRole('heading', { name: 'Stages' })).toBeVisible();
+	await expect(stages.getByRole('heading', { name: 'Background work' })).toBeVisible();
 	for (const name of ['Backups', 'Download sync', 'Schedules', 'Session clean-up', 'Core workers']) {
 		await expect(stages.getByTestId('control-stage').filter({ hasText: name })).toHaveAttribute('data-state', 'running');
 	}

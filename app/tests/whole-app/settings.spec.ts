@@ -173,7 +173,7 @@ test('Approvals lists the owner with their own switch, on by default, and saves 
 	await page.goto('/settings/requests');
 	const card = page.locator('#approvals');
 	await expect(card.getByText('Approve requests automatically')).toBeVisible();
-	await expect(card.getByText('Off = their requests wait for you. Plex watchlist titles follow the same switch.')).toBeVisible();
+	await expect(card.getByText('When off, their requests wait for you. Plex watchlist titles follow the same switch.')).toBeVisible();
 	const owner = card.getByRole('checkbox').first();
 	await expect(owner).toBeChecked();
 	await owner.uncheck();
@@ -223,7 +223,7 @@ test('Movies and TV defaults: saved choices are where the add movie dialog start
 	await movies.getByLabel('Search when added').setChecked(false);
 	const bar = page.getByTestId('savebar');
 	await bar.getByRole('button', { name: 'Save' }).click();
-	await expect(page.getByText('Movies and TV defaults saved')).toBeVisible();
+	await expect(page.getByText('Movie and show defaults saved')).toBeVisible();
 	await expect(bar).toHaveCount(0);
 	await page.reload();
 	await expect(movies.getByLabel('Library folder')).toHaveValue(first);
@@ -260,7 +260,7 @@ test('Movies and TV defaults: saved choices are where the add movie dialog start
 	await movies.getByLabel('Keep up to date').check();
 	await movies.getByLabel('Search when added').check();
 	await bar.getByRole('button', { name: 'Save' }).click();
-	await expect(page.getByText('Movies and TV defaults saved').first()).toBeVisible();
+	await expect(page.getByText('Movie and show defaults saved').first()).toBeVisible();
 	await expect(bar).toHaveCount(0);
 });
 

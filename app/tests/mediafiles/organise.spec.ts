@@ -186,7 +186,7 @@ test('settings: patterns show a live example, a bad word is caught, and the choi
 	// The folders a library scan reads is a fixed default now, not a setting.
 	await expect(page.getByLabel('Folders read per library scan')).toHaveCount(0);
 	await page.getByRole('button', { name: 'Clear', exact: true }).click();
-	await expect(page.getByText('Removing held files')).toBeVisible();
+	await expect(page.getByText('Clearing old files')).toBeVisible();
 });
 
 test('the new screens fit a phone and pass the accessibility scan', async ({ browser }) => {

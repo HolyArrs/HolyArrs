@@ -234,7 +234,7 @@ test('Settings > Search: the early and fake switches are saved', async () => {
 	await openAdvanced(page);
 	await expect(page.getByTestId('hold-unknown')).not.toBeChecked();
 	await page.getByLabel('Hours a Release may be early').fill('48');
-	await page.getByLabel('Smallest video file to place').fill('0');
+	await page.getByLabel('Smallest video file to import').fill('0');
 	await page.getByLabel('Episode length when not known').fill('30');
 	// The downloads in these tests are tiny stand-in files: the size floors
 	// at import stay off from here on (the Go tests cover them).
