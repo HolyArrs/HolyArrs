@@ -43,13 +43,14 @@ func audioOf(mediaInfo map[string]any) fileAudio {
 // Matroska), which is a guess, so the video is asked whether it has one.
 func judged(video string, mediaInfo map[string]any, wants []Want) fileAudio {
 	a := audioOf(mediaInfo)
-	if !conditional(wants) {
-		return a
+	if len(a.wanted(wants)) == len(wants) {
+		return a // nothing would be dropped, so the video is not read
 	}
-	if info, err := mediafiles.Inspect(video); err == nil {
-		a = a.unguessed(info.AudioUntagged, info.AudioLanguages)
+	info, err := mediafiles.Inspect(video)
+	if err != nil {
+		return fileAudio{} // unreadable now: no proof, every want stays
 	}
-	return a
+	return a.unguessed(info.AudioUntagged, info.AudioLanguages)
 }
 
 // unguessed takes an untagged track's default language back out, unless

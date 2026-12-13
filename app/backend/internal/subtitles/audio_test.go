@@ -3,6 +3,7 @@ package subtitles
 import (
 	"context"
 	"database/sql"
+	"path/filepath"
 	"slices"
 	"testing"
 
@@ -54,6 +55,16 @@ func TestAudioUntaggedDefault(t *testing.T) {
 	}
 	if tagged := audioOf(stored).unguessed("eng", []string{"en"}); tagged.applies(en) || !tagged.applies(ja) {
 		t.Errorf("a tagged English track beside an untagged one: %+v", tagged)
+	}
+}
+
+// A video that can't be read now proves nothing, so a want the stored facts
+// would drop stays.
+func TestJudgedUnreadableVideoKeepsWants(t *testing.T) {
+	stored := map[string]any{"audio_languages": []any{"de"}, "audio_unknown": false}
+	w := []Want{{Language: "de", Audio: AudioMissing}}
+	if got := judged(filepath.Join(t.TempDir(), "gone.mkv"), stored, w).wanted(w); len(got) != 1 {
+		t.Fatalf("dropped on an unreadable video: %+v", got)
 	}
 }
 
