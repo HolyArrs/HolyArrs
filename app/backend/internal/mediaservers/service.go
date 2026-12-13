@@ -233,6 +233,10 @@ func Remove(ctx context.Context, s *database.Store, v *secrets.Vault, id int64) 
 				return err
 			}
 		}
+		// A new server may get this id: it starts with a whole history read.
+		if err := database.PutSetting(tx, watchGroup, watchMarkKey+strconv.FormatInt(id, 10), "", domain.System, time.Now().UTC()); err != nil {
+			return err
+		}
 		return deleteServer(tx, id)
 	})
 	if err == nil {
@@ -293,6 +297,14 @@ type Linker struct {
 
 	// formPost keeps whether each Subsonic-style server takes form POSTs.
 	formPost sync.Map
+
+	// paces holds each server's shared pace; index holds its Plex library
+	// lists (library_index.go).
+	paces sync.Map
+	index sync.Map
+	// jellyTracked keeps, per Jellyfin or Emby server and person, the
+	// default tracks choice they were last checked for and when.
+	jellyTracked sync.Map
 
 	// watch keeps each server's movie and series lists for WatchLinks.
 	watch watchCache
@@ -388,7 +400,7 @@ func (l *Linker) FoldersOf(ctx context.Context, e domain.Event) []string {
 	db := l.Store.Read()
 	kind, root, artist, err := mediafiles.MainFolder(ctx, db, *e.TitleID)
 	if err != nil || kind != "artist" || artist == "" {
-		return l.Folders(ctx, *e.TitleID)
+		return l.changedFolders(ctx, e)
 	}
 	var rels []string
 	if raw, ok := e.Data["folders"].([]any); ok {
@@ -439,6 +451,24 @@ func (l *Linker) FoldersOf(ctx context.Context, e domain.Event) []string {
 	}
 	sort.Strings(out)
 	return out
+}
+
+// changedFolders are the folders of the copies (Versions) an Event names by
+// Slot or file, so a changed 1080p copy does not refresh the 4K folder. A
+// delete, or an Event naming neither, is about all of them.
+func (l *Linker) changedFolders(ctx context.Context, e domain.Event) []string {
+	if ChangeOf(e) != Deleted {
+		var slots []int64
+		for _, k := range []string{"placed_slot_ids", "slot_ids"} {
+			if slots = idList(e.Data[k]); len(slots) > 0 {
+				break
+			}
+		}
+		if out, err := mediafiles.SlotFolders(ctx, l.Store.Read(), *e.TitleID, slots); err == nil && len(out) > 0 {
+			return out
+		}
+	}
+	return l.Folders(ctx, *e.TitleID)
 }
 
 // idList reads a list of ids from Event data (numbers from JSON, or ids).

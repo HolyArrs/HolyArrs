@@ -47,6 +47,7 @@ func ownsKind(kind string) bool {
 // their titles, a whole pass per server: a server that fails keeps the
 // titles of its last whole pass.
 func (l *Linker) ReadOwned(ctx context.Context) error {
+	ctx = background(ctx)
 	l.owned.reading.Lock()
 	defer l.owned.reading.Unlock()
 	ms, err := enabledServers(ctx, l.Store.Read())

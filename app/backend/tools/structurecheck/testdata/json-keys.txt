@@ -2539,6 +2539,7 @@ weight
 what
 whats_new
 where
+whole
 why
 why_added
 wide
