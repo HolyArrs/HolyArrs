@@ -126,8 +126,8 @@ jobs:
             // when runs overlap or a later comment arrives first.
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number: number, per_page: 100 });
             const clean = (s) => s.trim().replace(/[.!\s]+$/, '').toLowerCase();
-            // The line without its last two words counts too; nothing looser does.
-            const AGREES = [clean(SENTENCE), clean(SENTENCE).replace(/ to it$/, '')];
+            // The line may leave out "to it" and the "I" before "agree"; nothing looser counts.
+            const AGREES = [clean(SENTENCE), clean(SENTENCE).replace(/ to it$/, '')].flatMap((s) => [s, s.replace(' and i agree', ' and agree')]);
             // Email replies quote the whole thread under the agreement, so the first line counts.
             // Quoted lines (Quote reply) and code fences around the line are skipped.
             const firstLine = (s) => (s ?? '').split(/\r?\n/).map((l) => l.trim()).find((l) => l && !l.startsWith('>') && !l.startsWith('```')) ?? '';
