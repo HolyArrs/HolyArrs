@@ -36,6 +36,12 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 		}
 	}
 	for _, v := range vs {
+		// A 4K or 1080p copy still waiting for its first file, in this Library
+		// folder or under this name, is the one the folder brings.
+		if !v.IsMain && (v.FourK || v.Label == PlainCopyLabel) && (v.LibraryFolderID == lf.ID || strings.EqualFold(v.Label, label)) && noFiles(ctx, db, v.ID) {
+			c.replaces = v.ID
+			continue
+		}
 		if v.LibraryFolderID == lf.ID {
 			c.Why = "this " + kind + " already has a Version in this Library folder; its videos are recorded as extra copies"
 			c.extraOf = v
@@ -47,6 +53,34 @@ func AnotherVersion(ctx context.Context, db Reader, c *AdoptCandidate, lf mediaf
 	}
 	c.Status, c.Version = "version", label
 	c.Why = fmt.Sprintf("this %s is already in the Library in another folder; adopting brings this folder in as its %s Version", kind, label)
+}
+
+// noFiles says the Version has never held a file.
+func noFiles(ctx context.Context, db Reader, versionID int64) bool {
+	files, err := database.Select[mediafiles.File](ctx, db, "files", "version_id = ? LIMIT 1", versionID)
+	return err == nil && len(files) == 0
+}
+
+// pointCopy gives a copy that waits for its first file the folder found for
+// it, and that folder's Pick rules when it has its own.
+func pointCopy(ctx context.Context, s *database.Store, versionID, folderID int64, folder string, rules int64, by domain.Actor) (mediafiles.Version, error) {
+	var v mediafiles.Version
+	unlock, err := s.LockFilesCtx(ctx)
+	if err != nil {
+		return v, err
+	}
+	defer unlock()
+	err = s.Write(ctx, func(tx *sql.Tx) error {
+		if err := database.Get(ctx, tx, "versions", versionID, &v); err != nil {
+			return err
+		}
+		v.LibraryFolderID, v.FolderName = folderID, folder
+		if rules != 0 {
+			v.PickRulesID = rules
+		}
+		return database.Update(tx, "versions", &v, by)
+	})
+	return v, err
 }
 
 // AdoptVersion brings folder in lf in as another Version of the title id,
@@ -69,8 +103,14 @@ func (s *Service) AdoptVersion(ctx context.Context, lf mediafiles.LibraryFolder,
 	if lf.DefaultPickRules != nil {
 		rules = *lf.DefaultPickRules
 	}
-	v, err := AddVersion(ctx, s.Store, id, VersionInput{Label: c.Version, LibraryFolderID: lf.ID, FolderName: folder, ExistingFolder: true, PickRulesID: rules},
-		s.DownloadFolders(ctx), s.now(), by)
+	var v mediafiles.Version
+	var err error
+	if c.replaces != 0 {
+		v, err = pointCopy(ctx, s.Store, c.replaces, lf.ID, folder, rules, by)
+	} else {
+		v, err = AddVersion(ctx, s.Store, id, VersionInput{Label: c.Version, LibraryFolderID: lf.ID, FolderName: folder, ExistingFolder: true, PickRulesID: rules},
+			s.DownloadFolders(ctx), s.now(), by)
+	}
 	if err != nil {
 		return err
 	}

@@ -33,6 +33,14 @@
 		show_four_k_pick_rules_id: 0,
 		anime_library_folder_id: 0,
 		show_anime_library_folder_id: 0,
+		anime_pick_rules_id: 0,
+		show_anime_pick_rules_id: 0,
+		anime_four_k: '',
+		show_anime_four_k: '',
+		anime_four_k_library_folder_id: 0,
+		show_anime_four_k_library_folder_id: 0,
+		anime_four_k_pick_rules_id: 0,
+		show_anime_four_k_pick_rules_id: 0,
 		plex_watchlists: false,
 		plex_watchlists_everyone: false,
 		plex_watchlist_add: false,
@@ -69,6 +77,11 @@
 	const showRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('show')));
 	const musicFolders = $derived(folders.filter((f) => f.kind === 'music'));
 	const musicRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('music')));
+	// Anime movies and anime shows each have their own folder, quality and 4K choice.
+	const animeKinds = $derived([
+		{ id: 'ask-anime', title: t('settings.requests.animeMovies'), folders: movieFolders, rules: movieRules, folder: 'anime_library_folder_id', quality: 'anime_pick_rules_id', fourK: 'anime_four_k', fourKFolder: 'anime_four_k_library_folder_id', fourKQuality: 'anime_four_k_pick_rules_id' },
+		{ id: 'ask-show-anime', title: t('settings.requests.animeShows'), folders: showFolders, rules: showRules, folder: 'show_anime_library_folder_id', quality: 'show_anime_pick_rules_id', fourK: 'show_anime_four_k', fourKFolder: 'show_anime_four_k_library_folder_id', fourKQuality: 'show_anime_four_k_pick_rules_id' }
+	] as const);
 	const kinds = $derived([
 		{ key: 'movies_per_week', id: 'per-week-movies', label: t('settings.requests.movieReq'), hint: '' },
 		{ key: 'shows_per_week', id: 'per-week-shows', label: t('settings.requests.showReq'), hint: t('settings.requests.showReqHint') },
@@ -320,22 +333,44 @@
 			</Field>
 		</SettingsCard>
 		<SettingsCard id="anime" title={t('settings.requests.anime')} description={t('settings.requests.animeDesc')}>
-			<Field id="ask-anime-folder" label={t('settings.requests.movieFolder')}>
-				<select id="ask-anime-folder" class="input" bind:value={settings.anime_library_folder_id}>
-					<option value={0}>{t('settings.requests.fourKSameFolder')}</option>
-					{#each movieFolders as f (f.id)}
-						<option value={f.id}>{f.label || f.path} ({f.path})</option>
-					{/each}
-				</select>
-			</Field>
-			<Field id="ask-show-anime-folder" label={t('settings.requests.showFolder')}>
-				<select id="ask-show-anime-folder" class="input" bind:value={settings.show_anime_library_folder_id}>
-					<option value={0}>{t('settings.requests.fourKSameFolder')}</option>
-					{#each showFolders as f (f.id)}
-						<option value={f.id}>{f.label || f.path} ({f.path})</option>
-					{/each}
-				</select>
-			</Field>
+			{#each animeKinds as k (k.id)}
+				<div class="q-group">
+					<h3 class="q-kind">{k.title}</h3>
+					<Field id="{k.id}-folder" label={t('settings.requests.animeFolder')}>
+						<select id="{k.id}-folder" class="input" bind:value={settings[k.folder]}>
+							<option value={0}>{t('settings.requests.fourKSameFolder')}</option>
+							{#each k.folders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
+						</select>
+					</Field>
+					<Field id="{k.id}-rules" label={t('settings.requests.animeQuality')}>
+						<select id="{k.id}-rules" class="input" bind:value={settings[k.quality]}>
+							<option value={0}>{t('settings.requests.fourKSameFolder')}</option>
+							{#each k.rules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+						</select>
+					</Field>
+					<Field id="{k.id}-4k" label={t('settings.requests.animeFourK')}>
+						<select id="{k.id}-4k" class="input" bind:value={settings[k.fourK]}>
+							<option value="">{t('settings.requests.fourKSameFolder')}</option>
+							<option value="on">{t('settings.requests.animeFourKOn')}</option>
+							<option value="off">{t('settings.requests.animeFourKOff')}</option>
+						</select>
+					</Field>
+					{#if settings[k.fourK] !== 'off'}
+						<Field id="{k.id}-4k-folder" label={t('settings.requests.animeFourKFolder')}>
+							<select id="{k.id}-4k-folder" class="input" bind:value={settings[k.fourKFolder]}>
+								<option value={0}>{t('settings.requests.fourKSameFolder')}</option>
+								{#each k.folders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
+							</select>
+						</Field>
+						<Field id="{k.id}-4k-rules" label={t('settings.requests.animeFourKQuality')}>
+							<select id="{k.id}-4k-rules" class="input" bind:value={settings[k.fourKQuality]}>
+								<option value={0}>{t('settings.requests.fourKSameFolder')}</option>
+								{#each k.rules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+							</select>
+						</Field>
+					{/if}
+				</div>
+			{/each}
 		</SettingsCard>
 		{#if settings.qualities}
 			<SettingsCard id="ask-qualities" title={t('settings.requests.choices')} description={t('settings.requests.choicesDesc')}>

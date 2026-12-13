@@ -94,6 +94,8 @@ type AdoptCandidate struct {
 	// extraOf is the Version, in this same Library folder, whose title this
 	// second folder is too: the scan records its videos as extra copies.
 	extraOf mediafiles.Version
+	// replaces is a copy with no file that this folder takes the place of.
+	replaces int64
 }
 
 // AdoptPlan is the dry run of adopting a Library folder.
@@ -528,6 +530,9 @@ type AdoptChoice struct {
 	// FromMove marks a folder the move from Sonarr or Radarr brings in: it
 	// sets Keep up to date itself, so the saved default is left out.
 	FromMove bool `json:"-"`
+	// NoSecondCopy adds no default copy beside this one: the move brings
+	// the other copy itself.
+	NoSecondCopy bool `json:"-"`
 	// File names the movie's video in Folder that an old app recorded, by
 	// its path there with forward slashes (RecordedMovieVideo); it becomes
 	// the File instead of the biggest video when it is there. Only the move
@@ -722,7 +727,7 @@ func (s *Service) adoptAs(ctx context.Context, lf mediafiles.LibraryFolder, c Ad
 	if err != nil {
 		return 0, "", err
 	}
-	id, err := AddMovie(ctx, s.Store, m, AddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep,
+	id, err := AddMovie(ctx, s.Store, m, AddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, MoreVersions: c.MoreVersions(),
 		ReleaseGate: c.ReleaseGate, GateDelayDays: c.GateDelayDays}, s.DownloadFolders(ctx), s.now(), by)
 	if err != nil {
 		return 0, "", err

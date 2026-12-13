@@ -188,8 +188,12 @@ anidb
 anidb_season
 anilist
 anime
+anime_four_k
+anime_four_k_library_folder_id
+anime_four_k_pick_rules_id
 anime_library_folder_id
 anime_pattern
+anime_pick_rules_id
 answer
 answered
 answers
@@ -2043,7 +2047,11 @@ share_limit_action
 share_ratio
 shelf
 show
+show_anime_four_k
+show_anime_four_k_library_folder_id
+show_anime_four_k_pick_rules_id
 show_anime_library_folder_id
+show_anime_pick_rules_id
 show_colon
 show_days
 show_folder_id

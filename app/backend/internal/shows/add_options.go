@@ -26,6 +26,8 @@ type ShowAddOptions struct {
 	// SearchOnAdd searches the whole show after the folder scan, the same
 	// search POST /titles/{id}/search starts for a show.
 	SearchOnAdd bool `json:"search_on_add"`
+	// Copies replaces the Movies and TV defaults when MoreVersions is nil.
+	Copies *library.Copies `json:"-"`
 	// MoreVersions are extra wanted copies (for example 4K) next to the main one.
 	MoreVersions []library.VersionInput `json:"more_versions"`
 	// Tags go onto the show next to its Library folder's tags for new titles.
@@ -59,4 +61,19 @@ type ShowAddOptions struct {
 	// for the old apps' episode choices (the first episode only, recent
 	// episodes).
 	KeepEpisode func(season, episode int, aired *time.Time) bool `json:"-"`
+}
+
+// mostlyFourK says most of the episode files found for a show are 4K, so the
+// folder is its 4K copy.
+func mostlyFourK(a *ShowAdoption) bool {
+	if a == nil {
+		return false
+	}
+	n := 0
+	for _, facts := range a.inspected {
+		if facts["resolution"] == "2160p" {
+			n++
+		}
+	}
+	return n*2 > len(a.inspected)
 }

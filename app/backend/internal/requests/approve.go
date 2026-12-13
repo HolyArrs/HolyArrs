@@ -386,9 +386,12 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	if err != nil {
 		return 0, false, err
 	}
-	if mine, ok := s.personPlace(ctx, a, set); ok {
+	mine, personal := s.personPlace(ctx, a, set)
+	if personal {
 		set = mine
-	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
+	}
+	set, anime, err := s.animePlace(ctx, a, set, opt, tid != 0, personal)
+	if err != nil {
 		return 0, false, err
 	}
 	// A folder chosen for this ask (the person's own, anime, the request
@@ -414,7 +417,11 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	if err != nil {
 		return 0, false, err
 	}
-	o := library.AddOptions{LibraryFolderID: opt.LibraryFolderID, PickRulesID: opt.PickRulesID, SearchOnAdd: set.SearchOnApprove, WhyAdded: "ask", MainFourK: a.FourK}
+	copies, err := s.askCopies(ctx, "movie", set, anime)
+	if err != nil {
+		return 0, false, err
+	}
+	o := library.AddOptions{LibraryFolderID: opt.LibraryFolderID, PickRulesID: opt.PickRulesID, SearchOnAdd: set.SearchOnApprove, WhyAdded: "ask", MainFourK: a.FourK, Copies: &copies}
 	if line := ownTarget(a); line != "" {
 		o.MainLine, o.MainLabel = line, a.QualityName
 	}
@@ -457,40 +464,6 @@ func (s *Service) withAddDefaults(ctx context.Context, a domain.Ask, set Setting
 	}
 	if set.ShowPickRulesID == 0 && library.UsableDefault(ctx, db, "pick_rules", "show", d.Show.PickRulesID) {
 		set.ShowPickRulesID = d.Show.PickRulesID
-	}
-	return set, nil
-}
-
-// animePlace answers the Request settings an ask is approved with. For an
-// anime title the anime folder of its kind, when one is set, stands in for
-// the request folder: a new title lands there, and so does a copy with no
-// folder of its own (a 4K copy while no 4K folder is set). A folder the
-// approver picked wins, and with no anime folder nothing is looked up.
-//
-// A lookup that fails stops the approval, like any failed lookup of a new
-// title. For a title already in the Library (inLibrary) it is only logged
-// and the plain request folder is kept, so those approvals never start to
-// depend on the metadata server.
-func (s *Service) animePlace(ctx context.Context, a domain.Ask, set Settings, opt ApproveOptions, inLibrary bool) (Settings, error) {
-	folder := set.AnimeLibraryFolderID
-	if a.Kind == "show" {
-		folder = set.ShowAnimeLibraryFolderID
-	}
-	if folder == 0 || opt.LibraryFolderID != 0 {
-		return set, nil
-	}
-	anime, err := s.isAnime(ctx, a)
-	if err != nil && inLibrary {
-		log.Printf("asks: anime check of ask %d: %v", a.ID, err)
-		return set, nil
-	}
-	if err != nil || !anime {
-		return set, err
-	}
-	if a.Kind == "show" {
-		set.ShowLibraryFolderID = folder
-	} else {
-		set.LibraryFolderID = folder
 	}
 	return set, nil
 }
@@ -604,7 +577,7 @@ func FourKReady(ctx context.Context, db querier, kind string) (bool, error) {
 }
 
 // plainCopyLabel labels a plain copy added beside a 4K main copy.
-const plainCopyLabel = "Main HD"
+const plainCopyLabel = library.PlainCopyLabel
 
 // addCopy gives a title in the Library the ask's own copy when it has none:
 // the 4K Version on opt's 4K Pick rules and folder, the own copy of a line

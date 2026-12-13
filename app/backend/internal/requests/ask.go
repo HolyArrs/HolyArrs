@@ -553,10 +553,15 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 			return Result{}, err
 		}
 	}
+	q, err := s.animeLine(ctx, domain.Ask{Kind: "movie", TMDBID: tmdbID}, q)
+	if err != nil {
+		return Result{}, err
+	}
+	fourK = q.ID == QualityFourK
 	// An open ask for the same movie and copy: join it. The lines on the
 	// main copy share one open ask.
 	var openID int64
-	err := db.QueryRowContext(ctx, askSQL, tmdbID, q.ID, q.Extra).Scan(&openID)
+	err = db.QueryRowContext(ctx, askSQL, tmdbID, q.ID, q.Extra).Scan(&openID)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return Result{}, err
 	}

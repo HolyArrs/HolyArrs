@@ -4,6 +4,8 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 ### Added
+- Keep a 1080p and a 4K copy of every new movie or show: switch on Also keep a 4K copy in Movies and TV defaults, each copy with its own Library folder and quality. Each Outside list can follow that, add one or add none. ([#1887](https://github.com/HolyArrs/HolyArrs/issues/1887)) [sittingmongoose]
+- Anime movies and anime shows each have their own request quality, 4K choice, 4K folder and 4K quality under Request rules. ([#1887](https://github.com/HolyArrs/HolyArrs/issues/1887)) [sittingmongoose]
 - Subscribe to your Calendar from Google Calendar, Apple Calendar or Thunderbird: make your own link under My account. It reads the Calendar only, follows your age limit, and you can remove it at any time. ([#1956](https://github.com/HolyArrs/HolyArrs/issues/1956)) [@baptiste-gislot]
 - Movie and show requests each have their own auto-approve switch. ([#1958](https://github.com/HolyArrs/HolyArrs/issues/1958))
 - HolyArrs is now in 75 languages, with 25 new ones: Urdu, Pashto, Marathi, Gujarati, Kannada, Punjabi, Nepali, Sinhala, Burmese, Khmer, Amharic, Swahili, Zulu, Afrikaans, Uzbek, Kazakh, Azerbaijani, Georgian, Armenian, Mongolian, Albanian, Macedonian, Galician, Welsh and French (Canada).

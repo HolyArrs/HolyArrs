@@ -197,7 +197,7 @@ export { splitSteps } from './organise.ts';
 export { statusCounts } from './import-view.ts';
 export { statusLabel } from './import-view.ts';
 export { canTick, tickCounts } from './import-view.ts';
-export { startChoices } from './title-defaults.ts';
+export { startChoices, defaultSecond } from './title-defaults.ts';
 export { startDir } from './table.ts';
 export { statusCount } from './table.ts';
 export { startPick } from './import-files.ts';

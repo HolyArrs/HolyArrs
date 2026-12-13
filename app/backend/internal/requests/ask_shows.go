@@ -122,6 +122,10 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	if futureOnly {
 		want, eps = []int{}, []domain.AskEpisodes{}
 	}
+	if q, err = s.animeLine(ctx, domain.Ask{Kind: "show", Ref: id, SourceIDs: sh.IDs}, q); err != nil {
+		return Result{}, err
+	}
+	fourK = q.ID == QualityFourK
 	open, err := openShowAsks(ctx, db, sh.IDs, q)
 	if err != nil {
 		return Result{}, err
@@ -490,9 +494,12 @@ func (s *Service) addShowForAsk(ctx context.Context, a domain.Ask, set Settings,
 	if err != nil {
 		return 0, false, err
 	}
-	if mine, ok := s.personPlace(ctx, a, set); ok {
+	mine, personal := s.personPlace(ctx, a, set)
+	if personal {
 		set = mine
-	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
+	}
+	set, anime, err := s.animePlace(ctx, a, set, opt, tid != 0, personal)
+	if err != nil {
 		return 0, false, err
 	}
 	// A folder chosen for this ask (the person's own, anime, the request
@@ -535,6 +542,11 @@ func (s *Service) addShowForAsk(ctx context.Context, a domain.Ask, set Settings,
 		if o.PickRulesID == 0 {
 			o.PickRulesID = set.ShowPickRulesID
 		}
+		copies, err := s.askCopies(ctx, "show", set, anime)
+		if err != nil {
+			return 0, false, err
+		}
+		o.Copies = &copies
 		var dup *shows.ShowAlreadyAddedError
 		tid, _, err = shows.New(s.Library).AddShow(ctx, a.Ref, o, by.actor())
 		switch {

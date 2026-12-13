@@ -193,23 +193,6 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if h := library.CheckUse(lf, s.DownloadFolders(ctx)); !hands && !h.Usable() {
 		return 0, 0, &library.FolderError{Health: h}
 	}
-	if len(opt.MoreVersions) > 5 {
-		return 0, 0, library.ErrTooManyVersions
-	}
-	for i, mv := range opt.MoreVersions {
-		if _, err := library.CleanLabel(mv.Label); err != nil {
-			return 0, 0, err
-		}
-		if mv.LibraryFolderID == 0 {
-			mv.LibraryFolderID = library.RulesFolder(ctx, db, mv.PickRulesID, "show")
-			opt.MoreVersions[i] = mv
-		}
-		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
-			if _, err := library.CheckVersionFolder(ctx, db, mv.LibraryFolderID, "show", s.DownloadFolders(ctx)); err != nil {
-				return 0, 0, err
-			}
-		}
-	}
 	sh, err := s.LookupShow(ctx, id, opt.Source)
 	if err != nil {
 		return 0, 0, err
@@ -240,6 +223,46 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles)
 		if opt.SeasonFolders == "" {
 			opt.SeasonFolders = library.SeasonFoldersOnDisk(opt.Adopt.FolderName, adoptFiles)
+		}
+	}
+	// A nil list takes the server's default copies; an empty one is the
+	// caller's own choice of none.
+	if opt.MoreVersions == nil {
+		c := opt.Copies
+		if c == nil {
+			d, err := library.DefaultCopies(ctx, db, "show")
+			if err != nil {
+				return 0, 0, err
+			}
+			c = &d
+		}
+		main := opt.PickRulesID
+		if main == 0 && lf.DefaultPickRules != nil {
+			main = *lf.DefaultPickRules
+		}
+		mv, fourK, ok, err := library.SecondCopy(ctx, db, "show", *c, main, opt.MainFourK || mostlyFourK(opt.Adopt), opt.MainLabel)
+		if err != nil {
+			return 0, 0, err
+		}
+		if ok {
+			opt.MainFourK, opt.MoreVersions = fourK, []library.VersionInput{mv}
+		}
+	}
+	if len(opt.MoreVersions) > 5 {
+		return 0, 0, library.ErrTooManyVersions
+	}
+	for i, mv := range opt.MoreVersions {
+		if _, err := library.CleanLabel(mv.Label); err != nil {
+			return 0, 0, err
+		}
+		if mv.LibraryFolderID == 0 {
+			mv.LibraryFolderID = library.RulesFolder(ctx, db, mv.PickRulesID, "show")
+			opt.MoreVersions[i] = mv
+		}
+		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
+			if _, err := library.CheckVersionFolder(ctx, db, mv.LibraryFolderID, "show", s.DownloadFolders(ctx)); err != nil {
+				return 0, 0, err
+			}
 		}
 	}
 	now := s.Clock()

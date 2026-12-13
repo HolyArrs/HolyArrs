@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, secondVersion, builtInDefaults, folderForRules, rulesFolder, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, secondVersion, builtInDefaults, folderForRules, rulesFolder, startChoices, defaultSecond, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import { detailsSources, episodeOrders, seasonChoices, seasonName, seasonWords } from '../shows/index.ts';
 	import { seasonRows, selectAll } from './season-list.ts';
 	import { askInfo, wantDetails } from './details.svelte.ts';
@@ -65,6 +65,8 @@
 	let choose = $state(false);
 	// A second Version, such as 4K, next to the main one.
 	let more = $state(false);
+	// Still the saved default's second Version: the add then leaves it to the server, which also handles a 4K main copy.
+	let asDefault = $state(false);
 	// Tags for the show, next to its folder's tags for new titles: tagged Sources and Downloaders serve only titles that share a tag.
 	let tags = $state<string[]>([]);
 	let moreLabel = $state('4K');
@@ -125,13 +127,20 @@
 		newSeasons = defaults?.new_seasons ?? 'all';
 		order = defaults?.episode_order ?? 'aired';
 		source = s.source || defaults?.details_source || 'tmdb';
-		more = false;
 		chosen = [];
 		const sv = secondVersion(showRules, showFolders, folderId);
 		byRules = rulesFolder(rules, rulesId, showFolders, 'show') === folderId && folderId > 0;
 		moreLabel = sv.label;
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
+		const second = defaultSecond(titleDefaults, showFolders, rules, 'show');
+		more = !!second;
+		// Defaults that did not load are left to the server too.
+		asDefault = !!second || titleDefaults === null;
+		if (second) {
+			moreRules = second.rulesId;
+			moreFolder = second.folderId || rulesFolder(rules, moreRules, showFolders, 'show') || moreFolder;
+		}
 		moreByRules = rulesFolder(rules, moreRules, showFolders, 'show') === moreFolder && moreFolder > 0;
 		ready = true;
 		void loadPlace();
@@ -220,7 +229,7 @@
 				new_seasons: seasons === 'pilot' ? 'none' : seasons === 'future' ? 'all' : newSeasons,
 				episode_order: order,
 				details_source: source,
-				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }] : [],
+				more_versions: asDefault ? undefined : !more ? [] : [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }],
 				tags
 			}), folderId, byPlace);
 			if (!choose && !forLater) void saveSearchChoice('show', searchOnAdd);
@@ -335,11 +344,11 @@
 					<span><b>{t('requests.add.search')}</b><br /><span class="hint">{t('requests.addShow.searchHint')}</span></span>
 				</label>{/if}
 				<label class="checkline">
-					<input type="checkbox" bind:checked={more} />
+					<input type="checkbox" bind:checked={more} onchange={() => (asDefault = false)} />
 					<span><b>{t('requests.add.more')}</b><br /><span class="hint">{t('requests.addShow.moreHint')}</span></span>
 				</label>
 				{#if more}
-					<fieldset class="more">
+					<fieldset class="more" onchange={() => (asDefault = false)}>
 						<legend class="sr-only">{t('requests.add.moreLegend')}</legend>
 						<div class="field">
 							<label for="show-more-label">{t('requests.add.moreName')}</label>

@@ -44,6 +44,9 @@
 	let keep = $state(true);
 	let searchOnAdd = $state(false);
 	let makeRequests = $state(false);
+	let fourK = $state<'' | 'on' | 'off'>('');
+	let fourKFolder = $state(0);
+	let fourKRules = $state(0);
 	let seasons = $state('all');
 	let newSeasons = $state('all');
 	let enabled = $state(true);
@@ -127,6 +130,9 @@
 		keep = l?.keep_up_to_date ?? true;
 		searchOnAdd = l?.search_on_add ?? false;
 		makeRequests = l?.make_requests ?? false;
+		fourK = l?.four_k ?? '';
+		fourKFolder = l?.four_k_library_folder_id ?? 0;
+		fourKRules = l?.four_k_pick_rules_id ?? 0;
 		seasons = l?.seasons || 'all';
 		newSeasons = l?.new_seasons || 'all';
 		enabled = l?.enabled ?? true;
@@ -138,6 +144,8 @@
 	function pickTitleKind() {
 		folderId = folders.find((f) => f.kind === titleKind)?.id ?? 0;
 		rulesId = 0;
+		fourKFolder = 0;
+		fourKRules = 0;
 	}
 
 	async function save(e: SubmitEvent) {
@@ -154,6 +162,9 @@
 			keep_up_to_date: keep,
 			search_on_add: searchOnAdd,
 			make_requests: makeRequests,
+			four_k: fourK,
+			four_k_library_folder_id: fourKFolder,
+			four_k_pick_rules_id: fourKRules,
 			...(titleKind === 'show' ? { seasons, new_seasons: seasons === 'future' ? 'all' : newSeasons } : {}),
 			enabled,
 			sync_every_hours: Number(hours) || 12
@@ -381,6 +392,27 @@
 					{#each kindRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
 				</select>
 			</Field>
+			<Field id="ol-4k" label={t('settings.outsideLists.fourK')}>
+				<select id="ol-4k" class="input" bind:value={fourK}>
+					<option value="">{t('settings.outsideLists.fourKDefault')}</option>
+					<option value="on">{t('settings.outsideLists.fourKOn')}</option>
+					<option value="off">{t('settings.outsideLists.fourKOff')}</option>
+				</select>
+			</Field>
+			{#if fourK === 'on'}
+				<Field id="ol-4k-folder" label={t('settings.outsideLists.fourKFolder')}>
+					<select id="ol-4k-folder" class="input" bind:value={fourKFolder}>
+						<option value={0}>{t('settings.outsideLists.fourKSame')}</option>
+						{#each kindFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
+					</select>
+				</Field>
+				<Field id="ol-4k-rules" label={t('settings.outsideLists.fourKQuality')}>
+					<select id="ol-4k-rules" class="input" bind:value={fourKRules}>
+						<option value={0}>{t('settings.outsideLists.fourKSame')}</option>
+						{#each kindRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+					</select>
+				</Field>
+			{/if}
 			{#if titleKind === 'show'}
 				<Field id="ol-seasons" label={t('settings.outsideLists.seasons')}>
 					<select id="ol-seasons" class="input" bind:value={seasons} aria-describedby="ol-seasons-hint">
