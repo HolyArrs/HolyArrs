@@ -279,8 +279,8 @@
 	@keyframes q-on { 0% { opacity: 0; } 1.5%, 5% { opacity: 1; } 7%, 100% { opacity: 0; } }
 
 	/* Notifications: a column of alert cards the size of the Downloads rows; a new one drops in at the top and pushes the others down, the oldest slides out at the bottom. */
-	.ntf { --h: calc((100cqh - 5cqh - 16px) / 3); --step: calc(var(--h) + 8px); }
-	.ntf .nb { position: absolute; left: 5cqw; right: 5cqw; top: 0; height: var(--h); display: flex; align-items: center; gap: 4cqw; padding: 0 4cqw 0 calc(var(--h) * 0.16); border-radius: 12px; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 4cqh var(--art-shadow); animation: n-cycle 10s var(--ease-out) calc(var(--k) * -2.5s) infinite; }
+	.ntf { --h: calc((100cqh - 5cqh - 16px - 18px) / 3); --step: calc(var(--h) + 8px); clip-path: inset(10px -40px -60px -40px); }
+	.ntf .nb { position: absolute; left: 5cqw; right: 5cqw; top: 18px; height: var(--h); display: flex; align-items: center; gap: 4cqw; padding: 0 4cqw 0 calc(var(--h) * 0.16); border-radius: 12px; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 4cqh var(--art-shadow); animation: n-cycle 10s var(--ease-out) calc(var(--k) * -2.5s) infinite; }
 	.ntf .ic { flex: none; display: grid; place-items: center; height: calc(var(--h) * 0.68); aspect-ratio: 1; border-radius: 24%; background: var(--surface-2); }
 	.ntf .ic svg { width: 56%; height: 56%; }
 	.ntf .ic :global(.icon) { width: 50%; height: 50%; }
