@@ -132,15 +132,17 @@
 		['Atmos', 'x265', '2160p', 'DTS-HD', 'AV1'],
 		['480p', 'HDR10+', 'Remux', '5.1', 'WEB-DL'],
 		['TrueHD', '10-bit', 'BluRay', '7.1', 'H.264'],
-		['DTS:X', 'WEBRip', 'HDR10', 'x264', 'Dolby']
+		['DTS:X', 'WEBRip', 'HDR10', 'x264', 'Dolby'],
+		['DD+', 'HEVC', 'IMAX', 'SDR', 'Opus']
 	];
-	// The order the labels light in (0-24), scattered across the wall.
+	// The order the labels light in (0-29), scattered across the wall.
 	const QLIT = [
 		[0, 7, 14, 3, 18],
 		[11, 1, 16, 9, 5],
 		[17, 12, 4, 19, 8],
 		[6, 15, 10, 2, 13],
-		[22, 20, 24, 21, 23]
+		[22, 20, 24, 21, 23],
+		[27, 25, 29, 26, 28]
 	];
 	// Alerts: five anonymous alert cards with real app logos; the newest drops in at the top and pushes the rest down.
 	const ALERTS = [
@@ -342,18 +344,18 @@
 	@keyframes -global-ua-12 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 0; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
 	@keyframes -global-ua-14 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 1; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
 	/* Quality: a wall of labels in four rows that glide past each other (alternate directions, two copies per row so the loop has no seam); one label at a time lights red with a check. */
-	.qual { --h: calc((100cqh - 4cqh - 18px - 32px) / 5); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 0 4cqh; }
-	.qr { position: relative; display: flex; gap: 8px; width: max-content; height: var(--h); animation: q-glide calc(38s + var(--r) * 6s) linear infinite; will-change: transform; }
+	.qual { --h: calc((100cqh - 4cqh - 18px - 35px) / 6); display: flex; flex-direction: column; justify-content: center; gap: 7px; padding: 18px 0 4cqh; }
+	.qr { position: relative; display: flex; gap: 7px; width: max-content; height: var(--h); animation: q-glide calc(38s + var(--r) * 6s) linear infinite; will-change: transform; }
 	.qr:nth-child(even) { animation-direction: reverse; }
 	.bd { position: relative; flex: none; display: block; height: 100%; padding: 0 calc(var(--h) * 0.42); border-radius: calc(var(--h) * 0.18); background: var(--tile); border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); box-shadow: 0 1px 2px var(--art-shadow); backface-visibility: hidden; }
-	.qual .tx { display: grid; place-items: center; height: 100%; color: var(--text); font: 700 calc(var(--h) * 0.38) / 1 var(--font-display, var(--font-ui)); letter-spacing: 0; white-space: nowrap; -webkit-font-smoothing: antialiased; }
+	.qual .tx { display: grid; place-items: center; height: 100%; color: var(--text); font: 700 calc(var(--h) * 0.36) / 1 var(--font-display, var(--font-ui)); letter-spacing: 0; white-space: nowrap; -webkit-font-smoothing: antialiased; }
 	/* The labels are drawn, not text: the card is a picture, so checkers and readers skip them. */
 	.qual .tx::before { content: attr(data-t); }
-	.qual .on { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: calc(var(--h) * 0.14); padding-left: calc(var(--h) * 0.1); border-radius: inherit; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-1)); opacity: 0; animation: q-on 25s linear calc(var(--n) * 1s - 25s) infinite; }
+	.qual .on { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: calc(var(--h) * 0.14); padding-left: calc(var(--h) * 0.1); border-radius: inherit; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-1)); opacity: 0; animation: q-on 30s linear calc(var(--n) * 1s - 30s) infinite; }
 	.qual .on .tx { color: var(--text); height: auto; }
 	.qual .on svg { flex: none; width: calc(var(--h) * 0.38); height: calc(var(--h) * 0.38); fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-	@keyframes q-glide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 4px)); } }
-	@keyframes q-on { 0% { opacity: 0; } 1.2%, 4% { opacity: 1; } 5.6%, 100% { opacity: 0; } }
+	@keyframes q-glide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 3.5px)); } }
+	@keyframes q-on { 0% { opacity: 0; } 1%, 3.3% { opacity: 1; } 4.7%, 100% { opacity: 0; } }
 
 	/* Notifications: anonymous alert cards with real app logos. A new one drops in at the top every 2.5s and pushes the older ones down; the newest carries the red dot. Slots sit 18px under the words; the clip keeps the drop-in from showing over them. */
 	.ntf { clip-path: inset(10px -40px -60px -40px); }
