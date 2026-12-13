@@ -78,7 +78,11 @@ func (l *Linker) doStream(ctx context.Context, m domain.MediaServer, method, pat
 	if form {
 		req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
 	} else if body != nil {
-		req.Header.Set("Content-Type", "application/json")
+		ct := "application/json"
+		if m.Kind == "plex" { // Plex's only bodies are pictures
+			ct = http.DetectContentType(body)
+		}
+		req.Header.Set("Content-Type", ct)
 	}
 	resp, err := client(m).Do(req)
 	if err != nil {

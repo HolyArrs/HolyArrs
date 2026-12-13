@@ -77,6 +77,7 @@
 		if (isOwner) {
 			void loadWatch();
 			void loadLabels();
+			void loadArtwork();
 			void loadTracks();
 		}
 	});
@@ -177,6 +178,34 @@
 			toasts.push(t('settings.mediaServers.labelExistingFailed'), 'fail', { body: message(err) });
 		} finally {
 			labelRunBusy = false;
+		}
+	}
+
+	// Posters and artwork: owner only, shown once a Plex server is linked.
+	type ArtworkMode = 'off' | 'from_plex' | 'to_plex';
+	let artwork = $state<ArtworkMode | null>(null);
+	let artworkPick = $state<ArtworkMode>('off');
+	let artworkBusy = $state(false);
+	async function loadArtwork() {
+		try {
+			artwork = (await api.get<{ mode: ArtworkMode }>('/settings/plex-artwork')).mode;
+			artworkPick = artwork;
+		} catch {
+			artwork = null;
+		}
+	}
+	async function saveArtwork(e: SubmitEvent) {
+		e.preventDefault();
+		// Sending to Plex replaces pictures there, so it asks first.
+		if (artworkPick === 'to_plex' && !(await ask(t('settings.mediaServers.artworkConfirm'), { yes: t('settings.mediaServers.artworkConfirmYes'), danger: true }))) return;
+		artworkBusy = true;
+		try {
+			artwork = (await api.put<{ mode: ArtworkMode }>('/settings/plex-artwork', { mode: artworkPick })).mode;
+			toasts.push(t('settings.mediaServers.artworkSaved'), 'ok', artwork === 'off' ? undefined : { body: t('settings.mediaServers.artworkSavedBody') });
+		} catch (err) {
+			toasts.push(t('settings.mediaServers.artworkFailed'), 'fail', { body: message(err) });
+		} finally {
+			artworkBusy = false;
 		}
 	}
 
@@ -493,6 +522,23 @@
 			{#if labels.enabled}
 				<Button type="button" disabled={labelRunBusy} aria-busy={labelRunBusy} onclick={runLabels} data-testid="plex-labels-run">{t('settings.mediaServers.labelExisting')}</Button>
 			{/if}
+		</div>
+	</form>
+{/if}
+
+{#if loaded && isOwner && hasPlex && artwork && !editing}
+	<form class="card watch" data-testid="plex-artwork" onsubmit={saveArtwork} aria-label={t('settings.mediaServers.artworkTitle')}>
+		<h2 class="h3">{t('settings.mediaServers.artworkTitle')}</h2>
+		<Field id="ms-artwork" label={t('settings.mediaServers.artworkPick')}>
+			<select id="ms-artwork" class="input" bind:value={artworkPick} data-testid="plex-artwork-mode">
+				<option value="off">{t('settings.mediaServers.artworkOff')}</option>
+				<option value="from_plex">{t('settings.mediaServers.artworkFromPlex')}</option>
+				<option value="to_plex">{t('settings.mediaServers.artworkToPlex')}</option>
+			</select>
+		</Field>
+		<p class="hint">{t('settings.mediaServers.artworkHint')}</p>
+		<div class="row actions">
+			<Button variant="primary" type="submit" disabled={artworkBusy || artworkPick === artwork} aria-busy={artworkBusy}>{t('settings.mediaServers.save')}</Button>
 		</div>
 	</form>
 {/if}

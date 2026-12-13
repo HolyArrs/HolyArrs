@@ -82,6 +82,16 @@ Plex only. Turn on **Label requested titles** and HolyArrs adds a label to every
 
 Labels already on a title in Plex stay.
 
+### Plex posters and artwork
+
+Plex only. Keeps the posters and backgrounds of movies and shows the same in Plex and HolyArrs. Pick which side wins under **Keep pictures the same**:
+
+- **Show Plex's pictures in HolyArrs** uses the pictures you have in Plex, including your own or ones from a tool like Kometa. A metadata refresh leaves them alone.
+- **Send HolyArrs' pictures to Plex** replaces the pictures in Plex, including ones you picked there.
+- **Off** copies nothing. After turning it off, HolyArrs gets its own pictures back at the next refresh. Pictures already sent to Plex stay there.
+
+HolyArrs checks every 30 minutes and copies only what changed. With more than one Plex server, pictures shown in HolyArrs come from the first one that has the title.
+
 ### Count libraries as owned
 
 Plex, Jellyfin, Emby and Silo, all the same way. On the server's card, select **Count libraries as owned**, switch on the movie and TV libraries to count, and select **Save**. Use it for libraries HolyArrs cannot manage: a debrid mount (zurg, Decypharr, rclone), `.strm` files, or a server on another machine.

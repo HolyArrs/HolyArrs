@@ -313,6 +313,11 @@ type Linker struct {
 	stopLabel context.CancelFunc
 	// stopScanLabel ends the tries LabelAfterScan is waiting on.
 	stopScanLabel context.CancelFunc
+	// Art is the Library's pictures, for keeping them the same in Plex;
+	// arting lets one pass run at a time, stopArtwork ends a background one.
+	Art         ArtworkStore
+	arting      sync.Mutex
+	stopArtwork context.CancelFunc
 	// stopped is set by Stop: a send still running after it starts no new
 	// label tries, so shutdown never waits on them.
 	stopped bool
@@ -509,6 +514,9 @@ func (l *Linker) Stop() {
 	}
 	if l.stopScanLabel != nil {
 		l.stopScanLabel()
+	}
+	if l.stopArtwork != nil {
+		l.stopArtwork()
 	}
 	if l.stopTracks != nil {
 		l.stopTracks()

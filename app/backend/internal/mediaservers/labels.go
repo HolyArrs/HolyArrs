@@ -72,6 +72,7 @@ func labelsFor(set LabelSettings, a AskedTitle) []string {
 type plexItem struct {
 	section, ratingKey, typ string // typ is Plex's 1 (movie) or 2 (show)
 	updatedAt               string // as the library list gave it, "" when it gave none
+	thumb, art              string // the poster's and background's paths
 }
 
 // plexItems walks every movie and show on the server matched to a Library
@@ -133,6 +134,8 @@ func (l *Linker) plexList(ctx context.Context, m domain.MediaServer, s plexSecti
 		type entry struct {
 			RatingKey string `xml:"ratingKey,attr"`
 			UpdatedAt string `xml:"updatedAt,attr"`
+			Thumb     string `xml:"thumb,attr"`
+			Art       string `xml:"art,attr"`
 			GUID      string `xml:"guid,attr"`
 			Guids     []struct {
 				ID string `xml:"id,attr"`
@@ -153,7 +156,7 @@ func (l *Linker) plexList(ctx context.Context, m domain.MediaServer, s plexSecti
 					ids = append(ids, id)
 				}
 			}
-			each(kind, plexItem{section: s.Key, ratingKey: d.RatingKey, typ: typ, updatedAt: d.UpdatedAt}, ids)
+			each(kind, plexItem{section: s.Key, ratingKey: d.RatingKey, typ: typ, updatedAt: d.UpdatedAt, thumb: d.Thumb, art: d.Art}, ids)
 		}
 		if newest > 0 || len(list) < watchPage {
 			return nil

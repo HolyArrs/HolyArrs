@@ -63,6 +63,8 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/settings/plex-labels", h.getLabels)
 	m.HandleFunc("PUT /api/v1/settings/plex-labels", h.putLabels)
 	m.HandleFunc("POST /api/v1/settings/plex-labels/run", h.runLabels)
+	m.HandleFunc("GET /api/v1/settings/plex-artwork", h.getArtwork)
+	m.HandleFunc("PUT /api/v1/settings/plex-artwork", h.putArtwork)
 	m.HandleFunc("GET /api/v1/settings/default-tracks", h.getTracks)
 	m.HandleFunc("PUT /api/v1/settings/default-tracks", h.putTracks)
 	h.cleanupRoutes(m)

@@ -71,6 +71,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/settings/watch-history":                         webserver.ScopeAdmin,
 	"GET /api/v1/settings/hands-off":                             webserver.ScopeAdmin,
 	"GET /api/v1/settings/plex-labels":                           webserver.ScopeAdmin,
+	"GET /api/v1/settings/plex-artwork":                          webserver.ScopeAdmin,
 	"GET /api/v1/settings/default-tracks":                        webserver.ScopeAdmin,
 	"GET /api/v1/data-packs/{id}":                                webserver.ScopeAdmin,
 	"GET /api/v1/data-packs/{id}/preview":                        webserver.ScopeAdmin,

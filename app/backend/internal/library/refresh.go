@@ -220,6 +220,11 @@ func (s *Service) CachePoster(ctx context.Context, titleID int64, poster string,
 	if s.Artwork == nil || poster == "" {
 		return
 	}
+	// A poster taken from Plex stays.
+	var pinned bool
+	if s.Store.Read().QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM media_artwork WHERE title_id = ? AND kind = 'poster' AND pinned = 1)", titleID).Scan(&pinned) == nil && pinned {
+		return
+	}
 	src := strings.Replace(poster, "/w500/", "/w342/", 1)
 	name, err := s.Artwork.Fetch(ctx, src)
 	if err != nil {

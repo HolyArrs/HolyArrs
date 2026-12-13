@@ -2760,6 +2760,7 @@
 	"server.health.movies-tv-shows-and-music-are": "Movies, TV shows and Music are all off.",
 	"server.health.music-is-off": "Music is off.",
 	"server.health.owned-titles-read": "Owned titles read",
+	"server.health.plex-artwork": "Plex posters and artwork",
 	"server.health.plex-labels": "Plex labels",
 	"server.health.reads-albums-and-pressings-of-every": "Reads albums and Pressings of every artist again from MusicBrainz.",
 	"server.health.reads-names-dates-and-artwork-of": "Reads names, dates and artwork of every movie again from TMDB.",

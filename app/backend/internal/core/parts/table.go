@@ -318,6 +318,8 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/settings/plex-labels":         Media,
 	"PUT /api/v1/settings/plex-labels":         Media,
 	"POST /api/v1/settings/plex-labels/run":    Media,
+	"GET /api/v1/settings/plex-artwork":        Media,
+	"PUT /api/v1/settings/plex-artwork":        Media,
 	"GET /api/v1/settings/default-tracks":      Media,
 	"PUT /api/v1/settings/default-tracks":      Media,
 	"GET /api/v1/events":                       Core,

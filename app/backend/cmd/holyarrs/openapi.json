@@ -32386,6 +32386,35 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/settings/plex-artwork": {
+      "get": {
+        "description": "Whether posters and backgrounds of movies and shows are kept the same in Plex and HolyArrs, and which side wins. Off by default.",
+        "responses": {
+          "200": {
+            "description": "{\"mode\": \"off\" | \"from_plex\" | \"to_plex\"}."
+          }
+        },
+        "summary": "Plex posters and artwork",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "Body {\"mode\": \"off\" | \"from_plex\" | \"to_plex\"}. from_plex shows Plex's pictures in HolyArrs; to_plex replaces the pictures in Plex with HolyArrs'. Copying starts at once. Needs a password sign-in or an API key.",
+        "responses": {
+          "200": {
+            "description": "The saved mode."
+          },
+          "400": {
+            "description": "Not one of the three modes."
+          }
+        },
+        "summary": "Change Plex posters and artwork",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/settings/plex-labels": {
       "get": {
         "description": "Whether HolyArrs puts a label on requested movies and shows in Plex, the label, and whether each requester's name is added too. Off by default; the label is holyarrs unless changed.",

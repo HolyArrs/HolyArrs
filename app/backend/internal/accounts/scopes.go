@@ -128,6 +128,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/settings/plex-labels":                  webserver.NeedOwner,
 	"PUT /api/v1/settings/plex-labels":                  webserver.NeedOwner,
 	"POST /api/v1/settings/plex-labels/run":             webserver.NeedOwner,
+	"GET /api/v1/settings/plex-artwork":                 webserver.NeedOwner,
+	"PUT /api/v1/settings/plex-artwork":                 webserver.NeedOwner,
 	"GET /api/v1/settings/default-tracks":               webserver.NeedOwner,
 	"PUT /api/v1/settings/default-tracks":               webserver.NeedOwner,
 	// The app's pages and files; the pages themselves ask the API.
