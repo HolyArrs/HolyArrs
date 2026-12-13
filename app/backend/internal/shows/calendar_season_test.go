@@ -55,3 +55,57 @@ func TestCalendarSeasonCounts(t *testing.T) {
 	}
 	counts(1)
 }
+
+// Counts follow the chosen episode order, leave out dropped episodes and
+// keep specials apart.
+func TestCalendarSeasonCountsOrderDroppedSpecials(t *testing.T) {
+	svc, s, _, _ := addShowService(t)
+	ctx := context.Background()
+	addShowFolder(t, s)
+	id, _, err := svc.AddShow(ctx, "tmdb:100", ShowAddOptions{}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	from := time.Date(2026, 10, 12, 0, 0, 0, 0, time.UTC)
+	exec := func(q string, args ...any) {
+		t.Helper()
+		if err := s.Write(ctx, func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	entry := func() library.CalendarEntry {
+		t.Helper()
+		es, err := library.Calendar(ctx, s.Read(), from, from.AddDate(0, 0, 1), library.CalendarShows)
+		if err != nil || len(es) != 1 {
+			t.Fatalf("%+v %v", es, err)
+		}
+		return es[0]
+	}
+	before := entry().SeasonTotal
+	exec(`UPDATE items SET dropped_at = '2026-01-01T00:00:00Z' WHERE title_id = ? AND name != 'Return' AND id = (SELECT max(id) FROM items WHERE title_id = ? AND json_extract(numbers, '$.season') = 2 AND name != 'Return')`, id, id)
+	if got := entry().SeasonTotal; got != before-1 {
+		t.Fatalf("dropped episode still counted: %d of %d", got, before)
+	}
+	// Every episode moved to season 7 by the chosen order, one by one.
+	exec(`UPDATE items SET numbers = json_set(numbers, '$.alt_season', 7, '$.alt_episode', id) WHERE title_id = ?`, id)
+	if e := entry(); *e.Season != 2 || e.SeasonTotal != before-1 {
+		t.Fatalf("no order chosen, alt numbers ignored: %+v", e)
+	}
+	exec(`UPDATE titles SET episode_group_id = 'g1' WHERE id = ?`, id)
+	var all int
+	if err := s.Read().QueryRowContext(ctx, `SELECT count(*) FROM items WHERE title_id = ? AND kind = 'episode' AND dropped_at IS NULL`, id).Scan(&all); err != nil {
+		t.Fatal(err)
+	}
+	if e := entry(); *e.Season != 7 || e.SeasonTotal != all {
+		t.Fatalf("chosen order: season %d total %d, want 7 and %d", *e.Season, e.SeasonTotal, all)
+	}
+	exec(`UPDATE titles SET episode_group_id = NULL WHERE id = ?`, id)
+	exec(`UPDATE items SET numbers = json_set(numbers, '$.season', 0, '$.episode', 99) WHERE title_id = ? AND name = 'Return'`, id)
+	var specials int
+	if err := s.Read().QueryRowContext(ctx, `SELECT count(*) FROM items WHERE title_id = ? AND dropped_at IS NULL AND json_extract(numbers, '$.season') = 0`, id).Scan(&specials); err != nil {
+		t.Fatal(err)
+	}
+	if e := entry(); *e.Season != 0 || e.SeasonTotal != specials || specials >= all {
+		t.Fatalf("specials: %+v", e)
+	}
+}
