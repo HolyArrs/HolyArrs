@@ -34,8 +34,11 @@ const (
 )
 
 // pinnedKeys are the ed25519 public keys (base64) a downloaded card list must
-// be signed with. Empty until the signing key is made: no list is accepted.
-var pinnedKeys = []string{}
+// be signed with. The private key is the CARDS_SIGNING_KEY secret of the
+// indexers repo; with no keys here no list is accepted.
+var pinnedKeys = []string{
+	"7cnIhtBbgmQ+VR1UFoP9k1dmFyrN28d9ckPuVBCz4CQ=", // main
+}
 
 // signed is the hosted file: the card list's bytes and their signature.
 type signed struct {
