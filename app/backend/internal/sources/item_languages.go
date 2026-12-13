@@ -12,11 +12,20 @@ import (
 // a held Release judged again still uses them.
 const sourceLanguagesKey = "source_languages"
 
-// addLanguages adds the languages in one Source value ("French", "fr", or a
-// comma list as Newznab sends) that the reader knows.
+// languageSeparators are the ways Sources write a list in one value; a hyphen
+// only separates with spaces around it, so "pt-BR" stays one language.
+var languageSeparators = strings.NewReplacer(" - ", ",", "/", ",", "|", ",", ";", ",", "+", ",")
+
+// addLanguages adds the languages in one Source value ("French", "fr", "fre",
+// or a list such as "English - German") that the reader knows.
 func addLanguages(have []string, v string) []string {
-	for _, part := range strings.Split(v, ",") {
-		if code := mediafiles.LanguageCode(part); code != "" && !slices.Contains(have, code) {
+	for _, part := range strings.Split(languageSeparators.Replace(v), ",") {
+		code := mediafiles.LanguageCode(part)
+		if code == "" {
+			base, _ := mediafiles.NormalizeLanguage(part)
+			code = mediafiles.LanguageCode(base)
+		}
+		if code != "" && !slices.Contains(have, code) {
 			have = append(have, code)
 		}
 	}
@@ -30,6 +39,11 @@ func parseItem(it Item, h releasename.Hints, lib ...mediafiles.TitleRef) release
 	p := mediafiles.ParseForLibrary(it.Title, h, lib)
 	if len(it.Languages) > 0 {
 		p.Languages = slices.Clone(it.Languages)
+		// Two or more listed languages say what this MULTi holds.
+		if len(it.Languages) > 1 && p.Has("multi") && !p.Has("multi_known") {
+			p.Flags = append(slices.Clone(p.Flags), "multi_known")
+			slices.Sort(p.Flags)
+		}
 	}
 	return p
 }

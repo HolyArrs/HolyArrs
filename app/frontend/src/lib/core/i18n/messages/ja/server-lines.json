@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "名前に言語なし。オリジナル言語({language})とみなしましたが、不要です",
 	"server.mediafiles.release-names-do-not-show-audio": "リリース名に{language}音声が示されていません。インポート時に確認したメディアで判断します",
 	"server.mediafiles.the-name-has-no-audio-which": "このバージョンに必要な{language}音声が名前にありません",
-	"server.downloads.left-in-to-keep-seeding-remove": "シードを続けるため {name} に残しています（停止・デッドのトレントを削除 はオフ）"
+	"server.downloads.left-in-to-keep-seeding-remove": "シードを続けるため {name} に残しています（停止・デッドのトレントを削除 はオフ）",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "言語名のないデュアル/マルチ音声。希望の言語を確認できません"
 }

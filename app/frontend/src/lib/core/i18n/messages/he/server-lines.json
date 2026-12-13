@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "אין שפה בשם; הונחה שפת המקור ({language}), לא רצויה",
 	"server.mediafiles.release-names-do-not-show-audio": "שמות היציאות לא מראים שמע בשפה {language}; המדיה הנבדקת מכריעה בייבוא",
 	"server.mediafiles.the-name-has-no-audio-which": "בשם אין שמע בשפה {language}, שהגרסה הזו צריכה",
-	"server.downloads.left-in-to-keep-seeding-remove": "נשאר ב-{name} כדי להמשיך לשתף (הסרת טורנטים תקועים ומתים כבויה)"
+	"server.downloads.left-in-to-keep-seeding-remove": "נשאר ב-{name} כדי להמשיך לשתף (הסרת טורנטים תקועים ומתים כבויה)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "שמע כפול או מרובה בלי שפה מצוינת; לא אושרה שפה רצויה"
 }

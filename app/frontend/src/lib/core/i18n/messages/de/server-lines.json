@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "keine Sprache im Namen; Originalsprache ({language}) angenommen, nicht gewünscht",
 	"server.mediafiles.release-names-do-not-show-audio": "Release-Namen zeigen keinen Ton in {language}; die geprüften Medien entscheiden beim Import",
 	"server.mediafiles.the-name-has-no-audio-which": "der Name hat keinen Ton in {language}, den diese Variante braucht",
-	"server.downloads.left-in-to-keep-seeding-remove": "In {name} belassen, um weiter zu seeden (Hängende und tote Torrents entfernen ist aus)"
+	"server.downloads.left-in-to-keep-seeding-remove": "In {name} belassen, um weiter zu seeden (Hängende und tote Torrents entfernen ist aus)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "Dual- oder Multi-Ton ohne genannte Sprache; keine gewünschte Sprache bestätigt"
 }

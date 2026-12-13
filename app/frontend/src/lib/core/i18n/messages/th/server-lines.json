@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "ไม่มีภาษาในชื่อ ถือว่าเป็นภาษาต้นฉบับ ({language}) ซึ่งไม่ต้องการ",
 	"server.mediafiles.release-names-do-not-show-audio": "ชื่อรีลีสไม่แสดงเสียง{language} สื่อที่ตรวจแล้วจะตัดสินตอนนำเข้า",
 	"server.mediafiles.the-name-has-no-audio-which": "ชื่อไม่มีเสียง{language} ที่เวอร์ชันนี้ต้องการ",
-	"server.downloads.left-in-to-keep-seeding-remove": "เก็บไว้ใน {name} เพื่อซีดต่อ (ปิด ลบทอร์เรนต์ที่ค้างและตาย อยู่)"
+	"server.downloads.left-in-to-keep-seeding-remove": "เก็บไว้ใน {name} เพื่อซีดต่อ (ปิด ลบทอร์เรนต์ที่ค้างและตาย อยู่)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "เสียงคู่หรือหลายเสียงโดยไม่ระบุภาษา ยืนยันภาษาที่ต้องการไม่ได้"
 }

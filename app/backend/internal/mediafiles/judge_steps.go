@@ -183,7 +183,12 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 	}
 	if len(langs) == 0 && (p.Has("dual") || p.Has("multi")) {
 		// DUAL / MULTi with no language word: more than one audio language,
-		// so not the original language alone; import reads the audio.
+		// so not the original language alone; import reads the audio. With the
+		// original turned off and not wanted, nothing here confirms a wanted language.
+		if o := t.OriginalLanguage; o != "" && !rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && !containsLanguage(rules.Language.Wanted, o) {
+			v.add("hard", "language", "fail", "dual or multi audio with no language named; no wanted language confirmed", 0)
+			return
+		}
 		v.add("hard", "language", "warn", "dual or multi audio with no language named; audio languages get checked at import", 0)
 		return
 	}

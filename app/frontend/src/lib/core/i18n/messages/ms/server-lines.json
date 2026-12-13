@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "tiada bahasa dalam nama; bahasa asal ({language}) diandaikan, tidak dikehendaki",
 	"server.mediafiles.release-names-do-not-show-audio": "nama keluaran tidak menunjukkan audio {language}; media yang disemak menentukan semasa import",
 	"server.mediafiles.the-name-has-no-audio-which": "nama tiada audio {language}, yang diperlukan oleh Versi ini",
-	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan dalam {name} untuk terus seeding (Buang torrent tersekat dan mati dimatikan)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan dalam {name} untuk terus seeding (Buang torrent tersekat dan mati dimatikan)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dwi atau berbilang tanpa bahasa dinamakan; tiada bahasa yang dikehendaki disahkan"
 }

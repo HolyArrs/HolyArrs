@@ -42,3 +42,28 @@ func TestStoredSourceLanguages(t *testing.T) {
 		t.Errorf("got %v", got)
 	}
 }
+
+// Indexers write one value several ways (#1789); subtitles are never read.
+func TestAddLanguagesListFormats(t *testing.T) {
+	for _, v := range []string{"English - Spanish", "English / Spanish", "English | Spanish", "English; Spanish", "English + Spanish", "eng,spa", "en-US, es-ES"} {
+		if got := addLanguages(nil, v); !slices.Equal(got, []string{"en", "es"}) {
+			t.Errorf("%q = %v, want [en es]", v, got)
+		}
+	}
+	for _, v := range []string{"", "und", "mul", "Unknown", "Dual Audio"} {
+		if got := addLanguages(nil, v); len(got) != 0 {
+			t.Errorf("%q = %v, want none", v, got)
+		}
+	}
+}
+
+// A MULTi whose Source lists its audio holds those languages only (#1789).
+func TestListedMultiIsKnown(t *testing.T) {
+	name := "Movie.2019.MULTi.1080p.WEB-GRP"
+	if p := parseItem(Item{Title: name, Languages: []string{"en", "es"}}, releasename.Hints{}); !p.Has("multi_known") {
+		t.Errorf("listed languages should settle MULTi: %v", p.Flags)
+	}
+	if p := parseItem(Item{Title: name, Languages: []string{"en"}}, releasename.Hints{}); p.Has("multi_known") {
+		t.Errorf("one language does not describe a MULTi: %v", p.Flags)
+	}
+}

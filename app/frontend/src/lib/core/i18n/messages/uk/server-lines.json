@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "у назві немає мови; прийнято мову оригіналу ({language}), вона не потрібна",
 	"server.mediafiles.release-names-do-not-show-audio": "назви релізів не показують звук мовою {language}; під час імпорту вирішує перевірка файлу",
 	"server.mediafiles.the-name-has-no-audio-which": "у назві немає звуку мовою {language}, потрібного цьому Варіанту",
-	"server.downloads.left-in-to-keep-seeding-remove": "Залишено в {name} для продовження роздачі (Видаляти завислі та мертві торенти вимкнено)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Залишено в {name} для продовження роздачі (Видаляти завислі та мертві торенти вимкнено)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "подвійна або багатомовна доріжка без зазначеної мови; жодну потрібну мову не підтверджено"
 }

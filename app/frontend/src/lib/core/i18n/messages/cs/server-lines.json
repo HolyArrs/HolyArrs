@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "v názvu není jazyk; předpokládá se původní jazyk ({language}), který není žádoucí",
 	"server.mediafiles.release-names-do-not-show-audio": "názvy vydání neukazují zvuk v jazyce {language}; o výsledku rozhodne kontrola médií při importu",
 	"server.mediafiles.the-name-has-no-audio-which": "název nemá zvuk v jazyce {language}, který tato Verze potřebuje",
-	"server.downloads.left-in-to-keep-seeding-remove": "Ponecháno v {name} kvůli dalšímu seedování (Odebrat zaseknuté a mrtvé torrenty je vypnuto)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Ponecháno v {name} kvůli dalšímu seedování (Odebrat zaseknuté a mrtvé torrenty je vypnuto)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "duální nebo vícejazyčný zvuk bez uvedeného jazyka; žádný požadovaný jazyk není potvrzen"
 }

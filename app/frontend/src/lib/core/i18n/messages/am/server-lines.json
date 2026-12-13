@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "በስሙ ውስጥ ቋንቋ የለም፤ ዋናው ቋንቋ ({language}) ተገምቷል፣ አይፈለግም",
 	"server.mediafiles.release-names-do-not-show-audio": "የልቀት ስሞች የ{language} ድምፅ አያሳዩም፤ በማስገባት ጊዜ የተፈተሸው ሚዲያ ይወስናል",
 	"server.mediafiles.the-name-has-no-audio-which": "ስሙ ይህ ስሪት የሚፈልገውን የ{language} ድምፅ አልያዘም",
-	"server.downloads.left-in-to-keep-seeding-remove": "ማጋራቱን ለመቀጠል በ{name} ውስጥ ቀርቷል (የቆሙ እና የሞቱ ቶረንቶችን አስወግድ ጠፍቷል)"
+	"server.downloads.left-in-to-keep-seeding-remove": "ማጋራቱን ለመቀጠል በ{name} ውስጥ ቀርቷል (የቆሙ እና የሞቱ ቶረንቶችን አስወግድ ጠፍቷል)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "ቋንቋ ያልተጠቀሰበት ድርብ ወይም ብዙ ድምፅ፤ የሚፈለግ ቋንቋ አልተረጋገጠም"
 }

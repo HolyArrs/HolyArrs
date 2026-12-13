@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nimes pole keelt; eeldatakse originaalkeelt ({language}), mis pole soovitud",
 	"server.mediafiles.release-names-do-not-show-audio": "väljalaske nimed ei näita heli keeles {language}; kontrollitud meedia otsustab importimisel",
 	"server.mediafiles.the-name-has-no-audio-which": "nimes pole heli keeles {language}, mida see versioon vajab",
-	"server.downloads.left-in-to-keep-seeding-remove": "Jäetud {name} alla jagamise jätkamiseks (Eemalda takerdunud ja surnud torrentid on väljas)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Jäetud {name} alla jagamise jätkamiseks (Eemalda takerdunud ja surnud torrentid on väljas)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "kahe- või mitmekeelne heli ilma keelt nimetamata; soovitud keel pole kinnitatud"
 }

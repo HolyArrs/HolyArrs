@@ -2726,5 +2726,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "brak języka w nazwie; przyjęto język oryginalny ({language}), niepożądany",
 	"server.mediafiles.release-names-do-not-show-audio": "nazwy wydań nie pokazują dźwięku w języku {language}; o wyniku decyduje sprawdzony plik przy imporcie",
 	"server.mediafiles.the-name-has-no-audio-which": "w nazwie brak dźwięku w języku {language}, którego wymaga ta Odmiana",
-	"server.downloads.left-in-to-keep-seeding-remove": "Pozostawiono w {name}, aby dalej seedować (Usuwanie zablokowanych i martwych torrentów jest wyłączone)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Pozostawiono w {name}, aby dalej seedować (Usuwanie zablokowanych i martwych torrentów jest wyłączone)",
+	"server.mediafiles.dual-or-multi-audio-with-no-2": "dźwięk podwójny lub wielojęzyczny bez podanego języka; nie potwierdzono żadnego pożądanego języka"
 }
