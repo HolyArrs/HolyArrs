@@ -29,23 +29,29 @@
 
 	async function add(id: string) {
 		adding = id;
+		const form = emptyForm();
+		form.format = 'site';
+		pickSite(form, id);
+		let saved: SourceView;
 		try {
-			const form = emptyForm();
-			form.format = 'site';
-			pickSite(form, id);
-			const saved = await api.post<SourceView>('/sources', formBody(form));
-			have = [...(have ?? []), id];
-			// Tested at once, so a site that can't be reached from here says so.
+			saved = await api.post<SourceView>('/sources', formBody(form));
+		} catch (err) {
+			toasts.push(t('sources.suggest.failed'), 'fail', { body: plainMessage(err) });
+			adding = '';
+			return;
+		}
+		have = [...(have ?? []), id];
+		const title = t('settings.sources.saved', { name: saved.name });
+		// Tested at once, so a site that can't be reached from here says so.
+		try {
 			const r = await api.post<{ ok: boolean; text: string }>(`/sources/${saved.id}/test`);
-			const title = t('settings.sources.saved', { name: saved.name });
 			if (r.ok) toasts.push(title, 'ok');
 			else toasts.push(title, 'fail', { body: serverWords(r.text) });
 		} catch (err) {
-			toasts.push(t('sources.suggest.failed'), 'fail', { body: plainMessage(err) });
-		} finally {
-			adding = '';
-			await onadded();
+			toasts.push(title, 'fail', { body: plainMessage(err) });
 		}
+		adding = '';
+		await onadded();
 	}
 </script>
 
