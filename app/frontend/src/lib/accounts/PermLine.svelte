@@ -15,7 +15,7 @@
 	// The two kind switches are either/or; everything else is needed as well.
 	function listed(list: readonly Perm[]): string {
 		const words = (l: readonly Perm[], type: 'conjunction' | 'disjunction') => new Intl.ListFormat(appLocale(), { type }).format(l.map((x) => permWord[x]));
-		const kinds = list.filter((x) => x === 'auto_approve' || x === 'auto_approve_shows');
+		const kinds: readonly Perm[] = list.filter((x) => x === 'auto_approve' || x === 'auto_approve_shows');
 		if (kinds.length < 2) return words(list, 'conjunction');
 		const rest = list.filter((x) => !kinds.includes(x)).map((x) => permWord[x]);
 		return new Intl.ListFormat(appLocale(), { type: 'conjunction' }).format([...rest, words(kinds, 'disjunction')]);
