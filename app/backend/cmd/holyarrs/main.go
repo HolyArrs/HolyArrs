@@ -512,9 +512,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	bridges := &sources.BridgeService{Store: s, Vault: vault}
 	q.Handle(sources.BridgeKindCheck, bridges.HandleCheck)
 	q.ProbeSchedule(sources.BridgeKindCheck, bridges.Probe)
-	// Plex watchlists (Requests): registered here with the other kinds; the
-	// reader is set once Requests and sign-in are up, and a pass before
-	// that finds nothing to do.
+	// Plex watchlists (Requests): registered here with the other kinds; the reader
+	// is set once Requests and sign-in are up (a pass before that does nothing).
 	var watchlists atomic.Pointer[requests.Watchlists]
 	q.Handle(requests.KindPlexWatchlists, func(ctx context.Context, r *jobs.Run) error {
 		if w := watchlists.Load(); w != nil {
@@ -529,6 +528,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return false, nil, nil
 	})
+	wetrakrs := registerWetrakr(q)
 	// Subtitles: searches after imports and better copies, two schedules.
 	subs := &subtitles.Service{Store: s, Live: hub, Vault: vault}
 	subs.Register(q)
@@ -590,7 +590,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	optional(jobs.Loop{Name: "gates", Label: "Release gates", Every: time.Minute, Run: lib.GatesPass})
 	optional(jobs.Loop{Name: "omdb_scores", Label: "IMDb, Rotten Tomatoes and Metacritic scores", Every: library.OMDbEvery, Run: lib.OMDbPass})
 	optional(jobs.Loop{Name: "trakt_ratings", Label: "Trakt ratings", Every: library.TraktEvery, Run: lib.TraktPass})
-	au, err := startAuth(ctx, s, vault, c, unmapped != "")
+	au, configFile, err := startAuth(ctx, s, vault, c, unmapped != "")
 	if err != nil {
 		return authRefused(err, hold)
 	}
@@ -603,8 +603,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		stop()
 	}
 	// exitApp is the controls' whole-app restart, restart in safe mode and
-	// shut down: the server stops cleanly and main exits, so Docker's
-	// restart policy starts the app again (unless the policy is "no").
+	// shut down: the server stops cleanly and main exits, so Docker's restart policy starts the app again (unless the policy is "no").
 	var exitCode atomic.Int32
 	exitCode.Store(-1)
 	exitApp := func(how string) error {
@@ -639,7 +638,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Langs: mediaservers.TrackLanguages{Norm: subtitles.NormLanguage, Match: subtitles.LangMatches, Three: subtitles.ThreeLetter}, Trakt: ol.TraktAuth, Simkl: ol.SimklAuth}
 	reg.AlsoWait(func() { media.Stop(); media.Wait() })
 	au.SetMediaLinks(accounts.MediaLinks{Servers: media.LinkServers, Accounts: media.ServerAccounts, Linked: media.ReadWatchHistorySoon,
-		Forget: func(ctx context.Context, kind string) error { return mediaservers.RemoveKind(ctx, s, vault, kind) }, Libraries: media.AccountLibraries, Make: media.MakeAccount, Unmake: media.RemoveAccount})
+		Forget: func(ctx context.Context, kind string) error { return mediaservers.RemoveKind(ctx, s, vault, kind) }, Libraries: media.AccountLibraries, Make: media.MakeAccount, Unmake: media.RemoveAccount, Template: media.TemplateAccount, TurnOff: media.TurnOffAccount, Plex: media.PlexServers, PlexMachine: media.PlexMachine})
 	reg.AlsoWait(he.Wait)
 	if !c.SafeMode {
 		media.Watch(ctx)
@@ -652,9 +651,12 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return media.AdvancePacks(ctx, ids, dm.Advance)
 	}})
-	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory})      // removed people; history only while it is on
-	optional(jobs.Loop{Name: "owned_titles", Label: "Owned titles read", Every: 30 * time.Minute, Run: media.ReadOwned})                    // only libraries counted as owned
-	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})                           // only while the owner keeps it on
+	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory}) // removed people; history only while it is on
+	optional(jobs.Loop{Name: "plex_playback", Label: "Plex playback", Every: mediaservers.PlaybackPollInterval, Deadline: 20 * time.Second, Run: media.PollPlayback})
+	optional(jobs.Loop{Name: "owned_titles", Label: "Owned titles read", Every: 30 * time.Minute, Run: media.ReadOwned}) // only libraries counted as owned
+	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})        // only while the owner keeps it on
+	media.Art = lib
+	optional(jobs.Loop{Name: "plex_artwork", Label: "Plex posters and artwork", Every: 30 * time.Minute, Run: media.ArtworkPass})           // only while the owner keeps it on
 	optional(jobs.Loop{Name: "default_tracks", Label: "Default tracks", Every: 15 * time.Minute, Run: media.TracksPass})                    // only while the owner keeps it on
 	optional(jobs.Loop{Name: "media_favourites", Label: "Jellyfin and Emby favourites", Every: 15 * time.Minute, Run: media.FavouritePass}) // only while the owner keeps it on
 	defer sender.Wait()
@@ -685,7 +687,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		Token: au.PlexToken, ClientID: au.PlexClientID, Owner: au.PlexOwnerLink,
 		PlexTV: env(accounts.EnvPlexURL, requests.DefaultPlexTV), Community: env("HOLYARRS_PLEX_COMMUNITY_URL", requests.DefaultPlexCommunity)}
 	watchlists.Store(plexWatch)
-	requestsSvc.WatchAdd = plexWatch.Push
+	wetrakr := startWetrakr(requestsSvc, vault, version, plexWatch.Push, wetrakrs)
 	go requestsSvc.BackfillParts(context.Background())
 	requestsSvc.WatchEpisodes()
 	requestsSvc.WatchTMDBFollows()
@@ -710,10 +712,10 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })
 	a := buildHandlers(services{Plugins: pe, PluginHooks: phooks, Languages: langs, ThemePacks: packs, Bridges: bridges, Packages: pkgs, Library: lib, Lists: ol, Store: s, Queue: q, Live: hub, Metadata: md, Version: version, Auth: au, Backups: bm, Restart: restart,
-		Secrets: vault, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"), MetadataUp: metadataUp(hosted), MetadataOwnTMDB: func(ctx context.Context) bool { return hosted.OwnKey || hosted.Fallback.Ready(ctx) }, MetadataModes: hosted.Modes, MetadataTest: hosted.TestKey, MetadataEnvKey: hosted.OwnKey, ServiceTop: hosted.Service.ServiceTop, TrailerPick: func(ctx context.Context, kind, id, lang string) (string, error) {
+		Secrets: vault, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"), MetadataUp: metadataUp(hosted), MetadataOwnTMDB: func(ctx context.Context) bool { return hosted.OwnKey || hosted.Fallback.Ready(ctx) }, MetadataModes: hosted.Modes, OwnAddresses: hosted.OwnAddresses, MetadataTest: hosted.TestKey, MetadataEnvKey: hosted.OwnKey, ServiceTop: hosted.Service.ServiceTop, TrailerPick: func(ctx context.Context, kind, id, lang string) (string, error) {
 			t, err := hosted.Service.TrailerPick(ctx, kind, id, lang)
 			return t.Key, err
-		}, AnimeMap: hosted.Service.AnimeMap, ExtraArt: metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), ImageBase: hosted.Service.Base() + "/v1/img", MusicControl: hosted.Service.Control, ArtistVideos: hosted.Service.ArtistVideos, PluginDetails: phooks.PluginDetails, ExtraRatings: phooks.WithPluginRatings(metadata.ModeRatings(hosted.Modes, hosted.Service.Ratings, own.Ratings)), CountryCount: hosted.Gate.SetCountryCount, WikiTitle: hosted.Service.WikiTitle, WikiPerson: hosted.Service.WikiPerson, AwardWinners: hosted.Service.AwardWinners, Alerts: sender, Asks: requestsSvc, Watchlists: plexWatch, Search: sr, Downloads: dm, DLSync: dls, Health: he, Updates: uc, Media: media, Cleanup: cleanup, Subtitles: subs, States: reg, SafeMode: c.SafeMode, Parts: pc, ExitApp: exitApp, Mover: mover,
+		}, AnimeMap: hosted.Service.AnimeMap, ExtraArt: metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), ImageBase: hosted.Service.Base() + "/v1/img", MusicControl: hosted.Service.Control, ArtistVideos: hosted.Service.ArtistVideos, PluginDetails: phooks.PluginDetails, ExtraRatings: phooks.WithPluginRatings(metadata.ModeRatings(hosted.Modes, hosted.Service.Ratings, own.Ratings)), CountryCount: hosted.Gate.SetCountryCount, WikiTitle: hosted.Service.WikiTitle, WikiPerson: hosted.Service.WikiPerson, AwardWinners: hosted.Service.AwardWinners, Alerts: sender, Asks: requestsSvc, Watchlists: plexWatch, Wetrakr: wetrakr, Search: sr, Downloads: dm, DLSync: dls, Health: he, Updates: uc, Media: media, Cleanup: cleanup, Subtitles: subs, States: reg, SafeMode: c.SafeMode, Parts: pc, ExitApp: exitApp, Mover: mover,
 		Log: applogs, ConfigDir: c.ConfigDir, SavePath: c.SavePath, URLBase: c.URLBase, Deps: musicSources})
 	// "Count this install" rides on every request to the metadata server.
 	a.ApplyCountryCount(ctx)
@@ -747,7 +749,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// The first start of a new version brings the language packs up to date
 	// before the app opens, so people keep seeing their language.
 	keepLanguages(ctx, langs, func() []string { return accounts.AccountLanguages(ctx, s.Read()) })
-	swap.set(routes(a, c))
+	swap.set(configured(ctx, routes(a, c), a, au, s, configFile))
 	logs.Alwaysf("holyarrs %s: config %s, listening on %s%s", version, c.ConfigDir, ln.Addr(), c.URLBase)
 	if o.ready != nil {
 		o.ready(reg, ln.Addr().String())

@@ -63,6 +63,7 @@
 	let keep = $state(true);
 	let searchOnAdd = $state(false);
 	let choose = $state(false);
+	let upgrade = $state(false);
 	// A second Version, such as 4K, next to the main one.
 	let more = $state(false);
 	// Still the saved default's second Version: the add then leaves it to the server, which also handles a 4K main copy.
@@ -101,9 +102,10 @@
 	const showRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('show')));
 
 	/** Shows the dialog for one looked-up show. */
-	export async function open(s: LookupShow, opts: { choose?: boolean } = {}) {
+	export async function open(s: LookupShow, opts: { choose?: boolean; upgrade?: boolean } = {}) {
 		const mine = ++opens;
 		choose = !!opts.choose;
+		upgrade = !!opts.upgrade;
 		follow = true;
 		tags = [];
 		picked = s;
@@ -122,8 +124,8 @@
 		folderId = start.folderId;
 		rulesId = start.rulesId;
 		keep = start.keep;
-		searchOnAdd = choose ? false : start.searchOnAdd;
-		seasons = defaults?.season_choice ?? 'all';
+		searchOnAdd = choose ? false : upgrade || start.searchOnAdd;
+		seasons = upgrade ? 'all' : (defaults?.season_choice ?? 'all');
 		newSeasons = defaults?.new_seasons ?? 'all';
 		order = defaults?.episode_order ?? 'aired';
 		source = s.source || defaults?.details_source || 'tmdb';
@@ -224,6 +226,7 @@
 				library_folder_id: folderToSend(fid),
 				pick_rules_id: rulesId,
 				keep_up_to_date: forLater ? false : keep,
+				upgrade_over_server: upgrade,
 				search_on_add: choose || forLater ? false : searchOnAdd,
 				...(pick ? { season_numbers: chosen } : { seasons }),
 				new_seasons: seasons === 'pilot' ? 'none' : seasons === 'future' ? 'all' : newSeasons,
@@ -232,7 +235,7 @@
 				more_versions: asDefault ? undefined : !more ? [] : [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }],
 				tags
 			}), folderId, byPlace);
-			if (!choose && !forLater) void saveSearchChoice('show', searchOnAdd);
+			if (!choose && !forLater && !upgrade) void saveSearchChoice('show', searchOnAdd);
 			(sheetOpen = false);
 			onadded(picked, r.title, choose);
 		} catch (err) {
@@ -290,13 +293,13 @@
 					<label for="show-tags">{t('requests.add.tags')}</label>
 					<TagInput id="show-tags" bind:value={tags} testid="show-tags" />
 				</div>
-				<div class="field">
+				{#if upgrade}<p class="hint" data-testid="upgrade-hint">{t('requests.addShow.upgradeHint')}</p>{:else}<div class="field">
 					<label for="show-seasons">{t('requests.addShow.seasons')}</label>
 					<select id="show-seasons" class="input" bind:value={seasons}>
 						{#each choices as [v, l] (v)}{#if v !== 'pick' || rows.length}<option value={v}>{l}</option>{/if}{/each}
 					</select>
 					<span class="hint">{choices.find(([v]) => v === seasons)?.[2]}</span>
-				</div>
+				</div>{/if}
 				{#if seasons === 'pick'}
 					<fieldset class="seasons" data-testid="add-seasons">
 						<legend class="sr-only">{t('requests.addShow.pickSeasons')}</legend>
@@ -313,7 +316,7 @@
 						{/each}
 					</fieldset>
 				{/if}
-				<div class="field">
+				{#if !upgrade}<div class="field">
 					<label for="show-new">{t('requests.addShow.newSeasons')}</label>
 					<select id="show-new" class="input" value={seasons === 'pilot' ? 'none' : newSeasons} onchange={(e) => newSeasons = e.currentTarget.value} disabled={seasons === 'future' || seasons === 'pilot'}>
 						<option value="all">{t('requests.addShow.newKeep')}</option>
@@ -327,7 +330,7 @@
 						{#each episodeOrders as [v, l] (v)}<option value={v}>{l}</option>{/each}
 					</select>
 					<span class="hint">{episodeOrders.find(([v]) => v === order)?.[2]}</span>
-				</div>
+				</div>{/if}
 				<div class="field">
 					<label for="show-source">{t('requests.addShow.source')}</label>
 					<select id="show-source" class="input" bind:value={source}>
@@ -335,10 +338,10 @@
 					</select>
 					<span class="hint">{t('requests.addShow.sourceHint')}</span>
 				</div>
-				<label class="checkline">
+				{#if !upgrade}<label class="checkline">
 					<input type="checkbox" bind:checked={keep} />
 					<span><b>{t('requests.add.keep')}</b><br /><span class="hint">{t('requests.addShow.keepHint')}</span></span>
-				</label>
+				</label>{/if}
 				{#if !choose}<label class="checkline">
 					<input type="checkbox" bind:checked={searchOnAdd} />
 					<span><b>{t('requests.add.search')}</b><br /><span class="hint">{t('requests.addShow.searchHint')}</span></span>
@@ -381,7 +384,7 @@
 	{/if}
 	{#snippet footer()}
 				<Button variant="plain" onclick={() => (sheetOpen = false)}>{t('requests.add.cancel')}</Button>
-				{#if !choose}<Button variant="secondary" type="submit" form="add-show-title" data-testid="add-later" title={t('requests.add.laterHint')} disabled={noFolder || !ready} busy={adding && later} onclick={() => (later = true)}>{t('requests.add.later')}</Button>{/if}
+				{#if !choose && !upgrade}<Button variant="secondary" type="submit" form="add-show-title" data-testid="add-later" title={t('requests.add.laterHint')} disabled={noFolder || !ready} busy={adding && later} onclick={() => (later = true)}>{t('requests.add.later')}</Button>{/if}
 		<Button variant="primary" type="submit" form="add-show-title" disabled={noFolder || !ready || (seasons === 'pick' && chosen.length === 0)} busy={adding}>{choose ? t('requests.add.submitChoose') : seasons !== 'pick' ? t('requests.add.submit') : chosen.length ? t('requests.add.title', { name: seasonWords(chosen) }) : t('requests.addShow.pickOne')}</Button>
 	{/snippet}
 </Sheet>

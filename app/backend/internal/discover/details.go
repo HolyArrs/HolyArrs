@@ -412,6 +412,13 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 		}
 		quality = QualityWord(res.Int64)
 	}
+	var held *serverCopyView
+	if head.TitleID == 0 && len(head.OwnedOn) > 0 {
+		if held, err = h.serverCopy(r.Context(), kind, id); err != nil {
+			webserver.Internal(w, "discover", err)
+			return
+		}
+	}
 	hidden, hides, err := h.titleHides(r, e.Details.DiscoverItem)
 	if err != nil {
 		webserver.Internal(w, "discover", err)
@@ -430,10 +437,11 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 		InLibrary  bool                    `json:"in_library"`
 		TitleID    int64                   `json:"title_id,omitempty"`
 		OwnedOn    []string                `json:"owned_on,omitempty"`
+		ServerCopy *serverCopyView         `json:"server_copy,omitempty"`
 		Ask        *requests.AskBrief      `json:"ask"`
 		NeverAdd   bool                    `json:"never_add"`
 		Partial    bool                    `json:"partial,omitempty"`
-	}{Details: det, Hidden: hidden, Hides: hides, Quality: quality, Streaming: streaming, Collection: coll, Similar: similar, InLibrary: head.InLibrary, TitleID: head.TitleID, OwnedOn: head.OwnedOn, Ask: head.Ask, NeverAdd: never, Partial: fromPlugin})
+	}{Details: det, Hidden: hidden, Hides: hides, Quality: quality, Streaming: streaming, Collection: coll, Similar: similar, InLibrary: head.InLibrary, TitleID: head.TitleID, OwnedOn: head.OwnedOn, ServerCopy: held, Ask: head.Ask, NeverAdd: never, Partial: fromPlugin})
 }
 
 // rowCardArt gives a title page row its card pictures and logos from the

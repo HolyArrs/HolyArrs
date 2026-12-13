@@ -21,6 +21,7 @@ DELETE /api/v1/languages/{code} delete
 DELETE /api/v1/library-folders/{id} delete
 DELETE /api/v1/library/cleanup-rules/{id} delete
 DELETE /api/v1/media-servers/{id} delete
+DELETE /api/v1/media-servers/{id}/playback admin
 DELETE /api/v1/metadata/album/{mbid}/follow delete
 DELETE /api/v1/metadata/movie/{tmdb_id}/follow delete
 DELETE /api/v1/metadata/show/{tmdb_id}/follow delete
@@ -194,6 +195,8 @@ GET /api/v1/mcp see
 GET /api/v1/media-servers see
 GET /api/v1/media-servers/watch-links see
 GET /api/v1/media-servers/{id}/libraries see
+GET /api/v1/media-servers/{id}/playback admin
+GET /api/v1/media-servers/{id}/playback/{play}/poster admin
 GET /api/v1/messages see
 GET /api/v1/metadata/album/{mbid}/follow see
 GET /api/v1/metadata/health see
@@ -363,6 +366,7 @@ GET /api/v1/users admin
 GET /api/v1/users/invite-media admin
 GET /api/v1/users/invites admin
 GET /api/v1/users/media-accounts admin
+GET /api/v1/users/{id}/invite-accounts admin
 GET /api/v1/users/{id}/app-tokens admin
 GET /api/v1/users/{id}/avatar admin
 GET /api/v1/users/{id}/sessions admin
@@ -770,6 +774,7 @@ PUT /api/v1/library/cleanup-rules/{id} settings
 PUT /api/v1/media-servers/{id} settings
 PUT /api/v1/media-servers/{id}/libraries settings
 PUT /api/v1/media-servers/{id}/owned settings
+PUT /api/v1/media-servers/{id}/playback admin
 PUT /api/v1/metadata/album/{mbid}/follow add
 PUT /api/v1/metadata/movie/{tmdb_id}/follow add
 PUT /api/v1/metadata/show/{tmdb_id}/follow add
@@ -844,6 +849,7 @@ PUT /api/v1/titles/{id}/leftovers/{fid} add
 PUT /api/v1/titles/{id}/seasons/{number} add
 PUT /api/v1/titles/{id}/subtitle-wish add
 PUT /api/v1/titles/{id}/versions/{vid} add
+PUT /api/v1/titles/{id}/watched add
 PUT /api/v1/users/new-people admin
 PUT /api/v1/users/{id} admin
 PUT /api/v1/users/{id}/media-link admin

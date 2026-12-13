@@ -147,6 +147,12 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if opt.Specials != nil {
 		defs.KeepSpecials = *opt.Specials
 	}
+	if opt.UpgradeOverServer {
+		// Only what the server holds is replaced, matched by season and
+		// episode in the aired order servers number by.
+		opt.Seasons, opt.KeepUpToDate = library.SeasonsAll, nil
+		opt.NewSeasons, opt.EpisodeOrder = "none", library.OrderAired
+	}
 	if opt.Seasons == "" {
 		opt.Seasons = defs.SeasonChoice
 	}
@@ -265,6 +271,12 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 			}
 		}
 	}
+	var copies map[[2]int]mediafiles.ServerCopy
+	if opt.UpgradeOverServer {
+		if copies, err = mediafiles.ServerCopies(ctx, db, "show", sh.IDs); err != nil {
+			return 0, 0, err
+		}
+	}
 	now := s.Clock()
 	var t mediafiles.Title
 	var sync ShowSync
@@ -365,6 +377,19 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 				if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?)", ts, who, t.ID, n); err != nil {
 					return err
 				}
+			}
+		}
+		if opt.UpgradeOverServer {
+			if err := mediafiles.SetUpgradeOverServer(tx, t.ID); err != nil {
+				return err
+			}
+			var rules mediafiles.PickRules
+			if err := database.Get(ctx, tx, "pick_rules", prID, &rules); err != nil {
+				return err
+			}
+			opt.KeepEpisode = func(season, episode int, _ *time.Time) bool {
+				c, ok := copies[[2]int{season, episode}]
+				return ok && !c.GoodEnough(t, rules.Body)
 			}
 		}
 		if keep && opt.KeepEpisode != nil {
