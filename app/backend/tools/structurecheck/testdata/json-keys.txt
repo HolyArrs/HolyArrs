@@ -291,6 +291,7 @@ avg_ms_24h
 awards
 azp
 back
+back_total
 backdrop
 backdrop_path
 backdrops
@@ -657,6 +658,7 @@ email
 emby
 emoji
 emptied
+empty
 enable_torrent
 enable_usenet
 enabled
@@ -804,6 +806,7 @@ flatrate
 folder
 folderName
 folderPath
+folder_empty
 folder_from
 folder_id
 folder_kept
@@ -884,6 +887,8 @@ gid
 glass
 glow
 go
+gone
+gone_total
 good_enough
 good_enough_at
 good_enough_changes
@@ -1451,6 +1456,7 @@ no_caps
 no_downloader
 no_file_lock
 no_file_lock_asked
+no_files
 no_formats
 no_hardlink
 no_language_languages
@@ -2289,7 +2295,9 @@ title_kind
 title_language
 title_layer
 title_name
+title_original
 titles
+titles_total
 tls
 tmdb
 tmdbId

@@ -61,6 +61,7 @@ export { default as StreamingCleanup } from './StreamingCleanup.svelte';
 export { default as ImportList } from './ImportList.svelte';
 export { default as ImportToolbar } from './ImportToolbar.svelte';
 export { default as TidyFolders } from './TidyFolders.svelte';
+export { default as FileCheck } from './FileCheck.svelte';
 export { default as LibraryDialogs } from './LibraryDialogs.svelte';
 export { default as LibraryList } from './LibraryList.svelte';
 export { default as LibraryPoster } from './LibraryPoster.svelte';

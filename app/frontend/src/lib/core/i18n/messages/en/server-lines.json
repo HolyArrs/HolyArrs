@@ -2801,5 +2801,6 @@
 	"server.importer.a-sample-not-the-full-video": "a sample, not the full video",
 	"server.importer.a-sample-not-the-full-video-2": "a sample, not the full video (it plays {n} minutes)",
 	"server.importer.a-sample-not-the-full-video-3": "a sample, not the full video (it plays {n} seconds)",
-	"server.importer.holds": "holds {names}"
+	"server.importer.holds": "holds {names}",
+	"server.library.send-missing-file-id-present-file": "send {\"missing\": [<file id>, ...], \"present\": [<file id>, ...]}"
 }
