@@ -3,6 +3,8 @@
 export interface Person {
 	name: string;
 	avatar: string | null;
+	/** The install's owner: drawn in the middle of the Users card. */
+	owner?: boolean;
 }
 
 interface Brief {

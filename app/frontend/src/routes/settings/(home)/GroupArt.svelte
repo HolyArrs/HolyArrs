@@ -6,9 +6,29 @@
 	import jellyfin from 'simple-icons/icons/jellyfin.svg?raw';
 	import emby from 'simple-icons/icons/emby.svg?raw';
 	import discord from 'simple-icons/icons/discord.svg?raw';
+	import telegram from 'simple-icons/icons/telegram.svg?raw';
+	import Icon from '#lib/ui/Icon.svelte';
 	import { to } from '#lib/core/paths.ts';
+	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
-	let { group, posters = [], people = [] }: { group: string; posters?: string[]; people?: Person[] } = $props();
+	let { group, posters = [], people = [], waiting = 0 }: { group: string; posters?: string[]; people?: Person[]; waiting?: number } = $props();
+
+	// The loops run only while the card is on screen and the tab is in front (and never under reduced motion: the CSS holds the last frame).
+	function playWhenSeen(node: HTMLElement) {
+		let seen = false;
+		const set = () => node.toggleAttribute('data-paused', !seen || document.hidden);
+		const io = new IntersectionObserver(([e]) => {
+			seen = e.isIntersecting;
+			set();
+		});
+		io.observe(node);
+		document.addEventListener('visibilitychange', set);
+		set();
+		return () => {
+			io.disconnect();
+			document.removeEventListener('visibilitychange', set);
+		};
+	}
 
 	const d = (svg: string) => / d="([^"]+)"/.exec(svg)?.[1] ?? '';
 	const LOGOS = [
@@ -22,7 +42,17 @@
 	// Library: a tilted poster wall (twelve slots, repeated when the Library is small).
 	const shelfP = $derived(posters.length >= 3 ? Array.from({ length: 12 }, (_, i) => posters[i % posters.length]) : []);
 	const rel = $derived(posters.length >= 3 ? [posters[(posters.length > 7 ? 7 : 2) % posters.length], posters[(posters.length > 3 ? 3 : 1) % posters.length], posters[(posters.length > 4 ? 4 : 0) % posters.length]] : []);
-	const crowd = $derived(people.length >= 2 ? people.slice(0, 5) : []);
+	// The owner sits in the middle (or you, when the owner is not known), the others around.
+	const crowd = $derived([...people].sort((a, b) => Number(!!b.owner) - Number(!!a.owner)).slice(0, 5));
+	// Quality: four labels shuffling through a stack, the front one checked.
+	const BADGES = ['4K', 'HDR', '1080p', '720p'];
+	// Alerts: four messages dropping in one after another.
+	const ALERTS = [
+		{ k: 'discord', color: '#5865F2', path: d(discord) },
+		{ k: 'mail', color: '', path: '' },
+		{ k: 'telegram', color: '#26A5E4', path: d(telegram) },
+		{ k: 'bell', color: '', path: '' }
+	];
 	const more = $derived(people.length - crowd.length);
 
 	// Line art pieces.
@@ -40,7 +70,7 @@
 	const pplLine = bust(66, 96, 26) + bust(254, 90, 26) + bust(160, 106, 34, true) + `<path class="fa dash" d="M-20 206H340"/>`;
 </script>
 
-<span class="sx-art" data-g={group} aria-hidden="true">
+<span class="sx-art" data-g={group} aria-hidden="true" {@attach playWhenSeen}>
 	{#if group === 'library'}
 		{#if shelfP.length}
 			<span class="shelf">{#each shelfP as src, i (i)}<img {src} alt="" decoding="async" />{/each}</span>
@@ -60,17 +90,34 @@
 		{/if}
 	{:else if group === 'users'}
 		{#if crowd.length}
-			<span class="ppl">
+			<span class="ppl" data-n={crowd.length}>
 				{#each crowd as p, i (p.name + i)}
-					<span class="p" style="--bg: {TINTS[i % 4]}; z-index: {10 - i}" class:me={i === 0}>
-						<span class="av">{#if p.avatar}<img src={coverFor(p.avatar, 160).src} alt="" decoding="async" />{:else}{initials(p.name)}{/if}</span><span class="nm">{p.name}</span>
+					<span class="p" style="--bg: {TINTS[i % 4]}; --k: {i}; z-index: {10 - i}" class:me={i === 0}>
+						<span class="sp"><span class="av">{#if p.avatar}<img src={coverFor(p.avatar, 160).src} alt="" decoding="async" />{:else}{initials(p.name)}{/if}</span></span>
+						{#if i === 0}<span class="lock"><Icon name="key" size={14} stroke={2} /></span>{/if}
+						{#if i === Math.min(1, crowd.length - 1) && waiting > 0}<span class="wait" class:solo={crowd.length === 1}>{t('frame.nav.waiting', { n: waiting })}</span>{/if}
 					</span>
 				{/each}
-				{#if more > 0}<span class="p more"><span class="av">+{more}</span></span>{/if}
+				{#if more > 0}<span class="p more" style="--k: 5"><span class="sp"><span class="av">+{more}</span></span></span>{/if}
 			</span>
 		{:else}
 			<svg class="la" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice">{@html pplLine}</svg>
 		{/if}
+	{:else if group === 'quality'}
+		<span class="qual">
+			{#each BADGES as b, i (b)}
+				<span class="bd" style="--k: {i}"><span class="tx" data-t={b}></span><span class="on"><span class="tx" data-t={b}></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span></span>
+			{/each}
+		</span>
+	{:else if group === 'notifications'}
+		<span class="ntf">
+			{#each ALERTS as a, i (a.k)}
+				<span class="nb" style="--k: {i}">
+					<span class="ic" class:own={!a.path}>{#if a.path}<svg viewBox="0 0 24 24"><path fill={a.color} d={a.path} /></svg>{:else}<Icon name={a.k === 'mail' ? 'mail' : 'bell'} size={16} stroke={1.8} />{/if}</span>
+					<span class="ln"><i></i><i></i></span>
+				</span>
+			{/each}
+		</span>
 	{:else if group === 'connections'}
 		<span class="apps">
 			<svg class="cab" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 C40 38 28 30 20 26M50 50 C60 38 72 30 80 26M50 50 C40 62 28 70 20 74M50 50 C60 62 72 70 80 74" /></svg>
@@ -147,7 +194,6 @@
 	.ppl .av img { width: 100%; height: 100%; object-fit: cover; }
 	.ppl .me .av { box-shadow: 0 0 0 2px var(--accent), 0 4px 14px var(--art-shadow); }
 	.ppl .more .av { background: var(--surface-2); color: var(--text); font-size: calc(var(--s) * 0.3); }
-	.ppl .nm { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font: 500 12px/1.2 var(--font-ui); }
 
 	.ppl { --s: min(54cqh, 38cqw); --o: min(32cqh, 26cqw); }
 	.ppl .p { left: 50%; top: 47%; transform: translate(-50%, -50%); }
@@ -157,7 +203,6 @@
 	.ppl .p:nth-child(4) { left: calc(50% - var(--o) * 1.15); top: calc(47% + var(--o) * 0.75); }
 	.ppl .p:nth-child(5), .ppl .more { left: calc(50% + var(--o) * 1.2); top: calc(47% + var(--o) * 0.7); }
 	.ppl .p:nth-child(5) ~ .more { display: none; }
-	.ppl .nm { display: none; }
 
 	@keyframes sweep { to { transform: translateX(100%); } }
 
@@ -179,6 +224,68 @@
 	.srv .pulse .base { stroke: var(--line-strong, var(--line)); stroke-dasharray: none; animation: none; stroke-width: 1.2; }
 	@keyframes pulse { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
 
+	/* People drift: each circle bobs on its own slow loop (different lengths, so they never line up), and spreads out a little when the card is hovered. */
+	.ppl .sp { display: block; transition: transform 420ms var(--ease-out); }
+	.ppl .av { animation: bob calc(5.2s + var(--k, 0) * 0.7s) ease-in-out calc(var(--k, 0) * -1.3s) infinite alternate; }
+	.ppl .me .av { animation-duration: 6.4s; }
+	@keyframes bob { from { transform: translate(0, -3%); } to { transform: translate(2%, 4%); } }
+	@media (hover: hover) and (pointer: fine) {
+		:global(.sx-card:hover) .ppl .p:nth-child(2) .sp { transform: translate(-10%, -8%); }
+		:global(.sx-card:hover) .ppl .p:nth-child(3) .sp { transform: translate(10%, -8%); }
+		:global(.sx-card:hover) .ppl .p:nth-child(4) .sp { transform: translate(-10%, 8%); }
+		:global(.sx-card:hover) .ppl .p:nth-child(5) .sp, :global(.sx-card:hover) .ppl .more .sp { transform: translate(10%, 8%); }
+	}
+	/* Sign-in: a small key on the middle circle with a soft ring breathing out of it. */
+	.ppl .lock { position: absolute; right: calc(var(--s) * -0.04); bottom: calc(var(--s) * 0.02); display: grid; place-items: center; width: max(24px, calc(var(--s) * 0.3)); aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: #fff; border: 2px solid var(--occl); z-index: 2; }
+	.ppl .lock::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: ring 3.2s var(--ease-out) 1.2s infinite; }
+	@keyframes ring { 0% { opacity: 0.7; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.9); } }
+	/* "N waiting" pops on one circle a beat after the card lands, then stays. */
+	.ppl .wait { position: absolute; left: 55%; bottom: 72%; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11px/1.2 var(--font-ui); white-space: nowrap; box-shadow: 0 4px 12px var(--art-shadow); z-index: 3; transform-origin: 0 100%; animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(900ms + var(--i, 0) * 50ms) backwards; }
+	.ppl .wait.solo { left: 60%; bottom: 80%; }
+	@keyframes pop { from { opacity: 0; transform: scale(0.6) translateY(6px); } }
+	.ppl[data-n='1'] .p { top: 50%; }
+
+	/* Quality: labels in a stack; every 2 s the front one slides off and joins the back, the next comes forward and gets the red check. */
+	.qual { --h: min(17cqh, 12cqw); --step: calc(var(--h) * 1.18); }
+	.qual .bd { position: absolute; left: 50%; bottom: 14cqh; width: min(56cqw, calc(var(--h) * 4.4)); height: var(--h); margin-left: calc(min(56cqw, calc(var(--h) * 4.4)) / -2); border-radius: calc(var(--h) * 0.3); background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 3cqh var(--art-shadow); transform-origin: 50% 100%; animation: q-cycle 8s var(--ease-in-out, ease-in-out) calc(var(--k) * -2s) infinite; }
+	.qual .tx { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-muted); font: 700 calc(var(--h) * 0.46) / 1 var(--font-display, var(--font-ui)); letter-spacing: 0.02em; }
+	/* The labels are drawn, not text: the card is a picture, so checkers and readers skip them. */
+	.qual .tx::before { content: attr(data-t); }
+	.qual .on { position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface-1)); opacity: 0; animation: q-on 8s linear calc(var(--k) * -2s) infinite; }
+	.qual .on .tx { color: var(--text); }
+	.qual .on svg { position: absolute; right: calc(var(--h) * 0.3); top: 50%; width: calc(var(--h) * 0.5); height: calc(var(--h) * 0.5); margin-top: calc(var(--h) * -0.25); fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+	/* Slots: 0 front (bottom), 1-3 further up and smaller. Each quarter of the loop is one slot. */
+	@keyframes q-cycle {
+		0%, 19% { transform: translateY(0) scale(1); opacity: 1; }
+		24% { transform: translateY(40%) scale(0.96); opacity: 0; }
+		25% { transform: translateY(calc(var(--step) * -3)) scale(0.8); opacity: 0; }
+		30%, 44% { transform: translateY(calc(var(--step) * -3)) scale(0.8); opacity: 0.35; }
+		50%, 69% { transform: translateY(calc(var(--step) * -2)) scale(0.86); opacity: 0.6; }
+		75%, 94% { transform: translateY(calc(var(--step) * -1)) scale(0.93); opacity: 0.85; }
+		100% { transform: translateY(0) scale(1); opacity: 1; }
+	}
+	@keyframes q-on { 0%, 2% { opacity: 0; } 5%, 18% { opacity: 1; } 21%, 100% { opacity: 0; } }
+
+	/* Notifications: alerts drop in at the top, the older ones step down, the oldest fades out. */
+	.ntf { --h: min(22cqh, 16cqw); --step: calc(var(--h) + 2.5cqh); }
+	.ntf .nb { position: absolute; left: 8cqw; right: 8cqw; top: 8cqh; height: var(--h); display: flex; align-items: center; gap: 3cqw; padding: 0 3cqw; border-radius: calc(var(--h) * 0.32); background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 3cqh var(--art-shadow); animation: n-cycle 10s var(--ease-out) calc(var(--k) * -2.5s) infinite; }
+	.ntf .ic { flex: none; display: grid; place-items: center; width: calc(var(--h) * 0.62); aspect-ratio: 1; border-radius: 28%; background: var(--surface-2); }
+	.ntf .ic svg { width: 62%; height: 62%; }
+	.ntf .ic.own { color: var(--accent); }
+	.ntf .ln { flex: 1; display: flex; flex-direction: column; gap: calc(var(--h) * 0.14); min-width: 0; }
+	.ntf .ln i { display: block; height: max(4px, calc(var(--h) * 0.12)); border-radius: 99px; background: var(--line-strong, var(--line)); }
+	.ntf .ln i:nth-child(2) { width: 58%; background: var(--line); }
+	@keyframes n-cycle {
+		0% { transform: translateY(-70%) scale(0.96); opacity: 0; }
+		5%, 25% { transform: translateY(0) scale(1); opacity: 1; }
+		30%, 50% { transform: translateY(var(--step)) scale(1); opacity: 0.85; }
+		55%, 75% { transform: translateY(calc(var(--step) * 2)) scale(1); opacity: 0.6; }
+		80%, 100% { transform: translateY(calc(var(--step) * 2.4)) scale(0.97); opacity: 0; }
+	}
+
+	/* Off screen or in a background tab: every loop in the card holds still. */
+	:global(.sx-art[data-paused] *), :global(.sx-art[data-paused] *::before), :global(.sx-art[data-paused] *::after) { animation-play-state: paused !important; }
+
 	/* Line art fallback: one weight, one red. */
 	.la { fill: none; stroke: var(--ln); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 	.la :global(*) { vector-effect: non-scaling-stroke; }
@@ -191,6 +298,13 @@
 	@container (orientation: portrait) { .la.w { display: none; } .la.t { display: block; } }
 
 	@media (prefers-reduced-motion: reduce) {
-		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run) { animation: none; }
+		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .av, .ppl .lock::after, .ppl .wait, .qual .bd, .qual .on, .ntf .nb { animation: none; }
+		.ppl .sp { transition: none; }
+		:global(.sx-card:hover) .ppl .sp { transform: none !important; }
+		/* The still frame: 4K checked in front, the rest stacked behind; three alerts in their rows, the fourth hidden. */
+		.qual .bd { transform: translateY(calc(var(--step) * -1 * var(--k))) scale(calc(1 - var(--k) * 0.07)); opacity: calc(1 - var(--k) * 0.22); }
+		.qual .bd:first-child .on { opacity: 1; }
+		.ntf .nb { transform: translateY(calc(var(--step) * var(--k))); opacity: calc(1 - var(--k) * 0.18); }
+		.ntf .nb:last-child { opacity: 0; }
 	}
 </style>

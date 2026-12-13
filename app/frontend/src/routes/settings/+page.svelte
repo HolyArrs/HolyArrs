@@ -9,6 +9,7 @@
 	import { entryLabel, inMaintenance, pageWords, resultKey, searchSettings, settingIndex, type SettingEntry } from './(home)/settings-search.ts';
 	import GroupArt from './(home)/GroupArt.svelte';
 	import { homeArt } from './(home)/art.svelte.ts';
+	import { inbox } from '#lib/core/inbox.svelte.ts';
 	import { cancelOpen, push, settingsNav, zoomBack, zoomOpen, clearFlight } from './(home)/zoom.ts';
 	import { partsNow, offPartName } from '#lib/mediafiles/index.ts';
 	import { settingsNow, groupState, stateWords, type GroupState } from '#lib/alerts/index.ts';
@@ -23,7 +24,7 @@
 	const sections = $derived(visible(all, session.can).filter((section) => !offPartName(partsNow.answer, section.href)));
 	const groups = $derived(grouped(sections).filter((g) => g.group.id !== 'profile'));
 	// The drawings were made for the first five groups; the newer sections borrow the nearest one.
-	const ART: Record<string, string> = { libraries: 'library', downloads: 'downloads', access: 'users', apps: 'connections', system: 'system' };
+	const ART: Record<string, string> = { libraries: 'library', downloads: 'downloads', access: 'users', apps: 'connections', system: 'system', quality: 'quality', notifications: 'notifications' };
 	// Logs live on the Status page now; searching for them still finds them there.
 	const open = $derived(new Set([...sections.map((s) => s.href), ...groups.map((g) => groupPath(g.group.id)), ...(session.can('users') ? ['/settings/logs'] : [])]));
 	const sectionOf = (href: string) => all.find((s) => s.href === href);
@@ -153,7 +154,7 @@
 							<span class="pp" id="line-{group.id}">{group.line}</span>
 						</span>
 						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state)}" data-testid="group-status">{stateWords(gs)}</span>{/if}
-						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} people={homeArt.people} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} stroke={1.4} /></span>{/if}
+						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} people={homeArt.people} waiting={inbox.waiting} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} stroke={1.4} /></span>{/if}
 					</span>
 				</a>
 			{/each}
