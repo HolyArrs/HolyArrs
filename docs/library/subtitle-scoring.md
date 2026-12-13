@@ -24,10 +24,15 @@ A lower mark takes looser matches, which are more often out of time. A higher ma
 Each subtitle gets 0 to 100 points for:
 
 - the right name and year, and for an episode the right season and episode,
-- the same release group, source, resolution, video codec, audio and edition as your file,
+- the same release group, source, resolution and edition as your file,
 - the hearing-impaired and forced choice you asked for,
-- a trusted uploader,
-- a frame rate hint, worth 1 point. HolyArrs does not measure your video's frame rate, so this rarely adds anything.
+- the same frame rate as your video. Many sites do not say, and then it gets half of these points.
+
+Source and edition count most after the release group, since they decide the timing. The video and audio codec do not count, so a transcoded copy is scored like the original release name.
+
+A subtitle a site finds by your video file's own hash (OpenSubtitles.com, NapiProjekt, Napisy24) was made for that exact file, so it counts as matching all the release details.
+
+The score lines tell you whether a detail matches, does not match, or is unknown because one side does not say.
 
 A subtitle for another title, year, season or episode scores 0.
 

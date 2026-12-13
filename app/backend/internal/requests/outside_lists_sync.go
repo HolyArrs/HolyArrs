@@ -280,6 +280,9 @@ func (s *OutsideLists) addOne(ctx context.Context, l domain.OutsideList, e entry
 	if l.PickRulesID != nil {
 		opt.PickRulesID = *l.PickRulesID
 	}
+	if opt.Copies, err = s.listCopies(ctx, l); err != nil {
+		return "failed", "", err
+	}
 	_, _, err = s.Library.Add(ctx, m, opt, by)
 	var dup *library.AlreadyAddedError
 	switch {
@@ -291,6 +294,29 @@ func (s *OutsideLists) addOne(ctx context.Context, l domain.OutsideList, e entry
 		return "never_add", "", nil
 	}
 	return "failed", "", err
+}
+
+// listCopies is the copy choice of what a list adds: the Movies and TV
+// defaults under the list's own.
+func (s *OutsideLists) listCopies(ctx context.Context, l domain.OutsideList) (*library.Copies, error) {
+	db := s.Store.Read()
+	c, err := library.DefaultCopies(ctx, db, l.TitleKind)
+	if err != nil {
+		return nil, err
+	}
+	switch l.FourK {
+	case FourKOff:
+		c.FourK = false
+	case FourKOn:
+		c.FourK = true
+		if library.UsableDefault(ctx, db, "library_folders", l.TitleKind, l.FourKLibraryFolderID) {
+			c.FourKFolder = l.FourKLibraryFolderID
+		}
+		if library.UsableDefault(ctx, db, "pick_rules", l.TitleKind, l.FourKPickRulesID) {
+			c.FourKRules = l.FourKPickRulesID
+		}
+	}
+	return &c, nil
 }
 
 // addShow adds one list show unless it is already in the Library or on the
@@ -345,6 +371,9 @@ func (s *OutsideLists) addShow(ctx context.Context, l domain.OutsideList, e entr
 	}
 	if l.PickRulesID != nil {
 		opt.PickRulesID = *l.PickRulesID
+	}
+	if opt.Copies, err = s.listCopies(ctx, l); err != nil {
+		return "failed", "", err
 	}
 	id, _, err := shows.New(s.Library).AddShow(ctx, lookup, opt, by)
 	var dup *shows.ShowAlreadyAddedError

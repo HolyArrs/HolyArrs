@@ -1,4 +1,5 @@
 {
+	"settings.libraryFolders.checkFiles": "Check files against disk in {path}",
 	"settings.libraryFolders.shows": "Shows",
 	"settings.libraryFolders.music": "Music",
 	"settings.libraryFolders.movies": "Movies",
@@ -82,5 +83,18 @@
 	"settings.libraryFolders.handsOffHint": "No Library folder needed. Nothing is imported, renamed, moved or deleted, and Subtitles is off. Turning it off moves nothing.",
 	"settings.libraryFolders.handsOffOn": "Hands-off mode is on",
 	"settings.libraryFolders.handsOffOff": "Hands-off mode is off",
-	"settings.libraryFolders.handsOffFailed": "Couldn't change hands-off mode"
+	"settings.libraryFolders.handsOffFailed": "Couldn't change hands-off mode",
+	"settings.libraryFolders.trailers": "Trailer files",
+	"settings.libraryFolders.trailersDesc": "Download trailers and save them with your files, so Plex, Jellyfin and Emby can play them.",
+	"settings.libraryFolders.trailersMovies": "Movies",
+	"settings.libraryFolders.trailersMoviesHint": "Saved next to the movie file. Movies you already have are filled in a few at a time.",
+	"settings.libraryFolders.trailersShows": "Shows",
+	"settings.libraryFolders.trailersShowsHint": "Saved in a Trailers folder inside the show's folder.",
+	"settings.libraryFolders.trailersQuality": "Picture quality",
+	"settings.libraryFolders.trailersQualityHint": "A 1080p trailer is often 40 to 100 MB.",
+	"settings.libraryFolders.trailersLanguage": "Audio language",
+	"settings.libraryFolders.trailersLanguageHint": "Used when a trailer has it. Most trailers have one language only.",
+	"settings.libraryFolders.trailersOriginal": "Original language",
+	"settings.libraryFolders.trailersSaved": "Trailer settings saved",
+	"settings.libraryFolders.trailersNotSaved": "Couldn't save the trailer settings"
 }

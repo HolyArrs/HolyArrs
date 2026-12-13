@@ -92,6 +92,17 @@ export function defaultsQuality(defaults: TitleDefaults, folders: LibraryFolder[
 	return { folderOwn, value: folderOwn ? defaults[kind].pick_rules_id : startChoices(defaults, folders, rules, kind).rulesId };
 }
 
+// The second Version the saved defaults give a new title of kind, or null when they keep one only
+// (or there are no 4K Pick rules to add it on). A zero folder leaves the add's own guess.
+export function defaultSecond(defaults: TitleDefaults | null | undefined, folders: { id: number }[], rules: PickRulesView[], kind: TitleKind): { rulesId: number; folderId: number } | null {
+	const d = defaults?.[kind];
+	if (!d?.four_k) return null;
+	const rs = rulesFor(rules, kind);
+	const rulesId = offered(d.four_k_pick_rules_id, rs) ? d.four_k_pick_rules_id! : (rs.find((r) => r.name.toLowerCase() === '4k')?.id ?? 0);
+	if (!rulesId) return null;
+	return { rulesId, folderId: offered(d.four_k_library_folder_id, folders) ? d.four_k_library_folder_id! : 0 };
+}
+
 // The add dialogs remember the last Search when added choice per kind in the saved defaults.
 // Gives the defaults to save, or null when nothing changed.
 export function rememberSearch(defaults: TitleDefaults | null | undefined, kind: TitleKind, searchOnAdd: boolean): TitleDefaults | null {

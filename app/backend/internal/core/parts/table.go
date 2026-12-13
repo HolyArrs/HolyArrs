@@ -230,6 +230,7 @@ var routeOwners = map[string]Owner{
 	"DELETE /api/v1/auth/media-link/{kind}":           Core,
 	"GET /api/v1/users/media-accounts":                Core,
 	"GET /api/v1/users/invite-media":                  Core,
+	"GET /api/v1/users/{id}/invite-accounts":          Core,
 	"PUT /api/v1/users/{id}/media-link":               Core,
 	"DELETE /api/v1/users/{id}/media-link/{kind}":     Core,
 	"POST /api/v1/users/{id}/sso/unlink":              Core,
@@ -286,6 +287,8 @@ var routeOwners = map[string]Owner{
 	"GET /metrics":                             Core,
 	"GET /api/v1/settings/health":              Core,
 	"PUT /api/v1/settings/health":              Core,
+	"GET /api/v1/settings/ip-check":            Core,
+	"PUT /api/v1/settings/ip-check":            Core,
 	"GET /api/v1/settings/alerts":              Core,
 	"PUT /api/v1/settings/alerts":              Core,
 	"GET /api/v1/settings/url-base":            Core,
@@ -318,6 +321,8 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/settings/plex-labels":         Media,
 	"PUT /api/v1/settings/plex-labels":         Media,
 	"POST /api/v1/settings/plex-labels/run":    Media,
+	"GET /api/v1/settings/plex-artwork":        Media,
+	"PUT /api/v1/settings/plex-artwork":        Media,
 	"GET /api/v1/settings/default-tracks":      Media,
 	"PUT /api/v1/settings/default-tracks":      Media,
 	"GET /api/v1/events":                       Core,
@@ -520,6 +525,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/my/watched":                         Media,
 	"GET /api/v1/library/watched-by-anyone":          Media,
 	"GET /api/v1/library/watched-cleanup":            Media,
+	"PUT /api/v1/titles/{id}/watched":                Media,
 	"GET /api/v1/search/suggest":                     Media,
 	"GET /api/v1/search":                             Media,
 	"GET /api/v1/home":                               Media,
@@ -649,6 +655,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/explore/tail":                             Media,
 	"GET /api/v1/explore/top":                              Media,
 	"GET /api/v1/explore/service-top":                      Media,
+	"GET /api/v1/explore/catalog":                          Media,
 	"GET /api/v1/explore/genre":                            Media,
 	"GET /api/v1/explore/genre-row":                        Media,
 	"GET /api/v1/explore/new":                              Media,
@@ -681,8 +688,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/settings/release-gate":                    movies,
 	"PUT /api/v1/settings/release-gate":                    movies,
 
-	// The arr API (decision 0008): the Sonarr side is TV shows, the
-	// Radarr side Movies; its settings are core.
+	// The arr API (decision 0008): Sonarr side TV shows, Radarr side Movies, settings core.
 	"GET /sonarr/":    shows,
 	"POST /sonarr/":   shows,
 	"PUT /sonarr/":    shows,
@@ -756,9 +762,8 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/settings/subtitles/translator/test": subtitles,
 	"POST /api/v1/files/{id}/subtitles/translate":     subtitles,
 
-	// Requests: asks, limits, and the messages about asks. The follows sit
-	// here too but go with the title's part: they put its dates on the
-	// calendar, so they keep working while the Requests are off.
+	// Requests: asks, limits, and the messages about asks. The follows go with the title's part:
+	// they put its dates on the calendar, so they keep working while the Requests are off.
 	"GET /api/v1/asks":                               wishlist,
 	"GET /api/v1/asks/{id}":                          wishlist,
 	"GET /api/v1/asks/{id}/parts":                    wishlist,

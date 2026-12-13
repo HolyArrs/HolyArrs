@@ -190,6 +190,19 @@ Only the owner, or an admin signed in with a password, can change the list. An A
 
 </details>
 
+<details class="ha-more"><summary>Check files against disk</summary>
+
+If files were moved or deleted outside HolyArrs, it may still think they are there, and a folder cannot be removed. On **Settings > Library folders**, press **Check files against disk** on the folder.
+
+The check only looks. It lists files that are gone, files that are back, and titles with no file left on the disk. You choose what to fix, and confirm each step:
+
+- **Mark as missing** and **Mark as found** update the records, as a rescan does.
+- **Remove from Library** removes the titles you tick. No file on disk is deleted.
+
+If a drive or share is not mounted, mount it first and check again.
+
+</details>
+
 ## Related
 
 - [Folders and hardlinks](../start/folders.md)

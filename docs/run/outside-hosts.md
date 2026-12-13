@@ -27,7 +27,7 @@ If your proxy hands out another range, set `HOLYARRS_FAKEIP_RANGES` to it instea
 
 | Address | `api.holyarrs.com` |
 |---|---|
-| What for | Title, show and music lookups, charts, trailer lists, ratings, Wikipedia details, anime episode maps, extra artwork, and TMDB lookups unless you set your own TMDB key |
+| What for | Title, show and music lookups, charts, trailer lists, ratings, Wikipedia details, anime episode maps, extra artwork, the **Public address** check (`/cdn-cgi/trace`, answered by Cloudflare in front of the server with the address your install comes from; no install token, nothing stored; asked while the Status page shows the card, and every few minutes when it is set to warn; a server not behind Cloudflare is asked at `/v1/ip`), and TMDB lookups unless you set your own TMDB key |
 | When | On first start (to get an install token), then whenever a page or job looks something up |
 | Turn off | Pick **Your own keys** or **Off** under **Where details come from** in **Settings > Metadata** (or set `HOLYARRS_METADATA_MODE`). Nothing is sent to it then, unless you tick extras under Your own keys. See [By choice](#by-choice) |
 | Point elsewhere | `HOLYARRS_METADATA_URL`. Restart after changing |
@@ -42,8 +42,8 @@ What the install sends is listed in [Metadata](../library/metadata.md#for-expert
 |---|---|---|---|
 | `image.tmdb.org` | Posters and backdrops | When a picture is first saved, and to keep saved ones fresh | Always on. If it cannot be reached, the picture comes through the metadata server |
 | `api.themoviedb.org` | Movie, show, people and Explore lookups, and TMDB lists | Only with `HOLYARRS_TMDB_KEY` set, or while the metadata server is down if a TMDB key is saved in **Settings > Metadata** | Unset the key to use the metadata server instead |
-| `www.youtube.com` | Reads a trailer's video address. Downloads nothing, never signs in | Trailer lookup rounds, every 5 min | Turn off **Play trailers by themselves** in **Settings > Appearance** |
-| `*.googlevideo.com` | Passes a trailer stream through to your browser, without storing it | Only when the browser cannot play the stream itself, or needs it for sound | Same switch as above |
+| `www.youtube.com` | Reads a trailer's video address. Never signs in | Trailer lookup rounds, every 5 min, and when a trailer file is saved | Turn off **Play trailers by themselves** in **Settings > Appearance** and **Trailer files** in **Settings > Library folders** |
+| `*.googlevideo.com` | Passes a trailer stream through to your browser without storing it, and downloads saved trailer files | When the browser cannot play the stream itself or needs it for sound, and when a trailer file is saved | Same switches as above |
 | `updates.holyarrs.com` (`v1/manifest.json` and `.minisig`), then `api.github.com` and `github.com` | Update check: the signed list of HolyArrs releases. GitHub releases stay the fallback for the update notice and hold the program files | Once a day by default | Turn off **Tell me about new versions** on the **Status** page, or set `HOLYARRS_UPDATE_CHECK=off`. See [Updates](updates.md#turn-the-check-off) |
 | The public trackers named in a torrent (its `udp://` announce addresses) | Seeder check: asks how many seeders a torrent really has. Sends only the torrent's info hash | Each search with torrent Releases, from your own address unless `HOLYARRS_SCRAPE_RELAY` sends it through a relay | Set `HOLYARRS_TRACKER_CHECK=off`. See [env vars](../reference/env-vars.md#tracker-checks) |
 | `api.github.com`, `raw.githubusercontent.com` | TRaSH Guides profiles | Only when you pick or sync a TRaSH Guides profile | Do not use [TRaSH Guides scores](../library/trash-guides.md) |

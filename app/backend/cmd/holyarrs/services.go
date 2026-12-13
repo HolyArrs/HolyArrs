@@ -88,6 +88,9 @@ type services struct {
 	// MetadataTest checks an own key and MetadataEnvKey says a TMDB key
 	// comes from the Docker settings. nil Modes: the metadata server.
 	MetadataModes  *metadata.Modes
+	// OwnAddresses asks the metadata server which public address this
+	// install has (the IP check).
+	OwnAddresses func(ctx context.Context) ([]string, error)
 	MetadataTest   func(ctx context.Context, key, value, pin string) error
 	MetadataEnvKey bool
 	// ServiceTop reads every streaming service's top list for a region
@@ -141,6 +144,8 @@ type services struct {
 	Asks *requests.Service
 	// Watchlists reads Plex watchlists (nil: no person can be read).
 	Watchlists *requests.Watchlists
+	// Wetrakr syncs WeTrakr watchlists (nil: not running).
+	Wetrakr *requests.Wetrakr
 	// Downloads follows Downloaders and Downloads; made on first use when nil.
 	Downloads *downloads.Manager
 	// Search runs searches, hand choices and the Held and Turned down

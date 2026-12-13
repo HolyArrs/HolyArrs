@@ -109,10 +109,14 @@ var tableOwner = map[string]string{
 	"explore_titles": "metadata",
 	"card_art":       "metadata",
 	"trakt_people":   "metadata",
+	"wetrakr_people": "requests",
+	"wetrakr_items":  "requests",
+	"wetrakr_added":  "requests",
 	"simkl_people":   "metadata",
 
 	// mediafiles
 	"titles":                  "mediafiles",
+	"saved_trailers":          "mediafiles",
 	"items":                   "mediafiles",
 	"versions":                "mediafiles",
 	"slots":                   "mediafiles",

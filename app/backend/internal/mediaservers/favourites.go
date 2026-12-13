@@ -38,6 +38,7 @@ type Favourites struct {
 // FavouritePass marks the wanted titles that are on a Jellyfin or Emby server
 // now. One that is not there yet is tried again on the next pass.
 func (l *Linker) FavouritePass(ctx context.Context) error {
+	ctx = background(ctx)
 	if l.Favs.Wanted == nil {
 		return nil
 	}

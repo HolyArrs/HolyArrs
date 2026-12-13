@@ -140,6 +140,24 @@
 				<input id="td-movie-search" type="checkbox" bind:checked={form.defaults.movie.search_on_add} />
 				<span><b>{t('settings.titleDefaults.search')}</b></span>
 			</label>
+			<label class="checkline">
+				<input id="td-movie-4k" type="checkbox" bind:checked={form.defaults.movie.four_k} />
+				<span><b>{t('settings.titleDefaults.fourK')}</b><br /><span class="hint">{t('settings.titleDefaults.fourKHint')}</span></span>
+			</label>
+			{#if form.defaults.movie.four_k}
+				<Field id="td-movie-4k-folder" label={t('settings.titleDefaults.fourKFolder')}>
+					<select id="td-movie-4k-folder" class="input" bind:value={form.defaults.movie.four_k_library_folder_id}>
+						<option value={0}>{t('settings.titleDefaults.fourKSameFolder')}</option>
+						{#each movieFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
+					</select>
+				</Field>
+				<Field id="td-movie-4k-rules" label={t('settings.titleDefaults.fourKQuality')}>
+					<select id="td-movie-4k-rules" class="input" bind:value={form.defaults.movie.four_k_pick_rules_id}>
+						<option value={0}>{t('settings.titleDefaults.fourKNamed')}</option>
+						{#each movieRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+					</select>
+				</Field>
+			{/if}
 			{#snippet advanced()}
 				<Field id="td-gate" label={t('settings.titleDefaults.gate')} hint={gateChoices.find(([g]) => g === form?.gate.release_gate)?.[2]}>
 					<select id="td-gate" class="input" bind:value={form!.gate.release_gate}>
@@ -173,6 +191,24 @@
 				<input id="td-show-search" type="checkbox" bind:checked={form.defaults.show.search_on_add} />
 				<span><b>{t('settings.titleDefaults.search')}</b><br /><span class="hint">{t('settings.titleDefaults.searchHint')}</span></span>
 			</label>
+			<label class="checkline">
+				<input id="td-show-4k" type="checkbox" bind:checked={form.defaults.show.four_k} />
+				<span><b>{t('settings.titleDefaults.fourK')}</b><br /><span class="hint">{t('settings.titleDefaults.fourKHint')}</span></span>
+			</label>
+			{#if form.defaults.show.four_k}
+				<Field id="td-show-4k-folder" label={t('settings.titleDefaults.fourKFolder')}>
+					<select id="td-show-4k-folder" class="input" bind:value={form.defaults.show.four_k_library_folder_id}>
+						<option value={0}>{t('settings.titleDefaults.fourKSameFolder')}</option>
+						{#each showFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
+					</select>
+				</Field>
+				<Field id="td-show-4k-rules" label={t('settings.titleDefaults.fourKQuality')}>
+					<select id="td-show-4k-rules" class="input" bind:value={form.defaults.show.four_k_pick_rules_id}>
+						<option value={0}>{t('settings.titleDefaults.fourKNamed')}</option>
+						{#each showRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+					</select>
+				</Field>
+			{/if}
 			{#snippet advanced()}
 				<Field id="td-seasons" label={t('settings.titleDefaults.seasons')} hint={seasonChoices.find(([v]) => v === form?.shows.season_choice)?.[2]}>
 					<select id="td-seasons" class="input" bind:value={form!.shows.season_choice}>

@@ -47,8 +47,10 @@ export default defineConfig({
 		// Themes: pick, no flash on reload, the account's pick on another browser, owner against member.
 		{ name: 'themes', testMatch: '**/accounts/themes.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'plexwatchlist', testMatch: '**/mediaservers/plex-watchlist.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		{ name: 'plexplayback', testMatch: '**/mediaservers/plex-playback.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Open in Jellyfin: a Library movie the fake Jellyfin has gets a button to its details page at the browser address; a phone.
 		{ name: 'openin', testMatch: '**/mediaservers/open-in.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		{ name: 'serverquality', testMatch: '**/mediaservers/server-quality.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'a11y', testMatch: 'a11y.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'movies', testMatch: '**/movies/movies.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// Explore owned marks: a movie with its file reads In your library by genre and on the main page, desktop and phone.

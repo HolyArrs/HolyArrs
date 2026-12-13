@@ -26,6 +26,7 @@ var screenOwners = map[string]Owner{
 	"/downloads":                     Core,
 	"/downloads/history":             Core,
 	"/downloads/groups":              Core,
+	"/activity/playback":             Media,
 	"/health":                        Core,
 	"/downloads/decide":              Media,
 	"/downloads/turned-down":         Core,
@@ -116,6 +117,7 @@ var loopOwners = map[string]Owner{
 	"pack_watched":     Media,
 	"watch_history":    Media,
 	"owned_titles":     Media,
+	"plex_playback":    Media,
 	"plex_labels":      Media,
 	"media_favourites": Media,
 	"default_tracks":   Media,
@@ -181,7 +183,8 @@ var jobOwners = map[string]Owner{
 	"subtitle_make":      subtitles,
 
 	// Requests.
-	"sync_plex_watchlists": wishlist,
+	"sync_plex_watchlists":    wishlist,
+	"sync_wetrakr_watchlists": wishlist,
 }
 
 // ScreenOwner finds the owner of a web path such as /library/12: the

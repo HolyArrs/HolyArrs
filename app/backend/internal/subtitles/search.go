@@ -108,7 +108,12 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 			if !opt.Show && !stop && (*sv.Score >= 99 || (opt.BetterDays > 0 && sv.SavedAt != nil && sv.SavedAt.Before(now().AddDate(0, 0, -opt.BetterDays)))) {
 				continue
 			}
-			for _, w := range st.Wish.Wants {
+			// A timed search does not improve a subtitle this File's audio rules out.
+			wants := st.Wish.Wants
+			if !opt.Show {
+				wants = judged(fc.video(), fc.file.MediaInfo, wants).wanted(wants)
+			}
+			for _, w := range wants {
 				if meets(w, Have{Language: sv.Language, Forced: sv.Forced, HearingImpaired: sv.HearingImpaired}) {
 					if opt.Show && hasTarget(targets, w) {
 						break // a second saved file for the same want would list the same results twice
@@ -244,6 +249,9 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 		for _, c := range choices {
 			if c.MachineMade != "" {
 				continue // used only when nothing made by a person passes
+			}
+			if t.old != nil && t.old.SiteName != nil && t.old.SiteKey != nil && *t.old.SiteName == c.Site && *t.old.SiteKey == c.Key {
+				continue // the saved file itself, perhaps scored higher by a newer version
 			}
 			if c.Score.Refused != "" || c.Score.Total < pass || c.Score.Total <= t.beat {
 				break // the list is ranked, so nothing after this is better
