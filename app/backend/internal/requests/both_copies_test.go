@@ -127,3 +127,40 @@ func TestBothCopiesFillsMissingFourK(t *testing.T) {
 		t.Fatalf("versions %d, 4K %d", all, fourK)
 	}
 }
+
+// A movie the owner's Plex already holds: their request fetches only the 4K
+// copy, never the plain one again.
+func TestBothCopiesOwnedOnServerGetsOnlyFourK(t *testing.T) {
+	r := newRig(t)
+	ctx := context.Background()
+	ownOn(t, r, "Plex", [2]string{"movie", "tmdb:693134"})
+	giveBoth(t, r, r.ana.UserID)
+	p, err := r.svc.Ask(ctx, r.ana, "693134")
+	if err != nil || !p.Ask.FourK {
+		t.Fatalf("%+v %v", p, err)
+	}
+	a, err := r.svc.Approve(ctx, p.Ask.ID, r.luis, ApproveOptions{})
+	if err != nil || a.TitleID == nil {
+		t.Fatalf("%+v %v", a, err)
+	}
+	if all, fourK := versionCounts(t, r, *a.TitleID); all != 1 || fourK != 1 {
+		t.Fatalf("versions %d, 4K %d", all, fourK)
+	}
+}
+
+// Without the switch nothing changes: one request, one copy.
+func TestBothCopiesOffKeepsOneCopy(t *testing.T) {
+	r := newRig(t)
+	ctx := context.Background()
+	p, err := r.svc.Ask(ctx, r.ana, "693134")
+	if err != nil {
+		t.Fatal(err)
+	}
+	a, err := r.svc.Approve(ctx, p.Ask.ID, r.luis, ApproveOptions{})
+	if err != nil || a.TitleID == nil {
+		t.Fatalf("%+v %v", a, err)
+	}
+	if all, fourK := versionCounts(t, r, *a.TitleID); all != 1 || fourK != 0 {
+		t.Fatalf("versions %d, 4K %d", all, fourK)
+	}
+}

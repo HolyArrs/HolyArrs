@@ -6,6 +6,7 @@ import (
 	"slices"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 )
 
 // getsBoth says the owner gave this person both copies of kind ("movie" or
@@ -35,6 +36,16 @@ func (s *Service) askGetsBoth(ctx context.Context, askID int64, kind string) boo
 		log.Printf("asks: both copies of ask %d: %v", askID, err)
 	}
 	return slices.ContainsFunc(people, func(p person) bool { return s.getsBoth(ctx, p.ID, kind) })
+}
+
+// serverHasPlain says c is the plain copy and a media server library counted
+// as owned already holds the title: that copy is not fetched again.
+func (s *Service) serverHasPlain(ctx context.Context, a domain.Ask, c AlsoCopy) bool {
+	if c.Quality == QualityFourK {
+		return false
+	}
+	on, err := mediaservers.OwnedOn(ctx, s.Store.Read(), a.Kind, a.SourceIDs)
+	return err == nil && len(on) > 0
 }
 
 // otherCopy is the second copy that goes with an approval on line want.

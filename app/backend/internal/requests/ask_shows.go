@@ -194,6 +194,9 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		if on, err := mediaservers.OwnedOn(ctx, db, "show", sh.IDs); err != nil {
 			return Result{}, err
 		} else if len(on) > 0 {
+			if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok {
+				return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
+			}
 			return Result{}, &InLibraryError{TitleID: tid, Ready: true, Show: true, Server: on[0]}
 		}
 	}

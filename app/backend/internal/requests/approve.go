@@ -153,13 +153,14 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	}
 	opt.chosen = opt.chosen || opt.PickRulesID != 0
 	// The asker's second copy, unless the approver already named it.
-	var both *AlsoCopy
+	both := -1
 	if hasLine {
 		c := otherCopy(line.ID)
 		named := slices.ContainsFunc(opt.AlsoCopies, func(x AlsoCopy) bool { return x.Quality == c.Quality })
-		if _, ok := lineByID(lines, c.Quality); ok && !named && s.askGetsBoth(ctx, id, a.Kind) {
-			both = &c
+		if _, ok := lineByID(lines, c.Quality); ok && !named && s.askGetsBoth(ctx, id, a.Kind) && !s.serverHasPlain(ctx, a, c) {
+			// A 4K ask adds this plain copy first (below) and marks it added.
 			opt.AlsoCopies = append(slices.Clone(opt.AlsoCopies), c)
+			both = len(opt.AlsoCopies) - 1
 		}
 	}
 	// Claim the ask first: only one decision wins, and only the winner adds
@@ -295,8 +296,8 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 		log.Printf("asks: follows of ask %d: %v", a.ID, err)
 	}
 	// Before the search below, so a show's second copy is searched with it.
-	if both != nil {
-		s.addBoth(ctx, a, *both, by)
+	if both >= 0 && !opt.AlsoCopies[both].added {
+		s.addBoth(ctx, a, opt.AlsoCopies[both], by)
 	}
 	// A movie is searched as it is added; a show's episodes are kept up to
 	// date above, then looked for at once too, not at the next missing
