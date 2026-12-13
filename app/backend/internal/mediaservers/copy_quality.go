@@ -82,6 +82,7 @@ func (l *Linker) plexCopyRows(ctx context.Context, m domain.MediaServer, keys []
 		return nil, err
 	}
 	var out []mediafiles.ServerCopyRow
+	asked := 0
 	for _, s := range secs {
 		if !slices.Contains(keys, s.Key) {
 			continue
@@ -89,14 +90,14 @@ func (l *Linker) plexCopyRows(ctx context.Context, m domain.MediaServer, keys []
 		switch s.Type {
 		case "movie":
 			err = l.plexVideos(ctx, m, s.Key, "1", func(v plexVideo) {
-				out = appendCopy(out, "movie", v.ids(), 0, 0, v.videos())
+				out = appendCopy(out, "movie", v.ids(), 0, 0, l.plexWithHDR(ctx, m, v, &asked))
 			})
 		case "show":
 			shows := map[string][]string{}
 			err = l.plexVideos(ctx, m, s.Key, "2", func(v plexVideo) { shows[v.RatingKey] = v.ids() })
 			if err == nil {
 				err = l.plexVideos(ctx, m, s.Key, "4", func(v plexVideo) {
-					out = appendCopy(out, "show", shows[v.Show], v.Season, v.Episode, v.videos())
+					out = appendCopy(out, "show", shows[v.Show], v.Season, v.Episode, l.plexWithHDR(ctx, m, v, &asked))
 				})
 			}
 		}
@@ -105,6 +106,63 @@ func (l *Linker) plexCopyRows(ctx context.Context, m domain.MediaServer, keys []
 		}
 	}
 	return out, nil
+}
+
+// plexHDRAsks caps the item reads one quality read makes for HDR.
+const plexHDRAsks = 3000
+
+// plexWithHDR is v's files with the HDR kind of the 4K ones. Plex's library
+// list leaves HDR out; only the item itself names its video stream's
+// colour, so only 4K items are read, where HDR is common and it decides
+// the step.
+func (l *Linker) plexWithHDR(ctx context.Context, m domain.MediaServer, v plexVideo, asked *int) []copyVideo {
+	vs := v.videos()
+	if !slices.ContainsFunc(vs, func(c copyVideo) bool { return c.lines() >= 2160 }) || *asked >= plexHDRAsks || v.RatingKey == "" {
+		return vs
+	}
+	*asked++
+	b, err := l.do(ctx, m, http.MethodGet, "/library/metadata/"+url.PathEscape(v.RatingKey), nil)
+	if err != nil {
+		return vs
+	}
+	type stream struct {
+		Type     int    `xml:"streamType,attr"`
+		DoVi     string `xml:"DOVIPresent,attr"`
+		Transfer string `xml:"colorTrc,attr"`
+	}
+	var mc struct {
+		Videos []struct {
+			Media []struct {
+				Part []struct {
+					Streams []stream `xml:"Stream"`
+				} `xml:"Part"`
+			} `xml:"Media"`
+		} `xml:"Video"`
+	}
+	if outbound.UnmarshalXML(b, &mc) != nil || len(mc.Videos) == 0 {
+		return vs
+	}
+	for i, md := range mc.Videos[0].Media {
+		if i >= len(vs) {
+			break
+		}
+		for _, p := range md.Part {
+			for _, st := range p.Streams {
+				if st.Type != 1 {
+					continue
+				}
+				hdr := map[string]string{"smpte2084": "HDR10", "arib-std-b67": "HLG"}[strings.ToLower(st.Transfer)]
+				switch {
+				case st.DoVi == "1" && hdr != "":
+					hdr = "DOVIWithHDR10" // a base layer other players read
+				case st.DoVi == "1":
+					hdr = "DOVI"
+				}
+				vs[i].hdr = hdr
+			}
+		}
+	}
+	return vs
 }
 
 // plexVideo is one entry of a Plex library list.

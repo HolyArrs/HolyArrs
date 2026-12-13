@@ -110,7 +110,7 @@ A show counts as owned as a whole for now. Asking for the whole show is turned d
 
 #### Better copies of owned titles
 
-For Plex, Jellyfin and Emby, HolyArrs also reads the quality the server reports, every 6 hours: resolution, HDR, video codec and audio codec. The page of an owned title that is not in your Library shows it. When it is below good enough in your [pick rules](pick-rules.md), people who manage the Library see **Better copy**. It adds the title, and only a release better than the copy on the server is downloaded. A show keeps just the episodes on the server that are below good enough, in aired order; missing episodes, ones still to air and new seasons are not downloaded unless you switch them on.
+For Plex, Jellyfin and Emby, HolyArrs also reads the quality the server reports, every 6 hours: resolution, HDR, video codec and audio codec. Plex names HDR only per item, so HolyArrs asks it for 4K copies only. The page of an owned title that is not in your Library shows it. When it is below good enough in your [pick rules](pick-rules.md), people who manage the Library see **Better copy**. It adds the title, and only a release better than the copy on the server is downloaded. A show keeps just the episodes on the server that are below good enough, in aired order; missing episodes, ones still to air and new seasons are not downloaded unless you switch them on.
 
 A title the server no longer has stops counting at the next read. Switching a library off, switching the server off or removing it stops counting its titles. The card shows how many movies and shows the last read found, and when.
 

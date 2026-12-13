@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"encoding/json"
+	"slices"
 	"strings"
 	"time"
 
@@ -173,6 +174,20 @@ func (c ServerCopy) Current(t Title, rules PickRulesBody) *Current {
 	cur := CurrentOfTitleFile(c.judgeName(), 0, time.Time{}, nil, t, rules)
 	if cur.Step == "" {
 		return nil
+	}
+	// A quality the rules do not list stands as the best listed step at or
+	// below it, so a 4K copy is not beaten by any 1080p release. One below
+	// every listed step stays as it is: any allowed release beats it.
+	if stepIndex(rules, cur.Step) < 0 {
+		best := -1
+		for i, s := range rules.Steps {
+			if !ladderBelow(cur.Step, s.Quality) && slices.Index(Ladder, s.Quality) >= 0 && (best < 0 || rankStep(rules, i) > rankStep(rules, best)) {
+				best = i
+			}
+		}
+		if best >= 0 {
+			cur.Step = rules.Steps[best].Quality
+		}
 	}
 	return &cur
 }

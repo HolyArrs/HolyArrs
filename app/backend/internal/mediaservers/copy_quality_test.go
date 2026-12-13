@@ -88,3 +88,42 @@ func TestOwnedQualities(t *testing.T) {
 		})
 	}
 }
+
+// Plex's list gives no HDR; a 4K item is read on its own for it.
+func TestPlexHDRReadFor4K(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/library/sections":
+			_, _ = rw.Write([]byte(`<MediaContainer><Directory key="1" type="movie" title="Films"/></MediaContainer>`))
+		case "/library/sections/1/all":
+			_, _ = rw.Write([]byte(`<MediaContainer><Video ratingKey="11"><Guid id="tmdb://1"/><Media videoResolution="4k" videoCodec="hevc"><Part file="/d/A.mkv"/></Media></Video>
+				<Video ratingKey="12"><Guid id="tmdb://2"/><Media videoResolution="1080" videoCodec="h264"><Part file="/d/B.mkv"/></Media></Video></MediaContainer>`))
+		case "/library/metadata/11":
+			_, _ = rw.Write([]byte(`<MediaContainer><Video><Media><Part><Stream streamType="1" DOVIPresent="1" colorTrc="smpte2084"/><Stream streamType="2"/></Part></Media></Video></MediaContainer>`))
+		default:
+			t.Errorf("unexpected read %s", r.URL.Path) // the 1080p item is never read on its own
+			rw.WriteHeader(http.StatusNotFound)
+		}
+	}))
+	defer srv.Close()
+	ctx := context.Background()
+	w := newWorld(t)
+	m, err := Add(ctx, w.s, w.v, Input{Name: "Home", Kind: "plex", URL: srv.URL, Token: tok}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := saveOwnedLibraries(ctx, w.s, m.ID, []string{"1"}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	l := &Linker{Store: w.s, Vault: w.v, Paused: true}
+	if err := l.saveCopies(ctx, m, []string{"1"}); err != nil {
+		t.Fatal(err)
+	}
+	got, err := mediafiles.ServerCopies(ctx, w.s.Read(), "movie", map[string]string{"tmdb": "1"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if words := got[[2]int{}].Words(); words != "2160p · DV+HDR10 · HEVC" {
+		t.Fatalf("words %q", words)
+	}
+}
