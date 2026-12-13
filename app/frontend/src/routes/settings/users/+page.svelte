@@ -297,7 +297,8 @@
 			shows: l?.shows_per_week == null ? '' : String(l.shows_per_week),
 			music: l?.music_per_week == null ? '' : String(l.music_per_week)
 		};
-		editQualities = { movie: l?.qualities?.movie ?? null, show: l?.qualities?.show ?? null };
+		const q = l?.qualities;
+		editQualities = { movie: q?.movie ?? null, show: q?.show ?? null, movie_both: !!q?.movie_both, show_both: !!q?.show_both };
 		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0, music: l?.folders?.music ?? 0 };
 		dialog?.showModal();
 	}

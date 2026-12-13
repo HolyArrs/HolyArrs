@@ -142,6 +142,8 @@
 	"settings.users.confirmDeleteKeys": "Any Seerr keys they made stop working for everyone until a new one is made.",
 	"settings.users.qualities": "Qualities",
 	"settings.users.qualitiesHint": "They can pick only the ones on. With all on, new ones are offered too.",
+	"settings.users.bothCopies": "Always get both copies",
+	"settings.users.bothCopiesHint": "Each request adds the standard and the 4K copy, without them picking.",
 	"settings.users.libraryAccess": "Library access",
 	"settings.users.libraryAccessHint": "Turned off, this person never sees it.",
 	"settings.users.accessMovies": "Movies",

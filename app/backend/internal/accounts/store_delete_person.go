@@ -36,6 +36,11 @@ func removePersonRow(ctx context.Context, q conn, id int64, now, by string) erro
 		"DELETE FROM secrets WHERE id IN (SELECT tokens_secret FROM simkl_people WHERE user_id = ?)",
 		"DELETE FROM simkl_people WHERE user_id = ?",
 		"DELETE FROM simkl_watch_state WHERE user_id = ?",
+		// Their WeTrakr sign-in, its tokens and their watchlist records.
+		"DELETE FROM secrets WHERE id IN (SELECT tokens_secret FROM wetrakr_people WHERE user_id = ?)",
+		"DELETE FROM wetrakr_people WHERE user_id = ?",
+		"DELETE FROM wetrakr_items WHERE user_id = ?",
+		"DELETE FROM wetrakr_added WHERE user_id = ?",
 		"DELETE FROM invites WHERE created_by = ? AND used_at IS NULL",
 		"DELETE FROM compat_keys WHERE owner_user_id = ?",
 		"DELETE FROM user_ask_settings WHERE user_id = ?",
