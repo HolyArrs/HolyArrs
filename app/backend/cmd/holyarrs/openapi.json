@@ -22293,6 +22293,7 @@
     },
     "/api/v1/media-servers/{id}/playback": {
       "delete": {
+        "description": "Owner browser session only. Clears the recorded plays for the connection. A live session can be recorded again if monitoring is on.",
         "parameters": [
           {
             "in": "path",
@@ -22303,14 +22304,68 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "204": {
+            "description": "History cleared."
+          },
+          "403": {
+            "description": "Owner browser session required."
+          },
+          "404": {
+            "description": "Plex connection not found."
+          }
+        },
+        "summary": "Clear Plex playback history",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
       },
       "get": {
+        "description": "Owner browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles and viewers for the requested filters.",
         "parameters": [
+          {
+            "description": "Plex account ID to include in the history.",
+            "in": "query",
+            "name": "account",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Case-insensitive title text to search for.",
+            "in": "query",
+            "name": "title",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "First UTC start date to include.",
+            "in": "query",
+            "name": "from",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Last UTC start date to include.",
+            "in": "query",
+            "name": "through",
+            "schema": {
+              "format": "date",
+              "type": "string"
+            }
+          },
+          {
+            "description": "Number of history entries to skip.",
+            "in": "query",
+            "name": "offset",
+            "schema": {
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
           {
             "in": "path",
             "name": "id",
@@ -22320,13 +22375,27 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "description": "Playback state and history."
+          },
+          "400": {
+            "description": "Invalid history filter."
+          },
+          "403": {
+            "description": "Owner browser session required."
+          },
+          "404": {
+            "description": "Plex connection not found."
+          }
+        },
+        "summary": "Read Plex playback",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
       },
       "put": {
+        "description": "Owner browser session only. Turns collection on or off for the Plex connection. Turning it off preserves saved history.",
         "parameters": [
           {
             "in": "path",
@@ -22337,8 +22406,39 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "enabled": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "enabled"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Monitoring setting saved."
+          },
+          "400": {
+            "description": "Missing or invalid setting."
+          },
+          "403": {
+            "description": "Owner browser session required."
+          },
+          "404": {
+            "description": "Plex connection not found."
+          }
+        },
+        "summary": "Set Plex playback monitoring",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
@@ -22346,6 +22446,7 @@
     },
     "/api/v1/media-servers/{id}/playback/{play}/poster": {
       "get": {
+        "description": "Owner browser session only. Serves the cover Plex reported for the recorded play.",
         "parameters": [
           {
             "in": "path",
@@ -22364,8 +22465,18 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "description": "Poster image."
+          },
+          "403": {
+            "description": "Owner browser session required."
+          },
+          "404": {
+            "description": "Poster unavailable."
+          }
+        },
+        "summary": "Read a recorded Plex poster",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
