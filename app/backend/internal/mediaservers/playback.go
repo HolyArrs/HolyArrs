@@ -5,9 +5,13 @@ import (
 	"encoding/xml"
 	"errors"
 	"net/http"
+	"net/url"
 	"strconv"
 	"strings"
 	"time"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
 
 const PlaybackPollInterval = 5 * time.Second
@@ -28,6 +32,7 @@ type playbackSample struct {
 	guids                 []string
 	details               streamDetails
 	thumb, file           string
+	showKey               string
 }
 
 type plexPlayback struct {
@@ -39,6 +44,7 @@ type plexPlayback struct {
 	Thumb      string `xml:"thumb,attr"`
 	ShowThumb  string `xml:"grandparentThumb,attr"`
 	ShowGUID   string `xml:"grandparentGuid,attr"`
+	ShowKey    string `xml:"grandparentRatingKey,attr"`
 	GUID       string `xml:"guid,attr"`
 	Guids      []struct {
 		ID string `xml:"id,attr"`
@@ -125,7 +131,7 @@ func parsePlayback(body []byte) (map[playbackKey]playbackSample, error) {
 			sample.guids = append(sample.guids, g.ID)
 		}
 		if p.Type == "episode" {
-			sample.kind, sample.guids = "show", []string{p.ShowGUID}
+			sample.kind, sample.guids, sample.showKey = "show", []string{p.ShowGUID}, p.ShowKey
 			if p.Show != "" {
 				sample.title = p.Show + " · " + p.Title
 			}
@@ -173,12 +179,46 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	if err != nil {
 		return storePlaybackUnavailable(ctx, l.Store, server.ID, server.Generation)
 	}
+	for key, sample := range samples {
+		if sample.showKey != "" {
+			sample.guids = append(sample.guids, l.showGUIDs(ctx, server.MediaServer, sample.showKey)...)
+			samples[key] = sample
+		}
+	}
 	previous, _ := l.playbackSeen.Load(server.ID)
 	applied, err := savePlaybackSnapshot(ctx, l.Store, server.ID, server.Generation, samples, time.Now(), previous == server.Generation)
 	if applied {
 		l.playbackSeen.Store(server.ID, server.Generation)
 	}
 	return err
+}
+
+// showGUIDs reads a show's TMDB, TVDB and IMDb ids once: a session names
+// the show only by its plex:// id, which the Library cannot match.
+func (l *Linker) showGUIDs(ctx context.Context, m domain.MediaServer, key string) []string {
+	cacheKey := strconv.FormatInt(m.ID, 10) + "|" + key
+	if ids, ok := l.playbackShows.Load(cacheKey); ok {
+		return ids.([]string)
+	}
+	request, cancel := context.WithTimeout(ctx, 4*time.Second)
+	defer cancel()
+	b, err := l.do(request, m, http.MethodGet, "/library/metadata/"+url.PathEscape(key), nil) // External API path
+	if err != nil {
+		return nil // tried again on the next pass
+	}
+	var mc struct {
+		Shows []struct {
+			Guids []struct {
+				ID string `xml:"id,attr"`
+			} `xml:"Guid"`
+		} `xml:"Directory"`
+	}
+	if outbound.UnmarshalXML(b, &mc) != nil || len(mc.Shows) != 1 {
+		return nil
+	}
+	ids := guidIDs(mc.Shows[0].Guids)
+	l.playbackShows.Store(cacheKey, ids)
+	return ids
 }
 
 func playbackTitle(sample playbackSample, keys map[string]int64) *int64 {

@@ -238,3 +238,42 @@ func TestPlaybackSkipsAnUnidentifiedSession(t *testing.T) {
 		t.Fatalf("plays = %v, %v; want only the identified one", plays, err)
 	}
 }
+
+// A session names the show only by its plex:// id; the show's own ids are
+// read once from Plex, so the episode links to the Library show.
+func TestPlaybackEpisodeLinksToItsLibraryShow(t *testing.T) {
+	w := newWorld(t)
+	_, show := watchTitles(t, w)
+	var lookups atomic.Int32
+	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/status/sessions":
+			fmt.Fprint(rw, `<MediaContainer size="1"><Video type="episode" ratingKey="19" grandparentRatingKey="50" grandparentGuid="plex://show/abc" title="Good News" grandparentTitle="Severance">
+				<User id="2" title="Alex"/><Player title="Tablet" state="playing"/><Session id="s2"/></Video></MediaContainer>`)
+		case "/library/metadata/50":
+			lookups.Add(1)
+			fmt.Fprint(rw, `<MediaContainer size="1"><Directory type="show" ratingKey="50"><Guid id="tvdb://100"/></Directory></MediaContainer>`)
+		default:
+			http.NotFound(rw, r)
+		}
+	}))
+	defer srv.Close()
+	on := true
+	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: srv.URL, Token: tok, AllowLocal: &on, MonitorPlayback: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l := &Linker{Store: w.s, Vault: w.v}
+	for range 2 {
+		if err := l.PollPlayback(t.Context()); err != nil {
+			t.Fatal(err)
+		}
+	}
+	view := readPlaybackForTest(t, w, m, playbackFilter{}, time.Now())
+	if len(view.Active) != 1 || view.Active[0].TitleID == nil || *view.Active[0].TitleID != show {
+		t.Fatalf("episode did not link to its show: %+v", view.Active)
+	}
+	if lookups.Load() != 1 {
+		t.Fatalf("show ids read %d times, want once", lookups.Load())
+	}
+}

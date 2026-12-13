@@ -284,6 +284,8 @@ type Linker struct {
 	stopRead context.CancelFunc
 	// A first snapshot after startup cannot count time while HolyArrs was stopped.
 	playbackSeen sync.Map
+	// playbackShows keeps each playing show's outside ids, by server and Plex key.
+	playbackShows sync.Map
 
 	// formPost keeps whether each Subsonic-style server takes form POSTs.
 	formPost sync.Map
