@@ -395,13 +395,17 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 	return nil
 }
 
-// ProbeGrabHeld reports whether the scheduled held-Release Job can change a Slot. It only runs the due check that grabHeld uses, and finds nothing while the Sources part is off.
+// ProbeGrabHeld reports whether the scheduled held-Release Job can change a Slot: a held Release's wait is over, or a Slot is held only for a stall hold (grabHeld frees those). It finds nothing while the Sources part is off.
 func (s *Searcher) ProbeGrabHeld(ctx context.Context, now time.Time) (bool, any, error) {
 	if !s.on() {
 		return false, nil, nil
 	}
 	due, err := mediafiles.HeldSlotDue(ctx, s.Store.Read(), now.UTC())
-	return due, nil, err
+	if err != nil || due {
+		return due, nil, err
+	}
+	holds, err := s.stallOnlyHolds(ctx, now.UTC())
+	return len(holds) > 0, nil, err
 }
 
 // HandleGrabHeld chooses every Held Release whose wait is over.

@@ -107,8 +107,15 @@ func TestStallHeldSlotFromOlderBuildGoesBackToLooking(t *testing.T) {
 	exec(t, f, "UPDATE slots SET state = 'held', held_release_id = ?, next_try_at = ? WHERE id = ?", rel.ID, database.FormatTime(until), f.slotID)
 
 	sr := &Searcher{Store: f.s}
+	// The scheduler runs the held-Release Job only when its probe finds work.
+	if due, _, err := sr.ProbeGrabHeld(context.Background(), time.Now()); err != nil || !due {
+		t.Fatalf("probe before the sweep: due %v, err %v; want due", due, err)
+	}
 	if _, err := sr.grabHeld(context.Background(), domain.System, nil, time.Now()); err != nil {
 		t.Fatal(err)
+	}
+	if due, _, err := sr.ProbeGrabHeld(context.Background(), time.Now()); err != nil || due {
+		t.Fatalf("probe after the sweep: due %v, err %v; want nothing due", due, err)
 	}
 	sl, r := slotState(t, f), relByName(t, f, web1080)
 	if sl.State != mediafiles.SlotWanted || sl.HeldReleaseID != nil || sl.NextTryAt != nil {
