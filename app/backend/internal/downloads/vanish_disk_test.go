@@ -105,3 +105,12 @@ func TestCompleteOnDiskNeverLeavesTheSaveFolder(t *testing.T) {
 		t.Fatal("usenet download taken for a torrent")
 	}
 }
+
+func TestCompleteOnDiskNeedsTheDownloadItself(t *testing.T) {
+	save := t.TempDir()
+	writeFile(t, filepath.Join(save, "info.nfo"), 4)
+	d := domain.Download{Progress: 1, SavePath: save, FilesSeen: []domain.SeenFile{{Name: "Movie.mkv", Size: 64}, {Name: "info.nfo", Size: 4}}}
+	if completeOnDisk(d, domain.Downloader{Protocol: "torrent"}) {
+		t.Fatal("a leftover .nfo finished the download")
+	}
+}

@@ -25,6 +25,7 @@ func completeOnDisk(d domain.Download, dr domain.Downloader) bool {
 	if !ok || !filepath.IsAbs(root) {
 		return false
 	}
+	// found counts video, music and archive files: a leftover .nfo or .txt is not the download.
 	found := 0
 	for _, f := range d.FilesSeen {
 		name := filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/"))
@@ -40,7 +41,9 @@ func completeOnDisk(d domain.Download, dr domain.Downloader) bool {
 		case !fi.Mode().IsRegular() || fi.Size() != f.Size:
 			return false
 		}
-		found++
+		if isMediaExt(name) || archiveExt[strings.ToLower(filepath.Ext(name))] {
+			found++
+		}
 	}
 	return found > 0
 }
