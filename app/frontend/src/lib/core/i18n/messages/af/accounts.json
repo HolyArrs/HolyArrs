@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Deelkode of JSON",
 	"accounts.theme.importGo": "Voeg by My temas",
 	"accounts.theme.shareBody": "Stuur die kode in 'n klets of laai die lêer af. Enigiemand kan dit invoer.",
-	"accounts.theme.shareCode": "Deelkode"
+	"accounts.theme.shareCode": "Deelkode",
+	"accounts.calendarLink.title": "Kalenderskakel",
+	"accounts.calendarLink.desc": "Sien jou Kalender in Google Calendar, Apple Calendar of Thunderbird. Enigiemand met die skakel kan dit lees.",
+	"accounts.calendarLink.on": "Jou skakel is aan",
+	"accounts.calendarLink.off": "Nog geen skakel nie",
+	"accounts.calendarLink.make": "Maak skakel",
+	"accounts.calendarLink.again": "Maak ’n nuwe skakel",
+	"accounts.calendarLink.remove": "Verwyder skakel",
+	"accounts.calendarLink.what": "Wat dit wys",
+	"accounts.calendarLink.cinema": "🎟️ dui ’n fliekdatum aan."
 }

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Msimbo wa kushiriki au JSON",
 	"accounts.theme.importGo": "Ongeza kwenye Mandhari zangu",
 	"accounts.theme.shareBody": "Tuma msimbo kwenye mazungumzo au pakua faili. Mtu yeyote anaweza kuiingiza.",
-	"accounts.theme.shareCode": "Msimbo wa kushiriki"
+	"accounts.theme.shareCode": "Msimbo wa kushiriki",
+	"accounts.calendarLink.title": "Kiungo cha kalenda",
+	"accounts.calendarLink.desc": "Tazama Kalenda yako katika Google Calendar, Apple Calendar au Thunderbird. Yeyote aliye na kiungo anaweza kuisoma.",
+	"accounts.calendarLink.on": "Kiungo chako kimewashwa",
+	"accounts.calendarLink.off": "Bado hakuna kiungo",
+	"accounts.calendarLink.make": "Unda kiungo",
+	"accounts.calendarLink.again": "Unda kiungo kipya",
+	"accounts.calendarLink.remove": "Ondoa kiungo",
+	"accounts.calendarLink.what": "Kinachoonyesha",
+	"accounts.calendarLink.cinema": "🎟️ huashiria tarehe ya sinema."
 }

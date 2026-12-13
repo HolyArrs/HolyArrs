@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "શેર કોડ કે JSON",
 	"accounts.theme.importGo": "મારી થીમ્સમાં ઉમેરો",
 	"accounts.theme.shareBody": "કોડ ચેટમાં મોકલો અથવા ફાઇલ ડાઉનલોડ કરો. કોઈપણ તેને ઇમ્પોર્ટ કરી શકે.",
-	"accounts.theme.shareCode": "શેર કોડ"
+	"accounts.theme.shareCode": "શેર કોડ",
+	"accounts.calendarLink.title": "કેલેન્ડર લિંક",
+	"accounts.calendarLink.desc": "Google Calendar, Apple Calendar અથવા Thunderbird માં તમારું કેલેન્ડર જુઓ. જેની પાસે લિંક હોય તે તેને વાંચી શકે છે.",
+	"accounts.calendarLink.on": "તમારી લિંક ચાલુ છે",
+	"accounts.calendarLink.off": "હજી કોઈ લિંક નથી",
+	"accounts.calendarLink.make": "લિંક બનાવો",
+	"accounts.calendarLink.again": "નવી લિંક બનાવો",
+	"accounts.calendarLink.remove": "લિંક દૂર કરો",
+	"accounts.calendarLink.what": "તે શું બતાવે છે",
+	"accounts.calendarLink.cinema": "🎟️ સિનેમાઘરની તારીખ દર્શાવે છે."
 }

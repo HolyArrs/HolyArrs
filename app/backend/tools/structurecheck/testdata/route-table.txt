@@ -27,6 +27,7 @@ DELETE /api/v1/metadata/show/{tmdb_id}/follow auth=signed_in scope=write assuran
 DELETE /api/v1/migrate/moves/{id} auth=users scope=admin assurance=false part=core
 DELETE /api/v1/migrate/saved-keys auth=owner scope=admin assurance=false part=core
 DELETE /api/v1/migrate/snapshots/{id} auth=users scope=admin assurance=false part=core
+DELETE /api/v1/my/calendar-feed auth=signed_in scope=write assurance=false part=media
 DELETE /api/v1/my/plugin-links/{plugin} auth=self scope=write assurance=false part=core
 DELETE /api/v1/my/simkl auth=signed_in scope=write assurance=false part=core
 DELETE /api/v1/my/themes/{id} auth=signed_in scope=write assurance=false part=core
@@ -115,6 +116,7 @@ GET /api/v1/backups auth=settings scope=admin assurance=false part=core
 GET /api/v1/backups/{name} auth=owner scope=admin assurance=true part=core
 GET /api/v1/bridges auth=manage_library scope=read assurance=false part=core
 GET /api/v1/calendar auth=signed_in scope=read assurance=false part=media
+GET /api/v1/calendar.ics auth=signed_in scope=calendar_read assurance=false part=media
 GET /api/v1/collections auth=signed_in scope=read assurance=false part=movies
 GET /api/v1/collections/missing auth=signed_in scope=read assurance=false part=movies
 GET /api/v1/collections/{id} auth=signed_in scope=read assurance=false part=movies
@@ -219,6 +221,7 @@ GET /api/v1/music/browse/{kind}/{slug} auth=signed_in scope=read assurance=false
 GET /api/v1/music/genre-art/{slug} auth=signed_in scope=read assurance=false part=music
 GET /api/v1/music/genre/{slug} auth=signed_in scope=read assurance=false part=music
 GET /api/v1/my/alerts auth=signed_in scope=read assurance=false part=core
+GET /api/v1/my/calendar-feed auth=signed_in scope=read assurance=false part=media
 GET /api/v1/my/follows auth=signed_in scope=read assurance=false part=media
 GET /api/v1/my/plex-watchlist auth=signed_in scope=read assurance=false part=wishlist
 GET /api/v1/my/plugin-links auth=self scope=admin assurance=false part=core
@@ -595,6 +598,7 @@ POST /api/v1/migrate/plan auth=users scope=admin assurance=false part=core
 POST /api/v1/migrate/preview auth=users scope=admin assurance=false part=core
 POST /api/v1/migrate/probe auth=users scope=admin assurance=false part=core
 POST /api/v1/migrate/read auth=users scope=admin assurance=false part=core
+POST /api/v1/my/calendar-feed auth=signed_in scope=write assurance=false part=media
 POST /api/v1/my/plex-watchlist/check auth=signed_in scope=write assurance=false part=wishlist
 POST /api/v1/my/plugin-links auth=self scope=write assurance=false part=core
 POST /api/v1/my/simkl auth=signed_in scope=write assurance=false part=core

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Paylaşım kodu və ya JSON",
 	"accounts.theme.importGo": "Mənim mövzularıma əlavə et",
 	"accounts.theme.shareBody": "Kodu söhbətdə göndərin və ya faylı endirin. Hər kəs onu idxal edə bilər.",
-	"accounts.theme.shareCode": "Paylaşım kodu"
+	"accounts.theme.shareCode": "Paylaşım kodu",
+	"accounts.calendarLink.title": "Təqvim keçidi",
+	"accounts.calendarLink.desc": "Təqviminizi Google Calendar, Apple Calendar və ya Thunderbird-də görün. Keçidi olan hər kəs onu oxuya bilər.",
+	"accounts.calendarLink.on": "Keçidiniz aktivdir",
+	"accounts.calendarLink.off": "Hələ keçid yoxdur",
+	"accounts.calendarLink.make": "Keçid yarat",
+	"accounts.calendarLink.again": "Yeni keçid yarat",
+	"accounts.calendarLink.remove": "Keçidi sil",
+	"accounts.calendarLink.what": "Nə göstərir",
+	"accounts.calendarLink.cinema": "🎟️ kinoteatr tarixini bildirir."
 }

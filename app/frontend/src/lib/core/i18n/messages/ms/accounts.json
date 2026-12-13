@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Kod kongsi atau JSON",
 	"accounts.theme.importGo": "Tambah ke Tema saya",
 	"accounts.theme.shareBody": "Hantar kod dalam sembang atau muat turun fail. Sesiapa sahaja boleh mengimportnya.",
-	"accounts.theme.shareCode": "Kod kongsi"
+	"accounts.theme.shareCode": "Kod kongsi",
+	"accounts.calendarLink.title": "Pautan kalendar",
+	"accounts.calendarLink.desc": "Lihat Kalendar anda dalam Google Calendar, Apple Calendar atau Thunderbird. Sesiapa yang mempunyai pautan ini boleh membacanya.",
+	"accounts.calendarLink.on": "Pautan anda aktif",
+	"accounts.calendarLink.off": "Belum ada pautan",
+	"accounts.calendarLink.make": "Buat pautan",
+	"accounts.calendarLink.again": "Buat pautan baharu",
+	"accounts.calendarLink.remove": "Alih keluar pautan",
+	"accounts.calendarLink.what": "Apa yang dipaparkan",
+	"accounts.calendarLink.cinema": "🎟️ menandakan tarikh pawagam."
 }

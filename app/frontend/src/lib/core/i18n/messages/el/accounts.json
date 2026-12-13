@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Κωδικός κοινοποίησης ή JSON",
 	"accounts.theme.importGo": "Προσθήκη στα Θέματά μου",
 	"accounts.theme.shareBody": "Στείλτε τον κωδικό σε μια συνομιλία ή κατεβάστε το αρχείο. Οποιοσδήποτε μπορεί να το εισαγάγει.",
-	"accounts.theme.shareCode": "Κωδικός κοινοποίησης"
+	"accounts.theme.shareCode": "Κωδικός κοινοποίησης",
+	"accounts.calendarLink.title": "Σύνδεσμος ημερολογίου",
+	"accounts.calendarLink.desc": "Δείτε το Ημερολόγιό σας στο Google Calendar, το Apple Calendar ή το Thunderbird. Όποιος έχει τον σύνδεσμο μπορεί να το διαβάσει.",
+	"accounts.calendarLink.on": "Ο σύνδεσμός σας είναι ενεργός",
+	"accounts.calendarLink.off": "Δεν υπάρχει ακόμη σύνδεσμος",
+	"accounts.calendarLink.make": "Δημιουργία συνδέσμου",
+	"accounts.calendarLink.again": "Δημιουργία νέου συνδέσμου",
+	"accounts.calendarLink.remove": "Κατάργηση συνδέσμου",
+	"accounts.calendarLink.what": "Τι εμφανίζει",
+	"accounts.calendarLink.cinema": "🎟️ σημαίνει ημερομηνία κινηματογράφου."
 }

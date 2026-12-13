@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Կիսման կոդ կամ JSON",
 	"accounts.theme.importGo": "Ավելացնել Իմ թեմաներին",
 	"accounts.theme.shareBody": "Ուղարկեք կոդը զրույցում կամ ներբեռնեք ֆայլը։ Ցանկացածը կարող է այն ներմուծել։",
-	"accounts.theme.shareCode": "Կիսման կոդ"
+	"accounts.theme.shareCode": "Կիսման կոդ",
+	"accounts.calendarLink.title": "Օրացույցի հղում",
+	"accounts.calendarLink.desc": "Տեսեք ձեր Օրացույցը Google Calendar-ում, Apple Calendar-ում կամ Thunderbird-ում։ Հղումն ունեցող ցանկացած անձ կարող է կարդալ այն։",
+	"accounts.calendarLink.on": "Ձեր հղումը միացված է",
+	"accounts.calendarLink.off": "Դեռ հղում չկա",
+	"accounts.calendarLink.make": "Ստեղծել հղում",
+	"accounts.calendarLink.again": "Ստեղծել նոր հղում",
+	"accounts.calendarLink.remove": "Հեռացնել հղումը",
+	"accounts.calendarLink.what": "Ինչ է ցույց տալիս",
+	"accounts.calendarLink.cinema": "🎟️-ն նշում է կինոթատրոնի ամսաթիվը։"
 }

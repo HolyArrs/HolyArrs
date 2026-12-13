@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "ಹಂಚಿಕೆ ಕೋಡ್ ಅಥವಾ JSON",
 	"accounts.theme.importGo": "ನನ್ನ ಥೀಮ್‌ಗಳಿಗೆ ಸೇರಿಸಿ",
 	"accounts.theme.shareBody": "ಕೋಡ್ ಅನ್ನು ಚಾಟ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ ಅಥವಾ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಯಾರಾದರೂ ಅದನ್ನು ಆಮದು ಮಾಡಬಹುದು.",
-	"accounts.theme.shareCode": "ಹಂಚಿಕೆ ಕೋಡ್"
+	"accounts.theme.shareCode": "ಹಂಚಿಕೆ ಕೋಡ್",
+	"accounts.calendarLink.title": "ಕ್ಯಾಲೆಂಡರ್ ಲಿಂಕ್",
+	"accounts.calendarLink.desc": "ನಿಮ್ಮ ಕ್ಯಾಲೆಂಡರ್ ಅನ್ನು Google Calendar, Apple Calendar ಅಥವಾ Thunderbird ನಲ್ಲಿ ನೋಡಿ. ಲಿಂಕ್ ಇರುವ ಯಾರಾದರೂ ಅದನ್ನು ಓದಬಹುದು.",
+	"accounts.calendarLink.on": "ನಿಮ್ಮ ಲಿಂಕ್ ಆನ್ ಆಗಿದೆ",
+	"accounts.calendarLink.off": "ಇನ್ನೂ ಲಿಂಕ್ ಇಲ್ಲ",
+	"accounts.calendarLink.make": "ಲಿಂಕ್ ರಚಿಸಿ",
+	"accounts.calendarLink.again": "ಹೊಸ ಲಿಂಕ್ ರಚಿಸಿ",
+	"accounts.calendarLink.remove": "ಲಿಂಕ್ ತೆಗೆದುಹಾಕಿ",
+	"accounts.calendarLink.what": "ಅದು ತೋರಿಸುವುದು",
+	"accounts.calendarLink.cinema": "🎟️ ಸಿನಿಮಾ ಮಂದಿರದ ದಿನಾಂಕವನ್ನು ಸೂಚಿಸುತ್ತದೆ."
 }

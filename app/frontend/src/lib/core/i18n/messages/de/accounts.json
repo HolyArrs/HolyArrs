@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Teilen-Code oder JSON",
 	"accounts.theme.importGo": "Zu Meine Designs hinzufügen",
 	"accounts.theme.shareBody": "Schick den Code in einem Chat oder lade die Datei herunter. Jeder kann sie importieren.",
-	"accounts.theme.shareCode": "Teilen-Code"
+	"accounts.theme.shareCode": "Teilen-Code",
+	"accounts.calendarLink.title": "Kalenderlink",
+	"accounts.calendarLink.desc": "Sieh deinen Kalender in Google Kalender, Apple Kalender oder Thunderbird. Wer den Link hat, kann ihn lesen.",
+	"accounts.calendarLink.on": "Dein Link ist aktiv",
+	"accounts.calendarLink.off": "Noch kein Link",
+	"accounts.calendarLink.make": "Link erstellen",
+	"accounts.calendarLink.again": "Neuen Link erstellen",
+	"accounts.calendarLink.remove": "Link entfernen",
+	"accounts.calendarLink.what": "Was er zeigt",
+	"accounts.calendarLink.cinema": "🎟️ steht für einen Kinotermin."
 }

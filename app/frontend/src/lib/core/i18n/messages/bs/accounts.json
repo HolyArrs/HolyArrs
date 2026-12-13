@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Kod za dijeljenje ili JSON",
 	"accounts.theme.importGo": "Dodaj u Moje teme",
 	"accounts.theme.shareBody": "Pošaljite kod u chatu ili preuzmite datoteku. Svako je može uvesti.",
-	"accounts.theme.shareCode": "Kod za dijeljenje"
+	"accounts.theme.shareCode": "Kod za dijeljenje",
+	"accounts.calendarLink.title": "Link kalendara",
+	"accounts.calendarLink.desc": "Pogledajte svoj kalendar u Google Calendaru, Apple Calendaru ili Thunderbirdu. Svako ko ima link može ga čitati.",
+	"accounts.calendarLink.on": "Vaš link je uključen",
+	"accounts.calendarLink.off": "Još nema linka",
+	"accounts.calendarLink.make": "Napravi link",
+	"accounts.calendarLink.again": "Napravi novi link",
+	"accounts.calendarLink.remove": "Ukloni link",
+	"accounts.calendarLink.what": "Šta prikazuje",
+	"accounts.calendarLink.cinema": "🎟️ označava kino datum."
 }

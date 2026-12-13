@@ -20,6 +20,20 @@ To jump to a day, press **Pick a day**. To link a month, add `?month=YYYY-MM`, f
 
 Press **Follow** on its row. Press **Unfollow** to stop. Asking for a title follows it for you.
 
+## Put it in your calendar app
+
+Google Calendar, Apple Calendar and Thunderbird can show your Calendar and keep it up to date.
+
+1. Open **My account** and find **Calendar link**. Press **Make link**.
+2. Copy the link now. It is shown only once.
+3. In your calendar app, add a calendar from a web address and paste the link.
+
+Each date is an all-day event, from 30 days back to 90 days ahead. A movie with only a cinema date is marked 🎟️. Your age limit applies to the feed too.
+
+The link needs no password, so anyone who has it can read it. It reaches nothing else. **Make a new link** stops the old one, and **Remove link** ends it. To show one kind only, add `&titles=movies`, `&titles=shows` or `&titles=music`.
+
+The calendar app must be able to reach your server. Google Calendar reads the link from Google's servers, so it only works with a server that is reachable from the internet.
+
 ## Choices
 
 ### Which dates

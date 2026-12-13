@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "קוד שיתוף או JSON",
 	"accounts.theme.importGo": "הוספה לערכות הנושא שלי",
 	"accounts.theme.shareBody": "שלחו את הקוד בצ'אט או הורידו את הקובץ. כל אחד יכול לייבא אותו.",
-	"accounts.theme.shareCode": "קוד שיתוף"
+	"accounts.theme.shareCode": "קוד שיתוף",
+	"accounts.calendarLink.title": "קישור ליומן",
+	"accounts.calendarLink.desc": "אפשר לראות את לוח השנה שלך ב-Google Calendar, ב-Apple Calendar או ב-Thunderbird. כל מי שיש לו את הקישור יכול לקרוא אותו.",
+	"accounts.calendarLink.on": "הקישור שלך פעיל",
+	"accounts.calendarLink.off": "עדיין אין קישור",
+	"accounts.calendarLink.make": "יצירת קישור",
+	"accounts.calendarLink.again": "יצירת קישור חדש",
+	"accounts.calendarLink.remove": "הסרת הקישור",
+	"accounts.calendarLink.what": "מה מוצג בו",
+	"accounts.calendarLink.cinema": "🎟️ מסמן תאריך בקולנוע."
 }

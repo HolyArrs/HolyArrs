@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "کد اشتراک یا JSON",
 	"accounts.theme.importGo": "افزودن به پوسته‌های من",
 	"accounts.theme.shareBody": "کد را در گفتگو بفرستید یا فایل را دانلود کنید. هر کسی می‌تواند آن را وارد کند.",
-	"accounts.theme.shareCode": "کد اشتراک"
+	"accounts.theme.shareCode": "کد اشتراک",
+	"accounts.calendarLink.title": "پیوند تقویم",
+	"accounts.calendarLink.desc": "تقویم خود را در Google Calendar، Apple Calendar یا Thunderbird ببینید. هر کسی پیوند را داشته باشد می‌تواند آن را بخواند.",
+	"accounts.calendarLink.on": "پیوند شما روشن است",
+	"accounts.calendarLink.off": "هنوز پیوندی نیست",
+	"accounts.calendarLink.make": "ساخت پیوند",
+	"accounts.calendarLink.again": "ساخت پیوند تازه",
+	"accounts.calendarLink.remove": "حذف پیوند",
+	"accounts.calendarLink.what": "چه چیزی نشان می‌دهد",
+	"accounts.calendarLink.cinema": "🎟️ نشانه تاریخ سینمایی است."
 }

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "မျှဝေကုဒ် သို့မဟုတ် JSON",
 	"accounts.theme.importGo": "ကျွန်ုပ်၏ အပြင်အဆင်များသို့ ထည့်",
 	"accounts.theme.shareBody": "ကုဒ်ကို chat တွင် ပို့ပါ သို့မဟုတ် ဖိုင်ကို ဒေါင်းလုဒ်လုပ်ပါ။ မည်သူမဆို တင်သွင်းနိုင်သည်။",
-	"accounts.theme.shareCode": "မျှဝေကုဒ်"
+	"accounts.theme.shareCode": "မျှဝေကုဒ်",
+	"accounts.calendarLink.title": "ပြက္ခဒိန်လင့်ခ်",
+	"accounts.calendarLink.desc": "သင့်ပြက္ခဒိန်ကို Google Calendar၊ Apple Calendar သို့မဟုတ် Thunderbird တွင် ကြည့်ပါ။ လင့်ခ်ရှိသူတိုင်း ဖတ်နိုင်ပါသည်။",
+	"accounts.calendarLink.on": "သင့်လင့်ခ် ဖွင့်ထားသည်",
+	"accounts.calendarLink.off": "လင့်ခ် မရှိသေးပါ",
+	"accounts.calendarLink.make": "လင့်ခ် ဖန်တီးရန်",
+	"accounts.calendarLink.again": "လင့်ခ်အသစ် ဖန်တီးရန်",
+	"accounts.calendarLink.remove": "လင့်ခ် ဖယ်ရှားရန်",
+	"accounts.calendarLink.what": "ပြသမည့်အရာ",
+	"accounts.calendarLink.cinema": "🎟️ သည် ရုပ်ရှင်ရုံ ရက်စွဲကို ပြသည်။"
 }

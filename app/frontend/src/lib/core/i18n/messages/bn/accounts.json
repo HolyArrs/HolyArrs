@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "শেয়ার কোড বা JSON",
 	"accounts.theme.importGo": "আমার থিমে যোগ করুন",
 	"accounts.theme.shareBody": "কোডটি চ্যাটে পাঠান বা ফাইল ডাউনলোড করুন। যে কেউ ইমপোর্ট করতে পারে।",
-	"accounts.theme.shareCode": "শেয়ার কোড"
+	"accounts.theme.shareCode": "শেয়ার কোড",
+	"accounts.calendarLink.title": "ক্যালেন্ডার লিংক",
+	"accounts.calendarLink.desc": "Google Calendar, Apple Calendar বা Thunderbird-এ আপনার ক্যালেন্ডার দেখুন। লিংকটি যার কাছে থাকবে সে-ই এটি পড়তে পারবে।",
+	"accounts.calendarLink.on": "আপনার লিংক চালু আছে",
+	"accounts.calendarLink.off": "এখনও কোনো লিংক নেই",
+	"accounts.calendarLink.make": "লিংক তৈরি করুন",
+	"accounts.calendarLink.again": "নতুন লিংক তৈরি করুন",
+	"accounts.calendarLink.remove": "লিংক সরান",
+	"accounts.calendarLink.what": "এতে যা দেখায়",
+	"accounts.calendarLink.cinema": "🎟️ মানে সিনেমা হলের তারিখ।"
 }

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Kód ke sdílení nebo JSON",
 	"accounts.theme.importGo": "Přidat do Mých motivů",
 	"accounts.theme.shareBody": "Pošlete kód v chatu nebo stáhněte soubor. Importovat ho může kdokoli.",
-	"accounts.theme.shareCode": "Kód ke sdílení"
+	"accounts.theme.shareCode": "Kód ke sdílení",
+	"accounts.calendarLink.title": "Odkaz na kalendář",
+	"accounts.calendarLink.desc": "Zobrazte si kalendář v Google Kalendáři, Apple Kalendáři nebo Thunderbirdu. Kdo má odkaz, může ho číst.",
+	"accounts.calendarLink.on": "Váš odkaz je zapnutý",
+	"accounts.calendarLink.off": "Zatím žádný odkaz",
+	"accounts.calendarLink.make": "Vytvořit odkaz",
+	"accounts.calendarLink.again": "Vytvořit nový odkaz",
+	"accounts.calendarLink.remove": "Odebrat odkaz",
+	"accounts.calendarLink.what": "Co zobrazuje",
+	"accounts.calendarLink.cinema": "🎟️ označuje premiéru v kině."
 }

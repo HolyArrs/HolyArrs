@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "షేర్ కోడ్ లేదా JSON",
 	"accounts.theme.importGo": "నా థీమ్‌లకు జోడించండి",
 	"accounts.theme.shareBody": "కోడ్‌ను చాట్‌లో పంపండి లేదా ఫైల్ డౌన్‌లోడ్ చేయండి. ఎవరైనా ఇంపోర్ట్ చేయవచ్చు.",
-	"accounts.theme.shareCode": "షేర్ కోడ్"
+	"accounts.theme.shareCode": "షేర్ కోడ్",
+	"accounts.calendarLink.title": "క్యాలెండర్ లింక్",
+	"accounts.calendarLink.desc": "మీ క్యాలెండర్‌ను Google Calendar, Apple Calendar లేదా Thunderbirdలో చూడండి. లింక్ ఉన్న ఎవరైనా దాన్ని చదవగలరు.",
+	"accounts.calendarLink.on": "మీ లింక్ ఆన్‌లో ఉంది",
+	"accounts.calendarLink.off": "ఇంకా లింక్ లేదు",
+	"accounts.calendarLink.make": "లింక్ తయారు చేయి",
+	"accounts.calendarLink.again": "కొత్త లింక్ తయారు చేయి",
+	"accounts.calendarLink.remove": "లింక్ తీసివేయి",
+	"accounts.calendarLink.what": "అది చూపేది",
+	"accounts.calendarLink.cinema": "🎟️ సినిమా హాల్ తేదీని సూచిస్తుంది."
 }

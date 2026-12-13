@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Jakokoodi tai JSON",
 	"accounts.theme.importGo": "Lisää Omiin teemoihin",
 	"accounts.theme.shareBody": "Lähetä koodi chatissa tai lataa tiedosto. Kuka tahansa voi tuoda sen.",
-	"accounts.theme.shareCode": "Jakokoodi"
+	"accounts.theme.shareCode": "Jakokoodi",
+	"accounts.calendarLink.title": "Kalenterilinkki",
+	"accounts.calendarLink.desc": "Näe kalenterisi Google Kalenterissa, Apple Kalenterissa tai Thunderbirdissa. Kuka tahansa linkin saanut voi lukea sen.",
+	"accounts.calendarLink.on": "Linkkisi on käytössä",
+	"accounts.calendarLink.off": "Ei vielä linkkiä",
+	"accounts.calendarLink.make": "Luo linkki",
+	"accounts.calendarLink.again": "Luo uusi linkki",
+	"accounts.calendarLink.remove": "Poista linkki",
+	"accounts.calendarLink.what": "Mitä se näyttää",
+	"accounts.calendarLink.cinema": "🎟️ merkitsee elokuvateatteripäivää."
 }

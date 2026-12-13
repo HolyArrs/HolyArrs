@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "பகிர்வுக் குறியீடு அல்லது JSON",
 	"accounts.theme.importGo": "என் தீம்களில் சேர்",
 	"accounts.theme.shareBody": "குறியீட்டை அரட்டையில் அனுப்பவும் அல்லது கோப்பைப் பதிவிறக்கவும். யார் வேண்டுமானாலும் இறக்கலாம்.",
-	"accounts.theme.shareCode": "பகிர்வுக் குறியீடு"
+	"accounts.theme.shareCode": "பகிர்வுக் குறியீடு",
+	"accounts.calendarLink.title": "நாள்காட்டி இணைப்பு",
+	"accounts.calendarLink.desc": "உங்கள் நாள்காட்டியை Google Calendar, Apple Calendar அல்லது Thunderbird-இல் பாருங்கள். இணைப்பு உள்ள எவரும் அதைப் படிக்கலாம்.",
+	"accounts.calendarLink.on": "உங்கள் இணைப்பு இயக்கத்தில் உள்ளது",
+	"accounts.calendarLink.off": "இன்னும் இணைப்பு இல்லை",
+	"accounts.calendarLink.make": "இணைப்பை உருவாக்கு",
+	"accounts.calendarLink.again": "புதிய இணைப்பை உருவாக்கு",
+	"accounts.calendarLink.remove": "இணைப்பை அகற்று",
+	"accounts.calendarLink.what": "அது காட்டுவது",
+	"accounts.calendarLink.cinema": "🎟️ திரையரங்கத் தேதியைக் குறிக்கும்."
 }

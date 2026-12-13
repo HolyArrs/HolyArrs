@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Megosztási kód vagy JSON",
 	"accounts.theme.importGo": "Hozzáadás a Saját témákhoz",
 	"accounts.theme.shareBody": "Küldd el a kódot csevegésben, vagy töltsd le a fájlt. Bárki importálhatja.",
-	"accounts.theme.shareCode": "Megosztási kód"
+	"accounts.theme.shareCode": "Megosztási kód",
+	"accounts.calendarLink.title": "Naptárlink",
+	"accounts.calendarLink.desc": "Nézd meg a Naptáradat a Google Naptárban, az Apple Naptárban vagy a Thunderbirdben. Aki ismeri a linket, el tudja olvasni.",
+	"accounts.calendarLink.on": "A linked be van kapcsolva",
+	"accounts.calendarLink.off": "Még nincs link",
+	"accounts.calendarLink.make": "Link készítése",
+	"accounts.calendarLink.again": "Új link készítése",
+	"accounts.calendarLink.remove": "Link eltávolítása",
+	"accounts.calendarLink.what": "Mit mutasson",
+	"accounts.calendarLink.cinema": "A 🎟️ mozis dátumot jelöl."
 }

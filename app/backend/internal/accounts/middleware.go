@@ -48,6 +48,17 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 			return
 		}
+		// A calendar app cannot send a header, so the feed takes its key in
+		// the address: this one route, and only a key that reaches nothing else.
+		if feedByAddress(r) {
+			who, ok := a.checkKey(r.Context(), r.URL.Query().Get("key"))
+			if !ok || !onlyCalendar(who.Scopes) || !internetKeyOK(r, who) {
+				fail(w, http.StatusUnauthorized, "API key not accepted")
+				return
+			}
+			next.ServeHTTP(w, r.WithContext(webserver.ContextWith(r.Context(), who)))
+			return
+		}
 		if public(r) {
 			// First-run setup only from the home network, never through a plugin.
 			if setupRoute(r) && r.Header.Get(PluginProxyHeader) != "" {

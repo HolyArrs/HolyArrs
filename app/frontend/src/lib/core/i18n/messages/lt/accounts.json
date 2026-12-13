@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Bendrinimo kodas arba JSON",
 	"accounts.theme.importGo": "Pridėti prie Mano temų",
 	"accounts.theme.shareBody": "Nusiųskite kodą pokalbyje arba atsisiųskite failą. Importuoti gali bet kas.",
-	"accounts.theme.shareCode": "Bendrinimo kodas"
+	"accounts.theme.shareCode": "Bendrinimo kodas",
+	"accounts.calendarLink.title": "Kalendoriaus nuoroda",
+	"accounts.calendarLink.desc": "Matykite savo kalendorių „Google Calendar“, „Apple Calendar“ arba „Thunderbird“. Jį gali skaityti visi, turintys nuorodą.",
+	"accounts.calendarLink.on": "Jūsų nuoroda įjungta",
+	"accounts.calendarLink.off": "Nuorodos dar nėra",
+	"accounts.calendarLink.make": "Sukurti nuorodą",
+	"accounts.calendarLink.again": "Sukurti naują nuorodą",
+	"accounts.calendarLink.remove": "Pašalinti nuorodą",
+	"accounts.calendarLink.what": "Ką ji rodo",
+	"accounts.calendarLink.cinema": "🎟️ žymi kino teatro datą."
 }

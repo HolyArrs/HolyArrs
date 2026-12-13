@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "ਸਾਂਝਾ ਕੋਡ ਜਾਂ JSON",
 	"accounts.theme.importGo": "ਮੇਰੀਆਂ ਥੀਮਾਂ ਵਿੱਚ ਜੋੜੋ",
 	"accounts.theme.shareBody": "ਕੋਡ ਚੈਟ ਵਿੱਚ ਭੇਜੋ ਜਾਂ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ। ਕੋਈ ਵੀ ਇਸਨੂੰ ਇੰਪੋਰਟ ਕਰ ਸਕਦਾ ਹੈ।",
-	"accounts.theme.shareCode": "ਸਾਂਝਾ ਕੋਡ"
+	"accounts.theme.shareCode": "ਸਾਂਝਾ ਕੋਡ",
+	"accounts.calendarLink.title": "ਕੈਲੰਡਰ ਲਿੰਕ",
+	"accounts.calendarLink.desc": "ਆਪਣਾ ਕੈਲੰਡਰ Google Calendar, Apple Calendar ਜਾਂ Thunderbird ਵਿੱਚ ਵੇਖੋ। ਜਿਸ ਕੋਲ ਵੀ ਲਿੰਕ ਹੈ, ਉਹ ਇਸਨੂੰ ਪੜ੍ਹ ਸਕਦਾ ਹੈ।",
+	"accounts.calendarLink.on": "ਤੁਹਾਡਾ ਲਿੰਕ ਚਾਲੂ ਹੈ",
+	"accounts.calendarLink.off": "ਅਜੇ ਕੋਈ ਲਿੰਕ ਨਹੀਂ",
+	"accounts.calendarLink.make": "ਲਿੰਕ ਬਣਾਓ",
+	"accounts.calendarLink.again": "ਨਵਾਂ ਲਿੰਕ ਬਣਾਓ",
+	"accounts.calendarLink.remove": "ਲਿੰਕ ਹਟਾਓ",
+	"accounts.calendarLink.what": "ਇਹ ਕੀ ਵਿਖਾਉਂਦਾ ਹੈ",
+	"accounts.calendarLink.cinema": "🎟️ ਸਿਨੇਮਾ ਘਰ ਦੀ ਤਾਰੀਖ ਦੱਸਦਾ ਹੈ।"
 }

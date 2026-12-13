@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Delekode eller JSON",
 	"accounts.theme.importGo": "Legg til i Mine temaer",
 	"accounts.theme.shareBody": "Send koden i en chat eller last ned filen. Alle kan importere den.",
-	"accounts.theme.shareCode": "Delekode"
+	"accounts.theme.shareCode": "Delekode",
+	"accounts.calendarLink.title": "Kalenderlenke",
+	"accounts.calendarLink.desc": "Se Kalenderen din i Google Kalender, Apple Kalender eller Thunderbird. Alle som har lenken, kan lese den.",
+	"accounts.calendarLink.on": "Lenken din er på",
+	"accounts.calendarLink.off": "Ingen lenke ennå",
+	"accounts.calendarLink.make": "Lag lenke",
+	"accounts.calendarLink.again": "Lag ny lenke",
+	"accounts.calendarLink.remove": "Fjern lenken",
+	"accounts.calendarLink.what": "Hva den viser",
+	"accounts.calendarLink.cinema": "🎟️ markerer en kinodato."
 }

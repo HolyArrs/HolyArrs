@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Delningskod eller JSON",
 	"accounts.theme.importGo": "Lägg till i Mina teman",
 	"accounts.theme.shareBody": "Skicka koden i en chatt eller ladda ner filen. Vem som helst kan importera den.",
-	"accounts.theme.shareCode": "Delningskod"
+	"accounts.theme.shareCode": "Delningskod",
+	"accounts.calendarLink.title": "Kalenderlänk",
+	"accounts.calendarLink.desc": "Se din Kalender i Google Kalender, Apple Kalender eller Thunderbird. Alla som har länken kan läsa den.",
+	"accounts.calendarLink.on": "Din länk är på",
+	"accounts.calendarLink.off": "Ingen länk än",
+	"accounts.calendarLink.make": "Skapa länk",
+	"accounts.calendarLink.again": "Skapa ny länk",
+	"accounts.calendarLink.remove": "Ta bort länk",
+	"accounts.calendarLink.what": "Vad den visar",
+	"accounts.calendarLink.cinema": "🎟️ markerar ett biodatum."
 }

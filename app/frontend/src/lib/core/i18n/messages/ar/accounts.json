@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "رمز مشاركة أو JSON",
 	"accounts.theme.importGo": "أضف إلى سماتي",
 	"accounts.theme.shareBody": "أرسل الرمز في محادثة أو نزّل الملف. يمكن لأي شخص استيراده.",
-	"accounts.theme.shareCode": "رمز المشاركة"
+	"accounts.theme.shareCode": "رمز المشاركة",
+	"accounts.calendarLink.title": "رابط التقويم",
+	"accounts.calendarLink.desc": "اعرض تقويمك في تقويم Google أو تقويم Apple أو Thunderbird. أي شخص لديه الرابط يمكنه قراءته.",
+	"accounts.calendarLink.on": "رابطك مفعّل",
+	"accounts.calendarLink.off": "لا يوجد رابط بعد",
+	"accounts.calendarLink.make": "إنشاء رابط",
+	"accounts.calendarLink.again": "إنشاء رابط جديد",
+	"accounts.calendarLink.remove": "إزالة الرابط",
+	"accounts.calendarLink.what": "ما الذي يعرضه",
+	"accounts.calendarLink.cinema": "🎟️ تشير إلى موعد العرض في السينما."
 }

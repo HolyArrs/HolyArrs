@@ -27,6 +27,7 @@ DELETE /api/v1/metadata/show/{tmdb_id}/follow delete
 DELETE /api/v1/migrate/moves/{id} admin
 DELETE /api/v1/migrate/saved-keys admin
 DELETE /api/v1/migrate/snapshots/{id} admin
+DELETE /api/v1/my/calendar-feed admin
 DELETE /api/v1/my/plugin-links/{plugin} delete
 DELETE /api/v1/my/simkl delete
 DELETE /api/v1/my/themes/{id} delete
@@ -115,6 +116,7 @@ GET /api/v1/backups admin
 GET /api/v1/backups/{name} admin
 GET /api/v1/bridges see
 GET /api/v1/calendar see
+GET /api/v1/calendar.ics see
 GET /api/v1/collections see
 GET /api/v1/collections/missing see
 GET /api/v1/collections/{id} see
@@ -219,6 +221,7 @@ GET /api/v1/music/browse/{kind}/{slug} see
 GET /api/v1/music/genre-art/{slug} see
 GET /api/v1/music/genre/{slug} see
 GET /api/v1/my/alerts see
+GET /api/v1/my/calendar-feed admin
 GET /api/v1/my/follows see
 GET /api/v1/my/plex-watchlist see
 GET /api/v1/my/plugin-links see
@@ -595,6 +598,7 @@ POST /api/v1/migrate/plan admin
 POST /api/v1/migrate/preview admin
 POST /api/v1/migrate/probe admin
 POST /api/v1/migrate/read admin
+POST /api/v1/my/calendar-feed admin
 POST /api/v1/my/plex-watchlist/check settings
 POST /api/v1/my/plugin-links settings
 POST /api/v1/my/simkl settings

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "កូដចែករំលែក ឬ JSON",
 	"accounts.theme.importGo": "បន្ថែមទៅរចនាប័ទ្មរបស់ខ្ញុំ",
 	"accounts.theme.shareBody": "ផ្ញើកូដក្នុងការជជែក ឬទាញយកឯកសារ។ អ្នកណាក៏អាចនាំចូលវាបាន។",
-	"accounts.theme.shareCode": "កូដចែករំលែក"
+	"accounts.theme.shareCode": "កូដចែករំលែក",
+	"accounts.calendarLink.title": "តំណប្រតិទិន",
+	"accounts.calendarLink.desc": "មើលប្រតិទិនរបស់អ្នកក្នុង Google Calendar, Apple Calendar ឬ Thunderbird។ អ្នកណាមានតំណនេះអាចអានវាបាន។",
+	"accounts.calendarLink.on": "តំណរបស់អ្នកបានបើក",
+	"accounts.calendarLink.off": "មិនទាន់មានតំណ",
+	"accounts.calendarLink.make": "បង្កើតតំណ",
+	"accounts.calendarLink.again": "បង្កើតតំណថ្មី",
+	"accounts.calendarLink.remove": "ដកតំណចេញ",
+	"accounts.calendarLink.what": "អ្វីដែលវាបង្ហាញ",
+	"accounts.calendarLink.cinema": "🎟️ សម្គាល់កាលបរិច្ឆេទចាក់ក្នុងរោងកុន។"
 }

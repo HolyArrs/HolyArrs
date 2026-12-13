@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Partekatze-kodea edo JSON",
 	"accounts.theme.importGo": "Gehitu Nire gaietara",
 	"accounts.theme.shareBody": "Bidali kodea txat batean edo deskargatu fitxategia. Edonork inporta dezake.",
-	"accounts.theme.shareCode": "Partekatze-kodea"
+	"accounts.theme.shareCode": "Partekatze-kodea",
+	"accounts.calendarLink.title": "Egutegiaren esteka",
+	"accounts.calendarLink.desc": "Ikusi zure Egutegia Google Calendar, Apple Calendar edo Thunderbird aplikazioan. Esteka duen edonork irakur dezake.",
+	"accounts.calendarLink.on": "Zure esteka aktibo dago",
+	"accounts.calendarLink.off": "Oraindik ez dago estekarik",
+	"accounts.calendarLink.make": "Sortu esteka",
+	"accounts.calendarLink.again": "Sortu esteka berria",
+	"accounts.calendarLink.remove": "Kendu esteka",
+	"accounts.calendarLink.what": "Zer erakusten duen",
+	"accounts.calendarLink.cinema": "🎟️ ikurrak zinema-data adierazten du."
 }

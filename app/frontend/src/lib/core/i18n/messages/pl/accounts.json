@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Kod udostępniania lub JSON",
 	"accounts.theme.importGo": "Dodaj do Moich motywów",
 	"accounts.theme.shareBody": "Wyślij kod na czacie albo pobierz plik. Każdy może go zaimportować.",
-	"accounts.theme.shareCode": "Kod udostępniania"
+	"accounts.theme.shareCode": "Kod udostępniania",
+	"accounts.calendarLink.title": "Link do kalendarza",
+	"accounts.calendarLink.desc": "Zobacz swój Kalendarz w Kalendarzu Google, Kalendarzu Apple lub Thunderbirdzie. Każdy, kto ma link, może go odczytać.",
+	"accounts.calendarLink.on": "Twój link jest włączony",
+	"accounts.calendarLink.off": "Nie ma jeszcze linku",
+	"accounts.calendarLink.make": "Utwórz link",
+	"accounts.calendarLink.again": "Utwórz nowy link",
+	"accounts.calendarLink.remove": "Usuń link",
+	"accounts.calendarLink.what": "Co pokazuje",
+	"accounts.calendarLink.cinema": "🎟️ oznacza datę kinową."
 }

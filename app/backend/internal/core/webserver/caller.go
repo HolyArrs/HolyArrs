@@ -14,6 +14,7 @@ import (
 const (
 	ScopeHealthRead = "health_read"  // only the health state feed, for monitoring companions
 	ScopeMetrics    = "metrics_read" // only /metrics, counts for Prometheus
+	ScopeCalendar   = "calendar_read" // only the calendar feed, for calendar apps
 	ScopeRead       = "read"         // look: the GET routes that hand out no secrets, plus the health state feed
 	ScopeWrite      = "write"        // change: every other route but the admin ones and the controls
 	ScopeAdmin      = "admin"        // people, invites, ask limits, API keys, password and two-factor, sign-in settings, restore
@@ -155,7 +156,7 @@ func ScopesCover(held []string, scope string) bool {
 	if slices.Contains(held, scope) {
 		return true
 	}
-	if scope == ScopeHealthRead && slices.Contains(held, ScopeRead) {
+	if (scope == ScopeHealthRead || scope == ScopeCalendar) && slices.Contains(held, ScopeRead) {
 		return true
 	}
 	return scope != ScopeControl && scope != ScopeMCP && scope != ScopeCompat && scope != ScopeApp && slices.Contains(held, ScopeAll)

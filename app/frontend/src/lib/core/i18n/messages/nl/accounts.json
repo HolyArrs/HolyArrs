@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Deelcode of JSON",
 	"accounts.theme.importGo": "Toevoegen aan Mijn thema's",
 	"accounts.theme.shareBody": "Stuur de code in een chat of download het bestand. Iedereen kan het importeren.",
-	"accounts.theme.shareCode": "Deelcode"
+	"accounts.theme.shareCode": "Deelcode",
+	"accounts.calendarLink.title": "Agendalink",
+	"accounts.calendarLink.desc": "Bekijk je Agenda in Google Agenda, Apple Agenda of Thunderbird. Iedereen met de link kan hem lezen.",
+	"accounts.calendarLink.on": "Je link staat aan",
+	"accounts.calendarLink.off": "Nog geen link",
+	"accounts.calendarLink.make": "Link maken",
+	"accounts.calendarLink.again": "Nieuwe link maken",
+	"accounts.calendarLink.remove": "Link verwijderen",
+	"accounts.calendarLink.what": "Wat hij toont",
+	"accounts.calendarLink.cinema": "🎟️ staat voor een bioscoopdatum."
 }

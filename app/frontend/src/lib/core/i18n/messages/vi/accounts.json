@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Mã chia sẻ hoặc JSON",
 	"accounts.theme.importGo": "Thêm vào Chủ đề của tôi",
 	"accounts.theme.shareBody": "Gửi mã trong cuộc trò chuyện hoặc tải tệp xuống. Ai cũng có thể nhập.",
-	"accounts.theme.shareCode": "Mã chia sẻ"
+	"accounts.theme.shareCode": "Mã chia sẻ",
+	"accounts.calendarLink.title": "Liên kết lịch",
+	"accounts.calendarLink.desc": "Xem Lịch của bạn trong Google Calendar, Apple Calendar hoặc Thunderbird. Bất kỳ ai có liên kết đều đọc được.",
+	"accounts.calendarLink.on": "Liên kết của bạn đang bật",
+	"accounts.calendarLink.off": "Chưa có liên kết",
+	"accounts.calendarLink.make": "Tạo liên kết",
+	"accounts.calendarLink.again": "Tạo liên kết mới",
+	"accounts.calendarLink.remove": "Xóa liên kết",
+	"accounts.calendarLink.what": "Nội dung hiển thị",
+	"accounts.calendarLink.cinema": "🎟️ đánh dấu ngày chiếu rạp."
 }

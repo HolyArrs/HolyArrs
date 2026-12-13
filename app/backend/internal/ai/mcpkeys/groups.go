@@ -59,6 +59,9 @@ func Parse(names []string) (set Set, ok bool) {
 
 // overrides pin single routes whose path alone says the wrong thing.
 var overrides = map[string]Group{
+	"GET /api/v1/my/calendar-feed":                   Admin, // the person's own link is a key
+	"POST /api/v1/my/calendar-feed":                  Admin, // the person's own link is a key
+	"DELETE /api/v1/my/calendar-feed":                Admin, // the person's own link is a key
 	"GET /api/v1/auth/me":                            See,
 	"GET /api/v1/release-files/{id}":                 Control, // reads the .torrent from the Source, like a pick
 	"POST /api/v1/explore/counts":                    See,     // a read sent as POST

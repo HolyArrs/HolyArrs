@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Share code o JSON",
 	"accounts.theme.importGo": "Idagdag sa Aking mga tema",
 	"accounts.theme.shareBody": "Ipadala ang code sa chat o i-download ang file. Kahit sino ay puwedeng mag-import nito.",
-	"accounts.theme.shareCode": "Share code"
+	"accounts.theme.shareCode": "Share code",
+	"accounts.calendarLink.title": "Link ng kalendaryo",
+	"accounts.calendarLink.desc": "Tingnan ang iyong Kalendaryo sa Google Calendar, Apple Calendar o Thunderbird. Mababasa ito ng sinumang may link.",
+	"accounts.calendarLink.on": "Naka-on ang link mo",
+	"accounts.calendarLink.off": "Wala pang link",
+	"accounts.calendarLink.make": "Gumawa ng link",
+	"accounts.calendarLink.again": "Gumawa ng bagong link",
+	"accounts.calendarLink.remove": "Alisin ang link",
+	"accounts.calendarLink.what": "Ang ipinapakita nito",
+	"accounts.calendarLink.cinema": "Ang 🎟️ ay petsa sa sinehan."
 }

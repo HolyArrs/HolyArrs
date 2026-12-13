@@ -14453,6 +14453,67 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/calendar.ics": {
+      "get": {
+        "parameters": [
+          {
+            "description": "A key holding only calendar_read, for apps that cannot send a header",
+            "in": "query",
+            "name": "key",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Which titles",
+            "in": "query",
+            "name": "titles",
+            "schema": {
+              "enum": [
+                "all",
+                "movies",
+                "shows",
+                "music"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "mine: only what the person follows",
+            "in": "query",
+            "name": "follows",
+            "schema": {
+              "enum": [
+                "mine"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/calendar": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "An iCalendar file"
+          },
+          "400": {
+            "description": "Unknown titles filter"
+          },
+          "401": {
+            "description": "API key not accepted"
+          }
+        },
+        "summary": "The Calendar as an iCal feed for calendar apps, 30 days back to 90 ahead",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "calendar_read"
+      }
+    },
     "/api/v1/collections": {
       "get": {
         "description": "Lists provider-identified movie series that currently have at least one active movie in the Library. For a Kid (a member with an age-rating limit), a series is listed only when it holds a movie their limit allows, and owned_titles counts only those.",
@@ -25069,6 +25130,47 @@
           "Alerts"
         ],
         "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/calendar-feed": {
+      "delete": {
+        "responses": {
+          "204": {
+            "description": "Removed"
+          },
+          "403": {
+            "description": "Only a signed-in browser"
+          }
+        },
+        "summary": "Remove your calendar link",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "on, created_at, last_used_at"
+          }
+        },
+        "summary": "Whether you have a calendar link",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "responses": {
+          "201": {
+            "description": "key and path"
+          },
+          "403": {
+            "description": "Only a signed-in browser"
+          }
+        },
+        "summary": "Make your calendar link; an older one stops. The key is shown only in this answer",
+        "x-holyarrs-part": "media",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       }
@@ -41559,6 +41661,7 @@
     "admin": "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
     "all": "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
     "app": "A phone or TV app's sign-in (POST /api/v1/auth/app-tokens): the everyday routes its person may use (browse, search, ask, approve, messages, alerts, /live), never settings, people, sign-in security, the library or the system. An API key cannot be made with it.",
+    "calendar_read": "The calendar feed at /api/v1/calendar.ics only, for calendar apps. A key with only this scope may also be sent in the address as ?key=.",
     "compat": "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
     "control": "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
     "health_read": "Health states only, for monitoring companions.",

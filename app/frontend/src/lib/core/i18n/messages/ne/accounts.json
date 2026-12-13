@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "सेयर कोड वा JSON",
 	"accounts.theme.importGo": "मेरा थिमहरूमा थप्नुहोस्",
 	"accounts.theme.shareBody": "कोड च्याटमा पठाउनुहोस् वा फाइल डाउनलोड गर्नुहोस्। जसले पनि यसलाई इम्पोर्ट गर्न सक्छ।",
-	"accounts.theme.shareCode": "सेयर कोड"
+	"accounts.theme.shareCode": "सेयर कोड",
+	"accounts.calendarLink.title": "पात्रो लिङ्क",
+	"accounts.calendarLink.desc": "आफ्नो पात्रो Google Calendar, Apple Calendar वा Thunderbird मा हेर्नुहोस्। लिङ्क भएको जोसुकैले यसलाई पढ्न सक्छ।",
+	"accounts.calendarLink.on": "तपाईंको लिङ्क सक्रिय छ",
+	"accounts.calendarLink.off": "अहिलेसम्म लिङ्क छैन",
+	"accounts.calendarLink.make": "लिङ्क बनाउनुहोस्",
+	"accounts.calendarLink.again": "नयाँ लिङ्क बनाउनुहोस्",
+	"accounts.calendarLink.remove": "लिङ्क हटाउनुहोस्",
+	"accounts.calendarLink.what": "यसले के देखाउँछ",
+	"accounts.calendarLink.cinema": "🎟️ ले सिनेमा हलको मिति जनाउँछ।"
 }
