@@ -564,6 +564,7 @@
   "GET /api/v1/titles/{id}/files/{fid}/save",
   "GET /api/v1/users",
   "GET /api/v1/users/invite-media",
+  "GET /api/v1/users/{id}/invite-accounts",
   "GET /api/v1/users/invites",
   "GET /api/v1/users/media-accounts",
   "GET /api/v1/users/{id}/avatar",

@@ -62,6 +62,9 @@ type InviteView struct {
 	// on (0 for none); MediaServerName names it while it is connected.
 	MediaServer     int64  `json:"media_server"`
 	MediaServerName string `json:"media_server_name,omitempty"`
+	// MediaAccounts counts the accounts and Plex shares the link made that
+	// are still on.
+	MediaAccounts int `json:"media_accounts"`
 }
 
 func (a *Auth) listInvites(w http.ResponseWriter, r *http.Request) {
@@ -80,8 +83,14 @@ func (a *Auth) listInvites(w http.ResponseWriter, r *http.Request) {
 			out[i].Joined[j] = webserver.NameFor(r.Context(), out[i].Joined[j])
 		}
 	}
+	made, err := madeAccountCounts(r.Context(), a.s.Read())
+	if err != nil {
+		serverError(w, "invites", err)
+		return
+	}
 	var names map[int64]string
 	for i := range out {
+		out[i].MediaAccounts = made[out[i].ID]
 		if out[i].MediaServer != 0 {
 			if names == nil {
 				names = a.mediaServerNames(r.Context())
@@ -113,6 +122,9 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 		// server, seeing MediaLibraries (left out: every library).
 		MediaServer    int64     `json:"media_server"`
 		MediaLibraries *[]string `json:"media_libraries"`
+		// MediaCopyFrom is an account on MediaServer whose settings each new
+		// account starts with, in place of MediaLibraries.
+		MediaCopyFrom string `json:"media_copy_from"`
 		// HiddenParts are the Library parts (movies, shows, music) the new
 		// people never see (#1346).
 		HiddenParts []string `json:"hidden_parts"`
@@ -186,9 +198,12 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var mediaLibs any
+	if body.MediaServer == 0 {
+		body.MediaCopyFrom = ""
+	}
 	if body.MediaServer != 0 {
 		var code int
-		if mediaLibs, code, err = a.readInviteMedia(r.Context(), by.Role == webserver.RoleOwner, body.MediaServer, body.MediaLibraries); err != nil {
+		if mediaLibs, code, err = a.readInviteMedia(r.Context(), by.Role == webserver.RoleOwner, body.MediaServer, body.MediaLibraries, body.MediaCopyFrom); err != nil {
 			if code == http.StatusInternalServerError {
 				serverError(w, "invite", err)
 			} else {
@@ -206,7 +221,7 @@ func (a *Auth) makeInvite(w http.ResponseWriter, r *http.Request) {
 	}
 	hidden, _ := json.Marshal(metadata.CleanHidden(body.HiddenParts))
 	err = a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
-		if err := insertInvite(r.Context(), tx, sum(tok), database.FormatTime(now), by.UserID, body.Role, permsJSON(perms), body.Note, expires, maxRating, country, maxUses, body.MediaServer, mediaLibs); err != nil {
+		if err := insertInvite(r.Context(), tx, sum(tok), database.FormatTime(now), by.UserID, body.Role, permsJSON(perms), body.Note, expires, maxRating, country, maxUses, body.MediaServer, mediaLibs, body.MediaCopyFrom); err != nil {
 			return err
 		}
 		return setInviteHidden(r.Context(), tx, string(hidden), sum(tok))
@@ -232,6 +247,11 @@ func (a *Auth) deleteInvite(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	by, _ := webserver.From(r.Context())
+	// ?media=off also turns off the accounts the link made.
+	off := r.URL.Query().Get("media") == "off"
+	if off && !ownerOnly(w, r) {
+		return
+	}
 	var n int64
 	err := a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
 		// Admins may take back only their own invites.
@@ -245,6 +265,10 @@ func (a *Auth) deleteInvite(w http.ResponseWriter, r *http.Request) {
 	}
 	if n == 0 {
 		fail(w, http.StatusNotFound, "no such open invite")
+		return
+	}
+	if off {
+		a.turnOffMade(w, r, 0, r.PathValue("id"))
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
@@ -290,7 +314,7 @@ func (a *Auth) lookInvite(w http.ResponseWriter, r *http.Request) {
 	out := map[string]any{"role": role, "note": note, "max_rating": maxRating, "rating_country": country}
 	// The join page says which account a password join also makes, and where
 	// to watch afterwards.
-	if m, _, found, err := a.inviteMedia(r.Context(), r.PathValue("token")); found && err == nil {
+	if m, _, _, found, err := a.inviteMedia(r.Context(), r.PathValue("token")); found && err == nil {
 		out["media"] = map[string]string{"kind": m.Kind, "name": m.Name, "web_url": m.WebURL}
 	}
 	writeJSON(w, http.StatusOK, out)
@@ -358,13 +382,19 @@ func (a *Auth) acceptInvite(w http.ResponseWriter, r *http.Request) {
 	}
 	// An invite that makes a media server account makes it first, with the
 	// same name and password, once the name is known to be free here too.
-	media, libs, makes, err := a.inviteMedia(r.Context(), tok)
+	media, libs, copyFrom, makes, err := a.inviteMedia(r.Context(), tok)
 	switch {
 	case errors.Is(err, errMediaGone):
 		fail(w, http.StatusServiceUnavailable, "the media server this invite makes an account on is not connected any more; ask whoever sent the link")
 		return
 	case err != nil:
 		serverError(w, "invite", err)
+		return
+	}
+	// A Plex server's libraries are shared with a Plex account, so such a
+	// link is joined with Plex, not with a new password.
+	if makes && media.Kind == ProviderPlex {
+		fail(w, http.StatusBadRequest, "join this invite with your Plex account")
 		return
 	}
 	extID := ""
@@ -376,7 +406,7 @@ func (a *Auth) acceptInvite(w http.ResponseWriter, r *http.Request) {
 			fail(w, http.StatusConflict, "that name is taken; pick another")
 			return
 		}
-		if extID, ok = a.makeMediaAccount(r.Context(), w, media, c.Name, c.Password, libs); !ok {
+		if extID, ok = a.makeMediaAccount(r.Context(), w, media, c.Name, c.Password, libs, copyFrom); !ok {
 			return
 		}
 	}
@@ -399,6 +429,9 @@ func (a *Auth) acceptInvite(w http.ResponseWriter, r *http.Request) {
 		}
 		if makes {
 			if err := a.linkMediaTx(r.Context(), tx, id, media, extID, c.Name); err != nil {
+				return err
+			}
+			if err := insertMadeAccount(r.Context(), tx, id, media.ID, extID, sum(tok)); err != nil {
 				return err
 			}
 		}

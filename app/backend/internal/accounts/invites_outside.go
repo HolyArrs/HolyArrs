@@ -101,7 +101,14 @@ func (a *Auth) invitePlexFinish(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	extID := strconv.FormatInt(user.ID, 10)
-	id, name, err := a.inviteJoin(ctx, tok, ProviderPlex, extID, user.Username)
+	share, ok := a.plexInviteShare(w, r, tok, user, pt)
+	if !ok {
+		return
+	}
+	id, name, err := a.inviteJoin(ctx, tok, ProviderPlex, extID, user.Username, share)
+	if err != nil {
+		a.plexInviteUndo(ctx, share)
+	}
 	if err == nil {
 		a.keepPlexToken(ctx, id, extID, pt) // for their Plex watchlist
 	}
@@ -114,6 +121,10 @@ func (a *Auth) inviteMediaServer(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	kind := r.PathValue("kind")
+	if m, _, _, found, err := a.inviteMedia(r.Context(), tok); found && err == nil && m.Kind == ProviderPlex {
+		fail(w, http.StatusBadRequest, "join this invite with your Plex account")
+		return
+	}
 	v, ok := a.mediaWay(w, r, kind)
 	if !ok {
 		return
@@ -122,13 +133,13 @@ func (a *Auth) inviteMediaServer(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	id, name, err := a.inviteJoin(r.Context(), tok, kind, got.ID, got.Name)
+	id, name, err := a.inviteJoin(r.Context(), tok, kind, got.ID, got.Name, nil)
 	a.inviteDone(w, r, kind, id, name, err, pl)
 }
 
 // inviteJoin makes the invite's user from an outside account, links it and
 // uses the invite up, all in one write: nothing is kept if a step fails.
-func (a *Auth) inviteJoin(ctx context.Context, tok, provider, extID, extName string) (int64, string, error) {
+func (a *Auth) inviteJoin(ctx context.Context, tok, provider, extID, extName string, share *plexShare) (int64, string, error) {
 	var id int64
 	var name string
 	err := a.s.WriteCore(ctx, func(tx *sql.Tx) error {
@@ -152,6 +163,11 @@ func (a *Auth) inviteJoin(ctx context.Context, tok, provider, extID, extName str
 		}
 		if err := insertUserLink(ctx, tx, id, provider, extID, truncate(extName, 200), database.FormatTime(a.now())); err != nil {
 			return err
+		}
+		if share != nil {
+			if err := insertMadeAccount(ctx, tx, id, share.Server, extID, sum(tok)); err != nil {
+				return err
+			}
 		}
 		return a.useInvite(tx, tok, id)
 	})

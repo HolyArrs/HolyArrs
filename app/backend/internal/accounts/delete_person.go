@@ -45,6 +45,11 @@ func (a *Auth) deletePerson(w http.ResponseWriter, r *http.Request) {
 		fail(w, http.StatusForbidden, "only the owner can delete an admin")
 		return
 	}
+	// ?media=off also turns off the accounts invites made for them.
+	off := r.URL.Query().Get("media") == "off"
+	if off && !ownerOnly(w, r) {
+		return
+	}
 	name := a.userName(r.Context(), id)
 	actor, _ := json.Marshal(webserver.Actor(r.Context()))
 	now := database.FormatTime(a.now())
@@ -69,5 +74,9 @@ func (a *Auth) deletePerson(w http.ResponseWriter, r *http.Request) {
 	}
 	log.Printf("auth: user %d deleted by user %d", id, by.UserID)
 	a.accountEvent(r, id, "deleted", byName(r)+" deleted "+name, nil)
+	if off {
+		a.turnOffMade(w, r, id, "")
+		return
+	}
 	w.WriteHeader(http.StatusNoContent)
 }

@@ -150,8 +150,7 @@ var RoutePerms = map[string]webserver.Perm{
 	// Its pictures, same-origin; only the files the answer above holds.
 	"GET /api/v1/public/signin-pic/t/p/{size}/{file}": webserver.NeedPublic,
 
-	// The live stream filters each event by audience: managers receive
-	// everything, anyone else only events for their own items.
+	// The live stream sends managers everything and anyone else only their own items' events.
 	"GET /live":                  webserver.NeedSignedIn,
 	"POST /api/v1/live/interest": webserver.NeedSignedIn,
 
@@ -638,6 +637,7 @@ var RoutePerms = map[string]webserver.Perm{
 	// Linking someone to their account on a connected Jellyfin or Emby server.
 	"GET /api/v1/users/media-accounts":            webserver.NeedOwner,
 	"GET /api/v1/users/invite-media":              webserver.NeedOwner,
+	"GET /api/v1/users/{id}/invite-accounts":      webserver.NeedOwner,
 	"PUT /api/v1/users/{id}/media-link":           webserver.NeedOwner,
 	"DELETE /api/v1/users/{id}/media-link/{kind}": webserver.NeedOwner,
 	// Setting up outside sign-in: link the owner's Plex, test an address, import people.

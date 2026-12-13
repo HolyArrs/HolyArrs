@@ -2801,5 +2801,9 @@
 	"server.importer.a-sample-not-the-full-video": "a sample, not the full video",
 	"server.importer.a-sample-not-the-full-video-2": "a sample, not the full video (it plays {n} minutes)",
 	"server.importer.a-sample-not-the-full-video-3": "a sample, not the full video (it plays {n} seconds)",
-	"server.importer.holds": "holds {names}"
+	"server.importer.holds": "holds {names}",
+	"server.accounts.join-this-invite-with-your-plex": "join this invite with your Plex account",
+	"server.accounts.plex-did-not-share-with-you": "Plex did not share {name} with you; try again in a moment, or ask whoever sent the link",
+	"server.accounts.the-media-server-this-invite-shares": "the media server this invite shares is not connected any more; ask whoever sent the link",
+	"server.accounts.this-invite-can-t-make-your": "this invite can't make your account any more; ask whoever sent the link"
 }
