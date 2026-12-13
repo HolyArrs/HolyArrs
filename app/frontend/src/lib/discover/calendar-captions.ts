@@ -218,7 +218,7 @@ export function rowWords(g: CalGroup, look: CaptionLook, today: string): RowWord
 	const pick = movieCaption(e, look.movie);
 	const genre = serverWords(e.genres?.[0] ?? '');
 	const lines = [pick, pick.includes(genre) ? '' : genre, e.studio ?? ''].filter(Boolean);
-	return { title: e.name, lines, when: e.kind === 'cinema' ? t('discover.calendarCaptions.inTheaters') : t('discover.calendarCaptions.streaming'), quiet: false };
+	return { title: e.name, lines, when: e.kind === 'cinema' ? t('discover.calendarCaptions.inTheaters') : e.kind === 'physical' ? t('discover.calendarGroups.disc') : t('discover.calendarCaptions.streaming'), quiet: false };
 }
 
 /** The captions under a card in the same order: the time or short word first, then the lines. The art carries the name, so an album's card names the artist in place of its own name. */

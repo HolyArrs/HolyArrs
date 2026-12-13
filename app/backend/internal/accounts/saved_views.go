@@ -20,7 +20,7 @@ import (
 const viewValueMax = 256
 
 // viewNames are the picks a page may save: the Library view per kind, the
-// Import a library view, the Calendar's view and follows, and the Plugins
+// Import a library view, the Calendar's view, follows and movie date, the Plugins
 // page's view and sort, and whether a person who joined has closed the
 // Home welcome.
 var viewNames = map[string]bool{
@@ -33,6 +33,7 @@ var viewNames = map[string]bool{
 	"library.import.view": true,
 	"calendar.view":       true,
 	"calendar.follows":    true,
+	"calendar.date":       true,
 	"plugins.view":        true,
 	"plugins.sort":        true,
 	"welcome.seen":        true,

@@ -367,6 +367,15 @@ describe('labels', () => {
 });
 
 describe('sortLabel', () => {
+	it('sorts movies by one release date, undated ones last either way', () => {
+		const ts = [movie(1, 'a', { digital_date: '2026-05-01', cinema_date: '2026-01-01' }), movie(2, 'b', { cinema_date: '2026-03-01' }), movie(3, 'c', { digital_date: '2026-02-01', physical_date: '2026-09-01' })];
+		expect(sortTitles(ts, 'digital', 'asc').map((t) => t.id)).toEqual([3, 1, 2]);
+		expect(sortTitles(ts, 'digital', 'desc').map((t) => t.id)).toEqual([1, 3, 2]);
+		expect(sortTitles(ts, 'cinema', 'desc').map((t) => t.id)).toEqual([2, 1, 3]);
+		expect(sortTitles(ts, 'physical', 'asc').map((t) => t.id)).toEqual([3, 1, 2]);
+		expect(sortsFor('movie')).toEqual(expect.arrayContaining(['cinema', 'digital', 'physical']));
+		expect(sortsFor('show')).not.toContain('digital');
+	});
 	it('names the Music next sort a release', () => {
 		expect(sortLabel('next', 'artist')).toBe('Next release');
 		expect(sortLabel('next', 'show')).toBe('Next episode');

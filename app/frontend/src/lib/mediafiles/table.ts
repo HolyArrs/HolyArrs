@@ -23,7 +23,7 @@ export interface Column {
 
 export type ColumnLayout = { id: ColumnId; on: boolean }[];
 
-export type SortKey = 'status' | 'name' | 'year' | 'added' | 'size' | 'next' | 'last' | 'progress' | 'release' | 'runtime' | 'network' | 'rules' | 'score';
+export type SortKey = 'status' | 'name' | 'year' | 'added' | 'size' | 'next' | 'last' | 'progress' | 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'network' | 'rules' | 'score';
 export type SortDir = 'asc' | 'desc';
 
 // later: added for later (#1527), not kept up to date and nothing in the Library yet.
@@ -88,7 +88,7 @@ export interface SavedFilter {
 
 // Each label reads its words when used, so it follows the language.
 export const sortLabels = {} as Record<SortKey, string>;
-for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'progress', 'release', 'runtime', 'network', 'rules', 'score'] as SortKey[]) {
+for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'progress', 'release', 'cinema', 'digital', 'physical', 'runtime', 'network', 'rules', 'score'] as SortKey[]) {
 	Object.defineProperty(sortLabels, k, { get: () => tr(`mediafiles.sort.${k}`), enumerable: true });
 }
 
@@ -235,7 +235,7 @@ export function sortLabel(k: SortKey, kind: LibKind | 'all'): string {
 export function sortsFor(kind: LibKind | 'all'): SortKey[] {
 	if (kind === 'show') return ['status', 'name', 'next', 'last', 'progress', 'added', 'year', 'score', 'size', 'network', 'rules'];
 	if (kind === 'artist') return ['status', 'name', 'progress', 'added', 'size', 'next'];
-	if (kind === 'movie') return ['status', 'name', 'year', 'score', 'release', 'added', 'size', 'runtime', 'rules'];
+	if (kind === 'movie') return ['status', 'name', 'year', 'score', 'release', 'cinema', 'digital', 'physical', 'added', 'size', 'runtime', 'rules'];
 	return ['name', 'year', 'score', 'added', 'size'];
 }
 
@@ -516,6 +516,9 @@ function sortValue(t: TitleView, key: SortKey): number | string | null {
 		case 'next': return time(nextDate(t)) || null;
 		case 'last': return time(t.show?.last_air_date) || null;
 		case 'release': return time(releaseDate(t)) || null;
+		case 'cinema': return time(t.cinema_date) || null;
+		case 'digital': return time(t.digital_date) || null;
+		case 'physical': return time(t.physical_date) || null;
 		case 'runtime': return t.runtime_minutes || null;
 		case 'network': return t.show?.network?.toLocaleLowerCase() || null;
 		case 'rules': return t.pick_rules_name?.toLocaleLowerCase() || null;

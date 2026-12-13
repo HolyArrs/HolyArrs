@@ -37,7 +37,7 @@ If you follow nothing yet, the calendar opens on **Whole Library**.
 
 - **Cards** or **List** sets how each day is drawn. The pick is kept in the address, so a shared link opens the same way.
 - **Show month** and **Hide month** toggle the small month at the side.
-- A movie shows one date: its home release, or its cinema date if that is all there is.
+- A movie shows one date: its home release, or its cinema date if that is all there is. To see another one, open the follows menu and pick **Cinema release**, **Digital release** or **Physical release** under **Movie date**; a movie without that date is left off. The pick is saved to your account, and `?date=cinema`, `digital` or `physical` in the address opens that view.
 - Each row's dot means **In the Library**, **Missing** or **Coming up**.
 
 ## If it does not work
