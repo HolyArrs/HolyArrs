@@ -36,6 +36,7 @@ type artworkPlex struct {
 	mu      sync.Mutex
 	thumb   string
 	uploads []string // "path body"
+	locks   []string
 }
 
 func artworkWorld(t *testing.T) (*world, *artworkPlex, *fakeArtwork, *Linker, int64) {
@@ -49,6 +50,9 @@ func artworkWorld(t *testing.T) (*world, *artworkPlex, *fakeArtwork, *Linker, in
 		switch {
 		case r.URL.Path == "/library/sections":
 			_, _ = io.WriteString(rw, `<MediaContainer><Directory key="1" type="movie" title="Movies"/></MediaContainer>`)
+		case r.Method == http.MethodPut && r.URL.Path == "/library/sections/1/all":
+			q := r.URL.Query()
+			p.locks = append(p.locks, q.Get("id")+" "+q.Get("type")+" thumb="+q.Get("thumb.locked")+" art="+q.Get("art.locked"))
 		case r.URL.Path == "/library/sections/1/all":
 			_, _ = io.WriteString(rw, `<MediaContainer><Video ratingKey="50" thumb="`+p.thumb+`" art="/art/1"><Guid id="tmdb://603"/></Video></MediaContainer>`)
 		case r.URL.Path == "/photo/:/transcode":
@@ -115,5 +119,9 @@ func TestArtworkToPlex(t *testing.T) {
 	want := []string{"/library/metadata/50/posters a image/jpeg", "/library/metadata/50/posters b image/jpeg", "/library/metadata/50/arts c image/jpeg"}
 	if strings.Join(p.uploads, "|") != strings.Join(want, "|") || f.sets != 0 {
 		t.Fatal(p.uploads)
+	}
+	// Each picture sent is locked, so Plex's own refresh keeps it.
+	if locks := strings.Join(p.locks, "|"); locks != "50 1 thumb=1 art=|50 1 thumb=1 art=|50 1 thumb= art=1" {
+		t.Fatal(locks)
 	}
 }

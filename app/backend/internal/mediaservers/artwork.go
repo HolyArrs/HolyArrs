@@ -163,7 +163,7 @@ func (l *Linker) fromPlex(ctx context.Context, m domain.MediaServer, it plexItem
 		}
 	}
 	// Plex's own resizer keeps the picture small and always answers a JPEG.
-	pic, err := l.do(ctx, m, http.MethodGet, "/photo/:/transcode?"+size+"&minSize=1&format=jpeg&url="+url.QueryEscape(path), nil)
+	pic, err := l.do(ctx, m, http.MethodGet, "/photo/:/transcode?"+size+"&format=jpeg&url="+url.QueryEscape(path), nil)
 	if err != nil {
 		return true, err
 	}
@@ -190,11 +190,17 @@ func (l *Linker) toPlex(ctx context.Context, m domain.MediaServer, it plexItem, 
 	if !strings.HasPrefix(http.DetectContentType(pic), "image/") {
 		return errors.New("the stored picture is not a picture")
 	}
-	to := "/posters"
+	to, field := "/posters", "thumb"
 	if kind == "backdrop" {
-		to = "/arts"
+		to, field = "/arts", "art"
 	}
 	if _, err := l.do(ctx, m, http.MethodPost, "/library/metadata/"+url.PathEscape(it.ratingKey)+to, pic); err != nil {
+		return err
+	}
+	// Locked, as when picked by hand in Plex, so Plex's own metadata
+	// refresh does not swap it back.
+	q := url.Values{"type": {it.typ}, "id": {it.ratingKey}, field + ".locked": {"1"}}
+	if _, err := l.do(ctx, m, http.MethodPut, "/library/sections/"+url.PathEscape(it.section)+"/all?"+q.Encode(), nil); err != nil {
 		return err
 	}
 	return markArtwork(ctx, l.Store, m.ID, it.ratingKey, kind, title, mark, "", false)

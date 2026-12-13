@@ -18,7 +18,7 @@ func TestServerPictureSurvivesRefresh(t *testing.T) {
 	ctx := context.Background()
 	var id int64
 	if err := s.Write(ctx, func(tx *sql.Tx) error {
-		ti := &mediafiles.Title{Kind: "movie", GateDriver: "none", Name: "Dune", SortName: "dune", Aliases: []string{}, SourceIDs: map[string]string{},
+		ti := &mediafiles.Title{Kind: "movie", PosterURL: "https://image.tmdb.org/t/p/w342/old.jpg", GateDriver: "none", Name: "Dune", SortName: "dune", Aliases: []string{}, SourceIDs: map[string]string{},
 			MetadataSource: "local", NewPartsPolicy: "all", ReleaseGate: "released", MusicTypes: []string{}, WhyAdded: "by_hand",
 			Artwork: []string{}, Status: "released", State: "active"}
 		_, err := database.Insert(tx, "titles", ti, domain.System)
@@ -31,6 +31,11 @@ func TestServerPictureSurvivesRefresh(t *testing.T) {
 	poster, err := svc.SetServerPicture(ctx, id, "poster", pngOf(t, 300, 450), domain.System)
 	if err != nil {
 		t.Fatal(err)
+	}
+	var pu string
+	_ = s.Read().QueryRow("SELECT poster_url FROM titles WHERE id = ?", id).Scan(&pu)
+	if pu != "" {
+		t.Fatalf("poster_url still names the old poster: %q", pu)
 	}
 	wide, err := svc.SetServerPicture(ctx, id, "backdrop", pngOf(t, 800, 450), domain.System)
 	if err != nil {

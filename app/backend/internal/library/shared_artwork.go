@@ -112,6 +112,11 @@ func (s *Service) SetServerPicture(ctx context.Context, titleID int64, kind stri
 			}
 		}
 		raw, _ := json.Marshal(art)
-		return mediafiles.SetTitleArtwork(ctx, tx, titleID, string(raw), now, ActorText(by))
+		if err := mediafiles.SetTitleArtwork(ctx, tx, titleID, string(raw), now, ActorText(by)); err != nil {
+			return err
+		}
+		// The metadata source's address no longer names the poster shown
+		// (the old-app API and outside services read it).
+		return mediafiles.ClearPosterURL(ctx, tx, titleID)
 	})
 }
