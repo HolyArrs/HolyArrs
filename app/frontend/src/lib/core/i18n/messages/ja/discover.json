@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "シーズン {season}、第 {episode} 話",
 	"discover.calendarCaptions.seasonEpisodes": "シーズン {season}、第 {from}~{to} 話",
 	"discover.calendarCaptions.seasonSpan": "シーズン {season} 第 {episode} 話 ~ シーズン {season2} 第 {episode2} 話",
+	"discover.calendarCaptions.seasonHave": "{total} 話中 {have} 話がライブラリにあります",
+	"discover.calendarCaptions.seasonFull": "シーズン全話がライブラリにあります",
 	"discover.calendarCaptions.hoursMinutes": "{h}時間{m}分",
 	"discover.calendarCaptions.hours": "{h}時間",
 	"discover.calendarCaptions.minutes": "{m}分",

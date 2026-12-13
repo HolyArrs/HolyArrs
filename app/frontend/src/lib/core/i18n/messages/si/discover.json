@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "කාලය {season}, කථාංගය {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "කාලය {season}, කථාංග {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "කාලය {season}, කථාංගය {episode} – කාලය {season2}, කථාංගය {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} න් {have} ක් පුස්තකාලයේ",
+	"discover.calendarCaptions.seasonFull": "සම්පූර්ණ වාරය පුස්තකාලයේ",
 	"discover.calendarCaptions.hoursMinutes": "පැ{h} මි{m}",
 	"discover.calendarCaptions.hours": "පැ{h}",
 	"discover.calendarCaptions.minutes": "මි{m}",

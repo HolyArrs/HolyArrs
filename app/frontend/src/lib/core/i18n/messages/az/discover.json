@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Mövsüm {season}, Bölüm {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Mövsüm {season}, Bölümlər {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Mövsüm {season}, Bölüm {episode} – Mövsüm {season2}, Bölüm {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} epizoddan {have} Kitabxanadadır",
+	"discover.calendarCaptions.seasonFull": "Bütün mövsüm Kitabxanadadır",
 	"discover.calendarCaptions.hoursMinutes": "{h} saat {m} dəq",
 	"discover.calendarCaptions.hours": "{h} saat",
 	"discover.calendarCaptions.minutes": "{m} dəq",

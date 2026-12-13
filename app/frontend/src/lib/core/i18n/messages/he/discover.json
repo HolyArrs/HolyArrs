@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "עונה {season}, פרק {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "עונה {season}, פרקים {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "עונה {season}, פרק {episode} – עונה {season2}, פרק {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} מתוך {total} בספרייה",
+	"discover.calendarCaptions.seasonFull": "העונה המלאה בספרייה",
 	"discover.calendarCaptions.hoursMinutes": "{h} שע׳ {m} דק׳",
 	"discover.calendarCaptions.hours": "{h} שע׳",
 	"discover.calendarCaptions.minutes": "{m} דק׳",

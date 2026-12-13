@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "ምዕራፍ {season}፣ ክፍል {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "ምዕራፍ {season}፣ ክፍሎች {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "ምዕራፍ {season}፣ ክፍል {episode} – ምዕራፍ {season2}፣ ክፍል {episode2}",
+	"discover.calendarCaptions.seasonHave": "ከ{total} ውስጥ {have} በቤተ-መጻሕፍቱ ውስጥ",
+	"discover.calendarCaptions.seasonFull": "ሙሉው ምዕራፍ በቤተ-መጻሕፍቱ ውስጥ",
 	"discover.calendarCaptions.hoursMinutes": "{h} ሰ {m} ደ",
 	"discover.calendarCaptions.hours": "{h} ሰ",
 	"discover.calendarCaptions.minutes": "{m} ደ",

@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Temporada {season}, episodio {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Temporada {season}, episodios {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Temporada {season}, episodio {episode} – Temporada {season2}, episodio {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} de {total} en la Biblioteca",
+	"discover.calendarCaptions.seasonFull": "Temporada completa en la Biblioteca",
 	"discover.calendarCaptions.hoursMinutes": "{h} h {m} min",
 	"discover.calendarCaptions.hours": "{h} h",
 	"discover.calendarCaptions.minutes": "{m} min",

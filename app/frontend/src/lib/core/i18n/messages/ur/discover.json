@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "سیزن {season}، قسط {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "سیزن {season}، اقساط {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "سیزن {season}، قسط {episode} – سیزن {season2}، قسط {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} میں سے {have} لائبریری میں",
+	"discover.calendarCaptions.seasonFull": "پورا سیزن لائبریری میں",
 	"discover.calendarCaptions.hoursMinutes": "{h} گھنٹے {m} منٹ",
 	"discover.calendarCaptions.hours": "{h} گھنٹے",
 	"discover.calendarCaptions.minutes": "{m} منٹ",

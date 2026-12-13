@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Sezon {season}, Bölüm {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Sezon {season}, Bölümler {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Sezon {season}, Bölüm {episode} – Sezon {season2}, Bölüm {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} bölümün {have} tanesi Kütüphanede",
+	"discover.calendarCaptions.seasonFull": "Sezonun tamamı Kütüphanede",
 	"discover.calendarCaptions.hoursMinutes": "{h}sa {m}dk",
 	"discover.calendarCaptions.hours": "{h}sa",
 	"discover.calendarCaptions.minutes": "{m}dk",

@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Сезона {season}, Епизода {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Сезона {season}, Епизоди {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Сезона {season}, Епизода {episode} – Сезона {season2}, Епизода {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} од {total} во Библиотеката",
+	"discover.calendarCaptions.seasonFull": "Целата сезона во Библиотеката",
 	"discover.calendarCaptions.hoursMinutes": "{h}ч {m}м",
 	"discover.calendarCaptions.hours": "{h}ч",
 	"discover.calendarCaptions.minutes": "{m}м",

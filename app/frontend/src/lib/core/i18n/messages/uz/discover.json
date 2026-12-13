@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "{season}-mavsum, {episode}-qism",
 	"discover.calendarCaptions.seasonEpisodes": "{season}-mavsum, {from}–{to}-qismlar",
 	"discover.calendarCaptions.seasonSpan": "{season}-mavsum, {episode}-qism – {season2}-mavsum, {episode2}-qism",
+	"discover.calendarCaptions.seasonHave": "{total} tadan {have} tasi Kutubxonada",
+	"discover.calendarCaptions.seasonFull": "Butun mavsum Kutubxonada",
 	"discover.calendarCaptions.hoursMinutes": "{h} soat {m} daq",
 	"discover.calendarCaptions.hours": "{h} soat",
 	"discover.calendarCaptions.minutes": "{m} daq",

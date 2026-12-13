@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Kausi {season}, jakso {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Kausi {season}, jaksot {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Kausi {season}, jakso {episode} – kausi {season2}, jakso {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have}/{total} Kirjastossa",
+	"discover.calendarCaptions.seasonFull": "Koko kausi Kirjastossa",
 	"discover.calendarCaptions.hoursMinutes": "{h} t {m} min",
 	"discover.calendarCaptions.hours": "{h} t",
 	"discover.calendarCaptions.minutes": "{m} min",

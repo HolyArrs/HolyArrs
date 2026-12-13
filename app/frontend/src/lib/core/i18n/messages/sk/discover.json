@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Séria {season}, epizóda {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Séria {season}, epizódy {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Séria {season}, epizóda {episode} – séria {season2}, epizóda {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} z {total} v Knižnici",
+	"discover.calendarCaptions.seasonFull": "Celá séria v Knižnici",
 	"discover.calendarCaptions.hoursMinutes": "{h} h {m} min",
 	"discover.calendarCaptions.hours": "{h} h",
 	"discover.calendarCaptions.minutes": "{m} min",

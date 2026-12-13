@@ -65,6 +65,16 @@ export function episodeWords(eps: Pick<CalendarEntry, 'season' | 'episode'>[]): 
 	return t('discover.calendarCaptions.seasonSpan', { season: first.season ?? 0, episode: first.episode ?? 0, season2: last.season ?? 0, episode2: last.episode ?? 0 });
 }
 
+/** How much of the card's season is in the Library; null for anything but episodes of one season. */
+export function seasonCount(g: Pick<CalGroup, 'lead' | 'entries'>): { full: boolean; words: string } | null {
+	const e = g.lead;
+	const total = e.season_total ?? 0;
+	if (e.kind !== 'episode' || !total || g.entries.some((x) => x.season !== e.season)) return null;
+	const have = e.season_have ?? 0;
+	const full = have >= total;
+	return { full, words: full ? t('discover.calendarCaptions.seasonFull') : t('discover.calendarCaptions.seasonHave', { have, total }) };
+}
+
 const STREAMING = [
 	'netflix', 'disney+', 'apple tv+', 'apple tv', 'prime video', 'amazon', 'amazon prime video', 'max', 'hbo max', 'hulu', 'paramount+',
 	'paramount+ with showtime', 'peacock', 'youtube', 'youtube premium', 'crunchyroll', 'starz', 'mgm+', 'amc+', 'bet+', 'britbox', 'shudder', 'tubi', 'roku channel', 'the roku channel'

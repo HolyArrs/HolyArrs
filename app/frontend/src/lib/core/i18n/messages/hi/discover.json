@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "सीज़न {season}, एपिसोड {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "सीज़न {season}, एपिसोड {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "सीज़न {season}, एपिसोड {episode} – सीज़न {season2}, एपिसोड {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} में से {have} लाइब्रेरी में",
+	"discover.calendarCaptions.seasonFull": "पूरा सीज़न लाइब्रेरी में",
 	"discover.calendarCaptions.hoursMinutes": "{h} घं {m} मि",
 	"discover.calendarCaptions.hours": "{h} घं",
 	"discover.calendarCaptions.minutes": "{m} मि",

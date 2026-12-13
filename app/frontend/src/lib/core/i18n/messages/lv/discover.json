@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "{season}. sezona, {episode}. epizode",
 	"discover.calendarCaptions.seasonEpisodes": "{season}. sezona, {from}.–{to}. epizode",
 	"discover.calendarCaptions.seasonSpan": "{season}. sezona, {episode}. epizode – {season2}. sezona, {episode2}. epizode",
+	"discover.calendarCaptions.seasonHave": "Bibliotēkā {have} no {total}",
+	"discover.calendarCaptions.seasonFull": "Visa sezona bibliotēkā",
 	"discover.calendarCaptions.hoursMinutes": "{h} h {m} min",
 	"discover.calendarCaptions.hours": "{h} h",
 	"discover.calendarCaptions.minutes": "{m} min",

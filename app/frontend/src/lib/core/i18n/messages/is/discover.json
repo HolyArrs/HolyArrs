@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Þáttaröð {season}, þáttur {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Þáttaröð {season}, þættir {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Þáttaröð {season}, þáttur {episode} – þáttaröð {season2}, þáttur {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} af {total} í safninu",
+	"discover.calendarCaptions.seasonFull": "Öll þáttaröðin í safninu",
 	"discover.calendarCaptions.hoursMinutes": "{h} klst. {m} mín.",
 	"discover.calendarCaptions.hours": "{h} klst.",
 	"discover.calendarCaptions.minutes": "{m} mín.",

@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "సీజన్ {season}, ఎపిసోడ్ {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "సీజన్ {season}, ఎపిసోడ్‌లు {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "సీజన్ {season}, ఎపిసోడ్ {episode} – సీజన్ {season2}, ఎపిసోడ్ {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total}లో {have} లైబ్రరీలో",
+	"discover.calendarCaptions.seasonFull": "పూర్తి సీజన్ లైబ్రరీలో",
 	"discover.calendarCaptions.hoursMinutes": "{h}గం {m}ని",
 	"discover.calendarCaptions.hours": "{h}గం",
 	"discover.calendarCaptions.minutes": "{m}ని",

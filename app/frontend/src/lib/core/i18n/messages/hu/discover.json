@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "{season}. évad, {episode}. epizód",
 	"discover.calendarCaptions.seasonEpisodes": "{season}. évad, {from}–{to}. epizód",
 	"discover.calendarCaptions.seasonSpan": "{season}. évad {episode}. epizód – {season2}. évad {episode2}. epizód",
+	"discover.calendarCaptions.seasonHave": "{have} / {total} a Médiatárban",
+	"discover.calendarCaptions.seasonFull": "A teljes évad a Médiatárban",
 	"discover.calendarCaptions.hoursMinutes": "{h} ó {m} p",
 	"discover.calendarCaptions.hours": "{h} ó",
 	"discover.calendarCaptions.minutes": "{m} p",

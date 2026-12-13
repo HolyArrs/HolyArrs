@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "فصل {season}، قسمت {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "فصل {season}، قسمت‌های {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "فصل {season}، قسمت {episode} – فصل {season2}، قسمت {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} از {total} در کتابخانه",
+	"discover.calendarCaptions.seasonFull": "فصل کامل در کتابخانه",
 	"discover.calendarCaptions.hoursMinutes": "{h} ساعت {m} دقیقه",
 	"discover.calendarCaptions.hours": "{h} ساعت",
 	"discover.calendarCaptions.minutes": "{m} دقیقه",

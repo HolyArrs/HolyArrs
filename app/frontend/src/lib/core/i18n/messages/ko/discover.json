@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "시즌 {season}, 에피소드 {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "시즌 {season}, 에피소드 {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "시즌 {season} 에피소드 {episode} – 시즌 {season2} 에피소드 {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total}개 중 {have}개 라이브러리에 있음",
+	"discover.calendarCaptions.seasonFull": "전체 시즌이 라이브러리에 있음",
 	"discover.calendarCaptions.hoursMinutes": "{h}시간 {m}분",
 	"discover.calendarCaptions.hours": "{h}시간",
 	"discover.calendarCaptions.minutes": "{m}분",

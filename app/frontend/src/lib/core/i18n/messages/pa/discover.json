@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "ਸੀਜ਼ਨ {season}, ਐਪੀਸੋਡ {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "ਸੀਜ਼ਨ {season}, ਐਪੀਸੋਡ {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "ਸੀਜ਼ਨ {season}, ਐਪੀਸੋਡ {episode} – ਸੀਜ਼ਨ {season2}, ਐਪੀਸੋਡ {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} ਵਿੱਚੋਂ {have} ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ",
+	"discover.calendarCaptions.seasonFull": "ਪੂਰਾ ਸੀਜ਼ਨ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ",
 	"discover.calendarCaptions.hoursMinutes": "{h} ਘੰ {m} ਮਿੰ",
 	"discover.calendarCaptions.hours": "{h} ਘੰ",
 	"discover.calendarCaptions.minutes": "{m} ਮਿੰ",

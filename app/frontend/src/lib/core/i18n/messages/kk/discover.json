@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "{season}-маусым, {episode}-бөлім",
 	"discover.calendarCaptions.seasonEpisodes": "{season}-маусым, {from}–{to} бөлімдер",
 	"discover.calendarCaptions.seasonSpan": "{season}-маусым, {episode}-бөлім – {season2}-маусым, {episode2}-бөлім",
+	"discover.calendarCaptions.seasonHave": "{total} ішінен {have} Кітапханада",
+	"discover.calendarCaptions.seasonFull": "Бүкіл маусым Кітапханада",
 	"discover.calendarCaptions.hoursMinutes": "{h} сағ {m} мин",
 	"discover.calendarCaptions.hours": "{h} сағ",
 	"discover.calendarCaptions.minutes": "{m} мин",

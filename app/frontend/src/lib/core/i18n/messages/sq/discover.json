@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Sezoni {season}, Episodi {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Sezoni {season}, Episodet {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Sezoni {season}, Episodi {episode} – Sezoni {season2}, Episodi {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} nga {total} në Bibliotekë",
+	"discover.calendarCaptions.seasonFull": "Sezoni i plotë në Bibliotekë",
 	"discover.calendarCaptions.hoursMinutes": "{h}o {m}m",
 	"discover.calendarCaptions.hours": "{h}o",
 	"discover.calendarCaptions.minutes": "{m}m",

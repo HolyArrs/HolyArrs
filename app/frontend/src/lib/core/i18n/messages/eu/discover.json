@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "{season}. denboraldia, {episode}. atala",
 	"discover.calendarCaptions.seasonEpisodes": "{season}. denboraldia, {from}–{to} atalak",
 	"discover.calendarCaptions.seasonSpan": "{season}. denboraldia, {episode}. atala – {season2}. denboraldia, {episode2}. atala",
+	"discover.calendarCaptions.seasonHave": "Liburutegian: {have}/{total}",
+	"discover.calendarCaptions.seasonFull": "Denboraldi osoa Liburutegian",
 	"discover.calendarCaptions.hoursMinutes": "{h} h {m} min",
 	"discover.calendarCaptions.hours": "{h} h",
 	"discover.calendarCaptions.minutes": "{m} min",

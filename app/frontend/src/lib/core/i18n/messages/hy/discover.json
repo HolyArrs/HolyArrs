@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Եթերաշրջան {season}, Դրվագ {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Եթերաշրջան {season}, Դրվագներ {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Եթերաշրջան {season}, Դրվագ {episode} – Եթերաշրջան {season2}, Դրվագ {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have}՝ {total}-ից Գրադարանում",
+	"discover.calendarCaptions.seasonFull": "Ամբողջ եթերաշրջանը Գրադարանում",
 	"discover.calendarCaptions.hoursMinutes": "{h} ժ {m} ր",
 	"discover.calendarCaptions.hours": "{h} ժ",
 	"discover.calendarCaptions.minutes": "{m} ր",

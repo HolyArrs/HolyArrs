@@ -310,6 +310,10 @@ type CalendarEntry struct {
 	Timed   bool   `json:"timed"`
 	Runtime int    `json:"runtime,omitempty"` // minutes
 	Network string `json:"network,omitempty"`
+	// An episode: how many episodes its season lists, and how many of them
+	// have a file in the Library (any Version).
+	SeasonTotal int `json:"season_total,omitempty"`
+	SeasonHave  int `json:"season_have,omitempty"`
 	// State is the main Version's Slot state of the episode. KeepUpToDate
 	// says the title is kept up to date, and an episode or album too; it is
 	// always sent, so a Library date not kept reads apart from a missing one.
@@ -789,7 +793,59 @@ func CalendarEpisodes(ctx context.Context, db Reader, from, to time.Time) ([]Cal
 		}
 		out = append(out, e)
 	}
+	if err := addSeasonCounts(ctx, db, out); err != nil {
+		return nil, err
+	}
 	return out, nil
+}
+
+// addSeasonCounts sets each episode's SeasonTotal and SeasonHave, counting
+// seasons in the show's chosen episode order, as the entries are numbered.
+func addSeasonCounts(ctx context.Context, db Reader, es []CalendarEntry) error {
+	var ids []any
+	seen := map[int64]bool{}
+	for _, e := range es {
+		if !seen[e.TitleID] {
+			seen[e.TitleID] = true
+			ids = append(ids, e.TitleID)
+		}
+	}
+	if len(ids) == 0 {
+		return nil
+	}
+	rows, err := db.QueryContext(ctx, `SELECT i.title_id,
+		CASE WHEN COALESCE(t.episode_group_id, '') != '' AND json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
+			THEN json_extract(i.numbers, '$.alt_season') ELSE json_extract(i.numbers, '$.season') END AS sn,
+		count(*), sum(EXISTS (SELECT 1 FROM slots s WHERE s.item_id = i.id AND s.file_id IS NOT NULL))
+		FROM items i JOIN titles t ON t.id = i.title_id
+		WHERE i.kind = 'episode' AND i.dropped_at IS NULL AND i.title_id IN (`+marks(len(ids))+`) GROUP BY i.title_id, sn`, ids...)
+	if err != nil {
+		return err
+	}
+	defer rows.Close()
+	type key struct {
+		title  int64
+		season int
+	}
+	counts := map[key][2]int{}
+	for rows.Next() {
+		var id int64
+		var season *int
+		var total, have int
+		if err := rows.Scan(&id, &season, &total, &have); err != nil {
+			return err
+		}
+		if season != nil {
+			counts[key{id, *season}] = [2]int{total, have}
+		}
+	}
+	for i := range es {
+		if es[i].Season != nil {
+			c := counts[key{es[i].TitleID, *es[i].Season}]
+			es[i].SeasonTotal, es[i].SeasonHave = c[0], c[1]
+		}
+	}
+	return rows.Err()
 }
 
 // marks is n SQL placeholders, comma separated.

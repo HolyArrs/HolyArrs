@@ -567,6 +567,9 @@ export interface CalendarEntry {
 	timed?: boolean;
 	runtime?: number;
 	network?: string;
+	/** An episode: the episodes its season lists, and how many are in the Library. */
+	season_total?: number;
+	season_have?: number;
 	state?: string;
 	keep_up_to_date?: boolean;
 	versions?: { label: string; state: string }[];

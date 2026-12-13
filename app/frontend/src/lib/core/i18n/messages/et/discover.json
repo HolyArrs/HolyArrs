@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Hooaeg {season}, episood {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Hooaeg {season}, episoodid {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Hooaeg {season}, episood {episode} – hooaeg {season2}, episood {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} / {total} meediakogus",
+	"discover.calendarCaptions.seasonFull": "Kogu hooaeg meediakogus",
 	"discover.calendarCaptions.hoursMinutes": "{h} t {m} min",
 	"discover.calendarCaptions.hours": "{h} t",
 	"discover.calendarCaptions.minutes": "{m} min",

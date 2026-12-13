@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Season {season}, Episode {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Season {season}, Mga Episode {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Season {season}, Episode {episode} – Season {season2}, Episode {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} sa {total} ang nasa Library",
+	"discover.calendarCaptions.seasonFull": "Buong season ang nasa Library",
 	"discover.calendarCaptions.hoursMinutes": "{h}h {m}m",
 	"discover.calendarCaptions.hours": "{h}h",
 	"discover.calendarCaptions.minutes": "{m}m",

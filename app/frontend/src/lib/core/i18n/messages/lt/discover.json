@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "{season} sezonas, {episode} epizodas",
 	"discover.calendarCaptions.seasonEpisodes": "{season} sezonas, epizodai {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "{season} sezonas, {episode} epizodas – {season2} sezonas, {episode2} epizodas",
+	"discover.calendarCaptions.seasonHave": "Bibliotekoje {have} iš {total}",
+	"discover.calendarCaptions.seasonFull": "Visas sezonas bibliotekoje",
 	"discover.calendarCaptions.hoursMinutes": "{h} val. {m} min.",
 	"discover.calendarCaptions.hours": "{h} val.",
 	"discover.calendarCaptions.minutes": "{m} min.",

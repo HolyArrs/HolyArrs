@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "فصل {season}، برخه {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "فصل {season}، برخې {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "فصل {season}، برخه {episode} – فصل {season2}، برخه {episode2}",
+	"discover.calendarCaptions.seasonHave": "په کتابتون کې له {total} څخه {have}",
+	"discover.calendarCaptions.seasonFull": "بشپړ فصل په کتابتون کې",
 	"discover.calendarCaptions.hoursMinutes": "{h}ساعته {m}دقیقې",
 	"discover.calendarCaptions.hours": "{h}ساعته",
 	"discover.calendarCaptions.minutes": "{m}دقیقې",

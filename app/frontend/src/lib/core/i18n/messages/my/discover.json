@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "ရာသီ {season}၊ အပိုင်း {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "ရာသီ {season}၊ အပိုင်း {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "ရာသီ {season}၊ အပိုင်း {episode} – ရာသီ {season2}၊ အပိုင်း {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} ခုတွင် {have} ခု Library ထဲရှိ",
+	"discover.calendarCaptions.seasonFull": "ရာသီတစ်ခုလုံး Library ထဲရှိ",
 	"discover.calendarCaptions.hoursMinutes": "{h} နာရီ {m} မိနစ်",
 	"discover.calendarCaptions.hours": "{h} နာရီ",
 	"discover.calendarCaptions.minutes": "{m} မိနစ်",

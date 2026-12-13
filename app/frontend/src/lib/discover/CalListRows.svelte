@@ -5,7 +5,7 @@
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { entryHref, itemDot, type Follows } from './calendar.ts';
 	import { groupDates, type CalGroup } from './calendar-groups.ts';
-	import { rowWords, episodeWords, channelShown, type CaptionLook } from './calendar-captions.ts';
+	import { rowWords, episodeWords, channelShown, seasonCount, type CaptionLook } from './calendar-captions.ts';
 	import FollowWho from './FollowWho.svelte';
 	import CalThumb from './CalThumb.svelte';
 	import CalWindow from './CalWindow.svelte';
@@ -56,7 +56,7 @@
 		const eps = ep ? [...g.entries].sort((x, y) => (x.season ?? 0) - (y.season ?? 0) || (x.episode ?? 0) - (y.episode ?? 0)) : [];
 		const last = eps.at(-1);
 		const short = ep && a === epw && eps[0] ? `S${eps[0].season ?? 0} E${eps[0].episode ?? 0}${last && last !== eps[0] ? (last.season === eps[0].season ? `–${last.episode ?? 0}` : `–S${last.season ?? 0} E${last.episode ?? 0}`) : ''}` : '';
-		return { w, sub, a, b, chip, short, dot: itemDot(e, today) };
+		return { w, sub, a, b, chip, short, season: seasonCount(g), dot: itemDot(e, today) };
 	};
 	const at = (day: string) => new Date(day + 'T00:00:00');
 </script>
@@ -78,12 +78,13 @@
 					{@const c = cells(g)}
 					{@const e = g.lead}
 					<li class="rw k-{e.kind}" data-testid="cal-item">
-						<a class="hit" href={to(entryHref(e))} onclick={(ev) => pick(ev, g)} aria-haspopup="dialog" aria-label="{e.name}, {c.w.when}{c.sub ? ', ' + c.sub : ''}"></a>
+						<a class="hit" href={to(entryHref(e))} onclick={(ev) => pick(ev, g)} aria-haspopup="dialog" aria-label="{e.name}, {c.w.when}{c.sub ? ', ' + c.sub : ''}{c.season ? ', ' + c.season.words : ''}"></a>
 						<span class="time" class:quiet={c.w.quiet} data-testid="cal-when">{c.w.when}</span>
 						<span class="pic"><CalThumb {e} w={layout === 3 ? 80 : 160} /></span>
 						<span class="main">
 							<span class="ttl">{c.w.title}</span>
 							<span class="sub" data-testid="cal-cap"><span class="s1"><span class="sd {c.dot}" title={dotWord[c.dot]} aria-hidden="true"></span><span class="sr-only">{dotWord[c.dot]}. </span>{#if layout === 2}<span class="tp">{c.w.when}&nbsp;·&nbsp;</span>{/if}{#if c.short}<span class="ep-long">{c.a}</span><span class="ep-short" aria-hidden="true">{c.short}</span>{:else}{c.a}{/if}</span>{#if c.b}<span class="sep">&nbsp;·&nbsp;</span><span class="s2">{c.b}</span>{/if}{#if follows === 'everyone'}<span class="who"><FollowWho {e} size={14} /></span>{/if}</span>
+							{#if c.season}<span class="season" class:full={c.season.full} data-testid="cal-season">{c.season.words}</span>{/if}
 						</span>
 						<span class="net">{#if c.chip}<span>{c.chip}</span>{/if}</span>
 						<span class="bell" class:on={e.following}>
@@ -99,7 +100,7 @@
 {#if sel}<CalWindow bind:open g={sel} {today} {look} />{/if}
 
 <style>
-	.lr { --rh: 56px; --stick: var(--topbar); container-type: inline-size; display: flex; flex-direction: column; gap: 14px; }
+	.lr { --rh: 68px; --stick: var(--topbar); container-type: inline-size; display: flex; flex-direction: column; gap: 14px; }
 	:global(.cal-body.barred) .lr { --stick: calc(var(--topbar) + 56px); }
 	/* When the top bar slides away the slim bar goes with it, so day headers follow to avoid rows showing through the gap. Phones keep their bars. */
 	@media (min-width: 641px) {
@@ -134,6 +135,8 @@
 	/* Stuck: a red ring, so it reads apart from plain missing. */
 	.sd.problem { background: transparent; box-shadow: inset 0 0 0 1.5px var(--fail); }
 	.sd.upcoming { background: var(--info); }
+	.season { display: block; color: var(--text-muted); font: var(--t-caption); line-height: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.season.full { color: var(--ok-text, var(--ok)); }
 	.who { margin-left: 8px; }
 	.tp { display: none; font-weight: 600; color: var(--text); }
 	.net { min-width: 0; text-align: right; }

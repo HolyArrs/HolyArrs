@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "સીઝન {season}, એપિસોડ {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "સીઝન {season}, એપિસોડ {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "સીઝન {season}, એપિસોડ {episode} – સીઝન {season2}, એપિસોડ {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} માંથી {have} લાઇબ્રેરીમાં",
+	"discover.calendarCaptions.seasonFull": "આખી સીઝન લાઇબ્રેરીમાં",
 	"discover.calendarCaptions.hoursMinutes": "{h}ક {m}મિ",
 	"discover.calendarCaptions.hours": "{h}ક",
 	"discover.calendarCaptions.minutes": "{m}મિ",

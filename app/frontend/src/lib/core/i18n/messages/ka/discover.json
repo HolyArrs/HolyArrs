@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "სეზონი {season}, ეპიზოდი {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "სეზონი {season}, ეპიზოდები {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "სეზონი {season}, ეპიზოდი {episode} – სეზონი {season2}, ეპიზოდი {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} / {total} ბიბლიოთეკაშია",
+	"discover.calendarCaptions.seasonFull": "მთელი სეზონი ბიბლიოთეკაშია",
 	"discover.calendarCaptions.hoursMinutes": "{h}სთ {m}წთ",
 	"discover.calendarCaptions.hours": "{h}სთ",
 	"discover.calendarCaptions.minutes": "{m}წთ",

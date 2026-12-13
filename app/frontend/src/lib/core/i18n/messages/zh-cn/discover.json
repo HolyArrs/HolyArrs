@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "第 {season} 季第 {episode} 集",
 	"discover.calendarCaptions.seasonEpisodes": "第 {season} 季第 {from}–{to} 集",
 	"discover.calendarCaptions.seasonSpan": "第 {season} 季第 {episode} 集 – 第 {season2} 季第 {episode2} 集",
+	"discover.calendarCaptions.seasonHave": "{total} 集中有 {have} 集在媒体库里",
+	"discover.calendarCaptions.seasonFull": "整季都在媒体库里",
 	"discover.calendarCaptions.hoursMinutes": "{h}小时{m}分",
 	"discover.calendarCaptions.hours": "{h}小时",
 	"discover.calendarCaptions.minutes": "{m}分",

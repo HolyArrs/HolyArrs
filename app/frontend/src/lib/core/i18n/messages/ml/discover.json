@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "സീസൺ {season}, എപ്പിസോഡ് {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "സീസൺ {season}, എപ്പിസോഡുകൾ {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "സീസൺ {season}, എപ്പിസോഡ് {episode} – സീസൺ {season2}, എപ്പിസോഡ് {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total}-ൽ {have} ലൈബ്രറിയിൽ",
+	"discover.calendarCaptions.seasonFull": "മുഴുവൻ സീസണും ലൈബ്രറിയിൽ",
 	"discover.calendarCaptions.hoursMinutes": "{h}മ {m}മി",
 	"discover.calendarCaptions.hours": "{h}മ",
 	"discover.calendarCaptions.minutes": "{m}മി",

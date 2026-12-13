@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "ซีซัน {season} ตอนที่ {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "ซีซัน {season} ตอนที่ {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "ซีซัน {season} ตอนที่ {episode} – ซีซัน {season2} ตอนที่ {episode2}",
+	"discover.calendarCaptions.seasonHave": "อยู่ในไลบรารี {have} จาก {total} ตอน",
+	"discover.calendarCaptions.seasonFull": "ครบทั้งซีซันในไลบรารี",
 	"discover.calendarCaptions.hoursMinutes": "{h} ชม. {m} นาที",
 	"discover.calendarCaptions.hours": "{h} ชม.",
 	"discover.calendarCaptions.minutes": "{m} นาที",

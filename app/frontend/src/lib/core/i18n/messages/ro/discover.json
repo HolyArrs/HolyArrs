@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Sezonul {season}, episodul {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Sezonul {season}, episoadele {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Sezonul {season}, episodul {episode} – Sezonul {season2}, episodul {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} din {total} în Bibliotecă",
+	"discover.calendarCaptions.seasonFull": "Sezon complet în Bibliotecă",
 	"discover.calendarCaptions.hoursMinutes": "{h} h {m} m",
 	"discover.calendarCaptions.hours": "{h} h",
 	"discover.calendarCaptions.minutes": "{m} m",

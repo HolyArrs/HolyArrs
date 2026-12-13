@@ -7,7 +7,7 @@
 	import { session } from '#lib/core/session.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { entryTitle, groupTag, type CalGroup } from './calendar-groups.ts';
-	import { cardLines, rowWords, type CaptionLook } from './calendar-captions.ts';
+	import { cardLines, rowWords, seasonCount, type CaptionLook } from './calendar-captions.ts';
 	import { epText, movieText } from './episode-text.svelte.ts';
 	import type { CalendarEntry } from '#lib/core/types.ts';
 	import { to } from '#lib/core/paths.ts';
@@ -83,6 +83,7 @@
 				{#if e.kind !== 'album' && open}{@const story = movieText(e.tmdb)}{#if story}<p class="ep-text story">{story}</p>{/if}{/if}
 				{#if extra.length}<p class="ep-text">{extra.join(' · ')}</p>{/if}
 			{/if}
+			{#if seasonCount(g)}<p class="ep-text" class:have={seasonCount(g)?.full} data-testid="cal-season">{seasonCount(g)?.words}</p>{/if}
 			<p class="ep-text st {status}" data-testid="cal-status"><span class="sd {status}" aria-hidden="true"></span>{dotWord[status]}</p>
 		</div>
 		{#snippet footer()}

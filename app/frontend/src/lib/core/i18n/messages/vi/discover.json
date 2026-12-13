@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Mùa {season}, Tập {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Mùa {season}, Tập {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Mùa {season}, Tập {episode} – Mùa {season2}, Tập {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} trên {total} tập có trong Thư viện",
+	"discover.calendarCaptions.seasonFull": "Trọn mùa có trong Thư viện",
 	"discover.calendarCaptions.hoursMinutes": "{h} giờ {m} phút",
 	"discover.calendarCaptions.hours": "{h} giờ",
 	"discover.calendarCaptions.minutes": "{m} phút",

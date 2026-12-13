@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "সিজন {season}, এপিসোড {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "সিজন {season}, এপিসোড {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "সিজন {season}, এপিসোড {episode} – সিজন {season2}, এপিসোড {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total}টির মধ্যে {have}টি লাইব্রেরিতে",
+	"discover.calendarCaptions.seasonFull": "পুরো সিজন লাইব্রেরিতে",
 	"discover.calendarCaptions.hoursMinutes": "{h} ঘ {m} মি",
 	"discover.calendarCaptions.hours": "{h} ঘ",
 	"discover.calendarCaptions.minutes": "{m} মি",

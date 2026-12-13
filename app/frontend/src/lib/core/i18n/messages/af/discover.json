@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "Seisoen {season}, Episode {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "Seisoen {season}, Episodes {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "Seisoen {season}, Episode {episode} – Seisoen {season2}, Episode {episode2}",
+	"discover.calendarCaptions.seasonHave": "{have} van {total} in die Biblioteek",
+	"discover.calendarCaptions.seasonFull": "Volle seisoen in die Biblioteek",
 	"discover.calendarCaptions.hoursMinutes": "{h}u {m}m",
 	"discover.calendarCaptions.hours": "{h}u",
 	"discover.calendarCaptions.minutes": "{m}m",

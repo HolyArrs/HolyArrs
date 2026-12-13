@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "ಸೀಸನ್ {season}, ಎಪಿಸೋಡ್ {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "ಸೀಸನ್ {season}, ಎಪಿಸೋಡ್‌ಗಳು {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "ಸೀಸನ್ {season}, ಎಪಿಸೋಡ್ {episode} – ಸೀಸನ್ {season2}, ಎಪಿಸೋಡ್ {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} ರಲ್ಲಿ {have} ಲೈಬ್ರರಿಯಲ್ಲಿ",
+	"discover.calendarCaptions.seasonFull": "ಪೂರ್ಣ ಸೀಸನ್ ಲೈಬ್ರರಿಯಲ್ಲಿ",
 	"discover.calendarCaptions.hoursMinutes": "{h}ಗಂ {m}ನಿ",
 	"discover.calendarCaptions.hours": "{h}ಗಂ",
 	"discover.calendarCaptions.minutes": "{m}ನಿ",

@@ -245,6 +245,8 @@
 	"discover.calendarCaptions.seasonEpisode": "பருவம் {season}, எபிசோட் {episode}",
 	"discover.calendarCaptions.seasonEpisodes": "பருவம் {season}, எபிசோட்கள் {from}–{to}",
 	"discover.calendarCaptions.seasonSpan": "பருவம் {season}, எபிசோட் {episode} – பருவம் {season2}, எபிசோட் {episode2}",
+	"discover.calendarCaptions.seasonHave": "{total} இல் {have} நூலகத்தில் உள்ளன",
+	"discover.calendarCaptions.seasonFull": "முழு சீசனும் நூலகத்தில் உள்ளது",
 	"discover.calendarCaptions.hoursMinutes": "{h}மணி {m}நிமி",
 	"discover.calendarCaptions.hours": "{h}மணி",
 	"discover.calendarCaptions.minutes": "{m}நிமி",
