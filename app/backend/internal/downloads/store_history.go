@@ -40,3 +40,31 @@ func olderDownloads(ctx context.Context, db *sql.DB, where string, args ...any) 
 	}
 	return out, rs.Err()
 }
+
+// ownWindowExternalIDs returns the non-empty external IDs for one Downloader
+// that appear on the default Downloads page: the newest window live rows across
+// all Downloaders, plus any open download regardless of age.
+func ownWindowExternalIDs(ctx context.Context, db *sql.DB, downloaderID int64, window int) ([]string, error) {
+	if window <= 0 {
+		window = 100
+	}
+	rs, err := db.QueryContext(ctx, `SELECT COALESCE(external_id, '') FROM downloads
+		WHERE state NOT IN ('cleaned', 'vanished')
+			AND downloader_id = ?
+			AND COALESCE(external_id, '') != ''
+			AND (id >= COALESCE((SELECT id FROM downloads WHERE state NOT IN ('cleaned', 'vanished') ORDER BY id DESC LIMIT 1 OFFSET ?), 0) OR `+openSQL+`)`,
+		downloaderID, window-1)
+	if err != nil {
+		return nil, err
+	}
+	defer rs.Close()
+	var out []string
+	for rs.Next() {
+		var ext string
+		if err := rs.Scan(&ext); err != nil {
+			return nil, err
+		}
+		out = append(out, ext)
+	}
+	return out, rs.Err()
+}
