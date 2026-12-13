@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} nominent",
 	"ui.awards.count": "{n} {award}-auhinda",
 	"ui.reviews.rating": "{n} hinnang",
-	"ui.reviews.ratings": "{n} hinnangut"
+	"ui.reviews.ratings": "{n} hinnangut",
+	"ui.versionRouting.downloader": "Laadi alla kasutades",
+	"ui.versionRouting.automatic": "Automaatne (tavaline suunamine)",
+	"ui.versionRouting.downloaderHint": "Siin valitud Allalaadija on eespool Allikal määratust. Allalaadimisliigid, mida see vastu ei võta, suunatakse ikka automaatselt.",
+	"ui.versionRouting.category": "Kategooria",
+	"ui.versionRouting.categoryHint": "Jäta tühjaks, et kasutada Allalaadija enda kategooriat. SABnzbd-s ja NZBGet-is loo kategooria kõigepealt seal."
 }

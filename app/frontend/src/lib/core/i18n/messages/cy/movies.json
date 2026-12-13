@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Ddim yn cael eu caniatáu:",
 	"movies.versions.editionInvalid": "Ni ellir defnyddio'r argraffiad hwnnw. Cadwch ef yn fyr (mae llythrennau acennog ac an-Lladin yn cymryd mwy o le), gadewch allan y nodau uchod, a pheidiwch â'i orffen gyda dot.",
 	"movies.versions.editionDevice": "Mae {name} yn enw mae Windows yn ei gadw ar gyfer dyfeisiau, felly ni ellir ei ddefnyddio. Teipiwch un gwahanol.",
-	"movies.versions.becomesMain": "{next} fydd y prif Fersiwn."
+	"movies.versions.becomesMain": "{next} fydd y prif Fersiwn.",
+	"movies.versions.downloads": "Gosodiadau lawrlwytho",
+	"movies.versions.downloadsFor": "Gosodiadau lawrlwytho ar gyfer {label}",
+	"movies.versions.routingSaved": "Gosodiadau lawrlwytho wedi'u cadw."
 }

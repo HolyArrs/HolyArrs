@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "አይፈቀድም፦",
 	"movies.versions.editionInvalid": "ያ እትም መጠቀም አይቻልም። አጭር ያድርጉት (የአነጋገር ምልክት ያላቸውና የላቲን ያልሆኑ ፊደላት ተጨማሪ ቦታ ይወስዳሉ)፣ ከላይ የተዘረዘሩትን ቁምፊዎች ያስወግዱ፣ በነጥብም አይጨርሱት።",
 	"movies.versions.editionDevice": "{name} Windows ለመሣሪያዎች የሚይዘው ስም ነው፣ ስለዚህ መጠቀም አይቻልም። ሌላ ይተይቡ።",
-	"movies.versions.becomesMain": "{next} ዋናው ስሪት ይሆናል።"
+	"movies.versions.becomesMain": "{next} ዋናው ስሪት ይሆናል።",
+	"movies.versions.downloads": "የማውረድ ቅንብሮች",
+	"movies.versions.downloadsFor": "የ{label} የማውረድ ቅንብሮች",
+	"movies.versions.routingSaved": "የማውረድ ቅንብሮች ተቀምጠዋል።"
 }

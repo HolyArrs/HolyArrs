@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} namizədi",
 	"ui.awards.count": "{n} {award} mükafatı",
 	"ui.reviews.rating": "{n} qiymət",
-	"ui.reviews.ratings": "{n} qiymət"
+	"ui.reviews.ratings": "{n} qiymət",
+	"ui.versionRouting.downloader": "Bununla endir",
+	"ui.versionRouting.automatic": "Avtomatik (adi yönləndirmə)",
+	"ui.versionRouting.downloaderHint": "Burada seçilən Yükləyici Mənbədə təyin olunandan üstündür. Onun qəbul edə bilmədiyi endirmə növləri yenə avtomatik yönləndirilir.",
+	"ui.versionRouting.category": "Kateqoriya",
+	"ui.versionRouting.categoryHint": "Yükləyicinin öz kateqoriyasını istifadə etmək üçün boş saxlayın. SABnzbd və NZBGet-də əvvəlcə kateqoriyanı orada yaradın."
 }

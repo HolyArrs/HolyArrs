@@ -1,6 +1,7 @@
 package downloads
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -232,7 +233,11 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			// A Version's explicit route wins first, so it can separate copies
 			// even when they use the same Source. A Source pin remains the next
 			// choice; otherwise title tags and Downloader priority apply.
-			if own := versionDownloader(ctx, db, sl.VersionID, all); own != nil {
+			var ver mediafiles.Version
+			if err := database.Get(ctx, db, "versions", sl.VersionID, &ver); err != nil {
+				return 0, err
+			}
+			if own := versionDownloader(ver, all); own != nil {
 				fit = []domain.Downloader{*own}
 				tryOne = true
 			} else if own := sourceDownloader(ctx, db, rel, all); own != nil {
@@ -253,9 +258,10 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			if stalled, _, err := m.stalledDownloaders(ctx, now); err == nil {
 				dls = stalledLast(dls, stalled)
 			}
-			// Each Downloader sends with its category for the title's kind.
+			// Each Downloader sends with its category for the title's kind, unless
+			// the Version has its own.
 			for i := range dls {
-				dls[i].Category = dls[i].CategoryFor(kind)
+				dls[i].Category = cmp.Or(ver.Category, dls[i].CategoryFor(kind))
 			}
 		}
 		if len(dls) == 0 {
@@ -772,9 +778,8 @@ func sourceDownloader(ctx context.Context, db database.Querier, rel domain.Relea
 // versionDownloader returns a Version's chosen Downloader when it supports
 // this Release's protocol. A different protocol or removed Downloader leaves
 // the existing automatic selection in place.
-func versionDownloader(ctx context.Context, db database.Querier, versionID int64, all []domain.Downloader) *domain.Downloader {
-	var v mediafiles.Version
-	if database.Get(ctx, db, "versions", versionID, &v) != nil || v.DownloaderID == nil {
+func versionDownloader(v mediafiles.Version, all []domain.Downloader) *domain.Downloader {
+	if v.DownloaderID == nil {
 		return nil
 	}
 	for i := range all {

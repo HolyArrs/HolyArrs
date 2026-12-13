@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Tilnefnt til {award}",
 	"ui.awards.count": "{n} {award}-verðlaun",
 	"ui.reviews.rating": "{n} einkunn",
-	"ui.reviews.ratings": "{n} einkunnir"
+	"ui.reviews.ratings": "{n} einkunnir",
+	"ui.versionRouting.downloader": "Sækja með",
+	"ui.versionRouting.automatic": "Sjálfvirkt (venjuleg beining)",
+	"ui.versionRouting.downloaderHint": "Niðurhalari sem er valinn hér gengur fyrir þeim sem er stilltur á Heimildinni. Tegundum niðurhals sem hann getur ekki tekið er áfram beint sjálfkrafa.",
+	"ui.versionRouting.category": "Flokkur",
+	"ui.versionRouting.categoryHint": "Hafðu autt til að nota eigin flokk Niðurhalarans. Í SABnzbd og NZBGet skaltu fyrst búa flokkinn til þar."
 }

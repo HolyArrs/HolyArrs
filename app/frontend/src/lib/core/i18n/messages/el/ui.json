@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Υποψήφιος για {award}",
 	"ui.awards.count": "{n} βραβεία {award}",
 	"ui.reviews.rating": "{n} βαθμολογία",
-	"ui.reviews.ratings": "{n} βαθμολογίες"
+	"ui.reviews.ratings": "{n} βαθμολογίες",
+	"ui.versionRouting.downloader": "Λήψη με",
+	"ui.versionRouting.automatic": "Αυτόματα (κανονική δρομολόγηση)",
+	"ui.versionRouting.downloaderHint": "Ένα Πρόγραμμα λήψης που επιλέγεται εδώ έχει προτεραιότητα από αυτό που ορίστηκε στην Πηγή. Τα είδη λήψεων που δεν μπορεί να δεχτεί δρομολογούνται ακόμα αυτόματα.",
+	"ui.versionRouting.category": "Κατηγορία",
+	"ui.versionRouting.categoryHint": "Αφήστε το κενό για να χρησιμοποιηθεί η κατηγορία του Προγράμματος λήψης. Στο SABnzbd και στο NZBGet, δημιουργήστε πρώτα την κατηγορία εκεί."
 }

@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "अनुमति छैन:",
 	"movies.versions.editionInvalid": "त्यो एडिसन प्रयोग गर्न सकिँदैन। छोटो राख्नुहोस् (मात्रा भएका र गैर-ल्याटिन अक्षरले बढी ठाउँ लिन्छन्), माथि सूचीमा भएका अक्षरहरू नराख्नुहोस्, र अन्त्यमा थोप्लो नराख्नुहोस्।",
 	"movies.versions.editionDevice": "{name} Windows ले उपकरणका लागि राखेको नाम हो, त्यसैले प्रयोग गर्न सकिँदैन। अर्को टाइप गर्नुहोस्।",
-	"movies.versions.becomesMain": "{next} मुख्य संस्करण बन्छ।"
+	"movies.versions.becomesMain": "{next} मुख्य संस्करण बन्छ।",
+	"movies.versions.downloads": "डाउनलोड सेटिङहरू",
+	"movies.versions.downloadsFor": "{label} का लागि डाउनलोड सेटिङहरू",
+	"movies.versions.routingSaved": "डाउनलोड सेटिङहरू सुरक्षित भए।"
 }

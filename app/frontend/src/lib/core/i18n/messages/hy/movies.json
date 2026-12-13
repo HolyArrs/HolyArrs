@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Չի թույլատրվում՝",
 	"movies.versions.editionInvalid": "Այդ հրատարակությունը չի կարող օգտագործվել։ Պահեք այն կարճ (շեշտադրված և ոչ լատինական տառերն ավելի շատ տեղ են զբաղեցնում), մի օգտագործեք վերևում նշված նիշերը և մի ավարտեք կետով։",
 	"movies.versions.editionDevice": "{name}-ը Windows-ի կողմից սարքերի համար պահված անուն է, ուստի չի կարող օգտագործվել։ Մուտքագրեք այլ անուն։",
-	"movies.versions.becomesMain": "{next}-ը դառնում է հիմնական Տարբերակը։"
+	"movies.versions.becomesMain": "{next}-ը դառնում է հիմնական Տարբերակը։",
+	"movies.versions.downloads": "Ներբեռնման կարգավորումներ",
+	"movies.versions.downloadsFor": "Ներբեռնման կարգավորումներ՝ {label}",
+	"movies.versions.routingSaved": "Ներբեռնման կարգավորումները պահպանվեցին։"
 }

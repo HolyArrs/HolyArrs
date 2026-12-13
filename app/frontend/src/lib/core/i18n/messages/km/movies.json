@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "មិនអនុញ្ញាត៖",
 	"movies.versions.editionInvalid": "ការបោះពុម្ពនោះមិនអាចប្រើបានទេ។ រក្សាវាឱ្យខ្លី (អក្សរមានសញ្ញា និងអក្សរមិនមែនឡាតាំងប្រើកន្លែងច្រើនជាង) កុំប្រើតួអក្សរដែលបានរាយខាងលើ ហើយកុំបញ្ចប់ដោយចំណុច។",
 	"movies.versions.editionDevice": "{name} ជាឈ្មោះដែល Windows ទុកសម្រាប់ឧបករណ៍ ដូច្នេះមិនអាចប្រើបានទេ។ សូមវាយឈ្មោះផ្សេង។",
-	"movies.versions.becomesMain": "{next} ក្លាយជាកំណែមេ។"
+	"movies.versions.becomesMain": "{next} ក្លាយជាកំណែមេ។",
+	"movies.versions.downloads": "ការកំណត់ទាញយក",
+	"movies.versions.downloadsFor": "ការកំណត់ទាញយកសម្រាប់ {label}",
+	"movies.versions.routingSaved": "បានរក្សាទុកការកំណត់ទាញយក។"
 }

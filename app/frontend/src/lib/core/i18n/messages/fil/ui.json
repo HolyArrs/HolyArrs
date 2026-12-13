@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominado sa {award}",
 	"ui.awards.count": "{n} {award}",
 	"ui.reviews.rating": "{n} rating",
-	"ui.reviews.ratings": "{n} rating"
+	"ui.reviews.ratings": "{n} rating",
+	"ui.versionRouting.downloader": "I-download gamit ang",
+	"ui.versionRouting.automatic": "Awtomatiko (karaniwang routing)",
+	"ui.versionRouting.downloaderHint": "Mas inuuna ang Downloader na pinili rito kaysa sa nakatakda sa Source. Ang mga uri ng download na hindi nito kaya ay awtomatiko pa ring ipinapadala.",
+	"ui.versionRouting.category": "Kategorya",
+	"ui.versionRouting.categoryHint": "Iwanang blangko para gamitin ang sariling kategorya ng Downloader. Sa SABnzbd at NZBGet, gawin muna roon ang kategorya."
 }

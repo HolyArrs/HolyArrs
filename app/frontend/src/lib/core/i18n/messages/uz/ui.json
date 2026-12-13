@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} nomzodi",
 	"ui.awards.count": "{n} ta {award} mukofoti",
 	"ui.reviews.rating": "{n} ta baho",
-	"ui.reviews.ratings": "{n} ta baho"
+	"ui.reviews.ratings": "{n} ta baho",
+	"ui.versionRouting.downloader": "Bu orqali yuklab olish",
+	"ui.versionRouting.automatic": "Avtomatik (oddiy yoʻnaltirish)",
+	"ui.versionRouting.downloaderHint": "Bu yerda tanlangan Yuklovchi Manbada belgilanganidan ustun turadi. U qabul qila olmaydigan yuklab olish turlari baribir avtomatik yoʻnaltiriladi.",
+	"ui.versionRouting.category": "Toifa",
+	"ui.versionRouting.categoryHint": "Yuklovchining oʻz toifasidan foydalanish uchun boʻsh qoldiring. SABnzbd va NZBGet'da avval toifani oʻsha yerda yarating."
 }

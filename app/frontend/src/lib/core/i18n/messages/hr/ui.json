@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominiran za {award}",
 	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} ocjena",
-	"ui.reviews.ratings": "{n} ocjena"
+	"ui.reviews.ratings": "{n} ocjena",
+	"ui.versionRouting.downloader": "Preuzmi pomoću",
+	"ui.versionRouting.automatic": "Automatski (uobičajeno usmjeravanje)",
+	"ui.versionRouting.downloaderHint": "Preuzimatelj odabran ovdje ima prednost pred onim postavljenim na Izvoru. Vrste preuzimanja koje ne može primiti i dalje se usmjeravaju automatski.",
+	"ui.versionRouting.category": "Kategorija",
+	"ui.versionRouting.categoryHint": "Ostavite prazno za vlastitu kategoriju preuzimatelja. U SABnzbd i NZBGet najprije ondje napravite kategoriju."
 }

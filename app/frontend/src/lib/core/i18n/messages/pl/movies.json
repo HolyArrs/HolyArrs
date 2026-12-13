@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Niedozwolone:",
 	"movies.versions.editionInvalid": "Tego wydania nie można użyć. Niech będzie krótkie (litery z akcentami i nielacińskie zajmują więcej miejsca), pomiń znaki wymienione wyżej i nie kończ kropką.",
 	"movies.versions.editionDevice": "Windows rezerwuje nazwę {name} dla urządzeń, więc nie można jej użyć. Wpisz inną.",
-	"movies.versions.becomesMain": "Główną Odmianą stanie się {next}."
+	"movies.versions.becomesMain": "Główną Odmianą stanie się {next}.",
+	"movies.versions.downloads": "Ustawienia pobierania",
+	"movies.versions.downloadsFor": "Ustawienia pobierania dla {label}",
+	"movies.versions.routingSaved": "Zapisano ustawienia pobierania."
 }

@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Не е дозволено:",
 	"movies.versions.editionInvalid": "Тоа издание не може да се користи. Нека биде кратко (буквите со акценти и нелатинските земаат повеќе место), изостави ги знаците наведени погоре и не завршувај со точка.",
 	"movies.versions.editionDevice": "{name} е име што Windows го чува за уреди, па не може да се користи. Внеси друго.",
-	"movies.versions.becomesMain": "{next} станува главна верзија."
+	"movies.versions.becomesMain": "{next} станува главна верзија.",
+	"movies.versions.downloads": "Поставки за преземање",
+	"movies.versions.downloadsFor": "Поставки за преземање за {label}",
+	"movies.versions.routingSaved": "Поставките за преземање се зачувани."
 }

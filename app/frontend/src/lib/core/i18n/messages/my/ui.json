@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} ဆန်ခါတင်",
 	"ui.awards.count": "{award} ဆု {n} ခု",
 	"ui.reviews.rating": "အဆင့်သတ်မှတ်ချက် {n} ခု",
-	"ui.reviews.ratings": "အဆင့်သတ်မှတ်ချက် {n} ခု"
+	"ui.reviews.ratings": "အဆင့်သတ်မှတ်ချက် {n} ခု",
+	"ui.versionRouting.downloader": "ဤဖြင့် ဒေါင်းလုဒ်လုပ်ရန်",
+	"ui.versionRouting.automatic": "အလိုအလျောက် (ပုံမှန် လမ်းကြောင်း)",
+	"ui.versionRouting.downloaderHint": "ဤနေရာတွင် ရွေးထားသော Downloader သည် Source ပေါ်တွင် သတ်မှတ်ထားသည်ထက် ဦးစားပေးသည်။ ၎င်း မလက်ခံနိုင်သော ဒေါင်းလုဒ်အမျိုးအစားများကို အလိုအလျောက် ဆက်ပို့ပါမည်။",
+	"ui.versionRouting.category": "အမျိုးအစား",
+	"ui.versionRouting.categoryHint": "Downloader ၏ ကိုယ်ပိုင် အမျိုးအစားကို သုံးရန် ဗလာထားပါ။ SABnzbd နှင့် NZBGet တွင် အမျိုးအစားကို ထိုနေရာ၌ အရင်ဖန်တီးပါ။"
 }

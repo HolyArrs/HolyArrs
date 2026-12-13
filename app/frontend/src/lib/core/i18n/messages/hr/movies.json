@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Nije dopušteno:",
 	"movies.versions.editionInvalid": "Ovo izdanje nije moguće koristiti. Neka bude kratko (slova s dijakriticima i nelatinična slova zauzimaju više mjesta), izostavite znakove navedene gore i ne završavajte točkom.",
 	"movies.versions.editionDevice": "Windows čuva naziv {name} za uređaje, pa ga nije moguće koristiti. Upišite neki drugi.",
-	"movies.versions.becomesMain": "{next} postaje glavna verzija."
+	"movies.versions.becomesMain": "{next} postaje glavna verzija.",
+	"movies.versions.downloads": "Postavke preuzimanja",
+	"movies.versions.downloadsFor": "Postavke preuzimanja za {label}",
+	"movies.versions.routingSaved": "Postavke preuzimanja su spremljene."
 }

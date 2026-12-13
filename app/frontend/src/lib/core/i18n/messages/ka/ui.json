@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-ის ნომინანტი",
 	"ui.awards.count": "{n} {award}-ის ჯილდო",
 	"ui.reviews.rating": "{n} შეფასება",
-	"ui.reviews.ratings": "{n} შეფასება"
+	"ui.reviews.ratings": "{n} შეფასება",
+	"ui.versionRouting.downloader": "ჩამოტვირთვა",
+	"ui.versionRouting.automatic": "ავტომატური (ჩვეულებრივი მარშრუტიზაცია)",
+	"ui.versionRouting.downloaderHint": "აქ არჩეული ჩამომტვირთავი წინ უსწრებს წყაროზე დაყენებულს. ჩამოტვირთვის სახეები, რომლებსაც ვერ იღებს, კვლავ ავტომატურად გადამისამართდება.",
+	"ui.versionRouting.category": "კატეგორია",
+	"ui.versionRouting.categoryHint": "დატოვეთ ცარიელი ჩამომტვირთავის საკუთარი კატეგორიისთვის. SABnzbd-სა და NZBGet-ში ჯერ იქ შექმენით კატეგორია."
 }

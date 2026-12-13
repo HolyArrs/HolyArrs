@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} നോമിനി",
 	"ui.awards.count": "{n} {award} പുരസ്കാരങ്ങൾ",
 	"ui.reviews.rating": "{n} റേറ്റിംഗ്",
-	"ui.reviews.ratings": "{n} റേറ്റിംഗുകൾ"
+	"ui.reviews.ratings": "{n} റേറ്റിംഗുകൾ",
+	"ui.versionRouting.downloader": "ഇതുപയോഗിച്ച് ഡൗൺലോഡ് ചെയ്യുക",
+	"ui.versionRouting.automatic": "ഓട്ടോമാറ്റിക് (സാധാരണ റൂട്ടിങ് ഉപയോഗിക്കുക)",
+	"ui.versionRouting.downloaderHint": "ഇവിടെ തിരഞ്ഞെടുക്കുന്ന ഡൗൺലോഡർ ഉറവിടത്തിൽ സജ്ജമാക്കിയതിനേക്കാൾ മുൻഗണന നേടും. അതിന് സ്വീകരിക്കാൻ കഴിയാത്ത ഡൗൺലോഡ് തരങ്ങൾ ഇപ്പോഴും സ്വയം അയയ്ക്കും.",
+	"ui.versionRouting.category": "കാറ്റഗറി",
+	"ui.versionRouting.categoryHint": "ഡൗൺലോഡറിന്റെ സ്വന്തം കാറ്റഗറി ഉപയോഗിക്കാൻ ശൂന്യമായി വിടുക. SABnzbd, NZBGet എന്നിവയിൽ ആദ്യം അവിടെ കാറ്റഗറി ഉണ്ടാക്കുക."
 }

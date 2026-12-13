@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Candidato {award}",
 	"ui.awards.count": "{n} premi {award}",
 	"ui.reviews.rating": "{n} valutazione",
-	"ui.reviews.ratings": "{n} valutazioni"
+	"ui.reviews.ratings": "{n} valutazioni",
+	"ui.versionRouting.downloader": "Scarica con",
+	"ui.versionRouting.automatic": "Automatico (instradamento normale)",
+	"ui.versionRouting.downloaderHint": "Un downloader scelto qui ha la precedenza su quello impostato sulla Fonte. I tipi di download che non può gestire vengono comunque instradati in automatico.",
+	"ui.versionRouting.category": "Categoria",
+	"ui.versionRouting.categoryHint": "Lascia vuoto per usare la categoria del downloader. In SABnzbd e NZBGet, crea prima la categoria lì."
 }

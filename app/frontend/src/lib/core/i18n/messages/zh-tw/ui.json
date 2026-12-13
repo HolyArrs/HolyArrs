@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}提名",
 	"ui.awards.count": "{n} 座{award}",
 	"ui.reviews.rating": "{n} 個評分",
-	"ui.reviews.ratings": "{n} 個評分"
+	"ui.reviews.ratings": "{n} 個評分",
+	"ui.versionRouting.downloader": "下載方式",
+	"ui.versionRouting.automatic": "自動（使用一般路由）",
+	"ui.versionRouting.downloaderHint": "在這裡選擇的下載器會優先於來源上設定的下載器。它無法處理的下載類型仍會自動分派。",
+	"ui.versionRouting.category": "分類",
+	"ui.versionRouting.categoryHint": "留空即使用下載器自己的分類。在 SABnzbd 和 NZBGet 中，請先在那裡建立分類。"
 }

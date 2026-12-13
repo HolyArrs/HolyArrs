@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Рұқсат етілмейді:",
 	"movies.versions.editionInvalid": "Бұл басылымды қолдану мүмкін емес. Қысқа етіңіз (екпінді және латын емес әріптер көбірек орын алады), жоғарыда көрсетілген таңбаларды қолданбаңыз және нүктемен аяқтамаңыз.",
 	"movies.versions.editionDevice": "{name} — Windows құрылғыларға сақтайтын атау, сондықтан оны қолдану мүмкін емес. Басқасын жазыңыз.",
-	"movies.versions.becomesMain": "{next} негізгі Нұсқа болады."
+	"movies.versions.becomesMain": "{next} негізгі Нұсқа болады.",
+	"movies.versions.downloads": "Жүктеу баптаулары",
+	"movies.versions.downloadsFor": "{label} үшін жүктеу баптаулары",
+	"movies.versions.routingSaved": "Жүктеу баптаулары сақталды."
 }

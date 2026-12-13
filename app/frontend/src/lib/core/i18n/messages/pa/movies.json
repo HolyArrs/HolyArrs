@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "ਇਜਾਜ਼ਤ ਨਹੀਂ:",
 	"movies.versions.editionInvalid": "ਇਹ ਐਡੀਸ਼ਨ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਇਸ ਨੂੰ ਛੋਟਾ ਰੱਖੋ (ਲਹਿਜ਼ੇ ਵਾਲੇ ਅਤੇ ਗੈਰ-ਲਾਤੀਨੀ ਅੱਖਰ ਜ਼ਿਆਦਾ ਥਾਂ ਲੈਂਦੇ ਹਨ), ਉੱਪਰ ਦੱਸੇ ਅੱਖਰ ਨਾ ਵਰਤੋ, ਅਤੇ ਅੰਤ ਵਿੱਚ ਬਿੰਦੂ ਨਾ ਲਾਓ।",
 	"movies.versions.editionDevice": "{name} ਇੱਕ ਨਾਂ ਹੈ ਜੋ Windows ਡਿਵਾਈਸਾਂ ਲਈ ਰੱਖਦਾ ਹੈ, ਇਸ ਲਈ ਇਹ ਵਰਤਿਆ ਨਹੀਂ ਜਾ ਸਕਦਾ। ਕੋਈ ਹੋਰ ਲਿਖੋ।",
-	"movies.versions.becomesMain": "{next} ਮੁੱਖ ਵਰਜ਼ਨ ਬਣ ਜਾਂਦਾ ਹੈ।"
+	"movies.versions.becomesMain": "{next} ਮੁੱਖ ਵਰਜ਼ਨ ਬਣ ਜਾਂਦਾ ਹੈ।",
+	"movies.versions.downloads": "ਡਾਊਨਲੋਡ ਸੈਟਿੰਗਾਂ",
+	"movies.versions.downloadsFor": "{label} ਲਈ ਡਾਊਨਲੋਡ ਸੈਟਿੰਗਾਂ",
+	"movies.versions.routingSaved": "ਡਾਊਨਲੋਡ ਸੈਟਿੰਗਾਂ ਸੰਭਾਲੀਆਂ ਗਈਆਂ।"
 }

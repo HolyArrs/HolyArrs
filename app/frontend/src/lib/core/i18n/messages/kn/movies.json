@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "ಅನುಮತಿಯಿಲ್ಲ:",
 	"movies.versions.editionInvalid": "ಆ ಎಡಿಷನ್ ಬಳಸಲಾಗದು. ಚಿಕ್ಕದಾಗಿಡಿ (ಆಕ್ಸೆಂಟ್ ಮತ್ತು ಲ್ಯಾಟಿನ್ ಅಲ್ಲದ ಅಕ್ಷರಗಳು ಹೆಚ್ಚು ಜಾಗ ಬಳಸುತ್ತವೆ), ಮೇಲಿನ ಅಕ್ಷರಗಳನ್ನು ಬಿಡಿ, ಮತ್ತು ಚುಕ್ಕೆಯಿಂದ ಕೊನೆಗೊಳಿಸಬೇಡಿ.",
 	"movies.versions.editionDevice": "{name} ಎಂಬುದು Windows ಸಾಧನಗಳಿಗಾಗಿ ಇರಿಸಿರುವ ಹೆಸರು, ಹಾಗಾಗಿ ಬಳಸಲಾಗದು. ಬೇರೆಯದನ್ನು ಟೈಪ್ ಮಾಡಿ.",
-	"movies.versions.becomesMain": "{next} ಮುಖ್ಯ ಆವೃತ್ತಿಯಾಗುತ್ತದೆ."
+	"movies.versions.becomesMain": "{next} ಮುಖ್ಯ ಆವೃತ್ತಿಯಾಗುತ್ತದೆ.",
+	"movies.versions.downloads": "ಡೌನ್‌ಲೋಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+	"movies.versions.downloadsFor": "{label} ಗಾಗಿ ಡೌನ್‌ಲೋಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
+	"movies.versions.routingSaved": "ಡೌನ್‌ಲೋಡ್ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಉಳಿಸಲಾಗಿದೆ."
 }

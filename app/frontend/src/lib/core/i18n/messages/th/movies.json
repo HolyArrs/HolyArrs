@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "ห้ามใช้:",
 	"movies.versions.editionInvalid": "ใช้ฉบับนี้ไม่ได้ ตั้งให้สั้น (ตัวอักษรที่มีเครื่องหมายและตัวอักษรที่ไม่ใช่ละตินใช้พื้นที่มากกว่า) เว้นอักขระที่ระบุไว้ด้านบน และอย่าลงท้ายด้วยจุด",
 	"movies.versions.editionDevice": "Windows สงวนชื่อ {name} ไว้สำหรับอุปกรณ์ จึงใช้ไม่ได้ พิมพ์ชื่ออื่น",
-	"movies.versions.becomesMain": "{next} จะกลายเป็นเวอร์ชันหลัก"
+	"movies.versions.becomesMain": "{next} จะกลายเป็นเวอร์ชันหลัก",
+	"movies.versions.downloads": "การตั้งค่าดาวน์โหลด",
+	"movies.versions.downloadsFor": "การตั้งค่าดาวน์โหลดสำหรับ {label}",
+	"movies.versions.routingSaved": "บันทึกการตั้งค่าดาวน์โหลดแล้ว"
 }

@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} hautagaia",
 	"ui.awards.count": "{n} {award} sari",
 	"ui.reviews.rating": "{n} balorazio",
-	"ui.reviews.ratings": "{n} balorazio"
+	"ui.reviews.ratings": "{n} balorazio",
+	"ui.versionRouting.downloader": "Deskargatu honekin",
+	"ui.versionRouting.automatic": "Automatikoa (ohiko bideratzea)",
+	"ui.versionRouting.downloaderHint": "Hemen aukeratutako Deskarga-kudeatzaileak lehentasuna du Iturrian ezarritakoaren aurrean. Onartu ezin dituen deskarga motak automatikoki bideratzen dira oraindik.",
+	"ui.versionRouting.category": "Kategoria",
+	"ui.versionRouting.categoryHint": "Utzi hutsik Deskarga-kudeatzailearen kategoria propioa erabiltzeko. SABnzbd eta NZBGet-en, sortu lehenik kategoria bertan."
 }

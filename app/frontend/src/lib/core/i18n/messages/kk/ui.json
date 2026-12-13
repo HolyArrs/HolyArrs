@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} номинанты",
 	"ui.awards.count": "{n} {award} сыйлығы",
 	"ui.reviews.rating": "{n} баға",
-	"ui.reviews.ratings": "{n} баға"
+	"ui.reviews.ratings": "{n} баға",
+	"ui.versionRouting.downloader": "Осымен жүктеу",
+	"ui.versionRouting.automatic": "Автоматты (қалыпты бағыттау)",
+	"ui.versionRouting.downloaderHint": "Мұнда таңдалған Жүктеуші Дереккөзде орнатылғанынан бұрын тұрады. Ол қабылдай алмайтын жүктеу түрлері бәрібір автоматты түрде бағытталады.",
+	"ui.versionRouting.category": "Санат",
+	"ui.versionRouting.categoryHint": "Жүктеушінің өз санатын пайдалану үшін бос қалдырыңыз. SABnzbd және NZBGet ішінде алдымен санатты сол жерде жасаңыз."
 }

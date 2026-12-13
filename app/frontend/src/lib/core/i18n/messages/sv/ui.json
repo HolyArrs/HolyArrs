@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-nominerad",
 	"ui.awards.count": "{n} {award}-priser",
 	"ui.reviews.rating": "{n} betyg",
-	"ui.reviews.ratings": "{n} betyg"
+	"ui.reviews.ratings": "{n} betyg",
+	"ui.versionRouting.downloader": "Ladda ner med",
+	"ui.versionRouting.automatic": "Automatiskt (vanlig dirigering)",
+	"ui.versionRouting.downloaderHint": "En nedladdare som väljs här går före den som är inställd på källan. Nedladdningstyper som den inte kan ta emot dirigeras fortfarande automatiskt.",
+	"ui.versionRouting.category": "Kategori",
+	"ui.versionRouting.categoryHint": "Lämna tomt för att använda nedladdarens egen kategori. I SABnzbd och NZBGet skapar du kategorin där först."
 }

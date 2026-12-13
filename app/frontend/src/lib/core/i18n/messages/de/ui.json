@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-Nominierung",
 	"ui.awards.count": "{n}× {award}",
 	"ui.reviews.rating": "{n} Bewertung",
-	"ui.reviews.ratings": "{n} Bewertungen"
+	"ui.reviews.ratings": "{n} Bewertungen",
+	"ui.versionRouting.downloader": "Herunterladen mit",
+	"ui.versionRouting.automatic": "Automatisch (normale Zuordnung)",
+	"ui.versionRouting.downloaderHint": "Ein hier gewählter Downloader hat Vorrang vor dem, der bei der Quelle eingestellt ist. Download-Arten, die er nicht annehmen kann, werden weiterhin automatisch zugeordnet.",
+	"ui.versionRouting.category": "Kategorie",
+	"ui.versionRouting.categoryHint": "Leer lassen, um die eigene Kategorie des Downloaders zu nutzen. Lege die Kategorie in SABnzbd und NZBGet zuerst dort an."
 }

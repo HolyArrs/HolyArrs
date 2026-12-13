@@ -3,6 +3,7 @@
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import VersionRoutingFields from '#lib/ui/VersionRoutingFields.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
@@ -15,7 +16,6 @@
 	import type { LibraryFolder, PickRulesView, TitleView, VersionView } from '../core/types.ts';
 
 	type SlotFile = NonNullable<TitleView['slots'][number]['file']>;
-	type DownloaderRouteOption = { id: number; name: string; kind: string; protocol: string; category?: string; category_movies?: string };
 
 	let { list = true, title, onchange }: { list?: boolean; title: TitleView; onchange: () => void | Promise<void> } = $props();
 
@@ -23,8 +23,9 @@
 	let all = $state(false);
 	let rules = $state<PickRulesView[]>([]);
 	let folders = $state<LibraryFolder[]>([]);
-	let downloaderOptions = $state<DownloaderRouteOption[]>([]);
+	let addRouting: VersionRoutingFields | undefined = $state();
 	let vDownloader = $state(0);
+	let vCategory = $state('');
 	let vLabel = $state('4K');
 	let vEdition = $state('');
 	let vAudio = $state('');
@@ -42,18 +43,14 @@
 	let editBusy = $state(false);
 	let routeDialog: HTMLDialogElement | undefined = $state();
 	let routeVersion = $state<VersionView | null>(null);
-	let routeDownloader = $state('0');
+	let routeFields: VersionRoutingFields | undefined = $state();
+	let routeDownloader = $state(0);
+	let routeCategory = $state('');
 	let routeError = $state('');
 	let routeBusy = $state(false);
 
 	const lead = $derived((title.versions.find((v) => v.main) ?? title.versions[0])?.id);
 	const movieFolders = $derived(folders.filter((f) => f.kind === 'movie'));
-
-	async function loadDownloaders() {
-		if (!downloaderOptions.length) {
-			downloaderOptions = (await api.get<{ downloaders: DownloaderRouteOption[] }>('/downloaders')).downloaders;
-		}
-	}
 
 	export async function openAdd(keepFileId = 0) {
 		vError = '';
@@ -61,8 +58,9 @@
 		try {
 			if (!rules.length) rules = (await api.get<{ pick_rules: PickRulesView[] }>('/pick-rules')).pick_rules.filter((r) => !r.kinds.length || r.kinds.includes('movie'));
 			if (!folders.length) folders = (await api.get<{ library_folders: LibraryFolder[] }>('/library-folders')).library_folders;
-			await loadDownloaders();
 			vDownloader = 0;
+			vCategory = '';
+			await addRouting?.load();
 			const used = new Set(title.versions.map((v) => v.label.toLowerCase()));
 			const sv = secondVersion(rules, movieFolders, title.library_folder_id ?? 0);
 			vLabel = used.has(sv.label.toLowerCase()) ? '' : sv.label;
@@ -84,7 +82,7 @@
 		if (vError) return;
 		vBusy = true;
 		try {
-			await api.post(keepFile ? `/titles/${title.id}/files/${keepFile}/keep-and-add` : `/titles/${title.id}/versions`, { label: vLabel.trim(), pick_rules_id: vRules, library_folder_id: vFolder, edition: vEdition.trim(), audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), folder_name: vFolderName, downloader_id: vDownloader });
+			await api.post(keepFile ? `/titles/${title.id}/files/${keepFile}/keep-and-add` : `/titles/${title.id}/versions`, { label: vLabel.trim(), pick_rules_id: vRules, library_folder_id: vFolder, edition: vEdition.trim(), audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), folder_name: vFolderName, downloader_id: vDownloader, category: vCategory });
 			dialog?.close();
 			all = true;
 			await onchange();
@@ -98,9 +96,10 @@
 	async function openRouting(v: VersionView) {
 		routeError = '';
 		routeVersion = v;
+		routeDownloader = v.downloader_id ?? 0;
+		routeCategory = v.category ?? '';
 		try {
-			await loadDownloaders();
-			routeDownloader = String(v.downloader_id && downloaderOptions.some((d) => d.id === v.downloader_id) ? v.downloader_id : 0);
+			await routeFields?.load();
 		} catch (e) {
 			routeError = message(e);
 		}
@@ -113,7 +112,7 @@
 		routeBusy = true;
 		routeError = '';
 		try {
-			await api.put(`/titles/${title.id}/versions/${routeVersion.id}`, { downloader_id: Number(routeDownloader) });
+			await api.put(`/titles/${title.id}/versions/${routeVersion.id}`, { downloader_id: routeDownloader, category: routeCategory });
 			routeDialog?.close();
 			await onchange();
 			toasts.push(t('movies.versions.routingSaved'), 'ok');
@@ -207,7 +206,7 @@
 			deleteFile: { label: t('movies.versions.deleteFile'), icon: 'trash', destructive: true, onselect: () => file && void deleteFile(file) },
 			relink: { label: t('mediafiles.copy.relink'), icon: 'folder', onselect: () => relinker?.open(v) },
 			remove: { label: t('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) },
-			routing: { label: t('movies.versions.downloader'), icon: 'download', onselect: () => void openRouting(v) }
+			routing: { label: t('movies.versions.downloads'), icon: 'download', onselect: () => void openRouting(v) }
 		};
 		const filledElsewhere = title.versions.some((o) => { const f = o.id !== v.id && slotOf(o)?.file; return !!f && f.State !== 'missing'; });
 		const actions = copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]);
@@ -298,16 +297,7 @@
 				{#each movieFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
 			</select>
 		</div>
-		<div class="field">
-			<label for="mv-downloader">{t('movies.versions.downloader')}</label>
-			<select id="mv-downloader" class="input" bind:value={vDownloader}>
-				<option value={0}>{t('movies.versions.downloaderAutomatic')}</option>
-				{#each downloaderOptions.filter((d) => d.protocol === 'torrent') as d (d.id)}
-					<option value={d.id}>{d.name}{(d.category_movies || d.category) ? ` · ${d.category_movies || d.category}` : ''}</option>
-				{/each}
-			</select>
-			<span class="hint">{t('movies.versions.downloaderHint')}</span>
-		</div>
+		<VersionRoutingFields bind:this={addRouting} id="mv-add" bind:downloader={vDownloader} bind:category={vCategory} />
 		{#if vError}<p class="form-error" role="alert">{vError}</p>{/if}
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => dialog?.close()}>{t('movies.versions.cancel')}</Button>
@@ -320,16 +310,9 @@
 
 <dialog bind:this={routeDialog} aria-labelledby="movie-route-title" class="modal">
 	<form onsubmit={saveRouting}>
-		<h2 id="movie-route-title" class="h2">{t('movies.versions.downloaderFor', { label: routeVersion?.label ?? '' })}</h2>
-		<div class="field" style="margin-top: var(--s-5)">
-			<label for="mv-route-downloader">{t('movies.versions.downloader')}</label>
-			<select id="mv-route-downloader" class="input" bind:value={routeDownloader}>
-				<option value="0">{t('movies.versions.downloaderAutomatic')}</option>
-				{#each downloaderOptions.filter((d) => d.protocol === 'torrent') as d (d.id)}
-					<option value={String(d.id)}>{d.name}{(d.category_movies || d.category) ? ` · ${d.category_movies || d.category}` : ''}</option>
-				{/each}
-			</select>
-			<span class="hint">{t('movies.versions.downloaderHint')}</span>
+		<h2 id="movie-route-title" class="h2">{t('movies.versions.downloadsFor', { label: routeVersion?.label ?? '' })}</h2>
+		<div style="margin-top: var(--s-5)">
+			<VersionRoutingFields bind:this={routeFields} id="mv-route" bind:downloader={routeDownloader} bind:category={routeCategory} />
 		</div>
 		{#if routeError}<p class="form-error" role="alert">{routeError}</p>{/if}
 		<div class="row modal-actions">

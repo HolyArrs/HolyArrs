@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominat al {award}",
 	"ui.awards.count": "{n} premis {award}",
 	"ui.reviews.rating": "{n} valoració",
-	"ui.reviews.ratings": "{n} valoracions"
+	"ui.reviews.ratings": "{n} valoracions",
+	"ui.versionRouting.downloader": "Baixa amb",
+	"ui.versionRouting.automatic": "Automàtic (encaminament normal)",
+	"ui.versionRouting.downloaderHint": "Un Gestor de baixades triat aquí té prioritat sobre el definit a la Font. Els tipus de baixada que no pot acceptar encara s'encaminen automàticament.",
+	"ui.versionRouting.category": "Categoria",
+	"ui.versionRouting.categoryHint": "Deixa-ho buit per fer servir la categoria pròpia del Gestor de baixades. A SABnzbd i NZBGet, crea primer la categoria allà."
 }

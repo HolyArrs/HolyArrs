@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Akuvunyelwe:",
 	"movies.versions.editionInvalid": "Lolo hlelo alukwazi ukusetshenziswa. Lugcine lufushane (izinhlamvu ezinezimpawu nezingezona ze-Latin zithatha indawo eningi), shiya izinhlamvu ezibhalwe ngenhla, futhi ungaluqedi ngechashazi.",
 	"movies.versions.editionDevice": "I-{name} yigama i-Windows eligcinela amadivayisi, ngakho alikwazi ukusetshenziswa. Thayipha elinye.",
-	"movies.versions.becomesMain": "I-{next} iba yiNguqulo eyinhloko."
+	"movies.versions.becomesMain": "I-{next} iba yiNguqulo eyinhloko.",
+	"movies.versions.downloads": "Izilungiselelo zokulanda",
+	"movies.versions.downloadsFor": "Izilungiselelo zokulanda ze-{label}",
+	"movies.versions.routingSaved": "Izilungiselelo zokulanda zilondoloziwe."
 }

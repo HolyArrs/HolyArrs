@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nommé {award}",
 	"ui.awards.count": "{n} prix {award}",
 	"ui.reviews.rating": "{n} note",
-	"ui.reviews.ratings": "{n} notes"
+	"ui.reviews.ratings": "{n} notes",
+	"ui.versionRouting.downloader": "Télécharger avec",
+	"ui.versionRouting.automatic": "Automatique (routage habituel)",
+	"ui.versionRouting.downloaderHint": "Un client de téléchargement choisi ici passe avant celui défini sur la Source. Les types de téléchargement qu'il ne prend pas en charge sont toujours routés automatiquement.",
+	"ui.versionRouting.category": "Catégorie",
+	"ui.versionRouting.categoryHint": "Laissez vide pour utiliser la catégorie propre au client de téléchargement. Dans SABnzbd et NZBGet, créez d'abord la catégorie là-bas."
 }

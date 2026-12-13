@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-genomineerd",
 	"ui.awards.count": "{n} {award}s",
 	"ui.reviews.rating": "{n} beoordeling",
-	"ui.reviews.ratings": "{n} beoordelingen"
+	"ui.reviews.ratings": "{n} beoordelingen",
+	"ui.versionRouting.downloader": "Downloaden met",
+	"ui.versionRouting.automatic": "Automatisch (normale routering)",
+	"ui.versionRouting.downloaderHint": "Een Downloader die je hier kiest, gaat voor op die van de bron. Soorten downloads die hij niet aankan, worden nog steeds automatisch doorgestuurd.",
+	"ui.versionRouting.category": "Categorie",
+	"ui.versionRouting.categoryHint": "Laat leeg om de eigen categorie van de Downloader te gebruiken. Maak in SABnzbd en NZBGet de categorie daar eerst aan."
 }

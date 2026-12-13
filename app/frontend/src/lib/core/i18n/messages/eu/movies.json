@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Ez da onartzen:",
 	"movies.versions.editionInvalid": "Edizio hori ezin da erabili. Labur idatzi (azentudun eta latindarrak ez diren letrek leku gehiago hartzen dute), kendu goian zerrendatutako karaktereak eta ez amaitu puntuarekin.",
 	"movies.versions.editionDevice": "{name} Windowsek gailuetarako gordetzen duen izena da, beraz ezin da erabili. Idatzi beste bat.",
-	"movies.versions.becomesMain": "{next} bertsio nagusi bihurtzen da."
+	"movies.versions.becomesMain": "{next} bertsio nagusi bihurtzen da.",
+	"movies.versions.downloads": "Deskarga-ezarpenak",
+	"movies.versions.downloadsFor": "{label}(r)en deskarga-ezarpenak",
+	"movies.versions.routingSaved": "Deskarga-ezarpenak gorde dira."
 }

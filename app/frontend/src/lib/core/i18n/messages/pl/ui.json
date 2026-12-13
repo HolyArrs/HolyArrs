@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominacja: {award}",
 	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} ocena",
-	"ui.reviews.ratings": "Oceny: {n}"
+	"ui.reviews.ratings": "Oceny: {n}",
+	"ui.versionRouting.downloader": "Pobieraj przez",
+	"ui.versionRouting.automatic": "Automatycznie (zwykłe kierowanie)",
+	"ui.versionRouting.downloaderHint": "Downloader wybrany tutaj ma pierwszeństwo przed ustawionym w źródle. Rodzaje pobrań, których nie obsługuje, nadal są kierowane automatycznie.",
+	"ui.versionRouting.category": "Kategoria",
+	"ui.versionRouting.categoryHint": "Zostaw puste, aby użyć własnej kategorii downloadera. W SABnzbd i NZBGet najpierw utwórz tam kategorię."
 }

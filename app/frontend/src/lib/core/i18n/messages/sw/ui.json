@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Aliyeteuliwa {award}",
 	"ui.awards.count": "tuzo {n} za {award}",
 	"ui.reviews.rating": "Ukadiriaji {n}",
-	"ui.reviews.ratings": "Ukadiriaji {n}"
+	"ui.reviews.ratings": "Ukadiriaji {n}",
+	"ui.versionRouting.downloader": "Pakua kwa",
+	"ui.versionRouting.automatic": "Kiotomatiki (tumia uelekezaji wa kawaida)",
+	"ui.versionRouting.downloaderHint": "Kipakuzi kilichochaguliwa hapa kinatangulia kile kilichowekwa kwenye Chanzo. Aina za upakuaji ambazo hakiwezi kupokea bado huelekezwa kiotomatiki.",
+	"ui.versionRouting.category": "Kategoria",
+	"ui.versionRouting.categoryHint": "Acha wazi ili kutumia kategoria ya Kipakuzi chenyewe. Katika SABnzbd na NZBGet, unda kategoria huko kwanza."
 }

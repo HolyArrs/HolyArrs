@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "అనుమతించబడవు:",
 	"movies.versions.editionInvalid": "ఆ ఎడిషన్ వాడలేము. చిన్నగా ఉంచండి (యాస గుర్తులు మరియు లాటిన్ కాని అక్షరాలు ఎక్కువ స్థలం తీసుకుంటాయి), పైన చూపిన అక్షరాలు వదిలేయండి, మరియు చుక్కతో ముగించవద్దు.",
 	"movies.versions.editionDevice": "{name} అనేది Windows పరికరాల కోసం ఉంచుకునే పేరు, కాబట్టి వాడలేము. వేరేది టైప్ చేయండి.",
-	"movies.versions.becomesMain": "{next} ప్రధాన వెర్షన్ అవుతుంది."
+	"movies.versions.becomesMain": "{next} ప్రధాన వెర్షన్ అవుతుంది.",
+	"movies.versions.downloads": "డౌన్‌లోడ్ సెట్టింగ్‌లు",
+	"movies.versions.downloadsFor": "{label} కోసం డౌన్‌లోడ్ సెట్టింగ్‌లు",
+	"movies.versions.routingSaved": "డౌన్‌లోడ్ సెట్టింగ్‌లు సేవ్ అయ్యాయి."
 }

@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominuar për {award}",
 	"ui.awards.count": "{n} çmime {award}",
 	"ui.reviews.rating": "{n} vlerësim",
-	"ui.reviews.ratings": "{n} vlerësime"
+	"ui.reviews.ratings": "{n} vlerësime",
+	"ui.versionRouting.downloader": "Shkarko me",
+	"ui.versionRouting.automatic": "Automatik (përdor drejtimin e zakonshëm)",
+	"ui.versionRouting.downloaderHint": "Shkarkuesi i zgjedhur këtu ka përparësi ndaj atij të caktuar te Burimi. Llojet e shkarkimeve që nuk i pranon drejtohen ende automatikisht.",
+	"ui.versionRouting.category": "Kategoria",
+	"ui.versionRouting.categoryHint": "Lëre bosh për të përdorur kategorinë e vetë Shkarkuesit. Në SABnzbd dhe NZBGet, krijo fillimisht kategorinë atje."
 }

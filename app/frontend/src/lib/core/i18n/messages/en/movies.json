@@ -45,9 +45,7 @@
 	"movies.versions.editionInvalid": "That edition can't be used. Keep it short (accented and non-Latin letters take more room), leave out the characters listed above, and don't end it with a dot.",
 	"movies.versions.editionDevice": "{name} is a name Windows keeps for devices, so it can't be used. Type a different one.",
 	"movies.versions.becomesMain": "{next} becomes the main Version.",
-	"movies.versions.downloader": "Download with",
-	"movies.versions.downloaderAutomatic": "Automatic (use normal routing)",
-	"movies.versions.downloaderFor": "Download routing for {label}",
-	"movies.versions.downloaderHint": "Use this torrent downloader for this Version. This choice takes priority over a Source-specific downloader assignment.",
-	"movies.versions.routingSaved": "Version download routing saved."
+	"movies.versions.downloads": "Download settings",
+	"movies.versions.downloadsFor": "Download settings for {label}",
+	"movies.versions.routingSaved": "Download settings saved."
 }

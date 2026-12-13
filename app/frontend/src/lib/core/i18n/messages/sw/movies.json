@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Haziruhusiwi:",
 	"movies.versions.editionInvalid": "Toleo hilo haliwezi kutumika. Liweke fupi (herufi zenye alama na zisizo za Kilatini huchukua nafasi zaidi), acha herufi zilizoorodheshwa hapo juu, na usilimalize kwa nukta.",
 	"movies.versions.editionDevice": "{name} ni jina ambalo Windows huhifadhi kwa vifaa, kwa hivyo haliwezi kutumika. Andika jingine.",
-	"movies.versions.becomesMain": "{next} linakuwa Toleo kuu."
+	"movies.versions.becomesMain": "{next} linakuwa Toleo kuu.",
+	"movies.versions.downloads": "Mipangilio ya upakuaji",
+	"movies.versions.downloadsFor": "Mipangilio ya upakuaji ya {label}",
+	"movies.versions.routingSaved": "Mipangilio ya upakuaji imehifadhiwa."
 }

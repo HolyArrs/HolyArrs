@@ -225,6 +225,9 @@ type Version struct {
 	// DownloaderID pins this Version's downloads to one Downloader; nil uses
 	// the normal title tags and Downloader priority.
 	DownloaderID *int64 `db:"downloader_id"`
+	// Category is the Downloader category for this Version's downloads; empty
+	// uses the Downloader's own.
+	Category string `db:"category"`
 	// AskLine is the request line kept as its own copy that added this
 	// Version (an owner-added line's id), empty for any other copy.
 	AskLine string `db:"ask_line"`

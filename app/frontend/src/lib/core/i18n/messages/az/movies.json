@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "İcazə verilmir:",
 	"movies.versions.editionInvalid": "Bu buraxılış istifadə oluna bilməz. Qısa saxlayın (vurğulu və qeyri-Latın hərflər daha çox yer tutur), yuxarıda göstərilən simvolları yazmayın və nöqtə ilə bitirməyin.",
 	"movies.versions.editionDevice": "{name} Windows-un cihazlar üçün saxladığı addır, ona görə istifadə oluna bilməz. Başqasını yazın.",
-	"movies.versions.becomesMain": "{next} əsas Versiya olur."
+	"movies.versions.becomesMain": "{next} əsas Versiya olur.",
+	"movies.versions.downloads": "Endirmə ayarları",
+	"movies.versions.downloadsFor": "{label} üçün endirmə ayarları",
+	"movies.versions.routingSaved": "Endirmə ayarları saxlanıldı."
 }

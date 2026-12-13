@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "મંજૂર નથી:",
 	"movies.versions.editionInvalid": "તે એડિશન વાપરી શકાતી નથી. તેને ટૂંકી રાખો (એક્સેન્ટવાળા અને બિન-લેટિન અક્ષરો વધુ જગ્યા લે છે), ઉપર જણાવેલા અક્ષરો ન વાપરો, અને તેને ટપકાંથી પૂરી ન કરો.",
 	"movies.versions.editionDevice": "{name} એ Windows ઉપકરણો માટે રાખેલું નામ છે, તેથી તે વાપરી શકાતું નથી. બીજું લખો.",
-	"movies.versions.becomesMain": "{next} મુખ્ય Version બને છે."
+	"movies.versions.becomesMain": "{next} મુખ્ય Version બને છે.",
+	"movies.versions.downloads": "ડાઉનલોડ સેટિંગ્સ",
+	"movies.versions.downloadsFor": "{label} માટે ડાઉનલોડ સેટિંગ્સ",
+	"movies.versions.routingSaved": "ડાઉનલોડ સેટિંગ્સ સાચવી."
 }

@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "اجازت نہیں:",
 	"movies.versions.editionInvalid": "یہ ایڈیشن استعمال نہیں ہو سکتا۔ اسے مختصر رکھیں (اعراب والے اور غیر لاطینی حروف زیادہ جگہ لیتے ہیں)، اوپر دیے گئے حروف نہ لکھیں، اور آخر میں نقطہ نہ لگائیں۔",
 	"movies.versions.editionDevice": "{name} وہ نام ہے جو Windows ڈیوائسز کے لیے رکھتا ہے، اس لیے استعمال نہیں ہو سکتا۔ کوئی اور لکھیں۔",
-	"movies.versions.becomesMain": "{next} مرکزی ورژن بن جائے گا۔"
+	"movies.versions.becomesMain": "{next} مرکزی ورژن بن جائے گا۔",
+	"movies.versions.downloads": "ڈاؤن لوڈ سیٹنگز",
+	"movies.versions.downloadsFor": "{label} کی ڈاؤن لوڈ سیٹنگز",
+	"movies.versions.routingSaved": "ڈاؤن لوڈ سیٹنگز محفوظ ہو گئیں۔"
 }

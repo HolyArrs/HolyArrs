@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "اجازه نشته:",
 	"movies.versions.editionInvalid": "دا ډول نشي کارول کېدی. لنډ یې وساتئ (د اعرابو لرونکي او غیر لاتیني توري ډېر ځای نیسي)، پورته لېست شوي توري مه کاروئ، او په ټکي یې مه پای ته رسوئ.",
 	"movies.versions.editionDevice": "{name} هغه نوم دی چې Windows یې د وسیلو لپاره ساتي، نو نشي کارول کېدی. بل نوم ولیکئ.",
-	"movies.versions.becomesMain": "{next} اصلي نسخه کېږي."
+	"movies.versions.becomesMain": "{next} اصلي نسخه کېږي.",
+	"movies.versions.downloads": "د ډاونلوډ تنظیمات",
+	"movies.versions.downloadsFor": "د {label} لپاره د ډاونلوډ تنظیمات",
+	"movies.versions.routingSaved": "د ډاونلوډ تنظیمات خوندي شول."
 }

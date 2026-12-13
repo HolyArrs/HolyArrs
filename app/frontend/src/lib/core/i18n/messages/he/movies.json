@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "אסור:",
 	"movies.versions.editionInvalid": "אי אפשר להשתמש במהדורה הזאת. שמרו עליה קצרה (אותיות עם סימנים ואותיות לא לטיניות תופסות יותר מקום), השמיטו את התווים שברשימה למעלה ואל תסיימו בנקודה.",
 	"movies.versions.editionDevice": "השם {name} שמור ב-Windows להתקנים, ולכן אי אפשר להשתמש בו. הקלידו שם אחר.",
-	"movies.versions.becomesMain": "{next} תהפוך לגרסה הראשית."
+	"movies.versions.becomesMain": "{next} תהפוך לגרסה הראשית.",
+	"movies.versions.downloads": "הגדרות הורדה",
+	"movies.versions.downloadsFor": "הגדרות הורדה עבור {label}",
+	"movies.versions.routingSaved": "הגדרות ההורדה נשמרו."
 }

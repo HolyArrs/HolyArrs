@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Ophakanyiselwe i-{award}",
 	"ui.awards.count": "imiklomelo ye-{award} engu-{n}",
 	"ui.reviews.rating": "Isilinganiso esingu-{n}",
-	"ui.reviews.ratings": "Izilinganiso ezingu-{n}"
+	"ui.reviews.ratings": "Izilinganiso ezingu-{n}",
+	"ui.versionRouting.downloader": "Landa nge",
+	"ui.versionRouting.automatic": "Okuzenzakalelayo (sebenzisa umzila ojwayelekile)",
+	"ui.versionRouting.downloaderHint": "I-Downloader ekhethwe lapha iza ngaphambi kwaleyo esethwe kuMthombo. Izinhlobo zokulanda engakwazi ukuzithatha zisathunyelwa ngokuzenzakalelayo.",
+	"ui.versionRouting.category": "Isigaba",
+	"ui.versionRouting.categoryHint": "Shiya kungenalutho ukuze kusetshenziswe isigaba se-Downloader uqobo. Ku-SABnzbd naku-NZBGet, qala wenze isigaba lapho."
 }

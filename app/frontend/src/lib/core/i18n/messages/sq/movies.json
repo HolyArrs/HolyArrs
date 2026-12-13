@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Nuk lejohen:",
 	"movies.versions.editionInvalid": "Ai edicion nuk mund të përdoret. Mbaje të shkurtër (shkronjat me theks dhe jo-latine zënë më shumë vend), lër jashtë karakteret e listuara më sipër dhe mos e mbaro me pikë.",
 	"movies.versions.editionDevice": "{name} është një emër që Windows e rezervon për pajisje, ndaj nuk mund të përdoret. Shkruaj një tjetër.",
-	"movies.versions.becomesMain": "{next} bëhet Versioni kryesor."
+	"movies.versions.becomesMain": "{next} bëhet Versioni kryesor.",
+	"movies.versions.downloads": "Cilësimet e shkarkimit",
+	"movies.versions.downloadsFor": "Cilësimet e shkarkimit për {label}",
+	"movies.versions.routingSaved": "Cilësimet e shkarkimit u ruajtën."
 }

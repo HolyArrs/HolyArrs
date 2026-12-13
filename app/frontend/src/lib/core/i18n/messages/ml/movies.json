@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "അനുവദനീയമല്ല:",
 	"movies.versions.editionInvalid": "ആ എഡിഷൻ ഉപയോഗിക്കാനാകില്ല. ചുരുക്കി വെക്കുക (ലാറ്റിൻ അല്ലാത്ത അക്ഷരങ്ങൾക്ക് കൂടുതൽ സ്ഥലം വേണം), മുകളിൽ പറഞ്ഞ ചിഹ്നങ്ങൾ ഒഴിവാക്കുക, ഡോട്ടിൽ അവസാനിപ്പിക്കരുത്.",
 	"movies.versions.editionDevice": "{name} എന്നത് Windows ഉപകരണങ്ങൾക്കായി മാറ്റിവെച്ച പേരാണ്, അതിനാൽ ഉപയോഗിക്കാനാകില്ല. മറ്റൊന്ന് ടൈപ്പ് ചെയ്യുക.",
-	"movies.versions.becomesMain": "{next} പ്രധാന പതിപ്പാകും."
+	"movies.versions.becomesMain": "{next} പ്രധാന പതിപ്പാകും.",
+	"movies.versions.downloads": "ഡൗൺലോഡ് ക്രമീകരണങ്ങൾ",
+	"movies.versions.downloadsFor": "{label} ന്റെ ഡൗൺലോഡ് ക്രമീകരണങ്ങൾ",
+	"movies.versions.routingSaved": "ഡൗൺലോഡ് ക്രമീകരണങ്ങൾ സേവ് ചെയ്തു."
 }

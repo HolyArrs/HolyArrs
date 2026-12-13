@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Ni dovoljeno:",
 	"movies.versions.editionInvalid": "Te izdaje ni mogoče uporabiti. Naj bo kratka (črke s strešicami in nelatinične črke zavzamejo več prostora), izpusti zgoraj navedene znake in je ne končaj s piko.",
 	"movies.versions.editionDevice": "{name} je ime, ki ga Windows hrani za naprave, zato ga ni mogoče uporabiti. Vpiši drugega.",
-	"movies.versions.becomesMain": "{next} postane glavna različica."
+	"movies.versions.becomesMain": "{next} postane glavna različica.",
+	"movies.versions.downloads": "Nastavitve prenosa",
+	"movies.versions.downloadsFor": "Nastavitve prenosa za {label}",
+	"movies.versions.routingSaved": "Nastavitve prenosa so shranjene."
 }

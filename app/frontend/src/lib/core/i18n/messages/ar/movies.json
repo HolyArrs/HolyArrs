@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "غير مسموح:",
 	"movies.versions.editionInvalid": "لا يمكن استخدام هذا الإصدار. اجعله قصيرًا (الحروف المشكولة وغير اللاتينية تأخذ مساحة أكبر)، واستبعد الأحرف المذكورة أعلاه، ولا تنهِه بنقطة.",
 	"movies.versions.editionDevice": "يحجز Windows الاسم {name} للأجهزة، لذلك لا يمكن استخدامه. اكتب اسمًا آخر.",
-	"movies.versions.becomesMain": "ستصبح {next} النسخة الرئيسية."
+	"movies.versions.becomesMain": "ستصبح {next} النسخة الرئيسية.",
+	"movies.versions.downloads": "إعدادات التنزيل",
+	"movies.versions.downloadsFor": "إعدادات التنزيل لـ {label}",
+	"movies.versions.routingSaved": "تم حفظ إعدادات التنزيل."
 }

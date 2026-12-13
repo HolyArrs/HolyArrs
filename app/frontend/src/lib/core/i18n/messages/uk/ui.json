@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Номінант {award}",
 	"ui.awards.count": "{award} × {n}",
 	"ui.reviews.rating": "Оцінок: {n}",
-	"ui.reviews.ratings": "Оцінок: {n}"
+	"ui.reviews.ratings": "Оцінок: {n}",
+	"ui.versionRouting.downloader": "Завантажувати через",
+	"ui.versionRouting.automatic": "Автоматично (звичайна маршрутизація)",
+	"ui.versionRouting.downloaderHint": "Завантажувач, вибраний тут, важливіший за той, що заданий у джерелі. Типи завантажень, які він не приймає, і далі спрямовуються автоматично.",
+	"ui.versionRouting.category": "Категорія",
+	"ui.versionRouting.categoryHint": "Залиште порожнім, щоб використати категорію самого завантажувача. У SABnzbd і NZBGet спершу створіть категорію там."
 }

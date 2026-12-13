@@ -18,16 +18,19 @@ You should see the edition on the Version. Searches for that Version look for th
 
 Upgrading HolyArrs does not relabel existing Versions or files as theatrical.
 
-## Send each Version to a different downloader
+## Send each Version to its own downloader or category
 
-A movie Version can use its own torrent downloader. For example, you can send an HD Version to one qBittorrent instance and a 4K Version to another, each using that Downloader's configured movie category.
+A movie or show Version can have its own Downloader, its own category, or both. For example, an HD Version and a 4K Version can go to two qBittorrent instances, or to one instance under two categories with their own save paths.
 
-1. Add both qBittorrent instances under **Settings > Downloaders**. Give each its own movie category and save path.
-2. Open the movie and press **Add a Version**, or open the actions menu on an existing Version.
-3. Under **Download with**, choose the qBittorrent instance for that Version. Choose **Automatic** to use the usual Source, title tags and Downloader priority.
-4. Save.
+1. Add your Downloaders under **Settings > Downloaders**.
+2. For a movie, open the actions menu on a Version and choose **Download settings**. For a show, press **Change** on the Version. You can also set both while adding a Version.
+3. Under **Download with**, choose a Downloader. **Automatic** uses the usual Source, title tags and Downloader priority.
+4. Under **Category**, type a category. Leave it empty to use the Downloader's own category.
+5. Save.
 
-A Version's explicit downloader choice takes priority over a Source-specific downloader assignment. If no Version choice is set, Source assignments and then the usual automatic routing continue to work. The chosen Downloader supplies its own movie category; categories are not set separately on the Version.
+A Version's Downloader takes priority over a Downloader set on the Source. It only applies to downloads it can handle: a torrent Downloader has no say over Usenet releases. If the chosen Downloader is down, HolyArrs waits and does not send to another one.
+
+qBittorrent makes a new category itself. In SABnzbd and NZBGet, make the category there first. A Downloader's "after import" category still applies once the download is imported.
 
 ## Keep a 3D copy with a second Version
 

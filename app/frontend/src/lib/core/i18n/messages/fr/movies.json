@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Interdit :",
 	"movies.versions.editionInvalid": "Cette édition ne peut pas être utilisée. Gardez-la courte (les lettres accentuées et non latines prennent plus de place), évitez les caractères listés ci-dessus et ne terminez pas par un point.",
 	"movies.versions.editionDevice": "Windows réserve le nom {name} aux périphériques, il ne peut donc pas être utilisé. Saisissez-en un autre.",
-	"movies.versions.becomesMain": "{next} devient la version principale."
+	"movies.versions.becomesMain": "{next} devient la version principale.",
+	"movies.versions.downloads": "Réglages de téléchargement",
+	"movies.versions.downloadsFor": "Réglages de téléchargement pour {label}",
+	"movies.versions.routingSaved": "Réglages de téléchargement enregistrés."
 }

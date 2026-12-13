@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nomine {award}",
 	"ui.awards.count": "{n} {award}",
 	"ui.reviews.rating": "{n} penilaian",
-	"ui.reviews.ratings": "{n} penilaian"
+	"ui.reviews.ratings": "{n} penilaian",
+	"ui.versionRouting.downloader": "Unduh dengan",
+	"ui.versionRouting.automatic": "Otomatis (pakai perutean biasa)",
+	"ui.versionRouting.downloaderHint": "Pengunduh yang dipilih di sini didahulukan dari yang diatur di Sumber. Jenis unduhan yang tidak bisa diterimanya tetap dirutekan otomatis.",
+	"ui.versionRouting.category": "Kategori",
+	"ui.versionRouting.categoryHint": "Biarkan kosong untuk memakai kategori milik Pengunduh. Di SABnzbd dan NZBGet, buat kategorinya di sana terlebih dulu."
 }

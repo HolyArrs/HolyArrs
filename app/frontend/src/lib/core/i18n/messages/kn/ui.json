@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} ನಾಮನಿರ್ದೇಶಿತ",
 	"ui.awards.count": "{n} {award} ಪ್ರಶಸ್ತಿಗಳು",
 	"ui.reviews.rating": "{n} ರೇಟಿಂಗ್",
-	"ui.reviews.ratings": "{n} ರೇಟಿಂಗ್‌ಗಳು"
+	"ui.reviews.ratings": "{n} ರೇಟಿಂಗ್‌ಗಳು",
+	"ui.versionRouting.downloader": "ಇದರಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
+	"ui.versionRouting.automatic": "ಸ್ವಯಂಚಾಲಿತ (ಸಾಮಾನ್ಯ ಮಾರ್ಗ)",
+	"ui.versionRouting.downloaderHint": "ಇಲ್ಲಿ ಆಯ್ಕೆ ಮಾಡಿದ ಡೌನ್‌ಲೋಡರ್ ಮೂಲದಲ್ಲಿ ಹೊಂದಿಸಿದ್ದಕ್ಕಿಂತ ಮೊದಲು ಬರುತ್ತದೆ. ಅದು ತೆಗೆದುಕೊಳ್ಳಲಾಗದ ಡೌನ್‌ಲೋಡ್ ಪ್ರಕಾರಗಳನ್ನು ಇನ್ನೂ ಸ್ವಯಂಚಾಲಿತವಾಗಿ ಕಳುಹಿಸಲಾಗುತ್ತದೆ.",
+	"ui.versionRouting.category": "ವರ್ಗ",
+	"ui.versionRouting.categoryHint": "ಡೌನ್‌ಲೋಡರ್‌ನ ಸ್ವಂತ ವರ್ಗವನ್ನು ಬಳಸಲು ಖಾಲಿ ಬಿಡಿ. SABnzbd ಮತ್ತು NZBGet ನಲ್ಲಿ ಮೊದಲು ಅಲ್ಲಿ ವರ್ಗವನ್ನು ರಚಿಸಿ."
 }

@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} nominee",
 	"ui.awards.count": "{n} {award}s",
 	"ui.reviews.rating": "{n} rating",
-	"ui.reviews.ratings": "{n} ratings"
+	"ui.reviews.ratings": "{n} ratings",
+	"ui.versionRouting.downloader": "Download with",
+	"ui.versionRouting.automatic": "Automatic (use normal routing)",
+	"ui.versionRouting.downloaderHint": "A Downloader chosen here comes before one set on the Source. Kinds of download it can't take are still routed automatically.",
+	"ui.versionRouting.category": "Category",
+	"ui.versionRouting.categoryHint": "Leave empty to use the Downloader's own category. In SABnzbd and NZBGet, make the category there first."
 }

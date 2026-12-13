@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "დაუშვებელია:",
 	"movies.versions.editionInvalid": "ამ გამოცემის გამოყენება შეუძლებელია. იყოს მოკლე (აქცენტიანი და არალათინური ასოები მეტ ადგილს იკავებს), არ გამოიყენოთ ზემოთ ჩამოთვლილი სიმბოლოები და არ დაასრულოთ წერტილით.",
 	"movies.versions.editionDevice": "{name} სახელს Windows მოწყობილობებისთვის იტოვებს, ამიტომ მისი გამოყენება შეუძლებელია. ჩაწერეთ სხვა.",
-	"movies.versions.becomesMain": "{next} ხდება მთავარი ვერსია."
+	"movies.versions.becomesMain": "{next} ხდება მთავარი ვერსია.",
+	"movies.versions.downloads": "ჩამოტვირთვის პარამეტრები",
+	"movies.versions.downloadsFor": "ჩამოტვირთვის პარამეტრები: {label}",
+	"movies.versions.routingSaved": "ჩამოტვირთვის პარამეტრები შენახულია."
 }

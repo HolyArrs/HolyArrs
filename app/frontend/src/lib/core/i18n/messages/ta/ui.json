@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} பரிந்துரை",
 	"ui.awards.count": "{n} {award} விருதுகள்",
 	"ui.reviews.rating": "{n} மதிப்பீடு",
-	"ui.reviews.ratings": "{n} மதிப்பீடுகள்"
+	"ui.reviews.ratings": "{n} மதிப்பீடுகள்",
+	"ui.versionRouting.downloader": "இதன் மூலம் பதிவிறக்கு",
+	"ui.versionRouting.automatic": "தானியங்கி (வழக்கமான வழிசெலுத்தல்)",
+	"ui.versionRouting.downloaderHint": "இங்கே தேர்ந்தெடுக்கும் பதிவிறக்கி, மூலத்தில் அமைத்ததை விட முன்னுரிமை பெறும். அதால் ஏற்க முடியாத பதிவிறக்க வகைகள் இன்னும் தானாக அனுப்பப்படும்.",
+	"ui.versionRouting.category": "வகை",
+	"ui.versionRouting.categoryHint": "பதிவிறக்கியின் சொந்த வகையைப் பயன்படுத்த காலியாக விடவும். SABnzbd மற்றும் NZBGet இல் முதலில் அங்கே வகையை உருவாக்கவும்."
 }

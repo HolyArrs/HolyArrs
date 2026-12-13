@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "परवानगी नाही:",
 	"movies.versions.editionInvalid": "ती एडिशन वापरता येत नाही. ती लहान ठेवा (ॲक्सेंट असलेली आणि गैर-लॅटिन अक्षरे जास्त जागा घेतात), वर दिलेली अक्षरे वगळा आणि शेवटी बिंदू देऊ नका.",
 	"movies.versions.editionDevice": "{name} हे Windows डिव्हाइससाठी राखून ठेवलेले नाव आहे, म्हणून ते वापरता येत नाही. वेगळे टाइप करा.",
-	"movies.versions.becomesMain": "{next} मुख्य आवृत्ती होते."
+	"movies.versions.becomesMain": "{next} मुख्य आवृत्ती होते.",
+	"movies.versions.downloads": "डाउनलोड सेटिंग्ज",
+	"movies.versions.downloadsFor": "{label} साठी डाउनलोड सेटिंग्ज",
+	"movies.versions.routingSaved": "डाउनलोड सेटिंग्ज जतन झाल्या."
 }

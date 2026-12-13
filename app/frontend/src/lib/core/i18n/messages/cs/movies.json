@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Nepovoleno:",
 	"movies.versions.editionInvalid": "Tuto edici nelze použít. Držte ji krátkou (písmena s diakritikou a nelatinská písmena zabírají víc místa), vynechte znaky uvedené výše a nekončete tečkou.",
 	"movies.versions.editionDevice": "Název {name} si Windows vyhrazuje pro zařízení, takže ho nelze použít. Zadejte jiný.",
-	"movies.versions.becomesMain": "Hlavní Verzí se stane {next}."
+	"movies.versions.becomesMain": "Hlavní Verzí se stane {next}.",
+	"movies.versions.downloads": "Nastavení stahování",
+	"movies.versions.downloadsFor": "Nastavení stahování pro {label}",
+	"movies.versions.routingSaved": "Nastavení stahování bylo uloženo."
 }

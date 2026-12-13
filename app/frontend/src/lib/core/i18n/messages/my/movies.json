@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "ခွင့်မပြုပါ:",
 	"movies.versions.editionInvalid": "ထိုထုတ်ဝေမှုကို မသုံးနိုင်ပါ။ တိုတိုထားပါ (အသံထွက်သင်္ကေတပါ နှင့် လက်တင်မဟုတ်သော စာလုံးများ နေရာပိုယူသည်)၊ အပေါ်တွင် ဖော်ပြထားသော အက္ခရာများ မထည့်ပါနှင့်၊ အစက်ဖြင့် မအဆုံးသတ်ပါနှင့်။",
 	"movies.versions.editionDevice": "{name} သည် Windows က စက်ပစ္စည်းများအတွက် သိမ်းထားသော အမည်ဖြစ်၍ မသုံးနိုင်ပါ။ အခြားတစ်ခု ရိုက်ပါ။",
-	"movies.versions.becomesMain": "{next} သည် အဓိကဗားရှင်း ဖြစ်လာမည်။"
+	"movies.versions.becomesMain": "{next} သည် အဓိကဗားရှင်း ဖြစ်လာမည်။",
+	"movies.versions.downloads": "ဒေါင်းလုဒ် ဆက်တင်များ",
+	"movies.versions.downloadsFor": "{label} အတွက် ဒေါင်းလုဒ် ဆက်တင်များ",
+	"movies.versions.routingSaved": "ဒေါင်းလုဒ် ဆက်တင်များ သိမ်းပြီးပါပြီ။"
 }

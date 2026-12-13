@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Neleidžiama:",
 	"movies.versions.editionInvalid": "Šio leidimo naudoti negalima. Rašykite trumpai (raidės su diakritiniais ženklais ir ne lotyniškos raidės užima daugiau vietos), nenaudokite aukščiau išvardytų simbolių ir nebaikite taškų.",
 	"movies.versions.editionDevice": "„Windows“ pavadinimą {name} skiria įrenginiams, todėl jo naudoti negalima. Įveskite kitą.",
-	"movies.versions.becomesMain": "Pagrindine Versija taps „{next}“."
+	"movies.versions.becomesMain": "Pagrindine Versija taps „{next}“.",
+	"movies.versions.downloads": "Atsisiuntimo nustatymai",
+	"movies.versions.downloadsFor": "{label} atsisiuntimo nustatymai",
+	"movies.versions.routingSaved": "Atsisiuntimo nustatymai išsaugoti."
 }

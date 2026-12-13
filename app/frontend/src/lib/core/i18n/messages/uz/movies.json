@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Ruxsat etilmagan:",
 	"movies.versions.editionInvalid": "Bu nashrni ishlatib bo‘lmaydi. Qisqa qiling (urg‘uli va lotin bo‘lmagan harflar ko‘proq joy oladi), yuqoridagi belgilarni ishlatmang va oxirini nuqta bilan tugatmang.",
 	"movies.versions.editionDevice": "{name} Windows qurilmalar uchun saqlab qo‘ygan nom, shuning uchun uni ishlatib bo‘lmaydi. Boshqasini yozing.",
-	"movies.versions.becomesMain": "{next} asosiy Versiya bo‘ladi."
+	"movies.versions.becomesMain": "{next} asosiy Versiya bo‘ladi.",
+	"movies.versions.downloads": "Yuklab olish sozlamalari",
+	"movies.versions.downloadsFor": "{label} uchun yuklab olish sozlamalari",
+	"movies.versions.routingSaved": "Yuklab olish sozlamalari saqlandi."
 }

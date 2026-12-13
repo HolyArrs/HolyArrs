@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Nepermis:",
 	"movies.versions.editionInvalid": "Această ediție nu poate fi folosită. Păstreaz-o scurtă (literele cu diacritice și cele nelatine ocupă mai mult loc), lasă deoparte caracterele enumerate mai sus și nu o termina cu punct.",
 	"movies.versions.editionDevice": "Windows rezervă numele {name} pentru dispozitive, așa că nu poate fi folosit. Scrie altul.",
-	"movies.versions.becomesMain": "{next} devine Versiunea principală."
+	"movies.versions.becomesMain": "{next} devine Versiunea principală.",
+	"movies.versions.downloads": "Setări de descărcare",
+	"movies.versions.downloadsFor": "Setări de descărcare pentru {label}",
+	"movies.versions.routingSaved": "Setările de descărcare au fost salvate."
 }

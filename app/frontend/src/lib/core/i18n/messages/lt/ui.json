@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} nominantas",
 	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} įvertinimas",
-	"ui.reviews.ratings": "Įvertinimų: {n}"
+	"ui.reviews.ratings": "Įvertinimų: {n}",
+	"ui.versionRouting.downloader": "Atsisiųsti per",
+	"ui.versionRouting.automatic": "Automatiškai (įprastas nukreipimas)",
+	"ui.versionRouting.downloaderHint": "Čia pasirinktas atsisiuntėjas turi pirmenybę prieš nustatytą šaltinyje. Atsisiuntimų rūšys, kurių jis negali priimti, vis tiek nukreipiamos automatiškai.",
+	"ui.versionRouting.category": "Kategorija",
+	"ui.versionRouting.categoryHint": "Palikite tuščią, kad būtų naudojama paties atsisiuntėjo kategorija. SABnzbd ir NZBGet programose pirmiausia sukurkite kategoriją ten."
 }

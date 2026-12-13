@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Não permitido:",
 	"movies.versions.editionInvalid": "Essa edição não pode ser usada. Mantenha-a curta (as letras acentuadas e não latinas ocupam mais espaço), deixe de fora os carateres indicados acima e não termine com um ponto.",
 	"movies.versions.editionDevice": "O Windows reserva o nome {name} para dispositivos, por isso não pode ser usado. Escreva outro.",
-	"movies.versions.becomesMain": "{next} passa a ser a Versão principal."
+	"movies.versions.becomesMain": "{next} passa a ser a Versão principal.",
+	"movies.versions.downloads": "Definições de transferência",
+	"movies.versions.downloadsFor": "Definições de transferência para {label}",
+	"movies.versions.routingSaved": "Definições de transferência guardadas."
 }

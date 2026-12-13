@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"strings"
 	"testing"
 	"time"
 
@@ -107,7 +108,6 @@ func TestAddVersionRules(t *testing.T) {
 		t.Fatalf("title edit should change only the main Version: %+v", vs)
 	}
 }
-
 
 func TestVersionDownloaderRoutingCanBeSetAndCleared(t *testing.T) {
 	s := open(t)
@@ -224,5 +224,18 @@ func TestRemoveVersionRefusesWhileBusy(t *testing.T) {
 	exec("UPDATE files SET state = 'gone' WHERE version_id = ?", v.ID)
 	if err := RemoveVersion(ctx, s, id, v.ID, domain.System); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestVersionCategory(t *testing.T) {
+	for in, want := range map[string]string{"": "", "  movies-4k ": "movies-4k", "tv/4k": "tv/4k"} {
+		if got, err := versionCategory(in); err != nil || got != want {
+			t.Errorf("%q: %q, %v", in, got, err)
+		}
+	}
+	for _, in := range []string{"*", "a\nb", strings.Repeat("x", 101)} {
+		if _, err := versionCategory(in); err == nil {
+			t.Errorf("%q accepted", in)
+		}
 	}
 }

@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominacija za {award}",
 	"ui.awards.count": "{n}× {award}",
 	"ui.reviews.rating": "Ocene: {n}",
-	"ui.reviews.ratings": "Ocene: {n}"
+	"ui.reviews.ratings": "Ocene: {n}",
+	"ui.versionRouting.downloader": "Prenesi z",
+	"ui.versionRouting.automatic": "Samodejno (običajno usmerjanje)",
+	"ui.versionRouting.downloaderHint": "Prenašalnik, izbran tukaj, ima prednost pred tistim, ki je nastavljen pri viru. Vrste prenosov, ki jih ne more sprejeti, se še vedno usmerijo samodejno.",
+	"ui.versionRouting.category": "Kategorija",
+	"ui.versionRouting.categoryHint": "Pustite prazno, da se uporabi kategorija prenašalnika. V SABnzbd in NZBGet najprej tam ustvarite kategorijo."
 }

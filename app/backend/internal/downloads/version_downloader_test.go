@@ -76,3 +76,43 @@ func TestVersionsDownloaderTakesPrecedenceOverSourcesDownloader(t *testing.T) {
 		t.Fatalf("sent to Downloader %d, want Version's Downloader %d", got, versionPinned)
 	}
 }
+
+func TestGrabUsesTheVersionsCategoryAndKeepsWatchingIt(t *testing.T) {
+	w, m := setup(t)
+	d := w.downloader(t, 1)
+	setCategory := func(c string) {
+		t.Helper()
+		if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+			_, err := tx.Exec(`UPDATE versions SET category = ?
+				WHERE id = (SELECT version_id FROM slots WHERE id = ?)`, c, w.slotID)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	setCategory("movies-4k")
+
+	if _, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if len(w.fake.added) != 1 || w.fake.added[0]["category"] != "movies-4k" {
+		t.Fatalf("sent with %v, want category movies-4k", w.fake.added)
+	}
+	// Clearing it later keeps the old name watched: downloads may still sit there.
+	setCategory("")
+	var got domain.Downloader
+	if err := database.Get(context.Background(), w.s.Read(), "downloaders", d.ID, &got); err != nil {
+		t.Fatal(err)
+	}
+	if !hasCategory(got.Categories(), "movies-4k") || hasCategory(got.OwnCategories(), "movies-4k") {
+		t.Fatalf("categories %v, own %v", got.Categories(), got.OwnCategories())
+	}
+	added := w.addDownloader(t, &domain.Downloader{Name: "Added later", Adapter: "qbittorrent", Protocol: "torrent", URL: d.URL, Priority: 40, AllowLocal: true})
+	if err := database.Get(context.Background(), w.s.Read(), "downloaders", added, &got); err != nil {
+		t.Fatal(err)
+	}
+	// The name is gone from every Version, so a new Downloader has no use for it.
+	if hasCategory(got.Categories(), "movies-4k") {
+		t.Fatalf("categories %v", got.Categories())
+	}
+}

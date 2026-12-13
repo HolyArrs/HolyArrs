@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominalizat {award}",
 	"ui.awards.count": "{n} premii {award}",
 	"ui.reviews.rating": "{n} evaluare",
-	"ui.reviews.ratings": "{n} evaluări"
+	"ui.reviews.ratings": "{n} evaluări",
+	"ui.versionRouting.downloader": "Descarcă cu",
+	"ui.versionRouting.automatic": "Automat (rutare obișnuită)",
+	"ui.versionRouting.downloaderHint": "Un Program de descărcare ales aici are prioritate față de cel setat pe Sursă. Tipurile de descărcări pe care nu le poate prelua sunt în continuare direcționate automat.",
+	"ui.versionRouting.category": "Categorie",
+	"ui.versionRouting.categoryHint": "Lasă gol pentru a folosi categoria proprie a Programului de descărcare. În SABnzbd și NZBGet, creează mai întâi categoria acolo."
 }

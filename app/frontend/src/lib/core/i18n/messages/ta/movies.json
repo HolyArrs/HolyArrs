@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "அனுமதி இல்லை:",
 	"movies.versions.editionInvalid": "இந்த வெளியீட்டு வடிவத்தைப் பயன்படுத்த முடியாது. சுருக்கமாக வையுங்கள் (உச்சரிப்புக் குறியுடன் கூடிய மற்றும் லத்தீன் அல்லாத எழுத்துகள் அதிக இடம் எடுக்கும்), மேலே பட்டியலிட்ட எழுத்துகளைத் தவிர்த்து, புள்ளியுடன் முடிக்காதீர்கள்.",
 	"movies.versions.editionDevice": "{name} என்ற பெயரை Windows சாதனங்களுக்காக ஒதுக்கி வைத்துள்ளது, எனவே அதைப் பயன்படுத்த முடியாது. வேறொரு பெயரை உள்ளிடுங்கள்.",
-	"movies.versions.becomesMain": "{next} முதன்மைப் பதிப்பாகும்."
+	"movies.versions.becomesMain": "{next} முதன்மைப் பதிப்பாகும்.",
+	"movies.versions.downloads": "பதிவிறக்க அமைப்புகள்",
+	"movies.versions.downloadsFor": "{label} க்கான பதிவிறக்க அமைப்புகள்",
+	"movies.versions.routingSaved": "பதிவிறக்க அமைப்புகள் சேமிக்கப்பட்டன."
 }

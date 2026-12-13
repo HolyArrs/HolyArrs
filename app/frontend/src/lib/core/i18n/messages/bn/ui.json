@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} মনোনীত",
 	"ui.awards.count": "{n}টি {award} পুরস্কার",
 	"ui.reviews.rating": "{n}টি রেটিং",
-	"ui.reviews.ratings": "{n}টি রেটিং"
+	"ui.reviews.ratings": "{n}টি রেটিং",
+	"ui.versionRouting.downloader": "যেটি দিয়ে ডাউনলোড হবে",
+	"ui.versionRouting.automatic": "স্বয়ংক্রিয় (সাধারণ রাউটিং ব্যবহার করুন)",
+	"ui.versionRouting.downloaderHint": "এখানে বেছে নেওয়া ডাউনলোডার সোর্সে সেট করা ডাউনলোডারের আগে আসে। যে ধরনের ডাউনলোড এটি নিতে পারে না, সেগুলো তবুও স্বয়ংক্রিয়ভাবে পাঠানো হয়।",
+	"ui.versionRouting.category": "ক্যাটাগরি",
+	"ui.versionRouting.categoryHint": "ডাউনলোডারের নিজের ক্যাটাগরি ব্যবহার করতে খালি রাখুন। SABnzbd ও NZBGet-এ আগে সেখানে ক্যাটাগরি তৈরি করুন।"
 }

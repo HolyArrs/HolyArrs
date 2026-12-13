@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Đề cử {award}",
 	"ui.awards.count": "{n} giải {award}",
 	"ui.reviews.rating": "{n} đánh giá",
-	"ui.reviews.ratings": "{n} đánh giá"
+	"ui.reviews.ratings": "{n} đánh giá",
+	"ui.versionRouting.downloader": "Tải bằng",
+	"ui.versionRouting.automatic": "Tự động (dùng định tuyến thông thường)",
+	"ui.versionRouting.downloaderHint": "Trình tải chọn ở đây được ưu tiên hơn trình tải đặt trong Nguồn. Các loại tải xuống mà nó không nhận được vẫn được chuyển tự động.",
+	"ui.versionRouting.category": "Danh mục",
+	"ui.versionRouting.categoryHint": "Để trống để dùng danh mục riêng của Trình tải. Với SABnzbd và NZBGet, hãy tạo danh mục ở đó trước."
 }

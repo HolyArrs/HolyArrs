@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Нельзя использовать:",
 	"movies.versions.editionInvalid": "Эту версию фильма использовать нельзя. Сделайте название короче (буквы с диакритикой и не латинские буквы занимают больше места), уберите символы из списка выше и не ставьте точку в конце.",
 	"movies.versions.editionDevice": "Windows резервирует имя {name} для устройств, поэтому его использовать нельзя. Введите другое.",
-	"movies.versions.becomesMain": "Основным станет вариант «{next}»."
+	"movies.versions.becomesMain": "Основным станет вариант «{next}».",
+	"movies.versions.downloads": "Настройки загрузки",
+	"movies.versions.downloadsFor": "Настройки загрузки для {label}",
+	"movies.versions.routingSaved": "Настройки загрузки сохранены."
 }

@@ -218,6 +218,9 @@ type Downloader struct {
 	// CategoriesImported are the categories an import set; a check makes a
 	// missing one in the client when the Downloader may be changed.
 	CategoriesImported []string `db:"categories_imported,json"`
+	// VersionCategories are the categories Versions have used; the database
+	// fills them in.
+	VersionCategories []string `db:"version_categories,json"`
 }
 
 // CategoryFor returns the category for a title kind (movie, show, artist).
@@ -237,10 +240,20 @@ func (d Downloader) CategoryFor(kind string) string {
 	return c
 }
 
-// Categories returns the main category and every set kind category, once each.
+// Categories returns every category whose downloads are this Downloader's:
+// its own and the ones Versions chose, once each.
 func (d Downloader) Categories() []string {
-	out := []string{d.Category}
-	for _, c := range []string{d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace} {
+	return addCategories(d.OwnCategories(), d.VersionCategories...)
+}
+
+// OwnCategories returns the main category and every set kind category, once
+// each: the ones set on the Downloader itself.
+func (d Downloader) OwnCategories() []string {
+	return addCategories([]string{d.Category}, d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace)
+}
+
+func addCategories(out []string, more ...string) []string {
+	for _, c := range more {
 		if c != "" && !slices.ContainsFunc(out, func(x string) bool { return strings.EqualFold(x, c) }) {
 			out = append(out, c)
 		}

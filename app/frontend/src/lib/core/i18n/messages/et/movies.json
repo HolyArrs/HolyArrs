@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Pole lubatud:",
 	"movies.versions.editionInvalid": "Seda väljaannet ei saa kasutada. Hoidke see lühike (rõhumärkidega ja mittelatiinatähed võtavad rohkem ruumi), jätke välja ülal loetletud märgid ja ärge lõpetage punktiga.",
 	"movies.versions.editionDevice": "Windows hoiab nime {name} seadmete jaoks, seega ei saa seda kasutada. Sisestage mõni teine.",
-	"movies.versions.becomesMain": "Põhiversiooniks saab {next}."
+	"movies.versions.becomesMain": "Põhiversiooniks saab {next}.",
+	"movies.versions.downloads": "Allalaadimise seaded",
+	"movies.versions.downloadsFor": "Allalaadimise seaded: {label}",
+	"movies.versions.routingSaved": "Allalaadimise seaded salvestatud."
 }

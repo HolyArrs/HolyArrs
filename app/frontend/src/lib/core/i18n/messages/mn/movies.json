@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Зөвшөөрөгдөхгүй:",
 	"movies.versions.editionInvalid": "Тэр хэвлэлийг ашиглах боломжгүй. Богино байлгаж (өргөлттэй болон латин бус үсэг илүү зай эзэлнэ), дээрх тэмдэгтүүдийг оруулахгүй, цэгээр төгсгөхгүй байна уу.",
 	"movies.versions.editionDevice": "{name} бол Windows төхөөрөмжид зориулж хадгалдаг нэр тул ашиглах боломжгүй. Өөр нэр бичнэ үү.",
-	"movies.versions.becomesMain": "{next} үндсэн Хувилбар болно."
+	"movies.versions.becomesMain": "{next} үндсэн Хувилбар болно.",
+	"movies.versions.downloads": "Татах тохиргоо",
+	"movies.versions.downloadsFor": "{label}-ийн татах тохиргоо",
+	"movies.versions.routingSaved": "Татах тохиргоо хадгалагдлаа."
 }

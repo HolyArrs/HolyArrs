@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "เข้าชิง {award}",
 	"ui.awards.count": "รางวัล {award} {n} รางวัล",
 	"ui.reviews.rating": "{n} คะแนน",
-	"ui.reviews.ratings": "{n} คะแนน"
+	"ui.reviews.ratings": "{n} คะแนน",
+	"ui.versionRouting.downloader": "ดาวน์โหลดด้วย",
+	"ui.versionRouting.automatic": "อัตโนมัติ (ใช้การส่งต่อปกติ)",
+	"ui.versionRouting.downloaderHint": "ตัวดาวน์โหลดที่เลือกตรงนี้จะมาก่อนตัวที่ตั้งไว้ในแหล่งที่มา ประเภทการดาวน์โหลดที่รับไม่ได้จะยังถูกส่งต่ออัตโนมัติ",
+	"ui.versionRouting.category": "หมวด",
+	"ui.versionRouting.categoryHint": "เว้นว่างไว้เพื่อใช้หมวดของตัวดาวน์โหลดเอง ใน SABnzbd และ NZBGet ให้สร้างหมวดที่นั่นก่อน"
 }

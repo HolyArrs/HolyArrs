@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} adayı",
 	"ui.awards.count": "{n} {award} ödülü",
 	"ui.reviews.rating": "{n} puan",
-	"ui.reviews.ratings": "{n} puan"
+	"ui.reviews.ratings": "{n} puan",
+	"ui.versionRouting.downloader": "Şununla indir",
+	"ui.versionRouting.automatic": "Otomatik (normal yönlendirme)",
+	"ui.versionRouting.downloaderHint": "Burada seçilen İndirici, Kaynakta ayarlanandan önce gelir. Alamadığı indirme türleri yine otomatik yönlendirilir.",
+	"ui.versionRouting.category": "Kategori",
+	"ui.versionRouting.categoryHint": "İndiricinin kendi kategorisini kullanmak için boş bırakın. SABnzbd ve NZBGet'te önce kategoriyi orada oluşturun."
 }

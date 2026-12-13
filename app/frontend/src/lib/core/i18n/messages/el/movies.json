@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Δεν επιτρέπονται:",
 	"movies.versions.editionInvalid": "Αυτή η έκδοση δεν μπορεί να χρησιμοποιηθεί. Κρατήστε την σύντομη (τα γράμματα με τόνους και τα μη λατινικά γράμματα πιάνουν περισσότερο χώρο), παραλείψτε τους χαρακτήρες που αναγράφονται παραπάνω και μην την τελειώνετε με τελεία.",
 	"movies.versions.editionDevice": "Τα Windows κρατούν το όνομα {name} για συσκευές, γι' αυτό δεν μπορεί να χρησιμοποιηθεί. Πληκτρολογήστε ένα άλλο.",
-	"movies.versions.becomesMain": "Η {next} γίνεται η κύρια παραλλαγή."
+	"movies.versions.becomesMain": "Η {next} γίνεται η κύρια παραλλαγή.",
+	"movies.versions.downloads": "Ρυθμίσεις λήψης",
+	"movies.versions.downloadsFor": "Ρυθμίσεις λήψης για {label}",
+	"movies.versions.routingSaved": "Οι ρυθμίσεις λήψης αποθηκεύτηκαν."
 }

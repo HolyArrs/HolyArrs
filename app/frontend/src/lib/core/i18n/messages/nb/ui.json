@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-nominert",
 	"ui.awards.count": "{n} {award}-priser",
 	"ui.reviews.rating": "{n} vurdering",
-	"ui.reviews.ratings": "{n} vurderinger"
+	"ui.reviews.ratings": "{n} vurderinger",
+	"ui.versionRouting.downloader": "Last ned med",
+	"ui.versionRouting.automatic": "Automatisk (bruk vanlig ruting)",
+	"ui.versionRouting.downloaderHint": "En nedlaster valgt her går foran den som er satt på kilden. Nedlastingstyper den ikke kan ta, sendes fortsatt automatisk.",
+	"ui.versionRouting.category": "Kategori",
+	"ui.versionRouting.categoryHint": "La stå tom for å bruke nedlasterens egen kategori. I SABnzbd og NZBGet må du lage kategorien der først."
 }

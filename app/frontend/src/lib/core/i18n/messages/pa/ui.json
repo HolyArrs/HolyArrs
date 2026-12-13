@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} ਨਾਮਜ਼ਦ",
 	"ui.awards.count": "{n} {award} ਪੁਰਸਕਾਰ",
 	"ui.reviews.rating": "{n} ਰੇਟਿੰਗ",
-	"ui.reviews.ratings": "{n} ਰੇਟਿੰਗਾਂ"
+	"ui.reviews.ratings": "{n} ਰੇਟਿੰਗਾਂ",
+	"ui.versionRouting.downloader": "ਇਸ ਨਾਲ ਡਾਊਨਲੋਡ ਕਰੋ",
+	"ui.versionRouting.automatic": "ਆਟੋਮੈਟਿਕ (ਆਮ ਰੂਟਿੰਗ ਵਰਤੋ)",
+	"ui.versionRouting.downloaderHint": "ਇੱਥੇ ਚੁਣਿਆ ਡਾਊਨਲੋਡਰ ਸਰੋਤ 'ਤੇ ਸੈੱਟ ਕੀਤੇ ਡਾਊਨਲੋਡਰ ਤੋਂ ਪਹਿਲਾਂ ਆਉਂਦਾ ਹੈ। ਜਿਹੜੀਆਂ ਡਾਊਨਲੋਡ ਕਿਸਮਾਂ ਇਹ ਨਹੀਂ ਲੈ ਸਕਦਾ, ਉਹ ਫਿਰ ਵੀ ਆਪਣੇ ਆਪ ਭੇਜੀਆਂ ਜਾਂਦੀਆਂ ਹਨ।",
+	"ui.versionRouting.category": "ਸ਼੍ਰੇਣੀ",
+	"ui.versionRouting.categoryHint": "ਡਾਊਨਲੋਡਰ ਦੀ ਆਪਣੀ ਸ਼੍ਰੇਣੀ ਵਰਤਣ ਲਈ ਖਾਲੀ ਛੱਡੋ। SABnzbd ਅਤੇ NZBGet ਵਿੱਚ ਪਹਿਲਾਂ ਉੱਥੇ ਸ਼੍ਰੇਣੀ ਬਣਾਓ।"
 }

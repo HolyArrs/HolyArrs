@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} 후보",
 	"ui.awards.count": "{award} {n}회",
 	"ui.reviews.rating": "평가 {n}개",
-	"ui.reviews.ratings": "평가 {n}개"
+	"ui.reviews.ratings": "평가 {n}개",
+	"ui.versionRouting.downloader": "다운로드 방법",
+	"ui.versionRouting.automatic": "자동 (기본 경로 사용)",
+	"ui.versionRouting.downloaderHint": "여기서 고른 다운로더가 소스에 설정된 다운로더보다 우선합니다. 이 다운로더가 받을 수 없는 다운로드 종류는 계속 자동으로 보내집니다.",
+	"ui.versionRouting.category": "카테고리",
+	"ui.versionRouting.categoryHint": "비워 두면 다운로더 자체 카테고리를 사용합니다. SABnzbd와 NZBGet에서는 먼저 그곳에서 카테고리를 만드세요."
 }

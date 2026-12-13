@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "מועמד ל{award}",
 	"ui.awards.count": "{n} פרסי {award}",
 	"ui.reviews.rating": "דירוג {n}",
-	"ui.reviews.ratings": "{n} דירוגים"
+	"ui.reviews.ratings": "{n} דירוגים",
+	"ui.versionRouting.downloader": "הורדה באמצעות",
+	"ui.versionRouting.automatic": "אוטומטי (ניתוב רגיל)",
+	"ui.versionRouting.downloaderHint": "מוריד שנבחר כאן קודם למוריד שהוגדר במקור. סוגי הורדות שהוא לא יכול לקבל עדיין מנותבים אוטומטית.",
+	"ui.versionRouting.category": "קטגוריה",
+	"ui.versionRouting.categoryHint": "השאירו ריק כדי להשתמש בקטגוריה של המוריד עצמו. ב-SABnzbd וב-NZBGet, צרו קודם את הקטגוריה שם."
 }

@@ -2,6 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	// Card and dialog for a show's Versions: list, add, change and remove.
 	import Button from '#lib/ui/Button.svelte';
+	import VersionRoutingFields from '#lib/ui/VersionRoutingFields.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
@@ -28,6 +29,9 @@
 	let vFolder = $state(0);
 	let vKeep = $state(true);
 	let vNew = $state<VersionView['new_episodes']>('follow');
+	let routing: VersionRoutingFields | undefined = $state();
+	let vDownloader = $state(0);
+	let vCategory = $state('');
 	let vError = $state('');
 	let vBusy = $state(false);
 	// Get new seasons into another folder (#1620): a Version in another folder that wants only the episodes no copy holds yet, then a search for them.
@@ -54,6 +58,7 @@
 			vKeep = true;
 			vNew = 'follow';
 			vAudio = '';
+			await loadRouting(0, '');
 		} catch (e) {
 			vError = message(e);
 		}
@@ -74,6 +79,7 @@
 			vKeep = true;
 			vNew = 'want';
 			vAudio = '';
+			await loadRouting(0, '');
 			if (!vFolder) vError = t('shows.versions.newSeasonsNoFolder');
 		} catch (e) {
 			vError = message(e);
@@ -92,10 +98,17 @@
 		vAudio = v.audio_languages?.join(', ') ?? '';
 		try {
 			await choices();
+			await loadRouting(v.downloader_id ?? 0, v.category ?? '');
 		} catch (e) {
 			vError = message(e);
 		}
 		dialog?.showModal();
+	}
+
+	async function loadRouting(downloader: number, category: string) {
+		vDownloader = downloader;
+		vCategory = category;
+		await routing?.load();
 	}
 
 	async function save(e: SubmitEvent) {
@@ -105,10 +118,10 @@
 		const label = vLabel.trim();
 		try {
 			if (editing) {
-				await api.put(`/titles/${title.id}/versions/${editing.id}`, { label, pick_rules_id: vRules, keep_up_to_date: vKeep, new_episodes: vNew, audio_languages: vAudio.split(/[,\s]+/).filter(Boolean) });
+				await api.put(`/titles/${title.id}/versions/${editing.id}`, { label, pick_rules_id: vRules, keep_up_to_date: vKeep, new_episodes: vNew, audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), downloader_id: vDownloader, category: vCategory });
 				toasts.push(t('shows.versions.saved', { label }), 'ok');
 			} else {
-				const v = await api.post<VersionView>(`/titles/${title.id}/versions`, { label, pick_rules_id: vRules, library_folder_id: vFolder, keep_up_to_date: vKeep, new_episodes: vNew, audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), ...(newSeasons ? { skip_owned: true } : {}) });
+				const v = await api.post<VersionView>(`/titles/${title.id}/versions`, { label, pick_rules_id: vRules, library_folder_id: vFolder, keep_up_to_date: vKeep, new_episodes: vNew, audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), downloader_id: vDownloader, category: vCategory, ...(newSeasons ? { skip_owned: true } : {}) });
 				all = true;
 				if (newSeasons) {
 					try {
@@ -230,6 +243,7 @@
 			<span class="hint">{t('shows.versions.newEpisodesHint')}</span>
 		</div>
 		{/if}
+		<VersionRoutingFields bind:this={routing} id="sv" bind:downloader={vDownloader} bind:category={vCategory} />
 		{#if vError}<p class="form-error" role="alert">{vError}</p>{/if}
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => dialog?.close()}>{t('shows.versions.cancel')}</Button>

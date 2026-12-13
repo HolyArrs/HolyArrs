@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "ඉඩ නොදේ:",
 	"movies.versions.editionInvalid": "එම සංස්කරණය භාවිත කළ නොහැක. එය කෙටියෙන් තබන්න (ස්වර ලකුණු සහිත සහ ලතින් නොවන අකුරු වැඩි ඉඩක් ගනී), ඉහත ලැයිස්තුගත අක්ෂර ඉවත් කරන්න, සහ තිතකින් අවසන් නොකරන්න.",
 	"movies.versions.editionDevice": "{name} යනු Windows උපාංග සඳහා තබා ගන්නා නමකි, එබැවින් එය භාවිත කළ නොහැක. වෙනත් එකක් ටයිප් කරන්න.",
-	"movies.versions.becomesMain": "{next} ප්‍රධාන අනුවාදය බවට පත් වේ."
+	"movies.versions.becomesMain": "{next} ප්‍රධාන අනුවාදය බවට පත් වේ.",
+	"movies.versions.downloads": "බාගැනීම් සැකසුම්",
+	"movies.versions.downloadsFor": "{label} සඳහා බාගැනීම් සැකසුම්",
+	"movies.versions.routingSaved": "බාගැනීම් සැකසුම් සුරැකිණි."
 }

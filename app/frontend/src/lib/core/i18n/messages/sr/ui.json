@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Номинација за {award}",
 	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "Оцена: {n}",
-	"ui.reviews.ratings": "Оцена: {n}"
+	"ui.reviews.ratings": "Оцена: {n}",
+	"ui.versionRouting.downloader": "Преузми помоћу",
+	"ui.versionRouting.automatic": "Аутоматски (уобичајено усмеравање)",
+	"ui.versionRouting.downloaderHint": "Преузимач изабран овде има предност над оним постављеним на Извору. Врсте преузимања које не може да прими и даље се усмеравају аутоматски.",
+	"ui.versionRouting.category": "Категорија",
+	"ui.versionRouting.categoryHint": "Оставите празно да би се користила Преузимачева сопствена категорија. У SABnzbd и NZBGet прво направите категорију тамо."
 }

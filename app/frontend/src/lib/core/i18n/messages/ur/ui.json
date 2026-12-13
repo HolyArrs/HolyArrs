@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} نامزد",
 	"ui.awards.count": "{n} {award} ایوارڈ",
 	"ui.reviews.rating": "{n} ریٹنگ",
-	"ui.reviews.ratings": "{n} ریٹنگز"
+	"ui.reviews.ratings": "{n} ریٹنگز",
+	"ui.versionRouting.downloader": "اس سے ڈاؤن لوڈ کریں",
+	"ui.versionRouting.automatic": "خودکار (عام روٹنگ استعمال کریں)",
+	"ui.versionRouting.downloaderHint": "یہاں چنا گیا ڈاؤن لوڈر ذریعہ پر سیٹ کیے گئے ڈاؤن لوڈر سے پہلے آتا ہے۔ جن ڈاؤن لوڈ اقسام کو یہ نہیں لے سکتا وہ اب بھی خودکار طور پر بھیجی جاتی ہیں۔",
+	"ui.versionRouting.category": "زمرہ",
+	"ui.versionRouting.categoryHint": "ڈاؤن لوڈر کا اپنا زمرہ استعمال کرنے کے لیے خالی چھوڑیں۔ SABnzbd اور NZBGet میں پہلے وہاں زمرہ بنائیں۔"
 }

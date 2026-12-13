@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "បេក្ខភាព {award}",
 	"ui.awards.count": "ពានរង្វាន់ {award} {n}",
 	"ui.reviews.rating": "ការវាយតម្លៃ {n}",
-	"ui.reviews.ratings": "ការវាយតម្លៃ {n}"
+	"ui.reviews.ratings": "ការវាយតម្លៃ {n}",
+	"ui.versionRouting.downloader": "ទាញយកដោយប្រើ",
+	"ui.versionRouting.automatic": "ស្វ័យប្រវត្តិ (ប្រើការបញ្ជូនធម្មតា)",
+	"ui.versionRouting.downloaderHint": "កម្មវិធីទាញយកដែលបានជ្រើសនៅទីនេះមានអាទិភាពលើកម្មវិធីដែលកំណត់នៅលើប្រភព។ ប្រភេទទាញយកដែលវាមិនអាចទទួលបាន នៅតែត្រូវបញ្ជូនដោយស្វ័យប្រវត្តិ។",
+	"ui.versionRouting.category": "ប្រភេទ",
+	"ui.versionRouting.categoryHint": "ទុកឱ្យទទេ ដើម្បីប្រើប្រភេទផ្ទាល់របស់កម្មវិធីទាញយក។ ក្នុង SABnzbd និង NZBGet សូមបង្កើតប្រភេទនៅទីនោះជាមុនសិន។"
 }

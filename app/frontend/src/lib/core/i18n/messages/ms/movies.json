@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Tidak dibenarkan:",
 	"movies.versions.editionInvalid": "Edisi itu tidak boleh digunakan. Ringkaskan (huruf beraksen dan bukan Latin memerlukan lebih ruang), jangan guna aksara yang disenaraikan di atas, dan jangan akhiri dengan titik.",
 	"movies.versions.editionDevice": "Windows menyimpan nama {name} untuk peranti, jadi ia tidak boleh digunakan. Taip nama lain.",
-	"movies.versions.becomesMain": "{next} menjadi Versi utama."
+	"movies.versions.becomesMain": "{next} menjadi Versi utama.",
+	"movies.versions.downloads": "Tetapan muat turun",
+	"movies.versions.downloadsFor": "Tetapan muat turun untuk {label}",
+	"movies.versions.routingSaved": "Tetapan muat turun disimpan."
 }

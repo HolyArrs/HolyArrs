@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} نوماند",
 	"ui.awards.count": "{n} {award} جایزې",
 	"ui.reviews.rating": "{n} درجه بندي",
-	"ui.reviews.ratings": "{n} درجه بندۍ"
+	"ui.reviews.ratings": "{n} درجه بندۍ",
+	"ui.versionRouting.downloader": "پدې سره ډاونلوډ کړئ",
+	"ui.versionRouting.automatic": "اتوماتیک (عادي لار)",
+	"ui.versionRouting.downloaderHint": "دلته غوره شوی ډاونلوډر په سرچینه کې ټاکل شوي ډاونلوډر نه مخکې راځي. د ډاونلوډ هغه ډولونه چې دا یې نه شي اخیستی، لا هم په اتوماتیک ډول لېږل کېږي.",
+	"ui.versionRouting.category": "کټګوري",
+	"ui.versionRouting.categoryHint": "د ډاونلوډر خپله کټګوري کارولو لپاره یې خالي پرېږدئ. په SABnzbd او NZBGet کې لومړی کټګوري هلته جوړه کړئ."
 }

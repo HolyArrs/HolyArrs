@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-benoeming",
 	"ui.awards.count": "{n} {award}-toekennings",
 	"ui.reviews.rating": "{n} gradering",
-	"ui.reviews.ratings": "{n} graderings"
+	"ui.reviews.ratings": "{n} graderings",
+	"ui.versionRouting.downloader": "Laai af met",
+	"ui.versionRouting.automatic": "Outomaties (gebruik normale roetering)",
+	"ui.versionRouting.downloaderHint": "’n Aflaaier wat hier gekies word, kom voor een wat op die Bron gestel is. Soorte aflaaie wat dit nie kan neem nie, word steeds outomaties gestuur.",
+	"ui.versionRouting.category": "Kategorie",
+	"ui.versionRouting.categoryHint": "Laat leeg om die Aflaaier se eie kategorie te gebruik. Maak eers die kategorie in SABnzbd en NZBGet self."
 }

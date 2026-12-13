@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} నామినేషన్",
 	"ui.awards.count": "{n} {award} అవార్డులు",
 	"ui.reviews.rating": "{n} రేటింగ్",
-	"ui.reviews.ratings": "{n} రేటింగ్‌లు"
+	"ui.reviews.ratings": "{n} రేటింగ్‌లు",
+	"ui.versionRouting.downloader": "దీనితో డౌన్‌లోడ్ చేయి",
+	"ui.versionRouting.automatic": "ఆటోమేటిక్ (సాధారణ రూటింగ్ వాడు)",
+	"ui.versionRouting.downloaderHint": "ఇక్కడ ఎంచుకున్న డౌన్‌లోడర్ మూలంలో సెట్ చేసిన దానికంటే ముందు వస్తుంది. అది తీసుకోలేని డౌన్‌లోడ్ రకాలు ఇప్పటికీ ఆటోమేటిక్‌గా పంపబడతాయి.",
+	"ui.versionRouting.category": "వర్గం",
+	"ui.versionRouting.categoryHint": "డౌన్‌లోడర్ సొంత వర్గాన్ని వాడటానికి ఖాళీగా వదలండి. SABnzbd మరియు NZBGetలో ముందుగా అక్కడ వర్గాన్ని సృష్టించండి."
 }

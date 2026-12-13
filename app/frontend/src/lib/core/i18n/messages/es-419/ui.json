@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominado al {award}",
 	"ui.awards.count": "{n} premios {award}",
 	"ui.reviews.rating": "{n} calificación",
-	"ui.reviews.ratings": "{n} calificaciones"
+	"ui.reviews.ratings": "{n} calificaciones",
+	"ui.versionRouting.downloader": "Descargar con",
+	"ui.versionRouting.automatic": "Automático (usar el enrutamiento normal)",
+	"ui.versionRouting.downloaderHint": "Un gestor de descargas elegido aquí tiene prioridad sobre el configurado en la Fuente. Los tipos de descarga que no acepta se siguen enviando automáticamente.",
+	"ui.versionRouting.category": "Categoría",
+	"ui.versionRouting.categoryHint": "Déjalo vacío para usar la categoría propia del gestor de descargas. En SABnzbd y NZBGet, primero crea la categoría allí."
 }

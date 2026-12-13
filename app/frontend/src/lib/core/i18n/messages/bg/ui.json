@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Номинация за {award}",
 	"ui.awards.count": "{n} награди {award}",
 	"ui.reviews.rating": "{n} оценка",
-	"ui.reviews.ratings": "{n} оценки"
+	"ui.reviews.ratings": "{n} оценки",
+	"ui.versionRouting.downloader": "Изтегляне чрез",
+	"ui.versionRouting.automatic": "Автоматично (обичайно насочване)",
+	"ui.versionRouting.downloaderHint": "Програма за изтегляне, избрана тук, е с предимство пред зададената в Източника. Видовете изтегляния, които тя не може да поеме, пак се насочват автоматично.",
+	"ui.versionRouting.category": "Категория",
+	"ui.versionRouting.categoryHint": "Оставете празно, за да се ползва собствената категория на програмата за изтегляне. В SABnzbd и NZBGet първо създайте категорията там."
 }

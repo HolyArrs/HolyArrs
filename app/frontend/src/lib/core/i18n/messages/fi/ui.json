@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-ehdokas",
 	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} arvio",
-	"ui.reviews.ratings": "{n} arviota"
+	"ui.reviews.ratings": "{n} arviota",
+	"ui.versionRouting.downloader": "Lataa käyttäen",
+	"ui.versionRouting.automatic": "Automaattinen (tavallinen ohjaus)",
+	"ui.versionRouting.downloaderHint": "Tässä valittu Lataaja menee Lähteelle asetetun edelle. Lataustyypit, joita se ei voi ottaa, ohjataan edelleen automaattisesti.",
+	"ui.versionRouting.category": "Kategoria",
+	"ui.versionRouting.categoryHint": "Jätä tyhjäksi, niin käytetään Lataajan omaa kategoriaa. Luo SABnzbd:ssä ja NZBGetissä kategoria ensin sinne."
 }

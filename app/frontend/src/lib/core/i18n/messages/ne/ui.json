@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} मनोनीत",
 	"ui.awards.count": "{n} {award} पुरस्कार",
 	"ui.reviews.rating": "{n} रेटिङ",
-	"ui.reviews.ratings": "{n} रेटिङ"
+	"ui.reviews.ratings": "{n} रेटिङ",
+	"ui.versionRouting.downloader": "यसबाट डाउनलोड गर्नुहोस्",
+	"ui.versionRouting.automatic": "स्वचालित (सामान्य रुटिङ प्रयोग गर्नुहोस्)",
+	"ui.versionRouting.downloaderHint": "यहाँ छानिएको Downloader स्रोतमा सेट गरिएकोभन्दा पहिले आउँछ। यसले लिन नसक्ने डाउनलोडका प्रकारहरू अझै स्वचालित रूपमा पठाइन्छन्।",
+	"ui.versionRouting.category": "श्रेणी",
+	"ui.versionRouting.categoryHint": "Downloader को आफ्नै श्रेणी प्रयोग गर्न खाली छोड्नुहोस्। SABnzbd र NZBGet मा पहिले त्यहीँ श्रेणी बनाउनुहोस्।"
 }

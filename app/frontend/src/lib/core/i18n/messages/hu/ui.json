@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-jelölt",
 	"ui.awards.count": "{n} {award}-díj",
 	"ui.reviews.rating": "{n} értékelés",
-	"ui.reviews.ratings": "{n} értékelés"
+	"ui.reviews.ratings": "{n} értékelés",
+	"ui.versionRouting.downloader": "Letöltés ezzel",
+	"ui.versionRouting.automatic": "Automatikus (szokásos irányítás)",
+	"ui.versionRouting.downloaderHint": "Az itt választott Letöltő elsőbbséget kap a Forrásnál beállítottal szemben. Az általa nem fogadható letöltéstípusok továbbra is automatikusan irányítódnak.",
+	"ui.versionRouting.category": "Kategória",
+	"ui.versionRouting.categoryHint": "Hagyja üresen a Letöltő saját kategóriájához. SABnzbd és NZBGet esetén előbb ott hozza létre a kategóriát."
 }

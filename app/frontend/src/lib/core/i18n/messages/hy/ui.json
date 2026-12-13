@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-ի հավակնորդ",
 	"ui.awards.count": "{n} {award} մրցանակ",
 	"ui.reviews.rating": "{n} գնահատական",
-	"ui.reviews.ratings": "{n} գնահատական"
+	"ui.reviews.ratings": "{n} գնահատական",
+	"ui.versionRouting.downloader": "Ներբեռնել սրանով",
+	"ui.versionRouting.automatic": "Ավտոմատ (սովորական ուղղորդում)",
+	"ui.versionRouting.downloaderHint": "Այստեղ ընտրված Ներբեռնիչը առաջնահերթ է Աղբյուրում նշվածից։ Այն ներբեռնման տեսակները, որոնք նա չի կարող ընդունել, դեռ ավտոմատ են ուղղորդվում։",
+	"ui.versionRouting.category": "Կատեգորիա",
+	"ui.versionRouting.categoryHint": "Թողեք դատարկ՝ Ներբեռնիչի սեփական կատեգորիան օգտագործելու համար։ SABnzbd-ում և NZBGet-ում նախ այնտեղ ստեղծեք կատեգորիան։"
 }

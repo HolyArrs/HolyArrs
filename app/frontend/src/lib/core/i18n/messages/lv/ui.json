@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} nominants",
 	"ui.awards.count": "{n} × {award}",
 	"ui.reviews.rating": "{n} vērtējums",
-	"ui.reviews.ratings": "Vērtējumi: {n}"
+	"ui.reviews.ratings": "Vērtējumi: {n}",
+	"ui.versionRouting.downloader": "Lejupielādēt ar",
+	"ui.versionRouting.automatic": "Automātiski (parastā maršrutēšana)",
+	"ui.versionRouting.downloaderHint": "Šeit izvēlētais Lejupielādētājs ir pirms Avotā iestatītā. Lejupielāžu veidi, ko tas nevar pieņemt, joprojām tiek novirzīti automātiski.",
+	"ui.versionRouting.category": "Kategorija",
+	"ui.versionRouting.categoryHint": "Atstājiet tukšu, lai izmantotu paša Lejupielādētāja kategoriju. SABnzbd un NZBGet vispirms izveidojiet kategoriju tur."
 }

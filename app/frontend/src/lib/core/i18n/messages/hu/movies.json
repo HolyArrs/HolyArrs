@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Nem engedélyezett:",
 	"movies.versions.editionInvalid": "Ez a kiadás nem használható. Tartsa rövidnek (az ékezetes és nem latin betűk több helyet foglalnak), hagyja ki a fent felsorolt karaktereket, és ne zárja ponttal.",
 	"movies.versions.editionDevice": "A(z) {name} nevet a Windows eszközöknek tartja fenn, ezért nem használható. Írjon be egy másikat.",
-	"movies.versions.becomesMain": "A fő Változat ez lesz: {next}."
+	"movies.versions.becomesMain": "A fő Változat ez lesz: {next}.",
+	"movies.versions.downloads": "Letöltési beállítások",
+	"movies.versions.downloadsFor": "Letöltési beállítások: {label}",
+	"movies.versions.routingSaved": "Letöltési beállítások mentve."
 }

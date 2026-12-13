@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Calon {award}",
 	"ui.awards.count": "{n} anugerah {award}",
 	"ui.reviews.rating": "{n} penilaian",
-	"ui.reviews.ratings": "{n} penilaian"
+	"ui.reviews.ratings": "{n} penilaian",
+	"ui.versionRouting.downloader": "Muat turun dengan",
+	"ui.versionRouting.automatic": "Automatik (guna penghalaan biasa)",
+	"ui.versionRouting.downloaderHint": "Pemuat turun yang dipilih di sini diutamakan berbanding yang ditetapkan pada Sumber. Jenis muat turun yang tidak dapat diterimanya masih dihalakan secara automatik.",
+	"ui.versionRouting.category": "Kategori",
+	"ui.versionRouting.categoryHint": "Biarkan kosong untuk menggunakan kategori Pemuat turun itu sendiri. Dalam SABnzbd dan NZBGet, cipta kategori di sana dahulu."
 }

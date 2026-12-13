@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}ノミネート",
 	"ui.awards.count": "{award} {n}回",
 	"ui.reviews.rating": "{n}件の評価",
-	"ui.reviews.ratings": "{n}件の評価"
+	"ui.reviews.ratings": "{n}件の評価",
+	"ui.versionRouting.downloader": "ダウンロード方法",
+	"ui.versionRouting.automatic": "自動 (通常の振り分け)",
+	"ui.versionRouting.downloaderHint": "ここで選んだダウンローダーは、ソースで設定したものより優先されます。受け取れない種類のダウンロードは引き続き自動で振り分けられます。",
+	"ui.versionRouting.category": "カテゴリー",
+	"ui.versionRouting.categoryHint": "空欄にするとダウンローダー側のカテゴリーを使います。SABnzbd と NZBGet では、先にそちらでカテゴリーを作成してください。"
 }

@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} નામાંકિત",
 	"ui.awards.count": "{n} {award} પુરસ્કાર",
 	"ui.reviews.rating": "{n} રેટિંગ",
-	"ui.reviews.ratings": "{n} રેટિંગ"
+	"ui.reviews.ratings": "{n} રેટિંગ",
+	"ui.versionRouting.downloader": "આનાથી ડાઉનલોડ કરો",
+	"ui.versionRouting.automatic": "આપમેળે (સામાન્ય રૂટિંગ વાપરો)",
+	"ui.versionRouting.downloaderHint": "અહીં પસંદ કરેલો ડાઉનલોડર સ્રોત પર સેટ કરેલા ડાઉનલોડર કરતાં પહેલાં આવે છે. જે ડાઉનલોડ પ્રકારો તે લઈ શકતો નથી તે હજી પણ આપમેળે મોકલાય છે.",
+	"ui.versionRouting.category": "કેટેગરી",
+	"ui.versionRouting.categoryHint": "ડાઉનલોડરની પોતાની કેટેગરી વાપરવા ખાલી રાખો. SABnzbd અને NZBGet માં પહેલાં ત્યાં કેટેગરી બનાવો."
 }

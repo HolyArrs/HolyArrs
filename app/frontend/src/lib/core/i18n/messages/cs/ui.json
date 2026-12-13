@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Nominace {award}",
 	"ui.awards.count": "{n}× {award}",
 	"ui.reviews.rating": "{n} hodnocení",
-	"ui.reviews.ratings": "{n} hodnocení"
+	"ui.reviews.ratings": "{n} hodnocení",
+	"ui.versionRouting.downloader": "Stahovat přes",
+	"ui.versionRouting.automatic": "Automaticky (běžné směrování)",
+	"ui.versionRouting.downloaderHint": "Stahovač zvolený zde má přednost před tím, který je nastaven u zdroje. Druhy stahování, které nepřijme, se dál směrují automaticky.",
+	"ui.versionRouting.category": "Kategorie",
+	"ui.versionRouting.categoryHint": "Nechte prázdné, chcete-li použít vlastní kategorii stahovače. V SABnzbd a NZBGet nejprve vytvořte kategorii tam."
 }

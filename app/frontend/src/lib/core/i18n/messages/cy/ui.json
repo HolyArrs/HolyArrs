@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "Enwebai {award}",
 	"ui.awards.count": "{n} gwobr {award}",
 	"ui.reviews.rating": "{n} sgôr",
-	"ui.reviews.ratings": "{n} sgôr"
+	"ui.reviews.ratings": "{n} sgôr",
+	"ui.versionRouting.downloader": "Lawrlwytho gyda",
+	"ui.versionRouting.automatic": "Awtomatig (llwybro arferol)",
+	"ui.versionRouting.downloaderHint": "Mae Lawrlwythwr a ddewisir yma yn dod cyn un a osodwyd ar y Ffynhonnell. Mae mathau o lawrlwythiad na all eu cymryd yn dal i gael eu llwybro'n awtomatig.",
+	"ui.versionRouting.category": "Categori",
+	"ui.versionRouting.categoryHint": "Gadewch yn wag i ddefnyddio categori'r Lawrlwythwr ei hun. Yn SABnzbd a NZBGet, crëwch y categori yno yn gyntaf."
 }

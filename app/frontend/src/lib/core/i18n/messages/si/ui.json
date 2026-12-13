@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} නාමයෝජිත",
 	"ui.awards.count": "{award} සම්මාන {n}",
 	"ui.reviews.rating": "ශ්‍රේණිගත කිරීම් {n}",
-	"ui.reviews.ratings": "ශ්‍රේණිගත කිරීම් {n}"
+	"ui.reviews.ratings": "ශ්‍රේණිගත කිරීම් {n}",
+	"ui.versionRouting.downloader": "මෙයින් බාගන්න",
+	"ui.versionRouting.automatic": "ස්වයංක්‍රීය (සාමාන්‍ය මාර්ගගත කිරීම භාවිත කරන්න)",
+	"ui.versionRouting.downloaderHint": "මෙහි තෝරන Downloader එක මූලාශ්‍රයේ සකසා ඇති එකට වඩා ප්‍රමුඛ වේ. එයට ගත නොහැකි බාගැනීම් වර්ග තවමත් ස්වයංක්‍රීයව යවනු ලැබේ.",
+	"ui.versionRouting.category": "කාණ්ඩය",
+	"ui.versionRouting.categoryHint": "Downloader එකේම කාණ්ඩය භාවිත කිරීමට හිස්ව තබන්න. SABnzbd සහ NZBGet හි පළමුව එහි කාණ්ඩය සාදන්න."
 }

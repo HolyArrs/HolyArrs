@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Nie toegelaat nie:",
 	"movies.versions.editionInvalid": "Daardie uitgawe kan nie gebruik word nie. Hou dit kort (letters met aksente en nie-Latynse letters neem meer plek), laat die karakters hierbo weg, en moenie dit met 'n punt eindig nie.",
 	"movies.versions.editionDevice": "{name} is 'n naam wat Windows vir toestelle hou, so dit kan nie gebruik word nie. Tik 'n ander een.",
-	"movies.versions.becomesMain": "{next} word die hoof-Weergawe."
+	"movies.versions.becomesMain": "{next} word die hoof-Weergawe.",
+	"movies.versions.downloads": "Aflaai-instellings",
+	"movies.versions.downloadsFor": "Aflaai-instellings vir {label}",
+	"movies.versions.routingSaved": "Aflaai-instellings gestoor."
 }

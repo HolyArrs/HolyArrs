@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award}-nomineret",
 	"ui.awards.count": "{n} {award}-priser",
 	"ui.reviews.rating": "{n} bedømmelse",
-	"ui.reviews.ratings": "{n} bedømmelser"
+	"ui.reviews.ratings": "{n} bedømmelser",
+	"ui.versionRouting.downloader": "Download med",
+	"ui.versionRouting.automatic": "Automatisk (normal routing)",
+	"ui.versionRouting.downloaderHint": "En Downloader valgt her går forud for den, der er sat på Kilden. Typer af downloads, den ikke kan tage, sendes stadig videre automatisk.",
+	"ui.versionRouting.category": "Kategori",
+	"ui.versionRouting.categoryHint": "Lad feltet stå tomt for at bruge Downloaderens egen kategori. I SABnzbd og NZBGet skal du først oprette kategorien der."
 }

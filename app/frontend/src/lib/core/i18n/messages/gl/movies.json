@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Non permitidos:",
 	"movies.versions.editionInvalid": "Esa edición non se pode usar. Faina curta (as letras con acento e non latinas ocupan máis), non uses os caracteres de arriba e non a remates cun punto.",
 	"movies.versions.editionDevice": "{name} é un nome que Windows reserva para dispositivos, así que non se pode usar. Escribe outro.",
-	"movies.versions.becomesMain": "{next} pasa a ser a Versión principal."
+	"movies.versions.becomesMain": "{next} pasa a ser a Versión principal.",
+	"movies.versions.downloads": "Axustes de descarga",
+	"movies.versions.downloadsFor": "Axustes de descarga para {label}",
+	"movies.versions.routingSaved": "Gardáronse os axustes de descarga."
 }

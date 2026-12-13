@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "የ{award} እጩ",
 	"ui.awards.count": "{n} {award} ሽልማቶች",
 	"ui.reviews.rating": "{n} ደረጃ",
-	"ui.reviews.ratings": "{n} ደረጃዎች"
+	"ui.reviews.ratings": "{n} ደረጃዎች",
+	"ui.versionRouting.downloader": "በዚህ አውርድ",
+	"ui.versionRouting.automatic": "ራስ-ሰር (መደበኛ አቅጣጫ)",
+	"ui.versionRouting.downloaderHint": "እዚህ የተመረጠ አውራጅ በምንጩ ላይ ከተዘጋጀው ይቀድማል። ሊቀበላቸው የማይችላቸው የማውረድ አይነቶች አሁንም በራስ-ሰር ይላካሉ።",
+	"ui.versionRouting.category": "ምድብ",
+	"ui.versionRouting.categoryHint": "የአውራጁን የራሱን ምድብ ለመጠቀም ባዶ ይተዉት። በSABnzbd እና NZBGet ውስጥ መጀመሪያ ምድቡን እዚያ ይፍጠሩ።"
 }

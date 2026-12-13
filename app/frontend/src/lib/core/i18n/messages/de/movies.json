@@ -44,5 +44,8 @@
 	"movies.versions.editionChars": "Nicht erlaubt:",
 	"movies.versions.editionInvalid": "Diese Edition kann nicht verwendet werden. Halte sie kurz (Buchstaben mit Akzent und nicht lateinische Buchstaben brauchen mehr Platz), lass die oben genannten Zeichen weg und beende sie nicht mit einem Punkt.",
 	"movies.versions.editionDevice": "Windows reserviert den Namen {name} für Geräte, deshalb kann er nicht verwendet werden. Gib einen anderen ein.",
-	"movies.versions.becomesMain": "{next} wird zur Hauptvariante."
+	"movies.versions.becomesMain": "{next} wird zur Hauptvariante.",
+	"movies.versions.downloads": "Download-Einstellungen",
+	"movies.versions.downloadsFor": "Download-Einstellungen für {label}",
+	"movies.versions.routingSaved": "Download-Einstellungen gespeichert."
 }

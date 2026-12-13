@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "نامزد {award}",
 	"ui.awards.count": "{n} جایزهٔ {award}",
 	"ui.reviews.rating": "{n} امتیاز",
-	"ui.reviews.ratings": "{n} امتیاز"
+	"ui.reviews.ratings": "{n} امتیاز",
+	"ui.versionRouting.downloader": "دانلود با",
+	"ui.versionRouting.automatic": "خودکار (مسیریابی معمول)",
+	"ui.versionRouting.downloaderHint": "دانلودری که اینجا انتخاب شود بر دانلودر تنظیم‌شده در منبع اولویت دارد. نوع‌هایی از دانلود که نمی‌تواند بپذیرد همچنان خودکار هدایت می‌شوند.",
+	"ui.versionRouting.category": "دسته‌بندی",
+	"ui.versionRouting.categoryHint": "برای استفاده از دسته‌بندی خود دانلودر خالی بگذارید. در SABnzbd و NZBGet ابتدا دسته‌بندی را همان‌جا بسازید."
 }

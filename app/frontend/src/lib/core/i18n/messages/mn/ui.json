@@ -241,5 +241,10 @@
 	"ui.awards.nominee": "{award} нэр дэвшигч",
 	"ui.awards.count": "{n} {award} шагнал",
 	"ui.reviews.rating": "{n} үнэлгээ",
-	"ui.reviews.ratings": "{n} үнэлгээ"
+	"ui.reviews.ratings": "{n} үнэлгээ",
+	"ui.versionRouting.downloader": "Үүгээр татах",
+	"ui.versionRouting.automatic": "Автомат (энгийн чиглүүлэлт)",
+	"ui.versionRouting.downloaderHint": "Энд сонгосон Татагч нь Эх сурвалж дээр тохируулсанаас түрүүлнэ. Түүний хүлээж авч чадахгүй татан авалтын төрлүүд автоматаар чиглүүлэгдсээр байна.",
+	"ui.versionRouting.category": "Ангилал",
+	"ui.versionRouting.categoryHint": "Татагчийн өөрийн ангиллыг ашиглахын тулд хоосон үлдээнэ үү. SABnzbd болон NZBGet дээр эхлээд тэнд ангиллаа үүсгэнэ үү."
 }
