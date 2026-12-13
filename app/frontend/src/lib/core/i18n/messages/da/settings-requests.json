@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Tilbydes, når en 4K-kvalitet er sat op ovenfor",
 	"settings.requests.approvals": "Godkendelser",
 	"settings.requests.autoApprove": "Godkend anmodninger automatisk",
-	"settings.requests.autoApproveNote": "Fra = deres anmodninger venter på dig. Titler fra Plex-watchlisten følger samme kontakt.",
+	"settings.requests.autoApproveKinds": "Fra = de anmodninger venter på dig. Musik følger Film. Titler fra Plex-watchlisten følger de samme kontakter.",
 	"settings.requests.ownerTag": "Ejer",
 	"settings.requests.choiceAdd": "Tilføj en kvalitet",
 	"settings.requests.choiceNew": "Ny kvalitet",

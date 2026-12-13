@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "शीर्षकांची विनंती करा",
 	"settings.users.permAsk4k": "4K ची विनंती करा",
-	"settings.users.permAuto": "विनंत्या थांबल्याशिवाय मंजूर",
+	"settings.users.permAutoMovies": "चित्रपट विनंत्या थांबल्याशिवाय मंजूर",
+	"settings.users.permAutoShows": "मालिका विनंत्या थांबल्याशिवाय मंजूर",
 	"settings.users.permApprove": "विनंत्या मंजूर किंवा नाकारा",
 	"settings.users.permLibrary": "लायब्ररी चालवा",
 	"settings.users.permSettings": "सेटिंग्ज बदला",

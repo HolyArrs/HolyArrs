@@ -411,7 +411,7 @@ func personOf(id int64, name, role, perms, maxRating string) *Person {
 	if !has("ask") {
 		return nil
 	}
-	p := &Person{UserID: id, Name: name, AutoApprove: has("auto_approve"), AutoApproveFourK: has("auto_approve_four_k"), NoFourK: !has("ask_four_k"), NoLimit: has("approve"), Owner: role == "owner"}
+	p := &Person{UserID: id, Name: name, AutoApprove: has("auto_approve"), AutoApproveShows: has("auto_approve_shows"), AutoApproveFourK: has("auto_approve_four_k"), NoFourK: !has("ask_four_k"), NoLimit: has("approve"), Owner: role == "owner"}
 	if role == "member" {
 		p.MaxRating = maxRating
 	}

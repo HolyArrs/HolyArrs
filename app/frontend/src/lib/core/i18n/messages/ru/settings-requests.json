@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Станет доступно, когда выше будет задано качество 4K",
 	"settings.requests.approvals": "Одобрение",
 	"settings.requests.autoApprove": "Одобрять запросы автоматически",
-	"settings.requests.autoApproveNote": "Выкл. = их запросы ждут вас. Названия из списка Plex подчиняются тому же переключателю.",
+	"settings.requests.autoApproveKinds": "Выкл. = такие запросы ждут вас. Музыка подчиняется переключателю «Фильмы». Названия из списка Plex подчиняются тем же переключателям.",
 	"settings.requests.ownerTag": "Владелец",
 	"settings.requests.choiceAdd": "Добавить качество",
 	"settings.requests.choiceNew": "Новое качество",

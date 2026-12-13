@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "ផ្តល់ជូនពេលគុណភាព 4K ត្រូវបានរៀបចំខាងលើ",
 	"settings.requests.approvals": "ការអនុម័ត",
 	"settings.requests.autoApprove": "អនុម័តសំណើដោយស្វ័យប្រវត្តិ",
-	"settings.requests.autoApproveNote": "បិទ = សំណើរបស់ពួកគេរង់ចាំអ្នក។ ចំណងជើងក្នុងបញ្ជីចង់មើល Plex ធ្វើតាមកុងតាក់ដូចគ្នា។",
+	"settings.requests.autoApproveKinds": "បិទ = សំណើទាំងនោះរង់ចាំអ្នក។ តន្ត្រីធ្វើតាម ភាពយន្ត។ ចំណងជើងក្នុងបញ្ជីចង់មើល Plex ធ្វើតាមកុងតាក់ដូចគ្នា។",
 	"settings.requests.ownerTag": "ម្ចាស់",
 	"settings.requests.choiceAdd": "បន្ថែមគុណភាព",
 	"settings.requests.choiceNew": "គុណភាពថ្មី",

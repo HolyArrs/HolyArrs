@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Başlıq istəmək",
 	"settings.users.permAsk4k": "4K istəmək",
-	"settings.users.permAuto": "İstəklər gözləmədən təsdiqlənir",
+	"settings.users.permAutoMovies": "Film istəkləri gözləmədən təsdiqlənir",
+	"settings.users.permAutoShows": "Serial istəkləri gözləmədən təsdiqlənir",
 	"settings.users.permApprove": "İstəkləri təsdiqləmək və ya rədd etmək",
 	"settings.users.permLibrary": "Kitabxananı idarə etmək",
 	"settings.users.permSettings": "Ayarları dəyişmək",

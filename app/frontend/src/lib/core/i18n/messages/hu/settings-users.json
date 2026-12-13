@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Címek kérése",
 	"settings.users.permAsk4k": "4K kérése",
-	"settings.users.permAuto": "Várakozás nélkül jóváhagyott kérések",
+	"settings.users.permAutoMovies": "Várakozás nélkül jóváhagyott filmkérések",
+	"settings.users.permAutoShows": "Várakozás nélkül jóváhagyott sorozatkérések",
 	"settings.users.permApprove": "Kérések jóváhagyása vagy elvetése",
 	"settings.users.permLibrary": "A Médiatár kezelése",
 	"settings.users.permSettings": "Beállítások módosítása",

@@ -44,7 +44,7 @@ A title counts as anime when its page says so. A folder the approver picks wins 
 
 ### Approvals
 
-**Approve requests automatically** has one switch per person, the owner included. Off means that person's requests wait for an approver. Titles from a Plex watchlist follow the switch of the account they came in through, so with the owner's switch off, the owner's watchlist titles wait too. The owner starts on; everyone else keeps their own setting from **Users**.
+**Approve requests automatically** has a **Movies** and a **Shows** switch per person, the owner included. Off means that person's requests of that kind wait for an approver. Music requests follow **Movies**. Titles from a Plex watchlist follow the switches of the account they came in through, so with the owner's switches off, the owner's watchlist titles wait too. The owner starts on; everyone else keeps their own setting from **Users**.
 
 ### What people can ask for
 

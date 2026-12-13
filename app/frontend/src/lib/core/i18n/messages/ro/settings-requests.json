@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Oferit după ce mai sus e setată o calitate 4K",
 	"settings.requests.approvals": "Aprobări",
 	"settings.requests.autoApprove": "Aprobă cererile automat",
-	"settings.requests.autoApproveNote": "Oprit = cererile lor te așteaptă. Titlurile din lista Plex urmează același comutator.",
+	"settings.requests.autoApproveKinds": "Oprit = cererile respective te așteaptă. Muzica urmează comutatorul Filme. Titlurile din lista Plex urmează aceleași comutatoare.",
 	"settings.requests.ownerTag": "Proprietar",
 	"settings.requests.choiceAdd": "Adaugă o calitate",
 	"settings.requests.choiceNew": "Calitate nouă",

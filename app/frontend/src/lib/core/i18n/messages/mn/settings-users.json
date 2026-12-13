@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Гарчиг хүсэх",
 	"settings.users.permAsk4k": "4K хүсэх",
-	"settings.users.permAuto": "Хүсэлт хүлээлгүй батлагдана",
+	"settings.users.permAutoMovies": "Киноны хүсэлт хүлээлгүй батлагдана",
+	"settings.users.permAutoShows": "Цувралын хүсэлт хүлээлгүй батлагдана",
 	"settings.users.permApprove": "Хүсэлт батлах эсвэл татгалзах",
 	"settings.users.permLibrary": "Санг удирдах",
 	"settings.users.permSettings": "Тохиргоо өөрчлөх",

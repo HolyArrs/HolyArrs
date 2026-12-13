@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "在上方設定 4K 畫質後才會提供",
 	"settings.requests.approvals": "審核",
 	"settings.requests.autoApprove": "自動核准請求",
-	"settings.requests.autoApproveNote": "關閉 = 其請求需等待你核准。Plex 觀看清單中的作品也遵循同一開關。",
+	"settings.requests.autoApproveKinds": "關閉 = 這類請求需等待你核准。音樂依循「電影」開關。Plex 觀看清單中的作品也依循相同的開關。",
 	"settings.requests.ownerTag": "擁有者",
 	"settings.requests.choiceAdd": "新增畫質",
 	"settings.requests.choiceNew": "新畫質",

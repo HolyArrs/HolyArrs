@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "وقتی کیفیت 4K در بالا تنظیم شود ارائه می‌شود",
 	"settings.requests.approvals": "تأییدها",
 	"settings.requests.autoApprove": "تأیید خودکار درخواست‌ها",
-	"settings.requests.autoApproveNote": "خاموش = درخواست‌هایشان منتظر شما می‌مانند. عنوان‌های فهرست تماشای Plex از همین کلید پیروی می‌کنند.",
+	"settings.requests.autoApproveKinds": "خاموش = آن درخواست‌ها منتظر شما می‌مانند. موسیقی از فیلم‌ها پیروی می‌کند. عنوان‌های فهرست تماشای Plex از همین کلیدها پیروی می‌کنند.",
 	"settings.requests.ownerTag": "مالک",
 	"settings.requests.choiceAdd": "افزودن کیفیت",
 	"settings.requests.choiceNew": "کیفیت تازه",

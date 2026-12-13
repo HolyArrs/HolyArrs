@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "वर 4K गुणवत्ता सेट झाल्यावर दिली जाते",
 	"settings.requests.approvals": "मंजुरी",
 	"settings.requests.autoApprove": "विनंत्या आपोआप मंजूर करा",
-	"settings.requests.autoApproveNote": "बंद = त्यांच्या विनंत्या तुमची वाट पाहतात. Plex वॉचलिस्ट शीर्षके याच स्विचचे पालन करतात.",
+	"settings.requests.autoApproveKinds": "बंद = त्या विनंत्या तुमची वाट पाहतात. संगीत चित्रपट चे पालन करते. Plex वॉचलिस्ट शीर्षके याच स्विचचे पालन करतात.",
 	"settings.requests.ownerTag": "मालक",
 	"settings.requests.choiceAdd": "गुणवत्ता जोडा",
 	"settings.requests.choiceNew": "नवीन गुणवत्ता",

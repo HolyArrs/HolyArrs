@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "పైన 4K నాణ్యత సెటప్ చేశాక అందుబాటులోకి వస్తుంది",
 	"settings.requests.approvals": "ఆమోదాలు",
 	"settings.requests.autoApprove": "అభ్యర్థనలను ఆటోమేటిక్‌గా ఆమోదించండి",
-	"settings.requests.autoApproveNote": "ఆఫ్ = వారి అభ్యర్థనలు మీ కోసం వేచి ఉంటాయి. Plex వాచ్‌లిస్ట్ టైటిల్‌లు కూడా ఇదే స్విచ్‌ను అనుసరిస్తాయి.",
+	"settings.requests.autoApproveKinds": "ఆఫ్ = ఆ అభ్యర్థనలు మీ కోసం వేచి ఉంటాయి. సంగీతం సినిమాలును అనుసరిస్తుంది. Plex వాచ్‌లిస్ట్ టైటిల్‌లు కూడా ఇవే స్విచ్‌లను అనుసరిస్తాయి.",
 	"settings.requests.ownerTag": "యజమాని",
 	"settings.requests.choiceAdd": "నాణ్యత జోడించు",
 	"settings.requests.choiceNew": "కొత్త నాణ్యత",

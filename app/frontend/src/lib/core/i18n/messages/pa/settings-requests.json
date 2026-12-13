@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "ਉੱਪਰ 4K ਕੁਆਲਿਟੀ ਸੈੱਟ ਹੋਣ 'ਤੇ ਮਿਲਦਾ ਹੈ",
 	"settings.requests.approvals": "ਮਨਜ਼ੂਰੀਆਂ",
 	"settings.requests.autoApprove": "ਬੇਨਤੀਆਂ ਆਪੇ ਮਨਜ਼ੂਰ ਕਰੋ",
-	"settings.requests.autoApproveNote": "ਬੰਦ = ਉਨ੍ਹਾਂ ਦੀਆਂ ਬੇਨਤੀਆਂ ਤੁਹਾਡੀ ਉਡੀਕ ਕਰਦੀਆਂ ਹਨ। Plex ਵਾਚਲਿਸਟ ਦੇ ਸਿਰਲੇਖ ਵੀ ਇਸੇ ਸਵਿੱਚ ਮੁਤਾਬਕ ਚੱਲਦੇ ਹਨ।",
+	"settings.requests.autoApproveKinds": "ਬੰਦ = ਉਹ ਬੇਨਤੀਆਂ ਤੁਹਾਡੀ ਉਡੀਕ ਕਰਦੀਆਂ ਹਨ। ਸੰਗੀਤ ਫ਼ਿਲਮਾਂ ਮੁਤਾਬਕ ਚੱਲਦਾ ਹੈ। Plex ਵਾਚਲਿਸਟ ਦੇ ਸਿਰਲੇਖ ਵੀ ਇਨ੍ਹਾਂ ਸਵਿੱਚਾਂ ਮੁਤਾਬਕ ਚੱਲਦੇ ਹਨ।",
 	"settings.requests.ownerTag": "ਮਾਲਕ",
 	"settings.requests.choiceAdd": "ਕੁਆਲਿਟੀ ਜੋੜੋ",
 	"settings.requests.choiceNew": "ਨਵੀਂ ਕੁਆਲਿਟੀ",

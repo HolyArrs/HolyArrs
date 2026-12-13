@@ -1548,6 +1548,7 @@ owner
 owner_active
 owner_api_key
 owner_auto_approve
+owner_auto_approve_shows
 owner_hosts
 owner_id
 owner_limits

@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ಶೀರ್ಷಿಕೆಗಳನ್ನು ವಿನಂತಿಸಿ",
 	"settings.users.permAsk4k": "4K ವಿನಂತಿಸಿ",
-	"settings.users.permAuto": "ಕಾಯದೆ ಅನುಮೋದಿಸುವ ವಿನಂತಿಗಳು",
+	"settings.users.permAutoMovies": "ಕಾಯದೆ ಅನುಮೋದಿಸುವ ಚಲನಚಿತ್ರ ವಿನಂತಿಗಳು",
+	"settings.users.permAutoShows": "ಕಾಯದೆ ಅನುಮೋದಿಸುವ ಸರಣಿ ವಿನಂತಿಗಳು",
 	"settings.users.permApprove": "ವಿನಂತಿಗಳನ್ನು ಅನುಮೋದಿಸಿ ಅಥವಾ ತಿರಸ್ಕರಿಸಿ",
 	"settings.users.permLibrary": "ಲೈಬ್ರರಿ ನಡೆಸಿ",
 	"settings.users.permSettings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಬದಲಿಸಿ",

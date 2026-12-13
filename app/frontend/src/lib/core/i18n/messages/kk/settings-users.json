@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Атауларды сұрау",
 	"settings.users.permAsk4k": "4K сұрау",
-	"settings.users.permAuto": "Сұраулар күтусіз мақұлданады",
+	"settings.users.permAutoMovies": "Фильм сұраулары күтусіз мақұлданады",
+	"settings.users.permAutoShows": "Сериал сұраулары күтусіз мақұлданады",
 	"settings.users.permApprove": "Сұрауларды мақұлдау не қабылдамау",
 	"settings.users.permLibrary": "Кітапхананы басқару",
 	"settings.users.permSettings": "Баптауларды өзгерту",

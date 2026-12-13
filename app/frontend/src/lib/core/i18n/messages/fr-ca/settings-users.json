@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Demander des titres",
 	"settings.users.permAsk4k": "Demander en 4K",
-	"settings.users.permAuto": "Demandes approuvées sans attente",
+	"settings.users.permAutoMovies": "Demandes de films approuvées sans attente",
+	"settings.users.permAutoShows": "Demandes de séries approuvées sans attente",
 	"settings.users.permApprove": "Approuver ou refuser les demandes",
 	"settings.users.permLibrary": "Gérer la bibliothèque",
 	"settings.users.permSettings": "Modifier les réglages",

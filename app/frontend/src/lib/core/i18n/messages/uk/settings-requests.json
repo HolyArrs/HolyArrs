@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Стане доступним, коли вище буде задано якість 4K",
 	"settings.requests.approvals": "Схвалення",
 	"settings.requests.autoApprove": "Схвалювати запити автоматично",
-	"settings.requests.autoApproveNote": "Вимк. = їхні запити чекають на вас. Назви зі списку Plex підкоряються тому ж перемикачу.",
+	"settings.requests.autoApproveKinds": "Вимк. = такі запити чекають на вас. Музика підкоряється перемикачу «Фільми». Назви зі списку Plex підкоряються тим самим перемикачам.",
 	"settings.requests.ownerTag": "Власник",
 	"settings.requests.choiceAdd": "Додати якість",
 	"settings.requests.choiceNew": "Нова якість",
