@@ -162,7 +162,7 @@ export { pickId } from './library.ts';
 export { pickLine } from './import-files.ts';
 export { posterStatus } from './library.ts';
 export { progressOf } from './table.ts';
-export { qualityBadges } from './title-page.ts';
+export { fileDetails, qualityBadges } from './title-page.ts';
 export { refreshParts } from './parts.svelte.ts';
 export { releaseDate } from './table.ts';
 export { readImportView } from './import-view.ts';

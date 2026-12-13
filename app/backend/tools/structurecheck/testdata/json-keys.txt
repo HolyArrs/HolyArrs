@@ -31,6 +31,7 @@ Locations
 MarkStatus
 MaxParentalRating
 MediaContainer
+MediaInfo
 Metadata
 Metascore
 MinPostTime
@@ -47,6 +48,7 @@ Policy
 ProductName
 Progress
 ProviderIds
+Quality
 Ratings
 RemainingSizeHi
 RemainingSizeLo
@@ -706,6 +708,7 @@ errorMessage
 error_kind
 error_string
 errors
+est_bitrate
 estimatedCompletionTime
 eta
 event
@@ -2046,6 +2049,7 @@ show
 show_anime_library_folder_id
 show_colon
 show_days
+show_files
 show_folder_id
 show_folder_pattern
 show_folders

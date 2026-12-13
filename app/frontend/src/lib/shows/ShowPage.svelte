@@ -137,7 +137,7 @@
 	const curSeason = $derived(show?.seasons.find((x) => x.number === cur));
 	const statusWord = (s: string): string => ({ running: t('shows.page.running'), ended: t('shows.page.ended'), announced: t('shows.page.announced') })[s] ?? s;
 	const heroMeta = $derived([title.year ? String(title.year) : '', show?.seasons.length ? t(show.seasons.length === 1 ? 'shows.page.seasonCountOne' : 'shows.page.seasonCountOther', { n: show.seasons.length }) : '', show?.network ?? '', show ? statusWord(show.status) : '', ...(title.genres?.length ? title.genres : (rich?.genres ?? [])).slice(0, 2)].filter(Boolean));
-	const heroBadges = $derived(qualityBadges(title.slots.map((s) => s.file)));
+	const heroBadges = $derived(qualityBadges(title.show_files ?? []));
 	const nextWords = $derived(show?.next_air_date ? date(show.next_air_date) : '');
 	const heroKind = $derived(show?.missing ? 'missing' : show?.in_library ? 'in_library' : show?.not_out_yet ? 'coming_soon' : 'missing');
 	// Staff also see how many episodes are missing.

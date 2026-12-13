@@ -473,6 +473,7 @@
 	"mediafiles.releaseSheet.sendFailed": "Couldn't send to Downloader",
 	"mediafiles.releaseSheet.neverPickedTitle": "Never picked for this title",
 	"mediafiles.releaseSheet.turnDownFailed": "Couldn't turn down Release",
+	"mediafiles.releaseSheet.estimate": "≈ {bitrate} (estimate)",
 	"mediafiles.releaseSheet.minutes": "{n}m",
 	"mediafiles.releaseSheet.hours": "{n}h",
 	"mediafiles.releaseSheet.days": "{n} days",
