@@ -51,6 +51,10 @@ func TestDownloadClients(t *testing.T) {
 			s.field("apiKey") != maskedKey || s.field("password") != "" || s.field(name) != cat {
 			t.Fatalf("%s sabnzbd: %s", side, b)
 		}
+		if !strings.Contains(string(b), `"implementationName":"SABnzbd"`) || !strings.Contains(string(b), `"implementationName":"qBittorrent"`) ||
+			!strings.Contains(string(b), `"privacy":"apiKey"`) || strings.Contains(string(b), "sealed") {
+			t.Fatalf("%s names or privacy: %s", side, b)
+		}
 		if q.Enable || q.field("port") != 443.0 || q.field("useSsl") != true || q.field("username") != "admin" ||
 			q.field("password") != maskedKey || q.field("apiKey") != "" {
 			t.Fatalf("%s qbittorrent: %s", side, b)
@@ -61,5 +65,32 @@ func TestDownloadClients(t *testing.T) {
 	}
 	if code, b := r.get("downloadclient/" + itoa(gone)); code != 404 {
 		t.Fatalf("removed: %d %s", code, b)
+	}
+}
+
+// A sign-in or key written into the address never shows, and an address
+// saved without a scheme still lists.
+func TestDownloadClientsHideAddressSecrets(t *testing.T) {
+	r := newPinRig(t)
+	add := `INSERT INTO downloaders (created_at, created_by, updated_at, updated_by, name, adapter, protocol, url, username, state, removed) VALUES (?, '{}', ?, '{}', ?, ?, ?, ?, '', 'ok', 0)`
+	r.exec(add, pinStamp, pinStamp, "nzb", "nzbget", "usenet", "http://u:topsecret@nzb:6789/web?apikey=zzkey#frag")
+	r.exec(add, pinStamp, pinStamp, "del", "deluge", "torrent", "deluge:8112")
+	for side, b := range r.both("downloadclient") {
+		var got []shownClient
+		if err := json.Unmarshal(b, &got); err != nil || len(got) != 2 {
+			t.Fatalf("%s: %v %s", side, err, b)
+		}
+		for _, leak := range []string{"topsecret", "zzkey", "frag", "u:"} {
+			if strings.Contains(string(b), leak) {
+				t.Fatalf("%s leaks %q: %s", side, leak, b)
+			}
+		}
+		d, n := got[0], got[1]
+		if d.Implementation != "Deluge" {
+			d, n = n, d
+		}
+		if d.field("host") != "deluge" || d.field("port") != 8112.0 || n.field("host") != "nzb" || n.field("urlBase") != "web" {
+			t.Fatalf("%s: %s", side, b)
+		}
 	}
 }

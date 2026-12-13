@@ -15,20 +15,26 @@ import (
 // download clients. Read only. A password or key is never read from the
 // vault: a set one shows masked.
 
-// clientKinds maps a built-in adapter to the old apps' name for it.
-// Plugin downloaders have none and are left out.
-var clientKinds = map[string]string{
-	"qbittorrent": "QBittorrent", "sabnzbd": "Sabnzbd", "transmission": "Transmission",
-	"deluge": "Deluge", "nzbget": "Nzbget", "rtorrent": "RTorrent", "aria2": "Aria2",
+// clientKinds maps a built-in adapter to the old apps' implementation
+// and display names. Plugin downloaders have none and are left out.
+var clientKinds = map[string][2]string{
+	"qbittorrent": {"QBittorrent", "qBittorrent"}, "sabnzbd": {"Sabnzbd", "SABnzbd"},
+	"transmission": {"Transmission", "Transmission"}, "deluge": {"Deluge", "Deluge"},
+	"nzbget": {"Nzbget", "NZBGet"}, "rtorrent": {"RTorrent", "rTorrent"}, "aria2": {"Aria2", "Aria2"},
 }
 
 func (h *handler) downloadClientOf(d domain.Downloader) (map[string]any, bool) {
-	impl, ok := clientKinds[d.Adapter]
+	names, ok := clientKinds[d.Adapter]
 	if !ok {
 		return nil, false
 	}
+	impl := names[0]
+	// An address saved without a scheme still lists, as plain http.
 	u, err := url.Parse(d.URL)
-	if err != nil {
+	if err != nil || u.Host == "" {
+		u, err = url.Parse("http://" + d.URL)
+	}
+	if err != nil || u.Host == "" {
 		return nil, false
 	}
 	ssl := u.Scheme == "https"
@@ -54,22 +60,27 @@ func (h *handler) downloadClientOf(d domain.Downloader) (map[string]any, bool) {
 		catName, kind = "tvCategory", "show"
 	}
 	var fields []map[string]any
-	field := func(name string, v any) {
-		fields = append(fields, map[string]any{"order": len(fields), "name": name, "value": v})
+	// privacy marks the fields the old apps mask, so tools know to ask.
+	field := func(name string, v any, privacy ...string) {
+		f := map[string]any{"order": len(fields), "name": name, "value": v}
+		if len(privacy) > 0 {
+			f["privacy"] = privacy[0]
+		}
+		fields = append(fields, f)
 	}
 	field("host", u.Hostname())
 	field("port", port)
 	field("useSsl", ssl)
 	field("urlBase", strings.Trim(u.Path, "/"))
-	field("apiKey", key)
-	field("username", d.Username)
-	field("password", password)
+	field("apiKey", key, "apiKey")
+	field("username", d.Username, "userName")
+	field("password", password, "password")
 	field(catName, d.CategoryFor(kind))
 	return map[string]any{
 		"id": d.ID, "name": d.Name, "enable": d.State != "disabled",
 		"protocol": d.Protocol, "priority": max(d.Priority, 1),
 		"removeCompletedDownloads": d.AfterImport == "remove", "removeFailedDownloads": true,
-		"implementation": impl, "implementationName": impl, "configContract": impl + "Settings",
+		"implementation": impl, "implementationName": names[1], "configContract": impl + "Settings",
 		"fields": fields, "tags": []any{},
 	}, true
 }
