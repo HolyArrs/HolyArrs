@@ -183,9 +183,11 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 	}
 	if len(langs) == 0 && (p.Has("dual") || p.Has("multi")) {
 		// DUAL / MULTi with no language word: more than one audio language,
-		// so not the original language alone; import reads the audio. With the
-		// original turned off and not wanted, nothing here confirms a wanted language.
-		if o := t.OriginalLanguage; o != "" && !rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && !containsLanguage(rules.Language.Wanted, o) {
+		// so not the original language alone; import reads the audio. A bare
+		// MULTi can hold any mix: with the original turned off and not wanted
+		// (or unknown), nothing confirms a wanted language (#1789). Bare DUAL
+		// stays a warning: it is the original plus English (#797).
+		if o := t.OriginalLanguage; p.Has("multi") && !rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && (o == "" || !containsLanguage(rules.Language.Wanted, o)) {
 			v.add("hard", "language", "fail", "dual or multi audio with no language named; no wanted language confirmed", 0)
 			return
 		}

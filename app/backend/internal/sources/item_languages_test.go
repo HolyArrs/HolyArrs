@@ -3,8 +3,10 @@ package sources
 import (
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 func TestParseItemsReadsSourceLanguages(t *testing.T) {
@@ -70,5 +72,31 @@ func TestListedMultiIsKnown(t *testing.T) {
 	}
 	if p := parseItem(Item{Title: name, Languages: []string{"en"}}, releasename.Hints{}); p.Has("multi_known") {
 		t.Errorf("one language does not describe a MULTi: %v", p.Flags)
+	}
+}
+
+// The reporter's cases (#1789): German wanted, original (English) off.
+// Listed audio decides a MULTi; subtitles never count; no audio info is no match.
+func TestIssue1789Cases(t *testing.T) {
+	title := mediafiles.TitleRef{ID: 1, Name: "Dune", Year: 2021, Kind: "movie", OriginalLanguage: "en"}
+	rules := mediafiles.GoodEveryday()
+	rules.Language = mediafiles.LanguageRule{Wanted: []string{"de"}}
+	out := time.Now().Add(-48 * time.Hour)
+	for _, c := range []struct {
+		lang string
+		ok   bool
+	}{
+		{"German, English", true},
+		{"English / Spanish", false},
+		{"English (Subs: German)", false},
+		{"", false},
+	} {
+		it := Item{Title: "Dune.2021.MULTi.1080p.WEB-DL.x264-GRP", Languages: addLanguages(nil, c.lang)}
+		p := parseItem(it, releasename.Hints{})
+		v := mediafiles.Judge(mediafiles.ReleaseFacts{Name: it.Title, Parse: p, Size: 4 << 30, PublishedAt: out},
+			mediafiles.SlotSet{Match: mediafiles.Match{Title: &title, Conf: releasename.Sure, Detail: "t"}, SlotIDs: []int64{1}, RuntimeMinutes: 155, Out: true, OutSince: &out}, rules)
+		if (v.Outcome != "refused") != c.ok {
+			t.Errorf("%q: %s %+v", c.lang, v.Outcome, v.Reasons)
+		}
 	}
 }
