@@ -21,7 +21,7 @@ HolyArrs can download each trailer and keep it with your files, so Plex, Jellyfi
 
 1. Open **Settings > Library folders**.
 2. In the **Trailer files** card, switch on **Movies**, **Shows** or both.
-3. Pick the **Picture quality** (1080p or 720p) and the **Audio language**.
+3. Pick the **Picture quality** (4K, 1080p or 720p; 4K trailers are AV1 and much bigger, and a trailer with no 4K copy is saved in 1080p) and the **Audio language**.
 
 | Title | Where the file goes |
 |---|---|

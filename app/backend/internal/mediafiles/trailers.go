@@ -38,7 +38,7 @@ const (
 type TrailerSettings struct {
 	Movies bool `json:"movies"`
 	Shows  bool `json:"shows"`
-	// Quality is the largest picture: 720 or 1080.
+	// Quality is the largest picture: 720, 1080 or 2160 (4K).
 	Quality int `json:"quality"`
 	// Language is the sound's two-letter language, "" for each title's
 	// original language.
@@ -64,8 +64,11 @@ type SavedTrailers struct {
 func ReadTrailerSettings(ctx context.Context, st *database.Store) TrailerSettings {
 	get := func(key, def string) string { return database.SettingOr(ctx, st.Read(), trailerGroup, key, def) }
 	s := TrailerSettings{Movies: get("trailers_movies", "") == "on", Shows: get("trailers_shows", "") == "on", Quality: 1080, Language: get("trailers_language", "")}
-	if get("trailers_quality", "") == "720" {
+	switch get("trailers_quality", "") {
+	case "720":
 		s.Quality = 720
+	case "2160":
+		s.Quality = 2160
 	}
 	return s
 }
@@ -74,8 +77,8 @@ var trailerLanguage = regexp.MustCompile(`^([a-z]{2})?$`)
 
 // SaveTrailerSettings stores the settings.
 func SaveTrailerSettings(ctx context.Context, st *database.Store, s TrailerSettings, by database.Actor) error {
-	if s.Quality != 720 && s.Quality != 1080 {
-		return errors.New("quality must be 720 or 1080")
+	if s.Quality != 720 && s.Quality != 1080 && s.Quality != 2160 {
+		return errors.New("quality must be 720, 1080 or 2160")
 	}
 	if !trailerLanguage.MatchString(s.Language) {
 		return errors.New("language must be a two-letter code or empty")
