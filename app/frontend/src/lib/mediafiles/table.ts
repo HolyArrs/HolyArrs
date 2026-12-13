@@ -9,7 +9,7 @@ export type LibKind = 'movie' | 'show' | 'artist';
 
 export type ColumnId =
 	| 'status' | 'network' | 'rules' | 'next' | 'last' | 'seasons' | 'episodes' | 'added' | 'year' | 'size' | 'genres' | 'rating' | 'score' | 'path'
-	| 'release' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'showstate' | 'activity' | 'codec' | 'audio';
+	| 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'showstate' | 'activity' | 'codec' | 'audio';
 
 export interface Column {
 	id: ColumnId;
@@ -96,8 +96,11 @@ for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'pro
 export const columnSort: Partial<Record<ColumnId, SortKey>> = {
 	status: 'status',
 	year: 'year', added: 'added', size: 'size', next: 'next', last: 'last', episodes: 'progress', tracks: 'progress',
-	release: 'release', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
+	release: 'release', cinema: 'cinema', digital: 'digital', physical: 'physical', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
 };
+
+// Sorts whose own column joins the view right after the status while they are picked.
+const sortShowsColumn: SortKey[] = ['score', 'cinema', 'digital', 'physical'];
 
 export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false, length: false };
 
@@ -149,6 +152,9 @@ export function columnsFor(kind: LibKind): Column[] {
 		col('added', '104px', true, true),
 		col('year', '64px', true, true),
 		col('runtime', '84px', false, true),
+		col('cinema', '118px', false, true),
+		col('digital', '118px', false, true),
+		col('physical', '118px', false, true),
 		col('rating', '88px', false),
 		col('score', '84px', false, true),
 		col('series', '160px', false),
@@ -162,11 +168,11 @@ export function columnsFor(kind: LibKind): Column[] {
 	];
 }
 
-// The columns that are on; while sorting by score its column shows right after the status, for this view only.
+// The columns that are on; while sorting by score or a release date its column shows right after the status, for this view only.
 export function chosenColumns(cols: Column[], key: SortKey): Column[] {
-	const on = cols.filter((c) => c.on && !(key === 'score' && c.id === 'score'));
-	const score = key === 'score' && cols.find((c) => c.id === 'score');
-	if (score) on.splice(on[0]?.id === 'status' ? 1 : 0, 0, { ...score, on: true });
+	const joins = sortShowsColumn.includes(key) ? cols.find((c) => c.id === key) : undefined;
+	const on = cols.filter((c) => c.on && c !== joins);
+	if (joins) on.splice(on[0]?.id === 'status' ? 1 : 0, 0, { ...joins, on: true });
 	return on;
 }
 

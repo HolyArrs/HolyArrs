@@ -70,7 +70,7 @@ Pick the selected resolution again, remove its chip or select **Clear filters** 
 
 ### Out
 
-**Cinema release**, **Digital release** and **Physical release** each sort by that one date; a movie without it stays at the bottom.
+**Cinema release**, **Digital release** and **Physical release** each sort by that one date; a movie without it stays at the bottom. While you sort by one of them, its own column shows that date right after Status. You can also turn the three date columns on for good in the column picker.
 
 **Out** sorts movies by the date they come home: the digital release date when it is known, else the physical date, else the cinema date.
 

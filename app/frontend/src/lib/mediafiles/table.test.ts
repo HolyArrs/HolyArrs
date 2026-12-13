@@ -351,6 +351,15 @@ describe('chosenColumns', () => {
 		const noStatus = on.filter((c) => c.id !== 'status');
 		expect(chosenColumns(noStatus, 'score')[0].id).toBe('score');
 	});
+	it('shows the picked release date as its own column while sorting by it, for movies only', () => {
+		for (const key of ['cinema', 'digital', 'physical'] as const) {
+			const ids = chosenColumns(columnsFor('movie'), key).map((c) => c.id);
+			expect(ids.slice(0, 2)).toEqual(['status', key]);
+			expect(ids.filter((id) => id === key)).toHaveLength(1);
+			expect(chosenColumns(columnsFor('show'), key)).toEqual(columnsFor('show').filter((c) => c.on));
+		}
+		expect(columnSort.physical).toBe('physical');
+	});
 	it('is only the columns that are on for any other sort, and for music', () => {
 		const cols = columnsFor('movie');
 		expect(chosenColumns(cols, 'name')).toEqual(cols.filter((c) => c.on));

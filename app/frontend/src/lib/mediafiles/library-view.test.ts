@@ -34,6 +34,10 @@ describe('rowCell / cell', () => {
 		expect(cell(m, col('release'), '')).toMatch(/^Home release/);
 		expect(cell({ ...m, digital_date: '2000-01-01' } as TitleView, col('release'), '')).toBe('Jan 1, 2000');
 		expect(cell({ ...m, digital_date: undefined, cinema_date: '2999-01-01' } as TitleView, col('release'), '')).toMatch(/^Cinemas/);
+		const dated = { ...m, cinema_date: '2001-02-03', digital_date: '2001-05-06', physical_date: undefined } as TitleView;
+		expect(cell(dated, col('cinema'), '')).toBe('Feb 3, 2001');
+		expect(cell(dated, col('digital'), '')).toBe('May 6, 2001');
+		expect(cell(dated, col('physical'), '')).toBe('');
 		expect(cell(m, col('series'), 'Matrix')).toBe('Matrix');
 		expect(cell(m, col('nope'), '')).toBe('');
 		expect(cell({ ...m, score: 7.4, votes: 900 } as TitleView, col('score'), '')).toBe('★ 7.4');
