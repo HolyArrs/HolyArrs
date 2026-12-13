@@ -232,9 +232,13 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 	if len(opt.MoreVersions) > 5 {
 		return 0, ErrTooManyVersions
 	}
-	for _, mv := range opt.MoreVersions {
+	for i, mv := range opt.MoreVersions {
 		if _, err := CleanLabel(mv.Label); err != nil {
 			return 0, err
+		}
+		if mv.LibraryFolderID == 0 {
+			mv.LibraryFolderID = RulesFolder(ctx, db, mv.PickRulesID, "movie")
+			opt.MoreVersions[i] = mv
 		}
 		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
 			if _, err := CheckVersionFolder(ctx, db, mv.LibraryFolderID, "movie", downloadPaths); err != nil {

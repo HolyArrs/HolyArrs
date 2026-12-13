@@ -47,6 +47,7 @@
 	// True while the folder is the one set on the Pick rules; a folder picked by hand then stays.
 	let byRules = false;
 	let byHand = false;
+	let moreByRules = false;
 	// Counts place questions, so only the newest answer counts.
 	let asks = 0;
 	let rulesId = $state(0);
@@ -96,9 +97,11 @@
 		if (mine !== opens || !addOpen) return;
 		titleDefaults = d;
 		late = d === null;
-		const start = startChoices(titleDefaults, folders, rules, 'movie');
+		const fromCheck = movieRules.some((r) => r.id === opts.rulesId) ? (opts.rulesId as number) : 0;
+		const d2 = titleDefaults ?? builtInDefaults;
+		const start = startChoices(fromCheck ? { ...d2, movie: { ...d2.movie, pick_rules_id: fromCheck } } : titleDefaults, folders, rules, 'movie');
 		folderId = start.folderId;
-		rulesId = opts.rulesId && movieRules.some((r) => r.id === opts.rulesId) ? opts.rulesId : start.rulesId;
+		rulesId = start.rulesId;
 		keep = start.keep;
 		searchOnAdd = choose ? false : start.searchOnAdd;
 		// The Release gate this browser picked last, while it is still offered.
@@ -107,10 +110,10 @@
 		more = false;
 		const sv = secondVersion(movieRules, movieFolders, folderId);
 		byRules = rulesFolder(rules, rulesId, movieFolders, 'movie') === folderId && folderId > 0;
-		if (!byRules && rulesFolder(rules, rulesId, movieFolders, 'movie')) pickedRules();
 		moreLabel = sv.label;
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
+		moreByRules = rulesFolder(rules, moreRules, movieFolders, 'movie') === moreFolder && moreFolder > 0;
 		ready = true;
 		void loadPlace();
 	}
@@ -141,7 +144,7 @@
 	// Other Pick rules: the folder set on them, unless one was picked by hand.
 	function pickedRules() {
 		if (!byHand) {
-			({ folderId, byRules } = folderForRules(folderId, byRules, titleDefaults, folders, rules, rulesId, 'movie'));
+			({ folderId, byRules } = folderForRules(folderId, byRules, rules, rulesId, movieFolders, 'movie', () => startChoices(titleDefaults, folders, [], 'movie').folderId));
 			if (byRules) byPlace = false;
 		}
 		void loadPlace();
@@ -149,7 +152,7 @@
 
 	// The second Version follows the folder set on its Pick rules.
 	function pickedMoreRules() {
-		moreFolder = rulesFolder(rules, moreRules, movieFolders, 'movie') || moreFolder;
+		({ folderId: moreFolder, byRules: moreByRules } = folderForRules(moreFolder, moreByRules, rules, moreRules, movieFolders, 'movie', () => secondVersion([], movieFolders, folderId).library_folder_id));
 	}
 
 	// Folders that answer after the sheet opened: start from the usual folder and Pick rules then.
@@ -284,8 +287,8 @@
 						</div>
 						{#if movieFolders.length}<div class="field">
 							<label for="more-folder">{t('requests.add.moreFolder')}</label>
-							<select id="more-folder" class="input" bind:value={moreFolder}>
-								{#if grouped(folders, 'movie')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
+							<select id="more-folder" class="input" bind:value={moreFolder} onchange={() => (moreByRules = false)}>
+								{#if grouped(folders, 'movie') && !rulesFolder(rules, moreRules, movieFolders, 'movie')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
 								{#each movieFolders as f (f.id)}
 									<option value={f.id}>{f.label || f.path} ({f.path})</option>
 								{/each}

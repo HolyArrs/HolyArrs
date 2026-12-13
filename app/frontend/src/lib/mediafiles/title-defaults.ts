@@ -67,10 +67,10 @@ export function rulesFolder(rules: PickRulesView[], rulesId: number, folders: { 
 
 // The folder choice after other Pick rules are picked: their folder, else back to the usual one when
 // the choice had come from the rules before. byRules says the choice came from the rules.
-export function folderForRules(current: number, byRules: boolean, defaults: TitleDefaults | null | undefined, folders: LibraryFolder[], rules: PickRulesView[], rulesId: number, kind: TitleKind): { folderId: number; byRules: boolean } {
-	const own = rulesFolder(rules, rulesId, foldersFor(folders, kind), kind);
+export function folderForRules(current: number, byRules: boolean, rules: PickRulesView[], rulesId: number, folders: { id: number; look_only?: boolean }[], kind: TitleKind, usual: () => number): { folderId: number; byRules: boolean } {
+	const own = rulesFolder(rules, rulesId, folders, kind);
 	if (own) return { folderId: own, byRules: true };
-	return { folderId: byRules ? startChoices(defaults, folders, [], kind).folderId : current, byRules: false };
+	return { folderId: byRules ? usual() : current, byRules: false };
 }
 
 // A saved default only counts while it is still on offer; otherwise use a healthy folder and that folder's own rules.

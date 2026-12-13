@@ -280,17 +280,21 @@ func (h *handler) folders(ctx context.Context) (map[int64]mediafiles.LibraryFold
 func (h *handler) folderByPath(ctx context.Context, p string, rules int64) (int64, bool) {
 	p = strings.TrimRight(strings.TrimSpace(p), `/\`)
 	if p == "" {
-		if id := library.RulesFolder(ctx, h.Store.Read(), rules, h.folderKind()); id != 0 {
-			return id, true
-		}
 		d, _, err := library.ReadTitleDefaults(ctx, h.Store.Read())
 		if err != nil {
 			return 0, true
 		}
-		id := d.Movie.LibraryFolderID
+		kd := d.Movie
 		if h.side == "sonarr" {
-			id = d.Show.LibraryFolderID
+			kd = d.Show
 		}
+		if rules == 0 {
+			rules = kd.PickRulesID
+		}
+		if id := library.RulesFolder(ctx, h.Store.Read(), rules, h.folderKind()); id != 0 {
+			return id, true
+		}
+		id := kd.LibraryFolderID
 		if !library.UsableDefault(ctx, h.Store.Read(), "library_folders", h.folderKind(), id) {
 			id = 0
 		}

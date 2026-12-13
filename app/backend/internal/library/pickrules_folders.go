@@ -70,7 +70,7 @@ func setRulesFolders(tx *sql.Tx, id int64, kinds []string, movie, show *int64) e
 			continue
 		}
 		var n int
-		if err := tx.QueryRow("SELECT count(*) FROM library_folders WHERE id = ? AND kind = ? AND stand_in = 0", *c.folder, c.kind).Scan(&n); err != nil {
+		if err := tx.QueryRow("SELECT count(*) FROM library_folders WHERE id = ? AND kind = ? AND stand_in = 0 AND look_only = 0", *c.folder, c.kind).Scan(&n); err != nil {
 			return err
 		}
 		if n == 0 {

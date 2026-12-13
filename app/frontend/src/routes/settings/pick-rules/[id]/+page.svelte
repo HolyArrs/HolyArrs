@@ -301,6 +301,9 @@
 		(el?.matches('input, select, button') ? el : el?.querySelector<HTMLElement>('input, select, button'))?.focus({ preventScroll: true });
 	}
 
+	// A folder turned look-only since it was saved is no longer offered: it is cleared.
+	const offeredFolder = (fid: number) => (folders.some((f) => f.id === fid) ? fid : 0);
+
 	async function save(e: SubmitEvent) {
 		e.preventDefault();
 		tried = true;
@@ -314,7 +317,7 @@
 		}
 		busy = true;
 		try {
-			const payload = { name: form.name.trim(), kinds: form.kinds, body, movie_folder_id: form.movieFolder, show_folder_id: form.showFolder };
+			const payload = { name: form.name.trim(), kinds: form.kinds, body, movie_folder_id: offeredFolder(form.movieFolder), show_folder_id: offeredFolder(form.showFolder) };
 			if (id === null) {
 				const d = await api.post<PickRulesDetail>('/pick-rules', payload);
 				show(d);

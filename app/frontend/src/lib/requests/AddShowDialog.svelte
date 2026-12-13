@@ -52,6 +52,7 @@
 	// True while the folder is the one set on the Pick rules; a folder picked by hand then stays.
 	let byRules = false;
 	let byHand = false;
+	let moreByRules = false;
 	// Counts place questions, so only the newest answer counts.
 	let asks = 0;
 	let rulesId = $state(0);
@@ -128,10 +129,10 @@
 		chosen = [];
 		const sv = secondVersion(showRules, showFolders, folderId);
 		byRules = rulesFolder(rules, rulesId, showFolders, 'show') === folderId && folderId > 0;
-		if (!byRules && rulesFolder(rules, rulesId, showFolders, 'show')) pickedRules();
 		moreLabel = sv.label;
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
+		moreByRules = rulesFolder(rules, moreRules, showFolders, 'show') === moreFolder && moreFolder > 0;
 		ready = true;
 		void loadPlace();
 	}
@@ -162,7 +163,7 @@
 	// Other Pick rules: the folder set on them, unless one was picked by hand.
 	function pickedRules() {
 		if (!byHand) {
-			({ folderId, byRules } = folderForRules(folderId, byRules, titleDefaults, folders, rules, rulesId, 'show'));
+			({ folderId, byRules } = folderForRules(folderId, byRules, rules, rulesId, showFolders, 'show', () => startChoices(titleDefaults, folders, [], 'show').folderId));
 			if (byRules) byPlace = false;
 		}
 		void loadPlace();
@@ -170,7 +171,7 @@
 
 	// The second Version follows the folder set on its Pick rules.
 	function pickedMoreRules() {
-		moreFolder = rulesFolder(rules, moreRules, showFolders, 'show') || moreFolder;
+		({ folderId: moreFolder, byRules: moreByRules } = folderForRules(moreFolder, moreByRules, rules, moreRules, showFolders, 'show', () => secondVersion([], showFolders, folderId).library_folder_id));
 	}
 
 	// Folders that answer after the sheet opened: start from the usual folder and Pick rules then.
@@ -352,8 +353,8 @@
 						</div>
 						{#if showFolders.length}<div class="field">
 							<label for="show-more-folder">{t('requests.add.moreFolder')}</label>
-							<select id="show-more-folder" class="input" bind:value={moreFolder}>
-								{#if grouped(folders, 'show')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
+							<select id="show-more-folder" class="input" bind:value={moreFolder} onchange={() => (moreByRules = false)}>
+								{#if grouped(folders, 'show') && !rulesFolder(rules, moreRules, showFolders, 'show')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
 								{#each showFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
 							</select>
 							{#if moreFolder === folderId || moreFolder === autoFolder}<span class="hint">{t('requests.addShow.sameFolder', { label: moreLabel.trim() || '4K' })}</span>{/if}

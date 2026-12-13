@@ -17,9 +17,9 @@ describe('the folder set on Pick rules', () => {
 	it('is followed when other rules are picked, and left again after', () => {
 		expect(startChoices(defaults, folders, rules, 'movie').folderId).toBe(1);
 		expect(startChoices({ ...defaults, movie: { ...defaults.movie, pick_rules_id: 6 } }, folders, rules, 'movie').folderId).toBe(2);
-		const on = folderForRules(1, false, defaults, folders, rules, 6, 'movie');
+		const on = folderForRules(1, false, rules, 6, folders, 'movie', () => 1);
 		expect(on).toEqual({ folderId: 2, byRules: true });
-		expect(folderForRules(on.folderId, on.byRules, defaults, folders, rules, 5, 'movie')).toEqual({ folderId: 1, byRules: false });
+		expect(folderForRules(on.folderId, on.byRules, rules, 5, folders, 'movie', () => 1)).toEqual({ folderId: 1, byRules: false });
 	});
 
 	it('places a second Version before the guess by name', () => {
