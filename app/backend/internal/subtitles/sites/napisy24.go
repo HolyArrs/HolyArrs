@@ -142,7 +142,7 @@ func (n *napisy24) Search(ctx context.Context, q Query) ([]Candidate, error) {
 	if !ok {
 		return nil, nil
 	}
-	cand := Candidate{Site: n.c.cfg.Name, Key: n24Key(hash, q.Size), Language: "pl", Title: q.Title, Year: q.Year, MatchedByID: true, Format: format,
+	cand := Candidate{Site: n.c.cfg.Name, Key: n24Key(hash, q.Size), Language: "pl", Title: q.Title, Year: q.Year, MatchedByID: true, HashMatch: true, Format: format,
 		Link: name}
 	if q.Kind == "episode" {
 		cand.Season, cand.Episode = q.Season, q.Episode

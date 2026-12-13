@@ -51,7 +51,7 @@ Under 100 MB free adds a low space note. Imports work until the disk fills.
 New in 1.1.3. Each folder can start new titles with its own quality, such as 4K for a `/movies-4k` folder.
 
 1. On the folder's card in **Settings > Library folders**, select the **Quality** row.
-2. Pick a quality, or **Use the default** to follow the default for that kind of title.
+2. Pick a quality, or **Use the default** to follow the default for that kind of title. The defaults are the **Quality** choices in **Settings > Movies and TV defaults**.
 
 The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
 
@@ -187,6 +187,19 @@ Files are placed like automatic imports: a link when the file and the Library fo
 Type one full path per line, such as `/imports` or `D:\Imports`. Up to 32. A whole disk such as `/` or `C:\` is refused.
 
 Only the owner, or an admin signed in with a password, can change the list. An API key also needs the admin scope. Others see **Owner and admins only**.
+
+</details>
+
+<details class="ha-more"><summary>Check files against disk</summary>
+
+If files were moved or deleted outside HolyArrs, it may still think they are there, and a folder cannot be removed. On **Settings > Library folders**, press **Check files against disk** on the folder.
+
+The check only looks. It lists files that are gone, files that are back, and titles with no file left on the disk. You choose what to fix, and confirm each step:
+
+- **Mark as missing** and **Mark as found** update the records, as a rescan does.
+- **Remove from Library** removes the titles you tick. No file on disk is deleted.
+
+If a drive or share is not mounted, mount it first and check again.
 
 </details>
 

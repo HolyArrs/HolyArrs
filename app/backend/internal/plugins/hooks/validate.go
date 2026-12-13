@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"path"
 	"regexp"
+	"slices"
 	"strings"
 	"unicode/utf8"
 )
@@ -47,6 +48,9 @@ type Page struct {
 	ID    string `json:"id"`
 	Title string `json:"title"`
 	File  string `json:"file"`
+	// OnTitles also puts the page in the menu of titles of these kinds
+	// ("movie", "show"), with Title as the label.
+	OnTitles []string `json:"on_titles,omitempty"`
 }
 
 const (
@@ -212,6 +216,11 @@ func CheckPages(b []byte) ([]Page, error) {
 		}
 		if !safeFile(p.File) || path.Ext(p.File) != ".html" {
 			return nil, fmt.Errorf("page %s: file must be an .html file inside the pages folder", p.ID)
+		}
+		for i, k := range p.OnTitles {
+			if k != "movie" && k != "show" || slices.Contains(p.OnTitles[:i], k) {
+				return nil, fmt.Errorf(`page %s: on_titles takes "movie" and "show", once each`, p.ID)
+			}
 		}
 	}
 	return ps, nil

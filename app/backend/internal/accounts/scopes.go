@@ -125,9 +125,12 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/settings/hands-off":                    webserver.NeedOwner,
 	"PUT /api/v1/settings/hands-off":                    webserver.NeedOwner,
 	"PUT /api/v1/settings/watch-history":                webserver.NeedOwner,
+	"PUT /api/v1/titles/{id}/watched":                   webserver.NeedOwner,
 	"GET /api/v1/settings/plex-labels":                  webserver.NeedOwner,
 	"PUT /api/v1/settings/plex-labels":                  webserver.NeedOwner,
 	"POST /api/v1/settings/plex-labels/run":             webserver.NeedOwner,
+	"GET /api/v1/settings/plex-artwork":                 webserver.NeedOwner,
+	"PUT /api/v1/settings/plex-artwork":                 webserver.NeedOwner,
 	"GET /api/v1/settings/default-tracks":               webserver.NeedOwner,
 	"PUT /api/v1/settings/default-tracks":               webserver.NeedOwner,
 	// The app's pages and files; the pages themselves ask the API.
@@ -150,8 +153,7 @@ var RoutePerms = map[string]webserver.Perm{
 	// Its pictures, same-origin; only the files the answer above holds.
 	"GET /api/v1/public/signin-pic/t/p/{size}/{file}": webserver.NeedPublic,
 
-	// The live stream filters each event by audience: managers receive
-	// everything, anyone else only events for their own items.
+	// The live stream sends managers everything and anyone else only their own items' events.
 	"GET /live":                  webserver.NeedSignedIn,
 	"POST /api/v1/live/interest": webserver.NeedSignedIn,
 
@@ -225,6 +227,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/explore/tail":                             webserver.NeedSignedIn,
 	"GET /api/v1/explore/top":                              webserver.NeedSignedIn,
 	"GET /api/v1/explore/service-top":                      webserver.NeedSignedIn,
+	"GET /api/v1/explore/catalog":                          webserver.NeedSignedIn,
 	"GET /api/v1/explore/genre":                            webserver.NeedSignedIn,
 	"GET /api/v1/explore/genre-row":                        webserver.NeedSignedIn,
 	"GET /api/v1/explore/new":                              webserver.NeedSignedIn,
@@ -437,7 +440,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/titles/{id}/refresh":            webserver.PermManageLibrary,
 	"POST /api/v1/titles/refresh":                 webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/search":             webserver.PermManageLibrary,
-	"GET /api/v1/titles/{id}/held-better": webserver.PermManageLibrary,
+	"GET /api/v1/titles/{id}/held-better":         webserver.PermManageLibrary,
 	"GET /api/v1/titles/{id}/releases":            webserver.PermManageLibrary,
 	"GET /api/v1/settings/side-files":             webserver.PermSettings,
 	"PUT /api/v1/settings/side-files":             webserver.PermSettings,
@@ -576,7 +579,9 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/health/checks/run":                             webserver.PermManageLibrary,
 	"GET /api/v1/health/states":                                  webserver.PermManageLibrary,
 	"GET /api/v1/settings/health":                                webserver.PermSettings,
+	"GET /api/v1/settings/ip-check":                              webserver.PermSettings,
 	"PUT /api/v1/settings/health":                                webserver.PermSettings,
+	"PUT /api/v1/settings/ip-check":                              webserver.PermSettings,
 	"POST /api/v1/library-folders/{id}/check":                    webserver.PermManageLibrary,
 	"PUT /api/v1/library-folders/{id}/path":                      webserver.PermSettings, // a Settings change, like the folder's other edits
 
@@ -638,6 +643,7 @@ var RoutePerms = map[string]webserver.Perm{
 	// Linking someone to their account on a connected Jellyfin or Emby server.
 	"GET /api/v1/users/media-accounts":            webserver.NeedOwner,
 	"GET /api/v1/users/invite-media":              webserver.NeedOwner,
+	"GET /api/v1/users/{id}/invite-accounts":      webserver.NeedOwner,
 	"PUT /api/v1/users/{id}/media-link":           webserver.NeedOwner,
 	"DELETE /api/v1/users/{id}/media-link/{kind}": webserver.NeedOwner,
 	// Setting up outside sign-in: link the owner's Plex, test an address, import people.
@@ -669,9 +675,8 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/app/safe-mode":             webserver.NeedUsers,
 	"POST /api/v1/app/shutdown":              webserver.NeedUsers,
 
-	// This app (3.5.7, 3.5.9): where things are kept needs settings; the
-	// log is for the owner and admins only (it is masked, but it says a
-	// lot about the home network).
+	// This app (3.5.7, 3.5.9): where things are kept needs settings; the log
+	// is for the owner and admins only (masked, but it says much about the home network).
 	"GET /api/v1/app/storage":   webserver.PermSettings,
 	"GET /api/v1/app/about":     webserver.PermSettings,
 	"GET /api/v1/logs":          webserver.NeedUsers,
@@ -691,7 +696,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/schedules":             webserver.PermManageLibrary,
 	"POST /api/v1/schedules/{kind}/run": webserver.PermManageLibrary,
 	"PUT /api/v1/schedules/{kind}":      webserver.PermSettings,
-
 	// The arr API: one row per method on each prefix;
 	// every route behind them reads or changes the Library.
 	"GET /sonarr/":    webserver.PermManageLibrary,
@@ -711,7 +715,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"PUT /api/v1/settings/old-app-api":                webserver.PermSettings,
 	"POST /api/v1/settings/old-app-api/keys/{side}":   webserver.PermSettings,
 	"DELETE /api/v1/settings/old-app-api/keys/{side}": webserver.PermSettings,
-
 	// The move tool: reading an old app's setup reaches other
 	// machines with keys the owner types and keeps what it read, so it is
 	// for the owner and admins with a password sign-in and the admin scope.
@@ -735,15 +738,12 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/migrate/moves/{id}/report": webserver.NeedUsers,
 	"POST /api/v1/migrate/moves/{id}/undo":  webserver.NeedUsers,
 	"DELETE /api/v1/migrate/moves/{id}":     webserver.NeedUsers,
-
 	// Subtitle translation with the owner's own translator.
 	"GET /api/v1/settings/subtitles/translator":       webserver.PermSettings,
 	"PUT /api/v1/settings/subtitles/translator":       webserver.PermSettings,
 	"POST /api/v1/settings/subtitles/translator/test": webserver.PermSettings,
 	"POST /api/v1/files/{id}/subtitles/translate":     webserver.PermManageLibrary,
-
-	// Reports: anyone signed in reports a problem and sees their own;
-	// fixing and opening again needs manage_library.
+	// Reports: anyone signed in reports a problem and sees their own; fixing and opening again needs manage_library.
 	"GET /api/v1/reports":              webserver.NeedSignedIn,
 	"POST /api/v1/reports":             webserver.NeedSignedIn,
 	"POST /api/v1/reports/{id}/fix":    webserver.PermManageLibrary,

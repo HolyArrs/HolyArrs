@@ -65,8 +65,10 @@ func (u Use) Total() int {
 }
 
 // askRuleKeys and defaultRuleKeys are the settings that name Pick rules, with the kind each is for.
-var askRuleKeys = map[string]string{"ask_pick_rules_id": "movie", "ask_show_pick_rules_id": "show", "ask_music_pick_rules_id": "music"}
-var defaultRuleKeys = map[string]string{"movie_pick_rules_id": "movie", "show_pick_rules_id": "show"}
+var askRuleKeys = map[string]string{"ask_pick_rules_id": "movie", "ask_show_pick_rules_id": "show", "ask_music_pick_rules_id": "music",
+	"ask_anime_pick_rules_id": "movie", "ask_show_anime_pick_rules_id": "show", "ask_anime_four_k_pick_rules_id": "movie", "ask_show_anime_four_k_pick_rules_id": "show"}
+var defaultRuleKeys = map[string]string{"movie_pick_rules_id": "movie", "show_pick_rules_id": "show",
+	"movie_four_k_pick_rules_id": "movie", "show_four_k_pick_rules_id": "show"}
 
 // pickRulesUse counts the uses of id and the kinds they need.
 func pickRulesUse(ctx context.Context, q Reader, id int64) (Use, map[string]bool, error) {
@@ -111,7 +113,7 @@ func pickRulesUse(ctx context.Context, q Reader, id int64) (Use, map[string]bool
 		return u, nil, err
 	}
 	// Outside lists add movies or shows: each list counts with its own kind.
-	rows, err = q.QueryContext(ctx, `SELECT title_kind FROM outside_lists WHERE pick_rules_id = ?`, id)
+	rows, err = q.QueryContext(ctx, `SELECT title_kind FROM outside_lists WHERE pick_rules_id = ? OR four_k_pick_rules_id = ?`, id, id)
 	if err != nil {
 		return u, nil, err
 	}
@@ -129,7 +131,9 @@ func pickRulesUse(ctx context.Context, q Reader, id int64) (Use, map[string]bool
 		return u, nil, err
 	}
 	rows, err = q.QueryContext(ctx, `SELECT grp, key FROM settings WHERE value = ? AND key IN
-		('ask_pick_rules_id', 'ask_show_pick_rules_id', 'ask_music_pick_rules_id', 'movie_pick_rules_id', 'show_pick_rules_id')`, strconv.FormatInt(id, 10))
+		('ask_pick_rules_id', 'ask_show_pick_rules_id', 'ask_music_pick_rules_id', 'movie_pick_rules_id', 'show_pick_rules_id',
+		'ask_anime_pick_rules_id', 'ask_show_anime_pick_rules_id', 'ask_anime_four_k_pick_rules_id', 'ask_show_anime_four_k_pick_rules_id',
+		'movie_four_k_pick_rules_id', 'show_four_k_pick_rules_id')`, strconv.FormatInt(id, 10))
 	if err != nil {
 		return u, nil, err
 	}
@@ -310,12 +314,14 @@ func PickRulesUses(ctx context.Context, st *database.Store) (map[int64]Use, erro
 		func(u *Use, n int) { u.LibraryFolders += n }); err != nil {
 		return nil, err
 	}
-	if err := count(`SELECT pick_rules_id, count(*) FROM outside_lists WHERE pick_rules_id IS NOT NULL GROUP BY pick_rules_id`,
+	if err := count(`SELECT r.id, count(*) FROM outside_lists l JOIN pick_rules r ON r.id IN (l.pick_rules_id, l.four_k_pick_rules_id) GROUP BY r.id`,
 		func(u *Use, n int) { u.OutsideLists += n }); err != nil {
 		return nil, err
 	}
 	rows, err := q.QueryContext(ctx, `SELECT grp, key, value FROM settings WHERE key IN
-		('ask_pick_rules_id', 'ask_show_pick_rules_id', 'ask_music_pick_rules_id', 'movie_pick_rules_id', 'show_pick_rules_id')`)
+		('ask_pick_rules_id', 'ask_show_pick_rules_id', 'ask_music_pick_rules_id', 'movie_pick_rules_id', 'show_pick_rules_id',
+		'ask_anime_pick_rules_id', 'ask_show_anime_pick_rules_id', 'ask_anime_four_k_pick_rules_id', 'ask_show_anime_four_k_pick_rules_id',
+		'movie_four_k_pick_rules_id', 'show_four_k_pick_rules_id')`)
 	if err != nil {
 		return nil, err
 	}

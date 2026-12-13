@@ -34,6 +34,7 @@
 	import { inbox, refreshInbox } from '#lib/core/inbox.svelte.ts';
 	import { partsNow, refreshParts, offPartName } from '#lib/mediafiles/index.ts';
 	import { settingsNow, refreshSettingsStatus, needsAttention, dotReasons, DotList, alertFixes, alertItems, bellBadge, bellUrgent } from '#lib/alerts/index.ts';
+	import { playbackSources, forgetPlaybackSources, refreshPlaybackSources } from '#lib/mediaservers/index.ts';
 	import { navigateWithTransition } from '#lib/core/motion.ts';
 	import { loadUISettings } from '#lib/core/trailer/autoplay.svelte.ts';
 	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, arrived, leaving } from '#lib/discover/index.ts';
@@ -114,6 +115,15 @@
 			.filter(([, part]) => partsNow.answer?.parts.find((p) => p.part === part)?.on !== false)
 			.map(([k]) => k)
 	);
+	$effect(() => {
+		if (session.s.state !== 'signed_in' || !allowed('owner')) {
+			forgetPlaybackSources();
+			return;
+		}
+		void refreshPlaybackSources();
+		window.addEventListener('focus', refreshPlaybackSources);
+		return () => window.removeEventListener('focus', refreshPlaybackSources);
+	});
 	const sections = $derived(
 		buildNav({
 			allowed: (n) => allowed(n),
@@ -124,7 +134,8 @@
 			active: activeDownloads,
 			unread: inbox.unread,
 			kid: session.kid,
-			settingsAttention
+			settingsAttention,
+			playbackEnabled: playbackSources.servers.length > 0
 		})
 	);
 	const allItems = $derived(sections.flatMap((s) => s.items));

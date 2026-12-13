@@ -21,6 +21,7 @@ DELETE /api/v1/languages/{code} delete
 DELETE /api/v1/library-folders/{id} delete
 DELETE /api/v1/library/cleanup-rules/{id} delete
 DELETE /api/v1/media-servers/{id} delete
+DELETE /api/v1/media-servers/{id}/playback admin
 DELETE /api/v1/metadata/album/{mbid}/follow delete
 DELETE /api/v1/metadata/movie/{tmdb_id}/follow delete
 DELETE /api/v1/metadata/show/{tmdb_id}/follow delete
@@ -144,6 +145,7 @@ GET /api/v1/events see
 GET /api/v1/explore/browse see
 GET /api/v1/explore/browse/category see
 GET /api/v1/explore/browse/section see
+GET /api/v1/explore/catalog see
 GET /api/v1/explore/genre see
 GET /api/v1/explore/genre-row see
 GET /api/v1/explore/head see
@@ -194,6 +196,8 @@ GET /api/v1/mcp see
 GET /api/v1/media-servers see
 GET /api/v1/media-servers/watch-links see
 GET /api/v1/media-servers/{id}/libraries see
+GET /api/v1/media-servers/{id}/playback admin
+GET /api/v1/media-servers/{id}/playback/{play}/poster admin
 GET /api/v1/messages see
 GET /api/v1/metadata/album/{mbid}/follow see
 GET /api/v1/metadata/health see
@@ -311,6 +315,7 @@ GET /api/v1/settings/subtitles/translator settings
 GET /api/v1/settings/theme settings
 GET /api/v1/settings/theme/css settings
 GET /api/v1/settings/title-defaults settings
+GET /api/v1/settings/trailers settings
 GET /api/v1/settings/trakt-key settings
 GET /api/v1/settings/trakt-signin settings
 GET /api/v1/settings/trakt-token settings
@@ -352,6 +357,7 @@ GET /api/v1/titles/{id}/rename see
 GET /api/v1/titles/{id}/search-outcome see
 GET /api/v1/titles/{id}/seasons see
 GET /api/v1/titles/{id}/subtitles see
+GET /api/v1/titles/{id}/trailer see
 GET /api/v1/titles/{id}/versions/{vid}/relink see
 GET /api/v1/trailer/batch see
 GET /api/v1/trailer/stream/{id}/manifest.m3u8 see
@@ -363,6 +369,7 @@ GET /api/v1/users admin
 GET /api/v1/users/invite-media admin
 GET /api/v1/users/invites admin
 GET /api/v1/users/media-accounts admin
+GET /api/v1/users/{id}/invite-accounts admin
 GET /api/v1/users/{id}/app-tokens admin
 GET /api/v1/users/{id}/avatar admin
 GET /api/v1/users/{id}/sessions admin
@@ -714,6 +721,7 @@ POST /api/v1/titles/{id}/rescan control
 POST /api/v1/titles/{id}/search control
 POST /api/v1/titles/{id}/seasons/{number}/pack-next add
 POST /api/v1/titles/{id}/subtitles/clean delete
+POST /api/v1/titles/{id}/trailer add
 POST /api/v1/titles/{id}/versions add
 POST /api/v1/titles/{id}/versions/{vid}/adopt add
 POST /api/v1/titles/{id}/versions/{vid}/relink add
@@ -770,6 +778,7 @@ PUT /api/v1/library/cleanup-rules/{id} settings
 PUT /api/v1/media-servers/{id} settings
 PUT /api/v1/media-servers/{id}/libraries settings
 PUT /api/v1/media-servers/{id}/owned settings
+PUT /api/v1/media-servers/{id}/playback admin
 PUT /api/v1/metadata/album/{mbid}/follow add
 PUT /api/v1/metadata/movie/{tmdb_id}/follow add
 PUT /api/v1/metadata/show/{tmdb_id}/follow add
@@ -824,6 +833,7 @@ PUT /api/v1/settings/subtitles/translator settings
 PUT /api/v1/settings/theme settings
 PUT /api/v1/settings/theme/css settings
 PUT /api/v1/settings/title-defaults settings
+PUT /api/v1/settings/trailers settings
 PUT /api/v1/settings/trakt-key settings
 PUT /api/v1/settings/trakt-secret settings
 PUT /api/v1/settings/trakt-token settings
@@ -844,6 +854,7 @@ PUT /api/v1/titles/{id}/leftovers/{fid} add
 PUT /api/v1/titles/{id}/seasons/{number} add
 PUT /api/v1/titles/{id}/subtitle-wish add
 PUT /api/v1/titles/{id}/versions/{vid} add
+PUT /api/v1/titles/{id}/watched add
 PUT /api/v1/users/new-people admin
 PUT /api/v1/users/{id} admin
 PUT /api/v1/users/{id}/media-link admin

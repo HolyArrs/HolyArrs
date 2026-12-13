@@ -11,6 +11,7 @@
 	import { createExploreStrip } from '#lib/discover/index.ts';
 	import { createExploreBanner } from '#lib/discover/index.ts';
 	import { createExploreServices } from '#lib/discover/index.ts';
+	import { CatalogButton, CatalogGrid, createCatalog } from '#lib/discover/index.ts';
 	import { cardAction, followsByTmdb, cardTmdb, discoverCard, matchOwned, ownedIndex, ownedMark, ownedTitle, cardIdentity, type ExploreCard, type ExploreRow } from '#lib/ui/title-cards.ts';
 	import { contextLine } from '#lib/ui/grow-lines.ts';
 	import { audienceOf } from '#lib/ui/title-status.ts';
@@ -108,6 +109,7 @@
 		if (t === 'all') url.searchParams.delete('type');
 		else url.searchParams.set('type', t);
 		url.searchParams.delete('genre');
+		catalog.switchTab(url, t);
 		void goto(url, { replace: true, shallow: true, reset: false });
 		// A new tab starts at its top, never at the last tab's scroll.
 		settleCancel?.();
@@ -156,7 +158,7 @@
 	$effect(() => () => settleCancel?.());
 	$effect(() => {
 		const v = back;
-		if (!v || !headLoaded) return;
+		if (!v || !headLoaded || catalog.on) return;
 		void rows.length;
 		void tick().then(() => {
 			if (back !== v) return;
@@ -210,6 +212,12 @@
 		},
 	};
 	const genreView = createExploreGenre(genreViewCtx);
+	const catalog = createCatalog({
+		get type() { return type; },
+		get genre() { return genreView.genreOn ? genreView.genre : null; }, get services() { return { ids: servicesView.picked ?? [], region: servicesView.region }; },
+		here,
+		changed: () => { settleCancel?.(); back = null; scrollTo({ top: 0, behavior: 'instant' }); }
+	});
 	// The picker spans from the left edge of the type pills to the Genres button's right edge.
 	let typesBox = $state<HTMLElement>();
 	let pickW = $state(340);
@@ -570,6 +578,7 @@
 				</Popover>
 			</div>
 		{/if}
+		{#if type !== 'music'}<div class="genre-pick"><CatalogButton {catalog} /></div>{/if}
 	</div>
 	<MetadataNotice />
 	{#if bannerView.musicBannerHold}
@@ -598,6 +607,8 @@
 
 	{#if type === 'music'}
 		<!-- Music: the music rows above only. -->
+	{:else if catalog.on}
+		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} services={catalog.services} onchange={catalog.set} restore={back?.y} onrestored={() => (back = null)} page={{ live, href: cardHref, may: { manage, ask: mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
 	{:else if failed && !okOnce}
 		<LoadError hasData={false} message={t('discover.explore.couldNotLoadExplore')} onretry={load} {busy} />
 	{:else}

@@ -93,9 +93,16 @@ export function startJellyfinFake() {
 		// The address test in Settings asks the open server info, as a real Jellyfin answers it.
 		if (req.method === 'GET' && req.url === '/System/Info/Public') return send(res, 200, { ServerName: 'Fake Jellyfin', Version: '10.9.0', ProductName: 'Jellyfin Server', Id: 'fake-jellyfin' });
 		// Current Jellyfin uses the MediaBrowser Authorization token for server calls.
-		const serverCall = ['/System/Info', '/Library/Media/Updated', '/Library/Refresh'].includes(req.url ?? '') || (req.url ?? '').startsWith('/Items?');
+		const serverCall = ['/System/Info', '/Library/Media/Updated', '/Library/Refresh', '/Library/VirtualFolders'].includes(req.url ?? '') || (req.url ?? '').startsWith('/Items?');
 		if (serverCall && (!req.headers.authorization?.startsWith('MediaBrowser ') || !req.headers.authorization.includes(`Token="${jellyKey}"`))) return send(res, 401, '');
 		if (req.method === 'GET' && req.url === '/System/Info') return send(res, 200, { ServerName: 'Fake Jellyfin', Version: '10.9.0', Id: 'fake-jellyfin' });
+		// One owned movie library (server-quality.spec.ts): Cobalt Belvedere as a 720p HDTV copy.
+		if (req.method === 'GET' && req.url === '/Library/VirtualFolders') return send(res, 200, [{ Name: 'Debrid films', CollectionType: 'movies', ItemId: 'jf-owned' }]);
+		if (req.method === 'GET' && req.url?.startsWith('/Items?') && new URL(req.url, 'http://x').searchParams.get('ParentId') === 'jf-owned') {
+			const movies = new URL(req.url, 'http://x').searchParams.get('IncludeItemTypes') === 'Movie';
+			const cobalt = { Id: 'jf-cobalt', ProviderIds: { Tmdb: '900416' }, MediaSources: [{ Path: '/debrid/Cobalt.Belvedere.2015.720p.HDTV.x264.mkv', MediaStreams: [{ Type: 'Video', Codec: 'h264', Width: 1280, Height: 720 }, { Type: 'Audio', Codec: 'aac' }] }] };
+			return send(res, 200, { Items: movies ? [cobalt] : [] });
+		}
 		// Its movies and series, for the Open in Jellyfin button: only Saffron Lighthouse.
 		if (req.method === 'GET' && req.url?.startsWith('/Items?')) {
 			const movies = new URL(req.url, 'http://x').searchParams.get('IncludeItemTypes') === 'Movie';

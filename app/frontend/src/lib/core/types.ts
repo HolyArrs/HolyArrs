@@ -78,6 +78,8 @@ export interface TitleView {
 	extra_copies?: number;
 	asks?: Ask[];
 	show?: ShowInfo;
+	// The different qualities among a show's files (title page only).
+	show_files?: { Quality?: Record<string, unknown> | null; MediaInfo?: Record<string, unknown> | null }[];
 	artist?: ArtistInfo;
 }
 
@@ -453,6 +455,9 @@ export interface ReleaseView {
 	source_name: string;
 	info_url?: string;
 	freeleech?: boolean;
+	double_upload?: boolean;
+	// Estimated from the size and the runtime, in bits per second.
+	est_bitrate?: number;
 	slot_id?: number;
 	version?: string;
 	title_id?: number;

@@ -65,6 +65,7 @@ var Sites = []Site{
 	cardSite("eztv"),
 	cardSite("internetarchive"),
 	cardSite("mikan"),
+	{ID: "unit3d", Name: "UNIT3D", Private: true, Kinds: []string{"movie", "tv"}, GapMS: 2500, PerHour: 100, TimeoutMS: 30000},
 	{ID: "iptorrents", Name: "IPTorrents", URL: "https://iptorrents.com", Private: true, Kinds: []string{"movie", "tv", "music"}, GapMS: 3000, PerHour: 60, TimeoutMS: 30000},
 	{ID: "thepiratebay", Name: "The Pirate Bay", URL: "https://apibay.org", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
 	{ID: "limetorrents", Name: "LimeTorrents", URL: "https://www.limetorrents.lol", Kinds: []string{"movie", "tv", "music"}, GapMS: 2000, PerHour: 100, TimeoutMS: 20000},
@@ -171,6 +172,8 @@ func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]It
 		return c.cardSearch(ctx, card, base, q)
 	}
 	switch c.cfg.Site {
+	case siteUnit3D:
+		return c.unit3dSearch(ctx, base, q)
 	case "thepiratebay":
 		return c.tpbSearch(ctx, base, text, q)
 	case "limetorrents":

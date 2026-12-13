@@ -763,6 +763,8 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | PUT | `/api/v1/settings/trakt-token` | owner |  |
 | GET | `/api/v1/settings/ui` | signed_in |  |
 | PUT | `/api/v1/settings/ui` | settings |  |
+| GET | `/api/v1/settings/trailers` | settings |  |
+| PUT | `/api/v1/settings/trailers` | settings |  |
 | GET | `/api/v1/settings/url-base` | settings |  |
 | PUT | `/api/v1/settings/url-base` | settings |  |
 
@@ -873,6 +875,8 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | PUT | `/api/v1/titles/{id}/versions/{vid}` | manage_library |  |
 | DELETE | `/api/v1/titles/{id}/versions/{vid}` | manage_library |  |
 | POST | `/api/v1/titles/{id}/versions/{vid}/adopt` | manage_library |  |
+| GET | `/api/v1/titles/{id}/trailer` | manage_library |  |
+| POST | `/api/v1/titles/{id}/trailer` | manage_library |  |
 
 ### trailer
 

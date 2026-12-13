@@ -187,6 +187,9 @@ func (h *EpisodeHandlers) listEpisodes(w http.ResponseWriter, r *http.Request) {
 		shown := make([]*mediafiles.File, len(fs))
 		for i := range fs {
 			files[fs[i].ID], shown[i] = &fs[i], &fs[i]
+			if wantFiles {
+				mediafiles.NameAudio(&fs[i])
+			}
 		}
 		if wantFiles {
 			if err := subtitles.AddPresent(r.Context(), db, shown...); err != nil {
