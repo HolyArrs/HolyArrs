@@ -46,6 +46,13 @@ test('copy Standard, change a step and a trait, save, and the changes stay after
 	await equal.click();
 	await expect(equal).toHaveAttribute('aria-pressed', 'true');
 	await expect(equal).toBeFocused();
+	// Moving a block keeps focus on the arrow; at the top edge it moves to the other one.
+	const down = page.locator('[data-testid^="step-down-"]:not(.unused)').first();
+	const id = (await down.getAttribute('data-testid'))!.replace('step-down-', '');
+	await down.click();
+	await expect(page.getByTestId(`step-down-${id}`)).toBeFocused();
+	await page.getByTestId(`step-up-${id}`).click();
+	await expect(page.getByTestId(`step-down-${id}`)).toBeFocused();
 
 	const bar = page.getByTestId('savebar');
 	await bar.getByRole('button', { name: 'Save' }).click();

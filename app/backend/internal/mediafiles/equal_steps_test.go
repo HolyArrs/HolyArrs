@@ -122,3 +122,21 @@ func TestEqualStepsSharedStepJoinsGroups(t *testing.T) {
 		}
 	}
 }
+
+// A turned-off step in a group never lifts the group: a web file must not
+// count as remux once remux is turned off.
+func TestEqualStepsTurnedOffStepDoesNotLift(t *testing.T) {
+	b := GoodEveryday()
+	web, bluray := stepIndex(b, "1080p_web"), stepIndex(b, "1080p_bluray")
+	for i := range b.Steps {
+		b.Steps[i].Allowed = true
+	}
+	b.EqualSteps = [][]string{{"1080p_web", "1080p_bluray"}}
+	if got := rankStep(b, web); got != bluray {
+		t.Fatalf("web ranks at %d, want bluray %d", got, bluray)
+	}
+	b.Steps[bluray].Allowed = false
+	if got := rankStep(b, web); got != web {
+		t.Errorf("web ranks at %d with bluray off, want its own %d", got, web)
+	}
+}

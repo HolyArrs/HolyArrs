@@ -73,6 +73,14 @@
 		await tick();
 		document.querySelector<HTMLElement>(`[data-testid="step-equal-${quality}"]`)?.focus();
 	}
+	// Moves a block and keeps focus on the pressed arrow, or the other one once it hits the edge.
+	async function moveBlock(quality: string, by: 1 | -1) {
+		moveStepBlock(form.body, quality, by);
+		await tick();
+		const [a, b] = by > 0 ? ['up', 'down'] : ['down', 'up'];
+		const btn = (d: string) => document.querySelector<HTMLButtonElement>(`[data-testid="step-${d}-${quality}"]`);
+		(btn(a)?.disabled ? btn(b) : btn(a))?.focus();
+	}
 	const own = $derived(traitsFor(form.kinds, mine));
 	const checked = $derived(checkBody(form.name, form.kinds, tidyBody(form.body), mine));
 	const label = (t: string) => traitLabel(t, mine);
@@ -397,8 +405,8 @@
 										{#if mayEdit}
 											<span class="move">
 												<IconButton icon="equal" size="sm" class={b === 0 && j === 0 ? 'unused' : ''} label={t('settings.pickRuleEdit.equalAbove', { step: stepLabel(s.quality) })} tooltip={false} aria-pressed={j > 0} onclick={() => toggleEqual(s.quality)} data-testid="step-equal-{s.quality}" />
-												<IconButton icon="chevronUp" size="sm" class={j > 0 ? 'unused' : ''} label={t('downloads.act.up')} tooltip={false} disabled={b === 0} onclick={() => moveStepBlock(form.body, s.quality, 1)} data-testid="step-up-{s.quality}" />
-												<IconButton icon="chevronDown" size="sm" class={j > 0 ? 'unused' : ''} label={t('downloads.act.down')} tooltip={false} disabled={b === blocks.length - 1} onclick={() => moveStepBlock(form.body, s.quality, -1)} data-testid="step-down-{s.quality}" />
+												<IconButton icon="chevronUp" size="sm" class={j > 0 ? 'unused' : ''} label={t('downloads.act.up')} tooltip={false} disabled={b === 0} onclick={() => moveBlock(s.quality, 1)} data-testid="step-up-{s.quality}" />
+												<IconButton icon="chevronDown" size="sm" class={j > 0 ? 'unused' : ''} label={t('downloads.act.down')} tooltip={false} disabled={b === blocks.length - 1} onclick={() => moveBlock(s.quality, -1)} data-testid="step-down-{s.quality}" />
 											</span>
 										{/if}
 									</li>

@@ -126,8 +126,11 @@ func rankStep(rules PickRulesBody, idx int) int {
 			}
 		}
 	}
+	// A turned-off step never lifts its group.
 	for _, s := range group {
-		top = max(top, stepIndex(rules, s))
+		if i := stepIndex(rules, s); i >= 0 && rules.Steps[i].Allowed {
+			top = max(top, i)
+		}
 	}
 	return top
 }
