@@ -259,3 +259,4 @@ Terms []string `db:"terms,json"`
 Source string `db:"source"`
 SourceID string `db:"source_id"`
 Specs []OwnSpec `db:"specs,json"`
+Renamed bool `db:"renamed"`
