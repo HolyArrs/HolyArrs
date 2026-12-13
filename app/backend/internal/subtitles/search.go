@@ -250,6 +250,9 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 			if c.MachineMade != "" {
 				continue // used only when nothing made by a person passes
 			}
+			if t.old != nil && t.old.SiteName != nil && t.old.SiteKey != nil && *t.old.SiteName == c.Site && *t.old.SiteKey == c.Key {
+				continue // the saved file itself, perhaps scored higher by a newer version
+			}
 			if c.Score.Refused != "" || c.Score.Total < pass || c.Score.Total <= t.beat {
 				break // the list is ranked, so nothing after this is better
 			}
