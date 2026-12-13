@@ -141,5 +141,10 @@ func (s *Service) animeLine(ctx context.Context, a domain.Ask, q QualityLine) (Q
 	if !anime {
 		return q, nil
 	}
-	return builtInLine(ctx, s.Store.Read(), a.Kind, false)
+	plain, err := builtInLine(ctx, s.Store.Read(), a.Kind, false)
+	if err != nil || plain.ID == "" {
+		// No Standard line to put it on: the ask stays as it was asked.
+		return q, err
+	}
+	return plain, nil
 }
