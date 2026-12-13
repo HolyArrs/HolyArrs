@@ -81,7 +81,7 @@
 	.busy:hover { background: var(--surface-3); }
 	.busy:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.busy.out { color: var(--text-muted); }
-	.dots { position: absolute; bottom: 2px; left: 50%; translate: -50% 0; display: flex; gap: 2px; }
+	.dots { position: absolute; bottom: 2px; left: 50%; translate: -50% 0; display: flex; gap: 1px; }
 	.dot { flex: none; width: 5px; height: 5px; border-radius: 50%; }
 	.dot.cinema { background: var(--fail); }
 	.dot.digital { background: var(--wait); }
