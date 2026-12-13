@@ -31,7 +31,7 @@
 	}
 
 	const d = (svg: string) => / d="([^"]+)"/.exec(svg)?.[1] ?? '';
-	// Connected apps: every app HolyArrs links to, as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no official icon (rTorrent, aria2) get a plain tile; `bleed` logos bring their own square and fill the tile.
+	// Connected apps: every app HolyArrs links to, as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no official icon (rTorrent, aria2) are left off so no tile is blank; `bleed` logos bring their own square and fill the tile.
 	type AppLogo = { k: string; img?: string; path?: string; fill?: string; grad?: [string, string]; bg?: string; line?: string; bleed?: boolean };
 	const APP_LOGOS: AppLogo[] = [
 		{ k: 'plex', img: '/apps/plex.svg', bg: '#1f1f1f' },
@@ -41,8 +41,6 @@
 		{ k: 'qbittorrent', img: '/clients/qbittorrent.svg' },
 		{ k: 'transmission', img: '/clients/transmission.svg' },
 		{ k: 'deluge', img: '/clients/deluge.svg' },
-		{ k: 'rtorrent' },
-		{ k: 'aria2' },
 		{ k: 'sabnzbd', img: '/clients/sabnzbd.svg' },
 		{ k: 'nzbget', img: '/clients/nzbget.svg' },
 		{ k: 'prowlarr', img: '/apps/prowlarr.svg' },
