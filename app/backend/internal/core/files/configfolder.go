@@ -49,6 +49,17 @@ func DesktopFolderAllowed() bool { return on(EnvAllowDesktopFolder) }
 // FuseFolderAllowed reports the FUSE folder override.
 func FuseFolderAllowed() bool { return on(EnvAllowFuseFolder) }
 
+// EnvAllowCIFSFolder explicitly enables unsupported SMB storage.
+const EnvAllowCIFSFolder = "HOLYARRS_ALLOW_CIFS_FOLDER"
+
+func CIFSFolderAllowed(kind string) bool {
+	switch kind {
+	case "cifs", "smb", "smb2", "smb3":
+		return on(EnvAllowCIFSFolder)
+	}
+	return false
+}
+
 // ConfigInMemoryAllowed reports the in-memory override.
 func ConfigInMemoryAllowed() bool { return on(EnvConfigInMemory) }
 

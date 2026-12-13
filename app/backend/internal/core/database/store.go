@@ -393,6 +393,9 @@ func checkFolder(dir string, check func(string) (bool, string, error), mount fun
 	}
 	switch {
 	case !share:
+	case files.CIFSFolderAllowed(kind):
+		rollback = true
+		log.Printf("holyarrs: warning: unsupported CIFS config folder %s (%s), enabled by %s; using rollback journal and full sync; database corruption remains possible", dir, kind, files.EnvAllowCIFSFolder)
 	case files.UnraidUserShare(kind, mount(dir)):
 		rollback = true
 		log.Printf("holyarrs: warning: config folder %s is on an Unraid user share (fuse.shfs), so the database runs in a slower, safer mode (rollback journal, full sync); %s", dir, files.UnraidShareFix)

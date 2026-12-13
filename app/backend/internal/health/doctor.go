@@ -415,6 +415,8 @@ func configChecks(r *Report, dir string, uid, gid int, share func(string) (bool,
 			r.add(s, StatusFail, "in memory ("+kind+"); everything in it is lost at the next restart, so HolyArrs will not start",
 				"put /config on a disk (on Unraid: /mnt/<pool>/appdata/holyarrs, and check that the pool exists)")
 		}
+	case files.CIFSFolderAllowed(kind):
+		r.add(s, StatusWarn, "on unsupported SMB storage ("+kind+"); using rollback journal and full sync; database corruption remains possible", "use local storage for production")
 	case files.UnraidUserShare(kind, configMountType(dir)):
 		unraid = true
 		r.add(s, StatusWarn, "on an Unraid user share (fuse.shfs), so the database runs in a slower, safer mode (rollback journal, full sync); if the mover moves the database while HolyArrs runs, it can be damaged", files.UnraidShareFix)
