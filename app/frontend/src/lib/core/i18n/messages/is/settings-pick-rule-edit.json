@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spænskar útgáfur",
 	"settings.pickRuleEdit.spanishVersionsHint": "Veldu spænsku talsetningarnar: kastilísk frá Spáni eða Latino frá Rómönsku Ameríku. Afrit án útgáfu í nafninu kemur aldrei í stað valinnar. Ekkert valið: hvaða sem er.",
 	"settings.pickRuleEdit.spanishCast": "Kastilísk (Spánn)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nýir titlar með þessu gæðasetti fara hingað nema þú veljir möppu.",
+	"settings.pickRuleEdit.usualFolder": "Venjuleg mappa"
 }

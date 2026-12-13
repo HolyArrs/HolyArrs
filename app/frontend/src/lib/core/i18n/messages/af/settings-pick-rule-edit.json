@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spaanse weergawes",
 	"settings.pickRuleEdit.spanishVersionsHint": "Kies die Spaanse oorklankings wat jy wil hê: Kastiliaans uit Spanje of Latino uit Latyns-Amerika. ’n Kopie sonder weergawe in sy naam vervang nooit een wat jy gekies het nie. Niks gekies nie: enige.",
 	"settings.pickRuleEdit.spanishCast": "Kastiliaans (Spanje)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nuwe titels met hierdie kwaliteitstel gaan hierheen, tensy jy 'n vouer kies.",
+	"settings.pickRuleEdit.usualFolder": "Gewone vouer"
 }

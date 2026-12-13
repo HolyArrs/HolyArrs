@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "စပိန်ဗားရှင်းများ",
 	"settings.pickRuleEdit.spanishVersionsHint": "လိုချင်သော စပိန်အသံသွင်းများ ရွေးပါ: စပိန်မှ Castilian သို့မဟုတ် လက်တင်အမေရိကမှ Latino။ အမည်တွင် ဗားရှင်းမပါသော မိတ္တူက သင်ရွေးထားသည့်တစ်ခုကို ဘယ်တော့မှ အစားမထိုးပါ။ မရွေးလျှင်: မည်သည့်ဟာမဆို။",
 	"settings.pickRuleEdit.spanishCast": "Castilian (စပိန်)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "ဖိုင်တွဲ မရွေးပါက ဤအရည်အသွေးအစုရှိ ခေါင်းစဉ်အသစ်များ ဤနေရာသို့ ရောက်မည်။",
+	"settings.pickRuleEdit.usualFolder": "ပုံမှန်ဖိုင်တွဲ"
 }

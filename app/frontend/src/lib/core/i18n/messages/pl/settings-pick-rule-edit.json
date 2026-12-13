@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Wersje hiszpańskie",
 	"settings.pickRuleEdit.spanishVersionsHint": "Wybierz hiszpańskie dubbingi: kastylijski z Hiszpanii lub Latino z Ameryki Łacińskiej. Kopia bez wersji w nazwie nigdy nie zastąpi wybranej. Brak wyboru: dowolna.",
 	"settings.pickRuleEdit.spanishCast": "Kastylijski (Hiszpania)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nowe tytuły z tym zestawem jakości trafiają tutaj, chyba że wybierzesz folder.",
+	"settings.pickRuleEdit.usualFolder": "Zwykły folder"
 }

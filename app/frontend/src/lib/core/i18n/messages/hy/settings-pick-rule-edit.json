@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Իսպաներեն տարբերակներ",
 	"settings.pickRuleEdit.spanishVersionsHint": "Ընտրեք ցանկալի իսպաներեն կրկնօրինակումները՝ կաստիլյան Իսպանիայից կամ լատինո Լատինական Ամերիկայից։ Անվան մեջ տարբերակ չունեցող պատճենը երբեք չի փոխարինում ձեր ընտրածին։ Ոչինչ ընտրված չէ՝ ցանկացածը։",
 	"settings.pickRuleEdit.spanishCast": "Կաստիլյան (Իսպանիա)",
-	"settings.pickRuleEdit.spanishLat": "Լատինո"
+	"settings.pickRuleEdit.spanishLat": "Լատինո",
+	"settings.pickRuleEdit.foldersDesc": "Որակի այս հավաքածուով նոր վերնագրերը գնում են այստեղ, եթե պանակ չընտրեք։",
+	"settings.pickRuleEdit.usualFolder": "Սովորական պանակը"
 }

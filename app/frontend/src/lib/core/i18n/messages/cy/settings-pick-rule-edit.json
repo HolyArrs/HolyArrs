@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Fersiynau Sbaeneg",
 	"settings.pickRuleEdit.spanishVersionsHint": "Dewiswch y trosleisiau Sbaeneg rydych eisiau: Castileg o Sbaen neu Latino o America Ladin. Nid yw copi heb fersiwn yn ei enw byth yn disodli un a ddewisoch. Dim wedi'u dewis: unrhyw un.",
 	"settings.pickRuleEdit.spanishCast": "Castileg (Sbaen)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Mae teitlau newydd ar y set ansawdd hon yn mynd yma oni bai eich bod yn dewis ffolder.",
+	"settings.pickRuleEdit.usualFolder": "Y ffolder arferol"
 }

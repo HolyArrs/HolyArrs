@@ -53,6 +53,16 @@ New in 1.1.3. Each folder can start new titles with its own quality, such as 4K 
 
 The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
 
+## Give a quality its own folder
+
+A quality can name the folder its new movies and shows go to, such as `/movies-4k` for 4K.
+
+1. Open **Settings > Quality** and open a set.
+2. Under **Library folder**, pick a folder for new movies and for new shows, or leave **Usual folder**.
+3. Save.
+
+New titles and second copies on that quality go there, whether you add them by hand, approve a request, or they come from an Outside list or a Plex watchlist. A folder you pick yourself wins, and so does a folder set under Request rules or for a person. An Outside list keeps the folder saved on it; picking a quality in its form picks that quality's folder. Titles already in the Library stay where they are.
+
 ## Look-only folders
 
 Tick **Look only: never change files here** on a folder for files another app manages, like `.strm` links. HolyArrs lists what is there but never downloads into the folder, and never renames, moves or deletes anything in it.

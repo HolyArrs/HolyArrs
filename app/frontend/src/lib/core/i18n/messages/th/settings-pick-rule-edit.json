@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "เวอร์ชันสเปน",
 	"settings.pickRuleEdit.spanishVersionsHint": "เลือกพากย์สเปนที่ต้องการ: คาสตีลจากสเปน หรือ Latino จากละตินอเมริกา สำเนาที่ไม่มีเวอร์ชันในชื่อจะไม่แทนที่เวอร์ชันที่เลือก ไม่เลือก: ได้ทุกเวอร์ชัน",
 	"settings.pickRuleEdit.spanishCast": "คาสตีล (สเปน)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "รายการใหม่ในชุดคุณภาพนี้จะเข้าที่นี่ เว้นแต่คุณเลือกโฟลเดอร์เอง",
+	"settings.pickRuleEdit.usualFolder": "โฟลเดอร์ปกติ"
 }

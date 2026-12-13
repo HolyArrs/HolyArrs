@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "גרסאות ספרדיות",
 	"settings.pickRuleEdit.spanishVersionsHint": "בחרו את הדיבובים הספרדיים הרצויים: קסטיליאנית מספרד או Latino מאמריקה הלטינית. עותק בלי גרסה בשם לעולם לא מחליף גרסה שבחרתם. בלי בחירה: כל גרסה.",
 	"settings.pickRuleEdit.spanishCast": "קסטיליאנית (ספרד)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "כותרים חדשים בערכת האיכות הזו נשמרים כאן, אלא אם תבחרו תיקייה.",
+	"settings.pickRuleEdit.usualFolder": "התיקייה הרגילה"
 }

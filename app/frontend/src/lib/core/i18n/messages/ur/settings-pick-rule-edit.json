@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ہسپانوی ورژن",
 	"settings.pickRuleEdit.spanishVersionsHint": "اپنی پسند کی ہسپانوی ڈبنگ چنیں: اسپین کی کیسٹیلین یا لاطینی امریکہ کی لاطینو۔ جس کاپی کے نام میں ورژن نہ ہو وہ آپ کی چنی ہوئی کو کبھی نہیں بدلتی۔ کچھ نہ چنا: کوئی بھی۔",
 	"settings.pickRuleEdit.spanishCast": "کیسٹیلین (اسپین)",
-	"settings.pickRuleEdit.spanishLat": "لاطینو"
+	"settings.pickRuleEdit.spanishLat": "لاطینو",
+	"settings.pickRuleEdit.foldersDesc": "جب تک آپ کوئی فولڈر نہ چنیں، اس کوالٹی سیٹ کے نئے ٹائٹل یہاں جاتے ہیں۔",
+	"settings.pickRuleEdit.usualFolder": "معمول کا فولڈر"
 }

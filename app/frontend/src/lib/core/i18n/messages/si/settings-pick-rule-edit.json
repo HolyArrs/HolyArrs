@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ස්පාඤ්ඤ සංස්කරණ",
 	"settings.pickRuleEdit.spanishVersionsHint": "ඔබට අවශ්‍ය ස්පාඤ්ඤ හඬකැවීම් තෝරන්න: ස්පාඤ්ඤයේ Castilian හෝ ලතින් ඇමරිකාවේ Latino. නමේ සංස්කරණයක් නැති පිටපතක් ඔබ තෝරාගත් එකක් කිසිදා ප්‍රතිස්ථාපනය නොකරයි. කිසිවක් තෝරා නැත්නම්: ඕනෑම එකක්.",
 	"settings.pickRuleEdit.spanishCast": "Castilian (ස්පාඤ්ඤය)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "ඔබ ෆෝල්ඩරයක් නොතෝරන්නේ නම් මෙම ගුණත්ව කට්ටලයේ නව මාතෘකා මෙහි යයි.",
+	"settings.pickRuleEdit.usualFolder": "සුපුරුදු ෆෝල්ඩරය"
 }

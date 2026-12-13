@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Phiên bản tiếng Tây Ban Nha",
 	"settings.pickRuleEdit.spanishVersionsHint": "Chọn bản lồng tiếng Tây Ban Nha bạn muốn: Castilla từ Tây Ban Nha hoặc Latino từ Mỹ Latinh. Bản không ghi phiên bản trong tên không bao giờ thay bản đã chọn. Không chọn: bản nào cũng được.",
 	"settings.pickRuleEdit.spanishCast": "Castilla (Tây Ban Nha)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Tựa phim mới thuộc bộ chất lượng này sẽ vào đây, trừ khi bạn chọn thư mục khác.",
+	"settings.pickRuleEdit.usualFolder": "Thư mục thường dùng"
 }

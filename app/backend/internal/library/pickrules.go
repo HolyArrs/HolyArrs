@@ -35,6 +35,10 @@ type PickRulesInput struct {
 	// nil, an update keeps the stored provider and a new rule has none,
 	// whatever Body.ReleasePolicy says.
 	ReleasePolicy *string `json:"-"`
+	// The Library folders for new titles on these rules: left out keeps the
+	// saved one, 0 clears it.
+	MovieFolderID *int64 `json:"movie_folder_id"`
+	ShowFolderID  *int64 `json:"show_folder_id"`
 }
 
 // explicitPolicy is the provider a change authorized, or "".
@@ -179,8 +183,10 @@ func CreatePickRules(ctx context.Context, st *database.Store, in PickRulesInput,
 		if err := checkOwnKeys(tx, in.Body); err != nil {
 			return err
 		}
-		_, err := database.Insert(tx, "pick_rules", &p, by)
-		return err
+		if _, err := database.Insert(tx, "pick_rules", &p, by); err != nil {
+			return err
+		}
+		return setRulesFolders(tx, p.ID, p.Kinds, in.MovieFolderID, in.ShowFolderID)
 	})
 	return p, err
 }
@@ -229,6 +235,9 @@ func UpdatePickRules(ctx context.Context, st *database.Store, id int64, in PickR
 		p.Name, p.Kinds, p.Body = in.Name, in.Kinds, in.Body
 		p.Revision++
 		if err := database.Update(tx, "pick_rules", &p, by); err != nil {
+			return err
+		}
+		if err := setRulesFolders(tx, id, p.Kinds, in.MovieFolderID, in.ShowFolderID); err != nil {
 			return err
 		}
 		for _, f := range then {

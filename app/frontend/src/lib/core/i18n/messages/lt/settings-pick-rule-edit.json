@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Ispaniškos versijos",
 	"settings.pickRuleEdit.spanishVersionsHint": "Pasirink norimus ispaniškus dubliažus: kastiliečių iš Ispanijos arba Latino iš Lotynų Amerikos. Kopija be versijos pavadinime niekada nepakeičia pasirinktos. Nieko: bet kuri.",
 	"settings.pickRuleEdit.spanishCast": "Kastiliečių (Ispanija)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nauji pavadinimai su šiuo kokybės rinkiniu keliauja čia, nebent pasirinksite aplanką.",
+	"settings.pickRuleEdit.usualFolder": "Įprastas aplankas"
 }

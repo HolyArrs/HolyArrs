@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Mga bersyong Spanish",
 	"settings.pickRuleEdit.spanishVersionsHint": "Piliin ang Spanish dub na gusto mo: Castilian mula Spain o Latino mula Latin America. Ang kopyang walang bersyon sa pangalan ay hindi kailanman papalit sa pinili mo. Wala: kahit ano.",
 	"settings.pickRuleEdit.spanishCast": "Castilian (Spain)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Dito napupunta ang mga bagong pamagat sa quality set na ito maliban kung pumili ka ng folder.",
+	"settings.pickRuleEdit.usualFolder": "Karaniwang folder"
 }

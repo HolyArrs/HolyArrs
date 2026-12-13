@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versions castellanes",
 	"settings.pickRuleEdit.spanishVersionsHint": "Tria els doblatges castellans que vols: castellà d'Espanya o Latino d'Amèrica Llatina. Una còpia sense versió al nom mai substitueix una triada. Cap: qualsevol.",
 	"settings.pickRuleEdit.spanishCast": "Castellà (Espanya)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Els títols nous amb aquest conjunt de qualitat van aquí, si no tries una altra carpeta.",
+	"settings.pickRuleEdit.usualFolder": "Carpeta habitual"
 }

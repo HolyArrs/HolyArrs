@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "የስፓኒሽ እትሞች",
 	"settings.pickRuleEdit.spanishVersionsHint": "የምትፈልጋቸውን የስፓኒሽ ድምፅ ትርጉሞች ምረጥ፦ ካስቲሊያን ከስፔን ወይም ላቲኖ ከላቲን አሜሪካ። በስሙ ውስጥ እትም የሌለው ቅጂ የመረጥከውን በጭራሽ አይተካም። ምንም ካልተመረጠ፦ ማንኛውም።",
 	"settings.pickRuleEdit.spanishCast": "ካስቲሊያን (ስፔን)",
-	"settings.pickRuleEdit.spanishLat": "ላቲኖ"
+	"settings.pickRuleEdit.spanishLat": "ላቲኖ",
+	"settings.pickRuleEdit.foldersDesc": "በዚህ የጥራት ስብስብ ላይ ያሉ አዳዲስ ርዕሶች አቃፊ ካልመረጡ እዚህ ይገባሉ።",
+	"settings.pickRuleEdit.usualFolder": "የተለመደው አቃፊ"
 }

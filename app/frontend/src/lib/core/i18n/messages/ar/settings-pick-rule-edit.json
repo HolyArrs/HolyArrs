@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "النسخ الإسبانية",
 	"settings.pickRuleEdit.spanishVersionsHint": "اختر الدبلجات الإسبانية التي تريدها: القشتالية من إسبانيا أو Latino من أمريكا اللاتينية. النسخة التي لا يذكر اسمها نسخة لا تحل أبدًا محل نسخة اخترتها. بلا اختيار: أي نسخة.",
 	"settings.pickRuleEdit.spanishCast": "القشتالية (إسبانيا)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "تذهب العناوين الجديدة بمجموعة الجودة هذه إلى هنا ما لم تختر مجلدًا.",
+	"settings.pickRuleEdit.usualFolder": "المجلد المعتاد"
 }

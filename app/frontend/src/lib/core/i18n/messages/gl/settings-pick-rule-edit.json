@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versións en español",
 	"settings.pickRuleEdit.spanishVersionsHint": "Escolle as dobraxes en español que queres: castelán de España ou latino de América Latina. Unha copia sen versión no nome nunca substitúe unha que escolleses. Ningunha escollida: calquera.",
 	"settings.pickRuleEdit.spanishCast": "Castelán (España)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Os títulos novos con este conxunto de calidade van aquí, agás que escollas un cartafol.",
+	"settings.pickRuleEdit.usualFolder": "Cartafol habitual"
 }

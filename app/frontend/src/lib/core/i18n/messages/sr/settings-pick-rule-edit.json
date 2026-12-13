@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Шпанске верзије",
 	"settings.pickRuleEdit.spanishVersionsHint": "Изабери жељене шпанске синхронизације: кастиљанска из Шпаније или Latino из Латинске Америке. Копија без верзије у имену никад не замењује изабрану. Ништа: било која.",
 	"settings.pickRuleEdit.spanishCast": "Кастиљански (Шпанија)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Нови наслови са овим скупом квалитета иду овде, осим ако не изаберете фасциклу.",
+	"settings.pickRuleEdit.usualFolder": "Уобичајена фасцикла"
 }

@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spanyol változatok",
 	"settings.pickRuleEdit.spanishVersionsHint": "Válaszd ki a kívánt spanyol szinkronokat: kasztíliai Spanyolországból vagy Latino Latin-Amerikából. A névben változat nélküli másolat soha nem cseréli le a választottat. Semmi: bármelyik.",
 	"settings.pickRuleEdit.spanishCast": "Kasztíliai (Spanyolország)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Az ezzel a minőségkészlettel felvett új címek ide kerülnek, hacsak nem választ mappát.",
+	"settings.pickRuleEdit.usualFolder": "A szokásos mappa"
 }

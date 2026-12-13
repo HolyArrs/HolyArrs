@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Hispaania versioonid",
 	"settings.pickRuleEdit.spanishVersionsHint": "Vali soovitud hispaania dublaažid: kastiilia Hispaaniast või Latino Ladina-Ameerikast. Koopia, mille nimes pole versiooni, ei asenda kunagi valitut. Pole valitud: ükskõik milline.",
 	"settings.pickRuleEdit.spanishCast": "Kastiilia (Hispaania)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Selle kvaliteedikomplektiga uued nimetused lähevad siia, kui te kausta ei vali.",
+	"settings.pickRuleEdit.usualFolder": "Tavaline kaust"
 }

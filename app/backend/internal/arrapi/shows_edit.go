@@ -90,7 +90,7 @@ func (h *handler) addOneSeries(ctx context.Context, in seriesIn, by domain.Actor
 	} else if id != 0 {
 		return 0, &failure{PropertyName: "TvdbId", ErrorMessage: showAlreadyAdded, AttemptedValue: in.TvdbID, ErrorCode: "AlreadyInLibrary"}, nil
 	}
-	folder, ok := h.folderByPath(ctx, in.RootFolderPath)
+	folder, ok := h.folderByPath(ctx, in.RootFolderPath, int64(in.QualityProfileID))
 	if !ok {
 		return 0, &failure{PropertyName: "RootFolderPath", ErrorMessage: "no TV show Library folder has this path", AttemptedValue: in.RootFolderPath}, nil
 	}

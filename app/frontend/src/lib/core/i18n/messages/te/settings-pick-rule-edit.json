@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "స్పానిష్ వెర్షన్‌లు",
 	"settings.pickRuleEdit.spanishVersionsHint": "మీకు కావలసిన స్పానిష్ డబ్‌లు ఎంచుకోండి: స్పెయిన్ కాస్టిలియన్ లేదా లాటిన్ అమెరికా Latino. పేరులో వెర్షన్ లేని కాపీ మీరు ఎంచుకున్నదాన్ని ఎప్పుడూ మార్చదు. ఏదీ ఎంచుకోకపోతే: ఏదైనా.",
 	"settings.pickRuleEdit.spanishCast": "కాస్టిలియన్ (స్పెయిన్)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "మీరు ఫోల్డర్ ఎంచుకోకపోతే, ఈ క్వాలిటీ సెట్‌లోని కొత్త టైటిళ్లు ఇక్కడికి వెళ్తాయి.",
+	"settings.pickRuleEdit.usualFolder": "మామూలు ఫోల్డర్"
 }

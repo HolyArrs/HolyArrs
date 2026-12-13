@@ -1,6 +1,7 @@
 package requests
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -494,6 +495,9 @@ func (s *Service) addShowForAsk(ctx context.Context, a domain.Ask, set Settings,
 	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
 		return 0, false, err
 	}
+	// A folder chosen for this ask (the person's own, anime, the request
+	// rules') stands before the one on its Pick rules.
+	chosenFolder := set.ShowLibraryFolderID
 	if set, err = s.withAddDefaults(ctx, a, set); err != nil {
 		return 0, false, err
 	}
@@ -502,6 +506,9 @@ func (s *Service) addShowForAsk(ctx context.Context, a domain.Ask, set Settings,
 	}
 	if err := linePlace(ctx, s.Store.Read(), a, set, &opt); err != nil {
 		return 0, false, err
+	}
+	if !a.FourK && opt.LibraryFolderID == 0 && chosenFolder == 0 {
+		opt.LibraryFolderID = library.RulesFolder(ctx, s.Store.Read(), cmp.Or(opt.PickRulesID, set.ShowPickRulesID), "show")
 	}
 	kept := false
 	if tid != 0 {

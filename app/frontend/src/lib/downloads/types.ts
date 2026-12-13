@@ -121,4 +121,6 @@ export interface PickRulesDetail {
 	revision: number;
 	body: PickRulesBody;
 	in_use: PickRulesUse;
+	movie_folder_id: number;
+	show_folder_id: number;
 }

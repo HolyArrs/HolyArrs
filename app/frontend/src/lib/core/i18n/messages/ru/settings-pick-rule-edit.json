@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Испанские версии",
 	"settings.pickRuleEdit.spanishVersionsHint": "Выберите нужные испанские дубляжи: кастильский из Испании или Latino из Латинской Америки. Копия без версии в названии никогда не заменит выбранную. Ничего: любая.",
 	"settings.pickRuleEdit.spanishCast": "Кастильский (Испания)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Новые названия с этим набором качества попадают сюда, если вы не выберете папку.",
+	"settings.pickRuleEdit.usualFolder": "Обычная папка"
 }

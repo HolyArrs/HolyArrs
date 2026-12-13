@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Испани хувилбарууд",
 	"settings.pickRuleEdit.spanishVersionsHint": "Хүссэн испани дубляжаа сонгоно уу: Испанийн кастиль эсвэл Латин Америкийн латино. Нэрэндээ хувилбаргүй хувь таны сонгосныг хэзээ ч солихгүй. Юу ч сонгоогүй: аль ч.",
 	"settings.pickRuleEdit.spanishCast": "Кастиль (Испани)",
-	"settings.pickRuleEdit.spanishLat": "Латино"
+	"settings.pickRuleEdit.spanishLat": "Латино",
+	"settings.pickRuleEdit.foldersDesc": "Та хавтас сонгоогүй бол энэ чанарын багцын шинэ гарчгууд энд орно.",
+	"settings.pickRuleEdit.usualFolder": "Ердийн хавтас"
 }

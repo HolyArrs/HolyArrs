@@ -555,6 +555,9 @@ export interface PickRulesView {
 	kinds: string[];
 	preset: boolean;
 	in_use?: number;
+	/** The Library folders new titles on these rules go to; 0 is none. */
+	movie_folder_id?: number;
+	show_folder_id?: number;
 }
 
 export interface PickRulesStep {

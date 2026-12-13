@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "نسخه‌های اسپانیایی",
 	"settings.pickRuleEdit.spanishVersionsHint": "دوبله‌های اسپانیایی دلخواه را انتخاب کنید: کاستیلی از اسپانیا یا Latino از آمریکای لاتین. نسخه‌ای که در نامش نسخه ندارد هرگز جای نسخهٔ انتخابی را نمی‌گیرد. هیچ: هر کدام.",
 	"settings.pickRuleEdit.spanishCast": "کاستیلی (اسپانیا)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "عنوان‌های تازه با این مجموعهٔ کیفیت به اینجا می‌روند، مگر اینکه پوشه‌ای انتخاب کنید.",
+	"settings.pickRuleEdit.usualFolder": "پوشهٔ همیشگی"
 }

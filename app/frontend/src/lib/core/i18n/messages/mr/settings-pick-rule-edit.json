@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "स्पॅनिश आवृत्त्या",
 	"settings.pickRuleEdit.spanishVersionsHint": "तुम्हाला हवे असलेले स्पॅनिश डब निवडा: स्पेनचे कॅस्टिलियन किंवा लॅटिन अमेरिकेचे लॅटिनो. नावात आवृत्ती नसलेली प्रत तुम्ही निवडलेली कधीच बदलत नाही. काही निवडले नाही: कोणतीही.",
 	"settings.pickRuleEdit.spanishCast": "कॅस्टिलियन (स्पेन)",
-	"settings.pickRuleEdit.spanishLat": "लॅटिनो"
+	"settings.pickRuleEdit.spanishLat": "लॅटिनो",
+	"settings.pickRuleEdit.foldersDesc": "तुम्ही फोल्डर निवडले नाही तर या क्वालिटी सेटमधील नवीन शीर्षके इथे जातात.",
+	"settings.pickRuleEdit.usualFolder": "नेहमीचे फोल्डर"
 }

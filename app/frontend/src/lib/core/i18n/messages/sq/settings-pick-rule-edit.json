@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versionet spanjolle",
 	"settings.pickRuleEdit.spanishVersionsHint": "Zgjidhni dublimet spanjolle që doni: kastiliane nga Spanja ose latino nga Amerika Latine. Një kopje pa version në emër nuk zëvendëson kurrë një që keni zgjedhur. Asnjë e zgjedhur: çdonjëra.",
 	"settings.pickRuleEdit.spanishCast": "Kastiliane (Spanjë)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Titujt e rinj me këtë grup cilësie shkojnë këtu, nëse nuk zgjidhni një dosje.",
+	"settings.pickRuleEdit.usualFolder": "Dosja e zakonshme"
 }

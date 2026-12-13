@@ -275,11 +275,14 @@ func (h *handler) folders(ctx context.Context) (map[int64]mediafiles.LibraryFold
 }
 
 // folderByPath finds this side's Library folder for a rootFolderPath. An
-// empty path means the saved Movies and TV default folder while it can be
-// used, else 0 (the usual pick).
-func (h *handler) folderByPath(ctx context.Context, p string) (int64, bool) {
+// empty path means the folder set on the Pick rules, else the saved Movies
+// and TV default folder while it can be used, else 0 (the usual pick).
+func (h *handler) folderByPath(ctx context.Context, p string, rules int64) (int64, bool) {
 	p = strings.TrimRight(strings.TrimSpace(p), `/\`)
 	if p == "" {
+		if id := library.RulesFolder(ctx, h.Store.Read(), rules, h.folderKind()); id != 0 {
+			return id, true
+		}
 		d, _, err := library.ReadTitleDefaults(ctx, h.Store.Read())
 		if err != nil {
 			return 0, true

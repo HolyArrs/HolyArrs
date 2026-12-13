@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "កំណែអេស្ប៉ាញ",
 	"settings.pickRuleEdit.spanishVersionsHint": "រើសការបញ្ចូលសំឡេងអេស្ប៉ាញដែលអ្នកចង់បាន៖ Castilian ពីអេស្ប៉ាញ ឬ Latino ពីអាមេរិកឡាទីន។ ច្បាប់ដែលគ្មានកំណែក្នុងឈ្មោះ មិនដែលជំនួសមួយដែលអ្នកបានរើសទេ។ មិនបានរើស៖ ណាមួយក៏បាន។",
 	"settings.pickRuleEdit.spanishCast": "Castilian (អេស្ប៉ាញ)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "ចំណងជើងថ្មីក្នុងឈុតគុណភាពនេះចូលទីនេះ លុះត្រាតែអ្នកជ្រើសថតផ្សេង។",
+	"settings.pickRuleEdit.usualFolder": "ថតធម្មតា"
 }

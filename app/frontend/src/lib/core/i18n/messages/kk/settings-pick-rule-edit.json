@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Испан нұсқалары",
 	"settings.pickRuleEdit.spanishVersionsHint": "Қажет испан дубляждарын таңдаңыз: Испаниядан кастилия немесе Латын Америкасынан латино. Атауында нұсқасы жоқ көшірме сіз таңдағанын ешқашан ауыстырмайды. Ештеңе таңдалмаса: кез келгені.",
 	"settings.pickRuleEdit.spanishCast": "Кастилия (Испания)",
-	"settings.pickRuleEdit.spanishLat": "Латино"
+	"settings.pickRuleEdit.spanishLat": "Латино",
+	"settings.pickRuleEdit.foldersDesc": "Қалта таңдамасаңыз, осы сапа жиынындағы жаңа атаулар осында түседі.",
+	"settings.pickRuleEdit.usualFolder": "Әдеттегі қалта"
 }

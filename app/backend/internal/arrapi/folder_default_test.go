@@ -25,17 +25,17 @@ func TestFolderByPath_EmptyTakesAddDefault(t *testing.T) {
 	folder("show")
 	movies, shows := folder("movie"), folder("show")
 	radarr, sonarr := &handler{Deps: Deps{Store: st}, side: "radarr"}, &handler{Deps: Deps{Store: st}, side: "sonarr"}
-	if id, ok := radarr.folderByPath(ctx, ""); !ok || id != 0 {
+	if id, ok := radarr.folderByPath(ctx, "", 0); !ok || id != 0 {
 		t.Fatalf("no default: %d %v, want 0", id, ok)
 	}
 	defs := library.TitleDefaults{Movie: library.KindDefaults{LibraryFolderID: movies}, Show: library.KindDefaults{LibraryFolderID: shows}}
 	if err := library.SetTitleDefaults(ctx, st, defs, []string{"movie_library_folder_id", "show_library_folder_id"}, domain.System); err != nil {
 		t.Fatal(err)
 	}
-	if id, ok := radarr.folderByPath(ctx, " "); !ok || id != movies {
+	if id, ok := radarr.folderByPath(ctx, " ", 0); !ok || id != movies {
 		t.Fatalf("movie: %d %v, want %d", id, ok, movies)
 	}
-	if id, ok := sonarr.folderByPath(ctx, ""); !ok || id != shows {
+	if id, ok := sonarr.folderByPath(ctx, "", 0); !ok || id != shows {
 		t.Fatalf("show: %d %v, want %d", id, ok, shows)
 	}
 	if err := st.Write(ctx, func(tx *sql.Tx) error {
@@ -44,7 +44,7 @@ func TestFolderByPath_EmptyTakesAddDefault(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if id, ok := radarr.folderByPath(ctx, ""); !ok || id != 0 {
+	if id, ok := radarr.folderByPath(ctx, "", 0); !ok || id != 0 {
 		t.Fatalf("gone default: %d %v, want 0", id, ok)
 	}
 }

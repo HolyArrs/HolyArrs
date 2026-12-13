@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versi Sepanyol",
 	"settings.pickRuleEdit.spanishVersionsHint": "Pilih alih suara Sepanyol yang anda mahu: Castilia dari Sepanyol atau Latino dari Amerika Latin. Salinan tanpa versi dalam nama tidak pernah menggantikan versi pilihan. Tiada: mana-mana.",
 	"settings.pickRuleEdit.spanishCast": "Castilia (Sepanyol)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Tajuk baharu dengan set kualiti ini masuk ke sini kecuali anda memilih folder.",
+	"settings.pickRuleEdit.usualFolder": "Folder biasa"
 }

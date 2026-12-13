@@ -8,6 +8,7 @@
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { rulesFolder, type TitleKind } from './title-defaults.ts';
 	import { copyEdition, inspectedAudio, languageList, versionCriteria } from './copy-controls.ts';
 	import { api, message } from '../core/api.ts';
 	import { session } from '../core/session.svelte.ts';
@@ -99,7 +100,7 @@
 		try {
 			await choices();
 			addRules = rules[0]?.id ?? 0;
-			addFolder = folders[0]?.id ?? 0;
+			addFolder = rulesFolder(rules, addRules, folders, kind as TitleKind) || (folders[0]?.id ?? 0);
 			addOpen = true;
 		} catch (e) {
 			toasts.push(t('mediafiles.copy.formFailed'), 'fail', { body: message(e) });
@@ -205,7 +206,7 @@
 	<form id="keep-add-form" class="sheet-form" onsubmit={keepAndAdd}>
 
 		<div class="field"><label for="copy-new-label">{t('mediafiles.copy.versionName')}</label><input id="copy-new-label" class="input" bind:value={addLabel} maxlength="40" required /></div>
-		<div class="field"><label for="copy-new-rules">{t('mediafiles.copy.pickRules')}</label><select id="copy-new-rules" class="input" bind:value={addRules}>{#each rules as rule (rule.id)}<option value={rule.id}>{rule.name}</option>{/each}</select></div>
+		<div class="field"><label for="copy-new-rules">{t('mediafiles.copy.pickRules')}</label><select id="copy-new-rules" class="input" bind:value={addRules} onchange={() => (addFolder = rulesFolder(rules, addRules, folders, kind as TitleKind) || addFolder)}>{#each rules as rule (rule.id)}<option value={rule.id}>{rule.name}</option>{/each}</select></div>
 		<div class="field"><label for="copy-new-folder">{t('mediafiles.copy.libraryFolder')}</label><select id="copy-new-folder" class="input" bind:value={addFolder}>{#each folders as folder (folder.id)}<option value={folder.id}>{folder.label || folder.path} ({folder.path})</option>{/each}</select></div>
 		<div class="field"><label for="copy-new-edition">{t('mediafiles.copy.editionWish')} <span class="muted">{t('mediafiles.copy.optional')}</span></label><input id="copy-new-edition" class="input" bind:value={addEdition} maxlength="80" placeholder={t('mediafiles.copy.editionExample')} /></div>
 		<div class="field"><label for="copy-new-audio">{t('mediafiles.copy.audioWish')} <span class="muted">{t('mediafiles.copy.optionalAudio')}</span></label><input id="copy-new-audio" class="input" bind:value={addAudio} placeholder={t('mediafiles.copy.audioExample')} /></div>

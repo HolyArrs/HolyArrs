@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "İspan versiyaları",
 	"settings.pickRuleEdit.spanishVersionsHint": "İstədiyiniz ispan dublyajlarını seçin: İspaniyadan Kastiliya və ya Latın Amerikasından Latino. Adında versiya olmayan nüsxə seçdiyinizi heç vaxt əvəz etmir. Heç biri seçilməyib: istənilən.",
 	"settings.pickRuleEdit.spanishCast": "Kastiliya (İspaniya)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Bu keyfiyyət dəstindəki yeni adlar, qovluq seçməsəniz, bura gedir.",
+	"settings.pickRuleEdit.usualFolder": "Adi qovluq"
 }

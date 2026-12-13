@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Шпански верзии",
 	"settings.pickRuleEdit.spanishVersionsHint": "Изберете ги шпанските синхронизации што ги сакате: кастилска од Шпанија или латино од Латинска Америка. Копија без верзија во името никогаш не ја заменува избраната. Ништо избрано: која било.",
 	"settings.pickRuleEdit.spanishCast": "Кастилска (Шпанија)",
-	"settings.pickRuleEdit.spanishLat": "Латино"
+	"settings.pickRuleEdit.spanishLat": "Латино",
+	"settings.pickRuleEdit.foldersDesc": "Новите наслови со овој сет за квалитет одат тука, освен ако не изберете папка.",
+	"settings.pickRuleEdit.usualFolder": "Вообичаената папка"
 }

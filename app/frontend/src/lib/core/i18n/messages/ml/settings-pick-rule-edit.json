@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "സ്പാനിഷ് പതിപ്പുകൾ",
 	"settings.pickRuleEdit.spanishVersionsHint": "വേണ്ട സ്പാനിഷ് ഡബ്ബുകൾ തിരഞ്ഞെടുക്കുക: സ്പെയിനിലെ കാസ്റ്റിലിയൻ അല്ലെങ്കിൽ ലാറ്റിൻ അമേരിക്കയിലെ Latino. പേരിൽ പതിപ്പില്ലാത്ത പകർപ്പ് നിങ്ങൾ തിരഞ്ഞെടുത്തതിനെ ഒരിക്കലും മാറ്റില്ല. ഒന്നും തിരഞ്ഞെടുത്തില്ലെങ്കിൽ: ഏതും.",
 	"settings.pickRuleEdit.spanishCast": "കാസ്റ്റിലിയൻ (സ്പെയിൻ)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "നിങ്ങൾ ഫോൾഡർ തിരഞ്ഞെടുത്തില്ലെങ്കിൽ ഈ ക്വാളിറ്റി സെറ്റിലെ പുതിയ ടൈറ്റിലുകൾ ഇവിടെ പോകും.",
+	"settings.pickRuleEdit.usualFolder": "പതിവ് ഫോൾഡർ"
 }

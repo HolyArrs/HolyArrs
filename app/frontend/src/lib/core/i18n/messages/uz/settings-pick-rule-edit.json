@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Ispancha versiyalar",
 	"settings.pickRuleEdit.spanishVersionsHint": "Kerakli ispancha dublyajlarni tanlang: Ispaniyadan kastilcha yoki Lotin Amerikasidan latino. Nomida versiya bo‘lmagan nusxa tanlaganingizni hech qachon almashtirmaydi. Hech biri tanlanmasa: istalgani.",
 	"settings.pickRuleEdit.spanishCast": "Kastilcha (Ispaniya)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Jild tanlamasangiz, shu sifat to‘plamidagi yangi nomlar shu yerga tushadi.",
+	"settings.pickRuleEdit.usualFolder": "Odatdagi jild"
 }

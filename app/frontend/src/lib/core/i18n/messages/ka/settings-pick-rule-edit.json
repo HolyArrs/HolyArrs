@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ესპანური ვერსიები",
 	"settings.pickRuleEdit.spanishVersionsHint": "აირჩიეთ სასურველი ესპანური გახმოვანებები: კასტილიური ესპანეთიდან ან ლათინური ლათინური ამერიკიდან. ასლი, რომლის სახელშიც ვერსია არ არის, არასდროს ჩაანაცვლებს თქვენ მიერ არჩეულს. არაფერი არჩეული: ნებისმიერი.",
 	"settings.pickRuleEdit.spanishCast": "კასტილიური (ესპანეთი)",
-	"settings.pickRuleEdit.spanishLat": "ლათინური"
+	"settings.pickRuleEdit.spanishLat": "ლათინური",
+	"settings.pickRuleEdit.foldersDesc": "ხარისხის ამ ნაკრების ახალი სათაურები აქ მოხვდება, თუ საქაღალდეს არ აირჩევთ.",
+	"settings.pickRuleEdit.usualFolder": "ჩვეულებრივი საქაღალდე"
 }

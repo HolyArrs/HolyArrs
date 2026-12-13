@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versiuni spaniole",
 	"settings.pickRuleEdit.spanishVersionsHint": "Alege dublajele spaniole dorite: castiliană din Spania sau Latino din America Latină. O copie fără versiune în nume nu înlocuiește niciodată una aleasă. Niciuna: oricare.",
 	"settings.pickRuleEdit.spanishCast": "Castiliană (Spania)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Titlurile noi cu acest set de calitate ajung aici, dacă nu alegeți un dosar.",
+	"settings.pickRuleEdit.usualFolder": "Dosarul obișnuit"
 }

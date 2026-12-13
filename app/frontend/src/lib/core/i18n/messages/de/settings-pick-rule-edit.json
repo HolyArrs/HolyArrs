@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spanische Fassungen",
 	"settings.pickRuleEdit.spanishVersionsHint": "Wähle die gewünschten spanischen Synchronfassungen: Kastilisch aus Spanien oder Latino aus Lateinamerika. Eine Kopie ohne Fassung im Namen ersetzt nie eine gewählte. Keine gewählt: alle.",
 	"settings.pickRuleEdit.spanishCast": "Kastilisch (Spanien)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Neue Titel mit diesem Qualitätsset landen hier, wenn du keinen Ordner wählst.",
+	"settings.pickRuleEdit.usualFolder": "Üblicher Ordner"
 }

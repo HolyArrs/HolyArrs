@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spaanse versies",
 	"settings.pickRuleEdit.spanishVersionsHint": "Kies de Spaanse nasynchronisaties die je wilt: Castiliaans uit Spanje of Latino uit Latijns-Amerika. Een kopie zonder versie in de naam vervangt nooit een gekozen versie. Geen: elke.",
 	"settings.pickRuleEdit.spanishCast": "Castiliaans (Spanje)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nieuwe titels met deze kwaliteitsset komen hier, tenzij je een map kiest.",
+	"settings.pickRuleEdit.usualFolder": "Gebruikelijke map"
 }

@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ਸਪੇਨੀ ਵਰਜਨ",
 	"settings.pickRuleEdit.spanishVersionsHint": "ਆਪਣੀਆਂ ਚਾਹੀਆਂ ਸਪੇਨੀ ਡਬਿੰਗਾਂ ਚੁਣੋ: ਸਪੇਨ ਤੋਂ ਕਾਸਟੀਲੀਅਨ ਜਾਂ ਲਾਤੀਨੀ ਅਮਰੀਕਾ ਤੋਂ ਲਾਤੀਨੋ। ਨਾਂ ਵਿੱਚ ਵਰਜਨ ਤੋਂ ਬਿਨਾਂ ਕਾਪੀ ਤੁਹਾਡੀ ਚੁਣੀ ਨੂੰ ਕਦੇ ਨਹੀਂ ਬਦਲਦੀ। ਕੋਈ ਨਾ ਚੁਣੀ: ਕੋਈ ਵੀ।",
 	"settings.pickRuleEdit.spanishCast": "ਕਾਸਟੀਲੀਅਨ (ਸਪੇਨ)",
-	"settings.pickRuleEdit.spanishLat": "ਲਾਤੀਨੋ"
+	"settings.pickRuleEdit.spanishLat": "ਲਾਤੀਨੋ",
+	"settings.pickRuleEdit.foldersDesc": "ਜੇ ਤੁਸੀਂ ਕੋਈ ਫੋਲਡਰ ਨਹੀਂ ਚੁਣਦੇ, ਤਾਂ ਇਸ ਕੁਆਲਿਟੀ ਸੈੱਟ ਦੇ ਨਵੇਂ ਟਾਈਟਲ ਇੱਥੇ ਜਾਂਦੇ ਹਨ।",
+	"settings.pickRuleEdit.usualFolder": "ਆਮ ਫੋਲਡਰ"
 }

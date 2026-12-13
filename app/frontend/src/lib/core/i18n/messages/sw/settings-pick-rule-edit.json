@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Matoleo ya Kihispania",
 	"settings.pickRuleEdit.spanishVersionsHint": "Chagua sauti za Kihispania unazotaka: Castilian kutoka Uhispania au Latino kutoka Amerika ya Kusini. Nakala isiyo na toleo katika jina lake haibadilishi kamwe uliyochagua. Hakuna iliyochaguliwa: yoyote.",
 	"settings.pickRuleEdit.spanishCast": "Castilian (Uhispania)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Mada mpya zilizo na seti hii ya ubora huenda hapa usipochagua folda.",
+	"settings.pickRuleEdit.usualFolder": "Folda ya kawaida"
 }

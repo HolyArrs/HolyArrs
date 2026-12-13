@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "هسپانوي نسخې",
 	"settings.pickRuleEdit.spanishVersionsHint": "هغه هسپانوي ډوبونه وټاکئ چې غواړئ یې: کاستیلیایي له هسپانیې یا لاتینو له لاتینې امریکا. هغه کاپي چې په نوم کې یې نسخه نه وي هېڅکله ستاسو ټاکل شوې نه بدلوي. که هیڅ ونه ټاکل شي: هر یو.",
 	"settings.pickRuleEdit.spanishCast": "کاستیلیایي (هسپانیه)",
-	"settings.pickRuleEdit.spanishLat": "لاتینو"
+	"settings.pickRuleEdit.spanishLat": "لاتینو",
+	"settings.pickRuleEdit.foldersDesc": "که تاسو پوښۍ ونه ټاکئ، د دې کیفیت ټولګې نوي سرلیکونه دلته ځي.",
+	"settings.pickRuleEdit.usualFolder": "معمولي پوښۍ"
 }

@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Izinguqulo zeSpanishi",
 	"settings.pickRuleEdit.spanishVersionsHint": "Khetha ukuhunyushwa kwezwi kweSpanishi okufunayo: isiCastilian saseSpain noma isiLatino saseLatin America. Ikhophi engenayo inguqulo egameni layo ayilithatheli indawo eyokhethile. Uma kungakhethwanga lutho: noma yisiphi.",
 	"settings.pickRuleEdit.spanishCast": "IsiCastilian (Spain)",
-	"settings.pickRuleEdit.spanishLat": "IsiLatino"
+	"settings.pickRuleEdit.spanishLat": "IsiLatino",
+	"settings.pickRuleEdit.foldersDesc": "Izihloko ezintsha ezikule sethi yekhwalithi ziya lapha ngaphandle uma ukhetha ifolda.",
+	"settings.pickRuleEdit.usualFolder": "Ifolda evamile"
 }

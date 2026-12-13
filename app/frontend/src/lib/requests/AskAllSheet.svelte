@@ -9,7 +9,7 @@
 	import { api } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { refreshInbox } from '../core/inbox.svelte.ts';
-	import { gateChoices, loadChoices, needsFolder, savedDefaults, startChoices, autoFolder, grouped, folderToSend } from '../mediafiles/index.ts';
+	import { gateChoices, loadChoices, needsFolder, savedDefaults, startChoices, autoFolder, grouped, folderToSend, rulesFolder } from '../mediafiles/index.ts';
 	import { session } from '../core/session.svelte.ts';
 	import type { LibraryFolder, PickRulesView, TitleView } from '../core/types.ts';
 	import type { AskLimit } from './types.ts';
@@ -155,7 +155,7 @@
 					</div>{:else}<p class="hint" data-testid="hands-off-hint">{t('requests.add.handsOff')}</p>{/if}
 					<div class="field">
 						<label for="all-rules">{t('requests.add.rules')}</label>
-						<select id="all-rules" class="input" bind:value={rulesId}>
+						<select id="all-rules" class="input" bind:value={rulesId} onchange={() => (folderId = rulesFolder(rules, rulesId, movieFolders, 'movie') || folderId)}>
 							{#each movieRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
 						</select>
 					</div>

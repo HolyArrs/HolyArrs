@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "स्पैनिश संस्करण",
 	"settings.pickRuleEdit.spanishVersionsHint": "अपनी पसंद की स्पैनिश डबिंग चुनें: स्पेन की कास्टिलियन या लैटिन अमेरिका की Latino। जिस कॉपी के नाम में संस्करण नहीं है, वह चुने हुए संस्करण की जगह कभी नहीं लेती। कुछ नहीं चुना: कोई भी।",
 	"settings.pickRuleEdit.spanishCast": "कास्टिलियन (स्पेन)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "जब तक आप कोई फ़ोल्डर न चुनें, इस क्वालिटी सेट के नए टाइटल यहाँ जाते हैं।",
+	"settings.pickRuleEdit.usualFolder": "सामान्य फ़ोल्डर"
 }

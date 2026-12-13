@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, secondVersion, builtInDefaults, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, secondVersion, builtInDefaults, folderForRules, rulesFolder, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import { detailsSources, episodeOrders, seasonChoices, seasonName, seasonWords } from '../shows/index.ts';
 	import { seasonRows, selectAll } from './season-list.ts';
 	import { askInfo, wantDetails } from './details.svelte.ts';
@@ -49,6 +49,9 @@
 	let place = $state<PlaceView | null>(null);
 	// True while the folder is one the storage groups chose (a manual group's first), so a new answer may change it.
 	let byPlace = false;
+	// True while the folder is the one set on the Pick rules; a folder picked by hand then stays.
+	let byRules = false;
+	let byHand = false;
 	// Counts place questions, so only the newest answer counts.
 	let asks = 0;
 	let rulesId = $state(0);
@@ -104,6 +107,7 @@
 		error = '';
 		place = null;
 		byPlace = false;
+		byHand = false;
 		asks++;
 		ready = false;
 		sheetOpen = true;
@@ -123,6 +127,8 @@
 		more = false;
 		chosen = [];
 		const sv = secondVersion(showRules, showFolders, folderId);
+		byRules = rulesFolder(rules, rulesId, showFolders, 'show') === folderId && folderId > 0;
+		if (!byRules && rulesFolder(rules, rulesId, showFolders, 'show')) pickedRules();
 		moreLabel = sv.label;
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
@@ -147,8 +153,24 @@
 
 	function chooseFolder() {
 		byPlace = false;
+		byRules = false;
+		byHand = true;
 		chooseRules(folderId);
 		void loadPlace();
+	}
+
+	// Other Pick rules: the folder set on them, unless one was picked by hand.
+	function pickedRules() {
+		if (!byHand) {
+			({ folderId, byRules } = folderForRules(folderId, byRules, titleDefaults, folders, rules, rulesId, 'show'));
+			if (byRules) byPlace = false;
+		}
+		void loadPlace();
+	}
+
+	// The second Version follows the folder set on its Pick rules.
+	function pickedMoreRules() {
+		moreFolder = rulesFolder(rules, moreRules, showFolders, 'show') || moreFolder;
 	}
 
 	// Folders that answer after the sheet opened: start from the usual folder and Pick rules then.
@@ -247,7 +269,7 @@
 				</div>{:else}<p class="hint" data-testid="hands-off-hint">{t('requests.add.handsOff')}</p>{/if}
 				<div class="field">
 					<label for="show-rules">{t('requests.add.rules')}</label>
-					<select id="show-rules" class="input" bind:value={rulesId} onchange={() => void loadPlace()}>
+					<select id="show-rules" class="input" bind:value={rulesId} onchange={pickedRules}>
 						{#each showRules as r (r.id)}
 							<option value={r.id}>{r.name}</option>
 						{/each}
@@ -324,7 +346,7 @@
 						</div>
 						<div class="field">
 							<label for="show-more-rules">{t('requests.add.moreRules')}</label>
-							<select id="show-more-rules" class="input" bind:value={moreRules}>
+							<select id="show-more-rules" class="input" bind:value={moreRules} onchange={pickedMoreRules}>
 								{#each showRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
 							</select>
 						</div>

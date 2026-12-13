@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Espanjankieliset versiot",
 	"settings.pickRuleEdit.spanishVersionsHint": "Valitse haluamasi espanjalaiset dubbaukset: kastilia Espanjasta tai Latino Latinalaisesta Amerikasta. Kopio, jonka nimessä ei ole versiota, ei koskaan korvaa valittua. Ei valintaa: mikä tahansa.",
 	"settings.pickRuleEdit.spanishCast": "Kastilia (Espanja)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Tämän laatusarjan uudet nimikkeet menevät tänne, ellet valitse kansiota.",
+	"settings.pickRuleEdit.usualFolder": "Tavallinen kansio"
 }

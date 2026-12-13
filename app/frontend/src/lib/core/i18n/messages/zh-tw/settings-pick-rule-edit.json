@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "西班牙語版本",
 	"settings.pickRuleEdit.spanishVersionsHint": "選擇想要的西班牙語配音：西班牙的卡斯提亞語或拉丁美洲的 Latino。名稱中沒有版本的副本絕不會取代你選的版本。不選：任意。",
 	"settings.pickRuleEdit.spanishCast": "卡斯提亞語（西班牙）",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "使用此畫質組合的新影片會存到這裡，除非你另選資料夾。",
+	"settings.pickRuleEdit.usualFolder": "慣用資料夾"
 }

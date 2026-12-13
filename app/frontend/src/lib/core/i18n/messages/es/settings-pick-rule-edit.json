@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versiones en español",
 	"settings.pickRuleEdit.spanishVersionsHint": "Elige los doblajes en español que quieres: castellano de España o Latino de Latinoamérica. Una copia sin versión en el nombre nunca reemplaza una elegida. Ninguna: cualquiera.",
 	"settings.pickRuleEdit.spanishCast": "Castellano (España)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Los títulos nuevos con este conjunto de calidad van aquí, salvo que elijas una carpeta.",
+	"settings.pickRuleEdit.usualFolder": "Carpeta habitual"
 }

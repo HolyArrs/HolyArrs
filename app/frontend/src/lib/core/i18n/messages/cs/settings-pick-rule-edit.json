@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Španělské verze",
 	"settings.pickRuleEdit.spanishVersionsHint": "Vyber španělské dabingy: kastilský ze Španělska nebo Latino z Latinské Ameriky. Kopie bez verze v názvu nikdy nenahradí vybranou. Nic nevybráno: jakákoli.",
 	"settings.pickRuleEdit.spanishCast": "Kastilština (Španělsko)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nové tituly s touto sadou kvality se ukládají sem, pokud nevyberete jinou složku.",
+	"settings.pickRuleEdit.usualFolder": "Obvyklá složka"
 }

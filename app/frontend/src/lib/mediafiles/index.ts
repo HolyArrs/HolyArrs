@@ -101,7 +101,7 @@ export { filterCounts } from './table.ts';
 export { filters } from './library.ts';
 export { firstOfLetter } from './library.ts';
 export { flipFrom, glidePosters } from './poster.ts';
-export { foldersFor } from './title-defaults.ts';
+export { folderForRules, foldersFor, rulesFolder } from './title-defaults.ts';
 export { followJob } from './organise.ts';
 export { finished } from './organise.ts';
 export { scanCount, waitOf } from './organise.ts';

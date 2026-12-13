@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spanish versions",
 	"settings.pickRuleEdit.spanishVersionsHint": "Pick the Spanish dubs you want: Castilian from Spain or Latino from Latin America. A copy with no version in its name never replaces one you picked. None picked: any.",
 	"settings.pickRuleEdit.spanishCast": "Castilian (Spain)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "New titles on this quality set go here unless you pick a folder.",
+	"settings.pickRuleEdit.usualFolder": "Usual folder"
 }

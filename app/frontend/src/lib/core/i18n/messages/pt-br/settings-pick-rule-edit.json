@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versões em espanhol",
 	"settings.pickRuleEdit.spanishVersionsHint": "Escolha as dublagens em espanhol que quer: castelhano da Espanha ou Latino da América Latina. Uma cópia sem versão no nome nunca substitui uma escolhida. Nenhuma: qualquer.",
 	"settings.pickRuleEdit.spanishCast": "Castelhano (Espanha)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Os novos títulos com este conjunto de qualidade vêm para cá, a menos que você escolha uma pasta.",
+	"settings.pickRuleEdit.usualFolder": "Pasta de costume"
 }

@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versi Spanyol",
 	"settings.pickRuleEdit.spanishVersionsHint": "Pilih sulih suara Spanyol yang diinginkan: Kastilia dari Spanyol atau Latino dari Amerika Latin. Salinan tanpa versi di namanya tidak pernah menggantikan versi pilihan. Tidak dipilih: apa saja.",
 	"settings.pickRuleEdit.spanishCast": "Kastilia (Spanyol)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Judul baru dengan set kualitas ini masuk ke sini kecuali Anda memilih folder.",
+	"settings.pickRuleEdit.usualFolder": "Folder biasa"
 }

@@ -117,5 +117,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spāņu versijas",
 	"settings.pickRuleEdit.spanishVersionsHint": "Izvēlies vēlamos spāņu dublējumus: kastīliešu no Spānijas vai Latino no Latīņamerikas. Kopija bez versijas nosaukumā nekad neaizstāj izvēlēto. Nekas: jebkura.",
 	"settings.pickRuleEdit.spanishCast": "Kastīliešu (Spānija)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Jauni nosaukumi ar šo kvalitātes kopu nonāk šeit, ja neizvēlaties mapi.",
+	"settings.pickRuleEdit.usualFolder": "Parastā mape"
 }
