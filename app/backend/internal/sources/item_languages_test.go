@@ -50,6 +50,11 @@ func TestAddLanguagesListFormats(t *testing.T) {
 			t.Errorf("%q = %v, want [en es]", v, got)
 		}
 	}
+	for _, v := range []string{"English (Subs: French/Spanish/German)", "English (Original) / Spanish (Subs: French)"} {
+		if got := addLanguages(nil, v); slices.Contains(got, "fr") || slices.Contains(got, "de") || !slices.Contains(got, "en") {
+			t.Errorf("%q = %v, bracketed subtitles must not count", v, got)
+		}
+	}
 	for _, v := range []string{"", "und", "mul", "Unknown", "Dual Audio"} {
 		if got := addLanguages(nil, v); len(got) != 0 {
 			t.Errorf("%q = %v, want none", v, got)

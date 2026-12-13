@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"regexp"
 	"slices"
 	"strings"
 
@@ -14,12 +15,16 @@ const sourceLanguagesKey = "source_languages"
 
 // languageSeparators are the ways Sources write a list in one value; a hyphen
 // only separates with spaces around it, so "pt-BR" stays one language.
+// bracketed is dropped before a value is split: what it holds is a note on a
+// language, often the subtitle languages, never more audio.
+var bracketed = regexp.MustCompile(`\([^)]*\)`)
+
 var languageSeparators = strings.NewReplacer(" - ", ",", "/", ",", "|", ",", ";", ",", "+", ",")
 
 // addLanguages adds the languages in one Source value ("French", "fr", "fre",
 // or a list such as "English - German") that the reader knows.
 func addLanguages(have []string, v string) []string {
-	for _, part := range strings.Split(languageSeparators.Replace(v), ",") {
+	for _, part := range strings.Split(languageSeparators.Replace(bracketed.ReplaceAllString(v, "")), ",") {
 		code := mediafiles.LanguageCode(part)
 		if code == "" {
 			base, _ := mediafiles.NormalizeLanguage(part)
