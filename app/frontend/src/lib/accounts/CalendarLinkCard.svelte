@@ -63,7 +63,7 @@
 
 {#if on !== null}
 	<SettingsCard id="calendar-link" title={t('accounts.calendarLink.title')} description={t('accounts.calendarLink.desc')} icon="calendar">
-		<div class="srow">
+		<div class="srow buttons">
 			<div class="txt"><span class="label" data-testid="calendar-link-state">{on ? t('accounts.calendarLink.on') : t('accounts.calendarLink.off')}</span></div>
 			<div class="ctl">
 				<Button variant={on ? 'secondary' : 'primary'} disabled={busy} onclick={make}>{on ? t('accounts.calendarLink.again') : t('accounts.calendarLink.make')}</Button>
@@ -74,14 +74,14 @@
 			<div class="srow">
 				<div class="txt"><label class="label" for="calendar-link-what">{t('accounts.calendarLink.what')}</label></div>
 				<div class="ctl">
-					<select id="calendar-link-what" value={mine ? 'mine' : 'library'} onchange={(e) => (mine = e.currentTarget.value === 'mine')}>
+					<select id="calendar-link-what" class="input" value={mine ? 'mine' : 'library'} onchange={(e) => (mine = e.currentTarget.value === 'mine')}>
 						<option value="library">{t('discover.calendar.wholeLibrary')}</option>
 						<option value="mine">{t('discover.calendar.myFollows')}</option>
 					</select>
 				</div>
 			</div>
 			<div class="address">
-				<input readonly value={address} aria-label={t('accounts.calendarLink.title')} data-testid="calendar-link-address" onfocus={(e) => e.currentTarget.select()} />
+				<input class="input" readonly value={address} aria-label={t('accounts.calendarLink.title')} data-testid="calendar-link-address" onfocus={(e) => e.currentTarget.select()} />
 				<Button variant="primary" onclick={copy}>{t('settings.users.copy')}</Button>
 			</div>
 			<p class="hint" role="status">{t('settings.users.copyNow')} {t('accounts.calendarLink.cinema')}</p>
@@ -92,6 +92,11 @@
 
 <style>
 	.ctl { flex-wrap: wrap; }
+	/* On a phone the buttons go under the words, so long words in any language keep the row's width. */
+	@media (max-width: 600px) {
+		.srow.buttons { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+		.srow.buttons > .ctl { justify-self: start; }
+	}
 	.address {
 		display: flex;
 		gap: 8px;
