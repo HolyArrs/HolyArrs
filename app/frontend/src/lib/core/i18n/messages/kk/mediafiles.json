@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Шығарылым тобы",
 	"mediafiles.heldBetter.points": "Ұпайлар",
 	"mediafiles.heldBetter.why": "Неліктен жақсырақ саналады",
-	"mediafiles.heldBetter.replace": "Жақсырақ көшірмемен ауыстыру"
+	"mediafiles.heldBetter.replace": "Жақсырақ көшірмемен ауыстыру",
+	"mediafiles.searchWords.label": "Іздеу сөздері",
+	"mediafiles.searchWords.hint": "Автоматты іздеу бұларды да іздейді. 3-ке дейін."
 }

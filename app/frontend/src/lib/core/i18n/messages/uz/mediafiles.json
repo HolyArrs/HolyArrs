@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Reliz guruhi",
 	"mediafiles.heldBetter.points": "Ballar",
 	"mediafiles.heldBetter.why": "Nima uchun yaxshiroq hisoblanadi",
-	"mediafiles.heldBetter.replace": "Yaxshiroq nusxaga almashtirish"
+	"mediafiles.heldBetter.replace": "Yaxshiroq nusxaga almashtirish",
+	"mediafiles.searchWords.label": "Qidiruv soʻzlari",
+	"mediafiles.searchWords.hint": "Avtomatik qidiruv bularni ham qidiradi. 3 tagacha."
 }

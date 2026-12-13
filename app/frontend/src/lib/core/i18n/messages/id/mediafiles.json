@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grup rilis",
 	"mediafiles.heldBetter.points": "Poin",
 	"mediafiles.heldBetter.why": "Mengapa dianggap lebih baik",
-	"mediafiles.heldBetter.replace": "Ganti dengan salinan yang lebih baik"
+	"mediafiles.heldBetter.replace": "Ganti dengan salinan yang lebih baik",
+	"mediafiles.searchWords.label": "Kata pencarian",
+	"mediafiles.searchWords.hint": "Pencarian otomatis juga mencari ini. Maksimal 3."
 }

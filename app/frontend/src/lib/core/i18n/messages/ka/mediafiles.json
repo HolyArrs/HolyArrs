@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "რელიზის ჯგუფი",
 	"mediafiles.heldBetter.points": "ქულები",
 	"mediafiles.heldBetter.why": "რატომ ითვლება უკეთესად",
-	"mediafiles.heldBetter.replace": "უკეთესი ასლით ჩანაცვლება"
+	"mediafiles.heldBetter.replace": "უკეთესი ასლით ჩანაცვლება",
+	"mediafiles.searchWords.label": "საძიებო სიტყვები",
+	"mediafiles.searchWords.hint": "ავტომატური ძიება მათაც ეძებს. მაქსიმუმ 3."
 }

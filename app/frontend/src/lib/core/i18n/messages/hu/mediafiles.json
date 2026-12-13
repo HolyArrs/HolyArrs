@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Kiadócsoport",
 	"mediafiles.heldBetter.points": "Pontok",
 	"mediafiles.heldBetter.why": "Miért számít jobbnak",
-	"mediafiles.heldBetter.replace": "Csere a jobb példányra"
+	"mediafiles.heldBetter.replace": "Csere a jobb példányra",
+	"mediafiles.searchWords.label": "Keresőszavak",
+	"mediafiles.searchWords.hint": "Az automatikus keresés ezeket is keresi. Legfeljebb 3."
 }

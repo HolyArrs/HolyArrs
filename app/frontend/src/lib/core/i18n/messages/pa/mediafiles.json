@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "ਰਿਲੀਜ਼ ਗਰੁੱਪ",
 	"mediafiles.heldBetter.points": "ਅੰਕ",
 	"mediafiles.heldBetter.why": "ਇਸਨੂੰ ਬਿਹਤਰ ਕਿਉਂ ਮੰਨਿਆ ਗਿਆ",
-	"mediafiles.heldBetter.replace": "ਬਿਹਤਰ ਕਾਪੀ ਨਾਲ ਬਦਲੋ"
+	"mediafiles.heldBetter.replace": "ਬਿਹਤਰ ਕਾਪੀ ਨਾਲ ਬਦਲੋ",
+	"mediafiles.searchWords.label": "ਖੋਜ ਸ਼ਬਦ",
+	"mediafiles.searchWords.hint": "ਆਟੋਮੈਟਿਕ ਖੋਜ ਇਨ੍ਹਾਂ ਨੂੰ ਵੀ ਲੱਭਦੀ ਹੈ। ਵੱਧ ਤੋਂ ਵੱਧ 3।"
 }

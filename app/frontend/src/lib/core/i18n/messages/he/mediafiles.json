@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "קבוצת ריליז",
 	"mediafiles.heldBetter.points": "נקודות",
 	"mediafiles.heldBetter.why": "למה הוא נחשב טוב יותר",
-	"mediafiles.heldBetter.replace": "החלפה בעותק הטוב יותר"
+	"mediafiles.heldBetter.replace": "החלפה בעותק הטוב יותר",
+	"mediafiles.searchWords.label": "מילות חיפוש",
+	"mediafiles.searchWords.hint": "החיפוש האוטומטי מחפש גם אותן. עד 3."
 }

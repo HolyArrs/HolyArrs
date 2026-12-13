@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Udgivergruppe",
 	"mediafiles.heldBetter.points": "Point",
 	"mediafiles.heldBetter.why": "Hvorfor den regnes for bedre",
-	"mediafiles.heldBetter.replace": "Erstat med den bedre kopi"
+	"mediafiles.heldBetter.replace": "Erstat med den bedre kopi",
+	"mediafiles.searchWords.label": "Søgeord",
+	"mediafiles.searchWords.hint": "Automatisk søgning leder også efter disse. Højst 3."
 }

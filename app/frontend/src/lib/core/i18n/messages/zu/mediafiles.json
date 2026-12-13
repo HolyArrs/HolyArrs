@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Iqembu elikhiphayo",
 	"mediafiles.heldBetter.points": "Amaphuzu",
 	"mediafiles.heldBetter.why": "Kungani ibhekwa njengengcono",
-	"mediafiles.heldBetter.replace": "Faka ikhophi engcono esikhundleni"
+	"mediafiles.heldBetter.replace": "Faka ikhophi engcono esikhundleni",
+	"mediafiles.searchWords.label": "Amagama okusesha",
+	"mediafiles.searchWords.hint": "Ukusesha okuzenzakalelayo kuphinde kusheshe lawa. Kufika ku-3."
 }

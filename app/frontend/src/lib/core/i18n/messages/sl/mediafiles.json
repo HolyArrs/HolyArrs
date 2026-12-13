@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Skupina izdajatelja",
 	"mediafiles.heldBetter.points": "Točke",
 	"mediafiles.heldBetter.why": "Zakaj velja za boljšo",
-	"mediafiles.heldBetter.replace": "Zamenjaj z boljšo kopijo"
+	"mediafiles.heldBetter.replace": "Zamenjaj z boljšo kopijo",
+	"mediafiles.searchWords.label": "Iskalne besede",
+	"mediafiles.searchWords.hint": "Samodejno iskanje išče tudi te. Največ 3."
 }

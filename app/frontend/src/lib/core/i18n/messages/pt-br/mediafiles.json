@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grupo de lançamento",
 	"mediafiles.heldBetter.points": "Pontos",
 	"mediafiles.heldBetter.why": "Por que ela é considerada melhor",
-	"mediafiles.heldBetter.replace": "Substituir pela cópia melhor"
+	"mediafiles.heldBetter.replace": "Substituir pela cópia melhor",
+	"mediafiles.searchWords.label": "Palavras de busca",
+	"mediafiles.searchWords.hint": "A busca automática também procura por elas. Até 3."
 }

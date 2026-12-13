@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Skupina vydania",
 	"mediafiles.heldBetter.points": "Body",
 	"mediafiles.heldBetter.why": "Prečo sa považuje za lepšiu",
-	"mediafiles.heldBetter.replace": "Nahradiť lepšou kópiou"
+	"mediafiles.heldBetter.replace": "Nahradiť lepšou kópiou",
+	"mediafiles.searchWords.label": "Vyhľadávacie slová",
+	"mediafiles.searchWords.hint": "Automatické vyhľadávanie hľadá aj tieto slová. Najviac 3."
 }

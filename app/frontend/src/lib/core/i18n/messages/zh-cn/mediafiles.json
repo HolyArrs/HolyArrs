@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "发布组",
 	"mediafiles.heldBetter.points": "分数",
 	"mediafiles.heldBetter.why": "为何认为它更好",
-	"mediafiles.heldBetter.replace": "用更好的版本替换"
+	"mediafiles.heldBetter.replace": "用更好的版本替换",
+	"mediafiles.searchWords.label": "搜索词",
+	"mediafiles.searchWords.hint": "自动搜索也会查找这些词。最多 3 个。"
 }

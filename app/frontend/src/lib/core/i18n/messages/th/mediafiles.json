@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "กลุ่มรีลีส",
 	"mediafiles.heldBetter.points": "คะแนน",
 	"mediafiles.heldBetter.why": "เหตุที่ถือว่าดีกว่า",
-	"mediafiles.heldBetter.replace": "แทนที่ด้วยสำเนาที่ดีกว่า"
+	"mediafiles.heldBetter.replace": "แทนที่ด้วยสำเนาที่ดีกว่า",
+	"mediafiles.searchWords.label": "คำค้นหา",
+	"mediafiles.searchWords.hint": "การค้นหาอัตโนมัติจะค้นหาคำเหล่านี้ด้วย สูงสุด 3 รายการ"
 }

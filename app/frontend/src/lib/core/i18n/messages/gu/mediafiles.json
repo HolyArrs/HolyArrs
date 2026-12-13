@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "રિલીઝ ગ્રુપ",
 	"mediafiles.heldBetter.points": "પોઇન્ટ",
 	"mediafiles.heldBetter.why": "તેને વધુ સારી કેમ ગણાય છે",
-	"mediafiles.heldBetter.replace": "વધુ સારી નકલથી બદલો"
+	"mediafiles.heldBetter.replace": "વધુ સારી નકલથી બદલો",
+	"mediafiles.searchWords.label": "શોધ શબ્દો",
+	"mediafiles.searchWords.hint": "ઑટોમેટિક શોધ આને પણ શોધે છે. વધુમાં વધુ 3."
 }

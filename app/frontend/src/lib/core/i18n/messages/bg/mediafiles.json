@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Релийз група",
 	"mediafiles.heldBetter.points": "Точки",
 	"mediafiles.heldBetter.why": "Защо се счита за по-добро",
-	"mediafiles.heldBetter.replace": "Замяна с по-доброто копие"
+	"mediafiles.heldBetter.replace": "Замяна с по-доброто копие",
+	"mediafiles.searchWords.label": "Думи за търсене",
+	"mediafiles.searchWords.hint": "Автоматичното търсене търси и тях. До 3."
 }

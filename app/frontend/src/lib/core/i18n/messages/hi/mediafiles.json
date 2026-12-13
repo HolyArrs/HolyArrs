@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "रिलीज़ ग्रुप",
 	"mediafiles.heldBetter.points": "अंक",
 	"mediafiles.heldBetter.why": "इसे बेहतर क्यों माना गया",
-	"mediafiles.heldBetter.replace": "बेहतर कॉपी से बदलें"
+	"mediafiles.heldBetter.replace": "बेहतर कॉपी से बदलें",
+	"mediafiles.searchWords.label": "खोज शब्द",
+	"mediafiles.searchWords.hint": "अपने-आप होने वाली खोज इन्हें भी खोजती है। अधिकतम 3।"
 }

@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Väljalaskegrupp",
 	"mediafiles.heldBetter.points": "Punktid",
 	"mediafiles.heldBetter.why": "Miks see loetakse paremaks",
-	"mediafiles.heldBetter.replace": "Asenda parema koopiaga"
+	"mediafiles.heldBetter.replace": "Asenda parema koopiaga",
+	"mediafiles.searchWords.label": "Otsingusõnad",
+	"mediafiles.searchWords.hint": "Automaatne otsing otsib ka neid. Kuni 3."
 }

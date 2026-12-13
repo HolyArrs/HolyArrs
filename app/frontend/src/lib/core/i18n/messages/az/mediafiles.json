@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Buraxılış qrupu",
 	"mediafiles.heldBetter.points": "Xallar",
 	"mediafiles.heldBetter.why": "Niyə daha yaxşı sayılır",
-	"mediafiles.heldBetter.replace": "Daha yaxşı nüsxə ilə əvəz et"
+	"mediafiles.heldBetter.replace": "Daha yaxşı nüsxə ilə əvəz et",
+	"mediafiles.searchWords.label": "Axtarış sözləri",
+	"mediafiles.searchWords.hint": "Avtomatik axtarış bunları da axtarır. Ən çoxu 3."
 }

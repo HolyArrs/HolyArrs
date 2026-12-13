@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grup de lansare",
 	"mediafiles.heldBetter.points": "Puncte",
 	"mediafiles.heldBetter.why": "De ce este considerată mai bună",
-	"mediafiles.heldBetter.replace": "Înlocuiește cu copia mai bună"
+	"mediafiles.heldBetter.replace": "Înlocuiește cu copia mai bună",
+	"mediafiles.searchWords.label": "Cuvinte de căutare",
+	"mediafiles.searchWords.hint": "Căutarea automată le caută și pe acestea. Cel mult 3."
 }

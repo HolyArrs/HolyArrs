@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Release කණ්ඩායම",
 	"mediafiles.heldBetter.points": "ලකුණු",
 	"mediafiles.heldBetter.why": "එය වඩා හොඳ ලෙස ගණන් ගන්නේ ඇයි",
-	"mediafiles.heldBetter.replace": "වඩා හොඳ පිටපතින් ප්‍රතිස්ථාපනය කරන්න"
+	"mediafiles.heldBetter.replace": "වඩා හොඳ පිටපතින් ප්‍රතිස්ථාපනය කරන්න",
+	"mediafiles.searchWords.label": "සෙවුම් වචන",
+	"mediafiles.searchWords.hint": "ස්වයංක්‍රීය සෙවුම මේවාත් සොයයි. උපරිම 3."
 }

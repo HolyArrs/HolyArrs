@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Kikundi cha toleo",
 	"mediafiles.heldBetter.points": "Pointi",
 	"mediafiles.heldBetter.why": "Kwa nini inahesabiwa kuwa bora",
-	"mediafiles.heldBetter.replace": "Badilisha na nakala bora"
+	"mediafiles.heldBetter.replace": "Badilisha na nakala bora",
+	"mediafiles.searchWords.label": "Maneno ya utafutaji",
+	"mediafiles.searchWords.hint": "Utafutaji wa kiotomatiki hutafuta haya pia. Hadi 3."
 }

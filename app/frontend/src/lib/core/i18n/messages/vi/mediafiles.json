@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Nhóm phát hành",
 	"mediafiles.heldBetter.points": "Điểm",
 	"mediafiles.heldBetter.why": "Vì sao được coi là tốt hơn",
-	"mediafiles.heldBetter.replace": "Thay bằng bản tốt hơn"
+	"mediafiles.heldBetter.replace": "Thay bằng bản tốt hơn",
+	"mediafiles.searchWords.label": "Từ khóa tìm kiếm",
+	"mediafiles.searchWords.hint": "Tìm kiếm tự động cũng tìm các từ này. Tối đa 3."
 }

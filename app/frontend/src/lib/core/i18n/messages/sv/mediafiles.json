@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Releasegrupp",
 	"mediafiles.heldBetter.points": "Poäng",
 	"mediafiles.heldBetter.why": "Varför den räknas som bättre",
-	"mediafiles.heldBetter.replace": "Ersätt med den bättre kopian"
+	"mediafiles.heldBetter.replace": "Ersätt med den bättre kopian",
+	"mediafiles.searchWords.label": "Sökord",
+	"mediafiles.searchWords.hint": "Automatisk sökning söker även efter dessa. Upp till 3."
 }

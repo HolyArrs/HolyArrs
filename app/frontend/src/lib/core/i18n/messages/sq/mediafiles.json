@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grupi i publikimit",
 	"mediafiles.heldBetter.points": "Pikë",
 	"mediafiles.heldBetter.why": "Pse quhet më e mirë",
-	"mediafiles.heldBetter.replace": "Zëvendëso me kopjen më të mirë"
+	"mediafiles.heldBetter.replace": "Zëvendëso me kopjen më të mirë",
+	"mediafiles.searchWords.label": "Fjalë kërkimi",
+	"mediafiles.searchWords.hint": "Kërkimi automatik kërkon edhe për këto. Deri në 3."
 }

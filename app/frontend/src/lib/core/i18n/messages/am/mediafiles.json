@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "የልቀት ቡድን",
 	"mediafiles.heldBetter.points": "ነጥቦች",
 	"mediafiles.heldBetter.why": "ለምን የተሻለ እንደሚቆጠር",
-	"mediafiles.heldBetter.replace": "በተሻለው ቅጂ ተካ"
+	"mediafiles.heldBetter.replace": "በተሻለው ቅጂ ተካ",
+	"mediafiles.searchWords.label": "የፍለጋ ቃላት",
+	"mediafiles.searchWords.hint": "ራስ-ሰር ፍለጋ እነዚህንም ይፈልጋል። እስከ 3።"
 }

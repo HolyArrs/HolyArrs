@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Vrystellingsgroep",
 	"mediafiles.heldBetter.points": "Punte",
 	"mediafiles.heldBetter.why": "Waarom dit as beter tel",
-	"mediafiles.heldBetter.replace": "Vervang met die beter kopie"
+	"mediafiles.heldBetter.replace": "Vervang met die beter kopie",
+	"mediafiles.searchWords.label": "Soekwoorde",
+	"mediafiles.searchWords.hint": "Outomatiese soektog soek ook hierna. Tot 3."
 }

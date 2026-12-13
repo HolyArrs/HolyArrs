@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "リリースグループ",
 	"mediafiles.heldBetter.points": "ポイント",
 	"mediafiles.heldBetter.why": "より良いと判断した理由",
-	"mediafiles.heldBetter.replace": "より良いコピーに置き換える"
+	"mediafiles.heldBetter.replace": "より良いコピーに置き換える",
+	"mediafiles.searchWords.label": "検索ワード",
+	"mediafiles.searchWords.hint": "自動検索でもこれらを検索します。最大3件。"
 }

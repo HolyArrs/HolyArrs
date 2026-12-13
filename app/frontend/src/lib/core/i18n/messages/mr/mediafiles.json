@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "रिलीज ग्रुप",
 	"mediafiles.heldBetter.points": "गुण",
 	"mediafiles.heldBetter.why": "ती चांगली का मानली जाते",
-	"mediafiles.heldBetter.replace": "चांगल्या प्रतीने बदला"
+	"mediafiles.heldBetter.replace": "चांगल्या प्रतीने बदला",
+	"mediafiles.searchWords.label": "शोध शब्द",
+	"mediafiles.searchWords.hint": "स्वयंचलित शोध हेही शोधतो. जास्तीत जास्त 3."
 }

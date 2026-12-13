@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Хувилбарын бүлэг",
 	"mediafiles.heldBetter.points": "Оноо",
 	"mediafiles.heldBetter.why": "Яагаад илүү гэж үздэг вэ",
-	"mediafiles.heldBetter.replace": "Илүү сайн хуулбараар солих"
+	"mediafiles.heldBetter.replace": "Илүү сайн хуулбараар солих",
+	"mediafiles.searchWords.label": "Хайлтын үгс",
+	"mediafiles.searchWords.hint": "Автомат хайлт эдгээрийг ч бас хайна. 3 хүртэл."
 }

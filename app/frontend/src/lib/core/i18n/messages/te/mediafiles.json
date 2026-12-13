@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "రిలీజ్ గ్రూప్",
 	"mediafiles.heldBetter.points": "పాయింట్లు",
 	"mediafiles.heldBetter.why": "ఇది మెరుగైనదిగా ఎందుకు లెక్కించబడింది",
-	"mediafiles.heldBetter.replace": "మెరుగైన కాపీతో మార్చండి"
+	"mediafiles.heldBetter.replace": "మెరుగైన కాపీతో మార్చండి",
+	"mediafiles.searchWords.label": "శోధన పదాలు",
+	"mediafiles.searchWords.hint": "ఆటోమేటిక్ శోధన వీటిని కూడా వెతుకుతుంది. గరిష్ఠంగా 3."
 }

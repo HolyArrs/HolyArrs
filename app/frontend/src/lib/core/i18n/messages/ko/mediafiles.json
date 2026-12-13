@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "릴리스 그룹",
 	"mediafiles.heldBetter.points": "점수",
 	"mediafiles.heldBetter.why": "더 낫다고 보는 이유",
-	"mediafiles.heldBetter.replace": "더 나은 사본으로 교체"
+	"mediafiles.heldBetter.replace": "더 나은 사본으로 교체",
+	"mediafiles.searchWords.label": "검색어",
+	"mediafiles.searchWords.hint": "자동 검색이 이 검색어로도 찾습니다. 최대 3개."
 }

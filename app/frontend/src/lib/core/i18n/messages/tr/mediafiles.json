@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Sürüm grubu",
 	"mediafiles.heldBetter.points": "Puan",
 	"mediafiles.heldBetter.why": "Neden daha iyi sayılıyor",
-	"mediafiles.heldBetter.replace": "Daha iyi kopyayla değiştir"
+	"mediafiles.heldBetter.replace": "Daha iyi kopyayla değiştir",
+	"mediafiles.searchWords.label": "Arama sözcükleri",
+	"mediafiles.searchWords.hint": "Otomatik arama bunları da arar. En fazla 3."
 }

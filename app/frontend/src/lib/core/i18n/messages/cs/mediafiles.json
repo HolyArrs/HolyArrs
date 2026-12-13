@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Skupina release",
 	"mediafiles.heldBetter.points": "Body",
 	"mediafiles.heldBetter.why": "Proč se považuje za lepší",
-	"mediafiles.heldBetter.replace": "Nahradit lepší kopií"
+	"mediafiles.heldBetter.replace": "Nahradit lepší kopií",
+	"mediafiles.searchWords.label": "Vyhledávací slova",
+	"mediafiles.searchWords.hint": "Automatické hledání hledá i tato slova. Nejvýše 3."
 }

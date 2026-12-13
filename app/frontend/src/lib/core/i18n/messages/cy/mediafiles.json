@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grŵp rhyddhau",
 	"mediafiles.heldBetter.points": "Pwyntiau",
 	"mediafiles.heldBetter.why": "Pam mae'n cyfrif fel gwell",
-	"mediafiles.heldBetter.replace": "Amnewid am y copi gwell"
+	"mediafiles.heldBetter.replace": "Amnewid am y copi gwell",
+	"mediafiles.searchWords.label": "Geiriau chwilio",
+	"mediafiles.searchWords.hint": "Mae chwilio awtomatig yn chwilio am y rhain hefyd. Hyd at 3."
 }

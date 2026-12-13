@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grup de llançament",
 	"mediafiles.heldBetter.points": "Punts",
 	"mediafiles.heldBetter.why": "Per què es considera millor",
-	"mediafiles.heldBetter.replace": "Substitueix per la còpia millor"
+	"mediafiles.heldBetter.replace": "Substitueix per la còpia millor",
+	"mediafiles.searchWords.label": "Paraules de cerca",
+	"mediafiles.searchWords.hint": "La cerca automàtica també les busca. Fins a 3."
 }

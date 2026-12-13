@@ -306,6 +306,11 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			a.found, a.answered = append(a.found, more...), max(a.answered, n)
 			return err
 		}
+		if !keptApart(a.note) {
+			if err := askSaved(ti, sq, words, also); err != nil {
+				return a, err
+			}
+		}
 		if yq, ok := yearQuery(ti, sq); ok && words == "" && !keptApart(a.note) {
 			if err := also(yq); err != nil {
 				return a, err

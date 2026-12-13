@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "ریلیز گروپ",
 	"mediafiles.heldBetter.points": "پوائنٹس",
 	"mediafiles.heldBetter.why": "اسے بہتر کیوں شمار کیا گیا",
-	"mediafiles.heldBetter.replace": "بہتر کاپی سے بدلیں"
+	"mediafiles.heldBetter.replace": "بہتر کاپی سے بدلیں",
+	"mediafiles.searchWords.label": "تلاش کے الفاظ",
+	"mediafiles.searchWords.hint": "خودکار تلاش انہیں بھی ڈھونڈتی ہے۔ زیادہ سے زیادہ 3۔"
 }

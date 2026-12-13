@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Kumpulan keluaran",
 	"mediafiles.heldBetter.points": "Mata",
 	"mediafiles.heldBetter.why": "Sebab ia dikira lebih baik",
-	"mediafiles.heldBetter.replace": "Ganti dengan salinan yang lebih baik"
+	"mediafiles.heldBetter.replace": "Ganti dengan salinan yang lebih baik",
+	"mediafiles.searchWords.label": "Kata carian",
+	"mediafiles.searchWords.hint": "Carian automatik turut mencari ini. Sehingga 3."
 }

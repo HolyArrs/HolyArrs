@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "د ریلیز ډله",
 	"mediafiles.heldBetter.points": "نمرې",
 	"mediafiles.heldBetter.why": "ولې غوره ګڼل کېږي",
-	"mediafiles.heldBetter.replace": "په غوره کاپي یې بدل کړئ"
+	"mediafiles.heldBetter.replace": "په غوره کاپي یې بدل کړئ",
+	"mediafiles.searchWords.label": "د لټون کلمې",
+	"mediafiles.searchWords.hint": "اتومات لټون دا هم لټوي. تر ۳ پورې."
 }

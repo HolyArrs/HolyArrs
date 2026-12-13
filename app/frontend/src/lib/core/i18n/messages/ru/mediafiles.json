@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Релиз-группа",
 	"mediafiles.heldBetter.points": "Баллы",
 	"mediafiles.heldBetter.why": "Почему она считается лучше",
-	"mediafiles.heldBetter.replace": "Заменить лучшей копией"
+	"mediafiles.heldBetter.replace": "Заменить лучшей копией",
+	"mediafiles.searchWords.label": "Слова для поиска",
+	"mediafiles.searchWords.hint": "Автоматический поиск ищет и по ним. До 3."
 }

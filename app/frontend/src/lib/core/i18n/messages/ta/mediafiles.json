@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "வெளியீட்டுக் குழு",
 	"mediafiles.heldBetter.points": "புள்ளிகள்",
 	"mediafiles.heldBetter.why": "இது ஏன் சிறந்ததாகக் கருதப்படுகிறது",
-	"mediafiles.heldBetter.replace": "சிறந்த நகலைக் கொண்டு மாற்று"
+	"mediafiles.heldBetter.replace": "சிறந்த நகலைக் கொண்டு மாற்று",
+	"mediafiles.searchWords.label": "தேடல் சொற்கள்",
+	"mediafiles.searchWords.hint": "தானியங்கி தேடல் இவற்றையும் தேடும். அதிகபட்சம் 3."
 }

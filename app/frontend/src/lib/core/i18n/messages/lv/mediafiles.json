@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Izlaiduma grupa",
 	"mediafiles.heldBetter.points": "Punkti",
 	"mediafiles.heldBetter.why": "Kāpēc tā tiek uzskatīta par labāku",
-	"mediafiles.heldBetter.replace": "Aizstāt ar labāko kopiju"
+	"mediafiles.heldBetter.replace": "Aizstāt ar labāko kopiju",
+	"mediafiles.searchWords.label": "Meklēšanas vārdi",
+	"mediafiles.searchWords.hint": "Automātiskā meklēšana meklē arī tos. Ne vairāk kā 3."
 }

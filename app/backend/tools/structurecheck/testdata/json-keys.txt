@@ -1352,6 +1352,7 @@ movieIds
 movieMetadataId
 movieRequested
 movie_days
+movie_folder_id
 movie_limit
 movie_limit_set
 movie_results
@@ -1950,6 +1951,7 @@ search_on_add
 search_on_approve
 search_shows
 search_text
+search_words
 searched_at
 searches_per_window
 season
@@ -2041,6 +2043,7 @@ show
 show_anime_library_folder_id
 show_colon
 show_days
+show_folder_id
 show_folder_pattern
 show_folders
 show_four_k_library_folder_id

@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "ರಿಲೀಸ್ ಗುಂಪು",
 	"mediafiles.heldBetter.points": "ಅಂಕಗಳು",
 	"mediafiles.heldBetter.why": "ಇದನ್ನು ಉತ್ತಮವೆಂದು ಏಕೆ ಪರಿಗಣಿಸಲಾಗಿದೆ",
-	"mediafiles.heldBetter.replace": "ಉತ್ತಮ ಪ್ರತಿಯಿಂದ ಬದಲಾಯಿಸಿ"
+	"mediafiles.heldBetter.replace": "ಉತ್ತಮ ಪ್ರತಿಯಿಂದ ಬದಲಾಯಿಸಿ",
+	"mediafiles.searchWords.label": "ಹುಡುಕಾಟ ಪದಗಳು",
+	"mediafiles.searchWords.hint": "ಸ್ವಯಂಚಾಲಿತ ಹುಡುಕಾಟವು ಇವುಗಳನ್ನೂ ಹುಡುಕುತ್ತದೆ. ಗರಿಷ್ಠ 3."
 }

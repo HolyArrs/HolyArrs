@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Julkaisuryhmä",
 	"mediafiles.heldBetter.points": "Pisteet",
 	"mediafiles.heldBetter.why": "Miksi se lasketaan paremmaksi",
-	"mediafiles.heldBetter.replace": "Korvaa paremmalla kopiolla"
+	"mediafiles.heldBetter.replace": "Korvaa paremmalla kopiolla",
+	"mediafiles.searchWords.label": "Hakusanat",
+	"mediafiles.searchWords.hint": "Automaattinen haku etsii myös näitä. Enintään 3."
 }

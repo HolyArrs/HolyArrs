@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Release-Gruppe",
 	"mediafiles.heldBetter.points": "Punkte",
 	"mediafiles.heldBetter.why": "Warum sie als besser gilt",
-	"mediafiles.heldBetter.replace": "Durch die bessere Kopie ersetzen"
+	"mediafiles.heldBetter.replace": "Durch die bessere Kopie ersetzen",
+	"mediafiles.searchWords.label": "Suchwörter",
+	"mediafiles.searchWords.hint": "Die automatische Suche sucht auch danach. Bis zu 3."
 }

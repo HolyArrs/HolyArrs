@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Ομάδα κυκλοφορίας",
 	"mediafiles.heldBetter.points": "Πόντοι",
 	"mediafiles.heldBetter.why": "Γιατί θεωρείται καλύτερο",
-	"mediafiles.heldBetter.replace": "Αντικατάσταση με το καλύτερο αντίγραφο"
+	"mediafiles.heldBetter.replace": "Αντικατάσταση με το καλύτερο αντίγραφο",
+	"mediafiles.searchWords.label": "Λέξεις αναζήτησης",
+	"mediafiles.searchWords.hint": "Η αυτόματη αναζήτηση ψάχνει και αυτές. Έως 3."
 }

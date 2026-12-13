@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Releasegroep",
 	"mediafiles.heldBetter.points": "Punten",
 	"mediafiles.heldBetter.why": "Waarom deze als beter telt",
-	"mediafiles.heldBetter.replace": "Vervangen door de betere kopie"
+	"mediafiles.heldBetter.replace": "Vervangen door de betere kopie",
+	"mediafiles.searchWords.label": "Zoekwoorden",
+	"mediafiles.searchWords.hint": "Automatisch zoeken zoekt hier ook op. Maximaal 3."
 }

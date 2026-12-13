@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Leidimo grupė",
 	"mediafiles.heldBetter.points": "Taškai",
 	"mediafiles.heldBetter.why": "Kodėl ji laikoma geresne",
-	"mediafiles.heldBetter.replace": "Pakeisti geresne kopija"
+	"mediafiles.heldBetter.replace": "Pakeisti geresne kopija",
+	"mediafiles.searchWords.label": "Paieškos žodžiai",
+	"mediafiles.searchWords.hint": "Automatinė paieška ieško ir jų. Daugiausia 3."
 }

@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grupa izdanja",
 	"mediafiles.heldBetter.points": "Bodovi",
 	"mediafiles.heldBetter.why": "Zašto se smatra boljom",
-	"mediafiles.heldBetter.replace": "Zamijeni boljom kopijom"
+	"mediafiles.heldBetter.replace": "Zamijeni boljom kopijom",
+	"mediafiles.searchWords.label": "Riječi za pretragu",
+	"mediafiles.searchWords.hint": "Automatska pretraga traži i njih. Najviše 3."
 }

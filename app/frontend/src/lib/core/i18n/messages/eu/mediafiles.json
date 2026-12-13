@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Argitalpen-taldea",
 	"mediafiles.heldBetter.points": "Puntuak",
 	"mediafiles.heldBetter.why": "Zergatik jotzen den hobetzat",
-	"mediafiles.heldBetter.replace": "Ordeztu kopia hobearekin"
+	"mediafiles.heldBetter.replace": "Ordeztu kopia hobearekin",
+	"mediafiles.searchWords.label": "Bilaketa-hitzak",
+	"mediafiles.searchWords.hint": "Bilaketa automatikoak hauek ere bilatzen ditu. Gehienez 3."
 }

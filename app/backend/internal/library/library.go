@@ -34,6 +34,7 @@ var (
 	ErrNoMetadataIDs   = errors.New("the movie has no TMDB id")
 	ErrUnknownWhyAdded = errors.New("unknown why_added")
 	ErrBadCustomName   = errors.New("custom_name must be at most 200 characters without control characters, for a movie or show")
+	ErrBadSearchWords  = errors.New("search_words must be at most 3 entries of 3 to 120 characters, for a movie or show")
 )
 
 // AlreadyAddedError says the movie is already in the Library.
@@ -422,7 +423,8 @@ func applyMovie(t *mediafiles.Title, m metadata.Movie, now time.Time) {
 		t.OriginalLanguage = &l
 	}
 	t.CinemaDate, t.DigitalDate, t.PhysicalDate = m.CinemaDate, m.DigitalDate, m.PhysicalDate
-	t.Aliases = MergeAliases(t.Aliases, m.Name, m.OtherNames)
+	t.Aliases = MergeAliases(t.ProviderAliases(), m.Name, m.OtherNames)
+	t.KeepSearchWords()
 	t.Status = titleStatus(Stage(DatesOf(*t), now))
 	ApplyDetails(t, m.Backdrop, m.Logo, m.Genres, m.Rating, m.People, m.Runtime, m.Score, m.Votes)
 	t.Directors, t.Studio = append([]string{}, m.Directors...), m.Studio

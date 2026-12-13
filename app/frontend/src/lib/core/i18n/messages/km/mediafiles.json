@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "ក្រុមចេញផ្សាយ",
 	"mediafiles.heldBetter.points": "ពិន្ទុ",
 	"mediafiles.heldBetter.why": "ហេតុអ្វីចាត់ទុកថាល្អជាង",
-	"mediafiles.heldBetter.replace": "ជំនួសដោយច្បាប់ចម្លងល្អជាង"
+	"mediafiles.heldBetter.replace": "ជំនួសដោយច្បាប់ចម្លងល្អជាង",
+	"mediafiles.searchWords.label": "ពាក្យស្វែងរក",
+	"mediafiles.searchWords.hint": "ការស្វែងរកស្វ័យប្រវត្តិក៏ស្វែងរកពាក្យទាំងនេះដែរ។ រហូតដល់ 3។"
 }

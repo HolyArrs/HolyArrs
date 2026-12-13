@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Grupo da publicación",
 	"mediafiles.heldBetter.points": "Puntos",
 	"mediafiles.heldBetter.why": "Por que se considera mellor",
-	"mediafiles.heldBetter.replace": "Substituír pola copia mellor"
+	"mediafiles.heldBetter.replace": "Substituír pola copia mellor",
+	"mediafiles.searchWords.label": "Palabras de busca",
+	"mediafiles.searchWords.hint": "A busca automática tamén as busca. Ata 3."
 }

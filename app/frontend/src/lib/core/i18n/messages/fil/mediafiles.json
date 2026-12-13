@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Release group",
 	"mediafiles.heldBetter.points": "Puntos",
 	"mediafiles.heldBetter.why": "Bakit ito itinuturing na mas maganda",
-	"mediafiles.heldBetter.replace": "Palitan ng mas magandang kopya"
+	"mediafiles.heldBetter.replace": "Palitan ng mas magandang kopya",
+	"mediafiles.searchWords.label": "Mga salita sa paghahanap",
+	"mediafiles.searchWords.hint": "Hinahanap din ang mga ito ng awtomatikong paghahanap. Hanggang 3."
 }

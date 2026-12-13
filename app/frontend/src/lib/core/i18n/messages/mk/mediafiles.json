@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Група на изданието",
 	"mediafiles.heldBetter.points": "Поени",
 	"mediafiles.heldBetter.why": "Зошто се смета за подобра",
-	"mediafiles.heldBetter.replace": "Замени со подобрата копија"
+	"mediafiles.heldBetter.replace": "Замени со подобрата копија",
+	"mediafiles.searchWords.label": "Зборови за пребарување",
+	"mediafiles.searchWords.hint": "Автоматското пребарување ги бара и нив. Најмногу 3."
 }

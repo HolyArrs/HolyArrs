@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Релізна група",
 	"mediafiles.heldBetter.points": "Бали",
 	"mediafiles.heldBetter.why": "Чому вона вважається кращою",
-	"mediafiles.heldBetter.replace": "Замінити кращою копією"
+	"mediafiles.heldBetter.replace": "Замінити кращою копією",
+	"mediafiles.searchWords.label": "Слова для пошуку",
+	"mediafiles.searchWords.hint": "Автоматичний пошук шукає й за ними. До 3."
 }

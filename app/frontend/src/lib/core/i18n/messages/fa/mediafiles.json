@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "گروه ریلیز",
 	"mediafiles.heldBetter.points": "امتیاز",
 	"mediafiles.heldBetter.why": "چرا بهتر به حساب می‌آید",
-	"mediafiles.heldBetter.replace": "جایگزینی با نسخهٔ بهتر"
+	"mediafiles.heldBetter.replace": "جایگزینی با نسخهٔ بهتر",
+	"mediafiles.searchWords.label": "واژه‌های جستجو",
+	"mediafiles.searchWords.hint": "جستجوی خودکار این‌ها را هم جستجو می‌کند. حداکثر ۳ مورد."
 }

@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Útgáfuhópur",
 	"mediafiles.heldBetter.points": "Stig",
 	"mediafiles.heldBetter.why": "Hvers vegna það telst betra",
-	"mediafiles.heldBetter.replace": "Skipta út fyrir betra eintakið"
+	"mediafiles.heldBetter.replace": "Skipta út fyrir betra eintakið",
+	"mediafiles.searchWords.label": "Leitarorð",
+	"mediafiles.searchWords.hint": "Sjálfvirk leit leitar líka að þessum. Allt að 3."
 }

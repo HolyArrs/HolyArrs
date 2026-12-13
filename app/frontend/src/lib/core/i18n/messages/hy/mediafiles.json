@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Թողարկման խումբ",
 	"mediafiles.heldBetter.points": "Միավորներ",
 	"mediafiles.heldBetter.why": "Ինչու է համարվում ավելի լավը",
-	"mediafiles.heldBetter.replace": "Փոխարինել ավելի լավ պատճենով"
+	"mediafiles.heldBetter.replace": "Փոխարինել ավելի լավ պատճենով",
+	"mediafiles.searchWords.label": "Որոնման բառեր",
+	"mediafiles.searchWords.hint": "Ավտոմատ որոնումը փնտրում է նաև սրանք։ Առավելագույնը 3։"
 }

@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "रिलिज समूह",
 	"mediafiles.heldBetter.points": "अङ्क",
 	"mediafiles.heldBetter.why": "यसलाई किन राम्रो मानियो",
-	"mediafiles.heldBetter.replace": "राम्रो प्रतिले बदल्नुहोस्"
+	"mediafiles.heldBetter.replace": "राम्रो प्रतिले बदल्नुहोस्",
+	"mediafiles.searchWords.label": "खोज शब्दहरू",
+	"mediafiles.searchWords.hint": "स्वचालित खोजले यी पनि खोज्छ। बढीमा ३।"
 }

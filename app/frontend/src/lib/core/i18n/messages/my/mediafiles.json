@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "Release အဖွဲ့",
 	"mediafiles.heldBetter.points": "ရမှတ်",
 	"mediafiles.heldBetter.why": "ပိုကောင်းသည်ဟု သတ်မှတ်ရသည့် အကြောင်း",
-	"mediafiles.heldBetter.replace": "ပိုကောင်းသော မိတ္တူဖြင့် အစားထိုးမည်"
+	"mediafiles.heldBetter.replace": "ပိုကောင်းသော မိတ္တူဖြင့် အစားထိုးမည်",
+	"mediafiles.searchWords.label": "ရှာဖွေရေး စကားလုံးများ",
+	"mediafiles.searchWords.hint": "အလိုအလျောက် ရှာဖွေမှုက ဤစကားလုံးများကိုလည်း ရှာပါသည်။ ၃ ခုအထိ။"
 }

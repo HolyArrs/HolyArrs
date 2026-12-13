@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "റിലീസ് ഗ്രൂപ്പ്",
 	"mediafiles.heldBetter.points": "പോയിന്റുകൾ",
 	"mediafiles.heldBetter.why": "ഇത് മെച്ചമായി കണക്കാക്കുന്നത് എന്തുകൊണ്ട്",
-	"mediafiles.heldBetter.replace": "മെച്ചപ്പെട്ട പകർപ്പ് കൊണ്ട് മാറ്റിവയ്ക്കുക"
+	"mediafiles.heldBetter.replace": "മെച്ചപ്പെട്ട പകർപ്പ് കൊണ്ട് മാറ്റിവയ്ക്കുക",
+	"mediafiles.searchWords.label": "തിരയൽ വാക്കുകൾ",
+	"mediafiles.searchWords.hint": "സ്വയമേവയുള്ള തിരയൽ ഇവയും തിരയും. പരമാവധി 3."
 }

@@ -24,7 +24,7 @@ export interface TitleView {
 	name: string;
 	/** The details source's name; custom_name says name is the user's own title. */
 	provider_name?: string;
-	custom_name?: boolean;
+	custom_name?: boolean; search_words?: string[];
 	year?: number;
 	overview?: string;
 	original_language?: string;

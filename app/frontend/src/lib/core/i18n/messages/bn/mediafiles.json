@@ -825,5 +825,7 @@
 	"mediafiles.heldBetter.fact.group": "রিলিজ গ্রুপ",
 	"mediafiles.heldBetter.points": "পয়েন্ট",
 	"mediafiles.heldBetter.why": "কেন এটি ভালো ধরা হচ্ছে",
-	"mediafiles.heldBetter.replace": "ভালো কপিটি দিয়ে বদলান"
+	"mediafiles.heldBetter.replace": "ভালো কপিটি দিয়ে বদলান",
+	"mediafiles.searchWords.label": "সার্চের শব্দ",
+	"mediafiles.searchWords.hint": "স্বয়ংক্রিয় সার্চ এগুলোও খোঁজে। সর্বোচ্চ ৩টি।"
 }
