@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Mine",
 	"frame.nav.active": "{n} aktiivset, {percent}%",
 	"frame.nav.decide": "{n} vajab otsust",
+	"frame.nav.decideOne": "{n} vajab otsust",
 	"frame.bell.approved": "Taotlus kiidetud heaks",
 	"frame.bell.turnedDown": "Taotlus tagasi lükatud",
 	"frame.bell.ready": "Valmis vaatamiseks",

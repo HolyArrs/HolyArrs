@@ -517,6 +517,8 @@ type Item struct {
 	Peers          *int
 	// Freeleech: the site said the download does not count against the ratio.
 	Freeleech bool
+	// Private: the Source named the site private, or stated a seeding duty, which only private sites do.
+	Private   bool
 	Published time.Time
 	InfoHash  string
 	Files     int
@@ -536,13 +538,17 @@ type Item struct {
 
 type rssXML struct {
 	Items []struct {
-		Title     string `xml:"title"`
-		GUID      string `xml:"guid"`
-		Link      string `xml:"link"`
-		Comments  string `xml:"comments"`
-		Size      int64  `xml:"size"`
-		PubDate   string `xml:"pubDate"`
-		Language  string `xml:"language"`
+		Title    string `xml:"title"`
+		GUID     string `xml:"guid"`
+		Link     string `xml:"link"`
+		Comments string `xml:"comments"`
+		Size     int64  `xml:"size"`
+		PubDate  string `xml:"pubDate"`
+		Language string `xml:"language"`
+		// Prowlarr says here what kind of site the release is from.
+		Prowlarr struct {
+			Type string `xml:"type,attr"`
+		} `xml:"prowlarrindexer"`
 		Enclosure struct {
 			URL    string `xml:"url,attr"`
 			Length int64  `xml:"length,attr"`

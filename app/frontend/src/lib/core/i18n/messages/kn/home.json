@@ -58,6 +58,7 @@
 	"home.health": "ಆರೋಗ್ಯ",
 	"home.homeCouldNotCheck": "ಮುಖಪುಟ ಈಗ {what} ಪರಿಶೀಲಿಸಲಾಗಲಿಲ್ಲ.",
 	"home.needADecision": "{n} ಗೆ ನಿರ್ಧಾರ ಬೇಕು",
+	"home.needADecisionOne": "{n} ನಿರ್ಧಾರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ",
 	"home.downloadsFailed": "{n} ಡೌನ್‌ಲೋಡ್‌ಗಳು ವಿಫಲವಾದವು",
 	"home.moreOnHealth": "ಆರೋಗ್ಯದಲ್ಲಿ ಇನ್ನೂ {n}",
 	"home.moreOnStatus": "ಸ್ಥಿತಿಯಲ್ಲಿ ಇನ್ನೂ {n}",

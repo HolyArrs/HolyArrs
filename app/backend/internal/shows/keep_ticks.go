@@ -50,13 +50,25 @@ func sleepShowTx(tx *sql.Tx, titleID, partID int64, ts, who string) error {
 	return err
 }
 
+// recheckAfter runs fn, then re-checks the title's files against Good
+// enough, so a switched season or episode asks for a better copy, or stops
+// asking, straight away rather than at the next save of the show.
+func recheckAfter(ctx context.Context, titleID *int64, by domain.Actor, fn func(*sql.Tx) error) func(*sql.Tx) error {
+	return func(tx *sql.Tx) error {
+		if err := fn(tx); err != nil {
+			return err
+		}
+		return library.RecheckGoodEnoughTx(ctx, tx, *titleID, by)
+	}
+}
+
 // TickEpisode switches one episode on a show's page. On: the show wakes
 // (wakeShowTx) and a season that was off goes on with only this episode.
 // Off: the season and show follow (sleepShowTx).
 func (s *Service) TickEpisode(ctx context.Context, itemID int64, keep bool, by domain.Actor) (mediafiles.Item, error) {
 	var it mediafiles.Item
 	var t mediafiles.Title
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &it.TitleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "items", itemID, &it); err != nil {
 			return err
 		}
@@ -93,7 +105,7 @@ func (s *Service) TickEpisode(ctx context.Context, itemID int64, keep bool, by d
 			}
 		}
 		return database.Get(ctx, tx, "items", itemID, &it)
-	})
+	}))
 	if err != nil {
 		return it, err
 	}
@@ -109,7 +121,7 @@ func (s *Service) TickEpisode(ctx context.Context, itemID int64, keep bool, by d
 // with the show following as in TickEpisode.
 func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, keep bool, by domain.Actor) error {
 	var t mediafiles.Title
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &titleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
 			return err
 		}
@@ -138,7 +150,7 @@ func (s *Service) TickSeason(ctx context.Context, titleID int64, number int, kee
 			return sleepShowTx(tx, titleID, 0, ts, who)
 		}
 		return nil
-	})
+	}))
 	if err != nil {
 		return err
 	}

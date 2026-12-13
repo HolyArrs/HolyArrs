@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} ตอน",
 	"discover.titlePage.rated": "เรต",
 	"discover.titlePage.status": "สถานะ",
+	"discover.titlePage.status.returning": "กำลังจะกลับมา",
+	"discover.titlePage.status.ended": "จบแล้ว",
+	"discover.titlePage.status.canceled": "ยกเลิกแล้ว",
+	"discover.titlePage.status.inProduction": "กำลังผลิต",
+	"discover.titlePage.status.planned": "วางแผนไว้",
+	"discover.titlePage.status.pilot": "ตอนนำร่อง",
 	"discover.titlePage.regionsOfOrigin": "ภูมิภาคต้นกำเนิด",
 	"discover.titlePage.regionOfOrigin": "ภูมิภาคต้นกำเนิด",
 	"discover.titlePage.originalLanguage": "ภาษาต้นฉบับ",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "ประเภท",
 	"discover.searchFilters.genresNote": "แตะครั้งเดียวเพื่อรวม แตะอีกครั้งเพื่อไม่รวม แตะอีกครั้งเพื่อล้าง",
 	"discover.searchPlain.ratedRange": "คะแนน {from} ถึง {to}",
-	"discover.searchPlain.ratedUpTo": "คะแนนไม่เกิน {n}"
+	"discover.searchPlain.ratedUpTo": "คะแนนไม่เกิน {n}",
+	"discover.calWindow.goToAlbum": "ไปที่อัลบั้ม",
+	"discover.calWindow.goToShow": "ไปที่รายการ",
+	"discover.calWindow.goToMovie": "ไปที่ภาพยนตร์"
 }

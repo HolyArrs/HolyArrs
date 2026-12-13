@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Joan hona",
 	"frame.nav.active": "{n} aktibo, % {percent}",
 	"frame.nav.decide": "{n}: erabakia behar du",
+	"frame.nav.decideOne": "{n}(e)k erabaki bat behar du",
 	"frame.bell.approved": "Eskaera onartu da",
 	"frame.bell.turnedDown": "Eskaera ez da onartu",
 	"frame.bell.ready": "Ikusteko prest",

@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Перейти",
 	"frame.nav.active": "Активно: {n}, {percent}%",
 	"frame.nav.decide": "Требуют решения: {n}",
+	"frame.nav.decideOne": "{n} ждёт решения",
 	"frame.bell.approved": "Запрос одобрен",
 	"frame.bell.turnedDown": "Запрос отклонён",
 	"frame.bell.ready": "Можно смотреть",

@@ -759,7 +759,27 @@ test('an approved ask whose season is switched off says it is not kept up to dat
 // "Downloading now", then "Adding it to the Library" (or straight to Ready
 // when the import is quicker than the page's next read), never a percent.
 test('a member sees their request downloading, then added to the Library', async ({ browser }) => {
+	await downloadToLibrary(browser, 900604, 'Cobalt Weathervane', 2018, false);
+});
+
+// The same through a qBittorrent stand-in such as Decypharr or zurg: no
+// sync/maindata, bare file names, the file found at the torrent's content_path.
+test('a request downloaded through a qBittorrent stand-in is added to the Library', async ({ browser }) => {
+	await downloadToLibrary(browser, 900605, 'Saffron Ferrywheel', 2019, true);
+});
+
+async function downloadToLibrary(browser: Browser, tmdb: number, title: string, year: number, standin: boolean) {
 	test.setTimeout(120_000);
+	const qbit = `http://127.0.0.1:${qbitPort}`;
+	await fetch(`${qbit}/set?standin=${standin ? 'ext' : 0}`);
+	try {
+		await followDownload(browser, tmdb, title, year, standin);
+	} finally {
+		await fetch(`${qbit}/set?standin=0`);
+	}
+}
+
+async function followDownload(browser: Browser, tmdb: number, title: string, year: number, standin: boolean) {
 	const call = await api(own);
 	// The fake Source and qBittorrent, unless earlier projects added them; taken away at the end.
 	const mine: string[] = [];
@@ -779,11 +799,11 @@ test('a member sees their request downloading, then added to the Library', async
 	}
 
 	const odile = await member(browser, 'odile');
-	const made = await (await api(odile))('POST', '/asks', { id: 'tmdb:900604' });
+	const made = await (await api(odile))('POST', '/asks', { id: `tmdb:${tmdb}` });
 	expect(made.status(), await made.text()).toBeLessThan(300);
 	const id = ((await made.json()) as { ask: { id: number } }).ask.id;
 	await odile.goto('/requests');
-	const card = odile.getByTestId('ask').filter({ hasText: 'Cobalt Weathervane' });
+	const card = odile.getByTestId('ask').filter({ hasText: title });
 	await expect(card.getByTestId('ask-state')).toHaveText('Requested');
 	expect((await call('POST', `/asks/${id}/approve`, {})).ok()).toBe(true);
 	await expect(card).toHaveCount(0, { timeout: 15_000 });
@@ -800,17 +820,19 @@ test('a member sees their request downloading, then added to the Library', async
 
 	// The download finishes with the movie file in its folder; HolyArrs imports it.
 	const qbit = `http://127.0.0.1:${qbitPort}`;
-	const prefix = movieReleaseHash(900604, 1).slice(0, 8);
+	const prefix = movieReleaseHash(tmdb, 1).slice(0, 8);
 	const hash = ((await (await fetch(`${qbit}/state`)).json()) as { added: string[] }).added.find((h) => h.startsWith(prefix));
-	expect(hash, 'a Cobalt Weathervane release went to qBittorrent').toBeTruthy();
-	const name = 'Cobalt.Weathervane.2018.1080p.WEB-DL.H264-HOLYARRS';
+	expect(hash, `a ${title} release went to qBittorrent`).toBeTruthy();
+	const name = `${title.replaceAll(' ', '.')}.${year}.1080p.WEB-DL.H264-HOLYARRS`;
 	const dl = join(dirname(fileURLToPath(import.meta.url)), '..', '.tmp', 'downloads');
-	rmSync(join(dl, name), { recursive: true, force: true });
-	mkdirSync(join(dl, name), { recursive: true });
+	// A stand-in such as Decypharr keeps a one-file download in a folder named like the file.
+	const folder = standin ? `${name}.mkv` : name;
+	rmSync(join(dl, folder), { recursive: true, force: true });
+	mkdirSync(join(dl, folder), { recursive: true });
 	// Big enough for the import's fake checks: 1 MB a minute of a 101-minute movie on disk
 	// (sparse, so quick), and a listed size near the Release's own.
-	writeFileSync(join(dl, name, `${name}.mkv`), '');
-	truncateSync(join(dl, name, `${name}.mkv`), 120 << 20);
+	writeFileSync(join(dl, folder, `${name}.mkv`), '');
+	truncateSync(join(dl, folder, `${name}.mkv`), 120 << 20);
 	const done = await fetch(`${qbit}/set?hash=${hash}&progress=1&state=stalledUP&save_path=${encodeURIComponent(dl)}&files=${encodeURIComponent(`${name}/${name}.mkv`)}&filesize=${3_900_000_000}`);
 	expect(done.ok).toBe(true);
 	await expect.poll(look, { timeout: 45_000, intervals: [250] }).toMatch(/^(Adding it to the Library|gone)$/);
@@ -824,11 +846,14 @@ test('a member sees their request downloading, then added to the Library', async
 	// Leave nothing for later projects: the movie, its torrent, and this test's Source and qBittorrent.
 	const titleId = ((await (await call('GET', `/asks?state=available`)).json()) as { asks: { id: number; title_id?: number }[] }).asks.find((a) => a.id === id)?.title_id;
 	expect(titleId, 'the approved ask has its title').toBeTruthy();
+	// The Library holds the downloaded movie file.
+	const { files } = (await (await call('GET', `/titles/${titleId}/copies`)).json()) as { files: { RelativePath: string }[] };
+	expect(files.map((f) => f.RelativePath.split(/[\\/]/).pop())).toEqual([expect.stringMatching(/\.mkv$/)]);
 	expect((await call('POST', `/titles/${titleId}/delete`, { delete_files: true, never_add: false, apply: true })).ok()).toBe(true);
 	await fetch(`${qbit}/api/v2/torrents/delete?hashes=${hash}`);
-	rmSync(join(dl, name), { recursive: true, force: true });
+	rmSync(join(dl, folder), { recursive: true, force: true });
 	for (const path of mine) {
 		const off = await call('DELETE', path);
 		expect(off.ok(), await off.text()).toBe(true);
 	}
-});
+}

@@ -1,3 +1,4 @@
+$schema
 AccessToken
 Address
 AppName
@@ -253,6 +254,7 @@ at
 atmos
 attemptedValue
 attention
+attr
 attributes
 attribution
 audio
@@ -317,6 +319,7 @@ block_group
 blocked
 blocked_count
 blocked_groups
+blocked_if
 blocked_recent
 blocklist
 blocklist_checked_at
@@ -491,7 +494,6 @@ crawl_kbps
 created
 created_at
 created_by
-created_unix
 credits
 crew
 css
@@ -515,7 +517,7 @@ data
 data_compat
 date
 dateAdded
-date_uploaded_unix
+date_order
 dates
 day
 day_down
@@ -546,7 +548,6 @@ department
 description
 desktop
 detail
-details
 details_source
 dev
 dev_dir
@@ -644,6 +645,7 @@ editions
 editions_complete
 effect
 effects
+else
 email
 emby
 emoji
@@ -944,7 +946,6 @@ hints
 history
 history_other_days
 history_routine_days
-hits
 hlsManifestUrl
 hold
 hold_unknown_releases
@@ -977,7 +978,6 @@ imdb
 imdbId
 imdbRating
 imdbVotes
-imdb_code
 imdb_id
 imdb_rating
 imdb_votes
@@ -1012,7 +1012,6 @@ infoHash
 infoUrl
 info_hash
 info_url
-infohash
 infohash_v1
 inherit
 ino
@@ -1215,11 +1214,13 @@ machine_translated
 made
 made_by
 magnet
-magnetUrl
+magnet_name
 main
+maintainers
 major
 mal
 manifest_sha256
+map
 mapped
 mappedMovieId
 mappedSeriesId
@@ -1545,6 +1546,7 @@ owner_limits
 owner_linked
 owner_reset_link
 p
+pacing
 pack
 pack_alerts
 pack_digest
@@ -1724,6 +1726,7 @@ proxy_url
 public_client
 publishDate
 publish_time
+published
 published_at
 pushover_key
 qbittorrent
@@ -1758,6 +1761,7 @@ rating_country
 ratings
 ratio
 ratio_limit
+re
 reachable
 reaches_app
 read
@@ -1766,6 +1770,7 @@ read_at
 read_by_owner
 read_only
 read_token
+reader
 reading
 ready
 reason
@@ -1836,6 +1841,7 @@ remove
 remove_delete_files
 remove_failed
 remove_search_again
+remove_stalled
 remove_turn_down
 removed
 rename_on_import
@@ -1853,7 +1859,6 @@ requested_by
 requests
 require_two_factor_admins
 required
-res
 reset_time_utc
 resolution
 resolutions
@@ -1919,6 +1924,7 @@ score
 score_parts
 scored
 scores
+search
 searchForMissingEpisodes
 searchForMovie
 search_again
@@ -1928,6 +1934,7 @@ search_off
 search_on_add
 search_on_approve
 search_shows
+search_text
 searched_at
 searches_per_window
 season
@@ -2038,6 +2045,7 @@ sign_in_name
 signature
 signatureCipher
 signed_in
+signed_out_if
 signin_library_art
 signing_secret
 silo
@@ -2068,6 +2076,7 @@ size_left
 size_limits
 sizeleft
 skip
+skip_categories
 skip_free_space_check
 skip_linked
 skip_login_local_network
@@ -2209,6 +2218,7 @@ target_path
 target_slot_ids
 taskName
 taste
+template
 templates
 temporarilyRejected
 terms
@@ -2456,7 +2466,6 @@ versions
 via
 via_plugin
 videoDetails
-video_codec
 videoname
 videos
 view

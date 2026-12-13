@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Անցնել",
 	"frame.nav.active": "{n} ակտիվ, {percent}%",
 	"frame.nav.decide": "{n}-ը որոշում է պահանջում",
+	"frame.nav.decideOne": "{n}-ը որոշում է սպասում",
 	"frame.bell.approved": "Հարցումը հաստատվեց",
 	"frame.bell.turnedDown": "Հարցումը մերժվեց",
 	"frame.bell.ready": "Պատրաստ է դիտելու",

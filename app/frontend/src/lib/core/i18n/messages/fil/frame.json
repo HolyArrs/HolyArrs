@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Pumunta sa",
 	"frame.nav.active": "{n} aktibo, {percent}%",
 	"frame.nav.decide": "{n} ang kailangan ng desisyon",
+	"frame.nav.decideOne": "{n} ang kailangang pagpasyahan",
 	"frame.bell.approved": "Naaprubahan ang request",
 	"frame.bell.turnedDown": "Tinanggihan ang request",
 	"frame.bell.ready": "Handa nang panoorin",

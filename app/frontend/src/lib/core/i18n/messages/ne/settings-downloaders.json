@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "डाउनलोड बिग्रिँदा",
 	"settings.downloaders.removeFailedDl": "असफल डाउनलोड डाउनलोडरबाट हटाउनुहोस्",
 	"settings.downloaders.removeFailedHint": "तिनका फाइल पनि मेटाउँछ",
+	"settings.downloaders.removeStalled": "अड्किएका र मृत टोरेन्ट पनि हटाउनुहोस्",
+	"settings.downloaders.removeStalledHint": "बन्द हुँदा ती सिड गरिरहन्छन्। holyarrs-keep ट्याग भएको टोरेन्ट अड्किएकाले कहिल्यै असफल मानिँदैन।",
 	"settings.downloaders.failedNothing": "डाउनलोड असफल हुँदा र अरू केही पास नहुँदा",
 	"settings.downloaders.failedNothingHint": "कुनै प्रति नभएको बेला मात्र। 'पर्खिरहनुहोस्' ले नयाँ रिलिजहरू हेरिरहन्छ।",
 	"settings.downloaders.failedAsk": "मलाई सोध्नुहोस्",

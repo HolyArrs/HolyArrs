@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Merkitse epäonnistuneeksi",
 	"ui.ask.reset": "Nollaa",
 	"ui.ask.import": "Tuo",
-	"ui.chip.excluded": "jätetty pois"
+	"ui.chip.excluded": "jätetty pois",
+	"ui.awards.winner": "{award}-voittaja",
+	"ui.awards.nominee": "{award}-ehdokas",
+	"ui.awards.count": "{n} × {award}",
+	"ui.reviews.rating": "{n} arvio",
+	"ui.reviews.ratings": "{n} arviota"
 }

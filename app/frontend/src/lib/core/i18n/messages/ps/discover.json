@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} برخې",
 	"discover.titlePage.rated": "درجه",
 	"discover.titlePage.status": "حالت",
+	"discover.titlePage.status.returning": "روان دی",
+	"discover.titlePage.status.ended": "پای ته رسېدلی",
+	"discover.titlePage.status.canceled": "لغوه شوی",
+	"discover.titlePage.status.inProduction": "د جوړېدو په حال کې",
+	"discover.titlePage.status.planned": "پلان شوی",
+	"discover.titlePage.status.pilot": "ازمېښتي برخه",
 	"discover.titlePage.regionsOfOrigin": "د اصل سیمې",
 	"discover.titlePage.regionOfOrigin": "د اصل سیمه",
 	"discover.titlePage.originalLanguage": "اصلي ژبه",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "ژانرونه",
 	"discover.searchFilters.genresNote": "یو ځل ټک وهئ چې شامل شي، بیا چې پرېښودل شي، بیا چې پاک شي",
 	"discover.searchPlain.ratedRange": "درجه له {from} تر {to}",
-	"discover.searchPlain.ratedUpTo": "درجه تر {n} پورې"
+	"discover.searchPlain.ratedUpTo": "درجه تر {n} پورې",
+	"discover.calWindow.goToAlbum": "البم ته لاړ شئ",
+	"discover.calWindow.goToShow": "خپرونې ته لاړ شئ",
+	"discover.calWindow.goToMovie": "فلم ته لاړ شئ"
 }

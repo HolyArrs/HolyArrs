@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Keç",
 	"frame.nav.active": "{n} aktiv, {percent}%",
 	"frame.nav.decide": "{n} qərar gözləyir",
+	"frame.nav.decideOne": "{n} qərar gözləyir",
 	"frame.bell.approved": "İstək təsdiqləndi",
 	"frame.bell.turnedDown": "İstək rədd edildi",
 	"frame.bell.ready": "İzləməyə hazırdır",

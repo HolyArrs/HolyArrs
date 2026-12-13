@@ -137,7 +137,7 @@
 	"accounts.sso.on": "روښانه",
 	"accounts.sso.off": "بند",
 	"accounts.sso.issuer": "صادروونکی",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "د پېرودونکي ID",
 	"accounts.sso.callback": "بېرته راګرځېدنه",
 	"accounts.sso.newPeople": "نوي کسان",
 	"accounts.sso.mayJoin": "ګډون کولی شي",

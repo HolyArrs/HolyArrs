@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "läheb kaotsi, kui konteiner luuakse uuesti",
 	"home.downloads": "Allalaadimised",
 	"home.waitingForTheirFiles": "ootavad oma faile",
+	"home.waitingToBeCleared": "ootab tühjendamist",
+	"home.noSaveFolder": "pole salvestuskausta",
+	"home.noSaveFolderMany": "pole salvestuskausta",
 	"home.masterKey": "Peavõti",
 	"home.noKeyKitSaved": "võtmekomplekti pole salvestatud",
 	"home.trailers": "Treilerid",
@@ -55,6 +58,7 @@
 	"home.health": "seisukord",
 	"home.homeCouldNotCheck": "Avaleht ei saanud praegu kontrollida: {what}.",
 	"home.needADecision": "{n} vajab otsust",
+	"home.needADecisionOne": "{n} vajab otsust",
 	"home.downloadsFailed": "{n} allalaadimist ebaõnnestus",
 	"home.moreOnHealth": "Veel {n} seisukorras",
 	"home.moreOnStatus": "Veel {n} olekus",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Metaandmete server on maas",
 	"home.metadataServerOnline": "Metaandmete server on võrgus",
 	"home.homeCouldNotRead3": "Avaleht ei saanud allalaadimisi praegu lugeda.",
-	"home.waitingToBeCleared": "ootab tühjendamist",
-	"home.noSaveFolder": "pole salvestuskausta",
-	"home.noSaveFolderMany": "pole salvestuskausta",
 	"home.off": "Väljas",
 	"home.sourcesOff": "Moodulites välja lülitatud",
 	"home.noneForSources": "puudub selle jaoks, mida su allikad leiavad",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Sel nädalal ilmuvad populaarsed uudised",
 	"home.peopleCheck": "Inimeste kontroll",
 	"home.cantReadUsers": "kasutajate loendit ei saa lugeda",
+	"home.pluginImportCheck": "Plugina impordikontroll",
 	"home.joined.title": "Tere tulemast, {name}",
 	"home.joined.find": "Leia midagi jaotisest {explore} või {search}.",
 	"home.joined.ask": "Puuduta pealkirjal {request}, et see saada. Saad küsida:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Selge",
 	"home.joined.explore": "Ava {explore}",
 	"home.joined.watch": "Vaata serveris {server}: logi sisse kasutajana {account}.",
-	"home.joined.open": "Ava {server}",
-	"home.pluginImportCheck": "Plugina impordikontroll"
+	"home.joined.open": "Ava {server}"
 }

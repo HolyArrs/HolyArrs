@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "برو به",
 	"frame.nav.active": "{n} فعال، {percent}%",
 	"frame.nav.decide": "{n} مورد نیاز به تصمیم دارد",
+	"frame.nav.decideOne": "{n} نیاز به تصمیم دارد",
 	"frame.bell.approved": "درخواست تأیید شد",
 	"frame.bell.turnedDown": "درخواست رد شد",
 	"frame.bell.ready": "آماده تماشا",

@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "실패로 표시",
 	"ui.ask.reset": "재설정",
 	"ui.ask.import": "가져오기",
-	"ui.chip.excluded": "제외됨"
+	"ui.chip.excluded": "제외됨",
+	"ui.awards.winner": "{award} 수상",
+	"ui.awards.nominee": "{award} 후보",
+	"ui.awards.count": "{award} {n}회",
+	"ui.reviews.rating": "평가 {n}개",
+	"ui.reviews.ratings": "평가 {n}개"
 }

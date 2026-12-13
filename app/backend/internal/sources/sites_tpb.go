@@ -26,7 +26,7 @@ func (c *Client) tpbSearch(ctx context.Context, base, text string, q Query) ([]I
 	}
 	imdb := ""
 	if !q.TV && !q.Music {
-		imdb = ytsIMDb(q.IMDb)
+		imdb = fullIMDb(q.IMDb)
 	}
 	if imdb != "" {
 		items, err := c.tpbQuery(ctx, base, imdb, q)

@@ -58,6 +58,7 @@
 	"home.health": "здравјето",
 	"home.homeCouldNotCheck": "Почетната не може да ги провери {what} во моментов.",
 	"home.needADecision": "{n} бараат одлука",
+	"home.needADecisionOne": "{n} чека одлука",
 	"home.downloadsFailed": "{n} преземања не успеаја",
 	"home.moreOnHealth": "уште {n} во Здравје",
 	"home.moreOnStatus": "уште {n} во Состојба",

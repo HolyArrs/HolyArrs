@@ -653,6 +653,10 @@ type Importer struct {
 	// Library folder and rel its path there before, so the torrent that gave
 	// it can move to its category for replaced torrents.
 	OnReplaced func(ctx context.Context, root, rel string)
+	// OnReplacedFiles runs once per import with every Library file that import
+	// replaced, carrying its pre-removal FileInfo so cross-seeds and adopted
+	// torrents can be matched in one torrent-list pass.
+	OnReplacedFiles func(ctx context.Context, files []ReplacedFile)
 	// OnFilesGone runs when a finished download's files were all taken by
 	// another app before the import, so a rescan can link the copy that app
 	// placed in the Title's folder.

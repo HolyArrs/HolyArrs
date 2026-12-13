@@ -58,6 +58,7 @@
 	"home.health": "վիճակը",
 	"home.homeCouldNotCheck": "Գլխավորը հիմա չկարողացավ ստուգել {what}։",
 	"home.needADecision": "{n}-ը որոշում է պահանջում",
+	"home.needADecisionOne": "{n}-ը որոշում է սպասում",
 	"home.downloadsFailed": "{n} ներբեռնում ձախողվեց",
 	"home.moreOnHealth": "ևս {n}՝ Վիճակում",
 	"home.moreOnStatus": "ևս {n}՝ Վիճակում",

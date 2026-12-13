@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} എപ്പിസോഡുകൾ",
 	"discover.titlePage.rated": "റേറ്റിംഗ്",
 	"discover.titlePage.status": "നില",
+	"discover.titlePage.status.returning": "തുടരുന്നു",
+	"discover.titlePage.status.ended": "അവസാനിച്ചു",
+	"discover.titlePage.status.canceled": "റദ്ദാക്കി",
+	"discover.titlePage.status.inProduction": "നിർമ്മാണത്തിൽ",
+	"discover.titlePage.status.planned": "ആസൂത്രണത്തിൽ",
+	"discover.titlePage.status.pilot": "പൈലറ്റ്",
 	"discover.titlePage.regionsOfOrigin": "ഉത്ഭവ പ്രദേശങ്ങൾ",
 	"discover.titlePage.regionOfOrigin": "ഉത്ഭവ പ്രദേശം",
 	"discover.titlePage.originalLanguage": "യഥാർത്ഥ ഭാഷ",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "ജോണറുകൾ",
 	"discover.searchFilters.genresNote": "ഉൾപ്പെടുത്താൻ ഒരിക്കൽ ടാപ്പ് ചെയ്യുക, ഒഴിവാക്കാൻ വീണ്ടും, മായ്ക്കാൻ വീണ്ടും",
 	"discover.searchPlain.ratedRange": "റേറ്റിംഗ് {from} മുതൽ {to} വരെ",
-	"discover.searchPlain.ratedUpTo": "റേറ്റിംഗ് {n} വരെ"
+	"discover.searchPlain.ratedUpTo": "റേറ്റിംഗ് {n} വരെ",
+	"discover.calWindow.goToAlbum": "ആൽബത്തിലേക്ക് പോകുക",
+	"discover.calWindow.goToShow": "ഷോയിലേക്ക് പോകുക",
+	"discover.calWindow.goToMovie": "സിനിമയിലേക്ക് പോകുക"
 }

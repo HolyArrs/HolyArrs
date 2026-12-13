@@ -365,7 +365,7 @@ func (im *Importer) reject(ctx context.Context, imp *mediafiles.Import, sl media
 		if d.ReleaseID != nil {
 			// A wrong language is wrong for this Version only: another one may want the Release.
 			if strings.HasPrefix(why, wrongAudioLead) {
-				if err := turnDownForTx(tx, *d.ReleaseID, []int64{sl.ID}, by); err != nil {
+				if err := turnDownForTx(tx, *d.ReleaseID, []int64{sl.ID}, why, by); err != nil {
 					return err
 				}
 			}

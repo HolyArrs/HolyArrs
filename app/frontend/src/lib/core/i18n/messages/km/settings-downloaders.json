@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "ពេលការទាញយកមានបញ្ហា",
 	"settings.downloaders.removeFailedDl": "ដកការទាញយកបរាជ័យចេញពីកម្មវិធីទាញយក",
 	"settings.downloaders.removeFailedHint": "លុបឯកសាររបស់វាផងដែរ",
+	"settings.downloaders.removeStalled": "ដក torrent ដែលគាំង និងស្លាប់ចេញផងដែរ",
+	"settings.downloaders.removeStalledHint": "បិទវា ពួកវានៅតែបន្ត seed។ torrent ដែលមានស្លាក holyarrs-keep មិនត្រូវបានចាត់ថាបរាជ័យដោយសារការគាំងឡើយ។",
 	"settings.downloaders.failedNothing": "ពេលការទាញយកបរាជ័យ ហើយគ្មានអ្វីផ្សេងឆ្លងកាត់",
 	"settings.downloaders.failedNothingHint": "តែពេលគ្មានច្បាប់ចម្លងនៅនឹងកន្លែង។ បន្តរង់ចាំ នឹងបន្តមើល Release ថ្មីៗ។",
 	"settings.downloaders.failedAsk": "សួរខ្ញុំ",

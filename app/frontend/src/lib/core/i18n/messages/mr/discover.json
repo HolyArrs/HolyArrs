@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} भाग",
 	"discover.titlePage.rated": "रेटिंग",
 	"discover.titlePage.status": "स्थिती",
+	"discover.titlePage.status.returning": "सुरू आहे",
+	"discover.titlePage.status.ended": "संपली",
+	"discover.titlePage.status.canceled": "रद्द",
+	"discover.titlePage.status.inProduction": "निर्मितीत",
+	"discover.titlePage.status.planned": "नियोजित",
+	"discover.titlePage.status.pilot": "पायलट",
 	"discover.titlePage.regionsOfOrigin": "मूळ प्रदेश",
 	"discover.titlePage.regionOfOrigin": "मूळ प्रदेश",
 	"discover.titlePage.originalLanguage": "मूळ भाषा",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "प्रकार",
 	"discover.searchFilters.genresNote": "समाविष्ट करण्यासाठी एकदा टॅप करा, वगळण्यासाठी पुन्हा, साफ करण्यासाठी पुन्हा",
 	"discover.searchPlain.ratedRange": "रेटिंग {from} ते {to}",
-	"discover.searchPlain.ratedUpTo": "रेटिंग {n} पर्यंत"
+	"discover.searchPlain.ratedUpTo": "रेटिंग {n} पर्यंत",
+	"discover.calWindow.goToAlbum": "अल्बमवर जा",
+	"discover.calWindow.goToShow": "शोवर जा",
+	"discover.calWindow.goToMovie": "चित्रपटावर जा"
 }

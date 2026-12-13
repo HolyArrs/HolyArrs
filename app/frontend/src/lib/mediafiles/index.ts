@@ -69,6 +69,8 @@ export { default as LibrarySelectBar } from './LibrarySelectBar.svelte';
 export { default as LibraryRemoveDialog } from './LibraryRemoveDialog.svelte';
 export { default as LibraryRelinkDialog } from './LibraryRelinkDialog.svelte';
 export { default as LibraryTagsDialog } from './LibraryTagsDialog.svelte';
+export { default as LibraryFolderRow } from './LibraryFolderRow.svelte';
+export { folderChoicesFor } from './folder-choices.ts';
 export { default as LibrarySortFilter } from './LibrarySortFilter.svelte';
 export { default as LibraryToolPage } from './LibraryToolPage.svelte';
 export { default as LibraryToolbar } from './LibraryToolbar.svelte';

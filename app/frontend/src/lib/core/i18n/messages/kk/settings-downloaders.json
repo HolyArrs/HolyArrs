@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Жүктеулер дұрыс болмағанда",
 	"settings.downloaders.removeFailedDl": "Сәтсіз жүктеулерді Жүктеушіден жою",
 	"settings.downloaders.removeFailedHint": "Олардың файлдарын да жояды",
+	"settings.downloaders.removeStalled": "Тұрып қалған және өлі торренттерді де жою",
+	"settings.downloaders.removeStalledHint": "Өшірулі болса, олар таратуды жалғастырады. holyarrs-keep тегі бар торрент тұрып қалғаны үшін ешқашан сәтсіз саналмайды.",
 	"settings.downloaders.failedNothing": "Жүктеу сәтсіз болып, басқа ештеңе өтпегенде",
 	"settings.downloaders.failedNothingHint": "Тек көшірме орнында жоқ кезде. «Күте беру» жаңа Релиздерді іздеуді жалғастырады.",
 	"settings.downloaders.failedAsk": "Менен сұрау",
