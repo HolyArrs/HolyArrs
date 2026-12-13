@@ -117,5 +117,9 @@
 	"sources.groups.add": "Shto",
 	"sources.groups.download": "Shkarko",
 	"sources.groups.sent": "U dërgua",
-	"sources.groups.sentTo": "U dërgua te {name}"
+	"sources.groups.sentTo": "U dërgua te {name}",
+	"sources.suggest.title": "Faqe të sugjeruara",
+	"sources.suggest.hint": "Nuk duhet llogari. Shtypni një për ta shtuar.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Burimi nuk u shtua dot"
 }

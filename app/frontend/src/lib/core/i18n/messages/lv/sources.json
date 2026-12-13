@@ -117,5 +117,9 @@
 	"sources.groups.add": "Pievienot",
 	"sources.groups.download": "Lejupielādēt",
 	"sources.groups.sent": "Nosūtīts",
-	"sources.groups.sentTo": "Nosūtīts uz {name}"
+	"sources.groups.sentTo": "Nosūtīts uz {name}",
+	"sources.suggest.title": "Ieteiktās vietnes",
+	"sources.suggest.hint": "Konts nav vajadzīgs. Nospiediet, lai pievienotu.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Neizdevās pievienot Avotu"
 }

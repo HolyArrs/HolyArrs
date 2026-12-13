@@ -117,5 +117,9 @@
 	"sources.groups.add": "추가",
 	"sources.groups.download": "다운로드",
 	"sources.groups.sent": "보냄",
-	"sources.groups.sentTo": "{name}(으)로 보냄"
+	"sources.groups.sentTo": "{name}(으)로 보냄",
+	"sources.suggest.title": "추천 사이트",
+	"sources.suggest.hint": "계정이 필요 없습니다. 하나를 누르면 추가됩니다.",
+	"sources.suggest.anime": "애니",
+	"sources.suggest.failed": "소스를 추가할 수 없습니다"
 }

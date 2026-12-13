@@ -117,5 +117,9 @@
 	"sources.groups.add": "Tambah",
 	"sources.groups.download": "Unduh",
 	"sources.groups.sent": "Terkirim",
-	"sources.groups.sentTo": "Terkirim ke {name}"
+	"sources.groups.sentTo": "Terkirim ke {name}",
+	"sources.suggest.title": "Situs yang disarankan",
+	"sources.suggest.hint": "Tanpa akun. Tekan salah satu untuk menambahkannya.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Tidak bisa menambahkan Sumber"
 }

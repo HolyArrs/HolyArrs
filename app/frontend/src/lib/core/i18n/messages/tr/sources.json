@@ -117,5 +117,9 @@
 	"sources.groups.add": "Ekle",
 	"sources.groups.download": "İndir",
 	"sources.groups.sent": "Gönderildi",
-	"sources.groups.sentTo": "{name} uygulamasına gönderildi"
+	"sources.groups.sentTo": "{name} uygulamasına gönderildi",
+	"sources.suggest.title": "Önerilen siteler",
+	"sources.suggest.hint": "Hesap gerekmez. Eklemek için birine basın.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Kaynak eklenemedi"
 }

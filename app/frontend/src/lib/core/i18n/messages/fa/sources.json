@@ -117,5 +117,9 @@
 	"sources.groups.add": "افزودن",
 	"sources.groups.download": "دانلود",
 	"sources.groups.sent": "فرستاده شد",
-	"sources.groups.sentTo": "به {name} فرستاده شد"
+	"sources.groups.sentTo": "به {name} فرستاده شد",
+	"sources.suggest.title": "سایت‌های پیشنهادی",
+	"sources.suggest.hint": "به حساب نیازی نیست. برای افزودن، یکی را بزنید.",
+	"sources.suggest.anime": "انیمه",
+	"sources.suggest.failed": "منبع افزوده نشد"
 }

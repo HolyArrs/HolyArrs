@@ -117,5 +117,9 @@
 	"sources.groups.add": "ചേർക്കുക",
 	"sources.groups.download": "ഡൗൺലോഡ്",
 	"sources.groups.sent": "അയച്ചു",
-	"sources.groups.sentTo": "{name}-ലേക്ക് അയച്ചു"
+	"sources.groups.sentTo": "{name}-ലേക്ക് അയച്ചു",
+	"sources.suggest.title": "നിർദ്ദേശിച്ച സൈറ്റുകൾ",
+	"sources.suggest.hint": "അക്കൗണ്ട് ആവശ്യമില്ല. ചേർക്കാൻ ഒന്ന് അമർത്തുക.",
+	"sources.suggest.anime": "ആനിമെ",
+	"sources.suggest.failed": "ഉറവിടം ചേർക്കാനായില്ല"
 }

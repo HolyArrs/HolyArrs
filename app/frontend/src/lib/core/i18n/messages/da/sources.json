@@ -117,5 +117,9 @@
 	"sources.groups.add": "Tilføj",
 	"sources.groups.download": "Hent",
 	"sources.groups.sent": "Sendt",
-	"sources.groups.sentTo": "Sendt til {name}"
+	"sources.groups.sentTo": "Sendt til {name}",
+	"sources.suggest.title": "Foreslåede sider",
+	"sources.suggest.hint": "Ingen konto nødvendig. Tryk på en for at tilføje den.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Kunne ikke tilføje Kilde"
 }

@@ -117,5 +117,9 @@
 	"sources.groups.add": "Tambah",
 	"sources.groups.download": "Muat turun",
 	"sources.groups.sent": "Dihantar",
-	"sources.groups.sentTo": "Dihantar ke {name}"
+	"sources.groups.sentTo": "Dihantar ke {name}",
+	"sources.suggest.title": "Laman yang dicadangkan",
+	"sources.suggest.hint": "Tiada akaun diperlukan. Tekan satu untuk menambahnya.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Tidak dapat menambah Sumber"
 }

@@ -117,5 +117,9 @@
 	"sources.groups.add": "Pridať",
 	"sources.groups.download": "Stiahnuť",
 	"sources.groups.sent": "Odoslané",
-	"sources.groups.sentTo": "Odoslané do {name}"
+	"sources.groups.sentTo": "Odoslané do {name}",
+	"sources.suggest.title": "Odporúčané stránky",
+	"sources.suggest.hint": "Účet nie je potrebný. Stlačením stránku pridáte.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Zdroj sa nepodarilo pridať"
 }

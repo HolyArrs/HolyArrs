@@ -117,5 +117,9 @@
 	"sources.groups.add": "Додати",
 	"sources.groups.download": "Завантажити",
 	"sources.groups.sent": "Надіслано",
-	"sources.groups.sentTo": "Надіслано до {name}"
+	"sources.groups.sentTo": "Надіслано до {name}",
+	"sources.suggest.title": "Пропоновані сайти",
+	"sources.suggest.hint": "Обліковий запис не потрібен. Натисніть, щоб додати.",
+	"sources.suggest.anime": "Аніме",
+	"sources.suggest.failed": "Не вдалося додати джерело"
 }

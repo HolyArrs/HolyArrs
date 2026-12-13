@@ -117,5 +117,9 @@
 	"sources.groups.add": "הוספה",
 	"sources.groups.download": "הורדה",
 	"sources.groups.sent": "נשלח",
-	"sources.groups.sentTo": "נשלח אל {name}"
+	"sources.groups.sentTo": "נשלח אל {name}",
+	"sources.suggest.title": "אתרים מוצעים",
+	"sources.suggest.hint": "אין צורך בחשבון. לחצו על אתר כדי להוסיף אותו.",
+	"sources.suggest.anime": "אנימה",
+	"sources.suggest.failed": "לא ניתן להוסיף את המקור"
 }

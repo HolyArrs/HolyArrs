@@ -117,5 +117,9 @@
 	"sources.groups.add": "Idagdag",
 	"sources.groups.download": "I-download",
 	"sources.groups.sent": "Naipadala",
-	"sources.groups.sentTo": "Naipadala sa {name}"
+	"sources.groups.sentTo": "Naipadala sa {name}",
+	"sources.suggest.title": "Mga iminumungkahing site",
+	"sources.suggest.hint": "Hindi kailangan ng account. Pindutin ang isa para idagdag.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Hindi naidagdag ang Source"
 }

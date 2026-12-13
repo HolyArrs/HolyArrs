@@ -117,5 +117,9 @@
 	"sources.groups.add": "Añadir",
 	"sources.groups.download": "Descargar",
 	"sources.groups.sent": "Enviado",
-	"sources.groups.sentTo": "Enviado a {name}"
+	"sources.groups.sentTo": "Enviado a {name}",
+	"sources.suggest.title": "Sitios sugeridos",
+	"sources.suggest.hint": "No necesitan cuenta. Pulsa uno para añadirlo.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "No se pudo añadir la Fuente"
 }

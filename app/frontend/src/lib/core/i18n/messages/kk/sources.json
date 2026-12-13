@@ -117,5 +117,9 @@
 	"sources.groups.add": "Қосу",
 	"sources.groups.download": "Жүктеу",
 	"sources.groups.sent": "Жіберілді",
-	"sources.groups.sentTo": "{name} жіберілді"
+	"sources.groups.sentTo": "{name} жіберілді",
+	"sources.suggest.title": "Ұсынылатын сайттар",
+	"sources.suggest.hint": "Тіркелгі қажет емес. Қосу үшін біреуін басыңыз.",
+	"sources.suggest.anime": "Аниме",
+	"sources.suggest.failed": "Source қосылмады"
 }

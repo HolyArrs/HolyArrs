@@ -117,5 +117,9 @@
 	"sources.groups.add": "Dodaj",
 	"sources.groups.download": "Prenesi",
 	"sources.groups.sent": "Poslano",
-	"sources.groups.sentTo": "Poslano v {name}"
+	"sources.groups.sentTo": "Poslano v {name}",
+	"sources.suggest.title": "Predlagane strani",
+	"sources.suggest.hint": "Račun ni potreben. Pritisnite stran, da jo dodate.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Vira ni bilo mogoče dodati"
 }

@@ -117,5 +117,9 @@
 	"sources.groups.add": "បន្ថែម",
 	"sources.groups.download": "ទាញយក",
 	"sources.groups.sent": "បានផ្ញើ",
-	"sources.groups.sentTo": "បានផ្ញើទៅ {name}"
+	"sources.groups.sentTo": "បានផ្ញើទៅ {name}",
+	"sources.suggest.title": "គេហទំព័រដែលណែនាំ",
+	"sources.suggest.hint": "មិនត្រូវការគណនីទេ។ ចុចមួយដើម្បីបន្ថែម។",
+	"sources.suggest.anime": "អានីមេ",
+	"sources.suggest.failed": "មិនអាចបន្ថែមប្រភពបានទេ"
 }

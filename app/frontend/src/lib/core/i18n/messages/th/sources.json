@@ -117,5 +117,9 @@
 	"sources.groups.add": "เพิ่ม",
 	"sources.groups.download": "ดาวน์โหลด",
 	"sources.groups.sent": "ส่งแล้ว",
-	"sources.groups.sentTo": "ส่งไปที่ {name} แล้ว"
+	"sources.groups.sentTo": "ส่งไปที่ {name} แล้ว",
+	"sources.suggest.title": "เว็บไซต์ที่แนะนำ",
+	"sources.suggest.hint": "ไม่ต้องมีบัญชี กดเพื่อเพิ่ม",
+	"sources.suggest.anime": "อนิเมะ",
+	"sources.suggest.failed": "เพิ่มแหล่งที่มาไม่สำเร็จ"
 }

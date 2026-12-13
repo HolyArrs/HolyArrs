@@ -185,6 +185,22 @@ export const builtInSites = [
 	{ id: 'bigfangroup', user: false, name: 'BigFANGroup', url: 'https://bigfangroup.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 }
 ] as const;
 
+// The built-in sites offered to someone setting up Sources: open to anyone,
+// no bot check, and between them covering movies, shows, music and anime.
+const suggested = [
+	{ id: 'knaben', anime: false },
+	{ id: 'thepiratebay', anime: false },
+	{ id: 'yts', anime: false },
+	{ id: 'eztv', anime: false },
+	{ id: 'nyaa', anime: true },
+	{ id: 'subsplease', anime: true }
+] as const;
+
+// suggestedSites is the suggestions not added yet; have names the sites already Sources.
+export function suggestedSites(have: readonly (string | undefined)[]) {
+	return suggested.filter((s) => !have.includes(s.id)).map((s) => ({ ...builtInSites.find((x) => x.id === s.id)!, anime: s.anime }));
+}
+
 // pickSite fills a new form with a built-in site's address and limits.
 export function pickSite(f: SourceForm, id: string): void {
 	const s = builtInSites.find((x) => x.id === id);

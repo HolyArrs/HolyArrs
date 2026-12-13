@@ -117,5 +117,9 @@
 	"sources.groups.add": "Gehitu",
 	"sources.groups.download": "Deskargatu",
 	"sources.groups.sent": "Bidalita",
-	"sources.groups.sentTo": "{name}-ra bidalita"
+	"sources.groups.sentTo": "{name}-ra bidalita",
+	"sources.suggest.title": "Iradokitako guneak",
+	"sources.suggest.hint": "Ez da konturik behar. Sakatu bat gehitzeko.",
+	"sources.suggest.anime": "Animea",
+	"sources.suggest.failed": "Ezin izan da iturria gehitu"
 }

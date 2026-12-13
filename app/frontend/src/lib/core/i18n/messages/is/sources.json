@@ -117,5 +117,9 @@
 	"sources.groups.add": "Bæta við",
 	"sources.groups.download": "Sækja",
 	"sources.groups.sent": "Sent",
-	"sources.groups.sentTo": "Sent til {name}"
+	"sources.groups.sentTo": "Sent til {name}",
+	"sources.suggest.title": "Tillögur að síðum",
+	"sources.suggest.hint": "Enginn aðgangur nauðsynlegur. Ýttu á síðu til að bæta henni við.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Ekki tókst að bæta heimild við"
 }

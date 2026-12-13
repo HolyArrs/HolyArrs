@@ -117,5 +117,9 @@
 	"sources.groups.add": "Додај",
 	"sources.groups.download": "Преузми",
 	"sources.groups.sent": "Послато",
-	"sources.groups.sentTo": "Послато у {name}"
+	"sources.groups.sentTo": "Послато у {name}",
+	"sources.suggest.title": "Предложени сајтови",
+	"sources.suggest.hint": "Налог није потребан. Притисните један да га додате.",
+	"sources.suggest.anime": "Аниме",
+	"sources.suggest.failed": "Извор није додат"
 }

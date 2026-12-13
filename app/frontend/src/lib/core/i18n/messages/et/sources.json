@@ -117,5 +117,9 @@
 	"sources.groups.add": "Lisa",
 	"sources.groups.download": "Laadi alla",
 	"sources.groups.sent": "Saadetud",
-	"sources.groups.sentTo": "Saadetud: {name}"
+	"sources.groups.sentTo": "Saadetud: {name}",
+	"sources.suggest.title": "Soovitatud saidid",
+	"sources.suggest.hint": "Kontot pole vaja. Lisamiseks vajuta saidile.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Allika lisamine ebaõnnestus"
 }

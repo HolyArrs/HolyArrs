@@ -117,5 +117,9 @@
 	"sources.groups.add": "Προσθήκη",
 	"sources.groups.download": "Λήψη",
 	"sources.groups.sent": "Στάλθηκε",
-	"sources.groups.sentTo": "Στάλθηκε στο {name}"
+	"sources.groups.sentTo": "Στάλθηκε στο {name}",
+	"sources.suggest.title": "Προτεινόμενοι ιστότοποι",
+	"sources.suggest.hint": "Δεν χρειάζεται λογαριασμός. Πατήστε έναν για να τον προσθέσετε.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Δεν ήταν δυνατή η προσθήκη της Πηγής"
 }

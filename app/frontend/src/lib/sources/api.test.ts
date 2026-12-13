@@ -189,3 +189,13 @@ it('freeleech only is sent for torrent Torznab Sources and left out otherwise (#
 	expect(formBody({ ...on, protocol: 'usenet' as const }).limits).not.toHaveProperty('freeleech_only');
 	expect(formBody(emptyForm()).limits).not.toHaveProperty('freeleech_only');
 });
+
+describe('suggestedSites', () => {
+	it('offers only built-in sites that need no account, and drops the added ones', async () => {
+		const { suggestedSites, builtInSites } = await import('./api.ts');
+		const all = suggestedSites([]);
+		expect(all.length).toBeGreaterThan(0);
+		for (const s of all) expect(builtInSites.find((x) => x.id === s.id)).toMatchObject({ key: false, user: false });
+		expect(suggestedSites(['yts', undefined]).map((s) => s.id)).toEqual(all.map((s) => s.id).filter((id) => id !== 'yts'));
+	});
+});

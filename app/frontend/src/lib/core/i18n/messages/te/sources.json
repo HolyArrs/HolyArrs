@@ -117,5 +117,9 @@
 	"sources.groups.add": "జోడించు",
 	"sources.groups.download": "డౌన్‌లోడ్",
 	"sources.groups.sent": "పంపబడింది",
-	"sources.groups.sentTo": "{name}కి పంపబడింది"
+	"sources.groups.sentTo": "{name}కి పంపబడింది",
+	"sources.suggest.title": "సూచించిన సైట్‌లు",
+	"sources.suggest.hint": "ఖాతా అవసరం లేదు. జోడించడానికి ఒకదాన్ని నొక్కండి.",
+	"sources.suggest.anime": "అనిమే",
+	"sources.suggest.failed": "మూలాన్ని జోడించలేకపోయాం"
 }

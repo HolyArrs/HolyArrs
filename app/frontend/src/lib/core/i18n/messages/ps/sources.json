@@ -117,5 +117,9 @@
 	"sources.groups.add": "زیاتول",
 	"sources.groups.download": "ډاونلوډ",
 	"sources.groups.sent": "ولېږل شو",
-	"sources.groups.sentTo": "{name} ته ولېږل شو"
+	"sources.groups.sentTo": "{name} ته ولېږل شو",
+	"sources.suggest.title": "وړاندیز شوي سایټونه",
+	"sources.suggest.hint": "حساب ته اړتیا نشته. د ورزیاتولو لپاره یو کېکاږئ.",
+	"sources.suggest.anime": "انیمې",
+	"sources.suggest.failed": "سرچینه ورزیاته نه شوه"
 }

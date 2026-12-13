@@ -117,5 +117,9 @@
 	"sources.groups.add": "新增",
 	"sources.groups.download": "下載",
 	"sources.groups.sent": "已傳送",
-	"sources.groups.sentTo": "已傳送到 {name}"
+	"sources.groups.sentTo": "已傳送到 {name}",
+	"sources.suggest.title": "建議網站",
+	"sources.suggest.hint": "不需要帳號。按一下即可新增。",
+	"sources.suggest.anime": "日本動畫",
+	"sources.suggest.failed": "無法新增來源"
 }

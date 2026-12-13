@@ -117,5 +117,9 @@
 	"sources.groups.add": "ထည့်ရန်",
 	"sources.groups.download": "ဒေါင်းလုဒ်",
 	"sources.groups.sent": "ပို့ပြီး",
-	"sources.groups.sentTo": "{name} သို့ ပို့ပြီး"
+	"sources.groups.sentTo": "{name} သို့ ပို့ပြီး",
+	"sources.suggest.title": "အကြံပြုထားသော site များ",
+	"sources.suggest.hint": "အကောင့် မလိုပါ။ ထည့်ရန် တစ်ခုကို နှိပ်ပါ။",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Source ကို မထည့်နိုင်ပါ"
 }

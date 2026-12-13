@@ -34,6 +34,10 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 
 All 18 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
 
+## Suggested sites
+
+With no Sources yet, **Settings > Sources** and the first run setup show a few **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away. **Add a Source** shows the same list.
+
 ## Add a built-in site
 
 1. Open **Settings > Sources**.

@@ -117,5 +117,9 @@
 	"sources.groups.add": "Əlavə et",
 	"sources.groups.download": "Endir",
 	"sources.groups.sent": "Göndərildi",
-	"sources.groups.sentTo": "{name} tətbiqinə göndərildi"
+	"sources.groups.sentTo": "{name} tətbiqinə göndərildi",
+	"sources.suggest.title": "Təklif olunan saytlar",
+	"sources.suggest.hint": "Hesab lazım deyil. Əlavə etmək üçün birinə basın.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Mənbəni əlavə etmək olmadı"
 }

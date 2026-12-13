@@ -117,5 +117,9 @@
 	"sources.groups.add": "ಸೇರಿಸಿ",
 	"sources.groups.download": "ಡೌನ್‌ಲೋಡ್",
 	"sources.groups.sent": "ಕಳುಹಿಸಲಾಗಿದೆ",
-	"sources.groups.sentTo": "{name} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ"
+	"sources.groups.sentTo": "{name} ಗೆ ಕಳುಹಿಸಲಾಗಿದೆ",
+	"sources.suggest.title": "ಸೂಚಿಸಿದ ಸೈಟ್‌ಗಳು",
+	"sources.suggest.hint": "ಖಾತೆ ಬೇಕಿಲ್ಲ. ಸೇರಿಸಲು ಒಂದನ್ನು ಒತ್ತಿ.",
+	"sources.suggest.anime": "ಅನಿಮೆ",
+	"sources.suggest.failed": "Source ಸೇರಿಸಲಾಗಲಿಲ್ಲ"
 }

@@ -117,5 +117,9 @@
 	"sources.groups.add": "Добавить",
 	"sources.groups.download": "Скачать",
 	"sources.groups.sent": "Отправлено",
-	"sources.groups.sentTo": "Отправлено в {name}"
+	"sources.groups.sentTo": "Отправлено в {name}",
+	"sources.suggest.title": "Предлагаемые сайты",
+	"sources.suggest.hint": "Учётная запись не нужна. Нажмите, чтобы добавить.",
+	"sources.suggest.anime": "Аниме",
+	"sources.suggest.failed": "Не удалось добавить источник"
 }

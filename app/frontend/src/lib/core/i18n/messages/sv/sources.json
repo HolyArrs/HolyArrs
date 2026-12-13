@@ -117,5 +117,9 @@
 	"sources.groups.add": "Lägg till",
 	"sources.groups.download": "Ladda ner",
 	"sources.groups.sent": "Skickad",
-	"sources.groups.sentTo": "Skickad till {name}"
+	"sources.groups.sentTo": "Skickad till {name}",
+	"sources.suggest.title": "Föreslagna webbplatser",
+	"sources.suggest.hint": "Inget konto behövs. Tryck på en för att lägga till den.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Det gick inte att lägga till källan"
 }

@@ -117,5 +117,9 @@
 	"sources.groups.add": "Добави",
 	"sources.groups.download": "Свали",
 	"sources.groups.sent": "Изпратено",
-	"sources.groups.sentTo": "Изпратено към {name}"
+	"sources.groups.sentTo": "Изпратено към {name}",
+	"sources.suggest.title": "Предложени сайтове",
+	"sources.suggest.hint": "Не е нужен акаунт. Натиснете някой, за да го добавите.",
+	"sources.suggest.anime": "Аниме",
+	"sources.suggest.failed": "Източникът не можа да се добави"
 }

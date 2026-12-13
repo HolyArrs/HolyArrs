@@ -117,5 +117,9 @@
 	"sources.groups.add": "Adaugă",
 	"sources.groups.download": "Descarcă",
 	"sources.groups.sent": "Trimis",
-	"sources.groups.sentTo": "Trimis la {name}"
+	"sources.groups.sentTo": "Trimis la {name}",
+	"sources.suggest.title": "Site-uri sugerate",
+	"sources.suggest.hint": "Nu este nevoie de cont. Apasă pe unul ca să îl adaugi.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Nu s-a putut adăuga Sursa"
 }

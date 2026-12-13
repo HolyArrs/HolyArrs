@@ -117,5 +117,9 @@
 	"sources.groups.add": "එක් කරන්න",
 	"sources.groups.download": "බාගන්න",
 	"sources.groups.sent": "යැව්වා",
-	"sources.groups.sentTo": "{name} වෙත යැව්වා"
+	"sources.groups.sentTo": "{name} වෙත යැව්වා",
+	"sources.suggest.title": "යෝජිත අඩවි",
+	"sources.suggest.hint": "ගිණුමක් අවශ්‍ය නැත. එකතු කිරීමට එකක් ඔබන්න.",
+	"sources.suggest.anime": "ඇනිමේ",
+	"sources.suggest.failed": "Source එකතු කළ නොහැකි විය"
 }

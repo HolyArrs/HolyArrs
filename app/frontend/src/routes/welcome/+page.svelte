@@ -13,7 +13,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
-	import { ConnectBridge } from '#lib/sources/index.ts';
+	import { ConnectBridge, SuggestedSites } from '#lib/sources/index.ts';
 	import MoveFlow from '../settings/move/+page.svelte';
 	import { refreshParts } from '#lib/mediafiles/index.ts';
 	import { applyParts } from '#lib/setup/index.ts';
@@ -477,6 +477,7 @@
 				<div class="source"><ConnectBridge onchange={finish.loadBridges} compact kind={tools.srcOpen} imported={tools.srcOpen === 'prowlarr' && sourcesStep.viaProwlarr ? { address: sourcesStep.prowlarrAddr, n: sourcesStep.sources, names: sourcesStep.prowlarrNames, from: (['radarr', 'sonarr', 'lidarr'] as const).filter((k) => (bring.reads[k] ?? []).length).map((k) => appName(k)) } : undefined} /></div>
 			{:else}
 				<BringApps {appName} view="rows" rows={tools.sourceRows} {bring} {busy} />
+				{#if !bring.importBusy}<SuggestedSites compact onadded={sourcesStep.loadSources} />{/if}
 			{/if}
 			{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 			<div class="acts">
