@@ -113,3 +113,19 @@ test('a plugin page is told the theme picked in HolyArrs, not the device', async
 	await expect.poll(told).toBe('dark');
 	await ctx.close();
 });
+
+// A page with on_titles is an entry in the More menu of a movie or show and opens with that title.
+for (const size of [{ width: 1280, height: 800 }, { width: 390, height: 844 }]) {
+	test(`a plugin's action sits in a title's menu and opens its page with the title (${size.width})`, async ({ page }) => {
+		test.setTimeout(300_000);
+		await signedIn(page);
+		await page.setViewportSize(size);
+		for (const [id, kind] of [[1, 'movie'], [2, 'show']] as const) {
+			await page.goto(`/library/${id}`);
+			await page.getByRole('button', { name: 'More actions' }).first().click();
+			await page.getByRole('menuitem', { name: /Player/ }).click();
+			await expect(page).toHaveURL(new RegExp(`/add-ons/player/player\\?title_id=${id}&kind=${kind}$`));
+			await expect(page.locator('iframe')).toHaveAttribute('src', new RegExp(`title_id=${id}&kind=${kind}`));
+		}
+	});
+}

@@ -954,5 +954,22 @@
 	"accounts.calendarLink.again": "Make a new link",
 	"accounts.calendarLink.remove": "Remove link",
 	"accounts.calendarLink.what": "What it shows",
-	"accounts.calendarLink.cinema": "🎟️ marks a cinema date."
+	"accounts.calendarLink.cinema": "🎟️ marks a cinema date.",
+	"accounts.wetrakr.title": "WeTrakr watchlist",
+	"accounts.wetrakr.desc": "Keep your requests and your WeTrakr watchlist in step",
+	"accounts.wetrakr.signIn": "Sign in with WeTrakr",
+	"accounts.wetrakr.signOut": "Sign out of WeTrakr",
+	"accounts.wetrakr.signedInAs": "Signed in as {name}",
+	"accounts.wetrakr.notSignedIn": "Not signed in",
+	"accounts.wetrakr.steps": "Open <a>{url}</a> and type <code>{code}</code>. This page notices when you approve it.",
+	"accounts.wetrakr.signedIn": "Signed in with WeTrakr",
+	"accounts.wetrakr.signedOut": "Signed out of WeTrakr",
+	"accounts.wetrakr.denied": "WeTrakr said the sign-in was refused",
+	"accounts.wetrakr.expired": "The code ran out. Sign in again for a new one.",
+	"accounts.wetrakr.add": "Add my requests to my watchlist",
+	"accounts.wetrakr.addHint": "A title already in one of your WeTrakr lists stays where it is",
+	"accounts.wetrakr.movies": "Request movies from my watchlist",
+	"accounts.wetrakr.shows": "Request TV shows from my watchlist",
+	"accounts.wetrakr.onSite": "Open WeTrakr",
+	"accounts.wetrakr.reading": "Reading WeTrakr watchlist"
 }

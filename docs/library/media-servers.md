@@ -82,6 +82,12 @@ Plex only. Turn on **Label requested titles** and HolyArrs adds a label to every
 
 Labels already on a title in Plex stay.
 
+### Libraries HolyArrs reads
+
+Plex only. On the server's card, select **Libraries HolyArrs reads**, switch off the libraries you want left alone, and select **Save**. Watch history, default tracks and Plex labels then skip them. With none switched off, every movie and TV library is read, new ones too.
+
+HolyArrs keeps the load on Plex low: background jobs send a few requests at a time and slow down when Plex answers slowly. They read only what changed since last time, with a full read once a day. A play you delete in Plex can take up to a day to go here too.
+
 ### Count libraries as owned
 
 Plex, Jellyfin, Emby and Silo, all the same way. On the server's card, select **Count libraries as owned**, switch on the movie and TV libraries to count, and select **Save**. Use it for libraries HolyArrs cannot manage: a debrid mount (zurg, Decypharr, rclone), `.strm` files, or a server on another machine.
@@ -93,6 +99,10 @@ HolyArrs reads every movie and show in those libraries, by the TMDB, TVDB and IM
 - shows **Already on** and the server's name on Requests while an open request for it waits.
 
 A show counts as owned as a whole for now. Asking for the whole show is turned down, but picked seasons and future seasons can still be asked for, since the server may lack them. A 4K request still goes through. People who manage the Library can still add their own copy.
+
+#### Better copies of owned titles
+
+For Plex, Jellyfin and Emby, HolyArrs also reads the quality the server reports, every 6 hours: resolution, HDR, video codec and audio codec. The page of an owned title that is not in your Library shows it. When it is below good enough in your [pick rules](pick-rules.md), people who manage the Library see **Better copy**. It adds the title, and only a release better than the copy on the server is downloaded. A show keeps just the episodes on the server that are below good enough, in aired order; missing episodes, ones still to air and new seasons are not downloaded unless you switch them on.
 
 A title the server no longer has stops counting at the next read. Switching a library off, switching the server off or removing it stops counting its titles. The card shows how many movies and shows the last read found, and when.
 

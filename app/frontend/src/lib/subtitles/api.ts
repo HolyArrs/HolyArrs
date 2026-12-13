@@ -9,6 +9,8 @@ export interface Want {
 	forced: boolean;
 	// When nothing is found, translate one from this language with the owner's translator.
 	translate_from?: string;
+	// Search only for files without, or only with, audio in this language. Left out: always.
+	audio?: 'missing' | 'present';
 }
 
 export interface Language {
@@ -95,6 +97,8 @@ export interface ScorePart {
 	name: string;
 	points: number;
 	matched: boolean;
+	// Scores saved by older versions have no state.
+	state?: 'match' | 'mismatch' | 'unknown';
 }
 
 export interface SubtitleRow {
@@ -285,6 +289,8 @@ export function wantLabel(w: Want, langs: Language[]): string {
 	if (w.hearing_impaired === 'hi') parts.push(t('subtitles.want.hiOnly'));
 	if (w.hearing_impaired === 'either') parts.push(t('subtitles.want.either'));
 	if (w.forced) parts.push(t('subtitles.want.forcedOnly'));
+	if (w.audio === 'missing') parts.push(t('subtitles.want.audioMissing', { name: parts[0] }));
+	if (w.audio === 'present') parts.push(t('subtitles.want.audioPresent', { name: parts[0] }));
 	return parts.join(', ');
 }
 
@@ -442,13 +448,16 @@ export function accountMissing(k: SiteKind, f: SiteForm, hasAccount: boolean): s
 }
 
 export function scoreLines(parts: ScorePart[]): { text: string; matched: boolean }[] {
-	const out = parts.map((p) => ({
-		text: p.matched ? t('subtitles.score.matches', { points: p.points, part: partWords[p.name] ?? p.name }) : t('subtitles.score.noMatch', { part: partWords[p.name] ?? p.name }),
-		matched: p.matched
-	}));
+	const line = (p: ScorePart) => {
+		if (p.name === 'hash') return t('subtitles.score.hash');
+		const part = partWords[p.name] ?? p.name;
+		if (p.matched) return t('subtitles.score.matches', { points: p.points, part });
+		if (p.state !== 'unknown') return t('subtitles.score.noMatch', { part });
+		return p.points ? t('subtitles.score.unknownPoints', { points: p.points, part }) : t('subtitles.score.unknown', { part });
+	};
+	const out = parts.map((p) => ({ text: line(p), matched: p.matched }));
 	return out.sort((a, b) => Number(b.matched) - Number(a.matched));
 }
-
 export function passes(score: number, passMark: number): boolean {
 	return score >= passMark;
 }
