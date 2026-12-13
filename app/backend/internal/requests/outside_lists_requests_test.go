@@ -141,3 +141,21 @@ func TestSync_RequestListNeedsSomeoneWhoMayAsk(t *testing.T) {
 		t.Fatalf("list %+v", got)
 	}
 }
+
+func TestSync_SwitchedBackListLeavesRequestedTitlesToTheirRequest(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+	l := requestList(t, e, OutsideListInput{Name: "Lab list", Kind: ListTMDB, Ref: "42"}, "member", `["ask"]`)
+	if res, err := e.svc.Sync(ctx, l.ID, domain.System); err != nil || res.Requested != 2 {
+		t.Fatalf("result %+v %v", res, err)
+	}
+	off := false
+	in := OutsideListInput{Name: l.Name, Kind: l.Kind, Ref: l.Ref, MakeRequests: &off}
+	if _, err := EditOutsideList(ctx, e.s, l.ID, in, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	res, err := e.svc.Sync(ctx, l.ID, domain.System)
+	if err != nil || res.Added != 0 || res.Already != 2 || len(titles(t, e.s)) != 0 {
+		t.Fatalf("switched back %+v %v", res, err)
+	}
+}

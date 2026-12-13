@@ -165,6 +165,8 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 	}
 	if asker != nil {
 		add = s.requestEntry(*asker)
+	} else {
+		add = s.skipRequested(add)
 	}
 	for _, e := range es {
 		switch outcome, name, err := add(ctx, l, e, by); outcome {

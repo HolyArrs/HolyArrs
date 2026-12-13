@@ -178,6 +178,32 @@ func (s *OutsideLists) request(ctx context.Context, p Person, l domain.OutsideLi
 	return outcomeOr("requested", s.rememberAsked(ctx, l.ID, kind, ids))
 }
 
+// skipRequested wraps a Library add so an entry this list once made a
+// Request for is left to that Request: switching the list back to adding
+// never brings in a title someone turned down.
+func (s *OutsideLists) skipRequested(add func(context.Context, domain.OutsideList, entry, domain.Actor) (string, string, error)) func(context.Context, domain.OutsideList, entry, domain.Actor) (string, string, error) {
+	return func(ctx context.Context, l domain.OutsideList, e entry, by domain.Actor) (string, string, error) {
+		kind := "movie"
+		if l.TitleKind == "show" {
+			kind = "show"
+		}
+		db := s.Store.Read()
+		for k, v := range map[string]string{"tmdb": e.tmdb, "tvdb": e.tvdb, "imdb": e.imdb} {
+			if v == "" {
+				continue
+			}
+			var n int
+			if err := db.QueryRowContext(ctx, listAskedSQL, l.ID, kind+":"+k+":"+v).Scan(&n); err != nil {
+				return "failed", e.name, err
+			}
+			if n > 0 {
+				return "already", e.name, nil
+			}
+		}
+		return add(ctx, l, e, by)
+	}
+}
+
 // outcomeOr is outcome, or "failed" with err when there is one.
 func outcomeOr(outcome string, err error) (string, error) {
 	if err != nil {
