@@ -277,3 +277,47 @@ func TestPlaybackEpisodeLinksToItsLibraryShow(t *testing.T) {
 		t.Fatalf("show ids read %d times, want once", lookups.Load())
 	}
 }
+
+// Stopping and picking the same movie up again soon, from where it stopped,
+// is one play; starting it again from the top a day later is a new one.
+func TestPlaybackResumeAfterStopIsOnePlay(t *testing.T) {
+	w := newWorld(t)
+	on := true
+	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: "http://localhost:32400", Token: tok, MonitorPlayback: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := playbackStateFor(t.Context(), w.s.Read(), m.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	start := time.Date(2026, 11, 25, 18, 0, 0, 0, time.UTC)
+	save := func(at time.Time, session, offset string) {
+		t.Helper()
+		xml := `<MediaContainer size="0"/>`
+		if session != "" {
+			xml = `<MediaContainer size="1">` + strings.NewReplacer(`<Session id="s1"/>`, `<Session id="`+session+`"/>`, `viewOffset="6000"`, `viewOffset="`+offset+`"`).Replace(demoMovieSession) + `</MediaContainer>`
+		}
+		samples, err := parsePlayback([]byte(xml))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := savePlaybackSnapshot(t.Context(), w.s, m.ID, state.generation, samples, at, true); err != nil {
+			t.Fatal(err)
+		}
+	}
+	save(start, "a", "6000")
+	save(start.Add(5*time.Second), "a", "11000")
+	save(start.Add(10*time.Second), "", "")
+	save(start.Add(10*time.Minute), "b", "11000")
+	save(start.Add(10*time.Minute+5*time.Second), "b", "16000")
+	save(start.Add(10*time.Minute+10*time.Second), "", "")
+	if v := readPlaybackForTest(t, w, m, playbackFilter{}, start.Add(11*time.Minute)); v.Plays != 1 || v.WatchMS != 10000 {
+		t.Fatalf("resume split the play: plays=%d watch=%d", v.Plays, v.WatchMS)
+	}
+	save(start.Add(24*time.Hour), "c", "0")
+	save(start.Add(24*time.Hour+5*time.Second), "", "")
+	if v := readPlaybackForTest(t, w, m, playbackFilter{}, start.Add(25*time.Hour)); v.Plays != 2 {
+		t.Fatalf("a new watch a day later joined the old play: plays=%d", v.Plays)
+	}
+}
