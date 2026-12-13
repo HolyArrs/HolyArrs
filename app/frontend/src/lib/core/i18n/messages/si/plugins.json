@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "පරිපාලකයන්",
 	"plugins.pageForEveryone": "පුරනය වූ සැමට",
 	"plugins.pageForKids": "සැමට, ළමයින්ටත්",
-	"plugins.scope.mediaServersProvider": "මාධ්‍ය සේවාදායකයක් ලෙස ක්‍රියා කරන්න: එහි පුස්තකාලය නැවුම් කරන්න, එහි පුද්ගලයින් ලැයිස්තු කරන්න සහ ඔවුන් නැරඹූ දේ බෙදාගන්න"
+	"plugins.scope.mediaServersProvider": "මාධ්‍ය සේවාදායකයක් ලෙස ක්‍රියා කරන්න: එහි පුස්තකාලය නැවුම් කරන්න, එහි පුද්ගලයින් ලැයිස්තු කරන්න සහ ඔවුන් නැරඹූ දේ බෙදාගන්න",
+	"plugins.cat.community": "ප්‍රජාව",
+	"plugins.cat.libraryTools": "පුස්තකාල මෙවලම්",
+	"plugins.cat.mediaServers": "මාධ්‍ය සේවාදායක",
+	"plugins.cat.remoteAccess": "දුරස්ථ ප්‍රවේශය",
+	"plugins.cat.sources": "මූලාශ්‍ර",
+	"plugins.cat.tools": "මෙවලම්",
+	"plugins.download": "බාගැනීම් {n}"
 }

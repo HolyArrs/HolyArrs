@@ -137,7 +137,7 @@
 	"accounts.sso.on": "በርቷል",
 	"accounts.sso.off": "ጠፍቷል",
 	"accounts.sso.issuer": "ሰጪ",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "የደንበኛ መታወቂያ (Client ID)",
 	"accounts.sso.callback": "መመለሻ",
 	"accounts.sso.newPeople": "አዳዲስ ሰዎች",
 	"accounts.sso.mayJoin": "መቀላቀል ይችላሉ",

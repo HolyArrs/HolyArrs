@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "관리자",
 	"plugins.pageForEveryone": "로그인한 모든 사람",
 	"plugins.pageForKids": "모두, 아이들도",
-	"plugins.scope.mediaServersProvider": "미디어 서버로 동작: 라이브러리 새로 고침, 사람 목록 제공, 시청한 항목 공유"
+	"plugins.scope.mediaServersProvider": "미디어 서버로 동작: 라이브러리 새로 고침, 사람 목록 제공, 시청한 항목 공유",
+	"plugins.cat.community": "커뮤니티",
+	"plugins.cat.libraryTools": "라이브러리 도구",
+	"plugins.cat.mediaServers": "미디어 서버",
+	"plugins.cat.remoteAccess": "원격 접속",
+	"plugins.cat.sources": "소스",
+	"plugins.cat.tools": "도구",
+	"plugins.download": "다운로드 {n}회"
 }

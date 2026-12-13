@@ -58,6 +58,7 @@
 	"home.health": "stanja",
 	"home.homeCouldNotCheck": "Domov trenutno ni mogel preveriti {what}.",
 	"home.needADecision": "Potrebuje odločitev: {n}",
+	"home.needADecisionOne": "{n} čaka na odločitev",
 	"home.downloadsFailed": "Neuspeli prenosi: {n}",
 	"home.moreOnHealth": "Še {n} v Stanju",
 	"home.moreOnStatus": "Še {n} v Stanju",

@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "ztratí se při znovuvytvoření kontejneru",
 	"home.downloads": "Stahování",
 	"home.waitingForTheirFiles": "čekají na své soubory",
+	"home.waitingToBeCleared": "čeká na vyčištění",
+	"home.noSaveFolder": "nemá složku pro ukládání",
+	"home.noSaveFolderMany": "nemají složku pro ukládání",
 	"home.masterKey": "Hlavní klíč",
 	"home.noKeyKitSaved": "není uložena sada klíčů",
 	"home.trailers": "Upoutávky",
@@ -55,6 +58,7 @@
 	"home.health": "stav",
 	"home.homeCouldNotCheck": "Domů teď nemohlo zkontrolovat: {what}.",
 	"home.needADecision": "Rozhodnutí vyžaduje: {n}",
+	"home.needADecisionOne": "{n} čeká na rozhodnutí",
 	"home.downloadsFailed": "Stahování selhalo: {n}",
 	"home.moreOnHealth": "Dalších ve Stavu: {n}",
 	"home.moreOnStatus": "Dalších ve Stavu: {n}",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Server metadat nefunguje",
 	"home.metadataServerOnline": "Server metadat je online",
 	"home.homeCouldNotRead3": "Domů teď nemohlo přečíst stahování.",
-	"home.waitingToBeCleared": "čeká na vyčištění",
-	"home.noSaveFolder": "nemá složku pro ukládání",
-	"home.noSaveFolderMany": "nemají složku pro ukládání",
 	"home.off": "Vypnuto",
 	"home.sourcesOff": "Vypnuto v Částech",
 	"home.noneForSources": "chybí pro to, co najdou vaše zdroje",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Oblíbené novinky, které vyjdou tento týden",
 	"home.peopleCheck": "Kontrola lidí",
 	"home.cantReadUsers": "seznam uživatelů nelze přečíst",
+	"home.pluginImportCheck": "Kontrola importu pluginem",
 	"home.joined.title": "Vítejte, {name}",
 	"home.joined.find": "Najděte něco v {explore} nebo {search}.",
 	"home.joined.ask": "Klepněte u titulu na {request} a získáte ho. Můžete žádat o:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Rozumím",
 	"home.joined.explore": "Otevřít {explore}",
 	"home.joined.watch": "Sleduj na {server}: přihlas se jako {account}.",
-	"home.joined.open": "Otevřít {server}",
-	"home.pluginImportCheck": "Kontrola importu pluginem"
+	"home.joined.open": "Otevřít {server}"
 }

@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "sẽ mất nếu container được tạo lại",
 	"home.downloads": "Tải xuống",
 	"home.waitingForTheirFiles": "đang đợi tệp của chúng",
+	"home.waitingToBeCleared": "đang chờ dọn",
+	"home.noSaveFolder": "chưa có thư mục lưu",
+	"home.noSaveFolderMany": "chưa có thư mục lưu",
 	"home.masterKey": "Khóa chính",
 	"home.noKeyKitSaved": "chưa lưu bộ khóa",
 	"home.trailers": "Trailer",
@@ -55,6 +58,7 @@
 	"home.health": "tình trạng",
 	"home.homeCouldNotCheck": "Trang chủ hiện không kiểm tra được {what}.",
 	"home.needADecision": "{n} cần quyết định",
+	"home.needADecisionOne": "{n} cần quyết định",
 	"home.downloadsFailed": "{n} lượt tải thất bại",
 	"home.moreOnHealth": "Thêm {n} mục ở Tình trạng",
 	"home.moreOnStatus": "Thêm {n} mục ở Trạng thái",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Máy chủ metadata ngừng hoạt động",
 	"home.metadataServerOnline": "Máy chủ metadata trực tuyến",
 	"home.homeCouldNotRead3": "Trang chủ hiện không đọc được các lượt tải.",
-	"home.waitingToBeCleared": "đang chờ dọn",
-	"home.noSaveFolder": "chưa có thư mục lưu",
-	"home.noSaveFolderMany": "chưa có thư mục lưu",
 	"home.off": "Tắt",
 	"home.sourcesOff": "Đã tắt trong Các Phần",
 	"home.noneForSources": "thiếu cho những gì nguồn của bạn tìm được",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Phim nổi bật ra mắt tuần này",
 	"home.peopleCheck": "Kiểm tra người dùng",
 	"home.cantReadUsers": "không đọc được danh sách người dùng",
+	"home.pluginImportCheck": "Kiểm tra nhập của plugin",
 	"home.joined.title": "Chào mừng, {name}",
 	"home.joined.find": "Tìm nội dung trong {explore} hoặc {search}.",
 	"home.joined.ask": "Nhấn {request} trên một tựa để nhận. Bạn có thể yêu cầu:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Đã hiểu",
 	"home.joined.explore": "Mở {explore}",
 	"home.joined.watch": "Xem trên {server}: đăng nhập với tên {account}.",
-	"home.joined.open": "Mở {server}",
-	"home.pluginImportCheck": "Kiểm tra nhập của plugin"
+	"home.joined.open": "Mở {server}"
 }

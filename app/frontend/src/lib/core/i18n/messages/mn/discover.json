@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} анги",
 	"discover.titlePage.rated": "Насны ангилал",
 	"discover.titlePage.status": "Төлөв",
+	"discover.titlePage.status.returning": "Үргэлжилж буй",
+	"discover.titlePage.status.ended": "Дууссан",
+	"discover.titlePage.status.canceled": "Цуцлагдсан",
+	"discover.titlePage.status.inProduction": "Бүтээгдэж буй",
+	"discover.titlePage.status.planned": "Төлөвлөсөн",
+	"discover.titlePage.status.pilot": "Туршилтын анги",
 	"discover.titlePage.regionsOfOrigin": "Үйлдвэрлэсэн бүс нутгууд",
 	"discover.titlePage.regionOfOrigin": "Үйлдвэрлэсэн бүс нутаг",
 	"discover.titlePage.originalLanguage": "Эх хэл",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Төрлүүд",
 	"discover.searchFilters.genresNote": "Нэг дарвал оруулна, дахин дарвал хасна, дахин дарвал цэвэрлэнэ",
 	"discover.searchPlain.ratedRange": "үнэлгээ {from}-с {to}",
-	"discover.searchPlain.ratedUpTo": "үнэлгээ {n} хүртэл"
+	"discover.searchPlain.ratedUpTo": "үнэлгээ {n} хүртэл",
+	"discover.calWindow.goToAlbum": "Цомог руу очих",
+	"discover.calWindow.goToShow": "Цуврал руу очих",
+	"discover.calWindow.goToMovie": "Кино руу очих"
 }

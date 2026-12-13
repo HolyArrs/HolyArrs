@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} એપિસોડ",
 	"discover.titlePage.rated": "રેટેડ",
 	"discover.titlePage.status": "સ્થિતિ",
+	"discover.titlePage.status.returning": "ચાલુ છે",
+	"discover.titlePage.status.ended": "પૂર્ણ",
+	"discover.titlePage.status.canceled": "રદ",
+	"discover.titlePage.status.inProduction": "નિર્માણમાં",
+	"discover.titlePage.status.planned": "આયોજિત",
+	"discover.titlePage.status.pilot": "પાયલટ",
 	"discover.titlePage.regionsOfOrigin": "મૂળ પ્રદેશો",
 	"discover.titlePage.regionOfOrigin": "મૂળ પ્રદેશ",
 	"discover.titlePage.originalLanguage": "મૂળ ભાષા",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "શૈલીઓ",
 	"discover.searchFilters.genresNote": "સમાવવા એક વાર ટેપ કરો, બાકાત રાખવા ફરી, સાફ કરવા ફરી",
 	"discover.searchPlain.ratedRange": "રેટિંગ {from} થી {to}",
-	"discover.searchPlain.ratedUpTo": "રેટિંગ {n} સુધી"
+	"discover.searchPlain.ratedUpTo": "રેટિંગ {n} સુધી",
+	"discover.calWindow.goToAlbum": "આલ્બમ પર જાઓ",
+	"discover.calWindow.goToShow": "શો પર જાઓ",
+	"discover.calWindow.goToMovie": "ફિલ્મ પર જાઓ"
 }

@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Administratorlar",
 	"plugins.pageForEveryone": "Kirgan hamma",
 	"plugins.pageForKids": "Hamma, bolalar ham",
-	"plugins.scope.mediaServersProvider": "Media server sifatida ishlash: uning kutubxonasini yangilash, odamlarini ro'yxatlash va ular nima ko'rganini ulashish"
+	"plugins.scope.mediaServersProvider": "Media server sifatida ishlash: uning kutubxonasini yangilash, odamlarini ro'yxatlash va ular nima ko'rganini ulashish",
+	"plugins.cat.community": "Hamjamiyat",
+	"plugins.cat.libraryTools": "Kutubxona vositalari",
+	"plugins.cat.mediaServers": "Media serverlar",
+	"plugins.cat.remoteAccess": "Masofaviy kirish",
+	"plugins.cat.sources": "Manbalar",
+	"plugins.cat.tools": "Vositalar",
+	"plugins.download": "{n} ta yuklab olish"
 }

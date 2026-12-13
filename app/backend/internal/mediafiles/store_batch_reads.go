@@ -124,3 +124,22 @@ func SlotItemsOf(ctx context.Context, q database.Lister, slotIDs []int64) (map[i
 	}
 	return out, nil
 }
+
+// FolderRescanFiles returns the present and missing Files belonging to active
+// Titles in libraryFolderID, ordered by id.
+func FolderRescanFiles(ctx context.Context, q database.Lister, libraryFolderID int64) ([]File, error) {
+	return database.Select[File](ctx, q, "files", `state IN ('present', 'missing') AND version_id IN
+		(SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ? AND t.state != 'removed') ORDER BY id`, libraryFolderID)
+}
+
+// FolderRescanVersions returns the Versions belonging to active Titles in
+// libraryFolderID, ordered by id.
+func FolderRescanVersions(ctx context.Context, q database.Lister, libraryFolderID int64) ([]Version, error) {
+	return database.Select[Version](ctx, q, "versions",
+		"library_folder_id = ? AND title_id IN (SELECT id FROM titles WHERE state != 'removed') ORDER BY id", libraryFolderID)
+}
+
+// VersionRescanFiles returns the present and missing Files for versionID.
+func VersionRescanFiles(ctx context.Context, q database.Lister, versionID int64) ([]File, error) {
+	return database.Select[File](ctx, q, "files", "version_id = ? AND state IN ('present', 'missing')", versionID)
+}

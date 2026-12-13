@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "ಡೌನ್‌ಲೋಡ್‌ಗಳು ತಪ್ಪಾದಾಗ",
 	"settings.downloaders.removeFailedDl": "ವಿಫಲ ಡೌನ್‌ಲೋಡ್‌ಗಳನ್ನು ಡೌನ್‌ಲೋಡರ್‌ನಿಂದ ತೆಗೆದುಹಾಕಿ",
 	"settings.downloaders.removeFailedHint": "ಅವುಗಳ ಫೈಲ್‌ಗಳನ್ನೂ ಅಳಿಸುತ್ತದೆ",
+	"settings.downloaders.removeStalled": "ಸ್ಥಗಿತಗೊಂಡ ಮತ್ತು ಸತ್ತ ಟೊರೆಂಟ್‌ಗಳನ್ನೂ ತೆಗೆದುಹಾಕಿ",
+	"settings.downloaders.removeStalledHint": "ಆಫ್ ಆಗಿದ್ದರೆ ಅವು ಸೀಡ್ ಮಾಡುತ್ತಲೇ ಇರುತ್ತವೆ. holyarrs-keep ಟ್ಯಾಗ್ ಇರುವ ಟೊರೆಂಟ್ ಸ್ಥಗಿತಕ್ಕಾಗಿ ಎಂದಿಗೂ ವಿಫಲವಾಗುವುದಿಲ್ಲ.",
 	"settings.downloaders.failedNothing": "ಡೌನ್‌ಲೋಡ್ ವಿಫಲವಾಗಿ ಬೇರೇನೂ ಪಾಸ್ ಆಗದಿದ್ದಾಗ",
 	"settings.downloaders.failedNothingHint": "ಯಾವುದೇ ಪ್ರತಿ ಇಲ್ಲದಿದ್ದಾಗ ಮಾತ್ರ. ಕಾಯುತ್ತಿರಿ ಆಯ್ಕೆ ಹೊಸ ರಿಲೀಸ್‌ಗಳನ್ನು ನೋಡುತ್ತಲೇ ಇರುತ್ತದೆ.",
 	"settings.downloaders.failedAsk": "ನನ್ನನ್ನು ಕೇಳಿ",

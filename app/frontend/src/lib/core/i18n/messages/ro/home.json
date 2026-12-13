@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "se pierde dacă containerul e recreat",
 	"home.downloads": "Descărcări",
 	"home.waitingForTheirFiles": "așteaptă fișierele lor",
+	"home.waitingToBeCleared": "așteaptă ștergerea",
+	"home.noSaveFolder": "nu are dosar de salvare",
+	"home.noSaveFolderMany": "nu au dosar de salvare",
 	"home.masterKey": "Cheia principală",
 	"home.noKeyKitSaved": "niciun set de chei salvat",
 	"home.trailers": "Trailere",
@@ -55,6 +58,7 @@
 	"home.health": "stare",
 	"home.homeCouldNotCheck": "Acasă nu a putut verifica {what} acum.",
 	"home.needADecision": "{n} necesită o decizie",
+	"home.needADecisionOne": "{n} așteaptă o decizie",
 	"home.downloadsFailed": "{n} descărcări au eșuat",
 	"home.moreOnHealth": "încă {n} în Stare",
 	"home.moreOnStatus": "încă {n} în Stare",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Serverul de metadate e oprit",
 	"home.metadataServerOnline": "Serverul de metadate e online",
 	"home.homeCouldNotRead3": "Acasă nu a putut citi descărcările acum.",
-	"home.waitingToBeCleared": "așteaptă ștergerea",
-	"home.noSaveFolder": "nu are dosar de salvare",
-	"home.noSaveFolderMany": "nu au dosar de salvare",
 	"home.off": "Oprit",
 	"home.sourcesOff": "Oprit în Module",
 	"home.noneForSources": "lipsește pentru ce găsesc sursele tale",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Lansări populare care apar săptămâna asta",
 	"home.peopleCheck": "Verificarea persoanelor",
 	"home.cantReadUsers": "lista de utilizatori nu poate fi citită",
+	"home.pluginImportCheck": "Verificare la import de către plugin",
 	"home.joined.title": "Bun venit, {name}",
 	"home.joined.find": "Găsește ceva în {explore} sau {search}.",
 	"home.joined.ask": "Atinge {request} la un titlu ca să-l primești. Poți cere:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Am înțeles",
 	"home.joined.explore": "Deschide {explore}",
 	"home.joined.watch": "Urmărește pe {server}: conectează-te ca {account}.",
-	"home.joined.open": "Deschide {server}",
-	"home.pluginImportCheck": "Verificare la import de către plugin"
+	"home.joined.open": "Deschide {server}"
 }

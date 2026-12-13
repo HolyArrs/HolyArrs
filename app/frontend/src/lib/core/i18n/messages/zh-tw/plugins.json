@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "管理員",
 	"plugins.pageForEveryone": "所有已登入的人",
 	"plugins.pageForKids": "所有人，包括兒童",
-	"plugins.scope.mediaServersProvider": "作為媒體伺服器：重新整理媒體庫、列出使用者並分享他們看過的內容"
+	"plugins.scope.mediaServersProvider": "作為媒體伺服器：重新整理媒體庫、列出使用者並分享他們看過的內容",
+	"plugins.cat.community": "社群",
+	"plugins.cat.libraryTools": "媒體庫工具",
+	"plugins.cat.mediaServers": "媒體伺服器",
+	"plugins.cat.remoteAccess": "遠端存取",
+	"plugins.cat.sources": "來源",
+	"plugins.cat.tools": "工具",
+	"plugins.download": "{n} 次下載"
 }

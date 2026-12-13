@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "एडमिनहरू",
 	"plugins.pageForEveryone": "साइन इन गरेका सबै",
 	"plugins.pageForKids": "सबै, बच्चाहरू पनि",
-	"plugins.scope.mediaServersProvider": "मिडिया सर्भरको रूपमा काम गर्नुहोस्: यसको लाइब्रेरी ताजा गर्नुहोस्, यसका मानिसहरूको सूची दिनुहोस् र उनीहरूले के हेरे भन्नुहोस्"
+	"plugins.scope.mediaServersProvider": "मिडिया सर्भरको रूपमा काम गर्नुहोस्: यसको लाइब्रेरी ताजा गर्नुहोस्, यसका मानिसहरूको सूची दिनुहोस् र उनीहरूले के हेरे भन्नुहोस्",
+	"plugins.cat.community": "समुदाय",
+	"plugins.cat.libraryTools": "लाइब्रेरी उपकरणहरू",
+	"plugins.cat.mediaServers": "मिडिया सर्भरहरू",
+	"plugins.cat.remoteAccess": "टाढाबाट पहुँच",
+	"plugins.cat.sources": "स्रोतहरू",
+	"plugins.cat.tools": "उपकरणहरू",
+	"plugins.download": "{n} डाउनलोड"
 }

@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Укључено",
 	"accounts.sso.off": "Искључено",
 	"accounts.sso.issuer": "Издавалац",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ИД клијента",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "Нови људи",
 	"accounts.sso.mayJoin": "Могу да се придруже",

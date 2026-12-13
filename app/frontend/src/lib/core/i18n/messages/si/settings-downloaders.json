@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "බාගැනීම් වැරදෙන විට",
 	"settings.downloaders.removeFailedDl": "අසාර්ථක බාගැනීම් බාගන්නාගෙන් ඉවත් කරන්න",
 	"settings.downloaders.removeFailedHint": "ඒවායේ ගොනුද මකයි",
+	"settings.downloaders.removeStalled": "නැවතුණු සහ මියගිය ටොරන්ට් ද ඉවත් කරන්න",
+	"settings.downloaders.removeStalledHint": "අක්‍රිය නම් ඒවා දිගටම සීඩ් කරයි. holyarrs-keep ටැගය ඇති ටොරන්ටයක් නැවතීම නිසා කිසිවිටෙක අසාර්ථක නොවේ.",
 	"settings.downloaders.failedNothing": "බාගැනීමක් අසාර්ථක වී වෙන කිසිවක් සමත් නොවන විට",
 	"settings.downloaders.failedNothingHint": "පිටපතක් ස්ථානයේ නොමැති විට පමණි. දිගටම රැඳී සිටීම නව Releases සොයමින් සිටී.",
 	"settings.downloaders.failedAsk": "මගෙන් අහන්න",

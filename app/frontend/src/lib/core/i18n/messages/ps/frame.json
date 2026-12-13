@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "ورتګ",
 	"frame.nav.active": "{n} فعال، {percent}%",
 	"frame.nav.decide": "{n} پرېکړې ته اړتیا لري",
+	"frame.nav.decideOne": "{n} پرېکړې ته اړتیا لري",
 	"frame.bell.approved": "غوښتنه ومنل شوه",
 	"frame.bell.turnedDown": "غوښتنه رد شوه",
 	"frame.bell.ready": "د کتلو لپاره چمتو",

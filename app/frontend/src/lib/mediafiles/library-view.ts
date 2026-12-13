@@ -7,6 +7,7 @@ import { DUR, easeOut } from '../core/transitions.ts';
 import type { TitleView } from '../core/types.ts';
 import { quality } from '#lib/ui/title-cards.ts';
 import { t as tr } from '../core/i18n/i18n.svelte.ts';
+import { serverWords } from '../core/i18n/server-words.ts';
 import { codecLabel, languageName } from './copies.ts';
 import { libraryState } from './library-state.ts';
 import { shownScore } from '../core/rating.ts';
@@ -414,7 +415,7 @@ export function cell(t: TitleView, c: Column, series: string): string {
 		case 'size': return t.size_bytes ? bytes(t.size_bytes) : '';
 		case 'codec': return t.copy && t.copy.codec !== 'unknown' ? codecLabel(t.copy.codec) : '';
 		case 'audio': return (t.copy?.audio_languages ?? []).map(languageName).join(', ');
-		case 'genres': return (t.genres ?? []).slice(0, 3).join(', ');
+		case 'genres': return (t.genres ?? []).slice(0, 3).map((g) => serverWords(g)).join(', ');
 		case 'rating': return t.rating ?? '';
 		case 'score': return scoreText(t) ? `★ ${scoreText(t)}` : '';
 		case 'path': return t.folder_path ?? '';

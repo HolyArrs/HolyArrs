@@ -74,7 +74,9 @@ export const tmdbMovies = [
 	// Only decisions.spec.ts: approved, nothing found for it; its steps show live.
 	{ id: 900603, title: 'Rook Lantern', release_date: '2017-02-02', imdb_id: 'tt9006030', overview: 'A lantern a rook carries across the moor each night.', dates: [[3, '2017-02-02'], [4, '2017-04-01']] },
 	// Only decisions.spec.ts: approved, found and downloaded; the member sees each step.
-	{ id: 900604, title: 'Cobalt Weathervane', release_date: '2018-03-03', imdb_id: 'tt9006040', overview: 'A weathervane that points to whoever is lost.', dates: [[3, '2018-03-03'], [4, '2018-05-01']] }
+	{ id: 900604, title: 'Cobalt Weathervane', release_date: '2018-03-03', imdb_id: 'tt9006040', overview: 'A weathervane that points to whoever is lost.', dates: [[3, '2018-03-03'], [4, '2018-05-01']] },
+	// Only decisions.spec.ts: the same, through a qBittorrent stand-in such as Decypharr.
+	{ id: 900605, title: 'Saffron Ferrywheel', release_date: '2019-04-04', imdb_id: 'tt9006050', overview: 'A ferry that turns like a wheel between two banks.', dates: [[3, '2019-04-04'], [4, '2019-06-01']] }
 ];
 
 /**

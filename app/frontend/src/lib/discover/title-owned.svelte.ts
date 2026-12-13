@@ -186,7 +186,11 @@ export function createOwnedTitle() {
 					if (dlID && owned?.slots.some((s) => s.active_download_id === dlID)) reloadOwned();
 				}),
 				live.on('event', (x) => {
-					if ((x as { TitleID?: number | null })?.TitleID === id) reloadOwned();
+					const e = x as { TitleID?: number | null; Kind?: string };
+					if (e?.TitleID !== id) return;
+					// A subtitle changes an episode's details, so the season lists load again.
+					if (e.Kind?.startsWith('subtitle_')) episodesRev++;
+					reloadOwned();
 				}),
 				live.on('resync', reloadOwned)
 			];

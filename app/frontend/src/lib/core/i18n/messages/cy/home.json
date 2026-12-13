@@ -58,6 +58,7 @@
 	"home.health": "iechyd",
 	"home.homeCouldNotCheck": "Methodd Cartref wirio {what} ar hyn o bryd.",
 	"home.needADecision": "{n} angen penderfyniad",
+	"home.needADecisionOne": "Mae angen penderfyniad ar {n}",
 	"home.downloadsFailed": "{n} lawrlwythiad wedi methu",
 	"home.moreOnHealth": "{n} arall ar Iechyd",
 	"home.moreOnStatus": "{n} arall ar Statws",

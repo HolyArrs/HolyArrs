@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Xato deb belgilash",
 	"ui.ask.reset": "Qayta tiklash",
 	"ui.ask.import": "Import qilish",
-	"ui.chip.excluded": "chiqarib tashlangan"
+	"ui.chip.excluded": "chiqarib tashlangan",
+	"ui.awards.winner": "{award} gʻolibi",
+	"ui.awards.nominee": "{award} nomzodi",
+	"ui.awards.count": "{n} ta {award} mukofoti",
+	"ui.reviews.rating": "{n} ta baho",
+	"ui.reviews.ratings": "{n} ta baho"
 }

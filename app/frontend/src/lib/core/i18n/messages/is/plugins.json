@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Stjórnendur",
 	"plugins.pageForEveryone": "Allir innskráðir",
 	"plugins.pageForKids": "Allir, líka börn",
-	"plugins.scope.mediaServersProvider": "Virka sem miðlaraþjónn: uppfæra safnið sitt, telja upp fólkið sitt og deila því sem það horfði á"
+	"plugins.scope.mediaServersProvider": "Virka sem miðlaraþjónn: uppfæra safnið sitt, telja upp fólkið sitt og deila því sem það horfði á",
+	"plugins.cat.community": "Samfélag",
+	"plugins.cat.libraryTools": "Safnverkfæri",
+	"plugins.cat.mediaServers": "Miðlaþjónar",
+	"plugins.cat.remoteAccess": "Fjaraðgangur",
+	"plugins.cat.sources": "Heimildir",
+	"plugins.cat.tools": "Verkfæri",
+	"plugins.download": "{n} niðurhal"
 }

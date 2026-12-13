@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Uğursuz kimi işarələ",
 	"ui.ask.reset": "Sıfırla",
 	"ui.ask.import": "İdxal et",
-	"ui.chip.excluded": "kənarda qalıb"
+	"ui.chip.excluded": "kənarda qalıb",
+	"ui.awards.winner": "{award} qalibi",
+	"ui.awards.nominee": "{award} namizədi",
+	"ui.awards.count": "{n} {award} mükafatı",
+	"ui.reviews.rating": "{n} qiymət",
+	"ui.reviews.ratings": "{n} qiymət"
 }

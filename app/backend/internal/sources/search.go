@@ -40,6 +40,8 @@ type Searcher struct {
 	// SourcesOn says the Sources part is on. Off, only searches a person asks
 	// for run (see sourcesOff). Nil means on.
 	SourcesOn func() bool
+	// DeadRoutes says which protocols have no Downloader that is moving after a stall, and until when a Release for them waits. Nil means none.
+	DeadRoutes func(ctx context.Context, now time.Time) (map[string]time.Time, error)
 	// HasDownloader says a Downloader takes the protocol. Nil means yes.
 	HasDownloader func(ctx context.Context, protocol string) bool
 	// SendWait is how long a pick by hand waits for its send, so the page can
@@ -428,7 +430,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err := judge(prev); err != nil {
 				return err
 			}
-			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
+			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && !stallHeld(vs[w], now) && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
 				all, winner, answered = prev, w, 0
 				note = "picked from the last search's results"
 			}
@@ -495,6 +497,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
 			return nil
 		}
+		judged := s.pickRulesView(ctx, c, isShow, shows, out, handSearch, skipGate)
 		weigh := func() error {
 			if err := judge(all); err != nil {
 				return err
@@ -505,7 +508,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return nil
 		}
 		all = dedupe(got.found)
-		s.realSeeders(ctx, all)
+		s.realSeeders(ctx, all, judged)
 		if err := weigh(); err != nil {
 			return err
 		}
@@ -515,7 +518,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err != nil {
 				return err
 			}
-			s.realSeeders(ctx, kept.found)
+			s.realSeeders(ctx, kept.found, judged)
 			got = got.and(kept)
 			if len(kept.found) > 0 {
 				all = dedupe(append(all, kept.found...))
@@ -594,9 +597,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 	case winner >= 0 && vs[winner].Outcome == "held":
 		name := all[winner].item.Title
-		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); errors.Is(err, ErrBusy) {
-			result["skipped"] = err.Error()
-			r.SetResult(result)
+		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); s.heldUnsettled(ctx, r, result, err, by, ti.ID, slotID, ids[winner], name, vs[winner].HoldUntil, note) {
 			return nil
 		} else if err != nil {
 			return err

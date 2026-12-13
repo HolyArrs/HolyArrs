@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "কন্টেইনার নতুন করে তৈরি হলে হারিয়ে যাবে",
 	"home.downloads": "ডাউনলোড",
 	"home.waitingForTheirFiles": "তাদের ফাইলের অপেক্ষায়",
+	"home.waitingToBeCleared": "মোছার অপেক্ষায়",
+	"home.noSaveFolder": "সেভ ফোল্ডার সেট নেই",
+	"home.noSaveFolderMany": "সেভ ফোল্ডার সেট নেই",
 	"home.masterKey": "মাস্টার কী",
 	"home.noKeyKitSaved": "কোনো কী কিট সেভ করা নেই",
 	"home.trailers": "ট্রেলার",
@@ -55,6 +58,7 @@
 	"home.health": "হেলথ",
 	"home.homeCouldNotCheck": "হোম এখন {what} চেক করতে পারেনি।",
 	"home.needADecision": "{n}টির সিদ্ধান্ত দরকার",
+	"home.needADecisionOne": "{n}টির সিদ্ধান্ত দরকার",
 	"home.downloadsFailed": "{n}টি ডাউনলোড ব্যর্থ হয়েছে",
 	"home.moreOnHealth": "হেলথে আরও {n}টি",
 	"home.moreOnStatus": "স্ট্যাটাসে আরও {n}টি",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "মেটাডেটা সার্ভার বন্ধ",
 	"home.metadataServerOnline": "মেটাডেটা সার্ভার অনলাইনে",
 	"home.homeCouldNotRead3": "হোম এখন ডাউনলোড পড়তে পারেনি।",
-	"home.waitingToBeCleared": "মোছার অপেক্ষায়",
-	"home.noSaveFolder": "সেভ ফোল্ডার সেট নেই",
-	"home.noSaveFolderMany": "সেভ ফোল্ডার সেট নেই",
 	"home.off": "বন্ধ",
 	"home.sourcesOff": "অংশে বন্ধ করা আছে",
 	"home.noneForSources": "আপনার সোর্স যা খুঁজে পায় তার জন্য নেই",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "এই সপ্তাহে আসছে জনপ্রিয় রিলিজ",
 	"home.peopleCheck": "মানুষ পরীক্ষা",
 	"home.cantReadUsers": "ব্যবহারকারী তালিকা পড়া যাচ্ছে না",
+	"home.pluginImportCheck": "প্লাগইন ইমপোর্ট যাচাই",
 	"home.joined.title": "স্বাগতম, {name}",
 	"home.joined.find": "{explore} বা {search}-এ কিছু খুঁজুন।",
 	"home.joined.ask": "পেতে কোনো টাইটেলে {request} চাপুন। আপনি চাইতে পারেন:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "বুঝেছি",
 	"home.joined.explore": "{explore} খুলুন",
 	"home.joined.watch": "{server}-এ দেখুন: {account} হিসেবে সাইন ইন করুন।",
-	"home.joined.open": "{server} খুলুন",
-	"home.pluginImportCheck": "প্লাগইন ইমপোর্ট যাচাই"
+	"home.joined.open": "{server} খুলুন"
 }

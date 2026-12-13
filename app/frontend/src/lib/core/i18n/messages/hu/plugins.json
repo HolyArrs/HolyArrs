@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Rendszergazdák",
 	"plugins.pageForEveryone": "Minden bejelentkezett",
 	"plugins.pageForKids": "Mindenki, a gyerekek is",
-	"plugins.scope.mediaServersProvider": "Médiaszerverként működni: frissíteni a könyvtárát, listázni az embereit és megosztani, mit néztek"
+	"plugins.scope.mediaServersProvider": "Médiaszerverként működni: frissíteni a könyvtárát, listázni az embereit és megosztani, mit néztek",
+	"plugins.cat.community": "Közösség",
+	"plugins.cat.libraryTools": "Könyvtáreszközök",
+	"plugins.cat.mediaServers": "Médiaszerverek",
+	"plugins.cat.remoteAccess": "Távoli elérés",
+	"plugins.cat.sources": "Források",
+	"plugins.cat.tools": "Eszközök",
+	"plugins.download": "{n} letöltés"
 }
