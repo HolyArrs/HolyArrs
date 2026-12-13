@@ -227,3 +227,14 @@ func TestPlaybackRequiresOwnerSession(t *testing.T) {
 		}
 	}
 }
+
+// A session Plex does not identify is left out; the others still show.
+func TestPlaybackSkipsAnUnidentifiedSession(t *testing.T) {
+	plays, err := parsePlayback([]byte(`<MediaContainer size="2">
+		<Video type="movie" ratingKey="1" title="A"><Player state="playing"/></Video>
+		<Video type="movie" ratingKey="2" sessionKey="7" title="B"><User id="1"/><Player state="playing"/></Video>
+	</MediaContainer>`))
+	if err != nil || len(plays) != 1 {
+		t.Fatalf("plays = %v, %v; want only the identified one", plays, err)
+	}
+}

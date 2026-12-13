@@ -106,7 +106,7 @@ func parsePlayback(body []byte) (map[playbackKey]playbackSample, error) {
 			key.Session = p.SessionKey
 		}
 		if key.Session == "" || key.Account == "" || key.Item == "" || len(key.Session) > 160 || len(key.Account) > 160 || len(key.Item) > 160 {
-			return nil, errors.New("a Plex session did not identify the play")
+			continue // one odd session does not hide the others
 		}
 		media := chosenPlex(p.Media, func(m plexPlaybackMedia) bool { return m.Selected })
 		part := chosenPlex(media.Parts, func(p plexPlaybackPart) bool { return p.Selected })

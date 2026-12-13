@@ -603,8 +603,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		stop()
 	}
 	// exitApp is the controls' whole-app restart, restart in safe mode and
-	// shut down: the server stops cleanly and main exits, so Docker's
-	// restart policy starts the app again (unless the policy is "no").
+	// shut down: the server stops cleanly and main exits, so Docker's restart policy starts the app again (unless the policy is "no").
 	var exitCode atomic.Int32
 	exitCode.Store(-1)
 	exitApp := func(how string) error {

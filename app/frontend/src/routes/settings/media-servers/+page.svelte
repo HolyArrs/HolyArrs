@@ -23,7 +23,6 @@
 	import { ago } from '#lib/core/format.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
-	import { to } from '#lib/core/paths.ts';
 	import { servesAs, type Plugin, type PluginOverview } from '#lib/plugins/index.ts';
 
 	type Kind = MediaServerView['kind'];

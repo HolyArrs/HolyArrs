@@ -373,10 +373,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/media-servers/{id}/libraries":       webserver.PermSettings,
 	"PUT /api/v1/media-servers/{id}/libraries":       webserver.PermSettings,
 	"PUT /api/v1/media-servers/{id}/owned":           webserver.PermSettings,
-	"GET /api/v1/media-servers/{id}/playback":               webserver.NeedOwner,
-	"GET /api/v1/media-servers/{id}/playback/{play}/poster": webserver.NeedOwner,
-	"PUT /api/v1/media-servers/{id}/playback":               webserver.NeedOwner,
-	"DELETE /api/v1/media-servers/{id}/playback":            webserver.NeedOwner,
 
 	// Running the Library.
 	"POST /api/v1/titles":           webserver.PermManageLibrary,
