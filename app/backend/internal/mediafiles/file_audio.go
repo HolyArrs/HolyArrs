@@ -19,6 +19,10 @@ func NameAudio(f *File) {
 	}
 	var atmos, dtsx bool
 	for _, n := range names {
+		// Reading a name is slow next to this check, and a show page reads every episode's.
+		if low := strings.ToLower(n); !strings.Contains(low, "atmos") && !strings.Contains(low, "ddpa") && !strings.Contains(low, "dts") {
+			continue
+		}
 		a := releasename.Parse(n, releasename.Hints{}).Audio
 		atmos = atmos || a.Atmos
 		dtsx = dtsx || a.Format == "dts_x"
