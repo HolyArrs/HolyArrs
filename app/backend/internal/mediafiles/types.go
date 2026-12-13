@@ -41,27 +41,32 @@ type Title struct {
 	SortName string `db:"sort_name"`
 	// CustomName is the user's own title; Name is then CustomName
 	// and ProviderName the metadata source's name, which searches use.
-	ProviderName     string            `db:"provider_name"`
-	CustomName       *string           `db:"custom_name"`
-	OriginalName     *string           `db:"original_name"`
-	Year             *int              `db:"year"`
-	Overview         *string           `db:"overview"`
-	OriginalLanguage *string           `db:"original_language"`
-	Aliases          []string          `db:"aliases,json"`
-	SourceIDs        map[string]string `db:"source_ids,json"`
-	MetadataSource   string            `db:"metadata_source"` // tmdb, tvmaze, tvdb, musicbrainz
-	EpisodeOrder     *string           `db:"episode_order"`
-	EpisodeGroupID   *string           `db:"episode_group_id"` // the TMDB episode order followed; nil: TMDB's own
-	KeepUpToDate     bool              `db:"keep_up_to_date"`
-	NewPartsPolicy   string            `db:"new_parts_policy"` // all, future_only, none
-	ReleaseGate      string            `db:"release_gate"`     // announced, in_cinemas, released
-	GateDelayDays    int               `db:"gate_delay_days"`
-	MusicTypes       []string          `db:"music_types,json"`
-	WhyAdded         string            `db:"why_added"`
-	Artwork          []string          `db:"artwork,json"`
-	RefreshedAt      *time.Time        `db:"refreshed_at"`
-	Status           string            `db:"status"` // announced, running, ended, released
-	State            string            `db:"state"`  // added, looked_up, active, removed, lookup_failed
+	ProviderName     string   `db:"provider_name"`
+	CustomName       *string  `db:"custom_name"`
+	OriginalName     *string  `db:"original_name"`
+	Year             *int     `db:"year"`
+	Overview         *string  `db:"overview"`
+	OriginalLanguage *string  `db:"original_language"`
+	Aliases          []string `db:"aliases,json"`
+	// SearchWords are extra words the owner saved for searching; they are
+	// also kept among Aliases, see KeepSearchWords. SearchAdded are the
+	// ones the metadata source doesn't list, so only those leave Aliases.
+	SearchWords    []string          `db:"search_words,json"`
+	SearchAdded    []string          `db:"search_added,json"`
+	SourceIDs      map[string]string `db:"source_ids,json"`
+	MetadataSource string            `db:"metadata_source"` // tmdb, tvmaze, tvdb, musicbrainz
+	EpisodeOrder   *string           `db:"episode_order"`
+	EpisodeGroupID *string           `db:"episode_group_id"` // the TMDB episode order followed; nil: TMDB's own
+	KeepUpToDate   bool              `db:"keep_up_to_date"`
+	NewPartsPolicy string            `db:"new_parts_policy"` // all, future_only, none
+	ReleaseGate    string            `db:"release_gate"`     // announced, in_cinemas, released
+	GateDelayDays  int               `db:"gate_delay_days"`
+	MusicTypes     []string          `db:"music_types,json"`
+	WhyAdded       string            `db:"why_added"`
+	Artwork        []string          `db:"artwork,json"`
+	RefreshedAt    *time.Time        `db:"refreshed_at"`
+	Status         string            `db:"status"` // announced, running, ended, released
+	State          string            `db:"state"`  // added, looked_up, active, removed, lookup_failed
 	// Release dates from the metadata source (movies).
 	CinemaDate   *time.Time `db:"cinema_date"`
 	DigitalDate  *time.Time `db:"digital_date"`
@@ -222,6 +227,12 @@ type Version struct {
 	AudioLanguages  []string `db:"audio_languages,json"`
 	// FourK marks the title's 4K copy (at most one a title).
 	FourK bool `db:"four_k"`
+	// DownloaderID pins this Version's downloads to one Downloader; nil uses
+	// the normal title tags and Downloader priority.
+	DownloaderID *int64 `db:"downloader_id"`
+	// Category is the Downloader category for this Version's downloads; empty
+	// uses the Downloader's own.
+	Category string `db:"category"`
 	// AskLine is the request line kept as its own copy that added this
 	// Version (an owner-added line's id), empty for any other copy.
 	AskLine string `db:"ask_line"`

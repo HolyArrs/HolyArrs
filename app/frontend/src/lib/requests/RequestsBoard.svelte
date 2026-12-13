@@ -610,6 +610,10 @@
 	.nav:disabled { opacity: 0.35; cursor: default; }
 	.pos { min-width: 52px; text-align: center; font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; }
 	.win :global(.ctl.top) { right: 68px !important; }
+	/* With the pager up and the sheet open, the title moves below the pager (phones already leave room). */
+	@media (min-width: 768px) {
+		.win:has(.steps-nav) :global(.frame.choosing .ui-billboard .content) { top: 44px; }
+	}
 	/* One close at a time: while the sheet is up, its own header closes it. */
 	.win:has(:global(.frame.choosing)) .close { display: none; }
 	.vh { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }

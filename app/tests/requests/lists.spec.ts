@@ -114,3 +114,26 @@ test('change, turn off and remove a list; take a movie off the Never-add list', 
 	await page.getByRole('button', { name: 'Take off Salt Choir' }).click();
 	await expect(page.getByTestId('never-add')).toHaveCount(0);
 });
+
+test('a list can make Requests instead, without the Library choices', async () => {
+	const shots = process.env.SHOTS_DIR;
+	await page.goto('/settings/outside-lists');
+	await page.getByRole('button', { name: 'Add a list' }).first().click();
+	const form = page.locator('form.sc-form');
+	await page.getByLabel('Name', { exact: true }).first().fill('Ask first');
+	await page.getByLabel('Which list').fill('501');
+	await expect(form.getByLabel('Library folder')).toBeVisible();
+	if (shots) await page.screenshot({ path: `${shots}/off-desktop.png`, fullPage: true });
+	await form.getByRole('checkbox', { name: /^Make Requests instead/ }).check();
+	await expect(form.getByLabel('Library folder')).toBeHidden();
+	await expect(form.getByRole('checkbox', { name: /^Search when added/ })).toBeHidden();
+	if (shots) await form.screenshot({ path: `${shots}/on-desktop.png` });
+	await page.setViewportSize({ width: 390, height: 844 });
+	if (shots) await form.screenshot({ path: `${shots}/on-phone.png` });
+	await page.setViewportSize({ width: 1280, height: 720 });
+	await form.getByRole('button', { name: 'Save', exact: true }).click();
+	const row = page.getByTestId('outside-list').filter({ hasText: 'Ask first' });
+	await expect(row).toContainText('Requests');
+	await expect(row.getByTestId('list-result')).toContainText('1 requested', { timeout: 15_000 });
+	if (shots) await page.screenshot({ path: `${shots}/row-desktop.png` });
+});

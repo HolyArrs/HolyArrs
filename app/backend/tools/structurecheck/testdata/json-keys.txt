@@ -175,6 +175,7 @@ allowed_hosts
 alltime_dl
 alltime_ul
 already
+also_copies
 also_declined
 alt_episode
 alt_names
@@ -852,8 +853,10 @@ from_trusted
 from_version
 from_watchlist
 fullSeason
+full_on
 full_season
 full_update
+full_warn_days
 funnel
 funnel_error
 funnel_wanted
@@ -998,6 +1001,7 @@ import_min_video_mb
 import_size_floors
 imports
 inCinemas
+in_collection
 in_library
 in_the_way
 in_use
@@ -1225,6 +1229,7 @@ magnet_name
 main
 maintainers
 major
+make_requests
 mal
 manifest_sha256
 map
@@ -1349,6 +1354,7 @@ movieIds
 movieMetadataId
 movieRequested
 movie_days
+movie_folder_id
 movie_limit
 movie_limit_set
 movie_results
@@ -1867,6 +1873,7 @@ reply
 repo
 report
 report_id
+requested
 requested_by
 requests
 require_two_factor_admins
@@ -1947,6 +1954,7 @@ search_on_add
 search_on_approve
 search_shows
 search_text
+search_words
 searched_at
 searches_per_window
 season
@@ -2038,6 +2046,7 @@ show
 show_anime_library_folder_id
 show_colon
 show_days
+show_folder_id
 show_folder_pattern
 show_folders
 show_four_k_library_folder_id

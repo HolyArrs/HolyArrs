@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} days",
 	"settings.health.lowSpace": "Warn when free space is under (MB)",
 	"settings.health.lowSpaceHint": "Per Library folder disk",
+	"settings.health.fullDays": "Warn when a disk will be full within (days)",
+	"settings.health.fullDaysHint": "At the pace of the last 30 days. 0 turns it off",
 	"settings.health.minutes": "Check every (minutes)",
 	"settings.health.guard": "Alert after this many runs in a row",
 	"settings.health.guardHint": "Stops one-off blips from alerting",

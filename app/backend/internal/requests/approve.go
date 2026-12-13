@@ -1,14 +1,16 @@
 package requests
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"log"
 	"net"
 	"strings"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -44,6 +46,9 @@ type ApproveOptions struct {
 	// can ask for (empty: as asked). Going from the main copy to an extra
 	// copy (4K) or back changes which copy is added.
 	Quality string `json:"quality"`
+	// AlsoCopies are further copies of a movie or show the approver adds with
+	// this one, which nobody asked for in an ask of their own.
+	AlsoCopies []AlsoCopy `json:"also_copies"`
 
 	// chosen: the approver picked the quality or the Pick rules, so a copy
 	// already there that cannot take them is said, not passed over.
@@ -86,6 +91,9 @@ func (s *Service) decide(ctx context.Context, id int64, by Person, opt ApproveOp
 		}
 	}
 	a, kept, err := s.decideAsk(ctx, id, by, opt, auto)
+	if err == nil && !s.addAlso(ctx, a, opt.AlsoCopies, by) {
+		return a, AlsoNotAdded, nil
+	}
 	if kept {
 		return a, CopyKept, err
 	}
@@ -123,9 +131,10 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	// The line approved: the one asked for, or the approver's pick (any line
 	// of the kind, shown or not), with its name as it is now.
 	var line QualityLine
+	var lines []QualityLine
 	hasLine := false
 	if a.Kind != "artist" {
-		lines, err := qualityLines(ctx, db, set, a.Kind)
+		lines, err = qualityLines(ctx, db, set, a.Kind)
 		if err != nil {
 			return a, false, err
 		}
@@ -137,6 +146,9 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 			}
 		}
 		line, hasLine = lineByID(lines, want)
+		if err := checkAlso(ctx, db, lines, a.Kind, want, opt.AlsoCopies); err != nil {
+			return a, false, err
+		}
 	}
 	opt.chosen = opt.chosen || opt.PickRulesID != 0
 	// Claim the ask first: only one decision wins, and only the winner adds
@@ -219,6 +231,23 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 		if herr != nil || had != 0 {
 			opt.AudioLanguages = nil
 		}
+	}
+	// A 4K ask approved with the main copy too: the main copy goes in first,
+	// so the title is added as it would be had both been asked for (main
+	// copy, 4K beside it). addAlso finds it there afterwards.
+	if a.FourK {
+		early, cancel := context.WithTimeout(context.WithoutCancel(ctx), approveAddLimit)
+		for i, c := range opt.AlsoCopies {
+			if l, ok := lineByID(lines, c.Quality); ok && c.Quality != QualityFourK {
+				if err := s.addOneCopy(early, a, set, l, c, by); err != nil {
+					log.Printf("asks: main copy %s of ask %d: %v", c.Quality, a.ID, err)
+				} else {
+					// Shared with the caller's slice: addAlso skips it.
+					opt.AlsoCopies[i].added = true
+				}
+			}
+		}
+		cancel()
 	}
 	var tid int64
 	var kept bool
@@ -362,6 +391,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
 		return 0, false, err
 	}
+	// A folder chosen for this ask (the person's own, anime, the request
+	// rules') stands before the one on its Pick rules.
+	chosenFolder := set.LibraryFolderID
 	if set, err = s.withAddDefaults(ctx, a, set); err != nil {
 		return 0, false, err
 	}
@@ -370,6 +402,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	}
 	if err := linePlace(ctx, db, a, set, &opt); err != nil {
 		return 0, false, err
+	}
+	if !a.FourK && opt.LibraryFolderID == 0 && chosenFolder == 0 {
+		opt.LibraryFolderID = library.RulesFolder(ctx, db, cmp.Or(opt.PickRulesID, set.PickRulesID), "movie")
 	}
 	if tid != 0 {
 		kept, err := s.addCopy(ctx, tid, a, opt, set.LibraryFolderID, set.PickRulesID, by)
@@ -515,7 +550,7 @@ func askedRules(ctx context.Context, db database.Querier, a domain.Ask, opt *App
 		if asked != 0 {
 			fourKRules = asked
 		}
-		return fourKPlace(ctx, db, opt, fourKFolder, fourKRules, plainFolder)
+		return fourKPlace(ctx, db, opt, a.Kind, fourKFolder, fourKRules, plainFolder)
 	}
 	if opt.PickRulesID == 0 {
 		opt.PickRulesID = asked
@@ -525,8 +560,8 @@ func askedRules(ctx context.Context, db database.Querier, a domain.Ask, opt *App
 
 // fourKPlace puts a 4K ask's Pick rules and Library folder on opt: the
 // 4K settings, else the Pick rules named 4K and the approver's folder (then
-// the plain ask folder). No 4K Pick rules at all is ErrNoFourKRules.
-func fourKPlace(ctx context.Context, db database.Querier, opt *ApproveOptions, folder, rules, plainFolder int64) error {
+// the 4K Pick rules' folder, then the plain ask folder). No 4K Pick rules at all is ErrNoFourKRules.
+func fourKPlace(ctx context.Context, db database.Querier, opt *ApproveOptions, kind string, folder, rules, plainFolder int64) error {
 	if rules == 0 {
 		var err error
 		if rules, err = fourKRules(ctx, db); err != nil {
@@ -539,6 +574,9 @@ func fourKPlace(ctx context.Context, db database.Querier, opt *ApproveOptions, f
 	opt.PickRulesID = rules
 	if opt.LibraryFolderID == 0 {
 		opt.LibraryFolderID = folder
+	}
+	if opt.LibraryFolderID == 0 {
+		opt.LibraryFolderID = library.RulesFolder(ctx, db, rules, kind)
 	}
 	if opt.LibraryFolderID == 0 {
 		opt.LibraryFolderID = plainFolder

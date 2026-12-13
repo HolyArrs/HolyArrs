@@ -10,7 +10,9 @@
 		more = $bindable([]),
 		multi = false,
 		stacked = false,
-		testid = 'quality-row'
+		testid = 'quality-row',
+		label = '',
+		hint = true
 	}: {
 		pills: QualityPill[];
 		selected: string;
@@ -21,6 +23,9 @@
 		/** The label sits above the buttons (sheets), not beside them. */
 		stacked?: boolean;
 		testid?: string;
+		/** Instead of "Quality". */
+		label?: string;
+		hint?: boolean;
 	} = $props();
 	const picked = $derived(multi ? [selected, ...more].filter(Boolean) : [selected]);
 	function tap(key: string) {
@@ -49,9 +54,9 @@
 	}
 </script>
 
-<div class="rules" class:stacked role={multi ? 'group' : 'radiogroup'} aria-labelledby="{id}-q" aria-describedby={multi ? `${id}-h` : undefined} data-testid={testid}>
-	<span class="rl" id="{id}-q">{t('requests.window.quality')}</span>
-	{#if multi}<span class="hint" id="{id}-h">{t('requests.ask.pickMany')}</span>{/if}
+<div class="rules" class:stacked role={multi ? 'group' : 'radiogroup'} aria-labelledby="{id}-q" aria-describedby={multi && hint ? `${id}-h` : undefined} data-testid={testid}>
+	<span class="rl" id="{id}-q">{label || t('requests.window.quality')}</span>
+	{#if multi && hint}<span class="hint" id="{id}-h">{t('requests.ask.pickMany')}</span>{/if}
 	<!-- svelte-ignore a11y_no_static_element_interactions -->
 	<div class="pills" bind:this={box} onkeydown={onkey} style="--n: {Math.min(pills.length, 3)}">
 		{#each pills as p (p.key)}

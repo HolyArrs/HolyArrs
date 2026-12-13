@@ -26,6 +26,8 @@ To manage which titles appear on **Leaving soon**, search Settings for **Leaving
 
 A rule with **Show them as Leaving soon in Plex, Jellyfin and Emby** turned on puts a `Leaving soon` label on its titles in Plex and adds them to a `Leaving soon` collection in Jellyfin and Emby. HolyArrs takes off only what it put on. Both happen on the daily clean-up run, so a title you keep, or a rule you turn off, clears on the next run.
 
+A rule can also pick titles that are **In a media server collection named** what you type, such as `Ask for deletion`. Make that collection in Plex, Jellyfin, Emby or Silo and add movies or shows to it; anyone your server lets add to it can put a title up for deletion. The titles still wait on Leaving soon, go to Recently deleted, and follow every other limit. Taking a title out of the collection takes it off Leaving soon on the next run. While a media server cannot be read, its titles are held and nothing is deleted for them.
+
 :::tip
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
 :::
@@ -52,6 +54,16 @@ New in 1.1.3. Each folder can start new titles with its own quality, such as 4K 
 2. Pick a quality, or **Use the default** to follow the default for that kind of title.
 
 The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
+
+## Give a quality its own folder
+
+A quality can name the folder its new movies and shows go to, such as `/movies-4k` for 4K.
+
+1. Open **Settings > Quality** and open a set.
+2. Under **Library folder**, pick a folder for new movies and for new shows, or leave **Usual folder**.
+3. Save.
+
+New titles and second copies on that quality go there, whether you add them by hand, approve a request, or they come from an Outside list or a Plex watchlist. A folder you pick yourself wins, and so does a folder set under Request rules or for a person. An Outside list keeps the folder saved on it; picking a quality in its form picks that quality's folder. Titles already in the Library stay where they are.
 
 ## Look-only folders
 

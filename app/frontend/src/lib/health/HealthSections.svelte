@@ -14,14 +14,14 @@
 	import type { Health } from './types.ts';
 	import { atVerb, everyKind, needsAttention, nothingLinked, stopped, type StatusGroup, type StatusRow } from './rows.ts';
 	import { api } from '../core/api.ts';
-	import { ago, bytes, dateTime } from '../core/format.ts';
+	import { ago, bytes, date, dateTime } from '../core/format.ts';
 	import { to } from '../core/paths.ts';
 	import { session } from '../core/session.svelte.ts';
 	import type { HealthCheck, UpdateInfo } from '../core/types.ts';
 	import { onMount, untrack } from 'svelte';
 	import type { Snippet } from 'svelte';
 
-	type Disk = { path: string; kind: string; label: string; free_bytes: number; total_bytes: number };
+	type Disk = { path: string; kind: string; label: string; free_bytes: number; total_bytes: number; full_on?: string };
 	type Update = UpdateInfo & { notes?: string };
 	type About = { version: string; go: string; os: string; docker: boolean; sqlite: string; migration: number; config_dir: string; start_dir: string; uptime_s: number; started_at: string };
 
@@ -249,6 +249,7 @@
 								<i style:width="{p ?? 0}%"></i>
 							</div>
 							<div class="dfoot"><span class="mono" title={d.path}>{d.path}</span>{#if p !== null}<span>{t('health.sections.pctUsed', { pct: p })}</span>{/if}</div>
+							{#if d.full_on}<p class="dfull" data-testid="disk-full-on">{t('health.sections.fullOn', { date: date(d.full_on) })}</p>{/if}
 							{#if w?.reason}<p class="dwhy">{serverWords(w.reason)} <span class="dacts">{#if canAct && w.fix}<Button variant="secondary" href={to(w.fix)}>{t('health.rows.fix')}</Button>{/if}{#if canAct && w.copies} <Button variant="secondary" disabled={busy(w.key)} onclick={() => oncopies(w)}>{t('settings.libraryFolders.copiesExpected')}</Button>{/if}</span></p>{/if}
 						</li>
 					{/each}
@@ -415,6 +416,7 @@
 	.dbar.warn i { background: var(--wait); }
 	.dbar.full i { background: var(--fail); }
 	.dfoot { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; font-size: 12px; color: var(--text-muted); }
+	.dfull { margin: 4px 0 0; font-size: 12px; color: var(--text-muted); }
 	.dfoot span:last-child { flex: none; }
 	.dfoot .mono { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

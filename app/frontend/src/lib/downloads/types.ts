@@ -42,6 +42,8 @@ export interface PickRulesBody {
 	upgrade_min_points: number;
 	/** Counts a file below its step's smallest size as worth replacing. */
 	replace_under_min?: boolean;
+	/** Groups of steps that rank as one, so points decide between them. */
+	equal_steps?: string[][];
 	proper_policy: { mode: 'take_any' | 'same_group_only' | 'prefer_only' | 'ignore'; max_age_days?: number };
 	/** With any, a search asks only the Sources sharing one of these tags. */
 	tags?: string[];
@@ -121,4 +123,6 @@ export interface PickRulesDetail {
 	revision: number;
 	body: PickRulesBody;
 	in_use: PickRulesUse;
+	movie_folder_id: number;
+	show_folder_id: number;
 }

@@ -27,7 +27,6 @@ const (
 	Subtitles Part = "subtitles"
 	Wishlist  Part = "wishlist"
 	Sources   Part = "sources"
-
 	Core    = startup.Core
 	Media   = startup.Media
 	ByTitle = startup.ByTitle
@@ -541,6 +540,7 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/own-traits":                         Media,
 	"POST /api/v1/own-traits":                        Media,
 	"PUT /api/v1/own-traits/{id}":                    Media,
+	"PUT /api/v1/own-traits/{id}/name":                    Media,
 	"DELETE /api/v1/own-traits/{id}":                 Media,
 	"GET /api/v1/trash/profiles":                     Media,
 	"POST /api/v1/pick-rules/{id}/trash":             Media,
@@ -605,15 +605,15 @@ var routeOwners = map[string]Owner{
 	"GET /api/v1/artwork/img/{kind}/{id}/{file}": Media,
 
 	// One title: its kind decides.
-	"GET /api/v1/titles/{id}":                          ByTitle,
-	"PUT /api/v1/titles/{id}":                          ByTitle,
-	"POST /api/v1/titles/{id}/move":                    ByTitle,
-	"POST /api/v1/titles/{id}/versions":                ByTitle,
-	"PUT /api/v1/titles/{id}/versions/{vid}":           ByTitle,
-	"DELETE /api/v1/titles/{id}/versions/{vid}":        ByTitle,
-	"POST /api/v1/titles/{id}/refresh":                 ByTitle,
-	"POST /api/v1/titles/{id}/search":                  ByTitle,
-	"GET /api/v1/titles/{id}/releases":                 ByTitle,
+	"GET /api/v1/titles/{id}":                   ByTitle,
+	"PUT /api/v1/titles/{id}":                   ByTitle,
+	"POST /api/v1/titles/{id}/move":             ByTitle,
+	"POST /api/v1/titles/{id}/versions":         ByTitle,
+	"PUT /api/v1/titles/{id}/versions/{vid}":    ByTitle,
+	"DELETE /api/v1/titles/{id}/versions/{vid}": ByTitle,
+	"POST /api/v1/titles/{id}/refresh":          ByTitle,
+	"POST /api/v1/titles/{id}/search":           ByTitle,
+	"GET /api/v1/titles/{id}/held-better":       ByTitle, "GET /api/v1/titles/{id}/releases": ByTitle,
 	"GET /api/v1/titles/{id}/rename":                   ByTitle,
 	"POST /api/v1/titles/{id}/rename":                  ByTitle,
 	"GET /api/v1/titles/{id}/leftovers":                ByTitle,

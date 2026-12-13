@@ -150,13 +150,15 @@ export function pickId(remembered: number | undefined, offered: { id: number }[]
 
 // Guesses a 4K rules set and folder for the second version.
 export function secondVersion(
-	rules: { id: number; name: string }[],
-	folders: { id: number; label: string; path: string }[],
+	rules: { id: number; name: string; movie_folder_id?: number; show_folder_id?: number }[],
+	folders: { id: number; label: string; path: string; kind?: string }[],
 	mainFolder: number
 ): SecondVersion {
 	const fourK = rules.find((r) => r.name.toLowerCase() === '4k') ?? rules.find((r) => /4k|2160|uhd/i.test(r.name));
 	const folder = folders.find((f) => f.id !== mainFolder && /4k|2160|uhd/i.test(`${f.label} ${f.path}`));
-	return { label: '4K', pick_rules_id: fourK?.id ?? rules[0]?.id ?? 0, library_folder_id: folder?.id ?? mainFolder };
+	// The folder set on those rules comes before the guess by name.
+	const set = fourK?.[folders[0]?.kind === 'show' ? 'show_folder_id' : 'movie_folder_id'];
+	return { label: '4K', pick_rules_id: fourK?.id ?? rules[0]?.id ?? 0, library_folder_id: folders.find((f) => f.id === set)?.id ?? folder?.id ?? mainFolder };
 }
 
 // A Slot whose import was asked for again keeps the reason of its card while it imports; that reason is not shown meanwhile.

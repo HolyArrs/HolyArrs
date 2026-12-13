@@ -341,6 +341,7 @@ GET /api/v1/titles/{id}/episode-groups see
 GET /api/v1/titles/{id}/episodes see
 GET /api/v1/titles/{id}/files/{fid}/save see
 GET /api/v1/titles/{id}/follow see
+GET /api/v1/titles/{id}/held-better see
 GET /api/v1/titles/{id}/keep see
 GET /api/v1/titles/{id}/leftovers see
 GET /api/v1/titles/{id}/people see
@@ -382,6 +383,8 @@ GET /customformat/{id} see
 GET /delayprofile see
 GET /delayprofile/{id} see
 GET /diskspace see
+GET /downloadclient see
+GET /downloadclient/{id} see
 GET /episode see
 GET /episode/{id} see
 GET /episodefile see
@@ -782,6 +785,7 @@ PUT /api/v1/my/trakt settings
 PUT /api/v1/my/views settings
 PUT /api/v1/outside-lists/{id} settings
 PUT /api/v1/own-traits/{id} settings
+PUT /api/v1/own-traits/{id}/name settings
 PUT /api/v1/pick-rules/{id} settings
 PUT /api/v1/plugin-hooks/home-widget add
 PUT /api/v1/plugin-hooks/pages add

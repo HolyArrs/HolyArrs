@@ -3,12 +3,13 @@
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import VersionRoutingFields from '#lib/ui/VersionRoutingFields.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import { api, ApiError, message } from '../core/api.ts';
 	import { bytes, date, tone, words } from '../core/format.ts';
-	import { RelinkFolder, secondVersion } from '../mediafiles/index.ts';
+	import { RelinkFolder, removeCopy, secondVersion, stopItems } from '../mediafiles/index.ts';
 	import { copyActions, editionDevice, editionProblem, editionRefused, saveThenReload, showSaved } from './copy-menu.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -22,6 +23,9 @@
 	let all = $state(false);
 	let rules = $state<PickRulesView[]>([]);
 	let folders = $state<LibraryFolder[]>([]);
+	let addRouting: VersionRoutingFields | undefined = $state();
+	let vDownloader = $state(0);
+	let vCategory = $state('');
 	let vLabel = $state('4K');
 	let vEdition = $state('');
 	let vAudio = $state('');
@@ -37,6 +41,13 @@
 	let editValue = $state('');
 	let editError = $state('');
 	let editBusy = $state(false);
+	let routeDialog: HTMLDialogElement | undefined = $state();
+	let routeVersion = $state<VersionView | null>(null);
+	let routeFields: VersionRoutingFields | undefined = $state();
+	let routeDownloader = $state(0);
+	let routeCategory = $state('');
+	let routeError = $state('');
+	let routeBusy = $state(false);
 
 	const lead = $derived((title.versions.find((v) => v.main) ?? title.versions[0])?.id);
 	const movieFolders = $derived(folders.filter((f) => f.kind === 'movie'));
@@ -47,6 +58,9 @@
 		try {
 			if (!rules.length) rules = (await api.get<{ pick_rules: PickRulesView[] }>('/pick-rules')).pick_rules.filter((r) => !r.kinds.length || r.kinds.includes('movie'));
 			if (!folders.length) folders = (await api.get<{ library_folders: LibraryFolder[] }>('/library-folders')).library_folders;
+			vDownloader = 0;
+			vCategory = '';
+			await addRouting?.load();
 			const used = new Set(title.versions.map((v) => v.label.toLowerCase()));
 			const sv = secondVersion(rules, movieFolders, title.library_folder_id ?? 0);
 			vLabel = used.has(sv.label.toLowerCase()) ? '' : sv.label;
@@ -68,7 +82,7 @@
 		if (vError) return;
 		vBusy = true;
 		try {
-			await api.post(keepFile ? `/titles/${title.id}/files/${keepFile}/keep-and-add` : `/titles/${title.id}/versions`, { label: vLabel.trim(), pick_rules_id: vRules, library_folder_id: vFolder, edition: vEdition.trim(), audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), folder_name: vFolderName });
+			await api.post(keepFile ? `/titles/${title.id}/files/${keepFile}/keep-and-add` : `/titles/${title.id}/versions`, { label: vLabel.trim(), pick_rules_id: vRules, library_folder_id: vFolder, edition: vEdition.trim(), audio_languages: vAudio.split(/[,\s]+/).filter(Boolean), folder_name: vFolderName, downloader_id: vDownloader, category: vCategory });
 			dialog?.close();
 			all = true;
 			await onchange();
@@ -79,6 +93,36 @@
 		}
 	}
 
+	async function openRouting(v: VersionView) {
+		routeError = '';
+		routeVersion = v;
+		routeDownloader = v.downloader_id ?? 0;
+		routeCategory = v.category ?? '';
+		try {
+			await routeFields?.load();
+		} catch (e) {
+			routeError = message(e);
+		}
+		routeDialog?.showModal();
+	}
+
+	async function saveRouting(e: SubmitEvent) {
+		e.preventDefault();
+		if (!routeVersion || routeBusy) return;
+		routeBusy = true;
+		routeError = '';
+		try {
+			await api.put(`/titles/${title.id}/versions/${routeVersion.id}`, { downloader_id: routeDownloader, category: routeCategory });
+			routeDialog?.close();
+			await onchange();
+			toasts.push(t('movies.versions.routingSaved'), 'ok');
+		} catch (e) {
+			routeError = message(e);
+		} finally {
+			routeBusy = false;
+		}
+	}
+
 	export async function remove(v: VersionView) {
 		// The server hands Main to the oldest Version holding a file, else the oldest.
 		const rest = title.versions.filter((o) => o.id !== v.id).sort((a, b) => a.id - b.id);
@@ -86,8 +130,7 @@
 		const question = t('movies.versions.stopConfirm', { label: v.label }) + (next ? ` ${t('movies.versions.becomesMain', { next: next.label })}` : '');
 		if (!(await ask(question, { yes: t('ui.ask.remove'), danger: true }))) return;
 		try {
-			await api.del(`/titles/${title.id}/versions/${v.id}`);
-			await onchange();
+			if (await removeCopy(title.id, v)) await onchange();
 		} catch (e) {
 			toasts.push(t('movies.versions.removeFailed'), 'fail', { body: message(e) });
 		}
@@ -161,10 +204,16 @@
 			keepAdd: { label: t('mediafiles.copy.keepAdd'), icon: 'plus', onselect: () => void openAdd(file?.ID ?? 0) },
 			deleteFile: { label: t('movies.versions.deleteFile'), icon: 'trash', destructive: true, onselect: () => file && void deleteFile(file) },
 			relink: { label: t('mediafiles.copy.relink'), icon: 'folder', onselect: () => relinker?.open(v) },
-			remove: { label: t('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) }
+			remove: { label: t('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) },
+			routing: { label: t('movies.versions.downloads'), icon: 'download', onselect: () => void openRouting(v) }
 		};
 		const filledElsewhere = title.versions.some((o) => { const f = o.id !== v.id && slotOf(o)?.file; return !!f && f.State !== 'missing'; });
-		return copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]);
+		const stops = stopItems(title.id, v, { hasFiles: !!file && file.State !== 'missing' }, onchange);
+		const actions = [...copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]), ...stops];
+		// Before the destructive actions, which stay last.
+		const end = actions.findIndex((a) => 'destructive' in a && a.destructive);
+		actions.splice(end < 0 ? actions.length : end, 0, items.routing);
+		return actions;
 	}
 
 	const slotOf = (v: VersionView) => title.slots.find((s) => s.version_id === v.id);
@@ -207,9 +256,7 @@
 				</div>
 				<div class="tp-row-end">
 					{#if s}<span class="chip {tone(s.state)}">{serverWords(s.state_label)}</span>{/if}
-					{#if !v.main || f}
-						<Menu label={t('movies.versions.actionsFor', { label: v.label })} items={copyMenu(v, f)} width={360} />
-					{/if}
+					<Menu label={t('movies.versions.actionsFor', { label: v.label })} items={copyMenu(v, f)} width={360} />
 				</div>
 			</li>
 		{/each}
@@ -252,6 +299,7 @@
 				{#each movieFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
 			</select>
 		</div>
+		<VersionRoutingFields bind:this={addRouting} id="mv-add" bind:downloader={vDownloader} bind:category={vCategory} />
 		{#if vError}<p class="form-error" role="alert">{vError}</p>{/if}
 		<div class="row modal-actions">
 			<Button variant="plain" onclick={() => dialog?.close()}>{t('movies.versions.cancel')}</Button>
@@ -261,6 +309,20 @@
 </dialog>
 
 <RelinkFolder bind:this={relinker} titleId={title.id} {onchange} />
+
+<dialog bind:this={routeDialog} aria-labelledby="movie-route-title" class="modal">
+	<form onsubmit={saveRouting}>
+		<h2 id="movie-route-title" class="h2">{t('movies.versions.downloadsFor', { label: routeVersion?.label ?? '' })}</h2>
+		<div style="margin-top: var(--s-5)">
+			<VersionRoutingFields bind:this={routeFields} id="mv-route" bind:downloader={routeDownloader} bind:category={routeCategory} />
+		</div>
+		{#if routeError}<p class="form-error" role="alert">{routeError}</p>{/if}
+		<div class="row modal-actions">
+			<Button variant="plain" onclick={() => routeDialog?.close()}>{t('movies.versions.cancel')}</Button>
+			<Button variant="primary" type="submit" disabled={routeBusy} busy={routeBusy}>{t('mediafiles.dialogs.save')}</Button>
+		</div>
+	</form>
+</dialog>
 
 <dialog bind:this={editDialog} aria-labelledby="movie-edition-title" class="modal">
 	<form onsubmit={saveEdition}>

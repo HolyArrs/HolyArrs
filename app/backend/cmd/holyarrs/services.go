@@ -211,6 +211,10 @@ func (s *services) fill() {
 			s.Asks.Alerts = s.Alerts
 		}
 	}
+	if s.Lists.Asks == nil {
+		asks := s.Asks
+		s.Lists.Asks = func() *requests.Service { return asks }
+	}
 	if s.Health == nil {
 		s.Health = &health.Engine{Store: s.Store, Version: s.Version}
 	}

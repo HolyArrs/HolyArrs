@@ -10,7 +10,7 @@
 	import TitleTags from './TitleTags.svelte';
 	import KeepSwitch from './KeepSwitch.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
-	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
+	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
 	import { followJob, ticksKey, ticksMoved, KeepBell, keepLook, leftInDownloader, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
@@ -490,7 +490,7 @@
 					{#each libFiles as f (f.id)}
 							{@const v = o.versions.find((x) => x.id === f.versionId)}
 						<article class="lib-file" data-testid="version-card">
-							<p class="lib-file-top"><b>{f.label}</b>{#each f.badges as b (b)}<span class="lib-badge">{b}</span>{/each}{#if manage && v && o.kind !== 'show' && (!v.main || f.has)}<span class="lib-file-menu"><Menu label={t('discover.titleLibrary.versionActionsFor', { label: v.label })} items={own.movieVersions?.copyMenu(v, o.slots.find((x) => x.id === f.id)?.file) ?? []} width={360} /></span>{/if}</p>
+							<p class="lib-file-top"><b>{f.label}</b>{#each f.badges as b (b)}<span class="lib-badge">{b}</span>{/each}{#if manage && v && o.kind !== 'show'}<span class="lib-file-menu"><Menu label={t('discover.titleLibrary.versionActionsFor', { label: v.label })} items={own.movieVersions?.copyMenu(v, o.slots.find((x) => x.id === f.id)?.file) ?? []} width={360} /></span>{/if}</p>
 							{#if f.has}
 								<div class="lib-tiles"><div><span>{t('discover.titleLibrary.quality')}</span><b>{f.res || '—'}</b></div><div><span>{t('discover.titleLibrary.size')}</span><b>{f.size || '—'}</b></div><div><span>{t('discover.titleLibrary.added')}</span><b>{f.addedOn || '—'}</b></div></div>
 							{:else}<p class="lib-file-meta">{f.left ? t('discover.titleLibrary.leftInDownloaderShort') : t('discover.titleLibrary.noFileYet', { state: f.state })}</p>{/if}
@@ -558,7 +558,7 @@
 							<div class="lib-pick"><Menu label={t('discover.titleLibrary.folder')} variant="button" items={folderMenu} width={340}>{#snippet trigger()}<span>{curFolder ? folderName(curFolder) : t('discover.titleLibrary.folderWord')}</span><Icon name="chevronDown" size={14} />{/snippet}</Menu></div>
 						</div>
 					{/if}
-					{#if o.kind === 'movie' || o.kind === 'show'}<OwnTitleRow title={o} busy={busyAction === 'name'} onsave={(n) => putTitle({ custom_name: n }, 'name')} />{/if}
+					{#if o.kind === 'movie' || o.kind === 'show'}<OwnTitleRow title={o} busy={busyAction === 'name'} onsave={(n) => putTitle({ custom_name: n }, 'name')} /><SearchWordsRow title={o} busy={busyAction === 'words'} onsave={(w) => putTitle({ search_words: w }, 'words')} />{/if}
 					<div class="lib-row static" data-testid="tags-row"><span><b>{t('discover.titleLibrary.tags')}</b></span><TitleTags title={o} onchange={(x) => (own.owned = x)} /></div>
 					<div class="lib-row static q-row" data-testid="subtitles-row">
 						<span><b>{t('discover.titleLibrary.subtitles')}</b><small>{subsData ? subsHint : ' '}</small></span>

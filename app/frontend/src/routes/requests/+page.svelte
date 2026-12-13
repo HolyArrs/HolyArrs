@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { createOfferUndo } from '#lib/requests/index.ts';
 	import PersonText from '#lib/ui/PersonText.svelte';
 	import { createAskChoices, qualityTag } from '#lib/requests/index.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
@@ -15,7 +16,7 @@
 	import Menu from '#lib/ui/Menu.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { SearchOutcomeLine, approverCounts as approverCountsOf, totalCounts, statesToFill, approverSort, approverTab as approverTabOf, askTab, askTabs, firstTab, limitSummary, limitKinds, tabCounts, type ApproverTab, type AskTab, markRead, listReports, liveFacts, stepFacts, askHref, type BoardCtx, type DecideOptions, type Member, artistPhoto, askDetails, askInfo, seasonEpisodes, wantDetails, askedByOne, askers, RequestsBoard } from '#lib/requests/index.ts';
+	import { SearchOutcomeLine, approverCounts as approverCountsOf, totalCounts, statesToFill, approverSort, approverTab as approverTabOf, askTab, askTabs, firstTab, limitSummary, limitKinds, tabCounts, type ApproverTab, type AskTab, type Decision, siblings, markRead, listReports, liveFacts, stepFacts, askHref, type BoardCtx, type DecideOptions, type Member, artistPhoto, askDetails, askInfo, seasonEpisodes, wantDetails, askedByOne, askers, RequestsBoard } from '#lib/requests/index.ts';
 	import { loadProfile, kidLabel, watchlistLine } from '#lib/accounts/index.ts';
 	import { partsNow } from '#lib/mediafiles/index.ts';
 	import type { AskLimit } from '#lib/requests/index.ts';
@@ -56,7 +57,7 @@
 	let person = $state(0);
 	const ofKind = $derived((kind === 'all' ? allAsks : allAsks.filter((a) => a.kind === kind)).filter((a) => !person || askedByOne(a, person)));
 	// A decision waiting out its Undo time already shows in its new tab.
-	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; timer: ReturnType<typeof setTimeout>; sending?: boolean };
+	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; /** Sends it: on its own, or with the rest of its title's in order. */ run: () => Promise<unknown>; timer: ReturnType<typeof setTimeout>; sending?: boolean };
 	let pending = $state<Record<number, Pending>>({});
 	const viewOf = (a: Ask): Ask => {
 		const p = pending[a.id];
@@ -86,15 +87,16 @@
 	}
 	const UNDO_MS = 6000;
 
-	async function commit(id: number) {
+	/** Sends one waiting decision; false when the server refused it. */
+	async function commit(id: number): Promise<boolean> {
 		const p = pending[id];
 		// The ask keeps showing its new tab until the answer lands (no flick back to Pending).
-		if (!p || p.sending) return;
+		if (!p || p.sending) return true;
 		clearTimeout(p.timer);
 		p.sending = true;
 		try {
 			const path = `/asks/${id}/${p.mode === 'approve' ? 'approve' : 'turn-down'}`;
-			const body = p.mode === 'approve' ? { note: p.note, library_folder_id: 0, pick_rules_id: p.rulesId, ...(p.quality ? { quality: p.quality } : {}), ...(p.langs.length ? { audio_languages: p.langs } : {}), ...(p.seasons?.length || p.episodes?.length ? { seasons: p.seasons ?? [] } : {}), ...(p.episodes?.length ? { episodes: p.episodes } : {}), ...(p.albums?.length ? { albums: p.albums } : {}), ...(p.songs?.length ? { songs: p.songs } : {}) } : { note: p.note };
+			const body = p.mode === 'approve' ? { note: p.note, library_folder_id: p.folderId ?? 0, ...(p.also?.length ? { also_copies: p.also } : {}), pick_rules_id: p.rulesId, ...(p.quality ? { quality: p.quality } : {}), ...(p.langs.length ? { audio_languages: p.langs } : {}), ...(p.seasons?.length || p.episodes?.length ? { seasons: p.seasons ?? [] } : {}), ...(p.episodes?.length ? { episodes: p.episodes } : {}), ...(p.albums?.length ? { albums: p.albums } : {}), ...(p.songs?.length ? { songs: p.songs } : {}) } : { note: p.note };
 			const r = await api.post<{ ask: Ask; notice?: string }>(path, body);
 			// A list load that started before this answer is older than it; drop that load.
 			loadGen++;
@@ -103,6 +105,7 @@
 			// The quality picked could not be used (that copy was there): say so.
 			if (r.notice) toasts.push(t('requests.page.approvedToast', { one: r.ask.name }), 'info', { body: serverWords(r.notice) });
 			void refreshInbox();
+			return true;
 		} catch (err) {
 			const a = asks.find((x) => x.id === id);
 			const name = a?.name ?? t('requests.page.theRequest');
@@ -116,9 +119,10 @@
 				const declined = now?.state === 'turned_down';
 				const by = now && (declined || !now.auto_approved) ? askCards.decidedBy(now) : '';
 				toasts.push(by ? t(declined ? 'requests.page.alreadyDeclined' : 'requests.page.alreadyApproved', { name }) : t('requests.page.alreadyAnswered', { name }), 'info', by ? { body: personText(t('requests.board.by', { name: by })) } : {});
-				return;
+				return false;
 			}
 			toasts.push(t(p.mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name }), 'fail', { body: message(err), action: { label: t('requests.board.requests'), run: () => void goto(to(`/requests?ask=${id}`)) } });
+			return false;
 		} finally {
 			delete pending[id];
 		}
@@ -133,34 +137,50 @@
 			if (list.length && !list.some((a) => pending[a.id])) toasts.push(t(mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name: list.length === 1 ? list[0].name : t('requests.page.nRequests', { n: list.length }) }), 'fail', { body: t('requests.page.answeredAlready') });
 			return;
 		}
-		for (const id of ids) pending[id] = { mode, note: why, rulesId: opt?.rulesId ?? 0, quality: opt?.quality, langs: opt?.langs ?? [], seasons: opt?.seasons, episodes: opt?.episodes, albums: opt?.albums, songs: opt?.songs, timer: setTimeout(() => void commit(id), UNDO_MS) };
+		for (const id of ids) hold(id, mode, why, opt, () => commit(id), setTimeout(() => void commit(id), UNDO_MS));
 		chosen = new Set();
 		// Words follow the asks actually decided (some in the list may be answered already).
 		const one = ids.length === 1 ? (list.find((a) => a.id === ids[0])?.name ?? t('requests.page.theRequest')) : t('requests.page.nRequests', { n: ids.length });
-		const toastId = toasts.push(t(mode === 'approve' ? 'requests.page.approvedToast' : 'requests.page.declinedToast', { one }), 'ok', {
-			ms: UNDO_MS,
-			action: {
-				label: t('requests.page.undo'),
-				run: () => {
-					for (const id of ids) {
-						const p = pending[id];
-						if (!p || p.sending) continue;
-						clearTimeout(p.timer);
-						delete pending[id];
-					}
-				}
-			}
-		});
-		for (const id of ids) undoToast.set(id, toastId);
+		offerUndo(ids, t(mode === 'approve' ? 'requests.page.approvedToast' : 'requests.page.declinedToast', { one }));
 	}
-	// Each waiting decision's Undo toast, so leaving the page can take the Undo away.
-	const undoToast = new Map<number, number>();
+	function hold(id: number, mode: 'approve' | 'turn_down', note: string, opt: DecideOptions | undefined, run: () => Promise<unknown>, timer: ReturnType<typeof setTimeout>) {
+		pending[id] = { mode, note, rulesId: opt?.rulesId ?? 0, quality: opt?.quality, langs: opt?.langs ?? [], seasons: opt?.seasons, episodes: opt?.episodes, albums: opt?.albums, songs: opt?.songs, folderId: opt?.folderId, also: opt?.also, run, timer };
+	}
+	/** The requests of one title, decided together: sent in order under one Undo, and the rest stay waiting if one is refused. */
+	function decide(list: Decision[]) {
+		const open = list.filter((d) => d.ask.state === 'asked' && !pending[d.ask.id]);
+		// The ask being approved is gone: leave the others as they are.
+		if (!open.length || open[0] !== list[0]) {
+			toasts.push(t('requests.page.couldNotApprove', { name: list[0]?.ask.name ?? t('requests.page.theRequest') }), 'fail', { body: t('requests.page.answeredAlready') });
+			return;
+		}
+		const ids = open.map((d) => d.ask.id);
+		let started = false;
+		const send = async () => {
+			// The Undo time and leaving the page both call it; it goes once, in order.
+			if (started) return;
+			started = true;
+			clearTimeout(timer);
+			for (const [i, id] of ids.entries()) {
+				if (await commit(id)) continue;
+				for (const rest of ids.slice(i + 1)) delete pending[rest];
+				return;
+			}
+		};
+		const timer = setTimeout(() => void send(), UNDO_MS);
+		for (const d of open) hold(d.ask.id, d.mode, '', d.opt, send, timer);
+		chosen = new Set();
+		// Say what is declined with it, so a ticked-off copy is not a surprise.
+		const off = open.filter((d) => d.mode === 'turn_down').map((d) => d.label ?? d.ask.name);
+		offerUndo(ids, t('requests.page.approvedToast', { one: open[0].ask.name }), off.length ? t('requests.page.declinedToast', { one: off.join(' + ') }) : undefined);
+	}
+	const { offerUndo, undoToast } = createOfferUndo(pending, UNDO_MS);
 	// Leaving the page sends what is still waiting out its Undo time. Its Undo cannot work after that, so the toast goes too.
 	onDestroy(() =>
 		Object.keys(pending).forEach((id) => {
 			const t = undoToast.get(Number(id));
 			if (t) toasts.dismiss(t);
-			void commit(Number(id));
+			void pending[Number(id)]?.run();
 		})
 	);
 
@@ -393,6 +413,8 @@
 		approveAll: (shown, match) => void approveAll.ask(shown, (a) => match(a) && (kind === 'all' || a.kind === kind) && (!person || askedByOne(a, person))),
 		loadMore: () => void loadMore(),
 		approveWith: (a, opt) => act([a], 'approve', opt.note ?? '', opt),
+		decide,
+		siblings: (a) => siblings(a, allAsks).filter((x) => !pending[x.id]),
 		turnDown: (list) => declineFlow.askDecline(list),
 		turnDownWith: (a, note) => act([a], 'turn_down', note),
 		review: () => {},

@@ -59,16 +59,30 @@ export function rulesFor(rules: PickRulesView[], kind: TitleKind): PickRulesView
 	return rules.filter((r) => !r.kinds.length || r.kinds.includes(kind));
 }
 
+// The folder set on the Pick rules for a new title of kind, while it can take one; else 0.
+export function rulesFolder(rules: PickRulesView[], rulesId: number, folders: { id: number; look_only?: boolean }[], kind: TitleKind): number {
+	const id = rules.find((r) => r.id === rulesId)?.[`${kind}_folder_id`];
+	return folders.some((f) => f.id === id && !f.look_only) ? (id as number) : 0;
+}
+
+// The folder choice after other Pick rules are picked: their folder, else back to the usual one when
+// the choice had come from the rules before. byRules says the choice came from the rules.
+export function folderForRules(current: number, byRules: boolean, rules: PickRulesView[], rulesId: number, folders: { id: number; look_only?: boolean }[], kind: TitleKind, usual: () => number): { folderId: number; byRules: boolean } {
+	const own = rulesFolder(rules, rulesId, folders, kind);
+	if (own) return { folderId: own, byRules: true };
+	return { folderId: byRules ? usual() : current, byRules: false };
+}
+
 // A saved default only counts while it is still on offer; otherwise use a healthy folder and that folder's own rules.
 export function startChoices(defaults: TitleDefaults | null | undefined, folders: LibraryFolder[], rules: PickRulesView[], kind: TitleKind): StartChoices {
 	const d = defaults?.[kind] ?? builtInDefaults[kind];
 	const fs = foldersFor(folders, kind);
 	const rs = rulesFor(rules, kind);
-	// A saved folder wins; else the storage groups pick when one holds a folder of the kind; else a healthy folder.
+	// The default Pick rules' folder wins; else the saved folder; else the storage groups pick when one holds a folder of the kind; else a healthy folder.
 	const folderId = offered(d.library_folder_id, fs) ? d.library_folder_id : grouped(fs, kind) ? autoFolder : (fs.find((f) => f.health === 'ok')?.id ?? fs[0]?.id ?? 0);
 	const own = fs.find((f) => f.id === folderId)?.default_pick_rules_id;
 	const rulesId = offered(d.pick_rules_id, rs) ? d.pick_rules_id : offered(own, rs) ? (own as number) : (rs[0]?.id ?? 0);
-	return { folderId, rulesId, keep: d.keep_up_to_date, searchOnAdd: d.search_on_add };
+	return { folderId: rulesFolder(rs, rulesId, fs, kind) || folderId, rulesId, keep: d.keep_up_to_date, searchOnAdd: d.search_on_add };
 }
 
 // The add dialogs remember the last Search when added choice per kind in the saved defaults.

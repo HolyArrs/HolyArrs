@@ -1,6 +1,7 @@
 package downloads
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"encoding/json"
@@ -229,9 +230,17 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				return 0, err
 			}
 			fit := mediafiles.Downloaders(all, titleTags, func(d domain.Downloader) []string { return d.Tags })
-			// A Source tied to one Downloader sends there whatever the tags, and
-			// never on to another when that one is down.
-			if own := sourceDownloader(ctx, db, rel, all); own != nil {
+			// A Version's explicit route wins first, so it can separate copies
+			// even when they use the same Source. A Source pin remains the next
+			// choice; otherwise title tags and Downloader priority apply.
+			var ver mediafiles.Version
+			if err := database.Get(ctx, db, "versions", sl.VersionID, &ver); err != nil {
+				return 0, err
+			}
+			if own := versionDownloader(ver, all); own != nil {
+				fit = []domain.Downloader{*own}
+				tryOne = true
+			} else if own := sourceDownloader(ctx, db, rel, all); own != nil {
 				fit = []domain.Downloader{*own}
 				tryOne = true
 			}
@@ -249,9 +258,10 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			if stalled, _, err := m.stalledDownloaders(ctx, now); err == nil {
 				dls = stalledLast(dls, stalled)
 			}
-			// Each Downloader sends with its category for the title's kind.
+			// Each Downloader sends with its category for the title's kind, unless
+			// the Version has its own.
 			for i := range dls {
-				dls[i].Category = dls[i].CategoryFor(kind)
+				dls[i].Category = cmp.Or(ver.Category, dls[i].CategoryFor(kind))
 			}
 		}
 		if len(dls) == 0 {
@@ -279,6 +289,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				break
 			}
 			d = dls[i]
+			m.sabVersionCategory(ctx, d)
 			ext, own, err := m.send(ctx, d, rel, slotID, hash, window > 0)
 			if err != nil {
 				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) {
@@ -290,7 +301,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				}
 				continue
 			}
-			dl = &domain.Download{DownloaderID: d.ID, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
+			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
 				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now}
 			if window > 0 && own {
 				dl.PackFiles = []domain.PackFile{}
@@ -759,6 +770,21 @@ func sourceDownloader(ctx context.Context, db database.Querier, rel domain.Relea
 	}
 	for i := range all {
 		if all[i].ID == *src.DownloaderID {
+			return &all[i]
+		}
+	}
+	return nil
+}
+
+// versionDownloader returns a Version's chosen Downloader when it is among
+// all, the active Downloaders of this Release's protocol. One that was
+// removed or takes another protocol leaves the automatic selection in place.
+func versionDownloader(v mediafiles.Version, all []domain.Downloader) *domain.Downloader {
+	if v.DownloaderID == nil {
+		return nil
+	}
+	for i := range all {
+		if all[i].ID == *v.DownloaderID {
 			return &all[i]
 		}
 	}

@@ -109,6 +109,8 @@ export interface OutsideList {
 	pick_rules_id: number | null;
 	keep_up_to_date: boolean;
 	search_on_add: boolean;
+	/** Make Requests instead of adding to the Library. */
+	make_requests: boolean;
 	release_gate: string;
 	/** Show lists: which seasons a new show keeps up to date, and new seasons (all, none). */
 	seasons: string;

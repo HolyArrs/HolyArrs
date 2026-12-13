@@ -24,7 +24,7 @@ export interface TitleView {
 	name: string;
 	/** The details source's name; custom_name says name is the user's own title. */
 	provider_name?: string;
-	custom_name?: boolean;
+	custom_name?: boolean; search_words?: string[];
 	year?: number;
 	overview?: string;
 	original_language?: string;
@@ -229,6 +229,10 @@ export interface VersionView {
 	pick_rules_name: string;
 	library_folder_id: number;
 	folder_path: string;
+	/** A pinned Downloader for this Version; missing means automatic selection. */
+	downloader_id?: number;
+	/** This Version's own Downloader category; missing uses the Downloader's. */
+	category?: string;
 	keep_up_to_date: boolean;
 	/** What this Version wants of a show's episodes listed later: follow the episode and the Version, want them, or skip them. */
 	new_episodes: 'follow' | 'want' | 'skip';
@@ -555,6 +559,9 @@ export interface PickRulesView {
 	kinds: string[];
 	preset: boolean;
 	in_use?: number;
+	/** The Library folders new titles on these rules go to; 0 is none. */
+	movie_folder_id?: number;
+	show_folder_id?: number;
 }
 
 export interface PickRulesStep {
@@ -748,5 +755,5 @@ export interface LookupShow extends ServerOwned {
 
 // API keys, update check, hides and health checks live in types-system.ts; re-exported here so imports stay the same.
 export type { ApiKey, UpdateInfo, Hide, HealthCheck } from './types-system.ts';
-// Calendar answers live in types-calendar.ts.
-export type { CalendarEntry, CalendarFollower } from './types-calendar.ts';
+// Calendar answers live in types-system.ts too.
+export type { CalendarEntry, CalendarFollower } from './types-system.ts';

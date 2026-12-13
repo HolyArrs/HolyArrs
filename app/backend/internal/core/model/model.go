@@ -218,6 +218,9 @@ type Downloader struct {
 	// CategoriesImported are the categories an import set; a check makes a
 	// missing one in the client when the Downloader may be changed.
 	CategoriesImported []string `db:"categories_imported,json"`
+	// VersionCategories are the categories Versions have used; the database
+	// fills them in.
+	VersionCategories []string `db:"version_categories,json"`
 }
 
 // CategoryFor returns the category for a title kind (movie, show, artist).
@@ -237,10 +240,20 @@ func (d Downloader) CategoryFor(kind string) string {
 	return c
 }
 
-// Categories returns the main category and every set kind category, once each.
+// Categories returns every category whose downloads are this Downloader's:
+// its own and the ones Versions chose, once each.
 func (d Downloader) Categories() []string {
-	out := []string{d.Category}
-	for _, c := range []string{d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace} {
+	return addCategories(d.OwnCategories(), d.VersionCategories...)
+}
+
+// OwnCategories returns the main category and every set kind category, once
+// each: the ones set on the Downloader itself.
+func (d Downloader) OwnCategories() []string {
+	return addCategories([]string{d.Category}, d.CategoryMovies, d.CategoryShows, d.CategoryMusic, d.CategoryAfterImport, d.CategoryAfterImportMovies, d.CategoryAfterImportShows, d.CategoryAfterImportMusic, d.CategoryAfterReplace)
+}
+
+func addCategories(out []string, more ...string) []string {
+	for _, c := range more {
 		if c != "" && !slices.ContainsFunc(out, func(x string) bool { return strings.EqualFold(x, c) }) {
 			out = append(out, c)
 		}
@@ -296,6 +309,8 @@ type Download struct {
 	// PackFiles is set (not nil) for a season pack fetched a few episodes at a
 	// time, in episode order; empty while its file list is not known yet.
 	PackFiles []PackFile `db:"pack_files,json"`
+	// Category is the one it was sent with; empty for older Downloads.
+	Category string `db:"category"`
 }
 
 // User is a person who signs in: the one owner, admins and members.
@@ -332,9 +347,10 @@ type OutsideList struct {
 	PickRulesID     *int64     `db:"pick_rules_id"`
 	KeepUpToDate    bool       `db:"keep_up_to_date"`
 	SearchOnAdd     bool       `db:"search_on_add"`
-	ReleaseGate     string     `db:"release_gate"` // empty: the default
-	Seasons         string     `db:"seasons"`      // shows: all, future, latest, first, none
-	NewSeasons      string     `db:"new_seasons"`  // shows: all, none
+	ReleaseGate     string     `db:"release_gate"`  // empty: the default
+	MakeRequests    bool       `db:"make_requests"` // make Requests instead of adding
+	Seasons         string     `db:"seasons"`       // shows: all, future, latest, first, none
+	NewSeasons      string     `db:"new_seasons"`   // shows: all, none
 	Enabled         bool       `db:"enabled"`
 	SyncEveryHours  int        `db:"sync_every_hours"`
 	LastSyncedAt    *time.Time `db:"last_synced_at"`

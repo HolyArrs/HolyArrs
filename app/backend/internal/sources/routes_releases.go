@@ -11,20 +11,27 @@ import (
 )
 
 // chooseRelease sends a Release a person picked. Body (optional):
-// {"force": bool, "slot_id": int}.
+// {"force": bool, "slot_id": int, "slot_ids": [int]}; slot_ids keeps a pack to those Slots.
 func (h *Handlers) chooseRelease(w http.ResponseWriter, r *http.Request) {
 	id, ok := pathID(w, r)
 	if !ok {
 		return
 	}
 	var in struct {
-		Force  bool  `json:"force"`
-		SlotID int64 `json:"slot_id"`
+		Force   bool    `json:"force"`
+		SlotID  int64   `json:"slot_id"`
+		SlotIDs []int64 `json:"slot_ids"`
 	}
-	if !webserver.DecodeOptional(w, r, &in, `body is {"force": bool, "slot_id": int}, both optional`) {
+	if !webserver.DecodeOptional(w, r, &in, `body is {"force": bool, "slot_id": int, "slot_ids": [int]}, all optional`) {
 		return
 	}
-	ch, err := h.search().Choose(r.Context(), id, in.SlotID, in.Force, actorOf(r))
+	var ch Choice
+	var err error
+	if len(in.SlotIDs) > 0 {
+		ch, err = h.search().ChooseFor(r.Context(), id, in.SlotIDs, in.Force, actorOf(r))
+	} else {
+		ch, err = h.search().Choose(r.Context(), id, in.SlotID, in.Force, actorOf(r))
+	}
 	if err != nil {
 		SearchError(w, err)
 		return

@@ -87,6 +87,7 @@ type TitleView struct {
 	// OtherNames are the title's other names (alternative, translated and
 	// original), the ones searches and file matching also use.
 	OtherNames    []string   `json:"other_names,omitempty"`
+	SearchWords   []string   `json:"search_words,omitempty"` // saved by the owner
 	IDs           any        `json:"ids"`
 	KeepUpToDate  bool       `json:"keep_up_to_date"`
 	WhyAdded      string     `json:"why_added"`
@@ -186,7 +187,7 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		GateDriver: t.GateDriver, GateOpensAt: t.GateOpensAt, CinemaDate: t.CinemaDate, DigitalDate: t.DigitalDate,
 		PhysicalDate: t.PhysicalDate, RefreshedAt: t.RefreshedAt, DroppedAt: t.DroppedAt, Artwork: ArtworkLinks(t.Artwork),
 		Backdrop: t.Backdrop, Logo: t.Logo, Genres: nonNil(t.Genres), RuntimeMinutes: t.RuntimeMinutes, Rating: t.Rating, People: nonNil(t.People),
-		AddedAt: t.CreatedAt, Tags: nonNil(t.Tags), Votes: t.Votes, OtherNames: otherNames(t), RottenTomatoes: t.RottenTomatoes, Metacritic: t.Metacritic}
+		AddedAt: t.CreatedAt, Tags: nonNil(t.Tags), Votes: t.Votes, OtherNames: otherNames(t), SearchWords: t.SearchWords, RottenTomatoes: t.RottenTomatoes, Metacritic: t.Metacritic}
 	if t.Score != nil {
 		v.Score = *t.Score
 	}

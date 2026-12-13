@@ -110,7 +110,7 @@ func (m *Manager) Check(ctx context.Context, d domain.Downloader) (Health, error
 		// Only SABnzbd: qBittorrent makes a missing category on the first add.
 		// One the import set is made here, as the old apps' client had it.
 		if s, ok := rawEngine(e).(*Sabnzbd); ok {
-			for _, c := range d.Categories() {
+			for _, c := range d.OwnCategories() {
 				if c == "" || c == "*" {
 					continue
 				}

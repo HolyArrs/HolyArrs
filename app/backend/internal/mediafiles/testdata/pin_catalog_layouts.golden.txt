@@ -28,6 +28,8 @@ Year *int `db:"year"`
 Overview *string `db:"overview"`
 OriginalLanguage *string `db:"original_language"`
 Aliases []string `db:"aliases,json"`
+SearchWords []string `db:"search_words,json"`
+SearchAdded []string `db:"search_added,json"`
 SourceIDs map[string]string `db:"source_ids,json"`
 MetadataSource string `db:"metadata_source"`
 EpisodeOrder *string `db:"episode_order"`
@@ -142,6 +144,8 @@ IsMain bool `db:"is_main"`
 Edition string `db:"edition"`
 AudioLanguages []string `db:"audio_languages,json"`
 FourK bool `db:"four_k"`
+DownloaderID *int64 `db:"downloader_id"`
+Category string `db:"category"`
 AskLine string `db:"ask_line"`
 SharedFolder bool `db:"shared_folder"`
 NewEpisodes *string `db:"new_episodes"`
@@ -255,3 +259,4 @@ Terms []string `db:"terms,json"`
 Source string `db:"source"`
 SourceID string `db:"source_id"`
 Specs []OwnSpec `db:"specs,json"`
+Renamed bool `db:"renamed"`

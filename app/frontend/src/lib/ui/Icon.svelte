@@ -2,6 +2,7 @@
 	// Icon set: each name maps to one stroke path on a 24 by 24 grid.
 	const paths = {
 		menu: 'M4 6h16M4 12h16M4 18h16',
+		equal: 'M6 9.5h12M6 14.5h12',
 		cloudOff: 'M8.2 8.3A4.5 4.5 0 0 0 7 17.5h9.5M12.3 6.6a5 5 0 0 1 4.9 4.1A3.5 3.5 0 0 1 19.6 16M3.5 3.5l17 17',
 		home: 'M4 10.5 12 4l8 6.5V20a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z',
 		library: 'M5 4h3v16H5zM10.5 4h3v16h-3zM16 5.2l2.9-.8 3 15.4-2.9.8z',

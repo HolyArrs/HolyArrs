@@ -76,3 +76,5 @@ export type { QualityPill } from './quality-row.ts';
 export { allWaiting, readList, readMore } from './ask-pages.ts';
 export { createApproveAll } from './approve-all.svelte.ts';
 export type { ListPage, Counts } from './ask-pages.ts';
+export { siblings, type Decision } from './approve-copies.ts';
+export { createOfferUndo } from './offer-undo.ts';

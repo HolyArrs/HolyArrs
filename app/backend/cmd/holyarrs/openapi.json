@@ -3067,6 +3067,9 @@
             "format": "int64",
             "type": "integer"
           },
+          "make_requests": {
+            "type": "boolean"
+          },
           "name": {
             "type": "string"
           },
@@ -3128,6 +3131,9 @@
           "library_folder_id": {
             "format": "int64",
             "type": "integer"
+          },
+          "make_requests": {
+            "type": "boolean"
           },
           "name": {
             "type": "string"
@@ -20807,7 +20813,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids]. A new rule always starts in preview. Needs the owner or an admin.",
+        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids], in_collection (the name of a collection on a Plex, Jellyfin, Emby or Silo server). A new rule always starts in preview. Needs the owner or an admin.",
         "responses": {
           "201": {
             "description": "The saved rule."
@@ -27449,6 +27455,91 @@
           }
         },
         "summary": "Change a trait",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/own-traits/{id}/name": {
+      "put": {
+        "description": "Changes only the name, of a trait made by hand or brought from an old app (imported or sent through the arr API). Its id, tests, source and points in Pick rules stay, and a later import or push keeps the name. A trait synced from TRaSH Guides is refused (400).",
+        "operationId": "renameOwnTrait",
+        "parameters": [
+          {
+            "description": "The record id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnTrait"
+                }
+              }
+            },
+            "description": "The renamed trait."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FieldError"
+                }
+              }
+            },
+            "description": "The id is not a number, or a field is wrong (field names it)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such trait."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FieldError"
+                }
+              }
+            },
+            "description": "The name is taken (field is name)."
+          }
+        },
+        "summary": "Rename a trait",
         "tags": [
           "Library"
         ],
@@ -38236,6 +38327,44 @@
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/held-better": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "held": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Each held Release (release), the files it would replace (files), and the Slot to choose it for (slot_id, absent when it waits for several)."
+          }
+        },
+        "summary": "Held better copies of a title, each beside the files it would replace.",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
       }
     },
     "/api/v1/titles/{id}/keep": {
