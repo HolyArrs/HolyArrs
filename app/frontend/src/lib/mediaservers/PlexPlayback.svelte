@@ -269,7 +269,7 @@
 		</form>
 
 		<div class="metrics" data-testid="playback-metrics">
-			<div class="tp-sheet metric"><Icon name="play" size={18} /><b>{playCount(view.plays)}</b></div>
+			<div class="tp-sheet metric"><span>{t('settings.mediaServers.playback.history')}</span><b>{playCount(view.plays)}</b></div>
 			<div class="tp-sheet metric"><span>{t('settings.mediaServers.playback.watchTime')}</span><b>{duration(view.watch_ms / 1000)}</b></div>
 			<div class="tp-sheet metric"><span>{t('discover.search.people')}</span><b>{number(view.viewers)}</b></div>
 		</div>
@@ -324,11 +324,12 @@
 	h2, h3 { font: var(--t-headline); }
 	.streams, .history, .methods { list-style: none; padding: 0; margin: 0; }
 	.streams, .metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: var(--s-3); }
+	.streams { grid-template-columns: repeat(auto-fill, minmax(min(100%, 420px), 1fr)); }
 	.stream, .metric, .methods, .history, .ranking { padding: var(--s-4); min-width: 0; background: var(--surface-1); border: 1px solid var(--line); border-radius: var(--r-panel); }
 	.stream, .metric { display: grid; gap: var(--s-2); overflow-wrap: anywhere; }
 	.stream-heading, .stream-meta, .history-row { display: flex; justify-content: space-between; gap: var(--s-3); align-items: baseline; }
 	.stream-heading { align-items: center; margin-bottom: var(--s-1); }
-	.stream { grid-template-columns: minmax(65px, 24%) minmax(0, 1fr); column-gap: var(--s-4); align-content: start; }
+	.stream { grid-template-columns: minmax(65px, 112px) minmax(0, 1fr); column-gap: var(--s-4); align-content: start; }
 	.stream-cover { --poster-ratio: 2 / 3; }
 	a.stream-cover { display: block; border-radius: 6px; }
 	a.stream-cover:hover { box-shadow: 0 0 0 2px var(--accent-text); }
