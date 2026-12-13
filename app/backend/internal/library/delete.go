@@ -62,7 +62,8 @@ type RemoveFile struct {
 	// artist), such as "Old Days: track 03 Song".
 	Episodes []string `json:"episodes,omitempty"`
 	// Subtitles are the subtitle files beside a held video; they go to the
-	// holding folder with it.
+	// holding folder with it. For an episode, the artwork and metadata a
+	// media server wrote are listed here too (addLeftovers).
 	Subtitles []SubtitleMove `json:"subtitles,omitempty"`
 	root      string
 }
@@ -183,6 +184,9 @@ func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, n
 		}
 		p.Held = []RemoveFile{}
 	}
+	if err := addLeftovers(ctx, db, &p, t, nil, true, now); err != nil {
+		return p, t, err
+	}
 	_ = db.QueryRowContext(ctx, `SELECT count(*) FROM downloads WHERE state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
 		AND EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id WHERE i.title_id = ?)`, t.ID).Scan(&p.ActiveDownloads)
 	return p, t, nil
@@ -221,7 +225,7 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: the Library folder is look-only; HolyArrs never deletes files there", "look_only"
 	case f.Origin != "imported" && f.Origin != "adopted" && !leftoverCopy(f, c):
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
-	case f.State == "missing" || p.Scope == "title" && missingForRemoval(lf.Path, f.RelativePath):
+	case f.State == "missing" || (p.Scope == "title" || p.Scope == "version") && missingForRemoval(lf.Path, f.RelativePath):
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
 	default:
 		to, err := importer.HoldPath(lf.Path, f.RelativePath, now)
@@ -356,6 +360,7 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 		return p, err
 	}
 	if c.DeleteFiles {
+		removeLeftoverDirs(p.Held)
 		s.removeEmptyFolders(ctx, t.ID, p.Held, true)
 	}
 	p.Applied = true
@@ -397,6 +402,9 @@ func (s *Service) unlinkDownloads(tx *sql.Tx, titleID int64) error {
 // or a link stays.
 func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []RemoveFile, showFolder bool) {
 	db := s.Store.Read()
+	if showFolder {
+		mediafiles.DropSavedTrailer(ctx, s.Store, titleID)
+	}
 	vs, _ := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ?", titleID)
 	names := map[string]bool{}
 	if st, err := mediafiles.ReadNaming(ctx, db); err == nil {

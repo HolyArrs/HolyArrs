@@ -94,6 +94,8 @@ type AdoptCandidate struct {
 	// extraOf is the Version, in this same Library folder, whose title this
 	// second folder is too: the scan records its videos as extra copies.
 	extraOf mediafiles.Version
+	// replaces is a copy with no file that this folder takes the place of.
+	replaces int64
 }
 
 // AdoptPlan is the dry run of adopting a Library folder.
@@ -528,6 +530,9 @@ type AdoptChoice struct {
 	// FromMove marks a folder the move from Sonarr or Radarr brings in: it
 	// sets Keep up to date itself, so the saved default is left out.
 	FromMove bool `json:"-"`
+	// NoSecondCopy adds no default copy beside this one: the move brings
+	// the other copy itself.
+	NoSecondCopy bool `json:"-"`
 	// File names the movie's video in Folder that an old app recorded, by
 	// its path there with forward slashes (RecordedMovieVideo); it becomes
 	// the File instead of the biggest video when it is there. Only the move
@@ -681,22 +686,6 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 	return s.adoptAs(ctx, lf, c, m, a, by)
 }
 
-// looseChoice says an adopt choice names a video file directly in the
-// Library folder: a movie kept without a folder of its own.
-func looseChoice(root, name string) bool {
-	if name == "" || strings.ContainsAny(name, `/\`) || !validFolder(name) || !videoExt[strings.ToLower(filepath.Ext(name))] {
-		return false
-	}
-	fi, err := os.Lstat(filepath.Join(root, name))
-	if err != nil {
-		return false
-	}
-	if _, isLink := importer.LinkedFile(filepath.Join(root, name)); isLink {
-		return true
-	}
-	return fi.Mode().IsRegular()
-}
-
 // adoptLoose adds a loose video directly in the Library folder as a movie
 // with no folder of its own (folder_name ”); the biggest cut of it is the
 // File. Nothing on disk changes.
@@ -738,7 +727,7 @@ func (s *Service) adoptAs(ctx context.Context, lf mediafiles.LibraryFolder, c Ad
 	if err != nil {
 		return 0, "", err
 	}
-	id, err := AddMovie(ctx, s.Store, m, AddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep,
+	id, err := AddMovie(ctx, s.Store, m, AddOptions{LibraryFolderID: lf.ID, WhyAdded: "import", Adopt: a, KeepUpToDate: keep, MoreVersions: c.MoreVersions(),
 		ReleaseGate: c.ReleaseGate, GateDelayDays: c.GateDelayDays}, s.DownloadFolders(ctx), s.now(), by)
 	if err != nil {
 		return 0, "", err

@@ -26,5 +26,7 @@
 	"settings.health.feed": "Release feed",
 	"settings.health.feedHint": "Empty uses HolyArrs releases",
 	"settings.health.feedLocal": "Feed may be on the local network",
-	"settings.health.prerelease": "Include test versions (like 1.2.0-rc1)"
+	"settings.health.prerelease": "Include test versions (like 1.2.0-rc1)",
+	"settings.health.fullDays": "Warn when a disk will be full within (days)",
+	"settings.health.fullDaysHint": "At the pace of the last 30 days. 0 turns it off"
 }

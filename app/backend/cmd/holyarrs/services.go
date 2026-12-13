@@ -55,6 +55,8 @@ type services struct {
 	PluginFolderOf func(plugin, file string) (name, rel string, ok bool)
 	// Languages keeps the language packs; nil answers that they are not set up.
 	Languages *plugins.Languages
+	// ThemePacks keeps the installed theme packs; nil answers that they are not set up.
+	ThemePacks *plugins.ThemePacks
 	// DLSync is the background download reader (downloads.sync = on); nil
 	// keeps the Downloads view's own client reads.
 	DLSync   *downloads.Sync
@@ -86,6 +88,9 @@ type services struct {
 	// MetadataTest checks an own key and MetadataEnvKey says a TMDB key
 	// comes from the Docker settings. nil Modes: the metadata server.
 	MetadataModes  *metadata.Modes
+	// OwnAddresses asks the metadata server which public address this
+	// install has (the IP check).
+	OwnAddresses func(ctx context.Context) ([]string, error)
 	MetadataTest   func(ctx context.Context, key, value, pin string) error
 	MetadataEnvKey bool
 	// ServiceTop reads every streaming service's top list for a region
@@ -139,6 +144,8 @@ type services struct {
 	Asks *requests.Service
 	// Watchlists reads Plex watchlists (nil: no person can be read).
 	Watchlists *requests.Watchlists
+	// Wetrakr syncs WeTrakr watchlists (nil: not running).
+	Wetrakr *requests.Wetrakr
 	// Downloads follows Downloaders and Downloads; made on first use when nil.
 	Downloads *downloads.Manager
 	// Search runs searches, hand choices and the Held and Turned down
@@ -209,6 +216,10 @@ func (s *services) fill() {
 			s.Asks.Alerts = s.Alerts
 		}
 	}
+	if s.Lists.Asks == nil {
+		asks := s.Asks
+		s.Lists.Asks = func() *requests.Service { return asks }
+	}
 	if s.Health == nil {
 		s.Health = &health.Engine{Store: s.Store, Version: s.Version}
 	}
@@ -242,7 +253,7 @@ func (s *services) fill() {
 		if s.Live != nil {
 			pub = s.Live // a nil hub must stay a nil Publisher
 		}
-		s.Search = &sources.Searcher{Store: s.Store, Live: pub, Secrets: s.Secrets, Queue: q, LinkHash: downloads.LinkHash,
+		s.Search = &sources.Searcher{Store: s.Store, Live: pub, Secrets: s.Secrets, Queue: q,
 			OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 				if q == nil {
 					return

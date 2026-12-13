@@ -4,13 +4,42 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 ### Added
+- Explore has Filters: pick genres to show or hide, release dates, TMDB score, original languages, your streaming services and a sort order, and browse the matches in a poster grid that keeps loading as you scroll. ([#2107](https://github.com/HolyArrs/HolyArrs/issues/2107)) [@alexneo2003]
+- Add any UNIT3D tracker as a Source with its address and your API token. The audio languages are read from the tracker's MediaInfo, so a release is judged by them and not only by its name. ([#467](https://github.com/HolyArrs/HolyArrs/issues/467))
+- Keep a 1080p and a 4K copy of every new movie or show: switch on Also keep a 4K copy in Movies and TV defaults, each copy with its own Library folder and quality. Each Outside list can follow that, add one or add none. ([#1887](https://github.com/HolyArrs/HolyArrs/issues/1887)) [sittingmongoose]
+- Anime movies and anime shows each have their own request quality, 4K choice, 4K folder and 4K quality under Request rules. ([#1887](https://github.com/HolyArrs/HolyArrs/issues/1887)) [sittingmongoose]
+- Plex posters and backgrounds can be kept the same in Plex and HolyArrs, for movies and shows: show Plex's pictures in HolyArrs, or send HolyArrs' pictures to Plex. Turn it on under Settings, Media servers. ([#140](https://github.com/HolyArrs/HolyArrs/issues/140))
+- An invite can now share your Plex libraries with the person who joins, or start their Jellyfin or Emby account with another account's settings. Deleting a person or revoking a link offers to turn that access off again. ([#502](https://github.com/HolyArrs/HolyArrs/issues/502))
+- File details show the codecs, bitrate, HDR format, Atmos and runtime, search results show an estimated bitrate, and shows get quality badges. ([#1886](https://github.com/HolyArrs/HolyArrs/issues/1886)) [sittingmongoose]
+- Each subtitle language can be searched for always, only when a file has no audio in that language, or only when it does, judged file by file from its audio tracks. An import from Bazarr keeps this choice. ([#1941](https://github.com/HolyArrs/HolyArrs/issues/1941)) [@lantura] [@Jaylouisw]
+- The Status page shows the public address HolyArrs, qBittorrent and Deluge use, so you can check your VPN, and can warn you when they match. ([#1787](https://github.com/HolyArrs/HolyArrs/issues/1787))
+- Subscribe to your Calendar from Google Calendar, Apple Calendar or Thunderbird: make your own link under My account. It reads the Calendar only, follows your age limit, and you can remove it at any time. ([#1956](https://github.com/HolyArrs/HolyArrs/issues/1956)) [@baptiste-gislot]
+- Set up HolyArrs from a config file: folders, download apps, Sources, Alerts and settings, with keys read from files or variables. ([#1115](https://github.com/HolyArrs/HolyArrs/issues/1115)) [@aaronkyriesenbach]
+- Movie and show requests each have their own auto-approve switch. ([#1958](https://github.com/HolyArrs/HolyArrs/issues/1958))
 - HolyArrs is now in 75 languages, with 25 new ones: Urdu, Pashto, Marathi, Gujarati, Kannada, Punjabi, Nepali, Sinhala, Burmese, Khmer, Amharic, Swahili, Zulu, Afrikaans, Uzbek, Kazakh, Azerbaijani, Georgian, Armenian, Mongolian, Albanian, Macedonian, Galician, Welsh and French (Canada).
+- Stalled and dead torrents can stay in your Downloader to keep seeding: turn off Remove stalled and dead torrents too, or tag one torrent holyarrs-keep so it is never given up on for stalling. ([#1867](https://github.com/HolyArrs/HolyArrs/issues/1867)) [@jcharette]
+- Traits brought from your old apps can be renamed, from the trait's menu or the API. Their tests and points in Pick rules stay, and a later import keeps your name. ([#1980](https://github.com/HolyArrs/HolyArrs/issues/1980)) [@lantura]
+- The dots on the Calendar's small month are coloured by what is coming: cinema, digital, disc or TV, with a key underneath. ([#2076](https://github.com/HolyArrs/HolyArrs/issues/2076)) [@Poncygit]
 ### Fixed
+- HolyArrs puts far less load on Plex: it reuses its connections, paces background jobs, reads only new plays and library changes, reads only the libraries you pick under Settings > Media servers, and rescans only the copy that changed. ([#1971](https://github.com/HolyArrs/HolyArrs/issues/1971)) [@sittingmongoose]
+- Subtitle scoring now counts a video file hash match, tells unknown details apart from mismatches, and weighs source, edition and frame rate over resolution and codecs, so well-timed subtitles are less often left under the Pass mark. ([#2020](https://github.com/HolyArrs/HolyArrs/issues/2020)) [@lantura]
+- A subtitle site at its limit no longer marks unsearched titles "none good enough"; they are searched again once the site is back. ([#2101](https://github.com/HolyArrs/HolyArrs/issues/2101)) [@michaelmassoni]
+- Saving a Version and refreshing a movie's details no longer wait for the Library rescan or other file work to finish. ([#1982](https://github.com/HolyArrs/HolyArrs/issues/1982)) [sittingmongoose]
+- With a language wanted and the original language turned off, a MULTI release is only downloaded when your indexer lists a wanted audio language, and those lists are read in more formats. ([#1789](https://github.com/HolyArrs/HolyArrs/issues/1789)) [@Krangh1337]
+- Episodes and seasons you turned off are no longer marked as wanting a better copy when you change a show's Keep up to date. Turning an episode or season on or off now starts or stops the search for a better copy straight away. Saving the show again puts wrongly marked episodes back to In Library. ([#2065](https://github.com/HolyArrs/HolyArrs/issues/2065)) [@lantura]
+- Deleting a show, season, episodes, movie or album with its files now takes the artwork and metadata your media server wrote too, so the emptied folder no longer stays behind in Jellyfin, Emby, Plex or Kodi. ([#2063](https://github.com/HolyArrs/HolyArrs/issues/2063)) [@lantura]
+- Adding HolyArrs to a phone's home screen now names it HolyArrs, not "Home Â· HolyArrs". ([#1859](https://github.com/HolyArrs/HolyArrs/issues/1859)) [@JefCurtis]
+- The seeder check no longer downloads any .torrent file during a search; it checks only releases that pass your Pick rules and already have an info hash, so it stops using up a tracker's daily download limit. ([#2048](https://github.com/HolyArrs/HolyArrs/issues/2048)) [@brydenryder1987-cyber]
+- Shows on TheTVDB details work without a TheTVDB key of your own: HolyArrs reads TheTVDB through its metadata server, and shows imported from Sonarr come in on TheTVDB so their episode numbers match the file names. ([#482](https://github.com/HolyArrs/HolyArrs/issues/482)) [sittingmongoose]
+- Approved requests go to your default Library folder when no request folder is set. ([#2055](https://github.com/HolyArrs/HolyArrs/issues/2055))
+- Movies and shows added through the arr API with no folder go to your default Library folder. ([#2055](https://github.com/HolyArrs/HolyArrs/issues/2055))
 - Shows imported from Sonarr no longer leave files unattached, or put them on the wrong episode, when TheTVDB and TMDB number episodes differently. ([#2009](https://github.com/HolyArrs/HolyArrs/issues/2009)) [sittingmongoose]
+- Rescan finds a file or folder whose name on disk changed only in upper and lower case, on Linux. ([#2057](https://github.com/HolyArrs/HolyArrs/issues/2057)) [@lantura]
 - A Source that fails now says why in the container log, so a failing Prowlarr site can be traced. ([#1871](https://github.com/HolyArrs/HolyArrs/issues/1871)) [@loadamasta]
 - The container log shows each step while HolyArrs updates its data. ([#1324](https://github.com/HolyArrs/HolyArrs/issues/1324))
 - Feed checks no longer grab movies that aren't kept up to date. ([#1705](https://github.com/HolyArrs/HolyArrs/issues/1705)) [@ahatzz11]
 - Renaming a file keeps its release group when the release name ends in an indexer tag. ([#1706](https://github.com/HolyArrs/HolyArrs/issues/1706)) [@ahatzz11]
+- Small look fixes: the page no longer shifts sideways while it loads, button labels never split mid-word, a cover that fails to load no longer leaves a broken box, "Today" in This week uses the theme's red, and reviewer initials are easier to read.
 
 ## [1.3.32] - 2026-12-08
 ### Added
@@ -575,7 +604,7 @@ Thanks to [@Jaylouisw](https://github.com/HolyArrs/HolyArrs/pull/1019), [@wai-la
 - Sync fix only retimes subtitles HolyArrs saved. ([#837](https://github.com/HolyArrs/HolyArrs/issues/837))
 - Who watched what opens when two accounts share a name. ([#734](https://github.com/HolyArrs/HolyArrs/issues/734))
 ### Security
-- Thanks to Andreas DÃ¸hl for reporting the signing-key gap fixed in 1.3.2. ([#839](https://github.com/HolyArrs/HolyArrs/pull/839))
+- Thanks to Andreas DÃƒÂ¸hl for reporting the signing-key gap fixed in 1.3.2. ([#839](https://github.com/HolyArrs/HolyArrs/pull/839))
 
 ## [1.3.3] - 2026-11-26
 ### Fixed
@@ -792,7 +821,7 @@ Thanks to [@dhruv1220](https://github.com/HolyArrs/HolyArrs/pull/812), [@NotCavn
 - tag-routed folders on two disks stop giving false warnings. ([#504](https://github.com/HolyArrs/HolyArrs/issues/504))
 - Movies and Shows on separate disks no longer warn about hardlinks. ([#664](https://github.com/HolyArrs/HolyArrs/issues/664))
 - iPlayarr and other SABnzbd-like apps pass Test. ([#663](https://github.com/HolyArrs/HolyArrs/issues/663))
-- accented titles like "PokÃ©mon" find results. ([#440](https://github.com/HolyArrs/HolyArrs/issues/440)) ([#509](https://github.com/HolyArrs/HolyArrs/issues/509))
+- accented titles like "PokÃƒÂ©mon" find results. ([#440](https://github.com/HolyArrs/HolyArrs/issues/440)) ([#509](https://github.com/HolyArrs/HolyArrs/issues/509))
 - apostrophes in show names no longer break Torznab searches. ([#271](https://github.com/HolyArrs/HolyArrs/issues/271))
 - shows with a non-Latin original name search their other names too. ([#537](https://github.com/HolyArrs/HolyArrs/issues/537))
 - releases with a local title plus the original title match. ([#484](https://github.com/HolyArrs/HolyArrs/issues/484))

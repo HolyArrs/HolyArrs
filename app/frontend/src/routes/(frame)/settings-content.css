@@ -13,7 +13,7 @@
 .settings-content > .ui-settings + .ui-settings { margin-top: 0 !important; }
 
 .settings-content .ui-settings {
-	border-radius: 12px;
+	border-radius: calc(12px * var(--radius-scale, 1));
 	transition: box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out);
 }
 .settings-content .ui-settings > header { padding: 12px 14px 2px; }

@@ -27,7 +27,7 @@
 	"settings.subtitles.passMovies": "Pass mark for movies",
 	"settings.subtitles.passHint": "Saved on its own at this score or higher",
 	"settings.subtitles.passMeans": "What the Pass mark means",
-	"settings.subtitles.pass1": "Every subtitle a site offers gets a match score from 0 to 100: points for the right name, year, season and episode, the same release group, source, resolution and codec as your file, the hearing-impaired and forced choice you asked for, a trusted uploader and a matching frame rate. A subtitle for another title, year or episode scores 0.",
+	"settings.subtitles.pass1": "Every subtitle a site offers gets a match score from 0 to 100: points for the right name, year, season and episode, the same release group, source, resolution and edition as your file, the hearing-impaired and forced choice you asked for, and a matching frame rate. A subtitle a site finds by your video file's own hash counts as matching all of these. A subtitle for another title, year or episode scores 0.",
 	"settings.subtitles.pass2": "A search saves a subtitle on its own only when it scores the Pass mark or more. 90 for episodes means the show, year, season and episode must match; 70 for movies means the name, year and some of the release details must. Lower marks take looser matches (more often out of sync); higher marks wait for a closer one. Choosing a subtitle by hand on a movie or show page may take any score.",
 	"settings.subtitles.sites": "Subtitle sites",
 	"settings.subtitles.sitesNote": "Lowest priority number first. Failing sites rest, then retry.",

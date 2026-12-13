@@ -59,6 +59,16 @@ type Settings struct {
 	// 0: anime goes where every other ask of its kind goes.
 	AnimeLibraryFolderID     int64 `json:"anime_library_folder_id"`
 	ShowAnimeLibraryFolderID int64 `json:"show_anime_library_folder_id"`
+	// The anime Pick rules, 4K choice (empty, FourKOn or FourKOff),
+	// 4K folder and 4K Pick rules of movies and of shows. 0: as other asks.
+	AnimePickRulesID              int64  `json:"anime_pick_rules_id"`
+	ShowAnimePickRulesID          int64  `json:"show_anime_pick_rules_id"`
+	AnimeFourK                    string `json:"anime_four_k"`
+	ShowAnimeFourK                string `json:"show_anime_four_k"`
+	AnimeFourKLibraryFolderID     int64  `json:"anime_four_k_library_folder_id"`
+	ShowAnimeFourKLibraryFolderID int64  `json:"show_anime_four_k_library_folder_id"`
+	AnimeFourKPickRulesID         int64  `json:"anime_four_k_pick_rules_id"`
+	ShowAnimeFourKPickRulesID     int64  `json:"show_anime_four_k_pick_rules_id"`
 	// PlexWatchlists lets people have their Plex watchlist asked for as
 	// them (each turns it on for themselves; off by default).
 	PlexWatchlists bool `json:"plex_watchlists"`
@@ -74,9 +84,11 @@ type Settings struct {
 	// PlexFriends also reads the watchlists of people imported from the
 	// owner's Plex account, with the owner's Plex link (off by default).
 	PlexFriends bool `json:"plex_friends"`
-	// OwnerAutoApprove approves the owner's own asks straight away, their
-	// Plex watchlist ones too (on by default).
+	// OwnerAutoApprove approves the owner's own movie and music asks straight
+	// away, their Plex watchlist ones too (on by default).
 	OwnerAutoApprove bool `json:"owner_auto_approve"`
+	// OwnerAutoApproveShows does the same for the owner's show asks.
+	OwnerAutoApproveShows bool `json:"owner_auto_approve_shows"`
 	// Qualities are what people can ask for, per kind (qualities.go). The
 	// API answers them filled from the settings above; only names and
 	// hidden are kept from what is sent.
@@ -109,12 +121,14 @@ var settingKeys = []string{"ask_movies_per_week", "ask_library_folder_id", "ask_
 	"ask_show_library_folder_id", "ask_show_pick_rules_id", "ask_shows_per_week", "ask_music_library_folder_id", "ask_music_pick_rules_id", "ask_music_per_week", "ask_plex_watchlists", "ask_plex_watchlists_everyone", "ask_plex_friends",
 	"ask_four_k_library_folder_id", "ask_four_k_pick_rules_id", "ask_show_four_k_library_folder_id", "ask_show_four_k_pick_rules_id", "ask_qualities", "ask_owner_auto_approve", "ask_pick_many",
 	"ask_streaming_region", "ask_streaming_services", "ask_skip_on_services",
-	"ask_anime_library_folder_id", "ask_show_anime_library_folder_id", "ask_plex_watchlist_add", "ask_media_favourites"}
+	"ask_anime_library_folder_id", "ask_show_anime_library_folder_id", "ask_plex_watchlist_add", "ask_media_favourites", "ask_owner_auto_approve_shows",
+	"ask_anime_pick_rules_id", "ask_show_anime_pick_rules_id", "ask_anime_four_k", "ask_show_anime_four_k",
+	"ask_anime_four_k_library_folder_id", "ask_show_anime_four_k_library_folder_id", "ask_anime_four_k_pick_rules_id", "ask_show_anime_four_k_pick_rules_id"}
 
 // ReadSettings reads the Request settings (10 a week of each kind, search
 // on approve).
 func ReadSettings(ctx context.Context, db database.Lister) (Settings, error) {
-	s := Settings{MoviesPerWeek: DefaultPerWeek, ShowsPerWeek: DefaultPerWeek, MusicPerWeek: DefaultPerWeek, SearchOnApprove: true, OwnerAutoApprove: true, Qualities: defaultQualities(), StreamingServices: []int64{}}
+	s := Settings{MoviesPerWeek: DefaultPerWeek, ShowsPerWeek: DefaultPerWeek, MusicPerWeek: DefaultPerWeek, SearchOnApprove: true, OwnerAutoApprove: true, OwnerAutoApproveShows: true, Qualities: defaultQualities(), StreamingServices: []int64{}}
 	args := make([]any, len(settingKeys))
 	for i, k := range settingKeys {
 		args[i] = k
@@ -171,10 +185,28 @@ func ReadSettings(ctx context.Context, db database.Lister) (Settings, error) {
 			s.AnimeLibraryFolderID = n
 		case "ask_show_anime_library_folder_id":
 			s.ShowAnimeLibraryFolderID = n
+		case "ask_anime_pick_rules_id":
+			s.AnimePickRulesID = n
+		case "ask_show_anime_pick_rules_id":
+			s.ShowAnimePickRulesID = n
+		case "ask_anime_four_k":
+			s.AnimeFourK = v
+		case "ask_show_anime_four_k":
+			s.ShowAnimeFourK = v
+		case "ask_anime_four_k_library_folder_id":
+			s.AnimeFourKLibraryFolderID = n
+		case "ask_show_anime_four_k_library_folder_id":
+			s.ShowAnimeFourKLibraryFolderID = n
+		case "ask_anime_four_k_pick_rules_id":
+			s.AnimeFourKPickRulesID = n
+		case "ask_show_anime_four_k_pick_rules_id":
+			s.ShowAnimeFourKPickRulesID = n
 		case "ask_qualities":
 			s.Qualities = parseQualities(v)
 		case "ask_owner_auto_approve":
 			s.OwnerAutoApprove = v != "false"
+		case "ask_owner_auto_approve_shows":
+			s.OwnerAutoApproveShows = v != "false"
 		case "ask_pick_many":
 			s.PickMany = v == "true"
 		case "ask_streaming_region":
@@ -237,7 +269,8 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		kind string
 		bad  error
 	}{{s.FourKLibraryFolderID, "movie", library.ErrNotMovieFolder}, {s.ShowFourKLibraryFolderID, "show", library.ErrNotShowFolder},
-		{s.AnimeLibraryFolderID, "movie", library.ErrNotMovieFolder}, {s.ShowAnimeLibraryFolderID, "show", library.ErrNotShowFolder}} {
+		{s.AnimeLibraryFolderID, "movie", library.ErrNotMovieFolder}, {s.ShowAnimeLibraryFolderID, "show", library.ErrNotShowFolder},
+		{s.AnimeFourKLibraryFolderID, "movie", library.ErrNotMovieFolder}, {s.ShowAnimeFourKLibraryFolderID, "show", library.ErrNotShowFolder}} {
 		if f.id == 0 {
 			continue
 		}
@@ -251,7 +284,13 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 			return f.bad
 		}
 	}
-	for _, id := range []int64{s.PickRulesID, s.ShowPickRulesID, s.MusicPickRulesID, s.FourKPickRulesID, s.ShowFourKPickRulesID} {
+	for _, v := range []string{s.AnimeFourK, s.ShowAnimeFourK} {
+		if v != "" && v != FourKOn && v != FourKOff {
+			return ErrAnimeFourK
+		}
+	}
+	for _, id := range []int64{s.PickRulesID, s.ShowPickRulesID, s.MusicPickRulesID, s.FourKPickRulesID, s.ShowFourKPickRulesID,
+		s.AnimePickRulesID, s.ShowAnimePickRulesID, s.AnimeFourKPickRulesID, s.ShowAnimeFourKPickRulesID} {
 		if id == 0 {
 			continue
 		}
@@ -334,7 +373,10 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 			strconv.FormatBool(s.PlexFriends), strconv.FormatInt(s.FourKLibraryFolderID, 10), strconv.FormatInt(s.FourKPickRulesID, 10),
 			strconv.FormatInt(s.ShowFourKLibraryFolderID, 10), strconv.FormatInt(s.ShowFourKPickRulesID, 10), storeQualities(q), strconv.FormatBool(s.OwnerAutoApprove), strconv.FormatBool(s.PickMany),
 			s.StreamingRegion, storeServices(s.StreamingServices), strconv.FormatBool(s.SkipOnServices),
-			strconv.FormatInt(s.AnimeLibraryFolderID, 10), strconv.FormatInt(s.ShowAnimeLibraryFolderID, 10), strconv.FormatBool(s.PlexWatchlistAdd), strconv.FormatBool(s.MediaFavourites)}
+			strconv.FormatInt(s.AnimeLibraryFolderID, 10), strconv.FormatInt(s.ShowAnimeLibraryFolderID, 10), strconv.FormatBool(s.PlexWatchlistAdd), strconv.FormatBool(s.MediaFavourites), strconv.FormatBool(s.OwnerAutoApproveShows),
+			strconv.FormatInt(s.AnimePickRulesID, 10), strconv.FormatInt(s.ShowAnimePickRulesID, 10), s.AnimeFourK, s.ShowAnimeFourK,
+			strconv.FormatInt(s.AnimeFourKLibraryFolderID, 10), strconv.FormatInt(s.ShowAnimeFourKLibraryFolderID, 10),
+			strconv.FormatInt(s.AnimeFourKPickRulesID, 10), strconv.FormatInt(s.ShowAnimeFourKPickRulesID, 10)}
 		for i, k := range settingKeys {
 			_, err := tx.Exec(saveSettingsSQL2,
 				k, vals[i], now, string(who), now, string(who))

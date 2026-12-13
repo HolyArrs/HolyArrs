@@ -340,5 +340,7 @@
 	"settings.index.health.hs-pre.update-channel.label": "Update channel",
 	"settings.index.health.hs-pre.update-channel.words": "update channel beta prerelease preview develop nightly branch test builds",
 	"settings.index.account.watchlist-me.my-plex-watchlist.label": "My Plex watchlist",
-	"settings.index.account.watchlist-me.my-plex-watchlist.words": "plex watchlist requests my account"
+	"settings.index.account.watchlist-me.my-plex-watchlist.words": "plex watchlist requests my account",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Warn when a disk will be full within",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk full date days forecast"
 }

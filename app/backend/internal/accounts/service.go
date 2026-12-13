@@ -109,8 +109,10 @@ type Auth struct {
 	safeMode        bool
 	configUnmapped  bool
 	discreetSignin  func(context.Context) bool
-	sso             atomic.Pointer[ssoState] // swapped whole when single sign-on settings change; read with ssoNow
-	ssoOpt          SSOOptions               // as started: who owns single sign-on, and the address rules
+	pluginThemeList atomic.Pointer[func() []PluginTheme] // the plugin engine's themes (routes_theme.go)
+	packThemeList   atomic.Pointer[func() []PackTheme]   // the installed theme packs (routes_theme.go)
+	sso             atomic.Pointer[ssoState]             // swapped whole when single sign-on settings change; read with ssoNow
+	ssoOpt          SSOOptions                           // as started: who owns single sign-on, and the address rules
 	// ssoMu fences sign-ins against changes: a single sign-on or trusted proxy
 	// finish holds it to read until its session or two-factor step exists; a
 	// settings change or an unlink holds it to write, so it ends what those made.
@@ -143,6 +145,8 @@ type Auth struct {
 	reset resetLimits
 	// Joins per invite link, so a shared link cannot be used to flood in accounts (invite_limits.go).
 	inviteJoins inviteJoinLimit
+	// plexJoins serialises invite joins that may share Plex libraries.
+	plexJoins sync.Mutex
 	envReset    bool // HOLYARRS_RESET_OWNER made a code at start-up
 }
 

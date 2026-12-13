@@ -123,6 +123,38 @@ func UpdateOwnTrait(ctx context.Context, st *database.Store, id int64, in OwnTra
 	return t, nil
 }
 
+// RenameOwnTrait changes only a trait's name: its tests, its source and the
+// Pick rules that use it stay. A trait synced from TRaSH Guides is refused,
+// since the next sync names it again.
+func RenameOwnTrait(ctx context.Context, st *database.Store, id int64, name string, by domain.Actor) (mediafiles.OwnTrait, error) {
+	var t mediafiles.OwnTrait
+	name, err := mediafiles.CheckOwnName(name)
+	if err != nil {
+		return t, err
+	}
+	err = st.Write(ctx, func(tx *sql.Tx) error {
+		if err := database.Get(ctx, tx, "own_traits", id, &t); err != nil {
+			return err
+		}
+		if t.Source != "" && !t.OldApp() {
+			return &mediafiles.FieldError{Field: "name", Text: "This trait comes from TRaSH Guides; sync the Pick rules again to update it."}
+		}
+		if t.Name == name {
+			return nil
+		}
+		if err := ownNameTaken(tx, name, id); err != nil {
+			return err
+		}
+		t.Name, t.Renamed = name, t.OldApp()
+		return database.Update(tx, "own_traits", &t, by)
+	})
+	if err != nil {
+		return t, err
+	}
+	reload(ctx, st)
+	return t, nil
+}
+
 // DeleteOwnTrait removes an own trait and takes it out of every Pick rule's
 // points, must-have, never and keep lists (a must-have nobody can meet would
 // otherwise turn every Release down). It answers how many Pick rules changed.

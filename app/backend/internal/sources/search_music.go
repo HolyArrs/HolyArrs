@@ -185,8 +185,12 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		return nil
 	}
 	all := dedupe(fs)
-	s.realSeeders(ctx, all)
 	rules := s.musicRules(ctx)
+	judged := func(l []found) []mediafiles.Verdict {
+		_, v := s.judgeAlbum(ctx, set, l, hand, skipGate, rules)
+		return v
+	}
+	s.realSeeders(ctx, all, judged)
 	rels, vs := s.judgeAlbum(ctx, set, all, hand, skipGate, rules)
 	now := time.Now().UTC()
 	var picks []showPick
@@ -201,7 +205,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 		}
 		failures, skipped, answered = append(failures, f2...), append(skipped, s2...), answered+n2
 		if len(more) > 0 {
-			s.realSeeders(ctx, more)
+			s.realSeeders(ctx, more, judged)
 			all = dedupe(append(all, more...))
 			rels, vs = s.judgeAlbum(ctx, set, all, hand, skipGate, rules)
 			picks = s.pickShow(ctx, all, vs, now)
@@ -409,6 +413,10 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 		ss := mediafiles.SlotSet{Match: mediafiles.MatchRelease(p, []mediafiles.TitleRef{tref}), MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, HandSearch: hand, Listing: set.listing, SkipGate: skipGate, Out: true,
 			OutSince: outSince, Checks: checks}
 		if ss.Match.Title != nil {
+			if set.oneFileHoldsAlbum(rels[i], f.item.Files, rules) {
+				// A rip that is one long file for a whole album is a single image, whatever its name says; the never rule then turns it down.
+				rels[i].Parse.Flags = append(slices.Clone(rels[i].Parse.Flags), "single_image")
+			}
 			set.lines(&ss, rels[i], f.item.Files, rules, turnedFor)
 		}
 		vs[i] = mediafiles.Judge(rels[i], ss, set.pr.Body)
@@ -417,6 +425,17 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	mediafiles.Rank(rels, vs, set.pr.Body)
 	return rels, vs
+}
+
+// oneFileHoldsAlbum reports whether a Release holds exactly one audio file for an album of several tracks. A Newznab count only ever runs high (it counts the nfo and par2 files too), so a count of one is trusted on usenet; a bigger one is not.
+func (set albumSet) oneFileHoldsAlbum(rel mediafiles.ReleaseFacts, files int, rules musicRules) bool {
+	if len(set.tracks) < 3 || rel.Parse.Kind.Value == releasename.KindDiscography || rel.Parse.Has("single_image") {
+		return false
+	}
+	if len(rel.Files) == 0 && files <= 0 {
+		return false
+	}
+	return trackFiles(rel.Files, files, rules.extraFiles) == 1 && (len(rel.Files) > 0 || files == 1 || rel.Protocol != "usenet")
 }
 
 // lines adds the album-level checks to a Release's slot set: which album it holds, which discs, whether the track count fits, and which tracks would gain. A failing check ends the list early. Only tracks that would all gain are set on the Release, so an album is never mixed from copies.

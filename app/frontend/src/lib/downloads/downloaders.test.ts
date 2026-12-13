@@ -30,6 +30,7 @@ describe('downloaders', () => {
 		expect(healthLabel({ state: 'resting', label: 'x' })).toBe('Resting');
 		expect(healthTone('sign_in_refused')).toBe('fail');
 		expect(healthTone('not_answering')).toBe('fail');
+		expect(healthTone('stalled')).toBe('wait');
 		expect(downloadTone('downloading')).toBe('wait');
 		expect(downloadTone('stalled')).toBe('fail');
 		expect(downloadTone('vanished')).toBe('fail');

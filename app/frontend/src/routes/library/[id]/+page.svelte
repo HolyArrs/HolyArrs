@@ -4,7 +4,7 @@
 	import type { StatusKind } from '#lib/ui/StatusPill.svelte';
 	import { downloadTone } from '#lib/downloads/index.ts';
 	import { createTitleEdit, OwnTitleField } from '#lib/mediafiles/index.ts';
-	import { createTitleVersions } from '#lib/mediafiles/index.ts';
+	import { createTitleVersions, stopItems } from '#lib/mediafiles/index.ts';
 	import { createTitleChoose } from '#lib/mediafiles/index.ts';
 	import { createTitleRemove } from '#lib/mediafiles/index.ts';
 	import { createTitleSearch } from '#lib/mediafiles/index.ts';
@@ -19,6 +19,7 @@
 	import AskedByLine from '#lib/ui/AskedByLine.svelte';
 	import { loadAskedBy, type AskedByAnswer } from '#lib/ui/asked-by.ts';
 	import ActionMenu from '#lib/ui/ActionMenu.svelte';
+	import { pluginPages, withPluginActions, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import Menu from '#lib/ui/Menu.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import StatusPill from '#lib/ui/StatusPill.svelte';
@@ -100,6 +101,7 @@
 	const editFlow = createTitleEdit(editFlowCtx);
 	// Versions are one row; See all lays every Version out.
 	let allVersions = $state(false);
+	const playbackVersion = $derived(Number(page.url.searchParams.get('version')));
 	const leadVersion = (vs: VersionView[]) => (vs.find((v) => v.main) ?? vs[0])?.id;
 	const gates = $derived<[string, string][]>([
 		['announced', tr('mediafiles.gate.announced')],
@@ -255,7 +257,10 @@
 	// Report a problem: anyone, once the movie has a file; members get it as their only More item.
 	let reportOpen = $state(false);
 	const mayReport = $derived(!!title && files.length > 0);
-	const moreItems = $derived<MenuItem[]>([...(manage ? heroItems : []), ...(mayReport ? [...(manage ? [{ kind: 'separator' as const }] : []), { label: tr('library.title.report'), icon: 'alert' as const, onselect: () => (reportOpen = true) }] : [])]);
+	let actionPages = $state<PluginPageEntry[]>([]);
+	void pluginPages().then((p) => (actionPages = p));
+	const ownItems = $derived<MenuItem[]>([...(manage ? heroItems : []), ...(mayReport ? [...(manage ? [{ kind: 'separator' as const }] : []), { label: tr('library.title.report'), icon: 'alert' as const, onselect: () => (reportOpen = true) }] : [])]);
+	const moreItems = $derived(title ? withPluginActions(ownItems, actionPages, 'movie', title.id) : ownItems);
 	function toLibrary() {
 		const h = document.getElementById('h-library');
 		scrollToStart(h?.closest('section'));
@@ -324,7 +329,7 @@
 				{#if manage}
 					<ActionButton icon="library" label={tr('shows.page.goLibrary')} caption={tr('shows.page.inLibraryCaption')} primary onclick={toLibrary} data-testid="hero-library" />
 					<ActionMenu label={tr('shows.page.moreActions')} caption={tr('shows.page.more')} icon="more" items={moreItems} />
-				{:else if mayReport}
+				{:else if moreItems.length}
 					<ActionMenu label={tr('shows.page.moreActions')} caption={tr('shows.page.more')} icon="more" items={moreItems} />
 				{/if}
 				{#if manage}<WatchLinks titleId={title!.id} />{/if}
@@ -405,7 +410,7 @@
 						{#each title.versions as v (v.id)}
 							{@const s = versionsFlow.slotOf(v)}
 							{@const f = s?.file}
-							<li class="tp-row" data-testid="version" hidden={!allVersions && v.id !== leadVersion(title.versions)}>
+							<li class="tp-row" id={`version-${v.id}`} data-testid="version" hidden={!allVersions && v.id !== leadVersion(title.versions) && v.id !== playbackVersion}>
 								<div class="tp-row-main">
 									<b>{v.label}{v.main ? ` (${tr('shows.versions.mainShort')})` : ''}</b>
 									<span class="xs muted">{tr('library.title.editionAudio', { edition: v.edition || tr('library.title.notSpecified'), languages: v.audio_languages?.join(', ') || tr('shows.versions.any') })}</span>
@@ -429,9 +434,7 @@
 								</div>
 								<div class="tp-row-end">
 									{#if s}<span class="chip {tone(s.state)}">{serverWords(s.state_label)}</span>{/if}
-									{#if !v.main}
-										<Menu label={tr('movies.versions.actionsFor', { label: v.label })} items={[{ label: tr('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => versionsFlow.removeVersion(v) }]} width={220} />
-									{/if}
+									<Menu label={tr('movies.versions.actionsFor', { label: v.label })} items={[...stopItems(title.id, v, { hasFiles: !!f && f.State !== 'missing' }, () => load('title')), ...(v.main ? [] : [{ label: tr('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => versionsFlow.removeVersion(v) }])] as MenuItem[]} width={360} />
 								</div>
 							</li>
 						{/each}

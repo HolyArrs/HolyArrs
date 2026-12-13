@@ -147,6 +147,12 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if opt.Specials != nil {
 		defs.KeepSpecials = *opt.Specials
 	}
+	if opt.UpgradeOverServer {
+		// Only what the server holds is replaced, matched by season and
+		// episode in the aired order servers number by.
+		opt.Seasons, opt.KeepUpToDate = library.SeasonsAll, nil
+		opt.NewSeasons, opt.EpisodeOrder = "none", library.OrderAired
+	}
 	if opt.Seasons == "" {
 		opt.Seasons = defs.SeasonChoice
 	}
@@ -193,19 +199,6 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if h := library.CheckUse(lf, s.DownloadFolders(ctx)); !hands && !h.Usable() {
 		return 0, 0, &library.FolderError{Health: h}
 	}
-	if len(opt.MoreVersions) > 5 {
-		return 0, 0, library.ErrTooManyVersions
-	}
-	for _, mv := range opt.MoreVersions {
-		if _, err := library.CleanLabel(mv.Label); err != nil {
-			return 0, 0, err
-		}
-		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
-			if _, err := library.CheckVersionFolder(ctx, db, mv.LibraryFolderID, "show", s.DownloadFolders(ctx)); err != nil {
-				return 0, 0, err
-			}
-		}
-	}
 	sh, err := s.LookupShow(ctx, id, opt.Source)
 	if err != nil {
 		return 0, 0, err
@@ -236,6 +229,52 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles)
 		if opt.SeasonFolders == "" {
 			opt.SeasonFolders = library.SeasonFoldersOnDisk(opt.Adopt.FolderName, adoptFiles)
+		}
+	}
+	// A nil list takes the server's default copies; an empty one is the
+	// caller's own choice of none.
+	if opt.MoreVersions == nil {
+		c := opt.Copies
+		if c == nil {
+			d, err := library.DefaultCopies(ctx, db, "show")
+			if err != nil {
+				return 0, 0, err
+			}
+			c = &d
+		}
+		main := opt.PickRulesID
+		if main == 0 && lf.DefaultPickRules != nil {
+			main = *lf.DefaultPickRules
+		}
+		mv, fourK, ok, err := library.SecondCopy(ctx, db, "show", *c, main, opt.MainFourK || mostlyFourK(opt.Adopt), opt.MainLabel)
+		if err != nil {
+			return 0, 0, err
+		}
+		if ok {
+			opt.MainFourK, opt.MoreVersions = fourK, []library.VersionInput{mv}
+		}
+	}
+	if len(opt.MoreVersions) > 5 {
+		return 0, 0, library.ErrTooManyVersions
+	}
+	for i, mv := range opt.MoreVersions {
+		if _, err := library.CleanLabel(mv.Label); err != nil {
+			return 0, 0, err
+		}
+		if mv.LibraryFolderID == 0 {
+			mv.LibraryFolderID = library.RulesFolder(ctx, db, mv.PickRulesID, "show")
+			opt.MoreVersions[i] = mv
+		}
+		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
+			if _, err := library.CheckVersionFolder(ctx, db, mv.LibraryFolderID, "show", s.DownloadFolders(ctx)); err != nil {
+				return 0, 0, err
+			}
+		}
+	}
+	var copies map[[2]int]mediafiles.ServerCopy
+	if opt.UpgradeOverServer {
+		if copies, err = mediafiles.ServerCopies(ctx, db, "show", sh.IDs); err != nil {
+			return 0, 0, err
 		}
 	}
 	now := s.Clock()
@@ -340,6 +379,19 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 				}
 			}
 		}
+		if opt.UpgradeOverServer {
+			if err := mediafiles.SetUpgradeOverServer(tx, t.ID); err != nil {
+				return err
+			}
+			var rules mediafiles.PickRules
+			if err := database.Get(ctx, tx, "pick_rules", prID, &rules); err != nil {
+				return err
+			}
+			opt.KeepEpisode = func(season, episode int, _ *time.Time) bool {
+				c, ok := copies[[2]int{season, episode}]
+				return ok && !c.GoodEnough(t, rules.Body)
+			}
+		}
 		if keep && opt.KeepEpisode != nil {
 			if err := narrowEpisodesTx(ctx, tx, t.ID, opt.KeepEpisode, by); err != nil {
 				return err
@@ -438,7 +490,7 @@ func countWanted(ctx context.Context, db database.Querier, titleID int64) int {
 // SetSeason switches Keep up to date for one season and all its episodes.
 func (s *Service) SetSeason(ctx context.Context, titleID int64, number int, keep bool, by domain.Actor) error {
 	var t mediafiles.Title
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &titleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
 			return err
 		}
@@ -457,7 +509,7 @@ func (s *Service) SetSeason(ctx context.Context, titleID int64, number int, keep
 		}
 		_, err := tx.Exec("UPDATE items SET keep_up_to_date = ?, updated_at = ?, updated_by = ? WHERE part_id = ?", keep, ts, who, partID)
 		return err
-	})
+	}))
 	if err != nil {
 		return err
 	}
@@ -502,7 +554,7 @@ func keepHaveTx(tx *sql.Tx, titleID, versionID int64, only bool, ts, who string)
 // It is the old apps' season pass choice "existing".
 func (s *Service) KeepOnlyHave(ctx context.Context, titleID int64, by domain.Actor) error {
 	var t mediafiles.Title
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &titleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
 			return err
 		}
@@ -510,7 +562,7 @@ func (s *Service) KeepOnlyHave(ctx context.Context, titleID int64, by domain.Act
 			return library.ErrNotShow
 		}
 		return keepHaveTx(tx, titleID, 0, true, database.FormatTime(s.Clock()), library.ActorText(by))
-	})
+	}))
 	if err != nil {
 		return err
 	}
@@ -528,7 +580,7 @@ func (s *Service) KeepEpisodes(ctx context.Context, titleID int64, number int, e
 		return nil
 	}
 	var t mediafiles.Title
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &titleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
 			return err
 		}
@@ -558,7 +610,7 @@ func (s *Service) KeepEpisodes(ctx context.Context, titleID int64, number int, e
 		_, err := tx.Exec("UPDATE items SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE part_id = ? AND kind = 'episode' AND json_extract(numbers, '$.episode') IN ("+
 			strings.TrimSuffix(strings.Repeat("?,", len(episodes)), ",")+")", args...)
 		return err
-	})
+	}))
 	if err != nil {
 		return err
 	}
@@ -573,7 +625,7 @@ func (s *Service) KeepEpisodes(ctx context.Context, titleID int64, number int, e
 // to date, and seasons found later are wanted.
 func (s *Service) KeepFuture(ctx context.Context, titleID int64, by domain.Actor) error {
 	var t mediafiles.Title
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &titleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
 			return err
 		}
@@ -595,7 +647,7 @@ func (s *Service) KeepFuture(ctx context.Context, titleID int64, by domain.Actor
 		_, err := tx.Exec(`UPDATE parts SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE title_id = ? AND kind = 'season' AND number > 0 AND keep_up_to_date = 0
 			AND id IN (SELECT part_id FROM items WHERE title_id = ? AND kind = 'episode' AND `+ahead+`)`, ts, who, titleID, titleID, ts)
 		return err
-	})
+	}))
 	if err != nil {
 		return err
 	}
@@ -607,7 +659,7 @@ func (s *Service) KeepFuture(ctx context.Context, titleID int64, by domain.Actor
 // SetEpisode switches Keep up to date for one episode.
 func (s *Service) SetEpisode(ctx context.Context, itemID int64, keep bool, by domain.Actor) (mediafiles.Item, error) {
 	var it mediafiles.Item
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &it.TitleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "items", itemID, &it); err != nil {
 			return err
 		}
@@ -616,7 +668,7 @@ func (s *Service) SetEpisode(ctx context.Context, itemID int64, keep bool, by do
 		}
 		it.KeepUpToDate = keep
 		return database.Update(tx, "items", &it, by)
-	})
+	}))
 	if err != nil {
 		return it, err
 	}
@@ -639,7 +691,7 @@ func (s *Service) SetEpisodeInVersion(ctx context.Context, itemID, versionID int
 	var it mediafiles.Item
 	var sl mediafiles.Slot
 	var v mediafiles.Version
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, recheckAfter(ctx, &it.TitleID, by, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "items", itemID, &it); err != nil {
 			return err
 		}
@@ -659,7 +711,7 @@ func (s *Service) SetEpisodeInVersion(ctx context.Context, itemID, versionID int
 		sl = slots[0]
 		sl.KeepUpToDate = keep
 		return database.Update(tx, "slots", &sl, by)
-	})
+	}))
 	if err != nil {
 		return it, sl, v, err
 	}

@@ -114,7 +114,7 @@
 
 <style>
 	.bar-menu { display: contents; }
-	.select-bar { position: sticky; bottom: 16px; z-index: 20; container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r-panel); background: color-mix(in srgb, var(--sheet-a) 90%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 6%), 0 8px 28px rgb(0 0 0 / 25%); }
+	.select-bar { position: sticky; bottom: 16px; z-index: 20; container-type: inline-size; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 6px; margin-top: 8px; padding: 10px 12px; border-radius: var(--r-panel); background: color-mix(in srgb, var(--sheet-a) 90%, transparent); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); box-shadow: var(--shadow-card), inset 0 1px 0 rgb(255 255 255 / 6%), 0 8px 28px color-mix(in srgb, var(--shade, #000) 25%, transparent); }
 	/* Narrow: the bar's buttons fold to their icons (Remove keeps its word), the toolbar's own trick. */
 	@container (max-width: 1000px) {
 		.select-bar :global(.ui-btn.secondary > span), .select-bar :global(.trigger.button > span), .select-bar :global(.trigger.button > svg:last-child) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
@@ -131,7 +131,7 @@
 	.bar-gap { flex: 1 1 auto; }
 	/* Phone action sheet: 48px rows, icons in one column, headings lined up with the labels. */
 	.acts { display: flex; flex-direction: column; margin-inline: -10px; }
-	.act { display: flex; align-items: center; gap: 14px; min-height: 48px; padding-inline: 10px; border-radius: 12px; color: var(--text); font: var(--t-body); text-align: start; }
+	.act { display: flex; align-items: center; gap: 14px; min-height: 48px; padding-inline: 10px; border-radius: var(--r-card); color: var(--text); font: var(--t-body); text-align: start; }
 	.act:active:not(:disabled) { background: var(--surface-3); }
 	.act:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
 	.act:disabled { opacity: var(--disabled-opacity); }
@@ -140,7 +140,7 @@
 	.lbl { flex: 1; min-width: 0; padding-block: 12px; overflow-wrap: break-word; }
 	.sep { height: 1px; margin: 6px 10px; background: var(--line); }
 	.picks { display: flex; flex-wrap: wrap; gap: 8px; padding: 6px 10px 8px 48px; }
-	.pick { max-width: 100%; min-height: 44px; padding: 10px 16px; overflow-wrap: anywhere; text-align: start; border-radius: 999px; background: var(--surface-3); color: var(--text); font: var(--t-callout); font-weight: 600; }
+	.pick { max-width: 100%; min-height: 44px; padding: 10px 16px; overflow-wrap: anywhere; text-align: start; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text); font: var(--t-callout); font-weight: 600; }
 	.pick:active:not(:disabled) { background: var(--line-strong); }
 	.pick:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--accent); }
 	.pick:disabled { opacity: var(--disabled-opacity); }

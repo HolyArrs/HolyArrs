@@ -1,4 +1,5 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
+import type { HeldBetter } from '#lib/mediafiles/index.ts';
 import { ShowVersions } from '#lib/shows/index.ts';
 import { airedEpisodes, keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
@@ -25,6 +26,9 @@ export function createOwnedTitle() {
 		let owned = $state<TitleView | null>(null);
 		let ownedEvents = $state<EventRecord[]>([]);
 		let ownedFor = 0;
+		// Held Releases that would replace a file, and their sheet.
+		let held = $state<HeldBetter[]>([]);
+		let heldOpen = $state(false);
 		// Bumped when files were matched, undone, rescanned or renamed: changes the season counts may not show (a replaced file, a new name).
 		let episodesRev = $state(0);
 		async function loadOwned(id: number, filesChanged = false) {
@@ -36,6 +40,10 @@ export function createOwnedTitle() {
 				// Same tick as the new record, so the Library tab reloads each season once.
 				if (filesChanged) episodesRev++;
 				ownedEvents = (await events).events ?? [];
+				const better = manage && (owned.kind === 'movie' || owned.kind === 'show') ? await api.get<{ held?: HeldBetter[] }>(`/titles/${id}/held-better`).catch(() => null) : { held: [] };
+				// A failed ask keeps the button of the same title only.
+				if (better) held = better.held ?? [];
+				else if (held.some((h) => h.release.title_id !== id)) held = [];
 				ownedFailed = false;
 			} catch {
 				// A failed live refresh keeps what is shown; a first load says so, with Retry.
@@ -88,7 +96,7 @@ export function createOwnedTitle() {
 		}
 		let busyAction = $state('');
 		const ownFiles = $derived((owned?.slots ?? []).filter((x) => x.file));
-		const ownBadges = $derived(qualityBadges(ownFiles.map((x) => x.file)));
+		const ownBadges = $derived(qualityBadges(owned?.show_files ?? ownFiles.map((x) => x.file)));
 		const ownDownload = $derived((owned?.slots ?? []).find((x) => x.download?.active || x.state === 'downloading' || x.state === 'importing'));
 		const ownFailed = $derived((owned?.slots ?? []).some((x) => x.state === 'failed') || (owned?.show?.failed ?? 0) > 0);
 		// One state for the hero button and the status line: have, downloading, failed, missing.
@@ -186,7 +194,11 @@ export function createOwnedTitle() {
 					if (dlID && owned?.slots.some((s) => s.active_download_id === dlID)) reloadOwned();
 				}),
 				live.on('event', (x) => {
-					if ((x as { TitleID?: number | null })?.TitleID === id) reloadOwned();
+					const e = x as { TitleID?: number | null; Kind?: string };
+					if (e?.TitleID !== id) return;
+					// A subtitle changes an episode's details, so the season lists load again.
+					if (e.Kind?.startsWith('subtitle_')) episodesRev++;
+					reloadOwned();
 				}),
 				live.on('resync', reloadOwned)
 			];
@@ -231,6 +243,15 @@ export function createOwnedTitle() {
 		},
 		set ownTab(v) {
 			ownTab = v;
+		},
+		get held() {
+			return owned && held.every((h) => h.release.title_id === owned?.id) ? held : [];
+		},
+		get heldOpen() {
+			return heldOpen;
+		},
+		set heldOpen(v) {
+			heldOpen = v;
 		},
 		get pickOpen() {
 			return pickOpen;

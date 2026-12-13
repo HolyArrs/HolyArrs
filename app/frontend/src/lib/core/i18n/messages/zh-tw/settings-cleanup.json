@@ -1,5 +1,0 @@
-{
-	"settings.cleanup.noLibraries": "還沒有媒體庫",
-	"settings.cleanup.noLibrariesText": "請先新增一個媒體庫，然後設定要清理哪些內容的規則。",
-	"settings.cleanup.addLibrary": "新增媒體庫"
-}

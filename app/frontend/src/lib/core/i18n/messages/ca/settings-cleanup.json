@@ -1,5 +1,0 @@
-{
-	"settings.cleanup.noLibraries": "Encara no hi ha biblioteques",
-	"settings.cleanup.noLibrariesText": "Afegeix primer una biblioteca i després defineix regles del que cal netejar.",
-	"settings.cleanup.addLibrary": "Afegeix una biblioteca"
-}

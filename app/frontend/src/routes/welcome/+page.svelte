@@ -13,7 +13,8 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Confirm from '#lib/ui/Confirm.svelte';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
-	import { ConnectBridge } from '#lib/sources/index.ts';
+	import { partOff } from '#lib/mediafiles/index.ts';
+	import { ConnectBridge, SuggestedSites } from '#lib/sources/index.ts';
 	import MoveFlow from '../settings/move/+page.svelte';
 	import { refreshParts } from '#lib/mediafiles/index.ts';
 	import { applyParts } from '#lib/setup/index.ts';
@@ -477,6 +478,7 @@
 				<div class="source"><ConnectBridge onchange={finish.loadBridges} compact kind={tools.srcOpen} imported={tools.srcOpen === 'prowlarr' && sourcesStep.viaProwlarr ? { address: sourcesStep.prowlarrAddr, n: sourcesStep.sources, names: sourcesStep.prowlarrNames, from: (['radarr', 'sonarr', 'lidarr'] as const).filter((k) => (bring.reads[k] ?? []).length).map((k) => appName(k)) } : undefined} /></div>
 			{:else}
 				<BringApps {appName} view="rows" rows={tools.sourceRows} {bring} {busy} />
+				{#if !bring.importBusy && !bring.didImport && !sourcesStep.viaProwlarr && !partOff('sources')}<SuggestedSites compact onadded={sourcesStep.loadSources} />{/if}
 			{/if}
 			{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 			<div class="acts">
@@ -580,7 +582,7 @@
 	.sheet.glass {
 		--pad: clamp(22px, 4vw, 34px);
 		padding: var(--pad);
-		border-radius: 28px;
+		border-radius: calc(28px * var(--radius-scale, 1));
 		background: rgb(14 14 18 / 0.46);
 		-webkit-backdrop-filter: blur(40px) saturate(1.7) brightness(0.72);
 		backdrop-filter: blur(40px) saturate(1.7) brightness(0.72);
@@ -623,7 +625,7 @@
 	.sheet > :global(.card) {
 		position: relative;
 		border: 0;
-		border-radius: 24px;
+		border-radius: calc(24px * var(--radius-scale, 1));
 		background: var(--surface-1);
 		box-shadow: var(--shadow-card), 0 0 0 1px var(--line);
 		padding: clamp(18px, 4vw, 28px);
@@ -667,7 +669,7 @@
 	.head h1:focus { outline: none; }
 	/* Done with steps left: each one a row that opens its Settings page. */
 	.todo { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
-	.todo a, .todo-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: 14px; background: var(--surface-2); border: 1px solid var(--line); color: var(--text); font: 600 15px/1.2 var(--font-ui); text-decoration: none; }
+	.todo a, .todo-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 48px; padding: 0 16px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); border: 1px solid var(--line); color: var(--text); font: 600 15px/1.2 var(--font-ui); text-decoration: none; }
 	@media (hover: hover) { .todo a:hover { border-color: var(--line-strong); } }
 	.todo a:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.todo :global(svg) { color: var(--text-muted); }

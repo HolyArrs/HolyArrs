@@ -123,7 +123,7 @@ func (m *Manager) adoptTorrent(ctx context.Context, dr domain.Downloader, hash s
 		return false // asked again on a later pass
 	}
 	now := m.now()
-	d := domain.Download{DownloaderID: dr.ID, ExternalID: hash, State: "finished", Progress: 1, SavePath: j.SavePath,
+	d := domain.Download{DownloaderID: dr.ID, Category: j.Category, ExternalID: hash, State: "finished", Progress: 1, SavePath: j.SavePath,
 		StartedBy: domain.System, StartedAt: &now, FinishedAt: &now, ProgressAt: &now}
 	if d.SavePath == "" {
 		d.SavePath = m.SavePath

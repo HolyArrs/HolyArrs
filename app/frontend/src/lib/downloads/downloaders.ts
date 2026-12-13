@@ -4,7 +4,7 @@ import type { DownloadRow, Decision } from '../core/types.ts';
 import type { Tone } from '../core/format.ts';
 
 export interface DownloaderHealth {
-	state: 'working' | 'paused' | 'resting' | 'not_answering' | 'sign_in_refused';
+	state: 'working' | 'paused' | 'resting' | 'stalled' | 'not_answering' | 'sign_in_refused';
 	label: string;
 	text: string;
 }
@@ -86,6 +86,7 @@ export interface DownloaderSettings {
 	stalled_after_hours: number;
 	stalled_act_hours: number;
 	remove_failed: boolean;
+	remove_stalled?: boolean;
 	fail_dangerous: boolean;
 	replace_vanished: boolean;
 	grab_spacing_seconds: number;
@@ -208,6 +209,7 @@ const stateKeys: Record<DownloaderHealth['state'], string> = {
 	working: 'settings.downloaders.state.working',
 	paused: 'settings.downloaders.state.paused',
 	resting: 'settings.downloaders.state.resting',
+	stalled: 'downloads.hk.stalled',
 	not_answering: 'settings.downloaders.state.notAnswering',
 	sign_in_refused: 'settings.downloaders.state.signInRefused'
 };
@@ -222,7 +224,7 @@ export function healthLabel(h: Pick<DownloaderHealth, 'state' | 'label'>): strin
 export function healthTone(state: DownloaderHealth['state']): Tone {
 	if (state === 'working') return 'ok';
 	if (state === 'paused') return 'idle';
-	if (state === 'resting') return 'wait';
+	if (state === 'resting' || state === 'stalled') return 'wait';
 	return 'fail';
 }
 

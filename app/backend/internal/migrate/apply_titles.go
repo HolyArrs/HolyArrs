@@ -78,7 +78,8 @@ func (r *run) title(it Item) (string, string) {
 				if r.linkEmpty(id, vid, lfID, t) {
 					placedNote := placedWords(r.placeByOldEpisodes(id, lfID, t, true))
 					_ = r.recordQualities(id, t)
-					d := "uses the folder " + dir + " where it is" + placedNote
+					d := "uses the folder " + dir + " where it is"
+					d += placedNote
 					if t.FourK != nil {
 						if _, fourK := r.copyVersions(id, t); fourK == 0 {
 							d += "; add its 4K copy on the title page"
@@ -254,6 +255,7 @@ func (r *run) title(it Item) (string, string) {
 				c.File = mainCopyFile(lib, t)
 			}
 		}
+		c.NoSecondCopy = t.FourK != nil
 		err = r.withShowIDs(t, func(sid, o string) error {
 			if t.Kind != "movie" {
 				// Found only by the old app's TMDB id under another name: its
@@ -343,7 +345,7 @@ func (r *run) title(it Item) (string, string) {
 			}
 		}
 		if pr != 0 {
-			_, err := tx.Exec("UPDATE versions SET pick_rules_id = ? WHERE title_id = ?", pr, id)
+			_, err := tx.Exec("UPDATE versions SET pick_rules_id = ? WHERE title_id = ? AND is_main = 1", pr, id)
 			return err
 		}
 		return nil
@@ -428,6 +430,11 @@ func (r *run) title(it Item) (string, string) {
 // addNoFiles adds a title whose folder is not on disk the way a request
 // adds one: its ids, its folder name from the old app, and no files.
 func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, error) {
+	// The move brings its own 4K copy; no default one beside it.
+	var more []library.VersionInput
+	if t.FourK != nil {
+		more = []library.VersionInput{}
+	}
 	switch t.Kind {
 	case "movie":
 		if r.m.Library.Metadata == nil {
@@ -438,11 +445,11 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 		if err != nil {
 			return 0, fmt.Errorf("TMDB %s: %w", tmdb, err)
 		}
-		id, _, err := r.m.Library.Add(r.ctx, m, library.AddOptions{LibraryFolderID: lfID, WhyAdded: "import",
+		id, _, err := r.m.Library.Add(r.ctx, m, library.AddOptions{MoreVersions: more, LibraryFolderID: lfID, WhyAdded: "import",
 			ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays, Adopt: &library.Adoption{FolderName: t.Folder}}, r.by)
 		return id, err
 	case "show":
-		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{LibraryFolderID: lfID, WhyAdded: "import",
+		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{MoreVersions: more, LibraryFolderID: lfID, WhyAdded: "import", Source: r.importSource(t.ID, ""),
 			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, Seasons: library.SeasonsAll, SeasonsDiffer: seasonsDiffer,
 			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons, SeasonFolders: t.SeasonFolders}, r.by)
 		return id, err

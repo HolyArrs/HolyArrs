@@ -39,7 +39,7 @@
 		<h3>{t('plugins.ownPages')}</h3>
 		{#each pages as p (p.id)}
 			<div class="row">
-				<Button variant="secondary" icon="arrowUpRight" href={to(`/plugins/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`)}>{p.title}</Button>
+				<Button variant="secondary" icon="arrowUpRight" href={to(`/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`)}>{p.title}</Button>
 				<select class="input" aria-label={t('plugins.pageWho', { title: p.title })} value={pageAudience(p)} onchange={(e) => void choose(p, e.currentTarget.value as PageAudience)} data-testid="plugin-page-who">
 					{#each choices as c (c)}<option value={c}>{words[c]}</option>{/each}
 				</select>

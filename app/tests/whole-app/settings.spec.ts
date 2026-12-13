@@ -113,7 +113,7 @@ test('search by another word, and the keyboard reaches the result', async () => 
 	await expect(page.getByTestId('setting-result').first()).toBeFocused();
 	await page.keyboard.press('Enter');
 	await expect(page).toHaveURL(/\/settings\/appearance#theme$/);
-	await expect(page.getByRole('radiogroup', { name: 'Theme' })).toBeVisible();
+	await expect(page.getByRole('radiogroup', { name: 'Built in' })).toBeVisible();
 	await page.goto('/settings');
 	await page.getByTestId('search-box').fill('zebra crossing');
 	await expect(page.getByText('No matching settings')).toBeVisible();
@@ -173,7 +173,7 @@ test('Approvals lists the owner with their own switch, on by default, and saves 
 	await page.goto('/settings/requests');
 	const card = page.locator('#approvals');
 	await expect(card.getByText('Approve requests automatically')).toBeVisible();
-	await expect(card.getByText('When off, their requests wait for you. Plex watchlist titles follow the same switch.')).toBeVisible();
+	await expect(card.getByText('Off = those requests wait for you. Music follows Movies. Plex watchlist titles follow the same switches.')).toBeVisible();
 	const owner = card.getByRole('checkbox').first();
 	await expect(owner).toBeChecked();
 	await owner.uncheck();

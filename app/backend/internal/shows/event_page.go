@@ -30,7 +30,8 @@ type pageTitle struct {
 	name, kind   string
 	tmdb, source string // the title's TMDB id and where its details come from
 	versions     int
-	custom       bool // the user gave their own title, shown in every language
+	custom       bool   // the user gave their own title, shown in every language
+	original     string // the English name, set when name shows another language
 }
 
 type pageSlot struct {
@@ -218,6 +219,14 @@ func (p *EventPage) TitleName(e domain.Event) string {
 		return ""
 	}
 	return p.titles[*e.TitleID].name
+}
+
+// TitleOriginal is the English name of a title shown in another language, "" otherwise.
+func (p *EventPage) TitleOriginal(e domain.Event) string {
+	if e.TitleID == nil {
+		return ""
+	}
+	return p.titles[*e.TitleID].original
 }
 
 // Episode names the episodes a show Event is about, as the Downloads

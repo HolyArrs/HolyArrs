@@ -32,8 +32,17 @@ Each published version has a `manifest.json`. The release tools build it from `h
 | `support_email`, `support_url` | How people reach the author for help. A listed plugin needs at least one; the URL must be https. The Plugins page shows them under Contact |
 | `size` | Size of the plugin file in bytes for that CPU type. Added by the release tools |
 | `download_types` | Optional. Download types the plugin brings itself, beyond torrent and usenet, such as `["soulseek"]`. Up to 4, each 2 to 31 lowercase letters, digits and dashes, starting with a letter. See [Own download types](#own-download-types) |
+| `themes` | Optional, HolyArrs 1.4.0 or newer. Theme files the plugin brings, such as `["themes/sunset.json"]`. See [Themes](#themes) |
 
 The Plugins page shows these lists to the owner before install. Installing approves the websites and events; each folder gets a real folder only once the owner picks one. An update that asks for more (a new website, event or folder, or `read_write` where `read` was approved) is installed but held until the owner approves it. An update that asks for less starts at once.
+
+### Themes
+
+A plugin can bring up to 10 themes. List them in `themes`; each path is `themes/<name>.json` (lowercase letters, digits, `-` and `_`) and the file is published next to `manifest.json` in the same version folder. For a developer-folder plugin, put the files in a `themes` folder beside `holyarrs-plugin.json`.
+
+Each file is a normal theme file, the same format people import in Settings > Appearance, checked the same way when the plugin installs or updates: unknown keys are dropped, colours are checked and text is nudged until it reads well. A file over 8 KB, one that is not a theme, a path of another shape, an id that a built-in theme uses or that the plugin already used, and anything past the tenth is skipped. The owner sees a plain warning for each skipped file when they open the plugin; the install itself never fails because of a theme.
+
+Good themes show under **From plugins** on the Add-ons page, Themes tab, and in Settings > Appearance, with the plugin's name. They are read-only. While the plugin is stopped, or once it is removed, its themes are gone, and anyone using one gets the server's default theme.
 
 ### What a plugin gets
 
@@ -288,6 +297,24 @@ A watch history pass that comes back empty, or with under half the rows the last
 ## Plugin pages
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.
+
+You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
+
+```json
+[
+  {"id": "gallery", "title": "Gallery", "file": "index.html"},
+  {"id": "pick-poster", "title": "Choose poster", "file": "pick.html", "on_titles": ["movie", "show"]}
+]
+```
+
+### An action on a title
+
+Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's name under it (its id if the manifest has no name). Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
+
+- Only people who may open the page see the entry: the owner, plus whoever the owner chose for that page.
+- The same page can still be opened without a title, so handle a missing `title_id`.
+- Treat `title_id` as a hint from the address bar: your calls are still held to your permissions.
+- HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it.
 
 A page can send you to one of HolyArrs' own pages, for example the album it is talking about:
 

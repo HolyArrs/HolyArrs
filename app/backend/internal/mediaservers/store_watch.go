@@ -55,7 +55,7 @@ func SetWatchHistory(ctx context.Context, s *database.Store, on bool, by domain.
 		}
 		var read []string
 		if err := database.EachSetting(ctx, tx, watchGroup, func(k, _ string) {
-			if strings.HasPrefix(k, watchReadKey) {
+			if strings.HasPrefix(k, watchReadKey) || strings.HasPrefix(k, watchMarkKey) {
 				read = append(read, k)
 			}
 		}); err != nil {
@@ -87,30 +87,61 @@ func replaceWatchState(ctx context.Context, s *database.Store, serverID int64, r
 		if !WatchHistoryOn(ctx, tx) {
 			return nil
 		}
-		if _, err := tx.Exec("DELETE FROM watch_state WHERE media_server_id = ?", serverID); err != nil {
-			return err
-		}
-		st, err := tx.Prepare(`INSERT INTO watch_state(media_server_id, account_key, account_name, title_id, kind, season, episode, plays, last_watched_at, read_at)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-		if err != nil {
-			return err
-		}
-		defer st.Close()
-		readAt := database.FormatTime(at)
-		if err := database.PutSetting(tx, watchGroup, watchReadKey+strconv.FormatInt(serverID, 10), readAt, domain.System, at); err != nil {
-			return err
-		}
-		for _, r := range rows {
-			var last any
-			if r.last != nil {
-				last = database.FormatTime(*r.last)
-			}
-			if _, err := st.Exec(serverID, r.account, r.name, r.title, r.kind, r.season, r.episode, r.plays, last, readAt); err != nil {
-				return err
-			}
-		}
-		return nil
+		return replaceWatchRows(tx, serverID, rows, at)
 	})
+}
+
+// replaceWatchRows swaps one server's rows in tx.
+func replaceWatchRows(tx *sql.Tx, serverID int64, rows []watchRow, at time.Time) error {
+	if _, err := tx.Exec("DELETE FROM watch_state WHERE media_server_id = ?", serverID); err != nil {
+		return err
+	}
+	return addWatchRows(tx, serverID, rows, at)
+}
+
+// addWatchRows adds plays to one server's rows and notes the read.
+func addWatchRows(tx *sql.Tx, serverID int64, rows []watchRow, at time.Time) error {
+	readAt := database.FormatTime(at)
+	if err := database.PutSetting(tx, watchGroup, watchReadKey+strconv.FormatInt(serverID, 10), readAt, domain.System, at); err != nil {
+		return err
+	}
+	st, err := tx.Prepare(`INSERT INTO watch_state(media_server_id, account_key, account_name, title_id, kind, season, episode, plays, last_watched_at, read_at)
+		VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+		ON CONFLICT(media_server_id, account_key, title_id, season, episode) DO UPDATE SET plays = plays + excluded.plays,
+		account_name = excluded.account_name, read_at = excluded.read_at,
+		last_watched_at = nullif(max(coalesce(last_watched_at, ''), coalesce(excluded.last_watched_at, '')), '')`)
+	if err != nil {
+		return err
+	}
+	defer st.Close()
+	for _, r := range rows {
+		var last any
+		if r.last != nil {
+			last = database.FormatTime(*r.last)
+		}
+		if _, err := st.Exec(serverID, r.account, r.name, r.title, r.kind, r.season, r.episode, r.plays, last, readAt); err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+// watchedOfTitle are a show's episodes anyone watched on one server.
+func watchedOfTitle(ctx context.Context, q database.Lister, server, title int64) ([][2]int, error) {
+	rows, err := q.QueryContext(ctx, "SELECT season, episode FROM watch_state WHERE media_server_id = ? AND title_id = ? AND kind = 'episode'", server, title)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out [][2]int
+	for rows.Next() {
+		var n [2]int
+		if err := rows.Scan(&n[0], &n[1]); err != nil {
+			return nil, err
+		}
+		out = append(out, n)
+	}
+	return out, rows.Err()
 }
 
 // watchRowCount is how many rows one server's last kept pass left.
@@ -255,7 +286,7 @@ func WatchedByAnyone(ctx context.Context, q watchReader) (AnyoneWatched, error) 
 	if !out.Enabled {
 		return out, nil
 	}
-	rows, err := q.QueryContext(ctx, "SELECT title_id FROM watch_state UNION SELECT title_id FROM trakt_watch_state WHERE user_id = ? ORDER BY title_id", traktOwner(ctx, q))
+	rows, err := q.QueryContext(ctx, "SELECT title_id FROM watch_state UNION SELECT title_id FROM trakt_watch_state WHERE user_id = ? UNION SELECT title_id FROM watched_local WHERE watched = 1 ORDER BY title_id", traktOwner(ctx, q))
 	if err != nil {
 		return out, err
 	}

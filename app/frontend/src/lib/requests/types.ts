@@ -75,6 +75,15 @@ export interface AskSettings {
 	/** Where approved requests for anime go (0: the same folder as other requests). */
 	anime_library_folder_id: number;
 	show_anime_library_folder_id: number;
+	anime_pick_rules_id: number;
+	show_anime_pick_rules_id: number;
+	// '' follows the Movies and TV defaults.
+	anime_four_k: '' | 'on' | 'off';
+	show_anime_four_k: '' | 'on' | 'off';
+	anime_four_k_library_folder_id: number;
+	show_anime_four_k_library_folder_id: number;
+	anime_four_k_pick_rules_id: number;
+	show_anime_four_k_pick_rules_id: number;
 	/** People may have their Plex watchlist asked for as them. */
 	plex_watchlists?: boolean;
 	plex_watchlists_everyone?: boolean;
@@ -85,6 +94,7 @@ export interface AskSettings {
 	plex_friends?: boolean;
 	/** The owner's own requests, Plex watchlist ones too, are approved straight away. */
 	owner_auto_approve?: boolean;
+	owner_auto_approve_shows?: boolean;
 	/** What people can ask for: the Quality buttons, per kind. Only names and hidden are saved. */
 	qualities?: { movie: QualityLine[]; show: QualityLine[] };
 	/** Let people pick more than one: a line kept as its own copy (4K) on top of the one picked. Off by default. */
@@ -108,6 +118,11 @@ export interface OutsideList {
 	pick_rules_id: number | null;
 	keep_up_to_date: boolean;
 	search_on_add: boolean;
+	/** Make Requests instead of adding to the Library. */
+	make_requests: boolean;
+	four_k: '' | 'on' | 'off';
+	four_k_library_folder_id: number;
+	four_k_pick_rules_id: number;
 	release_gate: string;
 	/** Show lists: which seasons a new show keeps up to date, and new seasons (all, none). */
 	seasons: string;
@@ -133,6 +148,9 @@ export interface NeverAddEntry {
 export interface PersonQualities {
 	movie: string[] | null;
 	show: string[] | null;
+	/** Every request of theirs gets the standard and the 4K copy. */
+	movie_both?: boolean;
+	show_both?: boolean;
 }
 
 /** One person's row of weekly limits, their quality choice and their folders, as the person editor reads it. */

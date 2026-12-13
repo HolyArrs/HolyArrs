@@ -44,6 +44,7 @@ export interface NavInput {
 	kid?: boolean;
 	/** Something in Settings needs a fix (only known to people who change settings). */
 	settingsAttention?: boolean;
+	playbackEnabled?: boolean;
 	/** Pages running plugins add (owner only, like the Plugins page). */
 }
 
@@ -106,7 +107,8 @@ export function buildNav(input: NavInput): NavSection[] {
 				? [
 						{ href: '/downloads', label: t('frame.nav.downloads'), icon: 'download', need: 'manage_library', also: ['/downloads/decide'], ...downloadsBadge(input) },
 						{ href: '/downloads/history', label: t('frame.nav.history'), icon: 'clock', need: 'manage_library' },
-						{ href: '/downloads/groups', label: t('sources.groups.title'), icon: 'people', need: 'settings' }
+						{ href: '/downloads/groups', label: t('sources.groups.title'), icon: 'people', need: 'settings' },
+						...(input.playbackEnabled ? [{ href: '/activity/playback', label: t('settings.mediaServers.playback.title'), icon: 'play', need: 'owner' } as const] : [])
 					]
 				: []
 		},
@@ -116,7 +118,7 @@ export function buildNav(input: NavInput): NavSection[] {
 			items: input.allowed('manage') || input.allowed('staff')
 				? [
 						{ href: '/health', label: t('frame.nav.status'), icon: 'shield', need: 'manage_library' },
-						{ href: '/plugins', label: t('frame.nav.plugins'), icon: 'grid', need: 'owner' },
+						{ href: '/add-ons', label: t('frame.nav.plugins'), icon: 'grid', need: 'owner' },
 						{ href: '/settings', label: t('frame.nav.settings'), icon: 'settings', need: 'staff', ...(input.settingsAttention && input.allowed('settings') ? { dot: true } : {}) }
 					]
 				: []
@@ -200,7 +202,7 @@ export function writeSidebarPref(storage: Pick<Storage, 'setItem'> | undefined, 
 
 /** Maps a viewport width onto the three shell layouts. */
 export function shellMode(width: number): ShellMode {
-	return width < 768 ? 'phone' : width < 1024 ? 'tablet' : 'desktop';
+	return width < 768 ? 'phone' : width < 1120 ? 'tablet' : 'desktop';
 }
 
 /** Where the logo goes: Home, which every signed-in person may use (members see their own shelves). */
@@ -211,5 +213,5 @@ export function homeHref(): string {
 function downloadsBadge(input: NavInput): Pick<NavItem, 'badge' | 'badgeLabel' | 'ring'> {
 	const a = input.active;
 	if (a && a.count > 0) return { badge: a.count, badgeLabel: t('frame.nav.active', { n: a.count, percent: a.percent }), ring: a.percent };
-	return { badge: input.decisions, badgeLabel: t('frame.nav.decide', { n: input.decisions }) };
+	return { badge: input.decisions, badgeLabel: t(input.decisions === 1 ? 'frame.nav.decideOne' : 'frame.nav.decide', { n: input.decisions }) };
 }

@@ -47,9 +47,25 @@ The owner can have a member link make each person's account on a connected Jelly
 
 Whoever joins with a name and password gets an account on that server with the same name and password, linked to their HolyArrs account so their watched marks show. If that server is also the one people sign in with, **Sign in with Jellyfin** (or Emby) works for them too. When the server has a web address set, their welcome card on the home page offers a button to open it.
 
-If the server already has an account with that name, the person is asked to pick another, and nothing is made. If the server cannot be reached, nothing is made either and the link stays open. People who join with an existing Plex, Jellyfin or Emby account instead get no new account. Deleting someone in HolyArrs leaves their account on the server; remove it there yourself.
+If the server already has an account with that name, the person is asked to pick another, and nothing is made. If the server cannot be reached, nothing is made either and the link stays open. People who join with an existing Plex, Jellyfin or Emby account instead get no new account. Deleting someone in HolyArrs leaves their account on the server unless you choose to [turn it off](#turn-their-access-off-again).
 
 For a child with an age limit, see [Kid accounts](kids.md).
+
+To copy an existing account instead, pick it under **Start with the settings of**. The new account gets its libraries, age limit and playback settings, never admin or delete rights. An administrator account cannot be picked.
+
+### Share Plex libraries
+
+Plex has no accounts to make, so the link shares your libraries with the person's own Plex account.
+
+1. Turn on [sign-in with Plex](sign-in.md) and connect the Plex account that owns the server.
+2. Start a **Member** invite, open **More options** and pick the Plex server under **Make a media server account**.
+3. Untick any libraries you don't want to share. With all of them ticked, the person gets every library the server has when they join.
+
+The person joins with **Plex**. HolyArrs shares the libraries and accepts the share for them. If it can't accept it, the invitation waits in their Plex account. Someone who already has your server keeps their share as it was.
+
+### Turn their access off again
+
+When the owner deletes a person, or revokes or removes a link that made accounts, HolyArrs offers to turn those accounts off too. A Jellyfin or Emby account is disabled and keeps its watch history. A Plex share is ended. Only accounts and shares an invite made are touched. If a server cannot be reached, the person or the ended link stays so you can try again.
 
 ## Roles and permissions
 
@@ -63,7 +79,8 @@ For a child with an age limit, see [Kid accounts](kids.md).
 | --- | --- | --- | --- |
 | Request titles | Make requests | Yes | Yes |
 | Request 4K | Pick the 4K quality when asking | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
-| Requests approved without waiting | Requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
+| Movie requests approved without waiting | Movie and music requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
+| Show requests approved without waiting | Show requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Approve or turn down requests | Decide other people's requests | Yes | No |
 | Run the Library | Search, organise and manage Library work | Yes | No |
 | Change settings | Open and change ordinary settings | No | No |
@@ -77,12 +94,16 @@ Who can grant what:
 
 ## Choose what new people start with
 
-By default a new member can only ask. The owner can change that under **Settings > Users and roles > New people**. Tick any of **Request titles**, **Request 4K**, **Requests approved without waiting** and **4K requests approved without waiting** (that last one needs both **Request 4K** and **Requests approved without waiting**), then select **Save**.
+By default a new member can only ask. The owner can change that under **Settings > Users and roles > New people**. Tick any of **Request titles**, **Request 4K**, **Movie requests approved without waiting**, **Show requests approved without waiting** and **4K requests approved without waiting** (that last one needs **Request 4K** and at least one of the other two), then select **Save**.
 
 The list applies to everyone made from then on:
 
 - People who join by signing in with Plex, Jellyfin or Emby, single sign-on or trusted proxy sign-in, and people you import from a media server.
 - Invite links that do not pick permissions of their own. The invite form starts with the same ticks, and anything you tick there wins. A link keeps the list from the day it was made, and an admin's link gives only what that admin holds.
+
+### Always get both copies
+
+In the person's editor, under **Qualities**, **Always get both copies** (movies and shows apart) makes each of their requests add the standard copy and the 4K copy. They send one request and pick nothing. It also works for requests made from their Plex watchlist, and it applies even without **Request 4K**, since you decided it for them. It shows once 4K requests are set up under **Settings › Request rules**. The second copy is added when the request is approved.
 
 Without **Request 4K** a person does not see the 4K quality when asking, and HolyArrs refuses a 4K request from them. People who could already ask before **Request 4K** existed were given it on upgrade, so nobody loses 4K; everyone made afterwards starts without it unless you tick it here or on their invite. With **Request 4K** but not **4K requests approved without waiting**, their 4K requests wait for approval.
 

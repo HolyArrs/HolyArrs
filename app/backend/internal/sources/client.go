@@ -517,9 +517,11 @@ type Item struct {
 	Peers          *int
 	// Freeleech: the site said the download does not count against the ratio.
 	Freeleech bool
-	Published time.Time
-	InfoHash  string
-	Files     int
+	// DoubleUpload: the site counts what is uploaded twice.
+	DoubleUpload bool
+	Published    time.Time
+	InfoHash     string
+	Files        int
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's

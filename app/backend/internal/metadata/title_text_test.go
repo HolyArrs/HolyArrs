@@ -6,6 +6,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"path/filepath"
+	"regexp"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -246,15 +247,19 @@ func TestTitleTextApply(t *testing.T) {
 	}
 }
 
-// Every language the app is shown in (a messages folder) has its texts.
+// Every language the app is shown in (its language list) has its texts.
 func TestTextLanguageCoversAppLanguages(t *testing.T) {
-	dirs, err := os.ReadDir(filepath.Join("..", "..", "..", "frontend", "src", "lib", "core", "i18n", "messages"))
+	src, err := os.ReadFile(filepath.Join("..", "..", "..", "frontend", "src", "lib", "core", "i18n", "i18n.svelte.ts"))
 	if err != nil {
 		t.Skip("no app words here:", err)
 	}
-	for _, d := range dirs {
-		if d.IsDir() && appLanguage(d.Name()) != d.Name() {
-			t.Errorf("app language %q has no texts (%q)", d.Name(), appLanguage(d.Name()))
+	codes := regexp.MustCompile(`\{ code: '([a-z0-9-]+)', name: `).FindAllStringSubmatch(string(src), -1)
+	if len(codes) < 2 {
+		t.Fatalf("found %d app languages", len(codes))
+	}
+	for _, c := range codes {
+		if appLanguage(c[1]) != c[1] {
+			t.Errorf("app language %q has no texts (%q)", c[1], appLanguage(c[1]))
 		}
 	}
 }

@@ -1,6 +1,8 @@
 // Home cards, title page sections and pages that running plugins add. A plugin sends plain data;
 // HolyArrs draws it, so no plugin markup or script ever runs in the app's own page.
 import { api } from '#lib/core/api.ts';
+import { to } from '#lib/core/paths.ts';
+import type { MenuItem } from './Menu.svelte';
 
 export interface CardRow {
 	/** A short figure drawn large in front of text, like the Home tiles' numbers. */
@@ -17,11 +19,38 @@ export interface PluginCard {
 }
 export interface PluginPageEntry {
 	plugin: string;
+	/** The plugin's own name; the id when it has none. */
+	plugin_name?: string;
 	id: string;
 	title: string;
+	/** The kinds of title whose menu also offers this page. */
+	on_titles?: TitleKind[];
 	/** Who besides the owner may open it (told to the owner only). */
 	for?: 'admins' | 'everyone';
 	kids?: boolean;
+}
+
+export type TitleKind = 'movie' | 'show';
+
+// The pages offered on one title, as addresses that carry the title along.
+export function titleActions(pages: PluginPageEntry[], kind: TitleKind, titleId: number): { plugin: string; label: string; path: string }[] {
+	return pages
+		.filter((p) => p.on_titles?.includes(kind))
+		.map((p) => ({ plugin: p.plugin_name || p.plugin, label: p.title, path: `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}?title_id=${titleId}&kind=${kind}` }));
+}
+
+// A title menu with the plugins' actions under it, each named with the plugin it comes from.
+export function withPluginActions(items: MenuItem[], pages: PluginPageEntry[], kind: TitleKind, titleId: number): MenuItem[] {
+	const added: MenuItem[] = titleActions(pages, kind, titleId).map((a) => ({ label: a.label, sub: a.plugin, icon: 'plug', href: to(a.path) }));
+	return added.length ? [...items, ...(items.length ? [{ kind: 'separator' as const }] : []), ...added] : items;
+}
+
+// The page file's address with the title it was opened for. Anything but a plain id and kind is dropped.
+export function withTitle(src: string, query: Pick<URLSearchParams, 'get'>): string {
+	const id = query.get('title_id') ?? '';
+	const kind = query.get('kind') ?? '';
+	if (!/^[1-9]\d{0,14}$/.test(id) || (kind !== 'movie' && kind !== 'show')) return src;
+	return `${src}${src.includes('?') ? '&' : '?'}title_id=${id}&kind=${kind}`;
 }
 
 /** The owner's four choices for a page, as one value. */
@@ -134,7 +163,7 @@ export interface OpenCall {
 
 // Pages about titles, downloads, requests and plugin pages only: never settings, accounts, sign-in or the
 // approve screens. No query, hash, dots or escapes, so the path can't climb or carry an instruction.
-const openable = /^\/(?:(?:library|downloads|requests|calendar|explore|popular|search)(?:\/[A-Za-z0-9_-]+)*|(?:title|music|people|plugins)(?:\/[A-Za-z0-9_-]+)+)$/;
+const openable = /^\/(?:(?:library|downloads|requests|calendar|explore|popular|search)(?:\/[A-Za-z0-9_-]+)*|(?:title|music|people|plugins|add-ons)(?:\/[A-Za-z0-9_-]+)+)$/;
 
 /** openCall reads an open message from the page's frame (same rules as bridgeCall: only the frame's own window, origin "null"). */
 export function openCall(e: { source: unknown; origin: string; data: unknown }, frame: unknown): OpenCall | null {

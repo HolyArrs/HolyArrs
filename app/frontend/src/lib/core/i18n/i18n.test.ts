@@ -17,8 +17,7 @@ async function readWords(dir: string): Promise<Words> {
 	const names = (await readdir(dir)).filter((f) => f.endsWith('.json'));
 	return Object.assign({}, ...(await Promise.all(names.map(async (f) => JSON.parse(await readFile(join(dir, f), 'utf8')) as Words))));
 }
-const langs = new Map(await Promise.all((await readdir(messages)).map(async (l) => [l, await readWords(join(messages, l))] as const)));
-const en = langs.get('en') ?? {};
+const en = await readWords(join(messages, 'en'));
 
 async function sourceFiles(dir: string): Promise<string[]> {
 	const found = await Promise.all(
@@ -32,11 +31,6 @@ async function sourceFiles(dir: string): Promise<string[]> {
 }
 const sources = await Promise.all((await sourceFiles(src)).map(async (f) => ({ f, text: await readFile(f, 'utf8') })));
 
-// A line without "{" or "<" can hold no placeholder or marker, so most lines skip the regex.
-const placeholders = (line: string) => (line.includes('{') ? [...line.matchAll(/\{(\w+)\}/g)].map((m) => m[1]).sort().join() : '');
-const markers = (line: string) => (line.includes('<') ? [...line.matchAll(/<\/?(b|strong|em|code|mono|a\d?)>/g)].map((m) => m[0]).sort().join() : '');
-const shape = new Map(Object.entries(en).map(([k, line]) => [k, { holes: placeholders(line), marks: markers(line) }]));
-
 describe('message keys', () => {
 	it('every literal key in the code has an English line', () => {
 		expect(Object.keys(en).length).toBeGreaterThan(0);
@@ -46,31 +40,6 @@ describe('message keys', () => {
 			for (const m of text.matchAll(/<Words\s+key="([^"]+)"/g)) if (!(m[1] in en)) missing.push(`${m[1]} (${f.slice(src.length + 1)})`);
 		}
 		expect(missing).toEqual([]);
-	});
-
-	// A line one language lacks shows in English there, so every line (server lines too) ships in every language.
-	it('every language has every English line', () => {
-		const missing: string[] = [];
-		for (const [l, words] of langs) {
-			if (l === 'en') continue;
-			for (const k of Object.keys(en)) if (typeof words[k] !== 'string') missing.push(`${l}: ${k}`);
-		}
-		expect(missing).toEqual([]);
-	});
-
-	it('other languages only use English keys, with the same placeholders and markers', () => {
-		expect(langs.size).toBeGreaterThan(1);
-		const wrong: string[] = [];
-		for (const [l, words] of langs) {
-			if (l === 'en') continue;
-			for (const [k, line] of Object.entries(words)) {
-				const want = shape.get(k);
-				if (!want) wrong.push(`${l}: ${k} is not an English key`);
-				else if (placeholders(line) !== want.holes) wrong.push(`${l}: ${k} placeholders differ`);
-				else if (markers(line) !== want.marks) wrong.push(`${l}: ${k} markers differ`);
-			}
-		}
-		expect(wrong).toEqual([]);
 	});
 });
 

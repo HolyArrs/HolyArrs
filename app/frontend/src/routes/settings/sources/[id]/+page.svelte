@@ -216,7 +216,7 @@
 		display: inline-block;
 		width: 10px;
 		height: 10px;
-		border-radius: 2px;
+		border-radius: calc(2px * var(--radius-scale, 1));
 		margin: 0 4px 0 8px;
 		vertical-align: middle;
 	}

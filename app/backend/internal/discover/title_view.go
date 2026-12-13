@@ -19,6 +19,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 )
 
 // ViewDeps are the services the views read; field names match api.Server.
@@ -86,6 +87,7 @@ type TitleView struct {
 	// OtherNames are the title's other names (alternative, translated and
 	// original), the ones searches and file matching also use.
 	OtherNames    []string   `json:"other_names,omitempty"`
+	SearchWords   []string   `json:"search_words,omitempty"` // saved by the owner
 	IDs           any        `json:"ids"`
 	KeepUpToDate  bool       `json:"keep_up_to_date"`
 	WhyAdded      string     `json:"why_added"`
@@ -150,6 +152,8 @@ type TitleView struct {
 	// Show holds a show's choices and season summaries (shows only; their
 	// episodes and Slots come from /titles/{id}/episodes, so Slots is empty).
 	Show *shows.Info `json:"show,omitempty"`
+	// ShowFiles are the different qualities among a show's files.
+	ShowFiles []FileQuality `json:"show_files,omitempty"`
 	// Artist holds an artist's choices and counts (artists only; albums,
 	// Pressings and tracks come from /titles/{id}/albums and /albums/{id}).
 	Artist *ArtistInfo `json:"artist,omitempty"`
@@ -185,7 +189,7 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 		GateDriver: t.GateDriver, GateOpensAt: t.GateOpensAt, CinemaDate: t.CinemaDate, DigitalDate: t.DigitalDate,
 		PhysicalDate: t.PhysicalDate, RefreshedAt: t.RefreshedAt, DroppedAt: t.DroppedAt, Artwork: ArtworkLinks(t.Artwork),
 		Backdrop: t.Backdrop, Logo: t.Logo, Genres: nonNil(t.Genres), RuntimeMinutes: t.RuntimeMinutes, Rating: t.Rating, People: nonNil(t.People),
-		AddedAt: t.CreatedAt, Tags: nonNil(t.Tags), Votes: t.Votes, OtherNames: otherNames(t), RottenTomatoes: t.RottenTomatoes, Metacritic: t.Metacritic}
+		AddedAt: t.CreatedAt, Tags: nonNil(t.Tags), Votes: t.Votes, OtherNames: otherNames(t), SearchWords: t.SearchWords, RottenTomatoes: t.RottenTomatoes, Metacritic: t.Metacritic}
 	if t.Score != nil {
 		v.Score = *t.Score
 	}
@@ -269,6 +273,12 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 			}
 		}
 		shows.NameEpisodeGroup(ctx, h.Groups, t, v.Show)
+		// One title's page only; lists don't show quality badges.
+		if batch == nil && showBatchOf(ctx) == nil {
+			if v.ShowFiles, err = showFileQualities(ctx, db, t.ID); err != nil {
+				return v, err
+			}
+		}
 		v.Asks, err = titleAsks()
 		return TrimForViewer(ctx, v), err
 	}
@@ -322,6 +332,7 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 				found = database.Get(ctx, db, "files", *s.FileID, &f) == nil
 			}
 			if found {
+				mediafiles.NameAudio(&f)
 				sv.File = &f
 				if t.Kind == "movie" && f.State == "present" {
 					sv.LengthOff = importer.LengthOff(f.MediaInfo, t.RuntimeMinutes)
@@ -329,6 +340,18 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 			}
 		}
 		v.Slots = append(v.Slots, sv)
+	}
+	// One title's page only; lists don't show subtitle languages.
+	if batch == nil {
+		var files []*mediafiles.File
+		for i := range v.Slots {
+			if f := v.Slots[i].File; f != nil {
+				files = append(files, f)
+			}
+		}
+		if err := subtitles.AddPresent(ctx, db, files...); err != nil {
+			return v, err
+		}
 	}
 	if v.Asks, err = titleAsks(); err != nil {
 		return v, err

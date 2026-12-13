@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Quality steps",
 	"settings.pickRuleEdit.stepsDesc": "Best at the top",
 	"settings.pickRuleEdit.stepsLegend": "Steps HolyArrs may take",
+	"settings.pickRuleEdit.equalAbove": "{step}: same rank as the step above",
+	"settings.pickRuleEdit.equalGroup": "Equal rank: points decide",
 	"settings.pickRuleEdit.goodEnough": "Good enough",
 	"settings.pickRuleEdit.goodEnoughAt": "Good enough at",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs stops looking for a better copy once a file reaches this step.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spanish versions",
 	"settings.pickRuleEdit.spanishVersionsHint": "Pick the Spanish dubs you want: Castilian from Spain or Latino from Latin America. A copy with no version in its name never replaces one you picked. None picked: any.",
 	"settings.pickRuleEdit.spanishCast": "Castilian (Spain)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "New titles on this quality set go here unless you pick a folder.",
+	"settings.pickRuleEdit.usualFolder": "Usual folder"
 }

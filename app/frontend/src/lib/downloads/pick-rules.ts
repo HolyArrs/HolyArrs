@@ -1,5 +1,6 @@
 // Words and checks for the Pick rules editor, kept apart from the pages so they can be tested. The checks mirror the server's so a mistake shows at once; the server still has the last word.
 import { t as say } from '#lib/core/i18n/i18n.svelte.ts';
+import type { PickRulesStep } from '../core/types.ts';
 import type { OwnTrait, PickRulesBody, PickRulesSize, PickRulesUse } from './types.ts';
 
 export type RulesKind = 'movie' | 'show' | 'music';
@@ -548,4 +549,56 @@ export function addBlockedGroup(list: string[] | undefined, raw: string): string
 	const have = list ?? [];
 	if (!g || have.some((x) => x.toLowerCase() === g.toLowerCase())) return have;
 	return [...have, g];
+}
+
+/**
+ * The steps best first, those that rank equal (equal_steps) together at the
+ * place of their best, as the server ranks them.
+ */
+export function stepBlocks(body: PickRulesBody): PickRulesStep[][] {
+	let groups: string[][] = [];
+	for (const g of body.equal_steps ?? []) {
+		const joined = groups.filter((x) => x.some((q) => g.includes(q)));
+		groups = [...groups.filter((x) => !joined.includes(x)), [...g, ...joined.flat()]];
+	}
+	const out: PickRulesStep[][] = [];
+	const seen = new Set<string>();
+	const best = [...body.steps].reverse();
+	for (const s of best) {
+		if (seen.has(s.quality)) continue;
+		const group = groups.find((g) => g.includes(s.quality));
+		const block = group ? best.filter((x) => group.includes(x.quality)) : [s];
+		for (const x of block) seen.add(x.quality);
+		out.push(block);
+	}
+	return out;
+}
+
+function writeBlocks(body: PickRulesBody, blocks: PickRulesStep[][]) {
+	body.steps = blocks.flat().reverse();
+	const groups = blocks.filter((b) => b.length > 1).map((b) => b.map((s) => s.quality).reverse()).reverse();
+	if (groups.length) body.equal_steps = groups;
+	else delete body.equal_steps;
+}
+
+/** Makes a step rank equal to the one shown above it, or ends that. */
+export function toggleEqualAbove(body: PickRulesBody, quality: string) {
+	const blocks = stepBlocks(body);
+	const i = blocks.findIndex((b) => b.some((s) => s.quality === quality));
+	if (i < 0) return;
+	const j = blocks[i].findIndex((s) => s.quality === quality);
+	if (j > 0) blocks.splice(i, 1, blocks[i].slice(0, j), blocks[i].slice(j));
+	else if (i > 0) blocks.splice(i - 1, 2, [...blocks[i - 1], ...blocks[i]]);
+	else return;
+	writeBlocks(body, blocks);
+}
+
+/** Moves a step, with those equal to it, one place up (1, toward best) or down (-1). */
+export function moveStepBlock(body: PickRulesBody, quality: string, by: 1 | -1) {
+	const blocks = stepBlocks(body);
+	const i = blocks.findIndex((b) => b.some((s) => s.quality === quality));
+	const j = i - by;
+	if (i < 0 || j < 0 || j >= blocks.length) return;
+	[blocks[i], blocks[j]] = [blocks[j], blocks[i]];
+	writeBlocks(body, blocks);
 }

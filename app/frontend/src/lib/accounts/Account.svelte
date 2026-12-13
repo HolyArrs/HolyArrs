@@ -12,7 +12,9 @@
 	import AppTokens from './AppTokens.svelte';
 	import PluginLinks from './PluginLinks.svelte';
 	import TraktCard from './TraktCard.svelte';
+	import WetrakrCard from './WetrakrCard.svelte';
 	import SimklCard from './SimklCard.svelte';
+	import CalendarLinkCard from './CalendarLinkCard.svelte';
 	import LanguagePicker from './LanguagePicker.svelte';
 	import LanguageRetry from './LanguageRetry.svelte';
 	import AccountSecurity from './AccountSecurity.svelte';
@@ -580,8 +582,10 @@
 	</SettingsCard>
 {/if}
 
-{#if shows('account')}<TraktCard />
-<SimklCard />{/if}
+{#if shows('account')}<WetrakrCard />
+<TraktCard />
+<SimklCard />
+<CalendarLinkCard />{/if}
 
 {#snippet devicesBody()}<Sessions path="/auth/sessions" first={5} /><AppTokens path="/auth/app-tokens" />{/snippet}
 {#if shows('security')}<SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />{/if}

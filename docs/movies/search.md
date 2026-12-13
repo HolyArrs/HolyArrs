@@ -36,6 +36,16 @@ You should see the movie on **Downloads**. Each release lists its Source, size, 
 A search you start from the movie page skips the wait set in the Pick rules. The reasons say so.
 :::
 
+## Add search words
+
+Some movies are released under a name HolyArrs does not know. Save it once and the automatic searches use it too.
+
+1. Open the movie and go to its **Library** tab.
+2. Next to **Search words**, press **Change**.
+3. Type up to 3, for example the name in another language, and press **Save**.
+
+Releases and files under those words now count as this movie. Each one is one more search on every Source. Shows have the same setting.
+
 ## What HolyArrs does by itself
 
 | When | What happens |

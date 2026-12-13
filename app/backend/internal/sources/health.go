@@ -170,9 +170,7 @@ func logFailedCall(ctx context.Context, s *database.Store, sourceID int64, op st
 	if old, ok := lastLogged.Swap(sourceID, why); ok && old == why {
 		return
 	}
-	var name string
-	_ = s.Read().QueryRowContext(ctx, "SELECT name FROM sources WHERE id = ?", sourceID).Scan(&name)
-	log.Printf("sources: %s: %s failed (%s): %q", name, op, se.Kind, clip(se.Msg, 300))
+	log.Printf("sources: %s: %s failed (%s): %q", SourceName(ctx, s.Read(), sourceID), op, se.Kind, clip(se.Msg, 300))
 }
 
 // Summarise reads the last day of calls for every Source, by id.

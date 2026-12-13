@@ -24,7 +24,7 @@ export interface TitleView {
 	name: string;
 	/** The details source's name; custom_name says name is the user's own title. */
 	provider_name?: string;
-	custom_name?: boolean;
+	custom_name?: boolean; search_words?: string[];
 	year?: number;
 	overview?: string;
 	original_language?: string;
@@ -78,6 +78,8 @@ export interface TitleView {
 	extra_copies?: number;
 	asks?: Ask[];
 	show?: ShowInfo;
+	// The different qualities among a show's files (title page only).
+	show_files?: { Quality?: Record<string, unknown> | null; MediaInfo?: Record<string, unknown> | null }[];
 	artist?: ArtistInfo;
 }
 
@@ -176,6 +178,8 @@ export interface ShowInfo {
 	seasons: SeasonSummary[];
 	episodes: number;
 	missing: number;
+	// Aired episodes with no file, kept up to date or not.
+	gaps?: number;
 	not_out_yet: number;
 	in_library: number;
 	better_wanted: number;
@@ -227,6 +231,10 @@ export interface VersionView {
 	pick_rules_name: string;
 	library_folder_id: number;
 	folder_path: string;
+	/** A pinned Downloader for this Version; missing means automatic selection. */
+	downloader_id?: number;
+	/** This Version's own Downloader category; missing uses the Downloader's. */
+	category?: string;
 	keep_up_to_date: boolean;
 	/** What this Version wants of a show's episodes listed later: follow the episode and the Version, want them, or skip them. */
 	new_episodes: 'follow' | 'want' | 'skip';
@@ -447,6 +455,9 @@ export interface ReleaseView {
 	source_name: string;
 	info_url?: string;
 	freeleech?: boolean;
+	double_upload?: boolean;
+	// Estimated from the size and the runtime, in bits per second.
+	est_bitrate?: number;
 	slot_id?: number;
 	version?: string;
 	title_id?: number;
@@ -534,6 +545,8 @@ export interface EventRecord {
 	// asked_names are the askers' current names by saved id (marked when deleted).
 	asked_names?: string[];
 	title_name?: string;
+	// The English name, when title_name is in another language.
+	title_original?: string;
 	episode?: string;
 	version?: string;
 	artwork?: string;
@@ -547,59 +560,15 @@ export interface EventPage {
 	offset: number;
 }
 
-export interface CalendarEntry {
-	title_id: number;
-	name: string;
-	year?: number;
-	kind: 'cinema' | 'digital' | 'physical' | 'episode' | 'album';
-	date: string;
-	part_id?: number;
-	album?: string;
-	album_type?: string;
-	tracks?: number;
-	have?: number;
-	item_id?: number;
-	season?: number;
-	episode?: number;
-	episode_name?: string;
-	tmdb?: string;
-	air_day?: string;
-	timed?: boolean;
-	runtime?: number;
-	network?: string;
-	state?: string;
-	keep_up_to_date?: boolean;
-	versions?: { label: string; state: string }[];
-	poster?: string;
-	backdrop?: string;
-	still?: string;
-	genres?: string[];
-	directors?: string[];
-	cast?: string[];
-	collection?: string;
-	studio?: string;
-	cinema_date?: string;
-	home_date?: string;
-	length_min?: number;
-	nth?: number;
-	following?: boolean;
-	followers?: CalendarFollower[];
-	followers_hidden?: number;
-}
-
-export interface CalendarFollower {
-	id: number;
-	name: string;
-	avatar?: string;
-	me?: boolean;
-}
-
 export interface PickRulesView {
 	id: number;
 	name: string;
 	kinds: string[];
 	preset: boolean;
 	in_use?: number;
+	/** The Library folders new titles on these rules go to; 0 is none. */
+	movie_folder_id?: number;
+	show_folder_id?: number;
 }
 
 export interface PickRulesStep {
@@ -699,14 +668,7 @@ export interface DownloadRow extends DownloadView {
 	/** A grouped row: every torrent in its group, this one included. */
 	members?: DownloadRow[];
 	// A season pack taken a few episodes at a time: the episodes switched on and how many of the pack's episodes that is.
-	pack?: PackRange;
-}
-
-export interface PackRange {
-	from: number;
-	to: number;
-	taken: number;
-	total: number;
+	pack?: { from: number; to: number; taken: number; total: number };
 }
 
 export interface EpisodeLine {
@@ -800,3 +762,5 @@ export interface LookupShow extends ServerOwned {
 
 // API keys, update check, hides and health checks live in types-system.ts; re-exported here so imports stay the same.
 export type { ApiKey, UpdateInfo, Hide, HealthCheck } from './types-system.ts';
+// Calendar answers live in types-system.ts too.
+export type { CalendarEntry, CalendarFollower } from './types-system.ts';

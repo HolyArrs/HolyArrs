@@ -26,7 +26,7 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	'COMPLETE.BLURAY',
 	// Language names Gestdown is asked by (subtitles/sites/adapters.go langNames): sent to the site, never shown.
 	'Bulgarian', 'Catalan', 'Chinese (Simplified)', 'Chinese (Traditional)', 'Croatian', 'Euskera', 'Galego', 'Portuguese (Brazilian)', 'Romanian', 'Serbian', 'Slovenian',
-	'podnapisi', 'titlovi', 'gestdown', 'yifysubtitles', 'tvsubtitles', 'soustitreseu', 'bsplayer', 'napiprojekt', 'napisy24', 'assrt', 'qBittorrent', 'Jackett', 'subtitles:languages', 'subtitle site ', 'tmdb:{v}', 'mbid:{v}',
+	'podnapisi', 'titlovi', 'gestdown', 'yifysubtitles', 'tvsubtitles', 'soustitreseu', 'supersubtitles', 'bsplayer', 'napiprojekt', 'napisy24', 'assrt', 'qBittorrent', 'Jackett', 'subtitles:languages', 'subtitle site ', 'tmdb:{v}', 'mbid:{v}',
 	// migrate past_history.go: the old app's column names, never shown.
 	'movieid', 'seriesid',
 	// The bulk Library routes' size limits: the Library page never sends past them.
@@ -180,6 +180,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'leave at least one quality this person can pick for movies and one for shows': 'requests',
 	'that quality cannot be asked for': 'requests', 'someone already asked for this movie in that quality; decide their ask instead': 'requests',
 	'The quality you picked was not used: this title already has that copy.': 'requests',
+	'The request was approved, but the other copy could not be added. Add it from the title\'s page.': 'requests',
 	// accounts hosts.go hostRefusedMsg: the name and the env name are joined in.
 	"Saving is blocked because HolyArrs doesn't know the name {host}. Open HolyArrs at its local address and add this name under Settings › Sign-in › Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.": 'accounts',
 	// sources ask_sources.go folderTagsNote: a search that passed over its Library folder's tags.
@@ -239,6 +240,40 @@ for (const line of ['the server did not answer', 'the server is on the local net
 	handLines[line] = 'mediaservers';
 // mediaservers plugin_server.go: a media server served by a plugin that is stopped, and a watch history read that looked broken (markError).
 for (const line of ['plugin not running', 'the plugin gave {n} watch history rows, down from {had}; the old ones are kept']) handLines[line] = 'mediaservers';
+// downloads Covers: the short line naming what a season or album download holds.
+for (const line of ['{name}-E{episode}, {n} episodes', '{names} ({n} episodes)', '{n} tracks', '{count} discs, {n} tracks']) handLines[line] = 'downloads';
+// suggest fresh.go: a card's strip whose words are put together at run time.
+for (const line of ['Coming {day}', 'Premieres {date}', 'Season {season} coming', '70s', '80s', '90s', '2000s', '2010s', '90s family']) handLines[line] = 'suggest';
+// mediafiles judge_steps.go and sources copy_choices.go: a Release's audio language reasons; {language} is the English
+// name LanguageName gives, which server-words.ts shows in the picked language.
+for (const line of ['{language} is wanted', '{language} is the original language', 'language {language} not wanted',
+	'no language in the name; assumed the original language, {language}, not wanted', 'no language in the name; assumed the original language',
+	'dual or multi audio with no language named; audio languages get checked at import', 'also has the original language',
+	'dual or multi audio with no language named; no wanted language confirmed',
+	'Release names do not show {language} audio; inspected media decides at import', 'MULTI or DUAL may hold {language} audio; inspected media decides at import',
+	'the name has no {language} audio, which this Version needs']) handLines[line] = 'mediafiles';
+// health routes_schedules.go (what each Job does), the background loops' names (cmd main.go and the module Loops) and why a stage is off or stopped (core parts, jobs supervisor): shown on Schedules and Health (#2053).
+for (const line of [
+	'Reads names, dates and artwork of every movie again from TMDB.', 'Reads seasons, episodes and air dates of every show again.', 'Reads albums and Pressings of every artist again from MusicBrainz.',
+	'Fills missing artist photos, wide backgrounds and logos from the HolyArrs metadata server.', 'Checks that every Library folder is there and has free space. The write and hardlink test runs at start-up, on Run now and when folders change.',
+	'Adds what TMDB and Trakt lists hold now.', 'Keeps the Sources from a connected Jackett in step with its sites.', 'Asks for what is new on the Plex watchlists of people who turned it on.',
+	'Reads the newest Releases of every Source with a feed.', 'Sends Held releases whose wait is over.', 'Searches the Sources for missing titles, a few at a time.', 'Looks for files added, changed or removed by hand.',
+	'Removes deleted files whose keep time is over.', 'Marks titles that clean-up rules pick as Leaving soon and deletes them once their wait is over.', 'Library folders, free space, Sources, Downloaders, backups and the update check.',
+	'Removes search results older than 14 days that were not picked, held, turned down or sent.', 'Removes History Events older than their keep time.', 'Searches the subtitle sites for every file missing a wished language.', 'Searches again for subtitles under their Pass mark.',
+	'Log masking', 'Backups', 'Download sync', 'Schedules', 'Source retries after start', 'Stranded imports', 'Watched folders', 'Release gates', 'IMDb, Rotten Tomatoes and Metacritic scores', 'Trakt ratings', 'Session clean-up',
+	'Season packs watched check', 'Watch history read', 'Owned titles read', 'Plex labels', 'Default tracks', 'Jellyfin and Emby favourites', 'Requests ready check', 'Follow notices', 'Release policy holds', 'Trailer read-ahead', 'Music read-ahead',
+	'Movies is off.', 'TV shows is off.', 'Music is off.', 'Subtitles is off.', 'Requests is off.', 'Sources is off.', 'Movies, TV shows and Music are all off.',
+	'Safe mode: every part is off until the app starts again without safe mode.', 'Hands-off mode is on, so HolyArrs never opens the downloaded files. Turn hands-off mode off in Settings to use subtitles.',
+	'Restarting: waiting for its running Jobs to finish.', 'Asked to stop, but its pass has not returned (stuck). It is not started again until it does; a whole-app restart clears it.',
+	'Stuck: one pass has not finished after {deadline}. It is not started again until it does; restarting the app clears it.', 'It stopped on its own and starts again.', 'It stopped with an error and starts again. The log has the details.', 'It crashed and starts again on its own. The log has the time it happened.',
+	// health.go: check subjects and the key kit and config notes.
+	'Config folder', 'Downloads', 'Trailer reader', 'Trailer reader, last good lookup {time}', 'Recommended: download your key kit', 'Recommended: ask the owner for the key kit', "Download your key kit: Backups don't include the master key",
+]) handLines[line] = 'health';
+// backups restore.go: what a backup was made before.
+for (const line of ['before updating from {prev} to {version}', 'before updating the data ({parts})']) handLines[line] = 'backups';
+// importer and mediafiles judge: why a file was or was not imported.
+for (const line of ['{name} by clean name', '{name} ({year}) by clean name', '{name} ({year}) by clean name and year', '{name} ({year}) by clean name; the name says {year2}', 'holds {names}',
+	'a sample, not the full video', 'a sample, not the full video (it plays {n} minutes)', 'a sample, not the full video (it plays {n} seconds)']) handLines[line] = 'importer';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).
 const display = /(accounts[\\/]events|discover[\\/](home|explore_np|title_view)|shows[\\/]episode_labels|requests[\\/](episodes|follows\w*|reports)|health[\\/](health|routes_settings_status)|migrate[\\/]plan_\w+|metadata[\\/]moods)\.go$/;
 
@@ -487,6 +522,9 @@ for (const file of walk(root)) {
 	// Health lines.
 	at(/\bStatusItem\{\s*[^,]+,\s*[^,]+,\s*/g, (i) => add(file, template(expr(src, i))));
 	if (migrateFile.test(file)) migratePass(file, src, (t) => t && migrateKeep(t) && add(file, t, true));
+	// Explore category and section names, and a card strip's fixed words.
+	if (/suggest[\\/]browse_categories\.go$/.test(file)) for (const v of src.matchAll(/(?:(?:\w*[cC]at|split)\("[\w-]+", (?:"\w+", )?|Name: |\{"[a-z]+", )"([^"]+)"/g)) add(file, v[1]);
+	if (/suggest[\\/]fresh\.go$/.test(file)) for (const v of src.matchAll(/Text: "([^"+]+)"\}/g)) add(file, v[1]);
 	if (display.test(file)) {
 		at(/(?=fmt\.Sprintf\()/g, (i) => add(file, template(expr(src, i))));
 		at(/\breturn\s+(?=")/g, (i) => add(file, template(expr(src, i))));

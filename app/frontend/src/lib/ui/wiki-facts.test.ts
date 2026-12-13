@@ -58,3 +58,19 @@ describe('wiki facts', () => {
 		expect((await loadWikiFacts(get, 'person', '0x')).badges).toEqual([]);
 	});
 });
+
+describe('awardWord (#2053)', async () => {
+	const { awardWord } = await import('./wiki-facts.ts');
+	const { lang } = await import('#lib/core/i18n/i18n.svelte.ts');
+	it('keeps English as sent and fills the award name in other languages', () => {
+		expect(awardWord('3 Oscars')).toBe('3 Oscars');
+		expect(awardWord('BAFTA winner')).toBe('BAFTA winner');
+		const was = { value: lang.value, words: lang.words };
+		lang.value = 'es';
+		lang.words = { 'ui.awards.count': '{n} premios {award}', 'ui.awards.winner': 'Ganador del {award}' };
+		expect(awardWord('3 Oscars')).toBe('3 premios Oscar');
+		expect(awardWord('Golden Globe winner')).toBe('Ganador del Golden Globe');
+		expect(awardWord('Best picture')).toBe('Best picture');
+		Object.assign(lang, was);
+	});
+});

@@ -1,5 +1,6 @@
 <script lang="ts">
 	import Words from '#lib/ui/Words.svelte';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -154,7 +155,7 @@
 
 	async function copy(text: string) {
 		try {
-			await navigator.clipboard.writeText(text);
+			if (!(await copyText(text))) throw new Error('copy');
 			toasts.push(t('settings.ai.textCopied'), 'ok');
 		} catch {
 			toasts.push(t('settings.ai.copyFailed'), 'fail', { body: t('settings.ai.selectInstead') });
@@ -354,5 +355,5 @@
 	/* The notice keeps the house notice box: its own padding, a gap above, the info icon. */
 	:global(#ai-connect > .body > .notice) { margin: 4px 18px 0 !important; align-items: center; }
 	.addr-label { margin-top: 0; font: 600 15px/1.3 var(--font-ui); }
-	.addr { flex: 1; padding: 10px 14px; border-radius: 12px; font-size: 14px; }
+	.addr { flex: 1; padding: 10px 14px; border-radius: var(--r-card); font-size: 14px; }
 </style>

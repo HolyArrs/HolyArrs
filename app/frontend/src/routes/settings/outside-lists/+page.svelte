@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { rulesFolder } from '#lib/mediafiles/index.ts';
 	import { editForm, withoutEditing } from '#lib/ui/edit-in-place.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -43,6 +44,10 @@
 	let rulesId = $state(0);
 	let keep = $state(true);
 	let searchOnAdd = $state(false);
+	let makeRequests = $state(false);
+	let fourK = $state<'' | 'on' | 'off'>('');
+	let fourKFolder = $state(0);
+	let fourKRules = $state(0);
 	let seasons = $state('all');
 	let newSeasons = $state('all');
 	let enabled = $state(true);
@@ -125,6 +130,10 @@
 		rulesId = l?.pick_rules_id ?? 0;
 		keep = l?.keep_up_to_date ?? true;
 		searchOnAdd = l?.search_on_add ?? false;
+		makeRequests = l?.make_requests ?? false;
+		fourK = l?.four_k ?? '';
+		fourKFolder = l?.four_k_library_folder_id ?? 0;
+		fourKRules = l?.four_k_pick_rules_id ?? 0;
 		seasons = l?.seasons || 'all';
 		newSeasons = l?.new_seasons || 'all';
 		enabled = l?.enabled ?? true;
@@ -136,6 +145,8 @@
 	function pickTitleKind() {
 		folderId = folders.find((f) => f.kind === titleKind)?.id ?? 0;
 		rulesId = 0;
+		fourKFolder = 0;
+		fourKRules = 0;
 	}
 
 	async function save(e: SubmitEvent) {
@@ -151,6 +162,10 @@
 			pick_rules_id: rulesId,
 			keep_up_to_date: keep,
 			search_on_add: searchOnAdd,
+			make_requests: makeRequests,
+			four_k: fourK,
+			four_k_library_folder_id: fourKFolder,
+			four_k_pick_rules_id: fourKRules,
 			...(titleKind === 'show' ? { seasons, new_seasons: seasons === 'future' ? 'all' : newSeasons } : {}),
 			enabled,
 			sync_every_hours: Number(hours) || 12
@@ -361,6 +376,11 @@
 				<input id="ol-ref" class="input mono" bind:value={ref} required autocomplete="off" spellcheck="false" />
 				<span class="hint">{listKinds.find(([k]) => k === kind)?.[2]}</span>
 			</Field>
+			<label class="checkline">
+				<input type="checkbox" bind:checked={makeRequests} />
+				<span><b>{t('settings.outsideLists.makeRequests')}</b><br /><span class="hint">{t('settings.outsideLists.makeRequestsHint')}</span></span>
+			</label>
+			{#if !makeRequests}
 			<Field id="ol-folder" label={t('settings.outsideLists.folder')}>
 				<select id="ol-folder" class="input" bind:value={folderId}>
 					{#each kindFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
@@ -368,11 +388,32 @@
 				{#if kindFolders.length === 0}<span class="hint">{titleKind === 'show' ? t('settings.outsideLists.needShowFolder') : t('settings.outsideLists.needMovieFolder')}</span>{/if}
 			</Field>
 			<Field id="ol-rules" label={t('settings.outsideLists.quality')}>
-				<select id="ol-rules" class="input" bind:value={rulesId}>
+				<select id="ol-rules" class="input" bind:value={rulesId} onchange={() => (folderId = rulesFolder(rules, rulesId ?? 0, folders.filter((f) => f.kind === titleKind), titleKind) || folderId)}>
 					<option value={0}>{t('settings.outsideLists.folderOwn')}</option>
 					{#each kindRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
 				</select>
 			</Field>
+			<Field id="ol-4k" label={t('settings.outsideLists.fourK')}>
+				<select id="ol-4k" class="input" bind:value={fourK}>
+					<option value="">{t('settings.outsideLists.fourKDefault')}</option>
+					<option value="on">{t('settings.outsideLists.fourKOn')}</option>
+					<option value="off">{t('settings.outsideLists.fourKOff')}</option>
+				</select>
+			</Field>
+			{#if fourK === 'on'}
+				<Field id="ol-4k-folder" label={t('settings.outsideLists.fourKFolder')}>
+					<select id="ol-4k-folder" class="input" bind:value={fourKFolder}>
+						<option value={0}>{t('settings.outsideLists.fourKSame')}</option>
+						{#each kindFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
+					</select>
+				</Field>
+				<Field id="ol-4k-rules" label={t('settings.outsideLists.fourKQuality')}>
+					<select id="ol-4k-rules" class="input" bind:value={fourKRules}>
+						<option value={0}>{t('settings.outsideLists.fourKSame')}</option>
+						{#each kindRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
+					</select>
+				</Field>
+			{/if}
 			{#if titleKind === 'show'}
 				<Field id="ol-seasons" label={t('settings.outsideLists.seasons')}>
 					<select id="ol-seasons" class="input" bind:value={seasons} aria-describedby="ol-seasons-hint">
@@ -388,17 +429,20 @@
 					<span class="hint" id="ol-new-hint">{seasons === 'future' ? t('settings.outsideLists.futureHint') : t('settings.outsideLists.laterHint')}</span>
 				</Field>
 			{/if}
+			{/if}
 			<Field id="ol-hours" label={t('settings.outsideLists.hours')} hint={t('settings.outsideLists.hoursHint')} unit={t('health.unit.hours')}>
 				<input id="ol-hours" class="input" type="number" min="6" max="168" bind:value={hours} />
 			</Field>
-			<label class="checkline">
-				<input type="checkbox" bind:checked={keep} />
-				<span><b>{t('settings.outsideLists.keep')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.keepShows') : t('settings.outsideLists.keepMovies')}</span></span>
-			</label>
-			<label class="checkline">
-				<input type="checkbox" bind:checked={searchOnAdd} />
-				<span><b>{t('settings.outsideLists.search')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.searchShows') : t('settings.outsideLists.searchMovies')}</span></span>
-			</label>
+			{#if !makeRequests}
+				<label class="checkline">
+					<input type="checkbox" bind:checked={keep} />
+					<span><b>{t('settings.outsideLists.keep')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.keepShows') : t('settings.outsideLists.keepMovies')}</span></span>
+				</label>
+				<label class="checkline">
+					<input type="checkbox" bind:checked={searchOnAdd} />
+					<span><b>{t('settings.outsideLists.search')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.searchShows') : t('settings.outsideLists.searchMovies')}</span></span>
+				</label>
+			{/if}
 			<label class="checkline">
 				<input type="checkbox" bind:checked={enabled} />
 				<span><b>{t('settings.outsideLists.readThis')}</b></span>
@@ -427,6 +471,7 @@
 							<b>{l.name}</b>
 							<span class="chip">{listKinds.find(([k]) => k === l.kind)?.[1]}</span>
 							<span class="chip">{l.title_kind === 'show' ? t('settings.outsideLists.shows') : t('settings.outsideLists.movies')}</span>
+							{#if l.make_requests}<span class="chip">{t('frame.nav.requests')}</span>{/if}
 							{#if !l.enabled}<span class="chip">{t('settings.outsideLists.off')}</span>{/if}
 							{#if l.last_error}<span class="chip fail">{t('settings.outsideLists.problem')}</span>{/if}
 						</div>

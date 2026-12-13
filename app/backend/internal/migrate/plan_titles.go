@@ -410,3 +410,15 @@ func foldName(s string) string {
 		return r
 	}, s)
 }
+
+func isDigits(s string) bool {
+	if s == "" || s == "0" {
+		return false
+	}
+	for _, r := range s {
+		if r < '0' || r > '9' {
+			return false
+		}
+	}
+	return true
+}

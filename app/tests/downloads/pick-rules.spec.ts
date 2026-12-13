@@ -41,6 +41,18 @@ test('copy Standard, change a step and a trait, save, and the changes stay after
 	const hevc = page.getByLabel('Points for HEVC (smaller files)');
 	await expect(hevc).toHaveValue('10');
 	await hevc.fill('25');
+	// Two steps rank equal; the button keeps the focus as its row moves into the box.
+	const equal = page.getByTestId('step-equal-1080p_web');
+	await equal.click();
+	await expect(equal).toHaveAttribute('aria-pressed', 'true');
+	await expect(equal).toBeFocused();
+	// Moving a block keeps focus on the arrow; at the top edge it moves to the other one.
+	const down = page.locator('[data-testid^="step-down-"]:not(.unused)').first();
+	const id = (await down.getAttribute('data-testid'))!.replace('step-down-', '');
+	await down.click();
+	await expect(page.getByTestId(`step-down-${id}`)).toBeFocused();
+	await page.getByTestId(`step-up-${id}`).click();
+	await expect(page.getByTestId(`step-down-${id}`)).toBeFocused();
 
 	const bar = page.getByTestId('savebar');
 	await bar.getByRole('button', { name: 'Save' }).click();
@@ -49,6 +61,7 @@ test('copy Standard, change a step and a trait, save, and the changes stay after
 	await expect(bar).toHaveCount(0);
 
 	await page.reload();
+	await expect(page.getByTestId('step-equal-1080p_web')).toHaveAttribute('aria-pressed', 'true');
 	await expect(page.getByRole('heading', { name: 'Standard copy', level: 1 })).toBeVisible();
 	await expect(page.getByRole('switch', { name: '4K web' })).toBeChecked();
 	await expect(page.getByRole('switch', { name: '720p web' })).toBeChecked();
@@ -178,6 +191,49 @@ test('your own trait is made, used in Never and taken out of the rules when remo
 		for (const t of ts) await call('DELETE', `/own-traits/${t.id}`);
 		const rs = ((await (await call('GET', '/pick-rules')).json()) as { pick_rules: { id: number; name: string }[] }).pick_rules;
 		for (const r of rs.filter((x) => x.name === 'Standard copy')) await call('DELETE', `/pick-rules/${r.id}`);
+	}
+});
+
+// A trait an app sent keeps its tests; only its name is yours to change,
+// and the app sending it again leaves that name.
+test('a trait an app sent is renamed and keeps the name when sent again', async () => {
+	const me = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const call = (method: string, path: string, data?: unknown) => page.request.fetch(`/api/v1${path}`, { method, data, headers: { 'X-CSRF-Token': me.csrf } });
+	const was = (await (await call('GET', '/settings/old-app-api')).json()) as { enabled: boolean };
+	expect((await call('PUT', '/settings/old-app-api', { enabled: true })).ok()).toBe(true);
+	const made = (await (await call('POST', '/settings/old-app-api/keys/sonarr')).json()) as { key: string };
+	const format = { name: 'Remux-2160p (shows)', specifications: [{ name: 'remux', implementation: 'ReleaseTitleSpecification', negate: false, required: false, fields: [{ name: 'value', value: 'remux' }] }] };
+	const headers = { 'X-Api-Key': made.key, 'Content-Type': 'application/json' };
+	let formatId = 0;
+	try {
+		const sent = await page.request.post('/sonarr/api/v3/customformat', { headers, data: format });
+		expect(sent.status()).toBe(201);
+		formatId = ((await sent.json()) as { id: number }).id;
+		await page.goto('/settings/pick-rules');
+		const group = page.getByTestId('imported-traits');
+		await group.locator('summary').click();
+		await group.getByRole('button', { name: 'More for Remux-2160p (shows)' }).click();
+		await page.getByRole('menu').getByRole('menuitem', { name: 'Rename' }).click();
+		const sheet = page.getByRole('dialog', { name: 'Rename' });
+		await sheet.getByLabel('Name').fill(' ');
+		await sheet.getByRole('button', { name: 'Save' }).click();
+		await expect(sheet.locator('#ot-rename-error')).toBeVisible();
+		await sheet.getByLabel('Name').fill('Remux-2160p');
+		await sheet.evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)));
+		expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+		await page.setViewportSize({ width: 390, height: 844 });
+		await noSidewaysScroll(page);
+		await sheet.getByRole('button', { name: 'Save' }).click();
+		await expect(page.getByText('Remux-2160p saved')).toBeVisible();
+		await page.setViewportSize({ width: 1280, height: 720 });
+		expect((await page.request.put(`/sonarr/api/v3/customformat/${formatId}`, { headers, data: { ...format, id: formatId } })).ok()).toBe(true);
+		await page.reload();
+		await group.locator('summary').click();
+		await expect(group.getByText('Remux-2160p', { exact: true })).toBeVisible();
+	} finally {
+		if (formatId) await page.request.delete(`/sonarr/api/v3/customformat/${formatId}`, { headers });
+		await call('PUT', '/settings/old-app-api', { enabled: was.enabled });
+		await page.setViewportSize({ width: 1280, height: 720 });
 	}
 });
 

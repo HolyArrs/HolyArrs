@@ -306,6 +306,11 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			a.found, a.answered = append(a.found, more...), max(a.answered, n)
 			return err
 		}
+		if !keptApart(a.note) {
+			if err := askSaved(ti, sq, words, also); err != nil {
+				return a, err
+			}
+		}
 		if yq, ok := yearQuery(ti, sq); ok && words == "" && !keptApart(a.note) {
 			if err := also(yq); err != nil {
 				return a, err
@@ -366,6 +371,13 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	var rels []mediafiles.ReleaseFacts
 	var vs []mediafiles.Verdict
 	var picks []showPick
+	judged := func(l []found) []mediafiles.Verdict {
+		_, v, err := s.judgeShow(ctx, set, l, hand, skipGate, s.showRules(ctx))
+		if err != nil {
+			return nil
+		}
+		return v
+	}
 	weigh := func() error {
 		var err error
 		if rels, vs, err = s.judgeShow(ctx, set, all, hand, skipGate, s.showRules(ctx)); err != nil {
@@ -377,7 +389,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		return nil
 	}
 	all = dedupe(got.found)
-	s.realSeeders(ctx, all)
+	s.realSeeders(ctx, all, judged)
 	if err := weigh(); err != nil {
 		return err
 	}
@@ -387,7 +399,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		if err != nil {
 			return err
 		}
-		s.realSeeders(ctx, kept.found)
+		s.realSeeders(ctx, kept.found, judged)
 		got = got.and(kept)
 		if len(kept.found) > 0 {
 			all = dedupe(append(all, kept.found...))

@@ -4,11 +4,14 @@ import (
 	"slices"
 	"sort"
 	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 )
 
 // subtitleSiteKinds maps their subtitle site names to ours.
 var subtitleSiteKinds = map[string]string{"podnapisi": "podnapisi", "gestdown": "gestdown", "yifysubtitles": "yifysubtitles",
-	"tvsubtitles": "tvsubtitles", "bsplayer": "bsplayer", "napiprojekt": "napiprojekt", "titlovi": "titlovi", "soustitreseu": "soustitreseu"}
+	"tvsubtitles": "tvsubtitles", "bsplayer": "bsplayer", "napiprojekt": "napiprojekt", "titlovi": "titlovi", "soustitreseu": "soustitreseu",
+	"supersubtitles": "supersubtitles"}
 
 // subtitleSitesWithAccount are their names for the sites we have that need
 // the person's own account, which an import does not bring.
@@ -22,7 +25,14 @@ func profileWants(p SubtitleProfile) []SubtitleWant {
 			if l.HI {
 				hi = "hi"
 			}
-			wants = append(wants, SubtitleWant{Language: code, HearingImpaired: hi, Forced: l.Forced})
+			audio := ""
+			switch {
+			case l.AudioExclude:
+				audio = subtitles.AudioMissing
+			case l.AudioOnly:
+				audio = subtitles.AudioPresent
+			}
+			wants = append(wants, SubtitleWant{Language: code, HearingImpaired: hi, Forced: l.Forced, Audio: audio})
 		}
 	}
 	return wants

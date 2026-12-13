@@ -7,6 +7,7 @@
 	import { to } from '../core/paths.ts';
 	import { codecLabel } from './copies.ts';
 	import type { MovieCollection } from './collections.ts';
+	import { folderChoicesFor } from './folder-choices.ts';
 	import { filters, type Kind } from './library.ts';
 	import { filterCounts, resolutionLabel, sortLabel, sortsFor, startDir, type FilterState, type SortDir, type SortKey } from './table.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -38,7 +39,7 @@
 		onclose: () => void;
 	};
 	let { kind, sort, filter, counts, askers, series, folders, subsTitles, anyoneWatched, loaded, myId, canManage, anyPart, deletedCount, groupSets = $bindable(), missingMode = $bindable('off'), phone, view, sizeItems, foot, setSort, setFilter, syncUrl, onclose }: Props = $props();
-	const folderChoices = $derived(folders.filter((f) => kind === 'all' || f.kind === (kind === 'artist' ? 'music' : kind)).toSorted((a, b) => (a.label || a.path).localeCompare(b.label || b.path)));
+	const folderChoices = $derived(folderChoicesFor(folders, kind));
 
 	// Counts stay blank until the Library has loaded, so a 0 only ever means 0.
 	const countHint = (n: number) => (loaded ? String(n) : undefined);
@@ -73,7 +74,7 @@
 		{/if}
 	</section>
 	<section class="sf-col sf-filter" aria-label={t('mediafiles.sortFilter.filter')}>
-		{#if canManage && (folderChoices.length > 1 || filter.folder)}
+		{#if canManage && (kind === 'all' ? folderChoices.length > 1 : folderChoices.length < 2) && (folderChoices.length > 1 || filter.folder)}
 			<h3 class="sf-h">{t('mediafiles.copy.libraryFolder')}</h3>
 			<div class="sf-chips sf-folders" role="group" aria-label={t('mediafiles.copy.libraryFolder')}>
 				<Chip label={t('mediafiles.sortFilter.anyFolder')} selected={!filter.folder} onclick={() => setFilter({ folder: 0 })} />
@@ -83,7 +84,7 @@
 		{/if}
 		<h3 class="sf-h">{t('mediafiles.col.status')}</h3>
 		<div class="sf-chips">
-			{#each filters.filter(([f]) => f !== 'file_missing' || counts.status[f] || filter.status === f) as [f, label] (f)}<span class="sf-chip t-{f}"><Chip {label} count={loaded ? counts.status[f] : undefined} selected={filter.status === f} onclick={() => setFilter({ status: f })} /></span>{/each}
+			{#each filters.filter(([f]) => (f !== 'file_missing' && f !== 'gaps') || counts.status[f] || filter.status === f) as [f, label] (f)}<span class="sf-chip t-{f}"><Chip {label} count={loaded ? counts.status[f] : undefined} selected={filter.status === f} onclick={() => setFilter({ status: f })} /></span>{/each}
 		</div>
 		<h3 class="sf-h">{t('mediafiles.select.keep')}</h3>
 		<div class="sf-chips">
@@ -167,7 +168,7 @@
 	.sf-filter .sf-h { margin-inline: 2px; }
 	.sf-sort .sf-sep:first-of-type { margin-top: 10px; }
 	.sf-sep { height: 1px; margin: 6px 8px; background: var(--line); }
-	.sf-o { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; border-radius: 8px; color: var(--text); font: 500 13.5px/1.2 var(--font-ui); text-align: left; transition: background-color 120ms ease; }
+	.sf-o { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 32px; padding: 0 8px; border-radius: calc(8px * var(--radius-scale, 1)); color: var(--text); font: 500 13.5px/1.2 var(--font-ui); text-align: left; transition: background-color 120ms ease; }
 	.sf-o + .sf-o { margin-top: 2px; }
 	.sf-link { text-decoration: none; }
 	.sf-link .sf-tick { color: var(--text-muted); }
@@ -187,7 +188,7 @@
 	/* A status chip carries its status colour as a dot, the same colours the rows use. */
 	.sf-chip { display: inline-flex; }
 	.sf-chip:not(.t-all) :global(.main)::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--text-faint)); }
-	.sf-chip.t-missing, .sf-chip.t-file_missing { --dot: var(--warn, #d9822b); }
+	.sf-chip.t-missing, .sf-chip.t-gaps, .sf-chip.t-file_missing { --dot: var(--warn, #d9822b); }
 	.sf-chip.t-not_out_yet { --dot: var(--text-muted); }
 	/* the Kept chip's bell is green, as the kept bells in the list are. */
 	.sf-kept { display: inline-flex; }

@@ -228,6 +228,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/requests', 'ask-rules', 'Quality for approved requests', 'wishlist approved pick rules quality', true),
 	e('/settings/requests', 'search-approved', 'Search when approved', 'wishlist approved search'),
 	e('/settings/requests', 'plex-watchlists', 'Request from Plex watchlists', 'plex watchlist requests everyone automatic'),
+	e('/settings/requests', 'wetrakr-watchlists', 'WeTrakr watchlists', 'wetrakr watchlist requests client id app key'),
 	e('/settings/requests', 'media-favourites', 'Jellyfin and Emby favourites', 'jellyfin emby favorites favourites requests'),
 	e('/settings/users', 'inv-note', 'Invite someone', 'invite link add user family friend new user'),
 	e('/settings/users', 'people-card', 'Users and roles', 'users people roles permissions admin member kid preset devices'),
@@ -265,6 +266,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/health', 'hs-every', 'Check health every', 'health minutes interval', true),
 	e('/settings/health', 'hs-guard', 'Alert after this many runs in a row', 'health flap', true),
 	e('/settings/health', 'hs-low', 'Warn when free space is under', 'free space low disk MB', true),
+	e('/settings/health', 'hs-full', 'Warn when a disk will be full within', 'disk full date days forecast', true),
 	e('/settings/health', 'hs-days', 'Check for a newer HolyArrs', 'update check daily every days'),
 	e('/settings/health', 'hs-upd', 'Release feed', 'update feed url', true),
 	e('/settings/health', 'hs-pre', 'Update channel', 'update channel beta prerelease preview develop nightly branch test builds'),
@@ -274,6 +276,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/account', 'twofactor-me', 'My two-factor sign-in', '2fa two-factor otp authenticator backup codes'),
 	e('/settings/account', 'alerts-me', 'Alerts for me', 'my email discord notifications'),
 	e('/settings/account', 'watchlist-me', 'My Plex watchlist', 'plex watchlist requests my account'),
+	e('/settings/account', 'wetrakr-me', 'My WeTrakr watchlist', 'wetrakr watchlist requests sign in my account'),
 	e('/settings/account', 'sessions-me', 'My signed-in devices', 'sessions devices sign out everywhere')
 ];
 

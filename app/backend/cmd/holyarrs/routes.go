@@ -39,6 +39,8 @@ import (
 // handlers holds every module Handlers the router serves.
 type handlers struct {
 	s services
+	// configAPI serves a config file's writes (config_file.go); set by routes.
+	configAPI http.Handler
 	// media serves the media server routes (mediaservers).
 	media *mediaservers.Handlers
 	// titles serves the extras and wiki routes (metadata).

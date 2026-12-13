@@ -109,6 +109,25 @@ func (h *Handlers) editOwnTrait(w http.ResponseWriter, r *http.Request) {
 	webserver.WriteJSON(w, http.StatusOK, viewOfOwnTrait(t))
 }
 
+func (h *Handlers) renameOwnTrait(w http.ResponseWriter, r *http.Request) {
+	id, ok := h.ownTraitID(w, r)
+	if !ok {
+		return
+	}
+	var in struct {
+		Name string `json:"name"`
+	}
+	if !webserver.Decode(w, r, &in, `send {"name": "..."}`) {
+		return
+	}
+	t, err := library.RenameOwnTrait(r.Context(), h.Store, id, in.Name, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
+	if err != nil {
+		ownTraitError(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, viewOfOwnTrait(t))
+}
+
 // deleteOwnTrait answers how many Pick rules lost the trait.
 func (h *Handlers) deleteOwnTrait(w http.ResponseWriter, r *http.Request) {
 	id, ok := h.ownTraitID(w, r)

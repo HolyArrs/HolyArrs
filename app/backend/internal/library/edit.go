@@ -47,6 +47,9 @@ type TitleChange struct {
 	// CustomName is the user's own title for a movie or show; ""
 	// goes back to the metadata source's name.
 	CustomName *string `json:"custom_name"`
+	// SearchWords are extra words automatic search also looks for (movies
+	// and shows); [] clears them.
+	SearchWords *[]string `json:"search_words"`
 }
 
 // SlotChange is one Slot whose state or Good enough flag an edit changes.
@@ -91,6 +94,13 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		}
 		c.CustomName = &n
 	}
+	if c.SearchWords != nil {
+		w, ok := mediafiles.CleanSearchWordsList(*c.SearchWords)
+		if !ok {
+			return res, ErrBadSearchWords
+		}
+		c.SearchWords = &w
+	}
 	var cur mediafiles.Title
 	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &cur); err != nil {
 		return res, err
@@ -101,6 +111,8 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		return res, ErrMovieOnly
 	case c.CustomName != nil && !show && cur.Kind != "movie":
 		return res, ErrBadCustomName
+	case c.SearchWords != nil && !show && cur.Kind != "movie":
+		return res, ErrBadSearchWords
 	case !show && (c.EpisodeOrder != nil || c.NewSeasons != nil || c.SeasonChoice != nil || c.EpisodeGroupID != nil || c.PackWindow != nil || c.SeasonFolders != nil):
 		return res, ErrShowOnly
 	case c.PackWindow != nil && (*c.PackWindow < 0 || *c.PackWindow > MaxPackWindow):
@@ -220,6 +232,9 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		}
 		if c.CustomName != nil {
 			setCustomName(&t, *c.CustomName)
+		}
+		if c.SearchWords != nil {
+			t.SetSearchWords(*c.SearchWords)
 		}
 		if c.Tags != nil {
 			t.Tags = mediafiles.CleanTags(*c.Tags)
@@ -341,7 +356,8 @@ func setCustomName(t *mediafiles.Title, n string) {
 
 // goodEnoughTx works out the Good enough flag of each of the Version's Slots
 // with a File, and swaps in_library and better_wanted to match. keep says
-// the title is kept up to date; each Slot then follows mediafiles.SlotKept.
+// the title is kept up to date; each Slot then follows mediafiles.SlotKept
+// with its episode's and season's switches, as search does.
 func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bool, by domain.Actor) ([]SlotChange, error) {
 	var pr mediafiles.PickRules
 	if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
@@ -369,7 +385,16 @@ func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bo
 		if ge && pr.Body.ReplaceUnderMin {
 			ge = !underMinTx(ctx, tx, v, sl, name, f, pr.Body)
 		}
-		kept := keep && mediafiles.SlotKept(sl, true, v.KeepUpToDate)
+		var live, itemKept, album bool
+		if err := tx.QueryRowContext(ctx, `SELECT p.dropped_at IS NULL, COALESCE(p.kind = 'album', 0), i.keep_up_to_date = 1 AND (p.id IS NULL OR p.keep_up_to_date = 1 AND (p.kind != 'album' OR p.included = 1))
+			FROM items i LEFT JOIN parts p ON p.id = i.part_id WHERE i.id = ?`, sl.ItemID).Scan(&live, &album, &itemKept); err != nil {
+			return nil, err
+		}
+		kept := keep && live && mediafiles.SlotKept(sl, itemKept, v.KeepUpToDate)
+		if album {
+			// Album search has no per-copy choice, so a track follows its album.
+			kept = keep && live && itemKept && v.KeepUpToDate
+		}
 		to := sl.State
 		switch {
 		case sl.State == mediafiles.SlotInLibrary && !ge && kept:
@@ -391,6 +416,26 @@ func goodEnoughTx(ctx context.Context, tx *sql.Tx, v mediafiles.Version, keep bo
 		out = append(out, SlotChange{SlotID: sl.ID, From: string(sl.State), To: string(to), GoodEnoughFrom: sl.GoodEnough, GoodEnoughTo: ge})
 	}
 	return out, nil
+}
+
+// RecheckGoodEnoughTx runs goodEnoughTx on every Version of a title. It is
+// for a switched season, episode or copy choice, which changes which Slots
+// are kept without changing the title.
+func RecheckGoodEnoughTx(ctx context.Context, tx *sql.Tx, titleID int64, by domain.Actor) error {
+	var t mediafiles.Title
+	if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
+		return err
+	}
+	vs, err := database.Select[mediafiles.Version](ctx, tx, "versions", "title_id = ?", titleID)
+	if err != nil {
+		return err
+	}
+	for _, v := range vs {
+		if _, err := goodEnoughTx(ctx, tx, v, t.KeepUpToDate, by); err != nil {
+			return err
+		}
+	}
+	return nil
 }
 
 func fileMeetsVersionChoices(v mediafiles.Version, f mediafiles.File) bool {

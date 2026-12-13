@@ -2,8 +2,10 @@ package database
 
 import (
 	"context"
+	"crypto/rand"
 	"database/sql"
 	"embed"
+	"encoding/hex"
 	"errors"
 	"fmt"
 	"io/fs"
@@ -89,6 +91,8 @@ type Store struct {
 	// checked are the copies from before an update that this Open made or
 	// reused and whose update then passed its checks.
 	checked []string
+	// boot is a random token per Open so revision tags never collide across restarts.
+	boot string
 }
 
 // RollbackJournal reports whether the databases run with a rollback
@@ -205,6 +209,9 @@ func Open(dir string, opt Options) (*Store, error) {
 		return nil, err
 	}
 	s.main.owner, s.events.owner = s, s
+	var bootBuf [8]byte
+	_, _ = rand.Read(bootBuf[:])
+	s.boot = hex.EncodeToString(bootBuf[:])
 	for _, w := range []*writer{s.main, s.events} {
 		checkJournal(w, rollback)
 	}
@@ -270,6 +277,15 @@ func (s *Store) WriteEvents(ctx context.Context, fn func(*sql.Tx) error) error {
 
 // WriteCount returns how many write transactions both databases committed.
 func (s *Store) WriteCount() int64 { return s.main.commits.Load() + s.events.commits.Load() }
+
+// MainTag returns a cheap revision tag for the main database that changes on
+// every committed write and on every restart.
+func (s *Store) MainTag() string {
+	if s == nil || s.main == nil {
+		return ""
+	}
+	return fmt.Sprintf("%s-%d", s.boot, s.main.commits.Load())
+}
 
 // WriteWaitP95 is the 95th percentile wait for the main writer over its
 // last 1024 writes, with the number of writes it covers.
@@ -377,6 +393,9 @@ func checkFolder(dir string, check func(string) (bool, string, error), mount fun
 	}
 	switch {
 	case !share:
+	case files.CIFSFolderAllowed(kind):
+		rollback = true
+		log.Printf("holyarrs: warning: config folder %s is on an SMB share (%s), used because %s is set; so the database runs in a slower, safer mode (rollback journal, full sync), but it can still be damaged there; %s", dir, kind, files.EnvAllowCIFSFolder, files.CIFSOneCopy)
 	case files.UnraidUserShare(kind, mount(dir)):
 		rollback = true
 		log.Printf("holyarrs: warning: config folder %s is on an Unraid user share (fuse.shfs), so the database runs in a slower, safer mode (rollback journal, full sync); %s", dir, files.UnraidShareFix)

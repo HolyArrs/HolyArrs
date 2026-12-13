@@ -63,6 +63,11 @@ type OutsideLists struct {
 	MDBListKey  func(ctx context.Context) (string, error)
 	HTTP        *http.Client
 	Now         func() time.Time
+	// Asks makes the Requests of lists set to request instead of add.
+	// It gives nil while the server is still starting.
+	Asks func() *Service
+	// RequestsOn says the Requests part is on (nil: on).
+	RequestsOn func() bool
 }
 
 // ErrListsOff means TMDB lists are not read: lookups are off on this install.
@@ -70,14 +75,15 @@ var ErrListsOff = errors.New("TMDB lists are off on this install")
 
 // OutsideListResult counts what one sync of one list did.
 type OutsideListResult struct {
-	Found    int      `json:"found"`
-	Added    int      `json:"added"`
-	Already  int      `json:"already"`
-	NeverAdd int      `json:"never_add"`
-	Owned    int      `json:"owned"`
-	Failed   int      `json:"failed"`
-	Skipped  int      `json:"skipped"`
-	Names    []string `json:"added_names"`
+	Found     int      `json:"found"`
+	Added     int      `json:"added"`
+	Requested int      `json:"requested"`
+	Already   int      `json:"already"`
+	NeverAdd  int      `json:"never_add"`
+	Owned     int      `json:"owned"`
+	Failed    int      `json:"failed"`
+	Skipped   int      `json:"skipped"`
+	Names     []string `json:"added_names"`
 }
 
 // entry is one movie or show on a list, with the ids the list gave.
@@ -109,6 +115,21 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 	l, err := GetOutsideList(ctx, s.Store.Read(), id)
 	if err != nil {
 		return res, err
+	}
+	var asker *Person
+	if l.MakeRequests {
+		if s.Asks == nil || s.Asks() == nil {
+			return res, nil // still starting: the list stays due
+		}
+		if s.RequestsOn != nil && !s.RequestsOn() {
+			err = errRequestsOff
+		} else {
+			asker, err = s.asker(ctx, l)
+		}
+		if err != nil {
+			s.record(ctx, l, res, err.Error(), by)
+			return res, err
+		}
 	}
 	var es []entry
 	switch l.Kind {
@@ -142,11 +163,18 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 	if l.TitleKind == "show" {
 		add = s.addShow
 	}
+	if asker != nil {
+		add = s.requestEntry(*asker)
+	} else {
+		add = s.skipRequested(add)
+	}
 	for _, e := range es {
 		switch outcome, name, err := add(ctx, l, e, by); outcome {
 		case "added":
 			res.Added++
 			res.Names = append(res.Names, name)
+		case "requested":
+			res.Requested++
 		case "already":
 			res.Already++
 		case "never_add":
@@ -252,6 +280,9 @@ func (s *OutsideLists) addOne(ctx context.Context, l domain.OutsideList, e entry
 	if l.PickRulesID != nil {
 		opt.PickRulesID = *l.PickRulesID
 	}
+	if opt.Copies, err = s.listCopies(ctx, l); err != nil {
+		return "failed", "", err
+	}
 	_, _, err = s.Library.Add(ctx, m, opt, by)
 	var dup *library.AlreadyAddedError
 	switch {
@@ -263,6 +294,29 @@ func (s *OutsideLists) addOne(ctx context.Context, l domain.OutsideList, e entry
 		return "never_add", "", nil
 	}
 	return "failed", "", err
+}
+
+// listCopies is the copy choice of what a list adds: the Movies and TV
+// defaults under the list's own.
+func (s *OutsideLists) listCopies(ctx context.Context, l domain.OutsideList) (*library.Copies, error) {
+	db := s.Store.Read()
+	c, err := library.DefaultCopies(ctx, db, l.TitleKind)
+	if err != nil {
+		return nil, err
+	}
+	switch l.FourK {
+	case FourKOff:
+		c.FourK = false
+	case FourKOn:
+		c.FourK = true
+		if library.UsableDefault(ctx, db, "library_folders", l.TitleKind, l.FourKLibraryFolderID) {
+			c.FourKFolder = l.FourKLibraryFolderID
+		}
+		if library.UsableDefault(ctx, db, "pick_rules", l.TitleKind, l.FourKPickRulesID) {
+			c.FourKRules = l.FourKPickRulesID
+		}
+	}
+	return &c, nil
 }
 
 // addShow adds one list show unless it is already in the Library or on the
@@ -318,6 +372,9 @@ func (s *OutsideLists) addShow(ctx context.Context, l domain.OutsideList, e entr
 	if l.PickRulesID != nil {
 		opt.PickRulesID = *l.PickRulesID
 	}
+	if opt.Copies, err = s.listCopies(ctx, l); err != nil {
+		return "failed", "", err
+	}
 	id, _, err := shows.New(s.Library).AddShow(ctx, lookup, opt, by)
 	var dup *shows.ShowAlreadyAddedError
 	switch {
@@ -352,7 +409,7 @@ func outcomeOf(owned bool, err error) (string, string, error) {
 // record saves the outcome on the list and in History, then tells open pages.
 func (s *OutsideLists) record(ctx context.Context, l domain.OutsideList, res OutsideListResult, problem string, by domain.Actor) {
 	now := s.now()
-	text := describe(res)
+	text := describe(res, l.MakeRequests)
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec(recordSQL,
 			database.FormatTime(now), text, problem, database.FormatTime(now), l.ID)

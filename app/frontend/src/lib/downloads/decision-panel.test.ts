@@ -12,7 +12,7 @@ describe('decision panel', () => {
 		const box = src.split('data-testid="decision-why-box"')[1]?.split('</div>')[0] ?? '';
 		expect(box).toContain('reasonWords(r.text)');
 		expect(box).not.toContain('serverWords(r.text)');
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		const start = { value: lang.value, words: lang.words };
 		lang.value = 'de';
 		lang.words = de;
@@ -32,7 +32,7 @@ describe('decision panel', () => {
 		expect(src).toContain('{#if importAgainBeside(d, fix)}');
 	});
 	it('shows every likely-a-fake line in German, with no English part', () => {
-		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/messages/de/server-lines.json', { eager: true })).map((f) => f.default));
+		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('../core/i18n/test-words/de/server-lines.json', { eager: true })).map((f) => f.default));
 		const start = { value: lang.value, words: lang.words };
 		lang.value = 'de';
 		lang.words = de;

@@ -20,7 +20,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { live } from '#lib/core/live.svelte.ts';
@@ -183,6 +183,20 @@
 		}
 	}
 
+	// A suggested site was added and tested: the list, the tags and the menu dot follow.
+	async function added() {
+		forgetTags();
+		await load();
+		void recheckSettingsStatus('source');
+	}
+
+	// A built-in site that asks for an account opens the add form with the site filled in.
+	function pickAccountSite(id: string) {
+		if (!editing) startAdd();
+		form.format = 'site';
+		pickSite(form, id);
+	}
+
 	async function setPaused(s: SourceView, paused: boolean) {
 		try {
 			await api.post(`/sources/${s.id}/${paused ? 'pause' : 'resume'}`);
@@ -224,6 +238,11 @@
 
 {#if !editing}<FromPlugin kind="source" taken={sources.map((x) => x.url)} onadded={load} />{/if}
 
+{#if editing && isNew && !partOff('sources')}
+	<!-- A form someone has started typing in stays open. -->
+	<SuggestedSites onpick={pickAccountSite} onadded={async () => { if (!form.name && !form.url) editing = null; await added(); }} />
+{/if}
+
 {#if editing}
 	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
 		<SettingsCard title={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
@@ -255,7 +274,7 @@
 			<Field id="so-url" label={t('settings.sources.address')}>
 				<input id="so-url" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" required placeholder={form.format === 'rss' ? 'https://example.org/rss?passkey=…' : 'https://example.org/api'} />
 				<span class="hint">
-					{#if form.format === 'rss'}{t('settings.sources.addressRss')}{:else if form.format === 'site'}{t('settings.sources.addressSite')}{:else}{t('settings.sources.addressFeed')}{/if}
+					{#if form.format === 'rss'}{t('settings.sources.addressRss')}{:else if form.format === 'site'}{form.site === 'unit3d' ? t('settings.sources.addressTracker') : t('settings.sources.addressSite')}{:else}{t('settings.sources.addressFeed')}{/if}
 				</span>
 			</Field>
 			{#if form.format === 'site'}
@@ -280,7 +299,7 @@
 					</Field>
 				{/if}
 				{#if siteNeedsKey && !(siteNeedsUser && form.site_login === 'cookie')}
-					<Field id="so-key" label={t('settings.sources.siteKeyLabel')} hint={t('settings.sources.siteKeyHint')}>
+					<Field id="so-key" label={form.site === 'unit3d' ? t('settings.sources.tokenLabel') : t('settings.sources.siteKeyLabel')} hint={form.site === 'unit3d' ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint')}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>
 				{/if}
@@ -397,6 +416,7 @@
 		text={t('settings.sources.noneText')}
 		action={{ label: t('settings.sources.add'), onclick: startAdd, icon: 'plus' }}
 	/>
+	<SuggestedSites onpick={pickAccountSite} onadded={added} />
 	<ConnectBridge onchange={load} />
 {:else}
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}

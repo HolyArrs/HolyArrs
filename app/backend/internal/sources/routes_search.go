@@ -40,11 +40,14 @@ type ReleaseView struct {
 	SourceName string `json:"source_name"`
 	InfoURL    string `json:"info_url,omitempty"` // the release's page on its Source
 	Files      int    `json:"files,omitempty"`    // torrents: how many files its Source says it holds
-	Freeleech  bool   `json:"freeleech,omitempty"`
-	SlotID     *int64 `json:"slot_id,omitempty"`
-	Version    string `json:"version,omitempty"`
-	TitleID    *int64 `json:"title_id,omitempty"`
-	TitleName  string `json:"title_name,omitempty"`
+	// An estimate from the size and the runtime; video only.
+	Bitrate      int64  `json:"est_bitrate,omitempty"`
+	Freeleech    bool   `json:"freeleech,omitempty"`
+	DoubleUpload bool   `json:"double_upload,omitempty"`
+	SlotID       *int64 `json:"slot_id,omitempty"`
+	Version      string `json:"version,omitempty"`
+	TitleID      *int64 `json:"title_id,omitempty"`
+	TitleName    string `json:"title_name,omitempty"`
 	// Shows: the episodes the Release holds or was picked for ("S01E02",
 	// "S01 (10 episodes)"), their Slots, and the episodes it was turned
 	// down for one by one.
@@ -73,7 +76,8 @@ func releaseView(x domain.Release) ReleaseView {
 	v := ReleaseView{ID: x.ID, Name: x.Name, Size: x.Size, Seeders: x.Seeders, Peers: x.Peers, Protocol: x.Protocol, State: x.State, FoundBy: x.FoundBy,
 		JobID: x.JobID, SourceID: x.SourceID, Published: x.PublishedAt, HoldUntil: x.HoldUntil, Verdict: x.Verdict, CreatedAt: x.CreatedAt,
 		Reasons: []Reason{}, NeedsForce: x.State == "refused" || x.State == "turned_down" || RefusedByRules(x),
-		InfoURL: storedInfoURL(x.Parsed), Files: storedFileCount(x.Parsed), Freeleech: x.Parsed[freeleechKey] == true}
+		Bitrate: estimatedBitrate(x.Size, x.Parsed), InfoURL: storedInfoURL(x.Parsed), Files: storedFileCount(x.Parsed), Freeleech: x.Parsed[freeleechKey] == true,
+		DoubleUpload: x.Parsed[doubleUploadKey] == true}
 	if len(x.MatchedSlotIDs) > 0 {
 		id := x.MatchedSlotIDs[0]
 		v.SlotID = &id
@@ -127,20 +131,46 @@ func releaseView(x domain.Release) ReleaseView {
 
 // named fills in Source, Title and Version names for a page of Releases.
 func (h *Handlers) named(ctx context.Context, vs []ReleaseView) {
+	if len(vs) == 0 {
+		return
+	}
 	db := h.Store.Read()
+	srcIDs := make([]int64, 0, len(vs))
+	seenSrc := make(map[int64]bool, len(vs))
+	slotIDs := make([]int64, 0, len(vs))
+	seenSlot := make(map[int64]bool, len(vs))
 	for i := range vs {
-		vs[i].SourceName = sourceName(ctx, db, vs[i].SourceID)
-		if vs[i].SlotID != nil {
-			if tid, title, version, err := mediafiles.SlotNames(ctx, db, *vs[i].SlotID); err == nil {
-				vs[i].TitleID, vs[i].TitleName, vs[i].Version = &tid, title, version
-			}
-			slots := vs[i].SlotIDs
-			if len(slots) == 0 {
-				slots = []int64{*vs[i].SlotID}
-			}
+		if vs[i].SourceID != 0 && !seenSrc[vs[i].SourceID] {
+			seenSrc[vs[i].SourceID] = true
+			srcIDs = append(srcIDs, vs[i].SourceID)
+		}
+		if vs[i].SlotID != nil && !seenSlot[*vs[i].SlotID] {
+			seenSlot[*vs[i].SlotID] = true
+			slotIDs = append(slotIDs, *vs[i].SlotID)
+		}
+	}
+	srcMap, _ := sourceNames(ctx, db, srcIDs)
+	slotMap, _ := mediafiles.SlotNamesBatch(ctx, db, slotIDs)
+	for i := range vs {
+		vs[i].SourceName = srcMap[vs[i].SourceID]
+		if vs[i].SlotID == nil {
+			continue
+		}
+		sn, ok := slotMap[*vs[i].SlotID]
+		if ok {
+			tid := sn.TitleID
+			vs[i].TitleID, vs[i].TitleName, vs[i].Version = &tid, sn.Title, sn.Version
+		}
+		slots := vs[i].SlotIDs
+		if len(slots) == 0 {
+			slots = []int64{*vs[i].SlotID}
+		}
+		if !ok || sn.Kind == "show" {
 			vs[i].Episode = h.Catalog.EpisodeLabels(ctx, slots)
-			vs[i].Album = h.Catalog.AlbumLabels(ctx, slots)
 			vs[i].TurnedDownFor = h.Catalog.EpisodeLabels(ctx, vs[i].turnedSlots)
+		}
+		if !ok || sn.Kind == "artist" {
+			vs[i].Album = h.Catalog.AlbumLabels(ctx, slots)
 		}
 	}
 }

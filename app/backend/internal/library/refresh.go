@@ -85,11 +85,8 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 	if err != nil {
 		return out, err
 	}
-	unlock, err := s.Store.LockFilesCtx(ctx)
-	if err != nil {
-		return out, err
-	}
-	defer unlock()
+	// Only the database changes here, so a rescan holding the file lock
+	// never holds up a refresh.
 	var opened, closed []int64
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {
@@ -221,6 +218,11 @@ func (s *Service) handleRefreshTitle(ctx context.Context, r *jobs.Run) error {
 // the search answer shows) and records it on the Title. A failure only logs.
 func (s *Service) CachePoster(ctx context.Context, titleID int64, poster string, by domain.Actor) {
 	if s.Artwork == nil || poster == "" {
+		return
+	}
+	// A poster taken from Plex stays.
+	var pinned bool
+	if s.Store.Read().QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM media_artwork WHERE title_id = ? AND kind = 'poster' AND pinned = 1)", titleID).Scan(&pinned) == nil && pinned {
 		return
 	}
 	src := strings.Replace(poster, "/w500/", "/w342/", 1)

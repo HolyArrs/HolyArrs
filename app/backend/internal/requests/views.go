@@ -3,6 +3,7 @@ package requests
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"strings"
 	"time"
 
@@ -132,6 +133,10 @@ func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View,
 	if err != nil {
 		return nil, err
 	}
+	peopleByAsk, err := s.batchPeople(ctx, as)
+	if err != nil {
+		return nil, err
+	}
 	for _, a := range as {
 		v := View{ID: a.ID, Kind: a.Kind, TMDBID: a.TMDBID, Ref: a.Ref, Seasons: a.Seasons, FutureOnly: a.FutureOnly, FourK: a.FourK, Quality: a.Quality, Name: a.Name, Year: a.Year, Poster: a.Poster, State: a.State, StateLabel: StateLabels[a.State],
 			TitleID: a.TitleID, AskedBy: Who{ID: a.AskedBy, Name: userName(a.AskedBy)}, AskedAt: a.AskedAt, DecidedAt: a.DecidedAt, Note: a.Note,
@@ -193,16 +198,43 @@ func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View,
 		if a.DecidedBy != nil {
 			v.DecidedBy = &Who{ID: *a.DecidedBy, Name: userName(*a.DecidedBy), DisplayName: displayName(*a.DecidedBy)}
 		}
-		ps, err := s.people(ctx, a.ID)
-		if err != nil {
-			return nil, err
-		}
-		for _, p := range ps {
-			v.People = append(v.People, Asker{Who{ID: p.ID, Name: p.Name}, p.AskedAt, p.FromWatchlist})
+		if ps := peopleByAsk[a.ID]; len(ps) > 0 {
+			v.People = append(v.People, ps...)
 		}
 		out = append(out, v)
 	}
 	return out, nil
+}
+
+func (s *Service) batchPeople(ctx context.Context, as []domain.Ask) (map[int64][]Asker, error) {
+	out := make(map[int64][]Asker, len(as))
+	if len(as) == 0 {
+		return out, nil
+	}
+	ids := make([]int64, len(as))
+	for i, a := range as {
+		ids[i] = a.ID
+	}
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := s.Store.Read().QueryContext(ctx, viewsPeopleBatchSQL, string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var askID, uid int64
+		var name, at string
+		var fromWatchlist bool
+		if err := rows.Scan(&askID, &uid, &name, &at, &fromWatchlist); err != nil {
+			return nil, err
+		}
+		askedAt, _ := time.Parse(database.TimeLayout, at)
+		out[askID] = append(out[askID], Asker{Who{ID: uid, Name: name}, askedAt, fromWatchlist})
+	}
+	return out, rows.Err()
 }
 
 // AddAlsoDeclined fills each view's AlsoDeclined (always a list, maybe

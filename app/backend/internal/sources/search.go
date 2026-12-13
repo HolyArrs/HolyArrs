@@ -40,6 +40,8 @@ type Searcher struct {
 	// SourcesOn says the Sources part is on. Off, only searches a person asks
 	// for run (see sourcesOff). Nil means on.
 	SourcesOn func() bool
+	// DeadRoutes says which protocols have no Downloader that is moving after a stall, and until when a Release for them waits. Nil means none.
+	DeadRoutes func(ctx context.Context, now time.Time) (map[string]time.Time, error)
 	// HasDownloader says a Downloader takes the protocol. Nil means yes.
 	HasDownloader func(ctx context.Context, protocol string) bool
 	// SendWait is how long a pick by hand waits for its send, so the page can
@@ -47,8 +49,6 @@ type Searcher struct {
 	SendWait time.Duration
 	// Scrape asks trackers for the real seeder count of torrents before they are judged. Nil means a real UDP scrape.
 	Scrape ScrapeFunc
-	// LinkHash reads a torrent link and says its info hash and whether it is private. It lets the seeder check learn the hash of a listing that gave none (sources cannot import the code that reads torrent links, so main sets it). Nil: such listings are not checked.
-	LinkHash func(ctx context.Context, link string, src domain.Source) (hash string, private bool, err error)
 	// ReleasePolicy asks a release-policy provider plugin (by plugin id) about one
 	// batch of candidates; active is asked right before each job goes out, and a false stops the lookup. Nil means no provider is wired: every profile
 	// follows the stock picker.
@@ -68,9 +68,6 @@ type Searcher struct {
 
 	// OnRecovered is told when a failing Source answers again. Nil: no one.
 	OnRecovered func(ctx context.Context)
-
-	// privateLinks holds the Sources whose torrents are private (see linkSite).
-	privateLinks sync.Map
 
 	mu         sync.Mutex
 	clients    map[int64]*Client
@@ -428,7 +425,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err := judge(prev); err != nil {
 				return err
 			}
-			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
+			if w := s.pickWinner(ctx, prev, vs, now); w >= 0 && !stallHeld(vs[w], now) && (vs[w].Outcome == "chosen" || vs[w].Outcome == "held") {
 				all, winner, answered = prev, w, 0
 				note = "picked from the last search's results"
 			}
@@ -445,12 +442,13 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err != nil || keptApart(a.note) {
 				return a, err
 			}
-			also := func(x Query) error {
+			alsoAs := func(x Query, tv bool) error {
 				x.pass = pass
-				more, _, n, _, _, err := s.askAll(ctx, r, x, handSearch, true, ti, c.ver.ID, c.pr.Body.Tags)
+				more, _, n, _, _, err := s.askAll(ctx, r, x, handSearch, tv, ti, c.ver.ID, c.pr.Body.Tags)
 				a.found, a.answered = append(a.found, more...), max(a.answered, n)
 				return err
 			}
+			also := func(x Query) error { return alsoAs(x, true) }
 			// Absolute order also searches by title and running number; a Source
 			// that failed or was skipped is said once.
 			if aq, ok := absoluteQuery(ti, ep); isShow && ok && words == "" {
@@ -458,6 +456,9 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				if err := also(aq); err != nil {
 					return a, err
 				}
+			}
+			if err := askSaved(ti, q, words, func(x Query) error { return alsoAs(x, isShow) }); err != nil {
+				return a, err
 			}
 			// A show named by one short word is also asked for with its year.
 			if yq, ok := yearQuery(ti, q); isShow && ok && words == "" {
@@ -495,6 +496,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
 			return nil
 		}
+		judged := s.pickRulesView(ctx, c, isShow, shows, out, handSearch, skipGate)
 		weigh := func() error {
 			if err := judge(all); err != nil {
 				return err
@@ -505,7 +507,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			return nil
 		}
 		all = dedupe(got.found)
-		s.realSeeders(ctx, all)
+		s.realSeeders(ctx, all, judged)
 		if err := weigh(); err != nil {
 			return err
 		}
@@ -515,7 +517,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if err != nil {
 				return err
 			}
-			s.realSeeders(ctx, kept.found)
+			s.realSeeders(ctx, kept.found, judged)
 			got = got.and(kept)
 			if len(kept.found) > 0 {
 				all = dedupe(append(all, kept.found...))
@@ -594,9 +596,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 	case winner >= 0 && vs[winner].Outcome == "held":
 		name := all[winner].item.Title
-		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); errors.Is(err, ErrBusy) {
-			result["skipped"] = err.Error()
-			r.SetResult(result)
+		if err := s.settleHeldFor(ctx, pickSlots, ids[winner], name, vs[winner], by); s.heldUnsettled(ctx, r, result, err, by, ti.ID, slotID, ids[winner], name, vs[winner].HoldUntil, note) {
 			return nil
 		} else if err != nil {
 			return err
@@ -766,32 +766,4 @@ func refusedData(found int, blocked string) map[string]any {
 		return nil
 	}
 	return map[string]any{"found": found}
-}
-
-// leftoverHolds says, for an episode with no file, that a leftover file in
-// its Version's folder names it ("" when none does): an automatic search
-// then leaves it alone, so no second copy lands beside a file that may be
-// that episode. A person's own search still runs.
-func (s *Searcher) leftoverHolds(ctx context.Context, c slotCtx) (string, error) {
-	if c.ti.Kind != "show" || c.it.Kind != "episode" || c.sl.FileID != nil {
-		return "", nil
-	}
-	db := s.Store.Read()
-	refs := func() ([]mediafiles.EpisodeRef, error) {
-		its, err := mediafiles.EpisodesOfTitle(ctx, db, c.ti.ID)
-		out := make([]mediafiles.EpisodeRef, len(its))
-		for i, it := range its {
-			out[i] = mediafiles.RefOf(it)
-		}
-		return out, err
-	}
-	order := "aired"
-	if c.ti.EpisodeOrder != nil {
-		order = *c.ti.EpisodeOrder
-	}
-	held, err := mediafiles.LeftoverEpisodes(ctx, db, c.ver.ID, order, refs)
-	if err != nil || !held[c.it.ID] {
-		return "", err
-	}
-	return "a leftover file in the folder names " + mediafiles.RefOf(c.it).Label() + ": match it to the episode or dismiss it first", nil
 }

@@ -92,6 +92,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	a.dlh.CopyRoutes(m)
 	(&movies.Handlers{Lib: a.s.Library, KidMax: a.kidMax, AllowedTitleIDs: a.allowedTitleIDs}).Routes(m)
 	a.mf.Routes(m)
+	mediafiles.TrailerRoutes{Store: a.s.Store, Queue: a.s.Queue}.Routes(m)
 	a.dl.Routes(m)
 	(&library.OrganiseHandlers{OrganiseDeps: library.OrganiseDeps{Store: a.s.Store, Lib: a.s.Library, Queue: a.s.Queue, TitleID: a.titleID, Fail: library.WriteError}}).Routes(m)
 	(&library.FileSaveHandlers{Store: a.s.Store}).Routes(m)
@@ -110,6 +111,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	(&plugins.LanguageHandlers{Languages: a.s.Languages, SetupOpen: func(w http.ResponseWriter, r *http.Request) bool {
 		return a.s.Auth != nil && a.s.Auth.SetupOpen(w, r)
 	}}).Routes(m)
+	(&plugins.ThemePackHandlers{Packs: a.s.ThemePacks}).Routes(m)
 	a.scheduleHandlers().Routes(m)
 	m.HandleFunc("GET /api/v1/metadata/search", a.searchMetadata)
 	(&metadata.Handlers{Up: func(ctx context.Context) bool { return a.s.MetadataUp == nil || a.s.MetadataUp(ctx) }, FakeIP: metadata.ServerFakeIP, OwnTMDB: a.s.MetadataOwnTMDB}).Routes(m)
@@ -143,6 +145,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 			return t.Email, err
 		}}).Routes(m)
 	(&requests.WatchlistHandlers{Store: a.s.Store, Queue: a.s.Queue, Watchlists: func() *requests.Watchlists { return a.s.Watchlists }, Person: a.person}).Routes(m)
+	(&requests.WetrakrHandlers{Store: a.s.Store, Queue: a.s.Queue, Wetrakr: func() *requests.Wetrakr { return a.s.Wetrakr }, Actor: actor}).Routes(m)
 	(&requests.ReportHandlers{Svc: a.s.Asks, Store: a.s.Store, Person: a.person, KidMax: a.kidMax, TitleGate: a.controls.ReportTitleGate}).Routes(m)
 	(&requests.AskedByHandlers{Store: a.s.Store, KidMax: a.kidMax, AllowedTitleIDs: a.allowedTitleIDs}).Routes(m)
 	(&requests.FollowHandlers{Svc: a.s.Asks, Person: a.person, Title: a.titleID, Changed: a.mh().FollowsChanged}).Routes(m)

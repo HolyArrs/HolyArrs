@@ -261,6 +261,7 @@
 	"requests.add.cancel": "Cancel",
 	"requests.add.submit": "Add to Library",
 	"requests.add.laterHint": "Adds it to the Library without downloading. Pick Download now when you have room.",
+	"requests.add.upgradeHint": "Only a release better than the copy on your media server is downloaded.",
 	"requests.add.later": "Add for later",
 	"requests.add.submitChoose": "Add and choose a release",
 	"requests.addArtist.albums": "Albums to keep up to date",
@@ -292,6 +293,7 @@
 	"requests.addShow.moreHint": "Like every episode in 4K next to HD, with its own Pick rules and folder.",
 	"requests.addShow.sameFolder": "Same folder as the main copy: the show gets its own folder named with “[{label}]”.",
 	"requests.addShow.noSearch": "Missing episodes are searched at the next feed check and each night. Tick Search when added to start now.",
+	"requests.addShow.upgradeHint": "Only episodes below your quality on the media server are kept, and only a better release is downloaded.",
 	"requests.ask.title": "Ask for {name}",
 	"requests.ask.titleBare": "Ask for",
 	"requests.ask.bare": "Ask",
@@ -640,5 +642,6 @@
 	"requests.add.autoGoes": "Goes to {folder} ({group}).",
 	"requests.add.autoNone": "No storage group has a folder with room right now.",
 	"requests.lists.simkl": "Simkl list",
-	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped"
+	"requests.lists.simklHint": "watching, plantowatch, hold, completed, dropped",
+	"requests.window.usualFolder": "Usual folder"
 }

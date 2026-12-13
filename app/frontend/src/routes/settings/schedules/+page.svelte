@@ -197,7 +197,7 @@
 										<span class="dot {dot(s)}" title={stateWords[s.state]}><span class="sr-only">{stateWords[s.state]}</span></span>
 										<span class="name-copy">
 											<b>{serverWords(s.label)}</b>
-											<span class="about" title={s.about}>{s.about}</span>
+											<span class="about" title={serverWords(s.about)}>{serverWords(s.about)}</span>
 										</span>
 									</div>
 									<div class="meta">
@@ -243,7 +243,7 @@
 									<form class="editor" id="ed-{s.kind}" aria-label={t('settings.schedules.howOftenRuns', { label: serverWords(s.label) })} onsubmit={(e) => save(e, s)}>
 										<div class="ed-row">
 											<div class="ed-copy">
-												<span class="ed-about">{s.about}</span>
+												<span class="ed-about">{serverWords(s.about)}</span>
 												<label for="ev-{s.kind}">{t('settings.schedules.every', { unit: u.word })}</label>
 												<span class="hint">{t('settings.schedules.range', { min: s.min_s / u.size, max: s.max_s / u.size, unit: u.word })}</span>
 											</div>
@@ -292,8 +292,8 @@
 								<div class="name">
 									<span class="dot {runTone(l.state) === 'ok' ? 'ok' : runTone(l.state) === 'fail' ? 'fail' : runTone(l.state) === 'wait' ? 'busy' : 'off'}" title={runWord(l)}><span class="sr-only">{runWord(l)}</span></span>
 									<span class="name-copy">
-										<b>{l.name}</b>
-										{#if l.reason}<span class="about" title={l.reason}>{l.reason}</span>{/if}
+										<b>{serverWords(l.name)}</b>
+										{#if l.reason}<span class="about" title={serverWords(l.reason)}>{serverWords(l.reason)}</span>{/if}
 									</span>
 								</div>
 								<div class="meta">
@@ -375,11 +375,11 @@
 	.why { color: var(--text-muted); }
 	.why a { color: var(--accent-text); font-weight: 600; }
 	.took { color: var(--text-muted); }
-	.stale-note { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--wait) 10%, transparent); color: var(--text); }
+	.stale-note { padding: 8px 10px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--wait) 10%, transparent); color: var(--text); }
 
 	/* The interval editor opens under its row, like an inset sheet. */
 	li.open { background: color-mix(in srgb, var(--surface-2) 55%, transparent); }
-	.editor { display: grid; gap: 12px; margin: 0 12px 12px 36px; padding: 14px 16px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line), 0 6px 20px -12px rgb(0 0 0 / 30%); animation: open var(--dur-fast, 160ms) var(--ease-out); }
+	.editor { display: grid; gap: 12px; margin: 0 12px 12px 36px; padding: 14px 16px; border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line), 0 6px 20px -12px color-mix(in srgb, var(--shade, #000) 30%, transparent); animation: open var(--dur-fast, 160ms) var(--ease-out); }
 	@keyframes open { from { opacity: 0; transform: translateY(-4px); } }
 	.ed-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; justify-content: space-between; }
 	.ed-row + .ed-row { padding-top: 12px; border-top: 1px solid var(--line); }

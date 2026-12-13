@@ -17,6 +17,7 @@
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { ago } from '#lib/core/format.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -72,7 +73,8 @@
 					...settings,
 					every_minutes: Number(settings.every_minutes),
 					flap_guard: Number(settings.flap_guard),
-					low_space_mb: Number(settings.low_space_mb)
+					low_space_mb: Number(settings.low_space_mb),
+					full_warn_days: Number(settings.full_warn_days)
 				})
 			);
 			update = await api.get<UpdateInfo>('/app/update');
@@ -149,7 +151,7 @@
 					<li data-testid="health-check" data-state={c.state}>
 						<span class="grow small">
 							<b>{nm.label}</b>{#if nm.subject}{' '}<span class="subj" title={nm.subject}>{shortPath(nm.subject)}</span>{/if}
-							{#if c.message}<br /><span class="muted">{c.message}</span>{/if}
+							{#if c.message}<br /><span class="muted">{serverWords(c.message)}</span>{/if}
 						</span>
 						<!-- A fine check says nothing more: the card's heading already says Fine. -->
 						{#if c.state !== 'ok'}
@@ -178,6 +180,9 @@
 				</Field>
 				<Field id="hs-low" label={t('settings.health.lowSpace')} hint={t('settings.health.lowSpaceHint')} unit={t('health.unit.mb')}>
 					<input id="hs-low" class="input" type="number" min="0" bind:value={settings.low_space_mb} />
+				</Field>
+				<Field id="hs-full" label={t('settings.health.fullDays')} hint={t('settings.health.fullDaysHint')}>
+					<input id="hs-full" class="input" type="number" min="0" max="365" bind:value={settings.full_warn_days} />
 				</Field>
 				{#if settingsError}<p class="form-error" role="alert">{settingsError}</p>{/if}
 				{#snippet advanced()}

@@ -38,6 +38,9 @@ type ReleaseFacts struct {
 	// current File (the text is the attribution shown). It counts only when
 	// the current step is known and no hard check or veto failed.
 	PolicyUpgrade string
+	// WholeMinutes is how long everything in the Release runs, for the
+	// bitrate estimate; 0 when not all of it is known.
+	WholeMinutes int
 }
 
 // TitleRef is a library Title as the matcher sees it.
@@ -91,14 +94,16 @@ type SlotSet struct {
 	Match          Match
 	SlotIDs        []int64
 	RuntimeMinutes int
-	Out            bool // the ReleaseFacts gate is open (movies) or the air date passed
-	MinSeeders     *int
-	FreeleechOnly  bool
-	TurnedDown     []string // names or info hashes turned down for these Slots
-	Current        *Current
-	HandSearch     bool // a person started a single-Item search
-	Listing        bool // the search only lists Releases; a person picks one, nothing is chosen on its own
-	SkipGate       bool // a bulk search with bulk_search_respects_gate off
+	// WholeMinutes is RuntimeMinutes when it covers all the Release holds.
+	WholeMinutes  int
+	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed
+	MinSeeders    *int
+	FreeleechOnly bool
+	TurnedDown    []string // names or info hashes turned down for these Slots
+	Current       *Current
+	HandSearch    bool // a person started a single-Item search
+	Listing       bool // the search only lists Releases; a person picks one, nothing is chosen on its own
+	SkipGate      bool // a bulk search with bulk_search_respects_gate off
 	// GateDetail replaces the gate's words (an episode or a season that has
 	// not aired yet).
 	GateDetail string

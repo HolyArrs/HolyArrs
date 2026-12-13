@@ -34,11 +34,14 @@ test.beforeAll(async ({ browser }) => {
 
 test('plugins: the real server answer shows its notices', async ({ page }) => {
 	await signIn(page, owner());
-	await page.goto('/plugins');
-	await expect(page.getByRole('heading', { name: 'Plugins', level: 1 })).toBeAttached();
+	// The old address and its bookmarks (with a #<id>) still land here.
+	await page.goto('/plugins#nothing');
+	await expect(page).toHaveURL(/\/add-ons#nothing$/);
+	await expect(page.getByRole('heading', { name: 'Add-ons', level: 1 })).toBeAttached();
+	await expect(page.getByTestId('addons-tabs').getByRole('link', { name: 'Plugins' })).toHaveAttribute('aria-current', 'page');
 	// The signing keys are pinned now; off Linux the page says plugins can't run here.
 	if (process.platform !== 'linux') await expect(page.getByTestId('plugins-notice').first()).toContainText('Plugins run only on Linux.');
-	await expect(page.getByRole('navigation').getByRole('link', { name: 'Plugins' }).first()).toBeVisible();
+	await expect(page.getByRole('navigation').getByRole('link', { name: 'Add-ons' }).first()).toBeVisible();
 });
 
 async function pick(page: Page, item: string) {
@@ -76,7 +79,7 @@ for (const width of [1366, 375]) {
 		await signIn(page, owner());
 		const calls: string[] = [];
 		await withFake(page, calls);
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		const rows = page.getByTestId('plugin-row');
 		const row = (id: string) => page.locator(`[data-testid="plugin-row"][data-id="${id}"]`);
 		await expect(rows).toHaveCount(4);
@@ -287,7 +290,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await signIn(page, owner());
 		const calls: string[] = [];
 		await withFake(page, calls);
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		for (const v of ['List', 'Cards', 'Large']) {
 			await pick(page, v);
 			const row = (id: string) => page.locator(`[data-testid="plugin-row"][data-id="${id}"]`);
@@ -343,7 +346,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		Object.assign(ov.plugins[0], { stats: { downloads: 1234, week: 50, stars: 12, listed: day(3) + 'T05:00:00Z' }, updated: day(2) });
 		Object.assign(ov.plugins[1], { stats: { downloads: 61000, week: 5, listed: '2026-01-01T00:00:00Z' }, updated: '2026-01-01' });
 		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: ov }));
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		const row = (id: string) => page.locator(`[data-testid="plugin-row"][data-id="${id}"]`);
 		await expect(row('tailscale').getByTestId('plugin-downloads')).toContainText('1.2K downloads');
 		await expect(row('tailscale').getByTestId('plugin-new')).toHaveText('New');
@@ -421,7 +424,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 			if (r.url().endsWith('/start')) Object.assign(p, { running: true, enabled: true, disabled_reason: undefined });
 			return route.fulfill({ json: { ok: true } });
 		});
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		const row = (id: string) => page.locator(`[data-testid="plugin-row"][data-id="${id}"]`);
 		for (const v of ['Cards', 'Large', 'List']) {
 			await pick(page, v);
@@ -535,7 +538,7 @@ test('plugins: approving sends every folder it asked for', async ({ browser }) =
 		return route.fulfill({ json: { ...fake, plugins: [one] } });
 	});
 	await page.route('**/api/v1/library-folders', (route) => route.fulfill({ json: { library_folders: [{ label: 'Movies', path: '/data/movies' }] } }));
-	await page.goto('/plugins#folders');
+	await page.goto('/add-ons#folders');
 	const panel = page.getByTestId('plugin-detail');
 	await panel.getByTestId('plugin-folder-media').selectOption('/data/movies');
 	// A grant from outside the Library already shows as itself.
@@ -571,7 +574,7 @@ test('plugins: import check warning and hold switch', async ({ browser }) => {
 			return route.fulfill({ json: { ...fake, plugins: [checker, other] } });
 		});
 		await page.route('**/api/v1/library-folders', (route) => route.fulfill({ json: { library_folders: [{ label: 'Music', path: '/data/music' }] } }));
-		await page.goto('/plugins#fingerprint');
+		await page.goto('/add-ons#fingerprint');
 		const panel = page.getByTestId('plugin-detail');
 		await expect(panel.getByTestId('approve-warning').filter({ hasText: 'Can stop imports' })).toBeVisible();
 		const hold = panel.getByTestId('plugin-import-check-hold');
@@ -585,7 +588,7 @@ test('plugins: import check warning and hold switch', async ({ browser }) => {
 		expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 		await hold.scrollIntoViewIfNeeded();
 		await page.screenshot({ path: test.info().outputPath(`import-check-${width}.png`), fullPage: true });
-		await page.goto('/plugins#reader');
+		await page.goto('/add-ons#reader');
 		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-import-check-hold')).toHaveCount(0);
 		await page.context().close();
 	}
@@ -607,7 +610,7 @@ test('plugins: settings save, restart failure and own fields', async ({ browser 
 		}
 		return route.fulfill({ json: ov });
 	});
-	await page.goto('/plugins#tailscale');
+	await page.goto('/add-ons#tailscale');
 	const panel = page.getByTestId('plugin-detail');
 	await panel.getByTestId('plugin-settings').click();
 	const form = page.getByTestId('plugin-settings-form');
@@ -641,10 +644,10 @@ for (const width of [1366, 390]) {
 			}
 			return route.fulfill({ json: ov });
 		});
-		await page.goto('/plugins#new-dev');
+		await page.goto('/add-ons#new-dev');
 		await expect(page.getByTestId('plugin-dev-install')).toBeVisible();
 		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-settings')).toHaveCount(0);
-		await page.goto('/plugins#my-dev');
+		await page.goto('/add-ons#my-dev');
 		const panel = page.getByTestId('plugin-detail');
 		await expect(panel.getByTestId('plugin-dev-install')).toBeVisible();
 		await panel.getByTestId('plugin-settings').click();
@@ -675,7 +678,7 @@ for (const width of [1366, 390]) {
 			}
 			return route.fulfill({ json: ov });
 		});
-		await page.goto('/plugins#tailscale');
+		await page.goto('/add-ons#tailscale');
 		await page.getByTestId('plugin-detail').getByTestId('plugin-settings').click();
 		const form = page.getByTestId('plugin-settings-form');
 		const save = form.getByTestId('plugin-settings-save');
@@ -715,7 +718,7 @@ test('plugins: logos and developer pictures never load from github.com', async (
 		const u = new URL(r.url());
 		if (u.hostname !== '127.0.0.1' && u.hostname !== 'localhost' && u.protocol !== 'data:') outside.push(u.href);
 	});
-	await page.goto('/plugins#tailscale');
+	await page.goto('/add-ons#tailscale');
 	const panel = page.getByTestId('plugin-detail');
 	await expect(panel.locator('img.pic')).toHaveAttribute('src', /\/api\/v1\/plugin-images\/images\/tailscale\/icon-128\.webp$/);
 	await expect.poll(() => pictures).toContain('/api/v1/plugin-images/images/avatars/CoderLuii-64.webp');
@@ -731,7 +734,7 @@ test('plugins: deep link, Esc and Update all', async ({ browser }) => {
 	await signIn(page, owner());
 	const calls: string[] = [];
 	await withFake(page, calls);
-	await page.goto('/plugins#old-thing');
+	await page.goto('/add-ons#old-thing');
 	const panel = page.getByTestId('plugin-detail');
 	await expect(panel).toHaveAttribute('data-id', 'old-thing');
 	await page.keyboard.press('Escape');
@@ -761,7 +764,7 @@ test('plugins: one file lock choice for the install', async ({ browser }) => {
 		ov = { ...ov, allow_no_file_lock: JSON.parse(r.postData() ?? '{}').allow_without, no_file_lock_asked: true };
 		return route.fulfill({ json: { ok: true } });
 	});
-	await page.goto('/plugins');
+	await page.goto('/add-ons');
 	const card = page.getByTestId('plugins-nolock');
 	await expect(card).toContainText("container's security profile (seccomp)");
 	await expect(card).toContainText('Let signed plugins run with the other safety limits?');
@@ -797,7 +800,7 @@ for (const width of [1280, 390]) {
 		await page.route('**/api/v1/plugins', (route) => route.fulfill({ json: { ...withCaps, no_caps: noCaps } }));
 		for (const on of [false, true]) {
 			noCaps = on;
-			await page.goto('/plugins');
+			await page.goto('/add-ons');
 			await page.getByRole('button', { name: 'Open MCP Server' }).click();
 			const scopes = page.getByTestId('plugin-detail').getByTestId('plugin-scopes');
 			await expect(scopes).toContainText('Asks for 512 MiB of memory');
@@ -824,8 +827,8 @@ for (const width of [1280, 375]) {
 		await expect(page.getByTestId('remote-access')).toHaveCount(0);
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`remote-none-${width}.png`), fullPage: true });
-		await box.getByRole('link', { name: 'Go to Plugins' }).click();
-		await expect(page).toHaveURL(/\/plugins$/);
+		await box.getByRole('link', { name: 'Go to Add-ons' }).click();
+		await expect(page).toHaveURL(/\/add-ons$/);
 		await expect(page.getByTestId('plugin-row').first()).toBeVisible();
 		await expect(page.getByRole('link', { name: 'Remote access settings' })).toHaveCount(0);
 		await page.context().close();
@@ -854,7 +857,7 @@ for (const width of [1280, 375]) {
 			calls.push(`${r.method()} ${path}`);
 			return route.fulfill({ json: path.endsWith('/tailscale/remote/signout') ? { signed_out: true, removed_remotely: false } : { ok: true } });
 		});
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		await expect(page.getByTestId('remote-access')).toHaveCount(0);
 		await page.getByTestId('plugin-row').first().getByRole('button', { name: 'Open Tailscale' }).click();
 		await page.getByTestId('plugin-detail').getByRole('link', { name: 'Tailscale settings' }).click();
@@ -1050,7 +1053,7 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 			await signIn(page, owner());
 			await page.addInitScript((v) => localStorage.setItem('plugins.view', v), view);
 			await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: stress } }));
-			await page.goto('/plugins');
+			await page.goto('/add-ons');
 			await page.evaluate((v) => localStorage.setItem('plugins.view', v), view);
 			await page.reload();
 			await expect(page.getByTestId('plugin-card-foot')).toHaveCount(stress.length);
@@ -1105,7 +1108,7 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 			await page.screenshot({ path: test.info().outputPath(`stress-${view}-${width}.png`), fullPage: true });
 			if (view === 'large') return;
 			for (const p of stress) {
-				await page.goto(`/plugins#${p.id}`);
+				await page.goto(`/add-ons#${p.id}`);
 				const chips = page.getByTestId('plugin-detail').getByTestId('plugin-chips');
 				await expect(chips).toBeVisible();
 				const one = await chips.evaluate((c) => ({ rows: new Set([...c.querySelectorAll('dd')].map((d) => Math.round(d.getBoundingClientRect().top))).size, over: c.scrollWidth - c.clientWidth }));
@@ -1123,7 +1126,7 @@ for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
 		await signIn(page, owner());
 		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: [] } }));
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		await expect(page.getByTestId('plugins-add').first()).toBeVisible();
 		await expect(page.getByTestId('plugins-filter').first()).toBeVisible();
 		const tile = page.getByTestId('language-packs-card');
@@ -1146,7 +1149,7 @@ for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390,
 		await page.route('**/api/v1/languages', (route) =>
 			route.fulfill({ json: { languages: langCodes.map((code, i) => ({ code, state: code === 'en' ? 'built_in' : i % 9 === 1 ? 'installed' : 'available', size: 180_000 + i * 1000 })) } })
 		);
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		await page.getByTestId('language-packs-card').locator('.open').click();
 		const sheet = page.locator('.ui-sheet[open]');
 		await expect(sheet.getByTestId('language-row')).toHaveCount(langCodes.length);
@@ -1223,7 +1226,7 @@ for (const [width, height] of [[1440, 900], [1280, 800], [390, 844]] as const) {
 			if (url.pathname.endsWith('/activity')) return route.fulfill({ json: { calls: [], refused: 0, limited: 0 } });
 			return route.fulfill({ json: { ...fake, plugins: [heavy] } });
 		});
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		const shot = (n: string) => page.screenshot({ path: test.info().outputPath(`fit-${n}-${width}.png`) });
 		// The plugin's own window (About, access, approvals).
 		await page.getByTestId('plugin-row').first().locator('.open').click();
@@ -1259,7 +1262,7 @@ test('plugins: Language Packs row lines up in the list view', async ({ browser }
 	await signIn(page, owner());
 	await page.addInitScript(() => localStorage.setItem('plugins.view', 'list'));
 	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: fake }));
-	await page.goto('/plugins');
+	await page.goto('/add-ons');
 	const row = page.getByTestId('language-packs-card');
 	await expect(row).toContainText('1.0.0');
 	const btn = await row.locator('.st').boundingBox();
@@ -1283,7 +1286,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 			calls.push(`${r.method()} ${new URL(r.url()).pathname}`);
 			return route.fulfill({ json: { ok: true } });
 		});
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		await page.locator('[data-testid="plugin-row"][data-id="subtitle-log"]').getByTestId('plugin-card-install').click();
 		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/subtitle-log/dev-install');
@@ -1312,7 +1315,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 			if (r.method() === 'POST' && u.endsWith('/tailscale/start')) running = true;
 		});
 		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? [{ plugin: 'tailscale', id: 'status', title: 'Status' }] : [] } }));
-		await page.goto('/plugins');
+		await page.goto('/add-ons');
 		const row = page.locator('[data-testid="plugin-row"][data-id="tailscale"]');
 		const open = row.getByTestId('plugin-card-open');
 		await expect(open).toHaveCount(0);
@@ -1332,9 +1335,9 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await row.getByTestId('plugin-card-start').click();
 		await expect(open).toBeVisible();
 		// The sidebar never gets the page.
-		await expect(page.locator('a[href$="/plugins/tailscale/status"]').and(page.locator('[aria-label="Sidebar"] a'))).toHaveCount(0);
+		await expect(page.locator('a[href$="/add-ons/tailscale/status"]').and(page.locator('[aria-label="Sidebar"] a'))).toHaveCount(0);
 		await open.click();
-		await expect(page).toHaveURL(/\/plugins\/tailscale\/status$/);
+		await expect(page).toHaveURL(/\/add-ons\/tailscale\/status$/);
 		await expect(page.getByTestId('plugin-page')).toBeVisible();
 		await page.screenshot({ path: test.info().outputPath(`page-${width}.png`) });
 		await page.context().close();

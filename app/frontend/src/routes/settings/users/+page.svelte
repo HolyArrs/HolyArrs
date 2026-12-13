@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
+	import { copyText } from '#lib/ui/clipboard.ts';
 	import PersonText from '#lib/ui/PersonText.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
@@ -51,7 +52,8 @@
 	const permWord = $derived<Record<Perm, string>>({
 		ask: t('settings.users.permAsk'),
 		ask_four_k: t('settings.users.permAsk4k'),
-		auto_approve: t('settings.users.permAuto'),
+		auto_approve: t('settings.users.permAutoMovies'),
+		auto_approve_shows: t('settings.users.permAutoShows'),
 		auto_approve_four_k: t('settings.users.permAuto4k'),
 		approve: t('settings.users.permApprove'),
 		manage_library: t('settings.users.permLibrary'),
@@ -59,11 +61,11 @@
 		save_files: t('settings.users.permSaveFiles')
 	});
 	const defaults: Record<'admin' | 'member', Perm[]> = {
-		admin: ['ask', 'ask_four_k', 'auto_approve', 'approve', 'manage_library'],
+		admin: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'approve', 'manage_library'],
 		member: ['ask']
 	};
 	// What new people start with, set in the New people card; the invite form opens with it.
-	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k'], to_change: 0 });
+	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k'], to_change: 0 });
 	const memberDefaults = $derived(newPeople.perms.filter((p) => session.can(p)));
 	const roleWord = $derived<Record<string, string>>({ owner: t('settings.users.owner'), admin: t('settings.users.admin'), member: t('settings.users.member') });
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', silo: 'Silo' };
@@ -98,7 +100,7 @@
 
 	let users = $state<User[]>([]);
 	let invites = $state<Invite[]>([]);
-	let allPerms = $state<Perm[]>(['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
+	let allPerms = $state<Perm[]>(['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
 	let loaded = $state(false);
 	let error = $state('');
 	let hasData = $state(false);
@@ -240,7 +242,7 @@
 
 	async function copyLink() {
 		try {
-			await navigator.clipboard.writeText(link);
+			if (!(await copyText(link))) throw new Error('copy');
 			toasts.push(t('settings.users.linkCopied'), 'ok');
 		} catch {
 			toasts.push(t('settings.users.copyFailed'), 'fail', { body: t('settings.users.selectInstead') });
@@ -299,7 +301,8 @@
 			shows: l?.shows_per_week == null ? '' : String(l.shows_per_week),
 			music: l?.music_per_week == null ? '' : String(l.music_per_week)
 		};
-		editQualities = { movie: l?.qualities?.movie ?? null, show: l?.qualities?.show ?? null };
+		const q = l?.qualities;
+		editQualities = { movie: q?.movie ?? null, show: q?.show ?? null, movie_both: !!q?.movie_both, show_both: !!q?.show_both };
 		editFolders = { movie: l?.folders?.movie ?? 0, show: l?.folders?.show ?? 0, music: l?.folders?.music ?? 0 };
 		editOpen = true;
 	}
@@ -352,10 +355,11 @@
 
 	// The person whose Delete was pressed; the row asks before anything goes.
 	let deleting = $state<number | null>(null);
-	async function deletePerson(u: User) {
+	async function deletePerson(u: User, mediaOff: boolean) {
 		saving = true;
 		try {
-			await api.del(`/users/${u.id}`);
+			const r = await api.del<{ media_failed?: string[] } | undefined>(`/users/${u.id}${mediaOff ? '?media=off' : ''}`);
+			if (r?.media_failed?.length) toasts.push(t('settings.users.mediaOffFailed', { servers: r.media_failed.join(', ') }), 'fail');
 			toasts.push(t('settings.users.deleted', { name: u.name }), 'ok');
 			deleting = null;
 			await load();
@@ -495,7 +499,7 @@
 						</div>
 					{/if}
 					{#if deleting === u.id}
-						<DeletePersonAsk name={u.name} busy={saving} onyes={() => deletePerson(u)} onno={() => ((deleting = null), queueMicrotask(() => focusAfterAsk(document, u.id, false)))} />
+						<DeletePersonAsk name={u.name} userId={u.id} {isOwner} busy={saving} onyes={(off) => deletePerson(u, off)} onno={() => ((deleting = null), queueMicrotask(() => focusAfterAsk(document, u.id, false)))} />
 					{/if}
 				</li>
 			{/each}
@@ -505,8 +509,7 @@
 	<NewPeopleCard people={newPeople} {permWord} {isOwner} onsaved={savedNewPeople} onapplied={load} />
 
 	{#if hasData}<HiddenCard people={names} />{/if}
-
-	<InviteLinks {invites} {roleWord} onchange={load} />
+	<InviteLinks {isOwner} {invites} {roleWord} onchange={load} />
 {/if}
 
 <!-- Library access (#1346): a part turned off here is never shown to the person. Never offered for the owner. -->

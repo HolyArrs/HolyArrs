@@ -87,8 +87,8 @@ func (h *AskHandlers) askError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	case errors.Is(err, ErrNotYours), errors.Is(err, ErrAboveLimit):
 		webserver.Fail(w, http.StatusForbidden, err.Error())
-	case errors.Is(err, ErrNoteLength), errors.Is(err, ErrPerWeek), errors.Is(err, ErrStreamingRegion), errors.Is(err, ErrStreamingServices), errors.Is(err, ErrNoMyServices), errors.Is(err, ErrEmail), errors.Is(err, ErrDiscordID), errors.Is(err, ErrPushoverKey),
-		errors.Is(err, ErrNoSuchSeason), errors.Is(err, ErrBadEpisode), errors.Is(err, ErrNotAlbumTrack), errors.Is(err, ErrNotAskedPart), errors.Is(err, ErrNoFourKRules):
+	case errors.Is(err, ErrNoteLength), errors.Is(err, ErrPerWeek), errors.Is(err, ErrAnimeFourK), errors.Is(err, ErrStreamingRegion), errors.Is(err, ErrStreamingServices), errors.Is(err, ErrNoMyServices), errors.Is(err, ErrEmail), errors.Is(err, ErrDiscordID), errors.Is(err, ErrPushoverKey),
+		errors.Is(err, ErrNoSuchSeason), errors.Is(err, ErrBadEpisode), errors.Is(err, ErrNotAlbumTrack), errors.Is(err, ErrNotAskedPart), errors.Is(err, ErrNoFourKRules), errors.Is(err, ErrAnimeNoFourK):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	case errors.Is(err, ErrNoSuchAlbum), errors.Is(err, library.ErrCopyChoice):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
@@ -492,7 +492,7 @@ func (h *AskHandlers) approveAsk(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	var opt ApproveOptions
-	if !webserver.DecodeOptional(w, r, &opt, `send {} or any of library_folder_id, pick_rules_id, quality, audio_languages, seasons, episodes, albums, note`) {
+	if !webserver.DecodeOptional(w, r, &opt, `send {} or any of library_folder_id, pick_rules_id, quality, audio_languages, seasons, episodes, albums, also_copies, note`) {
 		return
 	}
 	_, said, err := h.Svc.ApproveSaying(r.Context(), v.ID, h.Person(r), opt)
