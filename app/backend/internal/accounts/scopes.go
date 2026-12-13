@@ -225,6 +225,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/explore/tail":                             webserver.NeedSignedIn,
 	"GET /api/v1/explore/top":                              webserver.NeedSignedIn,
 	"GET /api/v1/explore/service-top":                      webserver.NeedSignedIn,
+	"GET /api/v1/explore/catalog":                          webserver.NeedSignedIn,
 	"GET /api/v1/explore/genre":                            webserver.NeedSignedIn,
 	"GET /api/v1/explore/genre-row":                        webserver.NeedSignedIn,
 	"GET /api/v1/explore/new":                              webserver.NeedSignedIn,

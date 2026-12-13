@@ -11,6 +11,7 @@
 	import { createExploreStrip } from '#lib/discover/index.ts';
 	import { createExploreBanner } from '#lib/discover/index.ts';
 	import { createExploreServices } from '#lib/discover/index.ts';
+	import { CatalogFilters, CatalogGrid, GENRES, emptyFilter, filtering, parseFilter, writeFilter, type CatalogFilter } from '#lib/discover/index.ts';
 	import { cardAction, followsByTmdb, cardTmdb, discoverCard, matchOwned, ownedIndex, ownedMark, ownedTitle, cardIdentity, type ExploreCard, type ExploreRow } from '#lib/ui/title-cards.ts';
 	import { contextLine } from '#lib/ui/grow-lines.ts';
 	import { audienceOf } from '#lib/ui/title-status.ts';
@@ -97,6 +98,34 @@
 		if ((type === 'music' && !musicKept) || ((type === 'movies' || type === 'shows') && partOff(type))) setType('all');
 	});
 
+	// The catalog filters sit in the address too; with any picked, the grid stands in for the rows.
+	let filter = $state<CatalogFilter>(parseFilter(here().searchParams));
+	let filtersOpen = $state(false);
+	const catalogOn = $derived(type !== 'music' && filtering(filter));
+	/** The genres a filter can name: a tab's own, movie genres under All. */
+	const filterGenres = $derived(type === 'shows' ? GENRES.show : GENRES.movie);
+	function setFilter(f: CatalogFilter) {
+		// Filtering from a genre page starts from that page's genre, then leaves the page.
+		filter = f;
+		const url = new URL(here().href);
+		writeFilter(url.searchParams, f);
+		url.searchParams.delete('genre');
+		void goto(url, { replace: true, shallow: true, reset: false });
+		settleCancel?.();
+		back = null;
+		scrollTo({ top: 0, behavior: 'instant' });
+	}
+	function openFilters() {
+		filtersOpen = true;
+	}
+	/** Back to the grid: the scroll comes back once its pages are in. */
+	function gridLoaded() {
+		const v = back;
+		if (!v) return;
+		back = null;
+		void tick().then(() => scrollTo({ top: v.y, behavior: 'instant' }));
+	}
+
 	function setType(t: ExploreType) {
 		type = t;
 		try {
@@ -108,6 +137,9 @@
 		if (t === 'all') url.searchParams.delete('type');
 		else url.searchParams.set('type', t);
 		url.searchParams.delete('genre');
+		// Genre ids differ between movies and shows.
+		filter = { ...filter, with: [], without: [] };
+		if (t !== 'music') writeFilter(url.searchParams, filter);
 		void goto(url, { replace: true, shallow: true, reset: false });
 		// A new tab starts at its top, never at the last tab's scroll.
 		settleCancel?.();
@@ -156,7 +188,7 @@
 	$effect(() => () => settleCancel?.());
 	$effect(() => {
 		const v = back;
-		if (!v || !headLoaded) return;
+		if (!v || !headLoaded || catalogOn) return;
 		void rows.length;
 		void tick().then(() => {
 			if (back !== v) return;
@@ -210,6 +242,7 @@
 		},
 	};
 	const genreView = createExploreGenre(genreViewCtx);
+	const sheetValue = $derived(genreView.genreOn && genreView.genre && !filtering(filter) ? { ...emptyFilter(), with: [String(genreView.genre.id)] } : filter);
 	// The picker spans from the left edge of the type pills to the Genres button's right edge.
 	let typesBox = $state<HTMLElement>();
 	let pickW = $state(340);
@@ -570,6 +603,11 @@
 				</Popover>
 			</div>
 		{/if}
+		{#if type !== 'music'}
+			<div class="genre-pick">
+				<button class="filter-btn" type="button" aria-haspopup="dialog" onclick={openFilters}><Icon name="sliders" size={16} /><span>{t('discover.catalog.filters')}</span></button>
+			</div>
+		{/if}
 	</div>
 	<MetadataNotice />
 	{#if bannerView.musicBannerHold}
@@ -598,6 +636,19 @@
 
 	{#if type === 'music'}
 		<!-- Music: the music rows above only. -->
+	{:else if catalogOn}
+		<CatalogGrid {type} {filter} genres={filterGenres} onchange={setFilter} onloaded={gridLoaded}>
+			{#snippet card(raw: ExploreCard)}
+				{@const c = live(raw)}
+				{@const act = cardAction(c, { manage, ask: mayAsk })}
+				<PosterCard title={c.name} href={cardHref(c)} image={c.image} kind={c.kind} subtitle={c.subtitle} badges={c.badges} typed row="catalog" owned={ownedMark(c, ownedTitle(c, owned), who)} fresh={c.fresh} actionOnHover
+					preview={cardTmdb(c) && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined} followTmdb={followsByTmdb(c)}>
+					{#snippet action()}
+						{#if act && cardTmdb(c)}<IconButton icon="plus" label={act === 'add' ? t('discover.explore.add', { name: c.name }) : t('discover.explore.askFor', { name: c.name })} variant="glass" size="lg" aria-haspopup="dialog" aria-busy={flow?.busy(c) || undefined} onclick={() => void quick(c, act)} />{/if}
+					{/snippet}
+				</PosterCard>
+			{/snippet}
+		</CatalogGrid>
 	{:else if failed && !okOnce}
 		<LoadError hasData={false} message={t('discover.explore.couldNotLoadExplore')} onretry={load} {busy} />
 	{:else}
@@ -722,6 +773,7 @@
 </div>
 
 <QuickAsk bind:this={flow} onadded={() => void load()} />
+<CatalogFilters bind:open={filtersOpen} value={sheetValue} genres={filterGenres} onapply={setFilter} />
 
 <style>
 	.hero-wait { margin: 8px 0 0; border-radius: calc(24px * var(--radius-scale, 1)); overflow: hidden; min-height: max(380px, min(77svh, calc((100vw - var(--gutter) * 2) / 2.18))); display: grid; }
@@ -773,6 +825,11 @@
 	.genre-pick :global(.panel) { max-height: min(calc(100dvh - var(--topbar, 64px) - 96px), 560px); padding: 0; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 28%, transparent) transparent; }
 	.genre-pick :global(.panel::-webkit-scrollbar) { width: 8px; }
 	.genre-pick :global(.panel::-webkit-scrollbar-thumb) { border-radius: calc(8px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 28%, transparent); }
+	.filter-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-btn); font: 600 14px/1 var(--font-ui); background: var(--surface-2); color: var(--text); white-space: nowrap; }
+	.filter-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	@media (pointer: coarse) { .filter-btn { min-height: 44px; } }
+	/* Phones: the glyph alone, so the tabs and Genres keep their room. */
+	@media (max-width: 599px) { .filter-btn { width: 44px; justify-content: center; padding: 0; } .filter-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 	.genre-tiles { padding: 14px; }
 	@media (max-width: 767px) { .genre-pick :global(.panel) { max-width: calc(100vw - 16px); } .genre-tiles { padding: 10px; } }
 	.sentinel { height: 1px; }

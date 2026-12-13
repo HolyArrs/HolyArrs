@@ -132,6 +132,7 @@
   "GET /api/v1/explore/browse": "discover.explore.read",
   "GET /api/v1/explore/browse/category": "discover.explore.read",
   "GET /api/v1/explore/browse/section": "discover.explore.read",
+  "GET /api/v1/explore/catalog": "discover.explore.read",
   "GET /api/v1/explore/genre": "discover.explore.read",
   "GET /api/v1/explore/genre-row": "discover.explore.read",
   "GET /api/v1/explore/head": "discover.explore.read",

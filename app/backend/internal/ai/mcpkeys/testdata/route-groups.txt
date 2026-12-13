@@ -144,6 +144,7 @@ GET /api/v1/events see
 GET /api/v1/explore/browse see
 GET /api/v1/explore/browse/category see
 GET /api/v1/explore/browse/section see
+GET /api/v1/explore/catalog see
 GET /api/v1/explore/genre see
 GET /api/v1/explore/genre-row see
 GET /api/v1/explore/head see

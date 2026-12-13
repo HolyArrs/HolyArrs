@@ -144,6 +144,7 @@ GET /api/v1/events auth=manage_library scope=read assurance=false part=core
 GET /api/v1/explore/browse auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/browse/category auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/browse/section auth=signed_in scope=read assurance=false part=media
+GET /api/v1/explore/catalog auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/genre auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/genre-row auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/head auth=signed_in scope=read assurance=false part=media
