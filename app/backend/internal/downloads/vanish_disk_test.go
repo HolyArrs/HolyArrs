@@ -46,7 +46,7 @@ func TestRemovedAtFinishWithFilesOnDiskImports(t *testing.T) {
 	save := t.TempDir()
 	writeFile(t, filepath.Join(save, "Dune.Part.Two", "Dune.Part.Two.mkv"), 64)
 	lastSeenComplete(t, w, id, save, []domain.SeenFile{
-		{Name: "Dune.Part.Two/Dune.Part.Two.mkv", Size: 64},
+		{Name: "Dune.Part.Two/Dune.Part.Two.mkv", Size: 64, Priority: 1},
 		// Not on disk: a file the person chose not to download.
 		{Name: "Dune.Part.Two/Sample/sample.mkv", Size: 8},
 	})
@@ -97,11 +97,10 @@ func TestRemovedWithoutCompleteFilesStillVanishes(t *testing.T) {
 func TestCompleteOnDiskNeverLeavesTheSaveFolder(t *testing.T) {
 	save := t.TempDir()
 	writeFile(t, filepath.Join(filepath.Dir(save), "outside.mkv"), 64)
-	d := domain.Download{Progress: 1, SavePath: save, FilesSeen: []domain.SeenFile{{Name: "../outside.mkv", Size: 64}}}
-	if completeOnDisk(d, domain.Downloader{Protocol: "torrent"}) {
+	if filesComplete([]domain.SeenFile{{Name: "../outside.mkv", Size: 64}}, save, nil) {
 		t.Fatal("read a file outside the save folder")
 	}
-	if completeOnDisk(domain.Download{Progress: 1, SavePath: save, FilesSeen: []domain.SeenFile{{Name: "x.nzb", Size: 1}}}, domain.Downloader{Protocol: "usenet"}) {
+	if _, ok := (&Manager{}).completeOnDisk(domain.Download{Progress: 1, SavePath: save, FilesSeen: []domain.SeenFile{{Name: "x.nzb", Size: 1}}}, domain.Downloader{Protocol: "usenet"}); ok {
 		t.Fatal("usenet download taken for a torrent")
 	}
 }
@@ -109,8 +108,7 @@ func TestCompleteOnDiskNeverLeavesTheSaveFolder(t *testing.T) {
 func TestCompleteOnDiskNeedsTheDownloadItself(t *testing.T) {
 	save := t.TempDir()
 	writeFile(t, filepath.Join(save, "info.nfo"), 4)
-	d := domain.Download{Progress: 1, SavePath: save, FilesSeen: []domain.SeenFile{{Name: "Movie.mkv", Size: 64}, {Name: "info.nfo", Size: 4}}}
-	if completeOnDisk(d, domain.Downloader{Protocol: "torrent"}) {
+	if filesComplete([]domain.SeenFile{{Name: "Movie.mkv", Size: 64, Priority: 1}, {Name: "info.nfo", Size: 4, Priority: 1}}, save, nil) {
 		t.Fatal("a leftover .nfo finished the download")
 	}
 }

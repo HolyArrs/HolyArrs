@@ -118,6 +118,7 @@ type Manager struct {
 	hosts            map[string]chan struct{} // one send at a time per host (a slot of one)
 	lastSend         map[string]time.Time
 	missed           map[int64]missCount     // downloads missing from their Downloader, by id
+	moveTo           map[int64]string        // where a download's client moves its files once done (Job.MoveTo), by download id
 	emptySince       map[int64]time.Time     // Downloaders that answer with none of the followed jobs, since when
 	polls            map[int64]pollMark      // the last good read of a Downloader and whether one failed since, by Downloader id
 	sessions         map[int64]string        // a Downloader's client run id, by Downloader id
@@ -368,6 +369,35 @@ func (m *Manager) missedLongEnough(id int64, readAt time.Time) bool {
 	}
 	m.missed[id] = c
 	return c.n >= vanishAfterMisses && now.Sub(c.first) >= vanishMissingFor
+}
+
+// missedSince is when a download was first missed from its Downloader's list
+// in the current run of misses, zero if it is not missing.
+func (m *Manager) missedSince(id int64) time.Time {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.missed[id].first
+}
+
+// noteMoveTo keeps where a listed download's files will be moved once done,
+// for the look on disk after the client drops it (see completeOnDisk).
+func (m *Manager) noteMoveTo(id int64, to string) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if to == "" {
+		delete(m.moveTo, id)
+		return
+	}
+	if m.moveTo == nil {
+		m.moveTo = map[int64]string{}
+	}
+	m.moveTo[id] = to
+}
+
+func (m *Manager) moveTarget(id int64) string {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	return m.moveTo[id]
 }
 
 func (m *Manager) seen(id int64) {

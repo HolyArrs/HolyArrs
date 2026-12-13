@@ -146,6 +146,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			}
 			if ok {
 				m.seen(d.ID)
+				m.noteMoveTo(d.ID, j.MoveTo)
 				d = m.adoptID(ctx, d, j)
 			} else if !(d.State == "sent" && m.now().Sub(lastMoved(d)) < m.vanishGrace()) {
 				if !m.missedLongEnough(d.ID, readAt) {
@@ -321,16 +322,21 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 	last := lastMoved(d)
 	failReason := ""
 	forgot := forgotSince(d, restarted)
+	folder, onDisk := "", false
+	if !found {
+		folder, onDisk = m.completeOnDisk(d, dr)
+	}
 	switch {
 	case !found && d.State == "sent" && now.Sub(last) < m.vanishGrace():
 		// Added by URL: the Downloader is still fetching the file.
 		return true
-	case !found && completeOnDisk(d, dr):
+	case !found && onDisk:
 		// Removed by the Downloader the moment it finished, files still in place:
-		// import them as a finished download. Once the import is done, checkFinished
-		// ends the row like any finished torrent removed in the Downloader.
+		// import them as a finished download from where they are. Once the import
+		// is done, checkFinished ends the row like any finished torrent removed in
+		// the Downloader.
 		m.seen(d.ID)
-		next.State, next.Progress, next.StateReason = "finished", 1, nil
+		next.State, next.Progress, next.StateReason, next.SavePath = "finished", 1, nil, folder
 		next.FinishedAt = &now
 		next.Speed, next.UpSpeed, next.ETA = 0, 0, nil
 	case !found && forgot:
@@ -442,6 +448,9 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 				next.FilesSeen[i] = domain.SeenFile{Name: f.Name, Size: f.Size, Progress: f.Progress, Priority: f.Priority}
 			}
 		}
+	}
+	if !isActive(next.State) {
+		m.noteMoveTo(d.ID, "")
 	}
 	if next.State == "failed" || next.State == "vanished" {
 		m.failed(ctx, dr, d, next, st, domain.System)

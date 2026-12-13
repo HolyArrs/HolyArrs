@@ -470,6 +470,7 @@ complete
 complete_path
 completed
 completedLength
+completed_time
 completeness
 completion_date
 completion_on
@@ -1390,6 +1391,8 @@ mostly_gone
 motion
 mounted
 move
+move_completed
+move_completed_path
 move_job_id
 move_mod
 move_size
