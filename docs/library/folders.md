@@ -51,7 +51,7 @@ Under 100 MB free adds a low space note. Imports work until the disk fills.
 New in 1.1.3. Each folder can start new titles with its own quality, such as 4K for a `/movies-4k` folder.
 
 1. On the folder's card in **Settings > Library folders**, select the **Quality** row.
-2. Pick a quality, or **Use the default** to follow the default for that kind of title.
+2. Pick a quality, or **Use the default** to follow the default for that kind of title. The defaults are the **Quality** choices in **Settings > Movies and TV defaults**.
 
 The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
 
