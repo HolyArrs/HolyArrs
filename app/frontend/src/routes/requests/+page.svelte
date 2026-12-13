@@ -56,7 +56,7 @@
 	let person = $state(0);
 	const ofKind = $derived((kind === 'all' ? allAsks : allAsks.filter((a) => a.kind === kind)).filter((a) => !person || askedByOne(a, person)));
 	// A decision waiting out its Undo time already shows in its new tab.
-	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; timer: ReturnType<typeof setTimeout>; sending?: boolean };
+	type Pending = { mode: 'approve' | 'turn_down'; note: string; rulesId: number; quality?: string; langs: string[]; seasons?: number[]; episodes?: { season: number; episodes: number[] }[]; albums?: string[]; songs?: { album: string; recordings: string[] }[]; folderId?: number; also?: DecideOptions['also']; /** Sends it: on its own, or with the rest of its title's in order. */ run: () => Promise<unknown>; timer: ReturnType<typeof setTimeout>; sending?: boolean };
 	let pending = $state<Record<number, Pending>>({});
 	const viewOf = (a: Ask): Ask => {
 		const p = pending[a.id];
@@ -136,14 +136,14 @@
 			if (list.length && !list.some((a) => pending[a.id])) toasts.push(t(mode === 'approve' ? 'requests.page.couldNotApprove' : 'requests.page.couldNotDecline', { name: list.length === 1 ? list[0].name : t('requests.page.nRequests', { n: list.length }) }), 'fail', { body: t('requests.page.answeredAlready') });
 			return;
 		}
-		for (const id of ids) hold(id, mode, why, opt, setTimeout(() => void commit(id), UNDO_MS));
+		for (const id of ids) hold(id, mode, why, opt, () => commit(id), setTimeout(() => void commit(id), UNDO_MS));
 		chosen = new Set();
 		// Words follow the asks actually decided (some in the list may be answered already).
 		const one = ids.length === 1 ? (list.find((a) => a.id === ids[0])?.name ?? t('requests.page.theRequest')) : t('requests.page.nRequests', { n: ids.length });
 		offerUndo(ids, t(mode === 'approve' ? 'requests.page.approvedToast' : 'requests.page.declinedToast', { one }));
 	}
-	function hold(id: number, mode: 'approve' | 'turn_down', note: string, opt: DecideOptions | undefined, timer: ReturnType<typeof setTimeout>) {
-		pending[id] = { mode, note, rulesId: opt?.rulesId ?? 0, quality: opt?.quality, langs: opt?.langs ?? [], seasons: opt?.seasons, episodes: opt?.episodes, albums: opt?.albums, songs: opt?.songs, folderId: opt?.folderId, also: opt?.also, timer };
+	function hold(id: number, mode: 'approve' | 'turn_down', note: string, opt: DecideOptions | undefined, run: () => Promise<unknown>, timer: ReturnType<typeof setTimeout>) {
+		pending[id] = { mode, note, rulesId: opt?.rulesId ?? 0, quality: opt?.quality, langs: opt?.langs ?? [], seasons: opt?.seasons, episodes: opt?.episodes, albums: opt?.albums, songs: opt?.songs, folderId: opt?.folderId, also: opt?.also, run, timer };
 	}
 	/** The requests of one title, decided together: sent in order under one Undo, and the rest stay waiting if one is refused. */
 	function decide(list: Decision[]) {
@@ -154,14 +154,20 @@
 			return;
 		}
 		const ids = open.map((d) => d.ask.id);
-		const timer = setTimeout(async () => {
+		let started = false;
+		const send = async () => {
+			// The Undo time and leaving the page both call it; it goes once, in order.
+			if (started) return;
+			started = true;
+			clearTimeout(timer);
 			for (const [i, id] of ids.entries()) {
 				if (await commit(id)) continue;
 				for (const rest of ids.slice(i + 1)) delete pending[rest];
 				return;
 			}
-		}, UNDO_MS);
-		for (const d of open) hold(d.ask.id, d.mode, '', d.opt, timer);
+		};
+		const timer = setTimeout(() => void send(), UNDO_MS);
+		for (const d of open) hold(d.ask.id, d.mode, '', d.opt, send, timer);
 		chosen = new Set();
 		offerUndo(ids, t('requests.page.approvedToast', { one: open[0].ask.name }));
 	}
@@ -189,7 +195,7 @@
 		Object.keys(pending).forEach((id) => {
 			const t = undoToast.get(Number(id));
 			if (t) toasts.dismiss(t);
-			void commit(Number(id));
+			void pending[Number(id)]?.run();
 		})
 	);
 

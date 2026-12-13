@@ -167,7 +167,10 @@
 	const row = $derived(ctx.qualityRow(picked));
 	let quality = $state('');
 	// The copies: one tick each for the main copy and every copy kept apart, on for what was asked (also in another request).
-	const others = $derived(waiting(picked) ? ctx.siblings(picked) : []);
+	const found = $derived(waiting(picked) ? ctx.siblings(picked) : []);
+	// The requests there when the ticks were set: one arriving later is never declined unseen.
+	let known = $state<number[]>([]);
+	const others = $derived(found.filter((a) => known.includes(a.id)));
 	const copies = $derived(copyPills(row.pills, t('discover.titleLibrary.mainCopy')));
 	const askedCopies = $derived([...new Set([picked, ...others].map((a) => copyKey(row.pills, a)))]);
 	let copy = $state('');
@@ -182,11 +185,13 @@
 	const folders = $derived(ctx.foldersFor(picked));
 	let folderId = $state(0);
 	function resetChoices() {
+		known = untrack(() => found.map((a) => a.id));
 		const asked = untrack(() => askedCopies);
 		copy = asked[0] ?? '';
 		moreCopies = asked.slice(1);
 		quality = untrack(() => (mainAsked ? ctx.qualityRow(mainAsked).asked : (row.pills.find((p) => !p.extra)?.key ?? row.asked)));
-		folderId = untrack(() => picked.library_folder_id ?? 0);
+		// The folder asked for the main copy, else this request's.
+		folderId = untrack(() => (mainAsked ?? picked).library_folder_id ?? 0);
 	}
 	const chosen = $derived(row.pills.find((p) => p.key === quality) ?? row.pills.find((p) => p.key === row.asked));
 	// Keyed on the id value only: a list refresh hands a new object for the same ask and must not throw away the ticks and the Quality pick.

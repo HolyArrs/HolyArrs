@@ -320,10 +320,13 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 // checkAlso refuses further copies that could not be added, before the ask is
 // decided.
 func checkAlso(ctx context.Context, db querier, lines []QualityLine, kind string, also []AlsoCopy) error {
+	// One further copy a line, and there are no more copies than lines.
+	seen := map[string]bool{}
 	for _, c := range also {
-		if _, ok := lineByID(lines, c.Quality); !ok {
+		if _, ok := lineByID(lines, c.Quality); !ok || seen[c.Quality] {
 			return ErrQualityNotOffered
 		}
+		seen[c.Quality] = true
 		if c.Quality != QualityFourK {
 			continue
 		}
