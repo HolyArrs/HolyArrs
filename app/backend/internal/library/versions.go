@@ -81,7 +81,8 @@ func checkedVersionDownloader(tx *sql.Tx, requested *int64) (*int64, error) {
 // Downloader, so it cannot name one.
 func versionCategory(c string) (string, error) {
 	c = strings.TrimSpace(c)
-	if c == "*" || utf8.RuneCountInString(c) > 100 || strings.ContainsFunc(c, unicode.IsControl) {
+	// qBittorrent takes at most 64 and reads a slash as a subcategory.
+	if c == "*" || utf8.RuneCountInString(c) > 64 || strings.ContainsAny(c, `/\`) || strings.ContainsFunc(c, unicode.IsControl) {
 		return "", ErrVersionCategory
 	}
 	return c, nil

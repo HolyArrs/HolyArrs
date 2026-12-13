@@ -289,6 +289,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				break
 			}
 			d = dls[i]
+			m.sabVersionCategory(ctx, d)
 			ext, own, err := m.send(ctx, d, rel, slotID, hash, window > 0)
 			if err != nil {
 				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) {
@@ -300,7 +301,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				}
 				continue
 			}
-			dl = &domain.Download{DownloaderID: d.ID, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
+			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
 				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now}
 			if window > 0 && own {
 				dl.PackFiles = []domain.PackFile{}
@@ -775,9 +776,9 @@ func sourceDownloader(ctx context.Context, db database.Querier, rel domain.Relea
 	return nil
 }
 
-// versionDownloader returns a Version's chosen Downloader when it supports
-// this Release's protocol. A different protocol or removed Downloader leaves
-// the existing automatic selection in place.
+// versionDownloader returns a Version's chosen Downloader when it is among
+// all, the active Downloaders of this Release's protocol. One that was
+// removed or takes another protocol leaves the automatic selection in place.
 func versionDownloader(v mediafiles.Version, all []domain.Downloader) *domain.Downloader {
 	if v.DownloaderID == nil {
 		return nil

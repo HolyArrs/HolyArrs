@@ -309,6 +309,8 @@ type Download struct {
 	// PackFiles is set (not nil) for a season pack fetched a few episodes at a
 	// time, in episode order; empty while its file list is not known yet.
 	PackFiles []PackFile `db:"pack_files,json"`
+	// Category is the one it was sent with; empty for older Downloads.
+	Category string `db:"category"`
 }
 
 // User is a person who signs in: the one owner, admins and members.

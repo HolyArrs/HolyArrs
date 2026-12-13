@@ -211,7 +211,7 @@
 		const filledElsewhere = title.versions.some((o) => { const f = o.id !== v.id && slotOf(o)?.file; return !!f && f.State !== 'missing'; });
 		const actions = copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]);
 		// Before the destructive actions, which stay last.
-		const end = actions.findIndex((a) => a.destructive);
+		const end = actions.findIndex((a) => 'destructive' in a && a.destructive);
 		actions.splice(end < 0 ? actions.length : end, 0, items.routing);
 		return actions;
 	}

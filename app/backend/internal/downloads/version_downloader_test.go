@@ -98,15 +98,48 @@ func TestGrabUsesTheVersionsCategoryAndKeepsWatchingIt(t *testing.T) {
 	if len(w.fake.added) != 1 || w.fake.added[0]["category"] != "movies-4k" {
 		t.Fatalf("sent with %v, want category movies-4k", w.fake.added)
 	}
-	// Clearing it later keeps the old name watched: downloads may still sit there.
-	setCategory("")
 	var got domain.Downloader
-	if err := database.Get(context.Background(), w.s.Read(), "downloaders", d.ID, &got); err != nil {
-		t.Fatal(err)
+	watched := func(id int64, c string) bool {
+		t.Helper()
+		if err := database.Get(context.Background(), w.s.Read(), "downloaders", id, &got); err != nil {
+			t.Fatal(err)
+		}
+		return hasCategory(got.Categories(), c)
 	}
-	if !hasCategory(got.Categories(), "movies-4k") || hasCategory(got.OwnCategories(), "movies-4k") {
+	exec := func(q string, args ...any) {
+		t.Helper()
+		if err := w.s.Write(context.Background(), func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
+	var sent string
+	if err := w.s.Read().QueryRow("SELECT category FROM downloads").Scan(&sent); err != nil || sent != "movies-4k" {
+		t.Fatalf("download category %q, %v", sent, err)
+	}
+	// Clearing it keeps the old name watched while our Download still sits there.
+	setCategory("")
+	if !watched(d.ID, "movies-4k") || hasCategory(got.OwnCategories(), "movies-4k") {
 		t.Fatalf("categories %v, own %v", got.Categories(), got.OwnCategories())
 	}
+	// Once that Download is gone from the client, nothing holds the name.
+	exec("UPDATE downloads SET state = 'cleaned'")
+	if watched(d.ID, "movies-4k") {
+		t.Fatalf("still watching %v", got.Categories())
+	}
+	// Another app's category typed by mistake and changed at once is not kept.
+	setCategory("radarr")
+	setCategory("movies-4k")
+	if watched(d.ID, "radarr") || !watched(d.ID, "movies-4k") {
+		t.Fatalf("categories %v", got.Categories())
+	}
+	// A Version pinned to another Downloader is watched only there.
+	other := w.addDownloader(t, &domain.Downloader{Name: "4K box", Adapter: "qbittorrent", Protocol: "torrent", URL: d.URL, Priority: 30, AllowLocal: true})
+	exec("UPDATE versions SET downloader_id = ? WHERE id = (SELECT version_id FROM slots WHERE id = ?)", other, w.slotID)
+	if watched(d.ID, "movies-4k") || !watched(other, "movies-4k") {
+		t.Fatalf("pinned category on the wrong Downloader")
+	}
+	exec("UPDATE versions SET downloader_id = NULL")
+	setCategory("")
 	added := w.addDownloader(t, &domain.Downloader{Name: "Added later", Adapter: "qbittorrent", Protocol: "torrent", URL: d.URL, Priority: 40, AllowLocal: true})
 	if err := database.Get(context.Background(), w.s.Read(), "downloaders", added, &got); err != nil {
 		t.Fatal(err)

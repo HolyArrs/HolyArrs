@@ -9,7 +9,8 @@
 
 	// Call when the dialog opens, after setting both values.
 	export async function load() {
-		if (!options.length) options = (await api.get<{ downloaders: { id: number; name: string }[] }>('/downloaders')).downloaders;
+		// Read each time: a Downloader may have been removed since the last open.
+		options = (await api.get<{ downloaders: { id: number; name: string }[] }>('/downloaders')).downloaders;
 		// A removed Downloader leaves the Version on automatic.
 		if (!options.some((d) => d.id === downloader)) downloader = 0;
 	}
@@ -25,6 +26,6 @@
 </div>
 <div class="field">
 	<label for="{id}-category">{t('ui.versionRouting.category')}</label>
-	<input id="{id}-category" class="input" bind:value={category} maxlength="100" autocomplete="off" autocapitalize="off" spellcheck="false" />
+	<input id="{id}-category" class="input" bind:value={category} maxlength="64" autocomplete="off" autocapitalize="off" spellcheck="false" />
 	<span class="hint">{t('ui.versionRouting.categoryHint')}</span>
 </div>

@@ -228,12 +228,12 @@ func TestRemoveVersionRefusesWhileBusy(t *testing.T) {
 }
 
 func TestVersionCategory(t *testing.T) {
-	for in, want := range map[string]string{"": "", "  movies-4k ": "movies-4k", "tv/4k": "tv/4k"} {
+	for in, want := range map[string]string{"": "", "  movies-4k ": "movies-4k", "Movies 4K": "Movies 4K"} {
 		if got, err := versionCategory(in); err != nil || got != want {
 			t.Errorf("%q: %q, %v", in, got, err)
 		}
 	}
-	for _, in := range []string{"*", "a\nb", strings.Repeat("x", 101)} {
+	for _, in := range []string{"*", "a\nb", strings.Repeat("x", 65), "tv/4k", `a\\b`} {
 		if _, err := versionCategory(in); err == nil {
 			t.Errorf("%q accepted", in)
 		}
