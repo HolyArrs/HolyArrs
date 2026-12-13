@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album-ը պետք է լինի ալբոմի id",
 	"server.shows.episode-must-be-an-episode-id": "episode-ը պետք է լինի դրվագի id",
 	"server.shows.from-must-be-a-date-like": "from-ը պետք է լինի ամսաթիվ, օրինակ 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind-ը առավելագույնը 64 Իրադարձության տեսակների ստորակետով ցանկ է",
+	"server.shows.kind-is-a-comma-list-of": "kind-ը առավելագույնը 128 Իրադարձության տեսակների ստորակետով ցանկ է",
 	"server.shows.no-such-episode": "նման դրվագ չկա",
 	"server.shows.no-such-episode-on-this-show": "այս սերիալում նման դրվագ չկա",
 	"server.shows.no-such-season": "նման եթերաշրջան չկա",

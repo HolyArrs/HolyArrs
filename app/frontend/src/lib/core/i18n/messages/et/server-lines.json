@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album peab olema albumi ID",
 	"server.shows.episode-must-be-an-episode-id": "episode peab olema episoodi ID",
 	"server.shows.from-must-be-a-date-like": "from peab olema kuupäev, nagu 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind on komadega eraldatud nimekiri, kus on kuni 64 sündmuse liiki",
+	"server.shows.kind-is-a-comma-list-of": "kind on komadega eraldatud nimekiri, kus on kuni 128 sündmuse liiki",
 	"server.shows.no-such-episode": "sellist episoodi pole",
 	"server.shows.no-such-episode-on-this-show": "sellel sarjal pole sellist episoodi",
 	"server.shows.no-such-season": "sellist hooaega pole",

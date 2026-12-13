@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album albom id-si olmalıdır",
 	"server.shows.episode-must-be-an-episode-id": "episode seriya id-si olmalıdır",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 kimi tarix olmalıdır",
-	"server.shows.kind-is-a-comma-list-of": "kind ən çoxu 64 Hadisə növündən ibarət vergüllə ayrılmış siyahıdır",
+	"server.shows.kind-is-a-comma-list-of": "kind ən çoxu 128 Hadisə növündən ibarət vergüllə ayrılmış siyahıdır",
 	"server.shows.no-such-episode": "belə seriya yoxdur",
 	"server.shows.no-such-episode-on-this-show": "bu serialda belə seriya yoxdur",
 	"server.shows.no-such-season": "belə mövsüm yoxdur",

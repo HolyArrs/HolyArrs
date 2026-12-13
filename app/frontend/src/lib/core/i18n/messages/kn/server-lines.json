@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album ಆಲ್ಬಮ್ id ಆಗಿರಬೇಕು",
 	"server.shows.episode-must-be-an-episode-id": "episode ಸಂಚಿಕೆ id ಆಗಿರಬೇಕು",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 ರಂತಹ ದಿನಾಂಕ ಆಗಿರಬೇಕು",
-	"server.shows.kind-is-a-comma-list-of": "kind ಗರಿಷ್ಠ 64 ಘಟನೆ ವಿಧಗಳ ಅಲ್ಪವಿರಾಮ ಪಟ್ಟಿ",
+	"server.shows.kind-is-a-comma-list-of": "kind ಗರಿಷ್ಠ 128 ಘಟನೆ ವಿಧಗಳ ಅಲ್ಪವಿರಾಮ ಪಟ್ಟಿ",
 	"server.shows.no-such-episode": "ಅಂತಹ ಸಂಚಿಕೆ ಇಲ್ಲ",
 	"server.shows.no-such-episode-on-this-show": "ಈ ಶೋನಲ್ಲಿ ಅಂತಹ ಸಂಚಿಕೆ ಇಲ್ಲ",
 	"server.shows.no-such-season": "ಅಂತಹ ಸೀಸನ್ ಇಲ್ಲ",

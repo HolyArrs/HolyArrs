@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album ਇੱਕ ਐਲਬਮ id ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
 	"server.shows.episode-must-be-an-episode-id": "episode ਇੱਕ ਐਪੀਸੋਡ id ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 ਵਰਗੀ ਤਾਰੀਖ ਹੋਣੀ ਚਾਹੀਦੀ ਹੈ",
-	"server.shows.kind-is-a-comma-list-of": "kind ਵੱਧ ਤੋਂ ਵੱਧ 64 ਘਟਨਾ ਕਿਸਮਾਂ ਦੀ ਕੌਮਾ ਸੂਚੀ ਹੈ",
+	"server.shows.kind-is-a-comma-list-of": "kind ਵੱਧ ਤੋਂ ਵੱਧ 128 ਘਟਨਾ ਕਿਸਮਾਂ ਦੀ ਕੌਮਾ ਸੂਚੀ ਹੈ",
 	"server.shows.no-such-episode": "ਅਜਿਹਾ ਕੋਈ ਐਪੀਸੋਡ ਨਹੀਂ",
 	"server.shows.no-such-episode-on-this-show": "ਇਸ ਸ਼ੋਅ ਵਿੱਚ ਅਜਿਹਾ ਕੋਈ ਐਪੀਸੋਡ ਨਹੀਂ",
 	"server.shows.no-such-season": "ਅਜਿਹਾ ਕੋਈ ਸੀਜ਼ਨ ਨਹੀਂ",

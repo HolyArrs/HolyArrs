@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "يجب أن يكون album معرّف ألبوم",
 	"server.shows.episode-must-be-an-episode-id": "يجب أن يكون episode معرّف حلقة",
 	"server.shows.from-must-be-a-date-like": "يجب أن يكون from تاريخًا مثل 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind قائمة مفصولة بفواصل من 64 نوع حدث كحد أقصى",
+	"server.shows.kind-is-a-comma-list-of": "kind قائمة مفصولة بفواصل من 128 نوع حدث كحد أقصى",
 	"server.shows.no-such-episode": "لا توجد حلقة كهذه",
 	"server.shows.no-such-episode-on-this-show": "لا توجد حلقة كهذه في هذا المسلسل",
 	"server.shows.no-such-season": "لا يوجد موسم كهذا",

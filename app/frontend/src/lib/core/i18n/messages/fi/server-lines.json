@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album-arvon on oltava albumin tunnus",
 	"server.shows.episode-must-be-an-episode-id": "episode-arvon on oltava jakson tunnus",
 	"server.shows.from-must-be-a-date-like": "from-arvon on oltava päivämäärä, kuten 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind on pilkuin erotettu lista, jossa on enintään 64 tapahtumalajia",
+	"server.shows.kind-is-a-comma-list-of": "kind on pilkuin erotettu lista, jossa on enintään 128 tapahtumalajia",
 	"server.shows.no-such-episode": "jaksoa ei ole",
 	"server.shows.no-such-episode-on-this-show": "jaksoa ei ole tällä sarjalla",
 	"server.shows.no-such-season": "kautta ei ole",

@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album musí být ID alba",
 	"server.shows.episode-must-be-an-episode-id": "episode musí být ID epizody",
 	"server.shows.from-must-be-a-date-like": "from musí být datum jako 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind je seznam oddělený čárkami nejvýše 64 druhů Událostí",
+	"server.shows.kind-is-a-comma-list-of": "kind je seznam oddělený čárkami nejvýše 128 druhů Událostí",
 	"server.shows.no-such-episode": "taková epizoda neexistuje",
 	"server.shows.no-such-episode-on-this-show": "taková epizoda u tohoto seriálu neexistuje",
 	"server.shows.no-such-season": "taková sezóna neexistuje",

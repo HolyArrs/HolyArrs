@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album phải là một id album",
 	"server.shows.episode-must-be-an-episode-id": "episode phải là một id tập",
 	"server.shows.from-must-be-a-date-like": "from phải là một ngày như 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind là danh sách phân tách bằng dấu phẩy gồm tối đa 64 loại Sự kiện",
+	"server.shows.kind-is-a-comma-list-of": "kind là danh sách phân tách bằng dấu phẩy gồm tối đa 128 loại Sự kiện",
 	"server.shows.no-such-episode": "không có tập như vậy",
 	"server.shows.no-such-episode-on-this-show": "không có tập như vậy ở phim bộ này",
 	"server.shows.no-such-season": "không có mùa như vậy",

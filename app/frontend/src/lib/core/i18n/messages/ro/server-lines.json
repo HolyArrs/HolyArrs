@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album trebuie să fie un id de album",
 	"server.shows.episode-must-be-an-episode-id": "episode trebuie să fie un id de episod",
 	"server.shows.from-must-be-a-date-like": "from trebuie să fie o dată precum 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind e o listă separată prin virgulă de cel mult 64 de tipuri de Evenimente",
+	"server.shows.kind-is-a-comma-list-of": "kind e o listă separată prin virgulă de cel mult 128 de tipuri de Evenimente",
 	"server.shows.no-such-episode": "nu există un astfel de episod",
 	"server.shows.no-such-episode-on-this-show": "nu există un astfel de episod la acest serial",
 	"server.shows.no-such-season": "nu există un astfel de sezon",

@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album deve ser um ID de álbum",
 	"server.shows.episode-must-be-an-episode-id": "episode deve ser um ID de episódio",
 	"server.shows.from-must-be-a-date-like": "from deve ser uma data como 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind é uma lista separada por vírgulas de no máximo 64 tipos de Evento",
+	"server.shows.kind-is-a-comma-list-of": "kind é uma lista separada por vírgulas de no máximo 128 tipos de Evento",
 	"server.shows.no-such-episode": "esse episódio não existe",
 	"server.shows.no-such-episode-on-this-show": "esse episódio não existe nesta série",
 	"server.shows.no-such-season": "essa temporada não existe",

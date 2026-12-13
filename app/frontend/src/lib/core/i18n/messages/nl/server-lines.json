@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album moet een album-ID zijn",
 	"server.shows.episode-must-be-an-episode-id": "episode moet een aflevering-ID zijn",
 	"server.shows.from-must-be-a-date-like": "from moet een datum zijn zoals 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind is een lijst met komma's van hoogstens 64 soorten gebeurtenissen",
+	"server.shows.kind-is-a-comma-list-of": "kind is een lijst met komma's van hoogstens 128 soorten gebeurtenissen",
 	"server.shows.no-such-episode": "zo'n aflevering bestaat niet",
 	"server.shows.no-such-episode-on-this-show": "zo'n aflevering bestaat niet bij deze serie",
 	"server.shows.no-such-season": "zo'n seizoen bestaat niet",

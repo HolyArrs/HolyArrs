@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album mora biti ID albuma",
 	"server.shows.episode-must-be-an-episode-id": "episode mora biti ID epizode",
 	"server.shows.from-must-be-a-date-like": "from mora biti datum poput 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind je popis od najviše 64 vrste događaja odvojenih zarezima",
+	"server.shows.kind-is-a-comma-list-of": "kind je popis od najviše 128 vrste događaja odvojenih zarezima",
 	"server.shows.no-such-episode": "nema takve epizode",
 	"server.shows.no-such-episode-on-this-show": "nema takve epizode u ovoj seriji",
 	"server.shows.no-such-season": "nema takve sezone",

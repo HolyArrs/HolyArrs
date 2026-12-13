@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album должен быть ID альбома",
 	"server.shows.episode-must-be-an-episode-id": "episode должен быть ID серии",
 	"server.shows.from-must-be-a-date-like": "from должен быть датой вида 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind это список через запятую не более чем из 64 видов событий",
+	"server.shows.kind-is-a-comma-list-of": "kind это список через запятую не более чем из 128 видов событий",
 	"server.shows.no-such-episode": "такой серии нет",
 	"server.shows.no-such-episode-on-this-show": "в этом сериале нет такой серии",
 	"server.shows.no-such-season": "такого сезона нет",

@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album একটি অ্যালবাম আইডি হতে হবে",
 	"server.shows.episode-must-be-an-episode-id": "episode একটি এপিসোড আইডি হতে হবে",
 	"server.shows.from-must-be-a-date-like": "from হতে হবে 2026-10-01-এর মতো একটি তারিখ",
-	"server.shows.kind-is-a-comma-list-of": "kind সর্বোচ্চ ৬৪টি ইভেন্টের ধরনের কমা-ভাগ করা তালিকা",
+	"server.shows.kind-is-a-comma-list-of": "kind সর্বোচ্চ ১২৮টি ইভেন্টের ধরনের কমা-ভাগ করা তালিকা",
 	"server.shows.no-such-episode": "এমন কোনো এপিসোড নেই",
 	"server.shows.no-such-episode-on-this-show": "এই শোয়ে এমন কোনো এপিসোড নেই",
 	"server.shows.no-such-season": "এমন কোনো সিজন নেই",

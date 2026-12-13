@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album باید د البوم id وي",
 	"server.shows.episode-must-be-an-episode-id": "episode باید د برخې id وي",
 	"server.shows.from-must-be-a-date-like": "from باید نېټه وي لکه 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind د کامې سره جلا لړ دی چې تر ډېره 64 Event ډولونه لري",
+	"server.shows.kind-is-a-comma-list-of": "kind د کامې سره جلا لړ دی چې تر ډېره 128 Event ډولونه لري",
 	"server.shows.no-such-episode": "داسې برخه نشته",
 	"server.shows.no-such-episode-on-this-show": "پر دې خپرونه داسې برخه نشته",
 	"server.shows.no-such-season": "داسې فصل نشته",

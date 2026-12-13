@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album은 앨범 ID여야 합니다",
 	"server.shows.episode-must-be-an-episode-id": "episode는 에피소드 ID여야 합니다",
 	"server.shows.from-must-be-a-date-like": "from은 2026-10-01 같은 날짜여야 합니다",
-	"server.shows.kind-is-a-comma-list-of": "kind는 이벤트 종류를 쉼표로 구분한 목록이며 최대 64개입니다",
+	"server.shows.kind-is-a-comma-list-of": "kind는 이벤트 종류를 쉼표로 구분한 목록이며 최대 128개입니다",
 	"server.shows.no-such-episode": "해당 에피소드가 없습니다",
 	"server.shows.no-such-episode-on-this-show": "이 TV 시리즈에 해당 에피소드가 없습니다",
 	"server.shows.no-such-season": "해당 시즌이 없습니다",

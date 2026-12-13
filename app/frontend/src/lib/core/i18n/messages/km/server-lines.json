@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album ត្រូវតែជា id អាល់ប៊ុម",
 	"server.shows.episode-must-be-an-episode-id": "episode ត្រូវតែជា id វគ្គ",
 	"server.shows.from-must-be-a-date-like": "from ត្រូវតែជាកាលបរិច្ឆេទដូចជា 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind គឺជាបញ្ជីដោយក្បៀសនៃប្រភេទព្រឹត្តិការណ៍យ៉ាងច្រើន 64",
+	"server.shows.kind-is-a-comma-list-of": "kind គឺជាបញ្ជីដោយក្បៀសនៃប្រភេទព្រឹត្តិការណ៍យ៉ាងច្រើន 128",
 	"server.shows.no-such-episode": "គ្មានវគ្គនេះទេ",
 	"server.shows.no-such-episode-on-this-show": "កម្មវិធីនេះគ្មានវគ្គនេះទេ",
 	"server.shows.no-such-season": "គ្មានរដូវកាលនេះទេ",

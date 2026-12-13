@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album חייב להיות מזהה אלבום",
 	"server.shows.episode-must-be-an-episode-id": "episode חייב להיות מזהה פרק",
 	"server.shows.from-must-be-a-date-like": "from חייב להיות תאריך כמו 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind היא רשימה מופרדת בפסיקים של עד 64 סוגי אירועים",
+	"server.shows.kind-is-a-comma-list-of": "kind היא רשימה מופרדת בפסיקים של עד 128 סוגי אירועים",
 	"server.shows.no-such-episode": "אין פרק כזה",
 	"server.shows.no-such-episode-on-this-show": "אין פרק כזה בסדרה הזו",
 	"server.shows.no-such-season": "אין עונה כזו",

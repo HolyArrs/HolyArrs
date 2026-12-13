@@ -189,9 +189,9 @@ func listEvents(store *database.Store, md metadata.Provider, w http.ResponseWrit
 	}
 	for _, k := range strings.Split(q.Get("kind"), ",") {
 		if k = strings.TrimSpace(k); k != "" {
-			// History's default list (every kind but routine) is about 52 long.
-			if len(k) > 60 || len(f.Kinds) >= 64 {
-				webserver.Fail(w, http.StatusBadRequest, "kind is a comma list of at most 64 Event kinds")
+			// Every step of the History Filter picked at once is about 66 kinds.
+			if len(k) > 60 || len(f.Kinds) >= 128 {
+				webserver.Fail(w, http.StatusBadRequest, "kind is a comma list of at most 128 Event kinds")
 				return
 			}
 			f.Kinds = append(f.Kinds, k)

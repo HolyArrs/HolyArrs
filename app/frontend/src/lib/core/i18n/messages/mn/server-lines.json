@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album нь цомгийн id байх ёстой",
 	"server.shows.episode-must-be-an-episode-id": "episode нь ангийн id байх ёстой",
 	"server.shows.from-must-be-a-date-like": "from нь 2026-10-01 гэх мэт огноо байх ёстой",
-	"server.shows.kind-is-a-comma-list-of": "kind нь таслалаар тусгаарласан хамгийн ихдээ 64 Үйл явдлын төрөл",
+	"server.shows.kind-is-a-comma-list-of": "kind нь таслалаар тусгаарласан хамгийн ихдээ 128 Үйл явдлын төрөл",
 	"server.shows.no-such-episode": "ийм анги алга",
 	"server.shows.no-such-episode-on-this-show": "энэ цувралд ийм анги алга",
 	"server.shows.no-such-season": "ийм улирал алга",

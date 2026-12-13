@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album ต้องเป็น id อัลบั้ม",
 	"server.shows.episode-must-be-an-episode-id": "episode ต้องเป็น id ตอน",
 	"server.shows.from-must-be-a-date-like": "from ต้องเป็นวันที่ เช่น 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind คือรายการประเภทเหตุการณ์คั่นด้วยจุลภาค ไม่เกิน 64 ประเภท",
+	"server.shows.kind-is-a-comma-list-of": "kind คือรายการประเภทเหตุการณ์คั่นด้วยจุลภาค ไม่เกิน 128 ประเภท",
 	"server.shows.no-such-episode": "ไม่มีตอนนั้น",
 	"server.shows.no-such-episode-on-this-show": "ไม่มีตอนนั้นในซีรีส์นี้",
 	"server.shows.no-such-season": "ไม่มีซีซันนั้น",

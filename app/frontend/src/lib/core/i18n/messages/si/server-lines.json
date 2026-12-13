@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album ඇල්බම id එකක් විය යුතුය",
 	"server.shows.episode-must-be-an-episode-id": "episode කථාංග id එකක් විය යුතුය",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 වැනි දිනයක් විය යුතුය",
-	"server.shows.kind-is-a-comma-list-of": "kind යනු Event වර්ග උපරිම 64ක කොමා ලැයිස්තුවකි",
+	"server.shows.kind-is-a-comma-list-of": "kind යනු Event වර්ග උපරිම 128ක කොමා ලැයිස්තුවකි",
 	"server.shows.no-such-episode": "එවැනි කථාංගයක් නැත",
 	"server.shows.no-such-episode-on-this-show": "මෙම සංදර්ශනයේ එවැනි කථාංගයක් නැත",
 	"server.shows.no-such-season": "එවැනි වාරයක් නැත",

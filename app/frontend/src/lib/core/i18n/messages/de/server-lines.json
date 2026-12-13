@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album muss eine Album-ID sein",
 	"server.shows.episode-must-be-an-episode-id": "episode muss eine Folgen-ID sein",
 	"server.shows.from-must-be-a-date-like": "from muss ein Datum wie 2026-10-01 sein",
-	"server.shows.kind-is-a-comma-list-of": "kind ist eine durch Komma getrennte Liste mit höchstens 64 Ereignisarten",
+	"server.shows.kind-is-a-comma-list-of": "kind ist eine durch Komma getrennte Liste mit höchstens 128 Ereignisarten",
 	"server.shows.no-such-episode": "Folge nicht gefunden",
 	"server.shows.no-such-episode-on-this-show": "Folge bei dieser Serie nicht gefunden",
 	"server.shows.no-such-season": "Staffel nicht gefunden",

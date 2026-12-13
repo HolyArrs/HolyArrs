@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album verður að vera plötuauðkenni",
 	"server.shows.episode-must-be-an-episode-id": "episode verður að vera þáttaauðkenni",
 	"server.shows.from-must-be-a-date-like": "from verður að vera dagsetning eins og 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind er kommulisti með í mesta lagi 64 atburðartegundum",
+	"server.shows.kind-is-a-comma-list-of": "kind er kommulisti með í mesta lagi 128 atburðartegundum",
 	"server.shows.no-such-episode": "enginn slíkur þáttur",
 	"server.shows.no-such-episode-on-this-show": "enginn slíkur þáttur í þessum þætti",
 	"server.shows.no-such-season": "engin slík þáttaröð",

@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album må være en album-id",
 	"server.shows.episode-must-be-an-episode-id": "episode må være en episode-id",
 	"server.shows.from-must-be-a-date-like": "from må være en dato som 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind er en kommaliste med høyst 64 hendelsestyper",
+	"server.shows.kind-is-a-comma-list-of": "kind er en kommaliste med høyst 128 hendelsestyper",
 	"server.shows.no-such-episode": "ingen slik episode",
 	"server.shows.no-such-episode-on-this-show": "ingen slik episode hos denne serien",
 	"server.shows.no-such-season": "ingen slik sesong",

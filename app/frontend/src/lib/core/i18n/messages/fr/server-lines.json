@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album doit être un identifiant d'album",
 	"server.shows.episode-must-be-an-episode-id": "episode doit être un identifiant d'épisode",
 	"server.shows.from-must-be-a-date-like": "from doit être une date comme 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind est une liste séparée par des virgules de 64 types d'événements au plus",
+	"server.shows.kind-is-a-comma-list-of": "kind est une liste séparée par des virgules de 128 types d'événements au plus",
 	"server.shows.no-such-episode": "épisode inexistant",
 	"server.shows.no-such-episode-on-this-show": "épisode inexistant dans cette série",
 	"server.shows.no-such-season": "saison inexistante",

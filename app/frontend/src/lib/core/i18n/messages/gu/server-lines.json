@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album એક આલ્બમ id હોવું જોઈએ",
 	"server.shows.episode-must-be-an-episode-id": "episode એક એપિસોડ id હોવું જોઈએ",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 જેવી તારીખ હોવી જોઈએ",
-	"server.shows.kind-is-a-comma-list-of": "kind વધુમાં વધુ 64 ઘટના પ્રકારોની અલ્પવિરામ યાદી છે",
+	"server.shows.kind-is-a-comma-list-of": "kind વધુમાં વધુ 128 ઘટના પ્રકારોની અલ્પવિરામ યાદી છે",
 	"server.shows.no-such-episode": "આવો કોઈ એપિસોડ નથી",
 	"server.shows.no-such-episode-on-this-show": "આ શો પર આવો કોઈ એપિસોડ નથી",
 	"server.shows.no-such-season": "આવી કોઈ સીઝન નથી",

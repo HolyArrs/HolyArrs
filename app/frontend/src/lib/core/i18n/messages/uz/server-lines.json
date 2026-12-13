@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album albom id bo‘lishi kerak",
 	"server.shows.episode-must-be-an-episode-id": "episode qism id bo‘lishi kerak",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 kabi sana bo‘lishi kerak",
-	"server.shows.kind-is-a-comma-list-of": "kind ko‘pi bilan 64 ta Hodisa turining vergul bilan ajratilgan ro‘yxati",
+	"server.shows.kind-is-a-comma-list-of": "kind ko‘pi bilan 128 ta Hodisa turining vergul bilan ajratilgan ro‘yxati",
 	"server.shows.no-such-episode": "bunday qism yo‘q",
 	"server.shows.no-such-episode-on-this-show": "bu serialda bunday qism yo‘q",
 	"server.shows.no-such-season": "bunday fasl yo‘q",

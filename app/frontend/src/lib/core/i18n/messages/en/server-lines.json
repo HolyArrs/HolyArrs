@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album must be an album id",
 	"server.shows.episode-must-be-an-episode-id": "episode must be an episode id",
 	"server.shows.from-must-be-a-date-like": "from must be a date like 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind is a comma list of at most 64 Event kinds",
+	"server.shows.kind-is-a-comma-list-of": "kind is a comma list of at most 128 Event kinds",
 	"server.shows.no-such-episode": "no such episode",
 	"server.shows.no-such-episode-on-this-show": "no such episode on this show",
 	"server.shows.no-such-season": "no such season",
