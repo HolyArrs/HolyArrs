@@ -29,12 +29,15 @@ async function stop(titleId: number, v: VersionView, onchange: () => void | Prom
 }
 
 // The server plans first, so the question says how many files move.
-async function stopDelete(titleId: number, v: VersionView, onchange: () => void | Promise<void>) {
+export async function stopDelete(titleId: number, v: VersionView, onchange: () => void | Promise<void>) {
 	const body = { version_id: v.id, delete_files: true };
+	let nothing = false;
 	await run(async () => {
 		const plan = await api.post<Plan>(`/titles/${titleId}/delete`, { ...body, apply: false });
 		if (!plan.held.length) {
-			toasts.push(t('mediafiles.version.failed'), 'fail', { body: serverWords(plan.kept[0]?.why ?? '') });
+			// No files at all, or hands-off mode: what is left to ask is the plain stop.
+			nothing = !plan.kept.length;
+			if (!nothing) toasts.push(t('mediafiles.version.failed'), 'fail', { body: serverWords(plan.kept[0].why) });
 			return false;
 		}
 		const question = t(plan.delete_at_once ? 'mediafiles.version.forGoodConfirm' : 'mediafiles.version.deleteConfirm', { label: v.label, files: tn('mediafiles.unit.file', plan.held.length) })
@@ -42,6 +45,7 @@ async function stopDelete(titleId: number, v: VersionView, onchange: () => void 
 		if (!(await ask(question, { yes: t('mediafiles.version.deleteYes'), danger: true }))) return false;
 		await api.post(`/titles/${titleId}/delete`, { ...body, apply: true });
 	}, onchange);
+	if (nothing) await stop(titleId, v, onchange);
 }
 
 async function run(save: () => Promise<boolean | void>, onchange: () => void | Promise<void>) {
