@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Zaustaviti {label} i trajno izbrisati {files}? To se ne može poništiti.",
 	"mediafiles.version.filesStay": "Nije izbrisano: {files}.",
 	"mediafiles.version.deleteYes": "Zaustavi i izbriši",
-	"mediafiles.version.failed": "Nije moguće zaustaviti ovu kopiju"
+	"mediafiles.version.failed": "Nije moguće zaustaviti ovu kopiju",
+	"mediafiles.version.removeHeld": "Nedavno obrisano još sadrži {files} iz {label}. Kad uklonite {label}, Nedavno obrisano ih više ne može vratiti. Ipak ukloniti?"
 }

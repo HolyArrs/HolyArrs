@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Parar {label} e eliminar {files} definitivamente? Não é possível anular.",
 	"mediafiles.version.filesStay": "Não eliminados: {files}.",
 	"mediafiles.version.deleteYes": "Parar e eliminar",
-	"mediafiles.version.failed": "Não foi possível parar esta cópia"
+	"mediafiles.version.failed": "Não foi possível parar esta cópia",
+	"mediafiles.version.removeHeld": "Apagados recentemente ainda tem {files} de {label}. Depois de remover {label}, Apagados recentemente já não os poderá restaurar. Remover mesmo assim?"
 }

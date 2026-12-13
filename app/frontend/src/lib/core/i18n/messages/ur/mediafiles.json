@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} روک کر {files} ہمیشہ کے لیے حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
 	"mediafiles.version.filesStay": "حذف نہیں ہوئیں: {files}۔",
 	"mediafiles.version.deleteYes": "روکیں اور حذف کریں",
-	"mediafiles.version.failed": "یہ کاپی روکی نہیں جا سکی"
+	"mediafiles.version.failed": "یہ کاپی روکی نہیں جا سکی",
+	"mediafiles.version.removeHeld": "حال ہی میں حذف شدہ میں ابھی بھی {label} کی {files} موجود ہے۔ {label} ہٹانے کے بعد حال ہی میں حذف شدہ انہیں واپس نہیں لا سکے گا۔ پھر بھی ہٹائیں؟"
 }

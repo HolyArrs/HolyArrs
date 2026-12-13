@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "להפסיק את {label} ולמחוק {files} לצמיתות? אי אפשר לבטל.",
 	"mediafiles.version.filesStay": "לא נמחקו: {files}.",
 	"mediafiles.version.deleteYes": "להפסיק ולמחוק",
-	"mediafiles.version.failed": "לא ניתן היה להפסיק את העותק הזה"
+	"mediafiles.version.failed": "לא ניתן היה להפסיק את העותק הזה",
+	"mediafiles.version.removeHeld": "בנמחקו לאחרונה עדיין יש {files} של {label}. אחרי הסרת {label}, נמחקו לאחרונה לא יוכל להחזיר אותם. להסיר בכל זאת?"
 }

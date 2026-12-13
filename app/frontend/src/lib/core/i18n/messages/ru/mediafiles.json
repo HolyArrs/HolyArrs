@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Остановить {label} и удалить {files} навсегда? Это нельзя отменить.",
 	"mediafiles.version.filesStay": "Не удалено: {files}.",
 	"mediafiles.version.deleteYes": "Остановить и удалить",
-	"mediafiles.version.failed": "Не удалось остановить эту копию"
+	"mediafiles.version.failed": "Не удалось остановить эту копию",
+	"mediafiles.version.removeHeld": "В «Недавно удалённые» ещё есть {files} из {label}. После удаления {label} «Недавно удалённые» не сможет их вернуть. Всё равно удалить?"
 }

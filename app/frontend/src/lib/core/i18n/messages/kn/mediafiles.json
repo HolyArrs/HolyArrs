@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} ನಿಲ್ಲಿಸಿ {files} ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.",
 	"mediafiles.version.filesStay": "ಅಳಿಸಲಾಗಿಲ್ಲ: {files}.",
 	"mediafiles.version.deleteYes": "ನಿಲ್ಲಿಸಿ ಮತ್ತು ಅಳಿಸಿ",
-	"mediafiles.version.failed": "ಈ ಪ್ರತಿಯನ್ನು ನಿಲ್ಲಿಸಲಾಗಲಿಲ್ಲ"
+	"mediafiles.version.failed": "ಈ ಪ್ರತಿಯನ್ನು ನಿಲ್ಲಿಸಲಾಗಲಿಲ್ಲ",
+	"mediafiles.version.removeHeld": "ಇತ್ತೀಚೆಗೆ ಅಳಿಸಿದವು ನಲ್ಲಿ ಇನ್ನೂ {label} ನ {files} ಇದೆ. {label} ತೆಗೆದರೆ, ಇತ್ತೀಚೆಗೆ ಅಳಿಸಿದವು ಅದನ್ನು ಮರಳಿ ತರಲಾಗುವುದಿಲ್ಲ. ಆದರೂ ತೆಗೆಯಬೇಕೇ?"
 }

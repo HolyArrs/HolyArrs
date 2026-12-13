@@ -9,6 +9,7 @@
 	"mediafiles.version.filesStay": "Not deleted: {files}.",
 	"mediafiles.version.deleteYes": "Stop and delete",
 	"mediafiles.version.failed": "Couldn't stop this copy",
+	"mediafiles.version.removeHeld": "Recently deleted still has {files} of {label}. Once you remove {label}, Recently deleted can't put them back. Remove it anyway?",
 	"mediafiles.missing.allCollections": "Missing movies",
 	"mediafiles.missing.askAll": "Request all missing ({n})",
 	"mediafiles.missing.addAll": "Add all missing ({n})",

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Зауставити {label} и трајно обрисати {files}? То се не може опозвати.",
 	"mediafiles.version.filesStay": "Није обрисано: {files}.",
 	"mediafiles.version.deleteYes": "Заустави и обриши",
-	"mediafiles.version.failed": "Ова копија није могла да се заустави"
+	"mediafiles.version.failed": "Ова копија није могла да се заустави",
+	"mediafiles.version.removeHeld": "Недавно обрисано још садржи {files} из {label}. Када уклоните {label}, Недавно обрисано их више не може вратити. Ипак уклонити?"
 }

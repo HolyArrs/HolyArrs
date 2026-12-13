@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "ਕੀ {label} ਬੰਦ ਕਰਕੇ {files} ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾਉਣੀਆਂ ਹਨ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
 	"mediafiles.version.filesStay": "ਨਹੀਂ ਮਿਟਾਈਆਂ: {files}।",
 	"mediafiles.version.deleteYes": "ਬੰਦ ਕਰੋ ਅਤੇ ਮਿਟਾਓ",
-	"mediafiles.version.failed": "ਇਹ ਕਾਪੀ ਬੰਦ ਨਹੀਂ ਹੋ ਸਕੀ"
+	"mediafiles.version.failed": "ਇਹ ਕਾਪੀ ਬੰਦ ਨਹੀਂ ਹੋ ਸਕੀ",
+	"mediafiles.version.removeHeld": "ਹਾਲ ਹੀ ਵਿੱਚ ਮਿਟਾਏ ਵਿੱਚ ਅਜੇ ਵੀ {label} ਦੀਆਂ {files} ਹਨ। {label} ਹਟਾਉਣ ਤੋਂ ਬਾਅਦ ਹਾਲ ਹੀ ਵਿੱਚ ਮਿਟਾਏ ਉਹਨਾਂ ਨੂੰ ਵਾਪਸ ਨਹੀਂ ਲਿਆ ਸਕੇਗਾ। ਫਿਰ ਵੀ ਹਟਾਉਣਾ ਹੈ?"
 }

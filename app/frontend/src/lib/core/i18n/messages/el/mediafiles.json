@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Διακοπή {label} και οριστική διαγραφή {files}; Δεν αναιρείται.",
 	"mediafiles.version.filesStay": "Δεν διαγράφηκαν: {files}.",
 	"mediafiles.version.deleteYes": "Διακοπή και διαγραφή",
-	"mediafiles.version.failed": "Δεν ήταν δυνατή η διακοπή αυτού του αντιγράφου"
+	"mediafiles.version.failed": "Δεν ήταν δυνατή η διακοπή αυτού του αντιγράφου",
+	"mediafiles.version.removeHeld": "Τα Πρόσφατα διαγραμμένα έχουν ακόμα {files} από {label}. Αν αφαιρέσετε το {label}, τα Πρόσφατα διαγραμμένα δεν θα μπορούν να τα επαναφέρουν. Αφαίρεση παρ' όλα αυτά;"
 }

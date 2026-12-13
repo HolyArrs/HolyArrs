@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} متوقف شود و {files} برای همیشه حذف شود؟ قابل بازگردانی نیست.",
 	"mediafiles.version.filesStay": "حذف نشد: {files}.",
 	"mediafiles.version.deleteYes": "توقف و حذف",
-	"mediafiles.version.failed": "توقف این نسخه ممکن نشد"
+	"mediafiles.version.failed": "توقف این نسخه ممکن نشد",
+	"mediafiles.version.removeHeld": "«اخیراً حذف‌شده» هنوز {files} از {label} را دارد. اگر {label} را حذف کنید، «اخیراً حذف‌شده» دیگر نمی‌تواند آن را برگرداند. با این حال حذف شود؟"
 }

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label}-г зогсоож, {files}-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
 	"mediafiles.version.filesStay": "Устгагдаагүй: {files}.",
 	"mediafiles.version.deleteYes": "Зогсоож устгах",
-	"mediafiles.version.failed": "Энэ хуулбарыг зогсоож чадсангүй"
+	"mediafiles.version.failed": "Энэ хуулбарыг зогсоож чадсангүй",
+	"mediafiles.version.removeHeld": "Саяхан устгасан хэсэгт {label}-ын {files} байсаар байна. {label}-г хасвал Саяхан устгасан хэсэг тэдгээрийг сэргээж чадахгүй. Тэгсэн ч хасах уу?"
 }

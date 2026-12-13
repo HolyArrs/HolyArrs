@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Stöðva {label} og eyða {files} varanlega? Það er ekki hægt að afturkalla.",
 	"mediafiles.version.filesStay": "Ekki eytt: {files}.",
 	"mediafiles.version.deleteYes": "Stöðva og eyða",
-	"mediafiles.version.failed": "Ekki tókst að stöðva þetta eintak"
+	"mediafiles.version.failed": "Ekki tókst að stöðva þetta eintak",
+	"mediafiles.version.removeHeld": "Nýlega eytt geymir enn {files} úr {label}. Þegar þú fjarlægir {label} getur Nýlega eytt ekki sett það aftur. Fjarlægja samt?"
 }

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} रोकें और {files} हमेशा के लिए मिटाएँ? इसे वापस नहीं लाया जा सकता।",
 	"mediafiles.version.filesStay": "डिलीट नहीं हुईं: {files}।",
 	"mediafiles.version.deleteYes": "रोकें और डिलीट करें",
-	"mediafiles.version.failed": "यह कॉपी रोकी नहीं जा सकी"
+	"mediafiles.version.failed": "यह कॉपी रोकी नहीं जा सकी",
+	"mediafiles.version.removeHeld": "हाल में डिलीट किए में अभी भी {label} की {files} है। {label} हटाने के बाद हाल में डिलीट किए उन्हें वापस नहीं ला पाएगा। फिर भी हटाएँ?"
 }

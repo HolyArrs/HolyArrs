@@ -6,7 +6,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { RelinkFolder, secondVersion, stopItems } from '../mediafiles/index.ts';
+	import { RelinkFolder, removeCopy, secondVersion, stopItems } from '../mediafiles/index.ts';
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -132,8 +132,7 @@
 	async function remove(v: VersionView) {
 		if (!(await ask(t('shows.versions.stopConfirm', { label: v.label }), { yes: t('ui.ask.remove'), danger: true }))) return;
 		try {
-			await api.del(`/titles/${title.id}/versions/${v.id}`);
-			await onchange();
+			if (await removeCopy(title.id, v)) await onchange();
 		} catch (e) {
 			toasts.push(t('shows.versions.removeFailed'), 'fail', { body: message(e) });
 		}

@@ -225,7 +225,7 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: the Library folder is look-only; HolyArrs never deletes files there", "look_only"
 	case f.Origin != "imported" && f.Origin != "adopted" && !leftoverCopy(f, c):
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
-	case f.State == "missing" || p.Scope == "title" && missingForRemoval(lf.Path, f.RelativePath):
+	case f.State == "missing" || (p.Scope == "title" || p.Scope == "version") && missingForRemoval(lf.Path, f.RelativePath):
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
 	default:
 		to, err := importer.HoldPath(lf.Path, f.RelativePath, now)

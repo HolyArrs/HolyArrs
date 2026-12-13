@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} બંધ કરીને {files} કાયમ માટે કાઢી નાખવી છે? આ પાછું કરી શકાતું નથી.",
 	"mediafiles.version.filesStay": "કાઢી નથી: {files}.",
 	"mediafiles.version.deleteYes": "બંધ કરો અને કાઢી નાખો",
-	"mediafiles.version.failed": "આ નકલ બંધ કરી શકાઈ નથી"
+	"mediafiles.version.failed": "આ નકલ બંધ કરી શકાઈ નથી",
+	"mediafiles.version.removeHeld": "તાજેતરમાં કાઢી નાખેલુંમાં હજુ {label}ની {files} છે. {label} દૂર કર્યા પછી તાજેતરમાં કાઢી નાખેલું તેને પાછું લાવી શકશે નહીં. છતાં દૂર કરવું છે?"
 }

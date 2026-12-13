@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "إيقاف {label} وحذف {files} نهائيًا؟ لا يمكن التراجع.",
 	"mediafiles.version.filesStay": "لم يُحذف: {files}.",
 	"mediafiles.version.deleteYes": "إيقاف وحذف",
-	"mediafiles.version.failed": "تعذّر إيقاف هذه النسخة"
+	"mediafiles.version.failed": "تعذّر إيقاف هذه النسخة",
+	"mediafiles.version.removeHeld": "لا يزال المحذوف حديثًا يحتفظ بـ{files} من {label}. بعد إزالة {label} لن يتمكن المحذوف حديثًا من استعادتها. هل تريد الإزالة على أي حال؟"
 }

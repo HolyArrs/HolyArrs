@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Vols aturar {label} i suprimir {files} definitivament? No es pot desfer.",
 	"mediafiles.version.filesStay": "No s'ha suprimit: {files}.",
 	"mediafiles.version.deleteYes": "Atura i suprimeix",
-	"mediafiles.version.failed": "No s'ha pogut aturar aquesta còpia"
+	"mediafiles.version.failed": "No s'ha pogut aturar aquesta còpia",
+	"mediafiles.version.removeHeld": "Suprimits recentment encara té {files} de {label}. Si treus {label}, Suprimits recentment ja no ho podrà recuperar. Vols treure-ho igualment?"
 }

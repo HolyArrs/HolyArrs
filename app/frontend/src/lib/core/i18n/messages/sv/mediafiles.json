@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Stoppa {label} och radera {files} permanent? Det går inte att ångra.",
 	"mediafiles.version.filesStay": "Inte raderade: {files}.",
 	"mediafiles.version.deleteYes": "Stoppa och radera",
-	"mediafiles.version.failed": "Kunde inte stoppa den här kopian"
+	"mediafiles.version.failed": "Kunde inte stoppa den här kopian",
+	"mediafiles.version.removeHeld": "Nyligen raderade har fortfarande {files} från {label}. När du tar bort {label} kan Nyligen raderade inte återställa dem. Ta bort ändå?"
 }

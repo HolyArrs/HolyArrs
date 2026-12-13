@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} stoppen en {files} definitief verwijderen? Dit kun je niet ongedaan maken.",
 	"mediafiles.version.filesStay": "Niet verwijderd: {files}.",
 	"mediafiles.version.deleteYes": "Stoppen en verwijderen",
-	"mediafiles.version.failed": "Kan deze kopie niet stoppen"
+	"mediafiles.version.failed": "Kan deze kopie niet stoppen",
+	"mediafiles.version.removeHeld": "Onlangs verwijderd bevat nog {files} van {label}. Als je {label} verwijdert, kan Onlangs verwijderd ze niet meer terugzetten. Toch verwijderen?"
 }

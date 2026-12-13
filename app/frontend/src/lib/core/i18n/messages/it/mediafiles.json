@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Interrompere {label} ed eliminare {files} per sempre? Non si può annullare.",
 	"mediafiles.version.filesStay": "Non eliminati: {files}.",
 	"mediafiles.version.deleteYes": "Interrompi ed elimina",
-	"mediafiles.version.failed": "Impossibile interrompere questa copia"
+	"mediafiles.version.failed": "Impossibile interrompere questa copia",
+	"mediafiles.version.removeHeld": "Eliminati di recente contiene ancora {files} di {label}. Dopo aver rimosso {label}, Eliminati di recente non potrà più ripristinarli. Rimuovere comunque?"
 }

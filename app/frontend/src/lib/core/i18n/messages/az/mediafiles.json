@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} dayandırılsın və {files} həmişəlik silinsin? Bunu geri qaytara bilməzsiniz.",
 	"mediafiles.version.filesStay": "Silinmədi: {files}.",
 	"mediafiles.version.deleteYes": "Dayandır və sil",
-	"mediafiles.version.failed": "Bu nüsxəni dayandırmaq alınmadı"
+	"mediafiles.version.failed": "Bu nüsxəni dayandırmaq alınmadı",
+	"mediafiles.version.removeHeld": "Son silinənlərdə hələ {label} üçün {files} var. {label} silinsə, Son silinənlər onları geri qaytara bilməyəcək. Yenə də silinsin?"
 }

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} रोकेर {files} सधैँका लागि मेटाउने? यो पूर्ववत गर्न सकिँदैन।",
 	"mediafiles.version.filesStay": "मेटिएन: {files}।",
 	"mediafiles.version.deleteYes": "रोक्नुहोस् र मेटाउनुहोस्",
-	"mediafiles.version.failed": "यो प्रति रोक्न सकिएन"
+	"mediafiles.version.failed": "यो प्रति रोक्न सकिएन",
+	"mediafiles.version.removeHeld": "भर्खरै मेटिएका मा अझै {label} का {files} छ। {label} हटाएपछि भर्खरै मेटिएका ले तिनलाई फर्काउन सक्दैन। तैपनि हटाउने?"
 }

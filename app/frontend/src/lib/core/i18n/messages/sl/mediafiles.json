@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Ustavim {label} in dokončno izbrišem {files}? Tega ni mogoče razveljaviti.",
 	"mediafiles.version.filesStay": "Ni izbrisano: {files}.",
 	"mediafiles.version.deleteYes": "Ustavi in izbriši",
-	"mediafiles.version.failed": "Te kopije ni bilo mogoče ustaviti"
+	"mediafiles.version.failed": "Te kopije ni bilo mogoče ustaviti",
+	"mediafiles.version.removeHeld": "Nedavno izbrisano še vsebuje {files} iz {label}. Ko odstranite {label}, jih Nedavno izbrisano ne bo več moglo vrniti. Vseeno odstranim?"
 }

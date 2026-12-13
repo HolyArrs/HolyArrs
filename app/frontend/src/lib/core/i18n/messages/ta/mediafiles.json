@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} ஐ நிறுத்தி {files} ஐ நிரந்தரமாக நீக்கவா? இதை மீட்க முடியாது.",
 	"mediafiles.version.filesStay": "நீக்கப்படவில்லை: {files}.",
 	"mediafiles.version.deleteYes": "நிறுத்தி நீக்கு",
-	"mediafiles.version.failed": "இந்த நகலை நிறுத்த முடியவில்லை"
+	"mediafiles.version.failed": "இந்த நகலை நிறுத்த முடியவில்லை",
+	"mediafiles.version.removeHeld": "சமீபத்தில் நீக்கியவை இல் இன்னும் {label} இன் {files} உள்ளது. {label} ஐ அகற்றினால், சமீபத்தில் நீக்கியவை அவற்றை மீட்க முடியாது. இருந்தாலும் அகற்றவா?"
 }

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Да се запре {label} и {files} да се избришат засекогаш? Ова не може да се врати.",
 	"mediafiles.version.filesStay": "Не е избришано: {files}.",
 	"mediafiles.version.deleteYes": "Запри и избриши",
-	"mediafiles.version.failed": "Оваа копија не можеше да се запре"
+	"mediafiles.version.failed": "Оваа копија не можеше да се запре",
+	"mediafiles.version.removeHeld": "Неодамна избришани сè уште содржи {files} од {label}. Откако ќе го отстраните {label}, Неодамна избришани не може да ги врати. Сепак да се отстрани?"
 }

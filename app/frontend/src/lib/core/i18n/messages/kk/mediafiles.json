@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} тоқтатып, {files} біржола жою керек пе? Мұны болдырмау мүмкін емес.",
 	"mediafiles.version.filesStay": "Жойылмады: {files}.",
 	"mediafiles.version.deleteYes": "Тоқтату және жою",
-	"mediafiles.version.failed": "Бұл көшірмені тоқтату мүмкін болмады"
+	"mediafiles.version.failed": "Бұл көшірмені тоқтату мүмкін болмады",
+	"mediafiles.version.removeHeld": "Жақында жойылғандарда әлі {label} үшін {files} бар. {label} жойылса, Жақында жойылғандар оларды қайтара алмайды. Бәрібір жою керек пе?"
 }

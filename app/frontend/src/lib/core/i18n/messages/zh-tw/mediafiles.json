@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "停止 {label} 並永久刪除 {files}?此動作無法復原。",
 	"mediafiles.version.filesStay": "未刪除:{files}。",
 	"mediafiles.version.deleteYes": "停止並刪除",
-	"mediafiles.version.failed": "無法停止此副本"
+	"mediafiles.version.failed": "無法停止此副本",
+	"mediafiles.version.removeHeld": "最近刪除中仍有 {label} 的 {files}。移除 {label} 後,最近刪除將無法再復原它們。仍要移除嗎?"
 }

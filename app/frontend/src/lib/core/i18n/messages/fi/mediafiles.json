@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Lopetetaanko {label} ja poistetaanko {files} pysyvästi? Tätä ei voi kumota.",
 	"mediafiles.version.filesStay": "Ei poistettu: {files}.",
 	"mediafiles.version.deleteYes": "Lopeta ja poista",
-	"mediafiles.version.failed": "Tätä kopiota ei voitu lopettaa"
+	"mediafiles.version.failed": "Tätä kopiota ei voitu lopettaa",
+	"mediafiles.version.removeHeld": "Äskettäin poistetut sisältää vielä {label}: {files}. Kun poistat {label}, Äskettäin poistetut ei voi enää palauttaa niitä. Poistetaanko silti?"
 }

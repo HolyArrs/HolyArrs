@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "หยุด {label} และลบ {files} ถาวรหรือไม่ จะกู้คืนไม่ได้",
 	"mediafiles.version.filesStay": "ไม่ได้ลบ: {files}",
 	"mediafiles.version.deleteYes": "หยุดและลบ",
-	"mediafiles.version.failed": "หยุดสำเนานี้ไม่ได้"
+	"mediafiles.version.failed": "หยุดสำเนานี้ไม่ได้",
+	"mediafiles.version.removeHeld": "ลบล่าสุด ยังมี {files} ของ {label} อยู่ เมื่อเอา {label} ออกแล้ว ลบล่าสุด จะกู้คืนให้ไม่ได้อีก เอาออกต่อหรือไม่"
 }

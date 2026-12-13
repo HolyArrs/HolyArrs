@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label}을(를) 중지하고 {files}을(를) 영구 삭제할까요? 되돌릴 수 없습니다.",
 	"mediafiles.version.filesStay": "삭제되지 않음: {files}.",
 	"mediafiles.version.deleteYes": "중지 및 삭제",
-	"mediafiles.version.failed": "이 사본을 중지하지 못했습니다"
+	"mediafiles.version.failed": "이 사본을 중지하지 못했습니다",
+	"mediafiles.version.removeHeld": "최근 삭제됨에 아직 {label}의 {files}이(가) 있습니다. {label}을(를) 제거하면 최근 삭제됨에서 되돌릴 수 없습니다. 그래도 제거할까요?"
 }

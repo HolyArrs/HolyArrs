@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} ఆపి {files} శాశ్వతంగా తొలగించాలా? దీన్ని అన్‌డు చేయలేరు.",
 	"mediafiles.version.filesStay": "తొలగించలేదు: {files}.",
 	"mediafiles.version.deleteYes": "ఆపి తొలగించు",
-	"mediafiles.version.failed": "ఈ కాపీని ఆపలేకపోయాం"
+	"mediafiles.version.failed": "ఈ కాపీని ఆపలేకపోయాం",
+	"mediafiles.version.removeHeld": "ఇటీవల తొలగించినవి లో ఇంకా {label} యొక్క {files} ఉంది. {label} తీసివేస్తే, ఇటీవల తొలగించినవి వాటిని తిరిగి తేలేదు. అయినా తీసివేయాలా?"
 }

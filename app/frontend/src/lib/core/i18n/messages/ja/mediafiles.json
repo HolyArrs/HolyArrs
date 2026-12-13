@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} を停止して {files} を完全に削除しますか?元に戻せません。",
 	"mediafiles.version.filesStay": "削除されませんでした: {files}。",
 	"mediafiles.version.deleteYes": "停止して削除",
-	"mediafiles.version.failed": "このコピーを停止できませんでした"
+	"mediafiles.version.failed": "このコピーを停止できませんでした",
+	"mediafiles.version.removeHeld": "最近削除したものに {label} の {files} がまだあります。{label} を削除すると、最近削除したものから元に戻せなくなります。それでも削除しますか?"
 }

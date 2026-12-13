@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Stopio {label} a dileu {files} am byth? Ni allwch ddadwneud hyn.",
 	"mediafiles.version.filesStay": "Heb eu dileu: {files}.",
 	"mediafiles.version.deleteYes": "Stopio a dileu",
-	"mediafiles.version.failed": "Methu stopio'r copi hwn"
+	"mediafiles.version.failed": "Methu stopio'r copi hwn",
+	"mediafiles.version.removeHeld": "Mae gan Wedi'u dileu'n ddiweddar {files} o {label} o hyd. Ar ôl tynnu {label}, ni all Wedi'u dileu'n ddiweddar eu rhoi'n ôl. Tynnu beth bynnag?"
 }

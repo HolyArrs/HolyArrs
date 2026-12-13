@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Stoppe {label} og slette {files} permanent? Det kan ikke angres.",
 	"mediafiles.version.filesStay": "Ikke slettet: {files}.",
 	"mediafiles.version.deleteYes": "Stopp og slett",
-	"mediafiles.version.failed": "Kunne ikke stoppe denne kopien"
+	"mediafiles.version.failed": "Kunne ikke stoppe denne kopien",
+	"mediafiles.version.removeHeld": "Nylig slettet har fortsatt {files} fra {label}. Når du fjerner {label}, kan ikke Nylig slettet legge dem tilbake. Fjerne likevel?"
 }

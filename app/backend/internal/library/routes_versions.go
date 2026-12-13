@@ -114,7 +114,7 @@ func (h *VersionHandlers) deleteVersion(w http.ResponseWriter, r *http.Request) 
 	}
 	var v mediafiles.Version
 	_ = database.Get(r.Context(), h.Store.Read(), "versions", vid, &v)
-	if err := RemoveVersionByHand(r.Context(), h.Store, t.ID, vid, actor(r)); err != nil {
+	if err := RemoveVersionAsked(r.Context(), h.Store, t.ID, vid, r.URL.Query().Get("held") == "drop", actor(r)); err != nil {
 		h.Fail(w, err)
 		return
 	}

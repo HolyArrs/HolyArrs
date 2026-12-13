@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} beenden und {files} endgültig löschen? Das lässt sich nicht rückgängig machen.",
 	"mediafiles.version.filesStay": "Nicht gelöscht: {files}.",
 	"mediafiles.version.deleteYes": "Beenden und löschen",
-	"mediafiles.version.failed": "Diese Kopie konnte nicht beendet werden"
+	"mediafiles.version.failed": "Diese Kopie konnte nicht beendet werden",
+	"mediafiles.version.removeHeld": "„Kürzlich gelöscht“ enthält noch {files} von {label}. Wenn du {label} entfernst, kann „Kürzlich gelöscht“ sie nicht mehr zurückholen. Trotzdem entfernen?"
 }

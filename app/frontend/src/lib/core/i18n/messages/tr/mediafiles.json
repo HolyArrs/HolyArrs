@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} durdurulup {files} kalıcı olarak silinsin mi? Geri alınamaz.",
 	"mediafiles.version.filesStay": "Silinmedi: {files}.",
 	"mediafiles.version.deleteYes": "Durdur ve sil",
-	"mediafiles.version.failed": "Bu kopya durdurulamadı"
+	"mediafiles.version.failed": "Bu kopya durdurulamadı",
+	"mediafiles.version.removeHeld": "Yakında silinenler bölümünde hâlâ {label} için {files} var. {label} kaldırılırsa Yakında silinenler bunları geri getiremez. Yine de kaldırılsın mı?"
 }

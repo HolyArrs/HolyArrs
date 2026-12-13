@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Зупинити {label} і видалити {files} назавжди? Це не можна скасувати.",
 	"mediafiles.version.filesStay": "Не видалено: {files}.",
 	"mediafiles.version.deleteYes": "Зупинити й видалити",
-	"mediafiles.version.failed": "Не вдалося зупинити цю копію"
+	"mediafiles.version.failed": "Не вдалося зупинити цю копію",
+	"mediafiles.version.removeHeld": "У «Нещодавно видалені» ще є {files} з {label}. Після видалення {label} «Нещодавно видалені» не зможе їх повернути. Усе одно видалити?"
 }

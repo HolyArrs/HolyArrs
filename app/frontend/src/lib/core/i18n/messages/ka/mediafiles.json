@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "შევაჩეროთ {label} და სამუდამოდ წავშალოთ {files}? ამის გაუქმება შეუძლებელია.",
 	"mediafiles.version.filesStay": "არ წაიშალა: {files}.",
 	"mediafiles.version.deleteYes": "შეჩერება და წაშლა",
-	"mediafiles.version.failed": "ამ ასლის შეჩერება ვერ მოხერხდა"
+	"mediafiles.version.failed": "ამ ასლის შეჩერება ვერ მოხერხდა",
+	"mediafiles.version.removeHeld": "ახლახან წაშლილში ჯერ კიდევ არის {label}-ის {files}. {label}-ის წაშლის შემდეგ ახლახან წაშლილი მათ ვეღარ დააბრუნებს. მაინც წავშალოთ?"
 }

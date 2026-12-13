@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Oprești {label} și ștergi definitiv {files}? Nu se poate anula.",
 	"mediafiles.version.filesStay": "Neșterse: {files}.",
 	"mediafiles.version.deleteYes": "Oprește și șterge",
-	"mediafiles.version.failed": "Nu s-a putut opri această copie"
+	"mediafiles.version.failed": "Nu s-a putut opri această copie",
+	"mediafiles.version.removeHeld": "Șterse recent are încă {files} din {label}. După ce elimini {label}, Șterse recent nu le mai poate readuce. Elimini oricum?"
 }

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Misa i-{label} bese usula {files} unomphela? Awukwazi ukuhlehlisa lokhu.",
 	"mediafiles.version.filesStay": "Akusuliwe: {files}.",
 	"mediafiles.version.deleteYes": "Misa bese usula",
-	"mediafiles.version.failed": "Ayikwazanga ukumisa le khophi"
+	"mediafiles.version.failed": "Ayikwazanga ukumisa le khophi",
+	"mediafiles.version.removeHeld": "Okususwe muva nje kusenazo {files} ze-{label}. Uma ususa i-{label}, Okususwe muva nje angeke kusakwazi ukuzibuyisela. Susa noma kunjalo?"
 }

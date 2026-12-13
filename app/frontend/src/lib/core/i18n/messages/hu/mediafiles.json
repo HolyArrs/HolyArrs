@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Leállítod a(z) {label} példányt, és végleg törlöd ezt: {files}? Nem vonható vissza.",
 	"mediafiles.version.filesStay": "Nincs törölve: {files}.",
 	"mediafiles.version.deleteYes": "Leállítás és törlés",
-	"mediafiles.version.failed": "Nem sikerült leállítani ezt a példányt"
+	"mediafiles.version.failed": "Nem sikerült leállítani ezt a példányt",
+	"mediafiles.version.removeHeld": "A Nemrég törölt között még ott van ez a(z) {label} példányból: {files}. Ha eltávolítod a(z) {label} példányt, a Nemrég törölt már nem tudja visszaállítani. Mégis eltávolítod?"
 }

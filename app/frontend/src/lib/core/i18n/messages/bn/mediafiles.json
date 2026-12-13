@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} বন্ধ করে {files} স্থায়ীভাবে মুছবেন? এটি ফেরানো যাবে না।",
 	"mediafiles.version.filesStay": "মোছা হয়নি: {files}।",
 	"mediafiles.version.deleteYes": "বন্ধ করে মুছুন",
-	"mediafiles.version.failed": "এই কপি বন্ধ করা যায়নি"
+	"mediafiles.version.failed": "এই কপি বন্ধ করা যায়নি",
+	"mediafiles.version.removeHeld": "সম্প্রতি মোছা-তে এখনও {label}-এর {files} আছে। {label} সরালে সম্প্রতি মোছা আর সেগুলো ফেরাতে পারবে না। তবুও সরাবেন?"
 }

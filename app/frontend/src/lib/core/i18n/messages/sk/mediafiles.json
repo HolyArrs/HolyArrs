@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Zastaviť {label} a zmazať {files} natrvalo? Nedá sa to vrátiť.",
 	"mediafiles.version.filesStay": "Nezmazané: {files}.",
 	"mediafiles.version.deleteYes": "Zastaviť a zmazať",
-	"mediafiles.version.failed": "Túto kópiu sa nepodarilo zastaviť"
+	"mediafiles.version.failed": "Túto kópiu sa nepodarilo zastaviť",
+	"mediafiles.version.removeHeld": "Nedávno odstránené ešte obsahuje {files} z {label}. Po odstránení {label} ich Nedávno odstránené už nevráti. Napriek tomu odstrániť?"
 }

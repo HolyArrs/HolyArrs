@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} නවත්වා {files} සදහටම මකන්නද? ඔබට මෙය අහෝසි කළ නොහැක.",
 	"mediafiles.version.filesStay": "මකා නැත: {files}.",
 	"mediafiles.version.deleteYes": "නවත්වා මකන්න",
-	"mediafiles.version.failed": "මෙම පිටපත නැවැත්විය නොහැකි විය"
+	"mediafiles.version.failed": "මෙම පිටපත නැවැත්විය නොහැකි විය",
+	"mediafiles.version.removeHeld": "මෑතදී මැකූ තුළ තවමත් {label} හි {files} ඇත. {label} ඉවත් කළ පසු මෑතදී මැකූ හට ඒවා නැවත ගෙන ආ නොහැක. කෙසේ වෙතත් ඉවත් කරන්නද?"
 }

@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -81,6 +83,46 @@ func TestStopVersionDeletesOnlyItsFilesAndUndoes(t *testing.T) {
 		if sl.VersionID == vs[1].ID && (sl.FileID == nil || *sl.FileID != fs[1].ID) {
 			t.Fatalf("slot %+v", sl)
 		}
+	}
+}
+
+// Removing a copy whose files wait in Recently deleted asks first: after
+// it, they can no longer be put back.
+func TestRemoveVersionAskedGuardsHeldFiles(t *testing.T) {
+	svc, s, _, id, vs, _ := twoCopyWorld(t)
+	ctx := context.Background()
+	if _, err := svc.StopVersion(ctx, id, vs[1].ID, RemoveChoice{DeleteFiles: true}, true, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var held *HeldFilesError
+	if err := RemoveVersionAsked(ctx, s, id, vs[1].ID, false, domain.System); !errors.As(err, &held) || held.N != 1 {
+		t.Fatalf("want a held-files refusal, got %v", err)
+	}
+	if len(versionsOf(t, s, id)) != 2 {
+		t.Fatal("a refusal removes nothing")
+	}
+	if err := RemoveVersionAsked(ctx, s, id, vs[1].ID, true, domain.System); err != nil || len(versionsOf(t, s, id)) != 1 {
+		t.Fatalf("a yes removes it: %v", err)
+	}
+	// A copy with nothing held goes without the question.
+	if _, err := AddVersion(ctx, s, id, VersionInput{Label: "Extended", LibraryFolderID: vs[0].LibraryFolderID}, nil, now, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := RemoveVersionAsked(ctx, s, id, versionsOf(t, s, id)[1].ID, false, domain.System); err != nil {
+		t.Fatal(err)
+	}
+}
+
+// A file already gone from disk is listed as kept, so it cannot stop the
+// move of the others half-way.
+func TestStopVersionSkipsFileGoneFromDisk(t *testing.T) {
+	svc, _, lf, id, vs, fs := twoCopyWorld(t)
+	if err := os.Remove(filepath.Join(lf.Path, filepath.FromSlash(fs[1].RelativePath))); err != nil {
+		t.Fatal(err)
+	}
+	p, err := svc.StopVersion(context.Background(), id, vs[1].ID, RemoveChoice{DeleteFiles: true}, false, domain.System)
+	if err != nil || len(p.Held) != 0 || len(p.Kept) != 1 || p.Kept[0].Reason != "missing" {
+		t.Fatalf("%+v %v", p, err)
 	}
 }
 

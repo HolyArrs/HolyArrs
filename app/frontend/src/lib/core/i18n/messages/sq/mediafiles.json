@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Të ndalet {label} dhe të fshihen {files} përgjithmonë? Kjo nuk zhbëhet.",
 	"mediafiles.version.filesStay": "Nuk u fshinë: {files}.",
 	"mediafiles.version.deleteYes": "Ndalo dhe fshi",
-	"mediafiles.version.failed": "Kjo kopje nuk u ndal dot"
+	"mediafiles.version.failed": "Kjo kopje nuk u ndal dot",
+	"mediafiles.version.removeHeld": "Fshirë së fundi ka ende {files} nga {label}. Pasi të hiqet {label}, Fshirë së fundi nuk mund t'i kthejë më. Të hiqet gjithsesi?"
 }

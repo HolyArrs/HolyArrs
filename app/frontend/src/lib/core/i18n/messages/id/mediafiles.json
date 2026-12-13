@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Hentikan {label} dan hapus {files} secara permanen? Ini tidak bisa diurungkan.",
 	"mediafiles.version.filesStay": "Tidak dihapus: {files}.",
 	"mediafiles.version.deleteYes": "Hentikan dan hapus",
-	"mediafiles.version.failed": "Tidak bisa menghentikan salinan ini"
+	"mediafiles.version.failed": "Tidak bisa menghentikan salinan ini",
+	"mediafiles.version.removeHeld": "Baru dihapus masih menyimpan {files} dari {label}. Setelah {label} dihapus, Baru dihapus tidak bisa mengembalikannya lagi. Tetap hapus?"
 }

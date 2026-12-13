@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Դադարեցնե՞լ {label}-ը և ջնջել {files} ընդմիշտ։ Սա հնարավոր չէ հետարկել։",
 	"mediafiles.version.filesStay": "Չի ջնջվել՝ {files}։",
 	"mediafiles.version.deleteYes": "Դադարեցնել և ջնջել",
-	"mediafiles.version.failed": "Չհաջողվեց դադարեցնել այս պատճենը"
+	"mediafiles.version.failed": "Չհաջողվեց դադարեցնել այս պատճենը",
+	"mediafiles.version.removeHeld": "Վերջերս ջնջված բաժնում դեռ կա {label}-ի {files}։ {label}-ը հեռացնելուց հետո Վերջերս ջնջվածը չի կարողանա դրանք վերականգնել։ Հեռացնե՞լ, միևնույն է։"
 }

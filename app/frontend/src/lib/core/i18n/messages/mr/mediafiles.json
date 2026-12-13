@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} थांबवून {files} कायमच्या हटवायच्या? हे पूर्ववत करता येणार नाही.",
 	"mediafiles.version.filesStay": "हटवल्या नाहीत: {files}.",
 	"mediafiles.version.deleteYes": "थांबवा आणि हटवा",
-	"mediafiles.version.failed": "ही प्रत थांबवता आली नाही"
+	"mediafiles.version.failed": "ही प्रत थांबवता आली नाही",
+	"mediafiles.version.removeHeld": "अलीकडे हटवलेले मध्ये अजून {label} च्या {files} आहेत. {label} काढल्यावर अलीकडे हटवलेले त्या परत आणू शकणार नाही. तरीही काढायचे?"
 }

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} നിർത്തി {files} സ്ഥിരമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
 	"mediafiles.version.filesStay": "ഇല്ലാതാക്കിയില്ല: {files}.",
 	"mediafiles.version.deleteYes": "നിർത്തി ഇല്ലാതാക്കുക",
-	"mediafiles.version.failed": "ഈ പകർപ്പ് നിർത്താനായില്ല"
+	"mediafiles.version.failed": "ഈ പകർപ്പ് നിർത്താനായില്ല",
+	"mediafiles.version.removeHeld": "അടുത്തിടെ ഇല്ലാതാക്കിയവയിൽ ഇപ്പോഴും {label}-ന്റെ {files} ഉണ്ട്. {label} നീക്കം ചെയ്താൽ അടുത്തിടെ ഇല്ലാതാക്കിയവയ്ക്ക് അവ തിരികെ നൽകാനാകില്ല. എന്നാലും നീക്കം ചെയ്യണോ?"
 }

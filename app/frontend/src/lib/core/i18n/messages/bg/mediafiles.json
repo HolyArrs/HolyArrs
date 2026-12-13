@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Да се спре ли {label} и {files} да се изтрият завинаги? Това не може да се върне.",
 	"mediafiles.version.filesStay": "Не са изтрити: {files}.",
 	"mediafiles.version.deleteYes": "Спиране и изтриване",
-	"mediafiles.version.failed": "Това копие не можа да бъде спряно"
+	"mediafiles.version.failed": "Това копие не можа да бъде спряно",
+	"mediafiles.version.removeHeld": "В „Наскоро изтрити“ още има {files} от {label}. След като премахнете {label}, „Наскоро изтрити“ няма да може да ги върне. Да се премахне ли все пак?"
 }

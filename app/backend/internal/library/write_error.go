@@ -21,6 +21,7 @@ func WriteError(w http.ResponseWriter, err error) {
 	var dup *AlreadyAddedError
 	var fe *FolderError
 	var pf *PathFileError
+	var held *HeldFilesError
 	var choose *ChooseFolderError
 	var none *NoStorageError
 	var inGroup *FolderInGroupError
@@ -37,6 +38,8 @@ func WriteError(w http.ResponseWriter, err error) {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	case errors.As(err, &pf):
 		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "file": pf.RelativePath})
+	case errors.As(err, &held):
+		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "held": held.N})
 	case errors.As(err, &dup):
 		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "title_id": dup.TitleID})
 	case errors.As(err, &fe):

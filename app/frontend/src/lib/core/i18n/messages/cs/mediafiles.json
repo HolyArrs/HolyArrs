@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Zastavit {label} a smazat {files} natrvalo? Nelze to vrátit.",
 	"mediafiles.version.filesStay": "Nesmazáno: {files}.",
 	"mediafiles.version.deleteYes": "Zastavit a smazat",
-	"mediafiles.version.failed": "Tuto kopii se nepodařilo zastavit"
+	"mediafiles.version.failed": "Tuto kopii se nepodařilo zastavit",
+	"mediafiles.version.removeHeld": "V Nedávno smazaných je stále {files} z {label}. Po odebrání {label} je Nedávno smazané už nevrátí. Přesto odebrat?"
 }

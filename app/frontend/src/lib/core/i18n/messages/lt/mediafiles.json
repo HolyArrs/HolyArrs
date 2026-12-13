@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Sustabdyti {label} ir ištrinti {files} visam laikui? To atšaukti negalima.",
 	"mediafiles.version.filesStay": "Neištrinta: {files}.",
 	"mediafiles.version.deleteYes": "Sustabdyti ir ištrinti",
-	"mediafiles.version.failed": "Nepavyko sustabdyti šios kopijos"
+	"mediafiles.version.failed": "Nepavyko sustabdyti šios kopijos",
+	"mediafiles.version.removeHeld": "Skiltyje Neseniai ištrinta dar yra {label}: {files}. Pašalinus {label}, Neseniai ištrinta nebegalės jų grąžinti. Vis tiek pašalinti?"
 }

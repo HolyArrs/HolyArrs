@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Zatrzymać {label} i usunąć {files} na zawsze? Tego nie można cofnąć.",
 	"mediafiles.version.filesStay": "Nie usunięto: {files}.",
 	"mediafiles.version.deleteYes": "Zatrzymaj i usuń",
-	"mediafiles.version.failed": "Nie udało się zatrzymać tej kopii"
+	"mediafiles.version.failed": "Nie udało się zatrzymać tej kopii",
+	"mediafiles.version.removeHeld": "Ostatnio usunięte nadal zawiera {files} z {label}. Po usunięciu {label} Ostatnio usunięte nie przywróci ich. Usunąć mimo to?"
 }

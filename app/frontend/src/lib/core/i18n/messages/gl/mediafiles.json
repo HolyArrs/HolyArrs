@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Deixar {label} e eliminar {files} para sempre? Non se pode desfacer.",
 	"mediafiles.version.filesStay": "Non se eliminaron: {files}.",
 	"mediafiles.version.deleteYes": "Deixar e eliminar",
-	"mediafiles.version.failed": "Non se puido deter esta copia"
+	"mediafiles.version.failed": "Non se puido deter esta copia",
+	"mediafiles.version.removeHeld": "Eliminados recentemente aínda ten {files} de {label}. Se quitas {label}, Eliminados recentemente xa non poderá recuperalos. Quitalo igualmente?"
 }

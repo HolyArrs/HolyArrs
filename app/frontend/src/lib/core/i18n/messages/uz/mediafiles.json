@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} to‘xtatilib, {files} butunlay o‘chirilsinmi? Buni bekor qilib bo‘lmaydi.",
 	"mediafiles.version.filesStay": "O‘chirilmadi: {files}.",
 	"mediafiles.version.deleteYes": "To‘xtatish va o‘chirish",
-	"mediafiles.version.failed": "Bu nusxani to‘xtatib bo‘lmadi"
+	"mediafiles.version.failed": "Bu nusxani to‘xtatib bo‘lmadi",
+	"mediafiles.version.removeHeld": "Yaqinda o'chirilganda hali {label} uchun {files} bor. {label} olib tashlansa, Yaqinda o'chirilgan ularni qaytara olmaydi. Baribir olib tashlansinmi?"
 }

@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} ကို ရပ်ပြီး {files} ကို အပြီးဖျက်မလား? ပြန်မဖျက်နိုင်ပါ။",
 	"mediafiles.version.filesStay": "မဖျက်ရသေးပါ: {files}။",
 	"mediafiles.version.deleteYes": "ရပ်ပြီး ဖျက်ရန်",
-	"mediafiles.version.failed": "ဤမိတ္တူကို ရပ်၍ မရပါ"
+	"mediafiles.version.failed": "ဤမိတ္တူကို ရပ်၍ မရပါ",
+	"mediafiles.version.removeHeld": "မကြာသေးမီက ဖျက်ထားသည် တွင် {label} ၏ {files} ရှိနေဆဲဖြစ်သည်။ {label} ကို ဖယ်ရှားပြီးနောက် မကြာသေးမီက ဖျက်ထားသည် မှ ပြန်ယူ၍ မရတော့ပါ။ မည်သို့ပင်ဖြစ်စေ ဖယ်ရှားမလား?"
 }

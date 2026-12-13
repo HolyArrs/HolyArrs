@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Stop {label} en vee {files} vir altyd uit? Jy kan dit nie ontdoen nie.",
 	"mediafiles.version.filesStay": "Nie uitgevee nie: {files}.",
 	"mediafiles.version.deleteYes": "Stop en vee uit",
-	"mediafiles.version.failed": "Kon nie hierdie kopie stop nie"
+	"mediafiles.version.failed": "Kon nie hierdie kopie stop nie",
+	"mediafiles.version.removeHeld": "Onlangs geskrap hou nog {files} van {label}. As jy {label} verwyder, kan Onlangs geskrap dit nie meer terugsit nie. Verwyder dit tog?"
 }

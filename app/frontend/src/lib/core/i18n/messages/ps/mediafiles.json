@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} ودروئ او {files} د تل لپاره ړنګ کړئ؟ دا بېرته نشي اړول کېدی.",
 	"mediafiles.version.filesStay": "نه دي ړنګ شوي: {files}.",
 	"mediafiles.version.deleteYes": "درول او ړنګول",
-	"mediafiles.version.failed": "دا کاپي ونه درول شوه"
+	"mediafiles.version.failed": "دا کاپي ونه درول شوه",
+	"mediafiles.version.removeHeld": "په دې وروستیو کې ړنګ شوي کې لا هم د {label} {files} شته. کله چې {label} لرې کړئ، په دې وروستیو کې ړنګ شوي یې بېرته نه شي راوستلای. بیا هم لرې شي؟"
 }

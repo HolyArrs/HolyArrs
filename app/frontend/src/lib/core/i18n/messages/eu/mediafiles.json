@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} gelditu eta {files} betiko ezabatu? Ezin da desegin.",
 	"mediafiles.version.filesStay": "Ez da ezabatu: {files}.",
 	"mediafiles.version.deleteYes": "Gelditu eta ezabatu",
-	"mediafiles.version.failed": "Ezin izan da kopia hau gelditu"
+	"mediafiles.version.failed": "Ezin izan da kopia hau gelditu",
+	"mediafiles.version.removeHeld": "Berriki ezabatuak atalean {label}(r)en {files} dago oraindik. {label} kentzen baduzu, Berriki ezabatuak ezingo du berreskuratu. Kendu hala ere?"
 }

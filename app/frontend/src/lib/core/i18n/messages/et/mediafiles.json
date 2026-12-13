@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Kas peatada {label} ja kustutada {files} jäädavalt? Seda ei saa tagasi võtta.",
 	"mediafiles.version.filesStay": "Kustutamata: {files}.",
 	"mediafiles.version.deleteYes": "Peata ja kustuta",
-	"mediafiles.version.failed": "Seda koopiat ei õnnestunud peatada"
+	"mediafiles.version.failed": "Seda koopiat ei õnnestunud peatada",
+	"mediafiles.version.removeHeld": "Hiljuti kustutatute hulgas on veel {files} {label} koopiast. Kui eemaldad {label}, ei saa hiljuti kustutatud neid enam tagasi tuua. Kas eemaldada ikkagi?"
 }

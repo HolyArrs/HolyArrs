@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "បញ្ឈប់ {label} ហើយលុប {files} ជាអចិន្ត្រៃយ៍? អ្នកមិនអាចមិនធ្វើវិញបានទេ។",
 	"mediafiles.version.filesStay": "មិនបានលុប៖ {files}។",
 	"mediafiles.version.deleteYes": "បញ្ឈប់ និងលុប",
-	"mediafiles.version.failed": "មិនអាចបញ្ឈប់ច្បាប់ចម្លងនេះបានទេ"
+	"mediafiles.version.failed": "មិនអាចបញ្ឈប់ច្បាប់ចម្លងនេះបានទេ",
+	"mediafiles.version.removeHeld": "បានលុបថ្មីៗ នៅតែមាន {files} នៃ {label}។ ពេលលុប {label} ចេញ បានលុបថ្មីៗ នឹងមិនអាចយកវាមកវិញបានទេ។ លុបចេញដដែលឬ?"
 }

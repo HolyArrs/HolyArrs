@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Ihinto ang {label} at tuluyang burahin ang {files}? Hindi ito mababawi.",
 	"mediafiles.version.filesStay": "Hindi binura: {files}.",
 	"mediafiles.version.deleteYes": "Ihinto at burahin",
-	"mediafiles.version.failed": "Hindi maihinto ang kopyang ito"
+	"mediafiles.version.failed": "Hindi maihinto ang kopyang ito",
+	"mediafiles.version.removeHeld": "May {files} pa ng {label} sa Kamakailang na-delete. Kapag inalis mo ang {label}, hindi na maibabalik ng Kamakailang na-delete ang mga ito. Alisin pa rin?"
 }

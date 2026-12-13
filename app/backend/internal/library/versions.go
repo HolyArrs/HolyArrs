@@ -13,6 +13,7 @@ import (
 	"unicode"
 	"unicode/utf8"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -470,7 +471,7 @@ func EditVersion(ctx context.Context, s *database.Store, titleID, versionID int6
 // waiting to be imported (also one waiting in Needs a decision); its Slots
 // go with it.
 func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
-	return removeVersion(ctx, s, titleID, versionID, false, by)
+	return removeVersion(ctx, s, titleID, versionID, false, false, by)
 }
 
 // RemoveVersionByHand is RemoveVersion for a person who asked: files that
@@ -479,10 +480,26 @@ func RemoveVersion(ctx context.Context, s *database.Store, titleID, versionID in
 // oldest one holding a file, else the oldest, becomes main. A main Version
 // that never held a file may go when another one holds a file present.
 func RemoveVersionByHand(ctx context.Context, s *database.Store, titleID, versionID int64, by domain.Actor) error {
-	return removeVersion(ctx, s, titleID, versionID, true, by)
+	return removeVersion(ctx, s, titleID, versionID, true, false, by)
 }
 
-func removeVersion(ctx context.Context, s *database.Store, titleID, versionID int64, byHand bool, by domain.Actor) error {
+// RemoveVersionAsked is RemoveVersionByHand that first refuses with a
+// HeldFilesError while the Version's deleted files wait in a holding folder:
+// once it is gone, Recently deleted can no longer put them back. dropHeld
+// is the person's yes to that.
+func RemoveVersionAsked(ctx context.Context, s *database.Store, titleID, versionID int64, dropHeld bool, by domain.Actor) error {
+	return removeVersion(ctx, s, titleID, versionID, true, !dropHeld, by)
+}
+
+// HeldFilesError says how many of a Version's deleted files still wait in
+// Recently deleted.
+type HeldFilesError struct{ N int }
+
+func (e *HeldFilesError) Error() string {
+	return fmt.Sprintf("%d of this Version's files wait in Recently deleted; once it is removed they can no longer be put back", e.N)
+}
+
+func removeVersion(ctx context.Context, s *database.Store, titleID, versionID int64, byHand, guardHeld bool, by domain.Actor) error {
 	unlock, err := s.LockFilesCtx(ctx)
 	if err != nil {
 		return err
@@ -523,6 +540,15 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 		}
 		if n > 0 {
 			return ErrVersionHasFiles
+		}
+		if guardHeld {
+			prefix := importer.HoldingDir + "/"
+			if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?", v.ID, len(prefix), prefix).Scan(&n); err != nil {
+				return err
+			}
+			if n > 0 {
+				return &HeldFilesError{N: n}
+			}
 		}
 		if len(gone) > 0 {
 			if err := reallyGone(ctx, tx, v.LibraryFolderID, gone); err != nil {

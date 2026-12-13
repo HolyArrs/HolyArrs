@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Apturēt {label} un neatgriezeniski dzēst {files}? To nevar atsaukt.",
 	"mediafiles.version.filesStay": "Nav dzēsts: {files}.",
 	"mediafiles.version.deleteYes": "Apturēt un dzēst",
-	"mediafiles.version.failed": "Neizdevās apturēt šo kopiju"
+	"mediafiles.version.failed": "Neizdevās apturēt šo kopiju",
+	"mediafiles.version.removeHeld": "Sadaļā Nesen dzēstie vēl ir {label}: {files}. Kad noņemsiet {label}, Nesen dzēstie vairs nevarēs tos atjaunot. Tomēr noņemt?"
 }

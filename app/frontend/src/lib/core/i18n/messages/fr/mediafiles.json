@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "Arrêter {label} et supprimer {files} définitivement ? C'est irréversible.",
 	"mediafiles.version.filesStay": "Non supprimés : {files}.",
 	"mediafiles.version.deleteYes": "Arrêter et supprimer",
-	"mediafiles.version.failed": "Impossible d'arrêter cette copie"
+	"mediafiles.version.failed": "Impossible d'arrêter cette copie",
+	"mediafiles.version.removeHeld": "Supprimés récemment contient encore {files} de {label}. Une fois {label} retiré, Supprimés récemment ne pourra plus les restaurer. Retirer quand même ?"
 }

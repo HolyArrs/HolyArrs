@@ -810,5 +810,6 @@
 	"mediafiles.version.forGoodConfirm": "{label} ይቁምና {files} ለዘለቄታው ይሰረዙ? ይህን መቀልበስ አይችሉም።",
 	"mediafiles.version.filesStay": "አልተሰረዘም፦ {files}።",
 	"mediafiles.version.deleteYes": "አቁምና ሰርዝ",
-	"mediafiles.version.failed": "ይህን ቅጂ ማቆም አልተቻለም"
+	"mediafiles.version.failed": "ይህን ቅጂ ማቆም አልተቻለም",
+	"mediafiles.version.removeHeld": "«በቅርቡ የተሰረዙ» አሁንም የ{label} {files} ይዟል። {label}ን ካስወገዱ «በቅርቡ የተሰረዙ» መመለስ አይችልም። ለማንኛውም ይወገድ?"
 }
