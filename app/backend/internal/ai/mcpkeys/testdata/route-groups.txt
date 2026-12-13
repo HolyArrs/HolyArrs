@@ -782,6 +782,7 @@ PUT /api/v1/my/trakt settings
 PUT /api/v1/my/views settings
 PUT /api/v1/outside-lists/{id} settings
 PUT /api/v1/own-traits/{id} settings
+PUT /api/v1/own-traits/{id}/name settings
 PUT /api/v1/pick-rules/{id} settings
 PUT /api/v1/plugin-hooks/home-widget add
 PUT /api/v1/plugin-hooks/pages add

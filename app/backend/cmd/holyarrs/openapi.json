@@ -27463,6 +27463,91 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/own-traits/{id}/name": {
+      "put": {
+        "description": "Changes only the name, of a trait made by hand or brought from an old app (imported or sent through the arr API). Its id, tests, source and points in Pick rules stay, and a later import or push keeps the name. A trait synced from TRaSH Guides is refused (400).",
+        "operationId": "renameOwnTrait",
+        "parameters": [
+          {
+            "description": "The record id.",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "name": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "name"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OwnTrait"
+                }
+              }
+            },
+            "description": "The renamed trait."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FieldError"
+                }
+              }
+            },
+            "description": "The id is not a number, or a field is wrong (field names it)."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such trait."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FieldError"
+                }
+              }
+            },
+            "description": "The name is taken (field is name)."
+          }
+        },
+        "summary": "Rename a trait",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/parts": {
       "get": {
         "description": "The five parts (Movies, TV shows, Music, Subtitles, the Requests): whether each is on and its state (off, starting while a restart waits for its Jobs, running, retrying or failed when one of its stages is), and the table of which web pages belong to which part, so the screens hide the pages of parts that are off, and stages: the stage names that can be paused, resumed and restarted one by one. A route of a part that is off answers 409 with error \"this part is off\" (PartOff).",

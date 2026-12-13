@@ -684,6 +684,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | POST | `/api/v1/own-traits` | settings |  |
 | PUT | `/api/v1/own-traits/{id}` | settings |  |
 | DELETE | `/api/v1/own-traits/{id}` | settings |  |
+| PUT | `/api/v1/own-traits/{id}/name` | settings |  |
 
 ## parts
 

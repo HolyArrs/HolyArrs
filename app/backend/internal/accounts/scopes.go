@@ -480,6 +480,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/own-traits":                                     webserver.PermManageLibrary,
 	"POST /api/v1/own-traits":                                    webserver.PermSettings,
 	"PUT /api/v1/own-traits/{id}":                                webserver.PermSettings,
+	"PUT /api/v1/own-traits/{id}/name":                           webserver.PermSettings,
 	"DELETE /api/v1/own-traits/{id}":                             webserver.PermSettings,
 	"GET /api/v1/trash/profiles":                                 webserver.PermSettings,
 	"POST /api/v1/pick-rules/{id}/trash":                         webserver.PermSettings,

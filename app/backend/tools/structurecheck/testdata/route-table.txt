@@ -785,6 +785,7 @@ PUT /api/v1/my/trakt auth=signed_in scope=write assurance=false part=core
 PUT /api/v1/my/views auth=signed_in scope=write assurance=false part=core
 PUT /api/v1/outside-lists/{id} auth=settings scope=write assurance=false part=media
 PUT /api/v1/own-traits/{id} auth=settings scope=write assurance=false part=media
+PUT /api/v1/own-traits/{id}/name auth=settings scope=write assurance=false part=media
 PUT /api/v1/pick-rules/{id} auth=settings scope=write assurance=false part=media
 PUT /api/v1/plugin-hooks/home-widget auth=owner scope=admin assurance=false part=core
 PUT /api/v1/plugin-hooks/pages auth=owner scope=admin assurance=false part=core
