@@ -142,6 +142,24 @@ func TestServeBrotli(t *testing.T) {
 	}
 }
 
+// TestOldPluginsAddressForwards: /plugins became /add-ons; bookmarks and their sub-paths forward, under a URL base too.
+func TestOldPluginsAddressForwards(t *testing.T) {
+	for p, want := range map[string]string{"/plugins": "/add-ons", "/plugins/": "/add-ons", "/plugins/player/watch?x=1": "/add-ons/player/watch?x=1"} {
+		w := get(t, p)
+		if w.Code != http.StatusPermanentRedirect || w.Header().Get("Location") != want {
+			t.Errorf("%s: %d %q, want %q", p, w.Code, w.Header().Get("Location"), want)
+		}
+	}
+	w := httptest.NewRecorder()
+	UnderURLBase("/holyarrs", Handler()).ServeHTTP(w, httptest.NewRequest(http.MethodGet, "/holyarrs/plugins/a/b", nil))
+	if w.Header().Get("Location") != "/holyarrs/add-ons/a/b" {
+		t.Errorf("under a base: %d %q", w.Code, w.Header().Get("Location"))
+	}
+	if w := get(t, "/add-ons"); w.Code != 200 {
+		t.Errorf("/add-ons: %d", w.Code)
+	}
+}
+
 // An installed app takes its name from the manifest, not the page title. Its
 // addresses are relative, so they stay under the URL base (#1859).
 func TestInstalledAppNameUnderAURLBase(t *testing.T) {

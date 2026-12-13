@@ -532,3 +532,7 @@ html[data-tint='album'] .ui-tabbar { background: color-mix(in srgb, var(--tint-b
 .fit-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(var(--fit-col, 240px), 100%), 1fr)); gap: var(--fit-gap, 6px 16px); min-width: 0; }
 .fit-clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: var(--fit-lines, 4); line-clamp: var(--fit-lines, 4); overflow: hidden; }
 .fit-one { min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Selection and scrollbars follow the theme. */
+::selection { background: color-mix(in srgb, var(--accent) 32%, transparent); color: var(--text); }
+:root { scrollbar-color: var(--line-strong) transparent; }

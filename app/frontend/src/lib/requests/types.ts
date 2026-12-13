@@ -85,6 +85,7 @@ export interface AskSettings {
 	plex_friends?: boolean;
 	/** The owner's own requests, Plex watchlist ones too, are approved straight away. */
 	owner_auto_approve?: boolean;
+	owner_auto_approve_shows?: boolean;
 	/** What people can ask for: the Quality buttons, per kind. Only names and hidden are saved. */
 	qualities?: { movie: QualityLine[]; show: QualityLine[] };
 	/** Let people pick more than one: a line kept as its own copy (4K) on top of the one picked. Off by default. */

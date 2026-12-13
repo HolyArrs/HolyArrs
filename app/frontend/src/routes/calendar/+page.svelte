@@ -11,7 +11,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Popover from '#lib/ui/Popover.svelte';
 	import { setFollow } from '#lib/ui/follow.ts';
-	import { rebaseBar, ComingSoon, MiniMonth, FollowWho, CalBanner, CalListRows, rowWords, DEFAULT_LOOK, type CaptionLook, byDay, entryKey, readMonthHidden, saveMonthHidden, shows, entryHref, weekStart, addDays, entryDay, weekRange, rangeChunks, titlesFromAddress, itemDot, missingToSearch, searchBody, oneMovieDate, movieFacts, followsOk, withFollow, readFollows, saveFollows, startFollows, type Follows, type MovieFacts, ymd, readView, saveView, startView, type CalendarView, type TitlesShown } from '#lib/discover/index.ts';
+	import { rebaseBar, ComingSoon, MiniMonth, FollowWho, CalBanner, CalListRows, rowWords, DEFAULT_LOOK, type CaptionLook, byDay, entryKey, readMonthHidden, saveMonthHidden, shows, entryHref, weekStart, addDays, entryDay, weekRange, rangeChunks, titlesFromAddress, itemDot, missingToSearch, searchBody, oneMovieDate, movieFacts, followsOk, withFollow, readFollows, saveFollows, startFollows, type Follows, type MovieFacts, ymd, readView, saveView, startView, type CalendarView, type TitlesShown, MovieDatePick, nameMovieDate, startMovieDate, type MovieDate } from '#lib/discover/index.ts';
 	import { libraryBrief, partOff, partOn } from '#lib/mediafiles/index.ts';
 	import { onMount, tick } from 'svelte';
 	import { page } from '$app/state';
@@ -59,6 +59,9 @@
 	const askedTitles = page.url.searchParams.get('titles');
 	let which = $state<TitlesShown>(titlesFromAddress(askedTitles));
 
+	// Which of a movie's dates shows (?date=cinema|digital|physical), kept for the session and on the account.
+	let movieDate = $state<MovieDate>(startMovieDate(page.url.searchParams.get('date')));
+
 	// The two caption lines under every card and row (?movie=1-6, ?music=1-5, ?channels=all|known).
 	let look = $state<CaptionLook>({ ...DEFAULT_LOOK, region: 'global' });
 
@@ -68,8 +71,8 @@
 	});
 	const firstDay = $derived(ymd(start));
 	const lastDay = $derived(ymd(end));
-	// The query asks a day either side (an episode's local day can differ from the day it is stored under); those extra days never show as days of their own. A movie shows one date: the day it is out to watch, else its cinema date.
-	const pool = $derived(oneMovieDate(entries, movies));
+	// The query asks a day either side (an episode's local day can differ from the day it is stored under); those extra days never show as days of their own. A movie shows one date: the one picked.
+	const pool = $derived(oneMovieDate(entries, movies, movieDate));
 	const todayKey = ymd(now);
 	const filterOk = (e: CalendarEntry) => followsOk(e, follows);
 	const picked = (e: CalendarEntry) => shows(e, which) && filterOk(e);
@@ -273,6 +276,7 @@
 		get pickMonth() { return pickMonth; },
 		set pickMonth(v) { pickMonth = v; },
 		get which() { return which; },
+		get movieDate() { return movieDate; },
 		get movies() { return movies; },
 		get active() { return active; },
 		set active(v) { active = v; },
@@ -342,7 +346,9 @@
 		saveView(view);
 		// The address always names the view; old layout parameters go.
 		const u = new URL(page.url.href);
-		if (u.searchParams.get('view') !== view || u.searchParams.has('span')) {
+		const asIs = u.href;
+		nameMovieDate(u, movieDate);
+		if (u.href !== asIs || u.searchParams.get('view') !== view || u.searchParams.has('span')) {
 			u.searchParams.set('view', view);
 			u.searchParams.delete('span');
 			replaceState(u, page.state);
@@ -467,9 +473,14 @@
 	</div>
 {/snippet}
 
+<!-- Shown only while movies are on the calendar. -->
+{#snippet movieDatePick()}
+	{#if which === 'all' || which === 'movies'}<MovieDatePick bind:value={movieDate} onbefore={keepDay} />{/if}
+{/snippet}
+
 {#snippet followsMenu()}
 	<Popover label={t('discover.calendar.whichDates2', { label: followsWords[follows].label })} variant="button" icon={followsIcon} text={followsWords[follows].label} width={320} align="end">
-		{#snippet children()}<div class="pop-chips">{@render followsList()}</div>{/snippet}
+		{#snippet children()}<div class="pop-chips">{@render followsList()}{@render movieDatePick()}</div>{/snippet}
 	</Popover>
 {/snippet}
 
@@ -530,7 +541,7 @@
 	<!-- Placeholder: a few day rows at the real rows' size. -->
 	<div class="days-sk" aria-busy="true" aria-label={t('discover.calendar.loadingTheCalendar')} data-testid="calendar-skeleton">
 		{#each [0, 1, 2] as d (d)}
-			<div class="day-sk"><span class="sk" style="width: 56px; height: 64px; border-radius: 10px"></span><span class="sk" style="flex: 1; aspect-ratio: 16 / 7; border-radius: var(--r-panel)"></span></div>
+			<div class="day-sk"><span class="sk" style="width: 56px; height: 64px; border-radius: var(--r-btn)"></span><span class="sk" style="flex: 1; aspect-ratio: 16 / 7; border-radius: var(--r-panel)"></span></div>
 		{/each}
 	</div>
 {:else if error && entries.length === 0}
@@ -578,6 +589,7 @@
 	<div class="sheet-filters">
 		{@render typeSeg(false)}
 		{@render followsList()}
+		{@render movieDatePick()}
 	</div>
 </Sheet>
 
@@ -604,7 +616,7 @@
 	@media (min-width: 1024px) { .cal-body.month-off { grid-template-columns: minmax(0, 1fr) 0px; column-gap: 0px; } }
 	.cal-body .side { transition: top var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
 	.cal-body.month-off .side { opacity: 0; transform: translateX(24px); pointer-events: none; overflow: hidden; visibility: hidden; width: 0; padding: 0; outline: 0; box-shadow: none; }
-	.month-btn { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+	.month-btn { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
 	.month-btn.sm { height: 32px; padding: 0 8px; }
 	.month-btn:hover { background: var(--surface-3); }
 	.month-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -626,7 +638,7 @@
 	:global(html:has([data-poster-wall]):has(.slim-wrap.on) .ui-topbar) { background-color: color-mix(in srgb, var(--bg) 62%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
 	.slim-wrap { position: sticky; top: var(--topbar); z-index: 20; height: 0; margin-inline: calc(-1 * var(--gutter)); transition: transform var(--bar-glide); }
 	:global(html.bar-hidden) .slim-wrap { transform: translateY(calc(-1 * var(--topbar))); }
-	.slim { display: flex; align-items: center; gap: 12px; padding: 8px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 10px 24px rgb(0 0 0 / .25);
+	.slim { display: flex; align-items: center; gap: 12px; padding: 8px var(--gutter); background: var(--bg); border-bottom: 1px solid var(--line); box-shadow: 0 10px 24px color-mix(in srgb, var(--shade, #000) 25%, transparent);
 		opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity var(--dur-fast) var(--ease-in), transform var(--dur-fast) var(--ease-in), visibility 0s linear var(--dur-fast); }
 	.slim-wrap.on .slim { opacity: 1; visibility: visible; transform: none; transition: opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out), visibility 0s; }
 	.slim .slim-view { margin-right: auto; }
@@ -653,11 +665,11 @@
 	.showing .sw b { font: var(--t-headline); font-size: 15px; }
 	.showing .sw { flex: 1; }
 	.showing .sw span { color: var(--text-muted); font: var(--t-footnote); }
-	.showing .n { flex: none; min-width: 24px; padding: 1px 7px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); font: var(--t-caption); font-variant-numeric: tabular-nums; text-align: center; }
+	.showing .n { flex: none; min-width: 24px; padding: 1px 7px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: var(--t-caption); font-variant-numeric: tabular-nums; text-align: center; }
 	.showing button.on .n { background: var(--surface-3); color: var(--text); }
 	.follow-note { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--text-muted); font: var(--t-callout); animation: view-in var(--dur) var(--ease-out) both; }
 	/* Today, once it shows: a soft ring pulses twice so the eye finds it. */
-	.today-btn { display: inline-flex; border-radius: 999px; animation: today-ping 1.2s var(--ease-out) 2; }
+	.today-btn { display: inline-flex; border-radius: var(--r-pill); animation: today-ping 1.2s var(--ease-out) 2; }
 	@keyframes today-ping { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-fill) 55%, transparent); } to { box-shadow: 0 0 0 10px transparent; } }
 	/* While the bar shows, the small month and picked days sit below it. */
 	.cal-body.barred .side { top: calc(var(--topbar) + 76px); }
@@ -687,7 +699,7 @@
 	.bwrap { position: absolute; top: 0; bottom: 0; left: -12px; right: -12px; }
 	/* Each row is its own soft card: rounded picture, a small gap between rows (no fades into the page, which turned white in light mode). */
 	@media (min-width: 641px) {
-		.bwrap { border-radius: 12px; overflow: hidden; }
+		.bwrap { border-radius: var(--r-card); overflow: hidden; }
 		.item + .item { border-top: 0; margin-top: 6px; }
 	}
 	.bwrap :global(.cal-banner) { -webkit-mask-image: none; mask-image: none; }

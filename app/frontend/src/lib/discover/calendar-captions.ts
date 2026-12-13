@@ -65,6 +65,16 @@ export function episodeWords(eps: Pick<CalendarEntry, 'season' | 'episode'>[]): 
 	return t('discover.calendarCaptions.seasonSpan', { season: first.season ?? 0, episode: first.episode ?? 0, season2: last.season ?? 0, episode2: last.episode ?? 0 });
 }
 
+/** How much of the card's season is in the Library; null for anything but episodes of one season of a show in the Library. */
+export function seasonCount(g: Pick<CalGroup, 'lead' | 'entries'>): { full: boolean; words: string } | null {
+	const e = g.lead;
+	const total = e.season_total ?? 0;
+	if (e.kind !== 'episode' || !e.title_id || !total || g.entries.some((x) => x.season !== e.season)) return null;
+	const have = e.season_have ?? 0;
+	const full = have >= total;
+	return { full, words: full ? t('discover.calendarCaptions.seasonFull') : t('discover.calendarCaptions.seasonHave', { have, total }) };
+}
+
 const STREAMING = [
 	'netflix', 'disney+', 'apple tv+', 'apple tv', 'prime video', 'amazon', 'amazon prime video', 'max', 'hbo max', 'hulu', 'paramount+',
 	'paramount+ with showtime', 'peacock', 'youtube', 'youtube premium', 'crunchyroll', 'starz', 'mgm+', 'amc+', 'bet+', 'britbox', 'shudder', 'tubi', 'roku channel', 'the roku channel'
@@ -218,7 +228,7 @@ export function rowWords(g: CalGroup, look: CaptionLook, today: string): RowWord
 	const pick = movieCaption(e, look.movie);
 	const genre = serverWords(e.genres?.[0] ?? '');
 	const lines = [pick, pick.includes(genre) ? '' : genre, e.studio ?? ''].filter(Boolean);
-	return { title: e.name, lines, when: e.kind === 'cinema' ? t('discover.calendarCaptions.inTheaters') : t('discover.calendarCaptions.streaming'), quiet: false };
+	return { title: e.name, lines, when: e.kind === 'cinema' ? t('discover.calendarCaptions.inTheaters') : e.kind === 'physical' ? t('discover.calendarGroups.disc') : t('discover.calendarCaptions.streaming'), quiet: false };
 }
 
 /** The captions under a card in the same order: the time or short word first, then the lines. The art carries the name, so an album's card names the artist in place of its own name. */

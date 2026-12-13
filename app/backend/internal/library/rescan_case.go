@@ -2,7 +2,6 @@ package library
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"os"
 	"path/filepath"
@@ -52,38 +51,10 @@ func (s *Service) followCaseRename(ctx context.Context, lf mediafiles.LibraryFol
 	if err != nil {
 		return f, nil // moved again meanwhile: the rescan sees the old path
 	}
-	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		var taken bool
-		if err := tx.QueryRow(`SELECT EXISTS(SELECT 1 FROM files f JOIN versions v ON v.id = f.version_id
-			WHERE f.id != ? AND f.relative_path = ? AND v.library_folder_id = ?
-			AND (f.version_id = ? OR f.state IN ('present', 'missing')))`, f.ID, to, lf.ID, f.VersionID).Scan(&taken); err != nil || taken {
-			return err
-		}
-		now := database.FormatTime(s.now())
-		if _, err := tx.Exec("UPDATE files SET relative_path = ?, size = ?, updated_at = ?, updated_by = json(?) WHERE id = ?",
-			to, fi.Size(), now, ActorText(by), f.ID); err != nil {
-			return err
-		}
-		var v mediafiles.Version
-		if err := database.Get(ctx, tx, "versions", f.VersionID, &v); err != nil {
-			return err
-		}
-		parts := strings.Split(to, "/")
-		n := strings.Count(v.FolderName, "/") + 1
-		if v.FolderName != "" && n < len(parts) {
-			folder := strings.Join(parts[:n], "/")
-			_, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(v.FolderName)))
-			if folder != v.FolderName && strings.EqualFold(folder, v.FolderName) && errors.Is(err, os.ErrNotExist) {
-				if _, err := tx.Exec("UPDATE versions SET folder_name = ?, updated_at = ?, updated_by = json(?) WHERE id = ?",
-					folder, now, ActorText(by), v.ID); err != nil {
-					return err
-				}
-			}
-		}
-		f.RelativePath, f.Size = to, fi.Size()
-		return nil
+	return mediafiles.FollowCaseRename(ctx, s.Store, f, lf.ID, to, fi.Size(), database.FormatTime(s.now()), ActorText(by), func(old, renamed string) bool {
+		_, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(old)))
+		return renamed != old && strings.EqualFold(renamed, old) && errors.Is(err, os.ErrNotExist)
 	})
-	return f, err
 }
 
 // caseMatch is the path under root of the one file that differs from relative

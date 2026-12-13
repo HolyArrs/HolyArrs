@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Choose a plugin",
 	"settings.mediaServers.pluginHint": "The plugin talks to its server itself, so there's no address or key to type here.",
-	"settings.mediaServers.pluginNone": "None of your installed plugins can act as a media server yet. Add one on the Plugins page and let it act as a media server."
+	"settings.mediaServers.pluginNone": "None of your installed plugins can act as a media server yet. Add one on the Add-ons page and let it act as a media server."
 }

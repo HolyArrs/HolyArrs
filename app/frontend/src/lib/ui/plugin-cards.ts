@@ -134,7 +134,7 @@ export interface OpenCall {
 
 // Pages about titles, downloads, requests and plugin pages only: never settings, accounts, sign-in or the
 // approve screens. No query, hash, dots or escapes, so the path can't climb or carry an instruction.
-const openable = /^\/(?:(?:library|downloads|requests|calendar|explore|popular|search)(?:\/[A-Za-z0-9_-]+)*|(?:title|music|people|plugins)(?:\/[A-Za-z0-9_-]+)+)$/;
+const openable = /^\/(?:(?:library|downloads|requests|calendar|explore|popular|search)(?:\/[A-Za-z0-9_-]+)*|(?:title|music|people|plugins|add-ons)(?:\/[A-Za-z0-9_-]+)+)$/;
 
 /** openCall reads an open message from the page's frame (same rules as bridgeCall: only the frame's own window, origin "null"). */
 export function openCall(e: { source: unknown; origin: string; data: unknown }, frame: unknown): OpenCall | null {

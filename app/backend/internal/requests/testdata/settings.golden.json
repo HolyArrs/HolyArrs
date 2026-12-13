@@ -21,6 +21,7 @@
   "media_favourites": true,
   "plex_friends": true,
   "owner_auto_approve": true,
+  "owner_auto_approve_shows": true,
   "qualities": {
     "movie": [
       {

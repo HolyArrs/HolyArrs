@@ -365,5 +365,5 @@
 	/* The notice keeps the house notice box: its own padding, a gap above, the info icon. */
 	:global(#ai-connect > .body > .notice) { margin: 4px 18px 0 !important; align-items: center; }
 	.addr-label { margin-top: 0; font: 600 15px/1.3 var(--font-ui); }
-	.addr { flex: 1; padding: 10px 14px; border-radius: 12px; font-size: 14px; }
+	.addr { flex: 1; padding: 10px 14px; border-radius: var(--r-card); font-size: 14px; }
 </style>

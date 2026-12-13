@@ -192,9 +192,11 @@ func (s *Service) now() time.Time {
 type Person struct {
 	UserID      int64
 	Name        string
-	AutoApprove bool // their asks are approved straight away
+	AutoApprove bool // their movie and music asks are approved straight away
+	// AutoApproveShows approves their show asks straight away.
+	AutoApproveShows bool
 	// AutoApproveFourK lets their 4K asks be approved straight away too
-	// (with AutoApprove); without it a 4K ask waits for staff.
+	// (with that kind's switch); without it a 4K ask waits for staff.
 	AutoApproveFourK bool
 	// NoFourK: they may not ask for 4K (no ask_four_k permission). The 4K
 	// line is not offered to them and a 4K ask is refused. Kept as a "no"
@@ -452,23 +454,33 @@ func (s *Service) AskQuality(ctx context.Context, p Person, tmdbID, quality stri
 	return s.ask(ctx, p, tmdbID, l, false)
 }
 
-// autoApproves says p's ask of this kind is approved straight away: a 4K
-// ask needs the 4K switch too.
-func (p Person) autoApproves(fourK bool) bool {
-	return p.AutoApprove && (!fourK || p.AutoApproveFourK)
+// autoApproves says p's ask of this kind is approved straight away: music
+// follows the movie switch, and a 4K ask needs the 4K switch too.
+func (p Person) autoApproves(show, fourK bool) bool {
+	on := p.AutoApprove
+	if show {
+		on = p.AutoApproveShows
+	}
+	return on && (!fourK || p.AutoApproveFourK)
 }
 
-// autoApproves is p.autoApproves, with the owner switch from the Request
+// autoApproves is p.autoApproves, with the owner switches from the Request
 // settings applied to the owner.
-func (s *Service) autoApproves(ctx context.Context, p Person, fourK bool) bool {
-	if !p.autoApproves(fourK) {
+func (s *Service) autoApproves(ctx context.Context, p Person, show, fourK bool) bool {
+	if !p.autoApproves(show, fourK) {
 		return false
 	}
 	if !p.Owner {
 		return true
 	}
 	set, err := ReadSettings(ctx, s.Store.Read())
-	return err != nil || set.OwnerAutoApprove
+	if err != nil {
+		return true
+	}
+	if show {
+		return set.OwnerAutoApproveShows
+	}
+	return set.OwnerAutoApprove
 }
 
 // copyOf finds the title's 4K Version (fourK) or its plain copy (the main
@@ -616,7 +628,7 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 	}
 	s.event(ctx, &domain.Event{Actor: p.actor(), Kind: domain.EventAskMade, Summary: p.Name + " asked for " + label(a),
 		Data: map[string]any{"ask_id": a.ID, "tmdb_id": tmdbID, "asked_by": p.Name, "asked_by_ids": []int64{p.UserID}}, GroupKey: groupKey(a.ID)})
-	if s.autoApproves(ctx, p, fourK) {
+	if s.autoApproves(ctx, p, false, fourK) {
 		if got, _, err := s.decide(ctx, a.ID, p, ApproveOptions{}, true); err == nil {
 			return Result{Ask: got}, nil
 		} else {
@@ -658,7 +670,7 @@ func (s *Service) join(ctx context.Context, p Person, id int64) (Result, error) 
 	}
 	s.event(ctx, &domain.Event{Actor: p.actor(), Kind: domain.EventAskJoined, TitleID: a.TitleID, Summary: p.Name + " also asked for " + label(a),
 		Data: map[string]any{"ask_id": a.ID, "asked_by": p.Name, "asked_by_ids": []int64{p.UserID}}, GroupKey: groupKey(a.ID)})
-	if a.State == domain.AskAsked && s.autoApproves(ctx, p, a.FourK) {
+	if a.State == domain.AskAsked && s.autoApproves(ctx, p, a.Kind == "show", a.FourK) {
 		if got, _, err := s.decide(ctx, a.ID, p, ApproveOptions{}, true); err == nil {
 			a = got
 		}

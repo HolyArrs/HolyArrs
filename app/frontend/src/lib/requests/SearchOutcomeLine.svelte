@@ -37,5 +37,5 @@
 <style>
 	.outcome { margin: 0; font: 500 14px/1.35 var(--font-ui); color: var(--text-muted); overflow-wrap: anywhere; }
 	a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
-	a:focus-visible { box-shadow: var(--focus-ring); border-radius: 4px; }
+	a:focus-visible { box-shadow: var(--focus-ring); border-radius: calc(4px * var(--radius-scale, 1)); }
 </style>

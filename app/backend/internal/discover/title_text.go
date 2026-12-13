@@ -199,30 +199,13 @@ func (h *Handlers) localNames(r *http.Request, ids []int64) map[int64]string {
 	if !ok {
 		return nil
 	}
-	refOf := map[int64][2]string{}
-	var refs [][2]string
-	db := h.Store.Read()
-	for len(ids) > 0 {
-		chunk := ids[:min(len(ids), 500)]
-		ids = ids[len(chunk):]
-		args := make([]any, len(chunk))
-		for i, id := range chunk {
-			args[i] = id
-		}
-		q, err := db.QueryContext(r.Context(), `SELECT id, kind, COALESCE(CAST(json_extract(source_ids, '$.tmdb') AS TEXT), '') FROM titles
-			WHERE custom_name IS NULL AND kind IN ('movie', 'show') AND id IN (?`+strings.Repeat(", ?", len(chunk)-1)+`)`, args...)
-		if err != nil {
-			return nil
-		}
-		for q.Next() {
-			var id int64
-			var kind, tmdb string
-			if q.Scan(&id, &kind, &tmdb) == nil && tmdb != "" {
-				refOf[id] = [2]string{kind, tmdb}
-				refs = append(refs, refOf[id])
-			}
-		}
-		_ = q.Close()
+	refOf, err := mediafiles.TextRefs(r.Context(), h.Store.Read(), ids)
+	if err != nil {
+		return nil
+	}
+	refs := make([][2]string, 0, len(refOf))
+	for _, ref := range refOf {
+		refs = append(refs, ref)
 	}
 	var texts map[[2]string]metadata.TitleText
 	if bt, ok := texter.(metadata.BatchTexter); ok {

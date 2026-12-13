@@ -18,7 +18,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { live } from '#lib/core/live.svelte.ts';
@@ -145,6 +145,20 @@
 		}
 	}
 
+	// A suggested site was added and tested: the list, the tags and the menu dot follow.
+	async function added() {
+		forgetTags();
+		await load();
+		void recheckSettingsStatus('source');
+	}
+
+	// A built-in site that asks for an account opens the add form with the site filled in.
+	function pickAccountSite(id: string) {
+		if (!editing) startAdd();
+		form.format = 'site';
+		pickSite(form, id);
+	}
+
 	async function setPaused(s: SourceView, paused: boolean) {
 		try {
 			await api.post(`/sources/${s.id}/${paused ? 'pause' : 'resume'}`);
@@ -185,6 +199,11 @@
 </p>
 
 {#if !editing}<FromPlugin kind="source" taken={sources.map((x) => x.url)} onadded={load} />{/if}
+
+{#if editing && isNew && !partOff('sources')}
+	<!-- A form someone has started typing in stays open. -->
+	<SuggestedSites onpick={pickAccountSite} onadded={async () => { if (!form.name && !form.url) editing = null; await added(); }} />
+{/if}
 
 {#if editing}
 	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.sources.add') : t('settings.sources.change', { name: editing.name })}>
@@ -372,6 +391,7 @@
 		text={t('settings.sources.noneText')}
 		action={{ label: t('settings.sources.add'), onclick: startAdd, icon: 'plus' }}
 	/>
+	<SuggestedSites onpick={pickAccountSite} onadded={added} />
 	<ConnectBridge onchange={load} />
 {:else}
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}

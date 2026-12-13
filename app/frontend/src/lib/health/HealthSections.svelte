@@ -373,7 +373,7 @@
 	.seg:focus { outline: none; }
 	.seg button { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); white-space: nowrap; cursor: pointer; }
 	.seg button:hover { color: var(--text); }
-	.seg button[aria-selected='true'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); }
+	.seg button[aria-selected='true'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
 	.seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	@media (pointer: coarse) { .seg button { height: 40px; } }
 	/* Grows the tap area to 44px without changing the look. */
@@ -384,11 +384,13 @@
 	.fail-line { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
 	.chip { vertical-align: middle; }
 
-	.health { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--fail) 4%, var(--surface-1)); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.06); }
+	.health { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: color-mix(in srgb, var(--fail) 4%, var(--surface-1)); box-shadow: inset 0 1px 2px color-mix(in srgb, var(--shade, #000) 6%, transparent); }
 	.hrow { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 48px; padding: 6px 14px; border-top: 1px solid var(--line); }
 	.hrow:first-child { border-top: 0; }
 	.hico { display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: var(--fail); color: #fff; font: 700 12px/1 var(--font-ui); }
 	.hico.wait { background: var(--wait); }
+	/* The dark-mode status colours are bright, so the mark on them is dark. */
+	:global([data-theme='dark']) .hico { color: #000; }
 	.hmsg { min-width: 0; font-size: 14px; color: var(--text); }
 	.hk { color: var(--text-muted); }
 	.hr { display: block; font-size: 13px; color: var(--text-muted); overflow-wrap: anywhere; }
@@ -408,7 +410,7 @@
 	.disks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 28px; }
 	.dnum { font-size: 13px; color: var(--text-muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.dnum b { color: var(--text); font-weight: 600; }
-	.dbar { height: 8px; margin-top: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--text) 10%, transparent); box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.15); }
+	.dbar { height: 8px; margin-top: 8px; border-radius: 4px; overflow: hidden; background: color-mix(in srgb, var(--text) 10%, transparent); box-shadow: inset 0 1px 2px color-mix(in srgb, var(--shade, #000) 15%, transparent); }
 	.dbar i { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, color-mix(in srgb, var(--text) 40%, transparent), color-mix(in srgb, var(--text) 62%, transparent)); }
 	.dbar.warn i { background: var(--wait); }
 	.dbar.full i { background: var(--fail); }

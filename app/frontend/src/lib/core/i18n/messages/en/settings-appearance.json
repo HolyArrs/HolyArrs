@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Top banner",
 	"settings.appearance.motion": "Motion",
 	"settings.appearance.motionNote": "Follows your device's Reduce motion setting",
-	"settings.appearance.motionReduce": "Reduced"
+	"settings.appearance.motionReduce": "Reduced",
+	"settings.appearance.themeAdmin": "For everyone on this server",
+	"settings.appearance.themeAdminDesc": "Only the owner and admins see this.",
+	"settings.appearance.defaultTheme": "Default theme",
+	"settings.appearance.defaultThemeDesc": "What new people and the sign-in pages see until someone picks their own.",
+	"settings.appearance.defaultSaved": "Default theme saved",
+	"settings.appearance.customCss": "Custom CSS",
+	"settings.appearance.customCssDesc": "Extra styles for every page and every person. Off by default.",
+	"settings.appearance.customCssWarn": "Pages can change in any update, so custom CSS may stop working or hide things. Shared theme files never carry CSS.",
+	"settings.appearance.cssSave": "Save CSS",
+	"settings.appearance.cssSaved": "Custom CSS saved"
 }

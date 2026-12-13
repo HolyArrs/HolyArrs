@@ -133,17 +133,10 @@ func addLeftovers(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Ti
 		if season != nil {
 			nums = []int{*season}
 		} else {
-			rows, err := db.QueryContext(ctx, "SELECT DISTINCT json_extract(numbers, '$.season') FROM items WHERE title_id = ? AND json_extract(numbers, '$.season') IS NOT NULL", t.ID)
-			if err != nil {
+			var err error
+			if nums, err = mediafiles.SeasonNumbers(ctx, db, t.ID); err != nil {
 				return err
 			}
-			for rows.Next() {
-				var n int
-				if rows.Scan(&n) == nil {
-					nums = append(nums, n)
-				}
-			}
-			rows.Close()
 		}
 		naming, err := mediafiles.ReadNaming(ctx, db)
 		if err != nil {

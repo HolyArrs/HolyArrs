@@ -69,7 +69,7 @@
 	.sm-top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 	.sm-note { color: var(--text-muted); font: var(--t-footnote); }
 	.sm-keep { display: inline-flex; align-items: center; gap: 8px; margin-left: auto; padding: 4px 0; border: 0; background: none; color: var(--text); font: var(--t-footnote); cursor: pointer; }
-	.sm-switch { position: relative; width: 30px; height: 18px; border-radius: 9px; background: var(--line); transition: background 0.15s; }
+	.sm-switch { position: relative; width: 30px; height: 18px; border-radius: calc(9px * var(--radius-scale, 1)); background: var(--line); transition: background 0.15s; }
 	.sm-switch::after { content: ''; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); transition: transform 0.15s; }
 	.sm-switch.on { background: var(--accent); }
 	.sm-switch.on::after { transform: translateX(12px); }

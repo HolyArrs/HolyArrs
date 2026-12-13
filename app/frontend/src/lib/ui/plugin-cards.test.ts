@@ -66,11 +66,11 @@ describe('plugin page player messages', () => {
 describe('plugin page open messages', () => {
 	const frame = {};
 	const msg = (data: unknown, source: unknown = frame, origin = 'null') => ({ data, source, origin });
-	it.each(['/library', '/library/412', '/library/412/albums/61208', '/downloads', '/title/movie/603', '/music/artist/ab-12', '/plugins/music-checks/review', '/requests'])('opens %s', (path) => {
+	it.each(['/library', '/library/412', '/library/412/albums/61208', '/downloads', '/title/movie/603', '/music/artist/ab-12', '/plugins/music-checks/review', '/add-ons/music-checks/review', '/requests'])('opens %s', (path) => {
 		expect(openCall(msg({ id: 1, open: path }), frame)).toEqual({ id: 1, path });
 	});
 	it.each([
-		'/', '/settings', '/settings/users', '/account', '/ai/approve', '/login', '/invite/abc', '/plugins', '/api/v1/titles',
+		'/', '/settings', '/settings/users', '/account', '/ai/approve', '/login', '/invite/abc', '/plugins', '/add-ons', '/api/v1/titles',
 		'//evil.example', 'https://evil.example', 'javascript:alert(1)', '/library//x', '/library/../settings',
 		'/library/%2e%2e/settings', '/library\..\settings', '/libraryx', '/library?x=1', '/library#x', '/library/412\n'
 	])('refuses %s', (path) => {

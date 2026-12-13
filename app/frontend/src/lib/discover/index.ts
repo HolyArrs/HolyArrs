@@ -70,6 +70,8 @@ export { markTransitions } from './explore-rows.ts';
 export { missingToSearch } from './calendar.ts';
 export { monthRange } from './calendar.ts';
 export { movieFacts } from './calendar.ts';
+export { default as MovieDatePick } from './MovieDatePick.svelte';
+export { nameMovieDate, startMovieDate, type MovieDate } from './calendar.ts';
 export { musicTiles } from './search-browse.ts';
 export { newHref } from './popular.ts';
 export { newPath } from './popular.ts';

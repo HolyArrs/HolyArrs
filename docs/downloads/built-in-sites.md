@@ -1,11 +1,11 @@
 ---
 title: Built-in sites
-description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup or IPTorrents as a Source, with no Jackett or Prowlarr in between."
+description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan or IPTorrents as a Source, with no Jackett or Prowlarr in between."
 level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 14 torrent sites itself. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 18 torrent sites itself. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Source. Priority, use and limits work as on any other Source. See [Sources](sources.md).
 
@@ -26,9 +26,21 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 | 1337x | Movies, shows, music | Nothing | Yes |
 | Torrent9 | Movies and shows | Nothing | Yes |
 | BigFANGroup | Movies, shows, music | Nothing | Yes |
+| ACG.RIP | Shows and movies (anime) | Nothing | Yes |
+| EZTV | Shows | Nothing | Yes |
+| Internet Archive | Movies, shows, music | Nothing | No, search only |
+| Mikan | Shows and movies (anime) | Nothing | Yes |
 | IPTorrents | Movies, shows, music | Your own user ID and passkey | Yes |
 
-All 14 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
+All 18 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
+
+## Suggested sites
+
+With no Sources yet, **Settings > Sources** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
+
+In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents) opens **Add a Source** with the site filled in. **Add a Source** shows the same list.
+
+A site you already have, also through Jackett or Prowlarr, is left out. Setup does not show the list after an import.
 
 ## Add a built-in site
 
@@ -76,6 +88,14 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 
 **BigFANGroup** searches `bigfangroup.org`, a Russian-language site, by title across movies, shows and music, and reads recent uploads for its newest list.
 
+**ACG.RIP** searches its RSS feed by title and reads recent uploads for its newest list. It gives no seeder counts.
+
+**EZTV** finds episodes only by the show's IMDb ID, so a show without one finds nothing there. Its newest list shows recent episodes.
+
+**Internet Archive** searches `archive.org` for items with a torrent: public domain and freely shared films, shows and music. It has no newest list and gives no seeder counts.
+
+**Mikan** searches its RSS feed by title and reads recent uploads for its newest list. It gives no seeder counts.
+
 **IPTorrents** is a private site. It searches with your own account, through the site's own RSS. A search gives the 100 newest matches, with their seeders.
 
 ## IPTorrents: user ID and passkey
@@ -99,7 +119,7 @@ A Source you added earlier with a cookie keeps working. To switch it, open it, f
 |---|---|
 | IPTorrents says it needs your user ID and your passkey | Fill in both **User ID** and **Passkey** |
 | IPTorrents refused the user ID or the passkey | Check both against your profile page. The user ID is digits only |
-| TorrentsCSV never grabs new episodes on its own | Expected. It has no newest list. Searches still work |
+| TorrentsCSV or Internet Archive never grabs new episodes on its own | Expected. It has no newest list. Searches still work |
 | The site answers with something odd | The site may be down or have moved. Try **Test** later, or fix the **Address** |
 | Nothing is found for music on SubsPlease | Expected. SubsPlease only has shows |
 | Nothing is found for music on Nyaa | Expected. HolyArrs only reads Nyaa's anime |

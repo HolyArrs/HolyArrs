@@ -596,7 +596,7 @@
 		margin: 0;
 		padding: 14px 20px;
 		border: 0;
-		border-radius: 16px;
+		border-radius: var(--r-panel);
 		background: var(--surface-2);
 	}
 	.wish {
@@ -617,7 +617,7 @@
 		margin-top: var(--s-3);
 		padding: var(--s-4);
 		border: 1px solid var(--line);
-		border-radius: 6px;
+		border-radius: var(--r-sm);
 		background: var(--surface-2, var(--surface-3));
 	}
 	.group {

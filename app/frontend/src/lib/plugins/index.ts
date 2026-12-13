@@ -18,3 +18,8 @@ export { languageCard, LANGUAGE_PACKS_VERSION, LANGUAGE_PACKS_ICON } from './lan
 export { wheelSideways, fitChips, tagRoom, arrowKeys } from './actions.ts';
 export { default as FromPlugin } from './FromPlugin.svelte';
 export { servesAs, fromPluginBody } from './from-plugin.ts';
+export { default as ThemeHub } from './ThemeHub.svelte';
+export { default as ScrollRow } from './ScrollRow.svelte';
+export { default as TileCard } from './TileCard.svelte';
+export { default as LargeCard } from './LargeCard.svelte';
+export { default as ListRow } from './ListRow.svelte';

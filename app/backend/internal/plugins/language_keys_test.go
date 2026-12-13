@@ -7,7 +7,7 @@ import (
 )
 
 func TestLanguageKeysPutLanguageKeyFirstAndKeepPluginKeys(t *testing.T) {
-	if n := len(decodeKeys(pinnedLanguageKeys)); n != len(pinnedLanguageKeys) || n == 0 {
+	if n := len(parseKeys(pinnedLanguageKeys)); n != len(pinnedLanguageKeys) || n == 0 {
 		t.Fatalf("pinned language keys: %d of %d decode", n, len(pinnedLanguageKeys))
 	}
 	lang, _, _ := ed25519.GenerateKey(nil)
