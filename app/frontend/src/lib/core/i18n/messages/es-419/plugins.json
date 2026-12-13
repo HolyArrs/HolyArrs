@@ -288,7 +288,7 @@
 	"plugins.languageSize": "{n} KB",
 	"plugins.languageRemoveFailed": "No se pudo quitar el idioma",
 	"plugins.tabLanguagePacks": "Paquetes de idioma",
-	"plugins.languagePacksAbout": "{n} idiomas, {i} instalados",
+	"plugins.languagePacksAbout": "Idiomas: {n} · instalados: {i}",
 	"plugins.remoteChangeName": "Cambiar dirección",
 	"plugins.remoteChangeNameAbout": "Elige la primera parte de la dirección. El resto es el nombre de tu tailnet, que puedes cambiar en la página de administración de Tailscale. HolyArrs se vuelve a conectar para aplicarlo.",
 	"plugins.remoteNameSave": "Guardar",
@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Administradores",
 	"plugins.pageForEveryone": "Todos los que inician sesión",
 	"plugins.pageForKids": "Todos, también los niños",
-	"plugins.scope.mediaServersProvider": "Funcionar como servidor multimedia: actualizar su biblioteca, listar sus personas y compartir lo que vieron"
+	"plugins.scope.mediaServersProvider": "Funcionar como servidor multimedia: actualizar su biblioteca, listar sus personas y compartir lo que vieron",
+	"plugins.cat.community": "Comunidad",
+	"plugins.cat.libraryTools": "Herramientas de biblioteca",
+	"plugins.cat.mediaServers": "Servidores multimedia",
+	"plugins.cat.remoteAccess": "Acceso remoto",
+	"plugins.cat.sources": "Fuentes",
+	"plugins.cat.tools": "Herramientas",
+	"plugins.download": "{n} descarga"
 }

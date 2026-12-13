@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} episode",
 	"discover.titlePage.rated": "Rated",
 	"discover.titlePage.status": "Status",
+	"discover.titlePage.status.returning": "Nagpapatuloy",
+	"discover.titlePage.status.ended": "Tapos na",
+	"discover.titlePage.status.canceled": "Kinansela",
+	"discover.titlePage.status.inProduction": "Ginagawa pa",
+	"discover.titlePage.status.planned": "Nakaplano",
+	"discover.titlePage.status.pilot": "Pilot",
 	"discover.titlePage.regionsOfOrigin": "Mga Rehiyon ng Pinagmulan",
 	"discover.titlePage.regionOfOrigin": "Rehiyon ng Pinagmulan",
 	"discover.titlePage.originalLanguage": "Orihinal na Wika",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Mga genre",
 	"discover.searchFilters.genresNote": "I-tap nang isang beses para isama, ulit para alisin, ulit para i-clear",
 	"discover.searchPlain.ratedRange": "may rating na {from} hanggang {to}",
-	"discover.searchPlain.ratedUpTo": "may rating hanggang {n}"
+	"discover.searchPlain.ratedUpTo": "may rating hanggang {n}",
+	"discover.calWindow.goToAlbum": "Pumunta sa album",
+	"discover.calWindow.goToShow": "Pumunta sa palabas",
+	"discover.calWindow.goToMovie": "Pumunta sa pelikula"
 }

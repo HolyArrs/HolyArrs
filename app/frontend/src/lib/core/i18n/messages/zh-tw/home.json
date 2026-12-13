@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "重新建立容器時會丟失",
 	"home.downloads": "下載",
 	"home.waitingForTheirFiles": "正在等待它們的檔案",
+	"home.waitingToBeCleared": "等待清除",
+	"home.noSaveFolder": "沒有設定儲存資料夾",
+	"home.noSaveFolderMany": "沒有設定儲存資料夾",
 	"home.masterKey": "主金鑰",
 	"home.noKeyKitSaved": "還沒有儲存金鑰包",
 	"home.trailers": "預告片",
@@ -55,6 +58,7 @@
 	"home.health": "健康狀況",
 	"home.homeCouldNotCheck": "首頁暫時無法檢查{what}。",
 	"home.needADecision": "{n} 項待你決定",
+	"home.needADecisionOne": "{n} 項待決定",
 	"home.downloadsFailed": "{n} 個下載失敗",
 	"home.moreOnHealth": "「健康狀況」中還有 {n} 項",
 	"home.moreOnStatus": "「狀態」中還有 {n} 項",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "中繼資料伺服器離線",
 	"home.metadataServerOnline": "中繼資料伺服器線上",
 	"home.homeCouldNotRead3": "首頁暫時無法讀取下載。",
-	"home.waitingToBeCleared": "等待清除",
-	"home.noSaveFolder": "沒有設定儲存資料夾",
-	"home.noSaveFolderMany": "沒有設定儲存資料夾",
 	"home.off": "關閉",
 	"home.sourcesOff": "已在功能模組中關閉",
 	"home.noneForSources": "缺少能處理來源所找內容的下載器",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "本週上線的熱門作品",
 	"home.peopleCheck": "人員檢查",
 	"home.cantReadUsers": "無法讀取使用者清單",
+	"home.pluginImportCheck": "外掛匯入檢查",
 	"home.joined.title": "歡迎，{name}",
 	"home.joined.find": "在{explore}或{search}中尋找內容。",
 	"home.joined.ask": "在作品上點按{request}即可取得。你可以請求：",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "知道了",
 	"home.joined.explore": "開啟{explore}",
 	"home.joined.watch": "在 {server} 上觀看：以 {account} 登入。",
-	"home.joined.open": "開啟 {server}",
-	"home.pluginImportCheck": "外掛匯入檢查"
+	"home.joined.open": "開啟 {server}"
 }

@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "管理者",
 	"plugins.pageForEveryone": "サインインしている全員",
 	"plugins.pageForKids": "全員（子どもも含む）",
-	"plugins.scope.mediaServersProvider": "メディアサーバーとして動く: ライブラリの更新、ユーザーの一覧、視聴したものの共有"
+	"plugins.scope.mediaServersProvider": "メディアサーバーとして動く: ライブラリの更新、ユーザーの一覧、視聴したものの共有",
+	"plugins.cat.community": "コミュニティ",
+	"plugins.cat.libraryTools": "ライブラリツール",
+	"plugins.cat.mediaServers": "メディアサーバー",
+	"plugins.cat.remoteAccess": "リモートアクセス",
+	"plugins.cat.sources": "ソース",
+	"plugins.cat.tools": "ツール",
+	"plugins.download": "{n}件のダウンロード"
 }

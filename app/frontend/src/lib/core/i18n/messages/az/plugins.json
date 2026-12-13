@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Adminlər",
 	"plugins.pageForEveryone": "Daxil olan hər kəs",
 	"plugins.pageForKids": "Hər kəs, uşaqlar da",
-	"plugins.scope.mediaServersProvider": "Media server kimi işləmək: onun kitabxanasını yeniləmək, insanlarını siyahılamaq və nə izlədiklərini paylaşmaq"
+	"plugins.scope.mediaServersProvider": "Media server kimi işləmək: onun kitabxanasını yeniləmək, insanlarını siyahılamaq və nə izlədiklərini paylaşmaq",
+	"plugins.cat.community": "İcma",
+	"plugins.cat.libraryTools": "Kitabxana alətləri",
+	"plugins.cat.mediaServers": "Media serverləri",
+	"plugins.cat.remoteAccess": "Uzaqdan giriş",
+	"plugins.cat.sources": "Mənbələr",
+	"plugins.cat.tools": "Alətlər",
+	"plugins.download": "{n} endirmə"
 }

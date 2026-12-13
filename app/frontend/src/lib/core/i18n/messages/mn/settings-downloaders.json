@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Татан авалт буруу болох үед",
 	"settings.downloaders.removeFailedDl": "Амжилтгүй татан авалтыг Татагчаас устгах",
 	"settings.downloaders.removeFailedHint": "Файлуудыг нь ч устгана",
+	"settings.downloaders.removeStalled": "Гацсан болон үхсэн торрентуудыг мөн устгах",
+	"settings.downloaders.removeStalledHint": "Унтраавал тэд сийд хийсээр байна. holyarrs-keep шошготой торрентыг гацсан гэж хэзээ ч бүтэлгүйд тооцохгүй.",
 	"settings.downloaders.failedNothing": "Татан авалт амжилтгүй болж, өөр юу ч тэнцэхгүй үед",
 	"settings.downloaders.failedNothingHint": "Зөвхөн хуулбар байхгүй үед. Хүлээсээр байх нь шинэ хувилбаруудыг хайсаар байна.",
 	"settings.downloaders.failedAsk": "Надаас асуух",

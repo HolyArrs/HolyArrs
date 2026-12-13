@@ -409,7 +409,7 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 				held := now.Add(-st.stallAfter)
 				next.ProgressAt = &held
 			}
-		case quiet >= st.actAfter:
+		case quiet >= st.actAfter && !keptByTag(j):
 			next.State = "failed"
 			failReason = StallPrefix + hours(quiet)
 			next.StateReason = &failReason
@@ -493,7 +493,7 @@ func downloaderStuck(list []domain.Download, have map[string]Job, stallAfter tim
 		if !ok || d.State == "queued" || d.State == "paused" || d.State == "sent" || d.Progress >= 1 {
 			continue
 		}
-		if j.State != StateDownloading || j.Progress >= 1 {
+		if j.State != StateDownloading || j.Progress >= 1 || keptByTag(j) {
 			continue
 		}
 		if j.Progress == 0 && d.Progress == 0 {

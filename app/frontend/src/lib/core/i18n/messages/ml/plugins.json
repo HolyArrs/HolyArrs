@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "അഡ്മിൻമാർ",
 	"plugins.pageForEveryone": "സൈൻ ഇൻ ചെയ്ത എല്ലാവരും",
 	"plugins.pageForKids": "എല്ലാവരും, കുട്ടികളും",
-	"plugins.scope.mediaServersProvider": "ഒരു മീഡിയ സെർവറായി പ്രവർത്തിക്കുക: അതിന്റെ ലൈബ്രറി പുതുക്കുക, അതിലെ ആളുകളെ പട്ടികപ്പെടുത്തുക, അവർ കണ്ടത് പങ്കിടുക"
+	"plugins.scope.mediaServersProvider": "ഒരു മീഡിയ സെർവറായി പ്രവർത്തിക്കുക: അതിന്റെ ലൈബ്രറി പുതുക്കുക, അതിലെ ആളുകളെ പട്ടികപ്പെടുത്തുക, അവർ കണ്ടത് പങ്കിടുക",
+	"plugins.cat.community": "കമ്മ്യൂണിറ്റി",
+	"plugins.cat.libraryTools": "ലൈബ്രറി ടൂളുകൾ",
+	"plugins.cat.mediaServers": "മീഡിയ സെർവറുകൾ",
+	"plugins.cat.remoteAccess": "റിമോട്ട് ആക്‌സസ്",
+	"plugins.cat.sources": "ഉറവിടങ്ങൾ",
+	"plugins.cat.tools": "ടൂളുകൾ",
+	"plugins.download": "{n} ഡൗൺലോഡ്"
 }

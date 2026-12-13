@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} afleveringen",
 	"discover.titlePage.rated": "Leeftijdsklasse",
 	"discover.titlePage.status": "Status",
+	"discover.titlePage.status.returning": "Loopt nog",
+	"discover.titlePage.status.ended": "Afgelopen",
+	"discover.titlePage.status.canceled": "Geannuleerd",
+	"discover.titlePage.status.inProduction": "In productie",
+	"discover.titlePage.status.planned": "Gepland",
+	"discover.titlePage.status.pilot": "Pilot",
 	"discover.titlePage.regionsOfOrigin": "Regio's van herkomst",
 	"discover.titlePage.regionOfOrigin": "Regio van herkomst",
 	"discover.titlePage.originalLanguage": "Oorspronkelijke taal",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Genres",
 	"discover.searchFilters.genresNote": "Tik één keer om op te nemen, nog eens om uit te sluiten, nog eens om te wissen",
 	"discover.searchPlain.ratedRange": "beoordeeld {from} tot {to}",
-	"discover.searchPlain.ratedUpTo": "beoordeeld tot {n}"
+	"discover.searchPlain.ratedUpTo": "beoordeeld tot {n}",
+	"discover.calWindow.goToAlbum": "Naar album",
+	"discover.calWindow.goToShow": "Naar serie",
+	"discover.calWindow.goToMovie": "Naar film"
 }

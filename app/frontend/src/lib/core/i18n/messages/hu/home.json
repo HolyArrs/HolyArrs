@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "elvész, ha a konténert újra létrehozzák",
 	"home.downloads": "Letöltések",
 	"home.waitingForTheirFiles": "a fájljaikra várnak",
+	"home.waitingToBeCleared": "törlésre vár",
+	"home.noSaveFolder": "nincs mentési mappája",
+	"home.noSaveFolderMany": "nincs mentési mappájuk",
 	"home.masterKey": "Főkulcs",
 	"home.noKeyKitSaved": "nincs mentett kulcscsomag",
 	"home.trailers": "Előzetesek",
@@ -55,6 +58,7 @@
 	"home.health": "az állapot",
 	"home.homeCouldNotCheck": "A Kezdőlap most nem tudta ellenőrizni: {what}.",
 	"home.needADecision": "{n} döntésre vár",
+	"home.needADecisionOne": "{n} döntésre vár",
 	"home.downloadsFailed": "{n} letöltés sikertelen",
 	"home.moreOnHealth": "{n} további az Állapotban",
 	"home.moreOnStatus": "{n} további az Állapotban",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "A metaadat-szerver nem működik",
 	"home.metadataServerOnline": "A metaadat-szerver elérhető",
 	"home.homeCouldNotRead3": "A Kezdőlap most nem tudta beolvasni a letöltéseket.",
-	"home.waitingToBeCleared": "törlésre vár",
-	"home.noSaveFolder": "nincs mentési mappája",
-	"home.noSaveFolderMany": "nincs mentési mappájuk",
 	"home.off": "Ki",
 	"home.sourcesOff": "Kikapcsolva a Modulokban",
 	"home.noneForSources": "hiányzik ahhoz, amit a forrásaid találnak",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Ezen a héten érkező népszerű megjelenések",
 	"home.peopleCheck": "Személyek ellenőrzése",
 	"home.cantReadUsers": "a felhasználólista nem olvasható",
+	"home.pluginImportCheck": "Bővítmény importellenőrzése",
 	"home.joined.title": "Üdv, {name}",
 	"home.joined.find": "Keress valamit itt: {explore} vagy {search}.",
 	"home.joined.ask": "Koppints egy címnél a(z) {request} gombra, hogy megkapd. Kérhetsz:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Értem",
 	"home.joined.explore": "{explore} megnyitása",
 	"home.joined.watch": "Nézd a(z) {server} szerveren: jelentkezz be ezzel: {account}.",
-	"home.joined.open": "{server} megnyitása",
-	"home.pluginImportCheck": "Bővítmény importellenőrzése"
+	"home.joined.open": "{server} megnyitása"
 }

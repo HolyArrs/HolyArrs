@@ -338,7 +338,7 @@
 	"settings.index.tmdb.metadata-mode.where-details-come-from.label": "විස්තර එන තැන",
 	"settings.index.tmdb.metadata-mode.where-details-come-from.words": "metadata ප්‍රකාරය තමන්ගේ යතුරු අක්‍රිය lookups පෞද්ගලිකත්වය සේවාදායකය ස්වාධීන",
 	"settings.index.tmdb.metadata-keys.your-own-keys.label": "ඔබේම යතුරු",
-	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb token tvdb pin mdblist fanart key api",
+	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb ටෝකනය tvdb pin mdblist fanart යතුර api",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.label": "ඔබේ firewall සඳහා ලිපින",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.words": "firewall hosts පිටත ලිපින allow ලැයිස්තුව"
 }

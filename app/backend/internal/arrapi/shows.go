@@ -275,11 +275,23 @@ func (h *handler) folders(ctx context.Context) (map[int64]mediafiles.LibraryFold
 }
 
 // folderByPath finds this side's Library folder for a rootFolderPath. An
-// empty path means the default, 0.
+// empty path means the saved Movies and TV default folder while it can be
+// used, else 0 (the usual pick).
 func (h *handler) folderByPath(ctx context.Context, p string) (int64, bool) {
 	p = strings.TrimRight(strings.TrimSpace(p), `/\`)
 	if p == "" {
-		return 0, true
+		d, _, err := library.ReadTitleDefaults(ctx, h.Store.Read())
+		if err != nil {
+			return 0, true
+		}
+		id := d.Movie.LibraryFolderID
+		if h.side == "sonarr" {
+			id = d.Show.LibraryFolderID
+		}
+		if !library.UsableDefault(ctx, h.Store.Read(), "library_folders", h.folderKind(), id) {
+			id = 0
+		}
+		return id, true
 	}
 	fs, err := database.Select[mediafiles.LibraryFolder](ctx, h.Store.Read(), "library_folders", "kind = ? AND stand_in = 0 ORDER BY id", h.folderKind())
 	if err != nil {

@@ -107,5 +107,6 @@
 	"frame.layout.pluginPages": "Tilläggssidor",
 	"frame.layout.theme": "Tema",
 	"frame.layout.allThemes": "Alla teman…",
-	"frame.tabs.quick": "Snabblänkar"
+	"frame.tabs.quick": "Snabblänkar",
+	"frame.nav.decideOne": "{n} behöver ett beslut"
 }

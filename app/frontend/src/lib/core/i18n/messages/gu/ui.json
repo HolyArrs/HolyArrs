@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "નિષ્ફળ તરીકે ચિહ્નિત કરો",
 	"ui.ask.reset": "રીસેટ કરો",
 	"ui.ask.import": "આયાત કરો",
-	"ui.chip.excluded": "બાકાત"
+	"ui.chip.excluded": "બાકાત",
+	"ui.awards.winner": "{award} વિજેતા",
+	"ui.awards.nominee": "{award} નામાંકિત",
+	"ui.awards.count": "{n} {award} પુરસ્કાર",
+	"ui.reviews.rating": "{n} રેટિંગ",
+	"ui.reviews.ratings": "{n} રેટિંગ"
 }

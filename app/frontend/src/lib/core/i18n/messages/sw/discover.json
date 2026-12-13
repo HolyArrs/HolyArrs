@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · vipindi {eps}",
 	"discover.titlePage.rated": "Daraja",
 	"discover.titlePage.status": "Hali",
+	"discover.titlePage.status.returning": "Inarudi",
+	"discover.titlePage.status.ended": "Imeisha",
+	"discover.titlePage.status.canceled": "Imeghairiwa",
+	"discover.titlePage.status.inProduction": "Inatayarishwa",
+	"discover.titlePage.status.planned": "Imepangwa",
+	"discover.titlePage.status.pilot": "Majaribio",
 	"discover.titlePage.regionsOfOrigin": "Nchi za Asili",
 	"discover.titlePage.regionOfOrigin": "Nchi ya Asili",
 	"discover.titlePage.originalLanguage": "Lugha ya Asili",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Aina",
 	"discover.searchFilters.genresNote": "Gusa mara moja kujumuisha, tena kuacha nje, tena kufuta",
 	"discover.searchPlain.ratedRange": "ukadiriaji {from} hadi {to}",
-	"discover.searchPlain.ratedUpTo": "ukadiriaji hadi {n}"
+	"discover.searchPlain.ratedUpTo": "ukadiriaji hadi {n}",
+	"discover.calWindow.goToAlbum": "Nenda kwenye albamu",
+	"discover.calWindow.goToShow": "Nenda kwenye kipindi",
+	"discover.calWindow.goToMovie": "Nenda kwenye filamu"
 }

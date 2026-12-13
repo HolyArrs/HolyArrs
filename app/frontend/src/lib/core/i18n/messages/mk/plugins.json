@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Администратори",
 	"plugins.pageForEveryone": "Сите најавени",
 	"plugins.pageForKids": "Сите, и децата",
-	"plugins.scope.mediaServersProvider": "Да работи како медиумски сервер: да ја освежи неговата библиотека, да ги наведе неговите луѓе и да сподели што гледале"
+	"plugins.scope.mediaServersProvider": "Да работи како медиумски сервер: да ја освежи неговата библиотека, да ги наведе неговите луѓе и да сподели што гледале",
+	"plugins.cat.community": "Заедница",
+	"plugins.cat.libraryTools": "Алатки за библиотека",
+	"plugins.cat.mediaServers": "Медиа сервери",
+	"plugins.cat.remoteAccess": "Далечински пристап",
+	"plugins.cat.sources": "Извори",
+	"plugins.cat.tools": "Алатки",
+	"plugins.download": "{n} преземање"
 }

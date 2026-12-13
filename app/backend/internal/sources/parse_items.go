@@ -17,7 +17,8 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 	out := make([]Item, 0, len(x.Items))
 	for _, it := range x.Items {
 		i := Item{Title: strings.TrimSpace(it.Title), GUID: it.GUID, Link: it.Enclosure.URL, Size: it.Enclosure.Length, Protocol: protocol,
-			InfoURL: itemInfoURL(it.Comments, it.GUID)}
+			InfoURL: itemInfoURL(it.Comments, it.GUID),
+			Private: strings.EqualFold(it.Prowlarr.Type, "private") || strings.EqualFold(it.Prowlarr.Type, "semi-private")}
 		if i.Link == "" {
 			i.Link = strings.TrimSpace(it.Link)
 		}
@@ -54,6 +55,10 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 			case "downloadvolumefactor":
 				if f, err := strconv.ParseFloat(strings.TrimSpace(a.Value), 64); err == nil && f == 0 {
 					i.Freeleech = true
+				}
+			case "minimumratio", "minimumseedtime":
+				if f, err := strconv.ParseFloat(strings.TrimSpace(a.Value), 64); err == nil && f > 0 {
+					i.Private = true
 				}
 			case "infohash":
 				if h := strings.ToLower(strings.TrimSpace(a.Value)); releasename.ValidInfoHash(h) {

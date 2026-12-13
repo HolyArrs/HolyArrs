@@ -610,7 +610,7 @@
 	"accounts.theme.c.line": "Lines",
 	"accounts.theme.c.line-strong": "Strong lines",
 	"accounts.theme.c.text": "Text",
-	"accounts.theme.c.text-muted": "Muted text",
+	"accounts.theme.c.text-muted": "Secondary text",
 	"accounts.theme.c.text-faint": "Faint text",
 	"accounts.theme.c.accent": "Accent",
 	"accounts.theme.c.accent-text": "Accent text",

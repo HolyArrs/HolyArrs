@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} 集",
 	"discover.titlePage.rated": "分级",
 	"discover.titlePage.status": "状态",
+	"discover.titlePage.status.returning": "即将回归",
+	"discover.titlePage.status.ended": "已完结",
+	"discover.titlePage.status.canceled": "已取消",
+	"discover.titlePage.status.inProduction": "制作中",
+	"discover.titlePage.status.planned": "已计划",
+	"discover.titlePage.status.pilot": "试播集",
 	"discover.titlePage.regionsOfOrigin": "出品地区",
 	"discover.titlePage.regionOfOrigin": "出品地区",
 	"discover.titlePage.originalLanguage": "原语言",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "类型",
 	"discover.searchFilters.genresNote": "点按一次包含,再点排除,再点清除",
 	"discover.searchPlain.ratedRange": "评分 {from} 至 {to}",
-	"discover.searchPlain.ratedUpTo": "评分不超过 {n}"
+	"discover.searchPlain.ratedUpTo": "评分不超过 {n}",
+	"discover.calWindow.goToAlbum": "前往专辑",
+	"discover.calWindow.goToShow": "前往剧集",
+	"discover.calWindow.goToMovie": "前往电影"
 }

@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "前往",
 	"frame.nav.active": "{n} 个进行中，{percent}%",
 	"frame.nav.decide": "{n} 项待你决定",
+	"frame.nav.decideOne": "{n} 项待决定",
 	"frame.bell.approved": "请求已批准",
 	"frame.bell.turnedDown": "请求已被拒绝",
 	"frame.bell.ready": "可以观看",

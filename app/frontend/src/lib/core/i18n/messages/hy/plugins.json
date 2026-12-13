@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Ադմիններ",
 	"plugins.pageForEveryone": "Բոլոր մուտք գործածները",
 	"plugins.pageForKids": "Բոլորը, երեխաները նույնպես",
-	"plugins.scope.mediaServersProvider": "Աշխատել որպես մեդիա սերվեր՝ թարմացնել նրա գրադարանը, թվարկել նրա մարդկանց և կիսվել, թե ինչ են նրանք դիտել"
+	"plugins.scope.mediaServersProvider": "Աշխատել որպես մեդիա սերվեր՝ թարմացնել նրա գրադարանը, թվարկել նրա մարդկանց և կիսվել, թե ինչ են նրանք դիտել",
+	"plugins.cat.community": "Համայնք",
+	"plugins.cat.libraryTools": "Գրադարանի գործիքներ",
+	"plugins.cat.mediaServers": "Մեդիա սերվերներ",
+	"plugins.cat.remoteAccess": "Հեռավար մուտք",
+	"plugins.cat.sources": "Աղբյուրներ",
+	"plugins.cat.tools": "Գործիքներ",
+	"plugins.download": "{n} ներբեռնում"
 }

@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Адміністратори",
 	"plugins.pageForEveryone": "Усі, хто ввійшов",
 	"plugins.pageForKids": "Усі, і діти теж",
-	"plugins.scope.mediaServersProvider": "Працювати як медіасервер: оновлювати свою бібліотеку, показувати своїх людей і ділитися тим, що вони дивилися"
+	"plugins.scope.mediaServersProvider": "Працювати як медіасервер: оновлювати свою бібліотеку, показувати своїх людей і ділитися тим, що вони дивилися",
+	"plugins.cat.community": "Спільнота",
+	"plugins.cat.libraryTools": "Інструменти бібліотеки",
+	"plugins.cat.mediaServers": "Медіасервери",
+	"plugins.cat.remoteAccess": "Віддалений доступ",
+	"plugins.cat.sources": "Джерела",
+	"plugins.cat.tools": "Інструменти",
+	"plugins.download": "{n} завантаження"
 }

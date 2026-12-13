@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "χάνονται αν ξαναδημιουργηθεί το container",
 	"home.downloads": "Λήψεις",
 	"home.waitingForTheirFiles": "περιμένουν τα αρχεία τους",
+	"home.waitingToBeCleared": "περιμένει καθαρισμό",
+	"home.noSaveFolder": "δεν έχει φάκελο αποθήκευσης",
+	"home.noSaveFolderMany": "δεν έχουν φάκελο αποθήκευσης",
 	"home.masterKey": "Κύριο κλειδί",
 	"home.noKeyKitSaved": "δεν έχει αποθηκευτεί κιτ κλειδιών",
 	"home.trailers": "Τρέιλερ",
@@ -55,6 +58,7 @@
 	"home.health": "υγεία",
 	"home.homeCouldNotCheck": "Η Αρχική δεν μπόρεσε να ελέγξει αυτή τη στιγμή: {what}.",
 	"home.needADecision": "{n} χρειάζονται απόφαση",
+	"home.needADecisionOne": "{n} χρειάζεται απόφαση",
 	"home.downloadsFailed": "{n} λήψεις απέτυχαν",
 	"home.moreOnHealth": "{n} ακόμη στην Υγεία",
 	"home.moreOnStatus": "{n} ακόμη στην Κατάσταση",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Ο διακομιστής μεταδεδομένων δεν λειτουργεί",
 	"home.metadataServerOnline": "Ο διακομιστής μεταδεδομένων λειτουργεί",
 	"home.homeCouldNotRead3": "Η Αρχική δεν μπόρεσε να διαβάσει τις λήψεις αυτή τη στιγμή.",
-	"home.waitingToBeCleared": "περιμένει καθαρισμό",
-	"home.noSaveFolder": "δεν έχει φάκελο αποθήκευσης",
-	"home.noSaveFolderMany": "δεν έχουν φάκελο αποθήκευσης",
 	"home.off": "Ανενεργό",
 	"home.sourcesOff": "Απενεργοποιημένο στις Ενότητες",
 	"home.noneForSources": "λείπει για ό,τι βρίσκουν οι πηγές σας",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Δημοφιλείς κυκλοφορίες αυτής της εβδομάδας",
 	"home.peopleCheck": "Έλεγχος ατόμων",
 	"home.cantReadUsers": "η λίστα χρηστών δεν διαβάζεται",
+	"home.pluginImportCheck": "Έλεγχος εισαγωγής από πρόσθετο",
 	"home.joined.title": "Καλώς ήρθες, {name}",
 	"home.joined.find": "Βρες κάτι στο {explore} ή στο {search}.",
 	"home.joined.ask": "Πάτησε {request} σε έναν τίτλο για να τον πάρεις. Μπορείς να ζητήσεις:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Εντάξει",
 	"home.joined.explore": "Άνοιγμα {explore}",
 	"home.joined.watch": "Δες στο {server}: συνδέσου ως {account}.",
-	"home.joined.open": "Άνοιγμα {server}",
-	"home.pluginImportCheck": "Έλεγχος εισαγωγής από πρόσθετο"
+	"home.joined.open": "Άνοιγμα {server}"
 }

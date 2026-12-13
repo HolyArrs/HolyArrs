@@ -16,6 +16,17 @@ export function startQbittorrentFake() {
 	/** @type {Record<string, string>[]} */
 	const shareLimits = [];
 	let mainRid = 0;
+	// Stand-in mode (GET /set?standin=1, off with standin=0) answers like
+	// Decypharr or zurg: no sync/maindata (404), torrents/info rows carry
+	// content_path (save_path/<first file's name without its extension>; with
+	// standin=ext the folder keeps the extension, as Decypharr names a
+	// one-file download), and torrents/files gives bare file names.
+	let standin = '0';
+	/** @param {Record<string, any>} t */
+	const contentPath = (t) => {
+		const first = t.files?.[0]?.name.split('/').pop() ?? String(t.name);
+		return `${t.save_path}/${standin === 'ext' ? first : first.replace(/\.[^.]+$/, '')}`;
+	};
 	const qbit = createServer(async (req, res) => {
 		const url = new URL(req.url ?? '/', 'http://x');
 		const form = new URLSearchParams(req.method === 'POST' ? await body(req) : url.search);
@@ -23,6 +34,7 @@ export function startQbittorrentFake() {
 			case '/state':
 				return send(res, 200, { added, deleted, shareLimits });
 			case '/set': {
+				if (form.has('standin')) standin = form.get('standin') ?? '0';
 				// Test control: move every torrent on (progress, speed, eta),
 				// or only the one named by hash; state, save_path and files
 				// (names joined by |) finish it with files to import (filesize: their listed size).
@@ -55,9 +67,10 @@ export function startQbittorrentFake() {
 			case '/api/v2/torrents/info': {
 				const hashes = form.get('hashes');
 				const cat = form.get('category');
-				return send(res, 200, [...torrents.values()].filter((t) => (!hashes || hashes.includes(String(t.hash))) && (!cat || t.category === cat)).map(({ files, ...t }) => t));
+				return send(res, 200, [...torrents.values()].filter((t) => (!hashes || hashes.includes(String(t.hash))) && (!cat || t.category === cat)).map(({ files, ...t }) => (standin !== '0' ? { ...t, content_path: contentPath({ ...t, files }) } : t)));
 			}
 			case '/api/v2/sync/maindata': {
+				if (standin !== '0') break;
 				// HolyArrs follows qBittorrent through sync/maindata: always a full answer here.
 				mainRid++;
 				const list = Object.fromEntries([...torrents.values()].map(({ files, ...t }) => [t.hash, t]));
@@ -71,7 +84,9 @@ export function startQbittorrentFake() {
 			}
 			case '/api/v2/torrents/files': {
 				const t = torrents.get(form.get('hash') ?? '');
-				return send(res, 200, t?.files ?? []);
+				/** @type {{ name: string }[]} */
+				const files = t?.files ?? [];
+				return send(res, 200, standin !== '0' ? files.map((f) => ({ ...f, name: f.name.split('/').pop() })) : files);
 			}
 			case '/api/v2/torrents/delete':
 				for (const h of (form.get('hashes') ?? '').split('|')) {
