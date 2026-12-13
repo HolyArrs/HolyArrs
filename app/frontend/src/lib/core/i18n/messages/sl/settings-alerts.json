@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Prilepi žeton bota",
 	"settings.alerts.pasteApp": "Prilepi žeton aplikacije",
 	"settings.alerts.finishTitle": "Dokončaj opozorila",
-	"settings.alerts.finishLead": "Ta opozorila so bila uvožena izklopljena. Vnesi, kar vsako potrebuje, pošlji preizkus, nato ga vklopi.",
+	"settings.alerts.finishLead": "Ta opozorila so bila uvožena izklopljena. Vnesite, kar vsako potrebuje, pošljite preizkus in ga nato vklopite.",
 	"settings.alerts.turnOn": "Vklopi",
 	"settings.alerts.turnedOn": "{name} je vklopljeno",
 	"settings.alerts.emailLead": "Poštni strežniki, ki jih HolyArrs uporablja za pošiljanje opozoril po e-pošti.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Za vsako mesto"
 }

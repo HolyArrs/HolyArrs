@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "所有類型",
 	"settings.pickRules.removed": "已移除 {name}",
-	"settings.pickRules.title": "畫質規則",
+	"settings.pickRules.title": "品質規則",
 	"settings.pickRules.add": "新增畫質方案",
 	"settings.pickRules.yours": "你的畫質方案",
 	"settings.pickRules.yoursDesc": "每個媒體庫資料夾有自己的方案；單個項目可以單獨覆蓋",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "建立副本",
 	"settings.pickRules.remove": "移除",
 	"settings.pickRules.where": "在哪裡選擇畫質",
-	"settings.pickRules.whereFolders": "<a>媒體庫資料夾</a>：每個資料夾有自己的畫質方案，其中的新項目都會使用它。",
-	"settings.pickRules.whereDefaults": "<a>新作品預設設定</a>：新電影或新影集使用的規則。",
-	"settings.pickRules.whereRequests": "<a>請求</a>：已核准的請求使用的規則。",
+	"settings.pickRules.whereFolders": "<a>資料夾</a>：每個資料夾有自己的畫質方案，其中的新項目都會使用它。",
+	"settings.pickRules.whereDefaults": "<a>新項目的預設設定</a>：新電影或影集獲得的規則。",
+	"settings.pickRules.whereRequests": "<a>請求</a>：已核准的請求獲得的規則。",
 	"settings.pickRules.whereLists": "<a>外部清單</a>：來自清單的項目使用的規則。",
 	"settings.pickRules.whereTitle": "項目自己的頁面，僅對該項目生效",
 	"settings.pickRules.hint": "複製一個內置方案，作為自己的起點",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "符合 {name}，但沒有符合其任何專輯。",
 	"settings.pickRules.check.noCopies": "這個作品沒有可評判的副本。",
 	"settings.pickRules.check.hasFile": "已有檔案",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "媒體類型",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "預設大小",
 	"settings.pickRules.sizesDesc": "每種類型的最小和最大檔案；品質組可以使用自己的設定",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "使用大小限制",
+	"settings.pickRules.notYet": "將在之後的版本中推出。尚未儲存。"
 }

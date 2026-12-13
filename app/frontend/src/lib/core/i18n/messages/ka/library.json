@@ -388,7 +388,7 @@
 	"library.stats.value.unsupported": "ფაილის სახელიდან",
 	"library.stats.value.unsupportedHint": "HolyArrs ამ ტიპის ფაილის შიგნით ვერ კითხულობს (მაგალითად WMV ან FLV), ამიტომ ფაილის სახელს იყენებს. ფაილი წესრიგშია და მაინც იკვრება.",
 	"library.stats.offTitle": "ნახვების ისტორია გამორთულია",
-	"library.stats.offText": "მფლობელს შეუძლია ჩართოს პარამეტრები › მედია სერვერები.",
+	"library.stats.offText": "მფლობელს შეუძლია ჩართოს აქ: პარამეტრები › მედია სერვერები.",
 	"library.stats.offOwner": "ჩართეთ „ნახვების ისტორიის წაკითხვა“ აქ: პარამეტრები › მედია სერვერები.",
 	"library.stats.openMediaServers": "მედია სერვერების გახსნა",
 	"library.stats.firstTitle": "ნახვების ისტორია ჩართულია",

@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Setha iphasiwedi bese ungenisa",
 	"settings.move.moveItems": "Ngenisa {items}?",
 	"settings.move.from": "Kusuka ku-{apps}.",
-	"settings.move.undoLaterEmbedded": "Izinto ezimisiwe zihlala zimisiwe. Ungakuhlehlisa lokhu kamuva ku-Ukungenisa kwangaphambili esikrinini esilandelayo, noma ngemva kokusetha ku-Izilungiselelo › Ngenisa kwamanye ama-app.",
+	"settings.move.undoLaterEmbedded": "Izinto ezimisiwe zihlala zimisiwe. Ungakuhlehlisa lokhu kamuva ku-Ukungenisa kwangaphambili esikrinini esilandelayo, noma ngemva kokusetha ku-Izilungiselelo › Ngenisa kuma-app amadala.",
 	"settings.move.undoLaterPage": "Izinto ezimisiwe zihlala zimisiwe. Ungakuhlehlisa lokhu kamuva ku-Ukungenisa kwangaphambili kuleli khasi.",
 	"settings.move.undoId": "Hlehlisa ukungenisa {id}?",
 	"settings.move.undoQuestion": "Hlehlisa lokhu kungenisa?",

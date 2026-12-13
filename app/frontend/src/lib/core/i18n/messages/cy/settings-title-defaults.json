@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Rhagosodiadau ffilmiau a sioeau wedi'u cadw",
-	"settings.titleDefaults.title": "Rhagosodiadau ffilmiau a sioeau",
-	"settings.titleDefaults.titleReadOnly": "Rhagosodiadau ffilmiau a sioeau, darllen yn unig",
+	"settings.titleDefaults.saved": "Rhagosodiadau ffilmiau a chyfresi wedi'u cadw",
+	"settings.titleDefaults.title": "Rhagosodiadau ffilmiau a chyfresi",
+	"settings.titleDefaults.titleReadOnly": "Rhagosodiadau ffilmiau a chyfresi, darllen yn unig",
 	"settings.titleDefaults.readOnly": "Mae newid y rhain angen y caniatâd gosodiadau.",
 	"settings.titleDefaults.movies": "Ffilmiau",
 	"settings.titleDefaults.folder": "Ffolder llyfrgell",

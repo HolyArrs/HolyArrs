@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Συνδεθείτε ξανά πρώτα",
 	"settings.layout.confirmPasswordLabel": "Επιβεβαίωση κωδικού",
 	"settings.layout.confirmPasswordDesc": "Τα κλειδιά, οι κωδικοί, τα άτομα και τα αντίγραφα ασφαλείας απαιτούν τον κωδικό σας. Ισχύει για 10 λεπτά.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Πίσω σε {name}"
 }

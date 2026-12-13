@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Nastavi geslo in uvozi",
 	"settings.move.moveItems": "Uvozim {items}?",
 	"settings.move.from": "Iz {apps}.",
-	"settings.move.undoLaterEmbedded": "Zaustavljeni elementi ostanejo zaustavljeni. To lahko pozneje razveljaviš v Prejšnji uvozi na naslednjem zaslonu ali po nastavitvi v Nastavitve › Uvoz iz drugih aplikacij.",
+	"settings.move.undoLaterEmbedded": "Začasno ustavljeni elementi ostanejo ustavljeni. To lahko pozneje razveljavite v Prejšnji uvozi na naslednjem zaslonu ali po namestitvi v Nastavitve › Uvoz iz starih aplikacij.",
 	"settings.move.undoLaterPage": "Zaustavljeni elementi ostanejo zaustavljeni. To lahko pozneje razveljaviš v Prejšnji uvozi na tej strani.",
 	"settings.move.undoId": "Razveljavim uvoz {id}?",
 	"settings.move.undoQuestion": "Razveljavim ta uvoz?",

@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "سلامت {name}",
-	"settings.sourceDetail.source": "منبع",
-	"settings.sourceDetail.sources": "منبع‌ها",
+	"settings.sourceDetail.source": "ایندکسر",
+	"settings.sourceDetail.sources": "ایندکسرها",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · اولویت {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "آزمایش",
 	"settings.sourceDetail.glance": "در یک نگاه",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "میانگین زمان پاسخ در هر روز",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "درخواست‌های اخیر",
-	"settings.sourceDetail.noRecent": "هنوز درخواستی نیست. از منبع‌ها آزمایشش کن.",
+	"settings.sourceDetail.noRecent": "هنوز فراخوانی‌ای نیست. آن را از ایندکسرها آزمایش کن.",
 	"settings.sourceDetail.when": "زمان",
 	"settings.sourceDetail.what": "چه",
 	"settings.sourceDetail.result": "نتیجه",

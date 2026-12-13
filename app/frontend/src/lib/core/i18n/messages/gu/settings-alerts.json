@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} દૂર કરવું?",
 	"settings.alerts.removeFailed": "Alert દૂર થઈ શક્યો નહીં",
 	"settings.alerts.title": "Alerts",
-	"settings.alerts.add": "Alert ઉમેરો",
+	"settings.alerts.add": "ચેતવણી ઉમેરો",
 	"settings.alerts.lead": "દરેકને આ સંદેશા HolyArrs માં, તેમના વિનંતીઓ પેજ પર પણ મળે છે. ઇમેઇલ અને Discord માટે, દરેક વ્યક્તિ મારું એકાઉન્ટમાં પોતાનું સરનામું કે Discord user ID ઉમેરે છે.",
 	"settings.alerts.change": "{name} બદલો",
 	"settings.alerts.name": "નામ",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "સુરક્ષા",
 	"settings.alerts.secNone": "કંઈ નહીં (ફક્ત લોકલ મેઇલ સર્વર)",
 	"settings.alerts.fromAddress": "મોકલનાર સરનામું",
-	"settings.alerts.mailUser": "મેઇલ યુઝર નામ",
+	"settings.alerts.mailUser": "મેઇલ વપરાશકર્તા નામ",
 	"settings.alerts.mailPass": "મેઇલ પાસવર્ડ",
 	"settings.alerts.staff": "સ્ટાફ સરનામાં",
 	"settings.alerts.staffHint": "નવી વિનંતીઓ વિશે જાણ થાય છે. વિનંતી કરનારને પોતાનો ઇમેઇલ મળે છે.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "બોટ ટોકન પેસ્ટ કરો",
 	"settings.alerts.pasteApp": "એપ ટોકન પેસ્ટ કરો",
 	"settings.alerts.finishTitle": "તમારા Alerts પૂરા કરો",
-	"settings.alerts.finishLead": "આ Alerts બંધ હાલતમાં આયાત થયા. દરેકને જે જોઈએ તે લખો, ટેસ્ટ મોકલો, પછી ચાલુ કરો.",
+	"settings.alerts.finishLead": "આ ચેતવણીઓ બંધ હાલતમાં આયાત થઈ. દરેકને જે જોઈએ તે લખો, ટેસ્ટ મોકલો, પછી ચાલુ કરો.",
 	"settings.alerts.turnOn": "ચાલુ કરો",
 	"settings.alerts.turnedOn": "{name} ચાલુ છે",
 	"settings.alerts.emailLead": "HolyArrs ઇમેઇલથી Alerts મોકલવા જે મેઇલ સર્વર વાપરે છે.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "દરેક જગ્યા માટે"
 }

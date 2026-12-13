@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Бүх төрөл",
 	"settings.pickRules.removed": "{name} устгагдлаа",
-	"settings.pickRules.title": "Чанар",
+	"settings.pickRules.title": "Чанарын дүрэм",
 	"settings.pickRules.add": "Чанарын багц нэмэх",
 	"settings.pickRules.yours": "Таны чанарын багцууд",
 	"settings.pickRules.yoursDesc": "Сангийн хавтас бүр өөрийнхтэй; гарчиг дарж болно",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Хуулбар хийх",
 	"settings.pickRules.remove": "Устгах",
 	"settings.pickRules.where": "Чанар хаана сонгогдох",
-	"settings.pickRules.whereFolders": "<a>Сангийн хавтас</a>: хавтас бүр өөрийн чанарын багцтай бөгөөд тэнд орох шинэ гарчиг бүр үүнийг авна.",
+	"settings.pickRules.whereFolders": "<a>Хавтаснууд</a>: хавтас бүр өөрийн чанарын багцтай бөгөөд тэнд орох шинэ гарчиг бүр үүнийг авна.",
 	"settings.pickRules.whereDefaults": "<a>Шинэ бүтээлийн үндсэн тохиргоо</a>: шинэ кино, шоуны авах дүрэм.",
 	"settings.pickRules.whereRequests": "<a>Хүсэлтүүд</a>: зөвшөөрсөн хүсэлтийн авах дүрэм.",
 	"settings.pickRules.whereLists": "<a>Гадны жагсаалт</a>: жагсаалтаас ирсэн гарчгийн авах дүрэм.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name}-тай таарч байна, гэхдээ түүний аль ч цомогтой таарахгүй.",
 	"settings.pickRules.check.noCopies": "Энэ гарчигт үнэлэх хувь алга.",
 	"settings.pickRules.check.hasFile": "Файлтай",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Медиа төрлүүд",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Үндсэн хэмжээ",
 	"settings.pickRules.sizesDesc": "Төрөл бүрийн хамгийн жижиг ба том файл; чанарын багц өөрийнхийг ашиглаж болно",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Хэмжээний хязгаар ашиглах",
+	"settings.pickRules.notYet": "Дараагийн хувилбарт ирнэ. Одоогоор хадгалагдахгүй."
 }

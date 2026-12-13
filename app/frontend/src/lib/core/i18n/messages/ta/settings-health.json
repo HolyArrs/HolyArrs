@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} நாட்கள்",
 	"settings.health.lowSpace": "காலி இடம் இதற்குக் கீழ் இருந்தால் எச்சரி",
 	"settings.health.lowSpaceHint": "ஒவ்வொரு கோப்புறையின் வட்டிலும் சோதிக்கப்படும்",
-	"settings.health.minutes": "சோதிக்கும் இடைவெளி",
+	"settings.health.minutes": "சரிபார்க்கும் இடைவெளி",
 	"settings.health.guard": "தொடர்ந்து இத்தனை முறை நிகழ்ந்தால் அறிவி",
 	"settings.health.guardHint": "ஒருமுறை ஏற்படும் தடங்கல்கள் அறிவிப்பைத் தூண்டாமல் தடுக்கும்",
 	"settings.health.feed": "வெளியீட்டு ஊட்டம்",

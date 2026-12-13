@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bot-Token einfügen",
 	"settings.alerts.pasteApp": "App-Token einfügen",
 	"settings.alerts.finishTitle": "Hinweise fertig einrichten",
-	"settings.alerts.finishLead": "Diese Hinweise wurden ausgeschaltet importiert. Gib ein, was jeder braucht, sende einen Test und schalte ihn dann ein.",
+	"settings.alerts.finishLead": "Diese Hinweise wurden ausgeschaltet importiert. Trage ein, was jeder braucht, sende einen Test und schalte ihn dann ein.",
 	"settings.alerts.turnOn": "Einschalten",
 	"settings.alerts.turnedOn": "{name} ist an",
 	"settings.alerts.emailLead": "Die Mailserver, über die HolyArrs Hinweise per E-Mail sendet.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Für jeden Ort"
 }

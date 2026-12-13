@@ -20,7 +20,7 @@
 	"settings.health.days": "{n}일",
 	"settings.health.lowSpace": "여유 공간이 이 값 미만이면 경고",
 	"settings.health.lowSpaceHint": "각 폴더의 디스크에서 확인합니다",
-	"settings.health.minutes": "점검 주기",
+	"settings.health.minutes": "확인 주기",
 	"settings.health.guard": "연속 이 횟수만큼 실패하면 알림",
 	"settings.health.guardHint": "일시적인 오류로 알림이 가는 것을 막습니다",
 	"settings.health.feed": "릴리스 피드",

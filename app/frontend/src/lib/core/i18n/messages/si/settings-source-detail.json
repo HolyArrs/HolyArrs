@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} සෞඛ්‍යය",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "ඉන්ඩෙක්සර්",
+	"settings.sourceDetail.sources": "ඉන්ඩෙක්සර්",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ප්‍රමුඛතාව {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "දැන් උත්සාහ කරන්න",
 	"settings.sourceDetail.glance": "එක බැල්මෙන්",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "දිනකට සාමාන්‍ය ප්‍රතිචාර කාලය",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "මෑත ඇමතුම්",
-	"settings.sourceDetail.noRecent": "තවම ඇමතුම් නැත. Sources වෙතින් එය පරීක්ෂා කරන්න.",
+	"settings.sourceDetail.noRecent": "තවම ඇමතුම් නැත. ඉන්ඩෙක්සර් වෙතින් එය පරීක්ෂා කරන්න.",
 	"settings.sourceDetail.when": "කවදා",
 	"settings.sourceDetail.what": "කුමක්",
 	"settings.sourceDetail.result": "ප්‍රතිඵලය",

@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Hubungkan aplikasi seperti Jellyseerr atau Ombi. Siapa yang boleh meminta dan persetujuan ada di",
+	"settings.requestApps.whoLink": "Pengguna & Akses › Permintaan",
+	"settings.requestApps.howTitle": "Cara menghubungkannya",
+	"settings.requestApps.how": "Di aplikasi permintaan, tambahkan HolyArrs sebagai server Sonarr atau Radarr dengan alamat server ini dan kunci API. Permintaannya lalu masuk ke HolyArrs seperti yang lain.",
+	"settings.requestApps.keyLink": "Dapatkan kunci API di Kunci API ›",
+	"settings.downloadApps.intro": "Aplikasi unduh dan indexer diatur sekali, di Unduhan.",
+	"settings.downloadApps.downloaders": "Pengunduh",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd, dan aplikasi unduh lain",
+	"settings.downloadApps.indexers": "Indexer",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett, dan situs yang dicari HolyArrs"
 }

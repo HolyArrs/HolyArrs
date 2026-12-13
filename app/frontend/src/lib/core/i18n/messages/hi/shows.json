@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "नए सीज़न",
 	"shows.versions.newSeasonsGo": "छूटे एपिसोड लाएँ",
 	"shows.versions.newSeasonsSearching": "{name} के छूटे एपिसोड खोजे जा रहे हैं",
-	"shows.versions.newSeasonsNoFolder": "पहले कोई दूसरा शो फ़ोल्डर जोड़ें जिसमें HolyArrs लिख सके (सेटिंग › लाइब्रेरी फ़ोल्डर)।",
+	"shows.versions.newSeasonsNoFolder": "पहले कोई दूसरा शो फ़ोल्डर जोड़ें जिसमें HolyArrs लिख सके (सेटिंग › लाइब्रेरी)।",
 	"shows.sheet.noSubs": "कोई सबटाइटल नहीं",
 	"shows.sheet.default": "डिफ़ॉल्ट",
 	"shows.sheet.noneSet": "{head} · कोई तय नहीं",

@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Per als títols per sota de Suficient",
 	"settings.search.episodes": "Cerca també els episodis que falten",
 	"settings.search.episodesHint": "Episodis ja emesos; una temporada sencera quan en falten diversos",
-	"settings.search.feedMinutes": "Comprova els feeds de les Fonts cada",
+	"settings.search.feedMinutes": "Revisa els canals dels indexadors cada",
 	"settings.search.feedMinutesHint": "10–120; 0 els desactiva",
 	"settings.search.early": "Llançaments anticipats i falsos",
 	"settings.search.earlyDesc": "Es descarten abans de baixar-los",

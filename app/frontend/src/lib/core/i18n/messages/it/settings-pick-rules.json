@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Ogni tipo",
 	"settings.pickRules.removed": "{name} rimosso",
-	"settings.pickRules.title": "Qualità",
+	"settings.pickRules.title": "Regole di qualità",
 	"settings.pickRules.add": "Aggiungi un insieme di qualità",
 	"settings.pickRules.yours": "I tuoi insiemi di qualità",
 	"settings.pickRules.yoursDesc": "Ogni cartella della Libreria ha il suo; un titolo può sostituirlo",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Fai una copia",
 	"settings.pickRules.remove": "Rimuovi",
 	"settings.pickRules.where": "Dove si sceglie la qualità",
-	"settings.pickRules.whereFolders": "<a>Cartelle della Libreria</a>: ogni cartella ha il suo insieme di qualità, che ricevono tutti i titoli nuovi lì.",
-	"settings.pickRules.whereDefaults": "<a>Impostazioni predefinite per film e serie</a>: le regole che riceve un film o una serie nuovi.",
-	"settings.pickRules.whereRequests": "<a>Regole delle richieste</a>: le regole che ricevono le richieste approvate.",
+	"settings.pickRules.whereFolders": "<a>Cartelle</a>: ogni cartella ha il suo insieme di qualità, che ricevono tutti i titoli nuovi lì.",
+	"settings.pickRules.whereDefaults": "<a>Predefiniti per i nuovi titoli</a>: le regole che riceve un film o una serie nuovi.",
+	"settings.pickRules.whereRequests": "<a>Richieste</a>: le regole che ricevono le richieste approvate.",
 	"settings.pickRules.whereLists": "<a>Liste esterne</a>: le regole che ricevono i titoli di una lista.",
 	"settings.pickRules.whereTitle": "La pagina di un titolo, solo per quel titolo",
 	"settings.pickRules.hint": "Copia un insieme già pronto per iniziare il tuo",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Corrisponde a {name}, ma a nessuno dei suoi album.",
 	"settings.pickRules.check.noCopies": "Questo titolo non ha copie da giudicare.",
 	"settings.pickRules.check.hasFile": "Ha un file",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Tipi di media",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Dimensioni predefinite",
 	"settings.pickRules.sizesDesc": "File più piccolo e più grande per tipo; un set di qualità può usare i propri",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Usa limiti di dimensione",
+	"settings.pickRules.notYet": "In arrivo in una versione successiva. Non ancora salvato."
 }

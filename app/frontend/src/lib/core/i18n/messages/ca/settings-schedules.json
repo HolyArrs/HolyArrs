@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Desa",
 	"settings.schedules.cancel": "Cancel·la",
 	"settings.schedules.stages": "Etapes",
-	"settings.schedules.stagesNote": "Posa-les en pausa o reinicia-les a <a>Parts</a>.",
+	"settings.schedules.stagesNote": "Posa-les en pausa o reinicia-les a <a>Funcions</a>.",
 	"settings.schedules.allTime": "Tot el temps",
 	"settings.schedules.skip.nothing": "Res a fer",
 	"settings.schedules.skip.plexOff": "Desactivat: activa {setting} a {page}",

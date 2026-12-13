@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "你的文件、文件夹路径或文件名。",
 	"settings.tmdb.never2": "你的媒体库：你有哪些条目、正在下载什么、你的历史记录。",
 	"settings.tmdb.never3": "账户：用户名、密码、登录会话、谁请求了什么。",
-	"settings.tmdb.never4": "你的下载器、来源、媒体服务器和列表的密钥与地址。",
+	"settings.tmdb.never4": "你的下载器、索引器、媒体服务器和列表的密钥与地址。",
 	"settings.tmdb.modeTitle": "详情来源",
 	"settings.tmdb.modeServer": "HolyArrs 服务器",
 	"settings.tmdb.modeServerAbout": "全部可用。查询经过我们的服务器。",

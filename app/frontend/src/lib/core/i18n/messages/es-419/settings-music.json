@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Dirección de MusicBrainz",
 	"settings.music.optional": "(opcional)",
 	"settings.music.mbHint": "Si se deja vacío usa musicbrainz.org; los espejos funcionan",
-	"settings.music.cache": "Guardar respuestas durante",
+	"settings.music.cache": "Guardar respuestas en caché durante",
 	"settings.music.existing": "Artistas que ya están en la Biblioteca",
 	"settings.music.existingDesc": "Dales la configuración de arriba. Los álbumes y Ediciones que elegiste a mano se quedan como están.",
 	"settings.music.existingMonitor": "Querer también los álbumes que esto agrega",

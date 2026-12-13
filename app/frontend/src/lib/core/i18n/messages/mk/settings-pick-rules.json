@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Секој вид",
 	"settings.pickRules.removed": "{name} е отстранет",
-	"settings.pickRules.title": "Квалитет",
+	"settings.pickRules.title": "Правила за квалитет",
 	"settings.pickRules.add": "Додај сет за квалитет",
 	"settings.pickRules.yours": "Ваши сетови за квалитет",
 	"settings.pickRules.yoursDesc": "Секоја папка од Библиотеката има свој; насловот може да го надвладее",
@@ -14,8 +14,8 @@
 	"settings.pickRules.copy": "Направи копија",
 	"settings.pickRules.remove": "Отстрани",
 	"settings.pickRules.where": "Каде се избира квалитетот",
-	"settings.pickRules.whereFolders": "<a>Папки од Библиотеката</a>: секоја папка има свој сет за квалитет, што го добива секој нов наслов во неа.",
-	"settings.pickRules.whereDefaults": "<a>Стандарди за нови наслови</a>: правилата што ги добива нов филм или серија.",
+	"settings.pickRules.whereFolders": "<a>Папки</a>: секоја папка има свој сет за квалитет, што го добива секој нов наслов во неа.",
+	"settings.pickRules.whereDefaults": "<a>Стандардни за нови наслови</a>: правилата што ги добива нов филм или серија.",
 	"settings.pickRules.whereRequests": "<a>Барања</a>: правилата што ги добиваат одобрените барања.",
 	"settings.pickRules.whereLists": "<a>Надворешни листи</a>: правилата што ги добиваат насловите од листа.",
 	"settings.pickRules.whereTitle": "Страницата на насловот, само за тој наслов",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Се совпаѓа со {name}, но со ниеден негов албум.",
 	"settings.pickRules.check.noCopies": "Овој наслов нема копии за оценување.",
 	"settings.pickRules.check.hasFile": "Има датотека",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Типови медиуми",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Стандардни големини",
 	"settings.pickRules.sizesDesc": "Најмала и најголема датотека по тип; збир за квалитет може да има свои",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Користи ограничувања на големина",
+	"settings.pickRules.notYet": "Доаѓа во подоцнежна верзија. Сè уште не се зачувува."
 }

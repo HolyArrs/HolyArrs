@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Адреса на MusicBrainz",
 	"settings.music.optional": "(по избор)",
 	"settings.music.mbHint": "Празно користи musicbrainz.org; огледалата работат",
-	"settings.music.cache": "Чувај ги одговорите",
+	"settings.music.cache": "Кеширај одговори",
 	"settings.music.existing": "Изведувачи веќе во библиотеката",
 	"settings.music.existingDesc": "Дајте им ги поставките погоре. Албумите и Изданијата што ги избравте рачно остануваат такви.",
 	"settings.music.existingMonitor": "Сакам и албуми што ова ги додава",

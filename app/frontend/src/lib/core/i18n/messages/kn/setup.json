@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "ಬಳಕೆದಾರ ಹೆಸರು ಮತ್ತು ಪಾಸ್‌ವರ್ಡ್ ಸೇರಿಸಿ.",
 	"setup.folders": "ಫೋಲ್ಡರ್‌ಗಳು",
 	"setup.downloader": "ಡೌನ್‌ಲೋಡರ್",
-	"setup.source": "ಮೂಲ",
+	"setup.source": "ಇಂಡೆಕ್ಸರ್",
 	"setup.alertsNeedKeyOne": "ಎಚ್ಚರಿಕೆಗಳು: 1 ಕ್ಕೆ ಕೀ ಬೇಕು",
 	"setup.alertsNeedKey": "ಎಚ್ಚರಿಕೆಗಳು: {n} ಕ್ಕೆ ಕೀ ಬೇಕು",
 	"setup.folderNoAccess": "HolyArrs ಈ ಫೋಲ್ಡರ್ ತೆರೆಯಲು ಸಾಧ್ಯವಿಲ್ಲ. ಅದರ ಅನುಮತಿಗಳನ್ನು ಪರಿಶೀಲಿಸಿ.",

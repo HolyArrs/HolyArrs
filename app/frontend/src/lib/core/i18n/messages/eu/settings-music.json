@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz helbidea",
 	"settings.music.optional": "(aukerakoa)",
 	"settings.music.mbHint": "Hutsik, musicbrainz.org erabiltzen da; ispiluek ere balio dute",
-	"settings.music.cache": "Gorde erantzunak",
+	"settings.music.cache": "Erantzunak cachean gordetzeko denbora",
 	"settings.music.existing": "Liburutegian dauden artistak",
 	"settings.music.existingDesc": "Eman goiko ezarpenak. Eskuz hautatutako albumak eta edizioak dauden bezala geratzen dira.",
 	"settings.music.existingMonitor": "Nahi izan honek gehitzen dituen albumak ere",

@@ -14,7 +14,7 @@
 	"settings.ai.shownOnce": "{name}: shfaqet vetëm një herë. Nëse e humb, krijo një të ri.",
 	"settings.ai.copy": "Kopjo",
 	"settings.ai.close": "Mbyll",
-	"settings.ai.title": "Aplikacionet AI",
+	"settings.ai.title": "Aplikacione AI",
 	"settings.ai.intro": "Aplikacione AI si Claude, ChatGPT ose Cursor mund të shohin bibliotekën, kalendarin dhe shkarkimet e tua, dhe të kërkojnë tituj për ty. Ato bëjnë vetëm atë që lejon ti, dhe çdo kërkesë e tyre shfaqet te Historiku.",
 	"settings.ai.letConnect": "Lejo aplikacionet AI të lidhen",
 	"settings.ai.ownerOnly": "Vetëm pronari mund ta ndezë ose fikë këtë.",

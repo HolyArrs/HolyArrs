@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Tous les types",
 	"settings.pickRules.removed": "{name} retiré",
-	"settings.pickRules.title": "Qualité",
+	"settings.pickRules.title": "Règles de qualité",
 	"settings.pickRules.add": "Ajouter un jeu de qualité",
 	"settings.pickRules.yours": "Vos jeux de qualité",
 	"settings.pickRules.yoursDesc": "Chaque dossier de bibliothèque a le sien ; un titre peut le remplacer",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Faire une copie",
 	"settings.pickRules.remove": "Retirer",
 	"settings.pickRules.where": "Où la qualité se choisit",
-	"settings.pickRules.whereFolders": "<a>Dossiers de bibliothèque</a> : chaque dossier a son propre jeu de qualité, que reçoit chaque nouveau titre.",
-	"settings.pickRules.whereDefaults": "<a>Valeurs par défaut des nouveaux titres</a> : les règles que reçoit un nouveau film ou une nouvelle série.",
-	"settings.pickRules.whereRequests": "<a>Règles de demande</a> : les règles que reçoivent les demandes approuvées.",
+	"settings.pickRules.whereFolders": "<a>Dossiers</a> : chaque dossier a son propre jeu de qualité, que reçoit chaque nouveau titre.",
+	"settings.pickRules.whereDefaults": "<a>Valeurs par défaut pour les nouveaux titres</a> : les règles que reçoit un nouveau film ou une nouvelle série.",
+	"settings.pickRules.whereRequests": "<a>Demandes</a> : les règles que reçoivent les demandes approuvées.",
 	"settings.pickRules.whereLists": "<a>Listes externes</a> : les règles que reçoivent les titres d'une liste.",
 	"settings.pickRules.whereTitle": "La page d'un titre, pour ce titre seulement",
 	"settings.pickRules.hint": "Copiez un jeu prêt à l'emploi pour créer le vôtre",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Correspond à {name}, mais à aucun de ses albums.",
 	"settings.pickRules.check.noCopies": "Ce titre n'a aucune copie à juger.",
 	"settings.pickRules.check.hasFile": "A un fichier",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Types de médias",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Tailles par défaut",
 	"settings.pickRules.sizesDesc": "Plus petit et plus grand fichier par type ; un jeu de qualité peut avoir les siens",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Utiliser des limites de taille",
+	"settings.pickRules.notYet": "Arrive dans une version ultérieure. Pas encore enregistré."
 }

@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Najprv sa znova prihláste",
 	"settings.layout.confirmPasswordLabel": "Potvrďte svoje heslo",
 	"settings.layout.confirmPasswordDesc": "Kľúče, heslá, ľudia a zálohy vyžadujú vaše heslo. Platí 10 minút.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Späť na {name}"
 }

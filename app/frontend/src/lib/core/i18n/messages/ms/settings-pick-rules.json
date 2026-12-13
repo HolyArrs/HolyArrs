@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Setiap jenis",
 	"settings.pickRules.removed": "{name} dibuang",
-	"settings.pickRules.title": "Kualiti",
+	"settings.pickRules.title": "Peraturan Kualiti",
 	"settings.pickRules.add": "Tambah set kualiti",
 	"settings.pickRules.yours": "Set kualiti anda",
 	"settings.pickRules.yoursDesc": "Setiap Folder pustaka mempunyai set sendiri; sesuatu tajuk boleh mengatasinya",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Buat salinan",
 	"settings.pickRules.remove": "Buang",
 	"settings.pickRules.where": "Tempat kualiti dipilih",
-	"settings.pickRules.whereFolders": "<a>Folder pustaka</a>: setiap folder mempunyai set kualitinya sendiri, yang diterima oleh setiap tajuk baharu di situ.",
+	"settings.pickRules.whereFolders": "<a>Folder</a>: setiap folder mempunyai set kualitinya sendiri, yang diterima oleh setiap tajuk baharu di situ.",
 	"settings.pickRules.whereDefaults": "<a>Lalai untuk tajuk baharu</a>: peraturan yang diterima oleh filem atau siri baharu.",
 	"settings.pickRules.whereRequests": "<a>Permintaan</a>: peraturan yang diterima oleh permintaan yang diluluskan.",
 	"settings.pickRules.whereLists": "<a>Senarai luar</a>: peraturan yang diterima oleh tajuk daripada sesuatu senarai.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Sepadan dengan {name}, tetapi tidak dengan mana-mana albumnya.",
 	"settings.pickRules.check.noCopies": "Tajuk ini tiada salinan untuk dinilai.",
 	"settings.pickRules.check.hasFile": "Ada fail",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Jenis media",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Saiz lalai",
 	"settings.pickRules.sizesDesc": "Fail terkecil dan terbesar bagi setiap jenis; set kualiti boleh menggunakan sendiri",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Guna had saiz",
+	"settings.pickRules.notYet": "Akan datang dalam versi kemudian. Belum disimpan."
 }

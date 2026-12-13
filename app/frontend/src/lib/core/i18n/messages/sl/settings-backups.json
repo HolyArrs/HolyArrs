@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Ni bilo mogoče shraniti",
 	"settings.backups.made": "Varnostna kopija ustvarjena",
 	"settings.backups.makeFailed": "Varnostne kopije ni bilo mogoče ustvariti",
-	"settings.backups.confirmRemove": "Izbrišem {name}? Tega ni mogoče razveljaviti.",
+	"settings.backups.confirmRemove": "Želite izbrisati {name}? Tega ni mogoče razveljaviti.",
 	"settings.backups.deleted": "Varnostna kopija izbrisana",
 	"settings.backups.deleteFailed": "Varnostne kopije ni bilo mogoče izbrisati",
 	"settings.backups.confirmRestore": "Obnovim {name}? HolyArrs se znova zažene. Spremembe od takrat bodo izgubljene.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Prenese ga lahko samo lastnik; prosi ga za to.",
 	"settings.backups.fingerprint": "Prstni odtis ključa",
 	"settings.backups.downloadKit": "Prenesi komplet ključa",
-	"settings.backups.restoreKey": "Za obnovitev jo preimenuj v holyarrs.key in jo postavi v mapo config"
+	"settings.backups.restoreKey": "Za obnovitev ga preimenujte v holyarrs.key in ga dajte v mapo config"
 }

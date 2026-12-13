@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Saqlash",
 	"settings.schedules.cancel": "Bekor qilish",
 	"settings.schedules.stages": "Bosqichlar",
-	"settings.schedules.stagesNote": "Ularni <a>Qismlar</a> da pauza qiling yoki qayta ishga tushiring.",
+	"settings.schedules.stagesNote": "Ularni <a>Funksiyalar</a> da pauza qiling yoki qayta ishga tushiring.",
 	"settings.schedules.allTime": "Doim",
 	"settings.schedules.skip.nothing": "Qiladigan ish yo‘q",
 	"settings.schedules.skip.plexOff": "O‘chiq: {page} da {setting} ni yoqing",

@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} күйі",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "Индексатор",
+	"settings.sourceDetail.sources": "Индексаторлар",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · басымдық {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Қазір көру",
 	"settings.sourceDetail.glance": "Қысқаша",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Күніне орташа жауап уақыты",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Соңғы шақырулар",
-	"settings.sourceDetail.noRecent": "Әзірге шақыру жоқ. Оны Sources бетінен тексеріңіз.",
+	"settings.sourceDetail.noRecent": "Әзірге шақыру жоқ. Оны Индексаторлар бетінен тексеріңіз.",
 	"settings.sourceDetail.when": "Қашан",
 	"settings.sourceDetail.what": "Не",
 	"settings.sourceDetail.result": "Нәтиже",

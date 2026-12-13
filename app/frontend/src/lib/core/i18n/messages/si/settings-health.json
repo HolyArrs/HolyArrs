@@ -20,7 +20,7 @@
 	"settings.health.days": "දින {n}කට වරක්",
 	"settings.health.lowSpace": "නිදහස් ඉඩ මීට අඩු විට අනතුරු අඟවන්න",
 	"settings.health.lowSpaceHint": "එක් එක් ෆෝල්ඩරයේ තැටියේ පරීක්ෂා කෙරේ",
-	"settings.health.minutes": "පරීක්ෂා කරන්නේ",
+	"settings.health.minutes": "පරීක්ෂා කරන්න සෑම",
 	"settings.health.guard": "අනුපිළිවෙලින් මෙතරම් ධාවන වලින් පසු දැනුම් දෙන්න",
 	"settings.health.guardHint": "එක් වරක ඇතිවන බාධා දැනුම්දීමෙන් වළක්වයි",
 	"settings.health.feed": "නිකුතු feed",

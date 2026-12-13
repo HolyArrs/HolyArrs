@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Само собственикът може да го изтегли; помолете го.",
 	"settings.backups.fingerprint": "Отпечатък на ключа",
 	"settings.backups.downloadKit": "Изтегляне на комплекта с ключове",
-	"settings.backups.restoreKey": "За възстановяване го преименувайте на holyarrs.key и го сложете в папката config",
+	"settings.backups.restoreKey": "За възстановяване го преименувайте на holyarrs.key и го сложете в папката с конфигурацията",
 	"settings.backups.offPlan": "Изключено",
 	"settings.backups.offAbout": "Без автоматични резервни копия, дори преди актуализация. Копията, които правите сами, още работят.",
 	"settings.backups.offKeeps": "Изключено запазва резервните копия, които вече имате."

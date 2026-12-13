@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Guardar",
 	"settings.schedules.cancel": "Cancelar",
 	"settings.schedules.stages": "Etapas",
-	"settings.schedules.stagesNote": "Páusalas o reinícialas en <a>Partes</a>.",
+	"settings.schedules.stagesNote": "Páusalas o reinícialas en <a>Funciones</a>.",
 	"settings.schedules.allTime": "Todo el tiempo",
 	"settings.schedules.skip.nothing": "Nada que hacer",
 	"settings.schedules.skip.plexOff": "Desactivado: activa {setting} en {page}",

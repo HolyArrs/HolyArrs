@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Jabeak soilik deskarga dezake; eskatu berari.",
 	"settings.backups.fingerprint": "Gakoaren hatz-marka",
 	"settings.backups.downloadKit": "Deskargatu gako-kita",
-	"settings.backups.restoreKey": "Leheneratzeko, aldatu izena holyarrs.key-ra eta jarri config karpetan"
+	"settings.backups.restoreKey": "Leheneratzeko, aldatu izena holyarrs.key-ra eta jarri konfigurazio-karpetan"
 }

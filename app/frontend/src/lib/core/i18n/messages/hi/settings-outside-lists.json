@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "उन्हें बंद रखें",
 	"settings.outsideLists.futureHint": "आने वाले सीज़न चुनने पर सिर्फ़ बाद में आने वाले सीज़न अपने-आप डाउनलोड होते हैं।",
 	"settings.outsideLists.laterHint": "बाद में आने वाले सीज़न के साथ क्या हो।",
-	"settings.outsideLists.hours": "हर इतने घंटे में पढ़ें",
+	"settings.outsideLists.hours": "इतनी देर में पढ़ें",
 	"settings.outsideLists.hoursHint": "6 से 168 घंटे। सेव करते ही अभी पढ़ी जाती है।",
 	"settings.outsideLists.keep": "अपने-आप डाउनलोड",
 	"settings.outsideLists.keepShows": "ऊपर चुने गए सीज़न के नए एपिसोड अपने-आप डाउनलोड होते हैं।",

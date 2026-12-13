@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} állapota",
-	"settings.sourceDetail.source": "Forrás",
-	"settings.sourceDetail.sources": "Források",
+	"settings.sourceDetail.source": "Indexelő",
+	"settings.sourceDetail.sources": "Indexelők",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritás: {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Kipróbálás most",
 	"settings.sourceDetail.glance": "Röviden",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Átlagos válaszidő naponta",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Legutóbbi hívások",
-	"settings.sourceDetail.noRecent": "Még nincs hívás. Tesztelje a Forrásoknál.",
+	"settings.sourceDetail.noRecent": "Még nincs hívás. Tesztelje az Indexelőknél.",
 	"settings.sourceDetail.when": "Mikor",
 	"settings.sourceDetail.what": "Mit",
 	"settings.sourceDetail.result": "Eredmény",

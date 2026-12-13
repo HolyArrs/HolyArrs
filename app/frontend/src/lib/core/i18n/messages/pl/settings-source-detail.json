@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Kondycja: {name}",
-	"settings.sourceDetail.source": "Źródło",
-	"settings.sourceDetail.sources": "Źródła",
+	"settings.sourceDetail.source": "Indekser",
+	"settings.sourceDetail.sources": "Indeksery",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · priorytet {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Wypróbuj teraz",
 	"settings.sourceDetail.glance": "W skrócie",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Średni czas odpowiedzi na dzień",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Ostatnie wywołania",
-	"settings.sourceDetail.noRecent": "Brak wywołań. Przetestuj je w Źródłach.",
+	"settings.sourceDetail.noRecent": "Jeszcze brak wywołań. Przetestuj go w Indeksery.",
 	"settings.sourceDetail.when": "Kiedy",
 	"settings.sourceDetail.what": "Co",
 	"settings.sourceDetail.result": "Wynik",

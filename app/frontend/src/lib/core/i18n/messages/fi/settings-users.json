@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Poistettu {word}-palvelimelta, joten poistettu käytöstä täällä",
 	"settings.users.delete": "Poista",
 	"settings.users.deleteName": "Poista {name}",
-	"settings.users.confirmDelete": "Poistetaanko {name}? Hänet kirjataan ulos pysyvästi ja hänen avaimensa poistuvat. Hänen pyyntönsä jäävät, poistettuna henkilönä.",
+	"settings.users.confirmDelete": "Poistetaanko {name}? Hän ei voi enää kirjautua. Hänen pyyntönsä säilyvät. Jos haluat sen sijaan keskeyttää jonkun, poista hänen tilinsä käytöstä.",
 	"settings.users.deleteYes": "Poista henkilö",
 	"settings.users.keep": "Säilytä",
 	"settings.users.deleted": "{name} poistettu",

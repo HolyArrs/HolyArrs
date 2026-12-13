@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Išsaugoti",
 	"settings.schedules.cancel": "Atšaukti",
 	"settings.schedules.stages": "Etapai",
-	"settings.schedules.stagesNote": "Pristabdykite ar paleiskite juos iš naujo skiltyje <a>Dalys</a>.",
+	"settings.schedules.stagesNote": "Pristabdykite ar paleiskite juos iš naujo skiltyje <a>Funkcijos</a>.",
 	"settings.schedules.allTime": "Visą laiką",
 	"settings.schedules.skip.nothing": "Nėra ką veikti",
 	"settings.schedules.skip.plexOff": "Išjungta: įjunkite {setting} skiltyje {page}",

@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} ကို ဖယ်ရှားမလား?",
 	"settings.alerts.removeFailed": "Alert ကို မဖယ်ရှားနိုင်ပါ",
 	"settings.alerts.title": "Alert များ",
-	"settings.alerts.add": "Alert ထည့်ရန်",
+	"settings.alerts.add": "သတိပေးချက် ထည့်ရန်",
 	"settings.alerts.lead": "လူတိုင်းသည် ဤမက်ဆေ့ချ်များကို HolyArrs အတွင်း ၎င်းတို့၏ တောင်းဆိုချက်များ စာမျက်နှာတွင်လည်း ရသည်။ အီးမေးလ်နှင့် Discord အတွက် လူတစ်ဦးစီသည် My account တွင် ၎င်းတို့၏ လိပ်စာ သို့မဟုတ် Discord user ID ကို ထည့်သည်။",
 	"settings.alerts.change": "{name} ကို ပြောင်းရန်",
 	"settings.alerts.name": "အမည်",
@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "ဖွင့်ရန်",
 	"settings.alerts.turnedOn": "{name} ဖွင့်ထားသည်",
 	"settings.alerts.emailLead": "HolyArrs က Alert များကို အီးမေးလ်ဖြင့် ပို့ရန် သုံးသော မေးလ်ဆာဗာများ။",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "နေရာတိုင်းအတွက်"
 }

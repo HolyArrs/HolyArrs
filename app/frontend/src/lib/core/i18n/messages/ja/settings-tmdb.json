@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "ファイル、フォルダーのパス、ファイル名。",
 	"settings.tmdb.never2": "ライブラリの内容: 持っている作品、ダウンロード中のもの、履歴。",
 	"settings.tmdb.never3": "アカウント: ユーザー名、パスワード、サインインのセッション、誰が何をリクエストしたか。",
-	"settings.tmdb.never4": "ダウンローダー、ソース、メディアサーバー、リストのキーとアドレス。",
+	"settings.tmdb.never4": "ダウンローダー、インデクサー、メディアサーバー、リストのキーとアドレス。",
 	"settings.tmdb.modeTitle": "詳細の取得元",
 	"settings.tmdb.modeServer": "HolyArrs サーバー",
 	"settings.tmdb.modeServerAbout": "すべて使えます。検索は当社のサーバーを経由します。",

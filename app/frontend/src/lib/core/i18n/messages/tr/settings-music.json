@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz adresi",
 	"settings.music.optional": "(isteğe bağlı)",
 	"settings.music.mbHint": "Boşsa musicbrainz.org kullanılır; yansılar da olur",
-	"settings.music.cache": "Yanıtları şu kadar sakla",
+	"settings.music.cache": "Yanıtları önbellekte tutma süresi",
 	"settings.music.existing": "Zaten Kütüphanede olan sanatçılar",
 	"settings.music.existingDesc": "Onlara yukarıdaki ayarları ver. Elle seçtiğin albümler ve baskılar olduğu gibi kalır.",
 	"settings.music.existingMonitor": "Bunun eklediği albümleri de iste",

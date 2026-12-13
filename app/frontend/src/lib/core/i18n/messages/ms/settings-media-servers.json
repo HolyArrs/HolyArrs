@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Pelayan Plex anda",
 	"settings.mediaServers.plexAddress": "Alamat untuk digunakan",
 	"settings.mediaServers.plexRelay": "geganti, perlahan",
-	"settings.mediaServers.plexNotLinked": "Pautkan akaun Plex anda dalam Tetapan › Log masuk dan keselamatan untuk memilih daripada pelayan anda.",
+	"settings.mediaServers.plexNotLinked": "Pautkan akaun Plex anda dalam Tetapan › Log Masuk untuk memilih daripada pelayan anda.",
 	"settings.mediaServers.plexUsesSignIn": "Menggunakan log masuk Plex anda, jadi token tidak diperlukan.",
 	"settings.mediaServers.pluginLabel": "Pemalam",
 	"settings.mediaServers.pluginPick": "Pilih pemalam",

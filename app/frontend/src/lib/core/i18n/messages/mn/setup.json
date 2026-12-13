@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Хэрэглэгчийн нэр, нууц үгээ нэмнэ үү.",
 	"setup.folders": "Хавтаснууд",
 	"setup.downloader": "Татагч",
-	"setup.source": "Эх сурвалж",
+	"setup.source": "Индексер",
 	"setup.alertsNeedKeyOne": "Мэдэгдэл: 1-д түлхүүр хэрэгтэй",
 	"setup.alertsNeedKey": "Мэдэгдэл: {n}-д түлхүүр хэрэгтэй",
 	"setup.folderNoAccess": "HolyArrs энэ хавтсыг нээж чадахгүй байна. Эрхүүдийг шалгана уу.",

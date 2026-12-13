@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Allar tegundir",
 	"settings.pickRules.removed": "{name} fjarlægt",
-	"settings.pickRules.title": "Gæði",
+	"settings.pickRules.title": "Gæðareglur",
 	"settings.pickRules.add": "Bæta við gæðasetti",
 	"settings.pickRules.yours": "Gæðasettin þín",
 	"settings.pickRules.yoursDesc": "Hver safnmappa hefur sitt eigið; titill getur sett sitt",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Gera afrit",
 	"settings.pickRules.remove": "Fjarlægja",
 	"settings.pickRules.where": "Hvar gæði eru valin",
-	"settings.pickRules.whereFolders": "<a>Safnmöppur</a>: hver mappa hefur sitt eigið gæðasett, sem allir nýir titlar þar fá.",
-	"settings.pickRules.whereDefaults": "<a>Sjálfgefið fyrir kvikmyndir og þætti</a>: reglurnar sem ný kvikmynd eða þáttur fær.",
-	"settings.pickRules.whereRequests": "<a>Beiðnareglur</a>: reglurnar sem samþykktar beiðnir fá.",
+	"settings.pickRules.whereFolders": "<a>Möppur</a>: hver mappa hefur sitt eigið gæðasett, sem allir nýir titlar þar fá.",
+	"settings.pickRules.whereDefaults": "<a>Sjálfgefið fyrir nýja titla</a>: reglurnar sem ný kvikmynd eða þáttur fær.",
+	"settings.pickRules.whereRequests": "<a>Beiðnir</a>: reglurnar sem samþykktar beiðnir fá.",
 	"settings.pickRules.whereLists": "<a>Ytri listar</a>: reglurnar sem titlar af lista fá.",
 	"settings.pickRules.whereTitle": "Síða titilsins, fyrir þann titil eingöngu",
 	"settings.pickRules.hint": "Afritaðu tilbúið sett til að byrja á þínu eigin",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Passar við {name}, en ekkert af plötum þess.",
 	"settings.pickRules.check.noCopies": "Þessi titill hefur engin afrit til að meta.",
 	"settings.pickRules.check.hasFile": "Er með skrá",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Miðlagerðir",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Sjálfgefnar stærðir",
 	"settings.pickRules.sizesDesc": "Minnsta og stærsta skrá eftir gerð; gæðasett getur notað sitt eigið",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Nota stærðarmörk",
+	"settings.pickRules.notYet": "Kemur í síðari útgáfu. Ekki vistað enn."
 }

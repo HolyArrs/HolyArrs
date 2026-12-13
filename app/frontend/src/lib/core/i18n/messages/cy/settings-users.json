@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "Wedi'i dynnu ar y gweinydd {word}, felly wedi'i ddiffodd yma",
 	"settings.users.delete": "Dileu",
 	"settings.users.deleteName": "Dileu {name}",
-	"settings.users.confirmDelete": "Dileu {name}? Byddan nhw wedi allgofnodi am byth a bydd eu hallweddi'n mynd. Mae eu ceisiadau'n aros, yn dangos fel person wedi'i dynnu.",
+	"settings.users.confirmDelete": "Dileu {name}? Ni allan nhw fewngofnodi mwyach. Mae eu ceisiadau'n aros. I seibio rhywun yn lle hynny, diffoddwch eu cyfrif.",
 	"settings.users.deleteYes": "Dileu person",
 	"settings.users.keep": "Cadw",
 	"settings.users.deleted": "{name} wedi'i ddileu",

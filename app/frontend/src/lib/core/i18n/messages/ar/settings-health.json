@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} أيام",
 	"settings.health.lowSpace": "حذّر عندما تقل المساحة الحرة عن",
 	"settings.health.lowSpaceHint": "يُفحص على قرص كل مجلد",
-	"settings.health.minutes": "افحص كل",
+	"settings.health.minutes": "تحقّق كل",
 	"settings.health.guard": "نبّه بعد هذا العدد من التشغيلات المتتالية",
 	"settings.health.guardHint": "يمنع التنبيه عند الأعطال العابرة",
 	"settings.health.feed": "خلاصة الإصدارات",

@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Non se puido gardar",
 	"settings.backups.made": "Copia feita",
 	"settings.backups.makeFailed": "Non se puido facer a copia",
-	"settings.backups.confirmRemove": "Borrar {name}? Non se pode desfacer.",
+	"settings.backups.confirmRemove": "Eliminar {name}? Non se pode desfacer.",
 	"settings.backups.deleted": "Copia eliminada",
 	"settings.backups.deleteFailed": "Non se puido eliminar a copia",
 	"settings.backups.confirmRestore": "Restaurar {name}? HolyArrs reiníciase. Pérdense os cambios desde entón.",

@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Сақтау",
 	"settings.schedules.cancel": "Бас тарту",
 	"settings.schedules.stages": "Кезеңдер",
-	"settings.schedules.stagesNote": "Оларды <a>Бөліктер</a> ішінде кідіртіңіз немесе қайта іске қосыңыз.",
+	"settings.schedules.stagesNote": "Оларды <a>Мүмкіндіктер</a> ішінде кідіртіңіз немесе қайта іске қосыңыз.",
 	"settings.schedules.allTime": "Үнемі",
 	"settings.schedules.skip.nothing": "Істейтін ештеңе жоқ",
 	"settings.schedules.skip.plexOff": "Өшірулі: {page} бетінде {setting} қосыңыз",

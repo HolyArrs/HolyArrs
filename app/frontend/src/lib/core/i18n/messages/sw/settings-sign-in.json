@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Seva ambayo watu lazima washiriki",
 	"settings.signIn.anyServer": "Seva yoyote",
 	"settings.signIn.typeId": "Andika ID ya seva",
-	"settings.signIn.serverId": "ID ya seva ambayo watu lazima washiriki (hiari)",
+	"settings.signIn.serverId": "Server ID ambayo watu lazima washiriki (si lazima)",
 	"settings.signIn.serverIdHint": "Ni watu walioshirikiwa nayo tu wanaoweza kujiunga",
 	"settings.signIn.serverAddress": "Anwani ya seva ya {app}",
 	"settings.signIn.test": "Jaribu",

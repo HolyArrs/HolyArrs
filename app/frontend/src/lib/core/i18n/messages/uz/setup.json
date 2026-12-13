@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Foydalanuvchi nomi va parolni qo'shing.",
 	"setup.folders": "Papkalar",
 	"setup.downloader": "Yuklovchi",
-	"setup.source": "Manba",
+	"setup.source": "Indekser",
 	"setup.alertsNeedKeyOne": "Ogohlantirishlar: 1 tasiga kalit kerak",
 	"setup.alertsNeedKey": "Ogohlantirishlar: {n} tasiga kalit kerak",
 	"setup.folderNoAccess": "HolyArrs bu papkani ocha olmaydi. Uning ruxsatlarini tekshiring.",

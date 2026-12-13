@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Impilo ye-{name}",
-	"settings.sourceDetail.source": "Umthombo",
-	"settings.sourceDetail.sources": "Imithombo",
+	"settings.sourceDetail.source": "I-Indexer",
+	"settings.sourceDetail.sources": "Ama-Indexer",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · okubalulekile {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Zama manje",
 	"settings.sourceDetail.glance": "Ngokubuka nje",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Isikhathi sokuphendula esimaphakathi ngosuku",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Izingcingo zakamuva",
-	"settings.sourceDetail.noRecent": "Azikho izingcingo okwamanje. Kuhlole kusuka kuMithombo.",
+	"settings.sourceDetail.noRecent": "Azikho izingcingo okwamanje. Yihlole ku-Ama-Indexer.",
 	"settings.sourceDetail.when": "Nini",
 	"settings.sourceDetail.what": "Ini",
 	"settings.sourceDetail.result": "Umphumela",

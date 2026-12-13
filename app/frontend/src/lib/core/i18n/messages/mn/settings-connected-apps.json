@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Jellyseerr эсвэл Ombi зэрэг аппуудыг холбоно уу. Хэн хүсэлт гаргах, зөвшөөрлүүд энд байна:",
+	"settings.requestApps.whoLink": "Хэрэглэгч ба хандалт › Хүсэлтүүд",
+	"settings.requestApps.howTitle": "Хэрхэн холбох вэ",
+	"settings.requestApps.how": "Хүсэлтийн апп дотор HolyArrs-ыг энэ серверийн хаяг болон API түлхүүрээр Sonarr эсвэл Radarr сервер болгон нэмнэ үү. Дараа нь түүний хүсэлтүүд бусадтай адил HolyArrs-д ирнэ.",
+	"settings.requestApps.keyLink": "API түлхүүрийг API түлхүүрүүд хэсгээс авах ›",
+	"settings.downloadApps.intro": "Татах болон индексер аппуудыг Татан авалтууд хэсэгт нэг удаа тохируулна.",
+	"settings.downloadApps.downloaders": "Татагчид",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd болон бусад татах аппууд",
+	"settings.downloadApps.indexers": "Индексерүүд",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett болон HolyArrs-ын хайдаг сайтууд"
 }

@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Удалён на сервере {word}, поэтому отключён здесь",
 	"settings.users.delete": "Удалить",
 	"settings.users.deleteName": "Удалить {name}",
-	"settings.users.confirmDelete": "Удалить {name}? Человек будет навсегда выведен из системы, его ключи удалятся. Его запросы останутся, как от удалённого человека.",
+	"settings.users.confirmDelete": "Удалить {name}? Он больше не сможет войти. Его запросы останутся. Чтобы приостановить, выключите его аккаунт.",
 	"settings.users.deleteYes": "Удалить человека",
 	"settings.users.keep": "Оставить",
 	"settings.users.deleted": "{name} удалён",

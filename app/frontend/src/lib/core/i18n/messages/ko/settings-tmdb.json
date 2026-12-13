@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "파일, 폴더 경로, 파일 이름.",
 	"settings.tmdb.never2": "라이브러리: 보유한 작품, 다운로드 중인 항목, 기록.",
 	"settings.tmdb.never3": "계정: 사용자 이름, 비밀번호, 로그인 세션, 누가 무엇을 요청했는지.",
-	"settings.tmdb.never4": "다운로더, 소스, 미디어 서버, 목록의 키와 주소.",
+	"settings.tmdb.never4": "다운로더, 인덱서, 미디어 서버, 목록의 키와 주소.",
 	"settings.tmdb.modeTitle": "세부 정보 출처",
 	"settings.tmdb.modeServer": "HolyArrs 서버",
 	"settings.tmdb.modeServerAbout": "모든 기능이 작동합니다. 조회는 저희 서버를 거칩니다.",

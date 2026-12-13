@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Pega el token del bot",
 	"settings.alerts.pasteApp": "Pega el token de la app",
 	"settings.alerts.finishTitle": "Termina tus avisos",
-	"settings.alerts.finishLead": "Estos avisos se importaron apagados. Escribe lo que necesita cada uno, envía una prueba y luego enciéndelo.",
+	"settings.alerts.finishLead": "Estos avisos se importaron desactivados. Escribe lo que necesita cada uno, envía una prueba y luego actívalo.",
 	"settings.alerts.turnOn": "Encender",
 	"settings.alerts.turnedOn": "{name} está encendido",
 	"settings.alerts.emailLead": "Los servidores de correo que usa HolyArrs para enviar avisos por email.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Para cada lugar"
 }

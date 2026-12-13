@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Додай ім’я користувача та пароль.",
 	"setup.folders": "Теки",
 	"setup.downloader": "Завантажувач",
-	"setup.source": "Джерело",
+	"setup.source": "Індексатор",
 	"setup.alertsNeedKeyOne": "Сповіщення: 1 потрібен ключ",
 	"setup.alertsNeedKey": "Сповіщення: {n} потрібен ключ",
 	"setup.folderNoAccess": "HolyArrs не може відкрити цю папку. Перевірте її дозволи.",

@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Bawat uri",
 	"settings.pickRules.removed": "Inalis ang {name}",
-	"settings.pickRules.title": "Kalidad",
+	"settings.pickRules.title": "Mga Rule sa Kalidad",
 	"settings.pickRules.add": "Magdagdag ng set ng kalidad",
 	"settings.pickRules.yours": "Mga set mo ng kalidad",
 	"settings.pickRules.yoursDesc": "May sarili ang bawat Library folder; puwedeng palitan ito ng isang title",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Gumawa ng kopya",
 	"settings.pickRules.remove": "Alisin",
 	"settings.pickRules.where": "Saan pinipili ang kalidad",
-	"settings.pickRules.whereFolders": "<a>Mga Library folder</a>: may sariling set ng kalidad ang bawat folder, na makukuha ng bawat bagong title doon.",
-	"settings.pickRules.whereDefaults": "<a>Mga default para sa bagong title</a>: ang mga panuntunang makukuha ng bagong pelikula o show.",
-	"settings.pickRules.whereRequests": "<a>Mga panuntunan sa request</a>: ang mga panuntunang makukuha ng mga aprubadong request.",
+	"settings.pickRules.whereFolders": "<a>Mga Folder</a>: may sariling set ng kalidad ang bawat folder, na makukuha ng bawat bagong title doon.",
+	"settings.pickRules.whereDefaults": "<a>Mga default para sa bagong title</a>: ang mga rule na nakukuha ng bagong pelikula o palabas.",
+	"settings.pickRules.whereRequests": "<a>Mga Request</a>: ang mga rule na nakukuha ng mga naaprubahang request.",
 	"settings.pickRules.whereLists": "<a>Mga Panlabas na listahan</a>: ang mga panuntunang makukuha ng mga title mula sa listahan.",
 	"settings.pickRules.whereTitle": "Ang pahina ng isang title, para sa title na iyon lang",
 	"settings.pickRules.hint": "Kopyahin ang yari nang set para makapagsimula ng sarili mo",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Tumutugma sa {name}, pero sa wala sa mga album nito.",
 	"settings.pickRules.check.noCopies": "Walang kopyang huhusgahan ang title na ito.",
 	"settings.pickRules.check.hasFile": "May file",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Mga uri ng media",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Mga default na laki",
 	"settings.pickRules.sizesDesc": "Pinakamaliit at pinakamalaking file kada uri; puwedeng may sarili ang isang quality set",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Gumamit ng size limit",
+	"settings.pickRules.notYet": "Darating sa susunod na bersyon. Hindi pa naka-save."
 }

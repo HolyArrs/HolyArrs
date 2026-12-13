@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Бұл желіні балалар қолданса, Kid тіркелгісін таңдаңыз. Ол адам жойылса, бәрі қайта кіреді.",
 	"settings.signIn.ownerLine": "Иесі · бәрін өзгерте алады",
 	"settings.signIn.adminLine": "Әкімші · баптауларды өзгерте алады",
-	"settings.signIn.memberLine": "Мүше · атауларды сұрай алады",
+	"settings.signIn.memberLine": "Мүше · туындыларды сұрай алады",
 	"settings.signIn.homeNets": "Үй желілері",
 	"settings.signIn.homeNetsHint": "Әр жолға біреу, мысалы 192.168.1.0/24. 32-ге дейін.",
 	"settings.signIn.linesFixOne": "1 жолды түзету керек",

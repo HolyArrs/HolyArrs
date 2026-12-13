@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "{word} ဆာဗာတွင် ဖယ်ရှားထားသဖြင့် ဤနေရာတွင် ပိတ်ထားသည်",
 	"settings.users.delete": "ဖျက်ရန်",
 	"settings.users.deleteName": "{name} ကို ဖျက်ရန်",
-	"settings.users.confirmDelete": "{name} ကို ဖျက်မလား? ၎င်းတို့ အပြီးထွက်ရပြီး ကီးများ ပျောက်မည်။ တောင်းဆိုမှုများ ကျန်ရစ်ပြီး ဖယ်ရှားထားသူအဖြစ် ပြမည်။",
+	"settings.users.confirmDelete": "{name} ကို ဖျက်မလား? ၎င်းတို့ ထပ်မံ ဝင်ရောက်၍ မရတော့ပါ။ တောင်းဆိုမှုများ ကျန်ရစ်မည်။ ယင်းအစား တစ်ယောက်ကို ခဏရပ်လိုပါက ၎င်းတို့၏ အကောင့်ကို ပိတ်ပါ။",
 	"settings.users.deleteYes": "လူကို ဖျက်ရန်",
 	"settings.users.keep": "ထားရန်",
 	"settings.users.deleted": "{name} ဖျက်ပြီး",

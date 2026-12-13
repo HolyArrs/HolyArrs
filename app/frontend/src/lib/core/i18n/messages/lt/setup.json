@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Įveskite naudotojo vardą ir slaptažodį.",
 	"setup.folders": "Aplankai",
 	"setup.downloader": "Atsisiuntėjas",
-	"setup.source": "Šaltinis",
+	"setup.source": "Indeksuotojas",
 	"setup.alertsNeedKeyOne": "Pranešimai: 1 reikia rakto",
 	"setup.alertsNeedKey": "Pranešimai: {n} reikia rakto",
 	"setup.folderNoAccess": "HolyArrs negali atidaryti šio aplanko. Patikrinkite jo teises.",

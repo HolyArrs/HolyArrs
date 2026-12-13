@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Legg til brukernavn og passord.",
 	"setup.folders": "Mapper",
 	"setup.downloader": "Nedlaster",
-	"setup.source": "Kilde",
+	"setup.source": "Indekserer",
 	"setup.alertsNeedKeyOne": "Varsler: 1 trenger en nøkkel",
 	"setup.alertsNeedKey": "Varsler: {n} trenger en nøkkel",
 	"setup.folderNoAccess": "HolyArrs kan ikke åpne denne mappen. Sjekk tillatelsene.",

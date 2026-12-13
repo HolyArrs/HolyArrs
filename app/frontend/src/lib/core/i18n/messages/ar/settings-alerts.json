@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "الصق رمز البوت",
 	"settings.alerts.pasteApp": "الصق رمز التطبيق",
 	"settings.alerts.finishTitle": "أكمل تنبيهاتك",
-	"settings.alerts.finishLead": "استُوردت هذه التنبيهات متوقفة. اكتب ما يحتاجه كل منها، وأرسل اختبارًا، ثم شغّله.",
+	"settings.alerts.finishLead": "استُوردت هذه التنبيهات معطّلة. اكتب ما يحتاجه كل منها، وأرسل اختبارًا، ثم فعّله.",
 	"settings.alerts.turnOn": "تشغيل",
 	"settings.alerts.turnedOn": "{name} يعمل",
 	"settings.alerts.emailLead": "خوادم البريد التي يستخدمها HolyArrs لإرسال التنبيهات عبر البريد الإلكتروني.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "لكل مكان"
 }

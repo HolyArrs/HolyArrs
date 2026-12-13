@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Vložte token bota",
 	"settings.alerts.pasteApp": "Vložte token aplikace",
 	"settings.alerts.finishTitle": "Dokončete svá Upozornění",
-	"settings.alerts.finishLead": "Tato Upozornění se naimportovala vypnutá. Zadejte, co každé potřebuje, pošlete test a pak ho zapněte.",
+	"settings.alerts.finishLead": "Tato Upozornění byla importována vypnutá. Zadejte, co každé potřebuje, pošlete test a pak ho zapněte.",
 	"settings.alerts.turnOn": "Zapnout",
 	"settings.alerts.turnedOn": "{name} je zapnuté",
 	"settings.alerts.emailLead": "Poštovní servery, přes které HolyArrs posílá Upozornění e-mailem.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Pro každé místo"
 }

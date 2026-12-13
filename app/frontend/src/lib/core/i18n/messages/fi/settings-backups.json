@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Tallennus ei onnistunut",
 	"settings.backups.made": "Varmuuskopio tehty",
 	"settings.backups.makeFailed": "Varmuuskopiota ei voitu tehdä",
-	"settings.backups.confirmRemove": "Poistetaanko {name}? Tätä ei voi perua.",
+	"settings.backups.confirmRemove": "Poistetaanko {name}? Tätä ei voi kumota.",
 	"settings.backups.deleted": "Varmuuskopio poistettu",
 	"settings.backups.deleteFailed": "Varmuuskopiota ei voitu poistaa",
 	"settings.backups.confirmRestore": "Palautetaanko {name}? HolyArrs käynnistyy uudelleen. Sen jälkeen tehdyt muutokset menetetään.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Vain omistaja voi ladata sen; pyydä häntä tekemään se.",
 	"settings.backups.fingerprint": "Avaimen sormenjälki",
 	"settings.backups.downloadKit": "Lataa avainpaketti",
-	"settings.backups.restoreKey": "Palauta nimeämällä se muotoon holyarrs.key ja laittamalla config-kansioon",
+	"settings.backups.restoreKey": "Palauta nimeämällä se holyarrs.key-tiedostoksi ja laittamalla se config-kansioon",
 	"settings.backups.offPlan": "Pois",
 	"settings.backups.offAbout": "Ei automaattisia varmuuskopioita, ei edes ennen päivitystä. Itse tehdyt varmuuskopiot toimivat edelleen.",
 	"settings.backups.offKeeps": "Pois päältä säilyttää jo olevat varmuuskopiot."

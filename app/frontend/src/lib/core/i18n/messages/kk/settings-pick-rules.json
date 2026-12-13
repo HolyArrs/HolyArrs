@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Барлық түрі",
 	"settings.pickRules.removed": "{name} жойылды",
-	"settings.pickRules.title": "Сапа",
+	"settings.pickRules.title": "Сапа ережелері",
 	"settings.pickRules.add": "Сапа жиынын қосу",
 	"settings.pickRules.yours": "Сіздің сапа жиындарыңыз",
 	"settings.pickRules.yoursDesc": "Әр кітапхана қалтасының өз жиыны бар; атау оны ауыстыра алады",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Көшірмесін жасау",
 	"settings.pickRules.remove": "Жою",
 	"settings.pickRules.where": "Сапа қайда таңдалады",
-	"settings.pickRules.whereFolders": "<a>Кітапхана қалталары</a>: әр қалтаның өз сапа жиыны бар, ондағы әр жаңа атау соны алады.",
+	"settings.pickRules.whereFolders": "<a>Қалталар</a>: әр қалтаның өз сапа жиыны бар, ондағы әр жаңа атау соны алады.",
 	"settings.pickRules.whereDefaults": "<a>Жаңа туындылардың әдепкі мәндері</a>: жаңа фильм немесе сериал алатын ережелер.",
-	"settings.pickRules.whereRequests": "<a>Сұраныстар</a>: мақұлданған сұраныстар алатын ережелер.",
+	"settings.pickRules.whereRequests": "<a>Сұраулар</a>: мақұлданған сұраулар алатын ережелер.",
 	"settings.pickRules.whereLists": "<a>Сыртқы тізімдер</a>: тізімнен келген атаулар алатын ережелер.",
 	"settings.pickRules.whereTitle": "Атау беті, тек сол атау үшін",
 	"settings.pickRules.hint": "Өз жиыныңызды бастау үшін дайын жиынның көшірмесін жасаңыз",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} сәйкес келеді, бірақ оның ешбір альбомына емес.",
 	"settings.pickRules.check.noCopies": "Бұл атауда бағалайтын көшірмелер жоқ.",
 	"settings.pickRules.check.hasFile": "Файлы бар",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Медиа түрлері",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Әдепкі өлшемдер",
 	"settings.pickRules.sizesDesc": "Түр бойынша ең кіші және ең үлкен файл; сапа жиынының өз мәндері болуы мүмкін",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Өлшем шектерін қолдану",
+	"settings.pickRules.notYet": "Кейінгі нұсқада келеді. Әзірге сақталмайды."
 }

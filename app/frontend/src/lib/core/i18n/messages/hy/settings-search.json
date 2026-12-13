@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "«Բավականաչափ լավ»-ից ցածր վերնագրերի համար",
 	"settings.search.episodes": "Որոնել նաև բացակայող սերիաները",
 	"settings.search.episodesHint": "Եթեր գնացած սերիաներ; ամբողջ եթերաշրջանը, երբ մի քանիսը բացակայում են",
-	"settings.search.feedMinutes": "Ստուգել Աղբյուրների ալիքները ամեն",
+	"settings.search.feedMinutes": "Ստուգել Ինդեքսերների լրահոսերը ամեն",
 	"settings.search.feedMinutesHint": "10–120; 0-ն անջատում է դրանք",
 	"settings.search.early": "Վաղ և կեղծ թողարկումներ",
 	"settings.search.earlyDesc": "Մերժվում են մինչև ներբեռնումը",

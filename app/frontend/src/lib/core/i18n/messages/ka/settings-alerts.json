@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "ჩართვა",
 	"settings.alerts.turnedOn": "{name} ჩართულია",
 	"settings.alerts.emailLead": "ფოსტის სერვერები, რომლებითაც HolyArrs შეტყობინებებს ელფოსტით აგზავნის.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "ყველა ადგილისთვის"
 }

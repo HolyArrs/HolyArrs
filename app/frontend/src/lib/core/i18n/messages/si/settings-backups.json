@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "එය බාගත හැක්කේ හිමිකරුට පමණි; ඔවුන්ගෙන් ඉල්ලන්න.",
 	"settings.backups.fingerprint": "යතුරු ඇඟිලි සලකුණ",
 	"settings.backups.downloadKit": "යතුරු කට්ටලය බාගන්න",
-	"settings.backups.restoreKey": "ප්‍රතිසාධනයට, එය holyarrs.key ලෙස නම වෙනස් කර config ෆෝල්ඩරයට දමන්න"
+	"settings.backups.restoreKey": "ප්‍රතිසාධනයට, එය holyarrs.key ලෙස නැවත නම් කර config ෆෝල්ඩරයට දමන්න"
 }

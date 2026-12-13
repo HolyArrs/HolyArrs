@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Segurtasuna",
 	"settings.alerts.secNone": "Bat ere ez (posta-zerbitzari lokala soilik)",
 	"settings.alerts.fromAddress": "Igorlearen helbidea",
-	"settings.alerts.mailUser": "Postako erabiltzaile-izena",
+	"settings.alerts.mailUser": "Posta-erabiltzaile izena",
 	"settings.alerts.mailPass": "Postako pasahitza",
 	"settings.alerts.staff": "Langileen helbideak",
 	"settings.alerts.staffHint": "Eskaera berrien berri izaten dute. Eskatzaileek beren mezua jasotzen dute.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Itsatsi bot tokena",
 	"settings.alerts.pasteApp": "Itsatsi aplikazio-tokena",
 	"settings.alerts.finishTitle": "Amaitu zure abisuak",
-	"settings.alerts.finishLead": "Abisu hauek desaktibatuta inportatu dira. Idatzi bakoitzak behar duena, bidali proba bat eta gero aktibatu.",
+	"settings.alerts.finishLead": "Abisu hauek itzalita inportatu dira. Idatzi bakoitzak behar duena, bidali proba bat, eta gero piztu.",
 	"settings.alerts.turnOn": "Aktibatu",
 	"settings.alerts.turnedOn": "Aktibatuta: {name}",
 	"settings.alerts.emailLead": "HolyArrs-ek abisuak posta elektronikoz bidaltzeko erabiltzen dituen posta-zerbitzariak.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Leku bakoitzerako"
 }

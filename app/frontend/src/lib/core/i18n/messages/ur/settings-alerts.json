@@ -58,7 +58,7 @@
 	"settings.alerts.security": "سیکیورٹی",
 	"settings.alerts.secNone": "کوئی نہیں (صرف مقامی میل سرور)",
 	"settings.alerts.fromAddress": "بھیجنے والے کا پتہ",
-	"settings.alerts.mailUser": "میل یوزر نیم",
+	"settings.alerts.mailUser": "میل صارف نام",
 	"settings.alerts.mailPass": "میل پاس ورڈ",
 	"settings.alerts.staff": "عملے کے پتے",
 	"settings.alerts.staffHint": "نئی درخواستوں کی خبر پاتے ہیں۔ درخواست دہندگان کو اپنی ای میل ملتی ہے۔",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "بوٹ ٹوکن پیسٹ کریں",
 	"settings.alerts.pasteApp": "ایپ ٹوکن پیسٹ کریں",
 	"settings.alerts.finishTitle": "اپنے الرٹس مکمل کریں",
-	"settings.alerts.finishLead": "یہ الرٹس بند حالت میں امپورٹ ہوئے ہیں۔ ہر ایک کی ضرورت لکھیں، ٹیسٹ بھیجیں، پھر اسے چالو کریں۔",
+	"settings.alerts.finishLead": "یہ الرٹس آف حالت میں امپورٹ ہوئے۔ ہر ایک کی ضرورت ٹائپ کریں، ٹیسٹ بھیجیں، پھر آن کریں۔",
 	"settings.alerts.turnOn": "چالو کریں",
 	"settings.alerts.turnedOn": "{name} چالو ہے",
 	"settings.alerts.emailLead": "وہ میل سرورز جنہیں HolyArrs ای میل کے ذریعے الرٹس بھیجنے کے لیے استعمال کرتا ہے۔",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "ہر جگہ کے لیے"
 }

@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Nahikoa ona baino beheragoko izenburuentzat",
 	"settings.search.episodes": "Bilatu falta diren atalak ere",
 	"settings.search.episodesHint": "Emandako atalak; denboraldi osoa hainbat falta direnean",
-	"settings.search.feedMinutes": "Egiaztatu iturrien jarioak maiztasun honekin",
+	"settings.search.feedMinutes": "Egiaztatu indexatzaileen jarioak honen maiztasunez",
 	"settings.search.feedMinutesHint": "10–120; 0k desaktibatzen ditu",
 	"settings.search.early": "Argitalpen goiztiar eta faltsuak",
 	"settings.search.earlyDesc": "Deskargatu aurretik ez onartuak",

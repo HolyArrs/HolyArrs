@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Tallenna",
 	"settings.schedules.cancel": "Peruuta",
 	"settings.schedules.stages": "Vaiheet",
-	"settings.schedules.stagesNote": "Keskeytä tai käynnistä ne uudelleen kohdassa <a>Osat</a>.",
+	"settings.schedules.stagesNote": "Keskeytä tai käynnistä ne uudelleen kohdassa <a>Ominaisuudet</a>.",
 	"settings.schedules.allTime": "Koko ajan",
 	"settings.schedules.skip.nothing": "Ei tehtävää",
 	"settings.schedules.skip.plexOff": "Pois päältä: kytke {setting} päälle kohdassa {page}",

@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "توکن ربات را بچسبانید",
 	"settings.alerts.pasteApp": "توکن برنامه را بچسبانید",
 	"settings.alerts.finishTitle": "هشدارهایتان را کامل کنید",
-	"settings.alerts.finishLead": "این هشدارها خاموش درون‌ریزی شدند. آنچه هر کدام لازم دارد را بنویسید، آزمایشی بفرستید و بعد روشنش کنید.",
+	"settings.alerts.finishLead": "این هشدارها خاموش وارد شدند. آنچه هرکدام لازم دارد را بنویس، یک آزمایشی بفرست، سپس روشنش کن.",
 	"settings.alerts.turnOn": "روشن کردن",
 	"settings.alerts.turnedOn": "{name} روشن است",
 	"settings.alerts.emailLead": "سرورهای ایمیلی که HolyArrs برای فرستادن هشدارها با ایمیل استفاده می‌کند.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "برای هر جا"
 }

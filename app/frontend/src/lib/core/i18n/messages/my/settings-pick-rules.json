@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "အမျိုးအစားအားလုံး",
 	"settings.pickRules.removed": "{name} ဖယ်ရှားပြီး",
-	"settings.pickRules.title": "အရည်အသွေး",
+	"settings.pickRules.title": "အရည်အသွေး စည်းမျဉ်းများ",
 	"settings.pickRules.add": "အရည်အသွေးအစု ထည့်ရန်",
 	"settings.pickRules.yours": "သင့်အရည်အသွေးအစုများ",
 	"settings.pickRules.yoursDesc": "Library ဖိုင်တွဲတစ်ခုစီတွင် ကိုယ်ပိုင်ရှိသည်; ခေါင်းစဉ်တစ်ခုက ပြောင်းနိုင်သည်",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "မိတ္တူလုပ်ရန်",
 	"settings.pickRules.remove": "ဖယ်ရှားရန်",
 	"settings.pickRules.where": "အရည်အသွေး ရွေးချယ်သည့်နေရာ",
-	"settings.pickRules.whereFolders": "<a>Library ဖိုင်တွဲများ</a>: ဖိုင်တွဲတစ်ခုစီတွင် ကိုယ်ပိုင်အရည်အသွေးအစုရှိပြီး ထိုနေရာရှိ ခေါင်းစဉ်အသစ်တိုင်း ရသည်။",
+	"settings.pickRules.whereFolders": "<a>ဖိုင်တွဲများ</a>: ဖိုင်တွဲတစ်ခုစီတွင် ကိုယ်ပိုင်အရည်အသွေးအစုရှိပြီး ထိုနေရာရှိ ခေါင်းစဉ်အသစ်တိုင်း ရသည်။",
 	"settings.pickRules.whereDefaults": "<a>ခေါင်းစဉ်အသစ်များအတွက် မူလများ</a>: ရုပ်ရှင် သို့မဟုတ် ရှိုးအသစ် ရသောစည်းမျဉ်းများ။",
 	"settings.pickRules.whereRequests": "<a>တောင်းဆိုမှုများ</a>: အတည်ပြုထားသော တောင်းဆိုမှုများ ရသောစည်းမျဉ်းများ။",
 	"settings.pickRules.whereLists": "<a>ပြင်ပစာရင်းများ</a>: စာရင်းမှ ခေါင်းစဉ်များ ရသောစည်းမျဉ်းများ။",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} နှင့် ကိုက်ညီသော်လည်း ၎င်း၏အယ်လ်ဘမ်တစ်ခုနှင့်မျှ မကိုက်ညီပါ။",
 	"settings.pickRules.check.noCopies": "ဤခေါင်းစဉ်တွင် အကဲဖြတ်ရန် မိတ္တူမရှိပါ။",
 	"settings.pickRules.check.hasFile": "ဖိုင်ရှိသည်",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "မီဒီယာ အမျိုးအစားများ",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "မူလ အရွယ်အစားများ",
 	"settings.pickRules.sizesDesc": "အမျိုးအစားတစ်ခုစီအတွက် အသေးဆုံးနှင့် အကြီးဆုံးဖိုင်; အရည်အသွေးအစုက ကိုယ်ပိုင်ကို သုံးနိုင်သည်",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "အရွယ်အစား ကန့်သတ်ချက် သုံးရန်",
+	"settings.pickRules.notYet": "နောက်ဗားရှင်းတွင် လာမည်။ မသိမ်းရသေးပါ။"
 }

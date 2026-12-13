@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} jours",
 	"settings.health.lowSpace": "Avertir quand l'espace libre est sous",
 	"settings.health.lowSpaceHint": "Vérifié sur le disque de chaque dossier",
-	"settings.health.minutes": "Vérifier chaque",
+	"settings.health.minutes": "Vérifier toutes les",
 	"settings.health.guard": "Alerter après ce nombre d'exécutions de suite",
 	"settings.health.guardHint": "Évite les alertes pour des pépins passagers",
 	"settings.health.feed": "Flux des versions",

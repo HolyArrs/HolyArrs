@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "యూజర్ పేరు, పాస్‌వర్డ్ జోడించండి.",
 	"setup.folders": "ఫోల్డర్‌లు",
 	"setup.downloader": "డౌన్‌లోడర్",
-	"setup.source": "మూలం",
+	"setup.source": "ఇండెక్సర్",
 	"setup.alertsNeedKeyOne": "హెచ్చరికలు: 1కి కీ అవసరం",
 	"setup.alertsNeedKey": "హెచ్చరికలు: {n}కి కీ అవసరం",
 	"setup.folderNoAccess": "HolyArrs ఈ ఫోల్డర్ తెరవలేదు. దాని అనుమతులు తనిఖీ చేయండి.",

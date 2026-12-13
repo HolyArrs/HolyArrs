@@ -44,7 +44,7 @@
 	"settings.schedules.save": "ذخیره",
 	"settings.schedules.cancel": "انصراف",
 	"settings.schedules.stages": "مرحله‌ها",
-	"settings.schedules.stagesNote": "آن‌ها را در <a>بخش‌ها</a> متوقف یا دوباره راه‌اندازی کن.",
+	"settings.schedules.stagesNote": "آن‌ها را در <a>قابلیت‌ها</a> متوقف یا دوباره راه‌اندازی کن.",
 	"settings.schedules.allTime": "همیشه",
 	"settings.schedules.skip.nothing": "کاری برای انجام نیست",
 	"settings.schedules.skip.plexOff": "خاموش: {setting} را در {page} روشن کنید",

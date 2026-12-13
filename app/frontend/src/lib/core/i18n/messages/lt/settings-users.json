@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Pašalintas iš {word} serverio, todėl čia išjungtas",
 	"settings.users.delete": "Ištrinti",
 	"settings.users.deleteName": "Ištrinti {name}",
-	"settings.users.confirmDelete": "Ištrinti {name}? Jis visam laikui atjungiamas, o jo raktai pašalinami. Jo užklausos lieka, rodomos kaip pašalinto asmens.",
+	"settings.users.confirmDelete": "Ištrinti {name}? Jis nebegalės prisijungti. Jo užklausos lieka. Norėdami laikinai sustabdyti, išjunkite jo paskyrą.",
 	"settings.users.deleteYes": "Ištrinti asmenį",
 	"settings.users.keep": "Palikti",
 	"settings.users.deleted": "{name} ištrintas",

@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Vendos fjalëkalimin dhe importo",
 	"settings.move.moveItems": "Të importohen {items}?",
 	"settings.move.from": "Nga {apps}.",
-	"settings.move.undoLaterEmbedded": "Elementet e pauzuara mbeten të pauzuara. Mund ta zhbësh më vonë nga Importet e mëparshme në ekranin tjetër, ose pas konfigurimit te Cilësimet › Importo nga aplikacione të tjera.",
+	"settings.move.undoLaterEmbedded": "Artikujt në pauzë mbeten në pauzë. Mund ta zhbësh më vonë nga Importet e mëparshme në ekranin tjetër, ose pas konfigurimit te Cilësimet › Importo nga aplikacionet e vjetra.",
 	"settings.move.undoLaterPage": "Elementet e pauzuara mbeten të pauzuara. Mund ta zhbësh më vonë nga Importet e mëparshme në këtë faqe.",
 	"settings.move.undoId": "Të zhbëhet importi {id}?",
 	"settings.move.undoQuestion": "Të zhbëhet ky import?",

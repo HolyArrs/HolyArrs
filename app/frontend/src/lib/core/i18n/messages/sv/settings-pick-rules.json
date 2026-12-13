@@ -14,8 +14,8 @@
 	"settings.pickRules.copy": "Gör en kopia",
 	"settings.pickRules.remove": "Ta bort",
 	"settings.pickRules.where": "Var kvalitet väljs",
-	"settings.pickRules.whereFolders": "<a>Biblioteksmappar</a>: varje mapp har sin egen kvalitetsuppsättning, som varje ny titel där får.",
-	"settings.pickRules.whereDefaults": "<a>Standard för nya titlar</a>: reglerna en ny film eller serie får.",
+	"settings.pickRules.whereFolders": "<a>Mappar</a>: varje mapp har sin egen kvalitetsuppsättning, som varje ny titel där får.",
+	"settings.pickRules.whereDefaults": "<a>Standardvärden för nya titlar</a>: reglerna en ny film eller serie får.",
 	"settings.pickRules.whereRequests": "<a>Förfrågningar</a>: reglerna godkända förfrågningar får.",
 	"settings.pickRules.whereLists": "<a>Externa listor</a>: reglerna titlar från en lista får.",
 	"settings.pickRules.whereTitle": "En titels sida, bara för den titeln",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Passar {name}, men inget av dess album.",
 	"settings.pickRules.check.noCopies": "Den här titeln har inga kopior att bedöma.",
 	"settings.pickRules.check.hasFile": "Har en fil",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Mediatyper",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Standardstorlekar",
 	"settings.pickRules.sizesDesc": "Minsta och största fil per typ; en kvalitetsuppsättning kan ha egna",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Använd storleksgränser",
+	"settings.pickRules.notYet": "Kommer i en senare version. Sparas inte än."
 }

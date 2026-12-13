@@ -14,7 +14,7 @@
 	"settings.ai.shownOnce": "{name}: yalnız bir dəfə göstərilir. İtirsəniz, yenisini yaradın.",
 	"settings.ai.copy": "Kopyala",
 	"settings.ai.close": "Bağla",
-	"settings.ai.title": "AI tətbiqləri",
+	"settings.ai.title": "Sİ tətbiqləri",
 	"settings.ai.intro": "Claude, ChatGPT və ya Cursor kimi AI tətbiqləri kitabxananızı, təqviminizi və yükləmələrinizi yoxlaya, sizin üçün başlıq istəyə bilər. Onlar yalnız icazə verdiyinizi edir və etdikləri hər sorğu History bölməsində görünür.",
 	"settings.ai.letConnect": "AI tətbiqlərinin qoşulmasına icazə ver",
 	"settings.ai.ownerOnly": "Bunu yalnız sahib aça və ya söndürə bilər.",

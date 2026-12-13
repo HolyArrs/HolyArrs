@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "ಬಾಟ್ ಟೋಕನ್ ಅಂಟಿಸಿ",
 	"settings.alerts.pasteApp": "ಆ್ಯಪ್ ಟೋಕನ್ ಅಂಟಿಸಿ",
 	"settings.alerts.finishTitle": "ನಿಮ್ಮ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಪೂರ್ಣಗೊಳಿಸಿ",
-	"settings.alerts.finishLead": "ಈ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಆಫ್ ಸ್ಥಿತಿಯಲ್ಲಿ ಆಮದು ಮಾಡಲಾಗಿದೆ. ಪ್ರತಿಯೊಂದಕ್ಕೆ ಬೇಕಾದುದನ್ನು ಟೈಪ್ ಮಾಡಿ, ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿ, ನಂತರ ಆನ್ ಮಾಡಿ.",
+	"settings.alerts.finishLead": "ಈ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಆಫ್ ಆಗಿ ಆಮದು ಮಾಡಲಾಗಿದೆ. ಪ್ರತಿಯೊಂದಕ್ಕೆ ಬೇಕಾದುದನ್ನು ಟೈಪ್ ಮಾಡಿ, ಪರೀಕ್ಷೆ ಕಳುಹಿಸಿ, ನಂತರ ಆನ್ ಮಾಡಿ.",
 	"settings.alerts.turnOn": "ಆನ್ ಮಾಡಿ",
 	"settings.alerts.turnedOn": "{name} ಆನ್ ಆಗಿದೆ",
 	"settings.alerts.emailLead": "ಇಮೇಲ್ ಮೂಲಕ ಎಚ್ಚರಿಕೆಗಳನ್ನು ಕಳುಹಿಸಲು HolyArrs ಬಳಸುವ ಮೇಲ್ ಸರ್ವರ್‌ಗಳು.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "ಪ್ರತಿ ಸ್ಥಳಕ್ಕೂ"
 }

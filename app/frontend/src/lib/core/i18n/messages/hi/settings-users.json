@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "{word} सर्वर से हटाया गया, इसलिए यहाँ बंद किया गया",
 	"settings.users.delete": "हटाएँ",
 	"settings.users.deleteName": "{name} को हटाएँ",
-	"settings.users.confirmDelete": "{name} को हटाएँ? वे हमेशा के लिए साइन आउट होंगे और उनकी कुंजियाँ हट जाएँगी। उनके अनुरोध बने रहेंगे, हटाए गए व्यक्ति के रूप में।",
+	"settings.users.confirmDelete": "{name} को हटाएँ? वे अब साइन इन नहीं कर पाएँगे। उनकी रिक्वेस्ट बनी रहेंगी। किसी को रोकने के लिए, उनका अकाउंट बंद करें।",
 	"settings.users.deleteYes": "व्यक्ति को हटाएँ",
 	"settings.users.keep": "रखें",
 	"settings.users.deleted": "{name} हटाया गया",

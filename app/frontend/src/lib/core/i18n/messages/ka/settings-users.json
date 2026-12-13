@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "წაიშალა {word} სერვერზე, ამიტომ აქ გამოირთო",
 	"settings.users.delete": "წაშლა",
 	"settings.users.deleteName": "{name}-ის წაშლა",
-	"settings.users.confirmDelete": "წავშალოთ {name}? სამუდამოდ გამოვა და მისი გასაღებები წაიშლება. მოთხოვნები დარჩება, როგორც წაშლილი ადამიანის.",
+	"settings.users.confirmDelete": "წავშალოთ {name}? ის ვეღარ შევა. მისი მოთხოვნები დარჩება. სანაცვლოდ დროებით შესაჩერებლად გამორთეთ მისი ანგარიში.",
 	"settings.users.deleteYes": "ადამიანის წაშლა",
 	"settings.users.keep": "დატოვება",
 	"settings.users.deleted": "{name} წაიშალა",

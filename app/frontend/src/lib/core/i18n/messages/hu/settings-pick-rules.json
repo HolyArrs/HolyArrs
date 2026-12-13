@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Minden típus",
 	"settings.pickRules.removed": "{name} eltávolítva",
-	"settings.pickRules.title": "Minőség",
+	"settings.pickRules.title": "Minőségi szabályok",
 	"settings.pickRules.add": "Minőségi készlet hozzáadása",
 	"settings.pickRules.yours": "Az Ön minőségi készletei",
 	"settings.pickRules.yoursDesc": "Minden Médiatár-mappának saját van; egy cím felülírhatja",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Másolat készítése",
 	"settings.pickRules.remove": "Eltávolítás",
 	"settings.pickRules.where": "Hol választható a minőség",
-	"settings.pickRules.whereFolders": "<a>Médiatár-mappák</a>: minden mappának saját minőségi készlete van, amelyet minden ottani új cím megkap.",
-	"settings.pickRules.whereDefaults": "<a>Film- és sorozat-alapértékek</a>: a szabályok, amelyeket egy új film vagy sorozat kap.",
-	"settings.pickRules.whereRequests": "<a>Kérési szabályok</a>: a szabályok, amelyeket a jóváhagyott kérések kapnak.",
+	"settings.pickRules.whereFolders": "<a>Mappák</a>: minden mappának saját minőségi készlete van, amelyet minden ottani új cím megkap.",
+	"settings.pickRules.whereDefaults": "<a>Új címek alapértékei</a>: a szabályok, amelyeket egy új film vagy sorozat kap.",
+	"settings.pickRules.whereRequests": "<a>Kérések</a>: a szabályok, amelyeket a jóváhagyott kérések kapnak.",
 	"settings.pickRules.whereLists": "<a>Külső listák</a>: a szabályok, amelyeket a listáról érkező címek kapnak.",
 	"settings.pickRules.whereTitle": "A cím oldala, csak annak a címnek",
 	"settings.pickRules.hint": "Másoljon egy kész készletet, hogy saját készletet indítson",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Egyezik: {name}, de egyik albumával sem.",
 	"settings.pickRules.check.noCopies": "Ennek a címnek nincs értékelhető példánya.",
 	"settings.pickRules.check.hasFile": "Van fájlja",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Médiatípusok",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Alapértelmezett méretek",
 	"settings.pickRules.sizesDesc": "Legkisebb és legnagyobb fájl típusonként; egy minőségi készlet sajátot használhat",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Méretkorlátok használata",
+	"settings.pickRules.notYet": "Egy későbbi verzióban érkezik. Még nem mentődik."
 }

@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nýjar þáttaraðir",
 	"shows.versions.newSeasonsGo": "Sækja þætti sem vantar",
 	"shows.versions.newSeasonsSearching": "Leitar að þáttum sem vantar í {name}",
-	"shows.versions.newSeasonsNoFolder": "Bættu fyrst við annarri þáttamöppu sem HolyArrs má skrifa í (Stillingar › Safnmöppur).",
+	"shows.versions.newSeasonsNoFolder": "Bættu fyrst við annarri þáttamöppu sem HolyArrs má skrifa í (Stillingar › Söfn).",
 	"shows.sheet.noSubs": "Engir skjátextar",
 	"shows.sheet.default": "Sjálfgefið",
 	"shows.sheet.noneSet": "{head} · ekkert stillt",

@@ -44,7 +44,7 @@
 	"settings.schedules.save": "រក្សាទុក",
 	"settings.schedules.cancel": "បោះបង់",
 	"settings.schedules.stages": "ដំណាក់កាល",
-	"settings.schedules.stagesNote": "ផ្អាក ឬចាប់ផ្តើមពួកវាឡើងវិញក្នុង <a>ផ្នែក</a>។",
+	"settings.schedules.stagesNote": "ផ្អាក ឬចាប់ផ្តើមពួកវាឡើងវិញក្នុង <a>មុខងារ</a>។",
 	"settings.schedules.allTime": "គ្រប់ពេល",
 	"settings.schedules.skip.nothing": "គ្មានអ្វីត្រូវធ្វើ",
 	"settings.schedules.skip.plexOff": "បិទ៖ បើក {setting} ក្នុង {page}",

@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Vos fichiers, chemins de dossiers ou noms de fichiers.",
 	"settings.tmdb.never2": "Votre bibliothèque : quels titres vous avez, ce qui se télécharge, votre historique.",
 	"settings.tmdb.never3": "Comptes : noms d'utilisateur, mots de passe, sessions de connexion, qui a demandé quoi.",
-	"settings.tmdb.never4": "Les clés et adresses de vos Téléchargeurs, Sources, serveurs multimédias et listes.",
+	"settings.tmdb.never4": "Les clés et adresses de vos téléchargeurs, indexeurs, serveurs multimédias et listes.",
 	"settings.tmdb.modeTitle": "D'où viennent les détails",
 	"settings.tmdb.modeServer": "Serveur HolyArrs",
 	"settings.tmdb.modeServerAbout": "Tout fonctionne. Les recherches passent par notre serveur.",

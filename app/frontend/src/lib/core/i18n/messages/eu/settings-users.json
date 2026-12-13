@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "{word} zerbitzarian kendua, beraz hemen desaktibatuta",
 	"settings.users.delete": "Ezabatu",
 	"settings.users.deleteName": "Ezabatu {name}",
-	"settings.users.confirmDelete": "Ezabatu {name}? Saioa betiko amaitzen zaio eta bere gakoak kentzen dira. Bere eskaerak geratzen dira, kendutako pertsona gisa erakutsita.",
+	"settings.users.confirmDelete": "{name} ezabatu? Ezin izango du saioa hasi berriro. Bere eskaerak geratzen dira. Norbait pausatzeko, itzali bere kontua.",
 	"settings.users.deleteYes": "Ezabatu pertsona",
 	"settings.users.keep": "Mantendu",
 	"settings.users.deleted": "Ezabatuta: {name}",

@@ -14,7 +14,7 @@
 	"settings.ai.shownOnce": "{name} : elle n'est affichée qu'une fois. Si vous la perdez, créez-en une nouvelle.",
 	"settings.ai.copy": "Copier",
 	"settings.ai.close": "Fermer",
-	"settings.ai.title": "Applications d'IA",
+	"settings.ai.title": "Applis IA",
 	"settings.ai.intro": "Les applications d'IA comme Claude, ChatGPT ou Cursor peuvent consulter votre bibliothèque, votre calendrier et vos téléchargements, et demander des titres pour vous. Elles ne peuvent faire que ce que vous autorisez, et chaque requête qu'elles font apparaît dans l'Historique.",
 	"settings.ai.letConnect": "Autoriser les applications d'IA à se connecter",
 	"settings.ai.ownerOnly": "Seul le propriétaire peut activer ou désactiver ceci.",

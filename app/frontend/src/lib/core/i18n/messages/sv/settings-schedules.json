@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Spara",
 	"settings.schedules.cancel": "Avbryt",
 	"settings.schedules.stages": "Steg",
-	"settings.schedules.stagesNote": "Pausa eller starta om dem under <a>Delar</a>.",
+	"settings.schedules.stagesNote": "Pausa eller starta om dem under <a>Funktioner</a>.",
 	"settings.schedules.allTime": "Hela tiden",
 	"settings.schedules.skip.nothing": "Inget att göra",
 	"settings.schedules.skip.plexOff": "Av: slå på {setting} i {page}",

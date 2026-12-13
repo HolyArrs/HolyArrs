@@ -35,7 +35,7 @@
 	"settings.outsideLists.laterHint": "Mitä tapahtuu myöhemmin ilmestyvälle kaudelle.",
 	"settings.outsideLists.hours": "Lue joka",
 	"settings.outsideLists.hoursHint": "6–168 tuntia. Tallentaminen lukee sen nyt.",
-	"settings.outsideLists.keep": "Lataa automaattisesti",
+	"settings.outsideLists.keep": "Automaattinen lataus",
 	"settings.outsideLists.keepShows": "Yllä valittujen kausien uudet jaksot latautuvat itsestään.",
 	"settings.outsideLists.keepMovies": "Lisättyjä elokuvia etsitään, ja myöhemmin parempaa kopiota.",
 	"settings.outsideLists.search": "Hae lisättäessä",

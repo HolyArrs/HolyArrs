@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "只有擁有者可以下載，請聯絡擁有者。",
 	"settings.backups.fingerprint": "金鑰指紋",
 	"settings.backups.downloadKit": "下載金鑰包",
-	"settings.backups.restoreKey": "要還原，請將其改名為 holyarrs.key 並放入 config 資料夾",
+	"settings.backups.restoreKey": "要還原，請將其重新命名為 holyarrs.key 並放入設定資料夾",
 	"settings.backups.offPlan": "關閉",
 	"settings.backups.offAbout": "不進行自動備份，更新前也不備份。手動備份仍然可用。",
 	"settings.backups.offKeeps": "關閉會保留你現有的備份。"

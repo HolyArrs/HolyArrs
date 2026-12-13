@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "පරිශීලක නාමය සහ මුරපදය එක් කරන්න.",
 	"setup.folders": "ෆෝල්ඩර",
 	"setup.downloader": "බාගන්නා",
-	"setup.source": "මූලාශ්‍රය",
+	"setup.source": "ඉන්ඩෙක්සර්",
 	"setup.alertsNeedKeyOne": "දැනුම්දීම්: 1 කට යතුරක් අවශ්‍යයි",
 	"setup.alertsNeedKey": "දැනුම්දීම්: {n} කට යතුරක් අවශ්‍යයි",
 	"setup.folderNoAccess": "HolyArrs ට මෙම ෆෝල්ඩරය විවෘත කළ නොහැක. එහි අවසර බලන්න.",

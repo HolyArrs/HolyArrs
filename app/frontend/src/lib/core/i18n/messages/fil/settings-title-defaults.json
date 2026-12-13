@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Na-save ang mga default ng pelikula at show",
-	"settings.titleDefaults.title": "Mga default ng pelikula at show",
-	"settings.titleDefaults.titleReadOnly": "Mga default ng pelikula at show, basahin lang",
+	"settings.titleDefaults.saved": "Na-save ang mga default ng pelikula at palabas",
+	"settings.titleDefaults.title": "Mga default ng pelikula at palabas",
+	"settings.titleDefaults.titleReadOnly": "Mga default ng pelikula at palabas, read only",
 	"settings.titleDefaults.readOnly": "Kailangan ng pahintulot sa mga setting para baguhin ito.",
 	"settings.titleDefaults.movies": "Mga Pelikula",
 	"settings.titleDefaults.folder": "Library folder",

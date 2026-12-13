@@ -7,5 +7,5 @@
 	"settings.home.noMatch": "一致する設定がありません",
 	"settings.home.noMatchText": "フォルダー、キー、パスワードなど、別の言葉でお試しください。",
 	"settings.home.clear": "検索をクリア",
-	"settings.home.statusLogs": "Status › Logs (outside Settings)"
+	"settings.home.statusLogs": "ステータス › ログ (設定の外)"
 }

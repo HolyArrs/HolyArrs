@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Stanje {name}",
-	"settings.sourceDetail.source": "Vir",
-	"settings.sourceDetail.sources": "Viri",
+	"settings.sourceDetail.source": "Indekser",
+	"settings.sourceDetail.sources": "Indekserji",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prednost {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Poskusi zdaj",
 	"settings.sourceDetail.glance": "Na hitro",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Povprečni odzivni čas na dan",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nedavni klici",
-	"settings.sourceDetail.noRecent": "Še ni klicev. Preizkusi ga v Virih.",
+	"settings.sourceDetail.noRecent": "Še ni klicev. Preizkusite ga v Indekserjih.",
 	"settings.sourceDetail.when": "Kdaj",
 	"settings.sourceDetail.what": "Kaj",
 	"settings.sourceDetail.result": "Rezultat",

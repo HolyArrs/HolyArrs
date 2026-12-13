@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Impossible d'enregistrer",
 	"settings.backups.made": "Sauvegarde créée",
 	"settings.backups.makeFailed": "Impossible de créer la sauvegarde",
-	"settings.backups.confirmRemove": "Supprimer {name}? C'est irréversible.",
+	"settings.backups.confirmRemove": "Supprimer {name} ? C'est irréversible.",
 	"settings.backups.deleted": "Sauvegarde supprimée",
 	"settings.backups.deleteFailed": "Impossible de supprimer la sauvegarde",
 	"settings.backups.confirmRestore": "Restaurer {name}? HolyArrs redémarre. Les changements faits depuis seront perdus.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Seul le propriétaire peut la télécharger; demandez-lui.",
 	"settings.backups.fingerprint": "Empreinte de la clé",
 	"settings.backups.downloadKit": "Télécharger la trousse de clé",
-	"settings.backups.restoreKey": "Pour restaurer, renommez-le en holyarrs.key et placez-le dans le dossier config"
+	"settings.backups.restoreKey": "Pour restaurer, renommez-le en holyarrs.key et placez-le dans le dossier de configuration"
 }

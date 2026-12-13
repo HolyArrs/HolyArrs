@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Bættu við notandanafni og lykilorði.",
 	"setup.folders": "Möppur",
 	"setup.downloader": "Niðurhalari",
-	"setup.source": "Heimild",
+	"setup.source": "Indexer",
 	"setup.alertsNeedKeyOne": "Tilkynningar: 1 vantar lykil",
 	"setup.alertsNeedKey": "Tilkynningar: {n} vantar lykil",
 	"setup.folderNoAccess": "HolyArrs getur ekki opnað þessa möppu. Athugaðu heimildir hennar.",

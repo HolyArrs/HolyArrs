@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} आरोग्य",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "इंडेक्सर",
+	"settings.sourceDetail.sources": "इंडेक्सर",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · प्राधान्य {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "आता प्रयत्न करा",
 	"settings.sourceDetail.glance": "एका नजरेत",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "दररोजचा सरासरी प्रतिसाद वेळ",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "अलीकडील कॉल्स",
-	"settings.sourceDetail.noRecent": "अजून कॉल्स नाहीत. Sources मधून चाचणी करा.",
+	"settings.sourceDetail.noRecent": "अजून कॉल्स नाहीत. इंडेक्सर मधून चाचणी करा.",
 	"settings.sourceDetail.when": "केव्हा",
 	"settings.sourceDetail.what": "काय",
 	"settings.sourceDetail.result": "निकाल",

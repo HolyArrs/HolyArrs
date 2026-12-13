@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex-ønskelister",
 	"settings.requests.plexDesc": "Titler på Plex-ønskelisten din blir til forespørsler",
 	"settings.requests.plexOn": "Be om fra Plex-ønskelister",
-	"settings.requests.plexOnHint": "Hver person slår det på i Min konto. Grensene deres gjelder.",
+	"settings.requests.plexOnHint": "Hver person slår det på i Konto. Grensene deres gjelder.",
 	"settings.requests.plexEveryone": "Slå på for alle som logger inn med Plex",
 	"settings.requests.plexEveryoneHint": "Alle kan slå det av for seg selv i Min konto.",
 	"settings.requests.plexFriends": "Ta med Plex-venner",

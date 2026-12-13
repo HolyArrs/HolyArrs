@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Sécurité",
 	"settings.alerts.secNone": "Aucune (serveur de courriel local seulement)",
 	"settings.alerts.fromAddress": "Adresse d'envoi",
-	"settings.alerts.mailUser": "Nom d'utilisateur du courriel",
+	"settings.alerts.mailUser": "Nom d'utilisateur de messagerie",
 	"settings.alerts.mailPass": "Mot de passe du courriel",
 	"settings.alerts.staff": "Adresses du personnel",
 	"settings.alerts.staffHint": "Sont avisées des nouvelles demandes. Les demandeurs reçoivent leur propre courriel.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Collez le jeton du bot",
 	"settings.alerts.pasteApp": "Collez le jeton de l'appli",
 	"settings.alerts.finishTitle": "Terminez vos alertes",
-	"settings.alerts.finishLead": "Ces alertes ont été importées désactivées. Entrez ce dont chacune a besoin, envoyez un test, puis activez-la.",
+	"settings.alerts.finishLead": "Ces alertes ont été importées désactivées. Saisissez ce qu'il manque à chacune, envoyez un test, puis activez-la.",
 	"settings.alerts.turnOn": "Activer",
 	"settings.alerts.turnedOn": "{name} est activé",
 	"settings.alerts.emailLead": "Les serveurs de courriel qu'HolyArrs utilise pour envoyer les alertes par courriel.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Pour chaque destination"
 }

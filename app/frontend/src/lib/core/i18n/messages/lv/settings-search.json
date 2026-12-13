@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Nosaukumiem zem Pietiekami labs",
 	"settings.search.episodes": "Meklēt arī trūkstošās epizodes",
 	"settings.search.episodesHint": "Pārraidītās epizodes; visa sezona, ja trūkst vairākas",
-	"settings.search.feedMinutes": "Pārbaudīt Avotu plūsmas ik pēc",
+	"settings.search.feedMinutes": "Pārbaudīt indeksētāju plūsmas ik pēc",
 	"settings.search.feedMinutesHint": "10–120; 0 tās izslēdz",
 	"settings.search.early": "Pāragri un viltoti Izlaidumi",
 	"settings.search.earlyDesc": "Noraidīti, pirms tie lejupielādējas",

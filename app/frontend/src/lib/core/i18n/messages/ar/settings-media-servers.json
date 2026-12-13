@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "خوادم Plex الخاصة بك",
 	"settings.mediaServers.plexAddress": "العنوان المستخدم",
 	"settings.mediaServers.plexRelay": "ترحيل، بطيء",
-	"settings.mediaServers.plexNotLinked": "اربط حساب Plex في الإعدادات › تسجيل الدخول والأمان لتختار من خوادمك.",
+	"settings.mediaServers.plexNotLinked": "اربط حساب Plex في الإعدادات › تسجيل الدخول لتختار من خوادمك.",
 	"settings.mediaServers.plexUsesSignIn": "يستخدم تسجيل دخولك إلى Plex، فلا حاجة إلى رمز.",
 	"settings.mediaServers.pluginLabel": "الإضافة",
 	"settings.mediaServers.pluginPick": "اختر إضافة",

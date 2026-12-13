@@ -14,8 +14,8 @@
 	"settings.pickRules.copy": "کاپی بنائیں",
 	"settings.pickRules.remove": "ہٹائیں",
 	"settings.pickRules.where": "معیار کہاں چنا جاتا ہے",
-	"settings.pickRules.whereFolders": "<a>لائبریری فولڈر</a>: ہر فولڈر کا اپنا معیار سیٹ ہے، جو وہاں ہر نئے عنوان کو ملتا ہے۔",
-	"settings.pickRules.whereDefaults": "<a>نئے ٹائٹلز کی طے شدہ ترتیبات</a>: نئی فلم یا شو کو ملنے والے اصول۔",
+	"settings.pickRules.whereFolders": "<a>فولڈرز</a>: ہر فولڈر کا اپنا معیار سیٹ ہے، جو وہاں ہر نئے عنوان کو ملتا ہے۔",
+	"settings.pickRules.whereDefaults": "<a>نئے ٹائٹلز کے لیے طے شدہ</a>: نئی فلم یا شو کو ملنے والے اصول۔",
 	"settings.pickRules.whereRequests": "<a>درخواستیں</a>: منظور شدہ درخواستوں کو ملنے والے اصول۔",
 	"settings.pickRules.whereLists": "<a>بیرونی فہرستیں</a>: فہرست کے عنوانات کو ملنے والے اصول۔",
 	"settings.pickRules.whereTitle": "عنوان کا صفحہ، صرف اسی عنوان کے لیے",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} سے ملتا ہے، لیکن اس کے کسی البم سے نہیں۔",
 	"settings.pickRules.check.noCopies": "اس عنوان کی پرکھنے کو کوئی کاپی نہیں۔",
 	"settings.pickRules.check.hasFile": "فائل موجود ہے",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "میڈیا کی اقسام",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "طے شدہ سائز",
 	"settings.pickRules.sizesDesc": "ہر قسم کے لیے سب سے چھوٹی اور بڑی فائل؛ کوالٹی سیٹ اپنی حد رکھ سکتا ہے",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "سائز کی حدود استعمال کریں",
+	"settings.pickRules.notYet": "بعد کے ورژن میں آ رہا ہے۔ ابھی محفوظ نہیں۔"
 }

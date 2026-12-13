@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Uklonjen na poslužitelju {word}, pa je ovdje isključen",
 	"settings.users.delete": "Izbriši",
 	"settings.users.deleteName": "Izbriši {name}",
-	"settings.users.confirmDelete": "Izbrisati {name}? Trajno se odjavljuje i ključevi nestaju. Zahtjevi ostaju, prikazani kao uklonjena osoba.",
+	"settings.users.confirmDelete": "Izbrisati {name}? Više se ne može prijaviti. Zahtjevi ostaju. Da nekoga radije pauziraš, isključi mu račun.",
 	"settings.users.deleteYes": "Izbriši osobu",
 	"settings.users.keep": "Zadrži",
 	"settings.users.deleted": "{name} izbrisan",

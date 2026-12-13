@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "বন্ধ রাখুন",
 	"settings.outsideLists.futureHint": "ভবিষ্যৎ সিজন শুধু পরে আসা সিজনগুলো অটো-ডাউনলোড করে।",
 	"settings.outsideLists.laterHint": "পরে আসা সিজনের কী হবে।",
-	"settings.outsideLists.hours": "পড়ুন প্রতি",
+	"settings.outsideLists.hours": "প্রতি এত সময়ে পড়ুন",
 	"settings.outsideLists.hoursHint": "৬ থেকে ১৬৮ ঘণ্টা। সেভ করলে এখনই পড়া হয়।",
 	"settings.outsideLists.keep": "অটো-ডাউনলোড",
 	"settings.outsideLists.keepShows": "ওপরে বাছা সিজনগুলোর নতুন এপিসোড নিজে থেকে ডাউনলোড হয়।",

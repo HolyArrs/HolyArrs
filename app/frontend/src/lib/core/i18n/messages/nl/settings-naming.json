@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "Zet de map van elke film in een map van het eerste genre, zoals Drama/Heat (1995). Nieuwe films en hernoemingen volgen dit.",
 	"settings.naming.groupFlatNote": "Films in een map die ze als bestanden houdt, worden nooit gegroepeerd.",
 	"settings.naming.groupByLetter": "Groeperen op beginletter",
-	"settings.naming.groupByLetterHint": "Zet de map van elke film in een map met zijn beginletter, zoals H/Heat (1995). Nieuwe films en hernoemingen volgen dit.",
+	"settings.naming.groupByLetterHint": "Zet de map van elke film en serie in een map met zijn beginletter, zoals H/Heat (1995). Nieuwe titels en hernoemingen volgen dit.",
 	"settings.naming.keepArticles": "The, A en An in de letter houden",
 	"settings.naming.keepArticlesHint": "Gebruikt de eerste letter van de naam zoals geschreven: T voor The Matrix, niet M. Voor films en series. Bestaande mappen verhuizen alleen bij hernoemen.",
 	"settings.naming.showGroupByLetterHint": "Zet de map van elke nieuwe serie in een map met zijn beginletter, zoals O/The Office (2005).",

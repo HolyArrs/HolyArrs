@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Додајте корисничко име и лозинка.",
 	"setup.folders": "Папки",
 	"setup.downloader": "Преземач",
-	"setup.source": "Извор",
+	"setup.source": "Индексер",
 	"setup.alertsNeedKeyOne": "Известувања: на 1 му треба клуч",
 	"setup.alertsNeedKey": "Известувања: на {n} им треба клуч",
 	"setup.folderNoAccess": "HolyArrs не може да ја отвори оваа папка. Проверете ги дозволите.",

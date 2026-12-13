@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Dodaj nazwę użytkownika i hasło.",
 	"setup.folders": "Foldery",
 	"setup.downloader": "Downloader",
-	"setup.source": "Źródło",
+	"setup.source": "Indekser",
 	"setup.alertsNeedKeyOne": "Powiadomienia: 1 potrzebuje klucza",
 	"setup.alertsNeedKey": "Powiadomienia: {n} potrzebuje klucza",
 	"setup.folderNoAccess": "HolyArrs nie może otworzyć tego folderu. Sprawdź jego uprawnienia.",

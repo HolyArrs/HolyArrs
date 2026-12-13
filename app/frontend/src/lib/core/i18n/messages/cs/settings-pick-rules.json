@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Každý druh",
 	"settings.pickRules.removed": "{name} odstraněno",
-	"settings.pickRules.title": "Kvalita",
+	"settings.pickRules.title": "Pravidla kvality",
 	"settings.pickRules.add": "Přidat sadu kvality",
 	"settings.pickRules.yours": "Vaše sady kvality",
 	"settings.pickRules.yoursDesc": "Každá složka knihovny má svou; titul ji může přepsat",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Vytvořit kopii",
 	"settings.pickRules.remove": "Odstranit",
 	"settings.pickRules.where": "Kde se kvalita volí",
-	"settings.pickRules.whereFolders": "<a>Složky knihovny</a>: každá složka má svou sadu kvality, kterou dostane každý nový titul v ní.",
+	"settings.pickRules.whereFolders": "<a>Složky</a>: každá složka má svou sadu kvality, kterou dostane každý nový titul v ní.",
 	"settings.pickRules.whereDefaults": "<a>Výchozí hodnoty nových titulů</a>: pravidla, která dostane nový film nebo seriál.",
-	"settings.pickRules.whereRequests": "<a>Pravidla žádostí</a>: pravidla, která dostanou schválené žádosti.",
+	"settings.pickRules.whereRequests": "<a>Žádosti</a>: pravidla, která dostanou schválené žádosti.",
 	"settings.pickRules.whereLists": "<a>Externí seznamy</a>: pravidla, která dostanou tituly ze seznamu.",
 	"settings.pickRules.whereTitle": "Stránka titulu, jen pro ten titul",
 	"settings.pickRules.hint": "Zkopírujte hotovou sadu a začněte s vlastní",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Odpovídá: {name}, ale žádnému z jeho alb.",
 	"settings.pickRules.check.noCopies": "Tento titul nemá žádné kopie k hodnocení.",
 	"settings.pickRules.check.hasFile": "Má soubor",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Typy médií",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Výchozí velikosti",
 	"settings.pickRules.sizesDesc": "Nejmenší a největší soubor podle typu; sada kvality může mít vlastní",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Použít limity velikosti",
+	"settings.pickRules.notYet": "Přijde v pozdější verzi. Zatím se neukládá."
 }

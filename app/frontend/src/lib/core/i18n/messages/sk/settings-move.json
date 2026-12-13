@@ -31,7 +31,7 @@
 "settings.move.setPasswordMove": "Nastaviť heslo a importovať",
 "settings.move.moveItems": "Importovať {items}?",
 "settings.move.from": "Z {apps}.",
-	"settings.move.undoLaterEmbedded": "Pozastavené položky zostanú pozastavené. Môžete to neskôr vrátiť v Skorších importoch na ďalšej obrazovke, alebo po nastavení v Nastavenia › Import z iných aplikácií.",
+	"settings.move.undoLaterEmbedded": "Pozastavené položky zostanú pozastavené. Neskôr to môžete vrátiť v Predchádzajúcich importoch na ďalšej obrazovke alebo po nastavení v Nastavenia › Import zo starých aplikácií.",
 "settings.move.undoLaterPage": "Pozastavené položky zostanú pozastavené. Môžete to neskôr vrátiť v Skorších importoch na tejto stránke.",
 "settings.move.undoId": "Vrátiť import {id}?",
 "settings.move.undoQuestion": "Vrátiť tento import?",

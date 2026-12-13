@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Зберегти",
 	"settings.schedules.cancel": "Скасувати",
 	"settings.schedules.stages": "Етапи",
-	"settings.schedules.stagesNote": "Призупини або перезапусти їх у <a>розділах</a>.",
+	"settings.schedules.stagesNote": "Призупини або перезапусти їх у <a>Функції</a>.",
 	"settings.schedules.allTime": "Постійно",
 	"settings.schedules.skip.nothing": "Нічого робити",
 	"settings.schedules.skip.plexOff": "Вимкнено: увімкніть «{setting}» у розділі «{page}»",

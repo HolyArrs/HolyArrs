@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Estado de {name}",
-	"settings.sourceDetail.source": "Fonte",
-	"settings.sourceDetail.sources": "Fontes",
+	"settings.sourceDetail.source": "Indexador",
+	"settings.sourceDetail.sources": "Indexadores",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioridade {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Probar agora",
 	"settings.sourceDetail.glance": "Dunha ollada",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Tempo de resposta medio por día",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Chamadas recentes",
-	"settings.sourceDetail.noRecent": "Aínda sen chamadas. Próbaa desde Fontes.",
+	"settings.sourceDetail.noRecent": "Aínda sen chamadas. Próbao desde Indexadores.",
 	"settings.sourceDetail.when": "Cando",
 	"settings.sourceDetail.what": "Que",
 	"settings.sourceDetail.result": "Resultado",

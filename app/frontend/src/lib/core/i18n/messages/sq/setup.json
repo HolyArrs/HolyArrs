@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Shto emrin e përdoruesit dhe fjalëkalimin.",
 	"setup.folders": "Dosjet",
 	"setup.downloader": "Shkarkuesi",
-	"setup.source": "Burimi",
+	"setup.source": "Indeksuesi",
 	"setup.alertsNeedKeyOne": "Njoftimet: 1 kërkon çelës",
 	"setup.alertsNeedKey": "Njoftimet: {n} kërkojnë çelës",
 	"setup.folderNoAccess": "HolyArrs nuk mund ta hapë këtë dosje. Kontrollo lejet e saj.",

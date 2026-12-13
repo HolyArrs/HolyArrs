@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Alle typer",
 	"settings.pickRules.removed": "{name} fjernet",
-	"settings.pickRules.title": "Kvalitet",
+	"settings.pickRules.title": "Kvalitetsregler",
 	"settings.pickRules.add": "Tilføj et kvalitetssæt",
 	"settings.pickRules.yours": "Dine kvalitetssæt",
 	"settings.pickRules.yoursDesc": "Hver Biblioteksmappe har sit eget; en titel kan tilsidesætte det",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Lav en kopi",
 	"settings.pickRules.remove": "Fjern",
 	"settings.pickRules.where": "Hvor kvalitet vælges",
-	"settings.pickRules.whereFolders": "<a>Biblioteksmapper</a>: hver mappe har sit eget kvalitetssæt, som hver ny titel dér får.",
+	"settings.pickRules.whereFolders": "<a>Mapper</a>: hver mappe har sit eget kvalitetssæt, som hver ny titel dér får.",
 	"settings.pickRules.whereDefaults": "<a>Standarder for nye titler</a>: de regler, en ny film eller serie får.",
-	"settings.pickRules.whereRequests": "<a>Anmodningsregler</a>: de regler, godkendte anmodninger får.",
+	"settings.pickRules.whereRequests": "<a>Anmodninger</a>: de regler, godkendte anmodninger får.",
 	"settings.pickRules.whereLists": "<a>Eksterne lister</a>: de regler, titler fra en liste får.",
 	"settings.pickRules.whereTitle": "En titels egen side, kun for den titel",
 	"settings.pickRules.hint": "Kopiér et færdiglavet sæt for at starte dit eget",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Passer til {name}, men ikke til nogen af dets album.",
 	"settings.pickRules.check.noCopies": "Denne titel har ingen kopier at bedømme.",
 	"settings.pickRules.check.hasFile": "Har en fil",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Medietyper",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Standardstørrelser",
 	"settings.pickRules.sizesDesc": "Mindste og største fil pr. type; et kvalitetssæt kan have sine egne",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Brug størrelsesgrænser",
+	"settings.pickRules.notYet": "Kommer i en senere version. Gemmes ikke endnu."
 }

@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
+	"settings.requestApps.intro": "Συνδέστε εφαρμογές όπως το Jellyseerr ή το Ombi. Ποιος μπορεί να ζητά και οι εγκρίσεις βρίσκονται στο",
+	"settings.requestApps.whoLink": "Χρήστες και πρόσβαση › Αιτήματα",
+	"settings.requestApps.howTitle": "Πώς να συνδέσετε μία",
+	"settings.requestApps.how": "Στην εφαρμογή αιτημάτων, προσθέστε το HolyArrs ως διακομιστή Sonarr ή Radarr με τη διεύθυνση αυτού του διακομιστή και ένα κλειδί API. Τα αιτήματά της φτάνουν τότε στο HolyArrs όπως όλα τα άλλα.",
+	"settings.requestApps.keyLink": "Πάρτε κλειδί API στα Κλειδιά API ›",
+	"settings.downloadApps.intro": "Οι εφαρμογές λήψης και οι indexers ρυθμίζονται μία φορά, στις Λήψεις.",
+	"settings.downloadApps.downloaders": "Προγράμματα λήψης",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd και άλλες εφαρμογές λήψης",
 	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett και οι ιστότοποι όπου ψάχνει το HolyArrs"
 }

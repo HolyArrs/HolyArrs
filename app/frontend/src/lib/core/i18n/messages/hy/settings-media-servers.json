@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Ձեր Plex սերվերները",
 	"settings.mediaServers.plexAddress": "Օգտագործվող հասցե",
 	"settings.mediaServers.plexRelay": "relay, դանդաղ",
-	"settings.mediaServers.plexNotLinked": "Կապեք ձեր Plex հաշիվը Կարգավորումներ › Մուտք և անվտանգություն բաժնում՝ ձեր սերվերներից ընտրելու համար։",
+	"settings.mediaServers.plexNotLinked": "Կապեք ձեր Plex հաշիվը Կարգավորումներ › Մուտք բաժնում՝ ձեր սերվերներից ընտրելու համար։",
 	"settings.mediaServers.plexUsesSignIn": "Օգտագործում է ձեր Plex մուտքը, ուստի token պետք չէ։",
 	"settings.mediaServers.pluginLabel": "Պլագին",
 	"settings.mediaServers.pluginPick": "Ընտրեք պլագին",

@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} naponta",
 	"settings.health.lowSpace": "Figyelmeztetés, ha a szabad hely kevesebb ennél",
 	"settings.health.lowSpaceHint": "Minden mappa lemezén ellenőrizve",
-	"settings.health.minutes": "Ellenőrzés ennyi percenként",
+	"settings.health.minutes": "Ellenőrzés ennyi időnként",
 	"settings.health.guard": "Értesítés ennyi egymást követő futás után",
 	"settings.health.guardHint": "Megakadályozza, hogy az egyszeri zavarok értesítést küldjenek",
 	"settings.health.feed": "Kiadási hírcsatorna",

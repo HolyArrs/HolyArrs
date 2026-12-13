@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "દરેક પ્રકાર",
 	"settings.pickRules.removed": "{name} કાઢ્યું",
-	"settings.pickRules.title": "ગુણવત્તા",
+	"settings.pickRules.title": "ગુણવત્તા નિયમો",
 	"settings.pickRules.add": "ગુણવત્તા સેટ ઉમેરો",
 	"settings.pickRules.yours": "તમારા ગુણવત્તા સેટ",
 	"settings.pickRules.yoursDesc": "દરેક લાઇબ્રેરી ફોલ્ડરનો પોતાનો હોય છે; શીર્ષક તેને બદલી શકે છે",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "કૉપિ બનાવો",
 	"settings.pickRules.remove": "કાઢો",
 	"settings.pickRules.where": "ગુણવત્તા ક્યાં પસંદ થાય છે",
-	"settings.pickRules.whereFolders": "<a>લાઇબ્રેરી ફોલ્ડર</a>: દરેક ફોલ્ડરનો પોતાનો ગુણવત્તા સેટ હોય છે, જે ત્યાંના દરેક નવા શીર્ષકને મળે છે.",
-	"settings.pickRules.whereDefaults": "<a>નવા ટાઇટલ માટે ડિફૉલ્ટ</a>: નવી મૂવી કે શોને મળતા નિયમો.",
-	"settings.pickRules.whereRequests": "<a>વિનંતીના નિયમો</a>: મંજૂર વિનંતીઓને મળતા નિયમો.",
+	"settings.pickRules.whereFolders": "<a>ફોલ્ડર</a>: દરેક ફોલ્ડરનો પોતાનો ગુણવત્તા સેટ હોય છે, જે ત્યાંના દરેક નવા શીર્ષકને મળે છે.",
+	"settings.pickRules.whereDefaults": "<a>નવાં ટાઇટલ માટે ડિફૉલ્ટ</a>: નવી મૂવી કે શોને મળતા નિયમો.",
+	"settings.pickRules.whereRequests": "<a>વિનંતીઓ</a>: મંજૂર વિનંતીઓને મળતા નિયમો.",
 	"settings.pickRules.whereLists": "<a>બહારની યાદીઓ</a>: યાદીમાંથી આવતા શીર્ષકોને મળતા નિયમો.",
 	"settings.pickRules.whereTitle": "શીર્ષકનું પેજ, ફક્ત તે શીર્ષક માટે",
 	"settings.pickRules.hint": "તમારો પોતાનો શરૂ કરવા તૈયાર સેટની કૉપિ કરો",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} સાથે મેળ ખાય છે, પણ તેના કોઈ આલ્બમ સાથે નહીં.",
 	"settings.pickRules.check.noCopies": "આ શીર્ષક પાસે માપવા કોઈ કૉપિ નથી.",
 	"settings.pickRules.check.hasFile": "ફાઇલ છે",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "મીડિયા પ્રકારો",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "ડિફૉલ્ટ કદ",
 	"settings.pickRules.sizesDesc": "દરેક પ્રકાર માટે સૌથી નાની અને સૌથી મોટી ફાઇલ; ગુણવત્તા સેટ પોતાની વાપરી શકે છે",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "કદ મર્યાદા વાપરો",
+	"settings.pickRules.notYet": "પછીના વર્ઝનમાં આવશે. હજી સેવ થતું નથી."
 }

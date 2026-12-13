@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Informe o nome de usuário e a senha.",
 	"setup.folders": "Pastas",
 	"setup.downloader": "Gerenciador de downloads",
-	"setup.source": "Fonte",
+	"setup.source": "Indexador",
 	"setup.alertsNeedKeyOne": "Alertas: 1 precisa de uma chave",
 	"setup.alertsNeedKey": "Alertas: {n} precisam de uma chave",
 	"setup.folderNoAccess": "O HolyArrs não consegue abrir esta pasta. Confira as permissões dela.",

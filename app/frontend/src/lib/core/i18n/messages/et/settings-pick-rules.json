@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Iga liik",
 	"settings.pickRules.removed": "{name} eemaldatud",
-	"settings.pickRules.title": "Kvaliteet",
+	"settings.pickRules.title": "Kvaliteedireeglid",
 	"settings.pickRules.add": "Lisa kvaliteedikomplekt",
 	"settings.pickRules.yours": "Sinu kvaliteedikomplektid",
 	"settings.pickRules.yoursDesc": "Igal meediakogu kaustal on oma; pealkiri võib selle üle kirjutada",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Tee koopia",
 	"settings.pickRules.remove": "Eemalda",
 	"settings.pickRules.where": "Kus kvaliteeti valitakse",
-	"settings.pickRules.whereFolders": "<a>Meediakogu kaustad</a>: igal kaustal on oma kvaliteedikomplekt, mille iga sinna lisatud uus pealkiri saab.",
-	"settings.pickRules.whereDefaults": "<a>Vaikeväärtused uutele pealkirjadele</a>: reeglid, mille uus film või sari saab.",
-	"settings.pickRules.whereRequests": "<a>Taotluste reeglid</a>: reeglid, mille heaks kiidetud taotlused saavad.",
+	"settings.pickRules.whereFolders": "<a>Kaustad</a>: igal kaustal on oma kvaliteedikomplekt, mille iga sinna lisatud uus pealkiri saab.",
+	"settings.pickRules.whereDefaults": "<a>Uute pealkirjade vaikeväärtused</a>: reeglid, mille saab uus film või sari.",
+	"settings.pickRules.whereRequests": "<a>Taotlused</a>: reeglid, mille saavad kinnitatud taotlused.",
 	"settings.pickRules.whereLists": "<a>Välised nimekirjad</a>: reeglid, mille nimekirjast pärit pealkirjad saavad.",
 	"settings.pickRules.whereTitle": "Pealkirja leht, ainult selle pealkirja jaoks",
 	"settings.pickRules.hint": "Kopeeri valmis komplekt, et alustada enda omast",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Sobib: {name}, aga mitte ühegi selle albumiga.",
 	"settings.pickRules.check.noCopies": "Sellel pealkirjal pole hinnatavaid koopiaid.",
 	"settings.pickRules.check.hasFile": "Fail on olemas",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Meediatüübid",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Vaikesuurused",
 	"settings.pickRules.sizesDesc": "Väikseim ja suurim fail tüübi kohta; kvaliteedikomplekt võib kasutada enda omi",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Kasuta suuruspiiranguid",
+	"settings.pickRules.notYet": "Tuleb hilisemas versioonis. Veel ei salvestata."
 }

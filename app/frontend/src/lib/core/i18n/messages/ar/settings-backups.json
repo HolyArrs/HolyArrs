@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "المالك وحده يستطيع تنزيلها؛ اطلب منه ذلك.",
 	"settings.backups.fingerprint": "بصمة المفتاح",
 	"settings.backups.downloadKit": "نزّل حزمة المفتاح",
-	"settings.backups.restoreKey": "للاستعادة، غيّر اسمه إلى holyarrs.key وضعه في مجلد config"
+	"settings.backups.restoreKey": "للاستعادة، أعد تسميته إلى holyarrs.key وضعه في مجلد الإعدادات"
 }

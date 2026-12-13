@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "သင့် Plex ဆာဗာများ",
 	"settings.mediaServers.plexAddress": "သုံးမည့် လိပ်စာ",
 	"settings.mediaServers.plexRelay": "relay၊ နှေး",
-	"settings.mediaServers.plexNotLinked": "သင့်ဆာဗာများမှ ရွေးရန် ဆက်တင်များ › ဝင်ရောက်ခြင်းနှင့် လုံခြုံရေး တွင် သင့် Plex အကောင့်ကို ချိတ်ပါ။",
+	"settings.mediaServers.plexNotLinked": "သင့်ဆာဗာများမှ ရွေးရန် ဆက်တင်များ › ဝင်ရောက်ခြင်း တွင် သင့် Plex အကောင့်ကို ချိတ်ပါ။",
 	"settings.mediaServers.plexUsesSignIn": "သင့် Plex ဝင်ရောက်မှုကို သုံးသဖြင့် token မလိုပါ။",
 	"settings.mediaServers.pluginLabel": "ပလပ်ဂင်",
 	"settings.mediaServers.pluginPick": "ပလပ်ဂင်တစ်ခု ရွေးပါ",

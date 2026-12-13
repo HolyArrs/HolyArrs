@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} ቀናት",
 	"settings.health.lowSpace": "ነፃ ቦታ ከዚህ በታች ሲሆን አስጠንቅቅ",
 	"settings.health.lowSpaceHint": "በእያንዳንዱ አቃፊ ዲስክ ላይ ይፈተሻል",
-	"settings.health.minutes": "በየደቂቃዎች ፈትሽ",
+	"settings.health.minutes": "በየ ፈትሽ",
 	"settings.health.guard": "ከዚህ ያህል ተከታታይ ሂደቶች በኋላ አስጠንቅቅ",
 	"settings.health.guardHint": "የአንድ ጊዜ ብልጭታዎች ማንቂያ እንዳይልኩ ያደርጋል",
 	"settings.health.feed": "የልቀት ፊድ",

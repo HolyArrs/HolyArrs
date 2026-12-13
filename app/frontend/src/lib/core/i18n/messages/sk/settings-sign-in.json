@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Server, ktorý musia ľudia zdieľať",
 	"settings.signIn.anyServer": "Ľubovoľný server",
 	"settings.signIn.typeId": "Zadajte ID servera",
-	"settings.signIn.serverId": "ID servera, ktorý musia ľudia zdieľať (nepovinné)",
+	"settings.signIn.serverId": "ID servera, ktoré musia ľudia zdieľať (voliteľné)",
 	"settings.signIn.serverIdHint": "Pripojiť sa môžu iba ľudia, s ktorými je zdieľaný",
 	"settings.signIn.serverAddress": "Adresa servera {app}",
 	"settings.signIn.test": "Otestovať",

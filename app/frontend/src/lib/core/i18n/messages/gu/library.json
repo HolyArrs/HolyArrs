@@ -389,7 +389,7 @@
 	"library.stats.value.unsupportedHint": "HolyArrs આ ફાઇલ પ્રકારની અંદર વાંચી શકતું નથી (જેમ કે WMV કે FLV), તેથી ફાઇલનું નામ વાપરે છે. ફાઇલ બરાબર છે અને ચાલે છે.",
 	"library.stats.offTitle": "જોવાનો ઇતિહાસ બંધ છે",
 	"library.stats.offText": "માલિક તેને સેટિંગ્સ › મીડિયા સર્વર માં ચાલુ કરી શકે છે.",
-	"library.stats.offOwner": "સેટિંગ્સ › મીડિયા સર્વર માં Read watch history ચાલુ કરો.",
+	"library.stats.offOwner": "સેટિંગ્સ › મીડિયા સર્વર માં જોવાનો ઇતિહાસ વાંચો ચાલુ કરો.",
 	"library.stats.openMediaServers": "Media servers ખોલો",
 	"library.stats.firstTitle": "જોવાનો ઇતિહાસ ચાલુ છે",
 	"library.stats.firstText": "પહેલું વાંચન 30 મિનિટમાં આવશે.",

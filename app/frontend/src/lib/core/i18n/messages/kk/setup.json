@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Пайдаланушы аты мен құпиясөзді қосыңыз.",
 	"setup.folders": "Қалталар",
 	"setup.downloader": "Жүктеуші",
-	"setup.source": "Дереккөз",
+	"setup.source": "Индексатор",
 	"setup.alertsNeedKeyOne": "Хабарламалар: 1-іне кілт керек",
 	"setup.alertsNeedKey": "Хабарламалар: {n}-іне кілт керек",
 	"setup.folderNoAccess": "HolyArrs бұл қалтаны аша алмайды. Оның рұқсаттарын тексеріңіз.",

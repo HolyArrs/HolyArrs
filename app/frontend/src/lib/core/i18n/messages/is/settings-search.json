@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Fyrir titla undir Nógu gott",
 	"settings.search.episodes": "Leita líka að vantandi þáttum",
 	"settings.search.episodesHint": "Sýndir þættir; heil þáttaröð þegar nokkrir vantar",
-	"settings.search.feedMinutes": "Athuga strauma heimilda á",
+	"settings.search.feedMinutes": "Athuga strauma indexera á",
 	"settings.search.feedMinutesHint": "10–120; 0 slekkur á þeim",
 	"settings.search.early": "Snemmbúnar og falskar útgáfur",
 	"settings.search.earlyDesc": "Hafnað áður en þær sækjast",

@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Saqlab bo'lmadi",
 	"settings.backups.made": "Zaxira yaratildi",
 	"settings.backups.makeFailed": "Zaxira yaratib bo'lmadi",
-	"settings.backups.confirmRemove": "{name} o'chirilsinmi? Buni qaytarib bo'lmaydi.",
+	"settings.backups.confirmRemove": "{name} oʻchirilsinmi? Buni bekor qilib boʻlmaydi.",
 	"settings.backups.deleted": "Zaxira o'chirildi",
 	"settings.backups.deleteFailed": "Zaxirani o'chirib bo'lmadi",
 	"settings.backups.confirmRestore": "{name} tiklansinmi? HolyArrs qayta ishga tushadi. O'shandan beri kiritilgan o'zgarishlar yo'qoladi.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Uni faqat egasi yuklab oladi; undan so'rang.",
 	"settings.backups.fingerprint": "Kalit izi",
 	"settings.backups.downloadKit": "Kalit to'plamini yuklab olish",
-	"settings.backups.restoreKey": "Tiklash uchun nomini holyarrs.key ga o'zgartiring va config papkasiga qo'ying"
+	"settings.backups.restoreKey": "Tiklash uchun uni holyarrs.key deb qayta nomlang va config papkasiga qoʻying"
 }

@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex-ის საყურებელი სიები",
 	"settings.requests.plexDesc": "თქვენს Plex-ის საყურებელ სიაში არსებული სათაურები მოთხოვნებად იქცევა",
 	"settings.requests.plexOn": "მოთხოვნა Plex-ის საყურებელი სიებიდან",
-	"settings.requests.plexOnHint": "თითოეული ადამიანი მას „ჩემს ანგარიშში“ რთავს. მათი ლიმიტები მოქმედებს.",
+	"settings.requests.plexOnHint": "თითოეული ადამიანი მას „ანგარიშში“ რთავს. მათი ლიმიტები მოქმედებს.",
 	"settings.requests.plexEveryone": "ჩართვა ყველასთვის, ვინც Plex-ით შედის",
 	"settings.requests.plexEveryoneHint": "ნებისმიერს შეუძლია საკუთარ თავს გამორთოს „ჩემს ანგარიშში“.",
 	"settings.requests.plexAdd": "მოთხოვნილი სათაურების დამატება Plex-ის საყურებელ სიებში",

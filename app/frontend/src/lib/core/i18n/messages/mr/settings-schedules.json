@@ -44,7 +44,7 @@
 	"settings.schedules.save": "सेव्ह करा",
 	"settings.schedules.cancel": "रद्द करा",
 	"settings.schedules.stages": "टप्पे",
-	"settings.schedules.stagesNote": "<a>भाग</a> मध्ये त्यांना थांबवा किंवा पुन्हा सुरू करा.",
+	"settings.schedules.stagesNote": "<a>वैशिष्ट्ये</a> मध्ये त्यांना थांबवा किंवा पुन्हा सुरू करा.",
 	"settings.schedules.allTime": "सतत",
 	"settings.schedules.skip.nothing": "करण्यासारखे काही नाही",
 	"settings.schedules.skip.plexOff": "बंद: {page} मध्ये {setting} चालू करा",

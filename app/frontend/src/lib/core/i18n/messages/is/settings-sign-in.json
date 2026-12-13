@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Þjónn sem fólk þarf að deila",
 	"settings.signIn.anyServer": "Hvaða þjónn sem er",
 	"settings.signIn.typeId": "Sláðu inn auðkenni þjónsins",
-	"settings.signIn.serverId": "Auðkenni þjóns sem fólk þarf að deila (valfrjálst)",
+	"settings.signIn.serverId": "Auðkenni þjóns sem fólk verður að deila (valfrjálst)",
 	"settings.signIn.serverIdHint": "Aðeins fólk sem hann er deilt með getur gengið til liðs",
 	"settings.signIn.serverAddress": "{app}-þjónsvistfang",
 	"settings.signIn.test": "Prófa",

@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Pašalinti {name}?",
 	"settings.alerts.removeFailed": "Nepavyko pašalinti Pranešimo",
 	"settings.alerts.title": "Pranešimai",
-	"settings.alerts.add": "Pridėti Pranešimą",
+	"settings.alerts.add": "Pridėti įspėjimą",
 	"settings.alerts.lead": "Visi šiuos pranešimus gauna ir pačiame HolyArrs, savo Užsakymų puslapyje. El. paštui ir Discord kiekvienas žmogus prideda savo adresą ar Discord naudotojo ID skiltyje Mano paskyra.",
 	"settings.alerts.change": "Keisti: {name}",
 	"settings.alerts.name": "Pavadinimas",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Įklijuokite roboto žetoną",
 	"settings.alerts.pasteApp": "Įklijuokite programos žetoną",
 	"settings.alerts.finishTitle": "Užbaikite savo Pranešimus",
-	"settings.alerts.finishLead": "Šie Pranešimai buvo importuoti išjungti. Įveskite, ko reikia kiekvienam, nusiųskite bandomąjį ir tada įjunkite.",
+	"settings.alerts.finishLead": "Šie įspėjimai importuoti išjungti. Įveskite, ko reikia kiekvienam, išsiųskite bandomąjį ir įjunkite.",
 	"settings.alerts.turnOn": "Įjungti",
 	"settings.alerts.turnedOn": "{name} įjungtas",
 	"settings.alerts.emailLead": "Pašto serveriai, per kuriuos HolyArrs siunčia Pranešimus el. paštu.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Kiekvienai vietai"
 }

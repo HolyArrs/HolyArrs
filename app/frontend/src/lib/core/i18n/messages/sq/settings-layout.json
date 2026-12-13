@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Hyr përsëri fillimisht",
 	"settings.layout.confirmPasswordLabel": "Konfirmo fjalëkalimin",
 	"settings.layout.confirmPasswordDesc": "Çelësat, fjalëkalimet, njerëzit dhe kopjet rezervë kërkojnë fjalëkalimin tënd. Vlen për 10 minuta.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Kthehu te {name}"
 }

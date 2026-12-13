@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name}-ийн байдал",
-	"settings.sourceDetail.source": "Эх сурвалж",
-	"settings.sourceDetail.sources": "Эх сурвалжууд",
+	"settings.sourceDetail.source": "Индексер",
+	"settings.sourceDetail.sources": "Индексерүүд",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ач холбогдол {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Одоо оролдох",
 	"settings.sourceDetail.glance": "Товчхондоо",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Өдөр тутмын дундаж хариу өгөх хугацаа",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Сүүлийн дуудлагууд",
-	"settings.sourceDetail.noRecent": "Одоогоор дуудлага алга. Эх сурвалж хэсгээс шалгана уу.",
+	"settings.sourceDetail.noRecent": "Одоогоор дуудлага алга. Индексерүүд хэсгээс шалгана уу.",
 	"settings.sourceDetail.when": "Хэзээ",
 	"settings.sourceDetail.what": "Юу",
 	"settings.sourceDetail.result": "Үр дүн",

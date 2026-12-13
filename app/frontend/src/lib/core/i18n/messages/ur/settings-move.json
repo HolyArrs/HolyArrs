@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "پاس ورڈ بنائیں اور درآمد کریں",
 	"settings.move.moveItems": "{items} درآمد کریں؟",
 	"settings.move.from": "{apps} سے۔",
-	"settings.move.undoLaterEmbedded": "روکی گئی چیزیں رکی رہیں گی۔ آپ اسے بعد میں اگلی اسکرین پر پچھلی درآمدات سے، یا سیٹ اپ کے بعد ترتیبات › دوسری ایپس سے امپورٹ میں واپس لے سکتے ہیں۔",
+	"settings.move.undoLaterEmbedded": "موقوف چیزیں موقوف رہتی ہیں۔ آپ اسے بعد میں اگلی اسکرین پر پچھلی امپورٹس سے، یا سیٹ اپ کے بعد ترتیبات › پرانی ایپس سے امپورٹ میں واپس لے سکتے ہیں۔",
 	"settings.move.undoLaterPage": "روکی گئی چیزیں رکی رہیں گی۔ آپ اسے بعد میں اسی صفحے پر پچھلی درآمدات سے واپس لے سکتے ہیں۔",
 	"settings.move.undoId": "درآمد {id} واپس لیں؟",
 	"settings.move.undoQuestion": "یہ درآمد واپس لیں؟",

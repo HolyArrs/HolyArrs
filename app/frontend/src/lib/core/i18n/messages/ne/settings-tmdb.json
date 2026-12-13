@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "तपाईंका फाइल, फोल्डर path वा फाइल नाम।",
 	"settings.tmdb.never2": "तपाईंको लाइब्रेरी: तपाईंसँग कुन शीर्षक छन्, के डाउनलोड हुँदैछ, तपाईंको इतिहास।",
 	"settings.tmdb.never3": "खाता: प्रयोगकर्ता नाम, पासवर्ड, साइन इन सत्र, कसले के अनुरोध गर्यो।",
-	"settings.tmdb.never4": "तपाईंका Downloaders, Sources, मिडिया सर्भर र सूचीका कुञ्जी र ठेगाना।",
+	"settings.tmdb.never4": "तपाईंका डाउनलोडर, इन्डेक्सर, मिडिया सर्भर र सूचीका कुञ्जी र ठेगाना।",
 	"settings.tmdb.modeTitle": "विवरण कहाँबाट आउँछ",
 	"settings.tmdb.modeServer": "HolyArrs सर्भर",
 	"settings.tmdb.modeServerAbout": "सबै काम गर्छ। खोजीहरू हाम्रो सर्भरबाट जान्छन्।",

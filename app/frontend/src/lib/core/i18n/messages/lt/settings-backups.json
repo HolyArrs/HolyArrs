@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Nepavyko išsaugoti",
 	"settings.backups.made": "Atsarginė kopija sukurta",
 	"settings.backups.makeFailed": "Nepavyko sukurti atsarginės kopijos",
-	"settings.backups.confirmRemove": "Ištrinti {name}? Negalima atšaukti.",
+	"settings.backups.confirmRemove": "Ištrinti {name}? To negalima atšaukti.",
 	"settings.backups.deleted": "Atsarginė kopija ištrinta",
 	"settings.backups.deleteFailed": "Nepavyko ištrinti atsarginės kopijos",
 	"settings.backups.confirmRestore": "Atkurti {name}? HolyArrs paleidžiama iš naujo. Nuo to laiko padaryti pakeitimai prarandami.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Atsisiųsti gali tik savininkas; paprašykite jo.",
 	"settings.backups.fingerprint": "Rakto kontrolinis kodas",
 	"settings.backups.downloadKit": "Atsisiųsti raktų rinkinį",
-	"settings.backups.restoreKey": "Norėdami atkurti, pervadinkite jį į holyarrs.key ir įdėkite į config aplanką",
+	"settings.backups.restoreKey": "Norėdami atkurti, pervadinkite į holyarrs.key ir įdėkite į config aplanką",
 	"settings.backups.offPlan": "Išjungta",
 	"settings.backups.offAbout": "Jokių automatinių atsarginių kopijų, net prieš naujinimą. Pačių daromos kopijos vis tiek veikia.",
 	"settings.backups.offKeeps": "Išjungta palieka jau turimas atsargines kopijas."

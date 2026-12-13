@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "کاپي جوړه کړئ",
 	"settings.pickRules.remove": "لرې کړئ",
 	"settings.pickRules.where": "کیفیت چېرته ټاکل کیږي",
-	"settings.pickRules.whereFolders": "<a>د کتابتون فولډرونه</a>: هر فولډر خپل کیفیت سیټ لري، چې هر نوی سرلیک یې هلته اخلي.",
-	"settings.pickRules.whereDefaults": "<a>د نویو سرلیکونو ډیفالټونه</a>: هغه قواعد چې نوی فلم یا خپرونه یې اخلي.",
-	"settings.pickRules.whereRequests": "<a>غوښتنې</a>: هغه قواعد چې تایید شوې غوښتنې یې اخلي.",
+	"settings.pickRules.whereFolders": "<a>فولډرونه</a>: هر فولډر خپل کیفیت سیټ لري، چې هر نوی سرلیک یې هلته اخلي.",
+	"settings.pickRules.whereDefaults": "<a>د نویو سرلیکونو اصلي ترتیبات</a>: هغه قواعد چې نوی فلم یا خپرونه یې ترلاسه کوي.",
+	"settings.pickRules.whereRequests": "<a>غوښتنې</a>: هغه قواعد چې منظورې غوښتنې یې ترلاسه کوي.",
 	"settings.pickRules.whereLists": "<a>بهرني لیستونه</a>: هغه قواعد چې د لیست سرلیکونه یې اخلي.",
 	"settings.pickRules.whereTitle": "د سرلیک پاڼه، یوازې د هغه سرلیک لپاره",
 	"settings.pickRules.hint": "د خپل پیلولو لپاره یو چمتو سیټ کاپي کړئ",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "له {name} سره سمون لري، خو له هیڅ البوم یې سره نه.",
 	"settings.pickRules.check.noCopies": "دا سرلیک د ارزونې لپاره هیڅ کاپي نه لري.",
 	"settings.pickRules.check.hasFile": "فایل لري",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "د رسنیو ډولونه",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "اصلي اندازې",
 	"settings.pickRules.sizesDesc": "د هر ډول لپاره تر ټولو کوچنی او لوی فایل؛ د کیفیت سیټ کولی شي خپل وکاروي",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "د اندازې حدونه وکاروئ",
+	"settings.pickRules.notYet": "په راتلونکې نسخه کې راځي. تر اوسه نه خوندي کېږي."
 }

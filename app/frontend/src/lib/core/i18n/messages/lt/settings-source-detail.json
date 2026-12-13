@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} būklė",
-	"settings.sourceDetail.source": "Šaltinis",
-	"settings.sourceDetail.sources": "Šaltiniai",
+	"settings.sourceDetail.source": "Indeksuotojas",
+	"settings.sourceDetail.sources": "Indeksuotojai",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritetas {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Bandyti dabar",
 	"settings.sourceDetail.glance": "Trumpai",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Vidutinis atsako laikas per dieną",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Naujausios užklausos",
-	"settings.sourceDetail.noRecent": "Užklausų dar nėra. Išbandykite iš Šaltinių.",
+	"settings.sourceDetail.noRecent": "Užklausų dar nebuvo. Išbandykite skiltyje Indeksuotojai.",
 	"settings.sourceDetail.when": "Kada",
 	"settings.sourceDetail.what": "Ką",
 	"settings.sourceDetail.result": "Rezultatas",

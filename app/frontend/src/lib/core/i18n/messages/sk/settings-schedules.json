@@ -44,7 +44,7 @@
 "settings.schedules.save": "Uložiť",
 "settings.schedules.cancel": "Zrušiť",
 "settings.schedules.stages": "Fázy",
-"settings.schedules.stagesNote": "Pozastavte alebo reštartujte ich v <a>Častiach</a>.",
+"settings.schedules.stagesNote": "Pozastavte alebo reštartujte ich v <a>Funkcie</a>.",
 "settings.schedules.allTime": "Nepretržite",
 "settings.schedules.skip.nothing": "Nie je čo robiť",
 "settings.schedules.skip.plexOff": "Vypnuté: zapnite {setting} v {page}",

@@ -16,7 +16,7 @@
 	"settings.thisApp.history": "Historial",
 	"settings.thisApp.keepRoutine": "Conserva els esdeveniments rutinaris",
 	"settings.thisApp.keepRoutineHint": "Cerques, comprovacions del feed, actualitzacions, escanejos",
-	"settings.thisApp.keepOther": "Conserva els altres esdeveniments",
+	"settings.thisApp.keepOther": "Conserva altres esdeveniments",
 	"settings.thisApp.keepOtherHint": "Baixades, importacions, còpies millors, problemes, inicis de sessió, canvis de configuració",
 	"settings.thisApp.server": "Aquest servidor",
 	"settings.thisApp.pictures": "Emmagatzematge d'imatges",

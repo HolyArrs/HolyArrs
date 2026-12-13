@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "ကလေးများ ဤ network ကို သုံးပါက Kid အကောင့်ကို ရွေးပါ။ ထိုသူ ဖယ်ရှားခံရပါက အားလုံး ပြန်ဝင်ရမည်။",
 	"settings.signIn.ownerLine": "ပိုင်ရှင် · အားလုံး ပြောင်းနိုင်သည်",
 	"settings.signIn.adminLine": "Admin · settings ပြောင်းနိုင်သည်",
-	"settings.signIn.memberLine": "Member · ခေါင်းစဉ်များ တောင်းဆိုနိုင်သည်",
+	"settings.signIn.memberLine": "အဖွဲ့ဝင် · ခေါင်းစဉ်များ တောင်းဆိုနိုင်သည်",
 	"settings.signIn.homeNets": "အိမ် network များ",
 	"settings.signIn.homeNetsHint": "တစ်ကြောင်းလျှင် တစ်ခု၊ ဥပမာ 192.168.1.0/24။ 32 ခုအထိ။",
 	"settings.signIn.linesFixOne": "1 ကြောင်း ပြင်ရန်လိုသည်",

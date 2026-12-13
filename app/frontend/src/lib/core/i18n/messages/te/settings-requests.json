@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex వాచ్‌లిస్ట్‌లు",
 	"settings.requests.plexDesc": "మీ Plex వాచ్‌లిస్ట్‌లోని టైటిల్‌లు అభ్యర్థనలుగా మారతాయి",
 	"settings.requests.plexOn": "Plex వాచ్‌లిస్ట్‌ల నుండి అభ్యర్థించండి",
-	"settings.requests.plexOnHint": "ప్రతి వ్యక్తి నా ఖాతాలో దీన్ని ఆన్ చేస్తారు. వారి పరిమితులు వర్తిస్తాయి.",
+	"settings.requests.plexOnHint": "ప్రతి వ్యక్తి దీన్ని నా ఖాతా లో ఆన్ చేస్తారు. వారి పరిమితులు వర్తిస్తాయి.",
 	"settings.requests.plexEveryone": "Plexతో సైన్ ఇన్ చేసే అందరికీ ఆన్ చేయండి",
 	"settings.requests.plexEveryoneHint": "ఎవరైనా నా ఖాతాలో తమకు ఆఫ్ చేసుకోవచ్చు.",
 	"settings.requests.plexAdd": "అభ్యర్థించిన టైటిల్‌లను Plex వాచ్‌లిస్ట్‌లకు జోడించండి",

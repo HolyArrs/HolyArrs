@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "Meediakogusid veel pole",
+	"settings.cleanup.noLibrariesText": "Lisa esmalt meediakogu ja määra siis reeglid, mida koristada.",
+	"settings.cleanup.addLibrary": "Lisa meediakogu"
 }

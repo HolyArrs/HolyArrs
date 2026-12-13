@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Noņemt {name}?",
 	"settings.alerts.removeFailed": "Neizdevās noņemt paziņojumu",
 	"settings.alerts.title": "Paziņojumi",
-	"settings.alerts.add": "Pievienot paziņojumu",
+	"settings.alerts.add": "Pievienot brīdinājumu",
 	"settings.alerts.lead": "Visi šos ziņojumus saņem arī HolyArrs iekšienē savā lapā Pieprasījumi. E-pastam un Discord katrs sadaļā Mans konts pievieno savu adresi vai Discord lietotāja ID.",
 	"settings.alerts.change": "Mainīt: {name}",
 	"settings.alerts.name": "Nosaukums",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Drošība",
 	"settings.alerts.secNone": "Nav (tikai vietējam pasta serverim)",
 	"settings.alerts.fromAddress": "No adreses",
-	"settings.alerts.mailUser": "Pasta lietotāja vārds",
+	"settings.alerts.mailUser": "Pasta lietotājvārds",
 	"settings.alerts.mailPass": "Pasta parole",
 	"settings.alerts.staff": "Darbinieku adreses",
 	"settings.alerts.staffHint": "Uzzini par jauniem pieprasījumiem. Pieprasītāji saņem savu e-pastu.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Ielīmējiet bota marķieri",
 	"settings.alerts.pasteApp": "Ielīmējiet lietotnes marķieri",
 	"settings.alerts.finishTitle": "Pabeidziet savus paziņojumus",
-	"settings.alerts.finishLead": "Šie paziņojumi tika importēti izslēgti. Ierakstiet, kas katram vajadzīgs, nosūtiet testu un tad ieslēdziet.",
+	"settings.alerts.finishLead": "Šie brīdinājumi importēti izslēgti. Ievadiet, kas katram vajadzīgs, nosūtiet testu un ieslēdziet.",
 	"settings.alerts.turnOn": "Ieslēgt",
 	"settings.alerts.turnedOn": "{name} ir ieslēgts",
 	"settings.alerts.emailLead": "Pasta serveri, ko HolyArrs izmanto, lai sūtītu paziņojumus e-pastā.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Katrai vietai"
 }

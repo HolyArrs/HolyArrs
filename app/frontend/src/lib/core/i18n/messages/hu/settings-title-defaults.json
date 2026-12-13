@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Film- és sorozat-alapbeállítások mentve",
-	"settings.titleDefaults.title": "Film- és sorozat-alapbeállítások",
-	"settings.titleDefaults.titleReadOnly": "Film- és sorozat-alapbeállítások, csak olvasható",
+	"settings.titleDefaults.saved": "Film- és sorozat-alapértékek mentve",
+	"settings.titleDefaults.title": "Film- és sorozat-alapértékek",
+	"settings.titleDefaults.titleReadOnly": "Film- és sorozat-alapértékek, csak olvasható",
 	"settings.titleDefaults.readOnly": "Ezek módosításához beállítási jogosultság kell.",
 	"settings.titleDefaults.movies": "Filmek",
 	"settings.titleDefaults.folder": "Médiatár-mappa",

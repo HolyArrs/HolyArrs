@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "ሰዎች መጋራት ያለባቸው አገልጋይ",
 	"settings.signIn.anyServer": "ማንኛውም አገልጋይ",
 	"settings.signIn.typeId": "የአገልጋዩን ID ይጻፉ",
-	"settings.signIn.serverId": "ሰዎች መጋራት ያለባቸው የአገልጋይ ID (አማራጭ)",
+	"settings.signIn.serverId": "ሰዎች ሊጋሩት የሚገባ የአገልጋይ መታወቂያ (አማራጭ)",
 	"settings.signIn.serverIdHint": "የተጋራላቸው ሰዎች ብቻ መቀላቀል ይችላሉ",
 	"settings.signIn.serverAddress": "የ{app} አገልጋይ አድራሻ",
 	"settings.signIn.test": "ሞክር",

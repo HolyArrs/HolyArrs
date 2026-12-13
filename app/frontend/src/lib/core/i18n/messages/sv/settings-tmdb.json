@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Dina filer, mappsökvägar eller filnamn.",
 	"settings.tmdb.never2": "Ditt bibliotek: vilka titlar du har, vad som laddas ned, din historik.",
 	"settings.tmdb.never3": "Konton: användarnamn, lösenord, inloggningssessioner, vem som efterfrågade vad.",
-	"settings.tmdb.never4": "Nycklar och adresser till dina nedladdare, källor, mediaservrar och listor.",
+	"settings.tmdb.never4": "Nycklar och adresser till dina nedladdare, indexerare, mediaservrar och listor.",
 	"settings.tmdb.modeTitle": "Varifrån detaljer kommer",
 	"settings.tmdb.modeServer": "HolyArrs-server",
 	"settings.tmdb.modeServerAbout": "Allt fungerar. Sökningar går via vår server.",

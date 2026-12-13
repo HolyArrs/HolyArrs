@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Nusxa olish",
 	"settings.pickRules.remove": "O‘chirish",
 	"settings.pickRules.where": "Sifat qayerda tanlanadi",
-	"settings.pickRules.whereFolders": "<a>Kutubxona papkalari</a>: har papkaning o‘z sifat to‘plami bor, u yerdagi har yangi nom uni oladi.",
-	"settings.pickRules.whereDefaults": "<a>Yangi nomlar uchun standartlar</a>: yangi film yoki serial oladigan qoidalar.",
-	"settings.pickRules.whereRequests": "<a>So‘rovlar</a>: tasdiqlangan so‘rovlar oladigan qoidalar.",
+	"settings.pickRules.whereFolders": "<a>Papkalar</a>: har papkaning o‘z sifat to‘plami bor, u yerdagi har yangi nom uni oladi.",
+	"settings.pickRules.whereDefaults": "<a>Yangi kontent uchun standartlar</a>: yangi film yoki serial oladigan qoidalar.",
+	"settings.pickRules.whereRequests": "<a>Soʻrovlar</a>: tasdiqlangan soʻrovlar oladigan qoidalar.",
 	"settings.pickRules.whereLists": "<a>Tashqi ro‘yxatlar</a>: ro‘yxatdagi nomlar oladigan qoidalar.",
 	"settings.pickRules.whereTitle": "Nom sahifasi, faqat shu nom uchun",
 	"settings.pickRules.hint": "O‘zingiznikini boshlash uchun tayyor to‘plamdan nusxa oling",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} ga mos, lekin uning birorta albomiga emas.",
 	"settings.pickRules.check.noCopies": "Bu nomda baholanadigan nusxa yo‘q.",
 	"settings.pickRules.check.hasFile": "Fayli bor",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Media turlari",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Standart oʻlchamlar",
 	"settings.pickRules.sizesDesc": "Har tur uchun eng kichik va eng katta fayl; sifat to'plami o'zinikini ishlatishi mumkin",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Oʻlcham cheklovlaridan foydalanish",
+	"settings.pickRules.notYet": "Keyingi versiyada keladi. Hali saqlanmaydi."
 }

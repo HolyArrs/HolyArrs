@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "የተጠቃሚ ስሙን እና የይለፍ ቃሉን ያክሉ።",
 	"setup.folders": "አቃፊዎች",
 	"setup.downloader": "አውራጅ",
-	"setup.source": "ምንጭ",
+	"setup.source": "ኢንዴክሰር",
 	"setup.alertsNeedKeyOne": "ማንቂያዎች፦ 1 ቁልፍ ያስፈልገዋል",
 	"setup.alertsNeedKey": "ማንቂያዎች፦ {n} ቁልፍ ያስፈልጋቸዋል",
 	"setup.folderNoAccess": "HolyArrs ይህን አቃፊ መክፈት አይችልም። ፈቃዶቹን ያረጋግጡ።",

@@ -44,7 +44,7 @@
 	"settings.schedules.save": "সেভ করুন",
 	"settings.schedules.cancel": "বাতিল",
 	"settings.schedules.stages": "স্টেজ",
-	"settings.schedules.stagesNote": "<a>অংশ</a>-এ এগুলো থামান বা রিস্টার্ট করুন।",
+	"settings.schedules.stagesNote": "<a>ফিচার</a>-এ এগুলো থামান বা রিস্টার্ট করুন।",
 	"settings.schedules.allTime": "সবসময়",
 	"settings.schedules.skip.nothing": "করার কিছু নেই",
 	"settings.schedules.skip.plexOff": "বন্ধ: {page}-এ {setting} চালু করুন",

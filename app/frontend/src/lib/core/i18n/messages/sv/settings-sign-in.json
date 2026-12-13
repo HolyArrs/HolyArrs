@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Välj ett Barnkonto om barn använder det här nätverket. Om den personen tas bort loggar alla in igen.",
 	"settings.signIn.ownerLine": "Ägare · kan ändra allt",
 	"settings.signIn.adminLine": "Admin · kan ändra inställningar",
-	"settings.signIn.memberLine": "Medlem · kan be om titlar",
+	"settings.signIn.memberLine": "Medlem · kan begära titlar",
 	"settings.signIn.homeNets": "Hemnätverk",
 	"settings.signIn.homeNetsHint": "Ett per rad, som 192.168.1.0/24. Upp till 32.",
 	"settings.signIn.linesFixOne": "1 rad behöver rättas",

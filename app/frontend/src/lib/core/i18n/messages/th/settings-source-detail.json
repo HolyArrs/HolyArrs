@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "สถานะ {name}",
-	"settings.sourceDetail.source": "แหล่งที่มา",
-	"settings.sourceDetail.sources": "แหล่งที่มา",
+	"settings.sourceDetail.source": "อินเด็กเซอร์",
+	"settings.sourceDetail.sources": "อินเด็กเซอร์",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ลำดับ {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "ลองตอนนี้",
 	"settings.sourceDetail.glance": "ภาพรวม",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "เวลาตอบสนองเฉลี่ยต่อวัน",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "การเรียกล่าสุด",
-	"settings.sourceDetail.noRecent": "ยังไม่มีการเรียก ลองทดสอบจากแหล่งที่มา",
+	"settings.sourceDetail.noRecent": "ยังไม่มีการเรียก ทดสอบได้จาก อินเด็กเซอร์",
 	"settings.sourceDetail.when": "เมื่อ",
 	"settings.sourceDetail.what": "อะไร",
 	"settings.sourceDetail.result": "ผลลัพธ์",

@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Ondoa {name}?",
 	"settings.alerts.removeFailed": "Imeshindwa kuondoa Alert",
 	"settings.alerts.title": "Arifa",
-	"settings.alerts.add": "Ongeza arifa",
+	"settings.alerts.add": "Ongeza Arifa",
 	"settings.alerts.lead": "Kila mtu pia anapata ujumbe huu ndani ya HolyArrs, kwenye ukurasa wake wa Maombi. Kwa barua pepe na Discord, kila mtu anaongeza anwani yake au kitambulisho chake cha Discord katika Akaunti yangu.",
 	"settings.alerts.change": "Badilisha {name}",
 	"settings.alerts.name": "Jina",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Usalama",
 	"settings.alerts.secNone": "Hakuna (seva ya barua ya ndani pekee)",
 	"settings.alerts.fromAddress": "Anwani ya mtumaji",
-	"settings.alerts.mailUser": "Jina la mtumiaji la barua",
+	"settings.alerts.mailUser": "Jina la mtumiaji wa barua",
 	"settings.alerts.mailPass": "Nenosiri la barua",
 	"settings.alerts.staff": "Anwani za wafanyakazi",
 	"settings.alerts.staffHint": "Wanapata habari za maombi mapya. Waombaji wanapata barua pepe yao wenyewe.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bandika tokeni ya bot",
 	"settings.alerts.pasteApp": "Bandika tokeni ya programu",
 	"settings.alerts.finishTitle": "Kamilisha Arifa zako",
-	"settings.alerts.finishLead": "Arifa hizi ziliingizwa zikiwa zimezimwa. Andika kinachohitajika kwa kila moja, tuma jaribio, kisha iwashe.",
+	"settings.alerts.finishLead": "Arifa hizi ziliingizwa zikiwa zimezimwa. Andika kile kila moja inahitaji, tuma jaribio, kisha uiwashe.",
 	"settings.alerts.turnOn": "Washa",
 	"settings.alerts.turnedOn": "{name} imewashwa",
 	"settings.alerts.emailLead": "Seva za barua ambazo HolyArrs hutumia kutuma Arifa kwa barua pepe.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Kwa kila mahali"
 }

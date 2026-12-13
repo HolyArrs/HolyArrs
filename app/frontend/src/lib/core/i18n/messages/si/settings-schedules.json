@@ -44,7 +44,7 @@
 	"settings.schedules.save": "සුරකින්න",
 	"settings.schedules.cancel": "අවලංගු කරන්න",
 	"settings.schedules.stages": "අදියර",
-	"settings.schedules.stagesNote": "<a>කොටස්</a> හි ඒවා විරාම කරන්න හෝ නැවත අරඹන්න.",
+	"settings.schedules.stagesNote": "<a>විශේෂාංග</a> හි ඒවා විරාම කරන්න හෝ නැවත අරඹන්න.",
 	"settings.schedules.allTime": "සෑම විටම",
 	"settings.schedules.skip.nothing": "කිරීමට කිසිවක් නැත",
 	"settings.schedules.skip.plexOff": "අක්‍රියයි: {page} හි {setting} සක්‍රිය කරන්න",

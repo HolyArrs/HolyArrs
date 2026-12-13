@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Ikheli le-MusicBrainz",
 	"settings.music.optional": "(akuphoqelekile)",
 	"settings.music.mbHint": "Uma kungenalutho kusebenzisa i-musicbrainz.org; izibuko ziyasebenza",
-	"settings.music.cache": "Gcina izimpendulo isikhathi",
+	"settings.music.cache": "Gcina izimpendulo isikhathi esingu-",
 	"settings.music.existing": "Abaculi asebevele beseLibrary",
 	"settings.music.existingDesc": "Banike izilungiselelo ezingenhla. Ama-albhamu nezinhlelo ozikhethe ngesandla zihlala zinjalo.",
 	"settings.music.existingMonitor": "Ngifuna nama-albhamu engezwa yilokhu",

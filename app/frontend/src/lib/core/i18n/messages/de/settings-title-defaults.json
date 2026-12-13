@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Standards für Filme und Serien gespeichert",
-	"settings.titleDefaults.title": "Standards für Filme und Serien",
-	"settings.titleDefaults.titleReadOnly": "Standards für Filme und Serien, nur lesbar",
+	"settings.titleDefaults.saved": "Film- und Serien-Standards gespeichert",
+	"settings.titleDefaults.title": "Film- und Serien-Standards",
+	"settings.titleDefaults.titleReadOnly": "Film- und Serien-Standards, nur lesen",
 	"settings.titleDefaults.readOnly": "Zum Ändern brauchst du die Berechtigung für Einstellungen.",
 	"settings.titleDefaults.movies": "Filme",
 	"settings.titleDefaults.folder": "Bibliotheksordner",

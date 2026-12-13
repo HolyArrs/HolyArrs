@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} veselība",
-	"settings.sourceDetail.source": "Avots",
-	"settings.sourceDetail.sources": "Avoti",
+	"settings.sourceDetail.source": "Indeksētājs",
+	"settings.sourceDetail.sources": "Indeksētāji",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritāte {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Izmēģināt tagad",
 	"settings.sourceDetail.glance": "Īsumā",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Vidējais atbildes laiks dienā",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nesenie izsaukumi",
-	"settings.sourceDetail.noRecent": "Vēl nav izsaukumu. Izmēģini to sadaļā Avoti.",
+	"settings.sourceDetail.noRecent": "Vēl nav izsaukumu. Pārbaudiet to sadaļā Indeksētāji.",
 	"settings.sourceDetail.when": "Kad",
 	"settings.sourceDetail.what": "Kas",
 	"settings.sourceDetail.result": "Rezultāts",

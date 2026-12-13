@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Fă o copie",
 	"settings.pickRules.remove": "Elimină",
 	"settings.pickRules.where": "Unde se alege calitatea",
-	"settings.pickRules.whereFolders": "<a>Dosare de bibliotecă</a>: fiecare dosar are propriul set de calitate, pe care îl primește fiecare titlu nou de acolo.",
+	"settings.pickRules.whereFolders": "<a>Dosare</a>: fiecare dosar are propriul set de calitate, pe care îl primește fiecare titlu nou de acolo.",
 	"settings.pickRules.whereDefaults": "<a>Valori implicite pentru titluri noi</a>: regulile pe care le primește un film sau serial nou.",
 	"settings.pickRules.whereRequests": "<a>Cereri</a>: regulile pe care le primesc cererile aprobate.",
 	"settings.pickRules.whereLists": "<a>Liste externe</a>: regulile pe care le primesc titlurile dintr-o listă.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Se potrivește cu {name}, dar cu niciunul dintre albumele sale.",
 	"settings.pickRules.check.noCopies": "Acest titlu nu are copii de judecat.",
 	"settings.pickRules.check.hasFile": "Are un fișier",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Tipuri media",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Dimensiuni implicite",
 	"settings.pickRules.sizesDesc": "Cel mai mic și cel mai mare fișier pe tip; un set de calitate poate avea propriile valori",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Folosește limite de dimensiune",
+	"settings.pickRules.notYet": "Vine într-o versiune ulterioară. Încă nu se salvează."
 }

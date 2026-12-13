@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Nepodařilo se uložit",
 	"settings.backups.made": "Záloha vytvořena",
 	"settings.backups.makeFailed": "Zálohu se nepodařilo vytvořit",
-	"settings.backups.confirmRemove": "Smazat {name}? Nelze vrátit zpět.",
+	"settings.backups.confirmRemove": "Smazat {name}? Nelze to vrátit zpět.",
 	"settings.backups.deleted": "Záloha smazána",
 	"settings.backups.deleteFailed": "Zálohu se nepodařilo smazat",
 	"settings.backups.confirmRestore": "Obnovit {name}? HolyArrs se restartuje. Změny od té doby se ztratí.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Stáhnout ji může jen vlastník; požádejte ho o to.",
 	"settings.backups.fingerprint": "Otisk klíče",
 	"settings.backups.downloadKit": "Stáhnout sadu klíčů",
-	"settings.backups.restoreKey": "Pro obnovu ho přejmenujte na holyarrs.key a vložte do složky config",
+	"settings.backups.restoreKey": "Pro obnovení ho přejmenujte na holyarrs.key a vložte do složky konfigurace",
 	"settings.backups.offPlan": "Vypnuto",
 	"settings.backups.offAbout": "Žádné automatické zálohy, ani před aktualizací. Zálohy, které vytvoříte sami, fungují dál.",
 	"settings.backups.offKeeps": "Vypnuto zachová zálohy, které už máte."

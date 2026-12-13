@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Справність: {name}",
-	"settings.sourceDetail.source": "Джерело",
-	"settings.sourceDetail.sources": "Джерела",
+	"settings.sourceDetail.source": "Індексатор",
+	"settings.sourceDetail.sources": "Індексатори",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · пріоритет {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Спробувати зараз",
 	"settings.sourceDetail.glance": "Коротко",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Середній час відповіді за день",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Останні виклики",
-	"settings.sourceDetail.noRecent": "Викликів ще немає. Перевір його з розділу «Джерела».",
+	"settings.sourceDetail.noRecent": "Звернень ще немає. Протестуй його в «Індексатори».",
 	"settings.sourceDetail.when": "Коли",
 	"settings.sourceDetail.what": "Що",
 	"settings.sourceDetail.result": "Результат",

@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} vəziyyəti",
-	"settings.sourceDetail.source": "Mənbə",
-	"settings.sourceDetail.sources": "Mənbələr",
+	"settings.sourceDetail.source": "İndeksator",
+	"settings.sourceDetail.sources": "İndeksatorlar",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritet {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "İndi yoxla",
 	"settings.sourceDetail.glance": "Bir baxışda",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gündəlik orta cavab vaxtı",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Son sorğular",
-	"settings.sourceDetail.noRecent": "Hələ sorğu yoxdur. Mənbələrdən yoxlayın.",
+	"settings.sourceDetail.noRecent": "Hələ çağırış yoxdur. İndeksatorlar bölməsindən test edin.",
 	"settings.sourceDetail.when": "Nə vaxt",
 	"settings.sourceDetail.what": "Nə",
 	"settings.sourceDetail.result": "Nəticə",

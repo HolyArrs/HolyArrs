@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Прво се поново пријавите",
 	"settings.layout.confirmPasswordLabel": "Потврди лозинку",
 	"settings.layout.confirmPasswordDesc": "Кључеви, лозинке, људи и резервне копије захтевају твоју лозинку. Важи 10 минута.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Назад на {name}"
 }

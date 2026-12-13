@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Всички видове",
 	"settings.pickRules.removed": "{name} е премахнато",
-	"settings.pickRules.title": "Качество",
+	"settings.pickRules.title": "Правила за качество",
 	"settings.pickRules.add": "Добавяне на набор за качество",
 	"settings.pickRules.yours": "Вашите набори за качество",
 	"settings.pickRules.yoursDesc": "Всяка папка на библиотеката има свой; заглавие може да го замени",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Направи копие",
 	"settings.pickRules.remove": "Премахване",
 	"settings.pickRules.where": "Къде се избира качеството",
-	"settings.pickRules.whereFolders": "<a>Папки на библиотеката</a>: всяка папка има свой набор за качество, който получава всяко ново заглавие там.",
-	"settings.pickRules.whereDefaults": "<a>Настройки по подразбиране за нови заглавия</a>: правилата, които получава нов филм или сериал.",
-	"settings.pickRules.whereRequests": "<a>Правила за заявки</a>: правилата, които получават одобрените заявки.",
+	"settings.pickRules.whereFolders": "<a>Папки</a>: всяка папка има свой набор за качество, който получава всяко ново заглавие там.",
+	"settings.pickRules.whereDefaults": "<a>Стойности за нови заглавия</a>: правилата, които получава нов филм или сериал.",
+	"settings.pickRules.whereRequests": "<a>Заявки</a>: правилата, които получават одобрените заявки.",
 	"settings.pickRules.whereLists": "<a>Външни списъци</a>: правилата, които получават заглавията от даден списък.",
 	"settings.pickRules.whereTitle": "Страницата на заглавието, само за това заглавие",
 	"settings.pickRules.hint": "Копирайте готов набор, за да започнете свой",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Съвпада с {name}, но с никой от албумите му.",
 	"settings.pickRules.check.noCopies": "Това заглавие няма копия за оценка.",
 	"settings.pickRules.check.hasFile": "Има файл",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Видове медия",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Размери по подразбиране",
 	"settings.pickRules.sizesDesc": "Най-малък и най-голям файл по тип; набор за качество може да ползва свои",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Използвай ограничения за размер",
+	"settings.pickRules.notYet": "Идва в по-късна версия. Още не се запазва."
 }

@@ -389,7 +389,7 @@
 	"library.stats.value.unsupportedHint": "HolyArrs የዚህን ዓይነት ፋይል (ለምሳሌ WMV ወይም FLV) ውስጡን ማንበብ አይችልም፣ ስለዚህ በምትኩ የፋይሉን ስም ይጠቀማል። ፋይሉ ደህና ነው፣ አሁንም ይጫወታል።",
 	"library.stats.offTitle": "የእይታ ታሪክ ጠፍቷል",
 	"library.stats.offText": "ባለቤቱ በቅንብሮች › የሚዲያ አገልጋዮች ውስጥ ሊያበራው ይችላል።",
-	"library.stats.offOwner": "በቅንብሮች › የሚዲያ አገልጋዮች ውስጥ «የእይታ ታሪክ አንብብ»ን ያብሩ።",
+	"library.stats.offOwner": "የእይታ ታሪክ አንብብን በቅንብሮች › የሚዲያ አገልጋዮች ውስጥ ያብሩ።",
 	"library.stats.openMediaServers": "የሚዲያ ሰርቨሮችን ክፈት",
 	"library.stats.firstTitle": "የእይታ ታሪክ በርቷል",
 	"library.stats.firstText": "የመጀመሪያው ንባብ በ30 ደቂቃ ውስጥ ይመጣል።",

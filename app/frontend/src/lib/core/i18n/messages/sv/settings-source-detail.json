@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Hälsa för {name}",
-	"settings.sourceDetail.source": "Källa",
-	"settings.sourceDetail.sources": "Källor",
+	"settings.sourceDetail.source": "Indexerare",
+	"settings.sourceDetail.sources": "Indexerare",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritet {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Prova nu",
 	"settings.sourceDetail.glance": "I korthet",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Genomsnittlig svarstid per dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Senaste anrop",
-	"settings.sourceDetail.noRecent": "Inga anrop än. Testa den under Källor.",
+	"settings.sourceDetail.noRecent": "Inga anrop än. Testa den från Indexerare.",
 	"settings.sourceDetail.when": "När",
 	"settings.sourceDetail.what": "Vad",
 	"settings.sourceDetail.result": "Resultat",

@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Plex sunucuların",
 	"settings.mediaServers.plexAddress": "Kullanılacak adres",
 	"settings.mediaServers.plexRelay": "aktarma, yavaş",
-	"settings.mediaServers.plexNotLinked": "Sunucuların arasından seçmek için Plex hesabını Ayarlar › Giriş ve güvenlik bölümünden bağla.",
+	"settings.mediaServers.plexNotLinked": "Sunucuların arasından seçmek için Plex hesabını Ayarlar › Giriş bölümünden bağla.",
 	"settings.mediaServers.plexUsesSignIn": "Plex oturumunu kullanır, bu yüzden token gerekmez.",
 	"settings.mediaServers.pluginLabel": "Eklenti",
 	"settings.mediaServers.pluginPick": "Bir eklenti seçin",

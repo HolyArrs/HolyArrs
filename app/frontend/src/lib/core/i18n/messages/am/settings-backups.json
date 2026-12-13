@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "ሊያወርደው የሚችለው ባለቤቱ ብቻ ነው፤ ይጠይቁት።",
 	"settings.backups.fingerprint": "የቁልፍ አሻራ",
 	"settings.backups.downloadKit": "የቁልፍ ኪት አውርድ",
-	"settings.backups.restoreKey": "ለመመለስ ስሙን ወደ holyarrs.key ይቀይሩ እና በconfig አቃፊው ውስጥ ያስቀምጡት"
+	"settings.backups.restoreKey": "ለመመለስ፣ ስሙን ወደ holyarrs.key ይቀይሩ እና በውቅረት አቃፊው ውስጥ ያስቀምጡት"
 }

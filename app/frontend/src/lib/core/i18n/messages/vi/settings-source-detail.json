@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Tình trạng của {name}",
-	"settings.sourceDetail.source": "Nguồn",
-	"settings.sourceDetail.sources": "Các nguồn",
+	"settings.sourceDetail.source": "Trình chỉ mục",
+	"settings.sourceDetail.sources": "Trình chỉ mục",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ưu tiên {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Thử ngay",
 	"settings.sourceDetail.glance": "Tổng quan",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Thời gian phản hồi trung bình mỗi ngày",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Lệnh gọi gần đây",
-	"settings.sourceDetail.noRecent": "Chưa có lệnh gọi nào. Hãy thử từ mục Nguồn.",
+	"settings.sourceDetail.noRecent": "Chưa có lượt gọi nào. Hãy thử từ Trình chỉ mục.",
 	"settings.sourceDetail.when": "Khi nào",
 	"settings.sourceDetail.what": "Việc gì",
 	"settings.sourceDetail.result": "Kết quả",

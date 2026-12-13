@@ -178,7 +178,7 @@
 	"settings.downloaders.keyWrongLogin": "SABnzbd ने ते युजरनेम आणि पासवर्ड स्वीकारले नाहीत.",
 	"settings.downloaders.keyNotFound": "की वाचता आली नाही. की मिळवा वापरा आणि तिथून कॉपी करा.",
 	"settings.downloaders.pluginKind": "प्लगइन",
-	"settings.downloaders.handlingLead": "What HolyArrs does when a download finishes, stalls or fails, for every downloader.",
+	"settings.downloaders.handlingLead": "प्रत्येक डाउनलोडरसाठी, डाउनलोड पूर्ण होतो, अडकतो किंवा अयशस्वी होतो तेव्हा HolyArrs काय करते.",
 	"settings.downloaders.prefer": "प्राधान्य",
 	"settings.downloaders.preferUsenet": "Usenet",
 	"settings.downloaders.preferTorrent": "टॉरेंट",

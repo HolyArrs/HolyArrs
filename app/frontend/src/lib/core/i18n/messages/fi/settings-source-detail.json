@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name}: kunto",
-	"settings.sourceDetail.source": "Lähde",
-	"settings.sourceDetail.sources": "Lähteet",
+	"settings.sourceDetail.source": "Indeksoija",
+	"settings.sourceDetail.sources": "Indeksoijat",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioriteetti {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Kokeile nyt",
 	"settings.sourceDetail.glance": "Yhdellä silmäyksellä",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Keskimääräinen vasteaika päivittäin",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Viimeisimmät kutsut",
-	"settings.sourceDetail.noRecent": "Ei vielä kutsuja. Testaa se Lähteet-sivulta.",
+	"settings.sourceDetail.noRecent": "Ei vielä kutsuja. Testaa se kohdasta Indeksoijat.",
 	"settings.sourceDetail.when": "Milloin",
 	"settings.sourceDetail.what": "Mitä",
 	"settings.sourceDetail.result": "Tulos",

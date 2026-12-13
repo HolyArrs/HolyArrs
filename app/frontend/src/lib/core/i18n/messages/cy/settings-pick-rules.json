@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Pob math",
 	"settings.pickRules.removed": "{name} wedi'i dynnu",
-	"settings.pickRules.title": "Ansawdd",
+	"settings.pickRules.title": "Rheolau Ansawdd",
 	"settings.pickRules.add": "Ychwanegu set ansawdd",
 	"settings.pickRules.yours": "Eich setiau ansawdd",
 	"settings.pickRules.yoursDesc": "Mae gan bob ffolder Llyfrgell ei un ei hun; gall teitl ei ddiystyru",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Gwneud copi",
 	"settings.pickRules.remove": "Tynnu",
 	"settings.pickRules.where": "Ble mae ansawdd yn cael ei ddewis",
-	"settings.pickRules.whereFolders": "<a>Ffolderi Llyfrgell</a>: mae gan bob ffolder ei set ansawdd ei hun, y mae pob teitl newydd yno'n ei chael.",
-	"settings.pickRules.whereDefaults": "<a>Rhagosodiadau ar gyfer teitlau newydd</a>: y rheolau y mae ffilm neu sioe newydd yn eu cael.",
-	"settings.pickRules.whereRequests": "<a>Rheolau ceisiadau</a>: y rheolau y mae ceisiadau a gymeradwywyd yn eu cael.",
+	"settings.pickRules.whereFolders": "<a>Ffolderi</a>: mae gan bob ffolder ei set ansawdd ei hun, y mae pob teitl newydd yno'n ei chael.",
+	"settings.pickRules.whereDefaults": "<a>Rhagosodiadau ar gyfer teitlau newydd</a>: y rheolau y mae ffilm neu gyfres newydd yn eu cael.",
+	"settings.pickRules.whereRequests": "<a>Ceisiadau</a>: y rheolau y mae ceisiadau a gymeradwywyd yn eu cael.",
 	"settings.pickRules.whereLists": "<a>Rhestrau allanol</a>: y rheolau y mae teitlau o restr yn eu cael.",
 	"settings.pickRules.whereTitle": "Tudalen teitl, ar gyfer y teitl hwnnw yn unig",
 	"settings.pickRules.hint": "Copïwch set barod i ddechrau eich un eich hun",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Yn cyfateb i {name}, ond dim un o'i albymau.",
 	"settings.pickRules.check.noCopies": "Nid oes gan y teitl hwn gopïau i'w barnu.",
 	"settings.pickRules.check.hasFile": "Mae ganddo ffeil",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Mathau o gyfryngau",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Meintiau rhagosodedig",
 	"settings.pickRules.sizesDesc": "Ffeil leiaf a mwyaf fesul math; gall set ansawdd ddefnyddio ei rhai ei hun",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Defnyddio terfynau maint",
+	"settings.pickRules.notYet": "Yn dod mewn fersiwn diweddarach. Heb ei gadw eto."
 }

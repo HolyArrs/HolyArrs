@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "Rhoi pob ffolder ffilm mewn ffolder o'i genre cyntaf, fel Drama/Heat (1995). Mae ffilmiau newydd ac ailenwi yn ei ddilyn.",
 	"settings.naming.groupFlatNote": "Nid yw ffilmiau mewn ffolder sydd wedi'i osod i'w cadw fel ffeiliau byth yn cael eu grwpio.",
 	"settings.naming.groupByLetter": "Grwpio yn ôl y llythyren gyntaf",
-	"settings.naming.groupByLetterHint": "Rhoi pob ffolder ffilm mewn ffolder o'i llythyren gyntaf, fel H/Heat (1995). Mae ffilmiau newydd ac ailenwi yn ei ddilyn.",
+	"settings.naming.groupByLetterHint": "Rhowch bob ffolder ffilm a chyfres mewn ffolder o'i llythyren gyntaf, fel H/Heat (1995). Mae teitlau newydd ac ailenwi'n ei ddilyn.",
 	"settings.naming.keepArticles": "Cadw The, A ac An yn y llythyren",
 	"settings.naming.keepArticlesHint": "Defnyddio llythyren gyntaf yr enw fel y'i hysgrifennwyd: T ar gyfer The Matrix, nid M. Ffilmiau a sioeau. Dim ond wrth ailenwi y mae ffolderi sydd eisoes wedi'u gwneud yn symud.",
 	"settings.naming.showGroupByLetterHint": "Rhoi pob ffolder sioe newydd mewn ffolder o'i llythyren gyntaf, fel O/The Office (2005).",

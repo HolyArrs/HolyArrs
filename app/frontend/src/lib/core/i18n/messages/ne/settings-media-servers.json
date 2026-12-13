@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "तपाईंका Plex सर्भरहरू",
 	"settings.mediaServers.plexAddress": "प्रयोग गर्ने ठेगाना",
 	"settings.mediaServers.plexRelay": "रिले, ढिलो",
-	"settings.mediaServers.plexNotLinked": "आफ्ना सर्भरबाट छान्न सेटिङ › साइन इन र सुरक्षा मा आफ्नो Plex खाता जोड्नुहोस्।",
+	"settings.mediaServers.plexNotLinked": "आफ्ना सर्भरबाट छान्न सेटिङ › साइन इन मा आफ्नो Plex खाता जोड्नुहोस्।",
 	"settings.mediaServers.plexUsesSignIn": "तपाईंको Plex साइन इन प्रयोग गर्छ, त्यसैले token चाहिँदैन।",
 	"settings.mediaServers.pluginLabel": "प्लगइन",
 	"settings.mediaServers.pluginPick": "प्लगइन छान्नुहोस्",

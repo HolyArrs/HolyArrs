@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Aðeins eigandinn getur sótt hann; biddu hann um það.",
 	"settings.backups.fingerprint": "Fingrafar lykils",
 	"settings.backups.downloadKit": "Sækja lyklapakka",
-	"settings.backups.restoreKey": "Til að endurheimta, endurnefndu hana í holyarrs.key og settu hana í config-möppuna",
+	"settings.backups.restoreKey": "Til að endurheimta skaltu endurnefna hana holyarrs.key og setja hana í config-möppuna",
 	"settings.backups.offPlan": "Af",
 	"settings.backups.offAbout": "Engin sjálfvirk öryggisafrit, ekki einu sinni fyrir uppfærslu. Afrit sem þú gerir sjálf(ur) virka áfram.",
 	"settings.backups.offKeeps": "Af heldur öryggisafritunum sem þú átt nú þegar."

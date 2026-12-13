@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Bütün növlər",
 	"settings.pickRules.removed": "{name} silindi",
-	"settings.pickRules.title": "Keyfiyyət",
+	"settings.pickRules.title": "Keyfiyyət qaydaları",
 	"settings.pickRules.add": "Keyfiyyət dəsti əlavə et",
 	"settings.pickRules.yours": "Keyfiyyət dəstləriniz",
 	"settings.pickRules.yoursDesc": "Hər Kitabxana qovluğunun özününkü var; ad onu əvəz edə bilər",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Surət çıxar",
 	"settings.pickRules.remove": "Sil",
 	"settings.pickRules.where": "Keyfiyyət harada seçilir",
-	"settings.pickRules.whereFolders": "<a>Kitabxana qovluqları</a>: hər qovluğun öz keyfiyyət dəsti var, oradakı hər yeni ad onu alır.",
+	"settings.pickRules.whereFolders": "<a>Qovluqlar</a>: hər qovluğun öz keyfiyyət dəsti var, oradakı hər yeni ad onu alır.",
 	"settings.pickRules.whereDefaults": "<a>Yeni başlıqlar üçün standartlar</a>: yeni film və ya serialın aldığı qaydalar.",
-	"settings.pickRules.whereRequests": "<a>Sorğu qaydaları</a>: təsdiqlənmiş sorğuların aldığı qaydalar.",
+	"settings.pickRules.whereRequests": "<a>Sorğular</a>: təsdiqlənmiş sorğuların aldığı qaydalar.",
 	"settings.pickRules.whereLists": "<a>Kənar siyahılar</a>: siyahıdan gələn adların aldığı qaydalar.",
 	"settings.pickRules.whereTitle": "Adın səhifəsi, yalnız o ad üçün",
 	"settings.pickRules.hint": "Özünüzünkünə başlamaq üçün hazır dəstin surətini çıxarın",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} ilə uyğundur, amma onun heç bir albomu ilə yox.",
 	"settings.pickRules.check.noCopies": "Bu adın qiymətləndiriləcək nüsxəsi yoxdur.",
 	"settings.pickRules.check.hasFile": "Faylı var",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Media növləri",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Standart ölçülər",
 	"settings.pickRules.sizesDesc": "Hər növ üçün ən kiçik və ən böyük fayl; keyfiyyət dəsti özününkünü istifadə edə bilər",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Ölçü limitlərindən istifadə et",
+	"settings.pickRules.notYet": "Sonrakı versiyada gələcək. Hələ saxlanmır."
 }

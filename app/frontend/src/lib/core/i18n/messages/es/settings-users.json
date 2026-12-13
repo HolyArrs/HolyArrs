@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Eliminado en el servidor de {word}, por eso se desactivó aquí",
 	"settings.users.delete": "Eliminar",
 	"settings.users.deleteName": "Eliminar a {name}",
-	"settings.users.confirmDelete": "¿Eliminar a {name}? Se cierra su sesión para siempre y sus claves desaparecen. Sus solicitudes se quedan, como persona eliminada.",
+	"settings.users.confirmDelete": "¿Eliminar a {name}? Ya no podrá iniciar sesión. Sus solicitudes se quedan. Para pausar a alguien, desactiva su cuenta.",
 	"settings.users.deleteYes": "Eliminar persona",
 	"settings.users.keep": "Conservar",
 	"settings.users.deleted": "{name} eliminado",

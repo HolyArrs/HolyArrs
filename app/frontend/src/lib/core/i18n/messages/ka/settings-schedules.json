@@ -44,7 +44,7 @@
 	"settings.schedules.save": "შენახვა",
 	"settings.schedules.cancel": "გაუქმება",
 	"settings.schedules.stages": "ეტაპები",
-	"settings.schedules.stagesNote": "დააპაუზეთ ან გადატვირთეთ ისინი <a>ნაწილებში</a>.",
+	"settings.schedules.stagesNote": "დააპაუზეთ ან გადატვირთეთ ისინი <a>ფუნქციები</a>.",
 	"settings.schedules.allTime": "მუდმივად",
 	"settings.schedules.skip.nothing": "გასაკეთებელი არაფერია",
 	"settings.schedules.skip.plexOff": "გამორთულია: ჩართეთ {setting} — {page}",

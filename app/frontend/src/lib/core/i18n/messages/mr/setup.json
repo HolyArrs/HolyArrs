@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "वापरकर्तानाव आणि पासवर्ड जोडा.",
 	"setup.folders": "फोल्डर",
 	"setup.downloader": "डाउनलोडर",
-	"setup.source": "स्रोत",
+	"setup.source": "इंडेक्सर",
 	"setup.alertsNeedKeyOne": "सूचना: 1 ला की लागते",
 	"setup.alertsNeedKey": "सूचना: {n} ना की लागते",
 	"setup.folderNoAccess": "HolyArrs हा फोल्डर उघडू शकत नाही. त्याच्या परवानग्या तपासा.",

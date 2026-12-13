@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Serveri që duhet të ndajnë njerëzit",
 	"settings.signIn.anyServer": "Çdo server",
 	"settings.signIn.typeId": "Shkruaj ID-në e serverit",
-	"settings.signIn.serverId": "ID e serverit që duhet të ndajnë njerëzit (opsionale)",
+	"settings.signIn.serverId": "ID-ja e serverit që njerëzit duhet të ndajnë (opsionale)",
 	"settings.signIn.serverIdHint": "Vetëm njerëzit me të cilët ndahet mund të bashkohen",
 	"settings.signIn.serverAddress": "Adresa e serverit {app}",
 	"settings.signIn.test": "Testo",

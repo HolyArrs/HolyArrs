@@ -388,7 +388,7 @@
 	"library.stats.value.unsupported": "Från filnamnet",
 	"library.stats.value.unsupportedHint": "HolyArrs kan inte läsa innehållet i den här filtypen (till exempel WMV eller FLV), så det använder filnamnet i stället. Filen är hel och går att spela.",
 	"library.stats.offTitle": "Tittarhistorik är av",
-	"library.stats.offText": "Ägaren kan slå på den i Inställningar › Mediaservrar.",
+	"library.stats.offText": "Ägaren kan slå på det i Inställningar › Mediaservrar.",
 	"library.stats.offOwner": "Slå på Läs tittarhistorik i Inställningar › Mediaservrar.",
 	"library.stats.openMediaServers": "Öppna Mediaservrar",
 	"library.stats.firstTitle": "Tittarhistorik är på",

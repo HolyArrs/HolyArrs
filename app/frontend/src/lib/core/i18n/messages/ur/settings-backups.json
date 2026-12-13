@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "اسے صرف مالک ڈاؤن لوڈ کر سکتا ہے؛ ان سے کہیں۔",
 	"settings.backups.fingerprint": "کی فنگر پرنٹ",
 	"settings.backups.downloadKit": "کی کٹ ڈاؤن لوڈ کریں",
-	"settings.backups.restoreKey": "بحال کرنے کے لیے اس کا نام بدل کر holyarrs.key رکھیں اور config فولڈر میں ڈالیں"
+	"settings.backups.restoreKey": "بحال کرنے کے لیے، اس کا نام holyarrs.key رکھ کر config فولڈر میں ڈالیں"
 }

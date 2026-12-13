@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Isi nama pengguna dan kata sandi.",
 	"setup.folders": "Folder",
 	"setup.downloader": "Pengunduh",
-	"setup.source": "Sumber",
+	"setup.source": "Indexer",
 	"setup.alertsNeedKeyOne": "Peringatan: 1 perlu kunci",
 	"setup.alertsNeedKey": "Peringatan: {n} perlu kunci",
 	"setup.folderNoAccess": "HolyArrs tidak bisa membuka folder ini. Periksa izinnya.",

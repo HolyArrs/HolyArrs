@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "Hagyja őket kikapcsolva",
 	"settings.outsideLists.futureHint": "A jövőbeli évadok csak a később megjelenő évadokat töltik le automatikusan.",
 	"settings.outsideLists.laterHint": "Mi történik a később megjelenő évaddal.",
-	"settings.outsideLists.hours": "Beolvasás ennyi óránként",
+	"settings.outsideLists.hours": "Beolvasás ennyi időnként",
 	"settings.outsideLists.hoursHint": "6–168 óra. A mentés most beolvassa.",
 	"settings.outsideLists.keep": "Automatikus letöltés",
 	"settings.outsideLists.keepShows": "A fent kiválasztott évadok új epizódjai maguktól letöltődnek.",

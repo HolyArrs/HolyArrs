@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "كل الأنواع",
 	"settings.pickRules.removed": "تمت إزالة {name}",
-	"settings.pickRules.title": "الجودة",
+	"settings.pickRules.title": "قواعد الجودة",
 	"settings.pickRules.add": "أضف مجموعة جودة",
 	"settings.pickRules.yours": "مجموعات الجودة الخاصة بك",
 	"settings.pickRules.yoursDesc": "لكل مجلد مكتبة مجموعته؛ ويمكن لأي عمل تجاوزها",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "إنشاء نسخة",
 	"settings.pickRules.remove": "إزالة",
 	"settings.pickRules.where": "أين تُختار الجودة",
-	"settings.pickRules.whereFolders": "<a>مجلدات المكتبة</a>: لكل مجلد مجموعة جودة خاصة به، يحصل عليها كل عمل جديد فيه.",
-	"settings.pickRules.whereDefaults": "<a>الإعدادات الافتراضية للعناوين الجديدة</a>: القواعد التي يحصل عليها الفيلم أو المسلسل الجديد.",
-	"settings.pickRules.whereRequests": "<a>قواعد الطلبات</a>: القواعد التي تحصل عليها الطلبات الموافق عليها.",
+	"settings.pickRules.whereFolders": "<a>المجلدات</a>: لكل مجلد مجموعة جودة خاصة به، يحصل عليها كل عمل جديد فيه.",
+	"settings.pickRules.whereDefaults": "<a>الافتراضيات للأعمال الجديدة</a>: القواعد التي يأخذها فيلم أو مسلسل جديد.",
+	"settings.pickRules.whereRequests": "<a>الطلبات</a>: القواعد التي تأخذها الطلبات الموافق عليها.",
 	"settings.pickRules.whereLists": "<a>القوائم الخارجية</a>: القواعد التي تحصل عليها الأعمال القادمة من قائمة.",
 	"settings.pickRules.whereTitle": "صفحة العمل، لهذا العمل فقط",
 	"settings.pickRules.hint": "انسخ مجموعة جاهزة لتبدأ مجموعتك",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "يطابق {name}، لكن لا يطابق أيًّا من ألبوماته.",
 	"settings.pickRules.check.noCopies": "لا توجد نسخ لهذا العنوان للحكم عليها.",
 	"settings.pickRules.check.hasFile": "لديه ملف",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "أنواع الوسائط",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "الأحجام الافتراضية",
 	"settings.pickRules.sizesDesc": "أصغر وأكبر ملف لكل نوع؛ يمكن لمجموعة الجودة استخدام قيمها الخاصة",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "استخدم حدود الحجم",
+	"settings.pickRules.notYet": "سيأتي في إصدار لاحق. لا يُحفظ بعد."
 }

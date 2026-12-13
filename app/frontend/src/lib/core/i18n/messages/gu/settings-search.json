@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "પૂરતા સારાથી નીચેના શીર્ષકો માટે",
 	"settings.search.episodes": "ખૂટતા એપિસોડ પણ શોધો",
 	"settings.search.episodesHint": "પ્રસારિત એપિસોડ; ઘણા ખૂટતા હોય ત્યારે આખી સીઝન",
-	"settings.search.feedMinutes": "સ્રોત ફીડ દર આટલે ચકાસો",
+	"settings.search.feedMinutes": "ઇન્ડેક્સર ફીડ દર આટલે તપાસો",
 	"settings.search.feedMinutesHint": "10–120; 0 તેમને બંધ કરે છે",
 	"settings.search.early": "વહેલી અને નકલી રિલીઝ",
 	"settings.search.earlyDesc": "ડાઉનલોડ થતા પહેલા નકારાય છે",

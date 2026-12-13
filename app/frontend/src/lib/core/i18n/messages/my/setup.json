@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "အသုံးပြုသူအမည်နှင့် စကားဝှက် ထည့်ပါ။",
 	"setup.folders": "ဖိုဒါများ",
 	"setup.downloader": "ဒေါင်းလုဒ်ဆွဲသူ",
-	"setup.source": "ရင်းမြစ်",
+	"setup.source": "အင်ဒက်ဆာ",
 	"setup.alertsNeedKeyOne": "သတိပေးချက်များ: 1 ခု ကီးလိုသည်",
 	"setup.alertsNeedKey": "သတိပေးချက်များ: {n} ခု ကီးလိုသည်",
 	"setup.folderNoAccess": "HolyArrs သည် ဤဖိုဒါကို ဖွင့်၍မရပါ။ ခွင့်ပြုချက်များကို စစ်ပါ။",

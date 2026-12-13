@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} 健康状况",
-	"settings.sourceDetail.source": "来源",
-	"settings.sourceDetail.sources": "来源",
+	"settings.sourceDetail.source": "索引器",
+	"settings.sourceDetail.sources": "索引器",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · 优先级 {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "立即尝试",
 	"settings.sourceDetail.glance": "概览",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "每日平均响应时间",
 	"settings.sourceDetail.timeTitle": "{day}：{avg}",
 	"settings.sourceDetail.recent": "最近的调用",
-	"settings.sourceDetail.noRecent": "还没有调用。可以在“来源”中测试。",
+	"settings.sourceDetail.noRecent": "还没有调用。请在“索引器”中测试。",
 	"settings.sourceDetail.when": "时间",
 	"settings.sourceDetail.what": "内容",
 	"settings.sourceDetail.result": "结果",

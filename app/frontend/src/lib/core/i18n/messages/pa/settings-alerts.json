@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} ਹਟਾਈਏ?",
 	"settings.alerts.removeFailed": "Alert ਹਟਾਇਆ ਨਹੀਂ ਜਾ ਸਕਿਆ",
 	"settings.alerts.title": "Alerts",
-	"settings.alerts.add": "Alert ਜੋੜੋ",
+	"settings.alerts.add": "ਅਲਰਟ ਜੋੜੋ",
 	"settings.alerts.lead": "ਹਰ ਕਿਸੇ ਨੂੰ ਇਹ ਸੁਨੇਹੇ HolyArrs ਅੰਦਰ, ਉਹਨਾਂ ਦੇ Requests ਪੰਨੇ 'ਤੇ ਵੀ ਮਿਲਦੇ ਹਨ। ਈਮੇਲ ਅਤੇ Discord ਲਈ, ਹਰ ਵਿਅਕਤੀ My account ਵਿੱਚ ਆਪਣਾ ਪਤਾ ਜਾਂ Discord ਯੂਜ਼ਰ ID ਜੋੜਦਾ ਹੈ।",
 	"settings.alerts.change": "{name} ਬਦਲੋ",
 	"settings.alerts.name": "ਨਾਂ",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "ਸੁਰੱਖਿਆ",
 	"settings.alerts.secNone": "ਕੋਈ ਨਹੀਂ (ਸਿਰਫ਼ ਲੋਕਲ ਮੇਲ ਸਰਵਰ)",
 	"settings.alerts.fromAddress": "ਭੇਜਣ ਵਾਲਾ ਪਤਾ",
-	"settings.alerts.mailUser": "ਮੇਲ ਯੂਜ਼ਰ ਨਾਂ",
+	"settings.alerts.mailUser": "ਮੇਲ ਯੂਜ਼ਰ ਨਾਮ",
 	"settings.alerts.mailPass": "ਮੇਲ ਪਾਸਵਰਡ",
 	"settings.alerts.staff": "ਸਟਾਫ਼ ਪਤੇ",
 	"settings.alerts.staffHint": "ਨਵੀਆਂ ਬੇਨਤੀਆਂ ਬਾਰੇ ਸੁਣਦੇ ਹਨ। ਬੇਨਤੀ ਕਰਨ ਵਾਲਿਆਂ ਨੂੰ ਆਪਣੀ ਈਮੇਲ ਮਿਲਦੀ ਹੈ।",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "ਬੋਟ ਟੋਕਨ ਪੇਸਟ ਕਰੋ",
 	"settings.alerts.pasteApp": "ਐਪ ਟੋਕਨ ਪੇਸਟ ਕਰੋ",
 	"settings.alerts.finishTitle": "ਆਪਣੇ ਅਲਰਟ ਪੂਰੇ ਕਰੋ",
-	"settings.alerts.finishLead": "ਇਹ ਅਲਰਟ ਬੰਦ ਹਾਲਤ ਵਿੱਚ ਇੰਪੋਰਟ ਹੋਏ ਹਨ। ਹਰ ਇੱਕ ਨੂੰ ਜੋ ਚਾਹੀਦਾ ਹੈ ਲਿਖੋ, ਟੈਸਟ ਭੇਜੋ, ਫਿਰ ਚਾਲੂ ਕਰੋ।",
+	"settings.alerts.finishLead": "ਇਹ ਅਲਰਟ ਬੰਦ ਹਾਲਤ ਵਿੱਚ ਇੰਪੋਰਟ ਹੋਏ। ਹਰ ਇੱਕ ਨੂੰ ਜੋ ਚਾਹੀਦਾ ਹੈ ਟਾਈਪ ਕਰੋ, ਟੈਸਟ ਭੇਜੋ, ਫਿਰ ਚਾਲੂ ਕਰੋ।",
 	"settings.alerts.turnOn": "ਚਾਲੂ ਕਰੋ",
 	"settings.alerts.turnedOn": "{name} ਚਾਲੂ ਹੈ",
 	"settings.alerts.emailLead": "ਮੇਲ ਸਰਵਰ ਜੋ HolyArrs ਈਮੇਲ ਰਾਹੀਂ Alerts ਭੇਜਣ ਲਈ ਵਰਤਦਾ ਹੈ।",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "ਹਰ ਥਾਂ ਲਈ"
 }

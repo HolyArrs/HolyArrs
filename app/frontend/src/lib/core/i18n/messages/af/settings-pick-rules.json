@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Elke soort",
 	"settings.pickRules.removed": "{name} verwyder",
-	"settings.pickRules.title": "Kwaliteit",
+	"settings.pickRules.title": "Kwaliteitreëls",
 	"settings.pickRules.add": "Voeg ’n kwaliteitstel by",
 	"settings.pickRules.yours": "Jou kwaliteitstelle",
 	"settings.pickRules.yoursDesc": "Elke Biblioteekvouer het sy eie; ’n titel kan dit oorskryf",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Maak ’n kopie",
 	"settings.pickRules.remove": "Verwyder",
 	"settings.pickRules.where": "Waar kwaliteit gekies word",
-	"settings.pickRules.whereFolders": "<a>Biblioteekvouers</a>: elke vouer het sy eie kwaliteitstel, wat elke nuwe titel daar kry.",
+	"settings.pickRules.whereFolders": "<a>Gidse</a>: elke vouer het sy eie kwaliteitstel, wat elke nuwe titel daar kry.",
 	"settings.pickRules.whereDefaults": "<a>Verstekke vir nuwe titels</a>: die reëls wat ’n nuwe fliek of reeks kry.",
-	"settings.pickRules.whereRequests": "<a>Versoekreëls</a>: die reëls wat goedgekeurde versoeke kry.",
+	"settings.pickRules.whereRequests": "<a>Versoeke</a>: die reëls wat goedgekeurde versoeke kry.",
 	"settings.pickRules.whereLists": "<a>Buitelyste</a>: die reëls wat titels van ’n lys kry.",
 	"settings.pickRules.whereTitle": "’n Titel se bladsy, net vir daardie titel",
 	"settings.pickRules.hint": "Kopieer ’n klaargemaakte stel om jou eie te begin",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Pas by {name}, maar by geen van sy albums nie.",
 	"settings.pickRules.check.noCopies": "Hierdie titel het geen kopieë om te beoordeel nie.",
 	"settings.pickRules.check.hasFile": "Het ’n lêer",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Mediatipes",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Verstekgroottes",
 	"settings.pickRules.sizesDesc": "Kleinste en grootste lêer per tipe; ’n kwaliteitstel kan sy eie gebruik",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Gebruik groottebeperkings",
+	"settings.pickRules.notYet": "Kom in ’n latere weergawe. Nog nie gestoor nie."
 }

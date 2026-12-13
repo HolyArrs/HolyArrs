@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Parol o‘rnatish va import qilish",
 	"settings.move.moveItems": "{items} import qilinsinmi?",
 	"settings.move.from": "Manba: {apps}.",
-	"settings.move.undoLaterEmbedded": "Pauzadagi elementlar pauzada qoladi. Buni keyinroq keyingi ekrandagi Oldingi importlar bo‘limidan yoki sozlashdan so‘ng Sozlamalar › Boshqa ilovalardan import bo‘limidan bekor qilishingiz mumkin.",
+	"settings.move.undoLaterEmbedded": "Toʻxtatilgan elementlar toʻxtatilgan holda qoladi. Buni keyinroq keyingi ekrandagi Oldingi importlardan yoki sozlashdan keyin Sozlamalar › Eski ilovalardan import boʻlimida bekor qilishingiz mumkin.",
 	"settings.move.undoLaterPage": "Pauzadagi elementlar pauzada qoladi. Buni keyinroq shu sahifadagi Oldingi importlar bo‘limidan bekor qilishingiz mumkin.",
 	"settings.move.undoId": "{id} importi bekor qilinsinmi?",
 	"settings.move.undoQuestion": "Bu import bekor qilinsinmi?",

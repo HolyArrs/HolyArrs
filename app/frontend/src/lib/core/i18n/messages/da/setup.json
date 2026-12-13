@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Tilføj brugernavn og adgangskode.",
 	"setup.folders": "Mapper",
 	"setup.downloader": "Downloader",
-	"setup.source": "Kilde",
+	"setup.source": "Indekserer",
 	"setup.alertsNeedKeyOne": "Underretninger: 1 mangler en nøgle",
 	"setup.alertsNeedKey": "Underretninger: {n} mangler en nøgle",
 	"setup.folderNoAccess": "HolyArrs kan ikke åbne denne mappe. Tjek dens tilladelser.",

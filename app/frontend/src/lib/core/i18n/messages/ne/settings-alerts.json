@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} हटाउने?",
 	"settings.alerts.removeFailed": "Alert हटाउन सकिएन",
 	"settings.alerts.title": "Alert",
-	"settings.alerts.add": "Alert थप्नुहोस्",
+	"settings.alerts.add": "सूचना थप्नुहोस्",
 	"settings.alerts.lead": "सबैले यी सन्देश HolyArrs भित्र आफ्नो अनुरोधहरू पेजमा पनि पाउँछन्। इमेल र Discord का लागि, प्रत्येक व्यक्तिले My account मा आफ्नो ठेगाना वा Discord user ID थप्छन्।",
 	"settings.alerts.change": "{name} बदल्नुहोस्",
 	"settings.alerts.name": "नाम",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "बट टोकन टाँस्नुहोस्",
 	"settings.alerts.pasteApp": "एप टोकन टाँस्नुहोस्",
 	"settings.alerts.finishTitle": "आफ्ना सूचनाहरू पूरा गर्नुहोस्",
-	"settings.alerts.finishLead": "यी सूचनाहरू बन्द अवस्थामा इम्पोर्ट भए। हरेकलाई चाहिने कुरा लेख्नुहोस्, परीक्षण पठाउनुहोस्, अनि खोल्नुहोस्।",
+	"settings.alerts.finishLead": "यी सूचनाहरू बन्द अवस्थामा आयात भए। हरेकलाई चाहिने कुरा टाइप गर्नुहोस्, परीक्षण पठाउनुहोस्, अनि खोल्नुहोस्।",
 	"settings.alerts.turnOn": "खोल्नुहोस्",
 	"settings.alerts.turnedOn": "{name} खुला छ",
 	"settings.alerts.emailLead": "HolyArrs ले इमेलबाट Alerts पठाउन प्रयोग गर्ने मेल सर्भरहरू।",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "हरेक ठाउँका लागि"
 }

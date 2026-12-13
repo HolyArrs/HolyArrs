@@ -58,7 +58,7 @@
 	"settings.alerts.security": "ደህንነት",
 	"settings.alerts.secNone": "ምንም (የአካባቢ የመልዕክት ሰርቨር ብቻ)",
 	"settings.alerts.fromAddress": "የላኪ አድራሻ",
-	"settings.alerts.mailUser": "የመልዕክት ተጠቃሚ ስም",
+	"settings.alerts.mailUser": "የኢሜይል ተጠቃሚ ስም",
 	"settings.alerts.mailPass": "የመልዕክት የይለፍ ቃል",
 	"settings.alerts.staff": "የሠራተኞች አድራሻዎች",
 	"settings.alerts.staffHint": "ስለ አዲስ ጥያቄዎች ይሰማሉ። ጠያቂዎች የራሳቸውን ኢሜይል ያገኛሉ።",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "የቦት ቶክኑን ይለጥፉ",
 	"settings.alerts.pasteApp": "የመተግበሪያ ቶክኑን ይለጥፉ",
 	"settings.alerts.finishTitle": "ማንቂያዎችዎን ይጨርሱ",
-	"settings.alerts.finishLead": "እነዚህ ማንቂያዎች ጠፍተው ገብተዋል። እያንዳንዱ የሚያስፈልገውን ይጻፉ፣ ሙከራ ይላኩ፣ ከዚያ ያብሩት።",
+	"settings.alerts.finishLead": "እነዚህ ማንቂያዎች ጠፍተው ገብተዋል። እያንዳንዱ የሚያስፈልገውን ይተይቡ፣ ሙከራ ይላኩ፣ ከዚያ ያብሩት።",
 	"settings.alerts.turnOn": "አብራ",
 	"settings.alerts.turnedOn": "{name} በርቷል",
 	"settings.alerts.emailLead": "HolyArrs ማንቂያዎችን በኢሜይል ለመላክ የሚጠቀምባቸው የመልዕክት አገልጋዮች።",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "ለእያንዳንዱ ቦታ"
 }

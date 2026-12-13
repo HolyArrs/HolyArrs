@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Nur der Besitzer kann es herunterladen; bitte ihn darum.",
 	"settings.backups.fingerprint": "Schlüssel-Fingerabdruck",
 	"settings.backups.downloadKit": "Schlüssel-Set herunterladen",
-	"settings.backups.restoreKey": "Zum Wiederherstellen in holyarrs.key umbenennen und in den config-Ordner legen"
+	"settings.backups.restoreKey": "Zum Wiederherstellen in holyarrs.key umbenennen und in den Konfigurationsordner legen"
 }

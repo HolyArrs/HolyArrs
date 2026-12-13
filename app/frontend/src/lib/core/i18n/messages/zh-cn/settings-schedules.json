@@ -44,7 +44,7 @@
 	"settings.schedules.save": "保存",
 	"settings.schedules.cancel": "取消",
 	"settings.schedules.stages": "环节",
-	"settings.schedules.stagesNote": "可在<a>功能模块</a>中暂停或重启。",
+	"settings.schedules.stagesNote": "可在<a>功能</a>中暂停或重启。",
 	"settings.schedules.allTime": "一直运行",
 	"settings.schedules.skip.nothing": "无事可做",
 	"settings.schedules.skip.plexOff": "已关闭：在{page}中打开{setting}",

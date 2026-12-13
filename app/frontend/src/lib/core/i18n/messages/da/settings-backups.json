@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Kun ejeren kan downloade det; bed vedkommende om det.",
 	"settings.backups.fingerprint": "Nøglens fingeraftryk",
 	"settings.backups.downloadKit": "Download nøglesæt",
-	"settings.backups.restoreKey": "For at gendanne skal du omdøbe den til holyarrs.key og lægge den i mappen config",
+	"settings.backups.restoreKey": "For at gendanne skal du omdøbe den til holyarrs.key og lægge den i config-mappen",
 	"settings.backups.offPlan": "Fra",
 	"settings.backups.offAbout": "Ingen automatiske sikkerhedskopier, heller ikke før en opdatering. Kopier, du selv laver, virker stadig.",
 	"settings.backups.offKeeps": "Fra beholder de sikkerhedskopier, du allerede har."

@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Ühenda rakendusi nagu Jellyseerr või Ombi. Kes saab taotleda ja kinnitused on jaotises",
+	"settings.requestApps.whoLink": "Kasutajad ja juurdepääs › Taotlused",
+	"settings.requestApps.howTitle": "Kuidas üht ühendada",
+	"settings.requestApps.how": "Lisa taotlusrakenduses HolyArrs Sonarri või Radarri serverina selle serveri aadressi ja API-võtmega. Selle taotlused jõuavad siis HolyArrsi nagu kõik teised.",
+	"settings.requestApps.keyLink": "Hangi API-võti jaotisest API-võtmed ›",
+	"settings.downloadApps.intro": "Allalaadimis- ja indekseerimisrakendused seadistatakse üks kord, jaotises Allalaadimised.",
+	"settings.downloadApps.downloaders": "Allalaadijad",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd ja muud allalaadimisrakendused",
+	"settings.downloadApps.indexers": "Indekseerijad",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett ja saidid, kust HolyArrs otsib"
 }

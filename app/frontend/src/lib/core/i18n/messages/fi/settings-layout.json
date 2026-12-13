@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Kirjaudu ensin uudelleen",
 	"settings.layout.confirmPasswordLabel": "Vahvista salasanasi",
 	"settings.layout.confirmPasswordDesc": "Avaimet, salasanat, käyttäjät ja varmuuskopiot vaativat salasanasi. Voimassa 10 minuuttia.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Takaisin: {name}"
 }

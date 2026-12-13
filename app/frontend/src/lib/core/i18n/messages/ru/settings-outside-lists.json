@@ -35,7 +35,7 @@
 	"settings.outsideLists.laterHint": "Что делать с сезоном, который выйдет позже.",
 	"settings.outsideLists.hours": "Читать каждые",
 	"settings.outsideLists.hoursHint": "От 6 до 168 часов. При сохранении список читается сразу.",
-	"settings.outsideLists.keep": "Скачивать автоматически",
+	"settings.outsideLists.keep": "Автозагрузка",
 	"settings.outsideLists.keepShows": "Новые серии сезонов, выбранных выше, скачиваются сами.",
 	"settings.outsideLists.keepMovies": "Для добавленных фильмов ищутся копии, а позже и копии получше.",
 	"settings.outsideLists.search": "Искать при добавлении",

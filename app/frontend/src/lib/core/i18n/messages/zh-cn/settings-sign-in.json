@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "如果孩子使用这个网络，请选择一个儿童账号。该人被删除后，所有人需要重新登录。",
 	"settings.signIn.ownerLine": "所有者 · 可更改一切",
 	"settings.signIn.adminLine": "管理员 · 可更改设置",
-	"settings.signIn.memberLine": "成员 · 可请求作品",
+	"settings.signIn.memberLine": "成员 · 可以请求条目",
 	"settings.signIn.homeNets": "家庭网络",
 	"settings.signIn.homeNetsHint": "每行一个，如 192.168.1.0/24。最多 32 个。",
 	"settings.signIn.linesFixOne": "1 行需要修正",

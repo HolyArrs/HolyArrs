@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Unganisha programu kama Jellyseerr au Ombi. Nani anaweza kuomba na idhini viko katika",
+	"settings.requestApps.whoLink": "Watumiaji na ufikiaji › Maombi",
+	"settings.requestApps.howTitle": "Jinsi ya kuunganisha moja",
+	"settings.requestApps.how": "Katika programu ya maombi, ongeza HolyArrs kama seva ya Sonarr au Radarr yenye anwani ya seva hii na ufunguo wa API. Maombi yake kisha hufika HolyArrs kama mengine yoyote.",
+	"settings.requestApps.keyLink": "Pata ufunguo wa API katika Funguo za API ›",
+	"settings.downloadApps.intro": "Programu za kupakua na za indeksa huwekwa mara moja, katika Vipakuliwa.",
+	"settings.downloadApps.downloaders": "Vipakuaji",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd na programu nyingine za kupakua",
+	"settings.downloadApps.indexers": "Indeksa",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett na tovuti ambazo HolyArrs hutafuta"
 }

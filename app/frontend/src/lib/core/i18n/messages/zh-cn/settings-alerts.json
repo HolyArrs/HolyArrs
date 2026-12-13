@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "移除 {name}？",
 	"settings.alerts.removeFailed": "无法移除通知",
 	"settings.alerts.title": "通知",
-	"settings.alerts.add": "添加通知",
+	"settings.alerts.add": "添加提醒",
 	"settings.alerts.lead": "每个人也会在 HolyArrs 内部的“请求”页面收到这些消息。邮件和 Discord 则需要每个人在“我的账户”中填写自己的邮箱地址或 Discord 用户 ID。",
 	"settings.alerts.change": "更改 {name}",
 	"settings.alerts.name": "名称",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "加密方式",
 	"settings.alerts.secNone": "无（仅限本地邮件服务器）",
 	"settings.alerts.fromAddress": "发件地址",
-	"settings.alerts.mailUser": "邮箱用户名",
+	"settings.alerts.mailUser": "邮件用户名",
 	"settings.alerts.mailPass": "邮箱密码",
 	"settings.alerts.staff": "管理人员地址",
 	"settings.alerts.staffHint": "接收新请求通知。请求者会收到各自的邮件。",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "粘贴机器人令牌",
 	"settings.alerts.pasteApp": "粘贴应用令牌",
 	"settings.alerts.finishTitle": "完成通知设置",
-	"settings.alerts.finishLead": "这些通知导入时处于关闭状态。填好每条所需内容，发送测试，然后开启。",
+	"settings.alerts.finishLead": "这些提醒在导入时是关闭的。填写每个提醒所需的内容，发送测试，然后开启。",
 	"settings.alerts.turnOn": "开启",
 	"settings.alerts.turnedOn": "{name} 已开启",
 	"settings.alerts.emailLead": "HolyArrs 通过电子邮件发送通知时使用的邮件服务器。",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "适用于每个位置"
 }

@@ -44,7 +44,7 @@
 	"settings.schedules.save": "ಉಳಿಸಿ",
 	"settings.schedules.cancel": "ರದ್ದುಮಾಡಿ",
 	"settings.schedules.stages": "ಹಂತಗಳು",
-	"settings.schedules.stagesNote": "<a>ಭಾಗಗಳು</a> ನಲ್ಲಿ ಅವನ್ನು ತಡೆಹಿಡಿಯಿರಿ ಅಥವಾ ಮರುಪ್ರಾರಂಭಿಸಿ.",
+	"settings.schedules.stagesNote": "<a>ವೈಶಿಷ್ಟ್ಯಗಳು</a> ನಲ್ಲಿ ಅವನ್ನು ತಡೆಹಿಡಿಯಿರಿ ಅಥವಾ ಮರುಪ್ರಾರಂಭಿಸಿ.",
 	"settings.schedules.allTime": "ಸದಾ",
 	"settings.schedules.skip.nothing": "ಮಾಡಲು ಏನೂ ಇಲ್ಲ",
 	"settings.schedules.skip.plexOff": "ಆಫ್: {page} ನಲ್ಲಿ {setting} ಆನ್ ಮಾಡಿ",

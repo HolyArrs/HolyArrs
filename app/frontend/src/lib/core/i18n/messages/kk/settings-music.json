@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz мекенжайы",
 	"settings.music.optional": "(міндетті емес)",
 	"settings.music.mbHint": "Бос болса, musicbrainz.org қолданылады; айналар да жұмыс істейді",
-	"settings.music.cache": "Жауаптарды кэштеу уақыты",
+	"settings.music.cache": "Жауаптарды кэште сақтау уақыты",
 	"settings.music.existing": "Кітапханада бар орындаушылар",
 	"settings.music.existingDesc": "Оларға жоғарыдағы баптауларды беру. Қолмен таңдалған альбомдар мен шығарылымдар өзгеріссіз қалады.",
 	"settings.music.existingMonitor": "Бұл қосатын альбомдарды да алу",

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Lisää käyttäjätunnus ja salasana.",
 	"setup.folders": "Kansiot",
 	"setup.downloader": "Lataaja",
-	"setup.source": "Lähde",
+	"setup.source": "Indeksoija",
 	"setup.alertsNeedKeyOne": "Ilmoitukset: 1 tarvitsee avaimen",
 	"setup.alertsNeedKey": "Ilmoitukset: {n} tarvitsee avaimen",
 	"setup.folderNoAccess": "HolyArrs ei voi avata tätä kansiota. Tarkista sen oikeudet.",

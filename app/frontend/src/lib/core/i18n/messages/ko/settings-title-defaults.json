@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "영화 및 시리즈 기본값을 저장했습니다",
-	"settings.titleDefaults.title": "영화 및 시리즈 기본값",
-	"settings.titleDefaults.titleReadOnly": "영화 및 시리즈 기본값, 읽기 전용",
+	"settings.titleDefaults.saved": "영화 및 TV 프로그램 기본값 저장됨",
+	"settings.titleDefaults.title": "영화 및 TV 프로그램 기본값",
+	"settings.titleDefaults.titleReadOnly": "영화 및 TV 프로그램 기본값, 읽기 전용",
 	"settings.titleDefaults.readOnly": "변경하려면 설정 권한이 필요합니다.",
 	"settings.titleDefaults.movies": "영화",
 	"settings.titleDefaults.folder": "라이브러리 폴더",

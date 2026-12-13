@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Բոլոր տեսակները",
 	"settings.pickRules.removed": "{name}-ը հեռացվեց",
-	"settings.pickRules.title": "Որակ",
+	"settings.pickRules.title": "Որակի կանոններ",
 	"settings.pickRules.add": "Ավելացնել որակի հավաքածու",
 	"settings.pickRules.yours": "Ձեր որակի հավաքածուները",
 	"settings.pickRules.yoursDesc": "Յուրաքանչյուր Գրադարանի թղթապանակ ունի իրենը; վերնագիրը կարող է այն փոխարինել",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Ստեղծել պատճեն",
 	"settings.pickRules.remove": "Հեռացնել",
 	"settings.pickRules.where": "Որտեղ է ընտրվում որակը",
-	"settings.pickRules.whereFolders": "<a>Գրադարանի թղթապանակներ</a>՝ յուրաքանչյուր թղթապանակ ունի իր որակի հավաքածուն, որը ստանում է այնտեղի ամեն նոր վերնագիր։",
-	"settings.pickRules.whereDefaults": "<a>Ֆիլմերի և սերիալների լռելյայններ</a>՝ կանոնները, որոնք ստանում է նոր ֆիլմը կամ սերիալը։",
-	"settings.pickRules.whereRequests": "<a>Հարցումների կանոններ</a>՝ կանոնները, որոնք ստանում են հաստատված հարցումները։",
+	"settings.pickRules.whereFolders": "<a>Թղթապանակներ</a>՝ յուրաքանչյուր թղթապանակ ունի իր որակի հավաքածուն, որը ստանում է այնտեղի ամեն նոր վերնագիր։",
+	"settings.pickRules.whereDefaults": "<a>Լռելյայններ նոր վերնագրերի համար</a>՝ կանոնները, որոնք ստանում է նոր ֆիլմը կամ սերիալը։",
+	"settings.pickRules.whereRequests": "<a>Հարցումներ</a>՝ կանոնները, որոնք ստանում են հաստատված հարցումները։",
 	"settings.pickRules.whereLists": "<a>Արտաքին ցանկեր</a>՝ կանոնները, որոնք ստանում են ցանկի վերնագրերը։",
 	"settings.pickRules.whereTitle": "Վերնագրի էջը՝ միայն այդ վերնագրի համար",
 	"settings.pickRules.hint": "Պատճենեք պատրաստի հավաքածուն՝ ձերը սկսելու համար",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Համընկնում է {name}-ի հետ, բայց ոչ մի ալբոմի հետ։",
 	"settings.pickRules.check.noCopies": "Այս վերնագիրը գնահատելու տարբերակներ չունի։",
 	"settings.pickRules.check.hasFile": "Ունի ֆայլ",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Մեդիայի տեսակներ",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Լռելյայն չափեր",
 	"settings.pickRules.sizesDesc": "Ամենափոքր և ամենամեծ ֆայլը ըստ տեսակի; որակի հավաքածուն կարող է ունենալ իրենը",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Օգտագործել չափի սահմանաչափեր",
+	"settings.pickRules.notYet": "Կգա ավելի ուշ տարբերակում։ Դեռ չի պահվում։"
 }

@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Настройките по подразбиране за филми и сериали са запазени",
-	"settings.titleDefaults.title": "Настройки по подразбиране за филми и сериали",
-	"settings.titleDefaults.titleReadOnly": "Настройки по подразбиране за филми и сериали, само за четене",
+	"settings.titleDefaults.saved": "Стойностите за филми и сериали са запазени",
+	"settings.titleDefaults.title": "Стойности за филми и сериали",
+	"settings.titleDefaults.titleReadOnly": "Стойности за филми и сериали, само за четене",
 	"settings.titleDefaults.readOnly": "За промяна са нужни права за настройки.",
 	"settings.titleDefaults.movies": "Филми",
 	"settings.titleDefaults.folder": "Папка на библиотеката",

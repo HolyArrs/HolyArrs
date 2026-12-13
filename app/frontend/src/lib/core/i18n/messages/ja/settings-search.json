@@ -15,7 +15,7 @@
 "settings.search.betterNightlyHint": "十分な品質に届いていない作品が対象",
 "settings.search.episodes": "足りないエピソードも検索",
 "settings.search.episodesHint": "放送済みのエピソード。複数足りない場合はシーズン全体",
-"settings.search.feedMinutes": "ソースのフィードをチェックする間隔",
+"settings.search.feedMinutes": "インデクサーのフィードをチェックする間隔",
 "settings.search.feedMinutesHint": "10 ~ 120。0 でオフ",
 "settings.search.early": "早すぎるリリースと偽物のリリース",
 "settings.search.earlyDesc": "ダウンロード前に不採用にします",

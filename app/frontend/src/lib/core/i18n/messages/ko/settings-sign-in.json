@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "사용자가 공유해야 하는 서버",
 	"settings.signIn.anyServer": "모든 서버",
 	"settings.signIn.typeId": "서버 ID 입력",
-	"settings.signIn.serverId": "사용자가 공유해야 하는 서버 ID (선택)",
+	"settings.signIn.serverId": "사용자가 공유해야 하는 서버 ID (선택 사항)",
 	"settings.signIn.serverIdHint": "공유받은 사람만 가입할 수 있습니다",
 	"settings.signIn.serverAddress": "{app} 서버 주소",
 	"settings.signIn.test": "테스트",

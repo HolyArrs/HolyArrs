@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "ਸਰਵਰ ਜੋ ਲੋਕਾਂ ਨਾਲ ਸਾਂਝਾ ਹੋਵੇ",
 	"settings.signIn.anyServer": "ਕੋਈ ਵੀ ਸਰਵਰ",
 	"settings.signIn.typeId": "ਸਰਵਰ ID ਲਿਖੋ",
-	"settings.signIn.serverId": "ਸਰਵਰ ID ਜੋ ਲੋਕਾਂ ਨਾਲ ਸਾਂਝਾ ਹੋਵੇ (ਮਰਜ਼ੀ ਨਾਲ)",
+	"settings.signIn.serverId": "ਸਰਵਰ ID ਜੋ ਲੋਕਾਂ ਨੂੰ ਸਾਂਝੀ ਕਰਨੀ ਪਵੇ (ਵਿਕਲਪਿਕ)",
 	"settings.signIn.serverIdHint": "ਸਿਰਫ਼ ਉਹ ਲੋਕ ਜੁੜ ਸਕਦੇ ਹਨ ਜਿਨ੍ਹਾਂ ਨਾਲ ਇਹ ਸਾਂਝਾ ਹੈ",
 	"settings.signIn.serverAddress": "{app} ਸਰਵਰ ਪਤਾ",
 	"settings.signIn.test": "ਜਾਂਚੋ",

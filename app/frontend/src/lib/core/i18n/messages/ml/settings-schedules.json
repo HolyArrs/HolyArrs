@@ -44,7 +44,7 @@
 	"settings.schedules.save": "സേവ് ചെയ്യുക",
 	"settings.schedules.cancel": "റദ്ദാക്കുക",
 	"settings.schedules.stages": "ഘട്ടങ്ങൾ",
-	"settings.schedules.stagesNote": "<a>ഭാഗങ്ങളിൽ</a> അവ നിർത്തുകയോ റീസ്റ്റാർട്ട് ചെയ്യുകയോ ചെയ്യുക.",
+	"settings.schedules.stagesNote": "<a>ഫീച്ചറുകൾ</a> അവ നിർത്തുകയോ റീസ്റ്റാർട്ട് ചെയ്യുകയോ ചെയ്യുക.",
 	"settings.schedules.allTime": "എപ്പോഴും",
 	"settings.schedules.skip.nothing": "ചെയ്യാൻ ഒന്നുമില്ല",
 	"settings.schedules.skip.plexOff": "ഓഫ്: {page}-ൽ {setting} ഓൺ ചെയ്യുക",

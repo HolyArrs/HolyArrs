@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Zustand von {name}",
-	"settings.sourceDetail.source": "Quelle",
-	"settings.sourceDetail.sources": "Quellen",
+	"settings.sourceDetail.source": "Indexer",
+	"settings.sourceDetail.sources": "Indexer",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · Priorität {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Jetzt testen",
 	"settings.sourceDetail.glance": "Auf einen Blick",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Durchschnittliche Antwortzeit pro Tag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Letzte Aufrufe",
-	"settings.sourceDetail.noRecent": "Noch keine Aufrufe. Teste sie unter Quellen.",
+	"settings.sourceDetail.noRecent": "Noch keine Aufrufe. Teste ihn unter Indexer.",
 	"settings.sourceDetail.when": "Wann",
 	"settings.sourceDetail.what": "Was",
 	"settings.sourceDetail.result": "Ergebnis",

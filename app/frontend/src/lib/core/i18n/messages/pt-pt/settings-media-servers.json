@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Os teus servidores Plex",
 	"settings.mediaServers.plexAddress": "Endereço a usar",
 	"settings.mediaServers.plexRelay": "relay, lento",
-	"settings.mediaServers.plexNotLinked": "Associa a tua conta Plex em Definições › Início de sessão e segurança para escolheres entre os teus servidores.",
+	"settings.mediaServers.plexNotLinked": "Associa a tua conta Plex em Definições › Início de sessão para escolheres entre os teus servidores.",
 	"settings.mediaServers.plexUsesSignIn": "Usa o teu início de sessão do Plex, por isso não é preciso token.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Escolha um plugin",

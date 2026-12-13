@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Odstrániť {name}?",
 	"settings.alerts.removeFailed": "Upozornenie sa nepodarilo odstrániť",
 	"settings.alerts.title": "Upozornenia",
-	"settings.alerts.add": "Pridať Upozornenie",
+	"settings.alerts.add": "Pridať upozornenie",
 	"settings.alerts.lead": "Všetci tieto správy dostávajú aj priamo v HolyArrs, na stránke Žiadosti. Pre e-mail a Discord si každý pridá svoju adresu alebo Discord user ID v Mojom účte.",
 	"settings.alerts.change": "Zmeniť {name}",
 	"settings.alerts.name": "Názov",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Zabezpečenie",
 	"settings.alerts.secNone": "Žiadne (iba lokálny poštový server)",
 	"settings.alerts.fromAddress": "Adresa odosielateľa",
-	"settings.alerts.mailUser": "Meno poštového účtu",
+	"settings.alerts.mailUser": "Používateľské meno pošty",
 	"settings.alerts.mailPass": "Heslo poštového účtu",
 	"settings.alerts.staff": "Adresy personálu",
 	"settings.alerts.staffHint": "Dozvedia sa o nových žiadostiach. Žiadatelia dostávajú vlastný e-mail.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Vložte token bota",
 	"settings.alerts.pasteApp": "Vložte token aplikácie",
 	"settings.alerts.finishTitle": "Dokončite svoje Upozornenia",
-	"settings.alerts.finishLead": "Tieto Upozornenia sa importovali vypnuté. Zadajte, čo každé potrebuje, pošlite test a potom ho zapnite.",
+	"settings.alerts.finishLead": "Tieto upozornenia sa importovali vypnuté. Zadajte, čo každé potrebuje, pošlite test a potom ho zapnite.",
 	"settings.alerts.turnOn": "Zapnúť",
 	"settings.alerts.turnedOn": "{name} je zapnuté",
 	"settings.alerts.emailLead": "Poštové servery, ktoré HolyArrs používa na posielanie Upozornení e-mailom.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Pre každé miesto"
 }

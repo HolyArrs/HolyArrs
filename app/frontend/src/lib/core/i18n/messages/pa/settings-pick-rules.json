@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "ਹਰ ਕਿਸਮ",
 	"settings.pickRules.removed": "{name} ਹਟਾਇਆ ਗਿਆ",
-	"settings.pickRules.title": "ਕੁਆਲਿਟੀ",
+	"settings.pickRules.title": "ਕੁਆਲਿਟੀ ਨਿਯਮ",
 	"settings.pickRules.add": "ਕੁਆਲਿਟੀ ਸੈੱਟ ਜੋੜੋ",
 	"settings.pickRules.yours": "ਤੁਹਾਡੇ ਕੁਆਲਿਟੀ ਸੈੱਟ",
 	"settings.pickRules.yoursDesc": "ਹਰ ਲਾਇਬ੍ਰੇਰੀ ਫ਼ੋਲਡਰ ਦਾ ਆਪਣਾ ਹੈ; ਸਿਰਲੇਖ ਇਸਨੂੰ ਬਦਲ ਸਕਦਾ ਹੈ",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "ਕਾਪੀ ਬਣਾਓ",
 	"settings.pickRules.remove": "ਹਟਾਓ",
 	"settings.pickRules.where": "ਕੁਆਲਿਟੀ ਕਿੱਥੇ ਚੁਣੀ ਜਾਂਦੀ ਹੈ",
-	"settings.pickRules.whereFolders": "<a>ਲਾਇਬ੍ਰੇਰੀ ਫ਼ੋਲਡਰ</a>: ਹਰ ਫ਼ੋਲਡਰ ਦਾ ਆਪਣਾ ਕੁਆਲਿਟੀ ਸੈੱਟ ਹੈ, ਜੋ ਉੱਥੇ ਹਰ ਨਵੇਂ ਸਿਰਲੇਖ ਨੂੰ ਮਿਲਦਾ ਹੈ।",
+	"settings.pickRules.whereFolders": "<a>ਫੋਲਡਰ</a>: ਹਰ ਫ਼ੋਲਡਰ ਦਾ ਆਪਣਾ ਕੁਆਲਿਟੀ ਸੈੱਟ ਹੈ, ਜੋ ਉੱਥੇ ਹਰ ਨਵੇਂ ਸਿਰਲੇਖ ਨੂੰ ਮਿਲਦਾ ਹੈ।",
 	"settings.pickRules.whereDefaults": "<a>ਨਵੇਂ ਟਾਈਟਲਾਂ ਲਈ ਡਿਫ਼ੌਲਟ</a>: ਨਵੀਂ ਫ਼ਿਲਮ ਜਾਂ ਸ਼ੋਅ ਨੂੰ ਮਿਲਣ ਵਾਲੇ ਨਿਯਮ।",
 	"settings.pickRules.whereRequests": "<a>ਬੇਨਤੀਆਂ</a>: ਮਨਜ਼ੂਰ ਬੇਨਤੀਆਂ ਨੂੰ ਮਿਲਣ ਵਾਲੇ ਨਿਯਮ।",
 	"settings.pickRules.whereLists": "<a>ਬਾਹਰੀ ਸੂਚੀਆਂ</a>: ਸੂਚੀ ਦੇ ਸਿਰਲੇਖਾਂ ਨੂੰ ਮਿਲਣ ਵਾਲੇ ਨਿਯਮ।",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} ਨਾਲ ਮਿਲਦਾ ਹੈ, ਪਰ ਇਸਦੇ ਕਿਸੇ ਐਲਬਮ ਨਾਲ ਨਹੀਂ।",
 	"settings.pickRules.check.noCopies": "ਇਸ ਸਿਰਲੇਖ ਦੀ ਪਰਖਣ ਲਈ ਕੋਈ ਕਾਪੀ ਨਹੀਂ।",
 	"settings.pickRules.check.hasFile": "ਫ਼ਾਈਲ ਹੈ",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "ਮੀਡੀਆ ਕਿਸਮਾਂ",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "ਡਿਫ਼ੌਲਟ ਆਕਾਰ",
 	"settings.pickRules.sizesDesc": "ਹਰ ਕਿਸਮ ਲਈ ਸਭ ਤੋਂ ਛੋਟੀ ਅਤੇ ਵੱਡੀ ਫ਼ਾਈਲ; ਕੁਆਲਿਟੀ ਸੈੱਟ ਆਪਣੀ ਵਰਤ ਸਕਦਾ ਹੈ",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "ਆਕਾਰ ਸੀਮਾਵਾਂ ਵਰਤੋ",
+	"settings.pickRules.notYet": "ਬਾਅਦ ਵਾਲੇ ਵਰਜਨ ਵਿੱਚ ਆ ਰਿਹਾ ਹੈ। ਅਜੇ ਸੇਵ ਨਹੀਂ ਹੋਇਆ।"
 }

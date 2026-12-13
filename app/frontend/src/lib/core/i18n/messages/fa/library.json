@@ -389,7 +389,7 @@
 	"library.stats.value.unsupportedHint": "HolyArrs نمی‌تواند درون این نوع فایل را بخواند (مثلاً WMV یا FLV)، پس از نام فایل استفاده می‌کند. فایل سالم است و پخش می‌شود.",
 	"library.stats.offTitle": "تاریخچه تماشا خاموش است",
 	"library.stats.offText": "مالک می‌تواند آن را در تنظیمات › سرورهای رسانه روشن کند.",
-	"library.stats.offOwner": "«خواندن تاریخچه تماشا» را در تنظیمات › سرورهای رسانه روشن کنید.",
+	"library.stats.offOwner": "«خواندن تاریخچه تماشا» را در تنظیمات › سرورهای رسانه روشن کن.",
 	"library.stats.openMediaServers": "باز کردن سرورهای رسانه",
 	"library.stats.firstTitle": "تاریخچه تماشا روشن است",
 	"library.stats.firstText": "اولین خواندن ظرف ۳۰ دقیقه انجام می‌شود.",

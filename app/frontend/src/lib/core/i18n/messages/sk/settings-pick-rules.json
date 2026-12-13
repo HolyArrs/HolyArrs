@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Vytvoriť kópiu",
 	"settings.pickRules.remove": "Odstrániť",
 	"settings.pickRules.where": "Kde sa vyberá kvalita",
-	"settings.pickRules.whereFolders": "<a>Priečinky Knižnice</a>: každý priečinok má vlastnú sadu kvality, ktorú dostane každý nový titul v ňom.",
+	"settings.pickRules.whereFolders": "<a>Priečinky</a>: každý priečinok má vlastnú sadu kvality, ktorú dostane každý nový titul v ňom.",
 	"settings.pickRules.whereDefaults": "<a>Predvolené pre nové tituly</a>: pravidlá, ktoré dostane nový film alebo seriál.",
 	"settings.pickRules.whereRequests": "<a>Žiadosti</a>: pravidlá, ktoré dostanú schválené žiadosti.",
 	"settings.pickRules.whereLists": "<a>Externé zoznamy</a>: pravidlá, ktoré dostanú tituly zo zoznamu.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Zodpovedá: {name}, ale žiadnemu z jeho albumov.",
 	"settings.pickRules.check.noCopies": "Tento titul nemá žiadne kópie na hodnotenie.",
 	"settings.pickRules.check.hasFile": "Má súbor",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Typy médií",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Predvolené veľkosti",
 	"settings.pickRules.sizesDesc": "Najmenší a najväčší súbor podľa typu; sada kvality môže mať vlastné",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Používať limity veľkosti",
+	"settings.pickRules.notYet": "Príde v neskoršej verzii. Zatiaľ sa neukladá."
 }

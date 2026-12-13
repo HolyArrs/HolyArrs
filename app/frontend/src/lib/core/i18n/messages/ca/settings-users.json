@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Eliminat al servidor de {word}, per això s’ha desactivat aquí",
 	"settings.users.delete": "Suprimeix",
 	"settings.users.deleteName": "Suprimeix {name}",
-	"settings.users.confirmDelete": "Vols suprimir {name}? Se li tanca la sessió per sempre i les seves claus desapareixen. Les seves peticions es queden, com a persona eliminada.",
+	"settings.users.confirmDelete": "Vols suprimir {name}? Ja no podrà iniciar sessió. Les seves sol·licituds es queden. Per posar algú en pausa, desactiva-li el compte.",
 	"settings.users.deleteYes": "Suprimeix la persona",
 	"settings.users.keep": "Mantén",
 	"settings.users.deleted": "{name} suprimit",

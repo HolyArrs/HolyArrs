@@ -44,7 +44,7 @@
 	"settings.schedules.save": "حفظ",
 	"settings.schedules.cancel": "إلغاء",
 	"settings.schedules.stages": "المراحل",
-	"settings.schedules.stagesNote": "أوقفها مؤقتًا أو أعد تشغيلها في <a>الأقسام</a>.",
+	"settings.schedules.stagesNote": "أوقفها مؤقتًا أو أعد تشغيلها في <a>الميزات</a>.",
 	"settings.schedules.allTime": "طوال الوقت",
 	"settings.schedules.skip.nothing": "لا شيء للقيام به",
 	"settings.schedules.skip.plexOff": "متوقف: شغّل {setting} في {page}",

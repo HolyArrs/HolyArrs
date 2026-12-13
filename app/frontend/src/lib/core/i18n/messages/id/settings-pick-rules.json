@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Semua jenis",
 	"settings.pickRules.removed": "{name} dihapus",
-	"settings.pickRules.title": "Kualitas",
+	"settings.pickRules.title": "Aturan Kualitas",
 	"settings.pickRules.add": "Tambah set kualitas",
 	"settings.pickRules.yours": "Set kualitasmu",
 	"settings.pickRules.yoursDesc": "Setiap Folder pustaka punya sendiri; sebuah judul bisa menggantinya",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Buat salinan",
 	"settings.pickRules.remove": "Hapus",
 	"settings.pickRules.where": "Tempat kualitas dipilih",
-	"settings.pickRules.whereFolders": "<a>Folder pustaka</a>: setiap folder punya set kualitas sendiri, yang diterima setiap judul baru di sana.",
-	"settings.pickRules.whereDefaults": "<a>Bawaan Film dan TV</a>: aturan yang diterima film atau serial baru.",
-	"settings.pickRules.whereRequests": "<a>Aturan permintaan</a>: aturan yang diterima permintaan yang disetujui.",
+	"settings.pickRules.whereFolders": "<a>Folder</a>: setiap folder punya set kualitas sendiri, yang diterima setiap judul baru di sana.",
+	"settings.pickRules.whereDefaults": "<a>Bawaan untuk judul baru</a>: aturan yang diterima film atau serial baru.",
+	"settings.pickRules.whereRequests": "<a>Permintaan</a>: aturan yang diterima permintaan yang disetujui.",
 	"settings.pickRules.whereLists": "<a>Daftar luar</a>: aturan yang diterima judul dari sebuah daftar.",
 	"settings.pickRules.whereTitle": "Halaman sebuah judul, hanya untuk judul itu",
 	"settings.pickRules.hint": "Salin set bawaan untuk memulai set milikmu",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Cocok dengan {name}, tetapi tidak dengan albumnya.",
 	"settings.pickRules.check.noCopies": "Judul ini tidak punya salinan untuk dinilai.",
 	"settings.pickRules.check.hasFile": "Ada file",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Jenis media",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Ukuran bawaan",
 	"settings.pickRules.sizesDesc": "File terkecil dan terbesar per jenis; set kualitas bisa memakai miliknya sendiri",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Pakai batas ukuran",
+	"settings.pickRules.notYet": "Hadir di versi berikutnya. Belum disimpan."
 }

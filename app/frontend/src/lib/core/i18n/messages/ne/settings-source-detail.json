@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} को अवस्था",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "इन्डेक्सर",
+	"settings.sourceDetail.sources": "इन्डेक्सरहरू",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · प्राथमिकता {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "अहिले प्रयास गर्नुहोस्",
 	"settings.sourceDetail.glance": "एक नजरमा",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "प्रति दिन औसत जवाफ समय",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "हालका कल",
-	"settings.sourceDetail.noRecent": "अहिलेसम्म कुनै कल छैन। Sources बाट जाँच्नुहोस्।",
+	"settings.sourceDetail.noRecent": "अझै कुनै कल छैन। इन्डेक्सरहरू बाट परीक्षण गर्नुहोस्।",
 	"settings.sourceDetail.when": "कहिले",
 	"settings.sourceDetail.what": "के",
 	"settings.sourceDetail.result": "नतिजा",

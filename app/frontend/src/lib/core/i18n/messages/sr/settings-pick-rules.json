@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Направи копију",
 	"settings.pickRules.remove": "Уклони",
 	"settings.pickRules.where": "Где се бира квалитет",
-	"settings.pickRules.whereFolders": "<a>Фасцикле библиотеке</a>: свака фасцикла има свој скуп квалитета, који добија сваки нови наслов у њој.",
+	"settings.pickRules.whereFolders": "<a>Фасцикле</a>: свака фасцикла има свој скуп квалитета, који добија сваки нови наслов у њој.",
 	"settings.pickRules.whereDefaults": "<a>Подразумевано за нове наслове</a>: правила која добија нови филм или серија.",
 	"settings.pickRules.whereRequests": "<a>Захтеви</a>: правила која добијају одобрени захтеви.",
 	"settings.pickRules.whereLists": "<a>Спољне листе</a>: правила која добијају наслови са листе.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Одговара: {name}, али ниједном његовом албуму.",
 	"settings.pickRules.check.noCopies": "Овај наслов нема копија за оцену.",
 	"settings.pickRules.check.hasFile": "Има датотеку",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Врсте медија",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Подразумеване величине",
 	"settings.pickRules.sizesDesc": "Најмања и највећа датотека по типу; скуп квалитета може имати своје",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Користи ограничења величине",
+	"settings.pickRules.notYet": "Стиже у некој каснијој верзији. Још се не чува."
 }

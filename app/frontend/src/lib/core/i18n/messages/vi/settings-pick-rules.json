@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Tạo bản sao",
 	"settings.pickRules.remove": "Xóa",
 	"settings.pickRules.where": "Nơi chọn chất lượng",
-	"settings.pickRules.whereFolders": "<a>Thư mục thư viện</a>: mỗi thư mục có bộ chất lượng riêng, mọi tựa mới ở đó đều dùng bộ này.",
-	"settings.pickRules.whereDefaults": "<a>Mặc định cho tựa đề mới</a>: các quy tắc áp dụng cho phim hoặc phim bộ mới.",
-	"settings.pickRules.whereRequests": "<a>Yêu cầu</a>: các quy tắc áp dụng cho yêu cầu đã duyệt.",
+	"settings.pickRules.whereFolders": "<a>Thư mục</a>: mỗi thư mục có bộ chất lượng riêng, mọi tựa mới ở đó đều dùng bộ này.",
+	"settings.pickRules.whereDefaults": "<a>Mặc định cho nội dung mới</a>: quy tắc mà phim hoặc chương trình mới nhận.",
+	"settings.pickRules.whereRequests": "<a>Yêu cầu</a>: quy tắc mà yêu cầu được duyệt nhận.",
 	"settings.pickRules.whereLists": "<a>Danh sách bên ngoài</a>: các quy tắc áp dụng cho tựa lấy từ một danh sách.",
 	"settings.pickRules.whereTitle": "Trang của một tựa, chỉ áp dụng cho tựa đó",
 	"settings.pickRules.hint": "Sao chép một bộ làm sẵn để bắt đầu bộ của riêng bạn",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Khớp với {name}, nhưng không khớp album nào của nó.",
 	"settings.pickRules.check.noCopies": "Tựa này không có bản sao nào để đánh giá.",
 	"settings.pickRules.check.hasFile": "Có tệp",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Loại media",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Kích thước mặc định",
 	"settings.pickRules.sizesDesc": "Tệp nhỏ nhất và lớn nhất theo loại; một bộ chất lượng có thể dùng giới hạn riêng",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Dùng giới hạn kích thước",
+	"settings.pickRules.notYet": "Có trong phiên bản sau. Chưa được lưu."
 }

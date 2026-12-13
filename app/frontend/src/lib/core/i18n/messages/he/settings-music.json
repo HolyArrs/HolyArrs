@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "כתובת MusicBrainz",
 	"settings.music.optional": "(לא חובה)",
 	"settings.music.mbHint": "ריק משתמש ב־musicbrainz.org; מראות עובדות",
-	"settings.music.cache": "שמירת תשובות במטמון",
+	"settings.music.cache": "שמור תשובות במטמון למשך",
 	"settings.music.existing": "אמנים שכבר בספרייה",
 	"settings.music.existingDesc": "לתת להם את ההגדרות שלמעלה. אלבומים והוצאות שבחרת ידנית נשארים כמו שהם.",
 	"settings.music.existingMonitor": "לרצות גם את האלבומים שזה מוסיף",

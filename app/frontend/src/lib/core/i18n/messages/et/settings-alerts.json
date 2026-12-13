@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Turvalisus",
 	"settings.alerts.secNone": "Puudub (ainult kohalik meiliserver)",
 	"settings.alerts.fromAddress": "Saatja aadress",
-	"settings.alerts.mailUser": "Meili kasutajanimi",
+	"settings.alerts.mailUser": "E-posti kasutajanimi",
 	"settings.alerts.mailPass": "Meili parool",
 	"settings.alerts.staff": "Personali aadressid",
 	"settings.alerts.staffHint": "Saavad teada uutest taotlustest. Taotlejad saavad oma e-kirja.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Kleebi boti tunnus",
 	"settings.alerts.pasteApp": "Kleebi rakenduse tunnus",
 	"settings.alerts.finishTitle": "Lõpeta oma teavitused",
-	"settings.alerts.finishLead": "Need teavitused imporditi väljalülitatuna. Sisesta, mida igaüks vajab, saada test ja lülita see sisse.",
+	"settings.alerts.finishLead": "Need teavitused imporditi väljalülitatuna. Sisesta, mida igaüks vajab, saada test ja lülita see siis sisse.",
 	"settings.alerts.turnOn": "Lülita sisse",
 	"settings.alerts.turnedOn": "{name} on sees",
 	"settings.alerts.emailLead": "Meiliserverid, mille kaudu HolyArrs teavitusi e-postiga saadab.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Iga koha jaoks"
 }

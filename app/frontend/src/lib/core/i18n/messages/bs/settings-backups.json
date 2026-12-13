@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Čuvanje nije uspjelo",
 	"settings.backups.made": "Sigurnosna kopija je napravljena",
 	"settings.backups.makeFailed": "Sigurnosna kopija nije napravljena",
-	"settings.backups.confirmRemove": "Obrisati {name}? Ovo se ne može poništiti.",
+	"settings.backups.confirmRemove": "Izbrisati {name}? Ovo se ne može poništiti.",
 	"settings.backups.deleted": "Sigurnosna kopija je obrisana",
 	"settings.backups.deleteFailed": "Sigurnosna kopija nije obrisana",
 	"settings.backups.confirmRestore": "Vratiti {name}? HolyArrs se ponovo pokreće. Promjene od tada se gube.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Samo ga vlasnik može preuzeti; zamoli vlasnika.",
 	"settings.backups.fingerprint": "Otisak ključa",
 	"settings.backups.downloadKit": "Preuzmi komplet ključeva",
-	"settings.backups.restoreKey": "Za vraćanje ga preimenuj u holyarrs.key i stavi u folder config"
+	"settings.backups.restoreKey": "Za vraćanje ga preimenuj u holyarrs.key i stavi u folder konfiguracije"
 }

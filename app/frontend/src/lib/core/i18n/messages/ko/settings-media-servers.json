@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "라이브러리 {n}개",
 	"settings.mediaServers.libraryOther": "라이브러리 {n}개",
 	"settings.mediaServers.confirmRemove": "{name}을(를) 삭제할까요? 더 이상 업데이트를 받지 않습니다.",
-	"settings.mediaServers.couldntRemove": "미디어 서버를 삭제할 수 없습니다",
+	"settings.mediaServers.couldntRemove": "미디어 서버를 삭제할 수 없음",
 	"settings.mediaServers.imports": "가져오기",
 	"settings.mediaServers.renames": "이름 변경",
 	"settings.mediaServers.deletes": "삭제",

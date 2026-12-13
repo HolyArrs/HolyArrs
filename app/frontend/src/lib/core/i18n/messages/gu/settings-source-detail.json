@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} સ્વાસ્થ્ય",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "ઇન્ડેક્સર",
+	"settings.sourceDetail.sources": "ઇન્ડેક્સર",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · પ્રાથમિકતા {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "હમણાં અજમાવો",
 	"settings.sourceDetail.glance": "એક નજરે",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "દરરોજનો સરેરાશ જવાબ સમય",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "તાજેતરના કૉલ",
-	"settings.sourceDetail.noRecent": "હજુ કોઈ કૉલ નથી. Sources માંથી ટેસ્ટ કરો.",
+	"settings.sourceDetail.noRecent": "હજી કોઈ કૉલ નથી. તેને ઇન્ડેક્સર માંથી ટેસ્ટ કરો.",
 	"settings.sourceDetail.when": "ક્યારે",
 	"settings.sourceDetail.what": "શું",
 	"settings.sourceDetail.result": "પરિણામ",

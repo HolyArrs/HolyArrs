@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Hãy nhập tên người dùng và mật khẩu.",
 	"setup.folders": "Thư mục",
 	"setup.downloader": "Trình tải xuống",
-	"setup.source": "Nguồn",
+	"setup.source": "Trình chỉ mục",
 	"setup.alertsNeedKeyOne": "Cảnh báo: 1 cái cần khóa",
 	"setup.alertsNeedKey": "Cảnh báo: {n} cái cần khóa",
 	"setup.folderNoAccess": "HolyArrs không mở được thư mục này. Hãy kiểm tra quyền của nó.",

@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} olib tashlansinmi?",
 	"settings.alerts.removeFailed": "Ogohlantirishni olib tashlab bo'lmadi",
 	"settings.alerts.title": "Ogohlantirishlar",
-	"settings.alerts.add": "Ogohlantirish qo'shish",
+	"settings.alerts.add": "Ogohlantirish qoʻshish",
 	"settings.alerts.lead": "Har kim bu xabarlarni HolyArrs ichida, o'zining So'rovlar sahifasida ham oladi. Email va Discord uchun har kim Mening hisobim bo'limida o'z manzili yoki Discord foydalanuvchi ID raqamini qo'shadi.",
 	"settings.alerts.change": "{name} ni o'zgartirish",
 	"settings.alerts.name": "Nomi",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bot tokenini qo'ying",
 	"settings.alerts.pasteApp": "Ilova tokenini qo'ying",
 	"settings.alerts.finishTitle": "Xabarlaringizni tugating",
-	"settings.alerts.finishLead": "Bu xabarlar o'chiq holda import qilindi. Har biriga kerakli narsani kiriting, sinov yuboring, so'ng yoqing.",
+	"settings.alerts.finishLead": "Bu ogohlantirishlar oʻchirilgan holda import qilindi. Har biriga keraklisini yozing, test yuboring, soʻng yoqing.",
 	"settings.alerts.turnOn": "Yoqish",
 	"settings.alerts.turnedOn": "{name} yoqildi",
 	"settings.alerts.emailLead": "HolyArrs xabarlarni elektron pochta orqali yuborish uchun ishlatadigan pochta serverlari.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Har bir joy uchun"
 }

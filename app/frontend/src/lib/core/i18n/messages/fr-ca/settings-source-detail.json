@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Santé de {name}",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "Indexeur",
+	"settings.sourceDetail.sources": "Indexeurs",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · priorité {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Essayer maintenant",
 	"settings.sourceDetail.glance": "En un coup d'œil",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Temps de réponse moyen par jour",
 	"settings.sourceDetail.timeTitle": "{day} : {avg}",
 	"settings.sourceDetail.recent": "Appels récents",
-	"settings.sourceDetail.noRecent": "Aucun appel pour l'instant. Testez-la depuis Sources.",
+	"settings.sourceDetail.noRecent": "Aucun appel pour l'instant. Testez-le depuis Indexeurs.",
 	"settings.sourceDetail.when": "Quand",
 	"settings.sourceDetail.what": "Quoi",
 	"settings.sourceDetail.result": "Résultat",

@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "पहिले फेरि साइन इन गर्नुहोस्",
 	"settings.layout.confirmPasswordLabel": "आफ्नो पासवर्ड पुष्टि गर्नुहोस्",
 	"settings.layout.confirmPasswordDesc": "कुञ्जी, पासवर्ड, मानिस र ब्याकअपका लागि तपाईंको पासवर्ड चाहिन्छ। १० मिनेटसम्म मान्य।",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "{name} मा फर्कनुहोस्"
 }

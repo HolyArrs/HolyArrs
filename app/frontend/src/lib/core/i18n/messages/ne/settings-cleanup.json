@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "अझै कुनै लाइब्रेरी छैन",
+	"settings.cleanup.noLibrariesText": "पहिले लाइब्रेरी थप्नुहोस्, अनि के सफा गर्ने भन्ने नियम सेट गर्नुहोस्।",
+	"settings.cleanup.addLibrary": "लाइब्रेरी थप्नुहोस्"
 }

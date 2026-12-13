@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "එක් එක් චිත්‍රපට ෆෝල්ඩරය එහි පළමු ප්‍රභේදයේ ෆෝල්ඩරයකට දමන්න, Drama/Heat (1995) වැනි. නව චිත්‍රපට සහ නැවත නම් කිරීම් එය අනුගමනය කරයි.",
 	"settings.naming.groupFlatNote": "ගොනු ලෙස තබා ගැනීමට සැකසූ ෆෝල්ඩරයක ඇති චිත්‍රපට කිසිදා සමූහ නොකෙරේ.",
 	"settings.naming.groupByLetter": "පළමු අකුර අනුව සමූහ කරන්න",
-	"settings.naming.groupByLetterHint": "එක් එක් චිත්‍රපට ෆෝල්ඩරය එහි පළමු අකුරේ ෆෝල්ඩරයකට දමන්න, H/Heat (1995) වැනි. නව චිත්‍රපට සහ නැවත නම් කිරීම් එය අනුගමනය කරයි.",
+	"settings.naming.groupByLetterHint": "සෑම චිත්‍රපට සහ සංදර්ශන ෆෝල්ඩරයක්ම එහි පළමු අකුරේ ෆෝල්ඩරයක දමන්න, H/Heat (1995) වැනි. නව මාතෘකා සහ නැවත නම් කිරීම් එය අනුගමනය කරයි.",
 	"settings.naming.keepArticles": "අකුරේදී The, A සහ An තබා ගන්න",
 	"settings.naming.keepArticlesHint": "නම ලියා ඇති ආකාරයට පළමු අකුර භාවිත කරන්න: The Matrix සඳහා T, M නොවේ. චිත්‍රපට සහ දර්ශන. දැනටමත් සෑදූ ෆෝල්ඩර ගෙන යන්නේ නැවත නම් කිරීමකදී පමණි.",
 	"settings.naming.showGroupByLetterHint": "එක් එක් නව දර්ශන ෆෝල්ඩරය එහි පළමු අකුරේ ෆෝල්ඩරයකට දමන්න, O/The Office (2005) වැනි.",

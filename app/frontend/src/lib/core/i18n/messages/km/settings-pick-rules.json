@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "គ្រប់ប្រភេទ",
 	"settings.pickRules.removed": "បានលុប {name}",
-	"settings.pickRules.title": "គុណភាព",
+	"settings.pickRules.title": "ច្បាប់គុណភាព",
 	"settings.pickRules.add": "បន្ថែមសំណុំគុណភាព",
 	"settings.pickRules.yours": "សំណុំគុណភាពរបស់អ្នក",
 	"settings.pickRules.yoursDesc": "ថតបណ្ណាល័យនីមួយៗមានរបស់ខ្លួន; ចំណងជើងមួយអាចបដិសេធបាន",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "ធ្វើច្បាប់ចម្លង",
 	"settings.pickRules.remove": "លុប",
 	"settings.pickRules.where": "កន្លែងដែលគុណភាពត្រូវបានជ្រើស",
-	"settings.pickRules.whereFolders": "<a>ថតបណ្ណាល័យ</a>៖ ថតនីមួយៗមានសំណុំគុណភាពផ្ទាល់ខ្លួន ដែលចំណងជើងថ្មីទាំងអស់នៅទីនោះទទួលបាន។",
+	"settings.pickRules.whereFolders": "<a>ថត</a>៖ ថតនីមួយៗមានសំណុំគុណភាពផ្ទាល់ខ្លួន ដែលចំណងជើងថ្មីទាំងអស់នៅទីនោះទទួលបាន។",
 	"settings.pickRules.whereDefaults": "<a>លំនាំដើមសម្រាប់ចំណងជើងថ្មី</a>៖ ច្បាប់ដែលភាពយន្ត ឬកម្មវិធីថ្មីទទួលបាន។",
 	"settings.pickRules.whereRequests": "<a>សំណើ</a>៖ ច្បាប់ដែលសំណើដែលបានអនុម័តទទួលបាន។",
 	"settings.pickRules.whereLists": "<a>បញ្ជីខាងក្រៅ</a>៖ ច្បាប់ដែលចំណងជើងពីបញ្ជីទទួលបាន។",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "ត្រូវនឹង {name} ប៉ុន្តែមិនត្រូវនឹងអាល់ប៊ុមណាមួយរបស់វាទេ។",
 	"settings.pickRules.check.noCopies": "ចំណងជើងនេះគ្មានច្បាប់ដើម្បីវាយតម្លៃទេ។",
 	"settings.pickRules.check.hasFile": "មានឯកសារ",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "ប្រភេទមេឌៀ",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "ទំហំលំនាំដើម",
 	"settings.pickRules.sizesDesc": "ឯកសារតូចបំផុត និងធំបំផុតតាមប្រភេទ; សំណុំគុណភាពអាចប្រើរបស់ខ្លួន",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "ប្រើដែនកំណត់ទំហំ",
+	"settings.pickRules.notYet": "នឹងមកក្នុងកំណែក្រោយ។ មិនទាន់រក្សាទុកទេ។"
 }

@@ -13,7 +13,7 @@
 "setup.addUserPasswordHint": "Zadajte meno používateľa a heslo.",
 "setup.folders": "Priečinky",
 "setup.downloader": "Sťahovač",
-"setup.source": "Zdroj",
+"setup.source": "Indexer",
 	"setup.alertsNeedKeyOne": "Upozornenia: 1 potrebuje kľúč",
 	"setup.alertsNeedKey": "Upozornenia: {n} potrebujú kľúč",
 	"setup.folderNoAccess": "HolyArrs nemôže otvoriť tento priečinok. Skontrolujte jeho oprávnenia.",

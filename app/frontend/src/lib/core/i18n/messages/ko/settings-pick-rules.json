@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "모든 종류",
 	"settings.pickRules.removed": "{name}을(를) 삭제했습니다",
-	"settings.pickRules.title": "품질",
+	"settings.pickRules.title": "품질 규칙",
 	"settings.pickRules.add": "품질 세트 추가",
 	"settings.pickRules.yours": "내 품질 세트",
 	"settings.pickRules.yoursDesc": "라이브러리 폴더마다 자체 세트가 있으며, 작품별로 바꿀 수 있습니다",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "복사본 만들기",
 	"settings.pickRules.remove": "삭제",
 	"settings.pickRules.where": "품질을 정하는 곳",
-	"settings.pickRules.whereFolders": "<a>라이브러리 폴더</a>: 폴더마다 자체 품질 세트가 있으며, 그 폴더의 모든 새 작품에 적용됩니다.",
-	"settings.pickRules.whereDefaults": "<a>새 타이틀 기본값</a>: 새 영화나 TV 시리즈에 적용되는 규칙.",
-	"settings.pickRules.whereRequests": "<a>요청</a>: 승인된 요청에 적용되는 규칙.",
+	"settings.pickRules.whereFolders": "<a>폴더</a>: 폴더마다 자체 품질 세트가 있으며, 그 폴더의 모든 새 작품에 적용됩니다.",
+	"settings.pickRules.whereDefaults": "<a>새 타이틀 기본값</a>: 새 영화나 TV 프로그램이 받는 규칙입니다.",
+	"settings.pickRules.whereRequests": "<a>요청</a>: 승인된 요청이 받는 규칙입니다.",
 	"settings.pickRules.whereLists": "<a>외부 목록</a>: 목록에서 들어온 작품에 적용되는 규칙.",
 	"settings.pickRules.whereTitle": "작품 페이지, 해당 작품에만 적용",
 	"settings.pickRules.hint": "기본 제공 세트를 복사해 나만의 세트를 시작하세요",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name}와 일치하지만 어떤 앨범과도 일치하지 않습니다.",
 	"settings.pickRules.check.noCopies": "이 타이틀에는 판단할 사본이 없습니다.",
 	"settings.pickRules.check.hasFile": "파일 있음",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "미디어 유형",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "기본 크기",
 	"settings.pickRules.sizesDesc": "유형별 최소 및 최대 파일 크기. 품질 세트마다 따로 정할 수 있습니다",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "크기 제한 사용",
+	"settings.pickRules.notYet": "이후 버전에서 제공됩니다. 아직 저장되지 않습니다."
 }

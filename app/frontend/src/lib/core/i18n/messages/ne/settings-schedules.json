@@ -44,7 +44,7 @@
 	"settings.schedules.save": "सेभ गर्नुहोस्",
 	"settings.schedules.cancel": "रद्द गर्नुहोस्",
 	"settings.schedules.stages": "स्टेजहरू",
-	"settings.schedules.stagesNote": "<a>भागहरू</a> मा तिनलाई रोक्नुहोस् वा पुनः सुरु गर्नुहोस्।",
+	"settings.schedules.stagesNote": "<a>सुविधाहरू</a> मा तिनलाई रोक्नुहोस् वा पुनः सुरु गर्नुहोस्।",
 	"settings.schedules.allTime": "सधैँ",
 	"settings.schedules.skip.nothing": "गर्नुपर्ने केही छैन",
 	"settings.schedules.skip.plexOff": "बन्द: {page} मा {setting} खोल्नुहोस्",

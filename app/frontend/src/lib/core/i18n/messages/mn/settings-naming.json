@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "Киноны хавтас бүрийг эхний төрлийнх нь хавтсанд хийнэ, жишээ нь Drama/Heat (1995). Шинэ кино, нэр солилт үүнийг дагана.",
 	"settings.naming.groupFlatNote": "Файл хэлбэрээр хадгалахаар тохируулсан хавтсан дахь кинонууд хэзээ ч бүлэглэгдэхгүй.",
 	"settings.naming.groupByLetter": "Эхний үсгээр бүлэглэх",
-	"settings.naming.groupByLetterHint": "Киноны хавтас бүрийг эхний үсгийнх нь хавтсанд хийнэ, жишээ нь H/Heat (1995). Шинэ кино, нэр солилт үүнийг дагана.",
+	"settings.naming.groupByLetterHint": "Кино, цуврал бүрийн хавтсыг эхний үсгийнх нь хавтсанд хийнэ, жишээ нь H/Heat (1995). Шинэ бүтээл, нэр солилт үүнийг дагана.",
 	"settings.naming.keepArticles": "The, A, An-г үсэгт тооцох",
 	"settings.naming.keepArticlesHint": "Нэрийн бичигдсэн эхний үсгийг ашиглана: The Matrix-д M биш T. Кино ба шоу. Аль хэдийн үүссэн хавтас зөвхөн нэр солиход зөөгдөнө.",
 	"settings.naming.showGroupByLetterHint": "Шинэ шоуны хавтас бүрийг эхний үсгийнх нь хавтсанд хийнэ, жишээ нь O/The Office (2005).",

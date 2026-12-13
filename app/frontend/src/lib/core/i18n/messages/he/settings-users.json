@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "הוסר בשרת {word}, ולכן כובה כאן",
 	"settings.users.delete": "מחיקה",
 	"settings.users.deleteName": "מחיקת {name}",
-	"settings.users.confirmDelete": "למחוק את {name}? החשבון ינותק לצמיתות והמפתחות יימחקו. הבקשות נשארות ויוצגו כאדם שהוסר.",
+	"settings.users.confirmDelete": "למחוק את {name}? הוא לא יוכל להתחבר יותר. הבקשות שלו נשארות. כדי להשהות מישהו במקום, כבה את החשבון שלו.",
 	"settings.users.deleteYes": "מחיקת האדם",
 	"settings.users.keep": "השארה",
 	"settings.users.deleted": "{name} נמחק",

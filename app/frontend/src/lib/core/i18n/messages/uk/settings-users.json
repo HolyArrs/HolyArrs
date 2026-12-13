@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Видалено на сервері {word}, тому вимкнено тут",
 	"settings.users.delete": "Видалити",
 	"settings.users.deleteName": "Видалити {name}",
-	"settings.users.confirmDelete": "Видалити {name}? Людину назавжди буде виведено, її ключі зникнуть. Її запити залишаться, як від видаленої людини.",
+	"settings.users.confirmDelete": "Видалити {name}? Ця людина більше не зможе ввійти. Її запити лишаться. Щоб призупинити, вимкни її обліковий запис.",
 	"settings.users.deleteYes": "Видалити людину",
 	"settings.users.keep": "Залишити",
 	"settings.users.deleted": "{name} видалено",

@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "For titler under Godt nok",
 	"settings.search.episodes": "Søg også efter manglende afsnit",
 	"settings.search.episodesHint": "Afsnit, der er vist; en hel sæson, når flere mangler",
-	"settings.search.feedMinutes": "Tjek Kildefeeds hver",
+	"settings.search.feedMinutes": "Tjek indekserer-feeds hver",
 	"settings.search.feedMinutesHint": "10–120; 0 slår dem fra",
 	"settings.search.early": "For tidlige og falske Udgivelser",
 	"settings.search.earlyDesc": "Afvises, før de downloades",

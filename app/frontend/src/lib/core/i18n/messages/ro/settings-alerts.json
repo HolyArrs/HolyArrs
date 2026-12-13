@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Elimini {name}?",
 	"settings.alerts.removeFailed": "Nu s-a putut elimina Alerta",
 	"settings.alerts.title": "Alerte",
-	"settings.alerts.add": "Adaugă o Alertă",
+	"settings.alerts.add": "Adaugă o alertă",
 	"settings.alerts.lead": "Toți primesc aceste mesaje și în HolyArrs, pe pagina lor Cereri. Pentru e-mail și Discord, fiecare persoană își adaugă adresa sau ID-ul de utilizator Discord în Contul meu.",
 	"settings.alerts.change": "Schimbă {name}",
 	"settings.alerts.name": "Nume",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Lipește tokenul botului",
 	"settings.alerts.pasteApp": "Lipește tokenul aplicației",
 	"settings.alerts.finishTitle": "Termină-ți Alertele",
-	"settings.alerts.finishLead": "Aceste Alerte au fost importate oprite. Scrie ce îi trebuie fiecăreia, trimite un test, apoi pornește-o.",
+	"settings.alerts.finishLead": "Aceste alerte au fost importate oprite. Scrie ce îi trebuie fiecăreia, trimite un test, apoi pornește-o.",
 	"settings.alerts.turnOn": "Pornește",
 	"settings.alerts.turnedOn": "{name} e pornită",
 	"settings.alerts.emailLead": "Serverele de e-mail pe care HolyArrs le folosește pentru a trimite Alerte prin e-mail.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Pentru fiecare loc"
 }

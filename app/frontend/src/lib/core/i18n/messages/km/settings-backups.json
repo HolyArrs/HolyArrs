@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "មិនអាចរក្សាទុកបាន",
 	"settings.backups.made": "បានបង្កើតការបម្រុងទុក",
 	"settings.backups.makeFailed": "មិនអាចបង្កើតការបម្រុងទុកបាន",
-	"settings.backups.confirmRemove": "លុប {name}? មិនអាចត្រឡប់វិញបានទេ។",
+	"settings.backups.confirmRemove": "លុប {name}? មិនអាចមិនធ្វើវិញបានទេ។",
 	"settings.backups.deleted": "បានលុបការបម្រុងទុក",
 	"settings.backups.deleteFailed": "មិនអាចលុបការបម្រុងទុកបាន",
 	"settings.backups.confirmRestore": "ស្ដារ {name}? HolyArrs នឹងចាប់ផ្ដើមឡើងវិញ។ ការផ្លាស់ប្ដូរតាំងពីពេលនោះនឹងបាត់។",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "មានតែម្ចាស់ទេដែលអាចទាញយកវាបាន សូមសួរគាត់។",
 	"settings.backups.fingerprint": "ស្នាមម្រាមដៃ key",
 	"settings.backups.downloadKit": "ទាញយកកញ្ចប់ key",
-	"settings.backups.restoreKey": "ដើម្បីស្ដារ ប្ដូរឈ្មោះវាទៅ holyarrs.key ហើយដាក់ក្នុងថត config"
+	"settings.backups.restoreKey": "ដើម្បីស្ដារ សូមប្ដូរឈ្មោះវាទៅ holyarrs.key ហើយដាក់វាក្នុងថត config"
 }

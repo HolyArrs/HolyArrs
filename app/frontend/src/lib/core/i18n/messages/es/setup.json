@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Añade el nombre de usuario y la contraseña.",
 	"setup.folders": "Carpetas",
 	"setup.downloader": "Gestor de descargas",
-	"setup.source": "Fuente",
+	"setup.source": "Indexador",
 	"setup.alertsNeedKeyOne": "Avisos: 1 necesita una clave",
 	"setup.alertsNeedKey": "Avisos: {n} necesitan una clave",
 	"setup.folderNoAccess": "HolyArrs no puede abrir esta carpeta. Revisa sus permisos.",

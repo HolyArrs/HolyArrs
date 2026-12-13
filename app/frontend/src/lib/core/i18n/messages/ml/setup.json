@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "ഉപയോക്തൃനാമവും പാസ്‌വേഡും ചേർക്കുക.",
 	"setup.folders": "ഫോൾഡറുകൾ",
 	"setup.downloader": "ഡൗൺലോഡർ",
-	"setup.source": "ഉറവിടം",
+	"setup.source": "ഇൻഡെക്സർ",
 	"setup.alertsNeedKeyOne": "അലേർട്ടുകൾ: 1 എണ്ണത്തിന് കീ വേണം",
 	"setup.alertsNeedKey": "അലേർട്ടുകൾ: {n} എണ്ണത്തിന് കീ വേണം",
 	"setup.folderNoAccess": "HolyArrs-ന് ഈ ഫോൾഡർ തുറക്കാനാകില്ല. അതിന്റെ അനുമതികൾ പരിശോധിക്കുക.",

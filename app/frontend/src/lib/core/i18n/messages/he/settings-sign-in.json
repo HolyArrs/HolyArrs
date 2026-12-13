@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "שרת שאנשים צריכים לשתף",
 	"settings.signIn.anyServer": "כל שרת",
 	"settings.signIn.typeId": "הקלד את מזהה השרת",
-	"settings.signIn.serverId": "מזהה שרת שאנשים צריכים לשתף (אופציונלי)",
+	"settings.signIn.serverId": "מזהה שרת שאנשים צריכים לחלוק (אופציונלי)",
 	"settings.signIn.serverIdHint": "רק אנשים ששותף איתם יכולים להצטרף",
 	"settings.signIn.serverAddress": "כתובת שרת {app}",
 	"settings.signIn.test": "בדיקה",

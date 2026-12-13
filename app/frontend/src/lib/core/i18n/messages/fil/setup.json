@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Ilagay ang user name at password.",
 	"setup.folders": "Mga Folder",
 	"setup.downloader": "Downloader",
-	"setup.source": "Source",
+	"setup.source": "Indexer",
 	"setup.alertsNeedKeyOne": "Mga Alerto: 1 ang kailangan ng key",
 	"setup.alertsNeedKey": "Mga Alerto: {n} ang kailangan ng key",
 	"setup.folderNoAccess": "Hindi mabuksan ng HolyArrs ang folder na ito. Tingnan ang mga permiso nito.",

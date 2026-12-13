@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Сървър, който хората трябва да споделят",
 	"settings.signIn.anyServer": "Всеки сървър",
 	"settings.signIn.typeId": "Въведете ID на сървъра",
-	"settings.signIn.serverId": "ID на сървър, който хората трябва да споделят (по избор)",
+	"settings.signIn.serverId": "ID на сървъра, което хората трябва да споделят (по избор)",
 	"settings.signIn.serverIdHint": "Могат да се присъединят само хората, с които е споделен",
 	"settings.signIn.serverAddress": "Адрес на {app} сървъра",
 	"settings.signIn.test": "Проверка",

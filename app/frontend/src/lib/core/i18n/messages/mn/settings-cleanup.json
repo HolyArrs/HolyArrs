@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "Одоогоор сан алга",
+	"settings.cleanup.noLibrariesText": "Эхлээд сан нэмээд, дараа нь юуг цэвэрлэх дүрмээ тохируулна уу.",
+	"settings.cleanup.addLibrary": "Сан нэмэх"
 }

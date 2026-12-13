@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Kesihatan {name}",
-	"settings.sourceDetail.source": "Sumber",
-	"settings.sourceDetail.sources": "Sumber",
+	"settings.sourceDetail.source": "Pengindeks",
+	"settings.sourceDetail.sources": "Pengindeks",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · keutamaan {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Cuba sekarang",
 	"settings.sourceDetail.glance": "Sekilas pandang",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Purata masa respons setiap hari",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Panggilan terkini",
-	"settings.sourceDetail.noRecent": "Belum ada panggilan. Uji dari Sumber.",
+	"settings.sourceDetail.noRecent": "Belum ada panggilan. Uji dari Pengindeks.",
 	"settings.sourceDetail.when": "Bila",
 	"settings.sourceDetail.what": "Apa",
 	"settings.sourceDetail.result": "Hasil",

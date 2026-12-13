@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "أضف اسم المستخدم وكلمة المرور.",
 	"setup.folders": "المجلدات",
 	"setup.downloader": "برنامج التنزيل",
-	"setup.source": "المصدر",
+	"setup.source": "المفهرس",
 	"setup.alertsNeedKeyOne": "التنبيهات: 1 يحتاج مفتاحًا",
 	"setup.alertsNeedKey": "التنبيهات: {n} تحتاج مفتاحًا",
 	"setup.folderNoAccess": "لا يستطيع HolyArrs فتح هذا المجلد. تحقق من أذوناته.",

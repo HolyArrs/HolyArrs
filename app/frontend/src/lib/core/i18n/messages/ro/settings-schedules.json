@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Salvează",
 	"settings.schedules.cancel": "Anulează",
 	"settings.schedules.stages": "Etape",
-	"settings.schedules.stagesNote": "Pune-le pe pauză sau repornește-le în <a>Module</a>.",
+	"settings.schedules.stagesNote": "Pune-le pe pauză sau repornește-le în <a>Funcții</a>.",
 	"settings.schedules.allTime": "Tot timpul",
 	"settings.schedules.skip.nothing": "Nimic de făcut",
 	"settings.schedules.skip.plexOff": "Oprit: activează {setting} în {page}",

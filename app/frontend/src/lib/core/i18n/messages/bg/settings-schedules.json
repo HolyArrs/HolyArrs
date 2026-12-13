@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Запазване",
 	"settings.schedules.cancel": "Отказ",
 	"settings.schedules.stages": "Етапи",
-	"settings.schedules.stagesNote": "Поставете ги на пауза или ги рестартирайте в <a>Части</a>.",
+	"settings.schedules.stagesNote": "Поставете ги на пауза или ги рестартирайте в <a>Функции</a>.",
 	"settings.schedules.allTime": "Постоянно",
 	"settings.schedules.skip.nothing": "Няма какво да се прави",
 	"settings.schedules.skip.plexOff": "Изключено: включете {setting} в {page}",

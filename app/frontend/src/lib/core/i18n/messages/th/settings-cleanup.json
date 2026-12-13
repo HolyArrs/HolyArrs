@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "ยังไม่มีคลัง",
+	"settings.cleanup.noLibrariesText": "เพิ่มคลังก่อน แล้วตั้งกฎว่าจะล้างอะไร",
+	"settings.cleanup.addLibrary": "เพิ่มคลัง"
 }

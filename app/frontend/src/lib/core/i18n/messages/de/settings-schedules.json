@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Speichern",
 	"settings.schedules.cancel": "Abbrechen",
 	"settings.schedules.stages": "Stufen",
-	"settings.schedules.stagesNote": "Pausiere oder starte sie neu unter <a>Bereiche</a>.",
+	"settings.schedules.stagesNote": "Pausiere oder starte sie neu unter <a>Funktionen</a>.",
 	"settings.schedules.allTime": "Dauerhaft",
 	"settings.schedules.skip.nothing": "Nichts zu tun",
 	"settings.schedules.skip.plexOff": "Aus: Schalte {setting} in {page} ein",

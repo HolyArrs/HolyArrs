@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Für Titel unter Gut genug",
 	"settings.search.episodes": "Auch nach fehlenden Folgen suchen",
 	"settings.search.episodesHint": "Bereits ausgestrahlte Folgen; eine ganze Staffel, wenn mehrere fehlen",
-	"settings.search.feedMinutes": "Feeds der Quellen prüfen alle",
+	"settings.search.feedMinutes": "Indexer-Feeds prüfen alle",
 	"settings.search.feedMinutesHint": "10–120; 0 schaltet sie aus",
 	"settings.search.early": "Zu frühe und gefälschte Releases",
 	"settings.search.earlyDesc": "Werden vor dem Download verworfen",

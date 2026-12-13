@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nuove stagioni",
 	"shows.versions.newSeasonsGo": "Scarica gli episodi mancanti",
 	"shows.versions.newSeasonsSearching": "Ricerca degli episodi mancanti di {name}",
-	"shows.versions.newSeasonsNoFolder": "Aggiungi prima un'altra cartella serie in cui HolyArrs possa scrivere (Impostazioni › Cartelle della Libreria).",
+	"shows.versions.newSeasonsNoFolder": "Aggiungi prima un'altra cartella serie in cui HolyArrs possa scrivere (Impostazioni › Librerie).",
 	"shows.sheet.noSubs": "Nessun sottotitolo",
 	"shows.sheet.default": "Predefinito",
 	"shows.sheet.noneSet": "{head} · nessuno impostato",

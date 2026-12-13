@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Eliminat de pe serverul {word}, deci oprit aici",
 	"settings.users.delete": "Șterge",
 	"settings.users.deleteName": "Șterge {name}",
-	"settings.users.confirmDelete": "Ștergi {name}? Este deconectat definitiv și cheile lui dispar. Cererile lui rămân, afișate ca persoană eliminată.",
+	"settings.users.confirmDelete": "Ștergi {name}? Nu se mai poate autentifica. Cererile sale rămân. Ca să pui pe cineva pe pauză, oprește-i contul.",
 	"settings.users.deleteYes": "Șterge persoana",
 	"settings.users.keep": "Păstrează",
 	"settings.users.deleted": "{name} a fost șters",

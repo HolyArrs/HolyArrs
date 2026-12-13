@@ -79,7 +79,7 @@
 	"settings.subtitles.slowDown": "Ralentir après trois semaines",
 	"settings.subtitles.slowDownHint": "Ensuite chaque semaine",
 	"settings.subtitles.everyHours": "Toutes les",
-	"settings.subtitles.lastDays": "Pour les sous-titres enregistrés dans les derniers",
+	"settings.subtitles.lastDays": "Pour les sous-titres enregistrés ces",
 	"settings.subtitles.inside": "Dans la vidéo",
 	"settings.subtitles.countInside": "Compter les sous-titres dans la vidéo",
 	"settings.subtitles.countInsideHint": "Saute les langues déjà dans le fichier",

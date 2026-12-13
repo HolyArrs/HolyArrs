@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Amaseva akho e-Plex",
 	"settings.mediaServers.plexAddress": "Ikheli okufanele lisetshenziswe",
 	"settings.mediaServers.plexRelay": "i-relay, inensayo",
-	"settings.mediaServers.plexNotLinked": "Xhuma i-akhawunti yakho ye-Plex ku-Izilungiselelo › Ukungena nokuphepha ukuze ukhethe kumaseva akho.",
+	"settings.mediaServers.plexNotLinked": "Xhuma i-akhawunti yakho ye-Plex ku-Izilungiselelo › Ukungena ukuze ukhethe kumaseva akho.",
 	"settings.mediaServers.plexUsesSignIn": "Isebenzisa ukungena kwakho kwe-Plex, ngakho ayidingeki ithokheni.",
 	"settings.mediaServers.pluginLabel": "I-plugin",
 	"settings.mediaServers.pluginPick": "Khetha i-plugin",

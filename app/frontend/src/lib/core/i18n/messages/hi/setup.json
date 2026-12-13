@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "यूज़र नेम और पासवर्ड डालें।",
 	"setup.folders": "फ़ोल्डर",
 	"setup.downloader": "डाउनलोडर",
-	"setup.source": "सोर्स",
+	"setup.source": "इंडेक्सर",
 	"setup.alertsNeedKeyOne": "अलर्ट: 1 को एक की चाहिए",
 	"setup.alertsNeedKey": "अलर्ट: {n} को एक की चाहिए",
 	"setup.folderNoAccess": "HolyArrs यह फ़ोल्डर नहीं खोल पा रहा। इसकी अनुमतियाँ जाँचें।",

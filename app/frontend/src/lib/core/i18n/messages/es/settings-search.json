@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Para títulos por debajo de Suficiente",
 	"settings.search.episodes": "Buscar también episodios que faltan",
 	"settings.search.episodesHint": "Episodios ya emitidos; una temporada completa cuando faltan varios",
-	"settings.search.feedMinutes": "Revisar las fuentes de las Fuentes cada",
+	"settings.search.feedMinutes": "Revisar los feeds de indexadores cada",
 	"settings.search.feedMinutesHint": "10–120; 0 las desactiva",
 	"settings.search.early": "Lanzamientos anticipados y falsos",
 	"settings.search.earlyDesc": "Se descartan antes de descargar",

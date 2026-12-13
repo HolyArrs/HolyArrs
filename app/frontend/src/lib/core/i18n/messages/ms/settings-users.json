@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Dibuang di pelayan {word}, jadi dimatikan di sini",
 	"settings.users.delete": "Padam",
 	"settings.users.deleteName": "Padam {name}",
-	"settings.users.confirmDelete": "Padam {name}? Dia dilog keluar untuk selamanya dan kuncinya dibuang. Permintaannya kekal, dipaparkan sebagai orang yang dibuang.",
+	"settings.users.confirmDelete": "Padam {name}? Dia tidak boleh log masuk lagi. Permintaannya kekal. Untuk menjeda seseorang, matikan akaunnya.",
 	"settings.users.deleteYes": "Padam orang",
 	"settings.users.keep": "Simpan",
 	"settings.users.deleted": "{name} dipadam",

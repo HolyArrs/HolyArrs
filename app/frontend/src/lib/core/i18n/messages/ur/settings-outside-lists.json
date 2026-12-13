@@ -33,7 +33,7 @@
 	"settings.outsideLists.newNone": "انہیں بند رہنے دیں",
 	"settings.outsideLists.futureHint": "آنے والے سیزن صرف وہ سیزن خود بخود ڈاؤن لوڈ کرتا ہے جو بعد میں آئیں۔",
 	"settings.outsideLists.laterHint": "بعد میں آنے والے سیزن کے ساتھ کیا ہو۔",
-	"settings.outsideLists.hours": "ہر اتنے گھنٹے پڑھیں",
+	"settings.outsideLists.hours": "پڑھیں ہر",
 	"settings.outsideLists.hoursHint": "6 سے 168 گھنٹے۔ محفوظ کرنے پر ابھی پڑھتی ہے۔",
 	"settings.outsideLists.keep": "خودکار ڈاؤن لوڈ",
 	"settings.outsideLists.keepShows": "اوپر چنے گئے سیزنز کی نئی اقساط خود ڈاؤن لوڈ ہوتی ہیں۔",

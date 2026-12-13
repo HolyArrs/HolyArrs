@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "บันทึกไม่สำเร็จ",
 	"settings.backups.made": "สำรองข้อมูลแล้ว",
 	"settings.backups.makeFailed": "สำรองข้อมูลไม่สำเร็จ",
-	"settings.backups.confirmRemove": "ลบ {name} ไหม ย้อนกลับไม่ได้",
+	"settings.backups.confirmRemove": "ลบ {name} ไหม? ย้อนกลับไม่ได้",
 	"settings.backups.deleted": "ลบการสำรองข้อมูลแล้ว",
 	"settings.backups.deleteFailed": "ลบการสำรองข้อมูลไม่สำเร็จ",
 	"settings.backups.confirmRestore": "กู้คืน {name} ไหม HolyArrs จะรีสตาร์ต และการเปลี่ยนแปลงหลังจากนั้นจะหายไป",

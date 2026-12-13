@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Gehitu erabiltzaile-izena eta pasahitza.",
 	"setup.folders": "Karpetak",
 	"setup.downloader": "Deskarga-kudeatzailea",
-	"setup.source": "Iturria",
+	"setup.source": "Indexatzailea",
 	"setup.alertsNeedKeyOne": "Gakoa behar duen abisu bat dago",
 	"setup.alertsNeedKey": "Gakoa behar duten abisuak: {n}",
 	"setup.folderNoAccess": "HolyArrs-ek ezin du karpeta hau ireki. Egiaztatu baimenak.",

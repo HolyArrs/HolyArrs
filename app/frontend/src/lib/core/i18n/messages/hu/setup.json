@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Adja meg a felhasználónevet és a jelszót.",
 	"setup.folders": "Mappák",
 	"setup.downloader": "Letöltő",
-	"setup.source": "Forrás",
+	"setup.source": "Indexelő",
 	"setup.alertsNeedKeyOne": "Értesítések: 1-nek kulcs kell",
 	"setup.alertsNeedKey": "Értesítések: {n}-nek kulcs kell",
 	"setup.folderNoAccess": "A HolyArrs nem tudja megnyitni ezt a mappát. Ellenőrizd a jogosultságait.",

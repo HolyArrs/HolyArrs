@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Պահել",
 	"settings.schedules.cancel": "Չեղարկել",
 	"settings.schedules.stages": "Փուլեր",
-	"settings.schedules.stagesNote": "Դադարեցրեք կամ վերագործարկեք դրանք <a>Մասեր</a> բաժնում։",
+	"settings.schedules.stagesNote": "Դադարեցրեք կամ վերագործարկեք դրանք <a>Գործառույթներ</a> բաժնում։",
 	"settings.schedules.allTime": "Անընդհատ",
 	"settings.schedules.skip.nothing": "Անելիք չկա",
 	"settings.schedules.skip.plexOff": "Անջատված՝ միացրեք {setting}-ը {page}-ում",

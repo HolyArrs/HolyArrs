@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Свържете приложения като Jellyseerr или Ombi. Кой може да заявява и одобренията са в",
+	"settings.requestApps.whoLink": "Потребители и достъп › Заявки",
+	"settings.requestApps.howTitle": "Как да свържете такова",
+	"settings.requestApps.how": "В приложението за заявки добавете HolyArrs като Sonarr или Radarr сървър с адреса на този сървър и API ключ. Тогава заявките му стигат до HolyArrs като всички други.",
+	"settings.requestApps.keyLink": "Вземете API ключ в API ключове ›",
+	"settings.downloadApps.intro": "Приложенията за изтегляне и индексаторите се настройват веднъж, в Изтегляния.",
+	"settings.downloadApps.downloaders": "Програми за изтегляне",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd и други приложения за изтегляне",
+	"settings.downloadApps.indexers": "Индексатори",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett и сайтовете, в които търси HolyArrs"
 }

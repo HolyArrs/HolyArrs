@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "Weka kila folda ya filamu ndani ya folda ya aina yake ya kwanza, kama Drama/Heat (1995). Filamu mpya na mabadiliko ya majina hufuata hivyo.",
 	"settings.naming.groupFlatNote": "Filamu katika folda iliyowekwa kuzihifadhi kama faili hazipangwi kamwe.",
 	"settings.naming.groupByLetter": "Panga kwa herufi ya kwanza",
-	"settings.naming.groupByLetterHint": "Weka kila folda ya filamu ndani ya folda ya herufi yake ya kwanza, kama H/Heat (1995). Filamu mpya na mabadiliko ya majina hufuata hivyo.",
+	"settings.naming.groupByLetterHint": "Weka kila folda ya filamu na kipindi ndani ya folda ya herufi yake ya kwanza, kama H/Heat (1995). Mada mpya na kubadilisha majina hufuata hili.",
 	"settings.naming.keepArticles": "Hifadhi The, A na An katika herufi",
 	"settings.naming.keepArticlesHint": "Tumia herufi ya kwanza ya jina kama lilivyoandikwa: T kwa The Matrix, si M. Filamu na vipindi. Folda zilizokwisha tengenezwa huhamishwa tu jina likibadilishwa.",
 	"settings.naming.showGroupByLetterHint": "Weka kila folda mpya ya kipindi ndani ya folda ya herufi yake ya kwanza, kama O/The Office (2005).",

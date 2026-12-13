@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Server koji osobe moraju dijeliti",
 	"settings.signIn.anyServer": "Bilo koji server",
 	"settings.signIn.typeId": "Upiši ID servera",
-	"settings.signIn.serverId": "ID servera koji osobe moraju dijeliti (neobavezno)",
+	"settings.signIn.serverId": "ID servera koji ljudi moraju dijeliti (neobavezno)",
 	"settings.signIn.serverIdHint": "Pridružiti se mogu samo osobe s kojima je podijeljen",
 	"settings.signIn.serverAddress": "Adresa servera {app}",
 	"settings.signIn.test": "Testiraj",

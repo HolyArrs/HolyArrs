@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bot tokenini yapışdırın",
 	"settings.alerts.pasteApp": "Tətbiq tokenini yapışdırın",
 	"settings.alerts.finishTitle": "Bildirişlərinizi tamamlayın",
-	"settings.alerts.finishLead": "Bu bildirişlər söndürülmüş idxal olundu. Hər birinə lazım olanı yazın, sınaq göndərin, sonra yandırın.",
+	"settings.alerts.finishLead": "Bu Bildirişlər bağlı halda idxal edilib. Hər birinə lazım olanı yazın, test göndərin, sonra açın.",
 	"settings.alerts.turnOn": "Yandır",
 	"settings.alerts.turnedOn": "{name} yandırıldı",
 	"settings.alerts.emailLead": "HolyArrs-ın bildirişləri e-poçtla göndərmək üçün istifadə etdiyi poçt serverləri.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Hər yer üçün"
 }

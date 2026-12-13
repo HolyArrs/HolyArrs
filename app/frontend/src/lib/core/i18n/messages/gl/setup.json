@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Engade o nome de usuario e o contrasinal.",
 	"setup.folders": "Cartafoles",
 	"setup.downloader": "Descargador",
-	"setup.source": "Fonte",
+	"setup.source": "Indexador",
 	"setup.alertsNeedKeyOne": "Alertas: 1 precisa unha clave",
 	"setup.alertsNeedKey": "Alertas: {n} precisan unha clave",
 	"setup.folderNoAccess": "HolyArrs non pode abrir este cartafol. Comproba os seus permisos.",

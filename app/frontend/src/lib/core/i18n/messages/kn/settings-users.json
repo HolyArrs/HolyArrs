@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "{word} ಸರ್ವರ್‌ನಲ್ಲಿ ತೆಗೆದುಹಾಕಲಾಗಿದೆ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಆಫ್ ಮಾಡಲಾಗಿದೆ",
 	"settings.users.delete": "ಅಳಿಸಿ",
 	"settings.users.deleteName": "{name} ಅಳಿಸಿ",
-	"settings.users.confirmDelete": "{name} ಅಳಿಸಬೇಕೇ? ಅವರು ಶಾಶ್ವತವಾಗಿ ಸೈನ್ ಔಟ್ ಆಗುತ್ತಾರೆ ಮತ್ತು ಅವರ ಕೀಗಳು ಹೋಗುತ್ತವೆ. ಅವರ ವಿನಂತಿಗಳು ಉಳಿಯುತ್ತವೆ, ತೆಗೆದುಹಾಕಿದ ವ್ಯಕ್ತಿಯಾಗಿ ತೋರಿಸಲಾಗುತ್ತದೆ.",
+	"settings.users.confirmDelete": "{name} ಅಳಿಸಬೇಕೇ? ಅವರು ಇನ್ನು ಸೈನ್ ಇನ್ ಮಾಡಲಾಗದು. ಅವರ ವಿನಂತಿಗಳು ಉಳಿಯುತ್ತವೆ. ಬದಲಿಗೆ ಯಾರನ್ನಾದರೂ ವಿರಾಮಗೊಳಿಸಲು, ಅವರ ಖಾತೆಯನ್ನು ಆಫ್ ಮಾಡಿ.",
 	"settings.users.deleteYes": "ವ್ಯಕ್ತಿಯನ್ನು ಅಳಿಸಿ",
 	"settings.users.keep": "ಇಟ್ಟುಕೊಳ್ಳಿ",
 	"settings.users.deleted": "{name} ಅಳಿಸಲಾಗಿದೆ",

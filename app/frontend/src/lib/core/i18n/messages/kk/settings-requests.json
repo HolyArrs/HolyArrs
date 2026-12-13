@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex көру тізімдері",
 	"settings.requests.plexDesc": "Plex көру тізіміңіздегі атаулар сұранысқа айналады",
 	"settings.requests.plexOn": "Plex көру тізімдерінен сұрау",
-	"settings.requests.plexOnHint": "Әр адам оны «Менің аккаунтымда» қосады. Олардың шектеулері қолданылады.",
+	"settings.requests.plexOnHint": "Әр адам оны «Тіркелгі» ішінде қосады. Олардың шектеулері қолданылады.",
 	"settings.requests.plexEveryone": "Plex арқылы кіретін барлығына қосу",
 	"settings.requests.plexEveryoneHint": "Кез келген адам оны «Менің аккаунтымда» өзі үшін өшіре алады.",
 	"settings.requests.plexAdd": "Сұралған атауларды Plex көру тізімдеріне қосу",

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Dodaj korisničko ime i lozinku.",
 	"setup.folders": "Mape",
 	"setup.downloader": "Preuzimatelj",
-	"setup.source": "Izvor",
+	"setup.source": "Indekser",
 	"setup.alertsNeedKeyOne": "Obavijesti: 1 treba ključ",
 	"setup.alertsNeedKey": "Obavijesti: {n} trebaju ključ",
 	"setup.folderNoAccess": "HolyArrs ne može otvoriti ovu mapu. Provjerite njezine dozvole.",

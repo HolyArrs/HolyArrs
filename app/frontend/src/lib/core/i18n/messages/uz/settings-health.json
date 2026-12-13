@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} kun",
 	"settings.health.lowSpace": "Bo'sh joy bundan kam bo'lsa ogohlantirish",
 	"settings.health.lowSpaceHint": "Har bir papka diskida tekshiriladi",
-	"settings.health.minutes": "Tekshirish oralig'i",
+	"settings.health.minutes": "Har safar tekshirish",
 	"settings.health.guard": "Ketma-ket shuncha marta bo'lgandan keyin xabar berish",
 	"settings.health.guardHint": "Bir martalik uzilishlar xabar bermasligi uchun",
 	"settings.health.feed": "Relizlar lentasi",

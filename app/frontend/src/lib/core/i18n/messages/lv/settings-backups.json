@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "To var lejupielādēt tikai īpašnieks; palūdz viņam.",
 	"settings.backups.fingerprint": "Atslēgas pirkstu nospiedums",
 	"settings.backups.downloadKit": "Lejupielādēt atslēgu komplektu",
-	"settings.backups.restoreKey": "Lai atjaunotu, pārdēvē to par holyarrs.key un ieliec config mapē",
+	"settings.backups.restoreKey": "Lai atjaunotu, pārdēvējiet to par holyarrs.key un ievietojiet config mapē",
 	"settings.backups.offPlan": "Izslēgts",
 	"settings.backups.offAbout": "Nav automātisku dublējumu, pat ne pirms atjauninājuma. Pašu veidoti dublējumi joprojām darbojas.",
 	"settings.backups.offKeeps": "Izslēgts saglabā dublējumus, kas jums jau ir."

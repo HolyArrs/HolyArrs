@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Հեռացնե՞լ {name}-ը",
 	"settings.alerts.removeFailed": "Չհաջողվեց հեռացնել Ծանուցումը",
 	"settings.alerts.title": "Ծանուցումներ",
-	"settings.alerts.add": "Ավելացնել ծանուցում",
+	"settings.alerts.add": "Ավելացնել ազդանշան",
 	"settings.alerts.lead": "Յուրաքանչյուրը այս հաղորդագրությունները ստանում է նաև HolyArrs-ում՝ իր Հարցումների էջում։ Էլփոստի և Discord-ի համար յուրաքանչյուրն ավելացնում է իր հասցեն կամ Discord user ID-ն Իմ հաշիվը բաժնում։",
 	"settings.alerts.change": "Փոխել {name}-ը",
 	"settings.alerts.name": "Անուն",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Անվտանգություն",
 	"settings.alerts.secNone": "Չկա (միայն տեղային փոստային սերվեր)",
 	"settings.alerts.fromAddress": "Ուղարկողի հասցե",
-	"settings.alerts.mailUser": "Փոստի օգտանուն",
+	"settings.alerts.mailUser": "Փոստի օգտատիրոջ անուն",
 	"settings.alerts.mailPass": "Փոստի գաղտնաբառ",
 	"settings.alerts.staff": "Անձնակազմի հասցեներ",
 	"settings.alerts.staffHint": "Տեղեկանում են նոր հարցումների մասին։ Հարցում անողները ստանում են իրենց սեփական նամակը։",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Տեղադրեք բոտի թոքենը",
 	"settings.alerts.pasteApp": "Տեղադրեք հավելվածի թոքենը",
 	"settings.alerts.finishTitle": "Ավարտեք ձեր ծանուցումները",
-	"settings.alerts.finishLead": "Այս ծանուցումները ներմուծվել են անջատված։ Մուտքագրեք այն, ինչ պետք է յուրաքանչյուրին, ուղարկեք փորձնական, ապա միացրեք։",
+	"settings.alerts.finishLead": "Այս ազդանշանները ներմուծվել են անջատված։ Մուտքագրեք յուրաքանչյուրին անհրաժեշտը, ուղարկեք թեստ, ապա միացրեք։",
 	"settings.alerts.turnOn": "Միացնել",
 	"settings.alerts.turnedOn": "{name}-ը միացված է",
 	"settings.alerts.emailLead": "Փոստի սերվերները, որոնցով HolyArrs-ը ծանուցումներ է ուղարկում էլփոստով։",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Յուրաքանչյուր վայրի համար"
 }

@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Elke soort",
 	"settings.pickRules.removed": "{name} verwijderd",
-	"settings.pickRules.title": "Kwaliteit",
+	"settings.pickRules.title": "Kwaliteitsregels",
 	"settings.pickRules.add": "Een kwaliteitsset toevoegen",
 	"settings.pickRules.yours": "Je kwaliteitssets",
 	"settings.pickRules.yoursDesc": "Elke Bibliotheekmap heeft een eigen set; een titel kan die overschrijven",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Kopie maken",
 	"settings.pickRules.remove": "Verwijderen",
 	"settings.pickRules.where": "Waar kwaliteit wordt gekozen",
-	"settings.pickRules.whereFolders": "<a>Bibliotheekmappen</a>: elke map heeft een eigen kwaliteitsset, die elke nieuwe titel daar krijgt.",
+	"settings.pickRules.whereFolders": "<a>Mappen</a>: elke map heeft een eigen kwaliteitsset, die elke nieuwe titel daar krijgt.",
 	"settings.pickRules.whereDefaults": "<a>Standaarden voor nieuwe titels</a>: de regels die een nieuwe film of serie krijgt.",
 	"settings.pickRules.whereRequests": "<a>Aanvragen</a>: de regels die goedgekeurde aanvragen krijgen.",
 	"settings.pickRules.whereLists": "<a>Externe lijsten</a>: de regels die titels uit een lijst krijgen.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Past bij {name}, maar bij geen van de albums.",
 	"settings.pickRules.check.noCopies": "Deze titel heeft geen kopieën om te beoordelen.",
 	"settings.pickRules.check.hasFile": "Heeft een bestand",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Mediatypen",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Standaardgroottes",
 	"settings.pickRules.sizesDesc": "Kleinste en grootste bestand per type; een kwaliteitsset kan een eigen gebruiken",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Groottegrenzen gebruiken",
+	"settings.pickRules.notYet": "Komt in een latere versie. Nog niet opgeslagen."
 }

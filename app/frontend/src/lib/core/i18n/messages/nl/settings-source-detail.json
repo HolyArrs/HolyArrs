@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Gezondheid van {name}",
-	"settings.sourceDetail.source": "Bron",
-	"settings.sourceDetail.sources": "Bronnen",
+	"settings.sourceDetail.source": "Indexer",
+	"settings.sourceDetail.sources": "Indexers",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioriteit {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Nu proberen",
 	"settings.sourceDetail.glance": "In één oogopslag",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gemiddelde responstijd per dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Recente aanroepen",
-	"settings.sourceDetail.noRecent": "Nog geen aanroepen. Test de bron via Bronnen.",
+	"settings.sourceDetail.noRecent": "Nog geen aanroepen. Test hem via Indexers.",
 	"settings.sourceDetail.when": "Wanneer",
 	"settings.sourceDetail.what": "Wat",
 	"settings.sourceDetail.result": "Resultaat",

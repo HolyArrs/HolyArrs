@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Saglabāt",
 	"settings.schedules.cancel": "Atcelt",
 	"settings.schedules.stages": "Posmi",
-	"settings.schedules.stagesNote": "Aptur vai restartē tos sadaļā <a>Daļas</a>.",
+	"settings.schedules.stagesNote": "Aptur vai restartē tos sadaļā <a>Funkcijas</a>.",
 	"settings.schedules.allTime": "Visu laiku",
 	"settings.schedules.skip.nothing": "Nav ko darīt",
 	"settings.schedules.skip.plexOff": "Izslēgts: ieslēdziet {setting} sadaļā {page}",

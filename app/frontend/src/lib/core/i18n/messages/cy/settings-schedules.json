@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Cadw",
 	"settings.schedules.cancel": "Canslo",
 	"settings.schedules.stages": "Camau",
-	"settings.schedules.stagesNote": "Oedwch neu ailgychwynnwch nhw yn <a>Rhannau</a>.",
+	"settings.schedules.stagesNote": "Oedwch neu ailgychwynnwch nhw yn <a>Nodweddion</a>.",
 	"settings.schedules.allTime": "Drwy'r amser",
 	"settings.schedules.skip.nothing": "Dim i'w wneud",
 	"settings.schedules.skip.plexOff": "I ffwrdd: trowch {setting} ymlaen yn {page}",

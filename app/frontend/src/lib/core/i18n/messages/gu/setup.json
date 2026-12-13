@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "વપરાશકર્તા નામ અને પાસવર્ડ ઉમેરો.",
 	"setup.folders": "ફોલ્ડર",
 	"setup.downloader": "ડાઉનલોડર",
-	"setup.source": "સ્રોત",
+	"setup.source": "ઇન્ડેક્સર",
 	"setup.alertsNeedKeyOne": "ચેતવણીઓ: 1 ને કી જોઈએ",
 	"setup.alertsNeedKey": "ચેતવણીઓ: {n} ને કી જોઈએ",
 	"setup.folderNoAccess": "HolyArrs આ ફોલ્ડર ખોલી શકતું નથી. તેની પરવાનગીઓ તપાસો.",

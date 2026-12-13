@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Ngjit tokenin e botit",
 	"settings.alerts.pasteApp": "Ngjit tokenin e aplikacionit",
 	"settings.alerts.finishTitle": "Përfundo Njoftimet",
-	"settings.alerts.finishLead": "Këto Njoftime u importuan të fikura. Shkruaj çfarë i duhet secilit, dërgo një provë, pastaj ndize.",
+	"settings.alerts.finishLead": "Këto njoftime u importuan joaktive. Shkruaj çfarë i duhet secilit, dërgo një test, pastaj aktivizoje.",
 	"settings.alerts.turnOn": "Ndize",
 	"settings.alerts.turnedOn": "{name} është ndezur",
 	"settings.alerts.emailLead": "Serverat e postës që HolyArrs përdor për të dërguar Njoftime me email.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Për çdo vend"
 }

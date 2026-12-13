@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name}-ի վիճակը",
-	"settings.sourceDetail.source": "Աղբյուր",
-	"settings.sourceDetail.sources": "Աղբյուրներ",
+	"settings.sourceDetail.source": "Ինդեքսեր",
+	"settings.sourceDetail.sources": "Ինդեքսերներ",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · առաջնահերթություն {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Փորձել հիմա",
 	"settings.sourceDetail.glance": "Մի հայացքով",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Պատասխանի միջին ժամանակը ըստ օրերի",
 	"settings.sourceDetail.timeTitle": "{day}՝ {avg}",
 	"settings.sourceDetail.recent": "Վերջին կանչերը",
-	"settings.sourceDetail.noRecent": "Դեռ կանչեր չկան։ Ստուգեք այն Աղբյուրներից։",
+	"settings.sourceDetail.noRecent": "Դեռ կանչեր չկան։ Փորձարկեք այն Ինդեքսերներ բաժնից։",
 	"settings.sourceDetail.when": "Երբ",
 	"settings.sourceDetail.what": "Ինչ",
 	"settings.sourceDetail.result": "Արդյունք",

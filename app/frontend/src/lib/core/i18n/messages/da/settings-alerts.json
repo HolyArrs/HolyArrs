@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Sikkerhed",
 	"settings.alerts.secNone": "Ingen (kun lokal mailserver)",
 	"settings.alerts.fromAddress": "Afsenderadresse",
-	"settings.alerts.mailUser": "Mailbrugernavn",
+	"settings.alerts.mailUser": "Mail-brugernavn",
 	"settings.alerts.mailPass": "Mailadgangskode",
 	"settings.alerts.staff": "Personaleadresser",
 	"settings.alerts.staffHint": "Hør om nye anmodninger. Dem, der anmoder, får deres egen e-mail.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Indsæt bot-tokenet",
 	"settings.alerts.pasteApp": "Indsæt app-tokenet",
 	"settings.alerts.finishTitle": "Gør dine Underretninger færdige",
-	"settings.alerts.finishLead": "Disse Underretninger blev importeret slået fra. Skriv det, hver enkelt mangler, send en test, og slå den så til.",
+	"settings.alerts.finishLead": "Disse Underretninger blev importeret slået fra. Skriv, hvad hver enkelt skal bruge, send en test, og slå den så til.",
 	"settings.alerts.turnOn": "Slå til",
 	"settings.alerts.turnedOn": "{name} er slået til",
 	"settings.alerts.emailLead": "De mailservere, HolyArrs bruger til at sende Underretninger via e-mail.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "For hvert sted"
 }

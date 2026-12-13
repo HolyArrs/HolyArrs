@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "همه نوع‌ها",
 	"settings.pickRules.removed": "{name} حذف شد",
-	"settings.pickRules.title": "کیفیت",
+	"settings.pickRules.title": "قانون‌های کیفیت",
 	"settings.pickRules.add": "افزودن مجموعه کیفیت",
 	"settings.pickRules.yours": "مجموعه‌های کیفیت تو",
 	"settings.pickRules.yoursDesc": "هر پوشه کتابخانه مجموعه خودش را دارد؛ یک عنوان می‌تواند آن را عوض کند",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "ساخت کپی",
 	"settings.pickRules.remove": "حذف",
 	"settings.pickRules.where": "کیفیت از کجا انتخاب می‌شود",
-	"settings.pickRules.whereFolders": "<a>پوشه‌های کتابخانه</a>: هر پوشه مجموعه کیفیت خودش را دارد و هر عنوان تازه آنجا همان را می‌گیرد.",
-	"settings.pickRules.whereDefaults": "<a>پیش‌فرض‌های عنوان‌های تازه</a>: قوانینی که فیلم یا سریال تازه می‌گیرد.",
-	"settings.pickRules.whereRequests": "<a>قوانین درخواست</a>: قوانینی که درخواست‌های تأییدشده می‌گیرند.",
+	"settings.pickRules.whereFolders": "<a>پوشه‌ها</a>: هر پوشه مجموعه کیفیت خودش را دارد و هر عنوان تازه آنجا همان را می‌گیرد.",
+	"settings.pickRules.whereDefaults": "<a>پیش‌فرض‌ها برای عنوان‌های تازه</a>: قانون‌هایی که یک فیلم یا سریال تازه می‌گیرد.",
+	"settings.pickRules.whereRequests": "<a>درخواست‌ها</a>: قانون‌هایی که درخواست‌های تأییدشده می‌گیرند.",
 	"settings.pickRules.whereLists": "<a>فهرست‌های بیرونی</a>: قوانینی که عنوان‌های یک فهرست می‌گیرند.",
 	"settings.pickRules.whereTitle": "صفحه خود عنوان، فقط برای همان عنوان",
 	"settings.pickRules.hint": "برای شروع مجموعه خودت، یک مجموعه آماده را کپی کن",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "با {name} مطابقت دارد، اما با هیچ‌یک از آلبوم‌هایش نه.",
 	"settings.pickRules.check.noCopies": "این عنوان نسخه‌ای برای داوری ندارد.",
 	"settings.pickRules.check.hasFile": "فایل دارد",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "انواع رسانه",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "اندازه‌های پیش‌فرض",
 	"settings.pickRules.sizesDesc": "کوچک‌ترین و بزرگ‌ترین فایل برای هر نوع؛ یک مجموعه کیفیت می‌تواند مقدار خودش را داشته باشد",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "استفاده از محدودیت اندازه",
+	"settings.pickRules.notYet": "در نسخه‌ای بعدی می‌آید. هنوز ذخیره نمی‌شود."
 }

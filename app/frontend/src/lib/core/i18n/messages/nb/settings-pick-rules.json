@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Alle typer",
 	"settings.pickRules.removed": "{name} fjernet",
-	"settings.pickRules.title": "Kvalitet",
+	"settings.pickRules.title": "Kvalitetsregler",
 	"settings.pickRules.add": "Legg til et kvalitetssett",
 	"settings.pickRules.yours": "Dine kvalitetssett",
 	"settings.pickRules.yoursDesc": "Hver bibliotekmappe har sitt eget. En tittel kan overstyre det",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Lag en kopi",
 	"settings.pickRules.remove": "Fjern",
 	"settings.pickRules.where": "Hvor kvalitet velges",
-	"settings.pickRules.whereFolders": "<a>Bibliotekmapper</a>: hver mappe har sitt eget kvalitetssett, som hver ny tittel der får.",
+	"settings.pickRules.whereFolders": "<a>Mapper</a>: hver mappe har sitt eget kvalitetssett, som hver ny tittel der får.",
 	"settings.pickRules.whereDefaults": "<a>Standarder for nye titler</a>: reglene en ny film eller serie får.",
 	"settings.pickRules.whereRequests": "<a>Forespørsler</a>: reglene godkjente forespørsler får.",
 	"settings.pickRules.whereLists": "<a>Eksterne lister</a>: reglene titler fra en liste får.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Passer til {name}, men ikke til noen av albumene.",
 	"settings.pickRules.check.noCopies": "Denne tittelen har ingen kopier å vurdere.",
 	"settings.pickRules.check.hasFile": "Har en fil",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Medietyper",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Standardstørrelser",
 	"settings.pickRules.sizesDesc": "Minste og største fil per type; et kvalitetssett kan bruke sine egne",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Bruk størrelsesgrenser",
+	"settings.pickRules.notYet": "Kommer i en senere versjon. Ikke lagret ennå."
 }

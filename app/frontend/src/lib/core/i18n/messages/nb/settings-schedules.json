@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Lagre",
 	"settings.schedules.cancel": "Avbryt",
 	"settings.schedules.stages": "Trinn",
-	"settings.schedules.stagesNote": "Sett dem på pause eller start dem på nytt under <a>Deler</a>.",
+	"settings.schedules.stagesNote": "Sett dem på pause eller start dem på nytt under <a>Funksjoner</a>.",
 	"settings.schedules.allTime": "Hele tiden",
 	"settings.schedules.skip.nothing": "Ingenting å gjøre",
 	"settings.schedules.skip.plexOff": "Av: slå på {setting} i {page}",

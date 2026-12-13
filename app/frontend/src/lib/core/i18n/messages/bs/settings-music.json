@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz adresa",
 	"settings.music.optional": "(neobavezno)",
 	"settings.music.mbHint": "Prazno koristi musicbrainz.org; mirrori rade",
-	"settings.music.cache": "Čuvaj odgovore u kešu",
+	"settings.music.cache": "Keširaj odgovore",
 	"settings.music.existing": "Izvođači koji su već u biblioteci",
 	"settings.music.existingDesc": "Daj im gornje postavke. Albumi i presovanja koje si ručno odabrao ostaju kakvi jesu.",
 	"settings.music.existingMonitor": "Prati i albume koje ovo dodaje",

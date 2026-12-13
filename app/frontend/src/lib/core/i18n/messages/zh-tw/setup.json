@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "請填寫使用者名稱和密碼。",
 	"setup.folders": "資料夾",
 	"setup.downloader": "下載器",
-	"setup.source": "來源",
+	"setup.source": "索引器",
 	"setup.alertsNeedKeyOne": "通知：1 則需要金鑰",
 	"setup.alertsNeedKey": "通知：{n} 則需要金鑰",
 	"setup.folderNoAccess": "HolyArrs 無法開啟這個資料夾。請檢查它的權限。",

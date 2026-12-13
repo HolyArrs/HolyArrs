@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex-figyelőlisták",
 	"settings.requests.plexDesc": "A Plex-figyelőlistán lévő címek kérésekké válnak",
 	"settings.requests.plexOn": "Kérés a Plex-figyelőlistákról",
-	"settings.requests.plexOnHint": "Mindenki a Fiókomban kapcsolja be. Az ő korlátai érvényesek.",
+	"settings.requests.plexOnHint": "Mindenki a Fiók alatt kapcsolja be. Az ő korlátai érvényesek.",
 	"settings.requests.plexEveryone": "Bekapcsolás mindenkinek, aki Plexszel jelentkezik be",
 	"settings.requests.plexEveryoneHint": "Bárki kikapcsolhatja magának a Fiókomban.",
 	"settings.requests.plexFriends": "Plex-barátok is",

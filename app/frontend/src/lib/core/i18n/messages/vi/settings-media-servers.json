@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Máy chủ Plex của bạn",
 	"settings.mediaServers.plexAddress": "Địa chỉ sẽ dùng",
 	"settings.mediaServers.plexRelay": "chuyển tiếp, chậm",
-	"settings.mediaServers.plexNotLinked": "Liên kết tài khoản Plex trong Cài đặt › Đăng nhập và bảo mật để chọn từ các máy chủ của bạn.",
+	"settings.mediaServers.plexNotLinked": "Liên kết tài khoản Plex trong Cài đặt › Đăng nhập để chọn từ các máy chủ của bạn.",
 	"settings.mediaServers.plexUsesSignIn": "Dùng thông tin đăng nhập Plex của bạn nên không cần token.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Chọn một plugin",

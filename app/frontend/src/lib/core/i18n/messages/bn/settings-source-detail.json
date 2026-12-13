@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name}-এর হেলথ",
-	"settings.sourceDetail.source": "সোর্স",
-	"settings.sourceDetail.sources": "সোর্স",
+	"settings.sourceDetail.source": "ইনডেক্সার",
+	"settings.sourceDetail.sources": "ইনডেক্সার",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · অগ্রাধিকার {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "এখনই চেষ্টা করুন",
 	"settings.sourceDetail.glance": "এক নজরে",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "প্রতিদিনের গড় রেসপন্স সময়",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "সাম্প্রতিক কল",
-	"settings.sourceDetail.noRecent": "এখনো কোনো কল নেই। সোর্স থেকে টেস্ট করুন।",
+	"settings.sourceDetail.noRecent": "এখনো কোনো কল নেই। ইনডেক্সার থেকে টেস্ট করুন।",
 	"settings.sourceDetail.when": "কখন",
 	"settings.sourceDetail.what": "কী",
 	"settings.sourceDetail.result": "ফলাফল",

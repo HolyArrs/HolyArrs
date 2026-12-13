@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "سلامة {name}",
-	"settings.sourceDetail.source": "المصدر",
-	"settings.sourceDetail.sources": "المصادر",
+	"settings.sourceDetail.source": "المفهرس",
+	"settings.sourceDetail.sources": "المفهرسات",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · الأولوية {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "جرّب الآن",
 	"settings.sourceDetail.glance": "نظرة سريعة",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "متوسط زمن الاستجابة في اليوم",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "أحدث الطلبات",
-	"settings.sourceDetail.noRecent": "لا توجد طلبات بعد. اختبره من المصادر.",
+	"settings.sourceDetail.noRecent": "لا استدعاءات بعد. اختبره من المفهرسات.",
 	"settings.sourceDetail.when": "متى",
 	"settings.sourceDetail.what": "ماذا",
 	"settings.sourceDetail.result": "النتيجة",

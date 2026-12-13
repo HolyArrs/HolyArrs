@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "የMusicBrainz አድራሻ",
 	"settings.music.optional": "(አማራጭ)",
 	"settings.music.mbHint": "ባዶ ከሆነ musicbrainz.orgን ይጠቀማል፤ መስታወቶችም ይሰራሉ",
-	"settings.music.cache": "መልሶችን ለሰዓታት አቆይ",
+	"settings.music.cache": "መልሶችን በመሸጎጫ የሚያቆይበት ጊዜ",
 	"settings.music.existing": "ቀድሞ በቤተ-መጻሕፍቱ ያሉ አርቲስቶች",
 	"settings.music.existingDesc": "ከላይ ያሉትን ቅንብሮች ስጣቸው። በእጅ የመረጥካቸው አልበሞች እና እትሞች እንዳሉ ይቆያሉ።",
 	"settings.music.existingMonitor": "ይህ የሚጨምራቸውን አልበሞችም እፈልጋለሁ",

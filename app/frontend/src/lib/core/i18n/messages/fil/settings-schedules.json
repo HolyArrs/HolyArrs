@@ -44,7 +44,7 @@
 	"settings.schedules.save": "I-save",
 	"settings.schedules.cancel": "Kanselahin",
 	"settings.schedules.stages": "Mga Yugto",
-	"settings.schedules.stagesNote": "I-pause o i-restart ang mga ito sa <a>Mga Bahagi</a>.",
+	"settings.schedules.stagesNote": "I-pause o i-restart ang mga ito sa <a>Mga Feature</a>.",
 	"settings.schedules.allTime": "Sa lahat ng oras",
 	"settings.schedules.skip.nothing": "Walang gagawin",
 	"settings.schedules.skip.plexOff": "Naka-off: i-on ang {setting} sa {page}",

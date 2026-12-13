@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Enregistrer",
 	"settings.schedules.cancel": "Annuler",
 	"settings.schedules.stages": "Phases",
-	"settings.schedules.stagesNote": "Mettez-les en pause ou redémarrez-les dans <a>Modules</a>.",
+	"settings.schedules.stagesNote": "Mettez-les en pause ou redémarrez-les dans <a>Fonctions</a>.",
 	"settings.schedules.allTime": "En continu",
 	"settings.schedules.skip.nothing": "Rien à faire",
 	"settings.schedules.skip.plexOff": "Désactivé : activez {setting} dans {page}",

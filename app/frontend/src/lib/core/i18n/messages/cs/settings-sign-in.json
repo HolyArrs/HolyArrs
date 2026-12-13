@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Server, který musí lidé sdílet",
 	"settings.signIn.anyServer": "Jakýkoli server",
 	"settings.signIn.typeId": "Napište ID serveru",
-	"settings.signIn.serverId": "ID serveru, který musí lidé sdílet (volitelné)",
+	"settings.signIn.serverId": "ID serveru, které musí lidé sdílet (volitelné)",
 	"settings.signIn.serverIdHint": "Připojit se mohou jen lidé, se kterými je sdílen",
 	"settings.signIn.serverAddress": "Adresa serveru {app}",
 	"settings.signIn.test": "Test",

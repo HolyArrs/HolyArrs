@@ -58,7 +58,7 @@
 	"settings.alerts.security": "নিরাপত্তা",
 	"settings.alerts.secNone": "কোনোটি নয় (শুধু লোকাল মেইল সার্ভার)",
 	"settings.alerts.fromAddress": "প্রেরকের ঠিকানা",
-	"settings.alerts.mailUser": "মেইলের ইউজার নেম",
+	"settings.alerts.mailUser": "মেইল ইউজারনেম",
 	"settings.alerts.mailPass": "মেইলের পাসওয়ার্ড",
 	"settings.alerts.staff": "স্টাফের ঠিকানা",
 	"settings.alerts.staffHint": "নতুন রিকোয়েস্টের খবর পান। রিকোয়েস্টকারীরা নিজেদের ইমেইল পায়।",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "বট টোকেন পেস্ট করুন",
 	"settings.alerts.pasteApp": "অ্যাপ টোকেন পেস্ট করুন",
 	"settings.alerts.finishTitle": "আপনার অ্যালার্টগুলো শেষ করুন",
-	"settings.alerts.finishLead": "এই অ্যালার্টগুলো বন্ধ অবস্থায় ইমপোর্ট হয়েছে। প্রতিটির যা দরকার লিখুন, একটি টেস্ট পাঠান, তারপর চালু করুন।",
+	"settings.alerts.finishLead": "এই অ্যালার্টগুলো বন্ধ অবস্থায় ইমপোর্ট হয়েছে। প্রতিটির যা লাগে লিখুন, একটি টেস্ট পাঠান, তারপর চালু করুন।",
 	"settings.alerts.turnOn": "চালু করুন",
 	"settings.alerts.turnedOn": "{name} চালু আছে",
 	"settings.alerts.emailLead": "যে মেইল সার্ভার দিয়ে HolyArrs ইমেইলে অ্যালার্ট পাঠায়।",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "প্রতিটি জায়গার জন্য"
 }

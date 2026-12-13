@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "Ingen biblioteker endnu",
+	"settings.cleanup.noLibrariesText": "Tilføj først et bibliotek, og sæt så regler for, hvad der skal ryddes op.",
+	"settings.cleanup.addLibrary": "Tilføj bibliotek"
 }

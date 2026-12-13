@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Koppel toepassings soos Jellyseerr of Ombi. Wie kan versoek en goedkeurings is in",
+	"settings.requestApps.whoLink": "Gebruikers en toegang › Versoeke",
+	"settings.requestApps.howTitle": "Hoe om een te koppel",
+	"settings.requestApps.how": "Voeg HolyArrs in die versoektoepassing by as ’n Sonarr- of Radarr-bediener met hierdie bediener se adres en ’n API-sleutel. Sy versoeke kom dan in HolyArrs aan soos enige ander.",
+	"settings.requestApps.keyLink": "Kry ’n API-sleutel in API-sleutels ›",
+	"settings.downloadApps.intro": "Aflaai- en indekseerdertoepassings word een keer opgestel, in Aflaaie.",
+	"settings.downloadApps.downloaders": "Aflaaiers",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd en ander aflaaitoepassings",
+	"settings.downloadApps.indexers": "Indekseerders",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett en die werwe wat HolyArrs deursoek"
 }

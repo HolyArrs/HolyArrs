@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Хадгалах",
 	"settings.schedules.cancel": "Цуцлах",
 	"settings.schedules.stages": "Үе шатууд",
-	"settings.schedules.stagesNote": "Тэдгээрийг <a>Хэсгүүд</a>-д түр зогсоох эсвэл дахин эхлүүлнэ үү.",
+	"settings.schedules.stagesNote": "Тэдгээрийг <a>Боломжууд</a>-д түр зогсоох эсвэл дахин эхлүүлнэ үү.",
 	"settings.schedules.allTime": "Үргэлж",
 	"settings.schedules.skip.nothing": "Хийх зүйл алга",
 	"settings.schedules.skip.plexOff": "Унтраалттай: {page}-д {setting}-г асаана уу",

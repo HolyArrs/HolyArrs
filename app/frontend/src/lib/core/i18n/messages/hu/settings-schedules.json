@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Mentés",
 	"settings.schedules.cancel": "Mégse",
 	"settings.schedules.stages": "Szakaszok",
-	"settings.schedules.stagesNote": "Szüneteltetésük vagy újraindításuk a <a>Modulok</a> alatt.",
+	"settings.schedules.stagesNote": "Szüneteltetésük vagy újraindításuk a <a>Funkciók</a> alatt.",
 	"settings.schedules.allTime": "Folyamatosan",
 	"settings.schedules.skip.nothing": "Nincs teendő",
 	"settings.schedules.skip.plexOff": "Kikapcsolva: kapcsold be ezt: {setting} itt: {page}",

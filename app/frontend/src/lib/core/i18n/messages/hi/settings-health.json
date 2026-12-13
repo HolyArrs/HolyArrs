@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} दिन",
 	"settings.health.lowSpace": "खाली जगह इससे कम होने पर चेतावनी दें",
 	"settings.health.lowSpaceHint": "हर फ़ोल्डर की डिस्क पर जाँच होती है",
-	"settings.health.minutes": "हर कितने मिनट पर जांचें",
+	"settings.health.minutes": "इतनी देर में जांचें",
 	"settings.health.guard": "लगातार इतनी बार चलने के बाद अलर्ट दें",
 	"settings.health.guardHint": "एक बार की गड़बड़ी पर अलर्ट नहीं जाता",
 	"settings.health.feed": "रिलीज़ फ़ीड",

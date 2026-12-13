@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} काढायचे?",
 	"settings.alerts.removeFailed": "Alert काढता आला नाही",
 	"settings.alerts.title": "Alerts",
-	"settings.alerts.add": "Alert जोडा",
+	"settings.alerts.add": "सूचना जोडा",
 	"settings.alerts.lead": "प्रत्येकाला हे संदेश HolyArrs मध्येही, त्यांच्या विनंत्या पेजवर मिळतात. ईमेल आणि Discord साठी, प्रत्येक व्यक्ती My account मध्ये आपला पत्ता किंवा Discord user ID जोडते.",
 	"settings.alerts.change": "{name} बदला",
 	"settings.alerts.name": "नाव",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "सुरक्षा",
 	"settings.alerts.secNone": "काहीही नाही (फक्त लोकल मेल सर्व्हर)",
 	"settings.alerts.fromAddress": "पाठवणारा पत्ता",
-	"settings.alerts.mailUser": "मेल युजरनेम",
+	"settings.alerts.mailUser": "मेल वापरकर्ता नाव",
 	"settings.alerts.mailPass": "मेल पासवर्ड",
 	"settings.alerts.staff": "स्टाफ पत्ते",
 	"settings.alerts.staffHint": "नवीन रिक्वेस्टबद्दल कळते. रिक्वेस्ट करणाऱ्यांना स्वतःचा ईमेल मिळतो.",
@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "चालू करा",
 	"settings.alerts.turnedOn": "{name} चालू आहे",
 	"settings.alerts.emailLead": "HolyArrs ईमेलने Alerts पाठवण्यासाठी वापरत असलेले मेल सर्व्हर.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "प्रत्येक ठिकाणासाठी"
 }

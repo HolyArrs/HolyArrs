@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Fjernet på {word}-serveren, så slået fra her",
 	"settings.users.delete": "Slet",
 	"settings.users.deleteName": "Slet {name}",
-	"settings.users.confirmDelete": "Slet {name}? Personen logges ud for altid, og nøglerne forsvinder. Anmodningerne bliver, vist som en fjernet person.",
+	"settings.users.confirmDelete": "Slet {name}? Vedkommende kan ikke længere logge ind. Deres anmodninger bliver. For i stedet at sætte en på pause skal du slå kontoen fra.",
 	"settings.users.deleteYes": "Slet person",
 	"settings.users.keep": "Behold",
 	"settings.users.deleted": "{name} slettet",

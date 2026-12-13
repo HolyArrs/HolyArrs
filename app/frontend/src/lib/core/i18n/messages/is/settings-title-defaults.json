@@ -1,7 +1,7 @@
 {
 	"settings.titleDefaults.saved": "Sjálfgefið fyrir kvikmyndir og þætti vistað",
 	"settings.titleDefaults.title": "Sjálfgefið fyrir kvikmyndir og þætti",
-	"settings.titleDefaults.titleReadOnly": "Sjálfgefið fyrir kvikmyndir og þætti, aðeins lesaðgangur",
+	"settings.titleDefaults.titleReadOnly": "Sjálfgefið fyrir kvikmyndir og þætti, aðeins lestur",
 	"settings.titleDefaults.readOnly": "Til að breyta þessu þarf stillingaheimild.",
 	"settings.titleDefaults.movies": "Kvikmyndir",
 	"settings.titleDefaults.folder": "Safnmappa",

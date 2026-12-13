@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "“যথেষ্ট ভালো”-র নিচের টাইটেলের জন্য",
 	"settings.search.episodes": "নেই এমন এপিসোডও খুঁজুন",
 	"settings.search.episodesHint": "সম্প্রচারিত এপিসোড; বেশ কয়েকটি নেই হলে পুরো সিজন",
-	"settings.search.feedMinutes": "সোর্স ফিড চেক করুন প্রতি",
+	"settings.search.feedMinutes": "ইনডেক্সার ফিড দেখুন প্রতি",
 	"settings.search.feedMinutesHint": "১০–১২০; ০ দিলে বন্ধ",
 	"settings.search.early": "আগাম ও ভুয়া রিলিজ",
 	"settings.search.earlyDesc": "ডাউনলোডের আগেই বাতিল করা হয়",

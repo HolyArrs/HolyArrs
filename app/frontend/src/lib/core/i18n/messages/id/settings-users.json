@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Dihapus di server {word}, jadi dimatikan di sini",
 	"settings.users.delete": "Hapus",
 	"settings.users.deleteName": "Hapus {name}",
-	"settings.users.confirmDelete": "Hapus {name}? Dia keluar untuk selamanya dan kuncinya dihapus. Permintaannya tetap ada, ditampilkan sebagai orang yang dihapus.",
+	"settings.users.confirmDelete": "Hapus {name}? Dia tidak bisa masuk lagi. Permintaannya tetap ada. Untuk menjeda seseorang, matikan akunnya.",
 	"settings.users.deleteYes": "Hapus orang",
 	"settings.users.keep": "Simpan",
 	"settings.users.deleted": "{name} dihapus",

@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Palvelin, jonka ihmisten on jaettava",
 	"settings.signIn.anyServer": "Mikä tahansa palvelin",
 	"settings.signIn.typeId": "Kirjoita palvelimen tunnus",
-	"settings.signIn.serverId": "Palvelimen tunnus, jonka ihmisten on jaettava (valinnainen)",
+	"settings.signIn.serverId": "Palvelintunnus, joka ihmisten on jaettava (valinnainen)",
 	"settings.signIn.serverIdHint": "Vain ne, joiden kanssa se on jaettu, voivat liittyä",
 	"settings.signIn.serverAddress": "{app}-palvelimen osoite",
 	"settings.signIn.test": "Testaa",

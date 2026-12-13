@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Κατάσταση: {name}",
-	"settings.sourceDetail.source": "Πηγή",
-	"settings.sourceDetail.sources": "Πηγές",
+	"settings.sourceDetail.source": "Indexer",
+	"settings.sourceDetail.sources": "Indexers",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · προτεραιότητα {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Δοκιμή τώρα",
 	"settings.sourceDetail.glance": "Με μια ματιά",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Μέσος χρόνος απόκρισης ανά ημέρα",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Πρόσφατες κλήσεις",
-	"settings.sourceDetail.noRecent": "Καμία κλήση ακόμα. Δοκιμάστε την από τις Πηγές.",
+	"settings.sourceDetail.noRecent": "Καμία κλήση ακόμα. Δοκιμάστε το από τους Indexers.",
 	"settings.sourceDetail.when": "Πότε",
 	"settings.sourceDetail.what": "Τι",
 	"settings.sourceDetail.result": "Αποτέλεσμα",

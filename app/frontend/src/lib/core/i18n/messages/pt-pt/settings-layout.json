@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Inicie sessão novamente primeiro",
 	"settings.layout.confirmPasswordLabel": "Confirme a sua palavra-passe",
 	"settings.layout.confirmPasswordDesc": "Chaves, palavras-passe, pessoas e backups exigem a sua palavra-passe. Vale por 10 minutos.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Voltar para {name}"
 }

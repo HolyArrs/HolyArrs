@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Pievieno lietotājvārdu un paroli.",
 	"setup.folders": "Mapes",
 	"setup.downloader": "Lejupielādētājs",
-	"setup.source": "Avots",
+	"setup.source": "Indeksētājs",
 	"setup.alertsNeedKeyOne": "Paziņojumi: 1 vajag atslēgu",
 	"setup.alertsNeedKey": "Paziņojumi: {n} vajag atslēgu",
 	"setup.folderNoAccess": "HolyArrs nevar atvērt šo mapi. Pārbaudiet tās atļaujas.",

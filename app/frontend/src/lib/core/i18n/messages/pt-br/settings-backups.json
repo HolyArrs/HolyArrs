@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Não foi possível salvar",
 	"settings.backups.made": "Backup feito",
 	"settings.backups.makeFailed": "Não foi possível fazer o backup",
-	"settings.backups.confirmRemove": "Apagar {name}? Não dá para desfazer.",
+	"settings.backups.confirmRemove": "Excluir {name}? Isso não pode ser desfeito.",
 	"settings.backups.deleted": "Backup apagado",
 	"settings.backups.deleteFailed": "Não foi possível apagar o backup",
 	"settings.backups.confirmRestore": "Restaurar {name}? O HolyArrs reinicia. As mudanças desde então se perdem.",

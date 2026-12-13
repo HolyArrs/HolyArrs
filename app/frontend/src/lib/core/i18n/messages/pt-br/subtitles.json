@@ -53,7 +53,7 @@
 	"subtitles.panel.emptyMovie": "Uma lista vazia significa sem legendas para este filme.",
 	"subtitles.panel.emptyShow": "Uma lista vazia significa sem legendas para esta série.",
 	"subtitles.panel.fixTiming": "Corrigir o tempo",
-	"subtitles.panel.followsSettings": "Acompanha Configurações › Legendas quando isso muda.",
+	"subtitles.panel.followsSettings": "Segue Configurações › Legendas quando isso muda.",
 	"subtitles.panel.followsShow": "Acompanha a série quando isso muda.",
 	"subtitles.panel.fpsFrom": "De (quadros por segundo)",
 	"subtitles.panel.fpsTo": "Para",

@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "За наслови под Доволно добро",
 	"settings.search.episodes": "Барај и епизоди што недостасуваат",
 	"settings.search.episodesHint": "Емитувани епизоди; цела сезона кога недостасуваат повеќе",
-	"settings.search.feedMinutes": "Проверувај фидови на Извори на секои",
+	"settings.search.feedMinutes": "Проверувај ги фидовите на индексерите на секои",
 	"settings.search.feedMinutesHint": "10–120; 0 ги исклучува",
 	"settings.search.early": "Рани и лажни Изданија",
 	"settings.search.earlyDesc": "Се одбиваат пред да се преземат",

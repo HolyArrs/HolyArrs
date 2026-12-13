@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Povežite aplikacije, kot sta Jellyseerr ali Ombi. Kdo lahko zahteva in odobritve so v",
+	"settings.requestApps.whoLink": "Uporabniki in dostop › Zahteve",
+	"settings.requestApps.howTitle": "Kako jo povezati",
+	"settings.requestApps.how": "V aplikaciji za zahteve dodajte HolyArrs kot strežnik Sonarr ali Radarr z naslovom tega strežnika in ključem API. Njene zahteve nato pristanejo v HolyArrs kot vse druge.",
+	"settings.requestApps.keyLink": "Pridobite ključ API v Ključi API ›",
+	"settings.downloadApps.intro": "Aplikacije za prenos in indeksiranje se nastavijo enkrat, v Prenosih.",
+	"settings.downloadApps.downloaders": "Prenašalniki",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd in druge aplikacije za prenos",
+	"settings.downloadApps.indexers": "Indekserji",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett in spletna mesta, ki jih HolyArrs preiskuje"
 }

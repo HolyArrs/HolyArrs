@@ -14,8 +14,8 @@
 	"settings.pickRules.copy": "පිටපතක් සාදන්න",
 	"settings.pickRules.remove": "ඉවත් කරන්න",
 	"settings.pickRules.where": "ගුණාත්මකභාවය තෝරන තැන",
-	"settings.pickRules.whereFolders": "<a>පුස්තකාල ෆෝල්ඩර</a>: සෑම ෆෝල්ඩරයකටම තමන්ගේම ගුණාත්මක කට්ටලයක් ඇති අතර, එහි ඇති සෑම නව මාතෘකාවකටම එය ලැබේ.",
-	"settings.pickRules.whereDefaults": "<a>නව මාතෘකා සඳහා පෙරනිමි</a>: නව චිත්‍රපටයකට හෝ දර්ශනයකට ලැබෙන නීති.",
+	"settings.pickRules.whereFolders": "<a>ෆෝල්ඩර</a>: සෑම ෆෝල්ඩරයකටම තමන්ගේම ගුණාත්මක කට්ටලයක් ඇති අතර, එහි ඇති සෑම නව මාතෘකාවකටම එය ලැබේ.",
+	"settings.pickRules.whereDefaults": "<a>නව මාතෘකා සඳහා පෙරනිමි</a>: නව චිත්‍රපටයකට හෝ සංදර්ශනයකට ලැබෙන නීති.",
 	"settings.pickRules.whereRequests": "<a>ඉල්ලීම්</a>: අනුමත ඉල්ලීම්වලට ලැබෙන නීති.",
 	"settings.pickRules.whereLists": "<a>බාහිර ලැයිස්තු</a>: ලැයිස්තුවකින් එන මාතෘකාවලට ලැබෙන නීති.",
 	"settings.pickRules.whereTitle": "මාතෘකාවක පිටුව, එම මාතෘකාවට පමණි",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} සමඟ ගැළපේ, නමුත් එහි කිසිදු ඇල්බමයක් සමඟ නොවේ.",
 	"settings.pickRules.check.noCopies": "මෙම මාතෘකාවට විනිශ්චය කිරීමට පිටපත් නැත.",
 	"settings.pickRules.check.hasFile": "ගොනුවක් ඇත",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "මාධ්‍ය වර්ග",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "පෙරනිමි ප්‍රමාණ",
 	"settings.pickRules.sizesDesc": "වර්ගයකට කුඩාම සහ විශාලම ගොනුව; ගුණාත්මක කට්ටලයකට තමන්ගේම භාවිත කළ හැක",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "ප්‍රමාණ සීමා භාවිත කරන්න",
+	"settings.pickRules.notYet": "පසු අනුවාදයක පැමිණේ. තවම සුරැකී නැත."
 }

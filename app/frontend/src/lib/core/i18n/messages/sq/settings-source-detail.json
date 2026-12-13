@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Gjendja e {name}",
-	"settings.sourceDetail.source": "Burimi",
-	"settings.sourceDetail.sources": "Burimet",
+	"settings.sourceDetail.source": "Indeksuesi",
+	"settings.sourceDetail.sources": "Indeksuesit",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · përparësia {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Provo tani",
 	"settings.sourceDetail.glance": "Me një shikim",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Koha mesatare e përgjigjes në ditë",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Thirrjet e fundit",
-	"settings.sourceDetail.noRecent": "Ende asnjë thirrje. Testoje nga Burimet.",
+	"settings.sourceDetail.noRecent": "Ende pa thirrje. Testoje nga Indeksuesit.",
 	"settings.sourceDetail.when": "Kur",
 	"settings.sourceDetail.what": "Çfarë",
 	"settings.sourceDetail.result": "Rezultati",

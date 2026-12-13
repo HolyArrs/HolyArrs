@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "Sit elke fliekvouer in ’n vouer van sy eerste genre, soos Drama/Heat (1995). Nuwe flieks en hernoemings volg dit.",
 	"settings.naming.groupFlatNote": "Flieks in ’n vouer wat hulle as lêers hou, word nooit gegroepeer nie.",
 	"settings.naming.groupByLetter": "Groepeer volgens eerste letter",
-	"settings.naming.groupByLetterHint": "Sit elke fliekvouer in ’n vouer van sy eerste letter, soos H/Heat (1995). Nuwe flieks en hernoemings volg dit.",
+	"settings.naming.groupByLetterHint": "Plaas elke fliek- en reeksgids in ’n gids van sy eerste letter, soos H/Heat (1995). Nuwe titels en hernoemings volg dit.",
 	"settings.naming.keepArticles": "Hou The, A en An in die letter",
 	"settings.naming.keepArticlesHint": "Gebruik die eerste letter van die naam soos geskryf: T vir The Matrix, nie M nie. Flieks en reekse. Bestaande vouers skuif net by ’n hernoeming.",
 	"settings.naming.showGroupByLetterHint": "Sit elke nuwe reeksvouer in ’n vouer van sy eerste letter, soos O/The Office (2005).",

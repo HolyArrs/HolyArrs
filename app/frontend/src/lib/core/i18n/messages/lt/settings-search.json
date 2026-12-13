@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Kūriniams, žemesniems nei Pakankamai gera",
 	"settings.search.episodes": "Ieškoti ir trūkstamų epizodų",
 	"settings.search.episodesHint": "Išėję epizodai; visas sezonas, kai trūksta kelių",
-	"settings.search.feedMinutes": "Tikrinti Šaltinių srautus kas",
+	"settings.search.feedMinutes": "Tikrinti indeksuotojų srautus kas",
 	"settings.search.feedMinutesHint": "10–120; 0 juos išjungia",
 	"settings.search.early": "Ankstyvi ir netikri Leidimai",
 	"settings.search.earlyDesc": "Atmetami prieš atsisiunčiant",

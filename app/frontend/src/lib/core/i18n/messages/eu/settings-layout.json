@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Hasi saioa berriro lehenik",
 	"settings.layout.confirmPasswordLabel": "Berretsi pasahitza",
 	"settings.layout.confirmPasswordDesc": "Gakoek, pasahitzek, jendeak eta babeskopiek zure pasahitza behar dute. 10 minutuz balio du.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Itzuli hona: {name}"
 }

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Lägg till användarnamn och lösenord.",
 	"setup.folders": "Mappar",
 	"setup.downloader": "Nedladdare",
-	"setup.source": "Källa",
+	"setup.source": "Indexerare",
 	"setup.alertsNeedKeyOne": "Aviseringar: 1 behöver en nyckel",
 	"setup.alertsNeedKey": "Aviseringar: {n} behöver en nyckel",
 	"setup.folderNoAccess": "HolyArrs kan inte öppna den här mappen. Kontrollera dess behörigheter.",

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Vul de gebruikersnaam en het wachtwoord in.",
 	"setup.folders": "Mappen",
 	"setup.downloader": "Downloader",
-	"setup.source": "Bron",
+	"setup.source": "Indexer",
 	"setup.alertsNeedKeyOne": "Meldingen: 1 heeft een sleutel nodig",
 	"setup.alertsNeedKey": "Meldingen: {n} hebben een sleutel nodig",
 	"setup.folderNoAccess": "HolyArrs kan deze map niet openen. Controleer de rechten.",

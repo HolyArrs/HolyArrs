@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Bara ägaren kan ladda ned det; be ägaren göra det.",
 	"settings.backups.fingerprint": "Nyckelns fingeravtryck",
 	"settings.backups.downloadKit": "Ladda ned nyckelpaket",
-	"settings.backups.restoreKey": "För att återställa, byt namn på den till holyarrs.key och lägg den i konfigurationsmappen",
+	"settings.backups.restoreKey": "För att återställa, byt namn till holyarrs.key och lägg den i config-mappen",
 	"settings.backups.offPlan": "Av",
 	"settings.backups.offAbout": "Inga automatiska säkerhetskopior, inte ens före en uppdatering. Kopior du gör själv fungerar fortfarande.",
 	"settings.backups.offKeeps": "Av behåller de säkerhetskopior du redan har."

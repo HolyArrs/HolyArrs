@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Gorde",
 	"settings.schedules.cancel": "Utzi",
 	"settings.schedules.stages": "Faseak",
-	"settings.schedules.stagesNote": "Pausatu edo berrabiarazi <a>Atalak</a> orrian.",
+	"settings.schedules.stagesNote": "Pausatu edo berrabiarazi <a>Eginbideak</a> orrian.",
 	"settings.schedules.allTime": "Etengabe",
 	"settings.schedules.skip.nothing": "Ez dago egitekorik",
 	"settings.schedules.skip.plexOff": "Itzalita: piztu {setting} ({page})",

@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Сделать копию",
 	"settings.pickRules.remove": "Удалить",
 	"settings.pickRules.where": "Где выбирается качество",
-	"settings.pickRules.whereFolders": "<a>Папки Медиатеки</a>: у каждой папки свой набор качества, который получает каждый новый тайтл в ней.",
+	"settings.pickRules.whereFolders": "<a>Папки</a>: у каждой папки свой набор качества, который получает каждый новый тайтл в ней.",
 	"settings.pickRules.whereDefaults": "<a>По умолчанию для новых тайтлов</a>: правила для нового фильма или сериала.",
 	"settings.pickRules.whereRequests": "<a>Запросы</a>: правила для одобренных запросов.",
 	"settings.pickRules.whereLists": "<a>Внешние списки</a>: правила для тайтлов из списка.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Подходит: {name}, но ни к одному из его альбомов.",
 	"settings.pickRules.check.noCopies": "У этого тайтла нет копий для оценки.",
 	"settings.pickRules.check.hasFile": "Есть файл",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Типы медиа",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Размеры по умолчанию",
 	"settings.pickRules.sizesDesc": "Наименьший и наибольший файл по типу; у набора качества могут быть свои",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Использовать ограничения размера",
+	"settings.pickRules.notYet": "Появится в следующей версии. Пока не сохраняется."
 }

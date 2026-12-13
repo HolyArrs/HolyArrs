@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} egunetik behin",
 	"settings.health.lowSpace": "Abisatu leku librea hau baino txikiagoa denean",
 	"settings.health.lowSpaceHint": "Karpeta bakoitzaren diskoan egiaztatzen da",
-	"settings.health.minutes": "Egiaztatu maiztasun honekin",
+	"settings.health.minutes": "Egiaztatu honen maiztasunez",
 	"settings.health.guard": "Abisatu jarraian hainbeste exekuzioren ondoren",
 	"settings.health.guardHint": "Behin-behineko hutsegiteek abisurik ez sortzeko",
 	"settings.health.feed": "Argitalpenen jarioa",

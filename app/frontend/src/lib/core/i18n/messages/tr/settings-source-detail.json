@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} sağlığı",
-	"settings.sourceDetail.source": "Kaynak",
-	"settings.sourceDetail.sources": "Kaynaklar",
+	"settings.sourceDetail.source": "İndeksleyici",
+	"settings.sourceDetail.sources": "İndeksleyiciler",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · öncelik {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Şimdi dene",
 	"settings.sourceDetail.glance": "Bir bakışta",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Günlük ortalama yanıt süresi",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Son çağrılar",
-	"settings.sourceDetail.noRecent": "Henüz çağrı yok. Kaynaklar'dan dene.",
+	"settings.sourceDetail.noRecent": "Henüz çağrı yok. İndeksleyiciler'den test edin.",
 	"settings.sourceDetail.when": "Zaman",
 	"settings.sourceDetail.what": "Ne",
 	"settings.sourceDetail.result": "Sonuç",

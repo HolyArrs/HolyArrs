@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Tilstand for {name}",
-	"settings.sourceDetail.source": "Kilde",
-	"settings.sourceDetail.sources": "Kilder",
+	"settings.sourceDetail.source": "Indekserer",
+	"settings.sourceDetail.sources": "Indekserere",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritet {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Prøv nu",
 	"settings.sourceDetail.glance": "Overblik",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gennemsnitlig svartid pr. dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Seneste kald",
-	"settings.sourceDetail.noRecent": "Ingen kald endnu. Test den fra Kilder.",
+	"settings.sourceDetail.noRecent": "Ingen kald endnu. Test den fra Indekserere.",
 	"settings.sourceDetail.when": "Hvornår",
 	"settings.sourceDetail.what": "Hvad",
 	"settings.sourceDetail.result": "Resultat",

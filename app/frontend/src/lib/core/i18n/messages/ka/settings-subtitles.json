@@ -79,7 +79,7 @@
 	"settings.subtitles.slowDown": "შენელება სამი კვირის შემდეგ",
 	"settings.subtitles.slowDownHint": "შემდეგ კვირაში ერთხელ",
 	"settings.subtitles.everyHours": "ყოველ",
-	"settings.subtitles.lastDays": "ბოლო დღეში შენახული სუბტიტრებისთვის",
+	"settings.subtitles.lastDays": "ბოლო დღეებში შენახული სუბტიტრებისთვის",
 	"settings.subtitles.inside": "ვიდეოს შიგნით",
 	"settings.subtitles.countInside": "ვიდეოს შიგნით არსებული სუბტიტრების დათვლა",
 	"settings.subtitles.countInsideHint": "გამოტოვებს ფაილში უკვე არსებულ ენებს",

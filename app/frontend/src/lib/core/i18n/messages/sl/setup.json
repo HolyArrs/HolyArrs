@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Dodaj uporabniško ime in geslo.",
 	"setup.folders": "Mape",
 	"setup.downloader": "Prenašalnik",
-	"setup.source": "Vir",
+	"setup.source": "Indekser",
 	"setup.alertsNeedKeyOne": "Opozorila: 1 potrebuje ključ",
 	"setup.alertsNeedKey": "Opozorila, ki potrebujejo ključ: {n}",
 	"setup.folderNoAccess": "HolyArrs ne more odpreti te mape. Preveri njena dovoljenja.",

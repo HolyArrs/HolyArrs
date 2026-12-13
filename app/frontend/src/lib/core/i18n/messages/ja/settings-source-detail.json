@@ -1,7 +1,7 @@
 {
 "settings.sourceDetail.pageTitle": "{name} の稼働状態",
-"settings.sourceDetail.source": "ソース",
-"settings.sourceDetail.sources": "ソース",
+"settings.sourceDetail.source": "インデクサー",
+"settings.sourceDetail.sources": "インデクサー",
 "settings.sourceDetail.subtitle": "{format} · {protocol} · 優先度 {priority} · {uses}",
 "settings.sourceDetail.tryNow": "今すぐ試す",
 "settings.sourceDetail.glance": "概要",
@@ -29,7 +29,7 @@
 "settings.sourceDetail.timeLabel": "1 日ごとの平均応答時間",
 "settings.sourceDetail.timeTitle": "{day}: {avg}",
 "settings.sourceDetail.recent": "最近の呼び出し",
-"settings.sourceDetail.noRecent": "まだ呼び出しがありません。ソースからテストしてください。",
+"settings.sourceDetail.noRecent": "まだ呼び出しがありません。インデクサーからテストしてください。",
 "settings.sourceDetail.when": "日時",
 "settings.sourceDetail.what": "内容",
 "settings.sourceDetail.result": "結果",

@@ -44,7 +44,7 @@
 	"settings.schedules.save": "บันทึก",
 	"settings.schedules.cancel": "ยกเลิก",
 	"settings.schedules.stages": "ขั้นตอน",
-	"settings.schedules.stagesNote": "หยุดชั่วคราวหรือรีสตาร์ตได้ใน<a>ส่วนเสริม</a>",
+	"settings.schedules.stagesNote": "หยุดชั่วคราวหรือรีสตาร์ตได้ใน<a>ฟีเจอร์</a>",
 	"settings.schedules.allTime": "ตลอดเวลา",
 	"settings.schedules.skip.nothing": "ไม่มีอะไรต้องทำ",
 	"settings.schedules.skip.plexOff": "ปิดอยู่: เปิด {setting} ใน {page}",

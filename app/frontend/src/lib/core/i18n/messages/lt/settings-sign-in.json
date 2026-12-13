@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Pasirinkite Vaiko paskyrą, jei šiuo tinklu naudojasi vaikai. Jei tas asmuo pašalinamas, visi vėl prisijungia.",
 	"settings.signIn.ownerLine": "Savininkas · gali keisti viską",
 	"settings.signIn.adminLine": "Administratorius · gali keisti nustatymus",
-	"settings.signIn.memberLine": "Narys · gali prašyti pavadinimų",
+	"settings.signIn.memberLine": "Narys · gali prašyti kūrinių",
 	"settings.signIn.homeNets": "Namų tinklai",
 	"settings.signIn.homeNetsHint": "Po vieną eilutėje, pvz., 192.168.1.0/24. Iki 32.",
 	"settings.signIn.linesFixOne": "1 eilutę reikia pataisyti",

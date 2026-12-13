@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nye sesonger",
 	"shows.versions.newSeasonsGo": "Hent manglende episoder",
 	"shows.versions.newSeasonsSearching": "Ser etter manglende episoder av {name}",
-	"shows.versions.newSeasonsNoFolder": "Legg først til en annen seriemappe som HolyArrs kan skrive til (Innstillinger › Bibliotekmapper).",
+	"shows.versions.newSeasonsNoFolder": "Legg først til en annen seriemappe som HolyArrs kan skrive til (Innstillinger › Mapper).",
 	"shows.sheet.noSubs": "Ingen undertekster",
 	"shows.sheet.default": "Standard",
 	"shows.sheet.noneSet": "{head} · ingen satt",

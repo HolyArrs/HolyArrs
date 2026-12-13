@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Здравје на {name}",
-	"settings.sourceDetail.source": "Извор",
-	"settings.sourceDetail.sources": "Извори",
+	"settings.sourceDetail.source": "Индексер",
+	"settings.sourceDetail.sources": "Индексери",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · приоритет {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Пробај сега",
 	"settings.sourceDetail.glance": "На прв поглед",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Просечно време на одговор по ден",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Скорешни повици",
-	"settings.sourceDetail.noRecent": "Сè уште нема повици. Тестирај го од Извори.",
+	"settings.sourceDetail.noRecent": "Сè уште нема повици. Тестирајте го од Индексери.",
 	"settings.sourceDetail.when": "Кога",
 	"settings.sourceDetail.what": "Што",
 	"settings.sourceDetail.result": "Резултат",

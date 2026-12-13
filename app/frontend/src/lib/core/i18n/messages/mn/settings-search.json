@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Хангалттайгаас доош гарчгуудад",
 	"settings.search.episodes": "Дутуу ангиудыг бас хайх",
 	"settings.search.episodesHint": "Гарсан ангиуд; хэд хэд дутуу бол бүтэн улирал",
-	"settings.search.feedMinutes": "Эх сурвалжийн фийдийг шалгах давтамж",
+	"settings.search.feedMinutes": "Индексерийн сувгийг шалгах давтамж",
 	"settings.search.feedMinutesHint": "10–120; 0 бол унтраана",
 	"settings.search.early": "Эрт болон хуурамч Хувилбарууд",
 	"settings.search.earlyDesc": "Татагдахаас өмнө татгалзагдана",

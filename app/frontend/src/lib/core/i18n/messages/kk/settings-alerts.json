@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} өшіру керек пе?",
 	"settings.alerts.removeFailed": "Хабарламаны өшіру мүмкін болмады",
 	"settings.alerts.title": "Хабарламалар",
-	"settings.alerts.add": "Хабарлама қосу",
+	"settings.alerts.add": "Ескерту қосу",
 	"settings.alerts.lead": "Барлығы бұл хабарларды HolyArrs ішінде, өз Сұраулар бетінде де алады. Email және Discord үшін әр адам өз мекенжайын не Discord пайдаланушы ID-сін Менің аккаунтым бөлімінде қосады.",
 	"settings.alerts.change": "{name} өзгерту",
 	"settings.alerts.name": "Атауы",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Бот токенін қойыңыз",
 	"settings.alerts.pasteApp": "Қолданба токенін қойыңыз",
 	"settings.alerts.finishTitle": "Хабарламаларды аяқтаңыз",
-	"settings.alerts.finishLead": "Бұл хабарламалар өшірулі күйде импортталды. Әрқайсысына қажетін енгізіп, сынақ жіберіңіз, сосын қосыңыз.",
+	"settings.alerts.finishLead": "Бұл ескертулер өшірулі күйде импортталды. Әрқайсысына қажетін енгізіп, сынақ жіберіңіз, сосын қосыңыз.",
 	"settings.alerts.turnOn": "Қосу",
 	"settings.alerts.turnedOn": "{name} қосулы",
 	"settings.alerts.emailLead": "HolyArrs хабарламаларды email арқылы жіберу үшін қолданатын пошта серверлері.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Әр орын үшін"
 }

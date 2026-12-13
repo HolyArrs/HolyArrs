@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "所有类型",
 	"settings.pickRules.removed": "已移除 {name}",
-	"settings.pickRules.title": "画质规则",
+	"settings.pickRules.title": "质量规则",
 	"settings.pickRules.add": "添加画质方案",
 	"settings.pickRules.yours": "你的画质方案",
 	"settings.pickRules.yoursDesc": "每个媒体库文件夹有自己的方案；单个条目可以单独覆盖",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "创建副本",
 	"settings.pickRules.remove": "移除",
 	"settings.pickRules.where": "在哪里选择画质",
-	"settings.pickRules.whereFolders": "<a>媒体库文件夹</a>：每个文件夹有自己的画质方案，其中的新条目都会使用它。",
-	"settings.pickRules.whereDefaults": "<a>新影片默认设置</a>：新电影或新剧集使用的规则。",
-	"settings.pickRules.whereRequests": "<a>请求</a>：已批准的请求使用的规则。",
+	"settings.pickRules.whereFolders": "<a>文件夹</a>：每个文件夹有自己的画质方案，其中的新条目都会使用它。",
+	"settings.pickRules.whereDefaults": "<a>新条目的默认设置</a>：新电影或剧集获得的规则。",
+	"settings.pickRules.whereRequests": "<a>请求</a>：已批准的请求获得的规则。",
 	"settings.pickRules.whereLists": "<a>外部列表</a>：来自列表的条目使用的规则。",
 	"settings.pickRules.whereTitle": "条目自己的页面，仅对该条目生效",
 	"settings.pickRules.hint": "复制一个内置方案，作为自己的起点",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "匹配 {name}，但没有匹配其任何专辑。",
 	"settings.pickRules.check.noCopies": "这个作品没有可评判的副本。",
 	"settings.pickRules.check.hasFile": "已有文件",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "媒体类型",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "默认大小",
 	"settings.pickRules.sizesDesc": "每种类型的最小和最大文件；质量组可以使用自己的设置",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "使用大小限制",
+	"settings.pickRules.notYet": "将在以后的版本中推出。尚未保存。"
 }

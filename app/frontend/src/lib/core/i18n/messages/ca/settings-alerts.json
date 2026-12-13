@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Enganxa el testimoni del bot",
 	"settings.alerts.pasteApp": "Enganxa el testimoni de l'app",
 	"settings.alerts.finishTitle": "Acaba els teus Avisos",
-	"settings.alerts.finishLead": "Aquests Avisos s'han importat desactivats. Escriu el que necessita cadascun, envia una prova i activa'l.",
+	"settings.alerts.finishLead": "Aquests Avisos s'han importat desactivats. Escriu què necessita cadascun, envia una prova i després activa'l.",
 	"settings.alerts.turnOn": "Activa",
 	"settings.alerts.turnedOn": "{name} està activat",
 	"settings.alerts.emailLead": "Els servidors de correu que HolyArrs fa servir per enviar Avisos per correu electrònic.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Per a cada lloc"
 }

@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Primero vuelve a iniciar sesión",
 	"settings.layout.confirmPasswordLabel": "Confirma tu contraseña",
 	"settings.layout.confirmPasswordDesc": "Las claves, contraseñas, personas y respaldos necesitan tu contraseña. Es válida durante 10 minutos.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Volver a {name}"
 }

@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} дана",
 	"settings.health.lowSpace": "Упозори кад је слободног простора мање од",
 	"settings.health.lowSpaceHint": "Проверава се на диску сваке фасцикле",
-	"settings.health.minutes": "Проверавај сваких",
+	"settings.health.minutes": "Провери сваких",
 	"settings.health.guard": "Обавести после оволико узастопних покретања",
 	"settings.health.guardHint": "Спречава обавештења због једнократних сметњи",
 	"settings.health.feed": "Фид издања",

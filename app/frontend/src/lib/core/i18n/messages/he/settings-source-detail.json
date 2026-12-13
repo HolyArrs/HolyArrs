@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "תקינות {name}",
-	"settings.sourceDetail.source": "מקור",
-	"settings.sourceDetail.sources": "מקורות",
+	"settings.sourceDetail.source": "אינדקסר",
+	"settings.sourceDetail.sources": "אינדקסרים",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · עדיפות {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "ניסיון עכשיו",
 	"settings.sourceDetail.glance": "במבט מהיר",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "זמן תגובה ממוצע לכל יום",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "קריאות אחרונות",
-	"settings.sourceDetail.noRecent": "אין קריאות עדיין. בדוק אותו מתוך מקורות.",
+	"settings.sourceDetail.noRecent": "עוד אין קריאות. בדוק אותו מאינדקסרים.",
 	"settings.sourceDetail.when": "מתי",
 	"settings.sourceDetail.what": "מה",
 	"settings.sourceDetail.result": "תוצאה",

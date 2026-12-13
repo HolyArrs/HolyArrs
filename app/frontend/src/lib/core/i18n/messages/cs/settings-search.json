@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Pro tituly pod úrovní Dost dobré",
 	"settings.search.episodes": "Hledat i chybějící epizody",
 	"settings.search.episodesHint": "Odvysílané epizody; celou řadu, když chybí několik",
-	"settings.search.feedMinutes": "Kontrolovat kanály Zdrojů každých",
+	"settings.search.feedMinutes": "Kontrolovat kanály indexerů každých",
 	"settings.search.feedMinutesHint": "10–120; 0 je vypne",
 	"settings.search.early": "Předčasná a falešná release",
 	"settings.search.earlyDesc": "Zamítnou se před stažením",

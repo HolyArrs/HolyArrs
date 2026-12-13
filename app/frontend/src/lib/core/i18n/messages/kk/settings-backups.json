@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Сақтау мүмкін болмады",
 	"settings.backups.made": "Сақтық көшірме жасалды",
 	"settings.backups.makeFailed": "Сақтық көшірме жасау мүмкін болмады",
-	"settings.backups.confirmRemove": "{name} жою керек пе? Мұны қайтару мүмкін емес.",
+	"settings.backups.confirmRemove": "{name} жойылсын ба? Мұны қайтару мүмкін емес.",
 	"settings.backups.deleted": "Сақтық көшірме жойылды",
 	"settings.backups.deleteFailed": "Сақтық көшірмені жою мүмкін болмады",
 	"settings.backups.confirmRestore": "{name} қалпына келтіру керек пе? HolyArrs қайта іске қосылады. Содан бергі өзгерістер жоғалады.",

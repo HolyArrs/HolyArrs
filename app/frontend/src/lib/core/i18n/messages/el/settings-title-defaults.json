@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Οι προεπιλογές για ταινίες και σειρές αποθηκεύτηκαν",
-	"settings.titleDefaults.title": "Προεπιλογές για ταινίες και σειρές",
-	"settings.titleDefaults.titleReadOnly": "Προεπιλογές για ταινίες και σειρές, μόνο για ανάγνωση",
+	"settings.titleDefaults.saved": "Οι προεπιλογές ταινιών και σειρών αποθηκεύτηκαν",
+	"settings.titleDefaults.title": "Προεπιλογές ταινιών και σειρών",
+	"settings.titleDefaults.titleReadOnly": "Προεπιλογές ταινιών και σειρών, μόνο ανάγνωση",
 	"settings.titleDefaults.readOnly": "Η αλλαγή τους απαιτεί το δικαίωμα ρυθμίσεων.",
 	"settings.titleDefaults.movies": "Ταινίες",
 	"settings.titleDefaults.folder": "Φάκελος βιβλιοθήκης",

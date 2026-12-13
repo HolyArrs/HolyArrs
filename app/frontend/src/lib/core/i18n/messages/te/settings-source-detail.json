@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} ఆరోగ్యం",
-	"settings.sourceDetail.source": "మూలం",
-	"settings.sourceDetail.sources": "మూలాలు",
+	"settings.sourceDetail.source": "ఇండెక్సర్",
+	"settings.sourceDetail.sources": "ఇండెక్సర్‌లు",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ప్రాధాన్యం {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "ఇప్పుడే ప్రయత్నించు",
 	"settings.sourceDetail.glance": "ఒక్క చూపులో",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "రోజుకు సగటు స్పందన సమయం",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ఇటీవలి కాల్‌లు",
-	"settings.sourceDetail.noRecent": "ఇంకా కాల్‌లు లేవు. మూలాల నుండి పరీక్షించండి.",
+	"settings.sourceDetail.noRecent": "ఇంకా కాల్‌లు లేవు. ఇండెక్సర్‌లు నుండి పరీక్షించండి.",
 	"settings.sourceDetail.when": "ఎప్పుడు",
 	"settings.sourceDetail.what": "ఏమిటి",
 	"settings.sourceDetail.result": "ఫలితం",

@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Jendeak partekatu behar duen zerbitzaria",
 	"settings.signIn.anyServer": "Edozein zerbitzari",
 	"settings.signIn.typeId": "Idatzi zerbitzariaren IDa",
-	"settings.signIn.serverId": "Jendeak partekatu behar duen zerbitzariaren IDa (aukerakoa)",
+	"settings.signIn.serverId": "Jendeak partekatu behar duen zerbitzari IDa (aukerakoa)",
 	"settings.signIn.serverIdHint": "Partekatuta duten pertsonak bakarrik sar daitezke",
 	"settings.signIn.serverAddress": "{app} zerbitzariaren helbidea",
 	"settings.signIn.test": "Probatu",

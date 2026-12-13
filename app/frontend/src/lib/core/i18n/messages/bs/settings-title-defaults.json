@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Zadane postavke za filmove i serije su sačuvane",
-	"settings.titleDefaults.title": "Zadane postavke za filmove i serije",
-	"settings.titleDefaults.titleReadOnly": "Zadane postavke za filmove i serije, samo za čitanje",
+	"settings.titleDefaults.saved": "Zadano za filmove i serije spremljeno",
+	"settings.titleDefaults.title": "Zadano za filmove i serije",
+	"settings.titleDefaults.titleReadOnly": "Zadano za filmove i serije, samo za čitanje",
 	"settings.titleDefaults.readOnly": "Za promjenu ovoga treba dozvola za postavke.",
 	"settings.titleDefaults.movies": "Filmovi",
 	"settings.titleDefaults.folder": "Folder biblioteke",

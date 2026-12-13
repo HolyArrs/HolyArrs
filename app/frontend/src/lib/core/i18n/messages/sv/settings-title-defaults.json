@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Standard för filmer och serier sparades",
-	"settings.titleDefaults.title": "Standard för filmer och serier",
-	"settings.titleDefaults.titleReadOnly": "Standard för filmer och serier, skrivskyddad",
+	"settings.titleDefaults.saved": "Standardvärden för filmer och serier sparade",
+	"settings.titleDefaults.title": "Standardvärden för filmer och serier",
+	"settings.titleDefaults.titleReadOnly": "Standardvärden för filmer och serier, skrivskyddade",
 	"settings.titleDefaults.readOnly": "Ändring av dessa kräver inställningsbehörighet.",
 	"settings.titleDefaults.movies": "Filmer",
 	"settings.titleDefaults.folder": "Biblioteksmapp",

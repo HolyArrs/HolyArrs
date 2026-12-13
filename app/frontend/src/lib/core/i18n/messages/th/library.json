@@ -389,7 +389,7 @@
 	"library.stats.value.unsupportedHint": "HolyArrs อ่านข้อมูลภายในไฟล์ประเภทนี้ไม่ได้ (เช่น WMV หรือ FLV) จึงใช้ชื่อไฟล์แทน ไฟล์ยังปกติและเล่นได้",
 	"library.stats.offTitle": "ประวัติการรับชมปิดอยู่",
 	"library.stats.offText": "เจ้าของเปิดได้ใน ตั้งค่า › มีเดียเซิร์ฟเวอร์",
-	"library.stats.offOwner": "เปิด \"อ่านประวัติการดู\" ใน ตั้งค่า › มีเดียเซิร์ฟเวอร์",
+	"library.stats.offOwner": "เปิด อ่านประวัติการดู ใน ตั้งค่า › มีเดียเซิร์ฟเวอร์",
 	"library.stats.openMediaServers": "เปิดมีเดียเซิร์ฟเวอร์",
 	"library.stats.firstTitle": "ประวัติการรับชมเปิดอยู่",
 	"library.stats.firstText": "การอ่านครั้งแรกจะเกิดขึ้นภายใน 30 นาที",

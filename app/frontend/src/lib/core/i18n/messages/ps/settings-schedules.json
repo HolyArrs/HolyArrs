@@ -44,7 +44,7 @@
 	"settings.schedules.save": "خوندي کړئ",
 	"settings.schedules.cancel": "لغوه",
 	"settings.schedules.stages": "پړاوونه",
-	"settings.schedules.stagesNote": "په <a>برخې</a> کې یې ودروئ یا بیا پیل کړئ.",
+	"settings.schedules.stagesNote": "په <a>ځانګړنې</a> کې یې ودروئ یا بیا پیل کړئ.",
 	"settings.schedules.allTime": "تل",
 	"settings.schedules.skip.nothing": "د کولو لپاره هیڅ نشته",
 	"settings.schedules.skip.plexOff": "بند: {setting} په {page} کې چالان کړئ",

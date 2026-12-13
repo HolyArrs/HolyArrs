@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Her tür",
 	"settings.pickRules.removed": "{name} kaldırıldı",
-	"settings.pickRules.title": "Kalite",
+	"settings.pickRules.title": "Kalite kuralları",
 	"settings.pickRules.add": "Kalite seti ekle",
 	"settings.pickRules.yours": "Kalite setlerin",
 	"settings.pickRules.yoursDesc": "Her Kütüphane klasörünün kendi seti vardır; bir başlık değiştirebilir",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Kopya oluştur",
 	"settings.pickRules.remove": "Kaldır",
 	"settings.pickRules.where": "Kalite nerede seçilir",
-	"settings.pickRules.whereFolders": "<a>Kütüphane klasörleri</a>: her klasörün kendi kalite seti vardır, oradaki her yeni başlık onu alır.",
-	"settings.pickRules.whereDefaults": "<a>Yeni yapımlar için varsayılanlar</a>: yeni bir film ya da dizinin aldığı kurallar.",
-	"settings.pickRules.whereRequests": "<a>İstek kuralları</a>: onaylanan isteklerin aldığı kurallar.",
+	"settings.pickRules.whereFolders": "<a>Klasörler</a>: her klasörün kendi kalite seti vardır, oradaki her yeni başlık onu alır.",
+	"settings.pickRules.whereDefaults": "<a>Yeni başlıklar için varsayılanlar</a>: yeni bir film veya dizinin aldığı kurallar.",
+	"settings.pickRules.whereRequests": "<a>İstekler</a>: onaylanan isteklerin aldığı kurallar.",
 	"settings.pickRules.whereLists": "<a>Dış listeler</a>: bir listeden gelen başlıkların aldığı kurallar.",
 	"settings.pickRules.whereTitle": "Bir başlığın sayfası, yalnızca o başlık için",
 	"settings.pickRules.hint": "Kendi setini oluşturmak için hazır bir seti kopyala",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} ile eşleşiyor ama albümlerinden hiçbiriyle eşleşmiyor.",
 	"settings.pickRules.check.noCopies": "Bu başlığın değerlendirilecek kopyası yok.",
 	"settings.pickRules.check.hasFile": "Dosyası var",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Medya türleri",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Varsayılan boyutlar",
 	"settings.pickRules.sizesDesc": "Tür başına en küçük ve en büyük dosya; bir kalite seti kendi değerlerini kullanabilir",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Boyut sınırlarını kullan",
+	"settings.pickRules.notYet": "Sonraki bir sürümde gelecek. Henüz kaydedilmiyor."
 }

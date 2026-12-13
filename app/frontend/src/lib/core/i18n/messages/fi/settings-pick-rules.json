@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Kaikki tyypit",
 	"settings.pickRules.removed": "{name} poistettu",
-	"settings.pickRules.title": "Laatu",
+	"settings.pickRules.title": "Laatusäännöt",
 	"settings.pickRules.add": "Lisää laatuasetus",
 	"settings.pickRules.yours": "Omat laatuasetuksesi",
 	"settings.pickRules.yoursDesc": "Jokaisella kirjastokansiolla on oma; nimike voi ohittaa sen",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Tee kopio",
 	"settings.pickRules.remove": "Poista",
 	"settings.pickRules.where": "Missä laatu valitaan",
-	"settings.pickRules.whereFolders": "<a>Kirjastokansiot</a>: jokaisella kansiolla on oma laatuasetus, jonka kaikki sinne tulevat uudet nimikkeet saavat.",
+	"settings.pickRules.whereFolders": "<a>Kansiot</a>: jokaisella kansiolla on oma laatuasetus, jonka kaikki sinne tulevat uudet nimikkeet saavat.",
 	"settings.pickRules.whereDefaults": "<a>Uusien nimikkeiden oletukset</a>: säännöt, jotka uusi elokuva tai sarja saa.",
-	"settings.pickRules.whereRequests": "<a>Pyyntösäännöt</a>: säännöt, jotka hyväksytyt pyynnöt saavat.",
+	"settings.pickRules.whereRequests": "<a>Pyynnöt</a>: säännöt, jotka hyväksytyt pyynnöt saavat.",
 	"settings.pickRules.whereLists": "<a>Ulkoiset listat</a>: säännöt, jotka listalta tulevat nimikkeet saavat.",
 	"settings.pickRules.whereTitle": "Nimikkeen sivu, vain kyseiselle nimikkeelle",
 	"settings.pickRules.hint": "Kopioi valmis asetus aloittaaksesi omasi",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Vastaa nimikettä {name}, mutta ei mitään sen albumia.",
 	"settings.pickRules.check.noCopies": "Tällä nimikkeellä ei ole arvioitavia kopioita.",
 	"settings.pickRules.check.hasFile": "Tiedosto on olemassa",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Mediatyypit",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Oletuskoot",
 	"settings.pickRules.sizesDesc": "Pienin ja suurin tiedosto tyypeittäin; laatusarja voi käyttää omiaan",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Käytä kokorajoja",
+	"settings.pickRules.notYet": "Tulossa myöhemmässä versiossa. Ei vielä tallenneta."
 }

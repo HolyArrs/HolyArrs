@@ -388,7 +388,7 @@
 	"library.stats.value.unsupported": "Del nom del fitxer",
 	"library.stats.value.unsupportedHint": "HolyArrs no pot llegir l'interior d'aquest tipus de fitxer (per exemple WMV o FLV), així que fa servir el nom del fitxer. El fitxer està bé i es reprodueix.",
 	"library.stats.offTitle": "L'historial de visualització està desactivat",
-	"library.stats.offText": "El propietari el pot activar a Configuració › Servidors multimèdia.",
+	"library.stats.offText": "El propietari ho pot activar a Configuració › Servidors multimèdia.",
 	"library.stats.offOwner": "Activa Llegeix l'historial de visualització a Configuració › Servidors multimèdia.",
 	"library.stats.openMediaServers": "Obre Servidors multimèdia",
 	"library.stats.firstTitle": "L'historial de visualització està activat",

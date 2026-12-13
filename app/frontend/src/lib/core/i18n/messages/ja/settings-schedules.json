@@ -44,7 +44,7 @@
 "settings.schedules.save": "保存",
 "settings.schedules.cancel": "キャンセル",
 "settings.schedules.stages": "ステージ",
-"settings.schedules.stagesNote": "一時停止や再起動は<a>パート</a>で行います。",
+"settings.schedules.stagesNote": "一時停止や再起動は<a>機能</a>で行います。",
 "settings.schedules.allTime": "常時",
 "settings.schedules.skip.nothing": "やることはありません",
 "settings.schedules.skip.plexOff": "オフ: {page} で {setting} をオンにしてください",

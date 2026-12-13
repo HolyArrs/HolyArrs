@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "İstifadəçi adı və şifrəni əlavə edin.",
 	"setup.folders": "Qovluqlar",
 	"setup.downloader": "Endirici",
-	"setup.source": "Mənbə",
+	"setup.source": "İndeksator",
 	"setup.alertsNeedKeyOne": "Bildirişlər: 1-nə açar lazımdır",
 	"setup.alertsNeedKey": "Bildirişlər: {n} üçün açar lazımdır",
 	"setup.folderNoAccess": "HolyArrs bu qovluğu aça bilmir. İcazələrini yoxlayın.",

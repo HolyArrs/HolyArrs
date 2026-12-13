@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Usunąć {name}?",
 	"settings.alerts.removeFailed": "Nie udało się usunąć powiadomienia",
 	"settings.alerts.title": "Powiadomienia",
-	"settings.alerts.add": "Dodaj powiadomienie",
+	"settings.alerts.add": "Dodaj alert",
 	"settings.alerts.lead": "Wszyscy dostają te wiadomości także wewnątrz HolyArrs, na stronie Prośby. Do e-maila i Discorda każdy dodaje swój adres albo identyfikator użytkownika Discord w Moim koncie.",
 	"settings.alerts.change": "Zmień: {name}",
 	"settings.alerts.name": "Nazwa",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Wklej token bota",
 	"settings.alerts.pasteApp": "Wklej token aplikacji",
 	"settings.alerts.finishTitle": "Dokończ swoje powiadomienia",
-	"settings.alerts.finishLead": "Te powiadomienia zostały zaimportowane jako wyłączone. Wpisz, czego każde potrzebuje, wyślij test, a potem je włącz.",
+	"settings.alerts.finishLead": "Te alerty zaimportowano jako wyłączone. Wpisz, czego potrzebuje każdy, wyślij test, a potem go włącz.",
 	"settings.alerts.turnOn": "Włącz",
 	"settings.alerts.turnedOn": "{name} jest włączone",
 	"settings.alerts.emailLead": "Serwery pocztowe, których HolyArrs używa do wysyłania powiadomień e-mailem.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Dla każdego miejsca"
 }

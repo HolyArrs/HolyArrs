@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Fjarlægja {name}?",
 	"settings.alerts.removeFailed": "Ekki tókst að fjarlægja tilkynningu",
 	"settings.alerts.title": "Tilkynningar",
-	"settings.alerts.add": "Bæta við tilkynningu",
+	"settings.alerts.add": "Bæta við viðvörun",
 	"settings.alerts.lead": "Allir fá einnig þessi skilaboð innan HolyArrs, á Beiðnasíðu sinni. Fyrir tölvupóst og Discord bætir hver og einn við netfanginu sínu eða Discord-notandaauðkenni í Mínum aðgangi.",
 	"settings.alerts.change": "Breyta {name}",
 	"settings.alerts.name": "Nafn",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Límdu bot-táknið",
 	"settings.alerts.pasteApp": "Límdu forritstáknið",
 	"settings.alerts.finishTitle": "Kláraðu tilkynningarnar þínar",
-	"settings.alerts.finishLead": "Þessar tilkynningar voru fluttar inn slökktar. Sláðu inn það sem hver þarf, sendu prófun og kveiktu svo á henni.",
+	"settings.alerts.finishLead": "Þessar viðvaranir voru fluttar inn með slökkt. Sláðu inn það sem hver þarf, sendu prófun og kveiktu svo á.",
 	"settings.alerts.turnOn": "Kveikja",
 	"settings.alerts.turnedOn": "Kveikt er á {name}",
 	"settings.alerts.emailLead": "Póstþjónarnir sem HolyArrs notar til að senda tilkynningar með tölvupósti.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Fyrir hvern stað"
 }

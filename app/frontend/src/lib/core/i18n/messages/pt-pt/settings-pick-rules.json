@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Fazer uma cópia",
 	"settings.pickRules.remove": "Remover",
 	"settings.pickRules.where": "Onde a qualidade é escolhida",
-	"settings.pickRules.whereFolders": "<a>Pastas da Biblioteca</a>: cada pasta tem o seu próprio conjunto de qualidade, que todo título novo ali recebe.",
-	"settings.pickRules.whereDefaults": "<a>Padrões para novos títulos</a>: as regras que um novo filme ou série recebe.",
-	"settings.pickRules.whereRequests": "<a>Pedidos</a>: as regras que os pedidos aprovados recebem.",
+	"settings.pickRules.whereFolders": "<a>Pastas</a>: cada pasta tem o seu próprio conjunto de qualidade, que todo título novo ali recebe.",
+	"settings.pickRules.whereDefaults": "<a>Padrões para títulos novos</a>: as regras que um filme ou série novo recebe.",
+	"settings.pickRules.whereRequests": "<a>Pedidos</a>: as regras que pedidos aprovados recebem.",
 	"settings.pickRules.whereLists": "<a>Listas externas</a>: as regras que os títulos de uma lista recebem.",
 	"settings.pickRules.whereTitle": "A página de um título, só para esse título",
 	"settings.pickRules.hint": "Copie um conjunto pronto para começar o seu",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Corresponde a {name}, mas a nenhum dos seus álbuns.",
 	"settings.pickRules.check.noCopies": "Este título não tem cópias para avaliar.",
 	"settings.pickRules.check.hasFile": "Tem um ficheiro",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Tipos de multimédia",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Tamanhos padrão",
 	"settings.pickRules.sizesDesc": "Menor e maior ficheiro por tipo; um conjunto de qualidade pode usar os seus",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Usar limites de tamanho",
+	"settings.pickRules.notYet": "Chega numa versão futura. Ainda não é salvo."
 }

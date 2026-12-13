@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Afya ya {name}",
-	"settings.sourceDetail.source": "Chanzo",
-	"settings.sourceDetail.sources": "Vyanzo",
+	"settings.sourceDetail.source": "Indeksa",
+	"settings.sourceDetail.sources": "Indeksa",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · kipaumbele {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Jaribu sasa",
 	"settings.sourceDetail.glance": "Kwa haraka",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Wastani wa muda wa kujibu kwa siku",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Simu za karibuni",
-	"settings.sourceDetail.noRecent": "Bado hakuna simu. Kijaribu kutoka Vyanzo.",
+	"settings.sourceDetail.noRecent": "Hakuna simu bado. Ijaribu kutoka Indeksa.",
 	"settings.sourceDetail.when": "Lini",
 	"settings.sourceDetail.what": "Nini",
 	"settings.sourceDetail.result": "Matokeo",

@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} دن",
 	"settings.health.lowSpace": "خبردار کریں جب خالی جگہ اس سے کم ہو",
 	"settings.health.lowSpaceHint": "ہر فولڈر کی ڈسک پر جانچا جاتا ہے",
-	"settings.health.minutes": "ہر منٹ جانچیں",
+	"settings.health.minutes": "جانچ ہر",
 	"settings.health.guard": "مسلسل اتنی بار کے بعد الرٹ",
 	"settings.health.guardHint": "ایک بار کی گڑبڑ پر الرٹ نہیں ہوتا",
 	"settings.health.feed": "ریلیز فیڈ",

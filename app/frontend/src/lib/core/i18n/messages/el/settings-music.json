@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Διεύθυνση MusicBrainz",
 	"settings.music.optional": "(προαιρετικό)",
 	"settings.music.mbHint": "Αν μείνει κενό, χρησιμοποιείται το musicbrainz.org· λειτουργούν και καθρέφτες",
-	"settings.music.cache": "Διατήρηση απαντήσεων για",
+	"settings.music.cache": "Προσωρινή αποθήκευση απαντήσεων για",
 	"settings.music.existing": "Καλλιτέχνες που είναι ήδη στη Βιβλιοθήκη",
 	"settings.music.existingDesc": "Δώστε τους τις παραπάνω ρυθμίσεις. Τα άλμπουμ και οι εκδόσεις δίσκου που διαλέξατε με το χέρι μένουν ως έχουν.",
 	"settings.music.existingMonitor": "Επιθυμία και για τα άλμπουμ που προσθέτει",

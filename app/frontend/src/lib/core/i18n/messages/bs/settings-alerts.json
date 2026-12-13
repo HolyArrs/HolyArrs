@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Sigurnost",
 	"settings.alerts.secNone": "Nema (samo lokalni mail server)",
 	"settings.alerts.fromAddress": "Adresa pošiljaoca",
-	"settings.alerts.mailUser": "Korisničko ime za mail",
+	"settings.alerts.mailUser": "Korisničko ime pošte",
 	"settings.alerts.mailPass": "Lozinka za mail",
 	"settings.alerts.staff": "Adrese osoblja",
 	"settings.alerts.staffHint": "Saznaju za nove zahtjeve. Oni koji traže dobivaju vlastiti e-mail.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Zalijepi token bota",
 	"settings.alerts.pasteApp": "Zalijepi token aplikacije",
 	"settings.alerts.finishTitle": "Dovrši svoje obavijesti",
-	"settings.alerts.finishLead": "Ove obavijesti su uvezene isključene. Upiši šta svakoj treba, pošalji probnu poruku, pa je uključi.",
+	"settings.alerts.finishLead": "Ove obavijesti su uvezene isključene. Upiši šta svaka treba, pošalji test, pa je uključi.",
 	"settings.alerts.turnOn": "Uključi",
 	"settings.alerts.turnedOn": "{name} je uključeno",
 	"settings.alerts.emailLead": "Mail serveri preko kojih HolyArrs šalje obavijesti emailom.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Za svako mjesto"
 }

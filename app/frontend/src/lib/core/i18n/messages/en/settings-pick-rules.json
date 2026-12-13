@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Make a copy",
 	"settings.pickRules.remove": "Remove",
 	"settings.pickRules.where": "Where quality is chosen",
-	"settings.pickRules.whereFolders": "<a>Library folders</a>: each folder has its own quality set, which every new title there gets.",
+	"settings.pickRules.whereFolders": "<a>Folders</a>: each folder has its own quality set, which every new title there gets.",
 	"settings.pickRules.whereDefaults": "<a>Defaults for new titles</a>: the rules a new movie or show gets.",
 	"settings.pickRules.whereRequests": "<a>Requests</a>: the rules approved requests get.",
 	"settings.pickRules.whereLists": "<a>Outside lists</a>: the rules titles from a list get.",

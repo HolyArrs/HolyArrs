@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Стање: {name}",
-	"settings.sourceDetail.source": "Извор",
-	"settings.sourceDetail.sources": "Извори",
+	"settings.sourceDetail.source": "Индексер",
+	"settings.sourceDetail.sources": "Индексери",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · приоритет {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Пробај сада",
 	"settings.sourceDetail.glance": "Укратко",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Просечно време одговора по дану",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Недавни позиви",
-	"settings.sourceDetail.noRecent": "Још нема позива. Тестирај из Извора.",
+	"settings.sourceDetail.noRecent": "Још нема позива. Тестирај га из „Индексери“.",
 	"settings.sourceDetail.when": "Када",
 	"settings.sourceDetail.what": "Шта",
 	"settings.sourceDetail.result": "Резултат",

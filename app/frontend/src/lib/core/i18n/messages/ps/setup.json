@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "د کاروونکي نوم او پټنوم زیات کړئ.",
 	"setup.folders": "فولډرونه",
 	"setup.downloader": "ډاونلوډر",
-	"setup.source": "سرچینه",
+	"setup.source": "انډېکسر",
 	"setup.alertsNeedKeyOne": "خبرتیاوې: 1 کیلي ته اړتیا لري",
 	"setup.alertsNeedKey": "خبرتیاوې: {n} کیلي ته اړتیا لري",
 	"setup.folderNoAccess": "HolyArrs دا فولډر نه شي پرانیستلی. اجازې یې وګورئ.",

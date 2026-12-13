@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "પહેલાં ફરી સાઇન ઇન કરો",
 	"settings.layout.confirmPasswordLabel": "તમારો પાસવર્ડ પુષ્ટિ કરો",
 	"settings.layout.confirmPasswordDesc": "કી, પાસવર્ડ, લોકો અને બેકઅપ માટે તમારો પાસવર્ડ જરૂરી છે. 10 મિનિટ માટે માન્ય.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "{name} પર પાછા"
 }

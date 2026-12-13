@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Strežnik, ki ga morajo ljudje deliti",
 	"settings.signIn.anyServer": "Katerikoli strežnik",
 	"settings.signIn.typeId": "Vnesi ID strežnika",
-	"settings.signIn.serverId": "ID strežnika, ki ga morajo ljudje deliti (neobvezno)",
+	"settings.signIn.serverId": "ID strežnika, ki ga morajo osebe deliti (neobvezno)",
 	"settings.signIn.serverIdHint": "Pridružijo se lahko samo tisti, s katerimi je deljen",
 	"settings.signIn.serverAddress": "Naslov strežnika {app}",
 	"settings.signIn.test": "Preizkusi",

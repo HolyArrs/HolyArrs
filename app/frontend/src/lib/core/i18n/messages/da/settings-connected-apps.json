@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Forbind apps som Jellyseerr eller Ombi. Hvem der kan anmode, og godkendelser, findes under",
+	"settings.requestApps.whoLink": "Brugere og adgang › Anmodninger",
+	"settings.requestApps.howTitle": "Sådan forbinder du en",
+	"settings.requestApps.how": "Tilføj HolyArrs i anmodningsappen som en Sonarr- eller Radarr-server med denne servers adresse og en API-nøgle. Dens anmodninger lander så i HolyArrs ligesom alle andre.",
+	"settings.requestApps.keyLink": "Hent en API-nøgle under API-nøgler ›",
+	"settings.downloadApps.intro": "Download- og indekseringsapps sættes op én gang, under Downloads.",
+	"settings.downloadApps.downloaders": "Downloadere",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd og andre download-apps",
+	"settings.downloadApps.indexers": "Indekserere",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett og de sider, HolyArrs søger på"
 }

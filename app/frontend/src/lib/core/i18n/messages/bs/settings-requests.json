@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex liste za gledanje",
 	"settings.requests.plexDesc": "Naslovi s tvoje Plex liste za gledanje postaju zahtjevi",
 	"settings.requests.plexOn": "Zatraži s Plex liste za gledanje",
-	"settings.requests.plexOnHint": "Svaka osoba to uključuje u Mom računu. Važe njena ograničenja.",
+	"settings.requests.plexOnHint": "Svaka osoba to uključuje u Računu. Važe njihova ograničenja.",
 	"settings.requests.plexEveryone": "Uključi za sve koji se prijavljuju putem Plexa",
 	"settings.requests.plexEveryoneHint": "Svako to može isključiti za sebe u Mom računu.",
 	"settings.requests.plexAdd": "Dodaj zatražene naslove na Plex liste za gledanje",

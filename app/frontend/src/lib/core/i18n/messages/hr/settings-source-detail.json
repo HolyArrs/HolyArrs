@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Stanje: {name}",
-	"settings.sourceDetail.source": "Izvor",
-	"settings.sourceDetail.sources": "Izvori",
+	"settings.sourceDetail.source": "Indekser",
+	"settings.sourceDetail.sources": "Indekseri",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritet {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Isprobaj sada",
 	"settings.sourceDetail.glance": "Ukratko",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Prosječno vrijeme odgovora po danu",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nedavni pozivi",
-	"settings.sourceDetail.noRecent": "Još nema poziva. Testiraj ga u Izvorima.",
+	"settings.sourceDetail.noRecent": "Još nema poziva. Testiraj ga u Indekserima.",
 	"settings.sourceDetail.when": "Kada",
 	"settings.sourceDetail.what": "Što",
 	"settings.sourceDetail.result": "Rezultat",

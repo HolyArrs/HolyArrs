@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} seisukord",
-	"settings.sourceDetail.source": "Allikas",
-	"settings.sourceDetail.sources": "Allikad",
+	"settings.sourceDetail.source": "Indekseerija",
+	"settings.sourceDetail.sources": "Indekseerijad",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioriteet {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Proovi nüüd",
 	"settings.sourceDetail.glance": "Ühe pilguga",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Keskmine vastuseaeg päeva kohta",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Hiljutised päringud",
-	"settings.sourceDetail.noRecent": "Päringuid veel pole. Testi seda jaotisest Allikad.",
+	"settings.sourceDetail.noRecent": "Veel pole päringuid. Testi seda jaotisest Indekseerijad.",
 	"settings.sourceDetail.when": "Millal",
 	"settings.sourceDetail.what": "Mida",
 	"settings.sourceDetail.result": "Tulemus",

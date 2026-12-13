@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Starea {name}",
-	"settings.sourceDetail.source": "Sursă",
-	"settings.sourceDetail.sources": "Surse",
+	"settings.sourceDetail.source": "Indexator",
+	"settings.sourceDetail.sources": "Indexatori",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritate {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Încearcă acum",
 	"settings.sourceDetail.glance": "Pe scurt",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Timp mediu de răspuns pe zi",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Apeluri recente",
-	"settings.sourceDetail.noRecent": "Niciun apel încă. Testează-o din Surse.",
+	"settings.sourceDetail.noRecent": "Niciun apel încă. Testează-l din Indexatori.",
 	"settings.sourceDetail.when": "Când",
 	"settings.sourceDetail.what": "Ce",
 	"settings.sourceDetail.result": "Rezultat",

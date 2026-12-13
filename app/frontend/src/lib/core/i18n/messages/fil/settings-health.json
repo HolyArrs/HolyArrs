@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} araw",
 	"settings.health.lowSpace": "Magbabala kapag mas mababa sa MB ang libreng espasyo",
 	"settings.health.lowSpaceHint": "Sinusuri sa disk ng bawat folder",
-	"settings.health.minutes": "Suriin kada",
+	"settings.health.minutes": "Mag-check tuwing",
 	"settings.health.guard": "Mag-alerto pagkatapos ng ganito karaming sunod-sunod na takbo",
 	"settings.health.guardHint": "Pinipigilan ang alerto sa mga isang beses lang na pagkakamali",
 	"settings.health.feed": "Release feed",

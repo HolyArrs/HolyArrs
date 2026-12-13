@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "İnsanların paylaşmalı olduğu server",
 	"settings.signIn.anyServer": "İstənilən server",
 	"settings.signIn.typeId": "Server ID-sini yazın",
-	"settings.signIn.serverId": "İnsanların paylaşmalı olduğu server ID (istəyə bağlı)",
+	"settings.signIn.serverId": "İnsanların paylaşmalı olduğu server ID-si (istəyə bağlı)",
 	"settings.signIn.serverIdHint": "Yalnız onunla paylaşılan insanlar qoşula bilər",
 	"settings.signIn.serverAddress": "{app} server ünvanı",
 	"settings.signIn.test": "Yoxla",

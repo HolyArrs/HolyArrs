@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "{word} серверінде жойылды, сондықтан мұнда өшірілді",
 	"settings.users.delete": "Жою",
 	"settings.users.deleteName": "{name} жою",
-	"settings.users.confirmDelete": "{name} жойылсын ба? Ол біржола шығады, кілттері жойылады. Сұраулары қалады, жойылған адам ретінде көрсетіледі.",
+	"settings.users.confirmDelete": "{name} жойылсын ба? Ол енді кіре алмайды. Сұраулары қалады. Оның орнына біреуді кідірту үшін тіркелгісін өшіріңіз.",
 	"settings.users.deleteYes": "Адамды жою",
 	"settings.users.keep": "Қалдыру",
 	"settings.users.deleted": "{name} жойылды",

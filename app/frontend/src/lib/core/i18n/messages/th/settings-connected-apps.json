@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "เชื่อมต่อแอปอย่าง Jellyseerr หรือ Ombi ใครขอได้และการอนุมัติอยู่ใน",
+	"settings.requestApps.whoLink": "ผู้ใช้และการเข้าถึง › คำขอ",
+	"settings.requestApps.howTitle": "วิธีเชื่อมต่อ",
+	"settings.requestApps.how": "ในแอปคำขอ ให้เพิ่ม HolyArrs เป็นเซิร์ฟเวอร์ Sonarr หรือ Radarr พร้อมที่อยู่ของเซิร์ฟเวอร์นี้และคีย์ API จากนั้นคำขอจะเข้ามาใน HolyArrs เหมือนคำขออื่นๆ",
+	"settings.requestApps.keyLink": "รับคีย์ API ใน คีย์ API ›",
+	"settings.downloadApps.intro": "แอปดาวน์โหลดและอินเด็กเซอร์ตั้งค่าครั้งเดียวใน ดาวน์โหลด",
+	"settings.downloadApps.downloaders": "ตัวดาวน์โหลด",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd และแอปดาวน์โหลดอื่นๆ",
+	"settings.downloadApps.indexers": "อินเด็กเซอร์",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett และเว็บไซต์ที่ HolyArrs ค้นหา"
 }

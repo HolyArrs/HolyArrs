@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Pealkirjadele, mis on alla piiri Piisavalt hea",
 	"settings.search.episodes": "Otsi ka puuduvaid episoode",
 	"settings.search.episodesHint": "Eetris olnud episoodid; terve hooaeg, kui puudub mitu",
-	"settings.search.feedMinutes": "Kontrolli allika voogusid iga",
+	"settings.search.feedMinutes": "Kontrolli indekseerijate vooge iga",
 	"settings.search.feedMinutesHint": "10–120; 0 lülitab need välja",
 	"settings.search.early": "Enneaegsed ja võltsväljalasked",
 	"settings.search.earlyDesc": "Lükatakse tagasi enne allalaadimist",

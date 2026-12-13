@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Visos rūšys",
 	"settings.pickRules.removed": "{name} pašalinta",
-	"settings.pickRules.title": "Kokybė",
+	"settings.pickRules.title": "Kokybės taisyklės",
 	"settings.pickRules.add": "Pridėti kokybės rinkinį",
 	"settings.pickRules.yours": "Jūsų kokybės rinkiniai",
 	"settings.pickRules.yoursDesc": "Kiekvienas Bibliotekos aplankas turi savo; kūrinys gali jį pakeisti",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Kurti kopiją",
 	"settings.pickRules.remove": "Pašalinti",
 	"settings.pickRules.where": "Kur renkama kokybė",
-	"settings.pickRules.whereFolders": "<a>Bibliotekos aplankai</a>: kiekvienas aplankas turi savo kokybės rinkinį, kurį gauna kiekvienas ten naujai pridėtas kūrinys.",
-	"settings.pickRules.whereDefaults": "<a>Numatytieji naujiems pavadinimams</a>: taisyklės, kurias gauna naujas filmas ar serialas.",
-	"settings.pickRules.whereRequests": "<a>Užsakymai</a>: taisyklės, kurias gauna patvirtinti užsakymai.",
+	"settings.pickRules.whereFolders": "<a>Aplankai</a>: kiekvienas aplankas turi savo kokybės rinkinį, kurį gauna kiekvienas ten naujai pridėtas kūrinys.",
+	"settings.pickRules.whereDefaults": "<a>Numatytieji naujiems kūriniams</a>: taisyklės, kurias gauna naujas filmas ar serialas.",
+	"settings.pickRules.whereRequests": "<a>Užklausos</a>: taisyklės, kurias gauna patvirtintos užklausos.",
 	"settings.pickRules.whereLists": "<a>Išoriniai sąrašai</a>: taisyklės, kurias gauna kūriniai iš sąrašo.",
 	"settings.pickRules.whereTitle": "Kūrinio puslapis, tik tam kūriniui",
 	"settings.pickRules.hint": "Nukopijuokite paruoštą rinkinį, kad pradėtumėte savo",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Atitinka: {name}, bet nė vieno jo albumo.",
 	"settings.pickRules.check.noCopies": "Šis pavadinimas neturi kopijų vertinti.",
 	"settings.pickRules.check.hasFile": "Turi failą",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Medijos tipai",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Numatytieji dydžiai",
 	"settings.pickRules.sizesDesc": "Mažiausias ir didžiausias failas pagal tipą; kokybės rinkinys gali turėti savo",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Naudoti dydžio ribas",
+	"settings.pickRules.notYet": "Bus vėlesnėje versijoje. Dar neišsaugoma."
 }

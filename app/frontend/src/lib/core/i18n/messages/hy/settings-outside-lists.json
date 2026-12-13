@@ -35,7 +35,7 @@
 	"settings.outsideLists.laterHint": "Ինչ է լինում ավելի ուշ թողարկվող եթերաշրջանի հետ։",
 	"settings.outsideLists.hours": "Կարդալ ամեն",
 	"settings.outsideLists.hoursHint": "6-ից 168 ժամ։ Պահելը կարդում է այն հիմա։",
-	"settings.outsideLists.keep": "Ինքնաշխատ ներբեռնում",
+	"settings.outsideLists.keep": "Ավտոմատ ներբեռնում",
 	"settings.outsideLists.keepShows": "Վերևում ընտրված եթերաշրջանների նոր դրվագները ներբեռնվում են ինքնուրույն։",
 	"settings.outsideLists.keepMovies": "Ավելացված ֆիլմերը որոնվում են, իսկ հետո՝ ավելի լավ տարբերակը։",
 	"settings.outsideLists.search": "Որոնել ավելացնելիս",

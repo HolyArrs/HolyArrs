@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Въведете потребителско име и парола.",
 	"setup.folders": "Папки",
 	"setup.downloader": "Програма за изтегляне",
-	"setup.source": "Източник",
+	"setup.source": "Индексатор",
 	"setup.alertsNeedKeyOne": "Известия: 1 има нужда от ключ",
 	"setup.alertsNeedKey": "Известия: {n} имат нужда от ключ",
 	"setup.folderNoAccess": "HolyArrs не може да отвори тази папка. Проверете правата ѝ.",

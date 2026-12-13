@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "请填写用户名和密码。",
 	"setup.folders": "文件夹",
 	"setup.downloader": "下载器",
-	"setup.source": "来源",
+	"setup.source": "索引器",
 	"setup.alertsNeedKeyOne": "通知：1 条需要密钥",
 	"setup.alertsNeedKey": "通知：{n} 条需要密钥",
 	"setup.folderNoAccess": "HolyArrs 无法打开这个文件夹。请检查它的权限。",

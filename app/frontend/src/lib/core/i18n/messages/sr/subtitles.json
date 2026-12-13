@@ -67,7 +67,7 @@
 	"subtitles.panel.nextRelease": "Тражим следеће Издање",
 	"subtitles.panel.noFile": "Још нема датотеке за претрагу",
 	"subtitles.panel.noFileYet": "Још нема датотеке: титлови се траже чим је има.",
-	"subtitles.panel.noSite": "нема сајта титлова (додај један у Подешавања › Титлови)",
+	"subtitles.panel.noSite": "нема сајта за титлове (додај га у Подешавања › Титлови)",
 	"subtitles.panel.noWished": "За ову датотеку нису жељени језици. Прво подеси неке изнад.",
 	"subtitles.panel.noneMissing": "Ништа не недостаје. Свака епизода има своје Титлове.",
 	"subtitles.panel.noneYet": "Још нема титлова",

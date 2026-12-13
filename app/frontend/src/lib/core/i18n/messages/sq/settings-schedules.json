@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Ruaj",
 	"settings.schedules.cancel": "Anulo",
 	"settings.schedules.stages": "Fazat",
-	"settings.schedules.stagesNote": "Ndalojini përkohësisht ose rinisini te <a>Pjesët</a>.",
+	"settings.schedules.stagesNote": "Ndalojini përkohësisht ose rinisini te <a>Veçoritë</a>.",
 	"settings.schedules.allTime": "Gjatë gjithë kohës",
 	"settings.schedules.skip.nothing": "Asgjë për të bërë",
 	"settings.schedules.skip.plexOff": "Joaktiv: aktivizoni {setting} te {page}",

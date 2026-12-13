@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Os seus ficheiros, caminhos de pastas ou nomes de ficheiros.",
 	"settings.tmdb.never2": "A sua biblioteca: quais títulos tem, o que está a ser transferido, o seu histórico.",
 	"settings.tmdb.never3": "Contas: nomes de utilizador, palavras-passe, sessões de início de sessão, quem pediu o quê.",
-	"settings.tmdb.never4": "Chaves e endereços dos seus gestores de downloads, Fontes, servidores de multimédia e listas.",
+	"settings.tmdb.never4": "Chaves e endereços dos seus gestores de downloads, indexadores, servidores multimédia e listas.",
 	"settings.tmdb.modeTitle": "De onde vêm os detalhes",
 	"settings.tmdb.modeServer": "Servidor HolyArrs",
 	"settings.tmdb.modeServerAbout": "Tudo funciona. As pesquisas passam pelo nosso servidor.",

@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Скачать его может только владелец; попросите его.",
 	"settings.backups.fingerprint": "Отпечаток ключа",
 	"settings.backups.downloadKit": "Скачать набор ключа",
-	"settings.backups.restoreKey": "Для восстановления переименуйте его в holyarrs.key и положите в папку config"
+	"settings.backups.restoreKey": "Для восстановления переименуйте его в holyarrs.key и положите в папку конфигурации"
 }

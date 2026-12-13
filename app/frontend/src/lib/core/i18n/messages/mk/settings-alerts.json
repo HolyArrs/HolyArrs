@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "Вклучи",
 	"settings.alerts.turnedOn": "{name} е вклучено",
 	"settings.alerts.emailLead": "Серверите за пошта што HolyArrs ги користи за праќање известувања по е-пошта.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "За секое место"
 }

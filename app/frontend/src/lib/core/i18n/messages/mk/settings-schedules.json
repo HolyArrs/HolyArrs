@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Зачувај",
 	"settings.schedules.cancel": "Откажи",
 	"settings.schedules.stages": "Фази",
-	"settings.schedules.stagesNote": "Паузирајте ги или рестартирајте ги во <a>Делови</a>.",
+	"settings.schedules.stagesNote": "Паузирајте ги или рестартирајте ги во <a>Функции</a>.",
 	"settings.schedules.allTime": "Цело време",
 	"settings.schedules.skip.nothing": "Нема ништо за правење",
 	"settings.schedules.skip.plexOff": "Исклучено: вклучете {setting} во {page}",

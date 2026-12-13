@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "Још нема библиотека",
+	"settings.cleanup.noLibrariesText": "Прво додај библиотеку, па постави правила за чишћење.",
+	"settings.cleanup.addLibrary": "Додај библиотеку"
 }

@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Vetëm pronari mund ta shkarkojë; kërkoja atij.",
 	"settings.backups.fingerprint": "Gjurma e çelësit",
 	"settings.backups.downloadKit": "Shkarko paketën e çelësit",
-	"settings.backups.restoreKey": "Për rikthim, riemërtoje holyarrs.key dhe vendose në dosjen config"
+	"settings.backups.restoreKey": "Për ta rikthyer, riemërtoje holyarrs.key dhe vendose në dosjen config"
 }

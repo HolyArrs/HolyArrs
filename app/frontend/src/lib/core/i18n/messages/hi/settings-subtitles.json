@@ -73,7 +73,7 @@
 	"settings.subtitles.whenToLookDesc": "नई फ़ाइलें तुरंत खोजी जाती हैं, फिर टाइमर पर",
 	"settings.subtitles.better": "बेहतर सबटाइटल खोजें",
 	"settings.subtitles.betterHint": "99 से नीचे वाले हाल के सबटाइटल फिर से खोजता है",
-	"settings.subtitles.searchHours": "छूटे हुए सबटाइटल हर इतने घंटे में खोजें",
+	"settings.subtitles.searchHours": "छूटे हुए सबटाइटल हर इतनी देर में खोजें",
 	"settings.subtitles.batch": "हर रन में ज़्यादा से ज़्यादा फ़ाइलें",
 	"settings.subtitles.batchHint": "साइट की रेट सीमा को बचाता है",
 	"settings.subtitles.slowDown": "तीन हफ़्ते बाद धीमे करें",

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "ইউজারনেম ও পাসওয়ার্ড দিন।",
 	"setup.folders": "ফোল্ডার",
 	"setup.downloader": "ডাউনলোডার",
-	"setup.source": "সোর্স",
+	"setup.source": "ইনডেক্সার",
 	"setup.alertsNeedKeyOne": "অ্যালার্ট: 1টির একটি কী দরকার",
 	"setup.alertsNeedKey": "অ্যালার্ট: {n}টির একটি কী দরকার",
 	"setup.folderNoAccess": "HolyArrs এই ফোল্ডারটি খুলতে পারছে না। এর অনুমতি দেখে নিন।",

@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Svaka vrsta",
 	"settings.pickRules.removed": "{name} je uklonjen",
-	"settings.pickRules.title": "Kvaliteta",
+	"settings.pickRules.title": "Pravila kvalitete",
 	"settings.pickRules.add": "Dodaj skup kvalitete",
 	"settings.pickRules.yours": "Tvoji skupovi kvalitete",
 	"settings.pickRules.yoursDesc": "Svaka mapa biblioteke ima svoj; naslov ga može nadjačati",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Napravi kopiju",
 	"settings.pickRules.remove": "Ukloni",
 	"settings.pickRules.where": "Gdje se bira kvaliteta",
-	"settings.pickRules.whereFolders": "<a>Mape biblioteke</a>: svaka mapa ima svoj skup kvalitete koji dobiva svaki novi naslov u njoj.",
-	"settings.pickRules.whereDefaults": "<a>Zadane postavke za filmove i serije</a>: pravila koja dobiva novi film ili serija.",
-	"settings.pickRules.whereRequests": "<a>Pravila zahtjeva</a>: pravila koja dobivaju odobreni zahtjevi.",
+	"settings.pickRules.whereFolders": "<a>Mape</a>: svaka mapa ima svoj skup kvalitete koji dobiva svaki novi naslov u njoj.",
+	"settings.pickRules.whereDefaults": "<a>Zadano za nove naslove</a>: pravila koja dobiva novi film ili serija.",
+	"settings.pickRules.whereRequests": "<a>Zahtjevi</a>: pravila koja dobivaju odobreni zahtjevi.",
 	"settings.pickRules.whereLists": "<a>Vanjski popisi</a>: pravila koja dobivaju naslovi s popisa.",
 	"settings.pickRules.whereTitle": "Stranica naslova, samo za taj naslov",
 	"settings.pickRules.hint": "Kopiraj gotov skup da započneš svoj",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Odgovara: {name}, ali nijednom njegovom albumu.",
 	"settings.pickRules.check.noCopies": "Ovaj naslov nema kopija za ocjenu.",
 	"settings.pickRules.check.hasFile": "Ima datoteku",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Vrste medija",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Zadane veličine",
 	"settings.pickRules.sizesDesc": "Najmanja i najveća datoteka po vrsti; skup kvalitete može imati svoje",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Koristi ograničenja veličine",
+	"settings.pickRules.notYet": "Dolazi u kasnijoj verziji. Još se ne sprema."
 }

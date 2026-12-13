@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex वॉचलिस्ट",
 	"settings.requests.plexDesc": "तुमच्या Plex वॉचलिस्टमधील शीर्षके विनंत्या बनतात",
 	"settings.requests.plexOn": "Plex वॉचलिस्टमधून विनंती करा",
-	"settings.requests.plexOnHint": "प्रत्येक व्यक्ती माझे खाते मध्ये ते चालू करते. त्यांच्या मर्यादा लागू होतात.",
+	"settings.requests.plexOnHint": "प्रत्येक व्यक्ती खाते मध्ये ते चालू करते. त्यांच्या मर्यादा लागू होतात.",
 	"settings.requests.plexEveryone": "Plex ने साइन इन करणाऱ्या सर्वांसाठी चालू करा",
 	"settings.requests.plexEveryoneHint": "कोणीही माझे खाते मध्ये स्वतःसाठी ते बंद करू शकतो.",
 	"settings.requests.plexAdd": "विनंती केलेली शीर्षके Plex वॉचलिस्टमध्ये जोडा",

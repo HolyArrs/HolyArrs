@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "எல்லா வகைகளும்",
 	"settings.pickRules.removed": "{name} நீக்கப்பட்டது",
-	"settings.pickRules.title": "தரம்",
+	"settings.pickRules.title": "தர விதிகள்",
 	"settings.pickRules.add": "தரத் தொகுப்பைச் சேர்",
 	"settings.pickRules.yours": "உங்கள் தரத் தொகுப்புகள்",
 	"settings.pickRules.yoursDesc": "ஒவ்வொரு நூலகக் கோப்புறைக்கும் தனியானது உண்டு; ஒரு தலைப்பு மாற்றிக்கொள்ளலாம்",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "நகல் எடு",
 	"settings.pickRules.remove": "நீக்கு",
 	"settings.pickRules.where": "தரம் தேர்வாகும் இடங்கள்",
-	"settings.pickRules.whereFolders": "<a>நூலகக் கோப்புறைகள்</a>: ஒவ்வொரு கோப்புறைக்கும் தனித் தரத் தொகுப்பு உண்டு; அங்குள்ள ஒவ்வொரு புதிய தலைப்பும் அதைப் பெறும்.",
-	"settings.pickRules.whereDefaults": "<a>புதிய தலைப்புகளுக்கான இயல்புகள்</a>: புதிய திரைப்படம் அல்லது தொடர் பெறும் விதிகள்.",
-	"settings.pickRules.whereRequests": "<a>கோரிக்கை விதிகள்</a>: அனுமதிக்கப்பட்ட கோரிக்கைகள் பெறும் விதிகள்.",
+	"settings.pickRules.whereFolders": "<a>கோப்புறைகள்</a>: ஒவ்வொரு கோப்புறைக்கும் தனித் தரத் தொகுப்பு உண்டு; அங்குள்ள ஒவ்வொரு புதிய தலைப்பும் அதைப் பெறும்.",
+	"settings.pickRules.whereDefaults": "<a>புதிய தலைப்புகளுக்கான இயல்புநிலைகள்</a>: புதிய திரைப்படம் அல்லது தொடர் பெறும் விதிகள்.",
+	"settings.pickRules.whereRequests": "<a>கோரிக்கைகள்</a>: ஒப்புதல் பெற்ற கோரிக்கைகள் பெறும் விதிகள்.",
 	"settings.pickRules.whereLists": "<a>வெளிப்பட்டியல்கள்</a>: ஒரு பட்டியலிலிருந்து வரும் தலைப்புகள் பெறும் விதிகள்.",
 	"settings.pickRules.whereTitle": "ஒரு தலைப்பின் பக்கம், அந்தத் தலைப்புக்கு மட்டும்",
 	"settings.pickRules.hint": "உங்களுடையதைத் தொடங்க ஆயத்தத் தொகுப்பை நகலெடுங்கள்",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} உடன் பொருந்துகிறது, ஆனால் அதன் எந்த ஆல்பத்துடனும் இல்லை.",
 	"settings.pickRules.check.noCopies": "இந்தத் தலைப்பில் மதிப்பிட நகல்கள் இல்லை.",
 	"settings.pickRules.check.hasFile": "கோப்பு உள்ளது",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "மீடியா வகைகள்",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "இயல்புநிலை அளவுகள்",
 	"settings.pickRules.sizesDesc": "வகைக்கு ஏற்ப சிறிய, பெரிய கோப்பு; ஒரு தரத் தொகுப்பு தன் சொந்த அளவைப் பயன்படுத்தலாம்",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "அளவு வரம்புகளைப் பயன்படுத்து",
+	"settings.pickRules.notYet": "பிந்தைய பதிப்பில் வரும். இன்னும் சேமிக்கப்படவில்லை."
 }

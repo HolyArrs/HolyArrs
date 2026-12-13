@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} کی صحت",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "انڈیکسر",
+	"settings.sourceDetail.sources": "انڈیکسرز",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ترجیح {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "ابھی آزمائیں",
 	"settings.sourceDetail.glance": "ایک نظر میں",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "روزانہ اوسط جواب کا وقت",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "حالیہ کالز",
-	"settings.sourceDetail.noRecent": "ابھی کوئی کال نہیں۔ اسے Sources سے جانچیں۔",
+	"settings.sourceDetail.noRecent": "ابھی کوئی کال نہیں۔ انڈیکسرز سے اسے ٹیسٹ کریں۔",
 	"settings.sourceDetail.when": "کب",
 	"settings.sourceDetail.what": "کیا",
 	"settings.sourceDetail.result": "نتیجہ",

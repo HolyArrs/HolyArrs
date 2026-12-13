@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "A fájljai, mappaútvonalai vagy fájlnevei.",
 	"settings.tmdb.never2": "A médiatára: milyen címei vannak, mi töltődik le, az előzményei.",
 	"settings.tmdb.never3": "Fiókok: felhasználónevek, jelszavak, bejelentkezési munkamenetek, ki mit kért.",
-	"settings.tmdb.never4": "A Letöltői, Forrásai, médiaszerverei és listái kulcsai és címei.",
+	"settings.tmdb.never4": "A Letöltői, Indexelői, médiaszerverei és listái kulcsai és címei.",
 	"settings.tmdb.modeTitle": "Honnan jönnek a részletek",
 	"settings.tmdb.modeServer": "HolyArrs szerver",
 	"settings.tmdb.modeServerAbout": "Minden működik. A keresések a mi szerverünkön mennek át.",

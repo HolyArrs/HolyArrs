@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz کا پتا",
 	"settings.music.optional": "(اختیاری)",
 	"settings.music.mbHint": "خالی ہو تو musicbrainz.org استعمال ہوتا ہے؛ مرر بھی چلتے ہیں",
-	"settings.music.cache": "جواب اتنی دیر کیش رکھیں",
+	"settings.music.cache": "جوابات کیش کرنے کی مدت",
 	"settings.music.existing": "لائبریری میں پہلے سے موجود فنکار",
 	"settings.music.existingDesc": "انہیں اوپر والی ترتیبات دیں۔ جو البم اور پریسنگ آپ نے خود چنے وہ ویسے ہی رہیں گے۔",
 	"settings.music.existingMonitor": "اس سے شامل ہونے والے البم بھی چاہییں",

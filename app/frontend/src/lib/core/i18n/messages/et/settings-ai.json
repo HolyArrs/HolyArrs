@@ -14,7 +14,7 @@
 	"settings.ai.shownOnce": "{name}: seda näidatakse ainult üks kord. Kui kaotad selle, loo uus.",
 	"settings.ai.copy": "Kopeeri",
 	"settings.ai.close": "Sulge",
-	"settings.ai.title": "Tehisintellekti rakendused",
+	"settings.ai.title": "AI-rakendused",
 	"settings.ai.intro": "Tehisintellekti rakendused, nagu Claude, ChatGPT või Cursor, saavad vaadata sinu meediakogu, kalendrit ja allalaadimisi ning sinu eest pealkirju taotleda. Nad saavad teha ainult seda, mida sa lubad, ja iga nende tehtud päring kuvatakse ajaloos.",
 	"settings.ai.letConnect": "Luba tehisintellekti rakendustel ühenduda",
 	"settings.ai.ownerOnly": "Seda saab sisse või välja lülitada ainult omanik.",

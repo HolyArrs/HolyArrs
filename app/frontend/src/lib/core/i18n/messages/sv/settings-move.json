@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "Sätt lösenord och importera",
 	"settings.move.moveItems": "Importera {items}?",
 	"settings.move.from": "Från {apps}.",
-	"settings.move.undoLaterEmbedded": "Pausade poster förblir pausade. Du kan ångra det här senare under Tidigare importer på nästa skärm, eller efter installationen under Inställningar › Importera från andra appar.",
+	"settings.move.undoLaterEmbedded": "Pausade objekt förblir pausade. Du kan ångra detta senare från Tidigare importer på nästa skärm, eller efter installationen i Inställningar › Importera från gamla appar.",
 	"settings.move.undoLaterPage": "Pausade poster förblir pausade. Du kan ångra det här senare under Tidigare importer på den här sidan.",
 	"settings.move.undoId": "Ångra import {id}?",
 	"settings.move.undoQuestion": "Ångra den här importen?",

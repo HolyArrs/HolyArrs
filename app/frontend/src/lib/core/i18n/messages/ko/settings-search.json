@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "충분한 품질에 못 미치는 작품 대상",
 	"settings.search.episodes": "누락된 에피소드도 검색",
 	"settings.search.episodesHint": "방영된 에피소드 대상이며, 여러 개가 없으면 시즌 전체를 검색합니다",
-	"settings.search.feedMinutes": "소스 피드 확인 주기",
+	"settings.search.feedMinutes": "인덱서 피드 확인 주기",
 	"settings.search.feedMinutesHint": "10~120. 0이면 꺼집니다",
 	"settings.search.early": "조기 공개 및 가짜 릴리스",
 	"settings.search.earlyDesc": "다운로드 전에 거부됩니다",

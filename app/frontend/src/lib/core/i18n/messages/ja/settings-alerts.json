@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "オンにする",
 	"settings.alerts.turnedOn": "{name} はオンです",
 	"settings.alerts.emailLead": "HolyArrs が通知をメールで送るのに使うメールサーバー。",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "すべての送信先"
 }

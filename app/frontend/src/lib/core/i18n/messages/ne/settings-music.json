@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz ठेगाना",
 	"settings.music.optional": "(ऐच्छिक)",
 	"settings.music.mbHint": "खाली भए musicbrainz.org प्रयोग हुन्छ; मिररहरूले पनि काम गर्छन्",
-	"settings.music.cache": "उत्तरहरू यति घण्टा क्यास गर्नुहोस्",
+	"settings.music.cache": "जवाफहरू यति समय राख्नुहोस्",
 	"settings.music.existing": "लाइब्रेरीमा भइसकेका कलाकारहरू",
 	"settings.music.existingDesc": "तिनलाई माथिका सेटिङहरू दिनुहोस्। तपाईंले हातले छानेका एल्बम र प्रेसिङहरू जस्ताको तस्तै रहन्छन्।",
 	"settings.music.existingMonitor": "यसले थप्ने एल्बमहरू पनि चाहिन्छ",

@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex үзэх жагсаалт",
 	"settings.requests.plexDesc": "Таны Plex үзэх жагсаалт дахь гарчгууд хүсэлт болно",
 	"settings.requests.plexOn": "Plex үзэх жагсаалтаас хүсэх",
-	"settings.requests.plexOnHint": "Хүн бүр Миний бүртгэл хэсэгт асаана. Тэдний хязгаар үйлчилнэ.",
+	"settings.requests.plexOnHint": "Хүн бүр Бүртгэл хэсэгт асаана. Тэдний хязгаар үйлчилнэ.",
 	"settings.requests.plexEveryone": "Plex-ээр нэвтэрдэг бүх хүнд асаах",
 	"settings.requests.plexEveryoneHint": "Хэн ч Миний бүртгэл хэсэгт өөртөө унтрааж болно.",
 	"settings.requests.plexAdd": "Хүссэн гарчгийг Plex үзэх жагсаалтад нэмэх",

@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "ჯერ ხელახლა შედით",
 	"settings.layout.confirmPasswordLabel": "დაადასტურეთ პაროლი",
 	"settings.layout.confirmPasswordDesc": "გასაღებებს, პაროლებს, ხალხს და სარეზერვო ასლებს თქვენი პაროლი სჭირდება. მოქმედებს 10 წუთი.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "დაბრუნება: {name}"
 }

@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} օր",
 	"settings.health.lowSpace": "Զգուշացնել, երբ ազատ տարածքը պակաս է",
 	"settings.health.lowSpaceHint": "Ստուգվում է յուրաքանչյուր թղթապանակի սկավառակի վրա",
-	"settings.health.minutes": "Ստուգել յուրաքանչյուր",
+	"settings.health.minutes": "Ստուգել ամեն",
 	"settings.health.guard": "Ծանուցել այսքան անընդմեջ գործարկումից հետո",
 	"settings.health.guardHint": "Կանխում է միանգամյա շեղումների ծանուցումները",
 	"settings.health.feed": "Թողարկումների հոսք",

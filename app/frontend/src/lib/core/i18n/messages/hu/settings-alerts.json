@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "Bekapcsolás",
 	"settings.alerts.turnedOn": "{name} be van kapcsolva",
 	"settings.alerts.emailLead": "A levelezőszerverek, amelyekkel a HolyArrs e-mailben küldi az értesítéseket.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Minden helyhez"
 }

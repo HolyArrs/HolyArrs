@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Jellyseerr немесе Ombi сияқты қолданбаларды қосыңыз. Кім сұрай алатыны мен мақұлдаулар мына жерде:",
+	"settings.requestApps.whoLink": "Пайдаланушылар және қолжетімділік › Сұраулар",
+	"settings.requestApps.howTitle": "Қалай қосуға болады",
+	"settings.requestApps.how": "Сұрау қолданбасында HolyArrs-ты осы сервердің мекенжайы мен API кілті бар Sonarr немесе Radarr сервері ретінде қосыңыз. Сонда оның сұраулары HolyArrs-қа басқалар сияқты түседі.",
+	"settings.requestApps.keyLink": "API кілтін мына жерден алыңыз: API кілттері ›",
+	"settings.downloadApps.intro": "Жүктеу және индексатор қолданбалары бір рет, Жүктеулер бөлімінде бапталады.",
+	"settings.downloadApps.downloaders": "Жүктеушілер",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd және басқа жүктеу қолданбалары",
+	"settings.downloadApps.indexers": "Индексаторлар",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett және HolyArrs іздейтін сайттар"
 }

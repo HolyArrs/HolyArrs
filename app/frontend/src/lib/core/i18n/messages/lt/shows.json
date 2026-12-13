@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Nauji sezonai",
 	"shows.versions.newSeasonsGo": "Gauti trūkstamas serijas",
 	"shows.versions.newSeasonsSearching": "Ieškoma trūkstamų {name} serijų",
-	"shows.versions.newSeasonsNoFolder": "Pirmiausia pridėkite kitą serialų aplanką, į kurį HolyArrs gali rašyti (Nustatymai › Bibliotekos aplankai).",
+	"shows.versions.newSeasonsNoFolder": "Pirmiausia pridėkite kitą serialų aplanką, į kurį HolyArrs gali rašyti (Nustatymai › Aplankai).",
 	"shows.sheet.noSubs": "Subtitrų nėra",
 	"shows.sheet.default": "Numatyta",
 	"shows.sheet.noneSet": "{head} · nenustatyta",

@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} நலம்",
-	"settings.sourceDetail.source": "மூலம்",
-	"settings.sourceDetail.sources": "மூலங்கள்",
+	"settings.sourceDetail.source": "இண்டெக்சர்",
+	"settings.sourceDetail.sources": "இண்டெக்சர்கள்",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · முன்னுரிமை {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "இப்போது முயல்",
 	"settings.sourceDetail.glance": "ஒரே பார்வையில்",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "நாளுக்கான சராசரிப் பதில் நேரம்",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "சமீபத்திய அழைப்புகள்",
-	"settings.sourceDetail.noRecent": "இன்னும் அழைப்புகள் இல்லை. மூலங்கள் பக்கத்திலிருந்து சோதியுங்கள்.",
+	"settings.sourceDetail.noRecent": "இன்னும் அழைப்புகள் இல்லை. இண்டெக்சர்கள் இலிருந்து சோதிக்கவும்.",
 	"settings.sourceDetail.when": "எப்போது",
 	"settings.sourceDetail.what": "எது",
 	"settings.sourceDetail.result": "முடிவு",

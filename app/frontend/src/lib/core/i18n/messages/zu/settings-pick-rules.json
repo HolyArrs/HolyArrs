@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Zonke izinhlobo",
 	"settings.pickRules.removed": "U-{name} ususiwe",
-	"settings.pickRules.title": "Imithetho Yekhwalithi",
+	"settings.pickRules.title": "Imithetho yekhwalithi",
 	"settings.pickRules.add": "Engeza isethi yekhwalithi",
 	"settings.pickRules.yours": "Amasethi akho ekhwalithi",
 	"settings.pickRules.yoursDesc": "Ifolda yeLabhulali ngayinye inayo eyayo; isihloko singayeqa",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Yenza ikhophi",
 	"settings.pickRules.remove": "Susa",
 	"settings.pickRules.where": "Lapho ikhwalithi ikhethwa khona",
-	"settings.pickRules.whereFolders": "<a>Amafolda eLabhulali</a>: ifolda ngayinye inesethi yayo yekhwalithi, ethola zonke izihloko ezintsha lapho.",
-	"settings.pickRules.whereDefaults": "<a>Okuzenzakalelayo kwezihloko ezintsha</a>: imithetho ethola imuvi noma uhlelo olusha.",
-	"settings.pickRules.whereRequests": "<a>Izicelo</a>: imithetho ethola izicelo ezivunyiwe.",
+	"settings.pickRules.whereFolders": "<a>Amafolda</a>: ifolda ngayinye inesethi yayo yekhwalithi, ethola zonke izihloko ezintsha lapho.",
+	"settings.pickRules.whereDefaults": "<a>Okuzenzakalelayo kwezihloko ezintsha</a>: imithetho ethola ifilimu noma uhlelo olusha.",
+	"settings.pickRules.whereRequests": "<a>Izicelo</a>: imithetho ethola izicelo ezigunyaziwe.",
 	"settings.pickRules.whereLists": "<a>Uhlu lwangaphandle</a>: imithetho ethola izihloko ezivela ohlwini.",
 	"settings.pickRules.whereTitle": "Ikhasi lesihloko, lesihloko eso kuphela",
 	"settings.pickRules.hint": "Kopisha isethi esenziwe ngaphambili ukuze uqale eyakho",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Kufana no-{name}, kodwa hhayi nanoma iyiphi ye-albhamu zakhe.",
 	"settings.pickRules.check.noCopies": "Lesi sihloko asinawo amakhophi okwahlulelwa.",
 	"settings.pickRules.check.hasFile": "Linefayela",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Izinhlobo zemidiya",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Osayizi abazenzakalelayo",
 	"settings.pickRules.sizesDesc": "Ifayela elincane nelikhulu kunawo wonke ngohlobo; isethi yekhwalithi ingasebenzisa elayo",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Sebenzisa imikhawulo kasayizi",
+	"settings.pickRules.notYet": "Kuza enguqulweni ezayo. Akukalondolozwa."
 }

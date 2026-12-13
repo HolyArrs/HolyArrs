@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Mota guztiak",
 	"settings.pickRules.removed": "Kenduta: {name}",
-	"settings.pickRules.title": "Kalitatea",
+	"settings.pickRules.title": "Kalitate-arauak",
 	"settings.pickRules.add": "Gehitu kalitate-multzo bat",
 	"settings.pickRules.yours": "Zure kalitate-multzoak",
 	"settings.pickRules.yoursDesc": "Liburutegiko karpeta bakoitzak berea du; izenburu batek alda dezake",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Egin kopia bat",
 	"settings.pickRules.remove": "Kendu",
 	"settings.pickRules.where": "Kalitatea non aukeratzen den",
-	"settings.pickRules.whereFolders": "<a>Liburutegiko karpetak</a>: karpeta bakoitzak bere kalitate-multzoa du, eta bertako izenburu berri guztiek hartzen dute.",
-	"settings.pickRules.whereDefaults": "<a>Izenburu berrien lehenetsiak</a>: film edo telesail berri batek hartzen dituen arauak.",
-	"settings.pickRules.whereRequests": "<a>Eskaera-arauak</a>: onartutako eskaerek hartzen dituzten arauak.",
+	"settings.pickRules.whereFolders": "<a>Karpetak</a>: karpeta bakoitzak bere kalitate-multzoa du, eta bertako izenburu berri guztiek hartzen dute.",
+	"settings.pickRules.whereDefaults": "<a>Izenburu berrien lehenetsiak</a>: film edo telesail berri batek jasotzen dituen arauak.",
+	"settings.pickRules.whereRequests": "<a>Eskaerak</a>: onartutako eskaerek jasotzen dituzten arauak.",
 	"settings.pickRules.whereLists": "<a>Kanpoko zerrendak</a>: zerrenda bateko izenburuek hartzen dituzten arauak.",
 	"settings.pickRules.whereTitle": "Izenburu baten orria, izenburu horrentzat soilik",
 	"settings.pickRules.hint": "Kopiatu multzo prestatu bat zurea hasteko",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Bat dator: {name}, baina bere albumetako batekin ere ez.",
 	"settings.pickRules.check.noCopies": "Izenburu honek ez du epaitzeko kopiarik.",
 	"settings.pickRules.check.hasFile": "Fitxategia du",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Multimedia motak",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Tamaina lehenetsiak",
 	"settings.pickRules.sizesDesc": "Fitxategi txikiena eta handiena mota bakoitzeko; kalitate-multzo batek bereak erabil ditzake",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Erabili tamaina-mugak",
+	"settings.pickRules.notYet": "Geroagoko bertsio batean dator. Oraindik ez da gordetzen."
 }

@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "你的 Plex 服务器",
 	"settings.mediaServers.plexAddress": "要使用的地址",
 	"settings.mediaServers.plexRelay": "中继，较慢",
-	"settings.mediaServers.plexNotLinked": "在 设置 › 登录与安全 中关联你的 Plex 账户，即可从你的服务器中选择。",
+	"settings.mediaServers.plexNotLinked": "在 设置 › 登录 中关联你的 Plex 账户，即可从你的服务器中选择。",
 	"settings.mediaServers.plexUsesSignIn": "使用你的 Plex 登录，无需令牌。",
 	"settings.mediaServers.pluginLabel": "插件",
 	"settings.mediaServers.pluginPick": "选择插件",

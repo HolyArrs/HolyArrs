@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Voeg die gebruikersnaam en wagwoord by.",
 	"setup.folders": "Vouers",
 	"setup.downloader": "Aflaaier",
-	"setup.source": "Bron",
+	"setup.source": "Indekseerder",
 	"setup.alertsNeedKeyOne": "Kennisgewings: 1 het 'n sleutel nodig",
 	"setup.alertsNeedKey": "Kennisgewings: {n} het 'n sleutel nodig",
 	"setup.folderNoAccess": "HolyArrs kan nie hierdie vouer oopmaak nie. Kyk na sy toestemmings.",

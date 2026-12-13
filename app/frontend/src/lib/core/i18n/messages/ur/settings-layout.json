@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "پہلے دوبارہ سائن اِن کریں",
 	"settings.layout.confirmPasswordLabel": "اپنے پاس ورڈ کی تصدیق کریں",
 	"settings.layout.confirmPasswordDesc": "کلیدوں، پاس ورڈ، لوگوں اور بیک اپ کے لیے آپ کا پاس ورڈ چاہیے۔ 10 منٹ تک کارآمد۔",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "{name} پر واپس"
 }

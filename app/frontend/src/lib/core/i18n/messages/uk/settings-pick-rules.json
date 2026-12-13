@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Усі типи",
 	"settings.pickRules.removed": "{name} прибрано",
-	"settings.pickRules.title": "Якість",
+	"settings.pickRules.title": "Правила якості",
 	"settings.pickRules.add": "Додати набір якості",
 	"settings.pickRules.yours": "Твої набори якості",
 	"settings.pickRules.yoursDesc": "У кожної теки бібліотеки свій; тайтл може його перевизначити",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Зробити копію",
 	"settings.pickRules.remove": "Прибрати",
 	"settings.pickRules.where": "Де вибирається якість",
-	"settings.pickRules.whereFolders": "<a>Теки бібліотеки</a>: кожна тека має власний набір якості, який отримує кожен новий тайтл у ній.",
-	"settings.pickRules.whereDefaults": "<a>Типові для нових назв</a>: правила, які отримує новий фільм чи серіал.",
-	"settings.pickRules.whereRequests": "<a>Правила запитів</a>: правила, які отримують схвалені запити.",
+	"settings.pickRules.whereFolders": "<a>Теки</a>: кожна тека має власний набір якості, який отримує кожен новий тайтл у ній.",
+	"settings.pickRules.whereDefaults": "<a>Типові для нових назв</a>: правила для нового фільму чи серіалу.",
+	"settings.pickRules.whereRequests": "<a>Запити</a>: правила для схвалених запитів.",
 	"settings.pickRules.whereLists": "<a>Зовнішні списки</a>: правила, які отримують тайтли зі списку.",
 	"settings.pickRules.whereTitle": "Сторінка тайтла — лише для цього тайтла",
 	"settings.pickRules.hint": "Скопіюй готовий набір, щоб почати власний",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Відповідає: {name}, але жодному з його альбомів.",
 	"settings.pickRules.check.noCopies": "Цей тайтл не має копій для оцінки.",
 	"settings.pickRules.check.hasFile": "Є файл",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Типи медіа",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Типові розміри",
 	"settings.pickRules.sizesDesc": "Найменший і найбільший файл за типом; набір якості може мати власні",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Використовувати обмеження розміру",
+	"settings.pickRules.notYet": "З’явиться в наступній версії. Поки не зберігається."
 }

@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "{word} සේවාදායකයෙන් ඉවත් කළ නිසා මෙහි අක්‍රිය කළා",
 	"settings.users.delete": "මකන්න",
 	"settings.users.deleteName": "{name} මකන්න",
-	"settings.users.confirmDelete": "{name} මකන්නද? ඔවුන් සදහටම වරනු ලබන අතර ඔවුන්ගේ යතුරු ඉවත් වේ. ඔවුන්ගේ ඉල්ලීම් ඉවත් කළ පුද්ගලයෙකු ලෙස පෙන්වමින් රැඳේ.",
+	"settings.users.confirmDelete": "{name} මකන්නද? ඔවුන්ට තවදුරටත් පුරනය විය නොහැක. ඔවුන්ගේ ඉල්ලීම් පවතී. ඒ වෙනුවට කෙනෙකු විරාම කිරීමට, ඔවුන්ගේ ගිණුම අක්‍රිය කරන්න.",
 	"settings.users.deleteYes": "පුද්ගලයා මකන්න",
 	"settings.users.keep": "තබාගන්න",
 	"settings.users.deleted": "{name} මැකුවා",

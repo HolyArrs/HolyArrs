@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Введите имя пользователя и пароль.",
 	"setup.folders": "Папки",
 	"setup.downloader": "Загрузчик",
-	"setup.source": "Источник",
+	"setup.source": "Индексатор",
 	"setup.alertsNeedKeyOne": "Оповещения: 1 нужен ключ",
 	"setup.alertsNeedKey": "Оповещения: {n} нужен ключ",
 	"setup.folderNoAccess": "HolyArrs не может открыть эту папку. Проверьте её права доступа.",

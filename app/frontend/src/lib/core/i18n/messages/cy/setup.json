@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Ychwanegwch yr enw defnyddiwr a'r cyfrinair.",
 	"setup.folders": "Ffolderi",
 	"setup.downloader": "Lawrlwythwr",
-	"setup.source": "Ffynhonnell",
+	"setup.source": "Mynegeiwr",
 	"setup.alertsNeedKeyOne": "Rhybuddion: 1 angen allwedd",
 	"setup.alertsNeedKey": "Rhybuddion: {n} angen allwedd",
 	"setup.folderNoAccess": "Ni all HolyArrs agor y ffolder hwn. Gwiriwch ei ganiatâd.",

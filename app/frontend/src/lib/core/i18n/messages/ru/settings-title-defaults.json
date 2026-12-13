@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Настройки по умолчанию для фильмов и сериалов сохранены",
-	"settings.titleDefaults.title": "Фильмы и сериалы: по умолчанию",
-	"settings.titleDefaults.titleReadOnly": "Фильмы и сериалы: по умолчанию, только просмотр",
+	"settings.titleDefaults.saved": "Настройки фильмов и сериалов по умолчанию сохранены",
+	"settings.titleDefaults.title": "Фильмы и сериалы по умолчанию",
+	"settings.titleDefaults.titleReadOnly": "Фильмы и сериалы по умолчанию, только чтение",
 	"settings.titleDefaults.readOnly": "Чтобы это менять, нужно разрешение на настройки.",
 	"settings.titleDefaults.movies": "Фильмы",
 	"settings.titleDefaults.folder": "Папка Медиатеки",

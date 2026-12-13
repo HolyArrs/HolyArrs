@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Jellyseerr বা Ombi-র মতো অ্যাপ সংযোগ করুন। কে অনুরোধ করতে পারবে আর অনুমোদন আছে",
+	"settings.requestApps.whoLink": "ইউজার ও অ্যাক্সেস › অনুরোধ",
+	"settings.requestApps.howTitle": "কীভাবে একটি সংযোগ করবেন",
+	"settings.requestApps.how": "অনুরোধ অ্যাপে HolyArrs-কে এই সার্ভারের ঠিকানা আর একটি API কী দিয়ে Sonarr বা Radarr সার্ভার হিসেবে যোগ করুন। তারপর এর অনুরোধগুলো অন্য সবগুলোর মতোই HolyArrs-এ আসবে।",
+	"settings.requestApps.keyLink": "API কী-তে একটি API কী নিন ›",
+	"settings.downloadApps.intro": "ডাউনলোড আর ইনডেক্সার অ্যাপ একবারই সেট করা হয়, ডাউনলোড-এ।",
+	"settings.downloadApps.downloaders": "ডাউনলোডার",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd আর অন্য ডাউনলোড অ্যাপ",
+	"settings.downloadApps.indexers": "ইনডেক্সার",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett আর যে সাইটগুলো HolyArrs খোঁজে"
 }

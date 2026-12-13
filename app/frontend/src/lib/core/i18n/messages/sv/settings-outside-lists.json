@@ -35,7 +35,7 @@
 	"settings.outsideLists.laterHint": "Vad som händer med en säsong som kommer senare.",
 	"settings.outsideLists.hours": "Läs var",
 	"settings.outsideLists.hoursHint": "6 till 168 timmar. Sparar du läses den nu.",
-	"settings.outsideLists.keep": "Ladda ned automatiskt",
+	"settings.outsideLists.keep": "Ladda ner automatiskt",
 	"settings.outsideLists.keepShows": "Nya avsnitt av säsongerna som valts ovan laddas ned av sig själva.",
 	"settings.outsideLists.keepMovies": "Tillagda filmer eftersöks, och en bättre kopia senare.",
 	"settings.outsideLists.search": "Sök när den läggs till",

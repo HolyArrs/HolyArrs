@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Състояние на {name}",
-	"settings.sourceDetail.source": "Източник",
-	"settings.sourceDetail.sources": "Източници",
+	"settings.sourceDetail.source": "Индексатор",
+	"settings.sourceDetail.sources": "Индексатори",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · приоритет {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Опитай сега",
 	"settings.sourceDetail.glance": "Накратко",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Средно време за отговор по дни",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Последни заявки",
-	"settings.sourceDetail.noRecent": "Още няма заявки. Изпробвайте го от „Източници“.",
+	"settings.sourceDetail.noRecent": "Още няма извиквания. Тествайте го от Индексатори.",
 	"settings.sourceDetail.when": "Кога",
 	"settings.sourceDetail.what": "Какво",
 	"settings.sourceDetail.result": "Резултат",

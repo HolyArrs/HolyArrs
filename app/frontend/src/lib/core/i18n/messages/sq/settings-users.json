@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "U hoq në serverin {word}, prandaj u çaktivizua këtu",
 	"settings.users.delete": "Fshi",
 	"settings.users.deleteName": "Fshi {name}",
-	"settings.users.confirmDelete": "Ta fshish {name}? Del nga llogaria përgjithmonë dhe çelësat e tij hiqen. Kërkesat mbeten, të shfaqura si nga një person i hequr.",
+	"settings.users.confirmDelete": "Të fshihet {name}? Nuk do të mund të hyjë më. Kërkesat e tij mbeten. Për ta vënë dikë në pauzë, çaktivizoji llogarinë.",
 	"settings.users.deleteYes": "Fshi personin",
 	"settings.users.keep": "Mbaje",
 	"settings.users.deleted": "{name} u fshi",

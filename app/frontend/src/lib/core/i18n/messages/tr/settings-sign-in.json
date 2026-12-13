@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Bu ağı çocuklar kullanıyorsa bir Çocuk hesabı seçin. O kişi silinirse herkes yeniden giriş yapar.",
 	"settings.signIn.ownerLine": "Sahip · her şeyi değiştirebilir",
 	"settings.signIn.adminLine": "Yönetici · ayarları değiştirebilir",
-	"settings.signIn.memberLine": "Üye · içerik isteyebilir",
+	"settings.signIn.memberLine": "Üye · başlık isteyebilir",
 	"settings.signIn.homeNets": "Ev ağları",
 	"settings.signIn.homeNetsHint": "Satır başına bir tane, örn. 192.168.1.0/24. En fazla 32.",
 	"settings.signIn.linesFixOne": "1 satır düzeltilmeli",

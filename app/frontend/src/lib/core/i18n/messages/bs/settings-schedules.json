@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Sačuvaj",
 	"settings.schedules.cancel": "Otkaži",
 	"settings.schedules.stages": "Faze",
-	"settings.schedules.stagesNote": "Pauziraj ih ili ponovo pokreni u <a>Dijelovima</a>.",
+	"settings.schedules.stagesNote": "Pauziraj ih ili ponovo pokreni u <a>Funkcije</a>.",
 	"settings.schedules.allTime": "Cijelo vrijeme",
 	"settings.schedules.skip.nothing": "Nema se šta raditi",
 	"settings.schedules.skip.plexOff": "Isključeno: uključi {setting} u {page}",

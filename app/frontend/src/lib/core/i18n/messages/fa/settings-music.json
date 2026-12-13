@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "آدرس MusicBrainz",
 	"settings.music.optional": "(اختیاری)",
 	"settings.music.mbHint": "خالی یعنی musicbrainz.org؛ آینه‌ها هم کار می‌کنند",
-	"settings.music.cache": "نگه‌داشتن پاسخ‌ها به مدت",
+	"settings.music.cache": "نگه‌داشتن پاسخ‌ها در حافظه به مدت",
 	"settings.music.existing": "هنرمندانی که از قبل در کتابخانه هستند",
 	"settings.music.existingDesc": "تنظیمات بالا را به آن‌ها بدهید. آلبوم‌ها و ویرایش‌هایی که دستی انتخاب کرده‌اید همان‌طور می‌مانند.",
 	"settings.music.existingMonitor": "آلبوم‌هایی را که این اضافه می‌کند هم بخواه",

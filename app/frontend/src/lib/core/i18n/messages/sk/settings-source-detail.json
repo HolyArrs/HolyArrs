@@ -1,7 +1,7 @@
 {
 "settings.sourceDetail.pageTitle": "Stav zdroja {name}",
-"settings.sourceDetail.source": "Zdroj",
-"settings.sourceDetail.sources": "Zdroje",
+"settings.sourceDetail.source": "Indexer",
+"settings.sourceDetail.sources": "Indexery",
 "settings.sourceDetail.subtitle": "{format} · {protocol} · priorita {priority} · {uses}",
 "settings.sourceDetail.tryNow": "Skúsiť teraz",
 "settings.sourceDetail.glance": "Stručne",
@@ -29,7 +29,7 @@
 "settings.sourceDetail.timeLabel": "Priemerný čas odozvy za deň",
 "settings.sourceDetail.timeTitle": "{day}: {avg}",
 "settings.sourceDetail.recent": "Nedávne volania",
-"settings.sourceDetail.noRecent": "Zatiaľ žiadne volania. Otestujte ho v Zdrojoch.",
+"settings.sourceDetail.noRecent": "Zatiaľ žiadne volania. Otestujte ho v Indexery.",
 "settings.sourceDetail.when": "Kedy",
 "settings.sourceDetail.what": "Čo",
 "settings.sourceDetail.result": "Výsledok",

@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Αποθήκευση",
 	"settings.schedules.cancel": "Ακύρωση",
 	"settings.schedules.stages": "Στάδια",
-	"settings.schedules.stagesNote": "Κάντε παύση ή επανεκκίνηση στις <a>Ενότητες</a>.",
+	"settings.schedules.stagesNote": "Κάντε παύση ή επανεκκίνηση στις <a>Λειτουργίες</a>.",
 	"settings.schedules.allTime": "Συνεχώς",
 	"settings.schedules.skip.nothing": "Τίποτα για να γίνει",
 	"settings.schedules.skip.plexOff": "Ανενεργό: ενεργοποιήστε το {setting} στο {page}",

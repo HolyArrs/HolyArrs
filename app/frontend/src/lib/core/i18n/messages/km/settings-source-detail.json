@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "សុខភាព {name}",
-	"settings.sourceDetail.source": "ប្រភព",
-	"settings.sourceDetail.sources": "ប្រភព",
+	"settings.sourceDetail.source": "អ៊ីនដិចស័រ",
+	"settings.sourceDetail.sources": "អ៊ីនដិចស័រ",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · អាទិភាព {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "សាកឥឡូវ",
 	"settings.sourceDetail.glance": "មើលរហ័ស",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "ពេលឆ្លើយតបជាមធ្យមក្នុងមួយថ្ងៃ",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ការហៅថ្មីៗ",
-	"settings.sourceDetail.noRecent": "មិនទាន់មានការហៅទេ។ សាកល្បងវាពី ប្រភព។",
+	"settings.sourceDetail.noRecent": "មិនទាន់មានការហៅទេ។ សាកល្បងវាពី អ៊ីនដិចស័រ។",
 	"settings.sourceDetail.when": "ពេល",
 	"settings.sourceDetail.what": "អ្វី",
 	"settings.sourceDetail.result": "លទ្ធផល",

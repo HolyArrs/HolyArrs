@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainz చిరునామా",
 	"settings.music.optional": "(ఐచ్ఛికం)",
 	"settings.music.mbHint": "ఖాళీగా ఉంటే musicbrainz.org వాడుతుంది; మిర్రర్‌లు పనిచేస్తాయి",
-	"settings.music.cache": "సమాధానాలను ఇన్ని గంటలు కాష్ చేయండి",
+	"settings.music.cache": "జవాబులను cache చేసే కాలం",
 	"settings.music.existing": "ఇప్పటికే లైబ్రరీలో ఉన్న కళాకారులు",
 	"settings.music.existingDesc": "వారికి పై సెట్టింగ్‌లు ఇవ్వండి. మీరు చేతితో ఎంచుకున్న ఆల్బమ్‌లు, ప్రెస్సింగ్‌లు అలాగే ఉంటాయి.",
 	"settings.music.existingMonitor": "ఇది జోడించే ఆల్బమ్‌లు కూడా కావాలి",

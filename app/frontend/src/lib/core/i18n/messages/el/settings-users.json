@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Αφαιρέθηκε από τον διακομιστή {word}, γι’ αυτό απενεργοποιήθηκε εδώ",
 	"settings.users.delete": "Διαγραφή",
 	"settings.users.deleteName": "Διαγραφή {name}",
-	"settings.users.confirmDelete": "Διαγραφή του {name}; Αποσυνδέεται οριστικά και τα κλειδιά του αφαιρούνται. Τα αιτήματά του μένουν, ως αφαιρεμένο άτομο.",
+	"settings.users.confirmDelete": "Διαγραφή του {name}; Δεν θα μπορεί πια να συνδεθεί. Τα αιτήματά του μένουν. Για να βάλετε κάποιον σε παύση, απενεργοποιήστε τον λογαριασμό του.",
 	"settings.users.deleteYes": "Διαγραφή ατόμου",
 	"settings.users.keep": "Διατήρηση",
 	"settings.users.deleted": "Ο {name} διαγράφηκε",

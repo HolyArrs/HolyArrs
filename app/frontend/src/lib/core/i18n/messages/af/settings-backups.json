@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Net die eienaar kan dit aflaai; vra hulle.",
 	"settings.backups.fingerprint": "Sleutelvingerafdruk",
 	"settings.backups.downloadKit": "Laai sleutelstel af",
-	"settings.backups.restoreKey": "Om te herstel, hernoem dit na holyarrs.key en sit dit in die config-vouer"
+	"settings.backups.restoreKey": "Om te herstel, hernoem dit na holyarrs.key en plaas dit in die konfigurasiegids"
 }

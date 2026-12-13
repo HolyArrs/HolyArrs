@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Deine Dateien, Ordnerpfade oder Dateinamen.",
 	"settings.tmdb.never2": "Deine Bibliothek: welche Titel du hast, was heruntergeladen wird, dein Verlauf.",
 	"settings.tmdb.never3": "Konten: Benutzernamen, Passwörter, Anmeldesitzungen, wer was angefragt hat.",
-	"settings.tmdb.never4": "Schlüssel und Adressen deiner Downloader, Quellen, Medienserver und Listen.",
+	"settings.tmdb.never4": "Schlüssel und Adressen deiner Downloader, Indexer, Medienserver und Listen.",
 	"settings.tmdb.modeTitle": "Woher Details kommen",
 	"settings.tmdb.modeServer": "HolyArrs-Server",
 	"settings.tmdb.modeServerAbout": "Alles funktioniert. Abfragen laufen über unseren Server.",

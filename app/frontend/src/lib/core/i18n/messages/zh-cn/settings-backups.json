@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "只有所有者可以下载，请联系所有者。",
 	"settings.backups.fingerprint": "密钥指纹",
 	"settings.backups.downloadKit": "下载密钥包",
-	"settings.backups.restoreKey": "要恢复，请将其改名为 holyarrs.key 并放入 config 文件夹"
+	"settings.backups.restoreKey": "要恢复，请将其重命名为 holyarrs.key 并放入配置文件夹"
 }

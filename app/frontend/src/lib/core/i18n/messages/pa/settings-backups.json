@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "ਸਿਰਫ਼ ਮਾਲਕ ਇਸ ਨੂੰ ਡਾਊਨਲੋਡ ਕਰ ਸਕਦਾ ਹੈ; ਉਹਨਾਂ ਨੂੰ ਕਹੋ।",
 	"settings.backups.fingerprint": "ਕੁੰਜੀ ਫਿੰਗਰਪ੍ਰਿੰਟ",
 	"settings.backups.downloadKit": "ਕੁੰਜੀ ਕਿੱਟ ਡਾਊਨਲੋਡ ਕਰੋ",
-	"settings.backups.restoreKey": "ਬਹਾਲ ਕਰਨ ਲਈ, ਇਸ ਦਾ ਨਾਂ holyarrs.key ਰੱਖੋ ਅਤੇ config ਫ਼ੋਲਡਰ ਵਿੱਚ ਪਾਓ"
+	"settings.backups.restoreKey": "ਮੁੜ ਬਹਾਲ ਕਰਨ ਲਈ, ਇਸਦਾ ਨਾਮ holyarrs.key ਰੱਖੋ ਅਤੇ ਇਸਨੂੰ ਕੰਫਿਗ ਫੋਲਡਰ ਵਿੱਚ ਪਾਓ"
 }

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "הוסף את שם המשתמש והסיסמה.",
 	"setup.folders": "תיקיות",
 	"setup.downloader": "מוריד",
-	"setup.source": "מקור",
+	"setup.source": "אינדקסר",
 	"setup.alertsNeedKeyOne": "התראות: 1 צריכה מפתח",
 	"setup.alertsNeedKey": "התראות: {n} צריכות מפתח",
 	"setup.folderNoAccess": "HolyArrs לא יכול לפתוח את התיקייה הזו. בדקו את ההרשאות שלה.",

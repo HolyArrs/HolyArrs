@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "ഉടമയ്ക്ക് മാത്രമേ ഡൗൺലോഡ് ചെയ്യാനാകൂ; അവരോട് ചോദിക്കുക.",
 	"settings.backups.fingerprint": "Key fingerprint",
 	"settings.backups.downloadKit": "Key kit ഡൗൺലോഡ് ചെയ്യുക",
-	"settings.backups.restoreKey": "പുനഃസ്ഥാപിക്കാൻ, holyarrs.key എന്ന് പേര് മാറ്റി config ഫോൾഡറിൽ വെക്കുക"
+	"settings.backups.restoreKey": "പുനഃസ്ഥാപിക്കാൻ, ഇതിനെ holyarrs.key എന്ന് പുനർനാമകരണം ചെയ്ത് config ഫോൾഡറിൽ ഇടുക"
 }

@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Jellyseerr나 Ombi 같은 앱을 연결하세요. 요청 가능 대상과 승인은 다음에 있습니다",
+	"settings.requestApps.whoLink": "사용자 및 액세스 › 요청",
+	"settings.requestApps.howTitle": "연결 방법",
+	"settings.requestApps.how": "요청 앱에서 이 서버의 주소와 API 키로 HolyArrs를 Sonarr 또는 Radarr 서버로 추가하세요. 그러면 요청이 다른 요청처럼 HolyArrs에 들어옵니다.",
+	"settings.requestApps.keyLink": "API 키에서 API 키 받기 ›",
+	"settings.downloadApps.intro": "다운로드 및 인덱서 앱은 다운로드에서 한 번 설정합니다.",
+	"settings.downloadApps.downloaders": "다운로더",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd 및 기타 다운로드 앱",
+	"settings.downloadApps.indexers": "인덱서",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett 및 HolyArrs가 검색하는 사이트"
 }

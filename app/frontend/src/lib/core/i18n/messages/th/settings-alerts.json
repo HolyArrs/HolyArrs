@@ -58,7 +58,7 @@
 	"settings.alerts.security": "ความปลอดภัย",
 	"settings.alerts.secNone": "ไม่มี (เฉพาะเซิร์ฟเวอร์อีเมลในเครื่อง)",
 	"settings.alerts.fromAddress": "ที่อยู่ผู้ส่ง",
-	"settings.alerts.mailUser": "ชื่อผู้ใช้อีเมล",
+	"settings.alerts.mailUser": "ชื่อผู้ใช้เมล",
 	"settings.alerts.mailPass": "รหัสผ่านอีเมล",
 	"settings.alerts.staff": "ที่อยู่ของทีมงาน",
 	"settings.alerts.staffHint": "รับทราบคำขอใหม่ ผู้ขอจะได้รับอีเมลของตัวเอง",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "วางโทเคนบอต",
 	"settings.alerts.pasteApp": "วางโทเคนแอป",
 	"settings.alerts.finishTitle": "ตั้งค่าการแจ้งเตือนให้เสร็จ",
-	"settings.alerts.finishLead": "การแจ้งเตือนเหล่านี้ถูกนำเข้าแบบปิดอยู่ พิมพ์สิ่งที่แต่ละอันต้องใช้ ส่งข้อความทดสอบ แล้วเปิดใช้งาน",
+	"settings.alerts.finishLead": "การแจ้งเตือนเหล่านี้ถูกนำเข้าแบบปิดอยู่ กรอกสิ่งที่แต่ละรายการต้องการ ส่งทดสอบ แล้วเปิด",
 	"settings.alerts.turnOn": "เปิด",
 	"settings.alerts.turnedOn": "{name} เปิดอยู่",
 	"settings.alerts.emailLead": "เซิร์ฟเวอร์อีเมลที่ HolyArrs ใช้ส่งการแจ้งเตือนทางอีเมล",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "สำหรับทุกช่องทาง"
 }

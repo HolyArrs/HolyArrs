@@ -44,7 +44,7 @@
 	"settings.schedules.save": "સાચવો",
 	"settings.schedules.cancel": "રદ કરો",
 	"settings.schedules.stages": "સ્ટેજ",
-	"settings.schedules.stagesNote": "તેમને <a>ભાગો</a> માં થોભાવો કે ફરી શરૂ કરો.",
+	"settings.schedules.stagesNote": "તેમને <a>સુવિધાઓ</a> માં થોભાવો કે ફરી શરૂ કરો.",
 	"settings.schedules.allTime": "હંમેશા",
 	"settings.schedules.skip.nothing": "કરવાનું કંઈ નથી",
 	"settings.schedules.skip.plexOff": "બંધ: {page} માં {setting} ચાલુ કરો",

@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Naredi kopijo",
 	"settings.pickRules.remove": "Odstrani",
 	"settings.pickRules.where": "Kje se izbira kakovost",
-	"settings.pickRules.whereFolders": "<a>Mape knjižnice</a>: vsaka mapa ima svoj nabor kakovosti, ki ga dobi vsak nov naslov v njej.",
+	"settings.pickRules.whereFolders": "<a>Mape</a>: vsaka mapa ima svoj nabor kakovosti, ki ga dobi vsak nov naslov v njej.",
 	"settings.pickRules.whereDefaults": "<a>Privzeto za nove naslove</a>: pravila, ki jih dobi nov film ali serija.",
 	"settings.pickRules.whereRequests": "<a>Zahteve</a>: pravila, ki jih dobijo odobrene zahteve.",
 	"settings.pickRules.whereLists": "<a>Zunanji seznami</a>: pravila, ki jih dobijo naslovi s seznama.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Ujema se z {name}, a z nobenim njegovim albumom.",
 	"settings.pickRules.check.noCopies": "Ta naslov nima kopij za oceno.",
 	"settings.pickRules.check.hasFile": "Ima datoteko",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Vrste medijev",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Privzete velikosti",
 	"settings.pickRules.sizesDesc": "Najmanjša in največja datoteka po vrsti; nabor kakovosti ima lahko svoje",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Uporabi omejitve velikosti",
+	"settings.pickRules.notYet": "Prihaja v poznejši različici. Še se ne shrani."
 }

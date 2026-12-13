@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "MusicBrainzi aadress",
 	"settings.music.optional": "(valikuline)",
 	"settings.music.mbHint": "Tühjana kasutatakse musicbrainz.org; peeglid sobivad",
-	"settings.music.cache": "Vastuste vahemälu kestus",
+	"settings.music.cache": "Vahemälus hoia vastuseid",
 	"settings.music.existing": "Esitajad, kes on juba meediakogus",
 	"settings.music.existingDesc": "Anna neile ülaltoodud seaded. Albumid ja väljaanded, mille valisid käsitsi, jäävad nii, nagu need on.",
 	"settings.music.existingMonitor": "Soovi ka albumeid, mis sellega lisanduvad",

@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "Aanzetten",
 	"settings.alerts.turnedOn": "{name} staat aan",
 	"settings.alerts.emailLead": "De mailservers die HolyArrs gebruikt om meldingen per e-mail te sturen.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Voor elke plek"
 }

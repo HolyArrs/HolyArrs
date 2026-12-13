@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Os teus ficheiros, rutas de cartafoles ou nomes de ficheiro.",
 	"settings.tmdb.never2": "A túa biblioteca: que títulos tes, que se está a descargar, o teu historial.",
 	"settings.tmdb.never3": "Contas: nomes de usuario, contrasinais, sesións, quen pediu que.",
-	"settings.tmdb.never4": "Claves e enderezos dos teus Descargadores, Fontes, servidores multimedia e listas.",
+	"settings.tmdb.never4": "Claves e enderezos dos teus Descargadores, Indexadores, servidores multimedia e listas.",
 	"settings.tmdb.modeTitle": "De onde veñen os detalles",
 	"settings.tmdb.modeServer": "Servidor de HolyArrs",
 	"settings.tmdb.modeServerAbout": "Todo funciona. As consultas pasan polo noso servidor.",

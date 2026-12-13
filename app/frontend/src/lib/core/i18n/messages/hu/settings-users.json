@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Eltávolítva a(z) {word} szerverről, ezért itt kikapcsolva",
 	"settings.users.delete": "Törlés",
 	"settings.users.deleteName": "{name} törlése",
-	"settings.users.confirmDelete": "Törlöd: {name}? Végleg kijelentkezik, és a kulcsai törlődnek. A kérései megmaradnak, eltávolított személyként.",
+	"settings.users.confirmDelete": "Törli ezt: {name}? Többé nem tud bejelentkezni. A kérései megmaradnak. Ha inkább szüneteltetné, kapcsolja ki a fiókját.",
 	"settings.users.deleteYes": "Személy törlése",
 	"settings.users.keep": "Megtartás",
 	"settings.users.deleted": "{name} törölve",

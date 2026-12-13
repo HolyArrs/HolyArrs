@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Kies 'n Kind-rekening as kinders hierdie netwerk gebruik. As daardie persoon verwyder word, meld almal weer aan.",
 	"settings.signIn.ownerLine": "Eienaar · kan alles verander",
 	"settings.signIn.adminLine": "Admin · kan instellings verander",
-	"settings.signIn.memberLine": "Lid · kan titels aanvra",
+	"settings.signIn.memberLine": "Lid · kan titels versoek",
 	"settings.signIn.homeNets": "Tuisnetwerke",
 	"settings.signIn.homeNetsHint": "Een per reël, soos 192.168.1.0/24. Tot 32.",
 	"settings.signIn.linesFixOne": "1 reël moet reggestel word",

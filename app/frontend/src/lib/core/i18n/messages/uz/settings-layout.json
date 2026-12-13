@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Avval qayta kiring",
 	"settings.layout.confirmPasswordLabel": "Parolingizni tasdiqlang",
 	"settings.layout.confirmPasswordDesc": "Kalitlar, parollar, odamlar va zaxira nusxalar uchun parolingiz kerak. 10 daqiqa amal qiladi.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "{name} ga qaytish"
 }

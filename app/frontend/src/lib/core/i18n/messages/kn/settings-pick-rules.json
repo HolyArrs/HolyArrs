@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "ಎಲ್ಲ ಬಗೆ",
 	"settings.pickRules.removed": "{name} ತೆಗೆಯಲಾಗಿದೆ",
-	"settings.pickRules.title": "ಗುಣಮಟ್ಟ",
+	"settings.pickRules.title": "ಗುಣಮಟ್ಟ ನಿಯಮಗಳು",
 	"settings.pickRules.add": "ಗುಣಮಟ್ಟ ಸೆಟ್ ಸೇರಿಸಿ",
 	"settings.pickRules.yours": "ನಿಮ್ಮ ಗುಣಮಟ್ಟ ಸೆಟ್‌ಗಳು",
 	"settings.pickRules.yoursDesc": "ಪ್ರತಿ ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್‌ಗೆ ತನ್ನದೇ ಇದೆ; ಶೀರ್ಷಿಕೆ ಅದನ್ನು ಮೀರಬಹುದು",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "ಪ್ರತಿ ಮಾಡಿ",
 	"settings.pickRules.remove": "ತೆಗೆಯಿರಿ",
 	"settings.pickRules.where": "ಗುಣಮಟ್ಟ ಎಲ್ಲಿ ಆರಿಸಲಾಗುತ್ತದೆ",
-	"settings.pickRules.whereFolders": "<a>ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್‌ಗಳು</a>: ಪ್ರತಿ ಫೋಲ್ಡರ್‌ಗೆ ತನ್ನದೇ ಗುಣಮಟ್ಟ ಸೆಟ್ ಇದೆ, ಅಲ್ಲಿನ ಪ್ರತಿ ಹೊಸ ಶೀರ್ಷಿಕೆಗೂ ಅದೇ ಸಿಗುತ್ತದೆ.",
-	"settings.pickRules.whereDefaults": "<a>ಹೊಸ ಶೀರ್ಷಿಕೆಗಳ ಡೀಫಾಲ್ಟ್‌ಗಳು</a>: ಹೊಸ ಸಿನಿಮಾ ಅಥವಾ ಶೋಗೆ ಸಿಗುವ ನಿಯಮಗಳು.",
-	"settings.pickRules.whereRequests": "<a>ವಿನಂತಿಗಳು</a>: ಅನುಮೋದಿತ ವಿನಂತಿಗಳಿಗೆ ಸಿಗುವ ನಿಯಮಗಳು.",
+	"settings.pickRules.whereFolders": "<a>ಫೋಲ್ಡರ್‌ಗಳು</a>: ಪ್ರತಿ ಫೋಲ್ಡರ್‌ಗೆ ತನ್ನದೇ ಗುಣಮಟ್ಟ ಸೆಟ್ ಇದೆ, ಅಲ್ಲಿನ ಪ್ರತಿ ಹೊಸ ಶೀರ್ಷಿಕೆಗೂ ಅದೇ ಸಿಗುತ್ತದೆ.",
+	"settings.pickRules.whereDefaults": "<a>ಹೊಸ ಶೀರ್ಷಿಕೆಗಳ ಡೀಫಾಲ್ಟ್‌ಗಳು</a>: ಹೊಸ ಚಲನಚಿತ್ರ ಅಥವಾ ಶೋ ಪಡೆಯುವ ನಿಯಮಗಳು.",
+	"settings.pickRules.whereRequests": "<a>ವಿನಂತಿಗಳು</a>: ಅನುಮೋದಿತ ವಿನಂತಿಗಳು ಪಡೆಯುವ ನಿಯಮಗಳು.",
 	"settings.pickRules.whereLists": "<a>ಹೊರಗಿನ ಪಟ್ಟಿಗಳು</a>: ಪಟ್ಟಿಯಿಂದ ಬರುವ ಶೀರ್ಷಿಕೆಗಳಿಗೆ ಸಿಗುವ ನಿಯಮಗಳು.",
 	"settings.pickRules.whereTitle": "ಶೀರ್ಷಿಕೆಯ ಪುಟ, ಆ ಶೀರ್ಷಿಕೆಗೆ ಮಾತ್ರ",
 	"settings.pickRules.hint": "ನಿಮ್ಮದೇ ಪ್ರಾರಂಭಿಸಲು ಸಿದ್ಧ ಸೆಟ್‌ನ ಪ್ರತಿ ಮಾಡಿ",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} ಗೆ ಹೊಂದುತ್ತದೆ, ಆದರೆ ಅದರ ಯಾವ ಆಲ್ಬಂಗೂ ಅಲ್ಲ.",
 	"settings.pickRules.check.noCopies": "ಈ ಶೀರ್ಷಿಕೆಗೆ ನಿರ್ಣಯಿಸಲು ಪ್ರತಿಗಳಿಲ್ಲ.",
 	"settings.pickRules.check.hasFile": "ಫೈಲ್ ಇದೆ",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "ಮೀಡಿಯಾ ಪ್ರಕಾರಗಳು",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "ಡೀಫಾಲ್ಟ್ ಗಾತ್ರಗಳು",
 	"settings.pickRules.sizesDesc": "ಪ್ರತಿ ಪ್ರಕಾರಕ್ಕೆ ಅತಿ ಚಿಕ್ಕ ಮತ್ತು ಅತಿ ದೊಡ್ಡ ಫೈಲ್; ಗುಣಮಟ್ಟದ ಸೆಟ್ ತನ್ನದೇ ಬಳಸಬಹುದು",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "ಗಾತ್ರ ಮಿತಿಗಳನ್ನು ಬಳಸಿ",
+	"settings.pickRules.notYet": "ಮುಂದಿನ ಆವೃತ್ತಿಯಲ್ಲಿ ಬರಲಿದೆ. ಇನ್ನೂ ಉಳಿಸಲಾಗುವುದಿಲ್ಲ."
 }

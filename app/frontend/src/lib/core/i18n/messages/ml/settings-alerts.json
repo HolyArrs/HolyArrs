@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} നീക്കം ചെയ്യണോ?",
 	"settings.alerts.removeFailed": "അലേർട്ട് നീക്കം ചെയ്യാനായില്ല",
 	"settings.alerts.title": "അലേർട്ടുകൾ",
-	"settings.alerts.add": "ഒരു അലേർട്ട് ചേർക്കുക",
+	"settings.alerts.add": "അലേർട്ട് ചേർക്കുക",
 	"settings.alerts.lead": "എല്ലാവർക്കും ഈ സന്ദേശങ്ങൾ HolyArrs-നുള്ളിൽ, അവരുടെ അഭ്യർത്ഥനകൾ പേജിലും ലഭിക്കും. ഇമെയിലിനും Discord-നും, ഓരോരുത്തരും എന്റെ അക്കൗണ്ട് എന്നതിൽ അവരുടെ വിലാസമോ Discord user ID-യോ ചേർക്കുക.",
 	"settings.alerts.change": "{name} മാറ്റുക",
 	"settings.alerts.name": "പേര്",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "bot token പേസ്റ്റ് ചെയ്യുക",
 	"settings.alerts.pasteApp": "app token പേസ്റ്റ് ചെയ്യുക",
 	"settings.alerts.finishTitle": "അലേർട്ടുകൾ പൂർത്തിയാക്കുക",
-	"settings.alerts.finishLead": "ഈ അലേർട്ടുകൾ ഓഫ് ആയി ഇംപോർട്ട് ചെയ്തു. ഓരോന്നിനും വേണ്ടത് ടൈപ്പ് ചെയ്ത്, ടെസ്റ്റ് അയച്ച്, ഓണാക്കുക.",
+	"settings.alerts.finishLead": "ഈ അലേർട്ടുകൾ ഓഫ് ചെയ്ത നിലയിൽ ഇമ്പോർട്ട് ചെയ്തു. ഓരോന്നിനും വേണ്ടത് ടൈപ്പ് ചെയ്യുക, ടെസ്റ്റ് അയയ്ക്കുക, തുടർന്ന് ഓണാക്കുക.",
 	"settings.alerts.turnOn": "ഓണാക്കുക",
 	"settings.alerts.turnedOn": "{name} ഓൺ ആണ്",
 	"settings.alerts.emailLead": "ഇമെയിൽ വഴി അലേർട്ടുകൾ അയയ്ക്കാൻ HolyArrs ഉപയോഗിക്കുന്ന മെയിൽ സെർവറുകൾ.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "എല്ലാ ഇടത്തിനും"
 }

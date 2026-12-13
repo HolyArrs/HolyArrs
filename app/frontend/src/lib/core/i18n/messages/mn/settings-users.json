@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "{word} сервер дээр устгагдсан тул энд унтраалаа",
 	"settings.users.delete": "Устгах",
 	"settings.users.deleteName": "{name}-г устгах",
-	"settings.users.confirmDelete": "{name}-г устгах уу? Бүрмөсөн гарч, түлхүүрүүд нь устна. Хүсэлтүүд нь үлдэж, устгагдсан хүн гэж харагдана.",
+	"settings.users.confirmDelete": "{name}-г устгах уу? Тэр дахин нэвтэрч чадахгүй. Хүсэлтүүд нь үлдэнэ. Оронд нь түр зогсоох бол бүртгэлийг нь унтраана уу.",
 	"settings.users.deleteYes": "Хүнийг устгах",
 	"settings.users.keep": "Үлдээх",
 	"settings.users.deleted": "{name} устгагдлаа",

@@ -106,7 +106,7 @@
 "settings.signIn.whoHint": "子どもがこのネットワークを使うならキッズアカウントを選んでください。その人が削除されると、全員またサインインします。",
 "settings.signIn.ownerLine": "オーナー · すべて変更可",
 "settings.signIn.adminLine": "管理者 · 設定を変更可",
-"settings.signIn.memberLine": "メンバー · タイトルをリクエスト可",
+"settings.signIn.memberLine": "メンバー · 作品をリクエスト可",
 "settings.signIn.homeNets": "ホームネットワーク",
 "settings.signIn.homeNetsHint": "1 行に 1 つ、例: 192.168.1.0/24。最大 32。",
 "settings.signIn.linesFixOne": "1 行を直す必要があります",

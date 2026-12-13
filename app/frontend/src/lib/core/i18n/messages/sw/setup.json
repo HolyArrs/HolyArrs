@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Ongeza jina la mtumiaji na nenosiri.",
 	"setup.folders": "Folda",
 	"setup.downloader": "Kipakuzi",
-	"setup.source": "Chanzo",
+	"setup.source": "Indeksa",
 	"setup.alertsNeedKeyOne": "Arifa: 1 inahitaji ufunguo",
 	"setup.alertsNeedKey": "Arifa: {n} zinahitaji ufunguo",
 	"setup.folderNoAccess": "HolyArrs haiwezi kufungua folda hii. Angalia ruhusa zake.",

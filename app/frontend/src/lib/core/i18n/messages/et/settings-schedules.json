@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Salvesta",
 	"settings.schedules.cancel": "Tühista",
 	"settings.schedules.stages": "Etapid",
-	"settings.schedules.stagesNote": "Peata või taaskäivita need <a>Moodulites</a>.",
+	"settings.schedules.stagesNote": "Peata või taaskäivita need <a>Funktsioonid</a>.",
 	"settings.schedules.allTime": "Kogu aeg",
 	"settings.schedules.skip.nothing": "Pole midagi teha",
 	"settings.schedules.skip.plexOff": "Väljas: lülita {setting} sisse lehel {page}",

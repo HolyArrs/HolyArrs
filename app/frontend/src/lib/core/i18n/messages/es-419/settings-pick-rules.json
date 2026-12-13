@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Todos los tipos",
 	"settings.pickRules.removed": "{name} eliminado",
-	"settings.pickRules.title": "Calidad",
+	"settings.pickRules.title": "Reglas de calidad",
 	"settings.pickRules.add": "Agregar un conjunto de calidad",
 	"settings.pickRules.yours": "Tus conjuntos de calidad",
 	"settings.pickRules.yoursDesc": "Cada carpeta de la Biblioteca tiene el suyo; un título puede cambiarlo",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Hacer una copia",
 	"settings.pickRules.remove": "Eliminar",
 	"settings.pickRules.where": "Dónde se elige la calidad",
-	"settings.pickRules.whereFolders": "<a>Carpetas de la Biblioteca</a>: cada carpeta tiene su propio conjunto de calidad, que recibe todo título nuevo de ella.",
+	"settings.pickRules.whereFolders": "<a>Carpetas</a>: cada carpeta tiene su propio conjunto de calidad, que recibe todo título nuevo de ella.",
 	"settings.pickRules.whereDefaults": "<a>Valores para títulos nuevos</a>: las reglas que recibe una película o serie nueva.",
-	"settings.pickRules.whereRequests": "<a>Reglas de solicitudes</a>: las reglas que reciben las solicitudes aprobadas.",
+	"settings.pickRules.whereRequests": "<a>Solicitudes</a>: las reglas que reciben las solicitudes aprobadas.",
 	"settings.pickRules.whereLists": "<a>Listas externas</a>: las reglas que reciben los títulos de una lista.",
 	"settings.pickRules.whereTitle": "La página de un título, solo para ese título",
 	"settings.pickRules.hint": "Copia un conjunto predefinido para crear el tuyo",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Coincide con {name}, pero con ninguno de sus álbumes.",
 	"settings.pickRules.check.noCopies": "Este título no tiene copias que juzgar.",
 	"settings.pickRules.check.hasFile": "Tiene un archivo",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Tipos de medios",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Tamaños por defecto",
 	"settings.pickRules.sizesDesc": "Archivo más pequeño y más grande por tipo; un conjunto de calidad puede usar los suyos",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Usar límites de tamaño",
+	"settings.pickRules.notYet": "Llegará en una versión posterior. Aún no se guarda."
 }

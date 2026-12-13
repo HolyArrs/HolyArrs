@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Eemaldatud {word} serverist, seega siin välja lülitatud",
 	"settings.users.delete": "Kustuta",
 	"settings.users.deleteName": "Kustuta {name}",
-	"settings.users.confirmDelete": "Kas kustutada {name}? Ta logitakse jäädavalt välja ja tema võtmed kaovad. Tema soovid jäävad, eemaldatud isikuna.",
+	"settings.users.confirmDelete": "Kas kustutada {name}? Ta ei saa enam sisse logida. Tema taotlused jäävad alles. Kellegi peatamiseks lülita selle asemel tema konto välja.",
 	"settings.users.deleteYes": "Kustuta isik",
 	"settings.users.keep": "Jäta alles",
 	"settings.users.deleted": "{name} kustutatud",

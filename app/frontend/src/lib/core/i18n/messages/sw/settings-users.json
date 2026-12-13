@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "Imeondolewa kwenye seva ya {word}, kwa hivyo imezimwa hapa",
 	"settings.users.delete": "Futa",
 	"settings.users.deleteName": "Futa {name}",
-	"settings.users.confirmDelete": "Futa {name}? Ataondolewa kabisa na funguo zake zitaondoka. Maombi yake yanabaki, yakionyeshwa kama mtu aliyeondolewa.",
+	"settings.users.confirmDelete": "Futa {name}? Hataweza kuingia tena. Maombi yake yanabaki. Ili kumsitisha mtu badala yake, zima akaunti yake.",
 	"settings.users.deleteYes": "Futa mtu",
 	"settings.users.keep": "Weka",
 	"settings.users.deleted": "{name} amefutwa",

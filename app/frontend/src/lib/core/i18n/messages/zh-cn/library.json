@@ -388,7 +388,7 @@
 	"library.stats.value.unsupported": "来自文件名",
 	"library.stats.value.unsupportedHint": "HolyArrs 无法读取这种文件类型的内部信息(例如 WMV 或 FLV),因此改用文件名。文件本身没有问题,仍可播放。",
 	"library.stats.offTitle": "观看记录已关闭",
-	"library.stats.offText": "所有者可在 设置 › 媒体服务器 中开启。",
+	"library.stats.offText": "所有者可以在 设置 › 媒体服务器 中开启它。",
 	"library.stats.offOwner": "在 设置 › 媒体服务器 中开启“读取观看记录”。",
 	"library.stats.openMediaServers": "打开媒体服务器",
 	"library.stats.firstTitle": "观看记录已开启",

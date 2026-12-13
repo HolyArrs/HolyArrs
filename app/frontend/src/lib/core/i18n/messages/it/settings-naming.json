@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "Mette la cartella di ogni film in una cartella del suo primo genere, come Drama/Heat (1995). I nuovi film e le rinomine lo seguono.",
 	"settings.naming.groupFlatNote": "I film in una cartella che li tiene come file non vengono mai raggruppati.",
 	"settings.naming.groupByLetter": "Raggruppa per iniziale",
-	"settings.naming.groupByLetterHint": "Mette la cartella di ogni film in una cartella con la sua iniziale, come H/Heat (1995). I nuovi film e le rinomine la seguono.",
+	"settings.naming.groupByLetterHint": "Mette la cartella di ogni film e serie in una cartella con la sua iniziale, come H/Heat (1995). I nuovi titoli e le rinomine la seguono.",
 	"settings.naming.keepArticles": "Mantieni The, A e An nella lettera",
 	"settings.naming.keepArticlesHint": "Usa la prima lettera del nome come scritta: T per The Matrix, non M. Per film e serie. Le cartelle già create si spostano solo con la rinomina.",
 	"settings.naming.showGroupByLetterHint": "Mette la cartella di ogni nuova serie in una cartella con la sua iniziale, come O/The Office (2005).",

@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "Wala pang library",
+	"settings.cleanup.noLibrariesText": "Magdagdag muna ng library, saka mag-set ng rule kung ano ang lilinisin.",
+	"settings.cleanup.addLibrary": "Magdagdag ng library"
 }

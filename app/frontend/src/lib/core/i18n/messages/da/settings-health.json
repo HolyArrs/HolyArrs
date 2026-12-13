@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} dage",
 	"settings.health.lowSpace": "Advar, når ledig plads er under",
 	"settings.health.lowSpaceHint": "Tjekkes på hver mappes disk",
-	"settings.health.minutes": "Tjek hvert",
+	"settings.health.minutes": "Tjek hver",
 	"settings.health.guard": "Underret efter så mange kørsler i træk",
 	"settings.health.guardHint": "Forhindrer, at enkeltstående udsving giver underretninger",
 	"settings.health.feed": "Udgivelsesfeed",

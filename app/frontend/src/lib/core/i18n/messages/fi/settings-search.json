@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Nimikkeille, jotka ovat alle Riittävän hyvän",
 	"settings.search.episodes": "Hae myös puuttuvia jaksoja",
 	"settings.search.episodesHint": "Esitetyt jaksot; koko kausi, kun useita puuttuu",
-	"settings.search.feedMinutes": "Tarkista lähteiden syötteet joka",
+	"settings.search.feedMinutes": "Tarkista indeksoijien syötteet joka",
 	"settings.search.feedMinutesHint": "10–120; 0 poistaa käytöstä",
 	"settings.search.early": "Etuajassa ja väärennetyt julkaisut",
 	"settings.search.earlyDesc": "Hylätään ennen latausta",

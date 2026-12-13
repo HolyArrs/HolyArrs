@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Zadejte uživatelské jméno a heslo.",
 	"setup.folders": "Složky",
 	"setup.downloader": "Stahovač",
-	"setup.source": "Zdroj",
+	"setup.source": "Indexer",
 	"setup.alertsNeedKeyOne": "Upozornění: 1 potřebuje klíč",
 	"setup.alertsNeedKey": "Upozornění: {n} potřebují klíč",
 	"setup.folderNoAccess": "HolyArrs nemůže otevřít tuto složku. Zkontrolujte její oprávnění.",

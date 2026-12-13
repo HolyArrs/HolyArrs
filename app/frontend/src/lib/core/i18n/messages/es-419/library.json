@@ -389,7 +389,7 @@
 	"library.stats.value.unsupportedHint": "HolyArrs no puede leer el interior de este tipo de archivo (por ejemplo WMV o FLV), así que usa el nombre del archivo. El archivo está bien y se reproduce.",
 	"library.stats.offTitle": "El historial está apagado",
 	"library.stats.offText": "El propietario puede activarlo en Configuración › Servidores multimedia.",
-	"library.stats.offOwner": "Activa «Leer historial» en Configuración › Servidores multimedia.",
+	"library.stats.offOwner": "Activa Leer historial de visionado en Configuración › Servidores multimedia.",
 	"library.stats.openMediaServers": "Abrir servidores multimedia",
 	"library.stats.firstTitle": "El historial está activado",
 	"library.stats.firstText": "La primera lectura llega en menos de 30 minutos.",

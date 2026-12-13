@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bot token'ını yapıştırın",
 	"settings.alerts.pasteApp": "Uygulama token'ını yapıştırın",
 	"settings.alerts.finishTitle": "Uyarılarınızı tamamlayın",
-	"settings.alerts.finishLead": "Bu uyarılar kapalı olarak içe aktarıldı. Her birinin ihtiyacını yazın, deneme gönderin, sonra açın.",
+	"settings.alerts.finishLead": "Bu uyarılar kapalı olarak içe aktarıldı. Her birinin gerektirdiğini yazın, bir test gönderin, sonra açın.",
 	"settings.alerts.turnOn": "Aç",
 	"settings.alerts.turnedOn": "{name} açık",
 	"settings.alerts.emailLead": "HolyArrs'ın uyarıları e-postayla göndermek için kullandığı posta sunucuları.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Her yer için"
 }

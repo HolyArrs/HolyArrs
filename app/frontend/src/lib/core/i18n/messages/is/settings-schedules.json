@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Vista",
 	"settings.schedules.cancel": "Hætta við",
 	"settings.schedules.stages": "Þrep",
-	"settings.schedules.stagesNote": "Settu í bið eða endurræstu í <a>Hlutum</a>.",
+	"settings.schedules.stagesNote": "Settu í bið eða endurræstu í <a>Eiginleikar</a>.",
 	"settings.schedules.allTime": "Alltaf",
 	"settings.schedules.skip.nothing": "Ekkert að gera",
 	"settings.schedules.skip.plexOff": "Slökkt: kveiktu á {setting} í {page}",

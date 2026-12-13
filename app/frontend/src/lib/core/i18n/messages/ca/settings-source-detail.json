@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Estat de {name}",
-	"settings.sourceDetail.source": "Font",
-	"settings.sourceDetail.sources": "Fonts",
+	"settings.sourceDetail.source": "Indexador",
+	"settings.sourceDetail.sources": "Indexadors",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritat {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Prova ara",
 	"settings.sourceDetail.glance": "D'un cop d'ull",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Temps de resposta mitjà per dia",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Crides recents",
-	"settings.sourceDetail.noRecent": "Encara cap crida. Prova-ho des de Fonts.",
+	"settings.sourceDetail.noRecent": "Encara no hi ha crides. Prova-ho des d'Indexadors.",
 	"settings.sourceDetail.when": "Quan",
 	"settings.sourceDetail.what": "Què",
 	"settings.sourceDetail.result": "Resultat",

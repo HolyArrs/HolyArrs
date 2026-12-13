@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "Retiré sur le serveur {word}, donc désactivé ici",
 	"settings.users.delete": "Supprimer",
 	"settings.users.deleteName": "Supprimer {name}",
-	"settings.users.confirmDelete": "Supprimer {name}? Cette personne est déconnectée pour de bon et ses clés disparaissent. Ses demandes restent, affichées comme d'une personne retirée.",
+	"settings.users.confirmDelete": "Supprimer {name} ? Cette personne ne peut plus se connecter. Ses demandes restent. Pour mettre quelqu'un en pause, désactivez plutôt son compte.",
 	"settings.users.deleteYes": "Supprimer la personne",
 	"settings.users.keep": "Garder",
 	"settings.users.deleted": "{name} supprimé",

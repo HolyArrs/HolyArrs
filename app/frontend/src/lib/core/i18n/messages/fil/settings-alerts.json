@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Alisin ang {name}?",
 	"settings.alerts.removeFailed": "Hindi naalis ang Alerto",
 	"settings.alerts.title": "Mga Alerto",
-	"settings.alerts.add": "Magdagdag ng Alerto",
+	"settings.alerts.add": "Magdagdag ng Alert",
 	"settings.alerts.lead": "Natatanggap din ng lahat ang mga mensaheng ito sa loob ng HolyArrs, sa pahina nilang Mga Request. Para sa email at Discord, idinadagdag ng bawat tao ang address o Discord user ID niya sa Ang account ko.",
 	"settings.alerts.change": "Baguhin ang {name}",
 	"settings.alerts.name": "Pangalan",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "I-paste ang bot token",
 	"settings.alerts.pasteApp": "I-paste ang app token",
 	"settings.alerts.finishTitle": "Tapusin ang iyong mga Alerto",
-	"settings.alerts.finishLead": "Na-import nang naka-off ang mga Alertong ito. I-type ang kailangan ng bawat isa, magpadala ng test, saka i-on.",
+	"settings.alerts.finishLead": "Na-import nang naka-off ang mga Alert na ito. I-type ang kailangan ng bawat isa, magpadala ng test, saka i-on.",
 	"settings.alerts.turnOn": "I-on",
 	"settings.alerts.turnedOn": "Naka-on ang {name}",
 	"settings.alerts.emailLead": "Ang mga mail server na ginagamit ng HolyArrs para magpadala ng mga Alerto sa email.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Para sa bawat lugar"
 }

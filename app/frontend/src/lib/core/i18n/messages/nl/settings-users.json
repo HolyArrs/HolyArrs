@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Verwijderd op de {word}-server, dus hier uitgezet",
 	"settings.users.delete": "Verwijderen",
 	"settings.users.deleteName": "{name} verwijderen",
-	"settings.users.confirmDelete": "{name} verwijderen? Diegene wordt voorgoed afgemeld en de sleutels verdwijnen. Verzoeken blijven, getoond als verwijderde persoon.",
+	"settings.users.confirmDelete": "{name} verwijderen? Diegene kan niet meer aanmelden. Aanvragen blijven. Om iemand liever te pauzeren, zet je het account uit.",
 	"settings.users.deleteYes": "Persoon verwijderen",
 	"settings.users.keep": "Houden",
 	"settings.users.deleted": "{name} verwijderd",

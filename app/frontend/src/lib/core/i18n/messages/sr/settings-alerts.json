@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Безбедност",
 	"settings.alerts.secNone": "Без (само локални сервер е-поште)",
 	"settings.alerts.fromAddress": "Адреса пошиљаоца",
-	"settings.alerts.mailUser": "Корисничко име за пошту",
+	"settings.alerts.mailUser": "Корисничко име поште",
 	"settings.alerts.mailPass": "Лозинка за пошту",
 	"settings.alerts.staff": "Адресе особља",
 	"settings.alerts.staffHint": "Сазнају за нове захтеве. Подносиоци добијају своју е-пошту.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Налепите токен бота",
 	"settings.alerts.pasteApp": "Налепите токен апликације",
 	"settings.alerts.finishTitle": "Довршите своја обавештења",
-	"settings.alerts.finishLead": "Ова обавештења су увезена искључена. Унесите шта сваком треба, пошаљите тест, па га укључите.",
+	"settings.alerts.finishLead": "Ова обавештења су увезена искључена. Унеси шта је сваком потребно, пошаљи тест, па укључи.",
 	"settings.alerts.turnOn": "Укључи",
 	"settings.alerts.turnedOn": "{name} је укључено",
 	"settings.alerts.emailLead": "Сервери за пошту које HolyArrs користи за слање обавештења е-поштом.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "За свако место"
 }

@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "تم حفظ الإعدادات الافتراضية للأفلام والمسلسلات",
-	"settings.titleDefaults.title": "الإعدادات الافتراضية للأفلام والمسلسلات",
-	"settings.titleDefaults.titleReadOnly": "الإعدادات الافتراضية للأفلام والمسلسلات، للعرض فقط",
+	"settings.titleDefaults.saved": "حُفظت افتراضيات الأفلام والمسلسلات",
+	"settings.titleDefaults.title": "افتراضيات الأفلام والمسلسلات",
+	"settings.titleDefaults.titleReadOnly": "افتراضيات الأفلام والمسلسلات، للقراءة فقط",
 	"settings.titleDefaults.readOnly": "تغيير هذه الإعدادات يحتاج إلى صلاحية الإعدادات.",
 	"settings.titleDefaults.movies": "أفلام",
 	"settings.titleDefaults.folder": "مجلد المكتبة",

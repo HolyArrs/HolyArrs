@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Todos os tipos",
 	"settings.pickRules.removed": "{name} quitado",
-	"settings.pickRules.title": "Calidade",
+	"settings.pickRules.title": "Regras de calidade",
 	"settings.pickRules.add": "Engadir un conxunto de calidade",
 	"settings.pickRules.yours": "Os teus conxuntos de calidade",
 	"settings.pickRules.yoursDesc": "Cada cartafol da Biblioteca ten o seu; un título pode cambialo",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Facer unha copia",
 	"settings.pickRules.remove": "Quitar",
 	"settings.pickRules.where": "Onde se escolle a calidade",
-	"settings.pickRules.whereFolders": "<a>Cartafoles da Biblioteca</a>: cada cartafol ten o seu conxunto de calidade, que recibe cada título novo nel.",
+	"settings.pickRules.whereFolders": "<a>Cartafoles</a>: cada cartafol ten o seu conxunto de calidade, que recibe cada título novo nel.",
 	"settings.pickRules.whereDefaults": "<a>Predeterminados para títulos novos</a>: as regras que recibe unha película ou serie nova.",
-	"settings.pickRules.whereRequests": "<a>Regras de peticións</a>: as regras que reciben as peticións aprobadas.",
+	"settings.pickRules.whereRequests": "<a>Peticións</a>: as regras que reciben as peticións aprobadas.",
 	"settings.pickRules.whereLists": "<a>Listas externas</a>: as regras que reciben os títulos dunha lista.",
 	"settings.pickRules.whereTitle": "A páxina dun título, só para ese título",
 	"settings.pickRules.hint": "Copia un conxunto predefinido para comezar o teu",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Coincide con {name}, pero con ningún dos seus álbums.",
 	"settings.pickRules.check.noCopies": "Este título non ten copias que xulgar.",
 	"settings.pickRules.check.hasFile": "Ten un ficheiro",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Tipos de medios",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Tamaños predeterminados",
 	"settings.pickRules.sizesDesc": "Ficheiro máis pequeno e máis grande por tipo; un conxunto de calidade pode usar os seus",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Usar límites de tamaño",
+	"settings.pickRules.notYet": "Chegará nunha versión posterior. Aínda non se garda."
 }

@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Pumili ng Kid account kung ginagamit ng mga bata ang network na ito. Kapag inalis ang taong iyon, magsa-sign in ulit ang lahat.",
 	"settings.signIn.ownerLine": "Owner · maaaring magbago ng lahat",
 	"settings.signIn.adminLine": "Admin · maaaring magbago ng mga setting",
-	"settings.signIn.memberLine": "Member · maaaring humiling ng mga title",
+	"settings.signIn.memberLine": "Member · puwedeng mag-request ng title",
 	"settings.signIn.homeNets": "Mga home network",
 	"settings.signIn.homeNetsHint": "Isa bawat linya, tulad ng 192.168.1.0/24. Hanggang 32.",
 	"settings.signIn.linesFixOne": "1 linya ang kailangang ayusin",

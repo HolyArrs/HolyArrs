@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Iechyd {name}",
-	"settings.sourceDetail.source": "Ffynhonnell",
-	"settings.sourceDetail.sources": "Ffynonellau",
+	"settings.sourceDetail.source": "Mynegeiwr",
+	"settings.sourceDetail.sources": "Mynegeiwyr",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · blaenoriaeth {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Rhoi cynnig nawr",
 	"settings.sourceDetail.glance": "Ar gip",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Amser ymateb cyfartalog fesul diwrnod",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Galwadau diweddar",
-	"settings.sourceDetail.noRecent": "Dim galwadau eto. Profwch hi o Ffynonellau.",
+	"settings.sourceDetail.noRecent": "Dim galwadau eto. Profwch ef o Mynegeiwyr.",
 	"settings.sourceDetail.when": "Pryd",
 	"settings.sourceDetail.what": "Beth",
 	"settings.sourceDetail.result": "Canlyniad",

@@ -90,7 +90,7 @@ describe('serverWords', () => {
 		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords("Saving is blocked because HolyArrs doesn't know the name media.example.com. Open HolyArrs at its local address and add this name under Settings › Sign-in › Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.")).toBe(
-			'Speichern ist blockiert, weil HolyArrs den Namen media.example.com nicht kennt. Öffne HolyArrs über seine lokale Adresse und füge den Namen unter Einstellungen > Anmeldung und Sicherheit > Erlaubte Hostnamen hinzu, oder trage ihn in HOLYARRS_ALLOWED_HOSTS ein.'
+			'Speichern ist blockiert, weil HolyArrs den Namen media.example.com nicht kennt. Öffne HolyArrs über seine lokale Adresse und füge diesen Namen unter Einstellungen › Anmeldung › Erlaubte Hostnamen hinzu, oder trage ihn in HOLYARRS_ALLOWED_HOSTS ein.'
 		);
 	});
 
@@ -98,7 +98,7 @@ describe('serverWords', () => {
 		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
 		expect(serverWords("Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: /data/tv, /downloads")).toBe(
-			'Der Import von Hand liest nur aus den Bibliotheksordnern, den Ordnern der Downloader und den zusätzlichen Import-Ordnern unter Einstellungen > Bibliotheksordner: /data/tv, /downloads'
+			'Manueller Import liest nur aus den Bibliotheksordnern, den Ordnern der Downloader und den zusätzlichen Importordnern unter Einstellungen › Bibliotheken: /data/tv, /downloads'
 		);
 	});
 

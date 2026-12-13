@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Twoje serwery Plex",
 	"settings.mediaServers.plexAddress": "Adres do użycia",
 	"settings.mediaServers.plexRelay": "przekaźnik, wolny",
-	"settings.mediaServers.plexNotLinked": "Połącz konto Plex w Ustawienia › Logowanie i bezpieczeństwo, aby wybrać spośród swoich serwerów.",
+	"settings.mediaServers.plexNotLinked": "Połącz konto Plex w Ustawienia › Logowanie, aby wybrać spośród swoich serwerów.",
 	"settings.mediaServers.plexUsesSignIn": "Używa Twojego logowania do Plex, więc token nie jest potrzebny.",
 	"settings.mediaServers.pluginLabel": "Wtyczka",
 	"settings.mediaServers.pluginPick": "Wybierz wtyczkę",

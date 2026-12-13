@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Reconnectez-vous d'abord",
 	"settings.layout.confirmPasswordLabel": "Confirmez votre mot de passe",
 	"settings.layout.confirmPasswordDesc": "Les clés, mots de passe, personnes et sauvegardes demandent votre mot de passe. Valable 10 minutes.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Retour à {name}"
 }

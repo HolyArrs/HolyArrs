@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Shrani",
 	"settings.schedules.cancel": "Prekliči",
 	"settings.schedules.stages": "Stopnje",
-	"settings.schedules.stagesNote": "Zaustavi ali znova zaženi jih v <a>Delih</a>.",
+	"settings.schedules.stagesNote": "Zaustavi ali znova zaženi jih v <a>Funkcije</a>.",
 	"settings.schedules.allTime": "Ves čas",
 	"settings.schedules.skip.nothing": "Ni kaj narediti",
 	"settings.schedules.skip.plexOff": "Izklopljeno: vklopi {setting} v {page}",

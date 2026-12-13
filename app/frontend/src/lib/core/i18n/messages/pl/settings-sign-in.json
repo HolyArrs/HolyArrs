@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Serwer, który ludzie muszą współdzielić",
 	"settings.signIn.anyServer": "Dowolny serwer",
 	"settings.signIn.typeId": "Wpisz identyfikator serwera",
-	"settings.signIn.serverId": "Identyfikator serwera, który ludzie muszą współdzielić (opcjonalnie)",
+	"settings.signIn.serverId": "ID serwera, które osoby muszą współdzielić (opcjonalnie)",
 	"settings.signIn.serverIdHint": "Dołączyć mogą tylko osoby, którym jest udostępniony",
 	"settings.signIn.serverAddress": "Adres serwera {app}",
 	"settings.signIn.test": "Testuj",

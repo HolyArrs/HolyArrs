@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "{word} サーバーで削除されたため、ここでオフにしました",
 	"settings.users.delete": "削除",
 	"settings.users.deleteName": "{name} を削除",
-	"settings.users.confirmDelete": "{name} を削除しますか？完全にサインアウトされ、キーも消えます。リクエストは削除された人として残ります。",
+	"settings.users.confirmDelete": "{name} を削除しますか？今後サインインできなくなります。リクエストは残ります。一時的に止めるだけなら、アカウントをオフにしてください。",
 	"settings.users.deleteYes": "この人を削除",
 	"settings.users.keep": "残す",
 	"settings.users.deleted": "{name} を削除しました",

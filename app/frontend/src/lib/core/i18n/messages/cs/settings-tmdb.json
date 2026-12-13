@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Vaše soubory, cesty ke složkám ani názvy souborů.",
 	"settings.tmdb.never2": "Vaše knihovna: jaké tituly máte, co se stahuje, vaše historie.",
 	"settings.tmdb.never3": "Účty: uživatelská jména, hesla, přihlášené relace, kdo co požadoval.",
-	"settings.tmdb.never4": "Klíče a adresy vašich Stahovačů, Zdrojů, mediálních serverů a seznamů.",
+	"settings.tmdb.never4": "Klíče a adresy vašich Stahovačů, indexerů, mediálních serverů a seznamů.",
 	"settings.tmdb.modeTitle": "Odkud se berou podrobnosti",
 	"settings.tmdb.modeServer": "Server HolyArrs",
 	"settings.tmdb.modeServerAbout": "Vše funguje. Vyhledávání jde přes náš server.",

@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} ಆರೋಗ್ಯ",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "ಇಂಡೆಕ್ಸರ್",
+	"settings.sourceDetail.sources": "ಇಂಡೆಕ್ಸರ್‌ಗಳು",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ಆದ್ಯತೆ {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "ಈಗ ಪ್ರಯತ್ನಿಸಿ",
 	"settings.sourceDetail.glance": "ಒಂದು ನೋಟದಲ್ಲಿ",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "ದಿನಕ್ಕೆ ಸರಾಸರಿ ಪ್ರತಿಕ್ರಿಯೆ ಸಮಯ",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ಇತ್ತೀಚಿನ ಕರೆಗಳು",
-	"settings.sourceDetail.noRecent": "ಇನ್ನೂ ಕರೆಗಳಿಲ್ಲ. Sources ನಿಂದ ಪರೀಕ್ಷಿಸಿ.",
+	"settings.sourceDetail.noRecent": "ಇನ್ನೂ ಕರೆಗಳಿಲ್ಲ. ಇಂಡೆಕ್ಸರ್‌ಗಳು ನಿಂದ ಪರೀಕ್ಷಿಸಿ.",
 	"settings.sourceDetail.when": "ಯಾವಾಗ",
 	"settings.sourceDetail.what": "ಏನು",
 	"settings.sourceDetail.result": "ಫಲಿತಾಂಶ",

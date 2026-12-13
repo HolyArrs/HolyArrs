@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Supprimé sur le serveur {word}, donc désactivé ici",
 	"settings.users.delete": "Supprimer",
 	"settings.users.deleteName": "Supprimer {name}",
-	"settings.users.confirmDelete": "Supprimer {name} ? Sa session est fermée pour de bon et ses clés disparaissent. Ses demandes restent, affichées comme personne supprimée.",
+	"settings.users.confirmDelete": "Supprimer {name} ? Cette personne ne peut plus se connecter. Ses demandes restent. Pour mettre quelqu'un en pause, désactivez plutôt son compte.",
 	"settings.users.deleteYes": "Supprimer la personne",
 	"settings.users.keep": "Garder",
 	"settings.users.deleted": "{name} supprimé",

@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "บันทึกค่าเริ่มต้นของภาพยนตร์และซีรีส์แล้ว",
-	"settings.titleDefaults.title": "ค่าเริ่มต้นของภาพยนตร์และซีรีส์",
-	"settings.titleDefaults.titleReadOnly": "ค่าเริ่มต้นของภาพยนตร์และซีรีส์ (อ่านอย่างเดียว)",
+	"settings.titleDefaults.saved": "บันทึกค่าเริ่มต้นภาพยนตร์และรายการทีวีแล้ว",
+	"settings.titleDefaults.title": "ค่าเริ่มต้นภาพยนตร์และรายการทีวี",
+	"settings.titleDefaults.titleReadOnly": "ค่าเริ่มต้นภาพยนตร์และรายการทีวี อ่านอย่างเดียว",
 	"settings.titleDefaults.readOnly": "การเปลี่ยนส่วนนี้ต้องมีสิทธิ์ตั้งค่า",
 	"settings.titleDefaults.movies": "ภาพยนตร์",
 	"settings.titleDefaults.folder": "โฟลเดอร์ไลบรารี",

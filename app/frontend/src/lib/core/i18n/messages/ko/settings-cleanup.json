@@ -1,5 +1,5 @@
 {
-	"settings.cleanup.noLibraries": "No libraries yet",
-	"settings.cleanup.noLibrariesText": "Add a library first, then set rules for what to clean up.",
-	"settings.cleanup.addLibrary": "Add library"
+	"settings.cleanup.noLibraries": "아직 라이브러리가 없습니다",
+	"settings.cleanup.noLibrariesText": "먼저 라이브러리를 추가한 다음 정리할 항목의 규칙을 정하세요.",
+	"settings.cleanup.addLibrary": "라이브러리 추가"
 }

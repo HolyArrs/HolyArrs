@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "সব ধরন",
 	"settings.pickRules.removed": "{name} সরানো হয়েছে",
-	"settings.pickRules.title": "কোয়ালিটি",
+	"settings.pickRules.title": "কোয়ালিটি নিয়ম",
 	"settings.pickRules.add": "একটি কোয়ালিটি সেট যোগ করুন",
 	"settings.pickRules.yours": "আপনার কোয়ালিটি সেট",
 	"settings.pickRules.yoursDesc": "প্রতিটি লাইব্রেরি ফোল্ডারের নিজস্ব আছে; একটি টাইটেল বদলে নিতে পারে",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "কপি বানান",
 	"settings.pickRules.remove": "সরান",
 	"settings.pickRules.where": "কোয়ালিটি যেখানে ঠিক হয়",
-	"settings.pickRules.whereFolders": "<a>লাইব্রেরি ফোল্ডার</a>: প্রতিটি ফোল্ডারের নিজস্ব কোয়ালিটি সেট আছে, সেখানকার প্রতিটি নতুন টাইটেল সেটি পায়।",
+	"settings.pickRules.whereFolders": "<a>ফোল্ডার</a>: প্রতিটি ফোল্ডারের নিজস্ব কোয়ালিটি সেট আছে, সেখানকার প্রতিটি নতুন টাইটেল সেটি পায়।",
 	"settings.pickRules.whereDefaults": "<a>নতুন টাইটেলের ডিফল্ট</a>: নতুন সিনেমা বা শো যে নিয়ম পায়।",
-	"settings.pickRules.whereRequests": "<a>রিকোয়েস্টের নিয়ম</a>: অনুমোদিত রিকোয়েস্ট যে নিয়ম পায়।",
+	"settings.pickRules.whereRequests": "<a>অনুরোধ</a>: অনুমোদিত অনুরোধ যে নিয়ম পায়।",
 	"settings.pickRules.whereLists": "<a>বাইরের তালিকা</a>: তালিকা থেকে আসা টাইটেল যে নিয়ম পায়।",
 	"settings.pickRules.whereTitle": "একটি টাইটেলের পেজ, শুধু সেই টাইটেলের জন্য",
 	"settings.pickRules.hint": "নিজের সেট শুরু করতে একটি তৈরি-করা সেট কপি করুন",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name}-এর সাথে মেলে, কিন্তু এর কোনো অ্যালবামের সাথে নয়।",
 	"settings.pickRules.check.noCopies": "এই টাইটেলের বিচার করার মতো কোনো কপি নেই।",
 	"settings.pickRules.check.hasFile": "ফাইল আছে",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "মিডিয়ার ধরন",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "ডিফল্ট সাইজ",
 	"settings.pickRules.sizesDesc": "প্রতিটি ধরনের সবচেয়ে ছোট ও বড় ফাইল; একটি কোয়ালিটি সেট নিজেরটা ব্যবহার করতে পারে",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "সাইজ সীমা ব্যবহার করুন",
+	"settings.pickRules.notYet": "পরের সংস্করণে আসছে। এখনো সেভ হয় না।"
 }

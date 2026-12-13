@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "כל הסוגים",
 	"settings.pickRules.removed": "{name} הוסר",
-	"settings.pickRules.title": "איכות",
+	"settings.pickRules.title": "כללי איכות",
 	"settings.pickRules.add": "הוספת ערכת איכות",
 	"settings.pickRules.yours": "ערכות האיכות שלך",
 	"settings.pickRules.yoursDesc": "לכל תיקיית ספרייה יש ערכה משלה; כותר יכול לעקוף אותה",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "יצירת עותק",
 	"settings.pickRules.remove": "הסרה",
 	"settings.pickRules.where": "איפה נבחרת האיכות",
-	"settings.pickRules.whereFolders": "<a>תיקיות ספרייה</a>: לכל תיקייה יש ערכת איכות משלה, שכל כותר חדש בה מקבל.",
+	"settings.pickRules.whereFolders": "<a>תיקיות</a>: לכל תיקייה יש ערכת איכות משלה, שכל כותר חדש בה מקבל.",
 	"settings.pickRules.whereDefaults": "<a>ברירות מחדל לכותרים חדשים</a>: הכללים שסרט או סדרה חדשים מקבלים.",
-	"settings.pickRules.whereRequests": "<a>כללי בקשות</a>: הכללים שבקשות מאושרות מקבלות.",
+	"settings.pickRules.whereRequests": "<a>בקשות</a>: הכללים שבקשות מאושרות מקבלות.",
 	"settings.pickRules.whereLists": "<a>רשימות חיצוניות</a>: הכללים שכותרים מרשימה מקבלים.",
 	"settings.pickRules.whereTitle": "העמוד של הכותר, עבור אותו כותר בלבד",
 	"settings.pickRules.hint": "העתק ערכה מוכנה כדי להתחיל ערכה משלך",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "מתאים ל{name}, אבל לאף אחד מהאלבומים שלו.",
 	"settings.pickRules.check.noCopies": "לכותר הזה אין עותקים לשיפוט.",
 	"settings.pickRules.check.hasFile": "יש קובץ",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "סוגי מדיה",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "גדלי ברירת מחדל",
 	"settings.pickRules.sizesDesc": "הקובץ הקטן והגדול ביותר לכל סוג; ערכת איכות יכולה להשתמש בשלה",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "השתמש במגבלות גודל",
+	"settings.pickRules.notYet": "יגיע בגרסה מאוחרת יותר. עוד לא נשמר."
 }

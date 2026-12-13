@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "სათაურებისთვის „საკმარისად კარგის“ ქვემოთ",
 	"settings.search.episodes": "გამოტოვებული ეპიზოდების ძებნაც",
 	"settings.search.episodesHint": "გასული ეპიზოდები; მთელი სეზონი, როცა რამდენიმე აკლია",
-	"settings.search.feedMinutes": "წყაროს არხების შემოწმება ყოველ",
+	"settings.search.feedMinutes": "ინდექსერების არხების შემოწმება ყოველ",
 	"settings.search.feedMinutesHint": "10–120; 0 გამორთავს",
 	"settings.search.early": "ადრეული და ყალბი რელიზები",
 	"settings.search.earlyDesc": "უარყოფილია ჩამოტვირთვამდე",

@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Tiedostosi, kansiopolkusi tai tiedostonimesi.",
 	"settings.tmdb.never2": "Kirjastosi: mitä nimikkeitä sinulla on, mitä latautuu, historiasi.",
 	"settings.tmdb.never3": "Tilit: käyttäjätunnukset, salasanat, kirjautumisistunnot, kuka pyysi mitä.",
-	"settings.tmdb.never4": "Lataajiesi, lähteidesi, mediapalvelimiesi ja listojesi avaimet ja osoitteet.",
+	"settings.tmdb.never4": "Lataajiesi, indeksoijiesi, mediapalvelimiesi ja listojesi avaimet ja osoitteet.",
 	"settings.tmdb.modeTitle": "Mistä tiedot tulevat",
 	"settings.tmdb.modeServer": "HolyArrs-palvelin",
 	"settings.tmdb.modeServerAbout": "Kaikki toimii. Haut kulkevat palvelimemme kautta.",

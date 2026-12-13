@@ -44,7 +44,7 @@
 	"settings.schedules.save": "သိမ်းရန်",
 	"settings.schedules.cancel": "မလုပ်တော့ပါ",
 	"settings.schedules.stages": "အဆင့်များ",
-	"settings.schedules.stagesNote": "<a>အစိတ်အပိုင်းများ</a> တွင် ခဏရပ် သို့မဟုတ် ပြန်စပါ။",
+	"settings.schedules.stagesNote": "<a>လုပ်ဆောင်ချက်များ</a> တွင် ခဏရပ် သို့မဟုတ် ပြန်စပါ။",
 	"settings.schedules.allTime": "အမြဲတမ်း",
 	"settings.schedules.skip.nothing": "လုပ်စရာ မရှိပါ",
 	"settings.schedules.skip.plexOff": "ပိတ်: {page} တွင် {setting} ကို ဖွင့်ပါ",

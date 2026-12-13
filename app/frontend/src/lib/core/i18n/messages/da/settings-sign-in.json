@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Server, folk skal dele",
 	"settings.signIn.anyServer": "Enhver server",
 	"settings.signIn.typeId": "Skriv server-ID'et",
-	"settings.signIn.serverId": "Server-ID, folk skal dele (valgfrit)",
+	"settings.signIn.serverId": "Server-ID, som folk skal dele (valgfrit)",
 	"settings.signIn.serverIdHint": "Kun personer, den er delt med, kan komme med",
 	"settings.signIn.serverAddress": "{app}-serverens adresse",
 	"settings.signIn.test": "Test",

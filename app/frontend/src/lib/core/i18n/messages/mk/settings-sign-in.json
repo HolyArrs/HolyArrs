@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Сервер што луѓето мора да го делат",
 	"settings.signIn.anyServer": "Било кој сервер",
 	"settings.signIn.typeId": "Внеси ID на серверот",
-	"settings.signIn.serverId": "ID на сервер што луѓето мора да го делат (по избор)",
+	"settings.signIn.serverId": "ID на серверот што луѓето мора да го делат (опционално)",
 	"settings.signIn.serverIdHint": "Само луѓе со кои е споделен може да се приклучат",
 	"settings.signIn.serverAddress": "Адреса на {app} серверот",
 	"settings.signIn.test": "Тест",

@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Jede Art",
 	"settings.pickRules.removed": "{name} entfernt",
-	"settings.pickRules.title": "Qualität",
+	"settings.pickRules.title": "Qualitätsregeln",
 	"settings.pickRules.add": "Qualitätsset hinzufügen",
 	"settings.pickRules.yours": "Deine Qualitätssets",
 	"settings.pickRules.yoursDesc": "Jeder Bibliotheksordner hat ein eigenes; ein Titel kann es überschreiben",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Kopie erstellen",
 	"settings.pickRules.remove": "Entfernen",
 	"settings.pickRules.where": "Wo die Qualität gewählt wird",
-	"settings.pickRules.whereFolders": "<a>Bibliotheksordner</a>: Jeder Ordner hat ein eigenes Qualitätsset, das jeder neue Titel dort bekommt.",
+	"settings.pickRules.whereFolders": "<a>Ordner</a>: Jeder Ordner hat ein eigenes Qualitätsset, das jeder neue Titel dort bekommt.",
 	"settings.pickRules.whereDefaults": "<a>Standards für neue Titel</a>: die Regeln, die ein neuer Film oder eine neue Serie bekommt.",
-	"settings.pickRules.whereRequests": "<a>Anfrageregeln</a>: die Regeln, die genehmigte Anfragen bekommen.",
+	"settings.pickRules.whereRequests": "<a>Anfragen</a>: die Regeln, die freigegebene Anfragen bekommen.",
 	"settings.pickRules.whereLists": "<a>Externe Listen</a>: die Regeln, die Titel aus einer Liste bekommen.",
 	"settings.pickRules.whereTitle": "Die Seite eines Titels, nur für diesen Titel",
 	"settings.pickRules.hint": "Kopier ein fertiges Set, um ein eigenes anzulegen",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Passt zu {name}, aber zu keinem seiner Alben.",
 	"settings.pickRules.check.noCopies": "Dieser Titel hat keine Kopien zum Bewerten.",
 	"settings.pickRules.check.hasFile": "Hat eine Datei",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Medientypen",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Standardgrößen",
 	"settings.pickRules.sizesDesc": "Kleinste und größte Datei pro Typ; ein Qualitätsset kann eigene Werte haben",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Größengrenzen nutzen",
+	"settings.pickRules.notYet": "Kommt in einer späteren Version. Noch nicht gespeichert."
 }

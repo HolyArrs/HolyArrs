@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Helse for {name}",
-	"settings.sourceDetail.source": "Kilde",
-	"settings.sourceDetail.sources": "Kilder",
+	"settings.sourceDetail.source": "Indekserer",
+	"settings.sourceDetail.sources": "Indekserere",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · prioritet {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Prøv nå",
 	"settings.sourceDetail.glance": "Oversikt",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gjennomsnittlig svartid per dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Siste kall",
-	"settings.sourceDetail.noRecent": "Ingen kall ennå. Test den fra kilder.",
+	"settings.sourceDetail.noRecent": "Ingen kall ennå. Test den fra Indekserere.",
 	"settings.sourceDetail.when": "Når",
 	"settings.sourceDetail.what": "Hva",
 	"settings.sourceDetail.result": "Resultat",

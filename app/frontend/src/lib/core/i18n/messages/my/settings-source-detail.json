@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} ကျန်းမာရေး",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Source များ",
+	"settings.sourceDetail.source": "အင်ဒက်ဆာ",
+	"settings.sourceDetail.sources": "အင်ဒက်ဆာများ",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ဦးစားပေး {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "ယခု စမ်းရန်",
 	"settings.sourceDetail.glance": "အကျဉ်းချုပ်",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "တစ်ရက်လျှင် ပျမ်းမျှ တုံ့ပြန်ချိန်",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "မကြာသေးမီ ခေါ်ဆိုမှုများ",
-	"settings.sourceDetail.noRecent": "ခေါ်ဆိုမှု မရှိသေးပါ။ Sources မှ စမ်းပါ။",
+	"settings.sourceDetail.noRecent": "ခေါ်ဆိုမှု မရှိသေးပါ။ အင်ဒက်ဆာများ မှ စမ်းပါ။",
 	"settings.sourceDetail.when": "အချိန်",
 	"settings.sourceDetail.what": "ဘာ",
 	"settings.sourceDetail.result": "ရလဒ်",

@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Säkerhet",
 	"settings.alerts.secNone": "Ingen (bara lokal e-postserver)",
 	"settings.alerts.fromAddress": "Avsändaradress",
-	"settings.alerts.mailUser": "E-postanvändarnamn",
+	"settings.alerts.mailUser": "Användarnamn för e-post",
 	"settings.alerts.mailPass": "E-postlösenord",
 	"settings.alerts.staff": "Personaladresser",
 	"settings.alerts.staffHint": "Får veta om nya förfrågningar. De som efterfrågar får sin egen e-post.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Klistra in bot-token",
 	"settings.alerts.pasteApp": "Klistra in app-token",
 	"settings.alerts.finishTitle": "Gör klart dina aviseringar",
-	"settings.alerts.finishLead": "De här aviseringarna importerades avstängda. Skriv in det varje behöver, skicka ett test och slå sedan på den.",
+	"settings.alerts.finishLead": "De här aviseringarna importerades avstängda. Fyll i vad var och en behöver, skicka ett test och slå sedan på den.",
 	"settings.alerts.turnOn": "Slå på",
 	"settings.alerts.turnedOn": "{name} är på",
 	"settings.alerts.emailLead": "E-postservrarna som HolyArrs använder för att skicka aviseringar via e-post.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "För varje plats"
 }

@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Ngena futhi kuqala",
 	"settings.layout.confirmPasswordLabel": "Qinisekisa iphasiwedi yakho",
 	"settings.layout.confirmPasswordDesc": "Okhiye, amaphasiwedi, abantu nezipele kudinga iphasiwedi yakho. Isebenza imizuzu eyi-10.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Buyela ku-{name}"
 }

@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "請先重新登入",
 	"settings.layout.confirmPasswordLabel": "確認你的密碼",
 	"settings.layout.confirmPasswordDesc": "金鑰、密碼、成員和備份需要驗證你的密碼，10 分鐘內有效。",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "返回 {name}"
 }

@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "للأعمال الأدنى من جودة كافية",
 	"settings.search.episodes": "ابحث عن الحلقات الناقصة أيضًا",
 	"settings.search.episodesHint": "الحلقات التي عُرضت؛ وموسم كامل عند نقص عدة حلقات",
-	"settings.search.feedMinutes": "افحص خلاصات المصادر كل",
+	"settings.search.feedMinutes": "تحقّق من خلاصات المفهرسات كل",
 	"settings.search.feedMinutesHint": "من 10 إلى 120؛ والقيمة 0 توقفها",
 	"settings.search.early": "الإصدارات المبكرة والمزيفة",
 	"settings.search.earlyDesc": "تُستبعد قبل التنزيل",

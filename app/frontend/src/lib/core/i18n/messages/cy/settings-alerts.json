@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Diogelwch",
 	"settings.alerts.secNone": "Dim (gweinydd post lleol yn unig)",
 	"settings.alerts.fromAddress": "Cyfeiriad anfon",
-	"settings.alerts.mailUser": "Enw defnyddiwr post",
+	"settings.alerts.mailUser": "Enw defnyddiwr e-bost",
 	"settings.alerts.mailPass": "Cyfrinair post",
 	"settings.alerts.staff": "Cyfeiriadau staff",
 	"settings.alerts.staffHint": "Clywed am geisiadau newydd. Mae'r rhai sy'n gwneud cais yn cael eu he-bost eu hunain.",
@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "Troi ymlaen",
 	"settings.alerts.turnedOn": "Mae {name} ymlaen",
 	"settings.alerts.emailLead": "Y gweinyddion post y mae HolyArrs yn eu defnyddio i anfon Rhybuddion drwy e-bost.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Ar gyfer pob lle"
 }

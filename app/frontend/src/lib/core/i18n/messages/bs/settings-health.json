@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} dana",
 	"settings.health.lowSpace": "Upozori kad je slobodnog prostora manje od",
 	"settings.health.lowSpaceHint": "Provjerava se na disku svakog foldera",
-	"settings.health.minutes": "Provjeri svakih",
+	"settings.health.minutes": "Provjeravaj svakih",
 	"settings.health.guard": "Upozori nakon ovoliko uzastopnih pokretanja",
 	"settings.health.guardHint": "Sprječava da jednokratni zastoji šalju upozorenje",
 	"settings.health.feed": "Feed izdanja",

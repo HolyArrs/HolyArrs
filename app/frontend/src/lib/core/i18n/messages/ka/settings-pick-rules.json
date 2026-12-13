@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "ყველა სახე",
 	"settings.pickRules.removed": "{name} წაიშალა",
-	"settings.pickRules.title": "ხარისხი",
+	"settings.pickRules.title": "ხარისხის წესები",
 	"settings.pickRules.add": "ხარისხის ნაკრების დამატება",
 	"settings.pickRules.yours": "თქვენი ხარისხის ნაკრებები",
 	"settings.pickRules.yoursDesc": "ბიბლიოთეკის თითოეულ საქაღალდეს თავისი აქვს; სათაურს შეუძლია მისი გადაფარვა",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "ასლის შექმნა",
 	"settings.pickRules.remove": "წაშლა",
 	"settings.pickRules.where": "სად ირჩევა ხარისხი",
-	"settings.pickRules.whereFolders": "<a>ბიბლიოთეკის საქაღალდეები</a>: თითოეულ საქაღალდეს თავისი ხარისხის ნაკრები აქვს, რომელსაც იქ ყველა ახალი სათაური იღებს.",
+	"settings.pickRules.whereFolders": "<a>საქაღალდეები</a>: თითოეულ საქაღალდეს თავისი ხარისხის ნაკრები აქვს, რომელსაც იქ ყველა ახალი სათაური იღებს.",
 	"settings.pickRules.whereDefaults": "<a>ნაგულისხმევი ახალი სათაურებისთვის</a>: წესები, რომლებსაც ახალი ფილმი ან სერიალი იღებს.",
 	"settings.pickRules.whereRequests": "<a>მოთხოვნები</a>: წესები, რომლებსაც დამტკიცებული მოთხოვნები იღებს.",
 	"settings.pickRules.whereLists": "<a>გარე სიები</a>: წესები, რომლებსაც სიიდან სათაურები იღებს.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "ემთხვევა {name}, მაგრამ არცერთ მის ალბომს.",
 	"settings.pickRules.check.noCopies": "ამ სათაურს შესაფასებელი ასლები არ აქვს.",
 	"settings.pickRules.check.hasFile": "აქვს ფაილი",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "მედიის ტიპები",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "ნაგულისხმევი ზომები",
 	"settings.pickRules.sizesDesc": "უმცირესი და უდიდესი ფაილი ტიპის მიხედვით; ხარისხის ნაკრებს შეუძლია საკუთარი გამოიყენოს",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "ზომის ლიმიტების გამოყენება",
+	"settings.pickRules.notYet": "მომავალ ვერსიაში. ჯერ არ ინახება."
 }

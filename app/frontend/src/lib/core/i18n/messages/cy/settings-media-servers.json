@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Eich gweinyddion Plex",
 	"settings.mediaServers.plexAddress": "Cyfeiriad i'w ddefnyddio",
 	"settings.mediaServers.plexRelay": "ras gyfnewid, araf",
-	"settings.mediaServers.plexNotLinked": "Cysylltwch eich cyfrif Plex yn Gosodiadau › Mewngofnodi a diogelwch i ddewis o'ch gweinyddion.",
+	"settings.mediaServers.plexNotLinked": "Cysylltwch eich cyfrif Plex yn Gosodiadau › Mewngofnodi i ddewis o'ch gweinyddion.",
 	"settings.mediaServers.plexUsesSignIn": "Yn defnyddio eich mewngofnodi Plex, felly does dim angen tocyn.",
 	"settings.mediaServers.pluginLabel": "Ategyn",
 	"settings.mediaServers.pluginPick": "Dewis ategyn",

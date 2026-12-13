@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "ใส่ชื่อผู้ใช้และรหัสผ่าน",
 	"setup.folders": "โฟลเดอร์",
 	"setup.downloader": "ตัวดาวน์โหลด",
-	"setup.source": "แหล่งที่มา",
+	"setup.source": "อินเด็กเซอร์",
 	"setup.alertsNeedKeyOne": "การแจ้งเตือน: 1 รายการต้องใช้คีย์",
 	"setup.alertsNeedKey": "การแจ้งเตือน: {n} รายการต้องใช้คีย์",
 	"setup.folderNoAccess": "HolyArrs เปิดโฟลเดอร์นี้ไม่ได้ ตรวจสอบสิทธิ์ของโฟลเดอร์",

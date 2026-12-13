@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Liitä botin tunniste",
 	"settings.alerts.pasteApp": "Liitä sovellustunniste",
 	"settings.alerts.finishTitle": "Viimeistele ilmoituksesi",
-	"settings.alerts.finishLead": "Nämä ilmoitukset tuotiin pois päältä. Kirjoita, mitä kukin tarvitsee, lähetä testi ja laita se sitten päälle.",
+	"settings.alerts.finishLead": "Nämä ilmoitukset tuotiin pois päältä. Kirjoita, mitä kukin tarvitsee, lähetä testi ja ota se sitten käyttöön.",
 	"settings.alerts.turnOn": "Laita päälle",
 	"settings.alerts.turnedOn": "{name} on päällä",
 	"settings.alerts.emailLead": "Sähköpostipalvelimet, joilla HolyArrs lähettää ilmoituksia sähköpostitse.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Jokaiselle paikalle"
 }

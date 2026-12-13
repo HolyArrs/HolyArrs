@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Сохранить",
 	"settings.schedules.cancel": "Отмена",
 	"settings.schedules.stages": "Этапы",
-	"settings.schedules.stagesNote": "Приостановить или перезапустить их можно в разделе <a>Части</a>.",
+	"settings.schedules.stagesNote": "Приостановить или перезапустить их можно в разделе <a>Функции</a>.",
 	"settings.schedules.allTime": "Всё время",
 	"settings.schedules.skip.nothing": "Делать нечего",
 	"settings.schedules.skip.plexOff": "Выключено: включите «{setting}» в разделе «{page}»",

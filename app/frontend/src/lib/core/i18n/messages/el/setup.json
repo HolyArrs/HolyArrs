@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Προσθέστε το όνομα χρήστη και τον κωδικό.",
 	"setup.folders": "Φάκελοι",
 	"setup.downloader": "Πρόγραμμα λήψης",
-	"setup.source": "Πηγή",
+	"setup.source": "Indexer",
 	"setup.alertsNeedKeyOne": "Ειδοποιήσεις: 1 χρειάζεται κλειδί",
 	"setup.alertsNeedKey": "Ειδοποιήσεις: {n} χρειάζονται κλειδί",
 	"setup.folderNoAccess": "Το HolyArrs δεν μπορεί να ανοίξει αυτόν τον φάκελο. Ελέγξτε τα δικαιώματά του.",

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "نام کاربری و رمز عبور را وارد کن.",
 	"setup.folders": "پوشه‌ها",
 	"setup.downloader": "دانلودر",
-	"setup.source": "منبع",
+	"setup.source": "ایندکسر",
 	"setup.alertsNeedKeyOne": "هشدارها: 1 به کلید نیاز دارد",
 	"setup.alertsNeedKey": "هشدارها: {n} به کلید نیاز دارند",
 	"setup.folderNoAccess": "HolyArrs نمی‌تواند این پوشه را باز کند. مجوزهای آن را بررسی کنید.",

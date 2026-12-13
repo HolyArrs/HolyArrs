@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "ആളുകൾ പങ്കിടേണ്ട സെർവർ",
 	"settings.signIn.anyServer": "ഏത് സെർവറും",
 	"settings.signIn.typeId": "സെർവർ ID ടൈപ്പ് ചെയ്യുക",
-	"settings.signIn.serverId": "ആളുകൾ പങ്കിടേണ്ട സെർവർ ID (ഐച്ഛികം)",
+	"settings.signIn.serverId": "ആളുകൾ പങ്കിടേണ്ട സെർവർ ഐഡി (ഓപ്ഷണൽ)",
 	"settings.signIn.serverIdHint": "അത് പങ്കിട്ടവർക്ക് മാത്രമേ ചേരാനാകൂ",
 	"settings.signIn.serverAddress": "{app} സെർവർ വിലാസം",
 	"settings.signIn.test": "ടെസ്റ്റ്",

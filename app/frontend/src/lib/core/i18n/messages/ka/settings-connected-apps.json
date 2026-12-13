@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "დააკავშირეთ აპები, როგორიცაა Jellyseerr ან Ombi. ვის შეუძლია მოთხოვნა და დამტკიცებები აქაა:",
+	"settings.requestApps.whoLink": "მომხმარებლები და წვდომა › მოთხოვნები",
+	"settings.requestApps.howTitle": "როგორ დავაკავშიროთ",
+	"settings.requestApps.how": "მოთხოვნის აპში დაამატეთ HolyArrs როგორც Sonarr ან Radarr სერვერი ამ სერვერის მისამართითა და API გასაღებით. მისი მოთხოვნები შემდეგ HolyArrs-ში ისევე ხვდება, როგორც სხვები.",
+	"settings.requestApps.keyLink": "აიღეთ API გასაღები აქ: API გასაღებები ›",
+	"settings.downloadApps.intro": "ჩამოტვირთვისა და ინდექსერის აპები ერთხელ დგება, ჩამოტვირთვებში.",
+	"settings.downloadApps.downloaders": "ჩამომტვირთავები",
+	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd და სხვა ჩამოტვირთვის აპები",
+	"settings.downloadApps.indexers": "ინდექსერები",
+	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett და საიტები, სადაც HolyArrs ეძებს"
 }

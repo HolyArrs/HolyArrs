@@ -44,7 +44,7 @@
 	"settings.schedules.save": "አስቀምጥ",
 	"settings.schedules.cancel": "ሰርዝ",
 	"settings.schedules.stages": "ደረጃዎች",
-	"settings.schedules.stagesNote": "በ<a>ክፍሎች</a> ውስጥ ለአፍታ አቁማቸው ወይም እንደገና አስጀምራቸው።",
+	"settings.schedules.stagesNote": "በ<a>ባህሪያት</a> ውስጥ ለአፍታ አቁማቸው ወይም እንደገና አስጀምራቸው።",
 	"settings.schedules.allTime": "ሁልጊዜ",
 	"settings.schedules.skip.nothing": "የሚሰራ ነገር የለም",
 	"settings.schedules.skip.plexOff": "ጠፍቷል፦ {setting}ን በ{page} ውስጥ አብራ",

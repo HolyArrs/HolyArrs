@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Els teus fitxers, rutes de carpetes o noms de fitxers.",
 	"settings.tmdb.never2": "La teva biblioteca: quins títols tens, què s'està baixant, el teu historial.",
 	"settings.tmdb.never3": "Comptes: noms d'usuari, contrasenyes, sessions iniciades, qui ha sol·licitat què.",
-	"settings.tmdb.never4": "Claus i adreces dels teus Gestors de baixades, Fonts, servidors multimèdia i llistes.",
+	"settings.tmdb.never4": "Claus i adreces dels teus Gestors de baixades, indexadors, servidors multimèdia i llistes.",
 	"settings.tmdb.modeTitle": "D'on vénen els detalls",
 	"settings.tmdb.modeServer": "Servidor de HolyArrs",
 	"settings.tmdb.modeServerAbout": "Tot funciona. Les consultes passen pel nostre servidor.",

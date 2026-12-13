@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "முதலில் மீண்டும் உள்நுழையுங்கள்",
 	"settings.layout.confirmPasswordLabel": "உங்கள் கடவுச்சொல்லை உறுதிசெய்யுங்கள்",
 	"settings.layout.confirmPasswordDesc": "விசைகள், கடவுச்சொற்கள், நபர்கள், காப்புப்பிரதிகளுக்கு உங்கள் கடவுச்சொல் தேவை. 10 நிமிடங்களுக்குச் செல்லும்.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "{name}-க்குத் திரும்பு"
 }

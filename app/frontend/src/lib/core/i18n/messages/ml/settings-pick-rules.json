@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "എല്ലാ തരവും",
 	"settings.pickRules.removed": "{name} നീക്കം ചെയ്തു",
-	"settings.pickRules.title": "ഗുണനിലവാരം",
+	"settings.pickRules.title": "ഗുണനിലവാര നിയമങ്ങൾ",
 	"settings.pickRules.add": "ഗുണമേന്മ സെറ്റ് ചേർക്കുക",
 	"settings.pickRules.yours": "നിങ്ങളുടെ ഗുണമേന്മ സെറ്റുകൾ",
 	"settings.pickRules.yoursDesc": "ഓരോ ലൈബ്രറി ഫോൾഡറിനും സ്വന്തമുണ്ട്; ടൈറ്റിലിന് മാറ്റാം",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "പകർപ്പെടുക്കുക",
 	"settings.pickRules.remove": "നീക്കം ചെയ്യുക",
 	"settings.pickRules.where": "ഗുണമേന്മ തിരഞ്ഞെടുക്കുന്നിടം",
-	"settings.pickRules.whereFolders": "<a>ലൈബ്രറി ഫോൾഡറുകൾ</a>: ഓരോ ഫോൾഡറിനും സ്വന്തം ഗുണമേന്മ സെറ്റുണ്ട്, അവിടെയുള്ള ഓരോ പുതിയ ടൈറ്റിലിനും അത് ലഭിക്കും.",
+	"settings.pickRules.whereFolders": "<a>ഫോൾഡറുകൾ</a>: ഓരോ ഫോൾഡറിനും സ്വന്തം ഗുണമേന്മ സെറ്റുണ്ട്, അവിടെയുള്ള ഓരോ പുതിയ ടൈറ്റിലിനും അത് ലഭിക്കും.",
 	"settings.pickRules.whereDefaults": "<a>പുതിയ ടൈറ്റിലുകൾക്കുള്ള ഡിഫോൾട്ടുകൾ</a>: പുതിയ സിനിമയ്ക്കോ ഷോയ്ക്കോ ലഭിക്കുന്ന നിയമങ്ങൾ.",
 	"settings.pickRules.whereRequests": "<a>അഭ്യർത്ഥനകൾ</a>: അംഗീകരിച്ച അഭ്യർത്ഥനകൾക്ക് ലഭിക്കുന്ന നിയമങ്ങൾ.",
 	"settings.pickRules.whereLists": "<a>പുറത്തുള്ള ലിസ്റ്റുകൾ</a>: ലിസ്റ്റിൽ നിന്നുള്ള ടൈറ്റിലുകൾക്ക് ലഭിക്കുന്ന നിയമങ്ങൾ.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} എന്നതുമായി പൊരുത്തമുണ്ട്, പക്ഷേ അതിന്റെ ആൽബങ്ങളൊന്നുമായും ഇല്ല.",
 	"settings.pickRules.check.noCopies": "ഈ ടൈറ്റിലിന് വിലയിരുത്താൻ പകർപ്പുകളില്ല.",
 	"settings.pickRules.check.hasFile": "ഫയലുണ്ട്",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "മീഡിയ തരങ്ങൾ",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "ഡിഫോൾട്ട് വലുപ്പങ്ങൾ",
 	"settings.pickRules.sizesDesc": "ഓരോ തരത്തിനും ഏറ്റവും ചെറുതും വലുതുമായ ഫയൽ; ഒരു ഗുണമേന്മ സെറ്റിന് സ്വന്തമായത് ഉപയോഗിക്കാം",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "വലുപ്പ പരിധികൾ ഉപയോഗിക്കുക",
+	"settings.pickRules.notYet": "പിന്നീടുള്ള പതിപ്പിൽ വരും. ഇതുവരെ സേവ് ചെയ്യുന്നില്ല."
 }

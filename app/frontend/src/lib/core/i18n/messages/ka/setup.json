@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "დაამატეთ მომხმარებლის სახელი და პაროლი.",
 	"setup.folders": "საქაღალდეები",
 	"setup.downloader": "ჩამომტვირთავი",
-	"setup.source": "წყარო",
+	"setup.source": "ინდექსერი",
 	"setup.alertsNeedKeyOne": "შეტყობინებები: 1-ს გასაღები სჭირდება",
 	"setup.alertsNeedKey": "შეტყობინებები: {n}-ს გასაღები სჭირდება",
 	"setup.folderNoAccess": "HolyArrs ვერ ხსნის ამ საქაღალდეს. შეამოწმეთ ნებართვები.",

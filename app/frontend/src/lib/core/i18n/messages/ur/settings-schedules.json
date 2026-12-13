@@ -44,7 +44,7 @@
 	"settings.schedules.save": "محفوظ کریں",
 	"settings.schedules.cancel": "منسوخ کریں",
 	"settings.schedules.stages": "مراحل",
-	"settings.schedules.stagesNote": "انہیں <a>حصے</a> میں روکیں یا دوبارہ شروع کریں۔",
+	"settings.schedules.stagesNote": "انہیں <a>فیچرز</a> میں روکیں یا دوبارہ شروع کریں۔",
 	"settings.schedules.allTime": "ہر وقت",
 	"settings.schedules.skip.nothing": "کرنے کو کچھ نہیں",
 	"settings.schedules.skip.plexOff": "بند: {page} میں {setting} آن کریں",

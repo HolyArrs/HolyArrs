@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Afegeix el nom d'usuari i la contrasenya.",
 	"setup.folders": "Carpetes",
 	"setup.downloader": "Gestor de baixades",
-	"setup.source": "Font",
+	"setup.source": "Indexador",
 	"setup.alertsNeedKeyOne": "Avisos: 1 necessita una clau",
 	"setup.alertsNeedKey": "Avisos: {n} necessiten una clau",
 	"setup.folderNoAccess": "HolyArrs no pot obrir aquesta carpeta. Comprova'n els permisos.",

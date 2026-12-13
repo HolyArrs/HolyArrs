@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Đã bị xóa trên máy chủ {word}, nên bị tắt ở đây",
 	"settings.users.delete": "Xóa",
 	"settings.users.deleteName": "Xóa {name}",
-	"settings.users.confirmDelete": "Xóa {name}? Người này bị đăng xuất vĩnh viễn và khóa của họ bị xóa. Các yêu cầu vẫn giữ lại, hiển thị là người đã bị xóa.",
+	"settings.users.confirmDelete": "Xóa {name}? Họ sẽ không đăng nhập được nữa. Yêu cầu của họ vẫn giữ. Để tạm dừng ai đó, hãy tắt tài khoản của họ.",
 	"settings.users.deleteYes": "Xóa người này",
 	"settings.users.keep": "Giữ lại",
 	"settings.users.deleted": "Đã xóa {name}",

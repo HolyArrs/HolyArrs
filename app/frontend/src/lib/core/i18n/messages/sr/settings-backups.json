@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Само власник може да га преузме; замоли га.",
 	"settings.backups.fingerprint": "Отисак кључа",
 	"settings.backups.downloadKit": "Преузми комплет кључа",
-	"settings.backups.restoreKey": "За враћање, преименуј га у holyarrs.key и стави у config фасциклу",
+	"settings.backups.restoreKey": "За враћање преименуј га у holyarrs.key и стави у фасциклу конфигурације",
 	"settings.backups.offPlan": "Искључено",
 	"settings.backups.offAbout": "Нема аутоматских резервних копија, ни пре ажурирања. Копије које сами направите и даље раде.",
 	"settings.backups.offKeeps": "Искључено задржава резервне копије које већ имате."

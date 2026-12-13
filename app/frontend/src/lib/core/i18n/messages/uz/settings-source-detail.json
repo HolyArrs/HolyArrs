@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} holati",
-	"settings.sourceDetail.source": "Manba",
-	"settings.sourceDetail.sources": "Manbalar",
+	"settings.sourceDetail.source": "Indekser",
+	"settings.sourceDetail.sources": "Indekserlar",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ustuvorlik {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Hozir sinash",
 	"settings.sourceDetail.glance": "Qisqacha",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Kunlik o'rtacha javob vaqti",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "So'nggi so'rovlar",
-	"settings.sourceDetail.noRecent": "Hali so'rovlar yo'q. Uni Manbalardan sinab ko'ring.",
+	"settings.sourceDetail.noRecent": "Hali murojaatlar yoʻq. Uni Indekserlar dan sinab koʻring.",
 	"settings.sourceDetail.when": "Qachon",
 	"settings.sourceDetail.what": "Nima",
 	"settings.sourceDetail.result": "Natija",

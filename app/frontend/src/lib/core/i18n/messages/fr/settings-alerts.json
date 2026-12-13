@@ -105,5 +105,5 @@
 	"settings.alerts.turnOn": "Activer",
 	"settings.alerts.turnedOn": "{name} est activée",
 	"settings.alerts.emailLead": "Les serveurs de messagerie qu'HolyArrs utilise pour envoyer les alertes par e-mail.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Pour chaque destination"
 }

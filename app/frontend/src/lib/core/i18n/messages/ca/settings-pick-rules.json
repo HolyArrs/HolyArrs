@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Tots els tipus",
 	"settings.pickRules.removed": "{name} eliminat",
-	"settings.pickRules.title": "Qualitat",
+	"settings.pickRules.title": "Regles de qualitat",
 	"settings.pickRules.add": "Afegeix un conjunt de qualitat",
 	"settings.pickRules.yours": "Els teus conjunts de qualitat",
 	"settings.pickRules.yoursDesc": "Cada carpeta de la Biblioteca en té un de propi; un títol el pot substituir",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Fes-ne una còpia",
 	"settings.pickRules.remove": "Elimina",
 	"settings.pickRules.where": "On es tria la qualitat",
-	"settings.pickRules.whereFolders": "<a>Carpetes de la Biblioteca</a>: cada carpeta té el seu propi conjunt de qualitat, que rep cada títol nou d'aquesta carpeta.",
-	"settings.pickRules.whereDefaults": "<a>Valors per defecte per a títols nous</a>: les regles que rep una pel·lícula o sèrie nova.",
-	"settings.pickRules.whereRequests": "<a>Regles de sol·licitud</a>: les regles que reben les sol·licituds aprovades.",
+	"settings.pickRules.whereFolders": "<a>Carpetes</a>: cada carpeta té el seu propi conjunt de qualitat, que rep cada títol nou d'aquesta carpeta.",
+	"settings.pickRules.whereDefaults": "<a>Valors per a títols nous</a>: les regles que rep una pel·lícula o sèrie nova.",
+	"settings.pickRules.whereRequests": "<a>Sol·licituds</a>: les regles que reben les sol·licituds aprovades.",
 	"settings.pickRules.whereLists": "<a>Llistes externes</a>: les regles que reben els títols d'una llista.",
 	"settings.pickRules.whereTitle": "La pàgina d'un títol, només per a aquest títol",
 	"settings.pickRules.hint": "Copia un conjunt predefinit per començar el teu",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Coincideix amb {name}, però amb cap dels seus àlbums.",
 	"settings.pickRules.check.noCopies": "Aquest títol no té còpies per jutjar.",
 	"settings.pickRules.check.hasFile": "Té un fitxer",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Tipus de contingut",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Mides per defecte",
 	"settings.pickRules.sizesDesc": "Fitxer més petit i més gran per tipus; un conjunt de qualitat pot tenir els seus",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Fes servir límits de mida",
+	"settings.pickRules.notYet": "Arribarà en una versió posterior. Encara no es desa."
 }

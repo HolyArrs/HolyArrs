@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "Xóa {name}?",
 	"settings.alerts.removeFailed": "Không thể xóa Cảnh báo",
 	"settings.alerts.title": "Cảnh báo",
-	"settings.alerts.add": "Thêm một Cảnh báo",
+	"settings.alerts.add": "Thêm Cảnh báo",
 	"settings.alerts.lead": "Mọi người cũng nhận các tin nhắn này bên trong HolyArrs, trên trang Yêu cầu của họ. Với email và Discord, mỗi người thêm địa chỉ hoặc ID người dùng Discord của mình trong Tài khoản của tôi.",
 	"settings.alerts.change": "Sửa {name}",
 	"settings.alerts.name": "Tên",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Dán token bot",
 	"settings.alerts.pasteApp": "Dán token ứng dụng",
 	"settings.alerts.finishTitle": "Hoàn tất Cảnh báo của bạn",
-	"settings.alerts.finishLead": "Các Cảnh báo này được nhập ở trạng thái tắt. Nhập thứ mỗi cái cần, gửi thử, rồi bật lên.",
+	"settings.alerts.finishLead": "Các Cảnh báo này được nhập ở trạng thái tắt. Nhập những gì mỗi cái cần, gửi thử, rồi bật lên.",
 	"settings.alerts.turnOn": "Bật",
 	"settings.alerts.turnedOn": "{name} đang bật",
 	"settings.alerts.emailLead": "Các máy chủ thư mà HolyArrs dùng để gửi Cảnh báo qua email.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Cho mọi nơi"
 }

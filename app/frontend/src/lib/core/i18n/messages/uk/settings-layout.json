@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Спершу увійдіть знову",
 	"settings.layout.confirmPasswordLabel": "Підтверди свій пароль",
 	"settings.layout.confirmPasswordDesc": "Ключам, паролям, людям і бекапам потрібен твій пароль. Діє 10 хвилин.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Назад до {name}"
 }

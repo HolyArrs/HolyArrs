@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "प्रत्येक प्रकार",
 	"settings.pickRules.removed": "{name} काढले",
-	"settings.pickRules.title": "गुणवत्ता",
+	"settings.pickRules.title": "गुणवत्ता नियम",
 	"settings.pickRules.add": "गुणवत्ता संच जोडा",
 	"settings.pickRules.yours": "तुमचे गुणवत्ता संच",
 	"settings.pickRules.yoursDesc": "प्रत्येक लायब्ररी फोल्डरचा स्वतःचा असतो; एखादे शीर्षक तो बदलू शकते",
@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "प्रत बनवा",
 	"settings.pickRules.remove": "काढा",
 	"settings.pickRules.where": "गुणवत्ता कुठे निवडली जाते",
-	"settings.pickRules.whereFolders": "<a>लायब्ररी फोल्डर</a>: प्रत्येक फोल्डरचा स्वतःचा गुणवत्ता संच असतो, जो तिथल्या प्रत्येक नवीन शीर्षकाला मिळतो.",
+	"settings.pickRules.whereFolders": "<a>फोल्डर</a>: प्रत्येक फोल्डरचा स्वतःचा गुणवत्ता संच असतो, जो तिथल्या प्रत्येक नवीन शीर्षकाला मिळतो.",
 	"settings.pickRules.whereDefaults": "<a>नवीन शीर्षकांसाठी डीफॉल्ट</a>: नवीन चित्रपट किंवा मालिकेला मिळणारे नियम.",
 	"settings.pickRules.whereRequests": "<a>विनंत्या</a>: मंजूर विनंत्यांना मिळणारे नियम.",
 	"settings.pickRules.whereLists": "<a>बाहेरील याद्या</a>: यादीतील शीर्षकांना मिळणारे नियम.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "{name} शी जुळते, पण त्याच्या कोणत्याही अल्बमशी नाही.",
 	"settings.pickRules.check.noCopies": "या शीर्षकाकडे मूल्यमापनासाठी प्रती नाहीत.",
 	"settings.pickRules.check.hasFile": "फाइल आहे",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "मीडिया प्रकार",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "डीफॉल्ट आकार",
 	"settings.pickRules.sizesDesc": "प्रत्येक प्रकारासाठी सर्वात लहान आणि मोठी फाइल; गुणवत्ता संच स्वतःची वापरू शकतो",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "आकार मर्यादा वापरा",
+	"settings.pickRules.notYet": "पुढच्या आवृत्तीत येत आहे. अजून सेव्ह होत नाही."
 }

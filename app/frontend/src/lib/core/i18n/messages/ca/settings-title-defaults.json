@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Valors per defecte de pel·lícules i sèries desats",
-	"settings.titleDefaults.title": "Valors per defecte de pel·lícules i sèries",
-	"settings.titleDefaults.titleReadOnly": "Valors per defecte de pel·lícules i sèries, només lectura",
+	"settings.titleDefaults.saved": "Valors de pel·lícules i sèries desats",
+	"settings.titleDefaults.title": "Valors de pel·lícules i sèries",
+	"settings.titleDefaults.titleReadOnly": "Valors de pel·lícules i sèries, només lectura",
 	"settings.titleDefaults.readOnly": "Per canviar-los cal el permís de configuració.",
 	"settings.titleDefaults.movies": "Pel·lícules",
 	"settings.titleDefaults.folder": "Carpeta de la Biblioteca",

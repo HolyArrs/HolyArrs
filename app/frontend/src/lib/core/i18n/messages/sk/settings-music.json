@@ -20,7 +20,7 @@
 "settings.music.mbAddress": "Adresa MusicBrainz",
 "settings.music.optional": "(nepovinné)",
 "settings.music.mbHint": "Prázdne použije musicbrainz.org; fungujú aj zrkadlá",
-"settings.music.cache": "Ukladať odpovede do vyrovnávacej pamäte",
+"settings.music.cache": "Ukladať odpovede do vyrovnávacej pamäte na",
 	"settings.music.existing": "Umelci, ktorí už sú v Knižnici",
 	"settings.music.existingDesc": "Dajte im nastavenia vyššie. Albumy a Edície, ktoré ste vybrali ručne, zostanú tak, ako sú.",
 	"settings.music.existingMonitor": "Chcieť aj albumy, ktoré tým pribudnú",

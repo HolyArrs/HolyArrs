@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "هغه سرور چې خلک یې باید شریک ولري",
 	"settings.signIn.anyServer": "هر سرور",
 	"settings.signIn.typeId": "د سرور ID ولیکه",
-	"settings.signIn.serverId": "د سرور ID چې خلک یې باید شریک ولري (اختیاري)",
+	"settings.signIn.serverId": "د سرور ID چې خلک یې باید شریک کړي (اختیاري)",
 	"settings.signIn.serverIdHint": "یوازې هغه خلک یوځای کېدای شي چې ورسره شریک دی",
 	"settings.signIn.serverAddress": "د {app} سرور پته",
 	"settings.signIn.test": "ازموینه",

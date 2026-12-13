@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Вставьте токен бота",
 	"settings.alerts.pasteApp": "Вставьте токен приложения",
 	"settings.alerts.finishTitle": "Доделайте оповещения",
-	"settings.alerts.finishLead": "Эти оповещения импортированы выключенными. Введите, что нужно каждому, отправьте проверку и включите его.",
+	"settings.alerts.finishLead": "Эти оповещения импортированы выключенными. Введите, что нужно каждому, отправьте тест, затем включите.",
 	"settings.alerts.turnOn": "Включить",
 	"settings.alerts.turnedOn": "{name} включено",
 	"settings.alerts.emailLead": "Почтовые серверы, через которые HolyArrs отправляет оповещения по почте.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Для каждого места"
 }

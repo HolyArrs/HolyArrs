@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} ദിവസം",
 	"settings.health.lowSpace": "സ്ഥലം ഇതിലും കുറവാകുമ്പോൾ മുന്നറിയിപ്പ്",
 	"settings.health.lowSpaceHint": "ഓരോ ഫോൾഡറിന്റെയും ഡിസ്കിൽ പരിശോധിക്കും",
-	"settings.health.minutes": "പരിശോധിക്കുക, ഓരോ",
+	"settings.health.minutes": "പരിശോധനാ ഇടവേള",
 	"settings.health.guard": "തുടർച്ചയായി ഇത്രയും തവണക്ക് ശേഷം അലേർട്ട്",
 	"settings.health.guardHint": "ഒറ്റത്തവണ പിഴവുകൾ അലേർട്ട് ആകുന്നത് തടയുന്നു",
 	"settings.health.feed": "റിലീസ് ഫീഡ്",

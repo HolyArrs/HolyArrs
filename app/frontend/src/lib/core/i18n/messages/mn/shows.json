@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "Шинэ улирлууд",
 	"shows.versions.newSeasonsGo": "Дутуу ангиудыг авах",
 	"shows.versions.newSeasonsSearching": "{name}-ийн дутуу ангиудыг хайж байна",
-	"shows.versions.newSeasonsNoFolder": "Эхлээд HolyArrs бичиж болох өөр цувралын хавтас нэмнэ үү (Тохиргоо › Сангийн хавтаснууд).",
+	"shows.versions.newSeasonsNoFolder": "Эхлээд HolyArrs бичиж болох өөр цувралын хавтас нэмнэ үү (Тохиргоо › Хавтаснууд).",
 	"shows.sheet.noSubs": "Хадмалгүй",
 	"shows.sheet.default": "Үндсэн",
 	"shows.sheet.noneSet": "{head} · тохируулаагүй",

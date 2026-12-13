@@ -97,7 +97,7 @@
 	"settings.naming.groupByGenreHint": "Pon cada cartafol de película nun cartafol do seu primeiro xénero, como Drama/Heat (1995). As películas novas e os renomeados séguena.",
 	"settings.naming.groupFlatNote": "As películas dun cartafol configurado para gardalas como ficheiros nunca se agrupan.",
 	"settings.naming.groupByLetter": "Agrupar pola primeira letra",
-	"settings.naming.groupByLetterHint": "Pon cada cartafol de película nun cartafol da súa primeira letra, como H/Heat (1995). As películas novas e os renomeados séguena.",
+	"settings.naming.groupByLetterHint": "Pon cada cartafol de película e serie nun cartafol da súa primeira letra, como H/Heat (1995). Os títulos novos e os renomeados séguena.",
 	"settings.naming.keepArticles": "Manter The, A e An na letra",
 	"settings.naming.keepArticlesHint": "Usa a primeira letra do nome tal como se escribe: T para The Matrix, non M. Películas e series. Os cartafoles xa feitos só se moven ao renomear.",
 	"settings.naming.showGroupByLetterHint": "Pon cada cartafol de serie nova nun cartafol da súa primeira letra, como O/The Office (2005).",

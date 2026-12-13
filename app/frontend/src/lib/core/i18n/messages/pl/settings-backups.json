@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Nie udało się zapisać",
 	"settings.backups.made": "Backup wykonany",
 	"settings.backups.makeFailed": "Nie udało się wykonać backupu",
-	"settings.backups.confirmRemove": "Usunąć {name}? Nie można tego cofnąć.",
+	"settings.backups.confirmRemove": "Usunąć {name}? Tego nie można cofnąć.",
 	"settings.backups.deleted": "Backup usunięty",
 	"settings.backups.deleteFailed": "Nie udało się usunąć backupu",
 	"settings.backups.confirmRestore": "Przywrócić {name}? HolyArrs się zrestartuje. Zmiany od tamtego czasu przepadną.",

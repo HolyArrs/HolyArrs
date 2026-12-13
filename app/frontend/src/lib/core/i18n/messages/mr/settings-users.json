@@ -133,7 +133,7 @@
 	"settings.users.removedOnServer": "{word} सर्व्हरवर काढले, म्हणून इथे बंद केले",
 	"settings.users.delete": "हटवा",
 	"settings.users.deleteName": "{name} हटवा",
-	"settings.users.confirmDelete": "{name} हटवायचे? ते कायमचे साइन आउट होतील आणि त्यांच्या की जातील. त्यांच्या विनंत्या राहतील, काढलेली व्यक्ती म्हणून दिसतील.",
+	"settings.users.confirmDelete": "{name} हटवायचे? ते पुन्हा साइन इन करू शकणार नाहीत. त्यांच्या विनंत्या राहतील. त्याऐवजी एखाद्याला थांबवायचे असल्यास, त्यांचे खाते बंद करा.",
 	"settings.users.deleteYes": "व्यक्ती हटवा",
 	"settings.users.keep": "ठेवा",
 	"settings.users.deleted": "{name} हटवले",

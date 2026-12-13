@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} 상태",
-	"settings.sourceDetail.source": "소스",
-	"settings.sourceDetail.sources": "소스",
+	"settings.sourceDetail.source": "인덱서",
+	"settings.sourceDetail.sources": "인덱서",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · 우선순위 {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "지금 시도",
 	"settings.sourceDetail.glance": "한눈에 보기",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "일별 평균 응답 시간",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "최근 호출",
-	"settings.sourceDetail.noRecent": "아직 호출이 없습니다. 소스에서 테스트하세요.",
+	"settings.sourceDetail.noRecent": "아직 호출이 없습니다. 인덱서에서 테스트하세요.",
 	"settings.sourceDetail.when": "시각",
 	"settings.sourceDetail.what": "내용",
 	"settings.sourceDetail.result": "결과",

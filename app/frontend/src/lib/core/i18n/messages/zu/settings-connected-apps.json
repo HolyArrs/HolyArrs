@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "Xhuma ama-app afana ne-Jellyseerr noma i-Ombi. Ongacela nokugunyaza kuku",
+	"settings.requestApps.whoLink": "Abasebenzisi nokufinyelela › Izicelo",
+	"settings.requestApps.howTitle": "Ungaxhuma kanjani eyodwa",
+	"settings.requestApps.how": "Ku-app yezicelo, engeza i-HolyArrs njengeseva ye-Sonarr noma ye-Radarr enekheli lale seva nokhiye we-API. Izicelo zayo bese zifika ku-HolyArrs njenganoma yiziphi ezinye.",
+	"settings.requestApps.keyLink": "Thola ukhiye we-API ku-Okhiye be-API ›",
+	"settings.downloadApps.intro": "Ama-app okulanda nama-indexer asethwa kanye, ku-Okulandwayo.",
+	"settings.downloadApps.downloaders": "Abalandi",
+	"settings.downloadApps.downloadersWhat": "I-qBittorrent, i-SABnzbd namanye ama-app okulanda",
+	"settings.downloadApps.indexers": "Ama-Indexer",
+	"settings.downloadApps.indexersWhat": "I-Prowlarr, i-Jackett namasayithi i-HolyArrs ewasesha"
 }

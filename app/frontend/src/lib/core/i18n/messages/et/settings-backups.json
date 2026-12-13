@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Selle saab alla laadida ainult omanik; palu tal seda teha.",
 	"settings.backups.fingerprint": "Võtme sõrmejälg",
 	"settings.backups.downloadKit": "Laadi võtmekomplekt alla",
-	"settings.backups.restoreKey": "Taastamiseks nimeta see ümber holyarrs.key-ks ja pane config-kausta",
+	"settings.backups.restoreKey": "Taastamiseks nimeta see ümber failiks holyarrs.key ja pane see seadistuskausta",
 	"settings.backups.offPlan": "Väljas",
 	"settings.backups.offAbout": "Automaatseid varukoopiaid pole, ka mitte enne uuendust. Ise tehtud varukoopiad töötavad edasi.",
 	"settings.backups.offKeeps": "Väljas säilitab varukoopiad, mis sul juba on."

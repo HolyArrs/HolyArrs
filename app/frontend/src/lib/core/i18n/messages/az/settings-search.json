@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Kifayət pilləsindən aşağı olan adlar üçün",
 	"settings.search.episodes": "Çatışmayan epizodları da axtar",
 	"settings.search.episodesHint": "Yayımlanmış epizodlar; bir neçəsi çatışmayanda bütün mövsüm",
-	"settings.search.feedMinutes": "Mənbə lentlərini hər dəqiqə yoxla",
+	"settings.search.feedMinutes": "İndeksator lentlərini yoxlama tezliyi",
 	"settings.search.feedMinutesHint": "10–120; 0 onları söndürür",
 	"settings.search.early": "Erkən və saxta buraxılışlar",
 	"settings.search.earlyDesc": "Yüklənməzdən əvvəl rədd edilir",

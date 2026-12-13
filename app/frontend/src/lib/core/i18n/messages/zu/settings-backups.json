@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Akukwazanga ukulondoloza",
 	"settings.backups.made": "Isipele senziwe",
 	"settings.backups.makeFailed": "Akukwazanga ukwenza isipele",
-	"settings.backups.confirmRemove": "Susa u-{name}? Lokhu akunakuhlehliswa.",
+	"settings.backups.confirmRemove": "Susa u-{name}? Lokhu akukwazi ukuhlehliswa.",
 	"settings.backups.deleted": "Isipele sisusiwe",
 	"settings.backups.deleteFailed": "Akukwazanga ukususa isipele",
 	"settings.backups.confirmRestore": "Buyisela u-{name}? I-HolyArrs izoqala kabusha. Izinguquko kusukela ngaleso sikhathi zizolahleka.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Ngumnikazi kuphela ongalilanda; mcele akwenze.",
 	"settings.backups.fingerprint": "Isigxivizo sokhiye",
 	"settings.backups.downloadKit": "Landa iqoqo lokhiye",
-	"settings.backups.restoreKey": "Ukuze ubuyisele, liqambe kabusha libe holyarrs.key bese ulifaka kufolda ye-config"
+	"settings.backups.restoreKey": "Ukuze ubuyisele, liqambe kabusha libe yi-holyarrs.key bese ulifaka efolda ye-config"
 }

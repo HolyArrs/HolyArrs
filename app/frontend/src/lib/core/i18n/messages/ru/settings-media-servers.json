@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Ваши серверы Plex",
 	"settings.mediaServers.plexAddress": "Используемый адрес",
 	"settings.mediaServers.plexRelay": "ретранслятор, медленно",
-	"settings.mediaServers.plexNotLinked": "Привяжите аккаунт Plex в разделе Настройки › Вход и безопасность, чтобы выбрать из своих серверов.",
+	"settings.mediaServers.plexNotLinked": "Привяжите аккаунт Plex в разделе Настройки › Вход, чтобы выбрать из своих серверов.",
 	"settings.mediaServers.plexUsesSignIn": "Использует ваш вход в Plex, поэтому токен не нужен.",
 	"settings.mediaServers.pluginLabel": "Плагин",
 	"settings.mediaServers.pluginPick": "Выберите плагин",

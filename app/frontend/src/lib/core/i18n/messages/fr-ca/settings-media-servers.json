@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Vos serveurs Plex",
 	"settings.mediaServers.plexAddress": "Adresse à utiliser",
 	"settings.mediaServers.plexRelay": "relais, lent",
-	"settings.mediaServers.plexNotLinked": "Liez votre compte Plex dans Paramètres › Connexion et sécurité pour choisir parmi vos serveurs.",
+	"settings.mediaServers.plexNotLinked": "Liez votre compte Plex dans Paramètres › Connexion pour choisir parmi vos serveurs.",
 	"settings.mediaServers.plexUsesSignIn": "Utilise votre connexion Plex, donc aucun jeton n'est requis.",
 	"settings.mediaServers.pluginLabel": "Module d'extension",
 	"settings.mediaServers.pluginPick": "Choisir un module d'extension",

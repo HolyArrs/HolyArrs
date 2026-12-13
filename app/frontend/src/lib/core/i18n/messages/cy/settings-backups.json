@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Methu cadw",
 	"settings.backups.made": "Copi wrth gefn wedi'i wneud",
 	"settings.backups.makeFailed": "Methu gwneud copi wrth gefn",
-	"settings.backups.confirmRemove": "Dileu {name}? Does dim modd dadwneud hyn.",
+	"settings.backups.confirmRemove": "Dileu {name}? Ni ellir dadwneud hyn.",
 	"settings.backups.deleted": "Copi wrth gefn wedi'i ddileu",
 	"settings.backups.deleteFailed": "Methu dileu'r copi wrth gefn",
 	"settings.backups.confirmRestore": "Adfer {name}? Bydd HolyArrs yn ailgychwyn. Bydd newidiadau ers hynny'n cael eu colli.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Dim ond y perchennog all ei lawrlwytho; gofynnwch iddyn nhw.",
 	"settings.backups.fingerprint": "Ôl bys yr allwedd",
 	"settings.backups.downloadKit": "Lawrlwytho'r pecyn allwedd",
-	"settings.backups.restoreKey": "I adfer, ailenwch hi'n holyarrs.key a'i rhoi yn y ffolder config"
+	"settings.backups.restoreKey": "I adfer, ailenwch ef yn holyarrs.key a'i roi yn y ffolder ffurfweddu"
 }

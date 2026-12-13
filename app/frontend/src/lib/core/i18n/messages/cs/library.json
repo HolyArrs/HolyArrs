@@ -388,7 +388,7 @@
 	"library.stats.value.unsupported": "Z názvu souboru",
 	"library.stats.value.unsupportedHint": "HolyArrs neumí číst obsah tohoto typu souboru (například WMV nebo FLV), proto použije název souboru. Soubor je v pořádku a přehraje se.",
 	"library.stats.offTitle": "Historie sledování je vypnutá",
-	"library.stats.offText": "Vlastník ji může zapnout v Nastavení › Mediální servery.",
+	"library.stats.offText": "Vlastník to může zapnout v Nastavení › Mediální servery.",
 	"library.stats.offOwner": "Zapněte Číst historii sledování v Nastavení › Mediální servery.",
 	"library.stats.openMediaServers": "Otevřít Mediální servery",
 	"library.stats.firstTitle": "Historie sledování je zapnutá",

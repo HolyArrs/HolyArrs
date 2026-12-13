@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Simpan",
 	"settings.schedules.cancel": "Batal",
 	"settings.schedules.stages": "Peringkat",
-	"settings.schedules.stagesNote": "Jeda atau mulakan semula dalam <a>Bahagian</a>.",
+	"settings.schedules.stagesNote": "Jeda atau mulakan semula dalam <a>Ciri</a>.",
 	"settings.schedules.allTime": "Sepanjang masa",
 	"settings.schedules.skip.nothing": "Tiada apa untuk dibuat",
 	"settings.schedules.skip.plexOff": "Mati: hidupkan {setting} dalam {page}",

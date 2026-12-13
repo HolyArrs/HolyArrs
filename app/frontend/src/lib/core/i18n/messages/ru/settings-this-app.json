@@ -16,7 +16,7 @@
 	"settings.thisApp.history": "История",
 	"settings.thisApp.keepRoutine": "Хранить обычные события",
 	"settings.thisApp.keepRoutineHint": "Поиски, проверки ленты, обновления, сканирования",
-	"settings.thisApp.keepOther": "Хранить остальные события",
+	"settings.thisApp.keepOther": "Хранить прочие события",
 	"settings.thisApp.keepOtherHint": "Загрузки, импорт, копии получше, проблемы, входы, изменения настроек",
 	"settings.thisApp.server": "Этот сервер",
 	"settings.thisApp.pictures": "Хранилище картинок",

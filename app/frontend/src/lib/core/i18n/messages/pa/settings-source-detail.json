@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "{name} ਦੀ ਸਿਹਤ",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Sources",
+	"settings.sourceDetail.source": "ਇੰਡੈਕਸਰ",
+	"settings.sourceDetail.sources": "ਇੰਡੈਕਸਰ",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · ਤਰਜੀਹ {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "ਹੁਣੇ ਅਜ਼ਮਾਓ",
 	"settings.sourceDetail.glance": "ਇੱਕ ਨਜ਼ਰ ਵਿੱਚ",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "ਹਰ ਦਿਨ ਦਾ ਔਸਤ ਜਵਾਬ ਸਮਾਂ",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ਹਾਲੀਆ ਕਾਲਾਂ",
-	"settings.sourceDetail.noRecent": "ਅਜੇ ਕੋਈ ਕਾਲ ਨਹੀਂ। Sources ਤੋਂ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ।",
+	"settings.sourceDetail.noRecent": "ਅਜੇ ਕੋਈ ਕਾਲ ਨਹੀਂ। ਇੰਡੈਕਸਰ ਤੋਂ ਇਸਦੀ ਜਾਂਚ ਕਰੋ।",
 	"settings.sourceDetail.when": "ਕਦੋਂ",
 	"settings.sourceDetail.what": "ਕੀ",
 	"settings.sourceDetail.result": "ਨਤੀਜਾ",

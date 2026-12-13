@@ -44,7 +44,7 @@
 	"settings.schedules.save": "సేవ్ చేయండి",
 	"settings.schedules.cancel": "రద్దు చేయండి",
 	"settings.schedules.stages": "దశలు",
-	"settings.schedules.stagesNote": "వాటిని <a>భాగాలు</a>లో పాజ్ లేదా రీస్టార్ట్ చేయండి.",
+	"settings.schedules.stagesNote": "వాటిని <a>ఫీచర్‌లు</a>లో పాజ్ లేదా రీస్టార్ట్ చేయండి.",
 	"settings.schedules.allTime": "ఎల్లప్పుడూ",
 	"settings.schedules.skip.nothing": "చేయాల్సింది ఏమీ లేదు",
 	"settings.schedules.skip.plexOff": "ఆఫ్: {page}లో {setting} ఆన్ చేయండి",

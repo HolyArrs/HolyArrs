@@ -1,12 +1,12 @@
 {
-	"settings.requestApps.intro": "Connect apps like Jellyseerr or Ombi. Who can request and approvals are in",
-	"settings.requestApps.whoLink": "Users & Access › Requests",
-	"settings.requestApps.howTitle": "How to connect one",
-	"settings.requestApps.how": "In the request app, add HolyArrs as a Sonarr or Radarr server with this server's address and an API key. Its requests then land in HolyArrs like any other.",
-	"settings.requestApps.keyLink": "Get an API key in API Keys ›",
-	"settings.downloadApps.intro": "Download and indexer apps are set up once, in Downloads.",
-	"settings.downloadApps.downloaders": "Downloaders",
-	"settings.downloadApps.downloadersWhat": "qBittorrent, SABnzbd and other download apps",
-	"settings.downloadApps.indexers": "Indexers",
-	"settings.downloadApps.indexersWhat": "Prowlarr, Jackett and the sites HolyArrs searches"
+	"settings.requestApps.intro": "د Jellyseerr یا Ombi په څېر اپونه ونښلوئ. څوک غوښتنه کولی شي او منظورۍ په دې کې دي:",
+	"settings.requestApps.whoLink": "کاروونکي او لاسرسی › غوښتنې",
+	"settings.requestApps.howTitle": "یو څنګه ونښلوئ",
+	"settings.requestApps.how": "د غوښتنو په اپ کې، HolyArrs د Sonarr یا Radarr سرور په توګه د دې سرور له پتې او د API کلیل سره زیات کړئ. بیا یې غوښتنې د نورو په څېر HolyArrs ته رسېږي.",
+	"settings.requestApps.keyLink": "په د API کلیلونه › کې کلیل واخلئ",
+	"settings.downloadApps.intro": "د ډاونلوډ او انډېکسر اپونه یو ځل، په ډاونلوډونو کې، تنظیمېږي.",
+	"settings.downloadApps.downloaders": "ډاونلوډرونه",
+	"settings.downloadApps.downloadersWhat": "qBittorrent، SABnzbd او نور د ډاونلوډ اپونه",
+	"settings.downloadApps.indexers": "انډېکسرونه",
+	"settings.downloadApps.indexersWhat": "Prowlarr، Jackett او هغه سایټونه چې HolyArrs پکې لټون کوي"
 }

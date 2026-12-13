@@ -58,7 +58,7 @@
 	"settings.alerts.security": "Sekuriteit",
 	"settings.alerts.secNone": "Geen (net plaaslike e-posbediener)",
 	"settings.alerts.fromAddress": "Van-adres",
-	"settings.alerts.mailUser": "E-pos-gebruikersnaam",
+	"settings.alerts.mailUser": "E-posgebruikersnaam",
 	"settings.alerts.mailPass": "E-pos-wagwoord",
 	"settings.alerts.staff": "Personeeladresse",
 	"settings.alerts.staffHint": "Hoor van nuwe versoeke. Versoekers kry hul eie e-pos.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Plak die bot-token",
 	"settings.alerts.pasteApp": "Plak die app-token",
 	"settings.alerts.finishTitle": "Voltooi jou Waarskuwings",
-	"settings.alerts.finishLead": "Hierdie Waarskuwings is afgeskakel ingevoer. Tik wat elkeen nodig het, stuur 'n toets en skakel dit dan aan.",
+	"settings.alerts.finishLead": "Hierdie Waarskuwings is afgeskakel ingevoer. Tik wat elkeen nodig het, stuur ’n toets en skakel dit dan aan.",
 	"settings.alerts.turnOn": "Skakel aan",
 	"settings.alerts.turnedOn": "{name} is aan",
 	"settings.alerts.emailLead": "Die e-posbedieners wat HolyArrs gebruik om Waarskuwings per e-pos te stuur.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "Vir elke plek"
 }

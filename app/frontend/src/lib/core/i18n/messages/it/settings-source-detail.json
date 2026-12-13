@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Stato di {name}",
-	"settings.sourceDetail.source": "Fonte",
-	"settings.sourceDetail.sources": "Fonti",
+	"settings.sourceDetail.source": "Indexer",
+	"settings.sourceDetail.sources": "Indexer",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · priorità {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Prova ora",
 	"settings.sourceDetail.glance": "In breve",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Tempo di risposta medio al giorno",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Chiamate recenti",
-	"settings.sourceDetail.noRecent": "Nessuna chiamata finora. Provala da Fonti.",
+	"settings.sourceDetail.noRecent": "Nessuna chiamata finora. Provalo da Indexer.",
 	"settings.sourceDetail.when": "Quando",
 	"settings.sourceDetail.what": "Cosa",
 	"settings.sourceDetail.result": "Risultato",

@@ -31,7 +31,7 @@
 	"settings.move.setPasswordMove": "මුරපදය සකසා ආයාත කරන්න",
 	"settings.move.moveItems": "{items} ආයාත කරන්නද?",
 	"settings.move.from": "{apps} වෙතින්.",
-	"settings.move.undoLaterEmbedded": "විරාම කළ අයිතම විරාමයේම රැඳේ. ඔබට මෙය පසුව ඊළඟ තිරයේ පෙර ආයාත වෙතින්, හෝ සැකසුමෙන් පසු සැකසුම් › වෙනත් යෙදුම්වලින් ආයාත කරන්න තුළ අහෝසි කළ හැක.",
+	"settings.move.undoLaterEmbedded": "විරාම කළ අයිතම විරාමයේම පවතී. ඔබට මෙය පසුව ඊළඟ තිරයේ පෙර ආයාත වලින්, හෝ සැකසීමෙන් පසු සැකසුම් › පැරණි යෙදුම්වලින් ආයාත කරන්න හි අහෝසි කළ හැක.",
 	"settings.move.undoLaterPage": "විරාම කළ අයිතම විරාමයේම රැඳේ. ඔබට මෙය පසුව මෙම පිටුවේ පෙර ආයාත වෙතින් අහෝසි කළ හැක.",
 	"settings.move.undoId": "ආයාතය {id} අහෝසි කරන්නද?",
 	"settings.move.undoQuestion": "මෙම ආයාතය අහෝසි කරන්නද?",

@@ -20,7 +20,7 @@
 	"settings.health.days": "{n} дена",
 	"settings.health.lowSpace": "Предупреди кога слободниот простор е под",
 	"settings.health.lowSpaceHint": "Се проверува дискот на секоја папка",
-	"settings.health.minutes": "Проверувај секои",
+	"settings.health.minutes": "Проверувај на секои",
 	"settings.health.guard": "Извести по толку извршувања по ред",
 	"settings.health.guardHint": "Спречува еднократни пречки да предизвикаат известување",
 	"settings.health.feed": "Извор на изданија",

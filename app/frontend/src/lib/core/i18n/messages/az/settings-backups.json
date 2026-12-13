@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Saxlamaq olmadı",
 	"settings.backups.made": "Ehtiyat nüsxə yaradıldı",
 	"settings.backups.makeFailed": "Ehtiyat nüsxə yaratmaq olmadı",
-	"settings.backups.confirmRemove": "{name} silinsin? Bunu geri qaytarmaq olmaz.",
+	"settings.backups.confirmRemove": "{name} silinsin? Bu geri qaytarıla bilməz.",
 	"settings.backups.deleted": "Ehtiyat nüsxə silindi",
 	"settings.backups.deleteFailed": "Ehtiyat nüsxəni silmək olmadı",
 	"settings.backups.confirmRestore": "{name} bərpa edilsin? HolyArrs yenidən başlayacaq. O vaxtdan bəri edilən dəyişikliklər itəcək.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Onu yalnız sahib yükləyə bilər; ondan xahiş edin.",
 	"settings.backups.fingerprint": "Açarın barmaq izi",
 	"settings.backups.downloadKit": "Açar dəstini yüklə",
-	"settings.backups.restoreKey": "Bərpa etmək üçün adını holyarrs.key edin və config qovluğuna qoyun"
+	"settings.backups.restoreKey": "Bərpa etmək üçün onu holyarrs.key adlandırın və konfiqurasiya qovluğuna qoyun"
 }

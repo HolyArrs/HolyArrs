@@ -15,7 +15,7 @@
 	"settings.search.betterNightlyHint": "Για τίτλους κάτω από το Αρκετά καλό",
 	"settings.search.episodes": "Αναζήτηση και για επεισόδια που λείπουν",
 	"settings.search.episodesHint": "Επεισόδια που έχουν προβληθεί· ολόκληρη σεζόν όταν λείπουν αρκετά",
-	"settings.search.feedMinutes": "Έλεγχος ροών Πηγών κάθε",
+	"settings.search.feedMinutes": "Έλεγχος ροών indexers κάθε",
 	"settings.search.feedMinutesHint": "10–120· το 0 τις απενεργοποιεί",
 	"settings.search.early": "Πρόωρες και πλαστές κυκλοφορίες",
 	"settings.search.earlyDesc": "Απορρίπτονται πριν από τη λήψη",

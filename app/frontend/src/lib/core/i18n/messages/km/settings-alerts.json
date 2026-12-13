@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "លុប {name}?",
 	"settings.alerts.removeFailed": "មិនអាចលុប Alert បានទេ",
 	"settings.alerts.title": "ការជូនដំណឹង",
-	"settings.alerts.add": "បន្ថែមការជូនដំណឹង",
+	"settings.alerts.add": "បន្ថែមដំណឹង",
 	"settings.alerts.lead": "អ្នករាល់គ្នាក៏ទទួលបានសារទាំងនេះក្នុង HolyArrs នៅទំព័រសំណើរបស់ខ្លួនដែរ។ សម្រាប់អ៊ីមែល និង Discord ម្នាក់ៗបន្ថែមអាសយដ្ឋាន ឬ Discord user ID របស់ខ្លួនក្នុង គណនីរបស់ខ្ញុំ។",
 	"settings.alerts.change": "ប្ដូរ {name}",
 	"settings.alerts.name": "ឈ្មោះ",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "បិទភ្ជាប់ token របស់ bot",
 	"settings.alerts.pasteApp": "បិទភ្ជាប់ token របស់កម្មវិធី",
 	"settings.alerts.finishTitle": "បញ្ចប់ការជូនដំណឹងរបស់អ្នក",
-	"settings.alerts.finishLead": "ការជូនដំណឹងទាំងនេះត្រូវបាននាំចូលក្នុងស្ថានភាពបិទ។ វាយអ្វីដែលនីមួយៗត្រូវការ ផ្ញើសាកល្បង រួចបើកវា។",
+	"settings.alerts.finishLead": "ដំណឹងទាំងនេះត្រូវបាននាំចូលដោយបិទ។ វាយអ្វីដែលនីមួយៗត្រូវការ ផ្ញើការសាកល្បង រួចបើកវា។",
 	"settings.alerts.turnOn": "បើក",
 	"settings.alerts.turnedOn": "{name} បានបើក",
 	"settings.alerts.emailLead": "ម៉ាស៊ីនមេសំបុត្រដែល HolyArrs ប្រើដើម្បីផ្ញើការជូនដំណឹងតាមអ៊ីមែល។",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "សម្រាប់គ្រប់កន្លែង"
 }

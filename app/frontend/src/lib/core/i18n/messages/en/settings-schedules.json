@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Save",
 	"settings.schedules.cancel": "Cancel",
 	"settings.schedules.stages": "Stages",
-	"settings.schedules.stagesNote": "Pause or restart them in <a>Parts</a>.",
+	"settings.schedules.stagesNote": "Pause or restart them in <a>Features</a>.",
 	"settings.schedules.allTime": "All the time",
 	"settings.schedules.skip.nothing": "Nothing to do",
 	"settings.schedules.skip.plexOff": "Off: turn on {setting} in {page}",

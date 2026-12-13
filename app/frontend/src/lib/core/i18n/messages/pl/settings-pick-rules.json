@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Utwórz kopię",
 	"settings.pickRules.remove": "Usuń",
 	"settings.pickRules.where": "Gdzie wybiera się jakość",
-	"settings.pickRules.whereFolders": "<a>Foldery biblioteki</a>: każdy folder ma własny zestaw jakości, który dostaje każdy nowy tytuł w nim.",
+	"settings.pickRules.whereFolders": "<a>Foldery</a>: każdy folder ma własny zestaw jakości, który dostaje każdy nowy tytuł w nim.",
 	"settings.pickRules.whereDefaults": "<a>Domyślne dla nowych tytułów</a>: reguły, które dostaje nowy film lub serial.",
 	"settings.pickRules.whereRequests": "<a>Prośby</a>: reguły, które dostają zatwierdzone prośby.",
 	"settings.pickRules.whereLists": "<a>Listy zewnętrzne</a>: reguły, które dostają tytuły z listy.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Pasuje do {name}, ale do żadnego z jego albumów.",
 	"settings.pickRules.check.noCopies": "Ten tytuł nie ma kopii do oceny.",
 	"settings.pickRules.check.hasFile": "Ma plik",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Typy multimediów",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Domyślne rozmiary",
 	"settings.pickRules.sizesDesc": "Najmniejszy i największy plik na typ; zestaw jakości może mieć własne",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Używaj limitów rozmiaru",
+	"settings.pickRules.notYet": "Pojawi się w późniejszej wersji. Jeszcze nie zapisano."
 }

@@ -44,7 +44,7 @@
 	"settings.schedules.save": "Yadda saxla",
 	"settings.schedules.cancel": "Ləğv et",
 	"settings.schedules.stages": "Mərhələlər",
-	"settings.schedules.stagesNote": "Onları <a>Hissələr</a> bölməsində dayandırın və ya yenidən başladın.",
+	"settings.schedules.stagesNote": "Onları <a>Funksiyalar</a> bölməsində dayandırın və ya yenidən başladın.",
 	"settings.schedules.allTime": "Həmişə",
 	"settings.schedules.skip.nothing": "Ediləcək iş yoxdur",
 	"settings.schedules.skip.plexOff": "Söndürülüb: {page} səhifəsində {setting} yandırın",

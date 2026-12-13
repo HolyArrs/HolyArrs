@@ -20,7 +20,7 @@
 	"settings.music.mbAddress": "Адрес MusicBrainz",
 	"settings.music.optional": "(необязательно)",
 	"settings.music.mbHint": "Если пусто, используется musicbrainz.org; зеркала подходят",
-	"settings.music.cache": "Хранить ответы",
+	"settings.music.cache": "Кешировать ответы на",
 	"settings.music.existing": "Исполнители, которые уже в Медиатеке",
 	"settings.music.existingDesc": "Дать им настройки выше. Альбомы и издания, выбранные вручную, остаются как есть.",
 	"settings.music.existingMonitor": "Также хотеть альбомы, которые это добавит",

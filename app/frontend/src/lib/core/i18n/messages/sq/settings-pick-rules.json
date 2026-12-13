@@ -14,7 +14,7 @@
 	"settings.pickRules.copy": "Bëj një kopje",
 	"settings.pickRules.remove": "Hiq",
 	"settings.pickRules.where": "Ku zgjidhet cilësia",
-	"settings.pickRules.whereFolders": "<a>Dosjet e Bibliotekës</a>: çdo dosje ka grupin e vet të cilësisë, që e merr çdo titull i ri atje.",
+	"settings.pickRules.whereFolders": "<a>Dosjet</a>: çdo dosje ka grupin e vet të cilësisë, që e merr çdo titull i ri atje.",
 	"settings.pickRules.whereDefaults": "<a>Parazgjedhjet për titujt e rinj</a>: rregullat që merr një film ose serial i ri.",
 	"settings.pickRules.whereRequests": "<a>Kërkesat</a>: rregullat që marrin kërkesat e miratuara.",
 	"settings.pickRules.whereLists": "<a>Lista të jashtme</a>: rregullat që marrin titujt nga një listë.",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Përputhet me {name}, por me asnjë nga albumet e tij.",
 	"settings.pickRules.check.noCopies": "Ky titull nuk ka kopje për t'u gjykuar.",
 	"settings.pickRules.check.hasFile": "Ka një skedar",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Llojet e medias",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Madhësitë e parazgjedhura",
 	"settings.pickRules.sizesDesc": "Skedari më i vogël dhe më i madh për lloj; një grup cilësie mund të ketë të vetat",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Përdor kufijtë e madhësisë",
+	"settings.pickRules.notYet": "Vjen në një version të mëvonshëm. Ende nuk ruhet."
 }

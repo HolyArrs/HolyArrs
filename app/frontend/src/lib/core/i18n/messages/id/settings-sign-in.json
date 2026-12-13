@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Server yang harus dibagikan orang",
 	"settings.signIn.anyServer": "Server mana saja",
 	"settings.signIn.typeId": "Ketik ID server",
-	"settings.signIn.serverId": "ID server yang harus dibagikan orang (opsional)",
+	"settings.signIn.serverId": "ID server yang harus dimiliki bersama (opsional)",
 	"settings.signIn.serverIdHint": "Hanya orang yang diberi akses yang bisa bergabung",
 	"settings.signIn.serverAddress": "Alamat server {app}",
 	"settings.signIn.test": "Uji",

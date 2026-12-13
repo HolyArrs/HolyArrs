@@ -13,7 +13,7 @@
 	"settings.alerts.confirmRemove": "{name} لرې کړئ؟",
 	"settings.alerts.removeFailed": "خبرتيا لرې نه شوه",
 	"settings.alerts.title": "خبرتياوې",
-	"settings.alerts.add": "خبرتيا زياته کړئ",
+	"settings.alerts.add": "خبرتیا زیاته کړئ",
 	"settings.alerts.lead": "هر څوک دا پيغامونه په HolyArrs کې هم، د خپلو Requests په پاڼه کې ترلاسه کوي. د برېښناليک او Discord لپاره، هر کس خپله پته يا د Discord کارن ID په My account کې زياتوي.",
 	"settings.alerts.change": "{name} بدل کړئ",
 	"settings.alerts.name": "نوم",
@@ -58,7 +58,7 @@
 	"settings.alerts.security": "خوندیتوب",
 	"settings.alerts.secNone": "هېڅ (يوازې سيمه ييز برېښناليک سرور)",
 	"settings.alerts.fromAddress": "د لېږونکي پته",
-	"settings.alerts.mailUser": "د برېښناليک کارن نوم",
+	"settings.alerts.mailUser": "د برېښنالیک کارن نوم",
 	"settings.alerts.mailPass": "د برېښناليک پټنوم",
 	"settings.alerts.staff": "د کارکوونکو پتې",
 	"settings.alerts.staffHint": "د نويو غوښتنو په اړه خبرېږي. غوښتونکي خپل برېښناليک ترلاسه کوي.",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "د بوټ ټوکن پېسټ کړئ",
 	"settings.alerts.pasteApp": "د اپ ټوکن پېسټ کړئ",
 	"settings.alerts.finishTitle": "خپلې خبرتیاوې بشپړې کړئ",
-	"settings.alerts.finishLead": "دا خبرتیاوې بندې وارد شوې. هرې یوې ته چې څه پکار دي ولیکئ، ازموینه ولېږئ، بیا یې چالانه کړئ.",
+	"settings.alerts.finishLead": "دا خبرتیاوې بندې راوړل شوې. هرې یوې ته چې څه پکار دي ولیکئ، ازموینه ولېږئ، بیا یې روښانه کړئ.",
 	"settings.alerts.turnOn": "چالانول",
 	"settings.alerts.turnedOn": "{name} چالان دی",
 	"settings.alerts.emailLead": "هغه برېښناليک سرورونه چې HolyArrs یې د برېښناليک له لارې د خبرتیاوو لېږلو لپاره کاروي.",
-	"settings.alerts.everyPlace": "For every place"
+	"settings.alerts.everyPlace": "د هر ځای لپاره"
 }

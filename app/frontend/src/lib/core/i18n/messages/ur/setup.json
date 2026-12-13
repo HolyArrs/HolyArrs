@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "صارف نام اور پاس ورڈ شامل کریں۔",
 	"setup.folders": "فولڈر",
 	"setup.downloader": "ڈاؤن لوڈر",
-	"setup.source": "ذریعہ",
+	"setup.source": "انڈیکسر",
 	"setup.alertsNeedKeyOne": "الرٹس: 1 کو کلید چاہیے",
 	"setup.alertsNeedKey": "الرٹس: {n} کو کلید چاہیے",
 	"setup.folderNoAccess": "HolyArrs یہ فولڈر نہیں کھول سکتا۔ اس کی اجازتیں دیکھیں۔",

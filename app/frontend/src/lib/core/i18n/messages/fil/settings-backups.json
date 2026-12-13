@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Hindi na-save",
 	"settings.backups.made": "Nagawa ang backup",
 	"settings.backups.makeFailed": "Hindi nakagawa ng backup",
-	"settings.backups.confirmRemove": "I-delete ang {name}? Hindi na ito maibabalik.",
+	"settings.backups.confirmRemove": "Burahin ang {name}? Hindi na ito maibabalik.",
 	"settings.backups.deleted": "Natanggal ang backup",
 	"settings.backups.deleteFailed": "Hindi natanggal ang backup",
 	"settings.backups.confirmRestore": "I-restore ang {name}? Magre-restart ang HolyArrs. Mawawala ang mga pagbabago mula noon.",

@@ -7,5 +7,5 @@
 	"settings.home.noMatch": "没有匹配的设置",
 	"settings.home.noMatchText": "换个词试试，比如文件夹、密钥或密码。",
 	"settings.home.clear": "清除搜索",
-	"settings.home.statusLogs": "Status › Logs (outside Settings)"
+	"settings.home.statusLogs": "状态 › 日志（在设置之外）"
 }

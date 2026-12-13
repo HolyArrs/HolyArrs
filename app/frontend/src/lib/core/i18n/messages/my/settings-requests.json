@@ -29,7 +29,7 @@
 	"settings.requests.plex": "Plex watchlist များ",
 	"settings.requests.plexDesc": "သင့် Plex watchlist ရှိ ခေါင်းစဉ်များ တောင်းဆိုမှုများ ဖြစ်လာမည်",
 	"settings.requests.plexOn": "Plex watchlist များမှ တောင်းဆိုရန်",
-	"settings.requests.plexOnHint": "လူတစ်ဦးစီက ကျွန်ုပ်၏အကောင့်တွင် ဖွင့်သည်။ ၎င်းတို့၏ ကန့်သတ်ချက်များ သက်ရောက်သည်။",
+	"settings.requests.plexOnHint": "လူတစ်ဦးစီက အကောင့် တွင် ဖွင့်သည်။ ၎င်းတို့၏ ကန့်သတ်ချက်များ သက်ရောက်သည်။",
 	"settings.requests.plexEveryone": "Plex ဖြင့်ဝင်သူတိုင်းအတွက် ဖွင့်ရန်",
 	"settings.requests.plexEveryoneHint": "မည်သူမဆို ကျွန်ုပ်၏အကောင့်တွင် ကိုယ့်အတွက် ပိတ်နိုင်သည်။",
 	"settings.requests.plexAdd": "တောင်းဆိုထားသော ခေါင်းစဉ်များကို Plex watchlist များသို့ ထည့်ရန်",

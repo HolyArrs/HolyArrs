@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Serverele tale Plex",
 	"settings.mediaServers.plexAddress": "Adresa folosită",
 	"settings.mediaServers.plexRelay": "releu, lent",
-	"settings.mediaServers.plexNotLinked": "Conectează contul Plex în Setări › Autentificare și securitate ca să alegi dintre serverele tale.",
+	"settings.mediaServers.plexNotLinked": "Conectează contul Plex în Setări › Autentificare ca să alegi dintre serverele tale.",
 	"settings.mediaServers.plexUsesSignIn": "Folosește autentificarea ta Plex, deci nu e nevoie de token.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Alegeți un plugin",

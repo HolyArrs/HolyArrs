@@ -12,5 +12,5 @@
 	"settings.layout.signInAgainTitle": "Log masuk semula dahulu",
 	"settings.layout.confirmPasswordLabel": "Sahkan kata laluan anda",
 	"settings.layout.confirmPasswordDesc": "Kunci, kata laluan, orang dan sandaran memerlukan kata laluan anda. Sah selama 10 minit.",
-	"settings.layout.backTo": "Back to {name}"
+	"settings.layout.backTo": "Kembali ke {name}"
 }

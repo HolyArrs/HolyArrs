@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Výchozí nastavení filmů a seriálů uloženo",
-	"settings.titleDefaults.title": "Výchozí nastavení filmů a seriálů",
-	"settings.titleDefaults.titleReadOnly": "Výchozí nastavení filmů a seriálů, jen pro čtení",
+	"settings.titleDefaults.saved": "Výchozí hodnoty filmů a seriálů uloženy",
+	"settings.titleDefaults.title": "Výchozí hodnoty filmů a seriálů",
+	"settings.titleDefaults.titleReadOnly": "Výchozí hodnoty filmů a seriálů, jen pro čtení",
 	"settings.titleDefaults.readOnly": "Změna vyžaduje oprávnění k nastavení.",
 	"settings.titleDefaults.movies": "Filmy",
 	"settings.titleDefaults.folder": "Složka knihovny",

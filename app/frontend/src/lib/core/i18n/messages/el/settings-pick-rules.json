@@ -1,7 +1,7 @@
 {
 	"settings.pickRules.everyKind": "Όλα τα είδη",
 	"settings.pickRules.removed": "Το «{name}» αφαιρέθηκε",
-	"settings.pickRules.title": "Ποιότητα",
+	"settings.pickRules.title": "Κανόνες ποιότητας",
 	"settings.pickRules.add": "Προσθήκη συνόλου ποιότητας",
 	"settings.pickRules.yours": "Τα σύνολα ποιότητάς σας",
 	"settings.pickRules.yoursDesc": "Κάθε φάκελος βιβλιοθήκης έχει το δικό του· ένας τίτλος μπορεί να το παρακάμψει",
@@ -14,9 +14,9 @@
 	"settings.pickRules.copy": "Δημιουργία αντιγράφου",
 	"settings.pickRules.remove": "Αφαίρεση",
 	"settings.pickRules.where": "Πού επιλέγεται η ποιότητα",
-	"settings.pickRules.whereFolders": "<a>Φάκελοι βιβλιοθήκης</a>: κάθε φάκελος έχει το δικό του σύνολο ποιότητας, που παίρνει κάθε νέος τίτλος εκεί.",
+	"settings.pickRules.whereFolders": "<a>Φάκελοι</a>: κάθε φάκελος έχει το δικό του σύνολο ποιότητας, που παίρνει κάθε νέος τίτλος εκεί.",
 	"settings.pickRules.whereDefaults": "<a>Προεπιλογές για νέους τίτλους</a>: οι κανόνες που παίρνει μια νέα ταινία ή σειρά.",
-	"settings.pickRules.whereRequests": "<a>Κανόνες αιτημάτων</a>: οι κανόνες που παίρνουν τα εγκεκριμένα αιτήματα.",
+	"settings.pickRules.whereRequests": "<a>Αιτήματα</a>: οι κανόνες που παίρνουν τα εγκεκριμένα αιτήματα.",
 	"settings.pickRules.whereLists": "<a>Εξωτερικές λίστες</a>: οι κανόνες που παίρνουν οι τίτλοι μιας λίστας.",
 	"settings.pickRules.whereTitle": "Η σελίδα ενός τίτλου, μόνο για αυτόν τον τίτλο",
 	"settings.pickRules.hint": "Αντιγράψτε ένα έτοιμο σύνολο για να φτιάξετε το δικό σας",
@@ -40,10 +40,10 @@
 	"settings.pickRules.check.noAlbum": "Ταιριάζει με {name}, αλλά με κανένα από τα άλμπουμ του.",
 	"settings.pickRules.check.noCopies": "Αυτός ο τίτλος δεν έχει αντίγραφα για κρίση.",
 	"settings.pickRules.check.hasFile": "Έχει αρχείο",
-	"settings.pickRules.types": "Media types",
+	"settings.pickRules.types": "Τύποι πολυμέσων",
 	"settings.pickRules.allTypes": "All",
-	"settings.pickRules.sizes": "Default sizes",
+	"settings.pickRules.sizes": "Προεπιλεγμένα μεγέθη",
 	"settings.pickRules.sizesDesc": "Μικρότερο και μεγαλύτερο αρχείο ανά τύπο· ένα σύνολο ποιότητας μπορεί να έχει τα δικά του",
-	"settings.pickRules.sizesUse": "Use size limits",
-	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
+	"settings.pickRules.sizesUse": "Χρήση ορίων μεγέθους",
+	"settings.pickRules.notYet": "Έρχεται σε επόμενη έκδοση. Δεν αποθηκεύεται ακόμα."
 }

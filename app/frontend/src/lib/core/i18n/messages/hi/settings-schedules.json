@@ -44,7 +44,7 @@
 	"settings.schedules.save": "सेव करें",
 	"settings.schedules.cancel": "रद्द करें",
 	"settings.schedules.stages": "स्टेज",
-	"settings.schedules.stagesNote": "इन्हें <a>हिस्से</a> में रोकें या रीस्टार्ट करें।",
+	"settings.schedules.stagesNote": "इन्हें <a>फ़ीचर</a> में रोकें या रीस्टार्ट करें।",
 	"settings.schedules.allTime": "हर समय",
 	"settings.schedules.skip.nothing": "करने को कुछ नहीं",
 	"settings.schedules.skip.plexOff": "बंद: {page} में {setting} चालू करें",

@@ -13,7 +13,7 @@
 	"setup.addUserPasswordHint": "Унеси корисничко име и лозинку.",
 	"setup.folders": "Фасцикле",
 	"setup.downloader": "Преузимач",
-	"setup.source": "Извор",
+	"setup.source": "Индексер",
 	"setup.alertsNeedKeyOne": "Обавештења: 1 треба кључ",
 	"setup.alertsNeedKey": "Обавештења: {n} треба кључ",
 	"setup.folderNoAccess": "HolyArrs не може да отвори ову фасциклу. Проверите њене дозволе.",

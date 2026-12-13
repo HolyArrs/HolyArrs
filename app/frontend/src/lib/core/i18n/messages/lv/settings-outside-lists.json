@@ -35,7 +35,7 @@
 	"settings.outsideLists.laterHint": "Kas notiek ar sezonu, kas iznāk vēlāk.",
 	"settings.outsideLists.hours": "Lasīt ik pēc",
 	"settings.outsideLists.hoursHint": "6 līdz 168 stundas. Saglabājot to nolasa tagad.",
-	"settings.outsideLists.keep": "Lejupielādēt automātiski",
+	"settings.outsideLists.keep": "Automātiska lejupielāde",
 	"settings.outsideLists.keepShows": "Augstāk izvēlēto sezonu jaunās epizodes tiek lejupielādētas pašas.",
 	"settings.outsideLists.keepMovies": "Pievienotās filmas tiek meklētas, vēlāk arī labāka kopija.",
 	"settings.outsideLists.search": "Meklēt pievienojot",

@@ -127,7 +127,7 @@
 	"settings.users.removedOnServer": "Usunięto na serwerze {word}, więc wyłączono tutaj",
 	"settings.users.delete": "Usuń",
 	"settings.users.deleteName": "Usuń {name}",
-	"settings.users.confirmDelete": "Usunąć {name}? Zostanie wylogowany na stałe, a jego klucze znikną. Jego prośby zostają, jako usunięta osoba.",
+	"settings.users.confirmDelete": "Usunąć {name}? Nie będzie mógł się już zalogować. Jego prośby zostają. Aby kogoś tylko wstrzymać, wyłącz jego konto.",
 	"settings.users.deleteYes": "Usuń osobę",
 	"settings.users.keep": "Zostaw",
 	"settings.users.deleted": "Usunięto {name}",

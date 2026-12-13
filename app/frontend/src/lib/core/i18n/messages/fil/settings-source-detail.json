@@ -1,7 +1,7 @@
 {
 	"settings.sourceDetail.pageTitle": "Health ng {name}",
-	"settings.sourceDetail.source": "Source",
-	"settings.sourceDetail.sources": "Mga Source",
+	"settings.sourceDetail.source": "Indexer",
+	"settings.sourceDetail.sources": "Mga Indexer",
 	"settings.sourceDetail.subtitle": "{format} · {protocol} · priyoridad {priority} · {uses}",
 	"settings.sourceDetail.tryNow": "Subukan ngayon",
 	"settings.sourceDetail.glance": "Sa isang tingin",
@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Average na oras ng sagot kada araw",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Mga kamakailang tawag",
-	"settings.sourceDetail.noRecent": "Wala pang tawag. Subukan ito sa Mga Source.",
+	"settings.sourceDetail.noRecent": "Wala pang tawag. Subukan ito mula sa Mga Indexer.",
 	"settings.sourceDetail.when": "Kailan",
 	"settings.sourceDetail.what": "Ano",
 	"settings.sourceDetail.result": "Resulta",

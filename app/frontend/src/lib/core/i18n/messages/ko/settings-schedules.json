@@ -44,7 +44,7 @@
 	"settings.schedules.save": "저장",
 	"settings.schedules.cancel": "취소",
 	"settings.schedules.stages": "단계",
-	"settings.schedules.stagesNote": "<a>파트</a>에서 일시 중지하거나 다시 시작하세요.",
+	"settings.schedules.stagesNote": "<a>기능</a>에서 일시 중지하거나 다시 시작하세요.",
 	"settings.schedules.allTime": "항상",
 	"settings.schedules.skip.nothing": "할 일 없음",
 	"settings.schedules.skip.plexOff": "꺼짐: {page}에서 {setting}을(를) 켜세요",

@@ -22,7 +22,7 @@
 	"settings.tmdb.never1": "Ang mga file mo, path ng folder o pangalan ng file.",
 	"settings.tmdb.never2": "Ang library mo: aling mga title ang mayroon ka, ano ang dina-download, ang history mo.",
 	"settings.tmdb.never3": "Mga account: user name, password, sign-in session, sino ang nag-request ng ano.",
-	"settings.tmdb.never4": "Mga key at address ng iyong mga Downloader, Source, media server at listahan.",
+	"settings.tmdb.never4": "Mga key at address ng mga Downloader, Indexer, media server at listahan mo.",
 	"settings.tmdb.modeTitle": "Saan galing ang mga detalye",
 	"settings.tmdb.modeServer": "HolyArrs server",
 	"settings.tmdb.modeServerAbout": "Gumagana ang lahat. Dumadaan sa aming server ang mga lookup.",
