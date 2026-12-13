@@ -1,6 +1,6 @@
 // Command sandboxprobe tries one action and exits 0 only if it worked.
 // Usage: sandboxprobe read|write <path> | signalparent | fork <pidfile> | escape <pidfile> | forkmany <n> | sleep |
-// httpget <url> | tls <addr> <name> | tcp <addr> | udp | socket <family> <type> | iouring | unix <path> | symlink <target> <link>
+// httpget <url> | tls <addr> <name> | tcp <addr> | udp | socket <family> <type> | iouring | unix <path> | listen | symlink <target> <link>
 package main
 
 import (
@@ -110,6 +110,15 @@ func main() {
 		var c net.Conn
 		if c, err = net.Dial("unix", os.Args[2]); err == nil {
 			c.Close()
+		}
+	case "listen":
+		// What NVIDIA's library does as it starts.
+		var fd int
+		if fd, err = syscall.Socket(syscall.AF_UNIX, syscall.SOCK_SEQPACKET, 0); err == nil {
+			if err = syscall.Bind(fd, &syscall.SockaddrUnix{Name: "@probe-" + strconv.Itoa(os.Getpid())}); err == nil {
+				err = syscall.Listen(fd, 1)
+			}
+			syscall.Close(fd)
 		}
 	case "symlink":
 		err = os.Symlink(os.Args[2], os.Args[3])

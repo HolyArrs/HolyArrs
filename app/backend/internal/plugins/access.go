@@ -12,6 +12,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 )
 
 // Access approval refusals.
@@ -550,6 +552,11 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 	acc.Folders = folders
 	if err := e.recordMounts(id, folders); err != nil {
 		slog.Warn("plugins: folder mounts not saved", "plugin", id, "err", err)
+	}
+	if accounts.PluginScopesCover(e.GrantedScopes(id), "system.gpu") {
+		if acc.GPU = gpuOn(); !acc.GPU {
+			slog.Warn("plugins: approved for the graphics card, which is off", "plugin", id, "set", envGPU+"=true")
+		}
 	}
 	acc.Events = eventsFor(m, a)
 	acc.Env = append(acc.Env, folderEnv(folders)...)

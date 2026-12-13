@@ -76,6 +76,12 @@ func PluginGroups() []PluginGroup { return slices.Clone(pluginGroups) }
 
 // PluginScopeGroup is the install group of a scope, or "".
 func PluginScopeGroup(scope string) string {
+	// A group that names a whole scope takes it out of its area's group.
+	for _, g := range pluginGroups {
+		if slices.Contains(g.Areas, scope) {
+			return g.ID
+		}
+	}
 	area, _, _ := strings.Cut(scope, ".")
 	for _, g := range pluginGroups {
 		if slices.Contains(g.Areas, area) {
