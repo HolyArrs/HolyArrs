@@ -7,9 +7,11 @@ import (
 	"net/url"
 	"slices"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
@@ -165,4 +167,20 @@ func (l *Linker) plexPages(ctx context.Context, m domain.MediaServer, path strin
 			return out, newest, nil
 		}
 	}
+}
+
+// gone says Plex no longer has an item the index listed.
+func gone(err error) bool { return err != nil && doctor.Of(err) == doctor.NotFound }
+
+// forgetIndex drops a server's kept lists: one was missing a removal (an
+// item went and another came, so the count still matched), and the next
+// read is whole.
+func (l *Linker) forgetIndex(m domain.MediaServer) {
+	prefix := strconv.FormatInt(m.ID, 10) + "|"
+	l.index.Range(func(k, _ any) bool {
+		if strings.HasPrefix(k.(string), prefix) {
+			l.index.Delete(k)
+		}
+		return true
+	})
 }

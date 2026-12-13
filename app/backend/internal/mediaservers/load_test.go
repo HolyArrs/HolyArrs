@@ -57,6 +57,9 @@ func (p *loadPlex) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	switch r.URL.Path {
+	case "/library/metadata/nope":
+		w.WriteHeader(http.StatusNotFound)
+		return
 	case "/accounts":
 		rows = []string{`<Account id="1" name="luis"/>`}
 	case "/library/sections":
@@ -114,9 +117,17 @@ func TestLibraryIndexReadsOnlyChanges(t *testing.T) {
 	if got := p.asked(); !strings.Contains(got, "updatedAt%3E=101") || strings.Count(got, "\n") != 1 {
 		t.Fatalf("asked:\n%s", got)
 	}
+	// One gone and one new: the new one comes back as a change, so the count
+	// no longer matches and the list is read whole.
+	p.set([]string{"50@200", "52@201", "53@202"}, nil)
+	read()
+	p.set([]string{"50@200", "52@201", "54@203"}, nil)
+	if got := read(); !slices.Equal(got, []string{"50@200", "52@201", "54@203"}) {
+		t.Fatalf("swap: %v", got)
+	}
 	// A removed item shows in the count, so the list is read whole.
-	p.set([]string{"50@200", "52@201"}, nil)
-	if got := read(); !slices.Equal(got, []string{"50@200", "52@201"}) {
+	p.set([]string{"50@200"}, nil)
+	if got := read(); !slices.Equal(got, []string{"50@200"}) {
 		t.Fatalf("after a removal: %v", got)
 	}
 }
@@ -222,5 +233,18 @@ func TestOnlyTheChangedCopyIsRefreshed(t *testing.T) {
 	e = domain.Event{Kind: domain.EventTitleRemoved, TitleID: &w.title, Data: map[string]any{"slot_ids": []int64{slot}, "delete_files": true}}
 	if got := l.FoldersOf(context.Background(), e); len(got) != 2 {
 		t.Fatalf("removed: %v, want both copies", got)
+	}
+}
+
+// An item Plex lost in the meantime is skipped, not the end of the pass.
+func TestGoneItemSkipped(t *testing.T) {
+	_, _, l, m := loadServer(t)
+	l.index.Store(strconv.FormatInt(m.ID, 10)+"|1|1", &libList{})
+	if _, err := l.plexLabels(context.Background(), m, "nope"); !gone(err) {
+		t.Fatalf("a missing item reads as %v", err)
+	}
+	l.forgetIndex(m)
+	if _, ok := l.index.Load(strconv.FormatInt(m.ID, 10) + "|1|1"); ok {
+		t.Fatal("kept list not dropped")
 	}
 }

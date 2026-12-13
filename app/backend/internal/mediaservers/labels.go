@@ -256,6 +256,10 @@ func (l *Linker) labelServer(ctx context.Context, m domain.MediaServer, set Labe
 		put := false
 		for _, it := range items[id] {
 			have, err := l.plexLabels(ctx, m, it.ratingKey)
+			if gone(err) {
+				l.forgetIndex(m)
+				continue
+			}
 			if err != nil {
 				return n, err
 			}
