@@ -37,3 +37,21 @@ func TestVersionSavesDoNotWaitForTheFileLock(t *testing.T) {
 		t.Errorf("add: %v", err)
 	}
 }
+
+// A movie's details refresh only writes the database, so it does not wait
+// for a rescan either (#1982: refresh_titles sat still for the whole rescan).
+func TestRefreshDoesNotWaitForTheFileLock(t *testing.T) {
+	s := open(t)
+	p := addRefreshMovies(t, s, 1)
+	svc := &Service{Store: s, Metadata: p, Now: func() time.Time { return now }}
+	var id int64
+	if err := s.Read().QueryRow("SELECT id FROM titles LIMIT 1").Scan(&id); err != nil {
+		t.Fatal(err)
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
+	defer cancel()
+	defer s.LockFiles()()
+	if _, err := svc.RefreshTitle(ctx, id, domain.System, nil); err != nil {
+		t.Errorf("refresh: %v", err)
+	}
+}
