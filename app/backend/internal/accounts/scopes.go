@@ -743,8 +743,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/settings/subtitles/translator/test": webserver.PermSettings,
 	"POST /api/v1/files/{id}/subtitles/translate":     webserver.PermManageLibrary,
 
-	// Reports: anyone signed in reports a problem and sees their own;
-	// fixing and opening again needs manage_library.
+	// Reports: anyone signed in reports a problem and sees their own; fixing and opening again needs manage_library.
 	"GET /api/v1/reports":              webserver.NeedSignedIn,
 	"POST /api/v1/reports":             webserver.NeedSignedIn,
 	"POST /api/v1/reports/{id}/fix":    webserver.PermManageLibrary,

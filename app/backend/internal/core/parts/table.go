@@ -757,8 +757,7 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/settings/subtitles/translator/test": subtitles,
 	"POST /api/v1/files/{id}/subtitles/translate":     subtitles,
 
-	// Requests: asks, limits, and the messages about asks. The follows sit
-	// here too but go with the title's part: they put its dates on the
+	// Requests: asks, limits, and the messages about asks. The follows sit here too but go with the title's part: they put its dates on the
 	// calendar, so they keep working while the Requests are off.
 	"GET /api/v1/asks":                               wishlist,
 	"GET /api/v1/asks/{id}":                          wishlist,

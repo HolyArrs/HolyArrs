@@ -5,20 +5,33 @@
 </script>
 
 <script lang="ts">
-	import { onMount, untrack, type Snippet } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
+	import PosterCard from '#lib/ui/PosterCard.svelte';
+	import IconButton from '#lib/ui/IconButton.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import { SkCard } from '#lib/ui/sk/index.ts';
-	import { discoverCard, type ProviderItem } from '#lib/ui/title-cards.ts';
+	import { cardAction, cardTmdb, discoverCard, followsByTmdb, ownedMark, ownedTitle, type ProviderItem } from '#lib/ui/title-cards.ts';
 	import { api } from '#lib/core/api.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { catalogPath, emptyFilter, type CatalogFilter } from './catalog.ts';
 	import { langName } from './title-words.ts';
 	import type { Genre } from './genres.ts';
 
-	let { type, filter, genres, onchange, card, onloaded }: { type: string; filter: CatalogFilter; genres: Genre[]; onchange: (f: CatalogFilter) => void; card: Snippet<[ExploreCard]>; onloaded?: () => void } = $props();
+	/** What the page knows about a card: its live state, where it opens and what this person may do with it. */
+	interface Cards {
+		live: (c: ExploreCard) => ExploreCard;
+		href: (c: ExploreCard) => string | undefined;
+		may: { manage: boolean; ask: boolean };
+		owned: Parameters<typeof ownedTitle>[1];
+		who: Parameters<typeof ownedMark>[2];
+		busy: (c: ExploreCard) => boolean;
+		quick: (c: ExploreCard, act: 'add' | 'ask') => void;
+	}
+
+	let { type, filter, genres, onchange, page, restore, onrestored }: { type: string; filter: CatalogFilter; genres: Genre[]; onchange: (f: CatalogFilter) => void; page: Cards; restore?: number; onrestored: () => void } = $props();
 
 	let cards = $state<ExploreCard[]>([]);
 	/** The page to ask for, 0 at the end. */
@@ -41,7 +54,7 @@
 			cards = [...cards, ...a.items.map((d) => discoverCard(d, 'catalog')).filter((c) => !have.has(c.key))];
 			next = a.next;
 			kept = { path, at: Date.now(), cards: $state.snapshot(cards) as ExploreCard[], next };
-			onloaded?.();
+			loaded();
 		} catch {
 			if (n === ask) failed = true;
 		} finally {
@@ -53,6 +66,14 @@
 		});
 	}
 
+	/** Back from a title: the scroll returns once the pages are in. */
+	function loaded() {
+		const y = restore;
+		if (y === undefined) return;
+		onrestored();
+		void tick().then(() => scrollTo({ top: y, behavior: 'instant' }));
+	}
+
 	// A new tab or filter starts over.
 	$effect(() => {
 		const p = path;
@@ -62,7 +83,7 @@
 			failed = false;
 			if (kept?.path === p && Date.now() - kept.at < 600_000) {
 				({ cards, next } = kept);
-				onloaded?.();
+				loaded();
 				return;
 			}
 			cards = [];
@@ -107,7 +128,18 @@
 		<Button variant="plain" size="sm" onclick={() => onchange(emptyFilter())}>{t('discover.catalog.clearAll')}</Button>
 	</div>
 	<ul class="grid" aria-busy={busy}>
-		{#each cards as c (c.key)}<li>{@render card(c)}</li>{/each}
+		{#each cards as raw (raw.key)}
+			{@const c = page.live(raw)}
+			{@const act = cardAction(c, page.may)}
+			<li>
+				<PosterCard title={c.name} href={page.href(c)} image={c.image} kind={c.kind} subtitle={c.subtitle} badges={c.badges} typed row="catalog" owned={ownedMark(c, ownedTitle(c, page.owned), page.who)} fresh={c.fresh} actionOnHover
+					preview={cardTmdb(c) && (c.kind === 'movie' || c.kind === 'show') ? { kind: c.kind, tmdb: cardTmdb(c), year: c.year, titleId: c.titleId } : undefined} followTmdb={followsByTmdb(c)}>
+					{#snippet action()}
+						{#if act && cardTmdb(c)}<IconButton icon="plus" label={act === 'add' ? t('discover.explore.add', { name: c.name }) : t('discover.explore.askFor', { name: c.name })} variant="glass" size="lg" aria-haspopup="dialog" aria-busy={page.busy(c) || undefined} onclick={() => page.quick(c, act)} />{/if}
+					{/snippet}
+				</PosterCard>
+			</li>
+		{/each}
 		{#if busy}{#each Array.from({ length: cards.length ? 6 : 18 }, (_, i) => i) as i (i)}<li aria-hidden="true"><SkCard /></li>{/each}{/if}
 	</ul>
 	{#if failed}
