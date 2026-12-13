@@ -5,6 +5,7 @@ import (
 	"errors"
 	"fmt"
 	"log"
+	"slices"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -34,6 +35,10 @@ func (l *Linker) PushWatched(ctx context.Context) error {
 	ms, err := enabledServers(ctx, l.Store.Read())
 	if err != nil {
 		return err
+	}
+	// With no Kodi to write to, marks wait without reading anything.
+	if !slices.ContainsFunc(ms, func(m domain.MediaServer) bool { return m.Kind == "kodi" && m.TokenSecretID != nil }) {
+		return nil
 	}
 	keys, err := mediafiles.TitlesBySourceID(ctx, l.Store.Read())
 	if err != nil {

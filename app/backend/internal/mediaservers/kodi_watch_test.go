@@ -286,3 +286,22 @@ func TestKodiMatchesByPath(t *testing.T) {
 		t.Fatalf("rows: %+v", p.list())
 	}
 }
+
+// Without a Kodi server, a mark waits and nothing is read.
+func TestPushWatchedNoKodi(t *testing.T) {
+	ctx := context.Background()
+	w, l, m, calls, keys := kodiWorld(t, kodiAnswers())
+	if err := Remove(ctx, w.s, w.v, m.ID); err != nil {
+		t.Fatal(err)
+	}
+	if err := setLocalWatched(ctx, w.s, domain.System, localWatch{title: keys["movie|tmdb:66"], watched: true, at: time.Now()}); err != nil {
+		t.Fatal(err)
+	}
+	n := len(calls())
+	if err := l.PushWatched(ctx); err != nil || len(calls()) != n {
+		t.Fatalf("%v, %d calls", err, len(calls())-n)
+	}
+	if marks, _ := localWatches(ctx, w.s.Read()); len(marks) != 1 || marks[0].pushed {
+		t.Fatalf("marks: %+v", marks)
+	}
+}
