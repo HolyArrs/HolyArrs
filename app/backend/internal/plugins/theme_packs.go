@@ -4,6 +4,7 @@ import (
 	"archive/zip"
 	"bytes"
 	"context"
+	"crypto/ed25519"
 	"crypto/sha256"
 	"encoding/hex"
 	"encoding/json"
@@ -65,7 +66,9 @@ type ThemePacks struct {
 	Dir string
 	// ListURL is the https base themes.json and the packs are served from.
 	ListURL string
-	// Engine gives the pinned keys, the HTTP client and the app version.
+	// Keys are the pinned theme list keys, apart from the plugin keys.
+	Keys []ed25519.PublicKey
+	// Engine gives the HTTP client and the app version.
 	Engine *Engine
 
 	mu   sync.Mutex
@@ -353,11 +356,11 @@ func (t *ThemePacks) importBundle(lf *zip.File, files map[string]*zip.File) ([]s
 		return nil, fmt.Errorf("%w: %v", ErrThemePack, err)
 	}
 	e := t.Engine
-	if e == nil || len(e.Keys) == 0 {
+	if e == nil || len(t.Keys) == 0 {
 		return nil, ErrNoKey
 	}
 	// A bundle may be older than the list seen online; it is still signed.
-	list, _, err := e.verify(raw, KindThemes, 0)
+	list, _, err := (&Engine{Keys: t.Keys}).verify(raw, KindThemes, 0)
 	if err != nil {
 		return nil, fmt.Errorf("theme list: %w", err)
 	}
@@ -589,7 +592,7 @@ func newestEntries(entries []Entry) []Entry {
 // for when the address can't be reached.
 func (t *ThemePacks) fetchList(ctx context.Context) (*List, error) {
 	e := t.Engine
-	if e == nil || len(e.Keys) == 0 {
+	if e == nil || len(t.Keys) == 0 {
 		return nil, ErrNoKey
 	}
 	if t.ListURL == "" {
@@ -602,7 +605,7 @@ func (t *ThemePacks) fetchList(ctx context.Context) (*List, error) {
 	raw, err := t.fetcher().fetch(ctx, themeListName)
 	if err == nil {
 		var list *List
-		if list, _, err = e.verify(raw, KindThemes, lastCounter); err == nil {
+		if list, _, err = (&Engine{Keys: t.Keys}).verify(raw, KindThemes, lastCounter); err == nil {
 			t.mu.Lock()
 			t.last = list
 			st := t.load()

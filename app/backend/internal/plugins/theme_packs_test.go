@@ -73,8 +73,8 @@ func (ts *themeServer) publish(t *testing.T, counter uint64, packs map[string][]
 }
 
 func (ts *themeServer) packs(t *testing.T) *plugins.ThemePacks {
-	return &plugins.ThemePacks{Dir: t.TempDir(), ListURL: ts.srv.URL + "/",
-		Engine: &plugins.Engine{Keys: []ed25519.PublicKey{ts.pub}, HTTP: ts.srv.Client()}}
+	return &plugins.ThemePacks{Dir: t.TempDir(), ListURL: ts.srv.URL + "/", Keys: []ed25519.PublicKey{ts.pub},
+		Engine: &plugins.Engine{HTTP: ts.srv.Client()}}
 }
 
 func packSum(b []byte) string {
@@ -188,7 +188,7 @@ func TestThemePackInstallServeUpdateRemove(t *testing.T) {
 	// A bad update leaves the installed pack in place.
 	bad := zipOf(t, zfile{name: "theme.json", body: themeJSON("ocean")}, zfile{name: "assets/light.webp", body: []byte("not a webp at all")})
 	ts.publish(t, 2, map[string][]byte{"ocean@1.1.0": bad})
-	p2 := &plugins.ThemePacks{Dir: p.Dir, ListURL: p.ListURL, Engine: p.Engine}
+	p2 := &plugins.ThemePacks{Dir: p.Dir, ListURL: p.ListURL, Keys: p.Keys, Engine: p.Engine}
 	if err := p2.Install(context.Background(), "ocean"); !errors.Is(err, plugins.ErrThemePack) {
 		t.Fatalf("bad update: %v", err)
 	}
@@ -329,7 +329,9 @@ func TestThemePackDownloadChecks(t *testing.T) {
 		ts.publish(t, 1, map[string][]byte{"ocean@1.0.0": oceanPack(t)})
 		p := ts.packs(t)
 		other, _, _ := ed25519.GenerateKey(nil)
-		p.Engine.Keys = []ed25519.PublicKey{other}
+		p.Keys = []ed25519.PublicKey{other}
+		// A plugin list key never signs for the theme list.
+		p.Engine.Keys = []ed25519.PublicKey{ts.pub}
 		if err := p.Install(ctx, "ocean"); !errors.Is(err, plugins.ErrListSignature) {
 			t.Fatalf("got %v", err)
 		}
@@ -342,7 +344,7 @@ func TestThemePackDownloadChecks(t *testing.T) {
 			t.Fatal(err)
 		}
 		ts.publish(t, 4, map[string][]byte{"ocean@1.1.0": oceanPack(t)})
-		p2 := &plugins.ThemePacks{Dir: p.Dir, ListURL: p.ListURL, Engine: p.Engine}
+		p2 := &plugins.ThemePacks{Dir: p.Dir, ListURL: p.ListURL, Keys: p.Keys, Engine: p.Engine}
 		if err := p2.Install(ctx, "ocean"); !errors.Is(err, plugins.ErrListOlder) {
 			t.Fatalf("got %v", err)
 		}
@@ -371,7 +373,7 @@ func TestThemePackDownloadChecks(t *testing.T) {
 			t.Fatal(err)
 		}
 		ts.srv.Close()
-		p2 := &plugins.ThemePacks{Dir: p.Dir, ListURL: p.ListURL, Engine: p.Engine}
+		p2 := &plugins.ThemePacks{Dir: p.Dir, ListURL: p.ListURL, Keys: p.Keys, Engine: p.Engine}
 		l := p2.List(ctx)
 		if l.Error == "" || len(l.Packs) != 1 || l.Packs[0].State != "installed" {
 			t.Fatalf("offline list %+v", l)
