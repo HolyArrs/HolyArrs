@@ -47,6 +47,8 @@ describe('wishes', () => {
 		expect(wantLabel({ language: 'es', hearing_impaired: 'hi', forced: true }, langs)).toBe('Spanish, hearing-impaired only, forced only');
 		expect(wantLabel({ language: 'en', hearing_impaired: 'normal', forced: false }, langs)).toBe('English');
 		expect(wantLabel({ language: 'xx', hearing_impaired: 'either', forced: false }, langs)).toBe('xx, normal or hearing-impaired');
+		expect(wantLabel({ language: 'es', hearing_impaired: 'normal', forced: false, audio: 'missing' }, langs)).toBe('Spanish, only without Spanish audio');
+		expect(wantLabel({ language: 'en', hearing_impaired: 'normal', forced: true, audio: 'present' }, langs)).toBe('English, forced only, only with English audio');
 		expect(wishLine([], langs)).toBe('None');
 		expect(wishLine([{ language: 'en', hearing_impaired: 'normal', forced: false }, { language: 'es', hearing_impaired: 'normal', forced: false }], langs)).toBe('English · Spanish');
 	});
@@ -152,6 +154,13 @@ describe('scores, sync and progress', () => {
 			{ text: '+34 name matches', matched: true },
 			{ text: 'release group does not match', matched: false }
 		]);
+		expect(
+			scoreLines([
+				{ name: 'hash', points: 0, matched: true, state: 'match' },
+				{ name: 'group', points: 0, matched: false, state: 'unknown' },
+				{ name: 'sync', points: 3, matched: false, state: 'unknown' }
+			]).map((l) => l.text)
+		).toEqual(['made for this exact video file', 'release group unknown', '+3 frame rate unknown']);
 		expect(passes(70, 70)).toBe(true);
 		expect(passes(69, 70)).toBe(false);
 	});

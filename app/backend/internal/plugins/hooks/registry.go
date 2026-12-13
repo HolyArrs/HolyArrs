@@ -101,6 +101,8 @@ func (r *Registry) Widgets() []Widget {
 // PluginPage is one page in the plugins menu.
 type PluginPage struct {
 	Plugin string `json:"plugin"`
+	// PluginName is the plugin's own name, shown with its title actions.
+	PluginName string `json:"plugin_name,omitempty"`
 	Page
 	// For and Kids are the owner's choice of who else may open it, told to
 	// the owner only.

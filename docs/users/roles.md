@@ -85,6 +85,10 @@ The list applies to everyone made from then on:
 - People who join by signing in with Plex, Jellyfin or Emby, single sign-on or trusted proxy sign-in, and people you import from a media server.
 - Invite links that do not pick permissions of their own. The invite form starts with the same ticks, and anything you tick there wins. A link keeps the list from the day it was made, and an admin's link gives only what that admin holds.
 
+### Always get both copies
+
+In the person's editor, under **Qualities**, **Always get both copies** (movies and shows apart) makes each of their requests add the standard copy and the 4K copy. They send one request and pick nothing. It also works for requests made from their Plex watchlist, and it applies even without **Request 4K**, since you decided it for them. It shows once 4K requests are set up under **Settings › Request rules**. The second copy is added when the request is approved.
+
 Without **Request 4K** a person does not see the 4K quality when asking, and HolyArrs refuses a 4K request from them. People who could already ask before **Request 4K** existed were given it on upgrade, so nobody loses 4K; everyone made afterwards starts without it unless you tick it here or on their invite. With **Request 4K** but not **4K requests approved without waiting**, their 4K requests wait for approval.
 
 It never applies to Kids, who stay ask-only, or to admins. Approving, running the Library and changing settings are never on the list; give those one person at a time.

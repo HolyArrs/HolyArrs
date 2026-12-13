@@ -181,7 +181,8 @@ var jobOwners = map[string]Owner{
 	"subtitle_make":      subtitles,
 
 	// Requests.
-	"sync_plex_watchlists": wishlist,
+	"sync_plex_watchlists":    wishlist,
+	"sync_wetrakr_watchlists": wishlist,
 }
 
 // ScreenOwner finds the owner of a web path such as /library/12: the

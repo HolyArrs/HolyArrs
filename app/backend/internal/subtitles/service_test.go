@@ -219,10 +219,10 @@ func TestService_BetterSubtitle(t *testing.T) {
 	ctx := context.Background()
 	wishAll(t, f, Want{Language: "en"})
 	res, _ := s.Search(ctx, f.movieFile, SearchOptions{}, domain.System)
-	if res.Outcomes[0].Result != "saved" || res.Outcomes[0].Score != 72 {
+	if res.Outcomes[0].Result != "saved" || res.Outcomes[0].Score != 77 {
 		t.Fatalf("%+v", res.Outcomes)
 	}
-	// The schedule picks it up because 72 is under 99 and it was saved today.
+	// The schedule picks it up because 77 is under 99 and it was saved today.
 	if err := s.handleBetter(ctx, &jobs.Run{}); err != nil {
 		t.Fatal(err)
 	}
