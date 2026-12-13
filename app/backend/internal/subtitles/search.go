@@ -44,7 +44,7 @@ type SearchOptions struct {
 // Outcome is what a search did for one wanted language.
 type Outcome struct {
 	Want    Want     `json:"want"`
-	Result  string   `json:"result"` // saved, upgraded, none_good_enough, failed, kept, translating or making
+	Result  string   `json:"result"` // saved, upgraded, none_good_enough, failed, kept, translating, making or waiting
 	Path    string   `json:"path,omitempty"`
 	Score   int      `json:"score,omitempty"`
 	Site    string   `json:"site,omitempty"`
@@ -180,6 +180,7 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 		return res, err
 	}
 	var all []Scored
+	answered := false // a site with files made by a person was searched
 	bySite := sc.bySite
 	for order, r := range rows {
 		k, _ := sites.KindOf(r.Kind)
@@ -200,6 +201,7 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 			continue
 		}
 		s.recovered(ctx, r)
+		answered = answered || r.Kind != "plugin"
 		bySite[r.Name] = r
 		for _, c := range cands[:min(len(cands), MaxCandidatesPerSite)] {
 			if r.Kind == "plugin" {
@@ -263,20 +265,53 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 		if t.isNew && out.Result == "none_good_enough" {
 			s.stopgap(ctx, sc, t, choices, &out)
 		}
+		var wait time.Time
+		if out.Result == "none_good_enough" {
+			// A site at its limit, or no site to ask at all, is not a search
+			// that found nothing.
+			wait = s.waitUntil(ctx, fc.item.Kind, answered)
+			if !wait.IsZero() && t.old == nil {
+				out.Result = "waiting"
+			}
+		}
 		if t.old != nil && out.Result == "none_good_enough" {
 			out.Result = "kept"
-			if t.old.Made != nil {
+			if t.old.Made != nil && wait.IsZero() {
 				s.touchStopgap(ctx, t.old.ID)
 			}
 		}
-		s.afterTarget(ctx, fc, t, &out, set, by)
+		s.afterTarget(ctx, fc, t, &out, wait, set, by)
 		res.Outcomes = append(res.Outcomes, out)
 	}
 	return res, nil
 }
 
-// afterTarget records how a target ended: its wish row state and an Event.
-func (s *Service) afterTarget(ctx context.Context, fc *fileCtx, t target, out *Outcome, set Settings, by domain.Actor) {
+// waitUntil says when to look again for a title of this kind that a resting
+// site has not had its turn on: a site at its rate or download limit, or, when
+// no site was searched, a site resting for any reason. Zero means the search
+// that just ran counts.
+func (s *Service) waitUntil(ctx context.Context, itemKind string, answered bool) time.Time {
+	rows, err := database.Select[SiteRow](ctx, s.Store.Read(), "subtitle_sites",
+		"state = 'paused' AND paused_until > ? ORDER BY paused_until", database.FormatTime(now()))
+	if err != nil {
+		return time.Time{}
+	}
+	for _, r := range rows {
+		k, _ := sites.KindOf(r.Kind)
+		if (itemKind == "movie" && !k.Movies) || (itemKind == "episode" && !k.Shows) || r.PausedUntil == nil {
+			continue
+		}
+		limited := r.PauseReason != nil && (*r.PauseReason == sites.KindRateLimited || *r.PauseReason == sites.KindDownloadLimit)
+		if limited || !answered {
+			return *r.PausedUntil
+		}
+	}
+	return time.Time{}
+}
+
+// afterTarget records how a target ended: its wish row state and an Event. A
+// waiting target only gets its retry time.
+func (s *Service) afterTarget(ctx context.Context, fc *fileCtx, t target, out *Outcome, wait time.Time, set Settings, by domain.Actor) {
 	titleID, fileID := fc.title.ID, fc.file.ID
 	slotID := fc.file.SlotIDs[0]
 	switch out.Result {
@@ -288,6 +323,12 @@ func (s *Service) afterTarget(ctx context.Context, fc *fileCtx, t target, out *O
 		s.event(ctx, &domain.Event{Actor: by, Kind: kind, TitleID: &titleID, SlotID: &slotID,
 			Summary: fmt.Sprintf("%s %s subtitle from %s (score %d)", verb, fmtWant(t.want), out.Site, out.Score),
 			Data:    map[string]any{"file_id": fileID, "language": t.want.Language, "path": out.Path, "score": out.Score, "site": out.Site}, GroupKey: "subtitles:" + itoa(fileID)})
+	case "waiting":
+		_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
+			_, err := tx.ExecContext(ctx, "UPDATE subtitles SET next_try_at = ?, updated_at = ? WHERE file_id = ? AND place = 'wish' AND language = ? AND forced = ?",
+				database.FormatTime(wait), database.FormatTime(now()), fileID, t.want.Language, t.want.Forced)
+			return err
+		})
 	case "none_good_enough", "translating", "making":
 		next := now().Add(time.Duration(set.SearchHours) * time.Hour)
 		_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
