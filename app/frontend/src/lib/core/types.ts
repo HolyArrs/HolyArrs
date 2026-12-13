@@ -572,6 +572,7 @@ export interface CalendarEntry {
 	/** An episode: the episodes its season lists, and how many are in the Library. */
 	season_total?: number;
 	season_have?: number;
+	season_last?: number;
 	state?: string;
 	keep_up_to_date?: boolean;
 	versions?: { label: string; state: string }[];

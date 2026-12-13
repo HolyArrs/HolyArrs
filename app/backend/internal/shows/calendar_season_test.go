@@ -96,6 +96,19 @@ func TestCalendarSeasonCountsOrderDroppedSpecials(t *testing.T) {
 		return es[0]
 	}
 	before := entry().SeasonTotal
+	var last int
+	if err := s.Read().QueryRowContext(ctx, `SELECT max(json_extract(numbers, '$.episode')) FROM items WHERE title_id = ? AND kind = 'episode' AND json_extract(numbers, '$.season') = 2`, id).Scan(&last); err != nil {
+		t.Fatal(err)
+	}
+	if got := entry().SeasonLast; got != last {
+		t.Fatalf("season last %d, want %d", got, last)
+	}
+	// A dropped middle episode leaves the finale where it is.
+	exec(`UPDATE items SET dropped_at = '2026-01-01T00:00:00Z' WHERE title_id = ? AND kind = 'episode' AND json_extract(numbers, '$.season') = 2 AND json_extract(numbers, '$.episode') = 2 AND name != 'Return'`, id)
+	if e := entry(); e.SeasonLast != last || e.SeasonTotal != before-1 {
+		t.Fatalf("after dropping episode 2: last %d total %d, want %d and %d", e.SeasonLast, e.SeasonTotal, last, before-1)
+	}
+	exec(`UPDATE items SET dropped_at = NULL WHERE title_id = ?`, id)
 	exec(`UPDATE items SET dropped_at = '2026-01-01T00:00:00Z' WHERE title_id = ? AND name != 'Return' AND id = (SELECT max(id) FROM items WHERE title_id = ? AND json_extract(numbers, '$.season') = 2 AND name != 'Return')`, id, id)
 	if got := entry().SeasonTotal; got != before-1 {
 		t.Fatalf("dropped episode still counted: %d of %d", got, before)

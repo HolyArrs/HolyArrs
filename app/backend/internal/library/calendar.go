@@ -37,6 +37,8 @@ type CalendarEntry struct {
 	// are in the Library in the main Version, counted as the show page counts them.
 	SeasonTotal int `json:"season_total,omitempty"`
 	SeasonHave  int `json:"season_have,omitempty"`
+	// SeasonLast is the highest episode number its season lists: the finale.
+	SeasonLast int `json:"season_last,omitempty"`
 	// State is the main Version's Slot state of the episode. KeepUpToDate
 	// says the title is kept up to date, and an episode or album too; it is
 	// always sent, so a Library date not kept reads apart from a missing one.
@@ -539,6 +541,8 @@ func addSeasonCounts(ctx context.Context, db Reader, es []CalendarEntry) error {
 	rows, err := db.QueryContext(ctx, `SELECT i.title_id,
 		CASE WHEN COALESCE(t.episode_group_id, '') != '' AND json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
 			THEN json_extract(i.numbers, '$.alt_season') ELSE json_extract(i.numbers, '$.season') END AS sn,
+		max(CASE WHEN COALESCE(t.episode_group_id, '') != '' AND json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
+			THEN json_extract(i.numbers, '$.alt_episode') ELSE json_extract(i.numbers, '$.episode') END),
 		count(*), sum(EXISTS (SELECT 1 FROM slots s WHERE s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id ORDER BY is_main DESC, id LIMIT 1)
 			AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))))
 		FROM items i JOIN titles t ON t.id = i.title_id
@@ -551,22 +555,27 @@ func addSeasonCounts(ctx context.Context, db Reader, es []CalendarEntry) error {
 		title  int64
 		season int
 	}
-	counts := map[key][2]int{}
+	counts := map[key][3]int{}
 	for rows.Next() {
 		var id int64
 		var season *int
+		var last *int
 		var total, have int
-		if err := rows.Scan(&id, &season, &total, &have); err != nil {
+		if err := rows.Scan(&id, &season, &last, &total, &have); err != nil {
 			return err
 		}
 		if season != nil {
-			counts[key{id, *season}] = [2]int{total, have}
+			l := 0
+			if last != nil {
+				l = *last
+			}
+			counts[key{id, *season}] = [3]int{total, have, l}
 		}
 	}
 	for i := range es {
 		if es[i].Season != nil {
 			c := counts[key{es[i].TitleID, *es[i].Season}]
-			es[i].SeasonTotal, es[i].SeasonHave = c[0], c[1]
+			es[i].SeasonTotal, es[i].SeasonHave, es[i].SeasonLast = c[0], c[1], c[2]
 		}
 	}
 	return rows.Err()
