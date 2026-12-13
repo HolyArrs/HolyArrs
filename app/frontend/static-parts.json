@@ -100,6 +100,42 @@
     {
       "path": "apps/mdblist.png",
       "name": "MDBList icon"
+    },
+    {
+      "path": "apps/tvdb.svg",
+      "name": "TheTVDB logo"
+    },
+    {
+      "path": "apps/cursor.svg",
+      "name": "Cursor icon"
+    },
+    {
+      "path": "apps/deezer.png",
+      "name": "Deezer icon"
+    },
+    {
+      "path": "apps/fanart.png",
+      "name": "Fanart.tv logo"
+    },
+    {
+      "path": "apps/lmstudio.png",
+      "name": "LM Studio icon"
+    },
+    {
+      "path": "apps/opensubtitles.png",
+      "name": "OpenSubtitles logo"
+    },
+    {
+      "path": "apps/navidrome.png",
+      "name": "Navidrome logo"
+    },
+    {
+      "path": "apps/tvmaze.png",
+      "name": "TVmaze icon"
+    },
+    {
+      "path": "apps/subdl.png",
+      "name": "SUBDL icon"
     }
   ]
 }

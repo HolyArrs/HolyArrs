@@ -8,6 +8,20 @@
 	import kodi from 'simple-icons/icons/kodi.svg?raw';
 	import imdb from 'simple-icons/icons/imdb.svg?raw';
 	import tmdb from 'simple-icons/icons/themoviedatabase.svg?raw';
+	import simkl from 'simple-icons/icons/simkl.svg?raw';
+	import musicbrainz from 'simple-icons/icons/musicbrainz.svg?raw';
+	import wikidata from 'simple-icons/icons/wikidata.svg?raw';
+	import anilist from 'simple-icons/icons/anilist.svg?raw';
+	import youtube from 'simple-icons/icons/youtube.svg?raw';
+	import applemusic from 'simple-icons/icons/applemusic.svg?raw';
+	import authelia from 'simple-icons/icons/authelia.svg?raw';
+	import authentik from 'simple-icons/icons/authentik.svg?raw';
+	import keycloak from 'simple-icons/icons/keycloak.svg?raw';
+	import tailscale from 'simple-icons/icons/tailscale.svg?raw';
+	import openai from 'simple-icons/icons/openai.svg?raw';
+	import claude from 'simple-icons/icons/claude.svg?raw';
+	import ollama from 'simple-icons/icons/ollama.svg?raw';
+	import gemini from 'simple-icons/icons/googlegemini.svg?raw';
 	import { to } from '#lib/core/paths.ts';
 	import { theme } from '#lib/accounts/index.ts';
 
@@ -31,36 +45,64 @@
 	}
 
 	const d = (svg: string) => / d="([^"]+)"/.exec(svg)?.[1] ?? '';
-	// Connected apps: every app HolyArrs links to, as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no official icon (rTorrent, aria2) are left off so no tile is blank; `bleed` logos bring their own square and fill the tile.
+	// Connected apps: every app HolyArrs really links to (downloaders, Source bridges, media servers, Alert apps, lists, data and subtitle sites, sign-in, AI apps, apps it imports from), as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no official icon (rTorrent, aria2, Lingarr, most subtitle sites) are left off so no tile is blank; Overseerr, Jellyseerr and Seerr share one logo, so one tile. `bleed` logos bring their own square and fill the tile. The order mixes kinds so neighbours differ.
 	type AppLogo = { k: string; img?: string; path?: string; fill?: string; grad?: [string, string]; bg?: string; line?: string; bleed?: boolean };
 	const APP_LOGOS: AppLogo[] = [
 		{ k: 'plex', img: '/apps/plex.svg', bg: '#1f1f1f' },
-		{ k: 'jellyfin', path: d(jellyfin), grad: ['#AA5CC3', '#00A4DC'] },
-		{ k: 'emby', path: d(emby), fill: '#fff', bg: '#52B54B' },
-		{ k: 'kodi', path: d(kodi), fill: '#17B2E7' },
 		{ k: 'qbittorrent', img: '/clients/qbittorrent.svg' },
-		{ k: 'transmission', img: '/clients/transmission.svg' },
-		{ k: 'deluge', img: '/clients/deluge.svg' },
-		{ k: 'sabnzbd', img: '/clients/sabnzbd.svg' },
-		{ k: 'nzbget', img: '/clients/nzbget.svg' },
-		{ k: 'prowlarr', img: '/apps/prowlarr.svg' },
-		{ k: 'jackett', img: '/apps/jackett.png', bg: '#fff' },
-		{ k: 'sonarr', img: '/apps/sonarr.svg' },
-		{ k: 'radarr', img: '/apps/radarr.svg' },
 		{ k: 'discord', path: d(discord), fill: '#fff', bg: '#5865F2' },
-		{ k: 'telegram', path: d(telegram), fill: '#26A5E4' },
-		{ k: 'ntfy', path: d(ntfy), fill: '#317F6F' },
-		{ k: 'gotify', img: '/apps/gotify.svg' },
-		{ k: 'pushover', img: '/apps/pushover.svg' },
-		{ k: 'email', line: 'M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5' },
-		{ k: 'webhook', line: 'M9 15.5a3.5 3.5 0 1 1-3-5.9M12 8.5a3.5 3.5 0 1 1 5.6 2.8M15 15.5h-6l3-6.5M18 15.5a3.5 3.5 0 1 1-3 3.4' },
 		{ k: 'trakt', img: '/apps/trakt.svg', bleed: true },
+		{ k: 'sonarr', img: '/apps/sonarr.svg' },
+		{ k: 'opensubtitles', img: '/apps/opensubtitles.png' },
+		{ k: 'tailscale', path: d(tailscale), fill: '#fff', bg: '#242424' },
+		{ k: 'jellyfin', path: d(jellyfin), grad: ['#AA5CC3', '#00A4DC'] },
+		{ k: 'sabnzbd', img: '/clients/sabnzbd.svg' },
+		{ k: 'telegram', path: d(telegram), fill: '#26A5E4' },
 		{ k: 'imdb', path: d(imdb), fill: '#000', bg: '#F5C518' },
+		{ k: 'claude', path: d(claude), fill: '#D97757' },
+		{ k: 'radarr', img: '/apps/radarr.svg' },
+		{ k: 'musicbrainz', path: d(musicbrainz), fill: '#BA478F' },
+		{ k: 'authelia', path: d(authelia), fill: '#fff', bg: '#113155' },
+		{ k: 'emby', path: d(emby), fill: '#fff', bg: '#52B54B' },
+		{ k: 'transmission', img: '/clients/transmission.svg' },
+		{ k: 'ntfy', path: d(ntfy), fill: '#317F6F' },
 		{ k: 'tmdb', path: d(tmdb), grad: ['#90CEA1', '#01B4E4'], bg: '#0D253F' },
-		{ k: 'mdblist', img: '/apps/mdblist.png', bleed: true }
+		{ k: 'prowlarr', img: '/apps/prowlarr.svg' },
+		{ k: 'subdl', img: '/apps/subdl.png', bleed: true },
+		{ k: 'openai', path: d(openai), fill: '#fff', bg: '#0d0d0d' },
+		{ k: 'lidarr', img: '/apps/lidarr.svg' },
+		{ k: 'kodi', path: d(kodi), fill: '#17B2E7' },
+		{ k: 'deluge', img: '/clients/deluge.svg' },
+		{ k: 'gotify', img: '/apps/gotify.svg' },
+		{ k: 'simkl', path: d(simkl), fill: '#fff', bg: '#000' },
+		{ k: 'tvdb', img: '/apps/tvdb.svg', bg: '#1f1f1f' },
+		{ k: 'authentik', path: d(authentik), fill: '#FD4B2D' },
+		{ k: 'seerr', img: '/apps/seerr.svg' },
+		{ k: 'gemini', path: d(gemini), fill: '#8E75B2' },
+		{ k: 'navidrome', img: '/apps/navidrome.png' },
+		{ k: 'nzbget', img: '/clients/nzbget.svg' },
+		{ k: 'pushover', img: '/apps/pushover.svg' },
+		{ k: 'mdblist', img: '/apps/mdblist.png', bleed: true },
+		{ k: 'youtube', path: d(youtube), fill: '#FF0000' },
+		{ k: 'bazarr', img: '/apps/bazarr.png' },
+		{ k: 'ollama', path: d(ollama), fill: '#000', bg: '#fff' },
+		{ k: 'jackett', img: '/apps/jackett.png', bg: '#fff' },
+		{ k: 'tvmaze', img: '/apps/tvmaze.png' },
+		{ k: 'email', line: 'M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5' },
+		{ k: 'applemusic', path: d(applemusic), fill: '#fff', bg: '#FA243C' },
+		{ k: 'keycloak', path: d(keycloak), fill: '#fff', bg: '#4D4D4D' },
+		{ k: 'fanart', img: '/apps/fanart.png' },
+		{ k: 'lmstudio', img: '/apps/lmstudio.png', bleed: true },
+		{ k: 'wikidata', path: d(wikidata), fill: '#006699', bg: '#fff' },
+		{ k: 'webhook', line: 'M9 15.5a3.5 3.5 0 1 1-3-5.9M12 8.5a3.5 3.5 0 1 1 5.6 2.8M15 15.5h-6l3-6.5M18 15.5a3.5 3.5 0 1 1-3 3.4' },
+		{ k: 'deezer', img: '/apps/deezer.png' },
+		{ k: 'anilist', path: d(anilist), fill: '#02A9FF', bg: '#152232' },
+		{ k: 'cursor', img: '/apps/cursor.svg', bleed: true }
 	];
-	// 26 rows of six; 13 rows hold the 26 apps three times over, so sliding 13 rows loops with no seam.
-	const WALL = Array.from({ length: 26 * 6 }, (_, i) => APP_LOGOS[i % APP_LOGOS.length]);
+	// Rows of six, read left to right. LOOP rows hold the apps a whole number of times (50 apps: 25 rows hold them three times), so sliding LOOP rows has no seam; the wall runs 14 rows past it to fill the box. A logo comes round again only after every other app, 8 rows (about 450px) on, so no two copies are on screen together.
+	const gcd = (a: number, b: number): number => (b ? gcd(b, a % b) : a);
+	const LOOP = APP_LOGOS.length / gcd(APP_LOGOS.length, 6);
+	const WALL = Array.from({ length: (LOOP + 14) * 6 }, (_, i) => APP_LOGOS[i % APP_LOGOS.length]);
 	const src = (l: AppLogo) => to(l.k === 'radarr' && theme.value === 'light' ? '/apps/radarr-light.svg' : (l.img ?? ''));
 	// Users: anonymous people in soft colours. You in the middle, six close round you, six smaller in an outer tier between them. Each has a status (0 online, 1 away, 2 busy, 3 offline) for each of four 6s turns; a few change at each turn.
 	const TONE = ['#8fa3b0,#5b6f7c', '#a99bbd,#6f6287', '#c2a585,#8a6d4f', '#8aa6c2,#557089', '#9db394,#62795a', '#c49aa3,#8a5f69', '#a3b8b5,#64807c', '#b8ad8c,#7d7356'];
@@ -89,14 +131,16 @@
 		['4K', 'HDR', '1080p', 'DV', '720p'],
 		['Atmos', 'x265', '2160p', 'DTS-HD', 'AV1'],
 		['480p', 'HDR10+', 'Remux', '5.1', 'WEB-DL'],
-		['TrueHD', '10-bit', 'BluRay', '7.1', 'H.264']
+		['TrueHD', '10-bit', 'BluRay', '7.1', 'H.264'],
+		['DTS:X', 'WEBRip', 'HDR10', 'x264', 'Dolby']
 	];
-	// The order the labels light in (0-19), scattered across the wall.
+	// The order the labels light in (0-24), scattered across the wall.
 	const QLIT = [
 		[0, 7, 14, 3, 18],
 		[11, 1, 16, 9, 5],
 		[17, 12, 4, 19, 8],
-		[6, 15, 10, 2, 13]
+		[6, 15, 10, 2, 13],
+		[22, 20, 24, 21, 23]
 	];
 	// Alerts: five anonymous alert cards with real app logos; the newest drops in at the top and pushes the rest down.
 	const ALERTS = [
@@ -175,7 +219,7 @@
 	{:else if group === 'connections'}
 		<span class="apps">
 			<svg class="defs"><defs>{#each APP_LOGOS.filter((l) => l.grad) as l (l.k)}<linearGradient id="ga-{l.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color={l.grad?.[0]} /><stop offset="1" stop-color={l.grad?.[1]} /></linearGradient>{/each}</defs></svg>
-			<span class="wal"><span class="wl">
+			<span class="wal"><span class="wl" style="--loop: {LOOP * -56}px; animation-duration: {(LOOP * 60) / 13}s">
 				{#each WALL as l, i (i)}
 					<span class="t" class:full={l.bg} class:bleed={l.bleed} style="left: {30 + (i % 6) * 56}px; top: {30 + Math.floor(i / 6) * 56}px;{l.bg ? ` background: ${l.bg}` : ''}">
 						{#if l.img}<img src={src(l)} alt="" decoding="async" />{:else if l.path}<svg viewBox="0 0 24 24"><path fill={l.grad ? `url(#ga-${l.k})` : l.fill} d={l.path} /></svg>{:else if l.line}<svg class="st" viewBox="0 0 24 24"><path d={l.line} /></svg>{/if}
@@ -247,7 +291,7 @@
 
 	@keyframes sweep { to { transform: translateX(100%); } }
 
-	/* Connected apps: a strict grid of app tiles (44px, 12px gaps) on a wall turned like the Library's, sliding up 13 rows a minute and looping. Only the wall layer moves (one composited layer); tiles are never turned on their own. The clip keeps 18px clear under two lines of words (they run 28px into the box). */
+	/* Connected apps: a strict grid of app tiles (44px, 12px gaps) on a wall turned like the Library's, sliding up 13 rows a minute and looping every LOOP rows (set on the layer). Only the wall layer moves (one composited layer); tiles are never turned on their own. The clip keeps 18px clear under two lines of words (they run 28px into the box). */
 	.apps { clip-path: inset(46px 0 0 0); }
 	.apps .defs { position: absolute; width: 0; height: 0; }
 	.apps .wal { position: absolute; inset: -60px -40px; transform: rotate(-12deg); }
@@ -259,7 +303,7 @@
 	.apps .t.bleed img { width: 100%; height: 100%; }
 	.apps .t svg { width: 60%; height: 60%; }
 	.apps .t svg.st { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-	@keyframes a-wall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -728px, 0); } }
+	@keyframes a-wall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, var(--loop), 0); } }
 
 	/* Server: a rack with a heartbeat at 72 a minute (three beats per 2.5 s sweep). */
 	.srv .u { position: absolute; left: 8cqw; right: 8cqw; height: 18cqh; top: calc(var(--k) * 23cqh + 30cqh); background: linear-gradient(180deg, var(--tile), color-mix(in srgb, var(--tile) 80%, var(--text) 8%)); border: 1px solid var(--tile-line); border-radius: 3cqh; box-shadow: 0 1cqh 4cqh var(--art-shadow); display: flex; align-items: center; gap: 3cqw; padding: 0 4cqw; }
@@ -298,18 +342,18 @@
 	@keyframes -global-ua-12 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 0; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
 	@keyframes -global-ua-14 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 1; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
 	/* Quality: a wall of labels in four rows that glide past each other (alternate directions, two copies per row so the loop has no seam); one label at a time lights red with a check. */
-	.qual { --h: calc((100cqh - 4cqh - 18px - 24px) / 4); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 0 4cqh; }
+	.qual { --h: calc((100cqh - 4cqh - 18px - 32px) / 5); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 0 4cqh; }
 	.qr { position: relative; display: flex; gap: 8px; width: max-content; height: var(--h); animation: q-glide calc(38s + var(--r) * 6s) linear infinite; will-change: transform; }
 	.qr:nth-child(even) { animation-direction: reverse; }
 	.bd { position: relative; flex: none; display: block; height: 100%; padding: 0 calc(var(--h) * 0.42); border-radius: calc(var(--h) * 0.18); background: var(--tile); border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); box-shadow: 0 1px 2px var(--art-shadow); backface-visibility: hidden; }
-	.qual .tx { display: grid; place-items: center; height: 100%; color: var(--text); font: 700 calc(var(--h) * 0.4) / 1 var(--font-display, var(--font-ui)); letter-spacing: 0; white-space: nowrap; -webkit-font-smoothing: antialiased; }
+	.qual .tx { display: grid; place-items: center; height: 100%; color: var(--text); font: 700 calc(var(--h) * 0.38) / 1 var(--font-display, var(--font-ui)); letter-spacing: 0; white-space: nowrap; -webkit-font-smoothing: antialiased; }
 	/* The labels are drawn, not text: the card is a picture, so checkers and readers skip them. */
 	.qual .tx::before { content: attr(data-t); }
-	.qual .on { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: calc(var(--h) * 0.14); padding-left: calc(var(--h) * 0.1); border-radius: inherit; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-1)); opacity: 0; animation: q-on 20s linear calc(var(--n) * 1s - 20s) infinite; }
+	.qual .on { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: calc(var(--h) * 0.14); padding-left: calc(var(--h) * 0.1); border-radius: inherit; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-1)); opacity: 0; animation: q-on 25s linear calc(var(--n) * 1s - 25s) infinite; }
 	.qual .on .tx { color: var(--text); height: auto; }
 	.qual .on svg { flex: none; width: calc(var(--h) * 0.38); height: calc(var(--h) * 0.38); fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 	@keyframes q-glide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 4px)); } }
-	@keyframes q-on { 0% { opacity: 0; } 1.5%, 5% { opacity: 1; } 7%, 100% { opacity: 0; } }
+	@keyframes q-on { 0% { opacity: 0; } 1.2%, 4% { opacity: 1; } 5.6%, 100% { opacity: 0; } }
 
 	/* Notifications: anonymous alert cards with real app logos. A new one drops in at the top every 2.5s and pushes the older ones down; the newest carries the red dot. Slots sit 18px under the words; the clip keeps the drop-in from showing over them. */
 	.ntf { clip-path: inset(10px -40px -60px -40px); }
