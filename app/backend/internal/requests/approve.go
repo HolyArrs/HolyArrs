@@ -61,6 +61,9 @@ type AlsoCopy struct {
 	Quality         string `json:"quality"`
 	PickRulesID     int64  `json:"pick_rules_id"`
 	LibraryFolderID int64  `json:"library_folder_id"`
+
+	// added: put in already, before the ask's own copy.
+	added bool
 }
 
 // AlsoNotAdded is said to an approver whose ask was approved but whose
@@ -143,9 +146,10 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	// The line approved: the one asked for, or the approver's pick (any line
 	// of the kind, shown or not), with its name as it is now.
 	var line QualityLine
+	var lines []QualityLine
 	hasLine := false
 	if a.Kind != "artist" {
-		lines, err := qualityLines(ctx, db, set, a.Kind)
+		lines, err = qualityLines(ctx, db, set, a.Kind)
 		if err != nil {
 			return a, false, err
 		}
@@ -157,7 +161,7 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 			}
 		}
 		line, hasLine = lineByID(lines, want)
-		if err := checkAlso(ctx, db, lines, a.Kind, opt.AlsoCopies); err != nil {
+		if err := checkAlso(ctx, db, lines, a.Kind, want, opt.AlsoCopies); err != nil {
 			return a, false, err
 		}
 	}
@@ -243,6 +247,23 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 			opt.AudioLanguages = nil
 		}
 	}
+	// A 4K ask approved with the main copy too: the main copy goes in first,
+	// so the title is added as it would be had both been asked for (main
+	// copy, 4K beside it). addAlso finds it there afterwards.
+	if a.FourK {
+		early, cancel := context.WithTimeout(context.WithoutCancel(ctx), approveAddLimit)
+		for i, c := range opt.AlsoCopies {
+			if l, ok := lineByID(lines, c.Quality); ok && c.Quality != QualityFourK {
+				if err := s.addOneCopy(early, a, set, l, c, by); err != nil {
+					log.Printf("asks: main copy %s of ask %d: %v", c.Quality, a.ID, err)
+				} else {
+					// Shared with the caller's slice: addAlso skips it.
+					opt.AlsoCopies[i].added = true
+				}
+			}
+		}
+		cancel()
+	}
 	var tid int64
 	var kept bool
 	switch a.Kind {
@@ -319,9 +340,9 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 
 // checkAlso refuses further copies that could not be added, before the ask is
 // decided.
-func checkAlso(ctx context.Context, db querier, lines []QualityLine, kind string, also []AlsoCopy) error {
-	// One further copy a line, and there are no more copies than lines.
-	seen := map[string]bool{}
+func checkAlso(ctx context.Context, db querier, lines []QualityLine, kind, approved string, also []AlsoCopy) error {
+	// One copy a line, the approved one included, so no more copies than lines.
+	seen := map[string]bool{approved: true}
 	for _, c := range also {
 		if _, ok := lineByID(lines, c.Quality); !ok || seen[c.Quality] {
 			return ErrQualityNotOffered
@@ -360,24 +381,31 @@ func (s *Service) addAlso(ctx context.Context, a domain.Ask, also []AlsoCopy, by
 	ok := true
 	for _, c := range also {
 		l, found := lineByID(lines, c.Quality)
-		if !found {
+		if !found || c.added {
 			continue
 		}
-		b := a
-		withQuality(&b, l)
-		b.LibraryFolderID = nil
-		opt := ApproveOptions{PickRulesID: c.PickRulesID, LibraryFolderID: c.LibraryFolderID, chosen: c.PickRulesID != 0}
-		if b.Kind == "show" {
-			_, _, err = s.addShowForAsk(ctx, b, set, opt, by)
-		} else {
-			_, _, err = s.addForAsk(ctx, b, set, opt, by)
-		}
-		if err != nil {
+		if err := s.addOneCopy(ctx, a, set, l, c, by); err != nil {
 			log.Printf("asks: further copy %s of ask %d: %v", c.Quality, a.ID, err)
 			ok = false
 		}
 	}
 	return ok
+}
+
+// addOneCopy adds one further copy of ask a's title the way an ask of line l
+// would. A copy already there is left as it is.
+func (s *Service) addOneCopy(ctx context.Context, a domain.Ask, set Settings, l QualityLine, c AlsoCopy, by Person) error {
+	b := a
+	withQuality(&b, l)
+	b.LibraryFolderID = nil
+	opt := ApproveOptions{PickRulesID: c.PickRulesID, LibraryFolderID: c.LibraryFolderID, chosen: c.PickRulesID != 0}
+	var err error
+	if b.Kind == "show" {
+		_, _, err = s.addShowForAsk(ctx, b, set, opt, by)
+	} else {
+		_, _, err = s.addForAsk(ctx, b, set, opt, by)
+	}
+	return err
 }
 
 // approveAddLimit is how long adding an approved title may take. A lookup the

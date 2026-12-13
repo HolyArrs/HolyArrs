@@ -48,4 +48,18 @@ describe('approve copies', () => {
 		const out = plan(ask(1, 'standard'), [ask(2, '4k')], ['4k']);
 		expect(out.map((d) => [d.ask.id, d.mode])).toEqual([[2, 'approve'], [1, 'turn_down']]);
 	});
+	it('names the declined copy', () => {
+		const out = plan(ask(1, 'standard'), [ask(2, '4k')], [MAIN]);
+		expect(out[1].label).toBe(row.pills.find((p) => p.key === '4k')!.label);
+	});
+	it('never declines a request it was not shown', () => {
+		// A 4K request that came in after the sheet opened is not in others: it stays waiting.
+		const out = plan(ask(1, 'standard'), [], [MAIN]);
+		expect(out.map((d) => [d.ask.id, d.mode])).toEqual([[1, 'approve']]);
+	});
+	it('a 4K request with the main copy ticked sends the main copy along', () => {
+		const out = plan(ask(2, '4k'), [], ['4k', MAIN]);
+		expect(out.map((d) => [d.ask.id, d.mode])).toEqual([[2, 'approve']]);
+		expect(out[0].opt?.also).toEqual([{ quality: 'standard', pick_rules_id: 9, library_folder_id: 5 }]);
+	});
 });

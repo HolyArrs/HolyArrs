@@ -11,6 +11,8 @@ export interface Decision {
 	ask: Ask;
 	mode: 'approve' | 'turn_down';
 	opt?: DecideOptions;
+	/** The copy's name, for saying what was declined. */
+	label?: string;
 }
 
 /** The tick a line belongs to: its own for a copy kept apart, else the main copy. */
@@ -84,6 +86,9 @@ export function planApprove(o: {
 		});
 	}
 	const used = new Set(out.map((d) => d.ask.id));
-	for (const a of asks) if (!used.has(a.id) && !o.ticked.includes(copyKey(o.pills, a))) out.push({ ask: a, mode: 'turn_down' });
+	for (const a of asks) {
+		const key = copyKey(o.pills, a);
+		if (!used.has(a.id) && !o.ticked.includes(key)) out.push({ ask: a, mode: 'turn_down', label: o.pills.find((p) => p.key === askedQuality(a))?.label ?? key });
+	}
 	return out;
 }

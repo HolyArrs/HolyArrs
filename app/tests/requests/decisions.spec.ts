@@ -331,6 +331,13 @@ test('approving picks the copies and the Library folder; an unticked 4K request 
 	await win.getByTestId('ask-folder').selectOption({ label: 'Old movies' });
 	await noSidewaysScroll(own);
 	await win.getByRole('button', { name: 'Approve', exact: true }).last().click();
+	// The toast says the 4K request goes with it.
+	await expect(own.getByText('4K declined')).toBeVisible();
+	// Leaving the page inside the Undo time still sends both, in order.
+	await own.keyboard.press('Escape');
+	await expect(win).toBeHidden();
+	await own.getByRole('link', { name: 'Home', exact: true }).first().click();
+	await expect(own).toHaveURL(/\/$/);
 
 	const states = async () => {
 		const { asks } = (await (await call('GET', '/asks')).json()) as { asks: { name: string; four_k?: boolean; state: string }[] };

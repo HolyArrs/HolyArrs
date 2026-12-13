@@ -169,10 +169,13 @@
 		const timer = setTimeout(() => void send(), UNDO_MS);
 		for (const d of open) hold(d.ask.id, d.mode, '', d.opt, send, timer);
 		chosen = new Set();
-		offerUndo(ids, t('requests.page.approvedToast', { one: open[0].ask.name }));
+		// Say what is declined with it, so a ticked-off copy is not a surprise.
+		const off = open.filter((d) => d.mode === 'turn_down').map((d) => d.label ?? d.ask.name);
+		offerUndo(ids, t('requests.page.approvedToast', { one: open[0].ask.name }), off.length ? t('requests.page.declinedToast', { one: off.join(' + ') }) : undefined);
 	}
-	function offerUndo(ids: number[], words: string) {
+	function offerUndo(ids: number[], words: string, body?: string) {
 		const toastId = toasts.push(words, 'ok', {
+			...(body ? { body } : {}),
 			ms: UNDO_MS,
 			action: {
 				label: t('requests.page.undo'),
