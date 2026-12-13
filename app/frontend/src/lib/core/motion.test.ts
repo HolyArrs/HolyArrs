@@ -83,6 +83,23 @@ describe('motion', () => {
 		await a;
 		await Promise.resolve();
 		expect('vtRoot' in el.dataset).toBe(true);
+		// A short page change right after a long one leaves no mark behind.
+		let endL!: () => void;
+		const l = new Promise<void>((r) => (endL = r));
+		const pair = { documentElement: el, startViewTransition: (cb: () => Promise<void> | void) => { void cb(); return { finished: pair.next }; }, next: l as Promise<void> };
+		await navigateWithTransition(nav, pair, true);
+		let endS!: () => void;
+		pair.next = new Promise<void>((r) => (endS = r));
+		await navigateWithTransition(nav, pair, false);
+		expect('vtRoot' in el.dataset).toBe(false);
+		endL();
+		endS();
+		await Promise.resolve();
+		await Promise.resolve();
+		expect('vtRoot' in el.dataset).toBe(false);
+		// A browser that refuses to start leaves no mark either.
+		await navigateWithTransition(nav, { documentElement: el, startViewTransition: () => { throw new Error('hidden'); } }, true);
+		expect('vtRoot' in el.dataset).toBe(false);
 	});
 });
 

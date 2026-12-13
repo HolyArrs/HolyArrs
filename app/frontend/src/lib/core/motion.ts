@@ -6,7 +6,7 @@ type MediaWindow = { matchMedia?: (q: string) => { matches: boolean } };
 
 export type PressKind = 'button' | 'round' | 'card' | 'row';
 
-type TransitionDoc = { startViewTransition?: (cb: () => Promise<void> | void) => unknown };
+type TransitionDoc = { startViewTransition?: (cb: () => Promise<void> | void) => unknown; documentElement?: { dataset: DOMStringMap } };
 
 type PageChange = { complete: Promise<void>; from?: { url: URL } | null; to?: { url: URL } | null };
 
@@ -215,18 +215,28 @@ export function navigateWithTransition(navigation: PageChange, doc: TransitionDo
 	const inSettings = (u?: { url: URL } | null) => !!u && /\/settings(?:\/|$)/.test(u.url.pathname);
 	if (inSettings(navigation.from) && inSettings(navigation.to)) return;
 	const start = doc!.startViewTransition!;
-	const root = long ? (doc as { documentElement?: HTMLElement }).documentElement : undefined;
+	const html = doc!.documentElement;
 	const mine = ++rootFades;
-	if (root) root.dataset.vtRoot = '';
+	if (html) {
+		if (long) html.dataset.vtRoot = '';
+		else delete html.dataset.vtRoot;
+	}
+	// Only the newest page change clears the mark, long or not.
+	const done = () => {
+		if (html && mine === rootFades) delete html.dataset.vtRoot;
+	};
 	return new Promise((resolve) => {
-		const vt = start.call(doc, async () => {
+		let vt: { finished?: Promise<unknown> } | undefined;
+		try {
+			vt = start.call(doc, async () => {
+				resolve();
+				await navigation.complete;
+			}) as typeof vt;
+		} catch {
+			done();
 			resolve();
-			await navigation.complete;
-		}) as { finished?: Promise<unknown> } | undefined;
-		// A newer page change owns the mark once it has started.
-		const done = () => {
-			if (root && mine === rootFades) delete root.dataset.vtRoot;
-		};
+			return;
+		}
 		if (vt?.finished) vt.finished.then(done, done);
 		else done();
 	});
