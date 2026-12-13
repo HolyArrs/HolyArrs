@@ -186,7 +186,6 @@ var routeOwners = map[string]Owner{
 	"POST /api/v1/auth/owner-reset/finish":            Core,
 	"POST /api/v1/auth/reauth":                        Core,
 	"POST /api/v1/auth/setup/done":                    Core,
-	"POST /api/v1/auth/setup/hide-card":               Core,
 	"POST /api/v1/auth/oidc/start":                    Core,
 	"POST /api/v1/auth/oidc/link":                     Core,
 	"GET /api/v1/auth/oidc/callback":                  Core,

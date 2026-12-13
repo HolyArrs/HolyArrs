@@ -99,7 +99,7 @@
 	"settings.requests.autoApproveKinds": "Off = those requests wait for you. Music follows Movies. Plex watchlist titles follow the same switches.",
 	"settings.requests.wetrakr": "WeTrakr watchlists",
 	"settings.requests.wetrakrDesc": "People keep their requests and their WeTrakr watchlist in step",
-	"settings.requests.wetrakrInfo": "WeTrakr asks every app for its own key. <a>Ask WeTrakr for one</a> (redirect address urn:ietf:wg:oauth:2.0:oob), then paste its client id here. Each person signs in under My account.",
+	"settings.requests.wetrakrInfo": "WeTrakr asks every app for its own key. <a>Ask WeTrakr for one</a> (redirect address urn:ietf:wg:oauth:2.0:oob), then paste its client id here. Each person signs in under Settings › Account.",
 	"settings.requests.wetrakrId": "Client ID",
 	"settings.requests.wetrakrSecret": "Client secret (optional)",
 	"settings.requests.wetrakrSecretKept": "A secret is saved. Type a new one to replace it.",

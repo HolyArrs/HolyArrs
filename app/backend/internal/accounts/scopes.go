@@ -162,7 +162,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/auth/logout":                   webserver.NeedSelf,
 	"POST /api/v1/auth/reauth":                   webserver.NeedSelf,
 	"POST /api/v1/auth/setup/done":               webserver.NeedOwner,
-	"POST /api/v1/auth/setup/hide-card":          webserver.NeedOwner,
 	"POST /api/v1/auth/setup/link/{kind}":        webserver.NeedOwner,
 	"PUT /api/v1/auth/setup/account":             webserver.NeedOwner,
 	"POST /api/v1/auth/oidc/link":                webserver.NeedSelf,

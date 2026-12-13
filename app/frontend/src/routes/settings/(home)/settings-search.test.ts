@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { entryWords, resultKey, searchSettings, settingIndex, type SettingEntry } from './settings-search.ts';
 import { lang } from '#lib/core/i18n/i18n.svelte.ts';
 import enIndex from '#lib/core/i18n/messages/en/settings-index.json';
-import deIndex from '#lib/core/i18n/messages/de/settings-index.json';
+import deIndex from '#lib/core/i18n/test-words/de/settings-index.json';
 import { sections } from '#lib/core/settings.ts';
 
 // The Settings home puts each page in front of the hand-made entries (see +page.svelte), so the same list is searched here.

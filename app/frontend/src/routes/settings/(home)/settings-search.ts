@@ -90,6 +90,7 @@ export const inMaintenance: Record<string, string> = { '/settings/schedules': 'j
 
 export const settingIndex: SettingEntry[] = [
 	e('/settings/appearance', 'theme', 'Theme', 'appearance light dark automatic mode colours colors night'),
+	e('/settings/appearance', 'theme-admin-card', 'Default theme for everyone', 'theme default server everyone sign-in page'),
 	e('/settings/appearance', 'look', 'Look', 'minimal plain simple calm no photos no glow autoplay'),
 	e('/settings/appearance', 'language', 'Language', 'language translation locale english words'),
 	e('/settings/appearance', 'autoplay-trailers', 'Play trailers by themselves', 'autoplay trailers video explore muted'),
@@ -97,6 +98,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/appearance', 'discreet-signin', 'Discreet sign-in', 'plain login hide posters artwork logo remembered accounts privacy'),
 	e('/settings/appearance', 'row-titles-card', 'Explore row titles', 'explore rows titles names layers taste'),
 	e('/settings/appearance', 'ratings', 'Ratings', 'ratings scores imdb rotten tomatoes critics audience metacritic letterboxd trakt tmdb'),
+	e('/settings/appearance', 'motion-card', 'Show particles', 'particles effects animation amount theme'),
 	e('/settings/this-app', 'storage-card', 'Storage', 'paths config folder disk free space where things are stored', true),
 	e('/settings/this-app', 'count-install', 'Count this install', 'install count country privacy metadata server', true),
 	e('/settings/this-app', 'picture-storage', 'Picture storage', 'picture cache artwork posters covers gb', true),
@@ -115,14 +117,17 @@ export const settingIndex: SettingEntry[] = [
 		get words() { return `clean up cleanup delete remove watched unwatched old maintainerr ${t('mediafiles.cleanup.leavingSoon')}`; }
 	},
 	e('/settings/library-folders', 'import-folders', 'Extra import folders', 'import files by hand manual import allowed folders downloads loose files'),
+	e('/settings/library-folders', 'trailers', 'Trailer files', 'save trailers beside movies shows trailer quality audio language'),
 	e('/settings/title-defaults', 'td-movie-folder', 'Library folder for new movies', 'movies defaults root folder new movie add where'),
 	e('/settings/title-defaults', 'td-movie-rules', 'Quality for new movies', 'movies defaults quality profile new movie add'),
+	e('/settings/title-defaults', 'td-movie-4k', 'Also keep a 4K copy of new movies', 'movies defaults 4k uhd 2160p second copy'),
 	e('/settings/title-defaults', 'td-movie-keep', 'Keep new movies up to date', 'movies defaults monitor new movie add'),
 	e('/settings/title-defaults', 'td-movie-search', 'Search when a movie is added', 'movies defaults search on add start search now'),
 	e('/settings/title-defaults', 'td-gate', 'Release gate for new movies', 'minimum availability announced in cinemas released digital disc', true),
 	e('/settings/title-defaults', 'td-gate-days', 'Extra days after the Release gate', 'delay days gate wait', true),
 	e('/settings/title-defaults', 'td-show-folder', 'Library folder for new shows', 'shows tv defaults root folder new show add where'),
 	e('/settings/title-defaults', 'td-show-rules', 'Quality for new shows', 'shows tv defaults quality profile new show add'),
+	e('/settings/title-defaults', 'td-show-4k', 'Also keep a 4K copy of new shows', 'shows tv defaults 4k uhd 2160p second copy'),
 	e('/settings/title-defaults', 'td-show-keep', 'Keep new shows up to date', 'shows tv defaults monitor new show add'),
 	e('/settings/title-defaults', 'td-show-search', 'Search when a TV show is added', 'shows tv defaults search on add missing episodes'),
 	e('/settings/title-defaults', 'td-seasons', 'Seasons a new TV show keeps up to date', 'shows seasons monitor all future latest none', true),
@@ -205,6 +210,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/download-handling', 'st-stall', 'Stalled after', 'stalled stuck hours download', true),
 	e('/settings/download-handling', 'st-act', 'Give up and try the next Release after', 'give up hours retry', true),
 	e('/settings/download-handling', 'remove-failed', 'Remove failed downloads from the Downloader', 'failed remove cleanup'),
+	e('/settings/download-handling', 'remove-stalled', 'Remove stalled and dead torrents too', 'stalled dead torrents keep seeding holyarrs-keep tag'),
 	e('/settings/download-handling', 'replace-removed', 'Replace downloads removed outside HolyArrs', 'removed outside', true),
 	e('/settings/download-handling', 'remove-defaults', 'What removing a download does by default', 'remove delete files block search again leave it there'),
 	e('/settings/download-handling', 'wait-rule', 'Wait before grabbing', 'prefer usenet torrent delay wait other kind minutes'),
@@ -220,6 +226,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/pick-rules', 'pick-rules-card', 'Waiting for a better Release', 'pick rules wait delay profile torrent usenet prefer protocol minutes'),
 	e('/settings/pick-rules', 'pick-rules-card', 'Release languages', 'pick rules language english french german spanish dubbed original audio'),
 	e('/settings/pick-rules', 'pick-rules-card', 'Fixed copies', 'pick rules proper repack fixed copy re-release'),
+	e('/settings/pick-rules', 'pick-rules-card', 'Library folder for a quality set', 'quality set library folder root folder where new titles go'),
 
 	e('/settings/requests', 'per-week-movies', 'Movie requests each week', 'wishlist limit request quota movies'),
 	e('/settings/requests', 'per-week-shows', 'Show requests each week', 'wishlist limit request quota shows'),
@@ -227,10 +234,13 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/requests', 'ask-folder', 'Library folder for approved requests', 'wishlist approved folder'),
 	e('/settings/requests', 'ask-rules', 'Quality for approved requests', 'wishlist approved pick rules quality', true),
 	e('/settings/requests', 'search-approved', 'Search when approved', 'wishlist approved search'),
+	e('/settings/requests', 'approvals', 'Approve movie and show requests automatically', 'auto approve movies shows music separate approvals owner'),
+	e('/settings/requests', 'anime', 'Anime requests', 'anime movies shows folder quality 4k requests', true),
 	e('/settings/requests', 'plex-watchlists', 'Request from Plex watchlists', 'plex watchlist requests everyone automatic'),
 	e('/settings/requests', 'wetrakr-watchlists', 'WeTrakr watchlists', 'wetrakr watchlist requests client id app key'),
 	e('/settings/requests', 'media-favourites', 'Jellyfin and Emby favourites', 'jellyfin emby favorites favourites requests'),
 	e('/settings/users', 'inv-note', 'Invite someone', 'invite link add user family friend new user'),
+	e('/settings/users', 'inv-note', 'Media server account for an invite', 'invite plex jellyfin emby account share libraries copy settings'),
 	e('/settings/users', 'people-card', 'Users and roles', 'users people roles permissions admin member kid preset devices'),
 	e('/settings/users', 'invites-card', 'Invite links', 'invites take back links'),
 
@@ -247,6 +257,8 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/api', 'keys-card', 'API keys', 'api key token make revoke'),
 
 	e('/settings/media-servers', '', 'Media servers', 'plex jellyfin emby silo library update notify'),
+	e('/settings/media-servers', 'playback-monitoring', 'Monitor playback', 'plex playback monitoring watching now history'),
+	e('/settings/media-servers', 'ms-artwork', 'Plex posters and artwork', 'plex posters artwork backgrounds keep same pictures'),
 	e('/settings/alerts', '', 'Alerts', 'notifications discord telegram ntfy gotify pushover push email webhook notify'),
 	e('/settings/alerts', 'pack-alerts', 'Season pack Alerts', 'season pack one alert per episode'),
 	e('/settings/ai', 'ai-switch', 'AI apps', 'ai assistant claude chatgpt mcp llm agent bot connect turn on off'),
@@ -277,6 +289,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/account', 'alerts-me', 'Alerts for me', 'my email discord notifications'),
 	e('/settings/account', 'watchlist-me', 'My Plex watchlist', 'plex watchlist requests my account'),
 	e('/settings/account', 'wetrakr-me', 'My WeTrakr watchlist', 'wetrakr watchlist requests sign in my account'),
+	e('/settings/account', 'calendar-link', 'Calendar link', 'calendar ical ics subscribe google apple thunderbird'),
 	e('/settings/account', 'sessions-me', 'My signed-in devices', 'sessions devices sign out everywhere')
 ];
 
