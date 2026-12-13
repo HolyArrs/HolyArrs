@@ -1502,6 +1502,7 @@ on_delete
 on_disk
 on_import
 on_rename
+on_titles
 one_way
 only
 only_if_empty
