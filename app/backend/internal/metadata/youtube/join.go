@@ -384,7 +384,8 @@ func makeMoov(mvhd []byte, tracks []*track) ([]byte, error) {
 }
 
 // makeTrak rewrites the source trak: its id, its durations and its sample
-// lists. Edit lists are left out.
+// lists. The source's start offset (its one edit) is kept, so picture and
+// sound stay in step.
 func (t *track) makeTrak(id, ms uint32) ([]byte, error) {
 	tkhd := child(t.trak, "tkhd")
 	mdia := child(t.trak, "mdia")
@@ -421,7 +422,7 @@ func (t *track) makeTrak(id, ms uint32) ([]byte, error) {
 		}
 	}
 	newMinf := makeBox("minf", media, t.makeStbl(stsd))
-	return makeBox("trak", newTkhd, makeBox("mdia", newMdhd, makeBox("hdlr", hdlr), newMinf)), nil
+	return makeBox("trak", newTkhd, t.makeEdts(ms), makeBox("mdia", newMdhd, makeBox("hdlr", hdlr), newMinf)), nil
 }
 
 func (t *track) makeStbl(stsd []byte) []byte {
@@ -470,4 +471,30 @@ func (t *track) makeStbl(stsd []byte) []byte {
 		makeBox("stsz", be32(0, 0, uint32(len(t.samples))), stsz),
 		makeBox("stco", be32(0, uint32(len(t.chunks))), stco))
 	return makeBox("stbl", body...)
+}
+
+// makeEdts carries the source's start offset: H.264 with B-frames shows its
+// first picture a frame after it is decoded, and the edit says where the
+// track really starts. Without one nothing is written.
+func (t *track) makeEdts(ms uint32) []byte {
+	elst := child(t.trak, "edts", "elst")
+	r := &fields{b: elst}
+	version := r.u32() >> 24
+	if r.u32() == 0 || r.bad {
+		return nil
+	}
+	var start int64
+	if version == 1 {
+		r.u32()
+		r.u32()
+		hi, lo := r.u32(), r.u32()
+		start = int64(uint64(hi)<<32 | uint64(lo))
+	} else {
+		r.u32()
+		start = int64(int32(r.u32()))
+	}
+	if r.bad || start <= 0 || start > int64(t.duration) {
+		return nil
+	}
+	return makeBox("edts", makeBox("elst", be32(0, 1, ms, uint32(start), 1<<16)))
 }

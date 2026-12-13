@@ -56,6 +56,15 @@ func TestJoin(t *testing.T) {
 	if err != nil || len(msg) > 0 {
 		t.Fatalf("ffmpeg: %v\n%s", err, msg)
 	}
+	// The picture keeps its start offset, so it stays in step with the sound.
+	probe := func(path string) string {
+		b, _ := exec.Command(filepath.Join(filepath.Dir(ffmpeg), "ffprobe"), "-v", "error", "-select_streams", "v:0",
+			"-show_entries", "stream=start_time", "-of", "csv=p=0", path).Output()
+		return strings.TrimSpace(string(b))
+	}
+	if got, want := probe(out), probe("testdata/picture.mp4"); got != want {
+		t.Errorf("picture starts at %s, the source at %s", got, want)
+	}
 }
 
 func TestJoinRefusesOtherFiles(t *testing.T) {
@@ -96,5 +105,21 @@ func TestFetchInPieces(t *testing.T) {
 	err := Fetch(context.Background(), srv.Client(), srv.URL+"/?sig=secret", 0, &got)
 	if err == nil || strings.Contains(err.Error(), "secret") {
 		t.Errorf("err = %v", err)
+	}
+}
+
+// YouTube's picture files say where the picture starts (one edit); the
+// joined file keeps it, or the picture runs a frame behind the sound.
+func TestJoinKeepsStartOffset(t *testing.T) {
+	elst := makeBox("elst", be32(0, 1, 0, 512, 1<<16))
+	tr := &track{trak: makeBox("edts", elst), timescale: 12288, duration: 12288 * 3}
+	got := tr.makeEdts(3000)
+	want := makeBox("edts", makeBox("elst", be32(0, 1, 3000, 512, 1<<16)))
+	if !bytes.Equal(got, want) {
+		t.Fatalf("edts = %x", got)
+	}
+	tr.trak = nil
+	if tr.makeEdts(3000) != nil {
+		t.Error("an edit written for a track without one")
 	}
 }
