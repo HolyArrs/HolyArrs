@@ -3,7 +3,7 @@
 	"id": "matrix",
 	"name": "Matrix",
 	"author": "HolyArrs",
-	"version": "1",
+	"version": "1.0.0",
 	"description": "Green code rains down a black screen. Terminal green text and a hacker feel, straight out of late-90s sci-fi.",
 	"light": {
 		"bg": "#f1f7f2",

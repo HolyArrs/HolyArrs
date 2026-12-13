@@ -65,19 +65,19 @@ func TestThemeAssetOK(t *testing.T) {
 	}
 }
 
-// Every built-in theme in the web app's list is on the server, with the
-// engine blocks it uses.
+// Only HolyArrs is built in; the web app keeps the same list. Retro, Matrix,
+// Glass, Christmas and Ocean come from the theme list as packs.
 func TestBuiltInThemeEngineBlocks(t *testing.T) {
 	ids := make([]string, 0, len(builtIn))
 	for _, th := range builtIn {
 		ids = append(ids, th.ID)
 	}
-	if !reflect.DeepEqual(ids, builtInIDs) {
+	if !reflect.DeepEqual(ids, builtInIDs) || !reflect.DeepEqual(ids, []string{"holyarrs"}) {
 		t.Fatalf("built-ins %v, list %v", ids, builtInIDs)
 	}
-	glass, _ := BuiltInTheme("glass")
-	ocean, _ := BuiltInTheme("ocean")
-	if glass.Backdrop == nil || glass.Surface["floatingBars"] != true || ocean.Effects.Particles != "aquarium" {
-		t.Errorf("glass %v %v, ocean %v", glass.Backdrop, glass.Surface, ocean.Effects.Particles)
+	for _, id := range []string{"retro", "matrix", "glass", "christmas", "ocean"} {
+		if _, ok := BuiltInTheme(id); ok {
+			t.Errorf("%s is still built in", id)
+		}
 	}
 }

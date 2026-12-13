@@ -36,7 +36,7 @@ func TestThemeFilesMatchWebApp(t *testing.T) {
 }
 
 func TestBuiltInThemesAreClean(t *testing.T) {
-	if len(builtIn) != 6 || builtIn[0].ID != "holyarrs" {
+	if len(builtIn) != 1 || builtIn[0].ID != "holyarrs" {
 		t.Fatalf("built-ins: %d, first %q", len(builtIn), builtIn[0].ID)
 	}
 	for _, th := range builtIn {
@@ -143,9 +143,27 @@ func TestCheckThemeNudgesFaintText(t *testing.T) {
 	}
 }
 
+// installFormerBuiltIns hands Auth Christmas, Ocean and Matrix as installed
+// theme packs: they left the app for the theme list, and a pick of one works
+// only while its pack is installed.
+func installFormerBuiltIns(t *testing.T, f *fixture) {
+	t.Helper()
+	var packs []PackTheme
+	for _, id := range []string{"christmas", "ocean", "matrix"} {
+		b, _ := json.Marshal(map[string]any{"id": id, "name": id, "light": map[string]any{"bg": "#ffffff", "text": "#101010"}, "dark": map[string]any{"bg": "#101010", "text": "#f0f0f0"}})
+		th, _, err := CheckTheme(b)
+		if err != nil {
+			t.Fatal(err)
+		}
+		packs = append(packs, PackTheme{ID: id, Version: "1.0.0", Source: "repo", AssetBase: "/api/v1/public/theme-assets/" + id + "/1.0.0/", Theme: th})
+	}
+	f.a.SetThemePacks(func() []PackTheme { return packs })
+}
+
 func TestMyThemeRoutes(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)
+	installFormerBuiltIns(t, f)
 	kid := join(t, f, invite(t, f, own, `{"max_rating":"pg"}`), "kid")
 
 	if resp, out := kid.do(t, f, "GET", "/api/v1/my/theme", ""); resp.StatusCode != 200 || !strings.Contains(out, `"pick":{"id":"holyarrs","mode":"system"`) || !strings.Contains(out, `"saved":false`) {
@@ -268,6 +286,7 @@ func merge(a, b map[string]string) map[string]string {
 func TestSigninThemeAndCustomCSS(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)
+	installFormerBuiltIns(t, f)
 	ana := join(t, f, invite(t, f, own, `{}`), "ana")
 	anon := client(t)
 

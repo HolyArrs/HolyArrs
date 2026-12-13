@@ -1,5 +1,5 @@
 // The theme engine: the optional blocks (backdrop, surface, decor, particles, displayFont, edge, sound, overrides) are data only,
-// cleaned like the server does; every built-in look comes from its JSON; and no code or CSS keys off a theme id or uses a particle
+// cleaned like the server does; every look comes from its JSON (the theme packs' copies are in test-themes/); and no code or CSS keys off a theme id or uses a particle
 // kind to mean a theme.
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -7,7 +7,9 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BUILT_IN, BUILT_IN_IDS, assetOK, assetUrl, checkTheme, type ThemeFile } from './theme-file.ts';
 import { paint } from './theme-apply.ts';
 
-const byId = (id: string) => BUILT_IN.find((t) => t.id === id)!;
+// Retro, Matrix, Glass, Christmas and Ocean are theme packs now; their theme files are kept here as test copies.
+const PACKS = import.meta.glob<ThemeFile>('./test-themes/*.json', { eager: true, import: 'default' });
+const byId = (id: string) => BUILT_IN.find((t) => t.id === id) ?? PACKS[`./test-themes/${id}.json`];
 const base = () => JSON.parse(JSON.stringify(byId('holyarrs'))) as ThemeFile & Record<string, unknown>;
 
 describe('engine blocks', () => {
@@ -44,7 +46,8 @@ describe('engine blocks', () => {
 		expect(assetOK('fish/clownfish.webp', 'image')).toBe(true);
 		expect(assetOK('dark.mp4', 'image')).toBe(false);
 		for (const bad of ['../dark.webp', '/dark.webp', 'a/b/dark.webp', 'Dark.webp', 'dark.webp?x', 'dark.svg', '']) expect(assetOK(bad, 'image'), bad).toBe(false);
-		expect(assetUrl({ id: 'ocean', version: '1' }, 'fish/')).toBe('/themes/ocean/fish/');
+		expect(assetUrl({ id: 'holyarrs', version: '1' }, 'dark.webp')).toBe('/themes/holyarrs/dark.webp');
+		expect(assetUrl({ id: 'ocean', version: '1' }, 'fish/')).toBe('/api/v1/public/theme-assets/ocean/1/assets/fish/');
 		expect(assetUrl({ id: 'sakura', version: '2' }, 'dark.webp')).toBe('/api/v1/public/theme-assets/sakura/2/assets/dark.webp');
 	});
 
@@ -57,7 +60,7 @@ describe('engine blocks', () => {
 	});
 });
 
-describe('built-in looks come from their JSON', () => {
+describe('theme looks come from their JSON', () => {
 	it('Glass: lit glass and floating bars, per-mode sheen and orb mix', () => {
 		const p = paint(byId('glass'));
 		expect(p.flags).toMatchObject({ glassLit: '', floatingBars: '', frosted: '' });
@@ -77,8 +80,8 @@ describe('built-in looks come from their JSON', () => {
 			expect(p.vars.dark!['--glass-bar-mix']).toBe('40%');
 			expect(p.vars.light!['--glass-sidebar-mix']).toBe('38%');
 		}
-		// The fish pictures are shared (static/particles/fish/), so Ocean names no sprites folder of its own.
-		expect(paint(byId('ocean')).vars.dark!['--particles-sprites']).toBeUndefined();
+		// The Ocean pack brings its own fish, served from the installed pack.
+		expect(paint(byId('ocean')).vars.dark!['--particles-sprites']).toContain('/api/v1/public/theme-assets/ocean/');
 	});
 
 	it('Matrix: tinted picks, accent tiles, shelf halo and fitted display words', () => {
@@ -113,7 +116,7 @@ describe('no theme special cases in code', () => {
 		}
 	};
 	walk(src);
-	const ids = BUILT_IN_IDS.join('|');
+	const ids = [...BUILT_IN_IDS, ...Object.values(PACKS).map((t) => t.id)].join('|');
 	const rules: [string, RegExp][] = [
 		['page switch on a particle kind', /data-particles=['"]?[a-z]/],
 		['backdrop picked by folder', /data-folder/],
@@ -150,7 +153,7 @@ describe('an imported theme that shares a built-in id', () => {
 	afterEach(() => vi.unstubAllGlobals());
 
 	const imported = (): ThemeFile => {
-		const t = JSON.parse(JSON.stringify(byId('retro'))) as ThemeFile;
+		const t = JSON.parse(JSON.stringify(byId('holyarrs'))) as ThemeFile;
 		t.light!.accent = '#123456';
 		t.dark!.accent = '#abcdef';
 		return t;
@@ -159,23 +162,23 @@ describe('an imported theme that shares a built-in id', () => {
 	it('shows as itself with both modes, and the built-in stays itself', async () => {
 		const s = await import('./theme.svelte.ts');
 		const own = imported();
-		s.setThemePick({ id: 'retro', mine: 4, file: own });
+		s.setThemePick({ id: 'holyarrs', mine: 4, file: own });
 		expect(s.activeTheme().dark?.accent).toBe('#abcdef');
 		expect(s.activeTheme().light?.accent).toBe('#123456');
-		s.setThemePick({ id: 'retro', mine: 0 });
-		expect(s.activeTheme()).toEqual(byId('retro'));
+		s.setThemePick({ id: 'holyarrs', mine: 0 });
+		expect(s.activeTheme()).toEqual(byId('holyarrs'));
 		expect(s.activeTheme().dark).toBeTruthy();
 		// A light-only own theme named like the built-in never takes the built-in's dark mode away.
 		const lightOnly = { ...imported(), dark: undefined };
-		s.setThemePick({ id: 'retro', mine: 9, file: lightOnly });
+		s.setThemePick({ id: 'holyarrs', mine: 9, file: lightOnly });
 		expect(s.activeTheme().dark).toBeUndefined();
-		s.setThemePick({ id: 'retro', mine: 0 });
+		s.setThemePick({ id: 'holyarrs', mine: 0 });
 		expect(s.activeTheme().dark).toBeTruthy();
 	});
 
 	it('keeps its file for the next load even with a built-in id', async () => {
 		const s = await import('./theme.svelte.ts');
-		s.setThemePick({ id: 'retro', mine: 4, file: imported() });
+		s.setThemePick({ id: 'holyarrs', mine: 4, file: imported() });
 		vi.resetModules();
 		const again = await import('./theme.svelte.ts');
 		expect(again.activeTheme().dark?.accent).toBe('#abcdef');

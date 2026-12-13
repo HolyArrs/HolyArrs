@@ -87,7 +87,7 @@ export const theme = $state<{
 });
 
 /** The person's own themes, loaded with loadOwnThemes. */
-export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean; plugins: PluginTheme[] }>({ list: [], max: 50, loaded: false, plugins: [] });
+export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean; plugins: PluginTheme[]; packs: { id: string; theme: ThemeFile }[] }>({ list: [], max: 50, loaded: false, plugins: [], packs: [] });
 
 // Theme files the app was given, found by pick (pickKey): an own theme by its server number and a plugin's by plugin and id, so
 // one that shares an id with a built-in (an imported retro.json) never takes the built-in's place or the other way round.
@@ -258,10 +258,12 @@ export function useSigninTheme(p: { id: string; mode: ThemeChoice; accent?: stri
 /** Loads the person's own themes and makes them known, so a pick of one can be shown. */
 export async function loadOwnThemes(): Promise<void> {
 	try {
-		const r = await api.get<{ themes: OwnTheme[]; max: number; plugins?: PluginTheme[] }>('/my/themes');
+		const r = await api.get<{ themes: OwnTheme[]; max: number; plugins?: PluginTheme[]; packs?: { id: string; theme: ThemeFile }[] }>('/my/themes');
 		ownThemes.list = r.themes ?? [];
 		ownThemes.max = r.max ?? 50;
 		ownThemes.plugins = r.plugins ?? [];
+		// Installed theme packs (Retro, Matrix and the rest came out of the app into the theme list).
+		ownThemes.packs = (r.packs ?? []).filter((p) => checkTheme(p.theme).ok);
 		// A plugin theme in use whose plugin was stopped or removed: the account's answer (the default) takes over.
 		if (theme.plugin && !ownThemes.plugins.some((p) => p.plugin === theme.plugin && p.theme.id === theme.id)) await loadAccountTheme();
 		for (const o of ownThemes.list) {

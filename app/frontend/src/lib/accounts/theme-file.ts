@@ -56,7 +56,7 @@ export const SCHEMA = schema;
 export const DESCRIPTION_MAX = 300;
 
 /** The built-in theme ids in picker order, HolyArrs first; the server keeps the same list (internal/accounts/theme_file.go) and app.html keeps it for the first paint. A pick of an id no longer here falls back to the server default. */
-export const BUILT_IN_IDS = ['holyarrs', 'retro', 'matrix', 'glass', 'christmas', 'ocean'];
+export const BUILT_IN_IDS = ['holyarrs'];
 
 const files = import.meta.glob<ThemeFile>('./themes/*.json', { eager: true, import: 'default' });
 

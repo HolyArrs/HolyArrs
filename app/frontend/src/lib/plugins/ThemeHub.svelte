@@ -38,7 +38,7 @@
 	import { fitChips, arrowKeys } from './actions.ts';
 	import { devLink, devPicture, isProject, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, type PluginsLook } from './view.ts';
 	import type { Plugin } from './types.ts';
-	import { ThemeEditor, ThemeSheets, ThemeAddSheet, ThemeMini, BUILT_IN, activeTheme, dropOwnTheme, loadOwnThemes, ownThemes, setThemePick, switchTheme, theme, overrides, clearOverride, type ThemeFile, type EditInfo } from '#lib/accounts/index.ts';
+	import { ThemeEditor, ThemeSheets, ThemeAddSheet, ThemeMini, BUILT_IN, activeTheme, dropOwnTheme, loadAccountTheme, loadOwnThemes, ownThemes, setThemePick, switchTheme, theme, overrides, clearOverride, type ThemeFile, type EditInfo } from '#lib/accounts/index.ts';
 
 
 	const canManage = $derived(session.s.role === 'owner' || session.s.role === 'admin');
@@ -294,6 +294,8 @@
 		try {
 			await api.post(`/theme-packs/${encodeURIComponent(it.id)}`);
 			toasts.push(t(it.installed ? 'accounts.theme.packUpdated' : 'accounts.theme.packInstalled', { name: it.name }), 'ok');
+			// An account that kept this theme from when it was built in gets its look back now.
+			if (!it.installed) void loadAccountTheme();
 		} catch (e) {
 			toasts.push(t('accounts.theme.packFailed', { name: it.name }), 'fail', { body: message(e) });
 		} finally {

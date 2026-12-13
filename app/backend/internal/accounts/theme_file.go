@@ -635,7 +635,7 @@ func loadThemeSchema() themeSchema {
 // app keeps the same order in lib/accounts/theme-file.ts (and app.html for the
 // first paint). A saved pick of an id no longer here falls back to the server
 // default.
-var builtInIDs = []string{"holyarrs", "retro", "matrix", "glass", "christmas", "ocean"}
+var builtInIDs = []string{"holyarrs"}
 
 func loadBuiltIns() []ThemeFile {
 	var out []ThemeFile

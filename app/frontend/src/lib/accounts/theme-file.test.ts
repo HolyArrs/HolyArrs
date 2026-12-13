@@ -3,6 +3,9 @@ import { describe, expect, it } from 'vitest';
 import { AUTO_KEYS, BUILT_IN, BUILT_IN_IDS, checkTheme, contrast, formatColour, parseColour, type ThemeFile, over } from './theme-file.ts';
 import { paint, pickMode } from './theme-apply.ts';
 
+// Theme packs' theme files, kept as test copies (only HolyArrs is built in).
+const PACKS = import.meta.glob<ThemeFile>('./test-themes/*.json', { eager: true, import: 'default' });
+
 const tokens = readFileSync(new URL('../core/tokens.css', import.meta.url), 'utf8');
 
 function block(selector: string): string {
@@ -18,7 +21,7 @@ function tokenValue(css: string, key: string): string {
 describe('theme files', () => {
 	it('has the 6 built-ins, each clean and readable as shipped', () => {
 		expect(BUILT_IN.map((t) => t.id)).toEqual(BUILT_IN_IDS);
-		expect(BUILT_IN_IDS).toEqual(['holyarrs', 'retro', 'matrix', 'glass', 'christmas', 'ocean']);
+		expect(BUILT_IN_IDS).toEqual(['holyarrs']);
 		expect(BUILT_IN_IDS.every((id) => BUILT_IN.find((t) => t.id === id)!.light && BUILT_IN.find((t) => t.id === id)!.dark)).toBe(true);
 		expect(new Set(BUILT_IN.map((t) => t.name)).size).toBe(BUILT_IN.length);
 		for (const t of BUILT_IN) {
@@ -47,7 +50,7 @@ describe('theme files', () => {
 	});
 
 	it('reads text on see-through surfaces as they show over the page (Glass)', () => {
-		const g = BUILT_IN.find((x) => x.id === 'glass')!;
+		const g = PACKS['./test-themes/glass.json'];
 		for (const m of ['light', 'dark'] as const) {
 			const p = g[m]!;
 			expect(parseColour(p['surface-1'])![3], m).toBeLessThan(1);
@@ -128,7 +131,7 @@ describe('theme files', () => {
 
 describe('theme apply', () => {
 	const holy = BUILT_IN[0];
-	const matrix = BUILT_IN.find((t) => t.id === 'matrix') as ThemeFile;
+	const matrix = PACKS['./test-themes/matrix.json'];
 
 	it('sets nothing for plain HolyArrs, so tokens.css stays the look', () => {
 		expect(paint(holy)).toEqual({ vars: { light: {}, dark: {} }, flags: {} });

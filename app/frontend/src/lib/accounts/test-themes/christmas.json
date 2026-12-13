@@ -3,7 +3,7 @@
 	"id": "christmas",
 	"name": "Christmas",
 	"author": "HolyArrs",
-	"version": "1",
+	"version": "1.0.0",
 	"description": "Snow falls over a cosy winter village at night. Deep navy with warm red and green, lights glowing in the windows. Best in December.",
 	"light": {
 		"bg": "#f3f3f1",
