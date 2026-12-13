@@ -163,6 +163,11 @@ describe('one date per movie', () => {
 		const facts: MovieFacts = { cinema: '2026-11-01', physical: '2026-12-20', have: false };
 		expect([movieDay(facts), movieDay(facts, 'cinema'), movieDay(facts, 'digital')]).toEqual(['2026-12-20', '2026-11-01', undefined]);
 	});
+	it('does not call a movie missing on its cinema day while its home release is ahead', () => {
+		const inCinemas: CalendarEntry = { ...mv(1, 'cinema', '2026-11-01'), home_date: '2027-01-05T00:00:00Z' };
+		expect(itemDot(inCinemas, '2026-12-01')).toBe('upcoming');
+		expect(itemDot(inCinemas, '2027-02-01')).toBe('missing');
+	});
 	it('takes the movie date from the address, then the account, then the tab, else the home release', () => {
 		const m = new Map<string, string>();
 		const store = { getItem: (k: string) => m.get(k) ?? null, setItem: (k: string, v: string) => void m.set(k, v) };

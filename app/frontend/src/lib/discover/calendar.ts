@@ -261,7 +261,9 @@ export function itemDot(e: CalendarEntry, today = ymd(new Date())): ItemDot {
 	if (states.some((x) => gettingStates.has(x))) return 'getting';
 	if (states.some((x) => problemStates.has(x))) return 'problem';
 	if (e.title_id && e.keep_up_to_date === false) return 'notkept';
-	return entryDay(e) < today ? 'missing' : 'upcoming';
+	// A movie in cinemas is not missing while its home release is still ahead.
+	const out = e.kind === 'cinema' && e.home_date ? dayOf(e.home_date) : entryDay(e);
+	return out < today ? 'missing' : 'upcoming';
 }
 
 /** Whether the details window offers a search: anything not yet in the Library (a person may search ahead of the day, as in the old apps). */
