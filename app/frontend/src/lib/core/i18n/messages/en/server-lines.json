@@ -2806,5 +2806,7 @@
 	"server.requests.holyarrs-is-still-starting-try-again": "HolyArrs is still starting; try again",
 	"server.requests.sign-in-with-wetrakr-first": "sign in with WeTrakr first",
 	"server.requests.your-account-may-not-use-wetrakr": "your account may not use WeTrakr here",
-	"server.library.send-missing-file-id-present-file": "send {\"missing\": [<file id>, ...], \"present\": [<file id>, ...]}"
+	"server.library.send-missing-file-id-present-file": "send {\"missing\": [<file id>, ...], \"present\": [<file id>, ...]}",
+	"server.health.setting-is-show-warn-or-off": "setting is \"show\", \"warn\" or \"off\"",
+	"server.health.the-address-check-is-not-running": "the address check is not running"
 }
