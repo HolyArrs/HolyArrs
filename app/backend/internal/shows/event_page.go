@@ -30,7 +30,7 @@ type pageTitle struct {
 	name, kind   string
 	tmdb, source string // the title's TMDB id and where its details come from
 	versions     int
-	custom       bool // the user gave their own title, shown in every language
+	custom       bool   // the user gave their own title, shown in every language
 	original     string // the English name, set when name shows another language
 }
 
