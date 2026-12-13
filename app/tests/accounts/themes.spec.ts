@@ -22,17 +22,16 @@ test.afterAll(async () => {
 	await member?.context().close();
 });
 
-test('the owner picks Neon: the page changes at once, Undo is offered, and the account keeps it', async () => {
+test('the owner picks Matrix: the page changes at once, Undo is offered, and the account keeps it', async () => {
 	await own.goto('/settings/appearance');
 	const cards = own.getByRole('radiogroup', { name: 'Built in' });
 	await expect(cards.getByRole('radio', { name: /HolyArrs/ })).toHaveAttribute('aria-checked', 'true');
 	const saved = own.waitForRequest((r) => r.url().endsWith('/api/v1/my/theme') && r.method() === 'PUT');
-	await cards.getByRole('radio', { name: /Neon/ }).click();
-	expect((await saved).postDataJSON()).toMatchObject({ id: 'neon' });
+	await cards.getByRole('radio', { name: /Matrix/ }).click();
+	expect((await saved).postDataJSON()).toMatchObject({ id: 'matrix' });
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
-	await expect(own.locator('html')).toHaveAttribute('data-pattern', 'grid');
-	await expect(own.getByText('Theme changed to Neon')).toBeVisible();
-	await expect(cards.getByRole('radio', { name: /Neon/ })).toHaveAttribute('aria-checked', 'true');
+	await expect(own.getByText('Theme changed to Matrix')).toBeVisible();
+	await expect(cards.getByRole('radio', { name: /Matrix/ })).toHaveAttribute('aria-checked', 'true');
 	const meta = await own.locator('meta[name=theme-color]').getAttribute('content');
 	expect(meta).toBe(await own.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()));
 });
@@ -70,19 +69,19 @@ test('Retro has Anton titles and hard shadows; HolyArrs puts every value back', 
 
 test('the theme follows the account to another browser', async ({ browser }) => {
 	await own.goto('/settings/appearance');
-	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Holiday/ }).click();
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Matrix/ }).click();
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
 	const other = await fresh(browser);
 	await signIn(other, owner());
 	await expect(other.locator('html')).toHaveAttribute('data-glow', '');
-	expect(await other.evaluate(() => JSON.parse(localStorage.getItem('holyarrs-theme-v2') || '{}').id)).toBe('holiday');
+	expect(await other.evaluate(() => JSON.parse(localStorage.getItem('holyarrs-theme-v2') || '{}').id)).toBe('matrix');
 	await other.context().close();
 });
 
 test('the profile menu offers the last themes and a link to all of them', async () => {
 	await own.goto('/');
 	await own.getByRole('button', { name: /account and appearance/ }).click();
-	await expect(own.getByRole('menuitemcheckbox', { name: 'Holiday' }).or(own.getByRole('menuitemradio', { name: 'Holiday' })).or(own.getByRole('menuitem', { name: 'Holiday' }))).toBeVisible();
+	await expect(own.getByRole('menuitemcheckbox', { name: 'Matrix' }).or(own.getByRole('menuitemradio', { name: 'Matrix' })).or(own.getByRole('menuitem', { name: 'Matrix' }))).toBeVisible();
 	await own.getByRole('menuitem', { name: 'All themes…' }).click();
 	await expect(own).toHaveURL(/\/settings\/appearance#theme$/);
 });
@@ -108,7 +107,7 @@ test('owners see the server part; a member does not', async ({ browser }) => {
 	await expect(member.getByTestId('theme-picker')).toBeVisible();
 	await expect(member.getByTestId('theme-admin')).toHaveCount(0);
 	// A member's own pick never changes the owner's.
-	await member.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Paper/ }).click();
+	await member.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Retro/ }).click();
 	await expect(member.locator('html')).toHaveAttribute('data-theme', 'light');
 	await own.goto('/settings/appearance');
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
@@ -138,10 +137,10 @@ test('Add-ons › Themes lists the same themes, picks one, and the old Plugins a
 	await expect(own.getByTestId('addons-tabs').getByRole('link', { name: 'Themes' })).toHaveAttribute('aria-current', 'page');
 	await expect(own.getByTestId('theme-ai')).toBeVisible();
 	await expect(own.getByTestId('theme-import')).toBeVisible();
-	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Neon/ }).click();
+	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Matrix/ }).click();
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
 	await own.goto('/settings/appearance');
-	await expect(own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Neon/ })).toHaveAttribute('aria-checked', 'true');
+	await expect(own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Matrix/ })).toHaveAttribute('aria-checked', 'true');
 	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
 	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
 });

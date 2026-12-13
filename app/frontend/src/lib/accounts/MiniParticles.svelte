@@ -2,6 +2,7 @@
      the Glass orbs), sized to the card's 1280×720 page and drawn at the card's real pixel size, so a small card costs little.
      `play` false: one frame is drawn and held (snow and orbs hold still). Off under Reduce motion (device or app). -->
 <script lang="ts">
+	import { to } from '#lib/core/paths.ts';
 	import { untrack } from 'svelte';
 	import { KIND_PARAMS, budget, COLOURS, draw, isKind, makeSprite, newEnv, setupCode, spawn, step, stepEnv, type Kind, type Particle } from './particles.ts';
 	import { SNOW_LEVEL_AMOUNT, snowLevel, snowTile } from './snow.ts';
@@ -51,7 +52,7 @@
 		const dark = root.dataset.theme === 'dark' || drawMode === 'dark';
 		const pace = (Number.parseFloat(s.getPropertyValue('--particles-pace')) || KIND_PARAMS[k]?.pace || 1) * spd;
 		const spriteDir = s.getPropertyValue('--particles-sprites').trim().replace(/^"|"$/g, '');
-		const fish = k === 'aquarium' ? loadFishArt(spriteDir || DEFAULT_FISH) : null;
+		const fish = k === 'aquarium' ? loadFishArt(spriteDir || to(DEFAULT_FISH)) : null;
 		const sprites = new Map<string, CanvasImageSource | null>();
 		const sprite = (c: string) => (sprites.has(c) ? sprites.get(c)! : (sprites.set(c, makeSprite(c)), sprites.get(c)!));
 		const env = newEnv();

@@ -3,6 +3,7 @@
      over it (sparse and half see-through, like the snow). Never in the way: no pointer, hidden from screen readers. Off with Reduce
      motion (device or app), with Show particles off, at amount 0, and while the tab is hidden. -->
 <script lang="ts">
+	import { to } from '#lib/core/paths.ts';
 	import { onMount, untrack } from 'svelte';
 	import { particlesPref } from './particles-pref.svelte.ts';
 	import { KIND_PARAMS, amountFactor, budget, capsFor, COLOURS, draw, FRONT, isKind, makeSprite, newEnv, setupCode, spawn, step, stepEnv, type Caps, type Kind, type Particle } from './particles.ts';
@@ -105,7 +106,7 @@
 		const env = newEnv();
 		// The tank's fish pictures: fetched only while the tank shows.
 		const spriteDir = getComputedStyle(root).getPropertyValue('--particles-sprites').trim().replace(/^"|"$/g, '');
-		const fish = k === 'aquarium' ? loadFishArt(spriteDir || DEFAULT_FISH) : null;
+		const fish = k === 'aquarium' ? loadFishArt(spriteDir || to(DEFAULT_FISH)) : null;
 		let dprNow = 1;
 		const sprites = new Map<string, CanvasImageSource | null>();
 		const sprite = (c: string) => {
