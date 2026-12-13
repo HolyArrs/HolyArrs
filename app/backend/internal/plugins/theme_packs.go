@@ -372,6 +372,9 @@ func (t *ThemePacks) keep(packed []byte, id, version, source string) error {
 	if !safeVersion(version) {
 		return fmt.Errorf("%w: version %q", ErrThemePack, version)
 	}
+	if !idRe.MatchString(id) {
+		return fmt.Errorf("%w: bad id %q", ErrThemePack, id)
+	}
 	_, files, err := checkThemePack(packed, id)
 	if err != nil {
 		return err
@@ -385,6 +388,10 @@ func (t *ThemePacks) keep(packed []byte, id, version, source string) error {
 	os.RemoveAll(old)
 	var assets []string
 	for name, b := range files {
+		if name != "theme.json" && !themeAssetRe.MatchString(name) {
+			os.RemoveAll(tmp)
+			return fmt.Errorf("%w: bad file name %q", ErrThemePack, name)
+		}
 		p := filepath.Join(tmp, filepath.FromSlash(name))
 		if err := os.MkdirAll(filepath.Dir(p), 0o700); err != nil {
 			os.RemoveAll(tmp)
