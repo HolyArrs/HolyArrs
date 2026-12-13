@@ -44,6 +44,8 @@ type catalogFilter struct {
 	from, to       string
 	min, max       float64
 	langs, noLangs []string
+	// services are TMDB watch provider ids joined by |, in region.
+	services, region string
 }
 
 // exploreCatalog answers GET /api/v1/explore/catalog?type=&sort=popular|score|newest
@@ -263,6 +265,11 @@ func catalogQuery(ctx context.Context, lister metadata.ExploreLister, f catalogF
 	if f.min > 0 {
 		v.Set("vote_average.gte", strconv.FormatFloat(f.min, 'f', -1, 64))
 	}
+	if f.services != "" {
+		v.Set("with_watch_providers", f.services)
+		v.Set("watch_region", f.region)
+		v.Set("with_watch_monetization_types", "flatrate")
+	}
 	if f.from != "" {
 		v.Set(date+".gte", f.from)
 	}
@@ -324,6 +331,10 @@ func parseCatalog(q url.Values) (catalogFilter, int, error) {
 	code := func(l string) bool { return len(l) == 2 && l[0] >= 'a' && l[0] <= 'z' && l[1] >= 'a' && l[1] <= 'z' }
 	if len(f.langs) > catalogMaxLang || len(f.noLangs) > catalogMaxPick || !all(f.langs, code) || !all(f.noLangs, code) {
 		return f, 0, errors.New("lang and nolang must be two-letter language codes")
+	}
+	f.services, f.region = q.Get("services"), strings.ToUpper(q.Get("region"))
+	if (f.services != "" || f.region != "") && (!metadata.ServiceIDs(f.services) || !IsCountry(f.region)) {
+		return f, 0, errors.New("services needs ids joined by | and region a country code")
 	}
 	page := 1
 	if t := q.Get("page"); t != "" {

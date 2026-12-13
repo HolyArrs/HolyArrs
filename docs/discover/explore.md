@@ -25,6 +25,7 @@ Press **Filters** (next to **Genres**) on **All**, **Movies** or **Shows**, pick
 | Filter | Choices |
 |---|---|
 | **Sort by** | **Popular**, **Top scored** or **Newest** |
+| **Where to watch** | **On my services**: only titles on the streaming services you picked in Trending on streaming |
 | **Genres** | Tap once to show a genre, twice to hide it |
 | **Released** | From and to dates |
 | **TMDB score** | From and to, 0 to 10 |

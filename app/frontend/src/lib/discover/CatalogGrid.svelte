@@ -31,7 +31,7 @@
 		quick: (c: ExploreCard, act: 'add' | 'ask') => void;
 	}
 
-	let { type, filter, genres, onchange, page, restore, onrestored }: { type: string; filter: CatalogFilter; genres: Genre[]; onchange: (f: CatalogFilter) => void; page: Cards; restore?: number; onrestored: () => void } = $props();
+	let { type, filter, genres, onchange, page, services, restore, onrestored }: { type: string; filter: CatalogFilter; genres: Genre[]; onchange: (f: CatalogFilter) => void; page: Cards; services: { ids: number[]; region: string }; restore?: number; onrestored: () => void } = $props();
 
 	let cards = $state<ExploreCard[]>([]);
 	/** The page to ask for, 0 at the end. */
@@ -40,7 +40,7 @@
 	let failed = $state(false);
 	let ask = 0;
 	let sentinel = $state<HTMLElement>();
-	const path = $derived(catalogPath(type, filter, 1));
+	const path = $derived(catalogPath(type, filter, 1, services));
 
 	async function more() {
 		if (busy || !next) return;
@@ -48,7 +48,7 @@
 		failed = false;
 		const n = ask;
 		try {
-			const a = await api.get<{ items: ProviderItem[]; next: number }>(catalogPath(type, filter, next));
+			const a = await api.get<{ items: ProviderItem[]; next: number }>(catalogPath(type, filter, next, services));
 			if (n !== ask) return;
 			const have = new Set(cards.map((c) => c.key));
 			cards = [...cards, ...a.items.map((d) => discoverCard(d, 'catalog')).filter((c) => !have.has(c.key))];
@@ -108,6 +108,7 @@
 		const f = filter;
 		const none = emptyFilter();
 		const out: { key: string; label: string; excluded?: boolean; next: CatalogFilter }[] = [];
+		if (f.mine) out.push({ key: 'mine', label: t('discover.catalog.onMyServices'), next: { ...f, mine: false } });
 		if (f.sort !== 'popular') out.push({ key: 'sort', label: f.sort === 'score' ? t('discover.catalog.topScored') : t('discover.catalog.newest'), next: { ...f, sort: none.sort } });
 		for (const id of f.with) out.push({ key: `g${id}`, label: genreName(id), next: { ...f, with: without(f.with, id) } });
 		for (const id of f.without) out.push({ key: `x${id}`, label: genreName(id), excluded: true, next: { ...f, without: without(f.without, id) } });

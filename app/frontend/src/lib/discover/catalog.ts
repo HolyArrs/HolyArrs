@@ -16,9 +16,11 @@ export interface CatalogFilter {
 	/** Original languages to show and to leave out (two letters). */
 	lang: string[];
 	nolang: string[];
+	/** Only what is on the streaming services this person picked. */
+	mine: boolean;
 }
 
-export const emptyFilter = (): CatalogFilter => ({ sort: 'popular', with: [], without: [], from: '', to: '', min: 0, max: 10, lang: [], nolang: [] });
+export const emptyFilter = (): CatalogFilter => ({ sort: 'popular', with: [], without: [], from: '', to: '', min: 0, max: 10, lang: [], nolang: [], mine: false });
 
 /** The languages the panel offers. */
 export const CATALOG_LANGS = ['ar', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'ta', 'te', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'];
@@ -27,7 +29,7 @@ export const CATALOG_LANGS = ['ar', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'f
 export const MAX_LANG = 5;
 export const MAX_PICK = 10;
 
-const KEYS = ['sort', 'with', 'without', 'from', 'to', 'min', 'max', 'lang', 'nolang'] as const;
+const KEYS = ['sort', 'with', 'without', 'from', 'to', 'min', 'max', 'lang', 'nolang', 'mine'] as const;
 
 export function parseFilter(q: Pick<URLSearchParams, 'get'>): CatalogFilter {
 	const list = (k: string, ok: RegExp, cap: number) => [...new Set((q.get(k) ?? '').split(',').filter((v) => ok.test(v)))].slice(0, cap);
@@ -43,7 +45,8 @@ export function parseFilter(q: Pick<URLSearchParams, 'get'>): CatalogFilter {
 		min: score('min', 0),
 		max: score('max', 10),
 		lang: list('lang', /^[a-z]{2}$/, MAX_LANG),
-		nolang: list('nolang', /^[a-z]{2}$/, MAX_PICK)
+		nolang: list('nolang', /^[a-z]{2}$/, MAX_PICK),
+		mine: q.get('mine') === 'true'
 	};
 }
 
@@ -65,9 +68,14 @@ export function filtering(f: CatalogFilter): boolean {
 }
 
 /** GET /explore/catalog for a tab and page. */
-export function catalogPath(type: string, f: CatalogFilter, page: number): string {
+export function catalogPath(type: string, f: CatalogFilter, page: number, services?: { ids: number[]; region: string }): string {
 	const q = new URLSearchParams({ type });
 	writeFilter(q, f);
+	q.delete('mine');
+	if (f.mine && services?.ids.length) {
+		q.set('services', services.ids.join('|'));
+		q.set('region', services.region);
+	}
 	if (page > 1) q.set('page', String(page));
 	return `/explore/catalog?${q.toString()}`;
 }

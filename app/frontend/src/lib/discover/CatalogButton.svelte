@@ -10,7 +10,7 @@
 </script>
 
 <button class="trigger filter-btn" type="button" aria-haspopup="dialog" onclick={() => (open = true)}><Icon name="sliders" size={16} /><span>{t('discover.catalog.filters')}</span></button>
-<CatalogFilters bind:open value={catalog.picked} genres={catalog.genres} onapply={catalog.set} />
+<CatalogFilters bind:open value={catalog.picked} genres={catalog.genres} services={catalog.services.ids.length} onapply={catalog.set} />
 
 <style>
 	.filter-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }

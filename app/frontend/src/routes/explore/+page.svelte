@@ -214,7 +214,7 @@
 	const genreView = createExploreGenre(genreViewCtx);
 	const catalog = createCatalog({
 		get type() { return type; },
-		get genre() { return genreView.genreOn ? genreView.genre : null; },
+		get genre() { return genreView.genreOn ? genreView.genre : null; }, get services() { return { ids: servicesView.picked ?? [], region: servicesView.region }; },
 		here,
 		changed: () => { settleCancel?.(); back = null; scrollTo({ top: 0, behavior: 'instant' }); }
 	});
@@ -608,7 +608,7 @@
 	{#if type === 'music'}
 		<!-- Music: the music rows above only. -->
 	{:else if catalog.on}
-		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} onchange={catalog.set} restore={back?.y} onrestored={() => (back = null)} page={{ live, href: cardHref, may: { manage, ask: mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
+		<CatalogGrid {type} filter={catalog.filter} genres={catalog.genres} services={catalog.services} onchange={catalog.set} restore={back?.y} onrestored={() => (back = null)} page={{ live, href: cardHref, may: { manage, ask: mayAsk }, owned, who, busy: (c) => !!flow?.busy(c), quick: (c, act) => void quick(c, act) }} />
 	{:else if failed && !okOnce}
 		<LoadError hasData={false} message={t('discover.explore.couldNotLoadExplore')} onretry={load} {busy} />
 	{:else}

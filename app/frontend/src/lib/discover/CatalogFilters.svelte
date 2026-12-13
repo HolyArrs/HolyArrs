@@ -9,7 +9,7 @@
 	import { langName } from './title-words.ts';
 	import type { Genre } from './genres.ts';
 
-	let { open = $bindable(false), value, genres, onapply }: { open?: boolean; value: CatalogFilter; genres: Genre[]; onapply: (f: CatalogFilter) => void } = $props();
+	let { open = $bindable(false), value, genres, services = 0, onapply }: { open?: boolean; value: CatalogFilter; genres: Genre[]; services?: number; onapply: (f: CatalogFilter) => void } = $props();
 
 	let draft = $state<CatalogFilter>(emptyFilter());
 	$effect(() => {
@@ -42,6 +42,12 @@
 			<legend>{t('discover.catalog.sortBy')}</legend>
 			<SegmentedControl options={sorts} value={draft.sort} label={t('discover.catalog.sortBy')} onchange={(s: CatalogSort) => (draft.sort = s)} />
 		</fieldset>
+		{#if services > 0}
+			<fieldset>
+				<legend>{t('discover.catalog.whereToWatch')}</legend>
+				<div class="chips"><Chip icon="tv" label={t('discover.catalog.onMyServices')} selected={draft.mine} onclick={() => (draft.mine = !draft.mine)} /></div>
+			</fieldset>
+		{/if}
 		<fieldset>
 			<legend>{t('discover.explore.genres')}</legend>
 			<div class="chips">

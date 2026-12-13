@@ -24,6 +24,9 @@ describe('catalog filters', () => {
 	it('asks for the tab, the picks and the page', () => {
 		expect(catalogPath('all', { ...emptyFilter(), min: 7 }, 1)).toBe('/explore/catalog?type=all&min=7');
 		expect(catalogPath('shows', emptyFilter(), 3)).toBe('/explore/catalog?type=shows&page=3');
+		const mine = { ...emptyFilter(), mine: true };
+		expect(catalogPath('movies', mine, 1, { ids: [8, 337], region: 'US' })).toBe('/explore/catalog?type=movies&services=8%7C337&region=US');
+		expect(catalogPath('movies', mine, 1, { ids: [], region: 'US' })).toBe('/explore/catalog?type=movies');
 	});
 
 	it('cycles a pick off, shown, left out', () => {

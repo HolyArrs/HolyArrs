@@ -12,6 +12,8 @@ export interface CatalogCtx {
 	here: () => Pick<URL, 'href'> & { searchParams: Pick<URLSearchParams, 'get'> };
 	/** The genre page that is open, if any: filtering from it starts from its genre. */
 	readonly genre: Genre | null;
+	/** The streaming services this person picked, and their region. */
+	readonly services: { ids: number[]; region: string };
 	/** Called once a filter change is in the address, to start at the top. */
 	changed: () => void;
 }
@@ -29,6 +31,9 @@ export function createCatalog(ctx: CatalogCtx) {
 		},
 		get on() {
 			return on;
+		},
+		get services() {
+			return ctx.services;
 		},
 		get genres() {
 			return genres;

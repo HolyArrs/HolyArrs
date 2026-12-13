@@ -38,13 +38,19 @@ func TestExploreCatalog(t *testing.T) {
 		t.Fatalf("languages %v", f.urls)
 	}
 
+	// On my services: the picked services in the person's region.
+	getJSON(t, base+"?type=shows&services=8|337&region=us", 200)
+	if f.asked("discover/tv?") == 0 || f.asked("with_watch_providers=8%7C337") != 1 || f.asked("with_watch_monetization_types=flatrate") != 1 || f.asked("watch_region=US") != 1 {
+		t.Fatalf("services %v", f.urls)
+	}
+
 	// The fake's titles all score 7.5: a ceiling under it leaves nothing.
 	none := getJSON(t, base+"?type=movies&max=7", 200)
 	if len(none["items"].([]any)) != 0 {
 		t.Fatalf("ceiling %v", none)
 	}
 
-	for _, bad := range []string{"?type=music", "?sort=x", "?from=2015", "?min=11", "?with=1", "?nolang=russian", "?page=0"} {
+	for _, bad := range []string{"?type=music", "?sort=x", "?from=2015", "?min=11", "?with=1", "?nolang=russian", "?page=0", "?services=8", "?services=x&region=US"} {
 		getJSON(t, base+bad, 400)
 	}
 	for _, u := range f.urls {

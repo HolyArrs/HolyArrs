@@ -18251,7 +18251,7 @@
     },
     "/api/v1/explore/catalog": {
       "get": {
-        "description": "Movies and shows matching the filters: type (all, movies, shows), sort (popular, score, newest), with and without (genre ids), from and to (dates), min and max (score), lang and nolang (language codes) and page. next is the page to ask for after this one, 0 at the end.",
+        "description": "Movies and shows matching the filters: type (all, movies, shows), sort (popular, score, newest), with and without (genre ids), from and to (dates), min and max (score), lang and nolang (language codes), services and region (watch provider ids joined by | and a country code) and page. next is the page to ask for after this one, 0 at the end.",
         "responses": {
           "200": {
             "description": "One page of titles."
