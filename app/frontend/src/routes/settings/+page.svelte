@@ -199,7 +199,7 @@
 <style>
 	/* Desktop: a compact landing, at most 640px tall and 1180px wide, centred. On short windows it shrinks to fit (main's 24px top and 64px bottom padding taken out), so it never scrolls. */
 	/* Desktop: the grid sits in the middle of the window, across and down, and grows with it (no scroll). */
-	.sx-home { display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: min(1480px, calc((100dvh - var(--topbar) - 88px) * 1.9)); margin-inline: auto; margin-bottom: -40px; height: calc(100dvh - var(--topbar) - 48px); min-height: 420px; }
+	.sx-home { display: flex; flex-direction: column; justify-content: safe center; width: 100%; max-width: min(1480px, calc((100dvh - var(--topbar) - 88px) * 1.9)); margin-inline: auto; margin-bottom: -40px; height: calc(100dvh - var(--topbar) - 48px); min-height: 420px; }
 	.lede { margin: -14px 0 22px; color: var(--text-muted); font: var(--t-body); }
 	/* The top bar hides its search on this page; the field lives here on every width, with Finish setup as a pill at the row's end. */
 	.sx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
