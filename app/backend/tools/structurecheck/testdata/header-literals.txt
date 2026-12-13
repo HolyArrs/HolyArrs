@@ -14,6 +14,7 @@ Connection
 Content-Disposition
 Content-Encoding
 Content-Length
+Content-Range
 Content-Security-Policy
 Content-Type
 Cookie
@@ -72,3 +73,5 @@ X-YouTube-Client-Version
 simkl-api-key
 trakt-api-key
 trakt-api-version
+wetrakr-api-key
+wetrakr-api-version

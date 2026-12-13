@@ -68,10 +68,15 @@ type AddOptions struct {
 	Aliases []string `json:"-"`
 	// MoreVersions are extra wanted copies (for example 4K) next to the main one.
 	MoreVersions []VersionInput `json:"more_versions"`
+	// Copies replaces the Movies and TV defaults when MoreVersions is nil.
+	Copies *Copies `json:"-"`
 	// Tags go onto the movie next to its Library folder's tags for new titles.
 	Tags []string `json:"tags"`
 	// MainFourK adds the main copy as the 4K copy, labelled 4K (a 4K ask).
 	MainFourK bool `json:"-"`
+	// UpgradeOverServer adds a movie a media server holds to get a better
+	// copy: only a Release better than the server's is taken.
+	UpgradeOverServer bool `json:"upgrade_over_server"`
 	// MainLine marks the main copy as the copy of a request line kept as
 	// its own copy, labelled MainLabel (when set).
 	MainLine  string `json:"-"`
@@ -230,6 +235,41 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		return 0, &FolderError{Health: h}
 	}
 
+	ns, err := mediafiles.ReadNaming(ctx, db)
+	if err != nil {
+		return 0, err
+	}
+	if opt.Adopt != nil && opt.Adopt.File != "" {
+		opt.Adopt.MediaInfo = importer.InspectFacts(filepath.Join(lf.Path, filepath.FromSlash(opt.Adopt.File)))
+		if edition := importer.ParsedEdition(path.Base(opt.Adopt.File)); edition != "" {
+			opt.Adopt.MediaInfo["edition"], opt.Adopt.MediaInfo["edition_source"] = edition, "name"
+		}
+	}
+	// A nil list takes the server's default copies; an empty one is the
+	// caller's own choice of none.
+	if opt.MoreVersions == nil {
+		c := opt.Copies
+		if c == nil {
+			d, err := DefaultCopies(ctx, db, "movie")
+			if err != nil {
+				return 0, err
+			}
+			c = &d
+		}
+		main := opt.PickRulesID
+		if main == 0 && lf.DefaultPickRules != nil {
+			main = *lf.DefaultPickRules
+		}
+		// A found file in 4K is the 4K copy: the other one is added.
+		found := opt.Adopt != nil && opt.Adopt.MediaInfo["resolution"] == "2160p"
+		mv, fourK, ok, err := SecondCopy(ctx, db, "movie", *c, main, opt.MainFourK || found, opt.MainLabel)
+		if err != nil {
+			return 0, err
+		}
+		if ok {
+			opt.MainFourK, opt.MoreVersions = fourK, []VersionInput{mv}
+		}
+	}
 	if len(opt.MoreVersions) > 5 {
 		return 0, ErrTooManyVersions
 	}
@@ -248,16 +288,6 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		}
 	}
 
-	ns, err := mediafiles.ReadNaming(ctx, db)
-	if err != nil {
-		return 0, err
-	}
-	if opt.Adopt != nil && opt.Adopt.File != "" {
-		opt.Adopt.MediaInfo = importer.InspectFacts(filepath.Join(lf.Path, filepath.FromSlash(opt.Adopt.File)))
-		if edition := importer.ParsedEdition(path.Base(opt.Adopt.File)); edition != "" {
-			opt.Adopt.MediaInfo["edition"], opt.Adopt.MediaInfo["edition_source"] = edition, "name"
-		}
-	}
 	ds := Dates{Cinema: m.CinemaDate, Digital: m.DigitalDate, Physical: m.PhysicalDate}
 	driver, opens := Gate(gate, delay, ds)
 	aliases := append([]string{}, opt.Aliases...)
@@ -318,6 +348,11 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		applyMovie(t, m, now)
 		if _, err := database.Insert(tx, "titles", t, by); err != nil {
 			return err
+		}
+		if opt.UpgradeOverServer {
+			if err := mediafiles.SetUpgradeOverServer(tx, t.ID); err != nil {
+				return err
+			}
 		}
 		if err := syncMovieCollection(ctx, tx, t.ID, m); err != nil {
 			return err

@@ -76,6 +76,12 @@ test('test_dashboard_drops_open_release_pr_card', () => {
 
 test('test_main_repo_issue_mirrors_fields', () => {
   assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'Reply', roadmap: 'Bugs' }), { dashboard: 'Reply', roadmap: 'Bugs', fieldOnly: false });
+  // Waiting on the reporter: public board shows Needs info, whatever the stage.
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'Waiting', roadmap: 'Scheduled', labels: ['❓ Needs info'] }), { dashboard: 'Waiting', roadmap: 'Needs info', fieldOnly: false });
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'Reply', roadmap: 'Bugs', labels: ['❓ Needs info'] }), { dashboard: 'Reply', roadmap: 'Needs info', fieldOnly: false });
+  // Untriaged stays New; no label stays on its stage.
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'New', roadmap: null, labels: ['❓ Needs info'] }), { dashboard: 'New', roadmap: 'New', fieldOnly: false });
+  assert.deepEqual(place({ isPR: false, repo: MAIN, desk: 'Scheduled', roadmap: 'Scheduled', labels: ['🔧 Fixing'] }), { dashboard: 'Scheduled', roadmap: 'Scheduled', fieldOnly: false });
   assert.deepEqual(place({ isPR: false, repo: MAIN, desk: null, roadmap: null }), { dashboard: 'New', roadmap: 'New', fieldOnly: false });
 });
 
@@ -225,11 +231,9 @@ test('test_unknown_status_skips_item_not_whole_sync', async () => {
   assert.ok(logs.some((l) => /skip .*#1, no Status option "Later"/.test(l)));
 });
 
-test('test_off_board_repos_stay_off_both_boards', () => {
-  for (const repo of ['HolyArrs/HolyArrs-Templates', 'HolyArrs/.github']) {
-    assert.deepEqual(place({ isPR: false, repo, desk: 'New' }), { dashboard: null, roadmap: null, fieldOnly: false });
-    assert.equal(place({ isPR: true, repo, title: 'x', assignees: [], labels: [] }).dashboard, null);
+test('test_every_org_repo_is_on_the_boards', () => {
+  for (const repo of ['HolyArrs/HolyArrs-Templates', 'HolyArrs/.github', 'HolyArrs/HolyArrs-Themes']) {
+    assert.equal(place({ isPR: false, repo, desk: 'New' }).dashboard, 'New');
+    assert.equal(place({ isPR: true, repo, title: 'x', assignees: [], labels: [] }).dashboard, 'New');
   }
-  const p = plan([{ id: 'T1', isPR: false, repo: 'HolyArrs/HolyArrs-Templates', desk: 'New' }], [{ itemId: 'I1', contentId: 'T1', open: true, status: 'New' }], 'dashboard');
-  assert.deepEqual(p.archive.map((a) => a.itemId), ['I1']);
 });

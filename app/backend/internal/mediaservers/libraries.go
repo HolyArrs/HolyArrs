@@ -180,6 +180,26 @@ func (l *Linker) Scan(ctx context.Context, m domain.MediaServer, keys []string) 
 	return nil
 }
 
+// readSections are the Plex libraries the scheduled jobs read: the picked
+// ones, or all of them when none of the picked is on the server.
+func (l *Linker) readSections(ctx context.Context, m domain.MediaServer) ([]plexSection, error) {
+	secs, err := l.plexSections(ctx, m)
+	if err != nil {
+		return nil, err
+	}
+	picked := pickedLibraries(ctx, l.Store.Read(), m.ID)
+	var out []plexSection
+	for _, s := range secs {
+		if slices.Contains(picked, s.Key) {
+			out = append(out, s)
+		}
+	}
+	if len(out) == 0 {
+		return secs, nil
+	}
+	return out, nil
+}
+
 func pickedLibraries(ctx context.Context, q database.Querier, id int64) []string {
 	v := database.SettingOr(ctx, q, watchGroup, libKey+strconv.FormatInt(id, 10), "")
 	if v == "" {

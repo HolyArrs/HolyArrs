@@ -96,7 +96,7 @@ export function createOwnedTitle() {
 		}
 		let busyAction = $state('');
 		const ownFiles = $derived((owned?.slots ?? []).filter((x) => x.file));
-		const ownBadges = $derived(qualityBadges(ownFiles.map((x) => x.file)));
+		const ownBadges = $derived(qualityBadges(owned?.show_files ?? ownFiles.map((x) => x.file)));
 		const ownDownload = $derived((owned?.slots ?? []).find((x) => x.download?.active || x.state === 'downloading' || x.state === 'importing'));
 		const ownFailed = $derived((owned?.slots ?? []).some((x) => x.state === 'failed') || (owned?.show?.failed ?? 0) > 0);
 		// One state for the hero button and the status line: have, downloading, failed, missing.

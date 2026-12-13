@@ -5,7 +5,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
-	import { qualityBadges, saveHref } from '#lib/mediafiles/index.ts';
+	import { fileDetails, qualityBadges, saveHref } from '#lib/mediafiles/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips } from '#lib/subtitles/index.ts';
 	import type { TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, FilePoints } from '#lib/downloads/index.ts';
@@ -90,6 +90,7 @@
 		const src: Record<string, string> = { web_dl: 'WEB', webrip: 'WEB', bluray: 'BluRay', remux: 'Remux', hdtv: 'TV', dvd: 'DVD' };
 		return {
 			badges: qualityBadges([file]),
+			details: fileDetails(file).join(' · '),
 			quality: [q.resolution ? `${q.resolution}p` : '', src[q.source] ?? '', m.video_codec ?? ''].filter(Boolean).join(' · '),
 			size: file.Size ? bytes(file.Size) : '',
 			name: String(file.RelativePath ?? '').split(/[\\/]/).pop() ?? '',
@@ -203,6 +204,7 @@
 				<article class="es-file">
 					<p class="es-badges"><b>{[t('shows.sheet.file'), version].filter(Boolean).join(' · ')}</b>{#each fileFacts.badges as b (b)}<span class="es-badge">{b}</span>{/each}</p>
 					<div class="es-tiles"><div><span>{t('shows.sheet.quality')}</span><b>{fileFacts.res || '—'}</b></div><div><span>{t('shows.sheet.size')}</span><b>{fileFacts.size || '—'}</b></div><div><span>{t('shows.sheet.added')}</span><b>{fileFacts.addedOn || '—'}</b></div></div>
+					{#if fileFacts.details}<p class="es-details muted" data-testid="file-details">{fileFacts.details}</p>{/if}
 					{#if fileFacts.audio.length || fileFacts.subs.length}
 						<p class="es-langs">{#if fileFacts.audio.length}<span class="muted">{t('shows.sheet.audio')}</span>{#each fileFacts.audio as l (l)}<span class="es-lang">{l}</span>{/each}{/if}{#if fileFacts.subs.length}<span class="muted">{t('shows.sheet.subtitles')}</span><SubtitleChips chips={fileFacts.subs} />{/if}</p>
 					{/if}
@@ -294,6 +296,7 @@
 	.es-lang { border-radius: calc(99px * var(--radius-scale, 1)); }
 	.es-q { font: 600 14px/1 var(--font-ui); }
 	.es-meta { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
+	.es-details { margin: 0; font: 500 12.5px/1.4 var(--font-ui); }
 	.es-langs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font: 500 12px/1 var(--font-ui); }
 	.es-langs .muted:not(:first-child) { margin-left: 8px; }
 	.es-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }

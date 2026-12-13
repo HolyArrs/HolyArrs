@@ -68,9 +68,11 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/library/stats/watched":                          webserver.ScopeAdmin,
 	"GET /api/v1/library/watched-by-anyone":                      webserver.ScopeAdmin,
 	"GET /api/v1/library/watched-cleanup":                        webserver.ScopeAdmin,
+	"PUT /api/v1/titles/{id}/watched":                            webserver.ScopeAdmin,
 	"GET /api/v1/settings/watch-history":                         webserver.ScopeAdmin,
 	"GET /api/v1/settings/hands-off":                             webserver.ScopeAdmin,
 	"GET /api/v1/settings/plex-labels":                           webserver.ScopeAdmin,
+	"GET /api/v1/settings/plex-artwork":                          webserver.ScopeAdmin,
 	"GET /api/v1/settings/default-tracks":                        webserver.ScopeAdmin,
 	"GET /api/v1/data-packs/{id}":                                webserver.ScopeAdmin,
 	"GET /api/v1/data-packs/{id}/preview":                        webserver.ScopeAdmin,
@@ -114,6 +116,12 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/settings/old-app-api":                           webserver.ScopeAdmin,
 	"POST /api/v1/settings/old-app-api/keys/{side}":              webserver.ScopeAdmin,
 	"DELETE /api/v1/settings/old-app-api/keys/{side}":            webserver.ScopeAdmin,
+
+	// Plex playback asks for an owner browser session in the handler.
+	"GET /api/v1/media-servers/{id}/playback":               webserver.ScopeAdmin,
+	"GET /api/v1/media-servers/{id}/playback/{play}/poster": webserver.ScopeAdmin,
+	"PUT /api/v1/media-servers/{id}/playback":               webserver.ScopeAdmin,
+	"DELETE /api/v1/media-servers/{id}/playback":            webserver.ScopeAdmin,
 
 	// My account's sign-in and the keys themselves.
 	"GET /api/v1/auth/keys":                     webserver.ScopeAdmin,
@@ -159,6 +167,8 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/settings/simkl-key":                  webserver.ScopeAdmin,
 	"GET /api/v1/settings/mdblist-key":                webserver.ScopeAdmin,
 	"GET /api/v1/settings/trakt-token":                webserver.ScopeAdmin,
+	"GET /api/v1/settings/wetrakr":                    webserver.ScopeAdmin, // the WeTrakr app key
+	"PUT /api/v1/settings/wetrakr":                    webserver.ScopeAdmin, // the WeTrakr app key
 	"PUT /api/v1/settings/trakt-secret":               webserver.ScopeAdmin, // the Trakt sign-in
 	"GET /api/v1/settings/trakt-signin":               webserver.ScopeAdmin, // the Trakt sign-in
 	"POST /api/v1/settings/trakt-signin":              webserver.ScopeAdmin, // the Trakt sign-in
@@ -167,6 +177,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/users":                               webserver.ScopeAdmin,
 	"GET /api/v1/users/media-accounts":                webserver.ScopeAdmin,
 	"GET /api/v1/users/invite-media":                  webserver.ScopeAdmin,
+	"GET /api/v1/users/{id}/invite-accounts":          webserver.ScopeAdmin,
 	"GET /api/v1/users/invites":                       webserver.ScopeAdmin,
 	"GET /api/v1/hidden":                              webserver.ScopeAdmin, // whose hides they are, per person
 	"GET /api/v1/app/storage":                         webserver.ScopeAdmin,
@@ -294,12 +305,12 @@ func init() {
 		"GET /api/v1/downloads", "GET /api/v1/downloads/view", "GET /api/v1/downloads/matches", "GET /api/v1/downloads/clients", "GET /api/v1/events",
 		"GET /api/v1/health", "GET /api/v1/health/checks", "GET /api/v1/health/disks", "GET /api/v1/app/about",
 		"GET /api/v1/held", "GET /api/v1/releases/check/{id}", "GET /api/v1/holding", "GET /api/v1/imports", "GET /api/v1/jobs", "GET /api/v1/jobs/{id}", "GET /api/v1/jobs/active",
-		"GET /api/v1/library-folders", "GET /api/v1/library-folders/{id}/tidy", "GET /api/v1/storage-groups", "GET /api/v1/storage-groups/place", "GET /api/v1/home", "GET /api/v1/media-servers", "GET /api/v1/media-servers/watch-links", "GET /api/v1/messages",
-		"GET /api/v1/metadata/search", "GET /api/v1/metadata/health", "GET /api/v1/metadata/{kind}/{tmdb_id}", "GET /api/v1/metadata/{kind}/{tmdb_id}/more-from", "GET /api/v1/metadata/{kind}/{tmdb_id}/reviews", "GET /api/v1/metadata/{kind}/{tmdb_id}/anime", "GET /api/v1/extras/{kind}/{id}", "GET /api/v1/metadata/show/{tmdb_id}/seasons/{number}", "GET /api/v1/trailer/{kind}/{tmdb_id}", "GET /api/v1/trailer/batch", "GET /api/v1/trailer/stream/{id}/manifest.m3u8", "GET /api/v1/trailer/stream/{id}/seg/{n}", "GET /api/v1/settings/ui", "GET /api/v1/discover", "GET /api/v1/watch-services", "GET /api/v1/explore/head", "GET /api/v1/explore/tail", "GET /api/v1/explore/top", "GET /api/v1/explore/service-top", "GET /api/v1/explore/genre", "GET /api/v1/explore/catalog", "GET /api/v1/explore/genre-row", "GET /api/v1/explore/new", "GET /api/v1/explore/new/services", "GET /api/v1/explore/new/service", "GET /api/v1/explore/new/music", "GET /api/v1/metadata/album/{mbid}/follow", "GET /api/v1/explore/browse", "GET /api/v1/explore/browse/section", "GET /api/v1/explore/browse/category", "GET /api/v1/explore/strip", "GET /api/v1/music-trending", "GET /api/v1/music-trending/art/{kind}/{mbid}", "GET /api/v1/music/genre/{slug}", "GET /api/v1/music/browse/{kind}/{slug}", "GET /api/v1/music/browse-tiles", "GET /api/v1/music/genre-art/{slug}", "GET /api/v1/music/artists/{mbid}", "GET /api/v1/music/albums/{mbid}", "GET /api/v1/explore/music", "GET /api/v1/explore/music/rising", "GET /api/v1/my/alerts", "GET /api/v1/my/plex-watchlist", "GET /api/v1/my/trakt", "GET /api/v1/my/simkl", "GET /api/v1/asked-by", "GET /api/v1/my/profile", "GET /api/v1/my/views", "GET /api/v1/my/follows", "GET /api/v1/my/watched", "GET /api/v1/titles/{id}/follow", "GET /api/v1/metadata/show/{tmdb_id}/follow", "GET /api/v1/metadata/movie/{tmdb_id}/follow", "GET /api/v1/needs-decision",
+		"GET /api/v1/library-folders", "GET /api/v1/library-folders/{id}/tidy", "GET /api/v1/library-folders/{id}/disk-check", "GET /api/v1/storage-groups", "GET /api/v1/storage-groups/place", "GET /api/v1/home", "GET /api/v1/media-servers", "GET /api/v1/media-servers/watch-links", "GET /api/v1/messages",
+		"GET /api/v1/metadata/search", "GET /api/v1/metadata/health", "GET /api/v1/metadata/{kind}/{tmdb_id}", "GET /api/v1/metadata/{kind}/{tmdb_id}/more-from", "GET /api/v1/metadata/{kind}/{tmdb_id}/reviews", "GET /api/v1/metadata/{kind}/{tmdb_id}/anime", "GET /api/v1/extras/{kind}/{id}", "GET /api/v1/metadata/show/{tmdb_id}/seasons/{number}", "GET /api/v1/trailer/{kind}/{tmdb_id}", "GET /api/v1/trailer/batch", "GET /api/v1/trailer/stream/{id}/manifest.m3u8", "GET /api/v1/trailer/stream/{id}/seg/{n}", "GET /api/v1/settings/ui", "GET /api/v1/discover", "GET /api/v1/watch-services", "GET /api/v1/explore/head", "GET /api/v1/explore/tail", "GET /api/v1/explore/top", "GET /api/v1/explore/service-top", "GET /api/v1/explore/genre", "GET /api/v1/explore/genre-row", "GET /api/v1/explore/catalog", "GET /api/v1/explore/new", "GET /api/v1/explore/new/services", "GET /api/v1/explore/new/service", "GET /api/v1/explore/new/music", "GET /api/v1/metadata/album/{mbid}/follow", "GET /api/v1/explore/browse", "GET /api/v1/explore/browse/section", "GET /api/v1/explore/browse/category", "GET /api/v1/explore/strip", "GET /api/v1/music-trending", "GET /api/v1/music-trending/art/{kind}/{mbid}", "GET /api/v1/music/genre/{slug}", "GET /api/v1/music/browse/{kind}/{slug}", "GET /api/v1/music/browse-tiles", "GET /api/v1/music/genre-art/{slug}", "GET /api/v1/music/artists/{mbid}", "GET /api/v1/music/albums/{mbid}", "GET /api/v1/explore/music", "GET /api/v1/explore/music/rising", "GET /api/v1/my/alerts", "GET /api/v1/my/plex-watchlist", "GET /api/v1/my/trakt", "GET /api/v1/my/simkl", "GET /api/v1/my/wetrakr", "GET /api/v1/asked-by", "GET /api/v1/my/profile", "GET /api/v1/my/views", "GET /api/v1/my/follows", "GET /api/v1/my/watched", "GET /api/v1/titles/{id}/follow", "GET /api/v1/metadata/show/{tmdb_id}/follow", "GET /api/v1/metadata/movie/{tmdb_id}/follow", "GET /api/v1/needs-decision",
 		"GET /api/v1/never-add", "GET /api/v1/openapi.json", "GET /api/v1/outside-lists",
 		"GET /api/v1/parts", "GET /api/v1/pick-rules", "GET /api/v1/pick-rules/{id}", "GET /api/v1/own-traits", "GET /api/v1/rename", "GET /api/v1/searches",
 		"GET /api/v1/settings/alerts", "GET /api/v1/settings/url-base", "GET /api/v1/settings/proxy", "GET /api/v1/settings/asks", "GET /api/v1/settings/asks/streaming-cleanup", "GET /api/v1/settings/downloaders",
-		"GET /api/v1/settings/files", "GET /api/v1/settings/import-folders", "GET /api/v1/settings/side-files", "GET /api/v1/settings/health", "GET /api/v1/settings/music", "GET /api/v1/settings/metadata",
+		"GET /api/v1/settings/files", "GET /api/v1/settings/import-folders", "GET /api/v1/settings/side-files", "GET /api/v1/settings/health", "GET /api/v1/settings/ip-check", "GET /api/v1/settings/music", "GET /api/v1/settings/metadata",
 		"GET /api/v1/settings/naming", "GET /api/v1/settings/release-gate", "GET /api/v1/settings/search", "GET /api/v1/bridges",
 		"GET /api/v1/settings/shows", "GET /api/v1/settings/status", "GET /api/v1/settings/subtitles", "GET /api/v1/settings/subtitles/translator", "GET /api/v1/settings/title-defaults", "GET /api/v1/shows/lookup",
 		"GET /api/v1/sources", "GET /api/v1/sources/sites", "GET /api/v1/sources/{id}/stats", "GET /api/v1/subtitle-sites",
@@ -320,11 +331,20 @@ func init() {
 	for r, p := range map[string]webserver.Perm{
 		"GET /api/v1/artwork/tvdb": webserver.NeedSignedIn,
 		// My account's Trakt card: the person's own sign-in only.
-		"GET /api/v1/my/trakt":        webserver.NeedSignedIn,
-		"PUT /api/v1/my/trakt":        webserver.NeedSignedIn,
-		"POST /api/v1/my/trakt":       webserver.NeedSignedIn,
-		"POST /api/v1/my/trakt/check": webserver.NeedSignedIn,
-		"DELETE /api/v1/my/trakt":     webserver.NeedSignedIn,
+		"GET /api/v1/settings/wetrakr": webserver.PermSettings,
+		"PUT /api/v1/settings/wetrakr": webserver.NeedOwner,
+		// My account's WeTrakr card: the person's own sign-in only.
+		"GET /api/v1/my/wetrakr":        webserver.NeedSignedIn,
+		"PUT /api/v1/my/wetrakr":        webserver.NeedSignedIn,
+		"POST /api/v1/my/wetrakr":       webserver.NeedSignedIn,
+		"DELETE /api/v1/my/wetrakr":     webserver.NeedSignedIn,
+		"POST /api/v1/my/wetrakr/check": webserver.NeedSignedIn,
+		"POST /api/v1/my/wetrakr/sync":  webserver.NeedSignedIn,
+		"GET /api/v1/my/trakt":          webserver.NeedSignedIn,
+		"PUT /api/v1/my/trakt":          webserver.NeedSignedIn,
+		"POST /api/v1/my/trakt":         webserver.NeedSignedIn,
+		"POST /api/v1/my/trakt/check":   webserver.NeedSignedIn,
+		"DELETE /api/v1/my/trakt":       webserver.NeedSignedIn,
 		// My account's Simkl card, and the owner's Simkl app.
 		"GET /api/v1/my/simkl":               webserver.NeedSignedIn,
 		"PUT /api/v1/my/simkl":               webserver.NeedSignedIn,

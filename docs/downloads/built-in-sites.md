@@ -1,11 +1,11 @@
 ---
 title: Built-in sites
-description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan or IPTorrents as a Source, with no Jackett or Prowlarr in between."
+description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan, IPTorrents or any UNIT3D tracker as a Source, with no Jackett or Prowlarr in between."
 level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 18 torrent sites itself. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 18 torrent sites itself, and any tracker that runs UNIT3D. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Source. Priority, use and limits work as on any other Source. See [Sources](sources.md).
 
@@ -31,14 +31,15 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 | Internet Archive | Movies, shows, music | Nothing | No, search only |
 | Mikan | Shows and movies (anime) | Nothing | Yes |
 | IPTorrents | Movies, shows, music | Your own user ID and passkey | Yes |
+| UNIT3D | Movies and shows | The tracker's address and your API token | Yes |
 
-All 18 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
+All of them hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
 
 ## Suggested sites
 
 With no Sources yet, **Settings > Sources** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
 
-In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents) opens **Add a Source** with the site filled in. **Add a Source** shows the same list.
+In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents, UNIT3D) opens **Add a Source** with the site filled in. **Add a Source** shows the same list.
 
 A site you already have, also through Jackett or Prowlarr, is left out. Setup does not show the list after an import.
 
@@ -51,7 +52,7 @@ A site you already have, also through Jackett or Prowlarr, is left out. Setup do
 
    You should see the name, **Address** and limits filled in for you.
 
-5. For IPTorrents only, fill in **User ID** and **Passkey**. See below.
+5. For IPTorrents, fill in **User ID** and **Passkey**. For UNIT3D, type the tracker's **Address** and your **API token**. See below.
 6. Press **Save**. HolyArrs tests it right away.
 
    You should see **Working** under it.
@@ -96,7 +97,15 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 
 **Mikan** searches its RSS feed by title and reads recent uploads for its newest list. It gives no seeder counts.
 
+**UNIT3D** is the software many private trackers run. HolyArrs asks the tracker's API by the movie's or show's ID, then by name when that finds nothing. Where a release has MediaInfo, the audio languages come from it instead of the name. Releases show **Freeleech** and **Double upload** as the tracker marks them.
+
 **IPTorrents** is a private site. It searches with your own account, through the site's own RSS. A search gives the 100 newest matches, with their seeders.
+
+## UNIT3D: address and API token
+
+Type the tracker's address (for example `https://tracker.example`) and the API token from your settings on the tracker. You can add as many UNIT3D trackers as you like, each as its own Source.
+
+The download links the tracker sends hold your own download key. HolyArrs hides it in logs.
 
 ## IPTorrents: user ID and passkey
 

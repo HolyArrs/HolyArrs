@@ -173,7 +173,7 @@ func (n *napiprojekt) Search(ctx context.Context, q Query) ([]Candidate, error) 
 		return nil, nil
 	}
 	n.keep(hash, body)
-	cand := Candidate{Site: n.c.cfg.Name, Key: hash, Language: "pl", Title: q.Title, Year: q.Year, MatchedByID: true, Format: format}
+	cand := Candidate{Site: n.c.cfg.Name, Key: hash, Language: "pl", Title: q.Title, Year: q.Year, MatchedByID: true, HashMatch: true, Format: format}
 	if q.Kind == "episode" {
 		cand.Season, cand.Episode = q.Season, q.Episode
 	}

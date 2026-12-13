@@ -402,6 +402,9 @@ func (s *Service) unlinkDownloads(tx *sql.Tx, titleID int64) error {
 // or a link stays.
 func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []RemoveFile, showFolder bool) {
 	db := s.Store.Read()
+	if showFolder {
+		mediafiles.DropSavedTrailer(ctx, s.Store, titleID)
+	}
 	vs, _ := database.Select[mediafiles.Version](ctx, db, "versions", "title_id = ?", titleID)
 	names := map[string]bool{}
 	if st, err := mediafiles.ReadNaming(ctx, db); err == nil {

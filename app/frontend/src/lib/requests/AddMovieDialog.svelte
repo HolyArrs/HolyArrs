@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, folderForRules, rulesFolder, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, folderForRules, rulesFolder, gateChoices as gates, startChoices, defaultSecond, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import type { TitleDefaults } from '../mediafiles/index.ts';
 	import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
@@ -56,8 +56,11 @@
 	let searchOnAdd = $state(true);
 	// Opened from Choose a release: added without a search, then the person picks the release.
 	let choose = $state(false);
+	let upgrade = $state(false);
 	// A second Version, such as 4K, next to the main one.
 	let more = $state(false);
+	// Still the saved default's second Version: the add then leaves it to the server, which also handles a 4K main copy.
+	let asDefault = $state(false);
 	let moreLabel = $state('4K');
 	let moreRules = $state(0);
 	let moreFolder = $state(0);
@@ -80,9 +83,10 @@
 	const movieRules = $derived(rules.filter((r) => !r.kinds.length || r.kinds.includes('movie')));
 
 	/** rulesId: the Pick rules a release check judged with, picked here too. */
-	export async function open(m: LookupMovie, opts: { choose?: boolean; rulesId?: number } = {}) {
+	export async function open(m: LookupMovie, opts: { choose?: boolean; rulesId?: number; upgrade?: boolean } = {}) {
 		const mine = ++opens;
 		choose = !!opts.choose;
+		upgrade = !!opts.upgrade;
 		follow = true;
 		tags = [];
 		picked = m;
@@ -103,16 +107,23 @@
 		folderId = start.folderId;
 		rulesId = start.rulesId;
 		keep = start.keep;
-		searchOnAdd = choose ? false : start.searchOnAdd;
+		searchOnAdd = choose ? false : upgrade || start.searchOnAdd;
 		// The Release gate this browser picked last, while it is still offered.
 		const last = loadChoices();
 		gate = last.release_gate && gates.some(([g]) => g === last.release_gate) ? last.release_gate : gateDefault;
-		more = false;
 		const sv = secondVersion(movieRules, movieFolders, folderId);
 		byRules = rulesFolder(rules, rulesId, movieFolders, 'movie') === folderId && folderId > 0;
 		moreLabel = sv.label;
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
+		const second = defaultSecond(titleDefaults, movieFolders, rules, 'movie');
+		more = !!second;
+		// Defaults that did not load are left to the server too.
+		asDefault = !!second || titleDefaults === null;
+		if (second) {
+			moreRules = second.rulesId;
+			moreFolder = second.folderId || rulesFolder(rules, moreRules, movieFolders, 'movie') || moreFolder;
+		}
 		moreByRules = rulesFolder(rules, moreRules, movieFolders, 'movie') === moreFolder && moreFolder > 0;
 		ready = true;
 		void loadPlace();
@@ -187,10 +198,11 @@
 				release_gate: gate,
 				keep_up_to_date: forLater ? false : keep,
 				search_on_add: choose || forLater ? false : searchOnAdd,
-				more_versions: more ? [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }] : [],
+				upgrade_over_server: upgrade,
+				more_versions: asDefault ? undefined : !more ? [] : [{ label: moreLabel.trim(), pick_rules_id: moreRules, library_folder_id: folderToSend(moreFolder) }],
 				tags
 			}), folderId, byPlace);
-			if (!choose && !forLater) void saveSearchChoice('movie', searchOnAdd);
+			if (!choose && !forLater && !upgrade) void saveSearchChoice('movie', searchOnAdd);
 			saveChoices({ release_gate: gate });
 			addOpen = false;
 			onadded(picked, r.title, choose);
@@ -226,6 +238,7 @@
 					<span><Words key="requests.add.noFolder.movie" links={{ a: to('/settings/library-folders') }} linkClass="ul" /></span>
 				</p>
 			{:else}
+				{#if upgrade}<p class="hint" data-testid="upgrade-hint">{t('requests.add.upgradeHint')}</p>{/if}
 				{#if movieFolders.length}<div class="field">
 					<label for="folder">{t('requests.add.folder')}</label>
 					<select id="folder" class="input" bind:value={folderId} onchange={chooseFolder}>
@@ -267,11 +280,11 @@
 					<span><b>{t('requests.add.search')}</b><br /><span class="hint">{t('requests.addMovie.searchHint')}</span></span>
 				</label>{/if}
 				<label class="checkline">
-					<input type="checkbox" bind:checked={more} />
+					<input type="checkbox" bind:checked={more} onchange={() => (asDefault = false)} />
 					<span><b>{t('requests.add.more')}</b><br /><span class="hint">{t('requests.addMovie.moreHint')}</span></span>
 				</label>
 				{#if more}
-					<fieldset class="more">
+					<fieldset class="more" onchange={() => (asDefault = false)}>
 						<legend class="sr-only">{t('requests.add.moreLegend')}</legend>
 						<div class="field">
 							<label for="more-label">{t('requests.add.moreName')}</label>
@@ -307,7 +320,7 @@
 	{/if}
 	{#snippet footer()}
 		<Button variant="plain" onclick={() => (addOpen = false)}>{t('requests.add.cancel')}</Button>
-		{#if !choose}<Button variant="secondary" type="submit" form="add-movie" data-testid="add-later" title={t('requests.add.laterHint')} disabled={noFolder || !ready} busy={adding && later} onclick={() => (later = true)}>{t('requests.add.later')}</Button>{/if}
+		{#if !choose && !upgrade}<Button variant="secondary" type="submit" form="add-movie" data-testid="add-later" title={t('requests.add.laterHint')} disabled={noFolder || !ready} busy={adding && later} onclick={() => (later = true)}>{t('requests.add.later')}</Button>{/if}
 		<Button variant="primary" type="submit" form="add-movie" disabled={noFolder || !ready} busy={adding}>{choose ? t('requests.add.submitChoose') : t('requests.add.submit')}</Button>
 	{/snippet}
 </Sheet>
