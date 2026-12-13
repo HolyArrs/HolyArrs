@@ -9,7 +9,6 @@
 	import { entryLabel, inMaintenance, pageWords, resultKey, searchSettings, settingIndex, type SettingEntry } from './(home)/settings-search.ts';
 	import GroupArt from './(home)/GroupArt.svelte';
 	import { homeArt } from './(home)/art.svelte.ts';
-	import { inbox } from '#lib/core/inbox.svelte.ts';
 	import { cancelOpen, push, settingsNav, zoomBack, zoomOpen, clearFlight } from './(home)/zoom.ts';
 	import { partsNow, offPartName } from '#lib/mediafiles/index.ts';
 	import { settingsNow, groupState, stateWords, type GroupState } from '#lib/alerts/index.ts';
@@ -154,7 +153,7 @@
 							<span class="pp" id="line-{group.id}">{group.line}</span>
 						</span>
 						{#if gs && (gs.state === 'attention' || gs.state === 'unset') && stateWords(gs)}<span class="chip {tone(gs.state)}" data-testid="group-status">{stateWords(gs)}</span>{/if}
-						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} people={homeArt.people} waiting={inbox.waiting} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} stroke={1.4} /></span>{/if}
+						{#if ART[group.id]}<span class="art-hold"><GroupArt group={ART[group.id]} posters={homeArt.posters} /></span>{:else}<span class="art-icon" aria-hidden="true"><Icon name={group.icon} size={56} stroke={1.4} /></span>{/if}
 					</span>
 				</a>
 			{/each}

@@ -1,18 +1,14 @@
 <script lang="ts">
-	// One Settings home card's picture: this Library's posters, releases coming down, the people on this install, the apps it links to, a rack with a heartbeat. Where the install has no posters or people yet, the card draws the same idea in line art: one line weight, one red detail. Everything is sized from the art box itself (container units), and hover moves only the whole box (the card does that), never a piece inside it.
-	import { initials, type Person } from './pick.ts';
-	import { coverFor } from '#lib/music/index.ts';
+	// One Settings home card's picture: this Library's posters, releases coming down, the people on this install, the apps it links to, a rack with a heartbeat. Where the install has no posters yet, the card draws the same idea in line art: one line weight, one red detail. Everything is sized from the art box itself (container units), and hover moves only the whole box (the card does that), never a piece inside it.
 	import plex from 'simple-icons/icons/plex.svg?raw';
 	import jellyfin from 'simple-icons/icons/jellyfin.svg?raw';
 	import emby from 'simple-icons/icons/emby.svg?raw';
 	import discord from 'simple-icons/icons/discord.svg?raw';
 	import telegram from 'simple-icons/icons/telegram.svg?raw';
 	import ntfy from 'simple-icons/icons/ntfy.svg?raw';
-	import Icon from '#lib/ui/Icon.svelte';
 	import { to } from '#lib/core/paths.ts';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
-	let { group, posters = [], people = [], waiting = 0 }: { group: string; posters?: string[]; people?: Person[]; waiting?: number } = $props();
+	let { group, posters = [] }: { group: string; posters?: string[] } = $props();
 
 	// The loops run only while the card is on screen and the tab is in front (and never under reduced motion: the CSS holds the last frame).
 	function playWhenSeen(node: HTMLElement) {
@@ -38,13 +34,28 @@
 		{ k: 'emby', color: '#52B54B', path: d(emby), x: '20%', y: '74%' },
 		{ k: 'discord', color: '#5865F2', path: d(discord), x: '80%', y: '74%' }
 	];
-	const TINTS = ['linear-gradient(160deg,#6b7d88,#3d4a52)', 'linear-gradient(160deg,#82709a,#4f4462)', 'linear-gradient(160deg,#94795a,#5f4b36)', 'linear-gradient(160deg,#5f7b97,#384d62)'];
+	// Users: anonymous people in soft colours. You in the middle, six close round you, six smaller in an outer tier between them. Each has a status (0 online, 1 away, 2 busy, 3 offline) for each of four 6s turns; a few change at each turn.
+	const TONE = ['#8fa3b0,#5b6f7c', '#a99bbd,#6f6287', '#c2a585,#8a6d4f', '#8aa6c2,#557089', '#9db394,#62795a', '#c49aa3,#8a5f69', '#a3b8b5,#64807c', '#b8ad8c,#7d7356'];
+	const DOTS = ['on', 'aw', 'bz', 'of'];
+	const TIERS: [number, number, number, number[][]][] = [
+		[72, 42, 0, [[0, 0, 1, 1], [0, 2, 2, 0], [3, 3, 0, 0], [0, 0, 0, 3], [1, 0, 0, 0], [0, 0, 3, 3]]],
+		[124, 28, 30, [[3, 3, 3, 0], [0, 1, 1, 1], [0, 0, 2, 2], [3, 0, 0, 0], [0, 0, 0, 1], [2, 2, 0, 0]]]
+	];
+	// One layer per status a person shows; the layer is on in the turns of its bit mask (keyframes ua-<mask> below).
+	const layers = (seq: number[]) => [...new Set(seq)].map((l) => ({ c: DOTS[l], m: seq.reduce((m, x, p) => (x === l ? m | (1 << p) : m), 0), on: seq[0] === l }));
+	const CROWD = [
+		...TIERS.flatMap(([r, s, off, seqs], t) =>
+			seqs.map((seq, k) => {
+				const a = ((-90 + off + 60 * k) * Math.PI) / 180;
+				return { x: +(r * Math.cos(a)).toFixed(1), y: +(r * Math.sin(a)).toFixed(1), s, tone: TONE[(t * 6 + k + 1) % 8], seq, me: false };
+			})
+		),
+		{ x: 0, y: 0, s: 74, tone: TONE[0], seq: [0, 0, 0, 0], me: true }
+	].map((p) => ({ ...p, l: layers(p.seq), d: layers(p.seq).find((v) => v.c === 'of') }));
 
 	// Library: a tilted poster wall (twelve slots, repeated when the Library is small).
 	const shelfP = $derived(posters.length >= 3 ? Array.from({ length: 12 }, (_, i) => posters[i % posters.length]) : []);
 	const rel = $derived(posters.length >= 3 ? [posters[(posters.length > 7 ? 7 : 2) % posters.length], posters[(posters.length > 3 ? 3 : 1) % posters.length], posters[(posters.length > 4 ? 4 : 0) % posters.length]] : []);
-	// The owner sits in the middle (or you, when the owner is not known), the others around.
-	const crowd = $derived([...people].sort((a, b) => Number(!!b.owner) - Number(!!a.owner)).slice(0, 5));
 	// Quality: a wall of quality labels gliding in rows; one at a time lights up with a check.
 	const QROWS = [
 		['4K', 'HDR', '1080p', 'DV', '720p'],
@@ -67,7 +78,6 @@
 		{ k: 'email', color: '', path: '' },
 		{ k: 'pushover', color: '#249df1', path: '' }
 	];
-	const more = $derived(people.length - crowd.length);
 
 	// Line art pieces.
 	const poster = (x: number, y: number, w: number, h: number, ac = false) =>
@@ -80,8 +90,6 @@
 		return `<rect class="o" x="${x}" y="${y}" width="${w}" height="${h}" rx="8"/><rect class="o" x="${x + 8}" y="${y + 7}" width="${pw}" height="${h - 14}" rx="3"/><path d="M${x + pw + 22} ${y + 16}h${w * 0.42}"/><path class="fa" d="M${x + pw + 22} ${y + 28}h${w * 0.26}"/><path class="fa" d="M${x + pw + 22} ${y + h - 14}h${w - pw - 36}"/><path class="${ac ? 'ac run' : ''}" d="M${x + pw + 22} ${y + h - 14}h${(w - pw - 36) * p}"/>`;
 	};
 	const dlLine = rc(64, 8, 280, 54, 1) + rc(40, 70, 290, 58, 0.7) + rc(16, 136, 304, 64, 0.42, true) + `<path class="ac" d="M28 18v34m-10-10 10 10 10-10"/>`;
-	const bust = (x: number, y: number, r: number, ac = false) => `<path class="o${ac ? ' ac' : ''}" d="M${x - r * 2.1} 214C${x - r * 2.1} ${y + r * 1.3} ${x + r * 2.1} ${y + r * 1.3} ${x + r * 2.1} 214Z"/><circle class="o${ac ? ' ac' : ''}" cx="${x}" cy="${y}" r="${r}"/>`;
-	const pplLine = bust(66, 96, 26) + bust(254, 90, 26) + bust(160, 106, 34, true) + `<path class="fa dash" d="M-20 206H340"/>`;
 </script>
 
 <span class="sx-art" data-g={group} aria-hidden="true" {@attach playWhenSeen}>
@@ -103,20 +111,17 @@
 			<svg class="la" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice">{@html dlLine}</svg>
 		{/if}
 	{:else if group === 'users'}
-		{#if crowd.length}
-			<span class="ppl" data-n={crowd.length}>
-				{#each crowd as p, i (p.name + i)}
-					<span class="p" style="--bg: {TINTS[i % 4]}; --k: {i}; z-index: {10 - i}" class:me={i === 0}>
-						<span class="sp"><span class="av">{#if p.avatar}<img src={coverFor(p.avatar, 160).src} alt="" decoding="async" />{:else}{initials(p.name)}{/if}</span></span>
-						{#if i === 0}<span class="lock"><Icon name="key" size={14} stroke={2} /></span>{/if}
-						{#if i === Math.min(1, crowd.length - 1) && waiting > 0}<span class="wait" class:solo={crowd.length === 1}>{t('frame.nav.waiting', { n: waiting })}</span>{/if}
+		<span class="ppl">
+			<span class="grp">
+				{#each CROWD as p, i (i)}
+					<span class="pa" class:me={p.me} class:ri={!p.me} style="--s: {p.s}; --x: {p.x}; --y: {p.y}; background: linear-gradient(160deg, {p.tone})">
+						<svg class="sil" viewBox="0 0 40 40"><circle cx="20" cy="15.5" r="7" /><path d="M5 40c0-9 6.7-14.5 15-14.5S35 31 35 40z" /></svg>
+						{#if p.d}<i class="dim" style="opacity: {p.d.on ? 1 : 0}; animation-name: ua-{p.d.m}"></i>{/if}
+						{#each p.l as v (v.c)}<i class="sd {v.c}" style="opacity: {v.on ? 1 : 0}{p.l.length > 1 ? `; animation-name: ua-${v.m}` : ''}"></i>{/each}
 					</span>
 				{/each}
-				{#if more > 0}<span class="p more" style="--k: 5"><span class="sp"><span class="av">+{more}</span></span></span>{/if}
 			</span>
-		{:else}
-			<svg class="la" viewBox="0 0 320 200" preserveAspectRatio="xMidYMax slice">{@html pplLine}</svg>
-		{/if}
+		</span>
 	{:else if group === 'quality'}
 		<span class="qual">
 			{#each QROWS as row, r (r)}
@@ -209,22 +214,6 @@
 
 	.rel .r:nth-child(3)::after { content: none; }
 
-	/* People: you in the middle, the others around you. */
-	.ppl .p { position: absolute; display: flex; flex-direction: column; align-items: center; gap: 1.6cqh; min-width: 0; }
-	.ppl .av { display: grid; place-items: center; width: var(--s); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--bg, var(--surface-2)); color: #fff; font: 600 calc(var(--s) * 0.36) / 1 var(--font-display, var(--font-ui)); border: 3px solid var(--occl); box-shadow: 0 4px 14px var(--art-shadow); }
-	.ppl .av img { width: 100%; height: 100%; object-fit: cover; }
-	.ppl .me .av { box-shadow: 0 0 0 2px var(--accent), 0 4px 14px var(--art-shadow); }
-	.ppl .more .av { background: var(--surface-2); color: var(--text); font-size: calc(var(--s) * 0.3); }
-
-	.ppl { --s: min(54cqh, 38cqw); --o: min(32cqh, 26cqw); }
-	.ppl .p { left: 50%; top: 47%; transform: translate(-50%, -50%); }
-	.ppl .p:not(.me) { --s: min(26cqh, 18cqw); }
-	.ppl .p:nth-child(2) { left: calc(50% - var(--o) * 1.25); top: calc(47% - var(--o) * 0.6); }
-	.ppl .p:nth-child(3) { left: calc(50% + var(--o) * 1.25); top: calc(47% - var(--o) * 0.5); }
-	.ppl .p:nth-child(4) { left: calc(50% - var(--o) * 1.15); top: calc(47% + var(--o) * 0.75); }
-	.ppl .p:nth-child(5), .ppl .more { left: calc(50% + var(--o) * 1.2); top: calc(47% + var(--o) * 0.7); }
-	.ppl .p:nth-child(5) ~ .more { display: none; }
-
 	@keyframes sweep { to { transform: translateX(100%); } }
 
 	/* Linked apps: the apps it talks to, wired to HolyArrs. */
@@ -245,27 +234,31 @@
 	.srv .pulse .base { stroke: var(--line-strong, var(--line)); stroke-dasharray: none; animation: none; stroke-width: 1.2; }
 	@keyframes pulse { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
 
-	/* People drift: each circle bobs on its own slow loop (different lengths, so they never line up), and spreads out a little when the card is hovered. */
-	.ppl .sp { display: block; transition: transform 420ms var(--ease-out); }
-	.ppl .av { animation: bob calc(5.2s + var(--k, 0) * 0.7s) ease-in-out calc(var(--k, 0) * -1.3s) infinite alternate; }
-	.ppl .me .av { animation-duration: 6.4s; }
-	@keyframes bob { from { transform: translate(0, -3%); } to { transform: translate(2%, 4%); } }
-	@media (hover: hover) and (pointer: fine) {
-		:global(.sx-card:hover) .ppl .p:nth-child(2) .sp { transform: translate(-10%, -8%); }
-		:global(.sx-card:hover) .ppl .p:nth-child(3) .sp { transform: translate(10%, -8%); }
-		:global(.sx-card:hover) .ppl .p:nth-child(4) .sp { transform: translate(-10%, 8%); }
-		:global(.sx-card:hover) .ppl .p:nth-child(5) .sp, :global(.sx-card:hover) .ppl .more .sp { transform: translate(10%, 8%); }
-	}
-	/* Sign-in: a small key on the middle circle with a soft ring breathing out of it. */
-	.ppl .lock { position: absolute; right: calc(var(--s) * -0.04); bottom: calc(var(--s) * 0.02); display: grid; place-items: center; width: max(24px, calc(var(--s) * 0.3)); aspect-ratio: 1; border-radius: 50%; background: var(--accent); color: #fff; border: 2px solid var(--occl); z-index: 2; }
-	.ppl .lock::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--accent); opacity: 0; animation: ring 3.2s var(--ease-out) 1.2s infinite; }
-	@keyframes ring { 0% { opacity: 0.7; transform: scale(1); } 60%, 100% { opacity: 0; transform: scale(1.9); } }
-	/* "N waiting" pops on one circle a beat after the card lands, then stays. */
-	.ppl .wait { position: absolute; left: 55%; bottom: 72%; padding: 3px 8px; border-radius: 999px; background: var(--accent); color: #fff; font: 600 11px/1.2 var(--font-ui); white-space: nowrap; box-shadow: 0 4px 12px var(--art-shadow); z-index: 3; transform-origin: 0 100%; animation: pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1) calc(900ms + var(--i, 0) * 50ms) backwards; }
-	.ppl .wait.solo { left: 60%; bottom: 80%; }
-	@keyframes pop { from { opacity: 0; transform: scale(0.6) translateY(6px); } }
-	.ppl[data-n='1'] .p { top: 50%; }
-
+	/* People: you in the middle, six close round you, six smaller between them further out. One unit (--u) is a pixel of the 332x304 design, scaled to fill the box with 18px clear under the words. The group breathes and tilts as one while each person turns back so they stay upright; statuses crossfade every 6s. */
+	.ppl { --u: min(calc((100cqh - 30px) / 262), calc((100cqw - 12px) / 292)); --cy: calc(50% + 9px); clip-path: inset(10px -40px -60px -40px); }
+	.ppl .grp { position: absolute; inset: 0; transform-origin: 50% var(--cy); animation: u-breathe 7s var(--ease-in-out) infinite; }
+	.ppl .pa { position: absolute; box-sizing: border-box; width: calc(var(--s) * var(--u)); height: calc(var(--s) * var(--u)); left: calc(50% + (var(--x) - var(--s) / 2) * var(--u)); top: calc(var(--cy) + (var(--y) - var(--s) / 2) * var(--u)); border-radius: 50%; border: 2.5px solid var(--surface-1); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 10px 22px -12px rgb(0 0 0 / 0.5); }
+	.ppl .ri { animation: u-upright 7s var(--ease-in-out) infinite; }
+	.ppl .me { z-index: 3; box-shadow: 0 0 0 2px var(--accent), 0 14px 30px -14px rgb(0 0 0 / 0.55); }
+	.ppl .sil { position: absolute; inset: 0; border-radius: 50%; fill: rgb(255 255 255 / 0.5); }
+	.ppl .dim { position: absolute; inset: -1px; border-radius: 50%; background: color-mix(in srgb, var(--surface-1) 55%, transparent); animation: 24s linear infinite; }
+	.ppl .sd { position: absolute; right: 0; bottom: 0; width: 26%; height: 26%; min-width: max(6px, calc(9 * var(--u))); min-height: max(6px, calc(9 * var(--u))); border-radius: 50%; border: max(1.5px, calc(2 * var(--u))) solid var(--surface-1); box-sizing: content-box; animation: 24s linear infinite; }
+	.ppl .sd.on { background: #22a55a; }
+	.ppl .sd.aw { background: radial-gradient(circle at 28% 28%, var(--surface-1) 0 42%, transparent 44%), #e0a526; }
+	.ppl .sd.bz { background: #e0453a; }
+	.ppl .sd.bz::after { content: ''; position: absolute; left: 22%; right: 22%; top: 50%; height: 2px; margin-top: -1px; border-radius: 1px; background: #fff; }
+	.ppl .sd.of { background: var(--surface-1); box-shadow: inset 0 0 0 2.2px #8b9097; }
+	@keyframes u-breathe { 0%, 100% { transform: scale(1) rotate(-2deg); } 50% { transform: scale(1.045) rotate(2deg); } }
+	@keyframes u-upright { 0%, 100% { transform: rotate(2deg); } 50% { transform: rotate(-2deg); } }
+	/* Status turns: a layer with mask m is on in turn p when bit p is set (4 turns of 6s, 0.72s crossfades). */
+	@keyframes -global-ua-1 { 0%, 23.5% { opacity: 1; } 26.5%, 48.5% { opacity: 0; } 51.5%, 73.5% { opacity: 0; } 76.5%, 97% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes -global-ua-3 { 0%, 23.5% { opacity: 1; } 26.5%, 48.5% { opacity: 1; } 51.5%, 73.5% { opacity: 0; } 76.5%, 97% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes -global-ua-6 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 1; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 0; } 100% { opacity: 0; } }
+	@keyframes -global-ua-7 { 0%, 23.5% { opacity: 1; } 26.5%, 48.5% { opacity: 1; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 0; } 100% { opacity: 1; } }
+	@keyframes -global-ua-8 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 0; } 51.5%, 73.5% { opacity: 0; } 76.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+	@keyframes -global-ua-9 { 0%, 23.5% { opacity: 1; } 26.5%, 48.5% { opacity: 0; } 51.5%, 73.5% { opacity: 0; } 76.5%, 97% { opacity: 1; } 100% { opacity: 1; } }
+	@keyframes -global-ua-12 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 0; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
+	@keyframes -global-ua-14 { 0%, 23.5% { opacity: 0; } 26.5%, 48.5% { opacity: 1; } 51.5%, 73.5% { opacity: 1; } 76.5%, 97% { opacity: 1; } 100% { opacity: 0; } }
 	/* Quality: a wall of labels in four rows that glide past each other (alternate directions, two copies per row so the loop has no seam); one label at a time lights red with a check. */
 	.qual { --h: calc((100cqh - 4cqh - 18px - 24px) / 4); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 0 4cqh; }
 	.qr { position: relative; display: flex; gap: 8px; width: max-content; height: var(--h); animation: q-glide calc(38s + var(--r) * 6s) linear infinite; will-change: transform; }
@@ -318,9 +311,7 @@
 	@container (orientation: portrait) { .la.w { display: none; } .la.t { display: block; } }
 
 	@media (prefers-reduced-motion: reduce) {
-		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .av, .ppl .lock::after, .ppl .wait, .qr, .qual .on, .ntf .sk, .ntf .nd { animation: none; }
-		.ppl .sp { transition: none; }
-		:global(.sx-card:hover) .ppl .sp { transform: none !important; }
+		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .grp, .ppl .ri, .ppl .dim, .ppl .sd, .qr, .qual .on, .ntf .sk, .ntf .nd { animation: none; }
 		/* The still frame: the wall at rest with 4K checked; four alerts in their rows (the newest marked), the fifth hidden. */
 		.qr:first-child .bd:first-child .on { opacity: 1; }
 		.ntf .sk { transform: translateY(calc(var(--k) * 70px)); z-index: calc(5 - var(--k)); }

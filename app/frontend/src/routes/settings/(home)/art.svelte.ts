@@ -50,10 +50,10 @@ export function startArt(member: number | undefined, mayUsers: boolean, self: Pe
 		.catch(() => {});
 	if (!mayUsers) return;
 	void api
-		.get<{ users: { name: string; avatar?: string | null; state?: string; role?: string }[] }>('/users')
+		.get<{ users: { name: string; avatar?: string | null; state?: string }[] }>('/users')
 		.then((r) => {
 			if (mine !== started) return;
-			const people = withSelf((r.users ?? []).filter((u) => u.state !== 'disabled').map((u) => ({ name: u.name, avatar: u.avatar ?? null, ...(u.role === 'owner' ? { owner: true } : {}) })));
+			const people = withSelf((r.users ?? []).filter((u) => u.state !== 'disabled').map((u) => ({ name: u.name, avatar: u.avatar ?? null })));
 			if (JSON.stringify(people) !== JSON.stringify(homeArt.people)) homeArt.people = people;
 			save(member, { posters: homeArt.posters, people: homeArt.people });
 		})
