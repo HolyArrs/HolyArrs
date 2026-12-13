@@ -111,11 +111,11 @@
 	/* 75 languages still fit one short desktop window: tighter tiles with a mouse. */
 	@media (pointer: fine) and (min-width: 901px) and (max-height: 920px) {
 		.ltiles { gap: 4px; }
-		.ltile { min-height: 34px; padding-block: 1px; }
+		.ltile { min-height: 36px; padding-block: 2px; }
 		.nm { gap: 0; }
 		.own { font-size: 13px; line-height: 1.15; }
 		.en { font-size: 10.5px; line-height: 1.2; }
-		.get.ic { width: 28px; height: 28px; min-width: 28px; min-height: 28px; }
+		.get.ic { width: 32px; height: 32px; min-width: 32px; min-height: 32px; }
 	}
 	@media (prefers-reduced-motion: reduce) { .spin { animation-duration: 2s; } }
 </style>

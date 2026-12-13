@@ -119,6 +119,8 @@ The trash button removes the folder from HolyArrs and leaves every file in place
 
 When removing a title with **Delete files**, a file already deleted outside HolyArrs does not block removal if the Library folder is readable. That missing file is not added to **Recently deleted**; copies still on disk follow the usual holding rules.
 
+Deleting a show, season, episodes, movie or album with its files also takes the artwork and metadata a media server wrote for them, such as thumbnails, posters, covers and `.nfo` files. A folder's own artwork goes only once no video or track of it is left, and then the emptied folder is removed. Files loose in a Library folder keep their artwork. They go to **Recently deleted** with the video and come back with it. Files with other names stay.
+
 HolyArrs also keeps the folder while deleted files in it can still be restored from **Recently deleted**. Remove it once their holding days are over, or delete its `.holyarrs-replaced` folder on disk. A folder that is gone from disk has nothing left to restore, so it can always be removed once no title in the Library uses it.
 
 ## If it does not work

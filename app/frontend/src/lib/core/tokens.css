@@ -139,6 +139,8 @@
    reports them as color(srgb …) instead of rgb(), so a later theme engine
    swaps them in one go rather than changing how today's look computes. */
 :root, [data-theme='light'] {
+  --on-accent: #ffffff;
+  --inverse: #1d1d1f;
   --logo-red: #f23a2e; --logo-grey: #55585e; --logo-base: #1c1d21; --logo-star: #ffffff; --logo-edge: rgb(58 61 68 / 0%); --logo-ring: #e5352b; --logo-track: rgb(124 124 128 / 30%);
   --bg: #ffffff;
   --sidebar-bg: rgb(246 246 247 / 86%);
@@ -163,9 +165,9 @@
   --ok: #248a3d; --wait: #b25000; --fail: #d70015; --info: #0071e3;
   --ok-text: #1a6e2e; --wait-text: #8f4000; --fail-text: #b3000f; --info-text: #0068d1;
   --scrim: rgb(0 0 0 / 40%);
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 6%), 0 4px 12px rgb(0 0 0 / 6%);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 8%), 0 12px 28px rgb(0 0 0 / 14%);
-  --shadow-modal: 0 24px 64px rgb(0 0 0 / 24%);
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--shade, #000) 6%, transparent), 0 4px 12px color-mix(in srgb, var(--shade, #000) 6%, transparent);
+  --shadow-lift: 0 2px 4px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 14%, transparent);
+  --shadow-modal: 0 24px 64px color-mix(in srgb, var(--shade, #000) 24%, transparent);
   --ring-dark: 0 0 0 0 transparent;
   --seg-thumb: var(--surface-1);
   /* A control that is off fades enough to read as off, but stays more readable than the old fade. */
@@ -202,15 +204,17 @@
     --scrim: rgb(0 0 0 / 60%);
     --ring-dark: 0 0 0 1px var(--line);
   --seg-thumb: #5a5a5f;
-    --shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 28%), var(--ring-dark);
-    --shadow-lift: 0 2px 4px rgb(0 0 0 / 34%), 0 12px 28px rgb(0 0 0 / 44%), var(--ring-dark);
-    --shadow-modal: 0 24px 64px rgb(0 0 0 / 56%), var(--ring-dark);
+    --shadow-card: 0 1px 2px color-mix(in srgb, var(--shade, #000) 30%, transparent), 0 4px 12px color-mix(in srgb, var(--shade, #000) 28%, transparent), var(--ring-dark);
+    --shadow-lift: 0 2px 4px color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark);
+    --shadow-modal: 0 24px 64px color-mix(in srgb, var(--shade, #000) 56%, transparent), var(--ring-dark);
     --disabled-opacity: .55;
     color-scheme: dark;
   }
 }
 /* …or picked by the person (theme.svelte.ts), or set on a wrapper (the /ui catalog). */
 :root[data-theme='dark'], [data-theme='dark'] {
+  --on-accent: #000000;
+  --inverse: #f5f5f7;
   --logo-red: #f23a2e; --logo-grey: #55585e; --logo-base: #1c1d21; --logo-star: #ffffff; --logo-edge: #3a3d44; --logo-ring: #ff453a; --logo-track: rgb(124 124 128 / 30%);
   --bg: #0b0b0c;
   --sidebar-bg: rgb(22 22 24 / 86%);
@@ -237,9 +241,9 @@
   --scrim: rgb(0 0 0 / 60%);
   --ring-dark: 0 0 0 1px var(--line);
   --seg-thumb: #5a5a5f;
-  --shadow-card: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 12px rgb(0 0 0 / 28%), var(--ring-dark);
-  --shadow-lift: 0 2px 4px rgb(0 0 0 / 34%), 0 12px 28px rgb(0 0 0 / 44%), var(--ring-dark);
-  --shadow-modal: 0 24px 64px rgb(0 0 0 / 56%), var(--ring-dark);
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--shade, #000) 30%, transparent), 0 4px 12px color-mix(in srgb, var(--shade, #000) 28%, transparent), var(--ring-dark);
+  --shadow-lift: 0 2px 4px color-mix(in srgb, var(--shade, #000) 34%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 44%, transparent), var(--ring-dark);
+  --shadow-modal: 0 24px 64px color-mix(in srgb, var(--shade, #000) 56%, transparent), var(--ring-dark);
   --disabled-opacity: .55;
   color-scheme: dark;
 }
@@ -269,13 +273,13 @@
 :root[data-glow] { --glow: 1; }
 /* A 2px edge drawn as a ring, so no layout moves. */
 :root[data-border] { --ring-dark: 0 0 0 var(--border-w) var(--line-strong); }
-:root[data-border] { --shadow-card: 0 1px 2px rgb(0 0 0 / 12%), var(--ring-dark); --shadow-lift: 0 2px 4px rgb(0 0 0 / 16%), 0 12px 28px rgb(0 0 0 / 22%), var(--ring-dark); }
+:root[data-border] { --shadow-card: 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent), var(--ring-dark); --shadow-lift: 0 2px 4px color-mix(in srgb, var(--shade, #000) 16%, transparent), 0 12px 28px color-mix(in srgb, var(--shade, #000) 22%, transparent), var(--ring-dark); }
 :root[data-shadow='none'] { --shadow-card: var(--ring-dark); --shadow-lift: var(--ring-dark); --shadow-modal: 0 0 0 1px var(--line-strong), var(--ring-dark); }
 /* Hard offset shadows in the text colour, like a printed sticker. */
 :root[data-shadow='hard'] { --shadow-card: 3px 3px 0 var(--text), var(--ring-dark); --shadow-lift: 5px 5px 0 var(--text), var(--ring-dark); --shadow-modal: 8px 8px 0 var(--text), var(--ring-dark); }
 :root[data-glow] { --shadow-card: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent), 0 0 18px color-mix(in srgb, var(--accent) 22%, transparent); --shadow-lift: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 32%, transparent); }
 /* On a light page the soft glow reads as a blurry shadow, so light keeps only the accent edge. */
-:root[data-glow][data-theme='light'] { --shadow-card: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent); --shadow-lift: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 8px 20px -12px rgb(0 0 0 / 18%); }
+:root[data-glow][data-theme='light'] { --shadow-card: 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent); --shadow-lift: 0 0 0 1px color-mix(in srgb, var(--accent) 40%, transparent), 0 8px 20px -12px color-mix(in srgb, var(--shade, #000) 18%, transparent); }
 /* --theme-card: the edge and drop of the main cards and tiles (settings cards, Home tiles, theme cards).
    Unset without a shape flag, so those parts keep their own look; set, it replaces it. */
 :root[data-border], :root[data-shadow] { --theme-card: var(--theme-drop, 0 0 0 0 transparent), var(--theme-edge, 0 0 0 1px var(--line)); }
@@ -293,7 +297,7 @@
 :root[data-pattern='dots'] body::before { background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px); background-size: 20px 20px; }
 /* Glass: see-through bars, menus and sheets. Never in the minimal look or when the device asks for less transparency. */
 :root[data-glass]:not([data-look='minimal']) { --glass: 1; --sidebar-bg: color-mix(in srgb, var(--sidebar-solid) var(--glass-sidebar-mix, 62%), transparent); }
-:root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-menu, .ui-pop > .panel, .ui-sheet) {
+:root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-pop > .panel, .ui-sheet) {
   background-color: color-mix(in srgb, var(--surface-1) 62%, transparent) !important;
   -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 14%);
@@ -306,7 +310,7 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-glass]:not([data-look='minimal']) { --glass: 0; --sidebar-bg: var(--sidebar-solid); }
-  :root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-menu, .ui-pop > .panel, .ui-sheet) { background-color: var(--surface-1) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-pop > .panel, .ui-sheet) { background-color: var(--surface-1) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
 }
 /* Particle themes (theme-apply.ts writes --surface-1 through --card-veil): cards let a little of the drawing through, so it shows
    behind the page and not only in the gutters. Solid again with Show particles off and under Reduce motion (device or app). */
@@ -347,7 +351,7 @@
 @media (pointer: coarse) { :root[data-frosted]:not([data-look='minimal']) .bento > .tile:nth-child(n+5) { -webkit-backdrop-filter: none; backdrop-filter: none; } }
 @media (prefers-reduced-transparency: reduce) { :root[data-frosted]:not([data-look='minimal']) .bento > .tile { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface-1-solid); } }
 /* Menus and sheets over a frosted page: the page colour under the glass, so their text never sits on a busy poster. */
-:root[data-frosted]:not([data-look='minimal']) :is(.ui-menu, .ui-pop > .panel, .ui-sheet) { background-color: color-mix(in srgb, var(--surface-1-solid) 82%, transparent) !important; }
+:root[data-frosted]:not([data-look='minimal']) :is(.ui-pop > .panel, .ui-sheet) { background-color: color-mix(in srgb, var(--surface-1-solid) 82%, transparent) !important; }
 /* Lit glass (surface.sheen, rim, drop): a soft light sheen over the top of each card's fill and a lit top rim, like Apple's glass. */
 :root[data-frosted][data-glass-lit]:not([data-look='minimal']) :is(.ui-settings, .tcard)::before { background: linear-gradient(180deg, var(--glass-sheen), transparent 48%), var(--surface-1); }
 :root[data-frosted][data-glass-lit]:not([data-look='minimal']) :is(.ui-settings, .tcard, .bento > .tile) { box-shadow: inset 0 1px 0 var(--glass-rim), var(--glass-drop), var(--theme-card, 0 0 0 1px var(--line)); }
@@ -375,7 +379,7 @@
 }
 @media (prefers-reduced-transparency: reduce) {
   :root[data-frosted]:not([data-look='minimal']) :is(.ui-settings, .tcard)::before { background: var(--surface-1-solid); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  :root[data-frosted]:not([data-look='minimal']) :is(.ui-menu, .ui-pop > .panel, .ui-sheet) { background-color: var(--surface-1-solid) !important; }
+  :root[data-frosted]:not([data-look='minimal']) :is(.ui-pop > .panel, .ui-sheet) { background-color: var(--surface-1-solid) !important; }
 }
 /* Glow themes: a neon edge on the one primary control and on focus, never on everything. */
 :root[data-glow] { --focus-ring: 0 0 0 2px var(--bg), 0 0 0 3px var(--accent), 0 0 16px 2px color-mix(in srgb, var(--accent) 40%, transparent); }
@@ -560,7 +564,7 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
 :root[data-controls='classic'] :is(.ui-billboard, .cat, a.all, .wk-pics img, img.pic, section.rail, .month-btn) { border-radius: 0; }
 :root[data-controls='classic'] .ui-empty .ic { border-radius: 0; box-shadow: inset 0 0 0 1px var(--cl-ink), inset 1px 1px 0 1px var(--cl-hi); }
 /* Everything else square too (cards, tiles, panels, pictures); spinners, dots and rings stay round so they still read. */
-:root[data-controls='classic'] :is(main, aside, nav, header, footer, [role='dialog'], .ui-sheet, .ui-pop, .ui-menu) *:not([class*='spin'], [class*='dot'], [class*='ring'], [class*='led'], [class*='tick'], [class*='knob'], [class*='tone']) { border-radius: 0 !important; }
+:root[data-controls='classic'] :is(main, aside, nav, header, footer, [role='dialog'], .ui-sheet, .ui-pop) *:not([class*='spin'], [class*='dot'], [class*='ring'], [class*='led'], [class*='tick'], [class*='knob'], [class*='tone']) { border-radius: 0 !important; }
 /* Notifications (routes/(frame)/Toast.svelte): square windows in the theme's own colours, ink edge and hard drop. */
 :root[data-controls='classic'] :is(.ui-toast, .ui-toast .act, .ui-toast .x, .toasts .more) { border-radius: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 :root[data-controls='classic'] :is(.ui-toast, .toasts .more) { color: var(--text); background: var(--surface-1); box-shadow: 0 0 0 1px var(--cl-ink), 4px 4px 0 1px var(--cl-drop); }
@@ -628,3 +632,14 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
 :root[data-controls] .tagchips li { border-radius: 0; }
 :root[data-controls='classic'] .tagchips li { border-color: var(--cl-ink); }
 :root[data-controls] .ui-pop .trigger.icon.icon { border-radius: 0; }
+
+/* Windows and menus are always solid, even on see-through themes (Glass): the theme's raised colour laid over its page colour, no blur through the panel. The page behind a window is dimmed hard and lightly blurred. */
+:root:root:root:root :is(.ui-sheet, .ui-pop > .panel, .editor[data-testid='theme-editor']) {
+  background-color: var(--bg) !important; background-image: linear-gradient(var(--surface-1), var(--surface-1)) !important;
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
+}
+:root:root .ui-sheet::backdrop { background: rgb(0 0 0 / 0.65); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+:root:root .ed-dim { background: rgb(0 0 0 / 0.65); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+
+/* The 17-colour plan fallbacks. */
+:root { --inverse: var(--text); --inverse-text: var(--bg); --on-accent: #fff; --shade: #000; }

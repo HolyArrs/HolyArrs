@@ -21,7 +21,7 @@
 		border-radius: calc(7px * var(--radius-scale, 1));
 		color: #fff;
 		background: linear-gradient(180deg, color-mix(in srgb, var(--tile) 82%, #fff) 0%, var(--tile) 100%);
-		box-shadow: inset 0 0 0 0.5px rgb(0 0 0 / 10%);
+		box-shadow: inset 0 0 0 0.5px color-mix(in srgb, var(--shade, #000) 10%, transparent);
 	}
 	.tile.xs { width: 20px; height: 20px; border-radius: calc(5px * var(--radius-scale, 1)); }
 	.tile.sm { width: 24px; height: 24px; border-radius: var(--r-sm); }

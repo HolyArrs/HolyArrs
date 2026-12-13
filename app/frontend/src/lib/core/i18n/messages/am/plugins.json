@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "አስተዳዳሪዎች",
 	"plugins.pageForEveryone": "የገቡ ሁሉ",
 	"plugins.pageForKids": "ሁሉም፣ ልጆችም",
-	"plugins.scope.mediaServersProvider": "እንደ ሚዲያ አገልጋይ መሥራት፦ ቤተ መጻሕፍቱን ማደስ፣ ሰዎቹን መዘርዘር እና ያዩትን ማጋራት"
+	"plugins.scope.mediaServersProvider": "እንደ ሚዲያ አገልጋይ መሥራት፦ ቤተ መጻሕፍቱን ማደስ፣ ሰዎቹን መዘርዘር እና ያዩትን ማጋራት",
+	"plugins.info.overview": "አጠቃላይ እይታ",
+	"plugins.info.access": "መድረስ ይችላል · {n}",
+	"plugins.info.events": "{n} ክስተቶች",
+	"plugins.info.privacy": "ግላዊነት",
+	"plugins.info.more": "ተጨማሪ",
+	"plugins.cat.community": "ማህበረሰብ",
+	"plugins.cat.libraryTools": "የቤተ-መጽሐፍት መሳሪያዎች",
+	"plugins.cat.mediaServers": "የሚዲያ ሰርቨሮች",
+	"plugins.cat.remoteAccess": "የርቀት መዳረሻ",
+	"plugins.cat.sources": "ምንጮች",
+	"plugins.cat.tools": "መሳሪያዎች",
+	"plugins.download": "{n} ማውረድ"
 }

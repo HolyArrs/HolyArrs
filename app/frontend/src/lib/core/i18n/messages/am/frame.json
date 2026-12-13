@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "ወደ ሂድ",
 	"frame.nav.active": "{n} ንቁ፣ {percent}%",
 	"frame.nav.decide": "{n} ውሳኔ ይፈልጋሉ",
+	"frame.nav.decideOne": "{n} ውሳኔ ይፈልጋል",
 	"frame.bell.approved": "ጥያቄው ጸድቋል",
 	"frame.bell.turnedDown": "ጥያቄው ውድቅ ሆኗል",
 	"frame.bell.ready": "ለመመልከት ዝግጁ",

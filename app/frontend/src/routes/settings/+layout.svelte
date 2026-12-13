@@ -315,7 +315,7 @@
 	/* A single label wider than the screen (long words in bg, ca, nl) breaks onto a second line inside its tab. */
 	.cap { min-height: 32px; height: auto; max-width: 100%; padding: 6px 16px; white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
 	.cap:hover { background: none; color: var(--text); }
-	.cap[aria-current='page'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); }
+	.cap[aria-current='page'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
 	@media (pointer: coarse) { .caps { border-radius: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
 	@media (max-width: 767px) {
 		.group-name { font-size: 30px; }

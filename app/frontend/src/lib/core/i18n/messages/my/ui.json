@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "မအောင်မြင်ဟု မှတ်ရန်",
 	"ui.ask.reset": "ပြန်စရန်",
 	"ui.ask.import": "တင်သွင်းရန်",
-	"ui.chip.excluded": "ချန်ထားသည်"
+	"ui.chip.excluded": "ချန်ထားသည်",
+	"ui.awards.winner": "{award} ဆုရှင်",
+	"ui.awards.nominee": "{award} ဆန်ခါတင်",
+	"ui.awards.count": "{award} ဆု {n} ခု",
+	"ui.reviews.rating": "အဆင့်သတ်မှတ်ချက် {n} ခု",
+	"ui.reviews.ratings": "အဆင့်သတ်မှတ်ချက် {n} ခု"
 }

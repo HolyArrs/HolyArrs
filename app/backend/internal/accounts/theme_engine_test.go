@@ -77,7 +77,7 @@ func TestBuiltInThemeEngineBlocks(t *testing.T) {
 	}
 	glass, _ := BuiltInTheme("glass")
 	ocean, _ := BuiltInTheme("ocean")
-	if glass.Backdrop == nil || glass.Surface["floatingBars"] != true || ocean.Particles["sprites"] != "fish/" {
-		t.Errorf("glass %v %v, ocean %v", glass.Backdrop, glass.Surface, ocean.Particles)
+	if glass.Backdrop == nil || glass.Surface["floatingBars"] != true || ocean.Effects.Particles != "aquarium" {
+		t.Errorf("glass %v %v, ocean %v", glass.Backdrop, glass.Surface, ocean.Effects.Particles)
 	}
 }

@@ -748,7 +748,7 @@
 	/* The same floating glass pill as Explore's type switch. */
 	.types { display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; pointer-events: none; }
 	.types > :global(:is(.ui-btn, .ui-sheet)) { pointer-events: auto; }
-	.types :global(.ui-seg) { pointer-events: auto; background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px rgb(0 0 0 / 0.28), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
+	.types :global(.ui-seg) { pointer-events: auto; background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	@media (max-width: 767px) { .types :global(.ui-seg) { display: grid; width: 100%; } .types :global(.ui-seg button) { padding: 0 6px; } }
 	/* Narrow phones: the words stay (they say more than the icons), the icons go, so five kinds fit in one row; a long word wraps, never cut. */
 	@media (max-width: 419px) { .types :global(.ui-seg button) { padding: 0 2px; font-size: 12.5px; } .types :global(.ui-seg button .icon), .types :global(.ui-seg button svg) { display: none; } }

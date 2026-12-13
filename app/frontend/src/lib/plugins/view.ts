@@ -313,11 +313,11 @@ export function shownName(p: Pick<Plugin, 'id' | 'name'>): string {
 /** The tab a plugin sits under: its manifest category, or Other. */
 export const categoryOf = (p: Plugin): string => p.category?.trim() || 'Other';
 
-const knownCategories = new Set(['sync', 'chat', 'ai', 'lists', 'home', 'library', 'downloads', 'subtitles', 'backup', 'automation', 'requests', 'music', 'look', 'network', 'other']);
+const knownCategories = new Set(['sync', 'chat', 'ai', 'lists', 'home', 'library', 'downloads', 'subtitles', 'backup', 'automation', 'requests', 'music', 'look', 'network', 'other', 'community', 'libraryTools', 'mediaServers', 'remoteAccess', 'sources', 'tools']);
 
 /** A category in plain words: ours for the known ones, else as the manifest wrote it. */
 export function categoryLabel(c: string): string {
-	const k = c.toLowerCase();
+	const k = c.toLowerCase().replace(/ (\w)/g, (_, x: string) => x.toUpperCase());
 	return knownCategories.has(k) ? t(`plugins.cat.${k}`) : c;
 }
 
@@ -403,7 +403,7 @@ const iconUrlRe = /^images\/([a-z0-9][a-z0-9-]{0,63})\/icon-256\.webp$/;
 export function pluginIcon(p: Pick<Plugin, 'id' | 'icon' | 'icon_url'>, size = 64): string {
 	const m = p.icon_url ? iconUrlRe.exec(p.icon_url) : null;
 	if (m && m[1] === p.id) return toOwn(`/api/v1/plugin-images/images/${p.id}/icon-${size <= 64 ? 128 : 256}.webp`);
-	return p.icon?.startsWith('data:image/') ? p.icon : '';
+	return p.icon?.startsWith('data:image/') || p.icon?.startsWith('/api/v1/public/theme-assets/') ? p.icon : '';
 }
 
 /** A developer's picture, as the robot copied it from GitHub; '' for a name that is not a GitHub login. */

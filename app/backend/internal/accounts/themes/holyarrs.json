@@ -4,6 +4,7 @@
 	"name": "HolyArrs Default",
 	"author": "HolyArrs",
 	"version": "1",
+	"description": "The classic HolyArrs look. Clean black and white with the red accent, no effects. Fast, calm and easy to read.",
 	"light": {
 		"bg": "#ffffff",
 		"surface-1": "#ffffff",
@@ -16,6 +17,8 @@
 		"text-faint": "#8e8e93",
 		"accent": "#e5352b",
 		"accent-text": "#cf2c23",
+		"on-accent": "#ffffff",
+		"inverse": "#1d1d1f",
 		"ok": "#248a3d",
 		"wait": "#b25000",
 		"fail": "#d70015",
@@ -41,6 +44,8 @@
 		"text-faint": "#7c7c80",
 		"accent": "#ff453a",
 		"accent-text": "#ff453a",
+		"on-accent": "#000000",
+		"inverse": "#f5f5f7",
 		"ok": "#30d158",
 		"wait": "#ffb340",
 		"fail": "#ff6961",
@@ -74,6 +79,9 @@
 		"motion": "normal",
 		"particles": "none",
 		"amount": 50,
-		"logo": "none"
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
 	}
 }

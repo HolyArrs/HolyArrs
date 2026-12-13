@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Μετάβαση σε",
 	"frame.nav.active": "{n} ενεργές, {percent}%",
 	"frame.nav.decide": "{n} χρειάζονται απόφαση",
+	"frame.nav.decideOne": "{n} χρειάζεται απόφαση",
 	"frame.bell.approved": "Το αίτημα εγκρίθηκε",
 	"frame.bell.turnedDown": "Το αίτημα απορρίφθηκε",
 	"frame.bell.ready": "Έτοιμο για προβολή",

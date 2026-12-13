@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Administratori",
 	"plugins.pageForEveryone": "Visi pierakstījušies",
 	"plugins.pageForKids": "Visi, arī bērni",
-	"plugins.scope.mediaServersProvider": "Darboties kā multivides serveris: atsvaidzināt savu bibliotēku, uzskaitīt savus cilvēkus un dalīties ar to, ko viņi skatījās"
+	"plugins.scope.mediaServersProvider": "Darboties kā multivides serveris: atsvaidzināt savu bibliotēku, uzskaitīt savus cilvēkus un dalīties ar to, ko viņi skatījās",
+	"plugins.info.overview": "Pārskats",
+	"plugins.info.access": "Var piekļūt · {n}",
+	"plugins.info.events": "Notikumi: {n}",
+	"plugins.info.privacy": "Privātums",
+	"plugins.info.more": "Vairāk",
+	"plugins.cat.community": "Kopiena",
+	"plugins.cat.libraryTools": "Bibliotēkas rīki",
+	"plugins.cat.mediaServers": "Mediju serveri",
+	"plugins.cat.remoteAccess": "Attālā piekļuve",
+	"plugins.cat.sources": "Avoti",
+	"plugins.cat.tools": "Rīki",
+	"plugins.download": "{n} lejupielāde"
 }

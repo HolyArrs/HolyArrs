@@ -44,12 +44,11 @@ describe('theme particles', () => {
 				return true;
 			}
 		}) as unknown as CanvasRenderingContext2D;
-		// Cyberpunk's rain takes its tints from the street video, not the palette.
-		for (const k of KINDS.filter((x) => x !== 'neon')) {
+		for (const k of KINDS) {
 			const ps = Array.from({ length: budget(k, 400, 300) }, (_, i) => spawn(k, 400, 300, Math.random, true, i));
 			for (const layer of ['back', 'front'] as const) draw(ctx, k, ps, ['#111111', '#222222', '#333333', '#444444', '#555555', '#666666', '#777777'], 0.05, 400, 300, true, { layer, dt: 0.2 });
 		}
-		// White is the one fixed colour: highlights on bubbles, fish eyes and the matrix head.
+		// White is the one fixed colour: fish eyes, tank bubbles and the matrix head.
 		for (const c of used) expect(['#111111', '#222222', '#333333', '#444444', '#555555', '#666666', '#777777', '#ffffff', 'transparent']).toContain(c);
 	});
 });
@@ -58,8 +57,8 @@ describe('particle amount and devices', () => {
 	it('hits the target counts at amount 50 on a 1920×1080 screen and scales with the amount', () => {
 		expect(budget('rain', 1920, 1080)).toBe(260);
 		expect(budget('stars', 1920, 1080)).toBe(260);
-		expect(budget('embers', 1920, 1080)).toBe(140);
-		expect(budget('code', 1920, 1080)).toBe(Math.round(Math.ceil(1920 / CODE_COL) * 1.4));
+		expect(budget('fireflies', 1920, 1080)).toBe(45);
+		expect(budget('code', 1920, 1080)).toBe(Math.round(Math.ceil(1920 / CODE_COL) * 0.75));
 		expect(budget('rain', 1920, 1080, 0.5)).toBe(130);
 		expect(budget('rain', 1920, 1080, 2)).toBeLessThanOrEqual(HARD_CAP);
 	});

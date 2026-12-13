@@ -139,5 +139,5 @@ asks first, and ticking seasons or episodes by hand replaces it. -->
 	.dot { width: 5px; height: 5px; border-radius: 50%; background: rgb(255 255 255 / 60%); transition: opacity var(--dur-fast) var(--ease-out); }
 	.seg[aria-checked='true'] .dot { opacity: 0; }
 	.seg[data-step='part'][aria-disabled='true'] .dot { opacity: 0.3; }
-	.knob { position: absolute; top: 3px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 30%); pointer-events: none; transform: translateX(calc(var(--at) * 34px + 5px)); transition: transform var(--dur) var(--ease-out); }
+	.knob { position: absolute; top: 3px; left: 0; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 30%, transparent); pointer-events: none; transform: translateX(calc(var(--at) * 34px + 5px)); transition: transform var(--dur) var(--ease-out); }
 </style>

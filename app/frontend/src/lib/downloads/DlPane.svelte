@@ -207,7 +207,7 @@
 	.types { display: inline-flex; gap: 2px; padding: 2px; margin-bottom: 12px; border-radius: var(--r-btn); background: var(--surface-2); }
 	:global(.post).square { height: var(--pi, 26px); --poster-ratio: 1; }
 	.xb { min-width: 0; }
-	.big { width: 72px; height: 108px; overflow: hidden; border-radius: var(--r-sm); box-shadow: 0 4px 14px rgb(0 0 0 / 0.18); --poster-ratio: 2 / 3; }
+	.big { width: 72px; height: 108px; overflow: hidden; border-radius: var(--r-sm); box-shadow: 0 4px 14px color-mix(in srgb, var(--shade, #000) 18%, transparent); --poster-ratio: 2 / 3; }
 	.big.square { height: 72px; --poster-ratio: 1; }
 	.big :global(.poster) { border-radius: var(--r-sm); }
 	.dp { margin-top: 10px; }
@@ -222,7 +222,7 @@
 	.xt span { color: var(--text-muted); font-variant-numeric: tabular-nums; }
 	.xtabs { display: flex; flex-wrap: wrap; gap: 2px; padding: 2px; width: max-content; max-width: 100%; border-radius: var(--r-btn); background: var(--surface-2); }
 	.xtab { min-height: 28px; padding: 0 12px; border: 0; border-radius: calc(var(--r-btn) - 2px); background: none; color: var(--text-muted); font: var(--t-footnote); font-weight: 500; cursor: pointer; }
-	.xtab.on { background: var(--surface-1); color: var(--text); box-shadow: 0 1px 2px rgb(0 0 0 / 0.12); }
+	.xtab.on { background: var(--surface-1); color: var(--text); box-shadow: 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
 	.xtab:focus-visible, .xbn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.dv { flex: none; position: relative; height: 9px; border-top: 1px solid var(--line); cursor: row-resize; touch-action: none; }
 	.dv.fixed { cursor: default; }
@@ -296,7 +296,7 @@
 	a.xbn { display: inline-flex; align-items: center; text-decoration: none; }
 	.pt span { font-variant-numeric: tabular-nums; }
 	.pb { grid-template-columns: max-content minmax(0, 1fr); gap: 20px; }
-	.pb .big { width: 160px; height: 240px; border-radius: var(--r-card); box-shadow: 0 2px 6px rgb(0 0 0 / 0.08), 0 12px 32px rgb(0 0 0 / 0.16); }
+	.pb .big { width: 160px; height: 240px; border-radius: var(--r-card); box-shadow: 0 2px 6px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 12px 32px color-mix(in srgb, var(--shade, #000) 16%, transparent); }
 	.pb .big :global(.poster) { border-radius: var(--r-card); }
 	.pb .big.square { height: 160px; }
 	.pb::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
@@ -317,7 +317,7 @@
 	.phd .xtabs { align-self: center; gap: 2px; padding: 2px; border: 1px solid var(--line); border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-1) 72%, transparent); }
 	.phd .xtab { min-height: 28px; height: auto; padding: 0 12px; border-radius: var(--r-pill); color: var(--text-muted); transition: color var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out); }
 	.phd .xtab:hover { background: color-mix(in srgb, var(--text) 7%, transparent); }
-	.phd .xtab.on, .phd .xtab.on:hover { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12), 0 2px 8px rgb(0 0 0 / 0.08); }
+	.phd .xtab.on, .phd .xtab.on:hover { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent), 0 2px 8px color-mix(in srgb, var(--shade, #000) 8%, transparent); }
 	.phd .xtab:focus-visible { border-radius: var(--r-pill); box-shadow: var(--focus-ring); }
 	.phd .ink { display: none; }
 	.pb .big { width: 120px; height: 180px; border: 1px solid var(--line); box-shadow: none; }
@@ -332,7 +332,7 @@
 		.big.square { height: 56px; }
 		.dv { display: none; }
 		.dpane { background: var(--surface-1); }
-		.dpane { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar, 56px) + env(safe-area-inset-bottom)); z-index: 40; height: min(64dvh, 520px) !important; border-radius: var(--r-panel) var(--r-panel) 0 0; box-shadow: 0 -12px 32px rgb(0 0 0 / 0.32); }
+		.dpane { position: fixed; left: 0; right: 0; bottom: calc(var(--tabbar, 56px) + env(safe-area-inset-bottom)); z-index: 40; height: min(64dvh, 520px) !important; border-radius: var(--r-panel) var(--r-panel) 0 0; box-shadow: 0 -12px 32px color-mix(in srgb, var(--shade, #000) 32%, transparent); }
 		.dpane.shut { height: auto !important; }
 		.pb { grid-template-columns: 56px minmax(0, 1fr); gap: 12px; }
 		.pb .big { width: 56px; height: 84px; border-radius: var(--r-poster); }

@@ -38,6 +38,81 @@ func SlotNames(ctx context.Context, q database.Querier, slotID int64) (titleID i
 	return
 }
 
+// SlotName holds the Title and Version names and Title kind for a Slot.
+type SlotName struct {
+	TitleID int64
+	Title   string
+	Version string
+	Kind    string
+}
+
+// SlotNamesBatch returns Title and Version names and Title kind keyed by slot ID.
+func SlotNamesBatch(ctx context.Context, q database.Lister, slotIDs []int64) (map[int64]SlotName, error) {
+	out := make(map[int64]SlotName, len(slotIDs))
+	if len(slotIDs) == 0 {
+		return out, nil
+	}
+	raw, err := json.Marshal(slotIDs)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := q.QueryContext(ctx, `SELECT s.id, t.id, t.name, v.label, t.kind
+		FROM slots s
+		JOIN items i ON i.id = s.item_id
+		JOIN titles t ON t.id = i.title_id
+		JOIN versions v ON v.id = s.version_id
+		WHERE s.id IN (SELECT value FROM json_each(?))`, string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var sid int64
+		var sn SlotName
+		if err := rows.Scan(&sid, &sn.TitleID, &sn.Title, &sn.Version, &sn.Kind); err != nil {
+			return nil, err
+		}
+		out[sid] = sn
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// SlotAlbumNames returns the album Part name for each track Slot in slotIDs.
+func SlotAlbumNames(ctx context.Context, q database.Lister, slotIDs []int64) (map[int64]string, error) {
+	out := make(map[int64]string, len(slotIDs))
+	if len(slotIDs) == 0 {
+		return out, nil
+	}
+	raw, err := json.Marshal(slotIDs)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := q.QueryContext(ctx, `SELECT s.id, p.name
+		FROM slots s
+		JOIN items i ON i.id = s.item_id
+		JOIN parts p ON p.id = i.part_id
+		WHERE s.id IN (SELECT value FROM json_each(?)) AND i.kind = 'track'`, string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var sid int64
+		var name string
+		if err := rows.Scan(&sid, &name); err != nil {
+			return nil, err
+		}
+		out[sid] = name
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // HeldSlot is a Slot that holds a Release, and whether it has a file.
 type HeldSlot struct {
 	ID      int64
@@ -193,6 +268,20 @@ func HeldSlotDue(ctx context.Context, q database.Querier, now time.Time) (bool, 
 func HeldSlotsDue(ctx context.Context, q database.Lister, now time.Time) ([]Slot, error) {
 	return database.Select[Slot](ctx, q, "slots",
 		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at <= ? ORDER BY next_try_at, id", database.FormatTime(now))
+}
+
+// HeldSlotsWaiting lists the Slots that hold a Release on a timed wait that
+// is not over yet.
+func HeldSlotsWaiting(ctx context.Context, q database.Lister, now time.Time) ([]Slot, error) {
+	return database.Select[Slot](ctx, q, "slots",
+		"state = 'held' AND held_release_id IS NOT NULL AND next_try_at > ? ORDER BY id", database.FormatTime(now))
+}
+
+// SlotHasFileTx says whether a Slot has a file in place.
+func SlotHasFileTx(tx *sql.Tx, slotID int64) (bool, error) {
+	var has bool
+	err := tx.QueryRow("SELECT file_id IS NOT NULL FROM slots WHERE id = ?", slotID).Scan(&has)
+	return has, err
 }
 
 // ItemTitleID is the Title an Item belongs to.

@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Админууд",
 	"plugins.pageForEveryone": "Нэвтэрсэн бүх хүн",
 	"plugins.pageForKids": "Бүгд, хүүхдүүд ч мөн",
-	"plugins.scope.mediaServersProvider": "Медиа сервер болж ажиллах: түүний номын санг шинэчлэх, хүмүүсийг нь жагсаах, тэдний юу үзсэнийг хуваалцах"
+	"plugins.scope.mediaServersProvider": "Медиа сервер болж ажиллах: түүний номын санг шинэчлэх, хүмүүсийг нь жагсаах, тэдний юу үзсэнийг хуваалцах",
+	"plugins.info.overview": "Тойм",
+	"plugins.info.access": "Хандах боломжтой · {n}",
+	"plugins.info.events": "{n} үйл явдал",
+	"plugins.info.privacy": "Нууцлал",
+	"plugins.info.more": "Дэлгэрэнгүй",
+	"plugins.cat.community": "Олон нийт",
+	"plugins.cat.libraryTools": "Сангийн хэрэгслүүд",
+	"plugins.cat.mediaServers": "Медиа серверүүд",
+	"plugins.cat.remoteAccess": "Алсын хандалт",
+	"plugins.cat.sources": "Эх сурвалжууд",
+	"plugins.cat.tools": "Хэрэгслүүд",
+	"plugins.download": "{n} татан авалт"
 }

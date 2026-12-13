@@ -15,6 +15,7 @@ import (
 	"net/url"
 	"os"
 	"path/filepath"
+	"strings"
 	"sync/atomic"
 	"time"
 
@@ -177,8 +178,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return fmt.Errorf("part switches: %w", err)
 	}
 	// A base saved in Settings is used when the start setting is left
-	// unset; HOLYARRS_URL_BASE=/ forces none.
-	if _, set := os.LookupEnv(webserver.URLBaseEnv); !set && !c.urlBaseFlag && c.URLBase == "" {
+	// unset or blank; HOLYARRS_URL_BASE=/ forces none.
+	if strings.TrimSpace(os.Getenv(webserver.URLBaseEnv)) == "" && !c.urlBaseFlag && c.URLBase == "" {
 		if saved := webserver.SavedURLBase(ctx, s.Read()); saved != "" {
 			c.URLBase = saved
 			log.Printf("holyarrs: URL base %s (saved in Settings)", saved)
@@ -317,7 +318,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	// Safe mode holds every part's work already; it says nothing about Sources.
 	sourcesOn := func() bool { return c.SafeMode || pc.On(parts.Sources) }
-	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, LinkHash: downloads.LinkHash, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, SettleGone: dm.SettleGone, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
+	sr := &sources.Searcher{Store: s, Live: hub, Secrets: vault, Queue: q, LinkHash: downloads.LinkHash, PackReady: dm.PackReady, HasDownloader: dm.HasDownloader, DeadRoutes: dm.DeadRoutes, SettleGone: dm.SettleGone, SourcesOn: sourcesOn, SendOutside: sendOutside(dm), SendWait: 20 * time.Second, OnChosen: func(ctx context.Context, slotID, releaseID int64) {
 		enqueue(ctx, downloads.KindGrab, domain.Subject{Type: "slot", ID: slotID}, map[string]any{"release_id": releaseID}, downloads.GrabKey(slotID, releaseID))
 	}}
 	// A rejected Import turned its Release down: remove the Download from
@@ -339,9 +340,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		dm.ClearFinished(ctx, downloadID)
 		dm.MoveAfterImport(ctx, downloadID)
 	}
-	// An upgrade replaced a Library file: the torrent that gave it may move
-	// to its category for replaced torrents.
-	im.OnReplaced = dm.MoveReplaced
+	// An upgrade replaced Library files: the torrents that gave them (including
+	// cross-seeds and adopted files) may move to their category for replaced torrents.
+	im.OnReplacedFiles = wireReplaced(dm)
 	// Another app took a download's files before its import: a Library
 	// rescan links the copy that app placed in the Title's folder (one found
 	// movie video, or episode files by their numbers).
@@ -706,8 +707,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	pluginEvents.Store(pe)
 	defer pe.StopAll()
 	au.SetPluginThemes(pe.Themes)
-	packs := newThemePacks(c, pe)
-	au.SetThemePacks(packs.Themes)
+	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })
 	a := buildHandlers(services{Plugins: pe, PluginHooks: phooks, Languages: langs, ThemePacks: packs, Bridges: bridges, Packages: pkgs, Library: lib, Lists: ol, Store: s, Queue: q, Live: hub, Metadata: md, Version: version, Auth: au, Backups: bm, Restart: restart,
 		Secrets: vault, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"), MetadataUp: metadataUp(hosted), MetadataOwnTMDB: func(ctx context.Context) bool { return hosted.OwnKey || hosted.Fallback.Ready(ctx) }, MetadataModes: hosted.Modes, MetadataTest: hosted.TestKey, MetadataEnvKey: hosted.OwnKey, ServiceTop: hosted.Service.ServiceTop, TrailerPick: func(ctx context.Context, kind, id, lang string) (string, error) {

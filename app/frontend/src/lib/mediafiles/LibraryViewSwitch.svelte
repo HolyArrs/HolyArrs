@@ -50,7 +50,7 @@
 <style>
 	.vs { flex: none; display: inline-flex; align-items: stretch; gap: 2px; padding: 2px; border-radius: var(--r-btn); background: var(--vs-bg, var(--surface-2)); }
 	.seg { display: inline-flex; align-items: center; border-radius: calc(8px * var(--radius-scale, 1)); transition: background var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
-	.seg.on { background: var(--seg-thumb); box-shadow: 0 1px 2px rgb(0 0 0 / 12%), 0 0 0 .5px rgb(0 0 0 / 4%); }
+	.seg.on { background: var(--seg-thumb); box-shadow: 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent), 0 0 0 .5px color-mix(in srgb, var(--shade, #000) 4%, transparent); }
 	button { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; min-height: 32px; padding: 0 10px; border-radius: calc(8px * var(--radius-scale, 1)); color: var(--text-muted); font: var(--t-subhead); font-size: 14px; white-space: nowrap; transition: color var(--dur-fast) var(--ease-out); }
 	button:hover { color: var(--text); }
 	.on button { color: var(--text); font-weight: 600; padding-right: 4px; }

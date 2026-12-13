@@ -8,11 +8,15 @@
 	import ThemeOptions from './ThemeOptions.svelte';
 	import ThemeEditor from './ThemeEditor.svelte';
 	import ThemeSheets from './ThemeSheets.svelte';
+	import ThemeAddSheet from './ThemeAddSheet.svelte';
 	import { BUILT_IN } from './theme-file.ts';
 	import { activeTheme, loadOwnThemes, ownThemes, switchTheme, theme } from './theme.svelte.ts';
 
 	let editing = $state(false);
-	let sheet = $state<'' | 'ai' | 'import' | 'share'>('');
+	let sheet = $state<'' | 'ai' | 'share'>('');
+	// Import is the Add window's file import.
+	let addOpen = $state(false), addBack = $state('');
+	const openImport = () => ((sheet = ''), (addBack = 'import'), (addOpen = true));
 
 	const builtIns = $derived(BUILT_IN.map((f) => ({ key: f.id, file: f })));
 	const mine = $derived(ownThemes.list.map((o) => ({ key: `mine-${o.id}`, file: o.theme, mine: o.id })));
@@ -46,7 +50,7 @@
 		<div class="tools">
 			<Button size="sm" variant="secondary" icon="pencil" onclick={() => (editing = true)} data-testid="theme-customize">{t('accounts.theme.customize')}</Button>
 			<Button size="sm" variant="secondary" icon="sparkle" onclick={() => (sheet = 'ai')} data-testid="theme-ai">{t('accounts.theme.buildAi')}</Button>
-			<Button size="sm" variant="secondary" icon="upload" onclick={() => (sheet = 'import')} data-testid="theme-import">{t('accounts.theme.import')}</Button>
+			<Button size="sm" variant="secondary" icon="upload" onclick={openImport} data-testid="theme-import">{t('accounts.theme.import')}</Button>
 			<Button size="sm" variant="secondary" icon="arrowUpRight" onclick={() => (sheet = 'share')} data-testid="theme-share">{t('accounts.theme.share')}</Button>
 		</div>
 	</div>
@@ -64,7 +68,8 @@
 </div>
 
 <ThemeEditor bind:open={editing} />
-<ThemeSheets bind:show={sheet} sharing={sheet === 'share' ? activeTheme() : null} />
+<ThemeSheets bind:show={sheet} sharing={sheet === 'share' ? activeTheme() : null} onimport={() => ((sheet = ''), (addBack = 'import-ai'), (addOpen = true))} />
+<ThemeAddSheet bind:open={addOpen} bind:back={addBack} reload={loadOwnThemes} onstep={() => (sheet = 'ai')} oncreated={() => {}} />
 
 <style>
 	.picker { display: grid; gap: 12px; padding-block: 12px 4px; }

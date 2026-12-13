@@ -63,7 +63,7 @@
 	}
 	.ui-act:hover { background: rgb(255 255 255 / 24%); border-color: rgb(255 255 255 / 34%); }
 	.round { width: 44px; padding: 0; }
-	.primary { background: #fff; border-color: #fff; color: #111; padding: 0 24px 0 20px; box-shadow: 0 6px 20px rgb(0 0 0 / 22%); backdrop-filter: none; -webkit-backdrop-filter: none; }
+	.primary { background: #fff; border-color: #fff; color: #111; padding: 0 24px 0 20px; box-shadow: 0 6px 20px color-mix(in srgb, var(--shade, #000) 22%, transparent); backdrop-filter: none; -webkit-backdrop-filter: none; }
 	.primary:hover { background: rgb(255 255 255 / 88%); border-color: transparent; }
 	.round[aria-pressed='true'] { background: rgb(255 255 255 / 92%); border-color: transparent; color: #111; }
 	.round[aria-pressed='true']:hover { background: #fff; }
@@ -74,8 +74,8 @@
 	/* Hover label for the icon-only form. */
 	.tip {
 		position: absolute; left: 50%; top: calc(100% + 8px); z-index: 5; translate: -50% -4px; padding: 5px 9px; border-radius: calc(7px * var(--radius-scale, 1));
-		background: rgb(20 20 22 / 92%); color: #fff; font: 600 12px/1.2 var(--font-ui); white-space: nowrap; pointer-events: none;
-		opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out); box-shadow: 0 6px 18px rgb(0 0 0 / 30%);
+		background: color-mix(in srgb, var(--inverse) 92%, transparent); color: var(--inverse-text); font: 600 12px/1.2 var(--font-ui); white-space: nowrap; pointer-events: none;
+		opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out); box-shadow: 0 6px 18px color-mix(in srgb, var(--shade, #000) 30%, transparent);
 	}
 	/* Delay so the label shows on rest, not on a pass-over. */
 	.round:hover .tip, .round:focus-visible .tip { opacity: 1; translate: -50% 0; transition-delay: 500ms; }

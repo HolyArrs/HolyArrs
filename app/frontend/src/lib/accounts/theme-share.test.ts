@@ -1,39 +1,24 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BUILT_IN, contrast, parseColour } from './theme-file.ts';
+import { BUILT_IN, checkTheme, contrast, parseColour, type ThemeFile } from './theme-file.ts';
+const full = (t: ThemeFile) => { const c = checkTheme(t); return c.ok ? c.theme : t; };
 import { paint } from './theme-apply.ts';
-import { readShared, SHARE_PREFIX, themeFileText, toShareCode } from './theme-share.ts';
+import { readShared, themeFileName, themeFileText } from './theme-share.ts';
 
-async function codeOf(text: string): Promise<string> {
-	const cs = new CompressionStream('deflate-raw');
-	const out = await new Response(new Blob([text]).stream().pipeThrough(cs)).arrayBuffer();
-	return SHARE_PREFIX + Buffer.from(out).toString('base64url');
-}
-
-describe('share codes', () => {
-	it('round-trips every built-in theme and stays short enough for a chat message', async () => {
-		for (const t of BUILT_IN) {
-			const code = await toShareCode(t);
-			expect(code.startsWith(SHARE_PREFIX)).toBe(true);
-			expect(code).toMatch(/^ha-theme:[A-Za-z0-9_-]+$/);
-			expect(code.length, t.id).toBeLessThan(1400);
-			const back = await readShared(code);
-			expect(back.ok && back.theme).toEqual(t);
-		}
-	});
-
-	it('reads a pasted .json file and pasted JSON the same way', async () => {
+describe('theme files', () => {
+	it('reads a .holytheme file and pasted JSON the same way', async () => {
 		const t = BUILT_IN[2];
 		const a = await readShared(themeFileText(t));
 		const b = await readShared('  ' + JSON.stringify(t) + '\n');
-		expect(a.ok && a.theme).toEqual(t);
-		expect(b.ok && b.theme).toEqual(t);
+		expect(a.ok && a.theme).toEqual(full(t));
+		expect(b.ok && b.theme).toEqual(full(t));
 	});
 
-	it('turns away broken codes and a code that unpacks to more than 8 KB', async () => {
-		expect((await readShared('ha-theme:!!!')).ok).toBe(false);
-		expect((await readShared('ha-theme:AAAA')).ok).toBe(false);
-		const bomb = await codeOf(JSON.stringify({ ...BUILT_IN[0], name: 'x', pad: ' '.repeat(200_000) }));
-		const r = await readShared(bomb);
+	it('names the file after the theme with the .holytheme ending', () => {
+		expect(themeFileName(BUILT_IN[0])).toBe(`${BUILT_IN[0].id}.holytheme`);
+	});
+
+	it('turns away a file bigger than 8 KB', async () => {
+		const r = await readShared(JSON.stringify({ ...BUILT_IN[0], name: 'x', pad: ' '.repeat(200_000) }));
 		expect(r).toEqual({ ok: false, error: 'too big' });
 	});
 });
@@ -51,7 +36,7 @@ describe('importing hostile theme JSON', () => {
 			shape: { radius: -50, border: 99, shadow: 'inset 0 0 9999px red' },
 			effects: { glass: 1, glow: true, pattern: 'url(x)', motion: 'fast' }
 		};
-		const r = await readShared(await codeOf(JSON.stringify(hostile)));
+		const r = await readShared(JSON.stringify(hostile));
 		expect(r.ok).toBe(true);
 		if (!r.ok) return;
 		const text = JSON.stringify(r.theme);
@@ -60,7 +45,7 @@ describe('importing hostile theme JSON', () => {
 		expect(r.theme.light!.bg).toBe(BUILT_IN[0].light!.bg);
 		expect(r.theme.type).toEqual({ display: 'geist', ui: 'geist', weight: 900, uppercase: false, tracking: -0.05 });
 		expect(r.theme.shape).toEqual({ radius: 0, border: 2, shadow: 'soft', controls: 'modern' });
-		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal', particles: 'none', amount: 50, logo: 'none' });
+		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal', particles: 'none', amount: 50, logo: 'none', size: 1, speed: 1, tint: 'own' });
 		expect(r.nudged.map((n) => n.key)).toEqual(expect.arrayContaining(['bg', 'accent', 'text']));
 	});
 

@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "విఫలంగా గుర్తించు",
 	"ui.ask.reset": "రీసెట్",
 	"ui.ask.import": "దిగుమతి",
-	"ui.chip.excluded": "మినహాయించబడింది"
+	"ui.chip.excluded": "మినహాయించబడింది",
+	"ui.awards.winner": "{award} విజేత",
+	"ui.awards.nominee": "{award} నామినేషన్",
+	"ui.awards.count": "{n} {award} అవార్డులు",
+	"ui.reviews.rating": "{n} రేటింగ్",
+	"ui.reviews.ratings": "{n} రేటింగ్‌లు"
 }

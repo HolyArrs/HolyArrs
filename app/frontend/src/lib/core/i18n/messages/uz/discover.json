@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} qism",
 	"discover.titlePage.rated": "Yosh chegarasi",
 	"discover.titlePage.status": "Holat",
+	"discover.titlePage.status.returning": "Qaytmoqda",
+	"discover.titlePage.status.ended": "Tugagan",
+	"discover.titlePage.status.canceled": "Bekor qilingan",
+	"discover.titlePage.status.inProduction": "Ishlab chiqarilmoqda",
+	"discover.titlePage.status.planned": "Rejalashtirilgan",
+	"discover.titlePage.status.pilot": "Pilot",
 	"discover.titlePage.regionsOfOrigin": "Kelib chiqish hududlari",
 	"discover.titlePage.regionOfOrigin": "Kelib chiqish hududi",
 	"discover.titlePage.originalLanguage": "Asl til",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Janrlar",
 	"discover.searchFilters.genresNote": "Bir bosish qo‘shadi, yana bosish chiqaradi, yana bosish tozalaydi",
 	"discover.searchPlain.ratedRange": "reyting {from} dan {to} gacha",
-	"discover.searchPlain.ratedUpTo": "reyting {n} gacha"
+	"discover.searchPlain.ratedUpTo": "reyting {n} gacha",
+	"discover.calWindow.goToAlbum": "Albomga o‘tish",
+	"discover.calWindow.goToShow": "Serialga o‘tish",
+	"discover.calWindow.goToMovie": "Filmga o‘tish"
 }

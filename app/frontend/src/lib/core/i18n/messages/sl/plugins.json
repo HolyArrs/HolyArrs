@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Skrbniki",
 	"plugins.pageForEveryone": "Vsi prijavljeni",
 	"plugins.pageForKids": "Vsi, tudi otroci",
-	"plugins.scope.mediaServersProvider": "Delovati kot medijski strežnik: osvežiti svojo knjižnico, našteti svoje ljudi in deliti, kaj so gledali"
+	"plugins.scope.mediaServersProvider": "Delovati kot medijski strežnik: osvežiti svojo knjižnico, našteti svoje ljudi in deliti, kaj so gledali",
+	"plugins.info.overview": "Pregled",
+	"plugins.info.access": "Ima dostop · {n}",
+	"plugins.info.events": "{n} dogodkov",
+	"plugins.info.privacy": "Zasebnost",
+	"plugins.info.more": "Več",
+	"plugins.cat.community": "Skupnost",
+	"plugins.cat.libraryTools": "Orodja knjižnice",
+	"plugins.cat.mediaServers": "Medijski strežniki",
+	"plugins.cat.remoteAccess": "Oddaljeni dostop",
+	"plugins.cat.sources": "Viri",
+	"plugins.cat.tools": "Orodja",
+	"plugins.download": "{n} prenos"
 }

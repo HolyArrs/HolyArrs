@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Сәтсіз деп белгілеу",
 	"ui.ask.reset": "Қалпына қайтару",
 	"ui.ask.import": "Импорттау",
-	"ui.chip.excluded": "шығарылған"
+	"ui.chip.excluded": "шығарылған",
+	"ui.awards.winner": "{award} жеңімпазы",
+	"ui.awards.nominee": "{award} номинанты",
+	"ui.awards.count": "{n} {award} сыйлығы",
+	"ui.reviews.rating": "{n} баға",
+	"ui.reviews.ratings": "{n} баға"
 }

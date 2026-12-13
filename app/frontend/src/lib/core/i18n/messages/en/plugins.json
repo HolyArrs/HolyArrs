@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Admins",
 	"plugins.pageForEveryone": "Everyone signed in",
 	"plugins.pageForKids": "Everyone, kids too",
-	"plugins.scope.mediaServersProvider": "Act as a media server: refresh its library, list its people and share what they watched"
+	"plugins.scope.mediaServersProvider": "Act as a media server: refresh its library, list its people and share what they watched",
+	"plugins.info.overview": "Overview",
+	"plugins.info.access": "Can access · {n}",
+	"plugins.info.events": "{n} events",
+	"plugins.info.privacy": "Privacy",
+	"plugins.info.more": "More",
+	"plugins.cat.community": "Community",
+	"plugins.cat.libraryTools": "Library tools",
+	"plugins.cat.mediaServers": "Media servers",
+	"plugins.cat.remoteAccess": "Remote access",
+	"plugins.cat.sources": "Sources",
+	"plugins.cat.tools": "Tools",
+	"plugins.download": "{n} download"
 }

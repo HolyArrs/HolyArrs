@@ -4,6 +4,7 @@
 	"name": "Christmas",
 	"author": "HolyArrs",
 	"version": "1",
+	"description": "Snow falls over a cosy winter village at night. Deep navy with warm red and green, lights glowing in the windows. Best in December.",
 	"light": {
 		"bg": "#f3f3f1",
 		"surface-1": "#ffffff",
@@ -16,6 +17,8 @@
 		"text-faint": "#6b7a93",
 		"accent": "#c9271d",
 		"accent-text": "#c9271d",
+		"on-accent": "#ffffff",
+		"inverse": "#0b0d10",
 		"ok": "#227a4b",
 		"wait": "#9a4a00",
 		"fail": "#a81f17",
@@ -41,6 +44,8 @@
 		"text-faint": "#a1a191",
 		"accent": "#f05a4e",
 		"accent-text": "#f05a4e",
+		"on-accent": "#000000",
+		"inverse": "#ededea",
 		"ok": "#7fd1a3",
 		"wait": "#d9bd7a",
 		"fail": "#ff9a8e",
@@ -74,7 +79,10 @@
 		"motion": "calm",
 		"particles": "snow",
 		"amount": 50,
-		"logo": "santa-hat"
+		"logo": "santa-hat",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
 	},
 	"surface": {
 		"bar": 40,

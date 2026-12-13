@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { BUILT_IN, BUILT_IN_IDS, checkTheme, contrast, formatColour, parseColour, type ThemeFile, over } from './theme-file.ts';
+import { AUTO_KEYS, BUILT_IN, BUILT_IN_IDS, checkTheme, contrast, formatColour, parseColour, type ThemeFile, over } from './theme-file.ts';
 import { paint, pickMode } from './theme-apply.ts';
 
 const tokens = readFileSync(new URL('../core/tokens.css', import.meta.url), 'utf8');
@@ -26,7 +26,9 @@ describe('theme files', () => {
 			expect(c.ok, t.id).toBe(true);
 			if (c.ok) {
 				expect(c.nudged, t.id).toEqual([]);
-				expect(c.theme).toEqual(t);
+				// Every shipped value is kept; the derived colours (inverse, on-accent and the rest) are filled in.
+				expect(c.theme).toMatchObject(t);
+				for (const m of ['light', 'dark'] as const) for (const k of AUTO_KEYS) expect(c.theme[m]?.[k], `${t.id} ${m} ${k}`).toBeTruthy();
 			}
 		}
 	});

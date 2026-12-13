@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Administradores",
 	"plugins.pageForEveryone": "Todos com sessão iniciada",
 	"plugins.pageForKids": "Todos, crianças também",
-	"plugins.scope.mediaServersProvider": "Funcionar como servidor multimédia: atualizar a sua biblioteca, listar as suas pessoas e partilhar o que viram"
+	"plugins.scope.mediaServersProvider": "Funcionar como servidor multimédia: atualizar a sua biblioteca, listar as suas pessoas e partilhar o que viram",
+	"plugins.info.overview": "Visão geral",
+	"plugins.info.access": "Pode aceder · {n}",
+	"plugins.info.events": "{n} eventos",
+	"plugins.info.privacy": "Privacidade",
+	"plugins.info.more": "Mais",
+	"plugins.cat.community": "Comunidade",
+	"plugins.cat.libraryTools": "Ferramentas da biblioteca",
+	"plugins.cat.mediaServers": "Servidores multimédia",
+	"plugins.cat.remoteAccess": "Acesso remoto",
+	"plugins.cat.sources": "Fontes",
+	"plugins.cat.tools": "Ferramentas",
+	"plugins.download": "{n} transferência"
 }

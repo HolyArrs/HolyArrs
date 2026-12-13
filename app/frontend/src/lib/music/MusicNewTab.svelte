@@ -309,11 +309,11 @@
 	.wide { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
 	.shade { position: absolute; inset: 0; background: linear-gradient(to top, rgb(0 0 0 / 0.6), transparent 45%); }
 	.note-below { display: block; margin-top: 8px; color: var(--text-muted); font-size: 13px; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-	.cover { position: absolute; right: 64px; bottom: 10px; width: 60px; height: 60px; border-radius: calc(4px * var(--radius-scale, 1)); object-fit: cover; box-shadow: 0 2px 10px rgb(0 0 0 / 0.4); }
-	.h-card:hover .art, .h-link:focus-visible .art { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 10px 24px rgb(0 0 0 / 0.22); }
+	.cover { position: absolute; right: 64px; bottom: 10px; width: 60px; height: 60px; border-radius: calc(4px * var(--radius-scale, 1)); object-fit: cover; box-shadow: 0 2px 10px color-mix(in srgb, var(--shade, #000) 40%, transparent); }
+	.h-card:hover .art, .h-link:focus-visible .art { transform: translateY(-3px); filter: brightness(1.08); box-shadow: 0 10px 24px color-mix(in srgb, var(--shade, #000) 22%, transparent); }
 	.h-act { position: absolute; bottom: 16px; right: 12px; opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 	.h-card:hover .h-act, .h-card:focus-within .h-act { opacity: 1; }
-	.paddle { position: absolute; top: calc(50% + 2.3em); transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: color-mix(in srgb, var(--surface-1, var(--bg)) 86%, transparent); color: var(--text); box-shadow: 0 2px 10px rgb(0 0 0 / 0.25); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease-out); z-index: 2; }
+	.paddle { position: absolute; top: calc(50% + 2.3em); transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; display: grid; place-items: center; cursor: pointer; background: color-mix(in srgb, var(--surface-1, var(--bg)) 86%, transparent); color: var(--text); box-shadow: 0 2px 10px color-mix(in srgb, var(--shade, #000) 25%, transparent); opacity: 0; pointer-events: none; transition: opacity var(--dur) var(--ease-out); z-index: 2; }
 	.paddle svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 	.paddle.prev { left: -10px; }
 	.paddle.next { right: -10px; }

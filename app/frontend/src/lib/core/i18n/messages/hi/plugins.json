@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "एडमिन",
 	"plugins.pageForEveryone": "साइन इन किए सभी लोग",
 	"plugins.pageForKids": "सभी, बच्चे भी",
-	"plugins.scope.mediaServersProvider": "मीडिया सर्वर की तरह काम करना: अपनी लाइब्रेरी ताज़ा करना, अपने लोगों की सूची देना और उन्होंने क्या देखा यह बताना"
+	"plugins.scope.mediaServersProvider": "मीडिया सर्वर की तरह काम करना: अपनी लाइब्रेरी ताज़ा करना, अपने लोगों की सूची देना और उन्होंने क्या देखा यह बताना",
+	"plugins.info.overview": "अवलोकन",
+	"plugins.info.access": "एक्सेस कर सकता है · {n}",
+	"plugins.info.events": "{n} इवेंट",
+	"plugins.info.privacy": "गोपनीयता",
+	"plugins.info.more": "और",
+	"plugins.cat.community": "समुदाय",
+	"plugins.cat.libraryTools": "लाइब्रेरी टूल",
+	"plugins.cat.mediaServers": "मीडिया सर्वर",
+	"plugins.cat.remoteAccess": "रिमोट एक्सेस",
+	"plugins.cat.sources": "स्रोत",
+	"plugins.cat.tools": "टूल",
+	"plugins.download": "{n} डाउनलोड"
 }

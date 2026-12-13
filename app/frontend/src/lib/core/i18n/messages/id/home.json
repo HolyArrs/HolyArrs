@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "hilang jika container dibuat ulang",
 	"home.downloads": "Unduhan",
 	"home.waitingForTheirFiles": "menunggu filenya",
+	"home.waitingToBeCleared": "menunggu dibersihkan",
+	"home.noSaveFolder": "belum punya folder simpan",
+	"home.noSaveFolderMany": "belum punya folder simpan",
 	"home.masterKey": "Kunci utama",
 	"home.noKeyKitSaved": "belum ada kit kunci tersimpan",
 	"home.trailers": "Trailer",
@@ -55,6 +58,7 @@
 	"home.health": "kesehatan",
 	"home.homeCouldNotCheck": "Beranda tidak bisa memeriksa {what} saat ini.",
 	"home.needADecision": "{n} perlu keputusan",
+	"home.needADecisionOne": "{n} perlu keputusan",
 	"home.downloadsFailed": "{n} unduhan gagal",
 	"home.moreOnHealth": "{n} lagi di Kesehatan",
 	"home.moreOnStatus": "{n} lagi di Status",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Server metadata mati",
 	"home.metadataServerOnline": "Server metadata aktif",
 	"home.homeCouldNotRead3": "Beranda tidak bisa membaca unduhan saat ini.",
-	"home.waitingToBeCleared": "menunggu dibersihkan",
-	"home.noSaveFolder": "belum punya folder simpan",
-	"home.noSaveFolderMany": "belum punya folder simpan",
 	"home.off": "Mati",
 	"home.sourcesOff": "Dimatikan di Bagian",
 	"home.noneForSources": "tidak ada untuk yang ditemukan sumbermu",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Rilisan populer yang hadir minggu ini",
 	"home.peopleCheck": "Pemeriksaan orang",
 	"home.cantReadUsers": "daftar pengguna tidak bisa dibaca",
+	"home.pluginImportCheck": "Pemeriksaan impor plugin",
 	"home.joined.title": "Selamat datang, {name}",
 	"home.joined.find": "Temukan sesuatu di {explore} atau {search}.",
 	"home.joined.ask": "Ketuk {request} pada judul untuk mendapatkannya. Kamu bisa meminta:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Mengerti",
 	"home.joined.explore": "Buka {explore}",
 	"home.joined.watch": "Tonton di {server}: masuk sebagai {account}.",
-	"home.joined.open": "Buka {server}",
-	"home.pluginImportCheck": "Pemeriksaan impor plugin"
+	"home.joined.open": "Buka {server}"
 }

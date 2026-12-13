@@ -34,7 +34,7 @@
 
 <style>
 	.ui-ibtn { position: relative; display: inline-grid; place-items: center; flex: none; border-radius: 50%; border: 0; color: var(--text-muted); background: transparent; cursor: pointer; }
-	.sm { width: 30px; height: 30px; }
+	.sm { width: 32px; height: 32px; }
 	.md { width: 36px; height: 36px; }
 	.lg { width: 44px; height: 44px; }
 	.plain:hover { background: var(--surface-3); color: var(--text); }

@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "با ساخت دوباره کانتینر از بین می‌رود",
 	"home.downloads": "دانلودها",
 	"home.waitingForTheirFiles": "منتظر فایل‌هایشان",
+	"home.waitingToBeCleared": "منتظر پاک شدن",
+	"home.noSaveFolder": "پوشه ذخیره ندارد",
+	"home.noSaveFolderMany": "پوشه ذخیره ندارند",
 	"home.masterKey": "کلید اصلی",
 	"home.noKeyKitSaved": "بسته کلیدی ذخیره نشده",
 	"home.trailers": "تریلرها",
@@ -55,6 +58,7 @@
 	"home.health": "سلامت",
 	"home.homeCouldNotCheck": "خانه الان نتوانست {what} را بررسی کند.",
 	"home.needADecision": "{n} مورد نیاز به تصمیم دارد",
+	"home.needADecisionOne": "{n} نیاز به تصمیم دارد",
 	"home.downloadsFailed": "{n} دانلود ناموفق بود",
 	"home.moreOnHealth": "{n} مورد دیگر در سلامت",
 	"home.moreOnStatus": "{n} مورد دیگر در وضعیت",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "سرور متادیتا از کار افتاده",
 	"home.metadataServerOnline": "سرور متادیتا آنلاین است",
 	"home.homeCouldNotRead3": "خانه الان نتوانست دانلودها را بخواند.",
-	"home.waitingToBeCleared": "منتظر پاک شدن",
-	"home.noSaveFolder": "پوشه ذخیره ندارد",
-	"home.noSaveFolderMany": "پوشه ذخیره ندارند",
 	"home.off": "خاموش",
 	"home.sourcesOff": "در بخش‌ها خاموش است",
 	"home.noneForSources": "برای چیزی که منابعت پیدا می‌کنند وجود ندارد",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "انتشارهای محبوبی که این هفته می‌رسند",
 	"home.peopleCheck": "بررسی افراد",
 	"home.cantReadUsers": "فهرست کاربران خوانده نمی‌شود",
+	"home.pluginImportCheck": "بررسی ورود با افزونه",
 	"home.joined.title": "خوش آمدید، {name}",
 	"home.joined.find": "چیزی را در {explore} یا {search} پیدا کنید.",
 	"home.joined.ask": "روی {request} یک عنوان بزنید تا آن را بگیرید. می‌توانید درخواست کنید:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "فهمیدم",
 	"home.joined.explore": "باز کردن {explore}",
 	"home.joined.watch": "در {server} تماشا کنید: با {account} وارد شوید.",
-	"home.joined.open": "باز کردن {server}",
-	"home.pluginImportCheck": "بررسی ورود با افزونه"
+	"home.joined.open": "باز کردن {server}"
 }

@@ -62,15 +62,17 @@ func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.L
 	return &plugins.Languages{Dir: filepath.Join(c.ConfigDir, "languages"), Engine: pe, Upgraded: upgraded}
 }
 
-// defaultThemeListURL is where the signed theme list is fetched from; the
-// theme repo's address is not set yet, so packs come by import until it is.
-const defaultThemeListURL = ""
+// defaultThemeListURL is the folder the signed theme list is fetched from:
+// themes.json, stats.json and themes/<id>-<version>.theme sit under it.
+const defaultThemeListURL = "https://themes.holyarrs.com/"
 
 // newThemePacks keeps the theme packs in <config>/themes, checked with the
 // plugin list's pinned keys. Nothing is fetched until someone opens the
 // theme list or installs.
-func newThemePacks(c config, pe *plugins.Engine) *plugins.ThemePacks {
-	return &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Engine: pe}
+func newThemePacks(c config, pe *plugins.Engine, au *accounts.Auth) *plugins.ThemePacks {
+	packs := &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Engine: pe}
+	au.SetThemePacks(packs.Themes)
+	return packs
 }
 
 // languageWait is how long the first start of a new version waits for the

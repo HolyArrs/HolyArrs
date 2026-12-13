@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Administratörer",
 	"plugins.pageForEveryone": "Alla som är inloggade",
 	"plugins.pageForKids": "Alla, även barn",
-	"plugins.scope.mediaServersProvider": "Fungera som medieserver: uppdatera sitt bibliotek, lista sina personer och dela vad de har tittat på"
+	"plugins.scope.mediaServersProvider": "Fungera som medieserver: uppdatera sitt bibliotek, lista sina personer och dela vad de har tittat på",
+	"plugins.info.overview": "Översikt",
+	"plugins.info.access": "Har åtkomst · {n}",
+	"plugins.info.events": "{n} händelser",
+	"plugins.info.privacy": "Integritet",
+	"plugins.info.more": "Mer",
+	"plugins.cat.community": "Gemenskap",
+	"plugins.cat.libraryTools": "Biblioteksverktyg",
+	"plugins.cat.mediaServers": "Mediaservrar",
+	"plugins.cat.remoteAccess": "Fjärråtkomst",
+	"plugins.cat.sources": "Källor",
+	"plugins.cat.tools": "Verktyg",
+	"plugins.download": "{n} nedladdning"
 }

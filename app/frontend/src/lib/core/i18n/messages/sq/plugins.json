@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Administratorët",
 	"plugins.pageForEveryone": "Të gjithë të hyrët",
 	"plugins.pageForKids": "Të gjithë, edhe fëmijët",
-	"plugins.scope.mediaServersProvider": "Të veprojë si server mediash: të rifreskojë bibliotekën e tij, të listojë njerëzit e tij dhe të ndajë çfarë kanë parë"
+	"plugins.scope.mediaServersProvider": "Të veprojë si server mediash: të rifreskojë bibliotekën e tij, të listojë njerëzit e tij dhe të ndajë çfarë kanë parë",
+	"plugins.info.overview": "Përmbledhje",
+	"plugins.info.access": "Ka qasje · {n}",
+	"plugins.info.events": "{n} ngjarje",
+	"plugins.info.privacy": "Privatësia",
+	"plugins.info.more": "Më shumë",
+	"plugins.cat.community": "Komuniteti",
+	"plugins.cat.libraryTools": "Mjete biblioteke",
+	"plugins.cat.mediaServers": "Serverë mediash",
+	"plugins.cat.remoteAccess": "Qasje në distancë",
+	"plugins.cat.sources": "Burime",
+	"plugins.cat.tools": "Mjete",
+	"plugins.download": "{n} shkarkim"
 }

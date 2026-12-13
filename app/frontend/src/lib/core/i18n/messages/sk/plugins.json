@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Správcovia",
 	"plugins.pageForEveryone": "Všetci prihlásení",
 	"plugins.pageForKids": "Všetci, aj deti",
-	"plugins.scope.mediaServersProvider": "Fungovať ako mediálny server: obnoviť svoju knižnicu, vypísať svojich ľudí a zdieľať, čo pozerali"
+	"plugins.scope.mediaServersProvider": "Fungovať ako mediálny server: obnoviť svoju knižnicu, vypísať svojich ľudí a zdieľať, čo pozerali",
+	"plugins.info.overview": "Prehľad",
+	"plugins.info.access": "Má prístup · {n}",
+	"plugins.info.events": "{n} udalostí",
+	"plugins.info.privacy": "Súkromie",
+	"plugins.info.more": "Viac",
+	"plugins.cat.community": "Komunita",
+	"plugins.cat.libraryTools": "Nástroje knižnice",
+	"plugins.cat.mediaServers": "Mediálne servery",
+	"plugins.cat.remoteAccess": "Vzdialený prístup",
+	"plugins.cat.sources": "Zdroje",
+	"plugins.cat.tools": "Nástroje",
+	"plugins.download": "{n} stiahnutie"
 }

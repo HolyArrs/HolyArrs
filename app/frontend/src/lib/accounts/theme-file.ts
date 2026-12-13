@@ -11,11 +11,14 @@ export interface ThemeFile {
 	name: string;
 	author: string;
 	version: string;
+	/** The About text (at most DESCRIPTION_MAX characters) and a way to reach the maker (an https link or an email). */
+	description?: string;
+	contact?: string;
 	light?: Palette;
 	dark?: Palette;
 	type: { display: string; ui: string; weight: number; uppercase: boolean; tracking: number };
 	shape: { radius: number; border: number; shadow: string; controls: string };
-	effects: { glass: boolean; glow: boolean; pattern: string; motion: string; particles: string; amount: number; logo: string };
+	effects: { glass: boolean; glow: boolean; pattern: string; motion: string; particles: string; amount: number; logo: string; size?: number; speed?: number; tint?: string; tintColour?: string };
 	// The optional engine blocks (schema.json "sections"). Each keeps only the keys the theme set, cleaned; paint fills the rest
 	// from the schema defaults (sectionValue).
 	displayFont?: Section;
@@ -24,6 +27,8 @@ export interface ThemeFile {
 	decor?: Section;
 	particles?: Section;
 	backdrop?: Partial<Record<Mode, Section>>;
+	/** A person's own background, logo decoration, particles and fonts (theme-custom.svelte.ts). */
+	custom?: import('./theme-custom.svelte.ts').Custom;
 	sound?: Section;
 	/** Per-mode changes to the overridable sections (schema.json "overridable"). */
 	overrides?: Partial<Record<Mode, Record<string, Section>>>;
@@ -46,6 +51,8 @@ export type Checked = { ok: true; theme: ThemeFile; nudged: Nudge[] } | { ok: fa
 type Rgba = [number, number, number, number];
 
 export const SCHEMA = schema;
+/** The longest About text a theme may carry. */
+export const DESCRIPTION_MAX = 300;
 
 /** The built-in theme ids in picker order, HolyArrs first; the server keeps the same list (internal/accounts/theme_file.go) and app.html keeps it for the first paint. A pick of an id no longer here falls back to the server default. */
 export const BUILT_IN_IDS = ['holyarrs', 'retro', 'matrix', 'glass', 'christmas', 'ocean'];
@@ -85,6 +92,8 @@ export function checkTheme(input: unknown): Checked {
 		name,
 		author: plainText(raw.author, schema.authorMax),
 		version: plainText(raw.version, schema.versionMax),
+		...(plainText(raw.description, DESCRIPTION_MAX) ? { description: plainText(raw.description, DESCRIPTION_MAX) } : {}),
+		...(/^(https:\/\/\S+|[^\s@]+@[^\s@]+\.[^\s@]+)$/.test(String(raw.contact ?? '')) ? { contact: String(raw.contact).slice(0, 200) } : {}),
 		type: {
 			display: pick(obj(raw.type).display, schema.type.display),
 			ui: pick(obj(raw.type).ui, schema.type.ui),
@@ -107,9 +116,15 @@ export function checkTheme(input: unknown): Checked {
 			particles: pick(obj(raw.effects).particles, schema.effects.particles),
 			// How much of the particles: 50 is the kind's own count; a person's Particle amount scales it again.
 			amount: Math.round(num(obj(raw.effects).amount, schema.effects.amount)),
-			logo: pick(obj(raw.effects).logo, schema.effects.logo)
+			logo: pick(obj(raw.effects).logo, schema.effects.logo),
+			// The particles' size and speed (1 is the kind's own) and their colour: their own, the accent, the text colour or a picked one.
+			size: Math.round(num(obj(raw.effects).size, schema.effects.size) * 10) / 10,
+			speed: Math.round(num(obj(raw.effects).speed, schema.effects.speed) * 10) / 10,
+			tint: pick(obj(raw.effects).tint, schema.effects.tint)
 		}
 	};
+	const tc = out.effects.tint === 'custom' ? parseColour(obj(raw.effects).tintColour) : null;
+	if (tc) out.effects.tintColour = formatColour([tc[0], tc[1], tc[2], 1]);
 	const nudged: Nudge[] = [];
 	for (const mode of ['light', 'dark'] as Mode[]) {
 		if (!isObj(raw[mode])) continue;
@@ -131,6 +146,8 @@ export function checkTheme(input: unknown): Checked {
 		if (Object.keys(m).length) ov[mode] = m;
 	}
 	if (Object.keys(ov).length) out.overrides = ov;
+	// Own media settings ride along (the files stay in this browser).
+	if (isObj(raw.custom) && JSON.stringify(raw.custom).length < 4000) out.custom = JSON.parse(JSON.stringify(raw.custom));
 	return { ok: true, theme: out, nudged };
 }
 
@@ -265,6 +282,7 @@ function palette(raw: Record<string, unknown>, mode: Mode, nudged: Nudge[]): Pal
 	const parsed: Record<string, Rgba> = {};
 	for (const key of schema.palette) {
 		let c = parseColour(raw[key]);
+		if (!c && AUTO_KEYS.includes(key) && raw[key] === undefined) continue;
 		if (!c) {
 			c = parseColour(base[key]) as Rgba;
 			if (raw[key] !== undefined) nudged.push({ mode, key, from: String(raw[key]).slice(0, 48), to: base[key] });
@@ -273,6 +291,8 @@ function palette(raw: Record<string, unknown>, mode: Mode, nudged: Nudge[]): Pal
 	}
 	// The page colour is read as solid: a see-through one would show whatever is behind the app.
 	parsed.bg = [...parsed.bg.slice(0, 3), 1] as Rgba;
+	// Colours left out of the file follow their parent colour (the editor shows them as Auto).
+	for (const key of AUTO_KEYS) if (!parsed[key]) parsed[key] = autoColour(key, parsed, mode);
 	const bgs = readBackgrounds(parsed);
 	for (const key of schema.mustRead) {
 		const fixed = nudge(parsed[key], bgs, schema.minContrast);
@@ -330,4 +350,32 @@ function isObj(v: unknown): v is Record<string, unknown> {
 
 function clamp(v: number, lo: number, hi: number): number {
 	return Math.min(hi, Math.max(lo, v));
+}
+
+/** Colours that follow a parent colour unless the theme sets them. */
+export const AUTO_KEYS = ['accent-text', 'on-accent', 'line-strong', 'surface-3', 'scrim', 'inverse'];
+/** The parent each automatic colour follows (the editor's Auto chip). */
+export const AUTO_PARENT: Record<string, string> = { 'accent-text': 'accent', 'on-accent': 'accent', 'line-strong': 'line', 'surface-3': 'surface-2', scrim: 'bg', inverse: 'text' };
+/** Works out an automatic colour from the rest of the palette. */
+export function autoColour(key: string, p: Record<string, Rgba | null | undefined>, mode: Mode): Rgba {
+	// Whole channel numbers, so the colour writes out as #rrggbb or rgb(r g b / n%).
+	const [r, gr, bl, al] = autoRaw(key, p, mode);
+	return [Math.round(r), Math.round(gr), Math.round(bl), al];
+}
+function autoRaw(key: string, p: Record<string, Rgba | null | undefined>, mode: Mode): Rgba {
+	const g = (k: string): Rgba => (p[k] ?? [0, 0, 0, 1]) as Rgba;
+	const mix = (a: Rgba, b: Rgba, t: number): Rgba => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t];
+	switch (key) {
+		case 'accent-text': return nudge(g('accent'), readBackgrounds(p), schema.minContrast);
+		case 'on-accent': {
+			const a = g('accent');
+			const fill: Rgba = [a[0] * 0.88, a[1] * 0.88, a[2] * 0.88, 1];
+			return contrast([0, 0, 0, 1], fill) > contrast([255, 255, 255, 1], fill) ? [0, 0, 0, 1] : [255, 255, 255, 1];
+		}
+		case 'line-strong': { const l = g('line'); return [l[0], l[1], l[2], Math.min(1, l[3] * 2)]; }
+		case 'surface-3': { const s2 = g('surface-2'); return mix(s2, [...g('text').slice(0, 3), s2[3]] as Rgba, 0.05); }
+		case 'scrim': { const b = g('bg'); const k = mode === 'dark' ? 0.25 : 0.15; return [b[0] * k, b[1] * k, b[2] * k, mode === 'dark' ? 0.6 : 0.4]; }
+		case 'inverse': { const t = g('text'); return [t[0], t[1], t[2], 1]; }
+	}
+	return [0, 0, 0, 1];
 }

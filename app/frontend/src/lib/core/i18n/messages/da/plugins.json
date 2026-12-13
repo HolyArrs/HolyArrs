@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Administratorer",
 	"plugins.pageForEveryone": "Alle, der er logget ind",
 	"plugins.pageForKids": "Alle, også børn",
-	"plugins.scope.mediaServersProvider": "Fungere som medieserver: opdatere sit bibliotek, vise sine personer og dele, hvad de har set"
+	"plugins.scope.mediaServersProvider": "Fungere som medieserver: opdatere sit bibliotek, vise sine personer og dele, hvad de har set",
+	"plugins.info.overview": "Oversigt",
+	"plugins.info.access": "Har adgang til · {n}",
+	"plugins.info.events": "{n} hændelser",
+	"plugins.info.privacy": "Privatliv",
+	"plugins.info.more": "Mere",
+	"plugins.cat.community": "Fællesskab",
+	"plugins.cat.libraryTools": "Biblioteksværktøjer",
+	"plugins.cat.mediaServers": "Medieservere",
+	"plugins.cat.remoteAccess": "Fjernadgang",
+	"plugins.cat.sources": "Kilder",
+	"plugins.cat.tools": "Værktøjer",
+	"plugins.download": "{n} download"
 }

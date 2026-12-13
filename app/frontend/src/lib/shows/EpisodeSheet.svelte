@@ -6,7 +6,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { qualityBadges, saveHref } from '#lib/mediafiles/index.ts';
-	import { SubtitlePanel } from '#lib/subtitles/index.ts';
+	import { SubtitlePanel, SubtitleChips, subtitleChips } from '#lib/subtitles/index.ts';
 	import type { TitleSubtitles } from '#lib/subtitles/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, FilePoints } from '#lib/downloads/index.ts';
 	import { goto } from '$app/navigation';
@@ -96,7 +96,7 @@
 			res: q.resolution ? `${q.resolution}p` : '',
 			addedOn: ((iso?: string) => { if (!iso) return ''; const d = new Date(iso); return d.toLocaleDateString(appLocale(), { month: 'short', day: 'numeric', ...(d.getFullYear() !== new Date().getFullYear() ? { year: 'numeric' } : {}) }); })(file.AddedAt),
 			audio: langs(m.audio_languages),
-			subs: langs(m.subtitle_languages ?? m.subtitles)
+			subs: subtitleChips(m)
 		};
 	});
 
@@ -203,7 +203,7 @@
 					<p class="es-badges"><b>{[t('shows.sheet.file'), version].filter(Boolean).join(' · ')}</b>{#each fileFacts.badges as b (b)}<span class="es-badge">{b}</span>{/each}</p>
 					<div class="es-tiles"><div><span>{t('shows.sheet.quality')}</span><b>{fileFacts.res || '—'}</b></div><div><span>{t('shows.sheet.size')}</span><b>{fileFacts.size || '—'}</b></div><div><span>{t('shows.sheet.added')}</span><b>{fileFacts.addedOn || '—'}</b></div></div>
 					{#if fileFacts.audio.length || fileFacts.subs.length}
-						<p class="es-langs">{#if fileFacts.audio.length}<span class="muted">{t('shows.sheet.audio')}</span>{#each fileFacts.audio as l (l)}<span class="es-lang">{l}</span>{/each}{/if}{#if fileFacts.subs.length}<span class="muted">{t('shows.sheet.subtitles')}</span>{#each fileFacts.subs as l (l)}<span class="es-lang">{l}</span>{/each}{/if}</p>
+						<p class="es-langs">{#if fileFacts.audio.length}<span class="muted">{t('shows.sheet.audio')}</span>{#each fileFacts.audio as l (l)}<span class="es-lang">{l}</span>{/each}{/if}{#if fileFacts.subs.length}<span class="muted">{t('shows.sheet.subtitles')}</span><SubtitleChips chips={fileFacts.subs} />{/if}</p>
 					{/if}
 					{#if manage && slot}<FilePoints {titleId} slotId={slot.id} />{/if}
 					<p class="es-name" title={fileFacts.name}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/></svg><span>{fileFacts.name}</span></p>
@@ -255,7 +255,7 @@
 	.es-subq .q-seg { max-width: 420px; }
 	.q-seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 7%, transparent); }
 	.q-seg > button, .q-more :global(.trigger) { flex: 1 1 auto; min-width: 0; min-height: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 32px; padding: 0 8px; border: 0; border-radius: calc(8px * var(--radius-scale, 1)); background: none; color: color-mix(in srgb, var(--text) 82%, transparent); font: 600 13px/1 var(--font-ui); white-space: nowrap; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px rgb(0 0 0 / .2); }
+	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--shade, #000) 20%, transparent); }
 	.q-seg > button:focus-visible, .q-more :global(.trigger:focus-visible) { box-shadow: var(--focus-ring); }
 	.q-more { flex: 0 0 auto; display: flex; }
 	.q-more :global(.ui-pop) { display: flex; align-self: stretch; }
@@ -312,7 +312,7 @@
 	.es-rows > .es-row + .es-row { border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
 	.es-row small { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.es-switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: calc(99px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 18%, transparent); transition: background var(--dur-fast) var(--ease-out); }
-	.es-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: calc(99px * var(--radius-scale, 1)); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 25%); transition: transform var(--dur-fast) var(--ease-out); }
+	.es-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: calc(99px * var(--radius-scale, 1)); background: #fff; box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 25%, transparent); transition: transform var(--dur-fast) var(--ease-out); }
 	.es-switch.on { background: var(--ok); }
 	.es-switch.on::after { transform: translateX(18px); }
 	.es-tl { display: grid; gap: 2px; margin: 0 -12px; padding: 0; list-style: none; font: 500 14px/1.35 var(--font-ui); }

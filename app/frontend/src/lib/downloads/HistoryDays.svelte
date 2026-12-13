@@ -384,7 +384,7 @@
 	.days { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
 	.dh { position: sticky; top: var(--topbar); z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; margin-inline: 0; padding: 10px 16px 8px; background: color-mix(in srgb, var(--bg) 55%, transparent); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border-radius: var(--r-card); transition: top var(--bar-glide); }
 	/* The pinned header background reaches 12px past the list on each side so the list outline never shows beside it. */
-	.dh::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-strong); box-shadow: 0 6px 16px 2px light-dark(rgb(20 24 40 / .10), rgb(0 0 0 / .55)); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); pointer-events: none; }
+	.dh::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--line-strong); box-shadow: 0 6px 16px 2px light-dark(rgb(20 24 40 / .10), color-mix(in srgb, var(--shade, #000) 55%, transparent)); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); pointer-events: none; }
 	.dh:global(.stuck)::after { opacity: 1; }
 	.dh h2 { font: var(--t-title3); letter-spacing: var(--t-title3-track); }
 	.dl { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }

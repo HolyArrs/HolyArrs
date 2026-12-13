@@ -219,8 +219,8 @@
 	.sheet-body .tools { display: flex; justify-content: flex-end; }
 	.sheet-body .sub, .sheet-body .clear, .sheet-body .b, .sheet-body time, .sheet-body .x, .sheet-body .empty { color: var(--text-muted); }
 	.sheet-body .act { color: var(--text); background: var(--surface-2); }
-	.sheet-body .row, .sheet-body .row:hover { background: var(--surface-1); box-shadow: inset 0 0 0 0.5px var(--line), 0 2px 8px rgb(0 0 0 / 8%); }
-	.sheet-body .row.fresh { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--info, #0071e3) 35%, transparent), 0 2px 8px rgb(0 0 0 / 8%); }
+	.sheet-body .row, .sheet-body .row:hover { background: var(--surface-1); box-shadow: inset 0 0 0 0.5px var(--line), 0 2px 8px color-mix(in srgb, var(--shade, #000) 8%, transparent); }
+	.sheet-body .row.fresh { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--info, #0071e3) 35%, transparent), 0 2px 8px color-mix(in srgb, var(--shade, #000) 8%, transparent); }
 	.x { position: relative; }
 	@media (pointer: coarse) { .x::after { content: ''; position: absolute; inset: -10px; } }
 </style>

@@ -14,7 +14,7 @@ A Source is a feed HolyArrs asks for Releases. It reads 4 kinds itself:
 | Torznab | Torrents (Jackett and Prowlarr give these) | Yes |
 | Newznab | Usenet | Yes |
 | RSS | Newest Releases only | No |
-| Built-in site | Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, IPTorrents, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9 or BigFANGroup, read directly | Yes |
+| Built-in site | Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, IPTorrents, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive or Mikan, read directly | Yes |
 
 Thirteen torrent sites are built in, so you need no Jackett or Prowlarr for them. See [Built-in sites](built-in-sites.md). Pick **Built-in site** under **Kind of feed** when you add a Source.
 
@@ -79,7 +79,7 @@ Some sites list far more seeders than a torrent has. Before HolyArrs ranks the R
 
 - A torrent no tracker knows, or a search where no tracker answers, keeps the site's number. A count the trackers do report is used for ranking even when it is 0. A real 0 never refuses a Release the site listed with seeders, because trackers undercount old torrents that live on through DHT and peer exchange: the site's number counts for **Fewest seeders**, the Release ranks below any with real seeders, and the reasons say "the site said 5 seeders; trackers see 0". A Release the site listed with 0 seeders, and the trackers confirm 0, is still turned down by **Fewest seeders**.
 - HolyArrs asks about the Releases that list seeders first. Only when none of them has a seeder according to the trackers does it ask about the Releases that list none, because an old torrent can live on without any tracker knowing. A Release that turns out to have seeders then competes with its real count and can pass **Fewest seeders**. A tracker that answers with nothing at all about a torrent leaves the site's number in place.
-- A Release with no info hash gets one before the check: from its magnet link, or by reading the `.torrent` link the site gave. This works for any site, for up to 12 Releases of each search, and skips private torrents. A link that fails or is slow keeps the site's number.
+- A Release with no info hash gets one before the check: from its magnet link, or by reading the `.torrent` link the site gave. Only a Release your Pick rules could take is read, up to 12 of each search. Links of private sites (Prowlarr names them, and Jackett and others state a minimum ratio or seed time) are never read, and neither are sources with a pick limit. A link that fails or is slow keeps the site's number.
 - Among Releases of equal quality, the one with more seeders ranks higher, by exact count (190 beats 60). A Release with no known count ranks below any with a known count. The reason reads "on seeders (60 vs 190)".
 
 To keep the checks away from your home address, set `HOLYARRS_SCRAPE_RELAY` to the address of a relay, as in [Environment variables](../reference/env-vars.md#tracker-checks). Without it, HolyArrs asks the trackers itself.

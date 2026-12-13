@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Administraatorid",
 	"plugins.pageForEveryone": "Kõik sisselogitud",
 	"plugins.pageForKids": "Kõik, ka lapsed",
-	"plugins.scope.mediaServersProvider": "Töötada meediaserverina: värskendada oma kogu, loetleda oma inimesi ja jagada, mida nad vaatasid"
+	"plugins.scope.mediaServersProvider": "Töötada meediaserverina: värskendada oma kogu, loetleda oma inimesi ja jagada, mida nad vaatasid",
+	"plugins.info.overview": "Ülevaade",
+	"plugins.info.access": "Juurdepääs · {n}",
+	"plugins.info.events": "{n} sündmust",
+	"plugins.info.privacy": "Privaatsus",
+	"plugins.info.more": "Rohkem",
+	"plugins.cat.community": "Kogukond",
+	"plugins.cat.libraryTools": "Kogu tööriistad",
+	"plugins.cat.mediaServers": "Meediaserverid",
+	"plugins.cat.remoteAccess": "Kaugjuurdepääs",
+	"plugins.cat.sources": "Allikad",
+	"plugins.cat.tools": "Tööriistad",
+	"plugins.download": "{n} allalaadimine"
 }

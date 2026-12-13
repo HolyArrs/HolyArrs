@@ -155,20 +155,27 @@ func removeTurnedDownTx(tx *sql.Tx, id int64, by domain.Actor) (int, error) {
 	return n, nil
 }
 
+// listReleasesQuery returns the WHERE clause, args, and ORDER BY clause for a
+// Release list state. Shared between listReleases and its query-plan test.
+func listReleasesQuery(state string) (where string, args []any, order string) {
+	where, args = "state = ?", []any{state}
+	if state == "turned_down" {
+		where, args = turnedDownList, nil
+	}
+	order = "updated_at DESC, id DESC"
+	if state == "held" {
+		order = "hold_until, id"
+	}
+	return where, args, order
+}
+
 // listReleases returns a page of Releases in a state, newest first (held ones
 // by wait end), and the total before paging.
 func listReleases(ctx context.Context, db *sql.DB, state string, limit, offset int) ([]domain.Release, int, error) {
 	var total int
-	where, args := "state = ?", []any{state}
-	if state == "turned_down" {
-		where, args = turnedDownList, nil
-	}
+	where, args, order := listReleasesQuery(state)
 	if err := db.QueryRowContext(ctx, "SELECT count(*) FROM releases WHERE "+where, args...).Scan(&total); err != nil {
 		return nil, 0, err
-	}
-	order := "updated_at DESC, id DESC"
-	if state == "held" {
-		order = "hold_until, id"
 	}
 	rels, err := database.Select[domain.Release](ctx, db, "releases", where+" ORDER BY "+order+" LIMIT ? OFFSET ?", append(args, limit, offset)...)
 	return rels, total, err
@@ -179,6 +186,35 @@ func sourceName(ctx context.Context, q database.Querier, id int64) string {
 	var name string
 	_ = q.QueryRowContext(ctx, "SELECT name FROM sources WHERE id = ?", id).Scan(&name)
 	return name
+}
+
+// sourceNames returns the name of each Source in ids that still exists.
+func sourceNames(ctx context.Context, q database.Lister, ids []int64) (map[int64]string, error) {
+	out := make(map[int64]string, len(ids))
+	if len(ids) == 0 {
+		return out, nil
+	}
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := q.QueryContext(ctx, "SELECT id, name FROM sources WHERE id IN (SELECT value FROM json_each(?))", string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var name string
+		if err := rows.Scan(&id, &name); err != nil {
+			return nil, err
+		}
+		out[id] = name
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return out, nil
 }
 
 // dangerousDownloadOf says whether a Download of the Release failed for dangerous files,

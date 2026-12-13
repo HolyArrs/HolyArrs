@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "អ្នកគ្រប់គ្រង",
 	"plugins.pageForEveryone": "អ្នកដែលបានចូលទាំងអស់",
 	"plugins.pageForKids": "អ្នកទាំងអស់ រួមទាំងកុមារ",
-	"plugins.scope.mediaServersProvider": "ធ្វើការជាម៉ាស៊ីនមេមេឌៀ៖ ធ្វើឱ្យបណ្ណាល័យរបស់វាថ្មី រាយឈ្មោះមនុស្សរបស់វា និងចែករំលែកអ្វីដែលពួកគេបានមើល"
+	"plugins.scope.mediaServersProvider": "ធ្វើការជាម៉ាស៊ីនមេមេឌៀ៖ ធ្វើឱ្យបណ្ណាល័យរបស់វាថ្មី រាយឈ្មោះមនុស្សរបស់វា និងចែករំលែកអ្វីដែលពួកគេបានមើល",
+	"plugins.info.overview": "ទិដ្ឋភាពទូទៅ",
+	"plugins.info.access": "អាចចូលប្រើ · {n}",
+	"plugins.info.events": "{n} ព្រឹត្តិការណ៍",
+	"plugins.info.privacy": "ឯកជនភាព",
+	"plugins.info.more": "ច្រើនទៀត",
+	"plugins.cat.community": "សហគមន៍",
+	"plugins.cat.libraryTools": "ឧបករណ៍បណ្ណាល័យ",
+	"plugins.cat.mediaServers": "ម៉ាស៊ីនមេមេឌៀ",
+	"plugins.cat.remoteAccess": "ការចូលប្រើពីចម្ងាយ",
+	"plugins.cat.sources": "ប្រភព",
+	"plugins.cat.tools": "ឧបករណ៍",
+	"plugins.download": "ការទាញយក {n}"
 }

@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Kur shkarkimet shkojnë keq",
 	"settings.downloaders.removeFailedDl": "Hiq shkarkimet e dështuara nga Shkarkuesi",
 	"settings.downloaders.removeFailedHint": "Fshin edhe skedarët e tyre",
+	"settings.downloaders.removeStalled": "Hiq edhe torrentët e bllokuar dhe të vdekur",
+	"settings.downloaders.removeStalledHint": "I fikur, ata vazhdojnë të ndajnë. Një torrent me etiketën holyarrs-keep nuk dështon kurrë për shkak të bllokimit.",
 	"settings.downloaders.failedNothing": "Kur një shkarkim dështon dhe asgjë tjetër nuk kalon",
 	"settings.downloaders.failedNothingHint": "Vetëm kur nuk ka asnjë kopje në vend. Vazhdo të presësh vazhdon të kërkojë Publikime të reja.",
 	"settings.downloaders.failedAsk": "Më pyet",

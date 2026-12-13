@@ -52,7 +52,7 @@
 	.chev { margin-inline-start: -2px; opacity: .8; }
 	.tip {
 		position: absolute; left: 50%; top: calc(100% + 8px); z-index: 5; translate: -50% -4px; padding: 5px 9px; border-radius: calc(7px * var(--radius-scale, 1));
-		background: rgb(20 20 22 / 92%); color: #fff; font: 600 12px/1.2 var(--font-ui); white-space: nowrap; pointer-events: none;
+		background: color-mix(in srgb, var(--inverse) 92%, transparent); color: var(--inverse-text); font: 600 12px/1.2 var(--font-ui); white-space: nowrap; pointer-events: none;
 		opacity: 0; transition: opacity var(--dur-fast) var(--ease-out), translate var(--dur-fast) var(--ease-out);
 	}
 	.ui-actmenu :global(.ui-pop > .trigger:hover:not([aria-expanded='true']) .tip) { opacity: 1; translate: -50% 0; transition-delay: 500ms; }

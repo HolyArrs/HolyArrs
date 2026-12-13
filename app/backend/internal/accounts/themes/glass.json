@@ -4,6 +4,7 @@
 	"name": "Glass",
 	"author": "HolyArrs",
 	"version": "1",
+	"description": "Frosted see-through panels over a soft blurred backdrop. Light, airy and modern, with gentle shine on every card.",
 	"light": {
 		"bg": "#eef1f8",
 		"surface-1": "rgb(255 255 255 / 62%)",
@@ -16,6 +17,8 @@
 		"text-faint": "#5f6886",
 		"accent": "#2a64f5",
 		"accent-text": "#1f56e0",
+		"on-accent": "#ffffff",
+		"inverse": "#10162a",
 		"ok": "#137a3b",
 		"wait": "#8a5600",
 		"fail": "#c4162a",
@@ -41,6 +44,8 @@
 		"text-faint": "#aab1c9",
 		"accent": "#7aa8ff",
 		"accent-text": "#9cbcff",
+		"on-accent": "#000000",
+		"inverse": "#f5f7ff",
 		"ok": "#5fe0a0",
 		"wait": "#ffc861",
 		"fail": "#ff7a85",
@@ -74,7 +79,10 @@
 		"motion": "calm",
 		"particles": "orbs",
 		"amount": 40,
-		"logo": "none"
+		"logo": "none",
+		"size": 1,
+		"speed": 1,
+		"tint": "own"
 	},
 	"surface": {
 		"sheen": 9,

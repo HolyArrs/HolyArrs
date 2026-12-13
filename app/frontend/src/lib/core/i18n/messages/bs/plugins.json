@@ -420,5 +420,17 @@
 	"plugins.pageForAdmins": "Administratori",
 	"plugins.pageForEveryone": "Svi prijavljeni",
 	"plugins.pageForKids": "Svi, i djeca",
-	"plugins.scope.mediaServersProvider": "Radi kao medijski server: osvježava svoju biblioteku, navodi svoje ljude i dijeli šta su gledali"
+	"plugins.scope.mediaServersProvider": "Radi kao medijski server: osvježava svoju biblioteku, navodi svoje ljude i dijeli šta su gledali",
+	"plugins.info.overview": "Pregled",
+	"plugins.info.access": "Može pristupiti · {n}",
+	"plugins.info.events": "{n} događaja",
+	"plugins.info.privacy": "Privatnost",
+	"plugins.info.more": "Više",
+	"plugins.cat.community": "Zajednica",
+	"plugins.cat.libraryTools": "Alati biblioteke",
+	"plugins.cat.mediaServers": "Medijski serveri",
+	"plugins.cat.remoteAccess": "Daljinski pristup",
+	"plugins.cat.sources": "Izvori",
+	"plugins.cat.tools": "Alati",
+	"plugins.download": "{n} preuzimanje"
 }

@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} ክፍሎች",
 	"discover.titlePage.rated": "ደረጃ",
 	"discover.titlePage.status": "ሁኔታ",
+	"discover.titlePage.status.returning": "ይቀጥላል",
+	"discover.titlePage.status.ended": "ተጠናቋል",
+	"discover.titlePage.status.canceled": "ተሰርዟል",
+	"discover.titlePage.status.inProduction": "በምርት ላይ",
+	"discover.titlePage.status.planned": "የታቀደ",
+	"discover.titlePage.status.pilot": "የሙከራ ክፍል",
 	"discover.titlePage.regionsOfOrigin": "የመነሻ ክልሎች",
 	"discover.titlePage.regionOfOrigin": "የመነሻ ክልል",
 	"discover.titlePage.originalLanguage": "የመጀመሪያ ቋንቋ",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "ዘውጎች",
 	"discover.searchFilters.genresNote": "ለማካተት አንዴ፣ ለማስወጣት እንደገና፣ ለማጽዳት እንደገና ይንኩ",
 	"discover.searchPlain.ratedRange": "ደረጃ ከ{from} እስከ {to}",
-	"discover.searchPlain.ratedUpTo": "ደረጃ እስከ {n}"
+	"discover.searchPlain.ratedUpTo": "ደረጃ እስከ {n}",
+	"discover.calWindow.goToAlbum": "ወደ አልበም ሂድ",
+	"discover.calWindow.goToShow": "ወደ ተከታታይ ሂድ",
+	"discover.calWindow.goToMovie": "ወደ ፊልም ሂድ"
 }

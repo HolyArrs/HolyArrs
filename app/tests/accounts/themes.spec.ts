@@ -117,16 +117,17 @@ test('owners see the server part; a member does not', async ({ browser }) => {
 	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
 });
 
-test('Import refuses a hostile file and Share gives a code that imports back', async () => {
+test('Import takes a hostile .holytheme file safely and Share downloads a .holytheme file', async () => {
 	await own.goto('/settings/appearance');
 	await own.getByTestId('theme-import').click();
-	await own.getByTestId('theme-import-text').fill('{"id":"x","name":"<script>","light":{"bg":"url(https://example.com)"},"css":"body{display:none}"}');
-	await own.getByTestId('theme-import-go').click();
-	await expect(own.getByTestId('theme-import-nudges')).toBeVisible();
+	await own.getByTestId('themes-import-file').setInputFiles({ name: 'x.holytheme', mimeType: 'application/json', buffer: Buffer.from('{"id":"x","name":"<script>","light":{"bg":"url(https://example.com)"},"css":"body{display:none}"}') });
+	await own.getByTestId('themes-import-go').click();
+	await expect(own.getByTestId('themes-add-sheet')).toBeHidden();
 	await expect(own.locator('html')).not.toHaveAttribute('style', /url\(/);
-	await own.keyboard.press('Escape');
 	await own.getByTestId('theme-share').click();
-	await expect(own.getByTestId('theme-share-code')).toHaveValue(/^ha-theme:[A-Za-z0-9_-]+$/);
+	await expect(own.getByTestId('theme-share-download')).toBeVisible();
+	const [file] = await Promise.all([own.waitForEvent('download'), own.getByTestId('theme-share-download').click()]);
+	expect(file.suggestedFilename()).toMatch(/\.holytheme$/);
 });
 
 test('Add-ons › Themes lists the same themes, picks one, and the old Plugins address forwards', async () => {

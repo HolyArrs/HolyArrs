@@ -283,7 +283,7 @@
 		transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
 	}
 	.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-	.seg label.on { background: var(--surface-1); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 0.14), 0 0 0 0.5px var(--line); }
+	.seg label.on { background: var(--surface-1); color: var(--text); box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 14%, transparent), 0 0 0 0.5px var(--line); }
 	.seg label:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 	.hint { display: block; margin-top: var(--s-2); color: var(--text-muted); font: var(--t-footnote); }
 	/* A connected downloader or source: a plain row, its version as a small tag. */

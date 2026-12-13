@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · epizod: {eps}",
 	"discover.titlePage.rated": "Hodnocení",
 	"discover.titlePage.status": "Stav",
+	"discover.titlePage.status.returning": "Pokračuje",
+	"discover.titlePage.status.ended": "Ukončeno",
+	"discover.titlePage.status.canceled": "Zrušeno",
+	"discover.titlePage.status.inProduction": "Ve výrobě",
+	"discover.titlePage.status.planned": "Plánováno",
+	"discover.titlePage.status.pilot": "Pilotní díl",
 	"discover.titlePage.regionsOfOrigin": "Země původu",
 	"discover.titlePage.regionOfOrigin": "Země původu",
 	"discover.titlePage.originalLanguage": "Původní jazyk",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Žánry",
 	"discover.searchFilters.genresNote": "Klepnutím zahrnete, dalším vyřadíte, dalším zrušíte",
 	"discover.searchPlain.ratedRange": "hodnocení {from} až {to}",
-	"discover.searchPlain.ratedUpTo": "hodnocení do {n}"
+	"discover.searchPlain.ratedUpTo": "hodnocení do {n}",
+	"discover.calWindow.goToAlbum": "Přejít na album",
+	"discover.calWindow.goToShow": "Přejít na seriál",
+	"discover.calWindow.goToMovie": "Přejít na film"
 }
