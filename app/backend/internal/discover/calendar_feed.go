@@ -22,8 +22,9 @@ const (
 // language.
 const cinemaMark = " \U0001F39F\uFE0F"
 
-// calendarFeed answers GET /api/v1/calendar.ics: the Calendar as all-day
-// events for calendar apps. It takes the Calendar's titles filter, and
+// calendarFeed answers GET /api/v1/calendar.ics: the Calendar as events for
+// calendar apps (episodes with a known air time at that time, the rest all
+// day). It takes the Calendar's titles filter, and
 // follows=mine for only what the person follows. An event holds a name, a
 // date and a link to its page, nothing about people or files.
 func (h *Handlers) calendarFeed(w http.ResponseWriter, r *http.Request) {
@@ -70,6 +71,8 @@ func feed(rows []calendarRow, base string, now time.Time) string {
 	line("BEGIN:VCALENDAR")
 	line("VERSION:2.0")
 	line("PRODID:-//HolyArrs//Calendar//EN")
+	line("CALSCALE:GREGORIAN")
+	line("METHOD:PUBLISH")
 	line("X-WR-CALNAME:HolyArrs")
 	line("REFRESH-INTERVAL;VALUE=DURATION:PT6H")
 	line("X-PUBLISHED-TTL:PT6H")
@@ -111,8 +114,19 @@ func feed(rows []calendarRow, base string, now time.Time) string {
 		line("BEGIN:VEVENT")
 		line("UID:" + id + "@holyarrs")
 		line("DTSTAMP:" + stamp)
-		line("DTSTART;VALUE=DATE:" + day.Format("20060102"))
-		line("DTEND;VALUE=DATE:" + day.AddDate(0, 0, 1).Format("20060102"))
+		if e.Kind == "episode" && e.Timed {
+			// A known air time is a timed event in UTC; each calendar app
+			// shows it in its own time zone.
+			length := time.Duration(e.Runtime) * time.Minute
+			if length <= 0 {
+				length = time.Hour
+			}
+			line("DTSTART:" + e.Date.UTC().Format("20060102T150405Z"))
+			line("DTEND:" + e.Date.UTC().Add(length).Format("20060102T150405Z"))
+		} else {
+			line("DTSTART;VALUE=DATE:" + day.Format("20060102"))
+			line("DTEND;VALUE=DATE:" + day.AddDate(0, 0, 1).Format("20060102"))
+		}
 		line("SUMMARY:" + icsText(summary))
 		text := link
 		if e.EpisodeName != "" {

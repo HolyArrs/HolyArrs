@@ -35,3 +35,18 @@ func TestFeedEscapesAndFolds(t *testing.T) {
 		t.Errorf("%d events, want 2 (one per movie, its day at home)", n)
 	}
 }
+
+func TestFeedTimedEpisode(t *testing.T) {
+	t.Parallel()
+	n := 1
+	at := time.Date(2031, 3, 5, 1, 30, 0, 0, time.UTC)
+	got := feed([]calendarRow{
+		{CalendarEntry: library.CalendarEntry{TitleID: 7, ItemID: 9, Kind: "episode", Name: "S", Season: &n, Episode: &n, Date: at, Timed: true, Runtime: 45}},
+		{CalendarEntry: library.CalendarEntry{TitleID: 7, ItemID: 10, Kind: "episode", Name: "S", Season: &n, Episode: &n, Date: at, Timed: true}},
+	}, "http://h", at)
+	for _, want := range []string{"DTSTART:20310305T013000Z\r\nDTEND:20310305T021500Z", "DTSTART:20310305T013000Z\r\nDTEND:20310305T023000Z", "METHOD:PUBLISH"} {
+		if !strings.Contains(got, want) {
+			t.Errorf("missing %q in %s", want, got)
+		}
+	}
+}

@@ -28,7 +28,7 @@ Google Calendar, Apple Calendar and Thunderbird can show your Calendar and keep 
 2. Copy the link now. It is shown only once.
 3. In your calendar app, add a calendar from a web address and paste the link.
 
-Each date is an all-day event, from 30 days back to 90 days ahead. A movie with only a cinema date is marked 🎟️. Your age limit applies to the feed too.
+Events cover 30 days back to 90 days ahead. An episode with a known air time shows at that time in your own time zone; everything else is an all-day event. A movie with only a cinema date is marked 🎟️. Your age limit applies to the feed too.
 
 The link needs no password, so anyone who has it can read it. It reaches nothing else. **Make a new link** stops the old one, and **Remove link** ends it. To show one kind only, add `&titles=movies`, `&titles=shows` or `&titles=music`.
 

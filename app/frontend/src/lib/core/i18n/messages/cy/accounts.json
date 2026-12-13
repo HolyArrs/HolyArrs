@@ -946,7 +946,7 @@
 	"accounts.theme.shareBody": "Anfonwch y cod mewn sgwrs neu lawrlwythwch y ffeil. Gall unrhyw un ei mewnforio.",
 	"accounts.theme.shareCode": "Cod rhannu",
 	"accounts.calendarLink.title": "Dolen calendr",
-	"accounts.calendarLink.desc": "Gweler eich Calendr yn Google Calendar, Apple Calendar neu Thunderbird. Gall unrhyw un sydd â’r ddolen ei ddarllen.",
+	"accounts.calendarLink.desc": "Gweler eich Calendr yn Google Calendar, Apple Calendar neu Thunderbird. Gall unrhyw un sydd â'r ddolen ei ddarllen.",
 	"accounts.calendarLink.on": "Mae eich dolen ymlaen",
 	"accounts.calendarLink.off": "Dim dolen eto",
 	"accounts.calendarLink.make": "Creu dolen",
