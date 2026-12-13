@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Usar o título original",
 	"mediafiles.ownTitle.change": "Alterar",
-	"mediafiles.ownTitle.renameNote": "Os arquivos que já estão na biblioteca mantêm o nome até você usar {action}."
+	"mediafiles.ownTitle.renameNote": "Os arquivos que já estão na biblioteca mantêm o nome até você usar {action}.",
+	"mediafiles.version.keep": "Manter {label} em dia",
+	"mediafiles.version.stop": "Parar {label}",
+	"mediafiles.version.stopDelete": "Parar {label} e apagar os arquivos",
+	"mediafiles.version.stopConfirm": "Parar de manter {label} em dia? Os arquivos ficam, e as outras cópias não são afetadas.",
+	"mediafiles.version.stopYes": "Parar",
+	"mediafiles.version.deleteConfirm": "Parar {label} e mover {files} para Apagados recentemente? As outras cópias não são afetadas.",
+	"mediafiles.version.forGoodConfirm": "Parar {label} e excluir {files} de vez? Não dá para desfazer.",
+	"mediafiles.version.filesStay": "Não excluídos: {files}.",
+	"mediafiles.version.deleteYes": "Parar e excluir",
+	"mediafiles.version.failed": "Não foi possível parar esta cópia"
 }

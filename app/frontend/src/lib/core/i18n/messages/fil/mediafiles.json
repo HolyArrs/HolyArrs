@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Orihinal: {name}",
 	"mediafiles.ownTitle.useOriginal": "Gamitin ang orihinal na pamagat",
 	"mediafiles.ownTitle.change": "Palitan",
-	"mediafiles.ownTitle.renameNote": "Pananatilihin ng mga file na nasa Library ang kanilang pangalan hanggang gamitin mo ang {action}."
+	"mediafiles.ownTitle.renameNote": "Pananatilihin ng mga file na nasa Library ang kanilang pangalan hanggang gamitin mo ang {action}.",
+	"mediafiles.version.keep": "Panatilihing napapanahon ang {label}",
+	"mediafiles.version.stop": "Ihinto ang {label}",
+	"mediafiles.version.stopDelete": "Ihinto ang {label} at burahin ang mga file nito",
+	"mediafiles.version.stopConfirm": "Ihinto ang pagpapanatiling napapanahon ng {label}? Mananatili ang mga file nito, at hindi gagalawin ang ibang kopya.",
+	"mediafiles.version.stopYes": "Ihinto",
+	"mediafiles.version.deleteConfirm": "Ihinto ang {label} at ilipat ang {files} sa Kamakailang na-delete? Hindi gagalawin ang ibang kopya.",
+	"mediafiles.version.forGoodConfirm": "Ihinto ang {label} at tuluyang burahin ang {files}? Hindi ito mababawi.",
+	"mediafiles.version.filesStay": "Hindi binura: {files}.",
+	"mediafiles.version.deleteYes": "Ihinto at burahin",
+	"mediafiles.version.failed": "Hindi maihinto ang kopyang ito"
 }

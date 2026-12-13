@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "اصلی: {name}",
 	"mediafiles.ownTitle.useOriginal": "استفاده از عنوان اصلی",
 	"mediafiles.ownTitle.change": "تغییر",
-	"mediafiles.ownTitle.renameNote": "فایل‌هایی که در کتابخانه هستند نامشان را نگه می‌دارند تا وقتی از {action} استفاده کنید."
+	"mediafiles.ownTitle.renameNote": "فایل‌هایی که در کتابخانه هستند نامشان را نگه می‌دارند تا وقتی از {action} استفاده کنید.",
+	"mediafiles.version.keep": "به‌روز نگه داشتن {label}",
+	"mediafiles.version.stop": "توقف {label}",
+	"mediafiles.version.stopDelete": "توقف {label} و حذف فایل‌هایش",
+	"mediafiles.version.stopConfirm": "{label} دیگر به‌روز نگه داشته نشود؟ فایل‌هایش می‌مانند و نسخه‌های دیگر دست نمی‌خورند.",
+	"mediafiles.version.stopYes": "توقف",
+	"mediafiles.version.deleteConfirm": "{label} متوقف شود و {files} به «اخیراً حذف‌شده» برود؟ نسخه‌های دیگر دست نمی‌خورند.",
+	"mediafiles.version.forGoodConfirm": "{label} متوقف شود و {files} برای همیشه حذف شود؟ قابل بازگردانی نیست.",
+	"mediafiles.version.filesStay": "حذف نشد: {files}.",
+	"mediafiles.version.deleteYes": "توقف و حذف",
+	"mediafiles.version.failed": "توقف این نسخه ممکن نشد"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "اصل: {name}",
 	"mediafiles.ownTitle.useOriginal": "اصل ٹائٹل استعمال کریں",
 	"mediafiles.ownTitle.change": "بدلیں",
-	"mediafiles.ownTitle.renameNote": "لائبریری میں پہلے سے موجود فائلیں اپنے نام رکھتی ہیں جب تک آپ {action} استعمال نہ کریں۔"
+	"mediafiles.ownTitle.renameNote": "لائبریری میں پہلے سے موجود فائلیں اپنے نام رکھتی ہیں جب تک آپ {action} استعمال نہ کریں۔",
+	"mediafiles.version.keep": "{label} تازہ رکھیں",
+	"mediafiles.version.stop": "{label} روکیں",
+	"mediafiles.version.stopDelete": "{label} روکیں اور اس کی فائلیں حذف کریں",
+	"mediafiles.version.stopConfirm": "{label} کو تازہ رکھنا بند کریں؟ اس کی فائلیں رہیں گی، اور دوسری کاپیوں کو نہیں چھیڑا جائے گا۔",
+	"mediafiles.version.stopYes": "روکیں",
+	"mediafiles.version.deleteConfirm": "{label} روک کر {files} کو حال ہی میں حذف شدہ میں منتقل کریں؟ دوسری کاپیوں کو نہیں چھیڑا جائے گا۔",
+	"mediafiles.version.forGoodConfirm": "{label} روک کر {files} ہمیشہ کے لیے حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
+	"mediafiles.version.filesStay": "حذف نہیں ہوئیں: {files}۔",
+	"mediafiles.version.deleteYes": "روکیں اور حذف کریں",
+	"mediafiles.version.failed": "یہ کاپی روکی نہیں جا سکی"
 }

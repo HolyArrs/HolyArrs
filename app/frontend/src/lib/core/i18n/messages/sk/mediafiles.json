@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Pôvodný: {name}",
 	"mediafiles.ownTitle.useOriginal": "Použiť pôvodný názov",
 	"mediafiles.ownTitle.change": "Zmeniť",
-	"mediafiles.ownTitle.renameNote": "Súbory, ktoré už sú v knižnici, si ponechajú názvy, kým nepoužijete {action}."
+	"mediafiles.ownTitle.renameNote": "Súbory, ktoré už sú v knižnici, si ponechajú názvy, kým nepoužijete {action}.",
+	"mediafiles.version.keep": "Udržiavať {label} aktuálne",
+	"mediafiles.version.stop": "Zastaviť {label}",
+	"mediafiles.version.stopDelete": "Zastaviť {label} a zmazať jeho súbory",
+	"mediafiles.version.stopConfirm": "Prestať udržiavať {label} aktuálne? Súbory zostanú a ostatné kópie sa nezmenia.",
+	"mediafiles.version.stopYes": "Zastaviť",
+	"mediafiles.version.deleteConfirm": "Zastaviť {label} a presunúť {files} do Nedávno odstránené? Ostatné kópie sa nezmenia.",
+	"mediafiles.version.forGoodConfirm": "Zastaviť {label} a zmazať {files} natrvalo? Nedá sa to vrátiť.",
+	"mediafiles.version.filesStay": "Nezmazané: {files}.",
+	"mediafiles.version.deleteYes": "Zastaviť a zmazať",
+	"mediafiles.version.failed": "Túto kópiu sa nepodarilo zastaviť"
 }

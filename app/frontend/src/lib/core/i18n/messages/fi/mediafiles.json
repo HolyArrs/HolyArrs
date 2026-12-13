@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Alkuperäinen: {name}",
 	"mediafiles.ownTitle.useOriginal": "Käytä alkuperäistä nimeä",
 	"mediafiles.ownTitle.change": "Vaihda",
-	"mediafiles.ownTitle.renameNote": "Kirjastossa jo olevat tiedostot pitävät nimensä, kunnes käytät toimintoa {action}."
+	"mediafiles.ownTitle.renameNote": "Kirjastossa jo olevat tiedostot pitävät nimensä, kunnes käytät toimintoa {action}.",
+	"mediafiles.version.keep": "Pidä {label} ajan tasalla",
+	"mediafiles.version.stop": "Lopeta {label}",
+	"mediafiles.version.stopDelete": "Lopeta {label} ja poista sen tiedostot",
+	"mediafiles.version.stopConfirm": "Lopetetaanko {label} ajan tasalla pitäminen? Tiedostot jäävät, eikä muihin kopioihin kosketa.",
+	"mediafiles.version.stopYes": "Lopeta",
+	"mediafiles.version.deleteConfirm": "Lopetetaanko {label} ja siirretäänkö {files} kohtaan Äskettäin poistetut? Muihin kopioihin ei kosketa.",
+	"mediafiles.version.forGoodConfirm": "Lopetetaanko {label} ja poistetaanko {files} pysyvästi? Tätä ei voi kumota.",
+	"mediafiles.version.filesStay": "Ei poistettu: {files}.",
+	"mediafiles.version.deleteYes": "Lopeta ja poista",
+	"mediafiles.version.failed": "Tätä kopiota ei voitu lopettaa"
 }

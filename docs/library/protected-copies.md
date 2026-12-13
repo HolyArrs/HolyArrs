@@ -42,6 +42,16 @@ Use this for a second copy beside this one, such as 4K next to HD.
 
 Both happen in one step. If it fails, nothing changes. It does not start a download or copy the file into the new Version.
 
+## Stop one copy
+
+Use this to drop one copy, such as 4K, and leave the others as they are.
+
+1. Open the title page.
+2. Open the actions menu of the copy (the Version).
+3. Choose **Stop** to keep its files, or **Stop and delete its files**.
+
+A stopped copy is no longer searched for, and on a show the episodes you had kept on their own in it are stopped too. Deleted files go to **Recently deleted**, where you can restore them. Restoring does not turn the copy back on: choose **Keep up to date** in the same menu for that. Protected copies, look-only folders and files HolyArrs only found are never deleted. Wait for a download of that copy to finish, or stop it, before you delete its files.
+
 ## Keep only some things
 
 To allow upgrades but not lose something, such as Atmos or Dolby Vision, add it to **Keep** in Settings, Pick rules. A file that has it is only replaced by a release that has it too. You can still pick another release by hand.

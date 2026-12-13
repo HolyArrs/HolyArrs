@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Jatorrizkoa: {name}",
 	"mediafiles.ownTitle.useOriginal": "Erabili jatorrizko izenburua",
 	"mediafiles.ownTitle.change": "Aldatu",
-	"mediafiles.ownTitle.renameNote": "Liburutegian dauden fitxategiek beren izena gordetzen dute {action} erabili arte."
+	"mediafiles.ownTitle.renameNote": "Liburutegian dauden fitxategiek beren izena gordetzen dute {action} erabili arte.",
+	"mediafiles.version.keep": "Mantendu {label} eguneratuta",
+	"mediafiles.version.stop": "Gelditu {label}",
+	"mediafiles.version.stopDelete": "Gelditu {label} eta ezabatu haren fitxategiak",
+	"mediafiles.version.stopConfirm": "{label} eguneratuta mantentzeari utzi? Fitxategiak geratu egiten dira, eta beste kopiak ez dira ukitzen.",
+	"mediafiles.version.stopYes": "Gelditu",
+	"mediafiles.version.deleteConfirm": "{label} gelditu eta {files} Berriki ezabatuak atalera eraman? Beste kopiak ez dira ukitzen.",
+	"mediafiles.version.forGoodConfirm": "{label} gelditu eta {files} betiko ezabatu? Ezin da desegin.",
+	"mediafiles.version.filesStay": "Ez da ezabatu: {files}.",
+	"mediafiles.version.deleteYes": "Gelditu eta ezabatu",
+	"mediafiles.version.failed": "Ezin izan da kopia hau gelditu"
 }

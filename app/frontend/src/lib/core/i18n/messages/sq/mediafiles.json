@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Origjinali: {name}",
 	"mediafiles.ownTitle.useOriginal": "Përdor titullin origjinal",
 	"mediafiles.ownTitle.change": "Ndrysho",
-	"mediafiles.ownTitle.renameNote": "Skedarët që janë tashmë në Bibliotekë i mbajnë emrat derisa të përdorësh {action}."
+	"mediafiles.ownTitle.renameNote": "Skedarët që janë tashmë në Bibliotekë i mbajnë emrat derisa të përdorësh {action}.",
+	"mediafiles.version.keep": "Mbaje {label} të përditësuar",
+	"mediafiles.version.stop": "Ndalo {label}",
+	"mediafiles.version.stopDelete": "Ndalo {label} dhe fshi skedarët e tij",
+	"mediafiles.version.stopConfirm": "Të mos mbahet më {label} i përditësuar? Skedarët mbeten dhe kopjet e tjera nuk preken.",
+	"mediafiles.version.stopYes": "Ndalo",
+	"mediafiles.version.deleteConfirm": "Të ndalet {label} dhe të zhvendosen {files} te Fshirë së fundi? Kopjet e tjera nuk preken.",
+	"mediafiles.version.forGoodConfirm": "Të ndalet {label} dhe të fshihen {files} përgjithmonë? Kjo nuk zhbëhet.",
+	"mediafiles.version.filesStay": "Nuk u fshinë: {files}.",
+	"mediafiles.version.deleteYes": "Ndalo dhe fshi",
+	"mediafiles.version.failed": "Kjo kopje nuk u ndal dot"
 }

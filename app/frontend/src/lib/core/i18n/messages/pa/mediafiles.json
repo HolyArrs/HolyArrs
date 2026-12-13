@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "ਅਸਲ: {name}",
 	"mediafiles.ownTitle.useOriginal": "ਅਸਲ ਟਾਈਟਲ ਵਰਤੋ",
 	"mediafiles.ownTitle.change": "ਬਦਲੋ",
-	"mediafiles.ownTitle.renameNote": "ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਪਹਿਲਾਂ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ {action} ਵਰਤਣ ਤੱਕ ਆਪਣੇ ਨਾਂ ਰੱਖਦੀਆਂ ਹਨ।"
+	"mediafiles.ownTitle.renameNote": "ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਪਹਿਲਾਂ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ {action} ਵਰਤਣ ਤੱਕ ਆਪਣੇ ਨਾਂ ਰੱਖਦੀਆਂ ਹਨ।",
+	"mediafiles.version.keep": "{label} ਅੱਪ ਟੂ ਡੇਟ ਰੱਖੋ",
+	"mediafiles.version.stop": "{label} ਬੰਦ ਕਰੋ",
+	"mediafiles.version.stopDelete": "{label} ਬੰਦ ਕਰੋ ਅਤੇ ਇਸ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਮਿਟਾਓ",
+	"mediafiles.version.stopConfirm": "ਕੀ {label} ਨੂੰ ਅੱਪ ਟੂ ਡੇਟ ਰੱਖਣਾ ਬੰਦ ਕਰਨਾ ਹੈ? ਇਸ ਦੀਆਂ ਫ਼ਾਈਲਾਂ ਰਹਿਣਗੀਆਂ, ਅਤੇ ਹੋਰ ਕਾਪੀਆਂ ਨੂੰ ਛੂਹਿਆ ਨਹੀਂ ਜਾਵੇਗਾ।",
+	"mediafiles.version.stopYes": "ਬੰਦ ਕਰੋ",
+	"mediafiles.version.deleteConfirm": "ਕੀ {label} ਬੰਦ ਕਰਕੇ {files} ਨੂੰ ਹਾਲ ਹੀ ਵਿੱਚ ਮਿਟਾਏ ਵਿੱਚ ਭੇਜਣਾ ਹੈ? ਹੋਰ ਕਾਪੀਆਂ ਨੂੰ ਛੂਹਿਆ ਨਹੀਂ ਜਾਵੇਗਾ।",
+	"mediafiles.version.forGoodConfirm": "ਕੀ {label} ਬੰਦ ਕਰਕੇ {files} ਹਮੇਸ਼ਾ ਲਈ ਮਿਟਾਉਣੀਆਂ ਹਨ? ਇਹ ਵਾਪਸ ਨਹੀਂ ਹੋ ਸਕਦਾ।",
+	"mediafiles.version.filesStay": "ਨਹੀਂ ਮਿਟਾਈਆਂ: {files}।",
+	"mediafiles.version.deleteYes": "ਬੰਦ ਕਰੋ ਅਤੇ ਮਿਟਾਓ",
+	"mediafiles.version.failed": "ਇਹ ਕਾਪੀ ਬੰਦ ਨਹੀਂ ਹੋ ਸਕੀ"
 }

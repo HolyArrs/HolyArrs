@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Оригинал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Използвай оригиналното заглавие",
 	"mediafiles.ownTitle.change": "Промени",
-	"mediafiles.ownTitle.renameNote": "Файловете вече в библиотеката запазват имената си, докато не използвате {action}."
+	"mediafiles.ownTitle.renameNote": "Файловете вече в библиотеката запазват имената си, докато не използвате {action}.",
+	"mediafiles.version.keep": "Поддържане на {label} актуално",
+	"mediafiles.version.stop": "Спиране на {label}",
+	"mediafiles.version.stopDelete": "Спиране на {label} и изтриване на файловете му",
+	"mediafiles.version.stopConfirm": "Да спре ли поддържането на {label} актуално? Файловете му остават, а другите копия не се засягат.",
+	"mediafiles.version.stopYes": "Спиране",
+	"mediafiles.version.deleteConfirm": "Да се спре ли {label} и {files} да се преместят в „Наскоро изтрити“? Другите копия не се засягат.",
+	"mediafiles.version.forGoodConfirm": "Да се спре ли {label} и {files} да се изтрият завинаги? Това не може да се върне.",
+	"mediafiles.version.filesStay": "Не са изтрити: {files}.",
+	"mediafiles.version.deleteYes": "Спиране и изтриване",
+	"mediafiles.version.failed": "Това копие не можа да бъде спряно"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "મૂળ: {name}",
 	"mediafiles.ownTitle.useOriginal": "મૂળ ટાઇટલ વાપરો",
 	"mediafiles.ownTitle.change": "બદલો",
-	"mediafiles.ownTitle.renameNote": "લાઇબ્રેરી માં પહેલેથી રહેલી ફાઇલો તમે {action} વાપરો ત્યાં સુધી તેમનાં નામ રાખે છે."
+	"mediafiles.ownTitle.renameNote": "લાઇબ્રેરી માં પહેલેથી રહેલી ફાઇલો તમે {action} વાપરો ત્યાં સુધી તેમનાં નામ રાખે છે.",
+	"mediafiles.version.keep": "{label} અપ ટુ ડેટ રાખો",
+	"mediafiles.version.stop": "{label} બંધ કરો",
+	"mediafiles.version.stopDelete": "{label} બંધ કરો અને તેની ફાઇલો કાઢી નાખો",
+	"mediafiles.version.stopConfirm": "{label} ને અપ ટુ ડેટ રાખવાનું બંધ કરવું છે? તેની ફાઇલો રહેશે, અને બીજી નકલોને અડવામાં નહીં આવે.",
+	"mediafiles.version.stopYes": "બંધ કરો",
+	"mediafiles.version.deleteConfirm": "{label} બંધ કરીને {files} તાજેતરમાં કાઢી નાખેલુંમાં ખસેડવી છે? બીજી નકલોને અડવામાં નહીં આવે.",
+	"mediafiles.version.forGoodConfirm": "{label} બંધ કરીને {files} કાયમ માટે કાઢી નાખવી છે? આ પાછું કરી શકાતું નથી.",
+	"mediafiles.version.filesStay": "કાઢી નથી: {files}.",
+	"mediafiles.version.deleteYes": "બંધ કરો અને કાઢી નાખો",
+	"mediafiles.version.failed": "આ નકલ બંધ કરી શકાઈ નથી"
 }

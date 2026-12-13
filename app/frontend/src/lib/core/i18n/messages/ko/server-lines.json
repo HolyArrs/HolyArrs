@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "이름에 언어 없음, 원어({language})로 간주했지만 원하지 않음",
 	"server.mediafiles.release-names-do-not-show-audio": "릴리스 이름에 {language} 오디오 표시 없음, 가져올 때 검사한 미디어로 결정",
 	"server.mediafiles.the-name-has-no-audio-which": "이 버전에 필요한 {language} 오디오가 이름에 없음",
-	"server.downloads.left-in-to-keep-seeding-remove": "시딩을 계속하도록 {name}에 남겨 둠 (멈춘 토렌트 및 죽은 토렌트 제거 꺼짐)"
+	"server.downloads.left-in-to-keep-seeding-remove": "시딩을 계속하도록 {name}에 남겨 둠 (멈춘 토렌트 및 죽은 토렌트 제거 꺼짐)",
+	"server.library.deleted-the-files-of": "{name}의 {label} 파일을 삭제했습니다"
 }

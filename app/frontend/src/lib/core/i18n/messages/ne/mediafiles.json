@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "मूल: {name}",
 	"mediafiles.ownTitle.useOriginal": "मूल शीर्षक प्रयोग गर्नुहोस्",
 	"mediafiles.ownTitle.change": "बदल्नुहोस्",
-	"mediafiles.ownTitle.renameNote": "लाइब्रेरीमा पहिले नै भएका फाइलहरूले तपाईंले {action} प्रयोग नगरेसम्म आफ्नो नाम राख्छन्।"
+	"mediafiles.ownTitle.renameNote": "लाइब्रेरीमा पहिले नै भएका फाइलहरूले तपाईंले {action} प्रयोग नगरेसम्म आफ्नो नाम राख्छन्।",
+	"mediafiles.version.keep": "{label} अद्यावधिक राख्नुहोस्",
+	"mediafiles.version.stop": "{label} रोक्नुहोस्",
+	"mediafiles.version.stopDelete": "{label} रोकेर यसका फाइलहरू मेटाउनुहोस्",
+	"mediafiles.version.stopConfirm": "{label} अद्यावधिक राख्न रोक्ने? यसका फाइलहरू रहन्छन्, र अन्य प्रतिहरूमा असर पर्दैन।",
+	"mediafiles.version.stopYes": "रोक्नुहोस्",
+	"mediafiles.version.deleteConfirm": "{label} रोकेर {files} भर्खरै मेटिएका मा सार्ने? अन्य प्रतिहरूमा असर पर्दैन।",
+	"mediafiles.version.forGoodConfirm": "{label} रोकेर {files} सधैँका लागि मेटाउने? यो पूर्ववत गर्न सकिँदैन।",
+	"mediafiles.version.filesStay": "मेटिएन: {files}।",
+	"mediafiles.version.deleteYes": "रोक्नुहोस् र मेटाउनुहोस्",
+	"mediafiles.version.failed": "यो प्रति रोक्न सकिएन"
 }

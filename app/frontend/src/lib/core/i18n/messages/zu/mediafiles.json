@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Okokuqala: {name}",
 	"mediafiles.ownTitle.useOriginal": "Sebenzisa isihloko sokuqala",
 	"mediafiles.ownTitle.change": "Shintsha",
-	"mediafiles.ownTitle.renameNote": "Amafayela asevele eku-Ilabhulali agcina amagama awo uze usebenzise u-{action}."
+	"mediafiles.ownTitle.renameNote": "Amafayela asevele eku-Ilabhulali agcina amagama awo uze usebenzise u-{action}.",
+	"mediafiles.version.keep": "Gcina i-{label} kusesikhathini",
+	"mediafiles.version.stop": "Misa i-{label}",
+	"mediafiles.version.stopDelete": "Misa i-{label} bese usula amafayela ayo",
+	"mediafiles.version.stopConfirm": "Uyeke ukugcina i-{label} kusesikhathini? Amafayela ayo ayasala, namanye amakhophi awathintwa.",
+	"mediafiles.version.stopYes": "Misa",
+	"mediafiles.version.deleteConfirm": "Misa i-{label} bese uhambisa {files} kokuthi Okususwe muva nje? Amanye amakhophi awathintwa.",
+	"mediafiles.version.forGoodConfirm": "Misa i-{label} bese usula {files} unomphela? Awukwazi ukuhlehlisa lokhu.",
+	"mediafiles.version.filesStay": "Akusuliwe: {files}.",
+	"mediafiles.version.deleteYes": "Misa bese usula",
+	"mediafiles.version.failed": "Ayikwazanga ukumisa le khophi"
 }

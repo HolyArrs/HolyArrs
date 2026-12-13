@@ -8,7 +8,7 @@
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import { api, ApiError, message } from '../core/api.ts';
 	import { bytes, date, tone, words } from '../core/format.ts';
-	import { RelinkFolder, secondVersion } from '../mediafiles/index.ts';
+	import { RelinkFolder, secondVersion, stopItems } from '../mediafiles/index.ts';
 	import { copyActions, editionDevice, editionProblem, editionRefused, saveThenReload, showSaved } from './copy-menu.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -164,7 +164,8 @@
 			remove: { label: t('movies.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) }
 		};
 		const filledElsewhere = title.versions.some((o) => { const f = o.id !== v.id && slotOf(o)?.file; return !!f && f.State !== 'missing'; });
-		return copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]);
+		const stops = stopItems(title.id, v, { hasFiles: !!file && file.State !== 'missing' }, onchange);
+		return [...copyActions(v, file, title.versions.length > 1, filledElsewhere).map((a) => items[a]), ...stops];
 	}
 
 	const slotOf = (v: VersionView) => title.slots.find((s) => s.version_id === v.id);
@@ -207,7 +208,7 @@
 				</div>
 				<div class="tp-row-end">
 					{#if s}<span class="chip {tone(s.state)}">{serverWords(s.state_label)}</span>{/if}
-					{#if !v.main || f}
+					{#if !v.main || f || title.versions.length > 1}
 						<Menu label={t('movies.versions.actionsFor', { label: v.label })} items={copyMenu(v, f)} width={360} />
 					{/if}
 				</div>

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Оригінал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Використати оригінальну назву",
 	"mediafiles.ownTitle.change": "Змінити",
-	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}»."
+	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}».",
+	"mediafiles.version.keep": "Оновлювати {label}",
+	"mediafiles.version.stop": "Зупинити {label}",
+	"mediafiles.version.stopDelete": "Зупинити {label} і видалити його файли",
+	"mediafiles.version.stopConfirm": "Більше не оновлювати {label}? Файли залишаться, інші копії не зачіпаються.",
+	"mediafiles.version.stopYes": "Зупинити",
+	"mediafiles.version.deleteConfirm": "Зупинити {label} і перемістити {files} до «Нещодавно видалені»? Інші копії не зачіпаються.",
+	"mediafiles.version.forGoodConfirm": "Зупинити {label} і видалити {files} назавжди? Це не можна скасувати.",
+	"mediafiles.version.filesStay": "Не видалено: {files}.",
+	"mediafiles.version.deleteYes": "Зупинити й видалити",
+	"mediafiles.version.failed": "Не вдалося зупинити цю копію"
 }

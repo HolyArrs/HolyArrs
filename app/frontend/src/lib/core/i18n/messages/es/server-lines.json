@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "sin idioma en el nombre; se asume el idioma original ({language}), no deseado",
 	"server.mediafiles.release-names-do-not-show-audio": "los nombres de lanzamiento no muestran audio en {language}; el contenido inspeccionado decide al importar",
 	"server.mediafiles.the-name-has-no-audio-which": "el nombre no tiene audio en {language}, que esta Versión necesita",
-	"server.downloads.left-in-to-keep-seeding-remove": "Se deja en {name} para seguir compartiendo (Quitar torrents atascados y muertos está desactivado)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Se deja en {name} para seguir compartiendo (Quitar torrents atascados y muertos está desactivado)",
+	"server.library.deleted-the-files-of": "Se eliminaron los archivos {label} de {name}"
 }

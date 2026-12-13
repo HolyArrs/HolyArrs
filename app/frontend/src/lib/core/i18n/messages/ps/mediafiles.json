@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "اصلي: {name}",
 	"mediafiles.ownTitle.useOriginal": "اصلي سرلیک وکاروئ",
 	"mediafiles.ownTitle.change": "بدلول",
-	"mediafiles.ownTitle.renameNote": "هغه فایلونه چې دمخه په کتابتون کې دي خپل نومونه ساتي تر هغه چې {action} وکاروئ."
+	"mediafiles.ownTitle.renameNote": "هغه فایلونه چې دمخه په کتابتون کې دي خپل نومونه ساتي تر هغه چې {action} وکاروئ.",
+	"mediafiles.version.keep": "{label} تازه ساتل",
+	"mediafiles.version.stop": "{label} درول",
+	"mediafiles.version.stopDelete": "{label} درول او د هغې فایلونه ړنګول",
+	"mediafiles.version.stopConfirm": "د {label} تازه ساتل ودروئ؟ د هغې فایلونه پاتې کېږي، او نورو کاپیو ته لاس نه وړل کېږي.",
+	"mediafiles.version.stopYes": "درول",
+	"mediafiles.version.deleteConfirm": "{label} ودروئ او {files} په دې وروستیو کې ړنګ شوي ته ولېږدوئ؟ نورو کاپیو ته لاس نه وړل کېږي.",
+	"mediafiles.version.forGoodConfirm": "{label} ودروئ او {files} د تل لپاره ړنګ کړئ؟ دا بېرته نشي اړول کېدی.",
+	"mediafiles.version.filesStay": "نه دي ړنګ شوي: {files}.",
+	"mediafiles.version.deleteYes": "درول او ړنګول",
+	"mediafiles.version.failed": "دا کاپي ونه درول شوه"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "मूल: {name}",
 	"mediafiles.ownTitle.useOriginal": "मूल शीर्षक इस्तेमाल करें",
 	"mediafiles.ownTitle.change": "बदलें",
-	"mediafiles.ownTitle.renameNote": "लाइब्रेरी में पहले से मौजूद फ़ाइलों के नाम तब तक नहीं बदलते जब तक आप {action} इस्तेमाल न करें।"
+	"mediafiles.ownTitle.renameNote": "लाइब्रेरी में पहले से मौजूद फ़ाइलों के नाम तब तक नहीं बदलते जब तक आप {action} इस्तेमाल न करें।",
+	"mediafiles.version.keep": "{label} अप-टू-डेट रखें",
+	"mediafiles.version.stop": "{label} रोकें",
+	"mediafiles.version.stopDelete": "{label} रोकें और उसकी फ़ाइलें डिलीट करें",
+	"mediafiles.version.stopConfirm": "{label} को अप-टू-डेट रखना रोकें? उसकी फ़ाइलें बनी रहेंगी, और बाकी कॉपियों पर असर नहीं पड़ेगा।",
+	"mediafiles.version.stopYes": "रोकें",
+	"mediafiles.version.deleteConfirm": "{label} रोकें और {files} हाल में डिलीट किए में भेजें? बाकी कॉपियों पर असर नहीं पड़ेगा।",
+	"mediafiles.version.forGoodConfirm": "{label} रोकें और {files} हमेशा के लिए मिटाएँ? इसे वापस नहीं लाया जा सकता।",
+	"mediafiles.version.filesStay": "डिलीट नहीं हुईं: {files}।",
+	"mediafiles.version.deleteYes": "रोकें और डिलीट करें",
+	"mediafiles.version.failed": "यह कॉपी रोकी नहीं जा सकी"
 }

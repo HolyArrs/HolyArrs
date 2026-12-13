@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "intet sprog i navnet; originalsproget ({language}) antages, ikke ønsket",
 	"server.mediafiles.release-names-do-not-show-audio": "udgivelsesnavne viser ikke lyd på {language}; det undersøgte medie afgør det ved import",
 	"server.mediafiles.the-name-has-no-audio-which": "navnet har ingen lyd på {language}, som denne Version kræver",
-	"server.downloads.left-in-to-keep-seeding-remove": "Efterladt i {name} for at blive ved med at seede (Fjern hængende og døde torrents er slået fra)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Efterladt i {name} for at blive ved med at seede (Fjern hængende og døde torrents er slået fra)",
+	"server.library.deleted-the-files-of": "Slettede {label}-filerne for {name}"
 }

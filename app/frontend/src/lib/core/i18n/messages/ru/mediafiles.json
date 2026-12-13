@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Оригинал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Использовать оригинальное название",
 	"mediafiles.ownTitle.change": "Изменить",
-	"mediafiles.ownTitle.renameNote": "Файлы в библиотеке сохраняют свои имена, пока вы не используете «{action}»."
+	"mediafiles.ownTitle.renameNote": "Файлы в библиотеке сохраняют свои имена, пока вы не используете «{action}».",
+	"mediafiles.version.keep": "Держать {label} актуальным",
+	"mediafiles.version.stop": "Остановить {label}",
+	"mediafiles.version.stopDelete": "Остановить {label} и удалить его файлы",
+	"mediafiles.version.stopConfirm": "Перестать держать {label} актуальным? Файлы останутся, другие копии не затрагиваются.",
+	"mediafiles.version.stopYes": "Остановить",
+	"mediafiles.version.deleteConfirm": "Остановить {label} и переместить {files} в «Недавно удалённые»? Другие копии не затрагиваются.",
+	"mediafiles.version.forGoodConfirm": "Остановить {label} и удалить {files} навсегда? Это нельзя отменить.",
+	"mediafiles.version.filesStay": "Не удалено: {files}.",
+	"mediafiles.version.deleteYes": "Остановить и удалить",
+	"mediafiles.version.failed": "Не удалось остановить эту копию"
 }

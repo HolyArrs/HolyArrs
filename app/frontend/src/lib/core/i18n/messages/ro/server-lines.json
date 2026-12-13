@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nicio limbă în nume; s-a presupus limba originală ({language}), nedorită",
 	"server.mediafiles.release-names-do-not-show-audio": "numele lansărilor nu arată audio în {language}; fișierul verificat decide la import",
 	"server.mediafiles.the-name-has-no-audio-which": "numele nu are audio în {language}, de care are nevoie această Versiune",
-	"server.downloads.left-in-to-keep-seeding-remove": "Lăsat în {name} pentru a continua seeding-ul (Elimină torrentele blocate și moarte este dezactivat)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Lăsat în {name} pentru a continua seeding-ul (Elimină torrentele blocate și moarte este dezactivat)",
+	"server.library.deleted-the-files-of": "Fișierele {label} ale {name} au fost șterse"
 }

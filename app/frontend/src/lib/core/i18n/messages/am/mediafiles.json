@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "የመጀመሪያው፦ {name}",
 	"mediafiles.ownTitle.useOriginal": "የመጀመሪያውን ርዕስ ተጠቀም",
 	"mediafiles.ownTitle.change": "ቀይር",
-	"mediafiles.ownTitle.renameNote": "በቤተ-መጽሐፍቱ ያሉ ፋይሎች {action}ን እስኪጠቀሙ ድረስ ስማቸውን ይይዛሉ።"
+	"mediafiles.ownTitle.renameNote": "በቤተ-መጽሐፍቱ ያሉ ፋይሎች {action}ን እስኪጠቀሙ ድረስ ስማቸውን ይይዛሉ።",
+	"mediafiles.version.keep": "{label}ን ወቅታዊ አድርግ",
+	"mediafiles.version.stop": "{label}ን አቁም",
+	"mediafiles.version.stopDelete": "{label}ን አቁምና ፋይሎቹን ሰርዝ",
+	"mediafiles.version.stopConfirm": "{label}ን ወቅታዊ ማድረግ ይቁም? ፋይሎቹ ይቀራሉ፣ ሌሎች ቅጂዎችም አይነኩም።",
+	"mediafiles.version.stopYes": "አቁም",
+	"mediafiles.version.deleteConfirm": "{label} ይቁምና {files} ወደ «በቅርቡ የተሰረዙ» ይሂዱ? ሌሎች ቅጂዎች አይነኩም።",
+	"mediafiles.version.forGoodConfirm": "{label} ይቁምና {files} ለዘለቄታው ይሰረዙ? ይህን መቀልበስ አይችሉም።",
+	"mediafiles.version.filesStay": "አልተሰረዘም፦ {files}።",
+	"mediafiles.version.deleteYes": "አቁምና ሰርዝ",
+	"mediafiles.version.failed": "ይህን ቅጂ ማቆም አልተቻለም"
 }

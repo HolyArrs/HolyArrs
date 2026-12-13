@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "không có ngôn ngữ trong tên; giả định là ngôn ngữ gốc ({language}), không muốn",
 	"server.mediafiles.release-names-do-not-show-audio": "tên bản phát hành không cho thấy âm thanh {language}; tệp được kiểm tra sẽ quyết định khi nhập",
 	"server.mediafiles.the-name-has-no-audio-which": "tên không có âm thanh {language} mà Phiên bản này cần",
-	"server.downloads.left-in-to-keep-seeding-remove": "Giữ lại trong {name} để tiếp tục seed (Xóa torrent bị kẹt và chết đang tắt)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Giữ lại trong {name} để tiếp tục seed (Xóa torrent bị kẹt và chết đang tắt)",
+	"server.library.deleted-the-files-of": "Đã xóa các tệp {label} của {name}"
 }

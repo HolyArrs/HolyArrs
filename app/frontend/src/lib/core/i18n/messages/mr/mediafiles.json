@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "मूळ: {name}",
 	"mediafiles.ownTitle.useOriginal": "मूळ टायटल वापरा",
 	"mediafiles.ownTitle.change": "बदला",
-	"mediafiles.ownTitle.renameNote": "लायब्ररीतील फाइलची नावे तुम्ही {action} वापरेपर्यंत तशीच राहतात."
+	"mediafiles.ownTitle.renameNote": "लायब्ररीतील फाइलची नावे तुम्ही {action} वापरेपर्यंत तशीच राहतात.",
+	"mediafiles.version.keep": "{label} अद्ययावत ठेवा",
+	"mediafiles.version.stop": "{label} थांबवा",
+	"mediafiles.version.stopDelete": "{label} थांबवा आणि त्याच्या फाइल्स हटवा",
+	"mediafiles.version.stopConfirm": "{label} अद्ययावत ठेवणे थांबवायचे? त्याच्या फाइल्स राहतात, आणि इतर प्रतींना हात लावला जात नाही.",
+	"mediafiles.version.stopYes": "थांबवा",
+	"mediafiles.version.deleteConfirm": "{label} थांबवून {files} अलीकडे हटवलेले मध्ये हलवायच्या? इतर प्रतींना हात लावला जात नाही.",
+	"mediafiles.version.forGoodConfirm": "{label} थांबवून {files} कायमच्या हटवायच्या? हे पूर्ववत करता येणार नाही.",
+	"mediafiles.version.filesStay": "हटवल्या नाहीत: {files}.",
+	"mediafiles.version.deleteYes": "थांबवा आणि हटवा",
+	"mediafiles.version.failed": "ही प्रत थांबवता आली नाही"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Fes servir el títol original",
 	"mediafiles.ownTitle.change": "Canvia",
-	"mediafiles.ownTitle.renameNote": "Els fitxers que ja són a la biblioteca mantenen el nom fins que facis servir {action}."
+	"mediafiles.ownTitle.renameNote": "Els fitxers que ja són a la biblioteca mantenen el nom fins que facis servir {action}.",
+	"mediafiles.version.keep": "Mantén {label} al dia",
+	"mediafiles.version.stop": "Atura {label}",
+	"mediafiles.version.stopDelete": "Atura {label} i suprimeix-ne els fitxers",
+	"mediafiles.version.stopConfirm": "Vols deixar de mantenir {label} al dia? Els fitxers es queden i les altres còpies no es toquen.",
+	"mediafiles.version.stopYes": "Atura",
+	"mediafiles.version.deleteConfirm": "Vols aturar {label} i moure {files} a Suprimits recentment? Les altres còpies no es toquen.",
+	"mediafiles.version.forGoodConfirm": "Vols aturar {label} i suprimir {files} definitivament? No es pot desfer.",
+	"mediafiles.version.filesStay": "No s'ha suprimit: {files}.",
+	"mediafiles.version.deleteYes": "Atura i suprimeix",
+	"mediafiles.version.failed": "No s'ha pogut aturar aquesta còpia"
 }

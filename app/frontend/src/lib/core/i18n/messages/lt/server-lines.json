@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "pavadinime nėra kalbos; laikoma originalo kalba ({language}), nepageidaujama",
 	"server.mediafiles.release-names-do-not-show-audio": "leidimų pavadinimai nerodo garso kalba {language}; importuojant sprendžia patikrinta medija",
 	"server.mediafiles.the-name-has-no-audio-which": "pavadinime nėra garso kalba {language}, kurio reikia šiai Versijai",
-	"server.downloads.left-in-to-keep-seeding-remove": "Palikta {name}, kad būtų toliau dalijamasi (Šalinti užstrigusius ir negyvus torentus išjungta)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Palikta {name}, kad būtų toliau dalijamasi (Šalinti užstrigusius ir negyvus torentus išjungta)",
+	"server.library.deleted-the-files-of": "Ištrinti {name} {label} failai"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Originalas: {name}",
 	"mediafiles.ownTitle.useOriginal": "Naudoti originalų pavadinimą",
 	"mediafiles.ownTitle.change": "Keisti",
-	"mediafiles.ownTitle.renameNote": "Bibliotekoje esantys failai išlaiko pavadinimus, kol nepanaudosite {action}."
+	"mediafiles.ownTitle.renameNote": "Bibliotekoje esantys failai išlaiko pavadinimus, kol nepanaudosite {action}.",
+	"mediafiles.version.keep": "Laikyti {label} naujausią",
+	"mediafiles.version.stop": "Sustabdyti {label}",
+	"mediafiles.version.stopDelete": "Sustabdyti {label} ir ištrinti jo failus",
+	"mediafiles.version.stopConfirm": "Nebelaikyti {label} naujausio? Failai lieka, kitos kopijos neliečiamos.",
+	"mediafiles.version.stopYes": "Sustabdyti",
+	"mediafiles.version.deleteConfirm": "Sustabdyti {label} ir perkelti {files} į Neseniai ištrinta? Kitos kopijos neliečiamos.",
+	"mediafiles.version.forGoodConfirm": "Sustabdyti {label} ir ištrinti {files} visam laikui? To atšaukti negalima.",
+	"mediafiles.version.filesStay": "Neištrinta: {files}.",
+	"mediafiles.version.deleteYes": "Sustabdyti ir ištrinti",
+	"mediafiles.version.failed": "Nepavyko sustabdyti šios kopijos"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Folosește titlul original",
 	"mediafiles.ownTitle.change": "Schimbă",
-	"mediafiles.ownTitle.renameNote": "Fișierele aflate deja în bibliotecă își păstrează numele până folosești {action}."
+	"mediafiles.ownTitle.renameNote": "Fișierele aflate deja în bibliotecă își păstrează numele până folosești {action}.",
+	"mediafiles.version.keep": "Ține {label} la zi",
+	"mediafiles.version.stop": "Oprește {label}",
+	"mediafiles.version.stopDelete": "Oprește {label} și șterge-i fișierele",
+	"mediafiles.version.stopConfirm": "Nu mai ții {label} la zi? Fișierele rămân, iar celelalte copii nu sunt atinse.",
+	"mediafiles.version.stopYes": "Oprește",
+	"mediafiles.version.deleteConfirm": "Oprești {label} și muți {files} în Șterse recent? Celelalte copii nu sunt atinse.",
+	"mediafiles.version.forGoodConfirm": "Oprești {label} și ștergi definitiv {files}? Nu se poate anula.",
+	"mediafiles.version.filesStay": "Neșterse: {files}.",
+	"mediafiles.version.deleteYes": "Oprește și șterge",
+	"mediafiles.version.failed": "Nu s-a putut opri această copie"
 }

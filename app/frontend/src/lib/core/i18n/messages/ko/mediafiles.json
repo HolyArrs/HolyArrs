@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "원제: {name}",
 	"mediafiles.ownTitle.useOriginal": "원래 제목 사용",
 	"mediafiles.ownTitle.change": "변경",
-	"mediafiles.ownTitle.renameNote": "라이브러리에 있는 파일 이름은 {action}을(를) 사용할 때까지 그대로입니다."
+	"mediafiles.ownTitle.renameNote": "라이브러리에 있는 파일 이름은 {action}을(를) 사용할 때까지 그대로입니다.",
+	"mediafiles.version.keep": "{label} 최신 상태 유지",
+	"mediafiles.version.stop": "{label} 중지",
+	"mediafiles.version.stopDelete": "{label} 중지 및 파일 삭제",
+	"mediafiles.version.stopConfirm": "{label}의 최신 상태 유지를 중지할까요? 파일은 그대로 남고 다른 사본에는 영향이 없습니다.",
+	"mediafiles.version.stopYes": "중지",
+	"mediafiles.version.deleteConfirm": "{label}을(를) 중지하고 {files}을(를) 최근 삭제됨으로 옮길까요? 다른 사본에는 영향이 없습니다.",
+	"mediafiles.version.forGoodConfirm": "{label}을(를) 중지하고 {files}을(를) 영구 삭제할까요? 되돌릴 수 없습니다.",
+	"mediafiles.version.filesStay": "삭제되지 않음: {files}.",
+	"mediafiles.version.deleteYes": "중지 및 삭제",
+	"mediafiles.version.failed": "이 사본을 중지하지 못했습니다"
 }

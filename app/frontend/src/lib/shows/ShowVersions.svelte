@@ -6,7 +6,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import { shortFolder } from '#lib/ui/TitleHero.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { RelinkFolder, secondVersion } from '../mediafiles/index.ts';
+	import { RelinkFolder, secondVersion, stopItems } from '../mediafiles/index.ts';
 	import { api, message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -173,7 +173,7 @@
 					<details class="xs muted"><summary>{t('shows.versions.details')}</summary><span class="mono path">{v.folder_path}</span></details>
 					<div class="row">
 						<Button variant="plain" onclick={() => openEdit(v)} aria-label={t('shows.versions.changeThe', { label: v.label })}>{t('shows.versions.change')}</Button>
-						<Menu label={t('shows.versions.actionsFor', { label: v.label })} items={[{ label: t('mediafiles.copy.relink'), icon: 'folder', onselect: () => relinker?.open(v) }, ...(v.main ? [] : [{ label: t('shows.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) }])] as MenuItem[]} width={260} align="start" />
+						<Menu label={t('shows.versions.actionsFor', { label: v.label })} items={[{ label: t('mediafiles.copy.relink'), icon: 'folder', onselect: () => relinker?.open(v) }, ...stopItems(title.id, v, { show: true, hasFiles: true }, onchange), ...(v.main ? [] : [{ label: t('shows.versions.remove', { label: v.label }), icon: 'trash', destructive: true, onselect: () => remove(v) }])] as MenuItem[]} width={260} align="start" />
 					</div>
 				{/if}
 			</li>

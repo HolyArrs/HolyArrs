@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Origineel: {name}",
 	"mediafiles.ownTitle.useOriginal": "Originele titel gebruiken",
 	"mediafiles.ownTitle.change": "Wijzigen",
-	"mediafiles.ownTitle.renameNote": "Bestanden die al in de bibliotheek staan houden hun naam tot je {action} gebruikt."
+	"mediafiles.ownTitle.renameNote": "Bestanden die al in de bibliotheek staan houden hun naam tot je {action} gebruikt.",
+	"mediafiles.version.keep": "{label} actueel houden",
+	"mediafiles.version.stop": "{label} stoppen",
+	"mediafiles.version.stopDelete": "{label} stoppen en de bestanden verwijderen",
+	"mediafiles.version.stopConfirm": "{label} niet meer actueel houden? De bestanden blijven staan en andere kopieën blijven ongemoeid.",
+	"mediafiles.version.stopYes": "Stoppen",
+	"mediafiles.version.deleteConfirm": "{label} stoppen en {files} naar Onlangs verwijderd verplaatsen? Andere kopieën blijven ongemoeid.",
+	"mediafiles.version.forGoodConfirm": "{label} stoppen en {files} definitief verwijderen? Dit kun je niet ongedaan maken.",
+	"mediafiles.version.filesStay": "Niet verwijderd: {files}.",
+	"mediafiles.version.deleteYes": "Stoppen en verwijderen",
+	"mediafiles.version.failed": "Kan deze kopie niet stoppen"
 }

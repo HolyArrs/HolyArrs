@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Αρχικός: {name}",
 	"mediafiles.ownTitle.useOriginal": "Χρήση του αρχικού τίτλου",
 	"mediafiles.ownTitle.change": "Αλλαγή",
-	"mediafiles.ownTitle.renameNote": "Τα αρχεία που είναι ήδη στη βιβλιοθήκη κρατούν τα ονόματά τους μέχρι να χρησιμοποιήσετε {action}."
+	"mediafiles.ownTitle.renameNote": "Τα αρχεία που είναι ήδη στη βιβλιοθήκη κρατούν τα ονόματά τους μέχρι να χρησιμοποιήσετε {action}.",
+	"mediafiles.version.keep": "Διατήρηση του {label} ενημερωμένου",
+	"mediafiles.version.stop": "Διακοπή {label}",
+	"mediafiles.version.stopDelete": "Διακοπή {label} και διαγραφή των αρχείων του",
+	"mediafiles.version.stopConfirm": "Διακοπή ενημέρωσης του {label}; Τα αρχεία του μένουν και τα άλλα αντίγραφα δεν επηρεάζονται.",
+	"mediafiles.version.stopYes": "Διακοπή",
+	"mediafiles.version.deleteConfirm": "Διακοπή {label} και μεταφορά {files} στα Πρόσφατα διαγραμμένα; Τα άλλα αντίγραφα δεν επηρεάζονται.",
+	"mediafiles.version.forGoodConfirm": "Διακοπή {label} και οριστική διαγραφή {files}; Δεν αναιρείται.",
+	"mediafiles.version.filesStay": "Δεν διαγράφηκαν: {files}.",
+	"mediafiles.version.deleteYes": "Διακοπή και διαγραφή",
+	"mediafiles.version.failed": "Δεν ήταν δυνατή η διακοπή αυτού του αντιγράφου"
 }

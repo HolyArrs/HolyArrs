@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Оригинал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Користи го оригиналниот наслов",
 	"mediafiles.ownTitle.change": "Промени",
-	"mediafiles.ownTitle.renameNote": "Датотеките што се веќе во Библиотеката ги задржуваат имињата додека не користите {action}."
+	"mediafiles.ownTitle.renameNote": "Датотеките што се веќе во Библиотеката ги задржуваат имињата додека не користите {action}.",
+	"mediafiles.version.keep": "Ажурирај {label}",
+	"mediafiles.version.stop": "Запри {label}",
+	"mediafiles.version.stopDelete": "Запри {label} и избриши ги неговите датотеки",
+	"mediafiles.version.stopConfirm": "Да престане ажурирањето на {label}? Датотеките остануваат, а другите копии не се допираат.",
+	"mediafiles.version.stopYes": "Запри",
+	"mediafiles.version.deleteConfirm": "Да се запре {label} и {files} да се преместат во Неодамна избришани? Другите копии не се допираат.",
+	"mediafiles.version.forGoodConfirm": "Да се запре {label} и {files} да се избришат засекогаш? Ова не може да се врати.",
+	"mediafiles.version.filesStay": "Не е избришано: {files}.",
+	"mediafiles.version.deleteYes": "Запри и избриши",
+	"mediafiles.version.failed": "Оваа копија не можеше да се запре"
 }

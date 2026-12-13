@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "原標題：{name}",
 	"mediafiles.ownTitle.useOriginal": "使用原標題",
 	"mediafiles.ownTitle.change": "變更",
-	"mediafiles.ownTitle.renameNote": "媒體庫中已有的檔案會保留原名，直到你使用{action}。"
+	"mediafiles.ownTitle.renameNote": "媒體庫中已有的檔案會保留原名，直到你使用{action}。",
+	"mediafiles.version.keep": "持續追蹤 {label}",
+	"mediafiles.version.stop": "停止 {label}",
+	"mediafiles.version.stopDelete": "停止 {label} 並刪除其檔案",
+	"mediafiles.version.stopConfirm": "停止持續追蹤 {label}?檔案會保留,其他副本不受影響。",
+	"mediafiles.version.stopYes": "停止",
+	"mediafiles.version.deleteConfirm": "停止 {label} 並將 {files} 移到最近刪除?其他副本不受影響。",
+	"mediafiles.version.forGoodConfirm": "停止 {label} 並永久刪除 {files}?此動作無法復原。",
+	"mediafiles.version.filesStay": "未刪除:{files}。",
+	"mediafiles.version.deleteYes": "停止並刪除",
+	"mediafiles.version.failed": "無法停止此副本"
 }

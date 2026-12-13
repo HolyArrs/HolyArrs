@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Asl nomi: {name}",
 	"mediafiles.ownTitle.useOriginal": "Asl nomdan foydalanish",
 	"mediafiles.ownTitle.change": "O'zgartirish",
-	"mediafiles.ownTitle.renameNote": "Kutubxonadagi fayllar siz {action} dan foydalanmaguningizcha nomlarini saqlaydi."
+	"mediafiles.ownTitle.renameNote": "Kutubxonadagi fayllar siz {action} dan foydalanmaguningizcha nomlarini saqlaydi.",
+	"mediafiles.version.keep": "{label} ni yangilab borish",
+	"mediafiles.version.stop": "{label} ni to‘xtatish",
+	"mediafiles.version.stopDelete": "{label} ni to‘xtatish va fayllarini o‘chirish",
+	"mediafiles.version.stopConfirm": "{label} yangilab borish to‘xtatilsinmi? Fayllari qoladi, boshqa nusxalarga tegilmaydi.",
+	"mediafiles.version.stopYes": "To‘xtatish",
+	"mediafiles.version.deleteConfirm": "{label} to‘xtatilib, {files} Yaqinda o'chirilganga ko‘chirilsinmi? Boshqa nusxalarga tegilmaydi.",
+	"mediafiles.version.forGoodConfirm": "{label} to‘xtatilib, {files} butunlay o‘chirilsinmi? Buni bekor qilib bo‘lmaydi.",
+	"mediafiles.version.filesStay": "O‘chirilmadi: {files}.",
+	"mediafiles.version.deleteYes": "To‘xtatish va o‘chirish",
+	"mediafiles.version.failed": "Bu nusxani to‘xtatib bo‘lmadi"
 }

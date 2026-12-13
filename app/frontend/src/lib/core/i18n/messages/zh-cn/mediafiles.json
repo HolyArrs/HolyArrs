@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "原标题：{name}",
 	"mediafiles.ownTitle.useOriginal": "使用原标题",
 	"mediafiles.ownTitle.change": "更改",
-	"mediafiles.ownTitle.renameNote": "媒体库中已有的文件会保留原名，直到你使用{action}。"
+	"mediafiles.ownTitle.renameNote": "媒体库中已有的文件会保留原名，直到你使用{action}。",
+	"mediafiles.version.keep": "持续追踪 {label}",
+	"mediafiles.version.stop": "停止 {label}",
+	"mediafiles.version.stopDelete": "停止 {label} 并删除其文件",
+	"mediafiles.version.stopConfirm": "停止持续追踪 {label}?文件会保留,其他副本不受影响。",
+	"mediafiles.version.stopYes": "停止",
+	"mediafiles.version.deleteConfirm": "停止 {label} 并将 {files} 移到最近删除?其他副本不受影响。",
+	"mediafiles.version.forGoodConfirm": "停止 {label} 并永久删除 {files}?此操作无法撤销。",
+	"mediafiles.version.filesStay": "未删除:{files}。",
+	"mediafiles.version.deleteYes": "停止并删除",
+	"mediafiles.version.failed": "无法停止此副本"
 }

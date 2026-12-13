@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "元のタイトル: {name}",
 	"mediafiles.ownTitle.useOriginal": "元のタイトルを使う",
 	"mediafiles.ownTitle.change": "変更",
-	"mediafiles.ownTitle.renameNote": "ライブラリにあるファイルの名前は、{action} を使うまで変わりません。"
+	"mediafiles.ownTitle.renameNote": "ライブラリにあるファイルの名前は、{action} を使うまで変わりません。",
+	"mediafiles.version.keep": "{label} を最新に保つ",
+	"mediafiles.version.stop": "{label} を停止",
+	"mediafiles.version.stopDelete": "{label} を停止してファイルを削除",
+	"mediafiles.version.stopConfirm": "{label} を最新に保つのをやめますか?ファイルは残り、ほかのコピーには影響しません。",
+	"mediafiles.version.stopYes": "停止",
+	"mediafiles.version.deleteConfirm": "{label} を停止して {files} を最近削除したものに移動しますか?ほかのコピーには影響しません。",
+	"mediafiles.version.forGoodConfirm": "{label} を停止して {files} を完全に削除しますか?元に戻せません。",
+	"mediafiles.version.filesStay": "削除されませんでした: {files}。",
+	"mediafiles.version.deleteYes": "停止して削除",
+	"mediafiles.version.failed": "このコピーを停止できませんでした"
 }

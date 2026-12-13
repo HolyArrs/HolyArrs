@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "geen taal in de naam; originele taal ({language}) aangenomen, niet gewenst",
 	"server.mediafiles.release-names-do-not-show-audio": "releasenamen tonen geen audio in het {language}; de gecontroleerde media beslissen bij import",
 	"server.mediafiles.the-name-has-no-audio-which": "de naam heeft geen audio in het {language}, die deze variant nodig heeft",
-	"server.downloads.left-in-to-keep-seeding-remove": "In {name} gelaten om te blijven seeden (Vastgelopen en dode torrents verwijderen staat uit)"
+	"server.downloads.left-in-to-keep-seeding-remove": "In {name} gelaten om te blijven seeden (Vastgelopen en dode torrents verwijderen staat uit)",
+	"server.library.deleted-the-files-of": "De {label}-bestanden van {name} verwijderd"
 }

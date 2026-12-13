@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "မူရင်း: {name}",
 	"mediafiles.ownTitle.useOriginal": "မူရင်းခေါင်းစဉ်ကို သုံးရန်",
 	"mediafiles.ownTitle.change": "ပြောင်းရန်",
-	"mediafiles.ownTitle.renameNote": "Library ထဲရှိပြီးသား ဖိုင်များသည် {action} ကို သင်သုံးသည်အထိ ၎င်းတို့အမည်ကို ထားမည်။"
+	"mediafiles.ownTitle.renameNote": "Library ထဲရှိပြီးသား ဖိုင်များသည် {action} ကို သင်သုံးသည်အထိ ၎င်းတို့အမည်ကို ထားမည်။",
+	"mediafiles.version.keep": "{label} ကို နောက်ဆုံးအခြေအနေ ထိန်းရန်",
+	"mediafiles.version.stop": "{label} ကို ရပ်ရန်",
+	"mediafiles.version.stopDelete": "{label} ကို ရပ်ပြီး ၎င်း၏ ဖိုင်များကို ဖျက်ရန်",
+	"mediafiles.version.stopConfirm": "{label} ကို နောက်ဆုံးအခြေအနေ ထိန်းခြင်း ရပ်မလား? ဖိုင်များ ကျန်ရှိနေမည်ဖြစ်ပြီး အခြားမိတ္တူများကို မထိပါ။",
+	"mediafiles.version.stopYes": "ရပ်ရန်",
+	"mediafiles.version.deleteConfirm": "{label} ကို ရပ်ပြီး {files} ကို မကြာသေးမီက ဖျက်ထားသည် သို့ ရွှေ့မလား? အခြားမိတ္တူများကို မထိပါ။",
+	"mediafiles.version.forGoodConfirm": "{label} ကို ရပ်ပြီး {files} ကို အပြီးဖျက်မလား? ပြန်မဖျက်နိုင်ပါ။",
+	"mediafiles.version.filesStay": "မဖျက်ရသေးပါ: {files}။",
+	"mediafiles.version.deleteYes": "ရပ်ပြီး ဖျက်ရန်",
+	"mediafiles.version.failed": "ဤမိတ္တူကို ရပ်၍ မရပါ"
 }

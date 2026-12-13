@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "لا لغة في الاسم؛ افتُرضت اللغة الأصلية ({language})، وهي غير مطلوبة",
 	"server.mediafiles.release-names-do-not-show-audio": "أسماء الإصدارات لا تُظهر صوت {language}؛ تحسم الوسائط المفحوصة الأمر عند الاستيراد",
 	"server.mediafiles.the-name-has-no-audio-which": "الاسم لا يتضمن صوت {language} الذي تحتاجه هذه النسخة",
-	"server.downloads.left-in-to-keep-seeding-remove": "تُرك في {name} لمواصلة البذر (إزالة التورنتات المتوقفة والميتة معطّل)"
+	"server.downloads.left-in-to-keep-seeding-remove": "تُرك في {name} لمواصلة البذر (إزالة التورنتات المتوقفة والميتة معطّل)",
+	"server.library.deleted-the-files-of": "حُذفت ملفات {label} الخاصة بـ {name}"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Özgün: {name}",
 	"mediafiles.ownTitle.useOriginal": "Özgün başlığı kullan",
 	"mediafiles.ownTitle.change": "Değiştir",
-	"mediafiles.ownTitle.renameNote": "Kitaplıkta zaten olan dosyalar, {action} kullanana kadar adlarını korur."
+	"mediafiles.ownTitle.renameNote": "Kitaplıkta zaten olan dosyalar, {action} kullanana kadar adlarını korur.",
+	"mediafiles.version.keep": "{label} güncel tut",
+	"mediafiles.version.stop": "{label} durdur",
+	"mediafiles.version.stopDelete": "{label} durdur ve dosyalarını sil",
+	"mediafiles.version.stopConfirm": "{label} artık güncel tutulmasın mı? Dosyaları kalır, diğer kopyalara dokunulmaz.",
+	"mediafiles.version.stopYes": "Durdur",
+	"mediafiles.version.deleteConfirm": "{label} durdurulup {files} Yakında silinenler bölümüne taşınsın mı? Diğer kopyalara dokunulmaz.",
+	"mediafiles.version.forGoodConfirm": "{label} durdurulup {files} kalıcı olarak silinsin mi? Geri alınamaz.",
+	"mediafiles.version.filesStay": "Silinmedi: {files}.",
+	"mediafiles.version.deleteYes": "Durdur ve sil",
+	"mediafiles.version.failed": "Bu kopya durdurulamadı"
 }

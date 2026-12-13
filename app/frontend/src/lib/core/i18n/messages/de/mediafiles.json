@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Originaltitel verwenden",
 	"mediafiles.ownTitle.change": "Ändern",
-	"mediafiles.ownTitle.renameNote": "Dateien in der Bibliothek behalten ihre Namen, bis du {action} nutzt."
+	"mediafiles.ownTitle.renameNote": "Dateien in der Bibliothek behalten ihre Namen, bis du {action} nutzt.",
+	"mediafiles.version.keep": "{label} aktuell halten",
+	"mediafiles.version.stop": "{label} beenden",
+	"mediafiles.version.stopDelete": "{label} beenden und Dateien löschen",
+	"mediafiles.version.stopConfirm": "{label} nicht mehr aktuell halten? Die Dateien bleiben, andere Kopien sind nicht betroffen.",
+	"mediafiles.version.stopYes": "Beenden",
+	"mediafiles.version.deleteConfirm": "{label} beenden und {files} nach „Kürzlich gelöscht“ verschieben? Andere Kopien sind nicht betroffen.",
+	"mediafiles.version.forGoodConfirm": "{label} beenden und {files} endgültig löschen? Das lässt sich nicht rückgängig machen.",
+	"mediafiles.version.filesStay": "Nicht gelöscht: {files}.",
+	"mediafiles.version.deleteYes": "Beenden und löschen",
+	"mediafiles.version.failed": "Diese Kopie konnte nicht beendet werden"
 }

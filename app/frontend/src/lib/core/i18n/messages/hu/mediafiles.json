@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Eredeti: {name}",
 	"mediafiles.ownTitle.useOriginal": "Az eredeti cím használata",
 	"mediafiles.ownTitle.change": "Módosítás",
-	"mediafiles.ownTitle.renameNote": "A könyvtárban lévő fájlok megtartják a nevüket, amíg nem használod ezt: {action}."
+	"mediafiles.ownTitle.renameNote": "A könyvtárban lévő fájlok megtartják a nevüket, amíg nem használod ezt: {action}.",
+	"mediafiles.version.keep": "{label} naprakészen tartása",
+	"mediafiles.version.stop": "{label} leállítása",
+	"mediafiles.version.stopDelete": "{label} leállítása és fájljainak törlése",
+	"mediafiles.version.stopConfirm": "Leállítod a(z) {label} naprakészen tartását? A fájljai megmaradnak, a többi példány érintetlen marad.",
+	"mediafiles.version.stopYes": "Leállítás",
+	"mediafiles.version.deleteConfirm": "Leállítod a(z) {label} példányt, és a Nemrég törölt közé helyezed ezt: {files}? A többi példány érintetlen marad.",
+	"mediafiles.version.forGoodConfirm": "Leállítod a(z) {label} példányt, és végleg törlöd ezt: {files}? Nem vonható vissza.",
+	"mediafiles.version.filesStay": "Nincs törölve: {files}.",
+	"mediafiles.version.deleteYes": "Leállítás és törlés",
+	"mediafiles.version.failed": "Nem sikerült leállítani ezt a példányt"
 }

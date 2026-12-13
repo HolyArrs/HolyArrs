@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "மூலம்: {name}",
 	"mediafiles.ownTitle.useOriginal": "மூலத் தலைப்பைப் பயன்படுத்து",
 	"mediafiles.ownTitle.change": "மாற்று",
-	"mediafiles.ownTitle.renameNote": "நூலகத்தில் உள்ள கோப்புகள் நீங்கள் {action} பயன்படுத்தும் வரை தங்கள் பெயரை வைத்திருக்கும்."
+	"mediafiles.ownTitle.renameNote": "நூலகத்தில் உள்ள கோப்புகள் நீங்கள் {action} பயன்படுத்தும் வரை தங்கள் பெயரை வைத்திருக்கும்.",
+	"mediafiles.version.keep": "{label} ஐப் புதுப்பித்தபடி வை",
+	"mediafiles.version.stop": "{label} ஐ நிறுத்து",
+	"mediafiles.version.stopDelete": "{label} ஐ நிறுத்தி அதன் கோப்புகளை நீக்கு",
+	"mediafiles.version.stopConfirm": "{label} ஐப் புதுப்பிப்பதை நிறுத்தவா? அதன் கோப்புகள் இருக்கும், மற்ற நகல்கள் மாறாது.",
+	"mediafiles.version.stopYes": "நிறுத்து",
+	"mediafiles.version.deleteConfirm": "{label} ஐ நிறுத்தி {files} ஐ சமீபத்தில் நீக்கியவை க்கு நகர்த்தவா? மற்ற நகல்கள் மாறாது.",
+	"mediafiles.version.forGoodConfirm": "{label} ஐ நிறுத்தி {files} ஐ நிரந்தரமாக நீக்கவா? இதை மீட்க முடியாது.",
+	"mediafiles.version.filesStay": "நீக்கப்படவில்லை: {files}.",
+	"mediafiles.version.deleteYes": "நிறுத்தி நீக்கு",
+	"mediafiles.version.failed": "இந்த நகலை நிறுத்த முடியவில்லை"
 }

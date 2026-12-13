@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Gwreiddiol: {name}",
 	"mediafiles.ownTitle.useOriginal": "Defnyddio'r teitl gwreiddiol",
 	"mediafiles.ownTitle.change": "Newid",
-	"mediafiles.ownTitle.renameNote": "Mae ffeiliau sydd eisoes yn y Llyfrgell yn cadw eu henwau nes i chi ddefnyddio {action}."
+	"mediafiles.ownTitle.renameNote": "Mae ffeiliau sydd eisoes yn y Llyfrgell yn cadw eu henwau nes i chi ddefnyddio {action}.",
+	"mediafiles.version.keep": "Cadw {label} yn gyfredol",
+	"mediafiles.version.stop": "Stopio {label}",
+	"mediafiles.version.stopDelete": "Stopio {label} a dileu ei ffeiliau",
+	"mediafiles.version.stopConfirm": "Stopio cadw {label} yn gyfredol? Mae'r ffeiliau'n aros, ac ni chyffyrddir â chopïau eraill.",
+	"mediafiles.version.stopYes": "Stopio",
+	"mediafiles.version.deleteConfirm": "Stopio {label} a symud {files} i Wedi'u dileu'n ddiweddar? Ni chyffyrddir â chopïau eraill.",
+	"mediafiles.version.forGoodConfirm": "Stopio {label} a dileu {files} am byth? Ni allwch ddadwneud hyn.",
+	"mediafiles.version.filesStay": "Heb eu dileu: {files}.",
+	"mediafiles.version.deleteYes": "Stopio a dileu",
+	"mediafiles.version.failed": "Methu stopio'r copi hwn"
 }

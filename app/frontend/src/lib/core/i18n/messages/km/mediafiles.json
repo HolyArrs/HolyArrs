@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "ដើម៖ {name}",
 	"mediafiles.ownTitle.useOriginal": "ប្រើចំណងជើងដើម",
 	"mediafiles.ownTitle.change": "ប្ដូរ",
-	"mediafiles.ownTitle.renameNote": "ឯកសារដែលនៅក្នុងបណ្ណាល័យរួចរក្សាឈ្មោះរបស់វា រហូតដល់អ្នកប្រើ {action}។"
+	"mediafiles.ownTitle.renameNote": "ឯកសារដែលនៅក្នុងបណ្ណាល័យរួចរក្សាឈ្មោះរបស់វា រហូតដល់អ្នកប្រើ {action}។",
+	"mediafiles.version.keep": "ធ្វើបច្ចុប្បន្នភាព {label}",
+	"mediafiles.version.stop": "បញ្ឈប់ {label}",
+	"mediafiles.version.stopDelete": "បញ្ឈប់ {label} ហើយលុបឯកសាររបស់វា",
+	"mediafiles.version.stopConfirm": "ឈប់ធ្វើបច្ចុប្បន្នភាព {label}? ឯកសាររបស់វានៅដដែល ហើយច្បាប់ចម្លងផ្សេងទៀតមិនត្រូវបានប៉ះពាល់ទេ។",
+	"mediafiles.version.stopYes": "បញ្ឈប់",
+	"mediafiles.version.deleteConfirm": "បញ្ឈប់ {label} ហើយផ្លាស់ទី {files} ទៅ បានលុបថ្មីៗ? ច្បាប់ចម្លងផ្សេងទៀតមិនត្រូវបានប៉ះពាល់ទេ។",
+	"mediafiles.version.forGoodConfirm": "បញ្ឈប់ {label} ហើយលុប {files} ជាអចិន្ត្រៃយ៍? អ្នកមិនអាចមិនធ្វើវិញបានទេ។",
+	"mediafiles.version.filesStay": "មិនបានលុប៖ {files}។",
+	"mediafiles.version.deleteYes": "បញ្ឈប់ និងលុប",
+	"mediafiles.version.failed": "មិនអាចបញ្ឈប់ច្បាប់ចម្លងនេះបានទេ"
 }

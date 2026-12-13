@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "زبانی در نام نیست؛ زبان اصلی ({language}) فرض شد که مطلوب نیست",
 	"server.mediafiles.release-names-do-not-show-audio": "نام‌های انتشار صدای {language} را نشان نمی‌دهند؛ رسانهٔ بررسی‌شده هنگام وارد کردن تصمیم می‌گیرد",
 	"server.mediafiles.the-name-has-no-audio-which": "نام صدای {language} را که این نسخه لازم دارد ندارد",
-	"server.downloads.left-in-to-keep-seeding-remove": "برای ادامهٔ سید در {name} ماند (حذف تورنت‌های متوقف و مرده خاموش است)"
+	"server.downloads.left-in-to-keep-seeding-remove": "برای ادامهٔ سید در {name} ماند (حذف تورنت‌های متوقف و مرده خاموش است)",
+	"server.library.deleted-the-files-of": "فایل‌های {label} مربوط به {name} حذف شد"
 }

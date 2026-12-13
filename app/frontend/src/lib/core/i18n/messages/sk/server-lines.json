@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "v názve nie je jazyk; predpokladá sa pôvodný jazyk ({language}), ktorý nie je želaný",
 	"server.mediafiles.release-names-do-not-show-audio": "názvy vydaní neukazujú zvuk v jazyku {language}; pri importe rozhodne kontrola médií",
 	"server.mediafiles.the-name-has-no-audio-which": "názov nemá zvuk v jazyku {language}, ktorý táto Verzia potrebuje",
-	"server.downloads.left-in-to-keep-seeding-remove": "Ponechané v {name} kvôli ďalšiemu seedovaniu (Odstrániť zaseknuté a mŕtve torrenty je vypnuté)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Ponechané v {name} kvôli ďalšiemu seedovaniu (Odstrániť zaseknuté a mŕtve torrenty je vypnuté)",
+	"server.library.deleted-the-files-of": "Zmazané súbory {label} titulu {name}"
 }

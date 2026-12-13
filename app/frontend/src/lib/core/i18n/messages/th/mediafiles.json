@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "ต้นฉบับ: {name}",
 	"mediafiles.ownTitle.useOriginal": "ใช้ชื่อต้นฉบับ",
 	"mediafiles.ownTitle.change": "เปลี่ยน",
-	"mediafiles.ownTitle.renameNote": "ไฟล์ที่อยู่ในคลังแล้วจะใช้ชื่อเดิมจนกว่าคุณจะใช้ {action}"
+	"mediafiles.ownTitle.renameNote": "ไฟล์ที่อยู่ในคลังแล้วจะใช้ชื่อเดิมจนกว่าคุณจะใช้ {action}",
+	"mediafiles.version.keep": "อัปเดต {label} ให้ทันสมัย",
+	"mediafiles.version.stop": "หยุด {label}",
+	"mediafiles.version.stopDelete": "หยุด {label} และลบไฟล์",
+	"mediafiles.version.stopConfirm": "หยุดอัปเดต {label} หรือไม่ ไฟล์จะยังอยู่ และสำเนาอื่นจะไม่ถูกแตะต้อง",
+	"mediafiles.version.stopYes": "หยุด",
+	"mediafiles.version.deleteConfirm": "หยุด {label} และย้าย {files} ไปที่ ลบล่าสุด หรือไม่ สำเนาอื่นจะไม่ถูกแตะต้อง",
+	"mediafiles.version.forGoodConfirm": "หยุด {label} และลบ {files} ถาวรหรือไม่ จะกู้คืนไม่ได้",
+	"mediafiles.version.filesStay": "ไม่ได้ลบ: {files}",
+	"mediafiles.version.deleteYes": "หยุดและลบ",
+	"mediafiles.version.failed": "หยุดสำเนานี้ไม่ได้"
 }

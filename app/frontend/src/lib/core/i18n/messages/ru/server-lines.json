@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "в названии нет языка; принят язык оригинала ({language}), он не нужен",
 	"server.mediafiles.release-names-do-not-show-audio": "названия релизов не показывают звук на языке {language}; при импорте решает проверка файла",
 	"server.mediafiles.the-name-has-no-audio-which": "в названии нет звука на языке {language}, который нужен этому варианту",
-	"server.downloads.left-in-to-keep-seeding-remove": "Оставлено в {name} для продолжения раздачи (Удалять зависшие и мёртвые торренты выключено)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Оставлено в {name} для продолжения раздачи (Удалять зависшие и мёртвые торренты выключено)",
+	"server.library.deleted-the-files-of": "Удалены файлы {label} для {name}"
 }

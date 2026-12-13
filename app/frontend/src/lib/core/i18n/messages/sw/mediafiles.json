@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Asili: {name}",
 	"mediafiles.ownTitle.useOriginal": "Tumia kichwa asili",
 	"mediafiles.ownTitle.change": "Badilisha",
-	"mediafiles.ownTitle.renameNote": "Faili zilizo tayari kwenye Maktaba zinabaki na majina yao hadi utumie {action}."
+	"mediafiles.ownTitle.renameNote": "Faili zilizo tayari kwenye Maktaba zinabaki na majina yao hadi utumie {action}.",
+	"mediafiles.version.keep": "Sasisha {label}",
+	"mediafiles.version.stop": "Simamisha {label}",
+	"mediafiles.version.stopDelete": "Simamisha {label} na ufute faili zake",
+	"mediafiles.version.stopConfirm": "Acha kusasisha {label}? Faili zake zinabaki, na nakala nyingine haziguswi.",
+	"mediafiles.version.stopYes": "Simamisha",
+	"mediafiles.version.deleteConfirm": "Simamisha {label} na uhamishe {files} kwenda Zilizofutwa karibuni? Nakala nyingine haziguswi.",
+	"mediafiles.version.forGoodConfirm": "Simamisha {label} na ufute {files} kabisa? Huwezi kutendua hili.",
+	"mediafiles.version.filesStay": "Hazijafutwa: {files}.",
+	"mediafiles.version.deleteYes": "Simamisha na ufute",
+	"mediafiles.version.failed": "Imeshindwa kusimamisha nakala hii"
 }

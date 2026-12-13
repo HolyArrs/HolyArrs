@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Эх: {name}",
 	"mediafiles.ownTitle.useOriginal": "Эх гарчгийг ашиглах",
 	"mediafiles.ownTitle.change": "Өөрчлөх",
-	"mediafiles.ownTitle.renameNote": "Сан-д байгаа файлууд {action}-г ашиглах хүртэл нэрээ хадгална."
+	"mediafiles.ownTitle.renameNote": "Сан-д байгаа файлууд {action}-г ашиглах хүртэл нэрээ хадгална.",
+	"mediafiles.version.keep": "{label}-г шинэчилж байх",
+	"mediafiles.version.stop": "{label}-г зогсоох",
+	"mediafiles.version.stopDelete": "{label}-г зогсоож, файлуудыг нь устгах",
+	"mediafiles.version.stopConfirm": "{label}-г шинэчлэхээ зогсоох уу? Файлууд нь үлдэнэ, бусад хуулбарт хүрэхгүй.",
+	"mediafiles.version.stopYes": "Зогсоох",
+	"mediafiles.version.deleteConfirm": "{label}-г зогсоож, {files}-г Саяхан устгасан руу зөөх үү? Бусад хуулбарт хүрэхгүй.",
+	"mediafiles.version.forGoodConfirm": "{label}-г зогсоож, {files}-г бүрмөсөн устгах уу? Үүнийг буцаах боломжгүй.",
+	"mediafiles.version.filesStay": "Устгагдаагүй: {files}.",
+	"mediafiles.version.deleteYes": "Зогсоож устгах",
+	"mediafiles.version.failed": "Энэ хуулбарыг зогсоож чадсангүй"
 }

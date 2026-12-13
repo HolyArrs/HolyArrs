@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "nimessä ei ole kieltä; oletetaan alkuperäinen kieli ({language}), jota ei toivota",
 	"server.mediafiles.release-names-do-not-show-audio": "julkaisujen nimet eivät näytä ääntä kielellä {language}; tarkistettu media ratkaisee tuonnissa",
 	"server.mediafiles.the-name-has-no-audio-which": "nimessä ei ole ääntä kielellä {language}, jota tämä versio tarvitsee",
-	"server.downloads.left-in-to-keep-seeding-remove": "Jätetty {name}-sovellukseen jakamista varten (Poista jumittuneet ja kuolleet torrentit on pois päältä)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Jätetty {name}-sovellukseen jakamista varten (Poista jumittuneet ja kuolleet torrentit on pois päältä)",
+	"server.library.deleted-the-files-of": "Kohteen {name} {label}-tiedostot poistettiin"
 }

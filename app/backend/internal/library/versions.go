@@ -428,6 +428,11 @@ func EditVersion(ctx context.Context, s *database.Store, titleID, versionID int6
 			v.PickRulesID = *c.PickRulesID
 		}
 		if c.KeepUpToDate != nil {
+			if v.KeepUpToDate && !*c.KeepUpToDate {
+				if err := dropKeptEpisodes(ctx, tx, v.ID, by); err != nil {
+					return err
+				}
+			}
 			v.KeepUpToDate = *c.KeepUpToDate
 		}
 		if c.NewEpisodes != nil {
@@ -509,16 +514,8 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 				return ErrMainVersion
 			}
 		}
-		var busy int
-		err = tx.QueryRow(`SELECT count(*) FROM slots sl WHERE sl.version_id = ? AND (sl.state IN ('chosen', 'downloading', 'stalled', 'importing')
-			OR EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j WHERE j.value = sl.id
-				AND (d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
-					OR d.state IN ('finished', 'seeding') AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, v.ID).Scan(&busy)
-		if err != nil {
+		if err := versionIdle(ctx, tx, v.ID); err != nil {
 			return err
-		}
-		if busy > 0 {
-			return ErrVersionBusy
 		}
 		var n int
 		if err := tx.QueryRow("SELECT count(*) FROM files WHERE version_id = ? AND (state = 'present' OR state = 'missing' AND NOT ?)", v.ID, byHand).Scan(&n); err != nil {
@@ -542,6 +539,27 @@ func removeVersion(ctx context.Context, s *database.Store, titleID, versionID in
 			ORDER BY EXISTS (SELECT 1 FROM files f WHERE f.version_id = v.id AND f.state = 'present') DESC, id LIMIT 1)`, titleID)
 		return err
 	})
+}
+
+// versionIdle refuses a Version with a download or import under way.
+func versionIdle(ctx context.Context, q database.Querier, versionID int64) error {
+	var busy int
+	err := q.QueryRowContext(ctx, `SELECT count(*) FROM slots sl WHERE sl.version_id = ? AND (sl.state IN ('chosen', 'downloading', 'stalled', 'importing')
+		OR EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j WHERE j.value = sl.id
+			AND (d.state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
+				OR d.state IN ('finished', 'seeding') AND NOT EXISTS (SELECT 1 FROM imports im WHERE im.download_id = d.id AND im.state IN ('done', 'rejected')))))`, versionID).Scan(&busy)
+	if err == nil && busy > 0 {
+		return ErrVersionBusy
+	}
+	return err
+}
+
+// dropKeptEpisodes ends each episode's own "keep" in a Version being turned
+// off, which would otherwise stay wanted in it. "Left out" choices stay.
+func dropKeptEpisodes(ctx context.Context, tx *sql.Tx, versionID int64, by domain.Actor) error {
+	_, err := tx.ExecContext(ctx, "UPDATE slots SET keep_up_to_date = NULL, updated_at = ?, updated_by = ? WHERE version_id = ? AND keep_up_to_date = 1",
+		database.FormatTime(time.Now()), ActorText(by), versionID)
+	return err
 }
 
 // reallyGone checks on disk that the files recorded as missing are not

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "מקור: {name}",
 	"mediafiles.ownTitle.useOriginal": "שימוש בכותרת המקורית",
 	"mediafiles.ownTitle.change": "שינוי",
-	"mediafiles.ownTitle.renameNote": "קבצים שכבר בספרייה שומרים על שמם עד שתשתמש ב{action}."
+	"mediafiles.ownTitle.renameNote": "קבצים שכבר בספרייה שומרים על שמם עד שתשתמש ב{action}.",
+	"mediafiles.version.keep": "לשמור את {label} מעודכן",
+	"mediafiles.version.stop": "להפסיק את {label}",
+	"mediafiles.version.stopDelete": "להפסיק את {label} ולמחוק את הקבצים שלו",
+	"mediafiles.version.stopConfirm": "להפסיק לשמור את {label} מעודכן? הקבצים שלו נשארים, ועותקים אחרים לא מושפעים.",
+	"mediafiles.version.stopYes": "להפסיק",
+	"mediafiles.version.deleteConfirm": "להפסיק את {label} ולהעביר {files} אל נמחקו לאחרונה? עותקים אחרים לא מושפעים.",
+	"mediafiles.version.forGoodConfirm": "להפסיק את {label} ולמחוק {files} לצמיתות? אי אפשר לבטל.",
+	"mediafiles.version.filesStay": "לא נמחקו: {files}.",
+	"mediafiles.version.deleteYes": "להפסיק ולמחוק",
+	"mediafiles.version.failed": "לא ניתן היה להפסיק את העותק הזה"
 }

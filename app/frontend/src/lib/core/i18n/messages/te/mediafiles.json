@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "అసలు: {name}",
 	"mediafiles.ownTitle.useOriginal": "అసలు శీర్షిక వాడండి",
 	"mediafiles.ownTitle.change": "మార్చు",
-	"mediafiles.ownTitle.renameNote": "లైబ్రరీలో ఉన్న ఫైళ్లు మీరు {action} వాడే వరకు వాటి పేర్లను ఉంచుకుంటాయి."
+	"mediafiles.ownTitle.renameNote": "లైబ్రరీలో ఉన్న ఫైళ్లు మీరు {action} వాడే వరకు వాటి పేర్లను ఉంచుకుంటాయి.",
+	"mediafiles.version.keep": "{label} ను తాజాగా ఉంచు",
+	"mediafiles.version.stop": "{label} ఆపు",
+	"mediafiles.version.stopDelete": "{label} ఆపి దాని ఫైళ్లను తొలగించు",
+	"mediafiles.version.stopConfirm": "{label} ను తాజాగా ఉంచడం ఆపాలా? దాని ఫైళ్లు అలాగే ఉంటాయి, ఇతర కాపీలు మారవు.",
+	"mediafiles.version.stopYes": "ఆపు",
+	"mediafiles.version.deleteConfirm": "{label} ఆపి {files} ను ఇటీవల తొలగించినవి కి తరలించాలా? ఇతర కాపీలు మారవు.",
+	"mediafiles.version.forGoodConfirm": "{label} ఆపి {files} శాశ్వతంగా తొలగించాలా? దీన్ని అన్‌డు చేయలేరు.",
+	"mediafiles.version.filesStay": "తొలగించలేదు: {files}.",
+	"mediafiles.version.deleteYes": "ఆపి తొలగించు",
+	"mediafiles.version.failed": "ఈ కాపీని ఆపలేకపోయాం"
 }

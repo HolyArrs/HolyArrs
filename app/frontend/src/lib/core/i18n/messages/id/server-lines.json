@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "tidak ada bahasa di nama; diasumsikan bahasa asli ({language}), tidak diinginkan",
 	"server.mediafiles.release-names-do-not-show-audio": "nama rilis tidak menunjukkan audio {language}; media yang diperiksa menentukan saat impor",
 	"server.mediafiles.the-name-has-no-audio-which": "nama tidak memiliki audio {language}, yang dibutuhkan Versi ini",
-	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan di {name} agar tetap seeding (Hapus torrent macet dan mati nonaktif)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan di {name} agar tetap seeding (Hapus torrent macet dan mati nonaktif)",
+	"server.library.deleted-the-files-of": "File {label} dari {name} dihapus"
 }

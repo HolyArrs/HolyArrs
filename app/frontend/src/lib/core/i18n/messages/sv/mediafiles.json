@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Använd originaltiteln",
 	"mediafiles.ownTitle.change": "Ändra",
-	"mediafiles.ownTitle.renameNote": "Filer som redan finns i biblioteket behåller sina namn tills du använder {action}."
+	"mediafiles.ownTitle.renameNote": "Filer som redan finns i biblioteket behåller sina namn tills du använder {action}.",
+	"mediafiles.version.keep": "Håll {label} uppdaterad",
+	"mediafiles.version.stop": "Stoppa {label}",
+	"mediafiles.version.stopDelete": "Stoppa {label} och radera dess filer",
+	"mediafiles.version.stopConfirm": "Sluta hålla {label} uppdaterad? Filerna ligger kvar och andra kopior påverkas inte.",
+	"mediafiles.version.stopYes": "Stoppa",
+	"mediafiles.version.deleteConfirm": "Stoppa {label} och flytta {files} till Nyligen raderade? Andra kopior påverkas inte.",
+	"mediafiles.version.forGoodConfirm": "Stoppa {label} och radera {files} permanent? Det går inte att ångra.",
+	"mediafiles.version.filesStay": "Inte raderade: {files}.",
+	"mediafiles.version.deleteYes": "Stoppa och radera",
+	"mediafiles.version.failed": "Kunde inte stoppa den här kopian"
 }

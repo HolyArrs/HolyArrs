@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Бастапқы: {name}",
 	"mediafiles.ownTitle.useOriginal": "Бастапқы атауды пайдалану",
 	"mediafiles.ownTitle.change": "Өзгерту",
-	"mediafiles.ownTitle.renameNote": "Кітапханадағы файлдар {action} пайдаланғанша өз атауларын сақтайды."
+	"mediafiles.ownTitle.renameNote": "Кітапханадағы файлдар {action} пайдаланғанша өз атауларын сақтайды.",
+	"mediafiles.version.keep": "{label} жаңартып отыру",
+	"mediafiles.version.stop": "{label} тоқтату",
+	"mediafiles.version.stopDelete": "{label} тоқтатып, файлдарын жою",
+	"mediafiles.version.stopConfirm": "{label} жаңартып отыруды тоқтату керек пе? Файлдары қалады, басқа көшірмелерге тиіспейді.",
+	"mediafiles.version.stopYes": "Тоқтату",
+	"mediafiles.version.deleteConfirm": "{label} тоқтатып, {files} Жақында жойылғандарға жіберу керек пе? Басқа көшірмелерге тиіспейді.",
+	"mediafiles.version.forGoodConfirm": "{label} тоқтатып, {files} біржола жою керек пе? Мұны болдырмау мүмкін емес.",
+	"mediafiles.version.filesStay": "Жойылмады: {files}.",
+	"mediafiles.version.deleteYes": "Тоқтату және жою",
+	"mediafiles.version.failed": "Бұл көшірмені тоқтату мүмкін болмады"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Asli: {name}",
 	"mediafiles.ownTitle.useOriginal": "Pakai judul asli",
 	"mediafiles.ownTitle.change": "Ubah",
-	"mediafiles.ownTitle.renameNote": "File yang sudah ada di Pustaka tetap memakai namanya sampai Anda memakai {action}."
+	"mediafiles.ownTitle.renameNote": "File yang sudah ada di Pustaka tetap memakai namanya sampai Anda memakai {action}.",
+	"mediafiles.version.keep": "Jaga {label} tetap mutakhir",
+	"mediafiles.version.stop": "Hentikan {label}",
+	"mediafiles.version.stopDelete": "Hentikan {label} dan hapus file-nya",
+	"mediafiles.version.stopConfirm": "Berhenti menjaga {label} tetap mutakhir? File-nya tetap ada, dan salinan lain tidak terpengaruh.",
+	"mediafiles.version.stopYes": "Hentikan",
+	"mediafiles.version.deleteConfirm": "Hentikan {label} dan pindahkan {files} ke Baru dihapus? Salinan lain tidak terpengaruh.",
+	"mediafiles.version.forGoodConfirm": "Hentikan {label} dan hapus {files} secara permanen? Ini tidak bisa diurungkan.",
+	"mediafiles.version.filesStay": "Tidak dihapus: {files}.",
+	"mediafiles.version.deleteYes": "Hentikan dan hapus",
+	"mediafiles.version.failed": "Tidak bisa menghentikan salinan ini"
 }

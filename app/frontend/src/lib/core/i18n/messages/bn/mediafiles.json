@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "মূল: {name}",
 	"mediafiles.ownTitle.useOriginal": "মূল শিরোনাম ব্যবহার করুন",
 	"mediafiles.ownTitle.change": "বদলান",
-	"mediafiles.ownTitle.renameNote": "লাইব্রেরিতে থাকা ফাইলের নাম বদলায় না, যতক্ষণ না আপনি {action} ব্যবহার করেন।"
+	"mediafiles.ownTitle.renameNote": "লাইব্রেরিতে থাকা ফাইলের নাম বদলায় না, যতক্ষণ না আপনি {action} ব্যবহার করেন।",
+	"mediafiles.version.keep": "{label} আপ-টু-ডেট রাখুন",
+	"mediafiles.version.stop": "{label} বন্ধ করুন",
+	"mediafiles.version.stopDelete": "{label} বন্ধ করে এর ফাইল মুছুন",
+	"mediafiles.version.stopConfirm": "{label} আর আপ-টু-ডেট রাখবেন না? এর ফাইল থেকে যাবে, অন্য কপিতে হাত দেওয়া হবে না।",
+	"mediafiles.version.stopYes": "বন্ধ করুন",
+	"mediafiles.version.deleteConfirm": "{label} বন্ধ করে {files} সম্প্রতি মোছা-তে সরাবেন? অন্য কপিতে হাত দেওয়া হবে না।",
+	"mediafiles.version.forGoodConfirm": "{label} বন্ধ করে {files} স্থায়ীভাবে মুছবেন? এটি ফেরানো যাবে না।",
+	"mediafiles.version.filesStay": "মোছা হয়নি: {files}।",
+	"mediafiles.version.deleteYes": "বন্ধ করে মুছুন",
+	"mediafiles.version.failed": "এই কপি বন্ধ করা যায়নি"
 }

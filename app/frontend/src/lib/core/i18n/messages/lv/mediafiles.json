@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Oriģināls: {name}",
 	"mediafiles.ownTitle.useOriginal": "Izmantot oriģinālo nosaukumu",
 	"mediafiles.ownTitle.change": "Mainīt",
-	"mediafiles.ownTitle.renameNote": "Bibliotēkā esošie faili saglabā savus nosaukumus, līdz izmantojat {action}."
+	"mediafiles.ownTitle.renameNote": "Bibliotēkā esošie faili saglabā savus nosaukumus, līdz izmantojat {action}.",
+	"mediafiles.version.keep": "Uzturēt {label} aktuālu",
+	"mediafiles.version.stop": "Apturēt {label}",
+	"mediafiles.version.stopDelete": "Apturēt {label} un dzēst tā failus",
+	"mediafiles.version.stopConfirm": "Pārtraukt uzturēt {label} aktuālu? Faili paliek, un citas kopijas netiek skartas.",
+	"mediafiles.version.stopYes": "Apturēt",
+	"mediafiles.version.deleteConfirm": "Apturēt {label} un pārvietot {files} uz Nesen dzēstie? Citas kopijas netiek skartas.",
+	"mediafiles.version.forGoodConfirm": "Apturēt {label} un neatgriezeniski dzēst {files}? To nevar atsaukt.",
+	"mediafiles.version.filesStay": "Nav dzēsts: {files}.",
+	"mediafiles.version.deleteYes": "Apturēt un dzēst",
+	"mediafiles.version.failed": "Neizdevās apturēt šo kopiju"
 }

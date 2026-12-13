@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "യഥാർത്ഥം: {name}",
 	"mediafiles.ownTitle.useOriginal": "യഥാർത്ഥ ശീർഷകം ഉപയോഗിക്കുക",
 	"mediafiles.ownTitle.change": "മാറ്റുക",
-	"mediafiles.ownTitle.renameNote": "ലൈബ്രറിയിലുള്ള ഫയലുകൾ {action} ഉപയോഗിക്കുന്നതുവരെ അവയുടെ പേര് നിലനിർത്തും."
+	"mediafiles.ownTitle.renameNote": "ലൈബ്രറിയിലുള്ള ഫയലുകൾ {action} ഉപയോഗിക്കുന്നതുവരെ അവയുടെ പേര് നിലനിർത്തും.",
+	"mediafiles.version.keep": "{label} പുതുക്കി നിലനിർത്തുക",
+	"mediafiles.version.stop": "{label} നിർത്തുക",
+	"mediafiles.version.stopDelete": "{label} നിർത്തി അതിന്റെ ഫയലുകൾ ഇല്ലാതാക്കുക",
+	"mediafiles.version.stopConfirm": "{label} പുതുക്കി നിലനിർത്തുന്നത് നിർത്തണോ? ഫയലുകൾ നിലനിൽക്കും, മറ്റ് പകർപ്പുകളെ ബാധിക്കില്ല.",
+	"mediafiles.version.stopYes": "നിർത്തുക",
+	"mediafiles.version.deleteConfirm": "{label} നിർത്തി {files} അടുത്തിടെ ഇല്ലാതാക്കിയവയിലേക്ക് മാറ്റണോ? മറ്റ് പകർപ്പുകളെ ബാധിക്കില്ല.",
+	"mediafiles.version.forGoodConfirm": "{label} നിർത്തി {files} സ്ഥിരമായി ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
+	"mediafiles.version.filesStay": "ഇല്ലാതാക്കിയില്ല: {files}.",
+	"mediafiles.version.deleteYes": "നിർത്തി ഇല്ലാതാക്കുക",
+	"mediafiles.version.failed": "ഈ പകർപ്പ് നിർത്താനായില്ല"
 }

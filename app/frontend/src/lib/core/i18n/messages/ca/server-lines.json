@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "cap idioma al nom; s'assumeix l'idioma original ({language}), no desitjat",
 	"server.mediafiles.release-names-do-not-show-audio": "els noms de llançament no mostren àudio en {language}; el mitjà inspeccionat decideix en importar",
 	"server.mediafiles.the-name-has-no-audio-which": "el nom no té àudio en {language}, que aquesta Versió necessita",
-	"server.downloads.left-in-to-keep-seeding-remove": "Deixat a {name} per continuar compartint (Elimina els torrents encallats i morts està desactivat)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Deixat a {name} per continuar compartint (Elimina els torrents encallats i morts està desactivat)",
+	"server.library.deleted-the-files-of": "S'han suprimit els fitxers {label} de {name}"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Izvorno: {name}",
 	"mediafiles.ownTitle.useOriginal": "Koristi izvorni naslov",
 	"mediafiles.ownTitle.change": "Promijeni",
-	"mediafiles.ownTitle.renameNote": "Datoteke koje su već u knjižnici zadržavaju nazive dok ne upotrijebite {action}."
+	"mediafiles.ownTitle.renameNote": "Datoteke koje su već u knjižnici zadržavaju nazive dok ne upotrijebite {action}.",
+	"mediafiles.version.keep": "Drži {label} ažurnim",
+	"mediafiles.version.stop": "Zaustavi {label}",
+	"mediafiles.version.stopDelete": "Zaustavi {label} i obriši njegove datoteke",
+	"mediafiles.version.stopConfirm": "Prestati držati {label} ažurnim? Datoteke ostaju, a ostale kopije se ne diraju.",
+	"mediafiles.version.stopYes": "Zaustavi",
+	"mediafiles.version.deleteConfirm": "Zaustaviti {label} i premjestiti {files} u Nedavno obrisano? Ostale kopije se ne diraju.",
+	"mediafiles.version.forGoodConfirm": "Zaustaviti {label} i trajno obrisati {files}? To se ne može poništiti.",
+	"mediafiles.version.filesStay": "Nije obrisano: {files}.",
+	"mediafiles.version.deleteYes": "Zaustavi i obriši",
+	"mediafiles.version.failed": "Ova kopija nije zaustavljena"
 }

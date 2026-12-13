@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Orijinal: {name}",
 	"mediafiles.ownTitle.useOriginal": "Orijinal başlığı istifadə et",
 	"mediafiles.ownTitle.change": "Dəyiş",
-	"mediafiles.ownTitle.renameNote": "Kitabxanadakı fayllar siz {action} istifadə edənə qədər adlarını saxlayır."
+	"mediafiles.ownTitle.renameNote": "Kitabxanadakı fayllar siz {action} istifadə edənə qədər adlarını saxlayır.",
+	"mediafiles.version.keep": "{label} yenilənsin",
+	"mediafiles.version.stop": "{label} dayandır",
+	"mediafiles.version.stopDelete": "{label} dayandır və fayllarını sil",
+	"mediafiles.version.stopConfirm": "{label} artıq yenilənməsin? Faylları qalır, digər nüsxələrə toxunulmur.",
+	"mediafiles.version.stopYes": "Dayandır",
+	"mediafiles.version.deleteConfirm": "{label} dayandırılsın və {files} Son silinənlərə köçürülsün? Digər nüsxələrə toxunulmur.",
+	"mediafiles.version.forGoodConfirm": "{label} dayandırılsın və {files} həmişəlik silinsin? Bunu geri qaytara bilməzsiniz.",
+	"mediafiles.version.filesStay": "Silinmədi: {files}.",
+	"mediafiles.version.deleteYes": "Dayandır və sil",
+	"mediafiles.version.failed": "Bu nüsxəni dayandırmaq alınmadı"
 }

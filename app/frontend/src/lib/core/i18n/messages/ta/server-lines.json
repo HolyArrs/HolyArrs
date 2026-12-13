@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "பெயரில் மொழி இல்லை; மூல மொழி ({language}) என்று கருதப்பட்டது, வேண்டாம்",
 	"server.mediafiles.release-names-do-not-show-audio": "வெளியீட்டுப் பெயர்கள் {language} ஆடியோவைக் காட்டவில்லை; இறக்குமதியின்போது சரிபார்த்த மீடியா முடிவு செய்யும்",
 	"server.mediafiles.the-name-has-no-audio-which": "இந்தப் பதிப்புக்குத் தேவையான {language} ஆடியோ பெயரில் இல்லை",
-	"server.downloads.left-in-to-keep-seeding-remove": "சீடிங் தொடர {name}-இல் விடப்பட்டது (முடங்கிய மற்றும் இறந்த டொரன்ட்களை அகற்று அணைக்கப்பட்டுள்ளது)"
+	"server.downloads.left-in-to-keep-seeding-remove": "சீடிங் தொடர {name}-இல் விடப்பட்டது (முடங்கிய மற்றும் இறந்த டொரன்ட்களை அகற்று அணைக்கப்பட்டுள்ளது)",
+	"server.library.deleted-the-files-of": "{name} இன் {label} கோப்புகள் நீக்கப்பட்டன"
 }

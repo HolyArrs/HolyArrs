@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "الأصلي: {name}",
 	"mediafiles.ownTitle.useOriginal": "استخدم العنوان الأصلي",
 	"mediafiles.ownTitle.change": "تغيير",
-	"mediafiles.ownTitle.renameNote": "تحتفظ الملفات الموجودة في المكتبة بأسمائها حتى تستخدم {action}."
+	"mediafiles.ownTitle.renameNote": "تحتفظ الملفات الموجودة في المكتبة بأسمائها حتى تستخدم {action}.",
+	"mediafiles.version.keep": "مواكبة الجديد لـ {label}",
+	"mediafiles.version.stop": "إيقاف {label}",
+	"mediafiles.version.stopDelete": "إيقاف {label} وحذف ملفاته",
+	"mediafiles.version.stopConfirm": "إيقاف مواكبة الجديد لـ {label}؟ تبقى ملفاته، ولا تتأثر النسخ الأخرى.",
+	"mediafiles.version.stopYes": "إيقاف",
+	"mediafiles.version.deleteConfirm": "إيقاف {label} ونقل {files} إلى المحذوف حديثًا؟ لا تتأثر النسخ الأخرى.",
+	"mediafiles.version.forGoodConfirm": "إيقاف {label} وحذف {files} نهائيًا؟ لا يمكن التراجع.",
+	"mediafiles.version.filesStay": "لم يُحذف: {files}.",
+	"mediafiles.version.deleteYes": "إيقاف وحذف",
+	"mediafiles.version.failed": "تعذّر إيقاف هذه النسخة"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Gốc: {name}",
 	"mediafiles.ownTitle.useOriginal": "Dùng tên gốc",
 	"mediafiles.ownTitle.change": "Đổi",
-	"mediafiles.ownTitle.renameNote": "Tệp đã có trong Thư viện giữ nguyên tên cho đến khi bạn dùng {action}."
+	"mediafiles.ownTitle.renameNote": "Tệp đã có trong Thư viện giữ nguyên tên cho đến khi bạn dùng {action}.",
+	"mediafiles.version.keep": "Luôn cập nhật {label}",
+	"mediafiles.version.stop": "Dừng {label}",
+	"mediafiles.version.stopDelete": "Dừng {label} và xóa các tệp của nó",
+	"mediafiles.version.stopConfirm": "Dừng cập nhật {label}? Các tệp vẫn được giữ, và các bản khác không bị ảnh hưởng.",
+	"mediafiles.version.stopYes": "Dừng",
+	"mediafiles.version.deleteConfirm": "Dừng {label} và chuyển {files} vào Đã xóa gần đây? Các bản khác không bị ảnh hưởng.",
+	"mediafiles.version.forGoodConfirm": "Dừng {label} và xóa vĩnh viễn {files}? Không thể hoàn tác.",
+	"mediafiles.version.filesStay": "Chưa xóa: {files}.",
+	"mediafiles.version.deleteYes": "Dừng và xóa",
+	"mediafiles.version.failed": "Không thể dừng bản này"
 }

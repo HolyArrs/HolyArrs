@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Brug den originale titel",
 	"mediafiles.ownTitle.change": "Skift",
-	"mediafiles.ownTitle.renameNote": "Filer, der allerede er i biblioteket, beholder deres navne, indtil du bruger {action}."
+	"mediafiles.ownTitle.renameNote": "Filer, der allerede er i biblioteket, beholder deres navne, indtil du bruger {action}.",
+	"mediafiles.version.keep": "Hold {label} opdateret",
+	"mediafiles.version.stop": "Stop {label}",
+	"mediafiles.version.stopDelete": "Stop {label} og slet dens filer",
+	"mediafiles.version.stopConfirm": "Stop med at holde {label} opdateret? Filerne bliver, og andre kopier røres ikke.",
+	"mediafiles.version.stopYes": "Stop",
+	"mediafiles.version.deleteConfirm": "Stop {label} og flyt {files} til Slettet for nylig? Andre kopier røres ikke.",
+	"mediafiles.version.forGoodConfirm": "Stop {label} og slet {files} permanent? Det kan ikke fortrydes.",
+	"mediafiles.version.filesStay": "Ikke slettet: {files}.",
+	"mediafiles.version.deleteYes": "Stop og slet",
+	"mediafiles.version.failed": "Kunne ikke stoppe denne kopi"
 }

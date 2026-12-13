@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Algne: {name}",
 	"mediafiles.ownTitle.useOriginal": "Kasuta algset pealkirja",
 	"mediafiles.ownTitle.change": "Muuda",
-	"mediafiles.ownTitle.renameNote": "Kogus juba olevad failid jäävad oma nimedega, kuni kasutad valikut {action}."
+	"mediafiles.ownTitle.renameNote": "Kogus juba olevad failid jäävad oma nimedega, kuni kasutad valikut {action}.",
+	"mediafiles.version.keep": "Hoia {label} ajakohasena",
+	"mediafiles.version.stop": "Peata {label}",
+	"mediafiles.version.stopDelete": "Peata {label} ja kustuta selle failid",
+	"mediafiles.version.stopConfirm": "Kas lõpetada {label} ajakohasena hoidmine? Failid jäävad alles ja teisi koopiaid see ei puuduta.",
+	"mediafiles.version.stopYes": "Peata",
+	"mediafiles.version.deleteConfirm": "Kas peatada {label} ja viia {files} hiljuti kustutatute hulka? Teisi koopiaid see ei puuduta.",
+	"mediafiles.version.forGoodConfirm": "Kas peatada {label} ja kustutada {files} jäädavalt? Seda ei saa tagasi võtta.",
+	"mediafiles.version.filesStay": "Kustutamata: {files}.",
+	"mediafiles.version.deleteYes": "Peata ja kustuta",
+	"mediafiles.version.failed": "Seda koopiat ei õnnestunud peatada"
 }

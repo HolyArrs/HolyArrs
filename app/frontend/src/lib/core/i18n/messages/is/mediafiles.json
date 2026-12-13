@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Upprunalegt: {name}",
 	"mediafiles.ownTitle.useOriginal": "Nota upprunalega titilinn",
 	"mediafiles.ownTitle.change": "Breyta",
-	"mediafiles.ownTitle.renameNote": "Skrár sem eru þegar í safninu halda nöfnum sínum þar til þú notar {action}."
+	"mediafiles.ownTitle.renameNote": "Skrár sem eru þegar í safninu halda nöfnum sínum þar til þú notar {action}.",
+	"mediafiles.version.keep": "Halda {label} uppfærðu",
+	"mediafiles.version.stop": "Stöðva {label}",
+	"mediafiles.version.stopDelete": "Stöðva {label} og eyða skrám þess",
+	"mediafiles.version.stopConfirm": "Hætta að halda {label} uppfærðu? Skrárnar verða áfram og önnur eintök breytast ekki.",
+	"mediafiles.version.stopYes": "Stöðva",
+	"mediafiles.version.deleteConfirm": "Stöðva {label} og færa {files} í Nýlega eytt? Önnur eintök breytast ekki.",
+	"mediafiles.version.forGoodConfirm": "Stöðva {label} og eyða {files} varanlega? Það er ekki hægt að afturkalla.",
+	"mediafiles.version.filesStay": "Ekki eytt: {files}.",
+	"mediafiles.version.deleteYes": "Stöðva og eyða",
+	"mediafiles.version.failed": "Ekki tókst að stöðva þetta eintak"
 }

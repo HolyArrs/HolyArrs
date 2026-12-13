@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Původní: {name}",
 	"mediafiles.ownTitle.useOriginal": "Použít původní název",
 	"mediafiles.ownTitle.change": "Změnit",
-	"mediafiles.ownTitle.renameNote": "Soubory už v knihovně si ponechají názvy, dokud nepoužijete {action}."
+	"mediafiles.ownTitle.renameNote": "Soubory už v knihovně si ponechají názvy, dokud nepoužijete {action}.",
+	"mediafiles.version.keep": "Udržovat {label} aktuální",
+	"mediafiles.version.stop": "Zastavit {label}",
+	"mediafiles.version.stopDelete": "Zastavit {label} a smazat jeho soubory",
+	"mediafiles.version.stopConfirm": "Přestat udržovat {label} aktuální? Soubory zůstanou a ostatních kopií se to nedotkne.",
+	"mediafiles.version.stopYes": "Zastavit",
+	"mediafiles.version.deleteConfirm": "Zastavit {label} a přesunout {files} do Nedávno smazaných? Ostatních kopií se to nedotkne.",
+	"mediafiles.version.forGoodConfirm": "Zastavit {label} a smazat {files} natrvalo? Nelze to vrátit.",
+	"mediafiles.version.filesStay": "Nesmazáno: {files}.",
+	"mediafiles.version.deleteYes": "Zastavit a smazat",
+	"mediafiles.version.failed": "Tuto kopii se nepodařilo zastavit"
 }

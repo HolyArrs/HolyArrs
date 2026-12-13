@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "ಮೂಲ: {name}",
 	"mediafiles.ownTitle.useOriginal": "ಮೂಲ ಶೀರ್ಷಿಕೆ ಬಳಸಿ",
 	"mediafiles.ownTitle.change": "ಬದಲಿಸಿ",
-	"mediafiles.ownTitle.renameNote": "ಲೈಬ್ರರಿಯಲ್ಲಿರುವ ಫೈಲ್‌ಗಳು ನೀವು {action} ಬಳಸುವವರೆಗೆ ತಮ್ಮ ಹೆಸರುಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತವೆ."
+	"mediafiles.ownTitle.renameNote": "ಲೈಬ್ರರಿಯಲ್ಲಿರುವ ಫೈಲ್‌ಗಳು ನೀವು {action} ಬಳಸುವವರೆಗೆ ತಮ್ಮ ಹೆಸರುಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತವೆ.",
+	"mediafiles.version.keep": "{label} ಅಪ್‌ಡೇಟ್ ಇಡಿ",
+	"mediafiles.version.stop": "{label} ನಿಲ್ಲಿಸಿ",
+	"mediafiles.version.stopDelete": "{label} ನಿಲ್ಲಿಸಿ ಮತ್ತು ಅದರ ಫೈಲ್‌ಗಳನ್ನು ಅಳಿಸಿ",
+	"mediafiles.version.stopConfirm": "{label} ಅಪ್‌ಡೇಟ್ ಇಡುವುದನ್ನು ನಿಲ್ಲಿಸಬೇಕೇ? ಅದರ ಫೈಲ್‌ಗಳು ಉಳಿಯುತ್ತವೆ, ಇತರ ಪ್ರತಿಗಳಿಗೆ ಏನೂ ಆಗುವುದಿಲ್ಲ.",
+	"mediafiles.version.stopYes": "ನಿಲ್ಲಿಸಿ",
+	"mediafiles.version.deleteConfirm": "{label} ನಿಲ್ಲಿಸಿ {files} ಅನ್ನು ಇತ್ತೀಚೆಗೆ ಅಳಿಸಿದವು ಗೆ ಸರಿಸಬೇಕೇ? ಇತರ ಪ್ರತಿಗಳಿಗೆ ಏನೂ ಆಗುವುದಿಲ್ಲ.",
+	"mediafiles.version.forGoodConfirm": "{label} ನಿಲ್ಲಿಸಿ {files} ಅನ್ನು ಶಾಶ್ವತವಾಗಿ ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ರದ್ದುಗೊಳಿಸಲಾಗದು.",
+	"mediafiles.version.filesStay": "ಅಳಿಸಲಾಗಿಲ್ಲ: {files}.",
+	"mediafiles.version.deleteYes": "ನಿಲ್ಲಿಸಿ ಮತ್ತು ಅಳಿಸಿ",
+	"mediafiles.version.failed": "ಈ ಪ್ರತಿಯನ್ನು ನಿಲ್ಲಿಸಲಾಗಲಿಲ್ಲ"
 }

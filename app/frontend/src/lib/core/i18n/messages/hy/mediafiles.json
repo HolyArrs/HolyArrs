@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Բնօրինակ՝ {name}",
 	"mediafiles.ownTitle.useOriginal": "Օգտագործել բնօրինակ վերնագիրը",
 	"mediafiles.ownTitle.change": "Փոխել",
-	"mediafiles.ownTitle.renameNote": "Գրադարանում արդեն եղած ֆայլերը պահում են իրենց անունները, մինչև օգտագործեք {action}-ը։"
+	"mediafiles.ownTitle.renameNote": "Գրադարանում արդեն եղած ֆայլերը պահում են իրենց անունները, մինչև օգտագործեք {action}-ը։",
+	"mediafiles.version.keep": "Թարմ պահել {label}-ը",
+	"mediafiles.version.stop": "Դադարեցնել {label}-ը",
+	"mediafiles.version.stopDelete": "Դադարեցնել {label}-ը և ջնջել նրա ֆայլերը",
+	"mediafiles.version.stopConfirm": "Դադարե՞լ {label}-ը թարմ պահելը։ Ֆայլերը մնում են, իսկ մյուս պատճենները չեն փոխվում։",
+	"mediafiles.version.stopYes": "Դադարեցնել",
+	"mediafiles.version.deleteConfirm": "Դադարեցնե՞լ {label}-ը և տեղափոխել {files} Վերջերս ջնջված։ Մյուս պատճենները չեն փոխվում։",
+	"mediafiles.version.forGoodConfirm": "Դադարեցնե՞լ {label}-ը և ջնջել {files} ընդմիշտ։ Սա հնարավոր չէ հետարկել։",
+	"mediafiles.version.filesStay": "Չի ջնջվել՝ {files}։",
+	"mediafiles.version.deleteYes": "Դադարեցնել և ջնջել",
+	"mediafiles.version.failed": "Չհաջողվեց դադարեցնել այս պատճենը"
 }

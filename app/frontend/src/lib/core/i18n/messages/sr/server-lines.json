@@ -2716,5 +2716,6 @@
 	"server.mediafiles.no-language-in-the-name-assumed-2": "нема језика у називу; претпостављен изворни језик ({language}), није жељен",
 	"server.mediafiles.release-names-do-not-show-audio": "називи издања не приказују звук на језику {language}; прегледани медији одлучују при увозу",
 	"server.mediafiles.the-name-has-no-audio-which": "назив нема звук на језику {language}, који ова Верзија тражи",
-	"server.downloads.left-in-to-keep-seeding-remove": "Остављено у {name} ради даљег сидовања (Уклони заглављене и мртве торенте је искључено)"
+	"server.downloads.left-in-to-keep-seeding-remove": "Остављено у {name} ради даљег сидовања (Уклони заглављене и мртве торенте је искључено)",
+	"server.library.deleted-the-files-of": "Обрисане {label} датотеке за {name}"
 }

@@ -800,5 +800,15 @@
 	"mediafiles.ownTitle.original": "Orixinal: {name}",
 	"mediafiles.ownTitle.useOriginal": "Usar o título orixinal",
 	"mediafiles.ownTitle.change": "Cambiar",
-	"mediafiles.ownTitle.renameNote": "Os ficheiros que xa están na Biblioteca conservan os seus nomes ata que uses {action}."
+	"mediafiles.ownTitle.renameNote": "Os ficheiros que xa están na Biblioteca conservan os seus nomes ata que uses {action}.",
+	"mediafiles.version.keep": "Manter {label} ao día",
+	"mediafiles.version.stop": "Deixar {label}",
+	"mediafiles.version.stopDelete": "Deixar {label} e eliminar os seus ficheiros",
+	"mediafiles.version.stopConfirm": "Deixar de manter {label} ao día? Os seus ficheiros quedan e as outras copias non se tocan.",
+	"mediafiles.version.stopYes": "Deixar",
+	"mediafiles.version.deleteConfirm": "Deixar {label} e mover {files} a Eliminados recentemente? As outras copias non se tocan.",
+	"mediafiles.version.forGoodConfirm": "Deixar {label} e eliminar {files} para sempre? Non se pode desfacer.",
+	"mediafiles.version.filesStay": "Non se eliminaron: {files}.",
+	"mediafiles.version.deleteYes": "Deixar e eliminar",
+	"mediafiles.version.failed": "Non se puido deter esta copia"
 }
