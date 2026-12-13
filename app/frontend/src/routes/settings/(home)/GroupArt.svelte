@@ -7,6 +7,7 @@
 	import emby from 'simple-icons/icons/emby.svg?raw';
 	import discord from 'simple-icons/icons/discord.svg?raw';
 	import telegram from 'simple-icons/icons/telegram.svg?raw';
+	import ntfy from 'simple-icons/icons/ntfy.svg?raw';
 	import Icon from '#lib/ui/Icon.svelte';
 	import { to } from '#lib/core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -58,12 +59,13 @@
 		[17, 12, 4, 19, 8],
 		[6, 15, 10, 2, 13]
 	];
-	// Alerts: four messages dropping in one after another.
+	// Alerts: five anonymous alert cards with real app logos; the newest drops in at the top and pushes the rest down.
 	const ALERTS = [
 		{ k: 'discord', color: '#5865F2', path: d(discord) },
-		{ k: 'mail', color: '', path: '' },
 		{ k: 'telegram', color: '#26A5E4', path: d(telegram) },
-		{ k: 'bell', color: '', path: '' }
+		{ k: 'ntfy', color: '#317F6F', path: d(ntfy) },
+		{ k: 'email', color: '', path: '' },
+		{ k: 'pushover', color: '#249df1', path: '' }
 	];
 	const more = $derived(people.length - crowd.length);
 
@@ -130,10 +132,10 @@
 	{:else if group === 'notifications'}
 		<span class="ntf">
 			{#each ALERTS as a, i (a.k)}
-				<span class="nb" style="--k: {i}">
-					<span class="ic" class:own={!a.path}>{#if a.path}<svg viewBox="0 0 24 24"><path fill={a.color} d={a.path} /></svg>{:else}<Icon name={a.k === 'mail' ? 'mail' : 'bell'} size={20} stroke={1.8} />{/if}</span>
+				<span class="sk" style="--k: {i}">
+					<span class="lg">{#if a.path}<svg viewBox="0 0 24 24"><path fill={a.color} d={a.path} /></svg>{:else if a.color}<b style="background: {a.color}">P</b>{:else}<svg class="st" viewBox="0 0 24 24"><path d="M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5" /></svg>{/if}</span>
 					<span class="ln"><i></i><i></i></span>
-					<span class="dot"></span>
+					<span class="nd"></span>
 				</span>
 			{/each}
 		</span>
@@ -278,25 +280,28 @@
 	@keyframes q-glide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 4px)); } }
 	@keyframes q-on { 0% { opacity: 0; } 1.5%, 5% { opacity: 1; } 7%, 100% { opacity: 0; } }
 
-	/* Notifications: a column of alert cards the size of the Downloads rows; a new one drops in at the top and pushes the others down, the oldest slides out at the bottom. */
-	.ntf { --h: calc((100cqh - 5cqh - 16px - 18px) / 3); --step: calc(var(--h) + 8px); clip-path: inset(10px -40px -60px -40px); }
-	.ntf .nb { position: absolute; left: 5cqw; right: 5cqw; top: 18px; height: var(--h); display: flex; align-items: center; gap: 4cqw; padding: 0 4cqw 0 calc(var(--h) * 0.16); border-radius: 12px; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 4cqh var(--art-shadow); animation: n-cycle 10s var(--ease-out) calc(var(--k) * -2.5s) infinite; }
-	.ntf .ic { flex: none; display: grid; place-items: center; height: calc(var(--h) * 0.68); aspect-ratio: 1; border-radius: 24%; background: var(--surface-2); }
-	.ntf .ic svg { width: 56%; height: 56%; }
-	.ntf .ic :global(.icon) { width: 50%; height: 50%; }
-	.ntf .ic.own { color: var(--accent); }
-	.ntf .ln { flex: 1; display: flex; flex-direction: column; gap: 2.6cqh; min-width: 0; }
-	.ntf .ln i { display: block; height: max(5px, 2.6cqh); border-radius: 2cqh; background: var(--line-strong, var(--line)); }
-	.ntf .ln i:nth-child(2) { width: 60%; background: var(--line); }
-	.ntf .dot { flex: none; width: max(7px, 2.6cqh); aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: 0; animation: n-dot 10s linear calc(var(--k) * -2.5s) infinite; }
-	@keyframes n-cycle {
-		0% { transform: translateY(-60%) scale(0.97); opacity: 0; }
-		5%, 25% { transform: translateY(0) scale(1); opacity: 1; }
-		30%, 50% { transform: translateY(var(--step)); opacity: 0.88; }
-		55%, 75% { transform: translateY(calc(var(--step) * 2)); opacity: 0.7; }
-		80%, 100% { transform: translateY(calc(var(--step) * 2.5)) scale(0.97); opacity: 0; }
+	/* Notifications: anonymous alert cards with real app logos. A new one drops in at the top every 2.5s and pushes the older ones down; the newest carries the red dot. Slots sit 18px under the words; the clip keeps the drop-in from showing over them. */
+	.ntf { clip-path: inset(10px -40px -60px -40px); }
+	.ntf .sk { position: absolute; left: 16px; right: 16px; top: 18px; height: 62px; display: flex; align-items: center; gap: 12px; padding: 0 14px 0 12px; border-radius: 14px; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1px 2px rgb(0 0 0 / 0.06), 0 12px 26px -16px rgb(0 0 0 / 0.42); transform-origin: 50% 0; animation: n-deck 12.5s calc(var(--k) * -2.5s - 1.5s) infinite; }
+	:global([data-theme='dark']) .ntf .sk { box-shadow: 0 1px 2px rgb(0 0 0 / 0.5), 0 12px 26px -14px rgb(0 0 0 / 0.95); }
+	.ntf .lg { flex: none; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 27%; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1px 1px rgb(0 0 0 / 0.05), 0 4px 10px -6px rgb(0 0 0 / 0.22); color: var(--text); }
+	.ntf .lg svg { width: 60%; height: 60%; }
+	.ntf .lg svg.st { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	.ntf .lg b { display: grid; place-items: center; width: 64%; height: 64%; border-radius: 28%; color: #fff; font: 700 11.4px / 1 var(--font-ui); letter-spacing: -0.02em; }
+	.ntf .ln { flex: 1; display: grid; gap: 8px; min-width: 0; }
+	.ntf .ln i { display: block; height: 7px; border-radius: 4px; background: var(--line-strong, var(--line)); }
+	.ntf .ln i + i { width: 58%; background: var(--line); }
+	.ntf .nd { flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft, color-mix(in srgb, var(--accent) 20%, transparent)); opacity: 0; animation: n-dot 12.5s var(--ease-out) calc(var(--k) * -2.5s - 1.5s) infinite; }
+	/* Five slots of 20% each: drop in (spring), sit, glide one row down; the fifth fades out under the fourth row. */
+	@keyframes n-deck {
+		0% { transform: translateY(-34px) scale(0.96); opacity: 0; z-index: 6; animation-timing-function: var(--ease-spring); }
+		4.4%, 20% { transform: translateY(0); opacity: 1; z-index: 5; animation-timing-function: var(--ease-in-out); }
+		24.4%, 40% { transform: translateY(70px); opacity: 0.92; z-index: 4; animation-timing-function: var(--ease-in-out); }
+		44.4%, 60% { transform: translateY(140px); opacity: 0.78; z-index: 3; animation-timing-function: var(--ease-in-out); }
+		64.4%, 80% { transform: translateY(210px); opacity: 0.5; z-index: 2; animation-timing-function: var(--ease-out); }
+		84.4%, 100% { transform: translateY(250px) scale(0.97); opacity: 0; z-index: 0; }
 	}
-	@keyframes n-dot { 0%, 4% { opacity: 0; } 6%, 25% { opacity: 1; } 30%, 100% { opacity: 0; } }
+	@keyframes n-dot { 0%, 3% { opacity: 0; transform: scale(0.4); } 6% { opacity: 1; transform: scale(1.25); } 8%, 19% { opacity: 1; transform: none; } 23%, 100% { opacity: 0; transform: scale(0.6); } }
 
 	/* Off screen or in a background tab: every loop in the card holds still. */
 	:global(.sx-art[data-paused] *), :global(.sx-art[data-paused] *::before), :global(.sx-art[data-paused] *::after) { animation-play-state: paused !important; }
@@ -313,13 +318,16 @@
 	@container (orientation: portrait) { .la.w { display: none; } .la.t { display: block; } }
 
 	@media (prefers-reduced-motion: reduce) {
-		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .av, .ppl .lock::after, .ppl .wait, .qr, .qual .on, .ntf .nb, .ntf .dot { animation: none; }
+		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .av, .ppl .lock::after, .ppl .wait, .qr, .qual .on, .ntf .sk, .ntf .nd { animation: none; }
 		.ppl .sp { transition: none; }
 		:global(.sx-card:hover) .ppl .sp { transform: none !important; }
-		/* The still frame: the wall at rest with 4K checked; three alerts in their rows (the newest marked), the fourth hidden. */
+		/* The still frame: the wall at rest with 4K checked; four alerts in their rows (the newest marked), the fifth hidden. */
 		.qr:first-child .bd:first-child .on { opacity: 1; }
-		.ntf .nb { transform: translateY(calc(var(--step) * var(--k))); opacity: calc(1 - var(--k) * 0.12); }
-		.ntf .nb:first-child .dot { opacity: 1; }
-		.ntf .nb:last-child { opacity: 0; }
+		.ntf .sk { transform: translateY(calc(var(--k) * 70px)); z-index: calc(5 - var(--k)); }
+		.ntf .sk:nth-child(2) { opacity: 0.92; }
+		.ntf .sk:nth-child(3) { opacity: 0.78; }
+		.ntf .sk:nth-child(4) { opacity: 0.5; }
+		.ntf .sk:nth-child(5) { opacity: 0; }
+		.ntf .sk:first-child .nd { opacity: 1; }
 	}
 </style>
