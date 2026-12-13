@@ -194,6 +194,49 @@ test('your own trait is made, used in Never and taken out of the rules when remo
 	}
 });
 
+// A trait an app sent keeps its tests; only its name is yours to change,
+// and the app sending it again leaves that name.
+test('a trait an app sent is renamed and keeps the name when sent again', async () => {
+	const me = (await (await page.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const call = (method: string, path: string, data?: unknown) => page.request.fetch(`/api/v1${path}`, { method, data, headers: { 'X-CSRF-Token': me.csrf } });
+	const was = (await (await call('GET', '/settings/old-app-api')).json()) as { enabled: boolean };
+	expect((await call('PUT', '/settings/old-app-api', { enabled: true })).ok()).toBe(true);
+	const made = (await (await call('POST', '/settings/old-app-api/keys/sonarr')).json()) as { key: string };
+	const format = { name: 'Remux-2160p (shows)', specifications: [{ name: 'remux', implementation: 'ReleaseTitleSpecification', negate: false, required: false, fields: [{ name: 'value', value: 'remux' }] }] };
+	const headers = { 'X-Api-Key': made.key, 'Content-Type': 'application/json' };
+	let formatId = 0;
+	try {
+		const sent = await page.request.post('/sonarr/api/v3/customformat', { headers, data: format });
+		expect(sent.status()).toBe(201);
+		formatId = ((await sent.json()) as { id: number }).id;
+		await page.goto('/settings/pick-rules');
+		const group = page.getByTestId('imported-traits');
+		await group.locator('summary').click();
+		await group.getByRole('button', { name: 'More for Remux-2160p (shows)' }).click();
+		await page.getByRole('menu').getByRole('menuitem', { name: 'Rename' }).click();
+		const sheet = page.getByRole('dialog', { name: 'Rename' });
+		await sheet.getByLabel('Name').fill(' ');
+		await sheet.getByRole('button', { name: 'Save' }).click();
+		await expect(sheet.locator('#ot-rename-error')).toBeVisible();
+		await sheet.getByLabel('Name').fill('Remux-2160p');
+		await sheet.evaluate((el) => Promise.all(el.getAnimations().map((x) => x.finished)));
+		expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
+		await page.setViewportSize({ width: 390, height: 844 });
+		await noSidewaysScroll(page);
+		await sheet.getByRole('button', { name: 'Save' }).click();
+		await expect(page.getByText('Remux-2160p saved')).toBeVisible();
+		await page.setViewportSize({ width: 1280, height: 720 });
+		expect((await page.request.put(`/sonarr/api/v3/customformat/${formatId}`, { headers, data: { ...format, id: formatId } })).ok()).toBe(true);
+		await page.reload();
+		await group.locator('summary').click();
+		await expect(group.getByText('Remux-2160p', { exact: true })).toBeVisible();
+	} finally {
+		if (formatId) await page.request.delete(`/sonarr/api/v3/customformat/${formatId}`, { headers });
+		await call('PUT', '/settings/old-app-api', { enabled: was.enabled });
+		await page.setViewportSize({ width: 1280, height: 720 });
+	}
+});
+
 test('a phone: the list and the editor fit without sideways scroll', async () => {
 	await page.setViewportSize({ width: 320, height: 720 });
 	await page.goto('/settings/pick-rules');
