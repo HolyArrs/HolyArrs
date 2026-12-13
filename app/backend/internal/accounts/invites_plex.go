@@ -150,6 +150,11 @@ func (a *Auth) shareWith(ctx context.Context, m LinkServer, libraries []string, 
 	if slices.ContainsFunc(have, func(x plexResource) bool { return x.ClientIdentifier == machine }) {
 		return nil, nil
 	}
+	// An invitation still waiting is not among their servers yet. One the
+	// owner sent by hand is theirs: nothing is shared or recorded.
+	if id, err := a.plexShareID(ctx, owner, machine, strconv.FormatInt(user.ID, 10)); err != nil || id != "" {
+		return nil, err
+	}
 	if libraries == nil {
 		all, err := a.plexSections(ctx, m.ID)
 		if err != nil {
@@ -192,6 +197,29 @@ func (a *Auth) plexAccept(ctx context.Context, owner, userToken string) error {
 	return a.plexTV(ctx, http.MethodPut, "/api/invites/requests/"+strconv.FormatInt(me.ID, 10)+"?friend=1&server=1&home=0", userToken, nil, nil)
 }
 
+func plexSharesPath(machine string) string {
+	return "/api/servers/" + url.PathEscape(machine) + "/shared_servers"
+}
+
+// plexShareID is the id of a person's share of a server, "" for none.
+func (a *Auth) plexShareID(ctx context.Context, owner, machine, userID string) (string, error) {
+	var got struct {
+		Shares []struct {
+			ID     string `xml:"id,attr"`
+			UserID string `xml:"userID,attr"`
+		} `xml:"SharedServer"`
+	}
+	if err := a.plexTV(ctx, http.MethodGet, plexSharesPath(machine), owner, nil, &got); err != nil {
+		return "", err
+	}
+	for _, s := range got.Shares {
+		if s.UserID == userID {
+			return s.ID, nil
+		}
+	}
+	return "", nil
+}
+
 // plexUnshare ends a person's share of a server. One that is gone already
 // counts as done.
 func (a *Auth) plexUnshare(ctx context.Context, server int64, userID string) error {
@@ -199,22 +227,11 @@ func (a *Auth) plexUnshare(ctx context.Context, server int64, userID string) err
 	if err != nil {
 		return err
 	}
-	path := "/api/servers/" + url.PathEscape(machine) + "/shared_servers"
-	var got struct {
-		Shares []struct {
-			ID     string `xml:"id,attr"`
-			UserID string `xml:"userID,attr"`
-		} `xml:"SharedServer"`
-	}
-	if err := a.plexTV(ctx, http.MethodGet, path, owner, nil, &got); err != nil {
+	id, err := a.plexShareID(ctx, owner, machine, userID)
+	if err != nil || id == "" {
 		return err
 	}
-	for _, s := range got.Shares {
-		if s.UserID == userID {
-			return a.plexTV(ctx, http.MethodDelete, path+"/"+url.PathEscape(s.ID), owner, nil, nil)
-		}
-	}
-	return nil
+	return a.plexTV(ctx, http.MethodDelete, plexSharesPath(machine)+"/"+url.PathEscape(id), owner, nil, nil)
 }
 
 // plexInviteUndo takes a share back after the join failed.

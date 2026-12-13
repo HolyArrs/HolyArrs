@@ -3,6 +3,7 @@ package accounts
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -24,6 +25,7 @@ type sharePlex struct {
 	removed  []string
 	has      bool // the person already sees the server
 	refuse   bool
+	pending  bool // the owner invited them by hand, not accepted yet
 }
 
 const ownerTok = "owner-tok"
@@ -81,7 +83,13 @@ func newSharePlex(t *testing.T) *sharePlex {
 		w.WriteHeader(http.StatusCreated)
 	}))
 	m.HandleFunc("GET /api/servers/mine-1/shared_servers", owner(func(w http.ResponseWriter, _ *http.Request) {
-		_, _ = w.Write([]byte(`<MediaContainer><SharedServer id="77" userID="4242"/><SharedServer id="78" userID="9"/></MediaContainer>`))
+		p.mu.Lock()
+		defer p.mu.Unlock()
+		out := `<SharedServer id="78" userID="9"/>`
+		if p.pending || len(p.shared) > 0 {
+			out += `<SharedServer id="77" userID="4242"/>`
+		}
+		_, _ = w.Write([]byte(`<MediaContainer>` + out + `</MediaContainer>`))
 	}))
 	m.HandleFunc("DELETE /api/servers/mine-1/shared_servers/{id}", owner(func(w http.ResponseWriter, r *http.Request) {
 		p.mu.Lock()
@@ -109,6 +117,8 @@ func sharing(t *testing.T) (*sharePlex, *fixture, person) {
 	f := gated(t, Options{PlexURL: p.srv.URL, PlexAppURL: "https://app.example.test"})
 	own := ownerOf(t, f)
 	f.a.SetMediaLinks(MediaLinks{
+		// Never called for Plex; wired as in the app.
+		Make: func(context.Context, int64, string, string, []string, string) (string, error) { return "", nil },
 		Plex: func(context.Context) ([]LinkServer, error) {
 			return []LinkServer{{ID: 3, Name: "Attic", Kind: "plex", URL: "http://attic.invalid"}}, nil
 		},
@@ -221,5 +231,58 @@ func TestInviteRevokeTurnsAccountsOff(t *testing.T) {
 	}
 	if len(off) != 1 || off[0] != "ext-ana" {
 		t.Fatalf("off %v", off)
+	}
+}
+
+// A link taken back while the person is at Plex shares nothing.
+func TestInvitePlexRevokedMidSignIn(t *testing.T) {
+	p, f, own := sharing(t)
+	tok := invite(t, f, own, `{"media_server":3}`)
+	c := client(t)
+	p.calls.Store(0)
+	base := f.srv.URL + "/api/v1/auth/invites/" + tok + "/plex/"
+	call(t, c, "POST", base+"start", "", nil)
+	if resp, out := own.do(t, f, "DELETE", "/api/v1/users/invites/"+sum(tok), ""); resp.StatusCode != 204 {
+		t.Fatalf("revoke: %d %s", resp.StatusCode, out)
+	}
+	p.confirmed.Store(true)
+	if resp, out := call(t, c, "POST", base+"finish", `{"id":77}`, nil); resp.StatusCode != 404 || len(p.shared) != 0 {
+		t.Fatalf("finish: %d %s shared %v", resp.StatusCode, out, p.shared)
+	}
+}
+
+// An invitation the owner sent by hand is left alone and never recorded.
+func TestInvitePlexPendingShareLeft(t *testing.T) {
+	p, f, own := sharing(t)
+	p.pending = true
+	tok := invite(t, f, own, `{"media_server":3}`)
+	if code, out := invitePlex(t, f, p.fakePlex, client(t), tok); code != 200 {
+		t.Fatalf("join: %d %s", code, out)
+	}
+	if _, out := own.do(t, f, "GET", "/api/v1/users/invites", ""); len(p.shared) != 0 || !strings.Contains(out, `"media_accounts":0`) {
+		t.Fatalf("shared %v list %s", p.shared, out)
+	}
+}
+
+// A turn-off that fails keeps the person, so it can be tried again.
+func TestDeleteKeepsPersonWhenTurnOffFails(t *testing.T) {
+	f := gated(t, Options{})
+	(&fakeMaker{}).wire(f)
+	down := true
+	f.a.media.TurnOff = func(context.Context, int64, string) error {
+		if down {
+			return errors.New("down")
+		}
+		return nil
+	}
+	own := ownerOf(t, f)
+	join(t, f, invite(t, f, own, `{"media_server":7}`), "ana")
+	path := "/api/v1/users/" + itoa(userID(t, f, "ana")) + "?media=off"
+	if resp, out := own.do(t, f, "DELETE", path, ""); resp.StatusCode != 502 {
+		t.Fatalf("down: %d %s", resp.StatusCode, out)
+	}
+	down = false
+	if resp, out := own.do(t, f, "DELETE", path, ""); resp.StatusCode != 200 || !strings.Contains(out, `"media_off":1`) {
+		t.Fatalf("again: %d %s", resp.StatusCode, out)
 	}
 }

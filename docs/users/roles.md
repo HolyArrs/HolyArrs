@@ -65,7 +65,7 @@ The person joins with **Plex**. HolyArrs shares the libraries and accepts the sh
 
 ### Turn their access off again
 
-When the owner deletes a person, or revokes or removes a link that made accounts, HolyArrs offers to turn those accounts off too. A Jellyfin or Emby account is disabled and keeps its watch history. A Plex share is ended. Only accounts and shares an invite made are touched.
+When the owner deletes a person, or revokes or removes a link that made accounts, HolyArrs offers to turn those accounts off too. A Jellyfin or Emby account is disabled and keeps its watch history. A Plex share is ended. Only accounts and shares an invite made are touched. If a server cannot be reached, the person or the ended link stays so you can try again.
 
 ## Roles and permissions
 

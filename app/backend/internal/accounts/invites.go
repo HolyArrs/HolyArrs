@@ -252,6 +252,23 @@ func (a *Auth) deleteInvite(w http.ResponseWriter, r *http.Request) {
 	if off && !ownerOnly(w, r) {
 		return
 	}
+	hash := r.PathValue("id")
+	// An open link people joined through stays listed once ended. Any other
+	// is removed, so its accounts are turned off first.
+	stays, turnedOff := false, 0
+	if off {
+		var err error
+		if stays, err = inviteStays(r.Context(), a.s.Read(), hash, database.FormatTime(a.now())); err != nil {
+			serverError(w, "invite", err)
+			return
+		}
+		if !stays {
+			var ok bool
+			if turnedOff, ok = a.turnOffBeforeRemoving(w, r, 0, hash); !ok {
+				return
+			}
+		}
+	}
 	var n int64
 	err := a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
 		// Admins may take back only their own invites.
@@ -263,12 +280,21 @@ func (a *Auth) deleteInvite(w http.ResponseWriter, r *http.Request) {
 		serverError(w, "invite", err)
 		return
 	}
-	if n == 0 {
+	if n == 0 && turnedOff == 0 {
 		fail(w, http.StatusNotFound, "no such open invite")
 		return
 	}
 	if off {
-		a.turnOffMade(w, r, 0, r.PathValue("id"))
+		// A link that stays is ended first, so nobody joins while its accounts
+		// go off; what fails can be tried again from its row.
+		failed := []string{}
+		if stays {
+			if turnedOff, failed, err = a.turnOffMade(r.Context(), 0, hash); err != nil {
+				serverError(w, "invite accounts", err)
+				return
+			}
+		}
+		writeJSON(w, http.StatusOK, map[string]any{"media_off": turnedOff, "media_failed": failed})
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)

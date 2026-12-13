@@ -158,6 +158,13 @@ func copyInviteHidden(ctx context.Context, q conn, hash string, id int64) error 
 	return err
 }
 
+// inviteStays says whether taking the invite back keeps it in the list.
+func inviteStays(ctx context.Context, q conn, hash, now string) (bool, error) {
+	var n int
+	err := q.QueryRowContext(ctx, "SELECT count(*) FROM invites WHERE hash = ? AND used_at IS NULL AND uses > 0 AND expires_at > ?", hash, now).Scan(&n)
+	return n > 0, err
+}
+
 // madeAccount is one media server account or Plex share an invite made.
 type madeAccount struct {
 	UserID int64

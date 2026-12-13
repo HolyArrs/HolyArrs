@@ -1,12 +1,15 @@
 package accounts
 
 import (
+	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"log"
 	"net/http"
 	"slices"
 	"strconv"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -45,22 +48,19 @@ func (a *Auth) userInviteAccounts(w http.ResponseWriter, r *http.Request) {
 }
 
 // turnOffMade turns off the accounts of one person (userID) or of one invite
-// (hash) and answers with the servers where that did not work.
-func (a *Auth) turnOffMade(w http.ResponseWriter, r *http.Request, userID int64, hash string) {
-	ctx := r.Context()
+// (hash). It returns how many went off and the servers where that did not
+// work; those stay recorded as on.
+func (a *Auth) turnOffMade(ctx context.Context, userID int64, hash string) (done int, failed []string, err error) {
+	failed = []string{}
 	made, err := madeAccounts(ctx, a.s.Read(), userID, hash)
 	if err != nil {
-		serverError(w, "invite accounts", err)
-		return
+		return 0, failed, err
 	}
 	names := a.mediaServerNames(ctx)
 	plex, err := a.invitePlexServers(ctx)
 	if err != nil {
-		serverError(w, "invite accounts", err)
-		return
+		return 0, failed, err
 	}
-	failed := []string{}
-	done := 0
 	for _, m := range made {
 		var err error
 		switch {
@@ -94,5 +94,21 @@ func (a *Auth) turnOffMade(w http.ResponseWriter, r *http.Request, userID int64,
 	if done > 0 {
 		log.Printf("auth: turned off %d media server accounts made by invites", done)
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"media_off": done, "media_failed": failed})
+	return done, failed, nil
+}
+
+// turnOffBeforeRemoving turns the accounts off while the person or link that
+// remembers them is still there, so a failure leaves something to try again
+// from. It has answered when ok is false.
+func (a *Auth) turnOffBeforeRemoving(w http.ResponseWriter, r *http.Request, userID int64, hash string) (done int, ok bool) {
+	done, failed, err := a.turnOffMade(r.Context(), userID, hash)
+	if err != nil {
+		serverError(w, "invite accounts", err)
+		return done, false
+	}
+	if len(failed) > 0 {
+		fail(w, http.StatusBadGateway, fmt.Sprintf("the account on %s could not be turned off; try again, or remove without turning it off", strings.Join(failed, ", ")))
+		return done, false
+	}
+	return done, true
 }

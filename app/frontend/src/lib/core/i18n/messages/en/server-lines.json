@@ -2805,5 +2805,6 @@
 	"server.accounts.join-this-invite-with-your-plex": "join this invite with your Plex account",
 	"server.accounts.plex-did-not-share-with-you": "Plex did not share {name} with you; try again in a moment, or ask whoever sent the link",
 	"server.accounts.the-media-server-this-invite-shares": "the media server this invite shares is not connected any more; ask whoever sent the link",
-	"server.accounts.this-invite-can-t-make-your": "this invite can't make your account any more; ask whoever sent the link"
+	"server.accounts.this-invite-can-t-make-your": "this invite can't make your account any more; ask whoever sent the link",
+	"server.accounts.the-account-on-could-not-be": "the account on {failed} could not be turned off; try again, or remove without turning it off"
 }

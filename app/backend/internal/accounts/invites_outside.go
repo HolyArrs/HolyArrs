@@ -101,6 +101,15 @@ func (a *Auth) invitePlexFinish(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	extID := strconv.FormatInt(user.ID, 10)
+	// One Plex join at a time, from the check to the write, so a share is
+	// only made for an open link and a join that fails never takes back the
+	// share another one is using.
+	a.plexJoins.Lock()
+	defer a.plexJoins.Unlock()
+	if _, _, _, _, _, open := a.openInvite(ctx, a.s.Read(), tok); !open {
+		a.inviteDone(w, r, ProviderPlex, 0, "", errInviteGone, place{})
+		return
+	}
 	share, ok := a.plexInviteShare(w, r, tok, user, pt)
 	if !ok {
 		return
