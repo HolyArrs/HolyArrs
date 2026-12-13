@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"net/http"
@@ -63,6 +64,15 @@ func (v looseValue) num() int64 {
 		return int64(f)
 	}
 	return 0
+}
+
+// full says the whole download is free: "100%", 100, or true and 1 from
+// versions that only had on and off.
+func (v looseValue) full() bool {
+	if strings.HasSuffix(v.raw, "%") || v.num() > 1 {
+		return v.num() >= 100
+	}
+	return v.yes()
 }
 
 func (v looseValue) yes() bool { return v.raw == "true" || v.num() > 0 }
@@ -147,11 +157,11 @@ func parseUnit3D(body []byte) ([]Item, error) {
 	for _, d := range a.Data {
 		x := d.Attributes
 		it := Item{
-			Title: strings.TrimSpace(x.Name), Link: x.DownloadLink, InfoURL: webLink(x.DetailsLink), GUID: x.DetailsLink,
+			Title: strings.TrimSpace(x.Name), Link: unit3dKeyless(x.DownloadLink), InfoURL: webLink(x.DetailsLink), GUID: x.DetailsLink,
 			Protocol: "torrent", Size: x.Size.num(), Files: int(x.NumFile.num()), Seeders: x.Seeders.count(),
 			TMDb: int(x.TMDb.num()), TVDB: int(x.TVDB.num()),
 			// "100%" on current versions, true on older ones; a part discount still counts against the ratio.
-			Freeleech: x.Freeleech.raw == "true" || x.Freeleech.num() >= 100, DoubleUpload: x.DoubleUpload.yes(),
+			Freeleech: x.Freeleech.full(), DoubleUpload: x.DoubleUpload.yes(),
 			Languages: mediaInfoLanguages(x.MediaInfo),
 		}
 		if len(it.Languages) == 0 {
@@ -228,7 +238,7 @@ func bdInfoLanguages(report string) []string {
 			table = line == "AUDIO:"
 			continue
 		}
-		if cols := bdColumns.Split(line, -1); table && len(cols) >= 2 && cols[0] != "Codec" && !strings.HasPrefix(cols[0], "---") {
+		if cols := bdColumns.Split(line, -1); table && len(cols) >= 2 && !strings.Contains(strings.ToLower(line), "commentary") && cols[0] != "Codec" && !strings.HasPrefix(cols[0], "---") {
 			langs = addLanguages(langs, cols[1])
 		}
 	}
@@ -236,3 +246,51 @@ func bdInfoLanguages(report string) []string {
 }
 
 var bdColumns = regexp.MustCompile(`\s{2,}`)
+
+// unit3dDownload is a download link: /torrent/download/<id>.<rsskey>.
+var unit3dDownload = regexp.MustCompile(`^(.*/torrent/download/)(\d+)\.[^/?#]+$`)
+
+// unit3dKeyless takes the person's rsskey out of a download link, so a stored
+// Release never holds it; unit3dGrabLink asks the tracker for it again at
+// grab time, which also keeps working after the person resets it. A link of
+// another shape is kept as it is.
+func unit3dKeyless(link string) string {
+	if m := unit3dDownload.FindStringSubmatch(link); m != nil {
+		return m[1] + m[2]
+	}
+	return link
+}
+
+var unit3dKeylessLink = regexp.MustCompile(`/torrent/download/(\d+)$`)
+
+// unit3dGrabLink turns a stored keyless link back into the tracker's own
+// download link, read from its API with the person's token.
+func (c *Client) unit3dGrabLink(ctx context.Context, link string) (string, error) {
+	m := unit3dKeylessLink.FindStringSubmatch(link)
+	if m == nil {
+		return link, nil
+	}
+	if c.cfg.APIKey == "" {
+		return "", &Error{Kind: KindLoginRefused, Msg: "UNIT3D needs your API token"}
+	}
+	head := http.Header{"Authorization": {"Bearer " + c.cfg.APIKey}, "Accept": {"application/json"}}
+	body, err := c.send(ctx, http.MethodGet, strings.TrimRight(c.cfg.URL, "/")+"/api/torrents/"+m[1], nil, head)
+	if err != nil {
+		return "", err
+	}
+	// The single-torrent answer is not wrapped in "data" on current versions; older ones wrap it.
+	var one struct {
+		Attributes unit3dAttrs `json:"attributes"`
+		Data       struct {
+			Attributes unit3dAttrs `json:"attributes"`
+		} `json:"data"`
+	}
+	if json.Unmarshal(body, &one) != nil {
+		return "", &Error{Kind: KindBroken, Msg: "the tracker's answer for the torrent could not be read"}
+	}
+	got := cmp.Or(one.Attributes.DownloadLink, one.Data.Attributes.DownloadLink)
+	if got == "" {
+		return "", &Error{Kind: KindBroken, Msg: "the tracker gave no download link for the torrent; it may have been removed"}
+	}
+	return got, nil
+}

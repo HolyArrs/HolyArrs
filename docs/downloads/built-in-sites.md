@@ -105,7 +105,7 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 
 Type the tracker's address (for example `https://tracker.example`) and the API token from your settings on the tracker. You can add as many UNIT3D trackers as you like, each as its own Source.
 
-The download links the tracker sends hold your own download key. HolyArrs hides it in logs.
+The download links the tracker sends hold your own download key. HolyArrs never stores it: when it sends a release to your Downloader, it asks the tracker for a fresh link, so a key you reset on the tracker keeps working.
 
 ## IPTorrents: user ID and passkey
 

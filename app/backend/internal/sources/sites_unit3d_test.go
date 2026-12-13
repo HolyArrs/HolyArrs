@@ -9,7 +9,6 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
@@ -34,6 +33,10 @@ func unit3dServer(t *testing.T, answer func(r *http.Request) string) (*Client, *
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer tok" {
 			http.Error(w, `{"message":"Unauthenticated."}`, http.StatusUnauthorized)
+			return
+		}
+		if r.URL.Path == "/api/torrents/123" {
+			_, _ = w.Write([]byte(`{"type":"torrent","id":"123","attributes":{"name":"x","download_link":"https://tracker.example/torrent/download/123.fresh-rsskey"}}`))
 			return
 		}
 		if r.URL.Path != "/api/torrents/filter" {
@@ -70,8 +73,8 @@ func TestUnit3DReadsTheTracker(t *testing.T) {
 	if it.TMDb != 1368337 || it.IMDb != "33764258" || it.Published.IsZero() || it.InfoURL != "https://tracker.example/torrents/123" {
 		t.Errorf("item %+v", it)
 	}
-	if got := logs.RedactPatterns("fetch " + it.Link + " failed"); strings.Contains(got, "0123456789abcdef") {
-		t.Errorf("the rsskey is not masked: %s", got)
+	if it.Link != "https://tracker.example/torrent/download/123" {
+		t.Errorf("stored link %q still holds the rsskey", it.Link)
 	}
 }
 
@@ -155,5 +158,33 @@ func TestUnit3DLanguagesReachTheJudge(t *testing.T) {
 	p := parseItem(items[0], releasename.Hints{Size: items[0].Size})
 	if !slices.Equal(p.Languages, []string{"uk", "en"}) || !p.Has("multi_known") && p.Has("multi") {
 		t.Fatalf("parsed languages %v", p.Languages)
+	}
+}
+
+// The rsskey is never stored: the grab asks the tracker for the link again.
+func TestUnit3DGrabAsksForTheLink(t *testing.T) {
+	c, _ := unit3dServer(t, func(*http.Request) string { return unit3dFull() })
+	got, err := c.unit3dGrabLink(context.Background(), "https://tracker.example/torrent/download/123")
+	if err != nil || got != "https://tracker.example/torrent/download/123.fresh-rsskey" {
+		t.Fatalf("link %q, err %v", got, err)
+	}
+	if got, _ := c.unit3dGrabLink(context.Background(), "magnet:?xt=urn:btih:abc"); got != "magnet:?xt=urn:btih:abc" {
+		t.Errorf("a magnet changed: %q", got)
+	}
+	if k := unit3dKeyless("https://t.example/dl/odd-shape"); k != "https://t.example/dl/odd-shape" {
+		t.Errorf("odd link changed: %q", k)
+	}
+}
+
+func TestUnit3DFreeleechSpellings(t *testing.T) {
+	for raw, want := range map[string]bool{`"100%"`: true, `100`: true, `true`: true, `1`: true, `"50%"`: false, `50`: false, `0`: false, `false`: false, `null`: false, `"0%"`: false} {
+		var v looseValue
+		_ = v.UnmarshalJSON([]byte(raw))
+		if v.full() != want {
+			t.Errorf("%s: full %v, want %v", raw, v.full(), want)
+		}
+	}
+	if got := bdInfoLanguages("AUDIO:\n\nCodec  Language  Bitrate\nDolby Digital Audio  French  192 kbps  2.0 / Commentary\n"); len(got) != 0 {
+		t.Errorf("commentary row read: %v", got)
 	}
 }
