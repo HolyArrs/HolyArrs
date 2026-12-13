@@ -54,15 +54,15 @@
 			<fieldset>
 				<legend>{t('discover.catalog.released')}</legend>
 				<div class="pair">
-					<label>{t('discover.catalog.from')}<input type="date" bind:value={draft.from} /></label>
-					<label>{t('discover.catalog.to')}<input type="date" bind:value={draft.to} /></label>
+					<label>{t('discover.catalog.from')}<input class="input" type="date" bind:value={draft.from} /></label>
+					<label>{t('discover.catalog.to')}<input class="input" type="date" bind:value={draft.to} /></label>
 				</div>
 			</fieldset>
 			<fieldset>
 				<legend>{t('discover.catalog.score')}</legend>
 				<div class="pair">
-					<label>{t('discover.catalog.from')}<select bind:value={draft.min}>{#each scores as n (n)}<option value={n}>{n}</option>{/each}</select></label>
-					<label>{t('discover.catalog.to')}<select bind:value={draft.max}>{#each scores as n (n)}<option value={n}>{n}</option>{/each}</select></label>
+					<label>{t('discover.catalog.from')}<select class="input" bind:value={draft.min}>{#each scores as n (n)}<option value={n}>{n}</option>{/each}</select></label>
+					<label>{t('discover.catalog.to')}<select class="input" bind:value={draft.max}>{#each scores as n (n)}<option value={n}>{n}</option>{/each}</select></label>
 				</div>
 			</fieldset>
 		</div>

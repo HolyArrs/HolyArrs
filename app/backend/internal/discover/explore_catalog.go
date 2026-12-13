@@ -18,9 +18,10 @@ import (
 
 const (
 	// catalogWant is how many titles one answer tries to hold before it stops
-	// reading further TMDB pages; catalogReads caps those reads.
+	// reading further TMDB pages; catalogReads caps the lists read for that, so
+	// several kinds and languages never multiply into a burst.
 	catalogWant  = 18
-	catalogReads = 4
+	catalogReads = 12
 	// catalogMaxPage is the last page TMDB serves.
 	catalogMaxPage = 500
 	// catalogMaxPick caps the genres and languages of one filter.
@@ -142,7 +143,8 @@ func catalogRead(ctx context.Context, pager metadata.PagedLister, lister metadat
 	}
 	out := []metadata.DiscoverItem{}
 	seen := map[string]bool{}
-	for reads := 0; reads < catalogReads && len(out) < catalogWant && page <= catalogMaxPage; reads, page = reads+1, page+1 {
+	// The first page of every list is always read; more only within the cap.
+	for reads := 0; (reads == 0 || reads+len(sources) <= catalogReads) && len(out) < catalogWant && page <= catalogMaxPage; page++ {
 		var batch []metadata.DiscoverItem
 		more := false
 		for _, s := range sources {
@@ -150,6 +152,7 @@ func catalogRead(ctx context.Context, pager metadata.PagedLister, lister metadat
 				continue
 			}
 			s.q.Set("page", strconv.Itoa(page))
+			reads++
 			got, pages, err := pager.ExplorePage(ctx, s.kind, s.path, s.q)
 			if err != nil {
 				// Keep what was read; the next ask starts at this page.

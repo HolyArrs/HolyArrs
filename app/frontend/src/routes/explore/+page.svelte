@@ -605,7 +605,7 @@
 		{/if}
 		{#if type !== 'music'}
 			<div class="genre-pick">
-				<button class="filter-btn" type="button" aria-haspopup="dialog" onclick={openFilters}><Icon name="sliders" size={16} /><span>{t('discover.catalog.filters')}</span></button>
+				<button class="trigger filter-btn" type="button" aria-haspopup="dialog" onclick={openFilters}><Icon name="sliders" size={16} /><span>{t('discover.catalog.filters')}</span></button>
 			</div>
 		{/if}
 	</div>
@@ -825,11 +825,11 @@
 	.genre-pick :global(.panel) { max-height: min(calc(100dvh - var(--topbar, 64px) - 96px), 560px); padding: 0; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--text) 28%, transparent) transparent; }
 	.genre-pick :global(.panel::-webkit-scrollbar) { width: 8px; }
 	.genre-pick :global(.panel::-webkit-scrollbar-thumb) { border-radius: calc(8px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 28%, transparent); }
-	.filter-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: var(--r-btn); font: 600 14px/1 var(--font-ui); background: var(--surface-2); color: var(--text); white-space: nowrap; }
+	/* Filters wears Genres' pill (the .trigger rules above). */
+	.filter-btn { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
 	.filter-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	@media (pointer: coarse) { .filter-btn { min-height: 44px; } }
 	/* Phones: the glyph alone, so the tabs and Genres keep their room. */
-	@media (max-width: 599px) { .filter-btn { width: 44px; justify-content: center; padding: 0; } .filter-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
+	@media (max-width: 599px) { .genre-pick .filter-btn { width: 44px; justify-content: center; padding: 0; } .filter-btn span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); } }
 	.genre-tiles { padding: 14px; }
 	@media (max-width: 767px) { .genre-pick :global(.panel) { max-width: calc(100vw - 16px); } .genre-tiles { padding: 10px; } }
 	.sentinel { height: 1px; }
