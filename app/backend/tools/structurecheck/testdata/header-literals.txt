@@ -73,3 +73,5 @@ X-YouTube-Client-Version
 simkl-api-key
 trakt-api-key
 trakt-api-version
+wetrakr-api-key
+wetrakr-api-version

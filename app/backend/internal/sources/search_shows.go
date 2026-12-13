@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"log"
 	"path"
 	"path/filepath"
 	"slices"
@@ -112,7 +113,7 @@ func EpisodeLabel(it mediafiles.Item) string {
 // currentOfFile describes the file a Slot of Title ti holds and whether that file is present.
 func currentOfFile(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafiles.Slot, pr mediafiles.PickRules) (*mediafiles.Current, bool) {
 	if sl.FileID == nil {
-		return nil, false
+		return currentOfServerCopy(ctx, db, ti, sl.ItemID, pr), false
 	}
 	var f mediafiles.File
 	if err := mediafiles.LoadFile(ctx, db, *sl.FileID, &f); err != nil || f.State != "present" {
@@ -137,6 +138,35 @@ func currentOfFile(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl medi
 		}
 	}
 	return nil, true
+}
+
+// currentOfServerCopy is the copy a media server holds of the Slot's item,
+// for a title added to get better copies than that one.
+func currentOfServerCopy(ctx context.Context, db *sql.DB, ti mediafiles.Title, itemID int64, pr mediafiles.PickRules) *mediafiles.Current {
+	if (ti.Kind != "movie" && ti.Kind != "show") || !mediafiles.UpgradesOverServer(ctx, db, ti.ID) {
+		return nil
+	}
+	var season, episode int
+	if ti.Kind == "show" {
+		var it mediafiles.Item
+		if mediafiles.LoadItem(ctx, db, itemID, &it) != nil {
+			return nil
+		}
+		if it.Numbers.Season != nil {
+			season = *it.Numbers.Season
+		}
+		if it.Numbers.Episode != nil {
+			episode = *it.Numbers.Episode
+		}
+	}
+	c, ok, err := mediafiles.ServerCopyOf(ctx, db, ti.Kind, ti.SourceIDs, season, episode)
+	if err != nil {
+		log.Printf("sources: server copies of title %d: %v", ti.ID, err)
+	}
+	if !ok {
+		return nil
+	}
+	return c.Current(ti, pr.Body)
 }
 
 // trackFormat is the format word of a track file: its extension, or for a file
@@ -401,6 +431,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			// Judge compares one Slot's copy: the advice for that Slot.
 			rels[i].PolicyUpgrade = set.upgrades[ss.SlotIDs[0]]
 		}
+		rels[i].WholeMinutes = ss.WholeMinutes
 		vs[i] = copyChoiceVerdict(set.ti, set.ver, rels[i], mediafiles.Judge(rels[i], ss, body))
 	}
 	if set.window > 0 {
@@ -490,11 +521,15 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 		ss.MatchReasons = append(ss.MatchReasons, matchFail("not_asked", "holds "+coverLabel(covered)+", not what was searched for"))
 		return
 	}
-	runtime := 0
+	runtime, whole := 0, past == ""
 	for _, e := range covered {
 		runtime += e.runtime
+		whole = whole && e.runtime > 0
 	}
 	ss.RuntimeMinutes = runtime
+	if whole {
+		ss.WholeMinutes = runtime
+	}
 	// No length known: count the episodes instead.
 	if runtime == 0 {
 		ss.FloorEpisodes = len(covered)

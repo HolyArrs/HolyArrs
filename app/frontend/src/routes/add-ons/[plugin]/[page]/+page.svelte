@@ -12,7 +12,7 @@
 	import { to } from '#lib/core/paths.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import { bridgeCall, openCall, playerCall, pluginPages, themedPage, type PlayerCall } from '#lib/ui/plugin-cards.ts';
+	import { bridgeCall, openCall, playerCall, pluginPages, themedPage, withTitle, type PlayerCall } from '#lib/ui/plugin-cards.ts';
 
 	const plugin = $derived(page.params.plugin ?? '');
 	const pageId = $derived(page.params.page ?? '');
@@ -28,12 +28,14 @@
 	$effect(() => {
 		const pl = plugin;
 		const pg = pageId;
+		// Set when the page was opened from a title's menu.
+		const query = page.url.searchParams;
 		failed = false;
 		src = '';
 		streamUrl = '';
 		void pluginPages().then((ps) => (title = ps.find((p) => p.plugin === pl && p.id === pg)?.title ?? pg));
 		api.post<{ url: string }>(`/plugin-pages/${encodeURIComponent(pl)}/${encodeURIComponent(pg)}/open`)
-			.then((r) => (src = themedPage(r.url, theme.value)))
+			.then((r) => (src = withTitle(themedPage(r.url, theme.value), query)))
 			.catch(() => (failed = true));
 	});
 

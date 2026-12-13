@@ -38,9 +38,15 @@ These decide where approved titles go and which Pick rules they get.
 | **Music folder**, **Music quality** | The same for artists and albums | First music Library folder, and that folder's quality |
 | **Search when approved** | Search as soon as a request is approved. Movies at once, shows at the next feed check | On |
 | **4K copy** | Folder and Pick rules for approved 4K requests, kept as their own copy | Same folder as other requests, and the quality named 4K |
-| **Anime** | Folder for approved requests for anime movies, and one for anime shows | Same folder as other requests |
+| **Anime** | For anime movies and anime shows each: folder, quality, whether a 4K copy is added, and the 4K folder and quality | Same as other requests |
 
-A title counts as anime when its page says so. A folder the approver picks wins over the anime folder, and a 4K request still goes to the 4K folder when one is set. The quality stays the one for requests: leave **Movie quality** and **Show quality** on the folder's quality to use the anime folder's own.
+A title counts as anime when its page says so. A quality or folder the person or the approver picks wins over the anime one, and a person's own folder wins over the anime folder.
+
+**4K copy** under **Anime** has three choices. **Same as other requests** follows the Movies and TV defaults. **Always add one** gives every new anime title a 4K copy. **Never** gives anime no 4K copy: a 4K request for anime becomes a Standard one.
+
+### Both copies from one request
+
+Switch on **Also keep a 4K copy** in **Settings > Movies and TV defaults** and every new movie or show gets a 1080p and a 4K Version, from a request, a Plex watchlist, an Outside list, an import, a connected Radarr or Sonarr style app, or an add by hand. A title already in the Library is not changed. This applies to everyone's requests, including people who may not request 4K. There must be a 4K quality: pick one there, or name one **4K**.
 
 ### Approvals
 

@@ -281,7 +281,7 @@ func (o *openSubtitles) Search(ctx context.Context, q Query) ([]Candidate, error
 			c.MatchedByID = (imdb > 0 && f.IMDbID == imdb) || (tmdb > 0 && f.TMDBID == tmdb)
 		}
 		if a.MovieHashMatch && q.Hash != "" {
-			c.MatchedByID = true
+			c.MatchedByID, c.HashMatch = true, true
 		}
 		out = append(out, c)
 	}

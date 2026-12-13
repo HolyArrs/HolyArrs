@@ -147,6 +147,12 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if opt.Specials != nil {
 		defs.KeepSpecials = *opt.Specials
 	}
+	if opt.UpgradeOverServer {
+		// Only what the server holds is replaced, matched by season and
+		// episode in the aired order servers number by.
+		opt.Seasons, opt.KeepUpToDate = library.SeasonsAll, nil
+		opt.NewSeasons, opt.EpisodeOrder = "none", library.OrderAired
+	}
 	if opt.Seasons == "" {
 		opt.Seasons = defs.SeasonChoice
 	}
@@ -193,23 +199,6 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if h := library.CheckUse(lf, s.DownloadFolders(ctx)); !hands && !h.Usable() {
 		return 0, 0, &library.FolderError{Health: h}
 	}
-	if len(opt.MoreVersions) > 5 {
-		return 0, 0, library.ErrTooManyVersions
-	}
-	for i, mv := range opt.MoreVersions {
-		if _, err := library.CleanLabel(mv.Label); err != nil {
-			return 0, 0, err
-		}
-		if mv.LibraryFolderID == 0 {
-			mv.LibraryFolderID = library.RulesFolder(ctx, db, mv.PickRulesID, "show")
-			opt.MoreVersions[i] = mv
-		}
-		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
-			if _, err := library.CheckVersionFolder(ctx, db, mv.LibraryFolderID, "show", s.DownloadFolders(ctx)); err != nil {
-				return 0, 0, err
-			}
-		}
-	}
 	sh, err := s.LookupShow(ctx, id, opt.Source)
 	if err != nil {
 		return 0, 0, err
@@ -240,6 +229,52 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		opt.Adopt.inspected = inspectAdoptFiles(opt.Adopt.LibraryPath, adoptFiles)
 		if opt.SeasonFolders == "" {
 			opt.SeasonFolders = library.SeasonFoldersOnDisk(opt.Adopt.FolderName, adoptFiles)
+		}
+	}
+	// A nil list takes the server's default copies; an empty one is the
+	// caller's own choice of none.
+	if opt.MoreVersions == nil {
+		c := opt.Copies
+		if c == nil {
+			d, err := library.DefaultCopies(ctx, db, "show")
+			if err != nil {
+				return 0, 0, err
+			}
+			c = &d
+		}
+		main := opt.PickRulesID
+		if main == 0 && lf.DefaultPickRules != nil {
+			main = *lf.DefaultPickRules
+		}
+		mv, fourK, ok, err := library.SecondCopy(ctx, db, "show", *c, main, opt.MainFourK || mostlyFourK(opt.Adopt), opt.MainLabel)
+		if err != nil {
+			return 0, 0, err
+		}
+		if ok {
+			opt.MainFourK, opt.MoreVersions = fourK, []library.VersionInput{mv}
+		}
+	}
+	if len(opt.MoreVersions) > 5 {
+		return 0, 0, library.ErrTooManyVersions
+	}
+	for i, mv := range opt.MoreVersions {
+		if _, err := library.CleanLabel(mv.Label); err != nil {
+			return 0, 0, err
+		}
+		if mv.LibraryFolderID == 0 {
+			mv.LibraryFolderID = library.RulesFolder(ctx, db, mv.PickRulesID, "show")
+			opt.MoreVersions[i] = mv
+		}
+		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
+			if _, err := library.CheckVersionFolder(ctx, db, mv.LibraryFolderID, "show", s.DownloadFolders(ctx)); err != nil {
+				return 0, 0, err
+			}
+		}
+	}
+	var copies map[[2]int]mediafiles.ServerCopy
+	if opt.UpgradeOverServer {
+		if copies, err = mediafiles.ServerCopies(ctx, db, "show", sh.IDs); err != nil {
+			return 0, 0, err
 		}
 	}
 	now := s.Clock()
@@ -342,6 +377,19 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 				if _, err := tx.Exec("UPDATE items SET keep_up_to_date = 1, updated_at = ?, updated_by = ? WHERE part_id IN (SELECT id FROM parts WHERE title_id = ? AND kind = 'season' AND number = ?)", ts, who, t.ID, n); err != nil {
 					return err
 				}
+			}
+		}
+		if opt.UpgradeOverServer {
+			if err := mediafiles.SetUpgradeOverServer(tx, t.ID); err != nil {
+				return err
+			}
+			var rules mediafiles.PickRules
+			if err := database.Get(ctx, tx, "pick_rules", prID, &rules); err != nil {
+				return err
+			}
+			opt.KeepEpisode = func(season, episode int, _ *time.Time) bool {
+				c, ok := copies[[2]int{season, episode}]
+				return ok && !c.GoodEnough(t, rules.Body)
 			}
 		}
 		if keep && opt.KeepEpisode != nil {

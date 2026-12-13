@@ -553,10 +553,15 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 			return Result{}, err
 		}
 	}
+	q, err := s.animeLine(ctx, domain.Ask{Kind: "movie", TMDBID: tmdbID}, q)
+	if err != nil {
+		return Result{}, err
+	}
+	fourK = q.ID == QualityFourK
 	// An open ask for the same movie and copy: join it. The lines on the
 	// main copy share one open ask.
 	var openID int64
-	err := db.QueryRowContext(ctx, askSQL, tmdbID, q.ID, q.Extra).Scan(&openID)
+	err = db.QueryRowContext(ctx, askSQL, tmdbID, q.ID, q.Extra).Scan(&openID)
 	if err != nil && !errors.Is(err, sql.ErrNoRows) {
 		return Result{}, err
 	}
@@ -574,6 +579,9 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 			return Result{}, err
 		}
 		if vid != 0 {
+			if p4, l, ok := s.fourKInstead(ctx, p, tid, "movie", q); ok {
+				return s.ask(ctx, p4, tmdbID, l, retried)
+			}
 			var n int
 			_ = db.QueryRowContext(ctx, askSQL2, tid, vid).Scan(&n)
 			return Result{}, &InLibraryError{TitleID: tid, Ready: n > 0}
@@ -584,6 +592,10 @@ func (s *Service) ask(ctx context.Context, p Person, tmdbID string, q QualityLin
 		if on, err := mediaservers.OwnedOn(ctx, db, "movie", map[string]string{"tmdb": tmdbID}); err != nil {
 			return Result{}, err
 		} else if len(on) > 0 {
+			// The server holds the plain copy; theirs still lacks the 4K one.
+			if p4, l, ok := s.fourKInstead(ctx, p, 0, "movie", q); ok {
+				return s.ask(ctx, p4, tmdbID, l, retried)
+			}
 			return Result{}, &InLibraryError{Ready: true, Server: on[0]}
 		}
 	}
@@ -674,6 +686,8 @@ func (s *Service) join(ctx context.Context, p Person, id int64) (Result, error) 
 		if got, _, err := s.decide(ctx, a.ID, p, ApproveOptions{}, true); err == nil {
 			a = got
 		}
+	} else {
+		s.joinBoth(ctx, a, p)
 	}
 	s.changed(ctx, a.ID)
 	return Result{Ask: a, Joined: true}, nil

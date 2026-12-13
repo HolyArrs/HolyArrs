@@ -29,6 +29,9 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 		if !h.mayOpen(who, p.Plugin, p.ID) {
 			continue
 		}
+		if h.Name != nil {
+			p.PluginName = h.Name(p.Plugin)
+		}
 		if who.Role == webserver.RoleOwner && h.Access != nil {
 			p.For, p.Kids = h.Access(p.Plugin, p.ID)
 		}

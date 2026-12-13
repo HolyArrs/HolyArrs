@@ -12,6 +12,7 @@
 	import FollowButton from '#lib/ui/FollowButton.svelte';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
 	import ActionMenu from '#lib/ui/ActionMenu.svelte';
+	import { pluginPages, withPluginActions, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import SeasonFolderTree from './SeasonFolderTree.svelte';
@@ -137,11 +138,13 @@
 	const curSeason = $derived(show?.seasons.find((x) => x.number === cur));
 	const statusWord = (s: string): string => ({ running: t('shows.page.running'), ended: t('shows.page.ended'), announced: t('shows.page.announced') })[s] ?? s;
 	const heroMeta = $derived([title.year ? String(title.year) : '', show?.seasons.length ? t(show.seasons.length === 1 ? 'shows.page.seasonCountOne' : 'shows.page.seasonCountOther', { n: show.seasons.length }) : '', show?.network ?? '', show ? statusWord(show.status) : '', ...(title.genres?.length ? title.genres : (rich?.genres ?? [])).slice(0, 2)].filter(Boolean));
-	const heroBadges = $derived(qualityBadges(title.slots.map((s) => s.file)));
+	const heroBadges = $derived(qualityBadges(title.show_files ?? []));
 	const nextWords = $derived(show?.next_air_date ? date(show.next_air_date) : '');
 	const heroKind = $derived(show?.missing ? 'missing' : show?.in_library ? 'in_library' : show?.not_out_yet ? 'coming_soon' : 'missing');
 	// Staff also see how many episodes are missing.
 	const heroWords = $derived(audienceStatus(!staff && show?.in_library ? 'in_library' : heroKind, staff ? 'staff' : 'member', { tracked: true, titleKind: 'show' }));
+	let actionPages = $state<PluginPageEntry[]>([]);
+	void pluginPages().then((p) => (actionPages = p));
 	const heroItems = $derived<MenuItem[]>([
 		{ label: t('shows.search.now'), icon: 'search', onselect: searchShow, disabled: searching === 'show' },
 		{ label: t('shows.sheet.keep'), checked: title.keep_up_to_date, disabled: busy === 'show', onselect: () => setKeep(!title.keep_up_to_date) },
@@ -153,6 +156,8 @@
 		{ kind: 'separator' },
 		{ label: t('shows.page.deleteShow'), icon: 'trash', destructive: true, onselect: () => deleter?.open() }
 	]);
+	// Plugin actions sit under the staff's own entries; anyone else gets just them.
+	const moreItems = $derived(withPluginActions(staff ? heroItems : [], actionPages, 'show', title.id));
 
 	$effect(() => {
 		const id = title?.id;
@@ -540,10 +545,11 @@
 	{#snippet actions()}
 		{#if staff}
 			<ActionButton icon="library" label={t('shows.page.goLibrary')} caption={t('shows.page.inLibraryCaption')} primary onclick={toLibrary} data-testid="hero-library" />
-			<ActionMenu label={t('shows.page.moreActions')} caption={t('shows.page.more')} icon="more" items={heroItems} />
+			<ActionMenu label={t('shows.page.moreActions')} caption={t('shows.page.more')} icon="more" items={moreItems} />
 		{:else if session.can('ask')}
 			<ActionButton icon="wish" label={t('shows.page.askSeasons')} primary onclick={askMore} data-testid="ask-seasons-more" />
 		{/if}
+		{#if !staff && moreItems.length}<ActionMenu label={t('shows.page.moreActions')} caption={t('shows.page.more')} icon="more" items={moreItems} />{/if}
 		<FollowButton titleId={title.id} kind="show" />
 	{/snippet}
 </TitleHero>

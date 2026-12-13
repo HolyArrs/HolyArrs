@@ -9,6 +9,7 @@ import (
 	"log"
 	"net/http"
 	"net/url"
+	"strconv"
 	"strings"
 	"time"
 
@@ -267,42 +268,6 @@ func parsePlexParts(langs TrackLanguages, b []byte) ([]plexPart, error) {
 	return out, nil
 }
 
-// plexEpisode is one episode in a Plex TV library's episode list.
-type plexEpisode struct {
-	key, show, updatedAt string
-}
-
-// plexEpisodes reads every episode of one Plex TV library a page at a time,
-// with the show it belongs to and its updatedAt, which moves when its file is
-// replaced. One list per library, so a pass costs no request per show.
-func (l *Linker) plexEpisodes(ctx context.Context, m domain.MediaServer, section string) ([]plexEpisode, error) {
-	var out []plexEpisode
-	for start := 0; ; start += watchPage {
-		b, err := l.do(ctx, m, http.MethodGet, "/library/sections/"+url.PathEscape(section)+"/all?type=4"+plexRange(start), nil)
-		if err != nil {
-			return nil, err
-		}
-		var mc struct {
-			Videos []struct {
-				RatingKey string `xml:"ratingKey,attr"`
-				Show      string `xml:"grandparentRatingKey,attr"`
-				UpdatedAt string `xml:"updatedAt,attr"`
-			} `xml:"Video"`
-		}
-		if err := outbound.UnmarshalXML(b, &mc); err != nil {
-			return nil, errors.New("the server's answer was not a Plex episode list")
-		}
-		for _, v := range mc.Videos {
-			if v.RatingKey != "" {
-				out = append(out, plexEpisode{key: v.RatingKey, show: v.Show, updatedAt: v.UpdatedAt})
-			}
-		}
-		if len(mc.Videos) < watchPage {
-			return out, nil
-		}
-	}
-}
-
 // setPlexPart picks a file's tracks; empty ids are left as they are.
 func (l *Linker) setPlexPart(ctx context.Context, m domain.MediaServer, partID, audio, subs string) error {
 	q := url.Values{}
@@ -410,7 +375,7 @@ func (l *Linker) tracksPlex(ctx context.Context, m domain.MediaServer, set Track
 		}
 	}
 	for _, sec := range order {
-		eps, err := l.plexEpisodes(ctx, m, sec)
+		eps, err := l.plexLibrary(ctx, m, sec, plexEpisodeType)
 		if err != nil {
 			return n, err
 		}
@@ -484,6 +449,12 @@ func firstLang(langs TrackLanguages, list []string) string {
 	return langs.three(list[0])
 }
 
+// jellyCheck is one person's last default tracks check.
+type jellyCheck struct {
+	choice string
+	at     time.Time
+}
+
 // tracksJelly gives the first language of each list to the people on one
 // Jellyfin or Emby server who did not pick their own.
 func (l *Linker) tracksJelly(ctx context.Context, m domain.MediaServer, set TrackSettings, prev string) (int, error) {
@@ -494,7 +465,15 @@ func (l *Linker) tracksJelly(ctx context.Context, m domain.MediaServer, set Trac
 		return 0, err
 	}
 	n := 0
+	// A person checked for this choice is not asked about again for a day.
+	choice := audio + "|" + subs
 	for id := range ids {
+		who := strconv.FormatInt(m.ID, 10) + "|" + id
+		if v, ok := l.jellyTracked.Load(who); ok {
+			if was := v.(jellyCheck); was.choice == choice && time.Since(was.at) < indexWhole {
+				continue
+			}
+		}
 		b, err := l.do(ctx, m, http.MethodGet, "/Users/"+url.PathEscape(id), nil)
 		if err != nil {
 			return n, err
@@ -506,6 +485,7 @@ func (l *Linker) tracksJelly(ctx context.Context, m domain.MediaServer, set Trac
 			return n, errors.New("the server's answer was not a person's settings")
 		}
 		if !jellyGive(u.Configuration, audio, subs, pa, ps) {
+			l.jellyTracked.Store(who, jellyCheck{choice, time.Now()})
 			continue
 		}
 		body, err := json.Marshal(u.Configuration)
@@ -515,6 +495,7 @@ func (l *Linker) tracksJelly(ctx context.Context, m domain.MediaServer, set Trac
 		if _, err := l.do(ctx, m, http.MethodPost, "/Users/"+url.PathEscape(id)+"/Configuration", body); err != nil {
 			return n, err
 		}
+		l.jellyTracked.Store(who, jellyCheck{choice, time.Now()})
 		n++
 	}
 	return n, nil
@@ -523,6 +504,7 @@ func (l *Linker) tracksJelly(ctx context.Context, m domain.MediaServer, set Trac
 // SetDefaultTracks sets the default tracks on every switched-on Plex,
 // Jellyfin and Emby server. It answers how many files and people changed.
 func (l *Linker) SetDefaultTracks(ctx context.Context) (int, error) {
+	ctx = background(ctx)
 	l.tracking.Lock()
 	defer l.tracking.Unlock()
 	set := ReadTrackSettings(ctx, l.Store.Read())
