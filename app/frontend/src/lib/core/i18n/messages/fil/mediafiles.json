@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Orihinal: {name}",
 	"mediafiles.ownTitle.useOriginal": "Gamitin ang orihinal na pamagat",
 	"mediafiles.ownTitle.change": "Palitan",
-	"mediafiles.ownTitle.renameNote": "Pananatilihin ng mga file na nasa Library ang kanilang pangalan hanggang gamitin mo ang {action}."
+	"mediafiles.ownTitle.renameNote": "Pananatilihin ng mga file na nasa Library ang kanilang pangalan hanggang gamitin mo ang {action}.",
+	"mediafiles.heldBetter.title": "May naghihintay na mas magandang kopya",
+	"mediafiles.heldBetter.current": "Nasa Library mo",
+	"mediafiles.heldBetter.step": "Antas ng kalidad",
+	"mediafiles.heldBetter.fact.resolution": "Resolution",
+	"mediafiles.heldBetter.fact.source": "Source",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Mga Wika",
+	"mediafiles.heldBetter.fact.group": "Release group",
+	"mediafiles.heldBetter.points": "Puntos",
+	"mediafiles.heldBetter.why": "Bakit ito itinuturing na mas maganda",
+	"mediafiles.heldBetter.replace": "Palitan ng mas magandang kopya"
 }

@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Оригинал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Использовать оригинальное название",
 	"mediafiles.ownTitle.change": "Изменить",
-	"mediafiles.ownTitle.renameNote": "Файлы в библиотеке сохраняют свои имена, пока вы не используете «{action}»."
+	"mediafiles.ownTitle.renameNote": "Файлы в библиотеке сохраняют свои имена, пока вы не используете «{action}».",
+	"mediafiles.heldBetter.title": "Лучшая копия ожидает",
+	"mediafiles.heldBetter.current": "В вашей Медиатеке",
+	"mediafiles.heldBetter.step": "Ступень качества",
+	"mediafiles.heldBetter.fact.resolution": "Разрешение",
+	"mediafiles.heldBetter.fact.source": "Источник",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Звук",
+	"mediafiles.heldBetter.fact.languages": "Языки",
+	"mediafiles.heldBetter.fact.group": "Релиз-группа",
+	"mediafiles.heldBetter.points": "Баллы",
+	"mediafiles.heldBetter.why": "Почему она считается лучше",
+	"mediafiles.heldBetter.replace": "Заменить лучшей копией"
 }

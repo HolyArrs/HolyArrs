@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "ដើម៖ {name}",
 	"mediafiles.ownTitle.useOriginal": "ប្រើចំណងជើងដើម",
 	"mediafiles.ownTitle.change": "ប្ដូរ",
-	"mediafiles.ownTitle.renameNote": "ឯកសារដែលនៅក្នុងបណ្ណាល័យរួចរក្សាឈ្មោះរបស់វា រហូតដល់អ្នកប្រើ {action}។"
+	"mediafiles.ownTitle.renameNote": "ឯកសារដែលនៅក្នុងបណ្ណាល័យរួចរក្សាឈ្មោះរបស់វា រហូតដល់អ្នកប្រើ {action}។",
+	"mediafiles.heldBetter.title": "ច្បាប់ចម្លងល្អជាងកំពុងរង់ចាំ",
+	"mediafiles.heldBetter.current": "នៅក្នុងបណ្ណាល័យ",
+	"mediafiles.heldBetter.step": "កម្រិតគុណភាព",
+	"mediafiles.heldBetter.fact.resolution": "គុណភាពបង្ហាញ",
+	"mediafiles.heldBetter.fact.source": "ប្រភព",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "សំឡេង",
+	"mediafiles.heldBetter.fact.languages": "ភាសា",
+	"mediafiles.heldBetter.fact.group": "ក្រុមចេញផ្សាយ",
+	"mediafiles.heldBetter.points": "ពិន្ទុ",
+	"mediafiles.heldBetter.why": "ហេតុអ្វីចាត់ទុកថាល្អជាង",
+	"mediafiles.heldBetter.replace": "ជំនួសដោយច្បាប់ចម្លងល្អជាង"
 }

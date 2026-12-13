@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Бастапқы: {name}",
 	"mediafiles.ownTitle.useOriginal": "Бастапқы атауды пайдалану",
 	"mediafiles.ownTitle.change": "Өзгерту",
-	"mediafiles.ownTitle.renameNote": "Кітапханадағы файлдар {action} пайдаланғанша өз атауларын сақтайды."
+	"mediafiles.ownTitle.renameNote": "Кітапханадағы файлдар {action} пайдаланғанша өз атауларын сақтайды.",
+	"mediafiles.heldBetter.title": "Жақсырақ көшірме күтіп тұр",
+	"mediafiles.heldBetter.current": "Кітапханаңызда",
+	"mediafiles.heldBetter.step": "Сапа деңгейі",
+	"mediafiles.heldBetter.fact.resolution": "Ажыратымдылық",
+	"mediafiles.heldBetter.fact.source": "Дереккөз",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Дыбыс",
+	"mediafiles.heldBetter.fact.languages": "Тілдер",
+	"mediafiles.heldBetter.fact.group": "Шығарылым тобы",
+	"mediafiles.heldBetter.points": "Ұпайлар",
+	"mediafiles.heldBetter.why": "Неліктен жақсырақ саналады",
+	"mediafiles.heldBetter.replace": "Жақсырақ көшірмемен ауыстыру"
 }

@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Оригинал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Използвай оригиналното заглавие",
 	"mediafiles.ownTitle.change": "Промени",
-	"mediafiles.ownTitle.renameNote": "Файловете вече в библиотеката запазват имената си, докато не използвате {action}."
+	"mediafiles.ownTitle.renameNote": "Файловете вече в библиотеката запазват имената си, докато не използвате {action}.",
+	"mediafiles.heldBetter.title": "Чака по-добро копие",
+	"mediafiles.heldBetter.current": "В библиотеката ви",
+	"mediafiles.heldBetter.step": "Ниво на качество",
+	"mediafiles.heldBetter.fact.resolution": "Резолюция",
+	"mediafiles.heldBetter.fact.source": "Източник",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Аудио",
+	"mediafiles.heldBetter.fact.languages": "Езици",
+	"mediafiles.heldBetter.fact.group": "Релийз група",
+	"mediafiles.heldBetter.points": "Точки",
+	"mediafiles.heldBetter.why": "Защо се счита за по-добро",
+	"mediafiles.heldBetter.replace": "Замяна с по-доброто копие"
 }

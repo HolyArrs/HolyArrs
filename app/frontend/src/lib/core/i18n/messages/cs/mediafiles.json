@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Původní: {name}",
 	"mediafiles.ownTitle.useOriginal": "Použít původní název",
 	"mediafiles.ownTitle.change": "Změnit",
-	"mediafiles.ownTitle.renameNote": "Soubory už v knihovně si ponechají názvy, dokud nepoužijete {action}."
+	"mediafiles.ownTitle.renameNote": "Soubory už v knihovně si ponechají názvy, dokud nepoužijete {action}.",
+	"mediafiles.heldBetter.title": "Čeká lepší kopie",
+	"mediafiles.heldBetter.current": "Ve vaší knihovně",
+	"mediafiles.heldBetter.step": "Stupeň kvality",
+	"mediafiles.heldBetter.fact.resolution": "Rozlišení",
+	"mediafiles.heldBetter.fact.source": "Zdroj",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Zvuk",
+	"mediafiles.heldBetter.fact.languages": "Jazyky",
+	"mediafiles.heldBetter.fact.group": "Skupina release",
+	"mediafiles.heldBetter.points": "Body",
+	"mediafiles.heldBetter.why": "Proč se považuje za lepší",
+	"mediafiles.heldBetter.replace": "Nahradit lepší kopií"
 }

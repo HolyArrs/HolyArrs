@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Origjinali: {name}",
 	"mediafiles.ownTitle.useOriginal": "Përdor titullin origjinal",
 	"mediafiles.ownTitle.change": "Ndrysho",
-	"mediafiles.ownTitle.renameNote": "Skedarët që janë tashmë në Bibliotekë i mbajnë emrat derisa të përdorësh {action}."
+	"mediafiles.ownTitle.renameNote": "Skedarët që janë tashmë në Bibliotekë i mbajnë emrat derisa të përdorësh {action}.",
+	"mediafiles.heldBetter.title": "Një kopje më e mirë po pret",
+	"mediafiles.heldBetter.current": "Në Bibliotekën tënde",
+	"mediafiles.heldBetter.step": "Shkalla e cilësisë",
+	"mediafiles.heldBetter.fact.resolution": "Rezolucioni",
+	"mediafiles.heldBetter.fact.source": "Burimi",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Gjuhët",
+	"mediafiles.heldBetter.fact.group": "Grupi i publikimit",
+	"mediafiles.heldBetter.points": "Pikë",
+	"mediafiles.heldBetter.why": "Pse quhet më e mirë",
+	"mediafiles.heldBetter.replace": "Zëvendëso me kopjen më të mirë"
 }

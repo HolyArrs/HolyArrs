@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Fes servir el títol original",
 	"mediafiles.ownTitle.change": "Canvia",
-	"mediafiles.ownTitle.renameNote": "Els fitxers que ja són a la biblioteca mantenen el nom fins que facis servir {action}."
+	"mediafiles.ownTitle.renameNote": "Els fitxers que ja són a la biblioteca mantenen el nom fins que facis servir {action}.",
+	"mediafiles.heldBetter.title": "Hi ha una còpia millor esperant",
+	"mediafiles.heldBetter.current": "A la teva Biblioteca",
+	"mediafiles.heldBetter.step": "Nivell de qualitat",
+	"mediafiles.heldBetter.fact.resolution": "Resolució",
+	"mediafiles.heldBetter.fact.source": "Font",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Àudio",
+	"mediafiles.heldBetter.fact.languages": "Idiomes",
+	"mediafiles.heldBetter.fact.group": "Grup de llançament",
+	"mediafiles.heldBetter.points": "Punts",
+	"mediafiles.heldBetter.why": "Per què es considera millor",
+	"mediafiles.heldBetter.replace": "Substitueix per la còpia millor"
 }

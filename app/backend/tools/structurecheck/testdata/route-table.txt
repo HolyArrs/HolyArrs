@@ -341,6 +341,7 @@ GET /api/v1/titles/{id}/episode-groups auth=manage_library scope=read assurance=
 GET /api/v1/titles/{id}/episodes auth=signed_in scope=read assurance=false part=shows
 GET /api/v1/titles/{id}/files/{fid}/save auth=save_files scope=read assurance=false part=title
 GET /api/v1/titles/{id}/follow auth=signed_in scope=read assurance=false part=title
+GET /api/v1/titles/{id}/held-better auth=manage_library scope=read assurance=false part=title
 GET /api/v1/titles/{id}/keep auth=signed_in scope=read assurance=false part=title
 GET /api/v1/titles/{id}/leftovers auth=manage_library scope=read assurance=false part=title
 GET /api/v1/titles/{id}/people auth=signed_in scope=read assurance=false part=title

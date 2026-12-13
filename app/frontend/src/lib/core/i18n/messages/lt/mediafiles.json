@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Originalas: {name}",
 	"mediafiles.ownTitle.useOriginal": "Naudoti originalų pavadinimą",
 	"mediafiles.ownTitle.change": "Keisti",
-	"mediafiles.ownTitle.renameNote": "Bibliotekoje esantys failai išlaiko pavadinimus, kol nepanaudosite {action}."
+	"mediafiles.ownTitle.renameNote": "Bibliotekoje esantys failai išlaiko pavadinimus, kol nepanaudosite {action}.",
+	"mediafiles.heldBetter.title": "Laukia geresnė kopija",
+	"mediafiles.heldBetter.current": "Jūsų Bibliotekoje",
+	"mediafiles.heldBetter.step": "Kokybės pakopa",
+	"mediafiles.heldBetter.fact.resolution": "Skiriamoji geba",
+	"mediafiles.heldBetter.fact.source": "Šaltinis",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Garsas",
+	"mediafiles.heldBetter.fact.languages": "Kalbos",
+	"mediafiles.heldBetter.fact.group": "Leidimo grupė",
+	"mediafiles.heldBetter.points": "Taškai",
+	"mediafiles.heldBetter.why": "Kodėl ji laikoma geresne",
+	"mediafiles.heldBetter.replace": "Pakeisti geresne kopija"
 }

@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "الأصلي: {name}",
 	"mediafiles.ownTitle.useOriginal": "استخدم العنوان الأصلي",
 	"mediafiles.ownTitle.change": "تغيير",
-	"mediafiles.ownTitle.renameNote": "تحتفظ الملفات الموجودة في المكتبة بأسمائها حتى تستخدم {action}."
+	"mediafiles.ownTitle.renameNote": "تحتفظ الملفات الموجودة في المكتبة بأسمائها حتى تستخدم {action}.",
+	"mediafiles.heldBetter.title": "هناك نسخة أفضل في الانتظار",
+	"mediafiles.heldBetter.current": "في مكتبتك",
+	"mediafiles.heldBetter.step": "درجة الجودة",
+	"mediafiles.heldBetter.fact.resolution": "الدقة",
+	"mediafiles.heldBetter.fact.source": "المصدر",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "الصوت",
+	"mediafiles.heldBetter.fact.languages": "اللغات",
+	"mediafiles.heldBetter.fact.group": "مجموعة الإصدار",
+	"mediafiles.heldBetter.points": "النقاط",
+	"mediafiles.heldBetter.why": "لماذا تُعدّ أفضل",
+	"mediafiles.heldBetter.replace": "استبدال بالنسخة الأفضل"
 }

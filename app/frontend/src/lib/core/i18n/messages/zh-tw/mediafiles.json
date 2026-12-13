@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "原標題：{name}",
 	"mediafiles.ownTitle.useOriginal": "使用原標題",
 	"mediafiles.ownTitle.change": "變更",
-	"mediafiles.ownTitle.renameNote": "媒體庫中已有的檔案會保留原名，直到你使用{action}。"
+	"mediafiles.ownTitle.renameNote": "媒體庫中已有的檔案會保留原名，直到你使用{action}。",
+	"mediafiles.heldBetter.title": "有一個更好的版本在等待",
+	"mediafiles.heldBetter.current": "在你的媒體庫中",
+	"mediafiles.heldBetter.step": "畫質等級",
+	"mediafiles.heldBetter.fact.resolution": "解析度",
+	"mediafiles.heldBetter.fact.source": "來源",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "音軌",
+	"mediafiles.heldBetter.fact.languages": "語言",
+	"mediafiles.heldBetter.fact.group": "發佈組",
+	"mediafiles.heldBetter.points": "分數",
+	"mediafiles.heldBetter.why": "為何認定它更好",
+	"mediafiles.heldBetter.replace": "用更好的版本取代"
 }

@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Orixinal: {name}",
 	"mediafiles.ownTitle.useOriginal": "Usar o título orixinal",
 	"mediafiles.ownTitle.change": "Cambiar",
-	"mediafiles.ownTitle.renameNote": "Os ficheiros que xa están na Biblioteca conservan os seus nomes ata que uses {action}."
+	"mediafiles.ownTitle.renameNote": "Os ficheiros que xa están na Biblioteca conservan os seus nomes ata que uses {action}.",
+	"mediafiles.heldBetter.title": "Hai unha copia mellor agardando",
+	"mediafiles.heldBetter.current": "Na túa Biblioteca",
+	"mediafiles.heldBetter.step": "Nivel de calidade",
+	"mediafiles.heldBetter.fact.resolution": "Resolución",
+	"mediafiles.heldBetter.fact.source": "Orixe",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Idiomas",
+	"mediafiles.heldBetter.fact.group": "Grupo da publicación",
+	"mediafiles.heldBetter.points": "Puntos",
+	"mediafiles.heldBetter.why": "Por que se considera mellor",
+	"mediafiles.heldBetter.replace": "Substituír pola copia mellor"
 }

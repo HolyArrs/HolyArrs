@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Alkuperäinen: {name}",
 	"mediafiles.ownTitle.useOriginal": "Käytä alkuperäistä nimeä",
 	"mediafiles.ownTitle.change": "Vaihda",
-	"mediafiles.ownTitle.renameNote": "Kirjastossa jo olevat tiedostot pitävät nimensä, kunnes käytät toimintoa {action}."
+	"mediafiles.ownTitle.renameNote": "Kirjastossa jo olevat tiedostot pitävät nimensä, kunnes käytät toimintoa {action}.",
+	"mediafiles.heldBetter.title": "Parempi kopio odottaa",
+	"mediafiles.heldBetter.current": "Kirjastossasi",
+	"mediafiles.heldBetter.step": "Laatutaso",
+	"mediafiles.heldBetter.fact.resolution": "Tarkkuus",
+	"mediafiles.heldBetter.fact.source": "Lähde",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Ääni",
+	"mediafiles.heldBetter.fact.languages": "Kielet",
+	"mediafiles.heldBetter.fact.group": "Julkaisuryhmä",
+	"mediafiles.heldBetter.points": "Pisteet",
+	"mediafiles.heldBetter.why": "Miksi se lasketaan paremmaksi",
+	"mediafiles.heldBetter.replace": "Korvaa paremmalla kopiolla"
 }

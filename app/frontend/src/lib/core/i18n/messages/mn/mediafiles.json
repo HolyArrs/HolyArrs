@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Эх: {name}",
 	"mediafiles.ownTitle.useOriginal": "Эх гарчгийг ашиглах",
 	"mediafiles.ownTitle.change": "Өөрчлөх",
-	"mediafiles.ownTitle.renameNote": "Сан-д байгаа файлууд {action}-г ашиглах хүртэл нэрээ хадгална."
+	"mediafiles.ownTitle.renameNote": "Сан-д байгаа файлууд {action}-г ашиглах хүртэл нэрээ хадгална.",
+	"mediafiles.heldBetter.title": "Илүү сайн хуулбар хүлээж байна",
+	"mediafiles.heldBetter.current": "Таны Сан-д",
+	"mediafiles.heldBetter.step": "Чанарын шат",
+	"mediafiles.heldBetter.fact.resolution": "Нягтрал",
+	"mediafiles.heldBetter.fact.source": "Эх үүсвэр",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Дуу",
+	"mediafiles.heldBetter.fact.languages": "Хэлүүд",
+	"mediafiles.heldBetter.fact.group": "Хувилбарын бүлэг",
+	"mediafiles.heldBetter.points": "Оноо",
+	"mediafiles.heldBetter.why": "Яагаад илүү гэж үздэг вэ",
+	"mediafiles.heldBetter.replace": "Илүү сайн хуулбараар солих"
 }

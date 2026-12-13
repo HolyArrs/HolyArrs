@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Asili: {name}",
 	"mediafiles.ownTitle.useOriginal": "Tumia kichwa asili",
 	"mediafiles.ownTitle.change": "Badilisha",
-	"mediafiles.ownTitle.renameNote": "Faili zilizo tayari kwenye Maktaba zinabaki na majina yao hadi utumie {action}."
+	"mediafiles.ownTitle.renameNote": "Faili zilizo tayari kwenye Maktaba zinabaki na majina yao hadi utumie {action}.",
+	"mediafiles.heldBetter.title": "Nakala bora inasubiri",
+	"mediafiles.heldBetter.current": "Kwenye Maktaba yako",
+	"mediafiles.heldBetter.step": "Kiwango cha ubora",
+	"mediafiles.heldBetter.fact.resolution": "Ubora wa picha",
+	"mediafiles.heldBetter.fact.source": "Chanzo",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Sauti",
+	"mediafiles.heldBetter.fact.languages": "Lugha",
+	"mediafiles.heldBetter.fact.group": "Kikundi cha toleo",
+	"mediafiles.heldBetter.points": "Pointi",
+	"mediafiles.heldBetter.why": "Kwa nini inahesabiwa kuwa bora",
+	"mediafiles.heldBetter.replace": "Badilisha na nakala bora"
 }

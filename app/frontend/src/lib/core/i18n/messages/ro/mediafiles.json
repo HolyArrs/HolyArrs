@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Folosește titlul original",
 	"mediafiles.ownTitle.change": "Schimbă",
-	"mediafiles.ownTitle.renameNote": "Fișierele aflate deja în bibliotecă își păstrează numele până folosești {action}."
+	"mediafiles.ownTitle.renameNote": "Fișierele aflate deja în bibliotecă își păstrează numele până folosești {action}.",
+	"mediafiles.heldBetter.title": "O copie mai bună așteaptă",
+	"mediafiles.heldBetter.current": "În Biblioteca ta",
+	"mediafiles.heldBetter.step": "Treaptă de calitate",
+	"mediafiles.heldBetter.fact.resolution": "Rezoluție",
+	"mediafiles.heldBetter.fact.source": "Sursă",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Limbi",
+	"mediafiles.heldBetter.fact.group": "Grup de lansare",
+	"mediafiles.heldBetter.points": "Puncte",
+	"mediafiles.heldBetter.why": "De ce este considerată mai bună",
+	"mediafiles.heldBetter.replace": "Înlocuiește cu copia mai bună"
 }

@@ -259,6 +259,7 @@
   "GET /api/v1/titles/{id}/leftovers": "library.read",
   "GET /api/v1/titles/{id}/people": "library.read",
   "GET /api/v1/titles/{id}/points": "library.read",
+  "GET /api/v1/titles/{id}/held-better": "library.read",
   "GET /api/v1/titles/{id}/releases": "library.read",
   "GET /api/v1/titles/{id}/rename": "library.read",
   "GET /api/v1/titles/{id}/search-outcome": "library.read",

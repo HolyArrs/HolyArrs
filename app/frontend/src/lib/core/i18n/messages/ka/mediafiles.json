@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "ორიგინალი: {name}",
 	"mediafiles.ownTitle.useOriginal": "ორიგინალი სათაურის გამოყენება",
 	"mediafiles.ownTitle.change": "შეცვლა",
-	"mediafiles.ownTitle.renameNote": "ბიბლიოთეკაში უკვე არსებული ფაილები სახელს ინარჩუნებს, სანამ არ გამოიყენებთ {action}-ს."
+	"mediafiles.ownTitle.renameNote": "ბიბლიოთეკაში უკვე არსებული ფაილები სახელს ინარჩუნებს, სანამ არ გამოიყენებთ {action}-ს.",
+	"mediafiles.heldBetter.title": "უკეთესი ასლი ელოდება",
+	"mediafiles.heldBetter.current": "თქვენს ბიბლიოთეკაში",
+	"mediafiles.heldBetter.step": "ხარისხის საფეხური",
+	"mediafiles.heldBetter.fact.resolution": "გარჩევადობა",
+	"mediafiles.heldBetter.fact.source": "წყარო",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "აუდიო",
+	"mediafiles.heldBetter.fact.languages": "ენები",
+	"mediafiles.heldBetter.fact.group": "რელიზის ჯგუფი",
+	"mediafiles.heldBetter.points": "ქულები",
+	"mediafiles.heldBetter.why": "რატომ ითვლება უკეთესად",
+	"mediafiles.heldBetter.replace": "უკეთესი ასლით ჩანაცვლება"
 }

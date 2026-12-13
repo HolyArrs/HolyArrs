@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Asl nomi: {name}",
 	"mediafiles.ownTitle.useOriginal": "Asl nomdan foydalanish",
 	"mediafiles.ownTitle.change": "O'zgartirish",
-	"mediafiles.ownTitle.renameNote": "Kutubxonadagi fayllar siz {action} dan foydalanmaguningizcha nomlarini saqlaydi."
+	"mediafiles.ownTitle.renameNote": "Kutubxonadagi fayllar siz {action} dan foydalanmaguningizcha nomlarini saqlaydi.",
+	"mediafiles.heldBetter.title": "Yaxshiroq nusxa kutmoqda",
+	"mediafiles.heldBetter.current": "Kutubxonangizda",
+	"mediafiles.heldBetter.step": "Sifat pog‘onasi",
+	"mediafiles.heldBetter.fact.resolution": "Ruxsat",
+	"mediafiles.heldBetter.fact.source": "Manba",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Tillar",
+	"mediafiles.heldBetter.fact.group": "Reliz guruhi",
+	"mediafiles.heldBetter.points": "Ballar",
+	"mediafiles.heldBetter.why": "Nima uchun yaxshiroq hisoblanadi",
+	"mediafiles.heldBetter.replace": "Yaxshiroq nusxaga almashtirish"
 }

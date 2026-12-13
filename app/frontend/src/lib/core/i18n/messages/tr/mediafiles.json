@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Özgün: {name}",
 	"mediafiles.ownTitle.useOriginal": "Özgün başlığı kullan",
 	"mediafiles.ownTitle.change": "Değiştir",
-	"mediafiles.ownTitle.renameNote": "Kitaplıkta zaten olan dosyalar, {action} kullanana kadar adlarını korur."
+	"mediafiles.ownTitle.renameNote": "Kitaplıkta zaten olan dosyalar, {action} kullanana kadar adlarını korur.",
+	"mediafiles.heldBetter.title": "Daha iyi bir kopya bekliyor",
+	"mediafiles.heldBetter.current": "Kütüphanende",
+	"mediafiles.heldBetter.step": "Kalite basamağı",
+	"mediafiles.heldBetter.fact.resolution": "Çözünürlük",
+	"mediafiles.heldBetter.fact.source": "Kaynak",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Ses",
+	"mediafiles.heldBetter.fact.languages": "Diller",
+	"mediafiles.heldBetter.fact.group": "Sürüm grubu",
+	"mediafiles.heldBetter.points": "Puan",
+	"mediafiles.heldBetter.why": "Neden daha iyi sayılıyor",
+	"mediafiles.heldBetter.replace": "Daha iyi kopyayla değiştir"
 }

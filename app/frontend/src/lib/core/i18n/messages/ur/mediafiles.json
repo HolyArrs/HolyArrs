@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "اصل: {name}",
 	"mediafiles.ownTitle.useOriginal": "اصل ٹائٹل استعمال کریں",
 	"mediafiles.ownTitle.change": "بدلیں",
-	"mediafiles.ownTitle.renameNote": "لائبریری میں پہلے سے موجود فائلیں اپنے نام رکھتی ہیں جب تک آپ {action} استعمال نہ کریں۔"
+	"mediafiles.ownTitle.renameNote": "لائبریری میں پہلے سے موجود فائلیں اپنے نام رکھتی ہیں جب تک آپ {action} استعمال نہ کریں۔",
+	"mediafiles.heldBetter.title": "ایک بہتر کاپی انتظار میں ہے",
+	"mediafiles.heldBetter.current": "آپ کی لائبریری میں",
+	"mediafiles.heldBetter.step": "کوالٹی کا درجہ",
+	"mediafiles.heldBetter.fact.resolution": "ریزولوشن",
+	"mediafiles.heldBetter.fact.source": "ماخذ",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "آڈیو",
+	"mediafiles.heldBetter.fact.languages": "زبانیں",
+	"mediafiles.heldBetter.fact.group": "ریلیز گروپ",
+	"mediafiles.heldBetter.points": "پوائنٹس",
+	"mediafiles.heldBetter.why": "اسے بہتر کیوں شمار کیا گیا",
+	"mediafiles.heldBetter.replace": "بہتر کاپی سے بدلیں"
 }

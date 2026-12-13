@@ -38238,6 +38238,44 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/{id}/held-better": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "held": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Each held Release (release), the files it would replace (files), and the Slot to choose it for (slot_id, absent when it waits for several)."
+          }
+        },
+        "summary": "Held better copies of a title, each beside the files it would replace.",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/titles/{id}/keep": {
       "get": {
         "description": "Whether the title is marked Keep and, when a clean-up rule picked it, the day it leaves.",

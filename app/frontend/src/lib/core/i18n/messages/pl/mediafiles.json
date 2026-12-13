@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Oryginał: {name}",
 	"mediafiles.ownTitle.useOriginal": "Użyj oryginalnego tytułu",
 	"mediafiles.ownTitle.change": "Zmień",
-	"mediafiles.ownTitle.renameNote": "Pliki, które są już w bibliotece, zachowują nazwy, dopóki nie użyjesz opcji {action}."
+	"mediafiles.ownTitle.renameNote": "Pliki, które są już w bibliotece, zachowują nazwy, dopóki nie użyjesz opcji {action}.",
+	"mediafiles.heldBetter.title": "Czeka lepsza kopia",
+	"mediafiles.heldBetter.current": "W twojej Bibliotece",
+	"mediafiles.heldBetter.step": "Stopień jakości",
+	"mediafiles.heldBetter.fact.resolution": "Rozdzielczość",
+	"mediafiles.heldBetter.fact.source": "Źródło",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Języki",
+	"mediafiles.heldBetter.fact.group": "Grupa release'ów",
+	"mediafiles.heldBetter.points": "Punkty",
+	"mediafiles.heldBetter.why": "Dlaczego uznano ją za lepszą",
+	"mediafiles.heldBetter.replace": "Zastąp lepszą kopią"
 }

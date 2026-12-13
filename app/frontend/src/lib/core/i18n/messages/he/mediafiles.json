@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "מקור: {name}",
 	"mediafiles.ownTitle.useOriginal": "שימוש בכותרת המקורית",
 	"mediafiles.ownTitle.change": "שינוי",
-	"mediafiles.ownTitle.renameNote": "קבצים שכבר בספרייה שומרים על שמם עד שתשתמש ב{action}."
+	"mediafiles.ownTitle.renameNote": "קבצים שכבר בספרייה שומרים על שמם עד שתשתמש ב{action}.",
+	"mediafiles.heldBetter.title": "עותק טוב יותר ממתין",
+	"mediafiles.heldBetter.current": "בספרייה שלך",
+	"mediafiles.heldBetter.step": "דרגת איכות",
+	"mediafiles.heldBetter.fact.resolution": "רזולוציה",
+	"mediafiles.heldBetter.fact.source": "מקור",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "שמע",
+	"mediafiles.heldBetter.fact.languages": "שפות",
+	"mediafiles.heldBetter.fact.group": "קבוצת ריליז",
+	"mediafiles.heldBetter.points": "נקודות",
+	"mediafiles.heldBetter.why": "למה הוא נחשב טוב יותר",
+	"mediafiles.heldBetter.replace": "החלפה בעותק הטוב יותר"
 }

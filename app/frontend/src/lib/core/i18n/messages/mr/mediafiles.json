@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "मूळ: {name}",
 	"mediafiles.ownTitle.useOriginal": "मूळ टायटल वापरा",
 	"mediafiles.ownTitle.change": "बदला",
-	"mediafiles.ownTitle.renameNote": "लायब्ररीतील फाइलची नावे तुम्ही {action} वापरेपर्यंत तशीच राहतात."
+	"mediafiles.ownTitle.renameNote": "लायब्ररीतील फाइलची नावे तुम्ही {action} वापरेपर्यंत तशीच राहतात.",
+	"mediafiles.heldBetter.title": "एक अधिक चांगली प्रत वाट पाहत आहे",
+	"mediafiles.heldBetter.current": "तुमच्या लायब्ररीत",
+	"mediafiles.heldBetter.step": "गुणवत्तेची पातळी",
+	"mediafiles.heldBetter.fact.resolution": "रिझोल्यूशन",
+	"mediafiles.heldBetter.fact.source": "स्रोत",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ऑडिओ",
+	"mediafiles.heldBetter.fact.languages": "भाषा",
+	"mediafiles.heldBetter.fact.group": "रिलीज ग्रुप",
+	"mediafiles.heldBetter.points": "गुण",
+	"mediafiles.heldBetter.why": "ती चांगली का मानली जाते",
+	"mediafiles.heldBetter.replace": "चांगल्या प्रतीने बदला"
 }

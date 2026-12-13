@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Eredeti: {name}",
 	"mediafiles.ownTitle.useOriginal": "Az eredeti cím használata",
 	"mediafiles.ownTitle.change": "Módosítás",
-	"mediafiles.ownTitle.renameNote": "A könyvtárban lévő fájlok megtartják a nevüket, amíg nem használod ezt: {action}."
+	"mediafiles.ownTitle.renameNote": "A könyvtárban lévő fájlok megtartják a nevüket, amíg nem használod ezt: {action}.",
+	"mediafiles.heldBetter.title": "Egy jobb példány várakozik",
+	"mediafiles.heldBetter.current": "A Médiatárban",
+	"mediafiles.heldBetter.step": "Minőségi fokozat",
+	"mediafiles.heldBetter.fact.resolution": "Felbontás",
+	"mediafiles.heldBetter.fact.source": "Forrás",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Hang",
+	"mediafiles.heldBetter.fact.languages": "Nyelvek",
+	"mediafiles.heldBetter.fact.group": "Kiadócsoport",
+	"mediafiles.heldBetter.points": "Pontok",
+	"mediafiles.heldBetter.why": "Miért számít jobbnak",
+	"mediafiles.heldBetter.replace": "Csere a jobb példányra"
 }

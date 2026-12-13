@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Izvorno: {name}",
 	"mediafiles.ownTitle.useOriginal": "Koristi izvorni naslov",
 	"mediafiles.ownTitle.change": "Promijeni",
-	"mediafiles.ownTitle.renameNote": "Datoteke koje su već u knjižnici zadržavaju nazive dok ne upotrijebite {action}."
+	"mediafiles.ownTitle.renameNote": "Datoteke koje su već u knjižnici zadržavaju nazive dok ne upotrijebite {action}.",
+	"mediafiles.heldBetter.title": "Bolja kopija čeka",
+	"mediafiles.heldBetter.current": "U tvojoj biblioteci",
+	"mediafiles.heldBetter.step": "Razina kvalitete",
+	"mediafiles.heldBetter.fact.resolution": "Razlučivost",
+	"mediafiles.heldBetter.fact.source": "Izvor",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Zvuk",
+	"mediafiles.heldBetter.fact.languages": "Jezici",
+	"mediafiles.heldBetter.fact.group": "Grupa izdanja",
+	"mediafiles.heldBetter.points": "Bodovi",
+	"mediafiles.heldBetter.why": "Zašto se smatra boljom",
+	"mediafiles.heldBetter.replace": "Zamijeni boljom kopijom"
 }

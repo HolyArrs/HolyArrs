@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "મૂળ: {name}",
 	"mediafiles.ownTitle.useOriginal": "મૂળ ટાઇટલ વાપરો",
 	"mediafiles.ownTitle.change": "બદલો",
-	"mediafiles.ownTitle.renameNote": "લાઇબ્રેરી માં પહેલેથી રહેલી ફાઇલો તમે {action} વાપરો ત્યાં સુધી તેમનાં નામ રાખે છે."
+	"mediafiles.ownTitle.renameNote": "લાઇબ્રેરી માં પહેલેથી રહેલી ફાઇલો તમે {action} વાપરો ત્યાં સુધી તેમનાં નામ રાખે છે.",
+	"mediafiles.heldBetter.title": "એક વધુ સારી નકલ રાહ જુએ છે",
+	"mediafiles.heldBetter.current": "તમારી લાઇબ્રેરીમાં",
+	"mediafiles.heldBetter.step": "ગુણવત્તાનું સ્તર",
+	"mediafiles.heldBetter.fact.resolution": "રિઝોલ્યુશન",
+	"mediafiles.heldBetter.fact.source": "સ્રોત",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ઑડિયો",
+	"mediafiles.heldBetter.fact.languages": "ભાષાઓ",
+	"mediafiles.heldBetter.fact.group": "રિલીઝ ગ્રુપ",
+	"mediafiles.heldBetter.points": "પોઇન્ટ",
+	"mediafiles.heldBetter.why": "તેને વધુ સારી કેમ ગણાય છે",
+	"mediafiles.heldBetter.replace": "વધુ સારી નકલથી બદલો"
 }

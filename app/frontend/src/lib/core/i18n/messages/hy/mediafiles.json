@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Բնօրինակ՝ {name}",
 	"mediafiles.ownTitle.useOriginal": "Օգտագործել բնօրինակ վերնագիրը",
 	"mediafiles.ownTitle.change": "Փոխել",
-	"mediafiles.ownTitle.renameNote": "Գրադարանում արդեն եղած ֆայլերը պահում են իրենց անունները, մինչև օգտագործեք {action}-ը։"
+	"mediafiles.ownTitle.renameNote": "Գրադարանում արդեն եղած ֆայլերը պահում են իրենց անունները, մինչև օգտագործեք {action}-ը։",
+	"mediafiles.heldBetter.title": "Ավելի լավ պատճեն է սպասում",
+	"mediafiles.heldBetter.current": "Ձեր Գրադարանում",
+	"mediafiles.heldBetter.step": "Որակի աստիճան",
+	"mediafiles.heldBetter.fact.resolution": "Լուծաչափ",
+	"mediafiles.heldBetter.fact.source": "Աղբյուր",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Ձայն",
+	"mediafiles.heldBetter.fact.languages": "Լեզուներ",
+	"mediafiles.heldBetter.fact.group": "Թողարկման խումբ",
+	"mediafiles.heldBetter.points": "Միավորներ",
+	"mediafiles.heldBetter.why": "Ինչու է համարվում ավելի լավը",
+	"mediafiles.heldBetter.replace": "Փոխարինել ավելի լավ պատճենով"
 }

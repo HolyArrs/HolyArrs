@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "মূল: {name}",
 	"mediafiles.ownTitle.useOriginal": "মূল শিরোনাম ব্যবহার করুন",
 	"mediafiles.ownTitle.change": "বদলান",
-	"mediafiles.ownTitle.renameNote": "লাইব্রেরিতে থাকা ফাইলের নাম বদলায় না, যতক্ষণ না আপনি {action} ব্যবহার করেন।"
+	"mediafiles.ownTitle.renameNote": "লাইব্রেরিতে থাকা ফাইলের নাম বদলায় না, যতক্ষণ না আপনি {action} ব্যবহার করেন।",
+	"mediafiles.heldBetter.title": "একটি আরও ভালো কপি অপেক্ষা করছে",
+	"mediafiles.heldBetter.current": "আপনার লাইব্রেরিতে",
+	"mediafiles.heldBetter.step": "মানের ধাপ",
+	"mediafiles.heldBetter.fact.resolution": "রেজোলিউশন",
+	"mediafiles.heldBetter.fact.source": "সোর্স",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "অডিও",
+	"mediafiles.heldBetter.fact.languages": "ভাষা",
+	"mediafiles.heldBetter.fact.group": "রিলিজ গ্রুপ",
+	"mediafiles.heldBetter.points": "পয়েন্ট",
+	"mediafiles.heldBetter.why": "কেন এটি ভালো ধরা হচ্ছে",
+	"mediafiles.heldBetter.replace": "ভালো কপিটি দিয়ে বদলান"
 }

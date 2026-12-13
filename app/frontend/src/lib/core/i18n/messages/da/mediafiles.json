@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Original: {name}",
 	"mediafiles.ownTitle.useOriginal": "Brug den originale titel",
 	"mediafiles.ownTitle.change": "Skift",
-	"mediafiles.ownTitle.renameNote": "Filer, der allerede er i biblioteket, beholder deres navne, indtil du bruger {action}."
+	"mediafiles.ownTitle.renameNote": "Filer, der allerede er i biblioteket, beholder deres navne, indtil du bruger {action}.",
+	"mediafiles.heldBetter.title": "En bedre kopi venter",
+	"mediafiles.heldBetter.current": "I dit Bibliotek",
+	"mediafiles.heldBetter.step": "Kvalitetstrin",
+	"mediafiles.heldBetter.fact.resolution": "Opløsning",
+	"mediafiles.heldBetter.fact.source": "Kilde",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Lyd",
+	"mediafiles.heldBetter.fact.languages": "Sprog",
+	"mediafiles.heldBetter.fact.group": "Udgivergruppe",
+	"mediafiles.heldBetter.points": "Point",
+	"mediafiles.heldBetter.why": "Hvorfor den regnes for bedre",
+	"mediafiles.heldBetter.replace": "Erstat med den bedre kopi"
 }

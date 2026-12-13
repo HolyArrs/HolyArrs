@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Oorspronklik: {name}",
 	"mediafiles.ownTitle.useOriginal": "Gebruik die oorspronklike titel",
 	"mediafiles.ownTitle.change": "Verander",
-	"mediafiles.ownTitle.renameNote": "Lêers wat reeds in die Biblioteek is, hou hul name totdat jy {action} gebruik."
+	"mediafiles.ownTitle.renameNote": "Lêers wat reeds in die Biblioteek is, hou hul name totdat jy {action} gebruik.",
+	"mediafiles.heldBetter.title": "'n Beter kopie wag",
+	"mediafiles.heldBetter.current": "In jou Biblioteek",
+	"mediafiles.heldBetter.step": "Gehaltevlak",
+	"mediafiles.heldBetter.fact.resolution": "Resolusie",
+	"mediafiles.heldBetter.fact.source": "Bron",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Klank",
+	"mediafiles.heldBetter.fact.languages": "Tale",
+	"mediafiles.heldBetter.fact.group": "Vrystellingsgroep",
+	"mediafiles.heldBetter.points": "Punte",
+	"mediafiles.heldBetter.why": "Waarom dit as beter tel",
+	"mediafiles.heldBetter.replace": "Vervang met die beter kopie"
 }

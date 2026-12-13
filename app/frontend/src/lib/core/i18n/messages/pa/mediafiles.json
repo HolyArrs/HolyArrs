@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "ਅਸਲ: {name}",
 	"mediafiles.ownTitle.useOriginal": "ਅਸਲ ਟਾਈਟਲ ਵਰਤੋ",
 	"mediafiles.ownTitle.change": "ਬਦਲੋ",
-	"mediafiles.ownTitle.renameNote": "ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਪਹਿਲਾਂ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ {action} ਵਰਤਣ ਤੱਕ ਆਪਣੇ ਨਾਂ ਰੱਖਦੀਆਂ ਹਨ।"
+	"mediafiles.ownTitle.renameNote": "ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ ਪਹਿਲਾਂ ਵਾਲੀਆਂ ਫ਼ਾਈਲਾਂ {action} ਵਰਤਣ ਤੱਕ ਆਪਣੇ ਨਾਂ ਰੱਖਦੀਆਂ ਹਨ।",
+	"mediafiles.heldBetter.title": "ਇੱਕ ਬਿਹਤਰ ਕਾਪੀ ਉਡੀਕ ਰਹੀ ਹੈ",
+	"mediafiles.heldBetter.current": "ਤੁਹਾਡੀ ਲਾਇਬ੍ਰੇਰੀ ਵਿੱਚ",
+	"mediafiles.heldBetter.step": "ਗੁਣਵੱਤਾ ਦਾ ਪੱਧਰ",
+	"mediafiles.heldBetter.fact.resolution": "ਰੈਜ਼ੋਲਿਊਸ਼ਨ",
+	"mediafiles.heldBetter.fact.source": "ਸਰੋਤ",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ਆਡੀਓ",
+	"mediafiles.heldBetter.fact.languages": "ਭਾਸ਼ਾਵਾਂ",
+	"mediafiles.heldBetter.fact.group": "ਰਿਲੀਜ਼ ਗਰੁੱਪ",
+	"mediafiles.heldBetter.points": "ਅੰਕ",
+	"mediafiles.heldBetter.why": "ਇਸਨੂੰ ਬਿਹਤਰ ਕਿਉਂ ਮੰਨਿਆ ਗਿਆ",
+	"mediafiles.heldBetter.replace": "ਬਿਹਤਰ ਕਾਪੀ ਨਾਲ ਬਦਲੋ"
 }

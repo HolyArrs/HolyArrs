@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Oriģināls: {name}",
 	"mediafiles.ownTitle.useOriginal": "Izmantot oriģinālo nosaukumu",
 	"mediafiles.ownTitle.change": "Mainīt",
-	"mediafiles.ownTitle.renameNote": "Bibliotēkā esošie faili saglabā savus nosaukumus, līdz izmantojat {action}."
+	"mediafiles.ownTitle.renameNote": "Bibliotēkā esošie faili saglabā savus nosaukumus, līdz izmantojat {action}.",
+	"mediafiles.heldBetter.title": "Gaida labāka kopija",
+	"mediafiles.heldBetter.current": "Tavā Bibliotēkā",
+	"mediafiles.heldBetter.step": "Kvalitātes pakāpe",
+	"mediafiles.heldBetter.fact.resolution": "Izšķirtspēja",
+	"mediafiles.heldBetter.fact.source": "Avots",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Valodas",
+	"mediafiles.heldBetter.fact.group": "Izlaiduma grupa",
+	"mediafiles.heldBetter.points": "Punkti",
+	"mediafiles.heldBetter.why": "Kāpēc tā tiek uzskatīta par labāku",
+	"mediafiles.heldBetter.replace": "Aizstāt ar labāko kopiju"
 }

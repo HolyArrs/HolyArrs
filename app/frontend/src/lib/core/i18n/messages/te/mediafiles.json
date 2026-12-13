@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "అసలు: {name}",
 	"mediafiles.ownTitle.useOriginal": "అసలు శీర్షిక వాడండి",
 	"mediafiles.ownTitle.change": "మార్చు",
-	"mediafiles.ownTitle.renameNote": "లైబ్రరీలో ఉన్న ఫైళ్లు మీరు {action} వాడే వరకు వాటి పేర్లను ఉంచుకుంటాయి."
+	"mediafiles.ownTitle.renameNote": "లైబ్రరీలో ఉన్న ఫైళ్లు మీరు {action} వాడే వరకు వాటి పేర్లను ఉంచుకుంటాయి.",
+	"mediafiles.heldBetter.title": "ఒక మెరుగైన కాపీ వేచి ఉంది",
+	"mediafiles.heldBetter.current": "మీ లైబ్రరీలో",
+	"mediafiles.heldBetter.step": "నాణ్యత స్థాయి",
+	"mediafiles.heldBetter.fact.resolution": "రిజల్యూషన్",
+	"mediafiles.heldBetter.fact.source": "మూలం",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ఆడియో",
+	"mediafiles.heldBetter.fact.languages": "భాషలు",
+	"mediafiles.heldBetter.fact.group": "రిలీజ్ గ్రూప్",
+	"mediafiles.heldBetter.points": "పాయింట్లు",
+	"mediafiles.heldBetter.why": "ఇది మెరుగైనదిగా ఎందుకు లెక్కించబడింది",
+	"mediafiles.heldBetter.replace": "మెరుగైన కాపీతో మార్చండి"
 }

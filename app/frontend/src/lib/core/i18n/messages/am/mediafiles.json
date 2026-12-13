@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "የመጀመሪያው፦ {name}",
 	"mediafiles.ownTitle.useOriginal": "የመጀመሪያውን ርዕስ ተጠቀም",
 	"mediafiles.ownTitle.change": "ቀይር",
-	"mediafiles.ownTitle.renameNote": "በቤተ-መጽሐፍቱ ያሉ ፋይሎች {action}ን እስኪጠቀሙ ድረስ ስማቸውን ይይዛሉ።"
+	"mediafiles.ownTitle.renameNote": "በቤተ-መጽሐፍቱ ያሉ ፋይሎች {action}ን እስኪጠቀሙ ድረስ ስማቸውን ይይዛሉ።",
+	"mediafiles.heldBetter.title": "የተሻለ ቅጂ እየጠበቀ ነው",
+	"mediafiles.heldBetter.current": "በቤተ መጻሕፍትህ ውስጥ",
+	"mediafiles.heldBetter.step": "የጥራት ደረጃ",
+	"mediafiles.heldBetter.fact.resolution": "ጥራት",
+	"mediafiles.heldBetter.fact.source": "ምንጭ",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ድምፅ",
+	"mediafiles.heldBetter.fact.languages": "ቋንቋዎች",
+	"mediafiles.heldBetter.fact.group": "የልቀት ቡድን",
+	"mediafiles.heldBetter.points": "ነጥቦች",
+	"mediafiles.heldBetter.why": "ለምን የተሻለ እንደሚቆጠር",
+	"mediafiles.heldBetter.replace": "በተሻለው ቅጂ ተካ"
 }

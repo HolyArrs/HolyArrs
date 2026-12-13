@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "原标题：{name}",
 	"mediafiles.ownTitle.useOriginal": "使用原标题",
 	"mediafiles.ownTitle.change": "更改",
-	"mediafiles.ownTitle.renameNote": "媒体库中已有的文件会保留原名，直到你使用{action}。"
+	"mediafiles.ownTitle.renameNote": "媒体库中已有的文件会保留原名，直到你使用{action}。",
+	"mediafiles.heldBetter.title": "有一个更好的版本在等待",
+	"mediafiles.heldBetter.current": "在你的媒体库中",
+	"mediafiles.heldBetter.step": "画质档位",
+	"mediafiles.heldBetter.fact.resolution": "分辨率",
+	"mediafiles.heldBetter.fact.source": "来源",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "音轨",
+	"mediafiles.heldBetter.fact.languages": "语言",
+	"mediafiles.heldBetter.fact.group": "发布组",
+	"mediafiles.heldBetter.points": "分数",
+	"mediafiles.heldBetter.why": "为何认为它更好",
+	"mediafiles.heldBetter.replace": "用更好的版本替换"
 }

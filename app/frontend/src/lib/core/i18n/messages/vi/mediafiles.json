@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Gốc: {name}",
 	"mediafiles.ownTitle.useOriginal": "Dùng tên gốc",
 	"mediafiles.ownTitle.change": "Đổi",
-	"mediafiles.ownTitle.renameNote": "Tệp đã có trong Thư viện giữ nguyên tên cho đến khi bạn dùng {action}."
+	"mediafiles.ownTitle.renameNote": "Tệp đã có trong Thư viện giữ nguyên tên cho đến khi bạn dùng {action}.",
+	"mediafiles.heldBetter.title": "Một bản tốt hơn đang chờ",
+	"mediafiles.heldBetter.current": "Trong Thư viện của bạn",
+	"mediafiles.heldBetter.step": "Bậc chất lượng",
+	"mediafiles.heldBetter.fact.resolution": "Độ phân giải",
+	"mediafiles.heldBetter.fact.source": "Nguồn",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Âm thanh",
+	"mediafiles.heldBetter.fact.languages": "Ngôn ngữ",
+	"mediafiles.heldBetter.fact.group": "Nhóm phát hành",
+	"mediafiles.heldBetter.points": "Điểm",
+	"mediafiles.heldBetter.why": "Vì sao được coi là tốt hơn",
+	"mediafiles.heldBetter.replace": "Thay bằng bản tốt hơn"
 }

@@ -78,6 +78,8 @@ export { default as LibraryViewSwitch } from './LibraryViewSwitch.svelte';
 export { default as PosterLightbox } from './PosterLightbox.svelte';
 export { default as ReleaseList } from './ReleaseList.svelte';
 export { default as ReleaseSheet } from './ReleaseSheet.svelte';
+export { default as HeldBetterSheet } from './HeldBetterSheet.svelte';
+export type { HeldBetter } from './held-better.ts';
 export { default as NameCheck } from './NameCheck.svelte';
 export { default as RenamePreview } from './RenamePreview.svelte';
 export { default as ShowDeleteDialog } from './ShowDeleteDialog.svelte';

@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Okokuqala: {name}",
 	"mediafiles.ownTitle.useOriginal": "Sebenzisa isihloko sokuqala",
 	"mediafiles.ownTitle.change": "Shintsha",
-	"mediafiles.ownTitle.renameNote": "Amafayela asevele eku-Ilabhulali agcina amagama awo uze usebenzise u-{action}."
+	"mediafiles.ownTitle.renameNote": "Amafayela asevele eku-Ilabhulali agcina amagama awo uze usebenzise u-{action}.",
+	"mediafiles.heldBetter.title": "Ikhophi engcono ilindile",
+	"mediafiles.heldBetter.current": "EMtapweni wakho",
+	"mediafiles.heldBetter.step": "Izinga lekhwalithi",
+	"mediafiles.heldBetter.fact.resolution": "Ukucaca",
+	"mediafiles.heldBetter.fact.source": "Umthombo",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Umsindo",
+	"mediafiles.heldBetter.fact.languages": "Izilimi",
+	"mediafiles.heldBetter.fact.group": "Iqembu elikhiphayo",
+	"mediafiles.heldBetter.points": "Amaphuzu",
+	"mediafiles.heldBetter.why": "Kungani ibhekwa njengengcono",
+	"mediafiles.heldBetter.replace": "Faka ikhophi engcono esikhundleni"
 }

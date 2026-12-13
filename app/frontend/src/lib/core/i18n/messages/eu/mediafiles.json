@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Jatorrizkoa: {name}",
 	"mediafiles.ownTitle.useOriginal": "Erabili jatorrizko izenburua",
 	"mediafiles.ownTitle.change": "Aldatu",
-	"mediafiles.ownTitle.renameNote": "Liburutegian dauden fitxategiek beren izena gordetzen dute {action} erabili arte."
+	"mediafiles.ownTitle.renameNote": "Liburutegian dauden fitxategiek beren izena gordetzen dute {action} erabili arte.",
+	"mediafiles.heldBetter.title": "Kopia hobe bat zain dago",
+	"mediafiles.heldBetter.current": "Zure Liburutegian",
+	"mediafiles.heldBetter.step": "Kalitate-maila",
+	"mediafiles.heldBetter.fact.resolution": "Bereizmena",
+	"mediafiles.heldBetter.fact.source": "Jatorria",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audioa",
+	"mediafiles.heldBetter.fact.languages": "Hizkuntzak",
+	"mediafiles.heldBetter.fact.group": "Argitalpen-taldea",
+	"mediafiles.heldBetter.points": "Puntuak",
+	"mediafiles.heldBetter.why": "Zergatik jotzen den hobetzat",
+	"mediafiles.heldBetter.replace": "Ordeztu kopia hobearekin"
 }

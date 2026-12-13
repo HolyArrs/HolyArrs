@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "ಮೂಲ: {name}",
 	"mediafiles.ownTitle.useOriginal": "ಮೂಲ ಶೀರ್ಷಿಕೆ ಬಳಸಿ",
 	"mediafiles.ownTitle.change": "ಬದಲಿಸಿ",
-	"mediafiles.ownTitle.renameNote": "ಲೈಬ್ರರಿಯಲ್ಲಿರುವ ಫೈಲ್‌ಗಳು ನೀವು {action} ಬಳಸುವವರೆಗೆ ತಮ್ಮ ಹೆಸರುಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತವೆ."
+	"mediafiles.ownTitle.renameNote": "ಲೈಬ್ರರಿಯಲ್ಲಿರುವ ಫೈಲ್‌ಗಳು ನೀವು {action} ಬಳಸುವವರೆಗೆ ತಮ್ಮ ಹೆಸರುಗಳನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತವೆ.",
+	"mediafiles.heldBetter.title": "ಉತ್ತಮ ಪ್ರತಿಯೊಂದು ಕಾಯುತ್ತಿದೆ",
+	"mediafiles.heldBetter.current": "ನಿಮ್ಮ ಲೈಬ್ರರಿಯಲ್ಲಿದೆ",
+	"mediafiles.heldBetter.step": "ಗುಣಮಟ್ಟದ ಹಂತ",
+	"mediafiles.heldBetter.fact.resolution": "ರೆಸಲ್ಯೂಷನ್",
+	"mediafiles.heldBetter.fact.source": "ಮೂಲ",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ಆಡಿಯೊ",
+	"mediafiles.heldBetter.fact.languages": "ಭಾಷೆಗಳು",
+	"mediafiles.heldBetter.fact.group": "ರಿಲೀಸ್ ಗುಂಪು",
+	"mediafiles.heldBetter.points": "ಅಂಕಗಳು",
+	"mediafiles.heldBetter.why": "ಇದನ್ನು ಉತ್ತಮವೆಂದು ಏಕೆ ಪರಿಗಣಿಸಲಾಗಿದೆ",
+	"mediafiles.heldBetter.replace": "ಉತ್ತಮ ಪ್ರತಿಯಿಂದ ಬದಲಾಯಿಸಿ"
 }

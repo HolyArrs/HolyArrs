@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Asli: {name}",
 	"mediafiles.ownTitle.useOriginal": "Pakai judul asli",
 	"mediafiles.ownTitle.change": "Ubah",
-	"mediafiles.ownTitle.renameNote": "File yang sudah ada di Pustaka tetap memakai namanya sampai Anda memakai {action}."
+	"mediafiles.ownTitle.renameNote": "File yang sudah ada di Pustaka tetap memakai namanya sampai Anda memakai {action}.",
+	"mediafiles.heldBetter.title": "Ada salinan lebih baik yang menunggu",
+	"mediafiles.heldBetter.current": "Di Pustakamu",
+	"mediafiles.heldBetter.step": "Tingkat kualitas",
+	"mediafiles.heldBetter.fact.resolution": "Resolusi",
+	"mediafiles.heldBetter.fact.source": "Sumber",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Bahasa",
+	"mediafiles.heldBetter.fact.group": "Grup rilis",
+	"mediafiles.heldBetter.points": "Poin",
+	"mediafiles.heldBetter.why": "Mengapa dianggap lebih baik",
+	"mediafiles.heldBetter.replace": "Ganti dengan salinan yang lebih baik"
 }

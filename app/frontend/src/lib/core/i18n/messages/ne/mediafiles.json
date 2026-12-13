@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "मूल: {name}",
 	"mediafiles.ownTitle.useOriginal": "मूल शीर्षक प्रयोग गर्नुहोस्",
 	"mediafiles.ownTitle.change": "बदल्नुहोस्",
-	"mediafiles.ownTitle.renameNote": "लाइब्रेरीमा पहिले नै भएका फाइलहरूले तपाईंले {action} प्रयोग नगरेसम्म आफ्नो नाम राख्छन्।"
+	"mediafiles.ownTitle.renameNote": "लाइब्रेरीमा पहिले नै भएका फाइलहरूले तपाईंले {action} प्रयोग नगरेसम्म आफ्नो नाम राख्छन्।",
+	"mediafiles.heldBetter.title": "एउटा राम्रो प्रति पर्खिरहेको छ",
+	"mediafiles.heldBetter.current": "तपाईंको लाइब्रेरीमा",
+	"mediafiles.heldBetter.step": "गुणस्तर तह",
+	"mediafiles.heldBetter.fact.resolution": "रिजोल्युसन",
+	"mediafiles.heldBetter.fact.source": "स्रोत",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "अडियो",
+	"mediafiles.heldBetter.fact.languages": "भाषाहरू",
+	"mediafiles.heldBetter.fact.group": "रिलिज समूह",
+	"mediafiles.heldBetter.points": "अङ्क",
+	"mediafiles.heldBetter.why": "यसलाई किन राम्रो मानियो",
+	"mediafiles.heldBetter.replace": "राम्रो प्रतिले बदल्नुहोस्"
 }

@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "ต้นฉบับ: {name}",
 	"mediafiles.ownTitle.useOriginal": "ใช้ชื่อต้นฉบับ",
 	"mediafiles.ownTitle.change": "เปลี่ยน",
-	"mediafiles.ownTitle.renameNote": "ไฟล์ที่อยู่ในคลังแล้วจะใช้ชื่อเดิมจนกว่าคุณจะใช้ {action}"
+	"mediafiles.ownTitle.renameNote": "ไฟล์ที่อยู่ในคลังแล้วจะใช้ชื่อเดิมจนกว่าคุณจะใช้ {action}",
+	"mediafiles.heldBetter.title": "มีสำเนาที่ดีกว่ารออยู่",
+	"mediafiles.heldBetter.current": "ในไลบรารีของคุณ",
+	"mediafiles.heldBetter.step": "ระดับคุณภาพ",
+	"mediafiles.heldBetter.fact.resolution": "ความละเอียด",
+	"mediafiles.heldBetter.fact.source": "แหล่งที่มา",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "เสียง",
+	"mediafiles.heldBetter.fact.languages": "ภาษา",
+	"mediafiles.heldBetter.fact.group": "กลุ่มรีลีส",
+	"mediafiles.heldBetter.points": "คะแนน",
+	"mediafiles.heldBetter.why": "เหตุที่ถือว่าดีกว่า",
+	"mediafiles.heldBetter.replace": "แทนที่ด้วยสำเนาที่ดีกว่า"
 }

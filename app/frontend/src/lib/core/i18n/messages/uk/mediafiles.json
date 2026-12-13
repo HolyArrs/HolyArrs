@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Оригінал: {name}",
 	"mediafiles.ownTitle.useOriginal": "Використати оригінальну назву",
 	"mediafiles.ownTitle.change": "Змінити",
-	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}»."
+	"mediafiles.ownTitle.renameNote": "Файли в бібліотеці зберігають свої назви, доки ви не скористаєтеся «{action}».",
+	"mediafiles.heldBetter.title": "Краща копія чекає",
+	"mediafiles.heldBetter.current": "У твоїй бібліотеці",
+	"mediafiles.heldBetter.step": "Рівень якості",
+	"mediafiles.heldBetter.fact.resolution": "Роздільність",
+	"mediafiles.heldBetter.fact.source": "Джерело",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Аудіо",
+	"mediafiles.heldBetter.fact.languages": "Мови",
+	"mediafiles.heldBetter.fact.group": "Релізна група",
+	"mediafiles.heldBetter.points": "Бали",
+	"mediafiles.heldBetter.why": "Чому вона вважається кращою",
+	"mediafiles.heldBetter.replace": "Замінити кращою копією"
 }

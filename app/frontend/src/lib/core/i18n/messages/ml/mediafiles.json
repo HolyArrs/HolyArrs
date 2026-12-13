@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "യഥാർത്ഥം: {name}",
 	"mediafiles.ownTitle.useOriginal": "യഥാർത്ഥ ശീർഷകം ഉപയോഗിക്കുക",
 	"mediafiles.ownTitle.change": "മാറ്റുക",
-	"mediafiles.ownTitle.renameNote": "ലൈബ്രറിയിലുള്ള ഫയലുകൾ {action} ഉപയോഗിക്കുന്നതുവരെ അവയുടെ പേര് നിലനിർത്തും."
+	"mediafiles.ownTitle.renameNote": "ലൈബ്രറിയിലുള്ള ഫയലുകൾ {action} ഉപയോഗിക്കുന്നതുവരെ അവയുടെ പേര് നിലനിർത്തും.",
+	"mediafiles.heldBetter.title": "ഒരു മെച്ചപ്പെട്ട പകർപ്പ് കാത്തിരിക്കുന്നു",
+	"mediafiles.heldBetter.current": "നിങ്ങളുടെ ലൈബ്രറിയിൽ",
+	"mediafiles.heldBetter.step": "ഗുണനിലവാര തലം",
+	"mediafiles.heldBetter.fact.resolution": "റെസല്യൂഷൻ",
+	"mediafiles.heldBetter.fact.source": "ഉറവിടം",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ഓഡിയോ",
+	"mediafiles.heldBetter.fact.languages": "ഭാഷകൾ",
+	"mediafiles.heldBetter.fact.group": "റിലീസ് ഗ്രൂപ്പ്",
+	"mediafiles.heldBetter.points": "പോയിന്റുകൾ",
+	"mediafiles.heldBetter.why": "ഇത് മെച്ചമായി കണക്കാക്കുന്നത് എന്തുകൊണ്ട്",
+	"mediafiles.heldBetter.replace": "മെച്ചപ്പെട്ട പകർപ്പ് കൊണ്ട് മാറ്റിവയ്ക്കുക"
 }

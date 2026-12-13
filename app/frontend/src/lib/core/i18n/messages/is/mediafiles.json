@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Upprunalegt: {name}",
 	"mediafiles.ownTitle.useOriginal": "Nota upprunalega titilinn",
 	"mediafiles.ownTitle.change": "Breyta",
-	"mediafiles.ownTitle.renameNote": "Skrár sem eru þegar í safninu halda nöfnum sínum þar til þú notar {action}."
+	"mediafiles.ownTitle.renameNote": "Skrár sem eru þegar í safninu halda nöfnum sínum þar til þú notar {action}.",
+	"mediafiles.heldBetter.title": "Betra eintak bíður",
+	"mediafiles.heldBetter.current": "Í safninu þínu",
+	"mediafiles.heldBetter.step": "Gæðaþrep",
+	"mediafiles.heldBetter.fact.resolution": "Upplausn",
+	"mediafiles.heldBetter.fact.source": "Uppruni",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Hljóð",
+	"mediafiles.heldBetter.fact.languages": "Tungumál",
+	"mediafiles.heldBetter.fact.group": "Útgáfuhópur",
+	"mediafiles.heldBetter.points": "Stig",
+	"mediafiles.heldBetter.why": "Hvers vegna það telst betra",
+	"mediafiles.heldBetter.replace": "Skipta út fyrir betra eintakið"
 }

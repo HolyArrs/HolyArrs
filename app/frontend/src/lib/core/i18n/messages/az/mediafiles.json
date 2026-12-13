@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Orijinal: {name}",
 	"mediafiles.ownTitle.useOriginal": "Orijinal başlığı istifadə et",
 	"mediafiles.ownTitle.change": "Dəyiş",
-	"mediafiles.ownTitle.renameNote": "Kitabxanadakı fayllar siz {action} istifadə edənə qədər adlarını saxlayır."
+	"mediafiles.ownTitle.renameNote": "Kitabxanadakı fayllar siz {action} istifadə edənə qədər adlarını saxlayır.",
+	"mediafiles.heldBetter.title": "Daha yaxşı nüsxə gözləyir",
+	"mediafiles.heldBetter.current": "Kitabxananızda",
+	"mediafiles.heldBetter.step": "Keyfiyyət pilləsi",
+	"mediafiles.heldBetter.fact.resolution": "Ayırdetmə",
+	"mediafiles.heldBetter.fact.source": "Mənbə",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Səs",
+	"mediafiles.heldBetter.fact.languages": "Dillər",
+	"mediafiles.heldBetter.fact.group": "Buraxılış qrupu",
+	"mediafiles.heldBetter.points": "Xallar",
+	"mediafiles.heldBetter.why": "Niyə daha yaxşı sayılır",
+	"mediafiles.heldBetter.replace": "Daha yaxşı nüsxə ilə əvəz et"
 }

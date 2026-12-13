@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "මුල්: {name}",
 	"mediafiles.ownTitle.useOriginal": "මුල් මාතෘකාව භාවිත කරන්න",
 	"mediafiles.ownTitle.change": "වෙනස් කරන්න",
-	"mediafiles.ownTitle.renameNote": "දැනටමත් පුස්තකාලයේ ඇති ගොනු ඔබ {action} භාවිත කරන තුරු ඒවායේ නම් තබා ගනී."
+	"mediafiles.ownTitle.renameNote": "දැනටමත් පුස්තකාලයේ ඇති ගොනු ඔබ {action} භාවිත කරන තුරු ඒවායේ නම් තබා ගනී.",
+	"mediafiles.heldBetter.title": "වඩා හොඳ පිටපතක් බලා සිටී",
+	"mediafiles.heldBetter.current": "ඔබේ පුස්තකාලයේ",
+	"mediafiles.heldBetter.step": "ගුණත්ව මට්ටම",
+	"mediafiles.heldBetter.fact.resolution": "විභේදනය",
+	"mediafiles.heldBetter.fact.source": "මූලාශ්‍රය",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "ශ්‍රව්‍ය",
+	"mediafiles.heldBetter.fact.languages": "භාෂා",
+	"mediafiles.heldBetter.fact.group": "Release කණ්ඩායම",
+	"mediafiles.heldBetter.points": "ලකුණු",
+	"mediafiles.heldBetter.why": "එය වඩා හොඳ ලෙස ගණන් ගන්නේ ඇයි",
+	"mediafiles.heldBetter.replace": "වඩා හොඳ පිටපතින් ප්‍රතිස්ථාපනය කරන්න"
 }

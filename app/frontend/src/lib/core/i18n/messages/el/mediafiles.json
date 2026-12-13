@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Αρχικός: {name}",
 	"mediafiles.ownTitle.useOriginal": "Χρήση του αρχικού τίτλου",
 	"mediafiles.ownTitle.change": "Αλλαγή",
-	"mediafiles.ownTitle.renameNote": "Τα αρχεία που είναι ήδη στη βιβλιοθήκη κρατούν τα ονόματά τους μέχρι να χρησιμοποιήσετε {action}."
+	"mediafiles.ownTitle.renameNote": "Τα αρχεία που είναι ήδη στη βιβλιοθήκη κρατούν τα ονόματά τους μέχρι να χρησιμοποιήσετε {action}.",
+	"mediafiles.heldBetter.title": "Περιμένει ένα καλύτερο αντίγραφο",
+	"mediafiles.heldBetter.current": "Στη Βιβλιοθήκη σας",
+	"mediafiles.heldBetter.step": "Βαθμίδα ποιότητας",
+	"mediafiles.heldBetter.fact.resolution": "Ανάλυση",
+	"mediafiles.heldBetter.fact.source": "Πηγή",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Ήχος",
+	"mediafiles.heldBetter.fact.languages": "Γλώσσες",
+	"mediafiles.heldBetter.fact.group": "Ομάδα κυκλοφορίας",
+	"mediafiles.heldBetter.points": "Πόντοι",
+	"mediafiles.heldBetter.why": "Γιατί θεωρείται καλύτερο",
+	"mediafiles.heldBetter.replace": "Αντικατάσταση με το καλύτερο αντίγραφο"
 }

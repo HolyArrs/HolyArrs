@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Asal: {name}",
 	"mediafiles.ownTitle.useOriginal": "Guna tajuk asal",
 	"mediafiles.ownTitle.change": "Tukar",
-	"mediafiles.ownTitle.renameNote": "Fail yang sudah ada dalam Pustaka mengekalkan namanya sehingga anda menggunakan {action}."
+	"mediafiles.ownTitle.renameNote": "Fail yang sudah ada dalam Pustaka mengekalkan namanya sehingga anda menggunakan {action}.",
+	"mediafiles.heldBetter.title": "Salinan lebih baik sedang menunggu",
+	"mediafiles.heldBetter.current": "Dalam Pustaka anda",
+	"mediafiles.heldBetter.step": "Tahap kualiti",
+	"mediafiles.heldBetter.fact.resolution": "Resolusi",
+	"mediafiles.heldBetter.fact.source": "Sumber",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Audio",
+	"mediafiles.heldBetter.fact.languages": "Bahasa",
+	"mediafiles.heldBetter.fact.group": "Kumpulan keluaran",
+	"mediafiles.heldBetter.points": "Mata",
+	"mediafiles.heldBetter.why": "Sebab ia dikira lebih baik",
+	"mediafiles.heldBetter.replace": "Ganti dengan salinan yang lebih baik"
 }

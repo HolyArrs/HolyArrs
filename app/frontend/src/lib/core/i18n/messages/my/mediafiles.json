@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "မူရင်း: {name}",
 	"mediafiles.ownTitle.useOriginal": "မူရင်းခေါင်းစဉ်ကို သုံးရန်",
 	"mediafiles.ownTitle.change": "ပြောင်းရန်",
-	"mediafiles.ownTitle.renameNote": "Library ထဲရှိပြီးသား ဖိုင်များသည် {action} ကို သင်သုံးသည်အထိ ၎င်းတို့အမည်ကို ထားမည်။"
+	"mediafiles.ownTitle.renameNote": "Library ထဲရှိပြီးသား ဖိုင်များသည် {action} ကို သင်သုံးသည်အထိ ၎င်းတို့အမည်ကို ထားမည်။",
+	"mediafiles.heldBetter.title": "ပိုကောင်းသော မိတ္တူ စောင့်နေသည်",
+	"mediafiles.heldBetter.current": "သင့်စာကြည့်တိုက်တွင်",
+	"mediafiles.heldBetter.step": "အရည်အသွေး အဆင့်",
+	"mediafiles.heldBetter.fact.resolution": "Resolution",
+	"mediafiles.heldBetter.fact.source": "ရင်းမြစ်",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "အသံ",
+	"mediafiles.heldBetter.fact.languages": "ဘာသာစကားများ",
+	"mediafiles.heldBetter.fact.group": "Release အဖွဲ့",
+	"mediafiles.heldBetter.points": "ရမှတ်",
+	"mediafiles.heldBetter.why": "ပိုကောင်းသည်ဟု သတ်မှတ်ရသည့် အကြောင်း",
+	"mediafiles.heldBetter.replace": "ပိုကောင်းသော မိတ္တူဖြင့် အစားထိုးမည်"
 }

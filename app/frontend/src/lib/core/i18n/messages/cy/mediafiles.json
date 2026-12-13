@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Gwreiddiol: {name}",
 	"mediafiles.ownTitle.useOriginal": "Defnyddio'r teitl gwreiddiol",
 	"mediafiles.ownTitle.change": "Newid",
-	"mediafiles.ownTitle.renameNote": "Mae ffeiliau sydd eisoes yn y Llyfrgell yn cadw eu henwau nes i chi ddefnyddio {action}."
+	"mediafiles.ownTitle.renameNote": "Mae ffeiliau sydd eisoes yn y Llyfrgell yn cadw eu henwau nes i chi ddefnyddio {action}.",
+	"mediafiles.heldBetter.title": "Mae copi gwell yn aros",
+	"mediafiles.heldBetter.current": "Yn eich Llyfrgell",
+	"mediafiles.heldBetter.step": "Gradd ansawdd",
+	"mediafiles.heldBetter.fact.resolution": "Cydraniad",
+	"mediafiles.heldBetter.fact.source": "Ffynhonnell",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Sain",
+	"mediafiles.heldBetter.fact.languages": "Ieithoedd",
+	"mediafiles.heldBetter.fact.group": "Grŵp rhyddhau",
+	"mediafiles.heldBetter.points": "Pwyntiau",
+	"mediafiles.heldBetter.why": "Pam mae'n cyfrif fel gwell",
+	"mediafiles.heldBetter.replace": "Amnewid am y copi gwell"
 }

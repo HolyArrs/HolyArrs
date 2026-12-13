@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "اصلي: {name}",
 	"mediafiles.ownTitle.useOriginal": "اصلي سرلیک وکاروئ",
 	"mediafiles.ownTitle.change": "بدلول",
-	"mediafiles.ownTitle.renameNote": "هغه فایلونه چې دمخه په کتابتون کې دي خپل نومونه ساتي تر هغه چې {action} وکاروئ."
+	"mediafiles.ownTitle.renameNote": "هغه فایلونه چې دمخه په کتابتون کې دي خپل نومونه ساتي تر هغه چې {action} وکاروئ.",
+	"mediafiles.heldBetter.title": "یوه غوره کاپي په تمه ده",
+	"mediafiles.heldBetter.current": "ستاسو په کتابتون کې",
+	"mediafiles.heldBetter.step": "د کیفیت کچه",
+	"mediafiles.heldBetter.fact.resolution": "رزولوشن",
+	"mediafiles.heldBetter.fact.source": "سرچینه",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "غږ",
+	"mediafiles.heldBetter.fact.languages": "ژبې",
+	"mediafiles.heldBetter.fact.group": "د ریلیز ډله",
+	"mediafiles.heldBetter.points": "نمرې",
+	"mediafiles.heldBetter.why": "ولې غوره ګڼل کېږي",
+	"mediafiles.heldBetter.replace": "په غوره کاپي یې بدل کړئ"
 }

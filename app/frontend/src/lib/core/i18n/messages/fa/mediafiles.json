@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "اصلی: {name}",
 	"mediafiles.ownTitle.useOriginal": "استفاده از عنوان اصلی",
 	"mediafiles.ownTitle.change": "تغییر",
-	"mediafiles.ownTitle.renameNote": "فایل‌هایی که در کتابخانه هستند نامشان را نگه می‌دارند تا وقتی از {action} استفاده کنید."
+	"mediafiles.ownTitle.renameNote": "فایل‌هایی که در کتابخانه هستند نامشان را نگه می‌دارند تا وقتی از {action} استفاده کنید.",
+	"mediafiles.heldBetter.title": "یک نسخهٔ بهتر منتظر است",
+	"mediafiles.heldBetter.current": "در کتابخانه‌ات",
+	"mediafiles.heldBetter.step": "سطح کیفیت",
+	"mediafiles.heldBetter.fact.resolution": "وضوح",
+	"mediafiles.heldBetter.fact.source": "منبع",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "صدا",
+	"mediafiles.heldBetter.fact.languages": "زبان‌ها",
+	"mediafiles.heldBetter.fact.group": "گروه ریلیز",
+	"mediafiles.heldBetter.points": "امتیاز",
+	"mediafiles.heldBetter.why": "چرا بهتر به حساب می‌آید",
+	"mediafiles.heldBetter.replace": "جایگزینی با نسخهٔ بهتر"
 }

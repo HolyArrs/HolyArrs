@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "Algne: {name}",
 	"mediafiles.ownTitle.useOriginal": "Kasuta algset pealkirja",
 	"mediafiles.ownTitle.change": "Muuda",
-	"mediafiles.ownTitle.renameNote": "Kogus juba olevad failid jäävad oma nimedega, kuni kasutad valikut {action}."
+	"mediafiles.ownTitle.renameNote": "Kogus juba olevad failid jäävad oma nimedega, kuni kasutad valikut {action}.",
+	"mediafiles.heldBetter.title": "Parem koopia ootab",
+	"mediafiles.heldBetter.current": "Sinu meediakogus",
+	"mediafiles.heldBetter.step": "Kvaliteediaste",
+	"mediafiles.heldBetter.fact.resolution": "Eraldusvõime",
+	"mediafiles.heldBetter.fact.source": "Allikas",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "Heli",
+	"mediafiles.heldBetter.fact.languages": "Keeled",
+	"mediafiles.heldBetter.fact.group": "Väljalaskegrupp",
+	"mediafiles.heldBetter.points": "Punktid",
+	"mediafiles.heldBetter.why": "Miks see loetakse paremaks",
+	"mediafiles.heldBetter.replace": "Asenda parema koopiaga"
 }

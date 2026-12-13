@@ -807,5 +807,17 @@
 	"mediafiles.ownTitle.original": "元のタイトル: {name}",
 	"mediafiles.ownTitle.useOriginal": "元のタイトルを使う",
 	"mediafiles.ownTitle.change": "変更",
-	"mediafiles.ownTitle.renameNote": "ライブラリにあるファイルの名前は、{action} を使うまで変わりません。"
+	"mediafiles.ownTitle.renameNote": "ライブラリにあるファイルの名前は、{action} を使うまで変わりません。",
+	"mediafiles.heldBetter.title": "より良いコピーが待機中です",
+	"mediafiles.heldBetter.current": "ライブラリにあり",
+	"mediafiles.heldBetter.step": "品質の段階",
+	"mediafiles.heldBetter.fact.resolution": "解像度",
+	"mediafiles.heldBetter.fact.source": "ソース",
+	"mediafiles.heldBetter.fact.hdr": "HDR",
+	"mediafiles.heldBetter.fact.audio": "音声",
+	"mediafiles.heldBetter.fact.languages": "言語",
+	"mediafiles.heldBetter.fact.group": "リリースグループ",
+	"mediafiles.heldBetter.points": "ポイント",
+	"mediafiles.heldBetter.why": "より良いと判断した理由",
+	"mediafiles.heldBetter.replace": "より良いコピーに置き換える"
 }
