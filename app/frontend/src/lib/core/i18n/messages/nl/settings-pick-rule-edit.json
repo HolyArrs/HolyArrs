@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kwaliteitsstappen",
 	"settings.pickRuleEdit.stepsDesc": "Beste bovenaan",
 	"settings.pickRuleEdit.stepsLegend": "Stappen die HolyArrs mag nemen",
+	"settings.pickRuleEdit.equalAbove": "{step}: zelfde rang als de stap erboven",
+	"settings.pickRuleEdit.equalGroup": "Gelijke rang: punten beslissen",
 	"settings.pickRuleEdit.goodEnough": "Goed genoeg",
 	"settings.pickRuleEdit.goodEnoughAt": "Goed genoeg bij",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs stopt met zoeken naar een betere kopie zodra een bestand deze stap bereikt.",

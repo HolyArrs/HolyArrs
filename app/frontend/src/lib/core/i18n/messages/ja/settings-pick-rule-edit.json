@@ -21,6 +21,8 @@
 "settings.pickRuleEdit.steps": "品質ステップ",
 "settings.pickRuleEdit.stepsDesc": "上ほど高品質",
 "settings.pickRuleEdit.stepsLegend": "HolyArrs が採用してよいステップ",
+"settings.pickRuleEdit.equalAbove": "{step}：上の段階と同じ順位",
+"settings.pickRuleEdit.equalGroup": "同順位：ポイントで決定",
 "settings.pickRuleEdit.goodEnough": "十分な品質",
 "settings.pickRuleEdit.goodEnoughAt": "十分な品質とするステップ",
 "settings.pickRuleEdit.goodEnoughHint": "ファイルがこのステップに達すると、HolyArrs はより良いコピーを探すのをやめます。",

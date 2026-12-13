@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "गुणस्तरका चरणहरू",
 	"settings.pickRuleEdit.stepsDesc": "सबैभन्दा राम्रो माथि",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ले लिन सक्ने चरणहरू",
+	"settings.pickRuleEdit.equalAbove": "{step}: माथिको चरण बराबरको दर्जा",
+	"settings.pickRuleEdit.equalGroup": "बराबर दर्जा: अङ्कले तय गर्छ",
 	"settings.pickRuleEdit.goodEnough": "पर्याप्त राम्रो",
 	"settings.pickRuleEdit.goodEnoughAt": "यसमा पर्याप्त राम्रो",
 	"settings.pickRuleEdit.goodEnoughHint": "फाइल यो चरणमा पुगेपछि HolyArrs ले अझ राम्रो प्रति खोज्न छोड्छ।",

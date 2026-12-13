@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "क्वालिटी स्टेप",
 	"settings.pickRuleEdit.stepsDesc": "सबसे अच्छा सबसे ऊपर",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs जो स्टेप ले सकता है",
+	"settings.pickRuleEdit.equalAbove": "{step}: ऊपर वाले स्तर के बराबर",
+	"settings.pickRuleEdit.equalGroup": "बराबर दर्जा: अंक तय करते हैं",
 	"settings.pickRuleEdit.goodEnough": "काफ़ी अच्छा",
 	"settings.pickRuleEdit.goodEnoughAt": "काफ़ी अच्छा यहां से",
 	"settings.pickRuleEdit.goodEnoughHint": "फ़ाइल इस स्टेप पर पहुंचते ही HolyArrs बेहतर कॉपी खोजना बंद कर देता है।",

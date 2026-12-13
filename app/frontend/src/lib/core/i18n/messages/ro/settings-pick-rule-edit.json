@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Trepte de calitate",
 	"settings.pickRuleEdit.stepsDesc": "Cea mai bună sus",
 	"settings.pickRuleEdit.stepsLegend": "Trepte pe care le poate alege HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: același rang ca treapta de mai sus",
+	"settings.pickRuleEdit.equalGroup": "Rang egal: decid punctele",
 	"settings.pickRuleEdit.goodEnough": "Suficient",
 	"settings.pickRuleEdit.goodEnoughAt": "Suficient la",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs nu mai caută o copie mai bună de îndată ce un fișier atinge această treaptă.",

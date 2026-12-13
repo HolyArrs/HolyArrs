@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kalite adımları",
 	"settings.pickRuleEdit.stepsDesc": "En iyisi üstte",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs'ın alabileceği adımlar",
+	"settings.pickRuleEdit.equalAbove": "{step}: üstteki basamakla aynı sırada",
+	"settings.pickRuleEdit.equalGroup": "Eşit sıra: puanlar belirler",
 	"settings.pickRuleEdit.goodEnough": "Yeterince iyi",
 	"settings.pickRuleEdit.goodEnoughAt": "Yeterince iyi seviyesi",
 	"settings.pickRuleEdit.goodEnoughHint": "Bir dosya bu adıma ulaşınca HolyArrs daha iyi kopya aramayı bırakır.",

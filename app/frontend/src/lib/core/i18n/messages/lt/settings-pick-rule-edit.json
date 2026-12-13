@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kokybės žingsniai",
 	"settings.pickRuleEdit.stepsDesc": "Geriausias viršuje",
 	"settings.pickRuleEdit.stepsLegend": "Žingsniai, kuriuos gali rinktis HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: toks pat rangas kaip pakopos aukščiau",
+	"settings.pickRuleEdit.equalGroup": "Lygus rangas: lemia taškai",
 	"settings.pickRuleEdit.goodEnough": "Pakankamai gera",
 	"settings.pickRuleEdit.goodEnoughAt": "Pakankamai gera nuo",
 	"settings.pickRuleEdit.goodEnoughHint": "Kai failas pasiekia šį žingsnį, HolyArrs nustoja ieškoti geresnės kopijos.",

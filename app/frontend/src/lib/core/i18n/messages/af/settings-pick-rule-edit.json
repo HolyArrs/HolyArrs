@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kwaliteitstappe",
 	"settings.pickRuleEdit.stepsDesc": "Beste bo",
 	"settings.pickRuleEdit.stepsLegend": "Stappe wat HolyArrs mag neem",
+	"settings.pickRuleEdit.equalAbove": "{step}: dieselfde rang as die stap hierbo",
+	"settings.pickRuleEdit.equalGroup": "Gelyke rang: punte besluit",
 	"settings.pickRuleEdit.goodEnough": "Goed genoeg",
 	"settings.pickRuleEdit.goodEnoughAt": "Goed genoeg by",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs hou op soek na ’n beter kopie sodra ’n lêer hierdie stap bereik.",

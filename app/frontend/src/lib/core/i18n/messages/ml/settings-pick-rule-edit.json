@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ഗുണമേന്മ ഘട്ടങ്ങൾ",
 	"settings.pickRuleEdit.stepsDesc": "മികച്ചത് മുകളിൽ",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs-ന് എടുക്കാവുന്ന ഘട്ടങ്ങൾ",
+	"settings.pickRuleEdit.equalAbove": "{step}: മുകളിലെ ഘട്ടത്തിന് തുല്യം",
+	"settings.pickRuleEdit.equalGroup": "തുല്യ സ്ഥാനം: പോയിന്റുകൾ തീരുമാനിക്കും",
 	"settings.pickRuleEdit.goodEnough": "മതിയായത്",
 	"settings.pickRuleEdit.goodEnoughAt": "മതിയാകുന്ന ഘട്ടം",
 	"settings.pickRuleEdit.goodEnoughHint": "ഫയൽ ഈ ഘട്ടത്തിലെത്തിയാൽ HolyArrs മികച്ച പകർപ്പ് തിരയുന്നത് നിർത്തും.",

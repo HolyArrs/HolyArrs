@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "गुणवत्ता पायऱ्या",
 	"settings.pickRuleEdit.stepsDesc": "सर्वोत्तम वर",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs घेऊ शकते त्या पायऱ्या",
+	"settings.pickRuleEdit.equalAbove": "{step}: वरच्या पायरीइतकाच दर्जा",
+	"settings.pickRuleEdit.equalGroup": "समान दर्जा: गुण ठरवतात",
 	"settings.pickRuleEdit.goodEnough": "पुरेसे चांगले",
 	"settings.pickRuleEdit.goodEnoughAt": "इथे पुरेसे चांगले",
 	"settings.pickRuleEdit.goodEnoughHint": "फाइल या पायरीवर पोहोचली की HolyArrs चांगली प्रत शोधणे थांबवते.",

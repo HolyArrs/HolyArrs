@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Pasos de calidade",
 	"settings.pickRuleEdit.stepsDesc": "O mellor arriba",
 	"settings.pickRuleEdit.stepsLegend": "Pasos que HolyArrs pode coller",
+	"settings.pickRuleEdit.equalAbove": "{step}: mesmo rango que o nivel de arriba",
+	"settings.pickRuleEdit.equalGroup": "Mesmo rango: deciden os puntos",
 	"settings.pickRuleEdit.goodEnough": "Bo dabondo",
 	"settings.pickRuleEdit.goodEnoughAt": "Bo dabondo en",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs deixa de buscar unha copia mellor cando un ficheiro chega a este paso.",

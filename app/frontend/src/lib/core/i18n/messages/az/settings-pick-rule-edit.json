@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Keyfiyyət pillələri",
 	"settings.pickRuleEdit.stepsDesc": "Ən yaxşısı yuxarıda",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs-ın götürə biləcəyi pillələr",
+	"settings.pickRuleEdit.equalAbove": "{step}: yuxarıdakı pillə ilə eyni sırada",
+	"settings.pickRuleEdit.equalGroup": "Bərabər sıra: xallar həll edir",
 	"settings.pickRuleEdit.goodEnough": "Kifayətdir",
 	"settings.pickRuleEdit.goodEnoughAt": "Kifayət pilləsi",
 	"settings.pickRuleEdit.goodEnoughHint": "Fayl bu pilləyə çatanda HolyArrs daha yaxşı nüsxə axtarmağı dayandırır.",

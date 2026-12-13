@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Βήματα ποιότητας",
 	"settings.pickRuleEdit.stepsDesc": "Το καλύτερο στην κορυφή",
 	"settings.pickRuleEdit.stepsLegend": "Βήματα που μπορεί να επιλέξει το HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: ίδια κατάταξη με το βήμα από πάνω",
+	"settings.pickRuleEdit.equalGroup": "Ίση κατάταξη: αποφασίζουν οι πόντοι",
 	"settings.pickRuleEdit.goodEnough": "Αρκετά καλό",
 	"settings.pickRuleEdit.goodEnoughAt": "Αρκετά καλό στο",
 	"settings.pickRuleEdit.goodEnoughHint": "Το HolyArrs σταματά να ψάχνει για καλύτερο αντίγραφο μόλις ένα αρχείο φτάσει σε αυτό το βήμα.",

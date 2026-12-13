@@ -21,6 +21,8 @@
 "settings.pickRuleEdit.steps": "Stupne kvality",
 "settings.pickRuleEdit.stepsDesc": "Najlepší hore",
 "settings.pickRuleEdit.stepsLegend": "Stupne, ktoré HolyArrs môže brať",
+"settings.pickRuleEdit.equalAbove": "{step}: rovnaká úroveň ako stupeň nad ním",
+"settings.pickRuleEdit.equalGroup": "Rovnaká úroveň: rozhodujú body",
 "settings.pickRuleEdit.goodEnough": "Dostatočná",
 "settings.pickRuleEdit.goodEnoughAt": "Dostatočná od",
 "settings.pickRuleEdit.goodEnoughHint": "HolyArrs prestane hľadať lepšiu kópiu, keď súbor dosiahne tento stupeň.",

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ਕੁਆਲਿਟੀ ਪੜਾਅ",
 	"settings.pickRuleEdit.stepsDesc": "ਸਭ ਤੋਂ ਵਧੀਆ ਉੱਪਰ",
 	"settings.pickRuleEdit.stepsLegend": "ਪੜਾਅ ਜੋ HolyArrs ਲੈ ਸਕਦਾ ਹੈ",
+	"settings.pickRuleEdit.equalAbove": "{step}: ਉੱਪਰਲੇ ਪੜਾਅ ਦੇ ਬਰਾਬਰ ਦਰਜਾ",
+	"settings.pickRuleEdit.equalGroup": "ਬਰਾਬਰ ਦਰਜਾ: ਅੰਕ ਤੈਅ ਕਰਦੇ ਹਨ",
 	"settings.pickRuleEdit.goodEnough": "ਕਾਫ਼ੀ ਵਧੀਆ",
 	"settings.pickRuleEdit.goodEnoughAt": "ਕਾਫ਼ੀ ਵਧੀਆ ਇਸ 'ਤੇ",
 	"settings.pickRuleEdit.goodEnoughHint": "ਫ਼ਾਈਲ ਇਸ ਪੜਾਅ 'ਤੇ ਪਹੁੰਚਣ 'ਤੇ HolyArrs ਬਿਹਤਰ ਕਾਪੀ ਲੱਭਣਾ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ।",

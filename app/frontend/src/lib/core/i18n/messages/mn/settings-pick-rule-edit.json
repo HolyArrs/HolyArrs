@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Чанарын шатууд",
 	"settings.pickRuleEdit.stepsDesc": "Хамгийн сайн нь дээрээ",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs авч болох шатууд",
+	"settings.pickRuleEdit.equalAbove": "{step}: дээрх шаттай ижил эрэмбэ",
+	"settings.pickRuleEdit.equalGroup": "Тэнцүү эрэмбэ: оноо шийднэ",
 	"settings.pickRuleEdit.goodEnough": "Хангалттай",
 	"settings.pickRuleEdit.goodEnoughAt": "Хангалттай шат",
 	"settings.pickRuleEdit.goodEnoughHint": "Файл энэ шатанд хүрмэгц HolyArrs илүү сайн хувь хайхаа болино.",

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ხარისხის საფეხურები",
 	"settings.pickRuleEdit.stepsDesc": "საუკეთესო ზემოთ",
 	"settings.pickRuleEdit.stepsLegend": "საფეხურები, რომლებიც HolyArrs-მა შეიძლება აიღოს",
+	"settings.pickRuleEdit.equalAbove": "{step}: იგივე რანგი, რაც ზედა საფეხურს",
+	"settings.pickRuleEdit.equalGroup": "თანაბარი რანგი: ქულები წყვეტს",
 	"settings.pickRuleEdit.goodEnough": "საკმარისად კარგი",
 	"settings.pickRuleEdit.goodEnoughAt": "საკმარისად კარგი საფეხური",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs წყვეტს უკეთესი ასლის ძებნას, როცა ფაილი ამ საფეხურს მიაღწევს.",

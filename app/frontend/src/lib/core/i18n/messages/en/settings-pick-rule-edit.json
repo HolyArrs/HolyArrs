@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Quality steps",
 	"settings.pickRuleEdit.stepsDesc": "Best at the top",
 	"settings.pickRuleEdit.stepsLegend": "Steps HolyArrs may take",
+	"settings.pickRuleEdit.equalAbove": "{step}: same rank as the step above",
+	"settings.pickRuleEdit.equalGroup": "Equal rank: points decide",
 	"settings.pickRuleEdit.goodEnough": "Good enough",
 	"settings.pickRuleEdit.goodEnoughAt": "Good enough at",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs stops looking for a better copy once a file reaches this step.",

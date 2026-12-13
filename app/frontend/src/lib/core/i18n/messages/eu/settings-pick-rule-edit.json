@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kalitate-mailak",
 	"settings.pickRuleEdit.stepsDesc": "Onena goian",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs-ek har ditzakeen mailak",
+	"settings.pickRuleEdit.equalAbove": "{step}: goiko mailaren pareko",
+	"settings.pickRuleEdit.equalGroup": "Maila berdina: puntuek erabakitzen dute",
 	"settings.pickRuleEdit.goodEnough": "Nahikoa ona",
 	"settings.pickRuleEdit.goodEnoughAt": "Nahikoa ona maila honetan",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs-ek kopia hobe bat bilatzeari uzten dio fitxategi bat maila honetara iristean.",

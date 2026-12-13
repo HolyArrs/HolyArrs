@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Passos de qualitat",
 	"settings.pickRuleEdit.stepsDesc": "El millor a dalt",
 	"settings.pickRuleEdit.stepsLegend": "Passos que HolyArrs pot acceptar",
+	"settings.pickRuleEdit.equalAbove": "{step}: mateix rang que el nivell de sobre",
+	"settings.pickRuleEdit.equalGroup": "Mateix rang: decideixen els punts",
 	"settings.pickRuleEdit.goodEnough": "Suficient",
 	"settings.pickRuleEdit.goodEnoughAt": "Suficient a",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs deixa de buscar una còpia millor quan un fitxer arriba a aquest pas.",

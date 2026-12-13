@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Laatuportaat",
 	"settings.pickRuleEdit.stepsDesc": "Paras ylimpänä",
 	"settings.pickRuleEdit.stepsLegend": "Portaat, jotka HolyArrs saa ottaa",
+	"settings.pickRuleEdit.equalAbove": "{step}: sama sija kuin yllä olevalla portaalla",
+	"settings.pickRuleEdit.equalGroup": "Sama sija: pisteet ratkaisevat",
 	"settings.pickRuleEdit.goodEnough": "Riittävän hyvä",
 	"settings.pickRuleEdit.goodEnoughAt": "Riittävän hyvä tasolla",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs lopettaa paremman kopion etsimisen, kun tiedosto yltää tähän portaaseen.",

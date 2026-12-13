@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "مرحله‌های کیفیت",
 	"settings.pickRuleEdit.stepsDesc": "بهترین بالاست",
 	"settings.pickRuleEdit.stepsLegend": "مرحله‌هایی که HolyArrs می‌تواند بپذیرد",
+	"settings.pickRuleEdit.equalAbove": "{step}: هم‌رتبه با پلهٔ بالایی",
+	"settings.pickRuleEdit.equalGroup": "رتبهٔ برابر: امتیازها تعیین می‌کنند",
 	"settings.pickRuleEdit.goodEnough": "کیفیت کافی",
 	"settings.pickRuleEdit.goodEnoughAt": "کیفیت کافی در",
 	"settings.pickRuleEdit.goodEnoughHint": "وقتی فایلی به این مرحله برسد، HolyArrs دیگر دنبال نسخه بهتر نمی‌گردد.",

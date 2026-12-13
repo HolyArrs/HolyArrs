@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Сапа сатылары",
 	"settings.pickRuleEdit.stepsDesc": "Ең жақсысы жоғарыда",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ала алатын сатылар",
+	"settings.pickRuleEdit.equalAbove": "{step}: жоғарыдағы сатымен бірдей дәреже",
+	"settings.pickRuleEdit.equalGroup": "Тең дәреже: ұпай шешеді",
 	"settings.pickRuleEdit.goodEnough": "Жеткілікті",
 	"settings.pickRuleEdit.goodEnoughAt": "Жеткілікті деңгей",
 	"settings.pickRuleEdit.goodEnoughHint": "Файл осы сатыға жеткенде HolyArrs жақсырақ көшірме іздеуді тоқтатады.",

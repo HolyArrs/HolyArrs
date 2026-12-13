@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Gæðaþrep",
 	"settings.pickRuleEdit.stepsDesc": "Best efst",
 	"settings.pickRuleEdit.stepsLegend": "Þrep sem HolyArrs má taka",
+	"settings.pickRuleEdit.equalAbove": "{step}: sama röð og þrepið fyrir ofan",
+	"settings.pickRuleEdit.equalGroup": "Jöfn röð: stigin ráða",
 	"settings.pickRuleEdit.goodEnough": "Nógu gott",
 	"settings.pickRuleEdit.goodEnoughAt": "Nógu gott við",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs hættir að leita að betra eintaki þegar skrá nær þessu þrepi.",

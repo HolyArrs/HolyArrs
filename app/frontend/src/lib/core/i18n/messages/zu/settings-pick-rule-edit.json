@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Izinyathelo zekhwalithi",
 	"settings.pickRuleEdit.stepsDesc": "Okungcono phezulu",
 	"settings.pickRuleEdit.stepsLegend": "Izinyathelo i-HolyArrs engazithatha",
+	"settings.pickRuleEdit.equalAbove": "{step}: izinga elifanayo nesigaba esingenhla",
+	"settings.pickRuleEdit.equalGroup": "Izinga elilinganayo: kunquma amaphuzu",
 	"settings.pickRuleEdit.goodEnough": "Kwanele",
 	"settings.pickRuleEdit.goodEnoughAt": "Kwanele ku-",
 	"settings.pickRuleEdit.goodEnoughHint": "I-HolyArrs iyeka ukufuna ikhophi engcono uma ifayela lifinyelela kulesi sinyathelo.",

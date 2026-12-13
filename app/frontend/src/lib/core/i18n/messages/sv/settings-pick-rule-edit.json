@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kvalitetsnivåer",
 	"settings.pickRuleEdit.stepsDesc": "Bäst överst",
 	"settings.pickRuleEdit.stepsLegend": "Nivåer som HolyArrs får ta",
+	"settings.pickRuleEdit.equalAbove": "{step}: samma rang som steget ovanför",
+	"settings.pickRuleEdit.equalGroup": "Lika rang: poängen avgör",
 	"settings.pickRuleEdit.goodEnough": "Tillräckligt bra",
 	"settings.pickRuleEdit.goodEnoughAt": "Tillräckligt bra vid",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs slutar leta efter en bättre kopia när en fil når den här nivån.",

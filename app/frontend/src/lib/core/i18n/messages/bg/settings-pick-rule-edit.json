@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Стъпки на качеството",
 	"settings.pickRuleEdit.stepsDesc": "Най-доброто най-горе",
 	"settings.pickRuleEdit.stepsLegend": "Стъпки, които HolyArrs може да вземе",
+	"settings.pickRuleEdit.equalAbove": "{step}: същият ранг като стъпката отгоре",
+	"settings.pickRuleEdit.equalGroup": "Равен ранг: точките решават",
 	"settings.pickRuleEdit.goodEnough": "Достатъчно добро",
 	"settings.pickRuleEdit.goodEnoughAt": "Достатъчно добро при",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs спира да търси по-добро копие, щом файлът достигне тази стъпка.",

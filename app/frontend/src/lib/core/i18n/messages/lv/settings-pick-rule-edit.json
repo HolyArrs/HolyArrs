@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kvalitātes pakāpes",
 	"settings.pickRuleEdit.stepsDesc": "Labākā augšā",
 	"settings.pickRuleEdit.stepsLegend": "Pakāpes, ko HolyArrs drīkst ņemt",
+	"settings.pickRuleEdit.equalAbove": "{step}: tāds pats rangs kā pakāpei augstāk",
+	"settings.pickRuleEdit.equalGroup": "Vienāds rangs: izšķir punkti",
 	"settings.pickRuleEdit.goodEnough": "Pietiekami labs",
 	"settings.pickRuleEdit.goodEnoughAt": "Pietiekami labs pie",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs pārstāj meklēt labāku kopiju, kad fails sasniedz šo pakāpi.",

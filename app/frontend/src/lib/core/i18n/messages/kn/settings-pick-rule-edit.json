@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ಗುಣಮಟ್ಟದ ಹಂತಗಳು",
 	"settings.pickRuleEdit.stepsDesc": "ಅತ್ಯುತ್ತಮವು ಮೇಲೆ",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ತೆಗೆದುಕೊಳ್ಳಬಹುದಾದ ಹಂತಗಳು",
+	"settings.pickRuleEdit.equalAbove": "{step}: ಮೇಲಿನ ಹಂತಕ್ಕೆ ಸಮಾನ ಸ್ಥಾನ",
+	"settings.pickRuleEdit.equalGroup": "ಸಮಾನ ಸ್ಥಾನ: ಅಂಕಗಳು ನಿರ್ಧರಿಸುತ್ತವೆ",
 	"settings.pickRuleEdit.goodEnough": "ಸಾಕಷ್ಟು ಉತ್ತಮ",
 	"settings.pickRuleEdit.goodEnoughAt": "ಸಾಕಷ್ಟು ಉತ್ತಮ ಹಂತ",
 	"settings.pickRuleEdit.goodEnoughHint": "ಫೈಲ್ ಈ ಹಂತ ತಲುಪಿದ ಮೇಲೆ HolyArrs ಉತ್ತಮ ಪ್ರತಿ ಹುಡುಕುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.",

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ગુણવત્તા પગથિયાં",
 	"settings.pickRuleEdit.stepsDesc": "સૌથી સારું ઉપર",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs લઈ શકે તે પગથિયાં",
+	"settings.pickRuleEdit.equalAbove": "{step}: ઉપરના સ્ટેપ જેટલો જ ક્રમ",
+	"settings.pickRuleEdit.equalGroup": "સમાન ક્રમ: પોઇન્ટ નક્કી કરે છે",
 	"settings.pickRuleEdit.goodEnough": "પૂરતું સારું",
 	"settings.pickRuleEdit.goodEnoughAt": "આના પર પૂરતું સારું",
 	"settings.pickRuleEdit.goodEnoughHint": "ફાઇલ આ પગથિયે પહોંચે પછી HolyArrs વધુ સારી કૉપિ શોધવાનું બંધ કરે છે.",

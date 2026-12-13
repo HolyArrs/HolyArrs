@@ -95,3 +95,18 @@ func TestEqualStepsReplaceUnderMin(t *testing.T) {
 		}
 	}
 }
+
+// A file on a lower step of a group reaches good enough when the group does,
+// as the search judges it.
+func TestEqualStepsFileReachesGoodEnough(t *testing.T) {
+	b := GoodEveryday()
+	b.GoodEnoughAt = "1080p_bluray"
+	name := "Film.1999.1080p.WEB-DL.H264-X"
+	if ScoreFile(name, 0, nil, b).StepReached {
+		t.Fatal("web reached bluray without a group")
+	}
+	b.EqualSteps = [][]string{{"1080p_web", "1080p_bluray"}}
+	if !ScoreFile(name, 0, nil, b).StepReached {
+		t.Error("web in bluray's group did not reach good enough")
+	}
+}

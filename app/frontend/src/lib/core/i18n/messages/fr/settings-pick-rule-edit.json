@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Paliers de qualité",
 	"settings.pickRuleEdit.stepsDesc": "Le meilleur en haut",
 	"settings.pickRuleEdit.stepsLegend": "Paliers que HolyArrs peut prendre",
+	"settings.pickRuleEdit.equalAbove": "{step} : même rang que le palier au-dessus",
+	"settings.pickRuleEdit.equalGroup": "Même rang : les points décident",
 	"settings.pickRuleEdit.goodEnough": "Suffisant",
 	"settings.pickRuleEdit.goodEnoughAt": "Suffisant à partir de",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs cesse de chercher une meilleure copie dès qu'un fichier atteint ce palier.",

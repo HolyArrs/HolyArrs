@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "အရည်အသွေးအဆင့်များ",
 	"settings.pickRuleEdit.stepsDesc": "အကောင်းဆုံးက အပေါ်ဆုံး",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ယူနိုင်သော အဆင့်များ",
+	"settings.pickRuleEdit.equalAbove": "{step}: အထက်အဆင့်နှင့် အဆင့်တူ",
+	"settings.pickRuleEdit.equalGroup": "အဆင့်တူ- အမှတ်ဖြင့် ဆုံးဖြတ်သည်",
 	"settings.pickRuleEdit.goodEnough": "လုံလောက်ပြီ",
 	"settings.pickRuleEdit.goodEnoughAt": "လုံလောက်သည့်အဆင့်",
 	"settings.pickRuleEdit.goodEnoughHint": "ဖိုင်တစ်ခု ဤအဆင့်ရောက်လျှင် HolyArrs က ပိုကောင်းသောမိတ္တူ ရှာခြင်းရပ်သည်။",

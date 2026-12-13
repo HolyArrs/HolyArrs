@@ -4,6 +4,7 @@ export { applyPatch } from './dl-store.ts';
 export { addBlockedGroup } from './pick-rules.ts';
 export { moveTrait } from './pick-rules.ts';
 export { applySize } from './pick-rules.ts';
+export { moveStepBlock, stepBlocks, toggleEqualAbove } from './pick-rules.ts';
 export { applyStepSizes } from './pick-rules.ts';
 export { blankBody } from './pick-rules.ts';
 export { BULK_DONE } from './manage.ts';

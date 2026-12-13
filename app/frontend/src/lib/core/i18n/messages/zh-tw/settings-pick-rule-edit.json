@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "畫質檔位",
 	"settings.pickRuleEdit.stepsDesc": "最好的在最上面",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs 可采用的檔位",
+	"settings.pickRuleEdit.equalAbove": "{step}：與上一級同等",
+	"settings.pickRuleEdit.equalGroup": "同等級：由分數決定",
 	"settings.pickRuleEdit.goodEnough": "達標",
 	"settings.pickRuleEdit.goodEnoughAt": "達標檔位",
 	"settings.pickRuleEdit.goodEnoughHint": "檔案達到這個檔位後，HolyArrs 就不再找更好的副本。",

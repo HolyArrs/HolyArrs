@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Sifat bosqichlari",
 	"settings.pickRuleEdit.stepsDesc": "Eng yaxshisi tepada",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs oladigan bosqichlar",
+	"settings.pickRuleEdit.equalAbove": "{step}: yuqoridagi pogʻona bilan bir xil oʻrin",
+	"settings.pickRuleEdit.equalGroup": "Teng oʻrin: ballar hal qiladi",
 	"settings.pickRuleEdit.goodEnough": "Yetarlicha yaxshi",
 	"settings.pickRuleEdit.goodEnoughAt": "Yetarlicha yaxshi bosqich",
 	"settings.pickRuleEdit.goodEnoughHint": "Fayl shu bosqichga yetgach, HolyArrs yaxshiroq nusxa qidirishni to‘xtatadi.",

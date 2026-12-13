@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kvaliteediastmed",
 	"settings.pickRuleEdit.stepsDesc": "Parim ülal",
 	"settings.pickRuleEdit.stepsLegend": "Astmed, mida HolyArrs võib võtta",
+	"settings.pickRuleEdit.equalAbove": "{step}: sama koht mis ülemisel astmel",
+	"settings.pickRuleEdit.equalGroup": "Võrdne koht: otsustavad punktid",
 	"settings.pickRuleEdit.goodEnough": "Piisavalt hea",
 	"settings.pickRuleEdit.goodEnoughAt": "Piisavalt hea alates",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs lõpetab parema koopia otsimise, kui fail jõuab sellele astmele.",

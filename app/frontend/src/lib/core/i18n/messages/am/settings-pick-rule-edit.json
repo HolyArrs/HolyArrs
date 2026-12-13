@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "የጥራት ደረጃዎች",
 	"settings.pickRuleEdit.stepsDesc": "ምርጡ ከላይ",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ሊወስዳቸው የሚችሉ ደረጃዎች",
+	"settings.pickRuleEdit.equalAbove": "{step}: ከላይ ካለው ደረጃ ጋር እኩል",
+	"settings.pickRuleEdit.equalGroup": "እኩል ደረጃ፦ ነጥቦች ይወስናሉ",
 	"settings.pickRuleEdit.goodEnough": "በቂ",
 	"settings.pickRuleEdit.goodEnoughAt": "በቂ የሚሆነው በ",
 	"settings.pickRuleEdit.goodEnoughHint": "ፋይል ይህን ደረጃ ሲደርስ HolyArrs የተሻለ ቅጂ መፈለግ ያቆማል።",

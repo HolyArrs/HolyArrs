@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Fasi di qualità",
 	"settings.pickRuleEdit.stepsDesc": "La migliore in alto",
 	"settings.pickRuleEdit.stepsLegend": "Fasi che HolyArrs può prendere",
+	"settings.pickRuleEdit.equalAbove": "{step}: stesso rango del livello sopra",
+	"settings.pickRuleEdit.equalGroup": "Stesso rango: decidono i punti",
 	"settings.pickRuleEdit.goodEnough": "Sufficiente",
 	"settings.pickRuleEdit.goodEnoughAt": "Sufficiente a",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs smette di cercare una copia migliore quando un file raggiunge questa fase.",

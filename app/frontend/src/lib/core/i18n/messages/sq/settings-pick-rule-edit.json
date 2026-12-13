@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Hapat e cilësisë",
 	"settings.pickRuleEdit.stepsDesc": "Më i miri në krye",
 	"settings.pickRuleEdit.stepsLegend": "Hapat që mund të marrë HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: i njëjti rang si shkalla sipër",
+	"settings.pickRuleEdit.equalGroup": "Rang i barabartë: vendosin pikët",
 	"settings.pickRuleEdit.goodEnough": "Mjaft mirë",
 	"settings.pickRuleEdit.goodEnoughAt": "Mjaft mirë te",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs ndalon së kërkuari kopje më të mirë sapo një skedar arrin këtë hap.",

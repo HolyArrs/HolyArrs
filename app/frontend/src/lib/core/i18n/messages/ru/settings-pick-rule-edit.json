@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Ступени качества",
 	"settings.pickRuleEdit.stepsDesc": "Лучшие сверху",
 	"settings.pickRuleEdit.stepsLegend": "Ступени, которые может брать HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: тот же ранг, что у ступени выше",
+	"settings.pickRuleEdit.equalGroup": "Равный ранг: решают баллы",
 	"settings.pickRuleEdit.goodEnough": "Достаточно",
 	"settings.pickRuleEdit.goodEnoughAt": "Достаточно на ступени",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs перестаёт искать копию получше, как только файл достигает этой ступени.",

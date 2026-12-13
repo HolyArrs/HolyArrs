@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "درجات الجودة",
 	"settings.pickRuleEdit.stepsDesc": "الأفضل في الأعلى",
 	"settings.pickRuleEdit.stepsLegend": "الدرجات التي يجوز لـ HolyArrs أخذها",
+	"settings.pickRuleEdit.equalAbove": "{step}: بنفس مرتبة الدرجة التي فوقها",
+	"settings.pickRuleEdit.equalGroup": "مرتبة متساوية: النقاط تحسم",
 	"settings.pickRuleEdit.goodEnough": "جودة كافية",
 	"settings.pickRuleEdit.goodEnoughAt": "تكفي عند",
 	"settings.pickRuleEdit.goodEnoughHint": "يتوقف HolyArrs عن البحث عن نسخة أفضل عندما يبلغ الملف هذه الدرجة.",

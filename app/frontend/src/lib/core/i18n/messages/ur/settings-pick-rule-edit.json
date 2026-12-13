@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "معیار کے مرحلے",
 	"settings.pickRuleEdit.stepsDesc": "سب سے اچھا اوپر",
 	"settings.pickRuleEdit.stepsLegend": "مرحلے جو HolyArrs لے سکتا ہے",
+	"settings.pickRuleEdit.equalAbove": "{step}: اوپر والے درجے کے برابر",
+	"settings.pickRuleEdit.equalGroup": "برابر درجہ: پوائنٹس فیصلہ کرتے ہیں",
 	"settings.pickRuleEdit.goodEnough": "کافی اچھا",
 	"settings.pickRuleEdit.goodEnoughAt": "کافی اچھا اس پر",
 	"settings.pickRuleEdit.goodEnoughHint": "فائل اس مرحلے پر پہنچ جائے تو HolyArrs بہتر کاپی ڈھونڈنا بند کر دیتا ہے۔",

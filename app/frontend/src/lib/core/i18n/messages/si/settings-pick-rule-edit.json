@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ගුණාත්මක පියවර",
 	"settings.pickRuleEdit.stepsDesc": "හොඳම එක ඉහළින්",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ට ගත හැකි පියවර",
+	"settings.pickRuleEdit.equalAbove": "{step}: ඉහළ පියවරට සමාන තරාතිරම",
+	"settings.pickRuleEdit.equalGroup": "සමාන තරාතිරම: ලකුණු තීරණය කරයි",
 	"settings.pickRuleEdit.goodEnough": "ප්‍රමාණවත්",
 	"settings.pickRuleEdit.goodEnoughAt": "ප්‍රමාණවත් වන්නේ",
 	"settings.pickRuleEdit.goodEnoughHint": "ගොනුවක් මෙම පියවරට ළඟා වූ පසු HolyArrs වඩා හොඳ පිටපතක් සෙවීම නවත්වයි.",

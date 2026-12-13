@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Stopnie jakości",
 	"settings.pickRuleEdit.stepsDesc": "Najlepszy na górze",
 	"settings.pickRuleEdit.stepsLegend": "Stopnie, które HolyArrs może wybrać",
+	"settings.pickRuleEdit.equalAbove": "{step}: ta sama ranga co stopień wyżej",
+	"settings.pickRuleEdit.equalGroup": "Równa ranga: decydują punkty",
 	"settings.pickRuleEdit.goodEnough": "Wystarczająco dobra",
 	"settings.pickRuleEdit.goodEnoughAt": "Wystarczająco dobra przy",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs przestaje szukać lepszej kopii, gdy plik osiągnie ten stopień.",

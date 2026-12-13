@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "தரப் படிகள்",
 	"settings.pickRuleEdit.stepsDesc": "சிறந்தது மேலே",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs எடுக்கக்கூடிய படிகள்",
+	"settings.pickRuleEdit.equalAbove": "{step}: மேலுள்ள படிக்குச் சமமான தரம்",
+	"settings.pickRuleEdit.equalGroup": "சமமான தரம்: புள்ளிகள் தீர்மானிக்கும்",
 	"settings.pickRuleEdit.goodEnough": "போதுமான தரம்",
 	"settings.pickRuleEdit.goodEnoughAt": "போதுமான தரம் இங்கு",
 	"settings.pickRuleEdit.goodEnoughHint": "ஒரு கோப்பு இந்தப் படியை அடைந்ததும் HolyArrs சிறந்த பிரதியைத் தேடுவதை நிறுத்தும்.",

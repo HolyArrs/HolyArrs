@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ជំហានគុណភាព",
 	"settings.pickRuleEdit.stepsDesc": "ល្អបំផុតនៅខាងលើ",
 	"settings.pickRuleEdit.stepsLegend": "ជំហានដែល HolyArrs អាចយក",
+	"settings.pickRuleEdit.equalAbove": "{step}: ចំណាត់ថ្នាក់ស្មើនឹងកម្រិតខាងលើ",
+	"settings.pickRuleEdit.equalGroup": "ចំណាត់ថ្នាក់ស្មើគ្នា៖ ពិន្ទុជាអ្នកសម្រេច",
 	"settings.pickRuleEdit.goodEnough": "ល្អគ្រប់គ្រាន់",
 	"settings.pickRuleEdit.goodEnoughAt": "ល្អគ្រប់គ្រាន់នៅ",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs ឈប់ស្វែងរកច្បាប់ល្អជាង ពេលឯកសារដល់ជំហាននេះ។",

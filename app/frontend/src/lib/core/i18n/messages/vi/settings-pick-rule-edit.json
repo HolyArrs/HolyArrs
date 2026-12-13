@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Các bậc chất lượng",
 	"settings.pickRuleEdit.stepsDesc": "Tốt nhất ở trên cùng",
 	"settings.pickRuleEdit.stepsLegend": "Các bậc HolyArrs được lấy",
+	"settings.pickRuleEdit.equalAbove": "{step}: cùng hạng với bậc ở trên",
+	"settings.pickRuleEdit.equalGroup": "Cùng hạng: điểm quyết định",
 	"settings.pickRuleEdit.goodEnough": "Đủ tốt",
 	"settings.pickRuleEdit.goodEnoughAt": "Đủ tốt ở",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs ngừng tìm bản sao tốt hơn khi một tệp đạt bậc này.",

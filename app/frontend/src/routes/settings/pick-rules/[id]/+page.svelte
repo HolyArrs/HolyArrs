@@ -13,7 +13,7 @@
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { addBlockedGroup, applySize, applyStepSizes, moveTrait, blankBody, deviceFamilies, checkBody, copyName, fieldKey, frenchVersions, spanishVersions, isMusic, isOwnTrait, kindChoices, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
+	import { addBlockedGroup, applySize, applyStepSizes, moveStepBlock, stepBlocks, toggleEqualAbove, moveTrait, blankBody, deviceFamilies, checkBody, copyName, fieldKey, frenchVersions, spanishVersions, isMusic, isOwnTrait, kindChoices, languages, maxPoints, neverChoices, orderChoices, preferChoices, properChoices, sizeFields, stepLabel, stepSizeRows, tidyBody, toggleKind, traitLabel, traitsFor, usedWords, type RulesKind, type SizeFields, type StepSizeRow } from '#lib/downloads/index.ts';
 	import type { OwnTrait, PickRulesBody, PickRulesDetail, PickRulesUse, TrashProfile, TrashResult } from '#lib/downloads/index.ts';
 	import { tick, untrack } from 'svelte';
 	import { page } from '$app/state';
@@ -66,14 +66,7 @@
 
 	const music = $derived(isMusic(form.kinds));
 	const ladderOn = $derived(form.body.steps.filter((s) => s.allowed));
-	// Moves a quality step one place up (1, toward best) or down (-1); the list is stored low to high.
-	function moveStep(quality: string, by: 1 | -1) {
-		const steps = form.body.steps;
-		const i = steps.findIndex((s) => s.quality === quality);
-		const j = i + by;
-		if (i < 0 || j < 0 || j >= steps.length) return;
-		[steps[i], steps[j]] = [steps[j], steps[i]];
-	}
+	const blocks = $derived(stepBlocks(form.body));
 	const own = $derived(traitsFor(form.kinds, mine));
 	const checked = $derived(checkBody(form.name, form.kinds, tidyBody(form.body), mine));
 	const label = (t: string) => traitLabel(t, mine);
@@ -384,19 +377,27 @@
 			<fieldset class="group" id="pr-steps" tabindex="-1">
 				<legend class="sr-only">{t('settings.pickRuleEdit.stepsLegend')}</legend>
 				<ul class="steps" data-testid="steps">
-					{#each [...form.body.steps].reverse() as s, i (s.quality)}
-						<li>
-							<label class="switch">
-								<input type="checkbox" role="switch" bind:checked={s.allowed} />
-								<span class="sw" aria-hidden="true"></span>
-								<span class="step-name">{stepLabel(s.quality)}{#if s.allowed && s.quality === form.body.good_enough_at}<span class="chip ok">{t('settings.pickRuleEdit.goodEnough')}</span>{/if}</span>
-							</label>
-							{#if mayEdit}
-								<span class="move">
-									<IconButton icon="chevronUp" size="sm" label={t('downloads.act.up')} tooltip={false} disabled={i === 0} onclick={() => moveStep(s.quality, 1)} data-testid="step-up-{s.quality}" />
-									<IconButton icon="chevronDown" size="sm" label={t('downloads.act.down')} tooltip={false} disabled={i === form.body.steps.length - 1} onclick={() => moveStep(s.quality, -1)} data-testid="step-down-{s.quality}" />
-								</span>
-							{/if}
+					{#each blocks as block, b (block[0].quality)}
+						<li class="block" class:equal={block.length > 1}>
+							{#if block.length > 1}<span class="hint equal-head">{t('settings.pickRuleEdit.equalGroup')}</span>{/if}
+							<ul>
+								{#each block as s, j (s.quality)}
+									<li class="step">
+										<label class="switch">
+											<input type="checkbox" role="switch" bind:checked={s.allowed} />
+											<span class="sw" aria-hidden="true"></span>
+											<span class="step-name">{stepLabel(s.quality)}{#if s.allowed && s.quality === form.body.good_enough_at}<span class="chip ok">{t('settings.pickRuleEdit.goodEnough')}</span>{/if}</span>
+										</label>
+										{#if mayEdit}
+											<span class="move">
+												<IconButton icon="equal" size="sm" class={b === 0 && j === 0 ? 'unused' : ''} label={t('settings.pickRuleEdit.equalAbove', { step: stepLabel(s.quality) })} tooltip={false} aria-pressed={j > 0} onclick={() => toggleEqualAbove(form.body, s.quality)} data-testid="step-equal-{s.quality}" />
+												<IconButton icon="chevronUp" size="sm" class={j > 0 ? 'unused' : ''} label={t('downloads.act.up')} tooltip={false} disabled={b === 0} onclick={() => moveStepBlock(form.body, s.quality, 1)} data-testid="step-up-{s.quality}" />
+												<IconButton icon="chevronDown" size="sm" class={j > 0 ? 'unused' : ''} label={t('downloads.act.down')} tooltip={false} disabled={b === blocks.length - 1} onclick={() => moveStepBlock(form.body, s.quality, -1)} data-testid="step-down-{s.quality}" />
+											</span>
+										{/if}
+									</li>
+								{/each}
+							</ul>
 						</li>
 					{/each}
 				</ul>
@@ -707,8 +708,13 @@
 	.box { align-items: center; padding: 0; }
 	.box input { margin-top: 0; }
 	.steps { display: flex; flex-direction: column; }
-	.steps li { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-	.steps li + li { border-top: 1px solid var(--line); }
+	.step { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+	.block + .block, .step + .step { border-top: 1px solid var(--line); }
+	/* Steps that rank equal share one box. */
+	.block.equal { background: var(--surface-2); border-radius: var(--r-btn); padding-inline: 10px; margin-block: 6px; }
+	.block.equal, .block.equal + .block { border-top: 0; }
+	.equal-head { display: block; padding-top: 8px; }
+	.move :global(.unused) { visibility: hidden; }
 	.switch { flex: 1; min-width: 0; font: var(--t-callout); }
 	.move { display: flex; gap: 2px; flex: none; }
 	.traits { display: flex; flex-direction: column; gap: 8px; }

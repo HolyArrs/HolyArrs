@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Чекори на квалитет",
 	"settings.pickRuleEdit.stepsDesc": "Најдобриот на врвот",
 	"settings.pickRuleEdit.stepsLegend": "Чекори што HolyArrs може да ги земе",
+	"settings.pickRuleEdit.equalAbove": "{step}: ист ранг како чекорот погоре",
+	"settings.pickRuleEdit.equalGroup": "Еднаков ранг: одлучуваат поените",
 	"settings.pickRuleEdit.goodEnough": "Доволно добро",
 	"settings.pickRuleEdit.goodEnoughAt": "Доволно добро на",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs престанува да бара подобра копија кога датотеката ќе го достигне овој чекор.",

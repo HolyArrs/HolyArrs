@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "నాణ్యత దశలు",
 	"settings.pickRuleEdit.stepsDesc": "ఉత్తమమైనది పైన",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs తీసుకోగల దశలు",
+	"settings.pickRuleEdit.equalAbove": "{step}: పై దశతో సమాన స్థాయి",
+	"settings.pickRuleEdit.equalGroup": "సమాన స్థాయి: పాయింట్లు నిర్ణయిస్తాయి",
 	"settings.pickRuleEdit.goodEnough": "సరిపోతుంది",
 	"settings.pickRuleEdit.goodEnoughAt": "ఇక్కడ సరిపోతుంది",
 	"settings.pickRuleEdit.goodEnoughHint": "ఫైల్ ఈ దశకు చేరాక HolyArrs మెరుగైన కాపీ కోసం వెతకడం ఆపుతుంది.",

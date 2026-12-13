@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "د کیفیت پړاوونه",
 	"settings.pickRuleEdit.stepsDesc": "غوره پورته",
 	"settings.pickRuleEdit.stepsLegend": "هغه پړاوونه چې HolyArrs یې اخیستی شي",
+	"settings.pickRuleEdit.equalAbove": "{step}: له پورتني پړاو سره برابره درجه",
+	"settings.pickRuleEdit.equalGroup": "برابره درجه: نمرې پرېکړه کوي",
 	"settings.pickRuleEdit.goodEnough": "کافي ښه",
 	"settings.pickRuleEdit.goodEnoughAt": "کافي ښه په",
 	"settings.pickRuleEdit.goodEnoughHint": "کله چې فایل دې پړاو ته ورسیږي، HolyArrs د ښه کاپي لټول دروي.",

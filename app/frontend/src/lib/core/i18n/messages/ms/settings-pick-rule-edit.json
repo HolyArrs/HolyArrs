@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Langkah kualiti",
 	"settings.pickRuleEdit.stepsDesc": "Yang terbaik di atas",
 	"settings.pickRuleEdit.stepsLegend": "Langkah yang boleh diambil HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: kedudukan sama dengan tahap di atasnya",
+	"settings.pickRuleEdit.equalGroup": "Kedudukan sama: mata menentukan",
 	"settings.pickRuleEdit.goodEnough": "Cukup baik",
 	"settings.pickRuleEdit.goodEnoughAt": "Cukup baik pada",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs berhenti mencari salinan yang lebih baik sebaik sahaja fail mencapai langkah ini.",

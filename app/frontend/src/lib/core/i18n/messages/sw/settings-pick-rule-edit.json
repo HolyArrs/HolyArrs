@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Hatua za ubora",
 	"settings.pickRuleEdit.stepsDesc": "Bora zaidi juu",
 	"settings.pickRuleEdit.stepsLegend": "Hatua ambazo HolyArrs inaweza kuchukua",
+	"settings.pickRuleEdit.equalAbove": "{step}: daraja sawa na hatua iliyo juu",
+	"settings.pickRuleEdit.equalGroup": "Daraja sawa: pointi huamua",
 	"settings.pickRuleEdit.goodEnough": "Inatosha",
 	"settings.pickRuleEdit.goodEnoughAt": "Inatosha katika",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs huacha kutafuta nakala bora mara faili inapofikia hatua hii.",

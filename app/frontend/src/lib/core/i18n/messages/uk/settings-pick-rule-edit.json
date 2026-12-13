@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Кроки якості",
 	"settings.pickRuleEdit.stepsDesc": "Найкращий угорі",
 	"settings.pickRuleEdit.stepsLegend": "Кроки, які може брати HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: той самий ранг, що й у сходинки вище",
+	"settings.pickRuleEdit.equalGroup": "Рівний ранг: вирішують бали",
 	"settings.pickRuleEdit.goodEnough": "Достатньо добре",
 	"settings.pickRuleEdit.goodEnoughAt": "Достатньо добре на",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs припиняє шукати кращу копію, щойно файл досягає цього кроку.",
