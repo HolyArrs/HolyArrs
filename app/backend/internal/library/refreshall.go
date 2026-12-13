@@ -311,7 +311,7 @@ type CalendarEntry struct {
 	Runtime int    `json:"runtime,omitempty"` // minutes
 	Network string `json:"network,omitempty"`
 	// An episode: how many episodes its season lists, and how many of them
-	// have a file in the Library (any Version).
+	// are in the Library in the main Version, counted as the show page counts them.
 	SeasonTotal int `json:"season_total,omitempty"`
 	SeasonHave  int `json:"season_have,omitempty"`
 	// State is the main Version's Slot state of the episode. KeepUpToDate
@@ -816,7 +816,8 @@ func addSeasonCounts(ctx context.Context, db Reader, es []CalendarEntry) error {
 	rows, err := db.QueryContext(ctx, `SELECT i.title_id,
 		CASE WHEN COALESCE(t.episode_group_id, '') != '' AND json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
 			THEN json_extract(i.numbers, '$.alt_season') ELSE json_extract(i.numbers, '$.season') END AS sn,
-		count(*), sum(EXISTS (SELECT 1 FROM slots s WHERE s.item_id = i.id AND s.file_id IS NOT NULL))
+		count(*), sum(EXISTS (SELECT 1 FROM slots s WHERE s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id ORDER BY is_main DESC, id LIMIT 1)
+			AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))))
 		FROM items i JOIN titles t ON t.id = i.title_id
 		WHERE i.kind = 'episode' AND i.dropped_at IS NULL AND i.title_id IN (`+marks(len(ids))+`) GROUP BY i.title_id, sn`, ids...)
 	if err != nil {

@@ -54,6 +54,20 @@ func TestCalendarSeasonCounts(t *testing.T) {
 		t.Fatal(err)
 	}
 	counts(1)
+	// Only the main Version counts, as on the show page: a file in another
+	// Version alone does not fill the season.
+	err = s.Write(ctx, func(tx *sql.Tx) error {
+		if _, err := tx.Exec(`UPDATE versions SET is_main = 0 WHERE title_id = ?`, id); err != nil {
+			return err
+		}
+		_, err := tx.Exec(`INSERT INTO versions (created_at, created_by, updated_at, updated_by, title_id, label, pick_rules_id, library_folder_id, folder_name, is_main)
+			SELECT created_at, created_by, updated_at, updated_by, title_id, '4K', pick_rules_id, library_folder_id, folder_name || ' 4K', 1 FROM versions WHERE title_id = ? LIMIT 1`, id)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	counts(0)
 }
 
 // Counts follow the chosen episode order, leave out dropped episodes and
