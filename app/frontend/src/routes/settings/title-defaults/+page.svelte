@@ -7,7 +7,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { savedDefaults, changedParts, foldersFor, gateChoices, grouped, rulesFor } from '#lib/mediafiles/index.ts';
+	import { savedDefaults, changedParts, foldersFor, gateChoices, grouped, rulesFor, defaultsQuality } from '#lib/mediafiles/index.ts';
 	import { detailsSources, episodeOrders, seasonChoices } from '#lib/shows/index.ts';
 	import type { GateDefaults, TitleDefaults } from '#lib/mediafiles/index.ts';
 	import type { ShowSettings } from '#lib/shows/index.ts';
@@ -44,6 +44,9 @@
 	const showFolders = $derived(foldersFor(folders, 'show'));
 	const movieRules = $derived(rulesFor(rules, 'movie'));
 	const showRules = $derived(rulesFor(rules, 'show'));
+
+	const movieQuality = $derived(form && defaultsQuality(form.defaults, folders, rules, 'movie', session.s.handsOff));
+	const showQuality = $derived(form && defaultsQuality(form.defaults, folders, rules, 'show', session.s.handsOff));
 
 	// TheTVDB answers only with the owner's own key; null means the page could not tell, so nothing is held back.
 	let tvdbReady = $state<boolean | null>(null);
@@ -124,8 +127,8 @@
 				</select>
 			</Field>
 			<Field id="td-movie-rules" label={t('settings.titleDefaults.quality')}>
-				<select id="td-movie-rules" class="input" bind:value={form.defaults.movie.pick_rules_id}>
-					<option value={0}>{t('settings.titleDefaults.folderQuality')}</option>
+				<select id="td-movie-rules" class="input" value={movieQuality?.value} onchange={(e) => (form!.defaults.movie.pick_rules_id = Number(e.currentTarget.value))}>
+					{#if movieQuality?.folderOwn}<option value={0}>{t('settings.titleDefaults.folderQuality')}</option>{/if}
 					{#each movieRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
 				</select>
 			</Field>
@@ -157,8 +160,8 @@
 				</select>
 			</Field>
 			<Field id="td-show-rules" label={t('settings.titleDefaults.quality')}>
-				<select id="td-show-rules" class="input" bind:value={form.defaults.show.pick_rules_id}>
-					<option value={0}>{t('settings.titleDefaults.folderQuality')}</option>
+				<select id="td-show-rules" class="input" value={showQuality?.value} onchange={(e) => (form!.defaults.show.pick_rules_id = Number(e.currentTarget.value))}>
+					{#if showQuality?.folderOwn}<option value={0}>{t('settings.titleDefaults.folderQuality')}</option>{/if}
 					{#each showRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
 				</select>
 			</Field>

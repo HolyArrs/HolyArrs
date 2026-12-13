@@ -85,6 +85,13 @@ export function startChoices(defaults: TitleDefaults | null | undefined, folders
 	return { folderId: rulesFolder(rs, rulesId, fs, kind) || folderId, rulesId, keep: d.keep_up_to_date, searchOnAdd: d.search_on_add };
 }
 
+// The Quality shown on Movies and TV defaults. Hands-off mode with no Library folder of the kind has no
+// folder quality to follow, so that choice is left out and the set an add would use shows instead.
+export function defaultsQuality(defaults: TitleDefaults, folders: LibraryFolder[], rules: PickRulesView[], kind: TitleKind, handsOff: boolean): { folderOwn: boolean; value: number } {
+	const folderOwn = !handsOff || foldersFor(folders, kind).length > 0;
+	return { folderOwn, value: folderOwn ? defaults[kind].pick_rules_id : startChoices(defaults, folders, rules, kind).rulesId };
+}
+
 // The add dialogs remember the last Search when added choice per kind in the saved defaults.
 // Gives the defaults to save, or null when nothing changed.
 export function rememberSearch(defaults: TitleDefaults | null | undefined, kind: TitleKind, searchOnAdd: boolean): TitleDefaults | null {

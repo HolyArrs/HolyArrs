@@ -39,9 +39,11 @@ A first download can take minutes to hours, depending on the release and your co
 
 On the movie, press **Choose a release**. HolyArrs lists every result with a label (**Would be chosen**, **Passed over**, **Turned away by the rules**, **Turned down**) and picks nothing. Press **Choose** on the one you want.
 
-### Start every new title on 4K
+### Start new movies and shows on 4K
 
-The add box opens on the **Quality** set in **Settings > Movies and TV defaults**, one for movies and one for shows. Pick 4K there, or any other set, then press **Save** in the bar that appears. Choose **The folder's own quality** to follow the quality of each [Library folder](../library/folders.md#give-a-folder-its-own-quality) instead.
+The add dialog opens on the **Quality** set in **Settings > Movies and TV defaults**, one for movies and one for shows. Pick 4K there, or any other set, then press **Save** in the bar that appears. Choose **The folder's own quality** to follow the quality of each [Library folder](../library/folders.md#give-a-folder-its-own-quality) instead. Request rules and Outside lists can set their own.
+
+In hands-off mode with no Library folder there is no folder quality to follow, so that choice is not offered. An add starts on the first set, **Standard**, until you pick another.
 
 ### Search later
 
