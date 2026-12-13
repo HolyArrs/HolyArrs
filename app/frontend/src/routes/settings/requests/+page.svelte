@@ -251,32 +251,36 @@
 			{#if people.length}
 				{#each people as r (r.id)}
 					<div class="approve-row" role="group" aria-label={r.name}>
-						<span class="who">{r.name}{#if r.owner} · {t('settings.requests.ownerTag')}{/if}</span>
-						<label class="switch q-shown">
-							<input type="checkbox" checked={r.movies} disabled={r.locked} onchange={(e) => setOn(r, 'movies', e.currentTarget.checked)} data-testid="auto-approve-{r.id}" />
-							<span class="sw" aria-hidden="true"></span>
-							<span>{t('requests.lists.movies')}</span>
-						</label>
-						<label class="switch q-shown">
-							<input type="checkbox" checked={r.shows} disabled={r.locked} onchange={(e) => setOn(r, 'shows', e.currentTarget.checked)} data-testid="auto-approve-shows-{r.id}" />
-							<span class="sw" aria-hidden="true"></span>
-							<span>{t('requests.lists.shows')}</span>
-						</label>
+						<span class="who">{r.name}{#if r.owner}{` · ${t('settings.requests.ownerTag')}`}{/if}</span>
+						<span class="kinds">
+							<label class="switch q-shown">
+								<input type="checkbox" checked={r.movies} disabled={r.locked} onchange={(e) => setOn(r, 'movies', e.currentTarget.checked)} data-testid="auto-approve-{r.id}" />
+								<span class="sw" aria-hidden="true"></span>
+								<span>{t('requests.lists.movies')}</span>
+							</label>
+							<label class="switch q-shown">
+								<input type="checkbox" checked={r.shows} disabled={r.locked} onchange={(e) => setOn(r, 'shows', e.currentTarget.checked)} data-testid="auto-approve-shows-{r.id}" />
+								<span class="sw" aria-hidden="true"></span>
+								<span>{t('requests.lists.shows')}</span>
+							</label>
+						</span>
 					</div>
 				{/each}
 			{:else}
 				<div class="approve-row" role="group" aria-label={t('settings.requests.ownerTag')}>
 					<span class="who">{t('settings.requests.ownerTag')}</span>
-					<label class="switch q-shown">
-						<input type="checkbox" bind:checked={settings.owner_auto_approve} data-testid="auto-approve-owner" />
-						<span class="sw" aria-hidden="true"></span>
-						<span>{t('requests.lists.movies')}</span>
-					</label>
-					<label class="switch q-shown">
-						<input type="checkbox" bind:checked={settings.owner_auto_approve_shows} data-testid="auto-approve-shows-owner" />
-						<span class="sw" aria-hidden="true"></span>
-						<span>{t('requests.lists.shows')}</span>
-					</label>
+					<span class="kinds">
+						<label class="switch q-shown">
+							<input type="checkbox" bind:checked={settings.owner_auto_approve} data-testid="auto-approve-owner" />
+							<span class="sw" aria-hidden="true"></span>
+							<span>{t('requests.lists.movies')}</span>
+						</label>
+						<label class="switch q-shown">
+							<input type="checkbox" bind:checked={settings.owner_auto_approve_shows} data-testid="auto-approve-shows-owner" />
+							<span class="sw" aria-hidden="true"></span>
+							<span>{t('requests.lists.shows')}</span>
+						</label>
+					</span>
 				</div>
 			{/if}
 			<p class="hint">{t('settings.requests.autoApproveKinds')}</p>
@@ -416,6 +420,10 @@
 		display: flex;
 		flex-wrap: wrap;
 		align-items: center;
+		column-gap: var(--s-4);
+	}
+	.kinds {
+		display: flex;
 		column-gap: var(--s-4);
 	}
 	.who {
