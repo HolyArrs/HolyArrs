@@ -44,8 +44,20 @@
 	const rel = $derived(posters.length >= 3 ? [posters[(posters.length > 7 ? 7 : 2) % posters.length], posters[(posters.length > 3 ? 3 : 1) % posters.length], posters[(posters.length > 4 ? 4 : 0) % posters.length]] : []);
 	// The owner sits in the middle (or you, when the owner is not known), the others around.
 	const crowd = $derived([...people].sort((a, b) => Number(!!b.owner) - Number(!!a.owner)).slice(0, 5));
-	// Quality: four labels shuffling through a stack, the front one checked.
-	const BADGES = ['4K', 'HDR', '1080p', '720p'];
+	// Quality: a wall of quality labels gliding in rows; one at a time lights up with a check.
+	const QROWS = [
+		['4K', 'HDR', '1080p', 'DV', '720p'],
+		['Atmos', 'x265', '2160p', 'DTS-HD', 'AV1'],
+		['480p', 'HDR10+', 'Remux', '5.1', 'WEB-DL'],
+		['TrueHD', '10-bit', 'BluRay', '7.1', 'H.264']
+	];
+	// The order the labels light in (0-19), scattered across the wall.
+	const QLIT = [
+		[0, 7, 14, 3, 18],
+		[11, 1, 16, 9, 5],
+		[17, 12, 4, 19, 8],
+		[6, 15, 10, 2, 13]
+	];
 	// Alerts: four messages dropping in one after another.
 	const ALERTS = [
 		{ k: 'discord', color: '#5865F2', path: d(discord) },
@@ -105,16 +117,23 @@
 		{/if}
 	{:else if group === 'quality'}
 		<span class="qual">
-			{#each BADGES as b, i (b)}
-				<span class="bd" style="--k: {i}"><span class="tx" data-t={b}></span><span class="on"><span class="tx" data-t={b}></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span></span>
+			{#each QROWS as row, r (r)}
+				<span class="qr" style="--r: {r}">
+					{#each [0, 1] as copy (copy)}
+						{#each row as b, i (b)}
+							<span class="bd" style="--n: {QLIT[r][i]}"><span class="tx" data-t={b}></span>{#if copy === 0}<span class="on"><span class="tx" data-t={b}></span><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>{/if}</span>
+						{/each}
+					{/each}
+				</span>
 			{/each}
 		</span>
 	{:else if group === 'notifications'}
 		<span class="ntf">
 			{#each ALERTS as a, i (a.k)}
 				<span class="nb" style="--k: {i}">
-					<span class="ic" class:own={!a.path}>{#if a.path}<svg viewBox="0 0 24 24"><path fill={a.color} d={a.path} /></svg>{:else}<Icon name={a.k === 'mail' ? 'mail' : 'bell'} size={16} stroke={1.8} />{/if}</span>
+					<span class="ic" class:own={!a.path}>{#if a.path}<svg viewBox="0 0 24 24"><path fill={a.color} d={a.path} /></svg>{:else}<Icon name={a.k === 'mail' ? 'mail' : 'bell'} size={20} stroke={1.8} />{/if}</span>
 					<span class="ln"><i></i><i></i></span>
+					<span class="dot"></span>
 				</span>
 			{/each}
 		</span>
@@ -245,43 +264,39 @@
 	@keyframes pop { from { opacity: 0; transform: scale(0.6) translateY(6px); } }
 	.ppl[data-n='1'] .p { top: 50%; }
 
-	/* Quality: labels in a stack; every 2 s the front one slides off and joins the back, the next comes forward and gets the red check. */
-	.qual { --h: min(17cqh, 12cqw); --step: calc(var(--h) * 1.18); }
-	.qual .bd { position: absolute; left: 50%; bottom: 14cqh; width: min(56cqw, calc(var(--h) * 4.4)); height: var(--h); margin-left: calc(min(56cqw, calc(var(--h) * 4.4)) / -2); border-radius: calc(var(--h) * 0.3); background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 3cqh var(--art-shadow); transform-origin: 50% 100%; animation: q-cycle 8s var(--ease-in-out, ease-in-out) calc(var(--k) * -2s) infinite; }
-	.qual .tx { position: absolute; inset: 0; display: grid; place-items: center; color: var(--text-muted); font: 700 calc(var(--h) * 0.46) / 1 var(--font-display, var(--font-ui)); letter-spacing: 0.02em; }
+	/* Quality: a wall of labels in four rows that glide past each other (alternate directions, two copies per row so the loop has no seam); one label at a time lights red with a check. */
+	.qual { --h: calc((100cqh - 6cqh - 24px) / 4); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 2cqh 0 4cqh; }
+	.qr { position: relative; display: flex; gap: 8px; width: max-content; height: var(--h); animation: q-glide calc(38s + var(--r) * 6s) linear infinite; }
+	.qr:nth-child(even) { animation-direction: reverse; }
+	.bd { position: relative; flex: none; display: block; height: 100%; padding: 0 calc(var(--h) * 0.42); border-radius: calc(var(--h) * 0.3); background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 3cqh var(--art-shadow); }
+	.qual .tx { display: grid; place-items: center; height: 100%; color: var(--text-muted); font: 700 calc(var(--h) * 0.4) / 1 var(--font-display, var(--font-ui)); letter-spacing: 0.01em; white-space: nowrap; }
 	/* The labels are drawn, not text: the card is a picture, so checkers and readers skip them. */
 	.qual .tx::before { content: attr(data-t); }
-	.qual .on { position: absolute; inset: -1px; border-radius: inherit; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--surface-1)); opacity: 0; animation: q-on 8s linear calc(var(--k) * -2s) infinite; }
-	.qual .on .tx { color: var(--text); }
-	.qual .on svg { position: absolute; right: calc(var(--h) * 0.3); top: 50%; width: calc(var(--h) * 0.5); height: calc(var(--h) * 0.5); margin-top: calc(var(--h) * -0.25); fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-	/* Slots: 0 front (bottom), 1-3 further up and smaller. Each quarter of the loop is one slot. */
-	@keyframes q-cycle {
-		0%, 19% { transform: translateY(0) scale(1); opacity: 1; }
-		24% { transform: translateY(40%) scale(0.96); opacity: 0; }
-		25% { transform: translateY(calc(var(--step) * -3)) scale(0.8); opacity: 0; }
-		30%, 44% { transform: translateY(calc(var(--step) * -3)) scale(0.8); opacity: 0.35; }
-		50%, 69% { transform: translateY(calc(var(--step) * -2)) scale(0.86); opacity: 0.6; }
-		75%, 94% { transform: translateY(calc(var(--step) * -1)) scale(0.93); opacity: 0.85; }
-		100% { transform: translateY(0) scale(1); opacity: 1; }
-	}
-	@keyframes q-on { 0%, 2% { opacity: 0; } 5%, 18% { opacity: 1; } 21%, 100% { opacity: 0; } }
+	.qual .on { position: absolute; inset: -1px; display: flex; align-items: center; justify-content: center; gap: calc(var(--h) * 0.14); padding-left: calc(var(--h) * 0.1); border-radius: inherit; border: 1.5px solid var(--accent); background: color-mix(in srgb, var(--accent) 14%, var(--surface-1)); opacity: 0; animation: q-on 20s linear calc(var(--n) * 1s - 20s) infinite; }
+	.qual .on .tx { color: var(--text); height: auto; }
+	.qual .on svg { flex: none; width: calc(var(--h) * 0.38); height: calc(var(--h) * 0.38); fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+	@keyframes q-glide { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 4px)); } }
+	@keyframes q-on { 0% { opacity: 0; } 1.5%, 5% { opacity: 1; } 7%, 100% { opacity: 0; } }
 
-	/* Notifications: alerts drop in at the top, the older ones step down, the oldest fades out. */
-	.ntf { --h: min(22cqh, 16cqw); --step: calc(var(--h) + 2.5cqh); }
-	.ntf .nb { position: absolute; left: 8cqw; right: 8cqw; top: 8cqh; height: var(--h); display: flex; align-items: center; gap: 3cqw; padding: 0 3cqw; border-radius: calc(var(--h) * 0.32); background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 3cqh var(--art-shadow); animation: n-cycle 10s var(--ease-out) calc(var(--k) * -2.5s) infinite; }
-	.ntf .ic { flex: none; display: grid; place-items: center; width: calc(var(--h) * 0.62); aspect-ratio: 1; border-radius: 28%; background: var(--surface-2); }
-	.ntf .ic svg { width: 62%; height: 62%; }
+	/* Notifications: a column of alert cards the size of the Downloads rows; a new one drops in at the top and pushes the others down, the oldest slides out at the bottom. */
+	.ntf { --h: calc((100cqh - 5cqh - 16px) / 3); --step: calc(var(--h) + 8px); }
+	.ntf .nb { position: absolute; left: 5cqw; right: 5cqw; top: 0; height: var(--h); display: flex; align-items: center; gap: 4cqw; padding: 0 4cqw 0 calc(var(--h) * 0.16); border-radius: 12px; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1cqh 4cqh var(--art-shadow); animation: n-cycle 10s var(--ease-out) calc(var(--k) * -2.5s) infinite; }
+	.ntf .ic { flex: none; display: grid; place-items: center; height: calc(var(--h) * 0.68); aspect-ratio: 1; border-radius: 24%; background: var(--surface-2); }
+	.ntf .ic svg { width: 56%; height: 56%; }
+	.ntf .ic :global(.icon) { width: 50%; height: 50%; }
 	.ntf .ic.own { color: var(--accent); }
-	.ntf .ln { flex: 1; display: flex; flex-direction: column; gap: calc(var(--h) * 0.14); min-width: 0; }
-	.ntf .ln i { display: block; height: max(4px, calc(var(--h) * 0.12)); border-radius: 99px; background: var(--line-strong, var(--line)); }
-	.ntf .ln i:nth-child(2) { width: 58%; background: var(--line); }
+	.ntf .ln { flex: 1; display: flex; flex-direction: column; gap: 2.6cqh; min-width: 0; }
+	.ntf .ln i { display: block; height: max(5px, 2.6cqh); border-radius: 2cqh; background: var(--line-strong, var(--line)); }
+	.ntf .ln i:nth-child(2) { width: 60%; background: var(--line); }
+	.ntf .dot { flex: none; width: max(7px, 2.6cqh); aspect-ratio: 1; border-radius: 50%; background: var(--accent); opacity: 0; animation: n-dot 10s linear calc(var(--k) * -2.5s) infinite; }
 	@keyframes n-cycle {
-		0% { transform: translateY(-70%) scale(0.96); opacity: 0; }
+		0% { transform: translateY(-60%) scale(0.97); opacity: 0; }
 		5%, 25% { transform: translateY(0) scale(1); opacity: 1; }
-		30%, 50% { transform: translateY(var(--step)) scale(1); opacity: 0.85; }
-		55%, 75% { transform: translateY(calc(var(--step) * 2)) scale(1); opacity: 0.6; }
-		80%, 100% { transform: translateY(calc(var(--step) * 2.4)) scale(0.97); opacity: 0; }
+		30%, 50% { transform: translateY(var(--step)); opacity: 0.88; }
+		55%, 75% { transform: translateY(calc(var(--step) * 2)); opacity: 0.7; }
+		80%, 100% { transform: translateY(calc(var(--step) * 2.5)) scale(0.97); opacity: 0; }
 	}
+	@keyframes n-dot { 0%, 4% { opacity: 0; } 6%, 25% { opacity: 1; } 30%, 100% { opacity: 0; } }
 
 	/* Off screen or in a background tab: every loop in the card holds still. */
 	:global(.sx-art[data-paused] *), :global(.sx-art[data-paused] *::before), :global(.sx-art[data-paused] *::after) { animation-play-state: paused !important; }
@@ -298,13 +313,13 @@
 	@container (orientation: portrait) { .la.w { display: none; } .la.t { display: block; } }
 
 	@media (prefers-reduced-motion: reduce) {
-		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .av, .ppl .lock::after, .ppl .wait, .qual .bd, .qual .on, .ntf .nb { animation: none; }
+		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .av, .ppl .lock::after, .ppl .wait, .qr, .qual .on, .ntf .nb, .ntf .dot { animation: none; }
 		.ppl .sp { transition: none; }
 		:global(.sx-card:hover) .ppl .sp { transform: none !important; }
-		/* The still frame: 4K checked in front, the rest stacked behind; three alerts in their rows, the fourth hidden. */
-		.qual .bd { transform: translateY(calc(var(--step) * -1 * var(--k))) scale(calc(1 - var(--k) * 0.07)); opacity: calc(1 - var(--k) * 0.22); }
-		.qual .bd:first-child .on { opacity: 1; }
-		.ntf .nb { transform: translateY(calc(var(--step) * var(--k))); opacity: calc(1 - var(--k) * 0.18); }
+		/* The still frame: the wall at rest with 4K checked; three alerts in their rows (the newest marked), the fourth hidden. */
+		.qr:first-child .bd:first-child .on { opacity: 1; }
+		.ntf .nb { transform: translateY(calc(var(--step) * var(--k))); opacity: calc(1 - var(--k) * 0.12); }
+		.ntf .nb:first-child .dot { opacity: 1; }
 		.ntf .nb:last-child { opacity: 0; }
 	}
 </style>
