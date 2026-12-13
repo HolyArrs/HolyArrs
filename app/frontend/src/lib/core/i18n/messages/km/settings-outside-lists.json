@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "បន្ថែម",
 	"settings.outsideLists.which": "បញ្ជីណា",
 	"settings.outsideLists.folder": "ថតបណ្ណាល័យ",
+	"settings.outsideLists.makeRequests": "បង្កើតសំណើជំនួសវិញ",
+	"settings.outsideLists.makeRequestsHint": "ចំណងជើងក្នុងបញ្ជីក្លាយជាសំណើក្នុងនាមអ្នក ហើយធ្វើតាមការកំណត់ការអនុម័តរបស់អ្នក។ ចំណងជើងនីមួយៗត្រូវបានស្នើតែម្ដងប៉ុណ្ណោះ។",
 	"settings.outsideLists.needShowFolder": "បន្ថែមថតបណ្ណាល័យកម្មវិធីក្នុងការកំណត់ជាមុនសិន។",
 	"settings.outsideLists.needMovieFolder": "បន្ថែមថតបណ្ណាល័យភាពយន្តក្នុងការកំណត់ជាមុនសិន។",
 	"settings.outsideLists.quality": "គុណភាព",

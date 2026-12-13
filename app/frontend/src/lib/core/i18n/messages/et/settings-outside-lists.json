@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Lisab",
 	"settings.outsideLists.which": "Milline nimekiri",
 	"settings.outsideLists.folder": "Meediakogu kaust",
+	"settings.outsideLists.makeRequests": "Tee selle asemel Taotlused",
+	"settings.outsideLists.makeRequestsHint": "Nimekirja pealkirjad muutuvad sinu nimel tehtud Taotlusteks ja järgivad sinu kinnitusseadeid. Igaüht küsitakse ainult üks kord.",
 	"settings.outsideLists.needShowFolder": "Lisa esmalt seadetes sarjade meediakogu kaust.",
 	"settings.outsideLists.needMovieFolder": "Lisa esmalt seadetes filmide meediakogu kaust.",
 	"settings.outsideLists.quality": "Kvaliteet",

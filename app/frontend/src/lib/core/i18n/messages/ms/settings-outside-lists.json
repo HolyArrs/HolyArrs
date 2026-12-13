@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Menambah",
 	"settings.outsideLists.which": "Senarai yang mana",
 	"settings.outsideLists.folder": "Folder pustaka",
+	"settings.outsideLists.makeRequests": "Buat Permintaan sebaliknya",
+	"settings.outsideLists.makeRequestsHint": "Tajuk dalam senarai menjadi Permintaan atas nama anda dan mengikut tetapan kelulusan anda. Setiap satu diminta sekali sahaja.",
 	"settings.outsideLists.needShowFolder": "Tambah Folder pustaka siri dalam Tetapan dahulu.",
 	"settings.outsideLists.needMovieFolder": "Tambah Folder pustaka filem dalam Tetapan dahulu.",
 	"settings.outsideLists.quality": "Kualiti",

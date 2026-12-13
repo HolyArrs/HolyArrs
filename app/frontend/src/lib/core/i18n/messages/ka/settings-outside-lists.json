@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "ამატებს",
 	"settings.outsideLists.which": "რომელი სია",
 	"settings.outsideLists.folder": "ბიბლიოთეკის საქაღალდე",
+	"settings.outsideLists.makeRequests": "სანაცვლოდ მოთხოვნების შექმნა",
+	"settings.outsideLists.makeRequestsHint": "სიის სათაურები თქვენი სახელით მოთხოვნებად იქცევა და თქვენს დამტკიცების პარამეტრებს მიჰყვება. თითოეული მხოლოდ ერთხელ მოითხოვება.",
 	"settings.outsideLists.needShowFolder": "ჯერ პარამეტრებში დაამატეთ სერიალების ბიბლიოთეკის საქაღალდე.",
 	"settings.outsideLists.needMovieFolder": "ჯერ პარამეტრებში დაამატეთ ფილმების ბიბლიოთეკის საქაღალდე.",
 	"settings.outsideLists.quality": "ხარისხი",

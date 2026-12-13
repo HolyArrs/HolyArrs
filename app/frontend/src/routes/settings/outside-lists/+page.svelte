@@ -43,6 +43,7 @@
 	let rulesId = $state(0);
 	let keep = $state(true);
 	let searchOnAdd = $state(false);
+	let makeRequests = $state(false);
 	let seasons = $state('all');
 	let newSeasons = $state('all');
 	let enabled = $state(true);
@@ -125,6 +126,7 @@
 		rulesId = l?.pick_rules_id ?? 0;
 		keep = l?.keep_up_to_date ?? true;
 		searchOnAdd = l?.search_on_add ?? false;
+		makeRequests = l?.make_requests ?? false;
 		seasons = l?.seasons || 'all';
 		newSeasons = l?.new_seasons || 'all';
 		enabled = l?.enabled ?? true;
@@ -151,6 +153,7 @@
 			pick_rules_id: rulesId,
 			keep_up_to_date: keep,
 			search_on_add: searchOnAdd,
+			make_requests: makeRequests,
 			...(titleKind === 'show' ? { seasons, new_seasons: seasons === 'future' ? 'all' : newSeasons } : {}),
 			enabled,
 			sync_every_hours: Number(hours) || 12
@@ -361,6 +364,11 @@
 				<input id="ol-ref" class="input mono" bind:value={ref} required autocomplete="off" spellcheck="false" />
 				<span class="hint">{listKinds.find(([k]) => k === kind)?.[2]}</span>
 			</Field>
+			<label class="checkline">
+				<input type="checkbox" bind:checked={makeRequests} />
+				<span><b>{t('settings.outsideLists.makeRequests')}</b><br /><span class="hint">{t('settings.outsideLists.makeRequestsHint')}</span></span>
+			</label>
+			<div hidden={makeRequests} class="library-only">
 			<Field id="ol-folder" label={t('settings.outsideLists.folder')}>
 				<select id="ol-folder" class="input" bind:value={folderId}>
 					{#each kindFolders as f (f.id)}<option value={f.id}>{f.label || f.path} ({f.path})</option>{/each}
@@ -388,14 +396,15 @@
 					<span class="hint" id="ol-new-hint">{seasons === 'future' ? t('settings.outsideLists.futureHint') : t('settings.outsideLists.laterHint')}</span>
 				</Field>
 			{/if}
+			</div>
 			<Field id="ol-hours" label={t('settings.outsideLists.hours')} hint={t('settings.outsideLists.hoursHint')}>
 				<input id="ol-hours" class="input" type="number" min="6" max="168" bind:value={hours} />
 			</Field>
-			<label class="checkline">
+			<label class="checkline" hidden={makeRequests}>
 				<input type="checkbox" bind:checked={keep} />
 				<span><b>{t('settings.outsideLists.keep')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.keepShows') : t('settings.outsideLists.keepMovies')}</span></span>
 			</label>
-			<label class="checkline">
+			<label class="checkline" hidden={makeRequests}>
 				<input type="checkbox" bind:checked={searchOnAdd} />
 				<span><b>{t('settings.outsideLists.search')}</b><br /><span class="hint">{titleKind === 'show' ? t('settings.outsideLists.searchShows') : t('settings.outsideLists.searchMovies')}</span></span>
 			</label>
@@ -430,6 +439,7 @@
 							<b>{l.name}</b>
 							<span class="chip">{listKinds.find(([k]) => k === l.kind)?.[1]}</span>
 							<span class="chip">{l.title_kind === 'show' ? t('settings.outsideLists.shows') : t('settings.outsideLists.movies')}</span>
+							{#if l.make_requests}<span class="chip">{t('frame.nav.requests')}</span>{/if}
 							{#if !l.enabled}<span class="chip">{t('settings.outsideLists.off')}</span>{/if}
 							{#if l.last_error}<span class="chip fail">{t('settings.outsideLists.problem')}</span>{/if}
 						</div>
@@ -568,6 +578,13 @@
 	/* Same inner padding as the Never-add card: the card gives the side space, each row only its top and bottom. */
 	.lists-card {
 		padding-block: var(--s-1);
+	}
+	/* Hidden parts of the form stay hidden; checkline and the wrapper set their own display. */
+	.library-only {
+		display: contents;
+	}
+	[hidden] {
+		display: none !important;
 	}
 	.list {
 		display: flex;

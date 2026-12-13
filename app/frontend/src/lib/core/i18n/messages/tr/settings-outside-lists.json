@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Ekler",
 	"settings.outsideLists.which": "Hangi liste",
 	"settings.outsideLists.folder": "Kütüphane klasörü",
+	"settings.outsideLists.makeRequests": "Bunun yerine İstek oluştur",
+	"settings.outsideLists.makeRequestsHint": "Listedeki yapımlar senin adına İsteklere dönüşür ve onay ayarlarını izler. Her biri yalnızca bir kez istenir.",
 	"settings.outsideLists.needShowFolder": "Önce Ayarlar'dan bir dizi Kütüphane klasörü ekle.",
 	"settings.outsideLists.needMovieFolder": "Önce Ayarlar'dan bir film Kütüphane klasörü ekle.",
 	"settings.outsideLists.quality": "Kalite",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Tilføjer",
 	"settings.outsideLists.which": "Hvilken liste",
 	"settings.outsideLists.folder": "Biblioteksmappe",
+	"settings.outsideLists.makeRequests": "Opret Anmodninger i stedet",
+	"settings.outsideLists.makeRequestsHint": "Titler på listen bliver til Anmodninger i dit navn og følger dine godkendelsesindstillinger. Hver enkelt anmodes kun én gang.",
 	"settings.outsideLists.needShowFolder": "Tilføj først en Biblioteksmappe til serier i Indstillinger.",
 	"settings.outsideLists.needMovieFolder": "Tilføj først en Biblioteksmappe til film i Indstillinger.",
 	"settings.outsideLists.quality": "Kvalitet",

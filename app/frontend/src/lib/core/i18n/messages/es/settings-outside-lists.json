@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Añade",
 	"settings.outsideLists.which": "Qué lista",
 	"settings.outsideLists.folder": "Carpeta de la Biblioteca",
+	"settings.outsideLists.makeRequests": "Crear Solicitudes en su lugar",
+	"settings.outsideLists.makeRequestsHint": "Los títulos de la lista se convierten en Solicitudes a tu nombre y siguen tus ajustes de aprobación. Cada uno se pide una sola vez.",
 	"settings.outsideLists.needShowFolder": "Primero añade una carpeta de series de la Biblioteca en Ajustes.",
 	"settings.outsideLists.needMovieFolder": "Primero añade una carpeta de películas de la Biblioteca en Ajustes.",
 	"settings.outsideLists.quality": "Calidad",

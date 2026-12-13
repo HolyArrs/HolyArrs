@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Voeg by",
 	"settings.outsideLists.which": "Watter lys",
 	"settings.outsideLists.folder": "Biblioteekvouer",
+	"settings.outsideLists.makeRequests": "Maak eerder Versoeke",
+	"settings.outsideLists.makeRequestsHint": "Titels op die lys word Versoeke in jou naam en volg jou goedkeuringsinstellings. Elkeen word net een keer aangevra.",
 	"settings.outsideLists.needShowFolder": "Voeg eers ’n reeks-Biblioteekvouer in Instellings by.",
 	"settings.outsideLists.needMovieFolder": "Voeg eers ’n fliek-Biblioteekvouer in Instellings by.",
 	"settings.outsideLists.quality": "Kwaliteit",

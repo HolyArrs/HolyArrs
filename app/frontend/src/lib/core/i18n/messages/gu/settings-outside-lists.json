@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "ઉમેરે છે",
 	"settings.outsideLists.which": "કઈ યાદી",
 	"settings.outsideLists.folder": "લાઇબ્રેરી ફોલ્ડર",
+	"settings.outsideLists.makeRequests": "તેના બદલે વિનંતીઓ કરો",
+	"settings.outsideLists.makeRequestsHint": "યાદીના ટાઇટલ તમારા નામે વિનંતીઓ બને છે અને તમારી મંજૂરી સેટિંગ્સને અનુસરે છે. દરેક માટે એક જ વાર વિનંતી થાય છે.",
 	"settings.outsideLists.needShowFolder": "પહેલા સેટિંગ્સમાં શો લાઇબ્રેરી ફોલ્ડર ઉમેરો.",
 	"settings.outsideLists.needMovieFolder": "પહેલા સેટિંગ્સમાં મૂવી લાઇબ્રેરી ફોલ્ડર ઉમેરો.",
 	"settings.outsideLists.quality": "ગુણવત્તા",

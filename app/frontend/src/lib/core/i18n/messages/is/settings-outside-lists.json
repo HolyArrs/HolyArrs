@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Bætir við",
 	"settings.outsideLists.which": "Hvaða listi",
 	"settings.outsideLists.folder": "Safnmappa",
+	"settings.outsideLists.makeRequests": "Gera Beiðnir í staðinn",
+	"settings.outsideLists.makeRequestsHint": "Titlar á listanum verða að Beiðnum í þínu nafni og fylgja samþykktarstillingum þínum. Hver er aðeins beðinn um einu sinni.",
 	"settings.outsideLists.needShowFolder": "Bættu fyrst við safnmöppu fyrir þætti í Stillingum.",
 	"settings.outsideLists.needMovieFolder": "Bættu fyrst við safnmöppu fyrir kvikmyndir í Stillingum.",
 	"settings.outsideLists.quality": "Gæði",

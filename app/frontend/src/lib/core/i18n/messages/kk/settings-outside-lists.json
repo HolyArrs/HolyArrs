@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Қосады",
 	"settings.outsideLists.which": "Қай тізім",
 	"settings.outsideLists.folder": "Кітапхана қалтасы",
+	"settings.outsideLists.makeRequests": "Оның орнына Сұраныстар жасау",
+	"settings.outsideLists.makeRequestsHint": "Тізімдегі атаулар сіздің атыңыздан Сұраныстарға айналады және мақұлдау баптауларыңызға сай жүреді. Әрқайсысы тек бір рет сұралады.",
 	"settings.outsideLists.needShowFolder": "Алдымен баптауларда сериалдар үшін кітапхана қалтасын қосыңыз.",
 	"settings.outsideLists.needMovieFolder": "Алдымен баптауларда фильмдер үшін кітапхана қалтасын қосыңыз.",
 	"settings.outsideLists.quality": "Сапа",

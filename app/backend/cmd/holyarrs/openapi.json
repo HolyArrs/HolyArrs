@@ -3067,6 +3067,9 @@
             "format": "int64",
             "type": "integer"
           },
+          "make_requests": {
+            "type": "boolean"
+          },
           "name": {
             "type": "string"
           },
@@ -3128,6 +3131,9 @@
           "library_folder_id": {
             "format": "int64",
             "type": "integer"
+          },
+          "make_requests": {
+            "type": "boolean"
           },
           "name": {
             "type": "string"

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Přidává",
 	"settings.outsideLists.which": "Který seznam",
 	"settings.outsideLists.folder": "Složka knihovny",
+	"settings.outsideLists.makeRequests": "Místo toho vytvářet Žádosti",
+	"settings.outsideLists.makeRequestsHint": "Tituly ze seznamu se stanou Žádostmi na vaše jméno a řídí se vaším nastavením schvalování. Každý se žádá jen jednou.",
 	"settings.outsideLists.needShowFolder": "Nejdřív v Nastavení přidejte složku knihovny pro seriály.",
 	"settings.outsideLists.needMovieFolder": "Nejdřív v Nastavení přidejte složku knihovny pro filmy.",
 	"settings.outsideLists.quality": "Kvalita",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Додає",
 	"settings.outsideLists.which": "Який список",
 	"settings.outsideLists.folder": "Тека бібліотеки",
+	"settings.outsideLists.makeRequests": "Натомість створювати Запити",
+	"settings.outsideLists.makeRequestsHint": "Тайтли зі списку стають Запитами від твого імені й підлягають твоїм налаштуванням схвалення. Кожен запитується лише один раз.",
 	"settings.outsideLists.needShowFolder": "Спершу додай у налаштуваннях теку бібліотеки для серіалів.",
 	"settings.outsideLists.needMovieFolder": "Спершу додай у налаштуваннях теку бібліотеки для фільмів.",
 	"settings.outsideLists.quality": "Якість",

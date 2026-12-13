@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "थप्छ",
 	"settings.outsideLists.which": "कुन सूची",
 	"settings.outsideLists.folder": "लाइब्रेरी फोल्डर",
+	"settings.outsideLists.makeRequests": "बरु अनुरोधहरू गर्नुहोस्",
+	"settings.outsideLists.makeRequestsHint": "सूचीका शीर्षकहरू तपाईंको नाममा अनुरोधहरू बन्छन् र तपाईंको स्वीकृति सेटिङ पालना गर्छन्। प्रत्येकलाई एक पटक मात्र अनुरोध गरिन्छ।",
 	"settings.outsideLists.needShowFolder": "पहिले सेटिङमा सो लाइब्रेरी फोल्डर थप्नुहोस्।",
 	"settings.outsideLists.needMovieFolder": "पहिले सेटिङमा फिल्म लाइब्रेरी फोल्डर थप्नुहोस्।",
 	"settings.outsideLists.quality": "गुणस्तर",

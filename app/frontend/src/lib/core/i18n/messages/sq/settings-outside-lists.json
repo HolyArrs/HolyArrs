@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Shton",
 	"settings.outsideLists.which": "Cila listë",
 	"settings.outsideLists.folder": "Dosja e Bibliotekës",
+	"settings.outsideLists.makeRequests": "Bëj Kërkesa në vend të kësaj",
+	"settings.outsideLists.makeRequestsHint": "Titujt në listë bëhen Kërkesa në emrin tuaj dhe ndjekin cilësimet tuaja të miratimit. Secili kërkohet vetëm një herë.",
 	"settings.outsideLists.needShowFolder": "Shtoni së pari një dosje Biblioteke për seriale te Cilësimet.",
 	"settings.outsideLists.needMovieFolder": "Shtoni së pari një dosje Biblioteke për filma te Cilësimet.",
 	"settings.outsideLists.quality": "Cilësia",

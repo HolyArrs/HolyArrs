@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Додаје",
 	"settings.outsideLists.which": "Која листа",
 	"settings.outsideLists.folder": "Фасцикла библиотеке",
+	"settings.outsideLists.makeRequests": "Уместо тога прави Захтеве",
+	"settings.outsideLists.makeRequestsHint": "Наслови са листе постају Захтеви у твоје име и прате твоја подешавања одобравања. Сваки се тражи само једном.",
 	"settings.outsideLists.needShowFolder": "Прво у Подешавањима додај фасциклу библиотеке за серије.",
 	"settings.outsideLists.needMovieFolder": "Прво у Подешавањима додај фасциклу библиотеке за филмове.",
 	"settings.outsideLists.quality": "Квалитет",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Adds",
 	"settings.outsideLists.which": "Which list",
 	"settings.outsideLists.folder": "Library folder",
+	"settings.outsideLists.makeRequests": "Make Requests instead",
+	"settings.outsideLists.makeRequestsHint": "Titles on the list become Requests made in your name, and follow your approval settings. Each is asked for once.",
 	"settings.outsideLists.needShowFolder": "Add a show Library folder in Settings first.",
 	"settings.outsideLists.needMovieFolder": "Add a movie Library folder in Settings first.",
 	"settings.outsideLists.quality": "Quality",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Προσθέτει",
 	"settings.outsideLists.which": "Ποια λίστα",
 	"settings.outsideLists.folder": "Φάκελος βιβλιοθήκης",
+	"settings.outsideLists.makeRequests": "Δημιουργία Αιτημάτων αντί γι' αυτό",
+	"settings.outsideLists.makeRequestsHint": "Οι τίτλοι της λίστας γίνονται Αιτήματα στο όνομά σας και ακολουθούν τις ρυθμίσεις έγκρισής σας. Ο καθένας ζητείται μόνο μία φορά.",
 	"settings.outsideLists.needShowFolder": "Προσθέστε πρώτα έναν φάκελο βιβλιοθήκης σειρών στις Ρυθμίσεις.",
 	"settings.outsideLists.needMovieFolder": "Προσθέστε πρώτα έναν φάκελο βιβλιοθήκης ταινιών στις Ρυθμίσεις.",
 	"settings.outsideLists.quality": "Ποιότητα",

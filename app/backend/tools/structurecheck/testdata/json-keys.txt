@@ -1228,6 +1228,7 @@ magnet_name
 main
 maintainers
 major
+make_requests
 mal
 manifest_sha256
 map
@@ -1871,6 +1872,7 @@ reply
 repo
 report
 report_id
+requested
 requested_by
 requests
 require_two_factor_admins

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Menambahkan",
 	"settings.outsideLists.which": "Daftar yang mana",
 	"settings.outsideLists.folder": "Folder pustaka",
+	"settings.outsideLists.makeRequests": "Buat Permintaan saja",
+	"settings.outsideLists.makeRequestsHint": "Judul di daftar menjadi Permintaan atas nama Anda dan mengikuti pengaturan persetujuan Anda. Masing-masing hanya diminta sekali.",
 	"settings.outsideLists.needShowFolder": "Tambahkan Folder pustaka serial di Pengaturan dulu.",
 	"settings.outsideLists.needMovieFolder": "Tambahkan Folder pustaka film di Pengaturan dulu.",
 	"settings.outsideLists.quality": "Kualitas",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "เพิ่ม",
 	"settings.outsideLists.which": "รายการไหน",
 	"settings.outsideLists.folder": "โฟลเดอร์ไลบรารี",
+	"settings.outsideLists.makeRequests": "สร้างคำขอแทน",
+	"settings.outsideLists.makeRequestsHint": "รายการในลิสต์จะกลายเป็นคำขอในชื่อของคุณ และเป็นไปตามการตั้งค่าการอนุมัติของคุณ แต่ละเรื่องจะถูกขอเพียงครั้งเดียว",
 	"settings.outsideLists.needShowFolder": "เพิ่มโฟลเดอร์ไลบรารีซีรีส์ในตั้งค่าก่อน",
 	"settings.outsideLists.needMovieFolder": "เพิ่มโฟลเดอร์ไลบรารีภาพยนตร์ในตั้งค่าก่อน",
 	"settings.outsideLists.quality": "คุณภาพ",

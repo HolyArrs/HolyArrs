@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Hozzáad",
 	"settings.outsideLists.which": "Melyik lista",
 	"settings.outsideLists.folder": "Médiatár-mappa",
+	"settings.outsideLists.makeRequests": "Inkább Kérések létrehozása",
+	"settings.outsideLists.makeRequestsHint": "A lista címei az Ön nevében tett Kérésekké válnak, és az Ön jóváhagyási beállításait követik. Mindegyiket csak egyszer kéri.",
 	"settings.outsideLists.needShowFolder": "Előbb adjon hozzá egy sorozat-Médiatár-mappát a Beállításokban.",
 	"settings.outsideLists.needMovieFolder": "Előbb adjon hozzá egy film-Médiatár-mappát a Beállításokban.",
 	"settings.outsideLists.quality": "Minőség",

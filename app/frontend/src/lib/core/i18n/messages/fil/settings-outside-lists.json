@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Nagdaragdag ng",
 	"settings.outsideLists.which": "Aling listahan",
 	"settings.outsideLists.folder": "Library folder",
+	"settings.outsideLists.makeRequests": "Gumawa na lang ng mga Request",
+	"settings.outsideLists.makeRequestsHint": "Magiging mga Request sa pangalan mo ang mga title sa listahan, at susundin nila ang mga setting mo sa pag-apruba. Isang beses lang hihilingin ang bawat isa.",
 	"settings.outsideLists.needShowFolder": "Magdagdag muna ng Library folder ng show sa Mga Setting.",
 	"settings.outsideLists.needMovieFolder": "Magdagdag muna ng Library folder ng pelikula sa Mga Setting.",
 	"settings.outsideLists.quality": "Kalidad",

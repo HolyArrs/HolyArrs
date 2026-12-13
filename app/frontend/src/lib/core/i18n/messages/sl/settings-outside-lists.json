@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Dodaja",
 	"settings.outsideLists.which": "Kateri seznam",
 	"settings.outsideLists.folder": "Mapa knjižnice",
+	"settings.outsideLists.makeRequests": "Namesto tega ustvari Zahteve",
+	"settings.outsideLists.makeRequestsHint": "Naslovi s seznama postanejo Zahteve v tvojem imenu in sledijo tvojim nastavitvam odobritve. Vsak se zahteva le enkrat.",
 	"settings.outsideLists.needShowFolder": "Najprej v Nastavitvah dodaj mapo knjižnice za serije.",
 	"settings.outsideLists.needMovieFolder": "Najprej v Nastavitvah dodaj mapo knjižnice za filme.",
 	"settings.outsideLists.quality": "Kakovost",

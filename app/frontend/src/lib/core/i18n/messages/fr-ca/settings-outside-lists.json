@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Ajoute",
 	"settings.outsideLists.which": "Quelle liste",
 	"settings.outsideLists.folder": "Dossier de Bibliothèque",
+	"settings.outsideLists.makeRequests": "Créer des Demandes à la place",
+	"settings.outsideLists.makeRequestsHint": "Les titres de la liste deviennent des Demandes à votre nom et suivent vos réglages d'approbation. Chacun n'est demandé qu'une fois.",
 	"settings.outsideLists.needShowFolder": "Ajoutez d'abord un dossier de Bibliothèque pour séries dans les Réglages.",
 	"settings.outsideLists.needMovieFolder": "Ajoutez d'abord un dossier de Bibliothèque pour films dans les Réglages.",
 	"settings.outsideLists.quality": "Qualité",

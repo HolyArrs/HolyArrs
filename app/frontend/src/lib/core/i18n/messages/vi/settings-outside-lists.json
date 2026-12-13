@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Thêm",
 	"settings.outsideLists.which": "Danh sách nào",
 	"settings.outsideLists.folder": "Thư mục thư viện",
+	"settings.outsideLists.makeRequests": "Tạo Yêu cầu thay vào đó",
+	"settings.outsideLists.makeRequestsHint": "Các tựa trong danh sách sẽ thành Yêu cầu dưới tên bạn và tuân theo cài đặt phê duyệt của bạn. Mỗi tựa chỉ được yêu cầu một lần.",
 	"settings.outsideLists.needShowFolder": "Hãy thêm một Thư mục thư viện phim bộ trong Cài đặt trước.",
 	"settings.outsideLists.needMovieFolder": "Hãy thêm một Thư mục thư viện phim trong Cài đặt trước.",
 	"settings.outsideLists.quality": "Chất lượng",

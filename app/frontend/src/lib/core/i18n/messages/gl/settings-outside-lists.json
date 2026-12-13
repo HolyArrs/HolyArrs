@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Engade",
 	"settings.outsideLists.which": "Que lista",
 	"settings.outsideLists.folder": "Cartafol da Biblioteca",
+	"settings.outsideLists.makeRequests": "Facer Peticións no seu lugar",
+	"settings.outsideLists.makeRequestsHint": "Os títulos da lista convértense en Peticións feitas no teu nome e seguen os teus axustes de aprobación. Cada un pídese unha soa vez.",
 	"settings.outsideLists.needShowFolder": "Engade primeiro un cartafol de series da Biblioteca en Axustes.",
 	"settings.outsideLists.needMovieFolder": "Engade primeiro un cartafol de películas da Biblioteca en Axustes.",
 	"settings.outsideLists.quality": "Calidade",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "ਜੋੜਦੀ ਹੈ",
 	"settings.outsideLists.which": "ਕਿਹੜੀ ਸੂਚੀ",
 	"settings.outsideLists.folder": "ਲਾਇਬ੍ਰੇਰੀ ਫ਼ੋਲਡਰ",
+	"settings.outsideLists.makeRequests": "ਇਸਦੀ ਬਜਾਏ ਬੇਨਤੀਆਂ ਕਰੋ",
+	"settings.outsideLists.makeRequestsHint": "ਸੂਚੀ ਦੇ ਸਿਰਲੇਖ ਤੁਹਾਡੇ ਨਾਂ 'ਤੇ ਬੇਨਤੀਆਂ ਬਣ ਜਾਂਦੇ ਹਨ ਅਤੇ ਤੁਹਾਡੀਆਂ ਮਨਜ਼ੂਰੀ ਸੈਟਿੰਗਾਂ ਦੀ ਪਾਲਣਾ ਕਰਦੇ ਹਨ। ਹਰੇਕ ਲਈ ਸਿਰਫ਼ ਇੱਕ ਵਾਰ ਬੇਨਤੀ ਹੁੰਦੀ ਹੈ।",
 	"settings.outsideLists.needShowFolder": "ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਸ਼ੋਅ ਲਾਇਬ੍ਰੇਰੀ ਫ਼ੋਲਡਰ ਜੋੜੋ।",
 	"settings.outsideLists.needMovieFolder": "ਪਹਿਲਾਂ ਸੈਟਿੰਗਾਂ ਵਿੱਚ ਫ਼ਿਲਮ ਲਾਇਬ੍ਰੇਰੀ ਫ਼ੋਲਡਰ ਜੋੜੋ।",
 	"settings.outsideLists.quality": "ਕੁਆਲਿਟੀ",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Pridáva",
 	"settings.outsideLists.which": "Ktorý zoznam",
 	"settings.outsideLists.folder": "Priečinok Knižnice",
+	"settings.outsideLists.makeRequests": "Namiesto toho vytvárať Žiadosti",
+	"settings.outsideLists.makeRequestsHint": "Tituly zo zoznamu sa stanú Žiadosťami na vaše meno a riadia sa vašimi nastaveniami schvaľovania. O každý sa žiada len raz.",
 	"settings.outsideLists.needShowFolder": "Najprv pridajte v Nastaveniach seriálový priečinok Knižnice.",
 	"settings.outsideLists.needMovieFolder": "Najprv pridajte v Nastaveniach filmový priečinok Knižnice.",
 	"settings.outsideLists.quality": "Kvalita",

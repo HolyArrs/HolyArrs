@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Qo‘shadi",
 	"settings.outsideLists.which": "Qaysi ro‘yxat",
 	"settings.outsideLists.folder": "Kutubxona papkasi",
+	"settings.outsideLists.makeRequests": "Buning o‘rniga So‘rovlar yaratish",
+	"settings.outsideLists.makeRequestsHint": "Ro‘yxatdagi nomlar sizning nomingizdan So‘rovlarga aylanadi va tasdiqlash sozlamalaringizga amal qiladi. Har biri faqat bir marta so‘raladi.",
 	"settings.outsideLists.needShowFolder": "Avval Sozlamalarda serial Kutubxona papkasini qo‘shing.",
 	"settings.outsideLists.needMovieFolder": "Avval Sozlamalarda film Kutubxona papkasini qo‘shing.",
 	"settings.outsideLists.quality": "Sifat",

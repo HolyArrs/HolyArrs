@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Dodaje",
 	"settings.outsideLists.which": "Koja lista",
 	"settings.outsideLists.folder": "Folder biblioteke",
+	"settings.outsideLists.makeRequests": "Umjesto toga pravi Zahtjeve",
+	"settings.outsideLists.makeRequestsHint": "Naslovi s liste postaju Zahtjevi u tvoje ime i prate tvoje postavke odobravanja. Svaki se traži samo jednom.",
 	"settings.outsideLists.needShowFolder": "Prvo u Postavkama dodaj folder biblioteke za serije.",
 	"settings.outsideLists.needMovieFolder": "Prvo u Postavkama dodaj folder biblioteke za filmove.",
 	"settings.outsideLists.quality": "Kvalitet",

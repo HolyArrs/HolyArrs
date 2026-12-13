@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Adiciona",
 	"settings.outsideLists.which": "Qual lista",
 	"settings.outsideLists.folder": "Pasta da Biblioteca",
+	"settings.outsideLists.makeRequests": "Criar Pedidos em vez disso",
+	"settings.outsideLists.makeRequestsHint": "Os títulos da lista viram Pedidos em seu nome e seguem suas configurações de aprovação. Cada um é pedido uma única vez.",
 	"settings.outsideLists.needShowFolder": "Adicione primeiro uma pasta da Biblioteca de séries em Configurações.",
 	"settings.outsideLists.needMovieFolder": "Adicione primeiro uma pasta da Biblioteca de filmes em Configurações.",
 	"settings.outsideLists.quality": "Qualidade",

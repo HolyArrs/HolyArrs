@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Lägger till",
 	"settings.outsideLists.which": "Vilken lista",
 	"settings.outsideLists.folder": "Biblioteksmapp",
+	"settings.outsideLists.makeRequests": "Skapa Förfrågningar i stället",
+	"settings.outsideLists.makeRequestsHint": "Titlar på listan blir Förfrågningar i ditt namn och följer dina godkännandeinställningar. Varje titel efterfrågas bara en gång.",
 	"settings.outsideLists.needShowFolder": "Lägg först till en Biblioteksmapp för serier i Inställningar.",
 	"settings.outsideLists.needMovieFolder": "Lägg först till en Biblioteksmapp för filmer i Inställningar.",
 	"settings.outsideLists.quality": "Kvalitet",

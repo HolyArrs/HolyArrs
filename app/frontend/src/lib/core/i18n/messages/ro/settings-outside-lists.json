@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Adaugă",
 	"settings.outsideLists.which": "Care listă",
 	"settings.outsideLists.folder": "Dosar de bibliotecă",
+	"settings.outsideLists.makeRequests": "Creează Cereri în schimb",
+	"settings.outsideLists.makeRequestsHint": "Titlurile din listă devin Cereri în numele tău și respectă setările tale de aprobare. Fiecare este cerut o singură dată.",
 	"settings.outsideLists.needShowFolder": "Adaugă mai întâi în Setări un Dosar de bibliotecă pentru seriale.",
 	"settings.outsideLists.needMovieFolder": "Adaugă mai întâi în Setări un Dosar de bibliotecă pentru filme.",
 	"settings.outsideLists.quality": "Calitate",

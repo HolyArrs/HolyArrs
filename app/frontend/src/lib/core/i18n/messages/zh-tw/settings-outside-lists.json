@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "新增",
 	"settings.outsideLists.which": "哪個清單",
 	"settings.outsideLists.folder": "媒體庫資料夾",
+	"settings.outsideLists.makeRequests": "改為建立請求",
+	"settings.outsideLists.makeRequestsHint": "清單中的作品會以你的名義成為請求，並依照你的核准設定處理。每個作品只會請求一次。",
 	"settings.outsideLists.needShowFolder": "請先在設定中新增一個影集媒體庫資料夾。",
 	"settings.outsideLists.needMovieFolder": "請先在設定中新增一個電影媒體庫資料夾。",
 	"settings.outsideLists.quality": "畫質",
