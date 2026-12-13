@@ -30,7 +30,7 @@ func rescanStore(t *testing.T) *database.Store {
 	return s
 }
 
-func TestRescanAndAddVersionRespectContextWhileLockHeld(t *testing.T) {
+func TestRescanRespectsContextWhileLockHeld(t *testing.T) {
 	s := rescanStore(t)
 
 	unlock := s.LockFiles()
@@ -41,12 +41,6 @@ func TestRescanAndAddVersionRespectContextWhileLockHeld(t *testing.T) {
 	svc := &Service{Store: s}
 	if _, err := svc.Rescan(ctx, domain.System); !errors.Is(err, context.DeadlineExceeded) {
 		t.Fatalf("Rescan while lock held: got %v, want context.DeadlineExceeded", err)
-	}
-
-	ctx2, cancel2 := context.WithTimeout(context.Background(), 25*time.Millisecond)
-	defer cancel2()
-	if _, err := AddVersion(ctx2, s, 1, VersionInput{Label: "4K"}, nil, time.Now(), domain.System); !errors.Is(err, context.DeadlineExceeded) {
-		t.Fatalf("AddVersion while lock held: got %v, want context.DeadlineExceeded", err)
 	}
 }
 
