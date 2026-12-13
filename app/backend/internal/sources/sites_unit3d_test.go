@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 const unit3dReport = "General\r\nComplete name : x.mkv\r\nFormat : Matroska\r\n\r\n" +
@@ -109,5 +110,50 @@ func TestUnit3DSourceNeedsItsAddress(t *testing.T) {
 	_, err := Add(context.Background(), nil, nil, Input{Name: "UTP", Format: "site", Site: siteUnit3D, APIKey: "tok"}, domain.Actor{})
 	if !errors.Is(err, ErrURL) {
 		t.Fatalf("err %v, want ErrURL", err)
+	}
+}
+
+// An older UNIT3D writes ids as strings, freeleech as true and leaves fields
+// null; one odd field must not lose the answer.
+func TestUnit3DOlderVersionsAndDiscs(t *testing.T) {
+	old := `{"data":[{"attributes":{"name":"Film 2001 1080p BluRay REMUX","size":"53687091200","num_file":"3",
+"freeleech":true,"double_upload":0,"seeders":"4","leechers":null,"tmdb_id":"550","imdb_id":"tt0137523","tvdb_id":null,
+"media_info":null,"bd_info":"Disc Title: FILM\nAudio: Ukrainian / DTS-HD Master Audio / 5.1 / 48 kHz\nAudio: English / Dolby Digital Audio / 5.1\nAudio: English / Dolby Digital Audio / 2.0 / Commentary\nSubtitle: French / 30 kbps",
+"download_link":"https://t.example/torrent/download/9.key","details_link":"https://t.example/torrents/9"}},
+{"attributes":{"name":"Other 2002","freeleech":"50%","size":10,"download_link":"https://t.example/torrent/download/10.key",
+"bd_info":"AUDIO:\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDTS-HD Master Audio             German          4012 kbps       5.1 / 48 kHz\nDolby Digital Audio             English         640 kbps        5.1\n\nSUBTITLES:\n\nPresentation Graphics           Italian         30 kbps"}}]}`
+	items, err := parseUnit3D([]byte(old))
+	if err != nil || len(items) != 2 {
+		t.Fatalf("items %v, err %v", items, err)
+	}
+	a, b := items[0], items[1]
+	if !a.Freeleech || a.DoubleUpload || a.Size != 50<<30 || a.Files != 3 || a.TMDb != 550 || a.IMDb != "137523" || *a.Seeders != 4 || a.Peers != nil {
+		t.Errorf("old answer %+v", a)
+	}
+	if !slices.Equal(a.Languages, []string{"uk", "en"}) {
+		t.Errorf("quick summary languages %v", a.Languages)
+	}
+	if b.Freeleech || !slices.Equal(b.Languages, []string{"de", "en"}) || b.Seeders != nil {
+		t.Errorf("table answer %+v", b)
+	}
+}
+
+func TestUnit3DNoAudioLanguageMeansNone(t *testing.T) {
+	for _, r := range []string{"", "General\nFormat : Matroska\n\nAudio\nFormat : AAC\n", "Audio #1\nLanguage : Klingon-ish\n"} {
+		if got := mediaInfoLanguages(r); len(got) != 0 {
+			t.Errorf("%q gave %v", r, got)
+		}
+	}
+}
+
+// The judge reads the tracker's languages, not the name, which shows none.
+func TestUnit3DLanguagesReachTheJudge(t *testing.T) {
+	items, err := parseUnit3D([]byte(unit3dFull()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := parseItem(items[0], releasename.Hints{Size: items[0].Size})
+	if !slices.Equal(p.Languages, []string{"uk", "en"}) || !p.Has("multi_known") && p.Has("multi") {
+		t.Fatalf("parsed languages %v", p.Languages)
 	}
 }

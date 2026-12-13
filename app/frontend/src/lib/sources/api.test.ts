@@ -221,3 +221,13 @@ describe('siteChoices', () => {
 		expect(all.filter((s) => siteFits(s, 'all'))).toHaveLength(all.length);
 	});
 });
+
+describe('freeleech only', () => {
+	it('is offered for torrent Torznab feeds and UNIT3D trackers', async () => {
+		const { freeleechKnown } = await import('./api.ts');
+		expect(freeleechKnown({ format: 'site', protocol: 'torrent', site: 'unit3d' })).toBe(true);
+		expect(freeleechKnown({ format: 'torznab', protocol: 'torrent', site: '' })).toBe(true);
+		expect(freeleechKnown({ format: 'site', protocol: 'torrent', site: 'knaben' })).toBe(false);
+		expect(freeleechKnown({ format: 'torznab', protocol: 'usenet', site: '' })).toBe(false);
+	});
+});

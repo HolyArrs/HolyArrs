@@ -318,6 +318,7 @@ banner
 barcode
 batch
 bazarr
+bd_info
 belongs_to_collection
 better
 better_days

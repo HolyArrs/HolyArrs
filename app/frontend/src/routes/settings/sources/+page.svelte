@@ -18,7 +18,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, freeleechKnown, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { live } from '#lib/core/live.svelte.ts';
@@ -297,7 +297,7 @@
 					</Field>
 				{/if}
 			</div>
-			{#if form.protocol === 'torrent' && form.format === 'torznab'}
+			{#if freeleechKnown(form)}
 				<label class="checkline"><input type="checkbox" bind:checked={form.freeleech_only} data-testid="so-freeleech" /><span><b>{t('settings.sources.freeleech')}</b><br /><span class="hint">{t('settings.sources.freeleechHint')}</span></span></label>
 			{/if}
 			<Field id="so-tags" label={t('settings.sources.tags')} hint={t('settings.sources.tagsHint')}>
