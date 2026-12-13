@@ -121,5 +121,10 @@
 	"sources.suggest.title": "প্রস্তাবিত সাইট",
 	"sources.suggest.hint": "কোনো অ্যাকাউন্ট লাগে না। যোগ করতে একটিতে চাপুন।",
 	"sources.suggest.anime": "অ্যানিমে",
-	"sources.suggest.failed": "সোর্স যোগ করা যায়নি"
+	"sources.suggest.failed": "সোর্স যোগ করা যায়নি",
+	"sources.suggest.all": "সব",
+	"sources.suggest.more": "আরও অন্তর্নির্মিত সাইট ({n})",
+	"sources.suggest.filter": "যেগুলোর জন্য সাইট দেখাও",
+	"sources.suggest.account": "আপনার অ্যাকাউন্ট লাগে",
+	"sources.suggest.noneHere": "এর জন্য আর কোনো সাইট নেই।"
 }

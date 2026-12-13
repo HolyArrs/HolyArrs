@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Предложени сайтове",
 	"sources.suggest.hint": "Не е нужен акаунт. Натиснете някой, за да го добавите.",
 	"sources.suggest.anime": "Аниме",
-	"sources.suggest.failed": "Източникът не можа да се добави"
+	"sources.suggest.failed": "Източникът не можа да се добави",
+	"sources.suggest.all": "Всички",
+	"sources.suggest.more": "Още вградени сайтове ({n})",
+	"sources.suggest.filter": "Сайтове за",
+	"sources.suggest.account": "Нужен е вашият акаунт",
+	"sources.suggest.noneHere": "Няма други сайтове за това."
 }

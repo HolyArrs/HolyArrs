@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Odporúčané stránky",
 	"sources.suggest.hint": "Účet nie je potrebný. Stlačením stránku pridáte.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Zdroj sa nepodarilo pridať"
+	"sources.suggest.failed": "Zdroj sa nepodarilo pridať",
+	"sources.suggest.all": "Všetky",
+	"sources.suggest.more": "Ďalšie vstavané stránky ({n})",
+	"sources.suggest.filter": "Zobraziť stránky pre",
+	"sources.suggest.account": "Potrebuje váš účet",
+	"sources.suggest.noneHere": "Pre toto tu ďalšie stránky nie sú."
 }

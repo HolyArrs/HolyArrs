@@ -121,5 +121,10 @@
 	"sources.suggest.title": "የሚመከሩ ጣቢያዎች",
 	"sources.suggest.hint": "መለያ አያስፈልግም። ለማከል አንዱን ይጫኑ።",
 	"sources.suggest.anime": "አኒሜ",
-	"sources.suggest.failed": "Sourceን ማከል አልተቻለም"
+	"sources.suggest.failed": "Sourceን ማከል አልተቻለም",
+	"sources.suggest.all": "ሁሉም",
+	"sources.suggest.more": "ተጨማሪ አብሮ የተሰሩ ጣቢያዎች ({n})",
+	"sources.suggest.filter": "ጣቢያዎችን አሳይ ለ",
+	"sources.suggest.account": "የእርስዎን መለያ ይፈልጋል",
+	"sources.suggest.noneHere": "ለዚህ ሌላ ጣቢያ የለም።"
 }

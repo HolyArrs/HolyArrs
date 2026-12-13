@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Situs yang disarankan",
 	"sources.suggest.hint": "Tanpa akun. Tekan salah satu untuk menambahkannya.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Tidak bisa menambahkan Sumber"
+	"sources.suggest.failed": "Tidak bisa menambahkan Sumber",
+	"sources.suggest.all": "Semua",
+	"sources.suggest.more": "Situs bawaan lainnya ({n})",
+	"sources.suggest.filter": "Tampilkan situs untuk",
+	"sources.suggest.account": "Perlu akun Anda",
+	"sources.suggest.noneHere": "Tidak ada situs lain untuk ini."
 }

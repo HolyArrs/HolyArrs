@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Tovuti zinazopendekezwa",
 	"sources.suggest.hint": "Huhitaji akaunti. Bonyeza moja ili kuiongeza.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Imeshindwa kuongeza Chanzo"
+	"sources.suggest.failed": "Imeshindwa kuongeza Chanzo",
+	"sources.suggest.all": "Vyote",
+	"sources.suggest.more": "Tovuti zaidi zilizojengwa ndani ({n})",
+	"sources.suggest.filter": "Onyesha tovuti za",
+	"sources.suggest.account": "Inahitaji akaunti yako",
+	"sources.suggest.noneHere": "Hakuna tovuti nyingine kwa hili."
 }

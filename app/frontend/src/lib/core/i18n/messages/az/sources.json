@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Təklif olunan saytlar",
 	"sources.suggest.hint": "Hesab lazım deyil. Əlavə etmək üçün birinə basın.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Mənbəni əlavə etmək olmadı"
+	"sources.suggest.failed": "Mənbəni əlavə etmək olmadı",
+	"sources.suggest.all": "Hamısı",
+	"sources.suggest.more": "Digər daxili saytlar ({n})",
+	"sources.suggest.filter": "Saytları göstər:",
+	"sources.suggest.account": "Hesabınız lazımdır",
+	"sources.suggest.noneHere": "Bunun üçün başqa sayt yoxdur."
 }

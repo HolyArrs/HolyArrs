@@ -121,5 +121,10 @@
 	"sources.suggest.title": "સૂચવેલી સાઇટ્સ",
 	"sources.suggest.hint": "એકાઉન્ટની જરૂર નથી. ઉમેરવા માટે એક દબાવો.",
 	"sources.suggest.anime": "એનિમે",
-	"sources.suggest.failed": "Source ઉમેરી ન શકાયો"
+	"sources.suggest.failed": "Source ઉમેરી ન શકાયો",
+	"sources.suggest.all": "બધું",
+	"sources.suggest.more": "વધુ બિલ્ટ-ઇન સાઇટ્સ ({n})",
+	"sources.suggest.filter": "આ માટેની સાઇટ્સ બતાવો",
+	"sources.suggest.account": "તમારું એકાઉન્ટ જોઈએ",
+	"sources.suggest.noneHere": "આ માટે બીજી કોઈ સાઇટ નથી."
 }

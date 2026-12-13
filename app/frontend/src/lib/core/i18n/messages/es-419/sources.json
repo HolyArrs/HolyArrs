@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Sitios sugeridos",
 	"sources.suggest.hint": "No necesitan cuenta. Presiona uno para agregarlo.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "No se pudo agregar la Fuente"
+	"sources.suggest.failed": "No se pudo agregar la Fuente",
+	"sources.suggest.all": "Todo",
+	"sources.suggest.more": "Más sitios integrados ({n})",
+	"sources.suggest.filter": "Mostrar sitios para",
+	"sources.suggest.account": "Necesita tu cuenta",
+	"sources.suggest.noneHere": "No hay más sitios para esto."
 }

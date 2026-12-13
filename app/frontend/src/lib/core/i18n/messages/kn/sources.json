@@ -121,5 +121,10 @@
 	"sources.suggest.title": "ಸೂಚಿಸಿದ ಸೈಟ್‌ಗಳು",
 	"sources.suggest.hint": "ಖಾತೆ ಬೇಕಿಲ್ಲ. ಸೇರಿಸಲು ಒಂದನ್ನು ಒತ್ತಿ.",
 	"sources.suggest.anime": "ಅನಿಮೆ",
-	"sources.suggest.failed": "Source ಸೇರಿಸಲಾಗಲಿಲ್ಲ"
+	"sources.suggest.failed": "Source ಸೇರಿಸಲಾಗಲಿಲ್ಲ",
+	"sources.suggest.all": "ಎಲ್ಲಾ",
+	"sources.suggest.more": "ಇನ್ನಷ್ಟು ಅಂತರ್ನಿರ್ಮಿತ ಸೈಟ್‌ಗಳು ({n})",
+	"sources.suggest.filter": "ಇದಕ್ಕಾಗಿ ಸೈಟ್‌ಗಳನ್ನು ತೋರಿಸಿ",
+	"sources.suggest.account": "ನಿಮ್ಮ ಖಾತೆ ಬೇಕು",
+	"sources.suggest.noneHere": "ಇದಕ್ಕೆ ಬೇರೆ ಸೈಟ್‌ಗಳಿಲ್ಲ."
 }

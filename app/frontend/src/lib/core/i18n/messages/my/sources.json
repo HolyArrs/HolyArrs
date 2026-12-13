@@ -121,5 +121,10 @@
 	"sources.suggest.title": "အကြံပြုထားသော site များ",
 	"sources.suggest.hint": "အကောင့် မလိုပါ။ ထည့်ရန် တစ်ခုကို နှိပ်ပါ။",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Source ကို မထည့်နိုင်ပါ"
+	"sources.suggest.failed": "Source ကို မထည့်နိုင်ပါ",
+	"sources.suggest.all": "အားလုံး",
+	"sources.suggest.more": "အခြား ပါပြီးသား site များ ({n})",
+	"sources.suggest.filter": "site များ ပြရန်",
+	"sources.suggest.account": "သင့်အကောင့် လိုအပ်သည်",
+	"sources.suggest.noneHere": "ဤအတွက် အခြား site မရှိပါ။"
 }

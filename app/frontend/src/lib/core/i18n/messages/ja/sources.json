@@ -121,5 +121,10 @@
 	"sources.suggest.title": "おすすめのサイト",
 	"sources.suggest.hint": "アカウントは不要です。押すと追加されます。",
 	"sources.suggest.anime": "アニメ",
-	"sources.suggest.failed": "ソースを追加できませんでした"
+	"sources.suggest.failed": "ソースを追加できませんでした",
+	"sources.suggest.all": "すべて",
+	"sources.suggest.more": "ほかの組み込みサイト ({n})",
+	"sources.suggest.filter": "表示するサイト",
+	"sources.suggest.account": "アカウントが必要",
+	"sources.suggest.noneHere": "これに合うサイトはほかにありません。"
 }

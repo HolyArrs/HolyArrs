@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Soovitatud saidid",
 	"sources.suggest.hint": "Kontot pole vaja. Lisamiseks vajuta saidile.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Allika lisamine ebaõnnestus"
+	"sources.suggest.failed": "Allika lisamine ebaõnnestus",
+	"sources.suggest.all": "Kõik",
+	"sources.suggest.more": "Veel sisseehitatud saite ({n})",
+	"sources.suggest.filter": "Näita saite:",
+	"sources.suggest.account": "Vajab sinu kontot",
+	"sources.suggest.noneHere": "Selle jaoks rohkem saite pole."
 }

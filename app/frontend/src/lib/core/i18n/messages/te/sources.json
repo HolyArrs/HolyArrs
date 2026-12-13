@@ -121,5 +121,10 @@
 	"sources.suggest.title": "సూచించిన సైట్‌లు",
 	"sources.suggest.hint": "ఖాతా అవసరం లేదు. జోడించడానికి ఒకదాన్ని నొక్కండి.",
 	"sources.suggest.anime": "అనిమే",
-	"sources.suggest.failed": "మూలాన్ని జోడించలేకపోయాం"
+	"sources.suggest.failed": "మూలాన్ని జోడించలేకపోయాం",
+	"sources.suggest.all": "అన్నీ",
+	"sources.suggest.more": "మరిన్ని అంతర్నిర్మిత సైట్‌లు ({n})",
+	"sources.suggest.filter": "దీని కోసం సైట్‌లు చూపు",
+	"sources.suggest.account": "మీ ఖాతా కావాలి",
+	"sources.suggest.noneHere": "దీనికి వేరే సైట్‌లు లేవు."
 }

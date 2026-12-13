@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Vorgeschlagene Seiten",
 	"sources.suggest.hint": "Kein Konto nötig. Zum Hinzufügen antippen.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Quelle konnte nicht hinzugefügt werden"
+	"sources.suggest.failed": "Quelle konnte nicht hinzugefügt werden",
+	"sources.suggest.all": "Alle",
+	"sources.suggest.more": "Weitere eingebaute Seiten ({n})",
+	"sources.suggest.filter": "Seiten zeigen für",
+	"sources.suggest.account": "Braucht dein Konto",
+	"sources.suggest.noneHere": "Keine weiteren Seiten dafür."
 }

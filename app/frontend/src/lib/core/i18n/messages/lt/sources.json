@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Siūlomos svetainės",
 	"sources.suggest.hint": "Paskyros nereikia. Paspauskite, kad pridėtumėte.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Nepavyko pridėti Šaltinio"
+	"sources.suggest.failed": "Nepavyko pridėti Šaltinio",
+	"sources.suggest.all": "Visi",
+	"sources.suggest.more": "Daugiau įtaisytų svetainių ({n})",
+	"sources.suggest.filter": "Rodyti svetaines:",
+	"sources.suggest.account": "Reikia jūsų paskyros",
+	"sources.suggest.noneHere": "Tam daugiau svetainių nėra."
 }

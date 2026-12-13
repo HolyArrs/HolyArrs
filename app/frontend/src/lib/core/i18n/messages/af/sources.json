@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Voorgestelde werwe",
 	"sources.suggest.hint": "Geen rekening nodig nie. Druk een om dit by te voeg.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Kon Bron nie byvoeg nie"
+	"sources.suggest.failed": "Kon Bron nie byvoeg nie",
+	"sources.suggest.all": "Alles",
+	"sources.suggest.more": "Meer ingeboude werwe ({n})",
+	"sources.suggest.filter": "Wys werwe vir",
+	"sources.suggest.account": "Het jou rekening nodig",
+	"sources.suggest.noneHere": "Geen ander werwe hiervoor nie."
 }

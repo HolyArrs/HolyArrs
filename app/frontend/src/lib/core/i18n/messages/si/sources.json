@@ -121,5 +121,10 @@
 	"sources.suggest.title": "යෝජිත අඩවි",
 	"sources.suggest.hint": "ගිණුමක් අවශ්‍ය නැත. එකතු කිරීමට එකක් ඔබන්න.",
 	"sources.suggest.anime": "ඇනිමේ",
-	"sources.suggest.failed": "Source එකතු කළ නොහැකි විය"
+	"sources.suggest.failed": "Source එකතු කළ නොහැකි විය",
+	"sources.suggest.all": "සියල්ල",
+	"sources.suggest.more": "තවත් බිල්ට්-ඉන් අඩවි ({n})",
+	"sources.suggest.filter": "මේ සඳහා අඩවි පෙන්වන්න",
+	"sources.suggest.account": "ඔබේ ගිණුම අවශ්‍යයි",
+	"sources.suggest.noneHere": "මේ සඳහා වෙනත් අඩවි නැත."
 }

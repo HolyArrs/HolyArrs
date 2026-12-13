@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Tavsiya etilgan saytlar",
 	"sources.suggest.hint": "Hisob kerak emas. Qo'shish uchun birini bosing.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Manbani qo'shib bo'lmadi"
+	"sources.suggest.failed": "Manbani qo'shib bo'lmadi",
+	"sources.suggest.all": "Hammasi",
+	"sources.suggest.more": "Boshqa ichki saytlar ({n})",
+	"sources.suggest.filter": "Saytlarni ko'rsatish:",
+	"sources.suggest.account": "Hisobingiz kerak",
+	"sources.suggest.noneHere": "Buning uchun boshqa sayt yo'q."
 }

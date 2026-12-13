@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Önerilen siteler",
 	"sources.suggest.hint": "Hesap gerekmez. Eklemek için birine basın.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Kaynak eklenemedi"
+	"sources.suggest.failed": "Kaynak eklenemedi",
+	"sources.suggest.all": "Tümü",
+	"sources.suggest.more": "Diğer yerleşik siteler ({n})",
+	"sources.suggest.filter": "Siteleri göster:",
+	"sources.suggest.account": "Hesabınız gerekir",
+	"sources.suggest.noneHere": "Bunun için başka site yok."
 }

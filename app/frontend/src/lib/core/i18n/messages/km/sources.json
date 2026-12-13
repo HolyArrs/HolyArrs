@@ -121,5 +121,10 @@
 	"sources.suggest.title": "គេហទំព័រដែលណែនាំ",
 	"sources.suggest.hint": "មិនត្រូវការគណនីទេ។ ចុចមួយដើម្បីបន្ថែម។",
 	"sources.suggest.anime": "អានីមេ",
-	"sources.suggest.failed": "មិនអាចបន្ថែមប្រភពបានទេ"
+	"sources.suggest.failed": "មិនអាចបន្ថែមប្រភពបានទេ",
+	"sources.suggest.all": "ទាំងអស់",
+	"sources.suggest.more": "គេហទំព័រភ្ជាប់មកស្រាប់ផ្សេងទៀត ({n})",
+	"sources.suggest.filter": "បង្ហាញគេហទំព័រសម្រាប់",
+	"sources.suggest.account": "ត្រូវការគណនីរបស់អ្នក",
+	"sources.suggest.noneHere": "គ្មានគេហទំព័រផ្សេងសម្រាប់នេះទេ។"
 }

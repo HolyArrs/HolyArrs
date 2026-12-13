@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Safleoedd a awgrymir",
 	"sources.suggest.hint": "Does dim angen cyfrif. Pwyswch un i'w ychwanegu.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Methu ychwanegu'r Ffynhonnell"
+	"sources.suggest.failed": "Methu ychwanegu'r Ffynhonnell",
+	"sources.suggest.all": "Y cyfan",
+	"sources.suggest.more": "Rhagor o safleoedd adeiledig ({n})",
+	"sources.suggest.filter": "Dangos safleoedd ar gyfer",
+	"sources.suggest.account": "Angen eich cyfrif",
+	"sources.suggest.noneHere": "Dim safleoedd eraill ar gyfer hyn."
 }

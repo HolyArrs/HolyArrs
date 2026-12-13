@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Predlagane strani",
 	"sources.suggest.hint": "Račun ni potreben. Pritisnite stran, da jo dodate.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Vira ni bilo mogoče dodati"
+	"sources.suggest.failed": "Vira ni bilo mogoče dodati",
+	"sources.suggest.all": "Vse",
+	"sources.suggest.more": "Več vgrajenih strani ({n})",
+	"sources.suggest.filter": "Pokaži strani za",
+	"sources.suggest.account": "Potrebuje vaš račun",
+	"sources.suggest.noneHere": "Za to ni drugih strani."
 }

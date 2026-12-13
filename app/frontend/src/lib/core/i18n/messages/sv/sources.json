@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Föreslagna webbplatser",
 	"sources.suggest.hint": "Inget konto behövs. Tryck på en för att lägga till den.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Det gick inte att lägga till källan"
+	"sources.suggest.failed": "Det gick inte att lägga till källan",
+	"sources.suggest.all": "Alla",
+	"sources.suggest.more": "Fler inbyggda webbplatser ({n})",
+	"sources.suggest.filter": "Visa webbplatser för",
+	"sources.suggest.account": "Behöver ditt konto",
+	"sources.suggest.noneHere": "Inga fler webbplatser för detta."
 }

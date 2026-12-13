@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Iradokitako guneak",
 	"sources.suggest.hint": "Ez da konturik behar. Sakatu bat gehitzeko.",
 	"sources.suggest.anime": "Animea",
-	"sources.suggest.failed": "Ezin izan da iturria gehitu"
+	"sources.suggest.failed": "Ezin izan da iturria gehitu",
+	"sources.suggest.all": "Guztiak",
+	"sources.suggest.more": "Gune integratu gehiago ({n})",
+	"sources.suggest.filter": "Erakutsi guneak:",
+	"sources.suggest.account": "Zure kontua behar du",
+	"sources.suggest.noneHere": "Ez dago beste gunerik honetarako."
 }

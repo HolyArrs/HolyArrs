@@ -121,5 +121,10 @@
 	"sources.suggest.title": "നിർദ്ദേശിച്ച സൈറ്റുകൾ",
 	"sources.suggest.hint": "അക്കൗണ്ട് ആവശ്യമില്ല. ചേർക്കാൻ ഒന്ന് അമർത്തുക.",
 	"sources.suggest.anime": "ആനിമെ",
-	"sources.suggest.failed": "ഉറവിടം ചേർക്കാനായില്ല"
+	"sources.suggest.failed": "ഉറവിടം ചേർക്കാനായില്ല",
+	"sources.suggest.all": "എല്ലാം",
+	"sources.suggest.more": "കൂടുതൽ ബിൽറ്റ്-ഇൻ സൈറ്റുകൾ ({n})",
+	"sources.suggest.filter": "ഇതിനുള്ള സൈറ്റുകൾ കാണിക്കുക",
+	"sources.suggest.account": "നിങ്ങളുടെ അക്കൗണ്ട് വേണം",
+	"sources.suggest.noneHere": "ഇതിന് വേറെ സൈറ്റുകളില്ല."
 }

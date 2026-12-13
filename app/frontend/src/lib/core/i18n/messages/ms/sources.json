@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Laman yang dicadangkan",
 	"sources.suggest.hint": "Tiada akaun diperlukan. Tekan satu untuk menambahnya.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Tidak dapat menambah Sumber"
+	"sources.suggest.failed": "Tidak dapat menambah Sumber",
+	"sources.suggest.all": "Semua",
+	"sources.suggest.more": "Lagi laman terbina dalam ({n})",
+	"sources.suggest.filter": "Tunjukkan laman untuk",
+	"sources.suggest.account": "Perlu akaun anda",
+	"sources.suggest.noneHere": "Tiada laman lain untuk ini."
 }

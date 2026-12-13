@@ -121,5 +121,10 @@
 	"sources.suggest.title": "אתרים מוצעים",
 	"sources.suggest.hint": "אין צורך בחשבון. לחצו על אתר כדי להוסיף אותו.",
 	"sources.suggest.anime": "אנימה",
-	"sources.suggest.failed": "לא ניתן להוסיף את המקור"
+	"sources.suggest.failed": "לא ניתן להוסיף את המקור",
+	"sources.suggest.all": "הכול",
+	"sources.suggest.more": "אתרים מובנים נוספים ({n})",
+	"sources.suggest.filter": "הצגת אתרים עבור",
+	"sources.suggest.account": "נדרש החשבון שלך",
+	"sources.suggest.noneHere": "אין אתרים נוספים לזה."
 }

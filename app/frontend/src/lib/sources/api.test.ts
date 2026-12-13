@@ -190,12 +190,34 @@ it('freeleech only is sent for torrent Torznab Sources and left out otherwise (#
 	expect(formBody(emptyForm()).limits).not.toHaveProperty('freeleech_only');
 });
 
-describe('suggestedSites', () => {
-	it('offers only built-in sites that need no account, and drops the added ones', async () => {
-		const { suggestedSites, builtInSites } = await import('./api.ts');
-		const all = suggestedSites([]);
-		expect(all.length).toBeGreaterThan(0);
-		for (const s of all) expect(builtInSites.find((x) => x.id === s.id)).toMatchObject({ key: false, user: false });
-		expect(suggestedSites(['yts', undefined]).map((s) => s.id)).toEqual(all.map((s) => s.id).filter((id) => id !== 'yts'));
+describe('siteChoices', () => {
+	it('lists every built-in site, the suggested open ones first', async () => {
+		const { siteChoices, builtInSites } = await import('./api.ts');
+		const all = siteChoices([]);
+		expect(all.map((s) => s.id).sort()).toEqual(builtInSites.map((s) => s.id).sort());
+		const first = all.filter((s) => s.suggested);
+		expect(all.slice(0, first.length)).toEqual(first);
+		for (const s of first) expect(s).toMatchObject({ key: false, user: false });
+	});
+
+	it('drops sites already added, also when they came in through Prowlarr or Jackett', async () => {
+		const { siteChoices } = await import('./api.ts');
+		const ids = siteChoices([{ site: 'yts', name: 'Films' }, { name: 'ThePirateBay (Prowlarr)' }, { name: 'nyaa.si' }, { name: 'My own feed' }]).map((s) => s.id);
+		expect(ids).not.toContain('yts');
+		expect(ids).not.toContain('thepiratebay');
+		expect(ids).not.toContain('nyaa');
+		expect(ids).toContain('knaben');
+	});
+
+	it('files anime sites under Anime only, and the rest by what they serve', async () => {
+		const { siteChoices, siteFits } = await import('./api.ts');
+		const all = siteChoices([]);
+		const under = (f: 'movie' | 'tv' | 'music' | 'anime') => all.filter((s) => siteFits(s, f)).map((s) => s.id);
+		expect(under('anime')).toContain('nyaa');
+		expect(under('tv')).not.toContain('nyaa');
+		expect(under('tv')).toContain('eztv');
+		expect(under('movie')).toContain('yts');
+		expect(under('music')).not.toContain('yts');
+		expect(all.filter((s) => siteFits(s, 'all'))).toHaveLength(all.length);
 	});
 });

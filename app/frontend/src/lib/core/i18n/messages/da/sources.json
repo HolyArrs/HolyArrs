@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Foreslåede sider",
 	"sources.suggest.hint": "Ingen konto nødvendig. Tryk på en for at tilføje den.",
 	"sources.suggest.anime": "Anime",
-	"sources.suggest.failed": "Kunne ikke tilføje Kilde"
+	"sources.suggest.failed": "Kunne ikke tilføje Kilde",
+	"sources.suggest.all": "Alle",
+	"sources.suggest.more": "Flere indbyggede sider ({n})",
+	"sources.suggest.filter": "Vis sider til",
+	"sources.suggest.account": "Kræver din konto",
+	"sources.suggest.noneHere": "Ingen andre sider til dette."
 }

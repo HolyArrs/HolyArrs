@@ -121,5 +121,10 @@
 	"sources.suggest.title": "Предложени сајтови",
 	"sources.suggest.hint": "Не треба сметка. Притиснете на еден за да го додадете.",
 	"sources.suggest.anime": "Аниме",
-	"sources.suggest.failed": "Изворот не можеше да се додаде"
+	"sources.suggest.failed": "Изворот не можеше да се додаде",
+	"sources.suggest.all": "Сите",
+	"sources.suggest.more": "Уште вградени сајтови ({n})",
+	"sources.suggest.filter": "Прикажи сајтови за",
+	"sources.suggest.account": "Потребна е вашата сметка",
+	"sources.suggest.noneHere": "Нема други сајтови за ова."
 }
