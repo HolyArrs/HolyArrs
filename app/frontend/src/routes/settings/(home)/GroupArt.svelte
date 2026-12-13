@@ -6,7 +6,12 @@
 	import discord from 'simple-icons/icons/discord.svg?raw';
 	import telegram from 'simple-icons/icons/telegram.svg?raw';
 	import ntfy from 'simple-icons/icons/ntfy.svg?raw';
+	import kodi from 'simple-icons/icons/kodi.svg?raw';
+	import trakt from 'simple-icons/icons/trakt.svg?raw';
+	import imdb from 'simple-icons/icons/imdb.svg?raw';
+	import tmdb from 'simple-icons/icons/themoviedatabase.svg?raw';
 	import { to } from '#lib/core/paths.ts';
+	import { theme } from '#lib/accounts/index.ts';
 
 	let { group, posters = [] }: { group: string; posters?: string[] } = $props();
 
@@ -28,12 +33,39 @@
 	}
 
 	const d = (svg: string) => / d="([^"]+)"/.exec(svg)?.[1] ?? '';
-	const LOGOS = [
-		{ k: 'plex', color: '#EBAF00', path: d(plex), x: '20%', y: '26%' },
-		{ k: 'jellyfin', color: '#00A4DC', path: d(jellyfin), x: '80%', y: '26%' },
-		{ k: 'emby', color: '#52B54B', path: d(emby), x: '20%', y: '74%' },
-		{ k: 'discord', color: '#5865F2', path: d(discord), x: '80%', y: '74%' }
+	// Connected apps: every app HolyArrs links to, as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no icon in the app yet get a plain tile.
+	type AppLogo = { k: string; img?: string; path?: string; fill?: string; grad?: [string, string]; bg?: string; line?: string };
+	const APP_LOGOS: AppLogo[] = [
+		{ k: 'plex', path: d(plex), fill: '#EBAF00', bg: '#1f1f1f' },
+		{ k: 'jellyfin', path: d(jellyfin), grad: ['#AA5CC3', '#00A4DC'] },
+		{ k: 'emby', path: d(emby), fill: '#fff', bg: '#52B54B' },
+		{ k: 'kodi', path: d(kodi), fill: '#17B2E7' },
+		{ k: 'qbittorrent', img: '/clients/qbittorrent.svg' },
+		{ k: 'transmission', img: '/clients/transmission.svg' },
+		{ k: 'deluge', img: '/clients/deluge.svg' },
+		{ k: 'rtorrent' },
+		{ k: 'aria2' },
+		{ k: 'sabnzbd', img: '/clients/sabnzbd.svg' },
+		{ k: 'nzbget', img: '/clients/nzbget.svg' },
+		{ k: 'prowlarr', img: '/apps/prowlarr.svg' },
+		{ k: 'jackett', img: '/apps/jackett.png', bg: '#fff' },
+		{ k: 'sonarr', img: '/apps/sonarr.svg' },
+		{ k: 'radarr', img: '/apps/radarr.svg' },
+		{ k: 'discord', path: d(discord), fill: '#fff', bg: '#5865F2' },
+		{ k: 'telegram', path: d(telegram), fill: '#26A5E4' },
+		{ k: 'ntfy', path: d(ntfy), fill: '#317F6F' },
+		{ k: 'gotify' },
+		{ k: 'pushover' },
+		{ k: 'email', line: 'M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5' },
+		{ k: 'webhook', line: 'M9 15.5a3.5 3.5 0 1 1-3-5.9M12 8.5a3.5 3.5 0 1 1 5.6 2.8M15 15.5h-6l3-6.5M18 15.5a3.5 3.5 0 1 1-3 3.4' },
+		{ k: 'trakt', path: d(trakt), fill: '#9F42C6' },
+		{ k: 'imdb', path: d(imdb), fill: '#000', bg: '#F5C518' },
+		{ k: 'tmdb', path: d(tmdb), grad: ['#90CEA1', '#01B4E4'], bg: '#0D253F' },
+		{ k: 'mdblist' }
 	];
+	// 26 rows of six; 13 rows hold the 26 apps three times over, so sliding 13 rows loops with no seam.
+	const WALL = Array.from({ length: 26 * 6 }, (_, i) => APP_LOGOS[i % APP_LOGOS.length]);
+	const src = (l: AppLogo) => to(l.k === 'radarr' && theme.value === 'light' ? '/apps/radarr-light.svg' : (l.img ?? ''));
 	// Users: anonymous people in soft colours. You in the middle, six close round you, six smaller in an outer tier between them. Each has a status (0 online, 1 away, 2 busy, 3 offline) for each of four 6s turns; a few change at each turn.
 	const TONE = ['#8fa3b0,#5b6f7c', '#a99bbd,#6f6287', '#c2a585,#8a6d4f', '#8aa6c2,#557089', '#9db394,#62795a', '#c49aa3,#8a5f69', '#a3b8b5,#64807c', '#b8ad8c,#7d7356'];
 	const DOTS = ['on', 'aw', 'bz', 'of'];
@@ -146,11 +178,14 @@
 		</span>
 	{:else if group === 'connections'}
 		<span class="apps">
-			<svg class="cab" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M50 50 C40 38 28 30 20 26M50 50 C60 38 72 30 80 26M50 50 C40 62 28 70 20 74M50 50 C60 62 72 70 80 74" /></svg>
-			{#each LOGOS as l (l.k)}
-				<span class="tile" style="--x: {l.x}; --y: {l.y}"><svg viewBox="0 0 24 24"><path fill={l.color} d={l.path} /></svg></span>
-			{/each}
-			<span class="tile hub"><img src={to('/brand/mark-color-on-dark.svg')} alt="" /></span>
+			<svg class="defs"><defs>{#each APP_LOGOS.filter((l) => l.grad) as l (l.k)}<linearGradient id="ga-{l.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color={l.grad?.[0]} /><stop offset="1" stop-color={l.grad?.[1]} /></linearGradient>{/each}</defs></svg>
+			<span class="wal"><span class="wl">
+				{#each WALL as l, i (i)}
+					<span class="t" class:full={l.bg} style="left: {30 + (i % 6) * 56}px; top: {30 + Math.floor(i / 6) * 56}px;{l.bg ? ` background: ${l.bg}` : ''}">
+						{#if l.img}<img src={src(l)} alt="" decoding="async" />{:else if l.path}<svg viewBox="0 0 24 24"><path fill={l.grad ? `url(#ga-${l.k})` : l.fill} d={l.path} /></svg>{:else if l.line}<svg class="st" viewBox="0 0 24 24"><path d={l.line} /></svg>{/if}
+					</span>
+				{/each}
+			</span></span>
 		</span>
 	{:else if group === 'system'}
 		<span class="srv">
@@ -216,12 +251,17 @@
 
 	@keyframes sweep { to { transform: translateX(100%); } }
 
-	/* Linked apps: the apps it talks to, wired to HolyArrs. */
-	.apps .cab path { fill: none; stroke: var(--line-strong, var(--line)); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 4 5; }
-	.apps .tile { position: absolute; width: min(30cqh, 21cqw); aspect-ratio: 1; border-radius: 24%; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1.2cqh 4cqh var(--art-shadow); display: grid; place-items: center; left: calc(var(--x) - min(15cqh, 10.5cqw)); top: calc(var(--y) - min(15cqh, 10.5cqw)); }
-	.apps .tile svg { width: 56%; height: 56%; }
-	.apps .hub { width: min(38cqh, 26cqw); left: calc(50% - min(19cqh, 13cqw)); top: calc(50% - min(19cqh, 13cqw)); z-index: 2; background: #1c1d21; border-color: rgb(255 255 255 / 0.12); }
-	.apps .hub img { width: 62%; height: 62%; }
+	/* Connected apps: a strict grid of app tiles (44px, 12px gaps) on a wall turned like the Library's, sliding up 13 rows a minute and looping. Only the wall layer moves (one composited layer); tiles are never turned on their own. The clip keeps 18px clear under two lines of words (they run 28px into the box). */
+	.apps { clip-path: inset(46px 0 0 0); }
+	.apps .defs { position: absolute; width: 0; height: 0; }
+	.apps .wal { position: absolute; inset: -60px -40px; transform: rotate(-12deg); }
+	.apps .wl { position: absolute; inset: 0; animation: a-wall 60s linear infinite; will-change: transform; backface-visibility: hidden; }
+	.apps .t { position: absolute; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 27%; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 10px 22px -12px rgb(0 0 0 / 0.45); color: var(--text); backface-visibility: hidden; }
+	.apps .t.full { border-color: rgb(255 255 255 / 0.1); }
+	.apps .t img { width: 64%; height: 64%; object-fit: contain; }
+	.apps .t svg { width: 60%; height: 60%; }
+	.apps .t svg.st { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+	@keyframes a-wall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -728px, 0); } }
 
 	/* Server: a rack with a heartbeat at 72 a minute (three beats per 2.5 s sweep). */
 	.srv .u { position: absolute; left: 8cqw; right: 8cqw; height: 18cqh; top: calc(var(--k) * 23cqh + 30cqh); background: linear-gradient(180deg, var(--tile), color-mix(in srgb, var(--tile) 80%, var(--text) 8%)); border: 1px solid var(--tile-line); border-radius: 3cqh; box-shadow: 0 1cqh 4cqh var(--art-shadow); display: flex; align-items: center; gap: 3cqw; padding: 0 4cqw; }
@@ -311,7 +351,7 @@
 	@container (orientation: portrait) { .la.w { display: none; } .la.t { display: block; } }
 
 	@media (prefers-reduced-motion: reduce) {
-		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .grp, .ppl .ri, .ppl .dim, .ppl .sd, .qr, .qual .on, .ntf .sk, .ntf .nd { animation: none; }
+		.rel .r:nth-child(3) .pg b::after, .srv .pulse path, .la :global(.run), .ppl .grp, .ppl .ri, .ppl .dim, .ppl .sd, .qr, .qual .on, .ntf .sk, .ntf .nd, .apps .wl { animation: none; }
 		/* The still frame: the wall at rest with 4K checked; four alerts in their rows (the newest marked), the fifth hidden. */
 		.qr:first-child .bd:first-child .on { opacity: 1; }
 		.ntf .sk { transform: translateY(calc(var(--k) * 70px)); z-index: calc(5 - var(--k)); }
