@@ -161,6 +161,9 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 			return Result{}, err
 		}
 		if keep && policy == "all" && (choice.String == library.SeasonsFuture || choice.String == library.SeasonsAll) {
+			if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok {
+				return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
+			}
 			return Result{}, &InLibraryError{TitleID: tid, Show: true}
 		}
 	} else if vid != 0 {
@@ -175,6 +178,9 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 			return Result{}, err
 		}
 		if len(missing) == 0 && len(missingEps) == 0 {
+			if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok {
+				return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
+			}
 			ready, err := showReady(ctx, db, tid, vid, want, eps, s.now())
 			if err != nil {
 				return Result{}, err

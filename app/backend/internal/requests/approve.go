@@ -7,6 +7,7 @@ import (
 	"errors"
 	"log"
 	"net"
+	"slices"
 	"strings"
 	"time"
 
@@ -151,6 +152,16 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 		}
 	}
 	opt.chosen = opt.chosen || opt.PickRulesID != 0
+	// The asker's second copy, unless the approver already named it.
+	var both *AlsoCopy
+	if hasLine {
+		c := otherCopy(line.ID)
+		named := slices.ContainsFunc(opt.AlsoCopies, func(x AlsoCopy) bool { return x.Quality == c.Quality })
+		if _, ok := lineByID(lines, c.Quality); ok && !named && s.askGetsBoth(ctx, id, a.Kind) {
+			both = &c
+			opt.AlsoCopies = append(slices.Clone(opt.AlsoCopies), c)
+		}
+	}
 	// Claim the ask first: only one decision wins, and only the winner adds
 	// the movie and tells anyone.
 	now := s.now()
@@ -282,6 +293,10 @@ func (s *Service) decideAsk(ctx context.Context, id int64, by Person, opt Approv
 	}
 	if err := s.followAskers(ctx, a.ID, tid); err != nil {
 		log.Printf("asks: follows of ask %d: %v", a.ID, err)
+	}
+	// Before the search below, so a show's second copy is searched with it.
+	if both != nil {
+		s.addBoth(ctx, a, *both, by)
 	}
 	// A movie is searched as it is added; a show's episodes are kept up to
 	// date above, then looked for at once too, not at the next missing
