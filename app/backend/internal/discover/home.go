@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"fmt"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"net/http"
 	"strings"
 	"sync"
@@ -148,6 +149,7 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 		h.Store.MainTag(),
 		fmt.Sprintf("%t:%d:%t:%t:%t:%t:%s:%s", signed, me, v.Owner, v.Approver, v.Kid, !signed || who.Has(webserver.PermSettings), h.KidMax(r).Max, strings.Join(who.HiddenParts, ",")),
 		strings.Join(kinds, ","),
+		metadata.TextLanguage(r),
 		fmt.Sprintf("%d", now.UTC().Truncate(time.Minute).Unix()),
 	)
 	if webserver.Unchanged(w, r, tag) {
@@ -206,6 +208,7 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	soon = kept
+	h.homeNames(r, arrived, seasons, following, soon)
 	has := homeHas{Empty: titles == 0 && asked == 0, Attention: failed > 0, Arrived: len(arrived) > 0, NewSeason: len(seasons) > 0, Following: len(following) > 0, Soon: len(soon) > 0}
 	webserver.WriteKeyedJSON(w, r, tag, map[string]any{
 		"rows": homeRows(v, has), "owner": v.Owner, "kid": v.Kid,
@@ -710,4 +713,25 @@ func homeDayLabel(day string) string {
 		return t.Format("Jan 2")
 	}
 	return day
+}
+
+// homeNames puts the cards' movie and show names in the asking page's
+// language, like the Library and Explore.
+func (h *Handlers) homeNames(r *http.Request, rows ...[]HomeCard) {
+	var ids []int64
+	for _, cs := range rows {
+		for _, c := range cs {
+			if c.Kind == "movie" || c.Kind == "show" {
+				ids = append(ids, c.TitleID)
+			}
+		}
+	}
+	names := h.localNames(r, ids)
+	for _, cs := range rows {
+		for i := range cs {
+			if n, ok := names[cs[i].TitleID]; ok && (cs[i].Kind == "movie" || cs[i].Kind == "show") {
+				cs[i].Name = n
+			}
+		}
+	}
 }

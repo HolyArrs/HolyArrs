@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Markatu huts egindako gisa",
 	"ui.ask.reset": "Berrezarri",
 	"ui.ask.import": "Inportatu",
-	"ui.chip.excluded": "kanpoan utzita"
+	"ui.chip.excluded": "kanpoan utzita",
+	"ui.awards.winner": "{award} irabazlea",
+	"ui.awards.nominee": "{award} hautagaia",
+	"ui.awards.count": "{n} {award} sari",
+	"ui.reviews.rating": "{n} balorazio",
+	"ui.reviews.ratings": "{n} balorazio"
 }

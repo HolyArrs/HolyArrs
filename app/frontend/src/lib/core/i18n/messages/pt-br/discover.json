@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} episódios",
 	"discover.titlePage.rated": "Classificação",
 	"discover.titlePage.status": "Status",
+	"discover.titlePage.status.returning": "Em exibição",
+	"discover.titlePage.status.ended": "Encerrada",
+	"discover.titlePage.status.canceled": "Cancelada",
+	"discover.titlePage.status.inProduction": "Em produção",
+	"discover.titlePage.status.planned": "Planejada",
+	"discover.titlePage.status.pilot": "Piloto",
 	"discover.titlePage.regionsOfOrigin": "Regiões de origem",
 	"discover.titlePage.regionOfOrigin": "Região de origem",
 	"discover.titlePage.originalLanguage": "Idioma original",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Gêneros",
 	"discover.searchFilters.genresNote": "Toque uma vez para incluir, de novo para excluir, de novo para limpar",
 	"discover.searchPlain.ratedRange": "nota de {from} a {to}",
-	"discover.searchPlain.ratedUpTo": "nota até {n}"
+	"discover.searchPlain.ratedUpTo": "nota até {n}",
+	"discover.calWindow.goToAlbum": "Ir para o álbum",
+	"discover.calWindow.goToShow": "Ir para a série",
+	"discover.calWindow.goToMovie": "Ir para o filme"
 }

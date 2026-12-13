@@ -5,9 +5,17 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 ## [Unreleased]
 ### Added
 - HolyArrs is now in 75 languages, with 25 new ones: Urdu, Pashto, Marathi, Gujarati, Kannada, Punjabi, Nepali, Sinhala, Burmese, Khmer, Amharic, Swahili, Zulu, Afrikaans, Uzbek, Kazakh, Azerbaijani, Georgian, Armenian, Mongolian, Albanian, Macedonian, Galician, Welsh and French (Canada).
+- Stalled and dead torrents can stay in your Downloader to keep seeding: turn off Remove stalled and dead torrents too, or tag one torrent holyarrs-keep so it is never given up on for stalling. ([#1867](https://github.com/HolyArrs/HolyArrs/issues/1867)) [@jcharette]
 ### Fixed
+- Episodes and seasons you turned off are no longer marked as wanting a better copy when you change a show's Keep up to date. Turning an episode or season on or off now starts or stops the search for a better copy straight away. Saving the show again puts wrongly marked episodes back to In Library. ([#2065](https://github.com/HolyArrs/HolyArrs/issues/2065)) [@lantura]
+- Deleting a show, season, episodes, movie or album with its files now takes the artwork and metadata your media server wrote too, so the emptied folder no longer stays behind in Jellyfin, Emby, Plex or Kodi. ([#2063](https://github.com/HolyArrs/HolyArrs/issues/2063)) [@lantura]
+- Adding HolyArrs to a phone's home screen now names it HolyArrs, not "Home · HolyArrs". ([#1859](https://github.com/HolyArrs/HolyArrs/issues/1859)) [@JefCurtis]
+- A search no longer downloads .torrent files for releases your Pick rules would turn down, or from private sites, so it stops using up a tracker's daily download limit. ([#2048](https://github.com/HolyArrs/HolyArrs/issues/2048)) [@brydenryder1987-cyber]
 - Shows on TheTVDB details work without a TheTVDB key of your own: HolyArrs reads TheTVDB through its metadata server, and shows imported from Sonarr come in on TheTVDB so their episode numbers match the file names. ([#482](https://github.com/HolyArrs/HolyArrs/issues/482)) [sittingmongoose]
+- Approved requests go to your default Library folder when no request folder is set. ([#2055](https://github.com/HolyArrs/HolyArrs/issues/2055))
+- Movies and shows added through the arr API with no folder go to your default Library folder. ([#2055](https://github.com/HolyArrs/HolyArrs/issues/2055))
 - Shows imported from Sonarr no longer leave files unattached, or put them on the wrong episode, when TheTVDB and TMDB number episodes differently. ([#2009](https://github.com/HolyArrs/HolyArrs/issues/2009)) [sittingmongoose]
+- Rescan finds a file or folder whose name on disk changed only in upper and lower case, on Linux. ([#2057](https://github.com/HolyArrs/HolyArrs/issues/2057)) [@lantura]
 - A Source that fails now says why in the container log, so a failing Prowlarr site can be traced. ([#1871](https://github.com/HolyArrs/HolyArrs/issues/1871)) [@loadamasta]
 - The container log shows each step while HolyArrs updates its data. ([#1324](https://github.com/HolyArrs/HolyArrs/issues/1324))
 - Feed checks no longer grab movies that aren't kept up to date. ([#1705](https://github.com/HolyArrs/HolyArrs/issues/1705)) [@ahatzz11]

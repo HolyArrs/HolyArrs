@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "यहां जाएं",
 	"frame.nav.active": "{n} चालू, {percent}%",
 	"frame.nav.decide": "{n} पर फ़ैसला चाहिए",
+	"frame.nav.decideOne": "{n} पर फ़ैसला बाकी है",
 	"frame.bell.approved": "रिक्वेस्ट मंज़ूर हुई",
 	"frame.bell.turnedDown": "रिक्वेस्ट नामंज़ूर हुई",
 	"frame.bell.ready": "देखने के लिए तैयार",

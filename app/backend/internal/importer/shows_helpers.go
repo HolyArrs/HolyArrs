@@ -64,7 +64,8 @@ func jsonIDs(ids []int64) string {
 	return "[" + strings.Join(parts, ",") + "]"
 }
 
-func turnDownForTx(tx *sql.Tx, releaseID int64, slotIDs []int64, by domain.Actor) error {
+// turnDownForTx turns the Release down for these Slots, keeping why as the reason it shows.
+func turnDownForTx(tx *sql.Tx, releaseID int64, slotIDs []int64, why string, by domain.Actor) error {
 	var cur sql.NullString
 	if err := tx.QueryRow("SELECT json_extract(verdict, '$.turned_down_slot_ids') FROM releases WHERE id = ?", releaseID).Scan(&cur); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
@@ -87,7 +88,7 @@ func turnDownForTx(tx *sql.Tx, releaseID int64, slotIDs []int64, by domain.Actor
 	}
 	_, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL,
 		verdict = json_set(json_set(COALESCE(verdict, '{}'), '$.turned_down_slot_ids', json(?)), '$.turned_down_reason', ?), updated_at = ?, updated_by = ? WHERE id = ?`,
-		jsonIDs(ids), "the files did not fill these episodes", database.FormatTime(time.Now()), actorText(by), releaseID)
+		jsonIDs(ids), why, database.FormatTime(time.Now()), actorText(by), releaseID)
 	return err
 }
 
@@ -219,4 +220,17 @@ func showEpisodes(items []mediafiles.Item, slotOf map[int64]int64, slots map[int
 		out = append(out, e)
 	}
 	return out
+}
+
+// downReason is the reason a Release is turned down for: the first refused Slot's own reason, else what was missing, in the words of the title's kind.
+func downReason(slots map[int64]*showSlot, ids []int64, music bool) string {
+	for _, id := range ids {
+		if ss := slots[id]; ss != nil && ss.lie != "" {
+			return ss.lie
+		}
+	}
+	if music {
+		return "the files did not fill these tracks"
+	}
+	return "the files did not fill these episodes"
 }

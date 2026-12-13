@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Pāriet uz",
 	"frame.nav.active": "Aktīvi: {n}, {percent}%",
 	"frame.nav.decide": "Jālemj: {n}",
+	"frame.nav.decideOne": "{n} gaida lēmumu",
 	"frame.bell.approved": "Pieprasījums apstiprināts",
 	"frame.bell.turnedDown": "Pieprasījums noraidīts",
 	"frame.bell.ready": "Gatavs skatīšanai",

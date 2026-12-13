@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Iya ku",
 	"frame.nav.active": "{n} kuyasebenza, {percent}%",
 	"frame.nav.decide": "{n} kudinga isinqumo",
+	"frame.nav.decideOne": "{n} idinga isinqumo",
 	"frame.bell.approved": "Isicelo samukelwe",
 	"frame.bell.turnedDown": "Isicelo senqatshiwe",
 	"frame.bell.ready": "Sekulungele ukubukwa",

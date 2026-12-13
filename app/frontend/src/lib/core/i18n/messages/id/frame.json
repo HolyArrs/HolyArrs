@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Buka",
 	"frame.nav.active": "{n} aktif, {percent}%",
 	"frame.nav.decide": "{n} perlu keputusan",
+	"frame.nav.decideOne": "{n} perlu keputusan",
 	"frame.bell.approved": "Permintaan disetujui",
 	"frame.bell.turnedDown": "Permintaan ditolak",
 	"frame.bell.ready": "Siap ditonton",

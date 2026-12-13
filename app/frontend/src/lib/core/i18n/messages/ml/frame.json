@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "പോകുക",
 	"frame.nav.active": "{n} സജീവം, {percent}%",
 	"frame.nav.decide": "{n} തീരുമാനം വേണം",
+	"frame.nav.decideOne": "{n} എണ്ണത്തിന് തീരുമാനം വേണം",
 	"frame.bell.approved": "അഭ്യർത്ഥന അംഗീകരിച്ചു",
 	"frame.bell.turnedDown": "അഭ്യർത്ഥന നിരസിച്ചു",
 	"frame.bell.ready": "കാണാൻ തയ്യാർ",

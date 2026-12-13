@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Mergi la",
 	"frame.nav.active": "{n} active, {percent}%",
 	"frame.nav.decide": "{n} necesită o decizie",
+	"frame.nav.decideOne": "{n} așteaptă o decizie",
 	"frame.bell.approved": "Cerere aprobată",
 	"frame.bell.turnedDown": "Cerere respinsă",
 	"frame.bell.ready": "Gata de vizionat",

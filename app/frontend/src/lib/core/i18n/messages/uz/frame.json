@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "O'tish",
 	"frame.nav.active": "{n} ta faol, {percent}%",
 	"frame.nav.decide": "{n} tasi qaror kutmoqda",
+	"frame.nav.decideOne": "{n} ta qaror kutilmoqda",
 	"frame.bell.approved": "So'rov tasdiqlandi",
 	"frame.bell.turnedDown": "So'rov rad etildi",
 	"frame.bell.ready": "Tomosha qilishga tayyor",

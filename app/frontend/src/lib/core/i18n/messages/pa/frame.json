@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "ਇੱਥੇ ਜਾਓ",
 	"frame.nav.active": "{n} ਚਾਲੂ, {percent}%",
 	"frame.nav.decide": "{n} ਲਈ ਫੈਸਲਾ ਚਾਹੀਦਾ",
+	"frame.nav.decideOne": "{n} ਲਈ ਫੈਸਲਾ ਚਾਹੀਦਾ ਹੈ",
 	"frame.bell.approved": "ਬੇਨਤੀ ਮਨਜ਼ੂਰ",
 	"frame.bell.turnedDown": "ਬੇਨਤੀ ਨਾਮਨਜ਼ੂਰ",
 	"frame.bell.ready": "ਦੇਖਣ ਲਈ ਤਿਆਰ",

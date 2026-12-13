@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "ไปที่",
 	"frame.nav.active": "กำลังทำงาน {n} รายการ {percent}%",
 	"frame.nav.decide": "{n} รายการรอการตัดสินใจ",
+	"frame.nav.decideOne": "{n} รายการรอการตัดสินใจ",
 	"frame.bell.approved": "อนุมัติคำขอแล้ว",
 	"frame.bell.turnedDown": "ปฏิเสธคำขอแล้ว",
 	"frame.bell.ready": "พร้อมให้ดูแล้ว",

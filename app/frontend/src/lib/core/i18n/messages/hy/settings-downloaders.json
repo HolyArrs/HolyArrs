@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Երբ ներբեռնումները սխալ են ընթանում",
 	"settings.downloaders.removeFailedDl": "Հեռացնել ձախողված ներբեռնումները Ներբեռնիչից",
 	"settings.downloaders.removeFailedHint": "Ջնջում է նաև դրանց ֆայլերը",
+	"settings.downloaders.removeStalled": "Հեռացնել նաև կանգնած և մեռած տորենտները",
+	"settings.downloaders.removeStalledHint": "Անջատված լինելու դեպքում դրանք շարունակում են սիդավորել։ holyarrs-keep պիտակով տորենտը կանգնելու պատճառով երբեք չի համարվում ձախողված։",
 	"settings.downloaders.failedNothing": "Երբ ներբեռնումը ձախողվում է, և ուրիշ ոչինչ չի անցնում",
 	"settings.downloaders.failedNothingHint": "Միայն երբ պատճեն տեղում չկա։ «Շարունակել սպասել»-ը շարունակում է փնտրել նոր Release-ներ։",
 	"settings.downloaders.failedAsk": "Հարցնել ինձ",

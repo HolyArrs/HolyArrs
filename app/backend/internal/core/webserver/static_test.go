@@ -1,9 +1,11 @@
 package webserver
 
 import (
+	"encoding/json"
 	"io/fs"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -137,5 +139,50 @@ func TestServeBrotli(t *testing.T) {
 	}
 	if try("a.js", "gzip") != nil || try("b.css", "br") != nil {
 		t.Fatal("served brotli where it should not")
+	}
+}
+
+// An installed app takes its name from the manifest, not the page title. Its
+// addresses are relative, so they stay under the URL base (#1859).
+func TestInstalledAppNameUnderAURLBase(t *testing.T) {
+	h := UnderURLBase("/holyarrs", Handler())
+	get := func(p string) *httptest.ResponseRecorder {
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, httptest.NewRequest(http.MethodGet, p, nil))
+		return w
+	}
+	page := get("/holyarrs/").Body.String()
+	for _, want := range []string{`href="/holyarrs/brand/manifest.json" crossorigin="use-credentials"`, `name="apple-mobile-web-app-title" content="HolyArrs"`} {
+		if !strings.Contains(page, want) {
+			t.Errorf("page is missing %s", want)
+		}
+	}
+	var m struct {
+		Name  string `json:"name"`
+		Short string `json:"short_name"`
+		Start string `json:"start_url"`
+		Scope string `json:"scope"`
+		Icons []struct {
+			Src string `json:"src"`
+		} `json:"icons"`
+	}
+	at, _ := url.Parse("https://home.test/holyarrs/brand/manifest.json")
+	if err := json.Unmarshal(get(at.Path).Body.Bytes(), &m); err != nil {
+		t.Fatal(err)
+	}
+	under := func(ref string) string {
+		u, err := at.Parse(ref)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return u.Path
+	}
+	if m.Name != "HolyArrs" || m.Short != "HolyArrs" || under(m.Start) != "/holyarrs/" || under(m.Scope) != "/holyarrs/" || len(m.Icons) == 0 {
+		t.Fatalf("manifest: %+v", m)
+	}
+	for _, i := range m.Icons {
+		if w := get(under(i.Src)); w.Code != 200 || w.Header().Get("Content-Type") != "image/png" {
+			t.Errorf("icon %s: %d", i.Src, w.Code)
+		}
 	}
 }

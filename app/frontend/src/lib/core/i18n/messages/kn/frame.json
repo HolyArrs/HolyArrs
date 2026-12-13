@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "ಹೋಗಿ",
 	"frame.nav.active": "{n} ಸಕ್ರಿಯ, {percent}%",
 	"frame.nav.decide": "{n} ಗೆ ನಿರ್ಧಾರ ಬೇಕು",
+	"frame.nav.decideOne": "{n} ನಿರ್ಧಾರಕ್ಕಾಗಿ ಕಾಯುತ್ತಿದೆ",
 	"frame.bell.approved": "ವಿನಂತಿ ಅನುಮೋದಿಸಲಾಗಿದೆ",
 	"frame.bell.turnedDown": "ವಿನಂತಿ ತಿರಸ್ಕರಿಸಲಾಗಿದೆ",
 	"frame.bell.ready": "ನೋಡಲು ಸಿದ್ಧ",

@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Ir a",
 	"frame.nav.active": "{n} activas, {percent}%",
 	"frame.nav.decide": "{n} precisan unha decisión",
+	"frame.nav.decideOne": "{n} precisa unha decisión",
 	"frame.bell.approved": "Petición aprobada",
 	"frame.bell.turnedDown": "Petición rexeitada",
 	"frame.bell.ready": "Listo para ver",

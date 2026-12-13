@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Gaan na",
 	"frame.nav.active": "{n} aktief, {percent}%",
 	"frame.nav.decide": "{n} het 'n besluit nodig",
+	"frame.nav.decideOne": "{n} het 'n besluit nodig",
 	"frame.bell.approved": "Versoek goedgekeur",
 	"frame.bell.turnedDown": "Versoek afgekeur",
 	"frame.bell.ready": "Gereed om te kyk",

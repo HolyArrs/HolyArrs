@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "ناکام قرار دیں",
 	"ui.ask.reset": "ری سیٹ کریں",
 	"ui.ask.import": "امپورٹ کریں",
-	"ui.chip.excluded": "خارج"
+	"ui.chip.excluded": "خارج",
+	"ui.awards.winner": "{award} فاتح",
+	"ui.awards.nominee": "{award} نامزد",
+	"ui.awards.count": "{n} {award} ایوارڈ",
+	"ui.reviews.rating": "{n} ریٹنگ",
+	"ui.reviews.ratings": "{n} ریٹنگز"
 }

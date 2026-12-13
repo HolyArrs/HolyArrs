@@ -58,6 +58,7 @@
 	"home.health": "ကျန်းမာရေး",
 	"home.homeCouldNotCheck": "ပင်မစာမျက်နှာက {what} ကို ယခု စစ်၍ မရပါ။",
 	"home.needADecision": "{n} ခု ဆုံးဖြတ်ရန် လိုသည်",
+	"home.needADecisionOne": "{n} ခု ဆုံးဖြတ်ရန် လိုသည်",
 	"home.downloadsFailed": "ဒေါင်းလုဒ် {n} ခု မအောင်မြင်",
 	"home.moreOnHealth": "ကျန်းမာရေးတွင် {n} ခု ထပ်",
 	"home.moreOnStatus": "အခြေအနေတွင် {n} ခု ထပ်",

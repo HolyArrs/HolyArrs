@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · epizodes: {eps}",
 	"discover.titlePage.rated": "Vērtējums",
 	"discover.titlePage.status": "Statuss",
+	"discover.titlePage.status.returning": "Turpinās",
+	"discover.titlePage.status.ended": "Beidzies",
+	"discover.titlePage.status.canceled": "Atcelts",
+	"discover.titlePage.status.inProduction": "Tiek veidots",
+	"discover.titlePage.status.planned": "Plānots",
+	"discover.titlePage.status.pilot": "Pilotsērija",
 	"discover.titlePage.regionsOfOrigin": "Izcelsmes reģioni",
 	"discover.titlePage.regionOfOrigin": "Izcelsmes reģions",
 	"discover.titlePage.originalLanguage": "Oriģinālvaloda",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Žanri",
 	"discover.searchFilters.genresNote": "Pieskaries vienreiz, lai iekļautu, vēlreiz, lai izslēgtu, vēlreiz, lai notīrītu",
 	"discover.searchPlain.ratedRange": "vērtējums no {from} līdz {to}",
-	"discover.searchPlain.ratedUpTo": "vērtējums līdz {n}"
+	"discover.searchPlain.ratedUpTo": "vērtējums līdz {n}",
+	"discover.calWindow.goToAlbum": "Doties uz albumu",
+	"discover.calWindow.goToShow": "Doties uz seriālu",
+	"discover.calWindow.goToMovie": "Doties uz filmu"
 }

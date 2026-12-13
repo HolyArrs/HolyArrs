@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · odcinków: {eps}",
 	"discover.titlePage.rated": "Ocena wiekowa",
 	"discover.titlePage.status": "Status",
+	"discover.titlePage.status.returning": "Kontynuowany",
+	"discover.titlePage.status.ended": "Zakończony",
+	"discover.titlePage.status.canceled": "Anulowany",
+	"discover.titlePage.status.inProduction": "W produkcji",
+	"discover.titlePage.status.planned": "Zaplanowany",
+	"discover.titlePage.status.pilot": "Odcinek pilotażowy",
 	"discover.titlePage.regionsOfOrigin": "Regiony pochodzenia",
 	"discover.titlePage.regionOfOrigin": "Region pochodzenia",
 	"discover.titlePage.originalLanguage": "Język oryginalny",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Gatunki",
 	"discover.searchFilters.genresNote": "Dotknij raz, by uwzględnić, ponownie, by wykluczyć, i jeszcze raz, by wyczyścić",
 	"discover.searchPlain.ratedRange": "ocena od {from} do {to}",
-	"discover.searchPlain.ratedUpTo": "ocena do {n}"
+	"discover.searchPlain.ratedUpTo": "ocena do {n}",
+	"discover.calWindow.goToAlbum": "Przejdź do albumu",
+	"discover.calWindow.goToShow": "Przejdź do serialu",
+	"discover.calWindow.goToMovie": "Przejdź do filmu"
 }

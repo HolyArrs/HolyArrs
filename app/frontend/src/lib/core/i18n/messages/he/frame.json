@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "מעבר אל",
 	"frame.nav.active": "{n} פעילות, {percent}%",
 	"frame.nav.decide": "{n} דורשות החלטה",
+	"frame.nav.decideOne": "{n} ממתין להחלטה",
 	"frame.bell.approved": "הבקשה אושרה",
 	"frame.bell.turnedDown": "הבקשה נדחתה",
 	"frame.bell.ready": "מוכן לצפייה",
