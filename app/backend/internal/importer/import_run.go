@@ -107,6 +107,10 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			ctx = withReplacement(ctx, repl)
 		}
 	}
+	// A dry run asked to judge a plugin's files plans those.
+	if dryRun {
+		replacementFrom(ctx).apply(&d, &dr)
+	}
 	if kind == "artist" {
 		if !canImportAlbums {
 			return nil, ErrAlbumImport

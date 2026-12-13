@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"slices"
 	"testing"
 	"time"
 
@@ -148,5 +149,98 @@ func TestImportJobRunsAgainUntilReplaced(t *testing.T) {
 	}
 	if len(asked[0]) != 0 || len(asked[3]) != 1 || asked[3][0] != "enc" {
 		t.Fatalf("waiting %v", asked)
+	}
+}
+
+// A season pack taken for one episode hands a plugin that episode and its
+// side files, not the rest of the season.
+func TestPluginIsGivenOnlyWhatWouldImport(t *testing.T) {
+	var files []string
+	for _, e := range []string{"E01", "E02", "E03"} {
+		stem := "Copper.Valley.S01" + e + ".1080p.WEB.x264-GRP"
+		files = append(files, stem+".mkv", stem+".en.srt")
+	}
+	w := showSetup(t, []int{2}, files...)
+	if _, err := SaveSideFiles(context.Background(), w.s, SideFiles{On: true, Types: []string{"srt"}}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	var got []string
+	im := &Importer{Store: w.s, Check: func(_ context.Context, a CheckAsk) CheckAnswer {
+		got = nil
+		for _, f := range a.Import {
+			got = append(got, filepath.Base(f))
+		}
+		return CheckAnswer{Answer: CheckWait}
+	}}
+	_, _ = im.Import(context.Background(), w.dlID, false, domain.System)
+	want := []string{"Copper.Valley.S01E02.1080p.WEB.x264-GRP.mkv", "Copper.Valley.S01E02.1080p.WEB.x264-GRP.en.srt"}
+	if !slices.Equal(got, want) {
+		t.Fatalf("given %v", got)
+	}
+}
+
+// When part of what was wanted would not import, there is nothing to work on.
+func TestPluginIsGivenNothingWhenAWantedFileIsMissing(t *testing.T) {
+	w := showSetup(t, []int{2, 3}, "Copper.Valley.S01E02.1080p.WEB.x264-GRP.mkv")
+	asked := false
+	im := &Importer{Store: w.s, Check: func(_ context.Context, a CheckAsk) CheckAnswer {
+		asked = true
+		if a.Import == nil || len(a.Import) != 0 {
+			t.Errorf("given %v", a.Import)
+		}
+		return CheckAnswer{Answer: CheckWait}
+	}}
+	_, _ = im.Import(context.Background(), w.dlID, false, domain.System)
+	if !asked {
+		t.Fatal("not asked")
+	}
+}
+
+// Files handed back that would not import leave the originals to be imported,
+// and the Release is not turned down for them.
+func TestBadReplacementImportsOriginals(t *testing.T) {
+	for name, hand := range map[string]func(t *testing.T, out string){
+		"empty folder": func(*testing.T, string) {},
+		"wrong episode": func(t *testing.T, out string) {
+			write(t, filepath.Join(out, "Copper.Valley.S01E01.1080p.WEB.H.265-GRP.mkv"), 512)
+		},
+		"empty file": func(t *testing.T, out string) {
+			write(t, filepath.Join(out, "Copper.Valley.S01E02.1080p.WEB.H.265-GRP.mkv"), 0)
+		},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w := showSetup(t, []int{2}, "Copper.Valley.S01E02.1080p.WEB.x264-GRP.mkv")
+			out := mediaTemp(t)
+			hand(t, out)
+			im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer {
+				return CheckAnswer{Answer: CheckReplace, Dir: out}
+			}}
+			imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
+			if err != nil || imp.State != "done" {
+				t.Fatalf("import %+v err %v", imp, err)
+			}
+			placed, _ := database.Select[mediafiles.File](context.Background(), w.s.Read(), "files", "")
+			if len(placed) != 1 || placed[0].Size != 2048 {
+				t.Fatalf("not the original: %+v", placed)
+			}
+		})
+	}
+}
+
+// A pack's one wanted episode, renamed for its new codec, is enough to hand back.
+func TestPartialPackReplacementImports(t *testing.T) {
+	w := showSetup(t, []int{2}, "Copper.Valley.S01E01.1080p.WEB.x264-GRP.mkv", "Copper.Valley.S01E02.1080p.WEB.x264-GRP.mkv")
+	out := mediaTemp(t)
+	write(t, filepath.Join(out, "Copper.Valley.S01E02.1080p.WEB.H.265-GRP.mkv"), 512)
+	im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer {
+		return CheckAnswer{Answer: CheckReplace, Dir: out}
+	}}
+	imp, err := im.Import(context.Background(), w.dlID, false, domain.System)
+	if err != nil || imp.State != "done" {
+		t.Fatalf("import %+v err %v", imp, err)
+	}
+	placed, _ := database.Select[mediafiles.File](context.Background(), w.s.Read(), "files", "")
+	if len(placed) != 1 || placed[0].Size != 512 {
+		t.Fatalf("not the replacement: %+v", placed)
 	}
 }

@@ -98,6 +98,43 @@ func (im *Importer) reload(ctx context.Context, d *domain.Download, dr *domain.D
 	return nil
 }
 
+// importable plans the download without placing anything and returns what
+// an import would bring in for the waiting Slots: the videos and their side
+// files. all is false when a waiting Slot would get nothing.
+func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []int64, by domain.Actor) (files []string, all bool) {
+	imp, err := im.Import(ctx, downloadID, true, by)
+	if err != nil {
+		return nil, false
+	}
+	side := ReadSideFiles(ctx, im.Store.Read())
+	filled := map[int64]bool{}
+	for _, st := range imp.Plan {
+		if st.Method != "hardlink" {
+			continue
+		}
+		wanted := false
+		for _, id := range st.TargetSlotIDs {
+			if slices.Contains(waiting, id) {
+				wanted, filled[id] = true, true
+			}
+		}
+		// A dry run also plans Slots another download fills by now.
+		if !wanted && len(st.TargetSlotIDs) > 0 {
+			continue
+		}
+		files = append(files, st.SourceFile)
+		if !side.On {
+			continue
+		}
+		for _, sf := range sidesOf(imp.FromPath, st, imp.Kind != "movie", side.Types, nil) {
+			if !slices.Contains(files, sf.src) {
+				files = append(files, sf.src)
+			}
+		}
+	}
+	return files, len(filled) == len(waiting)
+}
+
 // replacementFiles lists the plain files under dir. Links are left out, so
 // none can lead the import outside the folder.
 func replacementFiles(dir string) ([]domain.SeenFile, error) {

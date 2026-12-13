@@ -815,6 +815,20 @@ func (e *Engine) GrantedFolders(id string) []string {
 	return out
 }
 
+// ChecksImports says id is turned on and granted sources.import-check, so
+// it is expected to answer even while it restarts.
+func (e *Engine) ChecksImports(id string) bool {
+	if e.init() != nil {
+		return true
+	}
+	st, err := e.store.Load()
+	if err != nil {
+		return true
+	}
+	p, ok := st.Plugins[id]
+	return ok && p.Enabled && slices.Contains(e.GrantedScopes(id), "sources.import-check")
+}
+
 // ImportCheckHolders are the plugins that may check imports and whose owner
 // chose to hold a download in Review when they cannot answer: turned
 // on, approved, and granted sources.import-check.

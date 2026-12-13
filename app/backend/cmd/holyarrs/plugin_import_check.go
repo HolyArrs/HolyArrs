@@ -60,7 +60,10 @@ func wireImportCheck(im *importer.Importer, b *hooks.Broker, engine func() *plug
 		if e := engine(); e != nil {
 			holders = e.ImportCheckHolders()
 		}
-		extra := checkExtra{waiting: ask.Waiting, replaceDir: func(id, folder, path string) (string, error) {
+		extra := checkExtra{waiting: ask.Waiting, gone: func(id string) bool {
+			e := engine()
+			return e != nil && !e.ChecksImports(id)
+		}, replaceDir: func(id, folder, path string) (string, error) {
 			e := engine()
 			if e == nil {
 				return "", errors.New("plugins are not running")
@@ -85,7 +88,10 @@ func wireImportCheck(im *importer.Importer, b *hooks.Broker, engine func() *plug
 type checkExtra struct {
 	// waiting are the plugins that answered wait the last time: one that is
 	// restarting or slow is still waited for.
-	waiting    []string
+	waiting []string
+	// gone says a plugin was turned off, removed or lost its approval, so
+	// it is not coming back to be waited for.
+	gone       func(plugin string) bool
 	replaceDir func(plugin, folder, path string) (string, error)
 }
 
@@ -95,6 +101,9 @@ type checkExtra struct {
 func checkAll(ctx context.Context, b *hooks.Broker, holders []string, job func(id string) hooks.ImportCheckJob, trouble *importCheckTrouble, extra checkExtra) importer.CheckAnswer {
 	ids := b.Providers(hooks.ImportCheck)
 	slices.Sort(ids)
+	if extra.gone != nil {
+		extra.waiting = slices.DeleteFunc(slices.Clone(extra.waiting), extra.gone)
+	}
 	out := importer.CheckAnswer{Answer: importer.CheckPass}
 	// A plugin whose owner chose to hold when it cannot answer, and that
 	// is not running at all, holds the download too.
@@ -199,7 +208,15 @@ func importCheckJob(ask importer.CheckAsk, e *plugins.Engine, plugin string) hoo
 	for _, t := range ask.Tracks {
 		j.Tracks = append(j.Tracks, hooks.ImportCheckTrack{Disc: t.Disc, Number: t.Number, Title: t.Title, Seconds: t.Seconds})
 	}
-	for _, p := range ask.Files {
+	j.Files = checkFiles(e, plugin, ask.Files)
+	j.ImportFiles = checkFiles(e, plugin, ask.Import)
+	return j
+}
+
+// checkFiles names the files that sit in a folder the owner gave the plugin.
+func checkFiles(e *plugins.Engine, plugin string, paths []string) []hooks.ImportCheckFile {
+	out := []hooks.ImportCheckFile{}
+	for _, p := range paths {
 		if e == nil {
 			continue
 		}
@@ -208,10 +225,10 @@ func importCheckJob(ask importer.CheckAsk, e *plugins.Engine, plugin string) hoo
 			continue
 		}
 		if name, rel, ok := e.FolderOf(plugin, real); ok {
-			j.Files = append(j.Files, hooks.ImportCheckFile{Folder: name, Path: rel})
+			out = append(out, hooks.ImportCheckFile{Folder: name, Path: rel})
 		}
 	}
-	return j
+	return out
 }
 
 // keep forgets the plugins that no longer check imports (removed, stopped

@@ -60,6 +60,10 @@ type ImportCheckJob struct {
 	Album      string             `json:"album,omitempty"`
 	Tracks     []ImportCheckTrack `json:"tracks,omitempty"`
 	Files      []ImportCheckFile  `json:"files,omitempty"`
+	// ImportFiles are the files HolyArrs would import: the videos and their
+	// side files. It is empty when some wanted part of the download would
+	// not import, and then there is nothing worth working on.
+	ImportFiles []ImportCheckFile `json:"import_files"`
 }
 
 // ImportCheckAnswer is the plugin's verdict.
@@ -77,6 +81,7 @@ type ImportCheckAnswer struct {
 func CheckImport(ctx context.Context, b *Broker, plugin string, job ImportCheckJob) (ImportCheckAnswer, error) {
 	job.Tracks = job.Tracks[:min(len(job.Tracks), importCheckMax)]
 	job.Files = job.Files[:min(len(job.Files), importCheckMax)]
+	job.ImportFiles = job.ImportFiles[:min(len(job.ImportFiles), importCheckMax)]
 	raw, err := b.Call(ctx, plugin, ImportCheck, "check", job, importCheckWait)
 	if err != nil {
 		return ImportCheckAnswer{}, err

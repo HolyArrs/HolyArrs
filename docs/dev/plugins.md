@@ -167,7 +167,9 @@ A plugin can change what is imported, for example by re-encoding the video. The 
 
 `wait` says the plugin is still working. Nothing is placed, and HolyArrs asks again in a minute without holding anything up, so start the work and answer straight away. Ask by `download_id` whether it is done. A plugin that answered `wait` is still waited for while it restarts or answers with an error. After 48 hours the original is imported.
 
-`replace` hands back the files to import: `{"answer": "replace", "folder": "<name>", "path": "<folder inside it>"}`. It needs the `sources.import-replace` action as well, and `folder` must be a folder from `access.folders` with read and write access. Everything under `path` is imported as the download, so copy over the files you did not change. The files are moved into the Library, so do not hand back links into the download. If the original download is far smaller than its Release claimed, it is imported instead and refused as usual.
+The job's `files` are everything in the download. `import_files` are the ones HolyArrs would import as it stands: the videos and the side files that go with them. Work on those only. It is empty when HolyArrs would not import every part the download was taken for, such as a fake, a sample or a file still being copied, so answer `pass`.
+
+`replace` hands back the files to import: `{"answer": "replace", "folder": "<name>", "path": "<folder inside it>"}`. It needs the `sources.import-replace` action as well, and `folder` must be a folder from `access.folders` with read and write access. Everything under `path` is imported as the download, so copy over the files you did not change. The files are moved into the Library, so do not hand back links into the download. If the original download is far smaller than its Release claimed, it is imported instead and refused as usual. It is enough to hand back what `import_files` listed. If HolyArrs would not import what you hand back for everything the download was taken for, it imports the originals. A plugin that is turned off or removed while waiting is no longer waited for.
 
 ## Subtitle site hook
 

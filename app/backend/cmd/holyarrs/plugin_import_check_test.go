@@ -180,15 +180,17 @@ func TestCheckAllWaitAndReplace(t *testing.T) {
 		resolve func(string, string, string) (string, error)
 		waiting []string
 		live    bool
+		gone    bool
 		want    string
 		dir     string
 	}{
-		{"wait", `{"answer":"wait"}`, ok, nil, true, importer.CheckWait, ""},
-		{"replace", reply, ok, nil, true, importer.CheckReplace, "/plugin/out/dl-1"},
-		{"replace outside its folders", reply, bad, nil, true, importer.CheckPass, ""},
-		{"replace naming no folder", `{"answer":"replace"}`, ok, nil, true, importer.CheckPass, ""},
-		{"restarting while waited for", "", ok, []string{"enc"}, false, importer.CheckWait, ""},
-		{"not running and never asked", "", ok, nil, false, importer.CheckPass, ""},
+		{"wait", `{"answer":"wait"}`, ok, nil, true, false, importer.CheckWait, ""},
+		{"replace", reply, ok, nil, true, false, importer.CheckReplace, "/plugin/out/dl-1"},
+		{"replace outside its folders", reply, bad, nil, true, false, importer.CheckPass, ""},
+		{"replace naming no folder", `{"answer":"replace"}`, ok, nil, true, false, importer.CheckPass, ""},
+		{"restarting while waited for", "", ok, []string{"enc"}, false, false, importer.CheckWait, ""},
+		{"turned off while waited for", "", ok, []string{"enc"}, false, true, importer.CheckPass, ""},
+		{"not running and never asked", "", ok, nil, false, false, importer.CheckPass, ""},
 	} {
 		t.Run(c.name, func(t *testing.T) {
 			b := hooks.NewBroker()
@@ -213,9 +215,13 @@ func TestCheckAllWaitAndReplace(t *testing.T) {
 				}
 			}
 			var tr importCheckTrouble
-			got := checkAll(context.Background(), b, c.waiting, // a waited-for plugin that also holds is not sent to Review
+			holders := c.waiting // a waited-for plugin that also holds is not sent to Review
+			if c.gone {
+				holders = nil // one that is turned off holds nothing either
+			}
+			got := checkAll(context.Background(), b, holders,
 				func(string) hooks.ImportCheckJob { return hooks.ImportCheckJob{DownloadID: 1} }, &tr,
-				checkExtra{waiting: c.waiting, replaceDir: c.resolve})
+				checkExtra{waiting: c.waiting, replaceDir: c.resolve, gone: func(string) bool { return c.gone }})
 			if got.Answer != c.want || got.Dir != c.dir {
 				t.Fatalf("got %+v", got)
 			}
