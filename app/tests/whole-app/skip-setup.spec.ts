@@ -30,7 +30,11 @@ test('setup: skip after the account step, land on Home, resume from the card', a
 	await page.goto('/library');
 	await expect(page).not.toHaveURL(/welcome/);
 	await page.goto('/settings');
+	// Settings home: Finish setup is a pill at the end of the page's own search row; the top bar has no search there.
+	await expect(page.getByTestId('finish-setup-pill')).toBeVisible();
 	await expect(page.getByTestId('finish-setup')).toBeVisible();
+	await expect(page.getByTestId('search-box')).toHaveCount(1);
+	await expect(page.getByTestId('finish-setup-pill').getByRole('button', { name: 'Hide' })).toBeVisible();
 	// Phone width: the card fits.
 	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/');

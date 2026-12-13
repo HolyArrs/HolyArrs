@@ -5,6 +5,8 @@
 	import { SearchField, topBar, cameFrom, pageLabel, type CameFrom } from '#lib/discover/index.ts';
 	import { afterNavigate } from '$app/navigation';
 	import { topCrumbs } from '#lib/core/top-crumbs.svelte.ts';
+	import { page } from '$app/state';
+	import { appPath } from '#lib/core/paths.ts';
 
 	// The 56px translucent bar above the content (tablet and desktop): sidebar toggle when collapsed, back and forward on detail pages, and the one search field in the centre.
 	let {
@@ -22,6 +24,9 @@
 		searchKey: string;
 		toggle?: HTMLElement;
 	} = $props();
+
+	// The Settings home has its own search row (with Finish setup beside it), so the bar leaves its field out there.
+	const settingsHome = $derived(appPath(page.url.pathname) === '/settings');
 
 	// Where you came from (read after each move, once the layout has noted it) and this page's name.
 	let from = $state<CameFrom | null>(null);
@@ -79,7 +84,7 @@
 			</nav>
 		{/if}
 	</div>
-	<div class="centre">{#if barLead.snippet}<div class="blead" data-testid="top-page-lead">{@render barLead.snippet()}</div>{/if}<SearchField {searchKey} />{#if barTools.snippet}<div class="btools" data-testid="top-page-tools">{@render barTools.snippet()}</div>{/if}</div>
+	<div class="centre">{#if barLead.snippet}<div class="blead" data-testid="top-page-lead">{@render barLead.snippet()}</div>{/if}{#if !settingsHome}<SearchField {searchKey} />{/if}{#if barTools.snippet}<div class="btools" data-testid="top-page-tools">{@render barTools.snippet()}</div>{/if}</div>
 	<div class="trail"></div>
 </header>
 

@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { FinishSetupCard } from '#lib/setup/index.ts';
+	import { FinishSetupPill } from '#lib/setup/index.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	// Settings home: one card per section in a Bento grid over the blurred wall of this Library's posters, Libraries big and first, the cards arriving one after another. Each card opens its section's page (a zoom on wider screens). Phones get a plain list. Profile is the sidebar's own card.
 	import Icon from '#lib/ui/Icon.svelte';
@@ -49,6 +49,28 @@
 	const link = (r: SettingEntry) => (r.href === '/settings/logs' ? to('/health') + '?tab=logs' : to(moved[r.anchor] ?? r.href) + (r.anchor ? `#${r.anchor}` : ''));
 
 	let home = $state<HTMLElement>();
+	let findEl = $state<HTMLInputElement>();
+
+	// The top bar has no search here, so this field takes "/" from anywhere, and Enter opens the first match.
+	function slash(e: KeyboardEvent) {
+		if (e.key !== '/' || e.ctrlKey || e.metaKey || e.altKey || !findEl?.offsetParent) return;
+		if ((e.target as HTMLElement | null)?.closest('input, textarea, select, [contenteditable="true"]')) return;
+		e.preventDefault();
+		findEl.focus();
+	}
+	function findKey(e: KeyboardEvent) {
+		if (e.key === 'Enter') {
+			e.preventDefault();
+			const first = results[0];
+			if (query.trim() && first) {
+				settingsFind.term = '';
+				void goto(link(first));
+			}
+		} else if (e.key === 'Escape' && settingsFind.term) {
+			e.preventDefault();
+			settingsFind.term = '';
+		}
+	}
 
 	// The next page is fetched as soon as the pointer or focus reaches a card, so by the time the zoom lands it is ready to mount under the sheet.
 	const loads = new Map<string, Promise<unknown>>();
@@ -106,17 +128,17 @@
 </script>
 
 <svelte:head><title>{t('settings.home.title')} · HolyArrs</title></svelte:head>
-<svelte:window onkeydown={key} />
+<svelte:window onkeydown={(e) => { key(e); slash(e); }} />
 
 <div class="sx-home" bind:this={home}>
-	<div class="finish-setup"><FinishSetupCard /></div>
 	<div class="sx-head">
 		<h1 class="sr-only">{t('settings.home.title')}</h1>
 		<div class="find">
 			<Icon name="search" size={17} />
 			<label class="sr-only" for="settings-find">{t('settings.home.search')}</label>
-			<input id="settings-find" class="input" type="search" placeholder={t('settings.home.search')} autocomplete="off" enterkeyhint="search" bind:value={settingsFind.term} aria-controls={query.trim() ? 'settings-results' : undefined} />
+			<input id="settings-find" class="input" type="search" placeholder={t('settings.home.search')} autocomplete="off" enterkeyhint="search" bind:value={settingsFind.term} bind:this={findEl} onkeydown={findKey} aria-controls={query.trim() ? 'settings-results' : undefined} data-testid="search-box" />
 		</div>
+		<FinishSetupPill />
 	</div>
 
 	{#if query.trim()}
@@ -175,17 +197,15 @@
 </div>
 
 <style>
-	.finish-setup:empty { display: none; }
-	.finish-setup { margin-bottom: var(--s-4); }
 	/* Desktop: a compact landing, at most 640px tall and 1180px wide, centred. On short windows it shrinks to fit (main's 24px top and 64px bottom padding taken out), so it never scrolls. */
 	/* Desktop: the grid sits in the middle of the window, across and down, and grows with it (no scroll). */
 	.sx-home { display: flex; flex-direction: column; justify-content: center; width: 100%; max-width: min(1480px, calc((100dvh - var(--topbar) - 88px) * 1.9)); margin-inline: auto; margin-bottom: -40px; height: calc(100dvh - var(--topbar) - 48px); min-height: 420px; }
 	.lede { margin: -14px 0 22px; color: var(--text-muted); font: var(--t-body); }
-	/* The top bar holds "Search settings" on tablets and desktops; phones have no top bar, so the field lives here. */
-	.find { position: relative; display: none; align-items: center; margin: -8px 0 18px; }
+	/* The top bar hides its search on this page; the field lives here on every width, with Finish setup as a pill at the row's end. */
+	.sx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
+	.find { position: relative; flex: 1 1 240px; min-width: 0; display: flex; align-items: center; }
 	.find > :global(.icon) { position: absolute; inset-inline-start: 14px; color: var(--text-muted); pointer-events: none; }
-	.find .input { width: 100%; min-height: 44px; padding-inline-start: 40px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-2) 80%, transparent); border-color: transparent; font: var(--t-body); }
-	@media (max-width: 767px) { .find { display: flex; } }
+	.find .input { width: 100%; height: 44px; min-height: 44px; padding-inline-start: 40px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-2) 80%, transparent); border-color: transparent; font: var(--t-body); }
 
 	.fix { display: inline-flex; align-items: center; gap: 2px; min-height: 44px; padding: 0 6px 0 12px; color: var(--accent-text); font: var(--t-callout); font-weight: 600; }
 
