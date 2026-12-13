@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "ការចេញបន្ទាប់",
 	"mediafiles.filter.all": "ទាំងអស់",
 	"mediafiles.filter.missing": "បាត់",
+	"mediafiles.filter.gaps": "មានភាគដែលខ្វះ",
 	"mediafiles.filter.fileMissing": "បាត់ឯកសារ",
 	"mediafiles.filter.upcoming": "នឹងមកដល់",
 	"mediafiles.filter.better": "ច្បាប់ល្អជាង",

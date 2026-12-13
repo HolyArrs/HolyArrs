@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Järgmine väljalase",
 	"mediafiles.filter.all": "Kõik",
 	"mediafiles.filter.missing": "Puudub",
+	"mediafiles.filter.gaps": "Puuduvate episoodidega",
 	"mediafiles.filter.fileMissing": "Fail puudub",
 	"mediafiles.filter.upcoming": "Tulemas",
 	"mediafiles.filter.better": "Parem koopia",

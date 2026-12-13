@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Volgende vrystelling",
 	"mediafiles.filter.all": "Alles",
 	"mediafiles.filter.missing": "Ontbreek",
+	"mediafiles.filter.gaps": "Het ontbrekende episodes",
 	"mediafiles.filter.fileMissing": "Lêer ontbreek",
 	"mediafiles.filter.upcoming": "Kom binnekort",
 	"mediafiles.filter.better": "Beter kopie",

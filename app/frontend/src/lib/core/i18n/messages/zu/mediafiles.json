@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Ukukhishwa okulandelayo",
 	"mediafiles.filter.all": "Konke",
 	"mediafiles.filter.missing": "Akukho",
+	"mediafiles.filter.gaps": "Kuneziqephu ezilahlekile",
 	"mediafiles.filter.fileMissing": "Ifayela alikho",
 	"mediafiles.filter.upcoming": "Kuyeza",
 	"mediafiles.filter.better": "Ikhophi engcono",

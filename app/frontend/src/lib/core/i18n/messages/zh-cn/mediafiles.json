@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "下次发行",
 	"mediafiles.filter.all": "全部",
 	"mediafiles.filter.missing": "缺失",
+	"mediafiles.filter.gaps": "有缺失剧集",
 	"mediafiles.filter.fileMissing": "文件缺失",
 	"mediafiles.filter.upcoming": "即将推出",
 	"mediafiles.filter.better": "更好的副本",

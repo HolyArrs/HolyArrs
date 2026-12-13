@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "اگلی ریلیز",
 	"mediafiles.filter.all": "سب",
 	"mediafiles.filter.missing": "غائب",
+	"mediafiles.filter.gaps": "غائب اقساط ہیں",
 	"mediafiles.filter.fileMissing": "فائل غائب",
 	"mediafiles.filter.upcoming": "آنے والے",
 	"mediafiles.filter.better": "بہتر کاپی",

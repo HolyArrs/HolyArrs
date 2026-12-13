@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Publikimi tjetër",
 	"mediafiles.filter.all": "Të gjitha",
 	"mediafiles.filter.missing": "Mungojnë",
+	"mediafiles.filter.gaps": "Me episode që mungojnë",
 	"mediafiles.filter.fileMissing": "Mungon skedari",
 	"mediafiles.filter.upcoming": "Së shpejti",
 	"mediafiles.filter.better": "Kopje më e mirë",

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "နောက်ထွက်ရှိမှု",
 	"mediafiles.filter.all": "အားလုံး",
 	"mediafiles.filter.missing": "မရှိသေးပါ",
+	"mediafiles.filter.gaps": "လိုနေသော အပိုင်းများ ရှိသည်",
 	"mediafiles.filter.fileMissing": "ဖိုင် ပျောက်နေသည်",
 	"mediafiles.filter.upcoming": "လာမည်",
 	"mediafiles.filter.better": "ပိုကောင်းသော မိတ္တူ",

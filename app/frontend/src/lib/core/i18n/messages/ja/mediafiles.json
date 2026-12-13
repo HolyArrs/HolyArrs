@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "次のリリース",
 	"mediafiles.filter.all": "すべて",
 	"mediafiles.filter.missing": "不足",
+	"mediafiles.filter.gaps": "不足エピソードあり",
 	"mediafiles.filter.fileMissing": "ファイルなし",
 	"mediafiles.filter.upcoming": "公開予定",
 	"mediafiles.filter.better": "より良いコピー",

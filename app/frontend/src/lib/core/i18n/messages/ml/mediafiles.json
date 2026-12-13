@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "അടുത്ത റിലീസ്",
 	"mediafiles.filter.all": "എല്ലാം",
 	"mediafiles.filter.missing": "ലഭ്യമല്ലാത്തവ",
+	"mediafiles.filter.gaps": "കാണാത്ത എപ്പിസോഡുകൾ ഉണ്ട്",
 	"mediafiles.filter.fileMissing": "ഫയൽ ലഭ്യമല്ല",
 	"mediafiles.filter.upcoming": "വരാനിരിക്കുന്നവ",
 	"mediafiles.filter.better": "മികച്ച പകർപ്പ്",

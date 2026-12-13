@@ -288,6 +288,7 @@
   "mediafiles.sort.nextRelease": "Næsta útgáfa",
   "mediafiles.filter.all": "Allt",
   "mediafiles.filter.missing": "Vantar",
+  "mediafiles.filter.gaps": "Þætti vantar",
   "mediafiles.filter.fileMissing": "Skrá vantar",
   "mediafiles.filter.upcoming": "Væntanlegt",
   "mediafiles.filter.better": "Betra eintak",

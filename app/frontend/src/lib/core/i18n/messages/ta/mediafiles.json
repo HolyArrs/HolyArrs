@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "அடுத்த வெளியீடு",
 	"mediafiles.filter.all": "அனைத்தும்",
 	"mediafiles.filter.missing": "இல்லாதவை",
+	"mediafiles.filter.gaps": "விடுபட்ட எபிசோடுகள் உள்ளன",
 	"mediafiles.filter.fileMissing": "கோப்பு இல்லை",
 	"mediafiles.filter.upcoming": "வரவிருப்பவை",
 	"mediafiles.filter.better": "சிறந்த பிரதி",

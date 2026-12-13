@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Susunod na release",
 	"mediafiles.filter.all": "Lahat",
 	"mediafiles.filter.missing": "Nawawala",
+	"mediafiles.filter.gaps": "May kulang na episode",
 	"mediafiles.filter.fileMissing": "Nawawala ang file",
 	"mediafiles.filter.upcoming": "Paparating",
 	"mediafiles.filter.better": "Mas magandang kopya",

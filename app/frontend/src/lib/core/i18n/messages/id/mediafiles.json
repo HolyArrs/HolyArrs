@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Rilis berikutnya",
 	"mediafiles.filter.all": "Semua",
 	"mediafiles.filter.missing": "Hilang",
+	"mediafiles.filter.gaps": "Ada episode yang hilang",
 	"mediafiles.filter.fileMissing": "File hilang",
 	"mediafiles.filter.upcoming": "Akan datang",
 	"mediafiles.filter.better": "Salinan lebih baik",

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Hurrengo argitalpena",
 	"mediafiles.filter.all": "Guztiak",
 	"mediafiles.filter.missing": "Falta direnak",
+	"mediafiles.filter.gaps": "Atalak falta ditu",
 	"mediafiles.filter.fileMissing": "Fitxategia falta da",
 	"mediafiles.filter.upcoming": "Laster",
 	"mediafiles.filter.better": "Kopia hobea",

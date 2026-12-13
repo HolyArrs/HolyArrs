@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "ቀጣይ ልቀት",
 	"mediafiles.filter.all": "ሁሉም",
 	"mediafiles.filter.missing": "የጎደለ",
+	"mediafiles.filter.gaps": "የጎደሉ ክፍሎች አሉት",
 	"mediafiles.filter.fileMissing": "ፋይል ጠፍቷል",
 	"mediafiles.filter.upcoming": "የሚመጣ",
 	"mediafiles.filter.better": "የተሻለ ቅጂ",

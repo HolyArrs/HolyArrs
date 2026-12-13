@@ -176,6 +176,8 @@ export interface ShowInfo {
 	seasons: SeasonSummary[];
 	episodes: number;
 	missing: number;
+	// Aired episodes with no file, kept up to date or not.
+	gaps?: number;
 	not_out_yet: number;
 	in_library: number;
 	better_wanted: number;

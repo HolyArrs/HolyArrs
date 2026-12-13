@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Naslednja izdaja",
 	"mediafiles.filter.all": "Vse",
 	"mediafiles.filter.missing": "Manjka",
+	"mediafiles.filter.gaps": "Z manjkajočimi epizodami",
 	"mediafiles.filter.fileMissing": "Manjka datoteka",
 	"mediafiles.filter.upcoming": "Prihaja",
 	"mediafiles.filter.better": "Boljša kopija",

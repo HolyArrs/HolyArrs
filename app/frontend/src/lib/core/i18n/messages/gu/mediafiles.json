@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "આગલું રિલીઝ",
 	"mediafiles.filter.all": "બધું",
 	"mediafiles.filter.missing": "ખૂટે છે",
+	"mediafiles.filter.gaps": "ખૂટતા એપિસોડ છે",
 	"mediafiles.filter.fileMissing": "ફાઇલ ખૂટે છે",
 	"mediafiles.filter.upcoming": "આવનારું",
 	"mediafiles.filter.better": "વધુ સારી કૉપિ",

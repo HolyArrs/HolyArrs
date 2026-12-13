@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Հաջորդ թողարկում",
 	"mediafiles.filter.all": "Բոլորը",
 	"mediafiles.filter.missing": "Բացակայող",
+	"mediafiles.filter.gaps": "Ունի բացակայող դրվագներ",
 	"mediafiles.filter.fileMissing": "Ֆայլը բացակայում է",
 	"mediafiles.filter.upcoming": "Սպասվող",
 	"mediafiles.filter.better": "Ավելի լավ պատճեն",

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "انتشار بعدی",
 	"mediafiles.filter.all": "همه",
 	"mediafiles.filter.missing": "کم‌شده",
+	"mediafiles.filter.gaps": "دارای قسمت‌های گمشده",
 	"mediafiles.filter.fileMissing": "فایل کم‌شده",
 	"mediafiles.filter.upcoming": "در راه",
 	"mediafiles.filter.better": "نسخه بهتر",

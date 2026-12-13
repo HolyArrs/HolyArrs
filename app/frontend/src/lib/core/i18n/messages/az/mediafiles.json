@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Növbəti buraxılış",
 	"mediafiles.filter.all": "Hamısı",
 	"mediafiles.filter.missing": "Yoxdur",
+	"mediafiles.filter.gaps": "Çatışmayan bölümləri var",
 	"mediafiles.filter.fileMissing": "Fayl yoxdur",
 	"mediafiles.filter.upcoming": "Gələcək",
 	"mediafiles.filter.better": "Daha yaxşı nüsxə",

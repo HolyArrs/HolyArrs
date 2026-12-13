@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Дараагийн гаралт",
 	"mediafiles.filter.all": "Бүгд",
 	"mediafiles.filter.missing": "Дутуу",
+	"mediafiles.filter.gaps": "Дутуу ангитай",
 	"mediafiles.filter.fileMissing": "Файл алга",
 	"mediafiles.filter.upcoming": "Удахгүй",
 	"mediafiles.filter.better": "Илүү сайн хуулбар",

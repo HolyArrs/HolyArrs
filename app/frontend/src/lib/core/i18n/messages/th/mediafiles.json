@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "รีลีสถัดไป",
 	"mediafiles.filter.all": "ทั้งหมด",
 	"mediafiles.filter.missing": "ขาด",
+	"mediafiles.filter.gaps": "มีตอนที่ขาด",
 	"mediafiles.filter.fileMissing": "ไฟล์ขาด",
 	"mediafiles.filter.upcoming": "เร็ว ๆ นี้",
 	"mediafiles.filter.better": "สำเนาที่ดีกว่า",

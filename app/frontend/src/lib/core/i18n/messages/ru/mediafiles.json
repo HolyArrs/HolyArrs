@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Следующий релиз",
 	"mediafiles.filter.all": "Все",
 	"mediafiles.filter.missing": "Не хватает",
+	"mediafiles.filter.gaps": "С недостающими сериями",
 	"mediafiles.filter.fileMissing": "Файл не найден",
 	"mediafiles.filter.upcoming": "Скоро",
 	"mediafiles.filter.better": "Копия получше",

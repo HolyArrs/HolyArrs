@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "다음 발매",
 	"mediafiles.filter.all": "전체",
 	"mediafiles.filter.missing": "누락",
+	"mediafiles.filter.gaps": "누락된 에피소드 있음",
 	"mediafiles.filter.fileMissing": "파일 없음",
 	"mediafiles.filter.upcoming": "공개 예정",
 	"mediafiles.filter.better": "더 좋은 사본",

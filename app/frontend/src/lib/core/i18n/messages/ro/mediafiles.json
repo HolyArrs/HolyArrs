@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Următoarea lansare",
 	"mediafiles.filter.all": "Toate",
 	"mediafiles.filter.missing": "Lipsă",
+	"mediafiles.filter.gaps": "Cu episoade lipsă",
 	"mediafiles.filter.fileMissing": "Fișier lipsă",
 	"mediafiles.filter.upcoming": "În curând",
 	"mediafiles.filter.better": "Copie mai bună",

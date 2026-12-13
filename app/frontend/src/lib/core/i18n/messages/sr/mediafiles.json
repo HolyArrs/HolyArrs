@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Следеће издање",
 	"mediafiles.filter.all": "Све",
 	"mediafiles.filter.missing": "Недостаје",
+	"mediafiles.filter.gaps": "Са епизодама које недостају",
 	"mediafiles.filter.fileMissing": "Недостаје датотека",
 	"mediafiles.filter.upcoming": "Предстоји",
 	"mediafiles.filter.better": "Боља копија",

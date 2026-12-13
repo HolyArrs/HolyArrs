@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "अर्को रिलिज",
 	"mediafiles.filter.all": "सबै",
 	"mediafiles.filter.missing": "छैन",
+	"mediafiles.filter.gaps": "हराएका एपिसोड छन्",
 	"mediafiles.filter.fileMissing": "फाइल हराएको",
 	"mediafiles.filter.upcoming": "आउँदै",
 	"mediafiles.filter.better": "राम्रो प्रति",

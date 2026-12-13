@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Sonraki çıkış",
 	"mediafiles.filter.all": "Tümü",
 	"mediafiles.filter.missing": "Eksik",
+	"mediafiles.filter.gaps": "Eksik bölümü olanlar",
 	"mediafiles.filter.fileMissing": "Dosya eksik",
 	"mediafiles.filter.upcoming": "Yaklaşan",
 	"mediafiles.filter.better": "Daha iyi kopya",

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Następne wydanie",
 	"mediafiles.filter.all": "Wszystkie",
 	"mediafiles.filter.missing": "Brakujące",
+	"mediafiles.filter.gaps": "Z brakującymi odcinkami",
 	"mediafiles.filter.fileMissing": "Brak pliku",
 	"mediafiles.filter.upcoming": "Nadchodzące",
 	"mediafiles.filter.better": "Lepsza kopia",

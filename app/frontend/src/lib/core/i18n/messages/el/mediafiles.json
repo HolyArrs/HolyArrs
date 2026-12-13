@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Επόμενη κυκλοφορία",
 	"mediafiles.filter.all": "Όλα",
 	"mediafiles.filter.missing": "Λείπουν",
+	"mediafiles.filter.gaps": "Με επεισόδια που λείπουν",
 	"mediafiles.filter.fileMissing": "Λείπει το αρχείο",
 	"mediafiles.filter.upcoming": "Προσεχώς",
 	"mediafiles.filter.better": "Καλύτερο αντίγραφο",

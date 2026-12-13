@@ -405,7 +405,7 @@ export function bulkSearchBody(kind: Kind, folder = 0): { kind?: LibKind; librar
 
 export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext): FilterCounts {
 	const out: FilterCounts = {
-		status: { all: 0, missing: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 0 },
+		status: { all: 0, missing: 0, gaps: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 0 },
 		kept: { any: 0, on: 0, off: 0, later: 0 },
 		askers: new Map(),
 		series: new Map(),

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "पुढील रिलीज",
 	"mediafiles.filter.all": "सर्व",
 	"mediafiles.filter.missing": "गहाळ",
+	"mediafiles.filter.gaps": "काही भाग गहाळ आहेत",
 	"mediafiles.filter.fileMissing": "फाइल गहाळ",
 	"mediafiles.filter.upcoming": "येणारे",
 	"mediafiles.filter.better": "चांगली प्रत",

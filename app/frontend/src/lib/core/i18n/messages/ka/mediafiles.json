@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "შემდეგი გამოშვება",
 	"mediafiles.filter.all": "ყველა",
 	"mediafiles.filter.missing": "აკლია",
+	"mediafiles.filter.gaps": "აკლია ეპიზოდები",
 	"mediafiles.filter.fileMissing": "ფაილი აკლია",
 	"mediafiles.filter.upcoming": "მალე",
 	"mediafiles.filter.better": "უკეთესი ასლი",

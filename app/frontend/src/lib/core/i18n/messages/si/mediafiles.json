@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "ඊළඟ නිකුතුව",
 	"mediafiles.filter.all": "සියල්ල",
 	"mediafiles.filter.missing": "නැති ඒවා",
+	"mediafiles.filter.gaps": "අතුරුදහන් කථාංග ඇත",
 	"mediafiles.filter.fileMissing": "ගොනුව නැත",
 	"mediafiles.filter.upcoming": "ළඟදීම",
 	"mediafiles.filter.better": "වඩා හොඳ පිටපතක්",

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Kutolewa kunakofuata",
 	"mediafiles.filter.all": "Zote",
 	"mediafiles.filter.missing": "Hazipo",
+	"mediafiles.filter.gaps": "Ina vipindi vinavyokosekana",
 	"mediafiles.filter.fileMissing": "Faili haipo",
 	"mediafiles.filter.upcoming": "Zinakuja",
 	"mediafiles.filter.better": "Nakala bora",

@@ -132,7 +132,7 @@ describe('filter counts', () => {
 	const ctx: FilterContext = { askers: (t) => (t.id === 1 ? [5] : t.id === 3 ? [5, 6] : []), me: 6, seriesOf: (t) => (t.id === 4 ? 40 : undefined) };
 	it('counts every choice', () => {
 		const c = filterCounts(ts, noFilter, ctx);
-		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
+		expect(c.status).toEqual({ all: 4, missing: 2, gaps: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
 		expect(c.kept).toEqual({ any: 4, on: 3, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 2, 6: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({ 40: 1 });
@@ -142,7 +142,7 @@ describe('filter counts', () => {
 		expect(c.kept).toEqual({ any: 2, on: 1, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({});
-		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
+		expect(c.status).toEqual({ all: 4, missing: 2, gaps: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
 	});
 	it('counts each group under the other choices already made', () => {
 		const f = { ...noFilter, kept: 'on' as const };

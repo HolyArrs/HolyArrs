@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Bản phát hành tiếp theo",
 	"mediafiles.filter.all": "Tất cả",
 	"mediafiles.filter.missing": "Thiếu",
+	"mediafiles.filter.gaps": "Còn thiếu tập",
 	"mediafiles.filter.fileMissing": "Thiếu tệp",
 	"mediafiles.filter.upcoming": "Sắp tới",
 	"mediafiles.filter.better": "Bản sao tốt hơn",

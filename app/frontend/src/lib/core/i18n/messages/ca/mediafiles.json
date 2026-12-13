@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Proper llançament",
 	"mediafiles.filter.all": "Tots",
 	"mediafiles.filter.missing": "Falten",
+	"mediafiles.filter.gaps": "Té episodis que falten",
 	"mediafiles.filter.fileMissing": "Falta el fitxer",
 	"mediafiles.filter.upcoming": "Properament",
 	"mediafiles.filter.better": "Còpia millor",

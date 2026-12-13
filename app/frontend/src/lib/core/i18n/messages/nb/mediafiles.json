@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Neste utgivelse",
 	"mediafiles.filter.all": "Alle",
 	"mediafiles.filter.missing": "Mangler",
+	"mediafiles.filter.gaps": "Mangler episoder",
 	"mediafiles.filter.fileMissing": "Filen mangler",
 	"mediafiles.filter.upcoming": "Kommer",
 	"mediafiles.filter.better": "Bedre kopi",

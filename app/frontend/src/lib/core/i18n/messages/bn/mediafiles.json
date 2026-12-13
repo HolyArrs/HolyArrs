@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "পরের রিলিজ",
 	"mediafiles.filter.all": "সব",
 	"mediafiles.filter.missing": "নেই",
+	"mediafiles.filter.gaps": "অনুপস্থিত পর্ব আছে",
 	"mediafiles.filter.fileMissing": "ফাইল নেই",
 	"mediafiles.filter.upcoming": "আসছে",
 	"mediafiles.filter.better": "ভালো কপি",

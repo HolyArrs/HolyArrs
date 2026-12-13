@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "अगली रिलीज़",
 	"mediafiles.filter.all": "सभी",
 	"mediafiles.filter.missing": "गायब",
+	"mediafiles.filter.gaps": "एपिसोड गायब हैं",
 	"mediafiles.filter.fileMissing": "फ़ाइल गायब",
 	"mediafiles.filter.upcoming": "आने वाले",
 	"mediafiles.filter.better": "बेहतर कॉपी",

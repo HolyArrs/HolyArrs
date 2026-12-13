@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Nākamais izlaidums",
 	"mediafiles.filter.all": "Visi",
 	"mediafiles.filter.missing": "Trūkst",
+	"mediafiles.filter.gaps": "Trūkst epizožu",
 	"mediafiles.filter.fileMissing": "Trūkst faila",
 	"mediafiles.filter.upcoming": "Drīzumā",
 	"mediafiles.filter.better": "Labāka kopija",

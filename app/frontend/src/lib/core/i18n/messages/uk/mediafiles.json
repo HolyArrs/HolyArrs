@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Наступний реліз",
 	"mediafiles.filter.all": "Усі",
 	"mediafiles.filter.missing": "Бракує",
+	"mediafiles.filter.gaps": "З відсутніми серіями",
 	"mediafiles.filter.fileMissing": "Файл відсутній",
 	"mediafiles.filter.upcoming": "Незабаром",
 	"mediafiles.filter.better": "Краща копія",

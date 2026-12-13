@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "下次發行",
 	"mediafiles.filter.all": "全部",
 	"mediafiles.filter.missing": "缺少",
+	"mediafiles.filter.gaps": "有缺少的集數",
 	"mediafiles.filter.fileMissing": "檔案缺少",
 	"mediafiles.filter.upcoming": "即將推出",
 	"mediafiles.filter.better": "更好的副本",

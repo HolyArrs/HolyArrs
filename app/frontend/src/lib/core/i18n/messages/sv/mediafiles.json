@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Nästa release",
 	"mediafiles.filter.all": "Alla",
 	"mediafiles.filter.missing": "Saknas",
+	"mediafiles.filter.gaps": "Avsnitt saknas",
 	"mediafiles.filter.fileMissing": "Filen saknas",
 	"mediafiles.filter.upcoming": "Kommande",
 	"mediafiles.filter.better": "Bättre kopia",

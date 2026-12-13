@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Kitas leidimas",
 	"mediafiles.filter.all": "Visi",
 	"mediafiles.filter.missing": "Trūksta",
+	"mediafiles.filter.gaps": "Trūksta serijų",
 	"mediafiles.filter.fileMissing": "Trūksta failo",
 	"mediafiles.filter.upcoming": "Netrukus",
 	"mediafiles.filter.better": "Geresnė kopija",

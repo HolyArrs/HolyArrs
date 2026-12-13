@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "الإصدار التالي",
 	"mediafiles.filter.all": "الكل",
 	"mediafiles.filter.missing": "ناقص",
+	"mediafiles.filter.gaps": "به حلقات مفقودة",
 	"mediafiles.filter.fileMissing": "الملف مفقود",
 	"mediafiles.filter.upcoming": "قادم",
 	"mediafiles.filter.better": "نسخة أفضل",

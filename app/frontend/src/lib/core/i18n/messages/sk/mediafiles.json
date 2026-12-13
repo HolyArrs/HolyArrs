@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Ďalšie vydanie",
 	"mediafiles.filter.all": "Všetky",
 	"mediafiles.filter.missing": "Chýbajúce",
+	"mediafiles.filter.gaps": "S chýbajúcimi epizódami",
 	"mediafiles.filter.fileMissing": "Chýba súbor",
 	"mediafiles.filter.upcoming": "Pripravované",
 	"mediafiles.filter.better": "Lepšia kópia",

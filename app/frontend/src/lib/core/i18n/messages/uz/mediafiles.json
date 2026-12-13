@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Keyingi reliz",
 	"mediafiles.filter.all": "Hammasi",
 	"mediafiles.filter.missing": "Yo'q",
+	"mediafiles.filter.gaps": "Yetishmayotgan qismlari bor",
 	"mediafiles.filter.fileMissing": "Fayl yo'q",
 	"mediafiles.filter.upcoming": "Tez orada",
 	"mediafiles.filter.better": "Yaxshiroq nusxa",

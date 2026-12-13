@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "ਅਗਲੀ ਰਿਲੀਜ਼",
 	"mediafiles.filter.all": "ਸਾਰੇ",
 	"mediafiles.filter.missing": "ਗੁੰਮ",
+	"mediafiles.filter.gaps": "ਗੁੰਮ ਐਪੀਸੋਡ ਹਨ",
 	"mediafiles.filter.fileMissing": "ਫ਼ਾਈਲ ਗੁੰਮ",
 	"mediafiles.filter.upcoming": "ਆਉਣ ਵਾਲੇ",
 	"mediafiles.filter.better": "ਬਿਹਤਰ ਕਾਪੀ",

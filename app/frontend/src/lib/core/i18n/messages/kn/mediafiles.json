@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "ಮುಂದಿನ ಬಿಡುಗಡೆ",
 	"mediafiles.filter.all": "ಎಲ್ಲಾ",
 	"mediafiles.filter.missing": "ಕಾಣೆ",
+	"mediafiles.filter.gaps": "ಕಾಣೆಯಾದ ಸಂಚಿಕೆಗಳಿವೆ",
 	"mediafiles.filter.fileMissing": "ಫೈಲ್ ಕಾಣೆ",
 	"mediafiles.filter.upcoming": "ಬರಲಿದೆ",
 	"mediafiles.filter.better": "ಉತ್ತಮ ಪ್ರತಿ",

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "بله خپرونه",
 	"mediafiles.filter.all": "ټول",
 	"mediafiles.filter.missing": "ورک",
+	"mediafiles.filter.gaps": "ورکې برخې لري",
 	"mediafiles.filter.fileMissing": "فایل ورکه ده",
 	"mediafiles.filter.upcoming": "راتلونکي",
 	"mediafiles.filter.better": "ښه کاپي",

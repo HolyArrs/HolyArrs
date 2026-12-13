@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Келесі шығарылым",
 	"mediafiles.filter.all": "Барлығы",
 	"mediafiles.filter.missing": "Жоқтар",
+	"mediafiles.filter.gaps": "Жетіспейтін бөлімдері бар",
 	"mediafiles.filter.fileMissing": "Файл жоқ",
 	"mediafiles.filter.upcoming": "Алда",
 	"mediafiles.filter.better": "Жақсырақ көшірме",

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Seuraava julkaisu",
 	"mediafiles.filter.all": "Kaikki",
 	"mediafiles.filter.missing": "Puuttuu",
+	"mediafiles.filter.gaps": "Jaksoja puuttuu",
 	"mediafiles.filter.fileMissing": "Tiedosto puuttuu",
 	"mediafiles.filter.upcoming": "Tulossa",
 	"mediafiles.filter.better": "Parempi kopio",

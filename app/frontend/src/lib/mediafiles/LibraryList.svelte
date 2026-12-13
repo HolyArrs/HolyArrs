@@ -299,7 +299,7 @@
 		missingOf[t.id] = 'loading';
 		try {
 			const r = await api.get<{ episodes: EpisodeView[] }>(`/titles/${t.id}/episodes`);
-			missingOf[t.id] = missingEpisodes(r.episodes);
+			missingOf[t.id] = r.episodes;
 		} catch {
 			missingOf[t.id] = 'error';
 		}
@@ -406,7 +406,9 @@
 								{@const ls = libraryState(t)}
 								{@const p = progressOf(t)}
 								{@const requester = requestedBy(t)}
-								{@const fold = filter.status === 'missing' && t.kind === 'show' && (t.show?.missing ?? 0) > 0}
+								{@const gaps = filter.status === 'gaps'}
+								{@const foldN = (gaps ? t.show?.gaps : t.show?.missing) ?? 0}
+								{@const fold = (gaps || filter.status === 'missing') && t.kind === 'show' && foldN > 0}
 								{@const ri = idx.rowById.get(t.id) ?? -1}
 								{@const wm = titleWatched(t, watchedNow.ix)}
 								<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
@@ -528,9 +530,10 @@
 										</div>
 									{/if}
 									{#if fold}
-										{@const eps = missingOf[t.id]}
+										{@const all = missingOf[t.id]}
+										{@const eps = Array.isArray(all) ? missingEpisodes(all, gaps) : all}
 										<div class="fold">
-											<Button variant="plain" size="sm" icon="chevronRight" class="fold-btn" aria-expanded={foldOpen === t.id} aria-controls="missing-{t.id}" onclick={() => toggleMissing(t)} data-testid="missing-fold">{tr(t.show?.missing === 1 ? 'mediafiles.list.missingEpOne' : 'mediafiles.list.missingEpMany', { n: t.show?.missing ?? 0 })}</Button>
+											<Button variant="plain" size="sm" icon="chevronRight" class="fold-btn" aria-expanded={foldOpen === t.id} aria-controls="missing-{t.id}" onclick={() => toggleMissing(t)} data-testid="missing-fold">{tr(foldN === 1 ? 'mediafiles.list.missingEpOne' : 'mediafiles.list.missingEpMany', { n: foldN })}</Button>
 											{#if foldOpen === t.id}
 												<div id="missing-{t.id}" class="fold-body" data-testid="missing-episodes" in:grow out:shrink>
 													{#if eps === 'loading' || eps === undefined}<Skeleton lines={2} />

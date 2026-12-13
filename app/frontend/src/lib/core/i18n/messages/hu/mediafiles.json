@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "Következő megjelenés",
 	"mediafiles.filter.all": "Mind",
 	"mediafiles.filter.missing": "Hiányzik",
+	"mediafiles.filter.gaps": "Hiányzó epizódokkal",
 	"mediafiles.filter.fileMissing": "Hiányzó fájl",
 	"mediafiles.filter.upcoming": "Hamarosan",
 	"mediafiles.filter.better": "Jobb másolat",

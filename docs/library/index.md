@@ -31,6 +31,12 @@ A movie or TV show opened from the Library starts on its **Library** tab, at the
 
 Change either in **Settings → My account → Preferences**: **Library titles open at** and **Other titles open at**, each **Overview** or **Library**. The choices are saved on your account across devices. A title that is not in your Library yet always opens on Overview. Music pages are unchanged. Returning to the Library keeps your filters.
 
+## Find shows with missing episodes
+
+Open **Sort & filter** and pick **Has missing episodes** under **Status**. It lists every show with an aired episode that has no file, whether or not it is kept up to date. Open the line under a show to see which episodes. Nothing is searched for or downloaded by picking it.
+
+**Missing** is narrower: it counts only episodes that are kept up to date.
+
 ## Filter by Library folder
 
 People who manage the Library can open **Sort & filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.

@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "తదుపరి విడుదల",
 	"mediafiles.filter.all": "అన్నీ",
 	"mediafiles.filter.missing": "లేవు",
+	"mediafiles.filter.gaps": "తప్పిపోయిన ఎపిసోడ్‌లు ఉన్నాయి",
 	"mediafiles.filter.fileMissing": "ఫైల్ లేదు",
 	"mediafiles.filter.upcoming": "రాబోయేవి",
 	"mediafiles.filter.better": "మెరుగైన కాపీ",

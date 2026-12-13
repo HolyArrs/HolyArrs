@@ -288,6 +288,7 @@
 	"mediafiles.sort.nextRelease": "ההוצאה הבאה",
 	"mediafiles.filter.all": "הכול",
 	"mediafiles.filter.missing": "חסרים",
+	"mediafiles.filter.gaps": "עם פרקים חסרים",
 	"mediafiles.filter.fileMissing": "הקובץ חסר",
 	"mediafiles.filter.upcoming": "בקרוב",
 	"mediafiles.filter.better": "עותק טוב יותר",
