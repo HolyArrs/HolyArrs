@@ -10,6 +10,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - Stalled and dead torrents can stay in your Downloader to keep seeding: turn off Remove stalled and dead torrents too, or tag one torrent holyarrs-keep so it is never given up on for stalling. ([#1867](https://github.com/HolyArrs/HolyArrs/issues/1867)) [@jcharette]
 - Traits brought from your old apps can be renamed, from the trait's menu or the API. Their tests and points in Pick rules stay, and a later import keeps your name. ([#1980](https://github.com/HolyArrs/HolyArrs/issues/1980)) [@lantura]
 ### Fixed
+- Subtitle scoring now counts a video file hash match, tells unknown details apart from mismatches, and weighs source, edition and frame rate over resolution and codecs, so well-timed subtitles are less often left under the Pass mark. ([#2020](https://github.com/HolyArrs/HolyArrs/issues/2020)) [@lantura]
 - A subtitle site at its limit no longer marks unsearched titles "none good enough"; they are searched again once the site is back. ([#2101](https://github.com/HolyArrs/HolyArrs/issues/2101)) [@michaelmassoni]
 - Saving a Version and refreshing a movie's details no longer wait for the Library rescan or other file work to finish. ([#1982](https://github.com/HolyArrs/HolyArrs/issues/1982)) [sittingmongoose]
 - With a language wanted and the original language turned off, a MULTI release is only downloaded when your indexer lists a wanted audio language, and those lists are read in more formats. ([#1789](https://github.com/HolyArrs/HolyArrs/issues/1789)) [@Krangh1337]

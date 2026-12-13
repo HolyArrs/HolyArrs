@@ -95,6 +95,8 @@ export interface ScorePart {
 	name: string;
 	points: number;
 	matched: boolean;
+	// Scores saved by older versions have no state.
+	state?: 'match' | 'mismatch' | 'unknown';
 }
 
 export interface SubtitleRow {
@@ -442,13 +444,16 @@ export function accountMissing(k: SiteKind, f: SiteForm, hasAccount: boolean): s
 }
 
 export function scoreLines(parts: ScorePart[]): { text: string; matched: boolean }[] {
-	const out = parts.map((p) => ({
-		text: p.matched ? t('subtitles.score.matches', { points: p.points, part: partWords[p.name] ?? p.name }) : t('subtitles.score.noMatch', { part: partWords[p.name] ?? p.name }),
-		matched: p.matched
-	}));
+	const line = (p: ScorePart) => {
+		if (p.name === 'hash') return t('subtitles.score.hash');
+		const part = partWords[p.name] ?? p.name;
+		if (p.matched) return t('subtitles.score.matches', { points: p.points, part });
+		if (p.state !== 'unknown') return t('subtitles.score.noMatch', { part });
+		return p.points ? t('subtitles.score.unknownPoints', { points: p.points, part }) : t('subtitles.score.unknown', { part });
+	};
+	const out = parts.map((p) => ({ text: line(p), matched: p.matched }));
 	return out.sort((a, b) => Number(b.matched) - Number(a.matched));
 }
-
 export function passes(score: number, passMark: number): boolean {
 	return score >= passMark;
 }
