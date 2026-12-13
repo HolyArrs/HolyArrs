@@ -82,12 +82,6 @@ Pick the selected resolution again, remove its chip or select **Clear filters** 
 
 The Out column shows the digital date on its own once it has passed, and **Home release** in front of it while it is still ahead. A movie with no digital date shows its cinema date instead, **Cinemas** in front of a date still to come and **In cinemas** once it has opened. With no cinema date either, the column shows the physical date, or **Not known**.
 
-## A large Library opens titles slowly
-
-**Symptom.** Opening a title from a long Library list takes seconds, mostly in Safari.
-**Cause.** The fade between pages captures the whole list first.
-**Fix.** In **Settings > This app**, under **More options**, turn on **Skip the fade on long pages**. It is on unless someone turned it off. Long pages then change without the fade; other pages keep it.
-
 ## Related
 
 - [Downloaders](../downloads/downloaders.md)

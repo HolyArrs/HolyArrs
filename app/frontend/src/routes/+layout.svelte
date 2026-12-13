@@ -34,8 +34,8 @@
 	import { inbox, refreshInbox } from '#lib/core/inbox.svelte.ts';
 	import { partsNow, refreshParts, offPartName } from '#lib/mediafiles/index.ts';
 	import { settingsNow, refreshSettingsStatus, needsAttention, dotReasons, DotList, alertFixes, alertItems, bellBadge, bellUrgent } from '#lib/alerts/index.ts';
-	import { navigateWithTransition, pageTall } from '#lib/core/motion.ts';
-	import { loadUISettings, skipLongFade } from '#lib/core/trailer/autoplay.svelte.ts';
+	import { navigateWithTransition } from '#lib/core/motion.ts';
+	import { loadUISettings } from '#lib/core/trailer/autoplay.svelte.ts';
 	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, arrived, leaving } from '#lib/discover/index.ts';
 	import { forgetMusicPrefetch, installMusicPrefetch, prefetchMusicOnScreen, installArtistVideoPrefetch } from '#lib/music/index.ts';
 	import { installHeroPrefetch } from '#lib/metadata/index.ts';
@@ -279,9 +279,7 @@
 	$effect(() => {
 		if (session.s.state === 'signed_in') void loadUISettings();
 	});
-	onNavigate((navigation) =>
-		theater.landing || intoSearch(navigation) || fromLogin(navigation) ? undefined : navigateWithTransition(navigation, undefined, skipLongFade() && pageTall())
-	);
+	onNavigate((navigation) => (theater.landing || intoSearch(navigation) || fromLogin(navigation) ? undefined : navigateWithTransition(navigation)));
 	// The loading screen from app.html leaves once the session is known; slow page changes get a small one.
 	$effect(() => {
 		if (session.s.state !== 'unknown') void tick().then(loaderReady);

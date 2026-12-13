@@ -425,6 +425,11 @@
 ::view-transition-group(*) { animation-duration: var(--dur-page); animation-timing-function: var(--ease-out); }
 @keyframes vt-out { to { opacity: 0; } }
 @keyframes vt-in { from { opacity: 0; transform: translateY(var(--rise)); } }
+/* A page longer than three screens (motion.ts pageLong): Safari would capture all of <main>, so the screen-sized root fades instead. */
+html[data-vt-root] main { view-transition-name: none; }
+html[data-vt-root]::view-transition-old(root) { animation: vt-out var(--dur-fast) var(--ease-in) both; }
+html[data-vt-root]::view-transition-new(root) { animation: vt-fade var(--dur-page) var(--ease-out) both; }
+@keyframes vt-fade { from { opacity: 0; } }
 
 /* Shared motion helpers used by lib/motion.ts actions. */
 [data-reveal='wait'] { opacity: 0; transform: translateY(var(--rise)); }

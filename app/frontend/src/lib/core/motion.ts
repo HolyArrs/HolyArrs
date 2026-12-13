@@ -199,24 +199,36 @@ export function canViewTransition(doc: TransitionDoc | undefined = defaultDoc(),
 	return !reduce && !firefox && typeof doc?.startViewTransition === 'function';
 }
 
-// The browser captures the whole old page for the fade. On a page as long as
-// a large Library list that takes seconds in Safari, so with "Skip the fade
-// on long pages" on such a page changes without it.
-const tallPage = 10_000;
-export const pageTall = () => typeof document !== 'undefined' && document.documentElement.scrollHeight > tallPage;
+// Safari captures a named element whole for the fade, so the fade on <main> costs
+// time in step with the page's length: seconds on a large Library list. The
+// screen-sized root capture does not grow, so on a page longer than three screens
+// the fade moves to the root for that change; poster-to-title art still grows.
+export function pageLong(doc: { documentElement?: { scrollHeight: number } } | undefined = typeof document === 'undefined' ? undefined : document, screen = typeof innerHeight === 'number' ? innerHeight : 0): boolean {
+	return !!doc?.documentElement && screen > 0 && doc.documentElement.scrollHeight > screen * 3;
+}
+let rootFades = 0;
 
 // Skips same-page and settings tab moves, where a page-wide transition would feel wrong.
-export function navigateWithTransition(navigation: PageChange, doc: TransitionDoc | undefined = defaultDoc(), tall = false): Promise<void> | undefined {
-	if (!canViewTransition(doc) || tall) return;
+export function navigateWithTransition(navigation: PageChange, doc: TransitionDoc | undefined = defaultDoc(), long = pageLong()): Promise<void> | undefined {
+	if (!canViewTransition(doc)) return;
 	if (navigation.from && navigation.to && navigation.from.url.pathname === navigation.to.url.pathname) return;
 	const inSettings = (u?: { url: URL } | null) => !!u && /\/settings(?:\/|$)/.test(u.url.pathname);
 	if (inSettings(navigation.from) && inSettings(navigation.to)) return;
 	const start = doc!.startViewTransition!;
+	const root = long ? (doc as { documentElement?: HTMLElement }).documentElement : undefined;
+	const mine = ++rootFades;
+	if (root) root.dataset.vtRoot = '';
 	return new Promise((resolve) => {
-		start.call(doc, async () => {
+		const vt = start.call(doc, async () => {
 			resolve();
 			await navigation.complete;
-		});
+		}) as { finished?: Promise<unknown> } | undefined;
+		// A newer page change owns the mark once it has started.
+		const done = () => {
+			if (root && mine === rootFades) delete root.dataset.vtRoot;
+		};
+		if (vt?.finished) vt.finished.then(done, done);
+		else done();
 	});
 }
 
