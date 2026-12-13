@@ -5,7 +5,7 @@
 	import Skeleton from '#lib/ui/Skeleton.svelte';
 	import Isolated from '#lib/ui/Isolated.svelte';
 	import { ask } from '#lib/ui/ask.svelte.ts';
-	import { checkDisk, fixDisk, matches, removeTitles, type DiskReport } from './disk-check.ts';
+	import { atRisk, checkDisk, fixDisk, matches, type DiskFixed, type DiskReport } from './disk-check.ts';
 	import { message } from '../core/api.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
 	import { appLocale, ltr, t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -19,6 +19,8 @@
 	let picked = $state<number[]>([]);
 
 	const n = (v: number) => v.toLocaleString(appLocale());
+	// A dropped drive or share looks like deleted files: say so before any fix.
+	const mountWarning = (r: DiskReport) => (r.empty ? t('library.disk.emptyWarning') : r.mostly_gone ? t('library.disk.mostlyGoneWarning') : '');
 
 	async function load() {
 		error = '';
@@ -39,26 +41,34 @@
 		busy = true;
 		try {
 			await act();
-			await load();
 		} catch (e) {
 			toasts.push(message(e), 'fail');
 		} finally {
+			// Always show the disk as it is now: after a refusal too, since the folder may have changed.
+			await load();
 			busy = false;
 		}
+	}
+
+	// One toast per fix: what changed, then what was left alone and why.
+	function done_(title: string, d: DiskFixed) {
+		const kept = d.not_removed.filter(Boolean);
+		const body = [d.skipped ? t('library.disk.skipped', { n: n(d.skipped) }) : '', kept.length ? t('library.disk.notRemoved', { names: kept.join(', ') }) : ''].filter(Boolean).join(' ');
+		toasts.push(title, body ? 'warn' : 'ok', { body: body || undefined });
 	}
 
 	function markMissing() {
 		const r = report;
 		if (!r) return;
-		const warning = r.empty ? `${t('library.disk.emptyWarning')} ` : '';
+		const warning = mountWarning(r) ? `${mountWarning(r)} ` : '';
 		void run(
 			warning + t('library.disk.confirmMissing', { n: n(r.gone.length) }),
 			t('library.disk.markMissing'),
 			async () => {
-				const done = await fixDisk(folderId, { missing: r.gone.map((e) => e.file_id), folder_empty: r.empty });
-				toasts.push(t('library.disk.marked', { n: n(done.missing) }), 'ok');
+				const done = await fixDisk(folderId, { missing: r.gone.map((e) => e.file_id), mounted: atRisk(r) });
+				done_(t('library.disk.marked', { n: n(done.missing) }), done);
 			},
-			r.empty
+			atRisk(r)
 		);
 	}
 
@@ -67,7 +77,7 @@
 		if (!r) return;
 		void run(t('library.disk.confirmFound', { n: n(r.back.length) }), t('library.disk.markFound'), async () => {
 			const done = await fixDisk(folderId, { present: r.back.map((e) => e.file_id) });
-			toasts.push(t('library.disk.marked', { n: n(done.present) }), 'ok');
+			done_(t('library.disk.marked', { n: n(done.present) }), done);
 		});
 	}
 
@@ -75,14 +85,13 @@
 		const r = report;
 		if (!r || !picked.length) return;
 		const ids = [...picked];
-		const warning = r.empty ? `${t('library.disk.emptyWarning')} ` : '';
+		const warning = mountWarning(r) ? `${mountWarning(r)} ` : '';
 		void run(
 			warning + t('library.disk.confirmRemove', { n: n(ids.length) }),
 			t('library.disk.remove'),
 			async () => {
-				const done = await removeTitles(ids);
-				const left = [...done.protected, ...done.failed.map((f) => f.name ?? '')].filter(Boolean);
-				toasts.push(t('library.disk.removed', { n: n(done.applied) }), left.length ? 'warn' : 'ok', { body: left.length ? t('library.disk.notRemoved', { names: left.join(', ') }) : undefined });
+				const done = await fixDisk(folderId, { remove: ids, mounted: atRisk(r) });
+				done_(t('library.disk.removed', { n: n(done.removed) }), done);
 			},
 			true
 		);
@@ -92,15 +101,15 @@
 <Sheet bind:open title={t('library.disk.title')} description={t('library.disk.intro', { name })} size="lg" {onclose}>
 	<div class="disk" data-testid="disk-sheet">
 		{#if error}
-			<p class="tp-msg bad" role="alert">{error}</p>
+			<p class="notice bad" role="alert">{error}</p>
 		{:else if !report}
 			<Skeleton lines={4} />
 		{:else if report.reason}
-			<p class="tp-msg bad" role="alert" data-testid="disk-unreadable">{t('library.disk.unreadable')}</p>
+			<p class="notice bad" role="alert" data-testid="disk-unreadable">{t('library.disk.unreadable')}</p>
 		{:else}
-			{#if report.empty}<p class="tp-msg bad" role="alert" data-testid="disk-empty">{t('library.disk.emptyWarning')}</p>{/if}
+			{#if atRisk(report)}<p class="notice warn" role="alert" data-testid="disk-mount">{mountWarning(report)}</p>{/if}
 			<p class="small muted">{t('library.disk.checked', { n: n(report.checked) })}{#if report.unread} {t('library.disk.unread', { n: n(report.unread) })}{/if}</p>
-			{#if matches(report)}<p class="tp-note" data-testid="disk-ok">{t('library.disk.ok')}</p>{/if}
+			{#if matches(report)}<p class="notice" data-testid="disk-ok">{t('library.disk.ok')}</p>{/if}
 			{#each [{ key: 'gone', rows: report.gone, total: report.gone_total, head: t('library.disk.gone', { n: n(report.gone_total) }), label: t('library.disk.markMissing'), act: markMissing }, { key: 'back', rows: report.back, total: report.back_total, head: t('library.disk.back', { n: n(report.back_total) }), label: t('library.disk.markFound'), act: markFound }] as s (s.key)}
 				{#if s.total}
 					<section data-testid="disk-{s.key}">

@@ -833,7 +833,6 @@ flatrate
 folder
 folderName
 folderPath
-folder_empty
 folder_from
 folder_id
 folder_kept
@@ -1387,7 +1386,9 @@ more
 more_by
 more_versions
 most_replayed
+mostly_gone
 motion
+mounted
 move
 move_job_id
 move_mod
@@ -1520,6 +1521,7 @@ notFound
 not_media
 not_moved
 not_out_yet
+not_removed
 not_sent
 note
 notes

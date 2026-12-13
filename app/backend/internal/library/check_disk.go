@@ -6,7 +6,6 @@ import (
 	"io/fs"
 	"os"
 	"path/filepath"
-	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -38,36 +37,46 @@ type DiskReport struct {
 	Reason string `json:"reason,omitempty"`
 	// Empty: the folder holds nothing although files are known in it, as
 	// after a dropped mount.
-	Empty   bool        `json:"empty"`
-	Checked int         `json:"checked"`
-	Unread  int         `json:"unread"`
-	Gone    []DiskEntry `json:"gone"`
-	Back    []DiskEntry `json:"back"`
-	Titles  []DiskTitle `json:"titles"`
-	GoneN   int         `json:"gone_total"`
-	BackN   int         `json:"back_total"`
-	TitlesN int         `json:"titles_total"`
+	Empty bool `json:"empty"`
+	// MostlyGone: most known files are gone at once, as when a share drops
+	// but leaves something behind. A rescan marks none missing then.
+	MostlyGone bool        `json:"mostly_gone"`
+	Checked    int         `json:"checked"`
+	Unread     int         `json:"unread"`
+	Gone       []DiskEntry `json:"gone"`
+	Back       []DiskEntry `json:"back"`
+	Titles     []DiskTitle `json:"titles"`
+	GoneN      int         `json:"gone_total"`
+	BackN      int         `json:"back_total"`
+	TitlesN    int         `json:"titles_total"`
 	// NoFiles counts titles that use this folder and have no File record.
 	NoFiles int `json:"no_files"`
 }
 
-// DiskFix names the records to bring in line with the disk.
+// DiskFix names what to bring in line with the disk.
 type DiskFix struct {
 	Missing []int64 `json:"missing"`
 	Present []int64 `json:"present"`
-	// FolderEmpty says the owner saw the folder is empty and still wants it.
-	FolderEmpty bool `json:"folder_empty"`
+	// Remove are titles to take out of the Library, files left on disk.
+	Remove []int64 `json:"remove"`
+	// Mounted says the owner checked the drive or share is mounted; needed to
+	// mark files missing or remove titles in an empty or mostly gone folder.
+	Mounted bool `json:"mounted"`
 }
 
-// DiskFixed counts what a fix changed; Skipped records no longer fit.
+// DiskFixed counts what a fix changed. Skipped records and titles no longer
+// fit (back on disk, moved, changed); NotRemoved names titles kept whole.
 type DiskFixed struct {
-	Missing int `json:"missing"`
-	Present int `json:"present"`
-	Skipped int `json:"skipped"`
+	Missing    int      `json:"missing"`
+	Present    int      `json:"present"`
+	Removed    int      `json:"removed"`
+	Skipped    int      `json:"skipped"`
+	NotRemoved []string `json:"not_removed"`
 }
 
-// ErrFolderEmpty refuses to mark files missing in an empty folder unasked.
-var ErrFolderEmpty = errors.New("the folder is empty; check that the drive or share is mounted, then confirm")
+// ErrNotMounted refuses to mark files missing or remove titles in an empty or
+// mostly gone folder until the owner says the drive is mounted.
+var ErrNotMounted = errors.New("most files in this folder are gone at once; check that the drive or share is mounted, then confirm")
 
 type diskState int
 
@@ -77,15 +86,28 @@ const (
 	diskUnknown
 )
 
-func lookOnDisk(root, rel string) diskState {
+// lookOnDisk says whether a recorded file is there. A file renamed only in
+// letter case counts as there: a rescan points the record at it.
+func lookOnDisk(root, rel string, dirs map[string][]os.DirEntry) diskState {
+	if !filepath.IsLocal(filepath.FromSlash(rel)) {
+		return diskUnknown
+	}
 	_, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel)))
 	switch {
 	case err == nil:
 		return diskThere
-	case errors.Is(err, fs.ErrNotExist):
-		return diskGone
+	case !errors.Is(err, fs.ErrNotExist):
+		return diskUnknown
+	case caseMatch(root, rel, dirs) != "":
+		return diskThere
 	}
-	return diskUnknown
+	return diskGone
+}
+
+// mostlyGone is the rescan's dropped-mount rule: all of two or more known
+// files gone, or more than half of at least massGoneMin.
+func mostlyGone(gone, known int) bool {
+	return gone >= 2 && gone == known || gone >= massGoneMin && gone*2 > known
 }
 
 // CheckDisk compares a Library folder's File records with the disk. It only
@@ -112,9 +134,9 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 		r.Reason = "the folder is not there or cannot be read"
 		return r, nil
 	}
-	versions := map[int64]mediafiles.Title{}
+	titles := map[int64]mediafiles.Title{} // by Version
 	titleOf := func(versionID int64) (mediafiles.Title, error) {
-		if t, ok := versions[versionID]; ok {
+		if t, ok := titles[versionID]; ok {
 			return t, nil
 		}
 		var v mediafiles.Version
@@ -123,25 +145,32 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 			return t, err
 		}
 		err := database.Get(ctx, db, "titles", v.TitleID, &t)
-		versions[versionID] = t
+		titles[versionID] = t
 		return t, err
 	}
+	dirs := map[string][]os.DirEntry{}
 	var lost []int64 // titles with a file off disk here, in the order found
+	seen := map[int64]bool{}
+	present := 0 // files recorded present that could be looked at
 	for _, f := range files {
 		if err := ctx.Err(); err != nil {
 			return r, err
 		}
 		r.Checked++
-		at := lookOnDisk(lf.Path, f.RelativePath)
+		at := lookOnDisk(lf.Path, f.RelativePath, dirs)
 		if at == diskUnknown {
 			r.Unread++
 			continue
+		}
+		if f.State == "present" {
+			present++
 		}
 		t, err := titleOf(f.VersionID)
 		if err != nil {
 			return r, err
 		}
-		if at == diskGone && !slices.Contains(lost, t.ID) {
+		if at == diskGone && !seen[t.ID] {
+			seen[t.ID] = true
 			lost = append(lost, t.ID)
 		}
 		e := DiskEntry{FileID: f.ID, Title: t.Name, Path: f.RelativePath}
@@ -158,8 +187,9 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 			}
 		}
 	}
+	r.MostlyGone = !r.Empty && mostlyGone(r.GoneN, present)
 	for _, id := range lost {
-		t, n, err := s.titleOffDisk(ctx, id)
+		name, n, err := s.titleOffDisk(ctx, id, dirs)
 		if err != nil {
 			return r, err
 		}
@@ -168,7 +198,7 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 		}
 		r.TitlesN++
 		if len(r.Titles) < diskListMax {
-			r.Titles = append(r.Titles, DiskTitle{ID: id, Name: t, Files: n})
+			r.Titles = append(r.Titles, DiskTitle{ID: id, Name: name, Files: n})
 		}
 	}
 	return r, nil
@@ -176,7 +206,7 @@ func (s *Service) CheckDisk(ctx context.Context, folderID int64) (DiskReport, er
 
 // titleOffDisk gives a title's name and File record count when every one of
 // its files, in every Library folder, is certainly not on disk; 0 otherwise.
-func (s *Service) titleOffDisk(ctx context.Context, titleID int64) (string, int, error) {
+func (s *Service) titleOffDisk(ctx context.Context, titleID int64, dirs map[string][]os.DirEntry) (string, int, error) {
 	places, err := mediafiles.TitleFilePlaces(ctx, s.Store.Read(), titleID)
 	if err != nil || len(places) == 0 {
 		return "", 0, err
@@ -188,68 +218,120 @@ func (s *Service) titleOffDisk(ctx context.Context, titleID int64) (string, int,
 			ok = unreachable(p.Root, 0) == ""
 			readable[p.Root] = ok
 		}
-		if !ok || lookOnDisk(p.Root, p.Path) != diskGone {
+		if !ok || lookOnDisk(p.Root, p.Path, dirs) != diskGone {
 			return "", 0, nil
 		}
 	}
 	return places[0].Title, len(places), nil
 }
 
-// FixDisk marks the named files missing or present, as a rescan would, after
-// looking at each again. No file is touched and no record is deleted.
+// FixDisk brings the named records in line with the disk, after looking at
+// each again: files are marked missing or present as a rescan would, and
+// titles with no file left are removed from the Library. No file is touched.
 func (s *Service) FixDisk(ctx context.Context, folderID int64, fix DiskFix, by domain.Actor) (DiskFixed, error) {
-	var res DiskFixed
-	err := s.withRescanLocks(ctx, func() error {
-		db := s.Store.Read()
-		var lf mediafiles.LibraryFolder
-		if err := database.Get(ctx, db, "library_folders", folderID, &lf); err != nil {
-			return err
-		}
-		files, err := mediafiles.DiskFolderFiles(ctx, db, folderID)
-		if err != nil {
-			return err
-		}
-		why := unreachable(lf.Path, len(files))
-		if why == "the folder is empty" && len(fix.Missing) > 0 && !fix.FolderEmpty {
-			return ErrFolderEmpty
-		}
-		if why != "" && why != "the folder is empty" {
-			res.Skipped = len(fix.Missing) + len(fix.Present)
-			return nil
-		}
-		byID := map[int64]mediafiles.File{}
-		for _, f := range files {
-			byID[f.ID] = f
-		}
-		for _, id := range fix.Missing {
-			f, ok := byID[id]
-			if !ok || f.State != "present" || lookOnDisk(lf.Path, f.RelativePath) != diskGone {
-				res.Skipped++
-				continue
-			}
-			if err := s.setFileState(ctx, f, "missing", by); err != nil {
-				return err
-			}
-			res.Missing++
-			if err := s.unkeepDeleted(ctx, lf, f, by); err != nil {
-				return err
-			}
-			if err := s.lookAgainDeleted(ctx, lf, f, by); err != nil {
-				return err
+	res := DiskFixed{NotRemoved: []string{}}
+	db := s.Store.Read()
+	var lf mediafiles.LibraryFolder
+	if err := database.Get(ctx, db, "library_folders", folderID, &lf); err != nil {
+		return res, err
+	}
+	files, err := mediafiles.DiskFolderFiles(ctx, db, folderID)
+	if err != nil {
+		return res, err
+	}
+	why := unreachable(lf.Path, len(files))
+	if why != "" && why != "the folder is empty" {
+		res.Skipped = len(fix.Missing) + len(fix.Present) + len(fix.Remove)
+		return res, nil
+	}
+	// The dropped-mount guard is decided here, without the locks, so a share
+	// that hangs is never looked at while imports and renames wait.
+	dirs := map[string][]os.DirEntry{}
+	gone, present := 0, 0
+	byID := map[int64]mediafiles.File{}
+	for _, f := range files {
+		byID[f.ID] = f
+		if f.State == "present" {
+			present++
+			if lookOnDisk(lf.Path, f.RelativePath, dirs) == diskGone {
+				gone++
 			}
 		}
-		for _, id := range fix.Present {
-			f, ok := byID[id]
-			if !ok || f.State != "missing" || lookOnDisk(lf.Path, f.RelativePath) != diskThere {
-				res.Skipped++
-				continue
+	}
+	risky := why == "the folder is empty" || mostlyGone(gone, present)
+	if risky && len(fix.Missing)+len(fix.Remove) > 0 && !fix.Mounted {
+		return res, ErrNotMounted
+	}
+	err = s.withRescanLocks(ctx, func() error {
+		for _, c := range []struct {
+			ids      []int64
+			from, to string
+			want     diskState
+			n        *int
+		}{{fix.Missing, "present", "missing", diskGone, &res.Missing}, {fix.Present, "missing", "present", diskThere, &res.Present}} {
+			for _, id := range c.ids {
+				f, known := byID[id]
+				if !known {
+					res.Skipped++
+					continue
+				}
+				cur, ok, err := s.unchangedFile(ctx, f, lf.ID)
+				if err != nil {
+					return err
+				}
+				if !ok || cur.State != c.from || lookOnDisk(lf.Path, cur.RelativePath, dirs) != c.want {
+					res.Skipped++
+					continue
+				}
+				if err := s.setFileState(ctx, cur, c.to, by); err != nil {
+					return err
+				}
+				*c.n++
+				if c.to == "missing" {
+					if err := s.unkeepDeleted(ctx, lf, cur, by); err != nil {
+						return err
+					}
+					if err := s.lookAgainDeleted(ctx, lf, cur, by); err != nil {
+						return err
+					}
+				}
 			}
-			if err := s.setFileState(ctx, f, "present", by); err != nil {
-				return err
-			}
-			res.Present++
 		}
 		return nil
 	})
+	if err != nil || len(fix.Remove) == 0 {
+		return res, err
+	}
+	// Removal holds the file lock itself. Each title is looked at again: one
+	// whose file came back, or that left this folder, stays.
+	var keep []int64
+	for _, id := range uniqueIDs(fix.Remove) {
+		places, err := mediafiles.TitleFilePlaces(ctx, db, id)
+		if err != nil {
+			return res, err
+		}
+		here := false
+		for _, p := range places {
+			here = here || p.Root == lf.Path
+		}
+		_, n, err := s.titleOffDisk(ctx, id, map[string][]os.DirEntry{})
+		if err != nil {
+			return res, err
+		}
+		if !here || n == 0 {
+			res.Skipped++
+			continue
+		}
+		keep = append(keep, id)
+	}
+	if len(keep) == 0 {
+		return res, nil
+	}
+	out, err := s.RemoveMany(ctx, keep, RemoveChoice{}, true, by)
+	res.Removed = out.Applied
+	res.NotRemoved = append(res.NotRemoved, out.Protected...)
+	for _, f := range out.Failed {
+		res.NotRemoved = append(res.NotRemoved, f.Name)
+	}
 	return res, err
 }

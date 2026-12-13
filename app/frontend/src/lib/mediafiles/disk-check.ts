@@ -7,6 +7,7 @@ export type DiskReport = {
 	folder_id: number;
 	reason?: string;
 	empty: boolean;
+	mostly_gone: boolean;
 	checked: number;
 	unread: number;
 	gone: DiskEntry[];
@@ -17,15 +18,15 @@ export type DiskReport = {
 	titles_total: number;
 	no_files: number;
 };
-export type DiskFixed = { missing: number; present: number; skipped: number };
+export type DiskFixed = { missing: number; present: number; removed: number; skipped: number; not_removed: string[] };
 
 export const checkDisk = (folderId: number) => api.get<DiskReport>(`/library-folders/${folderId}/disk-check`);
 
-export const fixDisk = (folderId: number, fix: { missing?: number[]; present?: number[]; folder_empty?: boolean }) =>
-	api.post<DiskFixed>(`/library-folders/${folderId}/disk-check`, { missing: [], present: [], ...fix });
-
-// Removes titles from the Library only: no file is touched and none joins the Never-add list.
-export const removeTitles = (ids: number[]) =>
-	api.post<{ applied: number; protected: string[]; failed: { name?: string }[] }>('/titles/delete', { ids, delete_files: false, never_add: false, apply: true });
+// Every fix goes through the server, which looks at each file and title again; titles leave the Library only, no file is touched.
+export const fixDisk = (folderId: number, fix: { missing?: number[]; present?: number[]; remove?: number[]; mounted?: boolean }) =>
+	api.post<DiskFixed>(`/library-folders/${folderId}/disk-check`, { missing: [], present: [], remove: [], ...fix });
 
 export const matches = (r: DiskReport) => !r.reason && !r.gone_total && !r.back_total && !r.titles_total;
+
+// The folder may be a drive or share that is not mounted.
+export const atRisk = (r: DiskReport) => r.empty || r.mostly_gone;
