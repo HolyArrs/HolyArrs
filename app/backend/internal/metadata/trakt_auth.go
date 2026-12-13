@@ -44,8 +44,8 @@ var (
 	ErrTraktNoSignIn = errors.New("start the Trakt sign-in first")
 	// ErrTraktWantsSecret: an older Trakt app has a client secret and Trakt
 	// will not finish the sign-in without it.
-	ErrTraktWantsSecret = errors.New("Trakt wants this app's client secret; save it under Settings > Outside lists and sign in again")
-	ErrTraktSignedOut   = errors.New("Trakt ended the sign-in; sign in with Trakt again under Settings > Outside lists")
+	ErrTraktWantsSecret = errors.New("Trakt wants this app's client secret; save it under Settings › Lists & Tracking and sign in again")
+	ErrTraktSignedOut   = errors.New("Trakt ended the sign-in; sign in with Trakt again under Settings › Lists & Tracking")
 )
 
 // The answers of a sign-in check.

@@ -542,7 +542,7 @@ func (m *Mover) undoOne(ctx context.Context, x madeRow, by domain.Actor) (string
 			return del(" AND state = 'turned_down' AND NOT EXISTS (SELECT 1 FROM downloads WHERE release_id = releases.id)",
 				"it was downloaded or taken off the list since, so it stays")
 		case "outside_list":
-			return del(" AND enabled = 0", "you turned it on since, so it stays; remove it under Settings > Outside lists")
+			return del(" AND enabled = 0", "you turned it on since, so it stays; remove it under Settings › Lists & Tracking")
 		case "title":
 			if _, e := m.Library.Remove(ctx, x.row, library.RemoveChoice{}, true, by); e != nil && !errors.Is(e, database.ErrNotFound) && !errors.Is(e, library.ErrAlreadyRemoved) {
 				return ResFailed, e.Error()

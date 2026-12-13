@@ -276,7 +276,7 @@ func (a *SimklAuth) CheckSignIn(ctx context.Context, person int64) (string, erro
 }
 
 // ErrSimklRefusedApp: Simkl turned down the owner's client id.
-var ErrSimklRefusedApp = errors.New("Simkl turned down the Simkl app's client id; check it under Settings > Outside lists")
+var ErrSimklRefusedApp = errors.New("Simkl turned down the Simkl app's client id; check it under Settings › Lists & Tracking")
 
 // ErrSimklDown: Simkl did not answer the sign-in check properly.
 var ErrSimklDown = errors.New("Simkl is not answering right now; try again in a moment")

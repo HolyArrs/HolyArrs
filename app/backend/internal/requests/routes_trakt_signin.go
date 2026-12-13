@@ -102,7 +102,7 @@ func (h *OutsideListHandlers) endTraktSignIn(w http.ResponseWriter, r *http.Requ
 	webserver.WriteJSON(w, http.StatusOK, h.TraktAuth.Status(r.Context(), h.settingsPerson(r)))
 }
 
-// settingsPerson is whose sign-in Settings > Outside lists shows: the
+// settingsPerson is whose sign-in Settings › Lists & Tracking shows: the
 // owner's (an admin with the settings permission sees it too), else the
 // caller's.
 func (h *OutsideListHandlers) settingsPerson(r *http.Request) int64 {

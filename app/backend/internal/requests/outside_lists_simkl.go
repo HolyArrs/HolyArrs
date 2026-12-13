@@ -72,7 +72,7 @@ func simklID(v any) string {
 // list that did not change asks Simkl for nothing but the activities.
 func (s *OutsideLists) fetchSimkl(ctx context.Context, l domain.OutsideList) ([]entry, error) {
 	if s.SimklAuth == nil || s.SimklAuth.ClientID(ctx) == "" {
-		return nil, errors.New("add your Simkl app's client id under Settings > Outside lists first")
+		return nil, errors.New("add your Simkl app's client id under Settings › Lists & Tracking first")
 	}
 	if l.UpdatedBy.Kind != "user" || !s.SimklAuth.SignedIn(ctx, l.UpdatedBy.ID) {
 		return nil, ErrNoSimklSignIn

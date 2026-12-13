@@ -238,7 +238,7 @@ func (h *ReviewHandlers) metadataReviews(w http.ResponseWriter, r *http.Request)
 					h.Trakt.NotVIP(t.Token)
 				}
 			}
-			webserver.Fail(w, http.StatusBadGateway, "Trakt refused the key; the Trakt tab needs a Trakt VIP account signed in under Settings > Outside lists")
+			webserver.Fail(w, http.StatusBadGateway, "Trakt refused the key; the Trakt tab needs a Trakt VIP account signed in under Settings › Lists & Tracking")
 			return
 		default:
 			h.Fail(w, err)

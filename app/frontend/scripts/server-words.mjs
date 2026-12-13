@@ -77,10 +77,10 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// metadata Simkl sign-in errors (#1469): sent through simklFail as err.Error(), or kept as the sign-in's problem.
 	"add your Simkl app's client id first": 'metadata', 'start the Simkl sign-in first': 'metadata',
 	'Simkl ended the sign-in; sign in with Simkl again under My account': 'metadata',
-	"Simkl turned down the Simkl app's client id; check it under Settings > Outside lists": 'metadata',
+	"Simkl turned down the Simkl app's client id; check it under Settings › Lists & Tracking": 'metadata',
 	'Simkl is not answering right now; try again in a moment': 'metadata',
 	// metadata ErrTraktWantsSecret: sent through traktFail as err.Error(), so the scan cannot see it.
-	"Trakt wants this app's client secret; save it under Settings > Outside lists and sign in again": 'metadata',
+	"Trakt wants this app's client secret; save it under Settings › Lists & Tracking and sign in again": 'metadata',
 	// outbound.FakeIPMessage: a name that resolved to 198.18.x.x (Clash or Surge fake-IP mode).
 	'Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list.': 'metadata',
 	// A finished download removed by hand: the files it kept, and why a remove is refused (downloads remove_done.go).

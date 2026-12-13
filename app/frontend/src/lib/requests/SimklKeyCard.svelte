@@ -1,5 +1,5 @@
 <script lang="ts">
-	// Settings > Outside lists: the owner's Simkl app. Its client id
+	// Settings › Lists & Tracking: the owner's Simkl app. Its client id
 	// lets each person sign in with Simkl under My account.
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Field from '#lib/ui/Field.svelte';
