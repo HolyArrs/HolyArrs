@@ -80,6 +80,26 @@
     {
       "path": "apps/silo.svg",
       "name": "Silo icon"
+    },
+    {
+      "path": "apps/plex.svg",
+      "name": "Plex icon"
+    },
+    {
+      "path": "apps/trakt.svg",
+      "name": "Trakt icon"
+    },
+    {
+      "path": "apps/gotify.svg",
+      "name": "Gotify logo"
+    },
+    {
+      "path": "apps/pushover.svg",
+      "name": "Pushover logo"
+    },
+    {
+      "path": "apps/mdblist.png",
+      "name": "MDBList icon"
     }
   ]
 }

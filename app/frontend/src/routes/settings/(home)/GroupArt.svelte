@@ -1,13 +1,11 @@
 <script lang="ts">
 	// One Settings home card's picture: this Library's posters, releases coming down, the people on this install, the apps it links to, a rack with a heartbeat. Where the install has no posters yet, the card draws the same idea in line art: one line weight, one red detail. Everything is sized from the art box itself (container units), and hover moves only the whole box (the card does that), never a piece inside it.
-	import plex from 'simple-icons/icons/plex.svg?raw';
 	import jellyfin from 'simple-icons/icons/jellyfin.svg?raw';
 	import emby from 'simple-icons/icons/emby.svg?raw';
 	import discord from 'simple-icons/icons/discord.svg?raw';
 	import telegram from 'simple-icons/icons/telegram.svg?raw';
 	import ntfy from 'simple-icons/icons/ntfy.svg?raw';
 	import kodi from 'simple-icons/icons/kodi.svg?raw';
-	import trakt from 'simple-icons/icons/trakt.svg?raw';
 	import imdb from 'simple-icons/icons/imdb.svg?raw';
 	import tmdb from 'simple-icons/icons/themoviedatabase.svg?raw';
 	import { to } from '#lib/core/paths.ts';
@@ -33,10 +31,10 @@
 	}
 
 	const d = (svg: string) => / d="([^"]+)"/.exec(svg)?.[1] ?? '';
-	// Connected apps: every app HolyArrs links to, as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no icon in the app yet get a plain tile.
-	type AppLogo = { k: string; img?: string; path?: string; fill?: string; grad?: [string, string]; bg?: string; line?: string };
+	// Connected apps: every app HolyArrs links to, as its own full-colour icon, on a tilted wall sliding slowly upward (the Library card's angle). A strict grid, one rotation for the whole wall and none per tile, so every logo stays straight and crisp. Apps with no official icon (rTorrent, aria2) get a plain tile; `bleed` logos bring their own square and fill the tile.
+	type AppLogo = { k: string; img?: string; path?: string; fill?: string; grad?: [string, string]; bg?: string; line?: string; bleed?: boolean };
 	const APP_LOGOS: AppLogo[] = [
-		{ k: 'plex', path: d(plex), fill: '#EBAF00', bg: '#1f1f1f' },
+		{ k: 'plex', img: '/apps/plex.svg', bg: '#1f1f1f' },
 		{ k: 'jellyfin', path: d(jellyfin), grad: ['#AA5CC3', '#00A4DC'] },
 		{ k: 'emby', path: d(emby), fill: '#fff', bg: '#52B54B' },
 		{ k: 'kodi', path: d(kodi), fill: '#17B2E7' },
@@ -54,14 +52,14 @@
 		{ k: 'discord', path: d(discord), fill: '#fff', bg: '#5865F2' },
 		{ k: 'telegram', path: d(telegram), fill: '#26A5E4' },
 		{ k: 'ntfy', path: d(ntfy), fill: '#317F6F' },
-		{ k: 'gotify' },
-		{ k: 'pushover' },
+		{ k: 'gotify', img: '/apps/gotify.svg' },
+		{ k: 'pushover', img: '/apps/pushover.svg' },
 		{ k: 'email', line: 'M4 6h16v12H4zM4.5 6.5 12 13l7.5-6.5' },
 		{ k: 'webhook', line: 'M9 15.5a3.5 3.5 0 1 1-3-5.9M12 8.5a3.5 3.5 0 1 1 5.6 2.8M15 15.5h-6l3-6.5M18 15.5a3.5 3.5 0 1 1-3 3.4' },
-		{ k: 'trakt', path: d(trakt), fill: '#9F42C6' },
+		{ k: 'trakt', img: '/apps/trakt.svg', bleed: true },
 		{ k: 'imdb', path: d(imdb), fill: '#000', bg: '#F5C518' },
 		{ k: 'tmdb', path: d(tmdb), grad: ['#90CEA1', '#01B4E4'], bg: '#0D253F' },
-		{ k: 'mdblist' }
+		{ k: 'mdblist', img: '/apps/mdblist.png', bleed: true }
 	];
 	// 26 rows of six; 13 rows hold the 26 apps three times over, so sliding 13 rows loops with no seam.
 	const WALL = Array.from({ length: 26 * 6 }, (_, i) => APP_LOGOS[i % APP_LOGOS.length]);
@@ -181,7 +179,7 @@
 			<svg class="defs"><defs>{#each APP_LOGOS.filter((l) => l.grad) as l (l.k)}<linearGradient id="ga-{l.k}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color={l.grad?.[0]} /><stop offset="1" stop-color={l.grad?.[1]} /></linearGradient>{/each}</defs></svg>
 			<span class="wal"><span class="wl">
 				{#each WALL as l, i (i)}
-					<span class="t" class:full={l.bg} style="left: {30 + (i % 6) * 56}px; top: {30 + Math.floor(i / 6) * 56}px;{l.bg ? ` background: ${l.bg}` : ''}">
+					<span class="t" class:full={l.bg} class:bleed={l.bleed} style="left: {30 + (i % 6) * 56}px; top: {30 + Math.floor(i / 6) * 56}px;{l.bg ? ` background: ${l.bg}` : ''}">
 						{#if l.img}<img src={src(l)} alt="" decoding="async" />{:else if l.path}<svg viewBox="0 0 24 24"><path fill={l.grad ? `url(#ga-${l.k})` : l.fill} d={l.path} /></svg>{:else if l.line}<svg class="st" viewBox="0 0 24 24"><path d={l.line} /></svg>{/if}
 					</span>
 				{/each}
@@ -259,6 +257,8 @@
 	.apps .t { position: absolute; box-sizing: border-box; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 27%; background: var(--tile); border: 1px solid var(--tile-line); box-shadow: 0 1px 2px rgb(0 0 0 / 0.08), 0 10px 22px -12px rgb(0 0 0 / 0.45); color: var(--text); backface-visibility: hidden; }
 	.apps .t.full { border-color: rgb(255 255 255 / 0.1); }
 	.apps .t img { width: 64%; height: 64%; object-fit: contain; }
+	.apps .t.bleed { overflow: hidden; border-color: rgb(255 255 255 / 0.1); }
+	.apps .t.bleed img { width: 100%; height: 100%; }
 	.apps .t svg { width: 60%; height: 60%; }
 	.apps .t svg.st { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 	@keyframes a-wall { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -728px, 0); } }
