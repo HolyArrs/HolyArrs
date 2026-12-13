@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Дээр 4K чанар тохируулмагц санал болгоно",
 	"settings.requests.approvals": "Зөвшөөрөл",
 	"settings.requests.autoApprove": "Хүсэлтийг автоматаар зөвшөөрөх",
-	"settings.requests.autoApproveNote": "Унтраалттай = хүсэлтүүд нь таныг хүлээнэ. Plex үзэх жагсаалтын гарчгууд ижил унтраалгыг дагана.",
+	"settings.requests.autoApproveKinds": "Унтраалттай = тэдгээр хүсэлт таныг хүлээнэ. Хөгжим Кинонууд унтраалгыг дагана. Plex үзэх жагсаалтын гарчгууд ижил унтраалгуудыг дагана.",
 	"settings.requests.ownerTag": "Эзэмшигч",
 	"settings.requests.choiceAdd": "Чанар нэмэх",
 	"settings.requests.choiceNew": "Шинэ чанар",

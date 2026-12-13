@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ርዕሶችን መጠየቅ",
 	"settings.users.permAsk4k": "4K መጠየቅ",
-	"settings.users.permAuto": "ጥያቄዎች ሳይጠብቁ ይጸድቃሉ",
+	"settings.users.permAutoMovies": "የፊልም ጥያቄዎች ሳይጠብቁ ይጸድቃሉ",
+	"settings.users.permAutoShows": "የተከታታይ ጥያቄዎች ሳይጠብቁ ይጸድቃሉ",
 	"settings.users.permApprove": "ጥያቄዎችን ማጽደቅ ወይም አለመቀበል",
 	"settings.users.permLibrary": "ቤተ-መጻሕፍቱን ማስተዳደር",
 	"settings.users.permSettings": "ቅንብሮችን መቀየር",

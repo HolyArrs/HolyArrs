@@ -862,6 +862,7 @@ g
 gain
 gap
 gap_ms
+gaps
 gate
 gate_closed_slots
 gate_delay_days
@@ -1548,6 +1549,7 @@ owner
 owner_active
 owner_api_key
 owner_auto_approve
+owner_auto_approve_shows
 owner_hosts
 owner_id
 owner_limits
@@ -1956,11 +1958,13 @@ season_count
 season_folder_name
 season_folder_pattern
 season_folders
+season_have
 season_number
 season_numbers
 season_pack_prefer
 season_pack_upgrade
 season_title
+season_total
 season_words
 seasons
 seasons_added

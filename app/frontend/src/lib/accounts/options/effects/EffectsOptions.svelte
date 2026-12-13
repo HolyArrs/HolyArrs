@@ -1,5 +1,6 @@
 <script lang="ts">
 	// The theme editor's Effects page: a big live stage with the particle kinds beside it and every control below.
+	import { to } from '#lib/core/paths.ts';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import { mediaUrl } from '../../theme-custom.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -66,7 +67,7 @@
 		stepEnv(m.env, m.k, dt, t, CW, CH, Math.random);
 		for (let i = 0; i < m.ps.length; i++) if (!step(m.k, m.ps[i], dt, t, CW, CH, Math.random, m.env.wind)) m.ps[i] = spawn(m.k, CW, CH, Math.random, false, i, 1);
 		const sprite = (c: string) => (m.sprites.has(c) ? m.sprites.get(c)! : (m.sprites.set(c, makeSprite(c)), m.sprites.get(c)!));
-		draw(m.ctx, m.k, m.ps, m.cols, t, CW, CH, true, { layer: 'all', alpha: 1, dt, sprite, env: m.env, a: 1, dpr: 2, fish: m.k === 'aquarium' ? (tileFish ??= loadFishArt(DEFAULT_FISH)) : undefined });
+		draw(m.ctx, m.k, m.ps, m.cols, t, CW, CH, true, { layer: 'all', alpha: 1, dt, sprite, env: m.env, a: 1, dpr: 2, fish: m.k === 'aquarium' ? (tileFish ??= loadFishArt(to(DEFAULT_FISH))) : undefined });
 	}
 	function loop(now: number) {
 		const dt = Math.min(0.05, (now - last) / 1000) * spd;

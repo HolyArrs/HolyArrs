@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Код за споделување или JSON",
 	"accounts.theme.importGo": "Додај во Мои теми",
 	"accounts.theme.shareBody": "Испратете го кодот во разговор или преземете ја датотеката. Секој може да ја увезе.",
-	"accounts.theme.shareCode": "Код за споделување"
+	"accounts.theme.shareCode": "Код за споделување",
+	"accounts.calendarLink.title": "Врска за календарот",
+	"accounts.calendarLink.desc": "Гледајте го вашиот Календар во Google Calendar, Apple Calendar или Thunderbird. Секој што ја има врската може да го чита.",
+	"accounts.calendarLink.on": "Вашата врска е вклучена",
+	"accounts.calendarLink.off": "Сè уште нема врска",
+	"accounts.calendarLink.make": "Направи врска",
+	"accounts.calendarLink.again": "Направи нова врска",
+	"accounts.calendarLink.remove": "Отстрани ја врската",
+	"accounts.calendarLink.what": "Што прикажува",
+	"accounts.calendarLink.cinema": "🎟️ означува кино датум."
 }

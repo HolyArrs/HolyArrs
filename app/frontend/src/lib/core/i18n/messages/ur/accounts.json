@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "شیئر کوڈ یا JSON",
 	"accounts.theme.importGo": "میری تھیمز میں شامل کریں",
 	"accounts.theme.shareBody": "کوڈ کسی چیٹ میں بھیجیں یا فائل ڈاؤن لوڈ کریں۔ کوئی بھی اسے امپورٹ کر سکتا ہے۔",
-	"accounts.theme.shareCode": "شیئر کوڈ"
+	"accounts.theme.shareCode": "شیئر کوڈ",
+	"accounts.calendarLink.title": "کیلنڈر لنک",
+	"accounts.calendarLink.desc": "اپنا کیلنڈر Google Calendar، Apple Calendar یا Thunderbird میں دیکھیں۔ جس کے پاس لنک ہو وہ اسے پڑھ سکتا ہے۔",
+	"accounts.calendarLink.on": "آپ کا لنک آن ہے",
+	"accounts.calendarLink.off": "ابھی کوئی لنک نہیں",
+	"accounts.calendarLink.make": "لنک بنائیں",
+	"accounts.calendarLink.again": "نیا لنک بنائیں",
+	"accounts.calendarLink.remove": "لنک ہٹائیں",
+	"accounts.calendarLink.what": "یہ کیا دکھاتا ہے",
+	"accounts.calendarLink.cinema": "🎟️ سنیما کی تاریخ ظاہر کرتا ہے۔"
 }

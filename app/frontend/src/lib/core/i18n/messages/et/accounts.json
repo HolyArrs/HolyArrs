@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Jagamiskood või JSON",
 	"accounts.theme.importGo": "Lisa Minu teemadesse",
 	"accounts.theme.shareBody": "Saada kood vestluses või laadi fail alla. Igaüks saab selle importida.",
-	"accounts.theme.shareCode": "Jagamiskood"
+	"accounts.theme.shareCode": "Jagamiskood",
+	"accounts.calendarLink.title": "Kalendri link",
+	"accounts.calendarLink.desc": "Vaata oma kalendrit Google Calendaris, Apple Calendaris või Thunderbirdis. Igaüks, kellel on link, saab seda lugeda.",
+	"accounts.calendarLink.on": "Sinu link on sees",
+	"accounts.calendarLink.off": "Linki veel pole",
+	"accounts.calendarLink.make": "Loo link",
+	"accounts.calendarLink.again": "Loo uus link",
+	"accounts.calendarLink.remove": "Eemalda link",
+	"accounts.calendarLink.what": "Mida see näitab",
+	"accounts.calendarLink.cinema": "🎟️ tähistab kinokuupäeva."
 }

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Kode berbagi atau JSON",
 	"accounts.theme.importGo": "Tambahkan ke Tema saya",
 	"accounts.theme.shareBody": "Kirim kodenya lewat chat atau unduh filenya. Siapa pun bisa mengimpornya.",
-	"accounts.theme.shareCode": "Kode berbagi"
+	"accounts.theme.shareCode": "Kode berbagi",
+	"accounts.calendarLink.title": "Tautan kalender",
+	"accounts.calendarLink.desc": "Lihat Kalender Anda di Google Calendar, Apple Calendar, atau Thunderbird. Siapa pun yang punya tautan ini bisa membacanya.",
+	"accounts.calendarLink.on": "Tautan Anda aktif",
+	"accounts.calendarLink.off": "Belum ada tautan",
+	"accounts.calendarLink.make": "Buat tautan",
+	"accounts.calendarLink.again": "Buat tautan baru",
+	"accounts.calendarLink.remove": "Hapus tautan",
+	"accounts.calendarLink.what": "Yang ditampilkan",
+	"accounts.calendarLink.cinema": "🎟️ menandai tanggal bioskop."
 }

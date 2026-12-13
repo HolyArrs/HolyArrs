@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Traženje naslova",
 	"settings.users.permAsk4k": "Traženje 4K",
-	"settings.users.permAuto": "Zahtjevi odobreni bez čekanja",
+	"settings.users.permAutoMovies": "Zahtjevi za filmove odobreni bez čekanja",
+	"settings.users.permAutoShows": "Zahtjevi za serije odobreni bez čekanja",
 	"settings.users.permApprove": "Odobravanje ili odbijanje zahtjeva",
 	"settings.users.permLibrary": "Upravljanje bibliotekom",
 	"settings.users.permSettings": "Mijenjanje postavki",

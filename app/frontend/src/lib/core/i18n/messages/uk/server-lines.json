@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album має бути ідентифікатором альбому",
 	"server.shows.episode-must-be-an-episode-id": "episode має бути ідентифікатором серії",
 	"server.shows.from-must-be-a-date-like": "from має бути датою на кшталт 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind — це список через кому щонайбільше з 64 типів подій",
+	"server.shows.kind-is-a-comma-list-of": "kind — це список через кому щонайбільше з 128 типів подій",
 	"server.shows.no-such-episode": "такої серії немає",
 	"server.shows.no-such-episode-on-this-show": "у цього серіалу немає такої серії",
 	"server.shows.no-such-season": "такого сезону немає",

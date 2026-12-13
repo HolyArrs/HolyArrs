@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Запрошувати тайтли",
 	"settings.users.permAsk4k": "Запрошувати 4K",
-	"settings.users.permAuto": "Запити схвалюються без очікування",
+	"settings.users.permAutoMovies": "Запити на фільми схвалюються без очікування",
+	"settings.users.permAutoShows": "Запити на серіали схвалюються без очікування",
 	"settings.users.permApprove": "Схвалювати або відхиляти запити",
 	"settings.users.permLibrary": "Керувати бібліотекою",
 	"settings.users.permSettings": "Змінювати налаштування",

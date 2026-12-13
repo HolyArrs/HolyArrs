@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "공유 코드 또는 JSON",
 	"accounts.theme.importGo": "내 테마에 추가",
 	"accounts.theme.shareBody": "코드를 채팅으로 보내거나 파일을 다운로드하세요. 누구나 가져올 수 있습니다.",
-	"accounts.theme.shareCode": "공유 코드"
+	"accounts.theme.shareCode": "공유 코드",
+	"accounts.calendarLink.title": "캘린더 링크",
+	"accounts.calendarLink.desc": "Google 캘린더, Apple 캘린더 또는 Thunderbird에서 캘린더를 확인하세요. 링크를 가진 사람은 누구나 읽을 수 있습니다.",
+	"accounts.calendarLink.on": "링크가 켜져 있습니다",
+	"accounts.calendarLink.off": "아직 링크가 없습니다",
+	"accounts.calendarLink.make": "링크 만들기",
+	"accounts.calendarLink.again": "새 링크 만들기",
+	"accounts.calendarLink.remove": "링크 삭제",
+	"accounts.calendarLink.what": "표시할 내용",
+	"accounts.calendarLink.cinema": "🎟️ 표시는 극장 개봉일입니다."
 }

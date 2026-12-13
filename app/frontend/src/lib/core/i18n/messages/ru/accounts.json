@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Код темы или JSON",
 	"accounts.theme.importGo": "Добавить в «Мои темы»",
 	"accounts.theme.shareBody": "Отправьте код в чат или скачайте файл. Импортировать его может кто угодно.",
-	"accounts.theme.shareCode": "Код темы"
+	"accounts.theme.shareCode": "Код темы",
+	"accounts.calendarLink.title": "Ссылка на календарь",
+	"accounts.calendarLink.desc": "Смотрите свой календарь в Google Календаре, Календаре Apple или Thunderbird. Прочитать его может любой, у кого есть ссылка.",
+	"accounts.calendarLink.on": "Ваша ссылка включена",
+	"accounts.calendarLink.off": "Ссылки пока нет",
+	"accounts.calendarLink.make": "Создать ссылку",
+	"accounts.calendarLink.again": "Создать новую ссылку",
+	"accounts.calendarLink.remove": "Удалить ссылку",
+	"accounts.calendarLink.what": "Что показывать",
+	"accounts.calendarLink.cinema": "🎟️ отмечает дату выхода в кино."
 }

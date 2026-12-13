@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Тражи наслове",
 	"settings.users.permAsk4k": "Тражи 4K",
-	"settings.users.permAuto": "Захтеви се одобравају без чекања",
+	"settings.users.permAutoMovies": "Захтеви за филмове се одобравају без чекања",
+	"settings.users.permAutoShows": "Захтеви за серије се одобравају без чекања",
 	"settings.users.permApprove": "Одобрава или одбија захтеве",
 	"settings.users.permLibrary": "Води Библиотеку",
 	"settings.users.permSettings": "Мења подешавања",

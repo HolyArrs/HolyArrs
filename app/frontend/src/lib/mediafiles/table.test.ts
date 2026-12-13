@@ -132,7 +132,7 @@ describe('filter counts', () => {
 	const ctx: FilterContext = { askers: (t) => (t.id === 1 ? [5] : t.id === 3 ? [5, 6] : []), me: 6, seriesOf: (t) => (t.id === 4 ? 40 : undefined) };
 	it('counts every choice', () => {
 		const c = filterCounts(ts, noFilter, ctx);
-		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
+		expect(c.status).toEqual({ all: 4, missing: 2, gaps: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
 		expect(c.kept).toEqual({ any: 4, on: 3, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 2, 6: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({ 40: 1 });
@@ -142,7 +142,7 @@ describe('filter counts', () => {
 		expect(c.kept).toEqual({ any: 2, on: 1, off: 1, later: 1 });
 		expect(Object.fromEntries(c.askers)).toEqual({ 5: 1 });
 		expect(Object.fromEntries(c.series)).toEqual({});
-		expect(c.status).toEqual({ all: 4, missing: 2, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
+		expect(c.status).toEqual({ all: 4, missing: 2, gaps: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 2 });
 	});
 	it('counts each group under the other choices already made', () => {
 		const f = { ...noFilter, kept: 'on' as const };
@@ -351,6 +351,15 @@ describe('chosenColumns', () => {
 		const noStatus = on.filter((c) => c.id !== 'status');
 		expect(chosenColumns(noStatus, 'score')[0].id).toBe('score');
 	});
+	it('shows the picked release date as its own column while sorting by it, for movies only', () => {
+		for (const key of ['cinema', 'digital', 'physical'] as const) {
+			const ids = chosenColumns(columnsFor('movie'), key).map((c) => c.id);
+			expect(ids.slice(0, 2)).toEqual(['status', key]);
+			expect(ids.filter((id) => id === key)).toHaveLength(1);
+			expect(chosenColumns(columnsFor('show'), key)).toEqual(columnsFor('show').filter((c) => c.on));
+		}
+		expect(columnSort.physical).toBe('physical');
+	});
 	it('is only the columns that are on for any other sort, and for music', () => {
 		const cols = columnsFor('movie');
 		expect(chosenColumns(cols, 'name')).toEqual(cols.filter((c) => c.on));
@@ -367,6 +376,15 @@ describe('labels', () => {
 });
 
 describe('sortLabel', () => {
+	it('sorts movies by one release date, undated ones last either way', () => {
+		const ts = [movie(1, 'a', { digital_date: '2026-05-01', cinema_date: '2026-01-01' }), movie(2, 'b', { cinema_date: '2026-03-01' }), movie(3, 'c', { digital_date: '2026-02-01', physical_date: '2026-09-01' })];
+		expect(sortTitles(ts, 'digital', 'asc').map((t) => t.id)).toEqual([3, 1, 2]);
+		expect(sortTitles(ts, 'digital', 'desc').map((t) => t.id)).toEqual([1, 3, 2]);
+		expect(sortTitles(ts, 'cinema', 'desc').map((t) => t.id)).toEqual([2, 1, 3]);
+		expect(sortTitles(ts, 'physical', 'asc').map((t) => t.id)).toEqual([3, 1, 2]);
+		expect(sortsFor('movie')).toEqual(expect.arrayContaining(['cinema', 'digital', 'physical']));
+		expect(sortsFor('show')).not.toContain('digital');
+	});
 	it('names the Music next sort a release', () => {
 		expect(sortLabel('next', 'artist')).toBe('Next release');
 		expect(sortLabel('next', 'show')).toBe('Next episode');

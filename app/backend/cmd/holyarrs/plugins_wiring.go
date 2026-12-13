@@ -67,10 +67,16 @@ func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.L
 const defaultThemeListURL = "https://themes.holyarrs.com/"
 
 // newThemePacks keeps the theme packs in <config>/themes, checked with the
-// plugin list's pinned keys. Nothing is fetched until someone opens the
-// theme list or installs.
+// theme list's own pinned keys (lab builds add the lab key). Nothing is
+// fetched until someone opens the theme list or installs.
 func newThemePacks(c config, pe *plugins.Engine, au *accounts.Auth) *plugins.ThemePacks {
-	packs := &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Engine: pe}
+	keys := plugins.PinnedThemeKeys()
+	for _, k := range labPluginKeys() {
+		if b, err := base64.StdEncoding.DecodeString(k); err == nil && len(b) == ed25519.PublicKeySize {
+			keys = append(keys, ed25519.PublicKey(b))
+		}
+	}
+	packs := &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Keys: keys, Engine: pe}
 	au.SetThemePacks(packs.Themes)
 	return packs
 }

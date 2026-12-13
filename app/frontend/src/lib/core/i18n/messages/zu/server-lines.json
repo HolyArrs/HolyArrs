@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "i-album kumele ibe yi-id ye-albhamu",
 	"server.shows.episode-must-be-an-episode-id": "i-episode kumele ibe yi-id yesiqephu",
 	"server.shows.from-must-be-a-date-like": "from kumele kube usuku olufana no-2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "i-kind luhlu oluhlukaniswe ngokhefana lwezinhlobo zezehlakalo ezingu-64 ubuningi",
+	"server.shows.kind-is-a-comma-list-of": "i-kind luhlu oluhlukaniswe ngokhefana lwezinhlobo zezehlakalo ezingu-128 ubuningi",
 	"server.shows.no-such-episode": "asikho isiqephu esinjalo",
 	"server.shows.no-such-episode-on-this-show": "asikho isiqephu esinjalo kulolu hlelo",
 	"server.shows.no-such-season": "ayikho isizini enjalo",

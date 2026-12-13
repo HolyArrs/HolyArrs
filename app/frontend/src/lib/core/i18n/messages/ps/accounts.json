@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "د شریکولو کوډ یا JSON",
 	"accounts.theme.importGo": "زما تیمونو ته یې زیات کړئ",
 	"accounts.theme.shareBody": "کوډ په چټ کې ولېږئ یا فایل ښکته کړئ. هر څوک یې راوړلی شي.",
-	"accounts.theme.shareCode": "د شریکولو کوډ"
+	"accounts.theme.shareCode": "د شریکولو کوډ",
+	"accounts.calendarLink.title": "د کلیز لینک",
+	"accounts.calendarLink.desc": "خپل کلیز په Google Calendar، Apple Calendar یا Thunderbird کې وګورئ. هر څوک چې لینک ولري کولای شي ولولي.",
+	"accounts.calendarLink.on": "ستاسو لینک فعال دی",
+	"accounts.calendarLink.off": "لا تر اوسه لینک نشته",
+	"accounts.calendarLink.make": "لینک جوړ کړئ",
+	"accounts.calendarLink.again": "نوی لینک جوړ کړئ",
+	"accounts.calendarLink.remove": "لینک لرې کړئ",
+	"accounts.calendarLink.what": "څه ښيي",
+	"accounts.calendarLink.cinema": "🎟️ د سینما نېټه ښيي."
 }

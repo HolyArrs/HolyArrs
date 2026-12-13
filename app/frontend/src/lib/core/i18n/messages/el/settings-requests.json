@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Προσφέρεται μόλις οριστεί ποιότητα 4K παραπάνω",
 	"settings.requests.approvals": "Εγκρίσεις",
 	"settings.requests.autoApprove": "Αυτόματη έγκριση αιτημάτων",
-	"settings.requests.autoApproveNote": "Ανενεργό = τα αιτήματά τους σας περιμένουν. Οι τίτλοι της λίστας Plex ακολουθούν τον ίδιο διακόπτη.",
+	"settings.requests.autoApproveKinds": "Ανενεργό = αυτά τα αιτήματα σας περιμένουν. Η μουσική ακολουθεί το Ταινίες. Οι τίτλοι της λίστας Plex ακολουθούν τους ίδιους διακόπτες.",
 	"settings.requests.ownerTag": "Κάτοχος",
 	"settings.requests.choiceAdd": "Προσθήκη ποιότητας",
 	"settings.requests.choiceNew": "Νέα ποιότητα",

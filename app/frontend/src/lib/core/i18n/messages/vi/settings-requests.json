@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Sẽ có khi đã thiết lập chất lượng 4K ở trên",
 	"settings.requests.approvals": "Phê duyệt",
 	"settings.requests.autoApprove": "Tự động duyệt yêu cầu",
-	"settings.requests.autoApproveNote": "Tắt = yêu cầu của họ chờ bạn duyệt. Các tựa từ danh sách xem Plex theo cùng công tắc.",
+	"settings.requests.autoApproveKinds": "Tắt = các yêu cầu đó chờ bạn duyệt. Nhạc theo công tắc Phim. Các tựa từ danh sách xem Plex theo cùng các công tắc.",
 	"settings.requests.ownerTag": "Chủ sở hữu",
 	"settings.requests.choiceAdd": "Thêm chất lượng",
 	"settings.requests.choiceNew": "Chất lượng mới",

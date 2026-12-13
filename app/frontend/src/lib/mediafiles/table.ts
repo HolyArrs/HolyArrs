@@ -9,7 +9,7 @@ export type LibKind = 'movie' | 'show' | 'artist';
 
 export type ColumnId =
 	| 'status' | 'network' | 'rules' | 'next' | 'last' | 'seasons' | 'episodes' | 'added' | 'year' | 'size' | 'genres' | 'rating' | 'score' | 'path'
-	| 'release' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'showstate' | 'activity' | 'codec' | 'audio';
+	| 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'series' | 'albums' | 'tracks' | 'latest' | 'requested' | 'quality' | 'showstate' | 'activity' | 'codec' | 'audio';
 
 export interface Column {
 	id: ColumnId;
@@ -23,7 +23,7 @@ export interface Column {
 
 export type ColumnLayout = { id: ColumnId; on: boolean }[];
 
-export type SortKey = 'status' | 'name' | 'year' | 'added' | 'size' | 'next' | 'last' | 'progress' | 'release' | 'runtime' | 'network' | 'rules' | 'score';
+export type SortKey = 'status' | 'name' | 'year' | 'added' | 'size' | 'next' | 'last' | 'progress' | 'release' | 'cinema' | 'digital' | 'physical' | 'runtime' | 'network' | 'rules' | 'score';
 export type SortDir = 'asc' | 'desc';
 
 // later: added for later (#1527), not kept up to date and nothing in the Library yet.
@@ -88,7 +88,7 @@ export interface SavedFilter {
 
 // Each label reads its words when used, so it follows the language.
 export const sortLabels = {} as Record<SortKey, string>;
-for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'progress', 'release', 'runtime', 'network', 'rules', 'score'] as SortKey[]) {
+for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'progress', 'release', 'cinema', 'digital', 'physical', 'runtime', 'network', 'rules', 'score'] as SortKey[]) {
 	Object.defineProperty(sortLabels, k, { get: () => tr(`mediafiles.sort.${k}`), enumerable: true });
 }
 
@@ -96,8 +96,11 @@ for (const k of ['status', 'name', 'year', 'added', 'size', 'next', 'last', 'pro
 export const columnSort: Partial<Record<ColumnId, SortKey>> = {
 	status: 'status',
 	year: 'year', added: 'added', size: 'size', next: 'next', last: 'last', episodes: 'progress', tracks: 'progress',
-	release: 'release', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
+	release: 'release', cinema: 'cinema', digital: 'digital', physical: 'physical', runtime: 'runtime', network: 'network', rules: 'rules', latest: 'next', score: 'score'
 };
+
+// Sorts whose own column joins the view right after the status while they are picked.
+const sortShowsColumn: SortKey[] = ['score', 'cinema', 'digital', 'physical'];
 
 export const noFilter: FilterState = { status: 'all', kept: 'any', asker: 'anyone', series: 0, folder: 0, codec: '', resolution: 0, subs: false, watched: false, copies: false, length: false };
 
@@ -149,6 +152,9 @@ export function columnsFor(kind: LibKind): Column[] {
 		col('added', '104px', true, true),
 		col('year', '64px', true, true),
 		col('runtime', '84px', false, true),
+		col('cinema', '118px', false, true),
+		col('digital', '118px', false, true),
+		col('physical', '118px', false, true),
 		col('rating', '88px', false),
 		col('score', '84px', false, true),
 		col('series', '160px', false),
@@ -162,11 +168,11 @@ export function columnsFor(kind: LibKind): Column[] {
 	];
 }
 
-// The columns that are on; while sorting by score its column shows right after the status, for this view only.
+// The columns that are on; while sorting by score or a release date its column shows right after the status, for this view only.
 export function chosenColumns(cols: Column[], key: SortKey): Column[] {
-	const on = cols.filter((c) => c.on && !(key === 'score' && c.id === 'score'));
-	const score = key === 'score' && cols.find((c) => c.id === 'score');
-	if (score) on.splice(on[0]?.id === 'status' ? 1 : 0, 0, { ...score, on: true });
+	const joins = sortShowsColumn.includes(key) ? cols.find((c) => c.id === key) : undefined;
+	const on = cols.filter((c) => c.on && c !== joins);
+	if (joins) on.splice(on[0]?.id === 'status' ? 1 : 0, 0, { ...joins, on: true });
 	return on;
 }
 
@@ -235,7 +241,7 @@ export function sortLabel(k: SortKey, kind: LibKind | 'all'): string {
 export function sortsFor(kind: LibKind | 'all'): SortKey[] {
 	if (kind === 'show') return ['status', 'name', 'next', 'last', 'progress', 'added', 'year', 'score', 'size', 'network', 'rules'];
 	if (kind === 'artist') return ['status', 'name', 'progress', 'added', 'size', 'next'];
-	if (kind === 'movie') return ['status', 'name', 'year', 'score', 'release', 'added', 'size', 'runtime', 'rules'];
+	if (kind === 'movie') return ['status', 'name', 'year', 'score', 'release', 'cinema', 'digital', 'physical', 'added', 'size', 'runtime', 'rules'];
 	return ['name', 'year', 'score', 'added', 'size'];
 }
 
@@ -399,7 +405,7 @@ export function bulkSearchBody(kind: Kind, folder = 0): { kind?: LibKind; librar
 
 export function filterCounts(ts: TitleView[], f: FilterState, ctx: FilterContext): FilterCounts {
 	const out: FilterCounts = {
-		status: { all: 0, missing: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 0 },
+		status: { all: 0, missing: 0, gaps: 0, file_missing: 0, not_out_yet: 0, better: 0, have: 0 },
 		kept: { any: 0, on: 0, off: 0, later: 0 },
 		askers: new Map(),
 		series: new Map(),
@@ -516,6 +522,9 @@ function sortValue(t: TitleView, key: SortKey): number | string | null {
 		case 'next': return time(nextDate(t)) || null;
 		case 'last': return time(t.show?.last_air_date) || null;
 		case 'release': return time(releaseDate(t)) || null;
+		case 'cinema': return time(t.cinema_date) || null;
+		case 'digital': return time(t.digital_date) || null;
+		case 'physical': return time(t.physical_date) || null;
 		case 'runtime': return t.runtime_minutes || null;
 		case 'network': return t.show?.network?.toLocaleLowerCase() || null;
 		case 'rules': return t.pick_rules_name?.toLocaleLowerCase() || null;

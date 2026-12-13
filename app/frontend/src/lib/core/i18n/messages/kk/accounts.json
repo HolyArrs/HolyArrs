@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Бөлісу коды не JSON",
 	"accounts.theme.importGo": "Менің тақырыптарыма қосу",
 	"accounts.theme.shareBody": "Кодты чатта жіберіңіз немесе файлды жүктеп алыңыз. Оны кез келген адам импорттай алады.",
-	"accounts.theme.shareCode": "Бөлісу коды"
+	"accounts.theme.shareCode": "Бөлісу коды",
+	"accounts.calendarLink.title": "Күнтізбе сілтемесі",
+	"accounts.calendarLink.desc": "Күнтізбеңізді Google Calendar, Apple Calendar немесе Thunderbird қолданбасында көріңіз. Сілтемесі бар кез келген адам оны оқи алады.",
+	"accounts.calendarLink.on": "Сілтемеңіз қосулы",
+	"accounts.calendarLink.off": "Әзірге сілтеме жоқ",
+	"accounts.calendarLink.make": "Сілтеме жасау",
+	"accounts.calendarLink.again": "Жаңа сілтеме жасау",
+	"accounts.calendarLink.remove": "Сілтемені жою",
+	"accounts.calendarLink.what": "Не көрсетеді",
+	"accounts.calendarLink.cinema": "🎟️ кинотеатрдағы күнді білдіреді."
 }

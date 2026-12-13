@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album में एल्बम आईडी होनी चाहिए",
 	"server.shows.episode-must-be-an-episode-id": "episode में एपिसोड आईडी होनी चाहिए",
 	"server.shows.from-must-be-a-date-like": "from में तारीख़ होनी चाहिए, जैसे 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind में कॉमा से अलग की गई इवेंट kind की सूची डालें (ज़्यादा से ज़्यादा 64)",
+	"server.shows.kind-is-a-comma-list-of": "kind में कॉमा से अलग की गई इवेंट kind की सूची डालें (ज़्यादा से ज़्यादा 128)",
 	"server.shows.no-such-episode": "ऐसा कोई एपिसोड नहीं है",
 	"server.shows.no-such-episode-on-this-show": "इस शो पर ऐसा कोई एपिसोड नहीं है",
 	"server.shows.no-such-season": "ऐसा कोई सीज़न नहीं है",

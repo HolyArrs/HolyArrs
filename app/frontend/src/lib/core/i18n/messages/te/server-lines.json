@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album ఒక ఆల్బమ్ id అయి ఉండాలి",
 	"server.shows.episode-must-be-an-episode-id": "episode ఒక ఎపిసోడ్ id అయి ఉండాలి",
 	"server.shows.from-must-be-a-date-like": "from అనేది 2026-10-01 లాంటి తేదీ అయి ఉండాలి",
-	"server.shows.kind-is-a-comma-list-of": "kind అనేది గరిష్టంగా 64 Event రకాల కామా జాబితా",
+	"server.shows.kind-is-a-comma-list-of": "kind అనేది గరిష్టంగా 128 Event రకాల కామా జాబితా",
 	"server.shows.no-such-episode": "అలాంటి ఎపిసోడ్ లేదు",
 	"server.shows.no-such-episode-on-this-show": "ఈ షోలో అలాంటి ఎపిసోడ్ లేదు",
 	"server.shows.no-such-season": "అలాంటి సీజన్ లేదు",

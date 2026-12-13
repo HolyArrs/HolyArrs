@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album 必須是專輯 ID",
 	"server.shows.episode-must-be-an-episode-id": "episode 必須是單集 ID",
 	"server.shows.from-must-be-a-date-like": "from 必須是形如 2026-10-01 的日期",
-	"server.shows.kind-is-a-comma-list-of": "kind 是最多 64 個事件類型的逗號分隔清單",
+	"server.shows.kind-is-a-comma-list-of": "kind 是最多 128 個事件類型的逗號分隔清單",
 	"server.shows.no-such-episode": "沒有這一集",
 	"server.shows.no-such-episode-on-this-show": "這部影集沒有這一集",
 	"server.shows.no-such-season": "沒有這一季",

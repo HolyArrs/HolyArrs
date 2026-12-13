@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "ඉහත 4K ගුණාත්මකභාවයක් සැකසූ පසු ලබා දේ",
 	"settings.requests.approvals": "අනුමැතිය",
 	"settings.requests.autoApprove": "ඉල්ලීම් ස්වයංක්‍රීයව අනුමත කරන්න",
-	"settings.requests.autoApproveNote": "අක්‍රිය = ඔවුන්ගේ ඉල්ලීම් ඔබ වෙනුවෙන් රැඳී සිටී. Plex නැරඹුම් ලැයිස්තු මාතෘකාද එම ස්විචයම අනුගමනය කරයි.",
+	"settings.requests.autoApproveKinds": "අක්‍රිය = එම ඉල්ලීම් ඔබ වෙනුවෙන් රැඳී සිටී. සංගීතය චිත්‍රපට අනුගමනය කරයි. Plex නැරඹුම් ලැයිස්තු මාතෘකාද එම ස්විචයන්ම අනුගමනය කරයි.",
 	"settings.requests.ownerTag": "හිමිකරු",
 	"settings.requests.choiceAdd": "ගුණාත්මකභාවයක් එක් කරන්න",
 	"settings.requests.choiceNew": "නව ගුණාත්මකභාවය",

@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "το album πρέπει να είναι id άλμπουμ",
 	"server.shows.episode-must-be-an-episode-id": "το episode πρέπει να είναι id επεισοδίου",
 	"server.shows.from-must-be-a-date-like": "το from πρέπει να είναι ημερομηνία όπως 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "το kind είναι λίστα χωρισμένη με κόμμα με το πολύ 64 είδη συμβάντων",
+	"server.shows.kind-is-a-comma-list-of": "το kind είναι λίστα χωρισμένη με κόμμα με το πολύ 128 είδη συμβάντων",
 	"server.shows.no-such-episode": "δεν υπάρχει τέτοιο επεισόδιο",
 	"server.shows.no-such-episode-on-this-show": "δεν υπάρχει τέτοιο επεισόδιο σε αυτή τη σειρά",
 	"server.shows.no-such-season": "δεν υπάρχει τέτοια σεζόν",

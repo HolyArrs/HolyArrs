@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album は アルバム ID にしてください",
 	"server.shows.episode-must-be-an-episode-id": "episode はエピソード ID にしてください",
 	"server.shows.from-must-be-a-date-like": "from は 2026-10-01 のような日付にしてください",
-	"server.shows.kind-is-a-comma-list-of": "kind は、イベントの種類を最大 64 件、カンマ区切りで指定したものです",
+	"server.shows.kind-is-a-comma-list-of": "kind は、イベントの種類を最大 128 件、カンマ区切りで指定したものです",
 	"server.shows.no-such-episode": "そのようなエピソードはありません",
 	"server.shows.no-such-episode-on-this-show": "この番組に、そのようなエピソードはありません",
 	"server.shows.no-such-season": "そのようなシーズンはありません",

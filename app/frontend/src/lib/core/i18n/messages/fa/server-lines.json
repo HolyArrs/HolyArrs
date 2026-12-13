@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album باید شناسه آلبوم باشد",
 	"server.shows.episode-must-be-an-episode-id": "episode باید شناسه قسمت باشد",
 	"server.shows.from-must-be-a-date-like": "from باید تاریخی مثل 2026-10-01 باشد",
-	"server.shows.kind-is-a-comma-list-of": "kind فهرستی جداشده با ویرگول از حداکثر 64 نوع رویداد است",
+	"server.shows.kind-is-a-comma-list-of": "kind فهرستی جداشده با ویرگول از حداکثر 128 نوع رویداد است",
 	"server.shows.no-such-episode": "چنین قسمتی نیست",
 	"server.shows.no-such-episode-on-this-show": "چنین قسمتی برای این سریال نیست",
 	"server.shows.no-such-season": "چنین فصلی نیست",

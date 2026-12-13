@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "გაზიარების კოდი ან JSON",
 	"accounts.theme.importGo": "ჩემს თემებში დამატება",
 	"accounts.theme.shareBody": "გაგზავნეთ კოდი ჩატში ან ჩამოტვირთეთ ფაილი. ნებისმიერს შეუძლია მისი იმპორტი.",
-	"accounts.theme.shareCode": "გაზიარების კოდი"
+	"accounts.theme.shareCode": "გაზიარების კოდი",
+	"accounts.calendarLink.title": "კალენდრის ბმული",
+	"accounts.calendarLink.desc": "ნახეთ თქვენი კალენდარი Google Calendar-ში, Apple Calendar-ში ან Thunderbird-ში. ბმულის მქონე ნებისმიერს შეუძლია მისი წაკითხვა.",
+	"accounts.calendarLink.on": "თქვენი ბმული ჩართულია",
+	"accounts.calendarLink.off": "ბმული ჯერ არ არის",
+	"accounts.calendarLink.make": "ბმულის შექმნა",
+	"accounts.calendarLink.again": "ახალი ბმულის შექმნა",
+	"accounts.calendarLink.remove": "ბმულის წაშლა",
+	"accounts.calendarLink.what": "რას აჩვენებს",
+	"accounts.calendarLink.cinema": "🎟️ კინოთეატრის თარიღს აღნიშნავს."
 }

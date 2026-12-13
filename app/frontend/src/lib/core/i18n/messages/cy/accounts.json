@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Cod rhannu neu JSON",
 	"accounts.theme.importGo": "Ychwanegu at Fy themâu",
 	"accounts.theme.shareBody": "Anfonwch y cod mewn sgwrs neu lawrlwythwch y ffeil. Gall unrhyw un ei mewnforio.",
-	"accounts.theme.shareCode": "Cod rhannu"
+	"accounts.theme.shareCode": "Cod rhannu",
+	"accounts.calendarLink.title": "Dolen calendr",
+	"accounts.calendarLink.desc": "Gweler eich Calendr yn Google Calendar, Apple Calendar neu Thunderbird. Gall unrhyw un sydd â'r ddolen ei ddarllen.",
+	"accounts.calendarLink.on": "Mae eich dolen ymlaen",
+	"accounts.calendarLink.off": "Dim dolen eto",
+	"accounts.calendarLink.make": "Creu dolen",
+	"accounts.calendarLink.again": "Creu dolen newydd",
+	"accounts.calendarLink.remove": "Tynnu’r ddolen",
+	"accounts.calendarLink.what": "Beth mae’n ei ddangos",
+	"accounts.calendarLink.cinema": "Mae 🎟️ yn nodi dyddiad sinema."
 }

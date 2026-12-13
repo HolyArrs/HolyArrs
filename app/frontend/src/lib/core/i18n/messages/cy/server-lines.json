@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "rhaid i album fod yn id albwm",
 	"server.shows.episode-must-be-an-episode-id": "rhaid i episode fod yn id pennod",
 	"server.shows.from-must-be-a-date-like": "rhaid i from fod yn ddyddiad fel 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "mae kind yn rhestr gydag atalnodau o 64 math Digwyddiad ar y mwyaf",
+	"server.shows.kind-is-a-comma-list-of": "mae kind yn rhestr gydag atalnodau o 128 math Digwyddiad ar y mwyaf",
 	"server.shows.no-such-episode": "dim pennod o'r fath",
 	"server.shows.no-such-episode-on-this-show": "dim pennod o'r fath yn y sioe hon",
 	"server.shows.no-such-season": "dim cyfres o'r fath",

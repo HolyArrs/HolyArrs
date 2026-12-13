@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album альбом id-і болуы керек",
 	"server.shows.episode-must-be-an-episode-id": "episode эпизод id-і болуы керек",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 сияқты күн болуы керек",
-	"server.shows.kind-is-a-comma-list-of": "kind — ең көбі 64 Оқиға түрінің үтірмен бөлінген тізімі",
+	"server.shows.kind-is-a-comma-list-of": "kind — ең көбі 128 Оқиға түрінің үтірмен бөлінген тізімі",
 	"server.shows.no-such-episode": "мұндай эпизод жоқ",
 	"server.shows.no-such-episode-on-this-show": "бұл сериалда мұндай эпизод жоқ",
 	"server.shows.no-such-season": "мұндай маусым жоқ",

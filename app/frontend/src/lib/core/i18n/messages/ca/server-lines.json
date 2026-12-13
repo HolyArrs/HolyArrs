@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album ha de ser un ID d'àlbum",
 	"server.shows.episode-must-be-an-episode-id": "episode ha de ser un ID d'episodi",
 	"server.shows.from-must-be-a-date-like": "from ha de ser una data com 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind és una llista separada per comes de com a màxim 64 tipus d'Esdeveniment",
+	"server.shows.kind-is-a-comma-list-of": "kind és una llista separada per comes de com a màxim 128 tipus d'Esdeveniment",
 	"server.shows.no-such-episode": "aquest episodi no existeix",
 	"server.shows.no-such-episode-on-this-show": "aquest episodi no existeix en aquesta sèrie",
 	"server.shows.no-such-season": "aquesta temporada no existeix",

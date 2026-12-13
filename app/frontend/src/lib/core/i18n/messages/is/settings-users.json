@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Biðja um titla",
 	"settings.users.permAsk4k": "Biðja um 4K",
-	"settings.users.permAuto": "Beiðnir samþykktar án biðar",
+	"settings.users.permAutoMovies": "Kvikmyndabeiðnir samþykktar án biðar",
+	"settings.users.permAutoShows": "Þáttabeiðnir samþykktar án biðar",
 	"settings.users.permApprove": "Samþykkja eða hafna beiðnum",
 	"settings.users.permLibrary": "Stjórna safninu",
 	"settings.users.permSettings": "Breyta stillingum",

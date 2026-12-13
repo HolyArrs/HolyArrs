@@ -1,6 +1,7 @@
 // A theme file is data only: colours, a few numbers and choices from fixed lists. checkTheme cleans one the way the server does (internal/accounts/theme_file.go, same schema.json): unknown keys dropped, colours parsed, numbers clamped, and text nudged until it can be read.
 
 import schema from './themes/schema.json';
+import { to } from '#lib/core/paths.ts';
 
 export type Mode = 'light' | 'dark';
 export type Palette = Record<string, string>;
@@ -194,8 +195,8 @@ export function assetOK(p: string, kind: string): boolean {
 
 /** Where a theme's files are served: a built-in's in static/themes/<id>/, a theme pack's from the server (plugins/theme_packs.go AssetBase). */
 export function assetUrl(t: Pick<ThemeFile, 'id' | 'version'>, path: string): string {
-	if (BUILT_IN_IDS.includes(t.id)) return `/themes/${t.id}/${path}`;
-	return `/api/v1/public/theme-assets/${encodeURIComponent(t.id)}/${encodeURIComponent(t.version)}/assets/${path}`;
+	if (BUILT_IN_IDS.includes(t.id)) return to(`/themes/${t.id}/${path}`);
+	return to(`/api/v1/public/theme-assets/${encodeURIComponent(t.id)}/${encodeURIComponent(t.version)}/assets/${path}`);
 }
 
 /** A section value with the schema default filled in: the mode's override, then the theme's own, then the default. */

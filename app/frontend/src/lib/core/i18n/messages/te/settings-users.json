@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "టైటిల్‌లు అభ్యర్థించడం",
 	"settings.users.permAsk4k": "4K అభ్యర్థించడం",
-	"settings.users.permAuto": "వేచి ఉండకుండా అభ్యర్థనలు ఆమోదం",
+	"settings.users.permAutoMovies": "వేచి ఉండకుండా సినిమా అభ్యర్థనలు ఆమోదం",
+	"settings.users.permAutoShows": "వేచి ఉండకుండా సిరీస్ అభ్యర్థనలు ఆమోదం",
 	"settings.users.permApprove": "అభ్యర్థనలు ఆమోదించడం లేదా తిరస్కరించడం",
 	"settings.users.permLibrary": "లైబ్రరీ నడపడం",
 	"settings.users.permSettings": "సెట్టింగ్‌లు మార్చడం",

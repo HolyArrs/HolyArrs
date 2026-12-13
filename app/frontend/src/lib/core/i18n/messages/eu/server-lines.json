@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album balioak album-ID bat izan behar du",
 	"server.shows.episode-must-be-an-episode-id": "episode balioak atal-ID bat izan behar du",
 	"server.shows.from-must-be-a-date-like": "from balioak 2026-10-01 bezalako data izan behar du",
-	"server.shows.kind-is-a-comma-list-of": "kind balioa gehienez 64 gertaera-motaren komaz bereizitako zerrenda da",
+	"server.shows.kind-is-a-comma-list-of": "kind balioa gehienez 128 gertaera-motaren komaz bereizitako zerrenda da",
 	"server.shows.no-such-episode": "ez dago halako atalik",
 	"server.shows.no-such-episode-on-this-show": "ez dago halako atalik telesail honetan",
 	"server.shows.no-such-season": "ez dago halako denboraldirik",

@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album mesti id album",
 	"server.shows.episode-must-be-an-episode-id": "episode mesti id episod",
 	"server.shows.from-must-be-a-date-like": "from mesti tarikh seperti 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind ialah senarai dipisahkan koma bagi paling banyak 64 jenis Peristiwa",
+	"server.shows.kind-is-a-comma-list-of": "kind ialah senarai dipisahkan koma bagi paling banyak 128 jenis Peristiwa",
 	"server.shows.no-such-episode": "tiada episod sedemikian",
 	"server.shows.no-such-episode-on-this-show": "tiada episod sedemikian pada siri ini",
 	"server.shows.no-such-season": "tiada musim sedemikian",

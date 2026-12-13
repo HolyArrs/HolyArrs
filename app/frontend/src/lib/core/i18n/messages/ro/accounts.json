@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Cod de distribuire sau JSON",
 	"accounts.theme.importGo": "Adaugă la Temele mele",
 	"accounts.theme.shareBody": "Trimite codul într-un chat sau descarcă fișierul. Oricine îl poate importa.",
-	"accounts.theme.shareCode": "Cod de distribuire"
+	"accounts.theme.shareCode": "Cod de distribuire",
+	"accounts.calendarLink.title": "Link pentru calendar",
+	"accounts.calendarLink.desc": "Vezi Calendarul tău în Google Calendar, Apple Calendar sau Thunderbird. Oricine are linkul îl poate citi.",
+	"accounts.calendarLink.on": "Linkul tău este activ",
+	"accounts.calendarLink.off": "Încă nu există un link",
+	"accounts.calendarLink.make": "Creează link",
+	"accounts.calendarLink.again": "Creează un link nou",
+	"accounts.calendarLink.remove": "Elimină linkul",
+	"accounts.calendarLink.what": "Ce afișează",
+	"accounts.calendarLink.cinema": "🎟️ marchează o dată de cinema."
 }

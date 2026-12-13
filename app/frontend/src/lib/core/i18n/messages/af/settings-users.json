@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Versoek titels",
 	"settings.users.permAsk4k": "Versoek 4K",
-	"settings.users.permAuto": "Versoeke goedgekeur sonder om te wag",
+	"settings.users.permAutoMovies": "Fliekversoeke goedgekeur sonder om te wag",
+	"settings.users.permAutoShows": "Reeksversoeke goedgekeur sonder om te wag",
 	"settings.users.permApprove": "Keur versoeke goed of wys hulle af",
 	"settings.users.permLibrary": "Bestuur die Biblioteek",
 	"settings.users.permSettings": "Verander instellings",

@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ស្នើសុំចំណងជើង",
 	"settings.users.permAsk4k": "ស្នើសុំ 4K",
-	"settings.users.permAuto": "សំណើត្រូវបានអនុម័តដោយមិនចាំ",
+	"settings.users.permAutoMovies": "សំណើភាពយន្តត្រូវបានអនុម័តដោយមិនចាំ",
+	"settings.users.permAutoShows": "សំណើរឿងភាគត្រូវបានអនុម័តដោយមិនចាំ",
 	"settings.users.permApprove": "អនុម័ត ឬបដិសេធសំណើ",
 	"settings.users.permLibrary": "គ្រប់គ្រងបណ្ណាល័យ",
 	"settings.users.permSettings": "ផ្លាស់ប្តូរការកំណត់",

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "የማጋሪያ ኮድ ወይም JSON",
 	"accounts.theme.importGo": "ወደ የእኔ ገጽታዎች አክል",
 	"accounts.theme.shareBody": "ኮዱን በውይይት ይላኩ ወይም ፋይሉን ያውርዱ። ማንም ሊያስገባው ይችላል።",
-	"accounts.theme.shareCode": "የማጋሪያ ኮድ"
+	"accounts.theme.shareCode": "የማጋሪያ ኮድ",
+	"accounts.calendarLink.title": "የቀን መቁጠሪያ አገናኝ",
+	"accounts.calendarLink.desc": "የቀን መቁጠሪያዎን በGoogle Calendar፣ Apple Calendar ወይም Thunderbird ይመልከቱ። አገናኙ ያለው ማንኛውም ሰው ሊያነበው ይችላል።",
+	"accounts.calendarLink.on": "አገናኝዎ በርቷል",
+	"accounts.calendarLink.off": "እስካሁን አገናኝ የለም",
+	"accounts.calendarLink.make": "አገናኝ ፍጠር",
+	"accounts.calendarLink.again": "አዲስ አገናኝ ፍጠር",
+	"accounts.calendarLink.remove": "አገናኙን አስወግድ",
+	"accounts.calendarLink.what": "ምን ያሳያል",
+	"accounts.calendarLink.cinema": "🎟️ የሲኒማ ቀንን ያመለክታል።"
 }

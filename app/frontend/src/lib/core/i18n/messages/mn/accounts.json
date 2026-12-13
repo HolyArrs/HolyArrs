@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Хуваалцах код эсвэл JSON",
 	"accounts.theme.importGo": "Миний загварууд руу нэмэх",
 	"accounts.theme.shareBody": "Кодыг чатаар илгээх эсвэл файлыг татаж аваарай. Хэн ч импортлож болно.",
-	"accounts.theme.shareCode": "Хуваалцах код"
+	"accounts.theme.shareCode": "Хуваалцах код",
+	"accounts.calendarLink.title": "Хуанлийн холбоос",
+	"accounts.calendarLink.desc": "Хуанлиа Google Calendar, Apple Calendar эсвэл Thunderbird дээр үзээрэй. Холбоостой хэн ч үүнийг унших боломжтой.",
+	"accounts.calendarLink.on": "Таны холбоос идэвхтэй байна",
+	"accounts.calendarLink.off": "Холбоос хараахан алга",
+	"accounts.calendarLink.make": "Холбоос үүсгэх",
+	"accounts.calendarLink.again": "Шинэ холбоос үүсгэх",
+	"accounts.calendarLink.remove": "Холбоосыг устгах",
+	"accounts.calendarLink.what": "Юу харуулах",
+	"accounts.calendarLink.cinema": "🎟️ нь кино театрын огноог заана."
 }

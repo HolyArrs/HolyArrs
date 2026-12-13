@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "dapat album id ang album",
 	"server.shows.episode-must-be-an-episode-id": "dapat episode id ang episode",
 	"server.shows.from-must-be-a-date-like": "dapat petsang tulad ng 2026-10-01 ang from",
-	"server.shows.kind-is-a-comma-list-of": "ang kind ay listahang pinaghihiwalay ng kuwit ng hanggang 64 uri ng Event",
+	"server.shows.kind-is-a-comma-list-of": "ang kind ay listahang pinaghihiwalay ng kuwit ng hanggang 128 uri ng Event",
 	"server.shows.no-such-episode": "walang ganoong episode",
 	"server.shows.no-such-episode-on-this-show": "walang ganoong episode sa show na ito",
 	"server.shows.no-such-season": "walang ganoong season",

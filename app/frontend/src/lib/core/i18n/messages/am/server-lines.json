@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album የአልበም id መሆን አለበት",
 	"server.shows.episode-must-be-an-episode-id": "episode የክፍል id መሆን አለበት",
 	"server.shows.from-must-be-a-date-like": "from እንደ 2026-10-01 ያለ ቀን መሆን አለበት",
-	"server.shows.kind-is-a-comma-list-of": "kind ቢበዛ 64 የክስተት ዓይነቶች በኮማ የተለየ ዝርዝር ነው",
+	"server.shows.kind-is-a-comma-list-of": "kind ቢበዛ 128 የክስተት ዓይነቶች በኮማ የተለየ ዝርዝር ነው",
 	"server.shows.no-such-episode": "እንዲህ ያለ ክፍል የለም",
 	"server.shows.no-such-episode-on-this-show": "በዚህ ትርዒት ላይ እንዲህ ያለ ክፍል የለም",
 	"server.shows.no-such-season": "እንዲህ ያለ ምዕራፍ የለም",

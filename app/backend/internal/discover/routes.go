@@ -141,6 +141,7 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("GET /metrics", h.metrics)
 	m.HandleFunc("GET /api/v1/search", h.plainSearch)
 	m.HandleFunc("GET /api/v1/calendar", h.calendar)
+	m.HandleFunc("GET /api/v1/calendar.ics", h.calendarFeed)
 	m.HandleFunc("GET /api/v1/explore/head", h.exploreHead)
 	m.HandleFunc("GET /api/v1/explore/tail", h.exploreTail)
 	m.HandleFunc("POST /api/v1/explore/counts", h.exploreCounts)

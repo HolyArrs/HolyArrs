@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Ikhodi yokwabelana noma i-JSON",
 	"accounts.theme.importGo": "Engeza kumatimu ami",
 	"accounts.theme.shareBody": "Thumela ikhodi engxoxweni noma udawunilode ifayela. Noma ubani angayingenisa.",
-	"accounts.theme.shareCode": "Ikhodi yokwabelana"
+	"accounts.theme.shareCode": "Ikhodi yokwabelana",
+	"accounts.calendarLink.title": "Isixhumanisi sekhalenda",
+	"accounts.calendarLink.desc": "Bona Ikhalenda lakho ku-Google Calendar, Apple Calendar noma Thunderbird. Noma ubani onesixhumanisi angalifunda.",
+	"accounts.calendarLink.on": "Isixhumanisi sakho sivuliwe",
+	"accounts.calendarLink.off": "Asikho isixhumanisi okwamanje",
+	"accounts.calendarLink.make": "Dala isixhumanisi",
+	"accounts.calendarLink.again": "Dala isixhumanisi esisha",
+	"accounts.calendarLink.remove": "Susa isixhumanisi",
+	"accounts.calendarLink.what": "Esikubonisayo",
+	"accounts.calendarLink.cinema": "I-🎟️ imaka usuku lwasebhayisikobho."
 }

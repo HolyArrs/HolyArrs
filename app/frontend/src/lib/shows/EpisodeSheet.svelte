@@ -29,6 +29,7 @@
 		still?: string;
 		keep_up_to_date?: boolean;
 		outside_order?: boolean;
+		dropped?: boolean;
 		slots: { id: number; version_id?: number; state: string; state_label: string; reason?: string; file?: Record<string, any> | null; good_enough?: boolean; points?: number; good_enough_points?: number }[];
 	};
 

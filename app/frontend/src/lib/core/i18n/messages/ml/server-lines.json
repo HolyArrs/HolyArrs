@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album ഒരു ആൽബം id ആയിരിക്കണം",
 	"server.shows.episode-must-be-an-episode-id": "episode ഒരു എപ്പിസോഡ് id ആയിരിക്കണം",
 	"server.shows.from-must-be-a-date-like": "from 2026-10-01 പോലെ ഒരു തീയതി ആയിരിക്കണം",
-	"server.shows.kind-is-a-comma-list-of": "kind പരമാവധി 64 Event തരങ്ങളുടെ കോമ ലിസ്റ്റ് ആണ്",
+	"server.shows.kind-is-a-comma-list-of": "kind പരമാവധി 128 Event തരങ്ങളുടെ കോമ ലിസ്റ്റ് ആണ്",
 	"server.shows.no-such-episode": "ഈ എപ്പിസോഡ് നിലവിലില്ല",
 	"server.shows.no-such-episode-on-this-show": "ഈ ഷോയിൽ ഈ എപ്പിസോഡ് ഇല്ല",
 	"server.shows.no-such-season": "ഈ സീസൺ നിലവിലില്ല",

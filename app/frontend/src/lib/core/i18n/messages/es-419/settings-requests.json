@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Se ofrece cuando haya una calidad 4K configurada arriba",
 	"settings.requests.approvals": "Aprobaciones",
 	"settings.requests.autoApprove": "Aprobar solicitudes automáticamente",
-	"settings.requests.autoApproveNote": "Apagado = sus solicitudes te esperan. Los títulos de la lista de Plex siguen el mismo interruptor.",
+	"settings.requests.autoApproveKinds": "Apagado = esas solicitudes te esperan. La música sigue a Películas. Los títulos de la lista de Plex siguen los mismos interruptores.",
 	"settings.requests.ownerTag": "Propietario",
 	"settings.requests.choiceAdd": "Agregar una calidad",
 	"settings.requests.choiceNew": "Calidad nueva",

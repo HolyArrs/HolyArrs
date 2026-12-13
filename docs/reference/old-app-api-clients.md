@@ -133,6 +133,10 @@ The key's maker must be allowed to change settings and manage the Library, or Pr
 
 </details>
 
+## Download client lists
+
+Tools that look up the download clients in Sonarr and Radarr can read your Downloaders at `/sonarr/api/v3/downloadclient` and `/radarr/api/v3/downloadclient`. Each one shows its name, address, sign-in name, category and whether it is on. Passwords and keys show as `********`, so type them into the tool yourself. The list is read only, and Downloaders added by plugins are not in it.
+
 ## Unpackerr
 
 You don't need it. HolyArrs unpacks RAR sets itself during import, and imports only the files the download listed, so files Unpackerr unpacks beside them are never imported.

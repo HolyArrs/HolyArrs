@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album lazima iwe id ya albamu",
 	"server.shows.episode-must-be-an-episode-id": "episode lazima iwe id ya kipindi",
 	"server.shows.from-must-be-a-date-like": "from lazima iwe tarehe kama 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind ni orodha ya koma ya aina 64 za Matukio kwa zaidi",
+	"server.shows.kind-is-a-comma-list-of": "kind ni orodha ya koma ya aina 128 za Matukio kwa zaidi",
 	"server.shows.no-such-episode": "hakuna kipindi hicho",
 	"server.shows.no-such-episode-on-this-show": "hakuna kipindi hicho kwenye mfululizo huu",
 	"server.shows.no-such-season": "hakuna msimu huo",

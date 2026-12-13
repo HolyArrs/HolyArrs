@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "โค้ดแชร์หรือ JSON",
 	"accounts.theme.importGo": "เพิ่มไปที่ธีมของฉัน",
 	"accounts.theme.shareBody": "ส่งโค้ดในแชตหรือดาวน์โหลดไฟล์ ใครก็นำเข้าได้",
-	"accounts.theme.shareCode": "โค้ดแชร์"
+	"accounts.theme.shareCode": "โค้ดแชร์",
+	"accounts.calendarLink.title": "ลิงก์ปฏิทิน",
+	"accounts.calendarLink.desc": "ดูปฏิทินของคุณใน Google Calendar, Apple Calendar หรือ Thunderbird ทุกคนที่มีลิงก์นี้อ่านได้",
+	"accounts.calendarLink.on": "ลิงก์ของคุณเปิดใช้งานอยู่",
+	"accounts.calendarLink.off": "ยังไม่มีลิงก์",
+	"accounts.calendarLink.make": "สร้างลิงก์",
+	"accounts.calendarLink.again": "สร้างลิงก์ใหม่",
+	"accounts.calendarLink.remove": "ลบลิงก์",
+	"accounts.calendarLink.what": "สิ่งที่แสดง",
+	"accounts.calendarLink.cinema": "🎟️ หมายถึงวันฉายในโรงภาพยนตร์"
 }

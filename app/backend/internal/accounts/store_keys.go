@@ -3,6 +3,7 @@ package accounts
 import (
 	"context"
 	"database/sql"
+	"errors"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -121,4 +122,24 @@ func keyHashUsed(ctx context.Context, q conn, hash string) (bool, error) {
 func setKeyScope(ctx context.Context, q conn, id int64, scope, now, actor string) error {
 	_, err := q.ExecContext(ctx, "UPDATE api_keys SET scope = ?, updated_at = ?, updated_by = ? WHERE id = ?", scope, now, actor, id)
 	return err
+}
+
+// calendarKey is when the person's calendar link was made and last used;
+// created is "" when they have none.
+func calendarKey(ctx context.Context, q conn, userID int64) (created string, used sql.NullString, err error) {
+	err = q.QueryRowContext(ctx, "SELECT created_at, last_used_at FROM api_keys WHERE owner_user_id = ? AND label = ? AND scope = ? ORDER BY id DESC",
+		userID, calendarLinkLabel, calendarScopeJSON).Scan(&created, &used)
+	if errors.Is(err, sql.ErrNoRows) {
+		err = nil
+	}
+	return created, used, err
+}
+
+// deleteCalendarKeys removes the person's calendar link and says how many went.
+func deleteCalendarKeys(ctx context.Context, q conn, userID int64) (int64, error) {
+	res, err := q.ExecContext(ctx, "DELETE FROM api_keys WHERE owner_user_id = ? AND label = ? AND scope = ?", userID, calendarLinkLabel, calendarScopeJSON)
+	if err != nil {
+		return 0, err
+	}
+	return res.RowsAffected()
 }

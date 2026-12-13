@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album turi būti albumo id",
 	"server.shows.episode-must-be-an-episode-id": "episode turi būti epizodo id",
 	"server.shows.from-must-be-a-date-like": "from turi būti data, pvz., 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind yra kableliais atskirtas sąrašas iš ne daugiau kaip 64 Įvykių rūšių",
+	"server.shows.kind-is-a-comma-list-of": "kind yra kableliais atskirtas sąrašas iš ne daugiau kaip 128 Įvykių rūšių",
 	"server.shows.no-such-episode": "tokio epizodo nėra",
 	"server.shows.no-such-episode-on-this-show": "tokio epizodo šiame seriale nėra",
 	"server.shows.no-such-season": "tokio sezono nėra",

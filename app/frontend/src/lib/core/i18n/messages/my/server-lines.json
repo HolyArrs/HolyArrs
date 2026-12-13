@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album သည် album id ဖြစ်ရမည်",
 	"server.shows.episode-must-be-an-episode-id": "episode သည် episode id ဖြစ်ရမည်",
 	"server.shows.from-must-be-a-date-like": "from သည် 2026-10-01 ကဲ့သို့ ရက်စွဲ ဖြစ်ရမည်",
-	"server.shows.kind-is-a-comma-list-of": "kind သည် ကော်မာဖြင့် ခွဲထားသော Event အမျိုးအစား အများဆုံး 64 ခု",
+	"server.shows.kind-is-a-comma-list-of": "kind သည် ကော်မာဖြင့် ခွဲထားသော Event အမျိုးအစား အများဆုံး 128 ခု",
 	"server.shows.no-such-episode": "ထိုကဲ့သို့ အပိုင်း မရှိပါ",
 	"server.shows.no-such-episode-on-this-show": "ဤရှိုးတွင် ထိုကဲ့သို့ အပိုင်း မရှိပါ",
 	"server.shows.no-such-season": "ထိုကဲ့သို့ ရာသီ မရှိပါ",

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Ulashish kodi yoki JSON",
 	"accounts.theme.importGo": "Mening mavzularimga qo'shish",
 	"accounts.theme.shareBody": "Kodni chatda yuboring yoki faylni yuklab oling. Uni istalgan kishi import qila oladi.",
-	"accounts.theme.shareCode": "Ulashish kodi"
+	"accounts.theme.shareCode": "Ulashish kodi",
+	"accounts.calendarLink.title": "Taqvim havolasi",
+	"accounts.calendarLink.desc": "Taqvimingizni Google Calendar, Apple Calendar yoki Thunderbird’da ko‘ring. Havolasi bor har kim uni o‘qiy oladi.",
+	"accounts.calendarLink.on": "Havolangiz yoqilgan",
+	"accounts.calendarLink.off": "Hali havola yo‘q",
+	"accounts.calendarLink.make": "Havola yaratish",
+	"accounts.calendarLink.again": "Yangi havola yaratish",
+	"accounts.calendarLink.remove": "Havolani olib tashlash",
+	"accounts.calendarLink.what": "Nimani ko‘rsatadi",
+	"accounts.calendarLink.cinema": "🎟️ kinoteatr sanasini bildiradi."
 }

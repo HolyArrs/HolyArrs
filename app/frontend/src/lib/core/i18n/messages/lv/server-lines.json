@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album jābūt albuma id",
 	"server.shows.episode-must-be-an-episode-id": "episode jābūt epizodes id",
 	"server.shows.from-must-be-a-date-like": "from jābūt datumam, piemēram, 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind ir ar komatiem atdalīts saraksts ar ne vairāk kā 64 Notikumu veidiem",
+	"server.shows.kind-is-a-comma-list-of": "kind ir ar komatiem atdalīts saraksts ar ne vairāk kā 128 Notikumu veidiem",
 	"server.shows.no-such-episode": "šādas epizodes nav",
 	"server.shows.no-such-episode-on-this-show": "šādas epizodes šim seriālam nav",
 	"server.shows.no-such-season": "šādas sezonas nav",

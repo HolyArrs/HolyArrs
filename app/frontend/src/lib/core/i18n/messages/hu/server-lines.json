@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "az album albumazonosító legyen",
 	"server.shows.episode-must-be-an-episode-id": "az episode epizódazonosító legyen",
 	"server.shows.from-must-be-a-date-like": "a from olyan dátum legyen, mint 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "a kind legfeljebb 64 Esemény-fajta vesszős listája",
+	"server.shows.kind-is-a-comma-list-of": "a kind legfeljebb 128 Esemény-fajta vesszős listája",
 	"server.shows.no-such-episode": "nincs ilyen epizód",
 	"server.shows.no-such-episode-on-this-show": "ennek a sorozatnak nincs ilyen epizódja",
 	"server.shows.no-such-season": "nincs ilyen évad",

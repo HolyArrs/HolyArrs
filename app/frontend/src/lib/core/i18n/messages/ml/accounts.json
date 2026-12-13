@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "ഷെയർ കോഡ് അല്ലെങ്കിൽ JSON",
 	"accounts.theme.importGo": "എന്റെ തീമുകളിലേക്ക് ചേർക്കുക",
 	"accounts.theme.shareBody": "കോഡ് ചാറ്റിൽ അയയ്ക്കുക അല്ലെങ്കിൽ ഫയൽ ഡൗൺലോഡ് ചെയ്യുക. ആർക്കും ഇംപോർട്ട് ചെയ്യാം.",
-	"accounts.theme.shareCode": "ഷെയർ കോഡ്"
+	"accounts.theme.shareCode": "ഷെയർ കോഡ്",
+	"accounts.calendarLink.title": "കലണ്ടർ ലിങ്ക്",
+	"accounts.calendarLink.desc": "Google Calendar, Apple Calendar അല്ലെങ്കിൽ Thunderbird-ൽ നിങ്ങളുടെ കലണ്ടർ കാണുക. ലിങ്ക് ഉള്ള ആർക്കും ഇത് വായിക്കാം.",
+	"accounts.calendarLink.on": "നിങ്ങളുടെ ലിങ്ക് ഓണാണ്",
+	"accounts.calendarLink.off": "ഇതുവരെ ലിങ്ക് ഇല്ല",
+	"accounts.calendarLink.make": "ലിങ്ക് ഉണ്ടാക്കുക",
+	"accounts.calendarLink.again": "പുതിയ ലിങ്ക് ഉണ്ടാക്കുക",
+	"accounts.calendarLink.remove": "ലിങ്ക് നീക്കം ചെയ്യുക",
+	"accounts.calendarLink.what": "അതിൽ കാണിക്കുന്നത്",
+	"accounts.calendarLink.cinema": "🎟️ തിയേറ്റർ തീയതിയെ സൂചിപ്പിക്കുന്നു."
 }

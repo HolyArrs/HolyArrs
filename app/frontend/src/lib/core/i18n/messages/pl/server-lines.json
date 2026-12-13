@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album musi być identyfikatorem albumu",
 	"server.shows.episode-must-be-an-episode-id": "episode musi być identyfikatorem odcinka",
 	"server.shows.from-must-be-a-date-like": "from musi być datą, na przykład 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind to lista rozdzielona przecinkami zawierająca najwyżej 64 rodzaje zdarzeń",
+	"server.shows.kind-is-a-comma-list-of": "kind to lista rozdzielona przecinkami zawierająca najwyżej 128 rodzaje zdarzeń",
 	"server.shows.no-such-episode": "nie ma takiego odcinka",
 	"server.shows.no-such-episode-on-this-show": "nie ma takiego odcinka w tym serialu",
 	"server.shows.no-such-season": "nie ma takiego sezonu",

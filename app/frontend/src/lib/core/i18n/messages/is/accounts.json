@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Deilikóði eða JSON",
 	"accounts.theme.importGo": "Bæta við Mín þemu",
 	"accounts.theme.shareBody": "Sendu kóðann í spjalli eða sæktu skrána. Hver sem er getur flutt hana inn.",
-	"accounts.theme.shareCode": "Deilikóði"
+	"accounts.theme.shareCode": "Deilikóði",
+	"accounts.calendarLink.title": "Dagatalshlekkur",
+	"accounts.calendarLink.desc": "Skoðaðu dagatalið þitt í Google Calendar, Apple Calendar eða Thunderbird. Allir sem hafa hlekkinn geta lesið það.",
+	"accounts.calendarLink.on": "Hlekkurinn þinn er virkur",
+	"accounts.calendarLink.off": "Enginn hlekkur enn",
+	"accounts.calendarLink.make": "Búa til hlekk",
+	"accounts.calendarLink.again": "Búa til nýjan hlekk",
+	"accounts.calendarLink.remove": "Fjarlægja hlekk",
+	"accounts.calendarLink.what": "Hvað hann sýnir",
+	"accounts.calendarLink.cinema": "🎟️ merkir bíódagsetningu."
 }

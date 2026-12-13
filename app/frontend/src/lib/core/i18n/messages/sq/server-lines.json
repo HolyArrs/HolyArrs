@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album duhet të jetë id albumi",
 	"server.shows.episode-must-be-an-episode-id": "episode duhet të jetë id episodi",
 	"server.shows.from-must-be-a-date-like": "from duhet të jetë datë si 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind është listë me presje me deri në 64 lloje Ngjarjesh",
+	"server.shows.kind-is-a-comma-list-of": "kind është listë me presje me deri në 128 lloje Ngjarjesh",
 	"server.shows.no-such-episode": "ky episod nuk ekziston",
 	"server.shows.no-such-episode-on-this-show": "ky episod nuk ekziston në këtë serial",
 	"server.shows.no-such-season": "ky sezon nuk ekziston",

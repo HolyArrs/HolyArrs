@@ -39,6 +39,7 @@
 		media_favourites: false,
 		plex_friends: false,
 		owner_auto_approve: true,
+		owner_auto_approve_shows: true,
 		streaming_region: '',
 		streaming_services: [],
 		skip_on_services: false
@@ -109,14 +110,16 @@
 			people = [];
 		} else {
 			users = (await api.get<{ users: ApproveUser[] }>('/users')).users;
-			people = approveRows(users, settings.owner_auto_approve !== false, { id: session.s.id, role: session.s.role });
+			people = approveRows(users, { movies: settings.owner_auto_approve !== false, shows: settings.owner_auto_approve_shows !== false }, { id: session.s.id, role: session.s.role });
 		}
 		savedPeople = JSON.stringify(people);
 	}
 
-	function setOn(r: ApproveRow, on: boolean) {
-		r.on = on;
-		if (r.owner) settings.owner_auto_approve = on;
+	function setOn(r: ApproveRow, kind: 'movies' | 'shows', on: boolean) {
+		r[kind] = on;
+		if (!r.owner) return;
+		if (kind === 'movies') settings.owner_auto_approve = on;
+		else settings.owner_auto_approve_shows = on;
 	}
 
 	onMount(async () => {
@@ -247,20 +250,40 @@
 			<h3 class="q-kind">{t('settings.requests.autoApprove')}</h3>
 			{#if people.length}
 				{#each people as r (r.id)}
-					<label class="switch q-shown approve-row">
-						<input type="checkbox" checked={r.on} disabled={r.locked} onchange={(e) => setOn(r, e.currentTarget.checked)} data-testid="auto-approve-{r.id}" />
-						<span class="sw" aria-hidden="true"></span>
-						<span>{r.name}{#if r.owner} · {t('settings.requests.ownerTag')}{/if}</span>
-					</label>
+					<div class="approve-row" role="group" aria-label={r.name}>
+						<span class="who">{r.name}{#if r.owner}{` · ${t('settings.requests.ownerTag')}`}{/if}</span>
+						<span class="kinds">
+							<label class="switch q-shown">
+								<input type="checkbox" checked={r.movies} disabled={r.locked} onchange={(e) => setOn(r, 'movies', e.currentTarget.checked)} data-testid="auto-approve-{r.id}" />
+								<span class="sw" aria-hidden="true"></span>
+								<span>{t('requests.lists.movies')}</span>
+							</label>
+							<label class="switch q-shown">
+								<input type="checkbox" checked={r.shows} disabled={r.locked} onchange={(e) => setOn(r, 'shows', e.currentTarget.checked)} data-testid="auto-approve-shows-{r.id}" />
+								<span class="sw" aria-hidden="true"></span>
+								<span>{t('requests.lists.shows')}</span>
+							</label>
+						</span>
+					</div>
 				{/each}
 			{:else}
-				<label class="switch q-shown approve-row">
-					<input type="checkbox" bind:checked={settings.owner_auto_approve} data-testid="auto-approve-owner" />
-					<span class="sw" aria-hidden="true"></span>
-					<span>{t('settings.requests.ownerTag')}</span>
-				</label>
+				<div class="approve-row" role="group" aria-label={t('settings.requests.ownerTag')}>
+					<span class="who">{t('settings.requests.ownerTag')}</span>
+					<span class="kinds">
+						<label class="switch q-shown">
+							<input type="checkbox" bind:checked={settings.owner_auto_approve} data-testid="auto-approve-owner" />
+							<span class="sw" aria-hidden="true"></span>
+							<span>{t('requests.lists.movies')}</span>
+						</label>
+						<label class="switch q-shown">
+							<input type="checkbox" bind:checked={settings.owner_auto_approve_shows} data-testid="auto-approve-shows-owner" />
+							<span class="sw" aria-hidden="true"></span>
+							<span>{t('requests.lists.shows')}</span>
+						</label>
+					</span>
+				</div>
 			{/if}
-			<p class="hint">{t('settings.requests.autoApproveNote')}</p>
+			<p class="hint">{t('settings.requests.autoApproveKinds')}</p>
 		</SettingsCard>
 		<SettingsCard id="four-k" title={t('settings.requests.fourK')} description={t('settings.requests.fourKDesc')}>
 			<Field id="ask-4k-folder" label={t('settings.requests.movieFolder')}>
@@ -395,7 +418,19 @@
 	}
 	.approve-row {
 		display: flex;
-		white-space: normal;
+		flex-wrap: wrap;
+		align-items: center;
+		column-gap: var(--s-4);
+	}
+	.kinds {
+		display: flex;
+		column-gap: var(--s-4);
+	}
+	.who {
+		flex: 1 1 160px;
+		min-width: 0;
+		overflow-wrap: anywhere;
+		font: var(--t-callout);
 	}
 	.kind-row {
 		display: grid;

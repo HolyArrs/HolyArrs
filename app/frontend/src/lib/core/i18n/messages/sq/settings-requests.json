@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Ofrohet sapo të vendoset një cilësi 4K më sipër",
 	"settings.requests.approvals": "Miratimet",
 	"settings.requests.autoApprove": "Mirato kërkesat automatikisht",
-	"settings.requests.autoApproveNote": "Joaktive = kërkesat e tyre ju presin. Titujt e listës së shikimit Plex ndjekin të njëjtin çelës.",
+	"settings.requests.autoApproveKinds": "Joaktive = ato kërkesa ju presin. Muzika ndjek Filma. Titujt e listës së shikimit Plex ndjekin të njëjtët çelësa.",
 	"settings.requests.ownerTag": "Pronari",
 	"settings.requests.choiceAdd": "Shto një cilësi",
 	"settings.requests.choiceNew": "Cilësi e re",

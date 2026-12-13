@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album mora biti ID albuma",
 	"server.shows.episode-must-be-an-episode-id": "episode mora biti ID epizode",
 	"server.shows.from-must-be-a-date-like": "from mora biti datum, na primer 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind je seznam z vejicami z največ 64 vrstami dogodkov",
+	"server.shows.kind-is-a-comma-list-of": "kind je seznam z vejicami z največ 128 vrstami dogodkov",
 	"server.shows.no-such-episode": "take epizode ni",
 	"server.shows.no-such-episode-on-this-show": "ta serija nima take epizode",
 	"server.shows.no-such-season": "take sezone ni",

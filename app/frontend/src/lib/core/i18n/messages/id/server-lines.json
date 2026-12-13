@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album harus berupa id album",
 	"server.shows.episode-must-be-an-episode-id": "episode harus berupa id episode",
 	"server.shows.from-must-be-a-date-like": "from harus berupa tanggal seperti 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind adalah daftar dipisah koma berisi maksimal 64 jenis Peristiwa",
+	"server.shows.kind-is-a-comma-list-of": "kind adalah daftar dipisah koma berisi maksimal 128 jenis Peristiwa",
 	"server.shows.no-such-episode": "tidak ada episode seperti itu",
 	"server.shows.no-such-episode-on-this-show": "tidak ada episode seperti itu pada serial ini",
 	"server.shows.no-such-season": "tidak ada musim seperti itu",

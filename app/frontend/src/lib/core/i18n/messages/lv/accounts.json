@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Kopīgošanas kods vai JSON",
 	"accounts.theme.importGo": "Pievienot Maniem motīviem",
 	"accounts.theme.shareBody": "Nosūti kodu tērzēšanā vai lejupielādē failu. Ikviens to var importēt.",
-	"accounts.theme.shareCode": "Kopīgošanas kods"
+	"accounts.theme.shareCode": "Kopīgošanas kods",
+	"accounts.calendarLink.title": "Kalendāra saite",
+	"accounts.calendarLink.desc": "Skatiet savu kalendāru Google Calendar, Apple Calendar vai Thunderbird. To var lasīt ikviens, kam ir saite.",
+	"accounts.calendarLink.on": "Jūsu saite ir ieslēgta",
+	"accounts.calendarLink.off": "Saites vēl nav",
+	"accounts.calendarLink.make": "Izveidot saiti",
+	"accounts.calendarLink.again": "Izveidot jaunu saiti",
+	"accounts.calendarLink.remove": "Noņemt saiti",
+	"accounts.calendarLink.what": "Ko tā rāda",
+	"accounts.calendarLink.cinema": "🎟️ apzīmē datumu kinoteātros."
 }

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "共有コードまたは JSON",
 	"accounts.theme.importGo": "マイテーマに追加",
 	"accounts.theme.shareBody": "コードをチャットで送るか、ファイルをダウンロードします。誰でも読み込めます。",
-	"accounts.theme.shareCode": "共有コード"
+	"accounts.theme.shareCode": "共有コード",
+	"accounts.calendarLink.title": "カレンダーのリンク",
+	"accounts.calendarLink.desc": "カレンダーを Google カレンダー、Apple カレンダー、Thunderbird で表示できます。リンクを知っている人は誰でも読めます。",
+	"accounts.calendarLink.on": "リンクは有効です",
+	"accounts.calendarLink.off": "リンクはまだありません",
+	"accounts.calendarLink.make": "リンクを作成",
+	"accounts.calendarLink.again": "新しいリンクを作成",
+	"accounts.calendarLink.remove": "リンクを削除",
+	"accounts.calendarLink.what": "表示する内容",
+	"accounts.calendarLink.cinema": "🎟️ は劇場公開日です。"
 }

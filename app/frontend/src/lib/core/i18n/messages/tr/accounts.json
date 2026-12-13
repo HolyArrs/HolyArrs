@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Paylaşım kodu veya JSON",
 	"accounts.theme.importGo": "Temalarım'a ekle",
 	"accounts.theme.shareBody": "Kodu bir sohbette gönder ya da dosyayı indir. Herkes içe aktarabilir.",
-	"accounts.theme.shareCode": "Paylaşım kodu"
+	"accounts.theme.shareCode": "Paylaşım kodu",
+	"accounts.calendarLink.title": "Takvim bağlantısı",
+	"accounts.calendarLink.desc": "Takviminizi Google Takvim, Apple Takvim veya Thunderbird’de görün. Bağlantıya sahip herkes okuyabilir.",
+	"accounts.calendarLink.on": "Bağlantınız açık",
+	"accounts.calendarLink.off": "Henüz bağlantı yok",
+	"accounts.calendarLink.make": "Bağlantı oluştur",
+	"accounts.calendarLink.again": "Yeni bağlantı oluştur",
+	"accounts.calendarLink.remove": "Bağlantıyı kaldır",
+	"accounts.calendarLink.what": "Ne gösterir",
+	"accounts.calendarLink.cinema": "🎟️ sinema tarihini belirtir."
 }

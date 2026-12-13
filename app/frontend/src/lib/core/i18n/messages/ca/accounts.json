@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Codi per compartir o JSON",
 	"accounts.theme.importGo": "Afegeix a Els meus temes",
 	"accounts.theme.shareBody": "Envia el codi en un xat o baixa el fitxer. Qualsevol el pot importar.",
-	"accounts.theme.shareCode": "Codi per compartir"
+	"accounts.theme.shareCode": "Codi per compartir",
+	"accounts.calendarLink.title": "Enllaç del calendari",
+	"accounts.calendarLink.desc": "Consulta el teu Calendari a Google Calendar, Apple Calendar o Thunderbird. Qualsevol persona amb l’enllaç el pot llegir.",
+	"accounts.calendarLink.on": "L’enllaç està actiu",
+	"accounts.calendarLink.off": "Encara no hi ha cap enllaç",
+	"accounts.calendarLink.make": "Crea l’enllaç",
+	"accounts.calendarLink.again": "Crea un enllaç nou",
+	"accounts.calendarLink.remove": "Elimina l’enllaç",
+	"accounts.calendarLink.what": "Què mostra",
+	"accounts.calendarLink.cinema": "🎟️ indica una data de cinema."
 }

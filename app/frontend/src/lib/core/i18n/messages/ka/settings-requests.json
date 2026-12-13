@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "ხელმისაწვდომი იქნება, როცა ზემოთ 4K ხარისხი დაყენდება",
 	"settings.requests.approvals": "დამტკიცებები",
 	"settings.requests.autoApprove": "მოთხოვნების ავტომატური დამტკიცება",
-	"settings.requests.autoApproveNote": "გამორთული = მათი მოთხოვნები თქვენ გელოდებათ. Plex-ის საყურებელი სიის სათაურები იმავე გადამრთველს მიჰყვება.",
+	"settings.requests.autoApproveKinds": "გამორთული = ეს მოთხოვნები თქვენ გელოდებათ. მუსიკა მიჰყვება გადამრთველს ფილმები. Plex-ის საყურებელი სიის სათაურები იმავე გადამრთველებს მიჰყვება.",
 	"settings.requests.ownerTag": "მფლობელი",
 	"settings.requests.choiceAdd": "ხარისხის დამატება",
 	"settings.requests.choiceNew": "ახალი ხარისხი",

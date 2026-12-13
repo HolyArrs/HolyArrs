@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "分享碼或 JSON",
 	"accounts.theme.importGo": "加入我的主題",
 	"accounts.theme.shareBody": "在聊天中傳送代碼或下載檔案。任何人都能匯入。",
-	"accounts.theme.shareCode": "分享碼"
+	"accounts.theme.shareCode": "分享碼",
+	"accounts.calendarLink.title": "行事曆連結",
+	"accounts.calendarLink.desc": "在 Google 日曆、Apple 行事曆或 Thunderbird 中查看你的行事曆。任何有連結的人都能讀取。",
+	"accounts.calendarLink.on": "連結已啟用",
+	"accounts.calendarLink.off": "尚未建立連結",
+	"accounts.calendarLink.make": "建立連結",
+	"accounts.calendarLink.again": "建立新連結",
+	"accounts.calendarLink.remove": "移除連結",
+	"accounts.calendarLink.what": "顯示內容",
+	"accounts.calendarLink.cinema": "🎟️ 代表戲院上映日期。"
 }

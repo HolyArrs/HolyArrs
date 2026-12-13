@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "အပေါ်တွင် 4K အရည်အသွေး သတ်မှတ်ပြီးမှ ပေးမည်",
 	"settings.requests.approvals": "အတည်ပြုချက်များ",
 	"settings.requests.autoApprove": "တောင်းဆိုမှုများကို အလိုအလျောက် အတည်ပြုရန်",
-	"settings.requests.autoApproveNote": "ပိတ် = ၎င်းတို့၏တောင်းဆိုမှုများ သင့်ကို စောင့်မည်။ Plex watchlist ခေါင်းစဉ်များလည်း ဤခလုတ်အတိုင်း လိုက်သည်။",
+	"settings.requests.autoApproveKinds": "ပိတ် = ထိုတောင်းဆိုမှုများ သင့်ကို စောင့်မည်။ ဂီတသည် ရုပ်ရှင်များ အတိုင်း လိုက်သည်။ Plex watchlist ခေါင်းစဉ်များလည်း ဤခလုတ်များအတိုင်း လိုက်သည်။",
 	"settings.requests.ownerTag": "ပိုင်ရှင်",
 	"settings.requests.choiceAdd": "အရည်အသွေး ထည့်ရန်",
 	"settings.requests.choiceNew": "အရည်အသွေးအသစ်",

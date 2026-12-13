@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "බෙදාගැනීමේ කේතය හෝ JSON",
 	"accounts.theme.importGo": "මගේ තේමාවලට එක් කරන්න",
 	"accounts.theme.shareBody": "කේතය කතාබහක යවන්න හෝ ගොනුව බාගන්න. ඕනෑම කෙනෙකුට එය ආයාත කළ හැක.",
-	"accounts.theme.shareCode": "බෙදාගැනීමේ කේතය"
+	"accounts.theme.shareCode": "බෙදාගැනීමේ කේතය",
+	"accounts.calendarLink.title": "දින දර්ශන සබැඳිය",
+	"accounts.calendarLink.desc": "ඔබේ දින දර්ශනය Google Calendar, Apple Calendar හෝ Thunderbird තුළ බලන්න. සබැඳිය ඇති ඕනෑම කෙනෙකුට එය කියවිය හැක.",
+	"accounts.calendarLink.on": "ඔබේ සබැඳිය සක්‍රියයි",
+	"accounts.calendarLink.off": "තවම සබැඳියක් නැත",
+	"accounts.calendarLink.make": "සබැඳියක් සාදන්න",
+	"accounts.calendarLink.again": "නව සබැඳියක් සාදන්න",
+	"accounts.calendarLink.remove": "සබැඳිය ඉවත් කරන්න",
+	"accounts.calendarLink.what": "එය පෙන්වන දේ",
+	"accounts.calendarLink.cinema": "🎟️ සිනමාහල් දිනයක් දක්වයි."
 }

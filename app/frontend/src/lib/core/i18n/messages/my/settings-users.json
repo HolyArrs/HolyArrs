@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ခေါင်းစဉ်များ တောင်းဆိုရန်",
 	"settings.users.permAsk4k": "4K တောင်းဆိုရန်",
-	"settings.users.permAuto": "တောင်းဆိုမှုများ မစောင့်ဘဲ အတည်ပြုသည်",
+	"settings.users.permAutoMovies": "ရုပ်ရှင်တောင်းဆိုမှုများ မစောင့်ဘဲ အတည်ပြုသည်",
+	"settings.users.permAutoShows": "ဇာတ်လမ်းတွဲတောင်းဆိုမှုများ မစောင့်ဘဲ အတည်ပြုသည်",
 	"settings.users.permApprove": "တောင်းဆိုမှုများ အတည်ပြု သို့မဟုတ် ငြင်းရန်",
 	"settings.users.permLibrary": "Library ကို စီမံရန်",
 	"settings.users.permSettings": "ဆက်တင်များ ပြောင်းရန်",

@@ -944,5 +944,14 @@
 	"accounts.theme.importPaste": "Código de partilha ou JSON",
 	"accounts.theme.importGo": "Adicionar a Os meus temas",
 	"accounts.theme.shareBody": "Envie o código num chat ou transfira o ficheiro. Qualquer pessoa o pode importar.",
-	"accounts.theme.shareCode": "Código de partilha"
+	"accounts.theme.shareCode": "Código de partilha",
+	"accounts.calendarLink.title": "Ligação do calendário",
+	"accounts.calendarLink.desc": "Veja o seu Calendário no Google Calendar, Apple Calendar ou Thunderbird. Qualquer pessoa com a ligação pode lê-lo.",
+	"accounts.calendarLink.on": "A sua ligação está ativa",
+	"accounts.calendarLink.off": "Ainda não há ligação",
+	"accounts.calendarLink.make": "Criar ligação",
+	"accounts.calendarLink.again": "Criar uma nova ligação",
+	"accounts.calendarLink.remove": "Remover ligação",
+	"accounts.calendarLink.what": "O que mostra",
+	"accounts.calendarLink.cinema": "🎟️ assinala uma data de cinema."
 }

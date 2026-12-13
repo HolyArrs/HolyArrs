@@ -715,7 +715,7 @@
 	"server.shows.album-must-be-an-album-id": "album என்பது ஆல்பம் ஐடியாக இருக்க வேண்டும்",
 	"server.shows.episode-must-be-an-episode-id": "episode என்பது எபிசோட் ஐடியாக இருக்க வேண்டும்",
 	"server.shows.from-must-be-a-date-like": "from என்பது 2026-10-01 போன்ற தேதியாக இருக்க வேண்டும்",
-	"server.shows.kind-is-a-comma-list-of": "kind என்பது அதிகபட்சம் 64 Event வகைகளின் காற்புள்ளிப் பட்டியல்",
+	"server.shows.kind-is-a-comma-list-of": "kind என்பது அதிகபட்சம் 128 Event வகைகளின் காற்புள்ளிப் பட்டியல்",
 	"server.shows.no-such-episode": "அப்படி எபிசோட் இல்லை",
 	"server.shows.no-such-episode-on-this-show": "இந்தத் தொடரில் அப்படி எபிசோட் இல்லை",
 	"server.shows.no-such-season": "அப்படிப் பருவம் இல்லை",

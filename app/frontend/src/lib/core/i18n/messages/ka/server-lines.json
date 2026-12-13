@@ -710,7 +710,7 @@
 	"server.shows.album-must-be-an-album-id": "album უნდა იყოს ალბომის id",
 	"server.shows.episode-must-be-an-episode-id": "episode უნდა იყოს ეპიზოდის id",
 	"server.shows.from-must-be-a-date-like": "from უნდა იყოს თარიღი, მაგ. 2026-10-01",
-	"server.shows.kind-is-a-comma-list-of": "kind არის მძიმით გამოყოფილი სია, მაქსიმუმ 64 მოვლენის ტიპი",
+	"server.shows.kind-is-a-comma-list-of": "kind არის მძიმით გამოყოფილი სია, მაქსიმუმ 128 მოვლენის ტიპი",
 	"server.shows.no-such-episode": "ასეთი ეპიზოდი არ არსებობს",
 	"server.shows.no-such-episode-on-this-show": "ამ სერიალს ასეთი ეპიზოდი არ აქვს",
 	"server.shows.no-such-season": "ასეთი სეზონი არ არსებობს",
