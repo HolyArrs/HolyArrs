@@ -93,3 +93,34 @@ func TestSearch_UsedUpDownloadsLeaveTheWishAlone(t *testing.T) {
 		t.Fatalf("tries %d, next %v, %v", tries, next, err)
 	}
 }
+
+// A site that is down, not at its limit, does not hold a title once another
+// site was searched and found nothing: that search counts. With no other site
+// the title waits for the down one.
+func TestSearch_DownSiteHoldsOnlyWhenNothingWasSearched(t *testing.T) {
+	f := newFix(t)
+	s, _ := svc(t, f, &fakesite.Site{}) // answers, has nothing
+	ctx := context.Background()
+	wishAll(t, f, Want{Language: "ja"})
+	down := &fakesite.Site{Fail: 503}
+	srv := httptest.NewServer(down)
+	defer srv.Close()
+	if _, err := AddSite(ctx, f.st, nil, SiteInput{Kind: "fake", Name: "down", URL: srv.URL, AllowLocalNetwork: true,
+		Limits: &SiteLimits{GapMS: 1, PerWindow: 1000, WindowSeconds: 3600}}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	res, err := s.Search(ctx, f.movieFile, SearchOptions{}, domain.System)
+	if err != nil || res.Outcomes[0].Result != "none_good_enough" {
+		t.Fatalf("one site answered: %+v %v", res.Outcomes, err)
+	}
+	if err := f.st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE subtitle_sites SET state = 'disabled' WHERE name != 'down'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	res, err = s.Search(ctx, f.movieFile, SearchOptions{}, domain.System)
+	if err != nil || res.Outcomes[0].Result != "waiting" {
+		t.Fatalf("only the down site: %+v %v", res.Outcomes, err)
+	}
+}
