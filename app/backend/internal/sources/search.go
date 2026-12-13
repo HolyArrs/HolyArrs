@@ -49,8 +49,6 @@ type Searcher struct {
 	SendWait time.Duration
 	// Scrape asks trackers for the real seeder count of torrents before they are judged. Nil means a real UDP scrape.
 	Scrape ScrapeFunc
-	// LinkHash reads a torrent link and says its info hash and whether it is private. It lets the seeder check learn the hash of a listing that gave none (sources cannot import the code that reads torrent links, so main sets it). Nil: such listings are not checked.
-	LinkHash func(ctx context.Context, link string, src domain.Source) (hash string, private bool, err error)
 	// ReleasePolicy asks a release-policy provider plugin (by plugin id) about one
 	// batch of candidates; active is asked right before each job goes out, and a false stops the lookup. Nil means no provider is wired: every profile
 	// follows the stock picker.
@@ -70,9 +68,6 @@ type Searcher struct {
 
 	// OnRecovered is told when a failing Source answers again. Nil: no one.
 	OnRecovered func(ctx context.Context)
-
-	// privateLinks holds the Sources whose torrents are private (see linkSite).
-	privateLinks sync.Map
 
 	mu         sync.Mutex
 	clients    map[int64]*Client

@@ -194,14 +194,15 @@ func trackersFor(links []string) []string {
 }
 
 // realSeeders replaces each torrent's seeder count with the most any tracker reports, when a tracker knows the torrent. Sites sometimes invent counts. A torrent no tracker knows (a private one) or no answer at all keeps the site's number. all is changed in place.
-// judge, when given, says what the Pick rules make of the listings as they stand: only one they could take has its link read for a hash, since a private site counts every read as a download.
+// Only listings that came with an info hash are checked: no .torrent link is read for this, since a private site counts every read as a download.
+// judge, when given, says what the Pick rules make of the listings as they stand: only one they could take is asked about.
 // It works in two passes. The first asks about the listings that claim seeders. Only when no tracker found a seeder for any of them (or none claimed any), the second asks about the listings that claim none, since old torrents can live on without a tracker knowing; one that really has seeders then competes with its real count.
 func (s *Searcher) realSeeders(ctx context.Context, all []found, judge ...func([]found) []mediafiles.Verdict) {
 	if !trackerCheckOn() {
 		return
 	}
 	may := func(int) bool { return true }
-	if len(judge) > 0 && s.LinkHash != nil && slices.ContainsFunc(all, needsLinkRead) {
+	if len(judge) > 0 {
 		vs := judge[0](all)
 		may = func(i int) bool { return i < len(vs) && couldTake(vs[i]) }
 	}
@@ -209,15 +210,14 @@ func (s *Searcher) realSeeders(ctx context.Context, all []found, judge ...func([
 	for i, f := range all {
 		first[i] = f.item.Seeders != nil && *f.item.Seeders > 0
 	}
-	if s.scrapePass(ctx, all, may, func(i int) bool { return first[i] }) {
+	if s.scrapePass(ctx, all, func(i int) bool { return first[i] && may(i) }) {
 		return
 	}
-	s.scrapePass(ctx, all, may, func(i int) bool { return !first[i] })
+	s.scrapePass(ctx, all, func(i int) bool { return !first[i] && may(i) })
 }
 
-// scrapePass scrapes the listings want accepts, after learning the hashes of those that lack one, and says whether any torrent has a seeder according to the trackers.
-func (s *Searcher) scrapePass(ctx context.Context, all []found, may, want func(int) bool) bool {
-	s.learnTier(ctx, all, func(i int) bool { return want(i) && may(i) })
+// scrapePass scrapes the listings want accepts and says whether any torrent has a seeder according to the trackers.
+func (s *Searcher) scrapePass(ctx context.Context, all []found, want func(int) bool) bool {
 	var links, hashes []string
 	byHash := map[string][]int{}
 	for i, f := range all {
@@ -244,7 +244,7 @@ func (s *Searcher) scrapePass(ctx context.Context, all []found, may, want func(i
 	return applyRealSeeders(all, byHash, scrape(ctx, trackersFor(links), hashes))
 }
 
-// pickRulesView is what the Pick rules of a movie or episode Slot make of listings, for the seeder check. A list that cannot be judged gets none of its links read.
+// pickRulesView is what the Pick rules of a movie or episode Slot make of listings, for the seeder check. A list that cannot be judged is not asked about.
 func (s *Searcher) pickRulesView(ctx context.Context, c slotCtx, isShow bool, shows showSet, out, hand, skipGate bool) func([]found) []mediafiles.Verdict {
 	return func(l []found) []mediafiles.Verdict {
 		var v []mediafiles.Verdict
@@ -259,12 +259,6 @@ func (s *Searcher) pickRulesView(ctx context.Context, c slotCtx, isShow bool, sh
 		}
 		return v
 	}
-}
-
-// needsLinkRead says a torrent listing's info hash could only come from reading its link.
-func needsLinkRead(f found) bool {
-	l := strings.ToLower(f.item.Link)
-	return f.item.Protocol == "torrent" && listingHash(f.item.InfoHash, f.item.Link) == "" && (strings.HasPrefix(l, "http://") || strings.HasPrefix(l, "https://"))
 }
 
 // couldTake says nothing but the seeder count stands against a Release.
