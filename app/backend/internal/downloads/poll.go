@@ -325,6 +325,14 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 	case !found && d.State == "sent" && now.Sub(last) < m.vanishGrace():
 		// Added by URL: the Downloader is still fetching the file.
 		return true
+	case !found && completeOnDisk(d, dr):
+		// Removed by the Downloader the moment it finished, files still in place:
+		// import them as a finished download. Once the import is done, checkFinished
+		// ends the row like any finished torrent removed in the Downloader.
+		m.seen(d.ID)
+		next.State, next.Progress, next.StateReason = "finished", 1, nil
+		next.FinishedAt = &now
+		next.Speed, next.UpSpeed, next.ETA = 0, 0, nil
 	case !found && forgot:
 		// The client started again and lost what it was given. The row still goes, since
 		// the download is not there to follow, but the reason is not a removal.
