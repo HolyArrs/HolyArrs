@@ -425,5 +425,12 @@
 	"plugins.info.access": "لاسرسی لري · {n}",
 	"plugins.info.events": "{n} پېښې",
 	"plugins.info.privacy": "محرمیت",
-	"plugins.info.more": "نور"
+	"plugins.info.more": "نور",
+	"plugins.cat.community": "ټولنه",
+	"plugins.cat.libraryTools": "د کتابتون وسایل",
+	"plugins.cat.mediaServers": "د رسنیو سرورونه",
+	"plugins.cat.remoteAccess": "لرې لاسرسی",
+	"plugins.cat.sources": "سرچینې",
+	"plugins.cat.tools": "وسایل",
+	"plugins.download": "{n} ډاونلوډ"
 }

@@ -425,5 +425,12 @@
 	"plugins.info.access": "アクセスできるもの · {n}",
 	"plugins.info.events": "{n} 件のイベント",
 	"plugins.info.privacy": "プライバシー",
-	"plugins.info.more": "その他"
+	"plugins.info.more": "その他",
+	"plugins.cat.community": "コミュニティ",
+	"plugins.cat.libraryTools": "ライブラリツール",
+	"plugins.cat.mediaServers": "メディアサーバー",
+	"plugins.cat.remoteAccess": "リモートアクセス",
+	"plugins.cat.sources": "ソース",
+	"plugins.cat.tools": "ツール",
+	"plugins.download": "{n}件のダウンロード"
 }

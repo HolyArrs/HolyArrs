@@ -425,5 +425,12 @@
 	"plugins.info.access": "접근 가능 · {n}",
 	"plugins.info.events": "이벤트 {n}개",
 	"plugins.info.privacy": "개인정보",
-	"plugins.info.more": "더 보기"
+	"plugins.info.more": "더 보기",
+	"plugins.cat.community": "커뮤니티",
+	"plugins.cat.libraryTools": "라이브러리 도구",
+	"plugins.cat.mediaServers": "미디어 서버",
+	"plugins.cat.remoteAccess": "원격 접속",
+	"plugins.cat.sources": "소스",
+	"plugins.cat.tools": "도구",
+	"plugins.download": "다운로드 {n}회"
 }

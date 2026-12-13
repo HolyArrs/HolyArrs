@@ -425,5 +425,12 @@
 	"plugins.info.access": "可访问 · {n}",
 	"plugins.info.events": "{n} 个事件",
 	"plugins.info.privacy": "隐私",
-	"plugins.info.more": "更多"
+	"plugins.info.more": "更多",
+	"plugins.cat.community": "社区",
+	"plugins.cat.libraryTools": "媒体库工具",
+	"plugins.cat.mediaServers": "媒体服务器",
+	"plugins.cat.remoteAccess": "远程访问",
+	"plugins.cat.sources": "来源",
+	"plugins.cat.tools": "工具",
+	"plugins.download": "{n} 次下载"
 }

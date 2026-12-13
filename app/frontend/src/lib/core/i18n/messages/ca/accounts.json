@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Temporada 2 afegida",
 	"accounts.theme.demo.inCinemas": "Pel·lícula · Als cinemes",
 	"accounts.theme.demo.digital": "Pel·lícula · Estrena digital",
-	"accounts.theme.demo.episode": "T1 E{n}"
+	"accounts.theme.demo.episode": "T1 E{n}",
+	"accounts.theme.importBody": "Tria un fitxer de tema o enganxa un codi per compartir o un JSON de tema.",
+	"accounts.theme.importFile": "Tria un fitxer",
+	"accounts.theme.importPaste": "Codi per compartir o JSON",
+	"accounts.theme.importGo": "Afegeix a Els meus temes",
+	"accounts.theme.shareBody": "Envia el codi en un xat o baixa el fitxer. Qualsevol el pot importar.",
+	"accounts.theme.shareCode": "Codi per compartir"
 }

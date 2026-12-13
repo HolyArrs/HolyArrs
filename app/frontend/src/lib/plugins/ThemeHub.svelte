@@ -382,7 +382,7 @@
 
 {#snippet dlChip(it: Item)}
 	{@const dl = shortCount(dlOf(it), appLocale())}
-	{#if it.row?.downloads != null}<span class="chip xs dlc" data-drop="1" title={t('plugins.downloads', { n: dl })} data-testid="theme-downloads"><span class="sr-only">{t('plugins.downloads', { n: dl })}</span><span class="dnum" aria-hidden="true"><Icon name="download" size={11} />{dl}</span></span>{/if}
+	{#if it.row?.downloads != null}<span class="chip xs dlc" data-drop="1" title={t(dl === '1' ? 'plugins.download' : 'plugins.downloads', { n: dl })} data-testid="theme-downloads"><span class="sr-only">{t(dl === '1' ? 'plugins.download' : 'plugins.downloads', { n: dl })}</span><span class="dnum" aria-hidden="true"><Icon name="download" size={11} />{dl}</span></span>{/if}
 {/snippet}
 
 {#snippet footChips(it: Item)}
@@ -462,7 +462,7 @@
 		{#snippet name()}{it.name}{@render stTags(it)}{/snippet}
 		{#snippet about()}{desc}{/snippet}
 		{#snippet by()}<Avatar name={who} src={devPicture(who)} bare={isProject(who)} size={16} /><span class="bn" dir="auto">{who}</span>{/snippet}
-		{#snippet ver()}<span class="mono">{it.version}</span>{#if it.row?.downloads != null}<span class="dls" data-testid="theme-downloads">{t('plugins.downloads', { n: shortCount(dlOf(it), appLocale()) })}</span>{/if}{#if it.update}<span class="udot inl" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
+		{#snippet ver()}<span class="mono">{it.version}</span>{#if it.row?.downloads != null}<span class="dls" data-testid="theme-downloads">{t(dlOf(it) === 1 ? 'plugins.download' : 'plugins.downloads', { n: shortCount(dlOf(it), appLocale()) })}</span>{/if}{#if it.update}<span class="udot inl" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
 		{#snippet actions()}{@render cardAct(it)}{@render tools(it)}{/snippet}
 	</ListRow>
 {/snippet}

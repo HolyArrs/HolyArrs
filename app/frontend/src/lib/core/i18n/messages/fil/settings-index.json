@@ -338,7 +338,7 @@
 	"settings.index.tmdb.metadata-mode.where-details-come-from.label": "Saan galing ang mga detalye",
 	"settings.index.tmdb.metadata-mode.where-details-come-from.words": "metadata mode sariling mga key off mga lookup privacy server independent",
 	"settings.index.tmdb.metadata-keys.your-own-keys.label": "Ang sarili mong mga key",
-	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb token tvdb pin mdblist fanart key api",
+	"settings.index.tmdb.metadata-keys.your-own-keys.words": "tmdb token tvdb pin mdblist fanart susi key api",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.label": "Mga address para sa iyong firewall",
 	"settings.index.tmdb.metadata-hosts.addresses-for-your-firewall.words": "firewall mga host panlabas na address allow list"
 }

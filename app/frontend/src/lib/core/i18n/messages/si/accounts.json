@@ -137,7 +137,7 @@
 	"accounts.sso.on": "සක්‍රියයි",
 	"accounts.sso.off": "අක්‍රියයි",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "සේවාලාභී ID",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "නව අය",
 	"accounts.sso.mayJoin": "එක්විය හැක",
@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "පුරනය පිටුවේ තනි පුරනය බොත්තම පෙන්වන්න",
 	"accounts.sso.issuerHint": "සපයන්නා ප්‍රකාශ කරන ආකාරයටම එහි issuer ලිපිනය (https://).",
 	"accounts.sso.test": "පරීක්ෂා කරන්න",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "සේවාලාභී රහස",
 	"accounts.sso.secretSaved": "secret එකක් සුරැකී ඇත; එය කිසිවිට නොපෙන්වයි. එය තබා ගැනීමට මෙය හිස්ව තබන්න.",
 	"accounts.sso.secretNew": "සංකේතනය කර තබා, නැවත කිසිවිට නොපෙන්වයි.",
 	"accounts.sso.publicClient": "Public client (secret නැත; සපයන්නා ඒ සඳහා සකසා ඇත)",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "2 වන වාරය එක් කළා",
 	"accounts.theme.demo.inCinemas": "චිත්‍රපටය · සිනමා ශාලාවල",
 	"accounts.theme.demo.digital": "චිත්‍රපටය · ඩිජිටල් නිකුතුව",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "තේමා ගොනුවක් තෝරන්න, නැතහොත් බෙදාගැනීමේ කේතයක් හෝ තේමා JSON අලවන්න.",
+	"accounts.theme.importFile": "ගොනුව තෝරන්න",
+	"accounts.theme.importPaste": "බෙදාගැනීමේ කේතය හෝ JSON",
+	"accounts.theme.importGo": "මගේ තේමාවලට එක් කරන්න",
+	"accounts.theme.shareBody": "කේතය කතාබහක යවන්න හෝ ගොනුව බාගන්න. ඕනෑම කෙනෙකුට එය ආයාත කළ හැක.",
+	"accounts.theme.shareCode": "බෙදාගැනීමේ කේතය"
 }

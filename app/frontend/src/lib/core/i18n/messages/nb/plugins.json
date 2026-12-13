@@ -425,5 +425,12 @@
 	"plugins.info.access": "Har tilgang til · {n}",
 	"plugins.info.events": "{n} hendelser",
 	"plugins.info.privacy": "Personvern",
-	"plugins.info.more": "Mer"
+	"plugins.info.more": "Mer",
+	"plugins.cat.community": "Fellesskap",
+	"plugins.cat.libraryTools": "Bibliotekverktøy",
+	"plugins.cat.mediaServers": "Medieservere",
+	"plugins.cat.remoteAccess": "Fjerntilgang",
+	"plugins.cat.sources": "Kilder",
+	"plugins.cat.tools": "Verktøy",
+	"plugins.download": "{n} nedlasting"
 }

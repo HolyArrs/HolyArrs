@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "সিজন 2 যোগ হয়েছে",
 	"accounts.theme.demo.inCinemas": "মুভি · সিনেমা হলে",
 	"accounts.theme.demo.digital": "মুভি · ডিজিটাল রিলিজ",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "একটি থিম ফাইল বাছুন, বা শেয়ার কোড বা থিম JSON পেস্ট করুন।",
+	"accounts.theme.importFile": "ফাইল বাছুন",
+	"accounts.theme.importPaste": "শেয়ার কোড বা JSON",
+	"accounts.theme.importGo": "আমার থিমে যোগ করুন",
+	"accounts.theme.shareBody": "কোডটি চ্যাটে পাঠান বা ফাইল ডাউনলোড করুন। যে কেউ ইমপোর্ট করতে পারে।",
+	"accounts.theme.shareCode": "শেয়ার কোড"
 }

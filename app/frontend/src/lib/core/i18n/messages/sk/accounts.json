@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Zapnuté",
 	"accounts.sso.off": "Vypnuté",
 	"accounts.sso.issuer": "Vydavateľ",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ID klienta",
 	"accounts.sso.callback": "Spätné volanie",
 	"accounts.sso.newPeople": "Noví ľudia",
 	"accounts.sso.mayJoin": "Môžu sa pripojiť",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.inCinemas": "Film · V kinách",
 	"accounts.theme.demo.digital": "Film · Digitálne vydanie",
 	"accounts.theme.demo.episode": "S1 E{n}",
-	"accounts.login.signedOutNote": "Boli ste odhlásení. Prihláste sa a vrátime vás späť."
+	"accounts.login.signedOutNote": "Boli ste odhlásení. Prihláste sa a vrátime vás späť.",
+	"accounts.theme.importBody": "Vyberte súbor motívu alebo vložte kód na zdieľanie či JSON motívu.",
+	"accounts.theme.importFile": "Vybrať súbor",
+	"accounts.theme.importPaste": "Kód na zdieľanie alebo JSON",
+	"accounts.theme.importGo": "Pridať do Mojich motívov",
+	"accounts.theme.shareBody": "Pošlite kód v chate alebo stiahnite súbor. Importovať ho môže ktokoľvek.",
+	"accounts.theme.shareCode": "Kód na zdieľanie"
 }

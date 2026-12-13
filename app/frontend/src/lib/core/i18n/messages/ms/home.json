@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "hilang jika bekas dicipta semula",
 	"home.downloads": "Muat turun",
 	"home.waitingForTheirFiles": "menunggu failnya",
+	"home.waitingToBeCleared": "menunggu untuk dibersihkan",
+	"home.noSaveFolder": "tiada folder simpan",
+	"home.noSaveFolderMany": "tiada folder simpan",
 	"home.masterKey": "Kunci induk",
 	"home.noKeyKitSaved": "tiada kit kunci disimpan",
 	"home.trailers": "Treler",
@@ -55,6 +58,7 @@
 	"home.health": "kesihatan",
 	"home.homeCouldNotCheck": "Utama tidak dapat menyemak {what} sekarang.",
 	"home.needADecision": "{n} perlu keputusan",
+	"home.needADecisionOne": "{n} perlu keputusan",
 	"home.downloadsFailed": "{n} muat turun gagal",
 	"home.moreOnHealth": "{n} lagi di Kesihatan",
 	"home.moreOnStatus": "{n} lagi di Status",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Pelayan metadata terhenti",
 	"home.metadataServerOnline": "Pelayan metadata dalam talian",
 	"home.homeCouldNotRead3": "Utama tidak dapat membaca muat turun sekarang.",
-	"home.waitingToBeCleared": "menunggu untuk dibersihkan",
-	"home.noSaveFolder": "tiada folder simpan",
-	"home.noSaveFolderMany": "tiada folder simpan",
 	"home.off": "Mati",
 	"home.sourcesOff": "Dimatikan dalam Bahagian",
 	"home.noneForSources": "tiada untuk apa yang ditemui sumber anda",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Keluaran popular yang tiba minggu ini",
 	"home.peopleCheck": "Semakan orang",
 	"home.cantReadUsers": "senarai pengguna tidak dapat dibaca",
+	"home.pluginImportCheck": "Semakan import plugin",
 	"home.joined.title": "Selamat datang, {name}",
 	"home.joined.find": "Cari sesuatu di {explore} atau {search}.",
 	"home.joined.ask": "Ketik {request} pada tajuk untuk mendapatkannya. Anda boleh minta:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Faham",
 	"home.joined.explore": "Buka {explore}",
 	"home.joined.watch": "Tonton di {server}: log masuk sebagai {account}.",
-	"home.joined.open": "Buka {server}",
-	"home.pluginImportCheck": "Semakan import plugin"
+	"home.joined.open": "Buka {server}"
 }

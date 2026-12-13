@@ -425,5 +425,12 @@
 	"plugins.info.access": "Giriş imkanı · {n}",
 	"plugins.info.events": "{n} hadisə",
 	"plugins.info.privacy": "Məxfilik",
-	"plugins.info.more": "Daha çox"
+	"plugins.info.more": "Daha çox",
+	"plugins.cat.community": "İcma",
+	"plugins.cat.libraryTools": "Kitabxana alətləri",
+	"plugins.cat.mediaServers": "Media serverləri",
+	"plugins.cat.remoteAccess": "Uzaqdan giriş",
+	"plugins.cat.sources": "Mənbələr",
+	"plugins.cat.tools": "Alətlər",
+	"plugins.download": "{n} endirmə"
 }

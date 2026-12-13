@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "2-маусым қосылды",
 	"accounts.theme.demo.inCinemas": "Фильм · Кинотеатрларда",
 	"accounts.theme.demo.digital": "Фильм · Сандық шығарылым",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Тақырып файлын таңдаңыз немесе бөлісу кодын не тақырып JSON-ын қойыңыз.",
+	"accounts.theme.importFile": "Файлды таңдау",
+	"accounts.theme.importPaste": "Бөлісу коды не JSON",
+	"accounts.theme.importGo": "Менің тақырыптарыма қосу",
+	"accounts.theme.shareBody": "Кодты чатта жіберіңіз немесе файлды жүктеп алыңыз. Оны кез келген адам импорттай алады.",
+	"accounts.theme.shareCode": "Бөлісу коды"
 }

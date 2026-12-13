@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Kausi 2 lisätty",
 	"accounts.theme.demo.inCinemas": "Elokuva · Elokuvateattereissa",
 	"accounts.theme.demo.digital": "Elokuva · Digijulkaisu",
-	"accounts.theme.demo.episode": "K1 J{n}"
+	"accounts.theme.demo.episode": "K1 J{n}",
+	"accounts.theme.importBody": "Valitse teematiedosto tai liitä jakokoodi tai teeman JSON.",
+	"accounts.theme.importFile": "Valitse tiedosto",
+	"accounts.theme.importPaste": "Jakokoodi tai JSON",
+	"accounts.theme.importGo": "Lisää Omiin teemoihin",
+	"accounts.theme.shareBody": "Lähetä koodi chatissa tai lataa tiedosto. Kuka tahansa voi tuoda sen.",
+	"accounts.theme.shareCode": "Jakokoodi"
 }

@@ -137,7 +137,7 @@
 	"accounts.sso.on": "በርቷል",
 	"accounts.sso.off": "ጠፍቷል",
 	"accounts.sso.issuer": "ሰጪ",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "የደንበኛ መታወቂያ (Client ID)",
 	"accounts.sso.callback": "መመለሻ",
 	"accounts.sso.newPeople": "አዳዲስ ሰዎች",
 	"accounts.sso.mayJoin": "መቀላቀል ይችላሉ",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "ምዕራፍ 2 ታክሏል",
 	"accounts.theme.demo.inCinemas": "ፊልም · በሲኒማ ቤቶች",
 	"accounts.theme.demo.digital": "ፊልም · ዲጂታል ልቀት",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "የገጽታ ፋይል ይምረጡ፣ ወይም የማጋሪያ ኮድ ወይም የገጽታ JSON ይለጥፉ።",
+	"accounts.theme.importFile": "ፋይል ይምረጡ",
+	"accounts.theme.importPaste": "የማጋሪያ ኮድ ወይም JSON",
+	"accounts.theme.importGo": "ወደ የእኔ ገጽታዎች አክል",
+	"accounts.theme.shareBody": "ኮዱን በውይይት ይላኩ ወይም ፋይሉን ያውርዱ። ማንም ሊያስገባው ይችላል።",
+	"accounts.theme.shareCode": "የማጋሪያ ኮድ"
 }

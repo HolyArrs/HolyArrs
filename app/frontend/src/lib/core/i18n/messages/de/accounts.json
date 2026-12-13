@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Staffel 2 hinzugefügt",
 	"accounts.theme.demo.inCinemas": "Film · Im Kino",
 	"accounts.theme.demo.digital": "Film · Digital erschienen",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Wähle eine Design-Datei oder füge einen Teilen-Code oder Design-JSON ein.",
+	"accounts.theme.importFile": "Datei wählen",
+	"accounts.theme.importPaste": "Teilen-Code oder JSON",
+	"accounts.theme.importGo": "Zu Meine Designs hinzufügen",
+	"accounts.theme.shareBody": "Schick den Code in einem Chat oder lade die Datei herunter. Jeder kann sie importieren.",
+	"accounts.theme.shareCode": "Teilen-Code"
 }

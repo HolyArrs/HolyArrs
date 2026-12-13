@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Додано 2 сезон",
 	"accounts.theme.demo.inCinemas": "Фільм · У кіно",
 	"accounts.theme.demo.digital": "Фільм · Цифровий реліз",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Виберіть файл теми або вставте код теми чи JSON.",
+	"accounts.theme.importFile": "Вибрати файл",
+	"accounts.theme.importPaste": "Код теми або JSON",
+	"accounts.theme.importGo": "Додати в «Мої теми»",
+	"accounts.theme.shareBody": "Надішліть код у чат або завантажте файл. Імпортувати його може будь-хто.",
+	"accounts.theme.shareCode": "Код теми"
 }

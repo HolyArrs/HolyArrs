@@ -425,5 +425,12 @@
 	"plugins.info.access": "அணுகலாம் · {n}",
 	"plugins.info.events": "{n} நிகழ்வுகள்",
 	"plugins.info.privacy": "தனியுரிமை",
-	"plugins.info.more": "மேலும்"
+	"plugins.info.more": "மேலும்",
+	"plugins.cat.community": "சமூகம்",
+	"plugins.cat.libraryTools": "நூலகக் கருவிகள்",
+	"plugins.cat.mediaServers": "மீடியா சர்வர்கள்",
+	"plugins.cat.remoteAccess": "தொலைநிலை அணுகல்",
+	"plugins.cat.sources": "மூலங்கள்",
+	"plugins.cat.tools": "கருவிகள்",
+	"plugins.download": "{n} பதிவிறக்கம்"
 }

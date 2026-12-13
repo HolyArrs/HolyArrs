@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "tiks zaudēta, ja konteiners tiks pārveidots",
 	"home.downloads": "Lejupielādes",
 	"home.waitingForTheirFiles": "gaida savus failus",
+	"home.waitingToBeCleared": "gaida notīrīšanu",
+	"home.noSaveFolder": "nav saglabāšanas mapes",
+	"home.noSaveFolderMany": "nav saglabāšanas mapes",
 	"home.masterKey": "Galvenā atslēga",
 	"home.noKeyKitSaved": "atslēgu komplekts nav saglabāts",
 	"home.trailers": "Treileri",
@@ -55,6 +58,7 @@
 	"home.health": "veselība",
 	"home.homeCouldNotCheck": "Sākums šobrīd nevarēja pārbaudīt: {what}.",
 	"home.needADecision": "Jālemj: {n}",
+	"home.needADecisionOne": "{n} gaida lēmumu",
 	"home.downloadsFailed": "Neizdevušās lejupielādes: {n}",
 	"home.moreOnHealth": "Vēl {n} sadaļā Veselība",
 	"home.moreOnStatus": "Vēl {n} sadaļā Statuss",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Metadatu serveris nedarbojas",
 	"home.metadataServerOnline": "Metadatu serveris darbojas",
 	"home.homeCouldNotRead3": "Sākums šobrīd nevarēja nolasīt lejupielādes.",
-	"home.waitingToBeCleared": "gaida notīrīšanu",
-	"home.noSaveFolder": "nav saglabāšanas mapes",
-	"home.noSaveFolderMany": "nav saglabāšanas mapes",
 	"home.off": "Izslēgts",
 	"home.sourcesOff": "Izslēgts sadaļā Daļas",
 	"home.noneForSources": "trūkst tam, ko atrod tavi avoti",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Populāri izlaidumi, kas iznāk šonedēļ",
 	"home.peopleCheck": "Cilvēku pārbaude",
 	"home.cantReadUsers": "nevar nolasīt lietotāju sarakstu",
+	"home.pluginImportCheck": "Spraudņa importa pārbaude",
 	"home.joined.title": "Laipni lūdzam, {name}",
 	"home.joined.find": "Atrodi kaut ko sadaļā {explore} vai {search}.",
 	"home.joined.ask": "Pieskaries {request} pie nosaukuma, lai to saņemtu. Vari pieprasīt:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Skaidrs",
 	"home.joined.explore": "Atvērt {explore}",
 	"home.joined.watch": "Skaties serverī {server}: pierakstieties kā {account}.",
-	"home.joined.open": "Atvērt {server}",
-	"home.pluginImportCheck": "Spraudņa importa pārbaude"
+	"home.joined.open": "Atvērt {server}"
 }

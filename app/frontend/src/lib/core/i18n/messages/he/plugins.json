@@ -425,5 +425,12 @@
 	"plugins.info.access": "גישה אל · {n}",
 	"plugins.info.events": "{n} אירועים",
 	"plugins.info.privacy": "פרטיות",
-	"plugins.info.more": "עוד"
+	"plugins.info.more": "עוד",
+	"plugins.cat.community": "קהילה",
+	"plugins.cat.libraryTools": "כלי ספרייה",
+	"plugins.cat.mediaServers": "שרתי מדיה",
+	"plugins.cat.remoteAccess": "גישה מרחוק",
+	"plugins.cat.sources": "מקורות",
+	"plugins.cat.tools": "כלים",
+	"plugins.download": "הורדה {n}"
 }

@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "सीज़न 2 जोड़ा गया",
 	"accounts.theme.demo.inCinemas": "फ़िल्म · सिनेमाघरों में",
 	"accounts.theme.demo.digital": "फ़िल्म · डिजिटल रिलीज़",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "थीम फ़ाइल चुनें, या शेयर कोड या थीम JSON पेस्ट करें।",
+	"accounts.theme.importFile": "फ़ाइल चुनें",
+	"accounts.theme.importPaste": "शेयर कोड या JSON",
+	"accounts.theme.importGo": "मेरी थीम में जोड़ें",
+	"accounts.theme.shareBody": "कोड चैट में भेजें या फ़ाइल डाउनलोड करें। कोई भी इसे इंपोर्ट कर सकता है।",
+	"accounts.theme.shareCode": "शेयर कोड"
 }

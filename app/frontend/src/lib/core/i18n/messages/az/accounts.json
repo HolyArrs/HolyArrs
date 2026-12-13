@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Açıq",
 	"accounts.sso.off": "Bağlı",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "Müştəri ID-si",
 	"accounts.sso.callback": "Geri çağırış",
 	"accounts.sso.newPeople": "Yeni şəxslər",
 	"accounts.sso.mayJoin": "Qoşula bilər",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Mövsüm 2 əlavə olundu",
 	"accounts.theme.demo.inCinemas": "Film · Kinoteatrlarda",
 	"accounts.theme.demo.digital": "Film · Rəqəmsal buraxılış",
-	"accounts.theme.demo.episode": "M1 E{n}"
+	"accounts.theme.demo.episode": "M1 E{n}",
+	"accounts.theme.importBody": "Mövzu faylı seçin və ya paylaşım kodunu ya da mövzu JSON-unu yapışdırın.",
+	"accounts.theme.importFile": "Fayl seçin",
+	"accounts.theme.importPaste": "Paylaşım kodu və ya JSON",
+	"accounts.theme.importGo": "Mənim mövzularıma əlavə et",
+	"accounts.theme.shareBody": "Kodu söhbətdə göndərin və ya faylı endirin. Hər kəs onu idxal edə bilər.",
+	"accounts.theme.shareCode": "Paylaşım kodu"
 }

@@ -425,5 +425,12 @@
 	"plugins.info.access": "Може да пристапи · {n}",
 	"plugins.info.events": "Настани: {n}",
 	"plugins.info.privacy": "Приватност",
-	"plugins.info.more": "Повеќе"
+	"plugins.info.more": "Повеќе",
+	"plugins.cat.community": "Заедница",
+	"plugins.cat.libraryTools": "Алатки за библиотека",
+	"plugins.cat.mediaServers": "Медиа сервери",
+	"plugins.cat.remoteAccess": "Далечински пристап",
+	"plugins.cat.sources": "Извори",
+	"plugins.cat.tools": "Алатки",
+	"plugins.download": "{n} преземање"
 }

@@ -425,5 +425,12 @@
 	"plugins.info.access": "Hozzáfér · {n}",
 	"plugins.info.events": "{n} esemény",
 	"plugins.info.privacy": "Adatvédelem",
-	"plugins.info.more": "Több"
+	"plugins.info.more": "Több",
+	"plugins.cat.community": "Közösség",
+	"plugins.cat.libraryTools": "Könyvtáreszközök",
+	"plugins.cat.mediaServers": "Médiaszerverek",
+	"plugins.cat.remoteAccess": "Távoli elérés",
+	"plugins.cat.sources": "Források",
+	"plugins.cat.tools": "Eszközök",
+	"plugins.download": "{n} letöltés"
 }

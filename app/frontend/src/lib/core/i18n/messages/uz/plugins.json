@@ -425,5 +425,12 @@
 	"plugins.info.access": "Kirish huquqi · {n}",
 	"plugins.info.events": "{n} ta hodisa",
 	"plugins.info.privacy": "Maxfiylik",
-	"plugins.info.more": "Ko'proq"
+	"plugins.info.more": "Ko'proq",
+	"plugins.cat.community": "Hamjamiyat",
+	"plugins.cat.libraryTools": "Kutubxona vositalari",
+	"plugins.cat.mediaServers": "Media serverlar",
+	"plugins.cat.remoteAccess": "Masofaviy kirish",
+	"plugins.cat.sources": "Manbalar",
+	"plugins.cat.tools": "Vositalar",
+	"plugins.download": "{n} ta yuklab olish"
 }

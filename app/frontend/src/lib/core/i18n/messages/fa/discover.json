@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} قسمت",
 	"discover.titlePage.rated": "رده‌بندی",
 	"discover.titlePage.status": "وضعیت",
+	"discover.titlePage.status.returning": "در حال پخش",
+	"discover.titlePage.status.ended": "پایان‌یافته",
+	"discover.titlePage.status.canceled": "لغوشده",
+	"discover.titlePage.status.inProduction": "در حال تولید",
+	"discover.titlePage.status.planned": "برنامه‌ریزی‌شده",
+	"discover.titlePage.status.pilot": "قسمت آزمایشی",
 	"discover.titlePage.regionsOfOrigin": "مناطق مبدأ",
 	"discover.titlePage.regionOfOrigin": "منطقه مبدأ",
 	"discover.titlePage.originalLanguage": "زبان اصلی",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "ژانرها",
 	"discover.searchFilters.genresNote": "یک بار بزنید تا اضافه شود، دوباره تا حذف شود، دوباره تا پاک شود",
 	"discover.searchPlain.ratedRange": "امتیاز {from} تا {to}",
-	"discover.searchPlain.ratedUpTo": "امتیاز تا {n}"
+	"discover.searchPlain.ratedUpTo": "امتیاز تا {n}",
+	"discover.calWindow.goToAlbum": "رفتن به آلبوم",
+	"discover.calWindow.goToShow": "رفتن به سریال",
+	"discover.calWindow.goToMovie": "رفتن به فیلم"
 }

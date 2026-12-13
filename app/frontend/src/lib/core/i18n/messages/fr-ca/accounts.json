@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Saison 2 ajoutée",
 	"accounts.theme.demo.inCinemas": "Film · Au cinéma",
 	"accounts.theme.demo.digital": "Film · Sortie numérique",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Choisissez un fichier de thème, ou collez un code de partage ou du JSON de thème.",
+	"accounts.theme.importFile": "Choisir un fichier",
+	"accounts.theme.importPaste": "Code de partage ou JSON",
+	"accounts.theme.importGo": "Ajouter à Mes thèmes",
+	"accounts.theme.shareBody": "Envoyez le code dans un clavardage ou téléchargez le fichier. N'importe qui peut l'importer.",
+	"accounts.theme.shareCode": "Code de partage"
 }

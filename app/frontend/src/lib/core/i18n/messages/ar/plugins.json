@@ -425,5 +425,12 @@
 	"plugins.info.access": "يمكنه الوصول · {n}",
 	"plugins.info.events": "{n} أحداث",
 	"plugins.info.privacy": "الخصوصية",
-	"plugins.info.more": "المزيد"
+	"plugins.info.more": "المزيد",
+	"plugins.cat.community": "المجتمع",
+	"plugins.cat.libraryTools": "أدوات المكتبة",
+	"plugins.cat.mediaServers": "خوادم الوسائط",
+	"plugins.cat.remoteAccess": "الوصول عن بُعد",
+	"plugins.cat.sources": "المصادر",
+	"plugins.cat.tools": "الأدوات",
+	"plugins.download": "{n} تنزيل"
 }

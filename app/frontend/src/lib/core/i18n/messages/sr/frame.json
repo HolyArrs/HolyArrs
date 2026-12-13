@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Иди на",
 	"frame.nav.active": "{n} активно, {percent}%",
 	"frame.nav.decide": "{n} захтева одлуку",
+	"frame.nav.decideOne": "{n} чека одлуку",
 	"frame.bell.approved": "Захтев је одобрен",
 	"frame.bell.turnedDown": "Захтев је одбијен",
 	"frame.bell.ready": "Спремно за гледање",

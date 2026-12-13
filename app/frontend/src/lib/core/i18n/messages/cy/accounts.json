@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Cyfres 2 wedi'i hychwanegu",
 	"accounts.theme.demo.inCinemas": "Ffilm · Mewn sinemâu",
 	"accounts.theme.demo.digital": "Ffilm · Rhyddhad digidol",
-	"accounts.theme.demo.episode": "C1 P{n}"
+	"accounts.theme.demo.episode": "C1 P{n}",
+	"accounts.theme.importBody": "Dewiswch ffeil thema, neu gludwch god rhannu neu JSON thema.",
+	"accounts.theme.importFile": "Dewis ffeil",
+	"accounts.theme.importPaste": "Cod rhannu neu JSON",
+	"accounts.theme.importGo": "Ychwanegu at Fy themâu",
+	"accounts.theme.shareBody": "Anfonwch y cod mewn sgwrs neu lawrlwythwch y ffeil. Gall unrhyw un ei mewnforio.",
+	"accounts.theme.shareCode": "Cod rhannu"
 }

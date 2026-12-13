@@ -137,7 +137,7 @@
 	"accounts.sso.on": "ఆన్",
 	"accounts.sso.off": "ఆఫ్",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "క్లయింట్ ID",
 	"accounts.sso.callback": "కాల్‌బ్యాక్",
 	"accounts.sso.newPeople": "కొత్తవారు",
 	"accounts.sso.mayJoin": "చేరవచ్చు",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "సీజన్ 2 జోడించబడింది",
 	"accounts.theme.demo.inCinemas": "సినిమా · థియేటర్లలో",
 	"accounts.theme.demo.digital": "సినిమా · డిజిటల్ విడుదల",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "థీమ్ ఫైల్‌ను ఎంచుకోండి, లేదా షేర్ కోడ్ లేదా థీమ్ JSON పేస్ట్ చేయండి.",
+	"accounts.theme.importFile": "ఫైల్ ఎంచుకోండి",
+	"accounts.theme.importPaste": "షేర్ కోడ్ లేదా JSON",
+	"accounts.theme.importGo": "నా థీమ్‌లకు జోడించండి",
+	"accounts.theme.shareBody": "కోడ్‌ను చాట్‌లో పంపండి లేదా ఫైల్ డౌన్‌లోడ్ చేయండి. ఎవరైనా ఇంపోర్ట్ చేయవచ్చు.",
+	"accounts.theme.shareCode": "షేర్ కోడ్"
 }

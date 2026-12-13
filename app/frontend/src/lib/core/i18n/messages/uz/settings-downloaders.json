@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "Yuklamalar xato ketganda",
 	"settings.downloaders.removeFailedDl": "Muvaffaqiyatsiz yuklamalarni yuklovchidan olib tashlash",
 	"settings.downloaders.removeFailedHint": "Ularning fayllarini ham o'chiradi",
+	"settings.downloaders.removeStalled": "Toʻxtab qolgan va oʻlik torrentlarni ham olib tashlash",
+	"settings.downloaders.removeStalledHint": "Oʻchirilsa, ular tarqatishda davom etadi. holyarrs-keep tegli torrent toʻxtab qolgani uchun hech qachon muvaffaqiyatsiz sanalmaydi.",
 	"settings.downloaders.failedNothing": "Yuklama muvaffaqiyatsiz bo'lib, boshqa hech narsa mos kelmasa",
 	"settings.downloaders.failedNothingHint": "Faqat hech qanday nusxa bo'lmaganda. «Kutishda davom etish» yangi relizlarni qidirishda davom etadi.",
 	"settings.downloaders.failedAsk": "Mendan so'rash",

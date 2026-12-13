@@ -425,5 +425,12 @@
 	"plugins.info.access": "Var piekļūt · {n}",
 	"plugins.info.events": "Notikumi: {n}",
 	"plugins.info.privacy": "Privātums",
-	"plugins.info.more": "Vairāk"
+	"plugins.info.more": "Vairāk",
+	"plugins.cat.community": "Kopiena",
+	"plugins.cat.libraryTools": "Bibliotēkas rīki",
+	"plugins.cat.mediaServers": "Mediju serveri",
+	"plugins.cat.remoteAccess": "Attālā piekļuve",
+	"plugins.cat.sources": "Avoti",
+	"plugins.cat.tools": "Rīki",
+	"plugins.download": "{n} lejupielāde"
 }

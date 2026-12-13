@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Pievienota 2. sezona",
 	"accounts.theme.demo.inCinemas": "Filma · Kinoteātros",
 	"accounts.theme.demo.digital": "Filma · Digitālais izlaidums",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Izvēlies motīva failu vai ielīmē kopīgošanas kodu vai motīva JSON.",
+	"accounts.theme.importFile": "Izvēlēties failu",
+	"accounts.theme.importPaste": "Kopīgošanas kods vai JSON",
+	"accounts.theme.importGo": "Pievienot Maniem motīviem",
+	"accounts.theme.shareBody": "Nosūti kodu tērzēšanā vai lejupielādē failu. Ikviens to var importēt.",
+	"accounts.theme.shareCode": "Kopīgošanas kods"
 }

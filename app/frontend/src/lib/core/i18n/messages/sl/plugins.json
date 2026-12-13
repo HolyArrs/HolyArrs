@@ -425,5 +425,12 @@
 	"plugins.info.access": "Ima dostop · {n}",
 	"plugins.info.events": "{n} dogodkov",
 	"plugins.info.privacy": "Zasebnost",
-	"plugins.info.more": "Več"
+	"plugins.info.more": "Več",
+	"plugins.cat.community": "Skupnost",
+	"plugins.cat.libraryTools": "Orodja knjižnice",
+	"plugins.cat.mediaServers": "Medijski strežniki",
+	"plugins.cat.remoteAccess": "Oddaljeni dostop",
+	"plugins.cat.sources": "Viri",
+	"plugins.cat.tools": "Orodja",
+	"plugins.download": "{n} prenos"
 }

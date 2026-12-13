@@ -425,5 +425,12 @@
 	"plugins.info.access": "Хандах боломжтой · {n}",
 	"plugins.info.events": "{n} үйл явдал",
 	"plugins.info.privacy": "Нууцлал",
-	"plugins.info.more": "Дэлгэрэнгүй"
+	"plugins.info.more": "Дэлгэрэнгүй",
+	"plugins.cat.community": "Олон нийт",
+	"plugins.cat.libraryTools": "Сангийн хэрэгслүүд",
+	"plugins.cat.mediaServers": "Медиа серверүүд",
+	"plugins.cat.remoteAccess": "Алсын хандалт",
+	"plugins.cat.sources": "Эх сурвалжууд",
+	"plugins.cat.tools": "Хэрэгслүүд",
+	"plugins.download": "{n} татан авалт"
 }

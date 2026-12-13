@@ -425,5 +425,12 @@
 	"plugins.info.access": "May access sa · {n}",
 	"plugins.info.events": "{n} event",
 	"plugins.info.privacy": "Privacy",
-	"plugins.info.more": "Iba pa"
+	"plugins.info.more": "Iba pa",
+	"plugins.cat.community": "Komunidad",
+	"plugins.cat.libraryTools": "Mga tool sa library",
+	"plugins.cat.mediaServers": "Mga media server",
+	"plugins.cat.remoteAccess": "Malayuang access",
+	"plugins.cat.sources": "Mga source",
+	"plugins.cat.tools": "Mga tool",
+	"plugins.download": "{n} download"
 }

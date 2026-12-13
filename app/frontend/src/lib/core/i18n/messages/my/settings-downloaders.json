@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "ဒေါင်းလုဒ်များ မှားသွားသည့်အခါ",
 	"settings.downloaders.removeFailedDl": "မအောင်မြင်သော ဒေါင်းလုဒ်များကို Downloader မှ ဖယ်ရှားရန်",
 	"settings.downloaders.removeFailedHint": "၎င်းတို့၏ ဖိုင်များကိုပါ ဖျက်သည်",
+	"settings.downloaders.removeStalled": "ရပ်တန့်နေပြီး သေနေသော torrent များကိုလည်း ဖယ်ရှားပါ",
+	"settings.downloaders.removeStalledHint": "ပိတ်ထားလျှင် ၎င်းတို့ ဆက်လက် seed လုပ်သည်။ holyarrs-keep tag ပါသော torrent ကို ရပ်တန့်ခြင်းကြောင့် မအောင်မြင်ဟု ဘယ်တော့မှ မသတ်မှတ်ပါ။",
 	"settings.downloaders.failedNothing": "ဒေါင်းလုဒ် မအောင်မြင်ပြီး အခြားဘာမှ မအောင်သည့်အခါ",
 	"settings.downloaders.failedNothingHint": "မိတ္တူ မရှိသေးမှသာ။ ဆက်စောင့်ရန် က Release အသစ်များကို ဆက်ရှာသည်။",
 	"settings.downloaders.failedAsk": "ကျွန်ုပ်ကို မေးပါ",

@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "أُضيف الموسم 2",
 	"accounts.theme.demo.inCinemas": "فيلم · في دور السينما",
 	"accounts.theme.demo.digital": "فيلم · إصدار رقمي",
-	"accounts.theme.demo.episode": "م1 ح{n}"
+	"accounts.theme.demo.episode": "م1 ح{n}",
+	"accounts.theme.importBody": "اختر ملف سمة، أو الصق رمز مشاركة أو JSON لسمة.",
+	"accounts.theme.importFile": "اختر ملفًا",
+	"accounts.theme.importPaste": "رمز مشاركة أو JSON",
+	"accounts.theme.importGo": "أضف إلى سماتي",
+	"accounts.theme.shareBody": "أرسل الرمز في محادثة أو نزّل الملف. يمكن لأي شخص استيراده.",
+	"accounts.theme.shareCode": "رمز المشاركة"
 }

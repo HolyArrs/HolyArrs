@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Seisoen 2 bygevoeg",
 	"accounts.theme.demo.inCinemas": "Film · In teaters",
 	"accounts.theme.demo.digital": "Film · Digitale vrystelling",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Kies 'n temalêer, of plak 'n deelkode of tema-JSON.",
+	"accounts.theme.importFile": "Kies lêer",
+	"accounts.theme.importPaste": "Deelkode of JSON",
+	"accounts.theme.importGo": "Voeg by My temas",
+	"accounts.theme.shareBody": "Stuur die kode in 'n klets of laai die lêer af. Enigiemand kan dit invoer.",
+	"accounts.theme.shareCode": "Deelkode"
 }

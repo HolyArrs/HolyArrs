@@ -425,5 +425,12 @@
 	"plugins.info.access": "Có quyền truy cập · {n}",
 	"plugins.info.events": "{n} sự kiện",
 	"plugins.info.privacy": "Quyền riêng tư",
-	"plugins.info.more": "Thêm"
+	"plugins.info.more": "Thêm",
+	"plugins.cat.community": "Cộng đồng",
+	"plugins.cat.libraryTools": "Công cụ thư viện",
+	"plugins.cat.mediaServers": "Máy chủ media",
+	"plugins.cat.remoteAccess": "Truy cập từ xa",
+	"plugins.cat.sources": "Nguồn",
+	"plugins.cat.tools": "Công cụ",
+	"plugins.download": "{n} lượt tải"
 }

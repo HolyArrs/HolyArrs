@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Isizini 2 yengeziwe",
 	"accounts.theme.demo.inCinemas": "Ifilimu · Emabhayisikobho",
 	"accounts.theme.demo.digital": "Ifilimu · Ukukhishwa kwedijithali",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Khetha ifayela letimu, noma unamathisele ikhodi yokwabelana noma i-JSON yetimu.",
+	"accounts.theme.importFile": "Khetha ifayela",
+	"accounts.theme.importPaste": "Ikhodi yokwabelana noma i-JSON",
+	"accounts.theme.importGo": "Engeza kumatimu ami",
+	"accounts.theme.shareBody": "Thumela ikhodi engxoxweni noma udawunilode ifayela. Noma ubani angayingenisa.",
+	"accounts.theme.shareCode": "Ikhodi yokwabelana"
 }

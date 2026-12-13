@@ -425,5 +425,12 @@
 	"plugins.info.access": "აქვს წვდომა · {n}",
 	"plugins.info.events": "{n} მოვლენა",
 	"plugins.info.privacy": "კონფიდენციალურობა",
-	"plugins.info.more": "მეტი"
+	"plugins.info.more": "მეტი",
+	"plugins.cat.community": "საზოგადოება",
+	"plugins.cat.libraryTools": "ბიბლიოთეკის ხელსაწყოები",
+	"plugins.cat.mediaServers": "მედიასერვერები",
+	"plugins.cat.remoteAccess": "დისტანციური წვდომა",
+	"plugins.cat.sources": "წყაროები",
+	"plugins.cat.tools": "ხელსაწყოები",
+	"plugins.download": "{n} ჩამოტვირთვა"
 }

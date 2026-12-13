@@ -425,5 +425,12 @@
 	"plugins.info.access": "ਪਹੁੰਚ · {n}",
 	"plugins.info.events": "{n} ਘਟਨਾਵਾਂ",
 	"plugins.info.privacy": "ਪਰਦੇਦਾਰੀ",
-	"plugins.info.more": "ਹੋਰ"
+	"plugins.info.more": "ਹੋਰ",
+	"plugins.cat.community": "ਭਾਈਚਾਰਾ",
+	"plugins.cat.libraryTools": "ਲਾਇਬ੍ਰੇਰੀ ਟੂਲ",
+	"plugins.cat.mediaServers": "ਮੀਡੀਆ ਸਰਵਰ",
+	"plugins.cat.remoteAccess": "ਰਿਮੋਟ ਪਹੁੰਚ",
+	"plugins.cat.sources": "ਸਰੋਤ",
+	"plugins.cat.tools": "ਟੂਲ",
+	"plugins.download": "{n} ਡਾਊਨਲੋਡ"
 }

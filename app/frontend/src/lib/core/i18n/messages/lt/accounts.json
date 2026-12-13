@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Pridėtas 2 sezonas",
 	"accounts.theme.demo.inCinemas": "Filmas · Kino teatruose",
 	"accounts.theme.demo.digital": "Filmas · Skaitmeninis leidimas",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Pasirinkite temos failą arba įklijuokite bendrinimo kodą ar temos JSON.",
+	"accounts.theme.importFile": "Pasirinkti failą",
+	"accounts.theme.importPaste": "Bendrinimo kodas arba JSON",
+	"accounts.theme.importGo": "Pridėti prie Mano temų",
+	"accounts.theme.shareBody": "Nusiųskite kodą pokalbyje arba atsisiųskite failą. Importuoti gali bet kas.",
+	"accounts.theme.shareCode": "Bendrinimo kodas"
 }

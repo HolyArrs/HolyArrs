@@ -938,5 +938,11 @@
 	"accounts.theme.demo.inCinemas": "Kvikmynd · Í bíó",
 	"accounts.theme.demo.digital": "Kvikmynd · Stafræn útgáfa",
 	"accounts.theme.demo.episode": "S1 E{n}",
-	"accounts.login.signedOutNote": "Þú varst skráð(ur) út. Skráðu þig inn og við förum með þig til baka."
+	"accounts.login.signedOutNote": "Þú varst skráð(ur) út. Skráðu þig inn og við förum með þig til baka.",
+	"accounts.theme.importBody": "Veldu þemaskrá, eða límdu inn deilikóða eða þema-JSON.",
+	"accounts.theme.importFile": "Velja skrá",
+	"accounts.theme.importPaste": "Deilikóði eða JSON",
+	"accounts.theme.importGo": "Bæta við Mín þemu",
+	"accounts.theme.shareBody": "Sendu kóðann í spjalli eða sæktu skrána. Hver sem er getur flutt hana inn.",
+	"accounts.theme.shareCode": "Deilikóði"
 }

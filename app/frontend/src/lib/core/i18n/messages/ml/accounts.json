@@ -137,7 +137,7 @@
 	"accounts.sso.on": "ഓൺ",
 	"accounts.sso.off": "ഓഫ്",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ക്ലയന്റ് ID",
 	"accounts.sso.callback": "കോൾബാക്ക്",
 	"accounts.sso.newPeople": "പുതിയ ആളുകൾ",
 	"accounts.sso.mayJoin": "ചേരാം",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "സീസൺ 2 ചേർത്തു",
 	"accounts.theme.demo.inCinemas": "സിനിമ · തിയേറ്ററുകളിൽ",
 	"accounts.theme.demo.digital": "സിനിമ · ഡിജിറ്റൽ റിലീസ്",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "ഒരു തീം ഫയൽ തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ ഷെയർ കോഡോ തീം JSON-ഓ ഒട്ടിക്കുക.",
+	"accounts.theme.importFile": "ഫയൽ തിരഞ്ഞെടുക്കുക",
+	"accounts.theme.importPaste": "ഷെയർ കോഡ് അല്ലെങ്കിൽ JSON",
+	"accounts.theme.importGo": "എന്റെ തീമുകളിലേക്ക് ചേർക്കുക",
+	"accounts.theme.shareBody": "കോഡ് ചാറ്റിൽ അയയ്ക്കുക അല്ലെങ്കിൽ ഫയൽ ഡൗൺലോഡ് ചെയ്യുക. ആർക്കും ഇംപോർട്ട് ചെയ്യാം.",
+	"accounts.theme.shareCode": "ഷെയർ കോഡ്"
 }

@@ -425,5 +425,12 @@
 	"plugins.info.access": "Sar daiteke · {n}",
 	"plugins.info.events": "{n} gertaera",
 	"plugins.info.privacy": "Pribatutasuna",
-	"plugins.info.more": "Gehiago"
+	"plugins.info.more": "Gehiago",
+	"plugins.cat.community": "Komunitatea",
+	"plugins.cat.libraryTools": "Liburutegi-tresnak",
+	"plugins.cat.mediaServers": "Multimedia-zerbitzariak",
+	"plugins.cat.remoteAccess": "Urruneko sarbidea",
+	"plugins.cat.sources": "Iturriak",
+	"plugins.cat.tools": "Tresnak",
+	"plugins.download": "{n} deskarga"
 }

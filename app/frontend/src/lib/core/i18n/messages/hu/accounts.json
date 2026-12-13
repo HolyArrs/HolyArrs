@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "2. évad hozzáadva",
 	"accounts.theme.demo.inCinemas": "Film · Moziban",
 	"accounts.theme.demo.digital": "Film · Digitális megjelenés",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Válassz témafájlt, vagy illessz be megosztási kódot vagy téma JSON-t.",
+	"accounts.theme.importFile": "Fájl kiválasztása",
+	"accounts.theme.importPaste": "Megosztási kód vagy JSON",
+	"accounts.theme.importGo": "Hozzáadás a Saját témákhoz",
+	"accounts.theme.shareBody": "Küldd el a kódot csevegésben, vagy töltsd le a fájlt. Bárki importálhatja.",
+	"accounts.theme.shareCode": "Megosztási kód"
 }

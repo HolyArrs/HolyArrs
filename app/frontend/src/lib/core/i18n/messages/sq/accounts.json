@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "U shtua sezoni 2",
 	"accounts.theme.demo.inCinemas": "Film · Në kinema",
 	"accounts.theme.demo.digital": "Film · Publikim dixhital",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Zgjidh një skedar teme, ose ngjit një kod ndarjeje apo JSON teme.",
+	"accounts.theme.importFile": "Zgjidh skedarin",
+	"accounts.theme.importPaste": "Kod ndarjeje ose JSON",
+	"accounts.theme.importGo": "Shto te Temat e mia",
+	"accounts.theme.shareBody": "Dërgoje kodin në një bisedë ose shkarko skedarin. Kushdo mund ta importojë.",
+	"accounts.theme.shareCode": "Kodi i ndarjes"
 }

@@ -425,5 +425,12 @@
 	"plugins.info.access": "Має доступ · {n}",
 	"plugins.info.events": "Подій: {n}",
 	"plugins.info.privacy": "Приватність",
-	"plugins.info.more": "Більше"
+	"plugins.info.more": "Більше",
+	"plugins.cat.community": "Спільнота",
+	"plugins.cat.libraryTools": "Інструменти бібліотеки",
+	"plugins.cat.mediaServers": "Медіасервери",
+	"plugins.cat.remoteAccess": "Віддалений доступ",
+	"plugins.cat.sources": "Джерела",
+	"plugins.cat.tools": "Інструменти",
+	"plugins.download": "{n} завантаження"
 }

@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "Nodi wedi methu",
 	"ui.ask.reset": "Ailosod",
 	"ui.ask.import": "Mewnforio",
-	"ui.chip.excluded": "wedi'i hepgor"
+	"ui.chip.excluded": "wedi'i hepgor",
+	"ui.awards.winner": "Enillydd {award}",
+	"ui.awards.nominee": "Enwebai {award}",
+	"ui.awards.count": "{n} gwobr {award}",
+	"ui.reviews.rating": "{n} sgôr",
+	"ui.reviews.ratings": "{n} sgôr"
 }

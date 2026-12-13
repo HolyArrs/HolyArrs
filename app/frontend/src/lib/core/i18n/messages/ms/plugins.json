@@ -425,5 +425,12 @@
 	"plugins.info.access": "Boleh akses · {n}",
 	"plugins.info.events": "{n} acara",
 	"plugins.info.privacy": "Privasi",
-	"plugins.info.more": "Lagi"
+	"plugins.info.more": "Lagi",
+	"plugins.cat.community": "Komuniti",
+	"plugins.cat.libraryTools": "Alat pustaka",
+	"plugins.cat.mediaServers": "Pelayan media",
+	"plugins.cat.remoteAccess": "Akses jauh",
+	"plugins.cat.sources": "Sumber",
+	"plugins.cat.tools": "Alat",
+	"plugins.download": "{n} muat turun"
 }

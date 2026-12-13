@@ -425,5 +425,12 @@
 	"plugins.info.access": "Juurdepääs · {n}",
 	"plugins.info.events": "{n} sündmust",
 	"plugins.info.privacy": "Privaatsus",
-	"plugins.info.more": "Rohkem"
+	"plugins.info.more": "Rohkem",
+	"plugins.cat.community": "Kogukond",
+	"plugins.cat.libraryTools": "Kogu tööriistad",
+	"plugins.cat.mediaServers": "Meediaserverid",
+	"plugins.cat.remoteAccess": "Kaugjuurdepääs",
+	"plugins.cat.sources": "Allikad",
+	"plugins.cat.tools": "Tööriistad",
+	"plugins.download": "{n} allalaadimine"
 }

@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "වෙත යන්න",
 	"frame.nav.active": "{n} ක් සක්‍රියයි, {percent}%",
 	"frame.nav.decide": "{n} කට තීරණයක් අවශ්‍යයි",
+	"frame.nav.decideOne": "{n} තීරණයක් බලාපොරොත්තුවෙන්",
 	"frame.bell.approved": "ඉල්ලීම අනුමත විය",
 	"frame.bell.turnedDown": "ඉල්ලීම ප්‍රතික්ෂේප විය",
 	"frame.bell.ready": "නැරඹීමට සූදානම්",

@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Sæson 2 tilføjet",
 	"accounts.theme.demo.inCinemas": "Film · I biografen",
 	"accounts.theme.demo.digital": "Film · Digital udgivelse",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Vælg en temafil, eller indsæt en delekode eller tema-JSON.",
+	"accounts.theme.importFile": "Vælg fil",
+	"accounts.theme.importPaste": "Delekode eller JSON",
+	"accounts.theme.importGo": "Tilføj til Mine temaer",
+	"accounts.theme.shareBody": "Send koden i en chat, eller download filen. Alle kan importere den.",
+	"accounts.theme.shareCode": "Delekode"
 }

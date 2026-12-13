@@ -425,5 +425,12 @@
 	"plugins.info.access": "Доступ · {n}",
 	"plugins.info.events": "Событий: {n}",
 	"plugins.info.privacy": "Конфиденциальность",
-	"plugins.info.more": "Ещё"
+	"plugins.info.more": "Ещё",
+	"plugins.cat.community": "Сообщество",
+	"plugins.cat.libraryTools": "Инструменты библиотеки",
+	"plugins.cat.mediaServers": "Медиасерверы",
+	"plugins.cat.remoteAccess": "Удалённый доступ",
+	"plugins.cat.sources": "Источники",
+	"plugins.cat.tools": "Инструменты",
+	"plugins.download": "{n} загрузка"
 }

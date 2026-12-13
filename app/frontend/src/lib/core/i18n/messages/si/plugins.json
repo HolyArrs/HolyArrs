@@ -425,5 +425,12 @@
 	"plugins.info.access": "ප්‍රවේශ විය හැක · {n}",
 	"plugins.info.events": "සිදුවීම් {n}",
 	"plugins.info.privacy": "පෞද්ගලිකත්වය",
-	"plugins.info.more": "තවත්"
+	"plugins.info.more": "තවත්",
+	"plugins.cat.community": "ප්‍රජාව",
+	"plugins.cat.libraryTools": "පුස්තකාල මෙවලම්",
+	"plugins.cat.mediaServers": "මාධ්‍ය සේවාදායක",
+	"plugins.cat.remoteAccess": "දුරස්ථ ප්‍රවේශය",
+	"plugins.cat.sources": "මූලාශ්‍ර",
+	"plugins.cat.tools": "මෙවලම්",
+	"plugins.download": "බාගැනීම් {n}"
 }

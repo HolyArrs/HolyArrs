@@ -137,7 +137,7 @@
 	"accounts.sso.on": "آن",
 	"accounts.sso.off": "آف",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "کلائنٹ ID",
 	"accounts.sso.callback": "کال بیک",
 	"accounts.sso.newPeople": "نئے لوگ",
 	"accounts.sso.mayJoin": "شامل ہو سکتے ہیں",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "سیزن 2 شامل ہوا",
 	"accounts.theme.demo.inCinemas": "فلم · سینما گھروں میں",
 	"accounts.theme.demo.digital": "فلم · ڈیجیٹل ریلیز",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "تھیم فائل چنیں، یا شیئر کوڈ یا تھیم JSON پیسٹ کریں۔",
+	"accounts.theme.importFile": "فائل چنیں",
+	"accounts.theme.importPaste": "شیئر کوڈ یا JSON",
+	"accounts.theme.importGo": "میری تھیمز میں شامل کریں",
+	"accounts.theme.shareBody": "کوڈ کسی چیٹ میں بھیجیں یا فائل ڈاؤن لوڈ کریں۔ کوئی بھی اسے امپورٹ کر سکتا ہے۔",
+	"accounts.theme.shareCode": "شیئر کوڈ"
 }

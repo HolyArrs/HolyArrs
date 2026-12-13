@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Tempada 2 engadida",
 	"accounts.theme.demo.inCinemas": "Filme · Nos cines",
 	"accounts.theme.demo.digital": "Filme · Estrea dixital",
-	"accounts.theme.demo.episode": "T1 E{n}"
+	"accounts.theme.demo.episode": "T1 E{n}",
+	"accounts.theme.importBody": "Escolle un ficheiro de tema ou pega un código para compartir ou o JSON dun tema.",
+	"accounts.theme.importFile": "Escoller ficheiro",
+	"accounts.theme.importPaste": "Código para compartir ou JSON",
+	"accounts.theme.importGo": "Engadir a Os meus temas",
+	"accounts.theme.shareBody": "Envía o código nun chat ou descarga o ficheiro. Calquera pode importalo.",
+	"accounts.theme.shareCode": "Código para compartir"
 }

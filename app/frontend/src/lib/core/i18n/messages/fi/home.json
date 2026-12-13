@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "katoaa, jos kontti luodaan uudelleen",
 	"home.downloads": "Lataukset",
 	"home.waitingForTheirFiles": "odottavat tiedostojaan",
+	"home.waitingToBeCleared": "odottaa poistamista",
+	"home.noSaveFolder": "ei tallennuskansiota",
+	"home.noSaveFolderMany": "ei tallennuskansiota",
 	"home.masterKey": "Pääavain",
 	"home.noKeyKitSaved": "avainpakettia ei ole tallennettu",
 	"home.trailers": "Trailerit",
@@ -55,6 +58,7 @@
 	"home.health": "kunto",
 	"home.homeCouldNotCheck": "Koti ei voinut tarkistaa kohdetta {what} juuri nyt.",
 	"home.needADecision": "{n} vaatii päätöksen",
+	"home.needADecisionOne": "{n} vaatii päätöksen",
 	"home.downloadsFailed": "{n} latausta epäonnistui",
 	"home.moreOnHealth": "{n} lisää Kunnossa",
 	"home.moreOnStatus": "{n} lisää Tilassa",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Metatietopalvelin alhaalla",
 	"home.metadataServerOnline": "Metatietopalvelin verkossa",
 	"home.homeCouldNotRead3": "Koti ei voinut lukea latauksia juuri nyt.",
-	"home.waitingToBeCleared": "odottaa poistamista",
-	"home.noSaveFolder": "ei tallennuskansiota",
-	"home.noSaveFolderMany": "ei tallennuskansiota",
 	"home.off": "Pois",
 	"home.sourcesOff": "Pois päältä Osissa",
 	"home.noneForSources": "puuttuu siihen, mitä lähteesi löytävät",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Tällä viikolla ilmestyvät suositut julkaisut",
 	"home.peopleCheck": "Henkilötarkistus",
 	"home.cantReadUsers": "käyttäjäluetteloa ei voi lukea",
+	"home.pluginImportCheck": "Laajennuksen tuontitarkistus",
 	"home.joined.title": "Tervetuloa, {name}",
 	"home.joined.find": "Löydä jotain kohdasta {explore} tai {search}.",
 	"home.joined.ask": "Napauta nimikkeessä {request}, niin saat sen. Voit pyytää:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Selvä",
 	"home.joined.explore": "Avaa {explore}",
 	"home.joined.watch": "Katso palvelimella {server}: kirjaudu käyttäjänä {account}.",
-	"home.joined.open": "Avaa {server}",
-	"home.pluginImportCheck": "Laajennuksen tuontitarkistus"
+	"home.joined.open": "Avaa {server}"
 }

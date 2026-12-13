@@ -313,11 +313,11 @@ export function shownName(p: Pick<Plugin, 'id' | 'name'>): string {
 /** The tab a plugin sits under: its manifest category, or Other. */
 export const categoryOf = (p: Plugin): string => p.category?.trim() || 'Other';
 
-const knownCategories = new Set(['sync', 'chat', 'ai', 'lists', 'home', 'library', 'downloads', 'subtitles', 'backup', 'automation', 'requests', 'music', 'look', 'network', 'other']);
+const knownCategories = new Set(['sync', 'chat', 'ai', 'lists', 'home', 'library', 'downloads', 'subtitles', 'backup', 'automation', 'requests', 'music', 'look', 'network', 'other', 'community', 'libraryTools', 'mediaServers', 'remoteAccess', 'sources', 'tools']);
 
 /** A category in plain words: ours for the known ones, else as the manifest wrote it. */
 export function categoryLabel(c: string): string {
-	const k = c.toLowerCase();
+	const k = c.toLowerCase().replace(/ (\w)/g, (_, x: string) => x.toUpperCase());
 	return knownCategories.has(k) ? t(`plugins.cat.${k}`) : c;
 }
 

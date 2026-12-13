@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Açık",
 	"accounts.sso.off": "Kapalı",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "İstemci kimliği",
 	"accounts.sso.callback": "Geri çağırma",
 	"accounts.sso.newPeople": "Yeni kişiler",
 	"accounts.sso.mayJoin": "Katılabilir",
@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "Giriş sayfasında tek oturum açma düğmesini göster",
 	"accounts.sso.issuerHint": "Sağlayıcının issuer adresi, yayınladığı haliyle aynen (https://).",
 	"accounts.sso.test": "Dene",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "İstemci gizli anahtarı",
 	"accounts.sso.secretSaved": "Bir secret kayıtlı; asla gösterilmez. Korumak için bunu boş bırak.",
 	"accounts.sso.secretNew": "Şifreli saklanır ve bir daha gösterilmez.",
 	"accounts.sso.publicClient": "Public client (secret yok; sağlayıcı bunun için ayarlı)",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "2. sezon eklendi",
 	"accounts.theme.demo.inCinemas": "Film · Sinemalarda",
 	"accounts.theme.demo.digital": "Film · Dijital yayın",
-	"accounts.theme.demo.episode": "S1 B{n}"
+	"accounts.theme.demo.episode": "S1 B{n}",
+	"accounts.theme.importBody": "Bir tema dosyası seç ya da paylaşım kodu veya tema JSON'u yapıştır.",
+	"accounts.theme.importFile": "Dosya seç",
+	"accounts.theme.importPaste": "Paylaşım kodu veya JSON",
+	"accounts.theme.importGo": "Temalarım'a ekle",
+	"accounts.theme.shareBody": "Kodu bir sohbette gönder ya da dosyayı indir. Herkes içe aktarabilir.",
+	"accounts.theme.shareCode": "Paylaşım kodu"
 }

@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Dodana sezona 2",
 	"accounts.theme.demo.inCinemas": "Film · U kinima",
 	"accounts.theme.demo.digital": "Film · Digitalno izdanje",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Odaberite datoteku teme ili zalijepite kod za dijeljenje ili JSON teme.",
+	"accounts.theme.importFile": "Odaberi datoteku",
+	"accounts.theme.importPaste": "Kod za dijeljenje ili JSON",
+	"accounts.theme.importGo": "Dodaj u Moje teme",
+	"accounts.theme.shareBody": "Pošaljite kod u chatu ili preuzmite datoteku. Svako je može uvesti.",
+	"accounts.theme.shareCode": "Kod za dijeljenje"
 }

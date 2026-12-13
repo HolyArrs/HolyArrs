@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Hidup",
 	"accounts.sso.off": "Mati",
 	"accounts.sso.issuer": "Pengeluar",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ID Klien",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "Orang baharu",
 	"accounts.sso.mayJoin": "Boleh menyertai",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Musim 2 ditambah",
 	"accounts.theme.demo.inCinemas": "Filem · Di pawagam",
 	"accounts.theme.demo.digital": "Filem · Keluaran digital",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Pilih fail tema, atau tampal kod kongsi atau JSON tema.",
+	"accounts.theme.importFile": "Pilih fail",
+	"accounts.theme.importPaste": "Kod kongsi atau JSON",
+	"accounts.theme.importGo": "Tambah ke Tema saya",
+	"accounts.theme.shareBody": "Hantar kod dalam sembang atau muat turun fail. Sesiapa sahaja boleh mengimportnya.",
+	"accounts.theme.shareCode": "Kod kongsi"
 }

@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "עונה 2 נוספה",
 	"accounts.theme.demo.inCinemas": "סרט · בקולנוע",
 	"accounts.theme.demo.digital": "סרט · יציאה דיגיטלית",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "בחרו קובץ ערכת נושא, או הדביקו קוד שיתוף או JSON של ערכת נושא.",
+	"accounts.theme.importFile": "בחירת קובץ",
+	"accounts.theme.importPaste": "קוד שיתוף או JSON",
+	"accounts.theme.importGo": "הוספה לערכות הנושא שלי",
+	"accounts.theme.shareBody": "שלחו את הקוד בצ'אט או הורידו את הקובץ. כל אחד יכול לייבא אותו.",
+	"accounts.theme.shareCode": "קוד שיתוף"
 }

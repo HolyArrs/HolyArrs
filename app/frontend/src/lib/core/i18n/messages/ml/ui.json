@@ -236,5 +236,10 @@
 	"ui.ask.markFailed": "പരാജയമായി അടയാളപ്പെടുത്തുക",
 	"ui.ask.reset": "റീസെറ്റ്",
 	"ui.ask.import": "ഇംപോർട്ട്",
-	"ui.chip.excluded": "ഒഴിവാക്കി"
+	"ui.chip.excluded": "ഒഴിവാക്കി",
+	"ui.awards.winner": "{award} ജേതാവ്",
+	"ui.awards.nominee": "{award} നോമിനി",
+	"ui.awards.count": "{n} {award} പുരസ്കാരങ്ങൾ",
+	"ui.reviews.rating": "{n} റേറ്റിംഗ്",
+	"ui.reviews.ratings": "{n} റേറ്റിംഗുകൾ"
 }

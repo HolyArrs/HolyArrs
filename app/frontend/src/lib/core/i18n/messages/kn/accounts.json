@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "ಸೀಸನ್ 2 ಸೇರಿಸಲಾಗಿದೆ",
 	"accounts.theme.demo.inCinemas": "ಚಲನಚಿತ್ರ · ಚಿತ್ರಮಂದಿರಗಳಲ್ಲಿ",
 	"accounts.theme.demo.digital": "ಚಲನಚಿತ್ರ · ಡಿಜಿಟಲ್ ಬಿಡುಗಡೆ",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "ಥೀಮ್ ಫೈಲ್ ಆರಿಸಿ, ಅಥವಾ ಹಂಚಿಕೆ ಕೋಡ್ ಅಥವಾ ಥೀಮ್ JSON ಅಂಟಿಸಿ.",
+	"accounts.theme.importFile": "ಫೈಲ್ ಆರಿಸಿ",
+	"accounts.theme.importPaste": "ಹಂಚಿಕೆ ಕೋಡ್ ಅಥವಾ JSON",
+	"accounts.theme.importGo": "ನನ್ನ ಥೀಮ್‌ಗಳಿಗೆ ಸೇರಿಸಿ",
+	"accounts.theme.shareBody": "ಕೋಡ್ ಅನ್ನು ಚಾಟ್‌ನಲ್ಲಿ ಕಳುಹಿಸಿ ಅಥವಾ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ. ಯಾರಾದರೂ ಅದನ್ನು ಆಮದು ಮಾಡಬಹುದು.",
+	"accounts.theme.shareCode": "ಹಂಚಿಕೆ ಕೋಡ್"
 }

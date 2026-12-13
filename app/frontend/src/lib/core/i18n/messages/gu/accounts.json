@@ -137,7 +137,7 @@
 	"accounts.sso.on": "ચાલુ",
 	"accounts.sso.off": "બંધ",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ક્લાયન્ટ ID",
 	"accounts.sso.callback": "કૉલબેક",
 	"accounts.sso.newPeople": "નવા લોકો",
 	"accounts.sso.mayJoin": "જોડાઈ શકે",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "સીઝન 2 ઉમેરાઈ",
 	"accounts.theme.demo.inCinemas": "ફિલ્મ · થિયેટરમાં",
 	"accounts.theme.demo.digital": "ફિલ્મ · ડિજિટલ રિલીઝ",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "થીમ ફાઇલ પસંદ કરો, અથવા શેર કોડ કે થીમ JSON પેસ્ટ કરો.",
+	"accounts.theme.importFile": "ફાઇલ પસંદ કરો",
+	"accounts.theme.importPaste": "શેર કોડ કે JSON",
+	"accounts.theme.importGo": "મારી થીમ્સમાં ઉમેરો",
+	"accounts.theme.shareBody": "કોડ ચેટમાં મોકલો અથવા ફાઇલ ડાઉનલોડ કરો. કોઈપણ તેને ઇમ્પોર્ટ કરી શકે.",
+	"accounts.theme.shareCode": "શેર કોડ"
 }

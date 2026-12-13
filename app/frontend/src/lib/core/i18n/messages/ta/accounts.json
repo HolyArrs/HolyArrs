@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "சீசன் 2 சேர்க்கப்பட்டது",
 	"accounts.theme.demo.inCinemas": "திரைப்படம் · திரையரங்குகளில்",
 	"accounts.theme.demo.digital": "திரைப்படம் · டிஜிட்டல் வெளியீடு",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "தீம் கோப்பைத் தேர்ந்தெடுக்கவும், அல்லது பகிர்வுக் குறியீடு அல்லது தீம் JSON-ஐ ஒட்டவும்.",
+	"accounts.theme.importFile": "கோப்பைத் தேர்ந்தெடு",
+	"accounts.theme.importPaste": "பகிர்வுக் குறியீடு அல்லது JSON",
+	"accounts.theme.importGo": "என் தீம்களில் சேர்",
+	"accounts.theme.shareBody": "குறியீட்டை அரட்டையில் அனுப்பவும் அல்லது கோப்பைப் பதிவிறக்கவும். யார் வேண்டுமானாலும் இறக்கலாம்.",
+	"accounts.theme.shareCode": "பகிர்வுக் குறியீடு"
 }

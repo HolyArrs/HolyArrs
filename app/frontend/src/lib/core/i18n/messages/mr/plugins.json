@@ -425,5 +425,12 @@
 	"plugins.info.access": "प्रवेश आहे · {n}",
 	"plugins.info.events": "{n} घटना",
 	"plugins.info.privacy": "गोपनीयता",
-	"plugins.info.more": "अधिक"
+	"plugins.info.more": "अधिक",
+	"plugins.cat.community": "समुदाय",
+	"plugins.cat.libraryTools": "लायब्ररी साधने",
+	"plugins.cat.mediaServers": "मीडिया सर्व्हर",
+	"plugins.cat.remoteAccess": "रिमोट ॲक्सेस",
+	"plugins.cat.sources": "स्रोत",
+	"plugins.cat.tools": "साधने",
+	"plugins.download": "{n} डाउनलोड"
 }

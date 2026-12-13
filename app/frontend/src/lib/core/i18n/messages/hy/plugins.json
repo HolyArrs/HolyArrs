@@ -425,5 +425,12 @@
 	"plugins.info.access": "Կարող է մուտք գործել · {n}",
 	"plugins.info.events": "{n} իրադարձություն",
 	"plugins.info.privacy": "Գաղտնիություն",
-	"plugins.info.more": "Ավելին"
+	"plugins.info.more": "Ավելին",
+	"plugins.cat.community": "Համայնք",
+	"plugins.cat.libraryTools": "Գրադարանի գործիքներ",
+	"plugins.cat.mediaServers": "Մեդիա սերվերներ",
+	"plugins.cat.remoteAccess": "Հեռավար մուտք",
+	"plugins.cat.sources": "Աղբյուրներ",
+	"plugins.cat.tools": "Գործիքներ",
+	"plugins.download": "{n} ներբեռնում"
 }

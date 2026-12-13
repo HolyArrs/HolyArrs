@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "2-mavsum qo'shildi",
 	"accounts.theme.demo.inCinemas": "Film · Kinoteatrlarda",
 	"accounts.theme.demo.digital": "Film · Raqamli nashr",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Mavzu faylini tanlang yoki ulashish kodi yoki mavzu JSON'ini joylang.",
+	"accounts.theme.importFile": "Faylni tanlash",
+	"accounts.theme.importPaste": "Ulashish kodi yoki JSON",
+	"accounts.theme.importGo": "Mening mavzularimga qo'shish",
+	"accounts.theme.shareBody": "Kodni chatda yuboring yoki faylni yuklab oling. Uni istalgan kishi import qila oladi.",
+	"accounts.theme.shareCode": "Ulashish kodi"
 }

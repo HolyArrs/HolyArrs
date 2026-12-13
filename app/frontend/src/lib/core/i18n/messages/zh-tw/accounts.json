@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "已加入第 2 季",
 	"accounts.theme.demo.inCinemas": "電影 · 院線上映",
 	"accounts.theme.demo.digital": "電影 · 數位發行",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "選擇主題檔案,或貼上分享碼或主題 JSON。",
+	"accounts.theme.importFile": "選擇檔案",
+	"accounts.theme.importPaste": "分享碼或 JSON",
+	"accounts.theme.importGo": "加入我的主題",
+	"accounts.theme.shareBody": "在聊天中傳送代碼或下載檔案。任何人都能匯入。",
+	"accounts.theme.shareCode": "分享碼"
 }

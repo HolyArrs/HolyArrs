@@ -425,5 +425,12 @@
 	"plugins.info.access": "Erişebilir · {n}",
 	"plugins.info.events": "{n} olay",
 	"plugins.info.privacy": "Gizlilik",
-	"plugins.info.more": "Daha fazla"
+	"plugins.info.more": "Daha fazla",
+	"plugins.cat.community": "Topluluk",
+	"plugins.cat.libraryTools": "Kütüphane araçları",
+	"plugins.cat.mediaServers": "Medya sunucuları",
+	"plugins.cat.remoteAccess": "Uzaktan erişim",
+	"plugins.cat.sources": "Kaynaklar",
+	"plugins.cat.tools": "Araçlar",
+	"plugins.download": "{n} indirme"
 }

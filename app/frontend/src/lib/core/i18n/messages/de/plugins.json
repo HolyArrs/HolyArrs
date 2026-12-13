@@ -425,5 +425,12 @@
 	"plugins.info.access": "Zugriff auf · {n}",
 	"plugins.info.events": "{n} Ereignisse",
 	"plugins.info.privacy": "Datenschutz",
-	"plugins.info.more": "Mehr"
+	"plugins.info.more": "Mehr",
+	"plugins.cat.community": "Community",
+	"plugins.cat.libraryTools": "Bibliothekswerkzeuge",
+	"plugins.cat.mediaServers": "Medienserver",
+	"plugins.cat.remoteAccess": "Fernzugriff",
+	"plugins.cat.sources": "Quellen",
+	"plugins.cat.tools": "Werkzeuge",
+	"plugins.download": "{n} Download"
 }

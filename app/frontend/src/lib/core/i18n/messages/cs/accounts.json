@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Přidána 2. řada",
 	"accounts.theme.demo.inCinemas": "Film · V kinech",
 	"accounts.theme.demo.digital": "Film · Digitální vydání",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Vyberte soubor motivu, nebo vložte kód ke sdílení či JSON motivu.",
+	"accounts.theme.importFile": "Vybrat soubor",
+	"accounts.theme.importPaste": "Kód ke sdílení nebo JSON",
+	"accounts.theme.importGo": "Přidat do Mých motivů",
+	"accounts.theme.shareBody": "Pošlete kód v chatu nebo stáhněte soubor. Importovat ho může kdokoli.",
+	"accounts.theme.shareCode": "Kód ke sdílení"
 }

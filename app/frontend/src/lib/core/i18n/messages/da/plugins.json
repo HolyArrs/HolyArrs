@@ -425,5 +425,12 @@
 	"plugins.info.access": "Har adgang til · {n}",
 	"plugins.info.events": "{n} hændelser",
 	"plugins.info.privacy": "Privatliv",
-	"plugins.info.more": "Mere"
+	"plugins.info.more": "Mere",
+	"plugins.cat.community": "Fællesskab",
+	"plugins.cat.libraryTools": "Biblioteksværktøjer",
+	"plugins.cat.mediaServers": "Medieservere",
+	"plugins.cat.remoteAccess": "Fjernadgang",
+	"plugins.cat.sources": "Kilder",
+	"plugins.cat.tools": "Værktøjer",
+	"plugins.download": "{n} download"
 }

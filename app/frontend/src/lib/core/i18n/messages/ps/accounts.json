@@ -137,7 +137,7 @@
 	"accounts.sso.on": "روښانه",
 	"accounts.sso.off": "بند",
 	"accounts.sso.issuer": "صادروونکی",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "د پېرودونکي ID",
 	"accounts.sso.callback": "بېرته راګرځېدنه",
 	"accounts.sso.newPeople": "نوي کسان",
 	"accounts.sso.mayJoin": "ګډون کولی شي",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "دوهم فصل زیات شو",
 	"accounts.theme.demo.inCinemas": "فلم · په سینماګانو کې",
 	"accounts.theme.demo.digital": "فلم · ډیجیټل خپرونه",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "د تیم فایل وټاکئ، یا د شریکولو کوډ یا د تیم JSON ولګوئ.",
+	"accounts.theme.importFile": "فایل وټاکئ",
+	"accounts.theme.importPaste": "د شریکولو کوډ یا JSON",
+	"accounts.theme.importGo": "زما تیمونو ته یې زیات کړئ",
+	"accounts.theme.shareBody": "کوډ په چټ کې ولېږئ یا فایل ښکته کړئ. هر څوک یې راوړلی شي.",
+	"accounts.theme.shareCode": "د شریکولو کوډ"
 }

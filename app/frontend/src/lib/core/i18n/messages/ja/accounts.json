@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "シーズン 2 を追加",
 	"accounts.theme.demo.inCinemas": "映画 · 劇場公開中",
 	"accounts.theme.demo.digital": "映画 · デジタル配信",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "テーマファイルを選ぶか、共有コードまたはテーマの JSON を貼り付けます。",
+	"accounts.theme.importFile": "ファイルを選択",
+	"accounts.theme.importPaste": "共有コードまたは JSON",
+	"accounts.theme.importGo": "マイテーマに追加",
+	"accounts.theme.shareBody": "コードをチャットで送るか、ファイルをダウンロードします。誰でも読み込めます。",
+	"accounts.theme.shareCode": "共有コード"
 }

@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Hooaeg 2 lisatud",
 	"accounts.theme.demo.inCinemas": "Film · Kinodes",
 	"accounts.theme.demo.digital": "Film · Digitaalne väljaanne",
-	"accounts.theme.demo.episode": "H1 O{n}"
+	"accounts.theme.demo.episode": "H1 O{n}",
+	"accounts.theme.importBody": "Vali teemafail või kleebi jagamiskood või teema JSON.",
+	"accounts.theme.importFile": "Vali fail",
+	"accounts.theme.importPaste": "Jagamiskood või JSON",
+	"accounts.theme.importGo": "Lisa Minu teemadesse",
+	"accounts.theme.shareBody": "Saada kood vestluses või laadi fail alla. Igaüks saab selle importida.",
+	"accounts.theme.shareCode": "Jagamiskood"
 }

@@ -425,5 +425,12 @@
 	"plugins.info.access": "ಪ್ರವೇಶಿಸಬಹುದು · {n}",
 	"plugins.info.events": "{n} ಈವೆಂಟ್‌ಗಳು",
 	"plugins.info.privacy": "ಗೌಪ್ಯತೆ",
-	"plugins.info.more": "ಇನ್ನಷ್ಟು"
+	"plugins.info.more": "ಇನ್ನಷ್ಟು",
+	"plugins.cat.community": "ಸಮುದಾಯ",
+	"plugins.cat.libraryTools": "ಲೈಬ್ರರಿ ಪರಿಕರಗಳು",
+	"plugins.cat.mediaServers": "ಮೀಡಿಯಾ ಸರ್ವರ್‌ಗಳು",
+	"plugins.cat.remoteAccess": "ರಿಮೋಟ್ ಪ್ರವೇಶ",
+	"plugins.cat.sources": "ಮೂಲಗಳು",
+	"plugins.cat.tools": "ಪರಿಕರಗಳು",
+	"plugins.download": "{n} ಡೌನ್‌ಲೋಡ್"
 }

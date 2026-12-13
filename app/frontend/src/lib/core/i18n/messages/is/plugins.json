@@ -425,5 +425,12 @@
 	"plugins.info.access": "Hefur aðgang · {n}",
 	"plugins.info.events": "{n} atburðir",
 	"plugins.info.privacy": "Persónuvernd",
-	"plugins.info.more": "Meira"
+	"plugins.info.more": "Meira",
+	"plugins.cat.community": "Samfélag",
+	"plugins.cat.libraryTools": "Safnverkfæri",
+	"plugins.cat.mediaServers": "Miðlaþjónar",
+	"plugins.cat.remoteAccess": "Fjaraðgangur",
+	"plugins.cat.sources": "Heimildir",
+	"plugins.cat.tools": "Verkfæri",
+	"plugins.download": "{n} niðurhal"
 }

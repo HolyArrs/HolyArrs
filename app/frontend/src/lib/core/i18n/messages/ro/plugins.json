@@ -425,5 +425,12 @@
 	"plugins.info.access": "Are acces la · {n}",
 	"plugins.info.events": "{n} evenimente",
 	"plugins.info.privacy": "Confidențialitate",
-	"plugins.info.more": "Mai mult"
+	"plugins.info.more": "Mai mult",
+	"plugins.cat.community": "Comunitate",
+	"plugins.cat.libraryTools": "Unelte pentru bibliotecă",
+	"plugins.cat.mediaServers": "Servere media",
+	"plugins.cat.remoteAccess": "Acces de la distanță",
+	"plugins.cat.sources": "Surse",
+	"plugins.cat.tools": "Unelte",
+	"plugins.download": "{n} descărcare"
 }

@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Activado",
 	"accounts.sso.off": "Desactivado",
 	"accounts.sso.issuer": "Emisor",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ID de cliente",
 	"accounts.sso.callback": "Retorno",
 	"accounts.sso.newPeople": "Personas nuevas",
 	"accounts.sso.mayJoin": "Pueden entrar",
@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "Mostrar el botón de inicio de sesión único en la página de inicio de sesión",
 	"accounts.sso.issuerHint": "La dirección del emisor del proveedor, exactamente como la publica (https://).",
 	"accounts.sso.test": "Probar",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "Secreto de cliente",
 	"accounts.sso.secretSaved": "Hay un secreto guardado; nunca se muestra. Déjalo vacío para conservarlo.",
 	"accounts.sso.secretNew": "Se guarda cifrado y no se vuelve a mostrar.",
 	"accounts.sso.publicClient": "Cliente público (sin secreto; el proveedor está configurado para eso)",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Temporada 2 añadida",
 	"accounts.theme.demo.inCinemas": "Película · En cines",
 	"accounts.theme.demo.digital": "Película · Estreno digital",
-	"accounts.theme.demo.episode": "T1 E{n}"
+	"accounts.theme.demo.episode": "T1 E{n}",
+	"accounts.theme.importBody": "Elige un archivo de tema o pega un código para compartir o un JSON de tema.",
+	"accounts.theme.importFile": "Elegir archivo",
+	"accounts.theme.importPaste": "Código para compartir o JSON",
+	"accounts.theme.importGo": "Añadir a Mis temas",
+	"accounts.theme.shareBody": "Envía el código en un chat o descarga el archivo. Cualquiera puede importarlo.",
+	"accounts.theme.shareCode": "Código para compartir"
 }

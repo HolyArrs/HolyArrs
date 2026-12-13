@@ -425,5 +425,12 @@
 	"plugins.info.access": "యాక్సెస్ ఉంది · {n}",
 	"plugins.info.events": "{n} ఈవెంట్‌లు",
 	"plugins.info.privacy": "గోప్యత",
-	"plugins.info.more": "మరిన్ని"
+	"plugins.info.more": "మరిన్ని",
+	"plugins.cat.community": "కమ్యూనిటీ",
+	"plugins.cat.libraryTools": "లైబ్రరీ సాధనాలు",
+	"plugins.cat.mediaServers": "మీడియా సర్వర్లు",
+	"plugins.cat.remoteAccess": "రిమోట్ యాక్సెస్",
+	"plugins.cat.sources": "మూలాలు",
+	"plugins.cat.tools": "సాధనాలు",
+	"plugins.download": "{n} డౌన్‌లోడ్"
 }

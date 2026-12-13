@@ -137,7 +137,7 @@
 	"accounts.sso.on": "បើក",
 	"accounts.sso.off": "បិទ",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "លេខសម្គាល់ម៉ាស៊ីនភ្ញៀវ",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "មនុស្សថ្មី",
 	"accounts.sso.mayJoin": "អាចចូលរួម",
@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "បង្ហាញប៊ូតុងចូលតែមួយដងនៅលើទំព័រចូល",
 	"accounts.sso.issuerHint": "អាសយដ្ឋាន issuer របស់អ្នកផ្ដល់ ដូចដែលវាផ្សព្វផ្សាយ (https://)។",
 	"accounts.sso.test": "សាកល្បង",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "សោសម្ងាត់ម៉ាស៊ីនភ្ញៀវ",
 	"accounts.sso.secretSaved": "secret មួយត្រូវបានរក្សាទុក; វាមិនដែលបង្ហាញទេ។ ទុកឲ្យទទេដើម្បីរក្សាវា។",
 	"accounts.sso.secretNew": "រក្សាទុកដោយអ៊ិនគ្រីប ហើយមិនបង្ហាញម្ដងទៀតទេ។",
 	"accounts.sso.publicClient": "Public client (គ្មាន secret; អ្នកផ្ដល់ត្រូវបានរៀបចំសម្រាប់ការនោះ)",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "បានបន្ថែមរដូវកាល 2",
 	"accounts.theme.demo.inCinemas": "ភាពយន្ត · នៅរោងកុន",
 	"accounts.theme.demo.digital": "ភាពយន្ត · ចេញជាឌីជីថល",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "ជ្រើសឯកសាររចនាប័ទ្ម ឬបិទភ្ជាប់កូដចែករំលែក ឬ JSON រចនាប័ទ្ម។",
+	"accounts.theme.importFile": "ជ្រើសឯកសារ",
+	"accounts.theme.importPaste": "កូដចែករំលែក ឬ JSON",
+	"accounts.theme.importGo": "បន្ថែមទៅរចនាប័ទ្មរបស់ខ្ញុំ",
+	"accounts.theme.shareBody": "ផ្ញើកូដក្នុងការជជែក ឬទាញយកឯកសារ។ អ្នកណាក៏អាចនាំចូលវាបាន។",
+	"accounts.theme.shareCode": "កូដចែករំលែក"
 }

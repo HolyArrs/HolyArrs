@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Msimu wa 2 umeongezwa",
 	"accounts.theme.demo.inCinemas": "Filamu · Kwenye sinema",
 	"accounts.theme.demo.digital": "Filamu · Toleo la kidijitali",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Chagua faili la mandhari, au bandika msimbo wa kushiriki au JSON ya mandhari.",
+	"accounts.theme.importFile": "Chagua faili",
+	"accounts.theme.importPaste": "Msimbo wa kushiriki au JSON",
+	"accounts.theme.importGo": "Ongeza kwenye Mandhari zangu",
+	"accounts.theme.shareBody": "Tuma msimbo kwenye mazungumzo au pakua faili. Mtu yeyote anaweza kuiingiza.",
+	"accounts.theme.shareCode": "Msimbo wa kushiriki"
 }

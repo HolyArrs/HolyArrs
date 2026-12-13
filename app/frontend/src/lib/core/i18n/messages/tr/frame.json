@@ -23,6 +23,7 @@
 	"frame.nav.goTo": "Git",
 	"frame.nav.active": "{n} etkin, %{percent}",
 	"frame.nav.decide": "{n} tanesi karar bekliyor",
+	"frame.nav.decideOne": "{n} karar bekliyor",
 	"frame.bell.approved": "İstek onaylandı",
 	"frame.bell.turnedDown": "İstek reddedildi",
 	"frame.bell.ready": "İzlemeye hazır",

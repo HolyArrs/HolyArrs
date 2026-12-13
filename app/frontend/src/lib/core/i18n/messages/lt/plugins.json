@@ -425,5 +425,12 @@
 	"plugins.info.access": "Gali pasiekti · {n}",
 	"plugins.info.events": "Įvykių: {n}",
 	"plugins.info.privacy": "Privatumas",
-	"plugins.info.more": "Daugiau"
+	"plugins.info.more": "Daugiau",
+	"plugins.cat.community": "Bendruomenė",
+	"plugins.cat.libraryTools": "Bibliotekos įrankiai",
+	"plugins.cat.mediaServers": "Medijos serveriai",
+	"plugins.cat.remoteAccess": "Nuotolinė prieiga",
+	"plugins.cat.sources": "Šaltiniai",
+	"plugins.cat.tools": "Įrankiai",
+	"plugins.download": "{n} atsisiuntimas"
 }

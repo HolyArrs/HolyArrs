@@ -19,6 +19,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/shows"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 )
 
 // ViewDeps are the services the views read; field names match api.Server.
@@ -329,6 +330,18 @@ func (h *ViewHandlers) View(ctx context.Context, t mediafiles.Title) (TitleView,
 			}
 		}
 		v.Slots = append(v.Slots, sv)
+	}
+	// One title's page only; lists don't show subtitle languages.
+	if batch == nil {
+		var files []*mediafiles.File
+		for i := range v.Slots {
+			if f := v.Slots[i].File; f != nil {
+				files = append(files, f)
+			}
+		}
+		if err := subtitles.AddPresent(ctx, db, files...); err != nil {
+			return v, err
+		}
 	}
 	if v.Asks, err = titleAsks(); err != nil {
 		return v, err

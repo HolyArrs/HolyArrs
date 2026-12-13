@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "2. denboraldia gehitua",
 	"accounts.theme.demo.inCinemas": "Filma · Zinemetan",
 	"accounts.theme.demo.digital": "Filma · Argitalpen digitala",
-	"accounts.theme.demo.episode": "D1 A{n}"
+	"accounts.theme.demo.episode": "D1 A{n}",
+	"accounts.theme.importBody": "Aukeratu gai-fitxategi bat, edo itsatsi partekatze-kode bat edo gaiaren JSONa.",
+	"accounts.theme.importFile": "Aukeratu fitxategia",
+	"accounts.theme.importPaste": "Partekatze-kodea edo JSON",
+	"accounts.theme.importGo": "Gehitu Nire gaietara",
+	"accounts.theme.shareBody": "Bidali kodea txat batean edo deskargatu fitxategia. Edonork inporta dezake.",
+	"accounts.theme.shareCode": "Partekatze-kodea"
 }

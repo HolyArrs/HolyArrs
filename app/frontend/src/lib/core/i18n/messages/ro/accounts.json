@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Sezonul 2 adăugat",
 	"accounts.theme.demo.inCinemas": "Film · În cinematografe",
 	"accounts.theme.demo.digital": "Film · Lansare digitală",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Alege un fișier de temă sau lipește un cod de distribuire ori un JSON de temă.",
+	"accounts.theme.importFile": "Alege fișierul",
+	"accounts.theme.importPaste": "Cod de distribuire sau JSON",
+	"accounts.theme.importGo": "Adaugă la Temele mele",
+	"accounts.theme.shareBody": "Trimite codul într-un chat sau descarcă fișierul. Oricine îl poate importa.",
+	"accounts.theme.shareCode": "Cod de distribuire"
 }

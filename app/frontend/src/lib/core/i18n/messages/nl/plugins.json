@@ -425,5 +425,12 @@
 	"plugins.info.access": "Heeft toegang tot · {n}",
 	"plugins.info.events": "{n} gebeurtenissen",
 	"plugins.info.privacy": "Privacy",
-	"plugins.info.more": "Meer"
+	"plugins.info.more": "Meer",
+	"plugins.cat.community": "Community",
+	"plugins.cat.libraryTools": "Bibliotheektools",
+	"plugins.cat.mediaServers": "Mediaservers",
+	"plugins.cat.remoteAccess": "Toegang op afstand",
+	"plugins.cat.sources": "Bronnen",
+	"plugins.cat.tools": "Tools",
+	"plugins.download": "{n} download"
 }

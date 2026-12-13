@@ -425,5 +425,12 @@
 	"plugins.info.access": "Έχει πρόσβαση · {n}",
 	"plugins.info.events": "{n} συμβάντα",
 	"plugins.info.privacy": "Απόρρητο",
-	"plugins.info.more": "Περισσότερα"
+	"plugins.info.more": "Περισσότερα",
+	"plugins.cat.community": "Κοινότητα",
+	"plugins.cat.libraryTools": "Εργαλεία βιβλιοθήκης",
+	"plugins.cat.mediaServers": "Διακομιστές πολυμέσων",
+	"plugins.cat.remoteAccess": "Απομακρυσμένη πρόσβαση",
+	"plugins.cat.sources": "Πηγές",
+	"plugins.cat.tools": "Εργαλεία",
+	"plugins.download": "{n} λήψη"
 }

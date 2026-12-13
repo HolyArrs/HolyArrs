@@ -53,7 +53,7 @@
 	const dash = '—';
 	const dlName = (r: DownloadRow) => r.downloader || (r.downloader_kind && kindWords[r.downloader_kind as keyof typeof kindWords]) || dash;
 	const dlKind = (r: DownloadRow) => (r.downloader_kind && kindWords[r.downloader_kind as keyof typeof kindWords]) || '';
-	const sub2 = (r: DownloadRow) => (manyWords(r.kind) && r.covers ? r.covers : r.name);
+	const sub2 = (r: DownloadRow) => (manyWords(r.kind) && r.covers ? serverWords(r.covers) : r.name);
 </script>
 
 {#snippet lead(r: DownloadRow)}

@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Асаалттай",
 	"accounts.sso.off": "Унтраалттай",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "Клиент ID",
 	"accounts.sso.callback": "Буцах хаяг",
 	"accounts.sso.newPeople": "Шинэ хүмүүс",
 	"accounts.sso.mayJoin": "Нэгдэж болно",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "2-р улирал нэмэгдлээ",
 	"accounts.theme.demo.inCinemas": "Кино · Кино театрт",
 	"accounts.theme.demo.digital": "Кино · Дижитал гаралт",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Загварын файл сонгох, эсвэл хуваалцах код эсвэл загварын JSON буулгана уу.",
+	"accounts.theme.importFile": "Файл сонгох",
+	"accounts.theme.importPaste": "Хуваалцах код эсвэл JSON",
+	"accounts.theme.importGo": "Миний загварууд руу нэмэх",
+	"accounts.theme.shareBody": "Кодыг чатаар илгээх эсвэл файлыг татаж аваарай. Хэн ч импортлож болно.",
+	"accounts.theme.shareCode": "Хуваалцах код"
 }

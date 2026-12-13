@@ -425,5 +425,12 @@
 	"plugins.info.access": "অ্যাক্সেস করতে পারে · {n}",
 	"plugins.info.events": "{n}টি ইভেন্ট",
 	"plugins.info.privacy": "গোপনীয়তা",
-	"plugins.info.more": "আরও"
+	"plugins.info.more": "আরও",
+	"plugins.cat.community": "কমিউনিটি",
+	"plugins.cat.libraryTools": "লাইব্রেরি টুল",
+	"plugins.cat.mediaServers": "মিডিয়া সার্ভার",
+	"plugins.cat.remoteAccess": "দূরবর্তী অ্যাক্সেস",
+	"plugins.cat.sources": "উৎস",
+	"plugins.cat.tools": "টুল",
+	"plugins.download": "{n}টি ডাউনলোড"
 }

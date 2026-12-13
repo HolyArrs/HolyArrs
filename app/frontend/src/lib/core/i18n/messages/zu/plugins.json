@@ -425,5 +425,12 @@
 	"plugins.info.access": "Ingafinyelela · {n}",
 	"plugins.info.events": "Imicimbi engu-{n}",
 	"plugins.info.privacy": "Ubumfihlo",
-	"plugins.info.more": "Okwengeziwe"
+	"plugins.info.more": "Okwengeziwe",
+	"plugins.cat.community": "Umphakathi",
+	"plugins.cat.libraryTools": "Amathuluzi omtapo",
+	"plugins.cat.mediaServers": "Amaseva emidiya",
+	"plugins.cat.remoteAccess": "Ukufinyelela kude",
+	"plugins.cat.sources": "Imithombo",
+	"plugins.cat.tools": "Amathuluzi",
+	"plugins.download": "Ukulanda okungu-{n}"
 }

@@ -425,5 +425,12 @@
 	"plugins.info.access": "Қол жеткізе алады · {n}",
 	"plugins.info.events": "{n} оқиға",
 	"plugins.info.privacy": "Құпиялық",
-	"plugins.info.more": "Тағы"
+	"plugins.info.more": "Тағы",
+	"plugins.cat.community": "Қауымдастық",
+	"plugins.cat.libraryTools": "Кітапхана құралдары",
+	"plugins.cat.mediaServers": "Медиа серверлер",
+	"plugins.cat.remoteAccess": "Қашықтан қатынау",
+	"plugins.cat.sources": "Көздер",
+	"plugins.cat.tools": "Құралдар",
+	"plugins.download": "{n} жүктеу"
 }

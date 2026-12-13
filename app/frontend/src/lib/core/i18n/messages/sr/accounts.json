@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Укључено",
 	"accounts.sso.off": "Искључено",
 	"accounts.sso.issuer": "Издавалац",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ИД клијента",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "Нови људи",
 	"accounts.sso.mayJoin": "Могу да се придруже",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Додата 2. сезона",
 	"accounts.theme.demo.inCinemas": "Филм · У биоскопима",
 	"accounts.theme.demo.digital": "Филм · Дигитално издање",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Изаберите датотеку теме или налепите код за дељење или JSON теме.",
+	"accounts.theme.importFile": "Изабери датотеку",
+	"accounts.theme.importPaste": "Код за дељење или JSON",
+	"accounts.theme.importGo": "Додај у Моје теме",
+	"accounts.theme.shareBody": "Пошаљите код у чету или преузмите датотеку. Свако може да је увезе.",
+	"accounts.theme.shareCode": "Код за дељење"
 }

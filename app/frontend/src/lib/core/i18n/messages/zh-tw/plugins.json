@@ -425,5 +425,12 @@
 	"plugins.info.access": "可存取 · {n}",
 	"plugins.info.events": "{n} 個事件",
 	"plugins.info.privacy": "隱私權",
-	"plugins.info.more": "更多"
+	"plugins.info.more": "更多",
+	"plugins.cat.community": "社群",
+	"plugins.cat.libraryTools": "媒體庫工具",
+	"plugins.cat.mediaServers": "媒體伺服器",
+	"plugins.cat.remoteAccess": "遠端存取",
+	"plugins.cat.sources": "來源",
+	"plugins.cat.tools": "工具",
+	"plugins.download": "{n} 次下載"
 }

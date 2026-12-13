@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Aktif",
 	"accounts.sso.off": "Mati",
 	"accounts.sso.issuer": "Issuer",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ID Klien",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "Orang baru",
 	"accounts.sso.mayJoin": "Boleh bergabung",
@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "Tampilkan tombol single sign-on di halaman masuk",
 	"accounts.sso.issuerHint": "Alamat issuer penyedia, persis seperti yang dipublikasikannya (https://).",
 	"accounts.sso.test": "Uji",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "Rahasia klien",
 	"accounts.sso.secretSaved": "Secret sudah tersimpan; tidak pernah ditampilkan. Kosongkan untuk mempertahankannya.",
 	"accounts.sso.secretNew": "Disimpan terenkripsi dan tidak pernah ditampilkan lagi.",
 	"accounts.sso.publicClient": "Client publik (tanpa secret; penyedia diatur untuk itu)",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Musim 2 ditambahkan",
 	"accounts.theme.demo.inCinemas": "Film · Di bioskop",
 	"accounts.theme.demo.digital": "Film · Rilis digital",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Pilih file tema, atau tempel kode berbagi atau JSON tema.",
+	"accounts.theme.importFile": "Pilih file",
+	"accounts.theme.importPaste": "Kode berbagi atau JSON",
+	"accounts.theme.importGo": "Tambahkan ke Tema saya",
+	"accounts.theme.shareBody": "Kirim kodenya lewat chat atau unduh filenya. Siapa pun bisa mengimpornya.",
+	"accounts.theme.shareCode": "Kode berbagi"
 }

@@ -137,7 +137,7 @@
 	"accounts.sso.on": "Включено",
 	"accounts.sso.off": "Изключено",
 	"accounts.sso.issuer": "Издател",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "ID на клиента",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "Нови хора",
 	"accounts.sso.mayJoin": "Могат да се присъединят",
@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "Показване на бутона за единен вход на страницата за вход",
 	"accounts.sso.issuerHint": "Адресът на издателя на доставчика, точно както го публикува (https://).",
 	"accounts.sso.test": "Проверка",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "Тайна на клиента",
 	"accounts.sso.secretSaved": "Тайна е запазена; никога не се показва. Оставете празно, за да я запазите.",
 	"accounts.sso.secretNew": "Пази се криптирана и никога не се показва отново.",
 	"accounts.sso.publicClient": "Публичен клиент (без тайна; доставчикът е настроен за това)",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Добавен сезон 2",
 	"accounts.theme.demo.inCinemas": "Филм · В кината",
 	"accounts.theme.demo.digital": "Филм · Дигитално издание",
-	"accounts.theme.demo.episode": "С1 Е{n}"
+	"accounts.theme.demo.episode": "С1 Е{n}",
+	"accounts.theme.importBody": "Изберете файл с тема или поставете код за споделяне или JSON на тема.",
+	"accounts.theme.importFile": "Изберете файл",
+	"accounts.theme.importPaste": "Код за споделяне или JSON",
+	"accounts.theme.importGo": "Добавяне в Моите теми",
+	"accounts.theme.shareBody": "Изпратете кода в чат или изтеглете файла. Всеки може да го импортира.",
+	"accounts.theme.shareCode": "Код за споделяне"
 }

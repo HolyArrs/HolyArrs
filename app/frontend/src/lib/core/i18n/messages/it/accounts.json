@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "Mostra il pulsante dell'accesso singolo nella pagina di accesso",
 	"accounts.sso.issuerHint": "L'indirizzo dell'emittente del provider, esattamente come lo pubblica (https://).",
 	"accounts.sso.test": "Prova",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "Segreto client",
 	"accounts.sso.secretSaved": "Un segreto è salvato; non viene mai mostrato. Lascia vuoto per tenerlo.",
 	"accounts.sso.secretNew": "Tenuto cifrato e non più mostrato.",
 	"accounts.sso.publicClient": "Client pubblico (senza segreto; il provider è configurato per questo)",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Stagione 2 aggiunta",
 	"accounts.theme.demo.inCinemas": "Film · Al cinema",
 	"accounts.theme.demo.digital": "Film · Uscita digitale",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Scegli un file di tema, oppure incolla un codice di condivisione o un JSON del tema.",
+	"accounts.theme.importFile": "Scegli file",
+	"accounts.theme.importPaste": "Codice di condivisione o JSON",
+	"accounts.theme.importGo": "Aggiungi a I miei temi",
+	"accounts.theme.shareBody": "Invia il codice in una chat o scarica il file. Chiunque può importarlo.",
+	"accounts.theme.shareCode": "Codice di condivisione"
 }

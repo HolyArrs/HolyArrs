@@ -137,7 +137,7 @@
 	"accounts.sso.on": "ჩართული",
 	"accounts.sso.off": "გამორთული",
 	"accounts.sso.issuer": "გამცემი",
-	"accounts.sso.clientId": "Client ID",
+	"accounts.sso.clientId": "კლიენტის ID",
 	"accounts.sso.callback": "Callback",
 	"accounts.sso.newPeople": "ახალი ადამიანები",
 	"accounts.sso.mayJoin": "შეუძლიათ შემოსვლა",
@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "სეზონი 2 დაემატა",
 	"accounts.theme.demo.inCinemas": "ფილმი · კინოთეატრებში",
 	"accounts.theme.demo.digital": "ფილმი · ციფრული გამოშვება",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "აირჩიეთ თემის ფაილი ან ჩასვით გაზიარების კოდი ან თემის JSON.",
+	"accounts.theme.importFile": "ფაილის არჩევა",
+	"accounts.theme.importPaste": "გაზიარების კოდი ან JSON",
+	"accounts.theme.importGo": "ჩემს თემებში დამატება",
+	"accounts.theme.shareBody": "გაგზავნეთ კოდი ჩატში ან ჩამოტვირთეთ ფაილი. ნებისმიერს შეუძლია მისი იმპორტი.",
+	"accounts.theme.shareCode": "გაზიარების კოდი"
 }

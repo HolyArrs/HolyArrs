@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "Додадена сезона 2",
 	"accounts.theme.demo.inCinemas": "Филм · Во кината",
 	"accounts.theme.demo.digital": "Филм · Дигитално издание",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "Изберете датотека со тема или залепете код за споделување или JSON на тема.",
+	"accounts.theme.importFile": "Избери датотека",
+	"accounts.theme.importPaste": "Код за споделување или JSON",
+	"accounts.theme.importGo": "Додај во Мои теми",
+	"accounts.theme.shareBody": "Испратете го кодот во разговор или преземете ја датотеката. Секој може да ја увезе.",
+	"accounts.theme.shareCode": "Код за споделување"
 }

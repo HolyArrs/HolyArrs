@@ -425,5 +425,12 @@
 	"plugins.info.access": "ആക്സസ് ചെയ്യാം · {n}",
 	"plugins.info.events": "{n} ഇവന്റുകൾ",
 	"plugins.info.privacy": "സ്വകാര്യത",
-	"plugins.info.more": "കൂടുതൽ"
+	"plugins.info.more": "കൂടുതൽ",
+	"plugins.cat.community": "കമ്മ്യൂണിറ്റി",
+	"plugins.cat.libraryTools": "ലൈബ്രറി ടൂളുകൾ",
+	"plugins.cat.mediaServers": "മീഡിയ സെർവറുകൾ",
+	"plugins.cat.remoteAccess": "റിമോട്ട് ആക്‌സസ്",
+	"plugins.cat.sources": "ഉറവിടങ്ങൾ",
+	"plugins.cat.tools": "ടൂളുകൾ",
+	"plugins.download": "{n} ഡൗൺലോഡ്"
 }

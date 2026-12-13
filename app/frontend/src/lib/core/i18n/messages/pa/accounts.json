@@ -938,5 +938,11 @@
 	"accounts.theme.demo.seasonAdded": "ਸੀਜ਼ਨ 2 ਜੋੜਿਆ",
 	"accounts.theme.demo.inCinemas": "ਫ਼ਿਲਮ · ਸਿਨੇਮਾ ਵਿੱਚ",
 	"accounts.theme.demo.digital": "ਫ਼ਿਲਮ · ਡਿਜੀਟਲ ਰਿਲੀਜ਼",
-	"accounts.theme.demo.episode": "S1 E{n}"
+	"accounts.theme.demo.episode": "S1 E{n}",
+	"accounts.theme.importBody": "ਥੀਮ ਫ਼ਾਈਲ ਚੁਣੋ, ਜਾਂ ਸਾਂਝਾ ਕੋਡ ਜਾਂ ਥੀਮ JSON ਪੇਸਟ ਕਰੋ।",
+	"accounts.theme.importFile": "ਫ਼ਾਈਲ ਚੁਣੋ",
+	"accounts.theme.importPaste": "ਸਾਂਝਾ ਕੋਡ ਜਾਂ JSON",
+	"accounts.theme.importGo": "ਮੇਰੀਆਂ ਥੀਮਾਂ ਵਿੱਚ ਜੋੜੋ",
+	"accounts.theme.shareBody": "ਕੋਡ ਚੈਟ ਵਿੱਚ ਭੇਜੋ ਜਾਂ ਫ਼ਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ। ਕੋਈ ਵੀ ਇਸਨੂੰ ਇੰਪੋਰਟ ਕਰ ਸਕਦਾ ਹੈ।",
+	"accounts.theme.shareCode": "ਸਾਂਝਾ ਕੋਡ"
 }

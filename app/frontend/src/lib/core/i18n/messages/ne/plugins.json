@@ -425,5 +425,12 @@
 	"plugins.info.access": "पहुँच · {n}",
 	"plugins.info.events": "{n} घटनाहरू",
 	"plugins.info.privacy": "गोपनीयता",
-	"plugins.info.more": "थप"
+	"plugins.info.more": "थप",
+	"plugins.cat.community": "समुदाय",
+	"plugins.cat.libraryTools": "लाइब्रेरी उपकरणहरू",
+	"plugins.cat.mediaServers": "मिडिया सर्भरहरू",
+	"plugins.cat.remoteAccess": "टाढाबाट पहुँच",
+	"plugins.cat.sources": "स्रोतहरू",
+	"plugins.cat.tools": "उपकरणहरू",
+	"plugins.download": "{n} डाउनलोड"
 }

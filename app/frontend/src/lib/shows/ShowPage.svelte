@@ -616,7 +616,7 @@
 		{#if show?.network}<dt>{t('shows.page.network')}</dt><dd>{show.network}</dd>{/if}
 		{#if show?.status}<dt>{t('shows.page.status')}</dt><dd>{statusWord(show.status)}</dd>{/if}
 		{#if title.rating ?? rich?.certification}<dt>{t('shows.page.rated')}</dt><dd>{title.rating ?? rich?.certification}</dd>{/if}
-		{#if title.genres?.length}<dt>{t('shows.page.genres')}</dt><dd>{title.genres.join(', ')}</dd>{/if}
+		{#if title.genres?.length}<dt>{t('shows.page.genres')}</dt><dd>{title.genres.map((g) => serverWords(g)).join(', ')}</dd>{/if}
 	</dl>
 </TitleSection>
 

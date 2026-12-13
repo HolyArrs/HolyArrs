@@ -425,5 +425,12 @@
 	"plugins.info.access": "رسائی ہے · {n}",
 	"plugins.info.events": "{n} ایونٹس",
 	"plugins.info.privacy": "رازداری",
-	"plugins.info.more": "مزید"
+	"plugins.info.more": "مزید",
+	"plugins.cat.community": "کمیونٹی",
+	"plugins.cat.libraryTools": "لائبریری ٹولز",
+	"plugins.cat.mediaServers": "میڈیا سرورز",
+	"plugins.cat.remoteAccess": "ریموٹ رسائی",
+	"plugins.cat.sources": "ذرائع",
+	"plugins.cat.tools": "ٹولز",
+	"plugins.download": "{n} ڈاؤن لوڈ"
 }
