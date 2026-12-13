@@ -40,16 +40,21 @@ export const entryLabel = (entry: SettingEntry): string => (entry.id ? said(`${e
 /** The key the results list uses for each row; it must differ for every entry the search can return. Several hand-made entries open the same card (the Quality ones) or the same page as a page row, so they use their own id. */
 export const resultKey = (entry: SettingEntry): string => entry.id ?? `${entry.href}#${entry.anchor}`;
 
-/** The words a person might type for it, in their language. */
-export const entryWords = (entry: SettingEntry): string => (entry.id ? said(`${entry.id}.words`, entry.words ?? '') : (entry.words ?? ''));
+/** The words a person might type for it: the line in their language plus the built-in words, so English and old-app words still find it in every language. */
+export const entryWords = (entry: SettingEntry): string => {
+	const own = entry.words ?? '';
+	if (!entry.id) return own;
+	const line = said(`${entry.id}.words`, own);
+	return line === own ? own : `${line} ${own}`;
+};
 
 /** Words from the old apps (Sonarr, Radarr, Prowlarr, Bazarr, Seerr) for each page, so a page is found by the name people know it by. */
 export const pageWords: Record<string, string> = {
-	'/settings/naming': 'media management file naming rename episode format',
+	'/settings/naming': 'media management file naming rename episode format metadata nfo kodi',
 	'/settings/library-folders': 'root folders media management',
 	'/settings/tmdb': 'metadata nfo images posters',
 	'/settings/subtitles': 'bazarr subtitle providers languages profiles',
-	'/settings/cleanup': 'cleanup free up space maintainerr delete watched leaving soon',
+	'/settings/cleanup': 'cleanup free up space maintainerr delete watched leaving soon disk space',
 	'/settings/sources': 'indexers prowlarr jackett trackers search sites',
 	'/settings/downloaders': 'download clients qbittorrent sabnzbd nzbget transmission deluge',
 	'/settings/download-handling': 'completed download handling failed download handling remote path mappings',
@@ -60,22 +65,24 @@ export const pageWords: Record<string, string> = {
 	'/settings/sign-in': 'authentication security 2fa sso',
 	'/settings/remote-access': 'tailscale vpn',
 	'/settings/media-servers': 'connect plex jellyfin emby',
-	'/settings/outside-lists': 'import lists trakt',
-	'/settings/request-apps': 'overseerr jellyseerr ombi seerr',
+	'/settings/outside-lists': 'import lists trakt watchlist imdb list letterboxd',
+	'/settings/request-apps': 'overseerr jellyseerr ombi seerr requests',
 	'/settings/move': 'migrate sonarr radarr lidarr',
 	'/settings/api': 'api key general',
-	'/settings/download-apps': 'prowlarr jackett apps',
+	'/settings/download-apps': 'prowlarr jackett apps app sync',
 	'/settings/alerts': 'connect notifications webhooks',
 	'/settings/email': 'smtp mail',
 	'/settings/parts': 'general media types',
-	'/settings/backups': 'backup restore',
+	'/settings/backups': 'backup restore export',
 	'/settings/danger': 'updates update restart shutdown',
 	'/settings/this-app': 'general host port url base proxy',
 	'/settings/health': 'system status health tasks',
-	'/settings/schedules': 'tasks scheduled jobs',
+	'/settings/schedules': 'tasks scheduled jobs cron',
 	'/settings/storage': 'disk space',
 	'/settings/appearance': 'ui theme language',
-	'/settings/account': 'profile password'
+	'/settings/music': 'lidarr metadata profile',
+	'/settings/home-explore': 'home page discover rows',
+	'/settings/account': 'profile password username email'
 };
 
 /** Pages shown inside Maintenance: search opens Maintenance at their heading. */

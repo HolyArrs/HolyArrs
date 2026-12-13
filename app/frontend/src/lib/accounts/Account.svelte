@@ -427,9 +427,9 @@
 		<LanguageRetry />
 	</div>
 	{/if}
-	<div class="srow" id="opens-on-me">
+	<div class="srow stack" id="opens-on-me">
 		<div class="txt"><span class="label">{t('accounts.account.opensOn')}</span><span class="hint" title={t('accounts.account.opensOnHint')}>{t('accounts.account.opensOnHint')}</span></div>
-		<div class="ctl"><SegmentedControl size="sm" label={t('accounts.account.opensOn')} options={[{ value: 'home', label: t('frame.nav.home') }, { value: 'explore', label: t('frame.nav.explore') }, { value: 'popular', label: t('frame.nav.newPopular') }, { value: 'library', label: t('frame.nav.library') }] as { value: OpensOn; label: string }[]} bind:value={opensOn} onchange={(v) => void pickOpensOn(v)} /></div>
+		<div class="ctl"><SegmentedControl size="sm" wrap label={t('accounts.account.opensOn')} options={[{ value: 'home', label: t('frame.nav.home') }, { value: 'explore', label: t('frame.nav.explore') }, { value: 'popular', label: t('frame.nav.newPopular') }, { value: 'library', label: t('frame.nav.library') }] as { value: OpensOn; label: string }[]} bind:value={opensOn} onchange={(v) => void pickOpensOn(v)} /></div>
 	</div>
 	<div class="srow">
 		<div class="txt"><span class="label">{t('accounts.account.titleOpening')}</span><span class="hint" title={t('accounts.account.titleOpeningHint')}>{t('accounts.account.titleOpeningHint')}</span></div>
@@ -594,6 +594,9 @@
 
 <style>
 	.ctl.links { display: flex; flex-wrap: wrap; gap: 12px; }
+	/* Opens on: four page names; the picker sits under its label and wraps, so no name breaks mid-word in any language. */
+	.srow.stack { grid-template-columns: minmax(0, 1fr); row-gap: 8px; }
+	.srow.stack > .ctl { width: 100%; }
 	/* One column, like every Settings page. */
 	.acct { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-items: stretch; }
 	.acct > :global(*) { margin: 0; }

@@ -106,7 +106,7 @@
 	"shows.versions.newSeasonsLabel": "New seasons",
 	"shows.versions.newSeasonsGo": "Get missing episodes",
 	"shows.versions.newSeasonsSearching": "Looking for the missing episodes of {name}",
-	"shows.versions.newSeasonsNoFolder": "Add another show folder HolyArrs may write to first (Settings > Library folders).",
+	"shows.versions.newSeasonsNoFolder": "Add another show folder HolyArrs may write to first (Settings › Libraries).",
 	"shows.sheet.noSubs": "No subtitles",
 	"shows.sheet.default": "Default",
 	"shows.sheet.noneSet": "{head} · none set",

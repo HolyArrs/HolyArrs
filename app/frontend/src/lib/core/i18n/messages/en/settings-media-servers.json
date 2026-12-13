@@ -85,7 +85,7 @@
 	"settings.mediaServers.plexPick": "Your Plex servers",
 	"settings.mediaServers.plexAddress": "Address to use",
 	"settings.mediaServers.plexRelay": "relay, slow",
-	"settings.mediaServers.plexNotLinked": "Link your Plex account in Settings > Sign-in to pick from your servers.",
+	"settings.mediaServers.plexNotLinked": "Link your Plex account in Settings › Sign-in to pick from your servers.",
 	"settings.mediaServers.plexUsesSignIn": "Uses your Plex sign-in, so no token is needed.",
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Choose a plugin",

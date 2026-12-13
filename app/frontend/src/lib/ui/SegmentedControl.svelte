@@ -67,6 +67,8 @@
 	button { min-width: min-content; }
 	.none .thumb { opacity: 0; }
 	button span { overflow-wrap: normal; }
+	/* Fixed bar: a name stays on one line, so CJK names never break per character; the wrap bar handles long sets. */
+	.ui-seg:not(.wrap) button span { white-space: nowrap; }
 	@media (max-width: 420px) { button { padding: 4px 8px; font-size: 13px; } }
 	/* Wrapping bar: no sliding thumb, the picked segment carries the fill itself. Each name also holds its bold width, so picking never re-wraps the rows. */
 	.wrap { display: flex; flex-wrap: wrap; gap: 4px 0; }

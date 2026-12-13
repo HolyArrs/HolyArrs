@@ -81,7 +81,7 @@ func (h *OutsideListHandlers) mySimklGate(w http.ResponseWriter, r *http.Request
 		return false
 	}
 	if h.SimklAuth.ClientID(r.Context()) == "" {
-		webserver.Fail(w, http.StatusConflict, "the owner has not added a Simkl app under Settings > Outside lists")
+		webserver.Fail(w, http.StatusConflict, "the owner has not added a Simkl app under Settings › Lists & Tracking")
 		return false
 	}
 	return true

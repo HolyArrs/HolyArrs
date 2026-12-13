@@ -61,7 +61,7 @@ func (h *OutsideListHandlers) myTraktGate(w http.ResponseWriter, r *http.Request
 		return false
 	}
 	if h.TraktAuth.ClientID(r.Context()) == "" {
-		webserver.Fail(w, http.StatusConflict, "the owner has not added a Trakt app under Settings > Outside lists")
+		webserver.Fail(w, http.StatusConflict, "the owner has not added a Trakt app under Settings › Lists & Tracking")
 		return false
 	}
 	return true

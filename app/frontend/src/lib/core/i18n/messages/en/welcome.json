@@ -252,7 +252,7 @@
 	"welcome.folders.addFolder": "Add folder",
 	"welcome.folders.remove": "Remove {path}",
 	"welcome.folders.addPart": "Turn on and add a folder",
-	"welcome.folders.inUse": "This folder already holds imported titles, so it can't be removed during setup. You can move them later in Settings › Library folders.",
+	"welcome.folders.inUse": "This folder already holds imported titles, so it can't be removed during setup. You can move them later in Settings › Libraries.",
 	"welcome.choose.nIndexers": "{n} indexers",
 	"welcome.skipSetup": "Finish setup later",
 	"welcome.finishSetup": "Finish setup",

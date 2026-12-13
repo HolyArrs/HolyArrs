@@ -99,7 +99,7 @@
 	"settings.downloaders.wrong": "ダウンロードがうまくいかないとき",
 	"settings.downloaders.removeFailedDl": "失敗したダウンロードをダウンローダーから削除",
 	"settings.downloaders.removeFailedHint": "ファイルも削除します",
-	"settings.downloaders.failedNothing": "ダウンロードが失敗し、ほかに通るものがないとき",
+	"settings.downloaders.failedNothing": "失敗して代わりがないとき",
 	"settings.downloaders.failedNothingHint": "コピーがない場合のみ。待ち続けるを選ぶと、新しいリリースを探し続けます。",
 	"settings.downloaders.failedAsk": "確認する",
 	"settings.downloaders.failedWait": "待ち続ける",

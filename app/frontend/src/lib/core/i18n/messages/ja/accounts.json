@@ -148,7 +148,7 @@
 	"accounts.sso.secretLabel": "クライアントシークレット",
 	"accounts.sso.secretSaved": "シークレットは保存済みで、表示されません。そのまま使う場合は空欄にしてください。",
 	"accounts.sso.secretNew": "暗号化して保存し、二度と表示しません。",
-	"accounts.sso.publicClient": "パブリッククライアント(シークレットなし。プロバイダー側でその設定にしてある場合)",
+	"accounts.sso.publicClient": "パブリッククライアント（シークレットなし）",
 	"accounts.sso.callbackAddress": "コールバックアドレス",
 	"accounts.sso.callbackHint": "このアドレスを、そのままプロバイダーに登録してください。",
 	"accounts.sso.callbackFromEnv": "HOLYARRS_OIDC_REDIRECT_URL で設定されています。プロバイダーに登録してください。変更する場合はそこで変更して再起動します。",

@@ -121,7 +121,7 @@ func scopeProblem(sc string) string {
 		return "make app sign-ins with POST /api/v1/auth/app-tokens from a signed-in session, not here"
 	}
 	if sc == webserver.ScopeCompat {
-		return "make arr API keys in Settings > API (POST /api/v1/settings/old-app-api/keys/{side}), not here"
+		return "make arr API keys in Settings › API Keys (POST /api/v1/settings/old-app-api/keys/{side}), not here"
 	}
 	return ""
 }

@@ -113,8 +113,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// requests views.go: the reason a request whose title was deleted from the Library will not arrive.
 	'It was deleted from the Library after it was approved.': 'requests',
 	// importer.PlaceError, the refusal of a folder Import by hand may not read.
-	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders, and none is set up yet. Add one in Settings > Library folders.": 'importer',
-	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings > Library folders: {all}": 'importer',
+	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders, and none is set up yet. Add one in Settings › Libraries.": 'importer',
+	"Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: {all}": 'importer',
 	// importer file_checks.go heldWhy: why a movie file waits in Review before import.
 	'the file holds no video track': 'importer', 'it plays {n} min but the title runs {m} min; check it is the right one': 'importer',
 	"the first audio track is {a}, not the title's {b}": 'importer',
@@ -143,10 +143,10 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// import_job.go downloadGoneWhy, and downloads.ErrNotWaiting answered to Import again.
 	'the download HolyArrs was importing is gone; search again or import the files by hand': 'importer',
 	'this download does not wait for an import': 'downloads',
-	"HolyArrs can't find the downloaded file where the Downloader says it is; check the path pair in Settings > Downloaders and that the download folder is mounted, then import again": 'importer',
+	"HolyArrs can't find the downloaded file where the Downloader says it is; check the path pair in Settings › Downloaders and that the download folder is mounted, then import again": 'importer',
 	// unread_reason.go: no file list and no way to read the download's folder, and the lines when no file matched.
-	"HolyArrs can't read this download's files: HOLYARRS_SAVE_PATH is not set and {name} has no path pair. Set HOLYARRS_SAVE_PATH if both apps see the same download folder, or add a path pair in Settings > Downloaders, then import again": 'importer',
-	"HolyArrs can't read this download's files: HOLYARRS_SAVE_PATH is not set and the Downloader has no path pair. Set HOLYARRS_SAVE_PATH if both apps see the same download folder, or add a path pair in Settings > Downloaders, then import again": 'importer',
+	"HolyArrs can't read this download's files: HOLYARRS_SAVE_PATH is not set and {name} has no path pair. Set HOLYARRS_SAVE_PATH if both apps see the same download folder, or add a path pair in Settings › Downloaders, then import again": 'importer',
+	"HolyArrs can't read this download's files: HOLYARRS_SAVE_PATH is not set and the Downloader has no path pair. Set HOLYARRS_SAVE_PATH if both apps see the same download folder, or add a path pair in Settings › Downloaders, then import again": 'importer',
 	'no file in the download matched this movie; match the files by hand': 'importer',
 	'no file in the download matched an episode; match the files by hand': 'importer',
 	'no file in the download matched a track; match the files by hand': 'importer',
@@ -181,7 +181,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'that quality cannot be asked for': 'requests', 'someone already asked for this movie in that quality; decide their ask instead': 'requests',
 	'The quality you picked was not used: this title already has that copy.': 'requests',
 	// accounts hosts.go hostRefusedMsg: the name and the env name are joined in.
-	"Saving is blocked because HolyArrs doesn't know the name {host}. Open HolyArrs at its local address and add this name under Settings > Sign-in and security > Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.": 'accounts',
+	"Saving is blocked because HolyArrs doesn't know the name {host}. Open HolyArrs at its local address and add this name under Settings › Sign-in › Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.": 'accounts',
 	// sources ask_sources.go folderTagsNote: a search that passed over its Library folder's tags.
 	"No Source this search can use has this folder's tags, so Sources without tags were asked too.": 'sources',
 	// sources copy_sources.go: a folder kept to tagged Sources (a Slot's reason and a search's line, with its three causes), and ask_sources.go noAnswer.

@@ -494,14 +494,14 @@ func TestPlanImportListLines(t *testing.T) {
 	// A Radarr TMDB or Trakt list without its list number or names cannot
 	// come over as an Outside list; it says what is missing.
 	for from, want := range map[string]NotMoved{
-		"sonarr import_lists[0]": {GroupLists, "", "", "its Trakt user or list name did not come over; add it again under Settings > Outside lists"},
-		"radarr import_lists[0]": {GroupLists, "", "", "its TMDB list number did not come over; add it again under Settings > Outside lists"},
-		"radarr import_lists[1]": {GroupLists, "", "", "its Trakt user or list name did not come over; add it again under Settings > Outside lists"},
+		"sonarr import_lists[0]": {GroupLists, "", "", "its Trakt user or list name did not come over; add it again under Settings › Lists & Tracking"},
+		"radarr import_lists[0]": {GroupLists, "", "", "its TMDB list number did not come over; add it again under Settings › Lists & Tracking"},
+		"radarr import_lists[1]": {GroupLists, "", "", "its Trakt user or list name did not come over; add it again under Settings › Lists & Tracking"},
 		"radarr import_lists[2]": {GroupOther, "", "", "HolyArrs is one app; it does not copy from another instance; its sign-in does not come over"},
 		"radarr import_lists[3]": {GroupOther, "", "", "HolyArrs reads TMDB lists and public Trakt lists only; this list stays in Radarr"},
-		"radarr import_lists[4]": {GroupOther, "", "", "HolyArrs reads MDBList lists; add it again under Settings > Outside lists"},
-		"radarr import_lists[5]": {GroupOther, "", "", "HolyArrs reads MDBList lists; add it again under Settings > Outside lists"},
-		"radarr import_lists[6]": {GroupOther, "", "", "HolyArrs reads MDBList lists; add it again under Settings > Outside lists"},
+		"radarr import_lists[4]": {GroupOther, "", "", "HolyArrs reads MDBList lists; add it again under Settings › Lists & Tracking"},
+		"radarr import_lists[5]": {GroupOther, "", "", "HolyArrs reads MDBList lists; add it again under Settings › Lists & Tracking"},
+		"radarr import_lists[6]": {GroupOther, "", "", "HolyArrs reads MDBList lists; add it again under Settings › Lists & Tracking"},
 		"lidarr import_lists[0]": {GroupOther, "", "", "HolyArrs Outside lists add movies only for now; this music list stays in Lidarr; its sign-in does not come over"},
 	} {
 		if n, ok := notMoved(p, from); !ok || n.Group != want.Group || n.Why != want.Why {
@@ -605,7 +605,7 @@ func TestPlanTagScope(t *testing.T) {
 		t.Errorf("tagged delay %+v", n)
 	}
 	// With no quality profile read, the default rule has no Pick rules to go to.
-	if n, _ := notMoved(p, "radarr delay_profiles[1]"); n.What != "wait before grabbing (every title)" || n.Why != "no quality profile came over to carry it: prefer usenet, Usenet 0 min, torrent 60 min, torrent off; set them under Pick rules" {
+	if n, _ := notMoved(p, "radarr delay_profiles[1]"); n.What != "wait before grabbing (every title)" || n.Why != "no quality profile came over to carry it: prefer usenet, Usenet 0 min, torrent 60 min, torrent off; set them under Quality Rules" {
 		t.Errorf("torrent-off delay %+v", n)
 	}
 	if n, _ := notMoved(p, "radarr delay_profiles[1].enable_torrent"); n.Why != "Pick rules cannot turn a protocol off, so pause the torrent Sources instead; Usenet is preferred" {
@@ -940,7 +940,7 @@ func TestPlanSonarrOutsideLists(t *testing.T) {
 		"sonarr import_lists[2].monitor": {GroupLists, "", "", "HolyArrs cannot keep only the first episode; the list keeps the first season"},
 		"sonarr import_lists[4]":         {GroupLists, "", "", "HolyArrs reads Trakt lists and watchlists; a watched or collection list stays in Sonarr"},
 		"sonarr import_lists[5]":         {GroupOther, "", "", "HolyArrs reads TMDB lists and public Trakt lists only; this list stays in Sonarr"},
-		"sonarr import_lists[6]":         {GroupOther, "", "", "HolyArrs reads TMDB lists and public Trakt lists; add it again under Settings > Outside lists"},
+		"sonarr import_lists[6]":         {GroupOther, "", "", "HolyArrs reads TMDB lists and public Trakt lists; add it again under Settings › Lists & Tracking"},
 	} {
 		if n, ok := notMoved(p, from); !ok || n.Group != want.Group || n.Why != want.Why {
 			t.Errorf("%s: %+v", from, n)

@@ -375,6 +375,8 @@
 	/* Same pill track as the Downloads page. */
 	.seg { display: inline-flex; align-self: flex-start; max-width: 100%; overflow-x: auto; scrollbar-width: none; gap: 2px; padding: 2px; border-radius: var(--r-pill); background: var(--surface-2); }
 	.seg:focus { outline: none; }
+	/* Phone: the tabs wrap onto a second row, so About and Support are never past the screen edge. */
+	@media (max-width: 560px) { .seg { flex-wrap: wrap; overflow-x: visible; border-radius: 14px; } }
 	.seg button { position: relative; display: inline-flex; align-items: center; justify-content: center; height: 32px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); white-space: nowrap; cursor: pointer; }
 	.seg button:hover { color: var(--text); }
 	.seg button[aria-selected='true'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); }

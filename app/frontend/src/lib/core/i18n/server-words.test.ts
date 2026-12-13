@@ -89,7 +89,7 @@ describe('serverWords', () => {
 	it('says why a save on an unknown host name is blocked, in the picked language', async () => {
 		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
-		expect(serverWords("Saving is blocked because HolyArrs doesn't know the name media.example.com. Open HolyArrs at its local address and add this name under Settings > Sign-in and security > Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.")).toBe(
+		expect(serverWords("Saving is blocked because HolyArrs doesn't know the name media.example.com. Open HolyArrs at its local address and add this name under Settings › Sign-in › Allowed host names, or add it to HOLYARRS_ALLOWED_HOSTS.")).toBe(
 			'Speichern ist blockiert, weil HolyArrs den Namen media.example.com nicht kennt. Öffne HolyArrs über seine lokale Adresse und füge den Namen unter Einstellungen > Anmeldung und Sicherheit > Erlaubte Hostnamen hinzu, oder trage ihn in HOLYARRS_ALLOWED_HOSTS ein.'
 		);
 	});
@@ -97,7 +97,7 @@ describe('serverWords', () => {
 	it('says the Import by hand folder refusal in the picked language', async () => {
 		const de = Object.assign({}, ...Object.values(import.meta.glob<{ default: Record<string, string> }>('./messages/de/server-lines.json', { eager: true })).map((f) => f.default));
 		speak(de);
-		expect(serverWords("Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings > Library folders: /data/tv, /downloads")).toBe(
+		expect(serverWords("Import by hand reads only from the Library folders, the Downloaders' folders and the extra import folders in Settings › Libraries: /data/tv, /downloads")).toBe(
 			'Der Import von Hand liest nur aus den Bibliotheksordnern, den Ordnern der Downloader und den zusätzlichen Import-Ordnern unter Einstellungen > Bibliotheksordner: /data/tv, /downloads'
 		);
 	});
@@ -115,7 +115,7 @@ describe('serverWords', () => {
 			'Im Ordner liegt schon eine Datei mit demselben Namen, die HolyArrs nicht abgelegt hat; verschiebe sie aus dem Ordner und importiere erneut'
 		);
 		expect(serverWords('HolyArrs may not write to the folder this file goes to in the Library; give the user HolyArrs runs as (PUID and PGID) write access to it, then import again')).toMatch(/^HolyArrs darf nicht in den Ordner der Bibliothek schreiben/);
-		expect(serverWords("HolyArrs can't find the downloaded file where the Downloader says it is; check the path pair in Settings > Downloaders and that the download folder is mounted, then import again")).toMatch(/^HolyArrs findet die heruntergeladene Datei nicht dort/);
+		expect(serverWords("HolyArrs can't find the downloaded file where the Downloader says it is; check the path pair in Settings › Downloaders and that the download folder is mounted, then import again")).toMatch(/^HolyArrs findet die heruntergeladene Datei nicht dort/);
 		expect(serverWords('the file could not be placed: hardlink failed (link a b: x), copy failed (open c: y)')).toBe('die Datei konnte nicht abgelegt werden: Hardlink fehlgeschlagen (link a b: x), Kopieren fehlgeschlagen (open c: y)');
 		expect(serverWords('hardlink not possible: link a b: x')).toBe('Hardlink nicht möglich: link a b: x');
 		expect(serverWords('the file could not be placed: the source is not a plain file (a symlink or something else)')).toBe('die Datei konnte nicht abgelegt werden: die Quelle ist keine einfache Datei (ein Symlink oder etwas anderes)');

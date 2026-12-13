@@ -73,7 +73,7 @@
 	"accounts.signin.selected": "Selected. Press Ctrl+C to copy.",
 	"accounts.signin.cant": "Can't sign in?",
 	"accounts.signin.useServer": "You use this server",
-	"accounts.signin.askOwner": "Ask the owner. They can give you a new password in Settings › Users.",
+	"accounts.signin.askOwner": "Ask the owner. They can give you a new password in Settings › People.",
 	"accounts.signin.runServer": "You run this server",
 	"accounts.signin.runThis": "Run this where HolyArrs runs:",
 	"accounts.signin.copied": "Copied",

@@ -1,7 +1,7 @@
 {
 	"settings.danger.stopping": "HolyArrs is stopping.",
 	"settings.danger.couldnt": "Couldn't {action}",
-	"settings.danger.title": "Danger zone",
+	"settings.danger.title": "Restart & Shut Down",
 	"settings.danger.ownerOnly": "Owner and admins only",
 	"settings.danger.ask": "{label}?",
 	"settings.danger.yes": "Yes, {action}",

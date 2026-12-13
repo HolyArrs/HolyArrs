@@ -103,7 +103,7 @@ func (b *builder) indexers(s *Snapshot) {
 		if format == "" {
 			why := "HolyArrs reads Torznab, Newznab and RSS Sources; add this one through the Sources bridge"
 			if s.Kind == Prowlarr {
-				why = "a Prowlarr site definition; HolyArrs reaches such sites through the Sources bridge (Settings > Sources)"
+				why = "a Prowlarr site definition; HolyArrs reaches such sites through the Prowlarr or Jackett bridge (Settings › Indexers)"
 			}
 			b.not(GroupSources, from, ix.Name, why)
 			continue

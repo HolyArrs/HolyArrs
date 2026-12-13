@@ -80,7 +80,7 @@
 	"settings.sources.remove": "Remove",
 	"settings.sources.bridge": "Link Jackett or Prowlarr",
 	"settings.sources.off": "Searching is off",
-	"settings.sources.offText": "HolyArrs doesn't search or grab. Downloads you add in your downloader still import.",
+	"settings.sources.offText": "HolyArrs doesn't search or download. Downloads you add in your downloader still import.",
 	"settings.sources.openParts": "Open Parts",
 	"settings.sources.offState": "Off",
 	"settings.sources.site": "Built-in site",
