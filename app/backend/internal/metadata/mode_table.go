@@ -26,9 +26,8 @@ type SourceRow struct {
 	Hosts []string
 }
 
-// ServerHosts are the metadata server's addresses (the old one answers
-// pictures saved under it until version 2).
-var ServerHosts = []string{"api.holyarrs.com", "holyarrs-api.coderluii.dev"}
+// ServerHosts are the metadata server's addresses shown for firewalls.
+var ServerHosts = []string{"api.holyarrs.com"}
 
 // SourceTable lists every kind of detail. Charts, Apple rows, streaming
 // Top 10s, Wikipedia facts and anime maps come only from the metadata
