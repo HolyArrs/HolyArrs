@@ -43,7 +43,7 @@
 
 {#if session.s.setupSkipped && session.s.role === 'owner'}
 	<div class="wrap" out:leave>
-		<div class="card">
+		<div class="fsc">
 			<a class="go" href={to('/welcome?first=1')} data-testid="finish-setup">
 				<span class="ic" aria-hidden="true"><Icon name="sliders" size={20} /></span>
 				<span class="tx"><span class="tt">{t('welcome.finishSetup')}</span><span class="sub">{t('welcome.finishSetupAbout')}</span></span>
@@ -59,14 +59,13 @@
 
 <style>
 	.wrap { padding: 4px; margin: -4px; }
-	.card {
+	.fsc {
 		--r: 16px;
 		--edge: color-mix(in srgb, var(--accent) 22%, transparent);
 		position: relative; display: flex; align-items: center; border-radius: var(--r-panel); border: 1px solid transparent; isolation: isolate;
 		/* Same glass face as the Settings cards below it. */
-		background: color-mix(in srgb, var(--surface-1) 52%, transparent);
-		-webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
-		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 20px 50px -30px rgb(0 0 0 / 0.5);
+		background: var(--surface-1);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 1px 2px rgb(0 0 0 / 0.06), 0 16px 36px -22px rgb(0 0 0 / 0.45);
 		transition: box-shadow 0.2s var(--ease-out), transform 0.2s var(--ease-out);
 	}
 	.go { flex: 1; min-width: 0; display: flex; align-items: center; gap: 14px; min-height: 72px; padding: 14px 12px 14px 23px; color: inherit; text-decoration: none; border-radius: calc(var(--r-panel) - 1px); -webkit-tap-highlight-color: transparent; outline: none; }
@@ -82,15 +81,15 @@
 	.x { flex: none; display: grid; place-items: center; width: 32px; height: 32px; margin: 0 15px 0 8px; padding: 0; border: 0; border-radius: 9px; background: none; color: color-mix(in srgb, var(--text) 55%, var(--accent)); cursor: pointer; -webkit-tap-highlight-color: transparent; transition: background-color 0.15s ease, transform 0.15s var(--ease-out); }
 	.x:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 	@media (hover: hover) and (pointer: fine) {
-		.card:has(.go:hover) { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), 0 12px 24px -14px color-mix(in srgb, var(--accent) 55%, transparent); }
-		.card:has(.go:hover) .btn b { transform: translateX(2px); }
+		.fsc:has(.go:hover) { transform: translateY(-1px); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 34%, transparent), 0 12px 24px -14px color-mix(in srgb, var(--accent) 55%, transparent); }
+		.fsc:has(.go:hover) .btn b { transform: translateX(2px); }
 		.x:hover { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 	}
-	.card:has(.go:active) .btn { transform: scale(0.96); }
+	.fsc:has(.go:active) .btn { transform: scale(0.96); }
 	.x:active { transform: scale(0.96); }
 	@media (prefers-reduced-motion: reduce) {
-		.card, .btn, .btn b, .x { transition-property: background-color, box-shadow; }
-		.card, .btn, .btn b, .x { transform: none !important; }
+		.fsc, .btn, .btn b, .x { transition-property: background-color, box-shadow; }
+		.fsc, .btn, .btn b, .x { transform: none !important; }
 	}
 	@media (max-width: 599px) {
 		.go { gap: 12px; padding: 10px 10px 10px 12px; }
@@ -98,5 +97,5 @@
 		.x { margin: 0 6px 0 4px; }
 		.btn { display: none; }
 	}
-	@media (forced-colors: active) { .card { border-color: CanvasText; } }
+	@media (forced-colors: active) { .fsc { border-color: CanvasText; } }
 </style>
