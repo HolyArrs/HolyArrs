@@ -193,7 +193,7 @@
 										<span class="dot {dot(s)}" title={stateWords[s.state]}><span class="sr-only">{stateWords[s.state]}</span></span>
 										<span class="name-copy">
 											<b>{serverWords(s.label)}</b>
-											<span class="about" title={s.about}>{s.about}</span>
+											<span class="about" title={serverWords(s.about)}>{serverWords(s.about)}</span>
 										</span>
 									</div>
 									<div class="meta">
@@ -239,7 +239,7 @@
 									<form class="editor" id="ed-{s.kind}" aria-label={t('settings.schedules.howOftenRuns', { label: serverWords(s.label) })} onsubmit={(e) => save(e, s)}>
 										<div class="ed-row">
 											<div class="ed-copy">
-												<span class="ed-about">{s.about}</span>
+												<span class="ed-about">{serverWords(s.about)}</span>
 												<label for="ev-{s.kind}">{t('settings.schedules.every', { unit: u.word })}</label>
 												<span class="hint">{t('settings.schedules.range', { min: s.min_s / u.size, max: s.max_s / u.size, unit: u.word })}</span>
 											</div>
@@ -290,8 +290,8 @@
 								<div class="name">
 									<span class="dot {runTone(l.state) === 'ok' ? 'ok' : runTone(l.state) === 'fail' ? 'fail' : runTone(l.state) === 'wait' ? 'busy' : 'off'}" title={runWord(l)}><span class="sr-only">{runWord(l)}</span></span>
 									<span class="name-copy">
-										<b>{l.name}</b>
-										{#if l.reason}<span class="about" title={l.reason}>{l.reason}</span>{/if}
+										<b>{serverWords(l.name)}</b>
+										{#if l.reason}<span class="about" title={serverWords(l.reason)}>{serverWords(l.reason)}</span>{/if}
 									</span>
 								</div>
 								<div class="meta">

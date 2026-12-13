@@ -252,6 +252,28 @@ for (const line of ['{language} is wanted', '{language} is the original language
 	'dual or multi audio with no language named; no wanted language confirmed',
 	'Release names do not show {language} audio; inspected media decides at import', 'MULTI or DUAL may hold {language} audio; inspected media decides at import',
 	'the name has no {language} audio, which this Version needs']) handLines[line] = 'mediafiles';
+// health routes_schedules.go (what each Job does), the background loops' names (cmd main.go and the module Loops) and why a stage is off or stopped (core parts, jobs supervisor): shown on Schedules and Health (#2053).
+for (const line of [
+	'Reads names, dates and artwork of every movie again from TMDB.', 'Reads seasons, episodes and air dates of every show again.', 'Reads albums and Pressings of every artist again from MusicBrainz.',
+	'Fills missing artist photos, wide backgrounds and logos from the HolyArrs metadata server.', 'Checks that every Library folder is there and has free space. The write and hardlink test runs at start-up, on Run now and when folders change.',
+	'Adds what TMDB and Trakt lists hold now.', 'Keeps the Sources from a connected Jackett in step with its sites.', 'Asks for what is new on the Plex watchlists of people who turned it on.',
+	'Reads the newest Releases of every Source with a feed.', 'Sends Held releases whose wait is over.', 'Searches the Sources for missing titles, a few at a time.', 'Looks for files added, changed or removed by hand.',
+	'Removes deleted files whose keep time is over.', 'Marks titles that clean-up rules pick as Leaving soon and deletes them once their wait is over.', 'Library folders, free space, Sources, Downloaders, backups and the update check.',
+	'Removes search results older than 14 days that were not picked, held, turned down or sent.', 'Removes History Events older than their keep time.', 'Searches the subtitle sites for every file missing a wished language.', 'Searches again for subtitles under their Pass mark.',
+	'Log masking', 'Backups', 'Download sync', 'Schedules', 'Source retries after start', 'Stranded imports', 'Watched folders', 'Release gates', 'IMDb, Rotten Tomatoes and Metacritic scores', 'Trakt ratings', 'Session clean-up',
+	'Season packs watched check', 'Watch history read', 'Owned titles read', 'Plex labels', 'Default tracks', 'Jellyfin and Emby favourites', 'Requests ready check', 'Follow notices', 'Release policy holds', 'Trailer read-ahead', 'Music read-ahead',
+	'Movies is off.', 'TV shows is off.', 'Music is off.', 'Subtitles is off.', 'Requests is off.', 'Sources is off.', 'Movies, TV shows and Music are all off.',
+	'Safe mode: every part is off until the app starts again without safe mode.', 'Hands-off mode is on, so HolyArrs never opens the downloaded files. Turn hands-off mode off in Settings to use subtitles.',
+	'Restarting: waiting for its running Jobs to finish.', 'Asked to stop, but its pass has not returned (stuck). It is not started again until it does; a whole-app restart clears it.',
+	'Stuck: one pass has not finished after {deadline}. It is not started again until it does; restarting the app clears it.', 'It stopped on its own and starts again.', 'It stopped with an error and starts again. The log has the details.', 'It crashed and starts again on its own. The log has the time it happened.',
+	// health.go: check subjects and the key kit and config notes.
+	'Config folder', 'Downloads', 'Trailer reader', 'Trailer reader, last good lookup {time}', 'Recommended: download your key kit', 'Recommended: ask the owner for the key kit', "Download your key kit: Backups don't include the master key",
+]) handLines[line] = 'health';
+// backups restore.go: what a backup was made before.
+for (const line of ['before updating from {prev} to {version}', 'before updating the data ({parts})']) handLines[line] = 'backups';
+// importer and mediafiles judge: why a file was or was not imported.
+for (const line of ['{name} by clean name', '{name} ({year}) by clean name', '{name} ({year}) by clean name and year', '{name} ({year}) by clean name; the name says {year2}', 'holds {names}',
+	'a sample, not the full video', 'a sample, not the full video (it plays {n} minutes)', 'a sample, not the full video (it plays {n} seconds)']) handLines[line] = 'importer';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).
 const display = /(accounts[\\/]events|discover[\\/](home|explore_np|title_view)|shows[\\/]episode_labels|requests[\\/](episodes|follows\w*|reports)|health[\\/](health|routes_settings_status)|migrate[\\/]plan_\w+|metadata[\\/]moods)\.go$/;
 

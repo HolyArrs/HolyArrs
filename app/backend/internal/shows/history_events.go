@@ -22,6 +22,9 @@ import (
 type EventView struct {
 	domain.Event
 	TitleName string `json:"title_name,omitempty"`
+	// TitleOriginal is the English name when TitleName is in another
+	// language: the Summary names the title in English.
+	TitleOriginal string `json:"title_original,omitempty"`
 	// Episode names the episodes of a show Event: S01E02, or S01E01-E03
 	// for a pack.
 	Episode string `json:"episode,omitempty"`
@@ -325,6 +328,7 @@ func listEvents(store *database.Store, md metadata.Provider, w http.ResponseWrit
 		}
 		if e.TitleID != nil {
 			v.TitleName = page.TitleName(e)
+			v.TitleOriginal = page.TitleOriginal(e)
 			v.Episode = page.Episode(e)
 			v.Version = page.Version(e)
 		}

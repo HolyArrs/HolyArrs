@@ -14,6 +14,7 @@
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { ago } from '#lib/core/format.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -147,7 +148,7 @@
 					<li data-testid="health-check" data-state={c.state}>
 						<span class="grow small">
 							<b>{nm.label}</b>{#if nm.subject}{' '}<span class="subj" title={nm.subject}>{shortPath(nm.subject)}</span>{/if}
-							{#if c.message}<br /><span class="muted">{c.message}</span>{/if}
+							{#if c.message}<br /><span class="muted">{serverWords(c.message)}</span>{/if}
 						</span>
 						<!-- A fine check says nothing more: the card's heading already says Fine. -->
 						{#if c.state !== 'ok'}

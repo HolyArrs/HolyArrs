@@ -159,7 +159,9 @@ func (p *EventPage) localizeTitles(ctx context.Context, md metadata.Provider, la
 				continue
 			}
 			if k, kept := x.KeptText(ctx, t.kind, t.tmdb, lang); kept && k.Name != "" {
-				t.name = k.Name
+				if k.Name != t.name {
+					t.original, t.name = t.name, k.Name
+				}
 				p.titles[id] = t
 			}
 		}

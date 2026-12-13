@@ -98,6 +98,12 @@ export const subsCodes = (ws: { language: string }[]) => [...new Set(ws.map((w) 
 // Get the missing episodes looks for every Version, so it stays on while any of them misses one.
 export const anyMissing = (se: SeasonSummary) => se.missing > 0 || Object.values(se.by_version ?? {}).some((c) => c.missing > 0);
 
+// A Library show's status as HolyArrs keeps it (running, ended, announced); one it does not know as sent.
+function libraryStatus(s: string): string {
+	const k = ({ running: 'returning', ended: 'ended', announced: 'planned' } as Record<string, string>)[s.toLowerCase()];
+	return k ? t(`discover.titlePage.status.${k}`) : s.replace(/^./, (c) => c.toUpperCase());
+}
+
 // Folder (none for the stand-in folder of a hands-off title), size, quality, keep, status, network and language.
 export function titleFacts(o: TitleView) {
 	const folderName = standInFolder(o.folder_path) ? '' : (String(o.folder_path ?? '').split(/[\\/]/).filter(Boolean).pop() ?? '');
@@ -108,7 +114,7 @@ export function titleFacts(o: TitleView) {
 	if (o.pick_rules_name) out.push({ k: 'rules', icon: 'star', v: o.pick_rules_name });
 	const part = partlyKept(o), on = keepLook(o) === 'on';
 	out.push({ k: 'keep', icon: on || part ? 'check' : 'x', v: on ? t('discover.titleLibrary.keptUpToDate') : part ? t('mediafiles.keep.part') : t('discover.titleLibrary.notKeptUpToDate') });
-	if (o.show?.status) out.push({ k: 'status', icon: 'play', v: o.show.status.replace(/^./, (c) => c.toUpperCase()) });
+	if (o.show?.status) out.push({ k: 'status', icon: 'play', v: libraryStatus(o.show.status) });
 	if (o.show?.network) out.push({ k: 'net', icon: 'tv', v: o.show.network });
 	if (lang) out.push({ k: 'lang', icon: 'globe', v: lang, title: `${t('discover.titlePage.originalLanguage')}: ${lang}` });
 	return out;

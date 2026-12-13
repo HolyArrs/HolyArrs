@@ -1,4 +1,8 @@
 {
+	"settings.backups.kind.scheduled": "Scheduled",
+	"settings.backups.kind.manual": "Manual",
+	"settings.backups.kind.update": "Update",
+	"settings.backups.kind.preUpdate": "Before an update",
 	"settings.backups.balanced": "Balanced",
 	"settings.backups.balancedAbout": "Every day. Keeps the last 7 days and 4 weekly copies.",
 	"settings.backups.light": "Light",

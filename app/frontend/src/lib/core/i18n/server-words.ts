@@ -159,6 +159,12 @@ function look(text: string, depth: number): string {
 		});
 		return t(tp.key, vars);
 	}
+	// An import's reasons sent as one line ("... by clean name and year; holds S02E15"): each in turn, only when all are known.
+	if (depth === 0 && text.includes('; ')) {
+		const parts = text.split('; ');
+		const said = parts.map((p) => look(p, 1));
+		if (said.every((s, i) => s !== parts[i])) return said.join('; ');
+	}
 	return text;
 }
 

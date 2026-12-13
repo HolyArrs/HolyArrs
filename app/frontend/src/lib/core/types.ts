@@ -540,6 +540,8 @@ export interface EventRecord {
 	// asked_names are the askers' current names by saved id (marked when deleted).
 	asked_names?: string[];
 	title_name?: string;
+	// The English name, when title_name is in another language.
+	title_original?: string;
 	episode?: string;
 	version?: string;
 	artwork?: string;

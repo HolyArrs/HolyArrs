@@ -117,7 +117,67 @@ func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles str
 			}
 		}
 	}
+	h.localEpisodeNames(r, out)
 	return out, mine, people, nil
+}
+
+// episodeNamesWait is how long the calendar waits for season texts not yet
+// cached; a late answer is cached for the next read.
+const episodeNamesWait = 2 * time.Second
+
+// localEpisodeNames puts episode names in the asking page's language, from
+// the season texts the show page reads; without one the English name stays.
+func (h *Handlers) localEpisodeNames(r *http.Request, rows []calendarRow) {
+	lang := metadata.TextLanguage(r)
+	if lang == "en" || h.Metadata == nil {
+		return
+	}
+	st, ok := metadata.SeasonTexterFor(r.Context(), h.Metadata)
+	if !ok {
+		return
+	}
+	type season struct {
+		tmdb string
+		n    int
+	}
+	wanted := map[season][]int{}
+	for i, e := range rows {
+		if e.TMDB != "" && e.Season != nil && e.Episode != nil && e.EpisodeName != "" {
+			k := season{e.TMDB, *e.Season}
+			wanted[k] = append(wanted[k], i)
+		}
+	}
+	type answer struct {
+		k     season
+		texts map[int]metadata.TitleText
+	}
+	got := make(chan answer, len(wanted))
+	ask := context.WithoutCancel(r.Context())
+	gate := make(chan struct{}, 8)
+	for k := range wanted {
+		go func() {
+			gate <- struct{}{}
+			defer func() { <-gate }()
+			texts, _ := st.SeasonText(ask, k.tmdb, k.n, lang)
+			got <- answer{k, texts}
+		}()
+	}
+	timer := time.NewTimer(episodeNamesWait)
+	defer timer.Stop()
+	for range wanted {
+		select {
+		case a := <-got:
+			for _, i := range wanted[a.k] {
+				if n := a.texts[*rows[i].Episode].Name; n != "" {
+					rows[i].EpisodeName = n
+				}
+			}
+		case <-timer.C:
+			return
+		case <-r.Context().Done():
+			return
+		}
+	}
 }
 
 // calendarRow is a calendar date with who follows its title: following
