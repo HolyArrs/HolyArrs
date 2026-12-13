@@ -62,9 +62,9 @@ func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.L
 	return &plugins.Languages{Dir: filepath.Join(c.ConfigDir, "languages"), Engine: pe, Upgraded: upgraded}
 }
 
-// defaultThemeListURL is where the signed theme list is fetched from; the
-// theme repo's address is not set yet, so packs come by import until it is.
-const defaultThemeListURL = ""
+// defaultThemeListURL is the folder the signed theme list is fetched from:
+// themes.json, stats.json and themes/<id>-<version>.theme sit under it.
+const defaultThemeListURL = "https://themes.holyarrs.com/"
 
 // newThemePacks keeps the theme packs in <config>/themes, checked with the
 // plugin list's pinned keys. Nothing is fetched until someone opens the
