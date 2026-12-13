@@ -28,7 +28,7 @@
 		const id = h.release.id;
 		busyId = id;
 		try {
-			const ch = await api.post<Choice>(`/releases/${id}/choose`, { force: confirmId === id, ...(h.slot_id ? { slot_id: h.slot_id } : {}) });
+			const ch = await api.post<Choice>(`/releases/${id}/choose`, { force: confirmId === id, ...(h.slot_id ? { slot_id: h.slot_id } : { slot_ids: h.slot_ids }) });
 			chosenToast(ch);
 			open = false;
 			onchosen?.();

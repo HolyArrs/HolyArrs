@@ -32,7 +32,9 @@ type HeldBetter struct {
 	Release ReleaseView `json:"release"`
 	// SlotID is the Slot to choose the Release for; absent when it waits for
 	// several, so choosing it fills all of them.
-	SlotID  *int64     `json:"slot_id,omitempty"`
+	SlotID *int64 `json:"slot_id,omitempty"`
+	// SlotIDs are the Slots a pack would replace; choose is kept to them.
+	SlotIDs []int64    `json:"slot_ids"`
 	Version string     `json:"version,omitempty"`
 	Episode string     `json:"episode,omitempty"` // shows: the episodes it would replace
 	Files   []HeldFile `json:"files"`
@@ -113,6 +115,7 @@ func (h *Handlers) heldBetter(ctx context.Context, t mediafiles.Title) ([]HeldBe
 		vs := []ReleaseView{releaseView(rel)}
 		h.named(ctx, vs)
 		row.Release = vs[0]
+		row.SlotIDs = replaced
 		if len(bySlot[id]) == 1 {
 			row.SlotID = &bySlot[id][0].ID
 		}
@@ -139,4 +142,20 @@ func heldFileOf(f mediafiles.File, v mediafiles.Version) HeldFile {
 		read.Group = *f.Group
 	}
 	return HeldFile{Size: f.Size, Read: read}
+}
+
+// ChooseFor sends a pack to the given Slots only, those its name matched, so it replaces no more than the person was shown.
+func (s *Searcher) ChooseFor(ctx context.Context, releaseID int64, slotIDs []int64, force bool, by domain.Actor) (Choice, error) {
+	var rel domain.Release
+	if err := database.Get(ctx, s.Store.Read(), "releases", releaseID, &rel); err != nil {
+		return Choice{}, ErrNoRelease
+	}
+	ids := slices.DeleteFunc(slices.Clone(slotIDs), func(id int64) bool { return !slices.Contains(rel.MatchedSlotIDs, id) })
+	switch len(ids) {
+	case 0:
+		return Choice{}, ErrNoSlot
+	case 1:
+		return s.Choose(ctx, releaseID, ids[0], force, by)
+	}
+	return s.chooseMany(ctx, rel, ids, nil, false, force, nil, by)
 }

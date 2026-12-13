@@ -14,6 +14,7 @@ export interface HeldBetter {
 	release: ReleaseView;
 	/** Absent when the Release waits for several Slots: choosing it then fills all of them. */
 	slot_id?: number;
+	slot_ids: number[];
 	version?: string;
 	episode?: string;
 	files: HeldFile[];
