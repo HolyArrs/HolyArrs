@@ -6,6 +6,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
+	import { ScrollRow, TileCard, LargeCard, ListRow } from '#lib/plugins/index.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -23,17 +24,27 @@
 	import { listLanguages, packList } from '#lib/core/i18n/language-packs.svelte.ts';
 	import { abilities, newAbilities, noLockNotice, categories, categoryLabel, categoryOf, developers, findPlugins, hasUpdate, inTab, notices, pluginAbout, pluginState, pluginBadge as badge, showsNoLockCard, showsNoNetLockCard, showsNoLockTag, shownName, shownVersion, sortPlugins, stateLabel, canStart, foldersMissing, isNew, freshUpdate, trendingIds, shortCount, shortDate as shortDay, numDate as numDay, pluginIcon, devPicture, isProject, brokenPics as broken, settingsPage, readPluginsLook, savePluginsLook, type PluginsLook, type Plugin, type PluginOverview, type PluginSort, type PluginTab } from '#lib/plugins/index.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
+	import AddOnsTabs from './AddOnsTabs.svelte';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
 	import { barTools, barLead, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { views as savedViews } from '#lib/core/views.svelte.ts';
+	import { switchTheme, theme } from '#lib/accounts/index.ts';
+	// The same Mode button as Themes, so the top bar stays put between the two pages.
+	const MODES = [{ v: 'light', icon: 'sun', label: 'accounts.theme.hub.modeLight' }, { v: 'dark', icon: 'moon', label: 'accounts.theme.hub.modeDark' }, { v: 'system', icon: 'contrast', label: 'accounts.theme.hub.modeAuto' }] as const;
+	const modeNow = $derived(MODES.find((m) => m.v === theme.choice) ?? MODES[2]);
+	function nextMode() {
+		const i = MODES.findIndex((m) => m.v === theme.choice);
+		switchTheme({ mode: MODES[(i + 1) % MODES.length].v });
+	}
 
 	const owner = $derived(session.s.role === 'owner');
 	let ov = $state<PluginOverview | null>(null);
 	// Running plugins' own pages: each opens from its card, never from the sidebar (#1453).
 	let pages = $state<PluginPageEntry[]>([]);
 	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
-	const pageHref = (pg: PluginPageEntry) => to(`/plugins/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
+	const pageHref = (pg: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
 	let error = $state('');
 	let missing = $state(false);
@@ -119,7 +130,30 @@
 				].filter((x) => x.list.length)
 			: [{ key: 'all', title: '', list: shown }]
 	);
-	const notes = $derived(ov ? notices(ov) : []);
+	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
+	const LINUX_SEEN = 'holyarrs-plugins-linux-seen', linuxNote = $derived(t('plugins.linuxOnly'));
+	// Every page note (list error, Linux-only, dev mode, refresh error) goes to the bell once per visit; nothing stays on the page.
+	function moreItems(sel: Plugin): MenuItem[] {
+		const s = pluginState(sel), up = hasUpdate(sel) && !sel.needs_app;
+		const out: MenuItem[] = [{ label: t('settings.logs.title'), icon: 'list', href: to(`/settings/logs?q=${encodeURIComponent(sel.id)}`) }];
+		if (up && s === 'running') out.push({ label: t('plugins.stop'), icon: 'pause', disabled: !!busy, onselect: () => act(sel, () => api.post(`${path(sel)}/stop`), 'plugins.stopped', 'plugins.stopFailed') });
+		else if (up) out.push({ label: t('plugins.start'), icon: 'play', disabled: !ov?.can_run || !!busy || foldersMissing(sel) || (s === 'off' && !startable(sel)), onselect: () => act(sel, () => api.post(`${path(sel)}/start`), 'plugins.started', 'plugins.startFailed') });
+		out.push({ kind: 'separator' }, { label: t('plugins.remove'), icon: 'trash', destructive: true, disabled: !!busy, onselect: () => askRemove(sel) });
+		return out;
+	}
+	function tellOnce(k: string, title: string, tone: 'fail' | 'info', body: string) {
+		const key = 'holyarrs.plugin-told.' + k;
+		if (sessionStorage.getItem(key)) return;
+		sessionStorage.setItem(key, '1');
+		toasts.record(title, tone, { body });
+	}
+	$effect(() => {
+		if (!ov) return;
+		if (ov.list_bad) tellOnce('list', "Couldn't read the plugin list", 'fail', t('plugins.listBad'));
+		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, n === linuxNote ? 'Plugins run only on Linux' : 'Plugins', 'info', n);
+		if (ov.dev_mode) tellOnce('dev', t('plugins.devTitle'), 'info', t('plugins.devBanner', { dir: ov.dev_dir ?? '' }));
+	});
+	$effect(() => { if (ov && error) tellOnce('err', "Couldn't refresh plugins", 'fail', error); });
 	const canInstall = $derived(!!ov && ov.key_set && ov.can_run);
 	const sel = $derived(all.find((p) => p.id === openId) ?? null);
 	// List look V7 groups the rows under their category.
@@ -135,7 +169,7 @@
 		try {
 			[ov, pages] = await Promise.all([api.get<PluginOverview>('/plugins'), pluginPages()]);
 			error = '';
-			// A link to /plugins#<id> opens that plugin's dialog once.
+			// A link to /add-ons#<id> opens that plugin's dialog once.
 			if (!linked) {
 				linked = true;
 				const id = decodeURIComponent(location.hash.slice(1));
@@ -149,14 +183,14 @@
 			loaded = true;
 		}
 	}
-	// A /plugins#<id> link followed while on the page opens that plugin too.
+	// A /add-ons#<id> link followed while on the page opens that plugin too.
 	function onHash() {
 		const id = decodeURIComponent(location.hash.slice(1));
 		const p = id && ov?.plugins.find((x) => x.id === id);
 		if (p) {
 			if (!(modalOpen && openId === p.id)) show(p);
 		}
-		// Back from a followed /plugins#<id> link drops the hash, and a link to an unknown plugin opens nothing: close the dialog too.
+		// Back from a followed /add-ons#<id> link drops the hash, and a link to an unknown plugin opens nothing: close the dialog too.
 		else if (modalOpen) void close();
 	}
 	onMount(() => {
@@ -293,21 +327,22 @@
 {/snippet}
 
 {#snippet card(p: Plugin)}
-	{@const name = shownName(p)}
+	{@const nm = shownName(p)}
 	{@const dev = developers(p)[0]}
-	{@const cv = 9}
-	<li class="tile card c{cv} s3 s4" use:tint={pluginIcon(p)} class:picked={panelOpen && openId === p.id} data-testid="plugin-row" data-id={p.id}>
-		<button type="button" class="open" aria-label={t('plugins.openDetails', { name })} onclick={() => show(p)}></button>
-		<span class="lg">{@render logo(p, cv === 9 ? 64 : 36)}</span>
-		<h2 class="pname" dir="auto" use:tagRoom>{name}<span class="tin">{@render tags(p)}</span></h2>
-		<p class="one small" dir="auto"><span class="tdown" aria-hidden="true">{@render tags(p, true)}</span><span class="otext">{pluginAbout(p)}</span></p>
-		<span class="by xs"><Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span></span>
-		{#if hasUpdate(p) && p.installed}<span class="udot" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}
-		<div class="ft" data-testid="plugin-card-foot">{@render footChips(p)}<span class="st">{@render cardAct(p, name)}</span></div>
-		{#if p.install_error && !p.install_step}<p class="xs ierr" data-testid="plugin-install-error"><Icon name="alert" size={13} /><span>{p.install_error}</span></p>{/if}
-		{#if p.installed && p.needs_app && hasUpdate(p)}<p class="xs need full" data-testid="plugin-update-needs-app">{t('plugins.needsApp', { version: p.needs_app })}</p>{/if}
-		{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
-	</li>
+	<TileCard label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} footid="plugin-card-foot" tint={(n) => tint(n, pluginIcon(p))}>
+		{#snippet icon()}{@render logo(p, 64)}{/snippet}
+		{#snippet name()}{shownName(p)}<span class="tin">{@render tags(p)}</span>{/snippet}
+		{#snippet about()}<span class="tdown" aria-hidden="true">{@render tags(p, true)}</span><span class="otext">{pluginAbout(p)}</span>{/snippet}
+		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
+		{#snippet chips()}{@render footChips(p)}{/snippet}
+		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
+		{#snippet extra()}
+			{#if hasUpdate(p) && p.installed}<span class="udot" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}
+			{#if p.install_error && !p.install_step}<p class="xs ierr" data-testid="plugin-install-error"><Icon name="alert" size={13} /><span>{p.install_error}</span></p>{/if}
+			{#if p.installed && p.needs_app && hasUpdate(p)}<p class="xs need full" data-testid="plugin-update-needs-app">{t('plugins.needsApp', { version: p.needs_app })}</p>{/if}
+			{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
+		{/snippet}
+	</TileCard>
 {/snippet}
 
 {#snippet langTile(kind: 'card' | 'big' | 'row')}
@@ -315,30 +350,35 @@
 	{#if lang}
 		{@const name = t('plugins.tabLanguagePacks')}{@const about = t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}
 		{@const size = kind === 'big' ? 72 : kind === 'card' ? 64 : lvv === 2 ? 52 : 32}
-		<li class={kind === 'row' ? `lrow v${lvv}` : `tile card s3 s4 ${kind === 'big' ? 'big' : 'c9'}`} use:tint={LANG_ICON} class:picked={langOpen} data-testid="language-packs-card">
-			<button type="button" class="open" aria-label={t('plugins.openDetails', { name })} onclick={() => (langOpen = true)}></button>
-			{#if kind === 'big'}<span class="banner" aria-hidden="true"></span>{/if}
-			<span class="lg"><img class="pic" src={LANG_ICON} alt="" width={size} height={size} style:--pic={size + 'px'} /></span>
-			{#if kind === 'big'}
-				<div class="bhead"><h2 class="pname" dir="auto">{name}</h2><span class="by xs"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span></span><span class="cat">{t('plugins.languages')}</span></div>
-				<p class="full small" dir="auto">{about}</p>
-				<div class="bfoot" data-testid="language-packs-foot"><span class="chips" use:fitChips><span class="chip xs mono vchip">{LANG_VERSION}</span>{@render dlChip(langPlugin)}</span><span class="st">{@render langAct(name)}</span></div>
-			{:else if kind === 'card'}
-				<h2 class="pname" dir="auto">{name}</h2>
-				<span class="cat">{t('plugins.languages')}</span>
-				<p class="one small" dir="auto"><span class="otext">{about}</span></p>
-				<span class="by xs"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span></span>
-				<div class="ft" data-testid="language-packs-foot"><span class="chips" use:fitChips><span class="chip xs mono vchip">{LANG_VERSION}</span>{@render dlChip(langPlugin)}</span><span class="st">{@render langAct(name)}</span></div>
-			{:else}
-				<h2 class="pname" dir="auto">{name}</h2>
-				<p class="one small" dir="auto">{about}</p>
-				<span class="cat">{t('plugins.languages')}</span>
-				<span class="by xs"><Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span></span>
-				<span class="ver xs"><span class="mono">{LANG_VERSION}</span>{@render dls(langPlugin)}</span>
-				<span class="stt xs"></span>
-				<span class="st">{@render langAct(name)}</span>
-			{/if}
-		</li>
+		{#if kind === 'big'}
+		<LargeCard label={t('plugins.openDetails', { name: t('plugins.tabLanguagePacks') })} onopen={() => (langOpen = true)} picked={langOpen} testid="language-packs-card" footid="language-packs-foot" tint={(n) => tint(n, LANG_ICON)}>
+			{#snippet media()}<img class="pic" src={LANG_ICON} alt="" width={72} height={72} style:--pic="72px" />{/snippet}
+			{#snippet name()}{t('plugins.tabLanguagePacks')}{/snippet}
+			{#snippet about()}{t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}{/snippet}
+			{#snippet by()}<Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span>{/snippet}
+			{#snippet chips()}<span class="chips" use:fitChips><span class="chip xs mono vchip">{LANG_VERSION}</span>{@render dlChip(langPlugin)}</span>{/snippet}
+			{#snippet actions()}{@render langAct(t('plugins.tabLanguagePacks'))}{/snippet}
+		</LargeCard>
+		{:else if kind === 'card'}
+		<TileCard label={t('plugins.openDetails', { name: t('plugins.tabLanguagePacks') })} onopen={() => (langOpen = true)} picked={langOpen} testid="language-packs-card" footid="language-packs-foot" tint={(n) => tint(n, LANG_ICON)}>
+			{#snippet icon()}<img class="pic" src={LANG_ICON} alt="" width={64} height={64} style:--pic="64px" />{/snippet}
+			{#snippet name()}{t('plugins.tabLanguagePacks')}{/snippet}
+			{#snippet about()}<span class="otext">{t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}</span>{/snippet}
+			{#snippet by()}<Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span>{/snippet}
+			{#snippet chips()}<span class="chips" use:fitChips><span class="chip xs mono vchip">{LANG_VERSION}</span>{@render dlChip(langPlugin)}</span>{/snippet}
+			{#snippet actions()}{@render langAct(t('plugins.tabLanguagePacks'))}{/snippet}
+		</TileCard>
+		{:else}
+		<ListRow label={t('plugins.openDetails', { name: t('plugins.tabLanguagePacks') })} onopen={() => (langOpen = true)} picked={langOpen} testid="language-packs-card" tint={(n) => tint(n, LANG_ICON)}>
+			{#snippet icon()}<img class="pic" src={LANG_ICON} alt="" width={32} height={32} style:--pic="32px" />{/snippet}
+			{#snippet name()}{t('plugins.tabLanguagePacks')}{/snippet}
+			{#snippet about()}{t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}{/snippet}
+			{#snippet cat()}{t('plugins.languages')}{/snippet}
+			{#snippet by()}<Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span>{/snippet}
+			{#snippet ver()}<span class="mono">{LANG_VERSION}</span>{@render dls(langPlugin)}{/snippet}
+			{#snippet actions()}{@render langAct(t('plugins.tabLanguagePacks'))}{/snippet}
+		</ListRow>
+		{/if}
 	{/if}
 {/snippet}
 
@@ -383,47 +423,35 @@
 {/snippet}
 
 {#snippet big(p: Plugin)}
-	{@const name = shownName(p)}
+	{@const nm = shownName(p)}
 	{@const dev = developers(p)[0]}
-	{@const can = abilities(p)}
-	{@const canShown = can.length > 3 ? can.slice(0, 2) : can}
-	{@const canMore = can.length - canShown.length}
-	<li class="tile card big s3 s4" use:tint={pluginIcon(p)} class:picked={panelOpen && openId === p.id} data-testid="plugin-row" data-id={p.id}>
-		<button type="button" class="open" aria-label={t('plugins.openDetails', { name })} onclick={() => show(p)}></button>
-		<span class="banner" aria-hidden="true"></span>
-		<span class="lg">{@render logo(p, 72)}</span>
-		<div class="bhead">
-			<h2 class="pname" dir="auto">{name}{@render tags(p)}</h2>
-			<span class="by xs"><Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span></span>
-			<span class="cat">{categoryLabel(categoryOf(p))}</span>
-		</div>
-		<p class="full small" dir="auto">{pluginAbout(p)}</p>
-		<div class="bcan" data-testid="plugin-card-access"><span class="xs muted">{t('plugins.secAccess')}</span><ul class="can small">{#each canShown as c (c)}<li><Icon name="check" size={14} /><span dir="auto">{c}</span></li>{/each}{#if canMore}<li class="more muted">{t('plugins.accessMore', { n: canMore })}</li>{/if}</ul></div>
-		<div class="bfoot" data-testid="plugin-card-foot">
-			{@render footChips(p)}
-			{#if hasUpdate(p) && p.installed}<span class="udot inl" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}
-			<span class="st">{@render cardAct(p, name)}</span>
-		</div>
-		{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
-	</li>
+	<LargeCard label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} footid="plugin-card-foot" tint={(n) => tint(n, pluginIcon(p))}>
+		{#snippet media()}{@render logo(p, 72)}{/snippet}
+		{#snippet name()}{nm}{@render tags(p)}{/snippet}
+		{#snippet about()}{pluginAbout(p)}{/snippet}
+		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
+		{#snippet chips()}{@render footChips(p)}{/snippet}
+		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
+		{#snippet extra()}
+			{#if hasUpdate(p) && p.installed}<span class="udot" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}
+			{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
+		{/snippet}
+	</LargeCard>
 {/snippet}
 
 {#snippet row(p: Plugin)}
-	{@const name = shownName(p)}
-	{@const b = badge(p)}
+	{@const nm = shownName(p)}
 	{@const dev = developers(p)[0]}
-	<li class="lrow v{lvv}" use:tint={pluginIcon(p)} class:picked={panelOpen && openId === p.id} data-testid="plugin-row" data-id={p.id}>
-		<button type="button" class="open" aria-label={t('plugins.openDetails', { name })} onclick={() => show(p)}></button>
-		<span class="lg">{#if lvv === 9 && dev}<Avatar name={dev} src={devPicture(dev)} bare={isProject(dev)} size={40} />{:else}{@render logo(p, lvv === 2 ? 52 : 32)}{/if}</span>
-		<h2 class="pname" dir="auto">{name}{@render tags(p)}</h2>
-		<p class="one small" dir="auto">{pluginAbout(p)}</p>
-		<span class="cat">{categoryLabel(categoryOf(p))}</span>
-		<span class="by xs">{#if lvv !== 9}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} />{/if}<span class="bn" dir="auto">{p.author || 'HolyArrs'}</span></span>
-		<span class="ver xs"><span class="mono">{shownVersion(p)}</span>{@render dls(p)}{#if hasUpdate(p) && p.installed}<span class="udot inl" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}</span>
-		<span class="stt xs">{p.installed ? badge(p) : stateLabel(p)}</span>
-		<span class="st">{@render cardAct(p, name)}</span>
-		{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
-	</li>
+	<ListRow label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} tint={(n) => tint(n, pluginIcon(p))}>
+		{#snippet icon()}{@render logo(p, 32)}{/snippet}
+		{#snippet name()}{nm}{@render tags(p)}{/snippet}
+		{#snippet about()}{pluginAbout(p)}{/snippet}
+		{#snippet cat()}{categoryLabel(categoryOf(p))}{/snippet}
+		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
+		{#snippet ver()}<span class="mono">{shownVersion(p)}</span>{@render dls(p)}{#if hasUpdate(p) && p.installed}<span class="udot inl" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}{/snippet}
+		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
+		{#snippet extra()}{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}{/snippet}
+	</ListRow>
 {/snippet}
 
 {#snippet info(p: Plugin)}
@@ -457,19 +485,20 @@
 		{:else}
 			<Button variant="primary" aria-label={t('plugins.startName', { name })} title={foldersMissing(sel) ? t('plugins.chooseFolders') : s === 'off' && !startable(sel) ? stateLabel(sel) : undefined} disabled={!ov?.can_run || !!busy || foldersMissing(sel) || (s === 'off' && !startable(sel))} busy={busy === sel.id && !removing} onclick={() => act(sel, () => api.post(`${path(sel)}/start`), 'plugins.started', 'plugins.startFailed')} data-testid="plugin-main-start">{t('plugins.start')}</Button>
 		{/if}
-		{@render settingsBtn(sel)}
-		{#if hasUpdate(sel) && !sel.needs_app && s === 'running'}
-			<Button aria-label={t('plugins.stopName', { name })} disabled={!!busy} busy={busy === sel.id && !removing} onclick={() => act(sel, () => api.post(`${path(sel)}/stop`), 'plugins.stopped', 'plugins.stopFailed')} data-testid="plugin-stop">{t('plugins.stop')}</Button>
-		{:else if hasUpdate(sel) && !sel.needs_app}
-			<Button aria-label={t('plugins.startName', { name })} title={foldersMissing(sel) ? t('plugins.chooseFolders') : s === 'off' && !startable(sel) ? stateLabel(sel) : undefined} disabled={!ov?.can_run || !!busy || foldersMissing(sel) || (s === 'off' && !startable(sel))} busy={busy === sel.id && !removing} onclick={() => act(sel, () => api.post(`${path(sel)}/start`), 'plugins.started', 'plugins.startFailed')} data-testid="plugin-start">{t('plugins.start')}</Button>
-		{/if}
-		<Button aria-label={t('plugins.removeName', { name })} disabled={!!busy} busy={busy === sel.id && removing?.id === sel.id} onclick={() => askRemove(sel)}>{t('plugins.remove')}</Button>
+		<!-- The theme pattern: primary pill, a gear for settings, and a More menu for the rest. -->
+		<span class="dtools">
+			{#if settingsPage(sel)}<IconButton icon="settings" variant="tinted" size="sm" label={t('plugins.settings')} aria-label={t('plugins.settingsName', { name })} href={to(settingsPage(sel))} data-testid="plugin-settings" />
+			{:else if sel.settings?.length}<IconButton icon="settings" variant="tinted" size="sm" label={t('plugins.settings')} aria-label={t('plugins.settingsName', { name })} onclick={() => (editing = sel.id)} data-testid="plugin-settings" />{/if}
+			<Menu label={t('plugins.info.more')} variant="icon" icon="more" align="end" width={200} items={moreItems(sel)} />
+		</span>
 		{#if sel.needs_app && hasUpdate(sel)}<span class="xs muted need" data-testid="plugin-needs-app">{t('plugins.needsApp', { version: sel.needs_app })}</span>{/if}
 	{/if}
 	<DevActions {sel} {ov} {busy} {removing} {act} {askRemove} part="test" />
 	{#if sel.install_error && !sel.install_step && sel.installed}<p class="xs ierr dlg" data-testid="plugin-install-error"><Icon name="alert" size={13} /><span>{sel.install_error}</span></p>{/if}
+	{#if sel.installed && sel.theme_warnings?.length}<div class="xs muted dlg" data-testid="plugin-theme-warnings"><p>{t('plugins.themesSkipped')}</p><ul>{#each sel.theme_warnings as w (w)}<li dir="auto">{serverWords(w)}</li>{/each}</ul></div>{/if}
 {/snippet}
 
+{#if owner}<AddOnsTabs />{/if}
 {#if !owner}
 	<EmptyState icon="shield" title={t('plugins.title')} text={t('plugins.ownerOnly')} />
 {:else if !loaded}
@@ -479,13 +508,8 @@
 {:else if !ov}
 	<LoadError hasData={false} message={error} onretry={load} />
 {:else}
-	{#if error}<LoadError hasData={true} message={error} onretry={load} />{/if}
-	{#each notes as n (n)}
-		<p class="notice warn" role="status" data-testid="plugins-notice"><Icon name="info" size={18} /><span>{n}</span></p>
-	{/each}
 
 	<div class="settings-content" bind:clientWidth={pageWidth}>
-		{#if ov?.dev_mode}<p class="notice warn devon" role="status" data-testid="plugins-dev-banner"><Icon name="info" size={18} /><span dir="auto">{t('plugins.devBanner', { dir: ov.dev_dir ?? '' })}</span><Button size="sm" onclick={() => (addOpen = true)} data-testid="plugins-dev-banner-open">{t('plugins.devTitle')}</Button></p>{/if}
 		{#if noLockCard}<NoLockCard {ov} reload={load} />{/if}
 		{#if noNetCard}<NoNetLockCard {ov} reload={load} />{/if}
 		{#if all.length > 0 || lang}
@@ -494,12 +518,11 @@
 					{#if vw < 768}{@render addBtn()}{/if}
 					{#if vw < 768}{@render pageTools()}{/if}
 				</div>
-				<div class="tabs" role="group" aria-label={t('plugins.tabsLabel')} data-testid="plugins-tabs" use:wheelSideways>
+				<ScrollRow class="tabs" label={t('plugins.tabsLabel')} testid="plugins-tabs">
 					<Chip label={t('plugins.tabAll')} selected={tab === 'all'} onclick={() => (tab = 'all')} />
 					{#each cats as c (c)}<Chip label={categoryLabel(c)} selected={tab === `cat:${c}`} onclick={() => (tab = `cat:${c}`)} />{/each}
-				</div>
+				</ScrollRow>
 			{/if}
-			{#if !anyInstalled}<p class="small muted intro" data-testid="plugins-intro">{t('plugins.intro')}</p>{/if}
 			<div class="plist" id="h-plugins" tabindex="-1" role="region" aria-label={t('plugins.listLabel')}>
 				{#if all.length === 0 && !lang}
 					<EmptyState icon="grid" title={t('plugins.none')} text={t('plugins.noneText')} />
@@ -569,6 +592,7 @@
 {#snippet pageTools()}
 	<span class="cap" data-testid="plugins-refresh"><RefreshButton onlist={(x) => (ov = x)} /></span>
 	<span class="cap" data-testid="plugins-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>
+	<span class="cap" data-testid="plugins-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
 	{#if updates.length}<span class="cap" data-testid="plugins-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!canInstall || !!busy} onclick={updateAll} />{:else}<Button icon="download" disabled={!canInstall || !!busy} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
 {/snippet}
 
@@ -584,29 +608,25 @@
 	/* From 768px the app's top search box searches plugins, so the page's own box steps out. */
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }
-	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: 14px; background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
-	.cap :global(.ui-ibtn), .cap :global(.trigger) { width: 44px; height: 44px; border-radius: 10px; }
+	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
+	.cap :global(.ui-ibtn), .cap :global(.trigger) { width: 44px; height: 44px; border-radius: var(--r-btn); }
 	/* In the top bar every tool matches the search box: 44px pill, its background, ring and shadow; icon-only tools are 44px circles. */
-	:global(:is(.btools, .blead)) .cap { height: 44px; padding: 0; border: 1px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 8px 24px rgb(0 0 0 / 0.18), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
-	:global(:is(.btools, .blead)) .cap :global(.ui-ibtn), :global(:is(.btools, .blead)) .cap :global(.trigger) { width: 42px; height: 42px; border-radius: 999px; }
-	:global(:is(.btools, .blead)) .cap :global(.ui-btn) { height: 42px; padding-inline: 16px; border: 0; border-radius: 999px; background: none; box-shadow: none; }
+	:global(:is(.btools, .blead)) .cap { height: 44px; padding: 0; border: 1px solid transparent; border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 8px 24px color-mix(in srgb, var(--shade, #000) 18%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
+	:global(:is(.btools, .blead)) .cap :global(.ui-ibtn), :global(:is(.btools, .blead)) .cap :global(.trigger) { width: 44px; height: 44px; border-radius: var(--r-pill); }
+	:global(:is(.btools, .blead)) .cap :global(.ui-btn) { height: 42px; padding-inline: 16px; border: 0; border-radius: var(--r-pill); background: none; box-shadow: none; }
 	/* On phones the tools match the page's own search box (52px, 14px corners); icon-only tools are square. */
-	.ptools .cap :global(.ui-btn) { height: 44px; border-radius: 10px; }
+	.ptools .cap :global(.ui-btn) { height: 44px; border-radius: var(--r-btn); }
 	.views :global(.ui-ibtn[aria-pressed='true']) { background: var(--surface-2); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); }
 	/* Tabs: one row of chips that scrolls sideways on a phone instead of wrapping into a wall. */
 	/* The chips scroll sideways; a soft fade at the right edge says there are more, and the last chip is never cut by a hard edge. */
-	.tabs { grid-column: 1 / -1; min-width: 0; display: flex; gap: var(--s-2); overflow-x: auto; scrollbar-width: none; padding-block: 2px; padding-inline-end: 32px; margin-block: calc(var(--s-1) * -1); -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent); }
-	.tabs :global(> *) { flex: none; }
-	.tabs::-webkit-scrollbar { display: none; }
-	.tabs :global(> *) { flex: none; }
+	:global(.ui-srow.tabs) { grid-column: 1 / -1; margin-block: calc(var(--s-1) * -1); }
 	.notice { margin-bottom: var(--s-4); }
 	.plist { grid-column: 1 / -1; outline: none; container-type: inline-size; }
 	/* Tiles: three across on a wide page, two on a tablet, one on a phone. */
 	.tiles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); }
 	@container (max-width: 900px) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@container (max-width: 560px) { .tiles { grid-template-columns: minmax(0, 1fr); gap: var(--s-2); } }
-	.tile { position: relative; display: flex; align-items: flex-start; gap: var(--s-3); min-width: 0; padding: var(--s-4); border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
-	.tile:has(.open:focus-visible) { box-shadow: 0 0 0 2px var(--focus, var(--accent)); }
+	.tile { position: relative; display: flex; align-items: flex-start; gap: var(--s-3); min-width: 0; padding: var(--s-4); border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); transition: box-shadow var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
 	/* The whole tile opens the panel; the + sits above it. */
 	.open { position: absolute; inset: 0; z-index: 0; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; outline: none; }
 	.pic { flex: none; width: var(--pic); height: var(--pic); border-radius: calc(var(--pic) * 0.23); object-fit: contain; pointer-events: none; }
@@ -626,26 +646,16 @@
 	@container (max-width: 640px) { .tiles.cards.large { grid-template-columns: minmax(0, 1fr); } }
 	@media (max-width: 640px) { .tiles.cards.large { grid-template-columns: minmax(0, 1fr); } }
 	.card.big { display: flex; flex-direction: column; align-items: stretch; gap: var(--s-3); padding: 0 var(--s-4) var(--s-4); }
-	.card.big .banner { display: block; height: 72px; margin: 0 calc(-1 * var(--s-4)); background: linear-gradient(135deg, color-mix(in srgb, var(--tint, var(--accent)) 42%, var(--surface-1)), color-mix(in srgb, var(--tint, var(--accent)) 14%, var(--surface-1))); }
-	.card.big .lg { margin-top: -44px; width: max-content; border-radius: 18px; box-shadow: 0 0 0 4px var(--surface-1); }
 	/* Every Large tile is one fixed template, so the footer sits at the same height on every tile: name 2 lines, words 4 lines, Can access 3 lines. */
 	.bhead { display: grid; grid-template-columns: minmax(0, max-content) auto; justify-content: start; align-items: center; gap: 4px var(--s-2); min-width: 0; }
-	.card.big .bhead > * { grid-area: auto; }
-	.card.big .bhead .pname { grid-column: 1 / -1; font-size: 18px; line-height: 24px; height: 48px; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
-	.card.big .by { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); min-width: 0; }
 	.card.big .full { margin: 0; color: var(--text-muted); display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; line-height: 20px; height: 80px; overflow-wrap: anywhere; }
 	.bcan { display: grid; gap: 4px; }
-	.bcan .can { list-style: none; margin: 0; padding: 0; display: grid; grid-auto-rows: 20px; gap: 4px; height: 68px; overflow: hidden; }
-	.bcan .can li { display: flex; align-items: center; gap: 6px; min-width: 0; line-height: 20px; }
-	.bcan .can li > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-	.bcan .can li.more { padding-inline-start: 20px; }
-	.bcan .can :global(svg) { flex: none; color: var(--ok, var(--accent)); }
 	.bfoot { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s-2); min-width: 0; }
 	/* Footer chips (Cards and Large): one line that never wraps; the date keeps its year, the version then downloads shorten first. */
 	.chips { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 6px; height: 22px; overflow: hidden; }
-	.chips .chip { flex: none; display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--surface-2); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+	.chips .chip { flex: none; display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.tiles.cards:not(.large) .chips { gap: 4px; }
-	.tiles.cards:not(.large) .chips .chip, .tiles.cards:not(.large) .st .nchip { padding: 0 6px; font-size: 11px; }
+	.tiles.cards:not(.large) .chips .chip { padding: 0 6px; font-size: 11px; }
 	.chips .vchip, .chips .dlc, .chips .dchip { flex: none; text-overflow: clip; }
 	.chips .dshort, .chips:global(.sdate) .dlong { display: none; }
 	.chips:global(.sdate) .dshort { display: inline; }
@@ -654,11 +664,7 @@
 	.tiles.cards .chips:global(.tighter) .chip:not(.x):not(.y) { padding: 0 3px; font-size: 9.5px; letter-spacing: -0.02em; }
 	.chips :global(.chip[hidden]) { display: none; }
 	.chips .dnum { display: inline-flex; align-items: center; gap: 3px; }
-	.chips .chip .dls { color: inherit; }
-	.ft .st, .bfoot .st { flex: none; max-width: 60%; margin-inline-start: auto; }
-	/* A "needs" note gives way to the version and date first; it keeps at least 30% and ends in an ellipsis. */
-	.card .ft .st:has(.need), .card .bfoot .st:has(.need) { flex: 0 100 auto; min-width: 30%; }
-	.st .nchip { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: 999px; background: var(--surface-2); }
+	.st .nchip { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); }
 	.st .need { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.get { min-width: 0; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 	.card.big.s3 { padding: 0 var(--s-4) var(--s-4); }
@@ -667,36 +673,28 @@
 	/* Room around the grid so a lifted or scaled card never reaches the chips or gets clipped. */
 	.tiles.cards { padding: 12px 8px 16px; margin-inline: -8px; }
 	.tiles.cards { grid-template-columns: repeat(auto-fill, minmax(min(var(--cw), 100%), 1fr)); gap: var(--s-3); align-items: stretch; }
-	.tiles.cards > .card { min-width: 0; align-self: stretch; margin: 0; transform: none; }
 	@container (max-width: 560px) { .tiles.cards { grid-template-columns: repeat(auto-fill, minmax(min(var(--cw), 100%), 1fr)); } }
 	.card { display: grid; align-items: center; align-content: start; gap: 4px var(--s-2); padding: var(--s-3); overflow: hidden; grid-template-columns: auto minmax(0, 1fr) auto; }
 	.card > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
-	.card .st { pointer-events: auto; z-index: 1; justify-self: end; display: inline-flex; }
-	.card .lg { display: inline-flex; position: relative; width: max-content; }
 	/* Cards are one fixed template too: name 2 lines, words 2 lines, one line for the developer, then the footer. */
-	.card .pname { white-space: normal; overflow-wrap: anywhere; line-height: 20px; height: 40px; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
-	.card .one { margin: 0; -webkit-line-clamp: 2; line-clamp: 2; line-height: 18px; height: 36px; overflow-wrap: anywhere; }
-	.one .tdown { display: none; }
+	.tdown { display: none; }
 	:global(.card.tagdown) .tin { display: none; }
 	:global(.card.longname) .pname { font-size: 13px; }
 	:global(.card.longername) .pname { font-size: 12px; }
 	:global(.card.tagdown) .one { display: block; }
-	:global(.card.tagdown) .one .tdown { display: flex; height: 18px; align-items: center; }
-	:global(.card.tagdown) .one .tdown .tag:first-child { margin-left: 0; }
-	:global(.card.tagdown) .one .otext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
-	.card .cat { max-width: 100%; overflow: hidden; text-overflow: ellipsis; display: block; line-height: 20px; }
-	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
-	.card .by { display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); }
+	:global(.card.tagdown) .tdown { display: flex; height: 18px; align-items: center; }
+	:global(.card.tagdown) .tdown .tag:first-child { margin-left: 0; }
+	:global(.card.tagdown) .otext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
+	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
 	.bn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.ver { color: var(--text-muted); font-variant-numeric: tabular-nums; }
-	.get { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: 999px; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+	.get { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
 	.get:hover { background: var(--surface-3, var(--line)); }
 	a.get { text-decoration: none; }
 	.st:has(.open-pg) { gap: 6px; }
 	.card .nolock { grid-column: 1 / -1; }
 	/* C9 big logo: a tall logo column, the words beside it. */
-	.c9 { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); grid-template-areas: 'lg ct' 'lg nm' 'lg ds' 'lg by' 'ft ft'; } .c9 .lg { align-self: start; } .c9 .st { justify-self: end; } .c9 .ver { justify-self: start; align-self: center; } .card.c9 .ft { grid-area: ft; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; } .card .ft .ver { flex: none; white-space: nowrap; } .card .ft .st { flex: none; }
-	.card .lg { grid-area: lg; } .card .pname { grid-area: nm; } .card .cat { grid-area: ct; } .card .one { grid-area: ds; } .card .by { grid-area: by; } .card .ver { grid-area: vr; justify-self: end; } .card .st { grid-area: st; }
+	.c9 { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--s-3); grid-template-areas: 'lg ct' 'lg nm' 'lg ds' 'lg by' 'ft ft'; } 
 	.sech { margin: var(--s-4) 0 var(--s-1); font-size: 15px; font-weight: 600; letter-spacing: normal; }
 	.sech:first-child { margin-top: 0; }
 	.intro { margin: 0 0 var(--s-2); }
@@ -723,70 +721,72 @@
 	@media (min-width: 1100px) { :global(.ui-sheet.lg:has(.info.pv11)), :global(.ui-sheet.lg:has(.ps)) { --w: 1180px; } }
 	/* Settings with many fields get a wider dialog, so the two-column form fits without scrolling. */
 	:global(.ui-sheet.lg:has(.ps .prow:nth-child(4))) { --w: 1240px; }
-	:global(.ui-sheet.lg:has(.info.s3)) { border-radius: 32px; background: var(--surface-2); }
+	:global(.ui-sheet.lg:has(.info.clean)) { --w: 880px; max-height: min(86dvh, 820px); } /* The plugin window, like the theme window. */
+	/* On a phone the window opens full screen, so the desktop height cap must not cut it short. */
+	:global(.ui-sheet.lg.at-full:has(.info.clean)) { max-height: 100dvh; }
+	:global(.ui-sheet.lg:has(.info.s3)) { border-radius: calc(32px * var(--radius-scale, 1)); background: var(--surface-2); }
 	@media (max-width: 600px) { :global(.ui-sheet.lg:has(.info.modal)) { border-radius: 0; } }
 
 	/* Surfaces S1-S3 on the cards: one material each.
 	   --tint is the icon's main colour (set from the icon); without it every look falls back to the plain surface. */
-	.card.s3 { --ease-tv: cubic-bezier(0.2, 0, 0, 1); border-radius: 20px; padding: 14px; }
+	.card.s3 { --ease-tv: cubic-bezier(0.2, 0, 0, 1); border-radius: var(--r-modal); padding: 14px; }
 	/* S1 soft material: a lit top edge, a hairline and a wide soft shadow, as on a tvOS shelf. */
 	/* S2 tinted glass: a faint wash of the icon's colour from the top corner, a tinted hairline. */
 	/* S3 bezel tray: an outer tray with the card set inside it; inner corners follow the outer ones. */
-	.card.s3 { border-radius: 22px; padding: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line), inset 0 7px 0 -1px rgb(255 255 255 / 0.05), 0 0 0 1px var(--line), 0 14px 32px -20px rgb(0 0 0 / 0.45); }
+	.card.s3 { border-radius: calc(22px * var(--radius-scale, 1)); padding: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line), inset 0 7px 0 -1px rgb(255 255 255 / 0.05), 0 0 0 1px var(--line), 0 14px 32px -20px color-mix(in srgb, var(--shade, #000) 45%, transparent); }
 	/* S4: the S3 tray with a faint wash of the icon colour across the card top. */
 	.card.s4 { background: linear-gradient(180deg, color-mix(in srgb, var(--tint, var(--surface-1)) 12%, var(--surface-1)) 0%, var(--surface-1) 45%); }
 	/* Hover and keyboard focus (cards and list rows): a ring and soft glow in the icon's colour. Nothing moves, so neighbours stay put. */
 	.card, .lrow { transition: box-shadow 200ms ease, background-color 200ms ease; }
-	.card:is(:hover, :has(.open:focus-visible)), .lrow:is(:hover, :has(.open:focus-visible)) { z-index: 2; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tint, var(--accent)) 70%, transparent), 0 0 28px -4px color-mix(in srgb, var(--tint, var(--accent)) 45%, transparent); }
-	.card:has(.open:focus-visible), .lrow:has(.open:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
 
 	/* List: one plugin per row. V1-V10 place the same parts differently (lab); release builds use V1. */
 	.lrows { list-style: none; margin: 0; padding: 4px; display: grid; gap: 6px; }
-	.lrow { position: relative; display: grid; align-items: center; gap: 2px var(--s-3); min-width: 0; padding: 10px 14px; border-radius: 12px; background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'lg nm st' 'lg ds st'; }
+	.lrow { position: relative; display: grid; align-items: center; gap: 2px var(--s-3); min-width: 0; padding: 10px 14px; border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'lg nm st' 'lg ds st'; }
 	.lrow > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
-	.lrow .st { pointer-events: auto; z-index: 1; justify-self: end; display: inline-flex; }
-	.lrow .lg { grid-area: lg; display: inline-flex; } .lrow .pname { grid-area: nm; } .lrow .one { grid-area: ds; margin: 0; -webkit-line-clamp: 1; line-clamp: 1; } .lrow .cat { grid-area: ct; } .lrow .by { grid-area: by; display: inline-flex; align-items: center; gap: 6px; margin: 0; color: var(--text-muted); } .lrow .ver { grid-area: vr; } .lrow .stt { grid-area: tt; color: var(--text-muted); white-space: nowrap; } .lrow .st { grid-area: st; }
-	.lrow .cat, .lrow .by, .lrow .ver, .lrow .stt { display: none; }
 	.lrow .nolock { grid-column: 1 / -1; }
 	.lhead { display: grid; gap: var(--s-3); padding: 0 14px; grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 1fr) 96px; }
 	/* V1 table: columns for name, category, developer, version and state. */
 	.lrow.v1 { grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 1fr) 96px; grid-template-areas: 'lg nm ct by vr st'; padding-block: 8px; }
-	.v1 .one { display: none; } .v1 .cat, .v1 .by, .v1 .ver { display: inline-flex; } .v1 .cat { justify-self: start; }
 	/* V2 big icon: a large logo, the name and two lines of words. */
-	.lrow.v2 { padding: 14px 16px; } .v2 .one { -webkit-line-clamp: 2; line-clamp: 2; } .v2 .pname { font-size: 16px; }
+	.lrow.v2 { padding: 14px 16px; } 
 	/* V3 description under the name (the default shape). */
 	/* V4 two lines with chips: name and words, then category, version and developer as chips. */
 	.lrow.v4 { grid-template-areas: 'lg nm st' 'lg ds st' 'lg ch st'; }
-	.v4 .cat, .v4 .ver, .v4 .by { display: inline-flex; }
-	.v4 .cat { grid-area: auto; grid-row: 3; grid-column: 2; justify-self: start; } .v4 .ver { grid-row: 3; grid-column: 2; justify-self: start; margin-inline-start: 90px; } .v4 .by { grid-row: 3; grid-column: 2; justify-self: start; margin-inline-start: 160px; }
 	/* V5 zebra rows: no boxes, every other row shaded. */
-	.lrows.v5 { gap: 0; } .lrow.v5 { border-radius: 8px; box-shadow: none; background: none; padding-block: 8px; } .lrow.v5:nth-child(even) { background: var(--surface-1); }
+	.lrows.v5 { gap: 0; } .lrow.v5 { border-radius: calc(8px * var(--radius-scale, 1)); box-shadow: none; background: none; padding-block: 8px; } .lrow.v5:nth-child(even) { background: var(--surface-1); }
 	/* V6 actions on the right: version and a full Install button at the end of the row. */
-	.lrow.v6 { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'lg nm vr st' 'lg ds vr st'; } .v6 .ver { display: inline-flex; color: var(--text-muted); }
+	.lrow.v6 { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: 'lg nm vr st' 'lg ds vr st'; } 
 	/* V7 grouped by category: a heading over each group. */
 	.groups { display: grid; gap: var(--s-4); } .grp { display: grid; gap: 6px; } .grph { margin: 0; padding-inline: 4px; font-size: 13px; font-weight: 600; color: var(--text-muted); letter-spacing: normal; }
 	/* V8 minimal: words only, one line each. */
-	.lrow.v8 { grid-template-columns: minmax(0, 14em) minmax(0, 1fr) auto; grid-template-areas: 'nm ds st'; box-shadow: none; background: none; border-bottom: 1px solid var(--line); border-radius: 0; padding-block: 8px; } .lrows.v8 { gap: 0; } .v8 .lg { display: none; }
+	.lrow.v8 { grid-template-columns: minmax(0, 14em) minmax(0, 1fr) auto; grid-template-areas: 'nm ds st'; box-shadow: none; background: none; border-bottom: 1px solid var(--line); border-radius: 0; padding-block: 8px; } .lrows.v8 { gap: 0; } 
 	/* V9 developer avatar: the developer's picture leads the row, their name under the plugin's. */
-	.lrow.v9 { grid-template-areas: 'lg nm st' 'lg by st'; } .v9 .one { display: none; } .v9 .by { display: inline-flex; }
+	.lrow.v9 { grid-template-areas: 'lg nm st' 'lg by st'; } 
 	/* V10 state column: name, words, then the state in words. */
-	.lrow.v10 { grid-template-columns: auto minmax(0, 1fr) 120px auto; grid-template-areas: 'lg nm tt st' 'lg ds tt st'; } .v10 .stt { display: inline; }
+	.lrow.v10 { grid-template-columns: auto minmax(0, 1fr) 120px auto; grid-template-areas: 'lg nm tt st' 'lg ds tt st'; } 
 	@container (max-width: 560px) {
 		.lhead { display: none; }
 		.lrow.v1, .lrow.v6, .lrow.v10 { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'lg nm st' 'lg ds st'; }
-		.v1 .one { display: -webkit-box; } .v1 .cat, .v1 .by, .v1 .ver, .v6 .ver, .v10 .stt { display: none; }
 		.lrow.v8 { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: 'nm st' 'ds st'; }
 	}
-	.card.s3 :global(.pic) { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.35); }
-	.card.s3 .get { background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); transition: background-color 150ms ease, scale 150ms ease; }
+	.card.s3 :global(.pic) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 4px 10px -4px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
+	.card.s3 .get { background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); transition: background-color 150ms ease, scale 150ms ease; }
 	.card.s3 .get:active { scale: 0.96; }
-	.tag { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: 999px; font-size: 11px; font-weight: 600; vertical-align: 2px; white-space: nowrap; }
+	.tag { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; vertical-align: 2px; white-space: nowrap; }
 	.tag.new { background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); }
 	.tag.hot { background: color-mix(in srgb, var(--wait) 18%, var(--surface-2)); color: var(--text); }
 	.dls { color: var(--text-muted); white-space: nowrap; }
 	.ver .dls::before { content: '·'; margin: 0 5px; }
 	.chip.fresh { background: color-mix(in srgb, var(--ok) 18%, var(--surface-2)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ok) 40%, var(--line)); }
-	.lrow .get { background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); white-space: nowrap; }
+	.lrow .get { background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); white-space: nowrap; }
 	.get { white-space: nowrap; }
 	.udot.inl { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
+
+	/* Symmetry pass: one card radius, equal card heights, one window inset. */
+	.tiles.cards:not(.large) { grid-auto-rows: 1fr; }
+	.card.s3 { border-radius: var(--r-modal); }
+	.chips .chip, .st .nchip { height: 20px; line-height: 20px; }
+	.tools :global(svg), .get :global(svg) { width: 16px; height: 16px; }
+	:global(.ui-sheet:has(.info.clean)) :global(.body) { padding: 20px 9px var(--s-6); scrollbar-gutter: stable both-edges; } /* 9px + the 15px gutter on each side = 24px, both sides alike */
+	@media (max-width: 560px) { :global(.ui-sheet:has(.info.clean)) :global(.body) { padding: 12px var(--s-4) var(--s-4); } }
 </style>

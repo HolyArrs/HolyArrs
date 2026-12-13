@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "יוצע אחרי שתוגדר איכות 4K למעלה",
 	"settings.requests.approvals": "אישורים",
 	"settings.requests.autoApprove": "אישור בקשות אוטומטית",
-	"settings.requests.autoApproveNote": "כבוי = הבקשות שלהם ממתינות לך. כותרים מרשימת הצפייה של Plex פועלים לפי אותו מתג.",
+	"settings.requests.autoApproveKinds": "כבוי = הבקשות האלה ממתינות לך. מוזיקה פועלת לפי סרטים. כותרים מרשימת הצפייה של Plex פועלים לפי אותם מתגים.",
 	"settings.requests.ownerTag": "בעלים",
 	"settings.requests.choiceAdd": "הוסף איכות",
 	"settings.requests.choiceNew": "איכות חדשה",

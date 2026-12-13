@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Laajennus",
 	"settings.mediaServers.pluginPick": "Valitse laajennus",
 	"settings.mediaServers.pluginHint": "Laajennus puhuu palvelimensa kanssa itse, joten tähän ei tarvitse kirjoittaa osoitetta eikä avainta.",
-	"settings.mediaServers.pluginNone": "Mikään asennetuista laajennuksistasi ei vielä voi toimia mediapalvelimena. Lisää sellainen Laajennukset-sivulla ja anna sen toimia mediapalvelimena."
+	"settings.mediaServers.pluginNone": "Mikään asennetuista laajennuksistasi ei vielä voi toimia mediapalvelimena. Lisää sellainen Lisäosat-sivulla ja anna sen toimia mediapalvelimena."
 }

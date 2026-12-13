@@ -89,7 +89,7 @@ const checkFix: Record<string, string> = {
 	no_downloader: '/settings/downloaders',
 	same_downloader: '/settings/downloaders',
 	people_check: '/settings/media-servers',
-	plugin_import_check: '/settings/plugins'
+	plugin_import_check: '/add-ons'
 };
 const checkName: Record<string, string> = {
 	get library_folder() { return t('health.check.folder'); },

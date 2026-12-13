@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Жоғарыда 4K сапасы бапталғанда ұсынылады",
 	"settings.requests.approvals": "Мақұлдаулар",
 	"settings.requests.autoApprove": "Сұраныстарды автоматты түрде мақұлдау",
-	"settings.requests.autoApproveNote": "Өшірулі = олардың сұраныстары сізді күтеді. Plex көру тізімі атаулары да осы қосқышқа бағынады.",
+	"settings.requests.autoApproveKinds": "Өшірулі = ол сұраныстар сізді күтеді. Музыка Фильмдер қосқышына бағынады. Plex көру тізімі атаулары да осы қосқыштарға бағынады.",
 	"settings.requests.ownerTag": "Иесі",
 	"settings.requests.choiceAdd": "Сапа қосу",
 	"settings.requests.choiceNew": "Жаңа сапа",

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Banderola e sipërme",
 	"settings.appearance.motion": "Lëvizja",
 	"settings.appearance.motionNote": "Ndjek cilësimin Lëvizje e reduktuar të pajisjes",
-	"settings.appearance.motionReduce": "E reduktuar"
+	"settings.appearance.motionReduce": "E reduktuar",
+	"settings.appearance.themeAdmin": "Për të gjithë në këtë server",
+	"settings.appearance.themeAdminDesc": "Këtë e shohin vetëm pronari dhe administratorët.",
+	"settings.appearance.defaultTheme": "Tema e parazgjedhur",
+	"settings.appearance.defaultThemeDesc": "Çfarë shohin njerëzit e rinj dhe faqet e hyrjes derisa dikush të zgjedhë temën e vet.",
+	"settings.appearance.defaultSaved": "Tema e parazgjedhur u ruajt",
+	"settings.appearance.customCss": "CSS e personalizuar",
+	"settings.appearance.customCssDesc": "Stile shtesë për çdo faqe dhe çdo person. Joaktive si parazgjedhje.",
+	"settings.appearance.customCssWarn": "Faqet mund të ndryshojnë me çdo përditësim, ndaj CSS-ja e personalizuar mund të ndalojë së punuari ose të fshehë gjëra. Skedarët e ndarë të temave nuk mbartin kurrë CSS.",
+	"settings.appearance.cssSave": "Ruaj CSS-në",
+	"settings.appearance.cssSaved": "CSS-ja e personalizuar u ruajt"
 }

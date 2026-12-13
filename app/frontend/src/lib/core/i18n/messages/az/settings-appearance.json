@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Üst banner",
 	"settings.appearance.motion": "Hərəkət",
 	"settings.appearance.motionNote": "Cihazınızın Hərəkəti azalt ayarına uyğunlaşır",
-	"settings.appearance.motionReduce": "Azaldılmış"
+	"settings.appearance.motionReduce": "Azaldılmış",
+	"settings.appearance.themeAdmin": "Bu serverdəki hər kəs üçün",
+	"settings.appearance.themeAdminDesc": "Bunu yalnız sahib və adminlər görür.",
+	"settings.appearance.defaultTheme": "Standart mövzu",
+	"settings.appearance.defaultThemeDesc": "Yeni istifadəçilərin və giriş səhifələrinin, kimsə öz mövzusunu seçənə qədər gördüyü.",
+	"settings.appearance.defaultSaved": "Standart mövzu saxlanıldı",
+	"settings.appearance.customCss": "Fərdi CSS",
+	"settings.appearance.customCssDesc": "Hər səhifə və hər kəs üçün əlavə üslublar. Standart olaraq söndürülüb.",
+	"settings.appearance.customCssWarn": "Səhifələr istənilən yeniləmədə dəyişə bilər, ona görə fərdi CSS işləməyi dayandıra və ya nələrisə gizlədə bilər. Paylaşılan mövzu fayllarında heç vaxt CSS olmur.",
+	"settings.appearance.cssSave": "CSS-i saxla",
+	"settings.appearance.cssSaved": "Fərdi CSS saxlanıldı"
 }

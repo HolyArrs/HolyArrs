@@ -49,7 +49,8 @@
 	const permWord = $derived<Record<Perm, string>>({
 		ask: t('settings.users.permAsk'),
 		ask_four_k: t('settings.users.permAsk4k'),
-		auto_approve: t('settings.users.permAuto'),
+		auto_approve: t('settings.users.permAutoMovies'),
+		auto_approve_shows: t('settings.users.permAutoShows'),
 		auto_approve_four_k: t('settings.users.permAuto4k'),
 		approve: t('settings.users.permApprove'),
 		manage_library: t('settings.users.permLibrary'),
@@ -57,11 +58,11 @@
 		save_files: t('settings.users.permSaveFiles')
 	});
 	const defaults: Record<'admin' | 'member', Perm[]> = {
-		admin: ['ask', 'ask_four_k', 'auto_approve', 'approve', 'manage_library'],
+		admin: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'approve', 'manage_library'],
 		member: ['ask']
 	};
 	// What new people start with, set in the New people card; the invite form opens with it.
-	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k'], to_change: 0 });
+	let newPeople = $state<NewPeople>({ perms: [...defaults.member], options: ['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k'], to_change: 0 });
 	const memberDefaults = $derived(newPeople.perms.filter((p) => session.can(p)));
 	const roleWord = $derived<Record<string, string>>({ owner: t('settings.users.owner'), admin: t('settings.users.admin'), member: t('settings.users.member') });
 	const providerWord: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', silo: 'Silo' };
@@ -96,7 +97,7 @@
 
 	let users = $state<User[]>([]);
 	let invites = $state<Invite[]>([]);
-	let allPerms = $state<Perm[]>(['ask', 'ask_four_k', 'auto_approve', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
+	let allPerms = $state<Perm[]>(['ask', 'ask_four_k', 'auto_approve', 'auto_approve_shows', 'auto_approve_four_k', 'approve', 'manage_library', 'settings', 'save_files']);
 	let loaded = $state(false);
 	let error = $state('');
 	let hasData = $state(false);

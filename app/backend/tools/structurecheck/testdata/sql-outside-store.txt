@@ -103,6 +103,7 @@ app/backend/internal/library/placeholderheal.go
 app/backend/internal/library/protected.go
 app/backend/internal/library/reconcilemusic.go
 app/backend/internal/library/refresh.go
+app/backend/internal/library/calendar.go
 app/backend/internal/library/refreshall.go
 app/backend/internal/library/rename.go
 app/backend/internal/library/rename_apply.go

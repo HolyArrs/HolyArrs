@@ -19,7 +19,7 @@
 	"frame.nav.history": "History",
 	"frame.nav.status": "Status",
 	"frame.nav.settings": "Mga Setting",
-	"frame.nav.plugins": "Mga plugin",
+	"frame.nav.plugins": "Mga add-on",
 	"frame.nav.goTo": "Pumunta sa",
 	"frame.nav.active": "{n} aktibo, {percent}%",
 	"frame.nav.decide": "{n} ang kailangan ng desisyon",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Na-clear mula sa Downloader",
 	"frame.feeds.clearStill": "Hindi pa na-clear",
 	"frame.error.pageGone": "Wala ang page na ito. Maaaring luma o mali ang pagkakasulat ng link.",
-	"frame.layout.pluginPages": "Mga page ng plugin"
+	"frame.layout.pluginPages": "Mga page ng plugin",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Lahat ng tema…"
 }

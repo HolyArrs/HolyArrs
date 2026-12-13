@@ -19,7 +19,7 @@
 	"frame.nav.history": "歷史",
 	"frame.nav.status": "狀態",
 	"frame.nav.settings": "設定",
-	"frame.nav.plugins": "外掛",
+	"frame.nav.plugins": "附加元件",
 	"frame.nav.goTo": "前往",
 	"frame.nav.active": "{n} 個進行中，{percent}%",
 	"frame.nav.decide": "{n} 項待你決定",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "已從下載器清除",
 	"frame.feeds.clearStill": "尚未清除",
 	"frame.error.pageGone": "此頁面不存在。連結可能已過期或輸入錯誤。",
-	"frame.layout.pluginPages": "外掛頁面"
+	"frame.layout.pluginPages": "外掛頁面",
+	"frame.layout.theme": "主題",
+	"frame.layout.allThemes": "所有主題…"
 }

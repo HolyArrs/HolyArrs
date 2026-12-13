@@ -19,7 +19,7 @@
 	"frame.nav.history": "Tarixçə",
 	"frame.nav.status": "Vəziyyət",
 	"frame.nav.settings": "Ayarlar",
-	"frame.nav.plugins": "Plaginlər",
+	"frame.nav.plugins": "Əlavələr",
 	"frame.nav.goTo": "Keç",
 	"frame.nav.active": "{n} aktiv, {percent}%",
 	"frame.nav.decide": "{n} qərar gözləyir",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Yükləyicidən təmizləndi",
 	"frame.feeds.clearStill": "Hələ təmizlənməyib",
 	"frame.error.pageGone": "Bu səhifə mövcud deyil. Keçid köhnə və ya səhv yazılmış ola bilər.",
-	"frame.layout.pluginPages": "Plagin səhifələri"
+	"frame.layout.pluginPages": "Plagin səhifələri",
+	"frame.layout.theme": "Mövzu",
+	"frame.layout.allThemes": "Bütün mövzular…"
 }

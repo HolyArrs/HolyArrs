@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Bàner superior",
 	"settings.appearance.motion": "Moviment",
 	"settings.appearance.motionNote": "Segueix l'opció Redueix el moviment del teu dispositiu",
-	"settings.appearance.motionReduce": "Reduït"
+	"settings.appearance.motionReduce": "Reduït",
+	"settings.appearance.themeAdmin": "Per a tothom en aquest servidor",
+	"settings.appearance.themeAdminDesc": "Només el propietari i els administradors ho veuen.",
+	"settings.appearance.defaultTheme": "Tema per defecte",
+	"settings.appearance.defaultThemeDesc": "El que veuen les persones noves i les pàgines d'inici de sessió fins que algú tria el seu.",
+	"settings.appearance.defaultSaved": "Tema per defecte desat",
+	"settings.appearance.customCss": "CSS personalitzat",
+	"settings.appearance.customCssDesc": "Estils addicionals per a cada pàgina i cada persona. Desactivat per defecte.",
+	"settings.appearance.customCssWarn": "Les pàgines poden canviar en qualsevol actualització, així que el CSS personalitzat pot deixar de funcionar o amagar coses. Els fitxers de tema compartits mai porten CSS.",
+	"settings.appearance.cssSave": "Desa el CSS",
+	"settings.appearance.cssSaved": "CSS personalitzat desat"
 }

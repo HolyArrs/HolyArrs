@@ -113,3 +113,9 @@ export function titleFacts(o: TitleView) {
 	if (lang) out.push({ k: 'lang', icon: 'globe', v: lang, title: `${t('discover.titlePage.originalLanguage')}: ${lang}` });
 	return out;
 }
+
+/** The season's finale: its highest episode number, leaving out dropped episodes and ones outside the chosen order; 0 for specials or a one-episode season. */
+export function finaleEpisode(season: number, eps: Pick<SheetEpisode, 'episode' | 'dropped' | 'outside_order'>[]): number {
+	const nums = eps.filter((x) => !x.dropped && !x.outside_order).map((x) => x.episode);
+	return season > 0 && nums.length > 1 ? Math.max(...nums) : 0;
+}

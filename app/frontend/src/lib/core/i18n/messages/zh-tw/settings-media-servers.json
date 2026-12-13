@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "外掛",
 	"settings.mediaServers.pluginPick": "選擇外掛",
 	"settings.mediaServers.pluginHint": "外掛會自己連線到它的伺服器，所以這裡不需要輸入位址或金鑰。",
-	"settings.mediaServers.pluginNone": "目前還沒有已安裝的外掛可以作為媒體伺服器。請在外掛頁面新增一個，並允許它作為媒體伺服器。"
+	"settings.mediaServers.pluginNone": "目前還沒有已安裝的外掛可以作為媒體伺服器。請在附加元件頁面新增一個，並允許它作為媒體伺服器。"
 }

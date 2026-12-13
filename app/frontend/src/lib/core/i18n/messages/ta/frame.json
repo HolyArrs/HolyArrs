@@ -19,7 +19,7 @@
 	"frame.nav.history": "வரலாறு",
 	"frame.nav.status": "நிலை",
 	"frame.nav.settings": "அமைப்புகள்",
-	"frame.nav.plugins": "செருகுநிரல்கள்",
+	"frame.nav.plugins": "துணை நிரல்கள்",
 	"frame.nav.goTo": "செல்",
 	"frame.nav.active": "{n} செயலில், {percent}%",
 	"frame.nav.decide": "{n} க்கு முடிவு தேவை",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "பதிவிறக்கியிலிருந்து அழிக்கப்பட்டது",
 	"frame.feeds.clearStill": "இன்னும் அழிக்கப்படவில்லை",
 	"frame.error.pageGone": "இந்தப் பக்கம் இல்லை. இணைப்பு பழையதாகவோ தவறாக எழுதப்பட்டதாகவோ இருக்கலாம்.",
-	"frame.layout.pluginPages": "செருகுநிரல் பக்கங்கள்"
+	"frame.layout.pluginPages": "செருகுநிரல் பக்கங்கள்",
+	"frame.layout.theme": "தீம்",
+	"frame.layout.allThemes": "எல்லா தீம்களும்…"
 }

@@ -19,7 +19,7 @@
 	"frame.nav.history": "Historia",
 	"frame.nav.status": "Status",
 	"frame.nav.settings": "Ustawienia",
-	"frame.nav.plugins": "Wtyczki",
+	"frame.nav.plugins": "Dodatki",
 	"frame.nav.goTo": "Przejdź do",
 	"frame.nav.active": "Aktywne: {n}, {percent}%",
 	"frame.nav.decide": "Czeka na decyzję: {n}",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Usunięto z klienta pobierania",
 	"frame.feeds.clearStill": "Jeszcze nieusunięte",
 	"frame.error.pageGone": "Ta strona nie istnieje. Link może być stary lub błędnie wpisany.",
-	"frame.layout.pluginPages": "Strony wtyczek"
+	"frame.layout.pluginPages": "Strony wtyczek",
+	"frame.layout.theme": "Motyw",
+	"frame.layout.allThemes": "Wszystkie motywy…"
 }

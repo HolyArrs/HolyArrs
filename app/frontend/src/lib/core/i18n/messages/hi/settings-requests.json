@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "ऊपर 4K क्वालिटी सेट होने पर दिखेगा",
 	"settings.requests.approvals": "स्वीकृतियाँ",
 	"settings.requests.autoApprove": "अनुरोध अपने-आप स्वीकृत करें",
-	"settings.requests.autoApproveNote": "बंद = उनके अनुरोध आपकी प्रतीक्षा करते हैं। Plex वॉचलिस्ट के शीर्षक भी इसी स्विच को मानते हैं।",
+	"settings.requests.autoApproveKinds": "बंद = वे अनुरोध आपकी प्रतीक्षा करते हैं। संगीत फ़िल्में को मानता है। Plex वॉचलिस्ट के शीर्षक भी इन्हीं स्विच को मानते हैं।",
 	"settings.requests.ownerTag": "मालिक",
 	"settings.requests.choiceAdd": "क्वालिटी जोड़ें",
 	"settings.requests.choiceNew": "नई क्वालिटी",

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Boonste banier",
 	"settings.appearance.motion": "Beweging",
 	"settings.appearance.motionNote": "Volg jou toestel se Verminder beweging-instelling",
-	"settings.appearance.motionReduce": "Verminder"
+	"settings.appearance.motionReduce": "Verminder",
+	"settings.appearance.themeAdmin": "Vir almal op hierdie bediener",
+	"settings.appearance.themeAdminDesc": "Net die eienaar en administrateurs sien dit.",
+	"settings.appearance.defaultTheme": "Verstektema",
+	"settings.appearance.defaultThemeDesc": "Wat nuwe mense en die aanmeldbladsye sien totdat iemand sy eie kies.",
+	"settings.appearance.defaultSaved": "Verstektema gestoor",
+	"settings.appearance.customCss": "Eie CSS",
+	"settings.appearance.customCssDesc": "Ekstra style vir elke bladsy en elke persoon. By verstek af.",
+	"settings.appearance.customCssWarn": "Bladsye kan met enige opdatering verander, dus kan eie CSS ophou werk of dinge versteek. Gedeelde temalêers bevat nooit CSS nie.",
+	"settings.appearance.cssSave": "Stoor CSS",
+	"settings.appearance.cssSaved": "Eie CSS gestoor"
 }

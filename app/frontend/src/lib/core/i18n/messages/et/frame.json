@@ -19,7 +19,7 @@
 	"frame.nav.history": "Ajalugu",
 	"frame.nav.status": "Olek",
 	"frame.nav.settings": "Seaded",
-	"frame.nav.plugins": "Pluginad",
+	"frame.nav.plugins": "Lisad",
 	"frame.nav.goTo": "Mine",
 	"frame.nav.active": "{n} aktiivset, {percent}%",
 	"frame.nav.decide": "{n} vajab otsust",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Allalaadijast tühjendatud",
 	"frame.feeds.clearStill": "Pole veel tühjendatud",
 	"frame.error.pageGone": "Seda lehte pole olemas. Link võib olla vana või valesti kirjutatud.",
-	"frame.layout.pluginPages": "Pistikprogrammide lehed"
+	"frame.layout.pluginPages": "Pistikprogrammide lehed",
+	"frame.layout.theme": "Teema",
+	"frame.layout.allThemes": "Kõik teemad…"
 }

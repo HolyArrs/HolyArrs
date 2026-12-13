@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Gornji natpis",
 	"settings.appearance.motion": "Pokret",
 	"settings.appearance.motionNote": "Prati postavku Smanji pokret na tvom uređaju",
-	"settings.appearance.motionReduce": "Smanjeno"
+	"settings.appearance.motionReduce": "Smanjeno",
+	"settings.appearance.themeAdmin": "Za sve na ovom poslužitelju",
+	"settings.appearance.themeAdminDesc": "Ovo vide samo vlasnik i administratori.",
+	"settings.appearance.defaultTheme": "Zadana tema",
+	"settings.appearance.defaultThemeDesc": "Što vide nove osobe i stranice za prijavu dok netko ne odabere svoju.",
+	"settings.appearance.defaultSaved": "Zadana tema spremljena",
+	"settings.appearance.customCss": "Prilagođeni CSS",
+	"settings.appearance.customCssDesc": "Dodatni stilovi za svaku stranicu i svaku osobu. Zadano isključeno.",
+	"settings.appearance.customCssWarn": "Stranice se mogu promijeniti u bilo kojem ažuriranju, pa prilagođeni CSS može prestati raditi ili sakriti stvari. Dijeljene datoteke tema nikad ne sadrže CSS.",
+	"settings.appearance.cssSave": "Spremi CSS",
+	"settings.appearance.cssSaved": "Prilagođeni CSS spremljen"
 }

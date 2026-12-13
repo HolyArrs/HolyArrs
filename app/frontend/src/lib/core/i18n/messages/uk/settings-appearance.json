@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Верхній банер",
 	"settings.appearance.motion": "Рух",
 	"settings.appearance.motionNote": "Враховує налаштування «Зменшити рух» на твоєму пристрої",
-	"settings.appearance.motionReduce": "Зменшено"
+	"settings.appearance.motionReduce": "Зменшено",
+	"settings.appearance.themeAdmin": "Для всіх на цьому сервері",
+	"settings.appearance.themeAdminDesc": "Це бачать лише власник і адміністратори.",
+	"settings.appearance.defaultTheme": "Тема за замовчуванням",
+	"settings.appearance.defaultThemeDesc": "Що бачать нові люди та сторінки входу, доки хтось не вибере свою.",
+	"settings.appearance.defaultSaved": "Тему за замовчуванням збережено",
+	"settings.appearance.customCss": "Власний CSS",
+	"settings.appearance.customCssDesc": "Додаткові стилі для всіх сторінок і всіх людей. Типово вимкнено.",
+	"settings.appearance.customCssWarn": "Сторінки можуть змінюватися в будь-якому оновленні, тому власний CSS може перестати працювати або щось сховати. Файли тем, якими діляться, ніколи не містять CSS.",
+	"settings.appearance.cssSave": "Зберегти CSS",
+	"settings.appearance.cssSaved": "Власний CSS збережено"
 }

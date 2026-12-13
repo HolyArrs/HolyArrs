@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Titels aanvragen",
 	"settings.users.permAsk4k": "4K aanvragen",
-	"settings.users.permAuto": "Aanvragen zonder wachten goedgekeurd",
+	"settings.users.permAutoMovies": "Filmaanvragen zonder wachten goedgekeurd",
+	"settings.users.permAutoShows": "Serieaanvragen zonder wachten goedgekeurd",
 	"settings.users.permApprove": "Aanvragen goedkeuren of weigeren",
 	"settings.users.permLibrary": "De Bibliotheek beheren",
 	"settings.users.permSettings": "Instellingen wijzigen",

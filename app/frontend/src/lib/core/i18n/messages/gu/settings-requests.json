@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "ઉપર 4K ગુણવત્તા સેટ થાય પછી મળે છે",
 	"settings.requests.approvals": "મંજૂરીઓ",
 	"settings.requests.autoApprove": "વિનંતીઓ આપમેળે મંજૂર કરો",
-	"settings.requests.autoApproveNote": "બંધ = તેમની વિનંતીઓ તમારી રાહ જુએ છે. Plex વૉચલિસ્ટ શીર્ષકો પણ આ જ સ્વિચ અનુસરે છે.",
+	"settings.requests.autoApproveKinds": "બંધ = તે વિનંતીઓ તમારી રાહ જુએ છે. સંગીત ફિલ્મો અનુસરે છે. Plex વૉચલિસ્ટ શીર્ષકો પણ આ જ સ્વિચ અનુસરે છે.",
 	"settings.requests.ownerTag": "માલિક",
 	"settings.requests.choiceAdd": "ગુણવત્તા ઉમેરો",
 	"settings.requests.choiceNew": "નવી ગુણવત્તા",

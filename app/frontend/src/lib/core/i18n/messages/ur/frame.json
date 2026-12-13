@@ -19,7 +19,7 @@
 	"frame.nav.history": "تاریخچہ",
 	"frame.nav.status": "اسٹیٹس",
 	"frame.nav.settings": "ترتیبات",
-	"frame.nav.plugins": "پلگ انز",
+	"frame.nav.plugins": "ایڈ آنز",
 	"frame.nav.goTo": "جائیں",
 	"frame.nav.active": "{n} فعال، {percent}%",
 	"frame.nav.decide": "{n} کو فیصلہ درکار ہے",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "ڈاؤن لوڈر سے صاف ہو گیا",
 	"frame.feeds.clearStill": "ابھی صاف نہیں ہوا",
 	"frame.error.pageGone": "یہ صفحہ موجود نہیں۔ لنک پرانا یا غلط لکھا ہو سکتا ہے۔",
-	"frame.layout.pluginPages": "پلگ ان صفحات"
+	"frame.layout.pluginPages": "پلگ ان صفحات",
+	"frame.layout.theme": "تھیم",
+	"frame.layout.allThemes": "تمام تھیمز…"
 }

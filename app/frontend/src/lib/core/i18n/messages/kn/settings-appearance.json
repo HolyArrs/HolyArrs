@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "ಮೇಲಿನ ಬ್ಯಾನರ್",
 	"settings.appearance.motion": "ಚಲನೆ",
 	"settings.appearance.motionNote": "ನಿಮ್ಮ ಸಾಧನದ ಚಲನೆ ಕಡಿಮೆ ಮಾಡಿ ಸೆಟ್ಟಿಂಗ್ ಅನ್ನು ಅನುಸರಿಸುತ್ತದೆ",
-	"settings.appearance.motionReduce": "ಕಡಿಮೆ"
+	"settings.appearance.motionReduce": "ಕಡಿಮೆ",
+	"settings.appearance.themeAdmin": "ಈ ಸರ್ವರ್‌ನಲ್ಲಿರುವ ಎಲ್ಲರಿಗೂ",
+	"settings.appearance.themeAdminDesc": "ಮಾಲೀಕರು ಮತ್ತು ನಿರ್ವಾಹಕರು ಮಾತ್ರ ಇದನ್ನು ನೋಡುತ್ತಾರೆ.",
+	"settings.appearance.defaultTheme": "ಡೀಫಾಲ್ಟ್ ಥೀಮ್",
+	"settings.appearance.defaultThemeDesc": "ಯಾರಾದರೂ ತಮ್ಮದನ್ನು ಆರಿಸುವವರೆಗೆ ಹೊಸಬರು ಮತ್ತು ಸೈನ್-ಇನ್ ಪುಟಗಳು ನೋಡುವುದು.",
+	"settings.appearance.defaultSaved": "ಡೀಫಾಲ್ಟ್ ಥೀಮ್ ಉಳಿಸಲಾಗಿದೆ",
+	"settings.appearance.customCss": "ಕಸ್ಟಮ್ CSS",
+	"settings.appearance.customCssDesc": "ಪ್ರತಿ ಪುಟ ಮತ್ತು ಪ್ರತಿ ವ್ಯಕ್ತಿಗೆ ಹೆಚ್ಚುವರಿ ಶೈಲಿಗಳು. ಡೀಫಾಲ್ಟ್ ಆಗಿ ಆಫ್.",
+	"settings.appearance.customCssWarn": "ಯಾವುದೇ ಅಪ್‌ಡೇಟ್‌ನಲ್ಲಿ ಪುಟಗಳು ಬದಲಾಗಬಹುದು, ಆದ್ದರಿಂದ ಕಸ್ಟಮ್ CSS ಕೆಲಸ ನಿಲ್ಲಿಸಬಹುದು ಅಥವಾ ವಿಷಯಗಳನ್ನು ಮರೆಮಾಡಬಹುದು. ಹಂಚಿದ ಥೀಮ್ ಫೈಲ್‌ಗಳು ಎಂದಿಗೂ CSS ಹೊಂದಿರುವುದಿಲ್ಲ.",
+	"settings.appearance.cssSave": "CSS ಉಳಿಸಿ",
+	"settings.appearance.cssSaved": "ಕಸ್ಟಮ್ CSS ಉಳಿಸಲಾಗಿದೆ"
 }

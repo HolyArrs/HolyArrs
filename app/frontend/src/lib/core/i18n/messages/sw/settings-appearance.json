@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Bango la juu",
 	"settings.appearance.motion": "Mwendo",
 	"settings.appearance.motionNote": "Hufuata mpangilio wa Punguza mwendo wa kifaa chako",
-	"settings.appearance.motionReduce": "Umepunguzwa"
+	"settings.appearance.motionReduce": "Umepunguzwa",
+	"settings.appearance.themeAdmin": "Kwa kila mtu kwenye seva hii",
+	"settings.appearance.themeAdminDesc": "Mmiliki na wasimamizi pekee ndio wanaoona hiki.",
+	"settings.appearance.defaultTheme": "Mandhari chaguomsingi",
+	"settings.appearance.defaultThemeDesc": "Kile ambacho watu wapya na kurasa za kuingia wanaona hadi mtu achague yake.",
+	"settings.appearance.defaultSaved": "Mandhari chaguomsingi imehifadhiwa",
+	"settings.appearance.customCss": "CSS maalum",
+	"settings.appearance.customCssDesc": "Mitindo ya ziada kwa kila ukurasa na kila mtu. Imezimwa kwa chaguomsingi.",
+	"settings.appearance.customCssWarn": "Kurasa zinaweza kubadilika katika sasisho lolote, kwa hivyo CSS maalum inaweza kuacha kufanya kazi au kuficha vitu. Faili za mandhari zinazoshirikiwa hazibebi CSS kamwe.",
+	"settings.appearance.cssSave": "Hifadhi CSS",
+	"settings.appearance.cssSaved": "CSS maalum imehifadhiwa"
 }

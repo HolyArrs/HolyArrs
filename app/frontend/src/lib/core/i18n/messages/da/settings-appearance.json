@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Topbanner",
 	"settings.appearance.motion": "Bevægelse",
 	"settings.appearance.motionNote": "Følger din enheds indstilling Reducer bevægelse",
-	"settings.appearance.motionReduce": "Reduceret"
+	"settings.appearance.motionReduce": "Reduceret",
+	"settings.appearance.themeAdmin": "For alle på denne server",
+	"settings.appearance.themeAdminDesc": "Kun ejeren og administratorer ser dette.",
+	"settings.appearance.defaultTheme": "Standardtema",
+	"settings.appearance.defaultThemeDesc": "Det, nye personer og login-siderne ser, indtil nogen vælger sit eget.",
+	"settings.appearance.defaultSaved": "Standardtema gemt",
+	"settings.appearance.customCss": "Egen CSS",
+	"settings.appearance.customCssDesc": "Ekstra styles til alle sider og alle personer. Slået fra som standard.",
+	"settings.appearance.customCssWarn": "Sider kan ændre sig i enhver opdatering, så egen CSS kan holde op med at virke eller skjule ting. Delte temafiler indeholder aldrig CSS.",
+	"settings.appearance.cssSave": "Gem CSS",
+	"settings.appearance.cssSaved": "Egen CSS gemt"
 }

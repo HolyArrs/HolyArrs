@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Ponúkne sa, keď je vyššie nastavená kvalita 4K",
 	"settings.requests.approvals": "Schvaľovanie",
 	"settings.requests.autoApprove": "Schvaľovať žiadosti automaticky",
-	"settings.requests.autoApproveNote": "Vypnuté = ich žiadosti čakajú na vás. Tituly zo zoznamu Plex sa riadia rovnakým prepínačom.",
+	"settings.requests.autoApproveKinds": "Vypnuté = tieto žiadosti čakajú na vás. Hudba sa riadi prepínačom Filmy. Tituly zo zoznamu Plex sa riadia rovnakými prepínačmi.",
 	"settings.requests.ownerTag": "Vlastník",
 	"settings.requests.choiceAdd": "Pridať kvalitu",
 	"settings.requests.choiceNew": "Nová kvalita",

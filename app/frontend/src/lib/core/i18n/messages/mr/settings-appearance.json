@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "वरचा बॅनर",
 	"settings.appearance.motion": "हालचाल",
 	"settings.appearance.motionNote": "तुमच्या डिव्हाइसच्या Reduce motion सेटिंगप्रमाणे",
-	"settings.appearance.motionReduce": "कमी"
+	"settings.appearance.motionReduce": "कमी",
+	"settings.appearance.themeAdmin": "या सर्व्हरवरील सर्वांसाठी",
+	"settings.appearance.themeAdminDesc": "हे फक्त मालक आणि अॅडमिनना दिसते.",
+	"settings.appearance.defaultTheme": "डीफॉल्ट थीम",
+	"settings.appearance.defaultThemeDesc": "नवीन लोक आणि साइन-इन पेजवर दिसणारी थीम, जोपर्यंत कोणी स्वतःची निवडत नाही.",
+	"settings.appearance.defaultSaved": "डीफॉल्ट थीम सेव्ह झाली",
+	"settings.appearance.customCss": "Custom CSS",
+	"settings.appearance.customCssDesc": "प्रत्येक पेज आणि प्रत्येक व्यक्तीसाठी अतिरिक्त स्टाइल. सुरुवातीला बंद.",
+	"settings.appearance.customCssWarn": "कोणत्याही अपडेटमध्ये पेज बदलू शकतात, त्यामुळे custom CSS काम करणे थांबवू शकते किंवा गोष्टी लपवू शकते. शेअर केलेल्या थीम फाइलमध्ये कधीही CSS नसते.",
+	"settings.appearance.cssSave": "CSS सेव्ह करा",
+	"settings.appearance.cssSaved": "Custom CSS सेव्ह झाले"
 }

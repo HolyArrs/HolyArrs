@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Sol·licitar títols",
 	"settings.users.permAsk4k": "Sol·licitar 4K",
-	"settings.users.permAuto": "Sol·licituds aprovades sense esperar",
+	"settings.users.permAutoMovies": "Sol·licituds de pel·lícules aprovades sense esperar",
+	"settings.users.permAutoShows": "Sol·licituds de sèries aprovades sense esperar",
 	"settings.users.permApprove": "Aprovar o descartar sol·licituds",
 	"settings.users.permLibrary": "Gestionar la Biblioteca",
 	"settings.users.permSettings": "Canviar la configuració",

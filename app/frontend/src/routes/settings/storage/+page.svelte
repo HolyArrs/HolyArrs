@@ -189,7 +189,7 @@
 	.donut .sub { font: 400 9px var(--font, system-ui); fill: var(--text-muted); }
 	.legend { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); flex: 1 1 240px; min-width: 0; }
 	.legend li, .head { display: flex; align-items: center; gap: var(--s-3); min-width: 0; }
-	.legend i, .dot { width: 12px; height: 12px; border-radius: 4px; flex: none; }
+	.legend i, .dot { width: 12px; height: 12px; border-radius: calc(4px * var(--radius-scale, 1)); flex: none; }
 	.num { font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.free { margin-top: var(--s-3); }
 	.controls { display: flex; flex-wrap: wrap; gap: var(--s-4); align-items: flex-end; margin-top: var(--s-4); }

@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Се нуди штом 4K квалитет е поставен погоре",
 	"settings.requests.approvals": "Одобрувања",
 	"settings.requests.autoApprove": "Одобрувај барања автоматски",
-	"settings.requests.autoApproveNote": "Исклучено = нивните барања ве чекаат вас. Насловите од Plex листата за гледање го следат истиот прекинувач.",
+	"settings.requests.autoApproveKinds": "Исклучено = тие барања ве чекаат вас. Музиката го следи Филмови. Насловите од Plex листата за гледање ги следат истите прекинувачи.",
 	"settings.requests.ownerTag": "Сопственик",
 	"settings.requests.choiceAdd": "Додај квалитет",
 	"settings.requests.choiceNew": "Нов квалитет",

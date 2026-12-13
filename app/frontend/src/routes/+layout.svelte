@@ -1,4 +1,9 @@
 <script lang="ts">
+	import { miniShell } from '#lib/ui/mini-shell.svelte.ts';
+	import MiniShell from './(frame)/MiniShell.svelte';
+	// The theme previews draw the app's frame from here (lib parts cannot import pages).
+	miniShell.part = MiniShell;
+	import BrandMark from '#lib/ui/BrandMark.svelte';
 	import { t, startLang, langPack } from '#lib/core/i18n/i18n.svelte.ts';
 	import { resolve } from '$app/paths';
 	import { personName } from '#lib/core/plain.ts';
@@ -6,6 +11,8 @@
 	setBase(resolve('/(home)'));
 	import { to, appPath } from '#lib/core/paths.ts';
 	import '../app.css';
+	// Retro and own themes may ask for Anton titles; the browser fetches the file only when a page uses it.
+	import '#lib/ui/anton.css';
 	import { onMount, tick, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
@@ -17,7 +24,7 @@
 	import Theater from './(frame)/Theater.svelte';
 	import { theater } from '#lib/core/trailer/theater.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
-	import { keepPersonPic, theme, setTheme, type ThemeChoice, backdrop, loadProfile, forgetProfile, profile, LanguagePackNotice } from '#lib/accounts/index.ts';
+	import { keepPersonPic, theme, setTheme, type ThemeChoice, backdrop, loadProfile, forgetProfile, profile, LanguagePackNotice, loadAccountTheme, useSigninTheme, recentThemes, knownTheme, switchTheme, loadOwnThemes, ThemeParticles } from '#lib/accounts/index.ts';
 	import { fetchMissing } from '#lib/core/i18n/language-packs.svelte.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { dlPush, decisions, refreshDecisions, activeDownloads, refreshActiveDownloads, resetActiveDownloads, dlTop } from '#lib/downloads/index.ts';
@@ -202,6 +209,13 @@
 		if (session.s.state === 'signed_in' && session.s.id != null) void loadProfile();
 		else if (session.s.state === 'signed_out') forgetProfile();
 	});
+	// The account's theme follows the person to every device; before sign-in the server default shows, unless this device has its own pick.
+	$effect(() => {
+		if (session.s.state === 'signed_in' && session.s.id != null) {
+			void loadAccountTheme();
+			void loadOwnThemes().catch(() => {});
+		} else if (session.s.state === 'signed_out') useSigninTheme(session.s.signinTheme);
+	});
 	onMount(installArtistVideoPrefetch);
 	onMount(() => installHeroPrefetch(preloadHero));
 	// Music heroes on hover and focus, title heroes on focus, and the next card in a row.
@@ -214,7 +228,7 @@
 	onMount(() => {
 		void session.load();
 		readLibraryResumeLinks();
-		const mq = [matchMedia('(min-width: 768px)'), matchMedia('(min-width: 1024px)')];
+		const mq = [matchMedia('(min-width: 768px)'), matchMedia('(min-width: 1120px)')];
 		const sync = () => {
 			mode = shellMode(window.innerWidth);
 			if (mode !== 'tablet') overlayOpen = false;
@@ -248,7 +262,7 @@
 			if (!path.startsWith('/search')) rememberReturn();
 			const shown = focusField(true);
 			// On Plugins the field filters the plugin grid, so it stays on the page.
-			if (pluginScope.on && path.startsWith('/plugins') && shown) return;
+			if (pluginScope.on && path.startsWith('/add-ons') && shown) return;
 			// A key press means a keyboard is there: when no field showed yet (phones), focus the Search page's field once it opens, so typed words are not lost.
 			if (!path.startsWith('/search')) void goto(to(shown && searchField.term.trim() ? `/search?q=${encodeURIComponent(searchField.term.trim())}` : '/search'), { reset: !shown }).then(() => { if (!shown) void tick().then(() => focusField()); });
 		} else if (e.key === 'Escape' && overlayOpen) {
@@ -333,7 +347,16 @@
 		}
 		void pluginPages().then((p) => (sharedPages = p));
 	});
-	const pageHref = (p: PluginPageEntry) => to(`/plugins/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`);
+	const pageHref = (p: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`);
+	// The last three themes used here, the one in use first when it is not among them.
+	const recentMenu = $derived.by<MenuItem[]>(() => {
+		void theme.id;
+		const ids = [...new Set([theme.id, ...recentThemes()])].slice(0, 3);
+		return ids.flatMap((id) => {
+			const f = knownTheme(id);
+			return f ? [{ label: f.name, checked: theme.id === id, onselect: () => switchTheme({ id, file: f }) } as MenuItem] : [];
+		});
+	});
 	const accountItems = $derived<MenuItem[]>([
 		{ label: t('frame.layout.account'), icon: 'user', href: to('/account') },
 		...(sharedPages.length ? [{ kind: 'separator' } as MenuItem, { kind: 'heading', label: t('frame.layout.pluginPages') } as MenuItem, ...sharedPages.map((p): MenuItem => ({ label: p.title, icon: 'grid', href: pageHref(p) }))] : []),
@@ -344,6 +367,10 @@
 		{ label: t('frame.layout.light'), checked: theme.choice === 'light', onselect: () => setTheme('light') },
 		{ label: t('frame.layout.dark'), checked: theme.choice === 'dark', onselect: () => setTheme('dark') },
 		{ label: t('frame.layout.system'), checked: theme.choice === 'system', onselect: () => setTheme('system') },
+		{ kind: 'separator' },
+		{ kind: 'heading', label: t('frame.layout.theme') },
+		...recentMenu,
+		{ label: t('frame.layout.allThemes'), icon: 'appearance', href: to('/settings/appearance#theme') },
 		{ kind: 'separator' },
 		{ label: t('frame.layout.switch'), icon: 'user', onselect: () => void switchAccount() },
 		{ label: t('frame.layout.signOut'), icon: 'signout', onselect: () => void signOut() }
@@ -497,10 +524,13 @@
 		}
 	}
 
-	const detail = $derived(path.split('/').filter(Boolean).length >= 2);
+	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && path !== '/add-ons/themes'); // Themes is a tab of Add-ons, so its top bar matches Plugins.
 </script>
 
 <svelte:window onkeydown={keys} />
+
+<!-- An admin's custom CSS: its own stylesheet, loaded last and only when one is set. -->
+<svelte:head>{#if session.s.customCss}<link rel="stylesheet" data-custom-css href={to('/api/v1/theme/custom.css')} />{/if}</svelte:head>
 
 {#snippet dotPanel(close: () => void)}<DotList reasons={settingsReasons} {link} lead onpick={() => { close(); void closeOverlay(false); }} />{/snippet}
 
@@ -536,7 +566,7 @@
 {#if bare}
 	{@render children()}
 {:else if !ready}
-	<div class="boot" aria-busy="true" aria-label={t('frame.layout.loading')}><img src={to(mark)} alt="" width="40" height="40" /></div>
+	<div class="boot" aria-busy="true" aria-label={t('frame.layout.loading')}><BrandMark size={40} at="loading" /></div>
 {:else if firstRunWelcome}
 	<main id="main">{@render children()}</main>
 {:else if session.s.setupOpen && path !== '/login'}
@@ -576,7 +606,7 @@
 			/>{/if}
 		{/snippet}
 		{#snippet tabbar()}<TabBar items={tabs} />{/snippet}
-		<main id="main" tabindex="-1" class:bleed={path === '/downloads' || (path.startsWith('/downloads/') && path !== '/downloads/history' && path !== '/downloads/groups') || /^\/plugins\/[^/]+\/[^/]+$/.test(path)}>
+		<main id="main" tabindex="-1" class:bleed={path === '/downloads' || (path.startsWith('/downloads/') && path !== '/downloads/history' && path !== '/downloads/groups') || /^\/add-ons\/[^/]+\/[^/]+$/.test(path)}>
 			{#if offHere}
 				<section class="part-off" role="status" data-testid="part-off"><h1>{t('frame.layout.partOff')}</h1><p>{t(offHere.includes(' and ') ? 'frame.layout.partsAreOff' : 'frame.layout.partIsOff', { parts: offHere })}</p><p class="muted">{t('frame.layout.partOffHint')}</p></section>
 			{:else}{@render children()}{/if}
@@ -604,7 +634,7 @@
 			<div class="more-sec">
 				<h3>{t('frame.layout.you')}</h3>
 				<ul><li><SidebarItem href={to('/account')} label={t('frame.layout.accountName', { name: session.s.name })} icon="user" current={path === '/account'} onclick={() => (moreOpen = false)} /></li>{#if pageAllowed('/health')}<li><SidebarItem href={to('/health?tab=support')} label={t('frame.layout.support')} icon="heart" current={false} onclick={() => (moreOpen = false)} /></li>{/if}</ul>
-				{#if sharedPages.length}<h3>{t('frame.layout.pluginPages')}</h3><ul data-testid="shared-plugin-pages">{#each sharedPages as p (p.plugin + p.id)}<li><SidebarItem href={pageHref(p)} label={p.title} icon="grid" current={path === `/plugins/${p.plugin}/${p.id}`} onclick={() => (moreOpen = false)} /></li>{/each}</ul>{/if}
+				{#if sharedPages.length}<h3>{t('frame.layout.pluginPages')}</h3><ul data-testid="shared-plugin-pages">{#each sharedPages as p (p.plugin + p.id)}<li><SidebarItem href={pageHref(p)} label={p.title} icon="grid" current={path === `/add-ons/${p.plugin}/${p.id}`} onclick={() => (moreOpen = false)} /></li>{/each}</ul>{/if}
 				<div class="more-theme"><SegmentedControl label={t('frame.layout.appearance')} options={themeOptions} bind:value={themeChoice} onchange={(v) => setTheme(v)} /></div>
 				<Button icon="user" full onclick={() => { moreOpen = false; void switchAccount(); }}>{t('frame.layout.switch')}</Button>
 				<Button variant="destructive" icon="signout" full onclick={() => { moreOpen = false; void signOut(); }}>{t('frame.layout.signOut')}</Button>
@@ -614,6 +644,7 @@
 	</Sheet>
 {/if}
 <ReconnectPill show={reconnectPill} />
+<ThemeParticles />
 <ToastList />
 {#if session.s.state === 'signed_in'}<LanguagePackNotice />{/if}
 <AskHost />
@@ -643,7 +674,7 @@
 	.alerts-bell { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); }
 	.alerts-bell:hover, .alerts-bell[aria-expanded='true'] { color: var(--text); background: var(--surface-2); }
 	.alerts-bell:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.alerts-count { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: 8px; display: grid; place-items: center; font: 700 10px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: #fff; background: var(--text-muted); box-shadow: 0 0 0 2px var(--sidebar-solid, var(--bg)); }
+	.alerts-count { position: absolute; top: 2px; right: 0; min-width: 16px; height: 16px; padding: 0 4px; border-radius: calc(8px * var(--radius-scale, 1)); display: grid; place-items: center; font: 700 10px/1 var(--font-ui); font-variant-numeric: tabular-nums; color: var(--bg); background: var(--text-muted); box-shadow: 0 0 0 2px var(--sidebar-solid, var(--bg)); }
 	.alerts-count.bad { background: var(--fail, #d70015); }
 	.more { display: flex; flex-direction: column; gap: 16px; }
 	.more h3 { padding: 0 12px 4px; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); }

@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Efterfråga titlar",
 	"settings.users.permAsk4k": "Efterfråga 4K",
-	"settings.users.permAuto": "Förfrågningar godkänns utan att vänta",
+	"settings.users.permAutoMovies": "Filmförfrågningar godkänns utan att vänta",
+	"settings.users.permAutoShows": "Serieförfrågningar godkänns utan att vänta",
 	"settings.users.permApprove": "Godkänna eller neka förfrågningar",
 	"settings.users.permLibrary": "Sköta Biblioteket",
 	"settings.users.permSettings": "Ändra inställningar",

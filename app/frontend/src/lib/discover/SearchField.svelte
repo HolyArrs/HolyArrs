@@ -19,7 +19,7 @@
 	// On Downloads the field searches that list (a chip says so); removing the chip searches all of HolyArrs again.
 	const dlScoped = $derived(dlScope.on && !dlScope.off && appPath(page.url.pathname).startsWith('/downloads'));
 	// On Plugins it filters the plugin grid as you type.
-	const plScoped = $derived(pluginScope.on && appPath(page.url.pathname).startsWith('/plugins'));
+	const plScoped = $derived(pluginScope.on && appPath(page.url.pathname).startsWith('/add-ons'));
 	const scoped = $derived(dlScoped || plScoped);
 	const scope = $derived(plScoped ? pluginScope : dlScope);
 	// In Settings the field searches settings instead, with results on the Settings home.
@@ -170,7 +170,7 @@
 	<input {id} bind:this={el} type="search" value={shown} oninput={(e) => settingsTyped(e.currentTarget.value)} onkeydown={settingsKey} placeholder={t('discover.searchField.searchSettings')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
 	{#if shown}<button type="button" class="clear" tabindex="-1" aria-label={t('discover.searchField.clearTheSearch')} onclick={() => { settingsFind.term = ''; el?.focus(); }}><Icon name="x" size={14} /></button>{:else}<kbd class="hint" aria-hidden="true">{searchKey}</kbd>{/if}
 	{:else}
-	<input {id} class:dlscoped={dlScoped} bind:this={el} type="search" value={shown} oninput={(e) => { if (scoped) scope.term = e.currentTarget.value; else { searchField.term = e.currentTarget.value; typed(); } }} onclick={focused} onblur={() => { close(); searchHooks.blur?.(); }} role="combobox" aria-expanded={!!answer} aria-controls={answer ? listId : undefined} aria-autocomplete="list" aria-activedescendant={answer && active >= 0 ? `${listId}-${active}` : undefined} onkeydown={keyed} placeholder={plScoped ? t('plugins.search') : scoped ? t('discover.searchField.searchDownloads') : t('discover.searchField.showsMoviesPeople')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
+	<input {id} class:dlscoped={dlScoped} bind:this={el} type="search" value={shown} oninput={(e) => { if (scoped) scope.term = e.currentTarget.value; else { searchField.term = e.currentTarget.value; typed(); } }} onclick={focused} onblur={() => { close(); searchHooks.blur?.(); }} role="combobox" aria-expanded={!!answer} aria-controls={answer ? listId : undefined} aria-autocomplete="list" aria-activedescendant={answer && active >= 0 ? `${listId}-${active}` : undefined} onkeydown={keyed} placeholder={plScoped ? pluginScope.placeholder || t('plugins.search') : scoped ? t('discover.searchField.searchDownloads') : t('discover.searchField.showsMoviesPeople')} autocomplete="off" spellcheck="false" enterkeyhint="search" data-testid={testid} />
 	{#if dlScoped}<span class="scope" data-testid="dl-scope-chip">{t('discover.searchField.downloads')}<button type="button" aria-label={t('discover.searchField.searchAllOfHolyArrs')} title={t('discover.searchField.searchAllOfHolyArrs2')} onclick={leaveScope} data-testid="dl-scope-chip-x"><Icon name="x" size={11} /></button></span>{/if}
 	{#if shown && !one}
 		<button type="button" class="clear" aria-label={t('discover.searchField.clearTheSearch')} onclick={() => { if (scoped) scope.term = ''; else searchField.term = ''; close(); el?.focus(); }}><Icon name="x" size={14} /></button>
@@ -183,10 +183,10 @@
 </form>
 
 <style>
-	.ui-search { position: relative; display: flex; align-items: center; width: clamp(280px, 36vw, 560px); max-width: 100%; border-radius: 999px; box-shadow: 0 8px 24px rgb(0 0 0 / 0.18), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
-	.glow { position: absolute; inset: -6px; border-radius: 999px; box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 22%, transparent); opacity: 0; pointer-events: none; }
+	.ui-search { position: relative; display: flex; align-items: center; width: clamp(280px, 36vw, 560px); max-width: 100%; border-radius: var(--r-pill); box-shadow: 0 8px 24px color-mix(in srgb, var(--shade, #000) 18%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
+	.glow { position: absolute; inset: -6px; border-radius: var(--r-pill); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 16%, transparent), 0 0 28px color-mix(in srgb, var(--accent) 22%, transparent); opacity: 0; pointer-events: none; }
 	.ic { position: absolute; z-index: 1; inset-inline-start: 15px; display: grid; color: var(--text-muted); pointer-events: none; }
-	input { flex: 1; min-width: 0; height: 44px; padding-block: 0; padding-inline: 42px 64px; border: 1px solid transparent; border-radius: 999px; background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); color: var(--text); font: var(--t-body); }
+	input { flex: 1; min-width: 0; height: 44px; padding-block: 0; padding-inline: 42px 64px; border: 1px solid transparent; border-radius: var(--r-pill); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); color: var(--text); font: var(--t-body); }
 	.scope { position: absolute; z-index: 1; inset-inline-start: 40px; display: inline-flex; align-items: center; gap: 2px; height: 28px; padding-block: 0; padding-inline: 12px 3px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: var(--t-subhead); font-size: 13px; transition: background var(--dur-fast) var(--ease-out); }
 	.scope:hover { background: var(--surface-3); }
 	.scope button { display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; opacity: 0.75; cursor: pointer; }
@@ -197,12 +197,12 @@
 	input::placeholder { color: var(--text-muted); text-overflow: ellipsis; }
 	input::-webkit-search-cancel-button { display: none; }
 	input:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.hint { position: absolute; inset-inline-end: 14px; padding: 2px 7px; border-radius: 6px; border: 1px solid var(--line); color: var(--text-muted); font: 500 11px/1.4 var(--font-ui); pointer-events: none; }
-	.close { position: absolute; z-index: 1; inset-inline-end: 4px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 999px; background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); cursor: pointer; }
+	.hint { position: absolute; inset-inline-end: 14px; padding: 2px 7px; border-radius: var(--r-sm); border: 1px solid var(--line); color: var(--text-muted); font: 500 11px/1.4 var(--font-ui); pointer-events: none; }
+	.close { position: absolute; z-index: 1; inset-inline-end: 4px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); cursor: pointer; }
 	.close:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	form:has(.close) .clear { inset-inline-end: 42px; }
 	form:has(.close) input { padding-inline-end: 84px; }
-	.clear { position: absolute; z-index: 1; inset-inline-end: 4px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 999px; background: none; color: var(--text-muted); cursor: pointer; }
+	.clear { position: absolute; z-index: 1; inset-inline-end: 4px; display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: var(--r-pill); background: none; color: var(--text-muted); cursor: pointer; }
 	.clear:hover { color: var(--text); }
 	.clear:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 </style>

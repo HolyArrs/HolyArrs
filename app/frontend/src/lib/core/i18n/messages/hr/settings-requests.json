@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Nudi se kad se gore postavi 4K kvaliteta",
 	"settings.requests.approvals": "Odobrenja",
 	"settings.requests.autoApprove": "Automatski odobri zahtjeve",
-	"settings.requests.autoApproveNote": "Isključeno = njihovi zahtjevi čekaju vas. Naslovi s Plex popisa prate isti prekidač.",
+	"settings.requests.autoApproveKinds": "Isključeno = ti zahtjevi čekaju vas. Glazba prati Filmovi. Naslovi s Plex popisa prate iste prekidače.",
 	"settings.requests.ownerTag": "Vlasnik",
 	"settings.requests.choiceAdd": "Dodaj kvalitetu",
 	"settings.requests.choiceNew": "Nova kvaliteta",

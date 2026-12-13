@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "ተሰኪ",
 	"settings.mediaServers.pluginPick": "ተሰኪ ይምረጡ",
 	"settings.mediaServers.pluginHint": "ተሰኪው ከአገልጋዩ ጋር ራሱ ይነጋገራል፣ ስለዚህ እዚህ አድራሻ ወይም ቁልፍ መተየብ አያስፈልግም።",
-	"settings.mediaServers.pluginNone": "ከጫኗቸው ተሰኪዎች አንዳቸውም ገና እንደ ሚዲያ አገልጋይ መሥራት አይችሉም። በተሰኪዎች ገጽ ላይ አንድ ያክሉ እና እንደ ሚዲያ አገልጋይ እንዲሠራ ይፍቀዱለት።"
+	"settings.mediaServers.pluginNone": "ከተጫኑት ተሰኪዎችዎ አንዳቸውም እስካሁን እንደ ሚዲያ አገልጋይ መሥራት አይችሉም። በተጨማሪዎች ገጽ ላይ አንዱን ያክሉና እንደ ሚዲያ አገልጋይ እንዲሠራ ይፍቀዱለት።"
 }

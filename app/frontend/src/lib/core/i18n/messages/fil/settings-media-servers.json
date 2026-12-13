@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Pumili ng plugin",
 	"settings.mediaServers.pluginHint": "Ang plugin mismo ang kumakausap sa server nito, kaya walang address o key na kailangang i-type dito.",
-	"settings.mediaServers.pluginNone": "Wala pang naka-install na plugin mo na puwedeng gumana bilang media server. Magdagdag ng isa sa page ng Plugins at payagan itong gumana bilang media server."
+	"settings.mediaServers.pluginNone": "Wala pang naka-install na plugin mo na puwedeng gumana bilang media server. Magdagdag ng isa sa page ng Mga add-on at payagan itong gumana bilang media server."
 }

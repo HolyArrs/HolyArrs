@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "ზედა ბანერი",
 	"settings.appearance.motion": "მოძრაობა",
 	"settings.appearance.motionNote": "მიჰყვება თქვენი მოწყობილობის „მოძრაობის შემცირების“ პარამეტრს",
-	"settings.appearance.motionReduce": "შემცირებული"
+	"settings.appearance.motionReduce": "შემცირებული",
+	"settings.appearance.themeAdmin": "ამ სერვერის ყველასთვის",
+	"settings.appearance.themeAdminDesc": "ამას მხოლოდ მფლობელი და ადმინისტრატორები ხედავენ.",
+	"settings.appearance.defaultTheme": "ნაგულისხმევი თემა",
+	"settings.appearance.defaultThemeDesc": "რას ხედავენ ახალი ადამიანები და შესვლის გვერდები, სანამ ვინმე საკუთარს აირჩევს.",
+	"settings.appearance.defaultSaved": "ნაგულისხმევი თემა შეინახა",
+	"settings.appearance.customCss": "საკუთარი CSS",
+	"settings.appearance.customCssDesc": "დამატებითი სტილები ყველა გვერდისა და ყველა ადამიანისთვის. ნაგულისხმევად გამორთულია.",
+	"settings.appearance.customCssWarn": "გვერდები ნებისმიერ განახლებაში შეიძლება შეიცვალოს, ამიტომ საკუთარმა CSS-მა შეიძლება შეწყვიტოს მუშაობა ან რამე დამალოს. გაზიარებული თემის ფაილები CSS-ს არასოდეს შეიცავს.",
+	"settings.appearance.cssSave": "CSS-ის შენახვა",
+	"settings.appearance.cssSaved": "საკუთარი CSS შეინახა"
 }

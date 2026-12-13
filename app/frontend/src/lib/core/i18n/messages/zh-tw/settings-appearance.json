@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "頂部橫幅",
 	"settings.appearance.motion": "動態效果",
 	"settings.appearance.motionNote": "跟隨你裝置上的「減弱動態效果」設定",
-	"settings.appearance.motionReduce": "減弱"
+	"settings.appearance.motionReduce": "減弱",
+	"settings.appearance.themeAdmin": "給此伺服器上的所有人",
+	"settings.appearance.themeAdminDesc": "只有擁有者和管理員看得到。",
+	"settings.appearance.defaultTheme": "預設主題",
+	"settings.appearance.defaultThemeDesc": "在有人選擇自己的主題之前,新使用者和登入頁面看到的主題。",
+	"settings.appearance.defaultSaved": "預設主題已儲存",
+	"settings.appearance.customCss": "自訂 CSS",
+	"settings.appearance.customCssDesc": "為每個頁面和每個人加入額外樣式。預設關閉。",
+	"settings.appearance.customCssWarn": "頁面在任何更新中都可能改變,所以自訂 CSS 可能失效或遮住內容。分享的主題檔案從不包含 CSS。",
+	"settings.appearance.cssSave": "儲存 CSS",
+	"settings.appearance.cssSaved": "自訂 CSS 已儲存"
 }

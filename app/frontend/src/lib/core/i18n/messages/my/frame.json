@@ -19,7 +19,7 @@
 	"frame.nav.history": "မှတ်တမ်း",
 	"frame.nav.status": "အခြေအနေ",
 	"frame.nav.settings": "ဆက်တင်များ",
-	"frame.nav.plugins": "Plugin များ",
+	"frame.nav.plugins": "အပိုဆောင်းများ",
 	"frame.nav.goTo": "သွားရန်",
 	"frame.nav.active": "{n} ခု လုပ်ဆောင်နေ၊ {percent}%",
 	"frame.nav.decide": "{n} ခု ဆုံးဖြတ်ရန် လိုသည်",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Downloader မှ ရှင်းပြီး",
 	"frame.feeds.clearStill": "မရှင်းရသေး",
 	"frame.error.pageGone": "ဤစာမျက်နှာ မရှိပါ။ လင့်ခ် ဟောင်းနေခြင်း သို့မဟုတ် စာလုံးမှားခြင်း ဖြစ်နိုင်သည်။",
-	"frame.layout.pluginPages": "Plugin စာမျက်နှာများ"
+	"frame.layout.pluginPages": "Plugin စာမျက်နှာများ",
+	"frame.layout.theme": "အပြင်အဆင်",
+	"frame.layout.allThemes": "အပြင်အဆင်အားလုံး…"
 }

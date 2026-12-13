@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "پلګ ان",
 	"settings.mediaServers.pluginPick": "یو پلګ ان وټاکئ",
 	"settings.mediaServers.pluginHint": "پلګ ان پخپله له خپل سرور سره خبرې کوي، نو دلته د پتې یا کیلي ټایپ کولو ته اړتیا نشته.",
-	"settings.mediaServers.pluginNone": "ستاسو له نصب شویو پلګ انونو څخه یو هم لا د میډیا سرور په توګه کار نشي کولی. د پلګ انونو په پاڼه کې یو اضافه کړئ او پرېږدئ چې د میډیا سرور په توګه کار وکړي."
+	"settings.mediaServers.pluginNone": "ستاسو هېڅ نصب شوی پلګ‌ان لا د میډیا سرور کار نشي کولی. د ضمیمو په پاڼه کې یو زیات کړئ او پرېږدئ چې د میډیا سرور کار وکړي."
 }

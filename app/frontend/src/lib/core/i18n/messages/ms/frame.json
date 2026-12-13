@@ -19,7 +19,7 @@
 	"frame.nav.history": "Sejarah",
 	"frame.nav.status": "Status",
 	"frame.nav.settings": "Tetapan",
-	"frame.nav.plugins": "Pemalam",
+	"frame.nav.plugins": "Alat tambah",
 	"frame.nav.goTo": "Pergi ke",
 	"frame.nav.active": "{n} aktif, {percent}%",
 	"frame.nav.decide": "{n} perlu keputusan",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Dibersihkan daripada Pemuat turun",
 	"frame.feeds.clearStill": "Belum dibersihkan",
 	"frame.error.pageGone": "Halaman ini tidak wujud. Pautan mungkin lama atau salah taip.",
-	"frame.layout.pluginPages": "Halaman pemalam"
+	"frame.layout.pluginPages": "Halaman pemalam",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Semua tema…"
 }

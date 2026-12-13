@@ -19,7 +19,7 @@
 	"frame.nav.history": "इतिहास",
 	"frame.nav.status": "स्थिती",
 	"frame.nav.settings": "सेटिंग्ज",
-	"frame.nav.plugins": "प्लगइन्स",
+	"frame.nav.plugins": "जोडण्या",
 	"frame.nav.goTo": "येथे जा",
 	"frame.nav.active": "{n} सक्रिय, {percent}%",
 	"frame.nav.decide": "{n} ला निर्णय हवा",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "डाउनलोडरमधून हटवले",
 	"frame.feeds.clearStill": "अजून हटवले नाही",
 	"frame.error.pageGone": "हे पान अस्तित्वात नाही. लिंक जुनी किंवा चुकीची असू शकते.",
-	"frame.layout.pluginPages": "प्लगइन पाने"
+	"frame.layout.pluginPages": "प्लगइन पाने",
+	"frame.layout.theme": "थीम",
+	"frame.layout.allThemes": "सर्व थीम…"
 }

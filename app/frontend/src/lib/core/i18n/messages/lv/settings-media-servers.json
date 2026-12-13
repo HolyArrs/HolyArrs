@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Spraudnis",
 	"settings.mediaServers.pluginPick": "Izvēlieties spraudni",
 	"settings.mediaServers.pluginHint": "Spraudnis pats sazinās ar savu serveri, tāpēc šeit nav jāievada adrese vai atslēga.",
-	"settings.mediaServers.pluginNone": "Neviens instalētais spraudnis vēl nevar darboties kā multivides serveris. Pievienojiet to lapā Spraudņi un ļaujiet tam darboties kā multivides serverim."
+	"settings.mediaServers.pluginNone": "Neviens instalētais spraudnis vēl nevar darboties kā multivides serveris. Pievienojiet to lapā Papildinājumi un ļaujiet tam darboties kā multivides serverim."
 }

@@ -243,7 +243,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	}
 	s.event(ctx, &domain.Event{Actor: p.actor(), Kind: domain.EventAskMade, Summary: p.Name + " asked for " + label(a),
 		Data: map[string]any{"ask_id": a.ID, "show": id, "seasons": askSeasonWords(a), "asked_by": p.Name, "asked_by_ids": []int64{p.UserID}}, GroupKey: groupKey(a.ID)})
-	if s.autoApproves(ctx, p, fourK) {
+	if s.autoApproves(ctx, p, true, fourK) {
 		if got, _, err := s.decide(ctx, a.ID, p, ApproveOptions{}, true); err == nil {
 			return Result{Ask: got}, nil
 		} else {
@@ -380,7 +380,7 @@ func (s *Service) joinWiderWith(ctx context.Context, p Person, o domain.Ask, kin
 	}
 	s.event(ctx, &domain.Event{Actor: p.actor(), Kind: domain.EventAskJoined, TitleID: cur.TitleID, Summary: p.Name + " also asked for " + label(cur),
 		Data: d, GroupKey: groupKey(cur.ID)})
-	if s.autoApproves(ctx, p, cur.FourK) {
+	if s.autoApproves(ctx, p, true, cur.FourK) {
 		if got, _, err := s.decide(ctx, cur.ID, p, ApproveOptions{}, true); err == nil {
 			cur = got
 		}

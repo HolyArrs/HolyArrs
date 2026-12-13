@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Efsti borði",
 	"settings.appearance.motion": "Hreyfing",
 	"settings.appearance.motionNote": "Fylgir stillingunni Draga úr hreyfingu í tækinu þínu",
-	"settings.appearance.motionReduce": "Minnkað"
+	"settings.appearance.motionReduce": "Minnkað",
+	"settings.appearance.themeAdmin": "Fyrir alla á þessum þjóni",
+	"settings.appearance.themeAdminDesc": "Aðeins eigandinn og stjórnendur sjá þetta.",
+	"settings.appearance.defaultTheme": "Sjálfgefið þema",
+	"settings.appearance.defaultThemeDesc": "Það sem nýtt fólk og innskráningarsíður sjá þar til einhver velur sitt eigið.",
+	"settings.appearance.defaultSaved": "Sjálfgefið þema vistað",
+	"settings.appearance.customCss": "Eigið CSS",
+	"settings.appearance.customCssDesc": "Auka stílar fyrir hverja síðu og hvern notanda. Slökkt sjálfgefið.",
+	"settings.appearance.customCssWarn": "Síður geta breyst í hvaða uppfærslu sem er, svo eigið CSS gæti hætt að virka eða falið hluti. Deildar þemaskrár innihalda aldrei CSS.",
+	"settings.appearance.cssSave": "Vista CSS",
+	"settings.appearance.cssSaved": "Eigið CSS vistað"
 }

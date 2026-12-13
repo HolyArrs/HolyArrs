@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Plugin auswählen",
 	"settings.mediaServers.pluginHint": "Das Plugin spricht selbst mit seinem Server, hier musst du also keine Adresse und keinen Schlüssel eingeben.",
-	"settings.mediaServers.pluginNone": "Noch kann keins deiner installierten Plugins als Medienserver arbeiten. Füge auf der Seite Plugins eins hinzu und erlaube ihm, als Medienserver zu arbeiten."
+	"settings.mediaServers.pluginNone": "Noch kann keins deiner installierten Plugins als Medienserver arbeiten. Füge auf der Seite Add-ons eins hinzu und erlaube ihm, als Medienserver zu arbeiten."
 }

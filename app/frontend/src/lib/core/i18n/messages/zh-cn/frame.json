@@ -19,7 +19,7 @@
 	"frame.nav.history": "历史",
 	"frame.nav.status": "状态",
 	"frame.nav.settings": "设置",
-	"frame.nav.plugins": "插件",
+	"frame.nav.plugins": "扩展",
 	"frame.nav.goTo": "前往",
 	"frame.nav.active": "{n} 个进行中，{percent}%",
 	"frame.nav.decide": "{n} 项待你决定",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "已从下载器清除",
 	"frame.feeds.clearStill": "尚未清除",
 	"frame.error.pageGone": "此页面不存在。链接可能已过期或输入有误。",
-	"frame.layout.pluginPages": "插件页面"
+	"frame.layout.pluginPages": "插件页面",
+	"frame.layout.theme": "主题",
+	"frame.layout.allThemes": "所有主题…"
 }

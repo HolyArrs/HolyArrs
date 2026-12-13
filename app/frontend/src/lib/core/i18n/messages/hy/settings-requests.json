@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Առաջարկվում է, երբ վերևում 4K որակ կարգավորվի",
 	"settings.requests.approvals": "Հաստատումներ",
 	"settings.requests.autoApprove": "Ինքնաշխատ հաստատել հարցումները",
-	"settings.requests.autoApproveNote": "Անջատված = նրանց հարցումները սպասում են ձեզ։ Plex դիտացանկի վերնագրերը հետևում են նույն անջատիչին։",
+	"settings.requests.autoApproveKinds": "Անջատված = այդ հարցումները սպասում են ձեզ։ Երաժշտությունը հետևում է Ֆիլմեր անջատիչին։ Plex դիտացանկի վերնագրերը հետևում են նույն անջատիչներին։",
 	"settings.requests.ownerTag": "Սեփականատեր",
 	"settings.requests.choiceAdd": "Ավելացնել որակ",
 	"settings.requests.choiceNew": "Նոր որակ",

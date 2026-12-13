@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "在上方设置 4K 画质后才会提供",
 	"settings.requests.approvals": "审批",
 	"settings.requests.autoApprove": "自动批准请求",
-	"settings.requests.autoApproveNote": "关闭 = 其请求需等待你批准。Plex 观看列表中的作品也遵循同一开关。",
+	"settings.requests.autoApproveKinds": "关闭 = 这类请求需等待你批准。音乐跟随“电影”开关。Plex 观看列表中的作品也遵循相同的开关。",
 	"settings.requests.ownerTag": "所有者",
 	"settings.requests.choiceAdd": "添加画质",
 	"settings.requests.choiceNew": "新画质",

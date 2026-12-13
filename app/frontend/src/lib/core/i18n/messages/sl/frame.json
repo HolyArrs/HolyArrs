@@ -19,7 +19,7 @@
 	"frame.nav.history": "Zgodovina",
 	"frame.nav.status": "Stanje",
 	"frame.nav.settings": "Nastavitve",
-	"frame.nav.plugins": "Vtičniki",
+	"frame.nav.plugins": "Dodatki",
 	"frame.nav.goTo": "Pojdi na",
 	"frame.nav.active": "Aktivno: {n}, {percent} %",
 	"frame.nav.decide": "Potrebuje odločitev: {n}",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Počiščeno iz prenašalnika",
 	"frame.feeds.clearStill": "Še ni počiščeno",
 	"frame.error.pageGone": "Ta stran ne obstaja. Povezava je morda stara ali napačno vpisana.",
-	"frame.layout.pluginPages": "Strani vtičnikov"
+	"frame.layout.pluginPages": "Strani vtičnikov",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Vse teme…"
 }

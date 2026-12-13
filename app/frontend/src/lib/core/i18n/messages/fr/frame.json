@@ -19,7 +19,7 @@
 	"frame.nav.history": "Historique",
 	"frame.nav.status": "État",
 	"frame.nav.settings": "Paramètres",
-	"frame.nav.plugins": "Plugins",
+	"frame.nav.plugins": "Extensions",
 	"frame.nav.goTo": "Aller à",
 	"frame.nav.active": "{n} actifs, {percent} %",
 	"frame.nav.decide": "{n} demandent une décision",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Retiré du téléchargeur",
 	"frame.feeds.clearStill": "Pas encore retiré",
 	"frame.error.pageGone": "Cette page n'existe pas. Le lien est peut-être ancien ou mal saisi.",
-	"frame.layout.pluginPages": "Pages des extensions"
+	"frame.layout.pluginPages": "Pages des extensions",
+	"frame.layout.theme": "Thème",
+	"frame.layout.allThemes": "Tous les thèmes…"
 }

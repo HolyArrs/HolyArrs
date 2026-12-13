@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "اوپر والا بینر",
 	"settings.appearance.motion": "حرکت",
 	"settings.appearance.motionNote": "آپ کے آلے کی کم حرکت سیٹنگ کی پیروی کرتا ہے",
-	"settings.appearance.motionReduce": "کم"
+	"settings.appearance.motionReduce": "کم",
+	"settings.appearance.themeAdmin": "اس سرور پر سب کے لیے",
+	"settings.appearance.themeAdminDesc": "یہ صرف مالک اور ایڈمنز کو دکھائی دیتا ہے۔",
+	"settings.appearance.defaultTheme": "طے شدہ تھیم",
+	"settings.appearance.defaultThemeDesc": "نئے لوگ اور سائن اِن صفحات یہی دیکھتے ہیں جب تک کوئی اپنی تھیم نہ چن لے۔",
+	"settings.appearance.defaultSaved": "طے شدہ تھیم محفوظ ہو گئی",
+	"settings.appearance.customCss": "Custom CSS",
+	"settings.appearance.customCssDesc": "ہر صفحے اور ہر فرد کے لیے اضافی اسٹائلز۔ پہلے سے بند۔",
+	"settings.appearance.customCssWarn": "صفحات کسی بھی اپ ڈیٹ میں بدل سکتے ہیں، اس لیے Custom CSS کام کرنا چھوڑ سکتی ہے یا چیزیں چھپا سکتی ہے۔ شیئر کی گئی تھیم فائلوں میں کبھی CSS نہیں ہوتی۔",
+	"settings.appearance.cssSave": "CSS محفوظ کریں",
+	"settings.appearance.cssSaved": "Custom CSS محفوظ ہو گئی"
 }

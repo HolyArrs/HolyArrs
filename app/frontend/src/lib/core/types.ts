@@ -176,6 +176,8 @@ export interface ShowInfo {
 	seasons: SeasonSummary[];
 	episodes: number;
 	missing: number;
+	// Aired episodes with no file, kept up to date or not.
+	gaps?: number;
 	not_out_yet: number;
 	in_library: number;
 	better_wanted: number;
@@ -567,6 +569,10 @@ export interface CalendarEntry {
 	timed?: boolean;
 	runtime?: number;
 	network?: string;
+	/** An episode: the episodes its season lists, and how many are in the Library. */
+	season_total?: number;
+	season_have?: number;
+	season_last?: number;
 	state?: string;
 	keep_up_to_date?: boolean;
 	versions?: { label: string; state: string }[];

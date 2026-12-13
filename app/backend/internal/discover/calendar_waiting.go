@@ -109,13 +109,18 @@ func (h *Handlers) waitingEpisodes(ctx context.Context, from, to time.Time, kidM
 			mine = mine || f.Me
 		}
 		year := s.Year
+		perSeason, lastEp := map[int]int{}, map[int]int{}
+		for _, ep := range s.Episodes {
+			perSeason[ep.Season]++
+			lastEp[ep.Season] = max(lastEp[ep.Season], ep.Number)
+		}
 		for _, ep := range s.Episodes {
 			if ep.AirDate == nil && ep.AirDay == "" {
 				continue
 			}
 			e := library.CalendarEntry{Name: s.Name, Kind: "episode", TMDB: id, Poster: s.Poster, Backdrop: s.Backdrop,
 				Season: intp(ep.Season), Episode: intp(ep.Number), EpisodeName: ep.Name, AirDay: ep.AirDay, Timed: ep.Timed,
-				Runtime: ep.Runtime, Network: s.Network, Still: ep.Still}
+				Runtime: ep.Runtime, Network: s.Network, Still: ep.Still, SeasonTotal: perSeason[ep.Season], SeasonLast: lastEp[ep.Season]}
 			if year > 0 {
 				e.Year = &year
 			}

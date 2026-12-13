@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Goian 4K kalitate bat konfiguratzen denean eskainiko da",
 	"settings.requests.approvals": "Onarpenak",
 	"settings.requests.autoApprove": "Onartu eskaerak automatikoki",
-	"settings.requests.autoApproveNote": "Desaktibatuta = haien eskaerak zure zain geratzen dira. Plex ikusteko zerrendako izenburuek etengailu bera jarraitzen dute.",
+	"settings.requests.autoApproveKinds": "Desaktibatuta = eskaera horiek zure zain geratzen dira. Musikak Filmak jarraitzen du. Plex ikusteko zerrendako izenburuek etengailu berak jarraitzen dituzte.",
 	"settings.requests.ownerTag": "Jabea",
 	"settings.requests.choiceAdd": "Gehitu kalitate bat",
 	"settings.requests.choiceNew": "Kalitate berria",

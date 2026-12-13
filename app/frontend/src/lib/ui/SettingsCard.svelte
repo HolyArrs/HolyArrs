@@ -85,7 +85,7 @@
 </section>
 
 <style>
-	.ui-settings { border-radius: var(--r-panel); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); overflow: hidden; scroll-margin-top: calc(var(--topbar, 56px) + 16px); }
+	.ui-settings { border-radius: var(--r-panel); background: var(--surface-1); box-shadow: var(--theme-card, 0 0 0 1px var(--line)); overflow: hidden; scroll-margin-top: calc(var(--topbar, 56px) + 16px); }
 	.ui-settings:focus { outline: none; }
 	.ui-settings:focus-visible { box-shadow: var(--focus-ring); }
 	/* Red ring marks destructive cards. */
@@ -93,7 +93,7 @@
 	.danger h2 { color: var(--fail-text); }
 	.danger .ic { background: rgb(215 0 21 / 10%); color: var(--fail-text); }
 	header { display: flex; gap: 12px; align-items: flex-start; padding: 18px 20px 6px; }
-	.ic { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: 8px; background: var(--accent-soft); color: var(--accent-text); }
+	.ic { width: 32px; height: 32px; flex: none; display: grid; place-items: center; border-radius: calc(8px * var(--radius-scale, 1)); background: var(--accent-soft); color: var(--accent-text); }
 	h2 { font: var(--t-headline); font-size: 17px; }
 	p { margin-top: 2px; color: var(--text-muted); font: var(--t-callout); }
 	.body { padding: 10px 20px 18px; display: flex; flex-direction: column; gap: 12px; }

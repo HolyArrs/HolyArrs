@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Chọn một plugin",
 	"settings.mediaServers.pluginHint": "Plugin tự trò chuyện với máy chủ của nó, nên ở đây không cần nhập địa chỉ hay khóa.",
-	"settings.mediaServers.pluginNone": "Chưa có plugin đã cài nào có thể làm máy chủ media. Hãy thêm một plugin ở trang Plugin và cho phép nó làm máy chủ media."
+	"settings.mediaServers.pluginNone": "Chưa có plugin đã cài nào có thể làm máy chủ media. Hãy thêm một plugin ở trang Tiện ích và cho phép nó làm máy chủ media."
 }

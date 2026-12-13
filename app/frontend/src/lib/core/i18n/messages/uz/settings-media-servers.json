@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plagin",
 	"settings.mediaServers.pluginPick": "Plaginni tanlang",
 	"settings.mediaServers.pluginHint": "Plagin o'z serveri bilan o'zi gaplashadi, shuning uchun bu yerda manzil yoki kalit yozish shart emas.",
-	"settings.mediaServers.pluginNone": "O'rnatilgan plaginlaringizdan hech biri hozircha media server sifatida ishlay olmaydi. Plaginlar sahifasida bittasini qo'shing va unga media server sifatida ishlashga ruxsat bering."
+	"settings.mediaServers.pluginNone": "O'rnatilgan plaginlaringizdan hech biri hali media server sifatida ishlay olmaydi. Qo'shimchalar sahifasida bittasini qo'shing va unga media server sifatida ishlashga ruxsat bering."
 }

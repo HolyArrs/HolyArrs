@@ -19,7 +19,7 @@
 	"frame.nav.history": "হিস্ট্রি",
 	"frame.nav.status": "স্ট্যাটাস",
 	"frame.nav.settings": "সেটিংস",
-	"frame.nav.plugins": "প্লাগইন",
+	"frame.nav.plugins": "অ্যাড-অন",
 	"frame.nav.goTo": "যান",
 	"frame.nav.active": "{n}টি সক্রিয়, {percent}%",
 	"frame.nav.decide": "{n}টির সিদ্ধান্ত দরকার",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "ডাউনলোডার থেকে মোছা হয়েছে",
 	"frame.feeds.clearStill": "এখনও মোছা হয়নি",
 	"frame.error.pageGone": "এই পেজটি নেই। লিংকটি পুরনো বা ভুল লেখা হতে পারে।",
-	"frame.layout.pluginPages": "প্লাগইনের পাতা"
+	"frame.layout.pluginPages": "প্লাগইনের পাতা",
+	"frame.layout.theme": "থিম",
+	"frame.layout.allThemes": "সব থিম…"
 }

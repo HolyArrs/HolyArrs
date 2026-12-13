@@ -19,7 +19,7 @@
 	"frame.nav.history": "ඉතිහාසය",
 	"frame.nav.status": "තත්ත්වය",
 	"frame.nav.settings": "සැකසුම්",
-	"frame.nav.plugins": "Plugins",
+	"frame.nav.plugins": "ඇඩෝන",
 	"frame.nav.goTo": "වෙත යන්න",
 	"frame.nav.active": "{n} ක් සක්‍රියයි, {percent}%",
 	"frame.nav.decide": "{n} කට තීරණයක් අවශ්‍යයි",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Downloader වෙතින් ඉවත් කළා",
 	"frame.feeds.clearStill": "තවම ඉවත් කර නැත",
 	"frame.error.pageGone": "මෙම පිටුව නොපවතී. සබැඳිය පැරණි හෝ වැරදියට ටයිප් කළ එකක් විය හැක.",
-	"frame.layout.pluginPages": "Plugin පිටු"
+	"frame.layout.pluginPages": "Plugin පිටු",
+	"frame.layout.theme": "තේමාව",
+	"frame.layout.allThemes": "සියලු තේමා…"
 }

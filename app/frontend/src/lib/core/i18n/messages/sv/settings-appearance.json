@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Toppbanner",
 	"settings.appearance.motion": "Rörelse",
 	"settings.appearance.motionNote": "Följer enhetens inställning Minska rörelse",
-	"settings.appearance.motionReduce": "Minskad"
+	"settings.appearance.motionReduce": "Minskad",
+	"settings.appearance.themeAdmin": "För alla på den här servern",
+	"settings.appearance.themeAdminDesc": "Bara ägaren och administratörer ser detta.",
+	"settings.appearance.defaultTheme": "Standardtema",
+	"settings.appearance.defaultThemeDesc": "Det som nya personer och inloggningssidorna ser tills någon väljer sitt eget.",
+	"settings.appearance.defaultSaved": "Standardtema sparat",
+	"settings.appearance.customCss": "Egen CSS",
+	"settings.appearance.customCssDesc": "Extra stilar för alla sidor och alla personer. Av som standard.",
+	"settings.appearance.customCssWarn": "Sidor kan ändras i vilken uppdatering som helst, så egen CSS kan sluta fungera eller dölja saker. Delade temafiler innehåller aldrig CSS.",
+	"settings.appearance.cssSave": "Spara CSS",
+	"settings.appearance.cssSaved": "Egen CSS sparad"
 }

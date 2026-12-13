@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Nomlarni so'rash",
 	"settings.users.permAsk4k": "4K so'rash",
-	"settings.users.permAuto": "So'rovlar kutmasdan tasdiqlanadi",
+	"settings.users.permAutoMovies": "Film so‘rovlari kutmasdan tasdiqlanadi",
+	"settings.users.permAutoShows": "Serial so‘rovlari kutmasdan tasdiqlanadi",
 	"settings.users.permApprove": "So'rovlarni tasdiqlash yoki rad etish",
 	"settings.users.permLibrary": "Kutubxonani boshqarish",
 	"settings.users.permSettings": "Sozlamalarni o'zgartirish",

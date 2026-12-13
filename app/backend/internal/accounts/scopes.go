@@ -750,7 +750,7 @@ var RoutePerms = map[string]webserver.Perm{
 }
 
 // Scopes lists the scopes a key may be given.
-var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeMetrics, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
+var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeMetrics, webserver.ScopeCalendar, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
 
 // Gate checks every signed-in request against RoutePerms. It must sit
 // between Middleware and the mux.

@@ -19,7 +19,7 @@
 	"frame.nav.history": "История",
 	"frame.nav.status": "Статус",
 	"frame.nav.settings": "Настройки",
-	"frame.nav.plugins": "Плагины",
+	"frame.nav.plugins": "Дополнения",
 	"frame.nav.goTo": "Перейти",
 	"frame.nav.active": "Активно: {n}, {percent}%",
 	"frame.nav.decide": "Требуют решения: {n}",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Убрано из загрузчика",
 	"frame.feeds.clearStill": "Пока не убрано",
 	"frame.error.pageGone": "Такой страницы нет. Возможно, ссылка устарела или набрана с ошибкой.",
-	"frame.layout.pluginPages": "Страницы плагинов"
+	"frame.layout.pluginPages": "Страницы плагинов",
+	"frame.layout.theme": "Тема",
+	"frame.layout.allThemes": "Все темы…"
 }

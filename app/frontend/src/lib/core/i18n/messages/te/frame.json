@@ -19,7 +19,7 @@
 	"frame.nav.history": "చరిత్ర",
 	"frame.nav.status": "స్థితి",
 	"frame.nav.settings": "సెట్టింగ్‌లు",
-	"frame.nav.plugins": "ప్లగిన్‌లు",
+	"frame.nav.plugins": "యాడ్-ఆన్‌లు",
 	"frame.nav.goTo": "వెళ్లండి",
 	"frame.nav.active": "{n} యాక్టివ్, {percent}%",
 	"frame.nav.decide": "{n} నిర్ణయం కోసం వేచి ఉన్నాయి",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "డౌన్‌లోడర్ నుండి క్లియర్ అయింది",
 	"frame.feeds.clearStill": "ఇంకా క్లియర్ కాలేదు",
 	"frame.error.pageGone": "ఈ పేజీ లేదు. లింక్ పాతది లేదా తప్పుగా టైప్ చేసినది కావచ్చు.",
-	"frame.layout.pluginPages": "ప్లగిన్ పేజీలు"
+	"frame.layout.pluginPages": "ప్లగిన్ పేజీలు",
+	"frame.layout.theme": "థీమ్",
+	"frame.layout.allThemes": "అన్ని థీమ్‌లు…"
 }

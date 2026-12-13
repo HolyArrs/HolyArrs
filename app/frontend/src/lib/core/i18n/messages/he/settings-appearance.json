@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "באנר עליון",
 	"settings.appearance.motion": "תנועה",
 	"settings.appearance.motionNote": "עוקב אחר הגדרת הפחתת התנועה של המכשיר שלך",
-	"settings.appearance.motionReduce": "מופחת"
+	"settings.appearance.motionReduce": "מופחת",
+	"settings.appearance.themeAdmin": "לכל מי שבשרת הזה",
+	"settings.appearance.themeAdminDesc": "רק הבעלים והמנהלים רואים את זה.",
+	"settings.appearance.defaultTheme": "ערכת נושא ברירת מחדל",
+	"settings.appearance.defaultThemeDesc": "מה שרואים אנשים חדשים ודפי הכניסה עד שמישהו בוחר משלו.",
+	"settings.appearance.defaultSaved": "ערכת הנושא ברירת המחדל נשמרה",
+	"settings.appearance.customCss": "CSS מותאם אישית",
+	"settings.appearance.customCssDesc": "סגנונות נוספים לכל דף ולכל אדם. כבוי כברירת מחדל.",
+	"settings.appearance.customCssWarn": "דפים יכולים להשתנות בכל עדכון, כך ש־CSS מותאם אישית עלול להפסיק לעבוד או להסתיר דברים. קובצי ערכות נושא משותפים אף פעם לא כוללים CSS.",
+	"settings.appearance.cssSave": "שמירת CSS",
+	"settings.appearance.cssSaved": "ה־CSS המותאם אישית נשמר"
 }

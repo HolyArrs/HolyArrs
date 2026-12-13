@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Augšējais baneris",
 	"settings.appearance.motion": "Kustība",
 	"settings.appearance.motionNote": "Seko ierīces iestatījumam Samazināt kustību",
-	"settings.appearance.motionReduce": "Samazināta"
+	"settings.appearance.motionReduce": "Samazināta",
+	"settings.appearance.themeAdmin": "Visiem šajā serverī",
+	"settings.appearance.themeAdminDesc": "To redz tikai īpašnieks un administratori.",
+	"settings.appearance.defaultTheme": "Noklusējuma motīvs",
+	"settings.appearance.defaultThemeDesc": "Ko redz jauni cilvēki un pierakstīšanās lapas, līdz kāds izvēlas savu.",
+	"settings.appearance.defaultSaved": "Noklusējuma motīvs saglabāts",
+	"settings.appearance.customCss": "Pielāgots CSS",
+	"settings.appearance.customCssDesc": "Papildu stili katrai lapai un katram cilvēkam. Pēc noklusējuma izslēgts.",
+	"settings.appearance.customCssWarn": "Lapas var mainīties jebkurā atjauninājumā, tāpēc pielāgots CSS var pārstāt darboties vai kaut ko paslēpt. Kopīgotie motīvu faili nekad nesatur CSS.",
+	"settings.appearance.cssSave": "Saglabāt CSS",
+	"settings.appearance.cssSaved": "Pielāgotais CSS saglabāts"
 }

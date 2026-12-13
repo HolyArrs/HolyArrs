@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "මාතෘකා ඉල්ලන්න",
 	"settings.users.permAsk4k": "4K ඉල්ලන්න",
-	"settings.users.permAuto": "ඉල්ලීම් රැඳී නොසිට අනුමත වේ",
+	"settings.users.permAutoMovies": "චිත්‍රපට ඉල්ලීම් රැඳී නොසිට අනුමත වේ",
+	"settings.users.permAutoShows": "කතාමාලා ඉල්ලීම් රැඳී නොසිට අනුමත වේ",
 	"settings.users.permApprove": "ඉල්ලීම් අනුමත හෝ ප්‍රතික්ෂේප කරන්න",
 	"settings.users.permLibrary": "පුස්තකාලය කළමනාකරණය කරන්න",
 	"settings.users.permSettings": "සැකසුම් වෙනස් කරන්න",

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "పై బ్యానర్",
 	"settings.appearance.motion": "కదలిక",
 	"settings.appearance.motionNote": "మీ పరికరంలోని Reduce motion సెట్టింగ్‌ను అనుసరిస్తుంది",
-	"settings.appearance.motionReduce": "తగ్గించబడింది"
+	"settings.appearance.motionReduce": "తగ్గించబడింది",
+	"settings.appearance.themeAdmin": "ఈ సర్వర్‌లోని అందరికీ",
+	"settings.appearance.themeAdminDesc": "దీన్ని యజమాని మరియు అడ్మిన్‌లు మాత్రమే చూస్తారు.",
+	"settings.appearance.defaultTheme": "డిఫాల్ట్ థీమ్",
+	"settings.appearance.defaultThemeDesc": "ఎవరైనా తమ థీమ్ ఎంచుకునే వరకు కొత్తవారు, సైన్-ఇన్ పేజీలు చూసేది.",
+	"settings.appearance.defaultSaved": "డిఫాల్ట్ థీమ్ సేవ్ అయింది",
+	"settings.appearance.customCss": "కస్టమ్ CSS",
+	"settings.appearance.customCssDesc": "ప్రతి పేజీకి, ప్రతి వ్యక్తికి అదనపు స్టైల్‌లు. డిఫాల్ట్‌గా ఆఫ్.",
+	"settings.appearance.customCssWarn": "ఏ అప్‌డేట్‌లోనైనా పేజీలు మారవచ్చు, కాబట్టి కస్టమ్ CSS పనిచేయడం ఆగిపోవచ్చు లేదా వాటిని దాచవచ్చు. షేర్ చేసిన థీమ్ ఫైల్‌లలో ఎప్పుడూ CSS ఉండదు.",
+	"settings.appearance.cssSave": "CSS సేవ్ చేయండి",
+	"settings.appearance.cssSaved": "కస్టమ్ CSS సేవ్ అయింది"
 }

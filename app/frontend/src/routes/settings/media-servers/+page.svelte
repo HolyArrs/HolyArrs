@@ -341,7 +341,7 @@
 					</Field>
 				{:else if providers}
 					<p class="hint" data-testid="ms-plugin-none">{t('settings.mediaServers.pluginNone')}</p>
-					<div class="row"><Button href={to('/plugins')} icon="plug">{t('plugins.remoteOpenPlugins')}</Button></div>
+					<div class="row"><Button href={to('/add-ons')} icon="plug">{t('plugins.remoteOpenPlugins')}</Button></div>
 				{/if}
 			{/if}
 			{#if isNew && isOwner && form.kind === 'plex'}

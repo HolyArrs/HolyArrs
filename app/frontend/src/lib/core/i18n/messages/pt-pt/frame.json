@@ -19,7 +19,7 @@
 	"frame.nav.history": "Histórico",
 	"frame.nav.status": "Estado",
 	"frame.nav.settings": "Definições",
-	"frame.nav.plugins": "Plugins",
+	"frame.nav.plugins": "Complementos",
 	"frame.nav.goTo": "Ir para",
 	"frame.nav.active": "{n} ativos, {percent}%",
 	"frame.nav.decide": "{n} precisam de uma decisão",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Limpo do Gestor de downloads",
 	"frame.feeds.clearStill": "Ainda não limpo",
 	"frame.error.pageGone": "Esta página não existe. A ligação pode estar desatualizada ou mal escrita.",
-	"frame.layout.pluginPages": "Páginas de plugins"
+	"frame.layout.pluginPages": "Páginas de plugins",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Todos os temas…"
 }

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "மேல் பேனர்",
 	"settings.appearance.motion": "அசைவு",
 	"settings.appearance.motionNote": "உங்கள் சாதனத்தின் அசைவைக் குறை அமைப்பைப் பின்பற்றும்",
-	"settings.appearance.motionReduce": "குறைவு"
+	"settings.appearance.motionReduce": "குறைவு",
+	"settings.appearance.themeAdmin": "இந்தச் சேவையகத்தில் உள்ள அனைவருக்கும்",
+	"settings.appearance.themeAdminDesc": "இதை உரிமையாளரும் நிர்வாகிகளும் மட்டுமே பார்ப்பார்கள்.",
+	"settings.appearance.defaultTheme": "இயல்புநிலைத் தீம்",
+	"settings.appearance.defaultThemeDesc": "யாராவது தங்கள் தீமைத் தேர்வுசெய்யும் வரை புதியவர்களும் உள்நுழைவுப் பக்கங்களும் பார்ப்பது.",
+	"settings.appearance.defaultSaved": "இயல்புநிலைத் தீம் சேமிக்கப்பட்டது",
+	"settings.appearance.customCss": "தனிப்பயன் CSS",
+	"settings.appearance.customCssDesc": "ஒவ்வொரு பக்கத்துக்கும் ஒவ்வொருவருக்கும் கூடுதல் பாணிகள். இயல்பாக அணைக்கப்பட்டுள்ளது.",
+	"settings.appearance.customCssWarn": "எந்தப் புதுப்பிப்பிலும் பக்கங்கள் மாறலாம், எனவே தனிப்பயன் CSS வேலை செய்வதை நிறுத்தலாம் அல்லது சிலவற்றை மறைக்கலாம். பகிரப்பட்ட தீம் கோப்புகளில் ஒருபோதும் CSS இருக்காது.",
+	"settings.appearance.cssSave": "CSS-ஐச் சேமி",
+	"settings.appearance.cssSaved": "தனிப்பயன் CSS சேமிக்கப்பட்டது"
 }

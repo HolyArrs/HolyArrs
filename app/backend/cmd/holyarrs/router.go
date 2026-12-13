@@ -110,6 +110,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	(&plugins.LanguageHandlers{Languages: a.s.Languages, SetupOpen: func(w http.ResponseWriter, r *http.Request) bool {
 		return a.s.Auth != nil && a.s.Auth.SetupOpen(w, r)
 	}}).Routes(m)
+	(&plugins.ThemePackHandlers{Packs: a.s.ThemePacks}).Routes(m)
 	a.scheduleHandlers().Routes(m)
 	m.HandleFunc("GET /api/v1/metadata/search", a.searchMetadata)
 	(&metadata.Handlers{Up: func(ctx context.Context) bool { return a.s.MetadataUp == nil || a.s.MetadataUp(ctx) }, FakeIP: metadata.ServerFakeIP, OwnTMDB: a.s.MetadataOwnTMDB}).Routes(m)

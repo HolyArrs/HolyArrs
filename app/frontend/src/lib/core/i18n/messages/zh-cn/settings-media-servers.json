@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "插件",
 	"settings.mediaServers.pluginPick": "选择插件",
 	"settings.mediaServers.pluginHint": "插件会自己连接它的服务器，所以这里不需要填写地址或密钥。",
-	"settings.mediaServers.pluginNone": "还没有已安装的插件可以充当媒体服务器。请在插件页面添加一个，并允许它充当媒体服务器。"
+	"settings.mediaServers.pluginNone": "还没有已安装的插件可以充当媒体服务器。请在扩展页面添加一个，并允许它充当媒体服务器。"
 }

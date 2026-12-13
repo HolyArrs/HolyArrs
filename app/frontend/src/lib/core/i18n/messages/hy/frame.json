@@ -19,7 +19,7 @@
 	"frame.nav.history": "Պատմություն",
 	"frame.nav.status": "Վիճակ",
 	"frame.nav.settings": "Կարգավորումներ",
-	"frame.nav.plugins": "Պլագիններ",
+	"frame.nav.plugins": "Հավելումներ",
 	"frame.nav.goTo": "Անցնել",
 	"frame.nav.active": "{n} ակտիվ, {percent}%",
 	"frame.nav.decide": "{n}-ը որոշում է պահանջում",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Մաքրվեց Ներբեռնիչից",
 	"frame.feeds.clearStill": "Դեռ չի մաքրվել",
 	"frame.error.pageGone": "Այս էջը գոյություն չունի։ Հղումը կարող է հին լինել կամ սխալ գրված։",
-	"frame.layout.pluginPages": "Պլագինների էջեր"
+	"frame.layout.pluginPages": "Պլագինների էջեր",
+	"frame.layout.theme": "Թեմա",
+	"frame.layout.allThemes": "Բոլոր թեմաները…"
 }

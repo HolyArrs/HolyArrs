@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Papildinys",
 	"settings.mediaServers.pluginPick": "Pasirinkite papildinį",
 	"settings.mediaServers.pluginHint": "Papildinys pats bendrauja su savo serveriu, todėl čia nereikia rašyti adreso ar rakto.",
-	"settings.mediaServers.pluginNone": "Nė vienas įdiegtas papildinys dar negali veikti kaip medijos serveris. Pridėkite jį puslapyje „Papildiniai“ ir leiskite jam veikti kaip medijos serveriui."
+	"settings.mediaServers.pluginNone": "Nė vienas įdiegtas papildinys dar negali veikti kaip medijos serveris. Pridėkite jį puslapyje „Priedai“ ir leiskite jam veikti kaip medijos serveriui."
 }

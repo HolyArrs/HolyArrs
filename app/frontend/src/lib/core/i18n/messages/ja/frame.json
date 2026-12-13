@@ -19,7 +19,7 @@
 	"frame.nav.history": "履歴",
 	"frame.nav.status": "ステータス",
 	"frame.nav.settings": "設定",
-	"frame.nav.plugins": "プラグイン",
+	"frame.nav.plugins": "アドオン",
 	"frame.nav.goTo": "移動",
 	"frame.nav.active": "{n} 件実行中、{percent}%",
 	"frame.nav.decide": "{n} 件が判断待ち",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "ダウンローダーから消去しました",
 	"frame.feeds.clearStill": "まだ消去されていません",
 	"frame.error.pageGone": "このページはありません。リンクが古いか、入力が間違っている可能性があります。",
-	"frame.layout.pluginPages": "プラグインのページ"
+	"frame.layout.pluginPages": "プラグインのページ",
+	"frame.layout.theme": "テーマ",
+	"frame.layout.allThemes": "すべてのテーマ…"
 }

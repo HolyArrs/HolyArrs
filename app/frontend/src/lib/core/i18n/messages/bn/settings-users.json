@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "টাইটেল রিকোয়েস্ট করা",
 	"settings.users.permAsk4k": "4K রিকোয়েস্ট করা",
-	"settings.users.permAuto": "অপেক্ষা ছাড়াই অনুমোদিত রিকোয়েস্ট",
+	"settings.users.permAutoMovies": "অপেক্ষা ছাড়াই অনুমোদিত সিনেমার রিকোয়েস্ট",
+	"settings.users.permAutoShows": "অপেক্ষা ছাড়াই অনুমোদিত সিরিজের রিকোয়েস্ট",
 	"settings.users.permApprove": "রিকোয়েস্ট অনুমোদন বা বাতিল করা",
 	"settings.users.permLibrary": "লাইব্রেরি চালানো",
 	"settings.users.permSettings": "সেটিংস বদলানো",

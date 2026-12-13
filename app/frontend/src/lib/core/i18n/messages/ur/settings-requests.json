@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "اوپر 4K معیار سیٹ ہونے پر پیش کیا جائے گا",
 	"settings.requests.approvals": "منظوریاں",
 	"settings.requests.autoApprove": "درخواستیں خود بخود منظور کریں",
-	"settings.requests.autoApproveNote": "بند = ان کی درخواستیں آپ کا انتظار کرتی ہیں۔ Plex واچ لسٹ کے عنوان بھی اسی سوئچ پر چلتے ہیں۔",
+	"settings.requests.autoApproveKinds": "بند = وہ درخواستیں آپ کا انتظار کرتی ہیں۔ موسیقی فلمیں پر چلتی ہے۔ Plex واچ لسٹ کے عنوان بھی انہی سوئچز پر چلتے ہیں۔",
 	"settings.requests.ownerTag": "مالک",
 	"settings.requests.choiceAdd": "معیار شامل کریں",
 	"settings.requests.choiceNew": "نیا معیار",

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "ထိပ်ဆုံး banner",
 	"settings.appearance.motion": "လှုပ်ရှားမှု",
 	"settings.appearance.motionNote": "သင့်စက်၏ လှုပ်ရှားမှုလျှော့ ဆက်တင်ကို လိုက်နာသည်",
-	"settings.appearance.motionReduce": "လျှော့ထား"
+	"settings.appearance.motionReduce": "လျှော့ထား",
+	"settings.appearance.themeAdmin": "ဤဆာဗာရှိ လူတိုင်းအတွက်",
+	"settings.appearance.themeAdminDesc": "ပိုင်ရှင်နှင့် admin များသာ ဤအရာကို မြင်ရသည်။",
+	"settings.appearance.defaultTheme": "မူလ အပြင်အဆင်",
+	"settings.appearance.defaultThemeDesc": "လူသစ်များနှင့် ဝင်ရောက်စာမျက်နှာများတွင် တစ်စုံတစ်ယောက် ကိုယ်ပိုင်ရွေးသည်အထိ မြင်ရမည့်အရာ။",
+	"settings.appearance.defaultSaved": "မူလ အပြင်အဆင် သိမ်းပြီး",
+	"settings.appearance.customCss": "Custom CSS",
+	"settings.appearance.customCssDesc": "စာမျက်နှာတိုင်းနှင့် လူတိုင်းအတွက် အပိုစတိုင်များ။ မူလအားဖြင့် ပိတ်ထားသည်။",
+	"settings.appearance.customCssWarn": "မည်သည့် update တွင်မဆို စာမျက်နှာများ ပြောင်းနိုင်သဖြင့် custom CSS အလုပ်မလုပ်တော့ခြင်း သို့မဟုတ် အရာများကို ဖုံးကွယ်ခြင်း ဖြစ်နိုင်သည်။ မျှဝေသော အပြင်အဆင်ဖိုင်များတွင် CSS ဘယ်တော့မှ မပါပါ။",
+	"settings.appearance.cssSave": "CSS သိမ်း",
+	"settings.appearance.cssSaved": "Custom CSS သိမ်းပြီး"
 }

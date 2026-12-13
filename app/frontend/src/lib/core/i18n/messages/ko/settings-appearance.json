@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "상단 배너",
 	"settings.appearance.motion": "모션",
 	"settings.appearance.motionNote": "기기의 동작 줄이기 설정을 따릅니다",
-	"settings.appearance.motionReduce": "줄임"
+	"settings.appearance.motionReduce": "줄임",
+	"settings.appearance.themeAdmin": "이 서버의 모든 사람",
+	"settings.appearance.themeAdminDesc": "소유자와 관리자만 볼 수 있습니다.",
+	"settings.appearance.defaultTheme": "기본 테마",
+	"settings.appearance.defaultThemeDesc": "누군가 자신의 테마를 고르기 전까지 새 사용자와 로그인 페이지에 보이는 테마입니다.",
+	"settings.appearance.defaultSaved": "기본 테마를 저장했습니다",
+	"settings.appearance.customCss": "사용자 지정 CSS",
+	"settings.appearance.customCssDesc": "모든 페이지와 모든 사람에게 적용되는 추가 스타일입니다. 기본값은 꺼짐입니다.",
+	"settings.appearance.customCssWarn": "페이지는 업데이트마다 바뀔 수 있어 사용자 지정 CSS가 작동을 멈추거나 무언가를 가릴 수 있습니다. 공유된 테마 파일에는 CSS가 절대 포함되지 않습니다.",
+	"settings.appearance.cssSave": "CSS 저장",
+	"settings.appearance.cssSaved": "사용자 지정 CSS를 저장했습니다"
 }

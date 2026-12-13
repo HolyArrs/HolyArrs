@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Pistikprogramm",
 	"settings.mediaServers.pluginPick": "Vali pistikprogramm",
 	"settings.mediaServers.pluginHint": "Pistikprogramm suhtleb oma serveriga ise, seega pole siia vaja aadressi ega võtit kirjutada.",
-	"settings.mediaServers.pluginNone": "Ükski paigaldatud pistikprogramm ei saa veel meediaserverina töötada. Lisa üks lehel Pistikprogrammid ja luba tal meediaserverina töötada."
+	"settings.mediaServers.pluginNone": "Ükski paigaldatud pistikprogramm ei saa veel meediaserverina töötada. Lisa üks lehel Lisad ja luba tal meediaserverina töötada."
 }

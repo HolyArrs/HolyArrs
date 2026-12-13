@@ -32,7 +32,7 @@ test('a plugin page asks the app to play: the app streams a range, the page gets
 	});
 
 	await page.setViewportSize({ width: 390, height: 844 });
-	await page.goto('/plugins/player/player');
+	await page.goto('/add-ons/player/player');
 	const frame = page.frameLocator('iframe');
 	const out = frame.locator('#out');
 

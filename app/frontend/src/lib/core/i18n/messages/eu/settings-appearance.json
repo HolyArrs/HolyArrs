@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Goiko bandera",
 	"settings.appearance.motion": "Mugimendua",
 	"settings.appearance.motionNote": "Zure gailuaren Murriztu mugimendua ezarpena jarraitzen du",
-	"settings.appearance.motionReduce": "Murriztua"
+	"settings.appearance.motionReduce": "Murriztua",
+	"settings.appearance.themeAdmin": "Zerbitzari honetako guztientzat",
+	"settings.appearance.themeAdminDesc": "Jabeak eta administratzaileek soilik ikusten dute hau.",
+	"settings.appearance.defaultTheme": "Gai lehenetsia",
+	"settings.appearance.defaultThemeDesc": "Pertsona berriek eta saio-hasierako orriek ikusten dutena, norbaitek berea aukeratu arte.",
+	"settings.appearance.defaultSaved": "Gai lehenetsia gorde da",
+	"settings.appearance.customCss": "CSS pertsonalizatua",
+	"settings.appearance.customCssDesc": "Estilo gehigarriak orri eta pertsona guztientzat. Desaktibatuta lehenespenez.",
+	"settings.appearance.customCssWarn": "Orriak edozein eguneratzetan alda daitezke, beraz CSS pertsonalizatuak funtzionatzeari utz diezaioke edo gauzak ezkuta ditzake. Partekatutako gai-fitxategiek ez dute inoiz CSSrik.",
+	"settings.appearance.cssSave": "Gorde CSSa",
+	"settings.appearance.cssSaved": "CSS pertsonalizatua gorde da"
 }

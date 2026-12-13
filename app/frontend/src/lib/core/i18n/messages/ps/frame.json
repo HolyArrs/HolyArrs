@@ -19,7 +19,7 @@
 	"frame.nav.history": "تاریخچه",
 	"frame.nav.status": "حالت",
 	"frame.nav.settings": "تنظیمات",
-	"frame.nav.plugins": "پلګینونه",
+	"frame.nav.plugins": "ضمیمې",
 	"frame.nav.goTo": "ورتګ",
 	"frame.nav.active": "{n} فعال، {percent}%",
 	"frame.nav.decide": "{n} پرېکړې ته اړتیا لري",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "له ډاونلوډر څخه پاک شو",
 	"frame.feeds.clearStill": "لا پاک شوی نه دی",
 	"frame.error.pageGone": "دا پاڼه نشته. کېدای شي لینک زوړ یا غلط لیکل شوی وي.",
-	"frame.layout.pluginPages": "د پلګین پاڼې"
+	"frame.layout.pluginPages": "د پلګین پاڼې",
+	"frame.layout.theme": "تیم",
+	"frame.layout.allThemes": "ټول تیمونه…"
 }

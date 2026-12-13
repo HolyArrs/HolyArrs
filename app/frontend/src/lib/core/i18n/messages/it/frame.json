@@ -19,7 +19,7 @@
 	"frame.nav.history": "Cronologia",
 	"frame.nav.status": "Stato",
 	"frame.nav.settings": "Impostazioni",
-	"frame.nav.plugins": "Plugin",
+	"frame.nav.plugins": "Estensioni",
 	"frame.nav.goTo": "Vai a",
 	"frame.nav.active": "{n} attivi, {percent}%",
 	"frame.nav.decide": "{n} richiedono una decisione",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Rimosso dal downloader",
 	"frame.feeds.clearStill": "Non ancora rimosso",
 	"frame.error.pageGone": "Questa pagina non esiste. Il link potrebbe essere vecchio o scritto male.",
-	"frame.layout.pluginPages": "Pagine dei plugin"
+	"frame.layout.pluginPages": "Pagine dei plugin",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Tutti i temi…"
 }

@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "উপরের ব্যানার",
 	"settings.appearance.motion": "মোশন",
 	"settings.appearance.motionNote": "আপনার ডিভাইসের মোশন কমানোর সেটিং অনুসরণ করে",
-	"settings.appearance.motionReduce": "কম"
+	"settings.appearance.motionReduce": "কম",
+	"settings.appearance.themeAdmin": "এই সার্ভারের সবার জন্য",
+	"settings.appearance.themeAdminDesc": "এটা শুধু মালিক ও অ্যাডমিনরা দেখেন।",
+	"settings.appearance.defaultTheme": "ডিফল্ট থিম",
+	"settings.appearance.defaultThemeDesc": "কেউ নিজের থিম না বাছা পর্যন্ত নতুন লোক আর সাইন-ইন পেজ যা দেখে।",
+	"settings.appearance.defaultSaved": "ডিফল্ট থিম সেভ হয়েছে",
+	"settings.appearance.customCss": "কাস্টম CSS",
+	"settings.appearance.customCssDesc": "প্রতিটি পেজ ও প্রত্যেকের জন্য বাড়তি স্টাইল। ডিফল্টে বন্ধ।",
+	"settings.appearance.customCssWarn": "যেকোনো আপডেটে পেজ বদলাতে পারে, তাই কাস্টম CSS কাজ করা বন্ধ করতে পারে বা কিছু লুকিয়ে দিতে পারে। শেয়ার করা থিম ফাইলে কখনো CSS থাকে না।",
+	"settings.appearance.cssSave": "CSS সেভ করুন",
+	"settings.appearance.cssSaved": "কাস্টম CSS সেভ হয়েছে"
 }

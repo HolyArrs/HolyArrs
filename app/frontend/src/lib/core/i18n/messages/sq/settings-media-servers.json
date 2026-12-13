@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Shtojcë",
 	"settings.mediaServers.pluginPick": "Zgjidh një shtojcë",
 	"settings.mediaServers.pluginHint": "Shtojca flet vetë me serverin e saj, ndaj nuk ka adresë apo çelës për të shkruar këtu.",
-	"settings.mediaServers.pluginNone": "Asnjë nga shtojcat e tua të instaluara nuk mund të veprojë ende si server mediash. Shto një në faqen Shtojca dhe lejoje të veprojë si server mediash."
+	"settings.mediaServers.pluginNone": "Asnjë nga shtojcat e instaluara nuk mund të veprojë ende si server mediash. Shto një në faqen Shtesa dhe lëre të veprojë si server mediash."
 }

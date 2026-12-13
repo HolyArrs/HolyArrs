@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Plug-in",
 	"settings.mediaServers.pluginPick": "Kies een plug-in",
 	"settings.mediaServers.pluginHint": "De plug-in praat zelf met zijn server, dus hier hoef je geen adres of sleutel in te vullen.",
-	"settings.mediaServers.pluginNone": "Nog geen van je geïnstalleerde plug-ins kan als mediaserver werken. Voeg er een toe op de pagina Plug-ins en laat hem als mediaserver werken."
+	"settings.mediaServers.pluginNone": "Nog geen van je geïnstalleerde plug-ins kan als mediaserver werken. Voeg er een toe op de pagina Add-ons en laat hem als mediaserver werken."
 }

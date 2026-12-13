@@ -23,5 +23,5 @@
 <style>
 	.clamp { min-width: 0; }
 	.more { justify-self: start; align-self: start; padding: 0; border: 0; background: none; color: var(--accent); font-weight: 600; cursor: pointer; }
-	.more:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; border-radius: 4px; }
+	.more:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; border-radius: calc(4px * var(--radius-scale, 1)); }
 </style>

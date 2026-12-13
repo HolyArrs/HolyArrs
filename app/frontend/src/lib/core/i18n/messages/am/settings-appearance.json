@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "የላይኛው ባነር",
 	"settings.appearance.motion": "እንቅስቃሴ",
 	"settings.appearance.motionNote": "የመሳሪያዎን የእንቅስቃሴ መቀነስ ቅንብር ይከተላል",
-	"settings.appearance.motionReduce": "የተቀነሰ"
+	"settings.appearance.motionReduce": "የተቀነሰ",
+	"settings.appearance.themeAdmin": "በዚህ ሰርቨር ላይ ላሉ ሁሉም",
+	"settings.appearance.themeAdminDesc": "ይህን የሚያዩት ባለቤቱ እና አስተዳዳሪዎች ብቻ ናቸው።",
+	"settings.appearance.defaultTheme": "ነባሪ ገጽታ",
+	"settings.appearance.defaultThemeDesc": "አዲስ ሰዎች እና የመግቢያ ገጾች አንድ ሰው የራሱን እስኪመርጥ ድረስ የሚያዩት።",
+	"settings.appearance.defaultSaved": "ነባሪ ገጽታ ተቀምጧል",
+	"settings.appearance.customCss": "ብጁ CSS",
+	"settings.appearance.customCssDesc": "ለእያንዳንዱ ገጽ እና ለእያንዳንዱ ሰው ተጨማሪ ቅጦች። በነባሪ ጠፍቷል።",
+	"settings.appearance.customCssWarn": "ገጾች በማንኛውም ዝማኔ ሊቀየሩ ይችላሉ፣ ስለዚህ ብጁ CSS መሥራት ሊያቆም ወይም ነገሮችን ሊደብቅ ይችላል። የሚጋሩ የገጽታ ፋይሎች CSS በጭራሽ አይይዙም።",
+	"settings.appearance.cssSave": "CSS አስቀምጥ",
+	"settings.appearance.cssSaved": "ብጁ CSS ተቀምጧል"
 }

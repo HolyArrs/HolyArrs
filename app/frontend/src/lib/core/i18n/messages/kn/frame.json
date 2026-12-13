@@ -19,7 +19,7 @@
 	"frame.nav.history": "ಇತಿಹಾಸ",
 	"frame.nav.status": "ಸ್ಥಿತಿ",
 	"frame.nav.settings": "ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
-	"frame.nav.plugins": "ಪ್ಲಗಿನ್‌ಗಳು",
+	"frame.nav.plugins": "ಆಡ್-ಆನ್‌ಗಳು",
 	"frame.nav.goTo": "ಹೋಗಿ",
 	"frame.nav.active": "{n} ಸಕ್ರಿಯ, {percent}%",
 	"frame.nav.decide": "{n} ಗೆ ನಿರ್ಧಾರ ಬೇಕು",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "ಡೌನ್‌ಲೋಡರ್‌ನಿಂದ ತೆರವಾಗಿದೆ",
 	"frame.feeds.clearStill": "ಇನ್ನೂ ತೆರವಾಗಿಲ್ಲ",
 	"frame.error.pageGone": "ಈ ಪುಟ ಇಲ್ಲ. ಲಿಂಕ್ ಹಳೆಯದಾಗಿರಬಹುದು ಅಥವಾ ತಪ್ಪಾಗಿ ಟೈಪ್ ಆಗಿರಬಹುದು.",
-	"frame.layout.pluginPages": "ಪ್ಲಗಿನ್ ಪುಟಗಳು"
+	"frame.layout.pluginPages": "ಪ್ಲಗಿನ್ ಪುಟಗಳು",
+	"frame.layout.theme": "ಥೀಮ್",
+	"frame.layout.allThemes": "ಎಲ್ಲಾ ಥೀಮ್‌ಗಳು…"
 }

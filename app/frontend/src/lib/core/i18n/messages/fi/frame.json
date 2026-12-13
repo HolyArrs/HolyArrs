@@ -19,7 +19,7 @@
 	"frame.nav.history": "Historia",
 	"frame.nav.status": "Tila",
 	"frame.nav.settings": "Asetukset",
-	"frame.nav.plugins": "Laajennukset",
+	"frame.nav.plugins": "Lisäosat",
 	"frame.nav.goTo": "Siirry",
 	"frame.nav.active": "{n} aktiivista, {percent} %",
 	"frame.nav.decide": "{n} vaatii päätöksen",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Poistettu Lataajasta",
 	"frame.feeds.clearStill": "Ei vielä poistettu",
 	"frame.error.pageGone": "Tätä sivua ei ole. Linkki voi olla vanha tai kirjoitettu väärin.",
-	"frame.layout.pluginPages": "Laajennusten sivut"
+	"frame.layout.pluginPages": "Laajennusten sivut",
+	"frame.layout.theme": "Teema",
+	"frame.layout.allThemes": "Kaikki teemat…"
 }

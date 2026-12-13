@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "ऊपर का बैनर",
 	"settings.appearance.motion": "मोशन",
 	"settings.appearance.motionNote": "आपके डिवाइस की कम मोशन सेटिंग का पालन करता है",
-	"settings.appearance.motionReduce": "कम"
+	"settings.appearance.motionReduce": "कम",
+	"settings.appearance.themeAdmin": "इस सर्वर पर सभी के लिए",
+	"settings.appearance.themeAdminDesc": "इसे सिर्फ़ ओनर और एडमिन देखते हैं।",
+	"settings.appearance.defaultTheme": "डिफ़ॉल्ट थीम",
+	"settings.appearance.defaultThemeDesc": "नए लोग और साइन-इन पेज यही देखते हैं, जब तक कोई अपनी थीम न चुने।",
+	"settings.appearance.defaultSaved": "डिफ़ॉल्ट थीम सेव हो गई",
+	"settings.appearance.customCss": "कस्टम CSS",
+	"settings.appearance.customCssDesc": "हर पेज और हर व्यक्ति के लिए अतिरिक्त स्टाइल। डिफ़ॉल्ट रूप से बंद।",
+	"settings.appearance.customCssWarn": "पेज किसी भी अपडेट में बदल सकते हैं, इसलिए कस्टम CSS काम करना बंद कर सकती है या चीज़ें छिपा सकती है। शेयर की गई थीम फ़ाइलों में कभी CSS नहीं होती।",
+	"settings.appearance.cssSave": "CSS सेव करें",
+	"settings.appearance.cssSaved": "कस्टम CSS सेव हो गई"
 }

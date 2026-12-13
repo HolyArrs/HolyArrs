@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "മുകളിലെ ബാനർ",
 	"settings.appearance.motion": "ചലനം",
 	"settings.appearance.motionNote": "നിങ്ങളുടെ ഉപകരണത്തിന്റെ Reduce motion ക്രമീകരണം പിന്തുടരുന്നു",
-	"settings.appearance.motionReduce": "കുറച്ചത്"
+	"settings.appearance.motionReduce": "കുറച്ചത്",
+	"settings.appearance.themeAdmin": "ഈ സെർവറിലെ എല്ലാവർക്കും",
+	"settings.appearance.themeAdminDesc": "ഉടമയും അഡ്മിൻമാരും മാത്രമേ ഇത് കാണൂ.",
+	"settings.appearance.defaultTheme": "ഡിഫോൾട്ട് തീം",
+	"settings.appearance.defaultThemeDesc": "ആരെങ്കിലും സ്വന്തം തീം തിരഞ്ഞെടുക്കുന്നതുവരെ പുതിയവരും സൈൻ-ഇൻ പേജുകളും കാണുന്നത്.",
+	"settings.appearance.defaultSaved": "ഡിഫോൾട്ട് തീം സേവ് ചെയ്തു",
+	"settings.appearance.customCss": "കസ്റ്റം CSS",
+	"settings.appearance.customCssDesc": "ഓരോ പേജിനും ഓരോ വ്യക്തിക്കും അധിക സ്റ്റൈലുകൾ. ഡിഫോൾട്ടായി ഓഫ്.",
+	"settings.appearance.customCssWarn": "ഏത് അപ്ഡേറ്റിലും പേജുകൾ മാറാം, അതിനാൽ കസ്റ്റം CSS പ്രവർത്തിക്കാതാകുകയോ കാര്യങ്ങൾ മറയ്ക്കുകയോ ചെയ്യാം. പങ്കിട്ട തീം ഫയലുകളിൽ ഒരിക്കലും CSS ഉണ്ടാകില്ല.",
+	"settings.appearance.cssSave": "CSS സേവ് ചെയ്യുക",
+	"settings.appearance.cssSaved": "കസ്റ്റം CSS സേവ് ചെയ്തു"
 }

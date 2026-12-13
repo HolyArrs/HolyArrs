@@ -130,7 +130,7 @@ test('a member sees Home, the Library, Search, Requests and My account only', as
 	}
 	await expect(ana.getByRole('heading', { level: 1, name: 'Home' })).toBeVisible();
 	await ana.goto('/requests');
-	await expect(ana.getByRole('heading', { name: 'Nothing on the Requests page yet' })).toBeVisible();
+	await expect(ana.getByRole('heading', { name: 'No requests yet' })).toBeVisible();
 	await ana.goto('/search?q=Dune');
 	await expect(ana.getByRole('heading', { level: 2 }).first()).toBeVisible();
 	await expect(ana.getByRole('button', { name: 'Add' })).toHaveCount(0);
@@ -194,12 +194,12 @@ test('a 4K choice that needs Request 4K is greyed out in place, with what it nee
 	await own.getByRole('button', { name: 'Change ana' }).click();
 	const dlg = own.getByRole('dialog');
 	const ask4k = dlg.getByRole('checkbox', { name: 'Request 4K', exact: true });
-	const auto = dlg.getByRole('checkbox', { name: 'Requests approved without waiting', exact: true });
+	const auto = dlg.getByRole('checkbox', { name: 'Movie requests approved without waiting', exact: true });
 	const auto4k = dlg.getByRole('checkbox', { name: '4K requests approved without waiting', exact: true });
 	const movie4k = dlg.getByTestId('pq-movie-4k');
 	await expect(ask4k).not.toBeChecked();
 	await expect(auto4k).toBeDisabled();
-	await expect(auto4k).toHaveAccessibleDescription('Needs Request 4K and Requests approved without waiting');
+	await expect(auto4k).toHaveAccessibleDescription('Needs Request 4K and Movie requests approved without waiting or Show requests approved without waiting');
 	await expect(movie4k).toBeDisabled();
 	await expect(movie4k).toHaveAttribute('aria-pressed', 'false');
 	await expect(movie4k).toContainText('Needs Request 4K');
@@ -207,7 +207,7 @@ test('a 4K choice that needs Request 4K is greyed out in place, with what it nee
 	await ask4k.check();
 	await expect(movie4k).toBeEnabled();
 	await expect(movie4k).toHaveAttribute('aria-pressed', 'true');
-	await expect(auto4k).toHaveAccessibleDescription('Needs Requests approved without waiting');
+	await expect(auto4k).toHaveAccessibleDescription('Needs Movie requests approved without waiting or Show requests approved without waiting');
 	await auto.check();
 	await expect(auto4k).toBeEnabled();
 	await auto4k.check();

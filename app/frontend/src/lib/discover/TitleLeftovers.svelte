@@ -360,7 +360,7 @@
 	.lo-row span, .lo-text { display: grid; gap: 3px; min-width: 0; }
 	.lo-row b, .lo-text b { font: 600 15px/1.2 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.lo-row small, .lo-text small { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); overflow-wrap: anywhere; }
-	.lo-bulk { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 12px; border-radius: 12px; background: var(--surface-2); }
+	.lo-bulk { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 12px; border-radius: var(--r-card); background: var(--surface-2); }
 	.lo-bulk span { display: grid; gap: 3px; min-width: 0; }
 	.lo-bulk b { font: 600 15px/1.2 var(--font-ui); }
 	.lo-bulk small { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
@@ -371,11 +371,11 @@
 	.lo-confirm { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
 	.lo-alone { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 0; border: 0; background: none; color: var(--text-muted); font: 600 13px/1.2 var(--font-ui); cursor: pointer; }
 	.lo-seasons { display: flex; flex-wrap: wrap; gap: 8px; }
-	.lo-seasons button { padding: 8px 14px; border: 0; border-radius: 999px; background: var(--surface-2); color: var(--text); font: 600 14px/1.2 var(--font-ui); cursor: pointer; }
+	.lo-seasons button { padding: 8px 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: 600 14px/1.2 var(--font-ui); cursor: pointer; }
 	.lo-seasons button.on { background: var(--accent); color: var(--on-accent, #fff); }
 	.lo-hint { margin: 14px 0 6px; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.lo-hint.warn { color: var(--warn-text, var(--text)); }
-	.lo-eps label { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-radius: 10px; cursor: pointer; }
+	.lo-eps label { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-radius: var(--r-btn); cursor: pointer; }
 	.lo-eps label.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 	.lo-eps input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
 	.lo-preview { width: 100%; border-collapse: collapse; font: 500 14px/1.3 var(--font-ui); }

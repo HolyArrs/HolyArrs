@@ -19,7 +19,7 @@
 	"frame.nav.history": "Тарих",
 	"frame.nav.status": "Күй",
 	"frame.nav.settings": "Баптаулар",
-	"frame.nav.plugins": "Плагиндер",
+	"frame.nav.plugins": "Қондырмалар",
 	"frame.nav.goTo": "Өту",
 	"frame.nav.active": "{n} белсенді, {percent}%",
 	"frame.nav.decide": "{n} шешім күтуде",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Жүктеушіден тазаланды",
 	"frame.feeds.clearStill": "Әлі тазаланбады",
 	"frame.error.pageGone": "Бұл бет жоқ. Сілтеме ескі не қате терілген болуы мүмкін.",
-	"frame.layout.pluginPages": "Плагин беттері"
+	"frame.layout.pluginPages": "Плагин беттері",
+	"frame.layout.theme": "Тақырып",
+	"frame.layout.allThemes": "Барлық тақырыптар…"
 }

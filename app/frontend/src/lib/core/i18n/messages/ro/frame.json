@@ -19,7 +19,7 @@
 	"frame.nav.history": "Istoric",
 	"frame.nav.status": "Stare",
 	"frame.nav.settings": "Setări",
-	"frame.nav.plugins": "Pluginuri",
+	"frame.nav.plugins": "Suplimente",
 	"frame.nav.goTo": "Mergi la",
 	"frame.nav.active": "{n} active, {percent}%",
 	"frame.nav.decide": "{n} necesită o decizie",
@@ -106,5 +106,7 @@
 	"frame.feeds.cleared": "Șters din Programul de descărcare",
 	"frame.feeds.clearStill": "Încă neșters",
 	"frame.error.pageGone": "Această pagină nu există. Linkul poate fi vechi sau greșit scris.",
-	"frame.layout.pluginPages": "Paginile pluginurilor"
+	"frame.layout.pluginPages": "Paginile pluginurilor",
+	"frame.layout.theme": "Temă",
+	"frame.layout.allThemes": "Toate temele…"
 }

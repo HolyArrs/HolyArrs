@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Pemalam",
 	"settings.mediaServers.pluginPick": "Pilih pemalam",
 	"settings.mediaServers.pluginHint": "Pemalam bercakap dengan pelayannya sendiri, jadi tiada alamat atau kunci untuk ditaip di sini.",
-	"settings.mediaServers.pluginNone": "Belum ada pemalam terpasang yang boleh bertindak sebagai pelayan media. Tambah satu di halaman Pemalam dan benarkan ia bertindak sebagai pelayan media."
+	"settings.mediaServers.pluginNone": "Belum ada pemalam terpasang yang boleh bertindak sebagai pelayan media. Tambah satu di halaman Alat tambah dan benarkan ia bertindak sebagai pelayan media."
 }

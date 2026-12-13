@@ -90,5 +90,5 @@
 	"settings.mediaServers.pluginLabel": "Complemento",
 	"settings.mediaServers.pluginPick": "Escolle un complemento",
 	"settings.mediaServers.pluginHint": "O complemento fala co seu servidor por si mesmo, así que aquí non hai enderezo nin chave que escribir.",
-	"settings.mediaServers.pluginNone": "Ningún dos teus complementos instalados pode actuar aínda como servidor multimedia. Engade un na páxina Complementos e déixao actuar como servidor multimedia."
+	"settings.mediaServers.pluginNone": "Ningún dos complementos instalados pode actuar aínda como servidor multimedia. Engade un na páxina Extensións e déixao actuar como servidor multimedia."
 }

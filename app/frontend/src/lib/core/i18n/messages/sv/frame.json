@@ -23,7 +23,6 @@
 	"frame.nav.goTo": "Gå till",
 	"frame.nav.active": "{n} aktiva, {percent} %",
 	"frame.nav.decide": "{n} behöver ett beslut",
-	"frame.nav.decideOne": "{n} behöver ett beslut",
 	"frame.bell.approved": "Förfrågan godkänd",
 	"frame.bell.turnedDown": "Förfrågan nekad",
 	"frame.bell.ready": "Redo att titta på",
@@ -41,7 +40,6 @@
 	"frame.feeds.updateLabel": "Uppdatera",
 	"frame.shell.closeSidebar": "Stäng sidofältet",
 	"frame.tabs.main": "Huvud",
-	"frame.tabs.quick": "Snabblänkar",
 	"frame.tabs.attention": ", objekt behöver åtgärdas",
 	"frame.sidebar.label": "Sidofält",
 	"frame.sidebar.home": "HolyArrs start",
@@ -106,5 +104,9 @@
 	"frame.feeds.cleared": "Rensad från Nedladdaren",
 	"frame.feeds.clearStill": "Inte rensad än",
 	"frame.error.pageGone": "Sidan finns inte. Länken kan vara gammal eller felskriven.",
-	"frame.layout.pluginPages": "Tilläggssidor"
+	"frame.layout.pluginPages": "Tilläggssidor",
+	"frame.layout.theme": "Tema",
+	"frame.layout.allThemes": "Alla teman…",
+	"frame.tabs.quick": "Snabblänkar",
+	"frame.nav.decideOne": "{n} behöver ett beslut"
 }

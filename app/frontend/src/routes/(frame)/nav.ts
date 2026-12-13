@@ -113,7 +113,7 @@ export function buildNav(input: NavInput): NavSection[] {
 			items: input.allowed('manage') || input.allowed('staff')
 				? [
 						{ href: '/health', label: t('frame.nav.status'), icon: 'shield', need: 'manage_library' },
-						{ href: '/plugins', label: t('frame.nav.plugins'), icon: 'grid', need: 'owner' },
+						{ href: '/add-ons', label: t('frame.nav.plugins'), icon: 'grid', need: 'owner' },
 						{ href: '/settings', label: t('frame.nav.settings'), icon: 'settings', need: 'staff', ...(input.settingsAttention && input.allowed('settings') ? { dot: true } : {}) }
 					]
 				: []
@@ -197,7 +197,7 @@ export function writeSidebarPref(storage: Pick<Storage, 'setItem'> | undefined, 
 
 /** Maps a viewport width onto the three shell layouts. */
 export function shellMode(width: number): ShellMode {
-	return width < 768 ? 'phone' : width < 1024 ? 'tablet' : 'desktop';
+	return width < 768 ? 'phone' : width < 1120 ? 'tablet' : 'desktop';
 }
 
 /** Where the logo goes: Home, which every signed-in person may use (members see their own shelves). */

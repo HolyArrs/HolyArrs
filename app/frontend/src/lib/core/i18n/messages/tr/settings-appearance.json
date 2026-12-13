@@ -67,5 +67,15 @@
 	"settings.appearance.row.hero": "Üst afiş",
 	"settings.appearance.motion": "Hareket",
 	"settings.appearance.motionNote": "Cihazının Hareketi azalt ayarını izler",
-	"settings.appearance.motionReduce": "Azaltılmış"
+	"settings.appearance.motionReduce": "Azaltılmış",
+	"settings.appearance.themeAdmin": "Bu sunucudaki herkes için",
+	"settings.appearance.themeAdminDesc": "Bunu yalnızca sahip ve yöneticiler görür.",
+	"settings.appearance.defaultTheme": "Varsayılan tema",
+	"settings.appearance.defaultThemeDesc": "Biri kendi temasını seçene kadar yeni kişilerin ve giriş sayfalarının gördüğü tema.",
+	"settings.appearance.defaultSaved": "Varsayılan tema kaydedildi",
+	"settings.appearance.customCss": "Özel CSS",
+	"settings.appearance.customCssDesc": "Her sayfa ve herkes için ek stiller. Varsayılan olarak kapalı.",
+	"settings.appearance.customCssWarn": "Sayfalar her güncellemede değişebilir, bu yüzden özel CSS çalışmayı bırakabilir veya bazı şeyleri gizleyebilir. Paylaşılan tema dosyaları asla CSS içermez.",
+	"settings.appearance.cssSave": "CSS'i kaydet",
+	"settings.appearance.cssSaved": "Özel CSS kaydedildi"
 }
