@@ -188,6 +188,33 @@ func sourceName(ctx context.Context, q database.Querier, id int64) string {
 	return name
 }
 
+// releaseNames returns the name of each Release in ids that still exists,
+// in one read.
+func releaseNames(ctx context.Context, q database.Lister, ids []int64) (map[int64]string, error) {
+	out := make(map[int64]string, len(ids))
+	if len(ids) == 0 {
+		return out, nil
+	}
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := q.QueryContext(ctx, "SELECT id, name FROM releases WHERE id IN (SELECT value FROM json_each(?))", string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var name string
+		if err := rows.Scan(&id, &name); err != nil {
+			return nil, err
+		}
+		out[id] = name
+	}
+	return out, rows.Err()
+}
+
 // sourceNames returns the name of each Source in ids that still exists.
 func sourceNames(ctx context.Context, q database.Lister, ids []int64) (map[int64]string, error) {
 	out := make(map[int64]string, len(ids))

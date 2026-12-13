@@ -5,10 +5,10 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"maps"
 	"slices"
 	"time"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -136,9 +136,9 @@ func (s *Searcher) heldUnsettled(ctx context.Context, r *jobs.Run, result map[st
 // stallOnlyHold is a Slot held for a Release only by its stall hold, and when
 // that hold ends.
 type stallOnlyHold struct {
-	slotID int64
-	rel    domain.Release
-	until  time.Time
+	slotID, releaseID int64
+	name              string
+	until             time.Time
 }
 
 // stallOnlyHolds lists the Slots that hold a Release only for its stall hold,
@@ -149,30 +149,29 @@ func (s *Searcher) stallOnlyHolds(ctx context.Context, now time.Time) ([]stallOn
 	if err != nil || len(slots) == 0 {
 		return nil, err
 	}
-	rels := map[int64]domain.Release{}
-	var names []string
+	ids := make([]int64, 0, len(slots))
 	for _, sl := range slots {
-		var rel domain.Release
-		if err := database.Get(ctx, s.Store.Read(), "releases", *sl.HeldReleaseID, &rel); err != nil {
-			continue
-		}
-		rels[sl.ID] = rel
-		names = append(names, rel.Name)
+		ids = append(ids, *sl.HeldReleaseID)
 	}
-	stalls, err := mediafiles.StallStreaks(ctx, s.Store.Read(), names)
+	// One read for every held Release's name: this runs each minute.
+	byID, err := releaseNames(ctx, s.Store.Read(), ids)
+	if err != nil || len(byID) == 0 {
+		return nil, err
+	}
+	stalls, err := mediafiles.StallStreaks(ctx, s.Store.Read(), slices.Collect(maps.Values(byID)))
 	if err != nil || len(stalls) == 0 {
 		return nil, err
 	}
 	var out []stallOnlyHold
 	for _, sl := range slots {
-		rel, ok := rels[sl.ID]
-		st, stalled := stalls[rel.Name]
+		name, ok := byID[*sl.HeldReleaseID]
+		st, stalled := stalls[name]
 		until := st.Until()
 		// The stored wait may have lost a little precision, hence the minute.
 		if !ok || !stalled || !now.Before(until) || until.Add(time.Minute).Before(*sl.NextTryAt) {
 			continue
 		}
-		out = append(out, stallOnlyHold{slotID: sl.ID, rel: rel, until: until})
+		out = append(out, stallOnlyHold{slotID: sl.ID, releaseID: *sl.HeldReleaseID, name: name, until: until})
 	}
 	return out, nil
 }
@@ -186,7 +185,7 @@ func (s *Searcher) freeStallHeld(ctx context.Context, by domain.Actor, now time.
 	}
 	for _, h := range holds {
 		if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-			return unholdTx(tx, h.rel.ID, stallKeptReason(h.rel.Name, h.until), by, h.slotID)
+			return unholdTx(tx, h.releaseID, stallKeptReason(h.name, h.until), by, h.slotID)
 		}); err != nil {
 			return err
 		}
