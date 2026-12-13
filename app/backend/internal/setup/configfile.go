@@ -75,7 +75,8 @@ type setting struct {
 	// whole: a save replaces everything, so the saved values are read first
 	// and the file's are laid over them.
 	whole bool
-	in    any // checked for unknown keys; nil: not checked here
+	in    any    // checked for unknown keys; nil: not checked here
+	get   string // where the saved values are read, when not at path
 }
 
 // settingsList is in the order it is applied; metadata goes first, as later
@@ -110,8 +111,15 @@ var settingsList = []setting{
 	{name: "trakt-token"},
 	{name: "simkl-key"},
 	{name: "mdblist-key"},
-	{name: "backups", path: "/api/v1/backups/settings"},
+	{name: "backups", path: "/api/v1/backups/settings", get: "/api/v1/backups"},
 	{name: "sign-in", path: "/api/v1/auth/settings"},
+}
+
+func (s setting) readAddress() string {
+	if s.get != "" {
+		return s.get
+	}
+	return s.address()
 }
 
 func (s setting) address() string {
@@ -309,6 +317,23 @@ func (c *ConfigFile) lookUp(where, item string, m map[string]any) error {
 		}
 	}
 	return nil
+}
+
+// Summary counts what the file holds, for check-config.
+func (c *ConfigFile) Summary() string {
+	var parts []string
+	for _, s := range sections {
+		if n := len(c.lists[s.name]); n > 0 {
+			parts = append(parts, fmt.Sprintf("%d %s", n, s.name))
+		}
+	}
+	if n := len(c.settings); n > 0 {
+		parts = append(parts, fmt.Sprintf("%d settings blocks", n))
+	}
+	if len(parts) == 0 {
+		return "nothing to apply"
+	}
+	return strings.Join(parts, ", ")
 }
 
 func (c *ConfigFile) hide(v string) {

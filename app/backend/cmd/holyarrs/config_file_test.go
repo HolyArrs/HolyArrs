@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"context"
 	"encoding/json"
+	"fmt"
 	"io"
 	"log"
 	"net"
@@ -71,8 +72,14 @@ func startWithConfig(t *testing.T, dir string, use func(get func(string) string)
 		t.Fatalf("the app did not start: %s", out.String())
 	}
 	key := os.Getenv("TEST_API_KEY")
+	// "PUT /path {json}" sends a change; a bare path reads.
 	use(func(path string) string {
-		req, _ := http.NewRequest("GET", "http://"+addr+path, nil)
+		method, body := "GET", ""
+		if m, rest, ok := strings.Cut(path, " "); ok {
+			method, path, body = m, rest, ""
+			path, body, _ = strings.Cut(path, " ")
+		}
+		req, _ := http.NewRequest(method, "http://"+addr+path, strings.NewReader(body))
 		req.Header.Set(accounts.APIKeyHeader, key)
 		resp, err := http.DefaultClient.Do(req)
 		if err != nil {
@@ -81,7 +88,7 @@ func startWithConfig(t *testing.T, dir string, use func(get func(string) string)
 		defer resp.Body.Close()
 		b, _ := io.ReadAll(resp.Body)
 		if resp.StatusCode != 200 {
-			t.Fatalf("GET %s: %d %s", path, resp.StatusCode, b)
+			t.Fatalf("%s %s: %d %s", method, path, resp.StatusCode, b)
 		}
 		return string(b)
 	})
@@ -177,9 +184,17 @@ settings:
 	write(3)
 	second := startWithConfig(t, dir, check("3"))
 	logs.WriteString(second)
-	// Entries with a secret are saved every time, as a saved one can't be read back.
-	if !strings.Contains(second, "0 added, 3 changed, 1 already right, 0 failed") {
+	// Only the download app's priority changed; the entries with a secret
+	// that did not change are left alone.
+	if !strings.Contains(second, "0 added, 1 changed, 3 already right, 0 failed") {
 		t.Errorf("second start: %s", second)
+	}
+	// A new password in the variable is saved on the next start.
+	t.Setenv("TEST_QBIT_PASSWORD", password+"-new")
+	third := startWithConfig(t, dir, check("3"))
+	logs.WriteString(third)
+	if !strings.Contains(third, "0 added, 1 changed, 3 already right, 0 failed") || !strings.Contains(third, `saved downloaders "qbit"`) {
+		t.Errorf("third start: %s", third)
 	}
 	for _, secret := range []string{password, sourceKey, "zzq91", k} {
 		if strings.Contains(logs.String(), secret) {
@@ -308,8 +323,16 @@ settings:
 	file := envSetupFile(t, body)
 	t.Setenv(setupmod.EnvConfigFile, file)
 	dir := t.TempDir()
-	for _, n := range []string{"first", "second"} {
-		got := startWithConfig(t, dir, func(func(string) string) {})
+	for _, n := range []string{"first", "second", "third"} {
+		got := startWithConfig(t, dir, func(do func(string) string) {
+			if n == "second" {
+				// A change made in the app to what the file names.
+				do(`PUT /api/v1/settings/shows {"keep_specials": false}`)
+				var list map[string][]map[string]any
+				_ = json.Unmarshal([]byte(do("/api/v1/media-servers")), &list)
+				do(fmt.Sprintf(`PUT /api/v1/media-servers/%v {"name": "den", "kind": "jellyfin", "url": "http://127.0.0.1:1", "allow_local_network": true, "on_import": false}`, list["media_servers"][0]["id"]))
+			}
+		})
 		for _, line := range strings.Split(got, "\n") {
 			if strings.Contains(line, "config file:") {
 				t.Log(n, ": ", line)
@@ -318,8 +341,27 @@ settings:
 		if n == "second" && strings.Contains(got, `saved downloaders "tm"`) {
 			t.Error("a download app with nothing new was saved again")
 		}
+		if n == "second" && (!strings.Contains(got, " 0 changed") || strings.Contains(got, "settings.backups saved")) {
+			t.Error("a second start with the same file changed something")
+		}
+		// The third start puts back what was changed in the app, and only that.
+		if n == "third" && (!strings.Contains(got, "0 added, 1 changed, 6 already right") || !strings.Contains(got, `saved media_servers "den"`) || !strings.Contains(got, "settings.shows saved")) {
+			t.Error("the third start did not put back the app's changes")
+		}
 		if !strings.Contains(got, " 0 failed") {
 			t.Errorf("%s start had failures", n)
 		}
+	}
+}
+
+func TestCheckConfigCommand(t *testing.T) {
+	var out, errOut bytes.Buffer
+	good := envSetupFile(t, "version: 1\nsources:\n  - name: s\n    format: torznab\n    url: http://x/api\n")
+	if code := checkConfigCmd([]string{"-file", good}, &out, &errOut); code != 0 || !strings.Contains(out.String(), "1 sources") {
+		t.Fatalf("good file: %d %s %s", code, out.String(), errOut.String())
+	}
+	bad := envSetupFile(t, "version: 1\nsources:\n  - name: s\n    api_key: {from_env: TEST_NOT_SET_EITHER}\n")
+	if code := checkConfigCmd([]string{"-file", bad}, &out, &errOut); code != 1 || !strings.Contains(errOut.String(), "is not set") {
+		t.Fatalf("bad file: %d %s", code, errOut.String())
 	}
 }

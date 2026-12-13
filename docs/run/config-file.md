@@ -104,13 +104,22 @@ A new Pick rules entry needs a complete `body`. Make the rules in the app, then 
 - A field you leave out keeps its saved value.
 - A change made in the app to something the file names is undone at the next start.
 - A renamed entry is a new one. Remove the old one in the app.
-- Entries with a key or password are saved at every start, as a saved one cannot be read back to compare. History shows each save.
+- What did not change is left alone, so a restart adds nothing to History. A new key or password in the file is saved at the next start.
+- A key or password changed only in the app stays, as a saved one cannot be read back to compare. Change it in the file too.
 - A file that cannot be read, has a key HolyArrs does not know or names a missing secret stops the start. The page says why.
 - An entry HolyArrs refuses, such as a folder that does not exist, is logged and the rest still apply.
 - When everything applied, the first-run wizard counts as done. Add `finish_setup: false` to keep it.
 - Safe mode does not apply the file.
 
 People, their roles and your Library titles are not set up from the file. Use [a backup](backups.md) to move those.
+
+## Check a file before a restart
+
+```sh
+docker exec holyarrs /holyarrs check-config -file /config-file/holyarrs.yaml
+```
+
+It reads the file and the keys and passwords it names, then says what it found or what is wrong. It changes nothing. It does not ask HolyArrs whether a folder exists or an app answers; the next start does that.
 
 ## Related
 

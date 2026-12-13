@@ -3,6 +3,8 @@ package setup
 import (
 	"bytes"
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -25,14 +27,24 @@ type ConfigResult struct{ Added, Changed, Unchanged, Failed int }
 type applier struct {
 	file *ConfigFile
 	api  http.Handler
+	mem  Memory
 	res  ConfigResult
+}
+
+// Memory keeps, per entry with a secret, a fingerprint of what the file last
+// sent. A saved secret can't be read back, so this is how a start tells that
+// nothing changed. Keep it sealed: a fingerprint of a short password can be
+// guessed offline.
+type Memory interface {
+	Fingerprint(ctx context.Context, key string) string
+	SetFingerprint(ctx context.Context, key, value string)
 }
 
 // Apply adds what the file has and HolyArrs lacks, and changes what differs.
 // It never removes anything. A part that fails is logged and the rest still
 // apply. api must serve the app's routes with the owner on ctx.
-func (c *ConfigFile) Apply(ctx context.Context, api http.Handler) ConfigResult {
-	a := &applier{file: c, api: api}
+func (c *ConfigFile) Apply(ctx context.Context, api http.Handler, mem Memory) ConfigResult {
+	a := &applier{file: c, api: api, mem: mem}
 	for _, s := range settingsList {
 		// Asks and title defaults point at folders and Pick rules.
 		if s.name == "metadata" {
@@ -74,10 +86,11 @@ func (a *applier) setting(ctx context.Context, s setting) {
 		return
 	}
 	send := resolved.(map[string]any)
+	var cur map[string]any
+	read := a.call(ctx, http.MethodGet, s.readAddress(), nil, &cur) == nil
 	if s.whole {
-		cur := map[string]any{}
-		if err := a.call(ctx, http.MethodGet, s.address(), nil, &cur); err != nil {
-			a.fail(what, err)
+		if !read {
+			a.fail(what, errors.New("the saved values could not be read"))
 			return
 		}
 		merged := kept(cur, nil)
@@ -86,9 +99,17 @@ func (a *applier) setting(ctx context.Context, s setting) {
 		}
 		send = merged
 	}
+	key, sum := "settings/"+s.name, fingerprint(send)
+	if read && (covers(cur, jsonCopy(send)) || a.mem != nil && a.mem.Fingerprint(ctx, key) == sum+":"+fingerprint(cur)) {
+		return
+	}
 	if err := a.call(ctx, http.MethodPut, s.address(), send, nil); err != nil {
 		a.fail(what, err)
 		return
+	}
+	var after map[string]any
+	if a.mem != nil && read && a.call(ctx, http.MethodGet, s.readAddress(), nil, &after) == nil {
+		a.mem.SetFingerprint(ctx, key, sum+":"+fingerprint(after))
 	}
 	log.Printf("config file: %s saved", what)
 }
@@ -109,7 +130,26 @@ func (a *applier) item(ctx context.Context, s section, what string, item map[str
 		return err
 	}
 	want := resolved.(map[string]any)
-	cur, err := a.find(ctx, s.path, s.list, s.match, want[s.match].(string))
+	name := want[s.match].(string)
+	shape := s.in
+	if s.edit != nil {
+		shape = s.edit
+	}
+	fields := jsonKeys(shape)
+	// What the file sent, and the entry as it read right after: when both
+	// still hold, nobody changed it since, even where HolyArrs stores a value
+	// in its own way or keeps a secret it never gives back.
+	memKey, sum := s.name+"/"+name, fingerprint(want)
+	seen := func(cur map[string]any) string { return idText(cur) + ":" + sum + ":" + fingerprint(kept(cur, fields)) }
+	remember := func() {
+		if a.mem == nil {
+			return
+		}
+		if cur, err := a.find(ctx, s.path, s.list, s.match, name); err == nil && cur != nil {
+			a.mem.SetFingerprint(ctx, memKey, seen(cur))
+		}
+	}
+	cur, err := a.find(ctx, s.path, s.list, s.match, name)
 	if err != nil {
 		return err
 	}
@@ -117,15 +157,11 @@ func (a *applier) item(ctx context.Context, s section, what string, item map[str
 		if err := a.call(ctx, http.MethodPost, s.path, want, nil); err != nil {
 			return err
 		}
+		remember()
 		a.res.Added++
 		log.Printf("config file: added %s", a.file.Redact(what))
 		return nil
 	}
-	shape := s.in
-	if s.edit != nil {
-		shape = s.edit
-	}
-	fields := jsonKeys(shape)
 	have := kept(cur, fields)
 	send := map[string]any{}
 	// A change that takes only some fields keeps the others by itself.
@@ -134,23 +170,24 @@ func (a *applier) item(ctx context.Context, s section, what string, item map[str
 			send[k] = v
 		}
 	}
-	same := !hasSecret
+	covered := !hasSecret
 	for k, v := range want {
 		if !fields[k] {
 			continue // set when added only, such as a folder's path
 		}
 		send[k] = v
 		if !contains(have[k], v) {
-			same = false
+			covered = false
 		}
 	}
-	if same {
+	if covered || a.mem != nil && a.mem.Fingerprint(ctx, memKey) == seen(cur) {
 		a.res.Unchanged++
 		return nil
 	}
 	if err := a.call(ctx, http.MethodPut, s.path+"/"+idText(cur), send, nil); err != nil {
 		return err
 	}
+	remember()
 	a.res.Changed++
 	log.Printf("config file: saved %s", a.file.Redact(what))
 	return nil
@@ -269,6 +306,13 @@ func (a *applier) call(ctx context.Context, method, path string, body, out any) 
 	return nil
 }
 
+// fingerprint sums an entry as the file sends it.
+func fingerprint(v any) string {
+	b, _ := json.Marshal(v)
+	h := sha256.Sum256(b)
+	return hex.EncodeToString(h[:])
+}
+
 // kept is the part of a saved item that can be sent back: the fields a save
 // takes (all when fields is nil), without empty ones and hidden secrets.
 func kept(cur map[string]any, fields map[string]bool) map[string]any {
@@ -294,16 +338,14 @@ func jsonKeys(shape any) map[string]bool {
 }
 
 // contains reports whether have already says everything want does.
-func contains(have, want any) bool {
-	b, err := json.Marshal(want)
-	if err != nil {
-		return false
-	}
-	var w any
-	if json.Unmarshal(b, &w) != nil {
-		return false
-	}
-	return covers(have, w)
+func contains(have, want any) bool { return covers(have, jsonCopy(want)) }
+
+// jsonCopy is v as JSON reads it back, so numbers compare as the answers'.
+func jsonCopy(v any) any {
+	b, _ := json.Marshal(v)
+	var out any
+	_ = json.Unmarshal(b, &out)
+	return out
 }
 
 func covers(have, want any) bool {
