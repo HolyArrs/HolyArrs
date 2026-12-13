@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "ยังไม่มีอะไรให้ตรวจ เพราะยังไม่ได้เพิ่มแหล่งที่มาหรือตัวดาวน์โหลด",
 	"health.sections.of": "จาก",
 	"health.sections.pctUsed": "ใช้ไป {pct}%",
+	"health.sections.fullOn": "จะเต็มราว {date} ตามอัตรานี้",
 	"health.sections.readNote": "อ่านบันทึก",
 	"health.support.heading": "HolyArrs สร้างโดยคนคนเดียว อย่างเปิดเผย",
 	"health.support.p1": "สวัสดีครับ ผม Luis ผมเริ่มทำ HolyArrs เพราะเบื่อที่ต้องรันหกแอปเพื่องานเดียว ตอนนี้มันเป็นแอปเดียวที่ค้นหา ดาวน์โหลด ใส่ซับ และจัดเก็บซีรีส์และหนังของคุณ และฟรีสำหรับทุกคนที่ใช้งาน",

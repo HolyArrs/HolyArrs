@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dias",
 	"settings.health.lowSpace": "Avisar quando o espaço livre for menor que (MB)",
 	"settings.health.lowSpaceHint": "Por disco de pasta da Biblioteca",
+	"settings.health.fullDays": "Avisar quando um disco for ficar cheio em (dias)",
+	"settings.health.fullDaysHint": "No ritmo dos últimos 30 dias. 0 desativa",
 	"settings.health.minutes": "Verificar a cada (minutos)",
 	"settings.health.guard": "Alertar após esta quantidade de execuções seguidas",
 	"settings.health.guardHint": "Evita alertas por falhas isoladas",

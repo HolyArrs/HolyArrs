@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Oraindik ez dago egiaztatzekorik: ez da iturririk edo deskarga-kudeatzailerik gehitu.",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "% {pct} erabilita",
+	"health.sections.fullOn": "Erritmo honetan {date} inguruan beteko da",
 	"health.sections.readNote": "Irakurri oharra",
 	"health.support.heading": "HolyArrs pertsona bakar batek egiten du, agerian.",
 	"health.support.p1": "Kaixo, Luis naiz. HolyArrs hasi nuen lan bakarra egiteko sei aplikazio erabiltzeaz nekatuta nengoelako. Orain aplikazio bakarra da: zure telesailak eta filmak aurkitu, deskargatu, azpititulatu eta antolatzen ditu, eta doakoa da erabiltzen duen ororentzat.",

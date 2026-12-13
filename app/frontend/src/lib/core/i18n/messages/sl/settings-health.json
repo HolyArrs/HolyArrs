@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dni",
 	"settings.health.lowSpace": "Opozori, ko je prostora manj kot (MB)",
 	"settings.health.lowSpaceHint": "Za disk vsake mape knjižnice",
+	"settings.health.fullDays": "Opozori, ko bo disk poln v (dneh)",
+	"settings.health.fullDaysHint": "Po tempu zadnjih 30 dni. 0 izklopi",
 	"settings.health.minutes": "Preveri vsakih (minut)",
 	"settings.health.guard": "Opozori po toliko zaporednih zagonih",
 	"settings.health.guardHint": "Prepreči opozorila ob enkratnih motnjah",

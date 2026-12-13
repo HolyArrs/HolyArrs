@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "impilo ukuguquguquka",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Xwayisa uma isikhala esikhululekile singaphansi kwa",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "isikhala esikhululekile siphansi idiski MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Xwayisa uma idiski izogcwala phakathi",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "idiski igcwele usuku izinsuku isibikezelo",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Hlola i-HolyArrs entsha",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "isibuyekezo hlola nsuku zonke izinsuku",
 	"settings.index.health.hs-upd.release-feed.label": "Okuphakelwayo kokukhishwa",

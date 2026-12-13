@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "имињата на изданијата не покажуваат звук на {language}; прегледаните медиуми одлучуваат при увоз",
 	"server.mediafiles.the-name-has-no-audio-which": "името нема звук на {language}, кој оваа Верзија го бара",
 	"server.downloads.left-in-to-keep-seeding-remove": "Оставено во {name} за да продолжи сидувањето (Отстрани заглавени и мртви торенти е исклучено)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "двоен или повеќекратен звук без наведен јазик; не е потврден посакуван јазик"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Дискот со {name} се полни. Денови до полнење со ова темпо: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

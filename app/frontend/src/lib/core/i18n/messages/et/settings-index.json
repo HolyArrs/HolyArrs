@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "seisukord vilkumine",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Hoiata, kui vaba ruumi on alla",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "vaba ruum vähe ketas MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Hoiata, kui ketas saab täis",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ketas täis kuupäev päevad prognoos",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Otsi uuemat HolyArrsi",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "uuenduse kontroll iga päev päevad",
 	"settings.index.health.hs-upd.release-feed.label": "Väljalaskevoog",

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "روغتیا بدلون",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "خبرداری ورکړه کله چې خالي ځای کم وي له",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "خالي ځای کم ډیسک MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "کله چې ډیسک په دې موده کې ډکېږي خبرداری ورکړه",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ډیسک ډک نېټه ورځې اټکل",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "د نوي HolyArrs لپاره وګوره",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "تازه کول کتنه ورځنی هره ورځ ورځې",
 	"settings.index.health.hs-upd.release-feed.label": "د خپرونو فیډ",

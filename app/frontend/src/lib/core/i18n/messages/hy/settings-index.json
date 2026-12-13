@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "առողջություն տատանում",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Զգուշացնել, երբ ազատ տարածքը պակաս է",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ազատ տարածք քիչ սկավառակ MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Զգուշացնել, երբ սկավառակը լցվի այս ժամկետում",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "սկավառակ լիքը ամսաթիվ օր կանխատեսում",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Ստուգել HolyArrs-ի ավելի նոր տարբերակ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "թարմացում ստուգել ամենօրյա ամեն օր",
 	"settings.index.health.hs-upd.release-feed.label": "Թողարկումների լրահոս",

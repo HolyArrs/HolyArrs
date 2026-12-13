@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "afya kubadilika",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Onya nafasi huru ikiwa chini ya",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "nafasi huru chini diski MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Onya diski itakapojaa ndani ya",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "diski imejaa tarehe siku utabiri",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Angalia HolyArrs mpya zaidi",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "sasisho angalia kila siku siku",
 	"settings.index.health.hs-upd.release-feed.label": "Mlisho wa matoleo",

@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "hindi ipinapakita ng mga pangalan ng release ang {language} audio; ang sinuring media ang magpapasya sa pag-import",
 	"server.mediafiles.the-name-has-no-audio-which": "walang {language} audio ang pangalan, na kailangan ng Bersyong ito",
 	"server.downloads.left-in-to-keep-seeding-remove": "Iniwan sa {name} para patuloy na mag-seed (Naka-off ang Alisin ang mga stalled at patay na torrent)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dual o multi audio na walang nakasaad na wika; walang nakumpirmang gustong wika"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Napupuno na ang disk na may {name}. Mga araw bago mapuno sa bilis na ito: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

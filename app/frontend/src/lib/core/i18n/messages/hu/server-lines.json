@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "a kiadásnevek nem mutatnak hangot ezen a nyelven: {language}; importáláskor a vizsgált média dönt",
 	"server.mediafiles.the-name-has-no-audio-which": "a névben nincs hang ezen a nyelven: {language}, pedig ez a Változat igényli",
 	"server.downloads.left-in-to-keep-seeding-remove": "A(z) {name} kliensben maradt a további seedeléshez (Az Elakadt és halott torrentek eltávolítása ki van kapcsolva)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "kettős vagy több hangsáv megnevezett nyelv nélkül; egyik kívánt nyelv sem igazolt"
+=======
+	"server.health.the-disk-holding-is-filling-up": "A(z) {name} mappát tartalmazó lemez telik. Napok a megtelésig ezzel az ütemmel: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

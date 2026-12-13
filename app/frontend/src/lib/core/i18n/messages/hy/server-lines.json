@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "թողարկումների անունները {language} ձայն ցույց չեն տալիս. ներմուծելիս որոշում է ստուգված մեդիան",
 	"server.mediafiles.the-name-has-no-audio-which": "անվանման մեջ չկա {language} ձայն, որն անհրաժեշտ է այս Տարբերակին",
 	"server.downloads.left-in-to-keep-seeding-remove": "Թողնվել է {name}-ում՝ բաշխումը շարունակելու համար (Կանգնած և մեռած թորենթների հեռացումն անջատված է)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "կրկնակի կամ բազմակի ձայն՝ առանց լեզվի նշման. ցանկալի լեզու չի հաստատվել"
+=======
+	"server.health.the-disk-holding-is-filling-up": "{name} պարունակող սկավառակը լցվում է։ Այս տեմպով լցվելուն մնացած օրերը՝ {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

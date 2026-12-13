@@ -20,6 +20,8 @@
 	"settings.health.days": "{n}일",
 	"settings.health.lowSpace": "여유 공간이 이 값 미만이면 경고 (MB)",
 	"settings.health.lowSpaceHint": "라이브러리 폴더 디스크별",
+	"settings.health.fullDays": "디스크가 이 기간 안에 가득 차면 경고 (일)",
+	"settings.health.fullDaysHint": "최근 30일의 속도 기준입니다. 0이면 끕니다",
 	"settings.health.minutes": "점검 주기 (분)",
 	"settings.health.guard": "연속 이 횟수만큼 실패하면 알림",
 	"settings.health.guardHint": "일시적인 오류로 알림이 가는 것을 막습니다",

@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} दिवस",
 	"settings.health.lowSpace": "मोकळी जागा यापेक्षा कमी असल्यास इशारा द्या (MB)",
 	"settings.health.lowSpaceHint": "प्रत्येक लायब्ररी फोल्डरच्या डिस्कसाठी",
+	"settings.health.fullDays": "डिस्क इतक्या काळात भरणार असल्यास इशारा द्या (दिवस)",
+	"settings.health.fullDaysHint": "गेल्या 30 दिवसांच्या वेगानुसार. 0 ने बंद होते",
 	"settings.health.minutes": "दर इतक्या वेळाने तपासा (मिनिटे)",
 	"settings.health.guard": "सलग इतक्या वेळा झाल्यावर सूचना द्या",
 	"settings.health.guardHint": "एकदाच आलेल्या अडचणींवर सूचना येणे थांबवते",

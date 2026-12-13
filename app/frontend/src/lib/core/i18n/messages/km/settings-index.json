@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "សុខភាព flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ព្រមានពេលទំហំទំនេរតិចជាង",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ទំហំទំនេរ ទាប ថាស MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ព្រមាននៅពេលថាសនឹងពេញក្នុងរយៈពេល",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ថាស ពេញ កាលបរិច្ឆេទ ថ្ងៃ ការព្យាករ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "ពិនិត្យរក HolyArrs ថ្មីជាង",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "បច្ចុប្បន្នភាព ពិនិត្យ ប្រចាំថ្ងៃ រៀងរាល់ ថ្ងៃ",
 	"settings.index.health.hs-upd.release-feed.label": "Feed ការចេញផ្សាយ",

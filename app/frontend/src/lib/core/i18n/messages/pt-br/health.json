@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Nada para verificar ainda: nenhuma fonte ou gerenciador de downloads foi adicionado.",
 	"health.sections.of": "de",
 	"health.sections.pctUsed": "{pct}% usado",
+	"health.sections.fullOn": "Cheio por volta de {date} neste ritmo",
 	"health.sections.readNote": "Ler a nota",
 	"health.support.heading": "O HolyArrs é feito por uma pessoa, de forma aberta.",
 	"health.support.p1": "Oi, eu sou o Luis. Comecei o HolyArrs porque cansei de rodar seis apps para fazer um trabalho só. Agora é um app só que encontra, baixa, legenda e organiza suas séries e filmes, e é grátis para todo mundo que usa.",

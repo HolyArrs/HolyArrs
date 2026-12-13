@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "nama keluaran tidak menunjukkan audio {language}; media yang disemak menentukan semasa import",
 	"server.mediafiles.the-name-has-no-audio-which": "nama tiada audio {language}, yang diperlukan oleh Versi ini",
 	"server.downloads.left-in-to-keep-seeding-remove": "Dibiarkan dalam {name} untuk terus seeding (Buang torrent tersekat dan mati dimatikan)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dwi atau berbilang tanpa bahasa dinamakan; tiada bahasa yang dikehendaki disahkan"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Cakera yang menyimpan {name} semakin penuh. Hari sebelum penuh pada kadar ini: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

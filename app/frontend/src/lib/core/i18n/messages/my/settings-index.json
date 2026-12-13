@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "ကျန်းမာရေး flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "လွတ်နေရာ ဤထက်နည်းလျှင် သတိပေးရန်",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "လွတ်နေရာ နည်း disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ဒစ်ခ် ဤကာလအတွင်း ပြည့်မည်ဆိုလျှင် သတိပေးပါ",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ဒစ်ခ် ပြည့် ရက်စွဲ ရက် ခန့်မှန်း",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "HolyArrs ဗားရှင်းအသစ် စစ်ရန်",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "အပ်ဒိတ် စစ် နေ့စဉ် ရက်တိုင်း",
 	"settings.index.health.hs-upd.release-feed.label": "Release feed",

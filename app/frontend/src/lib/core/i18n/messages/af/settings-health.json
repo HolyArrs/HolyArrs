@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dae",
 	"settings.health.lowSpace": "Waarsku wanneer vrye spasie onder is (MB)",
 	"settings.health.lowSpaceHint": "Per Biblioteekvouer-skyf",
+	"settings.health.fullDays": "Waarsku wanneer 'n skyf vol sal wees binne (dae)",
+	"settings.health.fullDaysHint": "Teen die tempo van die laaste 30 dae. 0 skakel dit af",
 	"settings.health.minutes": "Kontroleer elke (minute)",
 	"settings.health.guard": "Waarsku ná soveel lopies agtereenvolgens",
 	"settings.health.guardHint": "Keer dat eenmalige haperings waarskuwings stuur",

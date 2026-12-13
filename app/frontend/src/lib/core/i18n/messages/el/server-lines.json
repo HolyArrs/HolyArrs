@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "τα ονόματα κυκλοφορίας δεν δείχνουν ήχο σε {language}· τα ελεγμένα μέσα αποφασίζουν κατά την εισαγωγή",
 	"server.mediafiles.the-name-has-no-audio-which": "το όνομα δεν έχει ήχο σε {language}, που χρειάζεται αυτή η παραλλαγή",
 	"server.downloads.left-in-to-keep-seeding-remove": "Παραμένει στο {name} για να συνεχίσει το seeding (Η Αφαίρεση κολλημένων και νεκρών torrent είναι ανενεργή)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "διπλός ή πολλαπλός ήχος χωρίς δηλωμένη γλώσσα· δεν επιβεβαιώνεται καμία επιθυμητή γλώσσα"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Ο δίσκος με το {name} γεμίζει. Ημέρες μέχρι να γεμίσει με αυτόν τον ρυθμό: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

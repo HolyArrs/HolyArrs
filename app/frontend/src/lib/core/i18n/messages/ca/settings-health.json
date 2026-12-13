@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dies",
 	"settings.health.lowSpace": "Avisa quan l'espai lliure sigui inferior a (MB)",
 	"settings.health.lowSpaceHint": "Per disc de cada carpeta de la Biblioteca",
+	"settings.health.fullDays": "Avisa quan un disc s'hagi d'omplir en (dies)",
+	"settings.health.fullDaysHint": "Al ritme dels darrers 30 dies. 0 ho desactiva",
 	"settings.health.minutes": "Comprova cada (minuts)",
 	"settings.health.guard": "Avisa després d'aquestes execucions seguides",
 	"settings.health.guardHint": "Evita que un error puntual generi un avís",

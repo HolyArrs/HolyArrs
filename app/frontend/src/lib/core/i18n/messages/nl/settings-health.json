@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dagen",
 	"settings.health.lowSpace": "Waarschuwen bij minder vrije ruimte dan (MB)",
 	"settings.health.lowSpaceHint": "Per schijf van een Bibliotheekmap",
+	"settings.health.fullDays": "Waarschuwen als een schijf vol raakt binnen (dagen)",
+	"settings.health.fullDaysHint": "Op het tempo van de laatste 30 dagen. 0 zet het uit",
 	"settings.health.minutes": "Controleren elke (minuten)",
 	"settings.health.guard": "Melden na zoveel runs op rij",
 	"settings.health.guardHint": "Voorkomt meldingen bij een eenmalige storing",

@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "ឈ្មោះ Release មិនបង្ហាញសំឡេង {language}; មេឌៀដែលបានពិនិត្យសម្រេចពេលនាំចូល",
 	"server.mediafiles.the-name-has-no-audio-which": "ឈ្មោះគ្មានសំឡេង {language} ដែល Version នេះត្រូវការ",
 	"server.downloads.left-in-to-keep-seeding-remove": "ទុកក្នុង {name} ដើម្បីបន្ត seed (ដកតូរ៉េនដែលជាប់គាំង និងស្លាប់ ត្រូវបានបិទ)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "សំឡេងពីរ ឬច្រើនដោយគ្មានឈ្មោះភាសា; មិនមានភាសាដែលចង់បានត្រូវបានបញ្ជាក់"
+=======
+	"server.health.the-disk-holding-is-filling-up": "ថាសដែលផ្ទុក {name} ជិតពេញហើយ។ ចំនួនថ្ងៃរហូតដល់ពេញតាមល្បឿននេះ៖ {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

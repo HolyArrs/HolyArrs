@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ദിവസം",
 	"settings.health.lowSpace": "സ്ഥലം ഇതിലും കുറവാകുമ്പോൾ മുന്നറിയിപ്പ് (MB)",
 	"settings.health.lowSpaceHint": "ഓരോ ലൈബ്രറി ഫോൾഡർ ഡിസ്കിനും",
+	"settings.health.fullDays": "ഡിസ്ക് ഇത്ര സമയത്തിനുള്ളിൽ നിറയുമെങ്കിൽ മുന്നറിയിപ്പ് നൽകുക (ദിവസം)",
+	"settings.health.fullDaysHint": "കഴിഞ്ഞ 30 ദിവസത്തെ വേഗം അനുസരിച്ച്. 0 ഇത് ഓഫാക്കും",
 	"settings.health.minutes": "പരിശോധിക്കുക, ഓരോ (മിനിറ്റ്)",
 	"settings.health.guard": "തുടർച്ചയായി ഇത്രയും തവണക്ക് ശേഷം അലേർട്ട്",
 	"settings.health.guardHint": "ഒറ്റത്തവണ പിഴവുകൾ അലേർട്ട് ആകുന്നത് തടയുന്നു",

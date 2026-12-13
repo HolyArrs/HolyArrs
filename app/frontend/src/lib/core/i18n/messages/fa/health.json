@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "هنوز چیزی برای بررسی نیست: منبع یا دانلودری اضافه نشده.",
 	"health.sections.of": "از",
 	"health.sections.pctUsed": "{pct}% استفاده شده",
+	"health.sections.fullOn": "با این روند حدود {date} پر می‌شود",
 	"health.sections.readNote": "خواندن یادداشت",
 	"health.support.heading": "HolyArrs را یک نفر، به‌صورت باز، می‌سازد.",
 	"health.support.p1": "سلام، من Luis هستم. HolyArrs را شروع کردم چون از اجرای شش برنامه برای یک کار خسته شده بودم. حالا یک برنامه است که سریال‌ها و فیلم‌هایتان را پیدا، دانلود، زیرنویس‌دار و مرتب می‌کند، و برای هر کسی که اجرایش کند رایگان است.",

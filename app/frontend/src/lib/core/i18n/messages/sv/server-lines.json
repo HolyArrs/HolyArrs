@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "releasenamn visar inte ljud på {language}; den granskade median avgör vid import",
 	"server.mediafiles.the-name-has-no-audio-which": "namnet har inget ljud på {language}, som den här versionen behöver",
 	"server.downloads.left-in-to-keep-seeding-remove": "Lämnad i {name} för att fortsätta seeda (Ta bort fastnade och döda torrenter är av)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dubbel- eller multiljud utan angivet språk; inget önskat språk bekräftat"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Disken med {name} håller på att fyllas. Dagar tills den är full i den här takten: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

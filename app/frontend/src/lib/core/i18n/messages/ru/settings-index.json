@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "исправность мерцание",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Предупреждать, когда свободно меньше",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "мало места диск МБ",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Предупреждать, когда диск заполнится в течение",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "диск заполнен дата дни прогноз",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Проверять, нет ли новой версии HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "обновление проверка ежедневно каждые дни",
 	"settings.index.health.hs-upd.release-feed.label": "Лента релизов",

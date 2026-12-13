@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "état de santé instabilité",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Prévenir quand l'espace libre est sous",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "espace libre bas disque Mo",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Avertir quand un disque sera plein d'ici",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disque plein date jours prévision",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Chercher une version plus récente de HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "mise à jour vérification quotidienne tous les jours",
 	"settings.index.health.hs-upd.release-feed.label": "Flux des versions",

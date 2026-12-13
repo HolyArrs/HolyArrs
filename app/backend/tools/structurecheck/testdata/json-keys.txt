@@ -852,8 +852,10 @@ from_trusted
 from_version
 from_watchlist
 fullSeason
+full_on
 full_season
 full_update
+full_warn_days
 funnel
 funnel_error
 funnel_wanted

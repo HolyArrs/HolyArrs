@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "健康 抖动 health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "可用空间低于此值时警告",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "可用空间 磁盘 不足 MB free space low disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "磁盘将在此天数内写满时发出警告",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "磁盘 写满 日期 天数 预测",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "检查 HolyArrs 新版本",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "更新 检查 每天 update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "发布订阅源",

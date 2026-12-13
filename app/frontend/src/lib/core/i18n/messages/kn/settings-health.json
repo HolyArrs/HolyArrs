@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ದಿನಗಳು",
 	"settings.health.lowSpace": "ಖಾಲಿ ಸ್ಥಳ ಇದಕ್ಕಿಂತ ಕಡಿಮೆಯಾದಾಗ ಎಚ್ಚರಿಸಿ (MB)",
 	"settings.health.lowSpaceHint": "ಪ್ರತಿ ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್ ಡಿಸ್ಕ್‌ಗೆ",
+	"settings.health.fullDays": "ಡಿಸ್ಕ್ ಇಷ್ಟು ಅವಧಿಯಲ್ಲಿ ತುಂಬುವಂತಿದ್ದರೆ ಎಚ್ಚರಿಸಿ (ದಿನಗಳು)",
+	"settings.health.fullDaysHint": "ಕಳೆದ 30 ದಿನಗಳ ವೇಗದಂತೆ. 0 ಇದನ್ನು ಆಫ್ ಮಾಡುತ್ತದೆ",
 	"settings.health.minutes": "ಪ್ರತಿ ಇಷ್ಟು ಸಮಯಕ್ಕೆ ಪರಿಶೀಲಿಸಿ (ನಿಮಿಷಗಳು)",
 	"settings.health.guard": "ಸತತವಾಗಿ ಇಷ್ಟು ಬಾರಿ ಆದ ನಂತರ ಎಚ್ಚರಿಸಿ",
 	"settings.health.guardHint": "ಒಮ್ಮೆಯ ಸಣ್ಣ ತೊಂದರೆಗಳಿಗೆ ಎಚ್ಚರಿಕೆ ತಡೆಯುತ್ತದೆ",

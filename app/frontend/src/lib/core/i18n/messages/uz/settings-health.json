@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} kun",
 	"settings.health.lowSpace": "Bo'sh joy bundan kam bo'lsa ogohlantirish (MB)",
 	"settings.health.lowSpaceHint": "Har bir Kutubxona papkasi diski uchun",
+	"settings.health.fullDays": "Disk shu muddatda to‘ladigan bo‘lsa ogohlantirish (kun)",
+	"settings.health.fullDaysHint": "So‘nggi 30 kun sur’ati bo‘yicha. 0 o‘chiradi",
 	"settings.health.minutes": "Tekshirish oralig'i (daqiqa)",
 	"settings.health.guard": "Ketma-ket shuncha marta bo'lgandan keyin xabar berish",
 	"settings.health.guardHint": "Bir martalik uzilishlar xabar bermasligi uchun",

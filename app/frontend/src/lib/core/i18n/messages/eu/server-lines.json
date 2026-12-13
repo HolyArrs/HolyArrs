@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "argitalpen-izenek ez dute {language} audiorik erakusten; inportatzean aztertutako multimediak erabakitzen du",
 	"server.mediafiles.the-name-has-no-audio-which": "izenak ez du Bertsio honek behar duen {language} audiorik",
 	"server.downloads.left-in-to-keep-seeding-remove": "{name}-n utzita partekatzen jarraitzeko (Kendu trabatutako eta hildako torrentak desaktibatuta dago)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dual edo anitza, hizkuntzarik adierazi gabe; ez da nahi den hizkuntzarik baieztatu"
+=======
+	"server.health.the-disk-holding-is-filling-up": "{name} duen diskoa betetzen ari da. Erritmo honetan bete arte falta diren egunak: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

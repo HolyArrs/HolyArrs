@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "確認するものがまだありません。ソースもダウンローダーも追加されていません。",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "{pct}% 使用",
+	"health.sections.fullOn": "このペースでは {date} ごろに満杯",
 	"health.sections.readNote": "メッセージを読む",
 	"health.support.heading": "HolyArrs は一人で、オープンに作っています。",
 	"health.support.p1": "こんにちは、Luis です。一つの作業のために六つのアプリを動かすことに疲れて、HolyArrs を始めました。今では一つのアプリで番組や映画を探し、ダウンロードし、字幕を付けて整理でき、使う人は誰でも無料です。",

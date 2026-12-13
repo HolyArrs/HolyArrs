@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "nazwy wydań nie pokazują dźwięku w języku {language}; o wyniku decyduje sprawdzony plik przy imporcie",
 	"server.mediafiles.the-name-has-no-audio-which": "w nazwie brak dźwięku w języku {language}, którego wymaga ta Odmiana",
 	"server.downloads.left-in-to-keep-seeding-remove": "Pozostawiono w {name}, aby dalej seedować (Usuwanie zablokowanych i martwych torrentów jest wyłączone)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dźwięk podwójny lub wielojęzyczny bez podanego języka; nie potwierdzono żadnego pożądanego języka"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Dysk z {name} się zapełnia. Dni do zapełnienia w tym tempie: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

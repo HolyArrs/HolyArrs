@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} दिन",
 	"settings.health.lowSpace": "खाली ठाउँ यो भन्दा कम हुँदा चेतावनी (MB)",
 	"settings.health.lowSpaceHint": "प्रति लाइब्रेरी फोल्डर डिस्क",
+	"settings.health.fullDays": "डिस्क यति समयभित्र भरिने भए चेतावनी दिनुहोस् (दिन)",
+	"settings.health.fullDaysHint": "पछिल्लो 30 दिनको गतिअनुसार। 0 ले बन्द गर्छ",
 	"settings.health.minutes": "जाँच्ने अन्तर (मिनेट)",
 	"settings.health.guard": "लगातार यति पटक भएपछि सूचना",
 	"settings.health.guardHint": "एक पटकको गडबडीले सूचना नपठाओस्",

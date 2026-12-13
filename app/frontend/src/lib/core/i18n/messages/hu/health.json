@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Még nincs mit ellenőrizni: nincs Forrás vagy Letöltő hozzáadva.",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "{pct}% használt",
+	"health.sections.fullOn": "Ezzel az ütemmel kb. {date} körül telik meg",
 	"health.sections.readNote": "A megjegyzés elolvasása",
 	"health.support.heading": "A HolyArrs-ot egyetlen ember készíti, nyíltan.",
 	"health.support.p1": "Szia, Luis vagyok. Azért kezdtem a HolyArrs-ot, mert elegem lett abból, hogy hat alkalmazást futtassak egyetlen feladatra. Most ez egy alkalmazás, amely megtalálja, letölti, feliratozza és rendezi a sorozataidat és filmjeidet, és ingyenes mindenkinek, aki futtatja.",

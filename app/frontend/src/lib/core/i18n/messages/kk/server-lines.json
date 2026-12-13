@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "шығарылым атаулары {language} дыбысын көрсетпейді; импорт кезінде тексерілген медиа шешеді",
 	"server.mediafiles.the-name-has-no-audio-which": "атауда осы Нұсқаға керек {language} дыбысы жоқ",
 	"server.downloads.left-in-to-keep-seeding-remove": "Таратуды жалғастыру үшін {name} ішінде қалдырылды (Тоқтап қалған және өлі торренттерді жою өшірулі)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "тілі көрсетілмеген қос не көп дыбыс; қалаулы тіл расталмады"
+=======
+	"server.health.the-disk-holding-is-filling-up": "{name} орналасқан диск толып барады. Осы қарқынмен толуына қалған күн: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

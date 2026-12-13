@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "እስካሁን የሚፈተሽ የለም፦ ምንም ምንጭ ወይም አውራጅ አልታከለም።",
 	"health.sections.of": "ከ",
 	"health.sections.pctUsed": "{pct}% ጥቅም ላይ ውሏል",
+	"health.sections.fullOn": "በዚህ ፍጥነት በ{date} አካባቢ ይሞላል",
 	"health.sections.readNote": "ማስታወሻውን ያንብቡ",
 	"health.support.heading": "HolyArrs በአንድ ሰው፣ በግልጽ ይገነባል።",
 	"health.support.p1": "ሰላም፣ እኔ ሉዊስ ነኝ። HolyArrsን የጀመርኩት አንድ ስራ ለመስራት ስድስት መተግበሪያዎችን ማስኬድ ስለሰለቸኝ ነው። አሁን ተከታታዮችዎንና ፊልሞችዎን የሚያገኝ፣ የሚያወርድ፣ ንዑስ ርዕስ የሚያክልና የሚያደራጅ አንድ መተግበሪያ ነው፣ ለሚያስኬደው ሁሉ ደግሞ ነጻ ነው።",

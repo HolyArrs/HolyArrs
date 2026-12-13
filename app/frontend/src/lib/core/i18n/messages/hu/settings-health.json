@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} naponta",
 	"settings.health.lowSpace": "Figyelmeztetés, ha a szabad hely kevesebb ennél (MB)",
 	"settings.health.lowSpaceHint": "Médiatár-mappánként a lemezen",
+	"settings.health.fullDays": "Figyelmeztessen, ha a lemez megtelik ennyin belül (nap)",
+	"settings.health.fullDaysHint": "Az utóbbi 30 nap üteme alapján. A 0 kikapcsolja",
 	"settings.health.minutes": "Ellenőrzés ennyi percenként",
 	"settings.health.guard": "Értesítés ennyi egymást követő futás után",
 	"settings.health.guardHint": "Megakadályozza, hogy az egyszeri zavarok értesítést küldjenek",

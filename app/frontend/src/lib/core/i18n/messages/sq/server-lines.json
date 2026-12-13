@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "emrat e publikimeve nuk tregojnë audio në {language}; media e kontrolluar vendos gjatë importit",
 	"server.mediafiles.the-name-has-no-audio-which": "emri nuk ka audio në {language}, që i nevojitet këtij Versioni",
 	"server.downloads.left-in-to-keep-seeding-remove": "Lënë në {name} për të vazhduar ndarjen (Hiq torrentet e ngecura dhe të vdekura është joaktiv)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio e dyfishtë ose e shumëfishtë pa gjuhë të emërtuar; asnjë gjuhë e dëshiruar nuk konfirmohet"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Disku që mban {name} po mbushet. Ditë derisa të mbushet me këtë ritëm: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

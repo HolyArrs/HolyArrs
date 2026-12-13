@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} দিন",
 	"settings.health.lowSpace": "ফাঁকা জায়গা এর নিচে নামলে সতর্ক করুন (MB)",
 	"settings.health.lowSpaceHint": "প্রতিটি লাইব্রেরি ফোল্ডারের ডিস্কে",
+	"settings.health.fullDays": "ডিস্ক এত সময়ের মধ্যে ভরে গেলে সতর্ক করুন (দিন)",
+	"settings.health.fullDaysHint": "গত ৩০ দিনের গতি অনুযায়ী। 0 দিলে বন্ধ হয়",
 	"settings.health.minutes": "চেক করুন প্রতি (মিনিট)",
 	"settings.health.guard": "এতবার পরপর চালানোর পর অ্যালার্ট দিন",
 	"settings.health.guardHint": "একবারের ছোট গোলমালে অ্যালার্ট আসা আটকায়",

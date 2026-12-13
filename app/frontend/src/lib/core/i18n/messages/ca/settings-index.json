@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "estat intermitent",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Avisa quan l'espai lliure sigui inferior a",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "espai lliure poc disc MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Avisa quan un disc s'hagi d'omplir en",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disc ple data dies previsió",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Comprova si hi ha un HolyArrs més nou",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "comprovació d'actualització diària cada dies",
 	"settings.index.health.hs-upd.release-feed.label": "Feed de llançaments",

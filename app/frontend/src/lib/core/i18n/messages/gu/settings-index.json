@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "આરોગ્ય ફ્લેપ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ખાલી જગ્યા આનાથી ઓછી હોય ત્યારે ચેતવો",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ખાલી જગ્યા ઓછી ડિસ્ક MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ડિસ્ક આટલા સમયમાં ભરાઈ જવાની હોય ત્યારે ચેતવો",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ડિસ્ક ભરાયેલી તારીખ દિવસ અંદાજ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "નવું HolyArrs છે કે તપાસો",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "અપડેટ તપાસ રોજ દર દિવસ",
 	"settings.index.health.hs-upd.release-feed.label": "રિલીઝ ફીડ",

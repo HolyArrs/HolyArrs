@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "תקינות התנודדות",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "אזהרה כשהמקום הפנוי מתחת ל",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "מקום פנוי נמוך דיסק MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "להזהיר כשדיסק עומד להתמלא בתוך",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "דיסק מלא תאריך ימים תחזית",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "בדיקת HolyArrs חדש יותר",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "בדיקת עדכון יומי כל ימים",
 	"settings.index.health.hs-upd.release-feed.label": "פיד יציאות",

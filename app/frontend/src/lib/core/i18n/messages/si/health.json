@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "තවම පරීක්ෂා කිරීමට කිසිවක් නැත: මූලාශ්‍රයක් හෝ downloader එකක් එක් කර නැත.",
 	"health.sections.of": "න්",
 	"health.sections.pctUsed": "{pct}% භාවිතයි",
+	"health.sections.fullOn": "මේ වේගයෙන් {date} පමණ වන විට පිරේ",
 	"health.sections.readNote": "සටහන කියවන්න",
 	"health.support.heading": "HolyArrs එක් අයෙකු විසින්, විවෘතව ගොඩනඟයි.",
 	"health.support.p1": "ආයුබෝවන්, මම Luis. එක් වැඩක් සඳහා යෙදුම් හයක් ධාවනය කිරීමෙන් වෙහෙසට පත් වූ නිසා මම HolyArrs ආරම්භ කළා. දැන් එය ඔබේ වැඩසටහන් සහ චිත්‍රපට සොයා, බාගෙන, උපසිරැසි දමා, ගොනු කරන එක් යෙදුමක්. එය ධාවනය කරන සැමට නොමිලේ.",

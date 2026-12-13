@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "आरोग्य चढउतार",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "मोकळी जागा यापेक्षा कमी झाल्यावर इशारा द्या",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "मोकळी जागा कमी डिस्क MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "डिस्क इतक्या काळात भरणार असल्यास इशारा द्या",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "डिस्क भरली तारीख दिवस अंदाज",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "नवीन HolyArrs तपासा",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "अपडेट तपासा दररोज दर दिवस",
 	"settings.index.health.hs-upd.release-feed.label": "रिलीज फीड",

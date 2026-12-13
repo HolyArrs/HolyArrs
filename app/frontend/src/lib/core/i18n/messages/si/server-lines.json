@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "Release නම්වල {language} ශ්‍රව්‍ය නොපෙන්වයි; ආයාත කිරීමේදී පරීක්ෂා කළ මාධ්‍යය තීරණය කරයි",
 	"server.mediafiles.the-name-has-no-audio-which": "මෙම Version එකට අවශ්‍ය {language} ශ්‍රව්‍ය නමේ නැත",
 	"server.downloads.left-in-to-keep-seeding-remove": "සීඩ් කිරීම දිගටම කරගෙන යාමට {name} තුළ තබා ඇත (හිරවූ සහ මිය ගිය ටොරන්ට් ඉවත් කරන්න අක්‍රියයි)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "භාෂාවක් නම් නොකළ ද්විත්ව හෝ බහු ශ්‍රව්‍ය; අවශ්‍ය භාෂාවක් තහවුරු නොවීය"
+=======
+	"server.health.the-disk-holding-is-filling-up": "{name} ඇති තැටිය පිරෙමින් පවතී. මේ වේගයෙන් පිරීමට ඉතිරි දින: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

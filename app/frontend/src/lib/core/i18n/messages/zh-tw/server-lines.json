@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "發行名稱未顯示{language}音軌；匯入時由檢查的媒體決定",
 	"server.mediafiles.the-name-has-no-audio-which": "名稱中沒有此版本所需的{language}音軌",
 	"server.downloads.left-in-to-keep-seeding-remove": "保留在 {name} 中繼續做種（「移除停滯和失效的種子」已關閉）",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "雙語或多語音軌，未註明語言；無法確認含有想要的語言"
+=======
+	"server.health.the-disk-holding-is-filling-up": "{name} 所在磁碟即將寫滿。依此速度距寫滿的天數：{days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

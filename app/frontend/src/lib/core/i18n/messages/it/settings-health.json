@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} giorni",
 	"settings.health.lowSpace": "Avverti quando lo spazio libero è sotto (MB)",
 	"settings.health.lowSpaceHint": "Per ogni disco di una cartella della Libreria",
+	"settings.health.fullDays": "Avvisa quando un disco sarà pieno entro (giorni)",
+	"settings.health.fullDaysHint": "Al ritmo degli ultimi 30 giorni. 0 lo disattiva",
 	"settings.health.minutes": "Controlla ogni (minuti)",
 	"settings.health.guard": "Avvisa dopo questo numero di esecuzioni di fila",
 	"settings.health.guardHint": "Evita avvisi per un singolo intoppo",

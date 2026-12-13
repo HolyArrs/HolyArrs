@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ditë",
 	"settings.health.lowSpace": "Paralajmëro kur hapësira e lirë është nën (MB)",
 	"settings.health.lowSpaceHint": "Për çdo disk me dosje Biblioteke",
+	"settings.health.fullDays": "Paralajmëro kur një disk do të mbushet brenda (ditë)",
+	"settings.health.fullDaysHint": "Me ritmin e 30 ditëve të fundit. 0 e fik",
 	"settings.health.minutes": "Kontrollo çdo (minuta)",
 	"settings.health.guard": "Njofto pas kaq herësh radhazi",
 	"settings.health.guardHint": "Ndalon njoftimet për gabime të rastit",

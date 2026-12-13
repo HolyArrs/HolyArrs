@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "els noms de llançament no mostren àudio en {language}; el mitjà inspeccionat decideix en importar",
 	"server.mediafiles.the-name-has-no-audio-which": "el nom no té àudio en {language}, que aquesta Versió necessita",
 	"server.downloads.left-in-to-keep-seeding-remove": "Deixat a {name} per continuar compartint (Elimina els torrents encallats i morts està desactivat)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "àudio dual o múltiple sense cap idioma indicat; no es confirma cap idioma desitjat"
+=======
+	"server.health.the-disk-holding-is-filling-up": "El disc on hi ha {name} s'està omplint. Dies fins que sigui ple a aquest ritme: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

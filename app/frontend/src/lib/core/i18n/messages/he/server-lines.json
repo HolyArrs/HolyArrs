@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "שמות היציאות לא מראים שמע בשפה {language}; המדיה הנבדקת מכריעה בייבוא",
 	"server.mediafiles.the-name-has-no-audio-which": "בשם אין שמע בשפה {language}, שהגרסה הזו צריכה",
 	"server.downloads.left-in-to-keep-seeding-remove": "נשאר ב-{name} כדי להמשיך לשתף (הסרת טורנטים תקועים ומתים כבויה)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "שמע כפול או מרובה בלי שפה מצוינת; לא אושרה שפה רצויה"
+=======
+	"server.health.the-disk-holding-is-filling-up": "הדיסק שמכיל את {name} מתמלא. ימים עד שיתמלא בקצב הזה: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

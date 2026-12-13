@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ਦਿਨ",
 	"settings.health.lowSpace": "ਜਦੋਂ ਖਾਲੀ ਥਾਂ ਇਸ ਤੋਂ ਘੱਟ ਹੋਵੇ ਤਾਂ ਚੇਤਾਵਨੀ (MB)",
 	"settings.health.lowSpaceHint": "ਹਰ ਲਾਇਬ੍ਰੇਰੀ ਫੋਲਡਰ ਡਿਸਕ ਲਈ",
+	"settings.health.fullDays": "ਡਿਸਕ ਇੰਨੇ ਸਮੇਂ ਵਿੱਚ ਭਰਨ ਵਾਲੀ ਹੋਵੇ ਤਾਂ ਚੇਤਾਵਨੀ ਦਿਓ (ਦਿਨ)",
+	"settings.health.fullDaysHint": "ਪਿਛਲੇ 30 ਦਿਨਾਂ ਦੀ ਰਫ਼ਤਾਰ ਨਾਲ। 0 ਇਸਨੂੰ ਬੰਦ ਕਰਦਾ ਹੈ",
 	"settings.health.minutes": "ਹਰ ਇੰਨੇ ਸਮੇਂ ਜਾਂਚੋ (ਮਿੰਟ)",
 	"settings.health.guard": "ਲਗਾਤਾਰ ਇੰਨੀ ਵਾਰ ਬਾਅਦ ਅਲਰਟ",
 	"settings.health.guardHint": "ਇੱਕ-ਵਾਰੀ ਗੜਬੜਾਂ 'ਤੇ ਅਲਰਟ ਰੋਕਦਾ ਹੈ",

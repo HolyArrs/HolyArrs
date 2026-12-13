@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "ਸਿਹਤ ਉਤਾਰ-ਚੜ੍ਹਾਅ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ਖ਼ਾਲੀ ਥਾਂ ਇਸ ਤੋਂ ਘੱਟ ਹੋਵੇ ਤਾਂ ਚੇਤਾਓ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ਖ਼ਾਲੀ ਥਾਂ ਘੱਟ ਡਿਸਕ MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ਡਿਸਕ ਇੰਨੇ ਸਮੇਂ ਵਿੱਚ ਭਰਨ ਵਾਲੀ ਹੋਵੇ ਤਾਂ ਚੇਤਾਵਨੀ ਦਿਓ",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ਡਿਸਕ ਭਰੀ ਤਾਰੀਖ ਦਿਨ ਅੰਦਾਜ਼ਾ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "ਨਵਾਂ HolyArrs ਜਾਂਚੋ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "ਅੱਪਡੇਟ ਜਾਂਚ ਰੋਜ਼ਾਨਾ ਹਰ ਦਿਨ",
 	"settings.index.health.hs-upd.release-feed.label": "ਰਿਲੀਜ਼ ਫ਼ੀਡ",

@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Aínda non hai nada que comprobar: non hai ningunha fonte nin descargador.",
 	"health.sections.of": "de",
 	"health.sections.pctUsed": "{pct}% usado",
+	"health.sections.fullOn": "Cheo arredor do {date} a este ritmo",
 	"health.sections.readNote": "Ler a nota",
 	"health.support.heading": "HolyArrs faino unha soa persoa, en aberto.",
 	"health.support.p1": "Ola, son Luis. Comecei HolyArrs porque estaba farto de usar seis apps para facer un só traballo. Agora é unha app que atopa, descarga, subtitula e arquiva as túas series e películas, e é de balde para todos os que a usan.",

@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ימים",
 	"settings.health.lowSpace": "אזהרה כשהמקום הפנוי קטן מ־(MB)",
 	"settings.health.lowSpaceHint": "לכל דיסק של תיקיית ספרייה",
+	"settings.health.fullDays": "להזהיר כשדיסק עומד להתמלא בתוך (ימים)",
+	"settings.health.fullDaysHint": "לפי הקצב של 30 הימים האחרונים. 0 מכבה",
 	"settings.health.minutes": "בדיקה כל (דקות)",
 	"settings.health.guard": "התראה אחרי כמה הרצות ברצף",
 	"settings.health.guardHint": "מונע התראות על תקלות חד־פעמיות",

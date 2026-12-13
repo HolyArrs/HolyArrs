@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "numele lansărilor nu arată audio în {language}; fișierul verificat decide la import",
 	"server.mediafiles.the-name-has-no-audio-which": "numele nu are audio în {language}, de care are nevoie această Versiune",
 	"server.downloads.left-in-to-keep-seeding-remove": "Lăsat în {name} pentru a continua seeding-ul (Elimină torrentele blocate și moarte este dezactivat)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio dublu sau multiplu fără limbă indicată; nicio limbă dorită confirmată"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Discul care conține {name} se umple. Zile până se umple în acest ritm: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ቀናት",
 	"settings.health.lowSpace": "ነፃ ቦታ ከዚህ በታች ሲሆን አስጠንቅቅ (MB)",
 	"settings.health.lowSpaceHint": "በእያንዳንዱ የቤተ መጽሐፍት አቃፊ ዲስክ",
+	"settings.health.fullDays": "ዲስክ በዚህ ጊዜ ውስጥ የሚሞላ ከሆነ አስጠንቅቅ (ቀናት)",
+	"settings.health.fullDaysHint": "ባለፉት 30 ቀናት ፍጥነት። 0 ያጠፋዋል",
 	"settings.health.minutes": "በየ(ደቂቃዎች) ፈትሽ",
 	"settings.health.guard": "ከዚህ ያህል ተከታታይ ሂደቶች በኋላ አስጠንቅቅ",
 	"settings.health.guardHint": "የአንድ ጊዜ ብልጭታዎች ማንቂያ እንዳይልኩ ያደርጋል",

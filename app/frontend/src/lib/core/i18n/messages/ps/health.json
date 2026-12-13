@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "لا د کتلو لپاره هېڅ نشته: هېڅ سرچینه یا ډاونلوډر نه دی زیات شوی.",
 	"health.sections.of": "له",
 	"health.sections.pctUsed": "{pct}% کارول شوی",
+	"health.sections.fullOn": "په دې سرعت شاوخوا {date} ډکېږي",
 	"health.sections.readNote": "یادښت ولولئ",
 	"health.support.heading": "HolyArrs یو کس جوړوي، په ښکاره ډول.",
 	"health.support.p1": "سلام، زه لویس یم. ما HolyArrs ځکه پیل کړ چې د یوې دندې لپاره د شپږو اپونو له چلولو ستړی شوی وم. اوس دا یو اپ دی چې ستاسو سریالونه او فلمونه پیدا کوي، ډاونلوډوي، سب ټایټل ورکوي او ترتیبوي، او د هر چا لپاره وړیا دی چې یې چلوي.",

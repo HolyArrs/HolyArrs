@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "saúde intermitente",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Avisar cando o espazo libre baixe de",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "espazo libre baixo disco MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Avisar cando un disco vaia encher en",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disco cheo data días previsión",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Buscar un HolyArrs máis novo",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "actualización revisar diario cada días",
 	"settings.index.health.hs-upd.release-feed.label": "Canle de versións",

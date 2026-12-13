@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} zile",
 	"settings.health.lowSpace": "Avertizează când spațiul liber e sub (MB)",
 	"settings.health.lowSpaceHint": "Pe discul fiecărui Dosar de bibliotecă",
+	"settings.health.fullDays": "Avertizează când un disc se va umple în (zile)",
+	"settings.health.fullDaysHint": "În ritmul ultimelor 30 de zile. 0 dezactivează",
 	"settings.health.minutes": "Verifică la fiecare (minute)",
 	"settings.health.guard": "Alertează după atâtea rulări la rând",
 	"settings.health.guardHint": "Oprește alertele pentru probleme trecătoare",

@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Ingenting å sjekke ennå: ingen kilde eller nedlaster er lagt til.",
 	"health.sections.of": "av",
 	"health.sections.pctUsed": "{pct} % brukt",
+	"health.sections.fullOn": "Full rundt {date} med dette tempoet",
 	"health.sections.readNote": "Les notatet",
 	"health.support.heading": "HolyArrs lages av én person, helt åpent.",
 	"health.support.p1": "Hei, jeg heter Luis. Jeg startet HolyArrs fordi jeg var lei av å kjøre seks apper for én jobb. Nå er det én app som finner, laster ned, teksten og sorterer seriene og filmene dine, og den er gratis for alle som bruker den.",

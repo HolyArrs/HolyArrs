@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} дн.",
 	"settings.health.lowSpace": "Попереджати, коли вільного місця менше (MB)",
 	"settings.health.lowSpaceHint": "На диск кожної теки бібліотеки",
+	"settings.health.fullDays": "Попереджати, коли диск заповниться протягом (днів)",
+	"settings.health.fullDaysHint": "За темпом останніх 30 днів. 0 вимикає",
 	"settings.health.minutes": "Перевіряти кожні (хвилин)",
 	"settings.health.guard": "Сповіщати після стількох запусків поспіль",
 	"settings.health.guardHint": "Не дає разовим збоям викликати сповіщення",

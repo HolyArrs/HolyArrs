@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "nazivi izdanja ne prikazuju zvuk na jeziku {language}; pregledani mediji odlučuju pri uvozu",
 	"server.mediafiles.the-name-has-no-audio-which": "naziv nema zvuk na jeziku {language}, koji ova verzija treba",
 	"server.downloads.left-in-to-keep-seeding-remove": "Ostavljeno u {name} radi daljeg seedanja (Ukloni zastale i mrtve torente je isključeno)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "dvostruki ili višestruki zvuk bez navedenog jezika; nijedan željeni jezik nije potvrđen"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Disk na kojem je {name} se puni. Dana do popunjenja ovim tempom: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

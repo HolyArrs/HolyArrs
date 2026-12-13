@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "سلامت نوسان",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "وقتی فضای خالی کمتر از این بود هشدار بده",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "فضای خالی کم دیسک MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "هشدار وقتی دیسک در این مدت پر می‌شود",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "دیسک پر تاریخ روز پیش‌بینی",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "بررسی نسخه جدیدتر HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "به‌روزرسانی بررسی روزانه هر روز",
 	"settings.index.health.hs-upd.release-feed.label": "فید انتشار",

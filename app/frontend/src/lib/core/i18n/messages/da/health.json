@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Intet at tjekke endnu: ingen Kilde eller Downloader er tilføjet.",
 	"health.sections.of": "af",
 	"health.sections.pctUsed": "{pct} % brugt",
+	"health.sections.fullOn": "Fuld omkring {date} i dette tempo",
 	"health.sections.readNote": "Læs beskeden",
 	"health.support.heading": "HolyArrs bygges af én person, helt åbent.",
 	"health.support.p1": "Hej, jeg hedder Luis. Jeg startede HolyArrs, fordi jeg var træt af at køre seks apps til én opgave. Nu er det én app, der finder, henter, undertekster og sorterer dine serier og film, og den er gratis for alle, der kører den.",

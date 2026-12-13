@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "जांचने के लिए अभी कुछ नहीं: कोई सोर्स या डाउनलोडर नहीं जोड़ा गया।",
 	"health.sections.of": "में से",
 	"health.sections.pctUsed": "{pct}% इस्तेमाल हुआ",
+	"health.sections.fullOn": "इस रफ़्तार से {date} के आसपास भर जाएगी",
 	"health.sections.readNote": "नोट पढ़ें",
 	"health.support.heading": "HolyArrs एक इंसान खुले में बनाता है।",
 	"health.support.p1": "नमस्ते, मैं Luis हूँ। मैंने HolyArrs इसलिए शुरू किया क्योंकि एक काम के लिए छह ऐप चलाते-चलाते मैं थक गया था। अब यह एक ही ऐप है जो आपके शो और फ़िल्में ढूँढता, डाउनलोड करता, सबटाइटल लगाता और सजाकर रखता है, और इसे चलाने वाले हर किसी के लिए यह मुफ़्त है।",

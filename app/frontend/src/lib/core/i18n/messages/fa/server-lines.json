@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "نام‌های انتشار صدای {language} را نشان نمی‌دهند؛ رسانهٔ بررسی‌شده هنگام وارد کردن تصمیم می‌گیرد",
 	"server.mediafiles.the-name-has-no-audio-which": "نام صدای {language} را که این نسخه لازم دارد ندارد",
 	"server.downloads.left-in-to-keep-seeding-remove": "برای ادامهٔ سید در {name} ماند (حذف تورنت‌های متوقف و مرده خاموش است)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "صدای دوگانه یا چندگانه بدون نام زبان؛ هیچ زبان دلخواهی تأیید نشد"
+=======
+	"server.health.the-disk-holding-is-filling-up": "دیسکی که {name} روی آن است در حال پر شدن است. روزهای مانده تا پر شدن با این روند: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

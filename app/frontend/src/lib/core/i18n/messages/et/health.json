@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Kontrollida pole veel midagi: allikat ega allalaadijat pole lisatud.",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "{pct}% kasutatud",
+	"health.sections.fullOn": "Selle tempoga täis umbes {date}",
 	"health.sections.readNote": "Loe märget",
 	"health.support.heading": "HolyArrsi ehitab üks inimene, avalikult.",
 	"health.support.p1": "Tere, mina olen Luis. Alustasin HolyArrsiga, sest olin väsinud kuue äpi pidamisest ühe töö jaoks. Nüüd on see üks äpp, mis leiab, laadib alla, lisab subtiitrid ja korrastab sinu sarjad ja filmid, ning see on tasuta kõigile, kes seda kasutavad.",

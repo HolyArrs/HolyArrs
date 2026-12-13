@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} hari",
 	"settings.health.lowSpace": "Peringatkan saat ruang kosong di bawah (MB)",
 	"settings.health.lowSpaceHint": "Per disk Folder pustaka",
+	"settings.health.fullDays": "Peringatkan jika disk akan penuh dalam (hari)",
+	"settings.health.fullDaysHint": "Berdasarkan laju 30 hari terakhir. 0 mematikan",
 	"settings.health.minutes": "Periksa setiap (menit)",
 	"settings.health.guard": "Beri peringatan setelah sekian kali berturut-turut",
 	"settings.health.guardHint": "Mencegah gangguan sesaat memicu peringatan",

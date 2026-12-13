@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Henüz denetlenecek bir şey yok: Kaynak ya da İndirici eklenmedi.",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "%{pct} kullanıldı",
+	"health.sections.fullOn": "Bu hızla {date} civarında dolacak",
 	"health.sections.readNote": "Notu oku",
 	"health.support.heading": "HolyArrs'ı tek bir kişi, açık bir şekilde yapıyor.",
 	"health.support.p1": "Merhaba, ben Luis. HolyArrs'ı tek bir iş için altı uygulama çalıştırmaktan bıktığım için başlattım. Artık dizilerini ve filmlerini bulan, indiren, altyazısını ekleyen ve düzenleyen tek bir uygulama, ve onu çalıştıran herkes için ücretsiz.",

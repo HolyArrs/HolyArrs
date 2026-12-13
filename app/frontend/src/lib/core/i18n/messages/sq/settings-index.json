@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "shëndet luhatje",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Paralajmëro kur hapësira e lirë është nën",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "hapësirë e lirë e ulët disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Paralajmëro kur një disk do të mbushet brenda",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk plot data ditë parashikim",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Kontrollo për një HolyArrs më të ri",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "përditësim kontroll ditor çdo ditë",
 	"settings.index.health.hs-upd.release-feed.label": "Prurja e versioneve",

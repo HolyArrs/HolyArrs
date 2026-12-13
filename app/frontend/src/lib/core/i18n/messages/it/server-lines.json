@@ -2727,5 +2727,9 @@
 	"server.mediafiles.release-names-do-not-show-audio": "i nomi delle release non mostrano audio in {language}; il file esaminato decide all'importazione",
 	"server.mediafiles.the-name-has-no-audio-which": "il nome non ha audio in {language}, richiesto da questa Versione",
 	"server.downloads.left-in-to-keep-seeding-remove": "Lasciato in {name} per continuare il seeding (Rimuovi torrent bloccati e morti è disattivato)",
+<<<<<<< HEAD
 	"server.mediafiles.dual-or-multi-audio-with-no-2": "audio doppio o multiplo senza lingua indicata; nessuna lingua voluta confermata"
+=======
+	"server.health.the-disk-holding-is-filling-up": "Il disco che contiene {name} si sta riempiendo. Giorni prima che sia pieno a questo ritmo: {days}"
+>>>>>>> 52e83249f5 (Health: the date each Library disk is full at the current pace)
 }

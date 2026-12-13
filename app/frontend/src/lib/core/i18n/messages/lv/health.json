@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Vēl nav ko pārbaudīt: nav pievienots neviens avots vai lejupielādētājs.",
 	"health.sections.of": "no",
 	"health.sections.pctUsed": "Izmantots: {pct}%",
+	"health.sections.fullOn": "Šādā tempā būs pilns ap {date}",
 	"health.sections.readNote": "Lasīt piezīmi",
 	"health.support.heading": "HolyArrs veido viens cilvēks, atklāti.",
 	"health.support.p1": "Sveiki, es esmu Luis. Sāku HolyArrs, jo biju noguris darbināt sešas lietotnes vienam darbam. Tagad tā ir viena lietotne, kas atrod, lejupielādē, pievieno subtitrus un sakārto tavus seriālus un filmas, un tā ir bez maksas ikvienam, kas to lieto.",
