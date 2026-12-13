@@ -357,9 +357,8 @@ func applyGrabWait(ctx context.Context, q database.Querier, p *ProtocolRule) {
 	if (p.Prefer != "" && p.Prefer != "either") || p.WaitMinutesTorrent != 0 || p.WaitMinutesUsenet != 0 {
 		return
 	}
-	var pref, wait string
-	_ = q.QueryRowContext(ctx, "SELECT value FROM settings WHERE grp = 'what_to_pick' AND key = ?", SettingPreferKind).Scan(&pref)
-	_ = q.QueryRowContext(ctx, "SELECT value FROM settings WHERE grp = 'what_to_pick' AND key = ?", SettingWaitOtherMinutes).Scan(&wait)
+	pref, _ := database.Setting(ctx, q, "what_to_pick", SettingPreferKind)
+	wait, _ := database.Setting(ctx, q, "what_to_pick", SettingWaitOtherMinutes)
 	if pref != "usenet" && pref != "torrent" {
 		return
 	}

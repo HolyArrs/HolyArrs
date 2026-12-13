@@ -36,6 +36,7 @@ var aiNameAllowed = []string{
 	"app/backend/internal/accounts/ai_*.go",
 	"app/frontend/src/routes/settings/ai/**",
 	"app/frontend/src/routes/settings/(home)/settings-search.ts",
+	"app/frontend/src/routes/settings/(home)/GroupArt.svelte",
 }
 
 var (

@@ -507,6 +507,7 @@ POST /api/v1/auth/plex/start auth=unlisted scope=admin assurance=false part=core
 POST /api/v1/auth/reauth auth=self scope=admin assurance=false part=core
 POST /api/v1/auth/setup auth=unlisted scope=admin assurance=false part=core
 POST /api/v1/auth/setup/done auth=owner scope=admin assurance=false part=core
+POST /api/v1/auth/setup/hide-card auth=owner scope=admin assurance=false part=core
 POST /api/v1/auth/setup/language/{code} auth=public scope=admin assurance=false part=core
 POST /api/v1/auth/setup/link/{kind} auth=owner scope=admin assurance=false part=core
 POST /api/v1/auth/setup/media-server/{kind} auth=unlisted scope=admin assurance=false part=core

@@ -1035,6 +1035,7 @@ import_min_video_mb
 import_size_floors
 imports
 inCinemas
+in_client
 in_collection
 in_library
 in_the_way
@@ -1297,6 +1298,7 @@ max_s
 max_seeding_time
 max_seeding_time_enabled
 max_uses
+maximum_size_mb
 may_ask
 mb
 mbid
@@ -1353,6 +1355,7 @@ min_seeders
 min_upgrade_score
 mine
 minimumAvailability
+minimum_age_minutes
 minor
 minutes
 misc
@@ -1747,6 +1750,7 @@ poster_path
 posters
 prebuild_min_hours
 prefer
+prefer_kind
 preferred
 preferred_protocol
 preferred_username
@@ -1917,6 +1921,8 @@ remote_path_mappings
 remove
 remove_delete_files
 remove_failed
+remove_in_client
+remove_release
 remove_search_again
 remove_stalled
 remove_turn_down
@@ -1947,6 +1953,7 @@ restarts
 restricted
 result
 results
+retention_days
 retry
 retry_after
 retry_after_seconds
@@ -2592,6 +2599,7 @@ w
 wait_days
 wait_minutes_torrent
 wait_minutes_usenet
+wait_other_minutes
 wait_since
 waiting
 want
