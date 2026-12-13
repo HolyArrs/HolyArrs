@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "தரப் படிகள்",
 	"settings.pickRuleEdit.stepsDesc": "சிறந்தது மேலே",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs எடுக்கக்கூடிய படிகள்",
+	"settings.pickRuleEdit.equalAbove": "{step}: மேலுள்ள படிக்குச் சமமான தரம்",
+	"settings.pickRuleEdit.equalGroup": "சமமான தரம்: புள்ளிகள் தீர்மானிக்கும்",
 	"settings.pickRuleEdit.goodEnough": "போதுமான தரம்",
 	"settings.pickRuleEdit.goodEnoughAt": "போதுமான தரம் இங்கு",
 	"settings.pickRuleEdit.goodEnoughHint": "ஒரு கோப்பு இந்தப் படியை அடைந்ததும் HolyArrs சிறந்த பிரதியைத் தேடுவதை நிறுத்தும்.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ஸ்பானிஷ் பதிப்புகள்",
 	"settings.pickRuleEdit.spanishVersionsHint": "வேண்டிய ஸ்பானிஷ் டப்பிங்கைத் தேர்வுசெய்க: ஸ்பெயினின் காஸ்டிலியன் அல்லது லத்தீன் அமெரிக்காவின் Latino. பெயரில் பதிப்பு இல்லாத நகல் தேர்ந்ததை ஒருபோதும் மாற்றாது. எதுவும் இல்லை: எதுவும்.",
 	"settings.pickRuleEdit.spanishCast": "காஸ்டிலியன் (ஸ்பெயின்)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "நீங்கள் கோப்புறையைத் தேர்ந்தெடுக்காவிட்டால், இந்தத் தரத் தொகுப்பின் புதிய தலைப்புகள் இங்கே செல்லும்.",
+	"settings.pickRuleEdit.usualFolder": "வழக்கமான கோப்புறை"
 }

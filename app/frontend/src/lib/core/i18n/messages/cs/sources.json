@@ -117,5 +117,14 @@
 	"sources.groups.add": "Přidat",
 	"sources.groups.download": "Stáhnout",
 	"sources.groups.sent": "Odesláno",
-	"sources.groups.sentTo": "Odesláno do {name}"
+	"sources.groups.sentTo": "Odesláno do {name}",
+	"sources.suggest.title": "Doporučené weby",
+	"sources.suggest.hint": "Účet není potřeba. Stisknutím web přidáte.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Zdroj se nepodařilo přidat",
+	"sources.suggest.all": "Vše",
+	"sources.suggest.more": "Další vestavěné weby ({n})",
+	"sources.suggest.filter": "Zobrazit weby pro",
+	"sources.suggest.account": "Potřebuje váš účet",
+	"sources.suggest.noneHere": "Pro tohle tu další weby nejsou."
 }

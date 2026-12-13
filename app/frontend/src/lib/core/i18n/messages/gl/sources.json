@@ -117,5 +117,14 @@
 	"sources.groups.add": "Engadir",
 	"sources.groups.download": "Descargar",
 	"sources.groups.sent": "Enviado",
-	"sources.groups.sentTo": "Enviado a {name}"
+	"sources.groups.sentTo": "Enviado a {name}",
+	"sources.suggest.title": "Sitios suxeridos",
+	"sources.suggest.hint": "Non fai falta conta. Preme nun para engadilo.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Non se puido engadir a Fonte",
+	"sources.suggest.all": "Todo",
+	"sources.suggest.more": "Máis sitios integrados ({n})",
+	"sources.suggest.filter": "Amosar sitios para",
+	"sources.suggest.account": "Precisa da túa conta",
+	"sources.suggest.noneHere": "Non hai máis sitios para isto."
 }

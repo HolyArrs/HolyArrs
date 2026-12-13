@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "माथि 4K गुणस्तर सेट भएपछि दिइन्छ",
 	"settings.requests.approvals": "स्वीकृतिहरू",
 	"settings.requests.autoApprove": "अनुरोधहरू आफैँ स्वीकृत गर्नुहोस्",
-	"settings.requests.autoApproveNote": "बन्द = उनीहरूका अनुरोध तपाईंलाई पर्खन्छन्। Plex वाचलिस्टका शीर्षकहरूले पनि यही स्विच मान्छन्।",
+	"settings.requests.autoApproveKinds": "बन्द = ती अनुरोध तपाईंलाई पर्खन्छन्। सङ्गीतले चलचित्रहरू मान्छ। Plex वाचलिस्टका शीर्षकहरूले पनि यिनै स्विच मान्छन्।",
 	"settings.requests.ownerTag": "मालिक",
 	"settings.requests.choiceAdd": "गुणस्तर थप्नुहोस्",
 	"settings.requests.choiceNew": "नयाँ गुणस्तर",

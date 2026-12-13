@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Dim i'w wirio eto: does dim ffynhonnell na lawrlwythwr wedi'i ychwanegu.",
 	"health.sections.of": "o",
 	"health.sections.pctUsed": "{pct}% wedi'i ddefnyddio",
+	"health.sections.fullOn": "Llawn tua {date} ar y cyflymder hwn",
 	"health.sections.readNote": "Darllen y nodyn",
 	"health.support.heading": "Un person sy'n adeiladu HolyArrs, yn agored.",
 	"health.support.p1": "Helo, Luis ydw i. Dechreuais HolyArrs am fy mod wedi blino rhedeg chwe ap i wneud un gwaith. Nawr mae'n un ap sy'n dod o hyd i'ch sioeau a'ch ffilmiau, yn eu lawrlwytho, yn rhoi isdeitlau iddynt ac yn eu ffeilio, ac mae'n rhad ac am ddim i bawb sy'n ei redeg.",

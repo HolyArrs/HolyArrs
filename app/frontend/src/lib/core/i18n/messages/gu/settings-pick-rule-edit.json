@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ગુણવત્તા પગથિયાં",
 	"settings.pickRuleEdit.stepsDesc": "સૌથી સારું ઉપર",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs લઈ શકે તે પગથિયાં",
+	"settings.pickRuleEdit.equalAbove": "{step}: ઉપરના સ્ટેપ જેટલો જ ક્રમ",
+	"settings.pickRuleEdit.equalGroup": "સમાન ક્રમ: પોઇન્ટ નક્કી કરે છે",
 	"settings.pickRuleEdit.goodEnough": "પૂરતું સારું",
 	"settings.pickRuleEdit.goodEnoughAt": "આના પર પૂરતું સારું",
 	"settings.pickRuleEdit.goodEnoughHint": "ફાઇલ આ પગથિયે પહોંચે પછી HolyArrs વધુ સારી કૉપિ શોધવાનું બંધ કરે છે.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "સ્પેનિશ આવૃત્તિઓ",
 	"settings.pickRuleEdit.spanishVersionsHint": "તમને જોઈતા સ્પેનિશ ડબ પસંદ કરો: સ્પેનનું કાસ્ટિલિયન કે લેટિન અમેરિકાનું લેટિનો. નામમાં આવૃત્તિ વગરની કૉપિ તમે પસંદ કરેલીને ક્યારેય બદલતી નથી. કંઈ પસંદ ન કર્યું: કોઈપણ.",
 	"settings.pickRuleEdit.spanishCast": "કાસ્ટિલિયન (સ્પેન)",
-	"settings.pickRuleEdit.spanishLat": "લેટિનો"
+	"settings.pickRuleEdit.spanishLat": "લેટિનો",
+	"settings.pickRuleEdit.foldersDesc": "તમે ફોલ્ડર પસંદ ન કરો તો આ ક્વોલિટી સેટના નવા ટાઇટલ અહીં જાય છે.",
+	"settings.pickRuleEdit.usualFolder": "સામાન્ય ફોલ્ડર"
 }

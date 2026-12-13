@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} gün",
 	"settings.health.lowSpace": "Boş yer bundan az olanda xəbərdar et (MB)",
 	"settings.health.lowSpaceHint": "Hər Kitabxana qovluğunun diski üzrə",
+	"settings.health.fullDays": "Disk bu müddət ərzində dolacaqsa xəbərdarlıq et (gün)",
+	"settings.health.fullDaysHint": "Son 30 günün sürətinə görə. 0 söndürür",
 	"settings.health.minutes": "Yoxlama tezliyi (dəqiqə)",
 	"settings.health.guard": "Ardıcıl bu qədər işləmədən sonra bildir",
 	"settings.health.guardHint": "Birdəfəlik qısa nasazlıqların bildiriş yaratmasının qarşısını alır",

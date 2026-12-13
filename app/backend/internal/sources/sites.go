@@ -93,7 +93,7 @@ func (c *Client) siteCaps() (Caps, error) {
 	}
 	caps := Caps{Search: true, TVSearch: slices.Contains(s.Kinds, "tv"), MovieSearch: slices.Contains(s.Kinds, "movie"),
 		MusicSearch: slices.Contains(s.Kinds, "music"), Params: map[string][]string{"search": {"q"}}}
-	if card := cards.Builtin()[s.ID]; s.ID == "thepiratebay" || card != nil && card.SearchText == "imdb" {
+	if card := cards.Current()[s.ID]; s.ID == "thepiratebay" || card != nil && card.SearchText == "imdb" {
 		if caps.MovieSearch {
 			caps.Params["movie"] = []string{"q", "imdbid"}
 		}
@@ -147,7 +147,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 	}
 	base := strings.TrimRight(c.cfg.URL, "/")
 	// A repeated search by episode number is answered before it waits or counts.
-	if card := cards.Builtin()[c.cfg.Site]; card != nil && card.SearchText == "episode_number" && !q.feed {
+	if card := cards.Current()[c.cfg.Site]; card != nil && card.SearchText == "episode_number" && !q.feed {
 		if b, ok, _ := cardRequest(card, base, q); ok {
 			if items, ok := c.answerAgain(b.URL); ok {
 				return items, nil
@@ -167,7 +167,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 }
 
 func (c *Client) siteCall(ctx context.Context, base, text string, q Query) ([]Item, error) {
-	if card := cards.Builtin()[c.cfg.Site]; card != nil {
+	if card := cards.Current()[c.cfg.Site]; card != nil {
 		return c.cardSearch(ctx, card, base, q)
 	}
 	switch c.cfg.Site {
@@ -601,7 +601,7 @@ func iptTitleLink(row string) (href, title string) {
 // siteTest reads the site's newest list; a site with none runs one small search.
 func (c *Client) siteTest(ctx context.Context) (int, error) {
 	q := Query{feed: true}
-	if card := cards.Builtin()[c.cfg.Site]; card != nil && card.Latest == nil {
+	if card := cards.Current()[c.cfg.Site]; card != nil && card.Latest == nil {
 		q = Query{Title: "linux"}
 	}
 	items, err := c.siteSearch(ctx, q, c.cfg.Observe)

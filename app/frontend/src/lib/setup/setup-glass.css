@@ -6,8 +6,8 @@
 :root:not([data-input='keyboard']) .welcome.over-art[data-theme='light'] .sheet.glass .input:focus-visible { background-color: rgb(255 255 255 / 0.6); }
 .sheet.glass .cb-addr { color: #fff; font-weight: 600; }
 .sheet.glass .link, .sheet.glass .quiet { color: rgb(255 255 255 / 0.7); }
-.sheet.glass .ui-seg { display: grid; width: 100%; padding: 3px; border-radius: 12px; background: rgb(255 255 255 / 0.08); }
-.sheet.glass .ui-seg .thumb { top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n)); border-radius: 9px; background: rgb(255 255 255 / 0.92); }
+.sheet.glass .ui-seg { display: grid; width: 100%; padding: 3px; border-radius: calc(12px * var(--radius-scale, 1)); background: rgb(255 255 255 / 0.08); }
+.sheet.glass .ui-seg .thumb { top: 3px; bottom: 3px; left: 3px; width: calc((100% - 6px) / var(--n)); border-radius: calc(9px * var(--radius-scale, 1)); background: rgb(255 255 255 / 0.92); }
 .sheet.glass .ui-seg button { min-height: 40px; color: rgb(255 255 255 / 0.7); font-size: 15px; }
 .sheet.glass .ui-seg button[aria-checked='true'] { color: #111; }
 .sheet.glass .acts.one-row > .ui-btn { flex: 1 1 100%; }

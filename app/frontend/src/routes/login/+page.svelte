@@ -558,7 +558,7 @@
 		zoom: var(--z);
 		width: min(calc(clamp(360px, 24vw, 440px) / var(--z)), calc(100% / var(--z)));
 		padding: 34px 34px 32px;
-		border-radius: 28px;
+		border-radius: calc(28px * var(--radius-scale, 1));
 		/* Glass: a light tint over a deep blur, so the wallpaper's colour comes through; the darkening brightness() keeps white text above AA on bright art. */
 		background: rgb(14 14 18 / 0.46);
 		-webkit-backdrop-filter: blur(40px) saturate(1.7) brightness(0.72);
@@ -661,7 +661,7 @@
 	.form-error {
 		margin: var(--gap) 0;
 		padding: 10px 14px;
-		border-radius: 12px;
+		border-radius: var(--r-card);
 		background: rgb(255 69 58 / 0.12);
 		border: 1px solid rgb(255 69 58 / 0.26);
 		color: #ffb3ad;
@@ -744,7 +744,7 @@
 		.panel.setup .lead { font-size: 17px; }
 		/* The ways: a 2x2 grid of large tiles, each with a plain line under its name. */
 		.panel.setup :global(.provs[data-testid='setup-ways']:not([data-n='1'])) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-		.panel.setup :global(.provs .prov) { min-height: clamp(170px, 21vh, 220px); justify-content: center; gap: 12px; padding: 20px 24px; font: 600 20px/1.2 var(--font-ui); border-radius: 22px; }
+		.panel.setup :global(.provs .prov) { min-height: clamp(170px, 21vh, 220px); justify-content: center; gap: 12px; padding: 20px 24px; font: 600 20px/1.2 var(--font-ui); border-radius: calc(22px * var(--radius-scale, 1)); }
 		.panel.setup :global(.provs .prov svg) { width: 48px; height: 48px; }
 		.panel.setup :global(.provs .prov .desc) { font-size: 15px; }
 		.panel.setup :global(.provs[data-n='1'] .prov) { min-height: 64px; flex-direction: row; }
@@ -773,7 +773,7 @@
 			width: 100%;
 			max-width: 440px;
 			padding: 14px 16px 4px;
-			border-radius: 24px;
+			border-radius: calc(24px * var(--radius-scale, 1));
 			transform: translateY(calc(-1 * var(--kb, 0px)));
 			transition: transform var(--dur) var(--ease-out);
 		}

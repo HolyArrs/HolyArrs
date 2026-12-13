@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "בקשת כותרים",
 	"settings.users.permAsk4k": "בקשת 4K",
-	"settings.users.permAuto": "בקשות שמאושרות בלי להמתין",
+	"settings.users.permAutoMovies": "בקשות לסרטים מאושרות בלי להמתין",
+	"settings.users.permAutoShows": "בקשות לסדרות מאושרות בלי להמתין",
 	"settings.users.permApprove": "אישור או דחייה של בקשות",
 	"settings.users.permLibrary": "ניהול הספרייה",
 	"settings.users.permSettings": "שינוי הגדרות",

@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} diwrnod",
 	"settings.health.lowSpace": "Rhybuddio pan fo lle rhydd o dan (MB)",
 	"settings.health.lowSpaceHint": "Fesul disg ffolder Llyfrgell",
+	"settings.health.fullDays": "Rhybuddio pan fydd disg yn llawn o fewn (diwrnodau)",
+	"settings.health.fullDaysHint": "Ar gyflymder y 30 diwrnod diwethaf. Mae 0 yn ei ddiffodd",
 	"settings.health.minutes": "Gwirio bob (munudau)",
 	"settings.health.guard": "Rhybuddio ar ôl hyn o rediadau yn olynol",
 	"settings.health.guardHint": "Yn atal pyliau unigol rhag rhybuddio",

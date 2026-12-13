@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kwaliteitstappe",
 	"settings.pickRuleEdit.stepsDesc": "Beste bo",
 	"settings.pickRuleEdit.stepsLegend": "Stappe wat HolyArrs mag neem",
+	"settings.pickRuleEdit.equalAbove": "{step}: dieselfde rang as die stap hierbo",
+	"settings.pickRuleEdit.equalGroup": "Gelyke rang: punte besluit",
 	"settings.pickRuleEdit.goodEnough": "Goed genoeg",
 	"settings.pickRuleEdit.goodEnoughAt": "Goed genoeg by",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs hou op soek na ’n beter kopie sodra ’n lêer hierdie stap bereik.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spaanse weergawes",
 	"settings.pickRuleEdit.spanishVersionsHint": "Kies die Spaanse oorklankings wat jy wil hê: Kastiliaans uit Spanje of Latino uit Latyns-Amerika. ’n Kopie sonder weergawe in sy naam vervang nooit een wat jy gekies het nie. Niks gekies nie: enige.",
 	"settings.pickRuleEdit.spanishCast": "Kastiliaans (Spanje)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nuwe titels met hierdie kwaliteitstel gaan hierheen, tensy jy 'n vouer kies.",
+	"settings.pickRuleEdit.usualFolder": "Gewone vouer"
 }

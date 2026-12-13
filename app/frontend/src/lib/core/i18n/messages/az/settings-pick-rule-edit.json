@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Keyfiyyət pillələri",
 	"settings.pickRuleEdit.stepsDesc": "Ən yaxşısı yuxarıda",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs-ın götürə biləcəyi pillələr",
+	"settings.pickRuleEdit.equalAbove": "{step}: yuxarıdakı pillə ilə eyni sırada",
+	"settings.pickRuleEdit.equalGroup": "Bərabər sıra: xallar həll edir",
 	"settings.pickRuleEdit.goodEnough": "Kifayətdir",
 	"settings.pickRuleEdit.goodEnoughAt": "Kifayət pilləsi",
 	"settings.pickRuleEdit.goodEnoughHint": "Fayl bu pilləyə çatanda HolyArrs daha yaxşı nüsxə axtarmağı dayandırır.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "İspan versiyaları",
 	"settings.pickRuleEdit.spanishVersionsHint": "İstədiyiniz ispan dublyajlarını seçin: İspaniyadan Kastiliya və ya Latın Amerikasından Latino. Adında versiya olmayan nüsxə seçdiyinizi heç vaxt əvəz etmir. Heç biri seçilməyib: istənilən.",
 	"settings.pickRuleEdit.spanishCast": "Kastiliya (İspaniya)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Bu keyfiyyət dəstindəki yeni adlar, qovluq seçməsəniz, bura gedir.",
+	"settings.pickRuleEdit.usualFolder": "Adi qovluq"
 }

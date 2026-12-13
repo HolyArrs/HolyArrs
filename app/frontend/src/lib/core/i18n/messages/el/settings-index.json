@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "υγεία διακύμανση",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Προειδοποίηση όταν ο ελεύθερος χώρος είναι κάτω από",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ελεύθερος χώρος χαμηλός δίσκος MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Προειδοποίηση όταν ένας δίσκος θα γεμίσει μέσα σε",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "δίσκος γεμάτος ημερομηνία ημέρες πρόβλεψη",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Έλεγχος για νεότερο HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "έλεγχος ενημέρωσης καθημερινά κάθε ημέρες",
 	"settings.index.health.hs-upd.release-feed.label": "Ροή εκδόσεων",

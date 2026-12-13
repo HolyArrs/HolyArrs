@@ -117,5 +117,14 @@
 	"sources.groups.add": "Lisää",
 	"sources.groups.download": "Lataa",
 	"sources.groups.sent": "Lähetetty",
-	"sources.groups.sentTo": "Lähetetty: {name}"
+	"sources.groups.sentTo": "Lähetetty: {name}",
+	"sources.suggest.title": "Ehdotetut sivustot",
+	"sources.suggest.hint": "Tiliä ei tarvita. Lisää painamalla.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Lähdettä ei voitu lisätä",
+	"sources.suggest.all": "Kaikki",
+	"sources.suggest.more": "Lisää sisäänrakennettuja sivustoja ({n})",
+	"sources.suggest.filter": "Näytä sivustot:",
+	"sources.suggest.account": "Vaatii oman tilisi",
+	"sources.suggest.noneHere": "Tähän ei ole muita sivustoja."
 }

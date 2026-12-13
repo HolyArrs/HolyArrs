@@ -45,7 +45,7 @@
 	@media (max-width: 767px) { .ui-btn { max-width: 100%; white-space: normal; text-align: center; padding-block: 6px; } }
 	.lg { min-height: 44px; padding: 0 20px; font-size: 16px; }
 	.md { min-height: 36px; padding: 0 16px; }
-	.sm { min-height: 32px; padding: 0 12px; font: var(--t-subhead); font-weight: 600; }
+	.sm { min-height: 32px; padding: 0 12px; font: var(--t-subhead); font-weight: 600; border-radius: calc(8px * var(--radius-scale, 1)); }
 	.full { width: 100%; }
 	.primary { background: var(--accent-fill); color: var(--text-on-red); }
 	.primary:hover:not(:disabled) { background: var(--accent-fill-hover); }

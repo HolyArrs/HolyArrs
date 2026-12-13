@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "состојба треперење",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Предупреди кога слободниот простор е под",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "слободен простор малку диск MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Предупреди кога дискот ќе се наполни за",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "диск полн датум денови прогноза",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Провери за понов HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "ажурирање проверка дневно секои денови",
 	"settings.index.health.hs-upd.release-feed.label": "Извор за изданија",

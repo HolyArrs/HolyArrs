@@ -117,5 +117,14 @@
 	"sources.groups.add": "إضافة",
 	"sources.groups.download": "تنزيل",
 	"sources.groups.sent": "أُرسل",
-	"sources.groups.sentTo": "أُرسل إلى {name}"
+	"sources.groups.sentTo": "أُرسل إلى {name}",
+	"sources.suggest.title": "مواقع مقترحة",
+	"sources.suggest.hint": "لا حاجة إلى حساب. اضغط على أحدها لإضافته.",
+	"sources.suggest.anime": "أنمي",
+	"sources.suggest.failed": "تعذّرت إضافة المصدر",
+	"sources.suggest.all": "الكل",
+	"sources.suggest.more": "مواقع مدمجة أخرى ({n})",
+	"sources.suggest.filter": "عرض المواقع لـ",
+	"sources.suggest.account": "يحتاج إلى حسابك",
+	"sources.suggest.noneHere": "لا مواقع أخرى لهذا."
 }

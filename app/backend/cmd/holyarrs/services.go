@@ -55,6 +55,8 @@ type services struct {
 	PluginFolderOf func(plugin, file string) (name, rel string, ok bool)
 	// Languages keeps the language packs; nil answers that they are not set up.
 	Languages *plugins.Languages
+	// ThemePacks keeps the installed theme packs; nil answers that they are not set up.
+	ThemePacks *plugins.ThemePacks
 	// DLSync is the background download reader (downloads.sync = on); nil
 	// keeps the Downloads view's own client reads.
 	DLSync   *downloads.Sync

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "سلامة تذبذب",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "حذّر عندما تقل المساحة الحرة عن",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "مساحة حرة منخفضة قرص MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "التحذير عندما سيمتلئ القرص خلال",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "القرص ممتلئ تاريخ أيام توقع",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "تحقق من وجود HolyArrs أحدث",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "فحص التحديث يوميًا كل أيام",
 	"settings.index.health.hs-upd.release-feed.label": "خلاصة الإصدارات",

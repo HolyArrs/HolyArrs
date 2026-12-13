@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "د کیفیت پړاوونه",
 	"settings.pickRuleEdit.stepsDesc": "غوره پورته",
 	"settings.pickRuleEdit.stepsLegend": "هغه پړاوونه چې HolyArrs یې اخیستی شي",
+	"settings.pickRuleEdit.equalAbove": "{step}: له پورتني پړاو سره برابره درجه",
+	"settings.pickRuleEdit.equalGroup": "برابره درجه: نمرې پرېکړه کوي",
 	"settings.pickRuleEdit.goodEnough": "کافي ښه",
 	"settings.pickRuleEdit.goodEnoughAt": "کافي ښه په",
 	"settings.pickRuleEdit.goodEnoughHint": "کله چې فایل دې پړاو ته ورسیږي، HolyArrs د ښه کاپي لټول دروي.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "هسپانوي نسخې",
 	"settings.pickRuleEdit.spanishVersionsHint": "هغه هسپانوي ډوبونه وټاکئ چې غواړئ یې: کاستیلیایي له هسپانیې یا لاتینو له لاتینې امریکا. هغه کاپي چې په نوم کې یې نسخه نه وي هېڅکله ستاسو ټاکل شوې نه بدلوي. که هیڅ ونه ټاکل شي: هر یو.",
 	"settings.pickRuleEdit.spanishCast": "کاستیلیایي (هسپانیه)",
-	"settings.pickRuleEdit.spanishLat": "لاتینو"
+	"settings.pickRuleEdit.spanishLat": "لاتینو",
+	"settings.pickRuleEdit.foldersDesc": "که تاسو پوښۍ ونه ټاکئ، د دې کیفیت ټولګې نوي سرلیکونه دلته ځي.",
+	"settings.pickRuleEdit.usualFolder": "معمولي پوښۍ"
 }

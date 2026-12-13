@@ -21,6 +21,8 @@
 "settings.pickRuleEdit.steps": "Stupne kvality",
 "settings.pickRuleEdit.stepsDesc": "Najlepší hore",
 "settings.pickRuleEdit.stepsLegend": "Stupne, ktoré HolyArrs môže brať",
+"settings.pickRuleEdit.equalAbove": "{step}: rovnaká úroveň ako stupeň nad ním",
+"settings.pickRuleEdit.equalGroup": "Rovnaká úroveň: rozhodujú body",
 "settings.pickRuleEdit.goodEnough": "Dostatočná",
 "settings.pickRuleEdit.goodEnoughAt": "Dostatočná od",
 "settings.pickRuleEdit.goodEnoughHint": "HolyArrs prestane hľadať lepšiu kópiu, keď súbor dosiahne tento stupeň.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Španielske verzie",
 	"settings.pickRuleEdit.spanishVersionsHint": "Vyber španielske dabingy: kastílsky zo Španielska alebo Latino z Latinskej Ameriky. Kópia bez verzie v názve nikdy nenahradí vybranú. Nič nevybraté: akákoľvek.",
 	"settings.pickRuleEdit.spanishCast": "Kastílčina (Španielsko)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nové tituly s touto sadou kvality sa ukladajú sem, ak nevyberiete priečinok.",
+	"settings.pickRuleEdit.usualFolder": "Obvyklý priečinok"
 }

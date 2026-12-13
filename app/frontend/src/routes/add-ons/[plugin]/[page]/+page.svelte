@@ -159,7 +159,7 @@
 	.player { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 16px; background: color-mix(in srgb, #000 78%, transparent); }
 	.box { width: min(100%, 960px); display: flex; flex-direction: column; gap: 8px; }
 	.bar { display: flex; justify-content: flex-end; }
-	video { width: 100%; max-height: calc(100dvh - 96px); border-radius: 12px; background: #000; }
+	video { width: 100%; max-height: calc(100dvh - 96px); border-radius: var(--r-card); background: #000; }
 	/* Phones have no top bar (it is hidden under 767 px), only the tab bar over the bottom: its buttons, padding and 1px border. */
 	@media (max-width: 767px) {
 		.wrap { height: max(320px, calc(100dvh - var(--tabbar) - var(--tabbar-pad) - 1px - env(safe-area-inset-bottom))); }

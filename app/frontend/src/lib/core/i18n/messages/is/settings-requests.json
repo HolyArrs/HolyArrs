@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Boðið þegar 4K-gæði hafa verið stillt hér að ofan",
 	"settings.requests.approvals": "Samþykktir",
 	"settings.requests.autoApprove": "Samþykkja beiðnir sjálfkrafa",
-	"settings.requests.autoApproveNote": "Af = beiðnir þeirra bíða eftir þér. Titlar af Plex-áhorfslista fylgja sama rofa.",
+	"settings.requests.autoApproveKinds": "Af = þær beiðnir bíða eftir þér. Tónlist fylgir Kvikmyndir. Titlar af Plex-áhorfslista fylgja sömu rofum.",
 	"settings.requests.ownerTag": "Eigandi",
 	"settings.requests.choiceAdd": "Bæta við gæðum",
 	"settings.requests.choiceNew": "Ný gæði",

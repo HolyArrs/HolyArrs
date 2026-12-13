@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} დღეში",
 	"settings.health.lowSpace": "გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია (MB)",
 	"settings.health.lowSpaceHint": "ბიბლიოთეკის თითო საქაღალდის დისკზე",
+	"settings.health.fullDays": "გაფრთხილება, როცა დისკი ამ ვადაში გაივსება (დღე)",
+	"settings.health.fullDaysHint": "ბოლო 30 დღის ტემპით. 0 თიშავს",
 	"settings.health.minutes": "შემოწმება ყოველ (წუთი)",
 	"settings.health.guard": "შეტყობინება ზედიზედ ამდენი გაშვების შემდეგ",
 	"settings.health.guardHint": "ერთჯერადი ხარვეზები შეტყობინებას არ იწვევს",

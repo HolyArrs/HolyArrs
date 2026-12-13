@@ -31,6 +31,12 @@ A movie or TV show opened from the Library starts on its **Library** tab, at the
 
 Change either in **Settings → My account → Preferences**: **Library titles open at** and **Other titles open at**, each **Overview** or **Library**. The choices are saved on your account across devices. A title that is not in your Library yet always opens on Overview. Music pages are unchanged. Returning to the Library keeps your filters.
 
+## Find shows with missing episodes
+
+Open **Sort & filter** and pick **Has missing episodes** under **Status**. It lists every show with an aired episode that has no file, whether or not it is kept up to date. Open the line under a show to see which episodes. Nothing is searched for or downloaded by picking it.
+
+**Missing** is narrower: it counts only episodes that are kept up to date.
+
 ## Filter by Library folder
 
 People who manage the Library can open **Sort & filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.
@@ -47,7 +53,7 @@ Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **D
 
 | Showing | Sorts |
 |---|---|
-| Movies | Status, Name, Year, Score, Out, Added, Size, Runtime, Quality |
+| Movies | Status, Name, Year, Score, Out, Cinema release, Digital release, Physical release, Added, Size, Runtime, Quality |
 | TV shows | Status, Name, Next episode, Last aired, Progress, Added, Year, Score, Size, Network, Quality |
 | Music | Status, Name, Progress, Added, Size, Next release |
 | The whole Library | Name, Year, Score, Added, Size |
@@ -69,6 +75,8 @@ Pick the selected resolution again, remove its chip or select **Clear filters** 
 - Titles already in your Library get their score over the next few scheduled refreshes, up to 300 movies and 300 shows each run. To fill every title now, open **Settings > Schedules** and select **Run now** on **Refresh movie details** and **Refresh show details**. With **Refresh movie details** turned off, movies fill only with **Run now**.
 
 ### Out
+
+**Cinema release**, **Digital release** and **Physical release** each sort by that one date; a movie without it stays at the bottom. While you sort by one of them, its own column shows that date right after Status. You can also turn the three date columns on for good in the column picker.
 
 **Out** sorts movies by the date they come home: the digital release date when it is known, else the physical date, else the cinema date.
 

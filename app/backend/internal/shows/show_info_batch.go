@@ -112,6 +112,7 @@ func InfosOf(ctx context.Context, db database.Lister, ts []mediafiles.Title) (ma
 				si.Episodes += s.Episodes
 				si.NotOutYet += s.NotOutYet
 				si.InLibrary += s.InLibrary
+				si.Gaps += s.Gaps
 			}
 			si.Missing += s.Missing
 			si.BetterWanted += s.BetterWanted

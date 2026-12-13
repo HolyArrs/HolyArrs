@@ -61,6 +61,7 @@ func (h *Handlers) sourceRoutes(m *webserver.Router) {
 
 func (h *Handlers) searchRoutes(m *webserver.Router) {
 	m.Handle("GET /api/v1/titles/{id}/releases", webserver.PermManageLibrary, http.HandlerFunc(h.titleReleases))
+	m.Handle("GET /api/v1/titles/{id}/held-better", webserver.PermManageLibrary, http.HandlerFunc(h.heldBetterCopies))
 	m.Handle("POST /api/v1/releases/{id}/choose", webserver.PermManageLibrary, http.HandlerFunc(h.chooseRelease))
 	m.Handle("POST /api/v1/releases/{id}/turn-down", webserver.PermManageLibrary, http.HandlerFunc(h.turnDownRelease))
 	m.Handle("POST /api/v1/releases/name-check", webserver.PermManageLibrary, http.HandlerFunc(h.nameCheck))

@@ -26,6 +26,7 @@ type Info struct {
 	Seasons       []SeasonSummary `json:"seasons"`
 	Episodes      int             `json:"episodes"`
 	Missing       int             `json:"missing"`
+	Gaps          int             `json:"gaps"` // as a season's, specials only when kept
 	NotOutYet     int             `json:"not_out_yet"`
 	InLibrary     int             `json:"in_library"`
 	BetterWanted  int             `json:"better_wanted"`
@@ -126,6 +127,7 @@ type SeasonSummary struct {
 	Aired        int           `json:"aired"`
 	InLibrary    int           `json:"in_library"`    // episodes with a file in the main Version
 	Missing      int           `json:"missing"`       // aired, kept up to date, no file yet
+	Gaps         int           `json:"-"`             // aired, no file, kept up to date or not
 	BetterWanted int           `json:"better_wanted"` // in the Library, a better copy is sought
 	NotOutYet    int           `json:"not_out_yet"`
 	Kept         int           `json:"kept"`        // episodes whose own Keep up to date switch is on
@@ -291,6 +293,15 @@ func (ss *SeasonSummary) tally(air sql.NullString, day string, keep bool, state 
 		}
 	}
 	st := mediafiles.SlotState(state)
+	if aired && !hasFile {
+		switch st {
+		case mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotChosen,
+			mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting, mediafiles.SlotFailed,
+			mediafiles.SlotNeedsADecision, mediafiles.SlotRejected:
+			// The same states the episode list shows under Missing, so the count and the list agree.
+			ss.Gaps++
+		}
+	}
 	if hasFile && st != mediafiles.SlotInLibrary && st != mediafiles.SlotBetterWanted {
 		ss.InLibrary++
 		switch st {

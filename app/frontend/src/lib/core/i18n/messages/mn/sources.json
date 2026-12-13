@@ -117,5 +117,14 @@
 	"sources.groups.add": "Нэмэх",
 	"sources.groups.download": "Татах",
 	"sources.groups.sent": "Илгээсэн",
-	"sources.groups.sentTo": "{name} руу илгээсэн"
+	"sources.groups.sentTo": "{name} руу илгээсэн",
+	"sources.suggest.title": "Санал болгох сайтууд",
+	"sources.suggest.hint": "Бүртгэл хэрэггүй. Нэмэхийн тулд нэгийг нь дарна уу.",
+	"sources.suggest.anime": "Аниме",
+	"sources.suggest.failed": "Эх сурвалжийг нэмж чадсангүй",
+	"sources.suggest.all": "Бүгд",
+	"sources.suggest.more": "Бусад суурилагдсан сайтууд ({n})",
+	"sources.suggest.filter": "Сайтуудыг харуулах:",
+	"sources.suggest.account": "Таны бүртгэл хэрэгтэй",
+	"sources.suggest.noneHere": "Үүнд өөр сайт алга."
 }

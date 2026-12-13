@@ -234,6 +234,9 @@ func fill(ctx context.Context, tx *sql.Tx, in OutsideListInput, l *domain.Outsid
 	}
 	folder := in.LibraryFolderID
 	if folder == 0 {
+		folder = library.RulesFolder(ctx, tx, in.PickRulesID, kind)
+	}
+	if folder == 0 {
 		if err := tx.QueryRow(fillSQL, kind).Scan(&folder); errors.Is(err, sql.ErrNoRows) {
 			return noFolder
 		} else if err != nil {

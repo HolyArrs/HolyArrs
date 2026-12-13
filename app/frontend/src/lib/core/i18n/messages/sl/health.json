@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Še ni ničesar za preverjanje: dodan ni noben vir ali prenašalnik.",
 	"health.sections.of": "od",
 	"health.sections.pctUsed": "Porabljeno {pct} %",
+	"health.sections.fullOn": "S tem tempom bo poln okoli {date}",
 	"health.sections.readNote": "Preberi opombo",
 	"health.support.heading": "HolyArrs gradi ena oseba, javno.",
 	"health.support.p1": "Živjo, sem Luis. HolyArrs sem začel, ker sem se naveličal poganjati šest aplikacij za eno opravilo. Zdaj je to ena aplikacija, ki najde, prenese, podnapiše in razvrsti tvoje serije in filme, in je brezplačna za vse, ki jo uporabljajo.",

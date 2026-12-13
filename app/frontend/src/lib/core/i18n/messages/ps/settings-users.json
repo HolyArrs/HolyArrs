@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "د سرلیکونو غوښتنه",
 	"settings.users.permAsk4k": "د 4K غوښتنه",
-	"settings.users.permAuto": "غوښتنې پرته له انتظاره منل کېږي",
+	"settings.users.permAutoMovies": "د فلم غوښتنې پرته له انتظاره منل کېږي",
+	"settings.users.permAutoShows": "د لړۍ غوښتنې پرته له انتظاره منل کېږي",
 	"settings.users.permApprove": "غوښتنې منل یا ردول",
 	"settings.users.permLibrary": "د کتابتون چلول",
 	"settings.users.permSettings": "د تنظیماتو بدلول",

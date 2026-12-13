@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Disponível quando houver uma qualidade 4K definida acima",
 	"settings.requests.approvals": "Aprovações",
 	"settings.requests.autoApprove": "Aprovar pedidos automaticamente",
-	"settings.requests.autoApproveNote": "Desligado = os pedidos dessa pessoa esperam por si. Os títulos da watchlist do Plex seguem o mesmo interruptor.",
+	"settings.requests.autoApproveKinds": "Desligado = esses pedidos esperam por si. A música segue Filmes. Os títulos da watchlist do Plex seguem os mesmos interruptores.",
 	"settings.requests.ownerTag": "Proprietário",
 	"settings.requests.choiceAdd": "Adicionar uma qualidade",
 	"settings.requests.choiceNew": "Nova qualidade",

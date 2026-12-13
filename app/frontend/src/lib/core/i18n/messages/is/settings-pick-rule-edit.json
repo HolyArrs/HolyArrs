@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Gæðaþrep",
 	"settings.pickRuleEdit.stepsDesc": "Best efst",
 	"settings.pickRuleEdit.stepsLegend": "Þrep sem HolyArrs má taka",
+	"settings.pickRuleEdit.equalAbove": "{step}: sama röð og þrepið fyrir ofan",
+	"settings.pickRuleEdit.equalGroup": "Jöfn röð: stigin ráða",
 	"settings.pickRuleEdit.goodEnough": "Nógu gott",
 	"settings.pickRuleEdit.goodEnoughAt": "Nógu gott við",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs hættir að leita að betra eintaki þegar skrá nær þessu þrepi.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spænskar útgáfur",
 	"settings.pickRuleEdit.spanishVersionsHint": "Veldu spænsku talsetningarnar: kastilísk frá Spáni eða Latino frá Rómönsku Ameríku. Afrit án útgáfu í nafninu kemur aldrei í stað valinnar. Ekkert valið: hvaða sem er.",
 	"settings.pickRuleEdit.spanishCast": "Kastilísk (Spánn)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nýir titlar með þessu gæðasetti fara hingað nema þú veljir möppu.",
+	"settings.pickRuleEdit.usualFolder": "Venjuleg mappa"
 }

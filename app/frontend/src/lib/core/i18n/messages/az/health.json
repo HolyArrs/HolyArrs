@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Hələ yoxlanılacaq heç nə yoxdur: mənbə və ya yükləyici əlavə edilməyib.",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "{pct}% istifadə olunub",
+	"health.sections.fullOn": "Bu sürətlə təxminən {date} tarixində dolacaq",
 	"health.sections.readNote": "Qeydi oxu",
 	"health.support.heading": "HolyArrs-ı bir nəfər, açıq şəkildə yaradır.",
 	"health.support.p1": "Salam, mən Luisəm. HolyArrs-ı ona görə başladım ki, bir iş üçün altı tətbiq işlətməkdən bezmişdim. İndi bu, seriallarınızı və filmlərinizi tapan, endirən, subtitr əlavə edən və yerləşdirən bir tətbiqdir və onu işlədən hər kəs üçün pulsuzdur.",

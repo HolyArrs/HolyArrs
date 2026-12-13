@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} päeva",
 	"settings.health.lowSpace": "Hoiata, kui vaba ruumi on alla (MB)",
 	"settings.health.lowSpaceHint": "Iga meediakogu kausta ketta kohta",
+	"settings.health.fullDays": "Hoiata, kui ketas saab täis (päevade jooksul)",
+	"settings.health.fullDaysHint": "Viimase 30 päeva tempo järgi. 0 lülitab välja",
 	"settings.health.minutes": "Kontrolli iga (minutit)",
 	"settings.health.guard": "Teavita pärast nii mitut korda järjest",
 	"settings.health.guardHint": "Ühekordsed tõrked ei anna teavitust",

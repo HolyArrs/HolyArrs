@@ -117,5 +117,14 @@
 	"sources.groups.add": "थप्नुहोस्",
 	"sources.groups.download": "डाउनलोड",
 	"sources.groups.sent": "पठाइयो",
-	"sources.groups.sentTo": "{name} मा पठाइयो"
+	"sources.groups.sentTo": "{name} मा पठाइयो",
+	"sources.suggest.title": "सुझाव गरिएका साइटहरू",
+	"sources.suggest.hint": "खाता चाहिँदैन। थप्न एउटा थिच्नुहोस्।",
+	"sources.suggest.anime": "एनिमे",
+	"sources.suggest.failed": "Source थप्न सकिएन",
+	"sources.suggest.all": "सबै",
+	"sources.suggest.more": "थप भित्री साइटहरू ({n})",
+	"sources.suggest.filter": "यसका लागि साइटहरू देखाउनुहोस्",
+	"sources.suggest.account": "तपाईंको खाता चाहिन्छ",
+	"sources.suggest.noneHere": "यसका लागि अरू साइट छैनन्।"
 }

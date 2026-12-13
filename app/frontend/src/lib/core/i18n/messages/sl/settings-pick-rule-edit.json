@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Stopnje kakovosti",
 	"settings.pickRuleEdit.stepsDesc": "Najboljše na vrhu",
 	"settings.pickRuleEdit.stepsLegend": "Stopnje, ki jih HolyArrs lahko sprejme",
+	"settings.pickRuleEdit.equalAbove": "{step}: enak rang kot stopnja nad njo",
+	"settings.pickRuleEdit.equalGroup": "Enak rang: odločajo točke",
 	"settings.pickRuleEdit.goodEnough": "Dovolj dobro",
 	"settings.pickRuleEdit.goodEnoughAt": "Dovolj dobro pri",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs neha iskati boljšo kopijo, ko datoteka doseže to stopnjo.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Španske različice",
 	"settings.pickRuleEdit.spanishVersionsHint": "Izberi španske sinhronizacije, ki jih želiš: kastiljsko iz Španije ali Latino iz Latinske Amerike. Kopija brez različice v imenu nikoli ne zamenja izbrane. Nič izbrano: katera koli.",
 	"settings.pickRuleEdit.spanishCast": "Kastiljščina (Španija)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Novi naslovi s tem naborom kakovosti gredo sem, razen če izberete mapo.",
+	"settings.pickRuleEdit.usualFolder": "Običajna mapa"
 }

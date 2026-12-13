@@ -14453,6 +14453,67 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/calendar.ics": {
+      "get": {
+        "parameters": [
+          {
+            "description": "A key holding only calendar_read, for apps that cannot send a header",
+            "in": "query",
+            "name": "key",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Which titles",
+            "in": "query",
+            "name": "titles",
+            "schema": {
+              "enum": [
+                "all",
+                "movies",
+                "shows",
+                "music"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "mine: only what the person follows",
+            "in": "query",
+            "name": "follows",
+            "schema": {
+              "enum": [
+                "mine"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "text/calendar": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "An iCalendar file"
+          },
+          "400": {
+            "description": "Unknown titles filter"
+          },
+          "401": {
+            "description": "API key not accepted"
+          }
+        },
+        "summary": "The Calendar as an iCal feed for calendar apps, 30 days back to 90 ahead",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "calendar_read"
+      }
+    },
     "/api/v1/collections": {
       "get": {
         "description": "Lists provider-identified movie series that currently have at least one active movie in the Library. For a Kid (a member with an age-rating limit), a series is listed only when it holds a movie their limit allows, and owned_titles counts only those.",
@@ -20746,7 +20807,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids]. A new rule always starts in preview. Needs the owner or an admin.",
+        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids], in_collection (the name of a collection on a Plex, Jellyfin, Emby or Silo server). A new rule always starts in preview. Needs the owner or an admin.",
         "responses": {
           "201": {
             "description": "The saved rule."
@@ -25069,6 +25130,47 @@
           "Alerts"
         ],
         "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/calendar-feed": {
+      "delete": {
+        "responses": {
+          "204": {
+            "description": "Removed"
+          },
+          "403": {
+            "description": "Only a signed-in browser"
+          }
+        },
+        "summary": "Remove your calendar link",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "responses": {
+          "200": {
+            "description": "on, created_at, last_used_at"
+          }
+        },
+        "summary": "Whether you have a calendar link",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "responses": {
+          "201": {
+            "description": "key and path"
+          },
+          "403": {
+            "description": "Only a signed-in browser"
+          }
+        },
+        "summary": "Make your calendar link; an older one stops. The key is shown only in this answer",
+        "x-holyarrs-part": "media",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
       }
@@ -29580,6 +29682,59 @@
         "summary": "Sign-in page picture",
         "tags": [
           "Sign-in"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "public",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/public/theme-assets/{id}/{version}/{file...}": {
+      "get": {
+        "description": "A picture or video of an installed pack; supports Range.",
+        "operationId": "getThemeAsset",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "path",
+            "name": "version",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "image/webp": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              },
+              "video/mp4": {
+                "schema": {
+                  "format": "binary",
+                  "type": "string"
+                }
+              }
+            },
+            "description": "the file"
+          },
+          "404": {
+            "description": "not installed or no such file"
+          }
+        },
+        "summary": "Theme pack file",
+        "tags": [
+          "Settings"
         ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "public",
@@ -36595,6 +36750,124 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/theme-packs": {
+      "get": {
+        "description": "The signed theme list with each pack's state (installed, available or needs_app), plus installed packs; error says why the list couldn't be fetched.",
+        "operationId": "listThemePacks",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"packs\": [...], \"error\": \"...\"}"
+          }
+        },
+        "summary": "List theme packs",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/theme-packs/import": {
+      "post": {
+        "description": "Installs a .theme or an offline bundle sent as the multipart field file (up to 5 MB). ?unsigned=1 confirms a theme the signed list does not name.",
+        "operationId": "importThemePack",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"installed\": [\"ocean\"], \"packs\": [...]}"
+          }
+        },
+        "summary": "Import a theme file",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/theme-packs/{id}": {
+      "delete": {
+        "description": "Deletes an installed pack and its files.",
+        "operationId": "removeThemePack",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"packs\": [...]}"
+          }
+        },
+        "summary": "Remove a theme pack",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "description": "Downloads the newest listed pack, checks it and swaps it in.",
+        "operationId": "installThemePack",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{\"packs\": [...]}"
+          }
+        },
+        "summary": "Install or update a theme pack",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/titles": {
       "get": {
         "description": "Every visible title with its Versions and Slots. An optional q matches literal word prefixes across local names, aliases and years, ignoring Latin accents. All words must match; FTS operators are treated as words. Removed titles and disabled parts stay hidden. For a Kid (a member with an age-rating limit), only the titles their limit allows are listed; titles without a rating, with a rating off the ladder, and music never pass a limit.",
@@ -37963,6 +38236,44 @@
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/held-better": {
+      "get": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "held": {
+                      "items": {
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Each held Release (release), the files it would replace (files), and the Slot to choose it for (slot_id, absent when it waits for several)."
+          }
+        },
+        "summary": "Held better copies of a title, each beside the files it would replace.",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
       }
     },
     "/api/v1/titles/{id}/keep": {
@@ -40355,7 +40666,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto_approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\" media_server (owner only) makes each person who joins with a name and password an account with the same name and password on that Jellyfin or Emby server, linked to them; media_libraries lists the library ids from GET /api/v1/users/invite-media it may see, or is left out for every library.",
+        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\" media_server (owner only) makes each person who joins with a name and password an account with the same name and password on that Jellyfin or Emby server, linked to them; media_libraries lists the library ids from GET /api/v1/users/invite-media it may see, or is left out for every library.",
         "operationId": "makeInvite",
         "requestBody": {
           "content": {
@@ -40497,7 +40808,7 @@
     },
     "/api/v1/users/new-people": {
       "put": {
-        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, ask_four_k, auto_approve and auto_approve_four_k are accepted; auto_approve_four_k needs auto_approve and ask_four_k.",
+        "description": "Owner only. The request permissions every new member starts with: people who sign in with Plex, Jellyfin, Emby, single sign-on or a trusted proxy, people imported from a media server, and invites that pick none. Kids stay ask-only. Only ask, ask_four_k, auto_approve (movies and music), auto_approve_shows and auto_approve_four_k are accepted; auto_approve_four_k needs ask_four_k and auto_approve or auto_approve_shows.",
         "operationId": "setNewPeoplePerms",
         "requestBody": {
           "content": {
@@ -40651,7 +40962,7 @@
         "x-holyarrs-scope": "admin"
       },
       "put": {
-        "description": "Role, permissions, state and age-rating limit; the owner cannot be changed here. max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). An empty max_rating clears the limit and a left-out one keeps it. Only members can have a limit; making someone an admin clears it. An unknown rating, a country other than US, or a limit on an admin answers 400. A person with a limit may hold only the ask and auto_approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\"",
+        "description": "Role, permissions, state and age-rating limit; the owner cannot be changed here. max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). An empty max_rating clears the limit and a left-out one keeps it. Only members can have a limit; making someone an admin clears it. An unknown rating, a country other than US, or a limit on an admin answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\"",
         "operationId": "editUser",
         "parameters": [
           {
@@ -41388,6 +41699,7 @@
     "admin": "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",
     "all": "Read, write and admin together (every route but the controls). Every key made before scopes existed holds this one.",
     "app": "A phone or TV app's sign-in (POST /api/v1/auth/app-tokens): the everyday routes its person may use (browse, search, ask, approve, messages, alerts, /live), never settings, people, sign-in security, the library or the system. An API key cannot be made with it.",
+    "calendar_read": "The calendar feed at /api/v1/calendar.ics only, for calendar apps. A key with only this scope may also be sent in the address as ?key=.",
     "compat": "The arr API only (/sonarr/ and /radarr/, for Seerr and Overseerr, and /lidarr/ for Prowlarr). Only the keys made for it (POST /api/v1/settings/old-app-api/keys/{side}) hold this scope; an API key cannot be made with it.",
     "control": "The controls: part switches, stage pause, resume and restart, reconnecting one linked app, whole-app restart, restart in safe mode and shut down.",
     "health_read": "Health states only, for monitoring companions.",

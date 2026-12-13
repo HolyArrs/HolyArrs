@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "egoera gorabeherak",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Abisatu leku librea hau baino txikiagoa denean",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "leku librea gutxi diskoa MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Abisatu diskoa epe honetan beteko denean",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "diskoa beteta data egunak aurreikuspena",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Bilatu HolyArrs-en bertsio berriagoa",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "eguneraketa egiaztatu egunero egunak",
 	"settings.index.health.hs-upd.release-feed.label": "Argitalpenen jarioa",

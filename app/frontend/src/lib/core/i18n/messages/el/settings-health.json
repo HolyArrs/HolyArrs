@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ημέρες",
 	"settings.health.lowSpace": "Προειδοποίηση όταν ο ελεύθερος χώρος είναι κάτω από (MB)",
 	"settings.health.lowSpaceHint": "Ανά δίσκο φακέλου βιβλιοθήκης",
+	"settings.health.fullDays": "Προειδοποίηση όταν ένας δίσκος θα γεμίσει μέσα σε (ημέρες)",
+	"settings.health.fullDaysHint": "Με τον ρυθμό των τελευταίων 30 ημερών. Το 0 το απενεργοποιεί",
 	"settings.health.minutes": "Έλεγχος κάθε (λεπτά)",
 	"settings.health.guard": "Ειδοποίηση μετά από τόσες διαδοχικές εκτελέσεις",
 	"settings.health.guardHint": "Αποφεύγει ειδοποιήσεις για μεμονωμένα στιγμιαία προβλήματα",

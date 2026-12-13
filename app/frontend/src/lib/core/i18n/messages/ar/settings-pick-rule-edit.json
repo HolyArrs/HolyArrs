@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "درجات الجودة",
 	"settings.pickRuleEdit.stepsDesc": "الأفضل في الأعلى",
 	"settings.pickRuleEdit.stepsLegend": "الدرجات التي يجوز لـ HolyArrs أخذها",
+	"settings.pickRuleEdit.equalAbove": "{step}: بنفس مرتبة الدرجة التي فوقها",
+	"settings.pickRuleEdit.equalGroup": "مرتبة متساوية: النقاط تحسم",
 	"settings.pickRuleEdit.goodEnough": "جودة كافية",
 	"settings.pickRuleEdit.goodEnoughAt": "تكفي عند",
 	"settings.pickRuleEdit.goodEnoughHint": "يتوقف HolyArrs عن البحث عن نسخة أفضل عندما يبلغ الملف هذه الدرجة.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "النسخ الإسبانية",
 	"settings.pickRuleEdit.spanishVersionsHint": "اختر الدبلجات الإسبانية التي تريدها: القشتالية من إسبانيا أو Latino من أمريكا اللاتينية. النسخة التي لا يذكر اسمها نسخة لا تحل أبدًا محل نسخة اخترتها. بلا اختيار: أي نسخة.",
 	"settings.pickRuleEdit.spanishCast": "القشتالية (إسبانيا)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "تذهب العناوين الجديدة بمجموعة الجودة هذه إلى هنا ما لم تختر مجلدًا.",
+	"settings.pickRuleEdit.usualFolder": "المجلد المعتاد"
 }

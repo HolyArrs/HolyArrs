@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "gezondheid flapperen",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Waarschuwen bij minder vrije ruimte dan",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "vrije ruimte weinig schijf MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Waarschuwen als een schijf vol raakt binnen",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "schijf vol datum dagen voorspelling",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Controleren op een nieuwere HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "updatecontrole dagelijks elke dagen update",
 	"settings.index.health.hs-upd.release-feed.label": "Releasefeed",

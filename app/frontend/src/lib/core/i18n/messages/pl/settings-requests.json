@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Dostępne, gdy powyżej zostanie ustawiona jakość 4K",
 	"settings.requests.approvals": "Zatwierdzanie",
 	"settings.requests.autoApprove": "Zatwierdzaj prośby automatycznie",
-	"settings.requests.autoApproveNote": "Wył. = ich prośby czekają na ciebie. Tytuły z listy Plex podlegają temu samemu przełącznikowi.",
+	"settings.requests.autoApproveKinds": "Wył. = te prośby czekają na ciebie. Muzyka podlega przełącznikowi Filmy. Tytuły z listy Plex podlegają tym samym przełącznikom.",
 	"settings.requests.ownerTag": "Właściciel",
 	"settings.requests.choiceAdd": "Dodaj jakość",
 	"settings.requests.choiceNew": "Nowa jakość",

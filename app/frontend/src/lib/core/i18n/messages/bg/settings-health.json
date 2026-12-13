@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} дни",
 	"settings.health.lowSpace": "Предупреждение при свободно място под (MB)",
 	"settings.health.lowSpaceHint": "За диск на всяка папка на библиотеката",
+	"settings.health.fullDays": "Предупреждавай, когато диск ще се запълни до (дни)",
+	"settings.health.fullDaysHint": "По темпото от последните 30 дни. 0 изключва",
 	"settings.health.minutes": "Проверка на всеки (минути)",
 	"settings.health.guard": "Известие след толкова поредни изпълнения",
 	"settings.health.guardHint": "Спира известията при еднократни смущения",

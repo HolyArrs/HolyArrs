@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Αίτημα τίτλων",
 	"settings.users.permAsk4k": "Αίτημα 4K",
-	"settings.users.permAuto": "Αιτήματα που εγκρίνονται χωρίς αναμονή",
+	"settings.users.permAutoMovies": "Αιτήματα ταινιών που εγκρίνονται χωρίς αναμονή",
+	"settings.users.permAutoShows": "Αιτήματα σειρών που εγκρίνονται χωρίς αναμονή",
 	"settings.users.permApprove": "Έγκριση ή απόρριψη αιτημάτων",
 	"settings.users.permLibrary": "Διαχείριση της Βιβλιοθήκης",
 	"settings.users.permSettings": "Αλλαγή ρυθμίσεων",

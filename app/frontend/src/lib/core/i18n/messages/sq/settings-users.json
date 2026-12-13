@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Kërko tituj",
 	"settings.users.permAsk4k": "Kërko 4K",
-	"settings.users.permAuto": "Kërkesat miratohen pa pritur",
+	"settings.users.permAutoMovies": "Kërkesat për filma miratohen pa pritur",
+	"settings.users.permAutoShows": "Kërkesat për seriale miratohen pa pritur",
 	"settings.users.permApprove": "Mirato ose refuzo kërkesat",
 	"settings.users.permLibrary": "Menaxho Bibliotekën",
 	"settings.users.permSettings": "Ndrysho cilësimet",

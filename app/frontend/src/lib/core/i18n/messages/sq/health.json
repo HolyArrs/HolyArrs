@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Ende asgjë për të kontrolluar: nuk është shtuar asnjë burim ose shkarkues.",
 	"health.sections.of": "nga",
 	"health.sections.pctUsed": "{pct}% e përdorur",
+	"health.sections.fullOn": "Plot rreth {date} me këtë ritëm",
 	"health.sections.readNote": "Lexo shënimin",
 	"health.support.heading": "HolyArrs ndërtohet nga një person, hapur para të gjithëve.",
 	"health.support.p1": "Përshëndetje, jam Luis. E nisa HolyArrs sepse u lodha duke mbajtur gjashtë aplikacione për një punë. Tani është një aplikacion që gjen, shkarkon, shton titra dhe rendit serialet dhe filmat e tu, dhe është falas për këdo që e përdor.",

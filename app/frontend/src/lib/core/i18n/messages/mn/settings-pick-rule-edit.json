@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Чанарын шатууд",
 	"settings.pickRuleEdit.stepsDesc": "Хамгийн сайн нь дээрээ",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs авч болох шатууд",
+	"settings.pickRuleEdit.equalAbove": "{step}: дээрх шаттай ижил эрэмбэ",
+	"settings.pickRuleEdit.equalGroup": "Тэнцүү эрэмбэ: оноо шийднэ",
 	"settings.pickRuleEdit.goodEnough": "Хангалттай",
 	"settings.pickRuleEdit.goodEnoughAt": "Хангалттай шат",
 	"settings.pickRuleEdit.goodEnoughHint": "Файл энэ шатанд хүрмэгц HolyArrs илүү сайн хувь хайхаа болино.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Испани хувилбарууд",
 	"settings.pickRuleEdit.spanishVersionsHint": "Хүссэн испани дубляжаа сонгоно уу: Испанийн кастиль эсвэл Латин Америкийн латино. Нэрэндээ хувилбаргүй хувь таны сонгосныг хэзээ ч солихгүй. Юу ч сонгоогүй: аль ч.",
 	"settings.pickRuleEdit.spanishCast": "Кастиль (Испани)",
-	"settings.pickRuleEdit.spanishLat": "Латино"
+	"settings.pickRuleEdit.spanishLat": "Латино",
+	"settings.pickRuleEdit.foldersDesc": "Та хавтас сонгоогүй бол энэ чанарын багцын шинэ гарчгууд энд орно.",
+	"settings.pickRuleEdit.usualFolder": "Ердийн хавтас"
 }

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "stanje treperenje",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Upozori kad je slobodnog prostora manje od",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "slobodan prostor nisko disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Upozori kada će disk biti pun za",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk pun datum dani prognoza",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Provjeri ima li novijeg HolyArrsa",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "provjera ažuriranja dnevno svakih dana",
 	"settings.index.health.hs-upd.release-feed.label": "Feed izdanja",

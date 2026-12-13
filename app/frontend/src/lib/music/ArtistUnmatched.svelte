@@ -214,13 +214,13 @@
 </Sheet>
 
 <style>
-	.um-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 14px 20px; border: 0; border-radius: 14px; background: var(--surface-2); color: var(--text); text-align: start; cursor: pointer; font: inherit; }
+	.um-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 14px 20px; border: 0; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); color: var(--text); text-align: start; cursor: pointer; font: inherit; }
 	.um-row:hover { background: color-mix(in srgb, var(--text) 8%, var(--surface-2)); }
 	.um-row:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
 	.um-row span, .um-text, .um-file { display: grid; gap: 3px; min-width: 0; }
 	.um-row b, .um-text b, .um-file b { font: 600 15px/1.2 var(--font-ui); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.um-row small, .um-text small, .um-file small { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); overflow-wrap: anywhere; }
-	.um-bulk { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 12px; border-radius: 12px; background: var(--surface-2); }
+	.um-bulk { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 16px; margin-bottom: 12px; border-radius: var(--r-card); background: var(--surface-2); }
 	.um-bulk span { display: grid; gap: 3px; min-width: 0; }
 	.um-bulk b { font: 600 15px/1.2 var(--font-ui); }
 	.um-bulk small { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
@@ -231,13 +231,13 @@
 	.um-alone { display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 8px 0; border: 0; background: none; color: var(--text-muted); font: 600 13px/1.2 var(--font-ui); cursor: pointer; }
 	/* The file beside the tracklist; stacked on a phone. */
 	.um-side { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 20px; align-items: start; }
-	.um-file { padding: 14px 16px; border-radius: 12px; background: var(--surface-2); position: sticky; top: 0; }
+	.um-file { padding: 14px 16px; border-radius: var(--r-card); background: var(--surface-2); position: sticky; top: 0; }
 	.um-file .um-path { font-size: 12px; }
 	.um-label { display: grid; gap: 6px; color: var(--text-muted); font: 600 13px/1.2 var(--font-ui); }
-	.um-label select { min-height: 40px; padding: 0 12px; border: 0; border-radius: 10px; background: var(--surface-2); color: var(--text); font: 500 15px/1.2 var(--font-ui); }
+	.um-label select { min-height: 40px; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: var(--surface-2); color: var(--text); font: 500 15px/1.2 var(--font-ui); }
 	.um-hint { margin: 14px 0 6px; color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.um-hint.warn { color: var(--warn-text, var(--text)); }
-	.um-tracks label { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-radius: 10px; cursor: pointer; }
+	.um-tracks label { display: flex; align-items: center; gap: 12px; padding: 10px 4px; border-radius: var(--r-btn); cursor: pointer; }
 	.um-tracks label.on { background: color-mix(in srgb, var(--accent) 12%, transparent); }
 	.um-tracks input { width: 18px; height: 18px; flex: none; accent-color: var(--accent); }
 	.um-tracks .um-text { flex: 1; }

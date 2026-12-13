@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "စစ်ရန် မရှိသေးပါ- ရင်းမြစ် သို့မဟုတ် Downloader မထည့်ရသေး။",
 	"health.sections.of": "၏",
 	"health.sections.pctUsed": "{pct}% သုံးပြီး",
+	"health.sections.fullOn": "ဤနှုန်းဖြင့် {date} ဝန်းကျင်တွင် ပြည့်မည်",
 	"health.sections.readNote": "မှတ်စုကို ဖတ်ရန်",
 	"health.support.heading": "HolyArrs ကို လူတစ်ယောက်တည်းက လူသိရှင်ကြား တည်ဆောက်နေသည်။",
 	"health.support.p1": "မင်္ဂလာပါ၊ ကျွန်တော် Luis ပါ။ အလုပ်တစ်ခုအတွက် app ခြောက်ခု run ရတာ ငြီးငွေ့လို့ HolyArrs ကို စခဲ့တာပါ။ အခု သင့်ရှိုးနဲ့ ရုပ်ရှင်တွေကို ရှာ၊ ဒေါင်းလုဒ်ဆွဲ၊ စာတန်းထိုးထည့်ပြီး စီပေးတဲ့ app တစ်ခုတည်း ဖြစ်လာပြီး run တဲ့သူတိုင်းအတွက် အခမဲ့ပါ။",

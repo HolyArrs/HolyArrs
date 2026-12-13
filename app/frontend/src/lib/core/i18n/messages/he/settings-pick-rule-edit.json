@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "שלבי איכות",
 	"settings.pickRuleEdit.stepsDesc": "הטוב ביותר למעלה",
 	"settings.pickRuleEdit.stepsLegend": "שלבים ש־HolyArrs רשאי לקחת",
+	"settings.pickRuleEdit.equalAbove": "{step}: אותו דירוג כמו הדרגה שמעל",
+	"settings.pickRuleEdit.equalGroup": "דירוג שווה: הנקודות מכריעות",
 	"settings.pickRuleEdit.goodEnough": "מספיק טוב",
 	"settings.pickRuleEdit.goodEnoughAt": "מספיק טוב ב",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs מפסיק לחפש עותק טוב יותר כשקובץ מגיע לשלב הזה.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "גרסאות ספרדיות",
 	"settings.pickRuleEdit.spanishVersionsHint": "בחרו את הדיבובים הספרדיים הרצויים: קסטיליאנית מספרד או Latino מאמריקה הלטינית. עותק בלי גרסה בשם לעולם לא מחליף גרסה שבחרתם. בלי בחירה: כל גרסה.",
 	"settings.pickRuleEdit.spanishCast": "קסטיליאנית (ספרד)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "כותרים חדשים בערכת האיכות הזו נשמרים כאן, אלא אם תבחרו תיקייה.",
+	"settings.pickRuleEdit.usualFolder": "התיקייה הרגילה"
 }

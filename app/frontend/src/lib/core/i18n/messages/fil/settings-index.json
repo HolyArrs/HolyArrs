@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "health flap health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Magbabala kapag mas mababa sa",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "libreng espasyo mababa disk MB free space low disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Magbabala kapag mapupuno ang disk sa loob ng",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk puno petsa araw taya",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Tingnan kung may mas bagong HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "pagsusuri ng update araw-araw kada araw update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "Release feed",

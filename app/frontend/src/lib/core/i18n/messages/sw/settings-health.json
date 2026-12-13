@@ -20,6 +20,8 @@
 	"settings.health.days": "siku {n}",
 	"settings.health.lowSpace": "Onya nafasi huru ikiwa chini ya (MB)",
 	"settings.health.lowSpaceHint": "Kwa kila diski ya folda ya Maktaba",
+	"settings.health.fullDays": "Onya diski itakapojaa ndani ya (siku)",
+	"settings.health.fullDaysHint": "Kwa kasi ya siku 30 zilizopita. 0 huizima",
 	"settings.health.minutes": "Kagua kila (dakika)",
 	"settings.health.guard": "Arifu baada ya mizunguko mingi hii mfululizo",
 	"settings.health.guardHint": "Huzuia hitilafu za mara moja kutoa arifa",

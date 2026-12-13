@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "ಮೇಲೆ 4K ಗುಣಮಟ್ಟ ಹೊಂದಿಸಿದ ಮೇಲೆ ನೀಡಲಾಗುತ್ತದೆ",
 	"settings.requests.approvals": "ಅನುಮೋದನೆಗಳು",
 	"settings.requests.autoApprove": "ವಿನಂತಿಗಳನ್ನು ತಾನಾಗಿಯೇ ಅನುಮೋದಿಸಿ",
-	"settings.requests.autoApproveNote": "ಆಫ್ = ಅವರ ವಿನಂತಿಗಳು ನಿಮಗಾಗಿ ಕಾಯುತ್ತವೆ. Plex ವಾಚ್‌ಲಿಸ್ಟ್ ಶೀರ್ಷಿಕೆಗಳೂ ಇದೇ ಸ್ವಿಚ್ ಅನುಸರಿಸುತ್ತವೆ.",
+	"settings.requests.autoApproveKinds": "ಆಫ್ = ಆ ವಿನಂತಿಗಳು ನಿಮಗಾಗಿ ಕಾಯುತ್ತವೆ. ಸಂಗೀತವು ಚಲನಚಿತ್ರಗಳು ಅನುಸರಿಸುತ್ತದೆ. Plex ವಾಚ್‌ಲಿಸ್ಟ್ ಶೀರ್ಷಿಕೆಗಳೂ ಇದೇ ಸ್ವಿಚ್‌ಗಳನ್ನು ಅನುಸರಿಸುತ್ತವೆ.",
 	"settings.requests.ownerTag": "ಮಾಲೀಕ",
 	"settings.requests.choiceAdd": "ಗುಣಮಟ್ಟ ಸೇರಿಸಿ",
 	"settings.requests.choiceNew": "ಹೊಸ ಗುಣಮಟ್ಟ",

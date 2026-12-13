@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Шалгах зүйл алга: эх үүсвэр эсвэл татагч нэмээгүй байна.",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "{pct}% ашигласан",
+	"health.sections.fullOn": "Энэ хурдаар {date} орчимд дүүрнэ",
 	"health.sections.readNote": "Тэмдэглэлийг унших",
 	"health.support.heading": "HolyArrs-г нэг хүн нээлттэйгээр бүтээдэг.",
 	"health.support.p1": "Сайн уу, би Луис. Нэг ажил хийхийн тулд зургаан апп ажиллуулахаас залхсан учраас HolyArrs-г эхлүүлсэн. Одоо энэ нь таны цуврал, киног олж, татаж, хадмал нэмж, байрлуулдаг нэг апп бөгөөд ажиллуулдаг хүн бүрт үнэгүй.",

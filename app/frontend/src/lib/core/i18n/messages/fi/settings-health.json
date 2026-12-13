@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} päivää",
 	"settings.health.lowSpace": "Varoita, kun vapaata tilaa on alle (Mt)",
 	"settings.health.lowSpaceHint": "Kirjastokansion levyä kohden",
+	"settings.health.fullDays": "Varoita, kun levy täyttyy (päivien) kuluessa",
+	"settings.health.fullDaysHint": "Viimeisen 30 päivän tahdilla. 0 poistaa käytöstä",
 	"settings.health.minutes": "Tarkista joka (minuuttia)",
 	"settings.health.guard": "Ilmoita näin monen peräkkäisen ajon jälkeen",
 	"settings.health.guardHint": "Estää yksittäisiä häiriöitä aiheuttamasta ilmoitusta",

@@ -20,6 +20,8 @@
 	"settings.health.days": "දින {n}කට වරක්",
 	"settings.health.lowSpace": "නිදහස් ඉඩ මීට අඩු විට අනතුරු අඟවන්න (MB)",
 	"settings.health.lowSpaceHint": "එක් එක් පුස්තකාල ෆෝල්ඩර තැටියට",
+	"settings.health.fullDays": "තැටිය මේ කාලය තුළ පිරෙන විට අවවාද කරන්න (දින)",
+	"settings.health.fullDaysHint": "පසුගිය දින 30 වේගය අනුව. 0 එය ක්‍රියාවිරහිත කරයි",
 	"settings.health.minutes": "පරීක්ෂා කරන්නේ (මිනිත්තු)",
 	"settings.health.guard": "අනුපිළිවෙලින් මෙතරම් ධාවන වලින් පසු දැනුම් දෙන්න",
 	"settings.health.guardHint": "එක් වරක ඇතිවන බාධා දැනුම්දීමෙන් වළක්වයි",

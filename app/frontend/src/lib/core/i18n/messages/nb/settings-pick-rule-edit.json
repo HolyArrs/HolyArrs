@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kvalitetstrinn",
 	"settings.pickRuleEdit.stepsDesc": "Best øverst",
 	"settings.pickRuleEdit.stepsLegend": "Trinn HolyArrs kan ta",
+	"settings.pickRuleEdit.equalAbove": "{step}: samme rang som trinnet over",
+	"settings.pickRuleEdit.equalGroup": "Lik rang: poeng avgjør",
 	"settings.pickRuleEdit.goodEnough": "Bra nok",
 	"settings.pickRuleEdit.goodEnoughAt": "Bra nok ved",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs slutter å lete etter en bedre kopi når en fil når dette trinnet.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spanske versjoner",
 	"settings.pickRuleEdit.spanishVersionsHint": "Velg de spanske dubbingene du vil ha: kastiljansk fra Spania eller Latino fra Latin-Amerika. En kopi uten versjon i navnet erstatter aldri en valgt. Ingen valgt: alle.",
 	"settings.pickRuleEdit.spanishCast": "Kastiljansk (Spania)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Nye titler med dette kvalitetssettet havner her, med mindre du velger en mappe.",
+	"settings.pickRuleEdit.usualFolder": "Vanlig mappe"
 }

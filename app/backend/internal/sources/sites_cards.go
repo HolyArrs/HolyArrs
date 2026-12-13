@@ -18,7 +18,7 @@ import (
 
 // cardSite is the add form's entry for a carded site.
 func cardSite(id string) Site {
-	c := cards.Builtin()[id]
+	c := cards.Current()[id]
 	if c == nil {
 		return Site{}
 	}

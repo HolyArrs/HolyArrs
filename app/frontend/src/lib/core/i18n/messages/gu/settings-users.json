@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ટાઇટલની વિનંતી કરો",
 	"settings.users.permAsk4k": "4K ની વિનંતી કરો",
-	"settings.users.permAuto": "વિનંતીઓ રાહ જોયા વિના મંજૂર",
+	"settings.users.permAutoMovies": "ફિલ્મની વિનંતીઓ રાહ જોયા વિના મંજૂર",
+	"settings.users.permAutoShows": "સિરીઝની વિનંતીઓ રાહ જોયા વિના મંજૂર",
 	"settings.users.permApprove": "વિનંતીઓ મંજૂર કે નામંજૂર કરો",
 	"settings.users.permLibrary": "લાઇબ્રેરી ચલાવો",
 	"settings.users.permSettings": "સેટિંગ્સ બદલો",

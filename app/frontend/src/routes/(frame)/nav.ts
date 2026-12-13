@@ -197,7 +197,7 @@ export function writeSidebarPref(storage: Pick<Storage, 'setItem'> | undefined, 
 
 /** Maps a viewport width onto the three shell layouts. */
 export function shellMode(width: number): ShellMode {
-	return width < 768 ? 'phone' : width < 1024 ? 'tablet' : 'desktop';
+	return width < 768 ? 'phone' : width < 1120 ? 'tablet' : 'desktop';
 }
 
 /** Where the logo goes: Home, which every signed-in person may use (members see their own shelves). */

@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "작품 요청",
 	"settings.users.permAsk4k": "4K 요청",
-	"settings.users.permAuto": "기다리지 않고 요청 승인",
+	"settings.users.permAutoMovies": "기다리지 않고 영화 요청 승인",
+	"settings.users.permAutoShows": "기다리지 않고 시리즈 요청 승인",
 	"settings.users.permApprove": "요청 승인 또는 거부",
 	"settings.users.permLibrary": "라이브러리 운영",
 	"settings.users.permSettings": "설정 변경",

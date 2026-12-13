@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Ditawarkan apabila kualiti 4K disediakan di atas",
 	"settings.requests.approvals": "Kelulusan",
 	"settings.requests.autoApprove": "Luluskan permintaan secara automatik",
-	"settings.requests.autoApproveNote": "Mati = permintaan mereka menunggu anda. Tajuk daripada senarai tontonan Plex mengikut suis yang sama.",
+	"settings.requests.autoApproveKinds": "Mati = permintaan itu menunggu anda. Muzik mengikut Filem. Tajuk daripada senarai tontonan Plex mengikut suis yang sama.",
 	"settings.requests.ownerTag": "Pemilik",
 	"settings.requests.choiceAdd": "Tambah kualiti",
 	"settings.requests.choiceNew": "Kualiti baharu",

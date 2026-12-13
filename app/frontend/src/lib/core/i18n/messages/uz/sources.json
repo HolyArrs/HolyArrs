@@ -117,5 +117,14 @@
 	"sources.groups.add": "Qo'shish",
 	"sources.groups.download": "Yuklab olish",
 	"sources.groups.sent": "Yuborildi",
-	"sources.groups.sentTo": "{name} ga yuborildi"
+	"sources.groups.sentTo": "{name} ga yuborildi",
+	"sources.suggest.title": "Tavsiya etilgan saytlar",
+	"sources.suggest.hint": "Hisob kerak emas. Qo'shish uchun birini bosing.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Manbani qo'shib bo'lmadi",
+	"sources.suggest.all": "Hammasi",
+	"sources.suggest.more": "Boshqa ichki saytlar ({n})",
+	"sources.suggest.filter": "Saytlarni ko'rsatish:",
+	"sources.suggest.account": "Hisobingiz kerak",
+	"sources.suggest.noneHere": "Buning uchun boshqa sayt yo'q."
 }

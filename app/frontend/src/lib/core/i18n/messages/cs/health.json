@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Zatím není co kontrolovat: není přidán žádný zdroj ani stahovač.",
 	"health.sections.of": "z",
 	"health.sections.pctUsed": "využito {pct} %",
+	"health.sections.fullOn": "Tímto tempem bude plný kolem {date}",
 	"health.sections.readNote": "Přečíst poznámku",
 	"health.support.heading": "HolyArrs tvoří jeden člověk, otevřeně.",
 	"health.support.p1": "Ahoj, jsem Luis. HolyArrs jsem začal, protože mě unavovalo provozovat šest aplikací na jednu práci. Teď je to jedna aplikace, která najde, stáhne, otitulkuje a uspořádá tvoje seriály a filmy, a je zdarma pro každého, kdo ji provozuje.",

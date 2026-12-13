@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Offered once a 4K quality is set up above",
 	"settings.requests.approvals": "Approvals",
 	"settings.requests.autoApprove": "Approve requests automatically",
-	"settings.requests.autoApproveNote": "Off = their requests wait for you. Plex watchlist titles follow the same switch.",
+	"settings.requests.autoApproveKinds": "Off = those requests wait for you. Music follows Movies. Plex watchlist titles follow the same switches.",
 	"settings.requests.ownerTag": "Owner",
 	"settings.requests.choiceAdd": "Add a quality",
 	"settings.requests.choiceNew": "New quality",

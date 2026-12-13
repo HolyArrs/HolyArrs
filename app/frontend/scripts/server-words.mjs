@@ -248,6 +248,7 @@ for (const line of ['Coming {day}', 'Premieres {date}', 'Season {season} coming'
 for (const line of ['{language} is wanted', '{language} is the original language', 'language {language} not wanted',
 	'no language in the name; assumed the original language, {language}, not wanted', 'no language in the name; assumed the original language',
 	'dual or multi audio with no language named; audio languages get checked at import', 'also has the original language',
+	'dual or multi audio with no language named; no wanted language confirmed',
 	'Release names do not show {language} audio; inspected media decides at import', 'MULTI or DUAL may hold {language} audio; inspected media decides at import',
 	'the name has no {language} audio, which this Version needs']) handLines[line] = 'mediafiles';
 // Files whose fmt.Sprintf lines are display text (card lines, labels).

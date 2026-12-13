@@ -117,5 +117,14 @@
 	"sources.groups.add": "Thêm",
 	"sources.groups.download": "Tải xuống",
 	"sources.groups.sent": "Đã gửi",
-	"sources.groups.sentTo": "Đã gửi tới {name}"
+	"sources.groups.sentTo": "Đã gửi tới {name}",
+	"sources.suggest.title": "Trang được gợi ý",
+	"sources.suggest.hint": "Không cần tài khoản. Bấm một trang để thêm.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Không thể thêm Nguồn",
+	"sources.suggest.all": "Tất cả",
+	"sources.suggest.more": "Thêm trang tích hợp ({n})",
+	"sources.suggest.filter": "Hiện trang cho",
+	"sources.suggest.account": "Cần tài khoản của bạn",
+	"sources.suggest.noneHere": "Không còn trang nào cho mục này."
 }

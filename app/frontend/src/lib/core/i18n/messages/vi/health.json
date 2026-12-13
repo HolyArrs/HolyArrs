@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Chưa có gì để kiểm tra: chưa thêm nguồn hay trình tải nào.",
 	"health.sections.of": "trên",
 	"health.sections.pctUsed": "Đã dùng {pct}%",
+	"health.sections.fullOn": "Đầy vào khoảng {date} với tốc độ này",
 	"health.sections.readNote": "Đọc lời nhắn",
 	"health.support.heading": "HolyArrs do một người làm, một cách công khai.",
 	"health.support.p1": "Chào bạn, mình là Luis. Mình bắt đầu HolyArrs vì đã quá mệt khi phải chạy sáu ứng dụng cho một việc. Giờ chỉ còn một ứng dụng tìm, tải, thêm phụ đề và sắp xếp phim bộ lẫn phim lẻ của bạn, và nó miễn phí cho mọi người dùng.",

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Чекори на квалитет",
 	"settings.pickRuleEdit.stepsDesc": "Најдобриот на врвот",
 	"settings.pickRuleEdit.stepsLegend": "Чекори што HolyArrs може да ги земе",
+	"settings.pickRuleEdit.equalAbove": "{step}: ист ранг како чекорот погоре",
+	"settings.pickRuleEdit.equalGroup": "Еднаков ранг: одлучуваат поените",
 	"settings.pickRuleEdit.goodEnough": "Доволно добро",
 	"settings.pickRuleEdit.goodEnoughAt": "Доволно добро на",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs престанува да бара подобра копија кога датотеката ќе го достигне овој чекор.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Шпански верзии",
 	"settings.pickRuleEdit.spanishVersionsHint": "Изберете ги шпанските синхронизации што ги сакате: кастилска од Шпанија или латино од Латинска Америка. Копија без верзија во името никогаш не ја заменува избраната. Ништо избрано: која било.",
 	"settings.pickRuleEdit.spanishCast": "Кастилска (Шпанија)",
-	"settings.pickRuleEdit.spanishLat": "Латино"
+	"settings.pickRuleEdit.spanishLat": "Латино",
+	"settings.pickRuleEdit.foldersDesc": "Новите наслови со овој сет за квалитет одат тука, освен ако не изберете папка.",
+	"settings.pickRuleEdit.usualFolder": "Вообичаената папка"
 }

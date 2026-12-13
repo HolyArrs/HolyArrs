@@ -117,5 +117,14 @@
 	"sources.groups.add": "Додати",
 	"sources.groups.download": "Завантажити",
 	"sources.groups.sent": "Надіслано",
-	"sources.groups.sentTo": "Надіслано до {name}"
+	"sources.groups.sentTo": "Надіслано до {name}",
+	"sources.suggest.title": "Пропоновані сайти",
+	"sources.suggest.hint": "Обліковий запис не потрібен. Натисніть, щоб додати.",
+	"sources.suggest.anime": "Аніме",
+	"sources.suggest.failed": "Не вдалося додати джерело",
+	"sources.suggest.all": "Усі",
+	"sources.suggest.more": "Інші вбудовані сайти ({n})",
+	"sources.suggest.filter": "Показати сайти для",
+	"sources.suggest.account": "Потрібен ваш обліковий запис",
+	"sources.suggest.noneHere": "Інших сайтів для цього немає."
 }

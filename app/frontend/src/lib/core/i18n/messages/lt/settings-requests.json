@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Siūloma, kai aukščiau nustatoma 4K kokybė",
 	"settings.requests.approvals": "Patvirtinimai",
 	"settings.requests.autoApprove": "Patvirtinti užklausas automatiškai",
-	"settings.requests.autoApproveNote": "Išjungta = jų užklausos laukia jūsų. Plex žiūrėjimo sąrašo pavadinimai paklūsta tam pačiam jungikliui.",
+	"settings.requests.autoApproveKinds": "Išjungta = tos užklausos laukia jūsų. Muzika paklūsta jungikliui Filmai. Plex žiūrėjimo sąrašo pavadinimai paklūsta tiems patiems jungikliams.",
 	"settings.requests.ownerTag": "Savininkas",
 	"settings.requests.choiceAdd": "Pridėti kokybę",
 	"settings.requests.choiceNew": "Nauja kokybė",

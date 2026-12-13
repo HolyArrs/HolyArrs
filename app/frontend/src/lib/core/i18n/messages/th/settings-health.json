@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} วัน",
 	"settings.health.lowSpace": "เตือนเมื่อพื้นที่ว่างต่ำกว่า (MB)",
 	"settings.health.lowSpaceHint": "ต่อดิสก์ของโฟลเดอร์ไลบรารี",
+	"settings.health.fullDays": "เตือนเมื่อดิสก์จะเต็มภายใน (วัน)",
+	"settings.health.fullDaysHint": "ตามอัตราของ 30 วันล่าสุด ใส่ 0 เพื่อปิด",
 	"settings.health.minutes": "ตรวจทุก (นาที)",
 	"settings.health.guard": "แจ้งเตือนหลังพบซ้ำกี่ครั้งติดกัน",
 	"settings.health.guardHint": "ป้องกันการแจ้งเตือนจากปัญหาชั่วคราว",

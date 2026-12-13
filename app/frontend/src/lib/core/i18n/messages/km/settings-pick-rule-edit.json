@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ជំហានគុណភាព",
 	"settings.pickRuleEdit.stepsDesc": "ល្អបំផុតនៅខាងលើ",
 	"settings.pickRuleEdit.stepsLegend": "ជំហានដែល HolyArrs អាចយក",
+	"settings.pickRuleEdit.equalAbove": "{step}: ចំណាត់ថ្នាក់ស្មើនឹងកម្រិតខាងលើ",
+	"settings.pickRuleEdit.equalGroup": "ចំណាត់ថ្នាក់ស្មើគ្នា៖ ពិន្ទុជាអ្នកសម្រេច",
 	"settings.pickRuleEdit.goodEnough": "ល្អគ្រប់គ្រាន់",
 	"settings.pickRuleEdit.goodEnoughAt": "ល្អគ្រប់គ្រាន់នៅ",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs ឈប់ស្វែងរកច្បាប់ល្អជាង ពេលឯកសារដល់ជំហាននេះ។",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "កំណែអេស្ប៉ាញ",
 	"settings.pickRuleEdit.spanishVersionsHint": "រើសការបញ្ចូលសំឡេងអេស្ប៉ាញដែលអ្នកចង់បាន៖ Castilian ពីអេស្ប៉ាញ ឬ Latino ពីអាមេរិកឡាទីន។ ច្បាប់ដែលគ្មានកំណែក្នុងឈ្មោះ មិនដែលជំនួសមួយដែលអ្នកបានរើសទេ។ មិនបានរើស៖ ណាមួយក៏បាន។",
 	"settings.pickRuleEdit.spanishCast": "Castilian (អេស្ប៉ាញ)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "ចំណងជើងថ្មីក្នុងឈុតគុណភាពនេះចូលទីនេះ លុះត្រាតែអ្នកជ្រើសថតផ្សេង។",
+	"settings.pickRuleEdit.usualFolder": "ថតធម្មតា"
 }

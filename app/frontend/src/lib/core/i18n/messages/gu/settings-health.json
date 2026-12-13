@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} દિવસ",
 	"settings.health.lowSpace": "ખાલી જગ્યા આનાથી ઓછી હોય ત્યારે ચેતવો (MB)",
 	"settings.health.lowSpaceHint": "દરેક લાઇબ્રેરી ફોલ્ડરની ડિસ્ક માટે",
+	"settings.health.fullDays": "ડિસ્ક આટલા સમયમાં ભરાઈ જવાની હોય ત્યારે ચેતવો (દિવસ)",
+	"settings.health.fullDaysHint": "છેલ્લા 30 દિવસની ઝડપ મુજબ. 0 તેને બંધ કરે છે",
 	"settings.health.minutes": "દર આટલે તપાસો (મિનિટ)",
 	"settings.health.guard": "સળંગ આટલી વાર પછી Alert",
 	"settings.health.guardHint": "એક વારની ગરબડ પર Alert રોકે છે",

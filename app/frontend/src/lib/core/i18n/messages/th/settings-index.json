@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "สถานะ กระพริบ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "เตือนเมื่อพื้นที่ว่างต่ำกว่า",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "พื้นที่ว่าง ต่ำ ดิสก์ MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "เตือนเมื่อดิสก์จะเต็มภายใน",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ดิสก์ เต็ม วันที่ วัน คาดการณ์",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "ตรวจหา HolyArrs ที่ใหม่กว่า",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "ตรวจอัปเดต ทุกวัน ทุก วัน",
 	"settings.index.health.hs-upd.release-feed.label": "ฟีดรีลีส",

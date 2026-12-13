@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "উপরে 4K কোয়ালিটি সেট করা হলে দেখানো হবে",
 	"settings.requests.approvals": "অনুমোদন",
 	"settings.requests.autoApprove": "অনুরোধ স্বয়ংক্রিয়ভাবে অনুমোদন করুন",
-	"settings.requests.autoApproveNote": "বন্ধ = তাদের অনুরোধ আপনার জন্য অপেক্ষা করে। Plex ওয়াচলিস্টের শিরোনামও একই সুইচ মানে।",
+	"settings.requests.autoApproveKinds": "বন্ধ = সেই অনুরোধগুলো আপনার জন্য অপেক্ষা করে। মিউজিক সিনেমা অনুসরণ করে। Plex ওয়াচলিস্টের শিরোনামও একই সুইচগুলো মানে।",
 	"settings.requests.ownerTag": "মালিক",
 	"settings.requests.choiceAdd": "কোয়ালিটি যোগ করুন",
 	"settings.requests.choiceNew": "নতুন কোয়ালিটি",

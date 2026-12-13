@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Tarjotaan, kun 4K-laatu on asetettu yllä",
 	"settings.requests.approvals": "Hyväksynnät",
 	"settings.requests.autoApprove": "Hyväksy pyynnöt automaattisesti",
-	"settings.requests.autoApproveNote": "Pois = heidän pyyntönsä odottavat sinua. Plex-katselulistan nimikkeet seuraavat samaa kytkintä.",
+	"settings.requests.autoApproveKinds": "Pois = nämä pyynnöt odottavat sinua. Musiikki seuraa kytkintä Elokuvat. Plex-katselulistan nimikkeet seuraavat samoja kytkimiä.",
 	"settings.requests.ownerTag": "Omistaja",
 	"settings.requests.choiceAdd": "Lisää laatu",
 	"settings.requests.choiceNew": "Uusi laatu",

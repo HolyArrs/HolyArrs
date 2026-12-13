@@ -41,28 +41,17 @@
 		<div class="say"><b id="th-mode">{t('accounts.theme.mode')}</b><span class="hint">{t('accounts.theme.modeDesc')}</span></div>
 		<div class="ctl"><SegmentedControl label={t('accounts.theme.mode')} options={modes} bind:value={mode} testid="theme-mode" onchange={(v) => switchTheme({ mode: v })} /></div>
 	</div>
-	<div class="row">
-		<div class="say"><b>{t('accounts.theme.accent')}</b><span class="hint">{t('accounts.theme.accentDesc')}</span></div>
-		<div class="ctl accent">
-			<SegmentedControl label={t('accounts.theme.accent')} options={ways} bind:value={way} size="sm" wrap testid="theme-accent" onchange={setWay} />
-			{#if way === 'custom'}
-				<label class="swatch" title={t('accounts.theme.accentPick')}>
-					<input type="color" value={colour} aria-label={t('accounts.theme.accentPick')} data-testid="theme-accent-colour" oninput={(e) => liveColour(e.currentTarget.value)} onchange={(e) => switchTheme({ accent: e.currentTarget.value })} />
-					<span class="hex" dir="ltr">{colour}</span>
-				</label>
-			{/if}
-		</div>
-	</div>
+	<!-- No accent setting; every theme uses its own accent. -->
 	<div class="row">
 		<label class="switch">
-			<input type="checkbox" checked={theme.colourBlind} data-testid="theme-colour-blind" onchange={(e) => switchTheme({ colourBlind: e.currentTarget.checked })} />
+			<input type="checkbox" checked={theme.colourBlind} data-testid="theme-colour-blind" onchange={(e) => switchTheme({ colourBlind: e.currentTarget.checked }, false)} />
 			<span class="sw" aria-hidden="true"></span>
 			<span class="say"><b>{t('accounts.theme.colourBlind')}</b><span class="hint">{t('accounts.theme.colourBlindDesc')}</span></span>
 		</label>
 	</div>
 	<div class="row">
 		<label class="switch">
-			<input type="checkbox" checked={theme.deviceOnly} data-testid="theme-device-only" onchange={(e) => switchTheme({ deviceOnly: e.currentTarget.checked })} />
+			<input type="checkbox" checked={theme.deviceOnly} data-testid="theme-device-only" onchange={(e) => switchTheme({ deviceOnly: e.currentTarget.checked }, false)} />
 			<span class="sw" aria-hidden="true"></span>
 			<span class="say"><b>{t('accounts.theme.deviceOnly')}</b><span class="hint">{t('accounts.theme.deviceOnlyDesc')}</span></span>
 		</label>
@@ -70,19 +59,13 @@
 </div>
 
 <style>
-	.rows { display: grid; }
+	.rows { display: grid; padding-bottom: 4px; margin-bottom: 8px; box-shadow: inset 0 -1px 0 var(--line); }
 	.row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding-block: 12px; }
 	.row + .row { box-shadow: inset 0 1px 0 var(--line); }
 	.say { display: grid; gap: 2px; min-width: min(100%, 220px); flex: 1 1 220px; }
 	.say b { font: 600 15px/1.35 var(--font-ui); }
 	.hint { color: var(--text-muted); font: var(--t-subhead); }
 	.ctl { flex: 0 1 auto; min-width: 0; }
-	.accent { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-	.swatch { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
-	.swatch input { width: 32px; height: 32px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; }
-	.swatch input::-webkit-color-swatch-wrapper { padding: 0; }
-	.swatch input::-webkit-color-swatch { border: 0; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line-strong); }
-	.hex { color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; }
 	.switch { width: 100%; }
 	@media (max-width: 560px) { .ctl { flex-basis: 100%; } }
 </style>

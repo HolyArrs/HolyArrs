@@ -420,6 +420,9 @@ export function cell(t: TitleView, c: Column, series: string): string {
 		case 'score': return scoreText(t) ? `★ ${scoreText(t)}` : '';
 		case 'path': return t.folder_path ?? '';
 		case 'release': return t.kind === 'movie' ? movieOut(t) : '';
+		case 'cinema': return date(t.cinema_date);
+		case 'digital': return date(t.digital_date);
+		case 'physical': return date(t.physical_date);
 		case 'runtime': return t.runtime_minutes ? tr('mediafiles.view.runtime', { h: Math.floor(t.runtime_minutes / 60), m: t.runtime_minutes % 60 }) : '';
 		case 'series': return series;
 		case 'albums': return t.artist ? `${t.artist.included}/${t.artist.albums}` : '';

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ಗುಣಮಟ್ಟದ ಹಂತಗಳು",
 	"settings.pickRuleEdit.stepsDesc": "ಅತ್ಯುತ್ತಮವು ಮೇಲೆ",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ತೆಗೆದುಕೊಳ್ಳಬಹುದಾದ ಹಂತಗಳು",
+	"settings.pickRuleEdit.equalAbove": "{step}: ಮೇಲಿನ ಹಂತಕ್ಕೆ ಸಮಾನ ಸ್ಥಾನ",
+	"settings.pickRuleEdit.equalGroup": "ಸಮಾನ ಸ್ಥಾನ: ಅಂಕಗಳು ನಿರ್ಧರಿಸುತ್ತವೆ",
 	"settings.pickRuleEdit.goodEnough": "ಸಾಕಷ್ಟು ಉತ್ತಮ",
 	"settings.pickRuleEdit.goodEnoughAt": "ಸಾಕಷ್ಟು ಉತ್ತಮ ಹಂತ",
 	"settings.pickRuleEdit.goodEnoughHint": "ಫೈಲ್ ಈ ಹಂತ ತಲುಪಿದ ಮೇಲೆ HolyArrs ಉತ್ತಮ ಪ್ರತಿ ಹುಡುಕುವುದನ್ನು ನಿಲ್ಲಿಸುತ್ತದೆ.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ಸ್ಪ್ಯಾನಿಷ್ ಆವೃತ್ತಿಗಳು",
 	"settings.pickRuleEdit.spanishVersionsHint": "ನಿಮಗೆ ಬೇಕಾದ ಸ್ಪ್ಯಾನಿಷ್ ಡಬ್‌ಗಳನ್ನು ಆರಿಸಿ: ಸ್ಪೇನ್‌ನ ಕ್ಯಾಸ್ಟಿಲಿಯನ್ ಅಥವಾ ಲ್ಯಾಟಿನ್ ಅಮೆರಿಕಾದ ಲ್ಯಾಟಿನೋ. ಹೆಸರಿನಲ್ಲಿ ಆವೃತ್ತಿ ಇಲ್ಲದ ಪ್ರತಿ ನೀವು ಆರಿಸಿದ್ದನ್ನು ಎಂದಿಗೂ ಬದಲಿಸುವುದಿಲ್ಲ. ಏನೂ ಆರಿಸದಿದ್ದರೆ: ಯಾವುದಾದರೂ.",
 	"settings.pickRuleEdit.spanishCast": "ಕ್ಯಾಸ್ಟಿಲಿಯನ್ (ಸ್ಪೇನ್)",
-	"settings.pickRuleEdit.spanishLat": "ಲ್ಯಾಟಿನೋ"
+	"settings.pickRuleEdit.spanishLat": "ಲ್ಯಾಟಿನೋ",
+	"settings.pickRuleEdit.foldersDesc": "ನೀವು ಫೋಲ್ಡರ್ ಆರಿಸದಿದ್ದರೆ ಈ ಗುಣಮಟ್ಟದ ಸೆಟ್‌ನ ಹೊಸ ಶೀರ್ಷಿಕೆಗಳು ಇಲ್ಲಿಗೆ ಹೋಗುತ್ತವೆ.",
+	"settings.pickRuleEdit.usualFolder": "ಸಾಮಾನ್ಯ ಫೋಲ್ಡರ್"
 }

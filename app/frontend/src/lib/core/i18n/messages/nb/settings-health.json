@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dager",
 	"settings.health.lowSpace": "Advar når ledig plass er under (MB)",
 	"settings.health.lowSpaceHint": "Per disk for bibliotekmappe",
+	"settings.health.fullDays": "Varsle når en disk blir full innen (dager)",
+	"settings.health.fullDaysHint": "Med tempoet de siste 30 dagene. 0 slår det av",
 	"settings.health.minutes": "Sjekk hvert (minutt)",
 	"settings.health.guard": "Varsle etter så mange kjøringer på rad",
 	"settings.health.guardHint": "Hindrer at enkeltstående glipp gir varsel",

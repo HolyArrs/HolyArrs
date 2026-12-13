@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} دن",
 	"settings.health.lowSpace": "خبردار کریں جب خالی جگہ اس سے کم ہو (MB)",
 	"settings.health.lowSpaceHint": "ہر لائبریری فولڈر کی ڈسک",
+	"settings.health.fullDays": "ڈسک اتنے عرصے میں بھرنے والی ہو تو خبردار کریں (دن)",
+	"settings.health.fullDaysHint": "پچھلے 30 دنوں کی رفتار سے۔ 0 اسے بند کرتا ہے",
 	"settings.health.minutes": "ہر (منٹ) جانچیں",
 	"settings.health.guard": "مسلسل اتنی بار کے بعد الرٹ",
 	"settings.health.guardHint": "ایک بار کی گڑبڑ پر الرٹ نہیں ہوتا",

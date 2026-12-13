@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ਕੁਆਲਿਟੀ ਪੜਾਅ",
 	"settings.pickRuleEdit.stepsDesc": "ਸਭ ਤੋਂ ਵਧੀਆ ਉੱਪਰ",
 	"settings.pickRuleEdit.stepsLegend": "ਪੜਾਅ ਜੋ HolyArrs ਲੈ ਸਕਦਾ ਹੈ",
+	"settings.pickRuleEdit.equalAbove": "{step}: ਉੱਪਰਲੇ ਪੜਾਅ ਦੇ ਬਰਾਬਰ ਦਰਜਾ",
+	"settings.pickRuleEdit.equalGroup": "ਬਰਾਬਰ ਦਰਜਾ: ਅੰਕ ਤੈਅ ਕਰਦੇ ਹਨ",
 	"settings.pickRuleEdit.goodEnough": "ਕਾਫ਼ੀ ਵਧੀਆ",
 	"settings.pickRuleEdit.goodEnoughAt": "ਕਾਫ਼ੀ ਵਧੀਆ ਇਸ 'ਤੇ",
 	"settings.pickRuleEdit.goodEnoughHint": "ਫ਼ਾਈਲ ਇਸ ਪੜਾਅ 'ਤੇ ਪਹੁੰਚਣ 'ਤੇ HolyArrs ਬਿਹਤਰ ਕਾਪੀ ਲੱਭਣਾ ਬੰਦ ਕਰ ਦਿੰਦਾ ਹੈ।",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ਸਪੇਨੀ ਵਰਜਨ",
 	"settings.pickRuleEdit.spanishVersionsHint": "ਆਪਣੀਆਂ ਚਾਹੀਆਂ ਸਪੇਨੀ ਡਬਿੰਗਾਂ ਚੁਣੋ: ਸਪੇਨ ਤੋਂ ਕਾਸਟੀਲੀਅਨ ਜਾਂ ਲਾਤੀਨੀ ਅਮਰੀਕਾ ਤੋਂ ਲਾਤੀਨੋ। ਨਾਂ ਵਿੱਚ ਵਰਜਨ ਤੋਂ ਬਿਨਾਂ ਕਾਪੀ ਤੁਹਾਡੀ ਚੁਣੀ ਨੂੰ ਕਦੇ ਨਹੀਂ ਬਦਲਦੀ। ਕੋਈ ਨਾ ਚੁਣੀ: ਕੋਈ ਵੀ।",
 	"settings.pickRuleEdit.spanishCast": "ਕਾਸਟੀਲੀਅਨ (ਸਪੇਨ)",
-	"settings.pickRuleEdit.spanishLat": "ਲਾਤੀਨੋ"
+	"settings.pickRuleEdit.spanishLat": "ਲਾਤੀਨੋ",
+	"settings.pickRuleEdit.foldersDesc": "ਜੇ ਤੁਸੀਂ ਕੋਈ ਫੋਲਡਰ ਨਹੀਂ ਚੁਣਦੇ, ਤਾਂ ਇਸ ਕੁਆਲਿਟੀ ਸੈੱਟ ਦੇ ਨਵੇਂ ਟਾਈਟਲ ਇੱਥੇ ਜਾਂਦੇ ਹਨ।",
+	"settings.pickRuleEdit.usualFolder": "ਆਮ ਫੋਲਡਰ"
 }

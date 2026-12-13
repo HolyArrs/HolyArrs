@@ -117,5 +117,14 @@
 	"sources.groups.add": "Dodaj",
 	"sources.groups.download": "Preuzmi",
 	"sources.groups.sent": "Poslano",
-	"sources.groups.sentTo": "Poslano u {name}"
+	"sources.groups.sentTo": "Poslano u {name}",
+	"sources.suggest.title": "Predložene stranice",
+	"sources.suggest.hint": "Račun nije potreban. Pritisnite jednu da je dodate.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Izvor se nije mogao dodati",
+	"sources.suggest.all": "Sve",
+	"sources.suggest.more": "Još ugrađenih stranica ({n})",
+	"sources.suggest.filter": "Prikaži stranice za",
+	"sources.suggest.account": "Treba vaš račun",
+	"sources.suggest.noneHere": "Nema drugih stranica za ovo."
 }

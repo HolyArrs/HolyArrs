@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "상태 깜빡임 health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "여유 공간이 이 값 미만이면 경고",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "여유 공간 부족 디스크 MB free space low disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "디스크가 이 기간 안에 가득 차면 경고",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "디스크 가득 날짜 일 예측",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "새 HolyArrs 확인",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "업데이트 확인 매일 일마다 update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "릴리스 피드",

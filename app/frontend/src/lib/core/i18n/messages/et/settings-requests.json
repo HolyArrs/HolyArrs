@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Pakutakse, kui ülal on 4K kvaliteet seadistatud",
 	"settings.requests.approvals": "Kinnitused",
 	"settings.requests.autoApprove": "Kinnita soovid automaatselt",
-	"settings.requests.autoApproveNote": "Väljas = nende soovid ootavad sind. Plexi vaatamisloendi pealkirjad järgivad sama lülitit.",
+	"settings.requests.autoApproveKinds": "Väljas = need soovid ootavad sind. Muusika järgib lülitit Filmid. Plexi vaatamisloendi pealkirjad järgivad samu lüliteid.",
 	"settings.requests.ownerTag": "Omanik",
 	"settings.requests.choiceAdd": "Lisa kvaliteet",
 	"settings.requests.choiceNew": "Uus kvaliteet",

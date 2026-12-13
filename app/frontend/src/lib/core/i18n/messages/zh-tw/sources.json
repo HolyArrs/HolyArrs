@@ -117,5 +117,14 @@
 	"sources.groups.add": "新增",
 	"sources.groups.download": "下載",
 	"sources.groups.sent": "已傳送",
-	"sources.groups.sentTo": "已傳送到 {name}"
+	"sources.groups.sentTo": "已傳送到 {name}",
+	"sources.suggest.title": "建議網站",
+	"sources.suggest.hint": "不需要帳號。按一下即可新增。",
+	"sources.suggest.anime": "日本動畫",
+	"sources.suggest.failed": "無法新增來源",
+	"sources.suggest.all": "全部",
+	"sources.suggest.more": "更多內建網站 ({n})",
+	"sources.suggest.filter": "顯示網站：",
+	"sources.suggest.account": "需要你的帳號",
+	"sources.suggest.noneHere": "沒有更多適合的網站。"
 }

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Minőségi lépések",
 	"settings.pickRuleEdit.stepsDesc": "A legjobb legfelül",
 	"settings.pickRuleEdit.stepsLegend": "Lépések, amelyeket a HolyArrs felvehet",
+	"settings.pickRuleEdit.equalAbove": "{step}: azonos rang a felette lévő fokozattal",
+	"settings.pickRuleEdit.equalGroup": "Azonos rang: a pontok döntenek",
 	"settings.pickRuleEdit.goodEnough": "Elég jó",
 	"settings.pickRuleEdit.goodEnoughAt": "Elég jó ennél:",
 	"settings.pickRuleEdit.goodEnoughHint": "A HolyArrs abbahagyja a jobb példány keresését, ha egy fájl eléri ezt a lépést.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spanyol változatok",
 	"settings.pickRuleEdit.spanishVersionsHint": "Válaszd ki a kívánt spanyol szinkronokat: kasztíliai Spanyolországból vagy Latino Latin-Amerikából. A névben változat nélküli másolat soha nem cseréli le a választottat. Semmi: bármelyik.",
 	"settings.pickRuleEdit.spanishCast": "Kasztíliai (Spanyolország)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Az ezzel a minőségkészlettel felvett új címek ide kerülnek, hacsak nem választ mappát.",
+	"settings.pickRuleEdit.usualFolder": "A szokásos mappa"
 }

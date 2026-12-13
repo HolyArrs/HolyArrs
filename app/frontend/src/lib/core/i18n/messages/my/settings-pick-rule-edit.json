@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "အရည်အသွေးအဆင့်များ",
 	"settings.pickRuleEdit.stepsDesc": "အကောင်းဆုံးက အပေါ်ဆုံး",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ယူနိုင်သော အဆင့်များ",
+	"settings.pickRuleEdit.equalAbove": "{step}: အထက်အဆင့်နှင့် အဆင့်တူ",
+	"settings.pickRuleEdit.equalGroup": "အဆင့်တူ- အမှတ်ဖြင့် ဆုံးဖြတ်သည်",
 	"settings.pickRuleEdit.goodEnough": "လုံလောက်ပြီ",
 	"settings.pickRuleEdit.goodEnoughAt": "လုံလောက်သည့်အဆင့်",
 	"settings.pickRuleEdit.goodEnoughHint": "ဖိုင်တစ်ခု ဤအဆင့်ရောက်လျှင် HolyArrs က ပိုကောင်းသောမိတ္တူ ရှာခြင်းရပ်သည်။",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "စပိန်ဗားရှင်းများ",
 	"settings.pickRuleEdit.spanishVersionsHint": "လိုချင်သော စပိန်အသံသွင်းများ ရွေးပါ: စပိန်မှ Castilian သို့မဟုတ် လက်တင်အမေရိကမှ Latino။ အမည်တွင် ဗားရှင်းမပါသော မိတ္တူက သင်ရွေးထားသည့်တစ်ခုကို ဘယ်တော့မှ အစားမထိုးပါ။ မရွေးလျှင်: မည်သည့်ဟာမဆို။",
 	"settings.pickRuleEdit.spanishCast": "Castilian (စပိန်)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "ဖိုင်တွဲ မရွေးပါက ဤအရည်အသွေးအစုရှိ ခေါင်းစဉ်အသစ်များ ဤနေရာသို့ ရောက်မည်။",
+	"settings.pickRuleEdit.usualFolder": "ပုံမှန်ဖိုင်တွဲ"
 }

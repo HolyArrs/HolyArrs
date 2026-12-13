@@ -189,18 +189,25 @@ func (l *Linker) jellyCopies(ctx context.Context, m domain.MediaServer, keys map
 		return err
 	}
 	for _, it := range items {
-		kind := "movie"
-		if it.Type == "Series" {
-			kind = "show"
-		}
-		for k, v := range it.ProviderIDs {
-			if title := keys[kind+"|"+strings.ToLower(k)+":"+v]; title != 0 {
-				each(it.ID, title)
-				break
-			}
+		if title := jellyTitle(it, keys); title != 0 {
+			each(it.ID, title)
 		}
 	}
 	return nil
+}
+
+// jellyTitle is the Library title a Jellyfin or Emby movie or show is, or 0.
+func jellyTitle(it jellyEntry, keys map[string]int64) int64 {
+	kind := "movie"
+	if it.Type == "Series" {
+		kind = "show"
+	}
+	for k, v := range it.ProviderIDs {
+		if title := keys[kind+"|"+strings.ToLower(k)+":"+v]; title != 0 {
+			return title
+		}
+	}
+	return 0
 }
 
 // leavingBox is the id of the Leaving soon collection, "" when there is none.

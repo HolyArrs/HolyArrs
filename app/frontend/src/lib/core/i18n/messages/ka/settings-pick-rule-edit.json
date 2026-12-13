@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ხარისხის საფეხურები",
 	"settings.pickRuleEdit.stepsDesc": "საუკეთესო ზემოთ",
 	"settings.pickRuleEdit.stepsLegend": "საფეხურები, რომლებიც HolyArrs-მა შეიძლება აიღოს",
+	"settings.pickRuleEdit.equalAbove": "{step}: იგივე რანგი, რაც ზედა საფეხურს",
+	"settings.pickRuleEdit.equalGroup": "თანაბარი რანგი: ქულები წყვეტს",
 	"settings.pickRuleEdit.goodEnough": "საკმარისად კარგი",
 	"settings.pickRuleEdit.goodEnoughAt": "საკმარისად კარგი საფეხური",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs წყვეტს უკეთესი ასლის ძებნას, როცა ფაილი ამ საფეხურს მიაღწევს.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ესპანური ვერსიები",
 	"settings.pickRuleEdit.spanishVersionsHint": "აირჩიეთ სასურველი ესპანური გახმოვანებები: კასტილიური ესპანეთიდან ან ლათინური ლათინური ამერიკიდან. ასლი, რომლის სახელშიც ვერსია არ არის, არასდროს ჩაანაცვლებს თქვენ მიერ არჩეულს. არაფერი არჩეული: ნებისმიერი.",
 	"settings.pickRuleEdit.spanishCast": "კასტილიური (ესპანეთი)",
-	"settings.pickRuleEdit.spanishLat": "ლათინური"
+	"settings.pickRuleEdit.spanishLat": "ლათინური",
+	"settings.pickRuleEdit.foldersDesc": "ხარისხის ამ ნაკრების ახალი სათაურები აქ მოხვდება, თუ საქაღალდეს არ აირჩევთ.",
+	"settings.pickRuleEdit.usualFolder": "ჩვეულებრივი საქაღალდე"
 }

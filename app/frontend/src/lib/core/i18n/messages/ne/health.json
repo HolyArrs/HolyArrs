@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "अहिले जाँच्ने केही छैन: कुनै स्रोत वा डाउनलोडर थपिएको छैन।",
 	"health.sections.of": "मध्ये",
 	"health.sections.pctUsed": "{pct}% प्रयोग भयो",
+	"health.sections.fullOn": "यो गतिमा {date} तिर भरिनेछ",
 	"health.sections.readNote": "नोट पढ्नुहोस्",
 	"health.support.heading": "HolyArrs एक जना मानिसले खुला रूपमा बनाएको हो।",
 	"health.support.p1": "नमस्ते, म लुइस हुँ। एउटा काम गर्न छवटा एप चलाउँदा दिक्क भएर मैले HolyArrs सुरु गरें। अब यो एउटै एप हो जसले तपाईंका शो र चलचित्र खोज्छ, डाउनलोड गर्छ, सबटाइटल राख्छ र मिलाउँछ, अनि चलाउने सबैका लागि निःशुल्क छ।",

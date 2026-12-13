@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Kunikezwa uma ikhwalithi ye-4K isethwe ngenhla",
 	"settings.requests.approvals": "Ukuvuma",
 	"settings.requests.autoApprove": "Vuma izicelo ngokuzenzakalelayo",
-	"settings.requests.autoApproveNote": "Kuvaliwe = izicelo zabo zikulinda. Izihloko zohlu lokubuka lwe-Plex zilandela inkinobho efanayo.",
+	"settings.requests.autoApproveKinds": "Kuvaliwe = lezo zicelo zikulinda. Umculo ulandela Amamuvi. Izihloko zohlu lokubuka lwe-Plex zilandela izinkinobho ezifanayo.",
 	"settings.requests.ownerTag": "Umnikazi",
 	"settings.requests.choiceAdd": "Engeza ikhwalithi",
 	"settings.requests.choiceNew": "Ikhwalithi entsha",

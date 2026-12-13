@@ -117,5 +117,14 @@
 	"sources.groups.add": "Dodaj",
 	"sources.groups.download": "Pobierz",
 	"sources.groups.sent": "Wysłano",
-	"sources.groups.sentTo": "Wysłano do {name}"
+	"sources.groups.sentTo": "Wysłano do {name}",
+	"sources.suggest.title": "Proponowane strony",
+	"sources.suggest.hint": "Konto nie jest potrzebne. Naciśnij, aby dodać.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Nie udało się dodać Źródła",
+	"sources.suggest.all": "Wszystkie",
+	"sources.suggest.more": "Więcej wbudowanych stron ({n})",
+	"sources.suggest.filter": "Pokaż strony dla",
+	"sources.suggest.account": "Wymaga twojego konta",
+	"sources.suggest.noneHere": "Brak innych stron do tego."
 }

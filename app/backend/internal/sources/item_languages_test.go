@@ -3,8 +3,10 @@ package sources
 import (
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 func TestParseItemsReadsSourceLanguages(t *testing.T) {
@@ -40,5 +42,61 @@ func TestStoredSourceLanguages(t *testing.T) {
 	back := toMap(m)
 	if got := storedSourceLanguages(back); !slices.Equal(got, []string{"fr"}) {
 		t.Errorf("got %v", got)
+	}
+}
+
+// Indexers write one value several ways (#1789); subtitles are never read.
+func TestAddLanguagesListFormats(t *testing.T) {
+	for _, v := range []string{"English - Spanish", "English / Spanish", "English | Spanish", "English; Spanish", "English + Spanish", "eng,spa", "en-US, es-ES"} {
+		if got := addLanguages(nil, v); !slices.Equal(got, []string{"en", "es"}) {
+			t.Errorf("%q = %v, want [en es]", v, got)
+		}
+	}
+	for _, v := range []string{"English (Subs: French/Spanish/German)", "English (Original) / Spanish (Subs: French)"} {
+		if got := addLanguages(nil, v); slices.Contains(got, "fr") || slices.Contains(got, "de") || !slices.Contains(got, "en") {
+			t.Errorf("%q = %v, bracketed subtitles must not count", v, got)
+		}
+	}
+	for _, v := range []string{"", "und", "mul", "Unknown", "Dual Audio"} {
+		if got := addLanguages(nil, v); len(got) != 0 {
+			t.Errorf("%q = %v, want none", v, got)
+		}
+	}
+}
+
+// A MULTi whose Source lists its audio holds those languages only (#1789).
+func TestListedMultiIsKnown(t *testing.T) {
+	name := "Movie.2019.MULTi.1080p.WEB-GRP"
+	if p := parseItem(Item{Title: name, Languages: []string{"en", "es"}}, releasename.Hints{}); !p.Has("multi_known") {
+		t.Errorf("listed languages should settle MULTi: %v", p.Flags)
+	}
+	if p := parseItem(Item{Title: name, Languages: []string{"en"}}, releasename.Hints{}); p.Has("multi_known") {
+		t.Errorf("one language does not describe a MULTi: %v", p.Flags)
+	}
+}
+
+// The reporter's cases (#1789): German wanted, original (English) off.
+// Listed audio decides a MULTi; subtitles never count; no audio info is no match.
+func TestIssue1789Cases(t *testing.T) {
+	title := mediafiles.TitleRef{ID: 1, Name: "Dune", Year: 2021, Kind: "movie", OriginalLanguage: "en"}
+	rules := mediafiles.GoodEveryday()
+	rules.Language = mediafiles.LanguageRule{Wanted: []string{"de"}}
+	out := time.Now().Add(-48 * time.Hour)
+	for _, c := range []struct {
+		lang string
+		ok   bool
+	}{
+		{"German, English", true},
+		{"English / Spanish", false},
+		{"English (Subs: German)", false},
+		{"", false},
+	} {
+		it := Item{Title: "Dune.2021.MULTi.1080p.WEB-DL.x264-GRP", Languages: addLanguages(nil, c.lang)}
+		p := parseItem(it, releasename.Hints{})
+		v := mediafiles.Judge(mediafiles.ReleaseFacts{Name: it.Title, Parse: p, Size: 4 << 30, PublishedAt: out},
+			mediafiles.SlotSet{Match: mediafiles.Match{Title: &title, Conf: releasename.Sure, Detail: "t"}, SlotIDs: []int64{1}, RuntimeMinutes: 155, Out: true, OutSince: &out}, rules)
+		if (v.Outcome != "refused") != c.ok {
+			t.Errorf("%q: %s %+v", c.lang, v.Outcome, v.Reasons)
+		}
 	}
 }

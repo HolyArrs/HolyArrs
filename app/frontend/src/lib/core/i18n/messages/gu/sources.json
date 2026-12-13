@@ -117,5 +117,14 @@
 	"sources.groups.add": "ઉમેરો",
 	"sources.groups.download": "ડાઉનલોડ કરો",
 	"sources.groups.sent": "મોકલ્યું",
-	"sources.groups.sentTo": "{name} ને મોકલ્યું"
+	"sources.groups.sentTo": "{name} ને મોકલ્યું",
+	"sources.suggest.title": "સૂચવેલી સાઇટ્સ",
+	"sources.suggest.hint": "એકાઉન્ટની જરૂર નથી. ઉમેરવા માટે એક દબાવો.",
+	"sources.suggest.anime": "એનિમે",
+	"sources.suggest.failed": "Source ઉમેરી ન શકાયો",
+	"sources.suggest.all": "બધું",
+	"sources.suggest.more": "વધુ બિલ્ટ-ઇન સાઇટ્સ ({n})",
+	"sources.suggest.filter": "આ માટેની સાઇટ્સ બતાવો",
+	"sources.suggest.account": "તમારું એકાઉન્ટ જોઈએ",
+	"sources.suggest.noneHere": "આ માટે બીજી કોઈ સાઇટ નથી."
 }

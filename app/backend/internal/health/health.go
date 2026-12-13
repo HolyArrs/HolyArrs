@@ -40,6 +40,7 @@ const (
 const (
 	settingGuard = "health_flap_guard"   // runs in a row before an Alert (default 2)
 	settingLowMB = "health_low_space_mb" // warn under this much free space (default 1024)
+	settingFull  = "health_full_days"    // warn when the disk fills within this many days (default 14, 0 off)
 )
 
 // Result is one check's answer about one thing.
@@ -125,10 +126,11 @@ type Engine struct {
 	StartedAt time.Time
 
 	mu      sync.Mutex
-	low     map[string]int64 // folder -> bytes an import needed but could not get
-	pending map[string]bool  // Recovered checks waiting to start, by group
-	run     sync.Mutex       // one run at a time
-	wg      sync.WaitGroup   // runs started by LowSpace
+	low     map[string]int64  // folder -> bytes an import needed but could not get
+	read    map[string]string // folder -> day its free space reading was stored
+	pending map[string]bool   // Recovered checks waiting to start, by group
+	run     sync.Mutex        // one run at a time
+	wg      sync.WaitGroup    // runs started by LowSpace
 }
 
 func (e *Engine) now() time.Time {
@@ -426,6 +428,8 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 	if free == nil {
 		free = importer.FreeSpace
 	}
+	full := e.intSetting(ctx, settingFull, 14, 0, fullFarthest)
+	warned := map[string]bool{} // disks already warned about filling up
 	var out []Result
 	for _, lf := range lfs {
 		id := strconv.FormatInt(lf.ID, 10)
@@ -451,6 +455,9 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 		d := Result{Key: "disk_space:" + id, Kind: "disk_space", Subject: name, State: OK}
 		n := free(lf.Path)
 		need, refused := e.refusedIn(lf.Path)
+		if n >= 0 {
+			e.keepReading(ctx, lf.Path, n)
+		}
 		switch {
 		case n < 0:
 			// unknown free space never warns
@@ -460,6 +467,19 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 			d.State, d.Message = Error, fmt.Sprintf("Only %s are free on %s; imports there are refused under %s", mb(n), name, mb(floor))
 		case n < warn:
 			d.State, d.Message = Warning, fmt.Sprintf("Only %s are free on %s", mb(n), name)
+		}
+		// A disk with several Library folders is warned about once.
+		disk := importer.DiskID(lf.Path)
+		if disk == "" {
+			disk = lf.Path
+		}
+		if d.State == OK && !warned[disk] {
+			if days, ok := daysToFull(ctx, e.Store.Read(), lf.Path, n, e.now()); ok && days <= full {
+				d.State, d.Message = Warning, fmt.Sprintf("The disk holding %s is filling up. Days until it is full at this pace: %d", name, days)
+			}
+		}
+		if d.State != OK {
+			warned[disk] = true
 		}
 		if refused && n >= need+floor {
 			e.mu.Lock()

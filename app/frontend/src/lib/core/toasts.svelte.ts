@@ -158,10 +158,10 @@ export function createToasts(ms = 6000) {
 	function forgetAll() {
 		past.length = 0;
 	}
-	// An action can run once, and only before it expires.
+	// An action can run once, and only before it expires (a toast still on screen, held by hover, has not expired).
 	function runPast(id: number) {
 		const p = past.find((x) => x.id === id);
-		if (!p?.action || (p.until && Date.now() > p.until)) return;
+		if (!p?.action || (p.until && Date.now() > p.until && !list.some((t) => t.id === id))) return;
 		const act = p.action;
 		p.action = undefined;
 		dismiss(id);

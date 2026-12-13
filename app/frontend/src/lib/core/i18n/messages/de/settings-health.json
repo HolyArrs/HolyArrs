@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} Tage",
 	"settings.health.lowSpace": "Warnen, wenn freier Platz unter (MB) liegt",
 	"settings.health.lowSpaceHint": "Pro Datenträger eines Bibliotheksordners",
+	"settings.health.fullDays": "Warnen, wenn ein Laufwerk voll wird innerhalb von (Tagen)",
+	"settings.health.fullDaysHint": "Nach dem Tempo der letzten 30 Tage. 0 schaltet es aus",
 	"settings.health.minutes": "Prüfen alle (Minuten)",
 	"settings.health.guard": "Erst nach so vielen Läufen in Folge benachrichtigen",
 	"settings.health.guardHint": "Verhindert Hinweise bei einmaligen Aussetzern",

@@ -34,6 +34,14 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 
 All 18 hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
 
+## Suggested sites
+
+With no Sources yet, **Settings > Sources** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
+
+In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents) opens **Add a Source** with the site filled in. **Add a Source** shows the same list.
+
+A site you already have, also through Jackett or Prowlarr, is left out. Setup does not show the list after an import.
+
 ## Add a built-in site
 
 1. Open **Settings > Sources**.

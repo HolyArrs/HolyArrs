@@ -6,6 +6,7 @@ import "github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 // spec publishes it.
 var ScopeNotes = map[string]string{
 	webserver.ScopeHealthRead: "Health states only, for monitoring companions.",
+	webserver.ScopeCalendar:   "The calendar feed at /api/v1/calendar.ics only, for calendar apps. A key with only this scope may also be sent in the address as ?key=.",
 	webserver.ScopeRead:       "Look: the GET routes that hand out no secrets (backups, keys, tokens, sign-in settings and the people list need admin).",
 	webserver.ScopeWrite:      "Change: every route that is not a GET, except the admin ones and the controls.",
 	webserver.ScopeAdmin:      "People, invites, ask limits, API keys, password and two-factor sign-in, sign-in settings, backups (list, download, restore) and the outside-service key settings: every route only the owner or an admin may use, the key and sign-in routes of My account, and every GET route not marked read. Making or promoting an admin also needs the control scope.",

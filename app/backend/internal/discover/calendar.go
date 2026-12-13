@@ -53,10 +53,22 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "titles must be all, movies, shows or music")
 		return
 	}
-	es, err := library.Calendar(r.Context(), h.Store.Read(), from, to, titles)
+	out, mine, people, err := h.calendarDates(r, from, to, titles)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
+	}
+	h.calendarArt(r, out)
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
+		"my_follows": mine, "people": people})
+}
+
+// calendarDates is what the signed-in person may see in [from, to): the
+// Calendar page and the calendar feed both read it.
+func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles string) ([]calendarRow, int, int, error) {
+	es, err := library.Calendar(r.Context(), h.Store.Read(), from, to, titles)
+	if err != nil {
+		return nil, 0, 0, err
 	}
 	if max := h.KidMax(r); max.Limited() {
 		ids := make([]int64, len(es))
@@ -65,8 +77,7 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 		}
 		ok, err := h.AllowedTitleIDs(r.Context(), max, ids)
 		if err != nil {
-			webserver.Internal(w, "api", err)
-			return
+			return nil, 0, 0, err
 		}
 		kept := []library.CalendarEntry{}
 		for _, e := range es {
@@ -88,8 +99,7 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 	}
 	out, mine, people, err := h.calendarFollows(r.Context(), es)
 	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
+		return nil, 0, 0, err
 	}
 	if titles == library.CalendarAll || titles == library.CalendarShows {
 		out = append(out, h.waitingEpisodes(r.Context(), from, to, h.KidMax(r))...)
@@ -107,9 +117,7 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 			}
 		}
 	}
-	h.calendarArt(r, out)
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
-		"my_follows": mine, "people": people})
+	return out, mine, people, nil
 }
 
 // calendarRow is a calendar date with who follows its title: following

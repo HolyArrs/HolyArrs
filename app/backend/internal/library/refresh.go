@@ -85,11 +85,8 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 	if err != nil {
 		return out, err
 	}
-	unlock, err := s.Store.LockFilesCtx(ctx)
-	if err != nil {
-		return out, err
-	}
-	defer unlock()
+	// Only the database changes here, so a rescan holding the file lock
+	// never holds up a refresh.
 	var opened, closed []int64
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if err := database.Get(ctx, tx, "titles", titleID, &t); err != nil {

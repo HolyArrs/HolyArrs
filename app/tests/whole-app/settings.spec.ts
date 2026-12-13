@@ -166,7 +166,7 @@ test('Approvals lists the owner with their own switch, on by default, and saves 
 	await page.goto('/settings/requests');
 	const card = page.locator('#approvals');
 	await expect(card.getByText('Approve requests automatically')).toBeVisible();
-	await expect(card.getByText('Off = their requests wait for you. Plex watchlist titles follow the same switch.')).toBeVisible();
+	await expect(card.getByText('Off = those requests wait for you. Music follows Movies. Plex watchlist titles follow the same switches.')).toBeVisible();
 	const owner = card.getByRole('checkbox').first();
 	await expect(owner).toBeChecked();
 	await owner.uncheck();

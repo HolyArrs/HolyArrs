@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "მდგომარეობა მერყეობა",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "გაფრთხილება, როცა თავისუფალი ადგილი ნაკლებია",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "თავისუფალი ადგილი ცოტა დისკი MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "გაფრთხილება, როცა დისკი ამ ვადაში გაივსება",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "დისკი სავსე თარიღი დღე პროგნოზი",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "HolyArrs-ის ახალი ვერსიის შემოწმება",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "განახლების შემოწმება ყოველდღე ყოველ დღეები",
 	"settings.index.health.hs-upd.release-feed.label": "გამოშვებების არხი",

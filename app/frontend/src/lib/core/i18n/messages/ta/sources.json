@@ -117,5 +117,14 @@
 	"sources.groups.add": "சேர்",
 	"sources.groups.download": "பதிவிறக்கு",
 	"sources.groups.sent": "அனுப்பப்பட்டது",
-	"sources.groups.sentTo": "{name}-க்கு அனுப்பப்பட்டது"
+	"sources.groups.sentTo": "{name}-க்கு அனுப்பப்பட்டது",
+	"sources.suggest.title": "பரிந்துரைக்கப்பட்ட தளங்கள்",
+	"sources.suggest.hint": "கணக்கு தேவையில்லை. சேர்க்க ஒன்றை அழுத்தவும்.",
+	"sources.suggest.anime": "அனிமே",
+	"sources.suggest.failed": "மூலத்தைச் சேர்க்க முடியவில்லை",
+	"sources.suggest.all": "அனைத்தும்",
+	"sources.suggest.more": "மேலும் உள்ளமைந்த தளங்கள் ({n})",
+	"sources.suggest.filter": "இதற்கான தளங்களைக் காட்டு",
+	"sources.suggest.account": "உங்கள் கணக்கு தேவை",
+	"sources.suggest.noneHere": "இதற்கு வேறு தளங்கள் இல்லை."
 }

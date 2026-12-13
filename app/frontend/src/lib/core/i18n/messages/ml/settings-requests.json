@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "മുകളിൽ 4K ഗുണമേന്മ സജ്ജമാക്കിയാൽ ലഭ്യമാകും",
 	"settings.requests.approvals": "അംഗീകാരങ്ങൾ",
 	"settings.requests.autoApprove": "അഭ്യർത്ഥനകൾ സ്വയം അംഗീകരിക്കുക",
-	"settings.requests.autoApproveNote": "ഓഫ് = അവരുടെ അഭ്യർത്ഥനകൾ നിങ്ങൾക്കായി കാത്തിരിക്കും. Plex വാച്ച്‌ലിസ്റ്റ് ടൈറ്റിലുകളും ഇതേ സ്വിച്ച് പിന്തുടരും.",
+	"settings.requests.autoApproveKinds": "ഓഫ് = ആ അഭ്യർത്ഥനകൾ നിങ്ങൾക്കായി കാത്തിരിക്കും. സംഗീതം സിനിമകൾ പിന്തുടരും. Plex വാച്ച്‌ലിസ്റ്റ് ടൈറ്റിലുകളും ഇതേ സ്വിച്ചുകൾ പിന്തുടരും.",
 	"settings.requests.ownerTag": "ഉടമ",
 	"settings.requests.choiceAdd": "ഗുണമേന്മ ചേർക്കുക",
 	"settings.requests.choiceNew": "പുതിയ ഗുണമേന്മ",

@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ടൈറ്റിലുകൾ അഭ്യർത്ഥിക്കുക",
 	"settings.users.permAsk4k": "4K അഭ്യർത്ഥിക്കുക",
-	"settings.users.permAuto": "അഭ്യർത്ഥനകൾ കാത്തിരിപ്പില്ലാതെ അംഗീകരിക്കും",
+	"settings.users.permAutoMovies": "സിനിമ അഭ്യർത്ഥനകൾ കാത്തിരിപ്പില്ലാതെ അംഗീകരിക്കും",
+	"settings.users.permAutoShows": "സീരീസ് അഭ്യർത്ഥനകൾ കാത്തിരിപ്പില്ലാതെ അംഗീകരിക്കും",
 	"settings.users.permApprove": "അഭ്യർത്ഥനകൾ അംഗീകരിക്കുകയോ ഒഴിവാക്കുകയോ ചെയ്യുക",
 	"settings.users.permLibrary": "ലൈബ്രറി നടത്തുക",
 	"settings.users.permSettings": "ക്രമീകരണങ്ങൾ മാറ്റുക",

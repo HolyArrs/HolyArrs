@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Pieprasīt nosaukumus",
 	"settings.users.permAsk4k": "Pieprasīt 4K",
-	"settings.users.permAuto": "Pieprasījumi apstiprināti bez gaidīšanas",
+	"settings.users.permAutoMovies": "Filmu pieprasījumi apstiprināti bez gaidīšanas",
+	"settings.users.permAutoShows": "Seriālu pieprasījumi apstiprināti bez gaidīšanas",
 	"settings.users.permApprove": "Apstiprināt vai noraidīt pieprasījumus",
 	"settings.users.permLibrary": "Pārvaldīt Bibliotēku",
 	"settings.users.permSettings": "Mainīt iestatījumus",

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "품질 단계",
 	"settings.pickRuleEdit.stepsDesc": "가장 좋은 것이 맨 위",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs가 받을 수 있는 단계",
+	"settings.pickRuleEdit.equalAbove": "{step}: 위 단계와 같은 순위",
+	"settings.pickRuleEdit.equalGroup": "같은 순위: 점수로 결정",
 	"settings.pickRuleEdit.goodEnough": "충분한 품질",
 	"settings.pickRuleEdit.goodEnoughAt": "충분한 품질 기준",
 	"settings.pickRuleEdit.goodEnoughHint": "파일이 이 단계에 이르면 HolyArrs는 더 좋은 사본 찾기를 멈춥니다.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "스페인어 버전",
 	"settings.pickRuleEdit.spanishVersionsHint": "원하는 스페인어 더빙을 고르세요: 스페인의 카스티야어 또는 중남미의 Latino. 이름에 버전이 없는 사본은 고른 버전을 대체하지 않습니다. 선택 없음: 아무거나.",
 	"settings.pickRuleEdit.spanishCast": "카스티야어(스페인)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "폴더를 고르지 않으면 이 화질 세트의 새 타이틀은 여기에 저장됩니다.",
+	"settings.pickRuleEdit.usualFolder": "기본 폴더"
 }

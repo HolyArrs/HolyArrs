@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Որակի քայլեր",
 	"settings.pickRuleEdit.stepsDesc": "Լավագույնը վերևում",
 	"settings.pickRuleEdit.stepsLegend": "Քայլեր, որոնք HolyArrs-ը կարող է վերցնել",
+	"settings.pickRuleEdit.equalAbove": "{step}: նույն դասը, ինչ վերևի աստիճանը",
+	"settings.pickRuleEdit.equalGroup": "Հավասար դաս. որոշում են միավորները",
 	"settings.pickRuleEdit.goodEnough": "Բավականաչափ լավ",
 	"settings.pickRuleEdit.goodEnoughAt": "Բավականաչափ լավ է՝",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs-ը դադարում է ավելի լավ տարբերակ որոնել, երբ ֆայլը հասնում է այս քայլին։",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Իսպաներեն տարբերակներ",
 	"settings.pickRuleEdit.spanishVersionsHint": "Ընտրեք ցանկալի իսպաներեն կրկնօրինակումները՝ կաստիլյան Իսպանիայից կամ լատինո Լատինական Ամերիկայից։ Անվան մեջ տարբերակ չունեցող պատճենը երբեք չի փոխարինում ձեր ընտրածին։ Ոչինչ ընտրված չէ՝ ցանկացածը։",
 	"settings.pickRuleEdit.spanishCast": "Կաստիլյան (Իսպանիա)",
-	"settings.pickRuleEdit.spanishLat": "Լատինո"
+	"settings.pickRuleEdit.spanishLat": "Լատինո",
+	"settings.pickRuleEdit.foldersDesc": "Որակի այս հավաքածուով նոր վերնագրերը գնում են այստեղ, եթե պանակ չընտրեք։",
+	"settings.pickRuleEdit.usualFolder": "Սովորական պանակը"
 }

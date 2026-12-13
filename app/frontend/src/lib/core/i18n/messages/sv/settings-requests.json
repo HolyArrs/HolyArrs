@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Erbjuds när en 4K-kvalitet är inställd ovan",
 	"settings.requests.approvals": "Godkännanden",
 	"settings.requests.autoApprove": "Godkänn förfrågningar automatiskt",
-	"settings.requests.autoApproveNote": "Av = deras förfrågningar väntar på dig. Titlar från Plex-bevakningslistan följer samma reglage.",
+	"settings.requests.autoApproveKinds": "Av = de förfrågningarna väntar på dig. Musik följer Filmer. Titlar från Plex-bevakningslistan följer samma reglage.",
 	"settings.requests.ownerTag": "Ägare",
 	"settings.requests.choiceAdd": "Lägg till en kvalitet",
 	"settings.requests.choiceNew": "Ny kvalitet",

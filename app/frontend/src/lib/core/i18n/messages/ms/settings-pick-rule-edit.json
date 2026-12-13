@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Langkah kualiti",
 	"settings.pickRuleEdit.stepsDesc": "Yang terbaik di atas",
 	"settings.pickRuleEdit.stepsLegend": "Langkah yang boleh diambil HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: kedudukan sama dengan tahap di atasnya",
+	"settings.pickRuleEdit.equalGroup": "Kedudukan sama: mata menentukan",
 	"settings.pickRuleEdit.goodEnough": "Cukup baik",
 	"settings.pickRuleEdit.goodEnoughAt": "Cukup baik pada",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs berhenti mencari salinan yang lebih baik sebaik sahaja fail mencapai langkah ini.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versi Sepanyol",
 	"settings.pickRuleEdit.spanishVersionsHint": "Pilih alih suara Sepanyol yang anda mahu: Castilia dari Sepanyol atau Latino dari Amerika Latin. Salinan tanpa versi dalam nama tidak pernah menggantikan versi pilihan. Tiada: mana-mana.",
 	"settings.pickRuleEdit.spanishCast": "Castilia (Sepanyol)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Tajuk baharu dengan set kualiti ini masuk ke sini kecuali anda memilih folder.",
+	"settings.pickRuleEdit.usualFolder": "Folder biasa"
 }

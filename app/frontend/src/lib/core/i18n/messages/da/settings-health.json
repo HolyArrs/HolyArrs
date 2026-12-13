@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dage",
 	"settings.health.lowSpace": "Advar, når ledig plads er under (MB)",
 	"settings.health.lowSpaceHint": "Pr. disk for Biblioteksmapper",
+	"settings.health.fullDays": "Advar når en disk bliver fuld inden for (dage)",
+	"settings.health.fullDaysHint": "I tempoet fra de seneste 30 dage. 0 slår det fra",
 	"settings.health.minutes": "Tjek hvert (minutter)",
 	"settings.health.guard": "Underret efter så mange kørsler i træk",
 	"settings.health.guardHint": "Forhindrer, at enkeltstående udsving giver underretninger",

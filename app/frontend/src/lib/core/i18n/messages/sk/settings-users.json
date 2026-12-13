@@ -1,7 +1,8 @@
 {
   "settings.users.permAsk": "Žiadať tituly",
 	"settings.users.permAsk4k": "Žiadať 4K",
-  "settings.users.permAuto": "Žiadosti schválené bez čakania",
+  "settings.users.permAutoMovies": "Žiadosti o filmy schválené bez čakania",
+  "settings.users.permAutoShows": "Žiadosti o seriály schválené bez čakania",
   "settings.users.permApprove": "Schvaľovať alebo zamietať žiadosti",
   "settings.users.permLibrary": "Spravovať Knižnicu",
   "settings.users.permSettings": "Meniť nastavenia",

@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Кораци квалитета",
 	"settings.pickRuleEdit.stepsDesc": "Најбољи на врху",
 	"settings.pickRuleEdit.stepsLegend": "Кораци које HolyArrs сме да узме",
+	"settings.pickRuleEdit.equalAbove": "{step}: исти ранг као корак изнад",
+	"settings.pickRuleEdit.equalGroup": "Једнак ранг: поени одлучују",
 	"settings.pickRuleEdit.goodEnough": "Довољно добро",
 	"settings.pickRuleEdit.goodEnoughAt": "Довољно добро код",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs престаје да тражи бољу копију чим датотека достигне овај корак.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Шпанске верзије",
 	"settings.pickRuleEdit.spanishVersionsHint": "Изабери жељене шпанске синхронизације: кастиљанска из Шпаније или Latino из Латинске Америке. Копија без верзије у имену никад не замењује изабрану. Ништа: било која.",
 	"settings.pickRuleEdit.spanishCast": "Кастиљански (Шпанија)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Нови наслови са овим скупом квалитета иду овде, осим ако не изаберете фасциклу.",
+	"settings.pickRuleEdit.usualFolder": "Уобичајена фасцикла"
 }

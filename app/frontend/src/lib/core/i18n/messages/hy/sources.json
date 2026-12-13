@@ -117,5 +117,14 @@
 	"sources.groups.add": "Ավելացնել",
 	"sources.groups.download": "Ներբեռնել",
 	"sources.groups.sent": "Ուղարկված",
-	"sources.groups.sentTo": "Ուղարկվեց {name}-ին"
+	"sources.groups.sentTo": "Ուղարկվեց {name}-ին",
+	"sources.suggest.title": "Առաջարկվող կայքեր",
+	"sources.suggest.hint": "Հաշիվ պետք չէ։ Ավելացնելու համար սեղմեք որևէ մեկը։",
+	"sources.suggest.anime": "Անիմե",
+	"sources.suggest.failed": "Չհաջողվեց ավելացնել Աղբյուրը",
+	"sources.suggest.all": "Բոլորը",
+	"sources.suggest.more": "Այլ ներկառուցված կայքեր ({n})",
+	"sources.suggest.filter": "Ցույց տալ կայքերը՝",
+	"sources.suggest.account": "Պետք է ձեր հաշիվը",
+	"sources.suggest.noneHere": "Սրա համար այլ կայքեր չկան։"
 }

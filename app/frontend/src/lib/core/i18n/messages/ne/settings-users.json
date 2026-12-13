@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "शीर्षकहरू अनुरोध गर्ने",
 	"settings.users.permAsk4k": "4K अनुरोध गर्ने",
-	"settings.users.permAuto": "अनुरोधहरू नपर्खी स्वीकृत",
+	"settings.users.permAutoMovies": "चलचित्रका अनुरोधहरू नपर्खी स्वीकृत",
+	"settings.users.permAutoShows": "शृङ्खलाका अनुरोधहरू नपर्खी स्वीकृत",
 	"settings.users.permApprove": "अनुरोध स्वीकार वा अस्वीकार गर्ने",
 	"settings.users.permLibrary": "लाइब्रेरी चलाउने",
 	"settings.users.permSettings": "सेटिङ बदल्ने",

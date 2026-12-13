@@ -117,5 +117,14 @@
 	"sources.groups.add": "დამატება",
 	"sources.groups.download": "ჩამოტვირთვა",
 	"sources.groups.sent": "გაიგზავნა",
-	"sources.groups.sentTo": "გაიგზავნა: {name}"
+	"sources.groups.sentTo": "გაიგზავნა: {name}",
+	"sources.suggest.title": "შემოთავაზებული საიტები",
+	"sources.suggest.hint": "ანგარიში საჭირო არ არის. დასამატებლად დააჭირეთ.",
+	"sources.suggest.anime": "ანიმე",
+	"sources.suggest.failed": "წყაროს დამატება ვერ მოხერხდა",
+	"sources.suggest.all": "ყველა",
+	"sources.suggest.more": "სხვა ჩაშენებული საიტები ({n})",
+	"sources.suggest.filter": "საიტების ჩვენება:",
+	"sources.suggest.account": "საჭიროა თქვენი ანგარიში",
+	"sources.suggest.noneHere": "ამისთვის სხვა საიტი არ არის."
 }

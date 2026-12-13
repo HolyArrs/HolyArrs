@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Hutolewa mara ubora wa 4K unapowekwa juu",
 	"settings.requests.approvals": "Idhini",
 	"settings.requests.autoApprove": "Idhinisha maombi kiotomatiki",
-	"settings.requests.autoApproveNote": "Imezimwa = maombi yao yanakusubiri. Majina ya orodha ya kutazama ya Plex hufuata swichi ileile.",
+	"settings.requests.autoApproveKinds": "Imezimwa = maombi hayo yanakusubiri. Muziki hufuata Filamu. Majina ya orodha ya kutazama ya Plex hufuata swichi hizo hizo.",
 	"settings.requests.ownerTag": "Mmiliki",
 	"settings.requests.choiceAdd": "Ongeza ubora",
 	"settings.requests.choiceNew": "Ubora mpya",

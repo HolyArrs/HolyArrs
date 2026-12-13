@@ -340,7 +340,8 @@ func AddVersionTx(ctx context.Context, tx *sql.Tx, t mediafiles.Title, in Versio
 }
 
 // AddVersion adds one more wanted copy (for example 4K) to a title that is
-// already in the Library.
+// already in the Library. It takes the file lock: the folder name it picks
+// must not clash with one a running move or rename is about to use.
 func AddVersion(ctx context.Context, s *database.Store, titleID int64, in VersionInput, downloadPaths []string, now time.Time, by domain.Actor) (mediafiles.Version, error) {
 	var v mediafiles.Version
 	unlock, err := s.LockFilesCtx(ctx)
@@ -391,14 +392,11 @@ func versionOf(ctx context.Context, q database.Querier, titleID, versionID int64
 
 // EditVersion changes one Version's label, Pick rules or Keep up to date.
 // Moving a Version to another Library folder is the move Job's work.
+// It changes no folder or file, so it does not wait for the file lock a
+// rescan holds.
 func EditVersion(ctx context.Context, s *database.Store, titleID, versionID int64, c VersionChange, by domain.Actor) (mediafiles.Version, error) {
 	var v mediafiles.Version
-	unlock, err := s.LockFilesCtx(ctx)
-	if err != nil {
-		return v, err
-	}
-	defer unlock()
-	err = s.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Write(ctx, func(tx *sql.Tx) error {
 		var err error
 		if v, err = versionOf(ctx, tx, titleID, versionID); err != nil {
 			return err

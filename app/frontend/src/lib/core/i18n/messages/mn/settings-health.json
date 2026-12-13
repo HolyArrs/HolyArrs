@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} өдөр",
 	"settings.health.lowSpace": "Сул зай үүнээс бага бол анхааруулах (MB)",
 	"settings.health.lowSpaceHint": "Сангийн хавтас бүрийн диск",
+	"settings.health.fullDays": "Диск энэ хугацаанд дүүрэхээр бол анхааруулах (хоног)",
+	"settings.health.fullDaysHint": "Сүүлийн 30 хоногийн хурдаар. 0 бол унтраана",
 	"settings.health.minutes": "Шалгах давтамж (минут)",
 	"settings.health.guard": "Дараалан ийм олон удаа болсны дараа мэдэгдэх",
 	"settings.health.guardHint": "Нэг удаагийн тасалдлаас мэдэгдэл гаргахгүй",

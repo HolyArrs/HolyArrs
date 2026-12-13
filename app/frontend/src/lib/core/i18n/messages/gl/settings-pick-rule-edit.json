@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Pasos de calidade",
 	"settings.pickRuleEdit.stepsDesc": "O mellor arriba",
 	"settings.pickRuleEdit.stepsLegend": "Pasos que HolyArrs pode coller",
+	"settings.pickRuleEdit.equalAbove": "{step}: mesmo rango que o nivel de arriba",
+	"settings.pickRuleEdit.equalGroup": "Mesmo rango: deciden os puntos",
 	"settings.pickRuleEdit.goodEnough": "Bo dabondo",
 	"settings.pickRuleEdit.goodEnoughAt": "Bo dabondo en",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs deixa de buscar unha copia mellor cando un ficheiro chega a este paso.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versións en español",
 	"settings.pickRuleEdit.spanishVersionsHint": "Escolle as dobraxes en español que queres: castelán de España ou latino de América Latina. Unha copia sen versión no nome nunca substitúe unha que escolleses. Ningunha escollida: calquera.",
 	"settings.pickRuleEdit.spanishCast": "Castelán (España)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Os títulos novos con este conxunto de calidade van aquí, agás que escollas un cartafol.",
+	"settings.pickRuleEdit.usualFolder": "Cartafol habitual"
 }

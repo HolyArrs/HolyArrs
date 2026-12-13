@@ -432,7 +432,7 @@ test('Follow on title pages: a show, a movie that lands later, and an album not 
 	await expect(bell).toHaveAttribute('aria-pressed', 'true');
 	await noSidewaysScroll(dot);
 	await dot.goto('/requests');
-	await expect(dot.getByText('Nothing on the Requests page yet')).toBeVisible();
+	await expect(dot.getByText('No requests yet')).toBeVisible();
 
 	// A movie not in the Library: Follow waits for it, and dot is told once its file is in.
 	await openFromSearch(dot, 'cobalt', 'Cobalt Orrery');

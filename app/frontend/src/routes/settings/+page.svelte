@@ -176,19 +176,19 @@
 	.sx-card { position: relative; display: block; min-width: 0; border-radius: var(--r-panel); color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 	.sx-card[data-group='library'] { grid-row: span 2; }
 	.sx-card:focus-visible { outline: none; }
-	.sx-card:focus-visible .sx-face { box-shadow: var(--focus-ring), 0 1px 2px rgb(0 0 0 / 0.12); }
+	.sx-card:focus-visible .sx-face { box-shadow: var(--focus-ring), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
 	/* The link box never moves (so the pointer never slips off its edge and the hover never flickers); the face inside it lifts. */
 	.sx-face {
 		position: absolute; inset: 0; display: block; overflow: hidden; padding: 24px; border-radius: inherit;
 		/* Status-plate glass: see-through, frosted, with a lit top edge. */
 		background: color-mix(in srgb, var(--surface-1) 52%, transparent);
 		-webkit-backdrop-filter: blur(28px) saturate(1.6); backdrop-filter: blur(28px) saturate(1.6);
-		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 20px 50px -30px rgb(0 0 0 / 0.5);
+		box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18), 0 0 0 1px color-mix(in srgb, var(--text) 12%, transparent), 0 20px 50px -30px color-mix(in srgb, var(--shade, #000) 50%, transparent);
 		transition: transform var(--dur-slow) var(--ease-out);
 		will-change: transform;
 	}
 	/* The deeper shadow is its own layer that fades in: no shadow repaint on hover. */
-	.lift { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 2px 4px rgb(0 0 0 / 0.1), 0 14px 32px rgb(0 0 0 / 0.2); opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); pointer-events: none; }
+	.lift { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 2px 4px color-mix(in srgb, var(--shade, #000) 10%, transparent), 0 14px 32px color-mix(in srgb, var(--shade, #000) 20%, transparent); opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); pointer-events: none; }
 	.words { position: relative; z-index: 2; display: block; }
 	.nm { font: 700 22px/1.2 var(--font-display, var(--font-ui)); letter-spacing: -0.018em; }
 	.pp { display: block; margin-top: 4px; color: var(--text-muted); font: var(--t-subhead); }
@@ -245,6 +245,6 @@
 
 	/* The zoom's moving pieces live on the page body (zoom.ts). */
 	:global(.sx-ghost), :global(.sx-flyart) { position: fixed; z-index: 25; pointer-events: none; transform-origin: 0 0; will-change: transform, opacity; }
-	:global(.sx-ghost) { border-radius: 0; background: linear-gradient(color-mix(in srgb, var(--surface-1) 80%, transparent), color-mix(in srgb, var(--surface-1) 80%, transparent)), var(--bg); backface-visibility: hidden; contain: strict; box-shadow: 0 0 0 1px var(--line), 0 12px 28px rgb(0 0 0 / 0.18); }
+	:global(.sx-ghost) { border-radius: 0; background: linear-gradient(color-mix(in srgb, var(--surface-1) 80%, transparent), color-mix(in srgb, var(--surface-1) 80%, transparent)), var(--bg); backface-visibility: hidden; contain: strict; box-shadow: 0 0 0 1px var(--line), 0 12px 28px color-mix(in srgb, var(--shade, #000) 18%, transparent); }
 	:global(.sx-flyart) { overflow: hidden; border-radius: var(--r-panel); }
 </style>

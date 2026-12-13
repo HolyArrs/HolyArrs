@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} 天",
 	"settings.health.lowSpace": "可用空間低於此值時警告（MB）",
 	"settings.health.lowSpaceHint": "按每個媒體庫資料夾所在磁碟計算",
+	"settings.health.fullDays": "磁碟將在此天數內寫滿時發出警告 (天)",
+	"settings.health.fullDaysHint": "依最近 30 天的速度計算。0 表示關閉",
 	"settings.health.minutes": "檢查間隔（分鐘）",
 	"settings.health.guard": "連續出現這麼多次後才通知",
 	"settings.health.guardHint": "避免偶發的小問題也發通知",

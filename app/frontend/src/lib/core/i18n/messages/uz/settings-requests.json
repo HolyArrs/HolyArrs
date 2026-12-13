@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Yuqorida 4K sifat sozlangach taklif qilinadi",
 	"settings.requests.approvals": "Tasdiqlashlar",
 	"settings.requests.autoApprove": "So‘rovlarni avtomatik tasdiqlash",
-	"settings.requests.autoApproveNote": "O‘chiq = ularning so‘rovlari sizni kutadi. Plex ko‘rish ro‘yxati nomlari ham shu tugmaga bo‘ysunadi.",
+	"settings.requests.autoApproveKinds": "O‘chiq = bu so‘rovlar sizni kutadi. Musiqa Filmlar tugmasiga bo‘ysunadi. Plex ko‘rish ro‘yxati nomlari ham shu tugmalarga bo‘ysunadi.",
 	"settings.requests.ownerTag": "Egasi",
 	"settings.requests.choiceAdd": "Sifat qo‘shish",
 	"settings.requests.choiceNew": "Yangi sifat",

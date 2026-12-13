@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Ar gael unwaith y bydd ansawdd 4K wedi'i osod uchod",
 	"settings.requests.approvals": "Cymeradwyaethau",
 	"settings.requests.autoApprove": "Cymeradwyo ceisiadau'n awtomatig",
-	"settings.requests.autoApproveNote": "I ffwrdd = mae eu ceisiadau'n aros amdanoch chi. Mae teitlau rhestr wylio Plex yn dilyn yr un switsh.",
+	"settings.requests.autoApproveKinds": "I ffwrdd = mae'r ceisiadau hynny'n aros amdanoch chi. Mae cerddoriaeth yn dilyn Ffilmiau. Mae teitlau rhestr wylio Plex yn dilyn yr un switshis.",
 	"settings.requests.ownerTag": "Perchennog",
 	"settings.requests.choiceAdd": "Ychwanegu ansawdd",
 	"settings.requests.choiceNew": "Ansawdd newydd",

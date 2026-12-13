@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ရက်",
 	"settings.health.lowSpace": "လွတ်နေရာ ဤထက်နည်းလျှင် သတိပေးရန် (MB)",
 	"settings.health.lowSpaceHint": "Library ဖိုင်တွဲ disk တစ်ခုစီအလိုက်",
+	"settings.health.fullDays": "ဒစ်ခ် ဤကာလအတွင်း ပြည့်မည်ဆိုလျှင် သတိပေးပါ (ရက်)",
+	"settings.health.fullDaysHint": "လွန်ခဲ့သော ရက် 30 ၏ နှုန်းအတိုင်း။ 0 ဆိုလျှင် ပိတ်သည်",
 	"settings.health.minutes": "စစ်ရန် အကြိမ် (မိနစ်)",
 	"settings.health.guard": "ဆက်တိုက် ဤမျှအကြိမ်ပြီးမှ သတိပေးရန်",
 	"settings.health.guardHint": "တစ်ကြိမ်တည်း ချို့ယွင်းမှုများက သတိမပေးစေရန်",

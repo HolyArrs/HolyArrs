@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Wala pang susuriin: walang naidagdag na source o downloader.",
 	"health.sections.of": "sa",
 	"health.sections.pctUsed": "{pct}% ang nagamit",
+	"health.sections.fullOn": "Mapupuno bandang {date} sa bilis na ito",
 	"health.sections.readNote": "Basahin ang tala",
 	"health.support.heading": "Isang tao lang ang gumagawa ng HolyArrs, nang bukas.",
 	"health.support.p1": "Hi, ako si Luis. Sinimulan ko ang HolyArrs dahil pagod na ako sa pagpapatakbo ng anim na app para sa iisang trabaho. Ngayon, iisang app na lang ito na naghahanap, nagda-download, naglalagay ng subtitle at nag-aayos ng mga palabas at pelikula mo, at libre ito para sa lahat ng gumagamit.",

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { rulesFolder } from '#lib/mediafiles/index.ts';
 	import { editForm, withoutEditing } from '#lib/ui/edit-in-place.ts';
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -367,7 +368,7 @@
 				{#if kindFolders.length === 0}<span class="hint">{titleKind === 'show' ? t('settings.outsideLists.needShowFolder') : t('settings.outsideLists.needMovieFolder')}</span>{/if}
 			</Field>
 			<Field id="ol-rules" label={t('settings.outsideLists.quality')}>
-				<select id="ol-rules" class="input" bind:value={rulesId}>
+				<select id="ol-rules" class="input" bind:value={rulesId} onchange={() => (folderId = rulesFolder(rules, rulesId ?? 0, folders.filter((f) => f.kind === titleKind), titleKind) || folderId)}>
 					<option value={0}>{t('settings.outsideLists.folderOwn')}</option>
 					{#each kindRules as r (r.id)}<option value={r.id}>{r.name}</option>{/each}
 				</select>

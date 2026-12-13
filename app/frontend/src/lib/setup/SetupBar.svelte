@@ -53,7 +53,7 @@
 	}
 	ol { display: flex; list-style: none; margin: 0; padding: 0; }
 	li.been .mark { border-color: color-mix(in srgb, var(--accent, #e53935) 60%, transparent); }
-	.hit { position: absolute; inset: -6px 0; z-index: 2; border: 0; background: none; border-radius: 10px; cursor: pointer; }
+	.hit { position: absolute; inset: -6px 0; z-index: 2; border: 0; background: none; border-radius: var(--r-btn); cursor: pointer; }
 	.hit:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
 	.hit:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	li {
@@ -77,7 +77,7 @@
 		inset-inline-end: calc(50% + 17px);
 		inset-inline-start: calc(-50% + 17px);
 		height: 2px;
-		border-radius: 1px;
+		border-radius: calc(1px * var(--radius-scale, 1));
 		background: color-mix(in srgb, var(--text) 18%, transparent);
 	}
 	li.done + li::before, li.done + li.now::before { background: var(--accent-fill, var(--accent)); }
@@ -103,7 +103,7 @@
 	/* Phones: a "Step n of N" line over a segmented line, so nothing crowds or scrolls sideways. */
 	@media (max-width: 600px) {
 		.stepbar { display: flex; flex-direction: column-reverse; gap: 8px; margin: var(--s-3) 0 var(--s-4); padding: 10px 12px 12px; }
-		li { height: 4px; border-radius: 2px; background: color-mix(in srgb, var(--text) 18%, transparent); gap: 0; }
+		li { height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 18%, transparent); gap: 0; }
 		li + li { margin-inline-start: 4px; }
 		li + li::before { display: none; }
 		li.done, li.now { background: var(--accent); }

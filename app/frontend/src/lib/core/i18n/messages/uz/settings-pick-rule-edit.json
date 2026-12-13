@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Sifat bosqichlari",
 	"settings.pickRuleEdit.stepsDesc": "Eng yaxshisi tepada",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs oladigan bosqichlar",
+	"settings.pickRuleEdit.equalAbove": "{step}: yuqoridagi pogʻona bilan bir xil oʻrin",
+	"settings.pickRuleEdit.equalGroup": "Teng oʻrin: ballar hal qiladi",
 	"settings.pickRuleEdit.goodEnough": "Yetarlicha yaxshi",
 	"settings.pickRuleEdit.goodEnoughAt": "Yetarlicha yaxshi bosqich",
 	"settings.pickRuleEdit.goodEnoughHint": "Fayl shu bosqichga yetgach, HolyArrs yaxshiroq nusxa qidirishni to‘xtatadi.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Ispancha versiyalar",
 	"settings.pickRuleEdit.spanishVersionsHint": "Kerakli ispancha dublyajlarni tanlang: Ispaniyadan kastilcha yoki Lotin Amerikasidan latino. Nomida versiya bo‘lmagan nusxa tanlaganingizni hech qachon almashtirmaydi. Hech biri tanlanmasa: istalgani.",
 	"settings.pickRuleEdit.spanishCast": "Kastilcha (Ispaniya)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Jild tanlamasangiz, shu sifat to‘plamidagi yangi nomlar shu yerga tushadi.",
+	"settings.pickRuleEdit.usualFolder": "Odatdagi jild"
 }

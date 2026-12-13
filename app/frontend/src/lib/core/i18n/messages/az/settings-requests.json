@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Yuxarıda 4K keyfiyyət qurulandan sonra təklif olunur",
 	"settings.requests.approvals": "Təsdiqlər",
 	"settings.requests.autoApprove": "Sorğuları avtomatik təsdiqlə",
-	"settings.requests.autoApproveNote": "Söndürülüb = sorğuları sizi gözləyir. Plex izləmə siyahısı adları da eyni açara uyğun olur.",
+	"settings.requests.autoApproveKinds": "Söndürülüb = həmin sorğular sizi gözləyir. Musiqi Filmlər açarına uyğundur. Plex izləmə siyahısı adları da eyni açarlara uyğun olur.",
 	"settings.requests.ownerTag": "Sahib",
 	"settings.requests.choiceAdd": "Keyfiyyət əlavə et",
 	"settings.requests.choiceNew": "Yeni keyfiyyət",

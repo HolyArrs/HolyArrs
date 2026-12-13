@@ -117,5 +117,14 @@
 	"sources.groups.add": "添加",
 	"sources.groups.download": "下载",
 	"sources.groups.sent": "已发送",
-	"sources.groups.sentTo": "已发送到 {name}"
+	"sources.groups.sentTo": "已发送到 {name}",
+	"sources.suggest.title": "推荐站点",
+	"sources.suggest.hint": "无需账号。点按即可添加。",
+	"sources.suggest.anime": "日本动画",
+	"sources.suggest.failed": "无法添加来源",
+	"sources.suggest.all": "全部",
+	"sources.suggest.more": "更多内置站点 ({n})",
+	"sources.suggest.filter": "显示站点：",
+	"sources.suggest.account": "需要你的账号",
+	"sources.suggest.noneHere": "没有更多适合的站点。"
 }

@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Заявяване на заглавия",
 	"settings.users.permAsk4k": "Заявяване на 4K",
-	"settings.users.permAuto": "Заявки, одобрени без чакане",
+	"settings.users.permAutoMovies": "Заявки за филми, одобрени без чакане",
+	"settings.users.permAutoShows": "Заявки за сериали, одобрени без чакане",
 	"settings.users.permApprove": "Одобряване или отхвърляне на заявки",
 	"settings.users.permLibrary": "Управление на библиотеката",
 	"settings.users.permSettings": "Промяна на настройки",

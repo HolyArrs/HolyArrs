@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dana",
 	"settings.health.lowSpace": "Upozori kad je slobodnog prostora manje od (MB)",
 	"settings.health.lowSpaceHint": "Po disku mape biblioteke",
+	"settings.health.fullDays": "Upozori kada će disk biti pun za (dana)",
+	"settings.health.fullDaysHint": "Po tempu zadnjih 30 dana. 0 isključuje",
 	"settings.health.minutes": "Provjeri svakih (minuta)",
 	"settings.health.guard": "Obavijesti nakon ovoliko uzastopnih pokretanja",
 	"settings.health.guardHint": "Sprječava da jednokratni zastoji šalju obavijest",

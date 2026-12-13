@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Camau ansawdd",
 	"settings.pickRuleEdit.stepsDesc": "Y gorau ar y brig",
 	"settings.pickRuleEdit.stepsLegend": "Camau y caiff HolyArrs eu cymryd",
+	"settings.pickRuleEdit.equalAbove": "{step}: yr un safle â'r cam uchod",
+	"settings.pickRuleEdit.equalGroup": "Safle cyfartal: pwyntiau sy'n penderfynu",
 	"settings.pickRuleEdit.goodEnough": "Digon da",
 	"settings.pickRuleEdit.goodEnoughAt": "Digon da ar",
 	"settings.pickRuleEdit.goodEnoughHint": "Mae HolyArrs yn stopio chwilio am gopi gwell unwaith y bydd ffeil yn cyrraedd y cam hwn.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Fersiynau Sbaeneg",
 	"settings.pickRuleEdit.spanishVersionsHint": "Dewiswch y trosleisiau Sbaeneg rydych eisiau: Castileg o Sbaen neu Latino o America Ladin. Nid yw copi heb fersiwn yn ei enw byth yn disodli un a ddewisoch. Dim wedi'u dewis: unrhyw un.",
 	"settings.pickRuleEdit.spanishCast": "Castileg (Sbaen)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Mae teitlau newydd ar y set ansawdd hon yn mynd yma oni bai eich bod yn dewis ffolder.",
+	"settings.pickRuleEdit.usualFolder": "Y ffolder arferol"
 }

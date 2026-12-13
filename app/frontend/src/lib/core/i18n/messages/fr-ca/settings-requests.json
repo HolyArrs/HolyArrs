@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Offert dès qu'une qualité 4K est configurée ci-dessus",
 	"settings.requests.approvals": "Approbations",
 	"settings.requests.autoApprove": "Approuver les demandes automatiquement",
-	"settings.requests.autoApproveNote": "Désactivé = leurs demandes vous attendent. Les titres des listes de suivi Plex suivent le même interrupteur.",
+	"settings.requests.autoApproveKinds": "Désactivé = ces demandes vous attendent. La musique suit Films. Les titres des listes de suivi Plex suivent les mêmes interrupteurs.",
 	"settings.requests.ownerTag": "Propriétaire",
 	"settings.requests.choiceAdd": "Ajouter une qualité",
 	"settings.requests.choiceNew": "Nouvelle qualité",

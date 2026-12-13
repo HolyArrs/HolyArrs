@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ระดับคุณภาพ",
 	"settings.pickRuleEdit.stepsDesc": "ดีที่สุดอยู่บนสุด",
 	"settings.pickRuleEdit.stepsLegend": "ระดับที่ HolyArrs เลือกได้",
+	"settings.pickRuleEdit.equalAbove": "{step}: อันดับเท่ากับขั้นด้านบน",
+	"settings.pickRuleEdit.equalGroup": "อันดับเท่ากัน: ตัดสินด้วยคะแนน",
 	"settings.pickRuleEdit.goodEnough": "ดีพอ",
 	"settings.pickRuleEdit.goodEnoughAt": "ดีพอที่ระดับ",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs จะเลิกหาสำเนาที่ดีกว่าเมื่อไฟล์ถึงระดับนี้",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "เวอร์ชันสเปน",
 	"settings.pickRuleEdit.spanishVersionsHint": "เลือกพากย์สเปนที่ต้องการ: คาสตีลจากสเปน หรือ Latino จากละตินอเมริกา สำเนาที่ไม่มีเวอร์ชันในชื่อจะไม่แทนที่เวอร์ชันที่เลือก ไม่เลือก: ได้ทุกเวอร์ชัน",
 	"settings.pickRuleEdit.spanishCast": "คาสตีล (สเปน)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "รายการใหม่ในชุดคุณภาพนี้จะเข้าที่นี่ เว้นแต่คุณเลือกโฟลเดอร์เอง",
+	"settings.pickRuleEdit.usualFolder": "โฟลเดอร์ปกติ"
 }

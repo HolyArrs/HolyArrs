@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} egunetik behin",
 	"settings.health.lowSpace": "Abisatu leku librea hau baino txikiagoa denean (MB)",
 	"settings.health.lowSpaceHint": "Liburutegiko karpetaren disko bakoitzeko",
+	"settings.health.fullDays": "Abisatu diskoa epe honetan beteko denean (egunak)",
+	"settings.health.fullDaysHint": "Azken 30 egunetako erritmoan. 0 jarrita desaktibatzen da",
 	"settings.health.minutes": "Egiaztatu maiztasun honekin (minutuak)",
 	"settings.health.guard": "Abisatu jarraian hainbeste exekuzioren ondoren",
 	"settings.health.guardHint": "Behin-behineko hutsegiteek abisurik ez sortzeko",
