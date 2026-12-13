@@ -39,3 +39,37 @@ func TestThemePackListAndPick(t *testing.T) {
 		t.Fatalf("pick of a removed pack: %d", resp.StatusCode)
 	}
 }
+
+// A theme pack set as the server default reaches the signed-out pages with
+// its file; a built-in default sends no file.
+func TestSignedOutStateCarriesDefaultPack(t *testing.T) {
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	b, _ := json.Marshal(map[string]any{"id": "lagoon", "name": "Lagoon", "light": map[string]any{"bg": "#e0f8ff", "text": "#002030"}})
+	lagoon, _, err := CheckTheme(b)
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.a.SetThemePacks(func() []PackTheme {
+		return []PackTheme{{ID: "lagoon", Version: "1.0.0", Source: "repo", AssetBase: "/api/v1/public/theme-assets/lagoon/1.0.0/", Theme: lagoon}}
+	})
+	state := func() string {
+		_, out := call(t, client(t), "GET", f.srv.URL+"/api/v1/auth/state", "", nil)
+		return out
+	}
+	if out := state(); strings.Contains(out, `"theme_file"`) {
+		t.Fatalf("built-in default sent a file: %s", out)
+	}
+	if resp, out := own.do(t, f, "PUT", "/api/v1/settings/theme", `{"id":"lagoon","mode":"dark"}`); resp.StatusCode != 200 {
+		t.Fatalf("owner default: %d %s", resp.StatusCode, out)
+	}
+	out := state()
+	if !strings.Contains(out, `"theme":{"id":"lagoon","mode":"dark"`) || !strings.Contains(out, `"theme_file":{`) || !strings.Contains(out, `"id":"lagoon","name":"Lagoon"`) || !strings.Contains(out, `"#e0f8ff"`) {
+		t.Fatalf("signed-out state lacks the pack: %s", out)
+	}
+	// The pack removed: the default falls back to HolyArrs, with no file.
+	f.a.SetThemePacks(func() []PackTheme { return nil })
+	if out := state(); strings.Contains(out, `"theme_file"`) || !strings.Contains(out, `"theme":{"id":"holyarrs"`) {
+		t.Fatalf("removed pack still sent: %s", out)
+	}
+}

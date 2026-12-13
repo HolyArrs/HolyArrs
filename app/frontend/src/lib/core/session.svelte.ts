@@ -83,6 +83,8 @@ interface AuthState {
 	discreet_signin?: boolean;
 	// The server's default theme, shown on the sign-in pages; custom_css: an admin set extra styles.
 	theme?: SigninTheme;
+	// The default theme's file when it is an installed theme pack (built-ins ship with the app).
+	theme_file?: unknown;
 	custom_css?: boolean;
 }
 /** The server default theme as the public auth state shares it. */
@@ -91,6 +93,7 @@ export interface SigninTheme {
 	mode: 'light' | 'dark' | 'system';
 	accent?: string;
 	colour_blind?: boolean;
+	file?: unknown;
 }
 // One session store per client; the default one is exported below. The person's saved page views ride along with the session.
 export function createSession(client: Client = defaultClient, views: Pick<typeof accountViews, 'take' | 'forget'> = accountViews) {
@@ -177,7 +180,7 @@ export function createSession(client: Client = defaultClient, views: Pick<typeof
 		s.ownerReset = !!st.owner_reset;
 		s.ownerResetEnv = !!st.owner_reset_env;
 		s.discreetSignin = !!st.discreet_signin;
-		s.signinTheme = st.theme;
+		s.signinTheme = st.theme && st.theme_file !== undefined ? { ...st.theme, file: st.theme_file } : st.theme;
 		s.customCss = !!st.custom_css;
 	}
 

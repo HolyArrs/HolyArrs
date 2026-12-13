@@ -108,6 +108,25 @@ describe('theme store', () => {
 		expect(s.theme.choice).toBe('dark');
 	});
 
+	it('paints an installed theme pack set as the server default on the sign-in pages', async () => {
+		const s = await import('./theme.svelte.ts');
+		const ocean = PACKS['./test-themes/ocean.json'];
+		// Without its file a pack is unknown on a signed-out page: HolyArrs stays.
+		s.useSigninTheme({ id: 'ocean', mode: 'dark' });
+		expect(s.theme.id).toBe('holyarrs');
+		// A file for another id is not used.
+		s.useSigninTheme({ id: 'ocean', mode: 'dark', file: PACKS['./test-themes/matrix.json'] });
+		expect(s.theme.id).toBe('holyarrs');
+		s.useSigninTheme({ id: 'ocean', mode: 'dark', file: ocean });
+		expect(s.theme.id).toBe('ocean');
+		expect(s.theme.choice).toBe('dark');
+		expect(s.activeTheme().id).toBe('ocean');
+		expect(s.activeTheme().name).toBe(ocean.name);
+		expect(document.documentElement.dataset.theme).toBe('dark');
+		// The sign-in default is not kept as this device's own pick.
+		expect(localStorage.getItem(s.KEY_V2)).toBeNull();
+	});
+
 	it('switches, keeps the last three used and gives back the pick before for Undo', async () => {
 		const s = await import('./theme.svelte.ts');
 		const pack = (id: string) => ({ id, file: PACKS[`./test-themes/${id}.json`] });

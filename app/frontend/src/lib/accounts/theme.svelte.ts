@@ -243,12 +243,19 @@ export async function loadAccountTheme(): Promise<void> {
 }
 
 /** The server default for the sign-in pages, used only when this device has no pick of its own. */
-export function useSigninTheme(p: { id: string; mode: ThemeChoice; accent?: string; colour_blind?: boolean } | undefined) {
+export function useSigninTheme(p: { id: string; mode: ThemeChoice; accent?: string; colour_blind?: boolean; file?: unknown } | undefined) {
 	const own = stored();
 	// A kept pick of a removed built-in is no pick: the server default shows, in the person's light/dark choice.
 	if (!p || (own && !own.removed)) return;
-	if (!BUILT_IN.some((t) => t.id === p.id)) return;
+	// An installed theme pack comes with its file, so the sign-in pages paint it like the signed-in ones.
+	if (!BUILT_IN.some((t) => t.id === p.id)) {
+		const c = p.file === undefined ? null : checkTheme(p.file);
+		if (!c?.ok || c.theme.id !== p.id) return;
+		known.set(pickKey({ id: p.id }), c.theme);
+	}
 	theme.id = p.id;
+	theme.mine = 0;
+	theme.plugin = '';
 	theme.choice = own?.removed ? own.mode : p.mode;
 	theme.accent = p.accent ?? '';
 	theme.colourBlind = own?.removed ? !!own.colourBlind : !!p.colour_blind;

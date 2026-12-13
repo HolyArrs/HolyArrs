@@ -164,3 +164,23 @@ test('a plugin\'s themes show under From plugins with its name', async () => {
 	await expect(group.getByRole('radio', { name: /Sunset/ })).toContainText('From Sun pack');
 	await own.unroute('**/api/v1/my/themes');
 });
+
+test('a theme pack set as the server default shows on the sign-in page, also on a phone with reduced motion', async ({ browser }) => {
+	const { csrf } = (await (await own.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const put = (body: object) => own.request.put('/api/v1/settings/theme', { headers: { 'X-CSRF-Token': csrf }, data: body });
+	expect((await put({ id: 'matrix', mode: 'dark' })).ok()).toBe(true);
+	const ctx = await browser.newContext({ viewport: { width: 375, height: 812 }, reducedMotion: 'reduce' });
+	try {
+		const p = await ctx.newPage();
+		await p.goto('/login');
+		await expect(p.locator('html')).toHaveAttribute('data-glow', '');
+		await expect(p.locator('html')).toHaveAttribute('data-theme', 'dark');
+		// Matrix's own page colour, not HolyArrs Default's.
+		const bg = await p.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim());
+		expect(bg).not.toBe('#0b0b0c');
+		expect(await p.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+	} finally {
+		await ctx.close();
+		expect((await put({ id: 'holyarrs', mode: 'system' })).ok()).toBe(true);
+	}
+});
