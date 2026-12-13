@@ -265,7 +265,7 @@
 	.ppl[data-n='1'] .p { top: 50%; }
 
 	/* Quality: a wall of labels in four rows that glide past each other (alternate directions, two copies per row so the loop has no seam); one label at a time lights red with a check. */
-	.qual { --h: calc((100cqh - 6cqh - 24px) / 4); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 2cqh 0 4cqh; }
+	.qual { --h: calc((100cqh - 4cqh - 18px - 24px) / 4); display: flex; flex-direction: column; justify-content: center; gap: 8px; padding: 18px 0 4cqh; }
 	.qr { position: relative; display: flex; gap: 8px; width: max-content; height: var(--h); animation: q-glide calc(38s + var(--r) * 6s) linear infinite; will-change: transform; }
 	.qr:nth-child(even) { animation-direction: reverse; }
 	.bd { position: relative; flex: none; display: block; height: 100%; padding: 0 calc(var(--h) * 0.42); border-radius: calc(var(--h) * 0.18); background: var(--tile); border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); box-shadow: 0 1px 2px var(--art-shadow); backface-visibility: hidden; }
