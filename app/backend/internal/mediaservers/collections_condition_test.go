@@ -3,10 +3,12 @@ package mediaservers
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"io"
 	"net/http"
 	"net/http/httptest"
 	"reflect"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -175,6 +177,77 @@ func TestCleanupCollectionRule(t *testing.T) {
 	res, err = c.Run(ctx, domain.System)
 	if err != nil || res.Unmarked != 1 || res.Removed != 1 || len(*calls) != 1 || (*calls)[0].id != ids["603"] || !(*calls)[0].c.DeleteFiles {
 		t.Fatalf("back: %+v %v %v", res, err, *calls)
+	}
+}
+
+// Two servers, one away: what the other holds is still picked, and the
+// marks the away server gave are held, not dropped or deleted.
+func TestCleanupCollectionOneServerAway(t *testing.T) {
+	w, _, c, calls := cleanupWorld(t, 8)
+	ctx := context.Background()
+	ids := map[string]int64{}
+	for _, n := range []string{"603", "604"} {
+		ids[n] = addMovie(t, w, "Asked "+n)
+		execSQL(t, w, `UPDATE titles SET source_ids = ? WHERE id = ?`, `{"tmdb":"`+n+`"}`, ids[n])
+	}
+	backdate(t, w)
+	a := `{"Id":"a","Type":"Movie","ProviderIds":{"Tmdb":"603"}}`
+	b := `{"Id":"b","Type":"Movie","ProviderIds":{"Tmdb":"604"}}`
+	pa, pb := newAskServer(t, jellyAsk(&a)), newAskServer(t, jellyAsk(&b))
+	addAskServer(t, w, "jellyfin", pa.URL)
+	if _, err := Add(ctx, w.s, w.v, Input{Name: "second", Kind: "emby", URL: pb.URL, Token: tok}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	c.SetLinker(&Linker{Store: w.s, Vault: w.v})
+	saveRule(t, w, CleanupRule{GraceDays: 3, Conditions: CleanupConditions{InCollection: "Ask for deletion"}})
+	if res, err := c.Run(ctx, domain.System); err != nil || res.Marked != 2 {
+		t.Fatalf("first run: %+v %v", res, err)
+	}
+	pb.down.Store(true)
+	c.Now = func() time.Time { return time.Now().AddDate(0, 0, 4) }
+	res, err := c.Run(ctx, domain.System)
+	if err != nil || res.Removed != 1 || res.Unmarked != 0 || len(*calls) != 1 || (*calls)[0].id != ids["603"] {
+		t.Fatalf("one away: %+v %v %v", res, err, *calls)
+	}
+	marks, _ := listCleanupMarks(ctx, w.s.Read())
+	if _, ok := marks[ids["604"]]; !ok {
+		t.Fatalf("the away server's mark was dropped: %v", marks)
+	}
+}
+
+// A preview that could not read the collection does not let the rule turn on.
+func TestCleanupCollectionUnreadPreviewRoute(t *testing.T) {
+	w, _, c, _ := cleanupWorld(t, 4)
+	items := `{"Id":"a","Type":"Movie","ProviderIds":{"Tmdb":"603"}}`
+	p := newAskServer(t, jellyAsk(&items))
+	addAskServer(t, w, "jellyfin", p.URL)
+	c.SetLinker(&Linker{Store: w.s, Vault: w.v})
+	do := cleanupMux(w, c)
+	rule := `{"name":"Asked","kind":"movie","state":"preview","grace_days":7,"conditions":{"in_collection":" Ask for deletion "}}`
+	rec := do(nil, "POST", "/api/v1/library/cleanup-rules", rule)
+	if rec.Code != http.StatusCreated {
+		t.Fatalf("create: %d %s", rec.Code, rec.Body)
+	}
+	var made CleanupRule
+	_ = json.Unmarshal(rec.Body.Bytes(), &made)
+	if made.Conditions.InCollection != "Ask for deletion" {
+		t.Fatalf("name not trimmed: %q", made.Conditions.InCollection)
+	}
+	path := "/api/v1/library/cleanup-rules/" + strconv.FormatInt(made.ID, 10)
+	on := strings.Replace(rule, `"preview"`, `"on"`, 1)
+	p.down.Store(true)
+	if rec = do(nil, "GET", path+"/preview", ""); rec.Code != http.StatusOK || !strings.Contains(rec.Body.String(), `"unread":true`) {
+		t.Fatalf("unread preview: %d %s", rec.Code, rec.Body)
+	}
+	if rec = do(nil, "PUT", path, on); rec.Code != http.StatusConflict {
+		t.Fatalf("on after an unread preview: %d", rec.Code)
+	}
+	p.down.Store(false)
+	if rec = do(nil, "GET", path+"/preview", ""); rec.Code != http.StatusOK || strings.Contains(rec.Body.String(), `"unread"`) {
+		t.Fatalf("preview: %d %s", rec.Code, rec.Body)
+	}
+	if rec = do(nil, "PUT", path, on); rec.Code != http.StatusOK {
+		t.Fatalf("on after a read preview: %d %s", rec.Code, rec.Body)
 	}
 }
 

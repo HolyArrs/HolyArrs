@@ -212,7 +212,7 @@
 		<p class="hint" data-testid="cleanup-preview-line">{t('mediafiles.cleanup.previewLine', { n: preview.matches.length, size: bytes(preview.bytes), total: preview.folder_titles })}</p>
 		{#if preview.unread}<p class="form-error" role="alert">{t('mediafiles.cleanup.unread')}</p>{/if}
 		{#if preview.too_wide}<p class="form-error" role="alert">{t('mediafiles.cleanup.tooWide')}</p>{/if}
-		{#if !preview.matches.length && !preview.skipped.length}<p class="hint">{t('mediafiles.cleanup.nothing')}</p>{/if}
+		{#if !preview.unread && !preview.matches.length && !preview.skipped.length}<p class="hint">{t('mediafiles.cleanup.nothing')}</p>{/if}
 		<ul class="found">
 			{#each preview.matches as m (m.title_id)}
 				<li data-testid="cleanup-match">
