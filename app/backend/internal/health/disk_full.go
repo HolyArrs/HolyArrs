@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"math"
+	"slices"
 	"time"
 )
 
@@ -14,6 +15,8 @@ const (
 	paceWindow = 30 * 24 * time.Hour
 	// paceMin is how many daily readings a pace needs.
 	paceMin = 7
+	// paceApart is how many days apart two compared readings may be.
+	paceApart = 7
 	// fullFarthest is the furthest date worth saying.
 	fullFarthest = 365
 )
@@ -50,7 +53,7 @@ func daysToFull(ctx context.Context, q *sql.DB, path string, free int64, now tim
 		return 0, false
 	}
 	defer rows.Close()
-	var n, sx, sy, sxx, sxy float64
+	var at, left []float64
 	for rows.Next() {
 		var day string
 		var f int64
@@ -61,14 +64,27 @@ func daysToFull(ctx context.Context, q *sql.DB, path string, free int64, now tim
 		if err != nil {
 			continue
 		}
-		x, y := t.Sub(now).Hours()/24, float64(f)
-		n, sx, sy, sxx, sxy = n+1, sx+x, sy+y, sxx+x*x, sxy+x*y
+		at, left = append(at, t.Sub(now).Hours()/24), append(left, float64(f))
 	}
-	if rows.Err() != nil || n < paceMin || free < 0 {
+	if rows.Err() != nil || len(at) < paceMin || free < 0 {
 		return 0, false
 	}
-	// The slope of a line through the readings, so one odd day moves it little.
-	perDay := -(n*sxy - sx*sy) / (n*sxx - sx*sx)
+	// The middle of the pace between readings up to a week apart, so a
+	// clean-up, a disk swap or a share missing for a day does not make or
+	// hide a date, and downloads that come once a week still count.
+	var paces []float64
+	for i := range at {
+		for j := i + 1; j < len(at); j++ {
+			if gap := at[j] - at[i]; math.Abs(gap) <= paceApart {
+				paces = append(paces, (left[i]-left[j])/gap)
+			}
+		}
+	}
+	if len(paces) == 0 {
+		return 0, false
+	}
+	slices.Sort(paces)
+	perDay := (paces[(len(paces)-1)/2] + paces[len(paces)/2]) / 2
 	// Under 1 MB a day is noise, not filling.
 	if !(perDay >= 1<<20) {
 		return 0, false
