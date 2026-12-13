@@ -295,8 +295,10 @@ func (ss *SeasonSummary) tally(air sql.NullString, day string, keep bool, state 
 	st := mediafiles.SlotState(state)
 	if aired && !hasFile {
 		switch st {
-		case mediafiles.SlotWanted, mediafiles.SlotChosen, mediafiles.SlotDownloading, mediafiles.SlotStalled,
-			mediafiles.SlotImporting, mediafiles.SlotFailed, mediafiles.SlotNeedsADecision:
+		case mediafiles.SlotWanted, mediafiles.SlotSearching, mediafiles.SlotHeld, mediafiles.SlotChosen,
+			mediafiles.SlotDownloading, mediafiles.SlotStalled, mediafiles.SlotImporting, mediafiles.SlotFailed,
+			mediafiles.SlotNeedsADecision, mediafiles.SlotRejected:
+			// The same states the episode list shows under Missing, so the count and the list agree.
 			ss.Gaps++
 		}
 	}
