@@ -298,6 +298,24 @@ A watch history pass that comes back empty, or with under half the rows the last
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.
 
+You declare your pages with `PUT /api/v1/plugin-hooks/pages` on every start:
+
+```json
+[
+  {"id": "gallery", "title": "Gallery", "file": "index.html"},
+  {"id": "pick-poster", "title": "Choose poster", "file": "pick.html", "on_titles": ["movie", "show"]}
+]
+```
+
+### An action on a title
+
+Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the More menu of those titles in the library. The entry reads as the page's `title` with your plugin's id under it. Choosing it opens the page with the title in its address, such as `pick.html?theme=dark&title_id=123&kind=movie`.
+
+- Only people who may open the page see the entry: the owner, plus whoever the owner chose for that page.
+- The same page can still be opened without a title, so handle a missing `title_id`.
+- Treat `title_id` as a hint from the address bar: your calls are still held to your permissions.
+- HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it.
+
 A page can send you to one of HolyArrs' own pages, for example the album it is talking about:
 
 ```js
