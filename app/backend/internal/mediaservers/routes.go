@@ -96,7 +96,7 @@ func (h *Handlers) add(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	if in.MonitorPlayback != nil && !requirePlaybackOwner(w, r) {
+	if in.MonitorPlayback != nil && *in.MonitorPlayback && !requirePlaybackOwner(w, r) {
 		return
 	}
 	h.plexSignInToken(r, &in, "")
@@ -105,6 +105,9 @@ func (h *Handlers) add(w http.ResponseWriter, r *http.Request) {
 		// During first-run setup the link step may have saved this server
 		// already: saving it again updates that one.
 		if id, ok := setupTwin(r.Context(), h.Store, in); ok {
+			if !h.guardPlayback(w, r, id, &in) {
+				return
+			}
 			m, err = Change(r.Context(), h.Store, h.Vault, id, in, actorOf(r))
 			if err == nil {
 				webserver.WriteJSON(w, http.StatusOK, ViewOf(m))
@@ -134,7 +137,7 @@ func (h *Handlers) edit(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	if in.MonitorPlayback != nil && !requirePlaybackOwner(w, r) {
+	if !h.guardPlayback(w, r, id, &in) {
 		return
 	}
 	keep := ""

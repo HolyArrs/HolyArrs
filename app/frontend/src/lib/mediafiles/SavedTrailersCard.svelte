@@ -54,8 +54,9 @@
 				<input type="checkbox" checked={settings.shows} disabled={busy} onchange={(e) => save({ shows: e.currentTarget.checked })} data-testid="trailers-shows" />
 				<span><b>{t('settings.libraryFolders.trailersShows')}</b><br /><span class="hint">{t('settings.libraryFolders.trailersShowsHint')}</span></span>
 			</label>
-			<Field id="trailers-quality" label={t('settings.libraryFolders.trailersQuality')} hint={t('settings.libraryFolders.trailersQualityHint')}>
+			<Field id="trailers-quality" label={t('settings.libraryFolders.trailersQuality')} hint={t(settings.quality === 2160 ? 'settings.libraryFolders.trailersQualityHint4k' : 'settings.libraryFolders.trailersQualityHint')}>
 				<select id="trailers-quality" class="input" value={String(settings.quality)} disabled={busy} onchange={(e) => save({ quality: Number(e.currentTarget.value) })}>
+					<option value="2160">4K</option>
 					<option value="1080">1080p</option>
 					<option value="720">720p</option>
 				</select>

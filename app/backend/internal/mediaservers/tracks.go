@@ -326,6 +326,10 @@ func (l *Linker) tracksPlex(ctx context.Context, m domain.MediaServer, set Track
 	n := 0
 	doItem := func(key, stamp string) error {
 		parts, err := l.plexParts(ctx, m, key)
+		if gone(err) {
+			l.forgetIndex(m)
+			return nil
+		}
 		if err != nil {
 			return err
 		}

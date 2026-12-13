@@ -32585,6 +32585,32 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/settings/ip-check": {
+      "get": {
+        "description": "The saved choice, the public address HolyArrs comes from, and the address each torrent Downloader reports.",
+        "responses": {
+          "200": {
+            "description": "{\"setting\": \"show\" | \"warn\" | \"off\", \"own\": [...], \"downloaders\": [{\"name\", \"ips\", \"same\"}]}."
+          }
+        },
+        "summary": "Public address check",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Body {\"setting\": \"show\" | \"warn\" | \"off\"}. warn adds a health warning when a torrent Downloader has the same address as HolyArrs.",
+        "responses": {
+          "200": {
+            "description": "The saved choice and addresses."
+          }
+        },
+        "summary": "Set the public address check",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/settings/mdblist-key": {
       "get": {
         "description": "Never sent in full. The same key gives outside ratings in Your own keys mode.",

@@ -42,8 +42,8 @@ func (h TrailerRoutes) putSettings(w http.ResponseWriter, r *http.Request) {
 	if !webserver.Decode(w, r, &in, `send {"movies": true, "shows": false, "quality": 1080, "language": ""}`) {
 		return
 	}
-	if (in.Quality != 720 && in.Quality != 1080) || !trailerLanguage.MatchString(in.Language) {
-		webserver.Fail(w, http.StatusBadRequest, "quality must be 720 or 1080, language two letters or empty")
+	if (in.Quality != 720 && in.Quality != 1080 && in.Quality != 2160) || !trailerLanguage.MatchString(in.Language) {
+		webserver.Fail(w, http.StatusBadRequest, "quality must be 720, 1080 or 2160, language two letters or empty")
 		return
 	}
 	if err := SaveTrailerSettings(r.Context(), h.Store, in, webserver.RequestActor(r)); err != nil {

@@ -33,6 +33,7 @@ DELETE /api/v1/my/plugin-links/{plugin} delete
 DELETE /api/v1/my/simkl delete
 DELETE /api/v1/my/themes/{id} delete
 DELETE /api/v1/my/trakt delete
+DELETE /api/v1/my/wetrakr delete
 DELETE /api/v1/never-add/{id} delete
 DELETE /api/v1/outside-lists/{id} delete
 DELETE /api/v1/own-traits/{id} delete
@@ -179,6 +180,7 @@ GET /api/v1/jobs/{id} see
 GET /api/v1/languages see
 GET /api/v1/languages/{code}/pack see
 GET /api/v1/library-folders see
+GET /api/v1/library-folders/{id}/disk-check see
 GET /api/v1/library-folders/{id}/tidy see
 GET /api/v1/library/cleanup-rules see
 GET /api/v1/library/cleanup-rules/{id}/preview see
@@ -237,6 +239,7 @@ GET /api/v1/my/themes see
 GET /api/v1/my/trakt see
 GET /api/v1/my/views see
 GET /api/v1/my/watched see
+GET /api/v1/my/wetrakr see
 GET /api/v1/needs-decision see
 GET /api/v1/never-add see
 GET /api/v1/openapi.json see
@@ -297,11 +300,13 @@ GET /api/v1/settings/files settings
 GET /api/v1/settings/hands-off settings
 GET /api/v1/settings/health settings
 GET /api/v1/settings/import-folders settings
+GET /api/v1/settings/ip-check settings
 GET /api/v1/settings/mdblist-key settings
 GET /api/v1/settings/metadata settings
 GET /api/v1/settings/music settings
 GET /api/v1/settings/naming settings
 GET /api/v1/settings/old-app-api settings
+GET /api/v1/settings/plex-artwork settings
 GET /api/v1/settings/plex-labels settings
 GET /api/v1/settings/proxy settings
 GET /api/v1/settings/release-gate settings
@@ -322,6 +327,7 @@ GET /api/v1/settings/trakt-token settings
 GET /api/v1/settings/ui settings
 GET /api/v1/settings/url-base admin
 GET /api/v1/settings/watch-history settings
+GET /api/v1/settings/wetrakr settings
 GET /api/v1/shows/lookup see
 GET /api/v1/sources see
 GET /api/v1/sources/sites see
@@ -369,9 +375,9 @@ GET /api/v1/users admin
 GET /api/v1/users/invite-media admin
 GET /api/v1/users/invites admin
 GET /api/v1/users/media-accounts admin
-GET /api/v1/users/{id}/invite-accounts admin
 GET /api/v1/users/{id}/app-tokens admin
 GET /api/v1/users/{id}/avatar admin
+GET /api/v1/users/{id}/invite-accounts admin
 GET /api/v1/users/{id}/sessions admin
 GET /api/v1/watch-services see
 GET /api/v1/wiki/{kind}/{id} see
@@ -579,6 +585,7 @@ POST /api/v1/languages/{code} add
 POST /api/v1/library-folders settings
 POST /api/v1/library-folders/{id}/adopt settings
 POST /api/v1/library-folders/{id}/check settings
+POST /api/v1/library-folders/{id}/disk-check settings
 POST /api/v1/library-folders/{id}/scan settings
 POST /api/v1/library-folders/{id}/tidy settings
 POST /api/v1/library-folders/{id}/tidy/undo settings
@@ -616,6 +623,9 @@ POST /api/v1/my/simkl/check settings
 POST /api/v1/my/themes settings
 POST /api/v1/my/trakt settings
 POST /api/v1/my/trakt/check settings
+POST /api/v1/my/wetrakr settings
+POST /api/v1/my/wetrakr/check settings
+POST /api/v1/my/wetrakr/sync settings
 POST /api/v1/needs-decision/{id}/decide control
 POST /api/v1/never-add add
 POST /api/v1/outside-lists settings
@@ -792,6 +802,7 @@ PUT /api/v1/my/theme settings
 PUT /api/v1/my/themes/{id} settings
 PUT /api/v1/my/trakt settings
 PUT /api/v1/my/views settings
+PUT /api/v1/my/wetrakr settings
 PUT /api/v1/outside-lists/{id} settings
 PUT /api/v1/own-traits/{id} settings
 PUT /api/v1/own-traits/{id}/name settings
@@ -816,11 +827,13 @@ PUT /api/v1/settings/files settings
 PUT /api/v1/settings/hands-off settings
 PUT /api/v1/settings/health settings
 PUT /api/v1/settings/import-folders settings
+PUT /api/v1/settings/ip-check settings
 PUT /api/v1/settings/mdblist-key settings
 PUT /api/v1/settings/metadata settings
 PUT /api/v1/settings/music settings
 PUT /api/v1/settings/naming settings
 PUT /api/v1/settings/old-app-api settings
+PUT /api/v1/settings/plex-artwork settings
 PUT /api/v1/settings/plex-labels settings
 PUT /api/v1/settings/proxy settings
 PUT /api/v1/settings/release-gate settings
@@ -840,6 +853,7 @@ PUT /api/v1/settings/trakt-token settings
 PUT /api/v1/settings/ui settings
 PUT /api/v1/settings/url-base admin
 PUT /api/v1/settings/watch-history settings
+PUT /api/v1/settings/wetrakr settings
 PUT /api/v1/sources/{id} settings
 PUT /api/v1/storage-groups settings
 PUT /api/v1/storage-groups/{id} settings

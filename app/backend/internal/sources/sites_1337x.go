@@ -184,7 +184,8 @@ func parse1337Size(raw string) int64 {
 // page link, looks the magnet up on that page.
 func grabWithSource(ctx context.Context, src domain.Source, sec SecretReader, linkRef string, hasHidden bool) (string, error) {
 	siteID := src.Extra[extraSiteKind]
-	if !hasHidden && (src.Format != "site" || !needsDetailResolve(siteID)) {
+	unit3d := src.Format == "site" && siteID == siteUnit3D
+	if !hasHidden && !unit3d && (src.Format != "site" || !needsDetailResolve(siteID)) {
 		return linkRef, nil
 	}
 	cfg, err := ConfigFor(ctx, src, sec)
@@ -196,6 +197,9 @@ func grabWithSource(ctx context.Context, src domain.Source, sec SecretReader, li
 		if link, err = revealLink(linkRef, secretValues(cfg)); err != nil {
 			return "", err
 		}
+	}
+	if unit3d {
+		return New(cfg).unit3dGrabLink(ctx, link)
 	}
 	if src.Format == "site" && needsDetailResolve(siteID) {
 		return New(cfg).resolveDetailLink(ctx, link)

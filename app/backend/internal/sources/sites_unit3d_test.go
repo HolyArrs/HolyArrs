@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 const unit3dReport = "General\r\nComplete name : x.mkv\r\nFormat : Matroska\r\n\r\n" +
@@ -33,6 +33,10 @@ func unit3dServer(t *testing.T, answer func(r *http.Request) string) (*Client, *
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.Header.Get("Authorization") != "Bearer tok" {
 			http.Error(w, `{"message":"Unauthenticated."}`, http.StatusUnauthorized)
+			return
+		}
+		if r.URL.Path == "/api/torrents/123" {
+			_, _ = w.Write([]byte(`{"type":"torrent","id":"123","attributes":{"name":"x","download_link":"https://tracker.example/torrent/download/123.fresh-rsskey"}}`))
 			return
 		}
 		if r.URL.Path != "/api/torrents/filter" {
@@ -69,8 +73,8 @@ func TestUnit3DReadsTheTracker(t *testing.T) {
 	if it.TMDb != 1368337 || it.IMDb != "33764258" || it.Published.IsZero() || it.InfoURL != "https://tracker.example/torrents/123" {
 		t.Errorf("item %+v", it)
 	}
-	if got := logs.RedactPatterns("fetch " + it.Link + " failed"); strings.Contains(got, "0123456789abcdef") {
-		t.Errorf("the rsskey is not masked: %s", got)
+	if it.Link != "https://tracker.example/torrent/download/123" {
+		t.Errorf("stored link %q still holds the rsskey", it.Link)
 	}
 }
 
@@ -109,5 +113,78 @@ func TestUnit3DSourceNeedsItsAddress(t *testing.T) {
 	_, err := Add(context.Background(), nil, nil, Input{Name: "UTP", Format: "site", Site: siteUnit3D, APIKey: "tok"}, domain.Actor{})
 	if !errors.Is(err, ErrURL) {
 		t.Fatalf("err %v, want ErrURL", err)
+	}
+}
+
+// An older UNIT3D writes ids as strings, freeleech as true and leaves fields
+// null; one odd field must not lose the answer.
+func TestUnit3DOlderVersionsAndDiscs(t *testing.T) {
+	old := `{"data":[{"attributes":{"name":"Film 2001 1080p BluRay REMUX","size":"53687091200","num_file":"3",
+"freeleech":true,"double_upload":0,"seeders":"4","leechers":null,"tmdb_id":"550","imdb_id":"tt0137523","tvdb_id":null,
+"media_info":null,"bd_info":"Disc Title: FILM\nAudio: Ukrainian / DTS-HD Master Audio / 5.1 / 48 kHz\nAudio: English / Dolby Digital Audio / 5.1\nAudio: English / Dolby Digital Audio / 2.0 / Commentary\nSubtitle: French / 30 kbps",
+"download_link":"https://t.example/torrent/download/9.key","details_link":"https://t.example/torrents/9"}},
+{"attributes":{"name":"Other 2002","freeleech":"50%","size":10,"download_link":"https://t.example/torrent/download/10.key",
+"bd_info":"AUDIO:\n\nCodec                           Language        Bitrate         Description\n-----                           --------        -------         -----------\nDTS-HD Master Audio             German          4012 kbps       5.1 / 48 kHz\nDolby Digital Audio             English         640 kbps        5.1\n\nSUBTITLES:\n\nPresentation Graphics           Italian         30 kbps"}}]}`
+	items, err := parseUnit3D([]byte(old))
+	if err != nil || len(items) != 2 {
+		t.Fatalf("items %v, err %v", items, err)
+	}
+	a, b := items[0], items[1]
+	if !a.Freeleech || a.DoubleUpload || a.Size != 50<<30 || a.Files != 3 || a.TMDb != 550 || a.IMDb != "137523" || *a.Seeders != 4 || a.Peers != nil {
+		t.Errorf("old answer %+v", a)
+	}
+	if !slices.Equal(a.Languages, []string{"uk", "en"}) {
+		t.Errorf("quick summary languages %v", a.Languages)
+	}
+	if b.Freeleech || !slices.Equal(b.Languages, []string{"de", "en"}) || b.Seeders != nil {
+		t.Errorf("table answer %+v", b)
+	}
+}
+
+func TestUnit3DNoAudioLanguageMeansNone(t *testing.T) {
+	for _, r := range []string{"", "General\nFormat : Matroska\n\nAudio\nFormat : AAC\n", "Audio #1\nLanguage : Klingon-ish\n"} {
+		if got := mediaInfoLanguages(r); len(got) != 0 {
+			t.Errorf("%q gave %v", r, got)
+		}
+	}
+}
+
+// The judge reads the tracker's languages, not the name, which shows none.
+func TestUnit3DLanguagesReachTheJudge(t *testing.T) {
+	items, err := parseUnit3D([]byte(unit3dFull()))
+	if err != nil {
+		t.Fatal(err)
+	}
+	p := parseItem(items[0], releasename.Hints{Size: items[0].Size})
+	if !slices.Equal(p.Languages, []string{"uk", "en"}) || !p.Has("multi_known") && p.Has("multi") {
+		t.Fatalf("parsed languages %v", p.Languages)
+	}
+}
+
+// The rsskey is never stored: the grab asks the tracker for the link again.
+func TestUnit3DGrabAsksForTheLink(t *testing.T) {
+	c, _ := unit3dServer(t, func(*http.Request) string { return unit3dFull() })
+	got, err := c.unit3dGrabLink(context.Background(), "https://tracker.example/torrent/download/123")
+	if err != nil || got != "https://tracker.example/torrent/download/123.fresh-rsskey" {
+		t.Fatalf("link %q, err %v", got, err)
+	}
+	if got, _ := c.unit3dGrabLink(context.Background(), "magnet:?xt=urn:btih:abc"); got != "magnet:?xt=urn:btih:abc" {
+		t.Errorf("a magnet changed: %q", got)
+	}
+	if k := unit3dKeyless("https://t.example/dl/odd-shape"); k != "https://t.example/dl/odd-shape" {
+		t.Errorf("odd link changed: %q", k)
+	}
+}
+
+func TestUnit3DFreeleechSpellings(t *testing.T) {
+	for raw, want := range map[string]bool{`"100%"`: true, `100`: true, `true`: true, `1`: true, `"50%"`: false, `50`: false, `0`: false, `false`: false, `null`: false, `"0%"`: false} {
+		var v looseValue
+		_ = v.UnmarshalJSON([]byte(raw))
+		if v.full() != want {
+			t.Errorf("%s: full %v, want %v", raw, v.full(), want)
+		}
+	}
+	if got := bdInfoLanguages("AUDIO:\n\nCodec  Language  Bitrate\nDolby Digital Audio  French  192 kbps  2.0 / Commentary\n"); len(got) != 0 {
+		t.Errorf("commentary row read: %v", got)
 	}
 }

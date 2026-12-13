@@ -234,6 +234,11 @@ export function pickSite(f: SourceForm, id: string): void {
 	f.timeout_s = s.timeout_s;
 }
 
+// freeleechKnown says the Source marks freeleech torrents: a torrent Torznab feed or a UNIT3D tracker.
+export function freeleechKnown(f: Pick<SourceForm, 'format' | 'protocol' | 'site'>): boolean {
+	return (f.format === 'torznab' && f.protocol === 'torrent') || (f.format === 'site' && f.site === 'unit3d');
+}
+
 // An rss Source only feeds.
 // codeList reads typed language codes ("fr, en") into a list.
 function codeList(v: string): string[] {
@@ -268,7 +273,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 			window_seconds: Math.round((Number(f.window_hours) || 0) * 3600),
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
-			...(f.format === 'torznab' && f.protocol === 'torrent' && f.freeleech_only ? { freeleech_only: true } : {}),
+			...(freeleechKnown(f) && f.freeleech_only ? { freeleech_only: true } : {}),
 			seed_goal: f.protocol === 'torrent' || f.format === 'site' ? seedGoalOf(f) : {}
 		},
 		allow_local_network: f.allow_local_network,

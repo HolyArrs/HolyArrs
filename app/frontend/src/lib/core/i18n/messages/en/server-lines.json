@@ -2821,9 +2821,9 @@
 	"server.mediafiles.could-not-read-the-trailer": "could not read the trailer",
 	"server.mediafiles.could-not-save-the-setting": "could not save the setting",
 	"server.mediafiles.could-not-start-the-download": "could not start the download",
-	"server.mediafiles.quality-must-be-720-or-1080": "quality must be 720 or 1080, language two letters or empty",
 	"server.mediafiles.this-title-has-no-files-to": "this title has no files to put a trailer beside",
 	"server.mediafiles.trailer-downloads": "Trailer downloads",
 	"server.mediaservers.mark-a-movie-or-one-episode": "mark a movie, or one episode of a show by \"season\" and \"episode\"",
-	"server.mediaservers.send-watched-true-or-watched-false": "send {\"watched\": true} or {\"watched\": false}, with \"season\" and \"episode\" for a show"
+	"server.mediaservers.send-watched-true-or-watched-false": "send {\"watched\": true} or {\"watched\": false}, with \"season\" and \"episode\" for a show",
+	"server.mediafiles.quality-must-be-720-1080-or": "quality must be 720, 1080 or 2160, language two letters or empty"
 }

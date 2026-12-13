@@ -128,6 +128,7 @@ var loopOwners = map[string]Owner{
 	"owned_titles":     Media,
 	"plex_playback":    Media,
 	"plex_labels":      Media,
+	"plex_artwork":     Media,
 	"media_favourites": Media,
 	"default_tracks":   Media,
 	"gates":            movies,

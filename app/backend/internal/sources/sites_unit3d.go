@@ -1,10 +1,12 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"net/http"
 	"net/url"
+	"regexp"
 	"strconv"
 	"strings"
 	"time"
@@ -21,21 +23,65 @@ type unit3dAnswer struct {
 }
 
 type unit3dAttrs struct {
-	Name         string  `json:"name"`
-	MediaInfo    string  `json:"media_info"`
-	Size         float64 `json:"size"`
-	NumFile      int     `json:"num_file"`
-	Freeleech    string  `json:"freeleech"`
-	DoubleUpload any     `json:"double_upload"`
-	Seeders      *int    `json:"seeders"`
-	Leechers     *int    `json:"leechers"`
-	TMDb         int     `json:"tmdb_id"`
-	IMDb         int     `json:"imdb_id"`
-	TVDB         int     `json:"tvdb_id"`
-	CreatedAt    string  `json:"created_at"`
-	DownloadLink string  `json:"download_link"`
-	MagnetLink   any     `json:"magnet_link"`
-	DetailsLink  string  `json:"details_link"`
+	Name         string     `json:"name"`
+	MediaInfo    string     `json:"media_info"`
+	BDInfo       string     `json:"bd_info"`
+	Size         looseValue `json:"size"`
+	NumFile      looseValue `json:"num_file"`
+	Freeleech    looseValue `json:"freeleech"`
+	DoubleUpload looseValue `json:"double_upload"`
+	Seeders      looseValue `json:"seeders"`
+	Leechers     looseValue `json:"leechers"`
+	TMDb         looseValue `json:"tmdb_id"`
+	IMDb         looseValue `json:"imdb_id"`
+	TVDB         looseValue `json:"tvdb_id"`
+	CreatedAt    string     `json:"created_at"`
+	DownloadLink string     `json:"download_link"`
+	MagnetLink   looseValue `json:"magnet_link"`
+	DetailsLink  string     `json:"details_link"`
+}
+
+// looseValue is one field as any UNIT3D version writes it: a number, a
+// numeric string ("12", "tt0123", "100%"), a bool or null. Older versions
+// send ids as strings and freeleech as true or false; a strict type would
+// lose the whole answer over one field.
+type looseValue struct{ raw string }
+
+func (v *looseValue) UnmarshalJSON(b []byte) error {
+	var s string
+	if json.Unmarshal(b, &s) == nil {
+		v.raw = strings.TrimSpace(s)
+	} else if string(b) != "null" {
+		v.raw = strings.TrimSpace(string(b))
+	}
+	return nil
+}
+
+// num reads the digits it holds, after a tt prefix or before a % sign; 0 for none.
+func (v looseValue) num() int64 {
+	s := strings.TrimSuffix(strings.TrimPrefix(strings.ToLower(v.raw), "tt"), "%")
+	if f, err := strconv.ParseFloat(s, 64); err == nil && f > 0 {
+		return int64(f)
+	}
+	return 0
+}
+
+// full says the whole download is free: "100%", 100, or true and 1 from
+// versions that only had on and off.
+func (v looseValue) full() bool {
+	if strings.HasSuffix(v.raw, "%") || v.num() > 1 {
+		return v.num() >= 100
+	}
+	return v.yes()
+}
+
+func (v looseValue) yes() bool { return v.raw == "true" || v.num() > 0 }
+
+func (v looseValue) count() *int {
+	if _, err := strconv.ParseFloat(v.raw, 64); err != nil {
+		return nil
+	}
+	return intPtr(int(v.num()))
 }
 
 // unit3dSearch asks by one id first, since the site's filters all have to
@@ -111,25 +157,27 @@ func parseUnit3D(body []byte) ([]Item, error) {
 	for _, d := range a.Data {
 		x := d.Attributes
 		it := Item{
-			Title: strings.TrimSpace(x.Name), Link: x.DownloadLink, InfoURL: webLink(x.DetailsLink), GUID: x.DetailsLink,
-			Protocol: "torrent", Size: int64(x.Size), Files: x.NumFile, Seeders: x.Seeders,
-			TMDb: x.TMDb, TVDB: x.TVDB, Freeleech: x.Freeleech == "100%",
-			DoubleUpload: x.DoubleUpload == true || x.DoubleUpload == float64(1),
-			Languages:    mediaInfoLanguages(x.MediaInfo),
+			Title: strings.TrimSpace(x.Name), Link: unit3dKeyless(x.DownloadLink), InfoURL: webLink(x.DetailsLink), GUID: x.DetailsLink,
+			Protocol: "torrent", Size: x.Size.num(), Files: int(x.NumFile.num()), Seeders: x.Seeders.count(),
+			TMDb: int(x.TMDb.num()), TVDB: int(x.TVDB.num()),
+			// "100%" on current versions, true on older ones; a part discount still counts against the ratio.
+			Freeleech: x.Freeleech.full(), DoubleUpload: x.DoubleUpload.yes(),
+			Languages: mediaInfoLanguages(x.MediaInfo),
 		}
-		if x.IMDb > 0 {
-			it.IMDb = strconv.Itoa(x.IMDb)
+		if len(it.Languages) == 0 {
+			it.Languages = bdInfoLanguages(x.BDInfo)
 		}
-		if x.Seeders != nil && x.Leechers != nil {
-			it.Peers = intPtr(*x.Seeders + *x.Leechers)
+		if n := x.IMDb.num(); n > 0 {
+			it.IMDb = strconv.FormatInt(n, 10)
+		}
+		if l := x.Leechers.count(); it.Seeders != nil && l != nil {
+			it.Peers = intPtr(*it.Seeders + *l)
 		}
 		if t, err := time.Parse(time.RFC3339Nano, x.CreatedAt); err == nil {
 			it.Published = t.UTC()
 		}
 		// Sites with magnet links on give the hash there; the .torrent link is still the one to fetch.
-		if magnet, ok := x.MagnetLink.(string); ok {
-			it.InfoHash = MagnetHash(magnet)
-		}
+		it.InfoHash = MagnetHash(x.MagnetLink.raw)
 		if it.Title == "" || it.Link == "" {
 			continue
 		}
@@ -169,4 +217,80 @@ func mediaInfoLanguages(report string) []string {
 	}
 	end()
 	return langs
+}
+
+// bdInfoLanguages reads the audio languages of a disc's BDInfo report: the
+// quick summary's "Audio: English / DTS-HD Master Audio / ..." lines, or the
+// full report's AUDIO table, whose second column is the language.
+func bdInfoLanguages(report string) []string {
+	var langs []string
+	table := false
+	for _, line := range strings.Split(report, "\n") {
+		line = strings.TrimSpace(line)
+		if rest, ok := strings.CutPrefix(line, "Audio:"); ok {
+			if lang, _, _ := strings.Cut(rest, "/"); !strings.Contains(strings.ToLower(rest), "commentary") {
+				langs = addLanguages(langs, strings.TrimSpace(lang))
+			}
+			continue
+		}
+		if strings.HasSuffix(line, ":") && line == strings.ToUpper(line) {
+			// A section heading: AUDIO:, SUBTITLES:, FILES: ...
+			table = line == "AUDIO:"
+			continue
+		}
+		if cols := bdColumns.Split(line, -1); table && len(cols) >= 2 && !strings.Contains(strings.ToLower(line), "commentary") && cols[0] != "Codec" && !strings.HasPrefix(cols[0], "---") {
+			langs = addLanguages(langs, cols[1])
+		}
+	}
+	return langs
+}
+
+var bdColumns = regexp.MustCompile(`\s{2,}`)
+
+// unit3dDownload is a download link: /torrent/download/<id>.<rsskey>.
+var unit3dDownload = regexp.MustCompile(`^(.*/torrent/download/)(\d+)\.[^/?#]+$`)
+
+// unit3dKeyless takes the person's rsskey out of a download link, so a stored
+// Release never holds it; unit3dGrabLink asks the tracker for it again at
+// grab time, which also keeps working after the person resets it. A link of
+// another shape is kept as it is.
+func unit3dKeyless(link string) string {
+	if m := unit3dDownload.FindStringSubmatch(link); m != nil {
+		return m[1] + m[2]
+	}
+	return link
+}
+
+var unit3dKeylessLink = regexp.MustCompile(`/torrent/download/(\d+)$`)
+
+// unit3dGrabLink turns a stored keyless link back into the tracker's own
+// download link, read from its API with the person's token.
+func (c *Client) unit3dGrabLink(ctx context.Context, link string) (string, error) {
+	m := unit3dKeylessLink.FindStringSubmatch(link)
+	if m == nil {
+		return link, nil
+	}
+	if c.cfg.APIKey == "" {
+		return "", &Error{Kind: KindLoginRefused, Msg: "UNIT3D needs your API token"}
+	}
+	head := http.Header{"Authorization": {"Bearer " + c.cfg.APIKey}, "Accept": {"application/json"}}
+	body, err := c.send(ctx, http.MethodGet, strings.TrimRight(c.cfg.URL, "/")+"/api/torrents/"+m[1], nil, head)
+	if err != nil {
+		return "", err
+	}
+	// The single-torrent answer is not wrapped in "data" on current versions; older ones wrap it.
+	var one struct {
+		Attributes unit3dAttrs `json:"attributes"`
+		Data       struct {
+			Attributes unit3dAttrs `json:"attributes"`
+		} `json:"data"`
+	}
+	if json.Unmarshal(body, &one) != nil {
+		return "", &Error{Kind: KindBroken, Msg: "the tracker's answer for the torrent could not be read"}
+	}
+	got := cmp.Or(one.Attributes.DownloadLink, one.Data.Attributes.DownloadLink)
+	if got == "" {
+		return "", &Error{Kind: KindBroken, Msg: "the tracker gave no download link for the torrent; it may have been removed"}
+	}
+	return got, nil
 }

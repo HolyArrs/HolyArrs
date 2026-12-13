@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
@@ -70,10 +71,13 @@ func tvHeight(f youtube.Format) int { return max(f.Height, f.Width*9/16) }
 // sound in lang (else the video's own track).
 func pickSaved(v youtube.Video, lang string, maxHeight int) (picture youtube.Format, sound youtube.Sound, ok bool) {
 	for _, f := range v.Formats {
-		if !f.AVC || f.Audio || tvHeight(f) > maxHeight || !Googlevideo(f.URL) {
+		// Above 1080p YouTube has only AV1; it is taken only for 4K
+		// settings, so smaller trailers stay H.264 that every TV plays.
+		av1 := strings.Contains(f.MimeType, "av01") && tvHeight(f) > 1080
+		if (!f.AVC && !av1) || f.Audio || tvHeight(f) > maxHeight || !Googlevideo(f.URL) {
 			continue
 		}
-		if h, best := tvHeight(f), tvHeight(picture); h > best || (h == best && f.Size > picture.Size) {
+		if h, best := tvHeight(f), tvHeight(picture); h > best || (h == best && f.AVC && !picture.AVC) || (h == best && f.AVC == picture.AVC && f.Size > picture.Size) {
 			picture = f
 		}
 	}

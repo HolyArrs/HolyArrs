@@ -92,6 +92,7 @@
 	"settings.libraryFolders.trailersShowsHint": "Saved in a Trailers folder inside the show's folder.",
 	"settings.libraryFolders.trailersQuality": "Picture quality",
 	"settings.libraryFolders.trailersQualityHint": "A 1080p trailer is often 40 to 100 MB.",
+	"settings.libraryFolders.trailersQualityHint4k": "A 4K trailer is often 300 to 700 MB, and some older TVs can't play it without converting. Trailers with no 4K copy are saved in 1080p.",
 	"settings.libraryFolders.trailersLanguage": "Audio language",
 	"settings.libraryFolders.trailersLanguageHint": "Used when a trailer has it. Most trailers have one language only.",
 	"settings.libraryFolders.trailersOriginal": "Original language",

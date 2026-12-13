@@ -330,7 +330,8 @@
               {
                 "language": "s",
                 "hearing_impaired": "s",
-                "forced": true
+                "forced": true,
+                "audio": "s"
               }
             ],
             "shows": true,

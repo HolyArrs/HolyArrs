@@ -97,7 +97,7 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 
 **Mikan** searches its RSS feed by title and reads recent uploads for its newest list. It gives no seeder counts.
 
-**UNIT3D** is the software many private trackers run. HolyArrs asks the tracker's API by the movie's or show's ID, then by name when that finds nothing. Where a release has MediaInfo, the audio languages come from it instead of the name. Releases show **Freeleech** and **Double upload** as the tracker marks them.
+**UNIT3D** is the software many private trackers run. HolyArrs asks the tracker's API by the movie's or show's ID, then by name when that finds nothing. Where a release has MediaInfo, the audio languages come from it instead of the name. Disc releases use their BDInfo the same way. Releases show **Freeleech** and **Double upload** as the tracker marks them, and **Freeleech only** works as on a Torznab feed. Older UNIT3D versions are read too.
 
 **IPTorrents** is a private site. It searches with your own account, through the site's own RSS. A search gives the 100 newest matches, with their seeders.
 
@@ -105,7 +105,7 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 
 Type the tracker's address (for example `https://tracker.example`) and the API token from your settings on the tracker. You can add as many UNIT3D trackers as you like, each as its own Source.
 
-The download links the tracker sends hold your own download key. HolyArrs hides it in logs.
+The download links the tracker sends hold your own download key. HolyArrs never stores it: when it sends a release to your Downloader, it asks the tracker for a fresh link, so a key you reset on the tracker keeps working.
 
 ## IPTorrents: user ID and passkey
 
