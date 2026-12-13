@@ -3,12 +3,12 @@ import { titleActions, withTitle } from './plugin-cards.ts';
 
 const pages = [
 	{ plugin: 'art', id: 'main', title: 'Art' },
-	{ plugin: 'art', id: 'pick', title: 'Choose poster', on_titles: ['movie' as const] }
+	{ plugin: 'art', plugin_name: 'Postarr', id: 'pick', title: 'Choose poster', on_titles: ['movie' as const] }
 ];
 
 describe('plugin actions on a title', () => {
 	it('offers only pages that asked for this kind of title', () => {
-		expect(titleActions(pages, 'movie', 12)).toEqual([{ plugin: 'art', label: 'Choose poster', path: '/add-ons/art/pick?title_id=12&kind=movie' }]);
+		expect(titleActions(pages, 'movie', 12)).toEqual([{ plugin: 'Postarr', label: 'Choose poster', path: '/add-ons/art/pick?title_id=12&kind=movie' }]);
 		expect(titleActions(pages, 'show', 12)).toEqual([]);
 	});
 	it('passes the title on to the page file, and nothing else', () => {

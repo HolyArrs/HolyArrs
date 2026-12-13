@@ -19,7 +19,8 @@ func TestPageOnTitles(t *testing.T) {
 	if w := g.do(plug("art"), "PUT", "/api/v1/plugin-hooks/pages", `[{"id":"pick","title":"Choose poster","file":"pick.html","on_titles":["movie","show"]}]`); w.Code != http.StatusNoContent {
 		t.Fatal(w.Code, w.Body)
 	}
-	if w := g.do(owner, "GET", "/api/v1/plugin-pages", ""); !strings.Contains(w.Body.String(), `"on_titles":["movie","show"]`) {
+	g.h.Name = func(id string) string { return map[string]string{"art": "Postarr"}[id] }
+	if w := g.do(owner, "GET", "/api/v1/plugin-pages", ""); !strings.Contains(w.Body.String(), `"on_titles":["movie","show"]`) || !strings.Contains(w.Body.String(), `"plugin_name":"Postarr"`) {
 		t.Fatalf("list: %d %s", w.Code, w.Body)
 	}
 }

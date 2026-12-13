@@ -19,6 +19,8 @@ export interface PluginCard {
 }
 export interface PluginPageEntry {
 	plugin: string;
+	/** The plugin's own name; the id when it has none. */
+	plugin_name?: string;
 	id: string;
 	title: string;
 	/** The kinds of title whose menu also offers this page. */
@@ -34,7 +36,7 @@ export type TitleKind = 'movie' | 'show';
 export function titleActions(pages: PluginPageEntry[], kind: TitleKind, titleId: number): { plugin: string; label: string; path: string }[] {
 	return pages
 		.filter((p) => p.on_titles?.includes(kind))
-		.map((p) => ({ plugin: p.plugin, label: p.title, path: `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}?title_id=${titleId}&kind=${kind}` }));
+		.map((p) => ({ plugin: p.plugin_name || p.plugin, label: p.title, path: `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}?title_id=${titleId}&kind=${kind}` }));
 }
 
 // A title menu with the plugins' actions under it, each named with the plugin it comes from.
