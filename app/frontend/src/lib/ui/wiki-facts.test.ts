@@ -33,7 +33,7 @@ describe('wiki facts', () => {
 	it('keeps a person photo from the artwork cache or TVmaze only', () => {
 		expect(cleanWikiFacts({ image: '/api/v1/artwork/img/person/287/500.webp?v=3f' }).image).toBe('/api/v1/artwork/img/person/287/500.webp?v=3f');
 		expect(cleanWikiFacts({ image: 'https://static.tvmaze.com/uploads/images/medium_portrait/1/1.jpg' }).image).toContain('static.tvmaze.com');
-		expect(cleanWikiFacts({ image: 'https://holyarrs-api.coderluii.dev/v1/img/person/287/500.webp' }).image).toBeUndefined();
+		expect(cleanWikiFacts({ image: 'https://old.example/v1/img/person/287/500.webp' }).image).toBeUndefined();
 		expect(cleanWikiFacts({ image: '/api/v1/artwork/img/person/../x.webp' }).image).toBeUndefined();
 	});
 	it('lists major awards first for the hover', () => {
