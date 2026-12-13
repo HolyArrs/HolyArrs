@@ -117,5 +117,14 @@
 	"sources.groups.add": "شامل کریں",
 	"sources.groups.download": "ڈاؤن لوڈ",
 	"sources.groups.sent": "بھیج دیا",
-	"sources.groups.sentTo": "{name} کو بھیج دیا"
+	"sources.groups.sentTo": "{name} کو بھیج دیا",
+	"sources.suggest.title": "تجویز کردہ سائٹس",
+	"sources.suggest.hint": "اکاؤنٹ درکار نہیں۔ شامل کرنے کے لیے کسی ایک کو دبائیں۔",
+	"sources.suggest.anime": "اینیمے",
+	"sources.suggest.failed": "Source شامل نہیں ہو سکا",
+	"sources.suggest.all": "سب",
+	"sources.suggest.more": "مزید بلٹ ان سائٹس ({n})",
+	"sources.suggest.filter": "اس کے لیے سائٹس دکھائیں",
+	"sources.suggest.account": "آپ کا اکاؤنٹ درکار ہے",
+	"sources.suggest.noneHere": "اس کے لیے کوئی اور سائٹ نہیں۔"
 }

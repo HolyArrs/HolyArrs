@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Gwneud cais am deitlau",
 	"settings.users.permAsk4k": "Gwneud cais am 4K",
-	"settings.users.permAuto": "Ceisiadau'n cael eu cymeradwyo heb aros",
+	"settings.users.permAutoMovies": "Ceisiadau ffilm yn cael eu cymeradwyo heb aros",
+	"settings.users.permAutoShows": "Ceisiadau cyfres yn cael eu cymeradwyo heb aros",
 	"settings.users.permApprove": "Cymeradwyo neu wrthod ceisiadau",
 	"settings.users.permLibrary": "Rhedeg y Llyfrgell",
 	"settings.users.permSettings": "Newid gosodiadau",

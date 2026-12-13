@@ -284,11 +284,11 @@
 	.wall { width: 100%; border-radius: var(--r-card); box-shadow: 0 1px 2px rgb(20 24 40 / 12%), 0 10px 18px -12px rgb(20 24 40 / 50%); }
 	.card.unr { background: none; }
 	.card.unr .wall { box-shadow: 0 0 0 2px var(--surface-1), 0 0 0 4px color-mix(in srgb, var(--wait) 75%, transparent), 0 10px 18px -12px rgb(20 24 40 / 50%); }
-	.ovl { position: absolute; top: 8px; inset-inline-start: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: calc(9px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 88%, transparent); box-shadow: 0 1px 3px rgb(0 0 0 / 25%); backdrop-filter: blur(6px); }
+	.ovl { position: absolute; top: 8px; inset-inline-start: 8px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: calc(9px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 88%, transparent); box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 25%, transparent); backdrop-filter: blur(6px); }
 	.ovl > span.tk { display: none; }
 	.ovl:has(> span.tk) { display: none; }
 	.ovr { position: absolute; bottom: 8px; inset-inline: 8px; display: flex; pointer-events: none; }
-	.ovr .pill { box-shadow: 0 1px 3px rgb(0 0 0 / 25%); background: color-mix(in srgb, var(--surface-1) 92%, transparent); }
+	.ovr .pill { box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 25%, transparent); background: color-mix(in srgb, var(--surface-1) 92%, transparent); }
 	.card .tl { margin-top: 4px; }
 	.sz-s .tl b { font-size: 13px; }
 	.card .pk { height: 32px; margin-top: 2px; font-size: 12.5px; }

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Əlavə edir",
 	"settings.outsideLists.which": "Hansı siyahı",
 	"settings.outsideLists.folder": "Kitabxana qovluğu",
+	"settings.outsideLists.makeRequests": "Əvəzinə İstəklər yarat",
+	"settings.outsideLists.makeRequestsHint": "Siyahıdakı başlıqlar sizin adınızdan İstəklərə çevrilir və təsdiq ayarlarınıza uyğun gedir. Hər biri yalnız bir dəfə istənilir.",
 	"settings.outsideLists.needShowFolder": "Əvvəlcə Ayarlarda serial Kitabxana qovluğu əlavə edin.",
 	"settings.outsideLists.needMovieFolder": "Əvvəlcə Ayarlarda film Kitabxana qovluğu əlavə edin.",
 	"settings.outsideLists.quality": "Keyfiyyət",

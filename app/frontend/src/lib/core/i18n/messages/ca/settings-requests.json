@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Es mostra quan hi hagi una qualitat 4K configurada a dalt",
 	"settings.requests.approvals": "Aprovacions",
 	"settings.requests.autoApprove": "Aprova les sol·licituds automàticament",
-	"settings.requests.autoApproveNote": "Desactivat = les seves sol·licituds t’esperen. Els títols de la llista de Plex segueixen el mateix interruptor.",
+	"settings.requests.autoApproveKinds": "Desactivat = aquestes sol·licituds t’esperen. La música segueix Pel·lícules. Els títols de la llista de Plex segueixen els mateixos interruptors.",
 	"settings.requests.ownerTag": "Propietari",
 	"settings.requests.choiceAdd": "Afegeix una qualitat",
 	"settings.requests.choiceNew": "Qualitat nova",

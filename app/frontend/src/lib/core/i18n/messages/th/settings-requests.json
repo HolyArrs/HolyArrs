@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "จะแสดงเมื่อตั้งค่าคุณภาพ 4K ด้านบนแล้ว",
 	"settings.requests.approvals": "การอนุมัติ",
 	"settings.requests.autoApprove": "อนุมัติคำขอโดยอัตโนมัติ",
-	"settings.requests.autoApproveNote": "ปิด = คำขอของเขาจะรอคุณ ชื่อเรื่องจากรายการ Plex ใช้สวิตช์เดียวกัน",
+	"settings.requests.autoApproveKinds": "ปิด = คำขอเหล่านั้นจะรอคุณ เพลงใช้ตามสวิตช์ ภาพยนตร์ ชื่อเรื่องจากรายการ Plex ใช้สวิตช์เดียวกัน",
 	"settings.requests.ownerTag": "เจ้าของ",
 	"settings.requests.choiceAdd": "เพิ่มคุณภาพ",
 	"settings.requests.choiceNew": "คุณภาพใหม่",

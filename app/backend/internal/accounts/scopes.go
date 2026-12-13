@@ -437,6 +437,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"POST /api/v1/titles/{id}/refresh":            webserver.PermManageLibrary,
 	"POST /api/v1/titles/refresh":                 webserver.PermManageLibrary,
 	"POST /api/v1/titles/{id}/search":             webserver.PermManageLibrary,
+	"GET /api/v1/titles/{id}/held-better": webserver.PermManageLibrary,
 	"GET /api/v1/titles/{id}/releases":            webserver.PermManageLibrary,
 	"GET /api/v1/settings/side-files":             webserver.PermSettings,
 	"PUT /api/v1/settings/side-files":             webserver.PermSettings,
@@ -750,7 +751,7 @@ var RoutePerms = map[string]webserver.Perm{
 }
 
 // Scopes lists the scopes a key may be given.
-var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeMetrics, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
+var Scopes = []string{webserver.ScopeHealthRead, webserver.ScopeMetrics, webserver.ScopeCalendar, webserver.ScopeRead, webserver.ScopeWrite, webserver.ScopeAdmin, webserver.ScopeControl, webserver.ScopeAll, webserver.ScopeMCP, webserver.ScopeCompat, webserver.ScopeApp}
 
 // Gate checks every signed-in request against RoutePerms. It must sit
 // between Middleware and the mux.

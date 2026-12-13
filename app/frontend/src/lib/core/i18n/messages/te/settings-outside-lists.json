@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "జోడించేవి",
 	"settings.outsideLists.which": "ఏ జాబితా",
 	"settings.outsideLists.folder": "లైబ్రరీ ఫోల్డర్",
+	"settings.outsideLists.makeRequests": "బదులుగా అభ్యర్థనలు చేయండి",
+	"settings.outsideLists.makeRequestsHint": "జాబితాలోని శీర్షికలు మీ పేరుతో అభ్యర్థనలుగా మారి, మీ ఆమోద సెట్టింగ్‌లను అనుసరిస్తాయి. ప్రతి దానికీ ఒక్కసారే అభ్యర్థన చేయబడుతుంది.",
 	"settings.outsideLists.needShowFolder": "ముందు సెట్టింగ్‌లలో షో లైబ్రరీ ఫోల్డర్ జోడించండి.",
 	"settings.outsideLists.needMovieFolder": "ముందు సెట్టింగ్‌లలో సినిమా లైబ్రరీ ఫోల్డర్ జోడించండి.",
 	"settings.outsideLists.quality": "నాణ్యత",

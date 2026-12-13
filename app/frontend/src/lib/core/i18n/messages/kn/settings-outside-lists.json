@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "ಸೇರಿಸುವುದು",
 	"settings.outsideLists.which": "ಯಾವ ಪಟ್ಟಿ",
 	"settings.outsideLists.folder": "ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್",
+	"settings.outsideLists.makeRequests": "ಬದಲಿಗೆ ವಿನಂತಿಗಳನ್ನು ಮಾಡಿ",
+	"settings.outsideLists.makeRequestsHint": "ಪಟ್ಟಿಯಲ್ಲಿರುವ ಶೀರ್ಷಿಕೆಗಳು ನಿಮ್ಮ ಹೆಸರಿನಲ್ಲಿ ವಿನಂತಿಗಳಾಗುತ್ತವೆ ಮತ್ತು ನಿಮ್ಮ ಅನುಮೋದನೆ ಸೆಟ್ಟಿಂಗ್‌ಗಳನ್ನು ಅನುಸರಿಸುತ್ತವೆ. ಪ್ರತಿಯೊಂದನ್ನು ಒಮ್ಮೆ ಮಾತ್ರ ಕೇಳಲಾಗುತ್ತದೆ.",
 	"settings.outsideLists.needShowFolder": "ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಶೋ ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ.",
 	"settings.outsideLists.needMovieFolder": "ಮೊದಲು ಸೆಟ್ಟಿಂಗ್‌ಗಳಲ್ಲಿ ಸಿನಿಮಾ ಲೈಬ್ರರಿ ಫೋಲ್ಡರ್ ಸೇರಿಸಿ.",
 	"settings.outsideLists.quality": "ಗುಣಮಟ್ಟ",

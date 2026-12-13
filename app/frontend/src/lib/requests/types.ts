@@ -85,6 +85,7 @@ export interface AskSettings {
 	plex_friends?: boolean;
 	/** The owner's own requests, Plex watchlist ones too, are approved straight away. */
 	owner_auto_approve?: boolean;
+	owner_auto_approve_shows?: boolean;
 	/** What people can ask for: the Quality buttons, per kind. Only names and hidden are saved. */
 	qualities?: { movie: QualityLine[]; show: QualityLine[] };
 	/** Let people pick more than one: a line kept as its own copy (4K) on top of the one picked. Off by default. */
@@ -108,6 +109,8 @@ export interface OutsideList {
 	pick_rules_id: number | null;
 	keep_up_to_date: boolean;
 	search_on_add: boolean;
+	/** Make Requests instead of adding to the Library. */
+	make_requests: boolean;
 	release_gate: string;
 	/** Show lists: which seasons a new show keeps up to date, and new seasons (all, none). */
 	seasons: string;

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "ఆరోగ్యం flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ఖాళీ స్థలం దీని కంటే తక్కువైతే హెచ్చరించండి",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ఖాళీ స్థలం తక్కువ డిస్క్ MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "డిస్క్ ఇంత సమయంలో నిండబోతే హెచ్చరించు",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "డిస్క్ నిండింది తేదీ రోజులు అంచనా",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "కొత్త HolyArrs కోసం తనిఖీ చేయండి",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "అప్‌డేట్ తనిఖీ రోజువారీ ప్రతి రోజులు",
 	"settings.index.health.hs-upd.release-feed.label": "రిలీజ్ ఫీడ్",

@@ -10,7 +10,7 @@
 	import TitleTags from './TitleTags.svelte';
 	import KeepSwitch from './KeepSwitch.svelte';
 	import type { OwnedTitle } from './title-owned.svelte.ts';
-	import { addedOn, airWords, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
+	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
 	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
 	import { followJob, ticksKey, ticksMoved, KeepBell, keepLook, leftInDownloader, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
@@ -447,7 +447,7 @@
 											{#if manage}<button type="button" class="lib-keep sm" class:on={e.keep_up_to_date !== false} aria-pressed={e.keep_up_to_date !== false} title={e.keep_up_to_date !== false ? t('discover.titleLibrary.keptUpToDate') : t('discover.titleLibrary.notKeptUpToDate')} aria-label={t('discover.titleLibrary.keepEpisodeUpTo', { episode: e.episode })} onclick={(ev) => { ev.stopPropagation(); void keepEpisode(e, se.number); }}><Icon name="check" size={11} /></button>{/if}
 											<span class="lib-ep-still">{#if e.still}<img src={e.still.replace('/w780/', '/w300/')} alt="" loading="lazy" decoding="async" />{/if}<span class="lib-ep-n">{e.episode}</span></span>
 											<button type="button" class="lib-ep-text" aria-label={t('discover.titleLibrary.episodeNamed', { episode: e.episode, name: e.name ?? '' })} onclick={() => { epPicked = rawEp(e); epOpen = true; }}>
-												<b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}{#if e.episode === (sl.eps[se.number]?.length ?? 0) && se.episodes > 1}<span class="lib-tag">{t('discover.titleLibrary.finale')}</span>{/if}</b>
+												<b>{e.name ?? t('discover.titleLibrary.episodeN', { episode: e.episode })}{#if e.episode === finaleEpisode(se.number, sl.eps[se.number] ?? [])}<span class="lib-tag">{t('discover.titleLibrary.finale')}</span>{/if}</b>
 												<small>{[airWords(e.air_day, e.air_date), e.runtime_minutes ? t('discover.titleLibrary.runtimeMin', { n: e.runtime_minutes }) : '', epFile(e)].filter(Boolean).join(' · ')}{#if pts?.text}<span class="lib-ep-ptm" title={pts.label}> · {t('shows.list.points')} {pts.text}</span>{/if}</small>
 												{#if manage && chosenWhy(st)}<small class="lib-ep-why" data-testid="episode-chosen-why">{serverWords(chosenWhy(st))}</small>{/if}
 											</button>
@@ -558,7 +558,7 @@
 							<div class="lib-pick"><Menu label={t('discover.titleLibrary.folder')} variant="button" items={folderMenu} width={340}>{#snippet trigger()}<span>{curFolder ? folderName(curFolder) : t('discover.titleLibrary.folderWord')}</span><Icon name="chevronDown" size={14} />{/snippet}</Menu></div>
 						</div>
 					{/if}
-					{#if o.kind === 'movie' || o.kind === 'show'}<OwnTitleRow title={o} busy={busyAction === 'name'} onsave={(n) => putTitle({ custom_name: n }, 'name')} />{/if}
+					{#if o.kind === 'movie' || o.kind === 'show'}<OwnTitleRow title={o} busy={busyAction === 'name'} onsave={(n) => putTitle({ custom_name: n }, 'name')} /><SearchWordsRow title={o} busy={busyAction === 'words'} onsave={(w) => putTitle({ search_words: w }, 'words')} />{/if}
 					<div class="lib-row static" data-testid="tags-row"><span><b>{t('discover.titleLibrary.tags')}</b></span><TitleTags title={o} onchange={(x) => (own.owned = x)} /></div>
 					<div class="lib-row static q-row" data-testid="subtitles-row">
 						<span><b>{t('discover.titleLibrary.subtitles')}</b><small>{subsData ? subsHint : ' '}</small></span>
@@ -777,7 +777,7 @@
 	.lib-vers { width: fit-content; max-width: 100%; margin-bottom: 10px; }
 	.lib-vers > button { min-width: 72px; padding: 0 14px; }
 	.q-seg > button:hover:not(.on), .q-more:not(.on) :global(.trigger:hover) { color: var(--text); }
-	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px rgb(0 0 0 / .2); }
+	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--shade, #000) 20%, transparent); }
 	.q-more { flex: 1 1 auto; min-width: 0; max-width: 100%; display: flex; }
 	/* The shared menu button has a taller minimum; match the other segments so Custom sits on the same line. */
 	.q-more :global(.ui-pop) { display: flex; flex: 1 1 auto; min-width: 0; align-self: stretch; }

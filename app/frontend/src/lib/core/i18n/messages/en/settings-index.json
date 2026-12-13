@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Warn when free space is under",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "free space low disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Warn when a disk will be full within",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk full date days forecast",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Check for a newer HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "Release feed",

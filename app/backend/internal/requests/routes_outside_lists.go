@@ -78,6 +78,7 @@ type ListView struct {
 	KeepUpToDate    bool       `json:"keep_up_to_date"`
 	SearchOnAdd     bool       `json:"search_on_add"`
 	ReleaseGate     string     `json:"release_gate"`
+	MakeRequests    bool       `json:"make_requests"`
 	Seasons         string     `json:"seasons"`
 	NewSeasons      string     `json:"new_seasons"`
 	Enabled         bool       `json:"enabled"`
@@ -90,7 +91,7 @@ type ListView struct {
 
 func listView(l domain.OutsideList) ListView {
 	return ListView{ID: l.ID, Name: l.Name, Kind: l.Kind, TitleKind: l.TitleKind, Ref: l.Ref, LibraryFolderID: l.LibraryFolderID, PickRulesID: l.PickRulesID,
-		KeepUpToDate: l.KeepUpToDate, SearchOnAdd: l.SearchOnAdd, ReleaseGate: l.ReleaseGate, Seasons: l.Seasons, NewSeasons: l.NewSeasons, Enabled: l.Enabled,
+		KeepUpToDate: l.KeepUpToDate, SearchOnAdd: l.SearchOnAdd, ReleaseGate: l.ReleaseGate, MakeRequests: l.MakeRequests, Seasons: l.Seasons, NewSeasons: l.NewSeasons, Enabled: l.Enabled,
 		SyncEveryHours: l.SyncEveryHours, LastSyncedAt: l.LastSyncedAt, LastResult: l.LastResult, LastError: l.LastError}
 }
 
@@ -126,7 +127,7 @@ func (h *OutsideListHandlers) listOutsideLists(w http.ResponseWriter, r *http.Re
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"outside_lists": out})
 }
 
-const listHelp = `send {"name": "...", "kind": "tmdb_list", "trakt_list" or "mdblist_list", "ref": "<TMDB list number, Trakt or MDBList user/list, or a link>"} with optional title_kind ("movie" or "show"), library_folder_id, pick_rules_id, keep_up_to_date, search_on_add, release_gate (movies), seasons and new_seasons (shows), enabled, sync_every_hours`
+const listHelp = `send {"name": "...", "kind": "tmdb_list", "trakt_list" or "mdblist_list", "ref": "<TMDB list number, Trakt or MDBList user/list, or a link>"} with optional title_kind ("movie" or "show"), library_folder_id, pick_rules_id, keep_up_to_date, search_on_add, make_requests (Requests instead of adding), release_gate (movies), seasons and new_seasons (shows), enabled, sync_every_hours`
 
 func (h *OutsideListHandlers) addOutsideList(w http.ResponseWriter, r *http.Request) {
 	var in OutsideListInput

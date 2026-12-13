@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "添加",
 	"settings.outsideLists.which": "哪个列表",
 	"settings.outsideLists.folder": "媒体库文件夹",
+	"settings.outsideLists.makeRequests": "改为创建请求",
+	"settings.outsideLists.makeRequestsHint": "列表中的作品会以你的名义成为请求，并遵循你的审批设置。每个作品只请求一次。",
 	"settings.outsideLists.needShowFolder": "请先在设置中添加一个剧集媒体库文件夹。",
 	"settings.outsideLists.needMovieFolder": "请先在设置中添加一个电影媒体库文件夹。",
 	"settings.outsideLists.quality": "画质",

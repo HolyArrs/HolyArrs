@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Још нема шта да се проверава: није додат ниједан извор ни преузимач.",
 	"health.sections.of": "од",
 	"health.sections.pctUsed": "{pct}% искоришћено",
+	"health.sections.fullOn": "Овим темпом биће пун око {date}",
 	"health.sections.readNote": "Прочитај белешку",
 	"health.support.heading": "HolyArrs pravi jedna osoba, otvoreno.",
 	"health.support.p1": "Ćao, ja sam Luis. HolyArrs sam pokrenuo jer mi je dosadilo da vrtim šest aplikacija za jedan posao. Sada je to jedna aplikacija koja pronalazi, preuzima, titluje i slaže tvoje serije i filmove, i besplatna je za svakoga ko je koristi.",

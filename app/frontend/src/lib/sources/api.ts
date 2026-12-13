@@ -185,6 +185,37 @@ export const builtInSites = [
 	{ id: 'bigfangroup', user: false, name: 'BigFANGroup', url: 'https://bigfangroup.org', key: false, kinds: ['movie', 'tv', 'music'], gap_ms: 2000, per_hour: 100, timeout_s: 20 }
 ] as const;
 
+// The built-in sites offered first to someone setting up Sources: open to
+// anyone, no bot check, and between them covering movies, shows, music and anime.
+const suggested = ['knaben', 'thepiratebay', 'yts', 'eztv', 'nyaa', 'subsplease'];
+// Sites mostly for anime, and the language a site's releases are mostly in when it is not English.
+const animeSites = ['subsplease', 'nyaa', 'acgrip', 'mikan', 'tokyotoshokan', 'bangumimoe'];
+const siteLanguage: Record<string, string> = { torrent9: 'fr', bigfangroup: 'ru', acgrip: 'zh', mikan: 'zh', bangumimoe: 'zh' };
+
+export type SiteChoice = (typeof builtInSites)[number] & { anime: boolean; language: string; suggested: boolean };
+export type SiteFilter = 'all' | 'movie' | 'tv' | 'music' | 'anime';
+
+// fold keeps letters and digits only, so "ThePirateBay" and "The Pirate Bay (Prowlarr)" meet.
+const fold = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+// siteChoices is every built-in site not added yet, the suggested ones first.
+// A site that came in through Jackett or Prowlarr is an ordinary feed, so it is
+// also known by its name.
+export function siteChoices(have: readonly { site?: string; name: string }[]): SiteChoice[] {
+	const taken = (s: (typeof builtInSites)[number]) => have.some((h) => h.site === s.id || fold(h.name).startsWith(fold(s.name)));
+	return builtInSites
+		.filter((s) => !taken(s))
+		.map((s) => ({ ...s, anime: animeSites.includes(s.id), language: siteLanguage[s.id] ?? '', suggested: suggested.includes(s.id) }))
+		.sort((x, y) => (x.suggested === y.suggested ? 0 : x.suggested ? -1 : 1) || suggested.indexOf(x.id) - suggested.indexOf(y.id));
+}
+
+// siteFits says whether a site belongs under a media filter; anime sites stay out of Movies and TV shows.
+export function siteFits(s: Pick<SiteChoice, 'kinds' | 'anime'>, f: SiteFilter): boolean {
+	if (f === 'all') return true;
+	if (f === 'anime') return s.anime;
+	return !s.anime && (s.kinds as readonly string[]).includes(f);
+}
+
 // pickSite fills a new form with a built-in site's address and limits.
 export function pickSite(f: SourceForm, id: string): void {
 	const s = builtInSites.find((x) => x.id === id);

@@ -20,6 +20,8 @@
 	"settings.health.days": "izinsuku ezi-{n}",
 	"settings.health.lowSpace": "Xwayisa uma isikhala esikhululekile singaphansi kwe (MB)",
 	"settings.health.lowSpaceHint": "Ngediski ngayinye yefolda yoMtapo",
+	"settings.health.fullDays": "Xwayisa uma idiski izogcwala phakathi (kwezinsuku)",
+	"settings.health.fullDaysHint": "Ngejubane lezinsuku ezingu-30 ezedlule. U-0 uyayicisha",
 	"settings.health.minutes": "Hlola njalo (imizuzu)",
 	"settings.health.guard": "Xwayisa ngemva kokuqaliswa okungaka kulandelana",
 	"settings.health.guardHint": "Kuvimbela izinkinga zesikhashana ukuthi zixwayise",

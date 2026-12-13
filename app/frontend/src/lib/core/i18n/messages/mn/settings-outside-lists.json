@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Нэмдэг",
 	"settings.outsideLists.which": "Аль жагсаалт",
 	"settings.outsideLists.folder": "Сангийн хавтас",
+	"settings.outsideLists.makeRequests": "Оронд нь Хүсэлт үүсгэх",
+	"settings.outsideLists.makeRequestsHint": "Жагсаалтын гарчгууд таны нэрээр Хүсэлт болж, таны зөвшөөрлийн тохиргоог дагана. Тус бүрийг зөвхөн нэг удаа хүснэ.",
 	"settings.outsideLists.needShowFolder": "Эхлээд Тохиргоонд шоуны Сангийн хавтас нэмнэ үү.",
 	"settings.outsideLists.needMovieFolder": "Эхлээд Тохиргоонд киноны Сангийн хавтас нэмнэ үү.",
 	"settings.outsideLists.quality": "Чанар",

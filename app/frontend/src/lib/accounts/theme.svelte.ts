@@ -4,6 +4,7 @@ import { api } from '#lib/core/api.ts';
 import { session } from '#lib/core/session.svelte.ts';
 import { BUILT_IN, checkTheme, formatColour, rgbHsl, type ThemeFile } from './theme-file.ts';
 import { applyPainted, paint, pickMode, type Painted } from './theme-apply.ts';
+import { overrides } from './theme-overrides.svelte.ts';
 
 export type Theme = 'light' | 'dark';
 export type ThemeChoice = Theme | 'system';
@@ -86,7 +87,7 @@ export const theme = $state<{
 });
 
 /** The person's own themes, loaded with loadOwnThemes. */
-export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean; plugins: PluginTheme[] }>({ list: [], max: 50, loaded: false, plugins: [] });
+export const ownThemes = $state<{ list: OwnTheme[]; max: number; loaded: boolean; plugins: PluginTheme[]; packs: { id: string; theme: ThemeFile }[] }>({ list: [], max: 50, loaded: false, plugins: [], packs: [] });
 
 // Theme files the app was given, found by pick (pickKey): an own theme by its server number and a plugin's by plugin and id, so
 // one that shares an id with a built-in (an imported retro.json) never takes the built-in's place or the other way round.
@@ -101,7 +102,11 @@ export function pickKey(p: { id: string; mine?: number; plugin?: string }): stri
 
 if (initial?.file) {
 	const c = checkTheme(initial.file);
-	if (c.ok) known.set(pickKey({ id: c.theme.id, mine: initial.mine, plugin: initial.plugin }), c.theme);
+	if (c.ok) {
+		const k = pickKey({ id: c.theme.id, mine: initial.mine, plugin: initial.plugin });
+		// A built-in kept with the person's changes is not the theme itself (Reset to original must find the real one).
+		if (!(overrides[k] && BUILT_IN.some((b) => b.id === k))) known.set(k, c.theme);
+	}
 }
 // The editor's draft, shown on the page while it is open and never kept.
 let preview: ThemeFile | null = null;
@@ -147,6 +152,9 @@ export function currentPick(): ThemePick {
 
 /** The theme file in use: a built-in, one passed to setThemePick, or HolyArrs when unknown. */
 export function activeTheme(): ThemeFile {
+	// The person's own changes to this theme win.
+	const own = overrides[pickKey(theme)];
+	if (own) return own;
 	// A file given for this pick (an own theme, a plugin's, or a theme pack that replaces a built-in) wins; then the built-in.
 	return known.get(pickKey(theme)) ?? (theme.mine || theme.plugin ? undefined : BUILT_IN.find((t) => t.id === theme.id)) ?? BUILT_IN[0];
 }
@@ -250,10 +258,12 @@ export function useSigninTheme(p: { id: string; mode: ThemeChoice; accent?: stri
 /** Loads the person's own themes and makes them known, so a pick of one can be shown. */
 export async function loadOwnThemes(): Promise<void> {
 	try {
-		const r = await api.get<{ themes: OwnTheme[]; max: number; plugins?: PluginTheme[] }>('/my/themes');
+		const r = await api.get<{ themes: OwnTheme[]; max: number; plugins?: PluginTheme[]; packs?: { id: string; theme: ThemeFile }[] }>('/my/themes');
 		ownThemes.list = r.themes ?? [];
 		ownThemes.max = r.max ?? 50;
 		ownThemes.plugins = r.plugins ?? [];
+		// Installed theme packs (Retro, Matrix and the rest came out of the app into the theme list).
+		ownThemes.packs = (r.packs ?? []).filter((p) => checkTheme(p.theme).ok);
 		// A plugin theme in use whose plugin was stopped or removed: the account's answer (the default) takes over.
 		if (theme.plugin && !ownThemes.plugins.some((p) => p.plugin === theme.plugin && p.theme.id === theme.id)) await loadAccountTheme();
 		for (const o of ownThemes.list) {

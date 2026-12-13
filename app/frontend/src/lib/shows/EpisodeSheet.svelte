@@ -29,6 +29,7 @@
 		still?: string;
 		keep_up_to_date?: boolean;
 		outside_order?: boolean;
+		dropped?: boolean;
 		slots: { id: number; version_id?: number; state: string; state_label: string; reason?: string; file?: Record<string, any> | null; good_enough?: boolean; points?: number; good_enough_points?: number }[];
 	};
 
@@ -255,7 +256,7 @@
 	.es-subq .q-seg { max-width: 420px; }
 	.q-seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 7%, transparent); }
 	.q-seg > button, .q-more :global(.trigger) { flex: 1 1 auto; min-width: 0; min-height: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 32px; padding: 0 8px; border: 0; border-radius: calc(8px * var(--radius-scale, 1)); background: none; color: color-mix(in srgb, var(--text) 82%, transparent); font: 600 13px/1 var(--font-ui); white-space: nowrap; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
-	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px rgb(0 0 0 / .2); }
+	.q-seg > button.on, .q-more.on :global(.trigger) { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent), 0 1px 2px color-mix(in srgb, var(--shade, #000) 20%, transparent); }
 	.q-seg > button:focus-visible, .q-more :global(.trigger:focus-visible) { box-shadow: var(--focus-ring); }
 	.q-more { flex: 0 0 auto; display: flex; }
 	.q-more :global(.ui-pop) { display: flex; align-self: stretch; }
@@ -312,7 +313,7 @@
 	.es-rows > .es-row + .es-row { border-top: 1px solid color-mix(in srgb, var(--text) 8%, transparent); }
 	.es-row small { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.es-switch { position: relative; flex: none; width: 44px; height: 26px; border-radius: calc(99px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 18%, transparent); transition: background var(--dur-fast) var(--ease-out); }
-	.es-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: calc(99px * var(--radius-scale, 1)); background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / 25%); transition: transform var(--dur-fast) var(--ease-out); }
+	.es-switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: calc(99px * var(--radius-scale, 1)); background: #fff; box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 25%, transparent); transition: transform var(--dur-fast) var(--ease-out); }
 	.es-switch.on { background: var(--ok); }
 	.es-switch.on::after { transform: translateX(18px); }
 	.es-tl { display: grid; gap: 2px; margin: 0 -12px; padding: 0; list-style: none; font: 500 14px/1.35 var(--font-ui); }

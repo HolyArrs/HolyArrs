@@ -402,7 +402,7 @@
 		transition: background-color var(--dur-slow) var(--ease-out);
 	}
 	.hero { display: grid; grid-template-columns: 270px minmax(0, 1fr); gap: 36px; align-items: end; margin: 0; max-width: 1180px; }
-	.cover { position: relative; width: 270px; aspect-ratio: 1; display: grid; place-items: center; border-radius: var(--r-btn); overflow: hidden; background: rgb(255 255 255 / 8%); box-shadow: 0 18px 44px rgb(0 0 0 / .38), 0 3px 10px rgb(0 0 0 / .22); }
+	.cover { position: relative; width: 270px; aspect-ratio: 1; display: grid; place-items: center; border-radius: var(--r-btn); overflow: hidden; background: rgb(255 255 255 / 8%); box-shadow: 0 18px 44px color-mix(in srgb, var(--shade, #000) 38%, transparent), 0 3px 10px color-mix(in srgb, var(--shade, #000) 22%, transparent); }
 	.cover img { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
 	.cover.in img { opacity: 1; }
 	.words { min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-bottom: 4px; }
@@ -442,7 +442,7 @@
 	/* Minimal: the theme's own colours instead of the dark cover palette, and a smaller cover. */
 	.album.minimal { --al-bg: var(--bg); --al-band: var(--surface-2); --al-soft: var(--text-muted); --text: inherit; --text-muted: inherit; --surface-1: inherit; --surface-2: inherit; --accent: inherit; --border: inherit; color: var(--text); color-scheme: inherit; }
 	.album.minimal .hero { grid-template-columns: 200px minmax(0, 1fr); gap: 28px; }
-	.album.minimal .cover { width: 200px; background: var(--surface-2); box-shadow: 0 4px 14px rgb(0 0 0 / .16); }
+	.album.minimal .cover { width: 200px; background: var(--surface-2); box-shadow: 0 4px 14px color-mix(in srgb, var(--shade, #000) 16%, transparent); }
 	.album.minimal .by:hover, .album.minimal .t-have.in_library, .album.minimal .ed-link { color: var(--text); }
 	.album.minimal .pill { background: var(--surface-2); color: var(--text); }
 	.album.minimal .tracks li + li::before { background: var(--line); }

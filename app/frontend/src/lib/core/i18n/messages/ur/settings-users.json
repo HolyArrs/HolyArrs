@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "عنوانات کی درخواست",
 	"settings.users.permAsk4k": "4K کی درخواست",
-	"settings.users.permAuto": "درخواستیں بغیر انتظار منظور",
+	"settings.users.permAutoMovies": "فلم کی درخواستیں بغیر انتظار منظور",
+	"settings.users.permAutoShows": "سیریز کی درخواستیں بغیر انتظار منظور",
 	"settings.users.permApprove": "درخواستیں منظور یا رد کرنا",
 	"settings.users.permLibrary": "لائبریری چلانا",
 	"settings.users.permSettings": "ترتیبات بدلنا",

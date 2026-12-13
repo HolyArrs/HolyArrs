@@ -479,7 +479,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	} else if n, err := lib.RecoverRenames(ctx, domain.System); err != nil || n > 0 {
 		log.Printf("renames cut off by a stop: %d finished, error %v", n, err)
 	}
-	ol := &requests.OutsideLists{Store: s, Queue: q, Library: lib, Metadata: md, TMDBRoute: hosted.ListRoute, TraktAuth: traktAuth(vault), SimklAuth: &metadata.SimklAuth{Secrets: vault, Base: os.Getenv("HOLYARRS_SIMKL_URL")}, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"),
+	ol := &requests.OutsideLists{Store: s, Queue: q, Library: lib, Metadata: md, TMDBRoute: hosted.ListRoute, Asks: readyCheck.Load, RequestsOn: func() bool { return pc.On(parts.Wishlist) }, TraktAuth: traktAuth(vault), SimklAuth: &metadata.SimklAuth{Secrets: vault, Base: os.Getenv("HOLYARRS_SIMKL_URL")}, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"),
 		MDBListBase: os.Getenv(metadata.EnvMDBListURL), MDBListSite: os.Getenv("HOLYARRS_MDBLIST_SITE_URL"), MDBListKey: hosted.KeyReader(metadata.KeyMDBList)} // TraktAuth gives the Trakt key
 	ol.Register(q)
 	q.ProbeSchedule(requests.OutsideListSync, ol.ProbeSync)
@@ -701,14 +701,15 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// the hosted music source answers from them first.
 	pkgs, own := &music.PackageSync{Store: s, Source: hosted.Service}, ownExtras(hosted)
 	hosted.Service.SetLocalMusic(pkgs)
-	// Plugins stop before run returns, so none outlives HolyArrs (also in
-	// safe mode, where one can still be started by hand).
+	// Plugins stop before run returns, so none outlives HolyArrs (also in safe mode, where one can still be started by hand).
 	pe := startPlugins(ctx, c, key, version, phooks, sender)
 	pluginEvents.Store(pe)
 	defer pe.StopAll()
+	go cardUpdates(c).Run(ctx)
 	au.SetPluginThemes(pe.Themes)
+	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })
-	a := buildHandlers(services{Plugins: pe, PluginHooks: phooks, Languages: langs, Bridges: bridges, Packages: pkgs, Library: lib, Lists: ol, Store: s, Queue: q, Live: hub, Metadata: md, Version: version, Auth: au, Backups: bm, Restart: restart,
+	a := buildHandlers(services{Plugins: pe, PluginHooks: phooks, Languages: langs, ThemePacks: packs, Bridges: bridges, Packages: pkgs, Library: lib, Lists: ol, Store: s, Queue: q, Live: hub, Metadata: md, Version: version, Auth: au, Backups: bm, Restart: restart,
 		Secrets: vault, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"), MetadataUp: metadataUp(hosted), MetadataOwnTMDB: func(ctx context.Context) bool { return hosted.OwnKey || hosted.Fallback.Ready(ctx) }, MetadataModes: hosted.Modes, MetadataTest: hosted.TestKey, MetadataEnvKey: hosted.OwnKey, ServiceTop: hosted.Service.ServiceTop, TrailerPick: func(ctx context.Context, kind, id, lang string) (string, error) {
 			t, err := hosted.Service.TrailerPick(ctx, kind, id, lang)
 			return t.Key, err

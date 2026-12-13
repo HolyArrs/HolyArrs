@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Prideda",
 	"settings.outsideLists.which": "Kuris sąrašas",
 	"settings.outsideLists.folder": "Bibliotekos aplankas",
+	"settings.outsideLists.makeRequests": "Vietoj to kurti Užsakymus",
+	"settings.outsideLists.makeRequestsHint": "Sąrašo pavadinimai tampa jūsų vardu pateiktais Užsakymais ir paklūsta jūsų patvirtinimo nustatymams. Kiekvienas užsakomas tik kartą.",
 	"settings.outsideLists.needShowFolder": "Pirmiausia Nustatymuose pridėkite serialų Bibliotekos aplanką.",
 	"settings.outsideLists.needMovieFolder": "Pirmiausia Nustatymuose pridėkite filmų Bibliotekos aplanką.",
 	"settings.outsideLists.quality": "Kokybė",

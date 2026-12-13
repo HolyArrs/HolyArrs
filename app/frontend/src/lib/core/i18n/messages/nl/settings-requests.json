@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Wordt aangeboden zodra hierboven een 4K-kwaliteit is ingesteld",
 	"settings.requests.approvals": "Goedkeuringen",
 	"settings.requests.autoApprove": "Verzoeken automatisch goedkeuren",
-	"settings.requests.autoApproveNote": "Uit = hun verzoeken wachten op jou. Titels van de Plex-kijklijst volgen dezelfde schakelaar.",
+	"settings.requests.autoApproveKinds": "Uit = die verzoeken wachten op jou. Muziek volgt Films. Titels van de Plex-kijklijst volgen dezelfde schakelaars.",
 	"settings.requests.ownerTag": "Eigenaar",
 	"settings.requests.choiceAdd": "Kwaliteit toevoegen",
 	"settings.requests.choiceNew": "Nieuwe kwaliteit",

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "състояние флап flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Предупреждение при свободно място под",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "свободно място малко диск MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Предупреждавай, когато диск ще се запълни до",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "диск пълен дата дни прогноза",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Проверка за по-нов HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "проверка за актуализация ежедневно на всеки дни update",
 	"settings.index.health.hs-upd.release-feed.label": "Емисия с издания",

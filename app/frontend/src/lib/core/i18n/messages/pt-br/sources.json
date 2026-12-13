@@ -117,5 +117,14 @@
 	"sources.groups.add": "Adicionar",
 	"sources.groups.download": "Baixar",
 	"sources.groups.sent": "Enviado",
-	"sources.groups.sentTo": "Enviado para {name}"
+	"sources.groups.sentTo": "Enviado para {name}",
+	"sources.suggest.title": "Sites sugeridos",
+	"sources.suggest.hint": "Não precisa de conta. Toque em um para adicionar.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Não foi possível adicionar a Fonte",
+	"sources.suggest.all": "Todos",
+	"sources.suggest.more": "Mais sites integrados ({n})",
+	"sources.suggest.filter": "Mostrar sites para",
+	"sources.suggest.account": "Precisa da sua conta",
+	"sources.suggest.noneHere": "Não há mais sites para isso."
 }

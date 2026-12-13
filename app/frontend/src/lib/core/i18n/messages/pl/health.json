@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Nie ma jeszcze czego sprawdzać: nie dodano źródła ani downloadera.",
 	"health.sections.of": "z",
 	"health.sections.pctUsed": "Zajęte: {pct}%",
+	"health.sections.fullOn": "W tym tempie zapełni się około {date}",
 	"health.sections.readNote": "Przeczytaj notatkę",
 	"health.support.heading": "HolyArrs tworzy jedna osoba, otwarcie.",
 	"health.support.p1": "Cześć, jestem Luis. Zacząłem HolyArrs, bo miałem dość utrzymywania sześciu aplikacji do jednej roboty. Teraz to jedna aplikacja, która znajduje, pobiera, dodaje napisy i porządkuje twoje seriale i filmy, i jest darmowa dla każdego, kto jej używa.",

@@ -132,11 +132,11 @@ func (h *OrganiseHandlers) deleteTitle(w http.ResponseWriter, r *http.Request) {
 		RemoveScope
 		Apply bool `json:"apply"`
 	}
-	if !webserver.DecodeOptional(w, r, &body, `send {"delete_files": false, "never_add": false, "apply": false} to see the plan, then "apply": true; for part of a show add "season": <n> or "episode_ids": [<id>, ...]; for part of an artist "album_id": <id> or "track_ids": [<id>, ...]; for one file of a movie "file_id": <id>`) {
+	if !webserver.DecodeOptional(w, r, &body, `send {"delete_files": false, "never_add": false, "apply": false} to see the plan, then "apply": true; for part of a show add "season": <n> or "episode_ids": [<id>, ...]; for part of an artist "album_id": <id> or "track_ids": [<id>, ...]; for one file of a movie "file_id": <id>; to stop one Version of a movie or show "version_id": <id> (with "delete_files" its files too)`) {
 		return
 	}
 	if err := body.RemoveScope.Check(); err != nil {
-		webserver.Fail(w, http.StatusBadRequest, "send one of season, episode_ids, album_id, track_ids or file_id, not several")
+		webserver.Fail(w, http.StatusBadRequest, "send one of season, episode_ids, album_id, track_ids, file_id or version_id, not several")
 		return
 	}
 	if len(body.EpisodeIDs) > 5000 || len(body.TrackIDs) > 5000 {
@@ -146,6 +146,8 @@ func (h *OrganiseHandlers) deleteTitle(w http.ResponseWriter, r *http.Request) {
 	var p RemovePlan
 	var err error
 	switch {
+	case body.RemoveScope.VersionID != nil:
+		p, err = h.Lib.StopVersion(r.Context(), t.ID, *body.RemoveScope.VersionID, body.RemoveChoice, body.Apply, webserver.ActorOr(r, database.Actor{Kind: "user", ID: 1}))
 	case body.RemoveScope.FileID != nil:
 		// Never-add is for a whole movie; deleting one file ignores it.
 		body.NeverAdd = false
@@ -162,6 +164,8 @@ func (h *OrganiseHandlers) deleteTitle(w http.ResponseWriter, r *http.Request) {
 		errors.Is(err, ErrNeverAddWholeArt), errors.Is(err, ErrNoSuchAlbumHere), errors.Is(err, ErrNoSuchTrack),
 		errors.Is(err, ErrNotMovieFile), errors.Is(err, ErrNoSuchFile):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
+	case errors.Is(err, database.ErrNotFound):
+		webserver.Fail(w, http.StatusNotFound, "not found")
 	case errors.As(err, &kept):
 		webserver.WriteJSON(w, http.StatusConflict, map[string]any{"error": err.Error(), "plan": p})
 	case errors.Is(err, ErrAlreadyRemoved):

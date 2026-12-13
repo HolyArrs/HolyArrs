@@ -117,5 +117,14 @@
 	"sources.groups.add": "Toevoegen",
 	"sources.groups.download": "Downloaden",
 	"sources.groups.sent": "Verstuurd",
-	"sources.groups.sentTo": "Verstuurd naar {name}"
+	"sources.groups.sentTo": "Verstuurd naar {name}",
+	"sources.suggest.title": "Voorgestelde sites",
+	"sources.suggest.hint": "Geen account nodig. Druk op een site om die toe te voegen.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Bron toevoegen mislukt",
+	"sources.suggest.all": "Alle",
+	"sources.suggest.more": "Meer ingebouwde sites ({n})",
+	"sources.suggest.filter": "Sites tonen voor",
+	"sources.suggest.account": "Heeft je account nodig",
+	"sources.suggest.noneHere": "Geen andere sites hiervoor."
 }

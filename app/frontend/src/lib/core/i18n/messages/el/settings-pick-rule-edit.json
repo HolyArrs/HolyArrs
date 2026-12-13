@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Βήματα ποιότητας",
 	"settings.pickRuleEdit.stepsDesc": "Το καλύτερο στην κορυφή",
 	"settings.pickRuleEdit.stepsLegend": "Βήματα που μπορεί να επιλέξει το HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: ίδια κατάταξη με το βήμα από πάνω",
+	"settings.pickRuleEdit.equalGroup": "Ίση κατάταξη: αποφασίζουν οι πόντοι",
 	"settings.pickRuleEdit.goodEnough": "Αρκετά καλό",
 	"settings.pickRuleEdit.goodEnoughAt": "Αρκετά καλό στο",
 	"settings.pickRuleEdit.goodEnoughHint": "Το HolyArrs σταματά να ψάχνει για καλύτερο αντίγραφο μόλις ένα αρχείο φτάσει σε αυτό το βήμα.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Ισπανικές εκδοχές",
 	"settings.pickRuleEdit.spanishVersionsHint": "Διάλεξε τις ισπανικές μεταγλωττίσεις: καστιλιάνικη από την Ισπανία ή Latino από τη Λατινική Αμερική. Ένα αντίγραφο χωρίς εκδοχή στο όνομα δεν αντικαθιστά ποτέ μια επιλεγμένη. Καμία: οποιαδήποτε.",
 	"settings.pickRuleEdit.spanishCast": "Καστιλιάνικα (Ισπανία)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Οι νέοι τίτλοι με αυτό το σετ ποιότητας πηγαίνουν εδώ, εκτός αν επιλέξετε φάκελο.",
+	"settings.pickRuleEdit.usualFolder": "Ο συνηθισμένος φάκελος"
 }

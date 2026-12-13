@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Voegt toe",
 	"settings.outsideLists.which": "Welke lijst",
 	"settings.outsideLists.folder": "Bibliotheekmap",
+	"settings.outsideLists.makeRequests": "In plaats daarvan Aanvragen doen",
+	"settings.outsideLists.makeRequestsHint": "Titels op de lijst worden Aanvragen op jouw naam en volgen je goedkeuringsinstellingen. Elke titel wordt maar één keer aangevraagd.",
 	"settings.outsideLists.needShowFolder": "Voeg eerst in Instellingen een Bibliotheekmap voor series toe.",
 	"settings.outsideLists.needMovieFolder": "Voeg eerst in Instellingen een Bibliotheekmap voor films toe.",
 	"settings.outsideLists.quality": "Kwaliteit",

@@ -115,6 +115,6 @@
 	.flag-pop :global(.trigger) { width: 44px; height: 44px; justify-content: center; border-radius: calc(9px * var(--radius-scale, 1)); }
 	.flag-pop :global(.trigger:hover) { background: color-mix(in srgb, var(--surface-3) 70%, transparent); }
 	.flag-pop .flag { width: 9px; height: 9px; }
-	.tip { position: fixed; z-index: 80; translate: 0 -50%; padding: 5px 9px; border-radius: calc(7px * var(--radius-scale, 1)); background: var(--text); color: var(--bg); font: var(--t-footnote); white-space: nowrap; pointer-events: none; box-shadow: var(--shadow-lift); }
+	.tip { position: fixed; z-index: 80; translate: 0 -50%; padding: 5px 9px; border-radius: calc(7px * var(--radius-scale, 1)); background: var(--inverse); color: var(--inverse-text); font: var(--t-footnote); white-space: nowrap; pointer-events: none; box-shadow: var(--shadow-lift); }
 	@media (pointer: coarse) { .ui-sbi { min-height: 44px; } }
 </style>

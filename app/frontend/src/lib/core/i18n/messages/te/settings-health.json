@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} రోజులు",
 	"settings.health.lowSpace": "ఖాళీ స్థలం ఇంత కంటే తక్కువైతే హెచ్చరించు (MB)",
 	"settings.health.lowSpaceHint": "ఒక్కో లైబ్రరీ ఫోల్డర్ డిస్క్‌కు",
+	"settings.health.fullDays": "డిస్క్ ఇంత సమయంలో నిండబోతే హెచ్చరించు (రోజులు)",
+	"settings.health.fullDaysHint": "గత 30 రోజుల వేగం ప్రకారం. 0 దీన్ని ఆపుతుంది",
 	"settings.health.minutes": "ప్రతి ఇన్ని నిమిషాలకు తనిఖీ",
 	"settings.health.guard": "వరుసగా ఇన్ని రన్‌ల తర్వాత హెచ్చరించు",
 	"settings.health.guardHint": "ఒక్కసారి వచ్చే చిన్న లోపాలకు హెచ్చరికలు రాకుండా చేస్తుంది",

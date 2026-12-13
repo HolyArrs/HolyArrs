@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "tình trạng nhấp nháy health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Cảnh báo khi dung lượng trống dưới",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "dung lượng trống thấp ổ đĩa MB free space low",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Cảnh báo khi ổ đĩa sẽ đầy trong vòng",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ổ đĩa đầy ngày dự báo",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Kiểm tra HolyArrs mới hơn",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "cập nhật kiểm tra hằng ngày mỗi ngày update check",
 	"settings.index.health.hs-upd.release-feed.label": "Nguồn cấp bản phát hành",

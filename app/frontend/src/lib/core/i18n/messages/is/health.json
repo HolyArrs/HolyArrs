@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Ekkert til að athuga enn: engri heimild eða niðurhalara hefur verið bætt við.",
 	"health.sections.of": "af",
 	"health.sections.pctUsed": "{pct}% notað",
+	"health.sections.fullOn": "Fullur um {date} með þessum hraða",
 	"health.sections.readNote": "Lesa athugasemdina",
 	"health.support.heading": "HolyArrs er smíðað af einni manneskju, fyrir opnum tjöldum.",
 	"health.support.p1": "Hæ, ég heiti Luis. Ég byrjaði á HolyArrs af því að ég var orðinn þreyttur á að keyra sex öpp fyrir eitt verk. Núna er þetta eitt app sem finnur, sækir, textar og raðar þáttunum þínum og myndunum, og það er ókeypis fyrir alla sem keyra það.",

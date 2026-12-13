@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "ಆರೋಗ್ಯ ಏರಿಳಿತ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ಖಾಲಿ ಜಾಗ ಇದಕ್ಕಿಂತ ಕಡಿಮೆಯಾದಾಗ ಎಚ್ಚರಿಸಿ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ಖಾಲಿ ಜಾಗ ಕಡಿಮೆ ಡಿಸ್ಕ್ MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ಡಿಸ್ಕ್ ಇಷ್ಟು ಅವಧಿಯಲ್ಲಿ ತುಂಬುವಂತಿದ್ದರೆ ಎಚ್ಚರಿಸಿ",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ಡಿಸ್ಕ್ ತುಂಬಿದೆ ದಿನಾಂಕ ದಿನಗಳು ಅಂದಾಜು",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "ಹೊಸ HolyArrs ಗಾಗಿ ಪರಿಶೀಲಿಸಿ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲನೆ ದಿನನಿತ್ಯ ಪ್ರತಿ ದಿನಗಳು",
 	"settings.index.health.hs-upd.release-feed.label": "ಬಿಡುಗಡೆ ಫೀಡ್",

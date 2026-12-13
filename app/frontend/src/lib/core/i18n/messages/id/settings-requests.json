@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Ditawarkan setelah kualitas 4K diatur di atas",
 	"settings.requests.approvals": "Persetujuan",
 	"settings.requests.autoApprove": "Setujui permintaan secara otomatis",
-	"settings.requests.autoApproveNote": "Mati = permintaan mereka menunggu Anda. Judul dari watchlist Plex mengikuti sakelar yang sama.",
+	"settings.requests.autoApproveKinds": "Mati = permintaan itu menunggu Anda. Musik mengikuti Film. Judul dari watchlist Plex mengikuti sakelar yang sama.",
 	"settings.requests.ownerTag": "Pemilik",
 	"settings.requests.choiceAdd": "Tambah kualitas",
 	"settings.requests.choiceNew": "Kualitas baru",

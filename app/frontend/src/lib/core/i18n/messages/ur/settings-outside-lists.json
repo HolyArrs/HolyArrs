@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "شامل کرتی ہے",
 	"settings.outsideLists.which": "کون سی فہرست",
 	"settings.outsideLists.folder": "لائبریری فولڈر",
+	"settings.outsideLists.makeRequests": "اس کے بجائے درخواستیں کریں",
+	"settings.outsideLists.makeRequestsHint": "فہرست کے ٹائٹل آپ کے نام سے درخواستیں بن جاتے ہیں اور آپ کی منظوری کی ترتیبات کی پیروی کرتے ہیں۔ ہر ایک کی درخواست صرف ایک بار ہوتی ہے۔",
 	"settings.outsideLists.needShowFolder": "پہلے ترتیبات میں شو کا لائبریری فولڈر شامل کریں۔",
 	"settings.outsideLists.needMovieFolder": "پہلے ترتیبات میں فلم کا لائبریری فولڈر شامل کریں۔",
 	"settings.outsideLists.quality": "معیار",

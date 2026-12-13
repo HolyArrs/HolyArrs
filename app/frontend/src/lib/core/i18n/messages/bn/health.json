@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "এখনো চেক করার কিছু নেই: কোনো সোর্স বা ডাউনলোডার যোগ করা হয়নি।",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "{pct}% ব্যবহৃত",
+	"health.sections.fullOn": "এই গতিতে {date} নাগাদ ভরে যাবে",
 	"health.sections.readNote": "নোটটি পড়ুন",
 	"health.support.heading": "HolyArrs একজন মানুষ খোলাখুলিভাবে বানান।",
 	"health.support.p1": "হাই, আমি Luis। একটা কাজের জন্য ছয়টা অ্যাপ চালাতে চালাতে ক্লান্ত হয়ে আমি HolyArrs শুরু করি। এখন এটা একটাই অ্যাপ, যা আপনার শো আর মুভি খুঁজে, ডাউনলোড করে, সাবটাইটেল দেয় আর গুছিয়ে রাখে, আর যে-ই চালান তার জন্য এটা বিনামূল্যে।",

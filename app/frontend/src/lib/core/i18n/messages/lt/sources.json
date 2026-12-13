@@ -117,5 +117,14 @@
 	"sources.groups.add": "Pridėti",
 	"sources.groups.download": "Atsisiųsti",
 	"sources.groups.sent": "Išsiųsta",
-	"sources.groups.sentTo": "Išsiųsta į {name}"
+	"sources.groups.sentTo": "Išsiųsta į {name}",
+	"sources.suggest.title": "Siūlomos svetainės",
+	"sources.suggest.hint": "Paskyros nereikia. Paspauskite, kad pridėtumėte.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Nepavyko pridėti Šaltinio",
+	"sources.suggest.all": "Visi",
+	"sources.suggest.more": "Daugiau įtaisytų svetainių ({n})",
+	"sources.suggest.filter": "Rodyti svetaines:",
+	"sources.suggest.account": "Reikia jūsų paskyros",
+	"sources.suggest.noneHere": "Tam daugiau svetainių nėra."
 }

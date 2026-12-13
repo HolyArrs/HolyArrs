@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "لا شيء للفحص بعد: لم يُضف مصدر ولا برنامج تنزيل.",
 	"health.sections.of": "من",
 	"health.sections.pctUsed": "{pct}% مستخدمة",
+	"health.sections.fullOn": "سيمتلئ نحو {date} بهذه الوتيرة",
 	"health.sections.readNote": "اقرأ الملاحظة",
 	"health.support.heading": "يبني HolyArrs شخص واحد، بشكل مفتوح.",
 	"health.support.p1": "مرحبًا، أنا Luis. بدأت HolyArrs لأنني تعبت من تشغيل ستة تطبيقات لأداء مهمة واحدة. الآن هو تطبيق واحد يبحث عن مسلسلاتك وأفلامك وينزّلها ويضيف ترجماتها ويرتّبها، وهو مجاني لكل من يشغّله.",

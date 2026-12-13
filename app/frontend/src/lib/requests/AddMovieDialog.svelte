@@ -5,7 +5,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import TagInput from '#lib/ui/TagInput.svelte';
 	import { MetadataNotice } from '#lib/metadata/index.ts';
-	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
+	import { needsFolder, loadChoices, saveChoices, secondVersion, builtInDefaults, folderForRules, rulesFolder, gateChoices as gates, startChoices, savedDefaults, saveSearchChoice, autoFolder, folderToSend, grouped, offersAuto, placeFromConflict, placeOf, followPlace, sendPlaced, chooseAfterConflict, PlaceNote, type PlaceView } from '../mediafiles/index.ts';
 	import type { TitleDefaults } from '../mediafiles/index.ts';
 	import { to } from '../core/paths.ts';
 	import { api, message } from '../core/api.ts';
@@ -44,6 +44,10 @@
 	let place = $state<PlaceView | null>(null);
 	// True while the folder is one the storage groups chose (a manual group's first), so a new answer may change it.
 	let byPlace = false;
+	// True while the folder is the one set on the Pick rules; a folder picked by hand then stays.
+	let byRules = false;
+	let byHand = false;
+	let moreByRules = false;
 	// Counts place questions, so only the newest answer counts.
 	let asks = 0;
 	let rulesId = $state(0);
@@ -85,6 +89,7 @@
 		addError = '';
 		place = null;
 		byPlace = false;
+		byHand = false;
 		asks++;
 		ready = false;
 		addOpen = true;
@@ -92,9 +97,11 @@
 		if (mine !== opens || !addOpen) return;
 		titleDefaults = d;
 		late = d === null;
-		const start = startChoices(titleDefaults, folders, rules, 'movie');
+		const fromCheck = movieRules.some((r) => r.id === opts.rulesId) ? (opts.rulesId as number) : 0;
+		const d2 = titleDefaults ?? builtInDefaults;
+		const start = startChoices(fromCheck ? { ...d2, movie: { ...d2.movie, pick_rules_id: fromCheck } } : titleDefaults, folders, rules, 'movie');
 		folderId = start.folderId;
-		rulesId = opts.rulesId && movieRules.some((r) => r.id === opts.rulesId) ? opts.rulesId : start.rulesId;
+		rulesId = start.rulesId;
 		keep = start.keep;
 		searchOnAdd = choose ? false : start.searchOnAdd;
 		// The Release gate this browser picked last, while it is still offered.
@@ -102,9 +109,11 @@
 		gate = last.release_gate && gates.some(([g]) => g === last.release_gate) ? last.release_gate : gateDefault;
 		more = false;
 		const sv = secondVersion(movieRules, movieFolders, folderId);
+		byRules = rulesFolder(rules, rulesId, movieFolders, 'movie') === folderId && folderId > 0;
 		moreLabel = sv.label;
 		moreRules = sv.pick_rules_id;
 		moreFolder = sv.library_folder_id;
+		moreByRules = rulesFolder(rules, moreRules, movieFolders, 'movie') === moreFolder && moreFolder > 0;
 		ready = true;
 		void loadPlace();
 	}
@@ -126,8 +135,24 @@
 
 	function chooseFolder() {
 		byPlace = false;
+		byRules = false;
+		byHand = true;
 		chooseRulesFor(folderId);
 		void loadPlace();
+	}
+
+	// Other Pick rules: the folder set on them, unless one was picked by hand.
+	function pickedRules() {
+		if (!byHand) {
+			({ folderId, byRules } = folderForRules(folderId, byRules, rules, rulesId, movieFolders, 'movie', () => startChoices(titleDefaults, folders, [], 'movie').folderId));
+			if (byRules) byPlace = false;
+		}
+		void loadPlace();
+	}
+
+	// The second Version follows the folder set on its Pick rules.
+	function pickedMoreRules() {
+		({ folderId: moreFolder, byRules: moreByRules } = folderForRules(moreFolder, moreByRules, rules, moreRules, movieFolders, 'movie', () => secondVersion([], movieFolders, folderId).library_folder_id));
 	}
 
 	// Folders that answer after the sheet opened: start from the usual folder and Pick rules then.
@@ -213,7 +238,7 @@
 				</div>{:else}<p class="hint" data-testid="hands-off-hint">{t('requests.add.handsOff')}</p>{/if}
 				<div class="field">
 					<label for="rules">{t('requests.add.rules')}</label>
-					<select id="rules" class="input" bind:value={rulesId} onchange={() => void loadPlace()}>
+					<select id="rules" class="input" bind:value={rulesId} onchange={pickedRules}>
 						{#each movieRules as r (r.id)}
 							<option value={r.id}>{r.name}</option>
 						{/each}
@@ -254,7 +279,7 @@
 						</div>
 						<div class="field">
 							<label for="more-rules">{t('requests.add.moreRules')}</label>
-							<select id="more-rules" class="input" bind:value={moreRules}>
+							<select id="more-rules" class="input" bind:value={moreRules} onchange={pickedMoreRules}>
 								{#each movieRules as r (r.id)}
 									<option value={r.id}>{r.name}</option>
 								{/each}
@@ -262,8 +287,8 @@
 						</div>
 						{#if movieFolders.length}<div class="field">
 							<label for="more-folder">{t('requests.add.moreFolder')}</label>
-							<select id="more-folder" class="input" bind:value={moreFolder}>
-								{#if grouped(folders, 'movie')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
+							<select id="more-folder" class="input" bind:value={moreFolder} onchange={() => (moreByRules = false)}>
+								{#if grouped(folders, 'movie') && !rulesFolder(rules, moreRules, movieFolders, 'movie')}<option value={autoFolder}>{t('requests.add.mainFolder')}</option>{/if}
 								{#each movieFolders as f (f.id)}
 									<option value={f.id}>{f.label || f.path} ({f.path})</option>
 								{/each}

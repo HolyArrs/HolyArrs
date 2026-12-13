@@ -1,4 +1,4 @@
-<!-- The Themes section of Settings > Appearance and Add-ons › Themes: built-in, own and plugin theme cards, the option rows, and Customize, Build with AI, Import and Share. -->
+<!-- The Themes section of Settings > Appearance and Add-ons › Themes: built-in, installed pack, own and plugin theme cards, the option rows, and Customize, Build with AI, Import and Share. -->
 <script lang="ts">
 	import { onMount } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
@@ -8,14 +8,19 @@
 	import ThemeOptions from './ThemeOptions.svelte';
 	import ThemeEditor from './ThemeEditor.svelte';
 	import ThemeSheets from './ThemeSheets.svelte';
+	import ThemeAddSheet from './ThemeAddSheet.svelte';
 	import { BUILT_IN } from './theme-file.ts';
 	import { activeTheme, loadOwnThemes, ownThemes, switchTheme, theme } from './theme.svelte.ts';
 
 	let editing = $state(false);
-	let sheet = $state<'' | 'ai' | 'import' | 'share'>('');
+	let sheet = $state<'' | 'ai' | 'share'>('');
+	// Import is the Add window's file import.
+	let addOpen = $state(false), addBack = $state('');
+	const openImport = () => ((sheet = ''), (addBack = 'import'), (addOpen = true));
 
 	const builtIns = $derived(BUILT_IN.map((f) => ({ key: f.id, file: f })));
 	const mine = $derived(ownThemes.list.map((o) => ({ key: `mine-${o.id}`, file: o.theme, mine: o.id })));
+	const packs = $derived(ownThemes.packs.filter((p) => !BUILT_IN.some((b) => b.id === p.id)).map((p) => ({ key: p.id, file: p.theme })));
 	const fromPlugins = $derived(ownThemes.plugins.map((p) => ({ key: `plugin-${p.plugin}-${p.theme.id}`, file: p.theme, plugin: p.plugin, by: p.plugin_name })));
 	const selected = $derived(theme.mine ? `mine-${theme.mine}` : theme.plugin ? `plugin-${theme.plugin}-${theme.id}` : theme.id);
 
@@ -25,8 +30,9 @@
 		if (key === selected) return;
 		const own = mine.find((m) => m.key === key);
 		const pl = fromPlugins.find((m) => m.key === key);
-		const before = own ? switchTheme({ id: own.file.id, mine: own.mine, file: own.file }) : pl ? switchTheme({ id: pl.file.id, mine: 0, plugin: pl.plugin, file: pl.file }) : switchTheme({ id: key, mine: 0, plugin: '' });
-		undoToast(before, (own ?? pl ?? builtIns.find((b) => b.key === key))?.file.name ?? '');
+		const pk = packs.find((m) => m.key === key);
+		const before = own ? switchTheme({ id: own.file.id, mine: own.mine, file: own.file }) : pl ? switchTheme({ id: pl.file.id, mine: 0, plugin: pl.plugin, file: pl.file }) : pk ? switchTheme({ id: pk.key, mine: 0, plugin: '', file: pk.file }) : switchTheme({ id: key, mine: 0, plugin: '' });
+		undoToast(before, (own ?? pl ?? pk ?? builtIns.find((b) => b.key === key))?.file.name ?? '');
 	}
 
 	// Every switch can be taken back for 10 seconds.
@@ -41,12 +47,17 @@
 	<h3 class="grp">{t('accounts.theme.builtIn')}</h3>
 	<ThemeCards themes={builtIns} {selected} onpick={pick} label={t('accounts.theme.builtIn')} />
 
+	{#if packs.length}
+		<h3 class="grp">{t('accounts.theme.installedTitle')}</h3>
+		<ThemeCards themes={packs} {selected} onpick={pick} label={t('accounts.theme.installedTitle')} />
+	{/if}
+
 	<div class="mine-head">
 		<h3 class="grp">{t('accounts.theme.mine')}</h3>
 		<div class="tools">
 			<Button size="sm" variant="secondary" icon="pencil" onclick={() => (editing = true)} data-testid="theme-customize">{t('accounts.theme.customize')}</Button>
 			<Button size="sm" variant="secondary" icon="sparkle" onclick={() => (sheet = 'ai')} data-testid="theme-ai">{t('accounts.theme.buildAi')}</Button>
-			<Button size="sm" variant="secondary" icon="upload" onclick={() => (sheet = 'import')} data-testid="theme-import">{t('accounts.theme.import')}</Button>
+			<Button size="sm" variant="secondary" icon="upload" onclick={openImport} data-testid="theme-import">{t('accounts.theme.import')}</Button>
 			<Button size="sm" variant="secondary" icon="arrowUpRight" onclick={() => (sheet = 'share')} data-testid="theme-share">{t('accounts.theme.share')}</Button>
 		</div>
 	</div>
@@ -64,7 +75,8 @@
 </div>
 
 <ThemeEditor bind:open={editing} />
-<ThemeSheets bind:show={sheet} sharing={sheet === 'share' ? activeTheme() : null} />
+<ThemeSheets bind:show={sheet} sharing={sheet === 'share' ? activeTheme() : null} onimport={() => ((sheet = ''), (addBack = 'import-ai'), (addOpen = true))} />
+<ThemeAddSheet bind:open={addOpen} bind:back={addBack} reload={loadOwnThemes} onstep={() => (sheet = 'ai')} oncreated={() => {}} />
 
 <style>
 	.picker { display: grid; gap: 12px; padding-block: 12px 4px; }

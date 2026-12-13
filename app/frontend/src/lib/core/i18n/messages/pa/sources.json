@@ -117,5 +117,14 @@
 	"sources.groups.add": "ਜੋੜੋ",
 	"sources.groups.download": "ਡਾਊਨਲੋਡ ਕਰੋ",
 	"sources.groups.sent": "ਭੇਜਿਆ",
-	"sources.groups.sentTo": "{name} ਨੂੰ ਭੇਜਿਆ"
+	"sources.groups.sentTo": "{name} ਨੂੰ ਭੇਜਿਆ",
+	"sources.suggest.title": "ਸੁਝਾਈਆਂ ਸਾਈਟਾਂ",
+	"sources.suggest.hint": "ਖਾਤੇ ਦੀ ਲੋੜ ਨਹੀਂ। ਜੋੜਨ ਲਈ ਕਿਸੇ ਇੱਕ ਨੂੰ ਦਬਾਓ।",
+	"sources.suggest.anime": "ਐਨੀਮੇ",
+	"sources.suggest.failed": "Source ਜੋੜਿਆ ਨਹੀਂ ਜਾ ਸਕਿਆ",
+	"sources.suggest.all": "ਸਾਰੇ",
+	"sources.suggest.more": "ਹੋਰ ਬਿਲਟ-ਇਨ ਸਾਈਟਾਂ ({n})",
+	"sources.suggest.filter": "ਇਸ ਲਈ ਸਾਈਟਾਂ ਦਿਖਾਓ",
+	"sources.suggest.account": "ਤੁਹਾਡਾ ਖਾਤਾ ਚਾਹੀਦਾ ਹੈ",
+	"sources.suggest.noneHere": "ਇਸ ਲਈ ਹੋਰ ਕੋਈ ਸਾਈਟ ਨਹੀਂ।"
 }

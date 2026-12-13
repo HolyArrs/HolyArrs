@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "जोडते",
 	"settings.outsideLists.which": "कोणती यादी",
 	"settings.outsideLists.folder": "लायब्ररी फोल्डर",
+	"settings.outsideLists.makeRequests": "त्याऐवजी विनंत्या करा",
+	"settings.outsideLists.makeRequestsHint": "यादीतील शीर्षके तुमच्या नावाने विनंत्या बनतात आणि तुमच्या मंजुरी सेटिंग्जचे पालन करतात. प्रत्येकासाठी फक्त एकदाच विनंती होते.",
 	"settings.outsideLists.needShowFolder": "आधी सेटिंग्जमध्ये मालिका लायब्ररी फोल्डर जोडा.",
 	"settings.outsideLists.needMovieFolder": "आधी सेटिंग्जमध्ये चित्रपट लायब्ररी फोल्डर जोडा.",
 	"settings.outsideLists.quality": "गुणवत्ता",

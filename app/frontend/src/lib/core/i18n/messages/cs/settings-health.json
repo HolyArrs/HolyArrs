@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dnů",
 	"settings.health.lowSpace": "Varovat, když je volné místo pod (MB)",
 	"settings.health.lowSpaceHint": "Podle disku složky knihovny",
+	"settings.health.fullDays": "Upozornit, když se disk zaplní do (dní)",
+	"settings.health.fullDaysHint": "Podle tempa za posledních 30 dní. 0 vypne",
 	"settings.health.minutes": "Kontrolovat každých (minut)",
 	"settings.health.guard": "Upozornit po tolika bězích za sebou",
 	"settings.health.guardHint": "Zabrání upozornění na jednorázové výkyvy",

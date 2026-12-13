@@ -682,16 +682,16 @@
 	.tb:hover { background: var(--surface-2); }
 	.tb:active { transform: scale(0.97); }
 	.tb:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.tb.ink { border-color: transparent; background: var(--text); color: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 6px 14px -8px rgb(0 0 0 / 0.6); }
+	.tb.ink { border-color: transparent; background: var(--text); color: var(--bg); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 6px 14px -8px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
 	.tb.ink:hover { background: color-mix(in srgb, var(--text) 88%, var(--bg)); }
 	.ask-rp { margin-left: auto; font-weight: 500; }
 	.tb.ask-one { display: none; }
 	.limit { margin: 0; }
 	.toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; }
-	.tabs { position: relative; display: flex; align-items: center; gap: 2px; height: 40px; max-width: 100%; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+	.tabs { position: relative; display: flex; align-items: center; gap: 2px; height: 40px; max-width: 100%; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: var(--r-card); background: color-mix(in srgb, var(--surface-1) 72%, transparent); backdrop-filter: blur(18px) saturate(1.4); -webkit-backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px color-mix(in srgb, var(--shade, #000) 35%, transparent); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
 	.tabs::-webkit-scrollbar { display: none; }
 	.pw { position: relative; display: flex; align-items: center; flex: none; height: 32px; }
-	.pw.on .tab { background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px rgb(0 0 0 / 0.12); }
+	.pw.on .tab { background: var(--seg-thumb); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
 	.tab { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 13px; border: 0; border-radius: calc(9px * var(--radius-scale, 1)); background: none; color: color-mix(in srgb, var(--text) 88%, var(--bg)); font: 500 13.5px/1 var(--font-ui); white-space: nowrap; cursor: pointer; transition: color 200ms var(--ease-out), background-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out); }
 	.tab:hover, .tab[aria-pressed='true'] { color: var(--text); }
 	.tab:hover:not([aria-pressed='true']) { background: color-mix(in srgb, var(--text) 6%, transparent); }
@@ -705,10 +705,10 @@
 
 	.member { min-width: 0; }
 	.cards { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(290px, 100%), 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-	.mc { --top: 170px; --gap: 10px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--r-modal); background: #17181d; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px rgb(0 0 0 / 0.6); transition: opacity var(--dur-fast) var(--ease-out), box-shadow 300ms var(--ease-out); }
+	.mc { --top: 170px; --gap: 10px; position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; border-radius: var(--r-modal); background: #17181d; box-shadow: 0 0 0 1px var(--line), 0 12px 32px -16px color-mix(in srgb, var(--shade, #000) 60%, transparent); transition: opacity var(--dur-fast) var(--ease-out), box-shadow 300ms var(--ease-out); }
 	.mc.waiting { opacity: 0.7; }
 	/* Opened from History's "Go to Requests": the card wears a ring. */
-	.mc.hl { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px rgb(0 0 0 / 0.6); }
+	.mc.hl { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
 	.ban { position: absolute; inset: 0; z-index: -1; overflow: hidden; border-radius: inherit; background: #17181d; }
 	.ban.noart { background: radial-gradient(120% 90% at 15% 0%, #3b4263 0%, transparent 60%), radial-gradient(90% 80% at 100% 100%, #583a58 0%, transparent 58%), #17181d; }
 	.ban-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 28%; background-size: cover; background-position: center 28%; transform: scale(1.02); transition: transform 400ms cubic-bezier(0.32, 0.72, 0, 1), filter 500ms var(--ease-out); }
@@ -726,7 +726,7 @@
 	/* The whole art opens the title's page once it is in the Library. */
 	.ban-t a::after { content: ''; position: absolute; inset: 0 0 auto; height: var(--top); }
 	.ban-t a:focus-visible { outline: none; }
-	.mc:has(.ban-t a:focus-visible) { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px rgb(0 0 0 / 0.6); }
+	.mc:has(.ban-t a:focus-visible) { box-shadow: 0 0 0 2px var(--text), 0 24px 48px -24px color-mix(in srgb, var(--shade, #000) 60%, transparent); }
 	.ban-f { font: 600 12px/1.3 var(--font-ui); color: rgb(255 255 255 / 0.85); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.ap4k-tag { display: inline-block; margin-right: 6px; padding: 0 5px; border: 1px solid rgb(255 255 255 / 0.7); border-radius: calc(4px * var(--radius-scale, 1)); background: rgb(0 0 0 / 0.35); color: #fff; font: 800 10.5px/1.5 var(--font-ui); letter-spacing: 0.04em; vertical-align: 1px; }
 	/* The glass panel redefines --text, --text-muted and --bg so the ink reads on the blurred art. */

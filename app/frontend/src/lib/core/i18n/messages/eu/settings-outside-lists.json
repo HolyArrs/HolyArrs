@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Gehitzen du",
 	"settings.outsideLists.which": "Zein zerrenda",
 	"settings.outsideLists.folder": "Liburutegiko karpeta",
+	"settings.outsideLists.makeRequests": "Egin Eskaerak horren ordez",
+	"settings.outsideLists.makeRequestsHint": "Zerrendako tituluak zure izenean egindako Eskaera bihurtzen dira, eta zure onarpen-ezarpenak jarraitzen dituzte. Bakoitza behin bakarrik eskatzen da.",
 	"settings.outsideLists.needShowFolder": "Gehitu telesailen liburutegiko karpeta bat Ezarpenetan lehenik.",
 	"settings.outsideLists.needMovieFolder": "Gehitu filmen liburutegiko karpeta bat Ezarpenetan lehenik.",
 	"settings.outsideLists.quality": "Kalitatea",

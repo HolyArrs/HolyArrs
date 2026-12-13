@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "kesehatan goyah health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Beri peringatan saat ruang kosong di bawah",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ruang kosong rendah disk MB free space low",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Peringatkan jika disk akan penuh dalam",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk penuh tanggal hari perkiraan",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Periksa HolyArrs yang lebih baru",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "periksa pembaruan harian setiap hari update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "Feed rilis",

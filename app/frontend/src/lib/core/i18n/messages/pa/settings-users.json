@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ਟਾਈਟਲਾਂ ਦੀ ਬੇਨਤੀ ਕਰੋ",
 	"settings.users.permAsk4k": "4K ਦੀ ਬੇਨਤੀ ਕਰੋ",
-	"settings.users.permAuto": "ਬੇਨਤੀਆਂ ਬਿਨਾਂ ਉਡੀਕ ਮਨਜ਼ੂਰ",
+	"settings.users.permAutoMovies": "ਫ਼ਿਲਮ ਬੇਨਤੀਆਂ ਬਿਨਾਂ ਉਡੀਕ ਮਨਜ਼ੂਰ",
+	"settings.users.permAutoShows": "ਸੀਰੀਜ਼ ਬੇਨਤੀਆਂ ਬਿਨਾਂ ਉਡੀਕ ਮਨਜ਼ੂਰ",
 	"settings.users.permApprove": "ਬੇਨਤੀਆਂ ਮਨਜ਼ੂਰ ਜਾਂ ਨਾਮਨਜ਼ੂਰ ਕਰੋ",
 	"settings.users.permLibrary": "ਲਾਇਬ੍ਰੇਰੀ ਚਲਾਓ",
 	"settings.users.permSettings": "ਸੈਟਿੰਗਾਂ ਬਦਲੋ",

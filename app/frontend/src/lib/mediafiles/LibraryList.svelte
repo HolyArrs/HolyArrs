@@ -299,7 +299,7 @@
 		missingOf[t.id] = 'loading';
 		try {
 			const r = await api.get<{ episodes: EpisodeView[] }>(`/titles/${t.id}/episodes`);
-			missingOf[t.id] = missingEpisodes(r.episodes);
+			missingOf[t.id] = r.episodes;
 		} catch {
 			missingOf[t.id] = 'error';
 		}
@@ -406,7 +406,9 @@
 								{@const ls = libraryState(t)}
 								{@const p = progressOf(t)}
 								{@const requester = requestedBy(t)}
-								{@const fold = filter.status === 'missing' && t.kind === 'show' && (t.show?.missing ?? 0) > 0}
+								{@const gaps = filter.status === 'gaps'}
+								{@const foldN = (gaps ? t.show?.gaps : t.show?.missing) ?? 0}
+								{@const fold = (gaps || filter.status === 'missing') && t.kind === 'show' && foldN > 0}
 								{@const ri = idx.rowById.get(t.id) ?? -1}
 								{@const wm = titleWatched(t, watchedNow.ix)}
 								<!-- svelte-ignore a11y_no_noninteractive_tabindex, a11y_click_events_have_key_events, a11y_no_noninteractive_element_interactions -->
@@ -528,9 +530,10 @@
 										</div>
 									{/if}
 									{#if fold}
-										{@const eps = missingOf[t.id]}
+										{@const all = missingOf[t.id]}
+										{@const eps = Array.isArray(all) ? missingEpisodes(all, gaps) : all}
 										<div class="fold">
-											<Button variant="plain" size="sm" icon="chevronRight" class="fold-btn" aria-expanded={foldOpen === t.id} aria-controls="missing-{t.id}" onclick={() => toggleMissing(t)} data-testid="missing-fold">{tr(t.show?.missing === 1 ? 'mediafiles.list.missingEpOne' : 'mediafiles.list.missingEpMany', { n: t.show?.missing ?? 0 })}</Button>
+											<Button variant="plain" size="sm" icon="chevronRight" class="fold-btn" aria-expanded={foldOpen === t.id} aria-controls="missing-{t.id}" onclick={() => toggleMissing(t)} data-testid="missing-fold">{tr(foldN === 1 ? 'mediafiles.list.missingEpOne' : 'mediafiles.list.missingEpMany', { n: foldN })}</Button>
 											{#if foldOpen === t.id}
 												<div id="missing-{t.id}" class="fold-body" data-testid="missing-episodes" in:grow out:shrink>
 													{#if eps === 'loading' || eps === undefined}<Skeleton lines={2} />
@@ -644,7 +647,7 @@
 	@keyframes last-ring { 0%, 65% { outline-color: color-mix(in srgb, var(--text-muted) 60%, transparent); } 100% { outline-color: transparent; } }
 	.state { display: grid; place-items: center; }
 	/* The banner is a picture set into the sheet: rounded, lit on its top edge, a short shadow under it. */
-	.art { position: relative; display: block; min-width: 0; align-self: center; --banner-r: calc(12px * var(--radius-scale, 1)); border-radius: var(--r-card); box-shadow: 0 1px 2px light-dark(rgb(20 24 40 / 12%), rgb(0 0 0 / 50%)), 0 10px 18px -12px light-dark(rgb(20 24 40 / 50%), rgb(0 0 0 / 90%)); transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
+	.art { position: relative; display: block; min-width: 0; align-self: center; --banner-r: calc(12px * var(--radius-scale, 1)); border-radius: var(--r-card); box-shadow: 0 1px 2px light-dark(rgb(20 24 40 / 12%), color-mix(in srgb, var(--shade, #000) 50%, transparent)), 0 10px 18px -12px light-dark(rgb(20 24 40 / 50%), color-mix(in srgb, var(--shade, #000) 90%, transparent)); transition: box-shadow var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
 	.art::after { content: ''; position: absolute; inset: 0; z-index: 3; border-radius: inherit; box-shadow: inset 0 1px 0 rgb(255 255 255 / 16%), inset 0 0 0 1px rgb(255 255 255 / 7%); pointer-events: none; }
 	.art :global(img:not(.logo)) { transition: opacity var(--dur) var(--ease-out), filter var(--dur-fast) var(--ease-out), scale var(--dur-slow) var(--ease-out); }
 	.entry:hover .art :global(img:not(.logo)) { filter: brightness(1.12) saturate(1.05); }

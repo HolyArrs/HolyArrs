@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "ගුණාත්මක පියවර",
 	"settings.pickRuleEdit.stepsDesc": "හොඳම එක ඉහළින්",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ට ගත හැකි පියවර",
+	"settings.pickRuleEdit.equalAbove": "{step}: ඉහළ පියවරට සමාන තරාතිරම",
+	"settings.pickRuleEdit.equalGroup": "සමාන තරාතිරම: ලකුණු තීරණය කරයි",
 	"settings.pickRuleEdit.goodEnough": "ප්‍රමාණවත්",
 	"settings.pickRuleEdit.goodEnoughAt": "ප්‍රමාණවත් වන්නේ",
 	"settings.pickRuleEdit.goodEnoughHint": "ගොනුවක් මෙම පියවරට ළඟා වූ පසු HolyArrs වඩා හොඳ පිටපතක් සෙවීම නවත්වයි.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ස්පාඤ්ඤ සංස්කරණ",
 	"settings.pickRuleEdit.spanishVersionsHint": "ඔබට අවශ්‍ය ස්පාඤ්ඤ හඬකැවීම් තෝරන්න: ස්පාඤ්ඤයේ Castilian හෝ ලතින් ඇමරිකාවේ Latino. නමේ සංස්කරණයක් නැති පිටපතක් ඔබ තෝරාගත් එකක් කිසිදා ප්‍රතිස්ථාපනය නොකරයි. කිසිවක් තෝරා නැත්නම්: ඕනෑම එකක්.",
 	"settings.pickRuleEdit.spanishCast": "Castilian (ස්පාඤ්ඤය)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "ඔබ ෆෝල්ඩරයක් නොතෝරන්නේ නම් මෙම ගුණත්ව කට්ටලයේ නව මාතෘකා මෙහි යයි.",
+	"settings.pickRuleEdit.usualFolder": "සුපුරුදු ෆෝල්ඩරය"
 }

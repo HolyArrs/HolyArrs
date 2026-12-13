@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "추가 대상",
 	"settings.outsideLists.which": "목록 선택",
 	"settings.outsideLists.folder": "라이브러리 폴더",
+	"settings.outsideLists.makeRequests": "대신 요청 만들기",
+	"settings.outsideLists.makeRequestsHint": "목록의 타이틀이 내 이름으로 된 요청이 되며 승인 설정을 따릅니다. 각 타이틀은 한 번만 요청됩니다.",
 	"settings.outsideLists.needShowFolder": "먼저 설정에서 TV 시리즈 라이브러리 폴더를 추가하세요.",
 	"settings.outsideLists.needMovieFolder": "먼저 설정에서 영화 라이브러리 폴더를 추가하세요.",
 	"settings.outsideLists.quality": "품질",

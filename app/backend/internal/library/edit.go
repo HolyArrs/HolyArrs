@@ -47,6 +47,9 @@ type TitleChange struct {
 	// CustomName is the user's own title for a movie or show; ""
 	// goes back to the metadata source's name.
 	CustomName *string `json:"custom_name"`
+	// SearchWords are extra words automatic search also looks for (movies
+	// and shows); [] clears them.
+	SearchWords *[]string `json:"search_words"`
 }
 
 // SlotChange is one Slot whose state or Good enough flag an edit changes.
@@ -91,6 +94,13 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		}
 		c.CustomName = &n
 	}
+	if c.SearchWords != nil {
+		w, ok := mediafiles.CleanSearchWordsList(*c.SearchWords)
+		if !ok {
+			return res, ErrBadSearchWords
+		}
+		c.SearchWords = &w
+	}
 	var cur mediafiles.Title
 	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &cur); err != nil {
 		return res, err
@@ -101,6 +111,8 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		return res, ErrMovieOnly
 	case c.CustomName != nil && !show && cur.Kind != "movie":
 		return res, ErrBadCustomName
+	case c.SearchWords != nil && !show && cur.Kind != "movie":
+		return res, ErrBadSearchWords
 	case !show && (c.EpisodeOrder != nil || c.NewSeasons != nil || c.SeasonChoice != nil || c.EpisodeGroupID != nil || c.PackWindow != nil || c.SeasonFolders != nil):
 		return res, ErrShowOnly
 	case c.PackWindow != nil && (*c.PackWindow < 0 || *c.PackWindow > MaxPackWindow):
@@ -220,6 +232,9 @@ func (s *Service) Edit(ctx context.Context, titleID int64, c TitleChange, dryRun
 		}
 		if c.CustomName != nil {
 			setCustomName(&t, *c.CustomName)
+		}
+		if c.SearchWords != nil {
+			t.SetSearchWords(*c.SearchWords)
 		}
 		if c.Tags != nil {
 			t.Tags = mediafiles.CleanTags(*c.Tags)

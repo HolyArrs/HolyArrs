@@ -135,7 +135,7 @@
 	.st-seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	/* Bigger touch target on touch screens. */
 	@media (pointer: coarse) { .st-seg button { height: 40px; } }
-	.st-seg button.on { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 1px 3px rgb(0 0 0 / 18%); }
+	.st-seg button.on { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 18%, transparent); }
 	.st-del { justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 0; border-radius: var(--r-card); background: var(--surface-2); color: var(--fail-text); font: 600 14px/1 var(--font-ui); cursor: pointer; }
 	.st-del:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.st-pack { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 14px; padding: 12px 14px; border-radius: var(--r-card); background: var(--surface-2); font: 500 13.5px/1.35 var(--font-ui); }

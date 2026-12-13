@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Dodaje",
 	"settings.outsideLists.which": "Która lista",
 	"settings.outsideLists.folder": "Folder biblioteki",
+	"settings.outsideLists.makeRequests": "Zamiast tego twórz Prośby",
+	"settings.outsideLists.makeRequestsHint": "Tytuły z listy stają się Prośbami w Twoim imieniu i podlegają Twoim ustawieniom zatwierdzania. O każdy prosi się tylko raz.",
 	"settings.outsideLists.needShowFolder": "Najpierw dodaj w Ustawieniach folder biblioteki na seriale.",
 	"settings.outsideLists.needMovieFolder": "Najpierw dodaj w Ustawieniach folder biblioteki na filmy.",
 	"settings.outsideLists.quality": "Jakość",

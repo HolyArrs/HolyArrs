@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Proposto quando sopra è impostata una qualità 4K",
 	"settings.requests.approvals": "Approvazioni",
 	"settings.requests.autoApprove": "Approva le richieste automaticamente",
-	"settings.requests.autoApproveNote": "Spento = le loro richieste ti aspettano. I titoli della watchlist di Plex seguono lo stesso interruttore.",
+	"settings.requests.autoApproveKinds": "Spento = quelle richieste ti aspettano. La musica segue Film. I titoli della watchlist di Plex seguono gli stessi interruttori.",
 	"settings.requests.ownerTag": "Proprietario",
 	"settings.requests.choiceAdd": "Aggiungi una qualità",
 	"settings.requests.choiceNew": "Nuova qualità",

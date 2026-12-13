@@ -168,7 +168,7 @@
 					try { v2 = JSON.parse(localStorage.getItem('holyarrs-theme-v2') || 'null'); } catch (e) {}
 					// Only the built-ins kept in lib/accounts/theme-file.ts BUILT_IN_IDS paint; an unknown built-in id paints nothing
 					// but its light/dark and colour-blind picks, and the app then shows the account's pick or the server default.
-					if (v2 && !v2.mine && !v2.plugin && !v2.file && !/^(holyarrs|retro|matrix|glass|christmas|ocean)$/.test(v2.id)) v2 = { mode: v2.mode, vars: null, flags: v2.flags && v2.flags.colourBlind !== undefined ? { colourBlind: '' } : null };
+					if (v2 && !v2.mine && !v2.plugin && !v2.file && !/^(holyarrs)$/.test(v2.id)) v2 = { mode: v2.mode, vars: null, flags: v2.flags && v2.flags.colourBlind !== undefined ? { colourBlind: '' } : null };
 					if (v2 && requested) v2.mode = requested === 'light' || requested === 'dark' ? requested : 'system';
 					apply(t === 'light' || t === 'dark' ? t : '', v2 && typeof v2 === 'object' ? v2 : null);
 				} catch (e) {}

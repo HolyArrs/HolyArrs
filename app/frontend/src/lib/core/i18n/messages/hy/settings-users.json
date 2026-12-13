@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Հայցել վերնագրեր",
 	"settings.users.permAsk4k": "Հայցել 4K",
-	"settings.users.permAuto": "Հարցումները հաստատվում են առանց սպասելու",
+	"settings.users.permAutoMovies": "Ֆիլմերի հարցումները հաստատվում են առանց սպասելու",
+	"settings.users.permAutoShows": "Սերիալների հարցումները հաստատվում են առանց սպասելու",
 	"settings.users.permApprove": "Հաստատել կամ մերժել հարցումները",
 	"settings.users.permLibrary": "Կառավարել Գրադարանը",
 	"settings.users.permSettings": "Փոխել կարգավորումները",

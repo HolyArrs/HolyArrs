@@ -117,5 +117,14 @@
 	"sources.groups.add": "जोडा",
 	"sources.groups.download": "डाउनलोड करा",
 	"sources.groups.sent": "पाठवले",
-	"sources.groups.sentTo": "{name} ला पाठवले"
+	"sources.groups.sentTo": "{name} ला पाठवले",
+	"sources.suggest.title": "सुचवलेल्या साइट्स",
+	"sources.suggest.hint": "खाते लागत नाही. जोडण्यासाठी एखादी दाबा.",
+	"sources.suggest.anime": "ॲनिमे",
+	"sources.suggest.failed": "Source जोडता आला नाही",
+	"sources.suggest.all": "सर्व",
+	"sources.suggest.more": "आणखी अंगभूत साइट्स ({n})",
+	"sources.suggest.filter": "यासाठी साइट्स दाखवा",
+	"sources.suggest.account": "तुमचे खाते लागते",
+	"sources.suggest.noneHere": "यासाठी आणखी साइट नाहीत."
 }

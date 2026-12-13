@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} күн",
 	"settings.health.lowSpace": "Бос орын мынадан аз болса ескерту (MB)",
 	"settings.health.lowSpaceHint": "Әр Кітапхана қалтасының дискі үшін",
+	"settings.health.fullDays": "Диск осы мерзімде толатын болса ескерту (күн)",
+	"settings.health.fullDaysHint": "Соңғы 30 күннің қарқыны бойынша. 0 өшіреді",
 	"settings.health.minutes": "Тексеру жиілігі (минут)",
 	"settings.health.guard": "Қатарынан осынша рет болғанда хабарлау",
 	"settings.health.guardHint": "Бір реттік ақаулардан хабарлама жібермейді",

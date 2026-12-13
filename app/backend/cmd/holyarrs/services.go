@@ -55,6 +55,8 @@ type services struct {
 	PluginFolderOf func(plugin, file string) (name, rel string, ok bool)
 	// Languages keeps the language packs; nil answers that they are not set up.
 	Languages *plugins.Languages
+	// ThemePacks keeps the installed theme packs; nil answers that they are not set up.
+	ThemePacks *plugins.ThemePacks
 	// DLSync is the background download reader (downloads.sync = on); nil
 	// keeps the Downloads view's own client reads.
 	DLSync   *downloads.Sync
@@ -208,6 +210,10 @@ func (s *services) fill() {
 		if s.Alerts != nil {
 			s.Asks.Alerts = s.Alerts
 		}
+	}
+	if s.Lists.Asks == nil {
+		asks := s.Asks
+		s.Lists.Asks = func() *requests.Service { return asks }
 	}
 	if s.Health == nil {
 		s.Health = &health.Engine{Store: s.Store, Version: s.Version}

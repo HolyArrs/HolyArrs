@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} أيام",
 	"settings.health.lowSpace": "حذّر عندما تقل المساحة الحرة عن (ميغابايت)",
 	"settings.health.lowSpaceHint": "لكل قرص مجلد مكتبة",
+	"settings.health.fullDays": "التحذير عندما سيمتلئ القرص خلال (أيام)",
+	"settings.health.fullDaysHint": "بحسب وتيرة آخر 30 يومًا. القيمة 0 تعطّله",
 	"settings.health.minutes": "افحص كل (دقيقة)",
 	"settings.health.guard": "نبّه بعد هذا العدد من التشغيلات المتتالية",
 	"settings.health.guardHint": "يمنع التنبيه عند الأعطال العابرة",

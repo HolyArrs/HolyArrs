@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "gesondheid flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Waarsku wanneer vrye spasie onder is",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "vrye spasie laag skyf MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Waarsku wanneer 'n skyf vol sal wees binne",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "skyf vol datum dae voorspelling",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Kyk vir 'n nuwer HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "bywerking kyk daagliks elke dae",
 	"settings.index.health.hs-upd.release-feed.label": "Vrystellingsfeed",

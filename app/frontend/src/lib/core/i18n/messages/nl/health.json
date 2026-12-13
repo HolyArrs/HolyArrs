@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Nog niets te controleren: er is geen bron of downloader toegevoegd.",
 	"health.sections.of": "van",
 	"health.sections.pctUsed": "{pct}% gebruikt",
+	"health.sections.fullOn": "In dit tempo vol rond {date}",
 	"health.sections.readNote": "De notitie lezen",
 	"health.support.heading": "HolyArrs wordt door één persoon gemaakt, in het openbaar.",
 	"health.support.p1": "Hoi, ik ben Luis. Ik begon HolyArrs omdat ik het zat was om zes apps te draaien voor één klus. Nu is het één app die je series en films vindt, downloadt, ondertitelt en netjes opbergt, en hij is gratis voor iedereen die hem draait.",

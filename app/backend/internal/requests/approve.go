@@ -1,6 +1,7 @@
 package requests
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -362,6 +363,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	} else if set, err = s.animePlace(ctx, a, set, opt, tid != 0); err != nil {
 		return 0, false, err
 	}
+	// A folder chosen for this ask (the person's own, anime, the request
+	// rules') stands before the one on its Pick rules.
+	chosenFolder := set.LibraryFolderID
 	if set, err = s.withAddDefaults(ctx, a, set); err != nil {
 		return 0, false, err
 	}
@@ -370,6 +374,9 @@ func (s *Service) addForAsk(ctx context.Context, a domain.Ask, set Settings, opt
 	}
 	if err := linePlace(ctx, db, a, set, &opt); err != nil {
 		return 0, false, err
+	}
+	if !a.FourK && opt.LibraryFolderID == 0 && chosenFolder == 0 {
+		opt.LibraryFolderID = library.RulesFolder(ctx, db, cmp.Or(opt.PickRulesID, set.PickRulesID), "movie")
 	}
 	if tid != 0 {
 		kept, err := s.addCopy(ctx, tid, a, opt, set.LibraryFolderID, set.PickRulesID, by)
@@ -515,7 +522,7 @@ func askedRules(ctx context.Context, db database.Querier, a domain.Ask, opt *App
 		if asked != 0 {
 			fourKRules = asked
 		}
-		return fourKPlace(ctx, db, opt, fourKFolder, fourKRules, plainFolder)
+		return fourKPlace(ctx, db, opt, a.Kind, fourKFolder, fourKRules, plainFolder)
 	}
 	if opt.PickRulesID == 0 {
 		opt.PickRulesID = asked
@@ -525,8 +532,8 @@ func askedRules(ctx context.Context, db database.Querier, a domain.Ask, opt *App
 
 // fourKPlace puts a 4K ask's Pick rules and Library folder on opt: the
 // 4K settings, else the Pick rules named 4K and the approver's folder (then
-// the plain ask folder). No 4K Pick rules at all is ErrNoFourKRules.
-func fourKPlace(ctx context.Context, db database.Querier, opt *ApproveOptions, folder, rules, plainFolder int64) error {
+// the 4K Pick rules' folder, then the plain ask folder). No 4K Pick rules at all is ErrNoFourKRules.
+func fourKPlace(ctx context.Context, db database.Querier, opt *ApproveOptions, kind string, folder, rules, plainFolder int64) error {
 	if rules == 0 {
 		var err error
 		if rules, err = fourKRules(ctx, db); err != nil {
@@ -539,6 +546,9 @@ func fourKPlace(ctx context.Context, db database.Querier, opt *ApproveOptions, f
 	opt.PickRulesID = rules
 	if opt.LibraryFolderID == 0 {
 		opt.LibraryFolderID = folder
+	}
+	if opt.LibraryFolderID == 0 {
+		opt.LibraryFolderID = library.RulesFolder(ctx, db, rules, kind)
 	}
 	if opt.LibraryFolderID == 0 {
 		opt.LibraryFolderID = plainFolder

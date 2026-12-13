@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "কোয়ালিটির ধাপ",
 	"settings.pickRuleEdit.stepsDesc": "সেরা ওপরে",
 	"settings.pickRuleEdit.stepsLegend": "যে ধাপগুলো HolyArrs নিতে পারে",
+	"settings.pickRuleEdit.equalAbove": "{step}: উপরের ধাপের সমান",
+	"settings.pickRuleEdit.equalGroup": "সমান মান: পয়েন্ট ঠিক করে",
 	"settings.pickRuleEdit.goodEnough": "যথেষ্ট ভালো",
 	"settings.pickRuleEdit.goodEnoughAt": "যথেষ্ট ভালো এই ধাপে",
 	"settings.pickRuleEdit.goodEnoughHint": "কোনো ফাইল এই ধাপে পৌঁছালে HolyArrs আর ভালো কপি খোঁজে না।",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "স্প্যানিশ সংস্করণ",
 	"settings.pickRuleEdit.spanishVersionsHint": "যে স্প্যানিশ ডাবিং চান বেছে নিন: স্পেনের কাস্তিলিয়ান বা লাতিন আমেরিকার Latino। নামে সংস্করণ নেই এমন কপি কখনো বেছে নেওয়াটির জায়গা নেয় না। কিছু না: যেকোনো।",
 	"settings.pickRuleEdit.spanishCast": "কাস্তিলিয়ান (স্পেন)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "আপনি কোনো ফোল্ডার না বাছলে এই কোয়ালিটি সেটের নতুন টাইটেল এখানে যায়।",
+	"settings.pickRuleEdit.usualFolder": "সাধারণ ফোল্ডার"
 }

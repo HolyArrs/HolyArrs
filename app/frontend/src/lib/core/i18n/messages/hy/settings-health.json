@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} օր",
 	"settings.health.lowSpace": "Զգուշացնել, երբ ազատ տարածքը պակաս է (MB)",
 	"settings.health.lowSpaceHint": "Յուրաքանչյուր Գրադարանի թղթապանակի սկավառակի համար",
+	"settings.health.fullDays": "Զգուշացնել, երբ սկավառակը լցվի այս ժամկետում (օր)",
+	"settings.health.fullDaysHint": "Վերջին 30 օրվա տեմպով։ 0-ն անջատում է",
 	"settings.health.minutes": "Ստուգել յուրաքանչյուր (րոպե)",
 	"settings.health.guard": "Ծանուցել այսքան անընդմեջ գործարկումից հետո",
 	"settings.health.guardHint": "Կանխում է միանգամյա շեղումների ծանուցումները",

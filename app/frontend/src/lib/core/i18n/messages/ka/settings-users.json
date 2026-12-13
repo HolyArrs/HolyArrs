@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "სათაურების მოთხოვნა",
 	"settings.users.permAsk4k": "4K-ის მოთხოვნა",
-	"settings.users.permAuto": "მოთხოვნები მტკიცდება ლოდინის გარეშე",
+	"settings.users.permAutoMovies": "ფილმის მოთხოვნები მტკიცდება ლოდინის გარეშე",
+	"settings.users.permAutoShows": "სერიალის მოთხოვნები მტკიცდება ლოდინის გარეშე",
 	"settings.users.permApprove": "მოთხოვნების დამტკიცება ან უარყოფა",
 	"settings.users.permLibrary": "ბიბლიოთეკის მართვა",
 	"settings.users.permSettings": "პარამეტრების შეცვლა",

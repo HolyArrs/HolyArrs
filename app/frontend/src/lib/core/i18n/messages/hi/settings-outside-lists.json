@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "जोड़ती है",
 	"settings.outsideLists.which": "कौन-सी सूची",
 	"settings.outsideLists.folder": "लाइब्रेरी फ़ोल्डर",
+	"settings.outsideLists.makeRequests": "इसके बजाय रिक्वेस्ट करें",
+	"settings.outsideLists.makeRequestsHint": "सूची के टाइटल आपके नाम से रिक्वेस्ट बन जाते हैं और आपकी मंज़ूरी सेटिंग का पालन करते हैं। हर एक के लिए सिर्फ़ एक बार रिक्वेस्ट होती है।",
 	"settings.outsideLists.needShowFolder": "पहले सेटिंग में शो का लाइब्रेरी फ़ोल्डर जोड़ें।",
 	"settings.outsideLists.needMovieFolder": "पहले सेटिंग में फ़िल्मों का लाइब्रेरी फ़ोल्डर जोड़ें।",
 	"settings.outsideLists.quality": "क्वालिटी",

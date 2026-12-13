@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Aangebied sodra ’n 4K-kwaliteit hierbo opgestel is",
 	"settings.requests.approvals": "Goedkeurings",
 	"settings.requests.autoApprove": "Keur versoeke outomaties goed",
-	"settings.requests.autoApproveNote": "Af = hul versoeke wag vir jou. Plex-kyklystitels volg dieselfde skakelaar.",
+	"settings.requests.autoApproveKinds": "Af = daardie versoeke wag vir jou. Musiek volg Flieks. Plex-kyklystitels volg dieselfde skakelaars.",
 	"settings.requests.ownerTag": "Eienaar",
 	"settings.requests.choiceAdd": "Voeg ’n kwaliteit by",
 	"settings.requests.choiceNew": "Nuwe kwaliteit",

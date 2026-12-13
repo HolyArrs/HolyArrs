@@ -59,7 +59,8 @@ func (b *builder) people(s *Snapshot) {
 		}
 		add("ask", has("REQUEST") || pp.Role != "member")
 		add("ask_four_k", has("REQUEST_4K") || has("REQUEST_4K_MOVIE") && has("REQUEST_4K_TV"))
-		add("auto_approve", has("AUTO_APPROVE"))
+		add("auto_approve", has("AUTO_APPROVE") || has("AUTO_APPROVE_MOVIE"))
+		add("auto_approve_shows", has("AUTO_APPROVE") || has("AUTO_APPROVE_TV"))
 		add("auto_approve_four_k", has("AUTO_APPROVE_4K") || has("AUTO_APPROVE_4K_MOVIE") && has("AUTO_APPROVE_4K_TV"))
 		add("approve", has("MANAGE_REQUESTS"))
 		add("settings", has("MANAGE_SETTINGS") && pp.Role == "admin")
@@ -69,7 +70,7 @@ func (b *builder) people(s *Snapshot) {
 		var dropped []string
 		for _, p := range u.Permissions {
 			switch p {
-			case "ADMIN", "REQUEST", "AUTO_APPROVE", "MANAGE_REQUESTS", "MANAGE_SETTINGS", "AUTO_APPROVE_4K", "REQUEST_4K":
+			case "ADMIN", "REQUEST", "AUTO_APPROVE", "AUTO_APPROVE_MOVIE", "AUTO_APPROVE_TV", "MANAGE_REQUESTS", "MANAGE_SETTINGS", "AUTO_APPROVE_4K", "REQUEST_4K":
 				continue
 			case "REQUEST_4K_MOVIE", "REQUEST_4K_TV":
 				// Both halves together became the ask-for-4K permission above.

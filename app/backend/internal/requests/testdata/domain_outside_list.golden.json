@@ -19,6 +19,7 @@
   "KeepUpToDate": true,
   "SearchOnAdd": true,
   "ReleaseGate": "s",
+  "MakeRequests": true,
   "Seasons": "s",
   "NewSeasons": "s",
   "Enabled": true,

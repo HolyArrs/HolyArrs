@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Cela izihloko",
 	"settings.users.permAsk4k": "Cela i-4K",
-	"settings.users.permAuto": "Izicelo zivunywa ngaphandle kokulinda",
+	"settings.users.permAutoMovies": "Izicelo zamamuvi zivunywa ngaphandle kokulinda",
+	"settings.users.permAutoShows": "Izicelo zochungechunge zivunywa ngaphandle kokulinda",
 	"settings.users.permApprove": "Vuma noma wenqabe izicelo",
 	"settings.users.permLibrary": "Phatha uMtapo",
 	"settings.users.permSettings": "Shintsha izilungiselelo",

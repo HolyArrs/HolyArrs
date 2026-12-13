@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "የሚጨምረው",
 	"settings.outsideLists.which": "የትኛው ዝርዝር",
 	"settings.outsideLists.folder": "የቤተ መጻሕፍት አቃፊ",
+	"settings.outsideLists.makeRequests": "በምትኩ ጥያቄዎችን አቅርብ",
+	"settings.outsideLists.makeRequestsHint": "በዝርዝሩ ላይ ያሉ ርዕሶች በስምህ የቀረቡ ጥያቄዎች ይሆናሉ፣ የማጽደቂያ ቅንብሮችህንም ይከተላሉ። እያንዳንዱ አንድ ጊዜ ብቻ ይጠየቃል።",
 	"settings.outsideLists.needShowFolder": "መጀመሪያ በቅንብሮች ውስጥ የትዕይንት ቤተ መጻሕፍት አቃፊ ጨምር።",
 	"settings.outsideLists.needMovieFolder": "መጀመሪያ በቅንብሮች ውስጥ የፊልም ቤተ መጻሕፍት አቃፊ ጨምር።",
 	"settings.outsideLists.quality": "ጥራት",

@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Piedāvā, kad augstāk ir iestatīta 4K kvalitāte",
 	"settings.requests.approvals": "Apstiprinājumi",
 	"settings.requests.autoApprove": "Apstiprināt pieprasījumus automātiski",
-	"settings.requests.autoApproveNote": "Izslēgts = viņu pieprasījumi gaida jūs. Plex skatīšanās saraksta nosaukumi seko tam pašam slēdzim.",
+	"settings.requests.autoApproveKinds": "Izslēgts = šie pieprasījumi gaida jūs. Mūzika seko slēdzim Filmas. Plex skatīšanās saraksta nosaukumi seko tiem pašiem slēdžiem.",
 	"settings.requests.ownerTag": "Īpašnieks",
 	"settings.requests.choiceAdd": "Pievienot kvalitāti",
 	"settings.requests.choiceNew": "Jauna kvalitāte",

@@ -117,5 +117,14 @@
 	"sources.groups.add": "Afegeix",
 	"sources.groups.download": "Baixa",
 	"sources.groups.sent": "Enviat",
-	"sources.groups.sentTo": "Enviat a {name}"
+	"sources.groups.sentTo": "Enviat a {name}",
+	"sources.suggest.title": "Llocs suggerits",
+	"sources.suggest.hint": "No cal cap compte. Prem-ne un per afegir-lo.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "No s'ha pogut afegir la Font",
+	"sources.suggest.all": "Tots",
+	"sources.suggest.more": "Més llocs integrats ({n})",
+	"sources.suggest.filter": "Mostra llocs per a",
+	"sources.suggest.account": "Cal el teu compte",
+	"sources.suggest.noneHere": "No hi ha més llocs per a això."
 }

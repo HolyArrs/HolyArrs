@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "稼働状態 一時的 health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "空き容量がこれ未満になったら警告",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "空き容量 少ない ディスク MB free space low disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ディスクがこの日数以内に満杯になる場合に警告",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ディスク 満杯 日付 日数 予測",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "新しい HolyArrs を確認",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "アップデート 確認 毎日 日数 update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "リリースフィード",

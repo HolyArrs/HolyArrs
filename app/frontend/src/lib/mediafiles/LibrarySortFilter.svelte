@@ -84,7 +84,7 @@
 		{/if}
 		<h3 class="sf-h">{t('mediafiles.col.status')}</h3>
 		<div class="sf-chips">
-			{#each filters.filter(([f]) => f !== 'file_missing' || counts.status[f] || filter.status === f) as [f, label] (f)}<span class="sf-chip t-{f}"><Chip {label} count={loaded ? counts.status[f] : undefined} selected={filter.status === f} onclick={() => setFilter({ status: f })} /></span>{/each}
+			{#each filters.filter(([f]) => (f !== 'file_missing' && f !== 'gaps') || counts.status[f] || filter.status === f) as [f, label] (f)}<span class="sf-chip t-{f}"><Chip {label} count={loaded ? counts.status[f] : undefined} selected={filter.status === f} onclick={() => setFilter({ status: f })} /></span>{/each}
 		</div>
 		<h3 class="sf-h">{t('mediafiles.select.keep')}</h3>
 		<div class="sf-chips">
@@ -188,7 +188,7 @@
 	/* A status chip carries its status colour as a dot, the same colours the rows use. */
 	.sf-chip { display: inline-flex; }
 	.sf-chip:not(.t-all) :global(.main)::before { content: ''; flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--dot, var(--text-faint)); }
-	.sf-chip.t-missing, .sf-chip.t-file_missing { --dot: var(--warn, #d9822b); }
+	.sf-chip.t-missing, .sf-chip.t-gaps, .sf-chip.t-file_missing { --dot: var(--warn, #d9822b); }
 	.sf-chip.t-not_out_yet { --dot: var(--text-muted); }
 	/* the Kept chip's bell is green, as the kept bells in the list are. */
 	.sf-kept { display: inline-flex; }

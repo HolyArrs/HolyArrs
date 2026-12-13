@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ថ្ងៃ",
 	"settings.health.lowSpace": "ព្រមានពេលទំហំទំនេរតិចជាង (MB)",
 	"settings.health.lowSpaceHint": "ក្នុងមួយថាសថតបណ្ណាល័យ",
+	"settings.health.fullDays": "ព្រមាននៅពេលថាសនឹងពេញក្នុងរយៈពេល (ថ្ងៃ)",
+	"settings.health.fullDaysHint": "តាមល្បឿន 30 ថ្ងៃចុងក្រោយ។ 0 បិទវា",
 	"settings.health.minutes": "ពិនិត្យរៀងរាល់ (នាទី)",
 	"settings.health.guard": "ជូនដំណឹងបន្ទាប់ពីដំណើរការប៉ុន្មានដងជាប់គ្នា",
 	"settings.health.guardHint": "ការពារការរអាក់រអួលម្ដងម្កាលមិនឱ្យជូនដំណឹង",

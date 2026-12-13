@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Qualitätsstufen",
 	"settings.pickRuleEdit.stepsDesc": "Die beste oben",
 	"settings.pickRuleEdit.stepsLegend": "Stufen, die HolyArrs nehmen darf",
+	"settings.pickRuleEdit.equalAbove": "{step}: gleicher Rang wie die Stufe darüber",
+	"settings.pickRuleEdit.equalGroup": "Gleicher Rang: Punkte entscheiden",
 	"settings.pickRuleEdit.goodEnough": "Gut genug",
 	"settings.pickRuleEdit.goodEnoughAt": "Gut genug ab",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs hört auf, nach einer besseren Kopie zu suchen, sobald eine Datei diese Stufe erreicht.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spanische Fassungen",
 	"settings.pickRuleEdit.spanishVersionsHint": "Wähle die gewünschten spanischen Synchronfassungen: Kastilisch aus Spanien oder Latino aus Lateinamerika. Eine Kopie ohne Fassung im Namen ersetzt nie eine gewählte. Keine gewählt: alle.",
 	"settings.pickRuleEdit.spanishCast": "Kastilisch (Spanien)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Neue Titel mit diesem Qualitätsset landen hier, wenn du keinen Ordner wählst.",
+	"settings.pickRuleEdit.usualFolder": "Üblicher Ordner"
 }

@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Kuomba mada",
 	"settings.users.permAsk4k": "Kuomba 4K",
-	"settings.users.permAuto": "Maombi yanakubaliwa bila kusubiri",
+	"settings.users.permAutoMovies": "Maombi ya filamu yanakubaliwa bila kusubiri",
+	"settings.users.permAutoShows": "Maombi ya mfululizo yanakubaliwa bila kusubiri",
 	"settings.users.permApprove": "Kukubali au kukataa maombi",
 	"settings.users.permLibrary": "Kuendesha Maktaba",
 	"settings.users.permSettings": "Kubadilisha mipangilio",

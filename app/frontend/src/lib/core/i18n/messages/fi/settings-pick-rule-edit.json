@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Laatuportaat",
 	"settings.pickRuleEdit.stepsDesc": "Paras ylimpänä",
 	"settings.pickRuleEdit.stepsLegend": "Portaat, jotka HolyArrs saa ottaa",
+	"settings.pickRuleEdit.equalAbove": "{step}: sama sija kuin yllä olevalla portaalla",
+	"settings.pickRuleEdit.equalGroup": "Sama sija: pisteet ratkaisevat",
 	"settings.pickRuleEdit.goodEnough": "Riittävän hyvä",
 	"settings.pickRuleEdit.goodEnoughAt": "Riittävän hyvä tasolla",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs lopettaa paremman kopion etsimisen, kun tiedosto yltää tähän portaaseen.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Espanjankieliset versiot",
 	"settings.pickRuleEdit.spanishVersionsHint": "Valitse haluamasi espanjalaiset dubbaukset: kastilia Espanjasta tai Latino Latinalaisesta Amerikasta. Kopio, jonka nimessä ei ole versiota, ei koskaan korvaa valittua. Ei valintaa: mikä tahansa.",
 	"settings.pickRuleEdit.spanishCast": "Kastilia (Espanja)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Tämän laatusarjan uudet nimikkeet menevät tänne, ellet valitse kansiota.",
+	"settings.pickRuleEdit.usualFolder": "Tavallinen kansio"
 }

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "stav kolísání",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Varovat, když je volného místa méně než",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "volné místo málo disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Upozornit, když se disk zaplní do",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk plný datum dny odhad",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Zkontrolovat novější HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "kontrola aktualizací denně každých dní",
 	"settings.index.health.hs-upd.release-feed.label": "Kanál release",

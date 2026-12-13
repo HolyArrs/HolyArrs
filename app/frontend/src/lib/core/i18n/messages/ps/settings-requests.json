@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "کله چې پورته 4K کیفیت جوړ شي وړاندې کیږي",
 	"settings.requests.approvals": "تاییدونه",
 	"settings.requests.autoApprove": "غوښتنې پخپله تایید کړئ",
-	"settings.requests.autoApproveNote": "بند = د هغوی غوښتنې ستاسو انتظار کوي. د Plex د کتلو لیست سرلیکونه همدا سویچ تعقیبوي.",
+	"settings.requests.autoApproveKinds": "بند = هغه غوښتنې ستاسو انتظار کوي. موسیقي فلمونه تعقیبوي. د Plex د کتلو لیست سرلیکونه همدا سویچونه تعقیبوي.",
 	"settings.requests.ownerTag": "مالک",
 	"settings.requests.choiceAdd": "کیفیت زیات کړئ",
 	"settings.requests.choiceNew": "نوی کیفیت",

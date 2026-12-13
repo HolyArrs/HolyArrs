@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "হেলথ ফ্ল্যাপ health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ফাঁকা জায়গা এর নিচে নামলে সতর্ক করুন",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ফাঁকা জায়গা কম ডিস্ক free space low disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ডিস্ক এত সময়ের মধ্যে ভরে গেলে সতর্ক করুন",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ডিস্ক ভরা তারিখ দিন পূর্বাভাস",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "নতুন HolyArrs আছে কি না দেখুন",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "আপডেট চেক দৈনিক update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "রিলিজ ফিড",

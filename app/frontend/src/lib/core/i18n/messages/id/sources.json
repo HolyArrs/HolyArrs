@@ -117,5 +117,14 @@
 	"sources.groups.add": "Tambah",
 	"sources.groups.download": "Unduh",
 	"sources.groups.sent": "Terkirim",
-	"sources.groups.sentTo": "Terkirim ke {name}"
+	"sources.groups.sentTo": "Terkirim ke {name}",
+	"sources.suggest.title": "Situs yang disarankan",
+	"sources.suggest.hint": "Tanpa akun. Tekan salah satu untuk menambahkannya.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Tidak bisa menambahkan Sumber",
+	"sources.suggest.all": "Semua",
+	"sources.suggest.more": "Situs bawaan lainnya ({n})",
+	"sources.suggest.filter": "Tampilkan situs untuk",
+	"sources.suggest.account": "Perlu akun Anda",
+	"sources.suggest.noneHere": "Tidak ada situs lain untuk ini."
 }

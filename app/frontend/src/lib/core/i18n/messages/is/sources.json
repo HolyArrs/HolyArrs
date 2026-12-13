@@ -117,5 +117,14 @@
 	"sources.groups.add": "Bæta við",
 	"sources.groups.download": "Sækja",
 	"sources.groups.sent": "Sent",
-	"sources.groups.sentTo": "Sent til {name}"
+	"sources.groups.sentTo": "Sent til {name}",
+	"sources.suggest.title": "Tillögur að síðum",
+	"sources.suggest.hint": "Enginn aðgangur nauðsynlegur. Ýttu á síðu til að bæta henni við.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Ekki tókst að bæta heimild við",
+	"sources.suggest.all": "Allt",
+	"sources.suggest.more": "Fleiri innbyggðar síður ({n})",
+	"sources.suggest.filter": "Sýna síður fyrir",
+	"sources.suggest.account": "Þarf aðganginn þinn",
+	"sources.suggest.noneHere": "Engar aðrar síður fyrir þetta."
 }

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "ചേർക്കുന്നത്",
 	"settings.outsideLists.which": "ഏത് ലിസ്റ്റ്",
 	"settings.outsideLists.folder": "ലൈബ്രറി ഫോൾഡർ",
+	"settings.outsideLists.makeRequests": "പകരം അഭ്യർത്ഥനകൾ നടത്തുക",
+	"settings.outsideLists.makeRequestsHint": "ലിസ്റ്റിലെ ടൈറ്റിലുകൾ നിങ്ങളുടെ പേരിലുള്ള അഭ്യർത്ഥനകളാകും, നിങ്ങളുടെ അംഗീകാര ക്രമീകരണങ്ങൾ പാലിക്കും. ഓരോന്നും ഒരിക്കൽ മാത്രമേ അഭ്യർത്ഥിക്കൂ.",
 	"settings.outsideLists.needShowFolder": "ആദ്യം ക്രമീകരണങ്ങളിൽ ഒരു ഷോ ലൈബ്രറി ഫോൾഡർ ചേർക്കുക.",
 	"settings.outsideLists.needMovieFolder": "ആദ്യം ക്രമീകരണങ്ങളിൽ ഒരു സിനിമ ലൈബ്രറി ഫോൾഡർ ചേർക്കുക.",
 	"settings.outsideLists.quality": "ഗുണമേന്മ",

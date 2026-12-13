@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Lisää",
 	"settings.outsideLists.which": "Mikä lista",
 	"settings.outsideLists.folder": "Kirjastokansio",
+	"settings.outsideLists.makeRequests": "Tee sen sijaan Pyyntöjä",
+	"settings.outsideLists.makeRequestsHint": "Listan nimikkeistä tulee nimissäsi tehtyjä Pyyntöjä, ja ne noudattavat hyväksyntäasetuksiasi. Kutakin pyydetään vain kerran.",
 	"settings.outsideLists.needShowFolder": "Lisää ensin sarjoille kirjastokansio Asetuksissa.",
 	"settings.outsideLists.needMovieFolder": "Lisää ensin elokuville kirjastokansio Asetuksissa.",
 	"settings.outsideLists.quality": "Laatu",

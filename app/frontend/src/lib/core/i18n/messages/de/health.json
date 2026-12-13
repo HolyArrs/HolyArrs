@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Noch nichts zu prüfen: Es ist keine Quelle und kein Downloader hinzugefügt.",
 	"health.sections.of": "von",
 	"health.sections.pctUsed": "{pct} % belegt",
+	"health.sections.fullOn": "Bei diesem Tempo etwa am {date} voll",
 	"health.sections.readNote": "Notiz lesen",
 	"health.support.heading": "HolyArrs wird von einer Person gebaut, ganz offen.",
 	"health.support.p1": "Hi, ich bin Luis. Ich habe HolyArrs angefangen, weil ich es leid war, sechs Apps für eine Aufgabe zu betreiben. Jetzt ist es eine App, die deine Serien und Filme findet, herunterlädt, untertitelt und einsortiert, und sie ist kostenlos für alle, die sie nutzen.",

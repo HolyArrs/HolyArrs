@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} дн.",
 	"settings.health.lowSpace": "Предупреждать, когда свободно меньше (МБ)",
 	"settings.health.lowSpaceHint": "Для диска каждой папки Медиатеки",
+	"settings.health.fullDays": "Предупреждать, когда диск заполнится в течение (дней)",
+	"settings.health.fullDaysHint": "По темпу за последние 30 дней. 0 отключает",
 	"settings.health.minutes": "Проверять каждые (минут)",
 	"settings.health.guard": "Оповещать после стольких проверок подряд",
 	"settings.health.guardHint": "Одиночные сбои не вызовут оповещение",

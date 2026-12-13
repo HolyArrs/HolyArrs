@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Dodaje",
 	"settings.outsideLists.which": "Koji popis",
 	"settings.outsideLists.folder": "Mapa biblioteke",
+	"settings.outsideLists.makeRequests": "Umjesto toga stvaraj Zahtjeve",
+	"settings.outsideLists.makeRequestsHint": "Naslovi s popisa postaju Zahtjevi u tvoje ime i prate tvoje postavke odobravanja. Svaki se traži samo jednom.",
 	"settings.outsideLists.needShowFolder": "Prvo u Postavkama dodaj mapu biblioteke za serije.",
 	"settings.outsideLists.needMovieFolder": "Prvo u Postavkama dodaj mapu biblioteke za filmove.",
 	"settings.outsideLists.quality": "Kvaliteta",

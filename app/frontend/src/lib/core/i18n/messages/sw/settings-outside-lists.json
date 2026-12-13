@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Huongeza",
 	"settings.outsideLists.which": "Orodha ipi",
 	"settings.outsideLists.folder": "Folda ya Maktaba",
+	"settings.outsideLists.makeRequests": "Tuma Maombi badala yake",
+	"settings.outsideLists.makeRequestsHint": "Mada kwenye orodha zinakuwa Maombi kwa jina lako, na zinafuata mipangilio yako ya idhini. Kila moja huombwa mara moja tu.",
 	"settings.outsideLists.needShowFolder": "Ongeza folda ya Maktaba ya vipindi katika Mipangilio kwanza.",
 	"settings.outsideLists.needMovieFolder": "Ongeza folda ya Maktaba ya filamu katika Mipangilio kwanza.",
 	"settings.outsideLists.quality": "Ubora",

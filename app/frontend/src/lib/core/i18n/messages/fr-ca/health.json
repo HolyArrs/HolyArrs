@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "Rien à vérifier pour l'instant : aucune source ni aucun téléchargeur ajouté.",
 	"health.sections.of": "sur",
 	"health.sections.pctUsed": "{pct} % utilisé",
+	"health.sections.fullOn": "Plein vers le {date} à ce rythme",
 	"health.sections.readNote": "Lire le mot",
 	"health.support.heading": "HolyArrs est bâti par une seule personne, à code ouvert.",
 	"health.support.p1": "Salut, moi c'est Luis. J'ai lancé HolyArrs parce que j'étais tanné de rouler six applis pour faire une seule job. Maintenant, c'est une appli qui trouve, télécharge, sous-titre et classe tes séries et tes films, et c'est gratuit pour tous ceux qui l'utilisent.",

@@ -24,7 +24,7 @@ export interface TitleView {
 	name: string;
 	/** The details source's name; custom_name says name is the user's own title. */
 	provider_name?: string;
-	custom_name?: boolean;
+	custom_name?: boolean; search_words?: string[];
 	year?: number;
 	overview?: string;
 	original_language?: string;
@@ -176,6 +176,8 @@ export interface ShowInfo {
 	seasons: SeasonSummary[];
 	episodes: number;
 	missing: number;
+	// Aired episodes with no file, kept up to date or not.
+	gaps?: number;
 	not_out_yet: number;
 	in_library: number;
 	better_wanted: number;
@@ -551,59 +553,15 @@ export interface EventPage {
 	offset: number;
 }
 
-export interface CalendarEntry {
-	title_id: number;
-	name: string;
-	year?: number;
-	kind: 'cinema' | 'digital' | 'physical' | 'episode' | 'album';
-	date: string;
-	part_id?: number;
-	album?: string;
-	album_type?: string;
-	tracks?: number;
-	have?: number;
-	item_id?: number;
-	season?: number;
-	episode?: number;
-	episode_name?: string;
-	tmdb?: string;
-	air_day?: string;
-	timed?: boolean;
-	runtime?: number;
-	network?: string;
-	state?: string;
-	keep_up_to_date?: boolean;
-	versions?: { label: string; state: string }[];
-	poster?: string;
-	backdrop?: string;
-	still?: string;
-	genres?: string[];
-	directors?: string[];
-	cast?: string[];
-	collection?: string;
-	studio?: string;
-	cinema_date?: string;
-	home_date?: string;
-	length_min?: number;
-	nth?: number;
-	following?: boolean;
-	followers?: CalendarFollower[];
-	followers_hidden?: number;
-}
-
-export interface CalendarFollower {
-	id: number;
-	name: string;
-	avatar?: string;
-	me?: boolean;
-}
-
 export interface PickRulesView {
 	id: number;
 	name: string;
 	kinds: string[];
 	preset: boolean;
 	in_use?: number;
+	/** The Library folders new titles on these rules go to; 0 is none. */
+	movie_folder_id?: number;
+	show_folder_id?: number;
 }
 
 export interface PickRulesStep {
@@ -797,3 +755,5 @@ export interface LookupShow extends ServerOwned {
 
 // API keys, update check, hides and health checks live in types-system.ts; re-exported here so imports stay the same.
 export type { ApiKey, UpdateInfo, Hide, HealthCheck } from './types-system.ts';
+// Calendar answers live in types-calendar.ts.
+export type { CalendarEntry, CalendarFollower } from './types-calendar.ts';

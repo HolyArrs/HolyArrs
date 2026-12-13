@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "टाइटल रिक्वेस्ट करें",
 	"settings.users.permAsk4k": "4K रिक्वेस्ट करें",
-	"settings.users.permAuto": "रिक्वेस्ट बिना इंतज़ार के मंज़ूर",
+	"settings.users.permAutoMovies": "फ़िल्म रिक्वेस्ट बिना इंतज़ार के मंज़ूर",
+	"settings.users.permAutoShows": "सीरीज़ रिक्वेस्ट बिना इंतज़ार के मंज़ूर",
 	"settings.users.permApprove": "रिक्वेस्ट मंज़ूर या नामंज़ूर करें",
 	"settings.users.permLibrary": "लाइब्रेरी चलाएं",
 	"settings.users.permSettings": "सेटिंग बदलें",

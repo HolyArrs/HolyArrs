@@ -52,6 +52,9 @@ type themeSchema struct {
 		Particles []string  `json:"particles"`
 		Amount    []float64 `json:"amount"`
 		Logo      []string  `json:"logo"`
+		Size      []float64 `json:"size"`
+		Speed     []float64 `json:"speed"`
+		Tint      []string  `json:"tint"`
 	} `json:"effects"`
 	// Sections are the optional engine blocks (surface, decor, backdrop...),
 	// each described the same way: a string list is a choice, a number list
@@ -67,16 +70,19 @@ type themeSchema struct {
 
 // ThemeFile is a checked theme: data only, no CSS, code or addresses.
 type ThemeFile struct {
-	Format  int               `json:"format"`
-	ID      string            `json:"id"`
-	Name    string            `json:"name"`
-	Author  string            `json:"author"`
-	Version string            `json:"version"`
-	Light   map[string]string `json:"light,omitempty"`
-	Dark    map[string]string `json:"dark,omitempty"`
-	Type    themeType         `json:"type"`
-	Shape   themeShape        `json:"shape"`
-	Effects themeEffects      `json:"effects"`
+	Format  int    `json:"format"`
+	ID      string `json:"id"`
+	Name    string `json:"name"`
+	Author  string `json:"author"`
+	Version string `json:"version"`
+	// Description is the About text; Contact an https link or an email.
+	Description string            `json:"description,omitempty"`
+	Contact     string            `json:"contact,omitempty"`
+	Light       map[string]string `json:"light,omitempty"`
+	Dark        map[string]string `json:"dark,omitempty"`
+	Type        themeType         `json:"type"`
+	Shape       themeShape        `json:"shape"`
+	Effects     themeEffects      `json:"effects"`
 	// The optional engine blocks (schema.json "sections"). Each keeps only
 	// the keys the theme set, cleaned; the app fills the rest from the
 	// schema defaults when it paints.
@@ -122,6 +128,13 @@ type themeEffects struct {
 	// Logo is a decoration the app draws on its own mark (a Santa hat),
 	// picked from a fixed list.
 	Logo string `json:"logo"`
+	// Size and Speed scale the particles (1 is the kind's own).
+	Size  float64 `json:"size"`
+	Speed float64 `json:"speed"`
+	// Tint is the particles' colour: their own, the accent, the text colour,
+	// or custom with TintColour.
+	Tint       string `json:"tint"`
+	TintColour string `json:"tintColour,omitempty"`
 }
 
 // ThemeNudge is one value the check changed: text too faint to read, or a
@@ -180,11 +193,12 @@ func CheckTheme(b []byte) (ThemeFile, []ThemeNudge, error) {
 	}
 	ty, sh, ef := themeObj(raw["type"]), themeObj(raw["shape"]), themeObj(raw["effects"])
 	t := ThemeFile{
-		Format:  1,
-		ID:      id,
-		Name:    name,
-		Author:  themeText(raw["author"], themeRules.AuthorMax),
-		Version: themeText(raw["version"], themeRules.VersionMax),
+		Format:      1,
+		ID:          id,
+		Name:        name,
+		Author:      themeText(raw["author"], themeRules.AuthorMax),
+		Version:     themeText(raw["version"], themeRules.VersionMax),
+		Description: themeText(raw["description"], themeDescriptionMax),
 		Type: themeType{
 			Display:   themePick(ty["display"], themeRules.Type.Display),
 			UI:        themePick(ty["ui"], themeRules.Type.UI),
@@ -206,7 +220,21 @@ func CheckTheme(b []byte) (ThemeFile, []ThemeNudge, error) {
 			Particles: themePick(ef["particles"], themeRules.Effects.Particles),
 			Amount:    jsRound(themeNum(ef["amount"], themeRules.Effects.Amount)),
 			Logo:      themePick(ef["logo"], themeRules.Effects.Logo),
+			Size:      jsRound(themeNum(ef["size"], themeRules.Effects.Size)*10) / 10,
+			Speed:     jsRound(themeNum(ef["speed"], themeRules.Effects.Speed)*10) / 10,
+			Tint:      themePick(ef["tint"], themeRules.Effects.Tint),
 		},
+	}
+	if t.Effects.Tint == "custom" {
+		if s, ok := ef["tintColour"].(string); ok {
+			if c, ok := parseColour(s); ok {
+				c[3] = 1
+				t.Effects.TintColour = formatColour(c)
+			}
+		}
+	}
+	if c, _ := raw["contact"].(string); themeContactRe.MatchString(c) {
+		t.Contact = string([]rune(c)[:min(len([]rune(c)), 200)])
 	}
 	var nudged []ThemeNudge
 	if m, ok := raw["light"].(map[string]any); ok {
@@ -344,6 +372,9 @@ func themePalette(raw map[string]any, mode string, nudged *[]ThemeNudge) map[str
 	for _, k := range themeRules.Palette {
 		s, isStr := raw[k].(string)
 		c, ok := parseColour(s)
+		if _, there := raw[k]; !there && themeAutoParent[k] != "" {
+			continue
+		}
 		if !isStr || !ok {
 			c, _ = parseColour(base[k])
 			if v, there := raw[k]; there {
@@ -360,6 +391,12 @@ func themePalette(raw map[string]any, mode string, nudged *[]ThemeNudge) map[str
 	page := parsed["bg"]
 	page[3] = 1
 	parsed["bg"] = page
+	// Colours left out of the file follow their parent colour (the editor shows them as Auto).
+	for _, k := range themeAutoKeys {
+		if _, there := parsed[k]; !there {
+			parsed[k] = autoColour(k, parsed, mode)
+		}
+	}
 	// See-through surfaces (Glass) are read as they show: laid over the page colour.
 	var bgs []rgba
 	for _, k := range themeRules.ReadOn {
@@ -598,7 +635,7 @@ func loadThemeSchema() themeSchema {
 // app keeps the same order in lib/accounts/theme-file.ts (and app.html for the
 // first paint). A saved pick of an id no longer here falls back to the server
 // default.
-var builtInIDs = []string{"holyarrs", "retro", "matrix", "glass", "christmas", "ocean"}
+var builtInIDs = []string{"holyarrs"}
 
 func loadBuiltIns() []ThemeFile {
 	var out []ThemeFile
@@ -614,4 +651,66 @@ func loadBuiltIns() []ThemeFile {
 		out = append(out, t)
 	}
 	return out
+}
+
+// themeDescriptionMax is the longest About text a theme may carry.
+const themeDescriptionMax = 300
+
+var themeContactRe = regexp.MustCompile(`^(https://\S+|[^\s@]+@[^\s@]+\.[^\s@]+)$`)
+
+// themeAutoKeys are the colours that follow a parent colour unless the theme
+// sets them, worked out in this order.
+var themeAutoKeys = []string{"accent-text", "on-accent", "line-strong", "surface-3", "scrim", "inverse"}
+
+var themeAutoParent = map[string]string{"accent-text": "accent", "on-accent": "accent", "line-strong": "line", "surface-3": "surface-2", "scrim": "bg", "inverse": "text"}
+
+// autoColour works out an automatic colour from the rest of the palette, the
+// same way the web app does.
+func autoColour(key string, p map[string]rgba, mode string) rgba {
+	g := func(k string) rgba {
+		if c, ok := p[k]; ok {
+			return c
+		}
+		return rgba{0, 0, 0, 1}
+	}
+	var c rgba
+	switch key {
+	case "accent-text":
+		page := g("bg")
+		page[3] = 1
+		var bgs []rgba
+		for _, k := range themeRules.ReadOn {
+			b, ok := p[k]
+			if k == "bg" || !ok {
+				b = page
+			}
+			bgs = append(bgs, over(b, page))
+		}
+		c = nudgeColour(g("accent"), bgs, themeRules.MinContrast)
+	case "on-accent":
+		a := g("accent")
+		fill := rgba{a[0] * 0.88, a[1] * 0.88, a[2] * 0.88, 1}
+		c = rgba{255, 255, 255, 1}
+		if colourContrast(rgba{0, 0, 0, 1}, fill) > colourContrast(rgba{255, 255, 255, 1}, fill) {
+			c = rgba{0, 0, 0, 1}
+		}
+	case "line-strong":
+		l := g("line")
+		c = rgba{l[0], l[1], l[2], math.Min(1, l[3]*2)}
+	case "surface-3":
+		s2, t := g("surface-2"), g("text")
+		c = rgba{s2[0] + (t[0]-s2[0])*0.05, s2[1] + (t[1]-s2[1])*0.05, s2[2] + (t[2]-s2[2])*0.05, s2[3]}
+	case "scrim":
+		b, k, a := g("bg"), 0.15, 0.4
+		if mode == "dark" {
+			k, a = 0.25, 0.6
+		}
+		c = rgba{b[0] * k, b[1] * k, b[2] * k, a}
+	case "inverse":
+		t := g("text")
+		c = rgba{t[0], t[1], t[2], 1}
+	default:
+		c = rgba{0, 0, 0, 1}
+	}
+	return rgba{jsRound(c[0]), jsRound(c[1]), jsRound(c[2]), c[3]}
 }

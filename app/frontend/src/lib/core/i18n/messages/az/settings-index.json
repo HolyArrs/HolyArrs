@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "sağlamlıq dəyişkən",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Boş yer bundan az olanda xəbərdar et",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "boş yer az disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Disk bu müddət ərzində dolacaqsa xəbərdarlıq et",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk dolu tarix gün proqnoz",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Yeni HolyArrs versiyasını yoxla",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "yeniləmə yoxla gündəlik hər gün",
 	"settings.index.health.hs-upd.release-feed.label": "Buraxılış lenti",

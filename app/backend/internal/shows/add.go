@@ -196,9 +196,13 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 	if len(opt.MoreVersions) > 5 {
 		return 0, 0, library.ErrTooManyVersions
 	}
-	for _, mv := range opt.MoreVersions {
+	for i, mv := range opt.MoreVersions {
 		if _, err := library.CleanLabel(mv.Label); err != nil {
 			return 0, 0, err
+		}
+		if mv.LibraryFolderID == 0 {
+			mv.LibraryFolderID = library.RulesFolder(ctx, db, mv.PickRulesID, "show")
+			opt.MoreVersions[i] = mv
 		}
 		if mv.LibraryFolderID != 0 && mv.LibraryFolderID != lf.ID {
 			if _, err := library.CheckVersionFolder(ctx, db, mv.LibraryFolderID, "show", s.DownloadFolders(ctx)); err != nil {

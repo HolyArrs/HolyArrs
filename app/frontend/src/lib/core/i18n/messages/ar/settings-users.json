@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "طلب الأعمال",
 	"settings.users.permAsk4k": "طلب 4K",
-	"settings.users.permAuto": "طلبات يُوافَق عليها دون انتظار",
+	"settings.users.permAutoMovies": "طلبات الأفلام يُوافَق عليها دون انتظار",
+	"settings.users.permAutoShows": "طلبات المسلسلات يُوافَق عليها دون انتظار",
 	"settings.users.permApprove": "الموافقة على الطلبات أو استبعادها",
 	"settings.users.permLibrary": "إدارة المكتبة",
 	"settings.users.permSettings": "تغيير الإعدادات",

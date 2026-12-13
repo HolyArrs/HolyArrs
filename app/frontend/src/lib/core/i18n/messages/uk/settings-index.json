@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "справність мерехтіння",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Попереджати, коли вільного місця менше",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "вільне місце мало диск MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Попереджати, коли диск заповниться протягом",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "диск заповнений дата дні прогноз",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Перевіряти, чи є новіший HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "оновлення перевірка щодня кожні дні",
 	"settings.index.health.hs-upd.release-feed.label": "Стрічка релізів",

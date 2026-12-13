@@ -407,7 +407,7 @@
 	.sp-kind:first-child { margin-top: 2px; }
 	.sp-row { display: flex; align-items: center; min-height: 44px; border-radius: var(--r-btn); color: var(--text-muted); cursor: pointer; transition: background 160ms var(--ease-out), color 160ms var(--ease-out); }
 	.sp-row:hover { background: var(--surface-2); }
-	.sp-row.on { background: var(--surface-1); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgb(0 0 0 / 0.08); }
+	.sp-row.on { background: var(--surface-1); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 1px 3px color-mix(in srgb, var(--shade, #000) 8%, transparent); }
 	.sp-row:has(.sp-open:focus-visible) { box-shadow: var(--focus-ring); }
 	.sp-row .tick { width: 18px; height: 18px; margin: 0; }
 	.sp-tk { flex: none; display: grid; place-items: center; align-self: stretch; min-width: 32px; padding-left: 4px; cursor: pointer; }

@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} daga fresti",
 	"settings.health.lowSpace": "Vara við þegar laust pláss er undir (MB)",
 	"settings.health.lowSpaceHint": "Á hvern safnmöppudisk",
+	"settings.health.fullDays": "Vara við þegar diskur fyllist innan (daga)",
+	"settings.health.fullDaysHint": "Miðað við hraða síðustu 30 daga. 0 slekkur",
 	"settings.health.minutes": "Athuga á (mínútna fresti)",
 	"settings.health.guard": "Tilkynna eftir þetta margar keyrslur í röð",
 	"settings.health.guardHint": "Kemur í veg fyrir tilkynningar vegna stakra truflana",

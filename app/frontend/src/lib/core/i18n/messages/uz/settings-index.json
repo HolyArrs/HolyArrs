@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "holat beqaror",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Bo‘sh joy shundan kam bo‘lsa ogohlantirish",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "bo‘sh joy kam disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Disk shu muddatda to‘ladigan bo‘lsa ogohlantirish",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk to‘la sana kun bashorat",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Yangiroq HolyArrs borligini tekshirish",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "yangilanish tekshirish har kuni kunlar",
 	"settings.index.health.hs-upd.release-feed.label": "Relizlar lentasi",

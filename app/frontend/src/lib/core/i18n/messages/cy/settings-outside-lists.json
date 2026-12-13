@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Yn ychwanegu",
 	"settings.outsideLists.which": "Pa restr",
 	"settings.outsideLists.folder": "Ffolder Llyfrgell",
+	"settings.outsideLists.makeRequests": "Gwneud Ceisiadau yn lle hynny",
+	"settings.outsideLists.makeRequestsHint": "Mae teitlau ar y rhestr yn troi'n Geisiadau yn eich enw chi, ac yn dilyn eich gosodiadau cymeradwyo. Gofynnir am bob un unwaith yn unig.",
 	"settings.outsideLists.needShowFolder": "Ychwanegwch ffolder Llyfrgell sioeau yn y Gosodiadau yn gyntaf.",
 	"settings.outsideLists.needMovieFolder": "Ychwanegwch ffolder Llyfrgell ffilmiau yn y Gosodiadau yn gyntaf.",
 	"settings.outsideLists.quality": "Ansawdd",

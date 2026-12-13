@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Добавляет",
 	"settings.outsideLists.which": "Какой список",
 	"settings.outsideLists.folder": "Папка Медиатеки",
+	"settings.outsideLists.makeRequests": "Создавать Запросы вместо этого",
+	"settings.outsideLists.makeRequestsHint": "Тайтлы из списка становятся Запросами от вашего имени и следуют вашим настройкам одобрения. Каждый запрашивается только один раз.",
 	"settings.outsideLists.needShowFolder": "Сначала добавьте в настройках папку Медиатеки для сериалов.",
 	"settings.outsideLists.needMovieFolder": "Сначала добавьте в настройках папку Медиатеки для фильмов.",
 	"settings.outsideLists.quality": "Качество",

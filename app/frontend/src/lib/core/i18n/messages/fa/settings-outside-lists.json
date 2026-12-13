@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "اضافه می‌کند",
 	"settings.outsideLists.which": "کدام فهرست",
 	"settings.outsideLists.folder": "پوشه کتابخانه",
+	"settings.outsideLists.makeRequests": "به‌جای آن درخواست بساز",
+	"settings.outsideLists.makeRequestsHint": "عنوان‌های فهرست به نام تو درخواست می‌شوند و از تنظیمات تأیید تو پیروی می‌کنند. هر کدام فقط یک بار درخواست می‌شود.",
 	"settings.outsideLists.needShowFolder": "اول در تنظیمات یک پوشه کتابخانه برای سریال اضافه کن.",
 	"settings.outsideLists.needMovieFolder": "اول در تنظیمات یک پوشه کتابخانه برای فیلم اضافه کن.",
 	"settings.outsideLists.quality": "کیفیت",

@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ورځې",
 	"settings.health.lowSpace": "خبرداری کله چې وړیا ځای له (MB) کم وي",
 	"settings.health.lowSpaceHint": "د هر کتابتون فولډر ډیسک",
+	"settings.health.fullDays": "کله چې ډیسک په دې موده کې ډکېږي خبرداری ورکړه (ورځې)",
+	"settings.health.fullDaysHint": "د تېرو 30 ورځو په سرعت. 0 یې بندوي",
 	"settings.health.minutes": "هر (دقیقو) کې وګورئ",
 	"settings.health.guard": "له دومره پرله پسې چلېدو وروسته خبرتیا",
 	"settings.health.guardHint": "یو ځلي ټکانونه له خبرتیا منع کوي",

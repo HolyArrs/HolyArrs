@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "যোগ করে",
 	"settings.outsideLists.which": "কোন তালিকা",
 	"settings.outsideLists.folder": "লাইব্রেরি ফোল্ডার",
+	"settings.outsideLists.makeRequests": "এর বদলে রিকোয়েস্ট করুন",
+	"settings.outsideLists.makeRequestsHint": "তালিকার টাইটেলগুলো আপনার নামে রিকোয়েস্ট হবে এবং আপনার অনুমোদন সেটিংস মেনে চলবে। প্রতিটি একবারই চাওয়া হয়।",
 	"settings.outsideLists.needShowFolder": "আগে সেটিংসে শোয়ের একটি লাইব্রেরি ফোল্ডার যোগ করুন।",
 	"settings.outsideLists.needMovieFolder": "আগে সেটিংসে সিনেমার একটি লাইব্রেরি ফোল্ডার যোগ করুন।",
 	"settings.outsideLists.quality": "কোয়ালিটি",

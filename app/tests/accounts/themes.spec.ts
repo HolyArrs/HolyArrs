@@ -1,8 +1,10 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
+import { readFileSync } from 'node:fs';
 import { owner, signIn } from '../helpers/helpers.ts';
 
 // Themes: the owner picks one on Appearance, it shows before the app code runs on a reload (no flash),
-// follows the account to a new browser, and only the owner and admins see the server part.
+// follows the account to a new browser, and only the owner and admins see the server part. Only HolyArrs is built in: Matrix and
+// Retro are theme packs from the theme list, installed here from local copies so the run never reaches themes.holyarrs.com.
 test.describe.configure({ mode: 'serial' });
 
 let own: Page;
@@ -16,23 +18,29 @@ async function fresh(browser: Browser): Promise<Page> {
 test.beforeAll(async ({ browser }) => {
 	own = await fresh(browser);
 	await signIn(own, owner());
+	const { csrf } = (await (await own.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	for (const id of ['matrix', 'retro']) {
+		const res = await own.request.post('/api/v1/theme-packs/import?unsigned=1', { headers: { 'X-CSRF-Token': csrf }, multipart: { file: { name: `${id}-1.0.0.theme`, mimeType: 'application/zip', buffer: readFileSync(new URL(`../fakes/themes/${id}-1.0.0.theme`, import.meta.url)) } } });
+		expect(res.ok(), await res.text()).toBe(true);
+	}
 });
+
+const installed = (p: Page) => p.getByRole('radiogroup', { name: 'Installed' });
 test.afterAll(async () => {
 	await own.context().close();
 	await member?.context().close();
 });
 
-test('the owner picks Neon: the page changes at once, Undo is offered, and the account keeps it', async () => {
+test('the owner picks Matrix: the page changes at once, Undo is offered, and the account keeps it', async () => {
 	await own.goto('/settings/appearance');
-	const cards = own.getByRole('radiogroup', { name: 'Built in' });
-	await expect(cards.getByRole('radio', { name: /HolyArrs/ })).toHaveAttribute('aria-checked', 'true');
+	await expect(own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ })).toHaveAttribute('aria-checked', 'true');
+	const cards = installed(own);
 	const saved = own.waitForRequest((r) => r.url().endsWith('/api/v1/my/theme') && r.method() === 'PUT');
-	await cards.getByRole('radio', { name: /Neon/ }).click();
-	expect((await saved).postDataJSON()).toMatchObject({ id: 'neon' });
+	await cards.getByRole('radio', { name: /Matrix/ }).click();
+	expect((await saved).postDataJSON()).toMatchObject({ id: 'matrix' });
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
-	await expect(own.locator('html')).toHaveAttribute('data-pattern', 'grid');
-	await expect(own.getByText('Theme changed to Neon')).toBeVisible();
-	await expect(cards.getByRole('radio', { name: /Neon/ })).toHaveAttribute('aria-checked', 'true');
+	await expect(own.getByText('Theme changed to Matrix')).toBeVisible();
+	await expect(cards.getByRole('radio', { name: /Matrix/ })).toHaveAttribute('aria-checked', 'true');
 	const meta = await own.locator('meta[name=theme-color]').getAttribute('content');
 	expect(meta).toBe(await own.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()));
 });
@@ -48,18 +56,16 @@ test('a reload paints the theme before any app code runs', async () => {
 	await own.reload();
 });
 
-test('Retro has Anton titles and hard shadows; HolyArrs puts every value back', async () => {
+test('Retro has serif titles and hard shadows; HolyArrs puts every value back', async () => {
 	await own.goto('/settings/appearance');
-	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Retro/ }).click();
+	await installed(own).getByRole('radio', { name: /Retro/ }).click();
 	await expect(own.locator('html')).toHaveAttribute('data-shadow', 'hard');
 	await expect(own.locator('html')).toHaveAttribute('data-theme', 'light');
-	// Anton is for page titles only (the Home greeting); card values and buttons keep the app font.
+	// The serif is for page titles only (the Home greeting); card values and buttons keep the app font.
 	await own.goto('/');
-	expect(await own.locator('h1').first().evaluate((h) => getComputedStyle(h).fontFamily)).toContain('Anton');
-	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).fontFamily)).not.toContain('Anton');
-	// Retro's uppercase is for page titles only (the greeting is Home's visible title); Retro's square corners reach the Home cards.
-	expect(await own.getByTestId('home-greeting').evaluate((g) => getComputedStyle(g).textTransform)).toBe('uppercase');
-	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).textTransform)).toBe('none');
+	expect(await own.locator('h1').first().evaluate((h) => getComputedStyle(h).fontFamily)).toContain('Georgia');
+	expect(await own.getByRole('button').first().evaluate((b) => getComputedStyle(b).fontFamily)).not.toContain('Georgia');
+	// Retro's square corners reach the Home cards.
 	const card = own.locator('[data-testid=home-welcome], .tile').first();
 	if (await card.count()) expect(await card.evaluate((c) => getComputedStyle(c).borderTopLeftRadius)).not.toBe('20px');
 	await own.goto('/settings/appearance');
@@ -70,19 +76,19 @@ test('Retro has Anton titles and hard shadows; HolyArrs puts every value back', 
 
 test('the theme follows the account to another browser', async ({ browser }) => {
 	await own.goto('/settings/appearance');
-	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Holiday/ }).click();
+	await installed(own).getByRole('radio', { name: /Matrix/ }).click();
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
 	const other = await fresh(browser);
 	await signIn(other, owner());
 	await expect(other.locator('html')).toHaveAttribute('data-glow', '');
-	expect(await other.evaluate(() => JSON.parse(localStorage.getItem('holyarrs-theme-v2') || '{}').id)).toBe('holiday');
+	expect(await other.evaluate(() => JSON.parse(localStorage.getItem('holyarrs-theme-v2') || '{}').id)).toBe('matrix');
 	await other.context().close();
 });
 
 test('the profile menu offers the last themes and a link to all of them', async () => {
 	await own.goto('/');
 	await own.getByRole('button', { name: /account and appearance/ }).click();
-	await expect(own.getByRole('menuitemcheckbox', { name: 'Holiday' }).or(own.getByRole('menuitemradio', { name: 'Holiday' })).or(own.getByRole('menuitem', { name: 'Holiday' }))).toBeVisible();
+	await expect(own.getByRole('menuitemcheckbox', { name: 'Matrix' }).or(own.getByRole('menuitemradio', { name: 'Matrix' })).or(own.getByRole('menuitem', { name: 'Matrix' }))).toBeVisible();
 	await own.getByRole('menuitem', { name: 'All themes…' }).click();
 	await expect(own).toHaveURL(/\/settings\/appearance#theme$/);
 });
@@ -108,7 +114,7 @@ test('owners see the server part; a member does not', async ({ browser }) => {
 	await expect(member.getByTestId('theme-picker')).toBeVisible();
 	await expect(member.getByTestId('theme-admin')).toHaveCount(0);
 	// A member's own pick never changes the owner's.
-	await member.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Paper/ }).click();
+	await installed(member).getByRole('radio', { name: /Retro/ }).click();
 	await expect(member.locator('html')).toHaveAttribute('data-theme', 'light');
 	await own.goto('/settings/appearance');
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
@@ -117,30 +123,31 @@ test('owners see the server part; a member does not', async ({ browser }) => {
 	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
 });
 
-test('Import refuses a hostile file and Share gives a code that imports back', async () => {
+test('Import takes a hostile .holytheme file safely and Share downloads a .holytheme file', async () => {
 	await own.goto('/settings/appearance');
 	await own.getByTestId('theme-import').click();
-	await own.getByTestId('theme-import-text').fill('{"id":"x","name":"<script>","light":{"bg":"url(https://example.com)"},"css":"body{display:none}"}');
-	await own.getByTestId('theme-import-go').click();
-	await expect(own.getByTestId('theme-import-nudges')).toBeVisible();
+	await own.getByTestId('themes-import-file').setInputFiles({ name: 'x.holytheme', mimeType: 'application/json', buffer: Buffer.from('{"id":"x","name":"<script>","light":{"bg":"url(https://example.com)"},"css":"body{display:none}"}') });
+	await own.getByTestId('themes-import-go').click();
+	await expect(own.getByTestId('themes-add-sheet')).toBeHidden();
 	await expect(own.locator('html')).not.toHaveAttribute('style', /url\(/);
-	await own.keyboard.press('Escape');
 	await own.getByTestId('theme-share').click();
-	await expect(own.getByTestId('theme-share-code')).toHaveValue(/^ha-theme:[A-Za-z0-9_-]+$/);
+	await expect(own.getByTestId('theme-share-download')).toBeVisible();
+	const [file] = await Promise.all([own.waitForEvent('download'), own.getByTestId('theme-share-download').click()]);
+	expect(file.suggestedFilename()).toMatch(/\.holytheme$/);
 });
 
-test('Add-ons › Themes lists the same themes, picks one, and the old Plugins address forwards', async () => {
+test('Add-ons › Themes lists the themes, applies one, and the old Plugins address forwards', async () => {
 	await own.goto('/plugins');
 	await expect(own).toHaveURL(/\/add-ons$/);
 	await own.getByTestId('addons-tabs').getByRole('link', { name: 'Themes' }).click();
 	await expect(own).toHaveURL(/\/add-ons\/themes$/);
 	await expect(own.getByTestId('addons-tabs').getByRole('link', { name: 'Themes' })).toHaveAttribute('aria-current', 'page');
-	await expect(own.getByTestId('theme-ai')).toBeVisible();
-	await expect(own.getByTestId('theme-import')).toBeVisible();
-	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Neon/ }).click();
+	await own.getByRole('button', { name: 'Apply Matrix' }).click();
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
 	await own.goto('/settings/appearance');
-	await expect(own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /Neon/ })).toHaveAttribute('aria-checked', 'true');
+	await expect(own.getByTestId('theme-ai')).toBeVisible();
+	await expect(own.getByTestId('theme-import')).toBeVisible();
+	await expect(installed(own).getByRole('radio', { name: /Matrix/ })).toHaveAttribute('aria-checked', 'true');
 	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
 	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
 });
@@ -152,7 +159,7 @@ test('a plugin\'s themes show under From plugins with its name', async () => {
 		const res = await r.fetch();
 		await r.fulfill({ response: res, json: { ...(await res.json()), plugins: [{ plugin: 'sun-pack', plugin_name: 'Sun pack', theme: sunset }] } });
 	});
-	await own.goto('/add-ons/themes');
+	await own.goto('/settings/appearance');
 	const group = own.getByRole('radiogroup', { name: 'From plugins' });
 	await expect(group.getByRole('radio', { name: /Sunset/ })).toContainText('From Sun pack');
 	await own.unroute('**/api/v1/my/themes');

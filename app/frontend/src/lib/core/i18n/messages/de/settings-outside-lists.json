@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Fügt hinzu",
 	"settings.outsideLists.which": "Welche Liste",
 	"settings.outsideLists.folder": "Bibliotheksordner",
+	"settings.outsideLists.makeRequests": "Stattdessen Anfragen stellen",
+	"settings.outsideLists.makeRequestsHint": "Titel auf der Liste werden zu Anfragen in deinem Namen und folgen deinen Freigabe-Einstellungen. Jeder wird nur einmal angefragt.",
 	"settings.outsideLists.needShowFolder": "Füg zuerst in den Einstellungen einen Bibliotheksordner für Serien hinzu.",
 	"settings.outsideLists.needMovieFolder": "Füg zuerst in den Einstellungen einen Bibliotheksordner für Filme hinzu.",
 	"settings.outsideLists.quality": "Qualität",

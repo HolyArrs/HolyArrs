@@ -69,7 +69,8 @@
 					...settings,
 					every_minutes: Number(settings.every_minutes),
 					flap_guard: Number(settings.flap_guard),
-					low_space_mb: Number(settings.low_space_mb)
+					low_space_mb: Number(settings.low_space_mb),
+					full_warn_days: Number(settings.full_warn_days)
 				})
 			);
 			update = await api.get<UpdateInfo>('/app/update');
@@ -175,6 +176,9 @@
 				</Field>
 				<Field id="hs-low" label={t('settings.health.lowSpace')} hint={t('settings.health.lowSpaceHint')}>
 					<input id="hs-low" class="input" type="number" min="0" bind:value={settings.low_space_mb} />
+				</Field>
+				<Field id="hs-full" label={t('settings.health.fullDays')} hint={t('settings.health.fullDaysHint')}>
+					<input id="hs-full" class="input" type="number" min="0" max="365" bind:value={settings.full_warn_days} />
 				</Field>
 				{#if settingsError}<p class="form-error" role="alert">{settingsError}</p>{/if}
 				{#snippet advanced()}

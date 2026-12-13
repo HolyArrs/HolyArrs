@@ -117,5 +117,14 @@
 	"sources.groups.add": "Hozzáadás",
 	"sources.groups.download": "Letöltés",
 	"sources.groups.sent": "Elküldve",
-	"sources.groups.sentTo": "Elküldve ide: {name}"
+	"sources.groups.sentTo": "Elküldve ide: {name}",
+	"sources.suggest.title": "Javasolt oldalak",
+	"sources.suggest.hint": "Nem kell fiók. A hozzáadáshoz nyomj rá egyre.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "A Forrást nem sikerült hozzáadni",
+	"sources.suggest.all": "Mind",
+	"sources.suggest.more": "További beépített oldalak ({n})",
+	"sources.suggest.filter": "Oldalak ehhez:",
+	"sources.suggest.account": "A saját fiókod kell hozzá",
+	"sources.suggest.noneHere": "Ehhez nincs több oldal."
 }

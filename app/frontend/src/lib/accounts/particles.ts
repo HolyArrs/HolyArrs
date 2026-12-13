@@ -5,12 +5,10 @@
 // What makes it read as rich without costing much: three depth layers (far = small, slow, dim; near = big, fast, bright), pre-drawn
 // glow sprites blitted with drawImage instead of building paths, a shared wind, and short trails. Frame budget ~2 ms desktop, ~4 ms phone.
 
-import { drawRain, spawnRain, stepRain } from './particles-citynight.ts';
 import { aquariumPlan, drawAquarium, spawnAquarium, stepAquarium, type FishArt } from './particles-aquarium.ts';
 
 export type Kind =
-	| 'snow' | 'rain' | 'stars' | 'fireflies' | 'embers' | 'petals' | 'leaves' | 'bubbles' | 'code' | 'confetti' | 'aurora' | 'scanlines'
-	| 'neon' | 'orbs' | 'aquarium' | 'pixels';
+	'snow' | 'rain' | 'stars' | 'fireflies' | 'leaves' | 'code' | 'orbs' | 'aquarium';
 
 export interface Particle {
 	x: number;
@@ -66,6 +64,8 @@ export interface DrawOpts {
 	env?: Env;
 	/** Amount as a factor (0..2). */
 	a?: number;
+	/** Size factor (1 = the kind's own); the code's glyphs grow with it. */
+	size?: number;
 	/** The tank's fish pictures (loaded by ThemeParticles while the tank shows), and the canvas pixel ratio they are cached at. */
 	fish?: FishArt | null;
 	dpr?: number;
@@ -75,31 +75,23 @@ export interface DrawOpts {
 export const COLOURS: Record<Kind, string[]> = {
 	snow: ['info', 'text-muted'],
 	rain: ['info', 'text-muted'],
-	stars: ['text', 'accent', 'info'],
-	fireflies: ['wait', 'ok'],
-	embers: ['accent', 'wait', 'fail'],
-	petals: ['accent', 'accent-text'],
-	leaves: ['wait', 'accent', 'fail', 'ok'],
-	bubbles: ['info', 'ok'],
+	stars: ['text'],
+	// Literal hex values are the kind's own palette (no theme variable); the Colour tint still replaces them.
+	fireflies: ['#e9f66b', '#c9f26a', '#f4e06a'],
+	leaves: ['#d9622b', '#b8321f', '#e0a526', '#8a5a2b'],
 	code: ['accent', 'ok', 'text'],
-	confetti: ['accent', 'info', 'ok', 'wait', 'fail'],
-	aurora: ['ok', 'info', 'accent'],
-	scanlines: ['text', 'accent', 'info'],
-	neon: ['info', 'accent', 'text'],
 	orbs: ['accent', 'info', 'ok'],
-	aquarium: ['accent', 'wait', 'fail', 'info', 'ok', 'text', 'bg'],
-	pixels: ['text', 'accent', 'info']
+	aquarium: ['accent', 'wait', 'fail', 'info', 'ok', 'text', 'bg']
 };
 
-/** Kinds whose near layer also draws on the front canvas, over the page (sparse and half see-through, like the snow). */
-/** A kind's own drawing parameters, used when the theme sets none (theme particles block): neon rain is tuned to its own speed
- *  (faster near streaks read as stepping dashes) and is drawn bright in both modes. */
-export const KIND_PARAMS: Partial<Record<Kind, { drawMode?: 'auto' | 'dark'; pace?: number }>> = { neon: { drawMode: 'dark', pace: 1 } };
+/** A kind's own drawing parameters, used when the theme sets none (theme particles block). */
+export const KIND_PARAMS: Partial<Record<Kind, { drawMode?: 'auto' | 'dark'; pace?: number }>> = {};
 
-export const FRONT = new Set<Kind>(['rain', 'embers', 'petals', 'leaves', 'confetti', 'fireflies', 'bubbles', 'neon', 'aquarium', 'snow']);
+/** Kinds whose near layer also draws on the front canvas, over the page (sparse and half see-through, like the snow). */
+export const FRONT = new Set<Kind>(['rain', 'leaves', 'fireflies', 'aquarium', 'snow']);
 
 // Count at amount 50 on a 1920×1080 screen; a phone gets at least a quarter of it, so small screens are not bare.
-const BASE: Record<Kind, number> = { snow: 220, rain: 260, stars: 260, fireflies: 45, embers: 140, petals: 60, leaves: 45, bubbles: 70, code: 0, confetti: 120, aurora: 4, scanlines: 0, neon: 300, orbs: 0, aquarium: 0, pixels: 140 };
+const BASE: Record<Kind, number> = { snow: 220, rain: 260, stars: 260, fireflies: 45, leaves: 45, code: 0, orbs: 0, aquarium: 0 };
 const REF = 1920 * 1080;
 /** Never more than this many particles, whatever the screen and amount. */
 export const HARD_CAP = 400;
@@ -152,9 +144,8 @@ export function capsFor(d: DeviceInfo): Caps {
 export function budget(kind: Kind, w: number, h: number, a = 1, cap = HARD_CAP): number {
 	if (a <= 0 || w <= 0 || h <= 0) return 0;
 	const max = Math.min(cap, HARD_CAP);
-	if (kind === 'code') return Math.min(max, Math.round(Math.ceil(w / CODE_COL) * (0.4 + a)));
+	if (kind === 'code') return Math.min(max, Math.max(4, Math.round(Math.ceil(w / CODE_COL) * (0.15 + 0.6 * a))));
 	if (kind === 'aquarium') return Math.min(max, aquariumPlan(w, h, a).total);
-	if (kind === 'aurora') return Math.min(max, BASE.aurora);
 	const area = Math.max(0.25, Math.min(2.5, (w * h) / REF));
 	return Math.min(max, Math.max(BASE[kind] ? 6 : 0, Math.round(BASE[kind] * area * a)));
 }
@@ -165,40 +156,34 @@ export function layerOf(i: number): number {
 	return u < LAYER[0].share ? 0 : u < LAYER[0].share + LAYER[1].share ? 1 : 2;
 }
 
-/** A new particle; `fresh` places it anywhere on screen (first frame), otherwise just off the edge it enters from. */
-export function spawn(kind: Kind, w: number, h: number, rnd: () => number, fresh: boolean, i = 0, a = 1): Particle {
+/** A new particle; `fresh` places it anywhere on screen (first frame), otherwise just off the edge it enters from.
+ *  `a` is the amount (only the tank lays out by it); `size` scales every particle. */
+export function spawn(kind: Kind, w: number, h: number, rnd: () => number, fresh: boolean, i = 0, a = 1, size = 1): Particle {
+	const q = spawnBase(kind, w, h, rnd, fresh, i, a, size);
+	// Fish are pictures: the gentler scale keeps them readable fish at the smallest size.
+	if (kind !== 'code') q.r *= kind === 'aquarium' ? 0.6 + 0.4 * size : size;
+	return q;
+}
+
+function spawnBase(kind: Kind, w: number, h: number, rnd: () => number, fresh: boolean, i: number, a: number, size: number): Particle {
 	const z = layerOf(i);
 	const L = LAYER[z];
-	const sp = L.v * (0.85 + 0.15 * a);
+	const sp = L.v;
 	const p: Particle = { x: rnd() * w, y: rnd() * h, vx: 0, vy: 0, r: 1, ph: rnd() * Math.PI * 2, rot: rnd() * Math.PI * 2, vr: 0, c: Math.floor(rnd() * COLOURS[kind].length), z };
 	const top = fresh ? p.y : -10 - rnd() * 40;
-	const bottom = fresh ? p.y : h + 10 + rnd() * 40;
 	switch (kind) {
 		case 'snow':
 			return { ...p, y: top, r: (1.6 + rnd() * 1.6) * L.s, vy: (40 + rnd() * 30) * sp, vx: -6 + rnd() * 12 };
 		case 'rain':
 			return { ...p, y: fresh ? p.y : -30 - rnd() * 60, r: (12 + rnd() * 16) * (0.7 + 0.3 * L.s), vy: (600 + rnd() * 500) * sp, vx: 0 };
 		case 'stars':
-			return { ...p, r: (0.6 + rnd() * 1.1) * L.s, vx: -(2 + rnd() * 6) * L.v, vr: 0.6 + rnd() * 1.8, x: fresh ? p.x : w + 4 };
-		case 'pixels':
-			return { ...p, r: z === 2 ? 3 : z === 1 ? 2 : 1, vx: -(3 + rnd() * 5) * L.v, vr: 2 + rnd() * 3, x: fresh ? p.x : w + 4 };
+			return { ...p, r: (0.8 + rnd() * 1.1) * (0.6 + 0.4 * L.s), vx: -(2 + rnd() * 6) * L.v, vr: 0.4 + rnd(), x: fresh ? p.x : w + 4 };
 		case 'fireflies':
-			return { ...p, r: (1.6 + rnd() * 1.4) * (0.7 + 0.3 * L.s), vx: -10 + rnd() * 20, vy: -8 + rnd() * 16, vr: 0.8 + rnd() * 1.4 };
-		case 'embers':
-			return { ...p, y: bottom, r: (1.2 + rnd() * 1.6) * (0.7 + 0.3 * L.s), vy: -(30 + rnd() * 80) * sp, vx: -8 + rnd() * 16, vr: 3 + rnd() * 6, tx: [], ty: [] };
-		case 'petals':
+			return { ...p, r: (2.2 + rnd() * 1.4) * (0.7 + 0.3 * L.s), vx: 8 + rnd() * 8, vr: 0.5 + rnd() * 0.7 };
 		case 'leaves':
-			return { ...p, y: top, r: (4 + rnd() * 3) * (0.7 + 0.3 * L.s), vy: (30 + rnd() * 40) * sp, vx: (kind === 'petals' ? 10 : -12) + rnd() * 20, vr: -1.5 + rnd() * 3 };
-		case 'bubbles':
-			return { ...p, y: bottom, r: (3 + rnd() * 6) * (0.7 + 0.3 * L.s), vy: -(20 + rnd() * 30) * sp, vx: 0 };
+			return { ...p, y: top, r: (10 + rnd() * 8) * (0.7 + 0.3 * L.s), vy: (30 + rnd() * 40) * sp, vx: -12 + rnd() * 20, vr: -1.2 + rnd() * 2.4 };
 		case 'code':
-			return codeDrop(p, w, h, rnd, fresh, i, a);
-		case 'confetti':
-			return { ...p, y: top, r: (3 + rnd() * 3) * (0.7 + 0.3 * L.s), vy: (40 + rnd() * 50) * sp, vx: -20 + rnd() * 40, vr: -4 + rnd() * 8 };
-		case 'aurora':
-			return { ...p, z: 1, y: h * (0.1 + i * 0.09), r: h * (0.08 + rnd() * 0.07), vr: 0.06 + rnd() * 0.08, c: i % COLOURS.aurora.length };
-		case 'neon':
-			return spawnRain(p, w, h, rnd, fresh, i);
+			return codeDrop(p, w, h, rnd, fresh, i, CODE_COL * size);
 		case 'aquarium':
 			return spawnAquarium(p, w, h, rnd, fresh, i, a);
 		default:
@@ -206,17 +191,18 @@ export function spawn(kind: Kind, w: number, h: number, rnd: () => number, fresh
 	}
 }
 
-function codeDrop(p: Particle, w: number, h: number, rnd: () => number, fresh: boolean, i: number, a: number): Particle {
-	const cols = Math.max(1, Math.ceil(w / CODE_COL));
-	const col = i < cols ? i : Math.floor(rnd() * cols);
+function codeDrop(p: Particle, w: number, h: number, rnd: () => number, fresh: boolean, i: number, cw: number): Particle {
+	const cols = Math.max(1, Math.ceil(w / cw));
+	// Columns spread by the golden ratio, so any number of drops covers the full width evenly (never just the left part).
+	const col = Math.floor(((i * 0.6180339887 + rnd() / cols) % 1) * cols);
 	const y = fresh ? rnd() * h : -rnd() * h * 0.6;
-	// s is the last cell drawn; a fresh drop draws from where it is.
-	return { ...p, z: 1, x: col * CODE_COL + CODE_COL / 2, y, vy: (90 + rnd() * 170) * (0.85 + 0.15 * a), r: CODE_COL, s: Math.floor(y / CODE_COL) - 1 };
+	// s is the last cell drawn; a fresh drop draws from where it is. r is the cell size.
+	return { ...p, z: 1, x: col * cw + cw / 2, y, vy: (90 + rnd() * 170) * (cw / CODE_COL), r: cw, s: Math.floor(y / cw) - 1 };
 }
 
 /** A fresh wind state. */
 export function newEnv(): Env {
-	return { wind: 0, windTo: 0, windAt: 0, shoot: null, shootAt: 3 };
+	return { wind: 0, windTo: 0, windAt: 0, shoot: null, shootAt: 8 };
 }
 
 /** Eases the shared wind toward a new random target every 4-8 s (τ about 1.5 s), and runs the odd shooting star. */
@@ -235,7 +221,7 @@ export function stepEnv(env: Env, kind: Kind, dt: number, t: number, w: number, 
 	} else if (t >= env.shootAt) {
 		const sp = 700 + rnd() * 400;
 		env.shoot = { x: w * (0.2 + rnd() * 0.7), y: h * rnd() * 0.35, vx: -sp * 0.8, vy: sp * 0.45, life: 0.9 };
-		env.shootAt = t + 6 + rnd() * 4;
+		env.shootAt = t + 14 + rnd() * 16;
 	}
 }
 
@@ -253,47 +239,25 @@ export function step(kind: Kind, p: Particle, dt: number, t: number, w: number, 
 			p.y += p.vy * dt;
 			break;
 		case 'stars':
-		case 'pixels':
 			p.x += p.vx * dt;
 			return p.x > -6;
 		case 'fireflies':
-			p.vx += (rnd() - 0.5) * 30 * dt;
-			p.vy += (rnd() - 0.5) * 30 * dt;
-			p.vx = Math.max(-18, Math.min(18, p.vx));
-			p.vy = Math.max(-14, Math.min(14, p.vy));
-			p.x = (((p.x + p.vx * dt) % w) + w) % w;
-			p.y = (((p.y + p.vy * dt) % h) + h) % h;
+			// A slowly bending heading (rot) at the firefly's own speed (vx): a lazy meander, never jitter.
+			p.rot += Math.sin(t * 0.7 + p.ph * 3) * 0.9 * dt;
+			p.x = (((p.x + Math.cos(p.rot) * p.vx * dt) % w) + w) % w;
+			p.y = (((p.y + Math.sin(p.rot) * p.vx * 0.7 * dt) % h) + h) % h;
 			return true;
-		case 'embers':
-			if (p.tx && p.ty && Math.floor(t * 25) !== Math.floor((t - dt) * 25)) {
-				p.tx.unshift(p.x);
-				p.ty.unshift(p.y);
-				if (p.tx.length > 4) (p.tx.length = 4), (p.ty.length = 4);
-			}
-			p.x += (p.vx + gust + Math.sin(t * 1.4 + p.ph) * 12) * dt;
-			p.y += p.vy * dt;
-			return p.y > -20 && p.x > -60 && p.x < w + 60;
-		case 'neon':
-			return stepRain(p, dt, t, w, h, rnd, gust);
-		case 'bubbles':
-			p.x += (p.vx + Math.sin(t * 1.4 + p.ph) * 10) * dt;
-			p.y += p.vy * dt;
-			return p.y > -p.r - 20;
-		case 'petals':
 		case 'leaves':
-		case 'confetti':
-			p.x += (p.vx + gust + Math.sin(t + p.ph) * 18) * dt;
+			p.x += (p.vx + gust + Math.sin(t * 1.1 + p.ph) * 28) * dt;
 			p.y += p.vy * dt;
-			p.rot += p.vr * dt;
+			p.rot += (p.vr + Math.sin(t * 0.9 + p.ph) * 0.6) * dt;
 			break;
 		case 'code':
 			p.y += p.vy * dt;
 			// The trail on the canvas fades on its own, so a drop starts over once its head is just past the bottom.
-			return p.y < h + CODE_COL;
+			return p.y < h + p.r;
 		case 'aquarium':
 			return stepAquarium(p, dt, t, w, h, rnd);
-		case 'aurora':
-		case 'scanlines':
 		case 'orbs':
 			return true;
 		default:
@@ -317,6 +281,28 @@ export function makeSprite(colour: string, size = 32): CanvasImageSource | null 
 	x.fillStyle = g;
 	x.fillRect(0, 0, size, size);
 	return c;
+}
+
+/** A leaf outline around 0,0 at radius r, straight onto the context (no objects per frame): 0 pointed, 1 maple, 2 oak. */
+function leafPath(ctx: CanvasRenderingContext2D, shape: number, r: number) {
+	ctx.beginPath();
+	if (shape === 0) {
+		ctx.moveTo(0, -r);
+		ctx.quadraticCurveTo(r * 0.75, -r * 0.1, 0, r);
+		ctx.quadraticCurveTo(-r * 0.75, -r * 0.1, 0, -r);
+		return;
+	}
+	const n = shape === 1 ? 10 : 14;
+	for (let i = 0; i <= n; i++) {
+		const a = (i / n) * Math.PI * 2 - Math.PI / 2;
+		// Maple: sharp lobes alternating long and short. Oak: a long, gently waved outline.
+		const k = shape === 1 ? (i % 2 ? 0.45 : 1) : (0.78 + 0.22 * Math.cos(i * Math.PI)) ;
+		const x = Math.cos(a) * r * k * (shape === 2 ? 0.62 : 1);
+		const y = Math.sin(a) * r * k;
+		if (i === 0) ctx.moveTo(x, y);
+		else ctx.lineTo(x, y);
+	}
+	ctx.closePath();
 }
 
 /** Draws every particle; `dark` tells the theme mode, since light pages want a little more ink. */
@@ -351,32 +337,37 @@ export function draw(ctx: CanvasRenderingContext2D, kind: Kind, ps: Particle[], 
 				ctx.fill();
 			}
 			break;
-		case 'stars':
-		case 'pixels': {
+		case 'stars': {
 			ctx.globalCompositeOperation = add;
+			const glintC = colours[colours.length - 1];
 			for (const p of ps) {
-				const tw = 0.5 + 0.5 * Math.sin(t * p.vr + p.ph);
-				ctx.fillStyle = col(p);
-				if (kind === 'pixels') {
-					// Pixel-snapped squares that twinkle in four hard steps; the near ones are little plus signs.
-					ctx.globalAlpha = (0.25 + 0.25 * Math.round(tw * 3)) * ink;
-					const x = Math.round(p.x), y = Math.round(p.y), s = p.r;
-					if (s === 3) {
-						ctx.fillRect(x - 1, y - 3, 2, 6);
-						ctx.fillRect(x - 3, y - 1, 6, 2);
-					} else ctx.fillRect(x, y, s, s);
-					continue;
-				}
-				ctx.globalAlpha = (0.2 + 0.8 * tw) * LAYER[p.z].a * ink;
-				if (p.z === 2) glow(col(p), p.x, p.y, p.r * 5);
+				// sin² twinkle: a short bright peak and a long dim rest, each star on its own rate and phase.
+				const s1 = 0.5 + 0.5 * Math.sin(t * p.vr + p.ph);
+				const tw = s1 * s1;
+				const a = (0.4 + 0.6 * tw) * (0.6 + 0.4 * LAYER[p.z].a) * ink;
+				ctx.globalAlpha = Math.min(1, a);
+				ctx.fillStyle = colours[0];
 				ctx.beginPath();
 				ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
 				ctx.fill();
+				// A 4-point glint on half the near stars, growing with the twinkle.
+				if (p.z === 2 && p.c % 2 === 0 && tw > 0.15) {
+					const l = p.r * (2.5 + 4 * tw);
+					ctx.globalAlpha = Math.min(1, a * tw);
+					ctx.fillStyle = glintC;
+					ctx.beginPath();
+					ctx.moveTo(p.x, p.y - l);
+					ctx.quadraticCurveTo(p.x, p.y, p.x + l, p.y);
+					ctx.quadraticCurveTo(p.x, p.y, p.x, p.y + l);
+					ctx.quadraticCurveTo(p.x, p.y, p.x - l, p.y);
+					ctx.quadraticCurveTo(p.x, p.y, p.x, p.y - l);
+					ctx.fill();
+				}
 			}
 			const s = o.env?.shoot;
-			if (s && kind === 'stars') {
+			if (s) {
 				const g = ctx.createLinearGradient(s.x, s.y, s.x - s.vx * 0.12, s.y - s.vy * 0.12);
-				g.addColorStop(0, colours[0]);
+				g.addColorStop(0, colours[colours.length - 1]);
 				g.addColorStop(1, 'transparent');
 				ctx.globalAlpha = Math.min(1, s.life * 2) * ink;
 				ctx.strokeStyle = g;
@@ -405,89 +396,37 @@ export function draw(ctx: CanvasRenderingContext2D, kind: Kind, ps: Particle[], 
 			ctx.globalCompositeOperation = add;
 			for (const p of ps) {
 				if (!keep(p)) continue;
-				const pulse = 0.5 + 0.5 * Math.sin(t * p.vr + p.ph);
+				// Blink on, fade out, dark gap: max(0, sin)² with a faint floor, offset per firefly.
+				const s1 = Math.max(0, Math.sin(t * p.vr + p.ph));
+				const pulse = 0.22 + 0.78 * s1 * s1;
+				ctx.globalAlpha = 0.75 * pulse * ink;
 				ctx.fillStyle = col(p);
-				ctx.globalAlpha = (0.2 + 0.8 * pulse) * ink;
-				glow(col(p), p.x, p.y, p.r * 5);
-				ctx.beginPath();
-				ctx.arc(p.x, p.y, p.r * 0.6, 0, Math.PI * 2);
-				ctx.fill();
-			}
-			break;
-		case 'embers':
-			ctx.globalCompositeOperation = add;
-			for (const p of ps) {
-				if (!keep(p)) continue;
-				const fl = 0.5 + 0.5 * (0.5 + 0.5 * Math.sin(t * p.vr + p.ph));
-				ctx.fillStyle = col(p);
-				const tx = p.tx ?? [], ty = p.ty ?? [];
-				for (let j = 0; j < tx.length; j++) {
-					ctx.globalAlpha = fl * ink * 0.35 * (1 - j / 4);
-					ctx.beginPath();
-					ctx.arc(tx[j], ty[j], p.r * (0.8 - j * 0.15), 0, Math.PI * 2);
-					ctx.fill();
-				}
-				ctx.globalAlpha = fl * LAYER[p.z].a * ink;
-				glow(col(p), p.x, p.y, p.r * 4);
+				glow(col(p), p.x, p.y, p.r * 7);
+				ctx.globalAlpha = Math.min(1, (0.35 + 0.65 * pulse) * ink);
 				ctx.beginPath();
 				ctx.arc(p.x, p.y, p.r * 0.7, 0, Math.PI * 2);
 				ctx.fill();
+				ctx.globalAlpha = pulse * ink;
+				ctx.fillStyle = WHITE;
+				ctx.beginPath();
+				ctx.arc(p.x, p.y, p.r * 0.32, 0, Math.PI * 2);
+				ctx.fill();
 			}
 			break;
-		case 'petals':
 		case 'leaves':
 			for (const p of ps) {
 				if (!keep(p)) continue;
-				ctx.globalAlpha = 0.7 * LAYER[p.z].a * ink;
+				ctx.globalAlpha = Math.min(1, 0.9 * LAYER[p.z].a * ink);
 				ctx.fillStyle = col(p);
 				ctx.save();
 				ctx.translate(p.x, p.y);
 				ctx.rotate(p.rot);
-				// A 3D flip: the leaf narrows as it turns.
-				ctx.scale(1, 0.25 + 0.75 * Math.abs(Math.cos(p.rot * 1.3 + p.ph)));
-				ctx.beginPath();
-				ctx.ellipse(0, 0, p.r, p.r * (kind === 'petals' ? 0.6 : 0.42), 0, 0, Math.PI * 2);
+				// A 3D flip: the leaf narrows to its edge and back as it tumbles.
+				ctx.scale(Math.max(0.15, Math.abs(Math.cos(t * (0.8 + Math.abs(p.vr)) + p.ph))), 1);
+				leafPath(ctx, Math.floor(p.ph * 7) % 3, p.r);
 				ctx.fill();
 				ctx.restore();
 			}
-			break;
-		case 'bubbles':
-			for (const p of ps) {
-				if (!keep(p)) continue;
-				ctx.globalAlpha = 0.5 * LAYER[p.z].a * ink;
-				ctx.lineWidth = 1.2;
-				ctx.strokeStyle = col(p);
-				ctx.beginPath();
-				ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-				ctx.stroke();
-				ctx.fillStyle = col(p);
-				ctx.beginPath();
-				ctx.arc(p.x - p.r * 0.35, p.y - p.r * 0.35, p.r * 0.22, 0, Math.PI * 2);
-				ctx.fill();
-			}
-			break;
-		case 'confetti':
-			for (const p of ps) {
-				if (!keep(p)) continue;
-				ctx.globalAlpha = 0.75 * ink;
-				ctx.fillStyle = col(p);
-				ctx.save();
-				ctx.translate(p.x, p.y);
-				ctx.rotate(p.rot);
-				ctx.scale(1, Math.cos(p.rot * 1.7));
-				ctx.fillRect(-p.r / 2, -p.r, p.r, p.r * 2);
-				ctx.restore();
-			}
-			break;
-		case 'aurora':
-			ctx.globalCompositeOperation = add;
-			for (const p of ps) drawRibbon(ctx, p, col(p), t, w, (dark ? 0.24 : 0.14) * (o.alpha ?? 1));
-			break;
-		case 'neon':
-			drawRain(ctx, ps, t, dark, keep, ink, front, o.sprite);
-			break;
-		case 'scanlines':
-			drawScan(ctx, colours, t, w, h, dark, 4.5, dark ? 0.07 : 0.05);
 			break;
 		case 'aquarium':
 			drawAquarium(ctx, ps, colours, t, w, h, dark, { front, ink, fish: o.fish, dpr: o.dpr });
@@ -510,8 +449,7 @@ export function setupCode(ctx: CanvasRenderingContext2D) {
 
 function drawCode(ctx: CanvasRenderingContext2D, ps: Particle[], colours: string[], w: number, h: number, dark: boolean, o: DrawOpts) {
 	if ((o.layer ?? 'all') === 'front') return;
-	const a = o.a ?? 1;
-	const trail = 14 + 14 * Math.min(a, 1.5);
+	const trail = 21;
 	// A mid-speed drop moves about 11.7 cells a second; fade to 2% over its trail.
 	const life = trail / 11.7;
 	const env = o.env;
@@ -525,19 +463,21 @@ function drawCode(ctx: CanvasRenderingContext2D, ps: Particle[], colours: string
 		ctx.globalCompositeOperation = 'source-over';
 	}
 	const ink = (dark ? 1 : 0.9) * (o.alpha ?? 1);
+	const cs = CODE_COL * (o.size ?? 1);
+	ctx.font = `${cs - 1}px ui-monospace, 'Cascadia Mono', Menlo, monospace`;
 	const head = dark ? WHITE : colours[2 % colours.length];
 	for (const p of ps) {
-		const cell = Math.floor(p.y / CODE_COL);
+		const cell = Math.floor(p.y / cs);
 		const last = p.s ?? cell - 1;
 		if (cell <= last) continue;
 		ctx.globalAlpha = 0.9 * ink;
 		ctx.fillStyle = colours[p.c % 2];
 		for (let c = last; c < cell; c++) {
-			const y = c * CODE_COL + CODE_COL / 2;
-			if (y > -CODE_COL && y < h + CODE_COL) ctx.fillText(glyph(p, c), p.x, y);
+			const y = c * cs + cs / 2;
+			if (y > -cs && y < h + cs) ctx.fillText(glyph(p, c), p.x, y);
 		}
-		const y = cell * CODE_COL + CODE_COL / 2;
-		if (y > -CODE_COL && y < h + CODE_COL) {
+		const y = cell * cs + cs / 2;
+		if (y > -cs && y < h + cs) {
 			ctx.globalAlpha = ink;
 			ctx.fillStyle = head;
 			ctx.fillText(glyph(p, cell), p.x, y);
@@ -550,51 +490,4 @@ function drawCode(ctx: CanvasRenderingContext2D, ps: Particle[], colours: string
 function glyph(p: Particle, cell: number): string {
 	const n = Math.abs(Math.floor(p.ph * 1000) + cell * 7919) % GLYPHS.length;
 	return GLYPHS[n];
-}
-
-function drawRibbon(ctx: CanvasRenderingContext2D, p: Particle, colour: string, t: number, w: number, alpha: number) {
-	const g = ctx.createLinearGradient(0, p.y - p.r, 0, p.y + p.r);
-	g.addColorStop(0, 'transparent');
-	g.addColorStop(0.5, colour);
-	g.addColorStop(1, 'transparent');
-	ctx.globalAlpha = alpha * (0.75 + 0.25 * Math.sin(t * p.vr * 3 + p.ph));
-	ctx.fillStyle = g;
-	ctx.beginPath();
-	const seg = 24;
-	for (let i = 0; i <= seg; i++) {
-		const x = (i / seg) * w;
-		const y = p.y + Math.sin(i * 0.5 + t * p.vr + p.ph) * p.r * 0.6;
-		if (i === 0) ctx.moveTo(x, y - p.r);
-		else ctx.lineTo(x, y - p.r);
-	}
-	for (let i = seg; i >= 0; i--) {
-		const x = (i / seg) * w;
-		ctx.lineTo(x, p.y + Math.sin(i * 0.5 + t * p.vr + p.ph + 0.8) * p.r * 0.6 + p.r);
-	}
-	ctx.closePath();
-	ctx.fill();
-}
-
-// Fine lines, one soft band rolling down, and a short gentle glitch once per `every` seconds (never more than one flash in 4 s).
-function drawScan(ctx: CanvasRenderingContext2D, colours: string[], t: number, w: number, h: number, dark: boolean, every: number, alpha: number) {
-	ctx.globalAlpha = alpha;
-	ctx.fillStyle = colours[2 % colours.length];
-	for (let y = 0; y < h; y += 3) ctx.fillRect(0, y, w, 1);
-	const band = ((t * 60) % (h + 200)) - 100;
-	const g = ctx.createLinearGradient(0, band - 80, 0, band + 80);
-	g.addColorStop(0, 'transparent');
-	g.addColorStop(0.5, colours[0]);
-	g.addColorStop(1, 'transparent');
-	ctx.globalAlpha = dark ? 0.06 : 0.04;
-	ctx.fillStyle = g;
-	ctx.fillRect(0, band - 80, w, 160);
-	if (t % every < 0.14) {
-		const seed = Math.floor(t / every);
-		ctx.globalAlpha = dark ? 0.16 : 0.08;
-		for (let i = 0; i < 3; i++) {
-			const y = (((seed * 9301 + i * 49297) % 233280) / 233280) * h;
-			ctx.fillStyle = colours[i % 2];
-			ctx.fillRect(((seed + i) % 5) * 8 - 16, y, w, 2 + (i % 3) * 3);
-		}
-	}
 }

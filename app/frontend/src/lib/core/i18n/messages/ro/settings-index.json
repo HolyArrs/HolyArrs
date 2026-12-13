@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "stare oscilație",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Avertizează când spațiul liber e sub",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "spațiu liber puțin disc MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Avertizează când un disc se va umple în",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disc plin dată zile prognoză",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Caută un HolyArrs mai nou",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "verificare actualizări zilnic la fiecare zile",
 	"settings.index.health.hs-upd.release-feed.label": "Flux de lansări",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "ထည့်မည့်အရာ",
 	"settings.outsideLists.which": "ဘယ်စာရင်း",
 	"settings.outsideLists.folder": "Library ဖိုင်တွဲ",
+	"settings.outsideLists.makeRequests": "အစား တောင်းဆိုချက်များ ပြုလုပ်ရန်",
+	"settings.outsideLists.makeRequestsHint": "စာရင်းရှိ ခေါင်းစဉ်များသည် သင့်အမည်ဖြင့် တောင်းဆိုချက်များ ဖြစ်လာပြီး သင့်အတည်ပြုချက် ဆက်တင်များအတိုင်း လုပ်ဆောင်မည်။ တစ်ခုချင်းစီကို တစ်ကြိမ်သာ တောင်းဆိုမည်။",
 	"settings.outsideLists.needShowFolder": "ဆက်တင်များတွင် ရှိုး Library ဖိုင်တွဲ အရင်ထည့်ပါ။",
 	"settings.outsideLists.needMovieFolder": "ဆက်တင်များတွင် ရုပ်ရှင် Library ဖိုင်တွဲ အရင်ထည့်ပါ။",
 	"settings.outsideLists.quality": "အရည်အသွေး",

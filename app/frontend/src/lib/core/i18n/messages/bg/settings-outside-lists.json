@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Добавя",
 	"settings.outsideLists.which": "Кой списък",
 	"settings.outsideLists.folder": "Папка на библиотеката",
+	"settings.outsideLists.makeRequests": "Създавай Заявки вместо това",
+	"settings.outsideLists.makeRequestsHint": "Заглавията от списъка стават Заявки от ваше име и следват настройките ви за одобрение. Всяко се заявява само веднъж.",
 	"settings.outsideLists.needShowFolder": "Първо добавете папка на библиотеката за сериали в Настройки.",
 	"settings.outsideLists.needMovieFolder": "Първо добавете папка на библиотеката за филми в Настройки.",
 	"settings.outsideLists.quality": "Качество",

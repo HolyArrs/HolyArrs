@@ -506,3 +506,9 @@ func TitlesBySourceID(ctx context.Context, q database.Lister) (map[string]int64,
 	}
 	return out, rows.Err()
 }
+
+// HeldSlotsOfTitle lists a Title's Slots that wait on a held Release.
+func HeldSlotsOfTitle(ctx context.Context, q database.Lister, titleID int64) ([]Slot, error) {
+	return database.Select[Slot](ctx, q, "slots",
+		"state = 'held' AND held_release_id IS NOT NULL AND item_id IN (SELECT id FROM items WHERE title_id = ?) ORDER BY id", titleID)
+}

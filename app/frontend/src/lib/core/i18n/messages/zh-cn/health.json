@@ -192,6 +192,7 @@
 	"health.sections.nothingToCheck": "暂时没有可检查的内容：还没有添加来源或下载器。",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "已用 {pct}%",
+	"health.sections.fullOn": "按此速度约在 {date} 写满",
 	"health.sections.readNote": "阅读留言",
 	"health.support.heading": "HolyArrs 由一个人公开打造。",
 	"health.support.p1": "你好，我是 Luis。我做 HolyArrs，是因为受够了为一件事同时跑六个应用。现在只要一个应用，就能帮你查找、下载、配字幕并整理剧集和电影，而且对每个使用它的人都免费。",

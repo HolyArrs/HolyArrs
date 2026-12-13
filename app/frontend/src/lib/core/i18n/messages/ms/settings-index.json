@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "kesihatan berkelip",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Beri amaran apabila ruang kosong kurang daripada",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ruang kosong rendah cakera MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Beri amaran apabila cakera akan penuh dalam",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "cakera penuh tarikh hari ramalan",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Semak HolyArrs yang lebih baharu",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "semak kemas kini harian setiap hari",
 	"settings.index.health.hs-upd.release-feed.label": "Suapan keluaran",

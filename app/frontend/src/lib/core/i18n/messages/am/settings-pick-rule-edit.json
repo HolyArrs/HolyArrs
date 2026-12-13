@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "የጥራት ደረጃዎች",
 	"settings.pickRuleEdit.stepsDesc": "ምርጡ ከላይ",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ሊወስዳቸው የሚችሉ ደረጃዎች",
+	"settings.pickRuleEdit.equalAbove": "{step}: ከላይ ካለው ደረጃ ጋር እኩል",
+	"settings.pickRuleEdit.equalGroup": "እኩል ደረጃ፦ ነጥቦች ይወስናሉ",
 	"settings.pickRuleEdit.goodEnough": "በቂ",
 	"settings.pickRuleEdit.goodEnoughAt": "በቂ የሚሆነው በ",
 	"settings.pickRuleEdit.goodEnoughHint": "ፋይል ይህን ደረጃ ሲደርስ HolyArrs የተሻለ ቅጂ መፈለግ ያቆማል።",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "የስፓኒሽ እትሞች",
 	"settings.pickRuleEdit.spanishVersionsHint": "የምትፈልጋቸውን የስፓኒሽ ድምፅ ትርጉሞች ምረጥ፦ ካስቲሊያን ከስፔን ወይም ላቲኖ ከላቲን አሜሪካ። በስሙ ውስጥ እትም የሌለው ቅጂ የመረጥከውን በጭራሽ አይተካም። ምንም ካልተመረጠ፦ ማንኛውም።",
 	"settings.pickRuleEdit.spanishCast": "ካስቲሊያን (ስፔን)",
-	"settings.pickRuleEdit.spanishLat": "ላቲኖ"
+	"settings.pickRuleEdit.spanishLat": "ላቲኖ",
+	"settings.pickRuleEdit.foldersDesc": "በዚህ የጥራት ስብስብ ላይ ያሉ አዳዲስ ርዕሶች አቃፊ ካልመረጡ እዚህ ይገባሉ።",
+	"settings.pickRuleEdit.usualFolder": "የተለመደው አቃፊ"
 }

@@ -592,7 +592,7 @@ func (h *handler) addOneMovie(ctx context.Context, in movieIn, by domain.Actor) 
 	} else if id != 0 {
 		return 0, &exists, nil
 	}
-	folder, ok := h.folderByPath(ctx, in.RootFolderPath)
+	folder, ok := h.folderByPath(ctx, in.RootFolderPath, int64(in.QualityProfileID))
 	if !ok {
 		return 0, &failure{PropertyName: "RootFolderPath", ErrorMessage: "no movie Library folder has this path", AttemptedValue: in.RootFolderPath}, nil
 	}

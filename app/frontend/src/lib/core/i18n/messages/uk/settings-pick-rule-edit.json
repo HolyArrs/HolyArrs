@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Кроки якості",
 	"settings.pickRuleEdit.stepsDesc": "Найкращий угорі",
 	"settings.pickRuleEdit.stepsLegend": "Кроки, які може брати HolyArrs",
+	"settings.pickRuleEdit.equalAbove": "{step}: той самий ранг, що й у сходинки вище",
+	"settings.pickRuleEdit.equalGroup": "Рівний ранг: вирішують бали",
 	"settings.pickRuleEdit.goodEnough": "Достатньо добре",
 	"settings.pickRuleEdit.goodEnoughAt": "Достатньо добре на",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs припиняє шукати кращу копію, щойно файл досягає цього кроку.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Іспанські версії",
 	"settings.pickRuleEdit.spanishVersionsHint": "Виберіть потрібні іспанські дубляжі: кастильський з Іспанії або Latino з Латинської Америки. Копія без версії в назві ніколи не замінить вибрану. Нічого: будь-яка.",
 	"settings.pickRuleEdit.spanishCast": "Кастильська (Іспанія)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Нові назви з цим набором якості потрапляють сюди, якщо ви не виберете папку.",
+	"settings.pickRuleEdit.usualFolder": "Звичайна папка"
 }

@@ -388,7 +388,7 @@
 	.types-mark { height: 0; margin-top: -32px; }
 	.types { position: sticky; top: calc(var(--topbar) + 10px); z-index: 20; display: flex; justify-content: center; margin-top: -12px; pointer-events: none; }
 	.types :global(.ui-seg) { pointer-events: auto; transition: transform var(--bar-glide), box-shadow var(--bar-glide), background-color var(--bar-glide); transform-origin: top center; }
-	.types.stuck :global(.ui-seg) { transform: scale(0.9); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px rgb(0 0 0 / 0.28), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
+	.types.stuck :global(.ui-seg) { transform: scale(0.9); background: color-mix(in srgb, var(--surface-2) 70%, transparent); -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); box-shadow: 0 10px 30px color-mix(in srgb, var(--shade, #000) 28%, transparent), 0 0 0 0.5px color-mix(in srgb, var(--text) 14%, transparent); }
 	/* Phones keep the part tabs full size when stuck, so they stay a comfortable tap (scaled they were 29px). */
 	@media (max-width: 767px) { .types.stuck :global(.ui-seg) { transform: none; } }
 	/* Scaled to 0.9 while stuck: the segments' hit area grows to stay 44px on touch phones. */
@@ -409,7 +409,7 @@
 	.chips::-webkit-scrollbar { display: none; }
 	.chips :global(.ui-chip) { flex: none; }
 	.logo-wrap { position: relative; }
-	.svc-logo { position: absolute; top: 8px; inset-inline-start: 8px; width: 28px; height: 28px; border-radius: calc(7px * var(--radius-scale, 1)); object-fit: cover; box-shadow: 0 2px 8px rgb(0 0 0 / 0.35); pointer-events: none; z-index: 2; }
+	.svc-logo { position: absolute; top: 8px; inset-inline-start: 8px; width: 28px; height: 28px; border-radius: calc(7px * var(--radius-scale, 1)); object-fit: cover; box-shadow: 0 2px 8px color-mix(in srgb, var(--shade, #000) 35%, transparent); pointer-events: none; z-index: 2; }
 	.ranked { position: relative; container-type: inline-size; }
 	.rank { position: absolute; inset-inline-start: 0; top: 0; width: 37%; height: 102cqw; display: flex; align-items: flex-end; justify-content: flex-end; font-size: 50cqw; font-weight: 800; line-height: 0.76; letter-spacing: -0.06em; color: var(--bg, #000); -webkit-text-stroke: 3px var(--text-muted); paint-order: stroke; user-select: none; z-index: 0; }
 	.rank.two { font-size: 36cqw; letter-spacing: -0.12em; }

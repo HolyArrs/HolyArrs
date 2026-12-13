@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "गुणस्तरका चरणहरू",
 	"settings.pickRuleEdit.stepsDesc": "सबैभन्दा राम्रो माथि",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs ले लिन सक्ने चरणहरू",
+	"settings.pickRuleEdit.equalAbove": "{step}: माथिको चरण बराबरको दर्जा",
+	"settings.pickRuleEdit.equalGroup": "बराबर दर्जा: अङ्कले तय गर्छ",
 	"settings.pickRuleEdit.goodEnough": "पर्याप्त राम्रो",
 	"settings.pickRuleEdit.goodEnoughAt": "यसमा पर्याप्त राम्रो",
 	"settings.pickRuleEdit.goodEnoughHint": "फाइल यो चरणमा पुगेपछि HolyArrs ले अझ राम्रो प्रति खोज्न छोड्छ।",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "स्पेनिस संस्करणहरू",
 	"settings.pickRuleEdit.spanishVersionsHint": "चाहिएका स्पेनिस डबहरू छान्नुहोस्: स्पेनको कास्टिलियन वा ल्याटिन अमेरिकाको ल्याटिनो। नाममा संस्करण नभएको प्रतिले तपाईंले छानेकोलाई कहिल्यै बदल्दैन। केही नछानिए: जुनसुकै।",
 	"settings.pickRuleEdit.spanishCast": "कास्टिलियन (स्पेन)",
-	"settings.pickRuleEdit.spanishLat": "ल्याटिनो"
+	"settings.pickRuleEdit.spanishLat": "ल्याटिनो",
+	"settings.pickRuleEdit.foldersDesc": "तपाईंले फोल्डर नछान्दा यो गुणस्तर सेटका नयाँ शीर्षकहरू यहाँ जान्छन्।",
+	"settings.pickRuleEdit.usualFolder": "सामान्य फोल्डर"
 }

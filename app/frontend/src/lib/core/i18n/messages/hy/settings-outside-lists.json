@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Ավելացնում է",
 	"settings.outsideLists.which": "Որ ցանկը",
 	"settings.outsideLists.folder": "Գրադարանի թղթապանակ",
+	"settings.outsideLists.makeRequests": "Փոխարենը ստեղծել Հարցումներ",
+	"settings.outsideLists.makeRequestsHint": "Ցանկի վերնագրերը դառնում են Ձեր անունից արված Հարցումներ և հետևում են Ձեր հաստատման կարգավորումներին։ Յուրաքանչյուրը խնդրվում է միայն մեկ անգամ։",
 	"settings.outsideLists.needShowFolder": "Նախ ավելացրեք սերիալների Գրադարանի թղթապանակ Կարգավորումներում։",
 	"settings.outsideLists.needMovieFolder": "Նախ ավելացրեք ֆիլմերի Գրադարանի թղթապանակ Կարգավորումներում։",
 	"settings.outsideLists.quality": "Որակ",

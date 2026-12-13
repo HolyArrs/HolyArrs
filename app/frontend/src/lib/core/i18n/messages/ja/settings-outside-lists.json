@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "追加するもの",
 	"settings.outsideLists.which": "リストの指定",
 	"settings.outsideLists.folder": "ライブラリフォルダー",
+	"settings.outsideLists.makeRequests": "代わりにリクエストを作成",
+	"settings.outsideLists.makeRequestsHint": "リストのタイトルはあなたの名前でリクエストになり、承認設定に従います。各タイトルのリクエストは1回だけです。",
 	"settings.outsideLists.needShowFolder": "先に設定で、番組用のライブラリフォルダーを追加してください。",
 	"settings.outsideLists.needMovieFolder": "先に設定で、映画用のライブラリフォルダーを追加してください。",
 	"settings.outsideLists.quality": "品質",

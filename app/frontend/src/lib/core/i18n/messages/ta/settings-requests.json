@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "மேலே 4K தரம் அமைக்கப்பட்டதும் வழங்கப்படும்",
 	"settings.requests.approvals": "ஒப்புதல்கள்",
 	"settings.requests.autoApprove": "கோரிக்கைகளைத் தானாக ஒப்புக்கொள்",
-	"settings.requests.autoApproveNote": "அணைப்பு = அவர்களின் கோரிக்கைகள் உங்களுக்காகக் காத்திருக்கும். Plex பார்வைப் பட்டியல் தலைப்புகளும் இதே சுவிட்சைப் பின்பற்றும்.",
+	"settings.requests.autoApproveKinds": "அணைப்பு = அந்தக் கோரிக்கைகள் உங்களுக்காகக் காத்திருக்கும். இசை திரைப்படங்கள் ஐப் பின்பற்றும். Plex பார்வைப் பட்டியல் தலைப்புகளும் இதே சுவிட்சுகளைப் பின்பற்றும்.",
 	"settings.requests.ownerTag": "உரிமையாளர்",
 	"settings.requests.choiceAdd": "தரத்தைச் சேர்",
 	"settings.requests.choiceNew": "புதிய தரம்",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "சேர்ப்பது",
 	"settings.outsideLists.which": "எந்தப் பட்டியல்",
 	"settings.outsideLists.folder": "நூலகக் கோப்புறை",
+	"settings.outsideLists.makeRequests": "அதற்குப் பதிலாக கோரிக்கைகளை உருவாக்கு",
+	"settings.outsideLists.makeRequestsHint": "பட்டியலில் உள்ள தலைப்புகள் உங்கள் பெயரில் கோரிக்கைகளாக மாறி, உங்கள் ஒப்புதல் அமைப்புகளைப் பின்பற்றும். ஒவ்வொன்றும் ஒருமுறை மட்டுமே கோரப்படும்.",
 	"settings.outsideLists.needShowFolder": "முதலில் அமைப்புகளில் ஒரு தொடர் நூலகக் கோப்புறையைச் சேருங்கள்.",
 	"settings.outsideLists.needMovieFolder": "முதலில் அமைப்புகளில் ஒரு திரைப்பட நூலகக் கோப்புறையைச் சேருங்கள்.",
 	"settings.outsideLists.quality": "தரம்",

@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} dni",
 	"settings.health.lowSpace": "Ostrzegaj, gdy wolne miejsce jest poniżej (MB)",
 	"settings.health.lowSpaceHint": "Dla dysku każdego folderu biblioteki",
+	"settings.health.fullDays": "Ostrzegaj, gdy dysk zapełni się w ciągu (dni)",
+	"settings.health.fullDaysHint": "W tempie z ostatnich 30 dni. 0 wyłącza",
 	"settings.health.minutes": "Sprawdzaj co (minuty)",
 	"settings.health.guard": "Powiadom po tylu kolejnych uruchomieniach",
 	"settings.health.guardHint": "Jednorazowe zakłócenia nie wywołają powiadomienia",

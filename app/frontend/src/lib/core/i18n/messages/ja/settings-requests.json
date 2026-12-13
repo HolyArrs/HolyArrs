@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "上で 4K の品質を設定すると表示されます",
 	"settings.requests.approvals": "承認",
 	"settings.requests.autoApprove": "リクエストを自動で承認",
-	"settings.requests.autoApproveNote": "オフ = その人のリクエストはあなたの承認を待ちます。Plex ウォッチリストのタイトルも同じスイッチに従います。",
+	"settings.requests.autoApproveKinds": "オフ = そのリクエストはあなたの承認を待ちます。音楽は「映画」に従います。Plex ウォッチリストのタイトルも同じスイッチに従います。",
 	"settings.requests.ownerTag": "オーナー",
 	"settings.requests.choiceAdd": "品質を追加",
 	"settings.requests.choiceNew": "新しい品質",

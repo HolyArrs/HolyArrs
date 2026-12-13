@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "සෞඛ්‍ය flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "නිදහස් ඉඩ මීට අඩු වූ විට අනතුරු අඟවන්න",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "නිදහස් ඉඩ අඩු disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "තැටිය මේ කාලය තුළ පිරෙන විට අවවාද කරන්න",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "තැටිය පිරුණු දිනය දින පුරෝකථනය",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "නව HolyArrs අනුවාදයක් පරීක්ෂා කරන්න",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "යාවත්කාලීන පරීක්ෂා දිනපතා දින",
 	"settings.index.health.hs-upd.release-feed.label": "නිකුතු feed",

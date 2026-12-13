@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "تضيف",
 	"settings.outsideLists.which": "أي قائمة",
 	"settings.outsideLists.folder": "مجلد المكتبة",
+	"settings.outsideLists.makeRequests": "إنشاء طلبات بدلًا من ذلك",
+	"settings.outsideLists.makeRequestsHint": "تصبح عناوين القائمة طلبات باسمك وتتبع إعدادات الموافقة لديك. يُطلب كل عنوان مرة واحدة فقط.",
 	"settings.outsideLists.needShowFolder": "أضف مجلد مكتبة للمسلسلات في الإعدادات أولًا.",
 	"settings.outsideLists.needMovieFolder": "أضف مجلد مكتبة للأفلام في الإعدادات أولًا.",
 	"settings.outsideLists.quality": "الجودة",

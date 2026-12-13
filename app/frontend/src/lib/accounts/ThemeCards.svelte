@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
+	import { to } from '#lib/core/paths.ts';
 	import { BUILT_IN_IDS, assetUrl, type Mode, type ThemeFile } from './theme-file.ts';
 
 	let { themes, selected, onpick, label }: { themes: { key: string; file: ThemeFile; mine?: number; by?: string }[]; selected: string; onpick: (key: string) => void; label: string } = $props();
@@ -53,7 +54,7 @@
 			<span class="mini" aria-hidden="true">
 				{#each modes(th.file) as m (m)}
 					{#if shot(th.key, th.file)}
-						<span class="half"><img src="/themes/cards/{th.file.id}-{m}.webp" alt="" width="130" height="163" loading="lazy" decoding="async" /></span>
+						<span class="half"><img src={to(`/themes/cards/${th.file.id}-${m}.webp`)} alt="" width="130" height="163" loading="lazy" decoding="async" /></span>
 					{:else}
 						<span class="half" style={vars(th.file, m)}>
 							<span class="side"><i class="logo"></i><i class="on"></i><i></i><i></i><i></i></span>

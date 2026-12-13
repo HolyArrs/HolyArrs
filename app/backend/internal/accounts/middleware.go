@@ -48,6 +48,17 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 			next.ServeHTTP(w, r)
 			return
 		}
+		// A calendar app cannot send a header, so the feed takes its key in
+		// the address: this one route, and only a key that reaches nothing else.
+		if feedByAddress(r) {
+			who, ok := a.checkKey(r.Context(), r.URL.Query().Get("key"))
+			if !ok || !onlyCalendar(who.Scopes) || !internetKeyOK(r, who) {
+				fail(w, http.StatusUnauthorized, "API key not accepted")
+				return
+			}
+			next.ServeHTTP(w, r.WithContext(webserver.ContextWith(r.Context(), who)))
+			return
+		}
 		if public(r) {
 			// First-run setup only from the home network, never through a plugin.
 			if setupRoute(r) && r.Header.Get(PluginProxyHeader) != "" {
@@ -179,6 +190,10 @@ func public(r *http.Request) bool {
 	}
 	// Language packs: the sign-in page shows in the picked language too.
 	if rest, ok := strings.CutPrefix(r.URL.Path, "/api/v1/languages/"); ok && r.Method == http.MethodGet && strings.Count(rest, "/") == 1 && strings.HasSuffix(rest, "/pack") {
+		return true
+	}
+	// Theme pack pictures and videos: the sign-in page can wear a pack too.
+	if rest, ok := strings.CutPrefix(r.URL.Path, "/api/v1/public/theme-assets/"); ok && r.Method == http.MethodGet && strings.Count(rest, "/") >= 2 {
 		return true
 	}
 	// Plugin page files: a random, short-lived token in the path is the only

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Додава",
 	"settings.outsideLists.which": "Која листа",
 	"settings.outsideLists.folder": "Папка од Библиотеката",
+	"settings.outsideLists.makeRequests": "Наместо тоа прави Барања",
+	"settings.outsideLists.makeRequestsHint": "Насловите од листата стануваат Барања во ваше име и ги следат вашите поставки за одобрување. Секој се бара само еднаш.",
 	"settings.outsideLists.needShowFolder": "Прво додајте папка за серии во Поставки.",
 	"settings.outsideLists.needMovieFolder": "Прво додајте папка за филмови во Поставки.",
 	"settings.outsideLists.quality": "Квалитет",

@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Dar nėra ką tikrinti: nepridėtas nė vienas šaltinis ar atsisiuntėjas.",
 	"health.sections.of": "iš",
 	"health.sections.pctUsed": "Naudojama {pct}%",
+	"health.sections.fullOn": "Tokiu tempu bus pilnas apie {date}",
 	"health.sections.readNote": "Skaityti pastabą",
 	"health.support.heading": "HolyArrs kuria vienas žmogus, atvirai.",
 	"health.support.p1": "Labas, aš Luis. HolyArrs pradėjau, nes pavargau leisti šešias programas vienam darbui. Dabar tai viena programa, kuri suranda, atsisiunčia, prideda subtitrus ir sutvarko tavo serialus bei filmus, ir ji nemokama visiems, kas ja naudojasi.",

@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "زیاتوي",
 	"settings.outsideLists.which": "کوم لیست",
 	"settings.outsideLists.folder": "د کتابتون فولډر",
+	"settings.outsideLists.makeRequests": "پر ځای یې غوښتنې وکړئ",
+	"settings.outsideLists.makeRequestsHint": "د لیست سرلیکونه ستاسو په نوم غوښتنې کېږي او ستاسو د منظورۍ ترتیبات تعقیبوي. هر یو یوازې یو ځل غوښتل کېږي.",
 	"settings.outsideLists.needShowFolder": "لومړی په ترتیباتو کې د خپرونو کتابتون فولډر زیات کړئ.",
 	"settings.outsideLists.needMovieFolder": "لومړی په ترتیباتو کې د فلمونو کتابتون فولډر زیات کړئ.",
 	"settings.outsideLists.quality": "کیفیت",

@@ -56,7 +56,7 @@
 	"settings.requests.choiceNotReady": "Na voljo, ko je zgoraj nastavljena kakovost 4K",
 	"settings.requests.approvals": "Odobritve",
 	"settings.requests.autoApprove": "Samodejno odobri zahteve",
-	"settings.requests.autoApproveNote": "Izklopljeno = njihove zahteve čakajo nate. Naslovi s seznama za ogled Plex sledijo istemu stikalu.",
+	"settings.requests.autoApproveKinds": "Izklopljeno = te zahteve čakajo nate. Glasba sledi stikalu Filmi. Naslovi s seznama za ogled Plex sledijo istima stikaloma.",
 	"settings.requests.ownerTag": "Lastnik",
 	"settings.requests.choiceAdd": "Dodaj kakovost",
 	"settings.requests.choiceNew": "Nova kakovost",

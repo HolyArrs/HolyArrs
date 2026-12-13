@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Fasi di qualità",
 	"settings.pickRuleEdit.stepsDesc": "La migliore in alto",
 	"settings.pickRuleEdit.stepsLegend": "Fasi che HolyArrs può prendere",
+	"settings.pickRuleEdit.equalAbove": "{step}: stesso rango del livello sopra",
+	"settings.pickRuleEdit.equalGroup": "Stesso rango: decidono i punti",
 	"settings.pickRuleEdit.goodEnough": "Sufficiente",
 	"settings.pickRuleEdit.goodEnoughAt": "Sufficiente a",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs smette di cercare una copia migliore quando un file raggiunge questa fase.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Versioni spagnole",
 	"settings.pickRuleEdit.spanishVersionsHint": "Scegli i doppiaggi spagnoli che vuoi: castigliano dalla Spagna o Latino dall'America Latina. Una copia senza versione nel nome non sostituisce mai una scelta. Nessuna: tutte.",
 	"settings.pickRuleEdit.spanishCast": "Castigliano (Spagna)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "I nuovi titoli con questo set di qualità vanno qui, a meno che tu non scelga una cartella.",
+	"settings.pickRuleEdit.usualFolder": "Cartella abituale"
 }

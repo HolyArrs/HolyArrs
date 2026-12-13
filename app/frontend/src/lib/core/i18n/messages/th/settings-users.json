@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "ขอเรื่อง",
 	"settings.users.permAsk4k": "ขอ 4K",
-	"settings.users.permAuto": "คำขอได้รับอนุมัติโดยไม่ต้องรอ",
+	"settings.users.permAutoMovies": "คำขอภาพยนตร์ได้รับอนุมัติโดยไม่ต้องรอ",
+	"settings.users.permAutoShows": "คำขอซีรีส์ได้รับอนุมัติโดยไม่ต้องรอ",
 	"settings.users.permApprove": "อนุมัติหรือปฏิเสธคำขอ",
 	"settings.users.permLibrary": "ดูแลไลบรารี",
 	"settings.users.permSettings": "เปลี่ยนการตั้งค่า",

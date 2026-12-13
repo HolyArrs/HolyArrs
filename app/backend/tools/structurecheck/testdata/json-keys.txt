@@ -250,6 +250,7 @@ asked_by
 asked_names
 askers
 asks
+asset_base
 assets
 at
 atmos
@@ -465,6 +466,7 @@ confirmed_edition
 connection
 connection_status
 connections
+contact
 container
 content
 content_id
@@ -850,8 +852,10 @@ from_trusted
 from_version
 from_watchlist
 fullSeason
+full_on
 full_season
 full_update
+full_warn_days
 funnel
 funnel_error
 funnel_wanted
@@ -860,6 +864,7 @@ g
 gain
 gap
 gap_ms
+gaps
 gate
 gate_closed_slots
 gate_delay_days
@@ -995,6 +1000,7 @@ import_min_video_mb
 import_size_floors
 imports
 inCinemas
+in_collection
 in_library
 in_the_way
 in_use
@@ -1222,6 +1228,7 @@ magnet_name
 main
 maintainers
 major
+make_requests
 mal
 manifest_sha256
 map
@@ -1346,6 +1353,7 @@ movieIds
 movieMetadataId
 movieRequested
 movie_days
+movie_folder_id
 movie_limit
 movie_limit_set
 movie_results
@@ -1546,6 +1554,7 @@ owner
 owner_active
 owner_api_key
 owner_auto_approve
+owner_auto_approve_shows
 owner_hosts
 owner_id
 owner_limits
@@ -1863,6 +1872,7 @@ reply
 repo
 report
 report_id
+requested
 requested_by
 requests
 require_two_factor_admins
@@ -1943,6 +1953,7 @@ search_on_add
 search_on_approve
 search_shows
 search_text
+search_words
 searched_at
 searches_per_window
 season
@@ -1954,11 +1965,14 @@ season_count
 season_folder_name
 season_folder_pattern
 season_folders
+season_have
+season_last
 season_number
 season_numbers
 season_pack_prefer
 season_pack_upgrade
 season_title
+season_total
 season_words
 seasons
 seasons_added
@@ -2031,6 +2045,7 @@ show
 show_anime_library_folder_id
 show_colon
 show_days
+show_folder_id
 show_folder_pattern
 show_folders
 show_four_k_library_folder_id
@@ -2261,6 +2276,8 @@ timed
 timeleft
 timeout_ms
 timezone
+tint
+tintColour
 title
 titleSlug
 title_defaults
@@ -2411,6 +2428,7 @@ up_limit
 up_rate_limit
 up_speed
 upcoming
+update
 updateScheduledTask
 update_check_default
 update_check_every_days

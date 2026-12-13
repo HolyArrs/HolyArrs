@@ -27,6 +27,7 @@ DELETE /api/v1/metadata/show/{tmdb_id}/follow delete
 DELETE /api/v1/migrate/moves/{id} admin
 DELETE /api/v1/migrate/saved-keys admin
 DELETE /api/v1/migrate/snapshots/{id} admin
+DELETE /api/v1/my/calendar-feed admin
 DELETE /api/v1/my/plugin-links/{plugin} delete
 DELETE /api/v1/my/simkl delete
 DELETE /api/v1/my/themes/{id} delete
@@ -42,6 +43,7 @@ DELETE /api/v1/settings/trakt-signin delete
 DELETE /api/v1/sources/{id} delete
 DELETE /api/v1/storage-groups/{id} delete
 DELETE /api/v1/subtitle-sites/{id} delete
+DELETE /api/v1/theme-packs/{id} delete
 DELETE /api/v1/titles/{id}/follow delete
 DELETE /api/v1/titles/{id}/leftovers/{fid} delete
 DELETE /api/v1/titles/{id}/versions/{vid} delete
@@ -114,6 +116,7 @@ GET /api/v1/backups admin
 GET /api/v1/backups/{name} admin
 GET /api/v1/bridges see
 GET /api/v1/calendar see
+GET /api/v1/calendar.ics see
 GET /api/v1/collections see
 GET /api/v1/collections/missing see
 GET /api/v1/collections/{id} see
@@ -218,6 +221,7 @@ GET /api/v1/music/browse/{kind}/{slug} see
 GET /api/v1/music/genre-art/{slug} see
 GET /api/v1/music/genre/{slug} see
 GET /api/v1/my/alerts see
+GET /api/v1/my/calendar-feed admin
 GET /api/v1/my/follows see
 GET /api/v1/my/plex-watchlist see
 GET /api/v1/my/plugin-links see
@@ -269,6 +273,7 @@ GET /api/v1/public/custom.css see
 GET /api/v1/public/languages see
 GET /api/v1/public/signin-art see
 GET /api/v1/public/signin-pic/t/p/{size}/{file} see
+GET /api/v1/public/theme-assets/{id}/{version}/{file...} see
 GET /api/v1/release-files/{id} control
 GET /api/v1/releases/check/{id} see
 GET /api/v1/rename see
@@ -325,6 +330,7 @@ GET /api/v1/subtitles/languages see
 GET /api/v1/subtitles/missing see
 GET /api/v1/support/bundle admin
 GET /api/v1/tags see
+GET /api/v1/theme-packs see
 GET /api/v1/titles see
 GET /api/v1/titles/lookup see
 GET /api/v1/titles/owned see
@@ -592,6 +598,7 @@ POST /api/v1/migrate/plan admin
 POST /api/v1/migrate/preview admin
 POST /api/v1/migrate/probe admin
 POST /api/v1/migrate/read admin
+POST /api/v1/my/calendar-feed admin
 POST /api/v1/my/plex-watchlist/check settings
 POST /api/v1/my/plugin-links settings
 POST /api/v1/my/simkl settings
@@ -685,6 +692,8 @@ POST /api/v1/subtitles/{id}/sync control
 POST /api/v1/subtitles/{id}/sync/undo control
 POST /api/v1/subtitles/{id}/turn-down control
 POST /api/v1/system/key-kit admin
+POST /api/v1/theme-packs/import add
+POST /api/v1/theme-packs/{id} add
 POST /api/v1/titles add
 POST /api/v1/titles/delete delete
 POST /api/v1/titles/refresh add

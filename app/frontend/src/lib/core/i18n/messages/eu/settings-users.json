@@ -1,7 +1,8 @@
 {
 	"settings.users.permAsk": "Eskatu izenburuak",
 	"settings.users.permAsk4k": "Eskatu 4K",
-	"settings.users.permAuto": "Eskaerak itxaron gabe onartuta",
+	"settings.users.permAutoMovies": "Film eskaerak itxaron gabe onartuta",
+	"settings.users.permAutoShows": "Telesail eskaerak itxaron gabe onartuta",
 	"settings.users.permApprove": "Onartu edo baztertu eskaerak",
 	"settings.users.permLibrary": "Kudeatu Liburutegia",
 	"settings.users.permSettings": "Aldatu ezarpenak",

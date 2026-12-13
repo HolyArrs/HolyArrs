@@ -12,7 +12,7 @@ const USER = process.env.HA_USER ?? '';
 const PASS = process.env.HA_PASS ?? '';
 if (!BASE || !USER || !PASS) throw new Error('set HA_URL, HA_USER and HA_PASS');
 const RESTORE = process.env.HA_RESTORE ?? 'cyberpunk';
-const THEMES = ['holyarrs', 'retro', 'cyberpunk', 'matrix', 'glass', 'christmas', 'ocean'];
+const THEMES = ['holyarrs'];
 const rawAt = process.argv.indexOf('--raw');
 const RAW = rawAt > 0 ? process.argv[rawAt + 1] : '';
 const OUT = join(dirname(fileURLToPath(import.meta.url)), '..', 'static', 'themes', 'cards');

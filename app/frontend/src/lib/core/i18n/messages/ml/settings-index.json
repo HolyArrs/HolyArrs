@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "ആരോഗ്യം flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ഒഴിഞ്ഞ സ്ഥലം ഇതിൽ കുറയുമ്പോൾ മുന്നറിയിപ്പ്",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ഒഴിഞ്ഞ സ്ഥലം കുറവ് ഡിസ്ക് MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ഡിസ്ക് ഇത്ര സമയത്തിനുള്ളിൽ നിറയുമെങ്കിൽ മുന്നറിയിപ്പ് നൽകുക",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ഡിസ്ക് നിറഞ്ഞു തീയതി ദിവസം പ്രവചനം",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "പുതിയ HolyArrs ഉണ്ടോയെന്ന് പരിശോധിക്കുക",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "അപ്‌ഡേറ്റ് പരിശോധന ദിവസവും ദിവസങ്ങൾ",
 	"settings.index.health.hs-upd.release-feed.label": "റിലീസ് ഫീഡ്",

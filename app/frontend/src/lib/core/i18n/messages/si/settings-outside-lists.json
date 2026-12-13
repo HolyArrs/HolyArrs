@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "එක් කරන්නේ",
 	"settings.outsideLists.which": "කුමන ලැයිස්තුවද",
 	"settings.outsideLists.folder": "පුස්තකාල ෆෝල්ඩරය",
+	"settings.outsideLists.makeRequests": "ඒ වෙනුවට ඉල්ලීම් කරන්න",
+	"settings.outsideLists.makeRequestsHint": "ලැයිස්තුවේ මාතෘකා ඔබේ නමින් ඉල්ලීම් බවට පත් වන අතර ඔබේ අනුමත කිරීමේ සැකසුම් අනුගමනය කරයි. එක් එක් එක වරක් පමණක් ඉල්ලනු ලැබේ.",
 	"settings.outsideLists.needShowFolder": "පළමුව සැකසුම්හි දර්ශන පුස්තකාල ෆෝල්ඩරයක් එක් කරන්න.",
 	"settings.outsideLists.needMovieFolder": "පළමුව සැකසුම්හි චිත්‍රපට පුස්තකාල ෆෝල්ඩරයක් එක් කරන්න.",
 	"settings.outsideLists.quality": "ගුණාත්මකභාවය",

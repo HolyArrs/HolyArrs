@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"io"
+	"log"
 	"net/http"
 	"regexp"
 	"strconv"
@@ -77,7 +78,11 @@ func (a *Auth) getMyTheme(w http.ResponseWriter, r *http.Request) {
 	if s != "" && json.Unmarshal([]byte(s), &v.Pick) == nil {
 		v.Saved = true
 	}
-	if _, ok := BuiltInTheme(v.Pick.ID); !ok && v.Pick.Plugin == "" && v.Pick.Mine <= 0 {
+	if t, ok := a.packTheme(v.Pick.ID); ok && v.Pick.Plugin == "" && v.Pick.Mine <= 0 {
+		if _, built := BuiltInTheme(v.Pick.ID); !built {
+			v.Theme = &t.Theme
+		}
+	} else if _, ok := BuiltInTheme(v.Pick.ID); !ok && v.Pick.Plugin == "" && v.Pick.Mine <= 0 {
 		// A built-in that was removed (neon, holiday, paper): the server default takes over,
 		// keeping the person's light/dark choice and colour-blind setting.
 		mode, cb := v.Pick.Mode, v.Pick.ColourBlind
@@ -136,11 +141,15 @@ func (a *Auth) listMyThemes(w http.ResponseWriter, r *http.Request) {
 	for i := range list {
 		_ = json.Unmarshal([]byte(list[i].raw), &list[i].Theme)
 	}
+	packs := a.packThemes()
+	if packs == nil {
+		packs = []PackTheme{}
+	}
 	plugins := a.pluginThemes()
 	if plugins == nil {
 		plugins = []PluginTheme{}
 	}
-	writeJSON(w, http.StatusOK, map[string]any{"themes": list, "max": ownThemesMax, "plugins": plugins})
+	writeJSON(w, http.StatusOK, map[string]any{"themes": list, "max": ownThemesMax, "plugins": plugins, "packs": packs})
 }
 
 func (a *Auth) addMyTheme(w http.ResponseWriter, r *http.Request) {
@@ -351,7 +360,9 @@ func (a *Auth) checkPick(r *http.Request, p *ThemePick, userID int64) string {
 		return ""
 	}
 	if _, ok := BuiltInTheme(p.ID); !ok {
-		return "pick one of the built-in themes"
+		if _, ok := a.packTheme(p.ID); !ok {
+			return "pick one of the built-in themes"
+		}
 	}
 	return ""
 }
@@ -393,11 +404,57 @@ type PluginTheme struct {
 // SetPluginThemes hands Auth the plugin engine's theme list; set once at start.
 func (a *Auth) SetPluginThemes(f func() []PluginTheme) { a.pluginThemeList.Store(&f) }
 
+// pluginThemes skips a plugin theme whose id an installed theme pack has:
+// the pack wins.
 func (a *Auth) pluginThemes() []PluginTheme {
-	if f := a.pluginThemeList.Load(); f != nil && *f != nil {
+	f := a.pluginThemeList.Load()
+	if f == nil || *f == nil {
+		return nil
+	}
+	all := (*f)()
+	packs := a.packThemes()
+	if len(packs) == 0 {
+		return all
+	}
+	out := all[:0:0]
+	for _, t := range all {
+		if _, clash := a.packTheme(t.Theme.ID); clash {
+			log.Printf("themes: plugin %s brings theme %q, which an installed theme pack already has; the pack is used", t.Plugin, t.Theme.ID)
+			continue
+		}
+		out = append(out, t)
+	}
+	return out
+}
+
+// PackTheme is an installed theme pack: its theme and where its pictures
+// and videos are served (AssetBase ends in a slash).
+type PackTheme struct {
+	ID        string    `json:"id"`
+	Version   string    `json:"version"`
+	Source    string    `json:"source"`
+	AssetBase string    `json:"asset_base"`
+	Assets    []string  `json:"assets"`
+	Theme     ThemeFile `json:"theme"`
+}
+
+// SetThemePacks hands Auth the installed theme packs; set once at start.
+func (a *Auth) SetThemePacks(f func() []PackTheme) { a.packThemeList.Store(&f) }
+
+func (a *Auth) packThemes() []PackTheme {
+	if f := a.packThemeList.Load(); f != nil && *f != nil {
 		return (*f)()
 	}
 	return nil
+}
+
+func (a *Auth) packTheme(id string) (PackTheme, bool) {
+	for _, t := range a.packThemes() {
+		if t.ID == id {
+			return t, true
+		}
+	}
+	return PackTheme{}, false
 }
 
 // pluginTheme finds one plugin theme; false once its plugin is off or gone.

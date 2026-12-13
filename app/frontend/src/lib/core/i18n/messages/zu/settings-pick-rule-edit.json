@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Izinyathelo zekhwalithi",
 	"settings.pickRuleEdit.stepsDesc": "Okungcono phezulu",
 	"settings.pickRuleEdit.stepsLegend": "Izinyathelo i-HolyArrs engazithatha",
+	"settings.pickRuleEdit.equalAbove": "{step}: izinga elifanayo nesigaba esingenhla",
+	"settings.pickRuleEdit.equalGroup": "Izinga elilinganayo: kunquma amaphuzu",
 	"settings.pickRuleEdit.goodEnough": "Kwanele",
 	"settings.pickRuleEdit.goodEnoughAt": "Kwanele ku-",
 	"settings.pickRuleEdit.goodEnoughHint": "I-HolyArrs iyeka ukufuna ikhophi engcono uma ifayela lifinyelela kulesi sinyathelo.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Izinguqulo zeSpanishi",
 	"settings.pickRuleEdit.spanishVersionsHint": "Khetha ukuhunyushwa kwezwi kweSpanishi okufunayo: isiCastilian saseSpain noma isiLatino saseLatin America. Ikhophi engenayo inguqulo egameni layo ayilithatheli indawo eyokhethile. Uma kungakhethwanga lutho: noma yisiphi.",
 	"settings.pickRuleEdit.spanishCast": "IsiCastilian (Spain)",
-	"settings.pickRuleEdit.spanishLat": "IsiLatino"
+	"settings.pickRuleEdit.spanishLat": "IsiLatino",
+	"settings.pickRuleEdit.foldersDesc": "Izihloko ezintsha ezikule sethi yekhwalithi ziya lapha ngaphandle uma ukhetha ifolda.",
+	"settings.pickRuleEdit.usualFolder": "Ifolda evamile"
 }

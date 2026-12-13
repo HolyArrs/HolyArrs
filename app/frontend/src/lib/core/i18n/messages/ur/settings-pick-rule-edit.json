@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "معیار کے مرحلے",
 	"settings.pickRuleEdit.stepsDesc": "سب سے اچھا اوپر",
 	"settings.pickRuleEdit.stepsLegend": "مرحلے جو HolyArrs لے سکتا ہے",
+	"settings.pickRuleEdit.equalAbove": "{step}: اوپر والے درجے کے برابر",
+	"settings.pickRuleEdit.equalGroup": "برابر درجہ: پوائنٹس فیصلہ کرتے ہیں",
 	"settings.pickRuleEdit.goodEnough": "کافی اچھا",
 	"settings.pickRuleEdit.goodEnoughAt": "کافی اچھا اس پر",
 	"settings.pickRuleEdit.goodEnoughHint": "فائل اس مرحلے پر پہنچ جائے تو HolyArrs بہتر کاپی ڈھونڈنا بند کر دیتا ہے۔",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "ہسپانوی ورژن",
 	"settings.pickRuleEdit.spanishVersionsHint": "اپنی پسند کی ہسپانوی ڈبنگ چنیں: اسپین کی کیسٹیلین یا لاطینی امریکہ کی لاطینو۔ جس کاپی کے نام میں ورژن نہ ہو وہ آپ کی چنی ہوئی کو کبھی نہیں بدلتی۔ کچھ نہ چنا: کوئی بھی۔",
 	"settings.pickRuleEdit.spanishCast": "کیسٹیلین (اسپین)",
-	"settings.pickRuleEdit.spanishLat": "لاطینو"
+	"settings.pickRuleEdit.spanishLat": "لاطینو",
+	"settings.pickRuleEdit.foldersDesc": "جب تک آپ کوئی فولڈر نہ چنیں، اس کوالٹی سیٹ کے نئے ٹائٹل یہاں جاتے ہیں۔",
+	"settings.pickRuleEdit.usualFolder": "معمول کا فولڈر"
 }

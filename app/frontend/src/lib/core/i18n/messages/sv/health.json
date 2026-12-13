@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Inget att kontrollera ännu: ingen källa eller nedladdare är tillagd.",
 	"health.sections.of": "av",
 	"health.sections.pctUsed": "{pct} % använt",
+	"health.sections.fullOn": "Full omkring {date} i den här takten",
 	"health.sections.readNote": "Läs hälsningen",
 	"health.support.heading": "HolyArrs byggs av en person, helt öppet.",
 	"health.support.p1": "Hej, jag heter Luis. Jag startade HolyArrs för att jag var trött på att köra sex appar för ett enda jobb. Nu är det en app som hittar, laddar ner, textar och sorterar dina serier och filmer, och den är gratis för alla som kör den.",

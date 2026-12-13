@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Ei vielä mitään tarkistettavaa: lähdettä tai lataajaa ei ole lisätty.",
 	"health.sections.of": "/",
 	"health.sections.pctUsed": "{pct} % käytetty",
+	"health.sections.fullOn": "Täynnä noin {date} tällä tahdilla",
 	"health.sections.readNote": "Lue muistiinpano",
 	"health.support.heading": "HolyArrsia tekee yksi ihminen, avoimesti.",
 	"health.support.p1": "Hei, olen Luis. Aloitin HolyArrsin, koska kyllästyin pyörittämään kuutta sovellusta yhteen tehtävään. Nyt se on yksi sovellus, joka löytää, lataa, tekstittää ja järjestää sarjasi ja elokuvasi, ja se on ilmainen kaikille, jotka sitä käyttävät.",

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "நலம் அடிக்கடி மாறுதல் health flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "காலி இடம் இதற்குக் கீழே இருந்தால் எச்சரி",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "காலி இடம் குறைவு வட்டு free space low disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "வட்டு இந்தக் காலத்துக்குள் நிரம்பும் என்றால் எச்சரி",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "வட்டு நிரம்பியது தேதி நாட்கள் கணிப்பு",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "புதிய HolyArrs ஐத் தேடு",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "புதுப்பிப்புச் சோதனை தினமும் நாட்கள் update check daily every days",
 	"settings.index.health.hs-upd.release-feed.label": "வெளியீட்டு ஊட்டம்",

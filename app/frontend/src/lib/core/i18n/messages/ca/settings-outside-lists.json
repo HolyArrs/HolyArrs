@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Afegeix",
 	"settings.outsideLists.which": "Quina llista",
 	"settings.outsideLists.folder": "Carpeta de la Biblioteca",
+	"settings.outsideLists.makeRequests": "Fes Sol·licituds en lloc d'això",
+	"settings.outsideLists.makeRequestsHint": "Els títols de la llista es converteixen en Sol·licituds fetes en nom teu i segueixen la teva configuració d'aprovació. Cadascun es demana una sola vegada.",
 	"settings.outsideLists.needShowFolder": "Primer afegeix una carpeta de la Biblioteca per a sèries a Configuració.",
 	"settings.outsideLists.needMovieFolder": "Primer afegeix una carpeta de la Biblioteca per a pel·lícules a Configuració.",
 	"settings.outsideLists.quality": "Qualitat",

@@ -63,7 +63,8 @@ For a child with an age limit, see [Kid accounts](kids.md).
 | --- | --- | --- | --- |
 | Request titles | Make requests | Yes | Yes |
 | Request 4K | Pick the 4K quality when asking | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
-| Requests approved without waiting | Requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
+| Movie requests approved without waiting | Movie and music requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
+| Show requests approved without waiting | Show requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Approve or turn down requests | Decide other people's requests | Yes | No |
 | Run the Library | Search, organise and manage Library work | Yes | No |
 | Change settings | Open and change ordinary settings | No | No |
@@ -77,7 +78,7 @@ Who can grant what:
 
 ## Choose what new people start with
 
-By default a new member can only ask. The owner can change that under **Settings > Users and roles > New people**. Tick any of **Request titles**, **Request 4K**, **Requests approved without waiting** and **4K requests approved without waiting** (that last one needs both **Request 4K** and **Requests approved without waiting**), then select **Save**.
+By default a new member can only ask. The owner can change that under **Settings > Users and roles > New people**. Tick any of **Request titles**, **Request 4K**, **Movie requests approved without waiting**, **Show requests approved without waiting** and **4K requests approved without waiting** (that last one needs **Request 4K** and at least one of the other two), then select **Save**.
 
 The list applies to everyone made from then on:
 

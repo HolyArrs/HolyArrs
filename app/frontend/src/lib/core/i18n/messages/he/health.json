@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "אין עדיין מה לבדוק: לא נוסף מקור או מוריד.",
 	"health.sections.of": "מתוך",
 	"health.sections.pctUsed": "{pct}% בשימוש",
+	"health.sections.fullOn": "בקצב הזה יתמלא בסביבות {date}",
 	"health.sections.readNote": "קריאת ההערה",
 	"health.support.heading": "את HolyArrs בונה אדם אחד, בגלוי.",
 	"health.support.p1": "היי, אני Luis. התחלתי את HolyArrs כי נמאס לי להריץ שש אפליקציות בשביל עבודה אחת. עכשיו זו אפליקציה אחת שמוצאת, מורידה, מוסיפה כתוביות ומסדרת את הסדרות והסרטים שלך, והיא חינמית לכל מי שמריץ אותה.",

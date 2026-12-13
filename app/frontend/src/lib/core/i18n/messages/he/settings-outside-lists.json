@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "מוסיפה",
 	"settings.outsideLists.which": "איזו רשימה",
 	"settings.outsideLists.folder": "תיקיית ספרייה",
+	"settings.outsideLists.makeRequests": "ליצור בקשות במקום",
+	"settings.outsideLists.makeRequestsHint": "כותרים ברשימה הופכים לבקשות בשמך ופועלים לפי הגדרות האישור שלך. כל אחד מתבקש פעם אחת בלבד.",
 	"settings.outsideLists.needShowFolder": "קודם הוסף בהגדרות תיקיית ספרייה לסדרות.",
 	"settings.outsideLists.needMovieFolder": "קודם הוסף בהגדרות תיקיית ספרייה לסרטים.",
 	"settings.outsideLists.quality": "איכות",

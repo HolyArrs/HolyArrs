@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "Kvalitātes pakāpes",
 	"settings.pickRuleEdit.stepsDesc": "Labākā augšā",
 	"settings.pickRuleEdit.stepsLegend": "Pakāpes, ko HolyArrs drīkst ņemt",
+	"settings.pickRuleEdit.equalAbove": "{step}: tāds pats rangs kā pakāpei augstāk",
+	"settings.pickRuleEdit.equalGroup": "Vienāds rangs: izšķir punkti",
 	"settings.pickRuleEdit.goodEnough": "Pietiekami labs",
 	"settings.pickRuleEdit.goodEnoughAt": "Pietiekami labs pie",
 	"settings.pickRuleEdit.goodEnoughHint": "HolyArrs pārstāj meklēt labāku kopiju, kad fails sasniedz šo pakāpi.",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "Spāņu versijas",
 	"settings.pickRuleEdit.spanishVersionsHint": "Izvēlies vēlamos spāņu dublējumus: kastīliešu no Spānijas vai Latino no Latīņamerikas. Kopija bez versijas nosaukumā nekad neaizstāj izvēlēto. Nekas: jebkura.",
 	"settings.pickRuleEdit.spanishCast": "Kastīliešu (Spānija)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "Jauni nosaukumi ar šo kvalitātes kopu nonāk šeit, ja neizvēlaties mapi.",
+	"settings.pickRuleEdit.usualFolder": "Parastā mape"
 }

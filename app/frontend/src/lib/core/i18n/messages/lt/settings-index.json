@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "būklė trikdys flap",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Įspėti, kai laisvos vietos mažiau nei",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "laisva vieta mažai diskas MB free space low",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Įspėti, kai diskas užsipildys per",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "diskas pilnas data dienos prognozė",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Tikrinti, ar yra naujesnis HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "naujinio patikra kasdien kas dienų update check",
 	"settings.index.health.hs-upd.release-feed.label": "Leidimų srautas",

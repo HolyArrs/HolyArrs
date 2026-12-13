@@ -117,5 +117,14 @@
 	"sources.groups.add": "Adaugă",
 	"sources.groups.download": "Descarcă",
 	"sources.groups.sent": "Trimis",
-	"sources.groups.sentTo": "Trimis la {name}"
+	"sources.groups.sentTo": "Trimis la {name}",
+	"sources.suggest.title": "Site-uri sugerate",
+	"sources.suggest.hint": "Nu este nevoie de cont. Apasă pe unul ca să îl adaugi.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Nu s-a putut adăuga Sursa",
+	"sources.suggest.all": "Toate",
+	"sources.suggest.more": "Alte site-uri integrate ({n})",
+	"sources.suggest.filter": "Arată site-uri pentru",
+	"sources.suggest.account": "Are nevoie de contul tău",
+	"sources.suggest.noneHere": "Nu mai sunt site-uri pentru asta."
 }

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "iechyd fflapio",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Rhybuddio pan fo'r lle rhydd o dan",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "lle rhydd isel disg MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Rhybuddio pan fydd disg yn llawn o fewn",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disg llawn dyddiad diwrnodau rhagolwg",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Gwirio am HolyArrs mwy newydd",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "diweddariad gwirio dyddiol bob dyddiau",
 	"settings.index.health.hs-upd.release-feed.label": "Ffrwd rhyddhau",

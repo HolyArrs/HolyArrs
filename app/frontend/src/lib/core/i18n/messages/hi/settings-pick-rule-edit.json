@@ -21,6 +21,8 @@
 	"settings.pickRuleEdit.steps": "क्वालिटी स्टेप",
 	"settings.pickRuleEdit.stepsDesc": "सबसे अच्छा सबसे ऊपर",
 	"settings.pickRuleEdit.stepsLegend": "HolyArrs जो स्टेप ले सकता है",
+	"settings.pickRuleEdit.equalAbove": "{step}: ऊपर वाले स्तर के बराबर",
+	"settings.pickRuleEdit.equalGroup": "बराबर दर्जा: अंक तय करते हैं",
 	"settings.pickRuleEdit.goodEnough": "काफ़ी अच्छा",
 	"settings.pickRuleEdit.goodEnoughAt": "काफ़ी अच्छा यहां से",
 	"settings.pickRuleEdit.goodEnoughHint": "फ़ाइल इस स्टेप पर पहुंचते ही HolyArrs बेहतर कॉपी खोजना बंद कर देता है।",
@@ -117,5 +119,7 @@
 	"settings.pickRuleEdit.spanishVersions": "स्पैनिश संस्करण",
 	"settings.pickRuleEdit.spanishVersionsHint": "अपनी पसंद की स्पैनिश डबिंग चुनें: स्पेन की कास्टिलियन या लैटिन अमेरिका की Latino। जिस कॉपी के नाम में संस्करण नहीं है, वह चुने हुए संस्करण की जगह कभी नहीं लेती। कुछ नहीं चुना: कोई भी।",
 	"settings.pickRuleEdit.spanishCast": "कास्टिलियन (स्पेन)",
-	"settings.pickRuleEdit.spanishLat": "Latino"
+	"settings.pickRuleEdit.spanishLat": "Latino",
+	"settings.pickRuleEdit.foldersDesc": "जब तक आप कोई फ़ोल्डर न चुनें, इस क्वालिटी सेट के नए टाइटल यहाँ जाते हैं।",
+	"settings.pickRuleEdit.usualFolder": "सामान्य फ़ोल्डर"
 }

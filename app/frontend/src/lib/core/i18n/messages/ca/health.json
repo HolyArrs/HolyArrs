@@ -187,6 +187,7 @@
 	"health.sections.nothingToCheck": "Encara no hi ha res per comprovar: no s'ha afegit cap font ni gestor de baixades.",
 	"health.sections.of": "de",
 	"health.sections.pctUsed": "{pct}% utilitzat",
+	"health.sections.fullOn": "Ple cap al {date} a aquest ritme",
 	"health.sections.readNote": "Llegeix la nota",
 	"health.support.heading": "HolyArrs el fa una sola persona, en obert.",
 	"health.support.p1": "Hola, soc en Luis. Vaig començar HolyArrs perquè estava cansat de fer servir sis apps per a una sola feina. Ara és una sola app que troba, descarrega, subtitula i endreça les teves sèries i pel·lícules, i és gratuïta per a tothom qui la fa servir.",

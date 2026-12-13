@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "صحت بار بار بدلنا",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "خالی جگہ اس سے کم ہو تو خبردار کریں",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "خالی جگہ کم ڈسک MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ڈسک اتنے عرصے میں بھرنے والی ہو تو خبردار کریں",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ڈسک بھری تاریخ دن اندازہ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "نیا HolyArrs دیکھیں",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "اپڈیٹ جانچ روزانہ ہر دن",
 	"settings.index.health.hs-upd.release-feed.label": "ریلیز فیڈ",

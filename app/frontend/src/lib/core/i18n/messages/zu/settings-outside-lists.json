@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Yengeza",
 	"settings.outsideLists.which": "Uhlu luphi",
 	"settings.outsideLists.folder": "Ifolda yeLabhulali",
+	"settings.outsideLists.makeRequests": "Yenza Izicelo esikhundleni salokho",
+	"settings.outsideLists.makeRequestsHint": "Izihloko ezisohlwini ziba Izicelo ezenziwe egameni lakho, futhi zilandela izilungiselelo zakho zokugunyaza. Ngasinye sicelwa kanye kuphela.",
 	"settings.outsideLists.needShowFolder": "Qala wengeze ifolda yeLabhulali yezinhlelo kuzilungiselelo.",
 	"settings.outsideLists.needMovieFolder": "Qala wengeze ifolda yeLabhulali yamamuvi kuzilungiselelo.",
 	"settings.outsideLists.quality": "Ikhwalithi",

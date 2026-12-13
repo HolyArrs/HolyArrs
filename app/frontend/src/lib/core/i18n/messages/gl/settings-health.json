@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} días",
 	"settings.health.lowSpace": "Avisar cando o espazo libre baixe de (MB)",
 	"settings.health.lowSpaceHint": "Por disco de cartafol da Biblioteca",
+	"settings.health.fullDays": "Avisar cando un disco vaia encher en (días)",
+	"settings.health.fullDaysHint": "Ao ritmo dos últimos 30 días. 0 desactívao",
 	"settings.health.minutes": "Comprobar cada (minutos)",
 	"settings.health.guard": "Avisar despois de tantas execucións seguidas",
 	"settings.health.guardHint": "Evita avisos por fallos puntuais",

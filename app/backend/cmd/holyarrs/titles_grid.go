@@ -105,6 +105,7 @@ type gridShow struct {
 	Seasons      []gridSeason        `json:"seasons"`
 	Episodes     int                 `json:"episodes"`
 	Missing      int                 `json:"missing"`
+	Gaps         int                 `json:"gaps,omitempty"`
 	NotOutYet    int                 `json:"not_out_yet"`
 	InLibrary    int                 `json:"in_library"`
 	BetterWanted int                 `json:"better_wanted"`
@@ -222,6 +223,7 @@ func gridOf(v discover.TitleView) gridTitle {
 			Seasons:      make([]gridSeason, 0, len(v.Show.Seasons)),
 			Episodes:     v.Show.Episodes,
 			Missing:      v.Show.Missing,
+			Gaps:         v.Show.Gaps,
 			NotOutYet:    v.Show.NotOutYet,
 			InLibrary:    v.Show.InLibrary,
 			BetterWanted: v.Show.BetterWanted,

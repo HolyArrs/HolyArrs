@@ -20,6 +20,8 @@
 	"settings.health.days": "{n} ngày",
 	"settings.health.lowSpace": "Cảnh báo khi dung lượng trống dưới (MB)",
 	"settings.health.lowSpaceHint": "Tính cho mỗi ổ đĩa của Thư mục thư viện",
+	"settings.health.fullDays": "Cảnh báo khi ổ đĩa sẽ đầy trong vòng (ngày)",
+	"settings.health.fullDaysHint": "Theo tốc độ của 30 ngày qua. 0 để tắt",
 	"settings.health.minutes": "Kiểm tra mỗi (phút)",
 	"settings.health.guard": "Cảnh báo sau số lần chạy liên tiếp này",
 	"settings.health.guardHint": "Tránh cảnh báo vì lỗi thoáng qua",

@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "ጤና መዋዠቅ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "ነፃ ቦታ ከዚህ ሲያንስ አስጠንቅቅ",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ነፃ ቦታ ዝቅተኛ ዲስክ MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "ዲስክ በዚህ ጊዜ ውስጥ የሚሞላ ከሆነ አስጠንቅቅ",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "ዲስክ ሙሉ ቀን ቀናት ትንበያ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "አዲስ HolyArrs መኖሩን ፈትሽ",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "ዝማኔ ፍተሻ በየቀኑ በየቀናት",
 	"settings.index.health.hs-upd.release-feed.label": "የልቀት ምግብ",

@@ -117,5 +117,14 @@
 	"sources.groups.add": "Engeza",
 	"sources.groups.download": "Landa",
 	"sources.groups.sent": "Kuthunyelwe",
-	"sources.groups.sentTo": "Kuthunyelwe ku-{name}"
+	"sources.groups.sentTo": "Kuthunyelwe ku-{name}",
+	"sources.suggest.title": "Amasayithi aphakanyisiwe",
+	"sources.suggest.hint": "Ayikho i-akhawunti edingekayo. Cindezela elilodwa ukuze ulifake.",
+	"sources.suggest.anime": "I-Anime",
+	"sources.suggest.failed": "Akukwazanga ukwengeza uMthombo",
+	"sources.suggest.all": "Konke",
+	"sources.suggest.more": "Amanye amasayithi akhelwe ngaphakathi ({n})",
+	"sources.suggest.filter": "Bonisa amasayithi e-",
+	"sources.suggest.account": "Idinga i-akhawunti yakho",
+	"sources.suggest.noneHere": "Awekho amanye amasayithi alokhu."
 }

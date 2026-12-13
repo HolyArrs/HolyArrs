@@ -321,6 +321,8 @@
 	"settings.index.health.hs-guard.alert-after-this-many-runs-in-a-row.words": "hälsa fladder",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.label": "Varna när ledigt utrymme är under",
 	"settings.index.health.hs-low.warn-when-free-space-is-under.words": "ledigt utrymme lågt disk MB",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.label": "Varna när en disk blir full inom",
+	"settings.index.health.hs-full.warn-when-a-disk-will-be-full-within.words": "disk full datum dagar prognos",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.label": "Sök efter en nyare HolyArrs",
 	"settings.index.health.update-check.check-for-a-newer-holyarrs.words": "uppdatering kontroll dagligen var dagar",
 	"settings.index.health.hs-upd.release-feed.label": "Releaseflöde",

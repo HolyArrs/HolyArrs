@@ -117,5 +117,14 @@
 	"sources.groups.add": "Добавить",
 	"sources.groups.download": "Скачать",
 	"sources.groups.sent": "Отправлено",
-	"sources.groups.sentTo": "Отправлено в {name}"
+	"sources.groups.sentTo": "Отправлено в {name}",
+	"sources.suggest.title": "Предлагаемые сайты",
+	"sources.suggest.hint": "Учётная запись не нужна. Нажмите, чтобы добавить.",
+	"sources.suggest.anime": "Аниме",
+	"sources.suggest.failed": "Не удалось добавить источник",
+	"sources.suggest.all": "Все",
+	"sources.suggest.more": "Другие встроенные сайты ({n})",
+	"sources.suggest.filter": "Показать сайты для",
+	"sources.suggest.account": "Нужна ваша учётная запись",
+	"sources.suggest.noneHere": "Других сайтов для этого нет."
 }

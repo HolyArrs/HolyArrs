@@ -65,11 +65,14 @@ type OutsideListInput struct {
 	PickRulesID     int64  `json:"pick_rules_id"`
 	KeepUpToDate    *bool  `json:"keep_up_to_date"`
 	SearchOnAdd     bool   `json:"search_on_add"`
-	ReleaseGate     string `json:"release_gate"`
-	Seasons         string `json:"seasons"`
-	NewSeasons      string `json:"new_seasons"`
-	Enabled         *bool  `json:"enabled"`
-	SyncEveryHours  int    `json:"sync_every_hours"`
+	// MakeRequests makes Requests instead of adding to the Library; an edit
+	// that leaves it out keeps what the list already does.
+	MakeRequests   *bool  `json:"make_requests"`
+	ReleaseGate    string `json:"release_gate"`
+	Seasons        string `json:"seasons"`
+	NewSeasons     string `json:"new_seasons"`
+	Enabled        *bool  `json:"enabled"`
+	SyncEveryHours int    `json:"sync_every_hours"`
 }
 
 // NormalListRef turns what a person pasted into the stored list reference.
@@ -234,6 +237,9 @@ func fill(ctx context.Context, tx *sql.Tx, in OutsideListInput, l *domain.Outsid
 	}
 	folder := in.LibraryFolderID
 	if folder == 0 {
+		folder = library.RulesFolder(ctx, tx, in.PickRulesID, kind)
+	}
+	if folder == 0 {
 		if err := tx.QueryRow(fillSQL, kind).Scan(&folder); errors.Is(err, sql.ErrNoRows) {
 			return noFolder
 		} else if err != nil {
@@ -275,6 +281,9 @@ func fill(ctx context.Context, tx *sql.Tx, in OutsideListInput, l *domain.Outsid
 	l.Enabled = in.Enabled == nil || *in.Enabled
 	l.SearchOnAdd, l.ReleaseGate, l.SyncEveryHours = in.SearchOnAdd, gate, every
 	l.Seasons, l.NewSeasons = seasons, newSeasons
+	if in.MakeRequests != nil {
+		l.MakeRequests = *in.MakeRequests
+	}
 	return nil
 }
 
@@ -284,8 +293,12 @@ func due(l domain.OutsideList, now time.Time) bool {
 }
 
 // describe words a sync result for the list's last_result field.
-func describe(r OutsideListResult) string {
-	s := fmt.Sprintf("%d on the list, %d added, %d already in the Library, %d on the Never-add list", r.Found, r.Added, r.Already, r.NeverAdd)
+func describe(r OutsideListResult, asking bool) string {
+	did, n, already := "added", r.Added, "already in the Library"
+	if asking {
+		did, n, already = "requested", r.Requested, "already in the Library or requested"
+	}
+	s := fmt.Sprintf("%d on the list, %d %s, %d %s, %d on the Never-add list", r.Found, n, did, r.Already, already, r.NeverAdd)
 	if r.Failed > 0 {
 		s += fmt.Sprintf(", %d could not be added", r.Failed)
 	}

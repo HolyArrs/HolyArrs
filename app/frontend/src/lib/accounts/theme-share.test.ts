@@ -1,39 +1,27 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BUILT_IN, contrast, parseColour } from './theme-file.ts';
+import { BUILT_IN, checkTheme, contrast, parseColour, type ThemeFile } from './theme-file.ts';
+const full = (t: ThemeFile) => { const c = checkTheme(t); return c.ok ? c.theme : t; };
 import { paint } from './theme-apply.ts';
-import { readShared, SHARE_PREFIX, themeFileText, toShareCode } from './theme-share.ts';
+import { readShared, themeFileName, themeFileText } from './theme-share.ts';
 
-async function codeOf(text: string): Promise<string> {
-	const cs = new CompressionStream('deflate-raw');
-	const out = await new Response(new Blob([text]).stream().pipeThrough(cs)).arrayBuffer();
-	return SHARE_PREFIX + Buffer.from(out).toString('base64url');
-}
+// Theme packs' theme files, kept as test copies (only HolyArrs is built in).
+const PACKS = import.meta.glob<ThemeFile>('./test-themes/*.json', { eager: true, import: 'default' });
 
-describe('share codes', () => {
-	it('round-trips every built-in theme and stays short enough for a chat message', async () => {
-		for (const t of BUILT_IN) {
-			const code = await toShareCode(t);
-			expect(code.startsWith(SHARE_PREFIX)).toBe(true);
-			expect(code).toMatch(/^ha-theme:[A-Za-z0-9_-]+$/);
-			expect(code.length, t.id).toBeLessThan(1400);
-			const back = await readShared(code);
-			expect(back.ok && back.theme).toEqual(t);
-		}
-	});
-
-	it('reads a pasted .json file and pasted JSON the same way', async () => {
-		const t = BUILT_IN[2];
+describe('theme files', () => {
+	it('reads a .holytheme file and pasted JSON the same way', async () => {
+		const t = PACKS['./test-themes/matrix.json'];
 		const a = await readShared(themeFileText(t));
 		const b = await readShared('  ' + JSON.stringify(t) + '\n');
-		expect(a.ok && a.theme).toEqual(t);
-		expect(b.ok && b.theme).toEqual(t);
+		expect(a.ok && a.theme).toEqual(full(t));
+		expect(b.ok && b.theme).toEqual(full(t));
 	});
 
-	it('turns away broken codes and a code that unpacks to more than 8 KB', async () => {
-		expect((await readShared('ha-theme:!!!')).ok).toBe(false);
-		expect((await readShared('ha-theme:AAAA')).ok).toBe(false);
-		const bomb = await codeOf(JSON.stringify({ ...BUILT_IN[0], name: 'x', pad: ' '.repeat(200_000) }));
-		const r = await readShared(bomb);
+	it('names the file after the theme with the .holytheme ending', () => {
+		expect(themeFileName(BUILT_IN[0])).toBe(`${BUILT_IN[0].id}.holytheme`);
+	});
+
+	it('turns away a file bigger than 8 KB', async () => {
+		const r = await readShared(JSON.stringify({ ...BUILT_IN[0], name: 'x', pad: ' '.repeat(200_000) }));
 		expect(r).toEqual({ ok: false, error: 'too big' });
 	});
 });
@@ -51,7 +39,7 @@ describe('importing hostile theme JSON', () => {
 			shape: { radius: -50, border: 99, shadow: 'inset 0 0 9999px red' },
 			effects: { glass: 1, glow: true, pattern: 'url(x)', motion: 'fast' }
 		};
-		const r = await readShared(await codeOf(JSON.stringify(hostile)));
+		const r = await readShared(JSON.stringify(hostile));
 		expect(r.ok).toBe(true);
 		if (!r.ok) return;
 		const text = JSON.stringify(r.theme);
@@ -60,7 +48,7 @@ describe('importing hostile theme JSON', () => {
 		expect(r.theme.light!.bg).toBe(BUILT_IN[0].light!.bg);
 		expect(r.theme.type).toEqual({ display: 'geist', ui: 'geist', weight: 900, uppercase: false, tracking: -0.05 });
 		expect(r.theme.shape).toEqual({ radius: 0, border: 2, shadow: 'soft', controls: 'modern' });
-		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal', particles: 'none', amount: 50, logo: 'none' });
+		expect(r.theme.effects).toEqual({ glass: false, glow: true, pattern: 'none', motion: 'normal', particles: 'none', amount: 50, logo: 'none', size: 1, speed: 1, tint: 'own' });
 		expect(r.nudged.map((n) => n.key)).toEqual(expect.arrayContaining(['bg', 'accent', 'text']));
 	});
 
@@ -87,12 +75,12 @@ describe('accent colour', () => {
 
 	it('leaves HolyArrs untouched without an accent, and sets shape and title switches for Retro', () => {
 		expect(paint(BUILT_IN[0])).toEqual({ vars: { light: {}, dark: {} }, flags: {} });
-		const retro = paint(BUILT_IN.find((t) => t.id === 'retro')!);
+		const retro = paint(PACKS['./test-themes/retro.json']);
 		expect(retro.flags).toEqual({ shadow: 'hard', border: '1', controls: 'classic' });
 		expect(retro.vars.light!['--font-title']).toContain('Georgia');
 		expect(retro.vars.light!['--title-tracking']).toBe('0em');
 		expect(retro.vars.light!['--radius-scale']).toBe('0');
-		const matrix = paint(BUILT_IN.find((t) => t.id === 'matrix')!);
+		const matrix = paint(PACKS['./test-themes/matrix.json']);
 		expect(matrix.flags).toMatchObject({ glow: '', particles: 'code' });
 	});
 });
@@ -115,16 +103,17 @@ describe('theme store', () => {
 		expect(s.theme.choice).toBe('dark');
 		expect(s.theme.colourBlind).toBe(true);
 		expect(s.activeTheme().id).toBe('holyarrs');
-		s.useSigninTheme({ id: 'ocean', mode: 'light' });
-		expect(s.theme.id).toBe('ocean');
+		s.useSigninTheme({ id: 'holyarrs', mode: 'light' });
+		expect(s.theme.id).toBe('holyarrs');
 		expect(s.theme.choice).toBe('dark');
 	});
 
 	it('switches, keeps the last three used and gives back the pick before for Undo', async () => {
 		const s = await import('./theme.svelte.ts');
-		for (const id of ['matrix', 'retro', 'ocean', 'christmas']) s.switchTheme({ id });
+		const pack = (id: string) => ({ id, file: PACKS[`./test-themes/${id}.json`] });
+		for (const id of ['matrix', 'retro', 'ocean', 'christmas']) s.switchTheme(pack(id));
 		expect(s.recentThemes()).toEqual(['christmas', 'ocean', 'retro']);
-		const before = s.switchTheme({ id: 'matrix', mode: 'dark' });
+		const before = s.switchTheme({ ...pack('matrix'), mode: 'dark' });
 		expect(before).toMatchObject({ id: 'christmas', mode: 'system' });
 		expect(document.documentElement.dataset.theme).toBe('dark');
 		expect(JSON.parse(localStorage.getItem(s.KEY_V2)!)).toMatchObject({ id: 'matrix', mode: 'dark' });
@@ -143,7 +132,7 @@ describe('theme store', () => {
 
 	it('keeps an own theme with the copy, so a reload can show it before the server answers', async () => {
 		const s = await import('./theme.svelte.ts');
-		const own = { ...BUILT_IN[2], id: 'my-neon', name: 'My neon' };
+		const own = { ...PACKS['./test-themes/matrix.json'], id: 'my-neon', name: 'My neon' };
 		s.setThemePick({ id: 'my-neon', mine: 7, file: own });
 		const kept = JSON.parse(localStorage.getItem(s.KEY_V2)!);
 		expect(kept).toMatchObject({ id: 'my-neon', mine: 7 });

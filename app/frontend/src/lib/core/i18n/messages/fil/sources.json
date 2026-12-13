@@ -117,5 +117,14 @@
 	"sources.groups.add": "Idagdag",
 	"sources.groups.download": "I-download",
 	"sources.groups.sent": "Naipadala",
-	"sources.groups.sentTo": "Naipadala sa {name}"
+	"sources.groups.sentTo": "Naipadala sa {name}",
+	"sources.suggest.title": "Mga iminumungkahing site",
+	"sources.suggest.hint": "Hindi kailangan ng account. Pindutin ang isa para idagdag.",
+	"sources.suggest.anime": "Anime",
+	"sources.suggest.failed": "Hindi naidagdag ang Source",
+	"sources.suggest.all": "Lahat",
+	"sources.suggest.more": "Iba pang built-in na site ({n})",
+	"sources.suggest.filter": "Ipakita ang mga site para sa",
+	"sources.suggest.account": "Kailangan ang iyong account",
+	"sources.suggest.noneHere": "Wala nang ibang site para rito."
 }

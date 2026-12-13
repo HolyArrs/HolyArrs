@@ -23,6 +23,8 @@
 	"settings.outsideLists.adds": "Pievieno",
 	"settings.outsideLists.which": "Kurš saraksts",
 	"settings.outsideLists.folder": "Bibliotēkas mape",
+	"settings.outsideLists.makeRequests": "Tā vietā veidot Pieprasījumus",
+	"settings.outsideLists.makeRequestsHint": "Saraksta nosaukumi kļūst par Pieprasījumiem tavā vārdā un ievēro tavus apstiprināšanas iestatījumus. Katrs tiek pieprasīts tikai vienreiz.",
 	"settings.outsideLists.needShowFolder": "Vispirms iestatījumos pievieno seriālu Bibliotēkas mapi.",
 	"settings.outsideLists.needMovieFolder": "Vispirms iestatījumos pievieno filmu Bibliotēkas mapi.",
 	"settings.outsideLists.quality": "Kvalitāte",
