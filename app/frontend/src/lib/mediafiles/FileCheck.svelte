@@ -145,7 +145,7 @@
 	section { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; min-width: 0; }
 	.row { display: flex; flex-wrap: wrap; gap: 8px; }
 	.rows { list-style: none; margin: 0; padding: 0; width: 100%; max-height: 260px; overflow-y: auto; }
-	.rows li { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
+	.rows li { display: flex; flex-direction: column; align-items: flex-start; text-align: start; gap: 2px; padding: 8px 0; border-bottom: 1px solid var(--line); min-width: 0; overflow-wrap: anywhere; }
 	.rows label { display: flex; align-items: center; gap: 8px; }
 	.path { color: var(--text-muted); }
 </style>
