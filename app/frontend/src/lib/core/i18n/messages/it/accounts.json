@@ -145,7 +145,7 @@
 	"accounts.sso.showButton": "Mostra il pulsante dell'accesso singolo nella pagina di accesso",
 	"accounts.sso.issuerHint": "L'indirizzo dell'emittente del provider, esattamente come lo pubblica (https://).",
 	"accounts.sso.test": "Prova",
-	"accounts.sso.secretLabel": "Client secret",
+	"accounts.sso.secretLabel": "Segreto client",
 	"accounts.sso.secretSaved": "Un segreto è salvato; non viene mai mostrato. Lascia vuoto per tenerlo.",
 	"accounts.sso.secretNew": "Tenuto cifrato e non più mostrato.",
 	"accounts.sso.publicClient": "Client pubblico (senza segreto; il provider è configurato per questo)",

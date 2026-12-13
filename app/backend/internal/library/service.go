@@ -42,6 +42,8 @@ type Service struct {
 	// half adopted records its files as found before adoption takes them.
 	adoptGateOnce sync.Once
 	adoptGate     chan struct{}
+	// rescanPaused is set by tests only.
+	rescanPaused func(stage string)
 
 	Store    *database.Store
 	Queue    *jobs.Queue

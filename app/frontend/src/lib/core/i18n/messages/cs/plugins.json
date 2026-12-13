@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Správci",
 	"plugins.pageForEveryone": "Všichni přihlášení",
 	"plugins.pageForKids": "Všichni, i děti",
-	"plugins.scope.mediaServersProvider": "Fungovat jako mediální server: obnovit knihovnu, vypsat lidi a sdílet, co sledovali"
+	"plugins.scope.mediaServersProvider": "Fungovat jako mediální server: obnovit knihovnu, vypsat lidi a sdílet, co sledovali",
+	"plugins.cat.community": "Komunita",
+	"plugins.cat.libraryTools": "Nástroje knihovny",
+	"plugins.cat.mediaServers": "Mediální servery",
+	"plugins.cat.remoteAccess": "Vzdálený přístup",
+	"plugins.cat.sources": "Zdroje",
+	"plugins.cat.tools": "Nástroje",
+	"plugins.download": "{n} stažení"
 }

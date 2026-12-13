@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Quản trị viên",
 	"plugins.pageForEveryone": "Mọi người đã đăng nhập",
 	"plugins.pageForKids": "Mọi người, cả trẻ em",
-	"plugins.scope.mediaServersProvider": "Làm máy chủ media: làm mới thư viện, liệt kê người dùng và chia sẻ những gì họ đã xem"
+	"plugins.scope.mediaServersProvider": "Làm máy chủ media: làm mới thư viện, liệt kê người dùng và chia sẻ những gì họ đã xem",
+	"plugins.cat.community": "Cộng đồng",
+	"plugins.cat.libraryTools": "Công cụ thư viện",
+	"plugins.cat.mediaServers": "Máy chủ media",
+	"plugins.cat.remoteAccess": "Truy cập từ xa",
+	"plugins.cat.sources": "Nguồn",
+	"plugins.cat.tools": "Công cụ",
+	"plugins.download": "{n} lượt tải"
 }

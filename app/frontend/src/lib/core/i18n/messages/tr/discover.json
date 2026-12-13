@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} bölüm",
 	"discover.titlePage.rated": "Yaş sınırı",
 	"discover.titlePage.status": "Durum",
+	"discover.titlePage.status.returning": "Geri dönüyor",
+	"discover.titlePage.status.ended": "Sona erdi",
+	"discover.titlePage.status.canceled": "İptal edildi",
+	"discover.titlePage.status.inProduction": "Yapım aşamasında",
+	"discover.titlePage.status.planned": "Planlandı",
+	"discover.titlePage.status.pilot": "Pilot",
 	"discover.titlePage.regionsOfOrigin": "Menşe bölgeleri",
 	"discover.titlePage.regionOfOrigin": "Menşe bölgesi",
 	"discover.titlePage.originalLanguage": "Özgün dil",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Türler",
 	"discover.searchFilters.genresNote": "Eklemek için bir kez, hariç tutmak için tekrar, temizlemek için tekrar dokun",
 	"discover.searchPlain.ratedRange": "puanı {from} ile {to} arası",
-	"discover.searchPlain.ratedUpTo": "puanı en fazla {n}"
+	"discover.searchPlain.ratedUpTo": "puanı en fazla {n}",
+	"discover.calWindow.goToAlbum": "Albüme git",
+	"discover.calWindow.goToShow": "Diziye git",
+	"discover.calWindow.goToMovie": "Filme git"
 }

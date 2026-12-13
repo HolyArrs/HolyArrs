@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "ผู้ดูแล",
 	"plugins.pageForEveryone": "ทุกคนที่ลงชื่อเข้าใช้",
 	"plugins.pageForKids": "ทุกคน รวมถึงเด็ก",
-	"plugins.scope.mediaServersProvider": "ทำงานเป็นเซิร์ฟเวอร์สื่อ: รีเฟรชคลัง แสดงรายชื่อผู้ใช้ และบอกว่าพวกเขาดูอะไรไปแล้ว"
+	"plugins.scope.mediaServersProvider": "ทำงานเป็นเซิร์ฟเวอร์สื่อ: รีเฟรชคลัง แสดงรายชื่อผู้ใช้ และบอกว่าพวกเขาดูอะไรไปแล้ว",
+	"plugins.cat.community": "ชุมชน",
+	"plugins.cat.libraryTools": "เครื่องมือคลัง",
+	"plugins.cat.mediaServers": "เซิร์ฟเวอร์สื่อ",
+	"plugins.cat.remoteAccess": "เข้าถึงระยะไกล",
+	"plugins.cat.sources": "แหล่งที่มา",
+	"plugins.cat.tools": "เครื่องมือ",
+	"plugins.download": "ดาวน์โหลด {n} ครั้ง"
 }

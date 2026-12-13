@@ -99,6 +99,8 @@
 	"settings.downloaders.wrong": "When downloads go wrong",
 	"settings.downloaders.removeFailedDl": "Remove failed downloads from the Downloader",
 	"settings.downloaders.removeFailedHint": "Deletes their files too",
+	"settings.downloaders.removeStalled": "Remove stalled and dead torrents too",
+	"settings.downloaders.removeStalledHint": "Off keeps them seeding. A torrent tagged holyarrs-keep is never failed for stalling.",
 	"settings.downloaders.failedNothing": "When a download fails and nothing else passes",
 	"settings.downloaders.failedNothingHint": "Only when no copy is in place. Keep waiting goes on looking at new Releases.",
 	"settings.downloaders.failedAsk": "Ask me",

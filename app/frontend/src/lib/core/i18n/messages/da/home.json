@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "går tabt, hvis containeren genskabes",
 	"home.downloads": "Downloads",
 	"home.waitingForTheirFiles": "venter på deres filer",
+	"home.waitingToBeCleared": "venter på at blive ryddet væk",
+	"home.noSaveFolder": "har ingen gemmemappe",
+	"home.noSaveFolderMany": "har ingen gemmemappe",
 	"home.masterKey": "Hovednøgle",
 	"home.noKeyKitSaved": "intet nøglesæt gemt",
 	"home.trailers": "Trailere",
@@ -55,6 +58,7 @@
 	"home.health": "sundhed",
 	"home.homeCouldNotCheck": "Hjem kunne ikke tjekke {what} lige nu.",
 	"home.needADecision": "{n} kræver en beslutning",
+	"home.needADecisionOne": "{n} kræver en beslutning",
 	"home.downloadsFailed": "{n} downloads mislykkedes",
 	"home.moreOnHealth": "{n} flere under Sundhed",
 	"home.moreOnStatus": "{n} flere under Status",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Metadataserveren er nede",
 	"home.metadataServerOnline": "Metadataserveren er online",
 	"home.homeCouldNotRead3": "Hjem kunne ikke læse downloads lige nu.",
-	"home.waitingToBeCleared": "venter på at blive ryddet væk",
-	"home.noSaveFolder": "har ingen gemmemappe",
-	"home.noSaveFolderMany": "har ingen gemmemappe",
 	"home.off": "Fra",
 	"home.sourcesOff": "Slået fra i Dele",
 	"home.noneForSources": "mangler til det, dine kilder finder",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Populære udgivelser, der kommer i denne uge",
 	"home.peopleCheck": "Personkontrol",
 	"home.cantReadUsers": "brugerlisten kan ikke læses",
+	"home.pluginImportCheck": "Plugin-importtjek",
 	"home.joined.title": "Velkommen, {name}",
 	"home.joined.find": "Find noget i {explore} eller {search}.",
 	"home.joined.ask": "Tryk på {request} på en titel for at få den. Du kan bede om:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Forstået",
 	"home.joined.explore": "Åbn {explore}",
 	"home.joined.watch": "Se på {server}: log ind som {account}.",
-	"home.joined.open": "Åbn {server}",
-	"home.pluginImportCheck": "Plugin-importtjek"
+	"home.joined.open": "Åbn {server}"
 }

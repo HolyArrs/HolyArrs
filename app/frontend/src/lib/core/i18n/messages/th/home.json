@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "จะหายไปถ้าสร้างคอนเทนเนอร์ใหม่",
 	"home.downloads": "ดาวน์โหลด",
 	"home.waitingForTheirFiles": "รอไฟล์ของมัน",
+	"home.waitingToBeCleared": "รอการล้าง",
+	"home.noSaveFolder": "ยังไม่ได้ตั้งโฟลเดอร์บันทึก",
+	"home.noSaveFolderMany": "ยังไม่ได้ตั้งโฟลเดอร์บันทึก",
 	"home.masterKey": "คีย์หลัก",
 	"home.noKeyKitSaved": "ไม่ได้บันทึกชุดคีย์",
 	"home.trailers": "ตัวอย่างหนัง",
@@ -55,6 +58,7 @@
 	"home.health": "สถานะ",
 	"home.homeCouldNotCheck": "หน้าหลักตรวจ{what}ไม่ได้ในตอนนี้",
 	"home.needADecision": "{n} รายการต้องตัดสินใจ",
+	"home.needADecisionOne": "{n} รายการรอการตัดสินใจ",
 	"home.downloadsFailed": "ดาวน์โหลดล้มเหลว {n} รายการ",
 	"home.moreOnHealth": "อีก {n} รายการในสถานะ",
 	"home.moreOnStatus": "อีก {n} รายการในสถานะ",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "เซิร์ฟเวอร์เมทาดาทาล่ม",
 	"home.metadataServerOnline": "เซิร์ฟเวอร์เมทาดาทาออนไลน์",
 	"home.homeCouldNotRead3": "หน้าหลักอ่านดาวน์โหลดไม่ได้ในตอนนี้",
-	"home.waitingToBeCleared": "รอการล้าง",
-	"home.noSaveFolder": "ยังไม่ได้ตั้งโฟลเดอร์บันทึก",
-	"home.noSaveFolderMany": "ยังไม่ได้ตั้งโฟลเดอร์บันทึก",
 	"home.off": "ปิด",
 	"home.sourcesOff": "ปิดอยู่ในส่วนเสริม",
 	"home.noneForSources": "ไม่มีสำหรับสิ่งที่แหล่งที่มาของคุณพบ",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "ผลงานยอดนิยมที่มาสัปดาห์นี้",
 	"home.peopleCheck": "ตรวจสอบผู้ใช้",
 	"home.cantReadUsers": "อ่านรายชื่อผู้ใช้ไม่ได้",
+	"home.pluginImportCheck": "การตรวจก่อนนำเข้าของปลั๊กอิน",
 	"home.joined.title": "ยินดีต้อนรับ {name}",
 	"home.joined.find": "หาสิ่งที่ชอบใน {explore} หรือ {search}",
 	"home.joined.ask": "แตะ {request} ที่เรื่องที่ต้องการเพื่อรับมา คุณขอได้:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "เข้าใจแล้ว",
 	"home.joined.explore": "เปิด {explore}",
 	"home.joined.watch": "ดูบน {server}: ลงชื่อเข้าใช้เป็น {account}",
-	"home.joined.open": "เปิด {server}",
-	"home.pluginImportCheck": "การตรวจก่อนนำเข้าของปลั๊กอิน"
+	"home.joined.open": "เปิด {server}"
 }

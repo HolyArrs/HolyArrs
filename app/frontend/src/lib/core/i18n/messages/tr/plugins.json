@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Yöneticiler",
 	"plugins.pageForEveryone": "Oturum açmış herkes",
 	"plugins.pageForKids": "Herkes, çocuklar da",
-	"plugins.scope.mediaServersProvider": "Medya sunucusu olarak çalışmak: kitaplığını yenilemek, kişilerini listelemek ve ne izlediklerini paylaşmak"
+	"plugins.scope.mediaServersProvider": "Medya sunucusu olarak çalışmak: kitaplığını yenilemek, kişilerini listelemek ve ne izlediklerini paylaşmak",
+	"plugins.cat.community": "Topluluk",
+	"plugins.cat.libraryTools": "Kütüphane araçları",
+	"plugins.cat.mediaServers": "Medya sunucuları",
+	"plugins.cat.remoteAccess": "Uzaktan erişim",
+	"plugins.cat.sources": "Kaynaklar",
+	"plugins.cat.tools": "Araçlar",
+	"plugins.download": "{n} indirme"
 }

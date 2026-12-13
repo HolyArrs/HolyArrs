@@ -152,7 +152,7 @@
 				<button type="button" class="it act stk" class:busy={a.busy} disabled={a.disabled} aria-busy={a.busy || undefined} aria-label={actionName(a)} onclick={() => a.run?.()} data-testid="tb-{a.key}-btn"><span class="ic"><Icon name={a.icon} size={20} /></span><span class="lb">{a.label}</span></button>
 			{/if}
 		</span>
-		{#if a.more}<TopMenu label={t('downloads.bar.moreActions', { key: a.key })} items={a.more} />{/if}
+		{#if a.more}<TopMenu label={t('downloads.bar.moreActions', { key: a.label })} items={a.more} />{/if}
 	</span>
 {/snippet}
 

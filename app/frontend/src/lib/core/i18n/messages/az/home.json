@@ -58,6 +58,7 @@
 	"home.health": "sağlamlığı",
 	"home.homeCouldNotCheck": "Ana səhifə hazırda {what} yoxlaya bilmədi.",
 	"home.needADecision": "{n} qərar gözləyir",
+	"home.needADecisionOne": "{n} qərar gözləyir",
 	"home.downloadsFailed": "{n} yükləmə alınmadı",
 	"home.moreOnHealth": "Sağlamlıqda daha {n}",
 	"home.moreOnStatus": "Vəziyyətdə daha {n}",

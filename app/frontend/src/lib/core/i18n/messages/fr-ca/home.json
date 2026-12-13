@@ -58,6 +58,7 @@
 	"home.health": "la santé",
 	"home.homeCouldNotCheck": "L'accueil n'a pas pu vérifier {what} pour le moment.",
 	"home.needADecision": "{n} attendent une décision",
+	"home.needADecisionOne": "{n} demande une décision",
 	"home.downloadsFailed": "{n} téléchargements ont échoué",
 	"home.moreOnHealth": "{n} de plus dans Santé",
 	"home.moreOnStatus": "{n} de plus dans État",

@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Admins",
 	"plugins.pageForEveryone": "Alle Angemeldeten",
 	"plugins.pageForKids": "Alle, auch Kinder",
-	"plugins.scope.mediaServersProvider": "Als Medienserver arbeiten: seine Bibliothek aktualisieren, seine Personen auflisten und teilen, was sie geschaut haben"
+	"plugins.scope.mediaServersProvider": "Als Medienserver arbeiten: seine Bibliothek aktualisieren, seine Personen auflisten und teilen, was sie geschaut haben",
+	"plugins.cat.community": "Community",
+	"plugins.cat.libraryTools": "Bibliothekswerkzeuge",
+	"plugins.cat.mediaServers": "Medienserver",
+	"plugins.cat.remoteAccess": "Fernzugriff",
+	"plugins.cat.sources": "Quellen",
+	"plugins.cat.tools": "Werkzeuge",
+	"plugins.download": "{n} Download"
 }

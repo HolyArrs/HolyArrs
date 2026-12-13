@@ -58,6 +58,7 @@
 	"home.health": "денсаулықты",
 	"home.homeCouldNotCheck": "Басты бет қазір {what} тексере алмады.",
 	"home.needADecision": "{n} шешім күтуде",
+	"home.needADecisionOne": "{n} шешім күтуде",
 	"home.downloadsFailed": "{n} жүктеу сәтсіз",
 	"home.moreOnHealth": "Денсаулық бөлімінде тағы {n}",
 	"home.moreOnStatus": "Күй бөлімінде тағы {n}",

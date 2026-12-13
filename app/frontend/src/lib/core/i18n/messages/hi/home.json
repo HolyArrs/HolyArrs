@@ -58,6 +58,7 @@
 	"home.health": "हेल्थ",
 	"home.homeCouldNotCheck": "होम अभी {what} की जांच नहीं कर सका।",
 	"home.needADecision": "{n} को फ़ैसला चाहिए",
+	"home.needADecisionOne": "{n} पर फ़ैसला बाकी है",
 	"home.downloadsFailed": "{n} डाउनलोड फ़ेल हुए",
 	"home.moreOnHealth": "हेल्थ में {n} और",
 	"home.moreOnStatus": "स्टेटस में {n} और",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "इस हफ़्ते आ रही लोकप्रिय रिलीज़",
 	"home.peopleCheck": "लोगों की जाँच",
 	"home.cantReadUsers": "उपयोगकर्ता सूची पढ़ी नहीं जा सकती",
+	"home.pluginImportCheck": "प्लगइन इंपोर्ट जाँच",
 	"home.joined.title": "स्वागत है, {name}",
 	"home.joined.find": "{explore} या {search} में कुछ खोजें।",
 	"home.joined.ask": "पाने के लिए किसी टाइटल पर {request} दबाएँ। आप माँग सकते हैं:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "समझ गया",
 	"home.joined.explore": "{explore} खोलें",
 	"home.joined.watch": "{server} पर देखें: {account} के रूप में साइन इन करें।",
-	"home.joined.open": "{server} खोलें",
-	"home.pluginImportCheck": "प्लगइन इंपोर्ट जाँच"
+	"home.joined.open": "{server} खोलें"
 }

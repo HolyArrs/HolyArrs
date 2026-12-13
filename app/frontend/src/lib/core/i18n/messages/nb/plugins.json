@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Administratorer",
 	"plugins.pageForEveryone": "Alle som er logget inn",
 	"plugins.pageForKids": "Alle, også barn",
-	"plugins.scope.mediaServersProvider": "Fungere som medieserver: oppdatere biblioteket sitt, vise personene sine og dele hva de har sett"
+	"plugins.scope.mediaServersProvider": "Fungere som medieserver: oppdatere biblioteket sitt, vise personene sine og dele hva de har sett",
+	"plugins.cat.community": "Fellesskap",
+	"plugins.cat.libraryTools": "Bibliotekverktøy",
+	"plugins.cat.mediaServers": "Medieservere",
+	"plugins.cat.remoteAccess": "Fjerntilgang",
+	"plugins.cat.sources": "Kilder",
+	"plugins.cat.tools": "Verktøy",
+	"plugins.download": "{n} nedlasting"
 }

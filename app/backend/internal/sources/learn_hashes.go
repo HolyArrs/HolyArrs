@@ -23,7 +23,7 @@ var learnBudget = 10 * time.Second
 // ErrLinkSlowDown is what LinkHash returns when the site answers 429. The words are the same as for any other refusal.
 var ErrLinkSlowDown = errors.New("the Source refused the Release file")
 
-// learnHashes finds the info hash of torrent listings that gave none, by reading their link, so the seeder check can ask trackers about them. The sites that invent seeder counts are often these. The listings with the highest claimed counts go first, at most learnMost of them, learnAtOnce at a time, within learnBudget in all. A private torrent, a link that fails, or one that is too slow is left alone and keeps the site's number. A Source found to be private is not read again until the app restarts, and one with a pick limit is never read. all is changed in place.
+// learnHashes finds the info hash of torrent listings that gave none, by reading their link, so the seeder check can ask trackers about them. The sites that invent seeder counts are often these. The listings with the highest claimed counts go first, at most learnMost of them, learnAtOnce at a time, within learnBudget in all. A private torrent, a link that fails, or one that is too slow is left alone and keeps the site's number. A Source whose listings state a seeding duty is private and none of its links is read. A Source found to be private is not read again until the app restarts, and one with a pick limit is never read. all is changed in place.
 func (s *Searcher) learnHashes(ctx context.Context, all []found) { s.learnTier(ctx, all, nil) }
 
 // learnTier is learnHashes for the listings want accepts (all of them when want is nil); the cap of learnMost counts only those.
@@ -31,14 +31,18 @@ func (s *Searcher) learnTier(ctx context.Context, all []found, want func(int) bo
 	if s.LinkHash == nil {
 		return
 	}
+	for _, f := range all {
+		if f.item.Private {
+			s.privateLinks.Store(linkSite(f.src), true)
+		}
+	}
 	var todo []int
 	for i, f := range all {
-		l := strings.ToLower(f.item.Link)
 		// A Source with a pick limit counts every file read, and a private one's hash is of no use.
 		if _, private := s.privateLinks.Load(linkSite(f.src)); private || f.src.Limits.GrabsPerWindow > 0 || builtInPrivate(f.src) {
 			continue
 		}
-		if (want == nil || want(i)) && f.item.Protocol == "torrent" && listingHash(f.item.InfoHash, f.item.Link) == "" && (strings.HasPrefix(l, "http://") || strings.HasPrefix(l, "https://")) {
+		if (want == nil || want(i)) && needsLinkRead(f) {
 			todo = append(todo, i)
 		}
 	}

@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "מנהלים",
 	"plugins.pageForEveryone": "כל המחוברים",
 	"plugins.pageForKids": "כולם, גם ילדים",
-	"plugins.scope.mediaServersProvider": "לפעול כשרת מדיה: לרענן את הספרייה שלו, להציג את האנשים שלו ולשתף מה הם צפו"
+	"plugins.scope.mediaServersProvider": "לפעול כשרת מדיה: לרענן את הספרייה שלו, להציג את האנשים שלו ולשתף מה הם צפו",
+	"plugins.cat.community": "קהילה",
+	"plugins.cat.libraryTools": "כלי ספרייה",
+	"plugins.cat.mediaServers": "שרתי מדיה",
+	"plugins.cat.remoteAccess": "גישה מרחוק",
+	"plugins.cat.sources": "מקורות",
+	"plugins.cat.tools": "כלים",
+	"plugins.download": "הורדה {n}"
 }

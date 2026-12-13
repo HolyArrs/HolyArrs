@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} एपिसोड",
 	"discover.titlePage.rated": "रेटिङ",
 	"discover.titlePage.status": "स्थिति",
+	"discover.titlePage.status.returning": "जारी",
+	"discover.titlePage.status.ended": "सकियो",
+	"discover.titlePage.status.canceled": "रद्द गरियो",
+	"discover.titlePage.status.inProduction": "निर्माणमा",
+	"discover.titlePage.status.planned": "योजनाबद्ध",
+	"discover.titlePage.status.pilot": "पाइलट",
 	"discover.titlePage.regionsOfOrigin": "उत्पत्ति क्षेत्रहरू",
 	"discover.titlePage.regionOfOrigin": "उत्पत्ति क्षेत्र",
 	"discover.titlePage.originalLanguage": "मूल भाषा",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "विधाहरू",
 	"discover.searchFilters.genresNote": "समावेश गर्न एक पटक, बाहिर राख्न फेरि, खाली गर्न फेरि थिच्नुहोस्",
 	"discover.searchPlain.ratedRange": "{from} देखि {to} रेटिङ",
-	"discover.searchPlain.ratedUpTo": "{n} सम्म रेटिङ"
+	"discover.searchPlain.ratedUpTo": "{n} सम्म रेटिङ",
+	"discover.calWindow.goToAlbum": "एल्बममा जानुहोस्",
+	"discover.calWindow.goToShow": "शोमा जानुहोस्",
+	"discover.calWindow.goToMovie": "चलचित्रमा जानुहोस्"
 }

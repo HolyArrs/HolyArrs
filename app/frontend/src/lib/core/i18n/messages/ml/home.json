@@ -58,6 +58,7 @@
 	"home.health": "ആരോഗ്യം",
 	"home.homeCouldNotCheck": "ഹോമിന് ഇപ്പോൾ {what} പരിശോധിക്കാനായില്ല.",
 	"home.needADecision": "{n} എണ്ണത്തിന് തീരുമാനം വേണം",
+	"home.needADecisionOne": "{n} എണ്ണത്തിന് തീരുമാനം വേണം",
 	"home.downloadsFailed": "{n} ഡൗൺലോഡുകൾ പരാജയപ്പെട്ടു",
 	"home.moreOnHealth": "ആരോഗ്യത്തിൽ {n} കൂടി",
 	"home.moreOnStatus": "നിലയിൽ {n} കൂടി",

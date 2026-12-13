@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "ನಿರ್ವಾಹಕರು",
 	"plugins.pageForEveryone": "ಸೈನ್ ಇನ್ ಆದ ಎಲ್ಲರೂ",
 	"plugins.pageForKids": "ಎಲ್ಲರೂ, ಮಕ್ಕಳೂ ಸಹ",
-	"plugins.scope.mediaServersProvider": "ಮೀಡಿಯಾ ಸರ್ವರ್ ಆಗಿ ಕೆಲಸ ಮಾಡಿ: ಅದರ ಲೈಬ್ರರಿಯನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಅದರ ಜನರನ್ನು ಪಟ್ಟಿ ಮಾಡಿ ಮತ್ತು ಅವರು ಏನು ನೋಡಿದರು ಎಂದು ಹಂಚಿಕೊಳ್ಳಿ"
+	"plugins.scope.mediaServersProvider": "ಮೀಡಿಯಾ ಸರ್ವರ್ ಆಗಿ ಕೆಲಸ ಮಾಡಿ: ಅದರ ಲೈಬ್ರರಿಯನ್ನು ರಿಫ್ರೆಶ್ ಮಾಡಿ, ಅದರ ಜನರನ್ನು ಪಟ್ಟಿ ಮಾಡಿ ಮತ್ತು ಅವರು ಏನು ನೋಡಿದರು ಎಂದು ಹಂಚಿಕೊಳ್ಳಿ",
+	"plugins.cat.community": "ಸಮುದಾಯ",
+	"plugins.cat.libraryTools": "ಲೈಬ್ರರಿ ಪರಿಕರಗಳು",
+	"plugins.cat.mediaServers": "ಮೀಡಿಯಾ ಸರ್ವರ್‌ಗಳು",
+	"plugins.cat.remoteAccess": "ರಿಮೋಟ್ ಪ್ರವೇಶ",
+	"plugins.cat.sources": "ಮೂಲಗಳು",
+	"plugins.cat.tools": "ಪರಿಕರಗಳು",
+	"plugins.download": "{n} ಡೌನ್‌ಲೋಡ್"
 }

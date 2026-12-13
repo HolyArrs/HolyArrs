@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "ადმინები",
 	"plugins.pageForEveryone": "ყველა შესული",
 	"plugins.pageForKids": "ყველა, ბავშვებიც",
-	"plugins.scope.mediaServersProvider": "მედია სერვერად მუშაობა: მისი ბიბლიოთეკის განახლება, მისი ადამიანების ჩამონათვალი და იმის გაზიარება, რაც უყურეს"
+	"plugins.scope.mediaServersProvider": "მედია სერვერად მუშაობა: მისი ბიბლიოთეკის განახლება, მისი ადამიანების ჩამონათვალი და იმის გაზიარება, რაც უყურეს",
+	"plugins.cat.community": "საზოგადოება",
+	"plugins.cat.libraryTools": "ბიბლიოთეკის ხელსაწყოები",
+	"plugins.cat.mediaServers": "მედიასერვერები",
+	"plugins.cat.remoteAccess": "დისტანციური წვდომა",
+	"plugins.cat.sources": "წყაროები",
+	"plugins.cat.tools": "ხელსაწყოები",
+	"plugins.download": "{n} ჩამოტვირთვა"
 }

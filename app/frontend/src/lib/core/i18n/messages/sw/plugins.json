@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Wasimamizi",
 	"plugins.pageForEveryone": "Kila aliyeingia",
 	"plugins.pageForKids": "Kila mtu, hata watoto",
-	"plugins.scope.mediaServersProvider": "Kufanya kazi kama seva ya media: kuonyesha upya maktaba yake, kuorodhesha watu wake na kushiriki walichotazama"
+	"plugins.scope.mediaServersProvider": "Kufanya kazi kama seva ya media: kuonyesha upya maktaba yake, kuorodhesha watu wake na kushiriki walichotazama",
+	"plugins.cat.community": "Jumuiya",
+	"plugins.cat.libraryTools": "Zana za maktaba",
+	"plugins.cat.mediaServers": "Seva za media",
+	"plugins.cat.remoteAccess": "Ufikiaji wa mbali",
+	"plugins.cat.sources": "Vyanzo",
+	"plugins.cat.tools": "Zana",
+	"plugins.download": "Upakuaji {n}"
 }

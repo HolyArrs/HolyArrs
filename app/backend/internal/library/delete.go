@@ -62,7 +62,8 @@ type RemoveFile struct {
 	// artist), such as "Old Days: track 03 Song".
 	Episodes []string `json:"episodes,omitempty"`
 	// Subtitles are the subtitle files beside a held video; they go to the
-	// holding folder with it.
+	// holding folder with it. For an episode, the artwork and metadata a
+	// media server wrote are listed here too (addLeftovers).
 	Subtitles []SubtitleMove `json:"subtitles,omitempty"`
 	root      string
 }
@@ -182,6 +183,9 @@ func planRemove(ctx context.Context, db Reader, titleID int64, c RemoveChoice, n
 			p.Kept = append(p.Kept, h)
 		}
 		p.Held = []RemoveFile{}
+	}
+	if err := addLeftovers(ctx, db, &p, t, nil, true, now); err != nil {
+		return p, t, err
 	}
 	_ = db.QueryRowContext(ctx, `SELECT count(*) FROM downloads WHERE state IN ('sent', 'queued', 'downloading', 'stalled', 'paused')
 		AND EXISTS (SELECT 1 FROM json_each(downloads.slot_ids) j JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id WHERE i.title_id = ?)`, t.ID).Scan(&p.ActiveDownloads)
@@ -356,6 +360,7 @@ func (s *Service) RemoveLocked(ctx context.Context, titleID int64, c RemoveChoic
 		return p, err
 	}
 	if c.DeleteFiles {
+		removeLeftoverDirs(p.Held)
 		s.removeEmptyFolders(ctx, t.ID, p.Held, true)
 	}
 	p.Applied = true

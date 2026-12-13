@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "అడ్మిన్‌లు",
 	"plugins.pageForEveryone": "సైన్ ఇన్ అయిన అందరూ",
 	"plugins.pageForKids": "అందరూ, పిల్లలు కూడా",
-	"plugins.scope.mediaServersProvider": "మీడియా సర్వర్‌లా పనిచేయడం: దాని లైబ్రరీని రిఫ్రెష్ చేయడం, దాని వ్యక్తులను జాబితా చేయడం, వారు చూసినదాన్ని పంచుకోవడం"
+	"plugins.scope.mediaServersProvider": "మీడియా సర్వర్‌లా పనిచేయడం: దాని లైబ్రరీని రిఫ్రెష్ చేయడం, దాని వ్యక్తులను జాబితా చేయడం, వారు చూసినదాన్ని పంచుకోవడం",
+	"plugins.cat.community": "కమ్యూనిటీ",
+	"plugins.cat.libraryTools": "లైబ్రరీ సాధనాలు",
+	"plugins.cat.mediaServers": "మీడియా సర్వర్లు",
+	"plugins.cat.remoteAccess": "రిమోట్ యాక్సెస్",
+	"plugins.cat.sources": "మూలాలు",
+	"plugins.cat.tools": "సాధనాలు",
+	"plugins.download": "{n} డౌన్‌లోడ్"
 }

@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Administratori",
 	"plugins.pageForEveryone": "Svi prijavljeni",
 	"plugins.pageForKids": "Svi, i djeca",
-	"plugins.scope.mediaServersProvider": "Raditi kao medijski poslužitelj: osvježiti svoju biblioteku, popisati svoje ljude i podijeliti što su gledali"
+	"plugins.scope.mediaServersProvider": "Raditi kao medijski poslužitelj: osvježiti svoju biblioteku, popisati svoje ljude i podijeliti što su gledali",
+	"plugins.cat.community": "Zajednica",
+	"plugins.cat.libraryTools": "Alati knjižnice",
+	"plugins.cat.mediaServers": "Medijski poslužitelji",
+	"plugins.cat.remoteAccess": "Udaljeni pristup",
+	"plugins.cat.sources": "Izvori",
+	"plugins.cat.tools": "Alati",
+	"plugins.download": "{n} preuzimanje"
 }

@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Admins",
 	"plugins.pageForEveryone": "Almal wat aangemeld is",
 	"plugins.pageForKids": "Almal, ook kinders",
-	"plugins.scope.mediaServersProvider": "Tree op as 'n mediabediener: verfris sy biblioteek, lys sy mense en deel wat hulle gekyk het"
+	"plugins.scope.mediaServersProvider": "Tree op as 'n mediabediener: verfris sy biblioteek, lys sy mense en deel wat hulle gekyk het",
+	"plugins.cat.community": "Gemeenskap",
+	"plugins.cat.libraryTools": "Biblioteekgereedskap",
+	"plugins.cat.mediaServers": "Mediabedieners",
+	"plugins.cat.remoteAccess": "Afstandtoegang",
+	"plugins.cat.sources": "Bronne",
+	"plugins.cat.tools": "Gereedskap",
+	"plugins.download": "{n} aflaai"
 }

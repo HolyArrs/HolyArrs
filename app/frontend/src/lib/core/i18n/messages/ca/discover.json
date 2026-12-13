@@ -427,6 +427,12 @@
 	"discover.titlePage.seasonsEpisodes": "{regular} · {eps} episodis",
 	"discover.titlePage.rated": "Classificació",
 	"discover.titlePage.status": "Estat",
+	"discover.titlePage.status.returning": "En emissió",
+	"discover.titlePage.status.ended": "Finalitzada",
+	"discover.titlePage.status.canceled": "Cancel·lada",
+	"discover.titlePage.status.inProduction": "En producció",
+	"discover.titlePage.status.planned": "Prevista",
+	"discover.titlePage.status.pilot": "Episodi pilot",
 	"discover.titlePage.regionsOfOrigin": "Regions d'origen",
 	"discover.titlePage.regionOfOrigin": "Regió d'origen",
 	"discover.titlePage.originalLanguage": "Idioma original",
@@ -860,5 +866,8 @@
 	"discover.searchFilters.genres": "Gèneres",
 	"discover.searchFilters.genresNote": "Toca un cop per incloure, un altre per excloure i un altre per esborrar",
 	"discover.searchPlain.ratedRange": "valorades de {from} a {to}",
-	"discover.searchPlain.ratedUpTo": "valorades fins a {n}"
+	"discover.searchPlain.ratedUpTo": "valorades fins a {n}",
+	"discover.calWindow.goToAlbum": "Ves a l'àlbum",
+	"discover.calWindow.goToShow": "Ves a la sèrie",
+	"discover.calWindow.goToMovie": "Ves a la pel·lícula"
 }

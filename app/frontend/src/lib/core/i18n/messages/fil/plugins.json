@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Mga admin",
 	"plugins.pageForEveryone": "Lahat ng naka-sign in",
 	"plugins.pageForKids": "Lahat, pati mga bata",
-	"plugins.scope.mediaServersProvider": "Gumana bilang media server: i-refresh ang library nito, ilista ang mga tao nito at ibahagi ang mga napanood nila"
+	"plugins.scope.mediaServersProvider": "Gumana bilang media server: i-refresh ang library nito, ilista ang mga tao nito at ibahagi ang mga napanood nila",
+	"plugins.cat.community": "Komunidad",
+	"plugins.cat.libraryTools": "Mga tool sa library",
+	"plugins.cat.mediaServers": "Mga media server",
+	"plugins.cat.remoteAccess": "Malayuang access",
+	"plugins.cat.sources": "Mga source",
+	"plugins.cat.tools": "Mga tool",
+	"plugins.download": "{n} download"
 }

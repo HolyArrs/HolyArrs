@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Admin",
 	"plugins.pageForEveryone": "Semua yang masuk",
 	"plugins.pageForKids": "Semua, termasuk anak-anak",
-	"plugins.scope.mediaServersProvider": "Berfungsi sebagai server media: menyegarkan pustakanya, menampilkan orang-orangnya, dan membagikan apa yang mereka tonton"
+	"plugins.scope.mediaServersProvider": "Berfungsi sebagai server media: menyegarkan pustakanya, menampilkan orang-orangnya, dan membagikan apa yang mereka tonton",
+	"plugins.cat.community": "Komunitas",
+	"plugins.cat.libraryTools": "Alat pustaka",
+	"plugins.cat.mediaServers": "Server media",
+	"plugins.cat.remoteAccess": "Akses jarak jauh",
+	"plugins.cat.sources": "Sumber",
+	"plugins.cat.tools": "Alat",
+	"plugins.download": "{n} unduhan"
 }

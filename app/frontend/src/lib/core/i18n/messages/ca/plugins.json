@@ -420,5 +420,12 @@
 	"plugins.pageForAdmins": "Administradors",
 	"plugins.pageForEveryone": "Tothom que hagi iniciat sessió",
 	"plugins.pageForKids": "Tothom, també els infants",
-	"plugins.scope.mediaServersProvider": "Fer de servidor multimèdia: actualitzar la seva biblioteca, llistar-ne les persones i compartir què han mirat"
+	"plugins.scope.mediaServersProvider": "Fer de servidor multimèdia: actualitzar la seva biblioteca, llistar-ne les persones i compartir què han mirat",
+	"plugins.cat.community": "Comunitat",
+	"plugins.cat.libraryTools": "Eines de biblioteca",
+	"plugins.cat.mediaServers": "Servidors multimèdia",
+	"plugins.cat.remoteAccess": "Accés remot",
+	"plugins.cat.sources": "Fonts",
+	"plugins.cat.tools": "Eines",
+	"plugins.download": "{n} baixada"
 }

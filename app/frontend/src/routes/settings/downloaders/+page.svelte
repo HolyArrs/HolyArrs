@@ -50,6 +50,7 @@
 		stalled_after_hours: 6,
 		stalled_act_hours: 24,
 		remove_failed: true,
+		remove_stalled: true,
 		fail_dangerous: true,
 		replace_vanished: true,
 		grab_spacing_seconds: 2,
@@ -545,6 +546,12 @@
 			<input id="remove-failed" type="checkbox" bind:checked={settings.remove_failed} />
 			<span><b>{t('settings.downloaders.removeFailedDl')}</b><br /><span class="hint">{t('settings.downloaders.removeFailedHint')}</span></span>
 		</label>
+		{#if settings.remove_failed}
+			<label class="checkline">
+				<input id="remove-stalled" type="checkbox" bind:checked={settings.remove_stalled} />
+				<span><b>{t('settings.downloaders.removeStalled')}</b><br /><span class="hint">{t('settings.downloaders.removeStalledHint')}</span></span>
+			</label>
+		{/if}
 		<FailedNothingField bind:value={settings.failed_nothing_passes} />
 		<label class="checkline">
 			<input id="auto-add" type="checkbox" bind:checked={settings.downloads_auto_add} />

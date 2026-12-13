@@ -25,6 +25,9 @@
 	"home.lostIfTheContainer": "gubi se ako se kontejner ponovno napravi",
 	"home.downloads": "Preuzimanja",
 	"home.waitingForTheirFiles": "čekaju svoje datoteke",
+	"home.waitingToBeCleared": "čeka čišćenje",
+	"home.noSaveFolder": "nema mapu za spremanje",
+	"home.noSaveFolderMany": "nemaju mapu za spremanje",
 	"home.masterKey": "Glavni ključ",
 	"home.noKeyKitSaved": "komplet ključeva nije spremljen",
 	"home.trailers": "Najave",
@@ -55,6 +58,7 @@
 	"home.health": "stanje",
 	"home.homeCouldNotCheck": "Početna sada nije mogla provjeriti: {what}.",
 	"home.needADecision": "Odluku čeka: {n}",
+	"home.needADecisionOne": "{n} traži odluku",
 	"home.downloadsFailed": "Preuzimanja koja nisu uspjela: {n}",
 	"home.moreOnHealth": "još {n} na Stanju",
 	"home.moreOnStatus": "još {n} na Statusu",
@@ -268,9 +272,6 @@
 	"home.metadataServerDown": "Poslužitelj metapodataka nije dostupan",
 	"home.metadataServerOnline": "Poslužitelj metapodataka je dostupan",
 	"home.homeCouldNotRead3": "Početna sada nije mogla pročitati preuzimanja.",
-	"home.waitingToBeCleared": "čeka čišćenje",
-	"home.noSaveFolder": "nema mapu za spremanje",
-	"home.noSaveFolderMany": "nemaju mapu za spremanje",
 	"home.off": "Isključeno",
 	"home.sourcesOff": "Isključeno u Dijelovima",
 	"home.noneForSources": "nedostaje za ono što tvoji izvori pronalaze",
@@ -284,6 +285,7 @@
 	"home.popularThisWeek": "Popularna izdanja koja stižu ovaj tjedan",
 	"home.peopleCheck": "Provjera osoba",
 	"home.cantReadUsers": "popis korisnika ne može se pročitati",
+	"home.pluginImportCheck": "Provjera uvoza dodatkom",
 	"home.joined.title": "Dobro došli, {name}",
 	"home.joined.find": "Pronađite nešto u {explore} ili {search}.",
 	"home.joined.ask": "Dodirnite {request} na naslovu da ga dobijete. Možete tražiti:",
@@ -292,6 +294,5 @@
 	"home.joined.gotIt": "Razumijem",
 	"home.joined.explore": "Otvori {explore}",
 	"home.joined.watch": "Gledaj na {server}: prijavi se kao {account}.",
-	"home.joined.open": "Otvori {server}",
-	"home.pluginImportCheck": "Provjera uvoza dodatkom"
+	"home.joined.open": "Otvori {server}"
 }
