@@ -3,6 +3,7 @@ package mediaservers
 import (
 	"database/sql"
 	"fmt"
+	"path/filepath"
 	"testing"
 	"time"
 
@@ -16,7 +17,7 @@ func TestPlaybackDetailsPreserveBufferingAndSelectedVersion(t *testing.T) {
 	title, _ := watchTitles(t, w)
 	on := true
 	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: "http://localhost:32400", Token: tok,
-		PathFrom: "/library-mount", PathTo: "/plex-mount", MonitorPlayback: &on}, domain.System)
+		PathFrom: filepath.FromSlash("/library-mount"), PathTo: "/plex-mount", MonitorPlayback: &on}, domain.System)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -26,7 +27,7 @@ func TestPlaybackDetailsPreserveBufferingAndSelectedVersion(t *testing.T) {
 		if err := tx.QueryRow("SELECT id FROM pick_rules LIMIT 1").Scan(&rules); err != nil {
 			return err
 		}
-		folder := mediafiles.LibraryFolder{Path: "/library-mount", Kind: "movie", Label: "Movies", Health: "ok", SameDiskAs: []int64{}}
+		folder := mediafiles.LibraryFolder{Path: filepath.FromSlash("/library-mount"), Kind: "movie", Label: "Movies", Health: "ok", SameDiskAs: []int64{}}
 		if _, err := database.Insert(tx, "library_folders", &folder, domain.System); err != nil {
 			return err
 		}

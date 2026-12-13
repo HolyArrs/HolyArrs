@@ -98,7 +98,7 @@ A title the server no longer has stops counting at the next read. Switching a li
 
 ### Plex playback
 
-To see activity on a Plex server, sign in as the HolyArrs owner. In **Settings > Media servers**, find **Monitor playback** and switch on the Plex server that you want to track. Open **Activity > Playback** in the side menu or select **Playback** on the server card. Use the server picker if you monitor more than one server.
+To see activity on a Plex server, sign in as the HolyArrs owner. In **Settings > Media servers**, find **Monitor playback** and switch on the Plex server that you want to track. Open **Playback** in the side menu or select **Playback** on the server card. Use the server picker if you monitor more than one server.
 
 **Now playing** shows the last streams that the server reported. **Playback history** lists recorded movie and episode plays. Filter the list by title, person, or UTC start date. The totals and playback method breakdown follow those filters. The watch time comes from the intervals that HolyArrs observed while Plex reported the stream as playing. A short stream can start and end between checks. Missing intervals appear as gaps in history.
 
