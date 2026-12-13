@@ -97,31 +97,23 @@ type dlOwn struct {
 
 // ownRows reads which keys of client id are HolyArrs' own rows on the page
 // and, when anyone but a manager watches, whose asks each serves.
-func (a *Web) ownRows(ctx context.Context, id int64, keys []string, people bool) dlOwn {
+func (a *Web) ownRows(ctx context.Context, id int64, ids []string, people bool) dlOwn {
 	o := dlOwn{keys: map[string]bool{}, users: map[string]map[int64]bool{}}
 	db := a.read()
 	// The same list the view shows: the newest 100 live downloads, plus any
 	// open download however old. A cleaned row is not on the page, even when
 	// the Downloader still lists its job.
-	if exts, err := ownWindowExternalIDs(ctx, db, id, 100); err == nil {
+	if exts, err := ownWindowExternalIDs(ctx, db, id, ids, 100); err == nil {
 		for _, ext := range exts {
 			o.keys[LiveKey(id, ext)] = true
 		}
 	}
-	if !people || len(keys) == 0 {
+	if !people || len(ids) == 0 {
 		return o
-	}
-	ids := make([]any, 0, len(keys)+1)
-	ids = append(ids, id)
-	marks := make([]string, 0, len(keys))
-	for _, k := range keys {
-		_, ext, _ := strings.Cut(k, ":")
-		ids = append(ids, ext)
-		marks = append(marks, "?")
 	}
 	rs, err := db.QueryContext(ctx, `SELECT DISTINCT lower(d.external_id), p.user_id FROM downloads d, json_each(d.slot_ids) j
 		JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id JOIN asks a ON a.title_id = i.title_id JOIN ask_people p ON p.ask_id = a.id
-		WHERE d.downloader_id = ? AND lower(d.external_id) IN (`+strings.Join(marks, ",")+`)`, ids...)
+		WHERE d.downloader_id = ? AND d.external_id IN (SELECT value FROM json_each(?))`, id, idForms(ids))
 	if err != nil {
 		return o
 	}
@@ -157,10 +149,10 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 	keyOf := func(ext string) string { return LiveKey(id, ext) }
 	var moved []string
 	for _, ext := range ch.Added {
-		moved = append(moved, keyOf(ext))
+		moved = append(moved, ext)
 	}
 	for _, fc := range ch.Changed {
-		moved = append(moved, keyOf(fc.ID))
+		moved = append(moved, fc.ID)
 	}
 	own := a.ownRows(ctx, id, moved, len(viewers) > 0)
 	outsideShown := d.Protocol == "torrent" || d.Protocol == "usenet" && a.DLSync.SABOutside(ctx)
