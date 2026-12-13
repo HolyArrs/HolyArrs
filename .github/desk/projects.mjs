@@ -5,7 +5,7 @@
 // archives items that closed or merged (closed issues still in Reply stay on the Dashboard). Writes only what differs. Used by
 // desk.yml and locally for a dry check:
 //   GH_TOKEN=$(gh auth token) node .github/desk/projects.mjs --dry
-import { DESK_FIELD, ROADMAP_FIELD, STAGES, isUs, isBotLogin } from './decide.mjs';
+import { DESK_FIELD, ROADMAP_FIELD, NEEDS_INFO, STAGES, isUs, isBotLogin } from './decide.mjs';
 
 export const ORG = 'HolyArrs';
 export const DASHBOARD = 1;
@@ -61,7 +61,10 @@ export function place(item) {
   // A PR is on the public Roadmap only while it is in a release; otherwise its linked issue shows the idea.
   // The public Roadmap shows every open issue: untriaged ones under New.
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
-  const roadmap = item.private ? null : item.roadmap ?? 'New';
+  // Waiting on the reporter shows publicly as Needs info (board Status only; the
+  // Roadmap issue field keeps the stage, since its options can't change without a reset).
+  let roadmap = item.private ? null : item.roadmap ?? 'New';
+  if (roadmap && roadmap !== 'New' && item.labels?.includes(NEEDS_INFO)) roadmap = 'Needs info';
   return { dashboard: item.desk ?? 'New', roadmap, fieldOnly: false };
 }
 
@@ -96,7 +99,7 @@ export function plan(openItems, current, which) {
 
 const SEARCH = `query($q:String!,$cursor:String){ rateLimit{remaining} search(type:ISSUE,query:$q,first:50,after:$cursor){ pageInfo{hasNextPage endCursor} nodes{
   __typename
-  ... on Issue { id number repository{nameWithOwner isPrivate} milestone{title state}
+  ... on Issue { id number repository{nameWithOwner isPrivate} milestone{title state} labels(first:30){ nodes{ name } }
     issueFieldValues(first:10){ nodes{ ... on IssueFieldSingleSelectValue { name field { ... on IssueFieldSingleSelect { id } } } } } }
   ... on PullRequest { id number title isDraft headRefName repository{nameWithOwner isPrivate} milestone{title state}
     assignees(first:5){ nodes{ login } } labels(first:30){ nodes{ name } }
@@ -146,6 +149,7 @@ export async function listOpen(github, q = `org:${ORG} is:open`) {
         id: n.id, label: labelOf(n), repo: n.repository?.nameWithOwner ?? null, private: n.repository?.isPrivate !== false, isPR: n.__typename === 'PullRequest', milestone: n.milestone ?? null,
         desk: vals.find((v) => v?.field?.id === DESK_FIELD)?.name ?? null,
         roadmap: vals.find((v) => v?.field?.id === ROADMAP_FIELD)?.name ?? null,
+        labels: n.labels?.nodes.map((l) => l.name) ?? [],
         ...(n.__typename === 'PullRequest' ? prFields(n) : {}),
       });
     }
