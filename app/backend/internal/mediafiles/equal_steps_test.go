@@ -110,3 +110,15 @@ func TestEqualStepsFileReachesGoodEnough(t *testing.T) {
 		t.Error("web in bluray's group did not reach good enough")
 	}
 }
+
+// Two imported groups can land on a shared step; they are then one group, as
+// the editor shows them.
+func TestEqualStepsSharedStepJoinsGroups(t *testing.T) {
+	b := GoodEveryday()
+	b.EqualSteps = [][]string{{"1080p_tv", "1080p_web"}, {"1080p_web", "1080p_bluray"}}
+	for _, s := range []string{"1080p_tv", "1080p_web", "1080p_bluray"} {
+		if got := rankStep(b, stepIndex(b, s)); got != stepIndex(b, "1080p_bluray") {
+			t.Errorf("%s ranks at %d, not with the group's best", s, got)
+		}
+	}
+}

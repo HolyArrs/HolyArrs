@@ -110,18 +110,24 @@ type PickRulesBody struct {
 }
 
 // rankStep is the place of step idx when steps are compared: a step in one
-// of EqualSteps ranks as that group's best.
+// of EqualSteps ranks as that group's best. Lists that share a step are one
+// group, as the editor shows them.
 func rankStep(rules PickRulesBody, idx int) int {
 	if idx < 0 || idx >= len(rules.Steps) {
 		return idx
 	}
 	q, top := rules.Steps[idx].Quality, idx
-	for _, g := range rules.EqualSteps {
-		if slices.Contains(g, q) {
-			for _, s := range g {
-				top = max(top, stepIndex(rules, s))
+	group, used := []string{q}, make([]bool, len(rules.EqualSteps))
+	for i := 0; i < len(group); i++ {
+		for j, g := range rules.EqualSteps {
+			if !used[j] && slices.Contains(g, group[i]) {
+				used[j] = true
+				group = append(group, g...)
 			}
 		}
+	}
+	for _, s := range group {
+		top = max(top, stepIndex(rules, s))
 	}
 	return top
 }

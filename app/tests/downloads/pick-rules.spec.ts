@@ -41,6 +41,11 @@ test('copy Standard, change a step and a trait, save, and the changes stay after
 	const hevc = page.getByLabel('Points for HEVC (smaller files)');
 	await expect(hevc).toHaveValue('10');
 	await hevc.fill('25');
+	// Two steps rank equal; the button keeps the focus as its row moves into the box.
+	const equal = page.getByTestId('step-equal-1080p_web');
+	await equal.click();
+	await expect(equal).toHaveAttribute('aria-pressed', 'true');
+	await expect(equal).toBeFocused();
 
 	const bar = page.getByTestId('savebar');
 	await bar.getByRole('button', { name: 'Save' }).click();
@@ -49,6 +54,7 @@ test('copy Standard, change a step and a trait, save, and the changes stay after
 	await expect(bar).toHaveCount(0);
 
 	await page.reload();
+	await expect(page.getByTestId('step-equal-1080p_web')).toHaveAttribute('aria-pressed', 'true');
 	await expect(page.getByRole('heading', { name: 'Standard copy', level: 1 })).toBeVisible();
 	await expect(page.getByRole('switch', { name: '4K web' })).toBeChecked();
 	await expect(page.getByRole('switch', { name: '720p web' })).toBeChecked();
