@@ -3,3 +3,5 @@ export { default as WatchLinks } from './WatchLinks.svelte';
 export { default as PlexServerPick } from './PlexServerPick.svelte';
 export { default as OwnedLibraries } from './OwnedLibraries.svelte';
 export { ownsKind } from './owned-libraries.ts';
+export { default as PlexPlayback } from './PlexPlayback.svelte';
+export { playbackSources, setPlaybackSources, forgetPlaybackSources, refreshPlaybackSources } from './playback-sources.svelte.ts';

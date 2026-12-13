@@ -90,5 +90,21 @@
 	"settings.mediaServers.pluginLabel": "Plugin",
 	"settings.mediaServers.pluginPick": "Choose a plugin",
 	"settings.mediaServers.pluginHint": "The plugin talks to its server itself, so there's no address or key to type here.",
-	"settings.mediaServers.pluginNone": "None of your installed plugins can act as a media server yet. Add one on the Add-ons page and let it act as a media server."
+	"settings.mediaServers.pluginNone": "None of your installed plugins can act as a media server yet. Add one on the Add-ons page and let it act as a media server.",
+	"settings.mediaServers.playback.title": "Playback",
+	"settings.mediaServers.playback.monitor": "Monitor playback",
+	"settings.mediaServers.playback.monitorHint": "Turning monitoring off keeps the saved history.",
+	"settings.mediaServers.playback.now": "Now playing",
+	"settings.mediaServers.playback.history": "Playback history",
+	"settings.mediaServers.playback.stale": "Plex is unavailable. Showing the last known streams.",
+	"settings.mediaServers.playback.idle": "Nothing is playing.",
+	"settings.mediaServers.playback.clear": "Clear playback history",
+	"settings.mediaServers.playback.clearConfirm": "Clear this server's playback history?",
+	"settings.mediaServers.playback.gap": "Playback gap",
+	"settings.mediaServers.playback.state.playing": "Playing",
+	"settings.mediaServers.playback.state.buffering": "Buffering",
+	"settings.mediaServers.playback.method.direct_play": "Direct play",
+	"settings.mediaServers.playback.method.direct_stream": "Direct stream",
+	"settings.mediaServers.playback.method.transcode": "Transcode",
+	"settings.mediaServers.playback.watchTime": "Observed watch time"
 }

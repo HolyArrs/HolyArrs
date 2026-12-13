@@ -14,7 +14,8 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
-	import { OwnedLibraries, PlexServerPick, ownsKind, type MediaServerView } from '#lib/mediaservers/index.ts';
+	import { OwnedLibraries, PlexServerPick, ownsKind, setPlaybackSources, type MediaServerView } from '#lib/mediaservers/index.ts';
+	import { to } from '#lib/core/paths.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
@@ -64,6 +65,7 @@
 	async function load() {
 		try {
 			servers = (await api.get<{ media_servers: MediaServerView[] }>('/media-servers')).media_servers;
+			if (isOwner) setPlaybackSources(servers);
 			hasData = true;
 			error = '';
 		} catch (e) {
@@ -182,6 +184,39 @@
 
 	// Read watch history: owner only. Turning it off deletes what was read, so it asks first.
 	const isOwner = $derived(session.s.role === 'owner');
+	const plexServers = $derived(servers.filter((m) => m.kind === 'plex'));
+	let playbackBusy = $state<number | null>(null);
+
+	async function setPlayback(m: MediaServerView, e: Event) {
+		const box = e.currentTarget;
+		if (!(box instanceof HTMLInputElement)) return;
+		const enabled = box.checked;
+		playbackBusy = m.id;
+		try {
+			await api.put(`/media-servers/${m.id}/playback`, { enabled });
+			servers = servers.map((server) => server.id === m.id ? { ...server, monitor_playback: enabled } : server);
+			setPlaybackSources(servers);
+		} catch (err) {
+			box.checked = !enabled;
+			toasts.push(message(err), 'fail');
+		} finally {
+			playbackBusy = null;
+		}
+	}
+
+	async function clearPlayback(m: MediaServerView) {
+		const label = t('settings.mediaServers.playback.clear');
+		const confirmed = await ask(t('settings.mediaServers.playback.clearConfirm'), { yes: label, danger: true });
+		if (!confirmed) return;
+		playbackBusy = m.id;
+		try {
+			await api.del(`/media-servers/${m.id}/playback`);
+		} catch (err) {
+			toasts.push(message(err), 'fail');
+		} finally {
+			playbackBusy = null;
+		}
+	}
 	let watchOn = $state<boolean | null>(null);
 	let watchBusy = $state(false);
 	async function loadWatch() {
@@ -241,7 +276,8 @@
 	function startChange(m: MediaServerView) {
 		isNew = false;
 		editing = m;
-		form = { ...m, token: '', username: '', use_plex_sign_in: false }; // Empty keeps the stored token.
+		const { monitor_playback: _monitor, ...server } = m;
+		form = { ...server, token: '', username: '', use_plex_sign_in: false }; // Empty keeps the stored token.
 		formError = '';
 	}
 
@@ -454,12 +490,31 @@
 				{#if ownsKind(m.kind) && m.token}<OwnedLibraries server={m} />{/if}
 				<div class="row actions">
 					<Button type="button" disabled={testing === m.id} aria-busy={testing === m.id} onclick={() => test(m)}>{t('settings.mediaServers.test')}</Button>
+					{#if isOwner && m.kind === 'plex' && m.monitor_playback}
+						<Button href={to(`/activity/playback?server=${m.id}`)}>{t('settings.mediaServers.playback.title')}</Button>
+					{/if}
 					<Button variant="secondary" type="button" data-edit-change onclick={() => startChange(m)}>{t('settings.mediaServers.changeButton')}</Button>
 					<Button variant="secondary" type="button" onclick={() => remove(m)} aria-label={t('settings.mediaServers.removeName', { name: m.name })}>{t('settings.mediaServers.remove')}</Button>
 				</div>
 			</li>
 		{/each}
 	</ul>
+{/if}
+
+{#if loaded && isOwner && plexServers.length && !editing}
+	<section class="card watch" id="playback-monitoring" data-testid="playback-monitoring">
+		<h2 class="h3">{t('settings.mediaServers.playback.monitor')}</h2>
+		<p class="hint">{t('settings.mediaServers.playback.monitorHint')}</p>
+		{#each plexServers as m (m.id)}
+			<div class="row playback-setting">
+				<label class="checkline">
+					<input type="checkbox" checked={!!m.monitor_playback} disabled={playbackBusy !== null} onchange={(e) => setPlayback(m, e)} />
+					<span><b>{m.name}</b></span>
+				</label>
+				<Button size="sm" type="button" variant="secondary" disabled={playbackBusy !== null} onclick={() => clearPlayback(m)}>{t('settings.mediaServers.playback.clear')}</Button>
+			</div>
+		{/each}
+	</section>
 {/if}
 
 {#if loaded && isOwner && watchOn !== null && !editing}
@@ -577,6 +632,8 @@
 	.watch {
 		margin-top: var(--s-4);
 	}
+	.playback-setting { justify-content: space-between; align-items: center; padding-block: var(--s-2); }
+	#playback-monitoring { scroll-margin-top: var(--s-5); }
 	.tracks {
 		margin-top: var(--s-4);
 	}
