@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Средно време за отговор по дни",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Последни заявки",
-	"settings.sourceDetail.noRecent": "Няма заявки. Изпробвайте го от „Източници“.",
+	"settings.sourceDetail.noRecent": "Още няма заявки. Изпробвайте го от „Източници“.",
 	"settings.sourceDetail.when": "Кога",
 	"settings.sourceDetail.what": "Какво",
 	"settings.sourceDetail.result": "Резултат",

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Reproduzir trailers sozinhos",
 	"settings.appearance.autoplayHint": "Começa sem som, em Explorar, nas páginas de títulos e nos cartões da biblioteca. Nunca para Crianças, em telemóveis, Reduzir movimento ou ligações lentas.",
 	"settings.appearance.signinArt": "Mostrar arte da Biblioteca na página de início de sessão",
-	"settings.appearance.signinArtHint": "Qualquer pessoa pode ver, sem filtro de classificação",
+	"settings.appearance.signinArtHint": "Qualquer pessoa pode ver esta arte. As classificações etárias não a filtram.",
 	"settings.appearance.discreetSignin": "Início de sessão discreto",
 	"settings.appearance.discreetSigninHint": "Oculta as imagens, o logótipo e as contas memorizadas na página de início de sessão.",
 	"settings.appearance.discreetSigninSaved": "Aspeto da página de início de sessão guardado",

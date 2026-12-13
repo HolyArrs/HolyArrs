@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs ပြန်စရန်",
 	"settings.danger.safe": "Safe mode ဖြင့် ပြန်စရန်",
 	"settings.danger.shutdown": "ပိတ်ရန်",
-	"settings.danger.safeNote": "ဝင်ရောက်မှု၊ ဆက်တင်များနှင့် Library သာဖြင့် တစ်ကြိမ် စသည်။ Part တစ်ခုက စတင်မှုကို ပိတ်ဆို့သည့်အခါ သုံးပါ။"
+	"settings.danger.safeNote": "ဝင်ရောက်မှု၊ ဆက်တင်များနှင့် Library သာဖြင့် တစ်ကြိမ် စသည်။ လုပ်ဆောင်ချက်တစ်ခုက HolyArrs ကို မစနိုင်အောင် တားသည့်အခါ သုံးပါ။"
 }

@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Устгах",
 	"settings.alerts.packs": "Улирлын багц",
 	"settings.alerts.packsNote": "Нэг татан авалт хэд хэдэн анги авчрах үед",
-	"settings.alerts.packLegend": "Багцын мэдэгдэл",
+	"settings.alerts.packLegend": "Улирлын багцын мэдэгдэл",
 	"settings.alerts.onePack": "Багцад нэг мэдэгдэл",
 	"settings.alerts.onePackHint": "Авчирсан анги бүрийг мөр мөрөөр жагсаана.",
 	"settings.alerts.stillNeeds": "{what} дутуу байна",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Ботын токеныг буулгана уу",
 	"settings.alerts.pasteApp": "Аппын токеныг буулгана уу",
 	"settings.alerts.finishTitle": "Мэдэгдлүүдээ дуусгах",
-	"settings.alerts.finishLead": "Эдгээр мэдэгдэл унтраастай орж ирсэн. Тус бүрд хэрэгтэйг бичээд, туршилт илгээж, дараа нь асаана уу.",
+	"settings.alerts.finishLead": "Эдгээр мэдэгдэл унтраастай импортлогдсон. Тус бүрд хэрэгтэйг бичээд, туршилт илгээж, дараа нь асаана уу.",
 	"settings.alerts.turnOn": "Асаах",
 	"settings.alerts.turnedOn": "{name} асаалттай",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs-ийн Сэрэмжлүүлгийг имэйлээр илгээхэд ашигладаг мэйл серверүүд.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Beëindigd {when}",
 	"settings.schedules.failedWith": "Laatste run mislukt: {error}",
 	"settings.schedules.failed": "Laatste run mislukt",
-	"settings.schedules.refreshOffNote": "Automatische updates van filmdetails staan uit, dus namen, datums en afbeeldingen kunnen verouderen. Een aanvraag die al bezig is, kan nog afronden. Handmatig verversen van de Bibliotheek blijft beschikbaar.",
+	"settings.schedules.refreshOffNote": "Automatische updates van filmdetails staan uit, dus namen, datums en afbeeldingen kunnen verouderen. Een verversing die al bezig is, kan nog afronden. Je kunt de Bibliotheek nog steeds handmatig verversen.",
 	"settings.schedules.rescanOffNote": "Met de hand gewijzigde bestanden verschijnen pas na Nu uitvoeren",
 	"settings.schedules.howOftenRuns": "Hoe vaak {label} draait",
 	"settings.schedules.every": "Elke ({unit})",

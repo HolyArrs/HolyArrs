@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Rinis HolyArrs",
 	"settings.danger.safe": "Rinis në modalitet të sigurt",
 	"settings.danger.shutdown": "Fike",
-	"settings.danger.safeNote": "Niset një herë vetëm me hyrjen, Cilësimet dhe Bibliotekën. Përdore kur një Pjesë bllokon nisjen."
+	"settings.danger.safeNote": "Niset një herë vetëm me hyrjen, Cilësimet dhe Bibliotekën. Përdore kur një veçori pengon nisjen e HolyArrs."
 }

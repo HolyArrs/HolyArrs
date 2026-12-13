@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Speichern fehlgeschlagen",
 	"settings.backups.made": "Backup erstellt",
 	"settings.backups.makeFailed": "Backup konnte nicht erstellt werden",
-	"settings.backups.confirmRemove": "{name} entfernen? Das lässt sich nicht rückgängig machen.",
+	"settings.backups.confirmRemove": "{name} löschen? Das lässt sich nicht rückgängig machen.",
 	"settings.backups.deleted": "Backup gelöscht",
 	"settings.backups.deleteFailed": "Backup konnte nicht gelöscht werden",
 	"settings.backups.confirmRestore": "{name} wiederherstellen? HolyArrs startet neu. Änderungen seitdem gehen verloren.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Nur der Besitzer kann es herunterladen; bitte ihn darum.",
 	"settings.backups.fingerprint": "Schlüssel-Fingerabdruck",
 	"settings.backups.downloadKit": "Schlüssel-Set herunterladen",
-	"settings.backups.restoreKey": "Zum Wiederherstellen: in holyarrs.key umbenennen und in den config-Ordner legen"
+	"settings.backups.restoreKey": "Zum Wiederherstellen in holyarrs.key umbenennen und in den config-Ordner legen"
 }

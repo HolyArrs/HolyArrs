@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Mulakan semula HolyArrs",
 	"settings.danger.safe": "Mulakan semula dalam mod selamat",
 	"settings.danger.shutdown": "Matikan",
-	"settings.danger.safeNote": "Bermula sekali dengan hanya log masuk, Tetapan dan Pustaka. Gunakan apabila sesuatu Bahagian menyekat permulaan."
+	"settings.danger.safeNote": "Bermula sekali dengan hanya log masuk, Tetapan dan Pustaka. Gunakan apabila sesuatu ciri menghalang HolyArrs daripada bermula."
 }

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Terminé {when}",
 	"settings.schedules.failedWith": "Dernière exécution échouée : {error}",
 	"settings.schedules.failed": "Dernière exécution échouée",
-	"settings.schedules.refreshOffNote": "Les mises à jour automatiques des détails des films sont désactivées, donc les noms, dates et images peuvent devenir périmés. Une requête déjà en cours peut se terminer. L'actualisation manuelle de la Bibliothèque reste offerte.",
+	"settings.schedules.refreshOffNote": "La mise à jour automatique des détails des films est désactivée, donc noms, dates et visuels peuvent devenir périmés. Une actualisation déjà en cours peut se terminer. Vous pouvez toujours actualiser la Bibliothèque à la main.",
 	"settings.schedules.rescanOffNote": "Les fichiers changés à la main apparaissent seulement après Exécuter maintenant",
 	"settings.schedules.howOftenRuns": "Fréquence de {label}",
 	"settings.schedules.every": "Toutes les ({unit})",

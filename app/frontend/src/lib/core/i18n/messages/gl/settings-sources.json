@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Eliminar {name}",
 	"settings.sources.remove": "Eliminar",
 	"settings.sources.bridge": "Ligar Jackett ou Prowlarr",
-	"settings.sources.off": "As Fontes están desactivadas",
+	"settings.sources.off": "A busca está desactivada",
 	"settings.sources.offText": "HolyArrs non busca nin colle nada. As descargas que engadas no teu descargador seguen importándose.",
 	"settings.sources.openParts": "Abrir Partes",
 	"settings.sources.offState": "Desactivado",

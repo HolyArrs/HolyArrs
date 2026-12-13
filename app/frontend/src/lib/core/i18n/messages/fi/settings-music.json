@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumityypit",
 	"settings.music.albumKindsHint": "Muut listataan mutta ei ladata",
 	"settings.music.extraKinds": "Lisätyypit",
-	"settings.music.extraKindsHint": "Albumit, joilla on näitä (esim. Live), vaativat niiden valinnan",
+	"settings.music.extraKindsHint": "Sellaisella merkitty albumi, kuten Live, ladataan vain, jos se on valittu",
 	"settings.music.pressings": "Huomioitavat painokset",
 	"settings.music.rule": "Mitä painosta albumi seuraa",
 	"settings.music.ruleHint": "Albumisivulla käsin valittu painos säilyy.",

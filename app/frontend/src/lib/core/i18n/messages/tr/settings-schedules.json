@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Bitti: {when}",
 	"settings.schedules.failedWith": "Son çalışma başarısız: {error}",
 	"settings.schedules.failed": "Son çalışma başarısız",
-	"settings.schedules.refreshOffNote": "Otomatik film ayrıntısı güncellemesi kapalı; adlar, tarihler ve görseller eskiyebilir. Yoldaki bir istek bitebilir. Kütüphaneyi elle yenileme yine kullanılabilir.",
+	"settings.schedules.refreshOffNote": "Otomatik film ayrıntısı güncellemesi kapalı; adlar, tarihler ve görseller eskiyebilir. Zaten süren bir yenileme bitebilir. Kütüphaneyi yine de elle yenileyebilirsin.",
 	"settings.schedules.rescanOffNote": "Elle değiştirilen dosyalar yalnızca Şimdi çalıştır'dan sonra görünür",
 	"settings.schedules.howOftenRuns": "{label} ne sıklıkla çalışır",
 	"settings.schedules.every": "Her ({unit})",

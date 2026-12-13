@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Iliisha {when}",
 	"settings.schedules.failedWith": "Mara ya mwisho ilishindwa: {error}",
 	"settings.schedules.failed": "Mara ya mwisho ilishindwa",
-	"settings.schedules.refreshOffNote": "Masasisho ya kiotomatiki ya maelezo ya filamu yamezimwa, kwa hivyo majina, tarehe na picha zinaweza kupitwa na wakati. Ombi lililo tayari njiani linaweza kukamilika. Kuonyesha upya Maktaba kwa mkono bado kunapatikana.",
+	"settings.schedules.refreshOffNote": "Masasisho ya kiotomatiki ya maelezo ya filamu yamezimwa, kwa hivyo majina, tarehe na picha zinaweza kupitwa na wakati. Uonyeshaji upya unaoendelea tayari unaweza kukamilika. Bado unaweza kuonyesha upya Maktaba kwa mkono.",
 	"settings.schedules.rescanOffNote": "Faili zilizobadilishwa kwa mkono huonekana tu baada ya Endesha sasa",
 	"settings.schedules.howOftenRuns": "Mara ngapi {label} huendeshwa",
 	"settings.schedules.every": "Kila ({unit})",

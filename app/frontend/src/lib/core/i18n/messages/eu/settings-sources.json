@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Kendu {name}",
 	"settings.sources.remove": "Kendu",
 	"settings.sources.bridge": "Lotu Jackett edo Prowlarr",
-	"settings.sources.off": "Iturriak itzalita daude",
+	"settings.sources.off": "Bilaketa itzalita dago",
 	"settings.sources.offText": "HolyArrs-ek ez du bilatzen ez hartzen. Zure deskarga-kudeatzailean gehitutako deskargak inportatzen jarraitzen dira.",
 	"settings.sources.openParts": "Ireki Atalak",
 	"settings.sources.offState": "Itzalita",

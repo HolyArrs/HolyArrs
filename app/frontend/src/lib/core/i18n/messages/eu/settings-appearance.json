@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Erreproduzitu trailerrak berez",
 	"settings.appearance.autoplayHint": "Soinurik gabe hasten da, Arakatu atalean, izenburu-orrietan eta liburutegiko txarteletan. Inoiz ez Haurrak profilean, telefonoetan, Murriztu mugimendua aktibatuta edo konexio motelekin.",
 	"settings.appearance.signinArt": "Erakutsi Liburutegiko irudiak saio-hasierako orrian",
-	"settings.appearance.signinArtHint": "Edonork ikus ditzake, adin-sailkapeneko iragazkirik gabe",
+	"settings.appearance.signinArtHint": "Edonork ikus dezake irudi hau. Adin-sailkapenek ez dute iragazten.",
 	"settings.appearance.discreetSignin": "Saio-hasiera diskretua",
 	"settings.appearance.discreetSigninHint": "Ezkutatu irudiak, logoa eta gogoratutako kontuak saio-hasierako orrian.",
 	"settings.appearance.discreetSigninSaved": "Saio-hasierako itxura gorde da",

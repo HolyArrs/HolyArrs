@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "တစ်ရက်လျှင် ပျမ်းမျှ တုံ့ပြန်ချိန်",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "မကြာသေးမီ ခေါ်ဆိုမှုများ",
-	"settings.sourceDetail.noRecent": "ခေါ်ဆိုမှု မရှိပါ။ Sources မှ စမ်းပါ။",
+	"settings.sourceDetail.noRecent": "ခေါ်ဆိုမှု မရှိသေးပါ။ Sources မှ စမ်းပါ။",
 	"settings.sourceDetail.when": "အချိန်",
 	"settings.sourceDetail.what": "ဘာ",
 	"settings.sourceDetail.result": "ရလဒ်",

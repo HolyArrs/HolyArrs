@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Tidak dapat menyimpan",
 	"settings.backups.made": "Sandaran dibuat",
 	"settings.backups.makeFailed": "Tidak dapat membuat sandaran",
-	"settings.backups.confirmRemove": "Buang {name}? Ini tidak boleh dibatalkan.",
+	"settings.backups.confirmRemove": "Padam {name}? Ini tidak boleh dibatalkan.",
 	"settings.backups.deleted": "Sandaran dipadam",
 	"settings.backups.deleteFailed": "Tidak dapat memadam sandaran",
 	"settings.backups.confirmRestore": "Pulihkan {name}? HolyArrs dimulakan semula. Perubahan sejak itu akan hilang.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Hanya pemilik boleh memuat turunnya; minta mereka melakukannya.",
 	"settings.backups.fingerprint": "Cap jari kunci",
 	"settings.backups.downloadKit": "Muat turun kit kunci",
-	"settings.backups.restoreKey": "Untuk memulihkan: namakan semula kepada holyarrs.key, letakkan dalam folder config",
+	"settings.backups.restoreKey": "Untuk memulihkan, namakan semula kepada holyarrs.key dan letakkan dalam folder config",
 	"settings.backups.offPlan": "Mati",
 	"settings.backups.offAbout": "Tiada sandaran automatik, walaupun sebelum kemas kini. Sandaran yang anda buat sendiri masih berfungsi.",
 	"settings.backups.offKeeps": "Mati mengekalkan sandaran yang telah anda ada."

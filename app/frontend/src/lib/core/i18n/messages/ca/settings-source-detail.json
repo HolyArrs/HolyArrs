@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Temps de resposta mitjà per dia",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Crides recents",
-	"settings.sourceDetail.noRecent": "Cap crida. Prova-ho des de Fonts.",
+	"settings.sourceDetail.noRecent": "Encara cap crida. Prova-ho des de Fonts.",
 	"settings.sourceDetail.when": "Quan",
 	"settings.sourceDetail.what": "Què",
 	"settings.sourceDetail.result": "Resultat",

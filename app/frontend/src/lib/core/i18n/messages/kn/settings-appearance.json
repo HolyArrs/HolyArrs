@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ಟ್ರೇಲರ್‌ಗಳನ್ನು ತಾವಾಗಿ ಪ್ಲೇ ಮಾಡಿ",
 	"settings.appearance.autoplayHint": "ಮ್ಯೂಟ್ ಆಗಿ ಶುರುವಾಗುತ್ತದೆ, ಅನ್ವೇಷಿಸಿ, ಶೀರ್ಷಿಕೆ ಪುಟಗಳು ಮತ್ತು ಲೈಬ್ರರಿ ಕಾರ್ಡ್‌ಗಳಲ್ಲಿ. ಮಕ್ಕಳು, ಫೋನ್‌ಗಳು, ಚಲನೆ ಕಡಿಮೆ ಮಾಡಿ ಅಥವಾ ನಿಧಾನ ಸಂಪರ್ಕಗಳಿಗೆ ಎಂದಿಗೂ ಇಲ್ಲ.",
 	"settings.appearance.signinArt": "ಸೈನ್-ಇನ್ ಪುಟದಲ್ಲಿ ಲೈಬ್ರರಿ ಚಿತ್ರಗಳನ್ನು ತೋರಿಸಿ",
-	"settings.appearance.signinArtHint": "ರೇಟಿಂಗ್ ಫಿಲ್ಟರ್ ಇಲ್ಲದೆ ಯಾರು ಬೇಕಾದರೂ ಅವುಗಳನ್ನು ನೋಡಬಹುದು",
+	"settings.appearance.signinArtHint": "ಈ ಚಿತ್ರವನ್ನು ಯಾರು ಬೇಕಾದರೂ ನೋಡಬಹುದು. ವಯಸ್ಸಿನ ರೇಟಿಂಗ್‌ಗಳು ಇದನ್ನು ಫಿಲ್ಟರ್ ಮಾಡುವುದಿಲ್ಲ.",
 	"settings.appearance.discreetSignin": "ಗುಪ್ತ ಸೈನ್-ಇನ್",
 	"settings.appearance.discreetSigninHint": "ಸೈನ್-ಇನ್ ಪುಟದಲ್ಲಿ ಚಿತ್ರಗಳು, ಲೋಗೋ ಮತ್ತು ನೆನಪಿಟ್ಟ ಖಾತೆಗಳನ್ನು ಮರೆಮಾಡಿ.",
 	"settings.appearance.discreetSigninSaved": "ಸೈನ್-ಇನ್ ಗೋಚರತೆ ಉಳಿಸಲಾಗಿದೆ",

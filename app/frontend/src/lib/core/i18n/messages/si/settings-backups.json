@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "සුරැකිය නොහැකි විය",
 	"settings.backups.made": "උපස්ථය සෑදුවා",
 	"settings.backups.makeFailed": "උපස්ථය සෑදිය නොහැකි විය",
-	"settings.backups.confirmRemove": "{name} ඉවත් කරන්නද? මෙය අහෝසි කළ නොහැක.",
+	"settings.backups.confirmRemove": "{name} මකන්නද? මෙය අහෝසි කළ නොහැක.",
 	"settings.backups.deleted": "උපස්ථය මැකුවා",
 	"settings.backups.deleteFailed": "උපස්ථය මැකිය නොහැකි විය",
 	"settings.backups.confirmRestore": "{name} ප්‍රතිසාධනය කරන්නද? HolyArrs යළි ආරම්භ වේ. එතැන් සිට කළ වෙනස්කම් නැති වේ.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "එය බාගත හැක්කේ හිමිකරුට පමණි; ඔවුන්ගෙන් ඉල්ලන්න.",
 	"settings.backups.fingerprint": "යතුරු ඇඟිලි සලකුණ",
 	"settings.backups.downloadKit": "යතුරු කට්ටලය බාගන්න",
-	"settings.backups.restoreKey": "ප්‍රතිසාධනයට: holyarrs.key ලෙස නම වෙනස් කර config ෆෝල්ඩරයට දමන්න"
+	"settings.backups.restoreKey": "ප්‍රතිසාධනයට, එය holyarrs.key ලෙස නම වෙනස් කර config ෆෝල්ඩරයට දමන්න"
 }

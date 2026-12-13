@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Loại album",
 	"settings.music.albumKindsHint": "Các loại khác vẫn được liệt kê nhưng không tải về",
 	"settings.music.extraKinds": "Loại bổ sung",
-	"settings.music.extraKindsHint": "Album thuộc các loại này (ví dụ Live) cần được chọn",
+	"settings.music.extraKindsHint": "Album được gắn một trong các nhãn này, như Live, chỉ tải về nếu nhãn đó được chọn",
 	"settings.music.pressings": "Bản ép được tính",
 	"settings.music.rule": "Album theo Bản ép nào",
 	"settings.music.ruleHint": "Bản ép chọn tay trên trang album sẽ được giữ nguyên.",

@@ -25,7 +25,7 @@
 "settings.schedules.ended": "{when} に終了",
 "settings.schedules.failedWith": "前回の実行は失敗: {error}",
 "settings.schedules.failed": "前回の実行は失敗",
-"settings.schedules.refreshOffNote": "映画の詳細の自動更新がオフのため、名前、日付、アートワークが古くなることがあります。すでに送信済みのリクエストは完了する場合があります。ライブラリの手動更新は引き続き使えます。",
+"settings.schedules.refreshOffNote": "映画の詳細の自動更新がオフのため、名前、日付、アートワークが古くなることがあります。実行中の更新は完了する場合があります。ライブラリは手動で更新できます。",
 "settings.schedules.rescanOffNote": "手動で変更したファイルは、今すぐ実行したあとに表示されます",
 "settings.schedules.howOftenRuns": "{label} の実行頻度",
 "settings.schedules.every": "間隔({unit})",

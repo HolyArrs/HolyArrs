@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Vrste albuma",
 	"settings.music.albumKindsHint": "Ostali se prikazuju, ali se ne preuzimaju",
 	"settings.music.extraKinds": "Vrste dodataka",
-	"settings.music.extraKindsHint": "Albumi s ovim vrstama (npr. uživo) traže da budu označene",
+	"settings.music.extraKindsHint": "Album označen jednom od njih, npr. uživo, preuzima se samo ako je označena",
 	"settings.music.pressings": "Tiskovi koji se računaju",
 	"settings.music.rule": "Koji tisak album prati",
 	"settings.music.ruleHint": "Tisak odabran ručno na stranici albuma ostaje.",

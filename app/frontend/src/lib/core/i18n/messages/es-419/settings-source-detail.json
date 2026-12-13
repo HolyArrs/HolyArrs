@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Tiempo de respuesta medio por día",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Llamadas recientes",
-	"settings.sourceDetail.noRecent": "Sin llamadas. Pruébala desde Fuentes.",
+	"settings.sourceDetail.noRecent": "Aún no hay llamadas. Pruébala desde Fuentes.",
 	"settings.sourceDetail.when": "Cuándo",
 	"settings.sourceDetail.what": "Qué",
 	"settings.sourceDetail.result": "Resultado",

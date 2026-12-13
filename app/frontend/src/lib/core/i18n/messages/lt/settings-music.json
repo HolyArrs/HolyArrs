@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumų rūšys",
 	"settings.music.albumKindsHint": "Kitos išvardijamos, bet neatsisiunčiamos",
 	"settings.music.extraKinds": "Papildomos rūšys",
-	"settings.music.extraKindsHint": "Albumus su jomis (pvz., Gyvai) reikia pažymėti",
+	"settings.music.extraKindsHint": "Pažymėtas albumas, pvz., Gyvai, atsisiunčiamas tik jei jis pažymėtas čia",
 	"settings.music.pressings": "Skaičiuojamos Laidos",
 	"settings.music.rule": "Kurios Laidos laikosi albumas",
 	"settings.music.ruleHint": "Ranka albumo puslapyje pasirinkta Laida išlieka.",

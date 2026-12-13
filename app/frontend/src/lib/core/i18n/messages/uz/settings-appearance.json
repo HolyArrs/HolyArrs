@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Treylerlarni o'zi ijro etsin",
 	"settings.appearance.autoplayHint": "Ovozsiz boshlanadi: Kashf etish, nom sahifalari va kutubxona kartalarida. Bolalar, telefonlar, «Harakatni kamaytirish» yoki sekin ulanishda hech qachon.",
 	"settings.appearance.signinArt": "Kirish sahifasida Kutubxona rasmlarini ko'rsatish",
-	"settings.appearance.signinArtHint": "Ularni har kim ko'ra oladi, reyting filtrisiz",
+	"settings.appearance.signinArtHint": "Bu rasmni har kim ko'ra oladi. Yosh reytinglari uni filtrlamaydi.",
 	"settings.appearance.discreetSignin": "Ehtiyotkor kirish",
 	"settings.appearance.discreetSigninHint": "Kirish sahifasida rasmlar, logotip va eslab qolingan hisoblarni yashirish.",
 	"settings.appearance.discreetSigninSaved": "Kirish ko'rinishi saqlandi",

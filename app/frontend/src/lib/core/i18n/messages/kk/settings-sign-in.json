@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Адамдар ортақ болуы керек сервер",
 	"settings.signIn.anyServer": "Кез келген сервер",
 	"settings.signIn.typeId": "Сервер ID-ін енгізіңіз",
-	"settings.signIn.serverId": "Адамдар ортақ болуы керек сервер id (міндетті емес)",
+	"settings.signIn.serverId": "Адамдар ортақ болуы керек сервер ID (міндетті емес)",
 	"settings.signIn.serverIdHint": "Тек ол ортақ берілген адамдар қосыла алады",
 	"settings.signIn.serverAddress": "{app} сервер мекенжайы",
 	"settings.signIn.test": "Тексеру",

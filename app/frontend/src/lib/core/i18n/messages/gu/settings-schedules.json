@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "પૂરું થયું {when}",
 	"settings.schedules.failedWith": "છેલ્લી વાર નિષ્ફળ: {error}",
 	"settings.schedules.failed": "છેલ્લી વાર નિષ્ફળ",
-	"settings.schedules.refreshOffNote": "મૂવી વિગતોના આપમેળે અપડેટ બંધ છે, તેથી નામ, તારીખો અને આર્ટવર્ક જૂના થઈ શકે છે. ચાલુ વિનંતી પૂરી થઈ શકે છે. હાથે લાઇબ્રેરી રિફ્રેશ હજી ઉપલબ્ધ છે.",
+	"settings.schedules.refreshOffNote": "મૂવી વિગતોના આપમેળે અપડેટ બંધ છે, તેથી નામ, તારીખો અને આર્ટવર્ક જૂના થઈ શકે છે. ચાલુ રિફ્રેશ પૂરું થઈ શકે છે. તમે હજુ લાઇબ્રેરી હાથે રિફ્રેશ કરી શકો છો.",
 	"settings.schedules.rescanOffNote": "હાથે બદલેલી ફાઇલો ફક્ત હમણાં ચલાવો પછી દેખાય છે",
 	"settings.schedules.howOftenRuns": "{label} કેટલી વાર ચાલે",
 	"settings.schedules.every": "દર ({unit})",

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} አብቅቷል",
 	"settings.schedules.failedWith": "የመጨረሻው ሩጫ አልተሳካም፦ {error}",
 	"settings.schedules.failed": "የመጨረሻው ሩጫ አልተሳካም",
-	"settings.schedules.refreshOffNote": "የፊልም ዝርዝሮች ራስ-ሰር ማዘመን ጠፍቷል፣ ስለዚህ ስሞች፣ ቀኖች እና ምስሎች ሊያረጁ ይችላሉ። በሂደት ላይ ያለ ጥያቄ ሊጠናቀቅ ይችላል። በእጅ የቤተ መጻሕፍት ማደስ እንዳለ ነው።",
+	"settings.schedules.refreshOffNote": "የፊልም ዝርዝሮች ራስ-ሰር ማዘመን ጠፍቷል፣ ስለዚህ ስሞች፣ ቀኖች እና ምስሎች ሊያረጁ ይችላሉ። አስቀድሞ እየሄደ ያለ ማደስ ሊጠናቀቅ ይችላል። ቤተ መጻሕፍቱን አሁንም በእጅ ማደስ ይችላሉ።",
 	"settings.schedules.rescanOffNote": "በእጅ የተቀየሩ ፋይሎች የሚታዩት ከአሁን አስኪድ በኋላ ብቻ ነው",
 	"settings.schedules.howOftenRuns": "{label} በምን ያህል ጊዜ እንደሚሰራ",
 	"settings.schedules.every": "በየ ({unit})",

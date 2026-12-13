@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "თრეილერების თავისით დაკვრა",
 	"settings.appearance.autoplayHint": "იწყება უხმოდ, აღმოჩენაზე, სათაურის გვერდებზე და ბიბლიოთეკის ბარათებზე. არასდროს ბავშვებისთვის, ტელეფონებზე, „მოძრაობის შემცირებით“ ან ნელ კავშირზე.",
 	"settings.appearance.signinArt": "ბიბლიოთეკის სურათების ჩვენება შესვლის გვერდზე",
-	"settings.appearance.signinArtHint": "ყველას შეუძლია მათი ნახვა, რეიტინგის ფილტრის გარეშე",
+	"settings.appearance.signinArtHint": "ამ სურათს ყველა ხედავს. ასაკობრივი რეიტინგი მას არ ფილტრავს.",
 	"settings.appearance.discreetSignin": "მოკრძალებული შესვლა",
 	"settings.appearance.discreetSigninHint": "შესვლის გვერდზე სურათების, ლოგოს და დამახსოვრებული ანგარიშების დამალვა.",
 	"settings.appearance.discreetSigninSaved": "შესვლის იერსახე შეინახა",

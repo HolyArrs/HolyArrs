@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} գրադարան",
 	"settings.mediaServers.libraryOther": "{n} գրադարան",
 	"settings.mediaServers.confirmRemove": "Հեռացնե՞լ {name}-ը։ Այն այլևս թարմացումներ չի ստանա։",
-	"settings.mediaServers.couldntRemove": "Չհաջողվեց հեռացնել Մեդիա սերվերը",
+	"settings.mediaServers.couldntRemove": "Չհաջողվեց հեռացնել մեդիա սերվերը",
 	"settings.mediaServers.imports": "ներմուծումներ",
 	"settings.mediaServers.renames": "վերանվանումներ",
 	"settings.mediaServers.deletes": "ջնջումներ",

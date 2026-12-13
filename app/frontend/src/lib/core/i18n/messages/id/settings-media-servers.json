@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} pustaka",
 	"settings.mediaServers.libraryOther": "{n} pustaka",
 	"settings.mediaServers.confirmRemove": "Hapus {name}? Server ini berhenti menerima pembaruan.",
-	"settings.mediaServers.couldntRemove": "Tidak bisa menghapus Server media",
+	"settings.mediaServers.couldntRemove": "Tidak bisa menghapus server media",
 	"settings.mediaServers.imports": "impor",
 	"settings.mediaServers.renames": "penggantian nama",
 	"settings.mediaServers.deletes": "penghapusan",

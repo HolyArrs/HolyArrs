@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumsoorte",
 	"settings.music.albumKindsHint": "Ander word gelys maar nie afgelaai nie",
 	"settings.music.extraKinds": "Ekstra soorte",
-	"settings.music.extraKindsHint": "Albums met hierdie (bv. Live) moet dit gemerk hê",
+	"settings.music.extraKindsHint": "’n Album wat met een gemerk is, soos Live, word net afgelaai as dit gemerk is",
 	"settings.music.pressings": "Persings wat tel",
 	"settings.music.rule": "Watter Persing 'n album volg",
 	"settings.music.ruleHint": "'n Persing wat met die hand op die albumblad gekies is, bly.",

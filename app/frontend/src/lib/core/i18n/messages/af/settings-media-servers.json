@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} biblioteek",
 	"settings.mediaServers.libraryOther": "{n} biblioteke",
 	"settings.mediaServers.confirmRemove": "Verwyder {name}? Dit kry dan nie meer bywerkings nie.",
-	"settings.mediaServers.couldntRemove": "Kon nie Mediabediener verwyder nie",
+	"settings.mediaServers.couldntRemove": "Kon nie mediabediener verwyder nie",
 	"settings.mediaServers.imports": "invoere",
 	"settings.mediaServers.renames": "hernoemings",
 	"settings.mediaServers.deletes": "skrappings",

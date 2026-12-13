@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Käynnistä HolyArrs uudelleen",
 	"settings.danger.safe": "Käynnistä uudelleen vikasietotilassa",
 	"settings.danger.shutdown": "Sammuta",
-	"settings.danger.safeNote": "Käynnistyy kerran vain kirjautumisen, asetusten ja kirjaston kanssa. Käytä, kun jokin osa estää käynnistymisen."
+	"settings.danger.safeNote": "Käynnistyy kerran vain kirjautumisen, asetusten ja kirjaston kanssa. Käytä, kun jokin ominaisuus estää HolyArrsin käynnistymisen."
 }

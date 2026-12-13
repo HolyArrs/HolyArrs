@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Reiniciar HolyArrs",
 	"settings.danger.safe": "Reiniciar en modo seguro",
 	"settings.danger.shutdown": "Apagar",
-	"settings.danger.safeNote": "Inicia unha vez só co acceso, Axustes e Biblioteca. Úsao cando unha Parte bloquea o inicio."
+	"settings.danger.safeNote": "Inicia unha vez só co acceso, Axustes e Biblioteca. Úsao cando unha función impide que HolyArrs arranque."
 }

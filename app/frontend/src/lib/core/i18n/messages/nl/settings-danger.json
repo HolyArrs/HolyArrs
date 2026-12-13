@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs herstarten",
 	"settings.danger.safe": "Herstarten in veilige modus",
 	"settings.danger.shutdown": "Afsluiten",
-	"settings.danger.safeNote": "Start één keer met alleen aanmelden, Instellingen en Bibliotheek. Gebruik dit als een Onderdeel het opstarten blokkeert."
+	"settings.danger.safeNote": "Start één keer met alleen aanmelden, Instellingen en Bibliotheek. Gebruik dit als een functie HolyArrs niet laat opstarten."
 }

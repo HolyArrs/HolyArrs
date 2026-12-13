@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Elimină",
 	"settings.alerts.packs": "Pachete de sezon",
 	"settings.alerts.packsNote": "Când o descărcare aduce mai multe episoade",
-	"settings.alerts.packLegend": "Alerte pentru un pachet",
+	"settings.alerts.packLegend": "Alerte pentru un pachet de sezon",
 	"settings.alerts.onePack": "O Alertă pentru pachet",
 	"settings.alerts.onePackHint": "Listează fiecare episod adus, câte unul pe linie.",
 	"settings.alerts.stillNeeds": "Mai are nevoie de {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Lipește tokenul botului",
 	"settings.alerts.pasteApp": "Lipește tokenul aplicației",
 	"settings.alerts.finishTitle": "Termină-ți Alertele",
-	"settings.alerts.finishLead": "Aceste Alerte au venit oprite. Scrie ce îi trebuie fiecăreia, trimite un test, apoi pornește-o.",
+	"settings.alerts.finishLead": "Aceste Alerte au fost importate oprite. Scrie ce îi trebuie fiecăreia, trimite un test, apoi pornește-o.",
 	"settings.alerts.turnOn": "Pornește",
 	"settings.alerts.turnedOn": "{name} e pornită",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Serverele de e-mail pe care HolyArrs le folosește pentru a trimite Alerte prin e-mail.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs を再起動",
 	"settings.danger.safe": "セーフモードで再起動",
 	"settings.danger.shutdown": "シャットダウン",
-	"settings.danger.safeNote": "サインイン、設定、ライブラリだけで一度起動します。パートが原因で起動できないときに使います。"
+	"settings.danger.safeNote": "サインイン、設定、ライブラリだけで一度起動します。機能が原因で HolyArrs が起動しないときに使います。"
 }

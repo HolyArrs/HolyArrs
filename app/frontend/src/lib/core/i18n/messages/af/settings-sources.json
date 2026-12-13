@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Verwyder {name}",
 	"settings.sources.remove": "Verwyder",
 	"settings.sources.bridge": "Koppel Jackett of Prowlarr",
-	"settings.sources.off": "Bronne is af",
+	"settings.sources.off": "Soek is af",
 	"settings.sources.offText": "HolyArrs soek of gryp nie. Aflaaie wat jy in jou aflaaier byvoeg, word steeds ingevoer.",
 	"settings.sources.openParts": "Maak Dele oop",
 	"settings.sources.offState": "Af",

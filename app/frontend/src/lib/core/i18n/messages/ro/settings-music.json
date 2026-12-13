@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Tipuri de album",
 	"settings.music.albumKindsHint": "Celelalte sunt listate, dar nu se descarcă",
 	"settings.music.extraKinds": "Tipuri Extra",
-	"settings.music.extraKindsHint": "Albumele cu acestea (ex. Live) au nevoie să fie bifate",
+	"settings.music.extraKindsHint": "Un album marcat cu una dintre ele, ca Live, se descarcă doar dacă e bifată",
 	"settings.music.pressings": "Ediții care contează",
 	"settings.music.rule": "Ce ediție urmează un album",
 	"settings.music.ruleHint": "O ediție aleasă manual pe pagina albumului rămâne.",

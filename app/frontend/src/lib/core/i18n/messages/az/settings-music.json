@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albom növləri",
 	"settings.music.albumKindsHint": "Digərləri siyahıda görünür, amma yüklənmir",
 	"settings.music.extraKinds": "Əlavə növlər",
-	"settings.music.extraKindsHint": "Bunları olan albomlar (məs. Canlı) üçün onlar seçilməlidir",
+	"settings.music.extraKindsHint": "Biri ilə işarələnmiş albom, məsələn Canlı, yalnız seçilibsə yüklənir",
 	"settings.music.pressings": "Sayılan nəşrlər",
 	"settings.music.rule": "Albom hansı Nəşri izləyir",
 	"settings.music.ruleHint": "Albom səhifəsində əl ilə seçilən Nəşr qalır.",

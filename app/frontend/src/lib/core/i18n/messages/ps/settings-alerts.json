@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "لرې کول",
 	"settings.alerts.packs": "د فصل بستې",
 	"settings.alerts.packsNote": "کله چې یو ډاونلوډ څو قسطونه راوړي",
-	"settings.alerts.packLegend": "د بستې خبرتیاوې",
+	"settings.alerts.packLegend": "د فصل د بستې خبرتیاوې",
 	"settings.alerts.onePack": "د بستې لپاره یوه خبرتیا",
 	"settings.alerts.onePackHint": "هر راوړل شوی قسط په جلا کرښه کې ښيي.",
 	"settings.alerts.stillNeeds": "لا هم {what} ته اړتیا لري",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "د بوټ ټوکن پېسټ کړئ",
 	"settings.alerts.pasteApp": "د اپ ټوکن پېسټ کړئ",
 	"settings.alerts.finishTitle": "خپلې خبرتیاوې بشپړې کړئ",
-	"settings.alerts.finishLead": "دا خبرتیاوې بندې راغلې. هرې ته چې څه پکار دي ولیکئ، ازمېښت ولېږئ، بیا یې چالانه کړئ.",
+	"settings.alerts.finishLead": "دا خبرتیاوې بندې وارد شوې. هرې یوې ته چې څه پکار دي ولیکئ، ازموینه ولېږئ، بیا یې چالانه کړئ.",
 	"settings.alerts.turnOn": "چالانول",
 	"settings.alerts.turnedOn": "{name} چالان دی",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "هغه برېښناليک سرورونه چې HolyArrs یې د برېښناليک له لارې د خبرتیاوو لېږلو لپاره کاروي.",
 	"settings.alerts.everyPlace": "For every place"
 }

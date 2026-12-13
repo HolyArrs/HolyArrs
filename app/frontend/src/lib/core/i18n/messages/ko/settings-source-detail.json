@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "일별 평균 응답 시간",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "최근 호출",
-	"settings.sourceDetail.noRecent": "호출이 없습니다. 소스에서 테스트하세요.",
+	"settings.sourceDetail.noRecent": "아직 호출이 없습니다. 소스에서 테스트하세요.",
 	"settings.sourceDetail.when": "시각",
 	"settings.sourceDetail.what": "내용",
 	"settings.sourceDetail.result": "결과",

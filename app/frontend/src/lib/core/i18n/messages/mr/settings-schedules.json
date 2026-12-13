@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} संपले",
 	"settings.schedules.failedWith": "शेवटची धाव अयशस्वी: {error}",
 	"settings.schedules.failed": "शेवटची धाव अयशस्वी",
-	"settings.schedules.refreshOffNote": "चित्रपट तपशिलांचे आपोआप अपडेट बंद आहेत, त्यामुळे नावे, तारखा आणि चित्रे जुनी होऊ शकतात. आधीच सुरू असलेली विनंती पूर्ण होऊ शकते. हाताने लायब्ररी रिफ्रेश उपलब्ध राहते.",
+	"settings.schedules.refreshOffNote": "चित्रपट तपशिलांचे आपोआप अपडेट बंद आहेत, त्यामुळे नावे, तारखा आणि चित्रे जुनी होऊ शकतात. आधीच सुरू असलेले रिफ्रेश पूर्ण होऊ शकते. तुम्ही अजूनही लायब्ररी हाताने रिफ्रेश करू शकता.",
 	"settings.schedules.rescanOffNote": "हाताने बदललेल्या फाइल्स फक्त आता चालवा नंतर दिसतात",
 	"settings.schedules.howOftenRuns": "{label} किती वेळा चालते",
 	"settings.schedules.every": "दर ({unit})",

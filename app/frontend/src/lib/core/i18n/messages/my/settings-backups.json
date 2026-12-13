@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "သိမ်း၍ မရပါ",
 	"settings.backups.made": "Backup ပြုလုပ်ပြီး",
 	"settings.backups.makeFailed": "Backup ပြုလုပ်၍ မရပါ",
-	"settings.backups.confirmRemove": "{name} ကို ဖယ်ရှားမလား? ပြန်ပြင်၍ မရပါ။",
+	"settings.backups.confirmRemove": "{name} ကို ဖျက်မလား? ပြန်ပြင်၍ မရပါ။",
 	"settings.backups.deleted": "Backup ဖျက်ပြီး",
 	"settings.backups.deleteFailed": "Backup ဖျက်၍ မရပါ",
 	"settings.backups.confirmRestore": "{name} ကို ပြန်ယူမလား? HolyArrs ပြန်စမည်။ ထိုအချိန်မှစ၍ ပြောင်းလဲမှုများ ပျောက်မည်။",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "ပိုင်ရှင်သာ ဒေါင်းလုဒ်လုပ်နိုင်သည်၊ သူ့ကို တောင်းဆိုပါ။",
 	"settings.backups.fingerprint": "Key fingerprint",
 	"settings.backups.downloadKit": "Key kit ဒေါင်းလုဒ်",
-	"settings.backups.restoreKey": "ပြန်ယူရန်: holyarrs.key ဟု အမည်ပြောင်းပြီး config ဖိုင်တွဲထဲ ထည့်ပါ"
+	"settings.backups.restoreKey": "ပြန်ယူရန် holyarrs.key ဟု အမည်ပြောင်းပြီး config ဖိုင်တွဲထဲ ထည့်ပါ"
 }

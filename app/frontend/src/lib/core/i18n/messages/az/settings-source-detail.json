@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gündəlik orta cavab vaxtı",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Son sorğular",
-	"settings.sourceDetail.noRecent": "Sorğu yoxdur. Mənbələrdən yoxlayın.",
+	"settings.sourceDetail.noRecent": "Hələ sorğu yoxdur. Mənbələrdən yoxlayın.",
 	"settings.sourceDetail.when": "Nə vaxt",
 	"settings.sourceDetail.what": "Nə",
 	"settings.sourceDetail.result": "Nəticə",

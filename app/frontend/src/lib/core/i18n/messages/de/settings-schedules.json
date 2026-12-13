@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Beendet {when}",
 	"settings.schedules.failedWith": "Letzter Lauf fehlgeschlagen: {error}",
 	"settings.schedules.failed": "Letzter Lauf fehlgeschlagen",
-	"settings.schedules.refreshOffNote": "Die automatische Aktualisierung der Filmdetails ist aus, deshalb können Namen, Daten und Bilder veralten. Eine laufende Anfrage kann noch fertig werden. Die manuelle Aktualisierung der Bibliothek bleibt verfügbar.",
+	"settings.schedules.refreshOffNote": "Die automatische Aktualisierung der Filmdetails ist aus, deshalb können Namen, Daten und Bilder veralten. Eine laufende Aktualisierung kann noch fertig werden. Du kannst die Bibliothek weiterhin von Hand aktualisieren.",
 	"settings.schedules.rescanOffNote": "Von Hand geänderte Dateien erscheinen erst nach Jetzt ausführen",
 	"settings.schedules.howOftenRuns": "Wie oft {label} läuft",
 	"settings.schedules.every": "Alle ({unit})",

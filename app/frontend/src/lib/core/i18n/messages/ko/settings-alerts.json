@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "삭제",
 	"settings.alerts.packs": "시즌 팩",
 	"settings.alerts.packsNote": "다운로드 한 번에 에피소드 여러 개가 들어올 때",
-	"settings.alerts.packLegend": "팩 알림",
+	"settings.alerts.packLegend": "시즌 팩 알림",
 	"settings.alerts.onePack": "팩당 알림 1개",
 	"settings.alerts.onePackHint": "들어온 에피소드를 한 줄에 하나씩 나열합니다.",
 	"settings.alerts.stillNeeds": "아직 필요: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "봇 토큰 붙여넣기",
 	"settings.alerts.pasteApp": "앱 토큰 붙여넣기",
 	"settings.alerts.finishTitle": "알림 마무리하기",
-	"settings.alerts.finishLead": "이 알림들은 꺼진 채로 옮겨졌습니다. 각각 필요한 것을 입력하고 테스트를 보낸 다음 켜세요.",
+	"settings.alerts.finishLead": "이 알림들은 꺼진 채로 가져왔습니다. 각각 필요한 것을 입력하고 테스트를 보낸 다음 켜세요.",
 	"settings.alerts.turnOn": "켜기",
 	"settings.alerts.turnedOn": "{name} 켜짐",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs가 이메일로 알림을 보낼 때 쓰는 메일 서버입니다.",
 	"settings.alerts.everyPlace": "For every place"
 }

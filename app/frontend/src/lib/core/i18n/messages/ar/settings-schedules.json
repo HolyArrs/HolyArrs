@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "انتهى {when}",
 	"settings.schedules.failedWith": "فشل آخر تشغيل: {error}",
 	"settings.schedules.failed": "فشل آخر تشغيل",
-	"settings.schedules.refreshOffNote": "التحديث التلقائي لتفاصيل الأفلام متوقف، فقد تصبح الأسماء والتواريخ والصور قديمة. قد ينتهي طلب جارٍ بالفعل. يبقى تحديث المكتبة اليدوي متاحًا.",
+	"settings.schedules.refreshOffNote": "التحديث التلقائي لتفاصيل الأفلام متوقف، فقد تصبح الأسماء والتواريخ والصور قديمة. قد ينتهي تحديث جارٍ بالفعل. لا يزال بإمكانك تحديث المكتبة يدويًا.",
 	"settings.schedules.rescanOffNote": "الملفات المغيّرة يدويًا لا تظهر إلا بعد تشغيل الآن",
 	"settings.schedules.howOftenRuns": "كم مرة يعمل {label}",
 	"settings.schedules.every": "كل ({unit})",

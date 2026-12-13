@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumi liigid",
 	"settings.music.albumKindsHint": "Teised kuvatakse, kuid neid ei laadita alla",
 	"settings.music.extraKinds": "Lisa liigid",
-	"settings.music.extraKindsHint": "Nendega albumid (nt Live) vajavad nende märkimist",
+	"settings.music.extraKindsHint": "Sellisega märgitud album, nt Live, laaditakse alla ainult siis, kui see on märgitud",
 	"settings.music.pressings": "Arvestatavad väljaanded",
 	"settings.music.rule": "Millist väljaannet album järgib",
 	"settings.music.ruleHint": "Albumi lehel käsitsi valitud väljaanne jääb alles.",

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Redă trailerele singure",
 	"settings.appearance.autoplayHint": "Pornește fără sunet, pe Explorează, pe paginile titlurilor și pe cardurile bibliotecii. Niciodată pentru Copii, pe telefoane, Reducerea mișcării sau conexiuni lente.",
 	"settings.appearance.signinArt": "Arată imaginile Bibliotecii pe pagina de autentificare",
-	"settings.appearance.signinArtHint": "Oricine le poate vedea, fără filtru de evaluare",
+	"settings.appearance.signinArtHint": "Oricine poate vedea această imagine. Clasificările de vârstă nu o filtrează.",
 	"settings.appearance.discreetSignin": "Autentificare discretă",
 	"settings.appearance.discreetSigninHint": "Ascunde imaginile, sigla și conturile memorate pe pagina de autentificare.",
 	"settings.appearance.discreetSigninSaved": "Aspectul paginii de autentificare a fost salvat",

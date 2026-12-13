@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Server na dapat pagsaluhan ng mga tao",
 	"settings.signIn.anyServer": "Anumang server",
 	"settings.signIn.typeId": "I-type ang server ID",
-	"settings.signIn.serverId": "Server id na dapat pagsaluhan ng mga tao (opsyonal)",
+	"settings.signIn.serverId": "Server ID na dapat pagsaluhan ng mga tao (opsyonal)",
 	"settings.signIn.serverIdHint": "Ang mga pinagbahagian lang nito ang puwedeng sumali",
 	"settings.signIn.serverAddress": "Address ng {app} server",
 	"settings.signIn.test": "Subukan",

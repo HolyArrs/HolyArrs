@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Цомгийн төрлүүд",
 	"settings.music.albumKindsHint": "Бусад нь жагсаалтад гарах ч татагдахгүй",
 	"settings.music.extraKinds": "Нэмэлт төрлүүд",
-	"settings.music.extraKindsHint": "Эдгээртэй цомгуудад (жишээ нь Live) тэдгээрийг сонгосон байх хэрэгтэй",
+	"settings.music.extraKindsHint": "Live гэх мэтээр тэмдэглэсэн цомог тэр нь сонгогдсон үед л татагдана",
 	"settings.music.pressings": "Тооцогдох хэвлэлүүд",
 	"settings.music.rule": "Цомог аль хэвлэлийг дагах вэ",
 	"settings.music.ruleHint": "Цомгийн хуудсан дээр гараар сонгосон хэвлэл хэвээр үлдэнэ.",

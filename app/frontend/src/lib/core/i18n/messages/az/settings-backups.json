@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Onu yalnız sahib yükləyə bilər; ondan xahiş edin.",
 	"settings.backups.fingerprint": "Açarın barmaq izi",
 	"settings.backups.downloadKit": "Açar dəstini yüklə",
-	"settings.backups.restoreKey": "Bərpa üçün: adını holyarrs.key edin və config qovluğuna qoyun"
+	"settings.backups.restoreKey": "Bərpa etmək üçün adını holyarrs.key edin və config qovluğuna qoyun"
 }

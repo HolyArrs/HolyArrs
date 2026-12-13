@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Зөвхөн эзэмшигч татаж чадна; түүнээс хүс.",
 	"settings.backups.fingerprint": "Түлхүүрийн хурууны хээ",
 	"settings.backups.downloadKit": "Түлхүүрийн багц татах",
-	"settings.backups.restoreKey": "Сэргээхийн тулд: holyarrs.key гэж нэрлээд config хавтаст хий"
+	"settings.backups.restoreKey": "Сэргээхийн тулд holyarrs.key гэж нэрлээд config хавтаст хийнэ үү"
 }

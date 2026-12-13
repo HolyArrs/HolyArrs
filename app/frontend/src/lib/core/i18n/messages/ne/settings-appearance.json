@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ट्रेलर आफैं चलाउनुहोस्",
 	"settings.appearance.autoplayHint": "आवाज बन्द गरेर खोज्नुहोस्, शीर्षक पेज र लाइब्रेरी कार्डमा सुरु हुन्छ। बच्चा, फोन, कम गति वा ढिलो जडानमा कहिल्यै होइन।",
 	"settings.appearance.signinArt": "साइन-इन पेजमा लाइब्रेरीका चित्र देखाउनुहोस्",
-	"settings.appearance.signinArtHint": "जो कोहीले देख्न सक्छ, रेटिङ फिल्टर बिना",
+	"settings.appearance.signinArtHint": "यो चित्र जो कोहीले देख्न सक्छ। उमेर रेटिङले यसलाई फिल्टर गर्दैन।",
 	"settings.appearance.discreetSignin": "गोप्य साइन-इन",
 	"settings.appearance.discreetSigninHint": "साइन-इन पेजमा चित्र, लोगो र सम्झिएका खाताहरू लुकाउनुहोस्।",
 	"settings.appearance.discreetSigninSaved": "साइन-इन रूप सेभ भयो",

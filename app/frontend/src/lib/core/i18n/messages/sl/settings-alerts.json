@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Odstrani",
 	"settings.alerts.packs": "Paketi sezon",
 	"settings.alerts.packsNote": "Ko en prenos prinese več epizod",
-	"settings.alerts.packLegend": "Opozorila za paket",
+	"settings.alerts.packLegend": "Opozorila za paket sezone",
 	"settings.alerts.onePack": "Eno opozorilo za paket",
 	"settings.alerts.onePackHint": "Navede vse prinesene epizode, vsako v svoji vrstici.",
 	"settings.alerts.stillNeeds": "Še potrebuje {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Prilepi žeton bota",
 	"settings.alerts.pasteApp": "Prilepi žeton aplikacije",
 	"settings.alerts.finishTitle": "Dokončaj opozorila",
-	"settings.alerts.finishLead": "Ta opozorila so bila prenesena izklopljena. Vnesi, kar vsako potrebuje, pošlji preizkus, nato ga vklopi.",
+	"settings.alerts.finishLead": "Ta opozorila so bila uvožena izklopljena. Vnesi, kar vsako potrebuje, pošlji preizkus, nato ga vklopi.",
 	"settings.alerts.turnOn": "Vklopi",
 	"settings.alerts.turnedOn": "{name} je vklopljeno",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Poštni strežniki, ki jih HolyArrs uporablja za pošiljanje opozoril po e-pošti.",
 	"settings.alerts.everyPlace": "For every place"
 }

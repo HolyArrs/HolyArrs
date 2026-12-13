@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Ondoa",
 	"settings.alerts.packs": "Vifurushi vya msimu",
 	"settings.alerts.packsNote": "Upakuaji mmoja unapoleta vipindi kadhaa",
-	"settings.alerts.packLegend": "Arifa za kifurushi",
+	"settings.alerts.packLegend": "Arifa za kifurushi cha msimu",
 	"settings.alerts.onePack": "Arifa moja kwa kifurushi",
 	"settings.alerts.onePackHint": "Huorodhesha kila kipindi kilicholetwa, kimoja kwa kila mstari.",
 	"settings.alerts.stillNeeds": "Bado inahitaji {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bandika tokeni ya bot",
 	"settings.alerts.pasteApp": "Bandika tokeni ya programu",
 	"settings.alerts.finishTitle": "Kamilisha Arifa zako",
-	"settings.alerts.finishLead": "Arifa hizi zilikuja zikiwa zimezimwa. Andika kinachohitajika kwa kila moja, tuma jaribio, kisha iwashe.",
+	"settings.alerts.finishLead": "Arifa hizi ziliingizwa zikiwa zimezimwa. Andika kinachohitajika kwa kila moja, tuma jaribio, kisha iwashe.",
 	"settings.alerts.turnOn": "Washa",
 	"settings.alerts.turnedOn": "{name} imewashwa",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Seva za barua ambazo HolyArrs hutumia kutuma Arifa kwa barua pepe.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "הסרה",
 	"settings.alerts.packs": "חבילות עונה",
 	"settings.alerts.packsNote": "כשהורדה אחת מביאה כמה פרקים",
-	"settings.alerts.packLegend": "התראות לחבילה",
+	"settings.alerts.packLegend": "התראות לחבילת עונה",
 	"settings.alerts.onePack": "התראה אחת לחבילה",
 	"settings.alerts.onePackHint": "מפרטת כל פרק שהיא הביאה, אחד בכל שורה.",
 	"settings.alerts.stillNeeds": "עדיין צריך {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "הדביקו את אסימון הבוט",
 	"settings.alerts.pasteApp": "הדביקו את אסימון האפליקציה",
 	"settings.alerts.finishTitle": "סיימו את ההתראות שלכם",
-	"settings.alerts.finishLead": "ההתראות האלה הגיעו כבויות. הקלידו מה שכל אחת צריכה, שלחו בדיקה ואז הפעילו אותה.",
+	"settings.alerts.finishLead": "ההתראות האלה יובאו כבויות. הקלידו מה שכל אחת צריכה, שלחו בדיקה ואז הפעילו אותה.",
 	"settings.alerts.turnOn": "הפעלה",
 	"settings.alerts.turnedOn": "{name} פועלת",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "שרתי הדואר ש־HolyArrs משתמש בהם כדי לשלוח התראות בדוא״ל.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Відтворювати трейлери автоматично",
 	"settings.appearance.autoplayHint": "Починається без звуку, в Огляді, на сторінках тайтлів і в картках бібліотеки. Ніколи для Дітей, на телефонах, при «Зменшити рух» чи на повільному з’єднанні.",
 	"settings.appearance.signinArt": "Показувати зображення бібліотеки на сторінці входу",
-	"settings.appearance.signinArtHint": "Їх може побачити будь-хто, без фільтра за віком",
+	"settings.appearance.signinArtHint": "Це зображення бачить будь-хто. Вікові рейтинги його не фільтрують.",
 	"settings.appearance.discreetSignin": "Стриманий вхід",
 	"settings.appearance.discreetSigninHint": "Приховує зображення, логотип і запам’ятовані облікові записи на сторінці входу.",
 	"settings.appearance.discreetSigninSaved": "Вигляд сторінки входу збережено",

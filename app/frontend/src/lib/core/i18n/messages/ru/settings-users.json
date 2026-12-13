@@ -50,7 +50,7 @@
 	"settings.users.someone": "кто-то",
 	"settings.users.ended": "Закончилось",
 	"settings.users.openUntil": "Действует до {date}",
-	"settings.users.title": "Пользователи и роли",
+	"settings.users.title": "Люди",
 	"settings.users.invite": "Пригласить",
 	"settings.users.inviteLink": "Ссылка-приглашение.",
 	"settings.users.worksOnce": "Работает один раз; скопируйте её сейчас.",

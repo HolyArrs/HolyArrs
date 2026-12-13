@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "अनुवादक सेभ भयो",
 	"settings.subtitles.machineMade": "मेसिनले बनाएका सबटाइटल",
 	"settings.subtitles.machineMadeHint": "मानिसले बनाएको फाइल नभए मात्र प्रयोग हुन्छ। पछि मानिसको फाइलले यसलाई बदल्छ।",
-	"settings.subtitles.clean": "सफाइ",
+	"settings.subtitles.clean": "सबटाइटल सफा गर्नुहोस्",
 	"settings.subtitles.cleanDesc": "HolyArrs ले सेभ गर्ने हरेक सबटाइटलमा चल्छ। हरेक भाषाका आफ्नै चरण हुन सक्छन्।",
 	"settings.subtitles.cleanAds": "विज्ञापन र क्रेडिट लाइन हटाउनुहोस्",
 	"settings.subtitles.cleanAdsHint": "सुरु र अन्त्यमा “Subtitles by” जस्ता लाइन, साइट नाम र लिङ्क।",

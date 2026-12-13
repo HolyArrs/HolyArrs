@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Soorten albums",
 	"settings.music.albumKindsHint": "De rest wordt getoond maar niet gedownload",
 	"settings.music.extraKinds": "Soorten extra's",
-	"settings.music.extraKindsHint": "Albums met deze kenmerken (bijv. Live) vragen dat je ze aanvinkt",
+	"settings.music.extraKindsHint": "Een album met zo'n kenmerk, zoals Live, wordt alleen gedownload als het is aangevinkt",
 	"settings.music.pressings": "Uitgaven die meetellen",
 	"settings.music.rule": "Welke Uitgave een album volgt",
 	"settings.music.ruleHint": "Een Uitgave die je met de hand kiest op de albumpagina blijft staan.",

@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Күніне орташа жауап уақыты",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Соңғы шақырулар",
-	"settings.sourceDetail.noRecent": "Шақыру жоқ. Оны Sources бетінен тексеріңіз.",
+	"settings.sourceDetail.noRecent": "Әзірге шақыру жоқ. Оны Sources бетінен тексеріңіз.",
 	"settings.sourceDetail.when": "Қашан",
 	"settings.sourceDetail.what": "Не",
 	"settings.sourceDetail.result": "Нәтиже",

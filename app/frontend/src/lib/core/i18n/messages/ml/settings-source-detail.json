@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "ദിവസേനയുള്ള ശരാശരി പ്രതികരണ സമയം",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "സമീപകാല കോളുകൾ",
-	"settings.sourceDetail.noRecent": "കോളുകളില്ല. ഉറവിടങ്ങളിൽ നിന്ന് ടെസ്റ്റ് ചെയ്യുക.",
+	"settings.sourceDetail.noRecent": "ഇതുവരെ കോളുകളില്ല. ഉറവിടങ്ങളിൽ നിന്ന് ടെസ്റ്റ് ചെയ്യുക.",
 	"settings.sourceDetail.when": "എപ്പോൾ",
 	"settings.sourceDetail.what": "എന്ത്",
 	"settings.sourceDetail.result": "ഫലം",

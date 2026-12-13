@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Tipos de álbum",
 	"settings.music.albumKindsHint": "Os demais lístanse pero non se descargan",
 	"settings.music.extraKinds": "Tipos extra",
-	"settings.music.extraKindsHint": "Os álbums con estes (p. ex. Live) precisan que estean marcados",
+	"settings.music.extraKindsHint": "Un álbum marcado cun destes, como Live, só se descarga se está marcado",
 	"settings.music.pressings": "Edicións que contan",
 	"settings.music.rule": "Que edición segue un álbum",
 	"settings.music.ruleHint": "Unha edición escollida a man na páxina do álbum mantense.",

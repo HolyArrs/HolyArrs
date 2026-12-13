@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Finita {when}",
 	"settings.schedules.failedWith": "L'ultima esecuzione non è riuscita: {error}",
 	"settings.schedules.failed": "L'ultima esecuzione non è riuscita",
-	"settings.schedules.refreshOffNote": "Gli aggiornamenti automatici dei dettagli dei film sono spenti, quindi nomi, date e copertine possono diventare vecchi. Una richiesta già in corso può finire. L'aggiornamento manuale della Libreria resta disponibile.",
+	"settings.schedules.refreshOffNote": "Gli aggiornamenti automatici dei dettagli dei film sono spenti, quindi nomi, date e copertine possono diventare vecchi. Un aggiornamento già in corso può finire. Puoi ancora aggiornare la Libreria a mano.",
 	"settings.schedules.rescanOffNote": "I file cambiati a mano compaiono solo dopo Esegui ora",
 	"settings.schedules.howOftenRuns": "Ogni quanto si esegue {label}",
 	"settings.schedules.every": "Ogni ({unit})",

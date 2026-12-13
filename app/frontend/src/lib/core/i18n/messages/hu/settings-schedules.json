@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Befejeződött: {when}",
 	"settings.schedules.failedWith": "Az utolsó futás sikertelen: {error}",
 	"settings.schedules.failed": "Az utolsó futás sikertelen",
-	"settings.schedules.refreshOffNote": "A filmadatok automatikus frissítése ki van kapcsolva, ezért a nevek, dátumok és borítók elavulhatnak. Egy már folyamatban lévő kérés még befejeződhet. A Médiatár kézi frissítése továbbra is elérhető.",
+	"settings.schedules.refreshOffNote": "A filmadatok automatikus frissítése ki van kapcsolva, ezért a nevek, dátumok és borítók elavulhatnak. Egy már futó frissítés még befejeződhet. A Médiatárat továbbra is frissítheti kézzel.",
 	"settings.schedules.rescanOffNote": "A kézzel módosított fájlok csak a Futtatás most után jelennek meg",
 	"settings.schedules.howOftenRuns": "{label} futási gyakorisága",
 	"settings.schedules.every": "Minden ({unit})",

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Album motak",
 	"settings.music.albumKindsHint": "Besteak zerrendatzen dira, baina ez dira deskargatzen",
 	"settings.music.extraKinds": "Mota gehigarriak",
-	"settings.music.extraKindsHint": "Hauek dituzten albumek (adib. Zuzenean) hautatuta behar dituzte",
+	"settings.music.extraKindsHint": "Horietako batekin markatutako album bat, Zuzenean adibidez, hautatuta badago bakarrik deskargatzen da",
 	"settings.music.pressings": "Kontuan hartzen diren edizioak",
 	"settings.music.rule": "Album batek zein edizio jarraitzen duen",
 	"settings.music.ruleHint": "Albumaren orrian eskuz hautatutako edizioa mantentzen da.",

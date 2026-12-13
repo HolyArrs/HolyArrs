@@ -29,7 +29,7 @@
 "settings.sourceDetail.timeLabel": "1 日ごとの平均応答時間",
 "settings.sourceDetail.timeTitle": "{day}: {avg}",
 "settings.sourceDetail.recent": "最近の呼び出し",
-"settings.sourceDetail.noRecent": "呼び出しがありません。ソースからテストしてください。",
+"settings.sourceDetail.noRecent": "まだ呼び出しがありません。ソースからテストしてください。",
 "settings.sourceDetail.when": "日時",
 "settings.sourceDetail.what": "内容",
 "settings.sourceDetail.result": "結果",

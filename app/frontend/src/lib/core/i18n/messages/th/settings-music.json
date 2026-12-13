@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "ประเภทอัลบั้ม",
 	"settings.music.albumKindsHint": "ประเภทอื่นจะแสดงรายการแต่ไม่ดาวน์โหลด",
 	"settings.music.extraKinds": "ประเภทพิเศษ",
-	"settings.music.extraKindsHint": "อัลบั้มประเภทเหล่านี้ (เช่น ไลฟ์) ต้องติ๊กไว้",
+	"settings.music.extraKindsHint": "อัลบั้มที่มีป้ายใดป้ายหนึ่ง เช่น ไลฟ์ จะดาวน์โหลดก็ต่อเมื่อติ๊กป้ายนั้นไว้",
 	"settings.music.pressings": "ฉบับที่นับ",
 	"settings.music.rule": "ฉบับที่อัลบั้มใช้ตาม",
 	"settings.music.ruleHint": "ฉบับที่เลือกเองในหน้าอัลบั้มจะคงไว้",

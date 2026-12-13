@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Kaldır",
 	"settings.alerts.packs": "Sezon paketleri",
 	"settings.alerts.packsNote": "Tek bir indirme birkaç bölüm getirdiğinde",
-	"settings.alerts.packLegend": "Paket için uyarılar",
+	"settings.alerts.packLegend": "Sezon paketi için uyarılar",
 	"settings.alerts.onePack": "Paket için tek uyarı",
 	"settings.alerts.onePackHint": "Getirdiği her bölümü satır satır listeler.",
 	"settings.alerts.stillNeeds": "Hâlâ gerekli: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bot token'ını yapıştırın",
 	"settings.alerts.pasteApp": "Uygulama token'ını yapıştırın",
 	"settings.alerts.finishTitle": "Uyarılarınızı tamamlayın",
-	"settings.alerts.finishLead": "Bu uyarılar kapalı geldi. Her birinin ihtiyacını yazın, deneme gönderin, sonra açın.",
+	"settings.alerts.finishLead": "Bu uyarılar kapalı olarak içe aktarıldı. Her birinin ihtiyacını yazın, deneme gönderin, sonra açın.",
 	"settings.alerts.turnOn": "Aç",
 	"settings.alerts.turnedOn": "{name} açık",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs'ın uyarıları e-postayla göndermek için kullandığı posta sunucuları.",
 	"settings.alerts.everyPlace": "For every place"
 }

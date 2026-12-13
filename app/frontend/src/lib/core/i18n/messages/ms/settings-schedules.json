@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Tamat {when}",
 	"settings.schedules.failedWith": "Larian terakhir gagal: {error}",
 	"settings.schedules.failed": "Larian terakhir gagal",
-	"settings.schedules.refreshOffNote": "Kemas kini butiran filem automatik dimatikan, jadi nama, tarikh dan karya seni boleh menjadi lapuk. Permintaan yang sedang berjalan mungkin selesai. Penyegaran Pustaka secara manual masih tersedia.",
+	"settings.schedules.refreshOffNote": "Kemas kini butiran filem automatik dimatikan, jadi nama, tarikh dan karya seni boleh menjadi lapuk. Penyegaran yang sedang berjalan mungkin selesai. Anda masih boleh menyegarkan Pustaka secara manual.",
 	"settings.schedules.rescanOffNote": "Fail yang diubah dengan tangan hanya muncul selepas Jalankan sekarang",
 	"settings.schedules.howOftenRuns": "Seberapa kerap {label} berjalan",
 	"settings.schedules.every": "Setiap ({unit})",

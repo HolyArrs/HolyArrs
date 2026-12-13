@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Rematou {when}",
 	"settings.schedules.failedWith": "A última execución fallou: {error}",
 	"settings.schedules.failed": "A última execución fallou",
-	"settings.schedules.refreshOffNote": "As actualizacións automáticas dos detalles das películas están desactivadas, polo que os nomes, datas e imaxes poden quedar desfasados. Unha petición xa en curso pode rematar. A actualización manual da Biblioteca segue dispoñible.",
+	"settings.schedules.refreshOffNote": "As actualizacións automáticas dos detalles das películas están desactivadas, polo que os nomes, datas e imaxes poden quedar desfasados. Unha actualización xa en curso pode rematar. Aínda podes actualizar a Biblioteca a man.",
 	"settings.schedules.rescanOffNote": "Os ficheiros cambiados a man só aparecen despois de Executar agora",
 	"settings.schedules.howOftenRuns": "Con que frecuencia se executa {label}",
 	"settings.schedules.every": "Cada ({unit})",

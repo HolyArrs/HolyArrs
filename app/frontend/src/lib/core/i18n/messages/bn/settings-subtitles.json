@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "অনুবাদক সেভ হয়েছে",
 	"settings.subtitles.machineMade": "মেশিনে তৈরি সাবটাইটেল",
 	"settings.subtitles.machineMadeHint": "শুধু তখনই ব্যবহার হয় যখন মানুষের তৈরি কোনো ফাইল নেই। পরে মানুষের ফাইল এটি প্রতিস্থাপন করে।",
-	"settings.subtitles.clean": "সাবটাইটেল পরিষ্কার",
+	"settings.subtitles.clean": "সাবটাইটেল পরিষ্কার করুন",
 	"settings.subtitles.cleanDesc": "HolyArrs যে সাবটাইটেল সেভ করে, প্রতিটিতে চলে। প্রতিটি ভাষার নিজস্ব ধাপ থাকতে পারে।",
 	"settings.subtitles.cleanAds": "বিজ্ঞাপন ও ক্রেডিট লাইন সরান",
 	"settings.subtitles.cleanAdsHint": "শুরু ও শেষে “Subtitles by” জাতীয় লাইন, সাইটের নাম ও লিংক।",

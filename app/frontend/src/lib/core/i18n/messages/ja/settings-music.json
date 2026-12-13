@@ -12,7 +12,7 @@
 "settings.music.albumKinds": "アルバムの種類",
 "settings.music.albumKindsHint": "選ばなかったものは一覧に出ますが、ダウンロードされません",
 "settings.music.extraKinds": "エクストラの種類",
-"settings.music.extraKindsHint": "これらに該当するアルバム(ライブなど)は、選択が必要です",
+"settings.music.extraKindsHint": "これに該当するアルバム(ライブなど)は、選択されているときだけダウンロードします",
 "settings.music.pressings": "対象の盤",
 "settings.music.rule": "アルバムが従う盤",
 "settings.music.ruleHint": "アルバムのページで手動で選んだ盤は、そのまま残ります。",

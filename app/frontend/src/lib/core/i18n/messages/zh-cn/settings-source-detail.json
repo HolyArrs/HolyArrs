@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "每日平均响应时间",
 	"settings.sourceDetail.timeTitle": "{day}：{avg}",
 	"settings.sourceDetail.recent": "最近的调用",
-	"settings.sourceDetail.noRecent": "没有调用。可以在“来源”中测试。",
+	"settings.sourceDetail.noRecent": "还没有调用。可以在“来源”中测试。",
 	"settings.sourceDetail.when": "时间",
 	"settings.sourceDetail.what": "内容",
 	"settings.sourceDetail.result": "结果",

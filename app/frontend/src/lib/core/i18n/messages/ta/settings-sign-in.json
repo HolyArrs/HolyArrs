@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "மக்கள் பகிர வேண்டிய சேவையகம்",
 	"settings.signIn.anyServer": "எந்தச் சேவையகமும்",
 	"settings.signIn.typeId": "சேவையக ID ஐத் தட்டச்சிடுங்கள்",
-	"settings.signIn.serverId": "மக்கள் பகிர வேண்டிய சேவையக id (விருப்பம்)",
+	"settings.signIn.serverId": "மக்கள் பகிர வேண்டிய சேவையக ID (விருப்பம்)",
 	"settings.signIn.serverIdHint": "அது பகிரப்பட்டவர்கள் மட்டுமே சேரலாம்",
 	"settings.signIn.serverAddress": "{app} சேவையக முகவரி",
 	"settings.signIn.test": "சோதி",

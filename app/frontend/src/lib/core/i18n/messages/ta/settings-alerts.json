@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "நீக்கு",
 	"settings.alerts.packs": "பருவத் தொகுப்புகள்",
 	"settings.alerts.packsNote": "ஒரு பதிவிறக்கம் பல எபிசோட்களைக் கொண்டுவரும்போது",
-	"settings.alerts.packLegend": "தொகுப்புக்கான அறிவிப்புகள்",
+	"settings.alerts.packLegend": "பருவத் தொகுப்புக்கான அறிவிப்புகள்",
 	"settings.alerts.onePack": "தொகுப்புக்கு ஓர் அறிவிப்பு",
 	"settings.alerts.onePackHint": "அது கொண்டுவந்த ஒவ்வோர் எபிசோடையும் ஒரு வரிக்கு ஒன்றாகப் பட்டியலிடும்.",
 	"settings.alerts.stillNeeds": "இன்னும் தேவை: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "போட் டோக்கனை ஒட்டுங்கள்",
 	"settings.alerts.pasteApp": "ஆப் டோக்கனை ஒட்டுங்கள்",
 	"settings.alerts.finishTitle": "உங்கள் அறிவிப்புகளை முடியுங்கள்",
-	"settings.alerts.finishLead": "இந்த அறிவிப்புகள் அணைந்த நிலையில் வந்தன. ஒவ்வொன்றுக்கும் தேவையானதைத் தட்டச்சு செய்து, சோதனையை அனுப்பி, பிறகு இயக்குங்கள்.",
+	"settings.alerts.finishLead": "இந்த அறிவிப்புகள் அணைந்த நிலையில் இறக்குமதி செய்யப்பட்டன. ஒவ்வொன்றுக்கும் தேவையானதைத் தட்டச்சு செய்து, சோதனையை அனுப்பி, பிறகு இயக்குங்கள்.",
 	"settings.alerts.turnOn": "இயக்கு",
 	"settings.alerts.turnedOn": "{name} இயங்குகிறது",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "மின்னஞ்சல் மூலம் அறிவிப்புகளை அனுப்ப HolyArrs பயன்படுத்தும் அஞ்சல் சேவையகங்கள்.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} biblioteka",
 	"settings.mediaServers.libraryOther": "Bibliotekų: {n}",
 	"settings.mediaServers.confirmRemove": "Pašalinti {name}? Ji nebegaus naujinimų.",
-	"settings.mediaServers.couldntRemove": "Nepavyko pašalinti Medijos serverio",
+	"settings.mediaServers.couldntRemove": "Nepavyko pašalinti medijos serverio",
 	"settings.mediaServers.imports": "importai",
 	"settings.mediaServers.renames": "pervardijimai",
 	"settings.mediaServers.deletes": "ištrynimai",

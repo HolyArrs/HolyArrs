@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Tynnu {name}",
 	"settings.sources.remove": "Tynnu",
 	"settings.sources.bridge": "Cysylltu Jackett neu Prowlarr",
-	"settings.sources.off": "Mae Ffynonellau i ffwrdd",
+	"settings.sources.off": "Mae chwilio i ffwrdd",
 	"settings.sources.offText": "Nid yw HolyArrs yn chwilio nac yn cipio. Mae lawrlwythiadau rydych yn eu hychwanegu yn eich downloader yn dal i fewnforio.",
 	"settings.sources.openParts": "Agor Rhannau",
 	"settings.sources.offState": "I ffwrdd",

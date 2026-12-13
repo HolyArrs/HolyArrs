@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumtípusok",
 	"settings.music.albumKindsHint": "A többi megjelenik, de nem töltődik le",
 	"settings.music.extraKinds": "Extra típusok",
-	"settings.music.extraKindsHint": "Az ilyen (pl. Live) albumokhoz be kell jelölni őket",
+	"settings.music.extraKindsHint": "Az ezek egyikével jelölt album (pl. Live) csak akkor töltődik le, ha be van jelölve",
 	"settings.music.pressings": "Számító kiadások",
 	"settings.music.rule": "Melyik Kiadást követi egy album",
 	"settings.music.ruleHint": "Az album oldalán kézzel választott Kiadás megmarad.",

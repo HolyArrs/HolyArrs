@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ට්‍රේලර් තනිවම ධාවනය කරන්න",
 	"settings.appearance.autoplayHint": "නිහඬව අරඹයි, ගවේෂණය, මාතෘකා පිටු සහ පුස්තකාල කාඩ්පත්වල. ළමුන්, දුරකථන, චලනය අඩු කිරීම හෝ මන්දගාමී සම්බන්ධතා සඳහා කිසිවිටෙක නැත.",
 	"settings.appearance.signinArt": "පුරනය වීමේ පිටුවේ පුස්තකාල චිත්‍ර පෙන්වන්න",
-	"settings.appearance.signinArtHint": "ශ්‍රේණි පෙරහනක් නොමැතිව ඕනෑම කෙනෙකුට ඒවා දැකිය හැක",
+	"settings.appearance.signinArtHint": "මෙම කලාව ඕනෑම කෙනෙකුට දැකිය හැක. වයස් ශ්‍රේණි එය පෙරා නොදමයි.",
 	"settings.appearance.discreetSignin": "සැඟවුණු පුරනය වීම",
 	"settings.appearance.discreetSigninHint": "පුරනය වීමේ පිටුවේ චිත්‍ර, ලාංඡනය සහ මතක තබාගත් ගිණුම් සඟවන්න.",
 	"settings.appearance.discreetSigninSaved": "පුරනය වීමේ පෙනුම සුරැකුණා",

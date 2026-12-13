@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Salvestamine ebaõnnestus",
 	"settings.backups.made": "Varukoopia tehtud",
 	"settings.backups.makeFailed": "Varukoopia tegemine ebaõnnestus",
-	"settings.backups.confirmRemove": "Kas eemaldada {name}? Seda ei saa tagasi võtta.",
+	"settings.backups.confirmRemove": "Kas kustutada {name}? Seda ei saa tagasi võtta.",
 	"settings.backups.deleted": "Varukoopia kustutatud",
 	"settings.backups.deleteFailed": "Varukoopia kustutamine ebaõnnestus",
 	"settings.backups.confirmRestore": "Kas taastada {name}? HolyArrs taaskäivitub. Sellest ajast tehtud muudatused lähevad kaotsi.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Selle saab alla laadida ainult omanik; palu tal seda teha.",
 	"settings.backups.fingerprint": "Võtme sõrmejälg",
 	"settings.backups.downloadKit": "Laadi võtmekomplekt alla",
-	"settings.backups.restoreKey": "Taastamiseks: nimeta ümber holyarrs.key ja pane config-kausta",
+	"settings.backups.restoreKey": "Taastamiseks nimeta see ümber holyarrs.key-ks ja pane config-kausta",
 	"settings.backups.offPlan": "Väljas",
 	"settings.backups.offAbout": "Automaatseid varukoopiaid pole, ka mitte enne uuendust. Ise tehtud varukoopiad töötavad edasi.",
 	"settings.backups.offKeeps": "Väljas säilitab varukoopiad, mis sul juba on."

@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Prosječno vrijeme odgovora po danu",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nedavni pozivi",
-	"settings.sourceDetail.noRecent": "Nema poziva. Testiraj ga u Izvorima.",
+	"settings.sourceDetail.noRecent": "Još nema poziva. Testiraj ga u Izvorima.",
 	"settings.sourceDetail.when": "Kada",
 	"settings.sourceDetail.what": "Šta",
 	"settings.sourceDetail.result": "Rezultat",

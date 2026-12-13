@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Kaydedilemedi",
 	"settings.backups.made": "Yedek alındı",
 	"settings.backups.makeFailed": "Yedek alınamadı",
-	"settings.backups.confirmRemove": "{name} kaldırılsın mı? Geri alınamaz.",
+	"settings.backups.confirmRemove": "{name} silinsin mi? Geri alınamaz.",
 	"settings.backups.deleted": "Yedek silindi",
 	"settings.backups.deleteFailed": "Yedek silinemedi",
 	"settings.backups.confirmRestore": "{name} geri yüklensin mi? HolyArrs yeniden başlar. O günden sonraki değişiklikler kaybolur.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Yalnızca sahip indirebilir; ondan iste.",
 	"settings.backups.fingerprint": "Anahtar parmak izi",
 	"settings.backups.downloadKit": "Anahtar paketini indir",
-	"settings.backups.restoreKey": "Geri yüklemek için: adını holyarrs.key yap, yapılandırma klasörüne koy"
+	"settings.backups.restoreKey": "Geri yüklemek için adını holyarrs.key yap ve yapılandırma klasörüne koy"
 }

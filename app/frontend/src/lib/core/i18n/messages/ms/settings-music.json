@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Jenis album",
 	"settings.music.albumKindsHint": "Yang lain disenaraikan tetapi tidak dimuat turun",
 	"settings.music.extraKinds": "Jenis tambahan",
-	"settings.music.extraKindsHint": "Album dengan jenis ini (cth. Live) memerlukan jenis itu ditandakan",
+	"settings.music.extraKindsHint": "Album yang ditanda dengan satu, seperti Live, dimuat turun hanya jika ia ditandakan",
 	"settings.music.pressings": "Terbitan yang dikira",
 	"settings.music.rule": "Terbitan yang diikuti oleh album",
 	"settings.music.ruleHint": "Terbitan yang dipilih sendiri pada halaman album akan kekal.",

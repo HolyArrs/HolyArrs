@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Beidzās {when}",
 	"settings.schedules.failedWith": "Pēdējā palaišana neizdevās: {error}",
 	"settings.schedules.failed": "Pēdējā palaišana neizdevās",
-	"settings.schedules.refreshOffNote": "Automātiskā filmu detaļu atjaunināšana ir izslēgta, tāpēc nosaukumi, datumi un vāki var novecot. Jau notiekošs pieprasījums var pabeigties. Bibliotēkas manuālā atsvaidzināšana joprojām ir pieejama.",
+	"settings.schedules.refreshOffNote": "Automātiskā filmu detaļu atjaunināšana ir izslēgta, tāpēc nosaukumi, datumi un vāki var novecot. Jau notiekoša atsvaidzināšana var pabeigties. Bibliotēku joprojām vari atsvaidzināt manuāli.",
 	"settings.schedules.rescanOffNote": "Ar roku mainīti faili parādās tikai pēc Palaist tagad",
 	"settings.schedules.howOftenRuns": "Cik bieži darbojas {label}",
 	"settings.schedules.every": "Ik ({unit})",

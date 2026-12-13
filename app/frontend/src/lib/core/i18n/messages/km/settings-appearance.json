@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ចាក់ trailer ដោយខ្លួនឯង",
 	"settings.appearance.autoplayHint": "ចាប់ផ្ដើមដោយបិទសំឡេង លើ ស្វែងរក ទំព័រចំណងជើង និងកាតបណ្ណាល័យ។ មិនដែលសម្រាប់កុមារ ទូរស័ព្ទ កាត់បន្ថយចលនា ឬការតភ្ជាប់យឺតទេ។",
 	"settings.appearance.signinArt": "បង្ហាញរូបភាពបណ្ណាល័យលើទំព័រចូល",
-	"settings.appearance.signinArtHint": "អ្នកណាក៏អាចមើលឃើញ ដោយគ្មានតម្រងចំណាត់ថ្នាក់",
+	"settings.appearance.signinArtHint": "អ្នកណាក៏អាចមើលឃើញរូបភាពនេះ។ ចំណាត់ថ្នាក់អាយុមិនត្រងវាទេ។",
 	"settings.appearance.discreetSignin": "ការចូលដោយសម្ងាត់",
 	"settings.appearance.discreetSigninHint": "លាក់រូបភាព និមិត្តសញ្ញា និងគណនីដែលចងចាំលើទំព័រចូល។",
 	"settings.appearance.discreetSigninSaved": "បានរក្សាទុករូបរាងទំព័រចូល",

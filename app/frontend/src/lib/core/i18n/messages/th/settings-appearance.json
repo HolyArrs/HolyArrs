@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "เล่นตัวอย่างเอง",
 	"settings.appearance.autoplayHint": "เริ่มแบบปิดเสียง ในหน้าสำรวจ หน้าชื่อเรื่อง และการ์ดในคลัง จะไม่เล่นสำหรับเด็ก บนโทรศัพท์ เมื่อตั้งลดการเคลื่อนไหว หรือเมื่อเครือข่ายช้า",
 	"settings.appearance.signinArt": "แสดงภาพไลบรารีในหน้าเข้าสู่ระบบ",
-	"settings.appearance.signinArtHint": "ทุกคนมองเห็นได้ โดยไม่มีตัวกรองเรตติ้ง",
+	"settings.appearance.signinArtHint": "ทุกคนเห็นภาพนี้ได้ เรตอายุไม่ได้กรองภาพนี้",
 	"settings.appearance.discreetSignin": "หน้าเข้าสู่ระบบแบบเรียบง่าย",
 	"settings.appearance.discreetSigninHint": "ซ่อนรูปภาพ โลโก้ และบัญชีที่จดจำไว้บนหน้าเข้าสู่ระบบ",
 	"settings.appearance.discreetSigninSaved": "บันทึกรูปลักษณ์ของหน้าเข้าสู่ระบบแล้ว",

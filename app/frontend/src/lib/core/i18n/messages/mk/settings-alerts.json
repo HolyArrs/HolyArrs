@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Отстрани",
 	"settings.alerts.packs": "Пакети сезони",
 	"settings.alerts.packsNote": "Кога едно преземање донесува повеќе епизоди",
-	"settings.alerts.packLegend": "Известувања за пакет",
+	"settings.alerts.packLegend": "Известувања за пакет сезона",
 	"settings.alerts.onePack": "Едно известување за пакетот",
 	"settings.alerts.onePackHint": "Ја наведува секоја донесена епизода, по една во ред.",
 	"settings.alerts.stillNeeds": "Уште треба {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Залепете го токенот на ботот",
 	"settings.alerts.pasteApp": "Залепете го токенот на апликацијата",
 	"settings.alerts.finishTitle": "Довршете ги известувањата",
-	"settings.alerts.finishLead": "Овие известувања пристигнаа исклучени. Внесете што му треба на секое, испратете тест, па вклучете го.",
+	"settings.alerts.finishLead": "Овие известувања се увезени исклучени. Внесете што му треба на секое, испратете тест, па вклучете го.",
 	"settings.alerts.turnOn": "Вклучи",
 	"settings.alerts.turnedOn": "{name} е вклучено",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Серверите за пошта што HolyArrs ги користи за праќање известувања по е-пошта.",
 	"settings.alerts.everyPlace": "For every place"
 }

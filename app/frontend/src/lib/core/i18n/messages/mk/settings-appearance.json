@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Пуштај трејлери сами",
 	"settings.appearance.autoplayHint": "Почнуваат без звук, на Истражи, страниците за наслови и картичките во библиотеката. Никогаш за деца, телефони, Намалено движење или бавни врски.",
 	"settings.appearance.signinArt": "Прикажи слики од Библиотеката на страницата за најава",
-	"settings.appearance.signinArtHint": "Секој може да ги види, без филтер за возрасна оценка",
+	"settings.appearance.signinArtHint": "Секој може да ја види оваа слика. Возрасните оценки не ја филтрираат.",
 	"settings.appearance.discreetSignin": "Дискретна најава",
 	"settings.appearance.discreetSigninHint": "Скриј ги сликите, логото и запомнетите сметки на страницата за најава.",
 	"settings.appearance.discreetSigninSaved": "Изгледот на најавата е зачуван",

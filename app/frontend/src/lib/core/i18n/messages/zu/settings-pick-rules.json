@@ -43,7 +43,7 @@
 	"settings.pickRules.types": "Media types",
 	"settings.pickRules.allTypes": "All",
 	"settings.pickRules.sizes": "Default sizes",
-	"settings.pickRules.sizesDesc": "Smallest and largest file per type; a rule set can use its own",
+	"settings.pickRules.sizesDesc": "Ifayela elincane nelikhulu kunawo wonke ngohlobo; isethi yekhwalithi ingasebenzisa elayo",
 	"settings.pickRules.sizesUse": "Use size limits",
 	"settings.pickRules.notYet": "Coming in a later version. Not saved yet."
 }

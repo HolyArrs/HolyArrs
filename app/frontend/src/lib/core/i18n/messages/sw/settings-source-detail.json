@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Wastani wa muda wa kujibu kwa siku",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Simu za karibuni",
-	"settings.sourceDetail.noRecent": "Hakuna simu. Kijaribu kutoka Vyanzo.",
+	"settings.sourceDetail.noRecent": "Bado hakuna simu. Kijaribu kutoka Vyanzo.",
 	"settings.sourceDetail.when": "Lini",
 	"settings.sourceDetail.what": "Nini",
 	"settings.sourceDetail.result": "Matokeo",

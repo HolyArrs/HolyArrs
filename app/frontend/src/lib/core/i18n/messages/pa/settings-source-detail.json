@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "ਹਰ ਦਿਨ ਦਾ ਔਸਤ ਜਵਾਬ ਸਮਾਂ",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ਹਾਲੀਆ ਕਾਲਾਂ",
-	"settings.sourceDetail.noRecent": "ਕੋਈ ਕਾਲ ਨਹੀਂ। Sources ਤੋਂ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ।",
+	"settings.sourceDetail.noRecent": "ਅਜੇ ਕੋਈ ਕਾਲ ਨਹੀਂ। Sources ਤੋਂ ਇਸ ਦੀ ਜਾਂਚ ਕਰੋ।",
 	"settings.sourceDetail.when": "ਕਦੋਂ",
 	"settings.sourceDetail.what": "ਕੀ",
 	"settings.sourceDetail.result": "ਨਤੀਜਾ",

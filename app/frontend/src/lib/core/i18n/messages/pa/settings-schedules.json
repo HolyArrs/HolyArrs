@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "ਖ਼ਤਮ ਹੋਇਆ {when}",
 	"settings.schedules.failedWith": "ਆਖਰੀ ਵਾਰ ਫ਼ੇਲ੍ਹ ਹੋਇਆ: {error}",
 	"settings.schedules.failed": "ਆਖਰੀ ਵਾਰ ਫ਼ੇਲ੍ਹ ਹੋਇਆ",
-	"settings.schedules.refreshOffNote": "ਫ਼ਿਲਮ ਵੇਰਵਿਆਂ ਦੇ ਆਪੇ ਅੱਪਡੇਟ ਬੰਦ ਹਨ, ਇਸ ਲਈ ਨਾਂ, ਤਾਰੀਖਾਂ ਅਤੇ ਤਸਵੀਰਾਂ ਪੁਰਾਣੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਪਹਿਲਾਂ ਚੱਲ ਰਹੀ ਬੇਨਤੀ ਪੂਰੀ ਹੋ ਸਕਦੀ ਹੈ। ਹੱਥੀਂ ਲਾਇਬ੍ਰੇਰੀ ਰਿਫ੍ਰੈਸ਼ ਉਪਲਬਧ ਰਹਿੰਦਾ ਹੈ।",
+	"settings.schedules.refreshOffNote": "ਫ਼ਿਲਮ ਵੇਰਵਿਆਂ ਦੇ ਆਪੇ ਅੱਪਡੇਟ ਬੰਦ ਹਨ, ਇਸ ਲਈ ਨਾਂ, ਤਾਰੀਖਾਂ ਅਤੇ ਤਸਵੀਰਾਂ ਪੁਰਾਣੀਆਂ ਹੋ ਸਕਦੀਆਂ ਹਨ। ਪਹਿਲਾਂ ਚੱਲ ਰਿਹਾ ਰਿਫ੍ਰੈਸ਼ ਪੂਰਾ ਹੋ ਸਕਦਾ ਹੈ। ਤੁਸੀਂ ਅਜੇ ਵੀ ਹੱਥੀਂ ਲਾਇਬ੍ਰੇਰੀ ਰਿਫ੍ਰੈਸ਼ ਕਰ ਸਕਦੇ ਹੋ।",
 	"settings.schedules.rescanOffNote": "ਹੱਥੀਂ ਬਦਲੀਆਂ ਫ਼ਾਈਲਾਂ ਸਿਰਫ਼ ਹੁਣੇ ਚਲਾਓ ਤੋਂ ਬਾਅਦ ਦਿਸਦੀਆਂ ਹਨ",
 	"settings.schedules.howOftenRuns": "{label} ਕਿੰਨੀ ਵਾਰ ਚੱਲਦਾ ਹੈ",
 	"settings.schedules.every": "ਹਰ ({unit})",

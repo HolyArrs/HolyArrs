@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "سرور جو لوگوں کے ساتھ شیئر ہو",
 	"settings.signIn.anyServer": "کوئی بھی سرور",
 	"settings.signIn.typeId": "سرور ID لکھیں",
-	"settings.signIn.serverId": "سرور id جو لوگوں کے ساتھ شیئر ہو (اختیاری)",
+	"settings.signIn.serverId": "سرور ID جو لوگوں کے ساتھ شیئر ہو (اختیاری)",
 	"settings.signIn.serverIdHint": "صرف وہ لوگ شامل ہو سکتے ہیں جن کے ساتھ یہ شیئر ہے",
 	"settings.signIn.serverAddress": "{app} سرور کا پتہ",
 	"settings.signIn.test": "جانچیں",

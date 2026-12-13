@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "በቀን አማካይ የምላሽ ጊዜ",
 	"settings.sourceDetail.timeTitle": "{day}፦ {avg}",
 	"settings.sourceDetail.recent": "የቅርብ ጊዜ ጥሪዎች",
-	"settings.sourceDetail.noRecent": "ጥሪዎች የሉም። ከSources ይሞክሩት።",
+	"settings.sourceDetail.noRecent": "እስካሁን ጥሪዎች የሉም። ከSources ይሞክሩት።",
 	"settings.sourceDetail.when": "መቼ",
 	"settings.sourceDetail.what": "ምን",
 	"settings.sourceDetail.result": "ውጤት",

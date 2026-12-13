@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Трейлерийг өөрөө тоглуулах",
 	"settings.appearance.autoplayHint": "Дуугүй эхэлнэ: Судлах, гарчгийн хуудас, сангийн картууд дээр. Хүүхэд, утас, Хөдөлгөөн багасгах, удаан холболтод хэзээ ч үгүй.",
 	"settings.appearance.signinArt": "Нэвтрэх хуудсанд Сангийн зураг харуулах",
-	"settings.appearance.signinArtHint": "Хэн ч харж болно, насны шүүлтүүргүй",
+	"settings.appearance.signinArtHint": "Энэ зургийг хэн ч харж болно. Насны ангилал үүнийг шүүхгүй.",
 	"settings.appearance.discreetSignin": "Нууцлаг нэвтрэлт",
 	"settings.appearance.discreetSigninHint": "Нэвтрэх хуудсанд зураг, лого, санасан бүртгэлүүдийг нуух.",
 	"settings.appearance.discreetSigninSaved": "Нэвтрэх хуудасны төрх хадгалагдлаа",

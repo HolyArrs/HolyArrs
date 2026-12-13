@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Impostazioni predefinite di film e serie salvate",
-	"settings.titleDefaults.title": "Impostazioni predefinite per film e serie",
-	"settings.titleDefaults.titleReadOnly": "Predefiniti film e serie, sola lettura",
+	"settings.titleDefaults.saved": "Predefiniti per film e serie salvati",
+	"settings.titleDefaults.title": "Predefiniti per film e serie",
+	"settings.titleDefaults.titleReadOnly": "Predefiniti per film e serie, sola lettura",
 	"settings.titleDefaults.readOnly": "Per cambiarli serve il permesso per le impostazioni.",
 	"settings.titleDefaults.movies": "Film",
 	"settings.titleDefaults.folder": "Cartella della Libreria",

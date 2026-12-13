@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name} жою",
 	"settings.sources.remove": "Жою",
 	"settings.sources.bridge": "Jackett не Prowlarr байланыстыру",
-	"settings.sources.off": "Sources өшірулі",
+	"settings.sources.off": "Іздеу өшірулі",
 	"settings.sources.offText": "HolyArrs іздемейді және алмайды. Downloader-ге өзіңіз қосқан жүктеулер бәрібір импортталады.",
 	"settings.sources.openParts": "Parts ашу",
 	"settings.sources.offState": "Өшірулі",

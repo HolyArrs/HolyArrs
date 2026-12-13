@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Μέσος χρόνος απόκρισης ανά ημέρα",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Πρόσφατες κλήσεις",
-	"settings.sourceDetail.noRecent": "Καμία κλήση. Δοκιμάστε την από τις Πηγές.",
+	"settings.sourceDetail.noRecent": "Καμία κλήση ακόμα. Δοκιμάστε την από τις Πηγές.",
 	"settings.sourceDetail.when": "Πότε",
 	"settings.sourceDetail.what": "Τι",
 	"settings.sourceDetail.result": "Αποτέλεσμα",

@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "تعذّر الحفظ",
 	"settings.backups.made": "تم إنشاء النسخة الاحتياطية",
 	"settings.backups.makeFailed": "تعذّر إنشاء النسخة الاحتياطية",
-	"settings.backups.confirmRemove": "إزالة {name}؟ لا يمكن التراجع عن ذلك.",
+	"settings.backups.confirmRemove": "حذف {name}؟ لا يمكن التراجع عن ذلك.",
 	"settings.backups.deleted": "تم حذف النسخة الاحتياطية",
 	"settings.backups.deleteFailed": "تعذّر حذف النسخة الاحتياطية",
 	"settings.backups.confirmRestore": "استعادة {name}؟ سيُعاد تشغيل HolyArrs. تُفقد التغييرات التي حدثت منذ ذلك الحين.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "المالك وحده يستطيع تنزيلها؛ اطلب منه ذلك.",
 	"settings.backups.fingerprint": "بصمة المفتاح",
 	"settings.backups.downloadKit": "نزّل حزمة المفتاح",
-	"settings.backups.restoreKey": "للاستعادة: غيّر الاسم إلى holyarrs.key وضعه في مجلد config"
+	"settings.backups.restoreKey": "للاستعادة، غيّر اسمه إلى holyarrs.key وضعه في مجلد config"
 }

@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "წაშლა",
 	"settings.alerts.packs": "სეზონის პაკეტები",
 	"settings.alerts.packsNote": "როცა ერთი ჩამოტვირთვა რამდენიმე ეპიზოდს მოიტანს",
-	"settings.alerts.packLegend": "შეტყობინებები პაკეტისთვის",
+	"settings.alerts.packLegend": "შეტყობინებები სეზონის პაკეტისთვის",
 	"settings.alerts.onePack": "ერთი შეტყობინება მთელ პაკეტზე",
 	"settings.alerts.onePackHint": "ჩამოთვლის ყველა მოტანილ ეპიზოდს, თითო ხაზზე.",
 	"settings.alerts.stillNeeds": "ჯერ კიდევ საჭიროა {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "ჩასვით ბოტის ტოკენი",
 	"settings.alerts.pasteApp": "ჩასვით აპის ტოკენი",
 	"settings.alerts.finishTitle": "დაასრულეთ შეტყობინებები",
-	"settings.alerts.finishLead": "ეს შეტყობინებები გამორთული გადმოვიდა. ჩაწერეთ, რაც თითოეულს სჭირდება, გაგზავნეთ სატესტო, შემდეგ ჩართეთ.",
+	"settings.alerts.finishLead": "ეს შეტყობინებები გამორთული იმპორტირდა. ჩაწერეთ, რაც თითოეულს სჭირდება, გაგზავნეთ სატესტო, შემდეგ ჩართეთ.",
 	"settings.alerts.turnOn": "ჩართვა",
 	"settings.alerts.turnedOn": "{name} ჩართულია",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "ფოსტის სერვერები, რომლებითაც HolyArrs შეტყობინებებს ელფოსტით აგზავნის.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} تمام شد",
 	"settings.schedules.failedWith": "آخرین اجرا ناموفق بود: {error}",
 	"settings.schedules.failed": "آخرین اجرا ناموفق بود",
-	"settings.schedules.refreshOffNote": "به‌روزرسانی خودکار جزئیات فیلم خاموش است، پس نام‌ها، تاریخ‌ها و تصاویر ممکن است کهنه شوند. درخواستی که در جریان است ممکن است تمام شود. تازه‌سازی دستی کتابخانه همچنان در دسترس است.",
+	"settings.schedules.refreshOffNote": "به‌روزرسانی خودکار جزئیات فیلم خاموش است، پس نام‌ها، تاریخ‌ها و تصاویر ممکن است کهنه شوند. تازه‌سازی‌ای که در جریان است ممکن است تمام شود. هنوز می‌توانی کتابخانه را دستی تازه کنی.",
 	"settings.schedules.rescanOffNote": "فایل‌هایی که دستی تغییر کرده‌اند فقط بعد از «اجرا» دیده می‌شوند",
 	"settings.schedules.howOftenRuns": "هر چند وقت {label} اجرا شود",
 	"settings.schedules.every": "هر ({unit})",

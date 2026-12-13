@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "የአልበም ዓይነቶች",
 	"settings.music.albumKindsHint": "ሌሎቹ ይዘረዘራሉ ግን አይወርዱም",
 	"settings.music.extraKinds": "ተጨማሪ ዓይነቶች",
-	"settings.music.extraKindsHint": "እነዚህ ያሏቸው አልበሞች (ለምሳሌ ቀጥታ) እንዲመረጡ ያስፈልጋል",
+	"settings.music.extraKindsHint": "በአንዱ የተሰየመ አልበም፣ ለምሳሌ ቀጥታ፣ የሚወርደው ምልክት ከተደረገበት ብቻ ነው",
 	"settings.music.pressings": "የሚቆጠሩ እትሞች",
 	"settings.music.rule": "አልበም የሚከተለው እትም",
 	"settings.music.ruleHint": "በአልበሙ ገጽ ላይ በእጅ የተመረጠ እትም ይቆያል።",

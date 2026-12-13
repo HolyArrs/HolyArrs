@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "סוגי אלבומים",
 	"settings.music.albumKindsHint": "האחרים מופיעים ברשימה אך לא מורדים",
 	"settings.music.extraKinds": "סוגי תוספות",
-	"settings.music.extraKindsHint": "אלבומים מהסוגים האלה (למשל הופעה חיה) דורשים שהם יהיו מסומנים",
+	"settings.music.extraKindsHint": "אלבום שמסומן באחד מהם, כמו הופעה חיה, יורד רק אם הוא מסומן",
 	"settings.music.pressings": "הוצאות שנספרות",
 	"settings.music.rule": "לאיזו הוצאה האלבום עוקב",
 	"settings.music.ruleHint": "הוצאה שנבחרה ידנית בעמוד האלבום נשארת.",

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Play trailers by themselves",
 	"settings.appearance.autoplayHint": "Starts muted, on Explore, title pages and library cards. Never for Kids, phones, Reduce motion or slow connections.",
 	"settings.appearance.signinArt": "Show Library art on the sign-in page",
-	"settings.appearance.signinArtHint": "Anyone can see them, with no rating filter",
+	"settings.appearance.signinArtHint": "Anyone can see this art. Age ratings don't filter it.",
 	"settings.appearance.discreetSignin": "Discreet sign-in",
 	"settings.appearance.discreetSigninHint": "Hide artwork, the logo and remembered accounts on the sign-in page.",
 	"settings.appearance.discreetSigninSaved": "Sign-in appearance saved",

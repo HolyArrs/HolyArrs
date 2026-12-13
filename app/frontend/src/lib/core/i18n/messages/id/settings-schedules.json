@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Selesai {when}",
 	"settings.schedules.failedWith": "Proses terakhir gagal: {error}",
 	"settings.schedules.failed": "Proses terakhir gagal",
-	"settings.schedules.refreshOffNote": "Pembaruan detail film otomatis mati, jadi nama, tanggal, dan gambar bisa menjadi usang. Permintaan yang sedang berjalan mungkin tetap selesai. Penyegaran Pustaka manual tetap tersedia.",
+	"settings.schedules.refreshOffNote": "Pembaruan detail film otomatis mati, jadi nama, tanggal, dan gambar bisa usang. Penyegaran yang sedang berjalan mungkin tetap selesai. Anda masih bisa menyegarkan Pustaka secara manual.",
 	"settings.schedules.rescanOffNote": "File yang diubah manual baru terlihat setelah Jalankan sekarang",
 	"settings.schedules.howOftenRuns": "Seberapa sering {label} berjalan",
 	"settings.schedules.every": "Setiap ({unit})",

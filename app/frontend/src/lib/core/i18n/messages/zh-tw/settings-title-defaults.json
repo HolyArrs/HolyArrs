@@ -1,7 +1,7 @@
 {
 	"settings.titleDefaults.saved": "電影和影集預設設定已儲存",
 	"settings.titleDefaults.title": "電影和影集預設設定",
-	"settings.titleDefaults.titleReadOnly": "電影和影集預設設定（只讀）",
+	"settings.titleDefaults.titleReadOnly": "電影和影集預設設定（唯讀）",
 	"settings.titleDefaults.readOnly": "更改這些設定需要「設定」權限。",
 	"settings.titleDefaults.movies": "電影",
 	"settings.titleDefaults.folder": "媒體庫資料夾",

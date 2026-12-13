@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "نوع آلبوم‌ها",
 	"settings.music.albumKindsHint": "بقیه فهرست می‌شوند ولی دانلود نمی‌شوند",
 	"settings.music.extraKinds": "نوع‌های اضافه",
-	"settings.music.extraKindsHint": "آلبوم‌هایی با این‌ها (مثل زنده) باید این‌ها علامت خورده باشند",
+	"settings.music.extraKindsHint": "آلبومی که با یکی از این‌ها مشخص شده، مثل زنده، فقط وقتی دانلود می‌شود که تیک خورده باشد",
 	"settings.music.pressings": "ویرایش‌هایی که حساب می‌شوند",
 	"settings.music.rule": "آلبوم از کدام ویرایش پیروی کند",
 	"settings.music.ruleHint": "ویرایشی که در صفحه آلبوم دستی انتخاب شود، ثابت می‌ماند.",

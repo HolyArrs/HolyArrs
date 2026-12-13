@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Vrste albumov",
 	"settings.music.albumKindsHint": "Ostale so navedene, a se ne prenesejo",
 	"settings.music.extraKinds": "Dodatne vrste",
-	"settings.music.extraKindsHint": "Albumi s temi (npr. V živo) potrebujejo, da so označene",
+	"settings.music.extraKindsHint": "Album, označen z eno od njih, npr. V živo, se prenese le, če je obkljukana",
 	"settings.music.pressings": "Natisi, ki štejejo",
 	"settings.music.rule": "Kateri natis album spremlja",
 	"settings.music.ruleHint": "Natis, ročno izbran na strani albuma, ostane.",

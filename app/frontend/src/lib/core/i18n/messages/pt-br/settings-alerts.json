@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Remover",
 	"settings.alerts.packs": "Pacotes de temporada",
 	"settings.alerts.packsNote": "Quando um download traz vários episódios",
-	"settings.alerts.packLegend": "Alertas de um pacote",
+	"settings.alerts.packLegend": "Alertas de um pacote de temporada",
 	"settings.alerts.onePack": "Um Alerta para o pacote",
 	"settings.alerts.onePackHint": "Lista todos os episódios que ele trouxe, um por linha.",
 	"settings.alerts.stillNeeds": "Ainda precisa de {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Cole o token do bot",
 	"settings.alerts.pasteApp": "Cole o token do app",
 	"settings.alerts.finishTitle": "Termine seus Alertas",
-	"settings.alerts.finishLead": "Estes Alertas chegaram desligados. Digite o que cada um precisa, envie um teste e depois ligue.",
+	"settings.alerts.finishLead": "Estes Alertas foram importados desligados. Digite o que cada um precisa, envie um teste e depois ligue.",
 	"settings.alerts.turnOn": "Ligar",
 	"settings.alerts.turnedOn": "{name} está ligado",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Os servidores de e-mail que o HolyArrs usa para enviar Alertas por e-mail.",
 	"settings.alerts.everyPlace": "For every place"
 }

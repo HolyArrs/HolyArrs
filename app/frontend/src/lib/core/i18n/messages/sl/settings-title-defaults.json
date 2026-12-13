@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Privzete nastavitve za filme in TV shranjene",
-	"settings.titleDefaults.title": "Privzete nastavitve za filme in TV",
-	"settings.titleDefaults.titleReadOnly": "Privzete nastavitve za filme in TV, samo za branje",
+	"settings.titleDefaults.saved": "Privzete nastavitve za filme in serije shranjene",
+	"settings.titleDefaults.title": "Privzete nastavitve za filme in serije",
+	"settings.titleDefaults.titleReadOnly": "Privzete nastavitve za filme in serije, samo za branje",
 	"settings.titleDefaults.readOnly": "Za spreminjanje teh je potrebno dovoljenje za nastavitve.",
 	"settings.titleDefaults.movies": "Filmi",
 	"settings.titleDefaults.folder": "Mapa knjižnice",

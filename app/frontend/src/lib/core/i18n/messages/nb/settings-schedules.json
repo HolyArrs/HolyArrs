@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Avsluttet {when}",
 	"settings.schedules.failedWith": "Siste kjøring feilet: {error}",
 	"settings.schedules.failed": "Siste kjøring feilet",
-	"settings.schedules.refreshOffNote": "Automatiske oppdateringer av filmdetaljer er av, så navn, datoer og omslag kan bli utdaterte. En forespørsel som allerede pågår kan bli ferdig. Manuell oppdatering av Biblioteket er fortsatt mulig.",
+	"settings.schedules.refreshOffNote": "Automatiske oppdateringer av filmdetaljer er av, så navn, datoer og omslag kan bli utdaterte. En oppdatering som allerede pågår kan bli ferdig. Du kan fortsatt oppdatere Biblioteket manuelt.",
 	"settings.schedules.rescanOffNote": "Filer endret for hånd vises først etter Kjør nå",
 	"settings.schedules.howOftenRuns": "Hvor ofte {label} kjører",
 	"settings.schedules.every": "Hver ({unit})",

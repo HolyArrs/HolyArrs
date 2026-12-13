@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrsን እንደገና አስጀምር",
 	"settings.danger.safe": "በደህንነት ሁነታ እንደገና አስጀምር",
 	"settings.danger.shutdown": "አጥፋ",
-	"settings.danger.safeNote": "አንድ ጊዜ በመግቢያ፣ በቅንብሮች እና በቤተ መጽሐፍት ብቻ ይጀምራል። አንድ ክፍል ጅምሩን ሲያግድ ይጠቀሙበት።"
+	"settings.danger.safeNote": "አንድ ጊዜ በመግቢያ፣ በቅንብሮች እና በቤተ መጽሐፍት ብቻ ይጀምራል። አንድ ባህሪ HolyArrs እንዳይጀምር ሲያደርግ ይጠቀሙበት።"
 }

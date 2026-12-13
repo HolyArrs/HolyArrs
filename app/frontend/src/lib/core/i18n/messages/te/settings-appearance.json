@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ట్రైలర్‌లను తనంతట తాను ప్లే చేయి",
 	"settings.appearance.autoplayHint": "మ్యూట్‌తో మొదలవుతుంది, ఎక్స్‌ప్లోర్, టైటిల్ పేజీలు, లైబ్రరీ కార్డులపై. Kids, ఫోన్‌లు, Reduce motion లేదా నెమ్మదైన కనెక్షన్‌లకు ఎప్పుడూ కాదు.",
 	"settings.appearance.signinArt": "సైన్-ఇన్ పేజీలో లైబ్రరీ ఆర్ట్ చూపు",
-	"settings.appearance.signinArtHint": "రేటింగ్ ఫిల్టర్ లేకుండా ఎవరైనా వాటిని చూడగలరు",
+	"settings.appearance.signinArtHint": "ఈ ఆర్ట్‌ను ఎవరైనా చూడగలరు. వయసు రేటింగ్‌లు దీన్ని ఫిల్టర్ చేయవు.",
 	"settings.appearance.discreetSignin": "గోప్యమైన సైన్-ఇన్",
 	"settings.appearance.discreetSigninHint": "సైన్-ఇన్ పేజీలో ఆర్ట్‌వర్క్, లోగో, గుర్తుంచుకున్న ఖాతాలను దాచు.",
 	"settings.appearance.discreetSigninSaved": "సైన్-ఇన్ రూపం సేవ్ అయింది",

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "S-a încheiat {when}",
 	"settings.schedules.failedWith": "Ultima rulare a eșuat: {error}",
 	"settings.schedules.failed": "Ultima rulare a eșuat",
-	"settings.schedules.refreshOffNote": "Actualizările automate ale detaliilor filmelor sunt oprite, așa că numele, datele și imaginile pot deveni învechite. O cerere deja în curs se poate încheia. Reîmprospătarea manuală a Bibliotecii rămâne disponibilă.",
+	"settings.schedules.refreshOffNote": "Actualizările automate ale detaliilor filmelor sunt oprite, așa că numele, datele și imaginile se pot învechi. O reîmprospătare deja în curs se poate încheia. Poți reîmprospăta Biblioteca și manual.",
 	"settings.schedules.rescanOffNote": "Fișierele modificate manual apar doar după Rulează acum",
 	"settings.schedules.howOftenRuns": "Cât de des rulează {label}",
 	"settings.schedules.every": "La fiecare ({unit})",

@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Nuk u ruajt",
 	"settings.backups.made": "Kopja rezervë u krijua",
 	"settings.backups.makeFailed": "Kopja rezervë nuk u krijua",
-	"settings.backups.confirmRemove": "Të hiqet {name}? Kjo nuk mund të zhbëhet.",
+	"settings.backups.confirmRemove": "Të fshihet {name}? Kjo nuk mund të zhbëhet.",
 	"settings.backups.deleted": "Kopja rezervë u fshi",
 	"settings.backups.deleteFailed": "Kopja rezervë nuk u fshi",
 	"settings.backups.confirmRestore": "Të rikthehet {name}? HolyArrs rinis. Ndryshimet që nga ajo kohë humbasin.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Vetëm pronari mund ta shkarkojë; kërkoja atij.",
 	"settings.backups.fingerprint": "Gjurma e çelësit",
 	"settings.backups.downloadKit": "Shkarko paketën e çelësit",
-	"settings.backups.restoreKey": "Për rikthim: riemërtoje holyarrs.key, vendose në dosjen config"
+	"settings.backups.restoreKey": "Për rikthim, riemërtoje holyarrs.key dhe vendose në dosjen config"
 }

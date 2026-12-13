@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "הסתיים {when}",
 	"settings.schedules.failedWith": "ההרצה האחרונה נכשלה: {error}",
 	"settings.schedules.failed": "ההרצה האחרונה נכשלה",
-	"settings.schedules.refreshOffNote": "עדכוני פרטי הסרטים האוטומטיים כבויים, ולכן שמות, תאריכים ותמונות עלולים להתיישן. בקשה שכבר בדרך עשויה להסתיים. רענון ידני של הספרייה עדיין זמין.",
+	"settings.schedules.refreshOffNote": "עדכוני פרטי הסרטים האוטומטיים כבויים, ולכן שמות, תאריכים ותמונות עלולים להתיישן. רענון שכבר רץ עשוי להסתיים. עדיין אפשר לרענן את הספרייה ידנית.",
 	"settings.schedules.rescanOffNote": "קבצים ששונו ידנית יופיעו רק אחרי הרצה עכשיו",
 	"settings.schedules.howOftenRuns": "באיזו תדירות {label} רץ",
 	"settings.schedules.every": "כל ({unit})",

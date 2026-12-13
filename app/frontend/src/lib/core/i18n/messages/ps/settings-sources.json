@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name} لرې کړه",
 	"settings.sources.remove": "لرې کول",
 	"settings.sources.bridge": "Jackett یا Prowlarr وصل کړه",
-	"settings.sources.off": "سرچینې بندې دي",
+	"settings.sources.off": "لټون بند دی",
 	"settings.sources.offText": "HolyArrs نه لټوي او نه اخلي. هغه ډاونلوډونه چې ته یې په خپل downloader کې ورزیاتوې لا هم واردېږي.",
 	"settings.sources.openParts": "Parts پرانیزه",
 	"settings.sources.offState": "بند",

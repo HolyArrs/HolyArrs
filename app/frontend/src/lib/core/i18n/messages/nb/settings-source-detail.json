@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gjennomsnittlig svartid per dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Siste kall",
-	"settings.sourceDetail.noRecent": "Ingen kall. Test den fra kilder.",
+	"settings.sourceDetail.noRecent": "Ingen kall ennå. Test den fra kilder.",
 	"settings.sourceDetail.when": "Når",
 	"settings.sourceDetail.what": "Hva",
 	"settings.sourceDetail.result": "Resultat",

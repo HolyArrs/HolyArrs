@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "ಉಳಿಸಲು ಆಗಲಿಲ್ಲ",
 	"settings.backups.made": "ಬ್ಯಾಕಪ್ ಮಾಡಲಾಗಿದೆ",
 	"settings.backups.makeFailed": "ಬ್ಯಾಕಪ್ ಮಾಡಲು ಆಗಲಿಲ್ಲ",
-	"settings.backups.confirmRemove": "{name} ತೆಗೆದುಹಾಕಬೇಕೇ? ಇದನ್ನು ರದ್ದುಮಾಡಲು ಆಗದು.",
+	"settings.backups.confirmRemove": "{name} ಅಳಿಸಬೇಕೇ? ಇದನ್ನು ರದ್ದುಮಾಡಲು ಆಗದು.",
 	"settings.backups.deleted": "ಬ್ಯಾಕಪ್ ಅಳಿಸಲಾಗಿದೆ",
 	"settings.backups.deleteFailed": "ಬ್ಯಾಕಪ್ ಅಳಿಸಲು ಆಗಲಿಲ್ಲ",
 	"settings.backups.confirmRestore": "{name} ಮರುಸ್ಥಾಪಿಸಬೇಕೇ? HolyArrs ಮರುಪ್ರಾರಂಭವಾಗುತ್ತದೆ. ಅಂದಿನಿಂದ ಮಾಡಿದ ಬದಲಾವಣೆಗಳು ಕಳೆದುಹೋಗುತ್ತವೆ.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "ಮಾಲೀಕರು ಮಾತ್ರ ಅದನ್ನು ಡೌನ್‌ಲೋಡ್ ಮಾಡಬಹುದು; ಅವರನ್ನು ಕೇಳಿ.",
 	"settings.backups.fingerprint": "ಕೀ ಬೆರಳಚ್ಚು",
 	"settings.backups.downloadKit": "ಕೀ ಕಿಟ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ",
-	"settings.backups.restoreKey": "ಮರುಸ್ಥಾಪಿಸಲು: holyarrs.key ಎಂದು ಹೆಸರು ಬದಲಿಸಿ, config ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇಡಿ"
+	"settings.backups.restoreKey": "ಮರುಸ್ಥಾಪಿಸಲು, ಅದರ ಹೆಸರನ್ನು holyarrs.key ಎಂದು ಬದಲಿಸಿ config ಫೋಲ್ಡರ್‌ನಲ್ಲಿ ಇಡಿ"
 }

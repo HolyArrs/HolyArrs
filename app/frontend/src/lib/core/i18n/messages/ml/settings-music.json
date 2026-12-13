@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "ആൽബം തരങ്ങൾ",
 	"settings.music.albumKindsHint": "മറ്റുള്ളവ ലിസ്റ്റ് ചെയ്യും, ഡൗൺലോഡ് ചെയ്യില്ല",
 	"settings.music.extraKinds": "അധിക തരങ്ങൾ",
-	"settings.music.extraKindsHint": "ഇവയുള്ള ആൽബങ്ങൾക്ക് (ഉദാ. Live) ഇവ ടിക്ക് ചെയ്യണം",
+	"settings.music.extraKindsHint": "Live പോലെ ഒന്നുകൊണ്ട് അടയാളപ്പെടുത്തിയ ആൽബം അത് ടിക്ക് ചെയ്തിട്ടുണ്ടെങ്കിൽ മാത്രം ഡൗൺലോഡ് ചെയ്യും",
 	"settings.music.pressings": "കണക്കാക്കുന്ന പ്രസ്സിംഗുകൾ",
 	"settings.music.rule": "ആൽബം പിന്തുടരുന്ന പ്രസ്സിംഗ്",
 	"settings.music.ruleHint": "ആൽബം പേജിൽ കൈകൊണ്ട് തിരഞ്ഞെടുത്ത പ്രസ്സിംഗ് തുടരും.",

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "پخش خودکار تریلرها",
 	"settings.appearance.autoplayHint": "بی‌صدا شروع می‌شود، در کاوش، صفحه‌های عنوان و کارت‌های کتابخانه. هرگز برای بچه‌ها، روی تلفن، با کاهش حرکت یا اتصال‌های کند.",
 	"settings.appearance.signinArt": "نمایش تصویر کتابخانه در صفحه ورود",
-	"settings.appearance.signinArtHint": "هر کسی می‌تواند آن‌ها را ببیند، بدون فیلتر رده‌بندی",
+	"settings.appearance.signinArtHint": "هر کسی این تصویر را می‌بیند. رده‌بندی سنی آن را فیلتر نمی‌کند.",
 	"settings.appearance.discreetSignin": "ورود ساده",
 	"settings.appearance.discreetSigninHint": "تصاویر، نشان و حساب‌های به‌خاطرسپرده‌شده را در صفحه ورود پنهان کنید.",
 	"settings.appearance.discreetSigninSaved": "ظاهر صفحه ورود ذخیره شد",

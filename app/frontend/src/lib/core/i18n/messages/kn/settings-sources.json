@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name} ತೆಗೆದುಹಾಕಿ",
 	"settings.sources.remove": "ತೆಗೆದುಹಾಕಿ",
 	"settings.sources.bridge": "Jackett ಅಥವಾ Prowlarr ಲಿಂಕ್ ಮಾಡಿ",
-	"settings.sources.off": "Sources ಆಫ್ ಆಗಿವೆ",
+	"settings.sources.off": "ಹುಡುಕಾಟ ಆಫ್ ಆಗಿದೆ",
 	"settings.sources.offText": "HolyArrs ಹುಡುಕುವುದಿಲ್ಲ ಅಥವಾ ಪಡೆಯುವುದಿಲ್ಲ. ನಿಮ್ಮ downloader ನಲ್ಲಿ ನೀವು ಸೇರಿಸಿದ ಡೌನ್‌ಲೋಡ್‌ಗಳು ಇನ್ನೂ ಆಮದು ಆಗುತ್ತವೆ.",
 	"settings.sources.openParts": "Parts ತೆರೆಯಿರಿ",
 	"settings.sources.offState": "ಆಫ್",

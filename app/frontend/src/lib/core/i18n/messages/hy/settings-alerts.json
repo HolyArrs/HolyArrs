@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Հեռացնել",
 	"settings.alerts.packs": "Սեզոնի փաթեթներ",
 	"settings.alerts.packsNote": "Երբ մեկ ներբեռնումը բերում է մի քանի դրվագ",
-	"settings.alerts.packLegend": "Ծանուցումներ փաթեթի համար",
+	"settings.alerts.packLegend": "Ծանուցումներ եթերաշրջանի փաթեթի համար",
 	"settings.alerts.onePack": "Մեկ ծանուցում ամբողջ փաթեթի համար",
 	"settings.alerts.onePackHint": "Թվարկում է բերված բոլոր դրվագները՝ յուրաքանչյուրը նոր տողում։",
 	"settings.alerts.stillNeeds": "Դեռ պետք է՝ {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Տեղադրեք բոտի թոքենը",
 	"settings.alerts.pasteApp": "Տեղադրեք հավելվածի թոքենը",
 	"settings.alerts.finishTitle": "Ավարտեք ձեր ծանուցումները",
-	"settings.alerts.finishLead": "Այս ծանուցումները եկել են անջատված։ Մուտքագրեք այն, ինչ պետք է յուրաքանչյուրին, ուղարկեք փորձնական, ապա միացրեք։",
+	"settings.alerts.finishLead": "Այս ծանուցումները ներմուծվել են անջատված։ Մուտքագրեք այն, ինչ պետք է յուրաքանչյուրին, ուղարկեք փորձնական, ապա միացրեք։",
 	"settings.alerts.turnOn": "Միացնել",
 	"settings.alerts.turnedOn": "{name}-ը միացված է",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Փոստի սերվերները, որոնցով HolyArrs-ը ծանուցումներ է ուղարկում էլփոստով։",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ትሬለሮች በራሳቸው ይጫወቱ",
 	"settings.appearance.autoplayHint": "ድምጽ ሳይኖረው ይጀምራል፣ በአስስ፣ በርዕስ ገጾች እና በቤተ መጽሐፍት ካርዶች። ለልጆች፣ ለስልኮች፣ ለእንቅስቃሴ መቀነስ ወይም ለቀርፋፋ ግንኙነቶች በጭራሽ።",
 	"settings.appearance.signinArt": "በመግቢያ ገጹ ላይ የቤተ መጽሐፍት ምስሎችን አሳይ",
-	"settings.appearance.signinArtHint": "ማንም ሊያያቸው ይችላል፣ ያለ ደረጃ ማጣሪያ",
+	"settings.appearance.signinArtHint": "ይህን ምስል ማንም ሊያየው ይችላል። የዕድሜ ደረጃዎች አያጣሩትም።",
 	"settings.appearance.discreetSignin": "ልከኛ መግቢያ",
 	"settings.appearance.discreetSigninHint": "በመግቢያ ገጹ ላይ ምስሎችን፣ አርማውን እና የታወሱ መለያዎችን ደብቅ።",
 	"settings.appearance.discreetSigninSaved": "የመግቢያ መልክ ተቀምጧል",

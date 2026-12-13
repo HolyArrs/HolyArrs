@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Types d'album",
 	"settings.music.albumKindsHint": "Les autres sont listés mais pas téléchargés",
 	"settings.music.extraKinds": "Types extra",
-	"settings.music.extraKindsHint": "Les albums avec ceux-ci (ex. Live) doivent les avoir cochés",
+	"settings.music.extraKindsHint": "Un album marqué d'un de ces types, comme Live, n'est téléchargé que s'il est coché",
 	"settings.music.pressings": "Pressages qui comptent",
 	"settings.music.rule": "Pressage suivi par un album",
 	"settings.music.ruleHint": "Un pressage choisi à la main sur la page de l'album reste.",

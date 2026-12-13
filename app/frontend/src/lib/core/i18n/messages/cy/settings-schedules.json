@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Daeth i ben {when}",
 	"settings.schedules.failedWith": "Methodd y rhediad diwethaf: {error}",
 	"settings.schedules.failed": "Methodd y rhediad diwethaf",
-	"settings.schedules.refreshOffNote": "Mae diweddariadau awtomatig manylion ffilmiau i ffwrdd, felly gall enwau, dyddiadau a gwaith celf fynd yn hen. Gall cais sydd eisoes ar y gweill orffen. Mae adnewyddu'r Llyfrgell â llaw yn dal ar gael.",
+	"settings.schedules.refreshOffNote": "Mae diweddariadau awtomatig manylion ffilmiau i ffwrdd, felly gall enwau, dyddiadau a gwaith celf fynd yn hen. Gall adnewyddiad sydd eisoes yn rhedeg orffen. Gallwch ddal i adnewyddu'r Llyfrgell â llaw.",
 	"settings.schedules.rescanOffNote": "Mae ffeiliau a newidiwyd â llaw yn ymddangos dim ond ar ôl Rhedeg nawr",
 	"settings.schedules.howOftenRuns": "Pa mor aml mae {label} yn rhedeg",
 	"settings.schedules.every": "Bob ({unit})",

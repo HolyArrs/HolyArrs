@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Redémarrer HolyArrs",
 	"settings.danger.safe": "Redémarrer en mode sans échec",
 	"settings.danger.shutdown": "Arrêter",
-	"settings.danger.safeNote": "Démarre une fois avec seulement la connexion, les paramètres et la bibliothèque. Utilisez-le quand une partie bloque le démarrage."
+	"settings.danger.safeNote": "Démarre une fois avec seulement la connexion, les Paramètres et la Bibliothèque. Utilisez-le quand une fonction empêche HolyArrs de démarrer."
 }

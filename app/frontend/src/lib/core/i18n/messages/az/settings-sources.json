@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name} sil",
 	"settings.sources.remove": "Sil",
 	"settings.sources.bridge": "Jackett və ya Prowlarr bağla",
-	"settings.sources.off": "Mənbələr söndürülüb",
+	"settings.sources.off": "Axtarış söndürülüb",
 	"settings.sources.offText": "HolyArrs axtarmır və götürmür. Yükləyicinizdə əlavə etdiyiniz yükləmələr yenə idxal olunur.",
 	"settings.sources.openParts": "Hissələri aç",
 	"settings.sources.offState": "Söndürülüb",

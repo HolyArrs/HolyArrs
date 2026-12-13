@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Elimina",
 	"settings.alerts.packs": "Paquets de temporada",
 	"settings.alerts.packsNote": "Quan una baixada porta diversos episodis",
-	"settings.alerts.packLegend": "Avisos d'un paquet",
+	"settings.alerts.packLegend": "Avisos d'un paquet de temporada",
 	"settings.alerts.onePack": "Un Avís per al paquet",
 	"settings.alerts.onePackHint": "Llista tots els episodis que ha portat, un per línia.",
 	"settings.alerts.stillNeeds": "Encara necessita {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Enganxa el testimoni del bot",
 	"settings.alerts.pasteApp": "Enganxa el testimoni de l'app",
 	"settings.alerts.finishTitle": "Acaba els teus Avisos",
-	"settings.alerts.finishLead": "Aquests Avisos han arribat desactivats. Escriu el que necessita cadascun, envia una prova i activa'l.",
+	"settings.alerts.finishLead": "Aquests Avisos s'han importat desactivats. Escriu el que necessita cadascun, envia una prova i activa'l.",
 	"settings.alerts.turnOn": "Activa",
 	"settings.alerts.turnedOn": "{name} està activat",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Els servidors de correu que HolyArrs fa servir per enviar Avisos per correu electrònic.",
 	"settings.alerts.everyPlace": "For every place"
 }

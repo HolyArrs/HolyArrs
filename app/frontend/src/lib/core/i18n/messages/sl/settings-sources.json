@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Odstrani {name}",
 	"settings.sources.remove": "Odstrani",
 	"settings.sources.bridge": "Poveži Jackett ali Prowlarr",
-	"settings.sources.off": "Viri so izklopljeni",
+	"settings.sources.off": "Iskanje je izklopljeno",
 	"settings.sources.offText": "HolyArrs ne išče in ne zajema. Prenosi, ki jih dodaš v prenašalnik, se še vedno uvozijo.",
 	"settings.sources.openParts": "Odpri Dele",
 	"settings.sources.offState": "Izklopljeno",

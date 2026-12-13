@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name}-ის წაშლა",
 	"settings.sources.remove": "წაშლა",
 	"settings.sources.bridge": "Jackett-ის ან Prowlarr-ის დაკავშირება",
-	"settings.sources.off": "წყაროები გამორთულია",
+	"settings.sources.off": "ძებნა გამორთულია",
 	"settings.sources.offText": "HolyArrs არ ეძებს და არ იღებს. ჩამომტვირთავში თქვენ მიერ დამატებული ჩამოტვირთვების იმპორტი მაინც ხდება.",
 	"settings.sources.openParts": "ნაწილების გახსნა",
 	"settings.sources.offState": "გამორთულია",

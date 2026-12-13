@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Afspil trailere af sig selv",
 	"settings.appearance.autoplayHint": "Starter uden lyd, i Udforsk, på titelsider og bibliotekskort. Aldrig for Børn, på telefoner, Reducer bevægelse eller langsomme forbindelser.",
 	"settings.appearance.signinArt": "Vis Biblioteksbilleder på loginsiden",
-	"settings.appearance.signinArtHint": "Alle kan se dem, uden aldersfilter",
+	"settings.appearance.signinArtHint": "Alle kan se dette billede. Aldersgrænser filtrerer det ikke.",
 	"settings.appearance.discreetSignin": "Diskret login",
 	"settings.appearance.discreetSigninHint": "Skjul billeder, logo og huskede konti på loginsiden.",
 	"settings.appearance.discreetSigninSaved": "Loginsidens udseende er gemt",

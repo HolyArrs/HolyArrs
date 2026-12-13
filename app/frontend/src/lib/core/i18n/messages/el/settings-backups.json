@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Δεν ήταν δυνατή η αποθήκευση",
 	"settings.backups.made": "Το αντίγραφο ασφαλείας δημιουργήθηκε",
 	"settings.backups.makeFailed": "Δεν ήταν δυνατή η δημιουργία αντιγράφου",
-	"settings.backups.confirmRemove": "Να αφαιρεθεί το «{name}»; Δεν αναιρείται.",
+	"settings.backups.confirmRemove": "Διαγραφή του «{name}»; Δεν αναιρείται.",
 	"settings.backups.deleted": "Το αντίγραφο ασφαλείας διαγράφηκε",
 	"settings.backups.deleteFailed": "Δεν ήταν δυνατή η διαγραφή του αντιγράφου",
 	"settings.backups.confirmRestore": "Να γίνει επαναφορά από το «{name}»; Το HolyArrs κάνει επανεκκίνηση. Οι αλλαγές από τότε χάνονται.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Μόνο ο ιδιοκτήτης μπορεί να το κατεβάσει· ζητήστε το από αυτόν.",
 	"settings.backups.fingerprint": "Αποτύπωμα κλειδιού",
 	"settings.backups.downloadKit": "Λήψη σετ κλειδιών",
-	"settings.backups.restoreKey": "Για επαναφορά: μετονομάστε σε holyarrs.key και βάλτε το στον φάκελο config",
+	"settings.backups.restoreKey": "Για επαναφορά, μετονομάστε το σε holyarrs.key και βάλτε το στον φάκελο config",
 	"settings.backups.offPlan": "Ανενεργό",
 	"settings.backups.offAbout": "Κανένα αυτόματο αντίγραφο ασφαλείας, ούτε πριν από ενημέρωση. Τα αντίγραφα που φτιάχνετε εσείς λειτουργούν κανονικά.",
 	"settings.backups.offKeeps": "Το Ανενεργό κρατά τα αντίγραφα που ήδη έχετε."

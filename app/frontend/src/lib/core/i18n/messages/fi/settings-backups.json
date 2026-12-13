@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Vain omistaja voi ladata sen; pyydä häntä tekemään se.",
 	"settings.backups.fingerprint": "Avaimen sormenjälki",
 	"settings.backups.downloadKit": "Lataa avainpaketti",
-	"settings.backups.restoreKey": "Palauttaaksesi: nimeä uudelleen muotoon holyarrs.key ja aseta config-kansioon",
+	"settings.backups.restoreKey": "Palauta nimeämällä se muotoon holyarrs.key ja laittamalla config-kansioon",
 	"settings.backups.offPlan": "Pois",
 	"settings.backups.offAbout": "Ei automaattisia varmuuskopioita, ei edes ennen päivitystä. Itse tehdyt varmuuskopiot toimivat edelleen.",
 	"settings.backups.offKeeps": "Pois päältä säilyttää jo olevat varmuuskopiot."

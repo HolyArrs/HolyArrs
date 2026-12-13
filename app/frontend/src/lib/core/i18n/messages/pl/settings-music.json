@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Rodzaje albumów",
 	"settings.music.albumKindsHint": "Pozostałe są na liście, ale nie są pobierane",
 	"settings.music.extraKinds": "Rodzaje dodatków",
-	"settings.music.extraKindsHint": "Albumy z tymi cechami (np. Live) wymagają zaznaczenia",
+	"settings.music.extraKindsHint": "Album oznaczony jedną z nich, np. Live, pobiera się tylko po zaznaczeniu",
 	"settings.music.pressings": "Wydania, które się liczą",
 	"settings.music.rule": "Za którym wydaniem idzie album",
 	"settings.music.ruleHint": "Wydanie wybrane ręcznie na stronie albumu zostaje.",

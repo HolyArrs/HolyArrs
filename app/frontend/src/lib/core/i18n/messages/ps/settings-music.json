@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "د البم ډولونه",
 	"settings.music.albumKindsHint": "نور لېست کېږي خو نه ډاونلوډېږي",
 	"settings.music.extraKinds": "اضافي ډولونه",
-	"settings.music.extraKindsHint": "هغه البمونه چې دا لري (لکه ژوندی) باید دا ټاک شوي وي",
+	"settings.music.extraKindsHint": "هغه البوم چې په یوه یې نښه شوی وي، لکه ژوندی، یوازې هغه وخت ډاونلوډ کېږي چې ټاک شوی وي",
 	"settings.music.pressings": "حسابېدونکې نسخې",
 	"settings.music.rule": "البم د کومې نسخې پیروي کوي",
 	"settings.music.ruleHint": "هغه نسخه چې د البم په پاڼه کې په لاس ټاکل شوې وي پاتې کېږي.",

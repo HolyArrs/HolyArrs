@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Zakończono {when}",
 	"settings.schedules.failedWith": "Ostatnie uruchomienie nie powiodło się: {error}",
 	"settings.schedules.failed": "Ostatnie uruchomienie nie powiodło się",
-	"settings.schedules.refreshOffNote": "Automatyczne aktualizacje szczegółów filmów są wyłączone, więc nazwy, daty i grafiki mogą się zestarzeć. Żądanie już w toku może się zakończyć. Ręczne odświeżanie Biblioteki nadal jest dostępne.",
+	"settings.schedules.refreshOffNote": "Automatyczne aktualizacje szczegółów filmów są wyłączone, więc nazwy, daty i grafiki mogą się zestarzeć. Trwające już odświeżanie może się zakończyć. Bibliotekę nadal można odświeżyć ręcznie.",
 	"settings.schedules.rescanOffNote": "Pliki zmienione ręcznie pojawią się dopiero po Uruchom teraz",
 	"settings.schedules.howOftenRuns": "Jak często działa: {label}",
 	"settings.schedules.every": "Co ({unit})",

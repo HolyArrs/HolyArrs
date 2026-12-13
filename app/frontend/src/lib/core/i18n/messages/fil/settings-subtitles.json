@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "Na-save ang translator",
 	"settings.subtitles.machineMade": "Mga subtitle na gawa ng makina",
 	"settings.subtitles.machineMadeHint": "Ginagamit lang kapag walang file na gawa ng tao. Papalitan ito ng file ng tao sa susunod.",
-	"settings.subtitles.clean": "Paglilinis",
+	"settings.subtitles.clean": "Linisin ang mga subtitle",
 	"settings.subtitles.cleanDesc": "Tumatakbo sa bawat subtitle na sine-save ng HolyArrs. Puwedeng may sariling hakbang ang bawat wika.",
 	"settings.subtitles.cleanAds": "Alisin ang mga linya ng ad at credit",
 	"settings.subtitles.cleanAdsHint": "Mga linyang tulad ng “Subtitles by”, pangalan ng site at link sa simula at dulo.",

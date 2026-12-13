@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Tria un compte de Nen si els nens fan servir aquesta xarxa. Si aquesta persona s'elimina, tothom torna a iniciar la sessió.",
 	"settings.signIn.ownerLine": "Propietari · pot canviar-ho tot",
 	"settings.signIn.adminLine": "Administrador · pot canviar la configuració",
-	"settings.signIn.memberLine": "Membre · pot demanar títols",
+	"settings.signIn.memberLine": "Membre · pot sol·licitar títols",
 	"settings.signIn.homeNets": "Xarxes domèstiques",
 	"settings.signIn.homeNetsHint": "Una per línia, com 192.168.1.0/24. Fins a 32.",
 	"settings.signIn.linesFixOne": "1 línia s'ha d'arreglar",

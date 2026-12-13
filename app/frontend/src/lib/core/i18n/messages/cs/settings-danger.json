@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Restartovat HolyArrs",
 	"settings.danger.safe": "Restartovat v nouzovém režimu",
 	"settings.danger.shutdown": "Vypnout",
-	"settings.danger.safeNote": "Spustí se jednou jen s přihlášením, Nastavením a Knihovnou. Použijte to, když Část brání spuštění."
+	"settings.danger.safeNote": "Spustí se jednou jen s přihlášením, Nastavením a Knihovnou. Použijte to, když nějaká funkce brání spuštění HolyArrs."
 }

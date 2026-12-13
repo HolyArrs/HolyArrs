@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Isikhathi sokuphendula esimaphakathi ngosuku",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Izingcingo zakamuva",
-	"settings.sourceDetail.noRecent": "Azikho izingcingo. Kuhlole kusuka kuMithombo.",
+	"settings.sourceDetail.noRecent": "Azikho izingcingo okwamanje. Kuhlole kusuka kuMithombo.",
 	"settings.sourceDetail.when": "Nini",
 	"settings.sourceDetail.what": "Ini",
 	"settings.sourceDetail.result": "Umphumela",

@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Keskimääräinen vasteaika päivittäin",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Viimeisimmät kutsut",
-	"settings.sourceDetail.noRecent": "Ei kutsuja. Testaa se Lähteet-sivulta.",
+	"settings.sourceDetail.noRecent": "Ei vielä kutsuja. Testaa se Lähteet-sivulta.",
 	"settings.sourceDetail.when": "Milloin",
 	"settings.sourceDetail.what": "Mitä",
 	"settings.sourceDetail.result": "Tulos",

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albom turlari",
 	"settings.music.albumKindsHint": "Boshqalari ro‘yxatda ko‘rinadi, lekin yuklanmaydi",
 	"settings.music.extraKinds": "Qo‘shimcha turlar",
-	"settings.music.extraKindsHint": "Bunday (masalan, Live) albomlar uchun ular belgilangan bo‘lishi kerak",
+	"settings.music.extraKindsHint": "Ulardan biri bilan belgilangan albom, masalan Live, faqat u belgilangan bo'lsa yuklab olinadi",
 	"settings.music.pressings": "Hisobga olinadigan nashrlar",
 	"settings.music.rule": "Albom qaysi nashrga amal qiladi",
 	"settings.music.ruleHint": "Albom sahifasida qo‘lda tanlangan nashr saqlanib qoladi.",

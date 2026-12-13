@@ -41,7 +41,7 @@
 "settings.appearance.autoplay": "予告編を自動で再生",
 "settings.appearance.autoplayHint": "探索、タイトルページ、ライブラリのカードで、最初は音声なしで再生します。キッズ、スマートフォン、視覚効果を減らす設定、低速な接続では再生しません。",
 "settings.appearance.signinArt": "サインインページにライブラリの画像を表示",
-"settings.appearance.signinArtHint": "誰でも見られます。年齢制限の絞り込みはありません",
+"settings.appearance.signinArtHint": "この画像は誰でも見られます。年齢制限では絞り込まれません。",
 "settings.appearance.discreetSignin": "シンプルなサインイン",
 "settings.appearance.discreetSigninHint": "サインインページの画像、ロゴ、記憶済みのアカウントを非表示にします。",
 "settings.appearance.discreetSigninSaved": "サインインページの外観を保存しました",

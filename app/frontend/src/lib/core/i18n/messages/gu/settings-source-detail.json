@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "દરરોજનો સરેરાશ જવાબ સમય",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "તાજેતરના કૉલ",
-	"settings.sourceDetail.noRecent": "કોઈ કૉલ નથી. Sources માંથી ટેસ્ટ કરો.",
+	"settings.sourceDetail.noRecent": "હજુ કોઈ કૉલ નથી. Sources માંથી ટેસ્ટ કરો.",
 	"settings.sourceDetail.when": "ક્યારે",
 	"settings.sourceDetail.what": "શું",
 	"settings.sourceDetail.result": "પરિણામ",

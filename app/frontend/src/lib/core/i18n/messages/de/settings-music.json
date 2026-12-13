@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Album-Arten",
 	"settings.music.albumKindsHint": "Andere werden gelistet, aber nicht heruntergeladen",
 	"settings.music.extraKinds": "Extra-Arten",
-	"settings.music.extraKindsHint": "Alben mit diesen (z. B. Live) brauchen sie angehakt",
+	"settings.music.extraKindsHint": "Ein damit markiertes Album, etwa Live, wird nur geladen, wenn es angehakt ist",
 	"settings.music.pressings": "Zählende Ausgaben",
 	"settings.music.rule": "Welcher Ausgabe ein Album folgt",
 	"settings.music.ruleHint": "Eine Ausgabe, die du auf der Albumseite von Hand wählst, bleibt.",

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Видови албуми",
 	"settings.music.albumKindsHint": "Другите се наведени, но не се преземаат",
 	"settings.music.extraKinds": "Дополнителни видови",
-	"settings.music.extraKindsHint": "Албумите со овие (на пр. Live) бараат да се штиклирани",
+	"settings.music.extraKindsHint": "Албум означен со една, како Live, се презема само ако е штиклирана",
 	"settings.music.pressings": "Изданија што се сметаат",
 	"settings.music.rule": "Кое издание го следи албумот",
 	"settings.music.ruleHint": "Издание избрано рачно на страницата на албумот останува.",

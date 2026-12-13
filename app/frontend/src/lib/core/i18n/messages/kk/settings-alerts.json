@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Жою",
 	"settings.alerts.packs": "Маусым жинақтары",
 	"settings.alerts.packsNote": "Бір жүктеу бірнеше эпизод әкелгенде",
-	"settings.alerts.packLegend": "Жинаққа арналған хабарламалар",
+	"settings.alerts.packLegend": "Маусым жинағына арналған хабарламалар",
 	"settings.alerts.onePack": "Жинаққа бір хабарлама",
 	"settings.alerts.onePackHint": "Әкелген әр эпизодты жеке жолмен тізеді.",
 	"settings.alerts.stillNeeds": "Әлі қажет: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Бот токенін қойыңыз",
 	"settings.alerts.pasteApp": "Қолданба токенін қойыңыз",
 	"settings.alerts.finishTitle": "Хабарламаларды аяқтаңыз",
-	"settings.alerts.finishLead": "Бұл хабарламалар өшірулі күйде келді. Әрқайсысына қажетін енгізіп, сынақ жіберіңіз, сосын қосыңыз.",
+	"settings.alerts.finishLead": "Бұл хабарламалар өшірулі күйде импортталды. Әрқайсысына қажетін енгізіп, сынақ жіберіңіз, сосын қосыңыз.",
 	"settings.alerts.turnOn": "Қосу",
 	"settings.alerts.turnedOn": "{name} қосулы",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs хабарламаларды email арқылы жіберу үшін қолданатын пошта серверлері.",
 	"settings.alerts.everyPlace": "For every place"
 }

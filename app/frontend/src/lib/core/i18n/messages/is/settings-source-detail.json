@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Meðalsvartími á dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nýleg köll",
-	"settings.sourceDetail.noRecent": "Engin köll. Prófaðu það úr Heimildum.",
+	"settings.sourceDetail.noRecent": "Engin köll enn. Prófaðu það úr Heimildum.",
 	"settings.sourceDetail.when": "Hvenær",
 	"settings.sourceDetail.what": "Hvað",
 	"settings.sourceDetail.result": "Niðurstaða",

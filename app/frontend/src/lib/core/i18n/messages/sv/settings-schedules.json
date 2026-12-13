@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Slutade {when}",
 	"settings.schedules.failedWith": "Senaste körningen misslyckades: {error}",
 	"settings.schedules.failed": "Senaste körningen misslyckades",
-	"settings.schedules.refreshOffNote": "Automatiska uppdateringar av filminformation är av, så namn, datum och bilder kan bli inaktuella. En förfrågan som redan pågår kan bli klar. Manuell uppdatering av Biblioteket finns kvar.",
+	"settings.schedules.refreshOffNote": "Automatiska uppdateringar av filminformation är av, så namn, datum och bilder kan bli inaktuella. En uppdatering som redan pågår kan bli klar. Du kan fortfarande uppdatera Biblioteket manuellt.",
 	"settings.schedules.rescanOffNote": "Filer som ändrats för hand syns först efter Kör nu",
 	"settings.schedules.howOftenRuns": "Hur ofta {label} körs",
 	"settings.schedules.every": "Var ({unit})",

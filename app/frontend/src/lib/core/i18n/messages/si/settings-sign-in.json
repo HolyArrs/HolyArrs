@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "අය බෙදාගත යුතු සේවාදායකය",
 	"settings.signIn.anyServer": "ඕනෑම සේවාදායකයක්",
 	"settings.signIn.typeId": "සේවාදායක ID ටයිප් කරන්න",
-	"settings.signIn.serverId": "අය බෙදාගත යුතු සේවාදායක id (විකල්ප)",
+	"settings.signIn.serverId": "අය බෙදාගත යුතු සේවාදායක ID (විකල්ප)",
 	"settings.signIn.serverIdHint": "එය බෙදාගත් අයට පමණක් එක් විය හැක",
 	"settings.signIn.serverAddress": "{app} සේවාදායක ලිපිනය",
 	"settings.signIn.test": "පරීක්ෂා කරන්න",

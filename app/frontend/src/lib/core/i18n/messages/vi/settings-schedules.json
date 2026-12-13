@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Kết thúc {when}",
 	"settings.schedules.failedWith": "Lần chạy gần nhất thất bại: {error}",
 	"settings.schedules.failed": "Lần chạy gần nhất thất bại",
-	"settings.schedules.refreshOffNote": "Tự động cập nhật chi tiết phim đang tắt, nên tên, ngày và ảnh bìa có thể bị cũ. Yêu cầu đang xử lý có thể vẫn hoàn tất. Vẫn có thể làm mới Thư viện thủ công.",
+	"settings.schedules.refreshOffNote": "Tự động cập nhật chi tiết phim đang tắt, nên tên, ngày và ảnh bìa có thể bị cũ. Lượt làm mới đang chạy có thể vẫn hoàn tất. Bạn vẫn có thể làm mới Thư viện thủ công.",
 	"settings.schedules.rescanOffNote": "Tệp thay đổi thủ công chỉ hiện sau khi Chạy ngay",
 	"settings.schedules.howOftenRuns": "Tần suất chạy của {label}",
 	"settings.schedules.every": "Mỗi ({unit})",

@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs'ı yeniden başlat",
 	"settings.danger.safe": "Güvenli modda yeniden başlat",
 	"settings.danger.shutdown": "Kapat",
-	"settings.danger.safeNote": "Bir kez, yalnızca giriş, Ayarlar ve Kütüphane ile açılır. Bir Modül açılışı engellediğinde kullan."
+	"settings.danger.safeNote": "Bir kez, yalnızca giriş, Ayarlar ve Kütüphane ile açılır. Bir özellik HolyArrs'ın açılmasını engellediğinde kullan."
 }

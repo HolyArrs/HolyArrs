@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "ఆల్బమ్ రకాలు",
 	"settings.music.albumKindsHint": "ఇతరవి జాబితాలో ఉంటాయి కానీ డౌన్‌లోడ్ కావు",
 	"settings.music.extraKinds": "అదనపు రకాలు",
-	"settings.music.extraKindsHint": "ఇవి ఉన్న ఆల్బమ్‌లకు (ఉదా. Live) వీటిని టిక్ చేయాలి",
+	"settings.music.extraKindsHint": "వీటిలో ఒకదానితో గుర్తించిన ఆల్బమ్ (ఉదా. Live) అది టిక్ చేసి ఉంటేనే డౌన్‌లోడ్ అవుతుంది",
 	"settings.music.pressings": "లెక్కించే ప్రెస్సింగ్‌లు",
 	"settings.music.rule": "ఆల్బమ్ ఏ ప్రెస్సింగ్‌ను అనుసరిస్తుంది",
 	"settings.music.ruleHint": "ఆల్బమ్ పేజీలో చేతితో ఎంచుకున్న ప్రెస్సింగ్ అలాగే ఉంటుంది.",

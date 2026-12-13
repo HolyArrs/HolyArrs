@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Riavvia HolyArrs",
 	"settings.danger.safe": "Riavvia in modalità sicura",
 	"settings.danger.shutdown": "Spegni",
-	"settings.danger.safeNote": "Parte una volta con solo accesso, Impostazioni e Libreria. Usalo quando una Parte blocca l'avvio."
+	"settings.danger.safeNote": "Parte una volta con solo accesso, Impostazioni e Libreria. Usalo quando una funzione impedisce l'avvio di HolyArrs."
 }

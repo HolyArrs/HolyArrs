@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Ukloni {name}",
 	"settings.sources.remove": "Ukloni",
 	"settings.sources.bridge": "Poveži Jackett ili Prowlarr",
-	"settings.sources.off": "Izvori su isključeni",
+	"settings.sources.off": "Pretraga je isključena",
 	"settings.sources.offText": "HolyArrs ne pretražuje i ne preuzima. Preuzimanja koja dodaš u svom Programu za preuzimanje i dalje se uvoze.",
 	"settings.sources.openParts": "Otvori Dijelove",
 	"settings.sources.offState": "Isključeno",

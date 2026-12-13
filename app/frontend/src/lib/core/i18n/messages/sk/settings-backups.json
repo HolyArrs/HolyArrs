@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Môže ju stiahnuť iba vlastník; požiadajte ho o to.",
 	"settings.backups.fingerprint": "Odtlačok kľúča",
 	"settings.backups.downloadKit": "Stiahnuť súpravu kľúča",
-	"settings.backups.restoreKey": "Na obnovu: premenujte na holyarrs.key a vložte do priečinka config",
+	"settings.backups.restoreKey": "Na obnovu ho premenujte na holyarrs.key a vložte do priečinka config",
 	"settings.backups.offPlan": "Vypnuté",
 	"settings.backups.offAbout": "Žiadne automatické zálohy, ani pred aktualizáciou. Zálohy, ktoré vytvoríte sami, fungujú ďalej.",
 	"settings.backups.offKeeps": "Vypnuté zachová zálohy, ktoré už máte."

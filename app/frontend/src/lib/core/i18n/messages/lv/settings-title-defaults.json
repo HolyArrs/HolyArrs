@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Filmu un TV noklusējumi saglabāti",
-	"settings.titleDefaults.title": "Filmu un TV noklusējumi",
-	"settings.titleDefaults.titleReadOnly": "Filmu un TV noklusējumi, tikai lasāms",
+	"settings.titleDefaults.saved": "Filmu un seriālu noklusējumi saglabāti",
+	"settings.titleDefaults.title": "Filmu un seriālu noklusējumi",
+	"settings.titleDefaults.titleReadOnly": "Filmu un seriālu noklusējumi, tikai lasāms",
 	"settings.titleDefaults.readOnly": "Šo mainīšanai vajadzīga iestatījumu atļauja.",
 	"settings.titleDefaults.movies": "Filmas",
 	"settings.titleDefaults.folder": "Bibliotēkas mape",

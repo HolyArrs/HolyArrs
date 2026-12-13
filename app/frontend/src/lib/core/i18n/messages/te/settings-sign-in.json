@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "ప్రజలు షేర్ చేయాల్సిన సర్వర్",
 	"settings.signIn.anyServer": "ఏ సర్వర్ అయినా",
 	"settings.signIn.typeId": "సర్వర్ ID టైప్ చేయండి",
-	"settings.signIn.serverId": "ప్రజలు షేర్ చేయాల్సిన సర్వర్ id (ఐచ్ఛికం)",
+	"settings.signIn.serverId": "ప్రజలు షేర్ చేయాల్సిన సర్వర్ ID (ఐచ్ఛికం)",
 	"settings.signIn.serverIdHint": "అది షేర్ చేసినవారు మాత్రమే చేరగలరు",
 	"settings.signIn.serverAddress": "{app} సర్వర్ చిరునామా",
 	"settings.signIn.test": "పరీక్షించు",

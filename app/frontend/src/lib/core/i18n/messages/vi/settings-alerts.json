@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Xóa",
 	"settings.alerts.packs": "Gói mùa",
 	"settings.alerts.packsNote": "Khi một lượt tải mang về nhiều tập",
-	"settings.alerts.packLegend": "Cảnh báo cho một gói",
+	"settings.alerts.packLegend": "Cảnh báo cho một gói mùa",
 	"settings.alerts.onePack": "Một Cảnh báo cho cả gói",
 	"settings.alerts.onePackHint": "Liệt kê mọi tập nó mang về, mỗi tập một dòng.",
 	"settings.alerts.stillNeeds": "Vẫn cần {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Dán token bot",
 	"settings.alerts.pasteApp": "Dán token ứng dụng",
 	"settings.alerts.finishTitle": "Hoàn tất Cảnh báo của bạn",
-	"settings.alerts.finishLead": "Các Cảnh báo này chuyển sang ở trạng thái tắt. Nhập thứ mỗi cái cần, gửi thử, rồi bật lên.",
+	"settings.alerts.finishLead": "Các Cảnh báo này được nhập ở trạng thái tắt. Nhập thứ mỗi cái cần, gửi thử, rồi bật lên.",
 	"settings.alerts.turnOn": "Bật",
 	"settings.alerts.turnedOn": "{name} đang bật",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Các máy chủ thư mà HolyArrs dùng để gửi Cảnh báo qua email.",
 	"settings.alerts.everyPlace": "For every place"
 }

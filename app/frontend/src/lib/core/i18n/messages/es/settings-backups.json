@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "No se pudo guardar",
 	"settings.backups.made": "Copia de seguridad hecha",
 	"settings.backups.makeFailed": "No se pudo hacer la copia de seguridad",
-	"settings.backups.confirmRemove": "¿Quitar {name}? No se puede deshacer.",
+	"settings.backups.confirmRemove": "¿Eliminar {name}? No se puede deshacer.",
 	"settings.backups.deleted": "Copia de seguridad eliminada",
 	"settings.backups.deleteFailed": "No se pudo eliminar la copia de seguridad",
 	"settings.backups.confirmRestore": "¿Restaurar {name}? HolyArrs se reinicia. Se pierden los cambios hechos desde entonces.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Solo el propietario puede descargarlo; pídeselo.",
 	"settings.backups.fingerprint": "Huella de la clave",
 	"settings.backups.downloadKit": "Descargar kit de clave",
-	"settings.backups.restoreKey": "Para restaurar: renómbralo a holyarrs.key y ponlo en la carpeta config"
+	"settings.backups.restoreKey": "Para restaurar, renómbralo a holyarrs.key y ponlo en la carpeta config"
 }

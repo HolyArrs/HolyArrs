@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "ដកចេញ",
 	"settings.alerts.packs": "កញ្ចប់រដូវកាល",
 	"settings.alerts.packsNote": "ពេលការទាញយកមួយនាំមកភាគច្រើន",
-	"settings.alerts.packLegend": "ការជូនដំណឹងសម្រាប់កញ្ចប់",
+	"settings.alerts.packLegend": "ការជូនដំណឹងសម្រាប់កញ្ចប់រដូវកាល",
 	"settings.alerts.onePack": "ការជូនដំណឹងមួយសម្រាប់កញ្ចប់",
 	"settings.alerts.onePackHint": "រាយគ្រប់ភាគដែលវានាំមក មួយបន្ទាត់មួយ។",
 	"settings.alerts.stillNeeds": "នៅត្រូវការ {what}",
@@ -104,6 +104,6 @@
 	"settings.alerts.finishLead": "ការជូនដំណឹងទាំងនេះត្រូវបាននាំចូលក្នុងស្ថានភាពបិទ។ វាយអ្វីដែលនីមួយៗត្រូវការ ផ្ញើសាកល្បង រួចបើកវា។",
 	"settings.alerts.turnOn": "បើក",
 	"settings.alerts.turnedOn": "{name} បានបើក",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "ម៉ាស៊ីនមេសំបុត្រដែល HolyArrs ប្រើដើម្បីផ្ញើការជូនដំណឹងតាមអ៊ីមែល។",
 	"settings.alerts.everyPlace": "For every place"
 }

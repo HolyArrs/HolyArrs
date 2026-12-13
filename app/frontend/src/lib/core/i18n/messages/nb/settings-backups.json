@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Kunne ikke lagre",
 	"settings.backups.made": "Sikkerhetskopi laget",
 	"settings.backups.makeFailed": "Kunne ikke lage sikkerhetskopi",
-	"settings.backups.confirmRemove": "Fjerne {name}? Dette kan ikke angres.",
+	"settings.backups.confirmRemove": "Slette {name}? Dette kan ikke angres.",
 	"settings.backups.deleted": "Sikkerhetskopi slettet",
 	"settings.backups.deleteFailed": "Kunne ikke slette sikkerhetskopien",
 	"settings.backups.confirmRestore": "Gjenopprette {name}? HolyArrs starter på nytt. Endringer siden da går tapt.",

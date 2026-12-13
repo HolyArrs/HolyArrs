@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "ဖယ်ရှားရန်",
 	"settings.alerts.packs": "ရာသီအစုံ",
 	"settings.alerts.packsNote": "ဒေါင်းလုဒ်တစ်ခုက အပိုင်းများစွာ ယူလာသောအခါ",
-	"settings.alerts.packLegend": "အစုံအတွက် သတိပေးချက်များ",
+	"settings.alerts.packLegend": "ရာသီအစုံအတွက် သတိပေးချက်များ",
 	"settings.alerts.onePack": "အစုံတစ်ခုလုံးအတွက် သတိပေးချက်တစ်ခု",
 	"settings.alerts.onePackHint": "ယူလာသော အပိုင်းတိုင်းကို တစ်ကြောင်းလျှင် တစ်ခု ပြသည်။",
 	"settings.alerts.stillNeeds": "{what} လိုသေးသည်",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "bot token ကို ကူးထည့်ပါ",
 	"settings.alerts.pasteApp": "app token ကို ကူးထည့်ပါ",
 	"settings.alerts.finishTitle": "သတိပေးချက်များကို အပြီးသတ်ပါ",
-	"settings.alerts.finishLead": "ဤသတိပေးချက်များ ပိတ်ထားလျက် ရောက်လာသည်။ တစ်ခုစီ လိုအပ်တာကို ရိုက်ထည့်၊ စမ်းသပ်ပို့ပြီး ဖွင့်ပါ။",
+	"settings.alerts.finishLead": "ဤသတိပေးချက်များကို ပိတ်ထားလျက် တင်သွင်းခဲ့သည်။ တစ်ခုစီ လိုအပ်တာကို ရိုက်ထည့်၊ စမ်းသပ်ပို့ပြီး ဖွင့်ပါ။",
 	"settings.alerts.turnOn": "ဖွင့်ရန်",
 	"settings.alerts.turnedOn": "{name} ဖွင့်ထားသည်",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs က Alert များကို အီးမေးလ်ဖြင့် ပို့ရန် သုံးသော မေးလ်ဆာဗာများ။",
 	"settings.alerts.everyPlace": "For every place"
 }

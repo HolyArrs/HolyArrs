@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Batez besteko erantzun-denbora egunean",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Azken deiak",
-	"settings.sourceDetail.noRecent": "Ez dago deirik. Probatu Iturriak orritik.",
+	"settings.sourceDetail.noRecent": "Oraindik ez dago deirik. Probatu Iturriak orritik.",
 	"settings.sourceDetail.when": "Noiz",
 	"settings.sourceDetail.what": "Zer",
 	"settings.sourceDetail.result": "Emaitza",

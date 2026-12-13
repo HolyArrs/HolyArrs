@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Günlük ortalama yanıt süresi",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Son çağrılar",
-	"settings.sourceDetail.noRecent": "Çağrı yok. Kaynaklar'dan dene.",
+	"settings.sourceDetail.noRecent": "Henüz çağrı yok. Kaynaklar'dan dene.",
 	"settings.sourceDetail.when": "Zaman",
 	"settings.sourceDetail.what": "Ne",
 	"settings.sourceDetail.result": "Sonuç",

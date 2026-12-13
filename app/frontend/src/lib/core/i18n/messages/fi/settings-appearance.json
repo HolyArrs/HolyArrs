@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Toista trailerit itsestään",
 	"settings.appearance.autoplayHint": "Alkaa äänettömänä, Selaa-sivulla, nimikesivuilla ja kirjaston korteissa. Ei koskaan Lapsille, puhelimissa, Vähennä liikettä -asetuksella tai hitailla yhteyksillä.",
 	"settings.appearance.signinArt": "Näytä kirjastokuvat kirjautumissivulla",
-	"settings.appearance.signinArtHint": "Kuka tahansa näkee ne, ilman ikärajasuodatusta",
+	"settings.appearance.signinArtHint": "Kuka tahansa näkee tämän kuvan. Ikärajat eivät suodata sitä.",
 	"settings.appearance.discreetSignin": "Pelkistetty kirjautuminen",
 	"settings.appearance.discreetSigninHint": "Piilota kirjautumissivun kuvat, logo ja muistetut tilit.",
 	"settings.appearance.discreetSigninSaved": "Kirjautumissivun ulkoasu tallennettu",

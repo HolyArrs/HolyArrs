@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "അവസാനിച്ചത് {when}",
 	"settings.schedules.failedWith": "അവസാന റൺ പരാജയപ്പെട്ടു: {error}",
 	"settings.schedules.failed": "അവസാന റൺ പരാജയപ്പെട്ടു",
-	"settings.schedules.refreshOffNote": "സിനിമ വിവരങ്ങളുടെ സ്വയം അപ്‌ഡേറ്റ് ഓഫാണ്, അതിനാൽ പേരുകളും തീയതികളും ചിത്രങ്ങളും പഴയതാകാം. നടന്നുകൊണ്ടിരിക്കുന്ന അഭ്യർത്ഥന പൂർത്തിയായേക്കാം. കൈകൊണ്ടുള്ള ലൈബ്രറി പുതുക്കൽ ലഭ്യമാണ്.",
+	"settings.schedules.refreshOffNote": "സിനിമ വിവരങ്ങളുടെ സ്വയം അപ്‌ഡേറ്റ് ഓഫാണ്, അതിനാൽ പേരുകളും തീയതികളും ചിത്രങ്ങളും പഴയതാകാം. ഇതിനകം നടക്കുന്ന പുതുക്കൽ പൂർത്തിയായേക്കാം. ലൈബ്രറി ഇപ്പോഴും കൈകൊണ്ട് പുതുക്കാം.",
 	"settings.schedules.rescanOffNote": "കൈകൊണ്ട് മാറ്റിയ ഫയലുകൾ 'ഇപ്പോൾ റൺ ചെയ്യുക'ക്ക് ശേഷം മാത്രം കാണിക്കും",
 	"settings.schedules.howOftenRuns": "{label} എത്ര തവണ റൺ ചെയ്യും",
 	"settings.schedules.every": "ഇടവേള ({unit})",

@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Average na oras ng sagot kada araw",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Mga kamakailang tawag",
-	"settings.sourceDetail.noRecent": "Walang tawag. Subukan ito sa Mga Source.",
+	"settings.sourceDetail.noRecent": "Wala pang tawag. Subukan ito sa Mga Source.",
 	"settings.sourceDetail.when": "Kailan",
 	"settings.sourceDetail.what": "Ano",
 	"settings.sourceDetail.result": "Resulta",

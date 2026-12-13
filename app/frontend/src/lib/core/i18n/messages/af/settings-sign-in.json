@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Bediener wat mense moet deel",
 	"settings.signIn.anyServer": "Enige bediener",
 	"settings.signIn.typeId": "Tik die bediener-ID",
-	"settings.signIn.serverId": "Bediener-id wat mense moet deel (opsioneel)",
+	"settings.signIn.serverId": "Bediener-ID wat mense moet deel (opsioneel)",
 	"settings.signIn.serverIdHint": "Net mense met wie dit gedeel word, kan aansluit",
 	"settings.signIn.serverAddress": "{app}-bedieneradres",
 	"settings.signIn.test": "Toets",

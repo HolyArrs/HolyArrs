@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Mulai ulang HolyArrs",
 	"settings.danger.safe": "Mulai ulang dalam mode aman",
 	"settings.danger.shutdown": "Matikan",
-	"settings.danger.safeNote": "Berjalan sekali hanya dengan masuk, Pengaturan, dan Pustaka. Pakai ini saat sebuah Bagian menghalangi startup."
+	"settings.danger.safeNote": "Berjalan sekali hanya dengan masuk, Pengaturan, dan Pustaka. Pakai ini saat sebuah fitur menghalangi HolyArrs untuk mulai."
 }

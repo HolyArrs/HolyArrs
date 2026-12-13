@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "إزالة",
 	"settings.alerts.packs": "حزم المواسم",
 	"settings.alerts.packsNote": "عندما يجلب تنزيل واحد عدة حلقات",
-	"settings.alerts.packLegend": "تنبيهات الحزمة",
+	"settings.alerts.packLegend": "تنبيهات حزمة الموسم",
 	"settings.alerts.onePack": "تنبيه واحد للحزمة",
 	"settings.alerts.onePackHint": "يسرد كل حلقة جلبها، واحدة في كل سطر.",
 	"settings.alerts.stillNeeds": "لا يزال يحتاج {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "الصق رمز البوت",
 	"settings.alerts.pasteApp": "الصق رمز التطبيق",
 	"settings.alerts.finishTitle": "أكمل تنبيهاتك",
-	"settings.alerts.finishLead": "وصلت هذه التنبيهات متوقفة. اكتب ما يحتاجه كل منها، وأرسل اختبارًا، ثم شغّله.",
+	"settings.alerts.finishLead": "استُوردت هذه التنبيهات متوقفة. اكتب ما يحتاجه كل منها، وأرسل اختبارًا، ثم شغّله.",
 	"settings.alerts.turnOn": "تشغيل",
 	"settings.alerts.turnedOn": "{name} يعمل",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "خوادم البريد التي يستخدمها HolyArrs لإرسال التنبيهات عبر البريد الإلكتروني.",
 	"settings.alerts.everyPlace": "For every place"
 }

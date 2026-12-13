@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs রিস্টার্ট করুন",
 	"settings.danger.safe": "সেফ মোডে রিস্টার্ট করুন",
 	"settings.danger.shutdown": "বন্ধ করুন",
-	"settings.danger.safeNote": "শুধু সাইন ইন, সেটিংস ও লাইব্রেরি নিয়ে একবার চালু হয়। কোনো অংশ চালু হতে বাধা দিলে এটি ব্যবহার করুন।"
+	"settings.danger.safeNote": "শুধু সাইন ইন, সেটিংস ও লাইব্রেরি নিয়ে একবার চালু হয়। কোনো ফিচার HolyArrs চালু হতে বাধা দিলে এটি ব্যবহার করুন।"
 }

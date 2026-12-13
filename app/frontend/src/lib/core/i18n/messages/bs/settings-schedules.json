@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Završeno {when}",
 	"settings.schedules.failedWith": "Zadnje pokretanje nije uspjelo: {error}",
 	"settings.schedules.failed": "Zadnje pokretanje nije uspjelo",
-	"settings.schedules.refreshOffNote": "Automatsko ažuriranje podataka o filmovima je isključeno pa nazivi, datumi i slike mogu zastarjeti. Zahtjev koji je već u toku može završiti. Ručno osvježavanje biblioteke je i dalje dostupno.",
+	"settings.schedules.refreshOffNote": "Automatsko ažuriranje podataka o filmovima je isključeno pa nazivi, datumi i slike mogu zastarjeti. Osvježavanje koje je već u toku može završiti. Biblioteku i dalje možeš osvježiti ručno.",
 	"settings.schedules.rescanOffNote": "Ručno promijenjene datoteke pojavljuju se tek nakon Pokreni sada",
 	"settings.schedules.howOftenRuns": "Koliko često se pokreće {label}",
 	"settings.schedules.every": "Svakih ({unit})",

@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "දිනකට සාමාන්‍ය ප්‍රතිචාර කාලය",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "මෑත ඇමතුම්",
-	"settings.sourceDetail.noRecent": "ඇමතුම් නැත. Sources වෙතින් එය පරීක්ෂා කරන්න.",
+	"settings.sourceDetail.noRecent": "තවම ඇමතුම් නැත. Sources වෙතින් එය පරීක්ෂා කරන්න.",
 	"settings.sourceDetail.when": "කවදා",
 	"settings.sourceDetail.what": "කුමක්",
 	"settings.sourceDetail.result": "ප්‍රතිඵලය",

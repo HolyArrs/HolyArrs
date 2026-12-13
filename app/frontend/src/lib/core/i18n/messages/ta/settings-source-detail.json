@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "நாளுக்கான சராசரிப் பதில் நேரம்",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "சமீபத்திய அழைப்புகள்",
-	"settings.sourceDetail.noRecent": "அழைப்புகள் இல்லை. மூலங்கள் பக்கத்திலிருந்து சோதியுங்கள்.",
+	"settings.sourceDetail.noRecent": "இன்னும் அழைப்புகள் இல்லை. மூலங்கள் பக்கத்திலிருந்து சோதியுங்கள்.",
 	"settings.sourceDetail.when": "எப்போது",
 	"settings.sourceDetail.what": "எது",
 	"settings.sourceDetail.result": "முடிவு",

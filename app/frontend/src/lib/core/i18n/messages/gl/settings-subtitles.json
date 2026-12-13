@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "Tradutor gardado",
 	"settings.subtitles.machineMade": "Subtítulos feitos por máquina",
 	"settings.subtitles.machineMadeHint": "Úsanse só cando non existe ningún ficheiro feito por unha persoa. O ficheiro dunha persoa substitúeo máis tarde.",
-	"settings.subtitles.clean": "Limpeza",
+	"settings.subtitles.clean": "Limpar subtítulos",
 	"settings.subtitles.cleanDesc": "Aplícase a cada subtítulo que garda HolyArrs. Cada idioma pode ter os seus propios pasos.",
 	"settings.subtitles.cleanAds": "Quitar liñas de anuncios e créditos",
 	"settings.subtitles.cleanAdsHint": "Liñas como “Subtítulos de”, nomes de sitios e ligazóns ao principio e ao final.",

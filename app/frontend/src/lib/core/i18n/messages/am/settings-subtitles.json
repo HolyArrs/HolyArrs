@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "ተርጓሚ ተቀምጧል",
 	"settings.subtitles.machineMade": "በማሽን የተሰሩ ንዑስ ርዕሶች",
 	"settings.subtitles.machineMadeHint": "በሰው የተሰራ ፋይል ከሌለ ብቻ ይጠቀማል። የሰው ፋይል በኋላ ይተካዋል።",
-	"settings.subtitles.clean": "ማጽዳት",
+	"settings.subtitles.clean": "ንዑስ ርዕሶችን አጽዳ",
 	"settings.subtitles.cleanDesc": "HolyArrs በሚያስቀምጠው እያንዳንዱ ንዑስ ርዕስ ላይ ይሰራል። እያንዳንዱ ቋንቋ የራሱ ደረጃዎች ሊኖሩት ይችላል።",
 	"settings.subtitles.cleanAds": "የማስታወቂያና የምስጋና መስመሮችን አስወግድ",
 	"settings.subtitles.cleanAdsHint": "በመጀመሪያና በመጨረሻ ያሉ እንደ “Subtitles by”፣ የጣቢያ ስሞችና አገናኞች ያሉ መስመሮች።",

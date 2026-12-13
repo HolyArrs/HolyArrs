@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "ពេលឆ្លើយតបជាមធ្យមក្នុងមួយថ្ងៃ",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ការហៅថ្មីៗ",
-	"settings.sourceDetail.noRecent": "គ្មានការហៅ។ សាកល្បងវាពី ប្រភព។",
+	"settings.sourceDetail.noRecent": "មិនទាន់មានការហៅទេ។ សាកល្បងវាពី ប្រភព។",
 	"settings.sourceDetail.when": "ពេល",
 	"settings.sourceDetail.what": "អ្វី",
 	"settings.sourceDetail.result": "លទ្ធផល",

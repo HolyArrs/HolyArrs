@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Hiq",
 	"settings.alerts.packs": "Paketa sezonesh",
 	"settings.alerts.packsNote": "Kur një shkarkim sjell disa episode",
-	"settings.alerts.packLegend": "Njoftime për një paketë",
+	"settings.alerts.packLegend": "Njoftime për një paketë sezoni",
 	"settings.alerts.onePack": "Një Njoftim për paketën",
 	"settings.alerts.onePackHint": "Liston çdo episod që solli, një për rresht.",
 	"settings.alerts.stillNeeds": "Ende i duhet {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Ngjit tokenin e botit",
 	"settings.alerts.pasteApp": "Ngjit tokenin e aplikacionit",
 	"settings.alerts.finishTitle": "Përfundo Njoftimet",
-	"settings.alerts.finishLead": "Këto Njoftime erdhën të fikura. Shkruaj çfarë i duhet secilit, dërgo një provë, pastaj ndize.",
+	"settings.alerts.finishLead": "Këto Njoftime u importuan të fikura. Shkruaj çfarë i duhet secilit, dërgo një provë, pastaj ndize.",
 	"settings.alerts.turnOn": "Ndize",
 	"settings.alerts.turnedOn": "{name} është ndezur",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Serverat e postës që HolyArrs përdor për të dërguar Njoftime me email.",
 	"settings.alerts.everyPlace": "For every place"
 }

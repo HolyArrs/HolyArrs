@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Khởi động lại HolyArrs",
 	"settings.danger.safe": "Khởi động lại ở chế độ an toàn",
 	"settings.danger.shutdown": "Tắt",
-	"settings.danger.safeNote": "Chỉ chạy một lần với đăng nhập, Cài đặt và Thư viện. Dùng khi một Phần chặn việc khởi động."
+	"settings.danger.safeNote": "Chỉ chạy một lần với đăng nhập, Cài đặt và Thư viện. Dùng khi một tính năng khiến HolyArrs không khởi động được."
 }

@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "เฉพาะเจ้าของที่ดาวน์โหลดได้ ลองขอให้เขาดาวน์โหลดให้",
 	"settings.backups.fingerprint": "ลายนิ้วมือของคีย์",
 	"settings.backups.downloadKit": "ดาวน์โหลดชุดคีย์",
-	"settings.backups.restoreKey": "วิธีกู้คืน: เปลี่ยนชื่อเป็น holyarrs.key แล้ววางในโฟลเดอร์ config",
+	"settings.backups.restoreKey": "หากต้องการกู้คืน ให้เปลี่ยนชื่อเป็น holyarrs.key แล้ววางในโฟลเดอร์ config",
 	"settings.backups.offPlan": "ปิด",
 	"settings.backups.offAbout": "ไม่มีการสำรองข้อมูลอัตโนมัติ แม้แต่ก่อนการอัปเดต ส่วนการสำรองที่คุณทำเองยังใช้ได้ตามปกติ",
 	"settings.backups.offKeeps": "ปิด จะเก็บข้อมูลสำรองที่คุณมีอยู่แล้ว"

@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "移除",
 	"settings.alerts.packs": "整季合集",
 	"settings.alerts.packsNote": "當一次下載帶來多集時",
-	"settings.alerts.packLegend": "合集通知",
+	"settings.alerts.packLegend": "整季合集通知",
 	"settings.alerts.onePack": "整個合集一條通知",
 	"settings.alerts.onePackHint": "列出它帶來的每一集，每行一集。",
 	"settings.alerts.stillNeeds": "還需要{what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "貼上機器人權杖",
 	"settings.alerts.pasteApp": "貼上應用程式權杖",
 	"settings.alerts.finishTitle": "完成通知設定",
-	"settings.alerts.finishLead": "這些通知匯入後是關閉的。填好每則所需內容，傳送測試，然後開啟。",
+	"settings.alerts.finishLead": "這些通知匯入時是關閉的。填好每則所需內容，傳送測試，然後開啟。",
 	"settings.alerts.turnOn": "開啟",
 	"settings.alerts.turnedOn": "{name} 已開啟",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs 透過電子郵件傳送通知時使用的郵件伺服器。",
 	"settings.alerts.everyPlace": "For every place"
 }

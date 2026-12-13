@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "अगर बच्चे यह नेटवर्क इस्तेमाल करते हैं तो कोई Kid खाता चुनें। वह व्यक्ति हटने पर सब फिर साइन इन करते हैं।",
 	"settings.signIn.ownerLine": "मालिक · सब कुछ बदल सकता है",
 	"settings.signIn.adminLine": "एडमिन · सेटिंग्स बदल सकता है",
-	"settings.signIn.memberLine": "सदस्य · टाइटल माँग सकता है",
+	"settings.signIn.memberLine": "सदस्य · टाइटल रिक्वेस्ट कर सकता है",
 	"settings.signIn.homeNets": "घर के नेटवर्क",
 	"settings.signIn.homeNetsHint": "हर पंक्ति में एक, जैसे 192.168.1.0/24। 32 तक।",
 	"settings.signIn.linesFixOne": "1 पंक्ति ठीक करनी है",

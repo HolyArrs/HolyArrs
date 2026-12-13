@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Přehrávat upoutávky samy",
 	"settings.appearance.autoplayHint": "Začíná ztlumeně, v Prozkoumat, na stránkách titulů a kartách knihovny. Nikdy pro Děti, na telefonech, při Omezení pohybu ani na pomalém připojení.",
 	"settings.appearance.signinArt": "Zobrazit obrázky z Knihovny na přihlašovací stránce",
-	"settings.appearance.signinArtHint": "Uvidí je kdokoli, bez filtru hodnocení",
+	"settings.appearance.signinArtHint": "Tyto obrázky uvidí kdokoli. Věková hodnocení je nefiltrují.",
 	"settings.appearance.discreetSignin": "Nenápadné přihlášení",
 	"settings.appearance.discreetSigninHint": "Na přihlašovací stránce skryje obrázky, logo a zapamatované účty.",
 	"settings.appearance.discreetSigninSaved": "Vzhled přihlašovací stránky byl uložen",

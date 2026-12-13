@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Стандардните за филмови и ТВ се зачувани",
-	"settings.titleDefaults.title": "Стандардни за филмови и ТВ",
-	"settings.titleDefaults.titleReadOnly": "Стандардни за филмови и ТВ, само за читање",
+	"settings.titleDefaults.saved": "Стандардните за филмови и серии се зачувани",
+	"settings.titleDefaults.title": "Стандардни за филмови и серии",
+	"settings.titleDefaults.titleReadOnly": "Стандардни за филмови и серии, само за читање",
 	"settings.titleDefaults.readOnly": "За менување на овие е потребна дозвола за поставки.",
 	"settings.titleDefaults.movies": "Филмови",
 	"settings.titleDefaults.folder": "Папка на библиотека",

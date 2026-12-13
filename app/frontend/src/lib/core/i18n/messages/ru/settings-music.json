@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Виды альбомов",
 	"settings.music.albumKindsHint": "Остальные показываются, но не загружаются",
 	"settings.music.extraKinds": "Виды дополнений",
-	"settings.music.extraKindsHint": "Альбомы с такими пометками (например, концертные) нужно отметить здесь",
+	"settings.music.extraKindsHint": "Альбом с такой пометкой, например концертный, скачивается, только если она отмечена",
 	"settings.music.pressings": "Учитываемые издания",
 	"settings.music.rule": "Какому изданию следует альбом",
 	"settings.music.ruleHint": "Издание, выбранное вручную на странице альбома, сохраняется.",

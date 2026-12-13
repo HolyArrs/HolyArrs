@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Фильмдер мен ТВ әдепкі мәндері сақталды",
-	"settings.titleDefaults.title": "Фильмдер мен ТВ әдепкі мәндері",
-	"settings.titleDefaults.titleReadOnly": "Фильмдер мен ТВ әдепкі мәндері, тек оқу",
+	"settings.titleDefaults.saved": "Фильмдер мен сериалдардың әдепкі мәндері сақталды",
+	"settings.titleDefaults.title": "Фильмдер мен сериалдардың әдепкі мәндері",
+	"settings.titleDefaults.titleReadOnly": "Фильмдер мен сериалдардың әдепкі мәндері, тек оқу",
 	"settings.titleDefaults.readOnly": "Бұларды өзгерту үшін баптаулар рұқсаты керек.",
 	"settings.titleDefaults.movies": "Фильмдер",
 	"settings.titleDefaults.folder": "Кітапхана қалтасы",

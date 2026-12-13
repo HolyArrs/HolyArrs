@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumu veidi",
 	"settings.music.albumKindsHint": "Pārējie tiek uzskaitīti, bet netiek lejupielādēti",
 	"settings.music.extraKinds": "Papildu veidi",
-	"settings.music.extraKindsHint": "Albumiem ar šiem (piem., Live) tie jāatzīmē",
+	"settings.music.extraKindsHint": "Ar to atzīmēts albums, piem., Live, tiek lejupielādēts tikai tad, ja tas ir atzīmēts",
 	"settings.music.pressings": "Izdevumi, kas skaitās",
 	"settings.music.rule": "Kuram Izdevumam albums seko",
 	"settings.music.ruleHint": "Izdevums, ko izvēlējies ar roku albuma lapā, paliek.",

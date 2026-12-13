@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Аяқталды {when}",
 	"settings.schedules.failedWith": "Соңғы іске қосу сәтсіз: {error}",
 	"settings.schedules.failed": "Соңғы іске қосу сәтсіз",
-	"settings.schedules.refreshOffNote": "Фильм мәліметтерін автоматты жаңарту өшірулі, сондықтан атаулар, күндер және суреттер ескіруі мүмкін. Басталып қойған сұраныс аяқталуы мүмкін. Кітапхананы қолмен жаңарту қолжетімді.",
+	"settings.schedules.refreshOffNote": "Фильм мәліметтерін автоматты жаңарту өшірулі, сондықтан атаулар, күндер және суреттер ескіруі мүмкін. Басталып қойған жаңарту аяқталуы мүмкін. Кітапхананы қолмен жаңарта аласыз.",
 	"settings.schedules.rescanOffNote": "Қолмен өзгертілген файлдар тек «Қазір іске қосу» кейін көрінеді",
 	"settings.schedules.howOftenRuns": "{label} қаншалықты жиі іске қосылады",
 	"settings.schedules.every": "Әр ({unit})",

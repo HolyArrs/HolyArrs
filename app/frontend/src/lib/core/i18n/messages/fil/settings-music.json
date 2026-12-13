@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Mga uri ng Album",
 	"settings.music.albumKindsHint": "Ililista ang iba pero hindi dina-download",
 	"settings.music.extraKinds": "Mga uri ng Extra",
-	"settings.music.extraKindsHint": "Kailangang piliin ito para sa mga album na may ganito (hal. Live)",
+	"settings.music.extraKindsHint": "Ang album na may marka nito, gaya ng Live, ay dina-download lang kung naka-tick ito",
 	"settings.music.pressings": "Mga Pressing na binibilang",
 	"settings.music.rule": "Aling Pressing ang sinusundan ng album",
 	"settings.music.ruleHint": "Mananatili ang Pressing na pinili mo mismo sa pahina ng album.",

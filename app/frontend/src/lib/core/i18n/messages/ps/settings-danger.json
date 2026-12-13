@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs بیا پیل کړئ",
 	"settings.danger.safe": "په خوندي حالت کې بیا پیل",
 	"settings.danger.shutdown": "بندول",
-	"settings.danger.safeNote": "یو ځل یوازې د ننوتو، تنظیماتو او کتابتون سره پیلېږي. کله چې یوه برخه پیل بندوي، دا وکاروئ."
+	"settings.danger.safeNote": "یو ځل یوازې د ننوتو، تنظیماتو او کتابتون سره پیلېږي. کله چې یوه ځانګړتیا HolyArrs له پیلېدو منع کړي، دا وکاروئ."
 }

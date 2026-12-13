@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Valitse Lapsi-tili, jos lapset käyttävät tätä verkkoa. Jos kyseinen henkilö poistetaan, kaikki kirjautuvat taas.",
 	"settings.signIn.ownerLine": "Omistaja · voi muuttaa kaiken",
 	"settings.signIn.adminLine": "Ylläpitäjä · voi muuttaa asetuksia",
-	"settings.signIn.memberLine": "Jäsen · voi pyytää nimekkeitä",
+	"settings.signIn.memberLine": "Jäsen · voi pyytää nimikkeitä",
 	"settings.signIn.homeNets": "Kotiverkot",
 	"settings.signIn.homeNetsHint": "Yksi per rivi, esimerkiksi 192.168.1.0/24. Enintään 32.",
 	"settings.signIn.linesFixOne": "1 rivi vaatii korjausta",

@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} library",
 	"settings.mediaServers.libraryOther": "{n} library",
 	"settings.mediaServers.confirmRemove": "Alisin ang {name}? Titigil na itong makatanggap ng mga update.",
-	"settings.mediaServers.couldntRemove": "Hindi naalis ang Media server",
+	"settings.mediaServers.couldntRemove": "Hindi naalis ang media server",
 	"settings.mediaServers.imports": "mga import",
 	"settings.mediaServers.renames": "mga rename",
 	"settings.mediaServers.deletes": "mga delete",

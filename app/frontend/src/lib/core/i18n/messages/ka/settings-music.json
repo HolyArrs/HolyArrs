@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "ალბომის ტიპები",
 	"settings.music.albumKindsHint": "დანარჩენები ჩანს, მაგრამ არ ჩამოიტვირთება",
 	"settings.music.extraKinds": "დამატებითი ტიპები",
-	"settings.music.extraKindsHint": "ამათი მქონე ალბომებს (მაგ. Live) მათი მონიშვნა სჭირდება",
+	"settings.music.extraKindsHint": "ამით მონიშნული ალბომი, მაგ. Live, მხოლოდ მაშინ ჩამოიტვირთება, თუ ის მონიშნულია",
 	"settings.music.pressings": "ჩასათვლელი გამოცემები",
 	"settings.music.rule": "რომელ გამოცემას მიჰყვება ალბომი",
 	"settings.music.ruleHint": "ალბომის გვერდზე ხელით არჩეული გამოცემა რჩება.",

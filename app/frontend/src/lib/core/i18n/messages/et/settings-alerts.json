@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Eemalda",
 	"settings.alerts.packs": "Hooaja pakid",
 	"settings.alerts.packsNote": "Kui üks allalaadimine toob mitu episoodi",
-	"settings.alerts.packLegend": "Paki teavitused",
+	"settings.alerts.packLegend": "Hooajapaki teavitused",
 	"settings.alerts.onePack": "Üks teavitus paki kohta",
 	"settings.alerts.onePackHint": "Loetleb iga toodud episoodi, ühe rea kohta ühe.",
 	"settings.alerts.stillNeeds": "Vajab veel: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Kleebi boti tunnus",
 	"settings.alerts.pasteApp": "Kleebi rakenduse tunnus",
 	"settings.alerts.finishTitle": "Lõpeta oma teavitused",
-	"settings.alerts.finishLead": "Need teavitused tulid üle väljalülitatult. Sisesta, mida igaüks vajab, saada test ja lülita see sisse.",
+	"settings.alerts.finishLead": "Need teavitused imporditi väljalülitatuna. Sisesta, mida igaüks vajab, saada test ja lülita see sisse.",
 	"settings.alerts.turnOn": "Lülita sisse",
 	"settings.alerts.turnedOn": "{name} on sees",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Meiliserverid, mille kaudu HolyArrs teavitusi e-postiga saadab.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Պատասխանի միջին ժամանակը ըստ օրերի",
 	"settings.sourceDetail.timeTitle": "{day}՝ {avg}",
 	"settings.sourceDetail.recent": "Վերջին կանչերը",
-	"settings.sourceDetail.noRecent": "Կանչեր չկան։ Ստուգեք այն Աղբյուրներից։",
+	"settings.sourceDetail.noRecent": "Դեռ կանչեր չկան։ Ստուգեք այն Աղբյուրներից։",
 	"settings.sourceDetail.when": "Երբ",
 	"settings.sourceDetail.what": "Ինչ",
 	"settings.sourceDetail.result": "Արդյունք",

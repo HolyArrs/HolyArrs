@@ -12,7 +12,7 @@
 "settings.music.albumKinds": "Druhy albumov",
 "settings.music.albumKindsHint": "Ostatné sa zobrazia, ale nesťahujú",
 "settings.music.extraKinds": "Druhy bonusov",
-"settings.music.extraKindsHint": "Albumy s týmito vlastnosťami (napr. Live) ich potrebujú označené",
+"settings.music.extraKindsHint": "Album označený jednou z nich, napr. Live, sa stiahne len vtedy, keď je zaškrtnutá",
 "settings.music.pressings": "Edície, ktoré sa počítajú",
 "settings.music.rule": "Ktorú Edíciu album sleduje",
 "settings.music.ruleHint": "Edícia vybraná ručne na stránke albumu zostane.",

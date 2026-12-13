@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Eltávolítás",
 	"settings.alerts.packs": "Évadcsomagok",
 	"settings.alerts.packsNote": "Ha egy letöltés több epizódot hoz",
-	"settings.alerts.packLegend": "Értesítések egy csomaghoz",
+	"settings.alerts.packLegend": "Értesítések egy évadcsomaghoz",
 	"settings.alerts.onePack": "Egy értesítés a csomagról",
 	"settings.alerts.onePackHint": "Felsorol minden epizódot, amit hozott, soronként egyet.",
 	"settings.alerts.stillNeeds": "Még kell: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Illeszd be a bot-tokent",
 	"settings.alerts.pasteApp": "Illeszd be az alkalmazás-tokent",
 	"settings.alerts.finishTitle": "Fejezd be az értesítéseidet",
-	"settings.alerts.finishLead": "Ezek az értesítések kikapcsolva érkeztek. Írd be, ami mindegyiknek kell, küldj tesztet, aztán kapcsold be.",
+	"settings.alerts.finishLead": "Ezek az értesítések kikapcsolva lettek importálva. Írd be, ami mindegyiknek kell, küldj tesztet, aztán kapcsold be.",
 	"settings.alerts.turnOn": "Bekapcsolás",
 	"settings.alerts.turnedOn": "{name} be van kapcsolva",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "A levelezőszerverek, amelyekkel a HolyArrs e-mailben küldi az értesítéseket.",
 	"settings.alerts.everyPlace": "For every place"
 }

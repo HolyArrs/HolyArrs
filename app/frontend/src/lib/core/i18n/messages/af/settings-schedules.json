@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Geëindig {when}",
 	"settings.schedules.failedWith": "Laaste lopie het misluk: {error}",
 	"settings.schedules.failed": "Laaste lopie het misluk",
-	"settings.schedules.refreshOffNote": "Outomatiese fliekbesonderhede-bywerkings is af, dus kan name, datums en kunswerk verouderd raak. ’n Versoek wat reeds aan die gang is, kan klaarmaak. Handmatige Biblioteek-verfrissing bly beskikbaar.",
+	"settings.schedules.refreshOffNote": "Outomatiese fliekbesonderhede-bywerkings is af, dus kan name, datums en kunswerk verouderd raak. ’n Verfrissing wat reeds loop, kan klaarmaak. Jy kan die Biblioteek steeds self verfris.",
 	"settings.schedules.rescanOffNote": "Lêers wat met die hand verander is, verskyn net na Laat nou loop",
 	"settings.schedules.howOftenRuns": "Hoe gereeld {label} loop",
 	"settings.schedules.every": "Elke ({unit})",

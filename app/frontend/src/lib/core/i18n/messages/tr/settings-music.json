@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albüm türleri",
 	"settings.music.albumKindsHint": "Diğerleri listelenir ama indirilmez",
 	"settings.music.extraKinds": "Ek türler",
-	"settings.music.extraKindsHint": "Bunları içeren albümler (örn. Canlı) için işaretli olmaları gerekir",
+	"settings.music.extraKindsHint": "Bunlardan biriyle işaretli bir albüm, örneğin Canlı, yalnızca işaretliyse indirilir",
 	"settings.music.pressings": "Sayılan baskılar",
 	"settings.music.rule": "Albümün izlediği baskı",
 	"settings.music.ruleHint": "Albüm sayfasında elle seçilen baskı kalır.",

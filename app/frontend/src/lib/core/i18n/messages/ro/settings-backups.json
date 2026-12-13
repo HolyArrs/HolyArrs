@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Nu s-a putut salva",
 	"settings.backups.made": "Copia de siguranță a fost făcută",
 	"settings.backups.makeFailed": "Nu s-a putut face copia de siguranță",
-	"settings.backups.confirmRemove": "Elimini {name}? Nu se poate anula.",
+	"settings.backups.confirmRemove": "Ștergi {name}? Nu se poate anula.",
 	"settings.backups.deleted": "Copia de siguranță a fost ștearsă",
 	"settings.backups.deleteFailed": "Nu s-a putut șterge copia de siguranță",
 	"settings.backups.confirmRestore": "Restaurezi {name}? HolyArrs repornește. Modificările de atunci se pierd.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Doar proprietarul îl poate descărca; roagă-l să o facă.",
 	"settings.backups.fingerprint": "Amprenta cheii",
 	"settings.backups.downloadKit": "Descarcă setul de chei",
-	"settings.backups.restoreKey": "Pentru restaurare: redenumește în holyarrs.key și pune-l în dosarul config",
+	"settings.backups.restoreKey": "Pentru restaurare, redenumește-l în holyarrs.key și pune-l în dosarul config",
 	"settings.backups.offPlan": "Oprit",
 	"settings.backups.offAbout": "Fără copii de siguranță automate, nici măcar înaintea unei actualizări. Copiile făcute de tine funcționează în continuare.",
 	"settings.backups.offKeeps": "Oprit păstrează copiile de siguranță pe care le ai deja."

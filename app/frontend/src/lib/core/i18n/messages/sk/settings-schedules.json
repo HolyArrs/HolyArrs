@@ -25,7 +25,7 @@
 "settings.schedules.ended": "Skončilo {when}",
 "settings.schedules.failedWith": "Posledný beh zlyhal: {error}",
 "settings.schedules.failed": "Posledný beh zlyhal",
-"settings.schedules.refreshOffNote": "Automatické aktualizácie podrobností filmov sú vypnuté, takže názvy, dátumy a obrázky môžu zastarať. Už prebiehajúca požiadavka sa môže dokončiť. Ručné obnovenie Knižnice zostáva dostupné.",
+"settings.schedules.refreshOffNote": "Automatické aktualizácie podrobností filmov sú vypnuté, takže názvy, dátumy a obrázky môžu zastarať. Už prebiehajúce obnovenie sa môže dokončiť. Knižnicu môžete stále obnoviť ručne.",
 "settings.schedules.rescanOffNote": "Súbory zmenené ručne sa zobrazia až po Spustiť teraz",
 "settings.schedules.howOftenRuns": "Ako často beží {label}",
 "settings.schedules.every": "Každých ({unit})",

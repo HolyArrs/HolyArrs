@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Ta bort",
 	"settings.alerts.packs": "Säsongspaket",
 	"settings.alerts.packsNote": "När en nedladdning ger flera avsnitt",
-	"settings.alerts.packLegend": "Aviseringar för ett paket",
+	"settings.alerts.packLegend": "Aviseringar för ett säsongspaket",
 	"settings.alerts.onePack": "En avisering för paketet",
 	"settings.alerts.onePackHint": "Listar varje avsnitt den gav, ett per rad.",
 	"settings.alerts.stillNeeds": "Behöver fortfarande {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Klistra in bot-token",
 	"settings.alerts.pasteApp": "Klistra in app-token",
 	"settings.alerts.finishTitle": "Gör klart dina aviseringar",
-	"settings.alerts.finishLead": "De här aviseringarna kom över avstängda. Skriv in det varje behöver, skicka ett test och slå sedan på den.",
+	"settings.alerts.finishLead": "De här aviseringarna importerades avstängda. Skriv in det varje behöver, skicka ett test och slå sedan på den.",
 	"settings.alerts.turnOn": "Slå på",
 	"settings.alerts.turnedOn": "{name} är på",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "E-postservrarna som HolyArrs använder för att skicka aviseringar via e-post.",
 	"settings.alerts.everyPlace": "For every place"
 }

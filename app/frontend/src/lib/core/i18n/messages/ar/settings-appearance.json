@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "شغّل الإعلانات التشويقية تلقائيًا",
 	"settings.appearance.autoplayHint": "يبدأ بدون صوت، في الاستكشاف وصفحات العناوين وبطاقات المكتبة. لا يعمل للأطفال أو على الهواتف أو مع تقليل الحركة أو الاتصال البطيء.",
 	"settings.appearance.signinArt": "اعرض صور المكتبة في صفحة تسجيل الدخول",
-	"settings.appearance.signinArtHint": "يستطيع أي شخص رؤيتها، دون مرشّح للتصنيف العمري",
+	"settings.appearance.signinArtHint": "يستطيع أي شخص رؤية هذه الصور. التصنيفات العمرية لا ترشّحها.",
 	"settings.appearance.discreetSignin": "تسجيل دخول بسيط",
 	"settings.appearance.discreetSigninHint": "إخفاء الصور والشعار والحسابات المحفوظة من صفحة تسجيل الدخول.",
 	"settings.appearance.discreetSigninSaved": "تم حفظ مظهر صفحة تسجيل الدخول",

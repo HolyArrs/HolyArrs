@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} tugadi",
 	"settings.schedules.failedWith": "Oxirgi ishga tushish muvaffaqiyatsiz: {error}",
 	"settings.schedules.failed": "Oxirgi ishga tushish muvaffaqiyatsiz",
-	"settings.schedules.refreshOffNote": "Film tafsilotlarini avtomatik yangilash o‘chiq, shuning uchun nomlar, sanalar va rasmlar eskirishi mumkin. Boshlangan so‘rov tugashi mumkin. Kutubxonani qo‘lda yangilash mavjud.",
+	"settings.schedules.refreshOffNote": "Film tafsilotlarini avtomatik yangilash o‘chiq, shuning uchun nomlar, sanalar va rasmlar eskirishi mumkin. Boshlangan yangilash tugashi mumkin. Kutubxonani baribir qo‘lda yangilash mumkin.",
 	"settings.schedules.rescanOffNote": "Qo‘lda o‘zgartirilgan fayllar faqat Hozir ishga tushirishdan keyin ko‘rinadi",
 	"settings.schedules.howOftenRuns": "{label} qanchalik tez-tez ishlaydi",
 	"settings.schedules.every": "Har ({unit})",

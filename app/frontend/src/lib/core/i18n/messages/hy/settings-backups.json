@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Չհաջողվեց պահպանել",
 	"settings.backups.made": "Պահուստը ստեղծվեց",
 	"settings.backups.makeFailed": "Չհաջողվեց ստեղծել պահուստ",
-	"settings.backups.confirmRemove": "Հեռացնե՞լ {name}-ը։ Սա հնարավոր չէ հետարկել։",
+	"settings.backups.confirmRemove": "Ջնջե՞լ {name}-ը։ Սա հնարավոր չէ հետարկել։",
 	"settings.backups.deleted": "Պահուստը ջնջվեց",
 	"settings.backups.deleteFailed": "Չհաջողվեց ջնջել պահուստը",
 	"settings.backups.confirmRestore": "Վերականգնե՞լ {name}-ը։ HolyArrs-ը կվերագործարկվի։ Այդ պահից հետո արված փոփոխությունները կկորչեն։",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Միայն տերը կարող է ներբեռնել այն․ խնդրեք նրան։",
 	"settings.backups.fingerprint": "Բանալու մատնահետք",
 	"settings.backups.downloadKit": "Ներբեռնել բանալու հավաքածուն",
-	"settings.backups.restoreKey": "Վերականգնելու համար՝ վերանվանեք holyarrs.key և դրեք config թղթապանակում"
+	"settings.backups.restoreKey": "Վերականգնելու համար վերանվանեք այն holyarrs.key և դրեք config թղթապանակում"
 }

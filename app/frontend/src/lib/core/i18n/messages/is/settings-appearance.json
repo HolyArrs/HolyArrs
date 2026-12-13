@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Spila stiklur sjálfkrafa",
 	"settings.appearance.autoplayHint": "Byrjar án hljóðs, í Kanna, á titilsíðum og safnspjöldum. Aldrei fyrir börn, í símum, Draga úr hreyfingu eða hæg tengingu.",
 	"settings.appearance.signinArt": "Sýna myndir úr safninu á innskráningarsíðunni",
-	"settings.appearance.signinArtHint": "Allir geta séð þær, án aldurssíu",
+	"settings.appearance.signinArtHint": "Allir geta séð þessa mynd. Aldurstakmörk sía hana ekki.",
 	"settings.appearance.discreetSignin": "Einföld innskráning",
 	"settings.appearance.discreetSigninHint": "Fela myndir, merkið og vistaða reikninga á innskráningarsíðunni.",
 	"settings.appearance.discreetSigninSaved": "Útlit innskráningarsíðunnar var vistað",

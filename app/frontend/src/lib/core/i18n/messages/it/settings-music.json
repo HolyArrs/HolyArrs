@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Tipi di album",
 	"settings.music.albumKindsHint": "Gli altri sono elencati ma non scaricati",
 	"settings.music.extraKinds": "Tipi extra",
-	"settings.music.extraKindsHint": "Gli album di questi tipi (es. Dal vivo) richiedono che siano spuntati",
+	"settings.music.extraKindsHint": "Un album marcato con uno di questi, come Live, si scarica solo se è spuntato",
 	"settings.music.pressings": "Edizioni che contano",
 	"settings.music.rule": "Quale edizione segue un album",
 	"settings.music.ruleHint": "Un'edizione scelta a mano nella pagina dell'album resta.",

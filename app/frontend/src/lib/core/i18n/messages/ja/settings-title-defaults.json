@@ -1,7 +1,7 @@
 {
-"settings.titleDefaults.saved": "映画と TV の初期設定を保存しました",
-"settings.titleDefaults.title": "映画と TV の初期設定",
-"settings.titleDefaults.titleReadOnly": "映画と TV の初期設定(閲覧のみ)",
+"settings.titleDefaults.saved": "映画と番組の初期設定を保存しました",
+"settings.titleDefaults.title": "映画と番組の初期設定",
+"settings.titleDefaults.titleReadOnly": "映画と番組の初期設定(閲覧のみ)",
 "settings.titleDefaults.readOnly": "変更するには、設定の権限が必要です。",
 "settings.titleDefaults.movies": "映画",
 "settings.titleDefaults.folder": "ライブラリフォルダー",

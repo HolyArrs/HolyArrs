@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Odaberite račun Dijete ako djeca koriste ovu mrežu. Ako se ta osoba ukloni, svi se ponovno prijavljuju.",
 	"settings.signIn.ownerLine": "Vlasnik · može mijenjati sve",
 	"settings.signIn.adminLine": "Administrator · može mijenjati postavke",
-	"settings.signIn.memberLine": "Član · može tražiti naslove",
+	"settings.signIn.memberLine": "Član · može zatražiti naslove",
 	"settings.signIn.homeNets": "Kućne mreže",
 	"settings.signIn.homeNetsHint": "Po jedna u retku, poput 192.168.1.0/24. Do 32.",
 	"settings.signIn.linesFixOne": "1 redak treba popraviti",

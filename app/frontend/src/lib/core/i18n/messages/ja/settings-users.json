@@ -50,7 +50,7 @@
 	"settings.users.someone": "誰か",
 	"settings.users.ended": "終了",
 	"settings.users.openUntil": "{date} まで有効",
-	"settings.users.title": "ユーザーと役割",
+	"settings.users.title": "ユーザー",
 	"settings.users.invite": "ユーザーを招待",
 	"settings.users.inviteLink": "招待リンク。",
 	"settings.users.worksOnce": "1 回だけ使えます。今すぐコピーしてください。",

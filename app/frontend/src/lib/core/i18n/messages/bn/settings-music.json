@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "অ্যালবামের ধরন",
 	"settings.music.albumKindsHint": "বাকিগুলো তালিকায় থাকে কিন্তু ডাউনলোড হয় না",
 	"settings.music.extraKinds": "এক্সট্রার ধরন",
-	"settings.music.extraKindsHint": "এসব ধরনের (যেমন লাইভ) অ্যালবামের জন্য এগুলো টিক দেওয়া থাকতে হবে",
+	"settings.music.extraKindsHint": "এর কোনোটি দিয়ে চিহ্নিত অ্যালবাম, যেমন লাইভ, টিক দেওয়া থাকলেই শুধু ডাউনলোড হয়",
 	"settings.music.pressings": "গণ্য হওয়া প্রেসিং",
 	"settings.music.rule": "একটি অ্যালবাম কোন প্রেসিং অনুসরণ করে",
 	"settings.music.ruleHint": "অ্যালবাম পেজে হাতে বেছে নেওয়া প্রেসিং থেকে যায়।",

@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "ลบ",
 	"settings.alerts.packs": "แพ็กซีซัน",
 	"settings.alerts.packsNote": "เมื่อการดาวน์โหลดหนึ่งครั้งได้มาหลายตอน",
-	"settings.alerts.packLegend": "การแจ้งเตือนสำหรับแพ็ก",
+	"settings.alerts.packLegend": "การแจ้งเตือนสำหรับแพ็กซีซัน",
 	"settings.alerts.onePack": "หนึ่งการแจ้งเตือนสำหรับทั้งแพ็ก",
 	"settings.alerts.onePackHint": "แสดงทุกตอนที่ได้มา บรรทัดละตอน",
 	"settings.alerts.stillNeeds": "ยังต้องใช้ {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "วางโทเคนบอต",
 	"settings.alerts.pasteApp": "วางโทเคนแอป",
 	"settings.alerts.finishTitle": "ตั้งค่าการแจ้งเตือนให้เสร็จ",
-	"settings.alerts.finishLead": "การแจ้งเตือนเหล่านี้ย้ายมาแบบปิดอยู่ พิมพ์สิ่งที่แต่ละอันต้องใช้ ส่งข้อความทดสอบ แล้วเปิดใช้งาน",
+	"settings.alerts.finishLead": "การแจ้งเตือนเหล่านี้ถูกนำเข้าแบบปิดอยู่ พิมพ์สิ่งที่แต่ละอันต้องใช้ ส่งข้อความทดสอบ แล้วเปิดใช้งาน",
 	"settings.alerts.turnOn": "เปิด",
 	"settings.alerts.turnedOn": "{name} เปิดอยู่",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "เซิร์ฟเวอร์อีเมลที่ HolyArrs ใช้ส่งการแจ้งเตือนทางอีเมล",
 	"settings.alerts.everyPlace": "For every place"
 }

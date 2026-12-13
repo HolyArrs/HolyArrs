@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Verwijderen",
 	"settings.alerts.packs": "Seizoenspakketten",
 	"settings.alerts.packsNote": "Als één download meerdere afleveringen oplevert",
-	"settings.alerts.packLegend": "Meldingen voor een pakket",
+	"settings.alerts.packLegend": "Meldingen voor een seizoenspakket",
 	"settings.alerts.onePack": "Eén melding voor het pakket",
 	"settings.alerts.onePackHint": "Somt elke aflevering op die het meebracht, één per regel.",
 	"settings.alerts.stillNeeds": "Mist nog {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Plak het bot-token",
 	"settings.alerts.pasteApp": "Plak het app-token",
 	"settings.alerts.finishTitle": "Maak je meldingen af",
-	"settings.alerts.finishLead": "Deze meldingen kwamen uitgeschakeld over. Typ wat elke melding nodig heeft, stuur een test en zet hem dan aan.",
+	"settings.alerts.finishLead": "Deze meldingen zijn uitgeschakeld geïmporteerd. Typ wat elke melding nodig heeft, stuur een test en zet hem dan aan.",
 	"settings.alerts.turnOn": "Aanzetten",
 	"settings.alerts.turnedOn": "{name} staat aan",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "De mailservers die HolyArrs gebruikt om meldingen per e-mail te sturen.",
 	"settings.alerts.everyPlace": "For every place"
 }

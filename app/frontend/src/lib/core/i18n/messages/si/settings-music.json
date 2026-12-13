@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "ඇල්බම වර්ග",
 	"settings.music.albumKindsHint": "අනෙක්වා ලැයිස්තුගත වේ නමුත් බාගත නොවේ",
 	"settings.music.extraKinds": "අමතර වර්ග",
-	"settings.music.extraKindsHint": "මේවා ඇති ඇල්බම (උදා. Live) සඳහා ඒවා තෝරා තිබිය යුතුය",
+	"settings.music.extraKindsHint": "මේවායින් එකකින් සලකුණු කළ ඇල්බමයක්, උදා. Live, බාගත වන්නේ එය තෝරා ඇත්නම් පමණි",
 	"settings.music.pressings": "ගණන් ගන්නා Pressings",
 	"settings.music.rule": "ඇල්බමයක් අනුගමනය කරන Pressing එක",
 	"settings.music.ruleHint": "ඇල්බම පිටුවේ අතින් තේරූ Pressing එකක් රැඳේ.",

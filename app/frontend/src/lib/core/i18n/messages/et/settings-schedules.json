@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Lõppes {when}",
 	"settings.schedules.failedWith": "Viimane käivitus ebaõnnestus: {error}",
 	"settings.schedules.failed": "Viimane käivitus ebaõnnestus",
-	"settings.schedules.refreshOffNote": "Filmiandmete automaatne uuendamine on väljas, seega võivad nimed, kuupäevad ja kaanepildid vananeda. Juba pooleli olev taotlus võib lõpule jõuda. Meediakogu käsitsi värskendamine jääb kättesaadavaks.",
+	"settings.schedules.refreshOffNote": "Filmiandmete automaatne uuendamine on väljas, seega võivad nimed, kuupäevad ja kaanepildid vananeda. Juba käimasolev värskendus võib lõpule jõuda. Meediakogu saad endiselt käsitsi värskendada.",
 	"settings.schedules.rescanOffNote": "Käsitsi muudetud failid ilmuvad alles pärast valikut Käivita nüüd",
 	"settings.schedules.howOftenRuns": "Kui tihti {label} käivitub",
 	"settings.schedules.every": "Iga ({unit})",

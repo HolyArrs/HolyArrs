@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "روزانہ اوسط جواب کا وقت",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "حالیہ کالز",
-	"settings.sourceDetail.noRecent": "کوئی کال نہیں۔ اسے Sources سے جانچیں۔",
+	"settings.sourceDetail.noRecent": "ابھی کوئی کال نہیں۔ اسے Sources سے جانچیں۔",
 	"settings.sourceDetail.when": "کب",
 	"settings.sourceDetail.what": "کیا",
 	"settings.sourceDetail.result": "نتیجہ",

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "结束于 {when}",
 	"settings.schedules.failedWith": "上次运行失败：{error}",
 	"settings.schedules.failed": "上次运行失败",
-	"settings.schedules.refreshOffNote": "电影详情的自动更新已关闭，名称、日期和海报可能会过时。已发出的请求可能仍会完成。仍可手动刷新媒体库。",
+	"settings.schedules.refreshOffNote": "电影详情的自动更新已关闭，名称、日期和海报可能会过时。正在进行的刷新可能仍会完成。你仍可手动刷新媒体库。",
 	"settings.schedules.rescanOffNote": "手动改动的文件只有在“立即运行”后才会出现",
 	"settings.schedules.howOftenRuns": "{label} 的运行频率",
 	"settings.schedules.every": "每隔（{unit}）",

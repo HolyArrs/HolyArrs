@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "לא ניתן לשמור",
 	"settings.backups.made": "הגיבוי נוצר",
 	"settings.backups.makeFailed": "לא ניתן ליצור גיבוי",
-	"settings.backups.confirmRemove": "להסיר את {name}? אי אפשר לבטל.",
+	"settings.backups.confirmRemove": "למחוק את {name}? אי אפשר לבטל.",
 	"settings.backups.deleted": "הגיבוי נמחק",
 	"settings.backups.deleteFailed": "לא ניתן למחוק את הגיבוי",
 	"settings.backups.confirmRestore": "לשחזר את {name}? HolyArrs יופעל מחדש. שינויים שנעשו מאז יאבדו.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "רק הבעלים יכול להוריד אותה; בקש ממנו.",
 	"settings.backups.fingerprint": "טביעת אצבע של המפתח",
 	"settings.backups.downloadKit": "הורדת ערכת המפתח",
-	"settings.backups.restoreKey": "לשחזור: שנה את השם ל־holyarrs.key והנח בתיקיית config",
+	"settings.backups.restoreKey": "לשחזור, שנה את שמו ל־holyarrs.key והנח אותו בתיקיית config",
 	"settings.backups.offPlan": "כבוי",
 	"settings.backups.offAbout": "אין גיבויים אוטומטיים, גם לא לפני עדכון. גיבויים שאתם יוצרים בעצמכם עדיין עובדים.",
 	"settings.backups.offKeeps": "\"כבוי\" שומר את הגיבויים שכבר יש לכם."

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "આલ્બમ પ્રકારો",
 	"settings.music.albumKindsHint": "બાકીના યાદીમાં દેખાય છે પણ ડાઉનલોડ થતા નથી",
 	"settings.music.extraKinds": "વધારાના પ્રકારો",
-	"settings.music.extraKindsHint": "આ ધરાવતા આલ્બમ (જેમ કે Live) માટે તે પસંદ કરેલા હોવા જોઈએ",
+	"settings.music.extraKindsHint": "આમાંથી કોઈથી ચિહ્નિત આલ્બમ, જેમ કે Live, ફક્ત તે ટિક કરેલું હોય તો જ ડાઉનલોડ થાય છે",
 	"settings.music.pressings": "ગણાતા પ્રેસિંગ",
 	"settings.music.rule": "આલ્બમ કયું પ્રેસિંગ અનુસરે છે",
 	"settings.music.ruleHint": "આલ્બમ પેજ પર હાથથી પસંદ કરેલું પ્રેસિંગ રહે છે.",

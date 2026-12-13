@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Kon nie stoor nie",
 	"settings.backups.made": "Rugsteun gemaak",
 	"settings.backups.makeFailed": "Kon nie rugsteun maak nie",
-	"settings.backups.confirmRemove": "Verwyder {name}? Dit kan nie ontdoen word nie.",
+	"settings.backups.confirmRemove": "Skrap {name}? Dit kan nie ontdoen word nie.",
 	"settings.backups.deleted": "Rugsteun uitgevee",
 	"settings.backups.deleteFailed": "Kon nie rugsteun uitvee nie",
 	"settings.backups.confirmRestore": "Herstel {name}? HolyArrs herbegin. Veranderinge sedertdien gaan verlore.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Net die eienaar kan dit aflaai; vra hulle.",
 	"settings.backups.fingerprint": "Sleutelvingerafdruk",
 	"settings.backups.downloadKit": "Laai sleutelstel af",
-	"settings.backups.restoreKey": "Om te herstel: hernoem na holyarrs.key, sit in die config-vouer"
+	"settings.backups.restoreKey": "Om te herstel, hernoem dit na holyarrs.key en sit dit in die config-vouer"
 }

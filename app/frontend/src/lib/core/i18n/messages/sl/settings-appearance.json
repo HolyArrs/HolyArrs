@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Samodejno predvajaj napovednike",
 	"settings.appearance.autoplayHint": "Začnejo se brez zvoka, v Raziskuj, na straneh naslovov in karticah knjižnice. Nikoli za otroke, na telefonih, z zmanjšanim gibanjem ali na počasnih povezavah.",
 	"settings.appearance.signinArt": "Prikaži slike iz Knjižnice na strani za prijavo",
-	"settings.appearance.signinArtHint": "Vidi jih lahko kdorkoli, brez filtra starostne ocene",
+	"settings.appearance.signinArtHint": "To sliko lahko vidi kdorkoli. Starostne ocene je ne filtrirajo.",
 	"settings.appearance.discreetSignin": "Diskretna prijava",
 	"settings.appearance.discreetSigninHint": "Na strani za prijavo skrij slike, logotip in zapomnjene račune.",
 	"settings.appearance.discreetSigninSaved": "Videz prijave shranjen",

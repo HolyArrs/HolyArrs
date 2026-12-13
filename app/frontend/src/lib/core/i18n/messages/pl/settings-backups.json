@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Pobrać go może tylko właściciel; poproś go o to.",
 	"settings.backups.fingerprint": "Odcisk klucza",
 	"settings.backups.downloadKit": "Pobierz zestaw kluczy",
-	"settings.backups.restoreKey": "Aby przywrócić: zmień nazwę na holyarrs.key i wrzuć do folderu konfiguracji"
+	"settings.backups.restoreKey": "Aby przywrócić, zmień nazwę na holyarrs.key i umieść w folderze konfiguracji"
 }

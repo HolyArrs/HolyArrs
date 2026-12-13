@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Remover {name}",
 	"settings.sources.remove": "Remover",
 	"settings.sources.bridge": "Vincular Jackett ou Prowlarr",
-	"settings.sources.off": "As fontes estão desligadas",
+	"settings.sources.off": "A busca está desligada",
 	"settings.sources.offText": "O HolyArrs não busca nem baixa nada. Downloads que você adiciona no downloader continuam sendo importados.",
 	"settings.sources.openParts": "Abrir Partes",
 	"settings.sources.offState": "Desligado",

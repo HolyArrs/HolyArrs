@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Starta om HolyArrs",
 	"settings.danger.safe": "Starta om i felsäkert läge",
 	"settings.danger.shutdown": "Stäng av",
-	"settings.danger.safeNote": "Startar en gång med bara inloggning, Inställningar och Bibliotek. Använd det när en Del blockerar starten."
+	"settings.danger.safeNote": "Startar en gång med bara inloggning, Inställningar och Bibliotek. Använd det när en funktion hindrar HolyArrs från att starta."
 }

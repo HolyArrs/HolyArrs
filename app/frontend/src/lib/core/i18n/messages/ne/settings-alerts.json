@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "हटाउनुहोस्",
 	"settings.alerts.packs": "सिजन प्याक",
 	"settings.alerts.packsNote": "जब एउटै डाउनलोडले धेरै एपिसोड ल्याउँछ",
-	"settings.alerts.packLegend": "प्याकका लागि सूचनाहरू",
+	"settings.alerts.packLegend": "सिजन प्याकका लागि सूचनाहरू",
 	"settings.alerts.onePack": "प्याकका लागि एउटै सूचना",
 	"settings.alerts.onePackHint": "ल्याइएका सबै एपिसोड, प्रति लाइन एक, देखाउँछ।",
 	"settings.alerts.stillNeeds": "अझै {what} चाहिन्छ",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "बट टोकन टाँस्नुहोस्",
 	"settings.alerts.pasteApp": "एप टोकन टाँस्नुहोस्",
 	"settings.alerts.finishTitle": "आफ्ना सूचनाहरू पूरा गर्नुहोस्",
-	"settings.alerts.finishLead": "यी सूचनाहरू बन्द अवस्थामा आए। हरेकलाई चाहिने कुरा लेख्नुहोस्, परीक्षण पठाउनुहोस्, अनि खोल्नुहोस्।",
+	"settings.alerts.finishLead": "यी सूचनाहरू बन्द अवस्थामा इम्पोर्ट भए। हरेकलाई चाहिने कुरा लेख्नुहोस्, परीक्षण पठाउनुहोस्, अनि खोल्नुहोस्।",
 	"settings.alerts.turnOn": "खोल्नुहोस्",
 	"settings.alerts.turnedOn": "{name} खुला छ",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs ले इमेलबाट Alerts पठाउन प्रयोग गर्ने मेल सर्भरहरू।",
 	"settings.alerts.everyPlace": "For every place"
 }

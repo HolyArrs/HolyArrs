@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Start HolyArrs på nytt",
 	"settings.danger.safe": "Start på nytt i sikkermodus",
 	"settings.danger.shutdown": "Slå av",
-	"settings.danger.safeNote": "Starter én gang med bare innlogging, Innstillinger og Bibliotek. Bruk den når en Del hindrer oppstart."
+	"settings.danger.safeNote": "Starter én gang med bare innlogging, Innstillinger og Bibliotek. Bruk den når en funksjon hindrer HolyArrs i å starte."
 }

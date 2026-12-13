@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Kusang i-play ang mga trailer",
 	"settings.appearance.autoplayHint": "Nagsisimulang naka-mute, sa Explore, mga title page at library card. Hindi kailanman para sa Kids, sa phone, Reduce motion o mabagal na koneksyon.",
 	"settings.appearance.signinArt": "Ipakita ang sining ng Library sa pahina ng sign-in",
-	"settings.appearance.signinArtHint": "Makikita ito ng sinuman, walang rating filter",
+	"settings.appearance.signinArtHint": "Makikita ng sinuman ang art na ito. Hindi ito sinasala ng age rating.",
 	"settings.appearance.discreetSignin": "Simpleng pag-sign in",
 	"settings.appearance.discreetSigninHint": "Itago ang mga larawan, logo at mga natandaang account sa pahina ng pag-sign in.",
 	"settings.appearance.discreetSigninSaved": "Na-save ang hitsura ng pahina ng pag-sign in",

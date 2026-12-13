@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs पुन्हा सुरू करा",
 	"settings.danger.safe": "सुरक्षित मोडमध्ये पुन्हा सुरू करा",
 	"settings.danger.shutdown": "बंद करा",
-	"settings.danger.safeNote": "फक्त साइन-इन, सेटिंग्ज आणि लायब्ररीसह एकदा सुरू होते. एखादा भाग सुरुवात अडवत असल्यास वापरा."
+	"settings.danger.safeNote": "फक्त साइन-इन, सेटिंग्ज आणि लायब्ररीसह एकदा सुरू होते. एखादे वैशिष्ट्य HolyArrs सुरू होण्यापासून अडवत असल्यास वापरा."
 }

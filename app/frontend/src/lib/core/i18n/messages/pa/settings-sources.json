@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name} ਹਟਾਓ",
 	"settings.sources.remove": "ਹਟਾਓ",
 	"settings.sources.bridge": "Jackett ਜਾਂ Prowlarr ਜੋੜੋ",
-	"settings.sources.off": "Sources ਬੰਦ ਹਨ",
+	"settings.sources.off": "ਖੋਜ ਬੰਦ ਹੈ",
 	"settings.sources.offText": "HolyArrs ਨਾ ਖੋਜਦਾ ਹੈ ਨਾ ਡਾਊਨਲੋਡ ਫੜਦਾ ਹੈ। ਤੁਹਾਡੇ Downloader ਵਿੱਚ ਜੋੜੇ ਡਾਊਨਲੋਡ ਫਿਰ ਵੀ ਇੰਪੋਰਟ ਹੁੰਦੇ ਹਨ।",
 	"settings.sources.openParts": "Parts ਖੋਲ੍ਹੋ",
 	"settings.sources.offState": "ਬੰਦ",

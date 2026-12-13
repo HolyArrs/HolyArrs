@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "Tradutor guardado",
 	"settings.subtitles.machineMade": "Legendas feitas por máquina",
 	"settings.subtitles.machineMadeHint": "Usadas só quando não existe um ficheiro feito por uma pessoa. O ficheiro de uma pessoa substitui-as mais tarde.",
-	"settings.subtitles.clean": "Limpeza",
+	"settings.subtitles.clean": "Limpar legendas",
 	"settings.subtitles.cleanDesc": "Aplica-se a cada legenda que o HolyArrs guarda. Cada idioma pode ter os seus passos.",
 	"settings.subtitles.cleanAds": "Remover linhas de anúncios e créditos",
 	"settings.subtitles.cleanAdsHint": "Linhas como “Legendas por”, nomes de sites e ligações no início e no fim.",

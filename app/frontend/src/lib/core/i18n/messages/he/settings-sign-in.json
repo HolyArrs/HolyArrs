@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "בחרו חשבון ילד אם ילדים משתמשים ברשת הזו. אם האדם הזה יוסר, כולם יתחברו שוב.",
 	"settings.signIn.ownerLine": "בעלים · יכול לשנות הכול",
 	"settings.signIn.adminLine": "מנהל · יכול לשנות הגדרות",
-	"settings.signIn.memberLine": "חבר · יכול לבקש כותרות",
+	"settings.signIn.memberLine": "חבר · יכול לבקש כותרים",
 	"settings.signIn.homeNets": "רשתות בית",
 	"settings.signIn.homeNetsHint": "אחת בכל שורה, כמו 192.168.1.0/24. עד 32.",
 	"settings.signIn.linesFixOne": "שורה אחת דורשת תיקון",

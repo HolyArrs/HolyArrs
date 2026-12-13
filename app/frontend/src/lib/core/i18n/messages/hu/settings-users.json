@@ -50,7 +50,7 @@
 	"settings.users.someone": "valaki",
 	"settings.users.ended": "Lejárt",
 	"settings.users.openUntil": "Nyitva eddig: {date}",
-	"settings.users.title": "Felhasználók és szerepkörök",
+	"settings.users.title": "Személyek",
 	"settings.users.invite": "Valaki meghívása",
 	"settings.users.inviteLink": "Meghívó hivatkozása.",
 	"settings.users.worksOnce": "Egyszer használható; másolja ki most.",

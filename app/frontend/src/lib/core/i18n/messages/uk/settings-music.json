@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Типи альбомів",
 	"settings.music.albumKindsHint": "Інші показуються, але не завантажуються",
 	"settings.music.extraKinds": "Додаткові типи",
-	"settings.music.extraKindsHint": "Альбоми з такими (напр., Концертний) потребують, щоб їх було позначено",
+	"settings.music.extraKindsHint": "Альбом із такою позначкою, напр. Концертний, завантажується, лише якщо її позначено",
 	"settings.music.pressings": "Видання, що враховуються",
 	"settings.music.rule": "За яким виданням іде альбом",
 	"settings.music.ruleHint": "Видання, вибране вручну на сторінці альбому, лишається.",

@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "உரிமையாளர் மட்டுமே பதிவிறக்கலாம்; அவரிடம் கேளுங்கள்.",
 	"settings.backups.fingerprint": "விசை கைரேகை",
 	"settings.backups.downloadKit": "விசைத் தொகுப்பைப் பதிவிறக்கு",
-	"settings.backups.restoreKey": "மீட்க: holyarrs.key என மறுபெயரிட்டு config கோப்புறையில் வையுங்கள்",
+	"settings.backups.restoreKey": "மீட்க, இதை holyarrs.key என மறுபெயரிட்டு config கோப்புறையில் வையுங்கள்",
 	"settings.backups.offPlan": "அணை",
 	"settings.backups.offAbout": "தானியங்கி காப்புப்பிரதிகள் இல்லை, புதுப்பிப்புக்கு முன்பும் இல்லை. நீங்களே எடுக்கும் காப்புப்பிரதிகள் இன்னும் வேலை செய்யும்.",
 	"settings.backups.offKeeps": "அணை என்பது உங்களிடம் ஏற்கெனவே உள்ள காப்புப்பிரதிகளை வைத்திருக்கும்."

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Tipus d'àlbum",
 	"settings.music.albumKindsHint": "Els altres es llisten però no es baixen",
 	"settings.music.extraKinds": "Tipus d'extra",
-	"settings.music.extraKindsHint": "Els àlbums amb aquests tipus (p. ex. En directe) els necessiten marcats",
+	"settings.music.extraKindsHint": "Un àlbum marcat amb un d'aquests, com En directe, només es baixa si està marcat",
 	"settings.music.pressings": "Edicions que compten",
 	"settings.music.rule": "Quina Edició segueix un àlbum",
 	"settings.music.ruleHint": "Una Edició triada a mà a la pàgina de l'àlbum es manté.",

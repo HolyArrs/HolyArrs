@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Átlagos válaszidő naponta",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Legutóbbi hívások",
-	"settings.sourceDetail.noRecent": "Nincs hívás. Tesztelje a Forrásoknál.",
+	"settings.sourceDetail.noRecent": "Még nincs hívás. Tesztelje a Forrásoknál.",
 	"settings.sourceDetail.when": "Mikor",
 	"settings.sourceDetail.what": "Mit",
 	"settings.sourceDetail.result": "Eredmény",

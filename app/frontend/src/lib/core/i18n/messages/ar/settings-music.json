@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "أنواع الألبوم",
 	"settings.music.albumKindsHint": "الأنواع الأخرى تُعرض ولا تُنزَّل",
 	"settings.music.extraKinds": "الأنواع الإضافية",
-	"settings.music.extraKindsHint": "الألبومات من هذه الأنواع (مثل الحفلات) تحتاج إلى تحديدها",
+	"settings.music.extraKindsHint": "الألبوم الموسوم بأحدها، مثل الحفلات، لا يُنزَّل إلا إذا كان محددًا",
 	"settings.music.pressings": "الطبعات المعتمدة",
 	"settings.music.rule": "الطبعة التي يتبعها الألبوم",
 	"settings.music.ruleHint": "الطبعة التي تختارها يدويًا في صفحة الألبوم تبقى كما هي.",

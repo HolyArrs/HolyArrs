@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Odebrat",
 	"settings.alerts.packs": "Balíčky řad",
 	"settings.alerts.packsNote": "Když jedno stahování přinese několik epizod",
-	"settings.alerts.packLegend": "Upozornění na balíček",
+	"settings.alerts.packLegend": "Upozornění na balíček řady",
 	"settings.alerts.onePack": "Jedno Upozornění na balíček",
 	"settings.alerts.onePackHint": "Vypíše každou přinesenou epizodu, jednu na řádek.",
 	"settings.alerts.stillNeeds": "Ještě potřebuje {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Vložte token bota",
 	"settings.alerts.pasteApp": "Vložte token aplikace",
 	"settings.alerts.finishTitle": "Dokončete svá Upozornění",
-	"settings.alerts.finishLead": "Tato Upozornění přišla vypnutá. Zadejte, co každé potřebuje, pošlete test a pak ho zapněte.",
+	"settings.alerts.finishLead": "Tato Upozornění se naimportovala vypnutá. Zadejte, co každé potřebuje, pošlete test a pak ho zapněte.",
 	"settings.alerts.turnOn": "Zapnout",
 	"settings.alerts.turnedOn": "{name} je zapnuté",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Poštovní servery, přes které HolyArrs posílá Upozornění e-mailem.",
 	"settings.alerts.everyPlace": "For every place"
 }

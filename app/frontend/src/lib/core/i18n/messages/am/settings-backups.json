@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "ማስቀመጥ አልተቻለም",
 	"settings.backups.made": "ምትኬ ተሰርቷል",
 	"settings.backups.makeFailed": "ምትኬ መስራት አልተቻለም",
-	"settings.backups.confirmRemove": "{name} ይወገድ? ይህ ሊቀለበስ አይችልም።",
+	"settings.backups.confirmRemove": "{name} ይሰረዝ? ይህ ሊቀለበስ አይችልም።",
 	"settings.backups.deleted": "ምትኬው ተሰርዟል",
 	"settings.backups.deleteFailed": "ምትኬውን መሰረዝ አልተቻለም",
 	"settings.backups.confirmRestore": "{name} ይመለስ? HolyArrs እንደገና ይጀምራል። ከዚያ ወዲህ የተደረጉ ለውጦች ይጠፋሉ።",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "ሊያወርደው የሚችለው ባለቤቱ ብቻ ነው፤ ይጠይቁት።",
 	"settings.backups.fingerprint": "የቁልፍ አሻራ",
 	"settings.backups.downloadKit": "የቁልፍ ኪት አውርድ",
-	"settings.backups.restoreKey": "ለመመለስ፦ ስሙን ወደ holyarrs.key ይቀይሩ፣ በconfig አቃፊው ውስጥ ያስቀምጡት"
+	"settings.backups.restoreKey": "ለመመለስ ስሙን ወደ holyarrs.key ይቀይሩ እና በconfig አቃፊው ውስጥ ያስቀምጡት"
 }

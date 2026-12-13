@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "ඉවත් කරන්න",
 	"settings.alerts.packs": "වාර පැකේජ",
 	"settings.alerts.packsNote": "එක් බාගැනීමක් කථාංග කිහිපයක් ගෙනෙන විට",
-	"settings.alerts.packLegend": "පැකේජයක් සඳහා දැනුම්දීම්",
+	"settings.alerts.packLegend": "වාර පැකේජයක් සඳහා දැනුම්දීම්",
 	"settings.alerts.onePack": "පැකේජයට එක් දැනුම්දීමක්",
 	"settings.alerts.onePackHint": "එය ගෙනා සෑම කථාංගයක්ම පේළියකට එකක් ලෙස පෙන්වයි.",
 	"settings.alerts.stillNeeds": "තවමත් {what} අවශ්‍යයි",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "bot ටෝකනය අලවන්න",
 	"settings.alerts.pasteApp": "app ටෝකනය අලවන්න",
 	"settings.alerts.finishTitle": "ඔබේ දැනුම්දීම් සම්පූර්ණ කරන්න",
-	"settings.alerts.finishLead": "මෙම දැනුම්දීම් අක්‍රියව පැමිණියා. එක් එකකට අවශ්‍ය දේ ටයිප් කර, පරීක්ෂණයක් යවා, පසුව ක්‍රියාත්මක කරන්න.",
+	"settings.alerts.finishLead": "මෙම දැනුම්දීම් අක්‍රියව ආයාත කෙරිණි. එක් එකකට අවශ්‍ය දේ ටයිප් කර, පරීක්ෂණයක් යවා, පසුව ක්‍රියාත්මක කරන්න.",
 	"settings.alerts.turnOn": "ක්‍රියාත්මක කරන්න",
 	"settings.alerts.turnedOn": "{name} ක්‍රියාත්මකයි",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs විද්‍යුත් තැපෑලෙන් දැනුම්දීම් යැවීමට භාවිත කරන තැපැල් සේවාදායක.",
 	"settings.alerts.everyPlace": "For every place"
 }

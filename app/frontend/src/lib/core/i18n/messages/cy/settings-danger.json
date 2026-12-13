@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Ailgychwyn HolyArrs",
 	"settings.danger.safe": "Ailgychwyn yn y modd diogel",
 	"settings.danger.shutdown": "Diffodd",
-	"settings.danger.safeNote": "Yn cychwyn unwaith gyda mewngofnodi, Gosodiadau a'r Llyfrgell yn unig. Defnyddiwch ef pan fo Rhan yn rhwystro'r cychwyn."
+	"settings.danger.safeNote": "Yn cychwyn unwaith gyda mewngofnodi, Gosodiadau a'r Llyfrgell yn unig. Defnyddiwch ef pan fo nodwedd yn atal HolyArrs rhag cychwyn."
 }

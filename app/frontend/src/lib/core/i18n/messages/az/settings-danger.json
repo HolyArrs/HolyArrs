@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs-ı yenidən başlat",
 	"settings.danger.safe": "Təhlükəsiz rejimdə yenidən başlat",
 	"settings.danger.shutdown": "Söndür",
-	"settings.danger.safeNote": "Bir dəfə yalnız giriş, Ayarlar və Kitabxana ilə başlayır. Bir Hissə başlanğıcı əngəllədikdə istifadə edin."
+	"settings.danger.safeNote": "Bir dəfə yalnız giriş, Ayarlar və Kitabxana ilə başlayır. Bir funksiya HolyArrs-ın başlamasına mane olduqda istifadə edin."
 }

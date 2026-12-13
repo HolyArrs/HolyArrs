@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Είδη άλμπουμ",
 	"settings.music.albumKindsHint": "Τα υπόλοιπα εμφανίζονται αλλά δεν κατεβαίνουν",
 	"settings.music.extraKinds": "Είδη έξτρα",
-	"settings.music.extraKindsHint": "Τα άλμπουμ με αυτά (π.χ. Live) τα χρειάζονται επιλεγμένα",
+	"settings.music.extraKindsHint": "Ένα άλμπουμ με τέτοια σήμανση, π.χ. Live, κατεβαίνει μόνο αν είναι επιλεγμένη",
 	"settings.music.pressings": "Εκδόσεις που μετρούν",
 	"settings.music.rule": "Ποια έκδοση ακολουθεί ένα άλμπουμ",
 	"settings.music.ruleHint": "Μια έκδοση που επιλέγετε με το χέρι στη σελίδα του άλμπουμ παραμένει.",

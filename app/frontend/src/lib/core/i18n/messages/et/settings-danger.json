@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Taaskäivita HolyArrs",
 	"settings.danger.safe": "Taaskäivita turvarežiimis",
 	"settings.danger.shutdown": "Lülita välja",
-	"settings.danger.safeNote": "Käivitub üks kord, kuvades ainult sisselogimise, seaded ja meediakogu. Kasuta seda, kui moodul takistab käivitumist."
+	"settings.danger.safeNote": "Käivitub üks kord, kuvades ainult sisselogimise, seaded ja meediakogu. Kasuta seda, kui mõni funktsioon takistab HolyArrsi käivitumist."
 }

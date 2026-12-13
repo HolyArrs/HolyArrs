@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "ஆல்பம் வகைகள்",
 	"settings.music.albumKindsHint": "மற்றவை பட்டியலிடப்படும், பதிவிறக்கப்படாது",
 	"settings.music.extraKinds": "கூடுதல் வகைகள்",
-	"settings.music.extraKindsHint": "இவை கொண்ட ஆல்பங்களுக்கு (எ.கா. நேரலை) இவை தேர்ந்தெடுக்கப்பட வேண்டும்",
+	"settings.music.extraKindsHint": "இவற்றில் ஒன்றால் குறிக்கப்பட்ட ஆல்பம் (எ.கா. நேரலை) அது தேர்ந்தெடுக்கப்பட்டால் மட்டுமே பதிவிறக்கப்படும்",
 	"settings.music.pressings": "கணக்கில் கொள்ளும் அச்சுகள்",
 	"settings.music.rule": "ஆல்பம் பின்பற்றும் அச்சு",
 	"settings.music.ruleHint": "ஆல்பம் பக்கத்தில் கையால் தேர்ந்த அச்சு அப்படியே இருக்கும்.",

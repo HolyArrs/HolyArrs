@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Treylerləri avtomatik oynat",
 	"settings.appearance.autoplayHint": "Səssiz başlayır: Kəşf et, başlıq səhifələri və kitabxana kartlarında. Uşaqlar, telefonlar, Hərəkəti azalt və yavaş bağlantılarda heç vaxt.",
 	"settings.appearance.signinArt": "Giriş səhifəsində Kitabxana şəkillərini göstər",
-	"settings.appearance.signinArtHint": "Hər kəs onları görə bilər, reytinq filtri olmadan",
+	"settings.appearance.signinArtHint": "Bu şəkilləri hər kəs görə bilər. Yaş reytinqləri onları süzgəcdən keçirmir.",
 	"settings.appearance.discreetSignin": "Təmkinli giriş",
 	"settings.appearance.discreetSigninHint": "Giriş səhifəsində şəkilləri, loqonu və yadda saxlanmış hesabları gizlət.",
 	"settings.appearance.discreetSigninSaved": "Giriş görünüşü saxlanıldı",

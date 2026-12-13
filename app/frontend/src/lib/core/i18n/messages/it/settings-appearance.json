@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Riproduci i trailer da soli",
 	"settings.appearance.autoplayHint": "Parte senza audio, in Esplora, nelle pagine dei titoli e nelle schede della libreria. Mai per i Bambini, sui telefoni, con Riduci animazioni o con connessioni lente.",
 	"settings.appearance.signinArt": "Mostra le copertine della Libreria nella pagina di accesso",
-	"settings.appearance.signinArtHint": "Le può vedere chiunque, senza filtro per età",
+	"settings.appearance.signinArtHint": "Chiunque può vedere queste immagini. I limiti di età non le filtrano.",
 	"settings.appearance.discreetSignin": "Accesso discreto",
 	"settings.appearance.discreetSigninHint": "Nasconde le immagini, il logo e gli account memorizzati nella pagina di accesso.",
 	"settings.appearance.discreetSigninSaved": "Aspetto della pagina di accesso salvato",

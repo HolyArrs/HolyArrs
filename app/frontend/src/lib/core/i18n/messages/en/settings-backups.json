@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Couldn't save",
 	"settings.backups.made": "Backup made",
 	"settings.backups.makeFailed": "Couldn't make backup",
-	"settings.backups.confirmRemove": "Remove {name}? This can't be undone.",
+	"settings.backups.confirmRemove": "Delete {name}? This can't be undone.",
 	"settings.backups.deleted": "Backup deleted",
 	"settings.backups.deleteFailed": "Couldn't delete backup",
 	"settings.backups.confirmRestore": "Restore {name}? HolyArrs restarts. Changes since then are lost.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Only the owner can download it; ask them to.",
 	"settings.backups.fingerprint": "Key fingerprint",
 	"settings.backups.downloadKit": "Download key kit",
-	"settings.backups.restoreKey": "To restore: rename to holyarrs.key, put in the config folder"
+	"settings.backups.restoreKey": "To restore, rename it to holyarrs.key and put it in the config folder"
 }

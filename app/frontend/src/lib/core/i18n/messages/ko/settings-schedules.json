@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} 종료",
 	"settings.schedules.failedWith": "마지막 실행 실패: {error}",
 	"settings.schedules.failed": "마지막 실행 실패",
-	"settings.schedules.refreshOffNote": "영화 상세 정보 자동 업데이트가 꺼져 있어 이름, 날짜, 아트워크가 오래될 수 있습니다. 이미 진행 중인 요청은 끝날 수 있습니다. 라이브러리 수동 새로고침은 계속 사용할 수 있습니다.",
+	"settings.schedules.refreshOffNote": "영화 상세 정보 자동 업데이트가 꺼져 있어 이름, 날짜, 아트워크가 오래될 수 있습니다. 이미 진행 중인 새로고침은 끝날 수 있습니다. 라이브러리는 직접 새로고침할 수 있습니다.",
 	"settings.schedules.rescanOffNote": "직접 바꾼 파일은 지금 실행 후에만 나타납니다",
 	"settings.schedules.howOftenRuns": "{label} 실행 주기",
 	"settings.schedules.every": "주기 ({unit})",

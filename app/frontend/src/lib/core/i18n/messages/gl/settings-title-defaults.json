@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Valores por defecto de películas e TV gardados",
-	"settings.titleDefaults.title": "Valores por defecto de películas e TV",
-	"settings.titleDefaults.titleReadOnly": "Valores por defecto de películas e TV, só lectura",
+	"settings.titleDefaults.saved": "Valores por defecto de películas e series gardados",
+	"settings.titleDefaults.title": "Valores por defecto de películas e series",
+	"settings.titleDefaults.titleReadOnly": "Valores por defecto de películas e series, só lectura",
 	"settings.titleDefaults.readOnly": "Para cambiar isto fai falta o permiso de configuración.",
 	"settings.titleDefaults.movies": "Películas",
 	"settings.titleDefaults.folder": "Cartafol da biblioteca",

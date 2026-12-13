@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Өдөр тутмын дундаж хариу өгөх хугацаа",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Сүүлийн дуудлагууд",
-	"settings.sourceDetail.noRecent": "Дуудлага алга. Эх сурвалж хэсгээс шалгана уу.",
+	"settings.sourceDetail.noRecent": "Одоогоор дуудлага алга. Эх сурвалж хэсгээс шалгана уу.",
 	"settings.sourceDetail.when": "Хэзээ",
 	"settings.sourceDetail.what": "Юу",
 	"settings.sourceDetail.result": "Үр дүн",

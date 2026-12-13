@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "結束於 {when}",
 	"settings.schedules.failedWith": "上次執行失敗：{error}",
 	"settings.schedules.failed": "上次執行失敗",
-	"settings.schedules.refreshOffNote": "電影詳情的自動更新已關閉，名稱、日期和海報可能會過時。已發出的請求可能仍會完成。仍可手動重新整理媒體庫。",
+	"settings.schedules.refreshOffNote": "電影詳情的自動更新已關閉，名稱、日期和海報可能會過時。正在進行的重新整理可能仍會完成。你仍可手動重新整理媒體庫。",
 	"settings.schedules.rescanOffNote": "手動改動的檔案只有在「立即執行」後才會出現",
 	"settings.schedules.howOftenRuns": "{label} 的執行頻率",
 	"settings.schedules.every": "每隔（{unit}）",

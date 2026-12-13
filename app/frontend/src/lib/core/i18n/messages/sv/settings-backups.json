@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Det gick inte att spara",
 	"settings.backups.made": "Säkerhetskopia skapad",
 	"settings.backups.makeFailed": "Det gick inte att skapa säkerhetskopian",
-	"settings.backups.confirmRemove": "Ta bort {name}? Det går inte att ångra.",
+	"settings.backups.confirmRemove": "Radera {name}? Det går inte att ångra.",
 	"settings.backups.deleted": "Säkerhetskopian raderades",
 	"settings.backups.deleteFailed": "Det gick inte att radera säkerhetskopian",
 	"settings.backups.confirmRestore": "Återställa {name}? HolyArrs startar om. Ändringar sedan dess går förlorade.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Bara ägaren kan ladda ned det; be ägaren göra det.",
 	"settings.backups.fingerprint": "Nyckelns fingeravtryck",
 	"settings.backups.downloadKit": "Ladda ned nyckelpaket",
-	"settings.backups.restoreKey": "För att återställa: byt namn till holyarrs.key och lägg den i konfigurationsmappen",
+	"settings.backups.restoreKey": "För att återställa, byt namn på den till holyarrs.key och lägg den i konfigurationsmappen",
 	"settings.backups.offPlan": "Av",
 	"settings.backups.offAbout": "Inga automatiska säkerhetskopior, inte ens före en uppdatering. Kopior du gör själv fungerar fortfarande.",
 	"settings.backups.offKeeps": "Av behåller de säkerhetskopior du redan har."

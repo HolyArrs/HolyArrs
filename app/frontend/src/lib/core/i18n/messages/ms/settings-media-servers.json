@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} pustaka",
 	"settings.mediaServers.libraryOther": "{n} pustaka",
 	"settings.mediaServers.confirmRemove": "Buang {name}? Ia berhenti menerima kemas kini.",
-	"settings.mediaServers.couldntRemove": "Tidak dapat membuang Pelayan media",
+	"settings.mediaServers.couldntRemove": "Tidak dapat membuang pelayan media",
 	"settings.mediaServers.imports": "import",
 	"settings.mediaServers.renames": "penamaan semula",
 	"settings.mediaServers.deletes": "pemadaman",

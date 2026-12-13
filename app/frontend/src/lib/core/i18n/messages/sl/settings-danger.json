@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Znova zaženi HolyArrs",
 	"settings.danger.safe": "Znova zaženi v varnem načinu",
 	"settings.danger.shutdown": "Zaustavi",
-	"settings.danger.safeNote": "Enkrat se zažene samo s prijavo, Nastavitvami in Knjižnico. Uporabi, ko kak del blokira zagon."
+	"settings.danger.safeNote": "Enkrat se zažene samo s prijavo, Nastavitvami in Knjižnico. Uporabi, ko kaka funkcija preprečuje zagon HolyArrs."
 }

@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Susa",
 	"settings.alerts.packs": "Amaphakethe esizini",
 	"settings.alerts.packsNote": "Uma ukulanda okukodwa kuletha iziqephu eziningana",
-	"settings.alerts.packLegend": "Izexwayiso zephakethe",
+	"settings.alerts.packLegend": "Izexwayiso zephakethe lenkathi",
 	"settings.alerts.onePack": "Isexwayiso esisodwa sephakethe",
 	"settings.alerts.onePackHint": "Ibala zonke iziqephu elizilethile, esisodwa emgqeni ngamunye.",
 	"settings.alerts.stillNeeds": "Kusadingeka {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Namathisela ithokheni ye-bot",
 	"settings.alerts.pasteApp": "Namathisela ithokheni yohlelo",
 	"settings.alerts.finishTitle": "Qedela Izexwayiso zakho",
-	"settings.alerts.finishLead": "Lezi Zexwayiso zifike zivaliwe. Bhala lokho ngasinye esikudingayo, thumela isivivinyo, bese usivula.",
+	"settings.alerts.finishLead": "Lezi Zexwayiso zingeniswe zivaliwe. Bhala lokho ngasinye esikudingayo, thumela isivivinyo, bese usivula.",
 	"settings.alerts.turnOn": "Vula",
 	"settings.alerts.turnedOn": "{name} kuvuliwe",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Amaseva eposi i-HolyArrs ewasebenzisayo ukuthumela Izexwayiso nge-imeyili.",
 	"settings.alerts.everyPlace": "For every place"
 }

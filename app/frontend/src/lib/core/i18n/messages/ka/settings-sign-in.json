@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "სერვერი, რომელიც ხალხს უნდა ჰქონდეს გაზიარებული",
 	"settings.signIn.anyServer": "ნებისმიერი სერვერი",
 	"settings.signIn.typeId": "აკრიფეთ სერვერის ID",
-	"settings.signIn.serverId": "სერვერის id, რომელიც ხალხს უნდა ჰქონდეს გაზიარებული (არასავალდებულო)",
+	"settings.signIn.serverId": "სერვერის ID, რომელიც ხალხს უნდა ჰქონდეს გაზიარებული (არასავალდებულო)",
 	"settings.signIn.serverIdHint": "შეუერთდებიან მხოლოდ ისინი, ვისაც ის გაუზიარდა",
 	"settings.signIn.serverAddress": "{app} სერვერის მისამართი",
 	"settings.signIn.test": "ტესტი",

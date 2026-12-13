@@ -12,5 +12,5 @@
 	"settings.danger.restart": "הפעלה מחדש של HolyArrs",
 	"settings.danger.safe": "הפעלה מחדש במצב בטוח",
 	"settings.danger.shutdown": "כיבוי",
-	"settings.danger.safeNote": "מופעל פעם אחת עם כניסה, הגדרות וספרייה בלבד. השתמש בזה כשחלק חוסם את ההפעלה."
+	"settings.danger.safeNote": "מופעל פעם אחת עם כניסה, הגדרות וספרייה בלבד. השתמש בזה כשתכונה מונעת מ־HolyArrs לעלות."
 }

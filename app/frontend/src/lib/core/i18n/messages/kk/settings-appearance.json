@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Трейлерлерді өздігінен ойнату",
 	"settings.appearance.autoplayHint": "Дыбыссыз басталады: Шолу, атау беттері және кітапхана карталарында. Балалар, телефондар, «Қозғалысты азайту» немесе баяу байланыс үшін ешқашан.",
 	"settings.appearance.signinArt": "Кіру бетінде Кітапхана суреттерін көрсету",
-	"settings.appearance.signinArtHint": "Оларды кез келген адам көреді, рейтинг сүзгісінсіз",
+	"settings.appearance.signinArtHint": "Бұл суретті кез келген адам көреді. Жас рейтингі оны сүзбейді.",
 	"settings.appearance.discreetSignin": "Байқаусыз кіру",
 	"settings.appearance.discreetSigninHint": "Кіру бетінде суреттерді, логотипті және есте сақталған аккаунттарды жасыру.",
 	"settings.appearance.discreetSigninSaved": "Кіру бетінің көрінісі сақталды",

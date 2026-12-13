@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "د فلمونو او تلویزیون اصلي تنظیمات خوندي شول",
-	"settings.titleDefaults.title": "د فلمونو او تلویزیون اصلي تنظیمات",
-	"settings.titleDefaults.titleReadOnly": "د فلمونو او تلویزیون اصلي تنظیمات، یوازې لوستل",
+	"settings.titleDefaults.saved": "د فلمونو او خپرونو اصلي تنظیمات خوندي شول",
+	"settings.titleDefaults.title": "د فلمونو او خپرونو اصلي تنظیمات",
+	"settings.titleDefaults.titleReadOnly": "د فلمونو او خپرونو اصلي تنظیمات، یوازې لوستل",
 	"settings.titleDefaults.readOnly": "د دې بدلول د تنظیماتو اجازې ته اړتیا لري.",
 	"settings.titleDefaults.movies": "فلمونه",
 	"settings.titleDefaults.folder": "د کتابتون فولډر",

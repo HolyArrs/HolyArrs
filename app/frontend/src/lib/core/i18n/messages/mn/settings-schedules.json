@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} дууссан",
 	"settings.schedules.failedWith": "Сүүлийн ажиллалт амжилтгүй: {error}",
 	"settings.schedules.failed": "Сүүлийн ажиллалт амжилтгүй",
-	"settings.schedules.refreshOffNote": "Киноны мэдээллийн автомат шинэчлэл унтраалттай тул нэр, огноо, зураг хуучирч болно. Аль хэдийн явж буй хүсэлт дуусч магадгүй. Сангийн гар шинэчлэл боломжтой хэвээр.",
+	"settings.schedules.refreshOffNote": "Киноны мэдээллийн автомат шинэчлэл унтраалттай тул нэр, огноо, зураг хуучирч болно. Аль хэдийн явж буй шинэчлэл дуусч магадгүй. Санг гараар шинэчилж болсоор байна.",
 	"settings.schedules.rescanOffNote": "Гараар өөрчилсөн файлууд зөвхөн Одоо ажиллуулсны дараа харагдана",
 	"settings.schedules.howOftenRuns": "{label} хэр олон ажиллах",
 	"settings.schedules.every": "Давтамж ({unit})",

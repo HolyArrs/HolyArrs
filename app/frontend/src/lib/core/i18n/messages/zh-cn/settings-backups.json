@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "保存失败",
 	"settings.backups.made": "备份已创建",
 	"settings.backups.makeFailed": "无法创建备份",
-	"settings.backups.confirmRemove": "移除 {name}？此操作无法撤销。",
+	"settings.backups.confirmRemove": "删除 {name}？此操作无法撤销。",
 	"settings.backups.deleted": "备份已删除",
 	"settings.backups.deleteFailed": "无法删除备份",
 	"settings.backups.confirmRestore": "恢复 {name}？HolyArrs 会重启，此后的更改将丢失。",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "只有所有者可以下载，请联系所有者。",
 	"settings.backups.fingerprint": "密钥指纹",
 	"settings.backups.downloadKit": "下载密钥包",
-	"settings.backups.restoreKey": "恢复方法：改名为 holyarrs.key，放入 config 文件夹"
+	"settings.backups.restoreKey": "要恢复，请将其改名为 holyarrs.key 并放入 config 文件夹"
 }

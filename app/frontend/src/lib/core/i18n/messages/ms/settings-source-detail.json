@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Purata masa respons setiap hari",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Panggilan terkini",
-	"settings.sourceDetail.noRecent": "Tiada panggilan. Uji dari Sumber.",
+	"settings.sourceDetail.noRecent": "Belum ada panggilan. Uji dari Sumber.",
 	"settings.sourceDetail.when": "Bila",
 	"settings.sourceDetail.what": "Apa",
 	"settings.sourceDetail.result": "Hasil",

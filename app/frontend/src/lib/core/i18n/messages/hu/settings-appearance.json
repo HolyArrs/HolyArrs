@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Előzetesek magától indítása",
 	"settings.appearance.autoplayHint": "Némítva indul, a Felfedezésben, a címoldalakon és a könyvtár kártyáin. Sosem a Gyerekeknek, telefonon, Kevesebb mozgás mellett vagy lassú kapcsolaton.",
 	"settings.appearance.signinArt": "Médiatár-képek a bejelentkezési oldalon",
-	"settings.appearance.signinArtHint": "Bárki láthatja őket, korhatár-szűrő nélkül",
+	"settings.appearance.signinArtHint": "Ezt a képet bárki láthatja. A korhatár-besorolás nem szűri.",
 	"settings.appearance.discreetSignin": "Letisztult bejelentkezés",
 	"settings.appearance.discreetSigninHint": "Elrejti a képeket, az emblémát és a megjegyzett fiókokat a bejelentkezési oldalon.",
 	"settings.appearance.discreetSigninSaved": "A bejelentkezési oldal megjelenése mentve",

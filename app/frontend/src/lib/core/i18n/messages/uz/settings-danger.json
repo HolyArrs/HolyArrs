@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs ni qayta ishga tushirish",
 	"settings.danger.safe": "Xavfsiz rejimda qayta ishga tushirish",
 	"settings.danger.shutdown": "O'chirish",
-	"settings.danger.safeNote": "Bir marta faqat kirish, Sozlamalar va Kutubxona bilan ishga tushadi. Biror qism ishga tushishni to'sib qo'yganda foydalaning."
+	"settings.danger.safeNote": "Bir marta faqat kirish, Sozlamalar va Kutubxona bilan ishga tushadi. Biror funksiya HolyArrs ishga tushishiga to'sqinlik qilganda foydalaning."
 }

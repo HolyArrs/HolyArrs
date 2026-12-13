@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "專輯類型",
 	"settings.music.albumKindsHint": "其他類型會列出，但不會下載",
 	"settings.music.extraKinds": "附加類型",
-	"settings.music.extraKindsHint": "帶有這些標記的專輯（如現場版）需要勾選對應類型",
+	"settings.music.extraKindsHint": "帶有其中某個標記（如現場版）的專輯，只有勾選該標記才會下載",
 	"settings.music.pressings": "計入的版次",
 	"settings.music.rule": "專輯跟隨哪個版次",
 	"settings.music.ruleHint": "在專輯頁手動選定的版次會保留。",

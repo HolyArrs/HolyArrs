@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Amser ymateb cyfartalog fesul diwrnod",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Galwadau diweddar",
-	"settings.sourceDetail.noRecent": "Dim galwadau. Profwch hi o Ffynonellau.",
+	"settings.sourceDetail.noRecent": "Dim galwadau eto. Profwch hi o Ffynonellau.",
 	"settings.sourceDetail.when": "Pryd",
 	"settings.sourceDetail.what": "Beth",
 	"settings.sourceDetail.result": "Canlyniad",

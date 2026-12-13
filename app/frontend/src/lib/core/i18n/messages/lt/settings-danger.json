@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Paleisti HolyArrs iš naujo",
 	"settings.danger.safe": "Paleisti iš naujo saugiuoju režimu",
 	"settings.danger.shutdown": "Išjungti",
-	"settings.danger.safeNote": "Paleidžiama vieną kartą tik su prisijungimu, Nustatymais ir Biblioteka. Naudokite, kai Dalis trukdo paleidimui."
+	"settings.danger.safeNote": "Paleidžiama vieną kartą tik su prisijungimu, Nustatymais ir Biblioteka. Naudokite, kai kuri nors funkcija neleidžia HolyArrs pasileisti."
 }

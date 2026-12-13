@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "მისი ჩამოტვირთვა მხოლოდ მფლობელს შეუძლია; სთხოვეთ მას.",
 	"settings.backups.fingerprint": "გასაღების ანაბეჭდი",
 	"settings.backups.downloadKit": "გასაღების ნაკრების ჩამოტვირთვა",
-	"settings.backups.restoreKey": "აღსადგენად: გადაარქვით holyarrs.key და ჩადეთ config საქაღალდეში"
+	"settings.backups.restoreKey": "აღსადგენად გადაარქვით holyarrs.key და ჩადეთ config საქაღალდეში"
 }

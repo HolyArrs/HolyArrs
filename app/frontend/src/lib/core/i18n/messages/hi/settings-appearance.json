@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ट्रेलर अपने आप चलाएं",
 	"settings.appearance.autoplayHint": "एक्सप्लोर, टाइटल पेज और लाइब्रेरी कार्ड पर बिना आवाज़ के शुरू होते हैं। किड्स, फ़ोन, कम मोशन या धीमे कनेक्शन पर कभी नहीं।",
 	"settings.appearance.signinArt": "साइन-इन पेज पर लाइब्रेरी की आर्ट दिखाएं",
-	"settings.appearance.signinArtHint": "इन्हें कोई भी देख सकता है, रेटिंग फ़िल्टर के बिना",
+	"settings.appearance.signinArtHint": "यह आर्ट कोई भी देख सकता है। उम्र रेटिंग इसे फ़िल्टर नहीं करतीं।",
 	"settings.appearance.discreetSignin": "सादा साइन-इन",
 	"settings.appearance.discreetSigninHint": "साइन-इन पेज पर चित्र, लोगो और याद रखे गए खाते छिपाएं।",
 	"settings.appearance.discreetSigninSaved": "साइन-इन पेज का रूप सहेजा गया",

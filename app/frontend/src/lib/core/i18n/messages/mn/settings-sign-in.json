@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "Хүмүүсийн хуваалцах ёстой сервер",
 	"settings.signIn.anyServer": "Аль ч сервер",
 	"settings.signIn.typeId": "Серверийн ID оруулах",
-	"settings.signIn.serverId": "Хүмүүсийн хуваалцах ёстой серверийн id (заавал биш)",
+	"settings.signIn.serverId": "Хүмүүсийн хуваалцах ёстой серверийн ID (заавал биш)",
 	"settings.signIn.serverIdHint": "Зөвхөн хуваалцсан хүмүүс нэгдэж чадна",
 	"settings.signIn.serverAddress": "{app} серверийн хаяг",
 	"settings.signIn.test": "Шалгах",

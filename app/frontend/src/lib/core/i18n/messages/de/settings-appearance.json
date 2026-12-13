@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Trailer von selbst abspielen",
 	"settings.appearance.autoplayHint": "Startet stumm, unter Entdecken, auf Titelseiten und Bibliothekskarten. Nie für Kinder, auf Handys, bei reduzierter Bewegung oder langsamer Verbindung.",
 	"settings.appearance.signinArt": "Bilder aus der Bibliothek auf der Anmeldeseite zeigen",
-	"settings.appearance.signinArtHint": "Jeder kann sie sehen, ohne Altersfilter",
+	"settings.appearance.signinArtHint": "Jeder kann dieses Bild sehen. Altersfreigaben filtern es nicht.",
 	"settings.appearance.discreetSignin": "Dezente Anmeldung",
 	"settings.appearance.discreetSigninHint": "Blendet Bilder, das Logo und gespeicherte Konten auf der Anmeldeseite aus.",
 	"settings.appearance.discreetSigninSaved": "Darstellung der Anmeldeseite gespeichert",

@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Не вдалося зберегти",
 	"settings.backups.made": "Бекап створено",
 	"settings.backups.makeFailed": "Не вдалося створити бекап",
-	"settings.backups.confirmRemove": "Прибрати {name}? Це не можна скасувати.",
+	"settings.backups.confirmRemove": "Видалити {name}? Це не можна скасувати.",
 	"settings.backups.deleted": "Бекап видалено",
 	"settings.backups.deleteFailed": "Не вдалося видалити бекап",
 	"settings.backups.confirmRestore": "Відновити {name}? HolyArrs перезапуститься. Зміни після цього бекапу буде втрачено.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Завантажити його може лише власник; попроси його.",
 	"settings.backups.fingerprint": "Відбиток ключа",
 	"settings.backups.downloadKit": "Завантажити набір ключів",
-	"settings.backups.restoreKey": "Щоб відновити: перейменуй на holyarrs.key і поклади в теку конфігурації"
+	"settings.backups.restoreKey": "Щоб відновити, перейменуй його на holyarrs.key і поклади в теку конфігурації"
 }

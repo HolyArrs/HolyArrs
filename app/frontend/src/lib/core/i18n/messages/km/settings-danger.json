@@ -12,5 +12,5 @@
 	"settings.danger.restart": "ចាប់ផ្ដើម HolyArrs ឡើងវិញ",
 	"settings.danger.safe": "ចាប់ផ្ដើមឡើងវិញក្នុងរបៀបសុវត្ថិភាព",
 	"settings.danger.shutdown": "បិទ",
-	"settings.danger.safeNote": "ចាប់ផ្ដើមម្ដងដោយមានតែការចូល ការកំណត់ និងបណ្ណាល័យ។ ប្រើវាពេលផ្នែកមួយរារាំងការចាប់ផ្ដើម។"
+	"settings.danger.safeNote": "ចាប់ផ្ដើមម្ដងដោយមានតែការចូល ការកំណត់ និងបណ្ណាល័យ។ ប្រើវាពេលមុខងារមួយរារាំង HolyArrs មិនឱ្យចាប់ផ្ដើម។"
 }

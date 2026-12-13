@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Olib tashlash",
 	"settings.alerts.packs": "Mavsum to'plamlari",
 	"settings.alerts.packsNote": "Bitta yuklab olish bir nechta qism olib kelganda",
-	"settings.alerts.packLegend": "To'plam uchun xabarlar",
+	"settings.alerts.packLegend": "Fasl to'plami uchun xabarlar",
 	"settings.alerts.onePack": "To'plam uchun bitta xabar",
 	"settings.alerts.onePackHint": "U olib kelgan har bir qismni har qatorda bittadan sanab chiqadi.",
 	"settings.alerts.stillNeeds": "Hali {what} kerak",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bot tokenini qo'ying",
 	"settings.alerts.pasteApp": "Ilova tokenini qo'ying",
 	"settings.alerts.finishTitle": "Xabarlaringizni tugating",
-	"settings.alerts.finishLead": "Bu xabarlar o'chiq holda ko'chib keldi. Har biriga kerakli narsani kiriting, sinov yuboring, so'ng yoqing.",
+	"settings.alerts.finishLead": "Bu xabarlar o'chiq holda import qilindi. Har biriga kerakli narsani kiriting, sinov yuboring, so'ng yoqing.",
 	"settings.alerts.turnOn": "Yoqish",
 	"settings.alerts.turnedOn": "{name} yoqildi",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs xabarlarni elektron pochta orqali yuborish uchun ishlatadigan pochta serverlari.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Reproducir tráileres automáticamente",
 	"settings.appearance.autoplayHint": "Empieza sin sonido, en Explorar, en las páginas de títulos y en las tarjetas de la biblioteca. Nunca en Niños, en móviles, con Reducir movimiento ni con conexiones lentas.",
 	"settings.appearance.signinArt": "Mostrar imágenes de la Biblioteca en la página de inicio de sesión",
-	"settings.appearance.signinArtHint": "Cualquiera puede verlas, sin filtro de clasificación",
+	"settings.appearance.signinArtHint": "Cualquiera puede ver esta imagen. Las clasificaciones por edad no la filtran.",
 	"settings.appearance.discreetSignin": "Inicio de sesión discreto",
 	"settings.appearance.discreetSigninHint": "Oculta las imágenes, el logotipo y las cuentas recordadas en la página de inicio de sesión.",
 	"settings.appearance.discreetSigninSaved": "Aspecto de la página de inicio de sesión guardado",

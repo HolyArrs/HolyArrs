@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "സേവ് ചെയ്യാനായില്ല",
 	"settings.backups.made": "ബാക്കപ്പ് ഉണ്ടാക്കി",
 	"settings.backups.makeFailed": "ബാക്കപ്പ് ഉണ്ടാക്കാനായില്ല",
-	"settings.backups.confirmRemove": "{name} നീക്കം ചെയ്യണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
+	"settings.backups.confirmRemove": "{name} ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല.",
 	"settings.backups.deleted": "ബാക്കപ്പ് ഇല്ലാതാക്കി",
 	"settings.backups.deleteFailed": "ബാക്കപ്പ് ഇല്ലാതാക്കാനായില്ല",
 	"settings.backups.confirmRestore": "{name} പുനഃസ്ഥാപിക്കണോ? HolyArrs റീസ്റ്റാർട്ട് ആകും. അതിനുശേഷമുള്ള മാറ്റങ്ങൾ നഷ്ടപ്പെടും.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "ഉടമയ്ക്ക് മാത്രമേ ഡൗൺലോഡ് ചെയ്യാനാകൂ; അവരോട് ചോദിക്കുക.",
 	"settings.backups.fingerprint": "Key fingerprint",
 	"settings.backups.downloadKit": "Key kit ഡൗൺലോഡ് ചെയ്യുക",
-	"settings.backups.restoreKey": "പുനഃസ്ഥാപിക്കാൻ: holyarrs.key എന്ന് പേര് മാറ്റി config ഫോൾഡറിൽ വെക്കുക"
+	"settings.backups.restoreKey": "പുനഃസ്ഥാപിക്കാൻ, holyarrs.key എന്ന് പേര് മാറ്റി config ഫോൾഡറിൽ വെക്കുക"
 }

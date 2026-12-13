@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Hapus",
 	"settings.alerts.packs": "Paket musim",
 	"settings.alerts.packsNote": "Saat satu unduhan membawa beberapa episode",
-	"settings.alerts.packLegend": "Peringatan untuk paket",
+	"settings.alerts.packLegend": "Peringatan untuk paket musim",
 	"settings.alerts.onePack": "Satu Peringatan untuk paket",
 	"settings.alerts.onePackHint": "Mendaftar setiap episode yang dibawanya, satu per baris.",
 	"settings.alerts.stillNeeds": "Masih perlu {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Tempel token bot",
 	"settings.alerts.pasteApp": "Tempel token aplikasi",
 	"settings.alerts.finishTitle": "Selesaikan Peringatan Anda",
-	"settings.alerts.finishLead": "Peringatan ini datang dalam keadaan mati. Ketik yang dibutuhkan masing-masing, kirim uji coba, lalu nyalakan.",
+	"settings.alerts.finishLead": "Peringatan ini diimpor dalam keadaan mati. Ketik yang dibutuhkan masing-masing, kirim uji coba, lalu nyalakan.",
 	"settings.alerts.turnOn": "Nyalakan",
 	"settings.alerts.turnedOn": "{name} menyala",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Server email yang dipakai HolyArrs untuk mengirim Peringatan lewat email.",
 	"settings.alerts.everyPlace": "For every place"
 }

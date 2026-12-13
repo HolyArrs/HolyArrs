@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Vidējais atbildes laiks dienā",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nesenie izsaukumi",
-	"settings.sourceDetail.noRecent": "Nav izsaukumu. Izmēģini to sadaļā Avoti.",
+	"settings.sourceDetail.noRecent": "Vēl nav izsaukumu. Izmēģini to sadaļā Avoti.",
 	"settings.sourceDetail.when": "Kad",
 	"settings.sourceDetail.what": "Kas",
 	"settings.sourceDetail.result": "Rezultāts",

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Druhy alb",
 	"settings.music.albumKindsHint": "Ostatní se zobrazí, ale nestáhnou se",
 	"settings.music.extraKinds": "Druhy bonusů",
-	"settings.music.extraKindsHint": "Alba s těmito (např. Živé) je mají mít zaškrtnuté",
+	"settings.music.extraKindsHint": "Album označené jedním z nich, třeba Živé, se stáhne jen tehdy, když je zaškrtnuté",
 	"settings.music.pressings": "Lisování, která se počítají",
 	"settings.music.rule": "Které Lisování album sleduje",
 	"settings.music.ruleHint": "Lisování vybrané ručně na stránce alba zůstane.",

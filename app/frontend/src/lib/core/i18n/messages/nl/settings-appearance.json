@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Trailers vanzelf afspelen",
 	"settings.appearance.autoplayHint": "Start gedempt, op Ontdekken, titelpagina's en bibliotheekkaarten. Nooit voor Kids, op telefoons, bij Beweging beperken of bij trage verbindingen.",
 	"settings.appearance.signinArt": "Bibliotheekafbeeldingen tonen op de aanmeldpagina",
-	"settings.appearance.signinArtHint": "Iedereen kan ze zien, zonder filter op leeftijdsklasse",
+	"settings.appearance.signinArtHint": "Iedereen kan deze afbeeldingen zien. Leeftijdsklassen filteren ze niet.",
 	"settings.appearance.discreetSignin": "Discrete aanmelding",
 	"settings.appearance.discreetSigninHint": "Verbergt afbeeldingen, het logo en onthouden accounts op de aanmeldpagina.",
 	"settings.appearance.discreetSigninSaved": "Weergave van de aanmeldpagina opgeslagen",

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Baigėsi {when}",
 	"settings.schedules.failedWith": "Paskutinis paleidimas nepavyko: {error}",
 	"settings.schedules.failed": "Paskutinis paleidimas nepavyko",
-	"settings.schedules.refreshOffNote": "Automatinis filmų duomenų atnaujinimas išjungtas, todėl pavadinimai, datos ir viršeliai gali pasenti. Jau pradėta užklausa gali pasibaigti. Rankinis Bibliotekos atnaujinimas lieka prieinamas.",
+	"settings.schedules.refreshOffNote": "Automatinis filmų duomenų atnaujinimas išjungtas, todėl pavadinimai, datos ir viršeliai gali pasenti. Jau vykstantis atnaujinimas gali pasibaigti. Biblioteką vis tiek galite atnaujinti rankiniu būdu.",
 	"settings.schedules.rescanOffNote": "Ranka pakeisti failai atsiranda tik po Paleisti dabar",
 	"settings.schedules.howOftenRuns": "Kaip dažnai veikia {label}",
 	"settings.schedules.every": "Kas ({unit})",

@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} bibliotēka",
 	"settings.mediaServers.libraryOther": "{n} bibliotēkas",
 	"settings.mediaServers.confirmRemove": "Noņemt {name}? Tas vairs nesaņems atjauninājumus.",
-	"settings.mediaServers.couldntRemove": "Neizdevās noņemt Multivides serveri",
+	"settings.mediaServers.couldntRemove": "Neizdevās noņemt multivides serveri",
 	"settings.mediaServers.imports": "importus",
 	"settings.mediaServers.renames": "pārdēvēšanas",
 	"settings.mediaServers.deletes": "dzēšanas",

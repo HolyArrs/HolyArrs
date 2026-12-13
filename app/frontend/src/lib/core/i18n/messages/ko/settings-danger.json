@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs 다시 시작",
 	"settings.danger.safe": "안전 모드로 다시 시작",
 	"settings.danger.shutdown": "종료",
-	"settings.danger.safeNote": "로그인, 설정, 라이브러리만 켜서 한 번 시작합니다. 파트 때문에 시작이 막힐 때 사용하세요."
+	"settings.danger.safeNote": "로그인, 설정, 라이브러리만 켜서 한 번 시작합니다. 어떤 기능 때문에 HolyArrs가 시작되지 않을 때 사용하세요."
 }

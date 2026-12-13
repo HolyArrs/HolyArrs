@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "အယ်လ်ဘမ် အမျိုးအစားများ",
 	"settings.music.albumKindsHint": "ကျန်သည်များကို စာရင်းပြသော်လည်း ဒေါင်းလုဒ်မလုပ်ပါ",
 	"settings.music.extraKinds": "အပို အမျိုးအစားများ",
-	"settings.music.extraKindsHint": "ဤအရာများပါသော အယ်လ်ဘမ်များ (ဥပမာ Live) အတွက် ၎င်းတို့ကို အမှန်ခြစ်ရမည်",
+	"settings.music.extraKindsHint": "Live ကဲ့သို့ အမှတ်အသားပါသော အယ်လ်ဘမ်ကို အမှန်ခြစ်ထားမှသာ ဒေါင်းလုဒ်လုပ်သည်",
 	"settings.music.pressings": "ထည့်တွက်သော Pressing များ",
 	"settings.music.rule": "အယ်လ်ဘမ်က လိုက်နာမည့် Pressing",
 	"settings.music.ruleHint": "အယ်လ်ဘမ်စာမျက်နှာတွင် လက်ဖြင့်ရွေးထားသော Pressing ကျန်မည်။",

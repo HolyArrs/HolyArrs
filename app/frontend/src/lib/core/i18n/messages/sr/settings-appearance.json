@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Сами пуштај трејлере",
 	"settings.appearance.autoplayHint": "Почиње без звука, на Истражи, страницама наслова и картицама библиотеке. Никад за Децу, на телефонима, Смањено кретање или споре везе.",
 	"settings.appearance.signinArt": "Прикажи слике Библиотеке на страници за пријаву",
-	"settings.appearance.signinArtHint": "Свако их може видети, без филтера по узрасту",
+	"settings.appearance.signinArtHint": "Свако може видети ову слику. Узрасне ознаке је не филтрирају.",
 	"settings.appearance.discreetSignin": "Дискретна пријава",
 	"settings.appearance.discreetSigninHint": "Сакрива слике, логотип и запамћене налоге на страници за пријаву.",
 	"settings.appearance.discreetSigninSaved": "Изглед странице за пријаву је сачуван",

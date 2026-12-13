@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Kunne ikke gemme",
 	"settings.backups.made": "Sikkerhedskopi lavet",
 	"settings.backups.makeFailed": "Kunne ikke lave sikkerhedskopi",
-	"settings.backups.confirmRemove": "Fjern {name}? Det kan ikke fortrydes.",
+	"settings.backups.confirmRemove": "Slet {name}? Det kan ikke fortrydes.",
 	"settings.backups.deleted": "Sikkerhedskopi slettet",
 	"settings.backups.deleteFailed": "Kunne ikke slette sikkerhedskopi",
 	"settings.backups.confirmRestore": "Gendan {name}? HolyArrs genstarter. Ændringer siden da går tabt.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Kun ejeren kan downloade det; bed vedkommende om det.",
 	"settings.backups.fingerprint": "Nøglens fingeraftryk",
 	"settings.backups.downloadKit": "Download nøglesæt",
-	"settings.backups.restoreKey": "Sådan gendanner du: omdøb til holyarrs.key, læg i mappen config",
+	"settings.backups.restoreKey": "For at gendanne skal du omdøbe den til holyarrs.key og lægge den i mappen config",
 	"settings.backups.offPlan": "Fra",
 	"settings.backups.offAbout": "Ingen automatiske sikkerhedskopier, heller ikke før en opdatering. Kopier, du selv laver, virker stadig.",
 	"settings.backups.offKeeps": "Fra beholder de sikkerhedskopier, du allerede har."

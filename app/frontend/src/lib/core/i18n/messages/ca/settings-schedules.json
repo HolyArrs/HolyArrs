@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Acabat {when}",
 	"settings.schedules.failedWith": "L'última execució ha fallat: {error}",
 	"settings.schedules.failed": "L'última execució ha fallat",
-	"settings.schedules.refreshOffNote": "Les actualitzacions automàtiques dels detalls de pel·lícules estan desactivades, així que noms, dates i il·lustracions es poden quedar obsolets. Una petició ja en curs es pot acabar. L'actualització manual de la Biblioteca continua disponible.",
+	"settings.schedules.refreshOffNote": "Les actualitzacions automàtiques dels detalls de pel·lícules estan desactivades, així que noms, dates i il·lustracions es poden desactualitzar. Una actualització ja en curs es pot acabar. Encara pots actualitzar la Biblioteca a mà.",
 	"settings.schedules.rescanOffNote": "Els fitxers canviats a mà només apareixen després d'Executa ara",
 	"settings.schedules.howOftenRuns": "Amb quina freqüència s'executa {label}",
 	"settings.schedules.every": "Cada ({unit})",

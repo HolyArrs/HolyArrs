@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Retirer",
 	"settings.alerts.packs": "Packs de saison",
 	"settings.alerts.packsNote": "Quand un téléchargement apporte plusieurs épisodes",
-	"settings.alerts.packLegend": "Alertes pour un pack",
+	"settings.alerts.packLegend": "Alertes pour un pack de saison",
 	"settings.alerts.onePack": "Une alerte pour le pack",
 	"settings.alerts.onePackHint": "Liste chaque épisode apporté, un par ligne.",
 	"settings.alerts.stillNeeds": "Il manque encore {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Collez le jeton du bot",
 	"settings.alerts.pasteApp": "Collez le jeton d'application",
 	"settings.alerts.finishTitle": "Terminez vos alertes",
-	"settings.alerts.finishLead": "Ces alertes sont arrivées désactivées. Saisissez ce qu'il manque à chacune, envoyez un test, puis activez-la.",
+	"settings.alerts.finishLead": "Ces alertes ont été importées désactivées. Saisissez ce qu'il manque à chacune, envoyez un test, puis activez-la.",
 	"settings.alerts.turnOn": "Activer",
 	"settings.alerts.turnedOn": "{name} est activée",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "Les serveurs de messagerie qu'HolyArrs utilise pour envoyer les alertes par e-mail.",
 	"settings.alerts.everyPlace": "For every place"
 }

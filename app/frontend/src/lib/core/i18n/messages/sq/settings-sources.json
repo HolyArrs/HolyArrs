@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Hiq {name}",
 	"settings.sources.remove": "Hiq",
 	"settings.sources.bridge": "Lidh Jackett ose Prowlarr",
-	"settings.sources.off": "Burimet janë joaktive",
+	"settings.sources.off": "Kërkimi është joaktiv",
 	"settings.sources.offText": "HolyArrs nuk kërkon dhe nuk merr. Shkarkimet që shton në Shkarkuesin tënd importohen ende.",
 	"settings.sources.openParts": "Hap Pjesët",
 	"settings.sources.offState": "Joaktiv",

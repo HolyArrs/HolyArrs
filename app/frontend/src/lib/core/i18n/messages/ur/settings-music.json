@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "البم کی اقسام",
 	"settings.music.albumKindsHint": "باقی دکھائے جاتے ہیں مگر ڈاؤن لوڈ نہیں ہوتے",
 	"settings.music.extraKinds": "اضافی اقسام",
-	"settings.music.extraKindsHint": "ان (جیسے Live) والے البم کے لیے ان پر نشان ضروری ہے",
+	"settings.music.extraKindsHint": "ان میں سے کسی ایک سے نشان زد البم، جیسے Live، صرف تب ڈاؤن لوڈ ہوتا ہے جب اس پر نشان لگا ہو",
 	"settings.music.pressings": "گنی جانے والی پریسنگ",
 	"settings.music.rule": "البم کون سی پریسنگ اپناتا ہے",
 	"settings.music.ruleHint": "البم صفحے پر ہاتھ سے چنی گئی پریسنگ برقرار رہتی ہے۔",

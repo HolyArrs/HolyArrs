@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} ಮುಗಿಯಿತು",
 	"settings.schedules.failedWith": "ಕೊನೆಯ ಚಾಲನೆ ವಿಫಲವಾಯಿತು: {error}",
 	"settings.schedules.failed": "ಕೊನೆಯ ಚಾಲನೆ ವಿಫಲವಾಯಿತು",
-	"settings.schedules.refreshOffNote": "ಸ್ವಯಂಚಾಲಿತ ಸಿನಿಮಾ ವಿವರ ನವೀಕರಣಗಳು ಆಫ್ ಆಗಿವೆ, ಆದ್ದರಿಂದ ಹೆಸರುಗಳು, ದಿನಾಂಕಗಳು ಮತ್ತು ಚಿತ್ರಗಳು ಹಳೆಯದಾಗಬಹುದು. ಈಗಾಗಲೇ ನಡೆಯುತ್ತಿರುವ ವಿನಂತಿ ಮುಗಿಯಬಹುದು. ಕೈಯಾರೆ ಲೈಬ್ರರಿ ರಿಫ್ರೆಶ್ ಲಭ್ಯವಿರುತ್ತದೆ.",
+	"settings.schedules.refreshOffNote": "ಸ್ವಯಂಚಾಲಿತ ಸಿನಿಮಾ ವಿವರ ನವೀಕರಣಗಳು ಆಫ್ ಆಗಿವೆ, ಆದ್ದರಿಂದ ಹೆಸರುಗಳು, ದಿನಾಂಕಗಳು ಮತ್ತು ಚಿತ್ರಗಳು ಹಳೆಯದಾಗಬಹುದು. ಈಗಾಗಲೇ ನಡೆಯುತ್ತಿರುವ ರಿಫ್ರೆಶ್ ಮುಗಿಯಬಹುದು. ನೀವು ಇನ್ನೂ ಲೈಬ್ರರಿಯನ್ನು ಕೈಯಾರೆ ರಿಫ್ರೆಶ್ ಮಾಡಬಹುದು.",
 	"settings.schedules.rescanOffNote": "ಕೈಯಾರೆ ಬದಲಿಸಿದ ಫೈಲ್‌ಗಳು ಈಗ ನಡೆಸಿ ನಂತರವೇ ಕಾಣುತ್ತವೆ",
 	"settings.schedules.howOftenRuns": "{label} ಎಷ್ಟು ಬಾರಿ ನಡೆಯುತ್ತದೆ",
 	"settings.schedules.every": "ಪ್ರತಿ ({unit})",

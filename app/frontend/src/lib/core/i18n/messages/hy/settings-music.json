@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Ալբոմի տեսակներ",
 	"settings.music.albumKindsHint": "Մյուսները ցուցակված են, բայց չեն ներբեռնվում",
 	"settings.music.extraKinds": "Լրացուցիչ տեսակներ",
-	"settings.music.extraKindsHint": "Սրանցով ալբոմները (օրինակ՝ Live) պահանջում են դրանց նշումը",
+	"settings.music.extraKindsHint": "Դրանցից մեկով նշված ալբոմը (օրինակ՝ Live) ներբեռնվում է միայն, եթե այն նշված է",
 	"settings.music.pressings": "Հաշվվող տպաքանակներ",
 	"settings.music.rule": "Ալբոմի որ տպաքանակին հետևել",
 	"settings.music.ruleHint": "Ալբոմի էջում ձեռքով ընտրված Տպաքանակը մնում է։",

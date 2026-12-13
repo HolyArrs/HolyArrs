@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Standarder for film og tv gemt",
-	"settings.titleDefaults.title": "Standarder for film og tv",
-	"settings.titleDefaults.titleReadOnly": "Standarder for film og tv, skrivebeskyttet",
+	"settings.titleDefaults.saved": "Standarder for film og serier gemt",
+	"settings.titleDefaults.title": "Standarder for film og serier",
+	"settings.titleDefaults.titleReadOnly": "Standarder for film og serier, skrivebeskyttet",
 	"settings.titleDefaults.readOnly": "For at ændre disse kræves tilladelsen til indstillinger.",
 	"settings.titleDefaults.movies": "Film",
 	"settings.titleDefaults.folder": "Biblioteksmappe",

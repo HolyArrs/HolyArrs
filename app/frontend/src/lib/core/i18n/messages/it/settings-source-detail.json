@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Tempo di risposta medio al giorno",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Chiamate recenti",
-	"settings.sourceDetail.noRecent": "Nessuna chiamata. Provala da Fonti.",
+	"settings.sourceDetail.noRecent": "Nessuna chiamata finora. Provala da Fonti.",
 	"settings.sourceDetail.when": "Quando",
 	"settings.sourceDetail.what": "Cosa",
 	"settings.sourceDetail.result": "Risultato",

@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Kendu",
 	"settings.alerts.packs": "Denboraldi-paketeak",
 	"settings.alerts.packsNote": "Deskarga batek hainbat atal ekartzen dituenean",
-	"settings.alerts.packLegend": "Pakete baterako abisuak",
+	"settings.alerts.packLegend": "Denboraldi-pakete baterako abisuak",
 	"settings.alerts.onePack": "Abisu bat paketerako",
 	"settings.alerts.onePackHint": "Ekarri dituen atal guztiak zerrendatzen ditu, bat lerro bakoitzeko.",
 	"settings.alerts.stillNeeds": "Oraindik falta da: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Itsatsi bot tokena",
 	"settings.alerts.pasteApp": "Itsatsi aplikazio-tokena",
 	"settings.alerts.finishTitle": "Amaitu zure abisuak",
-	"settings.alerts.finishLead": "Abisu hauek desaktibatuta iritsi dira. Idatzi bakoitzak behar duena, bidali proba bat eta gero aktibatu.",
+	"settings.alerts.finishLead": "Abisu hauek desaktibatuta inportatu dira. Idatzi bakoitzak behar duena, bidali proba bat eta gero aktibatu.",
 	"settings.alerts.turnOn": "Aktibatu",
 	"settings.alerts.turnedOn": "Aktibatuta: {name}",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs-ek abisuak posta elektronikoz bidaltzeko erabiltzen dituen posta-zerbitzariak.",
 	"settings.alerts.everyPlace": "For every place"
 }

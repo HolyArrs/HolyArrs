@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gemiddelde responstijd per dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Recente aanroepen",
-	"settings.sourceDetail.noRecent": "Geen aanroepen. Test de bron via Bronnen.",
+	"settings.sourceDetail.noRecent": "Nog geen aanroepen. Test de bron via Bronnen.",
 	"settings.sourceDetail.when": "Wanneer",
 	"settings.sourceDetail.what": "Wat",
 	"settings.sourceDetail.result": "Resultaat",

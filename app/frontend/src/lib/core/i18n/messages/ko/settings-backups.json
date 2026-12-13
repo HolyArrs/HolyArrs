@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "소유자만 다운로드할 수 있습니다. 소유자에게 요청하세요.",
 	"settings.backups.fingerprint": "키 지문",
 	"settings.backups.downloadKit": "키 키트 다운로드",
-	"settings.backups.restoreKey": "복원하려면 holyarrs.key로 이름을 바꾸고 설정 폴더에 넣으세요"
+	"settings.backups.restoreKey": "복원하려면 이름을 holyarrs.key로 바꾸고 config 폴더에 넣으세요"
 }

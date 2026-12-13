@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Dewiswch gyfrif Plentyn os yw plant yn defnyddio'r rhwydwaith hwn. Os caiff y person hwnnw ei dynnu, mae pawb yn mewngofnodi eto.",
 	"settings.signIn.ownerLine": "Perchennog · yn gallu newid popeth",
 	"settings.signIn.adminLine": "Gweinyddwr · yn gallu newid gosodiadau",
-	"settings.signIn.memberLine": "Aelod · yn gallu gofyn am deitlau",
+	"settings.signIn.memberLine": "Aelod · yn gallu gwneud cais am deitlau",
 	"settings.signIn.homeNets": "Rhwydweithiau cartref",
 	"settings.signIn.homeNetsHint": "Un i bob llinell, fel 192.168.1.0/24. Hyd at 32.",
 	"settings.signIn.linesFixOne": "Mae angen trwsio 1 llinell",

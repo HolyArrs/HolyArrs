@@ -39,5 +39,5 @@
 "settings.backups.ownerOnlyKit": "ダウンロードできるのはオーナーだけです。オーナーに依頼してください。",
 "settings.backups.fingerprint": "キーのフィンガープリント",
 "settings.backups.downloadKit": "キーキットをダウンロード",
-"settings.backups.restoreKey": "復元するには: 名前を holyarrs.key に変えて、config フォルダーに置きます"
+"settings.backups.restoreKey": "復元するには、名前を holyarrs.key に変えて config フォルダーに置きます"
 }

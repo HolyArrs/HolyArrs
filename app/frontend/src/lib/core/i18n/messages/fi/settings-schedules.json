@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Päättyi {when}",
 	"settings.schedules.failedWith": "Viimeisin ajo epäonnistui: {error}",
 	"settings.schedules.failed": "Viimeisin ajo epäonnistui",
-	"settings.schedules.refreshOffNote": "Elokuvatietojen automaattiset päivitykset ovat pois päältä, joten nimet, päivämäärät ja kuvat voivat vanhentua. Jo käynnissä oleva pyyntö voi silti valmistua. Kirjaston manuaalinen päivitys on edelleen käytettävissä.",
+	"settings.schedules.refreshOffNote": "Elokuvatietojen automaattiset päivitykset ovat pois päältä, joten nimet, päivämäärät ja kuvat voivat vanhentua. Jo käynnissä oleva päivitys voi silti valmistua. Voit yhä päivittää Kirjaston käsin.",
 	"settings.schedules.rescanOffNote": "Käsin muutetut tiedostot näkyvät vasta kohdan Aja nyt jälkeen",
 	"settings.schedules.howOftenRuns": "Kuinka usein {label} ajetaan",
 	"settings.schedules.every": "Joka ({unit})",

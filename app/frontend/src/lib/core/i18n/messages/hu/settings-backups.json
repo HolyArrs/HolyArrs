@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Nem sikerült menteni",
 	"settings.backups.made": "Biztonsági mentés elkészült",
 	"settings.backups.makeFailed": "A biztonsági mentés nem sikerült",
-	"settings.backups.confirmRemove": "Eltávolítja ezt: {name}? Ez nem vonható vissza.",
+	"settings.backups.confirmRemove": "Törli ezt: {name}? Ez nem vonható vissza.",
 	"settings.backups.deleted": "Biztonsági mentés törölve",
 	"settings.backups.deleteFailed": "A biztonsági mentés törlése nem sikerült",
 	"settings.backups.confirmRestore": "Visszaállítja ezt: {name}? A HolyArrs újraindul. Az azóta történt módosítások elvesznek.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Csak a tulajdonos töltheti le; kérje meg rá.",
 	"settings.backups.fingerprint": "Kulcs ujjlenyomata",
 	"settings.backups.downloadKit": "Kulcscsomag letöltése",
-	"settings.backups.restoreKey": "Visszaállításhoz: nevezze át holyarrs.key-re, és tegye a config mappába",
+	"settings.backups.restoreKey": "Visszaállításhoz nevezze át holyarrs.key-re, és tegye a config mappába",
 	"settings.backups.offPlan": "Ki",
 	"settings.backups.offAbout": "Nincs automatikus biztonsági mentés, frissítés előtt sem. A saját kezűleg készített mentések továbbra is működnek.",
 	"settings.backups.offKeeps": "A Ki megtartja a már meglévő biztonsági mentéseket."

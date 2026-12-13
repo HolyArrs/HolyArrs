@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "రోజుకు సగటు స్పందన సమయం",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ఇటీవలి కాల్‌లు",
-	"settings.sourceDetail.noRecent": "కాల్‌లు లేవు. మూలాల నుండి పరీక్షించండి.",
+	"settings.sourceDetail.noRecent": "ఇంకా కాల్‌లు లేవు. మూలాల నుండి పరీక్షించండి.",
 	"settings.sourceDetail.when": "ఎప్పుడు",
 	"settings.sourceDetail.what": "ఏమిటి",
 	"settings.sourceDetail.result": "ఫలితం",

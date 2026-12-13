@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Đã lưu mặc định cho phim và phim bộ",
-	"settings.titleDefaults.title": "Mặc định cho phim và phim bộ",
-	"settings.titleDefaults.titleReadOnly": "Mặc định cho phim và phim bộ, chỉ xem",
+	"settings.titleDefaults.saved": "Đã lưu mặc định cho phim và chương trình",
+	"settings.titleDefaults.title": "Mặc định cho phim và chương trình",
+	"settings.titleDefaults.titleReadOnly": "Mặc định cho phim và chương trình, chỉ xem",
 	"settings.titleDefaults.readOnly": "Muốn đổi các mục này cần quyền cài đặt.",
 	"settings.titleDefaults.movies": "Phim",
 	"settings.titleDefaults.folder": "Thư mục thư viện",

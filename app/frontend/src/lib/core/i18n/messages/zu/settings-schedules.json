@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Kuphele {when}",
 	"settings.schedules.failedWith": "Ukusebenza kokugcina kwehlulekile: {error}",
 	"settings.schedules.failed": "Ukusebenza kokugcina kwehlulekile",
-	"settings.schedules.refreshOffNote": "Ukubuyekeza okuzenzakalelayo kwemininingwane yamamuvi kuvaliwe, ngakho amagama, izinsuku nezithombe kungaphelelwa yisikhathi. Isicelo esesiqhubeka singaqeda. Ukuvuselela iLabhulali ngesandla kusatholakala.",
+	"settings.schedules.refreshOffNote": "Ukubuyekeza okuzenzakalelayo kwemininingwane yamamuvi kuvaliwe, ngakho amagama, izinsuku nezithombe kungaphelelwa yisikhathi. Ukuvuselela okusaqhubeka kungaqeda. Ungakwazi ukuvuselela iLabhulali ngesandla.",
 	"settings.schedules.rescanOffNote": "Amafayela ashintshwe ngesandla avela kuphela emva kokuthi Sebenzisa manje",
 	"settings.schedules.howOftenRuns": "U-{label} usebenza kangaki",
 	"settings.schedules.every": "Njalo ({unit})",

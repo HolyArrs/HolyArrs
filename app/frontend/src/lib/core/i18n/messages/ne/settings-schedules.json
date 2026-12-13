@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} सकियो",
 	"settings.schedules.failedWith": "पछिल्लो चलाइ असफल: {error}",
 	"settings.schedules.failed": "पछिल्लो चलाइ असफल",
-	"settings.schedules.refreshOffNote": "फिल्म विवरणको स्वचालित अपडेट बन्द छ, त्यसैले नाम, मिति र चित्रहरू पुराना हुन सक्छन्। चलिरहेको अनुरोध सकिन सक्छ। हातले लाइब्रेरी रिफ्रेस गर्न अझै मिल्छ।",
+	"settings.schedules.refreshOffNote": "फिल्म विवरणको स्वचालित अपडेट बन्द छ, त्यसैले नाम, मिति र चित्रहरू पुराना हुन सक्छन्। चलिरहेको रिफ्रेस सकिन सक्छ। तपाईं अझै हातले लाइब्रेरी रिफ्रेस गर्न सक्नुहुन्छ।",
 	"settings.schedules.rescanOffNote": "हातले बदलिएका फाइलहरू अहिले चलाउनुहोस् पछि मात्र देखिन्छन्",
 	"settings.schedules.howOftenRuns": "{label} कति पटक चल्छ",
 	"settings.schedules.every": "हरेक ({unit})",

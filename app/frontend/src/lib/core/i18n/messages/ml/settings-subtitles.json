@@ -111,7 +111,7 @@
 	"settings.subtitles.trSaved": "വിവർത്തകൻ സേവ് ചെയ്തു",
 	"settings.subtitles.machineMade": "യന്ത്രം ഉണ്ടാക്കിയ സബ്ടൈറ്റിലുകൾ",
 	"settings.subtitles.machineMadeHint": "മനുഷ്യൻ ഉണ്ടാക്കിയ ഫയൽ ഇല്ലാത്തപ്പോൾ മാത്രം ഉപയോഗിക്കും. മനുഷ്യന്റെ ഫയൽ പിന്നീട് അതിനെ മാറ്റിസ്ഥാപിക്കും.",
-	"settings.subtitles.clean": "വൃത്തിയാക്കൽ",
+	"settings.subtitles.clean": "സബ്ടൈറ്റിലുകൾ വൃത്തിയാക്കുക",
 	"settings.subtitles.cleanDesc": "HolyArrs സേവ് ചെയ്യുന്ന ഓരോ സബ്ടൈറ്റിലിലും നടക്കും. ഓരോ ഭാഷയ്ക്കും സ്വന്തം ഘട്ടങ്ങളാകാം.",
 	"settings.subtitles.cleanAds": "പരസ്യ, ക്രെഡിറ്റ് വരികൾ നീക്കം ചെയ്യുക",
 	"settings.subtitles.cleanAdsHint": "തുടക്കത്തിലും അവസാനത്തിലുമുള്ള “Subtitles by” പോലുള്ള വരികൾ, സൈറ്റ് പേരുകൾ, ലിങ്കുകൾ.",

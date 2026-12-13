@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Movies and TV defaults saved",
-	"settings.titleDefaults.title": "Movies and TV defaults",
-	"settings.titleDefaults.titleReadOnly": "Movies and TV defaults, read only",
+	"settings.titleDefaults.saved": "Movie and show defaults saved",
+	"settings.titleDefaults.title": "Movie and show defaults",
+	"settings.titleDefaults.titleReadOnly": "Movie and show defaults, read only",
 	"settings.titleDefaults.readOnly": "Changing these needs the settings permission.",
 	"settings.titleDefaults.movies": "Movies",
 	"settings.titleDefaults.folder": "Library folder",

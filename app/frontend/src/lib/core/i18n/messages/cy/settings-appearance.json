@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Chwarae rhaghysbysebion ar eu pennau eu hunain",
 	"settings.appearance.autoplayHint": "Yn dechrau'n ddistaw, ar Archwilio, tudalennau teitl a chardiau'r llyfrgell. Byth i Blant, ffonau, Lleihau symud na chysylltiadau araf.",
 	"settings.appearance.signinArt": "Dangos celf y Llyfrgell ar y dudalen mewngofnodi",
-	"settings.appearance.signinArtHint": "Gall unrhyw un eu gweld, heb hidlydd sgôr",
+	"settings.appearance.signinArtHint": "Gall unrhyw un weld y gwaith celf hwn. Nid yw graddfeydd oedran yn ei hidlo.",
 	"settings.appearance.discreetSignin": "Mewngofnodi cynnil",
 	"settings.appearance.discreetSigninHint": "Cuddio gwaith celf, y logo a chyfrifon wedi'u cofio ar y dudalen mewngofnodi.",
 	"settings.appearance.discreetSigninSaved": "Golwg mewngofnodi wedi'i gadw",

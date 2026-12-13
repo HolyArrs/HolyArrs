@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Оны тек иесі жүктей алады; одан сұраңыз.",
 	"settings.backups.fingerprint": "Кілт іздері",
 	"settings.backups.downloadKit": "Кілт жинағын жүктеу",
-	"settings.backups.restoreKey": "Қалпына келтіру үшін: holyarrs.key деп атын өзгертіп, config қалтасына салыңыз"
+	"settings.backups.restoreKey": "Қалпына келтіру үшін оның атын holyarrs.key деп өзгертіп, config қалтасына салыңыз"
 }

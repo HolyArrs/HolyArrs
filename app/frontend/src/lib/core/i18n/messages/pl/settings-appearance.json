@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Odtwarzaj zwiastuny samoczynnie",
 	"settings.appearance.autoplayHint": "Startuje bez dźwięku, w Odkrywaj, na stronach tytułów i kartach biblioteki. Nigdy dla kont Dziecko, na telefonach, przy Ogranicz ruch ani przy wolnym połączeniu.",
 	"settings.appearance.signinArt": "Pokaż grafiki Biblioteki na stronie logowania",
-	"settings.appearance.signinArtHint": "Widzi je każdy, bez filtra ocen wiekowych",
+	"settings.appearance.signinArtHint": "Tę grafikę widzi każdy. Oceny wiekowe jej nie filtrują.",
 	"settings.appearance.discreetSignin": "Dyskretne logowanie",
 	"settings.appearance.discreetSigninHint": "Ukrywa grafiki, logo i zapamiętane konta na stronie logowania.",
 	"settings.appearance.discreetSigninSaved": "Zapisano wygląd strony logowania",

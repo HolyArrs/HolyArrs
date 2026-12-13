@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Défauts films et télé enregistrés",
-	"settings.titleDefaults.title": "Défauts films et télé",
-	"settings.titleDefaults.titleReadOnly": "Défauts films et télé, lecture seule",
+	"settings.titleDefaults.saved": "Défauts films et séries enregistrés",
+	"settings.titleDefaults.title": "Défauts films et séries",
+	"settings.titleDefaults.titleReadOnly": "Défauts films et séries, lecture seule",
 	"settings.titleDefaults.readOnly": "Changer ceci demande la permission des réglages.",
 	"settings.titleDefaults.movies": "Films",
 	"settings.titleDefaults.folder": "Dossier de bibliothèque",

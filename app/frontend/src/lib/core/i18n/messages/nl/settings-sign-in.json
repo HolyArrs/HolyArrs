@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "Kies een Kind-account als kinderen dit netwerk gebruiken. Wordt die persoon verwijderd, dan logt iedereen weer in.",
 	"settings.signIn.ownerLine": "Eigenaar · mag alles wijzigen",
 	"settings.signIn.adminLine": "Beheerder · mag instellingen wijzigen",
-	"settings.signIn.memberLine": "Lid · mag titels aanvragen",
+	"settings.signIn.memberLine": "Lid · kan titels aanvragen",
 	"settings.signIn.homeNets": "Thuisnetwerken",
 	"settings.signIn.homeNetsHint": "Eén per regel, zoals 192.168.1.0/24. Tot 32.",
 	"settings.signIn.linesFixOne": "1 regel moet worden verbeterd",

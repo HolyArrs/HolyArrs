@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Llojet e albumeve",
 	"settings.music.albumKindsHint": "Të tjerët listohen, por nuk shkarkohen",
 	"settings.music.extraKinds": "Llojet shtesë",
-	"settings.music.extraKindsHint": "Albumet me këto (p.sh. Live) kërkojnë që të shënohen",
+	"settings.music.extraKindsHint": "Një album i shënuar me një prej tyre, si Live, shkarkohet vetëm nëse është i zgjedhur",
 	"settings.music.pressings": "Shtypjet që llogariten",
 	"settings.music.rule": "Cilën shtypje ndjek një album",
 	"settings.music.ruleHint": "Një Shtypje e zgjedhur me dorë në faqen e albumit mbetet.",

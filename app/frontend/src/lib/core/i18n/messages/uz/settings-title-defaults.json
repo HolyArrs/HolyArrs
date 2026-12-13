@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Film va serial standartlari saqlandi",
-	"settings.titleDefaults.title": "Film va serial standartlari",
-	"settings.titleDefaults.titleReadOnly": "Film va serial standartlari, faqat o'qish",
+	"settings.titleDefaults.saved": "Film va shou standartlari saqlandi",
+	"settings.titleDefaults.title": "Film va shou standartlari",
+	"settings.titleDefaults.titleReadOnly": "Film va shou standartlari, faqat o'qish",
 	"settings.titleDefaults.readOnly": "Bularni o'zgartirish uchun sozlamalar ruxsati kerak.",
 	"settings.titleDefaults.movies": "Filmlar",
 	"settings.titleDefaults.folder": "Kutubxona papkasi",

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Lauk {when}",
 	"settings.schedules.failedWith": "Síðasta keyrsla mistókst: {error}",
 	"settings.schedules.failed": "Síðasta keyrsla mistókst",
-	"settings.schedules.refreshOffNote": "Sjálfvirkar uppfærslur kvikmyndaupplýsinga eru óvirkar, svo nöfn, dagsetningar og myndskreytingar geta orðið úreltar. Beiðni sem er þegar í gangi getur lokið. Handvirk uppfærsla safnsins er áfram í boði.",
+	"settings.schedules.refreshOffNote": "Sjálfvirkar uppfærslur kvikmyndaupplýsinga eru óvirkar, svo nöfn, dagsetningar og myndskreytingar geta úrelst. Uppfærsla sem er þegar í gangi getur lokið. Þú getur samt uppfært safnið handvirkt.",
 	"settings.schedules.rescanOffNote": "Skrár sem breytt er í höndunum birtast aðeins eftir Keyra núna",
 	"settings.schedules.howOftenRuns": "Hversu oft {label} keyrir",
 	"settings.schedules.every": "Á hverjum ({unit})",

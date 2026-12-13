@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "సేవ్ కాలేదు",
 	"settings.backups.made": "బ్యాకప్ చేయబడింది",
 	"settings.backups.makeFailed": "బ్యాకప్ చేయలేకపోయాం",
-	"settings.backups.confirmRemove": "{name}ను తీసివేయాలా? దీన్ని రద్దు చేయలేం.",
+	"settings.backups.confirmRemove": "{name}ను తొలగించాలా? దీన్ని రద్దు చేయలేం.",
 	"settings.backups.deleted": "బ్యాకప్ తొలగించబడింది",
 	"settings.backups.deleteFailed": "బ్యాకప్ తొలగించలేకపోయాం",
 	"settings.backups.confirmRestore": "{name}ను పునరుద్ధరించాలా? HolyArrs రీస్టార్ట్ అవుతుంది. అప్పటి నుండి చేసిన మార్పులు పోతాయి.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "యజమాని మాత్రమే డౌన్‌లోడ్ చేయగలరు; వారిని అడగండి.",
 	"settings.backups.fingerprint": "కీ ఫింగర్‌ప్రింట్",
 	"settings.backups.downloadKit": "కీ కిట్ డౌన్‌లోడ్",
-	"settings.backups.restoreKey": "పునరుద్ధరించడానికి: holyarrs.keyగా పేరు మార్చి, config ఫోల్డర్‌లో పెట్టండి"
+	"settings.backups.restoreKey": "పునరుద్ధరించడానికి, దీనికి holyarrs.key అని పేరు మార్చి config ఫోల్డర్‌లో పెట్టండి"
 }

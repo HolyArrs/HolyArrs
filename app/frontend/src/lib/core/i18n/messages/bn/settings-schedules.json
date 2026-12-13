@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "শেষ হয়েছে {when}",
 	"settings.schedules.failedWith": "শেষ রান ব্যর্থ হয়েছে: {error}",
 	"settings.schedules.failed": "শেষ রান ব্যর্থ হয়েছে",
-	"settings.schedules.refreshOffNote": "সিনেমার বিবরণের স্বয়ংক্রিয় আপডেট বন্ধ, তাই নাম, তারিখ ও আর্টওয়ার্ক পুরোনো হয়ে যেতে পারে। চলমান একটি রিকোয়েস্ট শেষ হতে পারে। হাতে লাইব্রেরি রিফ্রেশ করা যাবে।",
+	"settings.schedules.refreshOffNote": "সিনেমার বিবরণের স্বয়ংক্রিয় আপডেট বন্ধ, তাই নাম, তারিখ ও আর্টওয়ার্ক পুরোনো হয়ে যেতে পারে। ইতিমধ্যে চলমান রিফ্রেশ শেষ হতে পারে। আপনি এখনো হাতে লাইব্রেরি রিফ্রেশ করতে পারেন।",
 	"settings.schedules.rescanOffNote": "হাতে বদলানো ফাইল শুধু এখনই চালান-এর পরে দেখা যায়",
 	"settings.schedules.howOftenRuns": "{label} কত ঘন ঘন চলে",
 	"settings.schedules.every": "প্রতি ({unit})",

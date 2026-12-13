@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Ngumnikazi kuphela ongalilanda; mcele akwenze.",
 	"settings.backups.fingerprint": "Isigxivizo sokhiye",
 	"settings.backups.downloadKit": "Landa iqoqo lokhiye",
-	"settings.backups.restoreKey": "Ukuze ubuyisele: qamba kabusha ibe holyarrs.key, uyifake kufolda ye-config"
+	"settings.backups.restoreKey": "Ukuze ubuyisele, liqambe kabusha libe holyarrs.key bese ulifaka kufolda ye-config"
 }

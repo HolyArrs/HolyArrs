@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Imeshindwa kuhifadhi",
 	"settings.backups.made": "Hifadhi rudufu imetengenezwa",
 	"settings.backups.makeFailed": "Imeshindwa kutengeneza hifadhi rudufu",
-	"settings.backups.confirmRemove": "Ondoa {name}? Hili haliwezi kutenduliwa.",
+	"settings.backups.confirmRemove": "Futa {name}? Hili haliwezi kutenduliwa.",
 	"settings.backups.deleted": "Hifadhi rudufu imefutwa",
 	"settings.backups.deleteFailed": "Imeshindwa kufuta hifadhi rudufu",
 	"settings.backups.confirmRestore": "Rejesha {name}? HolyArrs itaanza upya. Mabadiliko tangu wakati huo yatapotea.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Mmiliki pekee anaweza kukipakua; mwombe afanye hivyo.",
 	"settings.backups.fingerprint": "Alama ya ufunguo",
 	"settings.backups.downloadKit": "Pakua kifurushi cha ufunguo",
-	"settings.backups.restoreKey": "Kurejesha: ipe jina holyarrs.key, iweke kwenye folda ya config"
+	"settings.backups.restoreKey": "Kurejesha, ipe jina holyarrs.key na uiweke kwenye folda ya config"
 }

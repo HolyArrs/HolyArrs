@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name}-ийг устгах",
 	"settings.sources.remove": "Устгах",
 	"settings.sources.bridge": "Jackett эсвэл Prowlarr холбох",
-	"settings.sources.off": "Эх сурвалжууд унтраалттай",
+	"settings.sources.off": "Хайлт унтраалттай",
 	"settings.sources.offText": "HolyArrs хайхгүй, татахгүй. Татагчдаа нэмсэн татаж авалт импортлогдсоор байна.",
 	"settings.sources.openParts": "Хэсгүүдийг нээх",
 	"settings.sources.offState": "Унтраалттай",

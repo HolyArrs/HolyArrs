@@ -50,7 +50,7 @@
 	"settings.users.someone": "누군가",
 	"settings.users.ended": "종료됨",
 	"settings.users.openUntil": "{date}까지 유효",
-	"settings.users.title": "사용자 및 역할",
+	"settings.users.title": "사용자",
 	"settings.users.invite": "사람 초대",
 	"settings.users.inviteLink": "초대 링크.",
 	"settings.users.worksOnce": "한 번만 사용할 수 있으니 지금 복사하세요.",

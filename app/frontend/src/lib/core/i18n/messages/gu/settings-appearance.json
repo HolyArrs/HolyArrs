@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ટ્રેલર આપમેળે ચલાવો",
 	"settings.appearance.autoplayHint": "મ્યૂટમાં શરૂ થાય છે, શોધખોળ, શીર્ષક પેજ અને લાઇબ્રેરી કાર્ડ પર. Kids, ફોન, Reduce motion કે ધીમા કનેક્શન માટે ક્યારેય નહીં.",
 	"settings.appearance.signinArt": "સાઇન-ઇન પેજ પર લાઇબ્રેરી ચિત્રો બતાવો",
-	"settings.appearance.signinArtHint": "કોઈ પણ તેને જોઈ શકે છે, રેટિંગ ફિલ્ટર વગર",
+	"settings.appearance.signinArtHint": "આ આર્ટ કોઈ પણ જોઈ શકે છે. ઉંમર રેટિંગ તેને ફિલ્ટર કરતું નથી.",
 	"settings.appearance.discreetSignin": "ગુપ્ત સાઇન-ઇન",
 	"settings.appearance.discreetSigninHint": "સાઇન-ઇન પેજ પર ચિત્રો, લોગો અને યાદ રાખેલાં એકાઉન્ટ છુપાવો.",
 	"settings.appearance.discreetSigninSaved": "સાઇન-ઇન દેખાવ સેવ થયો",

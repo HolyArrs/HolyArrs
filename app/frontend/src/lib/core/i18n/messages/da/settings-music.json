@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumtyper",
 	"settings.music.albumKindsHint": "Andre vises, men downloades ikke",
 	"settings.music.extraKinds": "Ekstratyper",
-	"settings.music.extraKindsHint": "Albums med disse (f.eks. Live) kræver, at de er markeret",
+	"settings.music.extraKindsHint": "Et album markeret med en, f.eks. Live, downloades kun, hvis den er markeret",
 	"settings.music.pressings": "Udgaver, der tæller",
 	"settings.music.rule": "Hvilken Udgave et album følger",
 	"settings.music.ruleHint": "En Udgave, du vælger i hånden på albumsiden, bliver ved med at gælde.",

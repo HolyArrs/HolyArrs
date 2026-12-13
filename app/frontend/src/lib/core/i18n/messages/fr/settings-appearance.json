@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Lire les bandes-annonces automatiquement",
 	"settings.appearance.autoplayHint": "Démarre sans son, sur Explorer, les pages des titres et les cartes de la bibliothèque. Jamais pour Enfants, sur téléphone, avec Réduire les animations ou les connexions lentes.",
 	"settings.appearance.signinArt": "Afficher les visuels de la Bibliothèque sur la page de connexion",
-	"settings.appearance.signinArtHint": "Tout le monde peut les voir, sans filtre de classification",
+	"settings.appearance.signinArtHint": "Tout le monde peut voir ces visuels. La classification par âge ne les filtre pas.",
 	"settings.appearance.discreetSignin": "Connexion discrète",
 	"settings.appearance.discreetSigninHint": "Masque les visuels, le logo et les comptes mémorisés sur la page de connexion.",
 	"settings.appearance.discreetSigninSaved": "Apparence de la page de connexion enregistrée",

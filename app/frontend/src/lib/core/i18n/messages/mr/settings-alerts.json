@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "काढा",
 	"settings.alerts.packs": "सीझन पॅक",
 	"settings.alerts.packsNote": "जेव्हा एका डाउनलोडमध्ये अनेक भाग येतात",
-	"settings.alerts.packLegend": "पॅकसाठी सूचना",
+	"settings.alerts.packLegend": "सीझन पॅकसाठी सूचना",
 	"settings.alerts.onePack": "पॅकसाठी एकच सूचना",
 	"settings.alerts.onePackHint": "आलेला प्रत्येक भाग दाखवते, ओळीत एक.",
 	"settings.alerts.stillNeeds": "अजून {what} हवे",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "बॉट टोकन पेस्ट करा",
 	"settings.alerts.pasteApp": "ॲप टोकन पेस्ट करा",
 	"settings.alerts.finishTitle": "तुमच्या सूचना पूर्ण करा",
-	"settings.alerts.finishLead": "या सूचना बंद स्थितीत आल्या. प्रत्येकीला लागणारे टाइप करा, चाचणी पाठवा, मग ती चालू करा.",
+	"settings.alerts.finishLead": "या सूचना बंद स्थितीत इम्पोर्ट झाल्या. प्रत्येकीला लागणारे टाइप करा, चाचणी पाठवा, मग ती चालू करा.",
 	"settings.alerts.turnOn": "चालू करा",
 	"settings.alerts.turnedOn": "{name} चालू आहे",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs ईमेलने Alerts पाठवण्यासाठी वापरत असलेले मेल सर्व्हर.",
 	"settings.alerts.everyPlace": "For every place"
 }

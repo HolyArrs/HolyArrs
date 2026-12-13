@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Albumtyper",
 	"settings.music.albumKindsHint": "Andra listas men laddas inte ned",
 	"settings.music.extraKinds": "Extra typer",
-	"settings.music.extraKindsHint": "Album med dessa (t.ex. Live) kräver att de markeras",
+	"settings.music.extraKindsHint": "Ett album märkt med en av dem, t.ex. Live, laddas bara ned om den är bockad",
 	"settings.music.pressings": "Pressningar som räknas",
 	"settings.music.rule": "Vilken pressning ett album följer",
 	"settings.music.ruleHint": "En pressning som valts för hand på albumsidan blir kvar.",

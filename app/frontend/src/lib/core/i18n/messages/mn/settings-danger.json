@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs-ыг дахин эхлүүлэх",
 	"settings.danger.safe": "Аюулгүй горимд дахин эхлүүлэх",
 	"settings.danger.shutdown": "Унтраах",
-	"settings.danger.safeNote": "Зөвхөн нэвтрэлт, Тохиргоо, Сантай нэг удаа эхэлнэ. Хэсэг эхлэлийг саатуулбал ашигла."
+	"settings.danger.safeNote": "Зөвхөн нэвтрэлт, Тохиргоо, Сантай нэг удаа эхэлнэ. Ямар нэг боломж HolyArrs-ийг эхлүүлэхэд саад болбол ашигла."
 }

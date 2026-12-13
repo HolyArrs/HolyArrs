@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Filmų ir TV numatytieji išsaugoti",
-	"settings.titleDefaults.title": "Filmų ir TV numatytieji",
-	"settings.titleDefaults.titleReadOnly": "Filmų ir TV numatytieji, tik peržiūrai",
+	"settings.titleDefaults.saved": "Filmų ir serialų numatytieji išsaugoti",
+	"settings.titleDefaults.title": "Filmų ir serialų numatytieji",
+	"settings.titleDefaults.titleReadOnly": "Filmų ir serialų numatytieji, tik peržiūrai",
 	"settings.titleDefaults.readOnly": "Šiems nustatymams keisti reikia nustatymų teisės.",
 	"settings.titleDefaults.movies": "Filmai",
 	"settings.titleDefaults.folder": "Bibliotekos aplankas",

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Врсте албума",
 	"settings.music.albumKindsHint": "Остали су наведени, али се не преузимају",
 	"settings.music.extraKinds": "Врсте додатака",
-	"settings.music.extraKindsHint": "Албуми са овим (нпр. уживо) захтевају да буду означени",
+	"settings.music.extraKindsHint": "Албум означен једном од њих, нпр. уживо, преузима се само ако је штиклирана",
 	"settings.music.pressings": "Издања која се рачунају",
 	"settings.music.rule": "Које Издање албум прати",
 	"settings.music.ruleHint": "Издање одабрано ручно на страници албума остаје.",

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} खत्म हुआ",
 	"settings.schedules.failedWith": "पिछला रन फ़ेल हुआ: {error}",
 	"settings.schedules.failed": "पिछला रन फ़ेल हुआ",
-	"settings.schedules.refreshOffNote": "फ़िल्म की जानकारी का अपने-आप अपडेट बंद है, इसलिए नाम, तारीख़ें और आर्टवर्क पुराने पड़ सकते हैं। चल रही कोई रिक्वेस्ट पूरी हो सकती है। लाइब्रेरी को हाथ से रीफ़्रेश करना अब भी हो सकता है।",
+	"settings.schedules.refreshOffNote": "फ़िल्म की जानकारी का अपने-आप अपडेट बंद है, इसलिए नाम, तारीख़ें और आर्टवर्क पुराने हो सकते हैं। पहले से चल रहा रीफ़्रेश पूरा हो सकता है। लाइब्रेरी को आप अब भी हाथ से रीफ़्रेश कर सकते हैं।",
 	"settings.schedules.rescanOffNote": "हाथ से बदली फ़ाइलें सिर्फ़ अभी चलाएं के बाद दिखती हैं",
 	"settings.schedules.howOftenRuns": "{label} कितनी बार चलता है",
 	"settings.schedules.every": "हर ({unit})",

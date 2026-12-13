@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Luaj trailerët vetë",
 	"settings.appearance.autoplayHint": "Nis pa zë, te Eksploro, faqet e titujve dhe kartat e bibliotekës. Kurrë për Fëmijët, telefonat, Lëvizje e reduktuar apo lidhje të ngadalta.",
 	"settings.appearance.signinArt": "Shfaq artin e Bibliotekës në faqen e hyrjes",
-	"settings.appearance.signinArtHint": "Kushdo mund t'i shohë, pa filtër vlerësimi",
+	"settings.appearance.signinArtHint": "Kushdo mund ta shohë këtë art. Vlerësimet e moshës nuk e filtrojnë.",
 	"settings.appearance.discreetSignin": "Hyrje e matur",
 	"settings.appearance.discreetSigninHint": "Fshih artin, logon dhe llogaritë e mbajtura mend në faqen e hyrjes.",
 	"settings.appearance.discreetSigninSaved": "Pamja e hyrjes u ruajt",

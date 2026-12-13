@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Альбом түрлері",
 	"settings.music.albumKindsHint": "Басқалары тізімде көрсетіледі, бірақ жүктелмейді",
 	"settings.music.extraKinds": "Қосымша түрлер",
-	"settings.music.extraKindsHint": "Осылары бар альбомдар (мысалы, Live) үшін олар белгіленуі керек",
+	"settings.music.extraKindsHint": "Осының бірімен белгіленген альбом, мысалы Live, тек ол белгіленсе ғана жүктеледі",
 	"settings.music.pressings": "Есептелетін басылымдар",
 	"settings.music.rule": "Альбом қай Басылымды ұстанады",
 	"settings.music.ruleHint": "Альбом бетінде қолмен таңдалған Басылым сақталады.",

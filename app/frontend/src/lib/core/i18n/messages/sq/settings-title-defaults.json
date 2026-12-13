@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Parazgjedhjet e filmave dhe TV u ruajtën",
-	"settings.titleDefaults.title": "Parazgjedhjet e filmave dhe TV",
-	"settings.titleDefaults.titleReadOnly": "Parazgjedhjet e filmave dhe TV, vetëm për lexim",
+	"settings.titleDefaults.saved": "Parazgjedhjet e filmave dhe serialeve u ruajtën",
+	"settings.titleDefaults.title": "Parazgjedhjet e filmave dhe serialeve",
+	"settings.titleDefaults.titleReadOnly": "Parazgjedhjet e filmave dhe serialeve, vetëm për lexim",
 	"settings.titleDefaults.readOnly": "Ndryshimi i tyre kërkon lejen e cilësimeve.",
 	"settings.titleDefaults.movies": "Filma",
 	"settings.titleDefaults.folder": "Dosja e bibliotekës",

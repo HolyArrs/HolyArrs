@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name} ကို ဖယ်ရှားရန်",
 	"settings.sources.remove": "ဖယ်ရှားရန်",
 	"settings.sources.bridge": "Jackett သို့မဟုတ် Prowlarr ကို ချိတ်ရန်",
-	"settings.sources.off": "Source များ ပိတ်ထားသည်",
+	"settings.sources.off": "ရှာဖွေမှု ပိတ်ထားသည်",
 	"settings.sources.offText": "HolyArrs သည် ရှာဖွေခြင်း သို့မဟုတ် ယူခြင်း မလုပ်ပါ။ သင့် Downloader တွင် ထည့်သော ဒေါင်းလုဒ်များ ဆက်သွင်းမည်။",
 	"settings.sources.openParts": "Parts ကို ဖွင့်ရန်",
 	"settings.sources.offState": "ပိတ်",

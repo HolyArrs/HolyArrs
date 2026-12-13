@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs ਮੁੜ ਚਾਲੂ ਕਰੋ",
 	"settings.danger.safe": "ਸੁਰੱਖਿਅਤ ਮੋਡ ਵਿੱਚ ਮੁੜ ਚਾਲੂ ਕਰੋ",
 	"settings.danger.shutdown": "ਬੰਦ ਕਰੋ",
-	"settings.danger.safeNote": "ਇੱਕ ਵਾਰ ਸਿਰਫ਼ ਸਾਈਨ-ਇਨ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਚਾਲੂ ਹੁੰਦਾ ਹੈ। ਜਦੋਂ ਕੋਈ ਹਿੱਸਾ ਸ਼ੁਰੂਆਤ ਰੋਕੇ ਤਾਂ ਵਰਤੋ।"
+	"settings.danger.safeNote": "ਇੱਕ ਵਾਰ ਸਿਰਫ਼ ਸਾਈਨ-ਇਨ, ਸੈਟਿੰਗਾਂ ਅਤੇ ਲਾਇਬ੍ਰੇਰੀ ਨਾਲ ਚਾਲੂ ਹੁੰਦਾ ਹੈ। ਜਦੋਂ ਕੋਈ ਫ਼ੀਚਰ HolyArrs ਨੂੰ ਚਾਲੂ ਹੋਣ ਤੋਂ ਰੋਕੇ ਤਾਂ ਵਰਤੋ।"
 }

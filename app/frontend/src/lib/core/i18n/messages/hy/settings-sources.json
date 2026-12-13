@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Հեռացնել {name}-ը",
 	"settings.sources.remove": "Հեռացնել",
 	"settings.sources.bridge": "Կապել Jackett կամ Prowlarr",
-	"settings.sources.off": "Աղբյուրներն անջատված են",
+	"settings.sources.off": "Որոնումն անջատված է",
 	"settings.sources.offText": "HolyArrs-ը չի որոնում և չի վերցնում։ Ձեր Ներբեռնիչում ավելացված ներբեռնումները դեռ ներմուծվում են։",
 	"settings.sources.openParts": "Բացել Մասերը",
 	"settings.sources.offState": "Անջատված",

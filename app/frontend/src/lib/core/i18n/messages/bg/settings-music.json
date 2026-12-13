@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Видове албуми",
 	"settings.music.albumKindsHint": "Останалите се показват, но не се изтеглят",
 	"settings.music.extraKinds": "Видове допълнения",
-	"settings.music.extraKindsHint": "Албумите с такива (напр. на живо) изискват да са отметнати",
+	"settings.music.extraKindsHint": "Албум, отбелязан с някой от тях, напр. на живо, се изтегля само ако е отметнат",
 	"settings.music.pressings": "Издания, които се броят",
 	"settings.music.rule": "Кое издание следва един албум",
 	"settings.music.ruleHint": "Издание, избрано ръчно на страницата на албума, остава.",

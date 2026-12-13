@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "সিনেমা ও টিভি ডিফল্ট সেভ হয়েছে",
-	"settings.titleDefaults.title": "সিনেমা ও টিভি ডিফল্ট",
-	"settings.titleDefaults.titleReadOnly": "সিনেমা ও টিভি ডিফল্ট, শুধু পড়ার জন্য",
+	"settings.titleDefaults.saved": "সিনেমা ও শো ডিফল্ট সেভ হয়েছে",
+	"settings.titleDefaults.title": "সিনেমা ও শো ডিফল্ট",
+	"settings.titleDefaults.titleReadOnly": "সিনেমা ও শো ডিফল্ট, শুধু পড়ার জন্য",
 	"settings.titleDefaults.readOnly": "এগুলো বদলাতে সেটিংসের অনুমতি লাগে।",
 	"settings.titleDefaults.movies": "সিনেমা",
 	"settings.titleDefaults.folder": "লাইব্রেরি ফোল্ডার",

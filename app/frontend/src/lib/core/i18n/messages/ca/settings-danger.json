@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Reinicia HolyArrs",
 	"settings.danger.safe": "Reinicia en mode segur",
 	"settings.danger.shutdown": "Atura",
-	"settings.danger.safeNote": "S'engega una sola vegada amb només l'inici de sessió, la Configuració i la Biblioteca. Fes-ho servir quan una Part bloqueja l'arrencada."
+	"settings.danger.safeNote": "S'engega una sola vegada amb només l'inici de sessió, la Configuració i la Biblioteca. Fes-ho servir quan una funció impedeix que HolyArrs s'engegui."
 }

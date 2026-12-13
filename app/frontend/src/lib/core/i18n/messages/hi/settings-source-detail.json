@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "रोज़ का औसत रिस्पॉन्स टाइम",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "हाल के कॉल",
-	"settings.sourceDetail.noRecent": "कोई कॉल नहीं। सोर्स से टेस्ट करें।",
+	"settings.sourceDetail.noRecent": "अभी कोई कॉल नहीं। सोर्स से टेस्ट करें।",
 	"settings.sourceDetail.when": "कब",
 	"settings.sourceDetail.what": "क्या",
 	"settings.sourceDetail.result": "नतीजा",

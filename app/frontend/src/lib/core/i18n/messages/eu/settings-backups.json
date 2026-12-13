@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "Ezin izan da gorde",
 	"settings.backups.made": "Babeskopia egin da",
 	"settings.backups.makeFailed": "Ezin izan da babeskopia egin",
-	"settings.backups.confirmRemove": "{name} kendu? Ezin da desegin.",
+	"settings.backups.confirmRemove": "{name} ezabatu? Ezin da desegin.",
 	"settings.backups.deleted": "Babeskopia ezabatu da",
 	"settings.backups.deleteFailed": "Ezin izan da babeskopia ezabatu",
 	"settings.backups.confirmRestore": "{name} leheneratu? HolyArrs berrabiaraziko da. Ordutik egindako aldaketak galduko dira.",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "Jabeak soilik deskarga dezake; eskatu berari.",
 	"settings.backups.fingerprint": "Gakoaren hatz-marka",
 	"settings.backups.downloadKit": "Deskargatu gako-kita",
-	"settings.backups.restoreKey": "Leheneratzeko: aldatu izena holyarrs.key-ra eta jarri config karpetan"
+	"settings.backups.restoreKey": "Leheneratzeko, aldatu izena holyarrs.key-ra eta jarri config karpetan"
 }

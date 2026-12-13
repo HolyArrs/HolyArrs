@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Mathau o albwm",
 	"settings.music.albumKindsHint": "Caiff eraill eu rhestru ond nid eu lawrlwytho",
 	"settings.music.extraKinds": "Mathau ychwanegol",
-	"settings.music.extraKindsHint": "Mae angen ticio'r rhain ar gyfer albymau sydd â nhw (e.e. Byw)",
+	"settings.music.extraKindsHint": "Dim ond os yw wedi'i dicio y caiff albwm sydd wedi'i farcio ag un, fel Byw, ei lawrlwytho",
 	"settings.music.pressings": "Gwasgiadau sy'n cyfrif",
 	"settings.music.rule": "Pa Wasgiad mae albwm yn ei ddilyn",
 	"settings.music.ruleHint": "Mae Gwasgiad a ddewiswyd â llaw ar dudalen yr albwm yn aros.",

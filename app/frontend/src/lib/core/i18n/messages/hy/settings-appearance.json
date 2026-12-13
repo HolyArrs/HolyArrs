@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Նվագարկել թրեյլերներն ինքնուրույն",
 	"settings.appearance.autoplayHint": "Սկսվում է առանց ձայնի՝ Բացահայտելում, վերնագրի էջերում և գրադարանի քարտերում։ Երբեք Kids-ի, հեռախոսների, Reduce motion-ի կամ դանդաղ կապի դեպքում։",
 	"settings.appearance.signinArt": "Ցույց տալ Գրադարանի նկարները մուտքի էջում",
-	"settings.appearance.signinArtHint": "Ցանկացածը կարող է տեսնել դրանք՝ առանց տարիքային զտիչի",
+	"settings.appearance.signinArtHint": "Այս նկարը կարող է տեսնել ցանկացածը։ Տարիքային վարկանիշները այն չեն զտում։",
 	"settings.appearance.discreetSignin": "Զուսպ մուտք",
 	"settings.appearance.discreetSigninHint": "Թաքցնել նկարները, լոգոն և հիշված հաշիվները մուտքի էջում։",
 	"settings.appearance.discreetSigninSaved": "Մուտքի տեսքը պահպանվեց",

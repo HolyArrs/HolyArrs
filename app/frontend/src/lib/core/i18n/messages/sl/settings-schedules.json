@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Končano {when}",
 	"settings.schedules.failedWith": "Zadnji zagon ni uspel: {error}",
 	"settings.schedules.failed": "Zadnji zagon ni uspel",
-	"settings.schedules.refreshOffNote": "Samodejne posodobitve podrobnosti filmov so izklopljene, zato lahko imena, datumi in slike zastarijo. Zahteva, ki je že v teku, se lahko konča. Ročna osvežitev knjižnice ostaja na voljo.",
+	"settings.schedules.refreshOffNote": "Samodejne posodobitve podrobnosti filmov so izklopljene, zato lahko imena, datumi in slike zastarijo. Osvežitev, ki že teče, se lahko konča. Knjižnico lahko še vedno osvežiš ročno.",
 	"settings.schedules.rescanOffNote": "Ročno spremenjene datoteke se pokažejo šele po Zaženi zdaj",
 	"settings.schedules.howOftenRuns": "Kako pogosto teče {label}",
 	"settings.schedules.every": "Vsakih ({unit})",

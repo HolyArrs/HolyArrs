@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Povprečni odzivni čas na dan",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nedavni klici",
-	"settings.sourceDetail.noRecent": "Ni klicev. Preizkusi ga v Virih.",
+	"settings.sourceDetail.noRecent": "Še ni klicev. Preizkusi ga v Virih.",
 	"settings.sourceDetail.when": "Kdaj",
 	"settings.sourceDetail.what": "Kaj",
 	"settings.sourceDetail.result": "Rezultat",

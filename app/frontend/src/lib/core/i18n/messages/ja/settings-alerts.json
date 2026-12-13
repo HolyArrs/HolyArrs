@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "削除",
 	"settings.alerts.packs": "シーズンパック",
 	"settings.alerts.packsNote": "1 回のダウンロードで複数のエピソードが届いたとき",
-	"settings.alerts.packLegend": "パックの通知",
+	"settings.alerts.packLegend": "シーズンパックの通知",
 	"settings.alerts.onePack": "パックにつき 1 件の通知",
 	"settings.alerts.onePackHint": "届いたエピソードをすべて、1 行ずつ並べます。",
 	"settings.alerts.stillNeeds": "まだ必要: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "ボットトークンを貼り付け",
 	"settings.alerts.pasteApp": "アプリトークンを貼り付け",
 	"settings.alerts.finishTitle": "通知の設定を仕上げる",
-	"settings.alerts.finishLead": "これらの通知はオフの状態で移りました。それぞれに必要なものを入力し、テストを送ってからオンにしてください。",
+	"settings.alerts.finishLead": "これらの通知はオフのままインポートされました。それぞれに必要なものを入力し、テストを送ってからオンにしてください。",
 	"settings.alerts.turnOn": "オンにする",
 	"settings.alerts.turnedOn": "{name} はオンです",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs が通知をメールで送るのに使うメールサーバー。",
 	"settings.alerts.everyPlace": "For every place"
 }

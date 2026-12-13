@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Průměrná doba odezvy za den",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Nedávná volání",
-	"settings.sourceDetail.noRecent": "Žádná volání. Otestujte to ve Zdrojích.",
+	"settings.sourceDetail.noRecent": "Zatím žádná volání. Otestujte to ve Zdrojích.",
 	"settings.sourceDetail.when": "Kdy",
 	"settings.sourceDetail.what": "Co",
 	"settings.sourceDetail.result": "Výsledek",

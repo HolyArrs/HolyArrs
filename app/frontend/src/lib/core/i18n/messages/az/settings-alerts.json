@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Sil",
 	"settings.alerts.packs": "Mövsüm paketləri",
 	"settings.alerts.packsNote": "Bir yükləmə bir neçə bölüm gətirəndə",
-	"settings.alerts.packLegend": "Paket üçün bildirişlər",
+	"settings.alerts.packLegend": "Mövsüm paketi üçün bildirişlər",
 	"settings.alerts.onePack": "Paket üçün bir bildiriş",
 	"settings.alerts.onePackHint": "Gətirdiyi hər bölümü sətir-sətir sadalayır.",
 	"settings.alerts.stillNeeds": "Hələ lazımdır: {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Bot tokenini yapışdırın",
 	"settings.alerts.pasteApp": "Tətbiq tokenini yapışdırın",
 	"settings.alerts.finishTitle": "Bildirişlərinizi tamamlayın",
-	"settings.alerts.finishLead": "Bu bildirişlər söndürülmüş gəldi. Hər birinə lazım olanı yazın, sınaq göndərin, sonra yandırın.",
+	"settings.alerts.finishLead": "Bu bildirişlər söndürülmüş idxal olundu. Hər birinə lazım olanı yazın, sınaq göndərin, sonra yandırın.",
 	"settings.alerts.turnOn": "Yandır",
 	"settings.alerts.turnedOn": "{name} yandırıldı",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs-ın bildirişləri e-poçtla göndərmək üçün istifadə etdiyi poçt serverləri.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Bitdi {when}",
 	"settings.schedules.failedWith": "Son işləmə alınmadı: {error}",
 	"settings.schedules.failed": "Son işləmə alınmadı",
-	"settings.schedules.refreshOffNote": "Film məlumatlarının avtomatik yenilənməsi söndürülüb, ona görə adlar, tarixlər və şəkillər köhnələ bilər. Artıq gedən sorğu bitə bilər. Kitabxananı əl ilə yeniləmək mümkün qalır.",
+	"settings.schedules.refreshOffNote": "Film məlumatlarının avtomatik yenilənməsi söndürülüb, ona görə adlar, tarixlər və şəkillər köhnələ bilər. Artıq gedən yeniləmə bitə bilər. Kitabxananı yenə də əl ilə yeniləyə bilərsiniz.",
 	"settings.schedules.rescanOffNote": "Əl ilə dəyişdirilmiş fayllar yalnız İndi işlət-dən sonra görünür",
 	"settings.schedules.howOftenRuns": "{label} nə qədər tez-tez işləyir",
 	"settings.schedules.every": "Hər ({unit})",

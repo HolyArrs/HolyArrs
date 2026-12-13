@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "საშუალო პასუხის დრო დღეში",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "ბოლო ზარები",
-	"settings.sourceDetail.noRecent": "ზარები არ არის. შეამოწმეთ წყაროებიდან.",
+	"settings.sourceDetail.noRecent": "ზარები ჯერ არ არის. შეამოწმეთ წყაროებიდან.",
 	"settings.sourceDetail.when": "როდის",
 	"settings.sourceDetail.what": "რა",
 	"settings.sourceDetail.result": "შედეგი",

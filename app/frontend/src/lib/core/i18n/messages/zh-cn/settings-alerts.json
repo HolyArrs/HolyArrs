@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "移除",
 	"settings.alerts.packs": "整季合集",
 	"settings.alerts.packsNote": "当一次下载带来多集时",
-	"settings.alerts.packLegend": "合集通知",
+	"settings.alerts.packLegend": "整季合集通知",
 	"settings.alerts.onePack": "整个合集一条通知",
 	"settings.alerts.onePackHint": "列出它带来的每一集，每行一集。",
 	"settings.alerts.stillNeeds": "还需要{what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "粘贴机器人令牌",
 	"settings.alerts.pasteApp": "粘贴应用令牌",
 	"settings.alerts.finishTitle": "完成通知设置",
-	"settings.alerts.finishLead": "这些通知导入后处于关闭状态。填好每条所需内容，发送测试，然后开启。",
+	"settings.alerts.finishLead": "这些通知导入时处于关闭状态。填好每条所需内容，发送测试，然后开启。",
 	"settings.alerts.turnOn": "开启",
 	"settings.alerts.turnedOn": "{name} 已开启",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "HolyArrs 通过电子邮件发送通知时使用的邮件服务器。",
 	"settings.alerts.everyPlace": "For every place"
 }

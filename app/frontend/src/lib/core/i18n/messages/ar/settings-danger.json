@@ -12,5 +12,5 @@
 	"settings.danger.restart": "إعادة تشغيل HolyArrs",
 	"settings.danger.safe": "إعادة التشغيل في الوضع الآمن",
 	"settings.danger.shutdown": "إيقاف التشغيل",
-	"settings.danger.safeNote": "يبدأ مرة واحدة بتسجيل الدخول والإعدادات والمكتبة فقط. استخدمه عندما يمنع قسم بدء التشغيل."
+	"settings.danger.safeNote": "يبدأ مرة واحدة بتسجيل الدخول والإعدادات والمكتبة فقط. استخدمه عندما تمنع ميزة HolyArrs من البدء."
 }

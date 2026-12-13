@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Durchschnittliche Antwortzeit pro Tag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Letzte Aufrufe",
-	"settings.sourceDetail.noRecent": "Keine Aufrufe. Teste sie unter Quellen.",
+	"settings.sourceDetail.noRecent": "Noch keine Aufrufe. Teste sie unter Quellen.",
 	"settings.sourceDetail.when": "Wann",
 	"settings.sourceDetail.what": "Was",
 	"settings.sourceDetail.result": "Ergebnis",

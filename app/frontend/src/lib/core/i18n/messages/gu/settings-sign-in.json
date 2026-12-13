@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "લોકોએ શેર કરવાનું સર્વર",
 	"settings.signIn.anyServer": "કોઈપણ સર્વર",
 	"settings.signIn.typeId": "સર્વર ID લખો",
-	"settings.signIn.serverId": "લોકોએ શેર કરવાનું સર્વર id (વૈકલ્પિક)",
+	"settings.signIn.serverId": "લોકોએ શેર કરવાનું સર્વર ID (વૈકલ્પિક)",
 	"settings.signIn.serverIdHint": "જેમની સાથે શેર છે તેઓ જ જોડાઈ શકે",
 	"settings.signIn.serverAddress": "{app} સર્વર સરનામું",
 	"settings.signIn.test": "ટેસ્ટ",

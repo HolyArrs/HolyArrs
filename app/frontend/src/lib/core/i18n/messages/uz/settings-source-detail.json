@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Kunlik o'rtacha javob vaqti",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "So'nggi so'rovlar",
-	"settings.sourceDetail.noRecent": "So'rovlar yo'q. Uni Manbalardan sinab ko'ring.",
+	"settings.sourceDetail.noRecent": "Hali so'rovlar yo'q. Uni Manbalardan sinab ko'ring.",
 	"settings.sourceDetail.when": "Qachon",
 	"settings.sourceDetail.what": "Nima",
 	"settings.sourceDetail.result": "Natija",

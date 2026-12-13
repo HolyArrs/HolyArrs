@@ -16,7 +16,7 @@
 	"settings.backups.couldntSave": "محفوظ نہیں ہو سکا",
 	"settings.backups.made": "بیک اپ بن گیا",
 	"settings.backups.makeFailed": "بیک اپ نہیں بن سکا",
-	"settings.backups.confirmRemove": "{name} ہٹائیں؟ یہ واپس نہیں ہو سکتا۔",
+	"settings.backups.confirmRemove": "{name} حذف کریں؟ یہ واپس نہیں ہو سکتا۔",
 	"settings.backups.deleted": "بیک اپ حذف ہو گیا",
 	"settings.backups.deleteFailed": "بیک اپ حذف نہیں ہو سکا",
 	"settings.backups.confirmRestore": "{name} بحال کریں؟ HolyArrs دوبارہ شروع ہوگا۔ اس کے بعد کی تبدیلیاں ضائع ہو جائیں گی۔",
@@ -39,5 +39,5 @@
 	"settings.backups.ownerOnlyKit": "اسے صرف مالک ڈاؤن لوڈ کر سکتا ہے؛ ان سے کہیں۔",
 	"settings.backups.fingerprint": "کی فنگر پرنٹ",
 	"settings.backups.downloadKit": "کی کٹ ڈاؤن لوڈ کریں",
-	"settings.backups.restoreKey": "بحال کرنے کے لیے: نام بدل کر holyarrs.key رکھیں، config فولڈر میں ڈالیں"
+	"settings.backups.restoreKey": "بحال کرنے کے لیے اس کا نام بدل کر holyarrs.key رکھیں اور config فولڈر میں ڈالیں"
 }

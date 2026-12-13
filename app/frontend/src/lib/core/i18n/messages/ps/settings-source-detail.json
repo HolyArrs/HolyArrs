@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "په ورځ کې منځنی د ځواب وخت",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "وروستۍ غوښتنې",
-	"settings.sourceDetail.noRecent": "غوښتنې نه شته. له Sources څخه یې وازمویه.",
+	"settings.sourceDetail.noRecent": "تر اوسه غوښتنې نه شته. له Sources څخه یې وازمویه.",
 	"settings.sourceDetail.when": "کله",
 	"settings.sourceDetail.what": "څه",
 	"settings.sourceDetail.result": "پایله",

@@ -3,7 +3,7 @@
 	"settings.mediaServers.libraryOne": "{n} bibliotek",
 	"settings.mediaServers.libraryOther": "{n} biblioteker",
 	"settings.mediaServers.confirmRemove": "Fjern {name}? Den får ikke flere opdateringer.",
-	"settings.mediaServers.couldntRemove": "Kunne ikke fjerne Medieserver",
+	"settings.mediaServers.couldntRemove": "Kunne ikke fjerne medieserver",
 	"settings.mediaServers.imports": "importer",
 	"settings.mediaServers.renames": "omdøbninger",
 	"settings.mediaServers.deletes": "sletninger",

@@ -1,7 +1,7 @@
 {
-	"settings.titleDefaults.saved": "Кино ба ТВ-ийн анхдагч тохиргоо хадгалагдлаа",
-	"settings.titleDefaults.title": "Кино ба ТВ-ийн анхдагч тохиргоо",
-	"settings.titleDefaults.titleReadOnly": "Кино ба ТВ-ийн анхдагч тохиргоо, зөвхөн унших",
+	"settings.titleDefaults.saved": "Кино ба шоуны анхдагч тохиргоо хадгалагдлаа",
+	"settings.titleDefaults.title": "Кино ба шоуны анхдагч тохиргоо",
+	"settings.titleDefaults.titleReadOnly": "Кино ба шоуны анхдагч тохиргоо, зөвхөн унших",
 	"settings.titleDefaults.readOnly": "Эдгээрийг өөрчлөхөд тохиргооны эрх хэрэгтэй.",
 	"settings.titleDefaults.movies": "Кино",
 	"settings.titleDefaults.folder": "Сангийн хавтас",

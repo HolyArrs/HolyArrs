@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "दररोजचा सरासरी प्रतिसाद वेळ",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "अलीकडील कॉल्स",
-	"settings.sourceDetail.noRecent": "कॉल्स नाहीत. Sources मधून चाचणी करा.",
+	"settings.sourceDetail.noRecent": "अजून कॉल्स नाहीत. Sources मधून चाचणी करा.",
 	"settings.sourceDetail.when": "केव्हा",
 	"settings.sourceDetail.what": "काय",
 	"settings.sourceDetail.result": "निकाल",

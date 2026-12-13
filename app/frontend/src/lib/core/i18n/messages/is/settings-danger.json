@@ -12,5 +12,5 @@
 	"settings.danger.restart": "Endurræsa HolyArrs",
 	"settings.danger.safe": "Endurræsa í öruggum ham",
 	"settings.danger.shutdown": "Slökkva",
-	"settings.danger.safeNote": "Ræsir einu sinni með aðeins innskráningu, stillingum og safni. Notaðu það þegar hluti kemur í veg fyrir ræsingu."
+	"settings.danger.safeNote": "Ræsir einu sinni með aðeins innskráningu, stillingum og safni. Notaðu það þegar eiginleiki kemur í veg fyrir að HolyArrs ræsist."
 }

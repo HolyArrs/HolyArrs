@@ -106,7 +106,7 @@
 	"settings.signIn.whoHint": "اختر حساب طفل إن كان الأطفال يستخدمون هذه الشبكة. إذا حُذف ذلك الشخص، يسجّل الجميع الدخول من جديد.",
 	"settings.signIn.ownerLine": "المالك · يغيّر كل شيء",
 	"settings.signIn.adminLine": "مشرف · يغيّر الإعدادات",
-	"settings.signIn.memberLine": "عضو · يطلب العناوين",
+	"settings.signIn.memberLine": "عضو · يمكنه طلب العناوين",
 	"settings.signIn.homeNets": "شبكات المنزل",
 	"settings.signIn.homeNetsHint": "واحدة في كل سطر، مثل 192.168.1.0/24. حتى 32.",
 	"settings.signIn.linesFixOne": "سطر واحد يحتاج إصلاحًا",

@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "ټریلرونه پخپله وغږوئ",
 	"settings.appearance.autoplayHint": "بې غږه پیلېږي، په سپړنه، د سرلیک پاڼو او د کتابتون کارتونو کې. هېڅکله د ماشومانو، تلیفونونو، د کم حرکت یا ورو اتصالونو لپاره نه.",
 	"settings.appearance.signinArt": "د ننوتو په پاڼه کې د کتابتون انځورونه وښایئ",
-	"settings.appearance.signinArtHint": "هر څوک یې لیدلی شي، پرته له درجې فلټر",
+	"settings.appearance.signinArtHint": "دا انځور هر څوک لیدلی شي. د عمر درجې یې نه فلټر کوي.",
 	"settings.appearance.discreetSignin": "پټه ننوتنه",
 	"settings.appearance.discreetSigninHint": "د ننوتو په پاڼه کې انځورونه، لوګو او یاد شوي حسابونه پټ کړئ.",
 	"settings.appearance.discreetSigninSaved": "د ننوتو بڼه خوندي شوه",

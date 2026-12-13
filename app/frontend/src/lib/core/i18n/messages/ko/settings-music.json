@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "앨범 종류",
 	"settings.music.albumKindsHint": "나머지는 목록에만 표시되고 다운로드되지 않습니다",
 	"settings.music.extraKinds": "부가 종류",
-	"settings.music.extraKindsHint": "이런 표시(예: 라이브)가 붙은 앨범은 여기에서 체크해야 합니다",
+	"settings.music.extraKindsHint": "Live처럼 표시가 붙은 앨범은 여기서 체크해야만 다운로드됩니다",
 	"settings.music.pressings": "인정할 발매판",
 	"settings.music.rule": "앨범이 따르는 발매판",
 	"settings.music.ruleHint": "앨범 페이지에서 직접 고른 발매판은 유지됩니다.",

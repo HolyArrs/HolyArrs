@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Esita treilereid iseenesest",
 	"settings.appearance.autoplayHint": "Algab hääletult, jaotises Avasta, pealkirjade lehtedel ja kogu kaartidel. Mitte kunagi lastele, telefonides, liikumise vähendamise puhul ega aeglase ühenduse korral.",
 	"settings.appearance.signinArt": "Näita sisselogimislehel meediakogu pilte",
-	"settings.appearance.signinArtHint": "Igaüks näeb neid, ilma vanusepiirangu filtrita",
+	"settings.appearance.signinArtHint": "Seda pilti näeb igaüks. Vanusepiirangud seda ei filtreeri.",
 	"settings.appearance.discreetSignin": "Tagasihoidlik sisselogimine",
 	"settings.appearance.discreetSigninHint": "Peida sisselogimislehel pildid, logo ja meelde jäetud kontod.",
 	"settings.appearance.discreetSigninSaved": "Sisselogimislehe välimus on salvestatud",

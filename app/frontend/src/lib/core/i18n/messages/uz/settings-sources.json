@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "{name} ni o'chirish",
 	"settings.sources.remove": "O'chirish",
 	"settings.sources.bridge": "Jackett yoki Prowlarr ni ulash",
-	"settings.sources.off": "Manbalar o'chirilgan",
+	"settings.sources.off": "Qidiruv o'chirilgan",
 	"settings.sources.offText": "HolyArrs qidirmaydi va yuklab olmaydi. Yuklovchingizga o'zingiz qo'shgan yuklamalar baribir import qilinadi.",
 	"settings.sources.openParts": "Qismlarni ochish",
 	"settings.sources.offState": "O'chiq",

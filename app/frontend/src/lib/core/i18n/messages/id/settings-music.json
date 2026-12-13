@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "Jenis album",
 	"settings.music.albumKindsHint": "Yang lain ditampilkan tetapi tidak diunduh",
 	"settings.music.extraKinds": "Jenis ekstra",
-	"settings.music.extraKindsHint": "Album seperti ini (mis. Live) perlu dicentang",
+	"settings.music.extraKindsHint": "Album yang ditandai salah satunya, seperti Live, hanya diunduh jika dicentang",
 	"settings.music.pressings": "Edisi yang dihitung",
 	"settings.music.rule": "Edisi mana yang diikuti album",
 	"settings.music.ruleHint": "Edisi yang dipilih manual di halaman album tetap dipakai.",

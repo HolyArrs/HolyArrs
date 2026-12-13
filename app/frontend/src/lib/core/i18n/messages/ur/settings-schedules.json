@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "ختم ہوا {when}",
 	"settings.schedules.failedWith": "آخری بار ناکام: {error}",
 	"settings.schedules.failed": "آخری بار ناکام",
-	"settings.schedules.refreshOffNote": "فلم کی تفصیلات کی خودکار تازہ کاری بند ہے، اس لیے نام، تاریخیں اور تصاویر پرانی ہو سکتی ہیں۔ جاری درخواست مکمل ہو سکتی ہے۔ لائبریری کی دستی تازہ کاری دستیاب رہتی ہے۔",
+	"settings.schedules.refreshOffNote": "فلم کی تفصیلات کی خودکار تازہ کاری بند ہے، اس لیے نام، تاریخیں اور تصاویر پرانی ہو سکتی ہیں۔ پہلے سے چلتی تازہ کاری مکمل ہو سکتی ہے۔ آپ اب بھی لائبریری کو ہاتھ سے تازہ کر سکتے ہیں۔",
 	"settings.schedules.rescanOffNote": "ہاتھ سے بدلی فائلیں صرف ابھی چلائیں کے بعد دکھتی ہیں",
 	"settings.schedules.howOftenRuns": "{label} کتنی بار چلتا ہے",
 	"settings.schedules.every": "ہر ({unit})",

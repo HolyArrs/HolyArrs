@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "Fjern",
 	"settings.alerts.packs": "Sæsonpakker",
 	"settings.alerts.packsNote": "Når én download bringer flere afsnit",
-	"settings.alerts.packLegend": "Underretninger om en pakke",
+	"settings.alerts.packLegend": "Underretninger for en sæsonpakke",
 	"settings.alerts.onePack": "Én Underretning for pakken",
 	"settings.alerts.onePackHint": "Viser hvert afsnit, den bragte, ét pr. linje.",
 	"settings.alerts.stillNeeds": "Mangler stadig {what}",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "Indsæt bot-tokenet",
 	"settings.alerts.pasteApp": "Indsæt app-tokenet",
 	"settings.alerts.finishTitle": "Gør dine Underretninger færdige",
-	"settings.alerts.finishLead": "Disse Underretninger kom over slået fra. Skriv det, hver enkelt mangler, send en test, og slå den så til.",
+	"settings.alerts.finishLead": "Disse Underretninger blev importeret slået fra. Skriv det, hver enkelt mangler, send en test, og slå den så til.",
 	"settings.alerts.turnOn": "Slå til",
 	"settings.alerts.turnedOn": "{name} er slået til",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "De mailservere, HolyArrs bruger til at sende Underretninger via e-mail.",
 	"settings.alerts.everyPlace": "For every place"
 }

@@ -12,7 +12,7 @@
 	"settings.music.albumKinds": "अल्बम प्रकार",
 	"settings.music.albumKindsHint": "इतर दिसतात पण डाउनलोड होत नाहीत",
 	"settings.music.extraKinds": "अतिरिक्त प्रकार",
-	"settings.music.extraKindsHint": "हे असलेल्या अल्बमसाठी (उदा. Live) ते निवडावे लागतात",
+	"settings.music.extraKindsHint": "Live सारखे चिन्ह असलेला अल्बम ते निवडले असेल तरच डाउनलोड होतो",
 	"settings.music.pressings": "गणल्या जाणाऱ्या Pressings",
 	"settings.music.rule": "अल्बम कोणते Pressing पाळतो",
 	"settings.music.ruleHint": "अल्बम पानावर हाताने निवडलेले Pressing तसेच राहते.",

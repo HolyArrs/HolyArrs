@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Gennemsnitlig svartid pr. dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Seneste kald",
-	"settings.sourceDetail.noRecent": "Ingen kald. Test den fra Kilder.",
+	"settings.sourceDetail.noRecent": "Ingen kald endnu. Test den fra Kilder.",
 	"settings.sourceDetail.when": "Hvornår",
 	"settings.sourceDetail.what": "Hvad",
 	"settings.sourceDetail.result": "Resultat",

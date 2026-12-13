@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "{when} پای ته ورسید",
 	"settings.schedules.failedWith": "وروستی چلول ناکام شو: {error}",
 	"settings.schedules.failed": "وروستی چلول ناکام شو",
-	"settings.schedules.refreshOffNote": "د فلم جزیاتو پخپله تازه کول بند دي، نو نومونه، نېټې او انځورونه زاړه کېدای شي. هغه غوښتنه چې دمخه روانه وي پای ته رسېدای شي. د کتابتون لاسي تازه کول لا هم شته.",
+	"settings.schedules.refreshOffNote": "د فلم جزیاتو پخپله تازه کول بند دي، نو نومونه، نېټې او انځورونه زاړه کېدای شي. هغه تازه کول چې دمخه روان وي پای ته رسېدای شي. تاسو لا هم کتابتون په لاس تازه کولی شئ.",
 	"settings.schedules.rescanOffNote": "په لاس بدل شوي فایلونه یوازې د «اوس یې وچلوئ» وروسته ښکاري",
 	"settings.schedules.howOftenRuns": "{label} څو ځله چلیږي",
 	"settings.schedules.every": "هر ({unit})",

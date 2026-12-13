@@ -82,7 +82,7 @@
 	"settings.alerts.remove": "ہٹائیں",
 	"settings.alerts.packs": "سیزن پیک",
 	"settings.alerts.packsNote": "جب ایک ڈاؤن لوڈ کئی اقساط لائے",
-	"settings.alerts.packLegend": "پیک کے لیے الرٹس",
+	"settings.alerts.packLegend": "سیزن پیک کے لیے الرٹس",
 	"settings.alerts.onePack": "پورے پیک کے لیے ایک الرٹ",
 	"settings.alerts.onePackHint": "اس میں آنے والی ہر قسط کی فہرست، ہر سطر میں ایک۔",
 	"settings.alerts.stillNeeds": "ابھی {what} درکار ہے",
@@ -101,9 +101,9 @@
 	"settings.alerts.pasteBot": "بوٹ ٹوکن پیسٹ کریں",
 	"settings.alerts.pasteApp": "ایپ ٹوکن پیسٹ کریں",
 	"settings.alerts.finishTitle": "اپنے الرٹس مکمل کریں",
-	"settings.alerts.finishLead": "یہ الرٹس بند حالت میں آئے ہیں۔ ہر ایک کی ضرورت لکھیں، ٹیسٹ بھیجیں، پھر اسے چالو کریں۔",
+	"settings.alerts.finishLead": "یہ الرٹس بند حالت میں امپورٹ ہوئے ہیں۔ ہر ایک کی ضرورت لکھیں، ٹیسٹ بھیجیں، پھر اسے چالو کریں۔",
 	"settings.alerts.turnOn": "چالو کریں",
 	"settings.alerts.turnedOn": "{name} چالو ہے",
-	"settings.alerts.emailLead": "The mail servers HolyArrs uses to send alerts by email.",
+	"settings.alerts.emailLead": "وہ میل سرورز جنہیں HolyArrs ای میل کے ذریعے الرٹس بھیجنے کے لیے استعمال کرتا ہے۔",
 	"settings.alerts.everyPlace": "For every place"
 }

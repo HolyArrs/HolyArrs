@@ -54,7 +54,7 @@
 	"settings.signIn.serverShare": "लोकांनी शेअर करायचा सर्व्हर",
 	"settings.signIn.anyServer": "कोणताही सर्व्हर",
 	"settings.signIn.typeId": "सर्व्हर ID टाइप करा",
-	"settings.signIn.serverId": "लोकांनी शेअर करायचा सर्व्हर id (ऐच्छिक)",
+	"settings.signIn.serverId": "लोकांनी शेअर करायचा सर्व्हर ID (ऐच्छिक)",
 	"settings.signIn.serverIdHint": "ज्यांच्याशी तो शेअर केला आहे तेच सामील होऊ शकतात",
 	"settings.signIn.serverAddress": "{app} सर्व्हर पत्ता",
 	"settings.signIn.test": "चाचणी",

@@ -13,7 +13,7 @@
 	"settings.backups.couldntSave": "Não foi possível guardar",
 	"settings.backups.made": "Backup feito",
 	"settings.backups.makeFailed": "Não foi possível fazer o backup",
-	"settings.backups.confirmRemove": "Remover {name}? Não é possível desfazer.",
+	"settings.backups.confirmRemove": "Apagar {name}? Não é possível desfazer.",
 	"settings.backups.deleted": "Backup apagado",
 	"settings.backups.deleteFailed": "Não foi possível apagar o backup",
 	"settings.backups.confirmRestore": "Restaurar {name}? O HolyArrs reinicia. As mudanças desde então se perdem.",
@@ -36,7 +36,7 @@
 	"settings.backups.ownerOnlyKit": "Só o proprietário pode transferir; peça a ele.",
 	"settings.backups.fingerprint": "Impressão digital da chave",
 	"settings.backups.downloadKit": "Transferir kit de chave",
-	"settings.backups.restoreKey": "Para restaurar: renomeie para holyarrs.key e coloque na pasta config",
+	"settings.backups.restoreKey": "Para restaurar, mude o nome para holyarrs.key e coloque-o na pasta config",
 	"settings.backups.offPlan": "Desativado",
 	"settings.backups.offAbout": "Sem cópias de segurança automáticas, nem mesmo antes de uma atualização. As cópias que fizer continuam a funcionar.",
 	"settings.backups.offKeeps": "Desativado mantém as cópias de segurança que já tens."

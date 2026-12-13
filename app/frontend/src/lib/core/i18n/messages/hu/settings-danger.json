@@ -12,5 +12,5 @@
 	"settings.danger.restart": "HolyArrs újraindítása",
 	"settings.danger.safe": "Újraindítás biztonságos módban",
 	"settings.danger.shutdown": "Leállítás",
-	"settings.danger.safeNote": "Egyszer indul el, csak a bejelentkezéssel, a Beállításokkal és a Médiatárral. Akkor használja, ha egy Modul akadályozza az indulást."
+	"settings.danger.safeNote": "Egyszer indul el, csak a bejelentkezéssel, a Beállításokkal és a Médiatárral. Akkor használja, ha egy funkció megakadályozza a HolyArrs indulását."
 }

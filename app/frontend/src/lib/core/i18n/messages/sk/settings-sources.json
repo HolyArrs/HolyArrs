@@ -79,7 +79,7 @@
 	"settings.sources.removeName": "Odstrániť {name}",
 	"settings.sources.remove": "Odstrániť",
 	"settings.sources.bridge": "Prepojiť Jackett alebo Prowlarr",
-	"settings.sources.off": "Zdroje sú vypnuté",
+	"settings.sources.off": "Vyhľadávanie je vypnuté",
 	"settings.sources.offText": "HolyArrs nevyhľadáva ani nesťahuje. Sťahovania, ktoré pridáte vo svojom Sťahovači, sa stále importujú.",
 	"settings.sources.openParts": "Otvoriť Časti",
 	"settings.sources.offState": "Vypnuté",

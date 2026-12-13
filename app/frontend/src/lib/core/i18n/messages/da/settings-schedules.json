@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Sluttede {when}",
 	"settings.schedules.failedWith": "Seneste kørsel mislykkedes: {error}",
 	"settings.schedules.failed": "Seneste kørsel mislykkedes",
-	"settings.schedules.refreshOffNote": "Automatiske opdateringer af filmoplysninger er slået fra, så navne, datoer og coverbilleder kan blive forældede. En anmodning, der allerede er undervejs, kan nå at blive færdig. Manuel opdatering af Biblioteket er stadig mulig.",
+	"settings.schedules.refreshOffNote": "Automatiske opdateringer af filmoplysninger er slået fra, så navne, datoer og coverbilleder kan blive forældede. En opdatering, der allerede kører, kan nå at blive færdig. Du kan stadig opdatere Biblioteket manuelt.",
 	"settings.schedules.rescanOffNote": "Filer ændret i hånden dukker først op efter Kør nu",
 	"settings.schedules.howOftenRuns": "Hvor ofte {label} kører",
 	"settings.schedules.every": "Hver ({unit})",

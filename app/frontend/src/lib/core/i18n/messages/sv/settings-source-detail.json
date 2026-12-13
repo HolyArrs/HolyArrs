@@ -29,7 +29,7 @@
 	"settings.sourceDetail.timeLabel": "Genomsnittlig svarstid per dag",
 	"settings.sourceDetail.timeTitle": "{day}: {avg}",
 	"settings.sourceDetail.recent": "Senaste anrop",
-	"settings.sourceDetail.noRecent": "Inga anrop. Testa den under Källor.",
+	"settings.sourceDetail.noRecent": "Inga anrop än. Testa den under Källor.",
 	"settings.sourceDetail.when": "När",
 	"settings.sourceDetail.what": "Vad",
 	"settings.sourceDetail.result": "Resultat",

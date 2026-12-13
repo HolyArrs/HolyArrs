@@ -25,7 +25,7 @@
 	"settings.schedules.ended": "Përfundoi {when}",
 	"settings.schedules.failedWith": "Ekzekutimi i fundit dështoi: {error}",
 	"settings.schedules.failed": "Ekzekutimi i fundit dështoi",
-	"settings.schedules.refreshOffNote": "Përditësimet automatike të detajeve të filmave janë joaktive, kështu që emrat, datat dhe imazhet mund të vjetrohen. Një kërkesë tashmë në rrugë mund të përfundojë. Rifreskimi manual i Bibliotekës mbetet i disponueshëm.",
+	"settings.schedules.refreshOffNote": "Përditësimet automatike të detajeve të filmave janë joaktive, kështu që emrat, datat dhe imazhet mund të vjetrohen. Një rifreskim që po ndodh mund të përfundojë. Biblioteka mund të rifreskohet ende me dorë.",
 	"settings.schedules.rescanOffNote": "Skedarët e ndryshuar me dorë shfaqen vetëm pas Ekzekuto tani",
 	"settings.schedules.howOftenRuns": "Sa shpesh ekzekutohet {label}",
 	"settings.schedules.every": "Çdo ({unit})",

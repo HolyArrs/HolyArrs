@@ -12,5 +12,5 @@
 	"settings.danger.restart": "重启 HolyArrs",
 	"settings.danger.safe": "以安全模式重启",
 	"settings.danger.shutdown": "关闭",
-	"settings.danger.safeNote": "只启动一次，且只有登录、设置和媒体库。当某个功能模块导致无法启动时使用。"
+	"settings.danger.safeNote": "只启动一次，且只有登录、设置和媒体库。当某个功能导致 HolyArrs 无法启动时使用。"
 }

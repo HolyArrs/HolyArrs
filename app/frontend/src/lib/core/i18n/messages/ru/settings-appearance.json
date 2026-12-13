@@ -41,7 +41,7 @@
 	"settings.appearance.autoplay": "Запускать трейлеры сами",
 	"settings.appearance.autoplayHint": "Начинается без звука, в разделе «Обзор», на страницах тайтлов и в карточках библиотеки. Никогда для детей, на телефонах, при включённом сокращении анимации и на медленных соединениях.",
 	"settings.appearance.signinArt": "Показывать картинки Медиатеки на странице входа",
-	"settings.appearance.signinArtHint": "Их увидит любой, без фильтра по возрастному рейтингу",
+	"settings.appearance.signinArtHint": "Эту картинку видит любой. Возрастные рейтинги её не фильтруют.",
 	"settings.appearance.discreetSignin": "Минималистичный вход",
 	"settings.appearance.discreetSigninHint": "Скрывает изображения, логотип и запомненные аккаунты на странице входа.",
 	"settings.appearance.discreetSigninSaved": "Внешний вид страницы входа сохранён",
