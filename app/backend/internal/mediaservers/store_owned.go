@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // ownedKey starts the settings (in the links group) that keep, per media
@@ -44,8 +45,10 @@ func saveOwnedLibraries(ctx context.Context, s *database.Store, id int64, keys [
 		if err := database.PutSetting(tx, watchGroup, ownedReadKey+sid, "", by, time.Now().UTC()); err != nil {
 			return err
 		}
-		_, err := tx.Exec("DELETE FROM media_server_owned WHERE media_server_id = ?", id)
-		return err
+		if _, err := tx.Exec("DELETE FROM media_server_owned WHERE media_server_id = ?", id); err != nil {
+			return err
+		}
+		return mediafiles.ReplaceServerCopies(tx, id, nil)
 	})
 }
 

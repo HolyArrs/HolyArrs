@@ -64,18 +64,18 @@ func listInviteViews(ctx context.Context, q conn) ([]InviteView, error) {
 // insertInvite stores a new invite under the hash of its token.
 // mediaServer and mediaLibraries are the account it makes: 0 and nil
 // for none; nil libraries with a server for every library.
-func insertInvite(ctx context.Context, q conn, hash, now string, createdBy int64, role, perms, note, expires, maxRating, country string, maxUses int, mediaServer int64, mediaLibraries any) error {
-	_, err := q.ExecContext(ctx, `INSERT INTO invites(hash, created_at, created_by, role, perms, note, expires_at, max_rating, rating_country, max_uses, media_server_id, media_libraries)
-			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-		hash, now, createdBy, role, perms, note, expires, maxRating, country, maxUses, mediaServer, mediaLibraries)
+func insertInvite(ctx context.Context, q conn, hash, now string, createdBy int64, role, perms, note, expires, maxRating, country string, maxUses int, mediaServer int64, mediaLibraries any, copyFrom string) error {
+	_, err := q.ExecContext(ctx, `INSERT INTO invites(hash, created_at, created_by, role, perms, note, expires_at, max_rating, rating_country, max_uses, media_server_id, media_libraries, media_copy_from)
+			VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+		hash, now, createdBy, role, perms, note, expires, maxRating, country, maxUses, mediaServer, mediaLibraries, copyFrom)
 	return err
 }
 
 // inviteMediaRow reads the media server account an invite makes: server 0
 // for none, libraries not Valid for every library.
-func inviteMediaRow(ctx context.Context, q database.Querier, hash string) (server int64, libraries sql.NullString, err error) {
-	err = q.QueryRowContext(ctx, "SELECT media_server_id, media_libraries FROM invites WHERE hash = ?", hash).Scan(&server, &libraries)
-	return server, libraries, err
+func inviteMediaRow(ctx context.Context, q database.Querier, hash string) (server int64, libraries sql.NullString, copyFrom string, err error) {
+	err = q.QueryRowContext(ctx, "SELECT media_server_id, media_libraries, media_copy_from FROM invites WHERE hash = ?", hash).Scan(&server, &libraries, &copyFrom)
+	return server, libraries, copyFrom, err
 }
 
 // deleteOpenInvites removes every unused invite. It returns how many went.
@@ -155,5 +155,71 @@ func setInviteHidden(ctx context.Context, q conn, hidden, hash string) error {
 // copyInviteHidden gives the new person id the invite's Library access.
 func copyInviteHidden(ctx context.Context, q conn, hash string, id int64) error {
 	_, err := q.ExecContext(ctx, "UPDATE users SET hidden_parts = (SELECT hidden_parts FROM invites WHERE hash = ?) WHERE id = ?", hash, id)
+	return err
+}
+
+// inviteStays says whether taking the invite back keeps it in the list.
+func inviteStays(ctx context.Context, q conn, hash, now string) (bool, error) {
+	var n int
+	err := q.QueryRowContext(ctx, "SELECT count(*) FROM invites WHERE hash = ? AND used_at IS NULL AND uses > 0 AND expires_at > ?", hash, now).Scan(&n)
+	return n > 0, err
+}
+
+// madeAccount is one media server account or Plex share an invite made.
+type madeAccount struct {
+	UserID int64
+	Server int64
+	ExtID  string
+}
+
+func insertMadeAccount(ctx context.Context, q conn, userID, server int64, extID, hash string) error {
+	_, err := q.ExecContext(ctx, `INSERT INTO invite_accounts(user_id, server_id, external_id, invite_hash) VALUES (?, ?, ?, ?)
+		ON CONFLICT(user_id, server_id) DO UPDATE SET external_id = excluded.external_id, invite_hash = excluded.invite_hash, off_at = ''`,
+		userID, server, extID, hash)
+	return err
+}
+
+// madeAccounts are the accounts not yet turned off: of one person (userID
+// over 0) or of everyone who joined through one invite (hash).
+func madeAccounts(ctx context.Context, q conn, userID int64, hash string) ([]madeAccount, error) {
+	rows, err := q.QueryContext(ctx, `SELECT user_id, server_id, external_id FROM invite_accounts
+		WHERE off_at = '' AND ((? > 0 AND user_id = ?) OR (? <> '' AND invite_hash = ?)) ORDER BY user_id, server_id`,
+		userID, userID, hash, hash)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []madeAccount{}
+	for rows.Next() {
+		var m madeAccount
+		if err := rows.Scan(&m.UserID, &m.Server, &m.ExtID); err != nil {
+			return nil, err
+		}
+		out = append(out, m)
+	}
+	return out, rows.Err()
+}
+
+// madeAccountCounts counts the accounts still on, per invite.
+func madeAccountCounts(ctx context.Context, q conn) (map[string]int, error) {
+	rows, err := q.QueryContext(ctx, "SELECT invite_hash, count(*) FROM invite_accounts WHERE off_at = '' GROUP BY invite_hash")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]int{}
+	for rows.Next() {
+		var hash string
+		var n int
+		if err := rows.Scan(&hash, &n); err != nil {
+			return nil, err
+		}
+		out[hash] = n
+	}
+	return out, rows.Err()
+}
+
+func markAccountOff(ctx context.Context, q conn, userID, server int64, at string) error {
+	_, err := q.ExecContext(ctx, "UPDATE invite_accounts SET off_at = ? WHERE user_id = ? AND server_id = ?", at, userID, server)
 	return err
 }

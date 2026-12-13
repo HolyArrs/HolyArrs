@@ -72,6 +72,9 @@ type AddOptions struct {
 	Tags []string `json:"tags"`
 	// MainFourK adds the main copy as the 4K copy, labelled 4K (a 4K ask).
 	MainFourK bool `json:"-"`
+	// UpgradeOverServer adds a movie a media server holds to get a better
+	// copy: only a Release better than the server's is taken.
+	UpgradeOverServer bool `json:"upgrade_over_server"`
 	// MainLine marks the main copy as the copy of a request line kept as
 	// its own copy, labelled MainLabel (when set).
 	MainLine  string `json:"-"`
@@ -318,6 +321,11 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		applyMovie(t, m, now)
 		if _, err := database.Insert(tx, "titles", t, by); err != nil {
 			return err
+		}
+		if opt.UpgradeOverServer {
+			if err := mediafiles.SetUpgradeOverServer(tx, t.ID); err != nil {
+				return err
+			}
 		}
 		if err := syncMovieCollection(ctx, tx, t.ID, m); err != nil {
 			return err

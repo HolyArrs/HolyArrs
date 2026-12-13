@@ -351,10 +351,11 @@
 
 	// The person whose Delete was pressed; the row asks before anything goes.
 	let deleting = $state<number | null>(null);
-	async function deletePerson(u: User) {
+	async function deletePerson(u: User, mediaOff: boolean) {
 		saving = true;
 		try {
-			await api.del(`/users/${u.id}`);
+			const r = await api.del<{ media_failed?: string[] } | undefined>(`/users/${u.id}${mediaOff ? '?media=off' : ''}`);
+			if (r?.media_failed?.length) toasts.push(t('settings.users.mediaOffFailed', { servers: r.media_failed.join(', ') }), 'fail');
 			toasts.push(t('settings.users.deleted', { name: u.name }), 'ok');
 			deleting = null;
 			await load();
@@ -494,7 +495,7 @@
 						</div>
 					{/if}
 					{#if deleting === u.id}
-						<DeletePersonAsk name={u.name} busy={saving} onyes={() => deletePerson(u)} onno={() => ((deleting = null), queueMicrotask(() => focusAfterAsk(document, u.id, false)))} />
+						<DeletePersonAsk name={u.name} userId={u.id} {isOwner} busy={saving} onyes={(off) => deletePerson(u, off)} onno={() => ((deleting = null), queueMicrotask(() => focusAfterAsk(document, u.id, false)))} />
 					{/if}
 				</li>
 			{/each}
@@ -505,7 +506,7 @@
 
 	{#if hasData}<HiddenCard people={names} />{/if}
 
-	<InviteLinks {invites} {roleWord} onchange={load} />
+	<InviteLinks {isOwner} {invites} {roleWord} onchange={load} />
 {/if}
 
 <!-- Library access (#1346): a part turned off here is never shown to the person. Never offered for the owner. -->

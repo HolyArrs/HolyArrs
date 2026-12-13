@@ -4,8 +4,11 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 ### Added
+- Plex posters and backgrounds can be kept the same in Plex and HolyArrs, for movies and shows: show Plex's pictures in HolyArrs, or send HolyArrs' pictures to Plex. Turn it on under Settings, Media servers. ([#140](https://github.com/HolyArrs/HolyArrs/issues/140))
+- An invite can now share your Plex libraries with the person who joins, or start their Jellyfin or Emby account with another account's settings. Deleting a person or revoking a link offers to turn that access off again. ([#502](https://github.com/HolyArrs/HolyArrs/issues/502))
 - File details show the codecs, bitrate, HDR format, Atmos and runtime, search results show an estimated bitrate, and shows get quality badges. ([#1886](https://github.com/HolyArrs/HolyArrs/issues/1886)) [sittingmongoose]
 - Each subtitle language can be searched for always, only when a file has no audio in that language, or only when it does, judged file by file from its audio tracks. An import from Bazarr keeps this choice. ([#1941](https://github.com/HolyArrs/HolyArrs/issues/1941)) [@lantura] [@Jaylouisw]
+- The Status page shows the public address HolyArrs, qBittorrent and Deluge use, so you can check your VPN, and can warn you when they match. ([#1787](https://github.com/HolyArrs/HolyArrs/issues/1787))
 - Subscribe to your Calendar from Google Calendar, Apple Calendar or Thunderbird: make your own link under My account. It reads the Calendar only, follows your age limit, and you can remove it at any time. ([#1956](https://github.com/HolyArrs/HolyArrs/issues/1956)) [@baptiste-gislot]
 - Set up HolyArrs from a config file: folders, download apps, Sources, Alerts and settings, with keys read from files or variables. ([#1115](https://github.com/HolyArrs/HolyArrs/issues/1115)) [@aaronkyriesenbach]
 - Movie and show requests each have their own auto-approve switch. ([#1958](https://github.com/HolyArrs/HolyArrs/issues/1958))
@@ -14,6 +17,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 - Traits brought from your old apps can be renamed, from the trait's menu or the API. Their tests and points in Pick rules stay, and a later import keeps your name. ([#1980](https://github.com/HolyArrs/HolyArrs/issues/1980)) [@lantura]
 - The dots on the Calendar's small month are coloured by what is coming: cinema, digital, disc or TV, with a key underneath. ([#2076](https://github.com/HolyArrs/HolyArrs/issues/2076)) [@Poncygit]
 ### Fixed
+- HolyArrs puts far less load on Plex: it reuses its connections, paces background jobs, reads only new plays and library changes, reads only the libraries you pick under Settings > Media servers, and rescans only the copy that changed. ([#1971](https://github.com/HolyArrs/HolyArrs/issues/1971)) [@sittingmongoose]
 - Subtitle scoring now counts a video file hash match, tells unknown details apart from mismatches, and weighs source, edition and frame rate over resolution and codecs, so well-timed subtitles are less often left under the Pass mark. ([#2020](https://github.com/HolyArrs/HolyArrs/issues/2020)) [@lantura]
 - A subtitle site at its limit no longer marks unsearched titles "none good enough"; they are searched again once the site is back. ([#2101](https://github.com/HolyArrs/HolyArrs/issues/2101)) [@michaelmassoni]
 - Saving a Version and refreshing a movie's details no longer wait for the Library rescan or other file work to finish. ([#1982](https://github.com/HolyArrs/HolyArrs/issues/1982)) [sittingmongoose]

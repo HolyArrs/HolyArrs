@@ -370,6 +370,7 @@ GET /api/v1/users auth=users scope=admin assurance=false part=core
 GET /api/v1/users/invite-media auth=owner scope=admin assurance=false part=core
 GET /api/v1/users/invites auth=users scope=admin assurance=false part=core
 GET /api/v1/users/media-accounts auth=owner scope=admin assurance=false part=core
+GET /api/v1/users/{id}/invite-accounts auth=owner scope=admin assurance=false part=core
 GET /api/v1/users/{id}/app-tokens auth=users scope=admin assurance=false part=core
 GET /api/v1/users/{id}/avatar auth=signed_in scope=read assurance=false part=core
 GET /api/v1/users/{id}/sessions auth=users scope=admin assurance=false part=core
@@ -858,6 +859,7 @@ PUT /api/v1/titles/{id}/leftovers/{fid} auth=manage_library scope=write assuranc
 PUT /api/v1/titles/{id}/seasons/{number} auth=manage_library scope=write assurance=false part=shows
 PUT /api/v1/titles/{id}/subtitle-wish auth=manage_library scope=write assurance=false part=subtitles
 PUT /api/v1/titles/{id}/versions/{vid} auth=manage_library scope=write assurance=false part=title
+PUT /api/v1/titles/{id}/watched auth=owner scope=admin assurance=false part=media
 PUT /api/v1/users/new-people auth=owner scope=admin assurance=true part=core
 PUT /api/v1/users/{id} auth=users scope=admin assurance=true part=core
 PUT /api/v1/users/{id}/media-link auth=owner scope=admin assurance=true part=core

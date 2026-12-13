@@ -15,13 +15,15 @@
 
 	const MIN_LENGTH = $derived(session.s.minPassword);
 	const linkPart = $derived(page.params.token ?? '');
-	// The outside ways the owner turned on, as tiles above the name and password form.
-	const tiles = $derived(inviteTiles(session.s.ways as Way[]));
 	const wayWord = { jellyfin: 'Jellyfin', emby: 'Emby' } as const;
 
 	// media: the Jellyfin or Emby account a name-and-password join also makes; the home page offers to open it.
 	type InviteInfo = { role: string; max_rating?: string; media?: { kind: string; name: string; web_url: string } };
 	let invite = $state<InviteInfo | null>(null);
+	// A Plex server's libraries are shared with a Plex account, so such a link is joined with Plex alone.
+	const plexOnly = $derived(invite?.media?.kind === 'plex');
+	// The outside ways the owner turned on, as tiles above the name and password form.
+	const tiles = $derived(inviteTiles(session.s.ways as Way[]).filter((tl) => !plexOnly || tl.way === 'plex'));
 	let gone = $state('');
 	let name = $state('');
 	let pw = $state('');
@@ -247,8 +249,12 @@
 							</button>
 						{/each}
 					</div>
-					<div class="or">{t('accounts.login.or')}</div>
+					{#if !plexOnly}<div class="or">{t('accounts.login.or')}</div>{/if}
 				{/if}
+				{#if plexOnly}
+					<p class="lead" data-testid="invite-plex-note">{t('accounts.invite.plexNote', { server: invite.media?.name ?? '' })}</p>
+					{@render problem()}
+				{:else}
 				<form onsubmit={submit} novalidate>
 					<div class="field">
 						<label for="name">{t('accounts.signin.name')}</label>
@@ -270,6 +276,7 @@
 					{@render problem()}
 					<div class="submit"><Button variant="primary" size="lg" full type="submit" {busy}>{t('accounts.invite.joinSignIn')}</Button></div>
 				</form>
+				{/if}
 			{/if}
 		{/if}
 	</div>

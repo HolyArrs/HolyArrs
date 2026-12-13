@@ -32,6 +32,10 @@ type ShowAddOptions struct {
 	Tags []string `json:"tags"`
 	// MainFourK adds the main copy as the 4K copy, labelled 4K (a 4K ask).
 	MainFourK bool `json:"-"`
+	// UpgradeOverServer adds a show a media server holds to get better
+	// copies: only the server's episodes below good enough are kept up to
+	// date, and only a Release better than the server's copy is taken.
+	UpgradeOverServer bool `json:"upgrade_over_server"`
 	// MainLine and MainLabel: as library.AddOptions.
 	MainLine, MainLabel string `json:"-"`
 	// WhyAdded records why the show was added (by_hand when empty).

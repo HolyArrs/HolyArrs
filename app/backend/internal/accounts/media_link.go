@@ -58,8 +58,17 @@ type MediaLinks struct {
 	// and returns its id there, Unmake deletes one again. Make answers
 	// ErrMediaNameTaken when the server has that name already.
 	Libraries func(ctx context.Context, serverID int64) ([]AccountLibrary, error)
-	Make      func(ctx context.Context, serverID int64, name, password string, libraries []string) (string, error)
-	Unmake    func(ctx context.Context, serverID int64, id string) error
+	// A copyFrom account id starts the new account with that account's
+	// settings in place of libraries; Template says whether it may.
+	Make     func(ctx context.Context, serverID int64, name, password string, libraries []string, copyFrom string) (string, error)
+	Unmake   func(ctx context.Context, serverID int64, id string) error
+	Template func(ctx context.Context, serverID int64, id string) error
+	// TurnOff disables an account an invite made, keeping it.
+	TurnOff func(ctx context.Context, serverID int64, id string) error
+	// Plex lists the switched-on Plex servers and PlexMachine gives one's
+	// machine identifier, so an invite can share its libraries.
+	Plex        func(ctx context.Context) ([]LinkServer, error)
+	PlexMachine func(ctx context.Context, serverID int64) (string, error)
 }
 
 // SetMediaLinks wires the media servers in; call it before serving.
@@ -71,6 +80,7 @@ func (a *Auth) mediaLinkRoutes(m *http.ServeMux) {
 	m.HandleFunc("DELETE /api/v1/auth/media-link/{kind}", a.myMediaUnlink)
 	m.HandleFunc("GET /api/v1/users/media-accounts", a.serverAccounts)
 	m.HandleFunc("GET /api/v1/users/invite-media", a.inviteMediaServers)
+	m.HandleFunc("GET /api/v1/users/{id}/invite-accounts", a.userInviteAccounts)
 	m.HandleFunc("PUT /api/v1/users/{id}/media-link", a.userMediaLink)
 	m.HandleFunc("DELETE /api/v1/users/{id}/media-link/{kind}", a.userMediaUnlink)
 }

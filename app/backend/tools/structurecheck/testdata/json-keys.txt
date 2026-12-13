@@ -21,6 +21,8 @@ Guid
 HistoryTime
 IPv6
 Id
+IndexNumber
+IndexNumberEnd
 IsAdministrator
 IsDisabled
 IsFavorite
@@ -42,6 +44,7 @@ NZBName
 Name
 ParStatus
 Parameters
+ParentIndexNumber
 Path
 PlayCount
 Policy
@@ -702,6 +705,7 @@ episode_pattern
 episode_run_time
 episode_runtime
 episode_wait_minutes
+episodeid
 episodes
 episodes_added
 episodes_changed
@@ -1156,6 +1160,7 @@ last_used_at
 last_watched_at
 last_watched_days
 last_year
+lastplayed
 later
 latest
 launch
@@ -1285,6 +1290,8 @@ me
 media
 mediaInfo
 mediaServerType
+media_accounts
+media_copy_from
 media_favourites
 media_item_id
 media_libraries
@@ -1384,6 +1391,7 @@ movie_results
 moviebackground
 moviebanner
 moviehash_match
+movieid
 movies
 movies_per_week
 moviethumb
@@ -1690,6 +1698,7 @@ plans
 platforms
 play_count
 playabilityStatus
+playcount
 playerStoryboardSpecRenderer
 plays
 plex
@@ -2052,6 +2061,7 @@ server
 serverAbrStreamingUrl
 serverVersion
 server_admin
+server_copy
 server_id
 server_kind
 server_state
@@ -2435,6 +2445,7 @@ tvdb_offset
 tvdb_season
 tvdbid
 tvmaze
+tvshowid
 two_factor
 ty
 type
@@ -2448,6 +2459,7 @@ undo_state
 undone_at
 unfollow
 unique_user_key
+uniqueid
 unkeep_deleted
 unkeep_deleted_episodes
 unkeep_deleted_movies
@@ -2478,9 +2490,11 @@ update_check_url
 update_prerelease
 updated
 updated_at
+upgrade
 upgradeAllowed
 upgrade_allowed
 upgrade_min_points
+upgrade_over_server
 upgrades
 uploadLength
 uploadSpeed
@@ -2565,6 +2579,7 @@ wasted
 watch_folders
 watch_history
 watch_ms
+watched
 watched_at
 watched_edition
 watching
@@ -2581,6 +2596,7 @@ weight
 what
 whats_new
 where
+whole
 why
 why_added
 wide
