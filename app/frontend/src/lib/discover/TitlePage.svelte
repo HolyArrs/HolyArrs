@@ -148,6 +148,8 @@
 	const mayAsk = $derived(session.can('ask') && !manage);
 	// A media server holds it in a library counted as owned, though the Library does not.
 	const ownedOn = $derived(!owned && details?.ownedOn?.length ? details.ownedOn[0] : undefined);
+	const serverCopy = $derived(ownedOn ? details?.serverCopy : undefined);
+	const upgrade = $derived(!!serverCopy?.upgrade);
 	// A show in the Library can still be asked for the seasons it does not keep up to date.
 	const kept = $derived(owned ? keptSeasons(owned) : []);
 	const complete = $derived(owned ? completeSeasons(owned) : []);
@@ -539,7 +541,7 @@
 			statusLabel={hiddenShown(d) ? hiddenPill(d.hides ?? [], people) : ownedOn ? ownedOnWords(ownedOn) : d.neverAdd || d.ask ? heroPill(d).label : undefined}
 			vtName={tmdbArtName(d.kind, d.tmdb)}
 		>
-			{#snippet byline()}{#if owned}<AskedByLine {askers} /><LeavingBadge titleId={owned.id} />{#if ownState.kind !== 'have' && ownState.kind !== 'downloading'}<SearchOutcomeLine titleId={owned.id} />{/if}{/if}{/snippet}
+			{#snippet byline()}{#if ownedOn && serverCopy}<span data-testid="server-copy">{t('discover.titlePage.serverQuality', { server: ownedOn, quality: serverCopy.quality })}</span>{:else if owned}<AskedByLine {askers} /><LeavingBadge titleId={owned.id} />{#if ownState.kind !== 'have' && ownState.kind !== 'downloading'}<SearchOutcomeLine titleId={owned.id} />{/if}{/if}{/snippet}
 			{#snippet actions()}
 				{#if owned}
 					<ActionButton icon={ownState.kind === 'have' ? 'check' : ownState.kind === 'failed' ? 'refresh' : ownState.kind === 'downloading' ? 'download' : 'search'} label={ownState.label} caption={ownState.kind === 'failed' && manage ? t('discover.titlePage.retry') : ownState.kind === 'missing' && manage ? t('discover.titlePage.searchNow') : ownState.label} primary onclick={() => (manage && (ownState.kind === 'failed' || ownState.kind === 'missing') ? own.ownRun('search') : own.setTab('library'))} data-testid="hero-library" />
@@ -552,9 +554,9 @@
 					{/if}
 				{:else if manage && !d.neverAdd}
 					{#if d.kind === 'movie' && d.movie}
-						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} onclick={() => addMovie?.open(d.movie as LookupMovie)} />
+						<ActionButton icon="plus" label={upgrade ? t('discover.titlePage.getBetterCopyOf', { name: d.name }) : t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={upgrade ? t('discover.titlePage.betterCopy') : t('discover.titlePage.addToLibrary')} onclick={() => addMovie?.open(d.movie as LookupMovie, { upgrade })} />
 					{:else if d.kind === 'show' && d.show}
-						<ActionButton icon="plus" label={t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={t('discover.titlePage.addToLibrary')} onclick={() => addShow?.open(d.show as LookupShow)} />
+						<ActionButton icon="plus" label={upgrade ? t('discover.titlePage.getBetterCopyOf', { name: d.name }) : t('discover.titlePage.addToTheLibrary', { name: d.name })} caption={upgrade ? t('discover.titlePage.betterCopy') : t('discover.titlePage.addToLibrary')} onclick={() => addShow?.open(d.show as LookupShow, { upgrade })} />
 					{/if}
 				{:else if manage && d.neverAdd && (d.kind === 'movie' || d.kind === 'show')}
 					<ActionButton icon="check" label={t('discover.titlePage.allowAgainLabel', { name: d.name })} caption={t('discover.titlePage.allowAgain')} primary disabled={allowing} onclick={() => allowAgain(d)} data-testid="hero-allow-again" />

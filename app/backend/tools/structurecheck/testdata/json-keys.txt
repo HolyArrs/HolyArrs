@@ -21,6 +21,8 @@ Guid
 HistoryTime
 IPv6
 Id
+IndexNumber
+IndexNumberEnd
 IsAdministrator
 IsDisabled
 IsFavorite
@@ -41,6 +43,7 @@ NZBName
 Name
 ParStatus
 Parameters
+ParentIndexNumber
 Path
 PlayCount
 Policy
@@ -2022,6 +2025,7 @@ server
 serverAbrStreamingUrl
 serverVersion
 server_admin
+server_copy
 server_id
 server_kind
 server_state
@@ -2439,9 +2443,11 @@ update_check_url
 update_prerelease
 updated
 updated_at
+upgrade
 upgradeAllowed
 upgrade_allowed
 upgrade_min_points
+upgrade_over_server
 upgrades
 uploadLength
 uploadSpeed

@@ -27,6 +27,8 @@ type ownedRun struct {
 	reading sync.Mutex
 	mu      sync.Mutex
 	stop    context.CancelFunc
+	// copies remembers each server's last quality read (under reading).
+	copies map[int64]copiesRead
 }
 
 // cancel ends a background read, if one is going.
@@ -69,6 +71,18 @@ func (l *Linker) ReadOwned(ctx context.Context) error {
 			}
 			log.Printf("media servers: %s: owned titles: %v", m.Name, err)
 			errs = append(errs, fmt.Errorf("%s: %w", m.Name, err))
+			continue
+		}
+		// The qualities are an extra: without them the titles still count,
+		// and the last read ones are kept.
+		if !l.copiesDue(ctx, m, keys) {
+			continue
+		}
+		if err := l.saveCopies(ctx, m, keys); err != nil {
+			if ctx.Err() != nil {
+				return ctx.Err()
+			}
+			log.Printf("media servers: %s: owned qualities: %v", m.Name, err)
 		}
 	}
 	return errors.Join(errs...)
