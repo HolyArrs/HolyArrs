@@ -23,6 +23,7 @@ export { default as AskMovieDialog } from './AskMovieDialog.svelte';
 export { default as AskShowDialog } from './AskShowDialog.svelte';
 export { default as QuickAsk } from './QuickAsk.svelte';
 export { default as PlexFriends } from './PlexFriends.svelte';
+export { default as WetrakrAppCard } from './WetrakrAppCard.svelte';
 export { default as StreamingServices } from './StreamingServices.svelte';
 export { approveRows, approveChanges, type ApproveRow, type ApproveUser } from './auto-approve.ts';
 export { default as QualityLines } from './QualityLines.svelte';

@@ -141,6 +141,8 @@ type services struct {
 	Asks *requests.Service
 	// Watchlists reads Plex watchlists (nil: no person can be read).
 	Watchlists *requests.Watchlists
+	// Wetrakr syncs WeTrakr watchlists (nil: not running).
+	Wetrakr *requests.Wetrakr
 	// Downloads follows Downloaders and Downloads; made on first use when nil.
 	Downloads *downloads.Manager
 	// Search runs searches, hand choices and the Held and Turned down

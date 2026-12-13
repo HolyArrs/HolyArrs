@@ -87,5 +87,15 @@
 	"settings.requests.favourites": "Jellyfin and Emby favourites",
 	"settings.requests.favouritesDesc": "They have no watchlist, so a title is marked once it arrives.",
 	"settings.requests.favouritesOn": "Mark requested titles as favourites",
-	"settings.requests.favouritesOnHint": "Each person turns it on for themselves in My account. A favourite they marked by hand is never taken off."
+	"settings.requests.favouritesOnHint": "Each person turns it on for themselves in My account. A favourite they marked by hand is never taken off.",
+	"settings.requests.wetrakr": "WeTrakr watchlists",
+	"settings.requests.wetrakrDesc": "People keep their requests and their WeTrakr watchlist in step",
+	"settings.requests.wetrakrInfo": "WeTrakr asks every app for its own key. <a>Ask WeTrakr for one</a> (redirect address urn:ietf:wg:oauth:2.0:oob), then paste its client id here. Each person signs in under My account.",
+	"settings.requests.wetrakrId": "Client id",
+	"settings.requests.wetrakrSecret": "Client secret (optional)",
+	"settings.requests.wetrakrSecretKept": "A secret is saved. Type a new one to replace it.",
+	"settings.requests.wetrakrSave": "Save WeTrakr key",
+	"settings.requests.wetrakrSaved": "WeTrakr key saved",
+	"settings.requests.wetrakrRemove": "Remove key",
+	"settings.requests.wetrakrSignIn": "Sign in again to change this"
 }

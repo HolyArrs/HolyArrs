@@ -919,6 +919,7 @@ has_file
 has_key
 has_more
 has_other_announce_error
+has_secret
 has_tracker_error
 has_tracker_warning
 hash
@@ -1130,6 +1131,7 @@ last_success
 last_sync
 last_synced_at
 last_took_s
+last_tracking_planning_at
 last_tried_at
 last_updated
 last_used_at
@@ -1463,6 +1465,7 @@ nominations
 nonce
 noofslots
 noofslots_total
+notFound
 not_media
 not_moved
 not_out_yet
