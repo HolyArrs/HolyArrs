@@ -17,7 +17,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { CleanupRules, StorageGroups } from '#lib/mediafiles/index.ts';
+	import { CleanupRules, FileCheck, StorageGroups } from '#lib/mediafiles/index.ts';
 	import { folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -225,6 +225,7 @@
 	}
 
 	// Takes a row the server sent back after another kind of save. The tag choices on screen stay: their own saves look after them, and one may still be on its way.
+	let checking = $state<LibraryFolder | null>(null);
 	const took = (n: LibraryFolder) => (folders = folders.map((x) => (x.id === n.id ? { ...n, new_title_tags: x.new_title_tags, only_tagged_sources: x.only_tagged_sources } : x)));
 
 	async function recheck(f: LibraryFolder) {
@@ -516,6 +517,7 @@
 			<span class="st {rowTone(f)}"><i></i><span>{rowHealth(f)}</span>{#if f.health === 'no_hardlink' && !f.look_only}<a class="why-link" href={copiesDoc} target="_blank" rel="noopener noreferrer">{t('settings.libraryFolders.whyCopies')}</a>{/if}</span>
 			<div class="acts">
 				<IconButton icon="refresh" label={t('settings.libraryFolders.checkAgain', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => recheck(f)} />
+				{#if canEdit}<IconButton icon="check" label={t('settings.libraryFolders.checkFiles', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => (checking = f)} />{/if}
 				{#if f.health === 'no_hardlink' && !f.look_only}<Button type="button" disabled={busyId === f.id} onclick={() => setCopies(f, !f.copies_expected)}>{f.copies_expected ? t('settings.libraryFolders.warnAgain') : t('settings.libraryFolders.copiesExpected')}</Button>{/if}
 				<IconButton icon="pencil" label={t('settings.libraryFolders.renameOf', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} onclick={() => ((editing = f.id), (editLabel = f.label))} />
 				<IconButton icon="folderMove" label={t('settings.libraryFolders.changePathOf', { path: f.path })} type="button" tooltip={false} disabled={busyId === f.id} aria-expanded={moving === f.id} onclick={() => openMove(f)} />
@@ -643,6 +645,8 @@
 		</SettingsCard>
 	</form>
 {/if}
+
+{#if checking}<FileCheck folderId={checking.id} name={checking.label || checking.path} onclose={() => (checking = null)} />{/if}
 
 <style>
 	.hands {

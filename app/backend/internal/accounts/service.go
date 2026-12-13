@@ -144,6 +144,8 @@ type Auth struct {
 	reset resetLimits
 	// Joins per invite link, so a shared link cannot be used to flood in accounts (invite_limits.go).
 	inviteJoins inviteJoinLimit
+	// plexJoins serialises invite joins that may share Plex libraries.
+	plexJoins sync.Mutex
 	envReset    bool // HOLYARRS_RESET_OWNER made a code at start-up
 }
 

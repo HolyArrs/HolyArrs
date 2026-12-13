@@ -153,6 +153,9 @@ func (s *Searcher) HandleCheck(ctx context.Context, r *jobs.Run) error {
 		}
 		x := domain.Release{ID: int64(i + 1), SourceID: f.src.ID, Name: f.item.Title, Protocol: f.item.Protocol, Size: f.item.Size,
 			Seeders: f.item.Seeders, Peers: f.item.Peers, State: "judged", FoundBy: "hand_search", Parsed: toMap(rels[i].Parse), Verdict: toMap(v)}
+		if rels[i].WholeMinutes > 0 {
+			x.Parsed[runtimeKey] = rels[i].WholeMinutes
+		}
 		if !f.item.Published.IsZero() {
 			p := f.item.Published
 			x.PublishedAt = &p

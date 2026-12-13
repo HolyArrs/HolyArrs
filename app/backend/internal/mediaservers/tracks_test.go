@@ -165,11 +165,13 @@ func newPlexTrackServer(t *testing.T) *plexTrackServer {
 		case r.Method == http.MethodGet && r.URL.Path == "/library/sections":
 			_, _ = w.Write([]byte(`<MediaContainer><Directory key="1" type="movie" title="Movies"/><Directory key="2" type="show" title="TV"/></MediaContainer>`))
 		case r.URL.Path == "/library/sections/1/all":
-			_, _ = fmt.Fprintf(w, `<MediaContainer><Video ratingKey="%s" updatedAt="%s"><Guid id="tmdb://603"/></Video></MediaContainer>`, p.movie.key, p.movie.stamp)
+			_, _ = fmt.Fprintf(w, `<MediaContainer totalSize="1"><Video ratingKey="%s" updatedAt="%s"><Guid id="tmdb://603"/></Video></MediaContainer>`, p.movie.key, p.movie.stamp)
 		case r.URL.Path == "/library/sections/2/all" && r.URL.Query().Get("type") == "4":
-			p.lists++
+			if r.URL.Query().Get("X-Plex-Container-Size") != "0" {
+				p.lists++
+			}
 			var b strings.Builder
-			b.WriteString("<MediaContainer>")
+			_, _ = fmt.Fprintf(&b, `<MediaContainer totalSize="%d">`, len(p.leaves)+1)
 			for _, e := range p.leaves {
 				_, _ = fmt.Fprintf(&b, `<Video ratingKey="%s" grandparentRatingKey="7" updatedAt="%s"/>`, e.key, e.stamp)
 			}
@@ -178,7 +180,7 @@ func newPlexTrackServer(t *testing.T) *plexTrackServer {
 			b.WriteString("</MediaContainer>")
 			_, _ = w.Write([]byte(b.String()))
 		case r.URL.Path == "/library/sections/2/all":
-			_, _ = fmt.Fprintf(w, `<MediaContainer><Directory ratingKey="7" updatedAt="%s"><Guid id="tvdb://100"/></Directory><Directory ratingKey="9"><Guid id="tvdb://999"/></Directory></MediaContainer>`, p.show)
+			_, _ = fmt.Fprintf(w, `<MediaContainer totalSize="2"><Directory ratingKey="7" updatedAt="%s"><Guid id="tvdb://100"/></Directory><Directory ratingKey="9"><Guid id="tvdb://999"/></Directory></MediaContainer>`, p.show)
 		case r.Method == http.MethodGet && strings.HasPrefix(r.URL.Path, "/library/metadata/"):
 			key := strings.TrimPrefix(r.URL.Path, "/library/metadata/")
 			partID := ""

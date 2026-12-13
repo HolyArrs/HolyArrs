@@ -7155,6 +7155,15 @@
       },
       "SubtitleWant": {
         "properties": {
+          "audio": {
+            "description": "When the language is wanted, judged per file by the audio tracks read from it: left out or always, missing (only without audio in this language) or present (only with it). Audio that could not be read keeps the language wanted.",
+            "enum": [
+              "always",
+              "missing",
+              "present"
+            ],
+            "type": "string"
+          },
           "forced": {
             "type": "boolean"
           },
@@ -20500,6 +20509,95 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/library-folders/{id}/disk-check": {
+      "get": {
+        "description": "Compares the File records of one Library folder with the disk. gone lists files recorded as present that are not there, back lists files recorded as missing that are there, titles lists titles with no file on disk, no_files counts titles using the folder that have no file record. Each list holds at most 500 entries; the totals count all. reason is set, and nothing compared, when the folder cannot be read. Nothing changes.",
+        "operationId": "checkDisk",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The report."
+          },
+          "404": {
+            "description": "No such Library folder."
+          }
+        },
+        "summary": "Check files against disk",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Marks the named files missing or present, as a rescan does, after looking at each again; records that no longer fit are counted as skipped. No file is touched and no record is deleted.",
+        "operationId": "fixDisk",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "folder_empty": {
+                    "description": "Needed to mark files missing when the folder is empty.",
+                    "type": "boolean"
+                  },
+                  "missing": {
+                    "description": "File ids to mark missing.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "present": {
+                    "description": "File ids to mark present.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "What changed."
+          },
+          "404": {
+            "description": "No such Library folder."
+          },
+          "409": {
+            "description": "The folder is empty and folder_empty was not sent."
+          }
+        },
+        "summary": "Correct records after a disk check",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/library-folders/{id}/path": {
       "put": {
         "description": "For files already moved to a new place (a new mount point, a renamed share). The new path is checked like a new folder's. Then every present file (titles deleted from the Library left out) must be at the new path with a size the Library knows for it, recorded at import or read by the last rescan; the first that is not stops the change, and the 409 answer names it in file. Only then is the path saved and the folder checked again. Nothing on disk is moved.",
@@ -26672,6 +26770,436 @@
         "x-holyarrs-part": "media",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/my/wetrakr": {
+      "delete": {
+        "description": "Requests already made stay.",
+        "operationId": "endMyWetrakr",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "add": {
+                      "type": "boolean"
+                    },
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "items": {
+                        "properties": {
+                          "ask_id": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "seen_at": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "year": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "movies": {
+                      "type": "boolean"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "shows": {
+                      "type": "boolean"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Sign out of WeTrakr",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "get": {
+        "description": "The signed-in person's own.",
+        "operationId": "getMyWetrakr",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "add": {
+                      "type": "boolean"
+                    },
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "items": {
+                        "properties": {
+                          "ask_id": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "seen_at": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "year": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "movies": {
+                      "type": "boolean"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "shows": {
+                      "type": "boolean"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "My WeTrakr sign-in and watchlist",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      },
+      "post": {
+        "description": "Answers a code to type at WeTrakr's address; ask /my/wetrakr/check until it is approved.",
+        "operationId": "startMyWetrakr",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "expires_in": {
+                      "type": "integer"
+                    },
+                    "interval": {
+                      "type": "integer"
+                    },
+                    "user_code": {
+                      "type": "string"
+                    },
+                    "verification_url": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Start the WeTrakr sign-in",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      },
+      "put": {
+        "description": "movies and shows ask for watchlist titles; add puts my requests on the watchlist.",
+        "operationId": "putMyWetrakr",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "add": {
+                    "type": "boolean"
+                  },
+                  "movies": {
+                    "type": "boolean"
+                  },
+                  "shows": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "add": {
+                      "type": "boolean"
+                    },
+                    "allowed": {
+                      "type": "boolean"
+                    },
+                    "checked_at": {
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "items": {
+                        "properties": {
+                          "ask_id": {
+                            "type": "integer"
+                          },
+                          "kind": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "note": {
+                            "type": "string"
+                          },
+                          "seen_at": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "year": {
+                            "type": "integer"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    },
+                    "movies": {
+                      "type": "boolean"
+                    },
+                    "on": {
+                      "type": "boolean"
+                    },
+                    "shows": {
+                      "type": "boolean"
+                    },
+                    "signed_in": {
+                      "type": "boolean"
+                    },
+                    "username": {
+                      "type": "string"
+                    },
+                    "waiting": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Choose what stays in step with my WeTrakr watchlist",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/wetrakr/check": {
+      "post": {
+        "description": "state is waiting, signed_in, denied or expired.",
+        "operationId": "checkMyWetrakr",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "state": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "properties": {
+                        "add": {
+                          "type": "boolean"
+                        },
+                        "allowed": {
+                          "type": "boolean"
+                        },
+                        "checked_at": {
+                          "type": "string"
+                        },
+                        "error": {
+                          "type": "string"
+                        },
+                        "items": {
+                          "items": {
+                            "properties": {
+                              "ask_id": {
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "note": {
+                                "type": "string"
+                              },
+                              "seen_at": {
+                                "type": "string"
+                              },
+                              "state": {
+                                "type": "string"
+                              },
+                              "url": {
+                                "type": "string"
+                              },
+                              "year": {
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "movies": {
+                          "type": "boolean"
+                        },
+                        "on": {
+                          "type": "boolean"
+                        },
+                        "shows": {
+                          "type": "boolean"
+                        },
+                        "signed_in": {
+                          "type": "boolean"
+                        },
+                        "username": {
+                          "type": "string"
+                        },
+                        "waiting": {
+                          "type": "boolean"
+                        }
+                      },
+                      "type": "object"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Check my WeTrakr sign-in",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/my/wetrakr/sync": {
+      "post": {
+        "description": "Queues one read.",
+        "operationId": "syncMyWetrakr",
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "job_id": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Queued"
+          }
+        },
+        "summary": "Read my WeTrakr watchlist now",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "write"
       }
     },
     "/api/v1/needs-decision": {
@@ -34170,6 +34698,82 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/settings/wetrakr": {
+      "get": {
+        "description": "The secret is never sent back.",
+        "operationId": "getWetrakrApp",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "client_id": {
+                      "type": "string"
+                    },
+                    "has_secret": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Read the WeTrakr app",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "admin"
+      },
+      "put": {
+        "description": "An empty value removes it; a field left out stays.",
+        "operationId": "putWetrakrApp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "client_id": {
+                    "type": "string"
+                  },
+                  "client_secret": {
+                    "type": "string"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "client_id": {
+                      "type": "string"
+                    },
+                    "has_secret": {
+                      "type": "boolean"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "OK"
+          }
+        },
+        "summary": "Save the WeTrakr app",
+        "x-holyarrs-part": "wishlist",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/shows": {
       "post": {
         "description": "Adds a show with which seasons to keep up to date, what happens to new seasons, its episode order and details source. Seasons, episodes and one Slot per episode are written at once; each episode is not out yet until it airs, then missing. A folder look follows as a Job. With search_on_add, the whole show is searched after the folder look, the same search POST /titles/{id}/search starts for a show. With more_versions, each extra Version (such as 4K) gets one Slot per episode too. A field the request leaves out (library_folder_id, pick_rules_id, keep_up_to_date, search_on_add) takes the saved Movies and TV default for shows, only when that default has been saved.",
@@ -40285,6 +40889,68 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/{id}/watched": {
+      "put": {
+        "description": "Marks a movie, or one episode of a show (season and episode), watched or not. The mark is written to the connected Kodi servers by the next watch history run, at most 30 minutes later; a play Kodi saw after last_played (RFC 3339, default now) wins.",
+        "operationId": "putTitleWatched",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "episode": {
+                    "type": "integer"
+                  },
+                  "last_played": {
+                    "format": "date-time",
+                    "type": "string"
+                  },
+                  "season": {
+                    "type": "integer"
+                  },
+                  "watched": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "watched"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Saved."
+          },
+          "400": {
+            "description": "Not a movie or one episode, or a bad last_played."
+          },
+          "403": {
+            "description": "Only the owner may mark titles."
+          },
+          "404": {
+            "description": "No such title."
+          }
+        },
+        "summary": "Mark a title watched or not",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/trailer/batch": {
       "get": {
         "description": "The trailers of the cards on screen at once (?ids=kind:tmdb_id,..., at most 40). streams holds the ones the trailer pass already looked up (memory or SQLite); a title not looked up yet is left out and no lookup starts. Artists' music videos (artist:mbid) not yet known are looked up ahead of time and named in pending. Kid accounts are refused.",
@@ -40738,7 +41404,7 @@
     },
     "/api/v1/users/invite-media": {
       "get": {
-        "description": "Owner only: the connected Jellyfin and Emby servers an invite can make accounts on, each with the libraries a new account can be given (id and name). A server that did not answer carries error and no libraries.",
+        "description": "Owner only: the connected Jellyfin and Emby servers an invite can make accounts on, and the Plex servers it can share, each with its libraries (id and name; a Plex id is the one plex.tv uses). A server that did not answer carries error and no libraries.",
         "operationId": "inviteMediaServers",
         "responses": {
           "200": {
@@ -40786,7 +41452,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\" media_server (owner only) makes each person who joins with a name and password an account with the same name and password on that Jellyfin or Emby server, linked to them; media_libraries lists the library ids from GET /api/v1/users/invite-media it may see, or is left out for every library.",
+        "description": "Answers the invite link once; it ends after its days (1 to 30). max_rating is a Kid's age-rating limit: one value from G, PG, PG-13, R, NC-17 or TV-Y, TV-Y7, TV-G, TV-PG, TV-14, TV-MA, or empty for no limit. rating_country is US (only US ratings are known for now). The person who joins gets the invite's limit. Only member invites can carry a limit; an unknown rating, a country other than US, or a limit on an admin invite answers 400. A person with a limit may hold only the ask and auto-approve permissions; any other permission with a limit answers 400 \"A Kid account can only ask for titles.\" media_server (owner only) makes each person who joins with a name and password an account with the same name and password on that Jellyfin or Emby server, linked to them; media_libraries lists the library ids from GET /api/v1/users/invite-media it may see, or is left out for every library. media_copy_from (Jellyfin and Emby) instead names an account on that server, not an administrator, whose libraries, age limit and playback settings the new account starts with. A Plex media_server shares the libraries with each person, who then joins with Plex (sign-in with Plex must be on).",
         "operationId": "makeInvite",
         "requestBody": {
           "content": {
@@ -40875,9 +41541,24 @@
               "format": "int64",
               "type": "integer"
             }
+          },
+          {
+            "description": "Owner only. off also turns off the media server accounts and Plex shares invites made; the answer is then 200 with media_off (how many) and media_failed (server names).",
+            "in": "query",
+            "name": "media",
+            "required": false,
+            "schema": {
+              "enum": [
+                "off"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
+          "200": {
+            "description": "With media=off: what was turned off."
+          },
           "204": {
             "description": "Done, no body."
           },
@@ -41066,9 +41747,24 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Owner only. off also turns off the media server accounts and Plex shares invites made; the answer is then 200 with media_off (how many) and media_failed (server names).",
+            "in": "query",
+            "name": "media",
+            "required": false,
+            "schema": {
+              "enum": [
+                "off"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
+          "200": {
+            "description": "With media=off: what was turned off."
+          },
           "204": {
             "description": "Removed"
           }
@@ -41284,6 +41980,34 @@
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "signed_in",
         "x-holyarrs-scope": "read"
+      }
+    },
+    "/api/v1/users/{id}/invite-accounts": {
+      "get": {
+        "description": "Owner only: the media servers where an invite made this person an account or a share that is still on.",
+        "operationId": "userInviteAccounts",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "servers: the server names."
+          }
+        },
+        "summary": "A person's invite accounts",
+        "tags": [
+          "People"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
       }
     },
     "/api/v1/users/{id}/media-link": {

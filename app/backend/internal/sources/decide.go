@@ -224,6 +224,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		}
 		if m.Title != nil {
 			set.SlotIDs = []int64{c.sl.ID}
+			rels[i].WholeMinutes = ref.Runtime
 		}
 		vs[i] = copyChoiceVerdict(c.ti, c.ver, rels[i], mediafiles.Judge(rels[i], set, body))
 	}
@@ -425,6 +426,9 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if f.item.Freeleech && f.item.Protocol == "torrent" {
 				rel.Parsed[freeleechKey] = true
+			}
+			if rels[i].WholeMinutes > 0 {
+				rel.Parsed[runtimeKey] = rels[i].WholeMinutes
 			}
 			if len(f.item.Languages) > 0 {
 				rel.Parsed[sourceLanguagesKey] = f.item.Languages

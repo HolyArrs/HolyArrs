@@ -26,7 +26,7 @@ const ImportBusySQL = `SELECT count(*) FROM moves m LEFT JOIN jobs a ON a.id = m
 var ImportPauseKinds = map[string]bool{
 	"feed_check": true, "grab_held": true, "search_missing": true, "search_album": true,
 	"search_slot": true, "search_season": true,
-	"sync_plex_watchlists": true, "sync_outside_lists": true,
+	"sync_plex_watchlists": true, "sync_wetrakr_watchlists": true, "sync_outside_lists": true,
 }
 
 // ImportRunning reports whether an import or its undo runs now (false when

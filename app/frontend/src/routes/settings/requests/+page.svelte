@@ -6,7 +6,7 @@
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { PlexFriends, QualityLines, StreamingServices, approveChanges, approveRows, type ApproveRow, type ApproveUser, type AskSettings, type QualityLine } from '#lib/requests/index.ts';
+	import { PlexFriends, WetrakrAppCard, QualityLines, StreamingServices, approveChanges, approveRows, type ApproveRow, type ApproveUser, type AskSettings, type QualityLine } from '#lib/requests/index.ts';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
@@ -370,6 +370,7 @@
 			</label>
 			<PlexFriends on={!!settings.plex_watchlists && !!settings.plex_friends} />
 		</SettingsCard>
+		<WetrakrAppCard />
 		<SettingsCard id="media-favourites" title={t('settings.requests.favourites')} description={t('settings.requests.favouritesDesc')}>
 			<label class="checkline">
 				<input id="media-favourites-on" type="checkbox" bind:checked={settings.media_favourites} data-testid="media-favourites" />

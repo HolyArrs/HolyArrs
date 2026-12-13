@@ -28,6 +28,14 @@ HolyArrs tells the server to look at a folder again after it imports, renames or
 If the server sees your files under another path, for example in another container, scans find nothing new. Set the path pair under [Paths](#paths).
 :::
 
+## Kodi
+
+HolyArrs asks Kodi to scan each new folder and to clean out removed ones. The connection uses the user name and password of Kodi's web server (Kodi's **Settings > Services > Control**).
+
+- **Watched**: with **Read watch history** on, HolyArrs reads what Kodi has played every 30 minutes. Kodi keeps one play count for the profile in use, not one per person, so it shows as one account. It counts in your Watched marks (the owner's), in **Watched by anyone** and in watched clean-up.
+- **Marking watched (API)**: the owner can mark a movie or an episode with `PUT /api/v1/titles/{id}/watched`, for example `{"watched": true, "season": 1, "episode": 2}` (leave out `season` and `episode` for a movie, add `last_played` for an earlier time). HolyArrs writes it to Kodi within 30 minutes, and keeps trying while Kodi is off. A play Kodi saw after that time wins.
+- Kodi stores times without a time zone, so run HolyArrs with the same time zone as the Kodi box (`TZ`).
+
 ## Silo (preview)
 
 Silo is still before its first stable release, so its API may change. HolyArrs marks it as a preview: a Silo update can stop updates from working until HolyArrs catches up.
@@ -92,6 +100,12 @@ Plex only. Keeps the posters and backgrounds of movies and shows the same in Ple
 
 HolyArrs checks every 30 minutes and copies only what changed. With more than one Plex server, pictures shown in HolyArrs come from the first one that has the title.
 
+### Libraries HolyArrs reads
+
+Plex only. On the server's card, select **Libraries HolyArrs reads**, switch off the libraries you want left alone, and select **Save**. Watch history, default tracks and Plex labels then skip them. With none switched off, every movie and TV library is read, new ones too.
+
+HolyArrs keeps the load on Plex low: background jobs send a few requests at a time and slow down when Plex answers slowly. They read only what changed since last time, with a full read once a day. A play you delete in Plex can take up to a day to go here too.
+
 ### Count libraries as owned
 
 Plex, Jellyfin, Emby and Silo, all the same way. On the server's card, select **Count libraries as owned**, switch on the movie and TV libraries to count, and select **Save**. Use it for libraries HolyArrs cannot manage: a debrid mount (zurg, Decypharr, rclone), `.strm` files, or a server on another machine.
@@ -103,6 +117,10 @@ HolyArrs reads every movie and show in those libraries, by the TMDB, TVDB and IM
 - shows **Already on** and the server's name on Requests while an open request for it waits.
 
 A show counts as owned as a whole for now. Asking for the whole show is turned down, but picked seasons and future seasons can still be asked for, since the server may lack them. A 4K request still goes through. People who manage the Library can still add their own copy.
+
+#### Better copies of owned titles
+
+For Plex, Jellyfin and Emby, HolyArrs also reads the quality the server reports, every 6 hours: resolution, HDR, video codec and audio codec. The page of an owned title that is not in your Library shows it. When it is below good enough in your [pick rules](pick-rules.md), people who manage the Library see **Better copy**. It adds the title, and only a release better than the copy on the server is downloaded. A show keeps just the episodes on the server that are below good enough, in aired order; missing episodes, ones still to air and new seasons are not downloaded unless you switch them on.
 
 A title the server no longer has stops counting at the next read. Switching a library off, switching the server off or removing it stops counting its titles. The card shows how many movies and shows the last read found, and when.
 

@@ -28,8 +28,16 @@ func (l *Linker) doStream(ctx context.Context, m domain.MediaServer, method, pat
 	if body != nil {
 		rd = bytes.NewReader(body)
 	}
+	done, err := l.wait(ctx, m)
+	if err != nil {
+		return err
+	}
+	defer done()
 	op, err := outbound.Begin(ctx, outbound.Target{Kind: "media_server", Identity: []string{strconv.FormatInt(m.ID, 10), m.Kind, m.URL, tok}})
 	if err != nil {
+		if errors.Is(err, outbound.ErrSuppressed) {
+			return noAnswer{err}
+		}
 		return err
 	}
 	outcome := outbound.Canceled
@@ -90,16 +98,21 @@ func (l *Linker) doStream(ctx context.Context, m domain.MediaServer, method, pat
 		// The address may carry the sign-in (Subsonic): keep only the
 		// cause, never the address.
 		err = withoutAddress(err)
+		cut := outcome == outbound.TransientFailure
 		if errors.Is(err, outbound.ErrMetadataRefused) {
 			return errors.New("the address is a cloud metadata address, which HolyArrs never connects to")
 		}
 		// The line never holds the address or the token.
 		if c := doctor.At(doctor.Of(err), err.Error(), m.URL, dialer(m)); c != doctor.Unknown {
-			return doctor.Mark(c, nil)
+			return retryable(cut, doctor.Mark(c, nil))
 		}
-		return errors.New("the server did not answer")
+		return retryable(cut, errors.New("the server did not answer"))
 	}
-	defer resp.Body.Close()
+	// What is left is read so the connection can be used again.
+	defer func() {
+		_, _ = io.Copy(io.Discard, io.LimitReader(resp.Body, 64<<10))
+		_ = resp.Body.Close()
+	}()
 	if resp.StatusCode >= 400 {
 		// A refused answer is short: read a little of it so the doctor can
 		// tell another app, a sign-in refusal or HTTP sent to HTTPS.
@@ -108,10 +121,11 @@ func (l *Linker) doStream(ctx context.Context, m domain.MediaServer, method, pat
 		if doctor.Other(resp.Header, eb, m.Kind, ownAlso[m.Kind]) != nil {
 			return doctor.Mark(doctor.WrongApp, nil)
 		}
+		busy := outcome == outbound.TransientFailure
 		if a := doctor.Answer(resp.StatusCode, eb); a != nil {
-			return a
+			return retryable(busy, a)
 		}
-		return fmt.Errorf("the server answered %d", resp.StatusCode)
+		return retryable(busy, fmt.Errorf("the server answered %d", resp.StatusCode))
 	}
 	switch {
 	case resp.StatusCode/100 != 2:
@@ -126,10 +140,18 @@ func (l *Linker) doStream(ctx context.Context, m domain.MediaServer, method, pat
 			return errors.New("the server's answer was too big to read")
 		}
 		outcome = outbound.HTTPOutcome(resp.StatusCode, readErr, ctx)
-		return errors.New("reading the server answer failed")
+		return retryable(outcome == outbound.TransientFailure, errors.New("reading the server answer failed"))
 	}
 	outcome = outbound.HTTPOutcome(resp.StatusCode, nil, ctx)
 	return nil
+}
+
+// retryable marks err as worth another try when again is set.
+func retryable(again bool, err error) error {
+	if again {
+		return noAnswer{err}
+	}
+	return err
 }
 
 // withoutAddress drops the address (and so any sign-in in its query) from
@@ -156,16 +178,6 @@ func (l *Linker) token(ctx context.Context, m domain.MediaServer) (string, error
 	return t, nil
 }
 
-// client never follows redirects (the token stays with the server) and
-// reaches the local network only when the server may.
-func client(m domain.MediaServer) *http.Client {
-	t := http.DefaultTransport.(*http.Transport).Clone()
-	t.Proxy = nil
-	t.DialContext = dialer(m)
-	return &http.Client{Timeout: 20 * time.Second, Transport: t,
-		CheckRedirect: func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }}
-}
-
 // dialer connects under m's network rule: the local network only when
 // allowed, and never link-local or cloud metadata.
 func dialer(m domain.MediaServer) doctor.Dial {
@@ -185,14 +197,18 @@ var ownAlso = map[string]string{"jellyfin": "emby", "emby": "jellyfin"}
 // do sends one request with the server's token and returns the body. The
 // error never holds the address or the token.
 func (l *Linker) do(ctx context.Context, m domain.MediaServer, method, path string, body []byte) ([]byte, error) {
-	var b []byte
-	err := l.doStream(ctx, m, method, path, body, maxAnswer, func(r io.Reader) error {
-		var err error
-		b, err = io.ReadAll(r)
-		return err
-	})
-	if err != nil {
-		return nil, err
+	for try := 0; ; try++ {
+		var b []byte
+		err := l.doStream(ctx, m, method, path, body, maxAnswer, func(r io.Reader) error {
+			var err error
+			b, err = io.ReadAll(r)
+			return err
+		})
+		if err == nil {
+			return b, nil
+		}
+		if !sleepToRetry(ctx, method, try, err) {
+			return nil, err
+		}
 	}
-	return b, nil
 }
