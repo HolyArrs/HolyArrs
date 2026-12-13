@@ -118,7 +118,7 @@
 
 <div class="cleanup" data-testid="cleanup-rules">
 	{#if error}<p class="form-error" role="alert">{error}</p>{/if}
-	{#if list && !list.watch_history}<p class="hint">{t('mediafiles.cleanup.watchOff')}</p>{/if}
+	{#if list && !list.watch_history}<p class="hint">{t('mediafiles.cleanup.watchOffHint')}</p>{/if}
 	{#if list}
 		{#if list.rules.length}
 			<ul class="rules">
@@ -189,6 +189,9 @@
 					{/each}
 				</div>
 			{/if}
+			<label class="cond">{t('mediafiles.cleanup.inCollection')}
+				<input class="input" bind:value={draft.collection} maxlength="100" placeholder={t('mediafiles.cleanup.collectionExample')} data-testid="cleanup-collection" /></label>
+			<p class="xs muted">{t('mediafiles.cleanup.collectionHint')}</p>
 			<p class="xs muted">{t('mediafiles.cleanup.allMust')}</p>
 		</fieldset>
 		<label class="row-f">{t('mediafiles.cleanup.grace')}<input class="input num" type="number" min="0" max="365" inputmode="numeric" bind:value={draft.grace} /></label>
@@ -207,6 +210,7 @@
 		<p class="hint">{t('mediafiles.cleanup.loading')}</p>
 	{:else}
 		<p class="hint" data-testid="cleanup-preview-line">{t('mediafiles.cleanup.previewLine', { n: preview.matches.length, size: bytes(preview.bytes), total: preview.folder_titles })}</p>
+		{#if preview.unread}<p class="form-error" role="alert">{t('mediafiles.cleanup.unread')}</p>{/if}
 		{#if preview.too_wide}<p class="form-error" role="alert">{t('mediafiles.cleanup.tooWide')}</p>{/if}
 		{#if !preview.matches.length && !preview.skipped.length}<p class="hint">{t('mediafiles.cleanup.nothing')}</p>{/if}
 		<ul class="found">

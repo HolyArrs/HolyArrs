@@ -26,6 +26,8 @@ To manage which titles appear on **Leaving soon**, search Settings for **Leaving
 
 A rule with **Show them as Leaving soon in Plex, Jellyfin and Emby** turned on puts a `Leaving soon` label on its titles in Plex and adds them to a `Leaving soon` collection in Jellyfin and Emby. HolyArrs takes off only what it put on. Both happen on the daily clean-up run, so a title you keep, or a rule you turn off, clears on the next run.
 
+A rule can also pick titles that are **In a media server collection named** what you type, such as `Ask for deletion`. Make that collection in Plex, Jellyfin, Emby or Silo and add movies or shows to it; anyone your server lets add to it can put a title up for deletion. The titles still wait on Leaving soon, go to Recently deleted, and follow every other limit. Taking a title out of the collection takes it off Leaving soon on the next run. While a media server cannot be read, its titles are held and nothing is deleted for them.
+
 :::tip
 For instant moves, keep downloads and media under one shared parent folder on one disk, such as `/data/downloads` and `/data/media/movies`. Separate `/movies`, `/tv`, `/music` and `/downloads` mounts make every import a full copy. The layout is in [Folders and hardlinks](../start/folders.md). To switch an existing setup, see [Move to one data folder](move-to-one-folder.md).
 :::

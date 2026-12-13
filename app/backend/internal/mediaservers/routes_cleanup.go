@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"sort"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
@@ -175,9 +176,12 @@ func (h *Handlers) previewCleanupRule(w http.ResponseWriter, r *http.Request) {
 		internalError(w, err)
 		return
 	}
-	if err := stampCleanupPreview(r.Context(), h.Store, id, time.Now().UTC()); err != nil {
-		internalError(w, err)
-		return
+	// A preview that could not read the collection does not count.
+	if !out.Unread {
+		if err := stampCleanupPreview(r.Context(), h.Store, id, time.Now().UTC()); err != nil {
+			internalError(w, err)
+			return
+		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, out)
 }
@@ -305,6 +309,7 @@ func readRule(w http.ResponseWriter, r *http.Request) (CleanupRule, bool) {
 		webserver.Fail(w, http.StatusBadRequest, "the rule could not be read")
 		return in, false
 	}
+	in.Conditions.InCollection = strings.TrimSpace(in.Conditions.InCollection)
 	return in, true
 }
 

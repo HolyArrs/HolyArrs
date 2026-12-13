@@ -20807,7 +20807,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids]. A new rule always starts in preview. Needs the owner or an admin.",
+        "description": "Saves a rule for movies or shows, optionally one Library folder. Conditions (all must hold): finished_by {people, days}, last_watched_days, added_unwatched_days, asked_by [user ids], in_collection (the name of a collection on a Plex, Jellyfin, Emby or Silo server). A new rule always starts in preview. Needs the owner or an admin.",
         "responses": {
           "201": {
             "description": "The saved rule."
