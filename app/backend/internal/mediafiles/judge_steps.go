@@ -204,7 +204,7 @@ func (v *Verdict) language(p releasename.Result, rules PickRulesBody, t *TitleRe
 		v.originalOnly = rules.Language.OriginalOK && len(rules.Language.Wanted) > 0 && !containsLanguage(rules.Language.Wanted, t.OriginalLanguage)
 		return
 	}
-	keepsOriginal := p.Has("dual") || p.Has("multi") || p.Has("original")
+	keepsOriginal := p.MoreAudio()
 	if p.Has("original") && rules.Synced.OldApp() && t.OriginalLanguage != "" && !slices.Contains(langs, t.OriginalLanguage) {
 		// As the old apps: a name that keeps the original language (German
 		// DL) is in that language too.
