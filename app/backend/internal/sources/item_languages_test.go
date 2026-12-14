@@ -104,6 +104,7 @@ func TestNameLanguageBeatsSource(t *testing.T) {
 		{"Title.2017.POLISH.MULTi-Subs.1080p.WEB.H264-GROUP", []string{"pl"}},
 		{"Doctor.Strange.in.the.Multiverse.of.Madness.2022.POLISH.Multi-Subs.1080p.WEB-GRP", []string{"pl"}},
 		{"Title.2017.POLISH.Multi.Subtitles.1080p.WEB-GRP", []string{"pl"}},
+		{"Title_2017_POLISH_Multi_Subs_1080p_WEB-GRP", []string{"pl"}},
 		{"Title.2017.1080p.WEB.H264-GROUP", src},
 		{"Title.2017.MULTi.VFF.1080p.Multi-Subs.WEB-GRP", src},
 		{"Title.2017.POLISH.MULTi.1080p.WEB.H264-GROUP", src},
@@ -183,7 +184,9 @@ func TestTitleWordVersionAudio(t *testing.T) {
 	}{
 		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"en"}, "en", true},
 		{"The.Italian.Job.1080p.BluRay.x264-GRP", nil, "en", true},
-		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"it"}, "en", true},
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"it"}, "en", false}, // the Source itself says Italian
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"it"}, "it", true},
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", nil, "it", false},
 		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"en", "it"}, "it", true},
 		{"The.Italian.Job.2003.POLISH.1080p.BluRay.x264-GRP", []string{"en", "pl"}, "en", false},
 	} {
@@ -192,6 +195,34 @@ func TestTitleWordVersionAudio(t *testing.T) {
 		v := copyChoiceVerdict(ti, mediafiles.Version{AudioLanguages: []string{c.need}}, rel, mediafiles.Verdict{Passed: true, Outcome: "chosen"})
 		if v.Passed != c.ok {
 			t.Errorf("%s from %v needing %s: passed %v (%v)", c.name, c.source, c.need, v.Passed, v.Reasons)
+		}
+	}
+}
+
+// The reporter's rule, through the judge: English original, nothing else wanted (#2161).
+func TestIssue2161Verdicts(t *testing.T) {
+	title := mediafiles.TitleRef{ID: 1, Name: "Title", Year: 2017, Kind: "movie", OriginalLanguage: "en"}
+	rules := mediafiles.GoodEveryday()
+	rules.Language = mediafiles.LanguageRule{OriginalOK: true}
+	for _, c := range []struct {
+		name   string
+		source []string
+		ok     bool
+	}{
+		{"Title.2017.POLISH.1080p.WEB.H264-GROUP", []string{"en", "pl"}, false},
+		{"Title 2017 POLISH 1080p WEB H264-GROUP", nil, false},
+		{"Title.2017.POLISH.MULTi-Subs.1080p.WEB.H264-GROUP", []string{"en", "pl"}, false},
+		{"Title.2017.POLISH.MULTi.1080p.WEB.H264-GROUP", []string{"en", "pl"}, true},
+		{"Title.2017.POLISH.MULTi.1080p.WEB.H264-GROUP", nil, true},
+		{"Title.2017.1080p.WEB.H264-GROUP", []string{"en"}, true},
+		{"Title.2017.1080p.WEB.H264-GROUP", []string{"pl"}, false},
+	} {
+		p := parseItem(Item{Title: c.name, Languages: c.source}, releasename.Hints{})
+		v := mediafiles.Judge(mediafiles.ReleaseFacts{Name: c.name, Parse: p, Size: 4 << 30},
+			mediafiles.SlotSet{Match: mediafiles.Match{Title: &title, Conf: releasename.Sure}, SlotIDs: []int64{1}, Out: true}, rules)
+		refused := slices.ContainsFunc(v.Reasons, func(r mediafiles.Reason) bool { return r.Rule == "language" && r.Effect == "fail" })
+		if refused == c.ok {
+			t.Errorf("%s tagged %v: %+v", c.name, c.source, v.Reasons)
 		}
 	}
 }

@@ -230,15 +230,15 @@ func (r *Result) Has(f string) bool { return slices.Contains(r.Flags, f) }
 
 // multiSubs is a MULTi about subtitles, which says nothing about the audio.
 var (
-	multiSubs  = regexp.MustCompile(`(?i)\bmulti[ ._-]?sub(s|bed|titles?|titled)?\b`)
+	multiSubs  = regexp.MustCompile(`(?i)(^|[^a-z0-9])multi[ ._-]?sub(s|bed|titles?|titled)?($|[^a-z0-9])`)
 	multiAudio = regexp.MustCompile(`(?i)(^|[^a-z0-9])multi($|[^a-z0-9])`)
 )
 
 // MoreAudio says the name promises audio besides the languages it shows:
 // MULTi (not only Multi-Subs), dual, or the original language kept.
 func (r *Result) MoreAudio() bool {
-	return r.Has("dual") || r.Has("original") ||
-		r.Has("multi") && multiAudio.MatchString(multiSubs.ReplaceAllString(r.Original, ""))
+	onlySubs := multiSubs.MatchString(r.Original) && !multiAudio.MatchString(multiSubs.ReplaceAllString(r.Original, " "))
+	return r.Has("dual") || r.Has("original") || r.Has("multi") && !onlySubs
 }
 
 // Parse reads a Release name.
