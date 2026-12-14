@@ -111,6 +111,7 @@ func TestNameLanguageBeatsSource(t *testing.T) {
 		{"Title.2017.POLISH.1080p.WEB.H264-GROUP", []string{"pl"}},
 		{"Title.2017.POLISH.MULTi-Subs.1080p.WEB.H264-GROUP", []string{"pl"}},
 		{"Title.2017.1080p.WEB.H264-GROUP", src},
+		{"Title.2017.MULTi.VFF.1080p.Multi-Subs.WEB-GRP", src},
 		{"Title.2017.POLISH.MULTi.1080p.WEB.H264-GROUP", src},
 		{"Title.2017.POLISH.DUAL.1080p.WEB.H264-GROUP", src},
 		{"Title.2017.German.DL.1080p.WEB.H264-GROUP", src},

@@ -56,7 +56,7 @@ func parseItem(it Item, h releasename.Hints, lib ...mediafiles.TitleRef) release
 		h.NoLanguage = nil
 		named = mediafiles.ParseForLibrary(it.Title, h, lib).Languages
 	}
-	open := p.Has("dual") || p.Has("original") || p.Has("multi") && !multiSubs.MatchString(it.Title)
+	open := p.Has("dual") || p.Has("original") || p.Has("multi") && strings.Contains(strings.ToLower(multiSubs.ReplaceAllString(it.Title, "")), "multi")
 	if len(named) == 0 || open {
 		p.Languages = slices.Clone(it.Languages)
 		// Two or more listed languages say what this MULTi holds.
