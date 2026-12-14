@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"io"
+	"log"
 	"mime"
 	"net/http"
 	"net/url"
@@ -148,8 +149,10 @@ func scrub(reason string, secrets ...string) error {
 	return errors.New(cutRunes(reason, 300))
 }
 
-// ntfy posts the message to the Alert's topic: the text as the body, the
-// subject as the Title header and the first link as Click.
+// ntfy posts the message to the Alert's topic: the text (with who asked and a
+// short description) as the body, the subject as the Title header, the first
+// link as Click and the picture as an attachment ntfy links to. A message
+// ntfy refuses with the picture is sent again without it.
 func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	token, err := s.secret(ctx, a.PasswordSecretID)
 	if err != nil {
@@ -166,7 +169,7 @@ func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	if token != "" && checkAppToken(token, ErrNtfyToken) != nil {
 		return fail("the ntfy access token is broken; type it again", nil)
 	}
-	text := cutRunes(strings.TrimSpace(m.Text), ntfyMax)
+	text := cutRunes(withAsker(strings.TrimSpace(m.Text), m), ntfyMax)
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, server+"/"+strings.TrimSpace(a.Topic), strings.NewReader(text))
 	if err != nil {
 		return fail("the ntfy address does not look right", nil)
@@ -181,7 +184,18 @@ func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
 	}
+	if picture := s.telegramPhoto(m); picture != "" {
+		req.Header.Set("Attach", picture)
+	}
 	code, raw, err := postApp(a, "ntfy", req)
+	if err == nil && (code == http.StatusBadRequest || code == http.StatusRequestEntityTooLarge) && req.Header.Get("Attach") != "" {
+		log.Printf("alerts: %s: ntfy refused the picture, sending the text: %v", a.Name, scrub(string(raw), token))
+		req.Header.Del("Attach")
+		if req.Body, err = req.GetBody(); err != nil {
+			return err
+		}
+		code, raw, err = postApp(a, "ntfy", req)
+	}
 	if err != nil {
 		return err
 	}
