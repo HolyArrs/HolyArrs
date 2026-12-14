@@ -83,6 +83,7 @@ export { searchShortcut } from './keys.ts';
 export { sizeFields } from './pick-rules.ts';
 export { mergeRest, stageOf, type Rest } from './status-tabs.ts';
 export { stepLabel } from './pick-rules.ts';
+export { editedLine, editedName } from './set-words.ts';
 export { stepSizeRows } from './pick-rules.ts';
 export { stepSizes } from './pick-rules.ts';
 export { tidyBody } from './pick-rules.ts';

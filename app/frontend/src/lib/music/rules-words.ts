@@ -1,32 +1,28 @@
-// The words for the three ready-made music sets on the artist page. Their
-// names are fixed but their steps can be edited, so an edited set is worded
-// by what it now allows (#2209).
+// The short word and the line for the three ready-made music sets on the artist page. Their names are fixed but their steps can be edited, so the word must still fit what the set picks (#2209).
 import type { PickRulesView } from '#lib/core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
-import { stepLabel } from '#lib/downloads/index.ts';
+import { editedLine, editedName } from '#lib/downloads/index.ts';
 
-type Ready = { short: () => string; hint: () => string; allowed: string[]; goodEnough: string };
+const isLossless = (q = '') => q.startsWith('lossless');
 
-// Keyed by the names as the server sends them; allowed and goodEnough are each set as shipped.
-const ready: Record<string, Ready> = {
-	'Any music': { short: () => t('music.any'), hint: () => t('music.anyQualityUpTo'), allowed: ['lossy_low', 'lossy_mid', 'lossy_high', 'lossless', 'lossless_hires'], goodEnough: 'lossless' },
-	'Lossy 320 or V0': { short: () => t('music.lossy'), hint: () => t('music.mp3320OrV0'), allowed: ['lossy_mid', 'lossy_high'], goodEnough: 'lossy_high' },
-	'Lossless first': { short: () => t('music.lossless'), hint: () => t('music.flacMp3320Until'), allowed: ['lossy_high', 'lossless', 'lossless_hires'], goodEnough: 'lossless' }
+// Keyed by the names as the server sends them; fits says whether the word still holds after an edit.
+const ready: Record<string, { word: () => string; line: () => string; fits: (allowed: string[], stopsAt?: string) => boolean }> = {
+	'Any music': { word: () => t('music.any'), line: () => t('music.anyQualityUpTo'), fits: (a) => a.some(isLossless) && !a.every(isLossless) },
+	'Lossy 320 or V0': { word: () => t('music.lossy'), line: () => t('music.mp3320OrV0'), fits: (a) => !a.some(isLossless) },
+	'Lossless first': { word: () => t('music.lossless'), line: () => t('music.flacMp3320Until'), fits: (a, stopsAt) => isLossless(stopsAt) && isLossless(a.at(-1)) }
 };
 
-/** The button's word and the line under Quality; undefined for a set that isn't a ready-made music set. */
-export function readyWords(r: Pick<PickRulesView, 'name' | 'allowed' | 'good_enough_at'>): { short: string; hint: string; edited?: boolean } | undefined {
+type Set = Pick<PickRulesView, 'name' | 'kinds' | 'allowed' | 'stops_at' | 'steps_edited'>;
+
+/** The set's button word: its usual one while that fits, else one for what it picks, marked as edited. */
+export function setWord(r: Set): string {
 	const s = ready[r.name];
-	if (!s) return undefined;
-	const allowed = r.allowed;
-	if (!allowed || (allowed.join() === s.allowed.join() && r.good_enough_at === s.goodEnough)) return { short: s.short(), hint: s.hint() };
-	const lossless = allowed.some((q) => q.startsWith('lossless'));
-	const lossy = allowed.some((q) => q.startsWith('lossy'));
-	// The shipped word stays while it still fits.
-	const word = !lossless ? t('music.lossy') : !lossy ? t('music.lossless') : r.name === 'Lossy 320 or V0' ? t('music.any') : s.short();
-	return {
-		edited: true,
-		short: t('music.setEdited', { name: word }),
-		hint: t('music.allowsGoodEnough', { steps: allowed.map(stepLabel).join(' · '), step: stepLabel(r.good_enough_at ?? '') })
-	};
+	if (!s) return r.name;
+	const allowed = r.allowed ?? [];
+	if (!r.steps_edited || s.fits(allowed, r.stops_at)) return s.word();
+	const name = !allowed.some(isLossless) ? t('music.lossy') : allowed.every(isLossless) ? t('music.lossless') : t('music.any');
+	return editedName({ name, steps_edited: true });
 }
+
+/** The line under Quality for a ready-made music set. */
+export const setLine = (r: Set): string => editedLine(r) ?? ready[r.name]?.line() ?? '';

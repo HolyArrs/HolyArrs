@@ -12,7 +12,7 @@
 	import type { OwnedTitle } from './title-owned.svelte.ts';
 	import { addedOn, airWords, finaleEpisode, epFile, fileLangs as langs, pathEnd, titleFacts, anyMissing, epQuality, epTone, getAllMissingShown, emptySearchKey, showOffHint, qOrder, qHints, subsCodes } from './title-library-words.ts'; import SeasonPacksRow from './SeasonPacksRow.svelte'; import DetailsSourceRow from './DetailsSourceRow.svelte'; import OwnTitleRow from './OwnTitleRow.svelte'; import SearchWordsRow from './SearchWordsRow.svelte'; import SeasonFoldersRow from './SeasonFoldersRow.svelte'; import TitleLeftovers from './TitleLeftovers.svelte'; import { SeasonLists } from './season-lists.svelte.ts';
 	import { ShowVersions, SeasonToolsSheet, EpisodeSheet, chosenWhy, type SheetEpisode } from '#lib/shows/index.ts';
-	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints } from '#lib/downloads/index.ts';
+	import { HistoryLine as CompactRow, isRoutine, groupDownloads, downloadTone, FilePoints, editedLine } from '#lib/downloads/index.ts';
 	import { followJob, ticksKey, ticksMoved, KeepBell, keepLook, leftInDownloader, fileDetails, qualityBadges, saveHref, seasonLook, ShowDeleteDialog, splitSteps, standInFolder, TitleHeldCopies, SavedTrailerRow, type JobView, type RenameStep } from '#lib/mediafiles/index.ts';
 	import { copyBadges, MovieVersions } from '#lib/movies/index.ts';
 	import { SubtitlePanel, SubtitleChips, subtitleChips, type TitleSubtitles } from '#lib/subtitles/index.ts';
@@ -128,8 +128,8 @@
 	const qPresets = $derived(qKind.filter((r) => r.preset && r.name !== '4K').sort((a, b) => (qOrder.indexOf(a.name) + 1 || 99) - (qOrder.indexOf(b.name) + 1 || 99)));
 	const qOthers = $derived(qKind.filter((r) => !qPresets.includes(r)));
 	const qCustom = $derived(qOthers.find((r) => r.id === owned?.pick_rules_id));
-	const qHint = $derived(qHints()[owned?.pick_rules_name ?? ''] ?? (qCustom ? (qCustom.preset ? '' : t('discover.titleLibrary.yourSet')) : ''));
-
+	const qSet = $derived(rules.find((r) => r.id === owned?.pick_rules_id));
+	const qHint = $derived(qSet ? (editedLine(qSet) ?? qHints()[qSet.name] ?? (qSet.preset ? '' : t('discover.titleLibrary.yourSet'))) : '');
 	const qMenu = $derived<MenuItem[]>([
 		...(qOthers.length ? [{ kind: 'heading' as const, label: t('discover.titleLibrary.moreSets') }, ...qOthers.map((r) => ({ label: r.name, checked: r.id === owned?.pick_rules_id, onselect: () => void setRules(r.id) }))] : []),
 		...(qOthers.length ? [{ kind: 'separator' as const }] : []),
@@ -298,7 +298,7 @@
 	});
 
 	// Folder (none for the stand-in folder of a hands-off title), size, quality, keep, status, network and language.
-	const libFacts = $derived(owned ? titleFacts(owned) : []);
+	const libFacts = $derived(owned ? titleFacts(owned, qSet) : []);
 
 	const libFiles = $derived((owned?.kind === 'show' ? ownFiles : (owned?.slots ?? [])).map((x) => {
 		const f = x.file as Record<string, any>;
@@ -528,7 +528,7 @@
 						</div>
 					{/if}
 					<div class="lib-row static q-row" data-testid="quality-row">
-						<span><b>{t('discover.titleLibrary.quality')}</b>{#if qHint}<small>{qHint}</small>{/if}</span>
+						<span><b>{t('discover.titleLibrary.quality')}</b>{#if qHint}<small class:wrap={qSet?.steps_edited}>{qHint}</small>{/if}</span>
 						<div class="q-seg" role="radiogroup" aria-label={t('discover.titleLibrary.quality')}>
 							{#each qPresets as r (r.id)}
 								<button type="button" role="radio" aria-checked={r.id === o.pick_rules_id} class:on={r.id === o.pick_rules_id} disabled={busyAction === 'rules'} onclick={() => setRules(r.id)}>{r.name}</button>

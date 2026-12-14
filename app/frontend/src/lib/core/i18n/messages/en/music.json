@@ -289,8 +289,6 @@
 	"music.mp3320OrV0": "MP3 320 or V0, small files",
 	"music.flacMp3320Until": "FLAC, MP3 320 until found",
 	"music.yourSet": "Your set",
-	"music.setEdited": "{name}, edited",
-	"music.allowsGoodEnough": "{steps}. Good enough at {step}",
 	"music.moreSets": "More sets",
 	"music.newSet": "New set",
 	"music.editSets": "Edit sets",

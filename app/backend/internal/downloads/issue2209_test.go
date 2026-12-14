@@ -24,9 +24,15 @@ func TestPickRulesListSaysWhatEachSetAllows(t *testing.T) {
 		}
 		return out
 	}
+	// No set reads as edited on a fresh install: the seeded rows match the shipped ones.
+	for _, r := range send(t, "owner", "GET", srv.URL+"/api/v1/pick-rules", "", 200)["pick_rules"].([]any) {
+		if m := r.(map[string]any); m["preset"] != true || m["steps_edited"] != false {
+			t.Errorf("%v: preset %v, edited %v", m["name"], m["preset"], m["steps_edited"])
+		}
+	}
 	was := find()
-	if got := steps(was); !slices.Equal(got, []string{"lossy_high", "lossless", "lossless_hires"}) || was["good_enough_at"] != "lossless" {
-		t.Fatalf("shipped: %v, %v", got, was["good_enough_at"])
+	if got := steps(was); !slices.Equal(got, []string{"lossy_high", "lossless", "lossless_hires"}) || was["stops_at"] != "lossless" || was["steps_edited"] != false {
+		t.Fatalf("shipped: %v, %v", got, was["stops_at"])
 	}
 	url := srv.URL + "/api/v1/pick-rules/" + strconv.FormatInt(int64(was["id"].(float64)), 10)
 	got := send(t, "owner", "GET", url, "", 200)
@@ -39,7 +45,7 @@ func TestPickRulesListSaysWhatEachSetAllows(t *testing.T) {
 	delete(b, "release_policy")
 	send(t, "owner", "PUT", url, body(map[string]any{"name": got["name"], "kinds": got["kinds"], "body": b}), 200)
 	now := find()
-	if got := steps(now); !slices.Equal(got, []string{"lossy_low"}) || now["good_enough_at"] != "lossy_low" {
-		t.Fatalf("edited: %v, %v", got, now["good_enough_at"])
+	if got := steps(now); !slices.Equal(got, []string{"lossy_low"}) || now["stops_at"] != "lossy_low" || now["steps_edited"] != true {
+		t.Fatalf("edited: %v, %v", got, now["stops_at"])
 	}
 }

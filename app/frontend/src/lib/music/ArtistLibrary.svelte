@@ -8,7 +8,7 @@
 	import type { TrackView } from './types.ts';
 	import { albumCover, albumStateOf, betterCopies, extraKinds, mainKinds, newAlbumChoices, pressingStatuses, toggle as toggleKind } from './labels.ts';
 	import { ReleaseSheet, DeleteSheet, ShowDeleteDialog, splitSteps, type RenameStep, RenamePreview, followJob, type JobView } from '#lib/mediafiles/index.ts';
-	import { HistoryLine as CompactRow, isRoutine, groupDownloads, NoDownloaderNote } from '#lib/downloads/index.ts';
+	import { HistoryLine as CompactRow, isRoutine, groupDownloads, NoDownloaderNote, editedName } from '#lib/downloads/index.ts';
 	import { goto } from '$app/navigation';
 	import { SvelteSet } from 'svelte/reactivity';
 	import { api, message } from '#lib/core/api.ts';
@@ -19,7 +19,7 @@
 	import ArtistUnmatched from './ArtistUnmatched.svelte';
 	import AlbumFolderLink from './AlbumFolderLink.svelte';
 	import { refreshArtist } from './refresh.ts';
-	import { readyWords } from './rules-words.ts';
+	import { setLine, setWord } from './rules-words.ts';
 
 	// This sits on the artist page's dark panel in both themes, so status text uses the *-on-art colours.
 
@@ -102,7 +102,7 @@
 		if (ti.size_bytes) out.push({ k: 'size', icon: 'archive', v: bytes(ti.size_bytes) });
 		if (ti.pick_rules_name) {
 			const r = rules.find((x) => x.id === ti.pick_rules_id);
-			out.push({ k: 'rules', icon: 'star', v: r && readyWords(r)?.edited ? t('music.setEdited', { name: ti.pick_rules_name }) : ti.pick_rules_name });
+			out.push({ k: 'rules', icon: 'star', v: r ? editedName(r) : ti.pick_rules_name });
 		}
 		out.push({ k: 'keep', icon: ti.keep_up_to_date ? 'check' : 'x', v: ti.keep_up_to_date ? t('music.keptUpToDate') : t('music.notKeptUpTo') });
 		out.push({ k: 'albums', icon: 'music', v: t('music.ofReleasesKept', { kept: kept.length, total: albums.length }) });
@@ -250,7 +250,7 @@
 	const qOthers = $derived(rules.filter((r) => !qPresets.includes(r)));
 	const qCustom = $derived(qOthers.find((r) => r.id === title?.pick_rules_id));
 	const qCurrent = $derived(qPresets.find((r) => r.id === title?.pick_rules_id));
-	const qHint = $derived(qCurrent ? (readyWords(qCurrent)?.hint ?? '') : qCustom ? t('music.yourSet') : '');
+	const qHint = $derived(qCurrent ? setLine(qCurrent) : qCustom ? t('music.yourSet') : '');
 	const setRules = (id: number) => {
 		if (id === title?.pick_rules_id) return;
 		return run('rules', async () => {
@@ -383,9 +383,9 @@
 					<button type="button" class="al-rowbtn" role="switch" aria-checked={ti.keep_up_to_date} disabled={busy === 'keep'} onclick={keepTitle}><span><b>{t('music.keepUpToDate2')}</b><small>{t('music.newAndBetterCopies')}</small></span><span class="al-switch" class:on={ti.keep_up_to_date} aria-hidden="true"></span></button>
 					<div class="al-rowbtn static q-row" data-testid="quality-row">
 						<span><b>{t('music.quality')}</b>{#if qHint}<small>{qHint}</small>{/if}</span>
-						<div class="q-seg" role="radiogroup" aria-label={t('music.quality')}>
+						<div class="q-seg wraps" role="radiogroup" aria-label={t('music.quality')}>
 							{#each qPresets as r (r.id)}
-								<button type="button" role="radio" aria-checked={r.id === ti.pick_rules_id} class:on={r.id === ti.pick_rules_id} title={r.name} disabled={busy === 'rules'} onclick={() => setRules(r.id)}>{readyWords(r)?.short ?? r.name}</button>
+								<button type="button" role="radio" aria-checked={r.id === ti.pick_rules_id} class:on={r.id === ti.pick_rules_id} title={r.name} disabled={busy === 'rules'} onclick={() => setRules(r.id)}>{setWord(r)}</button>
 							{/each}
 							<div class="q-more" class:on={!!qCustom}>
 								<Menu label={qCustom ? t('music.qualityOtherSets', { name: qCustom.name }) : t('music.customQualitySets')} variant="button" width={230} items={qMenu}>{#snippet trigger()}<i>{qCustom?.name ?? t('music.custom')}</i><Icon name="chevronDown" size={13} />{/snippet}</Menu>
@@ -563,6 +563,8 @@
 	.al-rowbtn.q-row { display: grid; gap: 10px; justify-content: stretch; }
 	.q-seg { display: flex; gap: 2px; padding: 3px; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 7%, transparent); min-width: 0; }
 	.q-seg > button, .q-more :global(.trigger), .al-pick :global(.trigger) { flex: 1 1 auto; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 3px; height: 32px; padding: 0 8px; border: 0; border-radius: calc(8px * var(--radius-scale, 1)); background: none; color: color-mix(in srgb, var(--text) 82%, transparent); font: 600 13px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
+	/* An edited set's longer word moves to its own line instead of being cut off. */
+	.q-seg.wraps { flex-wrap: wrap; } .q-seg.wraps > button { flex: 1 0 auto; }
 	.q-seg > button.on, .q-more.on :global(.trigger) { background: color-mix(in srgb, var(--text) 16%, transparent); color: var(--text); }
 	.q-seg > button:hover:not(.on), .q-more:not(.on) :global(.trigger:hover) { color: var(--text); }
 	.q-more { flex: 0 0 auto; display: flex; }
@@ -583,6 +585,7 @@
 	.al-rowbtn { display: flex; align-items: center; justify-content: space-between; gap: 16px; width: 100%; padding: 14px 18px; border: 0; background: none; color: var(--text); text-align: left; cursor: pointer; font: inherit; }
 	.al-rowbtn:not(.static):hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
 	.al-rowbtn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--accent); }
+	@media (max-width: 420px) { .q-seg > button, .q-more :global(.trigger) { padding: 0 6px; font-size: 12.5px; } }
 	@media (pointer: coarse) { .al-more { min-height: 44px; } .q-seg > button, .q-more :global(.trigger), .al-pick :global(.trigger) { height: 40px; } }
 	.al-rowbtn + .al-rowbtn { box-shadow: inset 0 .5px 0 color-mix(in srgb, var(--text) 10%, transparent); }
 	.al-rowbtn span { display: grid; gap: 3px; min-width: 0; }

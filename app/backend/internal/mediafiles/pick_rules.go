@@ -366,3 +366,43 @@ func AnyMusic() PickRulesBody {
 	return musicPreset(map[string]bool{"lossy_low": true, "lossy_mid": true, "lossy_high": true, "lossless": true, "lossless_hires": true}, "lossless",
 		[]TraitPoints{{Trait: "cd_source", Points: 10}, {Trait: "log_cue", Points: 5}, {Trait: "web_source", Points: 5}, {Trait: "vinyl_source", Points: -10}})
 }
+
+// shippedSets are the ready-made sets as HolyArrs ships them, by name.
+var shippedSets = map[string]func() PickRulesBody{
+	SaveSpaceName: SaveSpace, GoodEverydayName: GoodEveryday, BestName: Best, FourKName: FourK,
+	AnyMusicName: AnyMusic, Lossy320Name: Lossy320, LosslessFirstName: LosslessFirst,
+}
+
+// AllowedSteps lists the steps b may pick, lowest first.
+func AllowedSteps(b PickRulesBody) []string {
+	out := []string{}
+	for _, s := range b.Steps {
+		if s.Allowed {
+			out = append(out, s.Quality)
+		}
+	}
+	return out
+}
+
+// StopsAt is the lowest allowed step b stops looking for better at: the good
+// enough step, or a lower one ranked equal to it or above.
+func StopsAt(b PickRulesBody) string {
+	need := stepIndex(b, b.GoodEnoughAt)
+	for i, s := range b.Steps {
+		if s.Allowed && rankStep(b, i) >= need {
+			return s.Quality
+		}
+	}
+	return b.GoodEnoughAt
+}
+
+// StepsEdited reports whether a ready-made set no longer picks the steps it
+// shipped with, so the words written for its name may not fit it any more.
+func StepsEdited(p PickRules) bool {
+	shipped, ok := shippedSets[p.Name]
+	if !ok || !p.Preset {
+		return false
+	}
+	b := shipped()
+	return StopsAt(p.Body) != b.GoodEnoughAt || !slices.Equal(AllowedSteps(p.Body), AllowedSteps(b))
+}

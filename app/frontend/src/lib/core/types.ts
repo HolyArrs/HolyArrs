@@ -566,9 +566,11 @@ export interface PickRulesView {
 	kinds: string[];
 	preset: boolean;
 	in_use?: number;
-	/** The steps the set may pick, and where it stops. */
+	/** The steps the set may pick, lowest first, and where it stops looking for better. */
 	allowed?: string[];
-	good_enough_at?: string;
+	stops_at?: string;
+	/** A ready-made set that no longer picks the steps it shipped with. */
+	steps_edited?: boolean;
 	/** The Library folders new titles on these rules go to; 0 is none. */
 	movie_folder_id?: number;
 	show_folder_id?: number;

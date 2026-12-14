@@ -4395,6 +4395,13 @@
       },
       "PickRules": {
         "properties": {
+          "allowed": {
+            "description": "The quality steps the set may pick, lowest first.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "id": {
             "format": "int64",
             "type": "integer"
@@ -4414,6 +4421,14 @@
           },
           "preset": {
             "type": "boolean"
+          },
+          "steps_edited": {
+            "description": "A ready-made set that no longer picks the steps it shipped with.",
+            "type": "boolean"
+          },
+          "stops_at": {
+            "description": "The lowest step it stops looking for better at; steps ranked equal to good enough count.",
+            "type": "string"
           }
         },
         "type": "object"
@@ -28807,7 +28822,7 @@
     },
     "/api/v1/pick-rules": {
       "get": {
-        "description": "Every Pick rules set, presets marked, with in_use: how many things use each.",
+        "description": "Every Pick rules set, presets marked, with the steps each may pick (allowed, stops_at, and steps_edited when a preset no longer picks the steps it shipped with) and in_use: how many things use each.",
         "operationId": "listPickRules",
         "responses": {
           "200": {
