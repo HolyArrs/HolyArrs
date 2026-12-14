@@ -126,7 +126,52 @@ func (h *ScheduleHandlers) kindOn(kind string) (string, bool) {
 	return "", true
 }
 
-func (h *ScheduleHandlers) scheduleView(ctx context.Context, db *sql.DB, sc domain.Schedule) (ScheduleView, error) {
+const scheduleLiveCountsSQL = `SELECT kind, count(*), coalesce(sum(state = 'running'), 0)
+FROM jobs
+WHERE state IN ('queued', 'running')
+GROUP BY kind`
+
+const scheduleLatestFinishedWhere = `id IN (SELECT max(id) FROM jobs WHERE state IN ('done', 'failed', 'cancelled') GROUP BY kind)`
+
+type scheduleLiveCount struct {
+	live    int
+	running int
+}
+
+func loadScheduleLiveCounts(ctx context.Context, db *sql.DB) (map[string]scheduleLiveCount, error) {
+	rows, err := db.QueryContext(ctx, scheduleLiveCountsSQL)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	counts := make(map[string]scheduleLiveCount)
+	for rows.Next() {
+		var kind string
+		var c scheduleLiveCount
+		if err := rows.Scan(&kind, &c.live, &c.running); err != nil {
+			return nil, err
+		}
+		counts[kind] = c
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return counts, nil
+}
+
+func loadScheduleLatestFinished(ctx context.Context, db *sql.DB) (map[string]domain.Job, error) {
+	jobs, err := database.Select[domain.Job](ctx, db, "jobs", scheduleLatestFinishedWhere)
+	if err != nil {
+		return nil, err
+	}
+	latest := make(map[string]domain.Job, len(jobs))
+	for _, j := range jobs {
+		latest[j.Kind] = j
+	}
+	return latest, nil
+}
+
+func (h *ScheduleHandlers) buildScheduleView(sc domain.Schedule, live, running int, last *domain.Job) ScheduleView {
 	info, ok := ScheduleInfos[sc.Kind]
 	if !ok {
 		info = ScheduleInfo{Label: strings.ReplaceAll(sc.Kind, "_", " "), Min: schMinute, Max: 7 * schDay, Step: schMinute}
@@ -143,11 +188,6 @@ func (h *ScheduleHandlers) scheduleView(ctx context.Context, db *sql.DB, sc doma
 	if h.Queue != nil {
 		v.NextRun = h.Queue.EffectiveScheduleNext(sc)
 	}
-	var live int
-	var running int
-	if err := db.QueryRowContext(ctx, "SELECT count(*), coalesce(sum(state = 'running'), 0) FROM jobs WHERE kind = ? AND state IN ('queued', 'running')", sc.Kind).Scan(&live, &running); err != nil {
-		return v, err
-	}
 	switch {
 	case running > 0:
 		v.State = "running"
@@ -159,25 +199,37 @@ func (h *ScheduleHandlers) scheduleView(ctx context.Context, db *sql.DB, sc doma
 	} else if !sc.Enabled && v.State == "waiting" {
 		v.State = "off"
 	}
-	jobs, err := database.Select[domain.Job](ctx, db, "jobs", "kind = ? AND state IN ('done', 'failed', 'cancelled') ORDER BY id DESC LIMIT 1", sc.Kind)
-	if err != nil {
-		return v, err
-	}
-	if len(jobs) == 1 {
-		j := jobs[0]
-		v.LastJob, v.LastJobEnded = j.State, j.EndedAt
-		if j.Error != nil {
-			v.LastJobError = logs.RedactPatterns(j.Error.Message)
+	if last != nil {
+		v.LastJob, v.LastJobEnded = last.State, last.EndedAt
+		if last.Error != nil {
+			v.LastJobError = logs.RedactPatterns(last.Error.Message)
 		}
-		if note, ok := j.Result["skipped"].(string); ok {
+		if note, ok := last.Result["skipped"].(string); ok {
 			v.LastJobNote = note
 		}
-		if j.StartedAt != nil && j.EndedAt != nil && !j.EndedAt.Before(*j.StartedAt) {
-			secs := j.EndedAt.Sub(*j.StartedAt).Seconds()
+		if last.StartedAt != nil && last.EndedAt != nil && !last.EndedAt.Before(*last.StartedAt) {
+			secs := last.EndedAt.Sub(*last.StartedAt).Seconds()
 			v.LastJobSeconds = &secs
 		}
 	}
-	return v, nil
+	return v
+}
+
+func (h *ScheduleHandlers) scheduleView(ctx context.Context, db *sql.DB, sc domain.Schedule) (ScheduleView, error) {
+	var live int
+	var running int
+	if err := db.QueryRowContext(ctx, "SELECT count(*), coalesce(sum(state = 'running'), 0) FROM jobs WHERE kind = ? AND state IN ('queued', 'running')", sc.Kind).Scan(&live, &running); err != nil {
+		return ScheduleView{}, err
+	}
+	jobs, err := database.Select[domain.Job](ctx, db, "jobs", "kind = ? AND state IN ('done', 'failed', 'cancelled') ORDER BY id DESC LIMIT 1", sc.Kind)
+	if err != nil {
+		return ScheduleView{}, err
+	}
+	var last *domain.Job
+	if len(jobs) == 1 {
+		last = &jobs[0]
+	}
+	return h.buildScheduleView(sc, live, running, last), nil
 }
 
 // LoopView is one supervised background loop on the Schedules page.
@@ -189,20 +241,31 @@ type LoopView struct {
 // listSchedules answers every scheduled Job kind and every background
 // loop the supervisor runs, with last and next run and state.
 func (h *ScheduleHandlers) listSchedules(w http.ResponseWriter, r *http.Request) {
+	ctx := r.Context()
 	db := h.Store.Read()
-	scs, err := database.Select[domain.Schedule](r.Context(), db, "schedules", "1=1 ORDER BY id")
+	scs, err := database.Select[domain.Schedule](ctx, db, "schedules", "1=1 ORDER BY id")
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	out := []ScheduleView{}
+	liveCounts, err := loadScheduleLiveCounts(ctx, db)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	latestFinished, err := loadScheduleLatestFinished(ctx, db)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	out := make([]ScheduleView, 0, len(scs))
 	for _, sc := range scs {
-		v, err := h.scheduleView(r.Context(), db, sc)
-		if err != nil {
-			webserver.Internal(w, "api", err)
-			return
+		c := liveCounts[sc.Kind]
+		var last *domain.Job
+		if j, ok := latestFinished[sc.Kind]; ok {
+			last = &j
 		}
-		out = append(out, v)
+		out = append(out, h.buildScheduleView(sc, c.live, c.running, last))
 	}
 	loops := []LoopView{}
 	if h.States != nil {
