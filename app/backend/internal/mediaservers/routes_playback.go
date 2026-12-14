@@ -91,8 +91,15 @@ func (h *Handlers) setPlaybackMonitoring(w http.ResponseWriter, r *http.Request)
 
 // playback returns the owner view of a connection, with the latest
 // active streams and a page of stopped plays matching the history filters.
+// The id "all" reads every server together.
 func (h *Handlers) playback(w http.ResponseWriter, r *http.Request) {
-	m, ok := h.playbackServer(w, r)
+	var m domain.MediaServer
+	ok := false
+	if r.PathValue("id") == "all" {
+		ok = requirePlaybackOwner(w, r)
+	} else {
+		m, ok = h.playbackServer(w, r)
+	}
 	if !ok {
 		return
 	}

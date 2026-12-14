@@ -182,7 +182,11 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	if server.Kind == "plex" {
 		body, err = l.do(request, server.MediaServer, http.MethodGet, "/status/sessions?includeGuids=1", nil) // External API path
 	} else {
-		parse = parseJellyPlayback
+		parse = func(body []byte) (map[playbackKey]playbackSample, error) {
+			return parseJellyPlayback(body, func(item, source string) (jellyCopy, bool) {
+				return l.jellyCopyOf(ctx, server.MediaServer, item, source)
+			})
+		}
 		body, err = l.sessions(request, server.MediaServer)
 	}
 	cancel()

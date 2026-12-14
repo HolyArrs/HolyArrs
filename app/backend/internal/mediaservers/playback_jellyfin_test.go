@@ -1,10 +1,14 @@
 package mediaservers
 
 import (
+	"bytes"
 	"fmt"
 	"io"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"path/filepath"
+	"strconv"
 	"strings"
 	"sync/atomic"
 	"testing"
@@ -106,20 +110,146 @@ func TestPlaybackFromJellyfinAndEmby(t *testing.T) {
 
 func TestPlaybackRefusesAnAnswerThatIsNotASessionList(t *testing.T) {
 	for _, body := range []string{``, `null`, `{}`, `<MediaContainer size="0"/>`} {
-		if plays, err := parseJellyPlayback([]byte(body)); err == nil {
+		if plays, err := parseJellyPlayback([]byte(body), nil); err == nil {
 			t.Fatalf("%q was read as %v", body, plays)
 		}
 	}
 }
 
-// Jellyfin describes the first copy of a movie even when another one plays.
-func TestPlaybackOfAnotherCopyNamesNoFile(t *testing.T) {
-	for source, path := range map[string]string{"a1": "/m/a.mkv", "mediasource_a1": "/m/a.mkv", "": "/m/a.mkv", "b2": "", "mediasource_b2": ""} {
+// The session names the copy that plays; its file and tracks are looked up.
+func TestPlaybackOfAnotherCopyReadsThatCopy(t *testing.T) {
+	ask := ""
+	copyOf := func(item, source string) (jellyCopy, bool) {
+		ask = item + ">" + source
+		if source != "mediasource_b2" && source != "b2" {
+			return jellyCopy{}, false
+		}
+		c := jellyCopy{Path: "/m/b.mkv"}
+		c.MediaStreams = append(c.MediaStreams, jellyStream{Type: "Video", Codec: "h264", Height: 480})
+		return c, true
+	}
+	for source, want := range map[string][3]string{
+		"a1": {"/m/a.mkv", "hevc", ""}, "mediasource_a1": {"/m/a.mkv", "hevc", ""}, "": {"/m/a.mkv", "hevc", ""},
+		"b2": {"/m/b.mkv", "h264", "a1>b2"}, "mediasource_b2": {"/m/b.mkv", "h264", "a1>mediasource_b2"}, "gone": {"", "", "a1>gone"},
+	} {
+		ask = ""
 		plays, err := parseJellyPlayback([]byte(`[{"Id":"s","UserId":"u","NowPlayingItem":{"Id":"a1","Type":"Movie","Name":"A","Path":"/m/a.mkv",
-			"MediaStreams":[{"Type":"Video","Codec":"hevc","Height":2160}]},"PlayState":{"MediaSourceId":"` + source + `"}}]`))
+			"MediaStreams":[{"Type":"Video","Codec":"hevc","Height":2160}]},"PlayState":{"MediaSourceId":"`+source+`"}}]`), copyOf)
 		got := plays[playbackKey{Session: "s", Account: "u", Item: "a1"}]
-		if err != nil || got.file != path || (got.details.SourceVideo == "") != (path == "") {
-			t.Fatalf("source %q: file %q, details %+v, err %v", source, got.file, got.details, err)
+		if err != nil || got.file != want[0] || got.details.SourceVideo != want[1] || ask != want[2] {
+			t.Fatalf("source %q: file %q, details %+v, asked %q, err %v", source, got.file, got.details, ask, err)
+		}
+	}
+}
+
+func TestPlaybackConnectionFromTheViewersAddress(t *testing.T) {
+	for address, want := range map[string]string{
+		"192.168.1.20": "lan", "172.18.0.1": "lan", "127.0.0.1": "lan", "::1": "lan", "fd00::5": "lan", "::ffff:10.0.0.4": "lan", "192.168.1.20:51234": "lan",
+		"100.87.70.86": "wan", "203.0.113.9": "wan", "[2001:db8::1]:443": "wan", "": "", "nonsense": "",
+	} {
+		if got := viewerConnection(address); got != want {
+			t.Errorf("%q = %q, want %q", address, got, want)
+		}
+	}
+}
+
+// Trimmed answers of a real Jellyfin 12.2 and a real Emby 4.10, both transcoding an episode.
+func TestPlaybackReadsRealTranscodes(t *testing.T) {
+	for file, hardware := range map[string]string{"jellyfin_sessions.json": "", "emby_sessions.json": "", "emby_hardware": "1"} {
+		name := file
+		if file == "emby_hardware" {
+			name = "emby_sessions.json"
+		}
+		b, err := os.ReadFile(filepath.Join("testdata", name))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if hardware != "" {
+			b = bytes.Replace(b, []byte(`"VideoEncoderIsHardware": false`), []byte(`"VideoEncoderIsHardware": true`), 1)
+		}
+		plays, err := parseJellyPlayback(b, nil)
+		if err != nil || len(plays) != 1 {
+			t.Fatalf("%s: %v %v", file, plays, err)
+		}
+		for _, p := range plays {
+			d := p.details
+			if p.method != "transcode" || (p.kind == "show") != (p.showKey != "") || p.file == "" || d.SourceAudio == "" || p.duration == 0 || d.VideoDecision != "transcode" || d.AudioDecision != "copy" ||
+				d.OutputHeight == 0 || d.BandwidthKbps == 0 || d.Connection != "lan" || d.Hardware != hardware || !d.NoBuffering {
+				t.Fatalf("%s: %+v", file, p)
+			}
+		}
+	}
+}
+
+func TestPlaybackAcrossServers(t *testing.T) {
+	w := newWorld(t)
+	movie, _ := watchTitles(t, w)
+	ctx, on := t.Context(), true
+	at := time.Date(2026, 12, 1, 20, 0, 0, 0, time.UTC)
+	var ids []int64
+	for _, kind := range []string{"plex", "jellyfin"} {
+		m, err := Add(ctx, w.s, w.v, Input{Name: "My " + kind, Kind: kind, URL: "http://localhost:1", Token: tok, MonitorPlayback: &on}, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		ids = append(ids, m.ID)
+		state, err := playbackStateFor(ctx, w.s.Read(), m.ID)
+		if err != nil {
+			t.Fatal(err)
+		}
+		// The same account number on two servers is not the same person; the same name is.
+		play := func(person, title, item string, kind string, guids []string, start time.Time) {
+			key := playbackKey{Session: item, Account: "1", Item: item}
+			for n, samples := range []map[playbackKey]playbackSample{
+				{key: {key: key, title: title, person: person, state: "playing", kind: kind, guids: guids, method: "direct_play"}},
+				{key: {key: key, title: title, person: person, state: "playing", kind: kind, guids: guids, method: "direct_play"}}, {},
+			} {
+				if ok, err := savePlaybackSnapshot(ctx, w.s, m.ID, state.generation, samples, start.Add(time.Duration(n)*5*time.Second), true); err != nil || !ok {
+					t.Fatalf("snapshot: %t %v", ok, err)
+				}
+			}
+		}
+		play("Alex", "The Matrix", "m", "movie", []string{"tmdb://603"}, at)
+		play(map[string]string{"plex": "alex", "jellyfin": "Sam"}[kind], "Deep Space · One", "e1", "show", nil, at.AddDate(0, 0, 1))
+		play("Sam", "Deep Space · Two", "e2", "show", nil, at.AddDate(0, 0, 1).Add(time.Hour))
+	}
+	all := readPlaybackForTest(t, w, domain.MediaServer{}, playbackFilter{}, at.AddDate(0, 0, 2))
+	if !all.Enabled || all.Plays != 6 || all.Viewers != 2 || all.WatchMS != 30000 || len(all.People) != 2 {
+		t.Fatalf("totals across servers: %+v", all)
+	}
+	if len(all.TopTitles) != 2 || all.TopTitles[0].Name != "Deep Space" || all.TopTitles[0].Plays != 4 || all.TopTitles[1].Plays != 2 || all.TopTitles[1].Key != strconv.FormatInt(movie, 10) {
+		t.Fatalf("titles across servers: %+v", all.TopTitles)
+	}
+	if len(all.Days) != 2 || all.Days[0] != (playbackDay{Day: "2026-12-01", Plays: 2, WatchMS: 10000}) || all.Days[1].Plays != 4 {
+		t.Fatalf("plays per day: %+v", all.Days)
+	}
+	if all.History[0].Server != "My jellyfin" || all.History[0].ServerID != ids[1] {
+		t.Fatalf("history row names no server: %+v", all.History[0])
+	}
+	if got := readPlaybackForTest(t, w, domain.MediaServer{}, playbackFilter{account: "alex"}, at); got.Plays != 3 {
+		t.Fatalf("one person on two servers: %+v", got)
+	}
+	one := readPlaybackForTest(t, w, domain.MediaServer{ID: ids[0], MonitorPlayback: true}, playbackFilter{}, at)
+	if one.Plays != 3 || one.History[0].Server != "" {
+		t.Fatalf("one server: %+v", one)
+	}
+
+	mux := http.NewServeMux()
+	(&Handlers{Store: w.s, Vault: w.v}).Routes(mux)
+	for _, c := range []struct {
+		method string
+		caller webserver.Caller
+		want   int
+	}{
+		{"GET", webserver.Caller{Role: webserver.RoleOwner, Via: "session"}, http.StatusOK},
+		{"GET", webserver.Caller{Role: webserver.RoleAdmin, Via: "session"}, http.StatusForbidden},
+		{"GET", webserver.Caller{Role: webserver.RoleOwner, Via: "api_key"}, http.StatusForbidden},
+		{"DELETE", webserver.Caller{Role: webserver.RoleOwner, Via: "session"}, http.StatusNotFound},
+	} {
+		res := httptest.NewRecorder()
+		mux.ServeHTTP(res, httptest.NewRequestWithContext(webserver.ContextWith(ctx, c.caller), c.method, "/api/v1/media-servers/all/playback", nil))
+		if res.Code != c.want {
+			t.Fatalf("%s as %s via %s = %d %s", c.method, c.caller.Role, c.caller.Via, res.Code, res.Body)
 		}
 	}
 }

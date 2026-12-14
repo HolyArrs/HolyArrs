@@ -117,5 +117,10 @@
 	"settings.mediaServers.playback.method.direct_play": "Direct play",
 	"settings.mediaServers.playback.method.direct_stream": "Direct stream",
 	"settings.mediaServers.playback.method.transcode": "Transcode",
-	"settings.mediaServers.playback.watchTime": "Observed watch time"
+	"settings.mediaServers.playback.watchTime": "Observed watch time",
+	"settings.mediaServers.playback.allServers": "All servers",
+	"settings.mediaServers.playback.range": "Time range",
+	"settings.mediaServers.playback.plays.day": "Plays per day",
+	"settings.mediaServers.playback.plays.week": "Plays per week",
+	"settings.mediaServers.playback.plays.month": "Plays per month"
 }

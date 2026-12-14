@@ -22452,19 +22452,19 @@
             "description": "Owner browser session required."
           },
           "404": {
-            "description": "Plex connection not found."
+            "description": "No such media server."
           }
         },
-        "summary": "Clear Plex playback history",
+        "summary": "Clear playback history",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
       },
       "get": {
-        "description": "Owner browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles and viewers for the requested filters.",
+        "description": "Owner browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles and viewers and plays per UTC day for the requested filters. The id all reads every monitored server together, with people matched by name.",
         "parameters": [
           {
-            "description": "Plex account ID to include in the history.",
+            "description": "Person to include in the history: an account from people.",
             "in": "query",
             "name": "account",
             "schema": {
@@ -22526,10 +22526,10 @@
             "description": "Owner browser session required."
           },
           "404": {
-            "description": "Plex connection not found."
+            "description": "No such media server."
           }
         },
-        "summary": "Read Plex playback",
+        "summary": "Read playback",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
@@ -22575,10 +22575,10 @@
             "description": "Owner browser session required."
           },
           "404": {
-            "description": "Plex connection not found."
+            "description": "No such media server."
           }
         },
-        "summary": "Set Plex playback monitoring",
+        "summary": "Set playback monitoring",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"

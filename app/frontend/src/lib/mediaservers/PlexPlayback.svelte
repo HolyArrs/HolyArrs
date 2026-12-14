@@ -9,7 +9,10 @@
 	import Field from '#lib/ui/Field.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Poster from '#lib/ui/Poster.svelte';
+	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
+	import PlayDays from './PlayDays.svelte';
 	import StreamDetails from './StreamDetails.svelte';
+	import type { PlayDay } from './play-days.ts';
 	import type { ComponentProps } from 'svelte';
 
 	type Play = {
@@ -29,6 +32,8 @@
 		watch_ms: number;
 		started_at: string;
 		incomplete: boolean;
+		/** Named only when every server is shown together. */
+		server?: string;
 	};
 	type Rank = { key: string; name: string; plays: number; watch_ms: number };
 	type Playback = {
@@ -44,9 +49,10 @@
 		methods: { method: Play['method']; plays: number }[] | null;
 		top_titles: Rank[] | null;
 		top_viewers: Rank[] | null;
+		days: PlayDay[] | null;
 	};
 
-	let { server }: { server: number } = $props();
+	let { server }: { server: number | 'all' } = $props();
 	const uid = $props.id();
 	const pageSize = 50;
 	const pollInterval = 5000;
@@ -87,11 +93,18 @@
 		void refresh();
 	}
 
-	function setDays(days: number) {
-		const now = new Date();
-		fields.through = now.toISOString().slice(0, 10);
-		now.setUTCDate(now.getUTCDate() - days + 1);
-		fields.from = now.toISOString().slice(0, 10);
+	const ranges = $derived([
+		...['7', '30', '90'].map((n) => ({ value: n, label: t('downloads.hs.days', { n: Number(n) }) })),
+		{ value: 'all', label: t('downloads.hs.allTime') }
+	]);
+	const startOf = (days: number) => new Date(Date.now() - (days - 1) * 86_400_000).toISOString().slice(0, 10);
+	// Dates picked by hand match no range, so none is marked then.
+	const range = $derived(!filters.from && !filters.through ? 'all'
+		: filters.through === startOf(1) ? ['7', '30', '90'].find((n) => filters.from === startOf(Number(n))) ?? '' : '');
+
+	function setRange(value: string) {
+		fields.from = value === 'all' ? '' : startOf(Number(value));
+		fields.through = value === 'all' ? '' : startOf(1);
 		filters = { ...fields };
 		offset = 0;
 		void refresh();
@@ -222,7 +235,7 @@
 								</span>
 							</div>
 							<h3>{@render playTitle(play)}</h3>
-							<p class="muted">{[play.person || t('mediafiles.copies.unknown'), play.device].filter(Boolean).join(' · ')}</p>
+							<p class="muted">{[play.person || t('mediafiles.copies.unknown'), play.device, play.server].filter(Boolean).join(' · ')}</p>
 							{@render playedVersion(play)}
 							{#if play.duration_ms > 0}
 								<progress aria-label={t('downloads.col.progress')} max="100" value={percent(position / play.duration_ms)}></progress>
@@ -242,10 +255,7 @@
 
 		<div class="history-title">
 			<h2>{t('settings.mediaServers.playback.history')}</h2>
-			<div class="pagination">
-				<Button size="sm" variant="secondary" type="button" onclick={() => setDays(7)}>{t('downloads.hs.days', { n: 7 })}</Button>
-				<Button size="sm" variant="secondary" type="button" onclick={() => setDays(30)}>{t('settings.appearance.last30')}</Button>
-			</div>
+			<SegmentedControl size="sm" label={t('settings.mediaServers.playback.range')} options={ranges} value={range} onchange={setRange} testid="playback-range" />
 		</div>
 		<form class="filters" onsubmit={filter}>
 			<Field id={uid + '-title'} label={t('mediafiles.list.title')}>
@@ -273,6 +283,7 @@
 			<div class="tp-sheet metric"><span>{t('settings.mediaServers.playback.watchTime')}</span><b>{duration(view.watch_ms / 1000)}</b></div>
 			<div class="tp-sheet metric"><span>{t('discover.search.people')}</span><b>{number(view.viewers)}</b></div>
 		</div>
+		<PlayDays days={view.days ?? []} from={filters.from} through={filters.through} count={playCount} />
 		{#if view.methods?.length}
 			<ul class="methods tp-sheet">
 				{#each view.methods as bucket (bucket.method)}
@@ -299,7 +310,7 @@
 						<div>
 							<strong>{@render playTitle(play)}</strong>
 							{@render playedVersion(play)}
-							<p class="muted">{[play.person || t('mediafiles.copies.unknown'), play.device, methodLabel(play.method)].filter(Boolean).join(' · ')}</p>
+							<p class="muted">{[play.person || t('mediafiles.copies.unknown'), play.device, play.server, methodLabel(play.method)].filter(Boolean).join(' · ')}</p>
 						</div>
 						<div class="details">
 							<time datetime={play.started_at}>{dateTime(play.started_at)}</time>

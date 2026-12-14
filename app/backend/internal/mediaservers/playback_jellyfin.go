@@ -6,6 +6,7 @@ import (
 	"errors"
 	"io"
 	"net/http"
+	"net/netip"
 	"net/url"
 	"regexp"
 	"strconv"
@@ -40,7 +41,23 @@ type jellyPlayback struct {
 		Height                   int
 		Bitrate                  int
 		HardwareAccelerationType string
+		VideoEncoderIsHardware   bool // Emby
 	} `json:"TranscodingInfo"`
+	RemoteEndPoint string
+}
+
+type jellyStream struct {
+	Type   string
+	Index  int
+	Codec  string
+	Height int
+}
+
+// jellyCopy is one file of an item that has several.
+type jellyCopy struct {
+	ID           string `json:"Id"`
+	Path         string
+	MediaStreams []jellyStream
 }
 
 type jellyPlaybackItem struct {
@@ -54,18 +71,15 @@ type jellyPlaybackItem struct {
 	RunTimeTicks          int64
 	ProviderIDs           map[string]string `json:"ProviderIds"`
 	Path                  string
-	MediaStreams          []struct {
-		Type   string
-		Index  int
-		Codec  string
-		Height int
-	}
+	MediaStreams          []jellyStream
 }
 
 // Both Jellyfin's ids (32 hex digits, sometimes dashed) and Emby's numbers.
 var jellyThumbPath = regexp.MustCompile(`^/Items/[0-9a-fA-F-]{1,36}/Images/Primary$`)
 
-func parseJellyPlayback(body []byte) (map[playbackKey]playbackSample, error) {
+// parseJellyPlayback reads a sessions list. copyOf finds the file that plays
+// when it is not the item's first one, whose path and tracks the session sends.
+func parseJellyPlayback(body []byte, copyOf func(item, source string) (jellyCopy, bool)) (map[playbackKey]playbackSample, error) {
 	var sessions []jellyPlayback
 	if err := json.Unmarshal(body, &sessions); err != nil || sessions == nil {
 		return nil, errors.New("the server's answer was not a sessions list")
@@ -76,9 +90,12 @@ func parseJellyPlayback(body []byte) (map[playbackKey]playbackSample, error) {
 		if item == nil || (item.Type != "Movie" && item.Type != "Episode") {
 			continue
 		}
-		// The path and tracks sent are the first copy's: say nothing about another.
-		if source := strings.TrimPrefix(s.PlayState.MediaSourceID, "mediasource_"); source != "" && source != item.ID {
-			item.Path, item.MediaStreams = "", nil
+		if source := s.PlayState.MediaSourceID; source != "" && strings.TrimPrefix(source, "mediasource_") != item.ID {
+			var playing jellyCopy
+			if copyOf != nil {
+				playing, _ = copyOf(item.ID, source)
+			}
+			item.Path, item.MediaStreams = playing.Path, playing.MediaStreams
 		}
 		key := playbackKey{Session: s.ID, Account: s.UserID, Item: item.ID}
 		if key.Session == "" || key.Account == "" || key.Item == "" || len(key.Session) > 160 || len(key.Account) > 160 || len(key.Item) > 160 {
@@ -129,7 +146,8 @@ func (s jellyPlayback) method() string {
 
 func (s jellyPlayback) details() streamDetails {
 	field := func(v string) string { return playbackText(v, 40) }
-	var d streamDetails
+	d := streamDetails{Connection: viewerConnection(s.RemoteEndPoint), NoBuffering: true}
+	var audio []jellyStream
 	for _, stream := range s.Item.MediaStreams {
 		switch {
 		case stream.Type == "Video" && d.SourceVideo == "":
@@ -137,7 +155,13 @@ func (s jellyPlayback) details() streamDetails {
 			if stream.Height > 0 {
 				d.SourceResolution = strconv.Itoa(min(stream.Height, 16384)) + "p"
 			}
-		case stream.Type == "Audio" && s.PlayState.AudioStreamIndex != nil && stream.Index == *s.PlayState.AudioStreamIndex:
+		case stream.Type == "Audio":
+			audio = append(audio, stream)
+		}
+	}
+	for _, stream := range audio {
+		// Without a picked track only a single one is certain.
+		if picked := s.PlayState.AudioStreamIndex; len(audio) == 1 || picked != nil && stream.Index == *picked {
 			d.SourceAudio = field(stream.Codec)
 		}
 	}
@@ -158,7 +182,26 @@ func (s jellyPlayback) details() streamDetails {
 	if !strings.EqualFold(t.HardwareAccelerationType, "none") {
 		d.Hardware = field(t.HardwareAccelerationType)
 	}
+	if d.Hardware == "" && t.VideoEncoderIsHardware {
+		d.Hardware = "1"
+	}
 	return d
+}
+
+// viewerConnection tells a viewer at home from one outside, as Plex does itself.
+func viewerConnection(address string) string {
+	ip, err := netip.ParseAddr(address)
+	if err != nil {
+		withPort, err := netip.ParseAddrPort(address)
+		if err != nil {
+			return ""
+		}
+		ip = withPort.Addr()
+	}
+	if ip = ip.Unmap(); ip.IsPrivate() || ip.IsLoopback() || ip.IsLinkLocalUnicast() {
+		return "lan"
+	}
+	return "wan"
 }
 
 // providerGUIDs writes a server's ids the way Plex does, for matching.
@@ -181,6 +224,26 @@ func (l *Linker) sessions(ctx context.Context, m domain.MediaServer) ([]byte, er
 	return b, err
 }
 
+type jellyLookup struct {
+	ProviderIDs  map[string]string `json:"ProviderIds"`
+	MediaSources []jellyCopy
+}
+
+// jellyLookup reads one item with the named extra fields.
+func (l *Linker) jellyLookup(ctx context.Context, m domain.MediaServer, id, fields string) (jellyLookup, bool) {
+	ctx, cancel := context.WithTimeout(ctx, playbackTimeout)
+	defer cancel()
+	b, err := l.do(ctx, m, http.MethodGet, "/Items?EnableImages=false&Fields="+fields+"&Ids="+url.QueryEscape(id), nil) // External API path
+	if err != nil {
+		return jellyLookup{}, false
+	}
+	var list struct{ Items []jellyLookup }
+	if json.Unmarshal(b, &list) != nil || len(list.Items) != 1 {
+		return jellyLookup{}, false
+	}
+	return list.Items[0], true
+}
+
 // jellyItemGUIDs reads an item's ids once: a session need not carry them,
 // and never carries the series ids an episode is matched by.
 func (l *Linker) jellyItemGUIDs(ctx context.Context, m domain.MediaServer, id string) []string {
@@ -188,23 +251,29 @@ func (l *Linker) jellyItemGUIDs(ctx context.Context, m domain.MediaServer, id st
 	if ids, ok := l.playbackShows.Load(cacheKey); ok {
 		return ids.([]string)
 	}
-	ctx, cancel := context.WithTimeout(ctx, playbackTimeout)
-	defer cancel()
-	b, err := l.do(ctx, m, http.MethodGet, "/Items?Fields=ProviderIds&EnableImages=false&Ids="+url.QueryEscape(id), nil) // External API path
-	if err != nil {
+	item, ok := l.jellyLookup(ctx, m, id, "ProviderIds")
+	if !ok {
 		return nil // tried again on the next pass
 	}
-	var list struct {
-		Items []struct {
-			ProviderIDs map[string]string `json:"ProviderIds"`
-		}
-	}
-	if json.Unmarshal(b, &list) != nil || len(list.Items) != 1 {
-		return nil
-	}
-	ids := providerGUIDs(list.Items[0].ProviderIDs)
+	ids := providerGUIDs(item.ProviderIDs)
 	if len(ids) > 0 { // a match added later on the server is still picked up
 		l.playbackShows.Store(cacheKey, ids)
 	}
 	return ids
+}
+
+// jellyCopyOf reads the file behind a source id once.
+func (l *Linker) jellyCopyOf(ctx context.Context, m domain.MediaServer, item, source string) (jellyCopy, bool) {
+	cacheKey := strconv.FormatInt(m.ID, 10) + "|" + m.URL + "|" + item + "|" + source
+	if c, ok := l.playbackShows.Load(cacheKey); ok {
+		return c.(jellyCopy), true
+	}
+	found, _ := l.jellyLookup(ctx, m, item, "MediaSources")
+	for _, c := range found.MediaSources {
+		if c.ID == source {
+			l.playbackShows.Store(cacheKey, c)
+			return c, true
+		}
+	}
+	return jellyCopy{}, false
 }
