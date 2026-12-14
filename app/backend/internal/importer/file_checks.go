@@ -43,11 +43,13 @@ func LengthOff(facts map[string]any, minutes int) string {
 
 // nameExcuses are the languages the names show, which a file may hold alone:
 // whoever picked a POLISH Release knew. A name that promises more audio (MULTi,
-// dual, original kept) excuses none, as a file with only that one broke it.
-func nameExcuses(file, relName string) []string {
+// dual, original kept) excuses none, as a file with only that one broke it,
+// unless a track doesn't say its language and may be the missing one.
+func nameExcuses(file, relName string, facts map[string]any) []string {
+	untold := facts["audio_unknown"] == true
 	base := filepath.Base(file)
 	for _, n := range []string{relName, strings.TrimSuffix(base, filepath.Ext(base)), filepath.Base(filepath.Dir(file))} {
-		if p := releasename.Parse(n, releasename.Hints{}); p.MoreAudio() {
+		if p := releasename.Parse(n, releasename.Hints{}); p.MoreAudio() && !untold {
 			return nil
 		}
 	}

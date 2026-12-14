@@ -1,8 +1,15 @@
 package importer
 
 import (
-	"slices"
+	"context"
+	"database/sql"
+	"os"
+	"path/filepath"
+	"strconv"
+	"strings"
 	"testing"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // Files held for Review before import: play length, video track, first audio.
@@ -91,28 +98,56 @@ func TestLengthOff(t *testing.T) {
 	}
 }
 
-// A name that promises more than the language it shows does not excuse a file
-// holding only that one (#2161).
-func TestNameExcuses(t *testing.T) {
+// What a movie's name promises decides whether a file without the title's
+// language is held, through a whole import (#2161).
+func TestImportHoldsOneLanguageFile(t *testing.T) {
+	const pre = "Dune.Part.Two.2024."
 	for _, c := range []struct {
-		name string
-		want []string
+		what, name string
+		tracks     []string
+		held       bool
 	}{
-		{"Title.2017.POLISH.1080p.WEB-GRP", []string{"pl"}},
-		{"Title.2017.POLISH.MULTi-Subs.1080p.WEB-GRP", []string{"pl"}},
-		{"Title.2017.POLISH.MULTi.1080p.WEB-GRP", nil},
-		{"Title.2017.POLISH.DUAL.1080p.WEB-GRP", nil},
-		{"Title.2017.German.DL.1080p.WEB-GRP", nil},
-		{"Title.2017.1080p.WEB-GRP", nil},
+		{"picked by hand, knowing", pre + "POLISH.1080p.WEB.H264-GRP", []string{"pl"}, false},
+		{"Multi-Subs is not audio", pre + "POLISH.MULTi-Subs.1080p.WEB.H264-GRP", []string{"pl"}, false},
+		{"MULTi with one language", pre + "POLISH.MULTi.1080p.WEB.H264-GRP", []string{"pl"}, true},
+		{"dual with one language", pre + "POLISH.DUAL.1080p.WEB.H264-GRP", []string{"pl"}, true},
+		{"German DL without the original", pre + "German.DL.1080p.WEB.H264-GRP", []string{"de"}, true},
+		{"no language in the name", pre + "1080p.WEB.H264-GRP", []string{"pl"}, true},
+		{"MULTi that kept its promise", pre + "POLISH.MULTi.1080p.WEB.H264-GRP", []string{"pl", "en"}, false},
+		{"German DL with an untagged track", pre + "German.DL.1080p.WEB.H264-GRP", []string{"de", ""}, false},
 	} {
-		got := nameExcuses("/d/"+c.name+"/"+c.name+".mkv", c.name)
-		slices.Sort(got)
-		if got = slices.Compact(got); !slices.Equal(got, c.want) {
-			t.Errorf("%s excuses %v, want %v", c.name, got, c.want)
-		}
-	}
-	// A scrambled or plain file name says nothing the Release name must undo.
-	if got := nameExcuses("/d/x/Title.POLISH.mkv", "Title.2017.POLISH.MULTi.1080p.WEB-GRP"); len(got) != 0 {
-		t.Errorf("the Release promises more, so the file name excuses nothing: %v", got)
+		t.Run(c.what, func(t *testing.T) {
+			w := setup(t)
+			ctx := context.Background()
+			data, err := os.ReadFile(mkvFile(t, c.name+".mkv", c.tracks...))
+			if err != nil {
+				t.Fatal(err)
+			}
+			_ = os.Remove(filepath.Join(w.dl, relName+".mkv"))
+			if err := os.WriteFile(filepath.Join(w.dl, c.name+".mkv"), data, 0o644); err != nil {
+				t.Fatal(err)
+			}
+			seen := `[{"name":"` + c.name + `.mkv","size":` + strconv.Itoa(len(data)) + `}]`
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				if _, err := tx.Exec("UPDATE titles SET original_language = 'en'"); err != nil {
+					return err
+				}
+				_, err := tx.Exec("UPDATE downloads SET files_seen = ?", seen)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			why := ""
+			if len(imp.Plan) == 1 {
+				why = strings.Join(imp.Plan[0].Why, "; ")
+			}
+			if held := strings.Contains(why, "the first audio track is"); held != c.held || (imp.State == "done") == c.held {
+				t.Errorf("state %s, why %q, want held %v", imp.State, why, c.held)
+			}
+		})
 	}
 }
