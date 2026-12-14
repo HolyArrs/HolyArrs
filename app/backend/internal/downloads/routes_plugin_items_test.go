@@ -83,6 +83,10 @@ func TestPluginItemsActByTheirOwnKeys(t *testing.T) {
 				t.Fatalf("the plugin's own reason is lost: %s", body)
 			}
 			p.refuses = ""
+			var said int
+			if err := w.s.ReadEvents().QueryRow("SELECT count(*) FROM events WHERE kind = 'download_removed'").Scan(&said); err != nil || said != 2 {
+				t.Fatalf("History has %d lines for the 2 removed items (%v)", said, err)
+			}
 			w.exec(t, "UPDATE downloaders SET writable = 0")
 			m.Forget(did)
 			remove(uuid, 409)
