@@ -60,7 +60,7 @@ export function arrowKeys(node: HTMLElement) {
 function arrows(e: KeyboardEvent) {
 	if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return;
 	const box = e.currentTarget as HTMLElement;
-	const opens = [...box.querySelectorAll<HTMLElement>('[data-testid="plugin-row"] .open')];
+	const opens = [...box.querySelectorAll<HTMLElement>('li > .open')];
 	const from = opens.indexOf(document.activeElement as HTMLElement);
 	if (from < 0) return;
 	const to = moveIndex(opens.map((o) => o.closest('li')!.getBoundingClientRect()), from, e.key);

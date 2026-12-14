@@ -11,6 +11,10 @@ export interface LanguageRow {
 	version?: string;
 	size?: number;
 	error?: string;
+	/** Accounts that picked this language. */
+	users?: number;
+	/** Downloads of the pack, when the site has counted them. */
+	downloads?: number;
 }
 export interface LanguageList {
 	languages: LanguageRow[];

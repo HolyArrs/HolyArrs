@@ -35,3 +35,13 @@ describe('Home page styles', () => {
 		expect(css).toMatch(/\.bento\.gone\s*\{[^}]*position:\s*absolute/);
 	});
 });
+
+// The picture tiles are drawn by the page and handed to the grid, so sizes scoped to the grid's own tiles miss them:
+// the big picture shrank to one place and left a hole in the last row.
+describe('Home tile sizes', () => {
+	it('come from the grid, so they reach the picture tiles too', () => {
+		const grid = readFileSync(new URL('./HomeOverview.svelte', import.meta.url), 'utf8');
+		expect(grid).toMatch(/\.bento > :global\(\.big\) \{ grid-column: span 2; grid-row: span 2; \}/);
+		for (const size of ['tall', 'wide', 'banner', 'fill']) expect(grid).toContain(`.bento > :global(.${size})`);
+	});
+});

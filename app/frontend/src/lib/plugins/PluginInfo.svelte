@@ -16,13 +16,13 @@
 	import ClampText from './ClampText.svelte';
 	import type { Plugin, PluginOverview } from './types.ts';
 
-	let { p, badge = '', noLockTag = false, noCaps = false, noLockReason, actions, extra, onclose, wideExtra = false, can: canGiven }: { p: Plugin; badge?: string; noLockTag?: boolean; /** This system can't apply the memory, process and CPU caps. */ noCaps?: boolean; noLockReason?: PluginOverview['file_lock_reason']; actions: Snippet; extra?: Snippet; onclose: () => void; /** The extra part runs the whole width (Language Packs' list). */ wideExtra?: boolean; /** What it can reach, when not a plugin's own access (Language Packs). */ can?: string[] } = $props();
+	let { p, badge = '', noLockTag = false, noCaps = false, noLockReason, actions, extra, onclose }: { p: Plugin; badge?: string; noLockTag?: boolean; /** This system can't apply the memory, process and CPU caps. */ noCaps?: boolean; noLockReason?: PluginOverview['file_lock_reason']; actions: Snippet; extra?: Snippet; onclose: () => void; } = $props();
 
 	// Where the plugin file lock is explained.
 	const NO_LOCK_DOCS = 'https://docs.holyarrs.com/run/platforms/#plugin-file-lock';
 	const name = $derived(shownName(p));
 	const devs = $derived(developers(p));
-	const can = $derived(canGiven ?? abilities(p));
+	const can = $derived(abilities(p));
 	// Each permission once, in plain words, never what Can access already says, and no raw ids.
 	const details = $derived([...new Set(scopeLines(p.scope_groups).map((x) => x.line))].filter((l) => !can.includes(l)));
 	const repo = $derived(safeLink(p.repo));
@@ -144,7 +144,7 @@
 	{:else if support}<dt>{t('plugins.contact')}</dt><dd class="ct" data-testid="plugin-contact"><a class="src" href={support} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={14} /><span class="rn">{t('plugins.contact')}</span></a></dd>{/if}
 {/snippet}
 
-<div class="info modal clean tabbed" class:wide-extra={wideExtra} data-testid="plugin-detail" data-id={p.id}>
+<div class="info modal clean tabbed" data-testid="plugin-detail" data-id={p.id}>
 	<header class="dhead">
 		{@render logo(64)}
 		<div class="who">
@@ -250,7 +250,6 @@
 
 		/* The two columns end on one line: About (and Your choices under it, when a plugin waits for approval) is as tall as Can access. */
 
-		/* Language Packs: its languages run across the whole window, under two cards of one height. */
 		/* No approvals under About: About takes the whole height beside Can access, so both cards end on one line. */
 
 	}
