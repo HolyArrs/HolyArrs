@@ -14,12 +14,15 @@ import (
 // filesystem lookup caches a rename plan reads, so each is read once for the
 // whole plan instead of once per file.
 type planRows struct {
-	versions  map[int64]mediafiles.Version
-	folders   map[int64]mediafiles.LibraryFolder
-	slotItems map[int64]mediafiles.Item
-	rootOK    map[string]bool
-	inside    map[string]bool
-	dirs      map[string]*dirIndex
+	versions        map[int64]mediafiles.Version
+	versionsByTitle map[int64][]mediafiles.Version
+	folders         map[int64]mediafiles.LibraryFolder
+	slotItems       map[int64]mediafiles.Item
+	rootOK          map[string]bool
+	inside          map[string]bool
+	dirs            map[string]*dirIndex
+	liveFolders     map[int64]map[string][]int64
+	liveLoaded      *bool
 }
 
 func (r *planRows) statRootOK(root string) bool {
@@ -69,6 +72,64 @@ func (r *planRows) readDir(dir, base string) ([]os.DirEntry, bool) {
 		return nil, false
 	}
 	return d.startingWith(base + "."), true
+}
+
+// dirEntries reads and caches all entries of dir, sharing the same dirIndex
+// cache that readDir uses for subtitles beside videos.
+func (r *planRows) dirEntries(dir string) ([]os.DirEntry, bool) {
+	if r.dirs == nil {
+		r.dirs = map[string]*dirIndex{}
+	}
+	d, seen := r.dirs[dir]
+	if !seen {
+		ents, err := os.ReadDir(dir)
+		if err == nil {
+			d = newDirIndex(ents)
+		}
+		r.dirs[dir] = d
+	}
+	if d == nil {
+		return nil, false
+	}
+	return d.ents, true
+}
+
+// seedLiveFolders reuses an already-loaded live version folder index (such as
+// showFolderPlan.folders) so movie folder collision checks need no extra query.
+func (r *planRows) seedLiveFolders(folders map[int64]map[string][]int64) {
+	r.liveFolders = folders
+	loaded := true
+	r.liveLoaded = &loaded
+}
+
+// folderUsedByOther reports whether any other live Version in lfID already
+// holds folder (case-insensitively).
+func (r *planRows) folderUsedByOther(ctx context.Context, db Reader, lfID, versionID int64, folder string) bool {
+	if r.liveLoaded == nil || !*r.liveLoaded {
+		uses, err := mediafiles.LiveVersionFolders(ctx, db)
+		if err != nil {
+			return false
+		}
+		if r.liveFolders == nil {
+			r.liveFolders = map[int64]map[string][]int64{}
+		}
+		for _, u := range uses {
+			if r.liveFolders[u.LibraryFolderID] == nil {
+				r.liveFolders[u.LibraryFolderID] = map[string][]int64{}
+			}
+			k := strings.ToLower(u.Folder)
+			r.liveFolders[u.LibraryFolderID][k] = append(r.liveFolders[u.LibraryFolderID][k], u.VersionID)
+		}
+		if r.liveLoaded != nil {
+			*r.liveLoaded = true
+		}
+	}
+	for _, id := range r.liveFolders[lfID][strings.ToLower(folder)] {
+		if id != versionID {
+			return true
+		}
+	}
+	return false
 }
 
 // dirIndex is a folder's entries with their lower-case names in order.
@@ -122,11 +183,16 @@ func isASCII(s string) bool {
 // order, with their Versions, every Library folder, and the Items of their
 // Slots (for shows and music).
 func mainFiles(ctx context.Context, db Reader, titles []mediafiles.Title) (map[int64][]mediafiles.File, planRows, error) {
+	liveLoaded := false
 	rows := planRows{
-		versions: map[int64]mediafiles.Version{},
-		folders:  map[int64]mediafiles.LibraryFolder{},
-		rootOK:   map[string]bool{},
-		inside:   map[string]bool{},
+		versions:        map[int64]mediafiles.Version{},
+		versionsByTitle: map[int64][]mediafiles.Version{},
+		folders:         map[int64]mediafiles.LibraryFolder{},
+		rootOK:          map[string]bool{},
+		inside:          map[string]bool{},
+		dirs:            map[string]*dirIndex{},
+		liveFolders:     map[int64]map[string][]int64{},
+		liveLoaded:      &liveLoaded,
 	}
 	ids := make([]int64, len(titles))
 	kindByID := make(map[int64]string, len(titles))
@@ -140,6 +206,11 @@ func mainFiles(ctx context.Context, db Reader, titles []mediafiles.Title) (map[i
 	}
 	for _, v := range vs {
 		rows.versions[v.ID] = v
+		rows.versionsByTitle[v.TitleID] = append(rows.versionsByTitle[v.TitleID], v)
+	}
+	for tid := range rows.versionsByTitle {
+		list := rows.versionsByTitle[tid]
+		sort.Slice(list, func(i, j int) bool { return list[i].ID < list[j].ID })
 	}
 	for _, lf := range lfs {
 		rows.folders[lf.ID] = lf

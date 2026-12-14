@@ -36,8 +36,58 @@ type folderChoice struct{ to, kept string }
 // stored folder (Library folder -> lowercase folder -> Version ids) and the
 // new folders given out so far.
 type showFolderPlan struct {
-	folders map[int64]map[string][]int64
-	claimed map[string]int64
+	folders    map[int64]map[string][]int64
+	claimed    map[string]int64
+	busy       map[int64]mediafiles.FolderBusy
+	saves      map[int64]int
+	busyLoaded bool
+}
+
+// preloadBusy loads found files, pending rename steps, and open subtitle saves
+// in three indexed batch queries for all show Versions whose folder would move.
+func (p *showFolderPlan) preloadBusy(ctx context.Context, db Reader, ns mediafiles.NamingSettings, titles []mediafiles.Title, rows planRows) error {
+	var candIDs []int64
+	for _, t := range titles {
+		if t.Kind != "show" {
+			continue
+		}
+		for _, v := range rows.versionsByTitle[t.ID] {
+			lf, ok := rows.folders[v.LibraryFolderID]
+			if !ok || lf.LookOnly || lf.StandIn || lf.Flat || v.FolderName == "" {
+				continue
+			}
+			if wantShowFolder(ns, t, v) != v.FolderName {
+				candIDs = append(candIDs, v.ID)
+			}
+		}
+	}
+	if len(candIDs) == 0 {
+		p.busyLoaded = true
+		return nil
+	}
+	busy, err := mediafiles.ShowFoldersBusyBatch(ctx, db, candIDs)
+	if err != nil {
+		return err
+	}
+	saves, err := openSubtitleSavesByVersion(ctx, db, candIDs)
+	if err != nil {
+		return err
+	}
+	p.busy, p.saves, p.busyLoaded = busy, saves, true
+	return nil
+}
+
+func wantShowFolder(ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Version) string {
+	year := 0
+	if t.Year != nil {
+		year = *t.Year
+	}
+	nf := mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: t.Name, Year: year, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]})
+	// A second copy keeps the [label] that tells its folder apart.
+	if l := " [" + v.Label + "]"; !v.IsMain && v.Label != "" && strings.HasSuffix(path.Base(v.FolderName), l) {
+		nf += l
+	}
+	return nf
 }
 
 // newShowFolderPlan reads every live Version's folder once, so a plan over
@@ -73,14 +123,20 @@ func (p *showFolderPlan) usedByOther(lf, version int64, folder string) bool {
 
 // plan plans one show's Files with its folders moved where they can be.
 func (p *showFolderPlan) plan(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, files []mediafiles.File, claimed map[string]int64, rows planRows) ([]RenameStep, error) {
-	vs, err := mediafiles.TitleVersions(ctx, db, t.ID)
-	if err != nil {
-		return nil, err
+	var vs []mediafiles.Version
+	var err error
+	if rows.versionsByTitle != nil {
+		vs = rows.versionsByTitle[t.ID]
+	} else {
+		vs, err = mediafiles.TitleVersions(ctx, db, t.ID)
+		if err != nil {
+			return nil, err
+		}
 	}
 	choices := map[int64]folderChoice{}
 	roots := map[int64]string{}
 	for _, v := range vs {
-		c, root, err := p.choose(ctx, db, ns, t, v)
+		c, root, err := p.choose(ctx, db, ns, t, v, &rows)
 		if err != nil {
 			return nil, err
 		}
@@ -130,28 +186,22 @@ func (p *showFolderPlan) plan(ctx context.Context, db Reader, ns mediafiles.Nami
 
 // choose is a Version's new show folder, or why it keeps its name; both
 // empty when nothing would change. root is its Library folder.
-func (p *showFolderPlan) choose(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Version) (folderChoice, string, error) {
-	var lf mediafiles.LibraryFolder
-	if err := mediafiles.LoadLibraryFolder(ctx, db, v.LibraryFolderID, &lf); err != nil {
-		return folderChoice{}, "", err
+func (p *showFolderPlan) choose(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t mediafiles.Title, v mediafiles.Version, rows *planRows) (folderChoice, string, error) {
+	lf, ok := rows.folders[v.LibraryFolderID]
+	if !ok {
+		if err := mediafiles.LoadLibraryFolder(ctx, db, v.LibraryFolderID, &lf); err != nil {
+			return folderChoice{}, "", err
+		}
 	}
 	if lf.LookOnly || lf.StandIn || lf.Flat || v.FolderName == "" {
 		return folderChoice{}, "", nil
 	}
-	year := 0
-	if t.Year != nil {
-		year = *t.Year
-	}
-	nf := mediafiles.ShowFolderIn(ns, mediafiles.NameFacts{Title: t.Name, Year: year, TMDB: t.SourceIDs["tmdb"], TVDB: t.SourceIDs["tvdb"], IMDB: t.SourceIDs["imdb"]})
-	// A second copy keeps the [label] that tells its folder apart.
-	if l := " [" + v.Label + "]"; !v.IsMain && v.Label != "" && strings.HasSuffix(path.Base(v.FolderName), l) {
-		nf += l
-	}
+	nf := wantShowFolder(ns, t, v)
 	old := v.FolderName
 	if nf == old {
 		return folderChoice{}, "", nil
 	}
-	why, err := p.folderBlocked(ctx, db, lf, v, old, nf)
+	why, err := p.folderBlocked(ctx, db, lf, v, old, nf, rows)
 	if err != nil || why != "" {
 		return folderChoice{kept: "the folder keeps its name " + path.Base(old) + ": " + why}, lf.Path, err
 	}
@@ -159,7 +209,7 @@ func (p *showFolderPlan) choose(ctx context.Context, db Reader, ns mediafiles.Na
 }
 
 // folderBlocked says why a show folder cannot move from old to nf, or "".
-func (p *showFolderPlan) folderBlocked(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, v mediafiles.Version, old, nf string) (string, error) {
+func (p *showFolderPlan) folderBlocked(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, v mediafiles.Version, old, nf string, rows *planRows) (string, error) {
 	root := lf.Path
 	oldAbs, newAbs := filepath.Join(root, filepath.FromSlash(old)), filepath.Join(root, filepath.FromSlash(nf))
 	lo, ln := strings.ToLower(old), strings.ToLower(nf)
@@ -181,7 +231,7 @@ func (p *showFolderPlan) folderBlocked(ctx context.Context, db Reader, lf mediaf
 	if why := importer.PathTooLong(newAbs); why != "" {
 		return why, nil
 	}
-	if _, err := os.Stat(root); err != nil {
+	if !rows.statRootOK(root) {
 		return "the Library folder cannot be reached", nil
 	}
 	fi, err := os.Lstat(oldAbs)
@@ -192,16 +242,22 @@ func (p *showFolderPlan) folderBlocked(ctx context.Context, db Reader, lf mediaf
 		return "the folder is a link", nil
 	case !fi.IsDir():
 		return "it is not a folder", nil
-	case !importer.InsideReal(root, oldAbs) || !importer.InsideReal(root, filepath.Dir(newAbs)):
+	case !rows.insideReal(root, oldAbs) || !rows.insideReal(root, filepath.Dir(newAbs)):
 		return "a link leads the folder or its new name outside the Library folder", nil
 	}
 	if other, err := os.Stat(newAbs); err == nil && !os.SameFile(fi, other) {
 		return "a folder named " + path.Base(nf) + " is already there", nil
 	}
-	found, pending, err := mediafiles.ShowFolderBusy(ctx, db, v.ID)
-	saves := 0
-	if err == nil {
-		saves, err = openSubtitleSaves(ctx, db, v.ID)
+	var found string
+	var pending, saves int
+	if p.busyLoaded {
+		b := p.busy[v.ID]
+		found, pending, saves = b.Found, b.Pending, p.saves[v.ID]
+	} else {
+		found, pending, err = mediafiles.ShowFolderBusy(ctx, db, v.ID)
+		if err == nil {
+			saves, err = openSubtitleSaves(ctx, db, v.ID)
+		}
 	}
 	switch {
 	case err != nil:
