@@ -34,12 +34,28 @@ type Step struct {
 // staff keeps the search's own words for why an ask waits.
 func (s *Service) AddSteps(ctx context.Context, vs []View, staff bool) {
 	db := s.Store.Read()
+	var nextLoaded bool
+	var nextSearch *time.Time
+	loadNextSearch := func() *time.Time {
+		if nextLoaded {
+			return nextSearch
+		}
+		nextLoaded = true
+		var next sql.NullString
+		var on bool
+		if db.QueryRowContext(ctx, stepOfSQL3).Scan(&next, &on) == nil && on {
+			if t, ok := parseAt(next); ok {
+				nextSearch = &t
+			}
+		}
+		return nextSearch
+	}
 	for i := range vs {
 		v := &vs[i]
 		if v.State != domain.AskApproved || v.TitleID == nil {
 			continue
 		}
-		if st, ok := stepOf(ctx, db, *v); ok {
+		if st, ok := stepOfWith(ctx, db, *v, loadNextSearch); ok {
 			if !staff {
 				st.Text = ""
 			}
@@ -55,6 +71,19 @@ func (s *Service) AddSteps(ctx context.Context, vs []View, staff bool) {
 // why nothing is coming yet; else that what is missing is not kept up to
 // date. Nothing left to get (or a failed read): no step.
 func stepOf(ctx context.Context, db *sql.DB, v View) (Step, bool) {
+	return stepOfWith(ctx, db, v, func() *time.Time {
+		var next sql.NullString
+		var on bool
+		if db.QueryRowContext(ctx, stepOfSQL3).Scan(&next, &on) == nil && on {
+			if t, ok := parseAt(next); ok {
+				return &t
+			}
+		}
+		return nil
+	})
+}
+
+func stepOfWith(ctx context.Context, db *sql.DB, v View, nextSearch func() *time.Time) (Step, bool) {
 	titleID := *v.TitleID
 	part, partArgs := askPart(v)
 	q := stepOfSQL + part
@@ -113,12 +142,9 @@ func stepOf(ctx context.Context, db *sql.DB, v View) (Step, bool) {
 	case missing > 0:
 		st := Step{Kind: "waiting", Text: reason, SearchedAt: searched}
 		if searched == nil {
-			var next sql.NullString
-			var on bool
-			if db.QueryRowContext(ctx, stepOfSQL3).Scan(&next, &on) == nil && on {
-				if t, ok := parseAt(next); ok {
-					st.NextSearch = &t
-				}
+			if t := nextSearch(); t != nil {
+				cp := *t
+				st.NextSearch = &cp
 			}
 		}
 		return st, true
