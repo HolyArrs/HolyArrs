@@ -9,6 +9,8 @@ import (
 
 func mountOf(*os.File, string) string { return "" }
 
+func writableAbove(string, []string) bool { return true }
+
 // folderID is not needed off Linux, where plugins never run.
 func folderID(string) (uint64, uint64, error) { return 0, 0, nil }
 

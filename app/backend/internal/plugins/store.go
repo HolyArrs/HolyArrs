@@ -464,6 +464,33 @@ func (s *Store) SetGrantMounts(id string, grants map[string]FolderGrant) error {
 	return s.save(st)
 }
 
+// ClearMounts drops the recorded mount of every grant drop says to.
+func (s *Store) ClearMounts(drop func(mount string) bool) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	st, err := s.Load()
+	if err != nil {
+		return err
+	}
+	changed := false
+	for _, p := range st.Plugins {
+		if p.Approval == nil {
+			continue
+		}
+		for name, g := range p.Approval.Grants {
+			if g.Mount != "" && drop(g.Mount) {
+				g.Mount = ""
+				p.Approval.Grants[name] = g
+				changed = true
+			}
+		}
+	}
+	if !changed {
+		return nil
+	}
+	return s.save(st)
+}
+
 // SetAllowNoNetLock records the owner's install-wide choice to let plugins
 // with hosts start without the network lock.
 func (s *Store) SetAllowNoNetLock(on bool) error {

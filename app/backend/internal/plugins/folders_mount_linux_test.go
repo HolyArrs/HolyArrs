@@ -99,6 +99,7 @@ func TestWritableAbove(t *testing.T) {
 	t.Cleanup(func() { procRoot = old })
 	table := "1 0 0:1 / / rw - overlay overlay rw\n" +
 		"7 1 0:59 /data/downloads /downloads rw - fuse.shfs shfs rw\n" +
+		"11 1 8:2 /data /mnt/disk1data rw - xfs /dev/md1 rw\n" +
 		"8 1 0:59 /data /data rw - fuse.shfs shfs rw\n" +
 		"9 1 0:59 /media /media rw - fuse.shfs shfs rw\n" +
 		"10 1 8:1 / /disk rw - xfs /dev/sda1 rw\n"
@@ -111,9 +112,10 @@ func TestWritableAbove(t *testing.T) {
 		"/downloads":        false, // the folder itself
 		"/downloads/inner":  false,
 		"/data/downloads2":  false,
+		"/mnt/disk1data":    true, // the same folder on a disk under the pool
 		"/data/other":       false,
 		"/media":            false,
-		"/disk":             false,
+		"/disk":             true, // a whole disk may lie under the pool
 		"/config/elsewhere": false,
 	} {
 		if got := writableAbove(mount, []string{w}); got != want {
@@ -167,5 +169,45 @@ func TestSetGrantMountsOnlyFillsTheSameGrant(t *testing.T) {
 	g := st.Plugins["p"].Approval.Grants
 	if g["same"].Mount != "m" || g["chosen"].Mount != "" || g["already"].Mount != "kept" || len(g) != 3 {
 		t.Errorf("grants = %+v", g)
+	}
+}
+
+// Once a plugin may write above a folder, its mount is forgotten for good.
+func TestForgetMountsUnderWriter(t *testing.T) {
+	proc := t.TempDir()
+	old := procRoot
+	procRoot = proc
+	t.Cleanup(func() { procRoot = old })
+	table := "8 1 0:59 /data /data rw - fuse.shfs shfs rw\n"
+	if err := os.WriteFile(proc+"/mountinfo", []byte(table), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	e := &Engine{store: &Store{dir: t.TempDir()}}
+	st, err := e.store.Load()
+	if err != nil {
+		t.Fatal(err)
+	}
+	sha := strings.Repeat("a", 64)
+	entry := func(id string, g FolderGrant) {
+		st.Plugins[id] = &Installed{ID: id, Version: "1.0.0", SHA256: sha, Dir: versionDir("1.0.0", sha),
+			Approval: &Approval{Grants: map[string]FolderGrant{"f": g}}}
+	}
+	entry("reader", FolderGrant{Path: "/downloads", Mode: FolderRead, Mount: "fuse.shfs shfs /data/downloads"})
+	entry("other", FolderGrant{Path: "/films", Mode: FolderRead, Mount: "fuse.shfs shfs /films"})
+	entry("writer", FolderGrant{Path: "/data", Mode: FolderReadWrite})
+	if err := e.store.save(st); err != nil {
+		t.Fatal(err)
+	}
+	if err := e.forgetMounts(); err != nil {
+		t.Fatal(err)
+	}
+	if st, err = e.store.Load(); err != nil {
+		t.Fatal(err)
+	}
+	if m := st.Plugins["reader"].Approval.Grants["f"].Mount; m != "" {
+		t.Errorf("kept %q under a writer", m)
+	}
+	if st.Plugins["other"].Approval.Grants["f"].Mount == "" {
+		t.Error("dropped a mount no plugin writes above")
 	}
 }

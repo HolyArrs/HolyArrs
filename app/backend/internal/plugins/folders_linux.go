@@ -98,7 +98,8 @@ func mountOf(f *os.File, path string) string {
 }
 
 // writableAbove reports whether one of the folders writers holds a folder
-// above the mounted one, on the same filesystem. Whoever writes there could
+// above the mounted one. The filesystem is not compared: a disk under the
+// pool (Unraid /mnt/disk1) holds the same folders. Whoever writes there could
 // rename another folder into its place before the container is made again,
 // so the mount no longer says which folder it is. An unreadable mount table
 // counts as true.
@@ -109,7 +110,7 @@ func writableAbove(mount string, writers []string) bool {
 		return true
 	}
 	for _, w := range writers {
-		var point, root, fs string
+		var point, root string
 		for _, line := range strings.Split(string(table), "\n") {
 			left, right, ok := strings.Cut(line, " - ")
 			a, b := strings.Fields(left), strings.Fields(right)
@@ -119,11 +120,8 @@ func writableAbove(mount string, writers []string) bool {
 			// The deepest mount holding w; a later one covers an earlier one.
 			p := unescapeMount(a[4])
 			if (w == p || strings.HasPrefix(w, strings.TrimSuffix(p, "/")+"/")) && len(p) >= len(point) {
-				point, root, fs = p, unescapeMount(a[3]), b[0]+" "+b[1]
+				point, root = p, unescapeMount(a[3])
 			}
-		}
-		if fs != m[0]+" "+m[1] {
-			continue
 		}
 		at := filepath.Join(root, strings.TrimPrefix(w, point))
 		if strings.HasPrefix(unescapeMount(m[2]), strings.TrimSuffix(at, "/")+"/") {

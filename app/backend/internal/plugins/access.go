@@ -354,7 +354,21 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 			return fmt.Errorf("%w: choose a folder for %s", ErrFolderRefused, f.Name)
 		}
 	}
-	return e.store.SetApproval(id, &a)
+	if err := e.store.SetApproval(id, &a); err != nil {
+		return err
+	}
+	return e.forgetMounts()
+}
+
+// forgetMounts drops the recorded mount of every folder some plugin may now
+// write above, for good: that plugin could swap the folder and be removed
+// before the next start.
+func (e *Engine) forgetMounts() error {
+	writers, err := e.writableFolders()
+	if err != nil {
+		return err
+	}
+	return e.store.ClearMounts(func(mount string) bool { return writableAbove(mount, writers) })
 }
 
 // cleanOwnerHosts checks and sorts the owner-added hosts.
@@ -464,14 +478,14 @@ func (e *Engine) writableFolders() ([]string, error) {
 
 // recordMounts notes the mount of folders approved before HolyArrs kept it,
 // while their inode still matches, so the owner need not choose them again.
-func (e *Engine) recordMounts(id string, fs []GrantedFolder, a Approval) {
+func (e *Engine) recordMounts(id string, fs []GrantedFolder, a Approval, writers []string) {
 	mounts := map[string]FolderGrant{}
 	for _, f := range fs {
 		g := a.Grants[f.Name]
 		if g.Mount != "" {
 			continue
 		}
-		if g.Mount = mountOf(f.File, f.Path); g.Mount != "" {
+		if g.Mount = mountOf(f.File, f.Path); g.Mount != "" && !writableAbove(g.Mount, writers) {
 			mounts[f.Name] = g
 		}
 	}
@@ -538,7 +552,7 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 		return StartAccess{}, err
 	}
 	acc.Folders = folders
-	e.recordMounts(id, folders, a)
+	e.recordMounts(id, folders, a, writers)
 	acc.Events = eventsFor(m, a)
 	acc.Env = append(acc.Env, folderEnv(folders)...)
 	var hosts []string
