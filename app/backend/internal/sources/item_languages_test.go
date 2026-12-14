@@ -28,8 +28,8 @@ func TestParseItemsReadsSourceLanguages(t *testing.T) {
 			t.Errorf("item %d languages = %v, want %v", i, items[i].Languages, w)
 		}
 	}
-	if got := parseItem(items[0], releasename.Hints{}).Languages; !slices.Equal(got, []string{"fr", "de"}) {
-		t.Errorf("Source languages should win over the name, got %v", got)
+	if got := parseItem(items[0], releasename.Hints{}).Languages; !slices.Equal(got, []string{"en"}) {
+		t.Errorf("a language the name shows should win over the Source's, got %v", got)
 	}
 	if got := parseItem(items[3], releasename.Hints{}).Languages; !slices.Equal(got, []string{"fr"}) {
 		t.Errorf("no Source languages should keep the name's, got %v", got)
@@ -97,6 +97,57 @@ func TestIssue1789Cases(t *testing.T) {
 			mediafiles.SlotSet{Match: mediafiles.Match{Title: &title, Conf: releasename.Sure, Detail: "t"}, SlotIDs: []int64{1}, RuntimeMinutes: 155, Out: true, OutSince: &out}, rules)
 		if (v.Outcome != "refused") != c.ok {
 			t.Errorf("%q: %s %+v", c.lang, v.Outcome, v.Reasons)
+		}
+	}
+}
+
+// The name's language wins; the Source's fill in where the name can't say (#2161).
+func TestNameLanguageBeatsSource(t *testing.T) {
+	src := []string{"en", "pl"}
+	for _, c := range []struct {
+		name string
+		want []string
+	}{
+		{"Title.2017.POLISH.1080p.WEB.H264-GROUP", []string{"pl"}},
+		{"Title.2017.POLISH.MULTi-Subs.1080p.WEB.H264-GROUP", []string{"pl"}},
+		{"Title.2017.1080p.WEB.H264-GROUP", src},
+		{"Title.2017.POLISH.MULTi.1080p.WEB.H264-GROUP", src},
+		{"Title.2017.POLISH.DUAL.1080p.WEB.H264-GROUP", src},
+		{"Title.2017.German.DL.1080p.WEB.H264-GROUP", src},
+		{"Title.2017.POLISH.ORiGiNAL.1080p.WEB.H264-GROUP", src},
+	} {
+		got := parseItem(Item{Title: c.name, Languages: src}, releasename.Hints{}).Languages
+		if !slices.Equal(got, c.want) {
+			t.Errorf("%s = %v, want %v", c.name, got, c.want)
+		}
+	}
+	// A Source setting for unnamed releases is not something the name shows.
+	got := parseItem(Item{Title: "Title.2017.1080p.WEB-GRP", Languages: src}, releasename.Hints{NoLanguage: []string{"de"}}).Languages
+	if !slices.Equal(got, src) {
+		t.Errorf("Source languages should beat the no-language setting, got %v", got)
+	}
+}
+
+// A language word that is part of the title or episode title is not audio,
+// so the Source's languages still apply (#2161).
+func TestTitleWordKeepsSourceLanguages(t *testing.T) {
+	for _, c := range []struct {
+		name     string
+		title    mediafiles.TitleRef
+		episodes []string
+	}{
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", mediafiles.TitleRef{ID: 1, Name: "The Italian Job", Kind: "movie", OriginalLanguage: "en"}, nil},
+		{"Show.S01E01.The.German.Job.1080p.WEB-GRP", mediafiles.TitleRef{ID: 1, Name: "Show", Kind: "show", OriginalLanguage: "en"}, []string{"The German Job"}},
+	} {
+		p := parseItem(Item{Title: c.name, Languages: []string{"en"}}, releasename.Hints{Show: c.title.Kind == "show"})
+		rules := mediafiles.GoodEveryday()
+		rules.Language = mediafiles.LanguageRule{OriginalOK: true}
+		v := mediafiles.Judge(mediafiles.ReleaseFacts{Name: c.name, Parse: p, Size: 4 << 30},
+			mediafiles.SlotSet{Match: mediafiles.Match{Title: &c.title, Conf: releasename.Sure}, EpisodeTitles: c.episodes, SlotIDs: []int64{1}, Out: true}, rules)
+		for _, r := range v.Reasons {
+			if r.Rule == "language" && r.Effect == "fail" {
+				t.Errorf("%s: %+v", c.name, r)
+			}
 		}
 	}
 }

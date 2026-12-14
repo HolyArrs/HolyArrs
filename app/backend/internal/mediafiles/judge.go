@@ -556,6 +556,10 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	if set.Match.Title != nil && len(rel.Parse.Languages) > 0 {
 		titles := append([]string{set.Match.Title.Name}, set.EpisodeTitles...)
 		rel.Parse.Languages = releasename.WithoutTitleWords(rel.Name, releasename.Hints{Show: set.Match.Title.Kind == "show"}, rel.Parse.Languages, titles...)
+		// Only title words named a language, so the Source's list stands.
+		if len(rel.Parse.Languages) == 0 {
+			rel.Parse.Languages = rel.Parse.SourceLanguages
+		}
 	}
 	if set.Match.Title != nil && rel.Parse.TitleYear == 0 {
 		rel.Parse.TitleYear = set.Match.Title.Year
