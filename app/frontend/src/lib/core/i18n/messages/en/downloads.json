@@ -1184,6 +1184,7 @@
 	"downloads.status.free": "free",
 	"downloads.status.idleSeed": "Nobody is asking for it right now",
 	"downloads.status.importing": "Importing",
+	"downloads.status.processing": "Processing",
 	"downloads.status.moving": "Moving",
 	"downloads.status.noData": "No data coming in; still trying",
 	"downloads.status.nothingDownloading": "Nothing is downloading",

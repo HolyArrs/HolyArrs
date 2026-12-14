@@ -99,3 +99,11 @@ describe('placedPath', () => {
 		expect(placedFolder(undefined)).toBe('');
 	});
 });
+
+describe('statusDetail while a plugin works', () => {
+	it("shows the plugin's reason, or nothing", () => {
+		const held = { phase: 'waiting_to_import', state: 'finished', progress: 1, processing: true };
+		expect(statusDetail({ ...held, processing_note: 'encoding, 40%' }, undefined)).toBe('encoding, 40%');
+		expect(statusDetail(held, undefined)).toBe('');
+	});
+});

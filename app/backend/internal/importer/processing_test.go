@@ -117,7 +117,7 @@ func TestImportJobRunsAgainUntilReplaced(t *testing.T) {
 	im.Check = func(_ context.Context, a CheckAsk) CheckAnswer {
 		asked = append(asked, a.Waiting)
 		if len(asked) < 4 {
-			return CheckAnswer{Answer: CheckWait, Waiting: []string{"enc"}}
+			return CheckAnswer{Answer: CheckWait, Waiting: []string{"enc"}, Reason: "encoding"}
 		}
 		return CheckAnswer{Answer: CheckReplace, Dir: out}
 	}

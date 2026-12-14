@@ -9,6 +9,7 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -65,6 +66,10 @@ type DownloadRow struct {
 	// CanImport says a finished download still waits for its import, which
 	// Import again asks for.
 	CanImport bool `json:"can_import,omitempty"`
+	// Processing says a plugin is working on the files before the import,
+	// and ProcessingNote is what it says it is doing.
+	Processing     bool   `json:"processing,omitempty"`
+	ProcessingNote string `json:"processing_note,omitempty"`
 	// A refused import: why, in the importer's words, and the download's
 	// folder Import files by hand opens on (managers only; "" when unread).
 	RefusedWhy   string `json:"refused_why,omitempty"`
@@ -355,6 +360,8 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		refused, _ = mediafiles.RefusedDownloads(ctx, db, doneIDs)
 	}
 	gone, _ := mediafiles.GoneDownloads(ctx, db, endIDs)
+	// Read only when a row waits for its import.
+	processing := sync.OnceValue(func() map[int64]string { return processingDownloads(ctx, db) })
 	// Only torrents whose Downloader removes them after seeding can be held.
 	holdIDs := map[int64][]int64{}
 	for _, d := range ds {
@@ -469,6 +476,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 		row.CanImport = manage && ended && row.Phase == "waiting_to_import" && !pendingFiles
 		row.Replaced = own.replaced
+		if row.Phase == "waiting_to_import" {
+			row.ProcessingNote, row.Processing = processing()[d.ID]
+		}
 		if d.State == "cleaned" && d.StateReason != nil {
 			row.Text = upperFirst(*d.StateReason) + "."
 		}

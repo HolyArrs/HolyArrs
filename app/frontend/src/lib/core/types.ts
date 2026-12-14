@@ -632,6 +632,9 @@ export interface DownloadRow extends DownloadView {
 	downloader_gone?: boolean;
 	/** Finished and still waiting for its import: Import again asks for it. */
 	can_import?: boolean;
+	/** A plugin is working on the files before the import, and what it says it is doing. */
+	processing?: boolean;
+	processing_note?: string;
 	/** A refused import: why (the importer's words) and the folder Import files by hand opens on. */
 	refused_why?: string;
 	/** Episodes a partly done import still waits for; remove after seeding holds the torrent until they are in. */

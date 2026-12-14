@@ -165,7 +165,7 @@ Every plugin is asked at once, and an import waits up to 10 minutes for the answ
 
 A plugin can change what is imported, for example by re-encoding the video. The download itself is never touched.
 
-`wait` says the plugin is still working. Nothing is placed, and HolyArrs asks again in a minute without holding anything up, so start the work and answer straight away. Ask by `download_id` whether it is done. A plugin that answered `wait` is still waited for while it restarts or answers with an error. After 48 hours the original is imported.
+`wait` says the plugin is still working. Nothing is placed, and HolyArrs asks again in a minute without holding anything up, so start the work and answer straight away. Ask by `download_id` whether it is done. A plugin that answered `wait` is still waited for while it restarts or answers with an error. After 48 hours the original is imported. Meanwhile the Downloads screen shows the download as **Processing**, followed by the first 60 characters of `reason`, so say there what you are doing, such as `encoding, 40%`.
 
 The job's `files` are everything in the download. `import_files` are the ones HolyArrs would import as it stands: the videos and the side files that go with them. Work on those only. It is empty when HolyArrs would not import every part the download was taken for, such as a fake, a sample or a file still being copied, so answer `pass`.
 

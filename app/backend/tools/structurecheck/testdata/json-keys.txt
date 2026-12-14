@@ -1795,6 +1795,8 @@ priority
 private
 problem
 processes
+processing
+processing_note
 production_companies
 profile
 profile_id
@@ -2625,6 +2627,8 @@ wait_minutes_usenet
 wait_other_minutes
 wait_since
 waiting
+waiting_on
+waiting_reason
 want
 wanted
 warmed

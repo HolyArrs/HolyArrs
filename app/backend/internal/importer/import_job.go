@@ -51,7 +51,7 @@ func (im *Importer) HandleJob(ctx context.Context, r *jobs.Run) error {
 		if since.IsZero() {
 			since = time.Now()
 		}
-		r.SetResult(map[string]any{"waiting_on": busy.Plugins, "waiting_since": since.UTC().Format(time.RFC3339)})
+		r.SetResult(map[string]any{"waiting_on": busy.Plugins, "waiting_since": since.UTC().Format(time.RFC3339), "waiting_reason": busy.Reason})
 		if err := r.Progress(ctx, 0, busy.Error()); err != nil {
 			return err
 		}
