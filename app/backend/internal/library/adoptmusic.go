@@ -782,8 +782,8 @@ func (s *Service) recordFoundTracks(ctx context.Context, lf mediafiles.LibraryFo
 			continue
 		}
 		var exists int
-		// A found file passed on to another artist of this folder stays theirs.
-		_ = db.QueryRowContext(ctx, `SELECT count(*) FROM files WHERE relative_path = ? AND version_id IN (SELECT id FROM versions WHERE library_folder_id = ?)`, f.Path, lf.ID).Scan(&exists)
+		// Passed on to another artist of this folder: theirs. A removed one keeps none.
+		_ = db.QueryRowContext(ctx, `SELECT count(*) FROM files WHERE relative_path = ? AND version_id IN (SELECT id FROM versions WHERE library_folder_id = ? AND title_id IN (SELECT id FROM titles WHERE state != 'removed'))`, f.Path, lf.ID).Scan(&exists)
 		if exists > 0 {
 			continue
 		}
