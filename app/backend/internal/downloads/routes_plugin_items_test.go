@@ -6,6 +6,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"testing"
@@ -88,6 +89,12 @@ func TestPluginItemsActByTheirOwnKeys(t *testing.T) {
 			want(post("/bulk", `{"action":"remove","hashes":`+keys+`}`), 502, "remove "+two)
 			want(post("/bulk", `{"action":"remove","hashes":[""]}`), 400)
 			want(post("/bulk", `{"action":"remove","hashes":["a\nb"]}`), 400)
+			// Read only here: nothing reaches the plugin.
+			p.refuses = ""
+			w.exec(t, "UPDATE downloaders SET writable = 0")
+			n, _ := strconv.ParseInt(did, 10, 64)
+			m.Forget(n)
+			want(post("/bulk", `{"action":"remove","hashes":`+keys+`}`), 409)
 		})
 	}
 }
