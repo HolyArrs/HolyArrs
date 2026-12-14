@@ -26,9 +26,8 @@ func folderID(path string) (dev, ino uint64, err error) {
 // way (openat2 RESOLVE_NO_SYMLINKS; older kernels check the path resolves
 // to itself) and checks it is still the same folder: the same device and
 // inode, or the very same mount (see mountOf; Unraid's mover changes the
-// inode of a user share's folder, a server restart its device). writers are
-// the folders any plugin may write to.
-func openFolder(path string, dev, ino uint64, mount string, writers []string) (*os.File, error) {
+// inode of a user share's folder, a server restart its device).
+func openFolder(path string, dev, ino uint64, mount string) (*os.File, error) {
 	how := unix.OpenHow{Flags: unix.O_PATH | unix.O_DIRECTORY | unix.O_CLOEXEC, Resolve: unix.RESOLVE_NO_SYMLINKS | unix.RESOLVE_NO_MAGICLINKS}
 	fd, err := unix.Openat2(unix.AT_FDCWD, path, &how)
 	if errors.Is(err, unix.ENOSYS) {
@@ -53,7 +52,7 @@ func openFolder(path string, dev, ino uint64, mount string, writers []string) (*
 	if uint64(st.Dev) == dev && st.Ino == ino {
 		return f, nil
 	}
-	if mount == "" || mountOf(f, path) != mount || writableAbove(mount, writers) {
+	if mount == "" || mountOf(f, path) != mount {
 		f.Close()
 		return nil, fmt.Errorf("%s is another folder now", path)
 	}
@@ -102,35 +101,23 @@ func mountOf(f *os.File, path string) string {
 	return ""
 }
 
-// writableAbove reports whether one of the folders writers could hold a
-// folder above the mounted one. Whoever writes there could rename another
-// folder into its place before the container is made again, so the mount no
-// longer says which folder it is. Only a writer on the same filesystem can be
-// told apart; one anywhere else may sit on a disk under the pool (Unraid
-// /mnt/disk1) and counts, as does an unreadable mount table.
-func writableAbove(mount string, writers []string) bool {
-	m := strings.Fields(mount)
-	table, err := os.ReadFile(procRoot + "/mountinfo")
-	if err != nil || len(m) != 3 {
-		return true
-	}
+// othersWrite reports whether some plugin may write outside the folder at
+// path. It could then reach the folder's parent by some other mount and
+// rename another folder into its place, so a mount does not say which folder
+// it is. Writing in the folder itself is fine, unless a mount lies below it.
+func othersWrite(path string, writers []string) bool {
 	for _, w := range writers {
-		var point, root, fs string
-		for _, line := range strings.Split(string(table), "\n") {
-			left, right, ok := strings.Cut(line, " - ")
-			a, b := strings.Fields(left), strings.Fields(right)
-			if !ok || len(a) < 5 || len(b) < 2 {
-				continue
-			}
-			// The deepest mount holding w; a later one covers an earlier one.
-			p := unescapeMount(a[4])
-			if (w == p || strings.HasPrefix(w, strings.TrimSuffix(p, "/")+"/")) && len(p) >= len(point) {
-				point, root, fs = p, unescapeMount(a[3]), b[0]+" "+b[1]
-			}
-		}
-		at := filepath.Join(root, strings.TrimPrefix(w, point))
-		if fs != m[0]+" "+m[1] || strings.HasPrefix(unescapeMount(m[2]), strings.TrimSuffix(at, "/")+"/") {
+		if w != path {
 			return true
+		}
+		table, err := os.ReadFile(procRoot + "/mountinfo")
+		if err != nil {
+			return true
+		}
+		for _, line := range strings.Split(string(table), "\n") {
+			if a := strings.Fields(line); len(a) > 4 && strings.HasPrefix(unescapeMount(a[4]), path+"/") {
+				return true
+			}
 		}
 	}
 	return false

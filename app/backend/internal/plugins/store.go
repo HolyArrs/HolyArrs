@@ -441,31 +441,9 @@ func (s *Store) SetApproval(id string, a *Approval) error {
 	return s.save(st)
 }
 
-// SetGrantMounts fills in the mount of grants that have none and still are
-// the ones given, leaving the rest of the approval as it is now.
-func (s *Store) SetGrantMounts(id string, grants map[string]FolderGrant) error {
-	s.mu.Lock()
-	defer s.mu.Unlock()
-	st, err := s.Load()
-	if err != nil {
-		return err
-	}
-	p, ok := st.Plugins[id]
-	if !ok || p.Approval == nil {
-		return nil
-	}
-	for name, g := range grants {
-		old, ok := p.Approval.Grants[name]
-		if ok && old.Mount == "" && old.Path == g.Path && old.Dev == g.Dev && old.Ino == g.Ino {
-			old.Mount = g.Mount
-			p.Approval.Grants[name] = old
-		}
-	}
-	return s.save(st)
-}
-
-// ClearMounts drops the recorded mount of every grant drop says to.
-func (s *Store) ClearMounts(drop func(mount string) bool) error {
+// EditMounts sets the recorded mount of every approved folder to what edit
+// returns for it, saving only a change.
+func (s *Store) EditMounts(edit func(id, name string, g FolderGrant) string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
 	st, err := s.Load()
@@ -473,15 +451,14 @@ func (s *Store) ClearMounts(drop func(mount string) bool) error {
 		return err
 	}
 	changed := false
-	for _, p := range st.Plugins {
+	for id, p := range st.Plugins {
 		if p.Approval == nil {
 			continue
 		}
 		for name, g := range p.Approval.Grants {
-			if g.Mount != "" && drop(g.Mount) {
-				g.Mount = ""
+			if mount := edit(id, name, g); mount != g.Mount {
+				g.Mount, changed = mount, true
 				p.Approval.Grants[name] = g
-				changed = true
 			}
 		}
 	}

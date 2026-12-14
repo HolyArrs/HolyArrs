@@ -9,11 +9,11 @@ import (
 
 func mountOf(*os.File, string) string { return "" }
 
-func writableAbove(string, []string) bool { return true }
+func othersWrite(string, []string) bool { return true }
 
 // folderID is not needed off Linux, where plugins never run.
 func folderID(string) (uint64, uint64, error) { return 0, 0, nil }
 
-func openFolder(string, uint64, uint64, string, []string) (*os.File, error) {
+func openFolder(string, uint64, uint64, string) (*os.File, error) {
 	return nil, errors.New("plugins run only on Linux")
 }

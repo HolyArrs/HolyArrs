@@ -45,7 +45,7 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 	point := filepath.Dir(dir) + `/my\040downloads`
 	const root = "/downloads/slskd/complete"
 	set(point, "fuse.shfs", "shfs", root)
-	f, err := openFolder(dir, dev, ino, "", nil)
+	f, err := openFolder(dir, dev, ino, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,21 +55,21 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 		t.Fatalf("mount = %q", mount)
 	}
 	moved := ino + 1
-	if f, err = openFolder(dir, dev, moved, mount, nil); err != nil {
+	if f, err = openFolder(dir, dev, moved, mount); err != nil {
 		t.Fatalf("same mount, new inode: %v", err)
 	}
 	f.Close()
 
 	refused := func(what string, d, i uint64, m string) {
 		t.Helper()
-		if f, err := openFolder(dir, d, i, m, nil); err == nil {
+		if f, err := openFolder(dir, d, i, m); err == nil {
 			f.Close()
 			t.Errorf("%s was accepted", what)
 		}
 	}
 	refused("a grant without a mount", dev, moved, "")
 	refused("another device without a mount", dev+1, ino, "")
-	if f, err = openFolder(dir, dev+1, ino, mount, nil); err != nil {
+	if f, err = openFolder(dir, dev+1, ino, mount); err != nil {
 		t.Fatalf("same mount, new device after a restart: %v", err)
 	}
 	f.Close()
@@ -94,39 +94,27 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 	refused("a link", dev, ino, mount)
 }
 
-// A plugin that can write above the mounted folder could have renamed
-// another one into its place, so then only the inode counts.
-func TestWritableAbove(t *testing.T) {
-	proc := t.TempDir()
-	old := procRoot
-	procRoot = proc
-	t.Cleanup(func() { procRoot = old })
-	table := "1 0 0:1 / / rw - overlay overlay rw\n" +
-		"7 1 0:59 /data/downloads /downloads rw - fuse.shfs shfs rw\n" +
-		"11 1 8:2 /data /mnt/disk1data rw - xfs /dev/md1 rw\n" +
-		"12 1 0:70 /inner /set rw - zfs cache/data rw\n" +
-		"8 1 0:59 /data /data rw - fuse.shfs shfs rw\n" +
-		"9 1 0:59 /media /media rw - fuse.shfs shfs rw\n" +
-		"10 1 8:1 / /disk rw - xfs /dev/sda1 rw\n"
-	if err := os.WriteFile(proc+"/mountinfo", []byte(table), 0o600); err != nil {
-		t.Fatal(err)
-	}
-	const mount = "fuse.shfs shfs /data/downloads"
-	for w, want := range map[string]bool{
-		"/data":             true,  // its parent, by another mount
-		"/downloads":        false, // the folder itself
-		"/downloads/inner":  false,
-		"/data/downloads2":  false,
-		"/mnt/disk1data":    true, // the same folder on a disk under the pool
-		"/set":              true, // a dataset of its own, whose paths start lower
-		"/data/other":       false,
-		"/media":            false,
-		"/disk":             true, // another filesystem may lie under the pool
-		"/config/elsewhere": true,
+func TestOthersWrite(t *testing.T) {
+	set := fakeMounts(t)
+	set("/downloads", "fuse.shfs", "shfs", "/data/downloads")
+	for _, c := range []struct {
+		writers []string
+		want    bool
+	}{
+		{nil, false},
+		{[]string{"/downloads"}, false},
+		{[]string{"/data"}, true},
+		{[]string{"/downloads2"}, true},
+		{[]string{"/downloads/inner"}, true}, // may be a mount of the parent
+		{[]string{"/downloads", "/media"}, true},
 	} {
-		if got := writableAbove(mount, []string{w}); got != want {
-			t.Errorf("write access to %s: %v, want %v", w, got, want)
+		if got := othersWrite("/downloads", c.writers); got != c.want {
+			t.Errorf("writers %v: %v, want %v", c.writers, got, c.want)
 		}
+	}
+	set("/downloads/all", "fuse.shfs", "shfs", "/data")
+	if !othersWrite("/downloads", []string{"/downloads"}) {
+		t.Error("a mount below the written folder was missed")
 	}
 }
 
@@ -144,76 +132,74 @@ func TestMountOfWholeFilesystem(t *testing.T) {
 	}
 }
 
-func TestSetGrantMountsOnlyFillsTheSameGrant(t *testing.T) {
-	sha := strings.Repeat("a", 64)
-	s := &Store{dir: t.TempDir()}
-	st, err := s.Load()
+// The mount is noted only for the chosen folder, and dropped for good once a
+// plugin may write elsewhere.
+func TestRecordAndForgetMounts(t *testing.T) {
+	set := fakeMounts(t)
+	dir := t.TempDir()
+	set(dir, "fuse.shfs", "shfs", "/downloads")
+	dev, ino, err := folderID(dir)
 	if err != nil {
-		t.Fatal(err)
-	}
-	st.Plugins["p"] = &Installed{ID: "p", Version: "1.0.0", SHA256: sha, Dir: versionDir("1.0.0", sha), Approval: &Approval{Grants: map[string]FolderGrant{
-		"same":    {Path: "/a", Dev: 1, Ino: 2},
-		"chosen":  {Path: "/new", Dev: 1, Ino: 3},
-		"already": {Path: "/c", Dev: 1, Ino: 4, Mount: "kept"},
-	}}}
-	if err := s.save(st); err != nil {
-		t.Fatal(err)
-	}
-	err = s.SetGrantMounts("p", map[string]FolderGrant{
-		"same":    {Path: "/a", Dev: 1, Ino: 2, Mount: "m"},
-		"chosen":  {Path: "/old", Dev: 1, Ino: 9, Mount: "m"},
-		"already": {Path: "/c", Dev: 1, Ino: 4, Mount: "m"},
-		"gone":    {Path: "/d", Mount: "m"},
-	})
-	if err != nil {
-		t.Fatal(err)
-	}
-	st, err = s.Load()
-	if err != nil {
-		t.Fatal(err)
-	}
-	g := st.Plugins["p"].Approval.Grants
-	if g["same"].Mount != "m" || g["chosen"].Mount != "" || g["already"].Mount != "kept" || len(g) != 3 {
-		t.Errorf("grants = %+v", g)
-	}
-}
-
-// Once a plugin may write above a folder, its mount is forgotten for good.
-func TestForgetMountsUnderWriter(t *testing.T) {
-	proc := t.TempDir()
-	old := procRoot
-	procRoot = proc
-	t.Cleanup(func() { procRoot = old })
-	table := "8 1 0:59 /data /data rw - fuse.shfs shfs rw\n"
-	if err := os.WriteFile(proc+"/mountinfo", []byte(table), 0o600); err != nil {
 		t.Fatal(err)
 	}
 	e := &Engine{store: &Store{dir: t.TempDir()}}
-	st, err := e.store.Load()
+	sha := strings.Repeat("a", 64)
+	save := func(grants map[string]FolderGrant) {
+		t.Helper()
+		st, err := e.store.Load()
+		if err != nil {
+			t.Fatal(err)
+		}
+		clear(st.Plugins)
+		for id, g := range grants {
+			st.Plugins[id] = &Installed{ID: id, Version: "1.0.0", SHA256: sha, Dir: versionDir("1.0.0", sha),
+				Approval: &Approval{Grants: map[string]FolderGrant{"f": g}}}
+		}
+		if err := e.store.save(st); err != nil {
+			t.Fatal(err)
+		}
+	}
+	mount := func(id string) string {
+		t.Helper()
+		st, err := e.store.Load()
+		if err != nil {
+			t.Fatal(err)
+		}
+		return st.Plugins[id].Approval.Grants["f"].Mount
+	}
+	f, err := os.Open(dir)
 	if err != nil {
 		t.Fatal(err)
 	}
-	sha := strings.Repeat("a", 64)
-	entry := func(id string, g FolderGrant) {
-		st.Plugins[id] = &Installed{ID: id, Version: "1.0.0", SHA256: sha, Dir: versionDir("1.0.0", sha),
-			Approval: &Approval{Grants: map[string]FolderGrant{"f": g}}}
-	}
-	entry("reader", FolderGrant{Path: "/downloads", Mode: FolderRead, Mount: "fuse.shfs shfs /data/downloads"})
-	entry("other", FolderGrant{Path: "/films", Mode: FolderRead, Mount: "fuse.shfs shfs /films"})
-	entry("writer", FolderGrant{Path: "/data", Mode: FolderReadWrite})
-	if err := e.store.save(st); err != nil {
+	defer f.Close()
+	opened := []GrantedFolder{{Name: "f", Path: dir, File: f}}
+	const want = "fuse.shfs shfs /downloads"
+	chosen := FolderGrant{Path: dir, Mode: FolderRead, Dev: dev, Ino: ino}
+	other := chosen
+	other.Ino++
+	writer := FolderGrant{Path: "/data", Mode: FolderReadWrite}
+
+	save(map[string]FolderGrant{"reader": chosen, "stranger": chosen})
+	if err := e.recordMounts("reader", opened); err != nil {
 		t.Fatal(err)
 	}
-	if err := e.forgetMounts(); err != nil {
-		t.Fatal(err)
+	if mount("reader") != want || mount("stranger") != "" {
+		t.Errorf("noted %q and %q", mount("reader"), mount("stranger"))
 	}
-	if st, err = e.store.Load(); err != nil {
-		t.Fatal(err)
+	if err := e.forgetMounts(); err != nil || mount("reader") != want {
+		t.Errorf("dropped with no writer: %v", err)
 	}
-	if m := st.Plugins["reader"].Approval.Grants["f"].Mount; m != "" {
-		t.Errorf("kept %q under a writer", m)
+	save(map[string]FolderGrant{"reader": other})
+	if err := e.recordMounts("reader", opened); err != nil || mount("reader") != "" {
+		t.Errorf("noted for a folder that is not the chosen one: %v", err)
 	}
-	if st.Plugins["other"].Approval.Grants["f"].Mount == "" {
-		t.Error("dropped a mount no plugin writes above")
+	save(map[string]FolderGrant{"reader": chosen, "writer": writer})
+	if err := e.recordMounts("reader", opened); err != nil || mount("reader") != "" {
+		t.Errorf("noted while a plugin writes elsewhere: %v", err)
+	}
+	chosen.Mount = want
+	save(map[string]FolderGrant{"reader": chosen, "writer": writer})
+	if err := e.forgetMounts(); err != nil || mount("reader") != "" {
+		t.Errorf("kept while a plugin writes elsewhere: %v", err)
 	}
 }
