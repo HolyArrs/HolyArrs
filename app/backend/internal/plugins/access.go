@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -57,13 +58,15 @@ type Approval struct {
 }
 
 // FolderGrant is one approved folder: its real path and the device and
-// inode it had, checked again at every start.
+// inode it had, checked again at every start, and what was mounted there
+// for a folder whose inode may change (see mountOf).
 type FolderGrant struct {
 	Path       string    `json:"path"`
 	Mode       string    `json:"mode"`
 	Dev        uint64    `json:"dev"`
 	Ino        uint64    `json:"ino"`
 	ApprovedAt time.Time `json:"approved_at"`
+	Mount      string    `json:"mount,omitempty"`
 }
 
 // approvalFor is a's approval, or for installs from before 1.2.1 (none
@@ -319,7 +322,12 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 		if err != nil {
 			return fmt.Errorf("%w: %v", ErrFolderRefused, err)
 		}
-		grants[f.Name] = FolderGrant{Path: real, Mode: f.Mode, Dev: dev, Ino: ino, ApprovedAt: time.Now().UTC()}
+		g := FolderGrant{Path: real, Mode: f.Mode, Dev: dev, Ino: ino, ApprovedAt: time.Now().UTC()}
+		if dir, err := openFolder(real, dev, ino, ""); err == nil {
+			g.Mount = mountOf(dir, real)
+			dir.Close()
+		}
+		grants[f.Name] = g
 	}
 	for name := range in.Folders {
 		found := false
@@ -423,7 +431,7 @@ func openGrants(fs []GrantedFolder, a Approval) ([]GrantedFolder, error) {
 	}
 	for _, f := range fs {
 		g := a.Grants[f.Name]
-		file, err := openFolder(f.Path, g.Dev, g.Ino)
+		file, err := openFolder(f.Path, g.Dev, g.Ino, g.Mount)
 		if err != nil {
 			closeAll()
 			return nil, fmt.Errorf("%w (%s: %v)", ErrFolderMoved, f.Name, err)
@@ -432,6 +440,27 @@ func openGrants(fs []GrantedFolder, a Approval) ([]GrantedFolder, error) {
 		out = append(out, f)
 	}
 	return out, nil
+}
+
+// recordMounts notes the mount of folders approved before HolyArrs kept it,
+// while their inode still matches, so the owner need not choose them again.
+func (e *Engine) recordMounts(id string, fs []GrantedFolder, a Approval) {
+	mounts := map[string]FolderGrant{}
+	for _, f := range fs {
+		g := a.Grants[f.Name]
+		if g.Mount != "" {
+			continue
+		}
+		if g.Mount = mountOf(f.File, f.Path); g.Mount != "" {
+			mounts[f.Name] = g
+		}
+	}
+	if len(mounts) == 0 {
+		return
+	}
+	if err := e.store.SetGrantMounts(id, mounts); err != nil {
+		slog.Warn("plugins: folder mounts not saved", "plugin", id, "err", err)
+	}
 }
 
 // proxy is the engine's proxy, made on first use.
@@ -485,6 +514,7 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 		return StartAccess{}, err
 	}
 	acc.Folders = folders
+	e.recordMounts(id, folders, a)
 	acc.Events = eventsFor(m, a)
 	acc.Env = append(acc.Env, folderEnv(folders)...)
 	var hosts []string

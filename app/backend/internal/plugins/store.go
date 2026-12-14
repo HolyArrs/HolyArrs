@@ -441,6 +441,29 @@ func (s *Store) SetApproval(id string, a *Approval) error {
 	return s.save(st)
 }
 
+// SetGrantMounts fills in the mount of grants that have none and still are
+// the ones given, leaving the rest of the approval as it is now.
+func (s *Store) SetGrantMounts(id string, grants map[string]FolderGrant) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	st, err := s.Load()
+	if err != nil {
+		return err
+	}
+	p, ok := st.Plugins[id]
+	if !ok || p.Approval == nil {
+		return nil
+	}
+	for name, g := range grants {
+		old, ok := p.Approval.Grants[name]
+		if ok && old.Mount == "" && old.Path == g.Path && old.Dev == g.Dev && old.Ino == g.Ino {
+			old.Mount = g.Mount
+			p.Approval.Grants[name] = old
+		}
+	}
+	return s.save(st)
+}
+
 // SetAllowNoNetLock records the owner's install-wide choice to let plugins
 // with hosts start without the network lock.
 func (s *Store) SetAllowNoNetLock(on bool) error {
