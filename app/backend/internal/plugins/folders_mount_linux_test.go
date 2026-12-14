@@ -45,7 +45,7 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 	point := filepath.Dir(dir) + `/my\040downloads`
 	const root = "/downloads/slskd/complete"
 	set(point, "fuse.shfs", "shfs", root)
-	f, err := openFolder(dir, dev, ino, "")
+	f, err := openFolder(dir, dev, ino, "", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,14 +55,14 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 		t.Fatalf("mount = %q", mount)
 	}
 	moved := ino + 1
-	if f, err = openFolder(dir, dev, moved, mount); err != nil {
+	if f, err = openFolder(dir, dev, moved, mount, nil); err != nil {
 		t.Fatalf("same mount, new inode: %v", err)
 	}
 	f.Close()
 
 	refused := func(what string, d, i uint64, m string) {
 		t.Helper()
-		if f, err := openFolder(dir, d, i, m); err == nil {
+		if f, err := openFolder(dir, d, i, m, nil); err == nil {
 			f.Close()
 			t.Errorf("%s was accepted", what)
 		}
@@ -77,6 +77,7 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 		"a removed folder":            {point, "fuse.shfs", "shfs", root + "//deleted"},
 		"a folder inside the mount":   {filepath.Dir(dir), "fuse.shfs", "shfs", root},
 		"a disk filesystem":           {point, "xfs", "/dev/md1", root},
+		"another FUSE filesystem":     {point, "fuse.rclone", "shfs", root},
 		"nothing mounted at the path": {"/elsewhere", "fuse.shfs", "shfs", root},
 	} {
 		set(m[0], m[1], m[2], m[3])
@@ -87,6 +88,38 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 	os.Rename(dir, dir+".old")
 	os.Symlink(dir+".old", dir)
 	refused("a link", dev, ino, mount)
+}
+
+// A plugin that can write above the mounted folder could have renamed
+// another one into its place, so then only the inode counts.
+func TestWritableAbove(t *testing.T) {
+	proc := t.TempDir()
+	old := procRoot
+	procRoot = proc
+	t.Cleanup(func() { procRoot = old })
+	table := "1 0 0:1 / / rw - overlay overlay rw\n" +
+		"7 1 0:59 /data/downloads /downloads rw - fuse.shfs shfs rw\n" +
+		"8 1 0:59 /data /data rw - fuse.shfs shfs rw\n" +
+		"9 1 0:59 /media /media rw - fuse.shfs shfs rw\n" +
+		"10 1 8:1 / /disk rw - xfs /dev/sda1 rw\n"
+	if err := os.WriteFile(proc+"/mountinfo", []byte(table), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	const mount = "fuse.shfs shfs /data/downloads"
+	for w, want := range map[string]bool{
+		"/data":             true,  // its parent, by another mount
+		"/downloads":        false, // the folder itself
+		"/downloads/inner":  false,
+		"/data/downloads2":  false,
+		"/data/other":       false,
+		"/media":            false,
+		"/disk":             false,
+		"/config/elsewhere": false,
+	} {
+		if got := writableAbove(mount, []string{w}); got != want {
+			t.Errorf("write access to %s: %v, want %v", w, got, want)
+		}
+	}
 }
 
 func TestMountOfWholeFilesystem(t *testing.T) {

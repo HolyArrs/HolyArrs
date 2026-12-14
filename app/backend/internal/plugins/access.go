@@ -323,7 +323,7 @@ func (e *Engine) approve(id string, in ApproveInput, withHosts bool) error {
 			return fmt.Errorf("%w: %v", ErrFolderRefused, err)
 		}
 		g := FolderGrant{Path: real, Mode: f.Mode, Dev: dev, Ino: ino, ApprovedAt: time.Now().UTC()}
-		if dir, err := openFolder(real, dev, ino, ""); err == nil {
+		if dir, err := openFolder(real, dev, ino, "", nil); err == nil {
 			g.Mount = mountOf(dir, real)
 			dir.Close()
 		}
@@ -422,7 +422,7 @@ func (e *Engine) SetOwnerHosts(id string, hosts []string) error {
 
 // openGrants opens each approved folder and checks it is still the one the
 // owner chose. The caller closes the files.
-func openGrants(fs []GrantedFolder, a Approval) ([]GrantedFolder, error) {
+func openGrants(fs []GrantedFolder, a Approval, writers []string) ([]GrantedFolder, error) {
 	out := make([]GrantedFolder, 0, len(fs))
 	closeAll := func() {
 		for _, f := range out {
@@ -431,13 +431,33 @@ func openGrants(fs []GrantedFolder, a Approval) ([]GrantedFolder, error) {
 	}
 	for _, f := range fs {
 		g := a.Grants[f.Name]
-		file, err := openFolder(f.Path, g.Dev, g.Ino, g.Mount)
+		file, err := openFolder(f.Path, g.Dev, g.Ino, g.Mount, writers)
 		if err != nil {
 			closeAll()
 			return nil, fmt.Errorf("%w (%s: %v)", ErrFolderMoved, f.Name, err)
 		}
 		f.File = file
 		out = append(out, f)
+	}
+	return out, nil
+}
+
+// writableFolders lists the folders any installed plugin may write to.
+func (e *Engine) writableFolders() ([]string, error) {
+	st, err := e.store.Load()
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, p := range st.Plugins {
+		if p.Approval == nil {
+			continue
+		}
+		for _, g := range p.Approval.Grants {
+			if g.Mode == FolderReadWrite {
+				out = append(out, g.Path)
+			}
+		}
 	}
 	return out, nil
 }
@@ -509,7 +529,11 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 	if acc.Limits, err = limitsFor(asked, a.OwnerLimits, readHostTotals()); err != nil {
 		return StartAccess{}, err
 	}
-	folders, err := openGrants(grantsFor(m, a), a)
+	writers, err := e.writableFolders()
+	if err != nil {
+		return StartAccess{}, err
+	}
+	folders, err := openGrants(grantsFor(m, a), a, writers)
 	if err != nil {
 		return StartAccess{}, err
 	}

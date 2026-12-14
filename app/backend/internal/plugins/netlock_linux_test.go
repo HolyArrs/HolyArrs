@@ -286,7 +286,7 @@ func TestFolderGrants(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
-		f, err := openFolder(path, dev, ino, "")
+		f, err := openFolder(path, dev, ino, "", nil)
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -331,19 +331,19 @@ func TestOpenFolderRefusesSwapAndLinks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	f, err := openFolder(dir, dev, ino, "")
+	f, err := openFolder(dir, dev, ino, "", nil)
 	if err != nil {
 		t.Fatalf("same folder: %v", err)
 	}
 	f.Close()
 	os.Rename(dir, dir+".old")
 	os.Mkdir(dir, 0o700)
-	if _, err := openFolder(dir, dev, ino, ""); err == nil {
+	if _, err := openFolder(dir, dev, ino, "", nil); err == nil {
 		t.Error("a new folder in the same place was accepted")
 	}
 	os.Remove(dir)
 	os.Symlink(dir+".old", dir)
-	if _, err := openFolder(dir, dev, ino, ""); err == nil {
+	if _, err := openFolder(dir, dev, ino, "", nil); err == nil {
 		t.Error("a link to the old folder was followed")
 	}
 }
