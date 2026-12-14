@@ -39,6 +39,13 @@ func TestSetPagePinned(t *testing.T) {
 	if raw, err := os.ReadFile(filepath.Join(s.dir, stateName)); err != nil || strings.Contains(string(raw), "pinned") {
 		t.Errorf("state file: %v %s", err, raw)
 	}
+	// A hand-edited file holding null pins nothing and can be written again.
+	if err := os.WriteFile(filepath.Join(s.dir, pinsName), []byte("null"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SetPagePinned("p", "a", true); err != nil {
+		t.Fatal(err)
+	}
 	// Removing the plugin forgets its pins.
 	if err := s.Remove("p", RemoveDelete); err != nil || len(s.pins()) != 0 {
 		t.Errorf("after remove: %v %v", err, s.pins())

@@ -62,7 +62,7 @@ const pinsName = "sidebar.json"
 // pins reads the pinned pages; a missing or unreadable file pins nothing.
 func (s *Store) pins() map[string][]string {
 	m := map[string][]string{}
-	if data, err := os.ReadFile(filepath.Join(s.dir, pinsName)); err == nil && json.Unmarshal(data, &m) != nil {
+	if data, err := os.ReadFile(filepath.Join(s.dir, pinsName)); err == nil && (json.Unmarshal(data, &m) != nil || m == nil) {
 		return map[string][]string{}
 	}
 	return m
