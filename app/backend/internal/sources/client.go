@@ -677,7 +677,30 @@ func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Value
 	if err != nil {
 		return nil, err
 	}
-	return parseItems(body, c.cfg.Protocol)
+	return c.items(body)
+}
+
+// items reads a result answer. A link that names no server, as RundfunkArr's
+// does, is read from the Source's own address, without the key.
+func (c *Client) items(body []byte) ([]Item, error) {
+	items, err := parseItems(body, c.cfg.Protocol)
+	if err != nil {
+		return nil, err
+	}
+	raw := c.cfg.URL
+	if c.cfg.Format != "rss" {
+		raw = feedAddress(raw)
+	}
+	base, err := url.Parse(raw)
+	if err != nil || base.Scheme != "http" && base.Scheme != "https" {
+		return items, nil
+	}
+	for n := range items {
+		if ref, err := url.Parse(strings.TrimSpace(items[n].Link)); err == nil && ref.Scheme == "" {
+			items[n].Link = base.ResolveReference(ref).String()
+		}
+	}
+	return items, nil
 }
 
 // withSubCategories adds to each parent category asked (2000, 5000: a whole
@@ -732,7 +755,7 @@ func (c *Client) feed(ctx context.Context, categories []int, observer func(strin
 	if err != nil {
 		return nil, err
 	}
-	return parseItems(body, c.cfg.Protocol)
+	return c.items(body)
 }
 
 // Test checks that the Source answers: its caps for Torznab and Newznab, its
