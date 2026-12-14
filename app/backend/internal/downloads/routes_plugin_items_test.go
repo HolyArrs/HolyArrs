@@ -112,3 +112,27 @@ func TestBulkStillWantsInfoHashes(t *testing.T) {
 		t.Fatalf("%d %s", rec.Code, rec.Body.String())
 	}
 }
+
+// Keys that differ only in case are two items to a plugin, so only the one
+// HolyArrs sent counts as its own.
+func TestPluginKeyOwnershipIsCaseExact(t *testing.T) {
+	w, m := setup(t)
+	a := &Web{Store: w.s, Downloads: m}
+	ctx := context.Background()
+	var did int64
+	if err := w.s.Read().QueryRow("SELECT id FROM downloaders").Scan(&did); err != nil {
+		t.Fatal(err)
+	}
+	id, err := m.Grab(ctx, w.slotID, w.relID, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.exec(t, "UPDATE downloads SET external_id = 'AbC' WHERE id = ?", id)
+	if a.outsideHash(ctx, did, "abc") {
+		t.Fatal("an info hash matches in any case")
+	}
+	w.exec(t, "UPDATE downloaders SET adapter = 'plugin-torrent', url = 'plugin://slskd'")
+	if a.outsideHash(ctx, did, "AbC") || !a.outsideHash(ctx, did, "abc") {
+		t.Fatal("a plugin key matches only as written")
+	}
+}
