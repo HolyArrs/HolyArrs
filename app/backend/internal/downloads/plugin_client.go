@@ -48,9 +48,9 @@ func (p pluginBulk) RemoveMany(ctx context.Context, ids []string, deleteFiles bo
 	return first
 }
 
-// itemKey checks a request's id for one item of dr, and gives it back the way
+// clientItemKey checks a request's id for one item of dr, and gives it back the way
 // the client takes it.
-func itemKey(dr domain.Downloader, id string) (string, error) {
+func clientItemKey(dr domain.Downloader, id string) (string, error) {
 	switch {
 	case PluginAdapter(dr.Adapter):
 		// A plugin's key goes back to it exactly as it wrote it.

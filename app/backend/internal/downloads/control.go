@@ -237,7 +237,7 @@ func (m *Manager) ControlItem(ctx context.Context, downloaderID int64, hash stri
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", downloaderID, &dr); err != nil || dr.Removed {
 		return ErrNoDownloader
 	}
-	h, err := itemKey(dr, hash)
+	h, err := clientItemKey(dr, hash)
 	if err != nil {
 		return err
 	}
