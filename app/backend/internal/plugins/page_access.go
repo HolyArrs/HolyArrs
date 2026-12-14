@@ -4,6 +4,8 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"os"
+	"path/filepath"
 	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
@@ -52,13 +54,37 @@ func (s *Store) SetPageAccess(id, page string, a PageAccess) error {
 	return s.save(st)
 }
 
+// pinsName holds the pages the owner put in the sidebar, by plugin id. It is a
+// file of its own because an older HolyArrs refuses a state file with a field
+// it does not know, which would stop every plugin after a rollback.
+const pinsName = "sidebar.json"
+
+// pins reads the pinned pages; a missing or unreadable file pins nothing.
+func (s *Store) pins() map[string][]string {
+	m := map[string][]string{}
+	if data, err := os.ReadFile(filepath.Join(s.dir, pinsName)); err == nil && json.Unmarshal(data, &m) != nil {
+		return map[string][]string{}
+	}
+	return m
+}
+
+// savePins writes the pinned pages; the caller holds s.mu.
+func (s *Store) savePins(m map[string][]string) error {
+	data, err := json.Marshal(m)
+	if err != nil {
+		return err
+	}
+	path := filepath.Join(s.dir, pinsName)
+	if err := writeState(path+".new", data); err != nil {
+		os.Remove(path + ".new")
+		return fmt.Errorf("saving the sidebar pages: %w", err)
+	}
+	return os.Rename(path+".new", path)
+}
+
 // PagePinned says whether the owner put page of id in the sidebar.
 func (e *Engine) PagePinned(id, page string) bool {
-	if e.init() != nil {
-		return false
-	}
-	p, err := e.installed(id)
-	return err == nil && slices.Contains(p.Pinned, page)
+	return e.init() == nil && slices.Contains(e.store.pins()[id], page)
 }
 
 // SetPagePinned puts page of id in the sidebar or takes it out. It never
@@ -70,15 +96,18 @@ func (s *Store) SetPagePinned(id, page string, pinned bool) error {
 	if err != nil {
 		return err
 	}
-	p, ok := st.Plugins[id]
-	if !ok {
+	if _, ok := st.Plugins[id]; !ok {
 		return fmt.Errorf("%w: %s", ErrNotInstalled, id)
 	}
-	p.Pinned = slices.DeleteFunc(p.Pinned, func(v string) bool { return v == page })
+	m := s.pins()
+	m[id] = slices.DeleteFunc(m[id], func(v string) bool { return v == page })
 	if pinned {
-		p.Pinned = append(p.Pinned, page)
+		m[id] = append(m[id], page)
 	}
-	return s.save(st)
+	if len(m[id]) == 0 {
+		delete(m, id)
+	}
+	return s.savePins(m)
 }
 
 func (h *Handlers) pageAccess(w http.ResponseWriter, r *http.Request) {
