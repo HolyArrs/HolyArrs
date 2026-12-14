@@ -95,13 +95,20 @@ func (c *ArtworkCache) Smaller(name string, px int) (string, string, error) {
 		err = cerr
 	}
 	out := filepath.Join(c.Dir, small)
+	n := int64(buf.Len())
+	var wrote bool
+	var delta int64
 	if err == nil {
-		err = os.Rename(tmp.Name(), out)
+		wrote, delta, err = c.commitWrite(tmp.Name(), small, n, true)
 	}
 	if err != nil {
 		_ = os.Remove(tmp.Name())
 		return "", "", err
 	}
-	c.added(int64(buf.Len()))
+	if !wrote {
+		_ = os.Remove(tmp.Name())
+		return small, out, nil
+	}
+	c.added(delta)
 	return small, out, nil
 }

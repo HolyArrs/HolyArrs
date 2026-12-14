@@ -106,9 +106,14 @@ func (s *Service) keepPicture(pic []byte) (string, error) {
 	if err := os.WriteFile(tmp, pic, 0o600); err != nil {
 		return "", err
 	}
+	s.Artwork.writeMu.Lock()
 	if err := os.Rename(tmp, filepath.Join(dir, name)); err != nil {
+		s.Artwork.writeMu.Unlock()
 		os.Remove(tmp)
 		return "", err
 	}
-	return name, os.WriteFile(filepath.Join(dir, keepName(name)), nil, 0o600)
+	err = os.WriteFile(filepath.Join(dir, keepName(name)), nil, 0o600)
+	s.Artwork.invalidateUsage()
+	s.Artwork.writeMu.Unlock()
+	return name, err
 }
