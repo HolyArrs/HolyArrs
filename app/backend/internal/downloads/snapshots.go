@@ -33,6 +33,31 @@ type Snapshot struct {
 	Shared   bool
 }
 
+// SnapshotMeta is one client's snapshot state without its item map.
+type SnapshotMeta struct {
+	Gen       uint64
+	Rev       uint64
+	ItemCount int
+	Complete  bool
+	ReadAt    time.Time
+	Fresh     bool
+	Stale     bool
+	Running   bool
+	Fallback  bool
+	Failed    bool
+	Shared    bool
+}
+
+// Meta returns the snapshot's metadata fields.
+func (snap Snapshot) Meta() SnapshotMeta {
+	return SnapshotMeta{
+		Gen: snap.Gen, Rev: snap.Rev, ItemCount: len(snap.Items),
+		Complete: snap.Complete, ReadAt: snap.ReadAt, Fresh: snap.Fresh,
+		Stale: snap.Stale, Running: snap.Running, Fallback: snap.Fallback,
+		Failed: snap.Failed, Shared: snap.Shared,
+	}
+}
+
 // Store holds the snapshots. The zero value is ready, and a nil *Store
 // answers every Current with Complete=false, so callers need no checks.
 type Store struct {
@@ -108,6 +133,68 @@ func (s *Store) Item(id int64, key string) (Job, bool) {
 		v.Speed, v.UpSpeed, v.ETA = 0, 0, 0
 	}
 	return v, true
+}
+
+// Meta returns one client's snapshot metadata without copying its item map.
+func (s *Store) Meta(id int64) SnapshotMeta {
+	if s == nil {
+		return SnapshotMeta{}
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	c := s.clients[id]
+	if c == nil {
+		return SnapshotMeta{}
+	}
+	return SnapshotMeta{
+		Gen: c.gen, Rev: c.rev, ItemCount: len(c.items),
+		Complete: c.complete, ReadAt: c.readAt, Fresh: s.fresh(c, s.now()),
+		Stale: c.stale, Running: c.running, Fallback: c.fallback,
+		Failed: c.failed, Shared: c.shared,
+	}
+}
+
+// HasDownloading reports whether any stored item for one client is downloading,
+// without copying the snapshot map.
+func (s *Store) HasDownloading(id int64) bool {
+	if s == nil {
+		return false
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	c := s.clients[id]
+	if c == nil {
+		return false
+	}
+	for _, j := range c.items {
+		if j.State == StateDownloading {
+			return true
+		}
+	}
+	return false
+}
+
+// Totals sums active download and upload speeds across all fresh clients
+// without copying snapshot maps.
+func (s *Store) Totals() (speed, upSpeed int64) {
+	if s == nil {
+		return 0, 0
+	}
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	now := s.now()
+	for _, c := range s.clients {
+		if c == nil || !s.fresh(c, now) {
+			continue
+		}
+		for _, j := range c.items {
+			if j.State == StateDownloading {
+				speed += j.Speed
+			}
+			upSpeed += j.UpSpeed
+		}
+	}
+	return speed, upSpeed
 }
 
 // View returns one client as Manager reads it. It is degraded

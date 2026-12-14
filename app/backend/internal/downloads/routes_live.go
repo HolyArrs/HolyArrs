@@ -240,16 +240,8 @@ func (a *Web) PublishDL(ctx context.Context, id int64, fromRev, toRev uint64, pr
 
 // dlTotals adds up every client's speeds in the reader's snapshots.
 func (a *Web) dlTotals() *PatchTotals {
-	t := &PatchTotals{}
-	for id := range a.DLSync.Store.Revs() {
-		for _, j := range a.DLSync.Store.Current(id).Items {
-			if j.State == StateDownloading {
-				t.Speed += j.Speed
-			}
-			t.UpSpeed += j.UpSpeed
-		}
-	}
-	return t
+	down, up := a.DLSync.Store.Totals()
+	return &PatchTotals{Speed: down, UpSpeed: up}
 }
 
 // dlHealthSent remembers the health last sent per client.
@@ -275,7 +267,7 @@ func (a *Web) PublishDLHealth(ctx context.Context) {
 		if d.Removed || !(d.Protocol == "torrent" || sab && d.Protocol == "usenet") {
 			continue
 		}
-		h := syncHealth(d, a.DLSync.Store.Current(d.ID))
+		h := syncHealth(d, a.DLSync.Store.Meta(d.ID))
 		sig := h.Health + "/" + strconv.FormatBool(h.Stale)
 		if a.dlHealth.last[d.ID] == sig {
 			continue

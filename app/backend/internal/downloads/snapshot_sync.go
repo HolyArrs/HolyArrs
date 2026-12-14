@@ -531,7 +531,7 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 		}
 		n := s.active(ctx, id)
 		every := s.cadence(d, n)
-		if s.Store.Current(id).Fallback {
+		if s.Store.Meta(id).Fallback {
 			// The Manager reads this client itself, so ask for one recovery read
 			// per its own interval.
 			every = s.Manager.Interval(n)
@@ -548,7 +548,7 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 			fails = 0
 			// Recompute from the new items, so a torrent that just started
 			// moving speeds up the next wait at once.
-			if !s.Store.Current(id).Fallback {
+			if !s.Store.Meta(id).Fallback {
 				every = s.cadence(d, n)
 				s.Store.SetFloor(id, every)
 			}
@@ -573,7 +573,7 @@ func (s *Sync) poll(ctx context.Context, id int64, kick chan struct{}) {
 		default:
 			fails++
 		}
-		wait = widen(every, fails, s.Store.Current(id).Shared)
+		wait = widen(every, fails, s.Store.Meta(id).Shared)
 	}
 }
 
@@ -620,14 +620,7 @@ func (s *Sync) following(ctx context.Context, id int64) []string {
 
 // cadence returns the client's read interval for its current load.
 func (s *Sync) cadence(d domain.Downloader, n int) time.Duration {
-	snap := s.Store.Current(d.ID)
-	outside := false
-	for _, j := range snap.Items {
-		if j.State == StateDownloading {
-			outside = true
-			break
-		}
-	}
+	outside := s.Store.HasDownloading(d.ID)
 	return Cadence(d.Adapter, n, s.Store.Viewer(), outside, s.Manager.Interval(1), s.Manager.Interval(0))
 }
 
