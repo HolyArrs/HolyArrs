@@ -21,9 +21,12 @@ type slotCurrentBatch struct {
 	files         map[int64]mediafiles.File
 	serverUpgrade bool
 	serverCopies  map[[2]int]mediafiles.ServerCopy
-	libLoaded     bool
-	libPath       string
-	libErr        error
+	// oneByOne: a batch read failed, so each Slot reads its own and one bad
+	// row does not make every other Slot look empty.
+	oneByOne  bool
+	libLoaded bool
+	libPath   string
+	libErr    error
 }
 
 func newSlotCurrentBatch(ctx context.Context, db *sql.DB, ti mediafiles.Title, ver mediafiles.Version, slots []mediafiles.Slot, pr mediafiles.PickRules) slotCurrentBatch {
@@ -42,15 +45,19 @@ func newSlotCurrentBatch(ctx context.Context, db *sql.DB, ti mediafiles.Title, v
 		}
 	}
 	if len(fileIDs) > 0 {
-		if fs, err := loadFilesByID(ctx, db, fileIDs); err == nil {
-			b.files = fs
+		fs, err := loadFilesByID(ctx, db, fileIDs)
+		if err != nil {
+			log.Printf("sources: files of title %d: %v", ti.ID, err)
+			b.oneByOne = true
 		}
+		b.files = fs
 	}
 	if hasEmpty && (ti.Kind == "movie" || ti.Kind == "show") && mediafiles.UpgradesOverServer(ctx, db, ti.ID) {
 		b.serverUpgrade = true
 		copies, err := mediafiles.ServerCopies(ctx, db, ti.Kind, ti.SourceIDs)
 		if err != nil {
 			log.Printf("sources: server copies of title %d: %v", ti.ID, err)
+			b.oneByOne = true
 		}
 		b.serverCopies = copies
 	}
@@ -58,6 +65,9 @@ func newSlotCurrentBatch(ctx context.Context, db *sql.DB, ti mediafiles.Title, v
 }
 
 func (b *slotCurrentBatch) of(ctx context.Context, db *sql.DB, it mediafiles.Item, sl mediafiles.Slot) (*mediafiles.Current, bool) {
+	if b.oneByOne {
+		return currentOfFile(ctx, db, b.ti, sl, b.pr)
+	}
 	if sl.FileID == nil {
 		if !b.serverUpgrade {
 			return nil, false
