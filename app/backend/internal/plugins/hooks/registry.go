@@ -98,6 +98,12 @@ func (r *Registry) Widgets() []Widget {
 	return out
 }
 
+// Place is a spot in the sidebar: a section, and the row it goes after ("" for the top).
+type Place struct {
+	Section string `json:"section"`
+	After   string `json:"after,omitempty"`
+}
+
 // PluginPage is one page in the plugins menu.
 type PluginPage struct {
 	Plugin string `json:"plugin"`
@@ -110,6 +116,8 @@ type PluginPage struct {
 	Kids bool   `json:"kids,omitempty"`
 	// Pinned: the owner put it in the sidebar.
 	Pinned bool `json:"pinned,omitempty"`
+	// Place is where the owner put it, over the plugin's own suggestion.
+	Place *Place `json:"place,omitempty"`
 }
 
 // Pages lists the pages of plugins that still hold pages.add.

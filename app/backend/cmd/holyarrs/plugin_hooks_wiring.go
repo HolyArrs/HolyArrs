@@ -225,11 +225,18 @@ func (a *handlers) pluginHookRoutes(m *http.ServeMux) {
 		v := a.s.Plugins.PageAccess(plugin)[page]
 		return v.For, v.Kids
 	}
-	h.Pinned = func() map[string][]string {
+	h.Pinned = func() map[string]map[string]hooks.Place {
+		out := map[string]map[string]hooks.Place{}
 		if a.s.Plugins == nil {
-			return nil
+			return out
 		}
-		return a.s.Plugins.PinnedPages()
+		for id, pages := range a.s.Plugins.PinnedPages() {
+			out[id] = map[string]hooks.Place{}
+			for page, at := range pages {
+				out[id][page] = hooks.Place(at)
+			}
+		}
+		return out
 	}
 	h.BridgeAllowed = func(plugin string, who webserver.Caller, r *http.Request) error {
 		_, pattern := m.Handler(r)

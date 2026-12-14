@@ -147,6 +147,16 @@ describe('pinned plugin pages (#2147)', () => {
 		expect(nav[2].label).toBe('Live TV');
 		expect(nav[2].items).toHaveLength(2);
 	});
+	it("puts a page where the owner chose, over the plugin's suggestion", () => {
+		const put = (place: { section: string; after?: string }) => buildNav({ ...owner, pages: [{ ...page('a', { section: 'tv', heading: 'Live TV' }), place }] });
+		const hrefs = (place: { section: string; after?: string }, id: string) => put(place).find((s) => s.id === id)?.items.map((i) => i.href.replace('/add-ons/live/', '+'));
+		expect(hrefs({ section: 'activity' }, 'activity')?.slice(0, 2)).toEqual(['+a', '/downloads']);
+		expect(hrefs({ section: 'activity', after: '/downloads' }, 'activity')?.slice(0, 3)).toEqual(['/downloads', '+a', '/downloads/history']);
+		// The row is gone: last in the section. The section is unknown: the suggestion.
+		expect(hrefs({ section: 'activity', after: '/gone' }, 'activity')?.at(-1)).toBe('+a');
+		expect(put({ section: 'gone' }).some((s) => s.id === 'plugin-tv')).toBe(true);
+		expect(put({ section: 'activity' }).some((s) => s.id === 'plugin-tv')).toBe(false);
+	});
 	it('puts a page with no suggestion under one plugin heading', () => {
 		expect(at({ ...owner, pages: [page('b'), page('a')] }, 'plugin-')).toEqual(['+a', '+b']);
 	});

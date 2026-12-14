@@ -3,7 +3,6 @@ package plugins
 import (
 	"os"
 	"path/filepath"
-	"slices"
 	"strings"
 	"testing"
 )
@@ -18,11 +17,11 @@ func TestSetPagePinned(t *testing.T) {
 	}
 	for _, step := range []func() error{
 		func() error { return s.SetPageAccess("p", "a", PageAccess{For: "everyone"}) },
-		func() error { return s.SetPagePinned("p", "a", true) },
-		func() error { return s.SetPagePinned("p", "a", true) },
+		func() error { return s.SetPagePinned("p", "a", true, Place{}) },
+		func() error { return s.SetPagePinned("p", "a", true, Place{Section: "activity", After: "/downloads"}) },
 		func() error { return s.SetPageAccess("p", "a", PageAccess{For: "owner"}) },
-		func() error { return s.SetPagePinned("p", "b", true) },
-		func() error { return s.SetPagePinned("p", "b", false) },
+		func() error { return s.SetPagePinned("p", "b", true, Place{}) },
+		func() error { return s.SetPagePinned("p", "b", false, Place{}) },
 	} {
 		if err := step(); err != nil {
 			t.Fatal(err)
@@ -32,7 +31,7 @@ func TestSetPagePinned(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p, pins := st.Plugins["p"], mustPins(t, s)["p"]; !slices.Equal(pins, []string{"a"}) || len(p.Pages) != 0 {
+	if p, pins := st.Plugins["p"], mustPins(t, s)["p"]; len(pins) != 1 || pins["a"] != (Place{Section: "activity", After: "/downloads"}) || len(p.Pages) != 0 {
 		t.Errorf("pinned %v, access %v", pins, p.Pages)
 	}
 	// An older HolyArrs refuses unknown fields, so pins stay out of the state file.
@@ -40,10 +39,10 @@ func TestSetPagePinned(t *testing.T) {
 		t.Errorf("state file: %v %s", err, raw)
 	}
 	// A hand-edited file holding null pins nothing and can be written again.
-	if err := os.WriteFile(filepath.Join(s.dir, pinsName), []byte("null"), 0o600); err != nil {
+	if err := os.WriteFile(filepath.Join(s.dir, pinsName), []byte(`{"p":null}`), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.SetPagePinned("p", "a", true); err != nil {
+	if err := s.SetPagePinned("p", "a", true, Place{}); err != nil {
 		t.Fatal(err)
 	}
 	// Removing the plugin forgets its pins.
@@ -52,7 +51,7 @@ func TestSetPagePinned(t *testing.T) {
 	}
 }
 
-func mustPins(t *testing.T, s *Store) map[string][]string {
+func mustPins(t *testing.T, s *Store) PinnedPages {
 	t.Helper()
 	m, err := s.pins()
 	if err != nil {
@@ -76,7 +75,7 @@ func TestPinsUnreadable(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(s.dir, "p"), 0o700); err != nil {
 		t.Fatal(err)
 	}
-	if err := s.SetPagePinned("p", "a", true); err == nil {
+	if err := s.SetPagePinned("p", "a", true, Place{}); err == nil {
 		t.Error("pinned over a file that could not be read")
 	}
 	if err := s.Remove("p", RemoveDelete); err == nil {

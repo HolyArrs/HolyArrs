@@ -132,7 +132,8 @@ export function buildNav(input: NavInput): NavSection[] {
 /**
  * Puts the pinned plugin pages among the app's own rows. A built-in section or
  * row weighs its place in the list above (from 0) and goes first at the same
- * weight. A page with no suggestion goes under "Plugin pages" at the end.
+ * weight. A page with no suggestion goes under "Plugin pages" at the end. The
+ * owner's own spot for a page counts over the suggestion.
  */
 function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginPageEntry[]): NavSection[] {
 	type Row = { item: NavItem; weight: number; rank: number };
@@ -140,6 +141,15 @@ function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginP
 	const out = own.map((s, i) => ({ section: s, weight: i, rank: 0, rows: s.items.map((item, w): Row => ({ item, weight: w, rank: 0 })).filter((r) => ok(r.item)) }));
 	const pinned = pages.filter((p) => p.pinned).sort((a, b) => a.plugin.localeCompare(b.plugin) || a.id.localeCompare(b.id));
 	for (const p of pinned) {
+		const placed = p.place && out.find((s) => s.section.id === p.place?.section);
+		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
+		const item: NavItem = { href, label: p.title, icon: 'plug', need: null };
+		if (placed) {
+			// After a row that is gone (its part is off), the page goes last in the section.
+			const at = p.place?.after ? own.find((s) => s.id === placed.section.id)?.items.findIndex((i) => i.href === p.place?.after) : undefined;
+			placed.rows.push({ item, weight: at === undefined ? -1 : at < 0 ? 1001 : at, rank: 1 });
+			continue;
+		}
 		const want = p.sidebar;
 		let to = out.find((s) => s.section.id === (want?.heading && !own.some((o) => o.id === want.section) ? `plugin-${want.section}` : (want?.section ?? 'plugin-')));
 		if (!to) {
@@ -151,8 +161,7 @@ function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginP
 		}
 		// Plugins may share a section of their own: the lowest weight any of them gives counts.
 		if (to.rank) to.weight = Math.min(to.weight, want?.section_weight ?? 1001);
-		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
-		to.rows.push({ item: { href, label: p.title, icon: 'plug', need: null }, weight: want?.weight ?? 1001, rank: 1 });
+		to.rows.push({ item, weight: want?.weight ?? 1001, rank: 1 });
 	}
 	const order = (a: { weight: number; rank: number }, b: { weight: number; rank: number }) => a.weight - b.weight || a.rank - b.rank;
 	return out.sort(order).map((s) => ({ ...s.section, items: s.rows.sort(order).map((r) => r.item) }));
