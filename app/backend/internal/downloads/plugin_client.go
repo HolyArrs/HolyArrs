@@ -1,8 +1,10 @@
 package downloads
 
 import (
+	"context"
 	"regexp"
 	"strings"
+	"unicode"
 )
 
 var pluginIDRe = regexp.MustCompile(`^[a-z0-9][a-z0-9-]{0,62}$`)
@@ -19,4 +21,27 @@ func PluginAdapter(adapter string) bool {
 func PluginID(raw string) (string, bool) {
 	id, ok := strings.CutPrefix(raw, "plugin://")
 	return id, ok && pluginIDRe.MatchString(id)
+}
+
+// pluginKey says s can be a plugin client's key for one item: any short text
+// without control characters (slskd uses UUIDs).
+func pluginKey(s string) bool {
+	return s != "" && len(s) <= 500 && strings.IndexFunc(s, unicode.IsControl) < 0
+}
+
+// pluginBulk is a selection on a plugin torrent client, which has no bulk
+// calls: a remove goes one item at a time, anything else is not offered.
+type pluginBulk struct{ Engine }
+
+func (pluginBulk) Bulk(context.Context, string, []string) error { return ErrNotSupported }
+
+// RemoveMany asks for every item, and reports the first refusal.
+func (p pluginBulk) RemoveMany(ctx context.Context, ids []string, deleteFiles bool) error {
+	var first error
+	for _, id := range ids {
+		if err := p.Remove(ctx, id, deleteFiles); err != nil && first == nil {
+			first = err
+		}
+	}
+	return first
 }

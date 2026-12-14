@@ -239,12 +239,17 @@ func (m *Manager) ControlItem(ctx context.Context, downloaderID int64, hash stri
 	}
 	var h string
 	var err error
-	switch dr.Protocol {
-	case "torrent":
+	switch {
+	case PluginAdapter(dr.Adapter):
+		// A plugin's key goes back to it exactly as it wrote it.
+		if h = hash; !pluginKey(h) {
+			return ErrNotFound
+		}
+	case dr.Protocol == "torrent":
 		if h, err = qbitHash(hash); err != nil {
 			return ErrNotFound
 		}
-	case "usenet":
+	case dr.Protocol == "usenet":
 		// A Usenet job id goes out exactly as the client wrote it.
 		if h, err = UsenetID(hash); err != nil {
 			return ErrNotFound

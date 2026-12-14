@@ -273,15 +273,26 @@ var bulkVerbs = map[string]string{
 	BulkForce: "force-started", BulkUnforce: "stopped force-starting",
 }
 
-// bulkHashesOK checks a selection: 1 to 1000 info hashes, none of them
-// another app's item on a Downloader that shows only its own.
+// pluginDownloader says a plugin serves this Downloader.
+func (a *Web) pluginDownloader(ctx context.Context, id int64) bool {
+	var d domain.Downloader
+	return database.Get(ctx, a.Store.Read(), "downloaders", id, &d) == nil && PluginAdapter(d.Adapter)
+}
+
+// bulkHashesOK checks a selection: 1 to 1000 info hashes (a plugin client's
+// own keys), none of them another app's item on a Downloader that shows only
+// its own.
 func (a *Web) bulkHashesOK(w http.ResponseWriter, r *http.Request, downloaderID int64, hashes []string) bool {
 	if len(hashes) == 0 || len(hashes) > 1000 {
 		webserver.Fail(w, http.StatusBadRequest, "hashes needs 1 to 1000 info hashes")
 		return false
 	}
+	plugin := a.pluginDownloader(r.Context(), downloaderID)
 	for _, h := range hashes {
-		if !validHash(strings.ToLower(h)) {
+		if plugin && pluginKey(h) {
+			continue
+		}
+		if plugin || !validHash(strings.ToLower(h)) {
 			webserver.Fail(w, http.StatusBadRequest, "hashes are 40-character info hashes")
 			return false
 		}
@@ -339,7 +350,10 @@ func (a *Web) onBulk(r *http.Request, id int64, call func(t TorrentBulk) error) 
 	return a.Manager().ControlTorrentClient(r.Context(), id, true, func(e Engine) error {
 		t, ok := e.(TorrentBulk)
 		if !ok {
-			return ErrNotSupported
+			if !a.pluginDownloader(r.Context(), id) {
+				return ErrNotSupported
+			}
+			t = pluginBulk{e}
 		}
 		return call(t)
 	})
