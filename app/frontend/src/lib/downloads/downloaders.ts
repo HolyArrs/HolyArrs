@@ -107,6 +107,8 @@ export interface DownloaderSettings {
 	/** Add the movie or show of a matched outside item to the Library, without a search. Off by default. */
 	downloads_auto_add?: boolean;
 	downloads_auto_import?: boolean;
+	/** A torrent of several episodes fetches them in order and each imports as its own file finishes. On by default. */
+	pack_episodes?: boolean;
 	/** Show Usenet jobs in other apps' categories on Downloads, read-only; never matched. On by default. */
 	downloads_sab_outside?: boolean;
 	/** Dead torrent rule, 0 for off: stuck finding files for N minutes (5 to 1440). */

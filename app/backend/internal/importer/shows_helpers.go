@@ -157,6 +157,19 @@ func markLied(slots map[int64]*showSlot, ids []int64, why string) {
 	}
 }
 
+// hardlinkedSlots is the set of Slots a plan step places a file on.
+func hardlinkedSlots(plan []mediafiles.PlanStep) map[int64]bool {
+	filled := map[int64]bool{}
+	for _, st := range plan {
+		if st.Method == "hardlink" {
+			for _, id := range st.TargetSlotIDs {
+				filled[id] = true
+			}
+		}
+	}
+	return filled
+}
+
 // readShowSlots reads the Slots a download fills, with the Version and
 // show they belong to; they must all be of one show and one Version.
 func readShowSlots(ctx context.Context, db *sql.DB, d domain.Download) (map[int64]*showSlot, mediafiles.Version, mediafiles.Title, error) {

@@ -603,6 +603,10 @@
 			<input id="auto-import" type="checkbox" bind:checked={settings.downloads_auto_import} />
 			<span><b>{t('settings.downloaders.autoImport')}</b><br /><span class="hint">{t('settings.downloaders.autoImportHint')}</span></span>
 		</label>
+		<label class="checkline">
+			<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
+			<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
+		</label>
 		<SettingGroup label={t('settings.downloaders.whenRemove')} id="remove-defaults">
 			<Field id="st-rm-client" label={t('downloads.rm.inClient')}>
 				<select id="st-rm-client" class="input" bind:value={settings.remove_in_client}>

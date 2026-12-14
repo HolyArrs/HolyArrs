@@ -649,6 +649,10 @@ type Importer struct {
 	// Check asks the plugins that check finished downloads before an
 	// import places anything; nil asks none.
 	Check func(ctx context.Context, ask CheckAsk) CheckAnswer
+	// CheckOn says whether a plugin would look at a download now: one that
+	// checks imports is running, or one that holds downloads when it cannot
+	// answer is set up. Nil, with Check set, counts as yes.
+	CheckOn func() bool
 	// OnReplaced runs once an upgrade replaced a Library file: root is its
 	// Library folder and rel its path there before, so the torrent that gave
 	// it can move to its category for replaced torrents.

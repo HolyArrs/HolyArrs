@@ -280,6 +280,7 @@ These settings sit under **When downloads go wrong** on **Settings > Downloaders
 | When a download fails and nothing else passes | Ask me | You want HolyArrs to keep looking on its own (**Keep waiting**). Only when no copy is in place |
 | Add matched titles to your Library | off | You want a sure match already in a Downloader added without searching |
 | Automatically import matched external downloads | off | You add torrents in your client yourself, in a HolyArrs category, and want them imported once finished. They need a title match, fill only copies you do not have, and stay in the client. Hands-off mode and Look only folders are respected |
+| Import a pack's episodes as each one finishes | on | A torrent of several episodes in qBittorrent fetches the lowest episodes first and each joins the Library when its file is complete. Off waits for the whole torrent. See [Show downloads](../shows/downloads.md) |
 | When you remove a download: **Delete its files** | on | You want the files kept |
 | When you remove a download: **Turn down its Release** | off | You never want that Release picked again for the title |
 | When you remove a download: **Search again** | on | Off if you pick the next Release yourself. Needs **Turn down its Release** |
