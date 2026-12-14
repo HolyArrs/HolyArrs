@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"log/slog"
 	"net/url"
 	"os"
 	"path/filepath"
@@ -57,13 +58,15 @@ type Approval struct {
 }
 
 // FolderGrant is one approved folder: its real path and the device and
-// inode it had, checked again at every start.
+// inode it had, checked again at every start, and what was mounted there
+// for a folder whose inode may change (see mountOf).
 type FolderGrant struct {
 	Path       string    `json:"path"`
 	Mode       string    `json:"mode"`
 	Dev        uint64    `json:"dev"`
 	Ino        uint64    `json:"ino"`
 	ApprovedAt time.Time `json:"approved_at"`
+	Mount      string    `json:"mount,omitempty"`
 }
 
 // approvalFor is a's approval, or for installs from before 1.2.1 (none
@@ -423,7 +426,7 @@ func openGrants(fs []GrantedFolder, a Approval) ([]GrantedFolder, error) {
 	}
 	for _, f := range fs {
 		g := a.Grants[f.Name]
-		file, err := openFolder(f.Path, g.Dev, g.Ino)
+		file, err := openFolder(f.Path, g.Dev, g.Ino, g.Mount)
 		if err != nil {
 			closeAll()
 			return nil, fmt.Errorf("%w (%s: %v)", ErrFolderMoved, f.Name, err)
@@ -432,6 +435,62 @@ func openGrants(fs []GrantedFolder, a Approval) ([]GrantedFolder, error) {
 		out = append(out, f)
 	}
 	return out, nil
+}
+
+// writableFolders lists the folders any installed plugin may write to.
+func (e *Engine) writableFolders() ([]string, error) {
+	st, err := e.store.Load()
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for _, p := range st.Plugins {
+		if p.Approval == nil {
+			continue
+		}
+		for _, g := range p.Approval.Grants {
+			if g.Mode == FolderReadWrite {
+				out = append(out, g.Path)
+			}
+		}
+	}
+	return out, nil
+}
+
+// forgetMounts drops, before any plugin starts, the recorded mount of every
+// folder a plugin could swap. It stays dropped when that plugin is removed:
+// the swap may already have happened.
+func (e *Engine) forgetMounts() error {
+	writers, err := e.writableFolders()
+	if err != nil {
+		return err
+	}
+	return e.store.EditMounts(func(_, _ string, g FolderGrant) string {
+		if g.Mount != "" && othersWrite(g.Path, writers) {
+			return ""
+		}
+		return g.Mount
+	})
+}
+
+// recordMounts notes what is mounted at the folders just opened for id, while
+// the device and inode still say they are the chosen ones.
+func (e *Engine) recordMounts(id string, fs []GrantedFolder) error {
+	writers, err := e.writableFolders()
+	if err != nil {
+		return err
+	}
+	return e.store.EditMounts(func(plugin, name string, g FolderGrant) string {
+		for _, f := range fs {
+			if plugin != id || name != f.Name || g.Mount != "" || othersWrite(g.Path, writers) {
+				continue
+			}
+			if dev, ino, err := folderID(g.Path); err == nil && dev == g.Dev && ino == g.Ino {
+				return mountOf(f.File, g.Path)
+			}
+		}
+		return g.Mount
+	})
 }
 
 // proxy is the engine's proxy, made on first use.
@@ -460,6 +519,9 @@ func selfAddr(env []string) string {
 // startAccess checks the approval and opens what one start of id gets: its
 // proxy registration and its folders. Called with e.mu held.
 func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
+	if err := e.forgetMounts(); err != nil {
+		return StartAccess{}, err
+	}
 	p, err := e.installed(id)
 	if err != nil {
 		return StartAccess{}, err
@@ -482,9 +544,13 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 	}
 	folders, err := openGrants(grantsFor(m, a), a)
 	if err != nil {
+		slog.Warn("plugins: not started", "plugin", id, "err", err)
 		return StartAccess{}, err
 	}
 	acc.Folders = folders
+	if err := e.recordMounts(id, folders); err != nil {
+		slog.Warn("plugins: folder mounts not saved", "plugin", id, "err", err)
+	}
 	acc.Events = eventsFor(m, a)
 	acc.Env = append(acc.Env, folderEnv(folders)...)
 	var hosts []string

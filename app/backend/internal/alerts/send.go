@@ -109,7 +109,7 @@ type Message struct {
 	// Report is the problem report it is about, when there is one.
 	Report *Report
 	// Poster is the public https address of the title's picture (a movie
-	// or show poster, an album cover), shown by Discord and Telegram; ""
+	// or show poster, an album cover), shown by Discord, Telegram and ntfy; ""
 	// has none.
 	Poster string
 	// TitleID is the Library title a message without a Library Event is
@@ -119,7 +119,7 @@ type Message struct {
 	// picture.
 	ArtistMBID, AlbumMBID string
 	// About is the title's description and AskedBy who asked for it; both
-	// are added to Telegram messages.
+	// are added to Telegram and ntfy messages.
 	About   string
 	AskedBy []string
 	// titleKind, titleTMDB and titleIMDb are read from TitleID for link
@@ -654,6 +654,18 @@ func cutRunes(s string, n int) string {
 	}
 	r := []rune(s)
 	return strings.TrimRight(string(r[:n-1]), " \n") + "…"
+}
+
+// cutBytes is cutRunes for a limit in bytes; it never splits a letter.
+func cutBytes(s string, n int) string {
+	if len(s) <= n {
+		return s
+	}
+	n -= len("…")
+	for n > 0 && !utf8.RuneStart(s[n]) {
+		n--
+	}
+	return strings.TrimRight(s[:n], " \n") + "…"
 }
 
 // subjectHeader writes a Subject value: no line breaks, at most subjectMax
