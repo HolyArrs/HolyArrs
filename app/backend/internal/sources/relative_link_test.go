@@ -5,6 +5,7 @@ import (
 	"net"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -18,13 +19,15 @@ func TestRelativeReleaseLinkComesFromTheSource(t *testing.T) {
 		{"?id=3", "HOST/sub/api?id=3"},
 		{"//other.example/f.nzb", "http://other.example/f.nzb"},
 		{"https://other.example/a b?x=%2F", "https://other.example/a b?x=%2F"},
+		{" https://other.example/spaced ", "https://other.example/spaced"},
 		{"magnet:?xt=urn:btih:abc", "magnet:?xt=urn:btih:abc"},
 	}
 	feed := `<rss><channel>`
 	for _, c := range cases {
 		feed += `<item><title>t</title><enclosure url="` + c.sent + `" type="application/x-nzb"/></item>`
 	}
-	feed += `<item><title>t</title><link>/from-link</link></item></channel></rss>`
+	feed += `<item><title>t</title><enclosure url=" "/><link>/from-link</link></item>` +
+		`<item><title>no link at all</title><enclosure url=" "/><link> </link></item></channel></rss>`
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Query().Get("t") == "caps" {
 			_, _ = w.Write([]byte(`<caps><searching><search available="yes" supportedParams="q"/></searching></caps>`))
@@ -58,6 +61,43 @@ func TestRelativeReleaseLinkComesFromTheSource(t *testing.T) {
 		if format == "newznab" {
 			got, err = c.Search(context.Background(), Query{Title: "t"})
 			check(format+" search", got, err)
+		}
+	}
+}
+
+// A plugin's Source may do the same; the link stays on that plugin, the only way its file is fetched.
+func TestRelativeReleaseLinkStaysOnThePlugin(t *testing.T) {
+	c := New(Config{URL: "plugin://books", Format: "newznab"})
+	got, err := c.items([]byte(`<rss><channel><item><title>t</title><link>/get?id=1</link></item></channel></rss>`))
+	if err != nil || len(got) != 1 || got[0].Link != "plugin://books/get?id=1" {
+		t.Fatalf("%+v, %v", got, err)
+	}
+}
+
+// A key in the Source's path comes along with the address, and is hidden before the link is stored.
+func TestRelativeReleaseLinkHidesAPathKey(t *testing.T) {
+	c := New(Config{URL: "http://h/k9k9k9/api", Format: "newznab", PathKeys: []string{"k9k9k9"}})
+	got, err := c.items([]byte(`<rss><channel><item><title>t</title><link>nzb?id=1</link></item></channel></rss>`))
+	if err != nil || len(got) != 1 || got[0].Link != "http://h/k9k9k9/nzb?id=1" {
+		t.Fatalf("%+v, %v", got, err)
+	}
+	if kept := cleanLink(got[0].Link, []string{"k9k9k9"}); strings.Contains(kept, "k9k9k9") {
+		t.Fatalf("stored %q", kept)
+	}
+}
+
+// A short link stored by an older version is completed when it is grabbed; a built-in site's is its own business.
+func TestFullLink(t *testing.T) {
+	for _, c := range []struct{ source, format, link, want string }{
+		{"http://h:6767/api/newznab", "newznab", "/api/newznab/nzb?u=1", "http://h:6767/api/newznab/nzb?u=1"},
+		{"http://h:9696/5/", "torznab", "dl?id=1", "http://h:9696/5/dl?id=1"},
+		{"http://h", "newznab", "https://other/f.nzb", "https://other/f.nzb"},
+		{"http://h", "site", "/torrent/1", "/torrent/1"},
+		{"http://h", "newznab", "", ""},
+		{"http://h", "newznab", "/a%zz", "/a%zz"},
+	} {
+		if got := fullLink(c.source, c.format, c.link); got != c.want {
+			t.Errorf("%s + %q = %q, want %q", c.source, c.link, got, c.want)
 		}
 	}
 }

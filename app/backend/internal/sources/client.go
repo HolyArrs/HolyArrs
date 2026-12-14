@@ -681,26 +681,32 @@ func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Value
 }
 
 // items reads a result answer. A link that names no server, as RundfunkArr's
-// does, is read from the Source's own address, without the key.
+// does, is read from the Source's own address, without the key in its query.
 func (c *Client) items(body []byte) ([]Item, error) {
 	items, err := parseItems(body, c.cfg.Protocol)
 	if err != nil {
 		return nil, err
 	}
-	raw := c.cfg.URL
-	if c.cfg.Format != "rss" {
-		raw = feedAddress(raw)
-	}
-	base, err := url.Parse(raw)
-	if err != nil || base.Scheme != "http" && base.Scheme != "https" {
-		return items, nil
-	}
 	for n := range items {
-		if ref, err := url.Parse(strings.TrimSpace(items[n].Link)); err == nil && ref.Scheme == "" {
-			items[n].Link = base.ResolveReference(ref).String()
-		}
+		items[n].Link = fullLink(c.cfg.URL, c.cfg.Format, items[n].Link)
 	}
 	return items, nil
+}
+
+// fullLink completes a link that names no server from its Source's address.
+func fullLink(source, format, link string) string {
+	ref, err := url.Parse(link)
+	if err != nil || ref.Scheme != "" || link == "" || format == "site" {
+		return link
+	}
+	if format != "rss" {
+		source = feedAddress(source)
+	}
+	base, err := url.Parse(source)
+	if err != nil || base.Host == "" {
+		return link
+	}
+	return base.ResolveReference(ref).String()
 }
 
 // withSubCategories adds to each parent category asked (2000, 5000: a whole
