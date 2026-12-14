@@ -40769,6 +40769,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "description": "Shows: only the Files of one episode.",
+            "in": "query",
+            "name": "item_id",
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -40799,6 +40807,16 @@
               }
             },
             "description": "Wishes and files."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "item_id is not the id of an episode."
           },
           "404": {
             "content": {
