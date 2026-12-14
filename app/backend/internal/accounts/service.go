@@ -147,7 +147,7 @@ type Auth struct {
 	inviteJoins inviteJoinLimit
 	// plexJoins serialises invite joins that may share Plex libraries.
 	plexJoins sync.Mutex
-	envReset    bool // HOLYARRS_RESET_OWNER made a code at start-up
+	envReset  bool // HOLYARRS_RESET_OWNER made a code at start-up
 }
 
 // Options tunes Auth.
@@ -186,6 +186,18 @@ type failure struct {
 	last time.Time
 }
 
+// sameHostRedirect stops Go's http.Client from copying X-Plex-Token across
+// redirects to a different host or a different scheme.
+func sameHostRedirect(req *http.Request, via []*http.Request) error {
+	if len(via) >= 10 {
+		return errors.New("stopped after 10 redirects")
+	}
+	if len(via) > 0 && (!strings.EqualFold(req.URL.Host, via[0].URL.Host) || !strings.EqualFold(req.URL.Scheme, via[0].URL.Scheme)) {
+		return http.ErrUseLastResponse
+	}
+	return nil
+}
+
 // New makes Auth and loads its settings.
 func New(s *database.Store, opt Options) *Auth {
 	a := &Auth{s: s, now: opt.Now, hash: normalHash, fails: map[string]*failure{}, hosts: map[string]bool{"localhost": true},
@@ -199,6 +211,11 @@ func New(s *database.Store, opt Options) *Auth {
 	if a.http == nil {
 		a.http = &http.Client{Timeout: 15 * time.Second}
 	}
+	plex := *a.http
+	if plex.CheckRedirect == nil {
+		plex.CheckRedirect = sameHostRedirect
+	}
+	a.http = &plex
 	server := *a.http
 	server.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	a.server = &server
