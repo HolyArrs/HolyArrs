@@ -4,10 +4,12 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -59,8 +61,26 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.calendarArt(r, out)
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
-		"my_follows": mine, "people": people})
+	personal, err := h.personalView(r)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	answer := map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
+		"my_follows": mine, "people": people}
+	if personal {
+		answer["personal"] = true
+	}
+	webserver.WriteJSON(w, http.StatusOK, answer)
+}
+
+// personalView reports whether the signed-in person sees only their own titles.
+func (h *Handlers) personalView(r *http.Request) (bool, error) {
+	who, ok := webserver.From(r.Context())
+	if !ok {
+		return false, nil
+	}
+	return accounts.PersonalView(r.Context(), h.Store.Read(), who.UserID)
 }
 
 // calendarDates is what the signed-in person may see in [from, to): the
@@ -103,6 +123,13 @@ func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles str
 	}
 	if titles == library.CalendarAll || titles == library.CalendarShows {
 		out = append(out, h.waitingEpisodes(r.Context(), from, to, h.KidMax(r))...)
+	}
+	personal, err := h.personalView(r)
+	if err != nil {
+		return nil, 0, 0, err
+	}
+	if personal {
+		out = slices.DeleteFunc(out, func(e calendarRow) bool { return !e.Following })
 	}
 	ids := make([]int64, 0, len(out))
 	for _, e := range out {

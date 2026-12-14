@@ -121,7 +121,7 @@ func setPasswordHash(ctx context.Context, q conn, hash, now string, id int64) er
 // listUserViews lists everyone with how they sign in, owner first.
 func listUserViews(ctx context.Context, q conn) ([]UserView, error) {
 	rows, err := q.QueryContext(ctx, `SELECT u.id, u.name, u.role, u.state, u.perms, u.totp_secret_id IS NOT NULL,
-		u.password_hash != '', u.created_at, (SELECT max(last_seen_at) FROM sessions WHERE user_id = u.id), u.max_rating, u.rating_country, u.hidden_parts,
+		u.password_hash != '', u.created_at, (SELECT max(last_seen_at) FROM sessions WHERE user_id = u.id), u.max_rating, u.rating_country, u.hidden_parts, u.personal_view,
 		CASE WHEN u.state = 'disabled' AND u.off_reason IN ('jellyfin', 'emby', 'silo') THEN u.off_reason ELSE '' END,
 		(SELECT etag FROM user_avatars WHERE user_id = u.id)
 		FROM users u WHERE u.removed_at = '' ORDER BY CASE u.role WHEN 'owner' THEN 0 WHEN 'admin' THEN 1 ELSE 2 END, u.name`)
@@ -134,7 +134,7 @@ func listUserViews(ctx context.Context, q conn) ([]UserView, error) {
 		var u UserView
 		var perms string
 		var seen, tag sql.NullString
-		if err := rows.Scan(&u.ID, &u.Name, &u.Role, &u.State, &perms, &u.TwoFactor, &u.Password, &u.CreatedAt, &seen, &u.MaxRating, &u.RatingCountry, hiddenParts{&u.HiddenParts}, &u.OffReason, &tag); err != nil {
+		if err := rows.Scan(&u.ID, &u.Name, &u.Role, &u.State, &perms, &u.TwoFactor, &u.Password, &u.CreatedAt, &seen, &u.MaxRating, &u.RatingCountry, hiddenParts{&u.HiddenParts}, &u.PersonalView, &u.OffReason, &tag); err != nil {
 			return nil, err
 		}
 		u.Perms = webserver.Caller{Role: u.Role, Perms: parsePerms(perms)}.Effective()
@@ -275,4 +275,18 @@ func setMemberPerms(ctx context.Context, q conn, id int64, perms, now, by string
 func setUserHidden(ctx context.Context, q conn, hidden string, id int64) error {
 	_, err := q.ExecContext(ctx, "UPDATE users SET hidden_parts = ? WHERE id = ?", hidden, id)
 	return err
+}
+
+// setUserPersonalView saves whether person id sees only their own titles.
+func setUserPersonalView(ctx context.Context, q conn, on bool, id int64) error {
+	_, err := q.ExecContext(ctx, "UPDATE users SET personal_view = ? WHERE id = ?", on, id)
+	return err
+}
+
+// PersonalView reports whether person id sees only the titles they follow on
+// the Calendar and Coming this week. Owners and admins keep the full view.
+func PersonalView(ctx context.Context, db *sql.DB, id int64) (bool, error) {
+	var on bool
+	err := db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM users WHERE id = ? AND role = 'member' AND personal_view = 1)", id).Scan(&on)
+	return on, err
 }

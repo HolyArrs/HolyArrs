@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"net/http"
+	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -143,11 +145,23 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	)
 	now := time.Now()
 	me := h.UserID(r)
+	// With the personal view on, Coming this week is only what they follow.
+	soonWhere, soonArgs := where, args
+	personal, err := h.personalView(r)
+	if err != nil {
+		webserver.Internal(w, "discover", err)
+		return
+	}
+	if personal {
+		soonWhere += " AND t.id IN (SELECT title_id FROM follows WHERE user_id = ?)"
+		soonArgs = append(slices.Clone(args), me)
+	}
 	kinds := h.homeKinds()
 	tag := webserver.TagFor(
 		"home",
 		h.Store.MainTag(),
 		fmt.Sprintf("%t:%d:%t:%t:%t:%t:%s:%s", signed, me, v.Owner, v.Approver, v.Kid, !signed || who.Has(webserver.PermSettings), h.KidMax(r).Max, strings.Join(who.HiddenParts, ",")),
+		strconv.FormatBool(personal),
 		strings.Join(kinds, ","),
 		metadata.TextLanguage(r),
 		fmt.Sprintf("%d", now.UTC().Truncate(time.Minute).Unix()),
@@ -176,7 +190,7 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	run(func() (err error) { seasons, err = homeNewSeasons(ctx, db, where, args, now); return })
 	if !v.Kid {
 		run(func() (err error) { following, err = homeFollows(ctx, db, where, args, me); return })
-		run(func() (err error) { soon, err = homeComingSoon(ctx, db, where, args, now); return })
+		run(func() (err error) { soon, err = homeComingSoon(ctx, db, soonWhere, soonArgs, now); return })
 	}
 	run(func() (err error) { progress, err = homeAskProgress(ctx, db, me); return })
 	if v.Owner {

@@ -51,6 +51,7 @@
 	// One menu ties the calendar to Follow: what you follow (asking for a title follows it), what anyone on this server follows, or every date in the Library. Picked once the first dates say how many titles you follow and how many people use the server.
 	let follows = $state<Follows>(readFollows() ?? 'mine');
 	let followsSet = false;
+	let personal = $state(false); // the personal view (set per person in Settings): only what they follow
 	let myFollows = $state(0);
 	let people = $state(1);
 	// Each movie's dates and copies.
@@ -128,7 +129,7 @@
 		kept: { label: t('discover.titleLibrary.keptUpToDate'), text: t('discover.calendar.keptText') }
 	});
 	// Everyone's follows only means something with more than one person on the server.
-	const followsChoices = $derived<Follows[]>(people > 1 ? ['mine', 'everyone', 'library', 'kept'] : ['mine', 'library', 'kept']);
+	const followsChoices = $derived<Follows[]>(personal ? ['mine'] : people > 1 ? ['mine', 'everyone', 'library', 'kept'] : ['mine', 'library', 'kept']);
 	const followsIcon = $derived(follows === 'kept' ? 'check' : follows === 'library' ? 'bell' : 'bellOn');
 	// How many dates each choice shows in the days loaded (for the type picked).
 	const followsCount = $derived({
@@ -216,11 +217,11 @@
 			entries = parts.flatMap((c) => c.dates ?? []).filter((e) => !seen.has(entryKey(e)) && !!seen.add(entryKey(e)));
 			if (parts[0]) {
 				myFollows = parts[0].my_follows ?? 0;
-				people = parts[0].people ?? 1;
+				people = parts[0].people ?? 1; personal = !!parts[0].personal;
 				if (!followsSet) {
-					followsSet = true;
-					follows = startFollows(readFollows(), myFollows, people);
+					followsSet = true; follows = startFollows(readFollows(), myFollows, people);
 				}
+				if (personal) follows = 'mine';
 			}
 			libraryEmpty = t.length === 0;
 			error = '';
@@ -557,7 +558,7 @@
 					{#if filteredOut}
 						<!-- The filters hide every date in these weeks: say so, and offer them all. -->
 						<div class="filtered-out" data-testid="cal-filtered-out">
-							<EmptyState compact icon="calendar" title={follows === 'mine' ? t('discover.calendar.nothingYouFollow') : follows === 'kept' ? t('discover.calendar.nothingKept') : t('discover.calendar.nothingAnyoneFollows')} text={end < latest || fetching ? t('discover.calendar.lookingFurther') : soonCount === 1 ? t('discover.calendar.soonOne') : soonCount ? t('discover.calendar.soonOther', { n: soonCount }) : t('discover.calendar.soonNone')} action={{ label: t('discover.calendar.showWholeLibrary'), onclick: clearFilters }} />
+							<EmptyState compact icon="calendar" title={follows === 'mine' ? t('discover.calendar.nothingYouFollow') : follows === 'kept' ? t('discover.calendar.nothingKept') : t('discover.calendar.nothingAnyoneFollows')} text={end < latest || fetching ? t('discover.calendar.lookingFurther') : soonCount === 1 ? t('discover.calendar.soonOne') : soonCount ? t('discover.calendar.soonOther', { n: soonCount }) : t('discover.calendar.soonNone')} action={personal ? undefined : { label: t('discover.calendar.showWholeLibrary'), onclick: clearFilters }} />
 						</div>
 										{:else if view === 'cards'}
 						<ComingSoon entries={shown} today={todayKey} onlater={scroller.more} mode={follows} {look} onfollow={flipFollow} />
