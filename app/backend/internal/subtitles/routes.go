@@ -3,6 +3,7 @@ package subtitles
 import (
 	"cmp"
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -124,6 +125,13 @@ type FileView struct {
 	Subtitles    []Subtitle `json:"subtitles"`
 }
 
+const titleSubtitleFilesSQL = `SELECT f.id, f.relative_path, f.version_id, s.item_id, COALESCE(ve.label, '')
+FROM files f
+JOIN slots s ON s.id = json_extract(f.slot_ids, '$[0]')
+LEFT JOIN versions ve ON ve.id = f.version_id
+WHERE f.id IN (SELECT value FROM json_each(?))
+ORDER BY f.id`
+
 func (a *Handlers) titleSubtitles(w http.ResponseWriter, r *http.Request) {
 	t, ok := a.titleID(w, r)
 	if !ok {
@@ -141,15 +149,48 @@ func (a *Handlers) titleSubtitles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	files := []FileView{}
-	for _, id := range ids {
-		v := FileView{FileID: id}
-		if err := db.QueryRowContext(ctx, `SELECT f.relative_path, f.version_id, s.item_id, COALESCE(ve.label, '') FROM files f JOIN slots s ON s.id = json_extract(f.slot_ids, '$[0]') LEFT JOIN versions ve ON ve.id = f.version_id WHERE f.id = ?`,
-			id).Scan(&v.RelativePath, &v.VersionID, &v.ItemID, &v.VersionLabel); err != nil {
-			continue
+	if len(ids) == 0 {
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"wishes": wishes, "files": files})
+		return
+	}
+	rawIDs, err := json.Marshal(ids)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	rows, err := db.QueryContext(ctx, titleSubtitleFilesSQL, string(rawIDs))
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	defer rows.Close()
+	matchedIDs := make([]int64, 0, len(ids))
+	for rows.Next() {
+		var v FileView
+		if err := rows.Scan(&v.FileID, &v.RelativePath, &v.VersionID, &v.ItemID, &v.VersionLabel); err != nil {
+			webserver.Internal(w, "api", err)
+			return
 		}
-		v.Wish, _ = WishFor(ctx, db, t.ID, v.VersionID, v.ItemID)
-		v.Subtitles, _ = ListFor(ctx, db, id)
 		files = append(files, v)
+		matchedIDs = append(matchedIDs, v.FileID)
+	}
+	if err := rows.Err(); err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	subsByFile, err := ListForMany(ctx, db, matchedIDs)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	wishIdx := newWishIndex(wishes, t.Kind, ReadSettings(ctx, db))
+	for i := range files {
+		files[i].Wish = wishIdx.For(files[i].VersionID, files[i].ItemID)
+		if subs := subsByFile[files[i].FileID]; subs != nil {
+			files[i].Subtitles = subs
+		} else {
+			files[i].Subtitles = []Subtitle{}
+		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"wishes": wishes, "files": files})
 }

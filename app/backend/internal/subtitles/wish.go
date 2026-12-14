@@ -181,6 +181,61 @@ func pickWish(rows []Wish, kind string, st Settings, versionID, itemID int64) Re
 	return Resolved{Wants: nonNil(st.DefaultWants(kind)), From: FromDefault}
 }
 
+// wishIndex resolves wishes for one title's files in O(1) from preloaded rows.
+type wishIndex struct {
+	off       bool
+	kind      string
+	st        Settings
+	byItem    map[int64]*Wish
+	byVersion map[int64]*Wish
+	title     *Wish
+}
+
+func newWishIndex(rows []Wish, kind string, st Settings) wishIndex {
+	idx := wishIndex{
+		off:  (kind == "movie" && !st.SearchMovies) || (kind == "show" && !st.SearchShows),
+		kind: kind,
+		st:   st,
+	}
+	if idx.off {
+		return idx
+	}
+	for i := range rows {
+		w := &rows[i]
+		switch {
+		case w.ItemID != nil:
+			if idx.byItem == nil {
+				idx.byItem = make(map[int64]*Wish)
+			}
+			idx.byItem[*w.ItemID] = w
+		case w.VersionID != nil:
+			if idx.byVersion == nil {
+				idx.byVersion = make(map[int64]*Wish)
+			}
+			idx.byVersion[*w.VersionID] = w
+		default:
+			idx.title = w
+		}
+	}
+	return idx
+}
+
+func (idx wishIndex) For(versionID, itemID int64) Resolved {
+	if idx.off {
+		return Resolved{Wants: []Want{}, From: FromOff}
+	}
+	if w := idx.byItem[itemID]; w != nil {
+		return Resolved{Wants: nonNil(w.Languages), From: FromItem}
+	}
+	if w := idx.byVersion[versionID]; w != nil {
+		return Resolved{Wants: nonNil(w.Languages), From: FromVersion}
+	}
+	if idx.title != nil {
+		return Resolved{Wants: nonNil(idx.title.Languages), From: FromTitle}
+	}
+	return Resolved{Wants: nonNil(idx.st.DefaultWants(idx.kind)), From: FromDefault}
+}
+
 // wishResolver resolves many wishes in one pass: it reads the settings once
 // and each title's kind and wish rows once, instead of three queries per Item.
 type wishResolver struct {
