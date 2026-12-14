@@ -379,7 +379,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(row('old-thing').getByTestId('plugin-downloads')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-trending')).toHaveCount(0);
 		// One tools row: Add first, then Filter and Update 1. From 768px the search box sits in that row;
-		// on a phone the page's own box starts the row, and takes the whole line once it holds words.
+		// on a phone the page's own box starts the row, and takes the whole line while Update is there or it holds words.
 		const search = width >= 768 ? page.getByTestId('search-box') : page.locator('.ptools .dlfind');
 		const parts = width >= 768
 			? [page.getByTestId('plugins-add'), search, page.getByTestId('plugins-filter'), page.getByTestId('plugins-update-all')]
@@ -394,8 +394,19 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 			expect(Math.abs(boxes[i].height - sb.height)).toBeLessThanOrEqual(1);
 		}
 		if (width < 768) {
-			expect(Math.abs(sb.y - boxes[0].y)).toBeLessThanOrEqual(1);
-			expect(sb.x + sb.width).toBeLessThanOrEqual(boxes[0].x);
+			expect(sb.width).toBeGreaterThan(width - 80);
+			expect(sb.y + sb.height).toBeLessThanOrEqual(boxes[0].y);
+			await page.screenshot({ path: test.info().outputPath('search-update.png') });
+			// Nothing to update: four buttons share the search's row until it holds words.
+			const old = ov.plugins.map((p) => p.version);
+			for (const p of ov.plugins) if (p.installed) p.version = p.installed_version;
+			await page.reload();
+			await expect(page.getByTestId('plugin-row').first()).toBeVisible();
+			await expect(page.getByTestId('plugins-update-all')).toHaveCount(0);
+			const alone = (await search.boundingBox())!, add = (await parts[0].boundingBox())!;
+			expect(Math.abs(alone.y - add.y)).toBeLessThanOrEqual(1);
+			expect(alone.x + alone.width).toBeLessThanOrEqual(add.x);
+			await page.screenshot({ path: test.info().outputPath('search-rest.png') });
 			const field = page.getByTestId('plugins-find-input');
 			await field.fill('tail');
 			const wide = (await search.boundingBox())!;
@@ -403,6 +414,9 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 			expect(wide.y + wide.height).toBeLessThanOrEqual((await parts[0].boundingBox())!.y);
 			await page.screenshot({ path: test.info().outputPath('search-words.png') });
 			await field.fill('');
+			ov.plugins.forEach((p, i) => (p.version = old[i]));
+			await page.reload();
+			await expect(page.getByTestId('plugins-update-all')).toBeVisible();
 		}
 		await expect(page.getByTestId('plugins-view')).toHaveCount(0);
 		await pick(page, 'Trending');

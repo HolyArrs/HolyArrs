@@ -123,8 +123,6 @@
 				].filter((x) => x.list.length)
 			: [{ key: 'all', title: '', list: shown }]
 	);
-	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
-	const LINUX_SEEN = 'holyarrs-plugins-linux-seen', linuxNote = $derived(t('plugins.linuxOnly'));
 	// Every page note (list error, Linux-only, dev mode, refresh error) goes to the bell once per visit; nothing stays on the page.
 	function moreItems(sel: Plugin): MenuItem[] {
 		const s = pluginState(sel), up = hasUpdate(sel) && !sel.needs_app;
@@ -142,11 +140,11 @@
 	}
 	$effect(() => {
 		if (!ov) return;
-		if (ov.list_bad) tellOnce('list', "Couldn't read the plugin list", 'fail', t('plugins.listBad'));
-		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, n === linuxNote ? 'Plugins run only on Linux' : 'Plugins', 'info', n);
+		if (ov.list_bad) tellOnce('list', t('plugins.listBadTitle'), 'fail', t('plugins.listBad'));
+		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, t('plugins.tabPlugins'), 'info', n);
 		if (ov.dev_mode) tellOnce('dev', t('plugins.devTitle'), 'info', t('plugins.devBanner', { dir: ov.dev_dir ?? '' }));
 	});
-	$effect(() => { if (ov && error) tellOnce('err', "Couldn't refresh plugins", 'fail', error); });
+	$effect(() => { if (ov && error) tellOnce('err', t('plugins.loadFailed'), 'fail', error); });
 	const canInstall = $derived(!!ov && ov.key_set && ov.can_run);
 	const sel = $derived(all.find((p) => p.id === openId) ?? null);
 	// List look V7 groups the rows under their category.
@@ -468,7 +466,7 @@
 	<div class="settings-content" bind:clientWidth={pageWidth}>
 		{#if noLockCard}<NoLockCard {ov} reload={load} />{/if}
 		{#if noNetCard}<NoNetLockCard {ov} reload={load} />{/if}
-			<div class="ptools" class:phone role="toolbar" aria-label={t('plugins.toolsLabel')}>
+			<div class="ptools" class:phone class:five={updates.length > 0} role="toolbar" aria-label={t('plugins.toolsLabel')}>
 				<span class="pfind"><DlFind bind:term={pluginScope.term} shown={shown.length} total={all.length} searchKey="" placeholder={t('plugins.search')} testid="plugins-find" /></span>
 				{#if vw < 768}{@render addBtn()}{/if}
 				{#if vw < 768}{@render pageTools()}{/if}
@@ -555,9 +553,9 @@
 	/* On a phone the search and its buttons share one row. */
 	.ptools.phone { gap: 6px; }
 	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
-	/* The buttons leave no room for typed words: while there are any, the search takes the whole line and the buttons move under it. */
-	.ptools.phone:has(:global(.dlfind.has)) { flex-wrap: wrap; }
-	.ptools.phone :global(.dlfind.has) { flex-basis: 100%; }
+	/* The buttons leave no room for typed words, and the fifth one (Update) none for the hint: the search then takes the whole line and the buttons move under it. */
+	.ptools.phone.five, .ptools.phone:has(:global(.dlfind.has)) { flex-wrap: wrap; }
+	.ptools.phone.five :global(.dlfind), .ptools.phone :global(.dlfind.has) { flex-basis: 100%; }
 	.ptools.phone .cap { height: 52px; padding: 3px; }
 	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
 	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
