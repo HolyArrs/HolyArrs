@@ -245,7 +245,8 @@ func GrabLink(ctx context.Context, s *database.Store, sec SecretReader, rel doma
 		}
 		return "", fmt.Errorf("the Release's Source: %w", err)
 	}
-	return grabWithSource(ctx, src, sec, rel.LinkRef, hasHidden)
+	// A Release stored by an older version may still hold a link that names no server.
+	return grabWithSource(ctx, src, sec, fullLink(src.URL, src.Format, rel.LinkRef), hasHidden)
 }
 
 func toMap(v any) map[string]any {

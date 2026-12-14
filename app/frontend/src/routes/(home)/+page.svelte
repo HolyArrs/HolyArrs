@@ -374,12 +374,12 @@
 				{#if failed && !home}{:else if overview.shown === 'system'}{#if disk.sysNote}<span class="dot {attentionView.worst}" aria-hidden="true"></span>{disk.sysNote}{/if}{:else}{news}{/if}
 			</p>
 			<div class="acts">
+				{#if !(welcomeOn && owner)}<FinishSetupCard steps={attentionView.setupParts} />{/if}
 				<span class="wide-only"><Button variant="secondary" icon="search" href={to('/search')}>{t('home.search')}</Button><Button variant="secondary" icon="compass" href={to('/explore')}>{t('home.explore')}</Button></span>
 				<span class="phone-only"><IconButton icon="search" label={t('home.search')} variant="tinted" size="lg" href={to('/search')} tooltip={false} /><IconButton icon="compass" label={t('home.explore')} variant="tinted" size="lg" href={to('/explore')} tooltip={false} /></span>
 			</div>
 		</div>
 	</div>
-	{#if !(welcomeOn && owner)}<div class="finish-setup"><FinishSetupCard /></div>{/if}
 
 	{#if failed && !home && loaded}
 		<LoadError hasData={false} message={t('home.couldNotLoadHome')} onretry={retry} busy={retrying} />
@@ -507,8 +507,6 @@
 </div>
 
 <style>
-	.finish-setup:empty { display: none; }
-	.finish-setup { margin-bottom: var(--s-4); }
 	/* The same sizes as Explore: 279px wide cards at a 1536px window, 5px gaps on wide rows, one 32px rhythm between blocks. The sheet colours live here so the tiles and the Welcome card share them. */
 	.home {
 		container: home / inline-size; --title-item: max(200px, calc((100vw - 96px) / 5.16)); --poster-item: 168px; --home-gap: 32px; display: flex; flex-direction: column; gap: var(--home-gap); padding-bottom: 48px;
@@ -534,7 +532,7 @@
 	.note .dot.ok { background: var(--ok); }
 	.note .dot.wait { background: var(--wait); }
 	.note .dot.fail { background: var(--fail); }
-	.acts { margin-inline-start: auto; display: flex; }
+	.acts { margin-inline-start: auto; display: flex; gap: 8px; }
 	.wide-only { display: flex; gap: 8px; }
 	.phone-only { display: none; gap: 8px; }
 
@@ -545,9 +543,6 @@
 		transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 	}
 	a.tile { cursor: pointer; }
-	.tile.wide { grid-column: span 2; }
-	.tile.tall { grid-row: span 2; }
-	.tile.banner { grid-column: 1 / -1; }
 	.sm { margin-top: 5px; font: var(--t-footnote); color: var(--text-muted); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
 	.sm.two > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.sk { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
@@ -578,8 +573,6 @@
 
 	/* Two columns (a narrow window, a tablet, a phone): the big tiles keep their two-by-two, the tall one becomes one row, an odd last tile spans the row, and everything inside a tile takes its compact size (the rows are 132px here). */
 	@container home (max-width: 900px) {
-		.tile.tall { grid-row: span 1; }
-		.tile.fill { grid-column: span 2; }
 		.tile { padding: 12px 14px; border-radius: calc(18px * var(--radius-scale)); }
 		.pill { top: 10px; inset-inline-start: 10px; }
 		.pic .nm { font-size: 18px; }
@@ -595,12 +588,23 @@
 	@container home (max-width: 340px) {
 		.tile { padding-inline: 12px; }
 }
+	/* The smallest phones: tighter gaps and no icons in the switch keep the three round buttons on its row. */
+	@media (max-width: 374px) {
+		.top-row { column-gap: 8px; }
+		.acts, .phone-only { gap: 4px; }
+		.top-row :global(.ui-seg button svg) { display: none; }
+	}
+	/* One row: where the labelled buttons would wrap under the switch, they become round icons and the note moves below. */
+	@container home (max-width: 760px) {
+		.wide-only { display: none; }
+		.phone-only { display: flex; }
+		.note { order: 3; flex-basis: 100%; }
+		.note:empty:not(.pending) { display: none; }
+	}
 	/* Phones: Search and Explore become two round buttons beside the switch; the note goes under them and keeps its line when there is a switch, so Home and System start at the same height. */
 	@media (max-width: 767px) {
 		.home { --home-gap: 26px; --poster-item: 54vw; --title-item: calc((100cqi - var(--shelf-gap)) / 1.6 / .78); }
 		.greet { font-size: 28px; }
-		.wide-only { display: none; }
-		.phone-only { display: flex; }
 		.top-row :global(.ui-seg) { flex: 1; }
 		.top-row :global(.ui-seg button) { min-height: 44px; }
 		.note { order: 3; flex-basis: 100%; font: var(--t-subhead); min-height: 1.35em; }

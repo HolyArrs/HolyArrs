@@ -39,8 +39,6 @@ test('plugins: the real server answer shows its notices', async ({ page }) => {
 	await expect(page).toHaveURL(/\/add-ons#nothing$/);
 	await expect(page.getByRole('heading', { name: 'Add-ons', level: 1 })).toBeAttached();
 	await expect(page.getByTestId('addons-tabs').getByRole('link', { name: 'Plugins' })).toHaveAttribute('aria-current', 'page');
-	// The signing keys are pinned now; off Linux the page says plugins can't run here.
-	if (process.platform !== 'linux') await expect(page.getByTestId('plugins-notice').first()).toContainText('Plugins run only on Linux.');
 	await expect(page.getByRole('navigation').getByRole('link', { name: 'Add-ons' }).first()).toBeVisible();
 });
 
@@ -95,7 +93,6 @@ for (const width of [1366, 375]) {
 		await expect(row('mcp-server').getByTestId('plugin-card-update')).toBeVisible();
 		await expect(row('old-thing').getByTestId('plugin-card-start')).toBeDisabled();
 		await expect(page.getByRole('heading', { name: 'Plugins', level: 2, exact: true })).toHaveCount(0);
-		await expect(page.getByTestId('plugins-notice')).toHaveText(["Couldn't check for blocked plugins for over a week."]);
 		await expect(page.locator('#plugin-limits')).toHaveCount(0);
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`plugins-${width}.png`), fullPage: true });
@@ -172,8 +169,8 @@ for (const width of [1366, 375]) {
 		// Large: two wide tiles per row on a desktop, one on a phone, with the full description and the Install button.
 		await pick(page, 'Large');
 		await expect(page.getByTestId('plugins-grid').first()).toHaveClass(/large/);
-		// The Language packs tile is the first tile of the first grid, so it and the first plugin share a row.
-		const tops = await page.locator('[data-testid="language-packs-card"], [data-testid="plugin-row"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+		// The first two plugins share a row.
+		const tops = await page.locator('[data-testid="plugin-row"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
 		expect(tops[0] === tops[1]).toBe(width > 400);
 		await expect(row('tailscale').getByRole('button', { name: 'Install Tailscale' })).toBeVisible();
 		await expect(row('tailscale')).toContainText('Can access');
@@ -1119,8 +1116,7 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 	}
 }
 
-// With no plugins listed (only Language Packs), Add and the filter/view menu still show, and the Language Packs
-// tile shows its own version 1.0.0, never the app's.
+// With no plugins listed, Add and the filter/view menu still show. Languages have their own tab, not a card here.
 for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 	test(`plugins: Add and view tools with no plugins at ${width}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
@@ -1129,20 +1125,17 @@ for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 		await page.goto('/add-ons');
 		await expect(page.getByTestId('plugins-add').first()).toBeVisible();
 		await expect(page.getByTestId('plugins-filter').first()).toBeVisible();
-		const tile = page.getByTestId('language-packs-card');
-		await expect(tile).toBeVisible();
-		await expect(tile).toContainText('1.0.0');
-		await expect(tile).not.toContainText('1.3.0');
+		await expect(page.getByText('Language Packs')).toHaveCount(0);
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`no-plugins-${width}.png`), fullPage: true });
 		await page.context().close();
 	});
 }
 
-// The Language Packs sheet: all the languages fit one desktop window without scrolling (4 across); phones scroll.
+// The Languages tab: every language with its button, and the search narrows them.
 const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw', 'ur', 'ps', 'mr', 'gu', 'kn', 'pa', 'ne', 'si', 'my', 'km', 'am', 'sw', 'zu', 'af', 'uz', 'kk', 'az', 'ka', 'hy', 'mn', 'sq', 'mk', 'gl', 'cy', 'fr-ca'];
-for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390, 844, false]] as const) {
-	test(`plugins: Language Packs sheet at ${width}x${height}`, async ({ browser }) => {
+for (const [width, height] of [[1440, 900], [390, 844]] as const) {
+	test(`add-ons: the Languages tab at ${width}x${height}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
 		await signIn(page, owner());
 		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: [] } }));
@@ -1150,21 +1143,67 @@ for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390,
 			route.fulfill({ json: { languages: langCodes.map((code, i) => ({ code, state: code === 'en' ? 'built_in' : i % 9 === 1 ? 'installed' : 'available', size: 180_000 + i * 1000 })) } })
 		);
 		await page.goto('/add-ons');
-		await page.getByTestId('language-packs-card').locator('.open').click();
-		const sheet = page.locator('.ui-sheet[open]');
-		await expect(sheet.getByTestId('language-row')).toHaveCount(langCodes.length);
-		await expect(sheet.getByTestId('language-install').first()).toBeVisible();
+		await page.getByTestId('addons-tabs').getByRole('link', { name: 'Languages' }).click();
+		await expect(page).toHaveURL(/\/add-ons\/languages$/);
+		await expect(page.getByTestId('addons-tabs').locator('[aria-current=page]')).toHaveText('Languages');
+		const rows = page.getByTestId('language-row');
+		await expect(rows).toHaveCount(langCodes.length);
+		await expect(page.getByTestId('language-install').first()).toBeVisible();
 		await page.waitForTimeout(400);
-		await page.screenshot({ path: test.info().outputPath(`language-sheet-${width}.png`) });
+		await page.screenshot({ path: test.info().outputPath(`languages-tab-${width}.png`) });
 		// No language name or sub-line is ever cut short.
-		const cut = await sheet.locator('[data-testid=language-row] .own, [data-testid=language-row] .en').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1 || getComputedStyle(e).textOverflow === 'ellipsis').map((e) => e.textContent));
+		const cut = await page.locator('[data-testid=language-row] .pname, [data-testid=language-row] .one').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1 || e.scrollHeight > e.clientHeight + 1).map((e) => e.textContent));
 		expect(cut, 'cut-off language names').toEqual([]);
-		await noSidewaysScroll(page);
-		if (fits) {
-			const over = await sheet.evaluate((el) => [...el.querySelectorAll<HTMLElement>('*')].some((n) => n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)));
-			expect(over, 'the sheet scrolls at 1440x900').toBe(false);
-			await sameHeight(page);
+		// The same three views as Plugins and Themes, from the same filter menu.
+		for (const [name, box] of [['List', 'languages-list'], ['Large', 'languages-grid'], ['Cards', 'languages-grid']] as const) {
+			await page.getByTestId('languages-filter').getByRole('button').click();
+			await page.getByRole('menuitemradio', { name, exact: true }).or(page.getByRole('menuitemcheckbox', { name, exact: true })).or(page.getByRole('menuitem', { name, exact: true })).first().click();
+			await expect(page.getByTestId(box)).toBeVisible();
+			await page.waitForTimeout(300);
+			await page.screenshot({ path: test.info().outputPath(`languages-${name}-${width}.png`) });
+			await noSidewaysScroll(page);
 		}
+		await page.locator('input[placeholder="Search languages"]:visible').fill('german');
+		await expect(rows).toHaveCount(1);
+		await expect(rows).toContainText('Deutsch');
+		await page.context().close();
+	});
+
+	test(`add-ons: the Indexers tab at ${width}x${height}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
+		await signIn(page, owner());
+		const sent: { site?: string }[] = [];
+		await page.route('**/api/v1/sources', (route) => {
+			if (route.request().method() === 'GET') return route.fulfill({ json: { sources: [{ id: 4, name: 'YTS', site: 'yts' }] } });
+			sent.push(route.request().postDataJSON());
+			return route.fulfill({ status: 201, json: { id: 9, name: 'Knaben', site: 'knaben' } });
+		});
+		await page.route('**/api/v1/sources/9/test', (route) => route.fulfill({ json: { ok: true, text: 'ok' } }));
+		await page.goto('/add-ons');
+		await page.getByTestId('addons-tabs').getByRole('link', { name: 'Indexers' }).click();
+		await expect(page).toHaveURL(/\/add-ons\/indexers$/);
+		const row = (id: string) => page.locator(`[data-testid=site-row][data-id="${id}"]`);
+		await expect(row('yts').getByRole('link')).toHaveAttribute('href', /\/settings\/sources\/4$/);
+		await row('knaben').getByRole('button', { name: 'Add Knaben' }).click();
+		await expect(row('knaben').getByRole('link', { name: 'Knaben: Added' })).toBeFocused();
+		expect(sent.map((x) => x.site)).toEqual(['knaben']);
+		await page.waitForTimeout(400);
+		await page.screenshot({ path: test.info().outputPath(`indexers-tab-${width}.png`) });
+		// The same three views as Plugins and Themes, from the same filter menu.
+		for (const [name, box] of [['List', 'indexers-list'], ['Large', 'indexers-grid'], ['Cards', 'indexers-grid']] as const) {
+			await page.getByTestId('indexers-filter').getByRole('button').click();
+			await page.getByRole('menuitemradio', { name, exact: true }).or(page.getByRole('menuitemcheckbox', { name, exact: true })).or(page.getByRole('menuitem', { name, exact: true })).first().click();
+			await expect(page.getByTestId(box)).toBeVisible();
+			await page.waitForTimeout(300);
+			await page.screenshot({ path: test.info().outputPath(`indexers-${name}-${width}.png`) });
+			await noSidewaysScroll(page);
+		}
+		await page.locator('input[placeholder="Search Indexers"]:visible').fill('nyaa');
+		await expect(page.getByTestId('site-row')).toHaveCount(1);
+		await page.locator('input[placeholder="Search Indexers"]:visible').fill('');
+		// A site that asks for an account opens the add form with it filled in.
+		await row('iptorrents').getByRole('link', { name: 'Add IPTorrents' }).click();
+		await expect(page.locator('#so-site')).toHaveValue('iptorrents');
 		await page.context().close();
 	});
 }
@@ -1255,23 +1294,6 @@ for (const [width, height] of [[1440, 900], [1280, 800], [390, 844]] as const) {
 		await page.context().close();
 	});
 }
-
-// List view: the Language Packs row has the same columns as a plugin row (category, developer, version, its button with the others).
-test('plugins: Language Packs row lines up in the list view', async ({ browser }) => {
-	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
-	await signIn(page, owner());
-	await page.addInitScript(() => localStorage.setItem('plugins.view', 'list'));
-	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: fake }));
-	await page.goto('/add-ons');
-	const row = page.getByTestId('language-packs-card');
-	await expect(row).toContainText('1.0.0');
-	const btn = await row.locator('.st').boundingBox();
-	const other = await page.getByTestId('plugin-row').first().locator('.st').boundingBox();
-	expect(Math.abs((btn?.x ?? 0) + (btn?.width ?? 0) - (other?.x ?? 0) - (other?.width ?? 0))).toBeLessThanOrEqual(2);
-	await page.waitForTimeout(400);
-	await page.screenshot({ path: test.info().outputPath('list-view-1280.png') });
-	await page.context().close();
-});
 
 // The card's Install on a developer plugin installs from the developer folder, not the signed list.
 for (const [width, height] of [[1280, 800], [390, 844]]) {

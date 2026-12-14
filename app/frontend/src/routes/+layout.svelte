@@ -552,7 +552,7 @@
 		}
 	}
 
-	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && path !== '/add-ons/themes'); // Themes is a tab of Add-ons, so its top bar matches Plugins.
+	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && !/^\/add-ons\/[^/]+$/.test(path)); // Themes, Languages and Indexers are tabs of Add-ons, so their top bar matches Plugins.
 </script>
 
 <svelte:window onkeydown={keys} />

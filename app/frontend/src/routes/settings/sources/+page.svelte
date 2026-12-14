@@ -23,6 +23,7 @@
 	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, freeleechKnown, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
+	import { page } from '$app/state';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
@@ -100,6 +101,11 @@
 		}
 	}
 	onMount(() => {
+		// Add-ons › Indexers links here for a site that asks for an account: its form opens filled in.
+		const site = page.url.searchParams.get('add');
+		if (site && builtInSites.some((x) => x.id === site)) pickAccountSite(site);
+		// Its + button opens an empty form.
+		else if (site === 'own') startAdd();
 		load();
 		void loadLimits();
 		loadDownloaders();
