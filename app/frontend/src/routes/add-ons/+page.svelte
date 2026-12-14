@@ -17,7 +17,8 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
 	import '../(frame)/settings-content.css';
 	import { date } from '#lib/core/format.ts';
 	import { PluginInfo, PluginSettings, AddSheet, DevActions, NoLockCard, NoNetLockCard, ApproveAccess, wheelSideways, fitChips, tagRoom, arrowKeys, tint, LanguagesSection, RefreshButton, languageCard, LANGUAGE_PACKS_VERSION, LANGUAGE_PACKS_ICON } from '#lib/plugins/index.ts';
@@ -41,8 +42,8 @@
 
 	const owner = $derived(session.s.role === 'owner');
 	let ov = $state<PluginOverview | null>(null);
-	// Running plugins' own pages: each opens from its card, never from the sidebar (#1453).
-	let pages = $state<PluginPageEntry[]>([]);
+	// Running plugins' own pages: each opens from its card. The sidebar shares the list, so a pinned link follows Stop and Start at once.
+	const pages = $derived(pagesNow.list);
 	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
 	const pageHref = (pg: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
@@ -167,7 +168,7 @@
 	let linked = false;
 	async function load() {
 		try {
-			[ov, pages] = await Promise.all([api.get<PluginOverview>('/plugins'), pluginPages()]);
+			[ov] = await Promise.all([api.get<PluginOverview>('/plugins'), refreshPluginPages()]);
 			error = '';
 			// A link to /add-ons#<id> opens that plugin's dialog once.
 			if (!linked) {
@@ -247,6 +248,8 @@
 			await load();
 			busy = '';
 			removing = null;
+			// A plugin that just started adds its pages a moment later.
+			setTimeout(() => void refreshPluginPages(), 3000);
 		}
 		// After a removal from the panel, focus goes back to the tile (or the list).
 		if (!panelOpen) {

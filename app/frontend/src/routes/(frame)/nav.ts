@@ -150,7 +150,7 @@ function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginP
 			out.push(to);
 		}
 		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
-		to.rows.push({ item: { href, label: p.title, icon: 'grid', need: null }, weight: want?.weight ?? 1001, rank: 1 });
+		to.rows.push({ item: { href, label: p.title, icon: 'plug', need: null }, weight: want?.weight ?? 1001, rank: 1 });
 	}
 	const order = (a: { weight: number; rank: number }, b: { weight: number; rank: number }) => a.weight - b.weight || a.rank - b.rank;
 	return out.sort(order).map((s) => ({ ...s.section, items: s.rows.sort(order).map((r) => r.item) }));

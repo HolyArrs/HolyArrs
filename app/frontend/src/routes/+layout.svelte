@@ -56,7 +56,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import { trackInputModality } from './(frame)/focus.ts';
 	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
-	import { pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
+	import { forgetPluginPages, pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
 	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
@@ -368,17 +368,22 @@
 	});
 	const unseenAlerts = $derived(bellBadge(openFixes, toasts.unseen()));
 	const hasFailAlert = $derived(bellUrgent(openFixes, toasts.past.some((p) => p.fresh && p.tone === 'fail')));
-	// Plugin pages: the pinned ones sit in the sidebar. Read again on page changes and every minute, so a
-	// pin goes with a stopped plugin and comes back with it.
+	// Plugin pages: the pinned ones sit in the sidebar. Read at sign-in, when this window comes back and every
+	// minute, so a pin goes with a stopped plugin and comes back with it. The Add-ons page reads them after each change.
+	const signedIn = $derived(session.s.state === 'signed_in');
 	$effect(() => {
-		void path;
-		if (session.s.state !== 'signed_in') {
-			pagesNow.list = [];
+		if (!signedIn) {
+			forgetPluginPages();
 			return;
 		}
-		void refreshPluginPages();
-		const t = setInterval(() => void refreshPluginPages(), 60_000);
-		return () => clearInterval(t);
+		const read = () => void refreshPluginPages();
+		read();
+		const t = setInterval(read, 60_000);
+		window.addEventListener('focus', read);
+		return () => {
+			clearInterval(t);
+			window.removeEventListener('focus', read);
+		};
 	});
 	// Plugin pages the owner opened to this person. The owner reaches every page from its plugin's card.
 	const sharedPages = $derived(session.s.state === 'signed_in' && session.s.role !== 'owner' ? pagesNow.list : []);

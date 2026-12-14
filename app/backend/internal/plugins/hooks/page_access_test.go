@@ -60,7 +60,12 @@ func TestPageAccess(t *testing.T) {
 		t.Errorf("the owner is told the choice: %s", list)
 	}
 	pinned := false
-	g.h.Pinned = func(string, string) bool { return pinned }
+	g.h.Pinned = func() map[string][]string {
+		if pinned {
+			return map[string][]string{"player": {"p", "gone"}}
+		}
+		return nil
+	}
 	for _, on := range []bool{false, true} {
 		pinned = on
 		for _, who := range []*webserver.Caller{owner, people["member"]} {

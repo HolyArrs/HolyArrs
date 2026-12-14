@@ -82,9 +82,12 @@ func (s *Store) savePins(m map[string][]string) error {
 	return os.Rename(path+".new", path)
 }
 
-// PagePinned says whether the owner put page of id in the sidebar.
-func (e *Engine) PagePinned(id, page string) bool {
-	return e.init() == nil && slices.Contains(e.store.pins()[id], page)
+// PinnedPages is the pages the owner put in the sidebar, by plugin id.
+func (e *Engine) PinnedPages() map[string][]string {
+	if e.init() != nil {
+		return nil
+	}
+	return e.store.pins()
 }
 
 // SetPagePinned puts page of id in the sidebar or takes it out. It never
