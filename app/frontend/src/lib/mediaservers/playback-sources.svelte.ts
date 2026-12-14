@@ -10,9 +10,13 @@ export const playbackSources = $state<{ servers: Pick<MediaServerView, 'id' | 'n
 
 let request = 0;
 
+export function monitorsPlayback(kind: string): boolean {
+	return kind === 'plex' || kind === 'jellyfin' || kind === 'emby';
+}
+
 export function setPlaybackSources(servers: MediaServerView[]) {
 	request++;
-	playbackSources.servers = servers.filter((m) => m.kind === 'plex' && m.monitor_playback)
+	playbackSources.servers = servers.filter((m) => monitorsPlayback(m.kind) && m.monitor_playback)
 		.map(({ id, name }) => ({ id, name }));
 	playbackSources.loaded = true;
 	playbackSources.error = '';

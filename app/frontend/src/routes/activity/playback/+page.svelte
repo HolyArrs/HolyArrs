@@ -12,7 +12,12 @@
 	import PageLoader from '#lib/ui/PageLoader.svelte';
 
 	const owner = $derived(session.s.role === 'owner');
-	const selected = $derived(playbackSources.servers.find((m) => String(m.id) === page.url.searchParams.get('server')) ?? playbackSources.servers[0]);
+	// With more than one server the page opens on all of them together.
+	const choices = $derived([
+		...(playbackSources.servers.length > 1 ? [{ id: 'all' as const, name: t('settings.mediaServers.playback.allServers') }] : []),
+		...playbackSources.servers
+	]);
+	const selected = $derived(choices.find((m) => String(m.id) === page.url.searchParams.get('server')) ?? choices[0]);
 	const settingsPath = '/settings/media-servers#playback-monitoring';
 
 	function pickServer(e: Event) {
@@ -42,7 +47,7 @@
 					<div class="source">
 						<Field id="playback-source" label={t('downloads.tv.server')}>
 							<select class="input" id="playback-source" value={String(selected.id)} onchange={pickServer}>
-								{#each playbackSources.servers as source (source.id)}
+								{#each choices as source (source.id)}
 									<option value={String(source.id)}>{source.name}</option>
 								{/each}
 							</select>

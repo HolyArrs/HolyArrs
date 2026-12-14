@@ -18,6 +18,7 @@
 		hardware?: string;
 		buffer_ms: number;
 		buffer_events: number;
+		no_buffering?: boolean;
 	};
 	let { details }: { details: Details } = $props();
 
@@ -57,8 +58,10 @@
 		{#if details.connection || bandwidth}
 			<dt>{t('downloads.bar.network')}</dt><dd>{[details.connection?.toUpperCase(), bandwidth].filter(Boolean).join(' · ')}</dd>
 		{/if}
+		{#if !details.no_buffering}
 		<dt>{t('settings.mediaServers.playback.state.buffering')}</dt>
 		<dd data-testid="buffering-observed">≈ {duration(details.buffer_ms / 1000)} · {details.buffer_events.toLocaleString(lang.value)}×</dd>
+		{/if}
 	</dl>
 </details>
 
