@@ -117,7 +117,7 @@ var RouteScopes = map[string]string{
 	"POST /api/v1/settings/old-app-api/keys/{side}":              webserver.ScopeAdmin,
 	"DELETE /api/v1/settings/old-app-api/keys/{side}":            webserver.ScopeAdmin,
 
-	// Plex playback asks for an owner browser session in the handler.
+	// Playback asks for an owner browser session in the handler.
 	"GET /api/v1/media-servers/{id}/playback":               webserver.ScopeAdmin,
 	"GET /api/v1/media-servers/{id}/playback/{play}/poster": webserver.ScopeAdmin,
 	"PUT /api/v1/media-servers/{id}/playback":               webserver.ScopeAdmin,

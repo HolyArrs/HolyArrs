@@ -6,10 +6,9 @@ import (
 	"net/http"
 	"net/url"
 	"strconv"
-	"time"
 )
 
-// playbackPoster serves only a recorded Plex poster, using the saved owner
+// playbackPoster serves only a recorded poster, using the saved owner
 // credential server-side. The browser never supplies an upstream path.
 func (h *Handlers) playbackPoster(w http.ResponseWriter, r *http.Request) {
 	m, ok := h.playbackServer(w, r)
@@ -22,17 +21,24 @@ func (h *Handlers) playbackPoster(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	path, err := playbackThumb(r.Context(), h.Store.Read(), m.ID, id)
-	if err != nil || !plexThumbPath.MatchString(path) {
+	thumb := plexThumbPath
+	if m.Kind != "plex" {
+		thumb = jellyThumbPath
+	}
+	if err != nil || !thumb.MatchString(path) {
 		http.NotFound(w, r)
 		return
 	}
-	ctx, cancel := context.WithTimeout(r.Context(), 4*time.Second)
+	ctx, cancel := context.WithTimeout(r.Context(), playbackTimeout)
 	defer cancel()
-	// A Plex original can be several megabytes. Ask Plex for a card-sized
+	// An original can be several megabytes. Ask the server for a card-sized
 	// image before applying the response limit.
-	size := url.Values{"url": {path}, "width": {"360"}, "height": {"540"}}
+	address := path + "?maxWidth=360&maxHeight=540" // External API path
+	if m.Kind == "plex" {
+		address = "/photo/:/transcode?" + url.Values{"url": {path}, "width": {"360"}, "height": {"540"}}.Encode()
+	}
 	var art []byte
-	err = h.Linker.doStream(ctx, m, http.MethodGet, "/photo/:/transcode?"+size.Encode(), nil, 2<<20, func(body io.Reader) error {
+	err = h.Linker.doStream(ctx, m, http.MethodGet, address, nil, 2<<20, func(body io.Reader) error {
 		var err error
 		art, err = io.ReadAll(body)
 		return err

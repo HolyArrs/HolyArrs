@@ -1,6 +1,6 @@
 package parts
 
-// Plex playback follows the settings for the media server connection.
+// Playback follows the settings for the media server connection.
 func init() {
 	for _, r := range []string{
 		"GET /api/v1/media-servers/{id}/playback",

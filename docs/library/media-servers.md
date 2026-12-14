@@ -124,13 +124,13 @@ For Plex, Jellyfin and Emby, HolyArrs also reads the quality the server reports,
 
 A title the server no longer has stops counting at the next read. Switching a library off, switching the server off or removing it stops counting its titles. The card shows how many movies and shows the last read found, and when.
 
-### Plex playback
+### Playback
 
-To see activity on a Plex server, sign in as the HolyArrs owner. In **Settings > Media servers**, find **Monitor playback** and switch on the Plex server that you want to track. Open **Playback** in the side menu or select **Playback** on the server card. Use the server picker if you monitor more than one server.
+To see activity on a Plex, Jellyfin or Emby server, sign in as the HolyArrs owner. In **Settings > Media servers**, find **Monitor playback** and switch on each server that you want to track. Open **Playback** in the side menu or select **Playback** on the server card. Use the server picker if you monitor more than one server.
 
-**Now playing** shows the last streams that the server reported. **Playback history** lists recorded movie and episode plays. Filter the list by title, person, or UTC start date. The totals and playback method breakdown follow those filters. The watch time comes from the intervals that HolyArrs observed while Plex reported the stream as playing. A short stream can start and end between checks. Stopping a movie or episode and picking it up again within 30 minutes, from about where it stopped, stays one play. Missing intervals appear as gaps in history.
+**Now playing** shows the last streams that the server reported. **Playback history** lists recorded movie and episode plays. Filter the list by title, person, or UTC start date. The totals and playback method breakdown follow those filters. The watch time comes from the intervals that HolyArrs observed while the server reported the stream as playing. A short stream can start and end between checks. Stopping a movie or episode and picking it up again within 30 minutes, from about where it stopped, stays one play. Missing intervals appear as gaps in history.
 
-Monitoring starts off for each connection. Turning it off stops collection and keeps the saved history. Use **Clear playback history** to erase that server's recorded plays. A stream that is still active can appear again when monitoring is on.
+Monitoring starts off for each connection. Turning it off stops collection and keeps the saved history. Use **Clear playback history** to erase that server's recorded plays. A stream that is still active can appear again when monitoring is on. Jellyfin and Emby do not report buffering or the network connection, so those details show for Plex only.
 
 Open **Details** on a live card or a recorded play to see video, audio, and subtitle decisions and connection details when Plex reports them. The bandwidth is Plex's estimate. HolyArrs counts observed transitions into buffering and estimates the duration between consecutive buffering samples. Brief interruptions can happen between checks.
 

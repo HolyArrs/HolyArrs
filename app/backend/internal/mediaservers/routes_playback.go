@@ -35,7 +35,7 @@ func requirePlaybackOwner(w http.ResponseWriter, r *http.Request) bool {
 	if playbackOwner(r) {
 		return true
 	}
-	webserver.Fail(w, http.StatusForbidden, "sign in as the owner to manage Plex playback")
+	webserver.Fail(w, http.StatusForbidden, "sign in as the owner to manage playback")
 	return false
 }
 
@@ -52,14 +52,14 @@ func (h *Handlers) playbackServer(w http.ResponseWriter, r *http.Request) (domai
 		writeError(w, err)
 		return m, false
 	}
-	if m.Kind != "plex" {
+	if !monitorsPlayback(m.Kind) {
 		webserver.Fail(w, http.StatusNotFound, "no such media server")
 		return m, false
 	}
 	return m, true
 }
 
-// setPlaybackMonitoring turns collection on or off for a Plex connection.
+// setPlaybackMonitoring turns collection on or off for a connection.
 func (h *Handlers) setPlaybackMonitoring(w http.ResponseWriter, r *http.Request) {
 	m, ok := h.playbackServer(w, r)
 	if !ok {
@@ -89,7 +89,7 @@ func (h *Handlers) setPlaybackMonitoring(w http.ResponseWriter, r *http.Request)
 	webserver.WriteJSON(w, http.StatusOK, in)
 }
 
-// playback returns the owner view of a Plex connection, with the latest
+// playback returns the owner view of a connection, with the latest
 // active streams and a page of stopped plays matching the history filters.
 func (h *Handlers) playback(w http.ResponseWriter, r *http.Request) {
 	m, ok := h.playbackServer(w, r)

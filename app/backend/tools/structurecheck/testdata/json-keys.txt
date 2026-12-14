@@ -42,6 +42,7 @@ NZBFilename
 NZBID
 NZBName
 Name
+NowPlayingItem
 ParStatus
 Parameters
 ParentIndexNumber
@@ -64,6 +65,7 @@ ServerName
 Source
 Status
 TotalRecordCount
+TranscodingInfo
 Type
 UnpackStatus
 UpdateType
@@ -71,6 +73,7 @@ Updates
 UrlStatus
 User
 UserData
+UserId
 Value
 Version
 _embedded

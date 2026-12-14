@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { plexPort, plexServerToken } from '../fakes/index.mjs';
+import { jellyfinPort, jellyKey, plexPort, plexServerToken } from '../fakes/index.mjs';
 import { noSidewaysScroll, owner, signIn } from '../helpers/helpers.ts';
 
 test('Plex playback is opt-in and a resumed play appears once in history', async ({ page }) => {
@@ -93,5 +93,46 @@ test('Plex playback is opt-in and a resumed play appears once in history', async
 			headers: { 'X-CSRF-Token': csrf },
 			data: { delete_files: false, never_add: false, apply: true }
 		});
+	}
+});
+
+test('Jellyfin playback shows while it streams and is kept in history', async ({ page }) => {
+	test.setTimeout(60_000);
+	await signIn(page, owner());
+	const { csrf } = await (await page.request.get('/api/v1/auth/me')).json();
+	const jellyfin = `http://127.0.0.1:${jellyfinPort}`;
+	const added = await page.request.post('/api/v1/media-servers', {
+		headers: { 'X-CSRF-Token': csrf },
+		data: { name: 'Playback Lab Jellyfin', kind: 'jellyfin', url: jellyfin, token: jellyKey, allow_local_network: true }
+	});
+	expect(added.status()).toBe(201);
+	const { id } = await added.json();
+	const stream = async (playing: boolean) => {
+		const data = !playing ? [] : [{
+			Id: 'jf-session', UserId: 'jf-1', UserName: 'Demo Viewer', DeviceName: 'Demo TV',
+			NowPlayingItem: { Id: 'f00d', Type: 'Movie', Name: 'Moonlit Station', RunTimeTicks: 600_000_000, ProviderIds: { Tmdb: '900415' }, ImageTags: { Primary: 'a' } },
+			PlayState: { PositionTicks: 50_000_000, IsPaused: false, PlayMethod: 'DirectPlay' }
+		}];
+		expect((await page.request.put(`${jellyfin}/lab/sessions`, { data })).status()).toBe(204);
+	};
+
+	try {
+		await stream(true);
+		await page.goto('/settings/media-servers');
+		await page.getByTestId('playback-monitoring').getByRole('checkbox', { name: 'Playback Lab Jellyfin' }).check();
+		await page.getByRole('link', { name: 'Playback', exact: true }).first().click();
+
+		const panel = page.getByRole('region', { name: 'Playback', exact: true });
+		await expect(panel.getByText('Moonlit Station')).toBeVisible({ timeout: 15_000 });
+		await expect(panel.getByText('Demo Viewer · Demo TV')).toBeVisible();
+		await expect(panel.getByText('Direct play')).toBeVisible();
+		await expect.poll(() => panel.locator('.streams img').evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)).toBe(true);
+		await stream(false);
+		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible({ timeout: 15_000 });
+		await page.setViewportSize({ width: 390, height: 844 });
+		await noSidewaysScroll(page);
+	} finally {
+		await stream(false);
+		await page.request.delete(`/api/v1/media-servers/${id}`, { headers: { 'X-CSRF-Token': csrf } });
 	}
 });

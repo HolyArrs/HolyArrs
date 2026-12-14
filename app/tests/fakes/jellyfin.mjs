@@ -9,8 +9,13 @@ const oidcKey = generateKeyPairSync('rsa', { modulusLength: 2048 });
 const oidcCodes = new Map();
 const esc = (/** @type {string} */ s) => s.replace(/[&<>"]/g, (ch) => `&#${ch.charCodeAt(0)};`);
 
+// A one-pixel picture for the poster of what is playing.
+const picture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+
 /** Starts the fake Jellyfin (with the fake Emby and the single sign-on provider). */
 export function startJellyfinFake() {
+	/** @type {unknown[]} */
+	let sessions = [];
 	/** @type {unknown[]} */
 	const updates = [];
 	const jelly = createServer(async (req, res) => {
@@ -90,6 +95,16 @@ export function startJellyfinFake() {
 			return send(res, 401, 'Error processing request.', 'text/plain');
 		}
 		if (req.method === 'POST' && req.url === '/Sessions/Logout') return send(res, 204, '');
+		// The playback spec says what is streaming: PUT /lab/sessions, read back as /Sessions.
+		if (req.method === 'PUT' && req.url === '/lab/sessions') {
+			sessions = JSON.parse((await body(req)) || '[]');
+			return send(res, 204, '');
+		}
+		if (req.method === 'GET' && req.url === '/Sessions') return send(res, 200, sessions);
+		if (req.method === 'GET' && req.url?.startsWith('/Items/f00d/Images/Primary')) {
+			res.writeHead(200, { 'Content-Type': 'image/png' });
+			return res.end(picture);
+		}
 		// The address test in Settings asks the open server info, as a real Jellyfin answers it.
 		if (req.method === 'GET' && req.url === '/System/Info/Public') return send(res, 200, { ServerName: 'Fake Jellyfin', Version: '10.9.0', ProductName: 'Jellyfin Server', Id: 'fake-jellyfin' });
 		// Current Jellyfin uses the MediaBrowser Authorization token for server calls.

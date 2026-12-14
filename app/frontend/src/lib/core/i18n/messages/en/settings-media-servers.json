@@ -107,7 +107,7 @@
 	"settings.mediaServers.playback.monitorHint": "Turning monitoring off keeps the saved history.",
 	"settings.mediaServers.playback.now": "Now playing",
 	"settings.mediaServers.playback.history": "Playback history",
-	"settings.mediaServers.playback.stale": "Plex is unavailable. Showing the last known streams.",
+	"settings.mediaServers.playback.stale": "The media server is unavailable. Showing the last known streams.",
 	"settings.mediaServers.playback.idle": "Nothing is playing.",
 	"settings.mediaServers.playback.clear": "Clear playback history",
 	"settings.mediaServers.playback.clearConfirm": "Clear this server's playback history?",
