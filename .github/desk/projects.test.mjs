@@ -237,3 +237,16 @@ test('test_every_org_repo_is_on_the_boards', () => {
     assert.equal(place({ isPR: true, repo, title: 'x', assignees: [], labels: [] }).dashboard, 'New');
   }
 });
+
+test('an issue in another repo moves out of New once triaged, and a hand-set Desk wins', () => {
+  const it = (over = {}) => ({ isPR: false, repo: 'HolyArrs/HolyArrs-Indexers', title: 'Site broken', desk: null, roadmap: null, assignees: ['CoderLuii'], labels: ['site broken'], milestone: null, comments: [], ...over });
+  const where = (over) => { const p = place(it(over)); return [p.dashboard, p.roadmap]; };
+  assert.deepEqual(where(), ['Planned', 'Planned']);
+  assert.deepEqual(where({ labels: [] }), ['New', 'New']);
+  assert.deepEqual(where({ assignees: [] }), ['New', 'New']);
+  assert.deepEqual(where({ comments: [{ author: 'someone', isBot: false, createdAt: at(1) }] }), ['Reply', 'Planned']);
+  assert.deepEqual(where({ milestone: rel }), ['Scheduled', 'Scheduled']);
+  assert.deepEqual(where({ desk: 'Voting', roadmap: 'Voting' }), ['Voting', 'Voting']);
+  // The main repo still follows its fields only.
+  assert.deepEqual(where({ repo: MAIN }), ['New', 'New']);
+});

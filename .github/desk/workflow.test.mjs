@@ -63,7 +63,7 @@ test('test_token_scoped_and_pinned', () => {
 
 test('test_projects_job_runs_after_desk_and_never_runs_pr_code', () => {
   const j = job('projects');
-  assert.match(j, /needs: \[issue, pr\]/);
+  assert.match(j, /needs: \[issue, pr, others\]/);
   assert.match(j, /!cancelled\(\)/);
   assert.doesNotMatch(j, /actions\/checkout/);
   assert.match(j, /context\.sha/);
@@ -93,4 +93,11 @@ test('manual runs take a force input and pass it on', () => {
   assert.match(yml, /\n      force:\n[\s\S]*?type: boolean\n\s+default: false/);
   assert.match(yml, /syncIssue\(github, owner, repo, number, \{[^}]*force \}/);
   assert.match(yml, /syncAll\(github, owner, repo, \{ log, force \}/);
+});
+
+test('the other-repos job never runs pull request code or on fork reviews', () => {
+  const j = job('others');
+  assert.doesNotMatch(j, /actions\/checkout|head\.sha|permission-organization/);
+  assert.match(j, /ref: context\.sha/);
+  assert.match(j, /github\.event_name != 'pull_request_review'/);
 });

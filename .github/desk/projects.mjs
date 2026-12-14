@@ -31,7 +31,11 @@ export const isOurReleasePR = (pr) => /^release \d+\.\d+\.\d+\b/i.test(pr.title 
 // null = not on the board (our own release and merge-back PRs).
 // pr: {title, headRef, isDraft, assignees, labels, milestone, comments:[{author, isBot, createdAt}], reviews:[{author, state, submittedAt}]}
 export function prStatus(pr) {
-  if (isOurReleasePR(pr)) return null;
+  return isOurReleasePR(pr) ? null : status(pr);
+}
+
+// Also the Status of an issue in another repo, where the Desk bot sets no fields.
+function status(pr) {
   if (!pr.assignees?.length || !(pr.labels ?? []).some((l) => !NOT_AREA.has(l))) return 'New';
   // Someone else spoke last (bot comments don't count either way).
   const talk = [...(pr.comments ?? []), ...(pr.reviews ?? []).filter((r) => r.body).map((r) => ({ author: r.author, createdAt: r.submittedAt }))]
@@ -63,9 +67,12 @@ export function place(item) {
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
   // Waiting on the reporter shows publicly as Needs info (board Status only; the
   // Roadmap issue field keeps the stage, since its options can't change without a reset).
-  let roadmap = item.private ? null : item.roadmap ?? 'New';
+  // Issues in the other repos get no Desk from the bot, so their Status comes from
+  // the same rules as pull requests. A Desk or Roadmap value set by hand wins.
+  const own = item.repo && item.repo !== MAIN_REPO ? status(item) : 'New';
+  let roadmap = item.private ? null : item.roadmap ?? (['New', 'Scheduled'].includes(own) ? own : 'Planned');
   if (roadmap && roadmap !== 'New' && item.labels?.includes(NEEDS_INFO)) roadmap = 'Needs info';
-  return { dashboard: item.desk ?? 'New', roadmap, fieldOnly: false };
+  return { dashboard: item.desk ?? own, roadmap, fieldOnly: false };
 }
 
 // What to do on one project, given the open items and the project's current items. Pure.
@@ -99,7 +106,8 @@ export function plan(openItems, current, which) {
 
 const SEARCH = `query($q:String!,$cursor:String){ rateLimit{remaining} search(type:ISSUE,query:$q,first:50,after:$cursor){ pageInfo{hasNextPage endCursor} nodes{
   __typename
-  ... on Issue { id number repository{nameWithOwner isPrivate} milestone{title state} labels(first:30){ nodes{ name } }
+  ... on Issue { id number title repository{nameWithOwner isPrivate} milestone{title state} labels(first:30){ nodes{ name } }
+    assignees(first:5){ nodes{ login } } comments(last:5){ nodes{ createdAt author{ login __typename } } }
     issueFieldValues(first:10){ nodes{ ... on IssueFieldSingleSelectValue { name field { ... on IssueFieldSingleSelect { id } } } } } }
   ... on PullRequest { id number title isDraft headRefName repository{nameWithOwner isPrivate} milestone{title state}
     assignees(first:5){ nodes{ login } } labels(first:30){ nodes{ name } }
@@ -150,7 +158,7 @@ export async function listOpen(github, q = `org:${ORG} is:open`) {
         desk: vals.find((v) => v?.field?.id === DESK_FIELD)?.name ?? null,
         roadmap: vals.find((v) => v?.field?.id === ROADMAP_FIELD)?.name ?? null,
         labels: n.labels?.nodes.map((l) => l.name) ?? [],
-        ...(n.__typename === 'PullRequest' ? prFields(n) : {}),
+        ...prFields(n),
       });
     }
     if (!d.search.pageInfo.hasNextPage) return out;
