@@ -449,6 +449,33 @@ func (s *Store) SetApproval(id string, a *Approval) error {
 	return s.save(st)
 }
 
+// EditMounts sets the recorded mount of every approved folder to what edit
+// returns for it, saving only a change.
+func (s *Store) EditMounts(edit func(id, name string, g FolderGrant) string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	st, err := s.Load()
+	if err != nil {
+		return err
+	}
+	changed := false
+	for id, p := range st.Plugins {
+		if p.Approval == nil {
+			continue
+		}
+		for name, g := range p.Approval.Grants {
+			if mount := edit(id, name, g); mount != g.Mount {
+				g.Mount, changed = mount, true
+				p.Approval.Grants[name] = g
+			}
+		}
+	}
+	if !changed {
+		return nil
+	}
+	return s.save(st)
+}
+
 // SetAllowNoNetLock records the owner's install-wide choice to let plugins
 // with hosts start without the network lock.
 func (s *Store) SetAllowNoNetLock(on bool) error {
