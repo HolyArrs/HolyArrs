@@ -141,13 +141,17 @@ function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginP
 	const out = own.map((s, i) => ({ section: s, weight: i, rank: 0, rows: s.items.map((item, w): Row => ({ item, weight: w, rank: 0 })).filter((r) => ok(r.item)) }));
 	const pinned = pages.filter((p) => p.pinned).sort((a, b) => a.plugin.localeCompare(b.plugin) || a.id.localeCompare(b.id));
 	for (const p of pinned) {
-		const placed = p.place && out.find((s) => s.section.id === p.place?.section);
+		// The row may sit in another section for this person: a member has Downloads under Your stuff.
+		const has = (o: NavSection) => o.items.some((i) => i.href === p.place?.after);
+		const asked = own.find((o) => o.id === p.place?.section);
+		const home = asked && (has(asked) ? asked : (own.find(has) ?? asked));
+		const placed = out.find((o) => o.section === home);
 		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
 		const item: NavItem = { href, label: p.title, icon: 'plug', need: null };
 		if (placed) {
 			// After a row that is gone (its part is off), the page goes last in the section.
-			const at = p.place?.after ? own.find((s) => s.id === placed.section.id)?.items.findIndex((i) => i.href === p.place?.after) : undefined;
-			placed.rows.push({ item, weight: at === undefined ? -1 : at < 0 ? 1001 : at, rank: 1 });
+			const at = placed.section.items.findIndex((i) => i.href === p.place?.after);
+			placed.rows.push({ item, weight: !p.place?.after ? -1 : at < 0 ? 1001 : at, rank: 1 });
 			continue;
 		}
 		const want = p.sidebar;

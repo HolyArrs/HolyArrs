@@ -1438,7 +1438,18 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await page.getByRole('tab', { name: /Can access/ }).click();
 		const where = page.getByRole('combobox', { name: 'Where TV Guide goes in the sidebar' });
 		await expect(where).toHaveValue('');
+		// Two choices in a row, as arrow keys make them: the first save is slow, and the last choice is the one that stays.
+		let slow = true;
+		await page.route('**/api/v1/plugins/mcp-server/pages/guide', async (route) => {
+			if (slow) {
+				slow = false;
+				await new Promise((r) => setTimeout(r, 1000));
+			}
+			return route.fallback();
+		});
+		await where.selectOption({ label: 'Top of Library' });
 		await where.selectOption({ label: 'After Downloads' });
+		await page.waitForTimeout(1500);
 		await page.waitForTimeout(500);
 		await expect(where.locator('option:checked')).toHaveText('After Downloads');
 		expect(pinned.get('guide')).toEqual({ section: 'activity', after: '/downloads' });

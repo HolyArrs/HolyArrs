@@ -1,13 +1,12 @@
 <script lang="ts">
 	// A running plugin's own pages, opened in a sandboxed frame, and who besides the owner may open each one.
 	import { getContext } from 'svelte';
-	import { api } from '#lib/core/api.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import { to } from '#lib/core/paths.ts';
 	import { pageAudience, type PageAudience, type PagePlace, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
-	import { pagesNow, refreshPluginPages, SIDEBAR_ROWS, type SidebarRows } from '#lib/ui/plugin-pages.svelte.ts';
+	import { pagesNow, refreshPluginPages, savePluginPage, SIDEBAR_ROWS, type SidebarRows } from '#lib/ui/plugin-pages.svelte.ts';
 
 	let { id }: { id: string } = $props();
 	// The sidebar draws the same list, so a switch shows there at once.
@@ -27,29 +26,17 @@
 		const was = { for: p.for, kids: p.kids };
 		p.for = v === 'owner' ? undefined : v === 'kids' ? 'everyone' : v;
 		p.kids = v === 'kids';
-		try {
-			await api.put(`/plugins/${encodeURIComponent(p.plugin)}/pages/${encodeURIComponent(p.id)}`, { for: v === 'kids' ? 'everyone' : v, kids: v === 'kids' });
-		} catch {
-			p.for = was.for;
-			p.kids = was.kids;
-			toasts.push(t('plugins.failed'), 'fail');
-		}
-		// Read again: an answer from before the change must not undo it on screen.
-		void refreshPluginPages();
+		if (await savePluginPage(p, { for: v === 'kids' ? 'everyone' : v, kids: v === 'kids' })) return;
+		Object.assign(p, was);
+		toasts.push(t('plugins.failed'), 'fail');
 	}
 	async function pin(p: PluginPageEntry, on: boolean, place?: PagePlace) {
 		const was = { pinned: p.pinned, place: p.place };
 		p.pinned = on;
 		p.place = place;
-		try {
-			await api.put(`/plugins/${encodeURIComponent(p.plugin)}/pages/${encodeURIComponent(p.id)}`, { pinned: on, ...(place ? { place } : {}) });
-		} catch {
-			p.pinned = was.pinned;
-			p.place = was.place;
-			toasts.push(t('plugins.failed'), 'fail');
-		}
-		// Read again: an answer from before the change must not undo it on screen.
-		void refreshPluginPages();
+		if (await savePluginPage(p, { pinned: on, ...(place ? { place } : {}) })) return;
+		Object.assign(p, was);
+		toasts.push(t('plugins.failed'), 'fail');
 	}
 	const rows = getContext<SidebarRows | undefined>(SIDEBAR_ROWS);
 	// One choice names both the section and the row: "section after", or "" for the plugin's suggestion.
@@ -71,13 +58,14 @@
 				</select>
 				<label class="switch"><input type="checkbox" role="switch" aria-label={t('plugins.pagePinLabel', { title: p.title })} checked={!!p.pinned} onchange={(e) => void pin(p, e.currentTarget.checked)} data-testid="plugin-page-pin" /><span class="sw" aria-hidden="true"></span><span>{t('plugins.pagePin')}</span></label>
 				{#if p.pinned && rows}
-					<select class="input where" aria-label={t('plugins.pagePlace', { title: p.title })} value={spot(p.place)} onchange={(e) => void pin(p, true, toPlace(e.currentTarget.value))} data-testid="plugin-page-place">
+					<select class="input where" aria-label={t('plugins.pagePlace', { title: p.title })} value={rows().some((s) => s.id === p.place?.section) ? spot(p.place) : ''} onchange={(e) => void pin(p, true, toPlace(e.currentTarget.value))} data-testid="plugin-page-place">
 						<option value="">{t('plugins.pagePlaceAuto')}</option>
 						{#each rows() as s (s.id)}
-							<optgroup label={s.label ?? t('frame.sidebar.label')}>
-								<option value={spot({ section: s.id })}>{t('plugins.pagePlaceTop')}</option>
+							{@const name = s.label ?? t('frame.sidebar.label')}
+							<optgroup label={name}>
+								<option value={spot({ section: s.id })}>{t('plugins.pagePlaceTop', { name })}</option>
 								{#each s.items as i (i.href)}<option value={spot({ section: s.id, after: i.href })}>{t('plugins.pagePlaceAfter', { name: i.label })}</option>{/each}
-								{#if p.place?.section === s.id && p.place.after && !s.items.some((i) => i.href === p.place?.after)}<option value={spot(p.place)}>{t('plugins.pagePlaceLast')}</option>{/if}
+								{#if p.place?.section === s.id && p.place.after && !s.items.some((i) => i.href === p.place?.after)}<option value={spot(p.place)}>{t('plugins.pagePlaceLast', { name })}</option>{/if}
 							</optgroup>
 						{/each}
 					</select>

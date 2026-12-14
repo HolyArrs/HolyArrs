@@ -154,6 +154,10 @@ describe('pinned plugin pages (#2147)', () => {
 		expect(hrefs({ section: 'activity', after: '/downloads' }, 'activity')?.slice(0, 3)).toEqual(['/downloads', '+a', '/downloads/history']);
 		// The row is gone: last in the section. The section is unknown: the suggestion.
 		expect(hrefs({ section: 'activity', after: '/gone' }, 'activity')?.at(-1)).toBe('+a');
+		// A member has Downloads in another section, and the page follows it there.
+		const theirs = buildNav({ ...owner, allowed: () => false, pages: [{ ...page('a'), place: { section: 'activity', after: '/downloads' } }] });
+		expect(theirs.some((s) => s.id === 'activity')).toBe(false);
+		expect(theirs.find((s) => s.id === 'yours')?.items.map((i) => i.href).slice(0, 2)).toEqual(['/downloads', '/add-ons/live/a']);
 		expect(put({ section: 'gone' }).some((s) => s.id === 'plugin-tv')).toBe(true);
 		expect(put({ section: 'activity' }).some((s) => s.id === 'plugin-tv')).toBe(false);
 	});
