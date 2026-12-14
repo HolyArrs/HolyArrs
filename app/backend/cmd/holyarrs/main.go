@@ -66,8 +66,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return err
 	}
 	// The app log for the log viewer: every line also goes to a capped
-	// file in the config folder, secrets masked; the program output (docker
-	// logs) is masked the same way.
+	// file in the config folder; it and the docker logs have secrets masked.
 	applogs, err := logs.Open(filepath.Join(c.ConfigDir, "logs"))
 	if err != nil {
 		if nw := database.NotWritable(c.ConfigDir, err); nw != nil {
@@ -650,7 +649,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return media.AdvancePacks(ctx, ids, dm.Advance)
 	}})
 	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory}) // removed people; history only while it is on
-	optional(jobs.Loop{Name: "plex_playback", Label: "Plex playback", Every: mediaservers.PlaybackPollInterval, Deadline: 20 * time.Second, Run: media.PollPlayback})
+	optional(jobs.Loop{Name: "plex_playback", Label: "Playback", Every: mediaservers.PlaybackPollInterval, Deadline: 20 * time.Second, Run: media.PollPlayback})
 	optional(jobs.Loop{Name: "owned_titles", Label: "Owned titles read", Every: 30 * time.Minute, Run: media.ReadOwned}) // only libraries counted as owned
 	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})        // only while the owner keeps it on
 	media.Art = lib
@@ -709,6 +708,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	au.SetPluginThemes(pe.Themes)
 	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })
+	langs.Users = func() map[string]int { return accounts.LanguageUsers(ctx, s.Read()) }
 	a := buildHandlers(services{Plugins: pe, PluginHooks: phooks, Languages: langs, ThemePacks: packs, Bridges: bridges, Packages: pkgs, Library: lib, Lists: ol, Store: s, Queue: q, Live: hub, Metadata: md, Version: version, Auth: au, Backups: bm, Restart: restart,
 		Secrets: vault, TraktBase: os.Getenv("HOLYARRS_TRAKT_URL"), MetadataUp: metadataUp(hosted), MetadataOwnTMDB: func(ctx context.Context) bool { return hosted.OwnKey || hosted.Fallback.Ready(ctx) }, MetadataModes: hosted.Modes, OwnAddresses: hosted.OwnAddresses, MetadataTest: hosted.TestKey, MetadataEnvKey: hosted.OwnKey, ServiceTop: hosted.Service.ServiceTop, TrailerPick: func(ctx context.Context, kind, id, lang string) (string, error) {
 			t, err := hosted.Service.TrailerPick(ctx, kind, id, lang)

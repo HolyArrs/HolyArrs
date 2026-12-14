@@ -98,3 +98,4 @@ export { activeTheme, dropOwnTheme, ownThemes, setThemePick } from './theme.svel
 export { overrides, clearOverride } from './theme-overrides.svelte.ts';
 export { demoFor, tint as demoTint } from './demo-titles.ts';
 export type { Demo } from './demo-titles.ts';
+export { topLanguages } from './language-list.ts';

@@ -68,6 +68,8 @@ var screenOwners = map[string]Owner{
 	"/settings/storage":              Core,
 	"/add-ons":                       Core,
 	"/add-ons/themes":                Core,
+	"/add-ons/languages":             Core,
+	"/add-ons/indexers":              Core,
 	"/add-ons/[plugin]/[page]":       Core,
 	"/settings/move":                 Core,
 	"/settings/downloaders":          Core,

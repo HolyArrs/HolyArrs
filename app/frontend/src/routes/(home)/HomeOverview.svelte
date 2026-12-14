@@ -379,8 +379,11 @@
 	a.tile:hover, button.tile:hover { box-shadow: 0 0 0 1px var(--line-strong, var(--line)); }
 	a.tile:focus-visible, button.tile:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.tile.busy { opacity: .6; }
-	.tile.big { grid-column: span 2; grid-row: span 2; }
-	.tile.tall { grid-row: span 2; }
+	/* The tile sizes sit on the grid, so they also reach the picture tiles, which the page draws and hands in. */
+	.bento > :global(.big) { grid-column: span 2; grid-row: span 2; }
+	.bento > :global(.tall) { grid-row: span 2; }
+	.bento > :global(.wide) { grid-column: span 2; }
+	.bento > :global(.banner) { grid-column: 1 / -1; }
 
 	.head { display: flex; align-items: center; gap: 10px; min-width: 0; }
 	.lab { flex: 1; min-width: 0; margin: 0; font: 600 14px / 1.3 var(--font-ui); letter-spacing: -0.005em; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -483,9 +486,10 @@
 	}
 	@container home (max-width: 760px) {
 		.bento { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 132px; gap: 10px; }
-		.tile.tall { grid-row: span 1; }
+		.bento > :global(.tall) { grid-row: span 1; }
+		.bento > :global(.fill) { grid-column: span 2; }
 		/* The Calendar keeps its two rows here too; the eight-tile shape leaves room for it. */
-		.tile.tall.keep { grid-row: span 2; }
+		.bento > :global(.tall.keep) { grid-row: span 2; }
 		.tile { padding: 12px 14px; border-radius: calc(18px * var(--radius-scale)); }
 		.head { gap: 8px; }
 		.lab { font-size: 13px; }
@@ -510,7 +514,7 @@
 		.act { display: none; }
 		/* The Downloading tile takes the height its rows need instead of two fixed rows (it left ~90px empty on a phone). */
 		.bento { grid-auto-rows: minmax(132px, auto); }
-		.tile.big.dl { grid-row: span 1; }
+		.bento > .tile.big.dl { grid-row: span 1; }
 		/* Long words (Hungarian and others): tile names and step names wrap to a second line instead of ending in "...", and every value box is two lines tall and sits right under the name, so the values in a row start on one line whether their word wraps or not. */
 		.lab, .flow span { white-space: normal; overflow: visible; text-overflow: clip; overflow-wrap: break-word; hyphens: auto; }
 		.stat:not(.dl, .big, .tall) > .num, .stat:not(.dl, .big, .tall) > .word { min-height: 38px; margin-top: 6px; }

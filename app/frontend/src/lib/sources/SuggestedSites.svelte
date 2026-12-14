@@ -4,12 +4,10 @@
 	import Button from '../ui/Button.svelte';
 	import SegmentedControl from '../ui/SegmentedControl.svelte';
 	import { api } from '../core/api.ts';
-	import { lang, t } from '../core/i18n/i18n.svelte.ts';
-	import { serverWords } from '../core/i18n/server-words.ts';
-	import { plainMessage } from '../core/settings.ts';
-	import { toasts } from '../core/toasts.svelte.ts';
+	import { t } from '../core/i18n/i18n.svelte.ts';
 	import { onMount, tick } from 'svelte';
-	import { emptyForm, formBody, pickSite, siteChoices, siteFits, type SiteChoice, type SiteFilter } from './api.ts';
+	import { addSite, siteFacts } from './add-site.ts';
+	import { siteChoices, siteFits, type SiteChoice, type SiteFilter } from './api.ts';
 	import type { SourceView } from './types.ts';
 
 	// compact shows only the suggested names on one wrapping row, for the setup card that fits without scrolling.
@@ -25,7 +23,6 @@
 	const first = $derived(choices.filter((s) => s.suggested && !s.key));
 	const rest = $derived(choices.filter((s) => !first.includes(s) && (!s.key || onpick)));
 	const shown = $derived(rest.filter((s) => siteFits(s, filter)));
-	const kindWords = $derived<Record<string, string>>({ movie: t('settings.sources.movies'), tv: t('settings.sources.tvShows'), music: t('settings.sources.music') });
 	const filters = $derived<{ value: SiteFilter; label: string }[]>([
 		{ value: 'all', label: t('sources.suggest.all') },
 		{ value: 'movie', label: t('settings.sources.movies') },
@@ -42,22 +39,6 @@
 		}
 	});
 
-	// facts is the small line under a name: what it serves, its language when not English, and an account when it needs one.
-	function facts(s: SiteChoice): string {
-		const out = [s.anime ? t('sources.suggest.anime') : s.kinds.map((k) => kindWords[k]).join(' · ')];
-		if (s.language) out.push(languageName(s.language));
-		if (s.key) out.push(t('sources.suggest.account'));
-		return out.join(' · ');
-	}
-
-	function languageName(code: string): string {
-		try {
-			return new Intl.DisplayNames([lang.value], { type: 'language' }).of(code) ?? code;
-		} catch {
-			return code;
-		}
-	}
-
 	function press(s: SiteChoice) {
 		if (s.key) onpick?.(s.id);
 		else void add(s.id);
@@ -65,27 +46,12 @@
 
 	async function add(id: string) {
 		adding = id;
-		const form = emptyForm();
-		form.format = 'site';
-		pickSite(form, id);
-		let saved: SourceView;
-		try {
-			saved = await api.post<SourceView>('/sources', formBody(form));
-		} catch (err) {
-			toasts.push(t('sources.suggest.failed'), 'fail', { body: plainMessage(err) });
+		const saved = await addSite(id);
+		if (!saved) {
 			adding = '';
 			return;
 		}
 		have = [...(have ?? []), { site: id, name: saved.name }];
-		const title = t('settings.sources.saved', { name: saved.name });
-		// Tested at once, so a site that can't be reached from here says so.
-		try {
-			const r = await api.post<{ ok: boolean; text: string }>(`/sources/${saved.id}/test`);
-			if (r.ok) toasts.push(title, 'ok');
-			else toasts.push(title, 'fail', { body: serverWords(r.text) });
-		} catch (err) {
-			toasts.push(title, 'fail', { body: plainMessage(err) });
-		}
 		adding = '';
 		await onadded();
 		// The pressed button is gone; focus goes back to the list's heading instead of the page top.
@@ -98,7 +64,7 @@
 	<li>
 		<Button icon={s.key ? 'chevronRight' : 'plus'} size={compact ? 'sm' : 'md'} disabled={!!adding} busy={adding === s.id} onclick={() => press(s)} data-testid="suggest-{s.id}">
 			<b>{s.name}</b>
-			{#if !compact}<small>{facts(s)}</small>{/if}
+			{#if !compact}<small>{siteFacts(s)}</small>{/if}
 		</Button>
 	</li>
 {/snippet}

@@ -125,6 +125,7 @@
 	"sources.suggest.all": "All",
 	"sources.suggest.more": "More built-in sites ({n})",
 	"sources.suggest.filter": "Show sites for",
+	"sources.suggest.notAdded": "Not added",
 	"sources.suggest.account": "Needs your account",
 	"sources.suggest.noneHere": "No more sites for this."
 }

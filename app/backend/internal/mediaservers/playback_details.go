@@ -44,6 +44,8 @@ type streamDetails struct {
 	Hardware         string `json:"hardware,omitempty"`
 	BufferMS         int64  `json:"buffer_ms"`
 	BufferEvents     int    `json:"buffer_events"`
+	// NoBuffering is set for servers that never report it.
+	NoBuffering bool `json:"no_buffering,omitempty"`
 }
 
 func chosenPlex[T any](items []T, selected func(T) bool) T {

@@ -199,16 +199,23 @@ export type SiteFilter = 'all' | 'movie' | 'tv' | 'music' | 'anime';
 // fold keeps letters and digits only, so "ThePirateBay" and "The Pirate Bay (Prowlarr)" meet.
 const fold = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-// siteChoices is every built-in site not added yet, the suggested ones first.
-// A site that came in through Jackett or Prowlarr is an ordinary feed, so it is
-// also known by its name.
-export function siteChoices(have: readonly { site?: string; name: string }[]): SiteChoice[] {
-	// Any number of UNIT3D trackers can be added.
-	const taken = (s: (typeof builtInSites)[number]) => s.id !== 'unit3d' && have.some((h) => h.site === s.id || fold(h.name).startsWith(fold(s.name)));
+// allSites is every built-in site, the suggested ones first.
+export function allSites(): SiteChoice[] {
 	return builtInSites
-		.filter((s) => !taken(s))
 		.map((s) => ({ ...s, anime: animeSites.includes(s.id), language: siteLanguage[s.id] ?? '', suggested: suggested.includes(s.id) }))
 		.sort((x, y) => (x.suggested === y.suggested ? 0 : x.suggested ? -1 : 1) || suggested.indexOf(x.id) - suggested.indexOf(y.id));
+}
+
+// siteTaken finds the Source a built-in site was already added as.
+// A site that came in through Jackett or Prowlarr is an ordinary feed, so it is
+// also known by its name. Any number of UNIT3D trackers can be added.
+export function siteTaken<T extends { site?: string; name: string }>(s: Pick<SiteChoice, 'id' | 'name'>, have: readonly T[]): T | undefined {
+	return s.id === 'unit3d' ? undefined : have.find((h) => h.site === s.id || fold(h.name).startsWith(fold(s.name)));
+}
+
+// siteChoices is every built-in site not added yet.
+export function siteChoices(have: readonly { site?: string; name: string }[]): SiteChoice[] {
+	return allSites().filter((s) => !siteTaken(s, have));
 }
 
 // siteFits says whether a site belongs under a media filter; anime sites stay out of Movies and TV shows.

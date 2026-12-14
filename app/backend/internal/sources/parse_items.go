@@ -16,7 +16,7 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 	}
 	out := make([]Item, 0, len(x.Items))
 	for _, it := range x.Items {
-		i := Item{Title: strings.TrimSpace(it.Title), GUID: it.GUID, Link: it.Enclosure.URL, Size: it.Enclosure.Length, Protocol: protocol,
+		i := Item{Title: strings.TrimSpace(it.Title), GUID: it.GUID, Link: strings.TrimSpace(it.Enclosure.URL), Size: it.Enclosure.Length, Protocol: protocol,
 			InfoURL: itemInfoURL(it.Comments, it.GUID)}
 		if i.Link == "" {
 			i.Link = strings.TrimSpace(it.Link)

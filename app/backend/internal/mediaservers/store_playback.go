@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strconv"
 	"time"
 
@@ -21,6 +22,7 @@ type playbackState struct {
 
 type PlaybackEntry struct {
 	ID         int64          `db:"id" json:"id"`
+	ServerID   int64          `db:"media_server_id" json:"server_id"`
 	Session    string         `db:"session_key" json:"-"`
 	Account    string         `db:"account_key" json:"account"`
 	Item       string         `db:"item_key" json:"-"`
@@ -53,7 +55,7 @@ type playbackSource struct {
 // between them could let a snapshot from the old connection use the new generation.
 func playbackServers(ctx context.Context, q database.Lister) ([]playbackSource, error) {
 	return database.Select[playbackSource](ctx, q, `(SELECT media_servers.*, COALESCE(plex_playback_state.generation, 0) AS playback_generation
-		FROM media_servers LEFT JOIN plex_playback_state ON media_server_id = media_servers.id)`, "kind = 'plex' AND monitor_playback = 1")
+		FROM media_servers LEFT JOIN plex_playback_state ON media_server_id = media_servers.id)`, "kind IN ('plex', 'jellyfin', 'emby') AND monitor_playback = 1")
 }
 
 func playbackStateFor(ctx context.Context, q database.Querier, id int64) (playbackState, error) {
@@ -83,7 +85,7 @@ func resetPlayback(ctx context.Context, tx *sql.Tx, id int64, clear bool) error 
 
 func currentPlayback(ctx context.Context, tx *sql.Tx, id, generation int64) (playbackState, bool, error) {
 	var enabled bool
-	err := tx.QueryRowContext(ctx, "SELECT kind = 'plex' AND monitor_playback = 1 FROM media_servers WHERE id = ?", id).Scan(&enabled)
+	err := tx.QueryRowContext(ctx, "SELECT kind IN ('plex', 'jellyfin', 'emby') AND monitor_playback = 1 FROM media_servers WHERE id = ?", id).Scan(&enabled)
 	if errors.Is(err, sql.ErrNoRows) {
 		return playbackState{}, false, nil
 	}
@@ -122,6 +124,7 @@ func savePlaybackSnapshot(ctx context.Context, store *database.Store, id, genera
 			return err
 		}
 		atText := database.FormatTime(at)
+		var keys map[string]int64
 		for _, entry := range open {
 			key := playbackKey{Session: entry.Session, Account: entry.Account, Item: entry.Item}
 			sample, found := samples[key]
@@ -149,6 +152,17 @@ func savePlaybackSnapshot(ctx context.Context, store *database.Store, id, genera
 				}
 			}
 			bound := entry
+			// The ids can come a little later than the play when the server is slow.
+			if bound.TitleID == nil && len(sample.guids) > 0 && at.Sub(entry.StartedAt) < time.Minute {
+				if keys == nil {
+					if keys, err = mediafiles.TitlesBySourceID(ctx, tx); err != nil {
+						return err
+					}
+				}
+				if bound.TitleID = playbackTitle(sample, keys); bound.TitleID != nil {
+					bound.SourcePart = "" // finds the file again, now within the title
+				}
+			}
 			if sample.file != "" && sample.file != entry.SourcePart {
 				bound.SourcePart, bound.FileID, bound.VersionID = sample.file, nil, nil
 				if err := bindPlaybackFile(ctx, tx, server, &bound); err != nil {
@@ -169,9 +183,10 @@ func savePlaybackSnapshot(ctx context.Context, store *database.Store, id, genera
 			delete(samples, key)
 		}
 		if len(samples) > 0 {
-			keys, err := mediafiles.TitlesBySourceID(ctx, tx)
-			if err != nil {
-				return err
+			if keys == nil {
+				if keys, err = mediafiles.TitlesBySourceID(ctx, tx); err != nil {
+					return err
+				}
 			}
 			for key, sample := range samples {
 				// The same person picking the same item up again soon, from where
@@ -237,6 +252,15 @@ type playbackPage struct {
 	Methods    []playbackMethod    `json:"methods"`
 	TopTitles  []playbackRank      `json:"top_titles"`
 	TopViewers []playbackRank      `json:"top_viewers"`
+	Days       []playbackDay       `json:"days"`
+	// Unavailable names the servers behind Stale in the view of every server.
+	Unavailable []string `json:"unavailable,omitempty"`
+}
+
+type playbackDay struct {
+	Day     string `db:"day" json:"day"`
+	Plays   int    `db:"plays" json:"plays"`
+	WatchMS int64  `db:"watch_ms" json:"watch_ms"`
 }
 
 type playbackMethod struct {
@@ -265,6 +289,8 @@ type playbackViewEntry struct {
 	PlaybackEntry
 	Poster  string `db:"-" json:"poster,omitempty"`
 	Version string `db:"-" json:"version,omitempty"`
+	// Server is named only in the view of every server.
+	Server string `db:"-" json:"server,omitempty"`
 }
 
 func playbackThumb(ctx context.Context, q database.Querier, server, play int64) (string, error) {
@@ -273,7 +299,7 @@ func playbackThumb(ctx context.Context, q database.Querier, server, play int64) 
 	return path, err
 }
 
-func addPlaybackLabels(ctx context.Context, q database.Lister, server int64, groups ...[]playbackViewEntry) error {
+func addPlaybackLabels(ctx context.Context, q database.Lister, groups ...[]playbackViewEntry) error {
 	var titleIDs, versionIDs []int64
 	for _, rows := range groups {
 		for _, row := range rows {
@@ -293,7 +319,6 @@ func addPlaybackLabels(ctx context.Context, q database.Lister, server int64, gro
 	if err != nil {
 		return err
 	}
-	prefix := "/api/v1/media-servers/" + strconv.FormatInt(server, 10) + "/playback/"
 	for _, rows := range groups {
 		for i := range rows {
 			row := &rows[i]
@@ -301,7 +326,7 @@ func addPlaybackLabels(ctx context.Context, q database.Lister, server int64, gro
 				row.Poster = posters[*row.TitleID]
 			}
 			if row.Poster == "" && row.Thumb != "" {
-				row.Poster = prefix + strconv.FormatInt(row.ID, 10) + "/poster"
+				row.Poster = "/api/v1/media-servers/" + strconv.FormatInt(row.ServerID, 10) + "/playback/" + strconv.FormatInt(row.ID, 10) + "/poster"
 			}
 			if row.VersionID != nil {
 				row.Version = versions[*row.VersionID]
@@ -311,31 +336,65 @@ func addPlaybackLabels(ctx context.Context, q database.Lister, server int64, gro
 	return nil
 }
 
+// playbackShow names the show of an episode ("Show · Episode"), or the movie.
+const playbackShow = "CASE WHEN instr(title, ' · ') > 0 THEN substr(title, 1, instr(title, ' · ') - 1) ELSE title END"
+
+// readPlayback reads one server, or every server when m has no id.
 func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filter playbackFilter, now time.Time) (playbackPage, error) {
 	out := playbackPage{Name: m.Name, Enabled: m.MonitorPlayback}
-	state, err := playbackStateFor(ctx, q, m.ID)
-	if err != nil {
-		return out, err
+	scope, scopeArgs, person := "media_server_id = ?", []any{m.ID}, "account_key"
+	untitled := "'/' || item_key"
+	watched := []int64{m.ID}
+	names := map[int64]string{}
+	if m.ID == 0 {
+		// Account numbers repeat between servers, so a name is one person there.
+		scope, scopeArgs, person, watched = "1=1", nil, "CASE WHEN person = '' THEN media_server_id || ':' || account_key ELSE lower(person) END", nil
+		untitled = "lower(title)"
+		servers, err := database.Select[domain.MediaServer](ctx, q, "media_servers", "1=1")
+		if err != nil {
+			return out, err
+		}
+		for _, s := range servers {
+			names[s.ID] = s.Name
+			if s.MonitorPlayback {
+				watched, out.Enabled = append(watched, s.ID), true
+			}
+		}
 	}
-	out.LastSeenAt = state.lastSeen
-	out.Stale = state.stale
-	if state.lastSeen != nil {
-		at, err := time.Parse(database.TimeLayout, *state.lastSeen)
-		out.Stale = out.Stale || err != nil || now.Sub(at) > playbackMaxGap
+	for _, id := range watched {
+		state, err := playbackStateFor(ctx, q, id)
+		if err != nil {
+			return out, err
+		}
+		stale := state.stale
+		if state.lastSeen != nil {
+			at, err := time.Parse(database.TimeLayout, *state.lastSeen)
+			stale = stale || err != nil || now.Sub(at) > playbackMaxGap
+			if out.LastSeenAt == nil || *state.lastSeen > *out.LastSeenAt {
+				out.LastSeenAt = state.lastSeen
+			}
+		}
+		if stale {
+			out.Stale = true
+			if m.ID == 0 {
+				out.Unavailable = append(out.Unavailable, names[id])
+			}
+		}
 	}
-	out.Active, err = database.Select[playbackViewEntry](ctx, q, "plex_playbacks", "media_server_id = ? AND ended_at IS NULL ORDER BY started_at, id", m.ID)
+	var err error
+	out.Active, err = database.Select[playbackViewEntry](ctx, q, "plex_playbacks", scope+" AND ended_at IS NULL ORDER BY started_at, id", scopeArgs...)
 	if err != nil {
 		return out, err
 	}
 	out.People, err = database.Select[playbackPerson](ctx, q,
-		"(SELECT account_key, MAX(person) AS name FROM plex_playbacks WHERE media_server_id = ? GROUP BY account_key)", "1=1 ORDER BY name, account_key", m.ID)
+		"(SELECT "+person+" AS account_key, MAX(person) AS name FROM plex_playbacks WHERE "+scope+" GROUP BY 1)", "1=1 ORDER BY name, account_key", scopeArgs...)
 	if err != nil {
 		return out, err
 	}
-	where := "media_server_id = ? AND ended_at IS NOT NULL"
-	args := []any{m.ID}
+	where := scope + " AND ended_at IS NOT NULL"
+	args := slices.Clone(scopeArgs)
 	if filter.account != "" {
-		where += " AND account_key = ?"
+		where += " AND " + person + " = ?"
 		args = append(args, filter.account)
 	}
 	if filter.title != "" {
@@ -350,7 +409,7 @@ func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filt
 		where += " AND started_at < ?"
 		args = append(args, filter.until)
 	}
-	if err := q.QueryRowContext(ctx, "SELECT COUNT(*), COALESCE(SUM(watch_ms), 0), COUNT(DISTINCT account_key) FROM plex_playbacks WHERE "+where, args...).Scan(&out.Plays, &out.WatchMS, &out.Viewers); err != nil {
+	if err := q.QueryRowContext(ctx, "SELECT COUNT(*), COALESCE(SUM(watch_ms), 0), COUNT(DISTINCT "+person+") FROM plex_playbacks WHERE "+where, args...).Scan(&out.Plays, &out.WatchMS, &out.Viewers); err != nil {
 		return out, err
 	}
 	out.Methods, err = database.Select[playbackMethod](ctx, q, "(SELECT method, COUNT(*) AS plays FROM plex_playbacks WHERE "+where+" GROUP BY method)", "1=1 ORDER BY plays DESC, method", args...)
@@ -359,13 +418,18 @@ func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filt
 	}
 	rank := func(key, name string) ([]playbackRank, error) {
 		return database.Select[playbackRank](ctx, q, "(SELECT "+key+" AS rank_key, MAX("+name+") AS name, COUNT(*) AS plays, COALESCE(SUM(watch_ms), 0) AS watch_ms FROM plex_playbacks WHERE "+where+
-			" GROUP BY "+key+")", "1=1 ORDER BY watch_ms DESC, plays DESC, rank_key LIMIT 5", args...)
+			" GROUP BY 1)", "1=1 ORDER BY watch_ms DESC, plays DESC, rank_key LIMIT 5", args...)
 	}
-	out.TopTitles, err = rank("item_key", "title")
+	out.TopTitles, err = rank("COALESCE('#' || title_id, CASE WHEN instr(title, ' · ') > 0 THEN lower("+playbackShow+") ELSE "+untitled+" END)", playbackShow)
 	if err != nil {
 		return out, err
 	}
-	out.TopViewers, err = rank("account_key", "person")
+	out.TopViewers, err = rank(person, "person")
+	if err != nil {
+		return out, err
+	}
+	out.Days, err = database.Select[playbackDay](ctx, q, "(SELECT substr(started_at, 1, 10) AS day, COUNT(*) AS plays, COALESCE(SUM(watch_ms), 0) AS watch_ms FROM plex_playbacks WHERE "+where+
+		" GROUP BY 1)", "1=1 ORDER BY day", args...)
 	if err != nil {
 		return out, err
 	}
@@ -373,5 +437,10 @@ func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filt
 	if err != nil {
 		return out, err
 	}
-	return out, addPlaybackLabels(ctx, q, m.ID, out.Active, out.History)
+	for _, rows := range [][]playbackViewEntry{out.Active, out.History} {
+		for i := range rows {
+			rows[i].Server = names[rows[i].ServerID]
+		}
+	}
+	return out, addPlaybackLabels(ctx, q, out.Active, out.History)
 }
