@@ -965,6 +965,7 @@ hdmovielogo
 hdr
 head
 headers
+heading
 health
 health_checked_at
 health_reason
@@ -1717,6 +1718,7 @@ picture_big
 picture_xl
 pictures
 pin
+pinned
 place
 place_of_birth
 placed_by
@@ -2060,6 +2062,7 @@ secret
 secret_set
 secrets_set
 section
+section_weight
 sections
 secure_url
 security
@@ -2146,6 +2149,7 @@ shown
 shows
 shows_per_week
 side
+sidebar
 sign_in
 sign_in_id
 sign_in_name
