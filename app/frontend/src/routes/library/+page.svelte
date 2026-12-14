@@ -259,6 +259,7 @@
 	}
 	function clearFilters() {
 		filter = { ...noFilter };
+		rememberMine(false);
 		clearSearch();
 	}
 	function setSort(key: SortKey, dir?: SortDir) {
@@ -287,7 +288,7 @@
 			sort = { ...sv.sort };
 			saveSort(myId ?? session.s?.id, kind, sort);
 		}
-		setFilter(sv.filter);
+		setFilter({ mine: false, ...sv.filter });
 	}
 	function forget(name: string) {
 		saved = saved.filter((s) => s.name !== name);

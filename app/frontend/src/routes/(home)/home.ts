@@ -401,6 +401,8 @@ export interface AskProgress {
 export interface HomeAnswer {
 	rows: HomeRow[];
 	owner: boolean;
+	// Set with the personal view on.
+	personal?: boolean;
 	kid: boolean;
 	arrived: HomeCard[];
 	new_seasons: HomeCard[];

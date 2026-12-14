@@ -30,10 +30,12 @@ export function createLibraryMarks(me: () => number | undefined, seesAnyone: () 
 	let anyone = $state<Set<number> | null>(null);
 	const test = (t: TitleView) => followed!.has(t.id) || watchedNow.ix.movies.has(t.id) || !!watchedNow.ix.shows[t.id] || linkedPeople(t).some((p) => p.id === me());
 	$effect(() => {
-		void refreshWatched();
-		void api.get<{ follows: { title_id?: number }[] }>('/my/follows').then((r) => (followed = new Set((r.follows ?? []).flatMap((f) => (f.title_id ? [f.title_id] : [])))), () => {});
 		untrack(() => {
-			if (!new URLSearchParams(location.search).has('mine') && remembersMine()) restore();
+			void refreshWatched();
+			void api.get<{ follows: { title_id?: number }[] }>('/my/follows').then((r) => (followed = new Set((r.follows ?? []).flatMap((f) => (f.title_id ? [f.title_id] : [])))), () => {});
+			// An address that already names its own filters is shown as it is.
+			const plain = [...new URLSearchParams(location.search).keys()].every((k) => ['kind', 'sort', 'dir', 'group', 'missing', 'layout'].includes(k));
+			if (plain && remembersMine()) restore();
 		});
 	});
 	// Read at most once a minute.
