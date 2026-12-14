@@ -13,7 +13,7 @@
 	import '../app.css';
 	// Retro and own themes may ask for Anton titles; the browser fetches the file only when a page uses it.
 	import '#lib/ui/anton.css';
-	import { onMount, tick, type Snippet } from 'svelte';
+	import { onMount, setContext, tick, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
 	import { hideReconnecting, loaderReady, navEnded, navWatch, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
@@ -56,7 +56,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import { trackInputModality } from './(frame)/focus.ts';
 	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
-	import { forgetPluginPages, pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
+	import { forgetPluginPages, pagesNow, refreshPluginPages, SIDEBAR_ROWS, type SidebarRows } from '#lib/ui/plugin-pages.svelte.ts';
 	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
@@ -385,6 +385,8 @@
 		};
 	});
 	// Plugin pages the owner opened to this person. The owner reaches every page from its plugin's card.
+	// Pinned pages are left out: a spot is named by a row of the app's own.
+	setContext<SidebarRows>(SIDEBAR_ROWS, () => sections.filter((s) => !s.id.startsWith('plugin-')).map((s) => ({ id: s.id, label: s.label, items: s.items.filter((i) => !i.href.startsWith('/add-ons/')) })));
 	const sharedPages = $derived(session.s.state === 'signed_in' && session.s.role !== 'owner' ? pagesNow.list : []);
 	const pageHref = (p: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`);
 	// The last three themes used here, the one in use first when it is not among them.

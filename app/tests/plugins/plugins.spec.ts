@@ -1468,7 +1468,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await signIn(page, owner());
 		await withFake(page, []);
 		let running = true;
-		const pinned = new Set<string>();
+		const pinned = new Map<string, { section: string; after?: string } | undefined>();
 		page.on('request', (r) => {
 			const u = new URL(r.url()).pathname;
 			if (r.method() === 'POST' && u.endsWith('/mcp-server/stop')) running = false;
@@ -1476,12 +1476,14 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		});
 		const pages = [
 			{ plugin: 'mcp-server', id: 'live', title: 'Live Activity', sidebar: { section: 'activity', weight: 1 } },
-			{ plugin: 'mcp-server', id: 'guide', title: 'TV Guide', sidebar: { section: 'live-tv', heading: 'Live TV' } }
+			{ plugin: 'mcp-server', id: 'guide', title: 'TV Guide', sidebar: { section: 'live-tv', heading: 'Live TV' } },
+			{ plugin: 'mcp-server', id: 'long', title: 'A page with a very long title that has to fit' }
 		];
-		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? pages.map((p) => ({ ...p, pinned: pinned.has(p.id) })) : [] } }));
+		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? pages.map((p) => ({ ...p, pinned: pinned.has(p.id), place: pinned.get(p.id) })) : [] } }));
 		await page.route('**/api/v1/plugins/mcp-server/pages/*', (route) => {
 			const id = new URL(route.request().url()).pathname.split('/').at(-1)!;
-			if (route.request().postDataJSON().pinned) pinned.add(id);
+			const sent = route.request().postDataJSON();
+			if (sent.pinned) pinned.set(id, sent.place);
 			else pinned.delete(id);
 			return route.fulfill({ status: 204 });
 		});
@@ -1495,7 +1497,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await page.goto('/add-ons#mcp-server');
 		await page.getByRole('tab', { name: /Can access/ }).click();
 		const switches = page.getByTestId('plugin-page-pin');
-		await expect(switches).toHaveCount(2);
+		await expect(switches).toHaveCount(3);
 		for (const i of [0, 1]) await expect(switches.nth(i)).not.toBeChecked();
 		// A list read that was answered before the pin was saved, and lands after it, must not undo the switch.
 		let late = true;
@@ -1523,6 +1525,38 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		const names = (await menu.getByRole('link').allInnerTexts()).map((x) => x.trim());
 		expect(names.indexOf('Live Activity')).toBe(names.indexOf('History') + 1);
 		await expect(menu.getByText('Live TV', { exact: true })).toBeVisible();
+		await closeMenu();
+		// The owner moves the guide: the plugin's own section goes, and the link sits after the row they picked.
+		await page.goto('/add-ons#mcp-server');
+		await page.reload();
+		await page.getByRole('tab', { name: /Can access/ }).click();
+		const where = page.getByRole('combobox', { name: 'Where TV Guide goes in the sidebar' });
+		await expect(where).toHaveValue('');
+		// Two choices in a row, as arrow keys make them: the first save is slow, and the last choice is the one that stays.
+		let slow = true;
+		await page.route('**/api/v1/plugins/mcp-server/pages/guide', async (route) => {
+			if (slow) {
+				slow = false;
+				await new Promise((r) => setTimeout(r, 1000));
+			}
+			return route.fallback();
+		});
+		await where.selectOption({ label: 'Top of Library' });
+		await where.selectOption({ label: 'After Downloads' });
+		await page.waitForTimeout(1500);
+		await page.waitForTimeout(500);
+		await expect(where.locator('option:checked')).toHaveText('After Downloads');
+		expect(pinned.get('guide')).toEqual({ section: 'activity', after: '/downloads' });
+		await noSidewaysScroll(page);
+		const long = (await page.getByRole('link', { name: /very long title/ }).last().boundingBox())!;
+		const who = (await page.getByRole('combobox', { name: /Who can open A page with/ }).boundingBox())!;
+		expect(long.x + long.width <= who.x || long.y + long.height <= who.y).toBe(true);
+		await page.screenshot({ path: test.info().outputPath(`place-${width}.png`) });
+		await page.keyboard.press('Escape');
+		await openMenu();
+		const moved = (await menu.getByRole('link').allInnerTexts()).map((x) => x.trim());
+		expect(moved.slice(moved.indexOf('Downloads'), moved.indexOf('Downloads') + 4)).toEqual(['Downloads', 'TV Guide', 'History', 'Live Activity']);
+		await expect(menu.getByText('Live TV', { exact: true })).toHaveCount(0);
 		await closeMenu();
 		const row = page.locator('[data-testid="plugin-row"][data-id="mcp-server"]');
 		await row.getByTestId('plugin-card-stop').click();

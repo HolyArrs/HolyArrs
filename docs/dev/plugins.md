@@ -318,7 +318,7 @@ Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the M
 
 ### A place in the sidebar
 
-The owner can put a page in the sidebar with its **In the sidebar** switch, in the plugin's details. No page is there until they do. A plugin can suggest where it goes:
+The owner can put a page in the sidebar with its **In the sidebar** switch, in the plugin's details. No page is there until they do. A plugin can suggest where it goes, and the owner can move it:
 
 ```json
 {"id": "live", "title": "Live activity", "file": "live.html", "sidebar": {"section": "activity", "weight": 2}}

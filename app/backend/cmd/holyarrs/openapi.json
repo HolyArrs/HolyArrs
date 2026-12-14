@@ -30078,6 +30078,20 @@
                   },
                   "kids": {
                     "type": "boolean"
+                  },
+                  "pinned": {
+                    "type": "boolean"
+                  },
+                  "place": {
+                    "properties": {
+                      "after": {
+                        "type": "string"
+                      },
+                      "section": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
                   }
                 },
                 "type": "object"
@@ -30090,7 +30104,7 @@
             "description": "Saved"
           }
         },
-        "summary": "Who may open a plugin page",
+        "summary": "Who may open a plugin page, or its place in the sidebar",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"
