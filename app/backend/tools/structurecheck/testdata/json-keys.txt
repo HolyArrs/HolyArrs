@@ -34,6 +34,7 @@ MarkStatus
 MaxParentalRating
 MediaContainer
 MediaInfo
+MediaSourceId
 Metadata
 Metascore
 MinPostTime
