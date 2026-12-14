@@ -366,6 +366,7 @@ func (s *Searcher) loadAlbum(ctx context.Context, ti mediafiles.Title, ver media
 	for i := range slots {
 		byItem[slots[i].ItemID] = &slots[i]
 	}
+	curBatch := newSlotCurrentBatch(ctx, db, ti, ver, slots, set.pr)
 	albumKept := part.KeepUpToDate && part.Included && part.DroppedAt == nil
 	for _, it := range its {
 		t := trackSlot{it: it, sl: byItem[it.ID], disc: 1}
@@ -374,7 +375,7 @@ func (s *Searcher) loadAlbum(ctx context.Context, ti mediafiles.Title, ver media
 		}
 		t.kept = it.KeepUpToDate && albumKept && ver.KeepUpToDate && ti.KeepUpToDate
 		if t.sl != nil {
-			t.cur, t.hasFile = currentOfFile(ctx, db, ti, *t.sl, set.pr)
+			t.cur, t.hasFile = curBatch.of(ctx, db, it, *t.sl)
 		}
 		set.tracks = append(set.tracks, t)
 	}
