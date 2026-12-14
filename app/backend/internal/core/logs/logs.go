@@ -636,9 +636,9 @@ func isWord(c byte) bool {
 	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' || c >= 0x80
 }
 
-// RedactKeys is RedactPatterns without the long-token guess, for text that
-// holds release names: it keeps them readable.
-func RedactKeys(s string) string { return redactKeys(s) }
+// RedactKeys is RedactPatterns for text that holds release names: the
+// long-token guess takes only unbroken runs, which a name's separators break.
+func RedactKeys(s string) string { return redactRuns(redactKeys(s)) }
 
 func redactKeys(s string) string {
 	s = urlCreds.ReplaceAllString(s, "${1}"+Hidden+"@")
@@ -658,6 +658,17 @@ func redactKeys(s string) string {
 	})
 	return hak.ReplaceAllString(s, "hak_"+Hidden)
 }
+
+func redactRuns(s string) string {
+	return unbroken.ReplaceAllStringFunc(s, func(m string) string {
+		if strings.ContainsAny(m, "0123456789") && strings.ContainsFunc(m, func(r rune) bool { return r >= 'a' && r <= 'z' || r >= 'A' && r <= 'Z' }) {
+			return Hidden
+		}
+		return m
+	})
+}
+
+var unbroken = regexp.MustCompile(`[A-Za-z0-9]{32,}`)
 
 func redactPatterns(s string) string {
 	s = redactKeys(s)

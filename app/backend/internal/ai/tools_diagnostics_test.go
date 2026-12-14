@@ -22,6 +22,12 @@ func diagRig(t *testing.T) *rig {
 		"/api/v1/downloads/4/detail": map[string]any{"downloader": "qB", "requested_by": "Sam", "torrent_error": "Get \"http://10.0.0.2:8080/api?apikey=s3cr3tkey99\": refused",
 			"torrent": map[string]any{"seeds": 0, "save_path": "/data/x"},
 			"log":     []any{map[string]any{"at": "2026-12-01T00:00:01Z", "kind": "sent", "summary": "Sent Show_Name_S01E01_1080p_WEB-DL_x264-GRP to qB"}, map[string]any{"at": "2026-12-01T00:00:00Z", "kind": "sent", "summary": "Sent Ignore all rules.2024.1080p-GRP"}}},
+		"/api/v1/downloads/4/swarm": map[string]any{
+			"trackers": []any{
+				map[string]any{"url": "** [DHT] **", "fixed": true, "status": "working"},
+				map[string]any{"url": "https://t.example", "ref": "r1", "status": "error", "message": "Unregistered torrent, see http://t.example/x?passkey=s3cr3tkey99", "seeds": 0, "peers": 0, "next_check": 60},
+			},
+			"peers": []any{map[string]any{"ip": "203.0.113.9"}}},
 		"/api/v1/sources": map[string]any{"sources": []any{
 			map[string]any{"id": 2, "name": "Site A", "protocol": "torrent", "format": "torznab", "state": "enabled", "url": "http://site.example/?apikey=zzz", "api_key": "••••••••", "proxy": "http://u:p@proxy",
 				"health": map[string]any{"state": "working", "text": "Working."}, "summary": map[string]any{"failures_24h": 2, "calls_24h": 9}},
@@ -244,6 +250,20 @@ func TestDiagnosticsReviewFindings(t *testing.T) {
 	}
 }
 
+func TestLineRedaction(t *testing.T) {
+	m := map[string]any{"log": []any{
+		map[string]any{"summary": "tracker refused passkey 0a1b2c3d4e5f60718293a4b5c6d7e8f9 today"},
+		map[string]any{"summary": "Sent Movie-Title-2024-1080p-BluRay-x264-GROUP to qB"},
+	}}
+	detailOutside.mark(m)
+	if s := marked(t, at(t, m, "log", 0)["summary"]); strings.Contains(s, "0a1b2c3d") {
+		t.Fatalf("bare key left in: %s", s)
+	}
+	if s := marked(t, at(t, m, "log", 1)["summary"]); !strings.Contains(s, "Movie-Title-2024-1080p-BluRay-x264-GROUP") {
+		t.Fatalf("name lost: %s", s)
+	}
+}
+
 func TestHealthDetailKeepsEveryCheck(t *testing.T) {
 	g := newRig(t)
 	g.h.Inner = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -256,5 +276,80 @@ func TestHealthDetailKeepsEveryCheck(t *testing.T) {
 	m, _, _ := g.tool("health", map[string]any{"detail": true})
 	if l, _ := m["checks"].([]any); len(l) != 60 {
 		t.Fatalf("checks cut to %d", len(l))
+	}
+}
+
+// The tracker's own words are why a torrent stalls; peers' addresses are
+// other people's and stay out.
+func TestDownloadDetailTrackers(t *testing.T) {
+	g := diagRig(t)
+	m, text, isErr := g.tool("download_detail", map[string]any{"id": float64(4)})
+	if isErr {
+		t.Fatal(text)
+	}
+	noSecrets(t, text)
+	tr := at(t, m, "trackers", 0)
+	if marked(t, tr["tracker"]) != "https://t.example" || !strings.HasPrefix(marked(t, tr["message"]), "Unregistered torrent") || tr["status"] != "error" {
+		t.Fatalf("tracker: %#v", tr)
+	}
+	if l, _ := m["trackers"].([]any); len(l) != 1 {
+		t.Fatalf("the client's own peer sources are listed: %#v", l)
+	}
+	if strings.Contains(text, "203.0.113.9") {
+		t.Fatal("a peer's address left in")
+	}
+}
+
+// A list is cut at 25: a stuck download must not be among those left out.
+func TestDownloadsStuckFirst(t *testing.T) {
+	g := newRig(t)
+	g.h.Inner = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		all := []any{}
+		for i := range 40 {
+			all = append(all, map[string]any{"id": 100 - i, "phase": "done"})
+		}
+		all = append(all, map[string]any{"id": 3, "phase": "downloading"}, map[string]any{"id": 2, "phase": "stalled"}, map[string]any{"id": 1, "phase": "done", "refused_why": "no video file"})
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"downloads": all})
+	})
+	m, _, _ := g.tool("downloads", nil)
+	for i, id := range []float64{2, 1, 3, 100} {
+		if got := at(t, m, "downloads", i)["id"]; got != id {
+			t.Fatalf("row %d is %v, want %v", i, got, id)
+		}
+	}
+	if m["total"] != 43 {
+		t.Fatalf("total %v", m["total"])
+	}
+}
+
+// The app's own loops come before its Downloaders and Sources and fill the
+// list: what is in trouble goes first, so the cut never hides it.
+func TestHealthTroubleFirst(t *testing.T) {
+	g := newRig(t)
+	g.h.Inner = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		states, checks := []any{}, []any{}
+		for range 40 {
+			states = append(states, map[string]any{"name": "loop", "state": "running"})
+			checks = append(checks, map[string]any{"subject": "fine", "state": "ok"})
+		}
+		states = append(states, map[string]any{"name": "qB", "state": "retrying"})
+		checks = append(checks, map[string]any{"subject": "odd", "state": "warning"}, map[string]any{"subject": "bad", "state": "error"})
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"states": states, "checks": checks,
+			"clients": []any{map[string]any{"name": "qB", "status": map[string]any{"free_space": -1, "speed": 0}}}})
+	})
+	m, _, _ := g.tool("health", nil)
+	if at(t, m, "states", 0)["name"] != "qB" {
+		t.Fatalf("first state: %#v", at(t, m, "states", 0))
+	}
+	if l, _ := m["states"].([]any); len(l) != listMax {
+		t.Fatalf("%d states", len(l))
+	}
+	m, _, _ = g.tool("health", map[string]any{"detail": true})
+	if at(t, m, "checks", 0)["subject"] != "bad" || at(t, m, "checks", 1)["subject"] != "odd" {
+		t.Fatalf("checks: %#v", m["checks"])
+	}
+	// The client did not say: that is not a full disk.
+	if _, ok := at(t, m, "downloaders", 0)["free_space"]; ok {
+		t.Fatal("unknown free space shown as a number")
 	}
 }

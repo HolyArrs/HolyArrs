@@ -474,10 +474,6 @@ func toolCalendar(h *Handlers, r *http.Request, who webserver.Caller, args map[s
 	return h.read(r, who, "/api/v1/calendar?from="+from.Format("2006-01-02")+"&to="+to.Format("2006-01-02"))
 }
 
-func toolDownloads(h *Handlers, r *http.Request, who webserver.Caller, _ map[string]any) (any, error) {
-	return h.read(r, who, "/api/v1/downloads/view")
-}
-
 func toolNeedsDecision(h *Handlers, r *http.Request, who webserver.Caller, _ map[string]any) (any, error) {
 	return h.read(r, who, "/api/v1/needs-decision")
 }

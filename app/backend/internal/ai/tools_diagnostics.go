@@ -21,10 +21,40 @@ var (
 	detailOutside   = outside{
 		names:  []string{"download.name", "download.tags", "download.category", "download.tracker"},
 		lines:  []string{"download.text", "download.refused_why", "log.summary"},
-		errors: []string{"torrent_error"},
+		errors: []string{"torrent_error", "trackers.tracker", "trackers.message"},
 	}
 	healthOutside = outside{errors: []string{"states.reason", "checks.message", "downloaders.error"}}
 )
+
+func toolDownloads(h *Handlers, r *http.Request, who webserver.Caller, _ map[string]any) (any, error) {
+	v, err := h.read(r, who, "/api/v1/downloads/view")
+	out, ok := v.(map[string]any)
+	if err != nil || !ok {
+		return v, err
+	}
+	// The answer is cut to its first rows, so the ones that need a look go
+	// first, then what is moving, then the finished ones.
+	if list, ok := out["downloads"].([]any); ok {
+		slices.SortStableFunc(list, func(a, b any) int { return downloadRank(a) - downloadRank(b) })
+		out["total"] = len(list)
+	}
+	return out, nil
+}
+
+// downloadRank orders the downloads for an AI: 0 stuck, 1 under way, 2 done.
+func downloadRank(v any) int {
+	row, _ := v.(map[string]any)
+	phase, _ := row["phase"].(string)
+	switch {
+	case row["replaced"] == true:
+		return 2 // a failed copy HolyArrs already moved on from
+	case phase == "stalled", phase == "failed", phase == "needs_a_decision", row["refused_why"] != nil && row["refused_why"] != "":
+		return 0
+	case phase == "done", phase == "removed", phase == "vanished":
+		return 2
+	}
+	return 1
+}
 
 // toolDownloadDetail is one download's row from the Downloads screen, with
 // the Info and Log its details pane shows.
@@ -33,10 +63,13 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 	if id <= 0 {
 		return nil, failure{"send id, the number of a download from downloads"}
 	}
-	// The REST read scope does not reach this route, and widening it would
-	// hand it to every read key. This one fixed GET goes through; the key's
-	// See box and the person's permission still apply.
-	code, v := h.call(r, who, webserver.ScopeAdmin, http.MethodGet, fmt.Sprintf("/api/v1/downloads/%d/detail", id), nil)
+	// The REST read scope does not reach the details pane's routes, and
+	// widening it would hand them to every read key. These two fixed GETs go
+	// through; the key's See box and the person's permission still apply.
+	pane := func(part string) (int, any) {
+		return h.call(r, who, webserver.ScopeAdmin, http.MethodGet, fmt.Sprintf("/api/v1/downloads/%d/%s", id, part), nil)
+	}
+	code, v := pane("detail")
 	if code != http.StatusOK {
 		return nil, failure{routeError(code, v)}
 	}
@@ -55,6 +88,22 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 	} else if len(who.HiddenParts) > 0 {
 		// The screen leaves a hidden part's downloads out; so does this.
 		return nil, failure{"no such download"}
+	}
+	if out["torrent"] != nil {
+		// What each tracker last said is often the reason. The same answer
+		// lists the peers' addresses; those stay out.
+		if code, v := pane("swarm"); code == http.StatusOK {
+			trackers := []any{}
+			for _, t := range rows(v, "trackers") {
+				if t["fixed"] == true {
+					continue
+				}
+				item := pick(t, "status", "message", "seeds", "peers")
+				item["tracker"] = t["url"]
+				trackers = append(trackers, item)
+			}
+			out["trackers"] = trackers
+		}
 	}
 	return out, nil
 }
@@ -95,6 +144,10 @@ func toolHealth(h *Handlers, r *http.Request, who webserver.Caller, args map[str
 	if err != nil || !ok {
 		return v, err
 	}
+	if list, ok := out["states"].([]any); ok {
+		troubleFirst(list)
+		out["states"] = list[:min(len(list), listMax)]
+	}
 	if m, err := h.read(r, who, "/api/v1/metadata/health"); err == nil {
 		out["metadata_server"] = m
 	}
@@ -104,6 +157,22 @@ func toolHealth(h *Handlers, r *http.Request, who webserver.Caller, args map[str
 		}
 	}
 	return out, nil
+}
+
+// troubleFirst puts what is broken before what is slow or waiting, and
+// what is fine last.
+func troubleFirst(list []any) {
+	rank := func(v any) int {
+		row, _ := v.(map[string]any)
+		switch row["state"] {
+		case "error", "failed":
+			return 0
+		case "ok", "running":
+			return 2
+		}
+		return 1
+	}
+	slices.SortStableFunc(list, func(a, b any) int { return rank(a) - rank(b) })
 }
 
 // healthDetail adds what the Health page shows: each check, each Downloader
@@ -117,6 +186,7 @@ func healthDetail(h *Handlers, r *http.Request, who webserver.Caller, out map[st
 	for _, c := range rows(checks, "checks") {
 		list = append(list, pick(c, "kind", "subject", "state", "message", "since"))
 	}
+	troubleFirst(list)
 	out["checks"] = list
 
 	clients, err := h.read(r, who, "/api/v1/downloads/clients")
@@ -129,7 +199,10 @@ func healthDetail(h *Handlers, r *http.Request, who webserver.Caller, out map[st
 		item["reachable"] = item["error"] == nil
 		if s, ok := c["status"].(map[string]any); ok {
 			for k, v := range pick(s, "paused", "speed", "up_speed", "free_space", "connection") {
-				item[k] = v
+				// Below zero is a client that did not say.
+				if n, isNum := v.(float64); !isNum || n >= 0 {
+					item[k] = v
+				}
 			}
 		}
 		list = append(list, item)
