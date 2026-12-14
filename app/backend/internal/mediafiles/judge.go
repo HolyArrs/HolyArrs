@@ -547,20 +547,28 @@ func sizeTarget(l SizeLimit, runtime int, lo, hi int64) int64 {
 	return saturatingPositiveMul(l.Preferred, runtime)
 }
 
+// AudioNamed is the Release's audio languages without those that are only
+// words of the matched title or episode. When nothing else named one, the
+// Source's list stands.
+func AudioNamed(rel ReleaseFacts, set SlotSet) []string {
+	p, t := rel.Parse, set.Match.Title
+	if t == nil || len(p.Languages) == 0 || slices.Equal(p.Languages, p.SourceLanguages) {
+		return p.Languages
+	}
+	titles := append([]string{t.Name}, set.EpisodeTitles...)
+	if langs := releasename.WithoutTitleWords(rel.Name, releasename.Hints{Show: t.Kind == "show"}, p.Languages, titles...); len(langs) > 0 {
+		return langs
+	}
+	return p.SourceLanguages
+}
+
 // Judge runs the pipeline of pick-rules.md section 3.1 for one Release.
 // Hard steps all run so every refusal is reported at once.
 func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	if set.Match.Title != nil && rel.Parse.OriginalLanguage == "" {
 		rel.Parse.OriginalLanguage = set.Match.Title.OriginalLanguage
 	}
-	if set.Match.Title != nil && len(rel.Parse.Languages) > 0 {
-		titles := append([]string{set.Match.Title.Name}, set.EpisodeTitles...)
-		rel.Parse.Languages = releasename.WithoutTitleWords(rel.Name, releasename.Hints{Show: set.Match.Title.Kind == "show"}, rel.Parse.Languages, titles...)
-		// Only title words named a language, so the Source's list stands.
-		if len(rel.Parse.Languages) == 0 {
-			rel.Parse.Languages = rel.Parse.SourceLanguages
-		}
-	}
+	rel.Parse.Languages = AudioNamed(rel, set)
 	if set.Match.Title != nil && rel.Parse.TitleYear == 0 {
 		rel.Parse.TitleYear = set.Match.Title.Year
 	}

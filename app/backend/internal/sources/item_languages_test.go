@@ -36,15 +36,6 @@ func TestParseItemsReadsSourceLanguages(t *testing.T) {
 	}
 }
 
-func TestStoredSourceLanguages(t *testing.T) {
-	m := toMap(releasename.Result{})
-	m[sourceLanguagesKey] = []string{"fr"}
-	back := toMap(m)
-	if got := storedSourceLanguages(back); !slices.Equal(got, []string{"fr"}) {
-		t.Errorf("got %v", got)
-	}
-}
-
 // Indexers write one value several ways (#1789); subtitles are never read.
 func TestAddLanguagesListFormats(t *testing.T) {
 	for _, v := range []string{"English - Spanish", "English / Spanish", "English | Spanish", "English; Spanish", "English + Spanish", "eng,spa", "en-US, es-ES"} {
@@ -149,6 +140,53 @@ func TestTitleWordKeepsSourceLanguages(t *testing.T) {
 			if r.Rule == "language" && r.Effect == "fail" {
 				t.Errorf("%s: %+v", c.name, r)
 			}
+		}
+	}
+}
+
+// Languages read from the file's own report (UNIT3D) are facts, so they win
+// over the name, also when a stored Release is judged again (#2161).
+func TestFileReportLanguagesBeatName(t *testing.T) {
+	it := Item{Title: "Title.2017.POLISH.1080p.WEB-GRP", Languages: []string{"en", "pl"}, AudioListed: true}
+	p := parseItem(it, releasename.Hints{})
+	if !slices.Equal(p.Languages, it.Languages) {
+		t.Fatalf("got %v, want the file's %v", p.Languages, it.Languages)
+	}
+	again := Item{Title: it.Title}
+	again.readStored(toMap(toMap(p)))
+	if q := parseItem(again, releasename.Hints{}); !slices.Equal(q.Languages, it.Languages) {
+		t.Errorf("judged again: %v, want %v", q.Languages, it.Languages)
+	}
+	// A tag only a person filled in stays a tag when judged again.
+	tag := Item{Title: it.Title, Languages: it.Languages}
+	again = Item{Title: it.Title}
+	again.readStored(toMap(toMap(parseItem(tag, releasename.Hints{}))))
+	if q := parseItem(again, releasename.Hints{}); !slices.Equal(again.Languages, it.Languages) || !slices.Equal(q.Languages, []string{"pl"}) {
+		t.Errorf("stored tag %v read %v, want pl", again.Languages, q.Languages)
+	}
+}
+
+// A title word is not audio for a Version's languages either (#2161).
+func TestTitleWordVersionAudio(t *testing.T) {
+	en := "en"
+	ti := mediafiles.Title{ID: 1, Name: "The Italian Job", Kind: "movie", OriginalLanguage: &en}
+	ref := mediafiles.TitleRef{ID: 1, Name: ti.Name, Kind: "movie", OriginalLanguage: en}
+	for _, c := range []struct {
+		name   string
+		source []string
+		need   string
+		ok     bool
+	}{
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"en"}, "en", true},
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", nil, "en", true},
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"en", "it"}, "it", true},
+		{"The.Italian.Job.2003.POLISH.1080p.BluRay.x264-GRP", []string{"en", "pl"}, "en", false},
+	} {
+		rel := mediafiles.ReleaseFacts{Name: c.name, Parse: parseItem(Item{Title: c.name, Languages: c.source}, releasename.Hints{})}
+		rel.Parse.Languages = mediafiles.AudioNamed(rel, mediafiles.SlotSet{Match: mediafiles.Match{Title: &ref}})
+		v := copyChoiceVerdict(ti, mediafiles.Version{AudioLanguages: []string{c.need}}, rel, mediafiles.Verdict{Passed: true, Outcome: "chosen"})
+		if v.Passed != c.ok {
+			t.Errorf("%s from %v needing %s: passed %v (%v)", c.name, c.source, c.need, v.Passed, v.Reasons)
 		}
 	}
 }

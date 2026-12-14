@@ -1,6 +1,9 @@
 package importer
 
-import "testing"
+import (
+	"slices"
+	"testing"
+)
 
 // Files held for Review before import: play length, video track, first audio.
 func TestHeldWhy(t *testing.T) {
@@ -85,5 +88,31 @@ func TestLengthOff(t *testing.T) {
 	}
 	if got := LengthOff(map[string]any{"runtime_seconds": 5160}, 39); got != "it plays 86 min but the title runs 39 min; check it is the right one" {
 		t.Errorf("message changed, the translations key on it: %q", got)
+	}
+}
+
+// A name that promises more than the language it shows does not excuse a file
+// holding only that one (#2161).
+func TestNameExcuses(t *testing.T) {
+	for _, c := range []struct {
+		name string
+		want []string
+	}{
+		{"Title.2017.POLISH.1080p.WEB-GRP", []string{"pl"}},
+		{"Title.2017.POLISH.MULTi-Subs.1080p.WEB-GRP", []string{"pl"}},
+		{"Title.2017.POLISH.MULTi.1080p.WEB-GRP", nil},
+		{"Title.2017.POLISH.DUAL.1080p.WEB-GRP", nil},
+		{"Title.2017.German.DL.1080p.WEB-GRP", nil},
+		{"Title.2017.1080p.WEB-GRP", nil},
+	} {
+		got := nameExcuses("/d/"+c.name+"/"+c.name+".mkv", c.name)
+		slices.Sort(got)
+		if got = slices.Compact(got); !slices.Equal(got, c.want) {
+			t.Errorf("%s excuses %v, want %v", c.name, got, c.want)
+		}
+	}
+	// A scrambled or plain file name says nothing the Release name must undo.
+	if got := nameExcuses("/d/x/Title.POLISH.mkv", "Title.2017.POLISH.MULTi.1080p.WEB-GRP"); len(got) != 0 {
+		t.Errorf("the Release promises more, so the file name excuses nothing: %v", got)
 	}
 }
