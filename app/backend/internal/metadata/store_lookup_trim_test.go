@@ -31,99 +31,63 @@ func explainLookupPlan(t *testing.T, db *sql.DB, query string, args ...any) stri
 	return strings.Join(parts, " | ")
 }
 
-func TestLookupCacheTrimAndCapQueryPlans(t *testing.T) {
+// A trim reads only its own kind, through the key's index.
+func TestLookupCacheTrimKindUsesKeyIndex(t *testing.T) {
 	t.Parallel()
 	_, s := usageCache(t)
-	db := s.Read()
-
-	hi, ok := prefixUpperBound("extras|")
-	if !ok || hi != "extras}" {
-		t.Fatalf("prefixUpperBound(extras|) = (%q, %v)", hi, ok)
-	}
-
-	countPlan := explainLookupPlan(t, db, trimPrefixCountRangeSQL, "extras|", hi)
-	if !strings.Contains(countPlan, "COVERING INDEX") || strings.Contains(countPlan, "SCAN lookup_cache") {
-		t.Errorf("trimPrefixCountRangeSQL should use covering PK index, got: %s", countPlan)
-	}
-
-	deletePlan := explainLookupPlan(t, db, trimPrefixDeleteRangeSQL, "extras|", hi, 20000)
-	if !strings.Contains(deletePlan, "SEARCH lookup_cache USING INDEX") || strings.Contains(deletePlan, "SCAN lookup_cache") {
-		t.Errorf("trimPrefixDeleteRangeSQL should range-search PK index, got: %s", deletePlan)
-	}
-
-	capPlan := explainLookupPlan(t, db, capToDeleteBatchSQL, `["a","b"]`)
-	if !strings.Contains(capPlan, "sqlite_autoindex_lookup_cache_1") || strings.Contains(capPlan, "SCAN lookup_cache") {
-		t.Errorf("capToDeleteBatchSQL should use PK index, got: %s", capPlan)
+	plan := explainLookupPlan(t, s.Read(), pastKeepSQL, "extras|", "extras}", 20000)
+	if !strings.Contains(plan, "(key>? AND key<?)") || strings.Contains(plan, "SCAN lookup_cache") {
+		t.Errorf("reads more than its kind: %s", plan)
 	}
 }
 
-func TestLookupCacheTrimPrefixRangeAndCase(t *testing.T) {
+func TestLookupCacheTrimKind(t *testing.T) {
 	t.Parallel()
-	c, _ := usageCache(t)
+	c, s := usageCache(t)
 	ctx := context.Background()
 	base := time.Now().UTC().Truncate(time.Second)
-	exp := base.Add(24 * time.Hour)
-
-	// Five rows under "extras|", plus sibling/uppercase prefixes that must stay untouched.
-	for i := 1; i <= 5; i++ {
-		if err := c.Put(ctx, fmt.Sprintf("extras|%d", i), []byte(`{"n":1}`), base.Add(time.Duration(i)*time.Second), exp); err != nil {
+	put := func(k string, age int) {
+		t.Helper()
+		if err := c.Put(ctx, k, []byte(`{}`), base.Add(-time.Duration(age)*time.Second), base.Add(time.Hour)); err != nil {
 			t.Fatal(err)
 		}
 	}
-	for _, k := range []string{"EXTRAS|1", "extra|1", "extras}|1", "wiki|1"} {
-		if err := c.Put(ctx, k, []byte(`{"n":1}`), base, exp); err != nil {
+	has := func(k string) bool { _, ok, _ := c.Get(ctx, k, base); return ok }
+	// trim keeps n of the kind and checks what is left of it.
+	trim := func(keep, want int) {
+		t.Helper()
+		if err := c.TrimKind(ctx, "extras", keep); err != nil {
 			t.Fatal(err)
 		}
-	}
-
-	// Below cap: no-op, nothing dropped.
-	if err := c.TrimPrefix(ctx, "extras|", 5); err != nil {
-		t.Fatal(err)
-	}
-	if _, ok, _ := c.Get(ctx, "extras|1", base); !ok {
-		t.Fatal("extras|1 should remain when count <= keep")
-	}
-
-	// Trim to newest 2 under "extras|": 1..3 go, 4..5 and all non-matching prefixes stay.
-	if err := c.TrimPrefix(ctx, "extras|", 2); err != nil {
-		t.Fatal(err)
-	}
-	for i := 1; i <= 3; i++ {
-		if _, ok, _ := c.Get(ctx, fmt.Sprintf("extras|%d", i), base); ok {
-			t.Errorf("extras|%d should have been trimmed", i)
+		var n int
+		if err := s.Read().QueryRow("SELECT count(*) FROM lookup_cache WHERE key >= 'extras|' AND key < 'extras}'").Scan(&n); err != nil || n != want {
+			t.Fatalf("keep %d: %d left, %v; want %d", keep, n, err, want)
 		}
 	}
-	for i := 4; i <= 5; i++ {
-		if _, ok, _ := c.Get(ctx, fmt.Sprintf("extras|%d", i), base); !ok {
-			t.Errorf("extras|%d should have been kept", i)
+	trim(5, 0) // nothing stored
+	// More than two batches, the newest first, with keys of every sort.
+	const total = 2*trimBatch + 7
+	put("extras|", 0)
+	put("extras|\xff", 1)
+	put("extras|映画🎬", 2)
+	for i := 3; i < total; i++ {
+		put(fmt.Sprintf("extras|movie:%d", i), i)
+	}
+	others := []string{"EXTRAS|1", "extra|1", "extras}|1", "extras", "wiki|1"}
+	for _, k := range others {
+		put(k, 9999)
+	}
+	trim(total, total)
+	trim(4, 4)
+	for _, k := range []string{"extras|", "extras|\xff", "extras|映画🎬", "extras|movie:3"} {
+		if !has(k) {
+			t.Errorf("%q is one of the newest and went", k)
 		}
 	}
-	for _, k := range []string{"EXTRAS|1", "extra|1", "extras}|1", "wiki|1"} {
-		if _, ok, _ := c.Get(ctx, k, base); !ok {
-			t.Errorf("non-matching key %q should not be trimmed", k)
+	trim(0, 0)
+	for _, k := range others {
+		if !has(k) {
+			t.Errorf("%q is another kind and went", k)
 		}
-	}
-
-	// keep=0 drops all remaining rows under "extras|".
-	if err := c.TrimPrefix(ctx, "extras|", 0); err != nil {
-		t.Fatal(err)
-	}
-	for i := 4; i <= 5; i++ {
-		if _, ok, _ := c.Get(ctx, fmt.Sprintf("extras|%d", i), base); ok {
-			t.Errorf("extras|%d should have been dropped with keep=0", i)
-		}
-	}
-}
-
-func TestPrefixUpperBoundEdges(t *testing.T) {
-	t.Parallel()
-	if hi, ok := prefixUpperBound(""); ok || hi != "" {
-		t.Fatalf("empty prefix: got (%q, %v)", hi, ok)
-	}
-	if hi, ok := prefixUpperBound("\xff\xff"); ok || hi != "" {
-		t.Fatalf("all-0xff prefix: got (%q, %v)", hi, ok)
-	}
-	if hi, ok := prefixUpperBound("a\xff"); !ok || hi != "b" {
-		t.Fatalf("a\\xff: got (%q, %v), want (\"b\", true)", hi, ok)
 	}
 }

@@ -3,13 +3,10 @@ package metadata
 import (
 	"context"
 	"database/sql"
-	"encoding/json"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
-
-const capToDeleteBatchSQL = "DELETE FROM lookup_cache WHERE key IN (SELECT value FROM json_each(?))"
 
 // CacheUse is what one kind of kept answer takes in lookup_cache; the kind
 // is the key up to its first "|".
@@ -92,7 +89,7 @@ func (c LookupCache) CapTo(ctx context.Context, max int64) (int64, error) {
 			if err != nil {
 				return err
 			}
-			var keys []string
+			var keys []any
 			for rows.Next() && freed < excess {
 				var k string
 				var sz int64
@@ -108,19 +105,15 @@ func (c LookupCache) CapTo(ctx context.Context, max int64) (int64, error) {
 				return err
 			}
 			_ = rows.Close()
-			if len(keys) == 0 {
-				return nil
+			for _, k := range keys {
+				res, err := tx.Exec("DELETE FROM lookup_cache WHERE key = ?", k)
+				if err != nil {
+					return err
+				}
+				x, _ := res.RowsAffected()
+				n += x
 			}
-			raw, err := json.Marshal(keys)
-			if err != nil {
-				return err
-			}
-			res, err := tx.Exec(capToDeleteBatchSQL, string(raw))
-			if err != nil {
-				return err
-			}
-			n, err = res.RowsAffected()
-			return err
+			return nil
 		})
 		removed += n
 		excess -= freed
