@@ -410,7 +410,7 @@ export function seedingBody(f: DownloaderForm): SeedingChoice {
 
 /** API path of a row's client controls: a HolyArrs download by id, a client item by Downloader and hash. */
 export function rowPath(r: Pick<DownloadRow, 'id' | 'client_item' | 'downloader_id' | 'hash'>): string {
-	return r.client_item && r.hash ? `/downloaders/${r.downloader_id}/items/${r.hash}` : `/downloads/${r.id}`;
+	return r.client_item && r.hash ? `/downloaders/${r.downloader_id}/items/${encodeURIComponent(r.hash)}` : `/downloads/${r.id}`;
 }
 
 /** A row's library type; a client item HolyArrs does not know has none. */
