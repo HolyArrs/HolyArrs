@@ -1,7 +1,11 @@
 package alerts
 
 import (
+	"bytes"
 	"context"
+	"database/sql"
+	"log"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -41,15 +45,76 @@ func TestNtfyAttachesOwnPicturesAsJPEG(t *testing.T) {
 	}
 }
 
-func TestNtfyRefusedPictureFallsBackToText(t *testing.T) {
-	calls, err := ntfySend(t, func(n int) (int, string) {
-		if n == 1 {
-			return 400, `{"code":40014,"error":"invalid request: attachments not allowed"}`
+// A server or proxy that will not take the picture or the buttons still gets
+// the text, and the log says why without the token.
+func TestNtfyRefusedExtrasFallBackToText(t *testing.T) {
+	var logs bytes.Buffer
+	log.SetOutput(&logs)
+	t.Cleanup(func() { log.SetOutput(os.Stderr) })
+	for _, code := range []int{400, 413} {
+		for name, m := range map[string]Message{
+			"both":    {Poster: tgPoster, Movie: &Movie{TMDB: "438631"}},
+			"picture": {Poster: tgPoster},
+			"buttons": {Movie: &Movie{TMDB: "438631"}},
+		} {
+			m.Moment, m.Subject, m.Text = MomentReady, "x", "Dune is ready"
+			s, v := open(t)
+			base, got := fakeApp(t, func(n int) (int, string) {
+				if n == 1 {
+					return code, `{"error":"header refused for ` + ntfyToken + `"}`
+				}
+				return ok200(n)
+			})
+			a, err := Add(context.Background(), s, v, Input{Name: "Phone", Kind: "ntfy", ServerURL: base, Topic: "holyarrs", AppToken: ntfyToken, AllowLocal: &yes}, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			err = (&Sender{Store: s, Vault: v, Backoff: []time.Duration{}}).SendOne(context.Background(), a, m)
+			c := got()
+			if err != nil || len(c) != 2 {
+				t.Fatalf("%d %s: calls %+v %v", code, name, c, err)
+			}
+			if h := c[1].header; h.Get("Attach")+h.Get("Actions") != "" || h.Get("Title") != "x" || h.Get("Authorization") == "" || c[1].body != "Dune is ready" {
+				t.Errorf("%d %s: second call %+v", code, name, c[1])
+			}
 		}
-		return ok200(n)
-	}, Message{Moment: MomentReady, Subject: "x", Text: "Dune is ready", Poster: tgPoster})
-	if err != nil || len(calls) != 2 || calls[1].header.Get("Attach") != "" || calls[1].body != "Dune is ready" {
+	}
+	noSecret(t, "the log", logs.String())
+	if !strings.Contains(logs.String(), "header refused for") {
+		t.Errorf("log %q", logs.String())
+	}
+}
+
+// A plain message has nothing to leave out, so a refusal is sent once.
+func TestNtfyRefusedTextIsNotSentTwice(t *testing.T) {
+	calls, err := ntfySend(t, func(int) (int, string) { return 400, `{}` }, Message{Moment: MomentReady, Subject: "x", Text: "Hi"})
+	if err == nil || len(calls) != 1 {
 		t.Fatalf("calls %+v %v", calls, err)
+	}
+}
+
+// A message that only names its title gets its picture, description and
+// buttons from the Library.
+func TestNtfyFillsFromTitle(t *testing.T) {
+	s, v := open(t)
+	ctx := context.Background()
+	base, got := fakeApp(t, ok200)
+	if _, err := Add(ctx, s, v, Input{Name: "Phone", Kind: "ntfy", ServerURL: base, Topic: "holyarrs", AllowLocal: &yes}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	id, _ := showWorld(t, s)
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE titles SET poster_url = ?, overview = 'A duke.', source_ids = json_set(coalesce(source_ids, '{}'), '$.tmdb', '95396', '$.imdb', NULL) WHERE id = ?`, tgPoster, id)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := (&Sender{Store: s, Vault: v, Backoff: []time.Duration{}}).Send(ctx, Message{Moment: MomentWaiting, Subject: "Asked", Text: "ana asked", TitleID: id}); err != nil {
+		t.Fatal(err)
+	}
+	c := got()
+	if len(c) != 1 || c[0].header.Get("Attach") != tgPoster || c[0].body != "ana asked\n\nA duke." || c[0].header.Get("Actions") != "view, TMDB, https://www.themoviedb.org/tv/95396" {
+		t.Fatalf("calls %+v", c)
 	}
 }
 
@@ -95,6 +160,7 @@ func TestNtfyLinkButtons(t *testing.T) {
 		{"movie", "view, TMDB, https://www.themoviedb.org/movie/438631; view, IMDb, https://www.imdb.com/title/tt1160419/", Message{Movie: &Movie{TMDB: "438631", IMDb: "tt1160419"}}},
 		{"show", "view, TMDB, https://www.themoviedb.org/tv/1399", Message{Show: &Show{TMDB: "1399"}}},
 		{"album", "view, MusicBrainz, https://musicbrainz.org/release-group/" + mbid, Message{AlbumMBID: mbid}},
+		{"artist", "view, MusicBrainz, https://musicbrainz.org/artist/" + mbid, Message{Artist: &Artist{MusicBrainz: mbid}}},
 		{"hostile id", "", Message{Movie: &Movie{TMDB: "1; http, x, https://evil.example", IMDb: "tt1\r\nX-Evil: 1"}}},
 		{"no title", "", Message{}},
 	} {

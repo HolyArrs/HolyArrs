@@ -152,8 +152,8 @@ func scrub(reason string, secrets ...string) error {
 // ntfy posts the message to the Alert's topic: the text (with who asked and a
 // short description) as the body, the subject as the Title header, the first
 // link as Click, the title's pages as buttons and the picture as an
-// attachment ntfy links to. A message ntfy refuses with the picture is sent
-// again without it.
+// attachment ntfy links to. A message refused with a picture or buttons is
+// sent again as text alone.
 func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	token, err := s.secret(ctx, a.PasswordSecretID)
 	if err != nil {
@@ -196,9 +196,10 @@ func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 		req.Header.Set("Attach", picture)
 	}
 	code, raw, err := postApp(a, "ntfy", req)
-	if err == nil && (code == http.StatusBadRequest || code == http.StatusRequestEntityTooLarge) && req.Header.Get("Attach") != "" {
-		log.Printf("alerts: %s: ntfy refused the picture, sending the text: %v", a.Name, scrub(string(raw), token))
+	if err == nil && (code == http.StatusBadRequest || code == http.StatusRequestEntityTooLarge) && req.Header.Get("Attach")+req.Header.Get("Actions") != "" {
+		log.Printf("alerts: %s: ntfy answered %d, sending the text alone: %v", a.Name, code, ntfyReason(raw, token))
 		req.Header.Del("Attach")
+		req.Header.Del("Actions")
 		if req.Body, err = req.GetBody(); err != nil {
 			return err
 		}
@@ -210,11 +211,7 @@ func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	if code/100 == 2 {
 		return nil
 	}
-	var ans struct {
-		Error string `json:"error"`
-	}
-	_ = json.Unmarshal(raw, &ans)
-	detail := scrub(ans.Error, token)
+	detail := ntfyReason(raw, token)
 	switch {
 	case code == http.StatusTooManyRequests:
 		return again("ntfy asked HolyArrs to slow down", detail)
@@ -226,6 +223,15 @@ func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 		return fail("ntfy answered 404 (check the server address)", detail)
 	}
 	return statusFailure("ntfy", code)
+}
+
+// ntfyReason is ntfy's own reason for a refusal, for the log.
+func ntfyReason(raw []byte, token string) error {
+	var ans struct {
+		Error string `json:"error"`
+	}
+	_ = json.Unmarshal(raw, &ans)
+	return scrub(ans.Error, token)
 }
 
 // gotify posts the message to the Gotify server as the Alert's app.
