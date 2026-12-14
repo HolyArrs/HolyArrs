@@ -136,3 +136,20 @@ func TestPluginKeyOwnershipIsCaseExact(t *testing.T) {
 		t.Fatal("a plugin key matches only as written")
 	}
 }
+
+// A download HolyArrs sent to a plugin is removed by the plugin's key too.
+func TestRemoveOwnPluginDownload(t *testing.T) {
+	const key = "e1893a2a-4ccd-475f-8995-6b3bd37f825a"
+	w, m := setup(t)
+	w.exec(t, "UPDATE downloaders SET adapter = 'plugin-torrent', url = 'plugin://slskd'")
+	p := &keyedPlugin{}
+	m.PluginEngine = func(string) Engine { return p }
+	id, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	w.exec(t, "UPDATE downloads SET external_id = '"+key+"' WHERE id = ?", id)
+	if rec := postRemove(t, w, m, id, `{}`); rec.Code != 200 || !slices.Contains(p.did, "remove "+key) {
+		t.Fatalf("%d %s, plugin did %q", rec.Code, rec.Body.String(), p.did)
+	}
+}
