@@ -13,7 +13,7 @@
 	import '../app.css';
 	// Retro and own themes may ask for Anton titles; the browser fetches the file only when a page uses it.
 	import '#lib/ui/anton.css';
-	import { onMount, tick, type Snippet } from 'svelte';
+	import { onMount, setContext, tick, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
 	import { hideReconnecting, loaderReady, navEnded, navWatch, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
@@ -55,7 +55,8 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { trackInputModality } from './(frame)/focus.ts';
-	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { forgetPluginPages, pagesNow, refreshPluginPages, SIDEBAR_ROWS, type SidebarRows } from '#lib/ui/plugin-pages.svelte.ts';
 	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
@@ -136,7 +137,8 @@
 			unread: inbox.unread,
 			kid: session.kid,
 			settingsAttention,
-			playbackEnabled: playbackSources.servers.length > 0
+			playbackEnabled: playbackSources.servers.length > 0,
+			pages: pagesNow.list
 		})
 	);
 	const path = $derived(appPath(page.url.pathname));
@@ -366,15 +368,26 @@
 	});
 	const unseenAlerts = $derived(bellBadge(openFixes, toasts.unseen()));
 	const hasFailAlert = $derived(bellUrgent(openFixes, toasts.past.some((p) => p.fresh && p.tone === 'fail')));
-	// Plugin pages the owner opened to this person. The owner reaches every page from its plugin's card.
-	let sharedPages = $state<PluginPageEntry[]>([]);
+	// Plugin pages: the pinned ones sit in the sidebar. Read at sign-in, when this window comes back and every
+	// minute, so a pin goes with a stopped plugin and comes back with it. The Add-ons page reads them after each change.
+	// Keyed on the person: signing in over a no-login network visit swaps people without a sign-out.
+	const pagesFor = $derived(session.s.state === 'signed_in' ? `${session.s.via}:${session.s.id}:${session.s.role}` : '');
 	$effect(() => {
-		if (session.s.state !== 'signed_in' || session.s.role === 'owner') {
-			sharedPages = [];
-			return;
-		}
-		void pluginPages().then((p) => (sharedPages = p));
+		forgetPluginPages();
+		if (!pagesFor) return;
+		const read = () => void refreshPluginPages();
+		read();
+		const t = setInterval(read, 60_000);
+		window.addEventListener('focus', read);
+		return () => {
+			clearInterval(t);
+			window.removeEventListener('focus', read);
+		};
 	});
+	// Plugin pages the owner opened to this person. The owner reaches every page from its plugin's card.
+	// Pinned pages are left out: a spot is named by a row of the app's own.
+	setContext<SidebarRows>(SIDEBAR_ROWS, () => sections.filter((s) => !s.id.startsWith('plugin-')).map((s) => ({ id: s.id, label: s.label, items: s.items.filter((i) => !i.href.startsWith('/add-ons/')) })));
+	const sharedPages = $derived(session.s.state === 'signed_in' && session.s.role !== 'owner' ? pagesNow.list : []);
 	const pageHref = (p: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`);
 	// The last three themes used here, the one in use first when it is not among them.
 	const recentMenu = $derived.by<MenuItem[]>(() => {
@@ -387,7 +400,7 @@
 	});
 	const accountItems = $derived<MenuItem[]>([
 		{ label: t('frame.layout.account'), icon: 'user', href: to('/account') },
-		...(sharedPages.length ? [{ kind: 'separator' } as MenuItem, { kind: 'heading', label: t('frame.layout.pluginPages') } as MenuItem, ...sharedPages.map((p): MenuItem => ({ label: p.title, icon: 'grid', href: pageHref(p) }))] : []),
+		...(sharedPages.some((p) => !p.pinned) ? [{ kind: 'separator' } as MenuItem, { kind: 'heading', label: t('frame.layout.pluginPages') } as MenuItem, ...sharedPages.filter((p) => !p.pinned).map((p): MenuItem => ({ label: p.title, icon: 'grid', href: pageHref(p) }))] : []),
 		// Support sits on the Status page, so only accounts that can open Status see it.
 		...(pageAllowed('/health') ? [{ label: t('frame.layout.support'), icon: 'heart' as const, href: to('/health?tab=support') }] : []),
 		{ kind: 'separator' },
@@ -552,7 +565,7 @@
 		}
 	}
 
-	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && path !== '/add-ons/themes'); // Themes is a tab of Add-ons, so its top bar matches Plugins.
+	const detail = $derived(path.split('/').filter(Boolean).length >= 2 && !/^\/add-ons\/[^/]+$/.test(path)); // Themes, Languages and Indexers are tabs of Add-ons, so their top bar matches Plugins.
 </script>
 
 <svelte:window onkeydown={keys} />
@@ -663,7 +676,7 @@
 			<div class="more-sec">
 				<h3>{t('frame.layout.you')}</h3>
 				<ul><li><SidebarItem href={to('/account')} label={t('frame.layout.accountName', { name: session.s.name })} icon="user" current={path === '/account'} onclick={() => (moreOpen = false)} /></li>{#if pageAllowed('/health')}<li><SidebarItem href={to('/health?tab=support')} label={t('frame.layout.support')} icon="heart" current={false} onclick={() => (moreOpen = false)} /></li>{/if}</ul>
-				{#if sharedPages.length}<h3>{t('frame.layout.pluginPages')}</h3><ul data-testid="shared-plugin-pages">{#each sharedPages as p (p.plugin + p.id)}<li><SidebarItem href={pageHref(p)} label={p.title} icon="grid" current={path === `/add-ons/${p.plugin}/${p.id}`} onclick={() => (moreOpen = false)} /></li>{/each}</ul>{/if}
+				{#if sharedPages.some((p) => !p.pinned)}<h3>{t('frame.layout.pluginPages')}</h3><ul data-testid="shared-plugin-pages">{#each sharedPages.filter((p) => !p.pinned) as p (p.plugin + p.id)}<li><SidebarItem href={pageHref(p)} label={p.title} icon="grid" current={path === `/add-ons/${p.plugin}/${p.id}`} onclick={() => (moreOpen = false)} /></li>{/each}</ul>{/if}
 				<div class="more-theme"><SegmentedControl label={t('frame.layout.appearance')} options={themeOptions} bind:value={themeChoice} onchange={(v) => setTheme(v)} /></div>
 				<Button icon="user" full onclick={() => { moreOpen = false; void switchAccount(); }}>{t('frame.layout.switch')}</Button>
 				<Button variant="destructive" icon="signout" full onclick={() => { moreOpen = false; void signOut(); }}>{t('frame.layout.signOut')}</Button>

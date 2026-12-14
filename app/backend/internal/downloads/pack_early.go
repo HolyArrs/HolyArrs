@@ -8,22 +8,25 @@ import (
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // SettingEarlyEpisodes keeps a multi-episode torrent in qBittorrent fetching
 // its episodes in order and imports each episode as soon as its own file is
-// complete, without waiting for the whole torrent. On unless "false".
+// complete, without waiting for the whole torrent. Off unless "true".
 const SettingEarlyEpisodes = importer.SettingPackEpisodes
 
 const (
 	// earlyEvery is how often one pack is looked at: one file list per pass.
 	earlyEvery = 15 * time.Second
 	// earlySettle is when an import is asked for once more after an episode
-	// finished, in case the first request met an import already running.
-	earlySettle = time.Minute
+	// finished: the importer leaves a file alone for a minute after its last
+	// write, and the first request may have met an import already running.
+	earlySettle = 90 * time.Second
 	// earlyAhead is how many unfinished episode files are fetched first.
 	earlyAhead = 2
 )
@@ -34,6 +37,7 @@ type earlyMark struct {
 	done   int       // how many episode files were complete then
 	queued time.Time // when an import was last asked for
 	again  bool      // an import is asked for once more at queued + earlySettle
+	raised []int     // the files this pass put first in the Downloader
 }
 
 // earlyPack reports a download that fetches several episodes in one torrent
@@ -41,7 +45,7 @@ type earlyMark struct {
 // time (that one has its own switch-on and import cycle), and only
 // qBittorrent, which tells the progress and priority of each file.
 func earlyPack(dr domain.Downloader, d domain.Download) bool {
-	return dr.Adapter == "qbittorrent" && dr.Protocol == "torrent" && d.PackFiles == nil && len(d.SlotIDs) > 1
+	return dr.Adapter == "qbittorrent" && dr.Protocol == "torrent" && d.PackFiles == nil && len(d.SlotIDs) > 1 && !domain.HasLinkPair(dr.PathMap)
 }
 
 // packEarly runs for a multi-episode torrent that is still downloading. It
@@ -87,8 +91,8 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 			complete++
 			continue
 		}
-		if sh := releasename.Parse(path.Base(f.Name), releasename.Hints{Show: true}).Show; sh != nil && len(sh.Episodes) > 0 && len(sh.Seasons) <= 1 {
-			ef := epFile{i: i, ep: sh.Episodes[0]}
+		if sh := releasename.Parse(path.Base(f.Name), releasename.Hints{Show: true}).Show; sh != nil && len(sh.Episodes)+len(sh.Absolute) > 0 && len(sh.Seasons) <= 1 {
+			ef := epFile{i: i, ep: append(sh.Episodes, sh.Absolute...)[0]}
 			if len(sh.Seasons) == 1 {
 				ef.season = sh.Seasons[0]
 			}
@@ -104,18 +108,30 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 		}
 		return a.i - b.i
 	})
-	if !readOnlyFor(dr) {
-		var first, rest []int
+	byHand := false
+	for _, f := range eps {
+		// Every file starts at normal. Another priority this pass did not set,
+		// or one it set that is normal again, is a person's choice.
+		if mine := slices.Contains(mark.raised, f.i); mine != (j.Files[f.i].Priority == 7) || !mine && j.Files[f.i].Priority != 1 {
+			byHand = true
+		}
+	}
+	if !readOnlyFor(dr) && !byHand {
+		var want, first, rest []int
 		for k, f := range eps {
+			mine := slices.Contains(mark.raised, f.i)
 			switch {
-			case k < earlyAhead && j.Files[f.i].Priority != 7:
-				first = append(first, f.i)
-			case k >= earlyAhead && j.Files[f.i].Priority == 7:
+			case k < earlyAhead:
+				want = append(want, f.i)
+				if !mine {
+					first = append(first, f.i)
+				}
+			case mine:
 				rest = append(rest, f.i)
 			}
 		}
 		if len(first)+len(rest) > 0 {
-			_ = m.ControlEngine(ctx, dr, func(e Engine) error {
+			err := m.ControlEngine(ctx, dr, func(e Engine) error {
 				return asInspector(e, func(t TorrentInspector) error {
 					if err := t.SetFilePriority(ctx, d.ExternalID, first, 7); err != nil {
 						return err
@@ -123,8 +139,13 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 					return t.SetFilePriority(ctx, d.ExternalID, rest, 1)
 				})
 			})
+			if err != nil {
+				want = mark.raised
+			}
 		}
+		mark.raised = want
 	}
+	raised := mark.raised
 	d.FilesSeen = seen
 	if b, err := json.Marshal(seen); err == nil {
 		if err := m.saveFilesSeen(ctx, d.ID, string(b)); err != nil {
@@ -133,6 +154,7 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 	}
 	m.mu.Lock()
 	mark = m.early[d.ID]
+	mark.raised = raised
 	ask := complete > mark.done
 	if ask {
 		mark.again = true
@@ -167,4 +189,20 @@ func inTempFolder(j Job) bool {
 	clean := func(p string) string { return path.Clean(strings.ReplaceAll(p, `\`, "/")) }
 	c, s := clean(j.ContentPath), clean(j.SavePath)
 	return c != s && path.Dir(c) != s
+}
+
+// episodesWaiting says a torrent whose episodes are imported one by one still
+// has some to give: it is downloading, or an episode still waits for it.
+func (m *Manager) episodesWaiting(ctx context.Context, d domain.Download) bool {
+	if d.PackFiles != nil || len(d.SlotIDs) < 2 {
+		return false
+	}
+	if isActive(d.State) {
+		return true
+	}
+	if database.SettingOr(ctx, m.Store.Read(), "links", SettingEarlyEpisodes, "") != "true" {
+		return false
+	}
+	wait, err := mediafiles.SlotsWaiting(ctx, m.Store.Read(), d.ID)
+	return err != nil || wait
 }

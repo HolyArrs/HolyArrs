@@ -17,7 +17,7 @@ community_plugins = [
   {name = "Home Assistant Sync", repo = "https://github.com/philliml74/ha-sync", github = "philliml74"},
 ]
 credits = [
-  {github = "jcharette", link = "https://github.com/HolyArrs/HolyArrs/issues/1867", issues = [1867, 1869, 1865, 1863, 1860, 1938, 1782, 1741, 1999, 2002, 2004, 2035, 2090, 1930]},
+  {github = "jcharette", link = "https://github.com/HolyArrs/HolyArrs/issues/1867", issues = [1867, 1869, 1865, 1863, 1860, 1938, 1782, 1741, 1999, 2002, 2004, 2035, 2090, 1930, 2157]},
   {github = "sittingmongoose", link = "https://github.com/HolyArrs/HolyArrs/issues/1887", issues = [1887, 1886, 1971, 1975, 1982, 1958, 1959, 1960, 1961, 1965, 1972, 1884, 1880, 1852, 1851, 1850, 1849, 1848, 1847, 774]},
   {github = "lantura", link = "https://github.com/HolyArrs/HolyArrs/issues/1941", issues = [1941, 2020, 2065, 2063, 2057, 2018, 1980, 1837, 1814, 1790]},
   {github = "baptiste-gislot", link = "https://github.com/HolyArrs/HolyArrs/issues/1956", issues = [1956, 2019, 1310, 1309, 1301]},
@@ -112,7 +112,12 @@ Library = [
   "Clearer kept status, and keep single episodes. (#1431)",
   "Replace or keep a file HolyArrs did not place. (#1236)",
   "Fixed: big Libraries open, switch and search much faster. (#1975) (#1982) (#2109) (#1800) (#2002) (#2004) (#1930)",
-  "Fixed: files are judged by their real codec and resolution. (#1814)",
+  "Letter folders can keep The, A and An. (#1288)",
+  "Storage groups: clearer choices and a folder tab per kind. (#1733)",
+  "Fixed: files are judged by their real codec and resolution. (#1814) (#2160)",
+  "Fixed: files you have no longer show as Missing. (#1744)",
+  "Fixed: a main copy that never held a file can be removed. (#1855)",
+  "Fixed: picking a holding folder no longer hangs without permission. (#1782)",
   "Fixed: an unmounted share no longer loses imports or deleted files. (#1848) (#1849) (#1850)",
   "Fixed: a move on NFS no longer loses the file. (#1847)",
   "Fixed: deleting files takes the media server's artwork too. (#2063)",
@@ -147,7 +152,7 @@ Downloads = [
   "Fixed: the Downloads page is faster on big queues. (#1999) (#2090)",
 ]
 Indexers = [
-  "Site cards now update daily from indexers.holyarrs.com, so fixed or new sites arrive without an app update. (#2104)",
+  "Fixed and new indexer sites arrive daily, without an app update. (#2104)",
   "New built-in sites: ACG.RIP, EZTV, Internet Archive and Mikan. (#2072)",
   "More built-in sites: 1337x, The Pirate Bay, LimeTorrents, Torrent9, TorrentDownload. (#1900) (#1894) (#1895) (#1901) (#1899)",
   "Anime and more: Bangumi Moe, Tokyo Toshokan and BigFANGroup. (#1898) (#1897) (#1902)",

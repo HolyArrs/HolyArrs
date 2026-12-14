@@ -67,6 +67,7 @@
 	async function chooseAi() {
 		pick = 'ai';
 		copied.prompt = '';
+		await copy('prompt', AI_PROMPT, null, true);
 	}
 
 </script>

@@ -102,11 +102,20 @@ export function serverWords(text: string | null | undefined): string | null | un
 
 const cache = { lang: null as Record<string, string> | null, lines: new Map<string, string>() };
 
+// Some pages get a stored line with a full stop put after it; an unknown line ending in one is read without it.
+function dotted(text: string, depth: number): string {
+	const line = look(text, depth);
+	if (line !== text || !/[^.]\.$/.test(text)) return line;
+	const bare = text.slice(0, -1);
+	const said = look(bare, depth);
+	return said === bare ? text : said + '.';
+}
+
 // A History row starts its sentence with a capital letter; the stored line starts in lower case.
 function lookCapped(text: string): string {
-	const line = look(text, 0);
+	const line = dotted(text, 0);
 	if (line !== text || !/^\p{Lu}/u.test(text)) return line;
-	const low = look(text[0].toLowerCase() + text.slice(1), 0);
+	const low = dotted(text[0].toLowerCase() + text.slice(1), 0);
 	return low === text[0].toLowerCase() + text.slice(1) ? text : low[0].toUpperCase() + low.slice(1);
 }
 
@@ -155,7 +164,7 @@ function look(text: string, depth: number): string {
 			const v = m[i + 1];
 			const step = /^step\d?$/.test(s) ? steps.get(v) : undefined;
 			// A {d} gap is a whole earlier line ("{d}; ..." notes added to it), so it is read like a line of its own: it is always shorter, so this ends. A {names} gap holds names (albums), shown as written.
-			vars[s] = step ? t(step) : s === 'names' ? v : isPath(v) ? ltr(v) : look(v, s === 'd' ? depth : depth + 1);
+			vars[s] = step ? t(step) : s === 'names' ? v : isPath(v) ? ltr(v) : dotted(v, s === 'd' ? depth : depth + 1);
 		});
 		return t(tp.key, vars);
 	}

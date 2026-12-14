@@ -41,7 +41,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 	}
 	if d.State != "finished" && d.State != "seeding" && !early {
-		return nil, fmt.Errorf("download %d is %s, not finished", downloadID, d.State)
+		return nil, fmt.Errorf("download %d is %s, %w", downloadID, d.State, errNotFinished)
 	}
 	if len(d.SlotIDs) == 0 {
 		return nil, fmt.Errorf("download %d has no Slot", downloadID)
@@ -324,7 +324,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	proof := imp.Result
 	imp.Result = execute(plan, im.Ops, resumable)
 	keepProof(imp.Result, proof)
-	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false)
+	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false, nil)
 	if heldEarly != "" {
 		imp.Result[sameIdx].HeldAside = heldEarly
 	}
@@ -606,12 +606,15 @@ func (im *Importer) importBackoff(ctx context.Context, downloadID int64) (bool, 
 	return time.Since(end) < wait, nil
 }
 
-// earlyLeftCandidates lists the finished downloads with a Slot still
-// downloading for them, a done or partly done import, none in progress and no
-// import job queued or running (see earlyLeftDownloads).
-func earlyLeftCandidates(ctx context.Context, db *sql.DB) ([]int64, error) {
+// earlyLeftDownloads lists the finished downloads of several episodes with a
+// Slot still downloading for them after an import placed others, and no
+// import in progress or queued. The import asked for when the download
+// finished is dropped while an early import still runs, and that one may
+// have read the download before it finished.
+func earlyLeftDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
 	return idsOf(ctx, db, `SELECT DISTINCT d.id FROM downloads d, json_each(d.slot_ids) j JOIN slots s ON s.id = j.value
 		WHERE d.state IN ('finished', 'seeding') AND s.state = 'downloading' AND s.active_download_id = d.id
+		AND COALESCE(json_array_length(d.pack_files), 0) = 0 AND json_array_length(d.slot_ids) > 1
 		AND EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('done', 'partly_done'))
 		AND NOT EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('approved', 'placing', 'waiting_for_you'))
 		AND NOT EXISTS (SELECT 1 FROM jobs q WHERE q.kind = ? AND q.state IN ('queued', 'running')

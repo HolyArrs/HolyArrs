@@ -145,6 +145,16 @@ func TestFolderThereSkipsRemovedTitles(t *testing.T) {
 	if err := os.MkdirAll(filepath.Join(lf.Path, HoldingDir, "2026-01-01"), 0o755); err != nil {
 		t.Fatal(err)
 	}
+	// Something else in the holding folder proves nothing (#1850).
+	if err := os.WriteFile(filepath.Join(lf.Path, HoldingDir, "2026-01-01", "other.mkv"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
+	if err := FolderThere(ctx, w.s.Read(), lf); !errors.Is(err, ErrFolderNotThere) {
+		t.Fatalf("another file in the holding folder: want ErrFolderNotThere, got %v", err)
+	}
+	if err := os.WriteFile(filepath.Join(lf.Path, HoldingDir, "2026-01-01", "old.mkv"), []byte("x"), 0o644); err != nil {
+		t.Fatal(err)
+	}
 	if err := FolderThere(ctx, w.s.Read(), lf); err != nil {
 		t.Fatalf("held file in the holding folder: %v", err)
 	}

@@ -42,12 +42,16 @@ A download fills one Version. For a show kept in HD and 4K, each pack goes to it
 
 ## Watch a pack's first episodes while it downloads
 
-When one torrent holds several episodes and qBittorrent runs it, you do not have to wait for the whole download. qBittorrent fetches the lowest unfinished episodes first, and HolyArrs places each episode in your Library as soon as that episode's own file is complete. The rest follow as they finish.
+A season pack can take hours. With this on, qBittorrent fetches the next two episodes first, and each episode joins your Library about a minute after its own file is complete. It is off until you turn it on.
 
-1. Open **Downloads** and find the pack.
-2. Open **The episodes it covers**.
+1. Open **Settings > Download Handling**.
+2. Turn on **Import a pack's episodes as each one finishes** and save.
 
-You should see finished episodes as in the Library while the others still say downloading. When the whole torrent ends, HolyArrs places whatever is left and never places an episode twice. Files are hardlinked as usual, so qBittorrent keeps seeding. A read-only Downloader still imports early, but HolyArrs does not change its file order. If qBittorrent keeps incomplete torrents in a separate folder, the episodes still come in order but join the Library only when the whole torrent is done. Other Downloaders, hands-off mode and downloads checked by a plugin wait for the whole torrent as before. To turn this off, clear **Import a pack's episodes as each one finishes** in **Settings > Downloaders**.
+You should see finished episodes in your Library while the others still say downloading. The rest follow as they finish, and no episode is imported twice. qBittorrent keeps seeding.
+
+- **Your own file priorities win.** If you set a priority on an episode in the torrent, HolyArrs leaves the order to you.
+- **These wait for the whole torrent as before:** other Downloaders, hands-off mode, downloads a plugin checks, path pairs that place links, and torrents qBittorrent keeps in a separate folder until they are done.
+- A read-only Downloader still imports early, but HolyArrs does not change its file order.
 
 ## Get a season pack a few episodes at a time
 

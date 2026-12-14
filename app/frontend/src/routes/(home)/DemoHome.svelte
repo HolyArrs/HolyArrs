@@ -170,9 +170,6 @@
 		transition: transform var(--dur) var(--ease-out), box-shadow var(--dur) var(--ease-out), opacity var(--dur-fast) var(--ease-out);
 	}
 	a.tile { cursor: pointer; }
-	.tile.wide { grid-column: span 2; }
-	.tile.tall { grid-row: span 2; }
-	.tile.banner { grid-column: 1 / -1; }
 	.sm { margin-top: 5px; font: var(--t-footnote); color: var(--text-muted); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
 	.sm.two > span { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.sk { margin-top: auto; display: flex; flex-direction: column; gap: 8px; }
@@ -201,8 +198,6 @@
 
 	/* Two columns (a narrow window, a tablet, a phone): the big tiles keep their two-by-two, the tall one becomes one row, an odd last tile spans the row, and everything inside a tile takes its compact size (the rows are 132px here). */
 	@container home (max-width: 900px) {
-		.tile.tall { grid-row: span 1; }
-		.tile.fill { grid-column: span 2; }
 		.tile { padding: 12px 14px; border-radius: calc(18px * var(--radius-scale)); }
 		.pill { top: 10px; inset-inline-start: 10px; }
 		.pic .nm { font-size: 18px; }

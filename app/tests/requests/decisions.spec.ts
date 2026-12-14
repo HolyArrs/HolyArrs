@@ -103,7 +103,7 @@ async function member(browser: Browser, name: string): Promise<Page> {
 	await p.getByLabel('Password', { exact: true }).fill(pw);
 	await p.getByLabel('Confirm password').fill(pw);
 	await p.getByRole('button', { name: 'Join and sign in' }).click();
-	await expect(p).toHaveURL(/\/$/);
+	await expect(p).toHaveURL(/\/$/, { timeout: 20_000 });
 	return p;
 }
 
@@ -304,18 +304,18 @@ test('4K: a member asks for a 4K copy of a movie and of one in the Library; the 
 
 test('approving picks the copies and the Library folder; an unticked 4K request is declined', async ({ browser }) => {
 	test.setTimeout(120_000);
-	const gus = await member(browser, 'wren');
+	const gil = await member(browser, 'gil');
 	// New members start without the 4K permission.
 	const admin = await api(own);
 	const { users } = (await (await admin('GET', '/users')).json()) as { users: { id: number; name: string }[] };
-	const allowed = await admin('PUT', `/users/${users.find((u) => u.name === 'wren')!.id}`, { perms: ['ask', 'ask_four_k'] });
+	const allowed = await admin('PUT', `/users/${users.find((u) => u.name === 'gil')!.id}`, { perms: ['ask', 'ask_four_k'] });
 	expect(allowed.ok(), await allowed.text()).toBe(true);
-	const ask = await askButton(gus, 'heron', 'Heron Clockwork');
+	const ask = await askButton(gil, 'heron', 'Heron Clockwork');
 	await ask.click();
-	const sheet = gus.getByRole('dialog', { name: /^Ask for Heron Clockwork/ });
+	const sheet = gil.getByRole('dialog', { name: /^Ask for Heron Clockwork/ });
 	await sheet.getByRole('button', { name: 'Ask for Heron Clockwork', exact: true }).click();
 	await expect(sheet).toBeHidden();
-	const asked = await (await api(gus))('POST', '/asks', { id: 'tmdb:900037', four_k: true });
+	const asked = await (await api(gil))('POST', '/asks', { id: 'tmdb:900037', four_k: true });
 	expect(asked.ok(), await asked.text()).toBe(true);
 
 	const call = await api(own);

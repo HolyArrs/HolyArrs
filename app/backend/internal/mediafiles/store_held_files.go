@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -18,6 +19,21 @@ func KnownFilesIn(ctx context.Context, db database.Querier, libraryFolderID int6
 			OR state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ?)`,
 		libraryFolderID, len(holdingPrefix), holdingPrefix).Scan(&n)
 	return n, err
+}
+
+// HeldPathsIn lists the paths of the Files the Library knows as held under
+// holdingPrefix in a Library folder, newest first.
+func HeldPathsIn(ctx context.Context, db database.Querier, libraryFolderID int64, holdingPrefix string) ([]string, error) {
+	var raw string
+	if err := db.QueryRowContext(ctx, `SELECT json_group_array(relative_path) FROM (SELECT relative_path FROM files
+		WHERE version_id IN (SELECT id FROM versions WHERE library_folder_id = ?)
+		AND state IN ('gone', 'replaced') AND substr(relative_path, 1, ?) = ? ORDER BY id DESC)`,
+		libraryFolderID, len(holdingPrefix), holdingPrefix).Scan(&raw); err != nil {
+		return nil, err
+	}
+	var out []string
+	err := json.Unmarshal([]byte(raw), &out)
+	return out, err
 }
 
 // MarkStuckHoldTx points an old copy that could not be put back at where it

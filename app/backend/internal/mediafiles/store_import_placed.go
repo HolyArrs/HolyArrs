@@ -4,26 +4,37 @@ import (
 	"context"
 	"database/sql"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
-// PlacedAround says whether an import of the download that placed at least
-// one file (done, or partly done) started before at, and whether one started
-// at or after it.
-func PlacedAround(ctx context.Context, db *sql.DB, downloadID int64, at time.Time) (before, after bool, err error) {
-	rows, err := db.QueryContext(ctx, "SELECT created_at FROM imports WHERE download_id = ? AND state IN ('done', 'partly_done')", downloadID)
-	if err != nil {
-		return false, false, err
+// ImportsBefore says whether an import of the download started before at, and
+// whether one of those placed at least one file (done, or partly done). Rows
+// hold their time to the nanosecond at a fixed width, so text compares exactly.
+func ImportsBefore(ctx context.Context, db database.Querier, downloadID int64, at time.Time) (found, placed bool, err error) {
+	err = db.QueryRowContext(ctx, `SELECT COUNT(*) > 0, COALESCE(SUM(state IN ('done', 'partly_done')), 0) > 0 FROM imports
+		WHERE download_id = ? AND created_at < ?`, downloadID, at.UTC().Format("2006-01-02T15:04:05.000000000Z")).Scan(&found, &placed)
+	return found, placed, err
+}
+
+// SettleNewestImport gives the newest import of a download whose episodes were
+// imported one by one the state of the whole: done, or partly done.
+func SettleNewestImport(ctx context.Context, st *database.Store, downloadID int64, all bool) error {
+	state := "partly_done"
+	if all {
+		state = "done"
 	}
-	defer rows.Close()
-	for rows.Next() {
-		var s string
-		if err := rows.Scan(&s); err != nil {
-			return false, false, err
-		}
-		if t, err := time.Parse(time.RFC3339Nano, s); err == nil {
-			before = before || t.Before(at)
-			after = after || !t.Before(at)
-		}
-	}
-	return before, after, rows.Err()
+	return st.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, `UPDATE imports SET state = ? WHERE id = (SELECT MAX(id) FROM imports WHERE download_id = ?)
+			AND state IN ('done', 'partly_done', 'rejected')`, state, downloadID)
+		return err
+	})
+}
+
+// SlotsWaiting says whether a Slot still waits for the download: its file is
+// to come, is being placed, or needs a person.
+func SlotsWaiting(ctx context.Context, db *sql.DB, downloadID int64) (bool, error) {
+	var ok bool
+	err := db.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM slots WHERE active_download_id = ? AND state IN ('downloading', 'importing', 'needs_a_decision'))", downloadID).Scan(&ok)
+	return ok, err
 }

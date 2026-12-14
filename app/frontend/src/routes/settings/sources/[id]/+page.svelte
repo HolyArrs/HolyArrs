@@ -63,6 +63,9 @@
 		grabs: days.reduce((n, d) => n + d.grabs, 0)
 	});
 	const dayLabel = (d: string) => new Date(d + 'T12:00:00Z').toLocaleDateString(appLocale(), { month: 'short', day: 'numeric' });
+	// A failed call's kind (sources/client.go Kind*), in the app's language; an unknown kind reads as the server wrote it.
+	const kindKeys: Record<string, string> = { down: 'down', rate_limited: 'rateLimited', login_refused: 'loginRefused', broken_definition: 'brokenDefinition', blocked: 'blocked', failed: 'failed' };
+	const kindWord = (k: string) => (kindKeys[k] ? t(`settings.sourceDetail.kind.${kindKeys[k]}`) : words(k));
 </script>
 
 <svelte:head><title>{t('settings.sourceDetail.pageTitle', { name: src?.name ?? t('settings.sourceDetail.source') })} · HolyArrs</title></svelte:head>
@@ -171,7 +174,7 @@
 							<tr data-testid="call">
 								<td>{ago(c.at)}</td>
 								<td>{opWords[c.op] ?? c.op}</td>
-								<td class:bad-text={!c.ok}>{c.ok ? t('settings.sourceDetail.answeredCell') : words(c.error_kind || 'failed')}</td>
+								<td class:bad-text={!c.ok}>{c.ok ? t('settings.sourceDetail.answeredCell') : kindWord(c.error_kind || 'failed')}</td>
 								<td>{ms(c.ms)}</td>
 							</tr>
 						{/each}

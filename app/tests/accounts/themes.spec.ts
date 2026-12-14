@@ -119,8 +119,11 @@ test('owners see the server part; a member does not', async ({ browser }) => {
 	await own.goto('/settings/appearance');
 	await expect(own.locator('html')).toHaveAttribute('data-glow', '');
 	// Put the owner back on HolyArrs for the specs that run after this one.
+	// The pick must reach the server before the next test opens another page, or the account keeps Matrix.
+	const saved = own.waitForResponse((r) => r.url().endsWith('/api/v1/my/theme') && r.request().method() === 'PUT');
 	await own.getByRole('radiogroup', { name: 'Built in' }).getByRole('radio', { name: /HolyArrs/ }).click();
 	await expect(own.locator('html')).not.toHaveAttribute('data-glow', /./);
+	await saved;
 });
 
 test('Import takes a hostile .holytheme file safely and Share downloads a .holytheme file', async () => {

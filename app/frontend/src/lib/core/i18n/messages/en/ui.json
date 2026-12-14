@@ -169,6 +169,7 @@
 	"ui.people.inLibrary": "{count} in your Library",
 	"ui.people.asked": "{count} asked",
 	"ui.people.comingSoon": "Coming soon",
+	"ui.people.decade": "{decade}s",
 	"ui.people.couldNotSubmit": "This movie could not be submitted.",
 	"ui.ratingPicks.imdb": "Viewers’ average, out of 10",
 	"ui.ratingPicks.rtCritics": "Share of critics who liked it",

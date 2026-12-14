@@ -2,9 +2,11 @@ package importer
 
 import (
 	"fmt"
+	"path/filepath"
 	"slices"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -37,6 +39,22 @@ func LengthOff(facts map[string]any, minutes int) string {
 		return ""
 	}
 	return fmt.Sprintf("it plays %d min but the title runs %d min; check it is the right one", (secs+30)/60, minutes)
+}
+
+// nameExcuses are the languages the names show, which a file may hold alone:
+// whoever picked a POLISH Release knew. A name that promises more audio (MULTi,
+// dual, original kept) excuses none, as a file with only that one broke it,
+// unless a track doesn't say its language and may be the missing one.
+func nameExcuses(file, relName string, facts map[string]any) []string {
+	name := relName
+	if name == "" {
+		name = strings.TrimSuffix(filepath.Base(file), filepath.Ext(file))
+	}
+	p := releasename.Parse(name, releasename.Hints{})
+	if p.MoreAudio() && facts["audio_unknown"] != true {
+		return nil
+	}
+	return append(NameLanguages(file), p.Languages...)
 }
 
 // heldWhy says why a movie file that passed the fake checks still needs a

@@ -418,6 +418,30 @@ func TexterFor(ctx context.Context, provider Provider) (Texter, bool) {
 	return x, ok
 }
 
+// KeptNames gives the names kept in lang for refs (kind, TMDB id); a title
+// without a kept name is left out.
+func KeptNames(ctx context.Context, p Provider, refs [][2]string, lang string) map[[2]string]string {
+	texter, ok := TexterFor(ctx, p)
+	if !ok || len(refs) == 0 {
+		return nil
+	}
+	out := map[[2]string]string{}
+	if bt, ok := texter.(BatchTexter); ok {
+		for ref, x := range bt.KeptTexts(ctx, refs, lang) {
+			if x.Name != "" {
+				out[ref] = x.Name
+			}
+		}
+		return out
+	}
+	for _, ref := range refs {
+		if x, ok := texter.KeptText(ctx, ref[0], ref[1], lang); ok && x.Name != "" {
+			out[ref] = x.Name
+		}
+	}
+	return out
+}
+
 // SeasonTexter reads a season's episode texts in an app language.
 type SeasonTexter interface {
 	SeasonText(ctx context.Context, tmdbID string, season int, lang string) (map[int]TitleText, error)

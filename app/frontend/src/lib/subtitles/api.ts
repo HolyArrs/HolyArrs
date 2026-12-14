@@ -1,5 +1,5 @@
 import { episodeCode } from '../core/episodes.ts';
-import { t } from '#lib/core/i18n/i18n.svelte.ts';
+import { appLocale, lang, t } from '#lib/core/i18n/i18n.svelte.ts';
 
 export type HI = 'normal' | 'hi' | 'either';
 
@@ -280,8 +280,31 @@ export const partWords: Record<string, string> = {
 	get sync() { return t('subtitles.part.sync'); }
 };
 
+// Codes Intl does not read as they are ("zh-yue" is Cantonese).
+const intlCode: Record<string, string> = { 'zh-yue': 'yue' };
+
+/** A subtitle language's name in the app's language; English keeps the server's own name. */
 export function langName(code: string, langs: Language[]): string {
-	return langs.find((l) => l.code === code)?.name ?? code;
+	const server = langs.find((l) => l.code === code)?.name ?? code;
+	if (lang.value === 'en' || !code) return server;
+	try {
+		const c = intlCode[code.toLowerCase()] ?? code;
+		const name = new Intl.DisplayNames([appLocale() ?? 'en'], { type: 'language' }).of(c);
+		return name && name.toLowerCase() !== c.toLowerCase() ? name : server;
+	} catch {
+		return server;
+	}
+}
+
+/** The languages of a list to pick from, by their names in the app's language; English keeps the server's order. */
+export function langChoices(langs: Language[]): Language[] {
+	if (lang.value === 'en') return langs;
+	return langs.map((l) => ({ code: l.code, name: langName(l.code, langs) })).sort((a, b) => a.name.localeCompare(b.name, appLocale()));
+}
+
+/** Titles to filter by, by the names shown; English keeps the server's order. */
+export function titleChoices<T extends { name: string }>(titles: T[]): T[] {
+	return lang.value === 'en' ? titles : titles.toSorted((a, b) => a.name.localeCompare(b.name, appLocale()));
 }
 
 export function wantLabel(w: Want, langs: Language[]): string {

@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"errors"
 	"fmt"
@@ -171,6 +172,22 @@ func (h *Handlers) named(ctx context.Context, vs []ReleaseView) {
 		}
 		if !ok || sn.Kind == "artist" {
 			vs[i].Album = h.Catalog.AlbumLabels(ctx, slots)
+		}
+	}
+}
+
+// localTitles puts the Releases' movie and show names in the page's language.
+func (h *Handlers) localTitles(r *http.Request, vs []ReleaseView) {
+	var ids []int64
+	for i := range vs {
+		if vs[i].TitleID != nil {
+			ids = append(ids, *vs[i].TitleID)
+		}
+	}
+	names := mediafiles.LocalNames(r, h.Metadata, h.Store.Read(), ids)
+	for i := range vs {
+		if vs[i].TitleID != nil {
+			vs[i].TitleName = cmp.Or(names[*vs[i].TitleID], vs[i].TitleName)
 		}
 	}
 }
@@ -413,6 +430,18 @@ func (h *Handlers) searches(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 			out = append(out, v)
+		}
+		var ids []int64
+		for _, v := range out {
+			if v.TitleID != nil {
+				ids = append(ids, *v.TitleID)
+			}
+		}
+		names := mediafiles.LocalNames(r, h.Metadata, db, ids)
+		for i, v := range out {
+			if v.TitleID != nil {
+				out[i].TitleName = cmp.Or(names[*v.TitleID], v.TitleName)
+			}
 		}
 		return out
 	}

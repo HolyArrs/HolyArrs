@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Shelf from '#lib/ui/Shelf.svelte';
 	import ArtPlaceholder from '#lib/ui/ArtPlaceholder.svelte';
@@ -37,7 +37,7 @@
 	const langWord = (v: Video) => {
 		if (!v.language || v.language === 'en') return '';
 		try {
-			return new Intl.DisplayNames(['en'], { type: 'language' }).of(v.language) ?? '';
+			return new Intl.DisplayNames([appLocale() ?? 'en'], { type: 'language' }).of(v.language) ?? '';
 		} catch {
 			return '';
 		}

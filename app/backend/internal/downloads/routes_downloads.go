@@ -364,6 +364,13 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	}
 	held, _ := mediafiles.CleanupWaiting(ctx, db, holdIDs)
 	slots := slotInfos(ctx, db, slotIDs)
+	titleIDs := []int64{}
+	for _, si := range slots {
+		if si.full {
+			titleIDs = append(titleIDs, si.titleID)
+		}
+	}
+	local := mediafiles.LocalNames(r, a.Metadata, db, titleIDs)
 	waits := ClearWaits(ctx, db)
 	rows := make([]DownloadRow, 0, len(ds))
 	shown := map[clientKey]bool{}
@@ -400,7 +407,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 		if len(d.SlotIDs) > 0 {
 			if si, ok := slots[d.SlotIDs[0]]; ok && si.full {
-				row.SlotState, row.TitleID, row.Title, row.Version, row.Kind = si.line.State, si.titleID, si.title, si.version, si.kind
+				row.SlotState, row.TitleID, row.Title, row.Version, row.Kind = si.line.State, si.titleID, cmp.Or(local[si.titleID], si.title), si.version, si.kind
 				if si.year.Valid {
 					y := int(si.year.Int64)
 					row.Year = &y

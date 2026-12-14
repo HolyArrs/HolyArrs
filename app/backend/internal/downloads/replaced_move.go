@@ -100,7 +100,7 @@ func (m *Manager) MoveReplacedFiles(ctx context.Context, files []ReplacedFile) {
 		}
 		hash := strings.ToLower(g.dl.ExternalID)
 		serving, err := m.stillGivesAny(ctx, g.dl.ID, g.root, g.skips)
-		if err != nil || serving {
+		if err != nil || serving || m.episodesWaiting(ctx, g.dl) {
 			if primaryBlocked[dr.ID] == nil {
 				primaryBlocked[dr.ID] = map[string]bool{}
 			}

@@ -37,6 +37,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		return nil, err
 	}
 	early := earlyPack(ctx, db, d, dr)
+	if !early && !dryRun && d.PackFiles == nil && d.State != "finished" && d.State != "seeding" {
+		return nil, ErrPackWaiting // it changed since Import read it: its files may be unfinished
+	}
 	files, waiting := packReady(d, early)
 	for id := range waiting {
 		if ss := slots[id]; ss != nil && ss.live && !dryRun {
@@ -150,7 +153,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		}
 		plan = PlanTracks(cands, at)
 	} else {
-		t.oneVideo = videoFiles(cands) == 1
+		t.videosComing = videosComing(d, cands, early)
+		t.oneVideo = videoFiles(cands)+t.videosComing == 1
 		plan = PlanEpisodes(cands, t)
 	}
 	plan = append(plan, bad...)
@@ -408,7 +412,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	proof := imp.Result
 	imp.Result = execute(plan, im.Ops, resumable)
 	keepProof(imp.Result, proof)
-	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, true)
+	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, true, sideReady(root, d, early))
+	im.lateSideFiles(ctx, d, imp.ID)
 	for i, to := range heldFirst {
 		imp.Result[i].HeldAside = to
 	}
@@ -716,7 +721,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 		switch {
-		case placed > 0 && failed == 0 && len(downFor) == 0 && !anyStuck(slots):
+		case placed > 0 && failed == 0 && len(downFor) == 0 && !anyStuck(slots) && !refusedEarly(ctx, tx, d, slots):
 			imp.State = "done"
 		case placed > 0:
 			imp.State = "partly_done"

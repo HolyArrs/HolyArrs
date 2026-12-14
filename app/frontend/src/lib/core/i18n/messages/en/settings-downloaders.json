@@ -110,7 +110,7 @@
 	"settings.downloaders.autoImport": "Import matched outside downloads",
 	"settings.downloaders.autoImportHint": "Finished torrents in a HolyArrs category that match a title in your library are imported. Copies you already have are not replaced.",
 	"settings.downloaders.packEpisodes": "Import a pack's episodes as each one finishes",
-	"settings.downloaders.packEpisodesHint": "A torrent of several episodes (qBittorrent only) fetches the lowest unfinished episodes first, and each episode joins the library as soon as its own file is complete, without waiting for the whole torrent.",
+	"settings.downloaders.packEpisodesHint": "Start watching before the whole pack is here. The next episodes download first, and each one joins your library when its file is complete. qBittorrent only.",
 	"settings.downloaders.sabOutside": "Show Usenet jobs other apps sent",
 	"settings.downloaders.sabOutsideHint": "Jobs in other categories of a shared SABnzbd or NZBGet show on Downloads, read-only. HolyArrs never matches them.",
 	"settings.downloaders.whenRemove": "When you remove a download",

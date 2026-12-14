@@ -1,6 +1,7 @@
 // Plain-words labels, warnings and paging for the Releases list and search status lines.
 import type { Reason, ReleasePage, ReleaseView } from '../core/types.ts';
 import { t } from '../core/i18n/i18n.svelte.ts';
+import { serverWords } from '../core/i18n/server-words.ts';
 
 export interface Pager {
 	from: number;
@@ -85,7 +86,7 @@ export function chooseWarnings(r: ReleaseView, slotState?: string, show = false,
 export function listedName(r: Pick<ReleaseView, 'title_name' | 'episode' | 'turned_down_for' | 'state' | 'album'>): string {
 	if (r.album) return [r.title_name, r.album].filter(Boolean).join(' – ');
 	const ep = r.state === 'turned_down' && r.turned_down_for ? r.turned_down_for : r.episode;
-	return [r.title_name, ep].filter(Boolean).join(' ');
+	return [r.title_name, serverWords(ep)].filter(Boolean).join(' ');
 }
 
 // Shows "from to total" bounds, clamping an offset that ran past the end.

@@ -550,7 +550,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		created = errors.Is(terr, os.ErrNotExist)
 		placedBy, fellBack = res.PlacedBy, res.FellBack
 		if item.Kind != "track" {
-			im.placeSideFiles(ctx, "", []mediafiles.PlanStep{{SourceFile: src, TargetPath: target}}, []mediafiles.PlaceResult{res}, item.Kind == "episode")
+			im.placeSideFiles(ctx, "", []mediafiles.PlanStep{{SourceFile: src, TargetPath: target}}, []mediafiles.PlaceResult{res}, item.Kind == "episode", nil)
 		}
 		// The source goes only when this import made the target: a target
 		// that was already there may be the very same directory entry

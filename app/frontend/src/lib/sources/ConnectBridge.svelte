@@ -13,6 +13,7 @@
 	import { onMount, tick, untrack } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api, ApiError } from '#lib/core/api.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import { plainMessage as message, reachWords } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -382,7 +383,7 @@
 							</div>
 							<span class="ctag" class:bad={!!b.last_error} aria-hidden={b.last_error ? 'true' : undefined}>{b.last_error ? t('sources.bridge.notConnected') : countTag(b)}</span>
 						</div>
-						{#if b.last_error}<div class="small bad-text" data-testid="bridge-error">{b.last_error}</div>{/if}
+						{#if b.last_error}<div class="small bad-text" data-testid="bridge-error">{serverWords(b.last_error)}</div>{/if}
 						{#if mayEdit}
 							<div class="row-acts">
 								{#if !compact}<button type="button" class="quiet" disabled={checking === b.id} onclick={() => check(b)} data-testid="bridge-check">{t('sources.bridge.sync')}</button>{/if}

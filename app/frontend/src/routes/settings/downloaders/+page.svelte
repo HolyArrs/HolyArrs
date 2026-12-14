@@ -582,6 +582,10 @@
 			<input id="auto-downloads" type="checkbox" bind:checked={settings.auto_downloads} />
 			<span><b>{t('settings.downloaders.autoGrab')}</b><br /><span class="hint">{t('settings.downloaders.autoGrabHint')}</span></span>
 		</label>
+		<label class="checkline">
+			<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
+			<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
+		</label>
 	</SettingsCard>
 	<SettingsCard id="wrong-card" title={t('settings.downloaders.wrong')}>
 		<label class="checkline">
@@ -602,10 +606,6 @@
 		<label class="checkline">
 			<input id="auto-import" type="checkbox" bind:checked={settings.downloads_auto_import} />
 			<span><b>{t('settings.downloaders.autoImport')}</b><br /><span class="hint">{t('settings.downloaders.autoImportHint')}</span></span>
-		</label>
-		<label class="checkline">
-			<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
-			<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
 		</label>
 		<SettingGroup label={t('settings.downloaders.whenRemove')} id="remove-defaults">
 			<Field id="st-rm-client" label={t('downloads.rm.inClient')}>

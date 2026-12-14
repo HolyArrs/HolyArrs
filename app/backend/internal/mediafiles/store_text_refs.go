@@ -2,9 +2,11 @@ package mediafiles
 
 import (
 	"context"
+	"net/http"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // TextRefs gives the kind and TMDB id of the movies and shows among ids
@@ -33,4 +35,31 @@ func TextRefs(ctx context.Context, q database.Lister, ids []int64) (map[int64][2
 		_ = rows.Close()
 	}
 	return out, nil
+}
+
+// LocalNames gives Library movies' and shows' names in the asking page's
+// language from their kept texts (no outside call), for lists that read names
+// straight from the titles table. A title with the user's own name, or without
+// kept text, is left out and keeps its name.
+func LocalNames(r *http.Request, p metadata.Provider, q database.Lister, ids []int64) map[int64]string {
+	lang := metadata.TextLanguage(r)
+	if lang == "en" || p == nil || len(ids) == 0 {
+		return nil
+	}
+	refOf, err := TextRefs(r.Context(), q, ids)
+	if err != nil {
+		return nil
+	}
+	refs := make([][2]string, 0, len(refOf))
+	for _, ref := range refOf {
+		refs = append(refs, ref)
+	}
+	texts := metadata.KeptNames(r.Context(), p, refs, lang)
+	out := map[int64]string{}
+	for id, ref := range refOf {
+		if n := texts[ref]; n != "" {
+			out[id] = n
+		}
+	}
+	return out
 }

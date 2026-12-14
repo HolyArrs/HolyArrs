@@ -17,11 +17,11 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
 	import '../(frame)/settings-content.css';
 	import { date } from '#lib/core/format.ts';
-	import { PluginInfo, PluginSettings, AddSheet, DevActions, NoLockCard, NoNetLockCard, ApproveAccess, wheelSideways, fitChips, tagRoom, arrowKeys, tint, LanguagesSection, RefreshButton, languageCard, LANGUAGE_PACKS_VERSION, LANGUAGE_PACKS_ICON } from '#lib/plugins/index.ts';
-	import { listLanguages, packList } from '#lib/core/i18n/language-packs.svelte.ts';
+	import { PluginInfo, PluginSettings, AddSheet, DevActions, NoLockCard, NoNetLockCard, ApproveAccess, wheelSideways, fitChips, tagRoom, arrowKeys, tint, RefreshButton } from '#lib/plugins/index.ts';
 	import { abilities, newAbilities, noLockNotice, categories, categoryLabel, categoryOf, developers, findPlugins, hasUpdate, inTab, notices, pluginAbout, pluginState, pluginBadge as badge, showsNoLockCard, showsNoNetLockCard, showsNoLockTag, shownName, shownVersion, sortPlugins, stateLabel, canStart, foldersMissing, isNew, freshUpdate, trendingIds, shortCount, shortDate as shortDay, numDate as numDay, pluginIcon, devPicture, isProject, brokenPics as broken, settingsPage, readPluginsLook, savePluginsLook, type PluginsLook, type Plugin, type PluginOverview, type PluginSort, type PluginTab } from '#lib/plugins/index.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import AddOnsTabs from './AddOnsTabs.svelte';
@@ -41,8 +41,8 @@
 
 	const owner = $derived(session.s.role === 'owner');
 	let ov = $state<PluginOverview | null>(null);
-	// Running plugins' own pages: each opens from its card, never from the sidebar (#1453).
-	let pages = $state<PluginPageEntry[]>([]);
+	// Running plugins' own pages: each opens from its card. The sidebar shares the list, so a pinned link follows Stop and Start at once.
+	const pages = $derived(pagesNow.list);
 	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
 	const pageHref = (pg: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
@@ -78,10 +78,6 @@
 	// The search text lives in the app's top search box (Ctrl K); on phones, where that bar is hidden, the page's own box edits the same text.
 	const q = $derived(pluginScope.term);
 	let tab = $state<PluginTab>('all');
-	let langOpen = $state(false);
-	// Language Packs' own logo (tinted like a plugin's) and its version as a plugin.
-	const LANG_ICON = to('/plugins/language-packs.svg');
-	const LANG_VERSION = LANGUAGE_PACKS_VERSION;
 	let sortBy = $state<PluginSort>((['new', 'trending'] as const).find((x) => x === savedViews.get('plugins.sort')) ?? 'name');
 	let pageWidth = $state(1200);
 	const phone = $derived(pageWidth < 640);
@@ -93,9 +89,6 @@
 	}
 	// Show narrows the list on top of the category chips; per visit, like the tab.
 	let showOnly = $state<'all' | 'installed' | 'updates'>('all');
-	const lang = $derived(languageCard(packList.installed, q, tab, showOnly, t('plugins.tabLanguagePacks')));
-	// Language Packs opens the same window as a plugin: its own logo, About, what it can reach, then the languages.
-	const langPlugin = $derived({ id: 'language-packs', version: LANGUAGE_PACKS_VERSION, installed: !!lang?.installed, running: false, enabled: true, name: t('plugins.tabLanguagePacks'), author: 'HolyArrs', category: t('plugins.languages'), description: t('plugins.languagesIntro'), icon: LANGUAGE_PACKS_ICON, stats: ov?.language_packs, access: { hosts: ['plugins.holyarrs.com'], folders: [], actions: [] } } as Plugin);
 	const trending = $derived(trendingIds(ov?.plugins ?? []));
 	const updates = $derived((ov?.plugins ?? []).filter((p) => p.installed && hasUpdate(p) && !p.needs_app));
 	const filterItems = $derived<MenuItem[]>([
@@ -130,8 +123,6 @@
 				].filter((x) => x.list.length)
 			: [{ key: 'all', title: '', list: shown }]
 	);
-	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
-	const LINUX_SEEN = 'holyarrs-plugins-linux-seen', linuxNote = $derived(t('plugins.linuxOnly'));
 	// Every page note (list error, Linux-only, dev mode, refresh error) goes to the bell once per visit; nothing stays on the page.
 	function moreItems(sel: Plugin): MenuItem[] {
 		const s = pluginState(sel), up = hasUpdate(sel) && !sel.needs_app;
@@ -149,11 +140,11 @@
 	}
 	$effect(() => {
 		if (!ov) return;
-		if (ov.list_bad) tellOnce('list', "Couldn't read the plugin list", 'fail', t('plugins.listBad'));
-		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, n === linuxNote ? 'Plugins run only on Linux' : 'Plugins', 'info', n);
+		if (ov.list_bad) tellOnce('list', t('plugins.listBadTitle'), 'fail', t('plugins.listBad'));
+		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, t('plugins.tabPlugins'), 'info', n);
 		if (ov.dev_mode) tellOnce('dev', t('plugins.devTitle'), 'info', t('plugins.devBanner', { dir: ov.dev_dir ?? '' }));
 	});
-	$effect(() => { if (ov && error) tellOnce('err', "Couldn't refresh plugins", 'fail', error); });
+	$effect(() => { if (ov && error) tellOnce('err', t('plugins.loadFailed'), 'fail', error); });
 	const canInstall = $derived(!!ov && ov.key_set && ov.can_run);
 	const sel = $derived(all.find((p) => p.id === openId) ?? null);
 	// List look V7 groups the rows under their category.
@@ -167,7 +158,7 @@
 	let linked = false;
 	async function load() {
 		try {
-			[ov, pages] = await Promise.all([api.get<PluginOverview>('/plugins'), pluginPages()]);
+			[ov] = await Promise.all([api.get<PluginOverview>('/plugins'), refreshPluginPages()]);
 			error = '';
 			// A link to /add-ons#<id> opens that plugin's dialog once.
 			if (!linked) {
@@ -196,7 +187,7 @@
 	onMount(() => {
 		pluginScope.on = true;
 		pluginScope.term = '';
-		if (owner) void (load(), listLanguages().catch(() => {}));
+		if (owner) void load();
 		else loaded = true;
 		return () => {
 			barTools.snippet = null;
@@ -234,6 +225,8 @@
 		document.querySelector<HTMLElement>(`[data-testid="plugin-row"][data-id="${CSS.escape(id)}"] .open`)?.focus();
 	}
 
+	// A plugin that just started adds its pages a moment later.
+	const pagesSoon = () => setTimeout(() => void refreshPluginPages(), 3000);
 	async function act(p: Plugin, run: () => Promise<unknown>, done: string, fail: string) {
 		if (busy) return;
 		busy = p.id;
@@ -247,6 +240,7 @@
 			await load();
 			busy = '';
 			removing = null;
+			pagesSoon();
 		}
 		// After a removal from the panel, focus goes back to the tile (or the list).
 		if (!panelOpen) {
@@ -280,6 +274,7 @@
 		} finally {
 			clearInterval(poll);
 			await load();
+			pagesSoon();
 			busy = installing = '';
 		}
 		if (ok) {
@@ -343,47 +338,6 @@
 			{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
 		{/snippet}
 	</TileCard>
-{/snippet}
-
-{#snippet langTile(kind: 'card' | 'big' | 'row')}
-	<!-- Language Packs: drawn like a plugin's tile (logo, by-line, category, version chip, footer) in every view; it opens its own sheet. -->
-	{#if lang}
-		{@const name = t('plugins.tabLanguagePacks')}{@const about = t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}
-		{@const size = kind === 'big' ? 72 : kind === 'card' ? 64 : lvv === 2 ? 52 : 32}
-		{#if kind === 'big'}
-		<LargeCard label={t('plugins.openDetails', { name: t('plugins.tabLanguagePacks') })} onopen={() => (langOpen = true)} picked={langOpen} testid="language-packs-card" footid="language-packs-foot" tint={(n) => tint(n, LANG_ICON)}>
-			{#snippet media()}<img class="pic" src={LANG_ICON} alt="" width={72} height={72} style:--pic="72px" />{/snippet}
-			{#snippet name()}{t('plugins.tabLanguagePacks')}{/snippet}
-			{#snippet about()}{t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}{/snippet}
-			{#snippet by()}<Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span>{/snippet}
-			{#snippet chips()}<span class="chips" use:fitChips><span class="chip xs mono vchip">{LANG_VERSION}</span>{@render dlChip(langPlugin)}</span>{/snippet}
-			{#snippet actions()}{@render langAct(t('plugins.tabLanguagePacks'))}{/snippet}
-		</LargeCard>
-		{:else if kind === 'card'}
-		<TileCard label={t('plugins.openDetails', { name: t('plugins.tabLanguagePacks') })} onopen={() => (langOpen = true)} picked={langOpen} testid="language-packs-card" footid="language-packs-foot" tint={(n) => tint(n, LANG_ICON)}>
-			{#snippet icon()}<img class="pic" src={LANG_ICON} alt="" width={64} height={64} style:--pic="64px" />{/snippet}
-			{#snippet name()}{t('plugins.tabLanguagePacks')}{/snippet}
-			{#snippet about()}<span class="otext">{t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}</span>{/snippet}
-			{#snippet by()}<Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span>{/snippet}
-			{#snippet chips()}<span class="chips" use:fitChips><span class="chip xs mono vchip">{LANG_VERSION}</span>{@render dlChip(langPlugin)}</span>{/snippet}
-			{#snippet actions()}{@render langAct(t('plugins.tabLanguagePacks'))}{/snippet}
-		</TileCard>
-		{:else}
-		<ListRow label={t('plugins.openDetails', { name: t('plugins.tabLanguagePacks') })} onopen={() => (langOpen = true)} picked={langOpen} testid="language-packs-card" tint={(n) => tint(n, LANG_ICON)}>
-			{#snippet icon()}<img class="pic" src={LANG_ICON} alt="" width={32} height={32} style:--pic="32px" />{/snippet}
-			{#snippet name()}{t('plugins.tabLanguagePacks')}{/snippet}
-			{#snippet about()}{t('plugins.languagePacksAbout', { n: lang.n, i: lang.installed })}{/snippet}
-			{#snippet cat()}{t('plugins.languages')}{/snippet}
-			{#snippet by()}<Avatar name="HolyArrs" src={devPicture('HolyArrs')} bare size={16} /><span class="bn">HolyArrs</span>{/snippet}
-			{#snippet ver()}<span class="mono">{LANG_VERSION}</span>{@render dls(langPlugin)}{/snippet}
-			{#snippet actions()}{@render langAct(t('plugins.tabLanguagePacks'))}{/snippet}
-		</ListRow>
-		{/if}
-	{/if}
-{/snippet}
-
-{#snippet langAct(name: string)}
-	<button type="button" class="get" aria-label={lang?.installed ? undefined : t('plugins.installName', { name })} onclick={() => (langOpen = true)} data-testid="language-packs-open"><Icon name={lang?.installed ? 'translate' : 'plus'} size={14} />{t(lang?.installed ? 'plugins.languages' : 'plugins.install')}</button>
 {/snippet}
 
 {#snippet tags(p: Plugin, down = false)}
@@ -512,21 +466,19 @@
 	<div class="settings-content" bind:clientWidth={pageWidth}>
 		{#if noLockCard}<NoLockCard {ov} reload={load} />{/if}
 		{#if noNetCard}<NoNetLockCard {ov} reload={load} />{/if}
-		{#if all.length > 0 || lang}
-				<div class="ptools" class:phone role="toolbar" aria-label={t('plugins.toolsLabel')}>
-					<span class="pfind"><DlFind bind:term={pluginScope.term} shown={shown.length} total={all.length} searchKey="" placeholder={t('plugins.search')} testid="plugins-find" /></span>
-					{#if vw < 768}{@render addBtn()}{/if}
-					{#if vw < 768}{@render pageTools()}{/if}
-				</div>
-				<ScrollRow class="tabs" label={t('plugins.tabsLabel')} testid="plugins-tabs">
-					<Chip label={t('plugins.tabAll')} selected={tab === 'all'} onclick={() => (tab = 'all')} />
-					{#each cats as c (c)}<Chip label={categoryLabel(c)} selected={tab === `cat:${c}`} onclick={() => (tab = `cat:${c}`)} />{/each}
-				</ScrollRow>
-			{/if}
+			<div class="ptools" class:phone class:five={updates.length > 0} role="toolbar" aria-label={t('plugins.toolsLabel')}>
+				<span class="pfind"><DlFind bind:term={pluginScope.term} shown={shown.length} total={all.length} searchKey="" placeholder={t('plugins.search')} testid="plugins-find" /></span>
+				{#if vw < 768}{@render addBtn()}{/if}
+				{#if vw < 768}{@render pageTools()}{/if}
+			</div>
+			<ScrollRow class="tabs" label={t('plugins.tabsLabel')} testid="plugins-tabs">
+				<Chip label={t('plugins.tabAll')} selected={tab === 'all'} onclick={() => (tab = 'all')} />
+				{#each cats as c (c)}<Chip label={categoryLabel(c)} selected={tab === `cat:${c}`} onclick={() => (tab = `cat:${c}`)} />{/each}
+			</ScrollRow>
 			<div class="plist" id="h-plugins" tabindex="-1" role="region" aria-label={t('plugins.listLabel')}>
-				{#if all.length === 0 && !lang}
+				{#if all.length === 0}
 					<EmptyState icon="grid" title={t('plugins.none')} text={t('plugins.noneText')} />
-				{:else if shown.length === 0 && !lang}
+				{:else if shown.length === 0}
 					<EmptyState icon="search" title={t('plugins.noMatch')} text={q.trim() ? t('plugins.noMatchText', { q: q.trim() }) : t('plugins.noneInTab')} action={{ label: t('plugins.resetFilters'), onclick: () => ((pluginScope.term = ''), (tab = 'all'), (showOnly = 'all')) }} />
 				{:else if view === 'list'}
 					{#if lvv === 7}
@@ -541,19 +493,19 @@
 					{:else}
 						<ul class="lrows v{lvv}" data-testid="plugins-list" use:arrowKeys>
 							{#if lvv === 1}<li class="lhead xs muted" aria-hidden="true"><span></span><span>{t('plugins.sortName')}</span><span>{t('plugins.factCategory')}</span><span>{t('plugins.factDevelopers')}</span><span>{t('plugins.factVersion')}</span><span></span></li>{/if}
-							{@render langTile('row')}{#each shown as p (p.id)}{@render row(p)}{/each}
+							{#each shown as p (p.id)}{@render row(p)}{/each}
 						</ul>
 					{/if}
 				{:else}
-					{#each sections.length && shown.length ? sections : [{ key: 'l', title: lang?.installed ? t('plugins.sectionMine') : '', list: [] }] as sec, i (sec.key)}
+					{#each sections as sec (sec.key)}
 						{#if sec.title}<h2 class="sech" data-testid="plugins-section">{sec.title}</h2>{/if}
 						{#if view === 'large'}
 							<ul class="tiles cards large" data-testid="plugins-grid" use:arrowKeys>
-								{#if i === 0}{@render langTile('big')}{/if}{#each sec.list as p (p.id)}{@render big(p)}{/each}
+								{#each sec.list as p (p.id)}{@render big(p)}{/each}
 							</ul>
 						{:else}
 							<ul class="tiles cards" style:--cw="270px" data-testid="plugins-grid" use:arrowKeys>
-								{#if i === 0}{@render langTile('card')}{/if}{#each sec.list as p (p.id)}{@render card(p)}{/each}
+								{#each sec.list as p (p.id)}{@render card(p)}{/each}
 							</ul>
 						{/if}
 					{/each}
@@ -561,10 +513,6 @@
 			</div>
 	</div>
 {/if}
-
-<Sheet bind:open={langOpen} size="lg" placement={phone ? 'full' : 'center'} title={t('plugins.tabLanguagePacks')} hideTitle onclose={() => void tick().then(() => document.querySelector<HTMLElement>('[data-testid="language-packs-card"] .open')?.focus())}>
-	{#if langOpen}<PluginInfo p={langPlugin} wideExtra can={[t('plugins.languagesReach')]} onclose={() => (langOpen = false)}>{#snippet actions()}{/snippet}{#snippet extra()}<LanguagesSection />{/snippet}</PluginInfo>{/if}
-</Sheet>
 
 <Sheet bind:open={modalOpen} size="lg" placement={phone ? 'full' : 'center'} title={sel ? shownName(sel) : t('plugins.title')} hideTitle onclose={() => ((panelOpen = false), clearHash(), void focusTile(openId))}>
 	{#if sel}{@render info(sel)}{/if}
@@ -602,9 +550,15 @@
 	/* The toolbar row: the same search well and glass capsule as the Library's toolbar. */
 	.ptools { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 	.ptools :global(.dlfind) { flex: 1 1 260px; min-width: 0; }
-	/* Phones put the search on its own line with the tools under it, as the Import toolbar does: four tools beside it left the words no room. */
-	.ptools.phone { flex-wrap: wrap; }
-	.ptools.phone :global(.dlfind) { flex: 1 1 100%; }
+	/* On a phone the search and its buttons share one row. */
+	.ptools.phone { gap: 6px; }
+	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
+	/* The buttons leave no room for typed words, and the fifth one (Update) none for the hint: the search then takes the whole line and the buttons move under it. */
+	.ptools.phone.five, .ptools.phone:has(:global(.dlfind.has)) { flex-wrap: wrap; }
+	.ptools.phone.five :global(.dlfind), .ptools.phone :global(.dlfind.has) { flex-basis: 100%; }
+	.ptools.phone .cap { height: 52px; padding: 3px; }
+	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
+	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
 	/* From 768px the app's top search box searches plugins, so the page's own box steps out. */
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }

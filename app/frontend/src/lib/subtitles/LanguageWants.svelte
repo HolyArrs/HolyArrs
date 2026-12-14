@@ -4,10 +4,11 @@
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import { tick } from 'svelte';
-	import { hiWords, langName, type HI, type Language, type Want } from './api.ts';
+	import { hiWords, langChoices, langName, type HI, type Language, type Want } from './api.ts';
 
 	// translate shows the per-language translate-from picker, for owners with a translator set up.
 	let { wants = $bindable(), langs, id, translate = false }: { wants: Want[]; langs: Language[]; id: string; translate?: boolean } = $props();
+	const choices = $derived(langChoices(langs));
 
 	function add() {
 		const used = new Set(wants.map((w) => w.language));
@@ -30,7 +31,7 @@
 				<label for="{id}-lang-{i}">{t('subtitles.wants.language')}</label>
 				<select id="{id}-lang-{i}" class="input" bind:value={w.language}>
 					<option value="" disabled>{t('subtitles.wants.pick')}</option>
-					{#each langs as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
+					{#each choices as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
 				</select>
 			</div>
 			<div class="field">
@@ -52,7 +53,7 @@
 					<label for="{id}-tr-{i}">{t('subtitles.wants.translateFrom')}</label>
 					<select id="{id}-tr-{i}" class="input" bind:value={() => w.translate_from ?? '', (v) => (w.translate_from = v || undefined)} data-testid="wish-translate-from">
 						<option value="">{t('subtitles.wants.noTranslate')}</option>
-						{#each langs.filter((l) => l.code !== w.language) as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
+						{#each choices.filter((l) => l.code !== w.language) as l (l.code)}<option value={l.code}>{l.name}</option>{/each}
 					</select>
 				</div>
 			{/if}

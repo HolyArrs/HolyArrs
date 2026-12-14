@@ -186,43 +186,7 @@ func seasonText(eps []metadata.DetailEpisode, texts map[int]metadata.TitleText) 
 	return out
 }
 
-// localNames gives Library movies' and shows' names in the asking page's
-// language from their kept texts, for lists that read names straight from
-// the titles table (Home, Calendar). A title with the user's own name, or
-// without kept text, is left out and keeps its name.
+// localNames is mediafiles.LocalNames for the discover routes (Home, Calendar).
 func (h *Handlers) localNames(r *http.Request, ids []int64) map[int64]string {
-	lang := metadata.TextLanguage(r)
-	if lang == "en" || h.Metadata == nil || len(ids) == 0 {
-		return nil
-	}
-	texter, ok := metadata.TexterFor(r.Context(), h.Metadata)
-	if !ok {
-		return nil
-	}
-	refOf, err := mediafiles.TextRefs(r.Context(), h.Store.Read(), ids)
-	if err != nil {
-		return nil
-	}
-	refs := make([][2]string, 0, len(refOf))
-	for _, ref := range refOf {
-		refs = append(refs, ref)
-	}
-	var texts map[[2]string]metadata.TitleText
-	if bt, ok := texter.(metadata.BatchTexter); ok {
-		texts = bt.KeptTexts(r.Context(), refs, lang)
-	} else {
-		texts = map[[2]string]metadata.TitleText{}
-		for _, ref := range refs {
-			if x, ok := texter.KeptText(r.Context(), ref[0], ref[1], lang); ok {
-				texts[ref] = x
-			}
-		}
-	}
-	out := map[int64]string{}
-	for id, ref := range refOf {
-		if n := texts[ref].Name; n != "" {
-			out[id] = n
-		}
-	}
-	return out
+	return mediafiles.LocalNames(r, h.Metadata, h.Store.Read(), ids)
 }

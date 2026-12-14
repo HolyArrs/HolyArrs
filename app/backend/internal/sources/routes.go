@@ -11,6 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // Handlers serves the Source, search and bridge routes.
@@ -28,6 +29,8 @@ type Handlers struct {
 	Live    Publisher
 	Catalog Catalog
 	OldApps OldApps
+	// Metadata, when set, gives listed titles' names in the page's language.
+	Metadata metadata.Provider
 	// PartOn says whether a part of the app (Shows, Movies) is switched on.
 	PartOn func(parts.Part) bool
 

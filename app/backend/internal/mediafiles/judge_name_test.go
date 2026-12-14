@@ -20,6 +20,19 @@ func TestJudgeNameAddsInspectedResolution(t *testing.T) {
 	}
 }
 
+// #2160: a 720p movie kept under a release name that says 1080p is judged as
+// the 720p it is, so a better copy is still looked for.
+func TestOwnedFileUnderAWrongReleaseNameIsJudgedByTheFile(t *testing.T) {
+	name := "101 Dalmatians II Patchs London Adventure (2003) [1080p]"
+	at720 := map[string]any{"resolution": "720p", "video_codec": "h264"}
+	if got := OwnedQuality(name, at720).Resolution; got != 720 {
+		t.Fatalf("resolution %d, want 720", got)
+	}
+	if OwnedReachesGoodEnough(name, at720, GoodEveryday()) {
+		t.Fatal("a 720p file should stay below good enough at 1080p")
+	}
+}
+
 func TestOwnedFileWithoutSourceGetsTheBenefitOfTheDoubt(t *testing.T) {
 	rules := GoodEveryday()
 	at1080 := map[string]any{"resolution": "1080p"}

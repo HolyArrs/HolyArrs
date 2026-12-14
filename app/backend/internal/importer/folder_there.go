@@ -31,9 +31,7 @@ func FolderThere(ctx context.Context, db database.Querier, lf mediafiles.Library
 	if err != nil || !st.IsDir() {
 		return &NotThereError{Reason: "the folder is not there", Path: lf.Path}
 	}
-	if !onlyOwnEntries(lf.Path) || hasEntries(filepath.Join(lf.Path, HoldingDir)) {
-		// Files kept in the holding folder (a deleted title's) show the
-		// share is mounted too: the last title's delete leaves only those.
+	if !onlyOwnEntries(lf.Path) {
 		return nil
 	}
 	n, err := mediafiles.KnownFilesIn(ctx, db, lf.ID, HoldingDir+"/")
@@ -42,6 +40,18 @@ func FolderThere(ctx context.Context, db database.Querier, lf mediafiles.Library
 	}
 	if n == 0 {
 		return nil
+	}
+	// A held file the Library knows, seen on disk, shows the share is mounted:
+	// deleting the last title leaves only those. Any other file in the holding
+	// folder proves nothing, it may be on the local disk under the share (#1850).
+	held, err := mediafiles.HeldPathsIn(ctx, db, lf.ID, HoldingDir+"/")
+	if err != nil {
+		return err
+	}
+	for _, rel := range held {
+		if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(rel))); err == nil {
+			return nil
+		}
 	}
 	return &NotThereError{Reason: "the folder is empty", Path: lf.Path, Known: n}
 }
@@ -58,17 +68,6 @@ func (e *NotThereError) Error() string {
 }
 
 func (e *NotThereError) Unwrap() error { return ErrFolderNotThere }
-
-// hasEntries reports whether dir holds anything at all.
-func hasEntries(dir string) bool {
-	f, err := os.Open(dir)
-	if err != nil {
-		return false
-	}
-	defer f.Close()
-	names, _ := f.Readdirnames(1)
-	return len(names) > 0
-}
 
 // onlyOwnEntries reports whether dir holds nothing but what HolyArrs itself
 // makes there (the holding folder, check probes). It reads a few entries at a

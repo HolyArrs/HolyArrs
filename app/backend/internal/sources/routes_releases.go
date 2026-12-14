@@ -81,6 +81,7 @@ func (h *Handlers) turnDownRelease(w http.ResponseWriter, r *http.Request) {
 	}
 	v := []ReleaseView{releaseView(rel)}
 	h.named(r.Context(), v)
+	h.localTitles(r, v)
 	webserver.WriteJSON(w, http.StatusOK, v[0])
 }
 
@@ -97,6 +98,7 @@ func (h *Handlers) listState(state string) http.HandlerFunc {
 			out = append(out, releaseView(x.Release))
 		}
 		h.named(r.Context(), out)
+		h.localTitles(r, out)
 		webserver.WriteJSON(w, http.StatusOK, map[string]any{"releases": out, "total": total, "limit": n, "offset": off})
 	}
 }

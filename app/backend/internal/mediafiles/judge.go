@@ -553,10 +553,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	if set.Match.Title != nil && rel.Parse.OriginalLanguage == "" {
 		rel.Parse.OriginalLanguage = set.Match.Title.OriginalLanguage
 	}
-	if set.Match.Title != nil && len(rel.Parse.Languages) > 0 {
-		titles := append([]string{set.Match.Title.Name}, set.EpisodeTitles...)
-		rel.Parse.Languages = releasename.WithoutTitleWords(rel.Name, releasename.Hints{Show: set.Match.Title.Kind == "show"}, rel.Parse.Languages, titles...)
-	}
+	rel.Parse.Languages = AudioNamed(rel, set)
 	if set.Match.Title != nil && rel.Parse.TitleYear == 0 {
 		rel.Parse.TitleYear = set.Match.Title.Year
 	}

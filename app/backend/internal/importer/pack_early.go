@@ -2,37 +2,59 @@ package importer
 
 import (
 	"context"
-	"database/sql"
 	"errors"
 	"fmt"
 	"os"
+	"path"
 	"path/filepath"
 	"slices"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // ErrAllImported means every Slot of a finished download was already placed
 // by an earlier import, one per episode that finished while the rest of the
 // torrent was still coming. There is nothing left to place.
-var ErrAllImported = errors.New("every episode of the download is already in the Library")
+var ErrAllImported = errors.New("every episode of the download was already handled while it was downloading")
+
+var (
+	errNotFinished = errors.New("not finished")
+	errNoneLive    = errors.New("waits for it; nothing to import")
+)
 
 // SettingPackEpisodes (group "links") turns on placing a multi-episode
-// torrent's episodes one by one as each file completes. On unless "false".
+// torrent's episodes one by one as each file completes. Off unless "true".
 const SettingPackEpisodes = "pack_episodes"
+
+// earlyQuiet is how long a finished file must be left unwritten before it is
+// imported early: qBittorrent counts a piece as done once its check passes,
+// which can be a moment before its last blocks are on disk.
+var earlyQuiet = time.Minute
 
 // earlyPack reports a download of several episodes that qBittorrent is still
 // fetching: its finished episode files may be placed one by one (a season
 // pack fetched a few episodes at a time has its own cycle, see packReady).
 // The Downloads poll records each file's progress while it runs. A stalled
 // download counts too; its Slots are stalled, so nothing is placed until it
-// moves again.
+// moves again. A path pair that places links waits for the whole torrent: the
+// Library would point into files a failed download takes away.
 func earlyPack(ctx context.Context, q database.Querier, d domain.Download, dr domain.Downloader) bool {
 	return (d.State == "downloading" || d.State == "stalled") && dr.Adapter == "qbittorrent" && dr.Protocol == "torrent" &&
-		d.PackFiles == nil && len(d.SlotIDs) > 1 && database.SettingOr(ctx, q, "links", SettingPackEpisodes, "") != "false"
+		d.PackFiles == nil && len(d.SlotIDs) > 1 && !domain.HasLinkPair(dr.PathMap) && database.SettingOr(ctx, q, "links", SettingPackEpisodes, "") == "true"
+}
+
+// packState says whether a torrent of several episodes is still coming, or done.
+func (im *Importer) packState(ctx context.Context, downloadID int64) (coming, done bool) {
+	var d domain.Download
+	if database.Get(ctx, im.Store.Read(), "downloads", downloadID, &d) != nil || d.PackFiles != nil || len(d.SlotIDs) < 2 {
+		return false, false
+	}
+	return slices.Contains([]string{"sent", "queued", "downloading", "stalled", "paused"}, d.State), d.State == "finished" || d.State == "seeding"
 }
 
 // checkOn says whether a plugin would look at a download before it is placed.
@@ -43,7 +65,8 @@ func (im *Importer) checkOn() bool {
 // onDisk keeps the finished files of an unfinished torrent that are where the
 // import reads them. qBittorrent can keep an unfinished torrent in a folder
 // for incomplete torrents and move it to its save folder only at the end;
-// until then its episodes wait for the whole torrent. A name the import
+// until then its episodes wait for the whole torrent. A file still short or
+// written to a moment ago waits too (see earlyQuiet). A name the import
 // refuses anyway stays, so the import still says why.
 func onDisk(root string, files []domain.SeenFile) []domain.SeenFile {
 	var out []domain.SeenFile
@@ -53,7 +76,7 @@ func onDisk(root string, files []domain.SeenFile) []domain.SeenFile {
 			out = append(out, f)
 			continue
 		}
-		if fi, err := os.Stat(inSameNamedFolder(filepath.Join(root, name))); err == nil && fi.Mode().IsRegular() {
+		if fi, err := os.Stat(inSameNamedFolder(filepath.Join(root, name))); err == nil && fi.Mode().IsRegular() && fi.Size() >= f.Size && time.Since(fi.ModTime()) >= earlyQuiet {
 			out = append(out, f)
 		}
 	}
@@ -61,15 +84,38 @@ func onDisk(root string, files []domain.SeenFile) []domain.SeenFile {
 }
 
 // earlyReady keeps the files of an unfinished multi-episode torrent that are
-// complete and not skipped.
+// complete and not skipped. A video waits while a bigger one of the same
+// episode still comes: the import keeps the biggest of several.
 func earlyReady(d domain.Download) []domain.SeenFile {
-	var files []domain.SeenFile
+	var files, coming []domain.SeenFile
 	for _, f := range d.FilesSeen {
-		if f.Priority != 0 && f.Progress >= 1 {
+		switch {
+		case f.Priority == 0:
+		case f.Progress >= 1:
 			files = append(files, f)
+		case IsVideo(path.Ext(f.Name)):
+			coming = append(coming, f)
 		}
 	}
-	return files
+	return slices.DeleteFunc(files, func(f domain.SeenFile) bool {
+		return IsVideo(path.Ext(f.Name)) && slices.ContainsFunc(coming, func(c domain.SeenFile) bool {
+			return c.Size > f.Size && sameEpisode(f.Name, c.Name)
+		})
+	})
+}
+
+// sameEpisode says two file names share an episode.
+func sameEpisode(a, b string) bool {
+	x := releasename.Parse(path.Base(a), releasename.Hints{Show: true}).Show
+	y := releasename.Parse(path.Base(b), releasename.Hints{Show: true}).Show
+	if x == nil || y == nil || len(x.Seasons) > 0 && len(y.Seasons) > 0 && !overlap(x.Seasons, y.Seasons) {
+		return false
+	}
+	return overlap(x.Episodes, y.Episodes) || overlap(x.Absolute, y.Absolute) || x.AirDate != "" && x.AirDate == y.AirDate
+}
+
+func overlap(a, b []int) bool {
+	return slices.ContainsFunc(a, func(n int) bool { return slices.Contains(b, n) })
 }
 
 // seenCands lists every file the client reports, finished or not: the size a
@@ -84,74 +130,73 @@ func seenCands(d domain.Download) []Candidate {
 
 // noneLive is the answer of an import that finds no Slot waiting for the
 // download. Placed already, with the rest of the torrent still coming, it
-// waits; with every Slot placed by imports that ran while the torrent was
-// still coming, it runs the after-import step once and ends; else it is an
-// error.
+// waits. When imports that ran while the torrent was still coming answered
+// every Slot, it ends as one import of the whole torrent would: the
+// after-import step with every Slot placed, a refused download with none.
+// Else it is an error.
 func (im *Importer) noneLive(ctx context.Context, d domain.Download, dr domain.Downloader, early bool) error {
 	if early {
 		return ErrPackWaiting
 	}
-	if im.allImportedEarly(ctx, d, dr) {
-		if im.OnImported != nil {
+	handled, placed, all := im.importedEarly(ctx, d, dr)
+	switch {
+	case handled && placed:
+		if err := mediafiles.SettleNewestImport(ctx, im.Store, d.ID, all); err != nil {
+			return err
+		}
+		im.lateSideFiles(ctx, d, 0)
+		if all && im.OnImported != nil {
 			im.OnImported(ctx, d.ID)
 		}
 		return ErrAllImported
+	case handled:
+		if d.ReleaseID != nil && im.OnDownloadRejected != nil {
+			im.OnDownloadRejected(ctx, d.ID)
+		}
+		return ErrAllImported
 	}
-	return fmt.Errorf("no Slot of download %d waits for it; nothing to import", d.ID)
+	return fmt.Errorf("no Slot of download %d %w", d.ID, errNoneLive)
 }
 
-// allImportedEarly says a multi-file qBittorrent download has no Slot left to
-// fill: each holds a file, none waits for this download, and an import placed
-// something before the download finished.
-func (im *Importer) allImportedEarly(ctx context.Context, d domain.Download, dr domain.Downloader) bool {
-	if dr.Adapter != "qbittorrent" || d.PackFiles != nil || len(d.SlotIDs) < 2 {
-		return false
+// importedEarly says imports that ran before a multi-file qBittorrent download
+// finished left no Slot waiting for its file (handled), whether one of them
+// placed a file, and whether each Slot holds a file (all): one may have been
+// refused or wait for a person.
+func (im *Importer) importedEarly(ctx context.Context, d domain.Download, dr domain.Downloader) (handled, placed, all bool) {
+	if dr.Adapter != "qbittorrent" || d.PackFiles != nil || len(d.SlotIDs) < 2 || d.FinishedAt == nil {
+		return false, false, false
 	}
+	all = true
 	for _, id := range d.SlotIDs {
 		var sl mediafiles.Slot
-		if mediafiles.LoadSlot(ctx, im.Store.Read(), id, &sl) != nil || sl.FileID == nil || sl.State == mediafiles.SlotDownloading || sl.State == mediafiles.SlotImporting {
-			return false
+		if mediafiles.LoadSlot(ctx, im.Store.Read(), id, &sl) != nil {
+			return false, false, false
 		}
-		if sl.ActiveDownloadID != nil && *sl.ActiveDownloadID == d.ID {
-			return false
+		busy := sl.State == mediafiles.SlotDownloading || sl.State == mediafiles.SlotImporting
+		if busy && (sl.ActiveDownloadID == nil || *sl.ActiveDownloadID == d.ID) {
+			return false, false, false
+		}
+		if busy || sl.FileID == nil || sl.ActiveDownloadID != nil && *sl.ActiveDownloadID == d.ID {
+			all = false
 		}
 	}
-	early, _ := importedEarly(ctx, im.Store.Read(), d)
-	return early
+	found, placed, err := mediafiles.ImportsBefore(ctx, im.Store.Read(), d.ID, *d.FinishedAt)
+	return found && err == nil, placed, all
 }
 
-// importedEarly says an import placed part of the download while it was
-// still downloading (early), and whether one placed some of it after it
-// finished (late).
-func importedEarly(ctx context.Context, db *sql.DB, d domain.Download) (early, late bool) {
-	if d.FinishedAt == nil {
-		return false, false
+// refusedEarly says an import that ran before the torrent finished left one of
+// its Slots without a file, so the import of the rest is only part of it.
+func refusedEarly(ctx context.Context, q database.Querier, d domain.Download, slots map[int64]*showSlot) bool {
+	if d.PackFiles != nil || len(d.SlotIDs) < 2 || d.FinishedAt == nil {
+		return false
 	}
-	early, late, err := mediafiles.PlacedAround(ctx, db, d.ID, *d.FinishedAt)
-	return early && err == nil, late && err == nil
-}
-
-// earlyLeftDownloads lists the finished downloads that imports placed part
-// of only while they were still downloading and that still have a Slot
-// waiting, with no import job queued or running. The import asked for when the
-// download finished is dropped while an early import still runs, and that
-// import may have read the download before it finished.
-func earlyLeftDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
-	ids, err := earlyLeftCandidates(ctx, db)
-	if err != nil {
-		return nil, err
-	}
-	var out []int64
-	for _, id := range ids {
-		var d domain.Download
-		if database.Get(ctx, db, "downloads", id, &d) != nil || d.PackFiles != nil {
-			continue
-		}
-		if early, late := importedEarly(ctx, db, d); early && !late {
-			out = append(out, id)
+	for _, ss := range slots {
+		if !ss.live && ss.sl.FileID == nil {
+			found, _, err := mediafiles.ImportsBefore(ctx, q, d.ID, *d.FinishedAt)
+			return found && err == nil
 		}
 	}
-	return out, nil
+	return false
 }
 
 // earlySlots sets aside the Slots of a torrent still downloading that got no
@@ -174,4 +219,60 @@ func (im *Importer) earlySlots(slots map[int64]*showSlot, ids []int64, root stri
 		work = true
 	}
 	return work
+}
+
+// videosComing is how many videos of an unfinished torrent are not among the
+// files this import reads, so one finished file is never taken for a download
+// that holds a single video.
+func videosComing(d domain.Download, cands []Candidate, early bool) int {
+	if !early {
+		return 0
+	}
+	return max(videoFiles(seenCands(d))-videoFiles(cands), 0)
+}
+
+// sideReady tells which side files an import may take: every one of a
+// finished download (nil), only the complete ones of a torrent still coming.
+func sideReady(root string, d domain.Download, early bool) func(string) bool {
+	if !early {
+		return nil
+	}
+	ready := map[string]bool{}
+	for _, f := range onDisk(root, earlyReady(d)) {
+		ready[filepath.Join(root, filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/")))] = true
+	}
+	return func(p string) bool { return ready[filepath.Clean(p)] }
+}
+
+// lateSideFiles brings the side files that were not complete yet when their
+// episode was imported early, once the whole torrent is here. An episode
+// renamed or replaced since is left alone. now is the import running, which
+// takes its own.
+func (im *Importer) lateSideFiles(ctx context.Context, d domain.Download, now int64) {
+	if d.FinishedAt == nil || d.PackFiles != nil || database.SettingOr(ctx, im.Store.Read(), "links", SettingPackEpisodes, "") != "true" || !ReadSideFiles(ctx, im.Store.Read()).On {
+		return
+	}
+	imps, err := database.Select[mediafiles.Import](ctx, im.Store.Read(), "imports", "download_id = ? AND state IN ('done', 'partly_done') ORDER BY id", d.ID)
+	if err != nil {
+		return
+	}
+	for _, imp := range imps {
+		if imp.ID == now || imp.Kind != "episodes" {
+			continue
+		}
+		res := slices.Clone(imp.Result)
+		for i := range res {
+			if i < len(imp.Plan) && res[i].Outcome == "placed" && !sameFileSize(imp.Plan[i].SourceFile, imp.Plan[i].TargetPath) {
+				res[i].Outcome = "gone"
+			}
+		}
+		im.placeSideFiles(ctx, imp.FromPath, imp.Plan, res, true, nil)
+	}
+}
+
+// sameFileSize says both files are here and equally long.
+func sameFileSize(a, b string) bool {
+	x, err := os.Stat(a)
+	y, err2 := os.Stat(b)
+	return err == nil && err2 == nil && x.Size() == y.Size()
 }

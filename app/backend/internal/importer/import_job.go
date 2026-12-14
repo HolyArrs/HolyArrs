@@ -28,7 +28,19 @@ func (im *Importer) HandleJob(ctx context.Context, r *jobs.Run) error {
 		return errors.New("import needs a download subject")
 	}
 	dry, _ := r.Job.Params["dry_run"].(bool)
-	imp, err := im.Import(ctx, r.Job.Subject.ID, dry, domain.Actor{Kind: "job", ID: r.Job.ID})
+	by := domain.Actor{Kind: "job", ID: r.Job.ID}
+	coming, _ := im.packState(ctx, r.Job.Subject.ID)
+	imp, err := im.Import(ctx, r.Job.Subject.ID, dry, by)
+	if _, done := im.packState(ctx, r.Job.Subject.ID); coming && done && (err == nil || errors.Is(err, ErrPackWaiting)) {
+		// The torrent finished while this job placed its first episodes, and the
+		// import asked for then met this job: take the rest now.
+		if again, err2 := im.Import(ctx, r.Job.Subject.ID, dry, by); err != nil || !errors.Is(err2, errNoneLive) && !errors.Is(err2, ErrAllImported) {
+			imp, err = again, err2 // else the first import took them all
+		}
+	}
+	if coming && errors.Is(err, errNotFinished) {
+		err = ErrPackWaiting // paused, queued or switched off since it was asked for
+	}
 	if errors.Is(err, ErrEpisodeImport) || errors.Is(err, ErrAlbumImport) || errors.Is(err, ErrPackWaiting) || errors.Is(err, ErrFolderNotThere) || errors.Is(err, ErrAllImported) {
 		r.SetResult(map[string]any{"waiting": err.Error()})
 		return nil

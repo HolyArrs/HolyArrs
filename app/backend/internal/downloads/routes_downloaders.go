@@ -345,7 +345,7 @@ type DownloaderSettings struct {
 	// in a HolyArrs category is imported. Off by default.
 	AutoImport *bool `json:"downloads_auto_import,omitempty"`
 	// PackEpisodes is pack_episodes: a torrent of several episodes fetches them
-	// in order and each imports as its file finishes. On by default; left out
+	// in order and each imports as its file finishes. Off by default; left out
 	// of a save, it stays as it is.
 	PackEpisodes *bool `json:"pack_episodes,omitempty"`
 	// The dead or crawling torrent rule, 0 for off (the default). Left out of
@@ -423,7 +423,7 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 			on := v == "true"
 			st.AutoImport = &on
 		case "links/" + SettingEarlyEpisodes:
-			on := v != "false"
+			on := v == "true"
 			st.PackEpisodes = &on
 		case "links/" + SettingDeadMetadata:
 			st.DeadMetadataMinutes = &n
@@ -498,7 +498,7 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 		st.SABOutside = &on
 	}
 	if st.PackEpisodes == nil {
-		on := true
+		on := false
 		st.PackEpisodes = &on
 	}
 	return st, rows.Err()

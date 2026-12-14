@@ -330,4 +330,18 @@ describe('serverWords and a Release language reason (#2053)', () => {
 		expect(serverWords('Spanish is wanted')).toBe(`Idioma ${new Intl.DisplayNames('es', { type: 'language' }).of('es')}: deseado`);
 		expect(serverWords('Better quality is wanted')).toBe('Better quality is wanted');
 	});
+
+	it('reads a Release\'s place, a turned down reason and a line with a full stop after it (#2053)', () => {
+		speak(Object.fromEntries(Object.entries(en as Record<string, string>).map(([k, v]) => [k, `<${v}>`])));
+		for (const [line, want] of [
+			['ranked 1 of 12', '<ranked 1 of 12>'],
+			['lost to The Blacklist S02 1080p on quality (3 vs 4)', '<lost to The Blacklist S02 1080p on quality (3 vs 4)>'],
+			['lost to A.B on Source priority', '<lost to A.B on Source priority>'],
+			['turned down: turned down by hand', '<turned down: turned down by hand>'],
+			['turned down: turned down by Ana on Needs a decision', '<turned down: turned down by Ana on Needs a decision>'],
+			['turned down: nope', '<turned down: nope>'],
+			['the file for S02E15 could not be placed: a file appeared at the target.', '<the file for S02E15 could not be placed: <a file appeared at the target>.>'],
+			['Nothing known here.', 'Nothing known here.']
+		]) expect(serverWords(line)).toBe(want);
+	});
 });

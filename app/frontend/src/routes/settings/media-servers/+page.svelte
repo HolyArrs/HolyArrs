@@ -15,7 +15,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
-	import { OwnedLibraries, PlexServerPick, ReadLibraries, ownsKind, setPlaybackSources, type MediaServerView } from '#lib/mediaservers/index.ts';
+	import { OwnedLibraries, PlexServerPick, ReadLibraries, monitorsPlayback, ownsKind, setPlaybackSources, type MediaServerView } from '#lib/mediaservers/index.ts';
 	import { to } from '#lib/core/paths.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
@@ -24,6 +24,7 @@
 	import { ago } from '#lib/core/format.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
+	import { langChoices } from '#lib/subtitles/index.ts';
 	import { servesAs, type Plugin, type PluginOverview } from '#lib/plugins/index.ts';
 
 	type Kind = MediaServerView['kind'];
@@ -98,7 +99,7 @@
 		if (code === 'off') return t('settings.mediaServers.tracksOff');
 		const fallback = trackLangs.find((l) => l.code === code)?.name ?? code;
 		try {
-			return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'language' }).of(code) ?? fallback;
+			return new Intl.DisplayNames([document.documentElement.lang || 'en'], { type: 'language' }).of(code === 'zh-yue' ? 'yue' : code) ?? fallback;
 		} catch {
 			return fallback;
 		}
@@ -106,7 +107,7 @@
 	async function loadTracks() {
 		try {
 			const [s, l] = await Promise.all([api.get<TrackSettings>('/settings/default-tracks'), api.get<{ languages: Lang[] }>('/subtitles/languages')]);
-			trackLangs = l.languages;
+			trackLangs = langChoices(l.languages);
 			tracks = s;
 			trackForm = { enabled: s.enabled, audio: [...s.audio], subtitles: [...s.subtitles] };
 		} catch {
@@ -213,7 +214,7 @@
 
 	// Read watch history: owner only. Turning it off deletes what was read, so it asks first.
 	const isOwner = $derived(session.s.role === 'owner');
-	const plexServers = $derived(servers.filter((m) => m.kind === 'plex'));
+	const playbackServers = $derived(servers.filter((m) => monitorsPlayback(m.kind)));
 	let playbackBusy = $state<number | null>(null);
 
 	async function setPlayback(m: MediaServerView, e: Event) {
@@ -517,7 +518,7 @@
 				{#if m.kind === 'plex' && m.token}<ReadLibraries server={m} />{/if}
 				<div class="row actions">
 					<Button type="button" disabled={testing === m.id} aria-busy={testing === m.id} onclick={() => test(m)}>{t('settings.mediaServers.test')}</Button>
-					{#if isOwner && m.kind === 'plex' && m.monitor_playback}
+					{#if isOwner && monitorsPlayback(m.kind) && m.monitor_playback}
 						<Button href={to(`/activity/playback?server=${m.id}`)}>{t('settings.mediaServers.playback.title')}</Button>
 					{/if}
 					<Button variant="secondary" type="button" data-edit-change onclick={() => startChange(m)}>{t('settings.mediaServers.changeButton')}</Button>
@@ -528,11 +529,11 @@
 	</ul>
 {/if}
 
-{#if loaded && isOwner && plexServers.length && !editing}
+{#if loaded && isOwner && playbackServers.length && !editing}
 	<section class="card watch" id="playback-monitoring" data-testid="playback-monitoring">
 		<h2 class="h3">{t('settings.mediaServers.playback.monitor')}</h2>
 		<p class="hint">{t('settings.mediaServers.playback.monitorHint')}</p>
-		{#each plexServers as m (m.id)}
+		{#each playbackServers as m (m.id)}
 			<div class="row playback-setting">
 				<label class="checkline">
 					<input type="checkbox" checked={!!m.monitor_playback} disabled={playbackBusy !== null} onchange={(e) => setPlayback(m, e)} />

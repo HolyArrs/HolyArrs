@@ -51,6 +51,8 @@ To install Tailscale, follow these steps and pick **Tailscale**, then finish its
 - System folders and HolyArrs's own config folder can't be chosen.
 - An update that asks for more (a new website or folder, or writing where it could only read) is installed but stays stopped. Open the plugin, check the list, and select **Approve new access**.
 - If a chosen folder is removed or replaced, the plugin stops with "a folder this plugin uses moved or changed". Choose the folder again.
+- On Unraid user shares and mergerfs, the mover or a server restart can make the same folder look like a new one. To keep it chosen, mount that folder itself in your container settings (for example `/mnt/user/downloads/complete` to `/downloads`) and choose that path. It must be a folder inside the pool, not the whole pool. HolyArrs then goes by the mount, so whatever sits at that host path is what the plugin gets.
+- That does not work for a folder further down inside a mount, or while any plugin may write to another folder. If the plugin stops, check the folder is still the right one, open the plugin and select **Save**.
 
 ### Your own server (Tailscale with Headscale, FlareSolverr, subtitle sites)
 
@@ -68,7 +70,8 @@ Developer mode is for people building their own plugin. It runs unsigned plugins
 
 - **Stop** shuts the plugin down. It stays installed and shows **Stopped**.
 - **Start** runs it again.
-- **Open** shows on a running plugin that adds its own page. It opens that page; the sidebar never lists plugin pages. HolyArrs tells the page which theme you picked, so a plugin page with light and dark colours follows your HolyArrs theme, not your device's.
+- **Open** shows on a running plugin that adds its own page. It opens that page; the sidebar lists only the pages you put there. HolyArrs tells the page which theme you picked, so a plugin page with light and dark colours follows your HolyArrs theme, not your device's.
+- **In the sidebar** is a switch beside each page in the plugin's details (**Its pages**). Everyone who may open the page gets the link. It hides while the plugin is stopped and comes back when it runs again. It doesn't change who can open the page. While it is on, the list beside it sets where the link goes: the plugin's choice, or after any row you pick.
 - **Remove** asks you to confirm, then deletes the plugin, its settings and everything it saved. A new install starts with fresh settings.
 
 ## Notices on the page

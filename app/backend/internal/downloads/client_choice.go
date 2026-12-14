@@ -345,7 +345,7 @@ func (m *Manager) downloaderOK(ctx context.Context, d domain.Downloader) {
 }
 
 func (m *Manager) settings(ctx context.Context) settings {
-	st := settings{stallAfter: 6 * time.Hour, actAfter: 24 * time.Hour, spacing: 2 * time.Second, removeFailed: true, failDangerous: true, replaceVanished: true, removeStalled: true, earlyEpisodes: true}
+	st := settings{stallAfter: 6 * time.Hour, actAfter: 24 * time.Hour, spacing: 2 * time.Second, removeFailed: true, failDangerous: true, replaceVanished: true, removeStalled: true}
 	rows, err := m.Store.Read().QueryContext(ctx, "SELECT key, value FROM settings WHERE grp = 'links'")
 	if err == nil {
 		defer rows.Close()
@@ -375,7 +375,7 @@ func (m *Manager) settings(ctx context.Context) settings {
 			case SettingRemoveStalled:
 				st.removeStalled = v != "false"
 			case SettingEarlyEpisodes:
-				st.earlyEpisodes = v != "false"
+				st.earlyEpisodes = v == "true"
 			case SettingDeadMetadata:
 				if nerr == nil && n > 0 {
 					st.deadMetadata = time.Duration(n * float64(time.Minute))

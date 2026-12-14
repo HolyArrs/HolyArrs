@@ -1,4 +1,10 @@
 {
+	"settings.sourceDetail.kind.down": "Down",
+	"settings.sourceDetail.kind.rateLimited": "Rate limited",
+	"settings.sourceDetail.kind.loginRefused": "Login refused",
+	"settings.sourceDetail.kind.brokenDefinition": "Broken definition",
+	"settings.sourceDetail.kind.blocked": "Blocked",
+	"settings.sourceDetail.kind.failed": "Failed",
 	"settings.sourceDetail.pageTitle": "{name} health",
 	"settings.sourceDetail.source": "Indexer",
 	"settings.sourceDetail.sources": "Indexers",

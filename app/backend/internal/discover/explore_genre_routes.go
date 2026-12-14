@@ -253,7 +253,7 @@ func (h *Handlers) genreBuild(ctx context.Context, r *http.Request, kind, genre 
 	rows = append(rows, engine.Row{ID: "genre_trending", Type: engine.TypeTrending, Title: "Trending " + lower, Items: trending})
 	rows = append(rows, engine.Row{ID: "genre_best", Type: engine.TypeBest, Title: "Best new " + lower, Items: got[2]})
 	if hasSeed {
-		rows = append(rows, engine.Row{ID: "genre_because", Type: engine.TypeBecauseHave, Title: "Because you have " + seed.Name,
+		rows = append(rows, engine.Row{ID: "genre_because", Type: engine.TypeBecauseHave, Seed: seed.Key(), SeedName: seed.Name, Title: "Because you have " + seed.Name,
 			Items: inGenre(got[len(got)-1])})
 	}
 	rows = append(rows, engine.Row{ID: "genre_classics", Type: engine.TypeClassics, Title: "Top-rated " + lower + " classics", Items: got[3]})

@@ -73,18 +73,34 @@ test('Settings > Subtitles: English and Spanish become the default languages; th
 	await expect(editor.getByTestId('wish-row')).toHaveCount(2);
 	await page.locator('#def-lang-0').selectOption('en');
 	await page.locator('#def-lang-1').selectOption('es');
-	await openAdvanced(page);
+	await openAll(page);
 	await expect(page.getByLabel('Pass mark for episodes')).toHaveValue('90');
 	await expect(page.getByLabel('Pass mark for movies')).toHaveValue('70');
 	await page.getByTestId('pass-mark-help').locator('summary').click();
 	await expect(page.getByTestId('pass-mark-help')).toContainText('match score from 0 to 100');
 	await expect(page.getByLabel('Frame rate from')).toHaveValue('25');
 	await expect(page.getByLabel('Frame rate to')).toHaveValue('23.976');
+	await expect(page.getByLabel('Files per run, at most')).toHaveValue('100');
+	await page.getByLabel('Files per run, at most').fill('50');
+	await expect(page.locator('#slow-down')).toBeChecked();
+	await page.locator('#slow-down').uncheck();
+	await expect(page.locator('#hi-suffix')).toHaveValue('hi');
+	await page.locator('#hi-suffix').selectOption('sdh');
 	await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('Subtitle settings saved')).toBeVisible();
 	await page.reload();
 	await expect(page.locator('#def-lang-0')).toHaveValue('en');
 	await expect(page.locator('#def-lang-1')).toHaveValue('es');
+	await openAll(page);
+	await expect(page.getByLabel('Files per run, at most')).toHaveValue('50');
+	await expect(page.locator('#slow-down')).not.toBeChecked();
+	await expect(page.locator('#hi-suffix')).toHaveValue('sdh');
+	// Back to the defaults the later tests count on.
+	await page.getByLabel('Files per run, at most').fill('100');
+	await page.locator('#slow-down').check();
+	await page.locator('#hi-suffix').selectOption('hi');
+	await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+	await expect(page.getByText('Subtitle settings saved')).toBeVisible();
 	await axe(page, 'settings subtitles');
 });
 
@@ -92,11 +108,18 @@ test('Subtitle sites: the lab site is added and tested; a site that needs your a
 	await page.getByRole('button', { name: 'Add a Subtitle site' }).click();
 	await page.getByRole('radio', { name: /^Lab subtitle site \(/ }).check();
 	await page.getByRole('textbox', { name: 'Address' }).fill(siteURL);
-	// Its call limits are not on the form since 1.4.0; the site keeps the defaults.
+	// Its call limits start at the defaults and can be changed.
+	await page.getByTestId('site-limits').locator('summary').click();
+	await expect(page.getByLabel('Calls per window, at most')).toHaveValue('60');
+	await expect(page.getByLabel('Window (seconds)')).toHaveValue('3600');
+	await page.getByLabel('Wait between calls (ms)').fill('10');
+	await page.getByLabel('Calls per window, at most').fill('5000');
+	await page.getByLabel('Downloads a day (0 for no limit)').fill('500');
 	await page.getByLabel(/Reach the local network/).check();
 	await page.locator('form[aria-labelledby="h-site-form"]').getByRole('button', { name: 'Save', exact: true }).click();
 	const lab = page.getByTestId('subtitle-site').filter({ hasText: 'Lab subtitle site' }).first();
 	await expect(lab.getByTestId('subtitle-site-state')).toHaveText('On');
+	await expect(lab).toContainText(/of 500/);
 	await expect(lab.getByTestId('subtitle-site-test')).toHaveText(/· \d+ subtitles?$/, { timeout: 15_000 });
 
 	// A site that needs your account: refused until the key is there; the key field is masked.
@@ -142,6 +165,7 @@ test('Subtitle sites: the lab site is added and tested; a site that needs your a
 });
 
 test('Missing subtitles: every movie missing Spanish, by show too, and Search all with its progress', async () => {
+	test.setTimeout(180_000); // its own waits add up to more than the default
 	await adopt(moviesDir, 'Quill Atlas', 'Adopt 1 movie', '1 movie is now in the Library');
 	await adopt(showsDir, 'Fennel Clock', 'Adopt 1 show', '1 show is now in the Library');
 	await page.goto('/library');
