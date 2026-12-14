@@ -90,7 +90,12 @@ export function byClient<T extends Addressed>(rows: T[]): Map<number, T[]> {
 	const m = new Map<number, T[]>();
 	for (const r of rows) {
 		if (!r.downloader_id || !r.hash || !takesMany(r)) continue;
-		m.set(r.downloader_id, [...(m.get(r.downloader_id) ?? []), r]);
+		let list = m.get(r.downloader_id);
+		if (!list) {
+			list = [];
+			m.set(r.downloader_id, list);
+		}
+		list.push(r);
 	}
 	return m;
 }
@@ -261,8 +266,23 @@ export function filterFiles<T extends { name: string }>(files: T[], q: string): 
 
 /** Every file index at or under the picked keys (a file, or a folder and its files), once each. */
 export function indexesUnder(files: { name: string; index: number }[], keys: Iterable<string>): number[] {
+	const keySet = new Set(keys);
+	if (keySet.size === 0) return [];
 	const out = new Set<number>();
-	for (const k of keys) for (const f of files) if (f.name === k || f.name.startsWith(k + '/')) out.add(f.index);
+	for (const f of files) {
+		if (keySet.has(f.name)) {
+			out.add(f.index);
+			continue;
+		}
+		let slash = f.name.indexOf('/');
+		while (slash !== -1) {
+			if (keySet.has(f.name.slice(0, slash))) {
+				out.add(f.index);
+				break;
+			}
+			slash = f.name.indexOf('/', slash + 1);
+		}
+	}
 	return [...out].sort((a, b) => a - b);
 }
 

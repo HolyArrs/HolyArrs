@@ -87,7 +87,15 @@
 	const rowIds = $derived(new Set(rows.map((r) => r.id)));
 	const decisionsByDownload = $derived.by(() => {
 		const m = new Map<number, Decision[]>();
-		for (const d of decisions.items) if (d.download_id && rowIds.has(d.download_id)) m.set(d.download_id, [...(m.get(d.download_id) ?? []), d]);
+		for (const d of decisions.items) {
+			if (!d.download_id || !rowIds.has(d.download_id)) continue;
+			let list = m.get(d.download_id);
+			if (!list) {
+				list = [];
+				m.set(d.download_id, list);
+			}
+			list.push(d);
+		}
 		return m;
 	});
 	function decisionRow(d: Decision): DownloadRow {
@@ -406,6 +414,8 @@
 		const ids = new Set(targets.map((r) => r.id));
 		return keys.size ? rows.filter((r) => r.group && keys.has(`${r.downloader_id}|${r.group}`) && !ids.has(r.id) && mayRemove(r)) : [];
 	});
+	const blockedSet = $derived(new Set(blocked));
+	const removableTargets = $derived(targets.filter((r) => !blockedSet.has(r)));
 	// One copy whose files other copies still use: Remove keeps the files.
 	const shared = $derived(targets.length === 1 && twinsLeft.length > 0);
 	function removeAllCopies() {
@@ -413,7 +423,7 @@
 	}
 	async function remove(e: SubmitEvent) {
 		e.preventDefault();
-		const list = targets.filter((r) => !blocked.includes(r));
+		const list = targets.filter((r) => !blockedSet.has(r));
 		if (!list.length) return;
 		removeBusy = true;
 		busy = list.length === 1 ? list[0].id : busy;
@@ -457,7 +467,7 @@
 			}
 			if (bad.length) {
 				removeError = bad.join(' · ');
-				targets = targets.filter((r) => failed.has(r) || blocked.includes(r));
+				targets = targets.filter((r) => failed.has(r) || blockedSet.has(r));
 			} else {
 				removeOpen = false;
 				const one = list.length === 1 && !list[0].client_item;
@@ -704,7 +714,7 @@
 	{#snippet footer()}
 		{@const n = targets.length - blocked.length}
 		<Button variant="plain" onclick={() => (removeOpen = false)}>{t('downloads.sel.cancel')}</Button>
-		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.in_client ? choice.in_client === 'remove' : choice.delete_files, targets.filter((r) => !blocked.includes(r)), shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
+		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.in_client ? choice.in_client === 'remove' : choice.delete_files, removableTargets, shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
 	{/snippet}
 </Sheet>
 

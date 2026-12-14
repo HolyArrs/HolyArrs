@@ -129,7 +129,12 @@ export function monthGrid(year: number, month: number, entries: CalendarEntry[],
 	const byDay = new Map<string, CalendarEntry[]>();
 	for (const e of entries) {
 		const k = entryDay(e);
-		byDay.set(k, [...(byDay.get(k) ?? []), e]);
+		let list = byDay.get(k);
+		if (!list) {
+			list = [];
+			byDay.set(k, list);
+		}
+		list.push(e);
 	}
 	const out: GridDay[][] = [];
 	for (let w = 0; w < weeks; w++) {
