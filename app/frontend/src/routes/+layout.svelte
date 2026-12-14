@@ -55,7 +55,8 @@
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import { trackInputModality } from './(frame)/focus.ts';
-	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
 	import { focusField, pluginScope, rememberReturn, searchField } from '#lib/core/search-field.svelte.ts';
 	import AskHost from './(frame)/AskHost.svelte';
 	import { openedAtRoot, openingHere } from './(frame)/opening.ts';
@@ -136,7 +137,8 @@
 			unread: inbox.unread,
 			kid: session.kid,
 			settingsAttention,
-			playbackEnabled: playbackSources.servers.length > 0
+			playbackEnabled: playbackSources.servers.length > 0,
+			pages: pagesNow.list
 		})
 	);
 	const path = $derived(appPath(page.url.pathname));
@@ -366,15 +368,20 @@
 	});
 	const unseenAlerts = $derived(bellBadge(openFixes, toasts.unseen()));
 	const hasFailAlert = $derived(bellUrgent(openFixes, toasts.past.some((p) => p.fresh && p.tone === 'fail')));
-	// Plugin pages the owner opened to this person. The owner reaches every page from its plugin's card.
-	let sharedPages = $state<PluginPageEntry[]>([]);
+	// Plugin pages: the pinned ones sit in the sidebar. Read again on page changes and every minute, so a
+	// pin goes with a stopped plugin and comes back with it.
 	$effect(() => {
-		if (session.s.state !== 'signed_in' || session.s.role === 'owner') {
-			sharedPages = [];
+		void path;
+		if (session.s.state !== 'signed_in') {
+			pagesNow.list = [];
 			return;
 		}
-		void pluginPages().then((p) => (sharedPages = p));
+		void refreshPluginPages();
+		const t = setInterval(() => void refreshPluginPages(), 60_000);
+		return () => clearInterval(t);
 	});
+	// Plugin pages the owner opened to this person. The owner reaches every page from its plugin's card.
+	const sharedPages = $derived(session.s.state === 'signed_in' && session.s.role !== 'owner' ? pagesNow.list : []);
 	const pageHref = (p: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`);
 	// The last three themes used here, the one in use first when it is not among them.
 	const recentMenu = $derived.by<MenuItem[]>(() => {
@@ -663,7 +670,7 @@
 			<div class="more-sec">
 				<h3>{t('frame.layout.you')}</h3>
 				<ul><li><SidebarItem href={to('/account')} label={t('frame.layout.accountName', { name: session.s.name })} icon="user" current={path === '/account'} onclick={() => (moreOpen = false)} /></li>{#if pageAllowed('/health')}<li><SidebarItem href={to('/health?tab=support')} label={t('frame.layout.support')} icon="heart" current={false} onclick={() => (moreOpen = false)} /></li>{/if}</ul>
-				{#if sharedPages.length}<h3>{t('frame.layout.pluginPages')}</h3><ul data-testid="shared-plugin-pages">{#each sharedPages as p (p.plugin + p.id)}<li><SidebarItem href={pageHref(p)} label={p.title} icon="grid" current={path === `/add-ons/${p.plugin}/${p.id}`} onclick={() => (moreOpen = false)} /></li>{/each}</ul>{/if}
+				{#if sharedPages.some((p) => !p.pinned)}<h3>{t('frame.layout.pluginPages')}</h3><ul data-testid="shared-plugin-pages">{#each sharedPages.filter((p) => !p.pinned) as p (p.plugin + p.id)}<li><SidebarItem href={pageHref(p)} label={p.title} icon="grid" current={path === `/add-ons/${p.plugin}/${p.id}`} onclick={() => (moreOpen = false)} /></li>{/each}</ul>{/if}
 				<div class="more-theme"><SegmentedControl label={t('frame.layout.appearance')} options={themeOptions} bind:value={themeChoice} onchange={(v) => setTheme(v)} /></div>
 				<Button icon="user" full onclick={() => { moreOpen = false; void switchAccount(); }}>{t('frame.layout.switch')}</Button>
 				<Button variant="destructive" icon="signout" full onclick={() => { moreOpen = false; void signOut(); }}>{t('frame.layout.signOut')}</Button>

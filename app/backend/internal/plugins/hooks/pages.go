@@ -32,6 +32,8 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 		if h.Name != nil {
 			p.PluginName = h.Name(p.Plugin)
 		}
+		// A pin shows only while the plugin still holds pages.add.
+		p.Pinned = h.Pinned != nil && h.Reg.granted(p.Plugin, "pages.add") && h.Pinned(p.Plugin, p.ID)
 		if who.Role == webserver.RoleOwner && h.Access != nil {
 			p.For, p.Kids = h.Access(p.Plugin, p.ID)
 		}

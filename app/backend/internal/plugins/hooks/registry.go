@@ -108,6 +108,8 @@ type PluginPage struct {
 	// the owner only.
 	For  string `json:"for,omitempty"`
 	Kids bool   `json:"kids,omitempty"`
+	// Pinned: the owner put it in the sidebar.
+	Pinned bool `json:"pinned,omitempty"`
 }
 
 // Pages lists the pages of plugins that still hold pages.add.

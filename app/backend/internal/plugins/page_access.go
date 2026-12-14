@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"fmt"
 	"net/http"
+	"slices"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -51,19 +52,55 @@ func (s *Store) SetPageAccess(id, page string, a PageAccess) error {
 	return s.save(st)
 }
 
+// PagePinned says whether the owner put page of id in the sidebar.
+func (e *Engine) PagePinned(id, page string) bool {
+	if e.init() != nil {
+		return false
+	}
+	p, err := e.installed(id)
+	return err == nil && slices.Contains(p.Pinned, page)
+}
+
+// SetPagePinned puts page of id in the sidebar or takes it out. It never
+// changes who may open the page.
+func (s *Store) SetPagePinned(id, page string, pinned bool) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	st, err := s.Load()
+	if err != nil {
+		return err
+	}
+	p, ok := st.Plugins[id]
+	if !ok {
+		return fmt.Errorf("%w: %s", ErrNotInstalled, id)
+	}
+	p.Pinned = slices.DeleteFunc(p.Pinned, func(v string) bool { return v == page })
+	if pinned {
+		p.Pinned = append(p.Pinned, page)
+	}
+	return s.save(st)
+}
+
 func (h *Handlers) pageAccess(w http.ResponseWriter, r *http.Request) {
 	if !h.ready(w) {
 		return
 	}
-	var a PageAccess
+	var in struct {
+		PageAccess
+		Pinned *bool `json:"pinned"`
+	}
 	page := r.PathValue("page")
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10)).Decode(&a); err != nil || len(page) > 64 || a.For != "owner" && a.For != "admins" && a.For != "everyone" {
+	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 4<<10)).Decode(&in); err != nil || len(page) > 64 || in.Pinned == nil && in.For != "owner" && in.For != "admins" && in.For != "everyone" {
 		webserver.Fail(w, http.StatusBadRequest, `send {"for": "owner"} or {"for": "everyone", "kids": true}`)
 		return
 	}
 	err := h.Engine.init()
 	if err == nil {
-		err = h.Engine.store.SetPageAccess(r.PathValue("id"), page, a)
+		if in.Pinned != nil {
+			err = h.Engine.store.SetPagePinned(r.PathValue("id"), page, *in.Pinned)
+		} else {
+			err = h.Engine.store.SetPageAccess(r.PathValue("id"), page, in.PageAccess)
+		}
 	}
 	if err != nil {
 		fail(w, err)

@@ -53,6 +53,8 @@ type Handlers struct {
 	pageToks *streams
 	// Access is who the owner let open a page besides themselves.
 	Access func(plugin, page string) (who string, kids bool)
+	// Pinned says whether the owner put one page in the sidebar.
+	Pinned func(plugin, page string) bool
 	// Name is a plugin's display name; nil or "" leaves only its id.
 	Name     func(plugin string) string
 	notified notifyLimit

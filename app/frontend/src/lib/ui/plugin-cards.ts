@@ -28,6 +28,10 @@ export interface PluginPageEntry {
 	/** Who besides the owner may open it (told to the owner only). */
 	for?: 'admins' | 'everyone';
 	kids?: boolean;
+	/** The owner put it in the sidebar. */
+	pinned?: boolean;
+	/** Where the plugin suggests it sits there; lower weights come first. */
+	sidebar?: { section: string; heading?: string; section_weight?: number; weight?: number };
 }
 
 export type TitleKind = 'movie' | 'show';

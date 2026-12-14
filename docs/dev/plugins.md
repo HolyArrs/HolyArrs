@@ -316,6 +316,21 @@ Add `on_titles` (`movie`, `show`, or both) and the page is also offered in the M
 - Treat `title_id` as a hint from the address bar: your calls are still held to your permissions.
 - HolyArrs before 1.4.0 refuses a list with `on_titles` (400). If you support it, send the list again without it.
 
+### A place in the sidebar
+
+The owner can put a page in the sidebar with its **In the sidebar** switch, in the plugin's details. No page is there until they do. A plugin can suggest where it goes:
+
+```json
+{"id": "live", "title": "Live activity", "file": "live.html", "sidebar": {"section": "activity", "weight": 2}}
+{"id": "guide", "title": "Guide", "file": "guide.html", "sidebar": {"section": "live-tv", "heading": "Live TV", "section_weight": 3}}
+```
+
+- `section` is one of HolyArrs' own (`top`, `library`, `yours`, `activity`, `system`) or a new one of yours. A new one needs a `heading` of at most 40 characters.
+- Lower weights come first, from 0 to 1000. HolyArrs' sections and links weigh their place in the sidebar, counted from 0: in Activity, Downloads is 0 and History is 1. At the same weight HolyArrs' own comes first.
+- Without a `weight` the page goes last in its section; without a `section_weight` a new section goes last. Without `sidebar` the page goes under **Plugin pages**.
+- A pinned link shows only to people who may open the page, and only while the plugin runs with `pages.add`.
+- HolyArrs before 1.4.0 refuses a list with `sidebar` (400). If you support it, send the list again without it.
+
 A page can send you to one of HolyArrs' own pages, for example the album it is talking about:
 
 ```js

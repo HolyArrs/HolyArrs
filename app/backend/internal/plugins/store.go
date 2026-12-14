@@ -86,6 +86,8 @@ type Installed struct {
 	// Pages is who besides the owner may open each of its pages, by page id;
 	// a page not named here is the owner's alone.
 	Pages map[string]PageAccess `json:"pages,omitempty"`
+	// Pinned names the pages the owner put in the sidebar, by page id.
+	Pinned []string `json:"pinned_pages,omitempty"`
 	// Pending is an update waiting for the owner's approval; this version
 	// keeps running meanwhile.
 	Pending *Pending `json:"pending,omitempty"`
@@ -226,7 +228,7 @@ func (s *Store) Install(a *Accepted) error {
 	if old != nil {
 		in.Approval = old.Approval // an update that asks for more is held at start until approved
 		in.Key = old.Key
-		in.Pages = old.Pages
+		in.Pages, in.Pinned = old.Pages, old.Pinned
 	}
 	// An update keeps a plugin the owner stopped stopped; one turned off by a
 	// check or a failed start gets its fresh chance.
