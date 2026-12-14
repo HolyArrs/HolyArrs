@@ -2,7 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -425,7 +425,7 @@
 		const left = (choice.in_client ? choice.in_client === 'remove' : choice.delete_files) ? twinsLeft.length : 0;
 		let kept = 0;
 		try {
-			// Client items go in one call per Downloader; HolyArrs' own each through HolyArrs.
+			// Client items go in one call per qBittorrent; HolyArrs' own each through HolyArrs.
 			const outsideRows = list.filter((r) => r.client_item);
 			for (const [id, rows] of byClient(outsideRows)) {
 				try {
@@ -436,8 +436,8 @@
 					rows.forEach((r) => failed.add(r));
 				}
 			}
-			// Usenet client items have no torrent bulk call: one call each.
-			for (const r of outsideRows.filter((x) => x.protocol && x.protocol !== 'torrent' && x.downloader_id && x.hash)) {
+			// Every other kind (Usenet, plugins, Transmission and so on) has no call for many: one each.
+			for (const r of oneByOne(outsideRows)) {
 				try {
 					const res = await api.post<{ files_kept?: unknown[] }>(`/downloaders/${r.downloader_id}/items/${encodeURIComponent(r.hash!)}/remove`, { delete_files: choice.delete_files });
 					kept += res?.files_kept?.length ?? 0;

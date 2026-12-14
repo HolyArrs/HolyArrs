@@ -9,6 +9,7 @@ export { applyStepSizes } from './pick-rules.ts';
 export { blankBody } from './pick-rules.ts';
 export { BULK_DONE } from './manage.ts';
 export { byClient } from './manage.ts';
+export { oneByOne } from './manage.ts';
 export { byDownload } from './imports.ts';
 export { checkBody } from './pick-rules.ts';
 export { checkOwnTrait } from './pick-rules.ts';

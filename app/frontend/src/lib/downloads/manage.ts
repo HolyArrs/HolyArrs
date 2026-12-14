@@ -16,7 +16,7 @@ export interface AddOutcome {
 /** Actions the selection bar and row menu send in one call per Downloader. */
 export type BulkAction = 'start' | 'pause' | 'recheck' | 'reannounce' | 'top' | 'bottom' | 'up' | 'down' | 'force' | 'unforce';
 
-type Addressed = { downloader_id?: number; hash?: string; protocol?: string };
+type Addressed = { downloader_id?: number; hash?: string; protocol?: string; downloader_kind?: string };
 
 /** A torrent's own seeding rules: -2 follows the Downloader's rule, -1 is no limit. */
 export interface ShareLimits {
@@ -82,15 +82,21 @@ export function pickRange(ids: number[], a: number, b: number): number[] {
 	return ids.slice(Math.min(i, j), Math.max(i, j) + 1);
 }
 
-/** Groups rows a torrent Downloader can act on by Downloader id; rows with no hash (Usenet, not sent yet) are left out. */
+/** Whether the row's Downloader takes one call for many items: only qBittorrent does. An unknown kind is sent and the server answers. */
+const takesMany = (r: Addressed) => (!r.protocol || r.protocol === 'torrent') && (!r.downloader_kind || r.downloader_kind === 'qbittorrent');
+
+/** Groups the rows one call can act on by Downloader id; rows with no hash (not sent yet) are left out. */
 export function byClient<T extends Addressed>(rows: T[]): Map<number, T[]> {
 	const m = new Map<number, T[]>();
 	for (const r of rows) {
-		if (!r.downloader_id || !r.hash || (r.protocol && r.protocol !== 'torrent')) continue;
+		if (!r.downloader_id || !r.hash || !takesMany(r)) continue;
 		m.set(r.downloader_id, [...(m.get(r.downloader_id) ?? []), r]);
 	}
 	return m;
 }
+
+/** The rows byClient leaves out that still name an item in a Downloader: one call each. */
+export const oneByOne = <T extends Addressed>(rows: T[]): T[] => rows.filter((r) => !!r.downloader_id && !!r.hash && !takesMany(r));
 
 /** The toast after a selection action: "3 downloads paused". */
 export const BULK_DONE: Record<BulkAction, string> = {

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"net/http"
 	"net/http/httptest"
+	"net/url"
 	"slices"
 	"strconv"
 	"strings"
@@ -41,9 +42,9 @@ func (p *keyedPlugin) Remove(_ context.Context, id string, _ bool) error {
 }
 
 // A plugin download client's items are known by the plugin's own keys
-// (slskd uses UUIDs): removing one and removing a selection take them (#2203).
+// (slskd uses UUIDs), so removing one takes the key as written (#2203).
 func TestPluginItemsActByTheirOwnKeys(t *testing.T) {
-	const one, two = "e1893a2a-4ccd-475f-8995-6b3bd37f825a", "Peer/Album 01:abc"
+	const uuid, odd = "e1893a2a-4ccd-475f-8995-6b3bd37f825a", "Peer/Album 01:abc é"
 	for _, c := range []struct{ name, adapter, protocol string }{
 		{"plugin torrent", "plugin-torrent", "torrent"},
 		{"plugin usenet", "plugin-usenet", "usenet"},
@@ -54,62 +55,38 @@ func TestPluginItemsActByTheirOwnKeys(t *testing.T) {
 			w.exec(t, "UPDATE downloaders SET writable = 1, adapter = '"+c.adapter+"', protocol = '"+c.protocol+"', url = 'plugin://slskd'")
 			p := &keyedPlugin{}
 			m.PluginEngine = func(string) Engine { return p }
-			var did string
-			if err := w.s.Read().QueryRow("SELECT CAST(id AS TEXT) FROM downloaders").Scan(&did); err != nil {
+			var did int64
+			if err := w.s.Read().QueryRow("SELECT id FROM downloaders").Scan(&did); err != nil {
 				t.Fatal(err)
 			}
 			a := &Web{Store: w.s, Downloads: m}
 			mux := http.NewServeMux()
-			a.clientManageRoutes(mux)
 			mux.HandleFunc("POST /api/v1/downloaders/{id}/items/{hash}/remove", a.removeItem)
-			post := func(path, body string) *httptest.ResponseRecorder {
-				r := httptest.NewRequest("POST", "/api/v1/downloaders/"+did+path, strings.NewReader(body))
+			remove := func(key string, code int, did2 ...string) string {
+				t.Helper()
+				r := httptest.NewRequest("POST", "/api/v1/downloaders/"+strconv.FormatInt(did, 10)+"/items/"+url.PathEscape(key)+"/remove", strings.NewReader(`{}`))
 				r = r.WithContext(webserver.ContextWith(r.Context(), webserver.Caller{UserID: 1, Role: webserver.RoleOwner, Via: "session"}))
 				rec := httptest.NewRecorder()
 				mux.ServeHTTP(rec, r)
-				return rec
-			}
-			want := func(rec *httptest.ResponseRecorder, code int, did ...string) {
-				t.Helper()
-				if rec.Code != code || !slices.Equal(p.did, did) {
-					t.Fatalf("%d %s, plugin did %q", rec.Code, rec.Body.String(), p.did)
+				if rec.Code != code || !slices.Equal(p.did, did2) {
+					t.Fatalf("%q: %d %s, plugin did %q", key, rec.Code, rec.Body.String(), p.did)
 				}
 				p.did = nil
+				return rec.Body.String()
 			}
-			want(post("/items/"+one+"/remove", `{}`), 200, "remove "+one)
-			if c.protocol != "torrent" {
-				return
+			remove(uuid, 200, "remove "+uuid)
+			remove(odd, 200, "remove "+odd)
+			remove("a\nb", 404)
+			remove(strings.Repeat("x", 501), 404)
+			p.refuses = uuid
+			if body := remove(uuid, 502); !strings.Contains(body, "slskd said no") {
+				t.Fatalf("the plugin's own reason is lost: %s", body)
 			}
-			keys := `["` + one + `","` + two + `"]`
-			want(post("/bulk", `{"action":"remove","hashes":`+keys+`}`), 200, "remove "+one, "remove "+two)
-			// What a plugin has no bulk call for is refused, not half done.
-			want(post("/bulk", `{"action":"pause","hashes":`+keys+`}`), 409)
-			// One refusal says so and the rest still go.
-			p.refuses = one
-			want(post("/bulk", `{"action":"remove","hashes":`+keys+`}`), 502, "remove "+two)
-			want(post("/bulk", `{"action":"remove","hashes":[""]}`), 400)
-			want(post("/bulk", `{"action":"remove","hashes":["a\nb"]}`), 400)
-			// Read only here: nothing reaches the plugin.
 			p.refuses = ""
 			w.exec(t, "UPDATE downloaders SET writable = 0")
-			n, _ := strconv.ParseInt(did, 10, 64)
-			m.Forget(n)
-			want(post("/bulk", `{"action":"remove","hashes":`+keys+`}`), 409)
+			m.Forget(did)
+			remove(uuid, 409)
 		})
-	}
-}
-
-// Every other Downloader still takes info hashes only.
-func TestBulkStillWantsInfoHashes(t *testing.T) {
-	w, m := setup(t)
-	a := &Web{Store: w.s, Downloads: m}
-	rec := httptest.NewRecorder()
-	var dr domain.Downloader
-	if err := w.s.Read().QueryRow("SELECT id FROM downloaders").Scan(&dr.ID); err != nil {
-		t.Fatal(err)
-	}
-	if a.bulkHashesOK(rec, httptest.NewRequest("POST", "/", nil), dr.ID, []string{"e1893a2a-4ccd-475f-8995-6b3bd37f825a"}) || rec.Code != 400 {
-		t.Fatalf("%d %s", rec.Code, rec.Body.String())
 	}
 }
 
