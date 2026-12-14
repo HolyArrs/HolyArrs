@@ -399,7 +399,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 			await page.screenshot({ path: test.info().outputPath('search-update.png') });
 			// Nothing to update: four buttons share the search's row until it holds words.
 			const old = ov.plugins.map((p) => p.version);
-			for (const p of ov.plugins) if (p.installed) p.version = p.installed_version;
+			for (const p of ov.plugins) if (p.installed) p.version = p.installed_version ?? p.version;
 			await page.reload();
 			await expect(page.getByTestId('plugin-row').first()).toBeVisible();
 			await expect(page.getByTestId('plugins-update-all')).toHaveCount(0);
