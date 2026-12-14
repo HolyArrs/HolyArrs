@@ -167,6 +167,7 @@ func parseUnit3D(body []byte) ([]Item, error) {
 		if len(it.Languages) == 0 {
 			it.Languages = bdInfoLanguages(x.BDInfo)
 		}
+		it.AudioListed = len(it.Languages) > 0
 		if n := x.IMDb.num(); n > 0 {
 			it.IMDb = strconv.FormatInt(n, 10)
 		}

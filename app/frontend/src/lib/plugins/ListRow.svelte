@@ -56,7 +56,7 @@
 	/* The actions sit above the whole-row open button and take their own clicks. */
 	.lrow > .st { pointer-events: auto; z-index: 1; }
 	.lg { grid-area: lg; display: inline-flex; }
-	.pname { grid-area: nm; margin: 0; font: var(--t-headline); font-size: 15px; font-weight: 600; letter-spacing: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.pname { grid-area: nm; justify-self: start; max-width: 100%; margin: 0; font: var(--t-headline); font-size: 15px; font-weight: 600; letter-spacing: normal; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.one { grid-area: ds; margin: 0; font-size: 14px; font-weight: 400; line-height: 21px; color: var(--text-muted); display: none; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
 	.cat { grid-area: ct; justify-self: start; display: inline-flex; align-items: center; color: var(--text-muted); font-size: 12px; font-weight: 400; line-height: 18px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 	.cat:empty { visibility: hidden; }
@@ -68,7 +68,7 @@
 	.st :global(.get) { font-size: 13px; font-weight: 600; color: var(--text); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); white-space: nowrap; }
 	.lrow > :global(.nolock) { grid-column: 1 / -1; }
 	.picked { box-shadow: 0 0 0 2px var(--line-strong); }
-	.lrow:is(:hover, :has(.open:focus-visible)) { z-index: 2; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tint, var(--accent)) 70%, transparent), 0 0 28px -4px color-mix(in srgb, var(--tint, var(--accent)) 45%, transparent); }
+	.lrow:is(:hover, :has(.open:focus-visible)) { z-index: 2; background: var(--surface-2); }
 	.lrow:has(.open:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
 	@container (max-width: 560px) {
 		.lrow { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'lg nm st' 'lg ds st'; }

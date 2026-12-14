@@ -59,4 +59,19 @@ func TestPageAccess(t *testing.T) {
 	if list := g.do(owner, "GET", "/api/v1/plugin-pages", "").Body.String(); !strings.Contains(list, `"for":"everyone"`) {
 		t.Errorf("the owner is told the choice: %s", list)
 	}
+	pinned := false
+	g.h.Pinned = func() map[string]map[string]Place {
+		if pinned {
+			return map[string]map[string]Place{"player": {"p": {Section: "activity"}, "gone": {}}}
+		}
+		return nil
+	}
+	for _, on := range []bool{false, true} {
+		pinned = on
+		for _, who := range []*webserver.Caller{owner, people["member"]} {
+			if list := g.do(who, "GET", "/api/v1/plugin-pages", "").Body.String(); strings.Contains(list, `"pinned":true,"place":{"section":"activity"}`) != on {
+				t.Errorf("pinned %v: %s", on, list)
+			}
+		}
+	}
 }

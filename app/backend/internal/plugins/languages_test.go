@@ -453,6 +453,13 @@ func TestLanguagesListShowsSizeBeforeInstall(t *testing.T) {
 	}
 }
 
+func TestLanguagesListEnglishSize(t *testing.T) {
+	rows := newLanguages(t, newPackServer(t), "1.2.1").List()
+	if en := rows[indexOf(rows, "en")]; en.Size != 225*1024 {
+		t.Fatalf("en row %+v", en)
+	}
+}
+
 // A damaged state.json must not forget the packs on disk: they are read
 // back from their files, and the damaged copy is kept beside it.
 func TestLanguageDamagedStateKeepsPacks(t *testing.T) {

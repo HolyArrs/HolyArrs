@@ -226,6 +226,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			set.SlotIDs = []int64{c.sl.ID}
 			rels[i].WholeMinutes = ref.Runtime
 		}
+		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], set)
 		vs[i] = copyChoiceVerdict(c.ti, c.ver, rels[i], mediafiles.Judge(rels[i], set, body))
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
@@ -433,9 +434,6 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if rels[i].WholeMinutes > 0 {
 				rel.Parsed[runtimeKey] = rels[i].WholeMinutes
-			}
-			if len(f.item.Languages) > 0 {
-				rel.Parsed[sourceLanguagesKey] = f.item.Languages
 			}
 			if !f.item.Published.IsZero() {
 				p := f.item.Published

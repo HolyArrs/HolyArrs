@@ -432,6 +432,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 			rels[i].PolicyUpgrade = set.upgrades[ss.SlotIDs[0]]
 		}
 		rels[i].WholeMinutes = ss.WholeMinutes
+		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], ss)
 		vs[i] = copyChoiceVerdict(set.ti, set.ver, rels[i], mediafiles.Judge(rels[i], ss, body))
 	}
 	if set.window > 0 {

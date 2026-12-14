@@ -16,13 +16,13 @@
 	import ClampText from './ClampText.svelte';
 	import type { Plugin, PluginOverview } from './types.ts';
 
-	let { p, badge = '', noLockTag = false, noCaps = false, noLockReason, actions, extra, onclose, wideExtra = false, can: canGiven }: { p: Plugin; badge?: string; noLockTag?: boolean; /** This system can't apply the memory, process and CPU caps. */ noCaps?: boolean; noLockReason?: PluginOverview['file_lock_reason']; actions: Snippet; extra?: Snippet; onclose: () => void; /** The extra part runs the whole width (Language Packs' list). */ wideExtra?: boolean; /** What it can reach, when not a plugin's own access (Language Packs). */ can?: string[] } = $props();
+	let { p, badge = '', noLockTag = false, noCaps = false, noLockReason, actions, extra, onclose }: { p: Plugin; badge?: string; noLockTag?: boolean; /** This system can't apply the memory, process and CPU caps. */ noCaps?: boolean; noLockReason?: PluginOverview['file_lock_reason']; actions: Snippet; extra?: Snippet; onclose: () => void; } = $props();
 
 	// Where the plugin file lock is explained.
 	const NO_LOCK_DOCS = 'https://docs.holyarrs.com/run/platforms/#plugin-file-lock';
 	const name = $derived(shownName(p));
 	const devs = $derived(developers(p));
-	const can = $derived(canGiven ?? abilities(p));
+	const can = $derived(abilities(p));
 	// Each permission once, in plain words, never what Can access already says, and no raw ids.
 	const details = $derived([...new Set(scopeLines(p.scope_groups).map((x) => x.line))].filter((l) => !can.includes(l)));
 	const repo = $derived(safeLink(p.repo));
@@ -144,7 +144,7 @@
 	{:else if support}<dt>{t('plugins.contact')}</dt><dd class="ct" data-testid="plugin-contact"><a class="src" href={support} target="_blank" rel="noopener noreferrer"><Icon name="mail" size={14} /><span class="rn">{t('plugins.contact')}</span></a></dd>{/if}
 {/snippet}
 
-<div class="info modal clean tabbed" class:wide-extra={wideExtra} data-testid="plugin-detail" data-id={p.id}>
+<div class="info modal clean tabbed" data-testid="plugin-detail" data-id={p.id}>
 	<header class="dhead">
 		{@render logo(64)}
 		<div class="who">
@@ -250,7 +250,6 @@
 
 		/* The two columns end on one line: About (and Your choices under it, when a plugin waits for approval) is as tall as Can access. */
 
-		/* Language Packs: its languages run across the whole window, under two cards of one height. */
 		/* No approvals under About: About takes the whole height beside Can access, so both cards end on one line. */
 
 	}
@@ -265,12 +264,16 @@
 	.clean .devs .dev { padding: 0; background: none; box-shadow: none; }
 	.clean .pic { border-radius: 22%; }
 
-	.factline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; padding-block: 10px; border-block: 1px solid var(--line); color: var(--text-muted); --cfs: 13px; --cpx: 0px; }
+	.factline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; padding-block: 10px; color: var(--text-muted); --cfs: 13px; --cpx: 0px; }
 	.factline dt { display: none; }
 	.factline dd { margin: 0; display: inline-flex; align-items: center; white-space: nowrap; }
-	.factline dd + dt + dd::before { content: '·'; margin-inline: 10px; color: var(--text-muted); }
+	/* Every fact has its dot in a fixed space before it, and the line starts that much further out, where it is clipped:
+	   the first fact of any line, wrapped or not, shows no dot. */
+	.factline { --dot: 24px; margin-inline-start: calc(-1 * var(--dot)); clip-path: inset(0 -4px 0 calc(var(--dot) - 4px)); background: linear-gradient(var(--line), var(--line)) no-repeat right top / calc(100% - var(--dot)) 1px; }
+	:global([dir='rtl']) .factline { clip-path: inset(0 calc(var(--dot) - 4px) 0 -4px); background-position: left top; }
+	.factline dd::before { content: '·'; flex: none; width: var(--dot); text-align: center; color: var(--text-muted); }
 	/* A phone wraps the line, and a wrapped line must not start with a dot: the facts sit apart by gaps alone. */
-	@media (max-width: 600px) { .factline { gap: 4px 14px; } .factline dd + dt + dd::before { content: none; } }
+	@media (max-width: 600px) { .factline { --dot: 0px; gap: 4px 14px; } .factline dd::before { content: none; } }
 	.factline .dnum { display: none; }
 	.factline .src { min-height: 0; padding: 0; background: none; box-shadow: none; color: var(--text); font-weight: 500; }
 	.factline .src:hover { background: none; box-shadow: none; text-decoration: underline; }
@@ -313,7 +316,7 @@
 	.panes { display: grid; min-width: 0; }
 	.pane { grid-area: 1 / 1; display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
 	.pane[hidden] { display: grid; visibility: hidden; }
-	.foot { border-bottom: 0; padding-bottom: 0; }
+	.foot { padding-bottom: 0; }
 	/* Install: top right, beside close. On phones it takes its own full-width row under the name. */
 	.tabbed .acts { grid-area: auto; margin: 0; justify-self: auto; align-self: auto; }
 	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: none; }

@@ -1,6 +1,8 @@
 <script lang="ts" module>
 	// Icon set: each name maps to one stroke path on a 24 by 24 grid.
 	const paths = {
+		book: 'M6 4h12v16H6a1.5 1.5 0 0 1-1.5-1.5v-13A1.5 1.5 0 0 1 6 4zM4.5 17.5A1.5 1.5 0 0 1 6 16h12',
+		gamepad: 'M7.5 7h9a4.5 4.5 0 0 1 4.5 4.5v1a4 4 0 0 1-7 2.6h-4A4 4 0 0 1 3 12.5v-1A4.5 4.5 0 0 1 7.5 7zM7.5 10v3M6 11.500h3M15.500 11h.01M17.500 12.500h.01',
 		menu: 'M4 6h16M4 12h16M4 18h16',
 		equal: 'M6 9.5h12M6 14.5h12',
 		cloudOff: 'M8.2 8.3A4.5 4.5 0 0 0 7 17.5h9.5M12.3 6.6a5 5 0 0 1 4.9 4.1A3.5 3.5 0 0 1 19.6 16M3.5 3.5l17 17',

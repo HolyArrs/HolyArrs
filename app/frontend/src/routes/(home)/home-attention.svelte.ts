@@ -19,11 +19,13 @@ export function createHomeAttention(ctx: Pick<HomeContext, 'checks' | 'health' |
 	// Hands-off mode: files stay in the Downloader, so Home asks for no Library folder.
 	const handsOff = $derived(session.s.handsOff);
 	const steps = $derived([
-		...(handsOff ? [] : [{ done: ctx.folders.length > 0, text: t('home.chooseALibraryFolder'), detail: t('home.tellHolyarrsWhereFinished'), href: '/settings/library-folders', cta: t('home.chooseAFolder') }]),
-		...(noSources ? [] : [{ done: srcs.total > 0, text: t('home.addASource'), detail: t('home.connectAPlaceWhere'), href: '/settings/sources', cta: t('home.addASource') }]),
-		{ done: dls.total > 0, text: t('home.addADownloader'), detail: t('home.connectTheAppThat'), href: '/settings/downloaders', cta: t('home.addADownloader') },
-		{ done: false, text: t('home.addYourFirstTitle'), detail: t('home.searchForSomethingNew'), href: '/search', cta: t('home.findATitle') }
+		...(handsOff ? [] : [{ done: ctx.folders.length > 0, text: t('home.chooseALibraryFolder'), detail: t('home.tellHolyarrsWhereFinished'), label: t('home.library'), href: '/settings/library-folders', cta: t('home.chooseAFolder') }]),
+		...(noSources ? [] : [{ done: srcs.total > 0, text: t('home.addASource'), detail: t('home.connectAPlaceWhere'), label: t('home.sources'), href: '/settings/sources', cta: t('home.addASource') }]),
+		{ done: dls.total > 0, text: t('home.addADownloader'), detail: t('home.connectTheAppThat'), label: t('home.downloaders'), href: '/settings/downloaders', cta: t('home.addADownloader') },
+		{ done: false, text: t('home.addYourFirstTitle'), detail: t('home.searchForSomethingNew'), label: '', href: '/search', cta: t('home.findATitle') }
 	]);
+	/** The parts setup covers, for the Finish setup card; empty until they are read, so nothing done shows as missing. */
+	const setupParts = $derived(partsRead ? steps.filter((s) => s.label) : []);
 	const doneCount = $derived(steps.filter((s) => s.done).length);
 	const nextStep = $derived(steps.find((s) => !s.done) ?? steps[steps.length - 1]);
 
@@ -138,6 +140,7 @@ export function createHomeAttention(ctx: Pick<HomeContext, 'checks' | 'health' |
 		get dls() { return dls; },
 		get doneCount() { return doneCount; },
 		get steps() { return steps; },
+		get setupParts() { return setupParts; },
 		get nextStep() { return nextStep; },
 	};
 }

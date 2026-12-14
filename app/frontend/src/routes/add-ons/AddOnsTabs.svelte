@@ -1,19 +1,22 @@
-<!-- The Add-ons page's two tabs: Plugins (/add-ons) and Themes (/add-ons/themes). Links, so each tab has its own address. -->
+<!-- The Add-ons page's tabs: Plugins (/add-ons), Themes, Languages and Indexers. Links, so each tab has its own address. -->
 <script lang="ts">
 	import { page } from '$app/state';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { partOff } from '#lib/mediafiles/index.ts';
 	import { to, appPath } from '#lib/core/paths.ts';
 
 	const path = $derived(appPath(page.url.pathname));
 	const tabs = $derived([
-		{ href: '/add-ons', label: t('plugins.tabPlugins'), on: path !== '/add-ons/themes' },
-		{ href: '/add-ons/themes', label: t('accounts.theme.themesTitle'), on: path === '/add-ons/themes' }
+		{ href: '/add-ons', label: t('plugins.tabPlugins') },
+		{ href: '/add-ons/themes', label: t('accounts.theme.themesTitle') },
+		{ href: '/add-ons/languages', label: t('plugins.languages') },
+		...(partOff('sources') ? [] : [{ href: '/add-ons/indexers', label: t('core.settings.sources.label') }])
 	]);
 </script>
 
 <nav class="kinds" aria-label={t('plugins.title')} data-testid="addons-tabs">
 	{#each tabs as tab (tab.href)}
-		<a href={to(tab.href)} aria-current={tab.on ? 'page' : undefined} class:on={tab.on}>{tab.label}</a>
+		<a href={to(tab.href)} aria-current={path === tab.href ? 'page' : undefined} class:on={path === tab.href}>{tab.label}</a>
 	{/each}
 </nav>
 

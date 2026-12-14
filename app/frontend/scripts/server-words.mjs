@@ -46,6 +46,8 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	// Answers only a program reads (an API key or an AI agent's request), never a person in the app.
 	'turn on two-factor sign-in in the browser, not with an API key', 'approve AI actions from your browser, signed in to HolyArrs',
 	'send {"allow": true} or {"allow": false}',
+	// plugins/page_access.go: a guard for a bad body, Settings only sends the places it offers.
+	'send {"pinned": true, "place": {"section": "activity", "after": "/downloads"}}',
 	// Audio tag names the importer reads from a file: names, never shown.
 	'ALBUM', 'ALBUMARTIST', 'ARTIST', 'DISCNUMBER', 'MUSICBRAINZ_TRACKID', 'TITLE', 'TRACKNUMBER', 'this AI action is not waiting any more; it was used, denied or timed out']);
 // Lines the scan cannot put together: a control's Event starts with the person's name (setup ControlEvent)

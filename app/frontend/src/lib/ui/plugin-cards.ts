@@ -28,6 +28,18 @@ export interface PluginPageEntry {
 	/** Who besides the owner may open it (told to the owner only). */
 	for?: 'admins' | 'everyone';
 	kids?: boolean;
+	/** The owner put it in the sidebar. */
+	pinned?: boolean;
+	/** Where the owner put it, over the plugin's suggestion: after that row, or at the top of the section. */
+	place?: PagePlace;
+	/** Where the plugin suggests it sits there; lower weights come first. */
+	sidebar?: { section: string; heading?: string; section_weight?: number; weight?: number };
+}
+
+export interface PagePlace {
+	section: string;
+	/** The address of the row it goes after; none is the top. */
+	after?: string;
 }
 
 export type TitleKind = 'movie' | 'show';
