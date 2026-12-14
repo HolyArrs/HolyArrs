@@ -563,6 +563,9 @@
 	/* On a phone the search and its buttons share one row. */
 	.ptools.phone { gap: 6px; }
 	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
+	/* The buttons leave no room for typed words: while there are any, the search takes the whole line and the buttons move under it. */
+	.ptools.phone:has(:global(.dlfind.has)) { flex-wrap: wrap; }
+	.ptools.phone :global(.dlfind.has) { flex-basis: 100%; }
 	.ptools.phone .cap { height: 52px; padding: 3px; }
 	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
 	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }

@@ -379,7 +379,7 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(row('old-thing').getByTestId('plugin-downloads')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-trending')).toHaveCount(0);
 		// One tools row: Add first, then Filter and Update 1. From 768px the search box sits in that row;
-		// on a phone it gets its own full-width line above the tools, so typed words have room.
+		// on a phone the page's own box starts the row, and takes the whole line once it holds words.
 		const search = width >= 768 ? page.getByTestId('search-box') : page.locator('.ptools .dlfind');
 		const parts = width >= 768
 			? [page.getByTestId('plugins-add'), search, page.getByTestId('plugins-filter'), page.getByTestId('plugins-update-all')]
@@ -394,8 +394,15 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 			expect(Math.abs(boxes[i].height - sb.height)).toBeLessThanOrEqual(1);
 		}
 		if (width < 768) {
-			expect(sb.y + sb.height).toBeLessThanOrEqual(boxes[0].y);
-			expect(sb.width).toBeGreaterThan(width - 80);
+			expect(Math.abs(sb.y - boxes[0].y)).toBeLessThanOrEqual(1);
+			expect(sb.x + sb.width).toBeLessThanOrEqual(boxes[0].x);
+			const field = page.getByTestId('plugins-find-input');
+			await field.fill('tail');
+			const wide = (await search.boundingBox())!;
+			expect(wide.width).toBeGreaterThan(width - 80);
+			expect(wide.y + wide.height).toBeLessThanOrEqual((await parts[0].boundingBox())!.y);
+			await page.screenshot({ path: test.info().outputPath('search-words.png') });
+			await field.fill('');
 		}
 		await expect(page.getByTestId('plugins-view')).toHaveCount(0);
 		await pick(page, 'Trending');
@@ -1201,6 +1208,7 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 	});
 
 	test(`add-ons: the Indexers tab at ${width}x${height}`, async ({ browser }) => {
+		test.setTimeout(60_000);
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
 		await signIn(page, owner());
 		const sent: { site?: string }[] = [];
@@ -1220,6 +1228,9 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 		expect(sent.map((x) => x.site)).toEqual(['knaben']);
 		await page.waitForTimeout(400);
 		await page.screenshot({ path: test.info().outputPath(`indexers-tab-${width}.png`) });
+		// On a phone the "saved" note lies over the tools for a moment; a pointer on it would keep it there.
+		await page.mouse.move(2, height / 2);
+		await expect(page.getByText('Knaben saved')).toBeHidden({ timeout: 15_000 });
 		// The same three views as Plugins and Themes, from the same filter menu.
 		for (const [name, box] of [['List', 'indexers-list'], ['Large', 'indexers-grid'], ['Cards', 'indexers-grid']] as const) {
 			await page.getByTestId('indexers-filter').getByRole('button').click();
