@@ -175,12 +175,16 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
-	path, parse := "/status/sessions?includeGuids=1", parsePlayback // External API path
-	if server.Kind != "plex" {
-		path, parse = "/Sessions", parseJellyPlayback // External API path
-	}
 	request, cancel := context.WithTimeout(ctx, playbackTimeout)
-	body, err := l.do(request, server.MediaServer, http.MethodGet, path, nil)
+	var body []byte
+	var err error
+	parse := parsePlayback
+	if server.Kind == "plex" {
+		body, err = l.do(request, server.MediaServer, http.MethodGet, "/status/sessions?includeGuids=1", nil) // External API path
+	} else {
+		parse = parseJellyPlayback
+		body, err = l.sessions(request, server.MediaServer)
+	}
 	cancel()
 	if err != nil {
 		return storePlaybackUnavailable(ctx, l.Store, server.ID, server.Generation)
@@ -193,7 +197,7 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 		switch {
 		case server.Kind != "plex":
 			item := sample.showKey // an episode is matched by its series
-			if item == "" && len(sample.guids) == 0 {
+			if item == "" && sample.kind == "movie" && len(sample.guids) == 0 {
 				item = sample.key.Item
 			}
 			if item != "" {

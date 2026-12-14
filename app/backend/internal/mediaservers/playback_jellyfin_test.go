@@ -111,3 +111,15 @@ func TestPlaybackRefusesAnAnswerThatIsNotASessionList(t *testing.T) {
 		}
 	}
 }
+
+// Jellyfin describes the first copy of a movie even when another one plays.
+func TestPlaybackOfAnotherCopyNamesNoFile(t *testing.T) {
+	for source, path := range map[string]string{"a1": "/m/a.mkv", "mediasource_a1": "/m/a.mkv", "": "/m/a.mkv", "b2": "", "mediasource_b2": ""} {
+		plays, err := parseJellyPlayback([]byte(`[{"Id":"s","UserId":"u","NowPlayingItem":{"Id":"a1","Type":"Movie","Name":"A","Path":"/m/a.mkv",
+			"MediaStreams":[{"Type":"Video","Codec":"hevc","Height":2160}]},"PlayState":{"MediaSourceId":"` + source + `"}}]`))
+		got := plays[playbackKey{Session: "s", Account: "u", Item: "a1"}]
+		if err != nil || got.file != path || (got.details.SourceVideo == "") != (path == "") {
+			t.Fatalf("source %q: file %q, details %+v, err %v", source, got.file, got.details, err)
+		}
+	}
+}

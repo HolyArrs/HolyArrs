@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"io"
 	"net/http"
 	"net/url"
 	"regexp"
@@ -15,6 +16,9 @@ import (
 
 const ticksPerMS = 10_000
 
+// A queue of full items travels with each session and can be large.
+const maxSessionsAnswer = 16 << 20
+
 type jellyPlayback struct {
 	ID         string `json:"Id"`
 	UserID     string `json:"UserId"`
@@ -22,11 +26,11 @@ type jellyPlayback struct {
 	DeviceName string
 	Item       *jellyPlaybackItem `json:"NowPlayingItem"`
 	PlayState  struct {
-		PositionTicks       int64
-		IsPaused            bool
-		PlayMethod          string
-		AudioStreamIndex    *int
-		SubtitleStreamIndex *int
+		PositionTicks    int64
+		IsPaused         bool
+		PlayMethod       string
+		AudioStreamIndex *int
+		MediaSourceID    string `json:"MediaSourceId"`
 	}
 	Transcoding *struct {
 		IsVideoDirect            bool
@@ -71,6 +75,10 @@ func parseJellyPlayback(body []byte) (map[playbackKey]playbackSample, error) {
 		item := s.Item
 		if item == nil || (item.Type != "Movie" && item.Type != "Episode") {
 			continue
+		}
+		// The path and tracks sent are the first copy's: say nothing about another.
+		if source := strings.TrimPrefix(s.PlayState.MediaSourceID, "mediasource_"); source != "" && source != item.ID {
+			item.Path, item.MediaStreams = "", nil
 		}
 		key := playbackKey{Session: s.ID, Account: s.UserID, Item: item.ID}
 		if key.Session == "" || key.Account == "" || key.Item == "" || len(key.Session) > 160 || len(key.Account) > 160 || len(key.Item) > 160 {
@@ -162,10 +170,21 @@ func providerGUIDs(ids map[string]string) []string {
 	return out
 }
 
+// sessions reads what is streaming on a server.
+func (l *Linker) sessions(ctx context.Context, m domain.MediaServer) ([]byte, error) {
+	var b []byte
+	err := l.doStream(ctx, m, http.MethodGet, "/Sessions", nil, maxSessionsAnswer, func(r io.Reader) error { // External API path
+		var err error
+		b, err = io.ReadAll(r)
+		return err
+	})
+	return b, err
+}
+
 // jellyItemGUIDs reads an item's ids once: a session need not carry them,
 // and never carries the series ids an episode is matched by.
 func (l *Linker) jellyItemGUIDs(ctx context.Context, m domain.MediaServer, id string) []string {
-	cacheKey := strconv.FormatInt(m.ID, 10) + "|" + id
+	cacheKey := strconv.FormatInt(m.ID, 10) + "|" + m.URL + "|" + id
 	if ids, ok := l.playbackShows.Load(cacheKey); ok {
 		return ids.([]string)
 	}
@@ -184,6 +203,8 @@ func (l *Linker) jellyItemGUIDs(ctx context.Context, m domain.MediaServer, id st
 		return nil
 	}
 	ids := providerGUIDs(list.Items[0].ProviderIDs)
-	l.playbackShows.Store(cacheKey, ids)
+	if len(ids) > 0 { // a match added later on the server is still picked up
+		l.playbackShows.Store(cacheKey, ids)
+	}
 	return ids
 }
