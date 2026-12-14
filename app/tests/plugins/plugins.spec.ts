@@ -1206,7 +1206,7 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 		await signIn(page, owner());
 		const sent: { site?: string }[] = [];
 		await page.route('**/api/v1/sources', (route) => {
-			if (route.request().method() === 'GET') return route.fulfill({ json: { sources: [{ id: 4, name: 'YTS', site: 'yts' }] } });
+			if (route.request().method() === 'GET') return route.fulfill({ json: { sources: [{ id: 4, name: 'YTS', protocol: 'torrent', format: 'site', site: 'yts', url: 'https://yts.example', api_key: '', use_for: { feed: true, auto_search: true, hand_search: true }, kinds: null, categories: null, priority: 25, limits: {}, enabled: true, health: { state: 'working', text: 'Working' }, summary: { last_success: null, last_failure: null, calls_24h: 0, failures_24h: 0, avg_ms_24h: 0 } }] } });
 			sent.push(route.request().postDataJSON());
 			return route.fulfill({ status: 201, json: { id: 9, name: 'Knaben', site: 'knaben' } });
 		});
