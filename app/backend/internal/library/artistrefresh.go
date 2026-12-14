@@ -137,7 +137,7 @@ func (s *Service) RefreshArtist(ctx context.Context, titleID int64, by domain.Ac
 			}
 			ps, err = p.Pressings(lctx, al.SourceIDs["musicbrainz"])
 		}
-		cut := errors.Is(err, metadata.ErrListCut)
+		cut := usableCut(ps, err, t.MusicStatuses)
 		switch {
 		case errors.Is(err, metadata.ErrArtistNotFound), err == nil && len(ps) == 0:
 			// Gone since the album list was read, or no Pressings listed:
@@ -709,7 +709,7 @@ func (s *Service) ChooseEdition(ctx context.Context, partID int64, release strin
 		if err != nil {
 			return false, err
 		}
-		ps, err := src.Pressings(ctx, p.SourceIDs["musicbrainz"])
+		ps, err := pressingsSoon(ctx, src, p.SourceIDs["musicbrainz"])
 		cut := errors.Is(err, metadata.ErrListCut)
 		if err != nil && !cut || len(ps) == 0 {
 			return false, err
