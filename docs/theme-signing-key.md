@@ -41,8 +41,9 @@ The `sign.yml` workflow in `HolyArrs/HolyArrs-Themes` writes the key to the
 runner's temp folder, signs `list/themes.payload.json` into
 `list/themes.json` with `pluginkey sign -kind themes`, checks the result
 with the pinned main key and every pack's hash, and shreds the key, even when
-a step fails. Uploading to `themes.holyarrs.com` stays off until that site
-exists.
+a step fails. It then uploads the signed list and the packs to
+`themes.holyarrs.com` and checks the live list. `publish.yml` runs it after
+each merge that changes a theme.
 
 ## Rotating the key
 
