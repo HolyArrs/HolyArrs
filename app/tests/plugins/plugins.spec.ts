@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { noSidewaysScroll, signIn, setUpFresh } from '../helpers/helpers.ts';
 import { dataDir } from '../helpers/data-folder.ts';
@@ -6,11 +7,11 @@ import { dataDir } from '../helpers/data-folder.ts';
 // Plugins page: the real server's answer (no signing key here), then a fake
 // list for the tiles, tabs, the detail panel with Install, Remove and Install again.
 // Own fresh app: npx playwright test -c ../tests/setups/plugins.config.ts
-test.describe.configure({ mode: 'serial' });
-
 const tmp = dataDir('phone');
-const pw = `e2e-${Math.random().toString(36).slice(2)}-pw`;
-const owner = () => ({ name: 'luis', password: pw });
+// A failed test restarts the worker, which loads this file and runs beforeAll again while the server keeps
+// its owner. The password is kept beside the server's data (emptied when the server starts), so later tests still sign in.
+const ownerFile = join(tmp, 'owner.json');
+const owner = (): { name: string; password: string } => JSON.parse(readFileSync(ownerFile, 'utf8'));
 
 const fake = {
 	key_set: true,
@@ -26,9 +27,12 @@ const fake = {
 };
 
 test.beforeAll(async ({ browser }) => {
+	if (existsSync(ownerFile)) return;
 	test.setTimeout(240_000);
 	const page = await browser.newPage();
-	await setUpFresh(page, owner(), join(tmp, 'movies'));
+	const o = { name: 'luis', password: `e2e-${Math.random().toString(36).slice(2)}-pw` };
+	await setUpFresh(page, o, join(tmp, 'movies'));
+	writeFileSync(ownerFile, JSON.stringify(o));
 	await page.context().close();
 });
 
@@ -40,9 +44,21 @@ test('plugins: the real server answer shows its notices', async ({ page }) => {
 	await expect(page.getByRole('heading', { name: 'Add-ons', level: 1 })).toBeAttached();
 	await expect(page.getByTestId('addons-tabs').getByRole('link', { name: 'Plugins' })).toHaveAttribute('aria-current', 'page');
 	// The signing keys are pinned now; off Linux the page says plugins can't run here.
-	if (process.platform !== 'linux') await expect(page.getByTestId('plugins-notice').first()).toContainText('Plugins run only on Linux.');
+	if (process.platform !== 'linux') await expect(await openAlerts(page)).toContainText('Plugins run only on Linux');
 	await expect(page.getByRole('navigation').getByRole('link', { name: 'Add-ons' }).first()).toBeVisible();
 });
+
+// The page's own notes go to the alerts panel behind the bell (desktop sidebar), not onto the page.
+async function openAlerts(page: Page) {
+	await page.locator('.alerts-bell').click();
+	return page.getByRole('dialog', { name: 'Alerts' });
+}
+
+// Logs, Remove and (beside Update) Stop or Start sit in the plugin window's More menu.
+async function moreMenu(page: Page, item: string) {
+	await page.getByTestId('plugin-detail').getByRole('button', { name: 'More', exact: true }).click();
+	return page.getByRole('menuitem', { name: item, exact: true });
+}
 
 async function pick(page: Page, item: string) {
 	await page.getByTestId('plugins-filter').getByRole('button', { name: 'Filter' }).click();
@@ -95,7 +111,12 @@ for (const width of [1366, 375]) {
 		await expect(row('mcp-server').getByTestId('plugin-card-update')).toBeVisible();
 		await expect(row('old-thing').getByTestId('plugin-card-start')).toBeDisabled();
 		await expect(page.getByRole('heading', { name: 'Plugins', level: 2, exact: true })).toHaveCount(0);
-		await expect(page.getByTestId('plugins-notice')).toHaveText(["Couldn't check for blocked plugins for over a week."]);
+		// The stale blocklist note is in the alerts, nothing on the page.
+		await expect(page.getByTestId('plugins-notice')).toHaveCount(0);
+		if (width >= 768) {
+			await expect(await openAlerts(page)).toContainText("Couldn't check for blocked plugins for over a week.");
+			await page.keyboard.press('Escape');
+		}
 		await expect(page.locator('#plugin-limits')).toHaveCount(0);
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`plugins-${width}.png`), fullPage: true });
@@ -146,9 +167,10 @@ for (const width of [1366, 375]) {
 		await page.getByTestId('plugins-add').getByRole('button', { name: 'Add a plugin' }).click();
 		const addSheet = page.getByTestId('plugins-add-sheet');
 		await expect(addSheet).toContainText('Plugins come from the signed HolyArrs list.');
-		// Two choices. "Build with AI" shows the one-line prompt and copies it at once.
+		// Two choices. "Build with AI" shows the one-line prompt with a Copy button.
 		await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 		await addSheet.getByTestId('plugins-add-ai').click();
+		await addSheet.getByTestId('plugins-add-copy-prompt').click();
 		await expect(addSheet.getByTestId('plugins-add-ai-panel').getByRole('status')).toHaveText('Prompt copied');
 		const prompt = 'Read https://holyarrs.com/ai/plugin.md and help me make a HolyArrs plugin. My idea: <describe it here>';
 		await expect(addSheet.getByTestId('plugins-add-prompt')).toHaveText(prompt);
@@ -176,7 +198,6 @@ for (const width of [1366, 375]) {
 		const tops = await page.locator('[data-testid="language-packs-card"], [data-testid="plugin-row"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
 		expect(tops[0] === tops[1]).toBe(width > 400);
 		await expect(row('tailscale').getByRole('button', { name: 'Install Tailscale' })).toBeVisible();
-		await expect(row('tailscale')).toContainText('Can access');
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`plugins-large-${width}.png`), fullPage: true });
 		await pick(page, 'Cards');
@@ -191,7 +212,7 @@ for (const width of [1366, 375]) {
 
 		// Install from the card opens the details first (#1425): nothing installs until Install there.
 		await row('a-plugin-with-a-really-quite-long-name-to-wrap').getByTestId('plugin-card-install').click();
-		await expect(page.getByTestId('plugin-detail').getByTestId('plugin-reach')).toBeVisible();
+		await expect(page.getByTestId('plugin-detail')).toBeVisible();
 		expect(calls.filter((c) => c.endsWith('/install'))).toEqual([]);
 		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
 		await page.keyboard.press('Escape');
@@ -205,8 +226,11 @@ for (const width of [1366, 375]) {
 		await expect(page).toHaveURL(/#tailscale$/);
 		await expect(panel.getByTestId('plugin-signed')).toHaveText('Signed');
 		await expect(panel).toContainText('without opening ports');
-		await expect(panel.getByTestId('plugin-reach')).toContainText('Can access');
-		await expect(panel.getByRole('link', { name: 'Source: HolyArrs/HolyArrs-Plugins' })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins');
+		// What it can reach is the window's second tab.
+		await expect(panel.getByTestId('plugin-reach')).toBeHidden();
+		await panel.getByRole('tab', { name: /^Can access/ }).click();
+		await expect(panel.getByTestId('plugin-reach')).toBeVisible();
+		await expect(panel.getByRole('link', { name: /: HolyArrs\/HolyArrs-Plugins$/ })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins');
 		await expect(panel.getByTestId('plugin-contact').getByRole('button', { name: 'Contact: support@holyarrs.com' })).toHaveAttribute('title', 'support@holyarrs.com');
 		await expect(panel.getByRole('link', { name: '1.2.0' })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins/releases/tag/tailscale-v1.2.0');
 		await expect(panel.getByTestId('plugin-reach')).toContainText("Connect to Tailscale's servers");
@@ -251,7 +275,7 @@ for (const width of [1366, 375]) {
 		await form.getByRole('button', { name: 'Back' }).click();
 		await expect(panel.getByRole('button', { name: 'Update MCP Server' })).toBeVisible();
 		await expect(panel.getByTestId('plugin-reach')).toContainText('Keep files in its own folder');
-		await panel.getByRole('button', { name: 'Remove MCP Server' }).click();
+		await (await moreMenu(page, 'Remove')).click();
 		const rm = page.getByRole('dialog', { name: 'Remove MCP Server?' });
 		// One plain question: no settings box, Cancel and Remove on one row.
 		await expect(rm).toContainText('This deletes the plugin and its settings.');
@@ -266,18 +290,18 @@ for (const width of [1366, 375]) {
 		await page.screenshot({ path: test.info().outputPath(`plugins-remove-${width}.png`) });
 		await rm.getByRole('button', { name: 'Cancel' }).click();
 		await expect(rm).toBeHidden();
-		await panel.getByRole('button', { name: 'Stop MCP Server' }).click();
+		await (await moreMenu(page, 'Stop')).click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/mcp-server/stop');
 		// Remove deletes it with its settings; the panel then offers Install again.
-		await panel.getByRole('button', { name: 'Remove MCP Server' }).click();
+		await (await moreMenu(page, 'Remove')).click();
 		await rm.getByRole('button', { name: 'Remove', exact: true }).click();
 		await expect.poll(() => calls).toContain('DELETE /api/v1/plugins/mcp-server');
 		expect(calls.filter((c) => c.includes('keep'))).toEqual([]);
 		await expect(panel.getByRole('button', { name: 'Install MCP Server' })).toBeVisible();
-		await expect(panel.getByRole('button', { name: 'Remove MCP Server' })).toHaveCount(0);
+		await expect(panel.getByRole('button', { name: 'More', exact: true })).toHaveCount(0);
 		await panel.getByRole('button', { name: 'Install MCP Server' }).click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/mcp-server/install');
-		await expect(panel.getByRole('button', { name: 'Remove MCP Server' })).toBeVisible();
+		await expect(panel.getByRole('button', { name: 'More', exact: true })).toBeVisible();
 		await page.context().close();
 	});
 }
@@ -349,8 +373,9 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await page.goto('/add-ons');
 		const row = (id: string) => page.locator(`[data-testid="plugin-row"][data-id="${id}"]`);
 		await expect(row('tailscale').getByTestId('plugin-downloads')).toContainText('1.2K downloads');
-		await expect(row('tailscale').getByTestId('plugin-new')).toHaveText('New');
+		// One tag at most: Trending wins over New.
 		await expect(row('tailscale').getByTestId('plugin-trending')).toHaveText('Trending');
+		await expect(row('tailscale').getByTestId('plugin-new')).toHaveCount(0);
 		await expect(row('mcp-server').getByTestId('plugin-new')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-downloads')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-trending')).toHaveCount(0);
@@ -488,7 +513,9 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(panel).toHaveAttribute('data-id', 'failed-start');
 		await expect(panel.getByTestId('plugin-main-start')).toBeEnabled();
 		await expect(panel.getByTestId('plugin-hint')).toContainText('stopped on its own');
-		await expect(panel.getByRole('link', { name: 'Logs' })).toHaveAttribute('href', '/settings/logs?q=failed-start');
+		await expect(await moreMenu(page, 'Logs')).toHaveAttribute('href', '/settings/logs?q=failed-start');
+		await page.keyboard.press('Escape');
+		await expect(panel).toBeVisible();
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`states-dialog-${width}.png`) });
 		// Folders: Start waits for the required one, which offers the Library's folders, and the why sits on its own line.
@@ -802,11 +829,12 @@ for (const width of [1280, 390]) {
 			noCaps = on;
 			await page.goto('/add-ons');
 			await page.getByRole('button', { name: 'Open MCP Server' }).click();
-			const scopes = page.getByTestId('plugin-detail').getByTestId('plugin-scopes');
+			await page.getByTestId('plugin-detail').getByRole('tab', { name: /^Can access/ }).click();
+			const scopes = page.getByTestId('plugin-detail').getByTestId('plugin-reach');
 			await expect(scopes).toContainText('Asks for 512 MiB of memory');
 			await expect(scopes.getByTestId('plugin-no-caps')).toHaveCount(on ? 1 : 0);
 			if (on) await expect(scopes.getByTestId('plugin-no-caps')).toContainText("These limits aren't in force");
-			await page.getByTestId('plugin-detail').getByTestId('plugin-scopes').scrollIntoViewIfNeeded();
+			await scopes.scrollIntoViewIfNeeded();
 			await page.screenshot({ path: test.info().outputPath(`caps-${on ? 'off' : 'on'}-${width}.png`) });
 			await page.keyboard.press('Escape');
 		}
@@ -1035,7 +1063,7 @@ for (const width of [1280, 375]) {
 
 // The card and dialog templates hold whatever authors type: long and one-word names, 1 to 8+ access lines,
 // long hosts and versions, huge and missing numbers, German and Arabic. Every card's footer sits at the same
-// height and stays one line; the dialog's detail chips stay one row.
+// height and stays one line; the window's facts line wraps but never runs off the side.
 const stress = (() => {
 	const base = { installed: false, running: false, enabled: false, updated: '2026-11-18', repo: 'https://github.com/CoderLuii/holyarrs-a-very-long-repository-name-for-tests', support_email: 'support@holyarrs.com', size: 2_500_000 };
 	return [
@@ -1067,11 +1095,13 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 			);
 			expect(new Set(m.map((x) => x.off)).size, JSON.stringify(m)).toBe(1);
 			for (const x of m) {
-				expect(x.h).toBeLessThanOrEqual(34);
+				// Large cards on a phone keep 44 px for touch; every other footer is one 32 px line.
+				expect(x.h).toBeLessThanOrEqual(view === 'large' && width < 768 ? 44 : 34);
 				expect(x.chipTops).toBeLessThanOrEqual(1);
 				expect(x.overflow).toBeLessThanOrEqual(1);
 			}
-			// Footer chips: no empty pill, none clipped (only a truly long version may shorten), the row never overflows,
+			// Footer chips: no empty pill, none clipped (only a truly long version may shorten), the row never overflows
+			// (fitChips lets one rounded pixel go, at most 1.5 px of a pill's own padding),
 			// and the grid's columns fit the content width.
 			const chipCheck = () => page.locator('[data-testid=plugin-card-foot] .chips').evaluateAll((rows) =>
 				rows.flatMap((row) => {
@@ -1080,7 +1110,7 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 					for (const c of row.querySelectorAll<HTMLElement>('.chip')) {
 						if (c.hidden || c.offsetWidth === 0) continue;
 						if (!c.textContent?.trim()) bad.push('empty chip');
-						if (c.scrollWidth > c.clientWidth + 1 || c.getBoundingClientRect().right > row.getBoundingClientRect().right + 1) bad.push(`clipped ${c.textContent}`);
+						if (c.scrollWidth > c.clientWidth + 1 || c.getBoundingClientRect().right > row.getBoundingClientRect().right + 1.5) bad.push(`clipped ${c.textContent}`);
 					}
 					return bad;
 				})
@@ -1111,9 +1141,8 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 				await page.goto(`/add-ons#${p.id}`);
 				const chips = page.getByTestId('plugin-detail').getByTestId('plugin-chips');
 				await expect(chips).toBeVisible();
-				const one = await chips.evaluate((c) => ({ rows: new Set([...c.querySelectorAll('dd')].map((d) => Math.round(d.getBoundingClientRect().top))).size, over: c.scrollWidth - c.clientWidth }));
-				expect(one, p.id).toEqual({ rows: 1, over: 0 });
-				for (const b of await page.getByTestId('plugin-acts').locator('.ui-btn').all()) expect(Math.abs((await b.boundingBox())!.height - 32)).toBeLessThanOrEqual(1.5);
+				expect(await chips.evaluate((c) => c.scrollWidth - c.clientWidth), p.id).toBe(0);
+				for (const b of await page.getByTestId('plugin-acts').locator('.ui-btn').all()) expect(Math.abs((await b.boundingBox())!.height - (width < 768 ? 40 : 32))).toBeLessThanOrEqual(1.5);
 			}
 		});
 	}
@@ -1139,9 +1168,9 @@ for (const [width, height] of [[1280, 800], [390, 844]] as const) {
 	});
 }
 
-// The Language Packs sheet: all the languages fit one desktop window without scrolling (4 across); phones scroll.
+// The Language Packs sheet: the list scrolls in the window's one scroll area, down to the last language.
 const langCodes = ['ar', 'bg', 'bn', 'bs', 'ca', 'cs', 'da', 'de', 'el', 'en', 'es', 'es-419', 'et', 'eu', 'fa', 'fi', 'fil', 'fr', 'he', 'hi', 'hr', 'hu', 'id', 'is', 'it', 'ja', 'ko', 'lt', 'lv', 'ml', 'ms', 'nb', 'nl', 'pl', 'pt-br', 'pt-pt', 'ro', 'ru', 'sk', 'sl', 'sr', 'sv', 'ta', 'te', 'th', 'tr', 'uk', 'vi', 'zh-cn', 'zh-tw', 'ur', 'ps', 'mr', 'gu', 'kn', 'pa', 'ne', 'si', 'my', 'km', 'am', 'sw', 'zu', 'af', 'uz', 'kk', 'az', 'ka', 'hy', 'mn', 'sq', 'mk', 'gl', 'cy', 'fr-ca'];
-for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390, 844, false]] as const) {
+for (const [width, height] of [[1440, 900], [1280, 800], [390, 844]] as const) {
 	test(`plugins: Language Packs sheet at ${width}x${height}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
 		await signIn(page, owner());
@@ -1160,11 +1189,10 @@ for (const [width, height, fits] of [[1440, 900, true], [1280, 800, true], [390,
 		const cut = await sheet.locator('[data-testid=language-row] .own, [data-testid=language-row] .en').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1 || getComputedStyle(e).textOverflow === 'ellipsis').map((e) => e.textContent));
 		expect(cut, 'cut-off language names').toEqual([]);
 		await noSidewaysScroll(page);
-		if (fits) {
-			const over = await sheet.evaluate((el) => [...el.querySelectorAll<HTMLElement>('*')].some((n) => n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY)));
-			expect(over, 'the sheet scrolls at 1440x900').toBe(false);
-			await sameHeight(page);
-		}
+		expect((await scrollers(page)).length, 'scroll areas').toBeLessThanOrEqual(1);
+		await sheet.getByTestId('language-row').last().scrollIntoViewIfNeeded();
+		await expect(sheet.getByTestId('language-row').last()).toBeInViewport({ ratio: 0.95 });
+		await steadyTabs(page);
 		await page.context().close();
 	});
 }
@@ -1201,19 +1229,24 @@ const heavy = {
 	scope_groups: [{ id: 'network', scopes: ['network.forward'], change: true, warnings: ['forward'] }],
 	settings: Array.from({ length: 16 }, (_, i) => ({ key: `opt${i}`, label: `Option number ${i + 1} with a longer label`, type: ['text', 'number', 'toggle', 'select', 'secret'][i % 5], options: ['One', 'Two', 'Three'], help: i % 3 ? undefined : 'A short line of help that explains what this option changes.', group: i < 8 ? 'Main' : 'Extra' }))
 };
-async function sameHeight(page: Page) {
-	// The two columns start and end on one line: About (plus Your choices when a plugin waits for approval) beside Can access.
-	const box = (sel: string) => page.locator(`dialog[open] ${sel}`).evaluateAll((es) => { const e = es.at(-1); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; });
-	const [about, reach, extra] = await Promise.all([box('.a-about'), box('.a-reach'), box('.a-extra:not(:has(.langs))')]);
-	const left = extra && extra.top >= (about?.bottom ?? 0) - 1 && extra.top < (reach?.bottom ?? 0) ? extra.bottom : (about?.bottom ?? 0);
-	expect(Math.abs((about?.top ?? 0) - (reach?.top ?? 1)), 'About and Can access start apart').toBeLessThanOrEqual(1);
-	expect(Math.abs(left - (reach?.bottom ?? 1)), 'the two columns end apart').toBeLessThanOrEqual(1);
+// The window keeps its size when its tabs (Overview, Can access) change, so nothing under them jumps.
+async function steadyTabs(page: Page) {
+	const win = page.locator('dialog[open]').last();
+	const height = async () => (await win.boundingBox())!.height;
+	await win.getByRole('tab', { name: 'Overview' }).click();
+	const before = await height();
+	await win.getByRole('tab', { name: /^Can access/ }).click();
+	await expect(win.getByTestId('plugin-reach')).toBeVisible();
+	expect(Math.abs((await height()) - before), 'the window jumps between tabs').toBeLessThanOrEqual(1);
+	await win.getByRole('tab', { name: 'Overview' }).click();
 }
-async function noScrollIn(page: Page, what: string) {
-	const bad = await page.locator('dialog[open]').last().evaluate((root) => [root, ...root.querySelectorAll<HTMLElement>('*')]
+// Every element of the open window that scrolls up and down.
+const scrollers = (page: Page) =>
+	page.locator('dialog[open]').last().evaluate((root) => [root, ...root.querySelectorAll<HTMLElement>('*')]
 		.filter((n) => n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY))
 		.map((n) => `${n.tagName.toLowerCase()}.${[...n.classList].join('.')} ${n.scrollHeight}>${n.clientHeight}`));
-	expect(bad, `${what} scrolls`).toEqual([]);
+async function noScrollIn(page: Page, what: string) {
+	expect(await scrollers(page), `${what} scrolls`).toEqual([]);
 }
 for (const [width, height] of [[1440, 900], [1280, 800], [390, 844]] as const) {
 	test(`plugins: every plugin window fits at ${width}x${height}`, async ({ browser }) => {
@@ -1235,8 +1268,11 @@ for (const [width, height] of [[1440, 900], [1280, 800], [390, 844]] as const) {
 		await shot('info');
 		// The red forwarding warning shows where the access is approved, with its icon.
 		await expect(page.getByTestId('approve-warning')).toContainText('Sees everything sent through it');
-		if (desk) await noScrollIn(page, 'plugin window');
-		if (desk) await sameHeight(page);
+		// One column: a plugin that asks for everything may scroll, in one place, and Approve can always be reached.
+		expect((await scrollers(page)).length, 'scroll areas').toBeLessThanOrEqual(1);
+		await steadyTabs(page);
+		await page.getByTestId('plugin-approve-save').scrollIntoViewIfNeeded();
+		await expect(page.getByTestId('plugin-approve-save')).toBeInViewport({ ratio: 0.95 });
 		// Its settings.
 		await page.getByTestId('plugin-settings').click();
 		await expect(page.getByTestId('plugin-settings-form')).toBeVisible();
@@ -1288,7 +1324,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		});
 		await page.goto('/add-ons');
 		await page.locator('[data-testid="plugin-row"][data-id="subtitle-log"]').getByTestId('plugin-card-install').click();
-		await page.getByTestId('plugin-detail').getByTestId('plugin-main-install').click();
+		await page.getByTestId('plugin-detail').getByTestId('plugin-dev-install').click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/subtitle-log/dev-install');
 		expect(calls).not.toContain('POST /api/v1/plugins/subtitle-log/install');
 		// One whose files can't be read can't be installed from the card either.
@@ -1343,3 +1379,50 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await page.context().close();
 	});
 }
+
+// Known app bugs. test.fail runs each one and expects it to fail, so fixing the bug turns the test red:
+// then drop the test.fail line.
+test('plugins: Build with AI copies the prompt at once', async ({ browser }) => {
+	test.fail(true, 'The choice says "Copies a prompt for your AI", but picking it copies nothing since the new Add sheet');
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+	await signIn(page, owner());
+	await withFake(page, []);
+	await page.goto('/add-ons');
+	await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.getByTestId('plugins-add').first().getByRole('button').click();
+	await page.getByTestId('plugins-add-ai').click();
+	await expect(page.getByTestId('plugins-add-ai-panel').getByRole('status')).toHaveText('Prompt copied', { timeout: 2_000 });
+});
+
+test('plugins: the Add folder button shows its whole label', async ({ browser }) => {
+	test.fail(true, 'The button sits in a column made for number boxes, so desktops read "Add fold…"');
+	const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+	await signIn(page, owner());
+	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: [heavy] } }));
+	await page.goto('/add-ons#heavy');
+	const label = page.getByTestId('plugin-folder-add').locator('span');
+	expect(await label.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('plugins: a wrapped facts line never starts with a dot', async ({ browser }) => {
+	test.fail(true, 'The dot is dropped only up to 600 px wide, but a long repository name wraps the line on desktops too');
+	const page = await (await browser.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
+	await signIn(page, owner());
+	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: stress } }));
+	await page.goto('/add-ons#ultra');
+	const facts = page.getByTestId('plugin-chips');
+	await expect(facts).toBeVisible();
+	const dots = await facts.locator('dd').evaluateAll((ds) => ds.filter((d, i) => i > 0 && d.getBoundingClientRect().top > ds[i - 1].getBoundingClientRect().bottom - 2 && getComputedStyle(d, '::before').content !== 'none').length);
+	expect(dots).toBe(0);
+});
+
+test('plugins: the link to the code is called Source', async ({ browser }) => {
+	test.fail(true, 'The Sources to Indexers rename also changed plugins.factSource, so screen readers hear "Indexer: owner/name"');
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+	await signIn(page, owner());
+	await withFake(page, []);
+	await page.goto('/add-ons#tailscale');
+	const link = page.getByTestId('plugin-chips').locator('.repo a');
+	await expect(link).toBeVisible();
+	expect(await link.getAttribute('aria-label')).toBe('Source: HolyArrs/HolyArrs-Plugins');
+});
