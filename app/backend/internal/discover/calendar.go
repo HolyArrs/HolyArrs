@@ -4,12 +4,15 @@ import (
 	"context"
 	"database/sql"
 	"net/http"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/music"
 )
@@ -59,8 +62,33 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.calendarArt(r, out)
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
-		"my_follows": mine, "people": people})
+	personal, _, err := h.personalView(r)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
+	}
+	answer := map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
+		"my_follows": mine, "people": people}
+	if personal {
+		answer["personal"] = true
+	}
+	webserver.WriteJSON(w, http.StatusOK, answer)
+}
+
+// personalView reports whether the signed-in person sees only their own
+// titles: what they follow, and the shows (by id) they watched in the past
+// year, so someone who only watches still has dates and a dropped show goes.
+func (h *Handlers) personalView(r *http.Request) (bool, []int64, error) {
+	who, ok := webserver.From(r.Context())
+	if !ok {
+		return false, nil, nil
+	}
+	on, err := accounts.PersonalView(r.Context(), h.Store.Read(), who.UserID)
+	if err != nil || !on {
+		return false, nil, err
+	}
+	watching, err := mediaservers.RecentShows(r.Context(), h.Store.Read(), who.UserID, time.Now().AddDate(-1, 0, 0))
+	return true, watching, err
 }
 
 // calendarDates is what the signed-in person may see in [from, to): the
@@ -103,6 +131,13 @@ func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles str
 	}
 	if titles == library.CalendarAll || titles == library.CalendarShows {
 		out = append(out, h.waitingEpisodes(r.Context(), from, to, h.KidMax(r))...)
+	}
+	personal, watching, err := h.personalView(r)
+	if err != nil {
+		return nil, 0, 0, err
+	}
+	if personal {
+		out = slices.DeleteFunc(out, func(e calendarRow) bool { return !e.Following && !slices.Contains(watching, e.TitleID) })
 	}
 	ids := make([]int64, 0, len(out))
 	for _, e := range out {

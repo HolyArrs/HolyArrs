@@ -122,6 +122,15 @@ Select **Apply** to set the same request permissions on the members already here
 
 These changes need a password sign-in. If you came in through the local network shortcut, sign in with your password first.
 
+### Show a member only their own titles
+
+On a shared server, everyone's shows fill everyone's Calendar. **Personal view** gives a member their own.
+
+1. Select **Change** next to the member.
+2. Under **Personal view**, turn the switch on and save. It is off for everyone until you do.
+
+Their **Calendar**, their calendar link and **Coming this week** on Home then show what they follow, and shows they watched in the past year on a linked media server, Trakt or Simkl. A request follows the title once it is approved. The Library still shows everything, and no file is touched. Owners and admins always see everything.
+
 ## Set up two-factor sign-in
 
 Each person does this for their own account.

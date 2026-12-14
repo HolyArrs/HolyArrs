@@ -1706,6 +1706,7 @@ permissions
 perms
 person
 person_id
+personal_view
 phase
 photo
 physical

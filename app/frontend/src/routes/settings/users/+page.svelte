@@ -47,6 +47,7 @@
 		rating_country?: string;
 		off_reason?: string;
 		hidden_parts?: string[];
+		personal_view?: boolean;
 	}
 
 	const permWord = $derived<Record<Perm, string>>({
@@ -136,6 +137,7 @@
 	let editPerms = $state<Perm[]>([]);
 	let editMax = $state('');
 	let editHidden = $state<string[]>([]);
+	let editPersonal = $state(false);
 	let saving = $state(false);
 	let editOpen = $state(false);
 
@@ -295,6 +297,7 @@
 		editPerms = [...u.perms];
 		editMax = u.max_rating ?? '';
 		editHidden = [...(u.hidden_parts ?? [])];
+		editPersonal = !!u.personal_view;
 		const l = limits[u.id];
 		editLimits = {
 			movies: l?.movies_per_week == null ? '' : String(l.movies_per_week),
@@ -325,7 +328,7 @@
 	async function saveEdit(e: SubmitEvent) {
 		e.preventDefault();
 		if (!editing) return;
-		const body: Record<string, unknown> = { perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US', hidden_parts: editHidden };
+		const body: Record<string, unknown> = { perms: editPerms, max_rating: editRole === 'admin' ? '' : editMax, rating_country: 'US', hidden_parts: editHidden, personal_view: editPersonal };
 		if (isOwner) body.role = editRole;
 		const u = editing;
 		const row = limits[u.id];
@@ -605,6 +608,12 @@
 				{/each}
 			</fieldset>
 			{@render libraryAccess(editHidden, (next) => (editHidden = next), 'edit-access')}
+			{#if editRole === 'member'}
+				<fieldset class="field">
+					<legend class="label">{t('settings.users.personalView')}</legend>
+					<label class="checkline"><input type="checkbox" data-testid="edit-personal-view" bind:checked={editPersonal} /><span>{t('settings.users.personalViewText')}</span></label>
+				</fieldset>
+			{/if}
 			{#if !requestsOff && limits[editing.id] && !limits[editing.id].no_limit}
 				<fieldset class="field" aria-describedby="limits-hint">
 					<legend class="label">{t('settings.users.weeklyLimit')}</legend>

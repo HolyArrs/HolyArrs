@@ -20,6 +20,7 @@ export function readFilter(p: Pick<URLSearchParams, 'get'>): FilterState {
 		resolution: (k === 'movie' || k === 'show') && Number.isSafeInteger(resolution) && resolution > 0 ? resolution : 0,
 		subs: (k === 'movie' || k === 'show') && p.get('subs') === 'missing',
 		watched: k !== 'artist' && p.get('watched') === 'anyone',
+		mine: p.get('mine') === '1',
 		copies: k !== 'artist' && p.get('copies') === '1',
 		length: (k === null || k === 'all' || k === 'movie') && p.get('length') === 'off',
 		status: filters.some(([f]) => f === status) ? status : 'all',
@@ -72,6 +73,7 @@ export function libraryAddress(from: { href: string }, s: { kind: Kind; filter: 
 	set('resolution', filter.resolution ? String(filter.resolution) : null);
 	set('subs', filter.subs ? 'missing' : null);
 	set('watched', filter.watched ? 'anyone' : null);
+	set('mine', filter.mine ? '1' : null);
 	set('copies', filter.copies ? '1' : null);
 	set('length', filter.length ? 'off' : null);
 	set('q', q || null);

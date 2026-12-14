@@ -162,6 +162,15 @@ describe('filter counts', () => {
 		expect(Object.fromEntries(c.codecs)).toEqual({ h264: 1 });
 		expect(c.subs).toBe(1);
 	});
+	it('filters to My Stuff, and ignores the filter until the follows are known', () => {
+		const films = [movie(20, 'A'), movie(21, 'B')];
+		const known: FilterContext = { ...ctx, mine: (t) => t.id === 20 };
+		expect(films.filter((t) => passes(t, { ...noFilter, mine: true }, known)).map((t) => t.id)).toEqual([20]);
+		expect(filterCounts(films, noFilter, known).mine).toBe(1);
+		expect(films.filter((t) => passes(t, { ...noFilter, mine: true }, ctx)).length).toBe(2);
+		expect(activeCount({ ...noFilter, mine: true })).toBe(1);
+		expect(sameFilter({ ...noFilter, mine: true }, noFilter)).toBe(false);
+	});
 	it('filters titles anybody watched, and ignores the filter until that list is known', () => {
 		const films = [movie(20, 'Seen'), movie(21, 'Unseen')];
 		const any: FilterContext = { ...ctx, watchedAnyone: (t) => t.id === 20 };

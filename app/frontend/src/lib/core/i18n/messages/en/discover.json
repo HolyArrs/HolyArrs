@@ -697,6 +697,7 @@
 	"discover.calendar.physicalRelease": "Physical release",
 	"discover.calendar.movieDateText": "Movies without this date are left off.",
 	"discover.calendar.myFollows": "My follows",
+	"discover.calendar.personalText": "What you follow, and shows you watched in the past year",
 	"discover.calendar.myFollowsText": "What you follow, including everything you asked for.",
 	"discover.calendar.everyoneFollows": "Everyone's follows",
 	"discover.calendar.everyoneFollowsText": "What anyone on this server follows. Each row shows who.",

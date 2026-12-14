@@ -47,6 +47,8 @@ The calendar app must be able to reach your server. Google Calendar reads the li
 
 If you follow nothing yet, the calendar opens on **Whole Library**.
 
+When the owner or an admin turned on [Personal view](../users/roles.md#show-a-member-only-their-own-titles) for you, the choice is **My Stuff**: what you follow, and shows you watched in the past year. Your calendar link shows the same.
+
 ### Layout
 
 - **Cards** or **List** sets how each day is drawn. The pick is kept in the address, so a shared link opens the same way.

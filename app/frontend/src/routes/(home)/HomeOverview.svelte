@@ -52,13 +52,13 @@
 	// The Calendar tile shows what is next in this Library; an empty Library borrows New & Popular's next releases.
 	const calArt = $derived.by(() => {
 		const own = (home?.soon ?? []).map((c) => c.poster).filter((p): p is string => !!p);
-		return (own.length ? own : tileArt.soon).filter((p) => !badArt.has(p)).slice(0, 3);
+		return (own.length || home?.personal ? own : tileArt.soon).filter((p) => !badArt.has(p)).slice(0, 3);
 	});
-	// Coming this week: what lands in this Library from now to seven days on; with nothing of its own, New & Popular's releases this week, so the tile is never empty. Both lists already keep to a Kid's limit.
+	// Coming this week: what lands in this Library from now to seven days on; with nothing of its own, New & Popular's releases this week (never with the personal view on), so the tile is never empty. Both lists already keep to a Kid's limit.
 	const week = $derived.by(() => {
 		const until = now.getTime() + 7 * 86400000;
 		const own = (home?.soon ?? []).filter((c) => c.at && Date.parse(c.at) < until);
-		const mine = own.length > 0;
+		const mine = own.length > 0 || !!home?.personal;
 		const posters = mine ? own.map((c) => c.poster).filter((p): p is string => !!p) : tileArt.week.posters;
 		return { mine, count: mine ? own.length : tileArt.week.count, posters: posters.filter((p) => !badArt.has(p)).slice(0, 3) };
 	});
