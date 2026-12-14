@@ -3,7 +3,7 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import { SitesSection } from '#lib/sources/index.ts';
+	import { SitesSection } from '#lib/plugins/index.ts';
 	import AddOnsTabs from '../AddOnsTabs.svelte';
 	import '../../(frame)/settings-content.css';
 </script>

@@ -23,4 +23,5 @@ export { default as TileCard } from './TileCard.svelte';
 export { default as LargeCard } from './LargeCard.svelte';
 export { default as ListRow } from './ListRow.svelte';
 export { default as AddOnHub } from './AddOnHub.svelte';
+export { default as SitesSection } from './SitesSection.svelte';
 export type { HubItem } from './hub-items.ts';

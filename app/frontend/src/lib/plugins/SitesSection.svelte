@@ -1,7 +1,7 @@
 <script lang="ts">
 	// Every built-in site, the added ones marked: one press adds a site, and one that asks for an account opens the add form with it filled in.
 	import { onMount, tick } from 'svelte';
-	import { AddOnHub } from '../plugins/index.ts';
+	import AddOnHub from './AddOnHub.svelte';
 	import Icon from '../ui/Icon.svelte';
 	import LoadError from '../ui/LoadError.svelte';
 	import { SkSettings } from '../ui/sk/index.ts';
@@ -10,9 +10,7 @@
 	import { to } from '../core/paths.ts';
 	import { plainMessage } from '../core/settings.ts';
 	import { toasts } from '../core/toasts.svelte.ts';
-	import { addSite, siteFacts } from './add-site.ts';
-	import { allSites, siteFits, siteTaken, type SiteFilter } from './api.ts';
-	import type { SourceView } from './types.ts';
+	import { addSite, allSites, siteFacts, siteFits, siteTaken, type SiteFilter, type SourceView } from '../sources/index.ts';
 
 	// null until the Sources are read, so an added site never shows Add first.
 	let have = $state<SourceView[] | null>(null);

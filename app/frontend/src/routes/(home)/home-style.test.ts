@@ -6,9 +6,9 @@ import { compile } from 'svelte/compiler';
 const css = ['+page.svelte', 'HomeOverview.svelte']
 	.map((file) => compile(readFileSync(new URL(`./${file}`, import.meta.url), 'utf8'), { filename: file, css: 'external' }).css?.code.replace(/:where\(\.svelte-[\w-]+\)|\.svelte-[\w-]+/g, '') ?? '')
 	.join('\n');
-/** The rules inside one @media block (its braces matched). */
-function media(query: string): string {
-	const at = css.indexOf(`@media ${query}`);
+/** The rules inside one @media or @container block (its braces matched). */
+function block(rule: string): string {
+	const at = css.indexOf(rule);
 	if (at < 0) return '';
 	let depth = 0;
 	for (let i = css.indexOf('{', at); i < css.length; i++) {
@@ -18,15 +18,19 @@ function media(query: string): string {
 	return '';
 }
 
+const media = (query: string) => block(`@media ${query}`);
+
 describe('Home page styles', () => {
 	it('draws a system outline for focus in forced colors', () => {
 		expect(media('(forced-colors: active)')).toMatch(/:focus-visible\s*\{[^}]*outline:\s*2px solid Highlight !important/);
 	});
-	it('puts Search and Explore as round buttons beside the switch on phones, the note under them', () => {
-		const phone = media('(max-width: 767px)');
-		expect(phone).toMatch(/\.wide-only\s*\{[^}]*display:\s*none/);
-		expect(phone).toMatch(/\.phone-only\s*\{[^}]*display:\s*flex/);
-		expect(phone).toMatch(/\.note\s*\{[^}]*flex-basis:\s*100%/);
+	it('puts Search and Explore as round buttons beside the switch where the labelled ones would wrap, the note under them', () => {
+		// Home's own width decides, so a narrow window beside the sidebar gets them too.
+		const narrow = block('@container home (max-width: 760px)');
+		expect(narrow).toMatch(/\.wide-only\s*\{[^}]*display:\s*none/);
+		expect(narrow).toMatch(/\.phone-only\s*\{[^}]*display:\s*flex/);
+		expect(narrow).toMatch(/\.note\s*\{[^}]*flex-basis:\s*100%/);
+		expect(media('(max-width: 767px)')).toMatch(/\.note\s*\{[^}]*flex-basis:\s*100%/);
 	});
 	it('makes the Home | System switch a 44px tap on phones', () => {
 		expect(media('(max-width: 767px)')).toMatch(/.top-row .ui-seg button\s*\{[^}]*min-height:\s*44px/);
