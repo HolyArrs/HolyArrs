@@ -89,7 +89,8 @@ type client struct {
 	shared   bool
 }
 
-// Current returns a copy of one client's snapshot.
+// Current returns one client's snapshot. Items is read-only: a fresh snapshot
+// shares the stored map, which is replaced by each read and never edited.
 func (s *Store) Current(id int64) Snapshot {
 	if s == nil {
 		return Snapshot{}
@@ -101,13 +102,14 @@ func (s *Store) Current(id int64) Snapshot {
 		return Snapshot{}
 	}
 	fresh := s.fresh(c, s.now())
-	items := make(map[string]Job, len(c.items))
-	for k, v := range c.items {
-		if !fresh {
+	items := c.items
+	if !fresh {
+		items = make(map[string]Job, len(c.items))
+		for k, v := range c.items {
 			// These are last-known rows, so their speeds would be wrong.
 			v.Speed, v.UpSpeed, v.ETA = 0, 0, 0
+			items[k] = v
 		}
-		items[k] = v
 	}
 	return Snapshot{Gen: c.gen, Rev: c.rev, Items: items, Complete: c.complete, ReadAt: c.readAt, Fresh: fresh,
 		Stale: c.stale, Running: c.running, Fallback: c.fallback, Failed: c.failed, Shared: c.shared}
@@ -214,10 +216,7 @@ func (s *Store) View(id int64) SyncView {
 	v := SyncView{Scope: c.scope, Complete: c.complete, Fresh: fresh, ReadAt: c.readAt,
 		Degraded: !c.running || !fresh && (c.since.IsZero() || now.Sub(c.since) >= s.boundOf(c))}
 	if fresh {
-		v.Items = make(map[string]Job, len(c.items))
-		for k, j := range c.items {
-			v.Items[k] = j
-		}
+		v.Items = c.items // read-only, as in Current
 	}
 	return v
 }
