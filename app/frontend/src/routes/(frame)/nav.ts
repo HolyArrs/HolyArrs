@@ -1,6 +1,7 @@
 // The app's places, grouped the way the sidebar shows them. Pure, so the permission rules are testable without a browser.
 
 import type { IconName } from '#lib/ui/Icon.svelte';
+import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 export type Need = 'manage_library' | 'settings' | 'wishlist' | 'approve' | 'staff' | 'manage' | 'owner' | null;
@@ -22,7 +23,7 @@ export interface NavItem {
 
 export interface NavSection {
 	// The app's own sections, or a Settings section while the menu shows Settings.
-	id: 'top' | 'library' | 'yours' | 'activity' | 'system' | `settings-${string}`;
+	id: 'top' | 'library' | 'yours' | 'activity' | 'system' | `plugin-${string}` | `settings-${string}`;
 	label: string | null;
 	/** A Settings section's icon: shown on its accordion row. */
 	icon?: IconName;
@@ -45,7 +46,8 @@ export interface NavInput {
 	/** Something in Settings needs a fix (only known to people who change settings). */
 	settingsAttention?: boolean;
 	playbackEnabled?: boolean;
-	/** Pages running plugins add (owner only, like the Plugins page). */
+	/** Pages of running plugins; the ones the owner pinned get a row. */
+	pages?: PluginPageEntry[];
 }
 
 export interface Destination {
@@ -124,7 +126,36 @@ export function buildNav(input: NavInput): NavSection[] {
 				: []
 		}
 	];
-	return sections.map((s) => ({ ...s, items: s.items.filter(ok) })).filter((s) => s.items.length > 0);
+	return withPins(sections, ok, input.pages ?? []).filter((s) => s.items.length > 0);
+}
+
+/**
+ * Puts the pinned plugin pages among the app's own rows. A built-in section or
+ * row weighs its place in the list above (from 0) and goes first at the same
+ * weight. A page with no suggestion goes under "Plugin pages" at the end.
+ */
+function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginPageEntry[]): NavSection[] {
+	type Row = { item: NavItem; weight: number; rank: number };
+	// Weights count the whole list, so a row this person can't see moves nothing.
+	const out = own.map((s, i) => ({ section: s, weight: i, rank: 0, rows: s.items.map((item, w): Row => ({ item, weight: w, rank: 0 })).filter((r) => ok(r.item)) }));
+	const pinned = pages.filter((p) => p.pinned).sort((a, b) => a.plugin.localeCompare(b.plugin) || a.id.localeCompare(b.id));
+	for (const p of pinned) {
+		const want = p.sidebar;
+		let to = out.find((s) => s.section.id === (want?.heading && !own.some((o) => o.id === want.section) ? `plugin-${want.section}` : (want?.section ?? 'plugin-')));
+		if (!to) {
+			const id: NavSection['id'] = want?.heading ? `plugin-${want.section}` : 'plugin-';
+			const label = want?.heading || t('frame.layout.pluginPages');
+			// Without a weight a new heading goes after the app's own.
+			to = { section: { id, label, items: [] }, weight: 1001, rank: 1, rows: [] };
+			out.push(to);
+		}
+		// Plugins may share a section of their own: the lowest weight any of them gives counts.
+		if (to.rank) to.weight = Math.min(to.weight, want?.section_weight ?? 1001);
+		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
+		to.rows.push({ item: { href, label: p.title, icon: 'plug', need: null }, weight: want?.weight ?? 1001, rank: 1 });
+	}
+	const order = (a: { weight: number; rank: number }, b: { weight: number; rank: number }) => a.weight - b.weight || a.rank - b.rank;
+	return out.sort(order).map((s) => ({ ...s.section, items: s.rows.sort(order).map((r) => r.item) }));
 }
 
 /** Whether a nav item is the page at path (with its query). */

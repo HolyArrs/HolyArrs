@@ -429,6 +429,8 @@
 	"plugins.remoteFunnelAIOff": "AI connections are off, so AI apps can't connect yet.",
 	"plugins.remoteFunnelAIOn": "Turn on AI connections",
 	"plugins.pageWho": "Who can open {title}",
+	"plugins.pagePin": "In the sidebar",
+	"plugins.pagePinLabel": "Show {title} in the sidebar",
 	"plugins.pageForOwner": "Only me",
 	"plugins.pageForAdmins": "Admins",
 	"plugins.pageForEveryone": "Everyone signed in",

@@ -278,7 +278,15 @@ func (s *Store) Remove(id string, mode RemoveMode, stop ...func() error) error {
 		os.Rename(trash, dir)
 		return err
 	}
-	return os.RemoveAll(trash)
+	var pinErr error
+	if m, err := s.pins(); err != nil {
+		pinErr = err
+	} else if m[id] != nil {
+		delete(m, id)
+		pinErr = s.savePins(m)
+	}
+	// The plugin's files go even when its pins could not be forgotten.
+	return errors.Join(pinErr, os.RemoveAll(trash))
 }
 
 // ProgramPath is where an installed plugin's program lives.

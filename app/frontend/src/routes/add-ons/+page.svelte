@@ -17,7 +17,8 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
 	import '../(frame)/settings-content.css';
 	import { date } from '#lib/core/format.ts';
 	import { PluginInfo, PluginSettings, AddSheet, DevActions, NoLockCard, NoNetLockCard, ApproveAccess, wheelSideways, fitChips, tagRoom, arrowKeys, tint, RefreshButton } from '#lib/plugins/index.ts';
@@ -40,8 +41,8 @@
 
 	const owner = $derived(session.s.role === 'owner');
 	let ov = $state<PluginOverview | null>(null);
-	// Running plugins' own pages: each opens from its card, never from the sidebar (#1453).
-	let pages = $state<PluginPageEntry[]>([]);
+	// Running plugins' own pages: each opens from its card. The sidebar shares the list, so a pinned link follows Stop and Start at once.
+	const pages = $derived(pagesNow.list);
 	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
 	const pageHref = (pg: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
@@ -159,7 +160,7 @@
 	let linked = false;
 	async function load() {
 		try {
-			[ov, pages] = await Promise.all([api.get<PluginOverview>('/plugins'), pluginPages()]);
+			[ov] = await Promise.all([api.get<PluginOverview>('/plugins'), refreshPluginPages()]);
 			error = '';
 			// A link to /add-ons#<id> opens that plugin's dialog once.
 			if (!linked) {
@@ -226,6 +227,8 @@
 		document.querySelector<HTMLElement>(`[data-testid="plugin-row"][data-id="${CSS.escape(id)}"] .open`)?.focus();
 	}
 
+	// A plugin that just started adds its pages a moment later.
+	const pagesSoon = () => setTimeout(() => void refreshPluginPages(), 3000);
 	async function act(p: Plugin, run: () => Promise<unknown>, done: string, fail: string) {
 		if (busy) return;
 		busy = p.id;
@@ -239,6 +242,7 @@
 			await load();
 			busy = '';
 			removing = null;
+			pagesSoon();
 		}
 		// After a removal from the panel, focus goes back to the tile (or the list).
 		if (!panelOpen) {
@@ -272,6 +276,7 @@
 		} finally {
 			clearInterval(poll);
 			await load();
+			pagesSoon();
 			busy = installing = '';
 		}
 		if (ok) {

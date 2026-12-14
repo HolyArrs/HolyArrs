@@ -531,9 +531,10 @@ type Item struct {
 	TMDb int
 	IMDb string
 	// Languages are the audio languages the Source sends for the release
-	// (Torznab/Newznab "language"); when set they win over the languages
-	// read from the name, as in the old apps.
-	Languages []string
+	// (Torznab/Newznab "language"); see parseItem for when they count.
+	// AudioListed says they come from the file's own report.
+	Languages   []string
+	AudioListed bool
 }
 
 type rssXML struct {

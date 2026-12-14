@@ -1360,7 +1360,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 	});
 }
 
-// #1453: a running plugin's page opens from its card (the sidebar never lists plugin pages), and the
+// #1453: a running plugin's page opens from its card (the sidebar lists only pinned ones, #2147), and the
 // button follows install, stop and start without a reload.
 for (const [width, height] of [[1280, 800], [390, 844]]) {
 	test(`plugins: a running plugin's page opens from its card at ${width}`, async ({ browser }) => {
@@ -1396,7 +1396,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await expect(open).toHaveCount(0);
 		await row.getByTestId('plugin-card-start').click();
 		await expect(open).toBeVisible();
-		// The sidebar never gets the page.
+		// Not pinned: the sidebar doesn't get the page.
 		await expect(page.locator('a[href$="/add-ons/tailscale/status"]').and(page.locator('[aria-label="Sidebar"] a'))).toHaveCount(0);
 		await open.click();
 		await expect(page).toHaveURL(/\/add-ons\/tailscale\/status$/);
@@ -1451,4 +1451,123 @@ test('plugins: the link to the code is called Source', async ({ browser }) => {
 	const link = page.getByTestId('plugin-chips').locator('.repo a');
 	await expect(link).toBeVisible();
 	expect(await link.getAttribute('aria-label')).toBe('Source: HolyArrs/HolyArrs-Plugins');
+});
+
+// #2147: the owner's switch puts a plugin page in the menu at its suggested place, at once; Stop takes it
+// out with its heading and Start brings it back, all without a reload.
+for (const [width, height] of [[1280, 800], [390, 844]]) {
+	test(`plugins: a page pinned to the sidebar at ${width}`, async ({ browser }) => {
+		test.setTimeout(120_000);
+		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
+		await signIn(page, owner());
+		await withFake(page, []);
+		let running = true;
+		const pinned = new Set<string>();
+		page.on('request', (r) => {
+			const u = new URL(r.url()).pathname;
+			if (r.method() === 'POST' && u.endsWith('/mcp-server/stop')) running = false;
+			if (r.method() === 'POST' && u.endsWith('/mcp-server/start')) running = true;
+		});
+		const pages = [
+			{ plugin: 'mcp-server', id: 'live', title: 'Live Activity', sidebar: { section: 'activity', weight: 1 } },
+			{ plugin: 'mcp-server', id: 'guide', title: 'TV Guide', sidebar: { section: 'live-tv', heading: 'Live TV' } }
+		];
+		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? pages.map((p) => ({ ...p, pinned: pinned.has(p.id) })) : [] } }));
+		await page.route('**/api/v1/plugins/mcp-server/pages/*', (route) => {
+			const id = new URL(route.request().url()).pathname.split('/').at(-1)!;
+			if (route.request().postDataJSON().pinned) pinned.add(id);
+			else pinned.delete(id);
+			return route.fulfill({ status: 204 });
+		});
+		// The menu: the sidebar, or the phone's Manage sheet.
+		const phone = width < 768;
+		const menu = phone ? page.getByRole('navigation', { name: 'All places' }) : page.getByRole('complementary').getByRole('navigation');
+		const openMenu = async () => { if (phone) await page.getByRole('button', { name: /^Manage/ }).click(); };
+		const closeMenu = async () => { if (phone) await page.keyboard.press('Escape'); };
+		// Bring it up to date, so its card offers Stop and not Update.
+		await page.evaluate(() => fetch('/api/v1/plugins/mcp-server/install', { method: 'POST' }));
+		await page.goto('/add-ons#mcp-server');
+		await page.getByRole('tab', { name: /Can access/ }).click();
+		const switches = page.getByTestId('plugin-page-pin');
+		await expect(switches).toHaveCount(2);
+		for (const i of [0, 1]) await expect(switches.nth(i)).not.toBeChecked();
+		// A list read that was answered before the pin was saved, and lands after it, must not undo the switch.
+		let late = true;
+		await page.route('**/api/v1/plugin-pages', async (route) => {
+			if (!late) return route.fallback();
+			late = false;
+			await page.waitForTimeout(1200);
+			return route.fulfill({ json: { pages } });
+		});
+		await page.waitForTimeout(1600); // past the moment a finished read is shared, so this one really asks
+		const asking = page.waitForRequest('**/api/v1/plugin-pages');
+		await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+		await asking;
+		await switches.nth(0).press('Space');
+		await page.waitForTimeout(2000);
+		await expect(switches.nth(0)).toBeChecked();
+		await switches.nth(1).check();
+		// The switches line up and the dialog never scrolls sideways.
+		const [a, b] = await Promise.all([switches.nth(0).boundingBox(), switches.nth(1).boundingBox()]);
+		expect(Math.abs(a!.x - b!.x)).toBeLessThanOrEqual(1);
+		await noSidewaysScroll(page);
+		await page.screenshot({ path: test.info().outputPath(`pin-${width}.png`) });
+		await page.keyboard.press('Escape');
+		await openMenu();
+		const names = (await menu.getByRole('link').allInnerTexts()).map((x) => x.trim());
+		expect(names.indexOf('Live Activity')).toBe(names.indexOf('History') + 1);
+		await expect(menu.getByText('Live TV', { exact: true })).toBeVisible();
+		await closeMenu();
+		const row = page.locator('[data-testid="plugin-row"][data-id="mcp-server"]');
+		await row.getByTestId('plugin-card-stop').click();
+		await expect(row.getByTestId('plugin-card-start')).toBeVisible();
+		await openMenu();
+		await expect(menu.getByRole('link', { name: 'Live Activity' })).toHaveCount(0);
+		await expect(menu.getByText('Live TV', { exact: true })).toHaveCount(0);
+		await closeMenu();
+		await row.getByTestId('plugin-card-start').click();
+		await expect(row.getByTestId('plugin-card-stop')).toBeVisible();
+		await openMenu();
+		await menu.getByRole('link', { name: 'Live Activity' }).click();
+		await expect(page).toHaveURL(/\/add-ons\/mcp-server\/live$/);
+		await page.context().close();
+	});
+}
+
+// #2147: on a network let in without signing in, signing in as someone else never passes through signed out.
+// The menu must follow the person at once, not on the next minute's read.
+test('plugins: pinned pages follow the person signing in over a no-login visit', async ({ browser }) => {
+	test.setTimeout(90_000);
+	const own = await (await browser.newContext()).newPage();
+	await signIn(own, owner());
+	const { csrf } = (await (await own.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const headers = { 'X-CSRF-Token': csrf };
+	const inv = (await (await own.request.post('/api/v1/users/invites', { headers, data: { role: 'member' } })).json()) as { path: string };
+	const guest = await browser.newContext();
+	const joined = await guest.request.post(`/api/v1/auth/invites/${inv.path.split('/').filter(Boolean).pop()}`, { data: { ...owner(), name: 'visitor' } });
+	expect(joined.ok(), await joined.text()).toBe(true);
+	const visitor = (await (await guest.request.get('/api/v1/auth/me')).json()) as { id: number };
+	await guest.close();
+	const skip = await own.request.put('/api/v1/auth/settings', { headers, data: { skip_login_local_network: true, local_networks: ['127.0.0.1/32'], local_person: visitor.id } });
+	expect(skip.ok(), await skip.text()).toBe(true);
+	try {
+		const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+		let signedIn = false;
+		page.on('response', (r) => {
+			if (r.url().endsWith('/api/v1/auth/login') && r.ok()) signedIn = true;
+		});
+		await page.route('**/api/v1/plugin-pages', (route) =>
+			route.fulfill({ json: { pages: [{ plugin: 'p', id: 'x', title: signedIn ? 'Owner page' : 'Visitor page', pinned: true, sidebar: { section: 'activity' } }] } })
+		);
+		const menu = page.getByRole('complementary').getByRole('navigation');
+		await page.goto('/');
+		await expect(menu.getByRole('link', { name: 'Visitor page' })).toBeVisible();
+		await signIn(page, owner());
+		await expect(menu.getByRole('link', { name: 'Owner page' })).toBeVisible({ timeout: 15_000 });
+		await expect(menu.getByRole('link', { name: 'Visitor page' })).toHaveCount(0);
+		await page.context().close();
+	} finally {
+		await own.request.put('/api/v1/auth/settings', { headers, data: { skip_login_local_network: false } });
+		await own.context().close();
+	}
 });

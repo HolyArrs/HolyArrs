@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -25,6 +26,10 @@ const PageCSP = "sandbox allow-scripts allow-forms; default-src 'none'; script-s
 func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 	who, _ := webserver.From(r.Context())
 	ps := []PluginPage{}
+	var pins map[string][]string
+	if h.Pinned != nil {
+		pins = h.Pinned()
+	}
 	for _, p := range h.Reg.Pages() {
 		if !h.mayOpen(who, p.Plugin, p.ID) {
 			continue
@@ -32,6 +37,7 @@ func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 		if h.Name != nil {
 			p.PluginName = h.Name(p.Plugin)
 		}
+		p.Pinned = slices.Contains(pins[p.Plugin], p.ID)
 		if who.Role == webserver.RoleOwner && h.Access != nil {
 			p.For, p.Kids = h.Access(p.Plugin, p.ID)
 		}
