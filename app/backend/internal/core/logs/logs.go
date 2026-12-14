@@ -636,7 +636,11 @@ func isWord(c byte) bool {
 	return c >= 'a' && c <= 'z' || c >= 'A' && c <= 'Z' || c >= '0' && c <= '9' || c == '_' || c >= 0x80
 }
 
-func redactPatterns(s string) string {
+// RedactKeys is RedactPatterns without the long-token guess, for text that
+// holds release names: it keeps them readable.
+func RedactKeys(s string) string { return redactKeys(s) }
+
+func redactKeys(s string) string {
 	s = urlCreds.ReplaceAllString(s, "${1}"+Hidden+"@")
 	s = queryKey.ReplaceAllString(s, "${1}"+Hidden)
 	s = bearer.ReplaceAllString(s, "${1} "+Hidden)
@@ -652,7 +656,11 @@ func redactPatterns(s string) string {
 		}
 		return sm[1] + sm[2] + Hidden
 	})
-	s = hak.ReplaceAllString(s, "hak_"+Hidden)
+	return hak.ReplaceAllString(s, "hak_"+Hidden)
+}
+
+func redactPatterns(s string) string {
+	s = redactKeys(s)
 	var b strings.Builder
 	last := 0
 	for _, ix := range longTok.FindAllStringIndex(s, -1) {

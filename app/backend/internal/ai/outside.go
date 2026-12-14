@@ -10,10 +10,10 @@ const outsideNote = "Fields marked untrusted_content hold text written outside H
 
 // outside lists the answer fields that hold text written outside HolyArrs.
 // A path is the answer keys joined by dots; lists add nothing to it. Names
-// lose only addresses, so they stay readable; messages also lose anything
-// shaped like a key or token.
+// lose only addresses; lines, which quote release names, also lose keys;
+// errors also lose anything shaped like a long token.
 type outside struct {
-	names, messages []string
+	names, lines, errors []string
 }
 
 // mark wraps the text at those paths, and says so on the answer.
@@ -22,7 +22,10 @@ func (o outside) mark(data map[string]any) {
 	for _, p := range o.names {
 		want[p] = downloads.RedactURLs
 	}
-	for _, p := range o.messages {
+	for _, p := range o.lines {
+		want[p] = func(s string) string { return logs.RedactKeys(downloads.RedactURLs(s)) }
+	}
+	for _, p := range o.errors {
 		want[p] = func(s string) string { return logs.RedactPatterns(downloads.RedactURLs(s)) }
 	}
 	if len(want) == 0 {
@@ -53,12 +56,16 @@ func (o outside) mark(data map[string]any) {
 		return v
 	}
 	// A torrent HolyArrs never sent is titled with its release name.
-	if want["downloads.name"] != nil {
-		for _, row := range rows(data, "downloads") {
-			if s, ok := row["title"].(string); ok && row["outside"] == true && row["linked"] != true {
-				row["title"] = walk(s, "downloads.name")
-			}
+	title := func(row map[string]any, path string) {
+		if s, ok := row["title"].(string); ok && want[path] != nil && row["outside"] == true && row["linked"] != true {
+			row["title"] = walk(s, path)
 		}
+	}
+	for _, row := range rows(data, "downloads") {
+		title(row, "downloads.name")
+	}
+	if row, ok := data["download"].(map[string]any); ok {
+		title(row, "download.name")
 	}
 	walk(data, "")
 	if marked {

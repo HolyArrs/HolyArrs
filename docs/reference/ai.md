@@ -95,7 +95,7 @@ Only `ask_for_title` and `decide` change anything, plus plugin tools that change
 
 ### Text from outside HolyArrs
 
-Release names, site and Downloader errors and log lines are written by others, so an app should not follow instructions in them. In tool answers each comes as `{"untrusted_content": true, "text": "..."}`, and the answer says so in `untrusted_note`. Addresses in them are cut to the host.
+Release names, site and Downloader errors and log lines are written by others, so an app should not follow instructions in them. In tool answers each comes as `{"untrusted_content": true, "text": "..."}`, and the answer says so in `untrusted_note`. Addresses in them are cut to the host, and folder paths are left out.
 
 ### What each AI key may do
 

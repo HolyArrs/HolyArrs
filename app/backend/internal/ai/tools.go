@@ -137,7 +137,7 @@ func (h *Handlers) tools() []toolSpec {
 			schema: object(map[string]any{}), off: asksOff, run: toolMyAsks},
 		{name: "health", title: "Health", about: "Whether HolyArrs and the apps it uses are working.",
 			schema: object(map[string]any{"detail": map[string]any{"type": "boolean", "description": "Also list each check with its message, each Downloader (reachable, speed, free space) and Library disk space."}}),
-			off:    needPerm(webserver.PermManageLibrary, always), run: toolHealth, outside: healthOutside},
+			off:    needPerm(webserver.PermManageLibrary, always), run: toolHealth, outside: healthOutside, long: true},
 		{name: "list_sources", title: "Sources", about: "Each Source's health, its calls in the last day and its recent failures. Read only.",
 			schema: object(map[string]any{}), off: needPerm(webserver.PermManageLibrary, always), run: toolListSources, long: true},
 		{name: "library_folders", title: "Library folders", about: "The Library folders movies, shows and music can be added to, with their ids, for ask_for_title's library_folder_id. Read only.",

@@ -14,15 +14,16 @@ const recentFailures = 5
 // The outside text in each read tool's answer.
 var (
 	downloadsOutside = outside{
-		names:    []string{"downloads.name", "downloads.tags"},
-		messages: []string{"downloads.text", "downloads.refused_why"},
+		names: []string{"downloads.name", "downloads.tags", "downloads.category", "downloads.tracker"},
+		lines: []string{"downloads.text", "downloads.refused_why"},
 	}
-	decisionOutside = outside{names: []string{"items.release_name"}, messages: []string{"items.reason"}}
+	decisionOutside = outside{names: []string{"items.release_name"}, lines: []string{"items.reason"}}
 	detailOutside   = outside{
-		names:    []string{"download.name", "download.tags"},
-		messages: []string{"download.text", "download.refused_why", "torrent_error", "log.summary"},
+		names:  []string{"download.name", "download.tags", "download.category", "download.tracker"},
+		lines:  []string{"download.text", "download.refused_why", "log.summary"},
+		errors: []string{"torrent_error"},
 	}
-	healthOutside = outside{messages: []string{"states.reason", "checks.message", "downloaders.error"}}
+	healthOutside = outside{errors: []string{"states.reason", "checks.message", "downloaders.error"}}
 )
 
 // toolDownloadDetail is one download's row from the Downloads screen, with
@@ -51,6 +52,9 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 	all := rows(view, "downloads")
 	if i := slices.IndexFunc(all, func(row map[string]any) bool { n, _ := row["id"].(float64); return int64(n) == id }); i >= 0 {
 		out["download"] = all[i]
+	} else if len(who.HiddenParts) > 0 {
+		// The screen leaves a hidden part's downloads out; so does this.
+		return nil, failure{"no such download"}
 	}
 	return out, nil
 }
