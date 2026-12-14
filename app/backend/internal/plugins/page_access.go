@@ -2,6 +2,7 @@ package plugins
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"os"
@@ -59,13 +60,22 @@ func (s *Store) SetPageAccess(id, page string, a PageAccess) error {
 // it does not know, which would stop every plugin after a rollback.
 const pinsName = "sidebar.json"
 
-// pins reads the pinned pages; a missing or unreadable file pins nothing.
-func (s *Store) pins() map[string][]string {
+// pins reads the pinned pages; a missing or damaged file pins nothing. The map
+// is never nil. An error means the file is there but could not be read now, so
+// nothing may be written over it.
+func (s *Store) pins() (map[string][]string, error) {
 	m := map[string][]string{}
-	if data, err := os.ReadFile(filepath.Join(s.dir, pinsName)); err == nil && (json.Unmarshal(data, &m) != nil || m == nil) {
-		return map[string][]string{}
+	data, err := os.ReadFile(filepath.Join(s.dir, pinsName))
+	if err != nil {
+		if errors.Is(err, os.ErrNotExist) {
+			err = nil
+		}
+		return m, err
 	}
-	return m
+	if json.Unmarshal(data, &m) != nil || m == nil {
+		return map[string][]string{}, nil
+	}
+	return m, nil
 }
 
 // savePins writes the pinned pages; the caller holds s.mu.
@@ -87,7 +97,8 @@ func (e *Engine) PinnedPages() map[string][]string {
 	if e.init() != nil {
 		return nil
 	}
-	return e.store.pins()
+	m, _ := e.store.pins()
+	return m
 }
 
 // SetPagePinned puts page of id in the sidebar or takes it out. It never
@@ -102,7 +113,10 @@ func (s *Store) SetPagePinned(id, page string, pinned bool) error {
 	if _, ok := st.Plugins[id]; !ok {
 		return fmt.Errorf("%w: %s", ErrNotInstalled, id)
 	}
-	m := s.pins()
+	m, err := s.pins()
+	if err != nil {
+		return fmt.Errorf("reading the sidebar pages: %w", err)
+	}
 	m[id] = slices.DeleteFunc(m[id], func(v string) bool { return v == page })
 	if pinned {
 		m[id] = append(m[id], page)

@@ -140,6 +140,13 @@ describe('pinned plugin pages (#2147)', () => {
 		expect(ids()).toEqual(['top', 'library', 'yours', 'activity', 'system', 'plugin-tv']);
 		expect(ids(1)).toEqual(['top', 'library', 'plugin-tv', 'yours', 'activity', 'system']);
 	});
+	it('shares a section between two plugins at the lowest weight given', () => {
+		const pages = [{ ...page('a', { section: 'tv', heading: 'Live TV' }), plugin: 'a' }, { ...page('b', { section: 'tv', heading: 'TV', section_weight: 1 }), plugin: 'b' }];
+		const nav = buildNav({ ...owner, pages });
+		expect(nav.map((s) => s.id)).toEqual(['top', 'library', 'plugin-tv', 'yours', 'activity', 'system']);
+		expect(nav[2].label).toBe('Live TV');
+		expect(nav[2].items).toHaveLength(2);
+	});
 	it('puts a page with no suggestion under one plugin heading', () => {
 		expect(at({ ...owner, pages: [page('b'), page('a')] }, 'plugin-')).toEqual(['+a', '+b']);
 	});

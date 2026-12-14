@@ -33,6 +33,8 @@
 			p.kids = was.kids;
 			toasts.push(t('plugins.failed'), 'fail');
 		}
+		// Read again: an answer from before the change must not undo it on screen.
+		void refreshPluginPages();
 	}
 	async function pin(p: PluginPageEntry, on: boolean) {
 		p.pinned = on;
@@ -42,6 +44,8 @@
 			p.pinned = !on;
 			toasts.push(t('plugins.failed'), 'fail');
 		}
+		// Read again: an answer from before the change must not undo it on screen.
+		void refreshPluginPages();
 	}
 </script>
 
@@ -73,6 +77,5 @@
 		.pages { grid-template-columns: minmax(0, 1fr); gap: 16px; }
 		.row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
 		.t { flex-basis: 100%; }
-		select { flex: 0 1 130px; }
 	}
 </style>

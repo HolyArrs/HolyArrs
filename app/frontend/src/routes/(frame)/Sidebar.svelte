@@ -146,7 +146,7 @@
 	.pill.still { transition: opacity var(--dur-fast) var(--ease-out); }
 	.section + .section { margin-top: 14px; }
 	.sec { height: 26px; padding: 6px 12px 0; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); white-space: nowrap; overflow: hidden; position: relative; }
-	.sec .t { transition: opacity var(--dur-fast) var(--ease-out) var(--label-delay); }
+	.sec .t { display: block; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--dur-fast) var(--ease-out) var(--label-delay); }
 	.collapsed .sec .t { opacity: 0; }
 	.div { position: absolute; left: 14px; right: 14px; top: 13px; height: 1px; background: var(--line-strong); opacity: 0; transition: opacity var(--dur-fast) var(--ease-out); }
 	.collapsed .div { opacity: 1; }

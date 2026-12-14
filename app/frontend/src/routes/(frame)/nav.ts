@@ -146,9 +146,11 @@ function withPins(own: NavSection[], ok: (i: NavItem) => boolean, pages: PluginP
 			const id: NavSection['id'] = want?.heading ? `plugin-${want.section}` : 'plugin-';
 			const label = want?.heading || t('frame.layout.pluginPages');
 			// Without a weight a new heading goes after the app's own.
-			to = { section: { id, label, items: [] }, weight: want?.section_weight ?? 1001, rank: 1, rows: [] };
+			to = { section: { id, label, items: [] }, weight: 1001, rank: 1, rows: [] };
 			out.push(to);
 		}
+		// Plugins may share a section of their own: the lowest weight any of them gives counts.
+		if (to.rank) to.weight = Math.min(to.weight, want?.section_weight ?? 1001);
 		const href = `/add-ons/${encodeURIComponent(p.plugin)}/${encodeURIComponent(p.id)}`;
 		to.rows.push({ item: { href, label: p.title, icon: 'plug', need: null }, weight: want?.weight ?? 1001, rank: 1 });
 	}

@@ -235,6 +235,8 @@
 		document.querySelector<HTMLElement>(`[data-testid="plugin-row"][data-id="${CSS.escape(id)}"] .open`)?.focus();
 	}
 
+	// A plugin that just started adds its pages a moment later.
+	const pagesSoon = () => setTimeout(() => void refreshPluginPages(), 3000);
 	async function act(p: Plugin, run: () => Promise<unknown>, done: string, fail: string) {
 		if (busy) return;
 		busy = p.id;
@@ -248,8 +250,7 @@
 			await load();
 			busy = '';
 			removing = null;
-			// A plugin that just started adds its pages a moment later.
-			setTimeout(() => void refreshPluginPages(), 3000);
+			pagesSoon();
 		}
 		// After a removal from the panel, focus goes back to the tile (or the list).
 		if (!panelOpen) {
@@ -283,6 +284,7 @@
 		} finally {
 			clearInterval(poll);
 			await load();
+			pagesSoon();
 			busy = installing = '';
 		}
 		if (ok) {

@@ -1375,12 +1375,28 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		const menu = phone ? page.getByRole('navigation', { name: 'All places' }) : page.getByRole('complementary').getByRole('navigation');
 		const openMenu = async () => { if (phone) await page.getByRole('button', { name: /^Manage/ }).click(); };
 		const closeMenu = async () => { if (phone) await page.keyboard.press('Escape'); };
+		// Bring it up to date, so its card offers Stop and not Update.
+		await page.evaluate(() => fetch('/api/v1/plugins/mcp-server/install', { method: 'POST' }));
 		await page.goto('/add-ons#mcp-server');
 		await page.getByRole('tab', { name: /Can access/ }).click();
 		const switches = page.getByTestId('plugin-page-pin');
 		await expect(switches).toHaveCount(2);
 		for (const i of [0, 1]) await expect(switches.nth(i)).not.toBeChecked();
+		// A list read that was answered before the pin was saved, and lands after it, must not undo the switch.
+		let late = true;
+		await page.route('**/api/v1/plugin-pages', async (route) => {
+			if (!late) return route.fallback();
+			late = false;
+			await page.waitForTimeout(1200);
+			return route.fulfill({ json: { pages } });
+		});
+		await page.waitForTimeout(1600); // past the moment a finished read is shared, so this one really asks
+		const asking = page.waitForRequest('**/api/v1/plugin-pages');
+		await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+		await asking;
 		await switches.nth(0).press('Space');
+		await page.waitForTimeout(2000);
+		await expect(switches.nth(0)).toBeChecked();
 		await switches.nth(1).check();
 		// The switches line up and the dialog never scrolls sideways.
 		const [a, b] = await Promise.all([switches.nth(0).boundingBox(), switches.nth(1).boundingBox()]);

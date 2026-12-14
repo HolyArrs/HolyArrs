@@ -328,6 +328,7 @@ The owner can put a page in the sidebar with its **In the sidebar** switch, in t
 - `section` is one of HolyArrs' own (`top`, `library`, `yours`, `activity`, `system`) or a new one of yours. A new one needs a `heading` of at most 40 characters.
 - Lower weights come first, from 0 to 1000. HolyArrs' sections and links weigh their place in the sidebar, counted from 0: in the `activity` section, Downloads is 0 and History is 1. At the same weight HolyArrs' own comes first.
 - Without a `weight` the page goes last in its section; without a `section_weight` a new section goes last. Without `sidebar` the page goes under **Plugin pages**.
+- Plugins that name the same new section share it. The lowest `section_weight` counts, and the heading comes from the plugin whose id sorts first.
 - A pinned link shows only to people who may open the page, and only while the plugin runs with `pages.add`.
 - HolyArrs before 1.4.0 refuses a list with `sidebar` (400). If you support it, send the list again without it.
 

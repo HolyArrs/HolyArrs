@@ -32,7 +32,7 @@ func TestSetPagePinned(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if p, pins := st.Plugins["p"], s.pins()["p"]; !slices.Equal(pins, []string{"a"}) || len(p.Pages) != 0 {
+	if p, pins := st.Plugins["p"], mustPins(t, s)["p"]; !slices.Equal(pins, []string{"a"}) || len(p.Pages) != 0 {
 		t.Errorf("pinned %v, access %v", pins, p.Pages)
 	}
 	// An older HolyArrs refuses unknown fields, so pins stay out of the state file.
@@ -47,7 +47,42 @@ func TestSetPagePinned(t *testing.T) {
 		t.Fatal(err)
 	}
 	// Removing the plugin forgets its pins.
-	if err := s.Remove("p", RemoveDelete); err != nil || len(s.pins()) != 0 {
-		t.Errorf("after remove: %v %v", err, s.pins())
+	if err := s.Remove("p", RemoveDelete); err != nil || len(mustPins(t, s)) != 0 {
+		t.Errorf("after remove: %v %v", err, mustPins(t, s))
+	}
+}
+
+func mustPins(t *testing.T, s *Store) map[string][]string {
+	t.Helper()
+	m, err := s.pins()
+	if err != nil {
+		t.Fatal(err)
+	}
+	return m
+}
+
+// Pins that can't be read are not written over, and a plugin's files still go.
+func TestPinsUnreadable(t *testing.T) {
+	s := &Store{dir: t.TempDir()}
+	sum := strings.Repeat("a", 64)
+	p := &Installed{ID: "p", Version: "1.0.0", SHA256: sum, Dir: versionDir("1.0.0", sum)}
+	if err := s.save(&State{Plugins: map[string]*Installed{"p": p}}); err != nil {
+		t.Fatal(err)
+	}
+	// A folder in its place can be neither read nor replaced as a file.
+	if err := os.MkdirAll(filepath.Join(s.dir, pinsName, "x"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.MkdirAll(filepath.Join(s.dir, "p"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.SetPagePinned("p", "a", true); err == nil {
+		t.Error("pinned over a file that could not be read")
+	}
+	if err := s.Remove("p", RemoveDelete); err == nil {
+		t.Error("remove hid the error")
+	}
+	if left, _ := filepath.Glob(filepath.Join(s.dir, ".trash-*")); len(left) != 0 {
+		t.Errorf("left behind: %v", left)
 	}
 }

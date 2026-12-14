@@ -370,12 +370,11 @@
 	const hasFailAlert = $derived(bellUrgent(openFixes, toasts.past.some((p) => p.fresh && p.tone === 'fail')));
 	// Plugin pages: the pinned ones sit in the sidebar. Read at sign-in, when this window comes back and every
 	// minute, so a pin goes with a stopped plugin and comes back with it. The Add-ons page reads them after each change.
-	const signedIn = $derived(session.s.state === 'signed_in');
+	// Keyed on the person: signing in over a no-login network visit swaps people without a sign-out.
+	const pagesFor = $derived(session.s.state === 'signed_in' ? `${session.s.via}:${session.s.id}:${session.s.role}` : '');
 	$effect(() => {
-		if (!signedIn) {
-			forgetPluginPages();
-			return;
-		}
+		forgetPluginPages();
+		if (!pagesFor) return;
 		const read = () => void refreshPluginPages();
 		read();
 		const t = setInterval(read, 60_000);
