@@ -19,6 +19,7 @@
 	import ArtistUnmatched from './ArtistUnmatched.svelte';
 	import AlbumFolderLink from './AlbumFolderLink.svelte';
 	import { refreshArtist } from './refresh.ts';
+	import { readyWords } from './rules-words.ts';
 
 	// This sits on the artist page's dark panel in both themes, so status text uses the *-on-art colours.
 
@@ -99,7 +100,10 @@
 		const folder = String(ti.folder_path ?? '').split(/[\\/]/).filter(Boolean).pop();
 		if (folder) out.push({ k: 'folder', icon: 'folder', v: folder, title: ti.folder_path ?? '' });
 		if (ti.size_bytes) out.push({ k: 'size', icon: 'archive', v: bytes(ti.size_bytes) });
-		if (ti.pick_rules_name) out.push({ k: 'rules', icon: 'star', v: ti.pick_rules_name });
+		if (ti.pick_rules_name) {
+			const r = rules.find((x) => x.id === ti.pick_rules_id);
+			out.push({ k: 'rules', icon: 'star', v: r && readyWords(r)?.edited ? t('music.setEdited', { name: ti.pick_rules_name }) : ti.pick_rules_name });
+		}
 		out.push({ k: 'keep', icon: ti.keep_up_to_date ? 'check' : 'x', v: ti.keep_up_to_date ? t('music.keptUpToDate') : t('music.notKeptUpTo') });
 		out.push({ k: 'albums', icon: 'music', v: t('music.ofReleasesKept', { kept: kept.length, total: albums.length }) });
 		return out;
@@ -242,13 +246,11 @@
 	});
 	// The three ready-made music sets, low to high, with short names on the control.
 	const qOrder = ['Any music', 'Lossy 320 or V0', 'Lossless first'];
-	// Keyed by the ready-made sets' names as the server sends them; the values are the words shown.
-	const qShort = (): Record<string, string> => ({ 'Any music': t('music.any'), 'Lossy 320 or V0': t('music.lossy'), 'Lossless first': t('music.lossless') });
-	const qHints = (): Record<string, string> => ({ 'Any music': t('music.anyQualityUpTo'), 'Lossy 320 or V0': t('music.mp3320OrV0'), 'Lossless first': t('music.flacMp3320Until') });
 	const qPresets = $derived(rules.filter((r) => r.preset && qOrder.includes(r.name)).sort((a, b) => qOrder.indexOf(a.name) - qOrder.indexOf(b.name)));
 	const qOthers = $derived(rules.filter((r) => !qPresets.includes(r)));
 	const qCustom = $derived(qOthers.find((r) => r.id === title?.pick_rules_id));
-	const qHint = $derived(qHints()[title?.pick_rules_name ?? ''] ?? (qCustom ? t('music.yourSet') : ''));
+	const qCurrent = $derived(qPresets.find((r) => r.id === title?.pick_rules_id));
+	const qHint = $derived(qCurrent ? (readyWords(qCurrent)?.hint ?? '') : qCustom ? t('music.yourSet') : '');
 	const setRules = (id: number) => {
 		if (id === title?.pick_rules_id) return;
 		return run('rules', async () => {
@@ -383,7 +385,7 @@
 						<span><b>{t('music.quality')}</b>{#if qHint}<small>{qHint}</small>{/if}</span>
 						<div class="q-seg" role="radiogroup" aria-label={t('music.quality')}>
 							{#each qPresets as r (r.id)}
-								<button type="button" role="radio" aria-checked={r.id === ti.pick_rules_id} class:on={r.id === ti.pick_rules_id} title={r.name} disabled={busy === 'rules'} onclick={() => setRules(r.id)}>{qShort()[r.name] ?? r.name}</button>
+								<button type="button" role="radio" aria-checked={r.id === ti.pick_rules_id} class:on={r.id === ti.pick_rules_id} title={r.name} disabled={busy === 'rules'} onclick={() => setRules(r.id)}>{readyWords(r)?.short ?? r.name}</button>
 							{/each}
 							<div class="q-more" class:on={!!qCustom}>
 								<Menu label={qCustom ? t('music.qualityOtherSets', { name: qCustom.name }) : t('music.customQualitySets')} variant="button" width={230} items={qMenu}>{#snippet trigger()}<i>{qCustom?.name ?? t('music.custom')}</i><Icon name="chevronDown" size={13} />{/snippet}</Menu>

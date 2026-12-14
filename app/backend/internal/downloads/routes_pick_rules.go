@@ -260,6 +260,10 @@ type PickRulesView struct {
 	// InUse counts every use (Versions, Library folders, Outside lists, ask
 	// settings and Movies and TV defaults).
 	InUse int `json:"in_use"`
+	// Allowed lists the steps the set may pick, lowest first, and GoodEnoughAt
+	// is where it stops, so a chooser can word an edited ready-made set.
+	Allowed      []string `json:"allowed"`
+	GoodEnoughAt string   `json:"good_enough_at"`
 	library.PickRulesFolders
 }
 
@@ -285,7 +289,13 @@ func (h *Handlers) listPickRules(w http.ResponseWriter, r *http.Request) {
 		if k == nil {
 			k = []string{}
 		}
-		out = append(out, PickRulesView{ID: p.ID, Name: p.Name, Kinds: k, Preset: p.Preset, InUse: uses[p.ID].Total(), PickRulesFolders: folders[p.ID]})
+		allowed := []string{}
+		for _, st := range p.Body.Steps {
+			if st.Allowed {
+				allowed = append(allowed, st.Quality)
+			}
+		}
+		out = append(out, PickRulesView{ID: p.ID, Name: p.Name, Kinds: k, Preset: p.Preset, InUse: uses[p.ID].Total(), Allowed: allowed, GoodEnoughAt: p.Body.GoodEnoughAt, PickRulesFolders: folders[p.ID]})
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"pick_rules": out})
 }
