@@ -549,6 +549,7 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 	}
 	folders, err := openGrants(grantsFor(m, a), a, writers)
 	if err != nil {
+		slog.Warn("plugins: not started", "plugin", id, "err", err)
 		return StartAccess{}, err
 	}
 	acc.Folders = folders

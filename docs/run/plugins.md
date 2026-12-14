@@ -51,7 +51,7 @@ To install Tailscale, follow these steps and pick **Tailscale**, then finish its
 - System folders and HolyArrs's own config folder can't be chosen.
 - An update that asks for more (a new website or folder, or writing where it could only read) is installed but stays stopped. Open the plugin, check the list, and select **Approve new access**.
 - If a chosen folder is removed or replaced, the plugin stops with "a folder this plugin uses moved or changed". Choose the folder again.
-- On Unraid, the mover can change how a user-share folder looks to HolyArrs. Mount the folder itself in your container settings (for example `/mnt/user/downloads/complete` to `/downloads`) and choose that path: it then stays chosen. A folder further down inside a mount, or below a folder that some plugin may write to, still needs choosing again after the mover runs.
+- On Unraid, the mover can make a user-share folder look like a new one. To keep it chosen, mount the folder itself in your container settings (for example `/mnt/user/downloads/complete` to `/downloads`) and choose that path. For a folder further down inside a mount, or when a plugin may write to a folder above it or to another disk, open the plugin and select **Save** again.
 
 ### Your own server (Tailscale with Headscale, FlareSolverr, subtitle sites)
 

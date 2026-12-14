@@ -68,7 +68,11 @@ func TestOpenFolderNewInodeSameMount(t *testing.T) {
 		}
 	}
 	refused("a grant without a mount", dev, moved, "")
-	refused("another device", dev+1, moved, mount)
+	refused("another device without a mount", dev+1, ino, "")
+	if f, err = openFolder(dir, dev+1, ino, mount, nil); err != nil {
+		t.Fatalf("same mount, new device after a restart: %v", err)
+	}
+	f.Close()
 	for what, m := range map[string][4]string{
 		"another host folder":         {point, "fuse.shfs", "shfs", "/private"},
 		"a sibling host folder":       {point, "fuse.shfs", "shfs", root + "2"},
@@ -100,6 +104,7 @@ func TestWritableAbove(t *testing.T) {
 	table := "1 0 0:1 / / rw - overlay overlay rw\n" +
 		"7 1 0:59 /data/downloads /downloads rw - fuse.shfs shfs rw\n" +
 		"11 1 8:2 /data /mnt/disk1data rw - xfs /dev/md1 rw\n" +
+		"12 1 0:70 /inner /set rw - zfs cache/data rw\n" +
 		"8 1 0:59 /data /data rw - fuse.shfs shfs rw\n" +
 		"9 1 0:59 /media /media rw - fuse.shfs shfs rw\n" +
 		"10 1 8:1 / /disk rw - xfs /dev/sda1 rw\n"
@@ -113,10 +118,11 @@ func TestWritableAbove(t *testing.T) {
 		"/downloads/inner":  false,
 		"/data/downloads2":  false,
 		"/mnt/disk1data":    true, // the same folder on a disk under the pool
+		"/set":              true, // a dataset of its own, whose paths start lower
 		"/data/other":       false,
 		"/media":            false,
-		"/disk":             true, // a whole disk may lie under the pool
-		"/config/elsewhere": false,
+		"/disk":             true, // another filesystem may lie under the pool
+		"/config/elsewhere": true,
 	} {
 		if got := writableAbove(mount, []string{w}); got != want {
 			t.Errorf("write access to %s: %v, want %v", w, got, want)

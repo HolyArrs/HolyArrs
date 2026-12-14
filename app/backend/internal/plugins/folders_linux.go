@@ -5,6 +5,7 @@ package plugins
 import (
 	"errors"
 	"fmt"
+	"log/slog"
 	"os"
 	"path/filepath"
 	"strings"
@@ -24,9 +25,9 @@ func folderID(path string) (dev, ino uint64, err error) {
 // openFolder opens an approved folder without following any link on the
 // way (openat2 RESOLVE_NO_SYMLINKS; older kernels check the path resolves
 // to itself) and checks it is still the same folder: the same device and
-// inode, or, when only the inode changed, the very same mount (see
-// mountOf; Unraid's mover does this to a user share). writers are the
-// folders any plugin may write to.
+// inode, or the very same mount (see mountOf; Unraid's mover changes the
+// inode of a user share's folder, a server restart its device). writers are
+// the folders any plugin may write to.
 func openFolder(path string, dev, ino uint64, mount string, writers []string) (*os.File, error) {
 	how := unix.OpenHow{Flags: unix.O_PATH | unix.O_DIRECTORY | unix.O_CLOEXEC, Resolve: unix.RESOLVE_NO_SYMLINKS | unix.RESOLVE_NO_MAGICLINKS}
 	fd, err := unix.Openat2(unix.AT_FDCWD, path, &how)
@@ -49,10 +50,14 @@ func openFolder(path string, dev, ino uint64, mount string, writers []string) (*
 		return nil, err
 	}
 	f := os.NewFile(uintptr(fd), path)
-	if uint64(st.Dev) != dev || (st.Ino != ino && (mount == "" || mountOf(f, path) != mount || writableAbove(mount, writers))) {
+	if uint64(st.Dev) == dev && st.Ino == ino {
+		return f, nil
+	}
+	if mount == "" || mountOf(f, path) != mount || writableAbove(mount, writers) {
 		f.Close()
 		return nil, fmt.Errorf("%s is another folder now", path)
 	}
+	slog.Info("plugins: folder has a new inode or device on the same mount, kept", "path", path, "mount", mount)
 	return f, nil
 }
 
@@ -97,12 +102,12 @@ func mountOf(f *os.File, path string) string {
 	return ""
 }
 
-// writableAbove reports whether one of the folders writers holds a folder
-// above the mounted one. The filesystem is not compared: a disk under the
-// pool (Unraid /mnt/disk1) holds the same folders. Whoever writes there could
-// rename another folder into its place before the container is made again,
-// so the mount no longer says which folder it is. An unreadable mount table
-// counts as true.
+// writableAbove reports whether one of the folders writers could hold a
+// folder above the mounted one. Whoever writes there could rename another
+// folder into its place before the container is made again, so the mount no
+// longer says which folder it is. Only a writer on the same filesystem can be
+// told apart; one anywhere else may sit on a disk under the pool (Unraid
+// /mnt/disk1) and counts, as does an unreadable mount table.
 func writableAbove(mount string, writers []string) bool {
 	m := strings.Fields(mount)
 	table, err := os.ReadFile(procRoot + "/mountinfo")
@@ -110,7 +115,7 @@ func writableAbove(mount string, writers []string) bool {
 		return true
 	}
 	for _, w := range writers {
-		var point, root string
+		var point, root, fs string
 		for _, line := range strings.Split(string(table), "\n") {
 			left, right, ok := strings.Cut(line, " - ")
 			a, b := strings.Fields(left), strings.Fields(right)
@@ -120,11 +125,11 @@ func writableAbove(mount string, writers []string) bool {
 			// The deepest mount holding w; a later one covers an earlier one.
 			p := unescapeMount(a[4])
 			if (w == p || strings.HasPrefix(w, strings.TrimSuffix(p, "/")+"/")) && len(p) >= len(point) {
-				point, root = p, unescapeMount(a[3])
+				point, root, fs = p, unescapeMount(a[3]), b[0]+" "+b[1]
 			}
 		}
 		at := filepath.Join(root, strings.TrimPrefix(w, point))
-		if strings.HasPrefix(unescapeMount(m[2]), strings.TrimSuffix(at, "/")+"/") {
+		if fs != m[0]+" "+m[1] || strings.HasPrefix(unescapeMount(m[2]), strings.TrimSuffix(at, "/")+"/") {
 			return true
 		}
 	}
