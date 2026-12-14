@@ -20,8 +20,9 @@
 	function key(e: KeyboardEvent & { currentTarget: HTMLElement }) {
 		const ahead = getComputedStyle(e.currentTarget).direction === 'rtl' ? 'ArrowLeft' : 'ArrowRight';
 		const last = chart.bars.length - 1;
+		const step = e.key === ahead || e.key === 'ArrowUp' ? 1 : e.key.startsWith('Arrow') ? -1 : 0;
 		const next = e.key === 'Home' ? 0 : e.key === 'End' ? last
-			: ['ArrowLeft', 'ArrowRight'].includes(e.key) ? Math.min(last, Math.max(0, at + (e.key === ahead ? 1 : -1))) : -1;
+			: step ? Math.min(last, Math.max(0, at + step)) : -1;
 		if (next < 0) return;
 		e.preventDefault();
 		picked = chart.bars[next].day;

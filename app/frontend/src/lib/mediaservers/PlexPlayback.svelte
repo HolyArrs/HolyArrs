@@ -113,22 +113,19 @@
 	// Empty for dates picked by hand.
 	let range = $state('all');
 
-	function setDates() {
-		fields.from = range === 'all' ? '' : startOf(Number(range));
-		fields.through = range === 'all' ? '' : startOf(1);
-		filters = { ...fields };
-	}
+	const datesOf = (value: string) => ({ from: value === 'all' ? '' : startOf(Number(value)), through: value === 'all' ? '' : startOf(1) });
 
 	function setRange(value: string) {
 		range = value;
-		setDates();
+		Object.assign(fields, datesOf(value));
+		filters = { ...fields };
 		offset = 0;
 		void refresh();
 	}
 
 	function filterRank(key: 'title' | 'account', value: string) {
 		fields[key] = value;
-		filters = { ...fields };
+		filters = { ...filters, [key]: value };
 		offset = 0;
 		void refresh();
 	}
@@ -171,7 +168,12 @@
 			// A slow answer is waited for, not asked for again.
 			if (view && !view.enabled || askedAt && performance.now() - askedAt < pollInterval * 6) return;
 			// "7 days" moves on at midnight on a page left open.
-			if (Number(range) && filters.through !== startOf(1)) setDates();
+			if (Number(range) && filters.through !== startOf(1)) {
+				const dates = datesOf(range);
+				// Dates being typed stay.
+				if (fields.from === filters.from && fields.through === filters.through) Object.assign(fields, dates);
+				filters = { ...filters, ...dates };
+			}
 			void refresh();
 		}, pollInterval);
 		// A single clock for all cards. Sampling performance.now also keeps

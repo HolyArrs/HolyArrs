@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/xml"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/url"
 	"strconv"
@@ -167,7 +168,14 @@ func (l *Linker) PollPlayback(ctx context.Context) error {
 	errs := make([]error, len(servers))
 	var wg sync.WaitGroup
 	for i, server := range servers {
-		wg.Go(func() { errs[i] = l.pollPlaybackSource(ctx, server) })
+		wg.Go(func() {
+			defer func() {
+				if p := recover(); p != nil {
+					errs[i] = fmt.Errorf("playback check panicked (%T)", p) // the type only: the text may hold a secret
+				}
+			}()
+			errs[i] = l.pollPlaybackSource(ctx, server)
+		})
 	}
 	wg.Wait()
 	return errors.Join(errs...)

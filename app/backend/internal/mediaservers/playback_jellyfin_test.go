@@ -333,3 +333,29 @@ func TestPlaybackPollsServersTogether(t *testing.T) {
 		t.Fatalf("a server waited for another: %v", all.Unavailable)
 	}
 }
+
+// A slow server can name a title's ids only after its play has started.
+func TestPlaybackLinksATitleWhoseIDsComeLate(t *testing.T) {
+	w := newWorld(t)
+	movie, _ := watchTitles(t, w)
+	ctx, on := t.Context(), true
+	m, err := Add(ctx, w.s, w.v, Input{Name: "Jellyfin", Kind: "jellyfin", URL: "http://localhost:1", Token: tok, MonitorPlayback: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := playbackStateFor(ctx, w.s.Read(), m.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	at, key := time.Date(2026, 12, 1, 20, 0, 0, 0, time.UTC), playbackKey{Session: "s", Account: "1", Item: "m"}
+	for n, guids := range [][]string{nil, {"tmdb://603"}, nil} {
+		samples := map[playbackKey]playbackSample{key: {key: key, title: "The Matrix", state: "playing", kind: "movie", guids: guids, method: "direct_play"}}
+		if ok, err := savePlaybackSnapshot(ctx, w.s, m.ID, state.generation, samples, at.Add(time.Duration(n)*5*time.Second), true); err != nil || !ok {
+			t.Fatalf("snapshot: %t %v", ok, err)
+		}
+		active := readPlaybackForTest(t, w, m, playbackFilter{}, at).Active
+		if len(active) != 1 || (n > 0) != (active[0].TitleID != nil && *active[0].TitleID == movie) {
+			t.Fatalf("pass %d: %+v", n, active)
+		}
+	}
+}

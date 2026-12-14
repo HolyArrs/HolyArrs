@@ -124,6 +124,7 @@ func savePlaybackSnapshot(ctx context.Context, store *database.Store, id, genera
 			return err
 		}
 		atText := database.FormatTime(at)
+		var keys map[string]int64
 		for _, entry := range open {
 			key := playbackKey{Session: entry.Session, Account: entry.Account, Item: entry.Item}
 			sample, found := samples[key]
@@ -151,6 +152,17 @@ func savePlaybackSnapshot(ctx context.Context, store *database.Store, id, genera
 				}
 			}
 			bound := entry
+			// The ids can come a little later than the play when the server is slow.
+			if bound.TitleID == nil && len(sample.guids) > 0 && at.Sub(entry.StartedAt) < time.Minute {
+				if keys == nil {
+					if keys, err = mediafiles.TitlesBySourceID(ctx, tx); err != nil {
+						return err
+					}
+				}
+				if bound.TitleID = playbackTitle(sample, keys); bound.TitleID != nil {
+					bound.SourcePart = "" // finds the file again, now within the title
+				}
+			}
 			if sample.file != "" && sample.file != entry.SourcePart {
 				bound.SourcePart, bound.FileID, bound.VersionID = sample.file, nil, nil
 				if err := bindPlaybackFile(ctx, tx, server, &bound); err != nil {
@@ -171,9 +183,10 @@ func savePlaybackSnapshot(ctx context.Context, store *database.Store, id, genera
 			delete(samples, key)
 		}
 		if len(samples) > 0 {
-			keys, err := mediafiles.TitlesBySourceID(ctx, tx)
-			if err != nil {
-				return err
+			if keys == nil {
+				if keys, err = mediafiles.TitlesBySourceID(ctx, tx); err != nil {
+					return err
+				}
 			}
 			for key, sample := range samples {
 				// The same person picking the same item up again soon, from where
@@ -330,7 +343,7 @@ const playbackShow = "CASE WHEN instr(title, ' · ') > 0 THEN substr(title, 1, i
 func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filter playbackFilter, now time.Time) (playbackPage, error) {
 	out := playbackPage{Name: m.Name, Enabled: m.MonitorPlayback}
 	scope, scopeArgs, person := "media_server_id = ?", []any{m.ID}, "account_key"
-	untitled := "item_key"
+	untitled := "'/' || item_key"
 	watched := []int64{m.ID}
 	names := map[int64]string{}
 	if m.ID == 0 {
