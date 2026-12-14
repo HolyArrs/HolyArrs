@@ -744,7 +744,7 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 				file := &mediafiles.File{SlotIDs: []int64{f.slot}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(),
 					Quality: mediafiles.Quality{Source: strings.TrimPrefix(ext, ".")}, Languages: []string{}, MediaInfo: map[string]any{},
 					ReleaseName: &release, Origin: "adopted", PlacedBy: "none", Role: "main", State: "present"}
-				fileID, err := database.Insert(tx, "files", file, by)
+				fileID, err := mediafiles.InsertFoundTx(ctx, tx, lf.ID, file, by)
 				if err != nil {
 					return err
 				}
@@ -790,7 +790,7 @@ func (s *Service) recordFoundTracks(ctx context.Context, lf mediafiles.LibraryFo
 		release := strings.TrimSuffix(path.Base(f.Path), path.Ext(f.Path))
 		file := &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(), Languages: []string{},
 			MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
-		if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "files", file, by); return err }); err != nil {
+		if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := mediafiles.InsertFoundTx(ctx, tx, lf.ID, file, by); return err }); err != nil {
 			return n, err
 		}
 		n++

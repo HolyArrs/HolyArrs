@@ -2,6 +2,7 @@ package library
 
 import (
 	"context"
+	"path/filepath"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -100,5 +101,47 @@ func TestAddedArtistLeavesFilesOfArtistStillInLibrary(t *testing.T) {
 	var n int
 	if err := s.Read().QueryRow("SELECT count(*) FROM files WHERE version_id IN (SELECT id FROM versions WHERE title_id = ?)", id).Scan(&n); err != nil || n != 0 {
 		t.Fatalf("took %d files %v", n, err)
+	}
+}
+
+// A removed artist imported again from another folder does not come back
+// holding the files another artist took meanwhile: each file has one owner.
+func TestRemovedArtistComesBackWithoutTakenFiles(t *testing.T) {
+	svc, s, fm, lf := musicService(t)
+	ctx := context.Background()
+	labMusicFolder(t, lf.Path)
+	writeFile(t, filepath.Join(lf.Path, "Lab Band (Mali)", "Old Days (2010)", "01 - Song 1.mp3"), "another")
+	const right = "90000000-0000-0000-0000-000000000001"
+	a := fm.artists[labArtist]
+	a.MBID = right
+	fm.artists[right] = a
+	adopt := func(folder, mbid string) int64 {
+		t.Helper()
+		res, err := svc.Adopt(ctx, lf.ID, []AdoptChoice{{Folder: folder, ID: "mbid:" + mbid}}, domain.System)
+		if err != nil || res[0].Error != "" {
+			t.Fatalf("%+v %v", res, err)
+		}
+		return res[0].TitleID
+	}
+	first := adopt("Lab Band", labArtist)
+	if _, err := svc.Remove(ctx, first, RemoveChoice{}, true, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	adopt("Lab Band", right)
+	if _, err := svc.Rescan(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if id := adopt("Lab Band (Mali)", labArtist); id != first {
+		t.Fatalf("came back as %d, was %d", id, first)
+	}
+	var shared, held int
+	if err := s.Read().QueryRow(`SELECT count(*) FROM (SELECT 1 FROM files WHERE state = 'present' GROUP BY relative_path HAVING count(*) > 1)`).Scan(&shared); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Read().QueryRow(`SELECT count(*) FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ? AND s.file_id IS NOT NULL`, first).Scan(&held); err != nil {
+		t.Fatal(err)
+	}
+	if shared != 0 || held != 1 {
+		t.Fatalf("%d files with two owners, %d tracks held, want 0 and 1", shared, held)
 	}
 }
