@@ -7,8 +7,8 @@ const css = ['+page.svelte', 'HomeOverview.svelte']
 	.map((file) => compile(readFileSync(new URL(`./${file}`, import.meta.url), 'utf8'), { filename: file, css: 'external' }).css?.code.replace(/:where\(\.svelte-[\w-]+\)|\.svelte-[\w-]+/g, '') ?? '')
 	.join('\n');
 /** The rules inside one @media or @container block (its braces matched). */
-function block(rule: string): string {
-	const at = css.indexOf(rule);
+function media(query: string, kind = '@media'): string {
+	const at = css.indexOf(`${kind} ${query}`);
 	if (at < 0) return '';
 	let depth = 0;
 	for (let i = css.indexOf('{', at); i < css.length; i++) {
@@ -18,15 +18,12 @@ function block(rule: string): string {
 	return '';
 }
 
-const media = (query: string) => block(`@media ${query}`);
-
 describe('Home page styles', () => {
 	it('draws a system outline for focus in forced colors', () => {
 		expect(media('(forced-colors: active)')).toMatch(/:focus-visible\s*\{[^}]*outline:\s*2px solid Highlight !important/);
 	});
-	it('puts Search and Explore as round buttons beside the switch where the labelled ones would wrap, the note under them', () => {
-		// Home's own width decides, so a narrow window beside the sidebar gets them too.
-		const narrow = block('@container home (max-width: 760px)');
+	it('puts Search and Explore as round buttons beside the switch in a narrow window, the note under them', () => {
+		const narrow = media('home (max-width: 760px)', '@container');
 		expect(narrow).toMatch(/\.wide-only\s*\{[^}]*display:\s*none/);
 		expect(narrow).toMatch(/\.phone-only\s*\{[^}]*display:\s*flex/);
 		expect(narrow).toMatch(/\.note\s*\{[^}]*flex-basis:\s*100%/);

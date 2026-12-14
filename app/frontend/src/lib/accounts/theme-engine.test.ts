@@ -84,6 +84,20 @@ describe('theme looks come from their JSON', () => {
 		expect(paint(byId('ocean')).vars.dark!['--particles-sprites']).toContain('/api/v1/public/theme-assets/ocean/');
 	});
 
+	it('sheets and glass panels take the theme surface; the HolyArrs palette keeps its own grey', () => {
+		for (const id of ['christmas', 'ocean']) {
+			const p = paint(byId(id));
+			for (const m of ['light', 'dark'] as const) {
+				expect(p.vars[m]!['--theme-sheet-a']).toBe('var(--surface-1)');
+				expect(p.vars[m]!['--theme-float']).toMatch(/^#|^rgb/);
+				expect(p.vars[m]!['--theme-glass-a']).toContain('72%');
+			}
+		}
+		const own = paint({ ...base(), id: 'mine' } as ThemeFile);
+		const def = paint(byId('holyarrs'));
+		for (const p of [own, def]) for (const m of ['light', 'dark'] as const) expect(Object.keys(p.vars[m]!).filter((k) => k.startsWith('--theme-'))).toEqual([]);
+	});
+
 	it('Matrix: tinted picks, accent tiles, shelf halo and fitted display words', () => {
 		const p = paint(byId('matrix'));
 		expect(p.flags).toMatchObject({ pickedStyle: 'tint', iconTiles: 'accent', shelfHalo: '', displayFit: '' });

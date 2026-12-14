@@ -107,3 +107,22 @@ function asked(): boolean {
 		return false;
 	}
 }
+
+// The languages a person used on this device, newest first, so removing the one in use goes back to the one before.
+const HISTORY = (user?: number) => `holyarrs.languageHistory.${user ?? 'guest'}`;
+export function languageHistory(user?: number): string[] {
+	try {
+		const v = JSON.parse(localStorage.getItem(HISTORY(user)) ?? '[]');
+		return Array.isArray(v) ? v.filter((c) => typeof c === 'string') : [];
+	} catch {
+		return [];
+	}
+}
+export function rememberLanguage(code: string, user?: number): void {
+	if (!code || code === 'auto') return;
+	try {
+		localStorage.setItem(HISTORY(user), JSON.stringify([code, ...languageHistory(user).filter((c) => c !== code)].slice(0, 10)));
+	} catch {
+		// Without storage, removing the language in use falls back to English.
+	}
+}

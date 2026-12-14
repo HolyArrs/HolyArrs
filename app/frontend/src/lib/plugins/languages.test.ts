@@ -38,3 +38,15 @@ describe('language search and focus', () => {
 		expect(seen[0]).toContain('button');
 	});
 });
+
+import { languageAfterRemove } from './languages.ts';
+describe('removing the language in use', () => {
+	it('goes back to the newest earlier language still installed', () => {
+		expect(languageAfterRemove(['fr', 'de', 'es'], 'fr', ['en', 'de', 'es'])).toBe('de');
+		expect(languageAfterRemove(['fr', 'ja', 'es'], 'fr', ['en', 'es'])).toBe('es');
+	});
+	it('falls back to English when no earlier one is left', () => {
+		expect(languageAfterRemove(['fr'], 'fr', ['en'])).toBe('en');
+		expect(languageAfterRemove([], 'fr', ['en', 'de'])).toBe('en');
+	});
+});

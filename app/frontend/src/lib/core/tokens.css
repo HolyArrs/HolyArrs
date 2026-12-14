@@ -295,23 +295,34 @@
 :root[data-pattern] body::before { content: ''; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
 :root[data-pattern='grid'] body::before { background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 32px 32px; }
 :root[data-pattern='dots'] body::before { background-image: radial-gradient(var(--line-strong) 1px, transparent 1.5px); background-size: 20px 20px; }
+/* The blur of the shared frame layer behind the sidebar and the top bar (AppShell.svelte .ui-frame): the bars' own blur, painted once. */
+:root { --frame-filter: saturate(180%) blur(20px); }
+:root[data-glass]:not([data-look='minimal']) { --frame-filter: blur(40px) saturate(1.8); }
+:root[data-controls='classic'] { --frame-filter: none; }
+@media (prefers-reduced-transparency: reduce) { :root[data-glass]:not([data-look='minimal']) { --frame-filter: none; } }
 /* Glass: see-through bars, menus and sheets. Never in the minimal look or when the device asks for less transparency. */
-:root[data-glass]:not([data-look='minimal']) { --glass: 1; --sidebar-bg: color-mix(in srgb, var(--sidebar-solid) var(--glass-sidebar-mix, 62%), transparent); }
+/* !important: a theme paints --sidebar-bg inline on <html> (theme-apply.ts), which would otherwise hide the glass mix and leave the sidebar more solid than the top bar. */
+:root[data-glass]:not([data-look='minimal']) { --glass: 1; --sidebar-bg: color-mix(in srgb, var(--sidebar-solid) var(--glass-sidebar-mix, 62%), transparent) !important; }
 :root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-pop > .panel, .ui-sheet) {
   background-color: color-mix(in srgb, var(--surface-1) 62%, transparent) !important;
   -webkit-backdrop-filter: blur(30px) saturate(1.8); backdrop-filter: blur(30px) saturate(1.8);
   box-shadow: inset 0 0 0 0.5px rgb(255 255 255 / 14%);
 }
+/* The top bar and tab bar meet the sidebar: same blur, so the frame reads as one piece. */
+:root:root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar) { -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8); }
 /* Apple-style sidebar material: the same heavy blur and colour lift as the bars. */
 :root[data-glass]:not([data-look='minimal']) .ui-sidebar { -webkit-backdrop-filter: blur(40px) saturate(1.8); backdrop-filter: blur(40px) saturate(1.8); }
 /* Glass bars over a backdrop: a theme may make the top bar, tab bar and sidebar lighter still (surface.bar and surface.sidebar, theme-apply.ts). */
 @media not (prefers-reduced-transparency: reduce) {
-:root:root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar) { background-color: color-mix(in srgb, var(--surface-1) var(--glass-bar-mix, 62%), transparent) !important; }
+:root:root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar) { background-color: color-mix(in srgb, var(--sidebar-solid) var(--glass-bar-mix, var(--glass-sidebar-mix, 62%)), transparent) !important; }
 }
 @media (prefers-reduced-transparency: reduce) {
-  :root[data-glass]:not([data-look='minimal']) { --glass: 0; --sidebar-bg: var(--sidebar-solid); }
+  :root[data-glass]:not([data-look='minimal']) { --glass: 0; --sidebar-bg: var(--sidebar-solid) !important; }
   :root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar, .ui-pop > .panel, .ui-sheet) { background-color: var(--surface-1) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  :root[data-glass]:not([data-look='minimal']) :is(.ui-topbar, .ui-tabbar) { background-color: var(--sidebar-solid) !important; }
 }
+/* Over a page hero the top bar is clear, as without glass: the shared frame blur steps off there (AppShell.svelte), so its tint does too. Floating bars keep their own glass. */
+:root:root:root.over-hero[data-glass]:not([data-look='minimal']):not([data-frosted][data-floating-bars]) .ui-topbar { background-color: transparent !important; }
 /* Particle themes (theme-apply.ts writes --surface-1 through --card-veil): cards let a little of the drawing through, so it shows
    behind the page and not only in the gutters. Solid again with Show particles off and under Reduce motion (device or app). */
 :root[data-particles]:not([data-particles-off], [data-particles-idle], [data-motion='reduce']) { --card-veil: 90%; }
@@ -579,6 +590,10 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
 /* No frosted glass or soft glow in the classic look: solid surfaces, and floating controls take the hard drop. */
 :root[data-controls='classic'] :is(.ui-sidebar, .glass.nav, .ui-search input, .dlfind, :is(div, span).cap:not(button *, a *), label.search, .sf-btn, header.dh, .st-plate, .ui-seg.md, .trigger.button, section.rail, .sx-face) { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 :root[data-controls='classic'] :is(.ui-sidebar, .glass.nav, .ui-search input, .dlfind, :is(div, span).cap:not(button *, a *), label.search, .sf-btn, header.dh, .st-plate) { background-color: var(--surface-1); }
+/* The top bar and tab bar take the same solid fill as the sidebar, so the frame has no seam. */
+:root:root[data-controls='classic'] :is(.ui-topbar, .ui-tabbar) { background-color: var(--surface-1) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+/* An album's cover colour turns --surface-1 on the bars into an 8% white veil (app.css): take the solid tint there. */
+:root:root[data-controls='classic'][data-tint='album'] :is(.ui-topbar, .ui-tabbar) { background-color: var(--sidebar-solid) !important; }
 :root[data-controls='classic'] a.more.info { border-radius: 0; }
 /* Dialog sweep: the alerts list heading kept the page's muted grey on the artist page's dark panel; Reset in Columns was the plain red on dark; the phone alerts card had a soft lift. */
 :root[data-controls='classic'] .panel > .ui-dotlist .head { color: inherit; }

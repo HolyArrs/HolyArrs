@@ -11,9 +11,9 @@
 	const toldErrors = new Set<string>();
 </script>
 
-<!-- Add-ons › Themes, built like Plugins: search, group chips, a filter menu (view, sort, show), the + window, and every theme as a row or card that opens its own window. -->
+<!-- Add-ons › Themes, built like Plugins: search, group chips, a filter menu (sort, show), the + window, and every theme as a row that opens its own window. -->
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { onMount, tick, untrack } from 'svelte';
 	import { copyText } from '#lib/ui/clipboard.ts';
 	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
@@ -23,14 +23,14 @@
 	import { date, bytes } from '#lib/core/format.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import Chip from '#lib/ui/Chip.svelte';
-	import ScrollRow from './ScrollRow.svelte';
+	import SegBar from './SegBar.svelte';
 	import TileCard from './TileCard.svelte';
 	import LargeCard from './LargeCard.svelte';
 	import ListRow from './ListRow.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
+	import './abox.css';
 	import Sheet from '#lib/ui/Sheet.svelte';
-	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import NoMatchRow from './NoMatchRow.svelte';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import { DlFind } from '#lib/downloads/index.ts';
@@ -182,7 +182,7 @@
 	});
 	const selected = $derived(theme.mine ? `mine-${theme.mine}` : theme.plugin ? `plugin-${theme.plugin}-${theme.id}` : packs.some((p) => p.id === theme.id) && !BUILT_IN.some((b) => b.id === theme.id) ? `pack-${theme.id}` : theme.id);
 	const inUse = (it: Item) => it.key === selected;
-	// Categories, search, sort, show and view, as Plugins has them.
+	// Categories, search, sort and show, as Plugins has them.
 	const tabs = $derived(CATS.filter((c) => items.some((i) => catsOf(i).includes(c.id))));
 	let tab = $state<'all' | Cat>('all');
 	let sortBy = $state<'name' | 'new'>('name');
@@ -199,7 +199,6 @@
 			.filter((i) => (tab === 'all' || catsOf(i).includes(tab)) && (showOnly === 'all' || (showOnly === 'installed' ? i.installed : i.update)) && (!q || i.name.toLowerCase().includes(q) || i.author.toLowerCase().includes(q)))
 			.sort((a, b) => (sortBy === 'new' ? (b.updated ?? '').localeCompare(a.updated ?? '') : 0) || a.name.localeCompare(b.name))
 	);
-	// A group chip filters the same two sections in place (no jump to one untitled list); only search and the Show menu flatten them.
 	const plain = $derived(showOnly === 'all' && !q);
 	const sections = $derived(
 		plain
@@ -259,7 +258,28 @@
 	// The person's changes to a theme (theme-overrides), and the file shown for it with them.
 	const ovKey = (it: Item) => (it.kind === 'mine' ? `mine:${it.mine}` : it.kind === 'plugin' ? `plugin:${it.plugin}:${it.id}` : it.id);
 	const customized = (it: Item) => !!overrides[ovKey(it)];
-	const shownFile = (it: Item) => overrides[ovKey(it)] ?? it.file ?? BUILT_IN.find((b) => b.id === it.id);
+	const shownFile = (it: Item) => overrides[ovKey(it)] ?? it.file ?? peeks[it.id] ?? BUILT_IN.find((b) => b.id === it.id);
+	// A pack not installed yet: its signed file is fetched for a look (GET /theme-packs/{id}/preview), never installed or put in use.
+	let peeks = $state<Record<string, TF>>({});
+	const peeking = new Set<string>();
+	async function peek(it: Item, again = false) {
+		if (it.kind !== 'pack' || it.installed || it.file || !canManage || (!again && (peeks[it.id] || peeking.has(it.id)))) return;
+		peeking.add(it.id);
+		try {
+			const p = await api.get<PackTheme>(`/theme-packs/${encodeURIComponent(it.id)}/preview`);
+			peeks = { ...peeks, [it.id]: p.theme };
+		} catch { /* the card keeps the plain look */ } finally {
+			peeking.delete(it.id);
+		}
+	}
+	// The cards of packs not installed get their look too, one at a time.
+	// Runs again when the list changes (Refresh, install, remove); peek skips the ones already fetched.
+	$effect(() => {
+		if (!loaded || !list || !canManage) return;
+		const todo = items.filter((i) => i.kind === 'pack' && !i.installed && !i.file);
+		// Untracked: a fetch that failed must not start the loop again by itself.
+		untrack(() => void (async () => { for (const i of todo) await peek(i); })());
+	});
 	function resetTheme(it: Item) {
 		clearOverride(ovKey(it));
 		if (inUse(it)) setThemePick({});
@@ -336,6 +356,8 @@
 	function show(it: Item) {
 		openKey = it.key;
 		modalOpen = true;
+		// Again on open, so the server still holds its pictures and video for the big preview.
+		void peek(it, true);
 	}
 	async function focusTile(key: string) {
 		await tick();
@@ -397,12 +419,16 @@
 {/snippet}
 
 {#snippet cardAct(it: Item)}
+	{@const more = it.installed && !it.needsApp && busy !== it.key}
+	<span class="abox" class:split={more}>
 	{#if busy === it.key}<span class="get step" role="status"><span class="spin" aria-hidden="true"></span>{t('accounts.theme.packInstall')}</span>
 	{:else if it.needsApp}<span class="xs muted need nchip">{t('accounts.theme.packNeedsApp', { version: it.needsApp })}</span>
 	{:else if !it.installed}<button type="button" class="get" aria-label={t('accounts.theme.packInstallName', { name: it.name })} disabled={!canManage || !!busy} onclick={() => install(it)} data-testid="theme-card-install"><Icon name="plus" size={14} />{t('accounts.theme.packInstall')}</button>
 	{:else if it.update}<button type="button" class="get" aria-label={t('accounts.theme.packUpdateName', { name: it.name })} disabled={!canManage || !!busy} onclick={() => install(it)} data-testid="theme-card-update"><Icon name="download" size={14} />{t('accounts.theme.packUpdate')}</button>
 	{:else if inUse(it)}<span class="get step" role="status" aria-label={`${it.name}: ${t('accounts.theme.inUse')}`} data-testid="theme-card-inuse"><Icon name="check" size={14} />{t('accounts.theme.inUse')}</span>
 	{:else}<button type="button" class="get" aria-label={t('accounts.theme.packUseName', { name: it.name })} disabled={!it.file} onclick={() => use(it)} data-testid="theme-card-use"><Icon name="check" size={14} />{t('accounts.theme.packUse')}</button>{/if}
+	{#if more}<span class="get x" data-testid="theme-customize"><Menu label={t('accounts.theme.hub.moreFor', { name: it.name })} variant="icon" icon="chevronDown" items={gearItems(it)} width={184} align="end" portal panelClass="tmenu" /></span>{/if}
+	</span>
 {/snippet}
 
 {#snippet cardTile(it: Item)}
@@ -414,7 +440,7 @@
 		<p class="one small" dir="auto">{about(it)}</p>
 		{@render by(it)}
 		{#if it.update}<span class="udot" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}
-		<div class="ft">{@render footChips(it)}<span class="st">{@render cardAct(it)}{@render tools(it)}</span></div>
+		<div class="ft">{@render footChips(it)}<span class="st">{@render cardAct(it)}</span></div>
 	</li>
 {/snippet}
 
@@ -427,7 +453,7 @@
 		{#snippet about()}{desc}{/snippet}
 		{#snippet by()}<Avatar name={who} src={devPicture(who)} bare={isProject(who)} size={16} /><span class="bn" dir="auto">{who}</span>{/snippet}
 		{#snippet chips()}{@render footChips(it)}{/snippet}
-		{#snippet actions()}{@render cardAct(it)}{@render tools(it)}{/snippet}
+		{#snippet actions()}{@render cardAct(it)}{/snippet}
 		{#snippet extra()}{#if it.update}<span class="udot" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
 	</LargeCard>
 {/snippet}
@@ -441,7 +467,7 @@
 		{#snippet about()}<span class="tdown" aria-hidden="true">{@render stTags(it, true)}</span><span class="otext">{desc}</span>{/snippet}
 		{#snippet by()}<Avatar name={who} src={devPicture(who)} bare={isProject(who)} size={16} /><span class="bn" dir="auto">{who}</span>{/snippet}
 		{#snippet chips()}<span class="chips" use:fitChips><span class="chip xs mono vchip">{it.version}</span>{@render dlChip(it)}</span>{/snippet}
-		{#snippet actions()}{@render cardAct(it)}{@render tools(it)}{/snippet}
+		{#snippet actions()}{@render cardAct(it)}{/snippet}
 		{#snippet extra()}{#if it.update}<span class="udot" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
 	</TileCard>
 {/snippet}
@@ -452,7 +478,7 @@
 		{@render thumb(it)}
 		<div class="bhead"><h2 class="pname" dir="auto">{it.name}</h2><div class="bmeta">{@render by(it)}{@render catChips(it)}</div></div>
 		<p class="full small" dir="auto">{about(it)}</p>
-		<div class="bfoot">{@render footChips(it)}<span class="st">{@render cardAct(it)}{@render tools(it)}</span></div>
+		<div class="bfoot">{@render footChips(it)}<span class="st">{@render cardAct(it)}</span></div>
 	</li>
 {/snippet}
 
@@ -464,19 +490,15 @@
 		{#snippet name()}{it.name}{@render stTags(it)}{/snippet}
 		{#snippet about()}{desc}{/snippet}
 		{#snippet by()}<Avatar name={who} src={devPicture(who)} bare={isProject(who)} size={16} /><span class="bn" dir="auto">{who}</span>{/snippet}
-		{#snippet ver()}<span class="mono">{it.version}</span>{#if it.row?.downloads != null}<span class="dls" data-testid="theme-downloads">{t(dlOf(it) === 1 ? 'plugins.download' : 'plugins.downloads', { n: shortCount(dlOf(it), appLocale()) })}</span>{/if}{#if it.update}<span class="udot inl" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
-		{#snippet actions()}{@render cardAct(it)}{@render tools(it)}{/snippet}
+		{#snippet ver()}<span class="mono" title={it.version}>{it.version}</span>{#if it.update}<span class="udot inl" role="img" aria-label={t('accounts.theme.packUpdate')}></span>{/if}{/snippet}
+		{#snippet dl()}{#if it.row?.downloads != null}<span data-testid="theme-downloads" title={t(dlOf(it) === 1 ? 'plugins.download' : 'plugins.downloads', { n: shortCount(dlOf(it), appLocale()) })}>{shortCount(dlOf(it), appLocale())}</span>{/if}{/snippet}
+		{#snippet actions()}{@render cardAct(it)}{/snippet}
 	</ListRow>
 {/snippet}
 
-{#snippet tools(it: Item)}
-	{#if it.installed && !it.needsApp}
-		<span class="tools" data-testid="theme-customize"><Menu label={t('accounts.theme.hub.moreFor', { name: it.name })} variant="icon" icon="more" items={gearItems(it)} width={184} align="end" portal panelClass="tmenu" /></span>
-	{/if}
-{/snippet}
 
 {#snippet acts(it: Item)}
-	<span class="st">{@render cardAct(it)}{@render tools(it)}</span>
+	<span class="st">{@render cardAct(it)}</span>
 {/snippet}
 
 <div class="settings-content hub" bind:clientWidth={pageWidth} data-testid="themes-hub">
@@ -484,19 +506,17 @@
 		<span class="pfind"><DlFind bind:term={pluginScope.term} shown={shown.length} total={items.length} searchKey="" placeholder={t('accounts.theme.hub.search')} testid="themes-find" /></span>
 		{#if vw < 768}{@render addBtn()}{@render pageTools()}{/if}
 	</div>
-	<ScrollRow class="tabs" label={t('accounts.theme.hub.cats')} testid="themes-tabs">
-		<Chip label={t('plugins.tabAll')} selected={tab === 'all'} onclick={() => (tab = 'all')} />
-		{#each tabs as c (c.id)}<Chip label={catLabel(c.id)} selected={tab === c.id} onclick={() => (tab = c.id)} />{/each}
-	</ScrollRow>
+	<SegBar label={t('accounts.theme.hub.cats')} testid="themes-tabs" bind:value={tab} options={[{ id: 'all', label: t('plugins.tabAll') }, ...tabs.map((c) => ({ id: c.id, label: catLabel(c.id) }))]} />
 	<div class="plist" role="region" aria-label={t('accounts.theme.hub.themes')}>
 		{#if !loaded && !shown.length}<p class="small muted">…</p>
-		{:else if shown.length === 0}
-			<EmptyState icon="search" title={t('accounts.theme.hub.noMatch')} text={q ? t('accounts.theme.hub.noMatchText', { q }) : t('accounts.theme.hub.emptyGroup')} action={{ label: t('plugins.resetFilters'), onclick: () => ((pluginScope.term = ''), (tab = 'all'), (showOnly = 'all')) }} />
+		{:else if shown.length === 0 && view !== 'list'}
+			<NoMatchRow q={pluginScope.term} onclear={() => ((pluginScope.term = ''), (tab = 'all'), (showOnly = 'all'))} />
 		{:else if view === 'list'}
 			<ul class="lrows v1" data-testid="themes-list" use:arrowKeys>
-				<li class="lhead xs muted" aria-hidden="true"><span></span><span>{t('plugins.sortName')}</span><span></span><span>{t('accounts.theme.hub.madeBy')}</span><span>{t('plugins.factVersion')}</span><span></span></li>
+				<li class="lhead xs muted" aria-hidden="true"><span></span><span>{t('plugins.sortName')}</span><span></span><span>{t('accounts.theme.hub.madeBy')}</span><span>{t('plugins.factVersion')}</span><span>{t('plugins.factDownloads')}</span><span></span></li>
 				{#each shown as it (it.key)}{@render row(it)}{/each}
 			</ul>
+			{#if !shown.length}<NoMatchRow q={pluginScope.term} onclear={() => ((pluginScope.term = ''), (tab = 'all'), (showOnly = 'all'))} />{/if}
 		{:else}
 			{#each sections as sec (sec.key)}
 				{#if sec.title}<h2 class="sech">{sec.title}</h2>{/if}
@@ -517,7 +537,7 @@
 	<span class="cap" data-testid="themes-refresh"><IconButton icon="refresh" label={t('accounts.theme.hub.refresh')} class="trefresh" disabled={refreshing} aria-busy={refreshing || undefined} onclick={refresh} /></span>
 	<span class="cap" data-testid="themes-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>
 	<span class="cap" data-testid="themes-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
-	{#if updates.length && canManage}<span class="cap" data-testid="themes-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!!busy} onclick={updateAll} />{:else}<Button icon="download" disabled={!!busy} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
+	{#if updates.length && canManage}<span class="cap bextra" data-testid="themes-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!!busy} onclick={updateAll} />{:else}<Button icon="download" disabled={!!busy} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
 {/snippet}
 
 <!-- The theme window: the live preview, who made it and how to reach them, the version and About, and the actions. -->
@@ -569,6 +589,8 @@
 	.ptools.phone .cap { height: 52px; padding: 3px; }
 	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
 	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
+	/* While typing, the tools step aside so the words have the whole row. */
+	.ptools.phone:has(:global(.dlfind:focus-within:not(.has))) .cap { display: none; }
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }
 	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
@@ -579,13 +601,22 @@
 	.ptools .cap :global(.ui-btn) { height: 44px; border-radius: var(--r-btn); }
 	:global(.ui-srow.tabs) { grid-column: 1 / -1; margin-block: calc(var(--s-1) * -1); }
 	.plist { grid-column: 1 / -1; outline: none; container-type: inline-size; }
+
 	.sech { margin: var(--s-4) 0 var(--s-1); font-size: 15px; font-weight: 600; letter-spacing: normal; }
 	.sech:first-child { margin-top: 0; }
-
+	.none { margin: 0 0 var(--s-4); }
 	.tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); }
 	.tiles.cards { padding: 12px 8px 16px; margin-inline: -8px; grid-template-columns: repeat(auto-fill, minmax(min(var(--cw), 100%), 1fr)); align-items: stretch; }
 	.tiles.cards.large { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
 	@container (max-width: 640px) { .tiles.cards.large { grid-template-columns: minmax(0, 1fr); } }
+	.tiles.cards:not(.large) { grid-auto-rows: 1fr; }
+	.lmedia { display: block; width: 100%; height: 100%; }
+	.lmedia :global(.tmini) { width: 100%; height: 100%; }
+	.tdown { display: none; }
+	:global(.card.tagdown) .tin { display: none; }
+	:global(.card.tagdown) .tdown { display: flex; height: 18px; align-items: center; }
+	:global(.card.tagdown) .tdown .tag:first-child { margin-left: 0; }
+	:global(.card.tagdown) .otext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
 	.tile { position: relative; min-width: 0; margin: 0; } /* A stray list gap pushed every card after the first down; all cards share one top. */
 	.card.big .bfoot, .card.c9 .ft { margin-top: auto; }
 	.open { position: absolute; inset: 0; z-index: 0; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; outline: none; }
@@ -596,7 +627,6 @@
 	.bn { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.cat { justify-self: start; display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
 	.tag { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; vertical-align: 2px; background: color-mix(in srgb, var(--accent) 16%, var(--surface-2)); color: var(--text); }
-	.dls { color: var(--text-muted); white-space: nowrap; }
 
 	.card { display: grid; align-items: center; align-content: start; gap: 4px var(--s-2); padding: var(--s-3); overflow: hidden; }
 	.card > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
@@ -607,12 +637,8 @@
 	/* The large tile: the name on its own line, then the author and the badges in one row that wraps, so nothing overlaps. */
 	.card.big .bhead .pname, .card.big .bhead .by, .card.big .bhead .cat { grid-area: auto; }
 	.bmeta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px var(--s-2); min-width: 0; }
-	.tools { display: inline-flex; align-items: center; gap: 8px; }
 	.st { display: inline-flex; align-items: center; gap: 8px; }
-	.tools :global(.ui-ibtn), .tools :global(.trigger) { width: 32px; height: 32px; border-radius: 50%; background: var(--surface-2); color: var(--text); }
-	.tools :global(.ui-ibtn:hover), .tools :global(.trigger:hover) { background: var(--surface-3, var(--line)); }
-	.tools :global(.ui-ibtn:focus-visible), .tools :global(.trigger:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
-	@media (max-width: 767px), (pointer: coarse) { .tools :global(.ui-ibtn), .tools :global(.trigger) { width: 44px; height: 44px; } .st .get { height: 44px; } }
+	@media (max-width: 767px), (pointer: coarse) { .st .abox { height: 44px; } }
 	.bi.cz { box-shadow: none; background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--text); }
 	.bi { display: inline-flex; align-items: center; height: 20px; padding: 0 8px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); font-size: 11px; font-weight: 600; line-height: 1; white-space: nowrap; }
 	.c9 { grid-template-columns: minmax(0, 1fr); grid-template-areas: 'th' 'ct' 'nm' 'ds' 'by' 'ft'; }
@@ -624,21 +650,14 @@
 	/* Cards view: the shared add-on card; the icon spot is a square crop of the live preview. */
 	.tpic { display: block; position: relative; overflow: hidden; background: var(--surface-2); }
 	.tpic :global(.tmini) { position: absolute; top: 0; left: 50%; width: calc(var(--pic) * 16 / 9); translate: -50% 0; }
-	.lmedia { display: block; width: 100%; height: 100%; }
-	.lmedia :global(.tmini) { width: 100%; height: 100%; }
 	.chips .dlc { flex: none; text-overflow: clip; }
 	.chips .dnum { display: inline-flex; align-items: center; gap: 3px; }
-	.tdown { display: none; }
-	:global(.card.tagdown) .tin { display: none; }
-	:global(.card.tagdown) .tdown { display: flex; height: 18px; align-items: center; }
-	:global(.card.tagdown) .tdown .tag:first-child { margin-left: 0; }
-	:global(.card.tagdown) .otext { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 1; line-clamp: 1; overflow: hidden; }
 	.card.c9 .ft { grid-area: ft; display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
 	.card.s3 { border-radius: calc(22px * var(--radius-scale, 1)); padding: 16px; background: var(--surface-1); box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line), inset 0 7px 0 -1px rgb(255 255 255 / 0.05), 0 0 0 1px var(--line), 0 14px 32px -20px rgb(0 0 0 / 0.45); }
 	.card.s4 { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 12%, var(--surface-1)) 0%, var(--surface-1) 45%); }
 	.card.s3 :global(.pic) { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.35); }
 	.card { transition: box-shadow 200ms ease, background-color 200ms ease; }
-	.card:is(:hover, :has(.open:focus-visible)) { z-index: 2; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--accent) 70%, transparent), 0 0 28px -4px color-mix(in srgb, var(--accent) 45%, transparent); }
+	.card:is(:hover, :has(.open:focus-visible)) { z-index: 2; background: var(--surface-2); }
 	.card:has(.open:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
 	.card > .udot { position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface-1); }
 	.udot.inl { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
@@ -657,7 +676,9 @@
 	.st .nchip { display: inline-block; height: 22px; line-height: 22px; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); }
 
 	.lrows { list-style: none; margin: 0; padding: 4px; display: grid; gap: 6px; }
-	.lhead { display: grid; gap: var(--s-3); padding: 0 14px; grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 1fr) 96px; }
+	.lhead { display: grid; gap: var(--s-3); padding: 0 14px; grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 64px 84px 136px; }
+	/* Every column but Name is centred over its values. */
+	.lhead > :nth-child(n + 3):not(:last-child) { text-align: center; }
 	@container (max-width: 560px) {
 		.lhead { display: none; }
 	}
@@ -698,23 +719,19 @@
 	:global(.ui-sheet.lg:has(.info.pv11)) { --w: 760px; }
 
 	/* Symmetry pass. Scale: 4 8 12 16 24 32. Radii: cards --r-modal, rows --r-card, thumbs = card radius − 16px padding, tags/pills --r-pill.
-	   Controls: 32 (tools, Use, close), 36 (editor footer), 44 (touch). Tags 20. Icons in 32px buttons 16. */
+	   Controls: 32 (Use, close), 36 (editor footer), 44 (touch). Tags 20. Icons in 32px buttons 16. */
 	.card.s3 { border-radius: var(--r-modal); }
 	.card.c9 .thumb { border-radius: max(4px, calc(var(--r-modal) - 16px)); }
 	.card.c9 .ft { margin-top: 4px; }
-	.tiles.cards:not(.large) { grid-auto-rows: 1fr; }
 	.cat, .bi, .bi.cz { height: 20px; padding: 0 8px; border-radius: var(--r-pill); background: transparent; box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); font-size: 11px; font-weight: 600; line-height: 20px; }
 	.chips .chip { height: 20px; line-height: 20px; }
-	.tools :global(svg), .get :global(svg) { width: 16px; height: 16px; }
+	.get :global(svg) { width: 16px; height: 16px; }
 	.lrows { gap: var(--s-2); }
-	.lhead { padding-inline: var(--s-4); column-gap: var(--s-3); }
-	@container (min-width: 561px) { .lhead { grid-template-columns: 96px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr) 168px; } }
 	.ct { height: auto; padding: 0; background: none; box-shadow: none; color: var(--accent-text); font-weight: 600; }
 	.ct:hover { text-decoration: underline; }
 	:global(.ui-sheet:has(.twin)) :global(.body) { padding: 20px 9px var(--s-6); scrollbar-gutter: stable both-edges; } /* 9px + the 15px gutter on each side = 24px, both sides alike */ /* the hidden title row adds 4px on top */
 	@media (max-width: 560px) { :global(.ui-sheet:has(.twin)) :global(.body) { padding: 12px var(--s-4) var(--s-4); } }
 	.mtag { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 2px; height: 20px; padding: 0 6px; margin-inline-start: auto; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--line-strong); color: var(--text-muted); }
-	.none { margin: 0 0 var(--s-4); }
 	/* The card's More menu: a compact, solid popover (portalled so the card's blur and clipping never touch it). */
-	.get, .tools { user-select: none; -webkit-user-select: none; }
+	.get { user-select: none; -webkit-user-select: none; }
 </style>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { bridgeCall, cardLink, openCall, playerCall, themedPage } from './plugin-cards.ts';
+import { bridgeCall, cardLink, openCall, pageLoadFailed, playerCall, themedPage } from './plugin-cards.ts';
 
 describe('plugin cards', () => {
 	it.each([
@@ -90,5 +90,23 @@ describe('themedPage', () => {
 		expect(themedPage('/api/v1/plugin-page-files/tok/index.html?v=2', 'light')).toBe('/api/v1/plugin-page-files/tok/index.html?v=2&theme=light');
 		expect(themedPage('/p/index.html#top', 'dark')).toBe('/p/index.html?theme=dark#top');
 		expect(themedPage('/p/index.html?v=2#a#b', 'light')).toBe('/p/index.html?v=2&theme=light#a#b');
+	});
+});
+
+describe('pageLoadFailed', () => {
+	it('tells a refused or failed frame from a loaded one', () => {
+		expect(pageLoadFailed([{ initiatorType: 'iframe', responseStatus: 200 }])).toBe(false);
+		// Chrome: a frame refused by its own headers, or a dropped connection.
+		expect(pageLoadFailed([{ initiatorType: 'iframe', responseStatus: 0 }])).toBe(true);
+		// Firefox reports the error status itself.
+		expect(pageLoadFailed([{ initiatorType: 'iframe', responseStatus: 404 }])).toBe(true);
+		expect(pageLoadFailed([{ initiatorType: 'iframe', responseStatus: 502 }])).toBe(true);
+	});
+	it('counts the page as loaded when the browser says nothing', () => {
+		expect(pageLoadFailed([])).toBe(false);
+		// Safari has no status.
+		expect(pageLoadFailed([{ initiatorType: 'iframe' }])).toBe(false);
+		// Only the frame's own entry counts.
+		expect(pageLoadFailed([{ initiatorType: 'fetch', responseStatus: 0 }])).toBe(false);
 	});
 });

@@ -273,7 +273,7 @@ Music = [
   "Fixed: replace warnings say when the old file is deleted. (#1816)",
 ]
 Plugins = [
-  "Add-ons page with Plugins and Themes tabs. (#1947)",
+  "Add-ons page with Plugins, Themes, Languages and Indexers tabs. (#1947)",
   "Plugins can add an action to a title's menu. (#1788)",
   "Plugin pages can open a HolyArrs page. (#1730)",
   "The owner can open a plugin page to members and kids. (#1427)",
@@ -282,6 +282,7 @@ Plugins = [
   "Plugin pages load their own scripts, styles, pictures and fonts. (#1896)",
   "Plugin descriptions show in your language. (#1970)",
   "Fixed: plugin installs work behind some proxies. (#1750)",
+  "Fixed: a quick plugin restart no longer hangs. (#2192)",
 ]
 Apps = [
   "arr API lists your Downloaders on /sonarr and /radarr. (#1838)",

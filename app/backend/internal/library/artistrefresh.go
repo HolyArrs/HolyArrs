@@ -284,8 +284,7 @@ func (s *Service) handleRefreshArtists(ctx context.Context, r *jobs.Run) error {
 	if err != nil {
 		return err
 	}
-	var failed []string
-	dropped, added := 0, 0
+	failed, dropped, added := []string(nil), 0, 0
 	for i, id := range ids {
 		if ctx.Err() != nil {
 			return ctx.Err()
@@ -293,7 +292,8 @@ func (s *Service) handleRefreshArtists(ctx context.Context, r *jobs.Run) error {
 		_ = r.Progress(ctx, float64(i)/float64(len(ids)), fmt.Sprintf("refreshing artist %d of %d", i+1, len(ids)))
 		out, err := s.RefreshArtist(ctx, id, JobActor(r), &r.Job.ID)
 		if err != nil {
-			if errors.Is(err, metadata.ErrMusicBusy) || errors.Is(err, ErrNoMusicSource) {
+			stop, err := AgainIfDown(r, err, i+1, len(ids), len(failed)+1)
+			if stop || errors.Is(err, metadata.ErrMusicBusy) || errors.Is(err, ErrNoMusicSource) {
 				return err
 			}
 			failed = append(failed, fmt.Sprintf("title %d: %v", id, err))

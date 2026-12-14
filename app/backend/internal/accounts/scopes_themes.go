@@ -26,9 +26,10 @@ func init() {
 	// remove and import. Pack files are public so the sign-in page can use them.
 	RoutePerms["GET /api/v1/theme-packs"] = webserver.NeedSignedIn
 	ReadRoutes["GET /api/v1/theme-packs"] = true
-	for _, r := range []string{"POST /api/v1/theme-packs/import", "POST /api/v1/theme-packs/{id}", "DELETE /api/v1/theme-packs/{id}"} {
+	for _, r := range []string{"POST /api/v1/theme-packs/import", "POST /api/v1/theme-packs/{id}", "DELETE /api/v1/theme-packs/{id}", "GET /api/v1/theme-packs/{id}/preview"} {
 		RoutePerms[r] = webserver.NeedUsers
 	}
+	RouteScopes["GET /api/v1/theme-packs/{id}/preview"] = webserver.ScopeAdmin
 	RoutePerms["GET /api/v1/public/theme-assets/{id}/{version}/{file...}"] = webserver.NeedPublic
 	RouteScopes["GET /api/v1/public/theme-assets/{id}/{version}/{file...}"] = webserver.ScopeAdmin
 }

@@ -853,6 +853,7 @@
   "POST /api/v1/theme-packs/import",
   "POST /api/v1/theme-packs/{id}",
   "DELETE /api/v1/theme-packs/{id}",
+  "GET /api/v1/theme-packs/{id}/preview",
   "GET /api/v1/public/theme-assets/{id}/{version}/{file...}"
  ]
 }

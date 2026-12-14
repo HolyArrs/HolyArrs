@@ -361,6 +361,49 @@ test('Show page: one episode gets its own subtitle languages in its sheet', asyn
 	await page.keyboard.press('Escape');
 });
 
+test('An episode loads only its own subtitles, and Clean all still asks about the whole show', async () => {
+	const asked: string[] = [];
+	const cleans: string[] = [];
+	const found = (id: number, name: string) => ({ ID: id, language: 'en', forced: false, hearing_impaired: false, place: 'beside', origin: 'found', state: 'present', relative_path: name, score_parts: [], tries: 0, sync: {} });
+	// The lab show has one episode file, so a second one is added to the whole show's answer.
+	await page.route(/\/api\/v1\/titles\/\d+\/subtitles(\?|$)/, async (route) => {
+		const url = new URL(route.request().url());
+		asked.push(url.search);
+		const res = await route.fetch();
+		const body = await res.json();
+		const own = body.files[0];
+		own.subtitles = [...own.subtitles, found(900001, 'S01E01.en.srt')];
+		if (!url.searchParams.has('item_id')) body.files.push({ ...own, file_id: 900000, item_id: 900000, subtitles: [found(900002, 'S01E02.en.srt')] });
+		await route.fulfill({ response: res, json: body });
+	});
+	await page.route(/\/subtitles\/clean(\?|$)/, (route) => {
+		cleans.push(new URL(route.request().url()).search);
+		return route.fulfill({ json: { changed: 0 } });
+	});
+	await page.goto('/library');
+	await page.getByRole('link', { name: /Fennel Clock/ }).first().click();
+	await openLibraryTab(page);
+	await openSeasonNamed(page, 'Season 1');
+	await page.waitForLoadState('networkidle');
+	asked.length = 0;
+	await episodeAction(page, 'S01E01', 'History');
+	await page.getByTestId('episode-subtitles-row').getByRole('button', { name: 'Subtitle options' }).click();
+	await page.getByRole('menuitem', { name: 'Choose languages…' }).click();
+	const sheet = page.getByTestId('episode-subtitles');
+	await expect(sheet.getByTestId('subtitle-file')).toHaveCount(1);
+	expect(asked.length).toBeGreaterThan(0);
+	expect(asked.every((q) => /^\?item_id=\d+$/.test(q)), asked.join(' ')).toBe(true);
+	await sheet.getByTestId('subtitle-clean-all').click();
+	const ask = page.getByRole('dialog').filter({ hasText: 'Subtitles saved by another app' });
+	await expect(ask).toContainText('another app: 2.');
+	expect(asked.at(-1)).toBe('');
+	expect(cleans).toEqual([]);
+	await ask.getByRole('button', { name: 'Clean all' }).click();
+	await expect.poll(() => cleans).toEqual(['?found=true']);
+	await page.unrouteAll({ behavior: 'wait' });
+	await page.keyboard.press('Escape');
+});
+
 test('search off for shows: the show wants nothing and leaves the missing list; on again it is back', async () => {
 	const save = async (on: boolean) => {
 		await page.goto('/settings/subtitles');

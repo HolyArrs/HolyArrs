@@ -43,6 +43,8 @@ In Settings, **More built-in sites** lists all the others. Filter them by **Movi
 
 A site you already have, also through Jackett or Prowlarr, is left out. Setup does not show the list after an import.
 
+The owner also finds every built-in site under **Add-ons** > **Indexers**, with the ones already added marked **Added**. Filter by **Category**, **Language**, **Protocol**, **Access** and **Status**, or sort by a column. **Add** adds an open site right away; a site that needs your account opens **Add a Source**. **Status** shows how the site answered the last check by the HolyArrs indexers website. The **+** button opens **Add an indexer**, where you can also ask for a site on GitHub.
+
 ## Add a built-in site
 
 1. Open **Settings > Sources**.

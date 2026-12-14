@@ -107,6 +107,8 @@ export interface DownloaderSettings {
 	/** Add the movie or show of a matched outside item to the Library, without a search. Off by default. */
 	downloads_auto_add?: boolean;
 	downloads_auto_import?: boolean;
+	/** A torrent of several episodes fetches them in order and each imports as its own file finishes. Off by default. */
+	pack_episodes?: boolean;
 	/** Show Usenet jobs in other apps' categories on Downloads, read-only; never matched. On by default. */
 	downloads_sab_outside?: boolean;
 	/** Dead torrent rule, 0 for off: stuck finding files for N minutes (5 to 1440). */
@@ -408,7 +410,7 @@ export function seedingBody(f: DownloaderForm): SeedingChoice {
 
 /** API path of a row's client controls: a HolyArrs download by id, a client item by Downloader and hash. */
 export function rowPath(r: Pick<DownloadRow, 'id' | 'client_item' | 'downloader_id' | 'hash'>): string {
-	return r.client_item && r.hash ? `/downloaders/${r.downloader_id}/items/${r.hash}` : `/downloads/${r.id}`;
+	return r.client_item && r.hash ? `/downloaders/${r.downloader_id}/items/${encodeURIComponent(r.hash)}` : `/downloads/${r.id}`;
 }
 
 /** A row's library type; a client item HolyArrs does not know has none. */

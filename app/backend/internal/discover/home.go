@@ -7,6 +7,8 @@ import (
 	"fmt"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"net/http"
+	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -143,11 +145,24 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	)
 	now := time.Now()
 	me := h.UserID(r)
+	// With the personal view on, Coming this week is only their own titles.
+	soonWhere, soonArgs := where, args
+	personal, watching, err := h.personalView(r)
+	if err != nil {
+		webserver.Internal(w, "discover", err)
+		return
+	}
+	if personal {
+		ids, _ := json.Marshal(watching)
+		soonWhere += " AND t.id IN (SELECT title_id FROM follows WHERE user_id = ? UNION SELECT value FROM json_each(?))"
+		soonArgs = append(slices.Clone(args), me, string(ids))
+	}
 	kinds := h.homeKinds()
 	tag := webserver.TagFor(
 		"home",
 		h.Store.MainTag(),
 		fmt.Sprintf("%t:%d:%t:%t:%t:%t:%s:%s", signed, me, v.Owner, v.Approver, v.Kid, !signed || who.Has(webserver.PermSettings), h.KidMax(r).Max, strings.Join(who.HiddenParts, ",")),
+		strconv.FormatBool(personal),
 		strings.Join(kinds, ","),
 		metadata.TextLanguage(r),
 		fmt.Sprintf("%d", now.UTC().Truncate(time.Minute).Unix()),
@@ -176,7 +191,7 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	run(func() (err error) { seasons, err = homeNewSeasons(ctx, db, where, args, now); return })
 	if !v.Kid {
 		run(func() (err error) { following, err = homeFollows(ctx, db, where, args, me); return })
-		run(func() (err error) { soon, err = homeComingSoon(ctx, db, where, args, now); return })
+		run(func() (err error) { soon, err = homeComingSoon(ctx, db, soonWhere, soonArgs, now); return })
 	}
 	run(func() (err error) { progress, err = homeAskProgress(ctx, db, me); return })
 	if v.Owner {
@@ -210,11 +225,15 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	soon = kept
 	h.homeNames(r, arrived, seasons, following, soon)
 	has := homeHas{Empty: titles == 0 && asked == 0, Attention: failed > 0, Arrived: len(arrived) > 0, NewSeason: len(seasons) > 0, Following: len(following) > 0, Soon: len(soon) > 0}
-	webserver.WriteKeyedJSON(w, r, tag, map[string]any{
+	answer := map[string]any{
 		"rows": homeRows(v, has), "owner": v.Owner, "kid": v.Kid,
 		"arrived": arrived, "new_seasons": seasons, "following": following, "soon": soon,
 		"ask_progress": progress, "library": library,
-	})
+	}
+	if personal {
+		answer["personal"] = true
+	}
+	webserver.WriteKeyedJSON(w, r, tag, answer)
 }
 
 // homeWhere limits Home to the titles of the parts that are on and, for a

@@ -16,7 +16,7 @@ export interface AddOutcome {
 /** Actions the selection bar and row menu send in one call per Downloader. */
 export type BulkAction = 'start' | 'pause' | 'recheck' | 'reannounce' | 'top' | 'bottom' | 'up' | 'down' | 'force' | 'unforce';
 
-type Addressed = { downloader_id?: number; hash?: string; protocol?: string };
+type Addressed = { downloader_id?: number; hash?: string; protocol?: string; downloader_kind?: string };
 
 /** A torrent's own seeding rules: -2 follows the Downloader's rule, -1 is no limit. */
 export interface ShareLimits {
@@ -82,15 +82,26 @@ export function pickRange(ids: number[], a: number, b: number): number[] {
 	return ids.slice(Math.min(i, j), Math.max(i, j) + 1);
 }
 
-/** Groups rows a torrent Downloader can act on by Downloader id; rows with no hash (Usenet, not sent yet) are left out. */
+/** Whether the row's Downloader takes one call for many items: only qBittorrent does. An unknown kind is sent and the server answers. */
+const takesMany = (r: Addressed) => (!r.protocol || r.protocol === 'torrent') && (!r.downloader_kind || r.downloader_kind === 'qbittorrent');
+
+/** Groups the rows one call can act on by Downloader id; rows with no hash (not sent yet) are left out. */
 export function byClient<T extends Addressed>(rows: T[]): Map<number, T[]> {
 	const m = new Map<number, T[]>();
 	for (const r of rows) {
-		if (!r.downloader_id || !r.hash || (r.protocol && r.protocol !== 'torrent')) continue;
-		m.set(r.downloader_id, [...(m.get(r.downloader_id) ?? []), r]);
+		if (!r.downloader_id || !r.hash || !takesMany(r)) continue;
+		let list = m.get(r.downloader_id);
+		if (!list) {
+			list = [];
+			m.set(r.downloader_id, list);
+		}
+		list.push(r);
 	}
 	return m;
 }
+
+/** The rows byClient leaves out that still name an item in a Downloader: one call each. */
+export const oneByOne = <T extends Addressed>(rows: T[]): T[] => rows.filter((r) => !!r.downloader_id && !!r.hash && !takesMany(r));
 
 /** The toast after a selection action: "3 downloads paused". */
 export const BULK_DONE: Record<BulkAction, string> = {
@@ -255,8 +266,23 @@ export function filterFiles<T extends { name: string }>(files: T[], q: string): 
 
 /** Every file index at or under the picked keys (a file, or a folder and its files), once each. */
 export function indexesUnder(files: { name: string; index: number }[], keys: Iterable<string>): number[] {
+	const keySet = new Set(keys);
+	if (keySet.size === 0) return [];
 	const out = new Set<number>();
-	for (const k of keys) for (const f of files) if (f.name === k || f.name.startsWith(k + '/')) out.add(f.index);
+	for (const f of files) {
+		if (keySet.has(f.name)) {
+			out.add(f.index);
+			continue;
+		}
+		let slash = f.name.indexOf('/');
+		while (slash !== -1) {
+			if (keySet.has(f.name.slice(0, slash))) {
+				out.add(f.index);
+				break;
+			}
+			slash = f.name.indexOf('/', slash + 1);
+		}
+	}
 	return [...out].sort((a, b) => a - b);
 }
 

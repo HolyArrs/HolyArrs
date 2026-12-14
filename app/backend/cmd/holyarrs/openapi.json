@@ -4395,6 +4395,13 @@
       },
       "PickRules": {
         "properties": {
+          "allowed": {
+            "description": "The quality steps the set may pick, lowest first.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "id": {
             "format": "int64",
             "type": "integer"
@@ -4414,6 +4421,14 @@
           },
           "preset": {
             "type": "boolean"
+          },
+          "steps_edited": {
+            "description": "A ready-made set that no longer picks the steps it shipped with.",
+            "type": "boolean"
+          },
+          "stops_at": {
+            "description": "The lowest step it stops looking for better at; steps ranked equal to good enough count.",
+            "type": "string"
           }
         },
         "type": "object"
@@ -28807,7 +28822,7 @@
     },
     "/api/v1/pick-rules": {
       "get": {
-        "description": "Every Pick rules set, presets marked, with in_use: how many things use each.",
+        "description": "Every Pick rules set, presets marked, with the steps each may pick (allowed, stops_at, and steps_edited when a preset no longer picks the steps it shipped with) and in_use: how many things use each.",
         "operationId": "listPickRules",
         "responses": {
           "200": {
@@ -37974,6 +37989,44 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/theme-packs/{id}/preview": {
+      "get": {
+        "description": "Fetches a listed pack and checks it the way installing does, without installing it. Its files are served at the same addresses an installed pack uses.",
+        "operationId": "previewThemePack",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The theme with its asset_base and assets."
+          },
+          "404": {
+            "description": "The theme is not on the theme list."
+          }
+        },
+        "summary": "Look at a theme pack before installing it",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/titles": {
       "get": {
         "description": "Every visible title with its Versions and Slots. An optional q matches literal word prefixes across local names, aliases and years, ignoring Latin accents. All words must match; FTS operators are treated as words. Removed titles and disabled parts stay hidden. For a Kid (a member with an age-rating limit), only the titles their limit allows are listed; titles without a rating, with a rating off the ladder, and music never pass a limit.",
@@ -40769,6 +40822,14 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "description": "Shows: only the Files of one episode.",
+            "in": "query",
+            "name": "item_id",
+            "schema": {
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -40799,6 +40860,16 @@
               }
             },
             "description": "Wishes and files."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "item_id is not the id of an episode."
           },
           "404": {
             "content": {

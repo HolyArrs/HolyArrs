@@ -578,17 +578,16 @@
 {#snippet account()}
 	<Menu label={t('frame.layout.accountMenu', { name: shownName, role: roleWord })} items={accountItems} variant="row" align="start" placement="above" width={240}>
 		{#snippet trigger()}
-			<span class="who" class:only={collapsed}>
+			<!-- Folded, the name stays in place and fades as the menu narrows over it; the picture never moves. -->
+			<span class="who" class:only={collapsed} data-glide>
 				<Avatar name={shownName} src={session.s.avatar} size={36} />
-				{#if !collapsed}
-					<span class="who-text"><span class="who-name">{shownName}</span><span class="who-role">{roleWord}</span></span>
-					<Icon name="chevronUpDown" size={15} />
-				{/if}
+				<span class="who-text" aria-hidden={collapsed}><span class="who-name">{shownName}</span><span class="who-role">{roleWord}</span></span>
+				<span class="who-chev" aria-hidden="true"><Icon name="chevronUpDown" size={15} /></span>
 			</span>
 		{/snippet}
 	</Menu>
 	<!-- Recent alerts: a bell beside your name, with how many arrived since you last looked. -->
-	<button type="button" class="alerts-bell" class:only={collapsed} data-alerts-open aria-label={unseenAlerts ? t('frame.layout.alertsNew', { n: unseenAlerts }) : t('frame.layout.alerts')} aria-expanded={alertsPanel.open} onclick={() => (alertsPanel.open = !alertsPanel.open)}>
+	<button type="button" class="alerts-bell" class:only={collapsed} data-glide data-alerts-open aria-label={unseenAlerts ? t('frame.layout.alertsNew', { n: unseenAlerts }) : t('frame.layout.alerts')} aria-expanded={alertsPanel.open} onclick={() => (alertsPanel.open = !alertsPanel.open)}>
 		<Icon name="bell" size={18} />
 		{#if unseenAlerts}<span class="alerts-count" class:bad={hasFailAlert}>{unseenAlerts > 9 ? '9+' : unseenAlerts}</span>{/if}
 	</button>
@@ -704,15 +703,23 @@
 	main.bleed { padding: 0; }
 	.part-off { max-width: 40rem; margin: var(--s-8) auto; padding: var(--s-6); border: 1px solid var(--line); border-radius: var(--r-card); }
 	.part-off p { margin-top: var(--s-3); }
+	/* The picture never shrinks or clips (mid-fold the row can be narrower than it); the name and the chevron shrink to nothing instead. */
 	.who { display: flex; align-items: center; gap: 10px; width: 100%; min-width: 0; color: var(--text-muted); }
-	.who.only { justify-content: center; }
-	.who-text { flex: 1; min-width: 0; display: flex; flex-direction: column; text-align: left; }
+	.who > :global(*) { flex: none; }
+	.who-chev { flex: 0 1 auto; min-width: 0; overflow: hidden; }
+	.who-text { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; text-align: start; }
+	.who-text, .who-chev { display: flex; transition: opacity var(--label-dur, var(--dur-fast)) var(--ease-out) var(--label-delay, 0ms); }
+	.who.only .who-text, .who.only .who-chev { opacity: 0; }
 	.who-name { color: var(--text); font: var(--t-subhead); font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.who-role { font: var(--t-footnote); color: var(--text-muted); }
 	:global(.ui-sidebar .foot) { display: flex; align-items: center; gap: 4px; }
 	:global(.ui-sidebar .foot .ui-pop) { display: flex; flex: 1; min-width: 0; }
 	/* Collapsed menu: the bell sits under the picture. */
-	:global(.ui-sidebar .foot:has(.alerts-bell.only)) { flex-direction: column; }
+	/* The picture stays at the left edge (centred in the folded rail) and the bell glides under it (data-glide, Sidebar). */
+	/* Folded: the bell sits under the picture. Keyed on the folded sidebar, not :has(.alerts-bell.only): that :has() made each fold
+	   restyle the whole page twice (about 28ms each on Settings) as the bell and the picture changed class. */
+	:global(.ui-sidebar.collapsed .foot) { flex-direction: column; align-items: stretch; }
+	.alerts-bell.only { align-self: flex-start; margin-inline-start: calc((var(--sidebar-collapsed) - 20px - 34px) / 2); }
 	.alerts-bell { position: relative; flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: 50%; color: var(--text-muted); }
 	.alerts-bell:hover, .alerts-bell[aria-expanded='true'] { color: var(--text); background: var(--surface-2); }
 	.alerts-bell:focus-visible { outline: none; box-shadow: var(--focus-ring); }

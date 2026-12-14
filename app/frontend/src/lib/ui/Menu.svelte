@@ -15,7 +15,7 @@
 	let {
 		label,
 		items,
-		icon = 'more',
+		icon,
 		text,
 		trigger,
 		variant = 'icon',
@@ -96,7 +96,7 @@
 	}
 </script>
 
-<Popover bind:this={pop} {label} {icon} {text} {trigger} {variant} {align} {placement} {width} {tabindex} {portal} {panelClass} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
+<Popover bind:this={pop} {label} icon={icon ?? (variant === 'icon' ? 'more' : undefined)} {text} {trigger} {variant} {align} {placement} {width} {tabindex} {portal} {panelClass} bind:open haspopup="menu" panelRole="none" onopen={focusFirst} ontriggerkey={triggerKey}>
 	{#snippet children(close)}
 		<div class="ui-menu" role="menu" aria-label={label} tabindex="-1" onkeydown={nav}>
 			{#each items as item, i (i)}

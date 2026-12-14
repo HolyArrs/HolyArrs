@@ -342,6 +342,7 @@ GET /api/v1/subtitles/missing auth=manage_library scope=read assurance=false par
 GET /api/v1/support/bundle auth=users scope=admin assurance=false part=core
 GET /api/v1/tags auth=manage_library scope=read assurance=false part=core
 GET /api/v1/theme-packs auth=signed_in scope=read assurance=false part=core
+GET /api/v1/theme-packs/{id}/preview auth=users scope=admin assurance=false part=core
 GET /api/v1/titles auth=signed_in scope=read assurance=false part=media
 GET /api/v1/titles/lookup auth=signed_in scope=read assurance=false part=movies
 GET /api/v1/titles/owned auth=signed_in scope=read assurance=false part=media

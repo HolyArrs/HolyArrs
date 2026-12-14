@@ -123,7 +123,7 @@ func (h *Handlers) listSources(w http.ResponseWriter, r *http.Request) {
 
 // listSites lists the built-in sites a Source can read directly.
 func (h *Handlers) listSites(w http.ResponseWriter, r *http.Request) {
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"sites": Sites})
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"sites": Sites, "facts": siteFacts(), "status": siteStatuses(r.Context())})
 }
 
 const sourceHelp = `send name, format (torznab, newznab, rss or site; a site Source also sends site: knaben, torrentscsv, subsplease, nyaa, yts, unit3d (any UNIT3D tracker: url is its address, api_key your API token there), iptorrents, thepiratebay, limetorrents, tokyotoshokan, bangumimoe, torrentdownload, 1337x, torrent9 or bigfangroup), url, and if needed api_key (for iptorrents the passkey, with site_user: your user id there; or site_login: cookie with the browser cookie as api_key and an optional site_agent), protocol, use_for {feed, auto_search, hand_search}, only_if_empty (ask it only when the other Sources find nothing), kinds, categories, min_seeders, limits, priority (1 to 50), allow_local_network, proxy, proxy_password, proxy_allow_local_network, multi_languages (language codes a MULTi release carries here), no_language_languages (language codes a release here carries when its name shows none)`

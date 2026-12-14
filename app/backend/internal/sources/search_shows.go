@@ -2,18 +2,13 @@ package sources
 
 import (
 	"context"
-	"database/sql"
 	"fmt"
-	"log"
-	"path"
-	"path/filepath"
 	"slices"
 	"sort"
 	"strconv"
 	"strings"
 	"time"
 
-	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -110,92 +105,6 @@ func EpisodeLabel(it mediafiles.Item) string {
 	return fmt.Sprintf("S%02dE%02d", s, e)
 }
 
-// currentOfFile describes the file a Slot of Title ti holds and whether that file is present.
-func currentOfFile(ctx context.Context, db *sql.DB, ti mediafiles.Title, sl mediafiles.Slot, pr mediafiles.PickRules) (*mediafiles.Current, bool) {
-	if sl.FileID == nil {
-		return currentOfServerCopy(ctx, db, ti, sl.ItemID, pr), false
-	}
-	var f mediafiles.File
-	if err := mediafiles.LoadFile(ctx, db, *sl.FileID, &f); err != nil || f.State != "present" {
-		return nil, false
-	}
-	name := strings.TrimSuffix(path.Base(f.RelativePath), path.Ext(f.RelativePath))
-	if f.ReleaseName != nil && *f.ReleaseName != "" {
-		name = *f.ReleaseName
-	}
-	var ver mediafiles.Version
-	_ = database.Get(ctx, db, "versions", sl.VersionID, &ver)
-	audio := mediafiles.FileLanguages(f.MediaInfo, ver.AudioLanguages)
-	if cur := mediafiles.CurrentOfOwnedFile(f, name, audio, ti, pr.Body); cur.Step != "" {
-		return &cur, true
-	}
-	if mediafiles.IsMusicRules(pr.Body) {
-		if word := trackFormat(ctx, db, f); word != "" {
-			if cur := mediafiles.CurrentOf(name+" ["+word+"]", f.Size, f.AddedAt, pr.Body); cur.Step != "" {
-				cur.Protocol, _ = f.MediaInfo["protocol"].(string)
-				return &cur, true
-			}
-		}
-	}
-	return nil, true
-}
-
-// currentOfServerCopy is the copy a media server holds of the Slot's item,
-// for a title added to get better copies than that one.
-func currentOfServerCopy(ctx context.Context, db *sql.DB, ti mediafiles.Title, itemID int64, pr mediafiles.PickRules) *mediafiles.Current {
-	if (ti.Kind != "movie" && ti.Kind != "show") || !mediafiles.UpgradesOverServer(ctx, db, ti.ID) {
-		return nil
-	}
-	var season, episode int
-	if ti.Kind == "show" {
-		var it mediafiles.Item
-		if mediafiles.LoadItem(ctx, db, itemID, &it) != nil {
-			return nil
-		}
-		if it.Numbers.Season != nil {
-			season = *it.Numbers.Season
-		}
-		if it.Numbers.Episode != nil {
-			episode = *it.Numbers.Episode
-		}
-	}
-	c, ok, err := mediafiles.ServerCopyOf(ctx, db, ti.Kind, ti.SourceIDs, season, episode)
-	if err != nil {
-		log.Printf("sources: server copies of title %d: %v", ti.ID, err)
-	}
-	if !ok {
-		return nil
-	}
-	return c.Current(ti, pr.Body)
-}
-
-// trackFormat is the format word of a track file: its extension, or for a file
-// that may hold either kind the codec read from its library folder. A lossless
-// copy must stay protected however it was named.
-func trackFormat(ctx context.Context, db *sql.DB, f mediafiles.File) string {
-	ext := strings.ToLower(path.Ext(f.RelativePath))
-	switch ext {
-	case "":
-		return ""
-	case ".m4a", ".mka", ".mp4":
-		lib, err := mediafiles.LibraryPathOfVersion(ctx, db, f.VersionID)
-		if err != nil {
-			return ""
-		}
-		info, err := mediafiles.Inspect(filepath.Join(lib, filepath.FromSlash(f.RelativePath)))
-		if err != nil {
-			return ""
-		}
-		if l, known := info.Lossless(); known && l {
-			return "LOSSLESS"
-		}
-		return info.AudioWord()
-	case ".tak":
-		return "LOSSLESS"
-	}
-	return strings.ToUpper(strings.TrimPrefix(ext, "."))
-}
-
 // loadShow reads a show's episodes with their Slots in one Version.
 func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediafiles.Version) (showSet, error) {
 	db := s.Store.Read()
@@ -225,6 +134,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 	for i := range slots {
 		byItem[slots[i].ItemID] = &slots[i]
 	}
+	curBatch := newSlotCurrentBatch(ctx, db, ti, ver, slots, set.pr)
 	soon := time.Now().Add(24 * time.Hour)
 	for _, it := range its {
 		e := epSlot{it: it, sl: byItem[it.ID]}
@@ -239,7 +149,7 @@ func (s *Searcher) loadShow(ctx context.Context, ti mediafiles.Title, ver mediaf
 			e.kept = ti.KeepUpToDate && (it.PartID == nil || partLive[*it.PartID]) && mediafiles.SlotKept(*e.sl, itemKept, ver.KeepUpToDate)
 		}
 		if e.sl != nil {
-			e.cur, e.hasFile = currentOfFile(ctx, db, ti, *e.sl, set.pr)
+			e.cur, e.hasFile = curBatch.of(ctx, db, it, *e.sl)
 		}
 		set.eps = append(set.eps, e)
 	}

@@ -516,3 +516,38 @@ func TestThemeListStats(t *testing.T) {
 		t.Fatalf("glass %+v %+v", g.Downloads, g.Stats)
 	}
 }
+
+func TestThemePackPreview(t *testing.T) {
+	ts := newThemeServer(t)
+	ts.publish(t, 1, map[string][]byte{"ocean@1.0.0": oceanPack(t)})
+	p := ts.packs(t)
+	mux := http.NewServeMux()
+	(&plugins.ThemePackHandlers{Packs: p}).Routes(mux)
+	get := func(u string) *httptest.ResponseRecorder {
+		rec := httptest.NewRecorder()
+		mux.ServeHTTP(rec, httptest.NewRequest("GET", u, nil))
+		return rec
+	}
+	base := "/api/v1/public/theme-assets/ocean/1.0.0/"
+	if r := get(base + "assets/light.webp"); r.Code != 404 {
+		t.Fatalf("asset before preview: %d", r.Code)
+	}
+	r := get("/api/v1/theme-packs/ocean/preview")
+	if r.Code != 200 || !strings.Contains(r.Body.String(), `"asset_base":"`+base+`"`) || !strings.Contains(r.Body.String(), `"id":"ocean"`) {
+		t.Fatalf("preview: %d %s", r.Code, r.Body)
+	}
+	if len(p.Themes()) != 0 {
+		t.Fatal("preview installed the pack")
+	}
+	if r := get(base + "assets/light.webp"); r.Code != 200 || r.Body.Len() != 2000 || r.Header().Get("Content-Type") != "image/webp" {
+		t.Fatalf("preview asset: %d len %d", r.Code, r.Body.Len())
+	}
+	for _, u := range []string{base + "theme.json", base + "assets/missing.webp", "/api/v1/public/theme-assets/ocean/0.9.0/assets/light.webp"} {
+		if r := get(u); r.Code != 404 {
+			t.Errorf("%s: %d, want 404", u, r.Code)
+		}
+	}
+	if r := get("/api/v1/theme-packs/nope/preview"); r.Code != 404 {
+		t.Fatalf("unlisted preview: %d", r.Code)
+	}
+}

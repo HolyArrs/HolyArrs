@@ -306,7 +306,7 @@
 	.chip:hover { background: var(--surface-2); }
 	.all { height: 30px; padding: 0 10px; border: 0; background: none; color: var(--text-muted); font: 500 12.5px/1 var(--font-ui); cursor: pointer; }
 	.all:hover { color: var(--text); }
-	.menu, .sheet { --sheet-a: light-dark(#ffffff, #212126); --sheet-b: light-dark(#f6f7fa, #17171a); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); }
+	.menu, .sheet { --sheet-a: var(--theme-float, light-dark(#ffffff, #212126)); --sheet-b: var(--theme-float, light-dark(#f6f7fa, #17171a)); background: linear-gradient(180deg, var(--sheet-a), var(--sheet-b)); }
 	.menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 20; width: 320px; max-height: min(600px, 78vh); overflow-y: auto; display: flex; flex-direction: column; gap: 14px; padding: 14px; box-sizing: border-box; border: 0; border-radius: calc(14px * var(--radius-scale, 1)); box-shadow: inset 0 1px 0 light-dark(rgb(255 255 255 / 95%), rgb(255 255 255 / 10%)), inset 0 0 0 1px light-dark(rgb(30 36 58 / 9%), rgb(255 255 255 / 7%)), 0 1px 2px light-dark(rgb(20 24 40 / 5%), color-mix(in srgb, var(--shade, #000) 40%, transparent)), 0 24px 48px -16px light-dark(rgb(20 24 40 / 30%), color-mix(in srgb, var(--shade, #000) 85%, transparent)); }
 	.menu:focus, .sheet:focus { outline: none; }
 	.fl { display: flex; flex-direction: column; gap: 7px; min-width: 0; }

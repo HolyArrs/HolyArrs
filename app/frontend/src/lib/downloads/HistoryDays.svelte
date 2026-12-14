@@ -511,7 +511,7 @@
 		.size-l .l2 { font: var(--t-callout); }
 	}
 
-	.compact { --sheet-a: light-dark(#ffffff, #212126); --sheet-b: light-dark(#f6f7fa, #17171a); --well: light-dark(rgb(20 24 40 / 4%), rgb(255 255 255 / 5%)); }
+	.compact { --sheet-a: var(--theme-sheet-a, light-dark(#ffffff, #212126)); --sheet-b: var(--theme-sheet-b, light-dark(#f6f7fa, #17171a)); --well: light-dark(rgb(20 24 40 / 4%), rgb(255 255 255 / 5%)); }
 	.compact .rail, .compact .card { outline: 1px solid var(--line); background: var(--surface-1); box-shadow: none; }
 	.compact .rail::before { top: 22px; bottom: 22px; left: calc(4px + 10px + 58px + 10px + 3px); width: 1px; border-radius: 0; }
 	.compact .inner { margin: 0; }

@@ -110,15 +110,15 @@
 {/if}
 
 <style>
-	/* Always dark glass so it reads the same over any page or artwork. */
+	/* Glass in the theme's own colours; the shadow and hairline lift it off any page or artwork. */
 	.ui-toast {
 		position: relative;
 		pointer-events: auto;
-		color: var(--inverse-text);
-		background: color-mix(in srgb, var(--inverse) 96%, transparent);
+		color: var(--text);
+		background: color-mix(in srgb, var(--surface-2) 96%, transparent);
 		-webkit-backdrop-filter: blur(40px) saturate(180%);
 		backdrop-filter: blur(40px) saturate(180%);
-		box-shadow: 0 18px 50px rgb(0 0 0 / 42%), 0 2px 6px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 9%), inset 0 0 0 0.5px rgb(255 255 255 / 7%);
+		box-shadow: 0 18px 50px rgb(0 0 0 / 42%), 0 2px 6px rgb(0 0 0 / 22%), inset 0 1px 0 rgb(255 255 255 / 9%), inset 0 0 0 0.5px var(--line-strong);
 		border-radius: var(--r-pill);
 	}
 	/* A one-line card is the full pill; a longer line wraps into a rounded card rather than being cut off. */
@@ -126,14 +126,14 @@
 	.card.drag { transition: none; }
 	.body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; }
 	.title { font: var(--t-callout); font-size: 14.5px; font-weight: 600; letter-spacing: -0.01em; line-height: 1.25; overflow-wrap: anywhere; }
-	.text { font: var(--t-subhead); font-size: 12.5px; color: color-mix(in srgb, var(--inverse-text) 62%, transparent); overflow-wrap: anywhere; }
+	.text { font: var(--t-subhead); font-size: 12.5px; color: color-mix(in srgb, var(--text) 62%, transparent); overflow-wrap: anywhere; }
 	.pill { align-self: flex-end; display: inline-flex; align-items: center; gap: 8px; height: 36px; max-width: 100%; padding: 0 14px 0 8px; font: var(--t-subhead); font-weight: 600; cursor: pointer; }
 	.pill-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.pill:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.act { flex: none; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); color: var(--inverse-text); background: color-mix(in srgb, var(--inverse-text) 14%, transparent); font: var(--t-subhead); font-size: 13px; font-weight: 600; }
-	.act:hover { background: color-mix(in srgb, var(--inverse-text) 22%, transparent); }
+	.act { flex: none; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); color: var(--text); background: color-mix(in srgb, var(--text) 14%, transparent); font: var(--t-subhead); font-size: 13px; font-weight: 600; }
+	.act:hover { background: color-mix(in srgb, var(--text) 22%, transparent); }
 	/* × on the top-right corner: on hover or focus with a mouse, always on touch. */
-	.x { position: absolute; top: -6px; inset-inline-end: -6px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: var(--inverse-text); background: color-mix(in srgb, var(--inverse) 90%, var(--inverse-text)); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 2px 8px rgb(0 0 0 / 40%), inset 0 0 0 0.5px rgb(255 255 255 / 14%); opacity: 0; transform: scale(0.85); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
+	.x { position: absolute; top: -6px; inset-inline-end: -6px; width: 22px; height: 22px; display: grid; place-items: center; border-radius: 50%; color: var(--text); background: color-mix(in srgb, var(--surface-2) 90%, var(--text)); -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: 0 2px 8px rgb(0 0 0 / 40%), inset 0 0 0 0.5px rgb(255 255 255 / 14%); opacity: 0; transform: scale(0.85); transition: opacity var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out); }
 	.card:hover .x, .card:focus-within .x { opacity: 1; transform: none; }
 	.act:focus-visible, .x:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	@media (pointer: coarse) {

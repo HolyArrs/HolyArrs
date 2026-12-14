@@ -11,7 +11,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import PluginPagesLinks from './PluginPagesLinks.svelte';
 	import PluginActivity from './PluginActivity.svelte';
-	import { scopeWarnings, resourcesLine, scopeLines, abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, offReason, safeLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned } from './view.ts';
+	import { scopeWarnings, resourcesLine, scopeLines, abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, offReason, safeLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned, foldersMissing } from './view.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import ClampText from './ClampText.svelte';
 	import type { Plugin, PluginOverview } from './types.ts';
@@ -58,7 +58,8 @@
 	const updatedShort = $derived(p.updated ? shortDate(p.updated, appLocale()) : '');
 
 	// Overview / Can access tabs, Install top right beside close, facts line at the bottom.
-	type Tab = 'overview' | 'access';
+	// A third tab, Choices, holds the extra block (Your choices and Limits) when it shows: only for installed plugins (ApproveAccess shows then).
+	type Tab = 'overview' | 'access' | 'choices';
 	let tab = $state<Tab>('overview');
 	// The events line ("Be told right away when: a, b, c…") becomes a short line with a count and the events one tap away.
 	const evPrefix = $derived(t('plugins.canEvents', { events: '\u0000' }).split('\u0000')[0]);
@@ -69,7 +70,12 @@
 	}).concat(scopeWarnings(p.scope_groups).map((w) => ({ text: w, privacy: true }))));
 	// What it asks for in memory and processes stays a plain muted line under the list.
 	const asked = $derived(resourcesLine(p.resources));
-	const tabs = $derived<[Tab, string][]>([['overview', t('plugins.info.overview')], ['access', t('plugins.info.access', { n: items.length })]]);
+	const hasChoices = $derived(!!extra && !!p.installed);
+	const tabs = $derived<[Tab, string][]>([['overview', t('plugins.info.overview')], ['access', t('plugins.info.access', { n: items.length })], ...(hasChoices ? [['choices', t('plugins.info.choices')] as [Tab, string]] : [])]);
+	$effect(() => { if (tab === 'choices' && !hasChoices) tab = 'overview'; });
+	// Waiting for an OK or a folder: open on Choices, once when that starts, so a later reload leaves the chosen tab alone.
+	const waiting = $derived(hasChoices && (!!p.needs_approval?.length || foldersMissing(p)) ? p.id : '');
+	$effect(() => { if (waiting) tab = 'choices'; });
 	let tabEls: HTMLButtonElement[] = $state([]);
 	function tabKey(e: KeyboardEvent, i: number) {
 		const n = tabs.length;
@@ -104,8 +110,9 @@
 
 {#snippet panes()}
 	<div class="panes">
-		<div class="pane" role="tabpanel" id="pp-overview" aria-labelledby="pt-overview" hidden={tab !== 'overview'} inert={tab !== 'overview'}><ClampText lines={8}>{#each aboutParas as para, i (i)}<p class="small about" dir="auto">{para}</p>{/each}</ClampText></div>
+		<div class="pane" role="tabpanel" id="pp-overview" aria-labelledby="pt-overview" hidden={tab !== 'overview'} inert={tab !== 'overview'}><ClampText lines={8} fill>{#each aboutParas as para, i (i)}<p class="small about" dir="auto">{para}</p>{/each}</ClampText></div>
 		<div class="pane" role="tabpanel" id="pp-access" aria-labelledby="pt-access" data-testid="plugin-reach" hidden={tab !== 'access'} inert={tab !== 'access'}>{@render accessPane()}</div>
+		{#if hasChoices && extra}<div class="pane" role="tabpanel" id="pp-choices" aria-labelledby="pt-choices" data-testid="plugin-choices" hidden={tab !== 'choices'} inert={tab !== 'choices'}>{@render extra()}</div>{/if}
 	</div>
 {/snippet}
 
@@ -165,7 +172,6 @@
 		{@render panes()}
 		<dl class="factline foot small" data-testid="plugin-chips">{@render factRows()}</dl>
 	</div>
-	{#if extra}<div class="a-extra">{@render extra()}</div>{/if}
 </div>
 
 <style>
@@ -198,7 +204,6 @@
 	.ext { color: var(--text); }
 	/* The dialog: one grid, the parts placed by name. It fits a 1366 x 768 screen; phones scroll. */
 
-	.a-extra { grid-column: 1 / -1; min-width: 0; }
 	/* A long line (a list of hosts) spans the card instead of growing tall; it is never cut short. */
 	.can li:only-child { grid-column: 1 / -1; }
 
@@ -260,7 +265,6 @@
 	.clean .acts { grid-area: ac; justify-self: end; align-self: center; align-items: center; gap: 8px; margin-inline-end: 44px; }
 	.clean .shut { position: absolute; top: 0; inset-inline-end: 0; }
 
-	   .clean .a-extra { grid-area: ex; }
 	.clean .devs .dev { padding: 0; background: none; box-shadow: none; }
 	.clean .pic { border-radius: 22%; }
 
@@ -316,6 +320,15 @@
 	.panes { display: grid; min-width: 0; }
 	.pane { grid-area: 1 / 1; display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
 	.pane[hidden] { display: grid; visibility: hidden; }
+	/* Fixed-size window (app.css, .addon-win): the tabs body takes the room left, About fills it with whole lines, Can access scrolls inside it. */
+	/* A short screen (a phone held sideways) skips this, so the whole window scrolls instead. */
+	@media (min-width: 768px) and (min-height: 520px) {
+		.clean.tabbed { flex: 1; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; }
+		.tabbed .a-body { align-self: stretch; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; }
+		.tabbed .panes { min-height: 0; grid-template-rows: minmax(0, 1fr); }
+		.tabbed .pane { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+		#pp-overview { display: flex; flex-direction: column; }
+	}
 	.foot { padding-bottom: 0; }
 	/* Install: top right, beside close. On phones it takes its own full-width row under the name. */
 	.tabbed .acts { grid-area: auto; margin: 0; justify-self: auto; align-self: auto; }

@@ -28,10 +28,10 @@
 	import { size as bytes, freeSize, protocolOf, type KindKey } from './size.ts';
 	import { kindOf } from './downloaders.ts';
 	import type { ImportRecord } from './types.ts';
-	import { ALL, counts, emptyOf, moreOf, pick, showOf, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
+	import { ALL, counts, emptyOf, moreOf, pick, showOf, stageCounts, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
 	import { controllable, pausable } from './usenet.ts';
 	import { poster, who } from './row-art.ts';
-	import { NO_LABELS, byLabels, byTracker, countLabel, labelOptions, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
+	import { NO_LABELS, byClient, byLabels, byTracker, countLabel, labelOptions, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
 	import { problem } from './problem.ts';
 	import { historyTotals, inHistory, matches, moving, totals } from './sections.ts';
 	import { tick, untrack } from 'svelte';
@@ -172,10 +172,11 @@
 	const tabs = $derived(tabsFor(rows, torrent));
 	const filtered = $derived(!!(kindOn || q.trim() || trackKey || labelled)); // Unloaded torrents count on their tabs too (Torrent or Usenet filter included); other filters check loaded rows only.
 	const mo = $derived(moreOf({ rest: outside.rest, src: srcOn, partial: filtered, loaded: everyRow.filter((r) => r.client_item && (!srcOn || protocolOf(r) === srcOn)).length, canMore: outside.canMore }));
-	const tally = $derived(withRest(counts(rows, tabs), tabs, mo.extra));
+	const byStage = $derived(stageCounts(rows));
+	const tally = $derived(withRest(counts(rows, tabs, byStage), tabs, mo.extra));
 	const on = $derived(tabs.some((c) => c.key === show) ? show : ALL);
 	const onTab = $derived(tabs.find((c) => c.key === on));
-	const subs = $derived(withRest(subCounts(rows, onTab), onTab?.subs ?? [], mo.extra));
+	const subs = $derived(withRest(subCounts(rows, onTab, byStage), onTab?.subs ?? [], mo.extra));
 	const subOn = $derived(subs.some((x) => x.key === sub) ? sub : '');
 	const shown = $derived(pick(rows, tabs, on, subOn));
 	// Near the end of the list (or a list too short to scroll), the next torrents load by themselves.
@@ -194,7 +195,11 @@
 	}
 	const allQueue = $derived(typed.filter((r) => !inHistory(r)));
 	const isDone = $derived(on === 'done');
-	const newest = (a: DownloadRow, b: DownloadRow) => (b.finished_at || b.updated_at).localeCompare(a.finished_at || a.updated_at);
+	const newest = (a: DownloadRow, b: DownloadRow) => {
+		const tb = b.finished_at || b.updated_at || '';
+		const ta = a.finished_at || a.updated_at || '';
+		return tb < ta ? -1 : tb > ta ? 1 : 0;
+	};
 	const tabOrder = $derived(isDone ? [...shown].sort(newest) : shown);
 	// A sorted column overrides the tab's own order.
 	const list = $derived.by(() => {
@@ -343,11 +348,12 @@
 	const maxPane = () => Math.max(160, (colEl?.clientHeight ?? 600) - 140);
 	let psOpen = $state(false);
 	let psEl = $state<HTMLInputElement>();
-	// Several torrents use one bulk call; a single torrent and every Usenet job (which the bulk call cannot address) use their own call, so none is dropped.
+	// Several qBittorrent torrents use one bulk call; a single one and every other row (which the bulk call cannot address) use their own call, so none is dropped.
 	const runOn = (t: { rows: DownloadRow[] }, one: 'resume' | 'pause', many: BulkAction) => {
-		const tor = t.rows.filter((r) => protocolOf(r) === 'torrent' && !!r.downloader_id && !!r.hash);
+		const tor = [...byClient(t.rows).values()].flat();
 		if (tor.length > 1) onbulk?.(tor, many);
-		for (const r of t.rows) if (tor.length < 2 || !tor.includes(r)) onact?.(r, one);
+		const torSet = tor.length > 1 ? new Set(tor) : null;
+		for (const r of t.rows) if (!torSet || !torSet.has(r)) onact?.(r, one);
 	};
 	const barActs = $derived([
 		...(onadd ? [{ key: 'add', icon: 'plus' as const, label: t('downloads.bar.add'), hint: t('downloads.act.addHint'), disabled: false, run: () => onadd?.() }] : []),
@@ -536,7 +542,7 @@
 {#snippet pills()}
 	{#each tally as c (c.key)}
 		{@const t = tabs.find((x) => x.key === c.key)}
-		{@const so = t ? withRest(subCounts(rows, t), t.subs, mo.extra) : []}
+		{@const so = t ? withRest(subCounts(rows, t, byStage), t.subs, mo.extra) : []}
 		{@const open = on === c.key && so.length > 0}
 		<div class="pw" class:on={on === c.key} class:open class:leaf={on === c.key && !subOn} data-key={c.key}>
 			<button type="button" role="tab" class="tab" class:zero={c.count === 0} aria-selected={on === c.key} tabindex={on === c.key ? 0 : -1} data-nav data-testid="rail-item" data-key={c.key} data-count={c.count} onclick={() => choose(c.key)}><span class="lb">{c.label}</span>{#if !loading}<b class="n">{c.count}</b>{/if}</button>

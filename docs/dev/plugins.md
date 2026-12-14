@@ -359,6 +359,36 @@ Your page is told the theme the person picked in HolyArrs, `light` or `dark`. Us
 
 Then style both with `:root[data-theme='dark'] { ... }`.
 
+### Theme colours and fonts
+
+From HolyArrs 1.4.0 your page also gets the whole theme the person picked, with nothing to add to your script. HolyArrs puts a small style sheet and script at the start of every HTML file of your page; they set these CSS variables on `<html>` before your page first paints, and update them when the person changes theme or mode.
+
+| Variable | What it is |
+|---|---|
+| `--ha-bg` | The page background |
+| `--ha-surface`, `--ha-surface-2`, `--ha-surface-3` | Cards, fields, raised parts |
+| `--ha-line`, `--ha-line-strong` | Borders |
+| `--ha-text`, `--ha-text-muted` | Text and quieter text |
+| `--ha-accent` | The accent colour, for marks and outlines |
+| `--ha-accent-fill`, `--ha-on-accent` | A button's background and the words on it |
+| `--ha-accent-text` | Links and other accent-coloured words |
+| `--ha-good`, `--ha-warn`, `--ha-bad`, `--ha-info` | Status colours |
+| `--ha-radius` | Corner radius of cards |
+| `--ha-font`, `--ha-font-title` | Text and title fonts |
+
+`<html>` also carries `data-ha-mode` (`light` or `dark`) and `data-ha-theme` (the theme's name; `Custom` for a theme the person made). Give each variable a fallback so your page still looks right on older versions:
+
+```css
+body { color: var(--ha-text, #1d1d1f); font-family: var(--ha-font, system-ui); }
+button { background: var(--ha-accent-fill, #d42d24); color: var(--ha-on-accent, #fff); border-radius: var(--ha-radius, 12px); }
+```
+
+- Leave `body` without a background to show the theme's own background behind your page. A background you set yourself is kept.
+- With a theme other than the default, HolyArrs also sets the names it uses itself (`--bg`, `--surface-1` to `--surface-3`, `--line`, `--line-strong`, `--text`, `--text-muted`, `--accent`, `--accent-fill`, `--accent-text`, `--on-accent`, `--ok`, `--wait`, `--fail`, `--info`, `--r-card`, `--font-ui`), so a page already written with those names follows the theme. A page with no styles of its own gets the theme's text colour and font and a see-through background.
+- Your own CSS always wins over what HolyArrs adds, variables of the same name included. With a theme other than the default, text in the theme's colour that lands on a background you painted and can't be read there is turned black or white.
+- With the default theme only the `--ha-*` variables are set.
+- The font files of the built-in fonts are handed to your page; if one doesn't arrive, the next name in the font list is used.
+
 ## The sandbox
 
 Plugins run only when HolyArrs runs on Linux, which includes the Docker image. Each running plugin gets:

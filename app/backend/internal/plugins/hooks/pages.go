@@ -3,6 +3,7 @@ package hooks
 import (
 	"bytes"
 	"encoding/json"
+	"html"
 	"io"
 	"net/http"
 	"net/http/httptest"
@@ -68,18 +69,18 @@ func (h *Handlers) openPage(w http.ResponseWriter, r *http.Request) {
 func (h *Handlers) pageFile(w http.ResponseWriter, r *http.Request) {
 	pl, ok := h.pageToks.owner(r.PathValue("token"))
 	if !ok || !h.Reg.granted(pl, "pages.add") {
-		webserver.Fail(w, http.StatusNotFound, "this page has ended; open it again")
+		pageFailed(w, r, "this page has ended; open it again")
 		return
 	}
 	f := r.PathValue("path")
 	if !safeFile(f) {
-		webserver.Fail(w, http.StatusNotFound, "no such file")
+		pageFailed(w, r, "no such file")
 		return
 	}
 	raw, err := h.Reg.Broker.Call(r.Context(), pl, Pages, "file", map[string]string{"path": f}, 10*time.Second)
 	var a FeedAnswer
 	if err != nil || json.Unmarshal(raw, &a) != nil || a.Status != http.StatusOK || len(a.Body) > feedMax {
-		webserver.Fail(w, http.StatusNotFound, "no such file")
+		pageFailed(w, r, "no such file")
 		return
 	}
 	w.Header().Set("Content-Security-Policy", PageCSP)
@@ -96,7 +97,33 @@ func (h *Handlers) pageFile(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Referrer-Policy", "no-referrer")
 	w.Header().Set("Cache-Control", "no-store")
 	w.Header().Set("Content-Type", pageType(f))
+	if path.Ext(f) == ".html" {
+		a.Body = withThemeKit(a.Body)
+	}
 	_, _ = w.Write(a.Body)
+}
+
+// pageFailed answers a page file that can't be had. The frame's own page gets a
+// small dark or light page the frame may show, in the theme from its address:
+// the app's no-frame headers would make the browser show its own light error
+// page in the middle of a dark app (Safari can't tell the app the frame failed).
+// It stays a 404 with no script. Every other file gets the plain JSON error.
+func pageFailed(w http.ResponseWriter, r *http.Request, msg string) {
+	if r.Header.Get("Sec-Fetch-Dest") != "iframe" {
+		webserver.Fail(w, http.StatusNotFound, msg)
+		return
+	}
+	scheme, bg, fg := "light", "#ffffff", "#1d1d1f"
+	if r.URL.Query().Get("theme") == "dark" {
+		scheme, bg, fg = "dark", "#0b0b0c", "#f5f5f7"
+	}
+	hd := w.Header()
+	hd.Del("X-Frame-Options")
+	hd.Set("Content-Security-Policy", "sandbox; default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'")
+	hd.Set("Content-Type", "text/html; charset=utf-8")
+	hd.Set("Cache-Control", "no-store")
+	w.WriteHeader(http.StatusNotFound)
+	_, _ = io.WriteString(w, `<!doctype html><meta charset="utf-8"><meta name="color-scheme" content="`+scheme+`"><style>html{background:`+bg+`;color:`+fg+`;font:15px/1.5 system-ui,sans-serif}body{margin:24px}</style><p>`+html.EscapeString(msg)+`</p>`)
 }
 
 // pageType picks the type by name only, never from the plugin's word.

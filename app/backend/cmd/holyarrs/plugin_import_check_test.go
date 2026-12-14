@@ -7,7 +7,9 @@ import (
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins/hooks"
 )
 
@@ -144,5 +146,22 @@ func TestCheckAllStopAndForget(t *testing.T) {
 	got = checkAll(context.Background(), hooks.NewBroker(), nil, func(string) hooks.ImportCheckJob { return hooks.ImportCheckJob{} }, &tr)
 	if got.Answer != importer.CheckPass || len(tr.Now()) != 0 {
 		t.Fatalf("after: %+v, trouble %v", got, tr.Now())
+	}
+}
+
+// The check is always wired, but a plugin looks only once one checks imports:
+// with none, a pack's finished episodes need not wait for the whole torrent.
+func TestImportCheckOnOnlyWithAPlugin(t *testing.T) {
+	b := hooks.NewBroker()
+	b.Granted = func(string) []string { return []string{"sources.import-check"} }
+	b.Covers = func(held []string, need string) bool { return slices.Contains(held, need) }
+	im := &importer.Importer{}
+	wireImportCheck(im, b, func() *plugins.Engine { return nil }, &health.Engine{})
+	if im.Check == nil || im.CheckOn == nil || im.CheckOn() {
+		t.Fatalf("no plugin: check set %v, on %v", im.Check != nil, im.CheckOn != nil && im.CheckOn())
+	}
+	fakeChecker(t, b, "a", "pass", 0)
+	if !im.CheckOn() {
+		t.Fatal("a running checker does not count")
 	}
 }

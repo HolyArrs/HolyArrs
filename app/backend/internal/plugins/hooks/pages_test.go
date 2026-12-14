@@ -52,7 +52,7 @@ func TestPageFilesLoadFromTheSandbox(t *testing.T) {
 		rec := httptest.NewRecorder()
 		g.mux.ServeHTTP(rec, r)
 		h := rec.Header()
-		if rec.Code != http.StatusOK || rec.Body.String() != "file "+c.file {
+		if rec.Code != http.StatusOK || !strings.HasSuffix(rec.Body.String(), "file "+c.file) || strings.Contains(rec.Body.String(), "data-holyarrs-theme") != (c.dest == "iframe") {
 			t.Errorf("%s: %d %q", c.name, rec.Code, rec.Body)
 			continue
 		}
@@ -78,5 +78,42 @@ func TestPageFilesLoadFromTheSandbox(t *testing.T) {
 	g.mux.ServeHTTP(rec, httptest.NewRequest("GET", "/api/v1/plugin-page-files/nope/app.js", nil))
 	if rec.Code == http.StatusOK || rec.Header().Get("Access-Control-Allow-Origin") != "" {
 		t.Errorf("no token: %d, Allow-Origin %q", rec.Code, rec.Header().Get("Access-Control-Allow-Origin"))
+	}
+}
+
+// A page whose file can't be had shows a small page of the app's own in the
+// frame, in the theme from its address, never the browser's light error page
+// for a refused frame; other files keep the plain JSON error.
+func TestPageFileFailureShowsInTheFrame(t *testing.T) {
+	g := newRig(t, map[string][]string{"player": {"pages.add"}})
+	for _, c := range []struct {
+		name, theme, dest, ctype, bg string
+	}{
+		{"the frame, dark", "dark", "iframe", "text/html; charset=utf-8", "#0b0b0c"},
+		{"the frame, light", "light", "iframe", "text/html; charset=utf-8", "#ffffff"},
+		{"a script", "dark", "script", "application/json", ""},
+	} {
+		r := httptest.NewRequest("GET", "/api/v1/plugin-page-files/gone/index.html?theme="+c.theme, nil)
+		r.Header.Set("Sec-Fetch-Dest", c.dest)
+		rec := httptest.NewRecorder()
+		g.mux.ServeHTTP(rec, r)
+		h := rec.Header()
+		if rec.Code != http.StatusNotFound || h.Get("Content-Type") != c.ctype {
+			t.Errorf("%s: %d %q", c.name, rec.Code, h.Get("Content-Type"))
+			continue
+		}
+		if c.bg == "" {
+			continue
+		}
+		body := rec.Body.String()
+		if !strings.Contains(body, "background:"+c.bg) || !strings.Contains(body, "this page has ended; open it again") || strings.Contains(body, "<script") {
+			t.Errorf("%s: body %q", c.name, body)
+		}
+		if csp := h.Get("Content-Security-Policy"); !strings.Contains(csp, "frame-ancestors 'self'") || !strings.Contains(csp, "sandbox") || strings.Contains(csp, "script-src") {
+			t.Errorf("%s: CSP %q", c.name, csp)
+		}
+		if h.Get("X-Frame-Options") != "" || h.Get("Access-Control-Allow-Origin") != "" {
+			t.Errorf("%s: XFO %q, Allow-Origin %q", c.name, h.Get("X-Frame-Options"), h.Get("Access-Control-Allow-Origin"))
+		}
 	}
 }

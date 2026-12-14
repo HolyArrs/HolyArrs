@@ -103,12 +103,12 @@
 	@media (prefers-reduced-motion: reduce) { .ring .arc { transition: none; } }
 	.current { font-weight: 600; }
 	.current .ic { color: var(--accent); }
-	.label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--dur-fast) var(--ease-out) var(--label-delay, 0ms); }
+	.label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur, var(--dur-fast)) var(--ease-out) var(--label-delay, 0ms); }
 	kbd.label { flex: none; color: var(--text-muted); font: var(--t-footnote); }
 	.count { min-width: 22px; box-shadow: inset 0 0 0 1px var(--line); height: 20px; padding: 0 7px; display: grid; place-items: center; flex: none; border-radius: var(--r-pill); background: var(--surface-3); color: var(--text); font: 600 12px/1 var(--font-ui); font-variant-numeric: tabular-nums; transition: opacity var(--dur-fast) var(--ease-out); }
 	.flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
 	:global(.ui-sidebar.collapsed) .ui-sbi .flag { position: absolute; top: 6px; inset-inline-end: 8px; }
-	:global(.ui-sidebar.collapsed) .ui-sbi .label { opacity: 0; }
+	:global(.ui-sidebar.collapsed) .ui-sbi .label { opacity: 0; text-overflow: clip; }
 	:global(.ui-sidebar.collapsed) .ui-sbi .count { position: absolute; top: 1px; inset-inline: auto 1px; min-width: 16px; height: 16px; padding: 0 4px; font-size: 10px; background: var(--accent-fill); color: var(--text-on-red); }
 	/* The dot as a button: a 44px target over the end of the row, outside the link. */
 	.flag-pop { position: absolute; z-index: 2; inset-inline-end: 0; top: 50%; translate: 0 -50%; }

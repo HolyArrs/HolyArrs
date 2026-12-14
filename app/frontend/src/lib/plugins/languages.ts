@@ -27,7 +27,9 @@ export function nameIn(code: string, locale: string): string {
 	try {
 		const [a, b] = code.split('-');
 		const tag = b ? `${a}-${b.toUpperCase()}` : a;
-		return new Intl.DisplayNames([locale, 'en'], { type: 'language' }).of(tag) ?? englishName(code);
+		const name = new Intl.DisplayNames([locale, 'en'], { type: 'language' }).of(tag) ?? englishName(code);
+		// Many languages write these in lower case inside a sentence; a list starts each with a capital. Georgian has none.
+		return locale === 'ka' ? name : name.replace(/^\p{Ll}/u, (c) => c.toLocaleUpperCase(locale));
 	} catch {
 		return englishName(code);
 	}
@@ -45,4 +47,11 @@ export function matchLanguage(code: string, term: string): boolean {
 /** The Install or Remove button in a language's card, to take focus back after the card changes. */
 export function languageAction(root: ParentNode, code: string): HTMLElement | null {
 	return root.querySelector<HTMLElement>(`[data-testid="language-row"][data-id="${code.replace(/[^a-z0-9-]/gi, "")}"] .st button`);
+}
+
+export { languageHistory, rememberLanguage } from '#lib/core/i18n/language-packs.svelte.ts';
+
+/** The language to switch to when `removed` goes: the newest earlier one still installed, else English. */
+export function languageAfterRemove(history: string[], removed: string, installed: string[]): string {
+	return history.find((c) => c !== removed && installed.includes(c)) ?? 'en';
 }

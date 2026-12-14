@@ -13,6 +13,7 @@ import (
 	"io"
 	"io/fs"
 	"log"
+	"maps"
 	"os"
 	"path"
 	"path/filepath"
@@ -71,9 +72,13 @@ type ThemePacks struct {
 	// Engine gives the HTTP client and the app version.
 	Engine *Engine
 
-	mu   sync.Mutex
-	st   *themeState
-	busy map[string]bool
+	mu sync.Mutex
+	st *themeState
+	// prev holds packs fetched for a look before install, by id (a few).
+	prev map[string]previewPack
+	// prevOrder is prev's ids, oldest first.
+	prevOrder []string
+	busy      map[string]bool
 	// last is the last list that checked out, kept for when the list
 	// address can't be reached.
 	last *List
@@ -195,9 +200,25 @@ func (t *ThemePacks) Install(ctx context.Context, id string) error {
 		return fmt.Errorf("%s is already being installed", id)
 	}
 	defer t.release(id)
+	en, packed, err := t.fetchListed(ctx, id, func(en Entry) bool {
+		t.mu.Lock()
+		defer t.mu.Unlock()
+		cur, had := t.load().Packs[id]
+		return had && cur.Version == en.Version && cur.SHA256 == en.SHA256
+	})
+	if err != nil || packed == nil {
+		return err
+	}
+	return t.keep(packed, id, en.Version, themeSourceRepo)
+}
+
+// fetchListed downloads the newest listed pack for id and checks it against
+// the signed list's hash. When have says the listed entry is already held,
+// nothing is downloaded and the pack is nil.
+func (t *ThemePacks) fetchListed(ctx context.Context, id string, have func(Entry) bool) (Entry, []byte, error) {
 	list, err := t.fetchList(ctx)
 	if err != nil {
-		return err
+		return Entry{}, nil, err
 	}
 	var en Entry
 	found := false
@@ -207,16 +228,13 @@ func (t *ThemePacks) Install(ctx context.Context, id string) error {
 		}
 	}
 	if !found {
-		return fmt.Errorf("%w: %s", ErrNotListed, id)
+		return en, nil, fmt.Errorf("%w: %s", ErrNotListed, id)
 	}
 	if t.tooOld(en.MinAppVersion) {
-		return fmt.Errorf("%w: needs HolyArrs %s or newer", ErrNeedsNewerApp, en.MinAppVersion)
+		return en, nil, fmt.Errorf("%w: needs HolyArrs %s or newer", ErrNeedsNewerApp, en.MinAppVersion)
 	}
-	t.mu.Lock()
-	cur, had := t.load().Packs[id]
-	t.mu.Unlock()
-	if had && cur.Version == en.Version && cur.SHA256 == en.SHA256 {
-		return nil
+	if have(en) {
+		return en, nil, nil
 	}
 	rel := en.FileURL
 	if rel == "" {
@@ -224,17 +242,17 @@ func (t *ThemePacks) Install(ctx context.Context, id string) error {
 	}
 	body, err := t.fetcher().fetchBody(ctx, rel, maxThemePack)
 	if err != nil {
-		return err
+		return en, nil, err
 	}
 	packed, err := readCapped(body, maxThemePack)
 	body.Close()
 	if err != nil {
-		return err
+		return en, nil, err
 	}
 	if got := sha256Hex(packed); got != en.SHA256 {
-		return fmt.Errorf("%w: theme pack %s, list %s", ErrHashMismatch, got, en.SHA256)
+		return en, nil, fmt.Errorf("%w: theme pack %s, list %s", ErrHashMismatch, got, en.SHA256)
 	}
-	return t.keep(packed, id, en.Version, themeSourceRepo)
+	return en, packed, nil
 }
 
 // Remove deletes an installed pack.
@@ -313,7 +331,7 @@ func (t *ThemePacks) Themes() []accounts.PackTheme {
 	for id := range st.Packs {
 		ids = append(ids, id)
 	}
-	packs := st.Packs
+	packs := maps.Clone(st.Packs)
 	t.mu.Unlock()
 	slices.Sort(ids)
 	var out []accounts.PackTheme

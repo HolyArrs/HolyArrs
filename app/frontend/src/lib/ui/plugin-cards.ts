@@ -193,3 +193,14 @@ export function themedPage(url: string, theme: 'light' | 'dark'): string {
 	const path = url.slice(0, at);
 	return `${path}${path.includes('?') ? '&' : '?'}theme=${theme}${url.slice(at)}`;
 }
+
+/**
+ * Whether a plugin page's frame got an error instead of the page. Browsers fire the frame's load event either way and
+ * show their own light error page, so the app reads the frame's own entry in the page's resource timings: status 0 is a
+ * refused or broken answer (Chrome), 400 and up an error (Firefox). No entry or no status (Safari) counts as loaded.
+ */
+export function pageLoadFailed(entries: readonly { initiatorType?: string; responseStatus?: number }[]): boolean {
+	const e = entries.filter((x) => x.initiatorType === 'iframe').at(-1);
+	if (!e || typeof e.responseStatus !== 'number') return false;
+	return e.responseStatus === 0 || e.responseStatus >= 400;
+}

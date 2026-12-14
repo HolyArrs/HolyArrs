@@ -16,7 +16,7 @@ Themes change how HolyArrs looks: colours, fonts, backgrounds and a little motio
 ## Install and apply a theme
 
 1. Open **Add-ons** > **Themes**.
-2. Browse the list. Each card shows a light and a dark preview.
+2. Browse the list. Each card shows a light and a dark preview. A theme you have not installed still shows its real look: HolyArrs fetches it for the preview without installing it.
 3. Select **Install** on the theme you like.
 4. Select **Apply**. The whole app changes straight away.
 

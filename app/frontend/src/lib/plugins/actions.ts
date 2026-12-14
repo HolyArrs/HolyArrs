@@ -16,10 +16,12 @@ export function wheelSideways(node: HTMLElement) {
 export function fitChips(node: HTMLElement) {
 	const fit = () => {
 		const drops = [...node.querySelectorAll<HTMLElement>('[data-drop]')];
+		const day = node.querySelector<HTMLElement>('.dchip');
 		for (const d of drops) d.hidden = false;
+		if (day) day.hidden = false;
 		node.classList.remove('sdate', 'tight', 'tighter');
 		const over = () => node.scrollWidth > node.clientWidth + 1;
-		const steps = [() => drops.forEach((d) => (d.hidden = true)), () => node.classList.add('sdate'), () => node.classList.add('tight'), () => node.classList.add('tighter')];
+		const steps = [() => drops.forEach((d) => (d.hidden = true)), () => node.classList.add('sdate'), () => node.classList.add('tight'), () => node.classList.add('tighter'), () => { if (day) day.hidden = true; }];
 		for (const step of steps) {
 			if (!over()) break;
 			step();

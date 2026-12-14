@@ -62,16 +62,11 @@ type ArtworkCache struct {
 	// size is the cache's bytes, counted by the first trim and kept up by
 	// each download (listing a large cache takes seconds, so it is listed
 	// only when the count goes over the cap); trims counts the listings.
-	trimMu     sync.Mutex
-	writeMu    sync.Mutex
-	setCap     atomic.Int64 // SetCap's cap, over Cap when set
-	size       int64
-	counted    bool
-	trims      int
-	usageFiles int
-	usageBytes int64
-	usageValid bool
-	usageGen   uint64
+	trimMu  sync.Mutex
+	setCap  atomic.Int64 // SetCap's cap, over Cap when set
+	size    int64
+	counted bool
+	trims   int
 }
 
 // TVMazeImages is TVmaze's picture host (posters for shows whose details
@@ -350,6 +345,7 @@ func (c *ArtworkCache) download(ctx context.Context, url string, reject func(htt
 	}
 	defer resp.Body.Close()
 	name := ArtworkName(url)
+	path := filepath.Join(c.Dir, name)
 	chk := filepath.Join(c.Dir, checkName(name))
 	if resp.StatusCode == http.StatusNotModified && etag != "" {
 		now := time.Now()
@@ -390,13 +386,12 @@ func (c *ArtworkCache) download(ctx context.Context, url string, reject func(htt
 			}
 		}
 	}
-	_, delta, err := c.commitWrite(tmp.Name(), name, n, false)
-	if err != nil {
+	if err := os.Rename(tmp.Name(), path); err != nil {
 		_ = os.Remove(tmp.Name())
 		// A new picture another download stored first (it may be open
 		// for a Reader, so it cannot be replaced on Windows) is the same
 		// picture: that is a success.
-		if _, serr := c.statEntry(name); serr == nil && etag == "" {
+		if _, serr := os.Stat(path); serr == nil && etag == "" {
 			return resp.StatusCode, nil
 		}
 		return resp.StatusCode, err
@@ -407,7 +402,7 @@ func (c *ArtworkCache) download(ctx context.Context, url string, reject func(htt
 	if IsTMDBPicture(url) {
 		_ = os.WriteFile(filepath.Join(c.Dir, tmdbName(name)), []byte(url), 0o640)
 	}
-	c.added(delta)
+	c.added(n)
 	return resp.StatusCode, nil
 }
 
@@ -479,11 +474,8 @@ func (c *ArtworkCache) refreshTMDB(url string, sweep bool) {
 	}
 	if sweep {
 		if st, err := os.Stat(pic); err != nil || time.Since(st.ModTime()) > tmdbIdle {
-			c.writeMu.Lock()
 			_ = os.Remove(pic)
 			_ = os.Remove(mark)
-			c.invalidateUsage()
-			c.writeMu.Unlock()
 			return
 		}
 	}
@@ -508,11 +500,8 @@ func (c *ArtworkCache) refreshTMDB(url string, sweep bool) {
 		_, err := c.download(ctx, url, nil, "", true)
 		var se *ArtworkStatusError
 		if errors.As(err, &se) && (se.Code == http.StatusNotFound || se.Code == http.StatusGone) {
-			c.writeMu.Lock()
 			_ = os.Remove(pic)
 			_ = os.Remove(mark)
-			c.invalidateUsage()
-			c.writeMu.Unlock()
 		}
 	}
 	if sweep {
@@ -545,11 +534,8 @@ func (c *ArtworkCache) SweepTMDB() {
 			c.refreshTMDB(url, true)
 			continue
 		}
-		c.writeMu.Lock()
 		_ = os.Remove(filepath.Join(c.Dir, name))
 		_ = os.Remove(mark)
-		c.invalidateUsage()
-		c.writeMu.Unlock()
 	}
 }
 
@@ -572,10 +558,6 @@ func (c *ArtworkCache) KeepTMDBFresh(ctx context.Context) {
 func (c *ArtworkCache) added(n int64) {
 	c.mu.Lock()
 	c.size += n
-	if c.size < 0 {
-		c.size = 0
-		c.counted = false
-	}
 	over := !c.counted || c.size > c.limit()
 	c.mu.Unlock()
 	if over {
@@ -631,7 +613,6 @@ func (c *ArtworkCache) trim() {
 	limit := c.limit()
 	c.mu.Lock()
 	done := c.counted && c.size <= limit // another trim just ran
-	gen := c.usageGen
 	c.mu.Unlock()
 	if done {
 		return
@@ -649,45 +630,31 @@ func (c *ArtworkCache) trim() {
 	var total int64
 	kept := keptSet(es)
 	for _, e := range es {
-		name := e.Name()
-		if e.IsDir() || strings.HasPrefix(name, ".") || kept[name] {
+		// A kept one is a plugin's picture: it can't be fetched again.
+		if e.IsDir() || strings.HasPrefix(e.Name(), ".") || kept[e.Name()] {
 			continue
 		}
 		if in, err := e.Info(); err == nil {
-			fs = append(fs, f{filepath.Join(c.Dir, name), in.Size(), in.ModTime()})
+			fs = append(fs, f{filepath.Join(c.Dir, e.Name()), in.Size(), in.ModTime()})
 			total += in.Size()
 		}
 	}
-	remaining := len(fs)
 	if total > limit {
 		sort.Slice(fs, func(i, j int) bool { return fs[i].at.Before(fs[j].at) })
 		for _, x := range fs {
 			if total <= limit-limit/10 {
 				break
 			}
-			c.writeMu.Lock()
-			removed := os.Remove(x.path) == nil
-			if removed {
+			if os.Remove(x.path) == nil {
+				total -= x.size
 				base := filepath.Base(x.path)
 				_ = os.Remove(filepath.Join(c.Dir, checkName(base)))
 				_ = os.Remove(filepath.Join(c.Dir, tmdbName(base)))
 			}
-			c.writeMu.Unlock()
-			if removed {
-				total -= x.size
-				remaining--
-			}
 		}
 	}
 	c.mu.Lock()
-	if c.usageGen == gen {
-		c.size, c.counted = total, true
-		c.usageFiles, c.usageBytes, c.usageValid = remaining, total, true
-	} else {
-		c.counted = false
-		c.usageValid = false
-	}
-	c.usageGen++
+	c.size, c.counted = total, true
 	c.trims++
 	c.mu.Unlock()
 }

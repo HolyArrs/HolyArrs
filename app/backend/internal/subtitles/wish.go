@@ -184,7 +184,7 @@ func pickWish(rows []Wish, kind string, st Settings, versionID, itemID int64) Re
 // wishResolver resolves many wishes in one pass: it reads the settings once
 // and each title's kind and wish rows once, instead of three queries per Item.
 type wishResolver struct {
-	db     *sql.DB
+	db     reader
 	st     Settings
 	titles map[int64]*titleWishes
 	loads  int // titles read, for tests
@@ -196,7 +196,7 @@ type titleWishes struct {
 	err  error
 }
 
-func newWishResolver(ctx context.Context, db *sql.DB) *wishResolver {
+func newWishResolver(ctx context.Context, db reader) *wishResolver {
 	return &wishResolver{db: db, st: ReadSettings(ctx, db), titles: map[int64]*titleWishes{}}
 }
 

@@ -37,6 +37,10 @@ Open **Sort & filter** and pick **Has missing episodes** under **Status**. It li
 
 **Missing** is narrower: it counts only episodes that are kept up to date.
 
+## Show only your titles
+
+Open **Sort & filter** and pick **My Stuff**. It keeps the titles you follow or have watched, requests included. The choice is remembered for you in this browser until you clear it. Unfollowing a title takes it out, unless you have watched it.
+
 ## Filter by Library folder
 
 People who manage the Library can open **Sort & filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.

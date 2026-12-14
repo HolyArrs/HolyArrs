@@ -3,7 +3,8 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
-	import { SitesSection } from '#lib/plugins/index.ts';
+	import { SitesSection } from '#lib/sources/index.ts';
+	import { AddOnHub, AddSheet, flagSvg } from '#lib/plugins/index.ts';
 	import AddOnsTabs from '../AddOnsTabs.svelte';
 	import '../../(frame)/settings-content.css';
 </script>
@@ -13,7 +14,7 @@
 {#if session.s.role === 'owner'}
 	<AddOnsTabs />
 	<div data-testid="addons-indexers">
-		<SitesSection />
+		<SitesSection Hub={AddOnHub} Sheet={AddSheet} {flagSvg} />
 	</div>
 {:else}
 	<EmptyState icon="shield" title={t('plugins.title')} text={t('plugins.ownerOnly')} />

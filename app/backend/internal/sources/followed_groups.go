@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"log"
 	"strings"
@@ -99,6 +100,42 @@ func (gs groupFolds) isNew(ctx context.Context, db *sql.DB, sourceID int64, name
 	var n int
 	_ = db.QueryRowContext(ctx, "SELECT EXISTS (SELECT 1 FROM group_releases WHERE source_id = ? AND name = ?)", sourceID, name).Scan(&n)
 	return n == 0
+}
+
+const groupReleasesNotedBatchSQL = `SELECT name FROM group_releases
+WHERE source_id = ? AND name IN (SELECT value FROM json_each(?))`
+
+// notedSet returns the subset of names already stored in group_releases for sourceID.
+func (gs groupFolds) notedSet(ctx context.Context, db *sql.DB, sourceID int64, names []string) (map[string]bool, error) {
+	if len(gs) == 0 || len(names) == 0 {
+		return nil, nil
+	}
+	seen := make(map[string]struct{}, len(names))
+	uniq := make([]string, 0, len(names))
+	for _, name := range names {
+		if _, ok := seen[name]; !ok {
+			seen[name] = struct{}{}
+			uniq = append(uniq, name)
+		}
+	}
+	raw, err := json.Marshal(uniq)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := db.QueryContext(ctx, groupReleasesNotedBatchSQL, sourceID, string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := make(map[string]bool, len(uniq))
+	for rows.Next() {
+		var name string
+		if err := rows.Scan(&name); err != nil {
+			return nil, err
+		}
+		out[name] = true
+	}
+	return out, rows.Err()
 }
 
 // groupKind guesses movie, show or music from a parsed name.

@@ -237,20 +237,9 @@ func (m *Manager) ControlItem(ctx context.Context, downloaderID int64, hash stri
 	if err := database.Get(ctx, m.Store.Read(), "downloaders", downloaderID, &dr); err != nil || dr.Removed {
 		return ErrNoDownloader
 	}
-	var h string
-	var err error
-	switch dr.Protocol {
-	case "torrent":
-		if h, err = qbitHash(hash); err != nil {
-			return ErrNotFound
-		}
-	case "usenet":
-		// A Usenet job id goes out exactly as the client wrote it.
-		if h, err = UsenetID(hash); err != nil {
-			return ErrNotFound
-		}
-	default:
-		return ErrNotSupported
+	h, err := clientItemKey(dr, hash)
+	if err != nil {
+		return err
 	}
 	err = m.ControlEngine(ctx, dr, func(e Engine) error { return call(e, h) })
 	if err == nil && write {

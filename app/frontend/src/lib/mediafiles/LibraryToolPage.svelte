@@ -15,7 +15,7 @@
 <style>
 	/* Page children are styled through :global so each tool page can reuse these class names. */
 	.tp { display: flex; flex-direction: column; gap: 14px; padding-bottom: 48px; min-width: 0;
-		--sheet-a: light-dark(#ffffff, #212126); --sheet-b: light-dark(#f6f7fa, #17171a);
+		--sheet-a: var(--theme-sheet-a, light-dark(#ffffff, #212126)); --sheet-b: var(--theme-sheet-b, light-dark(#f6f7fa, #17171a));
 		--edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 95%), rgb(255 255 255 / 10%)), inset 0 0 0 1px light-dark(rgb(30 36 58 / 9%), rgb(255 255 255 / 6%));
 		--drop: 0 1px 2px light-dark(rgb(20 24 40 / 5%), rgb(0 0 0 / 40%)), 0 18px 32px -20px light-dark(rgb(20 24 40 / 30%), rgb(0 0 0 / 85%)); }
 

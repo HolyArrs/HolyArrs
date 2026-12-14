@@ -161,6 +161,15 @@ function modeVars(t: ThemeFile, mode: Mode, o: ApplyOptions): Record<string, str
 	out['--accent-fill-hover'] = `color-mix(in srgb, ${pal.accent} ${fill - 6}%, #000)`;
 	out['--sidebar-solid'] = solid(mode === 'dark' ? 'surface-1' : 'surface-2');
 	out['--surface-1-solid'] = solid('surface-1');
+	// Sheets (the library list and tool pages, History's filter menu, the Requests glass) keep their own grey gradient only with the
+	// HolyArrs surfaces; any other palette paints them from its own surface, so a theme never leaves a neutral grey panel behind.
+	const own = BUILT_IN[0][mode] as Record<string, string> | undefined;
+	if (!own || ['bg', 'surface-1', 'surface-2', 'surface-3'].some((k) => pal[k] !== own[k])) {
+		out['--theme-sheet-a'] = 'var(--surface-1)'; out['--theme-sheet-b'] = 'var(--surface-1)';
+		// Menus that float over the page take the solid surface; the glass panels over posters (Requests, Reports) a tinted see-through one.
+		out['--theme-float'] = solid('surface-1');
+		out['--theme-glass-a'] = `color-mix(in srgb, ${solid('surface-1')} 72%, transparent)`; out['--theme-glass-b'] = `color-mix(in srgb, ${solid('surface-1')} 80%, transparent)`;
+	}
 	// Particle themes: cards let a little of the drawing through (--card-veil, tokens.css), so it is not only in the gutters.
 	// Under Reduce motion or with Show particles off the veil is 100% and cards are as solid as ever.
 	const veil = sectionValue(t, mode, 'surface', 'veil');

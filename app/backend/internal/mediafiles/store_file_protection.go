@@ -5,6 +5,7 @@ import (
 	"database/sql"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // ProtectedAt reports whether a File of the Version at one of the paths is
@@ -43,6 +44,16 @@ func FileProtected(ctx context.Context, q database.Querier, fileID int64) (bool,
 	var protected int
 	err := q.QueryRowContext(ctx, "SELECT protected FROM files WHERE id = ?", fileID).Scan(&protected)
 	return protected == 1, err
+}
+
+// InsertFoundTx records a file found on disk in a Library folder. A removed
+// title that still has it recorded lets go of it, so it has one owner.
+func InsertFoundTx(ctx context.Context, tx *sql.Tx, libraryFolderID int64, f *File, by domain.Actor) (int64, error) {
+	if _, err := tx.ExecContext(ctx, `DELETE FROM files WHERE relative_path = ? AND state IN ('present', 'missing') AND version_id IN
+		(SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ? AND t.state = 'removed')`, f.RelativePath, libraryFolderID); err != nil {
+		return 0, err
+	}
+	return database.Insert(tx, "files", f, by)
 }
 
 // PresentFileAt reports whether a present File sits at the Library-relative path.

@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { emptySearchKey } from '#lib/discover/index.ts';
-	import { LibraryDialogs, LibraryRelinkDialog, LibraryRemoveDialog, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibraryFolderRow, LibrarySortFilter, LibraryToolbar, folderChoicesFor, anchorOf, grow, lander, linkedPeople, listWaits, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
+	import { LibraryDialogs, LibraryRelinkDialog, LibraryRemoveDialog, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibraryFolderRow, LibrarySortFilter, LibraryToolbar, folderChoicesFor, anchorOf, grow, lander, linkedPeople, listWaits, createLibraryMarks, rememberMine, remembersMine, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
 		import Icon from '#lib/ui/Icon.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -59,7 +59,7 @@
 	$effect(() => {
 		const p = params();
 		kind = readKind(p.get('kind'));
-		filter = ((r) => ({ ...r, folder: folderFor(r.folder, kind, folders, canManage) }))(readFilter(p));
+		filter = ((r) => ({ ...r, mine: r.mine || untrack(() => remembersMine(p, session.s?.id)), folder: folderFor(r.folder, kind, folders, canManage) }))(readFilter(p));
 		sort = readSort(p, kind);
 		q = p.get('q')?.slice(0, 256) ?? '';
 		groupSets = p.get('group') === 'series';
@@ -196,10 +196,9 @@
 	const allMissing = $derived.by(() => (!grouped || missingMode === 'off' || !flow ? ([] as ExploreCard[]) : missingToAdd(series, missingByTmdb, flow)));
 	// Titles with subtitles still wanted (movies and TV shows), from the same list the subtitles search uses.
 	let subsTitles = $state<Set<number> | null>(null);
-	// Titles anybody watched, for the owner's and admins' filter; null while watch history is off or unread.
-	let anyoneWatched = $state<Set<number> | null>(null);
 	const seesAnyone = $derived(session.can('users') && !session.kid);
-	const ctx = $derived<FilterContext>({ askers: (t) => linkedPeople(t).map((p) => p.id), me: myId, seriesOf: (t) => seriesOfTitle.get(t.id), subsMissing: (t) => !!subsTitles?.has(t.id), watchedAnyone: anyoneWatched ? (t) => anyoneWatched!.has(t.id) : undefined });
+	const marks = createLibraryMarks(() => seesAnyone);
+	const ctx = $derived<FilterContext>({ askers: (t) => linkedPeople(t).map((p) => p.id), me: myId, seriesOf: (t) => seriesOfTitle.get(t.id), subsMissing: (t) => !!subsTitles?.has(t.id), mine: marks.mine, watchedAnyone: marks.anyone ? (t) => marks.anyone!.has(t.id) : undefined });
 	const ofThisKind = $derived(titles.filter((t) => ofKind(t, kind) && matchesTitleQuery(t, query, indexedIds)));
 	const counts = $derived(filterCounts(ofThisKind, filter, ctx));
 	const shown = $derived(sortTitles(ofThisKind.filter((t) => passes(t, filter, ctx)), sort.key, sort.dir));
@@ -250,6 +249,7 @@
 	let sortOpen = $state(false);
 	function setFilter(patch: Partial<FilterState>) {
 		filter = { ...filter, ...patch };
+		if ('mine' in patch) rememberMine(session.s?.id, !!patch.mine);
 		syncUrl();
 	}
 	function clearSearch() {
@@ -259,6 +259,7 @@
 	}
 	function clearFilters() {
 		filter = { ...noFilter };
+		rememberMine(session.s?.id, false);
 		clearSearch();
 	}
 	function setSort(key: SortKey, dir?: SortDir) {
@@ -287,7 +288,7 @@
 			sort = { ...sv.sort };
 			saveSort(myId ?? session.s?.id, kind, sort);
 		}
-		setFilter(sv.filter);
+		setFilter({ mine: false, ...sv.filter });
 	}
 	function forget(name: string) {
 		saved = saved.filter((s) => s.name !== name);
@@ -443,13 +444,6 @@
 		if (Date.now() - subsAt < 60_000) return;
 		subsAt = Date.now();
 		void reading(waiting, 'subs', api.get<{ titles: { id: number }[] }>('/subtitles/missing?limit=1')).then((r) => (subsTitles = new Set((r.titles ?? []).map((x) => x.id))), () => {});
-	});
-	// What anybody watched: read at most once a minute.
-	let anyoneAt = 0;
-	$effect(() => {
-		if (!seesAnyone || Date.now() - anyoneAt < 60_000) return;
-		anyoneAt = Date.now();
-		void api.get<{ enabled: boolean; titles: number[] }>('/library/watched-by-anyone').then((r) => (anyoneWatched = r.enabled ? new Set(r.titles ?? []) : null), () => {});
 	});
 	async function searchMissingSubs() {
 		subsSearching = true;
@@ -748,6 +742,7 @@
 			{#if filter.codec}<Chip label={codecLabel(filter.codec)} selected onclick={() => setFilter({ codec: '' })} onremove={() => setFilter({ codec: '' })} />{/if}
 			{#if filter.resolution}<Chip label={resolutionLabel(filter.resolution)} selected onclick={() => setFilter({ resolution: 0 })} onremove={() => setFilter({ resolution: 0 })} />{/if}
 			{#if filter.subs}<Chip label={tr('library.page.missingSubs')} selected onclick={() => setFilter({ subs: false })} onremove={() => setFilter({ subs: false })} />{/if}
+			{#if filter.mine}<Chip label={tr('mediafiles.myStuff')} selected onclick={() => setFilter({ mine: false })} onremove={() => setFilter({ mine: false })} />{/if}
 			{#if filter.watched}<Chip label={tr('mediafiles.watched.byAnyone')} selected onclick={() => setFilter({ watched: false })} onremove={() => setFilter({ watched: false })} />{/if}
 			{#if filter.copies}<Chip label={tr('mediafiles.copies.moreThanOne')} selected onclick={() => setFilter({ copies: false })} onremove={() => setFilter({ copies: false })} />{/if}
 			{#if filter.length}<Chip label={tr('mediafiles.sortFilter.lengthOff')} selected onclick={() => setFilter({ length: false })} onremove={() => setFilter({ length: false })} />{/if}
@@ -774,7 +769,7 @@
 <LibraryDialogs bind:copyDialog bind:missingDialog bind:saveDialog bind:copyPreview bind:saveName {busy} better={filter.status === 'better'} missingCount={filter.status === 'better' ? betterCount : missingCount} {searchingAll} {findCopies} searchAllMissing={searchAll} {saveCurrent} bind:renameDialog bind:renameIds {renamed} bind:audioDialog bind:audioCodes audioCount={audioIds.length} {setAudio} />
 
 {#snippet sortFilter()}
-	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} {subsTitles} {anyoneWatched} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets bind:missingMode {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
+	<LibrarySortFilter {kind} {sort} {filter} {counts} {askers} {series} {folders} {subsTitles} anyoneWatched={marks.anyone} {loaded} {myId} {canManage} anyPart={!partOff('movies') || !partOff('shows') || !partOff('music')} {deletedCount} bind:groupSets bind:missingMode {phone} {view} {sizeItems} foot={panelFoot} {setSort} {setFilter} {syncUrl} onclose={() => (sortOpen = false)} />
 {/snippet}
 
 {#snippet panelFoot()}{@render savedFilters(false)}{/snippet}
@@ -786,7 +781,7 @@
 <style>
 	.library { display: flex; flex-direction: column; gap: 14px; padding-bottom: 48px; min-width: 0;
 		/* The sheet Home's tiles and the Requests cards are made of: lit from above, a hairline, one long soft shadow. */
-		--sheet-a: light-dark(#ffffff, #212126); --sheet-b: light-dark(#f6f7fa, #17171a);
+		--sheet-a: var(--theme-sheet-a, light-dark(#ffffff, #212126)); --sheet-b: var(--theme-sheet-b, light-dark(#f6f7fa, #17171a));
 		--edge: inset 0 1px 0 light-dark(rgb(255 255 255 / 95%), rgb(255 255 255 / 10%)), inset 0 0 0 1px light-dark(rgb(30 36 58 / 9%), rgb(255 255 255 / 6%));
 		--drop: 0 1px 2px light-dark(rgb(20 24 40 / 5%), rgb(0 0 0 / 40%)), 0 18px 32px -20px light-dark(rgb(20 24 40 / 30%), rgb(0 0 0 / 85%)); }
 	.library.selecting { padding-bottom: 112px; }

@@ -21,7 +21,7 @@
 </nav>
 
 <style>
-	.kinds { display: flex; gap: 4px; margin-block-end: var(--s-4, 16px); border-block-end: 1px solid var(--line); }
+	.kinds { display: flex; flex-wrap: wrap; gap: 4px; margin-block-end: var(--s-4, 16px); border-block-end: 1px solid var(--line); }
 	a { position: relative; display: inline-flex; align-items: center; min-height: 40px; padding: 0 12px; color: var(--text-muted); font: var(--t-callout); font-weight: 600; text-decoration: none; }
 	a:hover { color: var(--text); }
 	a.on { color: var(--text); }

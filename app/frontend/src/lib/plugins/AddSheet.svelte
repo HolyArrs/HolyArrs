@@ -1,6 +1,7 @@
 <script lang="ts">
 	// The Add sheet of the plugins page: two ways to make a plugin.
 	// "Build with AI" shows a one-line prompt and copies it; "Build with code" links to the guide and the template.
+	import { tick } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { copyText } from '#lib/ui/clipboard.ts';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -11,9 +12,15 @@
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
-	import { AI_PROMPT, DEV_STEPS } from './ai-prompt.ts';
+	import { AI_PROMPT as PLUGIN_PROMPT, DEV_STEPS as PLUGIN_STEPS, INDEXER_AI_PROMPT, INDEXER_STEPS, LANGUAGE_AI_PROMPT, LANGUAGE_STEPS } from './ai-prompt.ts';
 	import type { PluginOverview } from './types.ts';
-	let { open = $bindable(false), ov = null, reload = async () => {} }: { open?: boolean; ov?: PluginOverview | null; reload?: () => Promise<void> } = $props();
+	let { open = $bindable(false), ov = null, reload = async () => {}, kind = 'plugin' }: { open?: boolean; ov?: PluginOverview | null; reload?: () => Promise<void>; kind?: 'plugin' | 'indexer' | 'language' } = $props();
+	// Indexers (site cards) use the same window: their own prompt, guide and template, plus a row to ask for a site.
+	const ix = $derived(kind === 'indexer');
+	const lg = $derived(kind === 'language');
+	const AI_PROMPT = $derived(lg ? LANGUAGE_AI_PROMPT : ix ? INDEXER_AI_PROMPT : PLUGIN_PROMPT);
+	const DEV_STEPS: { guide: string; template: string; glossary?: string; ask?: string } = $derived(lg ? LANGUAGE_STEPS : ix ? INDEXER_STEPS : PLUGIN_STEPS);
+	const title = $derived(t(lg ? 'plugins.addLangTitle' : ix ? 'plugins.addIxTitle' : 'plugins.addTitle'));
 
 	// Developer mode: unsigned plugins from a folder on this server, in the same sandbox.
 	let devBusy = $state(false);
@@ -67,18 +74,20 @@
 	async function chooseAi() {
 		pick = 'ai';
 		copied.prompt = '';
-		await copy('prompt', AI_PROMPT, null, true);
+		await tick();
+		await copy('prompt', AI_PROMPT, promptBox, true);
 	}
 
 </script>
 
 
-<Sheet bind:open size="md" title={t('plugins.addTitle')}>
+<Sheet bind:open size="md" {title}>
 	<div class="addsheet" data-testid="plugins-add-sheet">
-		<p class="small muted">{t('plugins.addIntro')}</p>
-		<AddChoices label={t('plugins.addTitle')} onpick={(id) => (id === 'ai' ? chooseAi() : (pick = 'dev'))} items={[
-			{ id: 'ai', icon: 'sparkle', title: t('plugins.addAiTitle'), body: t('plugins.addAiBody'), expanded: pick === 'ai', testid: 'plugins-add-ai' },
-			{ id: 'dev', icon: 'pencil', title: t('plugins.addDevTitle'), body: t('plugins.addDevBody'), expanded: pick === 'dev', testid: 'plugins-add-dev' }
+		<p class="small muted">{t(lg ? 'plugins.addLangIntro' : ix ? 'plugins.addIxIntro' : 'plugins.addIntro')}</p>
+		<AddChoices label={title} onpick={(id) => (id === 'ai' ? chooseAi() : id === 'ask' ? window.open(DEV_STEPS.ask, '_blank', 'noopener,noreferrer') : (pick = 'dev'))} items={[
+			{ id: 'ai', icon: 'sparkle', title: t('plugins.addAiTitle'), body: t(lg ? 'plugins.addLangAiBody' : 'plugins.addAiBody'), expanded: pick === 'ai', testid: 'plugins-add-ai' },
+			{ id: 'dev', icon: 'pencil', title: t(lg ? 'plugins.addLangDevTitle' : ix ? 'plugins.addIxDevTitle' : 'plugins.addDevTitle'), body: t(lg ? 'plugins.addLangDevBody' : 'plugins.addDevBody'), expanded: pick === 'dev', testid: 'plugins-add-dev' },
+			...(ix || lg ? [{ id: 'ask', icon: 'source' as const, title: t(lg ? 'plugins.addLangAskTitle' : 'plugins.addIxAskTitle'), body: t(lg ? 'plugins.addLangAskBody' : 'plugins.addIxAskBody'), testid: 'plugins-add-ask' }] : [])
 		]} />
 
 		{#if pick === 'ai'}
@@ -97,8 +106,9 @@
 				<div class="links">
 					<a class="guide small" href={DEV_STEPS.guide} target="_blank" rel="noopener noreferrer" data-testid="plugins-add-guide"><Icon name="source" size={15} />{t('plugins.addGuide')}</a>
 					<a class="guide small" href={DEV_STEPS.template} target="_blank" rel="noopener noreferrer" data-testid="plugins-add-template"><Icon name="source" size={15} />{t('plugins.addTemplate')}</a>
+					{#if DEV_STEPS.glossary}<a class="guide small" href={DEV_STEPS.glossary} target="_blank" rel="noopener noreferrer" data-testid="plugins-add-glossary"><Icon name="source" size={15} />{t('plugins.addLangGlossary')}</a>{/if}
 				</div>
-				{#if ov?.can_run}
+				{#if !ix && !lg && ov?.can_run}
 					<div class="devmode" data-testid="plugins-dev-mode">
 						<b class="small">{t('plugins.devTitle')}</b>
 						<p class="xs muted">{t('plugins.devBody')}</p>

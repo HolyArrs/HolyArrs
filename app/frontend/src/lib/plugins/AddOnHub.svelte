@@ -1,21 +1,21 @@
-<!-- The Languages and Indexers tabs, built like Plugins and Themes: the top bar's search, refresh and filter menu (view, sort, show), chips, and every item as a row, card or large card that opens its own window. -->
+<!-- The Languages and Indexers tabs, built like Plugins and Themes: the top bar's search, refresh and filter menu (sort, show), chips, and every item as a row that opens its own window. -->
 <script lang="ts" generics="T extends HubItem">
 	import { onMount, tick, type Snippet } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { barLead, barTools, pluginScope } from '#lib/core/search-field.svelte.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
 	import Chip from '#lib/ui/Chip.svelte';
-	import EmptyState from '#lib/ui/EmptyState.svelte';
+	import NoMatchRow from './NoMatchRow.svelte';
+	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import Menu, { type MenuItem } from '#lib/ui/Menu.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
-	import { arrowKeys } from './actions.ts';
 	import type { HubItem } from './hub-items.ts';
-	import LargeCard from './LargeCard.svelte';
-	import ListRow from './ListRow.svelte';
+	import { fitRow } from './fit-row.ts';
+	import { switchTheme, theme } from '#lib/accounts/index.ts';
+	import './seg.css';
 	import ScrollRow from './ScrollRow.svelte';
-	import TileCard from './TileCard.svelte';
-	import { readPluginsLook, savePluginsLook, type PluginsLook } from './view.ts';
+	import FilterPills from './FilterPills.svelte';
 
 	let {
 		items,
@@ -37,10 +37,19 @@
 		presorted = false,
 		showMenu = true,
 		drops,
-		dropFits
+		dropFits,
+		fields,
+		dropsAfter,
+		details = true
 	}: {
-		/** Labelled dropdowns shown instead of the chips; each starts at 'all'. `seg` draws it as a row of buttons. */
-		drops?: { id: string; label: string; seg?: boolean; options: { id: string; label: string }[] }[];
+		/** Extra controls drawn at the end of the drops row. */
+		dropsAfter?: Snippet;
+		/** False: items open no details window; only their button acts. */
+		details?: boolean;
+		/** Draw the dropdowns as one full-width row of labelled fields, with a count line, and always show the page's own list (as the indexers website does). */
+		fields?: { count: (shown: number, total: number) => string };
+		/** Labelled dropdowns shown instead of the chips; each starts at 'all'. `seg` draws it as a row of buttons; `pill` as the compact open-pill track (all drops must set it). */
+		drops?: { id: string; label: string; seg?: boolean; pill?: boolean; few?: number; icon?: IconName; options: { id: string; label: string; icon?: IconName; flag?: string; path?: string; sq?: string; n?: number }[] }[];
 		dropFits?: (item: T, picked: Record<string, string>) => boolean;
 		/** The Sort menu's pick: 'first', 'name', or anything else when the page sorts some other way. */
 		sortBy?: string;
@@ -57,8 +66,8 @@
 		chips: { id: string; label: string }[];
 		fits: (item: T, chip: string) => boolean;
 		match: (item: T, term: string) => boolean;
-		/** What the first order is called in the Sort menu. */
-		firstSort: string;
+		/** What the first order is called in the Sort menu; without it the menu has no Sort part (the page's list sorts itself). */
+		firstSort?: string;
 		groupLabel: string;
 		factLabel: string;
 		search: string;
@@ -66,12 +75,18 @@
 		testid: string;
 		onrefresh: () => Promise<void>;
 		/** The + button, when there is something to add by hand. */
-		add?: { label: string; href: string };
+		add?: { label: string; href?: string; onclick?: () => void };
 		/** The main button of one item; big in its window. */
 		action: Snippet<[T]>;
 	} = $props();
 
-	let view = $state<PluginsLook>(readPluginsLook());
+	// Light / dark / auto, the same button as on Plugins and Themes, so all four tabs share one top bar.
+	const MODES = [{ v: 'light', icon: 'sun', label: 'accounts.theme.hub.modeLight' }, { v: 'dark', icon: 'moon', label: 'accounts.theme.hub.modeDark' }, { v: 'system', icon: 'contrast', label: 'accounts.theme.hub.modeAuto' }] as const;
+	const modeNow = $derived(MODES.find((m) => m.v === theme.choice) ?? MODES[2]);
+	function nextMode() {
+		const i = MODES.findIndex((m) => m.v === theme.choice);
+		switchTheme({ mode: MODES[(i + 1) % MODES.length].v });
+	}
 	let showOnly = $state<'all' | 'installed'>('all');
 	let chip = $state('all');
 	let picked = $state<Record<string, string>>({});
@@ -87,22 +102,17 @@
 		return sortBy === 'name' && !presorted ? out.sort((a, b) => a.name.localeCompare(b.name)) : out;
 	});
 
-	function setView(v: PluginsLook) {
-		view = v;
-		savePluginsLook(v);
-	}
 	const filterItems = $derived<MenuItem[]>([
-		{ kind: 'heading', label: t('plugins.viewLabel') },
-		{ label: t('plugins.viewList'), checked: view === 'list', onselect: () => setView('list') },
-		{ label: t('plugins.viewCards'), checked: view === 'cards', onselect: () => setView('cards') },
-		{ label: t('plugins.viewLarge'), checked: view === 'large', onselect: () => setView('large') },
-		{ kind: 'separator' },
-		{ kind: 'heading', label: t('plugins.sortBy') },
-		{ label: firstSort, checked: sortBy === 'first', onselect: () => (sortBy = 'first') },
-		{ label: t('plugins.sortName'), checked: sortBy === 'name', onselect: () => (sortBy = 'name') },
+		...(firstSort
+			? ([
+					{ kind: 'heading', label: t('plugins.sortBy') },
+					{ label: firstSort, checked: sortBy === 'first', onselect: () => (sortBy = 'first') },
+					{ label: t('plugins.sortName'), checked: sortBy === 'name', onselect: () => (sortBy = 'name') }
+				] satisfies MenuItem[])
+			: []),
 		...(showMenu
 			? ([
-					{ kind: 'separator' },
+					...(firstSort ? ([{ kind: 'separator' }] satisfies MenuItem[]) : []),
 					{ kind: 'heading', label: t('plugins.show') },
 					{ label: t('plugins.showAll'), checked: showOnly === 'all', onselect: () => (showOnly = 'all') },
 					{ label: t('plugins.showInstalled'), checked: showOnly === 'installed', onselect: () => (showOnly = 'installed') }
@@ -120,6 +130,7 @@
 		}
 	}
 	function show(i: T) {
+		if (!details) return;
 		openKey = i.key;
 		open = true;
 	}
@@ -129,6 +140,7 @@
 	}
 
 	onMount(() => {
+		// The top-bar box searches this tab.
 		pluginScope.on = true;
 		pluginScope.term = '';
 		return () => {
@@ -151,12 +163,13 @@
 <svelte:window bind:innerWidth={vw} />
 
 {#snippet addBtn()}
-	{#if add}<span class="cap" data-testid="{testid}-add"><IconButton icon="plus" label={add.label} href={add.href} /></span>{/if}
+	{#if add}<span class="cap" data-testid="{testid}-add"><IconButton icon="plus" label={add.label} href={add.href} onclick={add.onclick} /></span>{/if}
 {/snippet}
 
 {#snippet tools()}
 	<span class="cap" data-testid="{testid}-refresh"><IconButton icon="refresh" label={t('plugins.refreshList')} class="hrefresh" disabled={refreshing} aria-busy={refreshing || undefined} onclick={refresh} /></span>
-	<span class="cap" data-testid="{testid}-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>
+	{#if filterItems.length}<span class="cap" data-testid="{testid}-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>{/if}
+	<span class="cap" data-testid="{testid}-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
 {/snippet}
 
 {#snippet mark(i: T, size: number)}<span class="pic" aria-hidden="true" style:--pic="{size}px">{#if art}<svg class="art" viewBox="0 0 30 20">{@html art(i.key)}</svg>{:else}{i.mark}{/if}</span>{/snippet}
@@ -167,17 +180,30 @@
 		<DlFind bind:term={pluginScope.term} shown={shown.length} total={items.length} searchKey="" placeholder={search} testid="{testid}-find" />
 		{#if vw < 768}{@render addBtn()}{@render tools()}{/if}
 	</div>
-	{#if drops}
-		<div class="drops" data-testid="{testid}-drops">
+	{#if fields && drops && !drops.some((d) => d.seg || d.pill)}
+		<div class="fields" role="search" data-testid="{testid}-drops">
+			{#each drops as d (d.id)}
+				<label class="field"><span class="dlabel">{d.label}</span><span class="pick"><select value={picked[d.id] ?? 'all'} onchange={(e) => (picked = { ...picked, [d.id]: e.currentTarget.value })}>{#each [{ id: 'all', label: t('plugins.tabAll') }, ...d.options] as o (o.id)}<option value={o.id}>{o.label}</option>{/each}</select></span></label>
+			{/each}
+		</div>
+		<p class="fcount" aria-live="polite" data-testid="{testid}-count">{fields.count(shown.length, items.length)}</p>
+	{:else if drops?.some((d) => d.pill)}
+		<FilterPills fields={drops} bind:picked {testid} />
+		{#if fields}<p class="fcount" aria-live="polite" data-testid="{testid}-count">{fields.count(shown.length, items.length)}</p>{/if}
+	{:else if drops}
+		<div class="drops" use:fitRow data-testid="{testid}-drops">
 			{#each drops as d (d.id)}
 				{@const now = picked[d.id] ?? 'all'}
 				{#if d.seg}
-					<span class="drop seg-drop"><span class="dlabel" aria-hidden="true">{d.label}</span><span class="seg" role="group" aria-label={d.label}>{#each [{ id: 'all', label: t('plugins.tabAll') }, ...d.options] as o (o.id)}<button type="button" class:on={now === o.id} aria-pressed={now === o.id} onclick={() => (picked = { ...picked, [d.id]: o.id })}>{o.label}</button>{/each}</span></span>
+					{@const opts = [{ id: 'all', label: t('plugins.tabAll') } as (typeof d.options)[number], ...d.options]}
+					<span class="drop seg-drop"><span class="dlabel" aria-hidden="true">{d.label}</span><span class="seg ui-seg" role="group" aria-label={d.label}>{#each opts as o (o.id)}<button type="button" class:on={now === o.id} class:ic={o.icon || o.flag || o.path || o.sq} title={o.label} aria-label={o.label} aria-pressed={now === o.id} onclick={() => (picked = { ...picked, [d.id]: o.id })}>{#if o.icon}<Icon name={o.icon} size={15} />{:else if o.flag}<svg class="sflag" viewBox="0 0 30 20" aria-hidden="true">{@html o.flag}</svg>{:else if o.path}<svg class="spath" viewBox="0 0 24 24" aria-hidden="true">{@html o.path}</svg>{:else if o.sq}<span class="ssq {o.sq}" aria-hidden="true"></span>{/if}<span class="slabel">{o.label}</span></button>{/each}</span><span class="pick seg-pick"><select aria-label={d.label} value={now} onchange={(e) => (picked = { ...picked, [d.id]: e.currentTarget.value })}>{#each [{ id: 'all', label: t('plugins.tabAll') }, ...d.options] as o (o.id)}<option value={o.id}>{o.label}</option>{/each}</select></span></span>
 				{:else}
 				<span class="drop"><span class="dlabel" aria-hidden="true">{d.label}</span><Menu label={d.label} variant="button" align="start" width={200} text={[{ id: 'all', label: t('plugins.tabAll') }, ...d.options].find((o) => o.id === now)?.label} items={[{ id: 'all', label: t('plugins.tabAll') }, ...d.options].map((o) => ({ label: o.label, checked: now === o.id, onselect: () => (picked = { ...picked, [d.id]: o.id }) }))} /></span>
 				{/if}
 			{/each}
+			{@render dropsAfter?.()}
 		</div>
+		{#if fields}<p class="fcount" aria-live="polite" data-testid="{testid}-count">{fields.count(shown.length, items.length)}</p>{/if}
 	{:else if chips.length}
 		<ScrollRow class="tabs" label={t('plugins.filter')} testid="{testid}-tabs">
 			<Chip label={t('plugins.tabAll')} selected={chip === 'all'} onclick={() => (chip = 'all')} />
@@ -185,49 +211,8 @@
 		</ScrollRow>
 	{/if}
 	<div class="plist">
-		{#if !shown.length}
-			<EmptyState icon="search" title={t('discover.catalog.nothingMatches')} action={{ label: t('plugins.resetFilters'), onclick: () => ((pluginScope.term = ''), (chip = 'all'), (picked = {}), (showOnly = 'all')) }} />
-		{:else if view === 'list' && list}
-			{@render list(shown, show, sortBy)}
-		{:else if view === 'list'}
-			<ul class="lrows" data-testid="{testid}-list" use:arrowKeys>
-				<li class="lhead xs muted" aria-hidden="true"><span></span><span>{t('plugins.sortName')}</span><span></span><span>{groupLabel}</span><span>{factLabel}</span><span></span></li>
-				{#each shown as i (i.key)}
-					<ListRow label={t('plugins.openDetails', { name: i.name })} onopen={() => show(i)} picked={open && openKey === i.key} testid={rowid} id={i.key}>
-						{#snippet icon()}{@render mark(i, 32)}{/snippet}
-						{#snippet name()}{@render own(i)}{/snippet}
-						{#snippet about()}{i.about}{/snippet}
-						{#snippet by()}{i.group}{/snippet}
-						{#snippet ver()}{i.fact}{/snippet}
-						{#snippet actions()}{@render action(i)}{/snippet}
-					</ListRow>
-				{/each}
-			</ul>
-		{:else}
-			<ul class="tiles" class:large={view === 'large'} data-testid="{testid}-grid" use:arrowKeys>
-				{#each shown as i (i.key)}
-					{#if view === 'large'}
-						<LargeCard label={t('plugins.openDetails', { name: i.name })} onopen={() => show(i)} picked={open && openKey === i.key} testid={rowid} id={i.key}>
-							{#snippet media()}<span class="big" aria-hidden="true">{#if art}<svg class="art" viewBox="0 0 30 20">{@html art(i.key)}</svg>{:else}{i.mark}{/if}</span>{/snippet}
-							{#snippet name()}{@render own(i)}{/snippet}
-							{#snippet about()}{i.about}{/snippet}
-							{#snippet by()}{i.group}{/snippet}
-							{#snippet chips()}{#if i.fact}<span class="chips"><span class="chip">{i.fact}</span></span>{/if}{/snippet}
-							{#snippet actions()}{@render action(i)}{/snippet}
-						</LargeCard>
-					{:else}
-						<TileCard label={t('plugins.openDetails', { name: i.name })} onopen={() => show(i)} picked={open && openKey === i.key} testid={rowid} id={i.key}>
-							{#snippet icon()}{@render mark(i, 64)}{/snippet}
-							{#snippet name()}{@render own(i)}{/snippet}
-							{#snippet about()}{i.about}{/snippet}
-							{#snippet by()}{i.group}{/snippet}
-							{#snippet chips()}{#if i.fact}<span class="chips"><span class="chip">{i.fact}</span></span>{/if}{/snippet}
-							{#snippet actions()}{@render action(i)}{/snippet}
-						</TileCard>
-					{/if}
-				{/each}
-			</ul>
-		{/if}
+		{#if list}{@render list(shown, show, sortBy)}{/if}
+		{#if !shown.length}<NoMatchRow q={pluginScope.term} onclear={() => ((pluginScope.term = ''), (chip = 'all'), (picked = {}), (showOnly = 'all'))} />{/if}
 	</div>
 </div>
 
@@ -251,11 +236,13 @@
 	.ptools { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 	.ptools :global(.dlfind) { flex: 1 1 260px; min-width: 0; }
 	/* On a phone the search and its buttons share one row. */
-	.ptools.phone { gap: 6px; }
+	.ptools.phone { gap: 4px; }
 	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
-	.ptools.phone .cap { height: 52px; padding: 3px; }
+	.ptools.phone .cap { height: 52px; padding: 3px 0; }
 	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
 	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
+	/* While typing, the tools step aside so the words have the whole row. */
+	.ptools.phone:has(:global(.dlfind:focus-within)) .cap { display: none; }
 	@media (min-width: 768px) { .ptools { display: none; } }
 	.cap { display: flex; flex: none; align-items: center; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
 	.cap :global(.ui-ibtn), .cap :global(.trigger) { width: 44px; height: 44px; border-radius: var(--r-btn); }
@@ -265,26 +252,44 @@
 	.drops { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-3); }
 	.drop { display: grid; gap: 4px; min-width: 0; }
 	.dlabel { color: var(--text-muted); font: 600 11px/1.2 var(--font-ui); letter-spacing: 0.06em; text-transform: uppercase; }
-	.seg { display: inline-flex; height: 36px; padding: 2px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
-	.seg button { padding: 0 10px; border: 0; border-radius: calc(var(--r-btn) - 2px); background: none; color: var(--text-muted); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; }
-	.seg button.on { background: var(--surface-3, var(--surface-2)); color: var(--text); }
-	.seg button:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
-	@container (max-width: 480px) { .drops .seg-drop { grid-column: 1 / -1; } .seg { display: flex; } .seg button { flex: 1 1 0; } }
-	@container (max-width: 480px) { .drops { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); } .drop :global(.trigger) { width: 100%; justify-content: space-between; } }
+	.seg :global(svg) { flex: none; }
+	.sflag { width: 18px; height: 12px; border-radius: 2px; }
+	.spath { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+	.ssq { width: 10px; height: 10px; border-radius: 2px; background: #b7b0a2; }
+	.ssq.up { background: #2fbf71; } .ssq.limited { background: #e0a91b; } .ssq.down { background: var(--red, #d22f25); }
+	/* Step 2: options that have a picture show only it; the name stays as title and aria-label. */
+	.drops:global([data-fit='2']) .seg button.ic .slabel { display: none; }
+	.drops:global([data-fit='2']) .seg button.ic { padding: 0 8px; }
+	.drops:global([data-wrap]):has(.seg-drop) { flex-wrap: wrap; }
+	/* Filter groups always share one row; they compact in steps as the hub narrows. */
+	.drops:has(.seg-drop) { flex-wrap: nowrap; min-width: 0; }
+	.drops:has(.seg-drop) > :global(*) { flex: none; }
+	.pick.seg-pick { display: none; }
+	.drops:is(:global([data-fit='1'], [data-fit='2'])):has(.seg-drop) { gap: var(--s-2); }
+	.drops:is(:global([data-fit='1'], [data-fit='2'])) .seg button { padding: 0 7px; font-size: 12px; }
+	.drops:global([data-fit='3']) .seg-drop > .seg { display: none; }
+	.drops:global([data-fit='3']) .pick.seg-pick { display: block; }
+	.drops:global([data-fit='3']):has(.seg-drop) { display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: var(--s-2); }
+	.seg-pick select { width: 100%; height: 36px; padding: 0 26px 0 10px; border: 0; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); color: var(--text); font: inherit; font-size: 13px; text-overflow: ellipsis; appearance: none; cursor: pointer; }
+	.seg-pick select:focus-visible { outline: none; box-shadow: 0 0 0 1.5px var(--text-muted); }
+	@container (max-width: 480px) { .drops:not(:has(.seg-drop)) { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-2); } .drop :global(.trigger) { width: 100%; justify-content: space-between; } }
+	/* The indexers website's filter row: equal-height bordered fields, one row as wide as the table, two columns on a phone. */
+	.fields { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--s-3); align-items: end; }
+	.field { display: grid; gap: 6px; min-width: 0; margin: 0; }
+	.field select { margin: 0; min-height: 0; }
+	.field select { box-sizing: border-box; width: 100%; height: 44px; padding: 0 12px; border: 1px solid var(--line-strong, var(--line)); border-radius: var(--r-btn); background: var(--surface-1); color: var(--text); font: inherit; font-size: 14px; }
+	.field select { appearance: none; padding-right: 34px; cursor: pointer; text-overflow: ellipsis; }
+	.pick { position: relative; display: block; }
+	.pick::after { content: ''; position: absolute; top: 50%; right: 15px; width: 7px; height: 7px; border: solid var(--text-muted); border-width: 0 1.5px 1.5px 0; transform: translateY(-70%) rotate(45deg); pointer-events: none; }
+	.field select option { background: var(--surface-1); color: var(--text); }
+	.field select:hover { border-color: var(--text-muted); }
+	.field select:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+	.fcount { grid-column: 1 / -1; margin: calc(var(--s-1) * -1) 0 0; color: var(--text-muted); font-size: 14px; }
+	@container (max-width: 760px) { .fields { grid-template-columns: 1fr 1fr; } }
 	.plist { grid-column: 1 / -1; container-type: inline-size; }
-	.tiles { list-style: none; margin: 0 -8px; padding: 12px 8px 16px; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(270px, 100%), 1fr)); align-items: stretch; }
-	.tiles.large { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); }
-	@container (max-width: 640px) { .tiles.large { grid-template-columns: minmax(0, 1fr); } }
-	.lrows { list-style: none; margin: 0; padding: 4px; display: grid; gap: 6px; }
-	.lhead { display: grid; gap: var(--s-3); padding: 0 14px; grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 1fr) 96px; }
-	@container (max-width: 560px) { .lhead { display: none; } }
 	.pic { flex: none; display: grid; place-items: center; width: var(--pic); height: var(--pic); border-radius: calc(var(--pic) * 0.23); background: var(--surface-2); color: var(--text-muted); font-size: calc(var(--pic) * 0.34); font-weight: 600; letter-spacing: normal; }
 	.art { width: 72%; aspect-ratio: 3 / 2; border-radius: 3px; }
-	.big .art { width: 96px; border-radius: 8px; }
-	.big { font-size: clamp(40px, 12cqi, 72px); font-weight: 650; color: var(--text); letter-spacing: normal; }
 	.chips { display: flex; gap: 4px; min-width: 0; overflow: hidden; }
-	.chips .chip { flex: none; padding: 0 8px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); white-space: nowrap; }
-	.chips .chip::before { display: none; }
 	/* The main button, as on Plugins and Themes; the pages' buttons carry these classes. */
 	.hub :global(.get), .win :global(.get) { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--surface-1); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong); font: inherit; font-size: 13px; font-weight: 600; text-decoration: none; white-space: nowrap; cursor: pointer; }
 	.win :global(.get) { height: 44px; padding: 0 var(--s-5, 20px); }
@@ -292,7 +297,7 @@
 	.hub :global(.get:focus-visible), .win :global(.get:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 	.hub :global(.get[aria-disabled='true']), .win :global(.get[aria-disabled='true']) { opacity: 0.6; cursor: default; }
 	.hub :global(.get.step), .win :global(.get.step) { background: transparent; color: var(--ok-text, var(--text)); box-shadow: inset 0 0 0 1px var(--line); }
-	@media (max-width: 767px), (pointer: coarse) { .hub :global(.get) { height: 44px; } }
+	@media (max-width: 767px), (pointer: coarse) { .hub :global(.get), .hub :global(.abox) { height: 44px; } }
 	.hub :global(.spin), .win :global(.spin) { width: 12px; height: 12px; border-radius: 50%; border: 2px solid currentColor; border-right-color: transparent; animation: hspin 0.8s linear infinite; }
 	:global(.hrefresh[aria-busy='true'] svg) { animation: hspin 0.9s linear infinite; }
 	@keyframes hspin { to { transform: rotate(1turn); } }

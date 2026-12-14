@@ -1,6 +1,7 @@
 import { type SheetEpisode } from '#lib/shows/index.ts';
 import { keepLook, partlyKept, standInFolder } from '#lib/mediafiles/index.ts';
-import type { SeasonSummary, TitleView } from '#lib/core/types.ts';
+import { editedName } from '#lib/downloads/index.ts';
+import type { PickRulesView, SeasonSummary, TitleView } from '#lib/core/types.ts';
 import { bytes } from '#lib/core/format.ts';
 import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
 
@@ -105,13 +106,13 @@ function libraryStatus(s: string): string {
 }
 
 // Folder (none for the stand-in folder of a hands-off title), size, quality, keep, status, network and language.
-export function titleFacts(o: TitleView) {
+export function titleFacts(o: TitleView, set?: PickRulesView) {
 	const folderName = standInFolder(o.folder_path) ? '' : (String(o.folder_path ?? '').split(/[\\/]/).filter(Boolean).pop() ?? '');
 	const lang = o.original_language ? new Intl.DisplayNames(undefined, { type: 'language' }).of(o.original_language) : '';
 	const out: { k: string; icon: 'folder' | 'archive' | 'star' | 'check' | 'x' | 'play' | 'tv' | 'globe'; v: string; title?: string }[] = [];
 	if (folderName) out.push({ k: 'folder', icon: 'folder', v: folderName, title: o.folder_path ?? '' });
 	if (o.size_bytes) out.push({ k: 'size', icon: 'archive', v: bytes(o.size_bytes) });
-	if (o.pick_rules_name) out.push({ k: 'rules', icon: 'star', v: o.pick_rules_name });
+	if (o.pick_rules_name) out.push({ k: 'rules', icon: 'star', v: set ? editedName(set) : o.pick_rules_name });
 	const part = partlyKept(o), on = keepLook(o) === 'on';
 	out.push({ k: 'keep', icon: on || part ? 'check' : 'x', v: on ? t('discover.titleLibrary.keptUpToDate') : part ? t('mediafiles.keep.part') : t('discover.titleLibrary.notKeptUpToDate') });
 	if (o.show?.status) out.push({ k: 'status', icon: 'play', v: libraryStatus(o.show.status) });

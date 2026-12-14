@@ -152,9 +152,15 @@ var settingKeys = []string{"subtitle_languages", "subtitle_pass_mark_movie", "su
 	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_clean",
 	"subtitle_search_movies", "subtitle_search_shows", "subtitle_show_languages"}
 
+// reader is what the subtitle reads need: a pool, or a test's counter.
+type reader interface {
+	database.Lister
+	database.Querier
+}
+
 // ReadSettings reads the subtitle settings. Unset or odd values keep their
 // defaults so a bad row never breaks subtitles.
-func ReadSettings(ctx context.Context, db *sql.DB) Settings {
+func ReadSettings(ctx context.Context, db reader) Settings {
 	s := DefaultSettings()
 	rows, err := db.QueryContext(ctx, "SELECT key, value FROM settings WHERE grp = 'what_to_pick' AND key LIKE 'subtitle_%'")
 	if err == nil {

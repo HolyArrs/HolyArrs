@@ -1,6 +1,7 @@
 package plugins
 
 import (
+	"bytes"
 	"context"
 	"errors"
 	"io"
@@ -26,6 +27,8 @@ func (h *ThemePackHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/theme-packs/import", h.importPack)
 	m.HandleFunc("POST /api/v1/theme-packs/{id}", h.install)
 	m.HandleFunc("DELETE /api/v1/theme-packs/{id}", h.remove)
+	// A look at a listed pack before it is installed: checked like Install, kept in memory.
+	m.HandleFunc("GET /api/v1/theme-packs/{id}/preview", h.preview)
 	// Public: the sign-in page can wear an installed theme too.
 	m.HandleFunc("GET /api/v1/public/theme-assets/{id}/{version}/{file...}", h.asset)
 }
@@ -59,6 +62,20 @@ func (h *ThemePackHandlers) install(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, h.Packs.List(r.Context()))
+}
+
+func (h *ThemePackHandlers) preview(w http.ResponseWriter, r *http.Request) {
+	if !h.ready(w) {
+		return
+	}
+	ctx, cancel := context.WithTimeout(r.Context(), time.Minute)
+	defer cancel()
+	p, err := h.Packs.Preview(ctx, r.PathValue("id"))
+	if err != nil {
+		failThemePack(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, p)
 }
 
 func (h *ThemePackHandlers) remove(w http.ResponseWriter, r *http.Request) {
@@ -107,7 +124,16 @@ func (h *ThemePackHandlers) asset(w http.ResponseWriter, r *http.Request) {
 	rel := r.PathValue("file")
 	f, err := h.Packs.Asset(r.PathValue("id"), r.PathValue("version"), rel)
 	if err != nil {
-		http.NotFound(w, r)
+		// A pack being looked at before install is served from memory.
+		b, ok := h.Packs.previewAsset(r.PathValue("id"), r.PathValue("version"), rel)
+		if !ok || !themeAssetRe.MatchString(rel) {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Content-Type", assetType(rel))
+		w.Header().Set("X-Content-Type-Options", "nosniff")
+		w.Header().Set("Cache-Control", "no-store")
+		http.ServeContent(w, r, "", time.Time{}, bytes.NewReader(b))
 		return
 	}
 	defer f.Close()
@@ -116,15 +142,18 @@ func (h *ThemePackHandlers) asset(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	ct := "image/webp"
-	if path.Ext(rel) == ".mp4" {
-		ct = "video/mp4"
-	}
-	w.Header().Set("Content-Type", ct)
+	w.Header().Set("Content-Type", assetType(rel))
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	// The version is in the address, so the file never changes there.
 	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
 	http.ServeContent(w, r, "", fi.ModTime(), f)
+}
+
+func assetType(rel string) string {
+	if path.Ext(rel) == ".mp4" {
+		return "video/mp4"
+	}
+	return "image/webp"
 }
 
 func failThemePack(w http.ResponseWriter, err error) {

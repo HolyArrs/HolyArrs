@@ -342,6 +342,7 @@ GET /api/v1/subtitles/missing see
 GET /api/v1/support/bundle admin
 GET /api/v1/tags see
 GET /api/v1/theme-packs see
+GET /api/v1/theme-packs/{id}/preview see
 GET /api/v1/titles see
 GET /api/v1/titles/lookup see
 GET /api/v1/titles/owned see

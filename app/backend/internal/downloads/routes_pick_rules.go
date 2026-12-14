@@ -260,6 +260,13 @@ type PickRulesView struct {
 	// InUse counts every use (Versions, Library folders, Outside lists, ask
 	// settings and Movies and TV defaults).
 	InUse int `json:"in_use"`
+	// Allowed lists the steps the set may pick, lowest first, and StopsAt is the
+	// lowest one it stops looking for better at (steps ranked equal count).
+	Allowed []string `json:"allowed"`
+	StopsAt string   `json:"stops_at"`
+	// StepsEdited says a ready-made set no longer picks the steps it shipped
+	// with, so a chooser words it by Allowed instead of by its name.
+	StepsEdited bool `json:"steps_edited"`
 	library.PickRulesFolders
 }
 
@@ -285,7 +292,7 @@ func (h *Handlers) listPickRules(w http.ResponseWriter, r *http.Request) {
 		if k == nil {
 			k = []string{}
 		}
-		out = append(out, PickRulesView{ID: p.ID, Name: p.Name, Kinds: k, Preset: p.Preset, InUse: uses[p.ID].Total(), PickRulesFolders: folders[p.ID]})
+		out = append(out, PickRulesView{ID: p.ID, Name: p.Name, Kinds: k, Preset: p.Preset, InUse: uses[p.ID].Total(), Allowed: mediafiles.AllowedSteps(p.Body), StopsAt: mediafiles.StopsAt(p.Body), StepsEdited: mediafiles.StepsEdited(p), PickRulesFolders: folders[p.ID]})
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"pick_rules": out})
 }

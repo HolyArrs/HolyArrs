@@ -46,6 +46,7 @@
 	.mag { display: grid; place-items: center; flex: none; color: var(--text-muted); transition: color 180ms var(--ez); }
 	input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: var(--t-callout); outline: none; }
 	input::placeholder { color: var(--text-muted); }
+	input:placeholder-shown { text-overflow: ellipsis; }
 	.note { flex: none; color: var(--text-muted); font: var(--t-footnote); font-variant-numeric: tabular-nums; white-space: nowrap; }
 	.kb { flex: none; padding: 2px 7px; border: 1px solid var(--line); border-radius: var(--r-sm); color: var(--text-muted); font: 500 11px/1.4 var(--font-ui); white-space: nowrap; transition: opacity 160ms var(--ez); }
 	.clr { display: grid; place-items: center; flex: none; width: 28px; height: 28px; padding: 0; border: 0; border-radius: calc(8px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); cursor: pointer; animation: pop 160ms var(--ez); }

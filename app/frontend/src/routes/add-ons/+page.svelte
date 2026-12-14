@@ -5,8 +5,7 @@
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
-	import Chip from '#lib/ui/Chip.svelte';
-	import { ScrollRow, TileCard, LargeCard, ListRow } from '#lib/plugins/index.ts';
+	import { ListRow, SegBar, TileCard, LargeCard, NoMatchRow } from '#lib/plugins/index.ts';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -110,9 +109,8 @@
 	let addOpen = $state(false);
 	const all = $derived(ov?.plugins ?? []);
 	const cats = $derived(categories(all));
-	const anyInstalled = $derived(all.some((p) => p.installed));
 	const shown = $derived(findPlugins(sortPlugins(inTab(all, tab), sortBy), q).filter((p) => showOnly === 'all' || (showOnly === 'installed' ? p.installed : hasUpdate(p))));
-
+	const anyInstalled = $derived(all.some((p) => p.installed));
 	// Your plugins first (on the plain All view), then the rest.
 	const plain = $derived(tab === 'all' && showOnly === 'all' && !q.trim());
 	const sections = $derived(
@@ -123,8 +121,6 @@
 				].filter((x) => x.list.length)
 			: [{ key: 'all', title: '', list: shown }]
 	);
-	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
-	const LINUX_SEEN = 'holyarrs-plugins-linux-seen', linuxNote = $derived(t('plugins.linuxOnly'));
 	// Every page note (list error, Linux-only, dev mode, refresh error) goes to the bell once per visit; nothing stays on the page.
 	function moreItems(sel: Plugin): MenuItem[] {
 		const s = pluginState(sel), up = hasUpdate(sel) && !sel.needs_app;
@@ -142,11 +138,11 @@
 	}
 	$effect(() => {
 		if (!ov) return;
-		if (ov.list_bad) tellOnce('list', "Couldn't read the plugin list", 'fail', t('plugins.listBad'));
-		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, n === linuxNote ? 'Plugins run only on Linux' : 'Plugins', 'info', n);
+		if (ov.list_bad) tellOnce('list', t('plugins.listBadTitle'), 'fail', t('plugins.listBad'));
+		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, t('plugins.tabPlugins'), 'info', n);
 		if (ov.dev_mode) tellOnce('dev', t('plugins.devTitle'), 'info', t('plugins.devBanner', { dir: ov.dev_dir ?? '' }));
 	});
-	$effect(() => { if (ov && error) tellOnce('err', "Couldn't refresh plugins", 'fail', error); });
+	$effect(() => { if (ov && error) tellOnce('err', t('plugins.loadFailed'), 'fail', error); });
 	const canInstall = $derived(!!ov && ov.key_set && ov.can_run);
 	const sel = $derived(all.find((p) => p.id === openId) ?? null);
 	// List look V7 groups the rows under their category.
@@ -342,6 +338,23 @@
 	</TileCard>
 {/snippet}
 
+{#snippet big(p: Plugin)}
+	{@const nm = shownName(p)}
+	{@const dev = developers(p)[0]}
+	<LargeCard label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} footid="plugin-card-foot" tint={(n) => tint(n, pluginIcon(p))}>
+		{#snippet media()}{@render logo(p, 72)}{/snippet}
+		{#snippet name()}{nm}{@render tags(p)}{/snippet}
+		{#snippet about()}{pluginAbout(p)}{/snippet}
+		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
+		{#snippet chips()}{@render footChips(p)}{/snippet}
+		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
+		{#snippet extra()}
+			{#if hasUpdate(p) && p.installed}<span class="udot" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}
+			{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
+		{/snippet}
+	</LargeCard>
+{/snippet}
+
 {#snippet tags(p: Plugin, down = false)}
 	<!-- One highlight at most: Trending wins over New. -->
 	{#if isNew(p) && !trending.has(p.id)}<span class="tag new" data-testid={down ? 'plugin-new-down' : 'plugin-new'}>{t('plugins.tagNew')}</span>{/if}
@@ -369,30 +382,16 @@
 {#snippet cardAct(p: Plugin, name: string)}
 	{@const step = stepLabel(p)}
 	{@const s = pluginState(p)}
+	{@const pg = !step && s === 'running' && !(p.needs_app && !p.installed) && !(p.install_error && !p.installed) && p.installed && !(hasUpdate(p) && !p.needs_app) ? firstPage(p) : undefined}
+	<span class="abox" class:split={!!pg}>
 	{#if step}<span class="get step" role="status" data-testid="plugin-step">{#if p.install_step || installing === p.id}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="owned" size={14} />{/if}{step}</span>
 	{:else if p.needs_app && !p.installed}<span class="xs muted need nchip" title={t('plugins.needsApp', { version: p.needs_app })} data-testid="plugin-card-needs-app"><span class="sr-only">{t('plugins.needsApp', { version: p.needs_app })}</span><span aria-hidden="true">{t('plugins.needsAppShort', { version: p.needs_app })}</span></span>
 	{:else if p.install_error && !p.installed}<button type="button" class="get" aria-label={t('plugins.retryName', { name })} disabled={!canInstall || !!busy} onclick={() => install(p)} data-testid="plugin-card-retry"><Icon name="refresh" size={14} />{t('plugins.retry')}</button>
 	{:else if !p.installed}<button type="button" class="get" aria-label={t('plugins.installName', { name })} disabled={!canInstall || !!busy || (!!p.dev && (!ov?.dev_mode || !!p.dev_error))} onclick={() => show(p)} data-testid="plugin-card-install"><Icon name="plus" size={14} />{t('plugins.install')}</button>
 	{:else if hasUpdate(p) && !p.needs_app}<button type="button" class="get" aria-label={t('plugins.updateName', { name })} disabled={!canInstall || !!busy} onclick={() => install(p)} data-testid="plugin-card-update"><Icon name="download" size={14} />{t('plugins.update')}</button>
-	{:else if s === 'running'}{@const pg = firstPage(p)}{#if pg}<a class="get open-pg" href={pageHref(pg)} aria-label={t('plugins.openDetails', { name: `${name} · ${pg.title}` })} data-testid="plugin-card-open"><Icon name="arrowUpRight" size={14} />{t('plugins.openPage')}</a>{/if}<button type="button" class="get" aria-label={t('plugins.stopName', { name })} disabled={!!busy} onclick={() => act(p, () => api.post(`${path(p)}/stop`), 'plugins.stopped', 'plugins.stopFailed')} data-testid="plugin-card-stop">{#if busy === p.id}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="pause" size={14} />{/if}{t('plugins.stop')}</button>
+	{:else if s === 'running'}{#if pg}<a class="get open-pg" href={pageHref(pg)} aria-label={t('plugins.openDetails', { name: `${name} · ${pg.title}` })} data-testid="plugin-card-open"><Icon name="arrowUpRight" size={14} />{t('plugins.openPage')}</a>{/if}<button type="button" class="get" class:x={!!pg} aria-label={t('plugins.stopName', { name })} title={pg ? t('plugins.stopName', { name }) : undefined} disabled={!!busy} onclick={() => act(p, () => api.post(`${path(p)}/stop`), 'plugins.stopped', 'plugins.stopFailed')} data-testid="plugin-card-stop">{#if busy === p.id}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="pause" size={14} />{/if}{#if !pg}{t('plugins.stop')}{/if}</button>
 	{:else}<button type="button" class="get" aria-label={t('plugins.startName', { name })} title={foldersMissing(p) ? t('plugins.chooseFolders') : s === 'off' && !startable(p) ? stateLabel(p) : undefined} disabled={!ov?.can_run || !!busy || foldersMissing(p) || (s === 'off' && !startable(p))} onclick={() => act(p, () => api.post(`${path(p)}/start`), 'plugins.started', 'plugins.startFailed')} data-testid="plugin-card-start">{#if busy === p.id}<span class="spin" aria-hidden="true"></span>{:else}<Icon name="play" size={14} />{/if}{t('plugins.start')}</button>{/if}
-{/snippet}
-
-{#snippet big(p: Plugin)}
-	{@const nm = shownName(p)}
-	{@const dev = developers(p)[0]}
-	<LargeCard label={t('plugins.openDetails', { name: nm })} onopen={() => show(p)} picked={panelOpen && openId === p.id} testid="plugin-row" id={p.id} footid="plugin-card-foot" tint={(n) => tint(n, pluginIcon(p))}>
-		{#snippet media()}{@render logo(p, 72)}{/snippet}
-		{#snippet name()}{nm}{@render tags(p)}{/snippet}
-		{#snippet about()}{pluginAbout(p)}{/snippet}
-		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
-		{#snippet chips()}{@render footChips(p)}{/snippet}
-		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
-		{#snippet extra()}
-			{#if hasUpdate(p) && p.installed}<span class="udot" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}
-			{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}
-		{/snippet}
-	</LargeCard>
+	</span>
 {/snippet}
 
 {#snippet row(p: Plugin)}
@@ -404,7 +403,8 @@
 		{#snippet about()}{pluginAbout(p)}{/snippet}
 		{#snippet cat()}{categoryLabel(categoryOf(p))}{/snippet}
 		{#snippet by()}<Avatar name={dev || p.author || 'HolyArrs'} src={devPicture(dev || p.author || 'HolyArrs')} bare={isProject(dev || p.author || 'HolyArrs')} size={16} /><span class="bn" dir="auto">{p.author || 'HolyArrs'}</span>{/snippet}
-		{#snippet ver()}<span class="mono">{shownVersion(p)}</span>{@render dls(p)}{#if hasUpdate(p) && p.installed}<span class="udot inl" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}{/snippet}
+		{#snippet ver()}<span class="mono" title={shownVersion(p)}>{shownVersion(p)}</span>{#if hasUpdate(p) && p.installed}<span class="udot inl" role="img" aria-label={t('plugins.stateUpdate')} title={t('plugins.stateUpdate')} data-testid="plugin-update-dot"></span>{/if}{/snippet}
+		{#snippet dl()}{#if p.stats?.downloads != null}<span data-testid="plugin-downloads" title={t(p.stats.downloads === 1 ? 'plugins.download' : 'plugins.downloads', { n: shortCount(p.stats.downloads, appLocale()) })}>{shortCount(p.stats.downloads, appLocale())}</span>{/if}{/snippet}
 		{#snippet actions()}{@render cardAct(p, nm)}{/snippet}
 		{#snippet extra()}{#if noLockTag}<p class="xs nolock" data-testid="plugin-nolock" title={noLockWhy}><Icon name="info" size={13} />{t('plugins.noLockTag')}</p>{/if}{/snippet}
 	</ListRow>
@@ -468,20 +468,17 @@
 	<div class="settings-content" bind:clientWidth={pageWidth}>
 		{#if noLockCard}<NoLockCard {ov} reload={load} />{/if}
 		{#if noNetCard}<NoNetLockCard {ov} reload={load} />{/if}
-			<div class="ptools" class:phone role="toolbar" aria-label={t('plugins.toolsLabel')}>
+			<div class="ptools" class:phone class:five={updates.length > 0} role="toolbar" aria-label={t('plugins.toolsLabel')}>
 				<span class="pfind"><DlFind bind:term={pluginScope.term} shown={shown.length} total={all.length} searchKey="" placeholder={t('plugins.search')} testid="plugins-find" /></span>
 				{#if vw < 768}{@render addBtn()}{/if}
 				{#if vw < 768}{@render pageTools()}{/if}
 			</div>
-			<ScrollRow class="tabs" label={t('plugins.tabsLabel')} testid="plugins-tabs">
-				<Chip label={t('plugins.tabAll')} selected={tab === 'all'} onclick={() => (tab = 'all')} />
-				{#each cats as c (c)}<Chip label={categoryLabel(c)} selected={tab === `cat:${c}`} onclick={() => (tab = `cat:${c}`)} />{/each}
-			</ScrollRow>
+			<SegBar label={t('plugins.tabsLabel')} testid="plugins-tabs" bind:value={tab} options={[{ id: 'all', label: t('plugins.tabAll') }, ...cats.map((c) => ({ id: `cat:${c}`, label: categoryLabel(c) }))]} />
 			<div class="plist" id="h-plugins" tabindex="-1" role="region" aria-label={t('plugins.listLabel')}>
 				{#if all.length === 0}
 					<EmptyState icon="grid" title={t('plugins.none')} text={t('plugins.noneText')} />
-				{:else if shown.length === 0}
-					<EmptyState icon="search" title={t('plugins.noMatch')} text={q.trim() ? t('plugins.noMatchText', { q: q.trim() }) : t('plugins.noneInTab')} action={{ label: t('plugins.resetFilters'), onclick: () => ((pluginScope.term = ''), (tab = 'all'), (showOnly = 'all')) }} />
+				{:else if shown.length === 0 && !(view === 'list' && lvv === 1)}
+					<NoMatchRow q={pluginScope.term} onclear={() => ((pluginScope.term = ''), (tab = 'all'), (showOnly = 'all'))} />
 				{:else if view === 'list'}
 					{#if lvv === 7}
 						<div class="groups" data-testid="plugins-list">
@@ -494,9 +491,10 @@
 						</div>
 					{:else}
 						<ul class="lrows v{lvv}" data-testid="plugins-list" use:arrowKeys>
-							{#if lvv === 1}<li class="lhead xs muted" aria-hidden="true"><span></span><span>{t('plugins.sortName')}</span><span>{t('plugins.factCategory')}</span><span>{t('plugins.factDevelopers')}</span><span>{t('plugins.factVersion')}</span><span></span></li>{/if}
+							{#if lvv === 1}<li class="lhead xs muted" aria-hidden="true"><span></span><span>{t('plugins.sortName')}</span><span>{t('plugins.factCategory')}</span><span>{t('plugins.factDevelopers')}</span><span>{t('plugins.factVersion')}</span><span>{t('plugins.factDownloads')}</span><span></span></li>{/if}
 							{#each shown as p (p.id)}{@render row(p)}{/each}
 						</ul>
+						{#if !shown.length}<NoMatchRow q={pluginScope.term} onclear={() => ((pluginScope.term = ''), (tab = 'all'), (showOnly = 'all'))} />{/if}
 					{/if}
 				{:else}
 					{#each sections as sec (sec.key)}
@@ -543,7 +541,7 @@
 	<span class="cap" data-testid="plugins-refresh"><RefreshButton onlist={(x) => (ov = x)} /></span>
 	<span class="cap" data-testid="plugins-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>
 	<span class="cap" data-testid="plugins-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
-	{#if updates.length}<span class="cap" data-testid="plugins-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!canInstall || !!busy} onclick={updateAll} />{:else}<Button icon="download" disabled={!canInstall || !!busy} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
+	{#if updates.length}<span class="cap bextra" data-testid="plugins-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!canInstall || !!busy} onclick={updateAll} />{:else}<Button icon="download" disabled={!canInstall || !!busy} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
 {/snippet}
 
 <AddSheet bind:open={addOpen} {ov} reload={load} />
@@ -555,12 +553,14 @@
 	/* On a phone the search and its buttons share one row. */
 	.ptools.phone { gap: 6px; }
 	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
-	/* The buttons leave no room for typed words: while there are any, the search takes the whole line and the buttons move under it. */
-	.ptools.phone:has(:global(.dlfind.has)) { flex-wrap: wrap; }
-	.ptools.phone :global(.dlfind.has) { flex-basis: 100%; }
+	/* The buttons leave no room for typed words, and the fifth one (Update) none for the hint: the search then takes the whole line and the buttons move under it. */
+	.ptools.phone.five, .ptools.phone:has(:global(.dlfind.has)) { flex-wrap: wrap; }
+	.ptools.phone.five :global(.dlfind), .ptools.phone :global(.dlfind.has) { flex-basis: 100%; }
 	.ptools.phone .cap { height: 52px; padding: 3px; }
 	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
 	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
+	/* While typing, the tools step aside so the words have the whole row. Where they already sit under the search they stay: bringing them back on blur would move the page under the finger. */
+	.ptools.phone:not(.five):has(:global(.dlfind:focus-within:not(.has))) .cap { display: none; }
 	/* From 768px the app's top search box searches plugins, so the page's own box steps out. */
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }
@@ -677,7 +677,7 @@
 	@media (min-width: 1100px) { :global(.ui-sheet.lg:has(.info.pv11)), :global(.ui-sheet.lg:has(.ps)) { --w: 1180px; } }
 	/* Settings with many fields get a wider dialog, so the two-column form fits without scrolling. */
 	:global(.ui-sheet.lg:has(.ps .prow:nth-child(4))) { --w: 1240px; }
-	:global(.ui-sheet.lg:has(.info.clean)) { --w: 880px; max-height: min(86dvh, 820px); } /* The plugin window, like the theme window. */
+	/* The plugin window's size: app.css (--addon-win-w / --addon-win-h), shared with the theme window. */
 	/* On a phone the window opens full screen, so the desktop height cap must not cut it short. */
 	:global(.ui-sheet.lg.at-full:has(.info.clean)) { max-height: 100dvh; }
 	:global(.ui-sheet.lg:has(.info.s3)) { border-radius: calc(32px * var(--radius-scale, 1)); background: var(--surface-2); }
@@ -700,9 +700,11 @@
 	.lrow { position: relative; display: grid; align-items: center; gap: 2px var(--s-3); min-width: 0; padding: 10px 14px; border-radius: var(--r-card); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: 'lg nm st' 'lg ds st'; }
 	.lrow > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
 	.lrow .nolock { grid-column: 1 / -1; }
-	.lhead { display: grid; gap: var(--s-3); padding: 0 14px; grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 1fr) 96px; }
+	.lhead { display: grid; gap: var(--s-3); padding: 0 14px; grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 64px 84px 136px; }
+	/* Every column but Name is centred over its values. */
+	.lhead > :nth-child(n + 3):not(:last-child) { text-align: center; }
 	/* V1 table: columns for name, category, developer, version and state. */
-	.lrow.v1 { grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 1fr) 96px; grid-template-areas: 'lg nm ct by vr st'; padding-block: 8px; }
+	.lrow.v1 { grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) 64px 84px 96px; grid-template-areas: 'lg nm ct by vr dl st'; padding-block: 8px; }
 	/* V2 big icon: a large logo, the name and two lines of words. */
 	.lrow.v2 { padding: 14px 16px; } 
 	/* V3 description under the name (the default shape). */

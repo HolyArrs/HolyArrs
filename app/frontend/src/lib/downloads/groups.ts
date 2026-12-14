@@ -20,7 +20,12 @@ export function groupRows(rows: DownloadRow[]): DownloadRow[] {
 	for (const r of rows) {
 		if (!r.group || r.protocol !== 'torrent' || !r.downloader_id) continue;
 		const k = `${r.downloader_id}|${r.group}`;
-		by.set(k, [...(by.get(k) ?? []), r]);
+		let list = by.get(k);
+		if (!list) {
+			list = [];
+			by.set(k, list);
+		}
+		list.push(r);
 	}
 	const out: DownloadRow[] = [];
 	const done = new Set<string>();

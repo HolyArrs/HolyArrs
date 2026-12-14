@@ -51,7 +51,9 @@
 </li>
 
 <style>
-	.tile { position: relative; min-width: 0; margin: 0; align-self: stretch; transform: none; transition: box-shadow 200ms ease, background-color 200ms ease; }
+	@property --card-fill { syntax: '<color>'; inherits: false; initial-value: transparent; }
+	@property --card-wash { syntax: '<percentage>'; inherits: false; initial-value: 12%; }
+	.tile { position: relative; min-width: 0; margin: 0; align-self: stretch; transform: none; transition: box-shadow 200ms ease, background-color 200ms ease, --card-fill 200ms ease, --card-wash 200ms ease; }
 	.open { position: absolute; inset: 0; z-index: 0; border: 0; padding: 0; background: none; border-radius: inherit; cursor: pointer; outline: none; }
 	.card { display: grid; align-items: center; align-content: start; gap: 4px var(--s-3); overflow: hidden; grid-template-columns: auto minmax(0, 1fr); grid-template-areas: 'lg ct' 'lg nm' 'lg ds' 'lg by' 'ft ft'; }
 	.card > :not(.open) { position: relative; pointer-events: none; min-width: 0; }
@@ -71,12 +73,16 @@
 	.card:global(.tagdown) > .one { display: block; }
 	/* The bezel tray surface, with a faint wash of the icon colour (--tint) across the top. */
 	.s3 { border-radius: var(--r-modal); padding: 16px; box-shadow: inset 0 0 0 5px var(--surface-2), inset 0 0 0 6px var(--line), inset 0 7px 0 -1px rgb(255 255 255 / 0.05), 0 0 0 1px var(--line), 0 14px 32px -20px color-mix(in srgb, var(--shade, #000) 45%, transparent); }
-	.s4 { background: linear-gradient(180deg, color-mix(in srgb, var(--tint, var(--surface-1)) 12%, var(--surface-1)) 0%, var(--surface-1) 45%); }
+	.s4 { --card-fill: var(--surface-1); --card-wash: 12%; background: linear-gradient(180deg, color-mix(in srgb, var(--tint, var(--card-fill)) var(--card-wash), var(--card-fill)) 0%, var(--card-fill) 45%); }
 	.s3 :global(.pic) { box-shadow: 0 0 0 1px color-mix(in srgb, var(--shade, #000) 8%, transparent), 0 4px 10px -4px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.s3 :global(.get) { color: var(--text); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); transition: background-color 150ms ease, scale 150ms ease; }
 	.s3 :global(.get:active) { scale: 0.96; }
 	.picked { box-shadow: 0 0 0 2px var(--line-strong); }
-	.card:is(:hover, :has(.open:focus-visible)) { z-index: 2; box-shadow: 0 0 0 1.5px color-mix(in srgb, var(--tint, var(--accent)) 70%, transparent), 0 0 28px -4px color-mix(in srgb, var(--tint, var(--accent)) 45%, transparent); }
+	/* Hover fills the card with surface-2 by moving the gradient's own colours (registered at the top, so they fade). Swapping the whole
+	   background dropped the gradient at once and faded the colour in from transparent: for a moment the card showed what is
+	   behind it (a theme's backdrop, orbs or snow), which read as the hover flickering on and off. */
+	.card.s4:is(:hover, :has(.open:focus-visible)) { --card-fill: var(--surface-2); --card-wash: 0%; }
+	.card:is(:hover, :has(.open:focus-visible)) { z-index: 2; }
 	.card:has(.open:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
 	/* Shared pills (Themes is the reference): New/Trending after the name, version and downloads in the footer. */
 	.pname :global(.tag), .one :global(.tag) { display: inline-flex; align-items: center; height: 18px; margin-left: 6px; padding: 0 7px; border-radius: var(--r-pill); font-size: 11px; font-weight: 600; line-height: 1; vertical-align: 2px; white-space: nowrap; color: var(--text); }
