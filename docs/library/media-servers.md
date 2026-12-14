@@ -132,7 +132,7 @@ To see activity on a Plex, Jellyfin or Emby server, sign in as the HolyArrs owne
 
 Monitoring starts off for each connection. Turning it off stops collection and keeps the saved history. Use **Clear playback history** to erase that server's recorded plays. A stream that is still active can appear again when monitoring is on. Jellyfin and Emby do not report buffering, so only Plex shows it. For those two, **LAN** means the viewer has a private network address; a reverse proxy that the server does not know about also shows as LAN.
 
-Open **Details** on a live card or a recorded play to see video, audio, and subtitle decisions and connection details when Plex reports them. The bandwidth is Plex's estimate. HolyArrs counts observed transitions into buffering and estimates the duration between consecutive buffering samples. Brief interruptions can happen between checks.
+Open **Details** on a live card or a recorded play to see video, audio, and subtitle decisions and connection details when the server reports them. The bandwidth is the server's estimate. For Plex, HolyArrs counts observed transitions into buffering and estimates the duration between consecutive buffering samples. Brief interruptions can happen between checks.
 
 When the selected Plex file matches a present Library file, HolyArrs shows its version. Use the connection's path map if Plex and HolyArrs see the same files under different paths. A title match still links to the Library when a file match is unavailable.
 

@@ -23,6 +23,9 @@ describe('playSteps', () => {
 		expect(bars).toHaveLength(14);
 		expect(total(bars)).toBe(3);
 	});
+	it('draws no endless row for a mistyped year', () => {
+		expect(playSteps([on('2026-11-30'), on('2026-12-02')], '0001-01-01', '9999-12-31').bars).toHaveLength(3);
+	});
 	it('has nothing to draw without plays or with a broken range', () => {
 		expect(playSteps([], '2026-12-01', '2026-12-07').bars).toEqual([]);
 		expect(playSteps([on('2026-12-02')], '2026-12-07', '2026-12-01').bars).toEqual([]);

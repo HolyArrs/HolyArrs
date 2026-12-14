@@ -2497,6 +2497,7 @@ type
 types
 u
 ui
+unavailable
 undo
 undo_files
 undo_job_id

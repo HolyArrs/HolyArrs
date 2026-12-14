@@ -150,6 +150,10 @@ test('Jellyfin playback shows while it streams and is kept in history', async ({
 		await panel.getByRole('radio', { name: '7 days' }).click();
 		await expect(panel.getByTestId('playback-days').getByRole('heading', { name: 'Plays per day' })).toBeVisible();
 		await expect(panel.getByTestId('playback-days').locator('.slot')).toHaveCount(7);
+		const chart = panel.getByRole('slider', { name: 'Plays per day' });
+		await expect(chart).toHaveAttribute('aria-valuetext', /1 play/);
+		await chart.press('Home');
+		await expect(chart).toHaveAttribute('aria-valuetext', /0 plays/);
 		await panel.getByRole('radio', { name: '90 days' }).click();
 		await expect(panel.getByRole('heading', { name: 'Plays per week' })).toBeVisible();
 		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();

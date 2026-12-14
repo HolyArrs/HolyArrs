@@ -240,6 +240,8 @@ type playbackPage struct {
 	TopTitles  []playbackRank      `json:"top_titles"`
 	TopViewers []playbackRank      `json:"top_viewers"`
 	Days       []playbackDay       `json:"days"`
+	// Unavailable names the servers behind Stale in the view of every server.
+	Unavailable []string `json:"unavailable,omitempty"`
 }
 
 type playbackDay struct {
@@ -328,11 +330,13 @@ const playbackShow = "CASE WHEN instr(title, ' · ') > 0 THEN substr(title, 1, i
 func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filter playbackFilter, now time.Time) (playbackPage, error) {
 	out := playbackPage{Name: m.Name, Enabled: m.MonitorPlayback}
 	scope, scopeArgs, person := "media_server_id = ?", []any{m.ID}, "account_key"
+	untitled := "item_key"
 	watched := []int64{m.ID}
 	names := map[int64]string{}
 	if m.ID == 0 {
 		// Account numbers repeat between servers, so a name is one person there.
-		scope, scopeArgs, person, watched = "1=1", nil, "lower(person)", nil
+		scope, scopeArgs, person, watched = "1=1", nil, "CASE WHEN person = '' THEN media_server_id || ':' || account_key ELSE lower(person) END", nil
+		untitled = "lower(title)"
 		servers, err := database.Select[domain.MediaServer](ctx, q, "media_servers", "1=1")
 		if err != nil {
 			return out, err
@@ -349,14 +353,19 @@ func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filt
 		if err != nil {
 			return out, err
 		}
-		out.Stale = out.Stale || state.stale
-		if state.lastSeen == nil {
-			continue
+		stale := state.stale
+		if state.lastSeen != nil {
+			at, err := time.Parse(database.TimeLayout, *state.lastSeen)
+			stale = stale || err != nil || now.Sub(at) > playbackMaxGap
+			if out.LastSeenAt == nil || *state.lastSeen > *out.LastSeenAt {
+				out.LastSeenAt = state.lastSeen
+			}
 		}
-		at, err := time.Parse(database.TimeLayout, *state.lastSeen)
-		out.Stale = out.Stale || err != nil || now.Sub(at) > playbackMaxGap
-		if out.LastSeenAt == nil || *state.lastSeen > *out.LastSeenAt {
-			out.LastSeenAt = state.lastSeen
+		if stale {
+			out.Stale = true
+			if m.ID == 0 {
+				out.Unavailable = append(out.Unavailable, names[id])
+			}
 		}
 	}
 	var err error
@@ -398,7 +407,7 @@ func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filt
 		return database.Select[playbackRank](ctx, q, "(SELECT "+key+" AS rank_key, MAX("+name+") AS name, COUNT(*) AS plays, COALESCE(SUM(watch_ms), 0) AS watch_ms FROM plex_playbacks WHERE "+where+
 			" GROUP BY 1)", "1=1 ORDER BY watch_ms DESC, plays DESC, rank_key LIMIT 5", args...)
 	}
-	out.TopTitles, err = rank("COALESCE(CAST(title_id AS TEXT), lower("+playbackShow+"))", playbackShow)
+	out.TopTitles, err = rank("COALESCE('#' || title_id, CASE WHEN instr(title, ' · ') > 0 THEN lower("+playbackShow+") ELSE "+untitled+" END)", playbackShow)
 	if err != nil {
 		return out, err
 	}

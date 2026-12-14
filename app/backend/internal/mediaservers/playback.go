@@ -8,6 +8,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -162,12 +163,13 @@ func (l *Linker) PollPlayback(ctx context.Context) error {
 	if err != nil {
 		return err
 	}
-	var errs []error
-	for _, server := range servers {
-		if err := l.pollPlaybackSource(ctx, server); err != nil {
-			errs = append(errs, err)
-		}
+	// All at once: a server that hangs must not cost the others watch time.
+	errs := make([]error, len(servers))
+	var wg sync.WaitGroup
+	for i, server := range servers {
+		wg.Go(func() { errs[i] = l.pollPlaybackSource(ctx, server) })
 	}
+	wg.Wait()
 	return errors.Join(errs...)
 }
 
@@ -175,7 +177,9 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
+	// One limit for the streams and every lookup: a longer pass would leave a gap in all servers' watch time.
 	request, cancel := context.WithTimeout(ctx, playbackTimeout)
+	defer cancel()
 	var body []byte
 	var err error
 	parse := parsePlayback
@@ -184,12 +188,11 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	} else {
 		parse = func(body []byte) (map[playbackKey]playbackSample, error) {
 			return parseJellyPlayback(body, func(item, source string) (jellyCopy, bool) {
-				return l.jellyCopyOf(ctx, server.MediaServer, item, source)
+				return l.jellyCopyOf(request, server.MediaServer, item, source)
 			})
 		}
 		body, err = l.sessions(request, server.MediaServer)
 	}
-	cancel()
 	if err != nil {
 		return storePlaybackUnavailable(ctx, l.Store, server.ID, server.Generation)
 	}
@@ -205,11 +208,11 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 				item = sample.key.Item
 			}
 			if item != "" {
-				sample.guids = l.jellyItemGUIDs(ctx, server.MediaServer, item)
+				sample.guids = l.jellyItemGUIDs(request, server.MediaServer, item)
 				samples[key] = sample
 			}
 		case sample.showKey != "":
-			sample.guids = append(sample.guids, l.showGUIDs(ctx, server.MediaServer, sample.showKey)...)
+			sample.guids = append(sample.guids, l.showGUIDs(request, server.MediaServer, sample.showKey)...)
 			samples[key] = sample
 		}
 	}

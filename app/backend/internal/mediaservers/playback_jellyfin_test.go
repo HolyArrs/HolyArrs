@@ -10,6 +10,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -187,6 +188,7 @@ func TestPlaybackAcrossServers(t *testing.T) {
 	ctx, on := t.Context(), true
 	at := time.Date(2026, 12, 1, 20, 0, 0, 0, time.UTC)
 	var ids []int64
+	var generation int64
 	for _, kind := range []string{"plex", "jellyfin"} {
 		m, err := Add(ctx, w.s, w.v, Input{Name: "My " + kind, Kind: kind, URL: "http://localhost:1", Token: tok, MonitorPlayback: &on}, domain.System)
 		if err != nil {
@@ -197,6 +199,7 @@ func TestPlaybackAcrossServers(t *testing.T) {
 		if err != nil {
 			t.Fatal(err)
 		}
+		generation = state.generation
 		// The same account number on two servers is not the same person; the same name is.
 		play := func(person, title, item string, kind string, guids []string, start time.Time) {
 			key := playbackKey{Session: item, Account: "1", Item: item}
@@ -213,11 +216,17 @@ func TestPlaybackAcrossServers(t *testing.T) {
 		play(map[string]string{"plex": "alex", "jellyfin": "Sam"}[kind], "Deep Space · One", "e1", "show", nil, at.AddDate(0, 0, 1))
 		play("Sam", "Deep Space · Two", "e2", "show", nil, at.AddDate(0, 0, 1).Add(time.Hour))
 	}
-	all := readPlaybackForTest(t, w, domain.MediaServer{}, playbackFilter{}, at.AddDate(0, 0, 2))
+	if err := storePlaybackUnavailable(ctx, w.s, ids[1], generation); err != nil {
+		t.Fatal(err)
+	}
+	all := readPlaybackForTest(t, w, domain.MediaServer{}, playbackFilter{}, at.AddDate(0, 0, 1).Add(time.Hour+12*time.Second))
+	if !all.Stale || len(all.Unavailable) != 1 || all.Unavailable[0] != "My jellyfin" {
+		t.Fatalf("the server that is down is not named: %+v", all.Unavailable)
+	}
 	if !all.Enabled || all.Plays != 6 || all.Viewers != 2 || all.WatchMS != 30000 || len(all.People) != 2 {
 		t.Fatalf("totals across servers: %+v", all)
 	}
-	if len(all.TopTitles) != 2 || all.TopTitles[0].Name != "Deep Space" || all.TopTitles[0].Plays != 4 || all.TopTitles[1].Plays != 2 || all.TopTitles[1].Key != strconv.FormatInt(movie, 10) {
+	if len(all.TopTitles) != 2 || all.TopTitles[0].Name != "Deep Space" || all.TopTitles[0].Plays != 4 || all.TopTitles[1].Plays != 2 || all.TopTitles[1].Key != "#"+strconv.FormatInt(movie, 10) {
 		t.Fatalf("titles across servers: %+v", all.TopTitles)
 	}
 	if len(all.Days) != 2 || all.Days[0] != (playbackDay{Day: "2026-12-01", Plays: 2, WatchMS: 10000}) || all.Days[1].Plays != 4 {
@@ -251,5 +260,76 @@ func TestPlaybackAcrossServers(t *testing.T) {
 		if res.Code != c.want {
 			t.Fatalf("%s as %s via %s = %d %s", c.method, c.caller.Role, c.caller.Via, res.Code, res.Body)
 		}
+	}
+}
+
+// Two movies of one name stay apart on a server, and a name that is a number is not an id.
+func TestPlaybackKeepsTitlesAndUnnamedPeopleApart(t *testing.T) {
+	w := newWorld(t)
+	movie, _ := watchTitles(t, w)
+	ctx, on := t.Context(), true
+	m, err := Add(ctx, w.s, w.v, Input{Name: "Jellyfin", Kind: "jellyfin", URL: "http://localhost:1", Token: tok, MonitorPlayback: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := playbackStateFor(ctx, w.s.Read(), m.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	at := time.Date(2026, 12, 1, 20, 0, 0, 0, time.UTC)
+	samples := map[playbackKey]playbackSample{}
+	for item, title := range map[string]string{"a": "Dune", "b": "Dune", "c": strconv.FormatInt(movie, 10), "d": "The Matrix"} {
+		key := playbackKey{Session: item, Account: item, Item: item}
+		s := playbackSample{key: key, title: title, state: "playing", kind: "movie", method: "direct_play"}
+		if item == "d" {
+			s.guids = []string{"tmdb://603"}
+		}
+		samples[key] = s
+	}
+	for n, now := range []map[playbackKey]playbackSample{samples, samples, {}} {
+		if ok, err := savePlaybackSnapshot(ctx, w.s, m.ID, state.generation, now, at.Add(time.Duration(n)*5*time.Second), true); err != nil || !ok {
+			t.Fatalf("snapshot: %t %v", ok, err)
+		}
+	}
+	if one := readPlaybackForTest(t, w, m, playbackFilter{}, at); len(one.TopTitles) != 4 {
+		t.Fatalf("titles on one server: %+v", one.TopTitles)
+	}
+	all := readPlaybackForTest(t, w, domain.MediaServer{}, playbackFilter{}, at)
+	if len(all.TopTitles) != 3 || all.Viewers != 4 {
+		t.Fatalf("all servers: %d viewers, titles %+v", all.Viewers, all.TopTitles)
+	}
+	if got := readPlaybackForTest(t, w, domain.MediaServer{}, playbackFilter{account: all.People[0].Account}, at); got.Plays != 1 {
+		t.Fatalf("one unnamed person: %d plays", got.Plays)
+	}
+}
+
+func TestPlaybackPollsServersTogether(t *testing.T) {
+	w := newWorld(t)
+	ctx, on := t.Context(), true
+	asked := make(chan struct{})
+	var once sync.Once
+	slow := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		select { // answers only once the other server was asked
+		case <-asked:
+			fmt.Fprint(rw, "[]")
+		case <-r.Context().Done():
+		}
+	}))
+	defer slow.Close()
+	quick := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, _ *http.Request) {
+		once.Do(func() { close(asked) })
+		fmt.Fprint(rw, "[]")
+	}))
+	defer quick.Close()
+	for n, address := range []string{slow.URL, quick.URL} {
+		if _, err := Add(ctx, w.s, w.v, Input{Name: "Server " + strconv.Itoa(n), Kind: "jellyfin", URL: address, Token: tok, MonitorPlayback: &on}, domain.System); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := (&Linker{Store: w.s, Vault: w.v}).PollPlayback(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if all := readPlaybackForTest(t, w, domain.MediaServer{}, playbackFilter{}, time.Now()); all.Stale {
+		t.Fatalf("a server waited for another: %v", all.Unavailable)
 	}
 }

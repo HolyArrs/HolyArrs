@@ -50,6 +50,8 @@
 		top_titles: Rank[] | null;
 		top_viewers: Rank[] | null;
 		days: PlayDay[] | null;
+		/** The servers that did not answer, when every server is shown together. */
+		unavailable?: string[];
 	};
 
 	let { server }: { server: number | 'all' } = $props();
@@ -62,7 +64,10 @@
 	let offset = $state(0);
 	let fields = $state({ title: '', account: '', from: '', through: '' });
 	let filters = $state({ ...fields });
+	// The dates the shown answer was asked for.
+	let drawn = $state({ from: '', through: '' });
 	let requestId = 0;
+	let askedAt = 0;
 	let clockNow = $state(0);
 	let sampleReceivedAt = $state(0);
 	const estimateMs = $derived(view?.last_seen_at && !view.stale && !error
@@ -71,6 +76,8 @@
 
 	async function refresh() {
 		const id = ++requestId;
+		askedAt = performance.now();
+		const { from, through } = filters;
 		const query = new URLSearchParams({ ...filters, offset: String(offset) });
 		try {
 			const next = await api.get<Playback>(`${endpoint}?${query}`);
@@ -79,15 +86,20 @@
 				// A refresh of the same sample does not restart its clock.
 				if (next.last_seen_at !== view?.last_seen_at) sampleReceivedAt = clockNow;
 				view = next;
+				drawn = { from, through };
 				error = '';
 			}
 		} catch (err) {
 			if (id === requestId) error = plainMessage(err);
+		} finally {
+			if (id === requestId) askedAt = 0;
 		}
 	}
 
 	function filter(event: SubmitEvent) {
 		event.preventDefault();
+		if (!fields.from && !fields.through) range = 'all';
+		else if (fields.from !== filters.from || fields.through !== filters.through) range = '';
 		filters = { ...fields };
 		offset = 0;
 		void refresh();
@@ -98,14 +110,18 @@
 		{ value: 'all', label: t('downloads.hs.allTime') }
 	]);
 	const startOf = (days: number) => new Date(Date.now() - (days - 1) * 86_400_000).toISOString().slice(0, 10);
-	// Dates picked by hand match no range, so none is marked then.
-	const range = $derived(!filters.from && !filters.through ? 'all'
-		: filters.through === startOf(1) ? ['7', '30', '90'].find((n) => filters.from === startOf(Number(n))) ?? '' : '');
+	// Empty for dates picked by hand.
+	let range = $state('all');
+
+	function setDates() {
+		fields.from = range === 'all' ? '' : startOf(Number(range));
+		fields.through = range === 'all' ? '' : startOf(1);
+		filters = { ...fields };
+	}
 
 	function setRange(value: string) {
-		fields.from = value === 'all' ? '' : startOf(Number(value));
-		fields.through = value === 'all' ? '' : startOf(1);
-		filters = { ...fields };
+		range = value;
+		setDates();
 		offset = 0;
 		void refresh();
 	}
@@ -152,7 +168,11 @@
 	onMount(() => {
 		void refresh();
 		const poll = window.setInterval(() => {
-			if (!view || view.enabled) void refresh();
+			// A slow answer is waited for, not asked for again.
+			if (view && !view.enabled || askedAt && performance.now() - askedAt < pollInterval * 6) return;
+			// "7 days" moves on at midnight on a page left open.
+			if (Number(range) && filters.through !== startOf(1)) setDates();
+			void refresh();
 		}, pollInterval);
 		// A single clock for all cards. Sampling performance.now also keeps
 		// the clock from lagging if the browser throttles the timer.
@@ -206,7 +226,7 @@
 		{#if !view.enabled}
 			<p class="muted">{t('settings.mediaServers.playback.monitor')} · {t('settings.mediaServers.off')}</p>
 		{:else if view.stale}
-			<p class="muted" role="status">{t('settings.mediaServers.playback.stale')}</p>
+			<p class="muted" role="status">{view.unavailable?.length ? view.unavailable.join(', ') + ' · ' : ''}{t('settings.mediaServers.playback.stale')}</p>
 		{:else if !view.last_seen_at}
 			<p class="muted" role="status">{t('ui.pageLoader.loading')}</p>
 		{:else if !view.active?.length}
@@ -283,7 +303,7 @@
 			<div class="tp-sheet metric"><span>{t('settings.mediaServers.playback.watchTime')}</span><b>{duration(view.watch_ms / 1000)}</b></div>
 			<div class="tp-sheet metric"><span>{t('discover.search.people')}</span><b>{number(view.viewers)}</b></div>
 		</div>
-		<PlayDays days={view.days ?? []} from={filters.from} through={filters.through} count={playCount} />
+		<PlayDays days={view.days ?? []} from={drawn.from} through={drawn.through} count={playCount} />
 		{#if view.methods?.length}
 			<ul class="methods tp-sheet">
 				{#each view.methods as bucket (bucket.method)}
@@ -362,7 +382,7 @@
 	.row-details { width: 100%; }
 
 	.methods { display: grid; gap: var(--s-2); }
-	.methods li { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) auto; align-items: center; gap: var(--s-3); }
+	.methods li { display: grid; grid-template-columns: minmax(min-content, 1fr) minmax(0, 2fr) auto; align-items: center; gap: var(--s-3); }
 	progress, meter { width: 100%; height: 10px; accent-color: var(--accent-fill); }
 	progress { margin-top: var(--s-2); }
 	.filters { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 140px)) auto; gap: var(--s-3); align-items: end; }
