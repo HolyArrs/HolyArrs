@@ -438,6 +438,29 @@ func (q *Queue) work(ctx context.Context, pool Pool) {
 	}
 }
 
+// claimPriorities matches the jobs.priority CHECK constraint in claim order.
+var claimPriorities = [...]string{"now", "normal", "idle"}
+
+func claimReadySQL(kinds string) string {
+	return "SELECT 1 FROM jobs WHERE state = 'queued' AND priority IN ('now', 'normal', 'idle') AND run_after <= ?" + kinds + " LIMIT 1"
+}
+
+func claimNextSQL(kinds string) string {
+	return "SELECT id FROM jobs WHERE state = 'queued' AND priority = ? AND run_after <= ?" + kinds + " ORDER BY run_after, id LIMIT 1"
+}
+
+func gatedPageSQL(kinds string, afterCursor bool) string {
+	if afterCursor {
+		return `SELECT id, kind, subject, run_after FROM jobs
+			WHERE state = 'queued' AND priority = ? AND run_after >= ? AND run_after <= ?
+			AND (run_after > ? OR id > ?)` + kinds + `
+			ORDER BY run_after, id LIMIT ?`
+	}
+	return `SELECT id, kind, subject, run_after FROM jobs
+		WHERE state = 'queued' AND priority = ? AND run_after <= ?` + kinds + `
+		ORDER BY run_after, id LIMIT ?`
+}
+
 func (q *Queue) claim(ctx context.Context, pool Pool) (Job, bool, error) {
 	var j Job
 	found := false
@@ -447,7 +470,7 @@ func (q *Queue) claim(ctx context.Context, pool Pool) (Job, bool, error) {
 	}
 	// Look first on the read pool, so an idle queue never opens a write.
 	var one int
-	err := q.s.Read().QueryRowContext(ctx, "SELECT 1 FROM jobs WHERE state = 'queued' AND run_after <= ?"+kinds+" LIMIT 1",
+	err := q.s.Read().QueryRowContext(ctx, claimReadySQL(kinds),
 		append([]any{database.FormatTime(time.Now())}, args...)...).Scan(&one)
 	if errors.Is(err, sql.ErrNoRows) {
 		return j, false, nil
@@ -463,13 +486,24 @@ func (q *Queue) claim(ctx context.Context, pool Pool) (Job, bool, error) {
 		}
 		var id int64
 		now := database.FormatTime(time.Now())
-		err := tx.QueryRow(`SELECT id FROM jobs WHERE state = 'queued' AND run_after <= ?`+kinds+`
-			ORDER BY CASE priority WHEN 'now' THEN 0 WHEN 'normal' THEN 1 ELSE 2 END, run_after, id LIMIT 1`, append([]any{now}, args...)...).Scan(&id)
-		if errors.Is(err, sql.ErrNoRows) {
-			return nil
+		nextSQL := claimNextSQL(kinds)
+		qArgs := make([]any, 0, 2+len(args))
+		foundID := false
+		for _, prio := range claimPriorities {
+			qArgs = append(qArgs[:0], prio, now)
+			qArgs = append(qArgs, args...)
+			err := tx.QueryRow(nextSQL, qArgs...).Scan(&id)
+			if errors.Is(err, sql.ErrNoRows) {
+				continue
+			}
+			if err != nil {
+				return err
+			}
+			foundID = true
+			break
 		}
-		if err != nil {
-			return err
+		if !foundID {
+			return nil
 		}
 		if _, err := tx.Exec("UPDATE jobs SET state = 'running', attempt = attempt + 1, started_at = ?, updated_at = ? WHERE id = ?", now, now, id); err != nil {
 			return err
@@ -506,36 +540,56 @@ func (q *Queue) claimGated(ctx context.Context, g Gate, kinds string, args []any
 		}
 	}
 	now := database.FormatTime(time.Now())
-	for offset := 0; ; offset += claimPage {
-		c, more, err := q.gatedPage(ctx, g, kinds, append([]any{now}, args...), offset)
-		if err != nil || c == nil {
-			if err == nil && more {
-				continue
+	for _, prio := range claimPriorities {
+		afterCursor := false
+		var lastRunAfter string
+		var lastID int64
+		for {
+			c, nextRunAfter, nextID, more, err := q.gatedPage(ctx, g, prio, now, kinds, args, afterCursor, lastRunAfter, lastID)
+			if err != nil {
+				return j, false, err
 			}
-			return j, false, err
+			if c != nil {
+				return q.claimHeldCheck(ctx, g, *c)
+			}
+			if !more {
+				break
+			}
+			afterCursor = true
+			lastRunAfter = nextRunAfter
+			lastID = nextID
 		}
-		return q.claimHeldCheck(ctx, g, *c)
 	}
+	return j, false, nil
 }
 
-// gatedPage reads one page of queued Jobs and returns the first the gate
-// does not hold; more says a further page may hold one.
-func (q *Queue) gatedPage(ctx context.Context, g Gate, kinds string, args []any, offset int) (*gatedCand, bool, error) {
+// gatedPage reads one page of queued Jobs for a single priority and returns
+// the first the gate does not hold; more says a further page may hold one.
+func (q *Queue) gatedPage(ctx context.Context, g Gate, prio, now, kinds string, args []any, afterCursor bool, lastRunAfter string, lastID int64) (*gatedCand, string, int64, bool, error) {
 	db := q.s.Read()
-	rows, err := db.QueryContext(ctx, `SELECT id, kind, subject FROM jobs WHERE state = 'queued' AND run_after <= ?`+kinds+`
-		ORDER BY CASE priority WHEN 'now' THEN 0 WHEN 'normal' THEN 1 ELSE 2 END, run_after, id LIMIT ? OFFSET ?`,
-		append(args, claimPage, offset)...)
+	qArgs := make([]any, 0, 6+len(args))
+	if afterCursor {
+		qArgs = append(qArgs, prio, lastRunAfter, now, lastRunAfter, lastID)
+	} else {
+		qArgs = append(qArgs, prio, now)
+	}
+	qArgs = append(qArgs, args...)
+	qArgs = append(qArgs, claimPage)
+	rows, err := db.QueryContext(ctx, gatedPageSQL(kinds, afterCursor), qArgs...)
 	if err != nil {
-		return nil, false, err
+		return nil, "", 0, false, err
 	}
 	type cand = gatedCand
 	var cs []cand
+	var tailRunAfter string
+	var tailID int64
 	for rows.Next() {
 		var c cand
 		var subj sql.NullString
-		if err := rows.Scan(&c.id, &c.kind, &subj); err != nil {
+		var runAfter string
+		if err := rows.Scan(&c.id, &c.kind, &subj, &runAfter); err != nil {
 			rows.Close()
-			return nil, false, err
+			return nil, "", 0, false, err
 		}
 		if subj.Valid && subj.String != "" && subj.String != "null" {
 			c.subject = &database.Subject{}
@@ -543,19 +597,21 @@ func (q *Queue) gatedPage(ctx context.Context, g Gate, kinds string, args []any,
 				c.subject = nil
 			}
 		}
+		tailRunAfter = runAfter
+		tailID = c.id
 		cs = append(cs, c)
 	}
 	err = rows.Err()
 	rows.Close()
 	if err != nil {
-		return nil, false, err
+		return nil, "", 0, false, err
 	}
 	for _, c := range cs {
 		if !g.Held(ctx, db, c.kind, c.subject) {
-			return &c, false, nil
+			return &c, tailRunAfter, tailID, false, nil
 		}
 	}
-	return nil, len(cs) == claimPage, nil
+	return nil, tailRunAfter, tailID, len(cs) == claimPage, nil
 }
 
 // claimHeldCheck claims c if it is still queued and, checked again inside
