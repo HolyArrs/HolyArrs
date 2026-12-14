@@ -2,8 +2,10 @@ Accept
 Accept-Encoding
 Accept-Language
 Access-Control-Allow-Origin
+Actions
 Allow
 Api-Key
+Attach
 Authorization
 CSRF-Token
 Cache-Control
