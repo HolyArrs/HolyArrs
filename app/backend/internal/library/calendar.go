@@ -518,50 +518,139 @@ func CalendarEpisodes(ctx context.Context, db Reader, from, to time.Time) ([]Cal
 		}
 		out = append(out, e)
 	}
-	if err := addSeasonCounts(ctx, db, out); err != nil {
+	if err := addSeasonCounts(ctx, db, out, shows); err != nil {
 		return nil, err
 	}
 	return out, nil
 }
 
-// addSeasonCounts sets each episode's SeasonTotal and SeasonHave, counting
-// seasons in the show's chosen episode order, as the entries are numbered.
-func addSeasonCounts(ctx context.Context, db Reader, es []CalendarEntry) error {
-	var ids []any
-	seen := map[int64]bool{}
+// seasonCountsStandardSQL counts episodes for the requested (title_id, season)
+// pairs using the items_episode partial index, computing each show's main
+// version once per title instead of per episode row.
+const seasonCountsStandardSQL = `WITH wanted(title_id, season) AS MATERIALIZED (
+	SELECT json_extract(value, '$[0]'), json_extract(value, '$[1]')
+	FROM json_each(?)
+),
+main_ver AS (
+	SELECT title_id, id AS version_id FROM (
+		SELECT title_id, id, ROW_NUMBER() OVER (PARTITION BY title_id ORDER BY is_main DESC, id) AS rn
+		FROM versions
+		WHERE title_id IN (SELECT DISTINCT title_id FROM wanted)
+	) WHERE rn = 1
+)
+SELECT i.title_id, w.season,
+	max(json_extract(i.numbers, '$.episode')),
+	count(*),
+	sum(CASE WHEN s.item_id IS NOT NULL THEN 1 ELSE 0 END)
+FROM wanted w
+JOIN items i ON i.title_id = w.title_id
+	AND json_extract(i.numbers, '$.season') = w.season
+LEFT JOIN main_ver mv ON mv.title_id = i.title_id
+LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
+	AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))
+WHERE i.kind = 'episode' AND i.dropped_at IS NULL
+GROUP BY i.title_id, w.season`
+
+// seasonCountsAltOrderSQL counts episodes for shows using an alternate episode
+// group where season numbers come from alt_season when set.
+const seasonCountsAltOrderSQL = `WITH ids(title_id) AS MATERIALIZED (
+	SELECT value FROM json_each(?)
+),
+main_ver AS (
+	SELECT title_id, id AS version_id FROM (
+		SELECT title_id, id, ROW_NUMBER() OVER (PARTITION BY title_id ORDER BY is_main DESC, id) AS rn
+		FROM versions
+		WHERE title_id IN (SELECT title_id FROM ids)
+	) WHERE rn = 1
+)
+SELECT i.title_id,
+	CASE WHEN json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
+		THEN json_extract(i.numbers, '$.alt_season') ELSE json_extract(i.numbers, '$.season') END AS sn,
+	max(CASE WHEN json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
+		THEN json_extract(i.numbers, '$.alt_episode') ELSE json_extract(i.numbers, '$.episode') END),
+	count(*),
+	sum(CASE WHEN s.item_id IS NOT NULL THEN 1 ELSE 0 END)
+FROM ids
+JOIN items i ON i.title_id = ids.title_id
+LEFT JOIN main_ver mv ON mv.title_id = i.title_id
+LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
+	AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))
+WHERE i.kind = 'episode' AND i.dropped_at IS NULL
+GROUP BY i.title_id, sn`
+
+type seasonKey struct {
+	title  int64
+	season int
+}
+
+// addSeasonCounts sets each episode's SeasonTotal, SeasonHave and SeasonLast,
+// counting seasons in the show's chosen episode order, as the entries are numbered.
+func addSeasonCounts(ctx context.Context, db Reader, es []CalendarEntry, shows map[int64]mediafiles.Title) error {
+	var stdPairs [][2]int64
+	seenStd := map[seasonKey]bool{}
+	var altIDs []int64
+	seenAlt := map[int64]bool{}
 	for _, e := range es {
-		if !seen[e.TitleID] {
-			seen[e.TitleID] = true
-			ids = append(ids, e.TitleID)
+		if e.Season == nil {
+			continue
+		}
+		t := shows[e.TitleID]
+		if t.EpisodeGroupID != nil && *t.EpisodeGroupID != "" {
+			if !seenAlt[e.TitleID] {
+				seenAlt[e.TitleID] = true
+				altIDs = append(altIDs, e.TitleID)
+			}
+			continue
+		}
+		k := seasonKey{e.TitleID, *e.Season}
+		if !seenStd[k] {
+			seenStd[k] = true
+			stdPairs = append(stdPairs, [2]int64{e.TitleID, int64(*e.Season)})
 		}
 	}
-	if len(ids) == 0 {
+	if len(stdPairs) == 0 && len(altIDs) == 0 {
 		return nil
 	}
-	rows, err := db.QueryContext(ctx, `SELECT i.title_id,
-		CASE WHEN COALESCE(t.episode_group_id, '') != '' AND json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
-			THEN json_extract(i.numbers, '$.alt_season') ELSE json_extract(i.numbers, '$.season') END AS sn,
-		max(CASE WHEN COALESCE(t.episode_group_id, '') != '' AND json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
-			THEN json_extract(i.numbers, '$.alt_episode') ELSE json_extract(i.numbers, '$.episode') END),
-		count(*), sum(EXISTS (SELECT 1 FROM slots s WHERE s.item_id = i.id AND s.version_id = (SELECT id FROM versions WHERE title_id = i.title_id ORDER BY is_main DESC, id LIMIT 1)
-			AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))))
-		FROM items i JOIN titles t ON t.id = i.title_id
-		WHERE i.kind = 'episode' AND i.dropped_at IS NULL AND i.title_id IN (`+marks(len(ids))+`) GROUP BY i.title_id, sn`, ids...)
+	counts := map[seasonKey][3]int{}
+	if len(stdPairs) > 0 {
+		raw, err := json.Marshal(stdPairs)
+		if err != nil {
+			return err
+		}
+		if err := querySeasonCounts(ctx, db, seasonCountsStandardSQL, string(raw), counts); err != nil {
+			return err
+		}
+	}
+	if len(altIDs) > 0 {
+		raw, err := json.Marshal(altIDs)
+		if err != nil {
+			return err
+		}
+		if err := querySeasonCounts(ctx, db, seasonCountsAltOrderSQL, string(raw), counts); err != nil {
+			return err
+		}
+	}
+	for i := range es {
+		if es[i].Season != nil {
+			c := counts[seasonKey{es[i].TitleID, *es[i].Season}]
+			es[i].SeasonTotal, es[i].SeasonHave, es[i].SeasonLast = c[0], c[1], c[2]
+		}
+	}
+	return nil
+}
+
+func querySeasonCounts(ctx context.Context, db Reader, query, arg string, counts map[seasonKey][3]int) error {
+	rows, err := db.QueryContext(ctx, query, arg)
 	if err != nil {
 		return err
 	}
-	defer rows.Close()
-	type key struct {
-		title  int64
-		season int
-	}
-	counts := map[key][3]int{}
 	for rows.Next() {
 		var id int64
 		var season *int
 		var last *int
 		var total, have int
 		if err := rows.Scan(&id, &season, &last, &total, &have); err != nil {
+			_ = rows.Close()
 			return err
 		}
 		if season != nil {
@@ -569,16 +658,14 @@ func addSeasonCounts(ctx context.Context, db Reader, es []CalendarEntry) error {
 			if last != nil {
 				l = *last
 			}
-			counts[key{id, *season}] = [3]int{total, have, l}
+			counts[seasonKey{id, *season}] = [3]int{total, have, l}
 		}
 	}
-	for i := range es {
-		if es[i].Season != nil {
-			c := counts[key{es[i].TitleID, *es[i].Season}]
-			es[i].SeasonTotal, es[i].SeasonHave, es[i].SeasonLast = c[0], c[1], c[2]
-		}
+	if err := rows.Err(); err != nil {
+		_ = rows.Close()
+		return err
 	}
-	return rows.Err()
+	return rows.Close()
 }
 
 // marks is n SQL placeholders, comma separated.
