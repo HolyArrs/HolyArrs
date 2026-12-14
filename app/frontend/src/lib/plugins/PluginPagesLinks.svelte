@@ -79,7 +79,9 @@
 	/* One grid for every page, so the choices and switches line up whatever the titles' length. */
 	.pages { display: grid; grid-template-columns: fit-content(35%) auto auto minmax(0, 1fr); align-items: center; gap: 8px 12px; margin-top: var(--s-3); }
 	.row { display: contents; }
-	.t { grid-column: 1; min-width: 0; }
+	.t { grid-column: 1; display: flex; min-width: 0; }
+	/* A long title wraps inside its column. */
+	.t :global(> .ui-btn) { flex-shrink: 1; min-width: 0; padding-block: 6px; white-space: normal; overflow-wrap: anywhere; }
 	select { width: auto; min-width: 0; max-width: 100%; }
 	.where { justify-self: start; }
 	/* Same small section label as About and Can access. */

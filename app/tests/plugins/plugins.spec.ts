@@ -1383,7 +1383,8 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		});
 		const pages = [
 			{ plugin: 'mcp-server', id: 'live', title: 'Live Activity', sidebar: { section: 'activity', weight: 1 } },
-			{ plugin: 'mcp-server', id: 'guide', title: 'TV Guide', sidebar: { section: 'live-tv', heading: 'Live TV' } }
+			{ plugin: 'mcp-server', id: 'guide', title: 'TV Guide', sidebar: { section: 'live-tv', heading: 'Live TV' } },
+			{ plugin: 'mcp-server', id: 'long', title: 'A page with a very long title that has to fit' }
 		];
 		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? pages.map((p) => ({ ...p, pinned: pinned.has(p.id), place: pinned.get(p.id) })) : [] } }));
 		await page.route('**/api/v1/plugins/mcp-server/pages/*', (route) => {
@@ -1403,7 +1404,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await page.goto('/add-ons#mcp-server');
 		await page.getByRole('tab', { name: /Can access/ }).click();
 		const switches = page.getByTestId('plugin-page-pin');
-		await expect(switches).toHaveCount(2);
+		await expect(switches).toHaveCount(3);
 		for (const i of [0, 1]) await expect(switches.nth(i)).not.toBeChecked();
 		// A list read that was answered before the pin was saved, and lands after it, must not undo the switch.
 		let late = true;
@@ -1454,6 +1455,9 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await expect(where.locator('option:checked')).toHaveText('After Downloads');
 		expect(pinned.get('guide')).toEqual({ section: 'activity', after: '/downloads' });
 		await noSidewaysScroll(page);
+		const long = (await page.getByRole('link', { name: /very long title/ }).last().boundingBox())!;
+		const who = (await page.getByRole('combobox', { name: /Who can open A page with/ }).boundingBox())!;
+		expect(long.x + long.width <= who.x || long.y + long.height <= who.y).toBe(true);
 		await page.screenshot({ path: test.info().outputPath(`place-${width}.png`) });
 		await page.keyboard.press('Escape');
 		await openMenu();
