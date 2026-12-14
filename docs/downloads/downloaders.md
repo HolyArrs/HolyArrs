@@ -280,6 +280,7 @@ These settings sit under **When downloads go wrong** on **Settings > Downloaders
 | When a download fails and nothing else passes | Ask me | You want HolyArrs to keep looking on its own (**Keep waiting**). Only when no copy is in place |
 | Add matched titles to your Library | off | You want a sure match already in a Downloader added without searching |
 | Automatically import matched external downloads | off | You add torrents in your client yourself, in a HolyArrs category, and want them imported once finished. They need a title match, fill only copies you do not have, and stay in the client. Hands-off mode and Look only folders are respected |
+| Import a pack's episodes as each one finishes | off | You want to start watching while a pack still downloads (qBittorrent only). See [Show downloads](../shows/downloads.md) |
 | When you remove a download: **In the download app** | Remove it | You want it kept there (**Leave it there**) |
 | When you remove a download: **This release** | Block, search again | You pick the next Release yourself (**Block it only**), or the same one may be picked again (**Don't block it**) |
 | Stalled after (hours) | 6 | Your downloads are slow by nature. Range 0.1 to 168 (6 minutes to 7 days). The stall clock pauses while the Downloader is unreachable or checking the torrent, for 10 minutes after it comes back or HolyArrs starts, and across a gap in polling (the computer slept, or HolyArrs was down). |

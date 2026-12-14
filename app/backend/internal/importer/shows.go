@@ -40,6 +40,8 @@ type ShowTarget struct {
 	ByOrder bool
 	// oneVideo says the download holds a single video (episodeName).
 	oneVideo bool
+	// videosComing counts the videos of the download that are not here yet.
+	videosComing int
 	// Others are the library's other shows (see Target.Others).
 	Others []mediafiles.TitleRef
 }
@@ -247,7 +249,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 		refs[i] = e.Ref
 		byItem[e.Ref.ItemID] = e
 	}
-	videos := videoFiles(cands)
+	videos := videoFiles(cands) + t.videosComing
 	t.oneVideo = videos == 1
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {

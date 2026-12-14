@@ -88,7 +88,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 		ok, err := mediafiles.ImportSettled(ctx, m.Store.Read(), d.ID, d.SlotIDs)
 		refused[d.ID] = err == nil && !ok && refused[d.ID]
 		if refused[d.ID] {
-			ok, err = mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID)
+			ok, err = mediafiles.ImportRefused(ctx, m.Store.Read(), d.ID, d.SlotIDs)
 		}
 		if err == nil && ok {
 			list = append(list, d)

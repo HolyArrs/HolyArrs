@@ -18,6 +18,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/logs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
@@ -30,16 +31,29 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if err := database.Get(ctx, db, "downloads", downloadID, &d); err != nil {
 		return nil, fmt.Errorf("download %d: %w", downloadID, err)
 	}
-	if d.State != "finished" && d.State != "seeding" {
-		return nil, fmt.Errorf("download %d is %s, not finished", downloadID, d.State)
+	var dr domain.Downloader
+	early := false
+	if (d.State == "downloading" || d.State == "stalled") && len(d.SlotIDs) > 1 {
+		// A torrent of several episodes that is still coming: the episodes
+		// that finished may be placed (see earlyPack).
+		if database.Get(ctx, db, "downloaders", d.DownloaderID, &dr) == nil {
+			early = earlyPack(ctx, db, d, dr)
+		}
+	}
+	if d.State != "finished" && d.State != "seeding" && !early {
+		return nil, fmt.Errorf("download %d is %s, %w", downloadID, d.State, errNotFinished)
 	}
 	if len(d.SlotIDs) == 0 {
 		return nil, fmt.Errorf("download %d has no Slot", downloadID)
 	}
+	if early && !dryRun && (im.checkOn() || parts.HandsOff(ctx, db)) {
+		// A plugin check or hands-off mode answers for a whole download, not for
+		// the episodes that happen to be done: they wait for the whole one.
+		return nil, ErrPackWaiting
+	}
 	if imp, ok, err := im.handsOff(ctx, d, dryRun, by); ok {
 		return imp, err
 	}
-	var dr domain.Downloader
 	if err := database.Get(ctx, db, "downloaders", d.DownloaderID, &dr); err != nil {
 		return nil, err
 	}
@@ -55,10 +69,13 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if err := db.QueryRowContext(ctx, "SELECT t.kind, t.state FROM items i JOIN titles t ON t.id = i.title_id WHERE i.id = ?", sl.ItemID).Scan(&kind, &titleState); err != nil {
 		return nil, err
 	}
+	if early && kind != "show" {
+		return nil, fmt.Errorf("download %d is %s, not finished", downloadID, d.State)
+	}
 	if titleState == "removed" || sl.State == mediafiles.SlotRemoved {
 		return nil, errors.New("the title or item was removed; import stopped")
 	}
-	if !dryRun && im.Check != nil {
+	if !dryRun && im.Check != nil && !early { // early: no plugin would look (see above)
 		checkKind := map[string]string{"artist": "album", "show": "show"}[kind]
 		if checkKind == "" {
 			checkKind = "movie"
@@ -307,7 +324,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	proof := imp.Result
 	imp.Result = execute(plan, im.Ops, resumable)
 	keepProof(imp.Result, proof)
-	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false)
+	im.placeSideFiles(ctx, imp.FromPath, plan, imp.Result, false, nil)
 	if heldEarly != "" {
 		imp.Result[sameIdx].HeldAside = heldEarly
 	}
@@ -587,6 +604,22 @@ func (im *Importer) importBackoff(ctx context.Context, downloadID int64) (bool, 
 		wait = min(wait, 10*time.Minute<<(failed-1))
 	}
 	return time.Since(end) < wait, nil
+}
+
+// earlyLeftDownloads lists the finished downloads of several episodes with a
+// Slot still downloading for them after an import placed others, and no
+// import in progress or queued. The import asked for when the download
+// finished is dropped while an early import still runs, and that one may
+// have read the download before it finished.
+func earlyLeftDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
+	return idsOf(ctx, db, `SELECT DISTINCT d.id FROM downloads d, json_each(d.slot_ids) j JOIN slots s ON s.id = j.value
+		WHERE d.state IN ('finished', 'seeding') AND s.state = 'downloading' AND s.active_download_id = d.id
+		AND COALESCE(json_array_length(d.pack_files), 0) = 0 AND json_array_length(d.slot_ids) > 1
+		AND EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('done', 'partly_done'))
+		AND NOT EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('approved', 'placing', 'waiting_for_you'))
+		AND NOT EXISTS (SELECT 1 FROM jobs q WHERE q.kind = ? AND q.state IN ('queued', 'running')
+			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = d.id)
+		ORDER BY d.id`, KindImport)
 }
 
 // importingDownloads lists the finished downloads that have a Slot left

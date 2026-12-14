@@ -582,6 +582,10 @@
 			<input id="auto-downloads" type="checkbox" bind:checked={settings.auto_downloads} />
 			<span><b>{t('settings.downloaders.autoGrab')}</b><br /><span class="hint">{t('settings.downloaders.autoGrabHint')}</span></span>
 		</label>
+		<label class="checkline">
+			<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
+			<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
+		</label>
 	</SettingsCard>
 	<SettingsCard id="wrong-card" title={t('settings.downloaders.wrong')}>
 		<label class="checkline">

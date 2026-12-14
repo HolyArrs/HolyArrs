@@ -92,16 +92,8 @@ func (w *Watchlists) client() *http.Client {
 	if w.HTTP != nil {
 		return w.HTTP
 	}
-	// Go copies X-Plex-Token across a redirect; never let it reach another host.
-	return &http.Client{Timeout: 20 * time.Second, CheckRedirect: func(req *http.Request, via []*http.Request) error {
-		if len(via) > 0 && req.URL.Host != via[0].URL.Host {
-			return http.ErrUseLastResponse
-		}
-		if len(via) >= 10 {
-			return errors.New("too many redirects")
-		}
-		return nil
-	}}
+	// The calls carry X-Plex-Token: never let it reach another host or plain http.
+	return &http.Client{Timeout: 20 * time.Second, CheckRedirect: outbound.SameOriginRedirect}
 }
 
 // Register adds the Job handler and its schedule check.
