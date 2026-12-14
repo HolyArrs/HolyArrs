@@ -106,6 +106,26 @@ jobs:
               }
               if (!c.author) unlinked.push(c.sha.slice(0, 7));
             }
+            // Co-authors credited with any other email: GitHub knows which account an email belongs to.
+            // Tool accounts and names with no account are never asked; the status names the latter.
+            const TOOLS = ['claude', 'copilot', 'cursoragent'];
+            const unknown = new Set();
+            const credits = `query($owner: String!, $repo: String!, $number: Int!, $after: String) {
+              repository(owner: $owner, name: $repo) { pullRequest(number: $number) {
+                commits(first: 50, after: $after) { pageInfo { hasNextPage endCursor }
+                  nodes { commit { authors(first: 50) { nodes { name user { databaseId login } } } } } } } } }`;
+            for (let after = null; ;) {
+              const page = (await github.graphql(credits, { owner, repo, number, after })).repository.pullRequest.commits;
+              for (const { commit } of page.nodes) {
+                // The first one is the commit's own author, handled above.
+                for (const { name, user } of commit.authors.nodes.slice(1)) {
+                  if (!user) unknown.add(name);
+                  else if (!user.login.endsWith('[bot]') && !TOOLS.includes(user.login.toLowerCase())) addPerson({ id: user.databaseId, login: user.login, type: 'User' });
+                }
+              }
+              if (!page.pageInfo.hasNextPage) break;
+              after = page.pageInfo.endCursor;
+            }
 
             // Read the agreements.
             const readFile = async () => {
@@ -183,7 +203,7 @@ jobs:
             const waiting = [...people.entries()].filter(([id]) => !signed(id));
             const done = !waiting.length && !unlinked.length;
             await status(done ? 'success' : 'failure', done
-              ? (people.size ? 'Everyone here agreed to the CLA' : 'Nothing to agree to: maintainer or bot')
+              ? (people.size ? 'Everyone here agreed to the CLA' : 'Nothing to agree to: maintainer or bot') + (unknown.size ? `; no account found for ${[...unknown].join(', ')}` : '')
               : waiting.length
                 ? `Waiting for ${waiting.map(([, l]) => '@' + l).join(', ')} to agree to the CLA`
                 : 'A commit is not linked to a GitHub account');
