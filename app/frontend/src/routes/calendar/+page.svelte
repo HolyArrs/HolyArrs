@@ -51,7 +51,7 @@
 	// One menu ties the calendar to Follow: what you follow (asking for a title follows it), what anyone on this server follows, or every date in the Library. Picked once the first dates say how many titles you follow and how many people use the server.
 	let follows = $state<Follows>(readFollows() ?? 'mine');
 	let followsSet = false;
-	let personal = $state(false); // the personal view (set per person in Settings): only what they follow
+	let personal = $state(false); // the personal view (set per person in Settings): the server sends only their own titles
 	let myFollows = $state(0);
 	let people = $state(1);
 	// Each movie's dates and copies.
@@ -125,12 +125,12 @@
 	const followsWords = $derived<Record<Follows, { label: string; text: string }>>({
 		mine: { label: t('discover.calendar.myFollows'), text: t('discover.calendar.myFollowsText') },
 		everyone: { label: t('discover.calendar.everyoneFollows'), text: t('discover.calendar.everyoneFollowsText') },
-		library: { label: t('discover.calendar.wholeLibrary'), text: t('discover.calendar.wholeLibraryText') },
+		library: personal ? { label: t('mediafiles.myStuff'), text: t('discover.calendar.personalText') } : { label: t('discover.calendar.wholeLibrary'), text: t('discover.calendar.wholeLibraryText') },
 		kept: { label: t('discover.titleLibrary.keptUpToDate'), text: t('discover.calendar.keptText') }
 	});
 	// Everyone's follows only means something with more than one person on the server.
-	const followsChoices = $derived<Follows[]>(personal ? ['mine'] : people > 1 ? ['mine', 'everyone', 'library', 'kept'] : ['mine', 'library', 'kept']);
-	const followsIcon = $derived(follows === 'kept' ? 'check' : follows === 'library' ? 'bell' : 'bellOn');
+	const followsChoices = $derived<Follows[]>(personal ? ['library'] : people > 1 ? ['mine', 'everyone', 'library', 'kept'] : ['mine', 'library', 'kept']);
+	const followsIcon = $derived(follows === 'kept' ? 'check' : follows === 'library' && !personal ? 'bell' : 'bellOn');
 	// How many dates each choice shows in the days loaded (for the type picked).
 	const followsCount = $derived({
 		mine: base.filter((e) => followsOk(e, 'mine')).length,
@@ -221,7 +221,7 @@
 				if (!followsSet) {
 					followsSet = true; follows = startFollows(readFollows(), myFollows, people);
 				}
-				if (personal) follows = 'mine';
+				if (personal) follows = 'library';
 			}
 			libraryEmpty = t.length === 0;
 			error = '';

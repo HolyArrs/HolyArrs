@@ -1,41 +1,45 @@
-// My Stuff: the titles the person follows, requested or watched. The filter's choice is remembered on this device.
+// My Stuff: the titles the person follows (an approved request follows) or watched. The filter's choice is remembered per person on this device.
 import { untrack } from 'svelte';
 import { api } from '../core/api.ts';
-import { linkedPeople } from './library-view.ts';
 import type { TitleView } from '../core/types.ts';
 import { refreshWatched, watchedNow } from './watched.svelte.ts';
+import type { WatchedIndex } from './watched.ts';
 
-const key = 'holyarrs.library.mine';
+const key = (me: number | undefined) => `holyarrs.library.mine.${me ?? 0}`;
 
-function remembersMine(): boolean {
+export function rememberMine(me: number | undefined, on: boolean, store: Pick<Storage, 'setItem'> = localStorage): void {
 	try {
-		return localStorage.getItem(key) === '1';
-	} catch {
-		return false;
-	}
-}
-
-export function rememberMine(on: boolean): void {
-	try {
-		localStorage.setItem(key, on ? '1' : '0');
+		store.setItem(key(me), on ? '1' : '0');
 	} catch {
 		// Remembering is optional when storage is unavailable.
 	}
 }
 
-/** What the Library's Watched and My Stuff filters read. Call while the page starts; restore turns My Stuff back on when it was left on. */
-export function createLibraryMarks(me: () => number | undefined, seesAnyone: () => boolean, restore: () => void) {
+// Words in the address that set how the Library looks, not which titles it shows.
+const looks = ['kind', 'sort', 'dir', 'group', 'missing', 'layout'];
+
+/** Whether My Stuff was left on. An address that names its own filters is shown as it is. */
+export function remembersMine(p: Pick<URLSearchParams, 'keys'>, me: number | undefined, store: Pick<Storage, 'getItem'> = localStorage): boolean {
+	try {
+		return [...p.keys()].every((k) => looks.includes(k)) && store.getItem(key(me)) === '1';
+	} catch {
+		return false;
+	}
+}
+
+/** Unfollowing takes a title out, also one they once requested; what they watched stays. */
+export const isMine = (t: Pick<TitleView, 'id'>, followed: ReadonlySet<number>, seen: WatchedIndex): boolean => followed.has(t.id) || seen.movies.has(t.id) || !!seen.shows[t.id];
+
+/** What the Library's Watched and My Stuff filters read. Call while the page starts. */
+export function createLibraryMarks(seesAnyone: () => boolean) {
 	let followed = $state<Set<number> | null>(null);
 	// Titles anybody watched, for the owner's and admins' filter; null while watch history is off or unread.
 	let anyone = $state<Set<number> | null>(null);
-	const test = (t: TitleView) => followed!.has(t.id) || watchedNow.ix.movies.has(t.id) || !!watchedNow.ix.shows[t.id] || linkedPeople(t).some((p) => p.id === me());
+	const test = (t: TitleView) => isMine(t, followed!, watchedNow.ix);
 	$effect(() => {
 		untrack(() => {
 			void refreshWatched();
 			void api.get<{ follows: { title_id?: number }[] }>('/my/follows').then((r) => (followed = new Set((r.follows ?? []).flatMap((f) => (f.title_id ? [f.title_id] : [])))), () => {});
-			// An address that already names its own filters is shown as it is.
-			const plain = [...new URLSearchParams(location.search).keys()].every((k) => ['kind', 'sort', 'dir', 'group', 'missing', 'layout'].includes(k));
-			if (plain && remembersMine()) restore();
 		});
 	});
 	// Read at most once a minute.

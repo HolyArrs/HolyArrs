@@ -111,7 +111,7 @@
 	"settings.users.custom": "Custom",
 	"settings.users.customHint": "Your own mix of the switches below. Picking a preset replaces it; pick Custom again to get it back.",
 	"settings.users.personalView": "Personal view",
-	"settings.users.personalViewText": "Calendar and Coming this week show only the titles they follow",
+	"settings.users.personalViewText": "Calendar and Coming this week show only what they follow and shows they watched in the past year",
 	"settings.users.ageRating": "Age rating",
 	"settings.users.newPasswordFor": "New password for {name}",
 	"settings.users.passwordNote": "Use this when {name} forgot theirs. They are signed out everywhere and sign in again with the new one. Tell them it in person.",

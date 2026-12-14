@@ -46,7 +46,7 @@ type UserView struct {
 	// never sees (#1346); always empty for the owner.
 	HiddenParts []string `json:"hidden_parts"`
 	// PersonalView limits this member's Calendar and Coming this week to
-	// the titles they follow.
+	// their own titles.
 	PersonalView bool `json:"personal_view"`
 	// OffReason is the kind of media server (jellyfin or emby) their linked
 	// account was removed on, when that turned them off; "" otherwise.

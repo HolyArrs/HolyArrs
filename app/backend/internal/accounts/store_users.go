@@ -283,8 +283,8 @@ func setUserPersonalView(ctx context.Context, q conn, on bool, id int64) error {
 	return err
 }
 
-// PersonalView reports whether person id sees only the titles they follow on
-// the Calendar and Coming this week. Owners and admins keep the full view.
+// PersonalView reports whether person id sees only their own titles on the
+// Calendar and Coming this week. Owners and admins keep the full view.
 func PersonalView(ctx context.Context, db *sql.DB, id int64) (bool, error) {
 	var on bool
 	err := db.QueryRowContext(ctx, "SELECT EXISTS(SELECT 1 FROM users WHERE id = ? AND role = 'member' AND personal_view = 1)", id).Scan(&on)

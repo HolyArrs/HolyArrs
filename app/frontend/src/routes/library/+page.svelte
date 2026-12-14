@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { emptySearchKey } from '#lib/discover/index.ts';
-	import { LibraryDialogs, LibraryRelinkDialog, LibraryRemoveDialog, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibraryFolderRow, LibrarySortFilter, LibraryToolbar, folderChoicesFor, anchorOf, grow, lander, linkedPeople, listWaits, createLibraryMarks, rememberMine, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
+	import { LibraryDialogs, LibraryRelinkDialog, LibraryRemoveDialog, LibraryList, LibrarySavedFilters, LibrarySelectBar, LibraryTagsDialog, LibraryFolderRow, LibrarySortFilter, LibraryToolbar, folderChoicesFor, anchorOf, grow, lander, linkedPeople, listWaits, createLibraryMarks, rememberMine, remembersMine, noFilter, partOff, placeGate, placeTop, reading, shrink, untilSettled, type Anchor, type View } from '#lib/mediafiles/index.ts';
 		import Icon from '#lib/ui/Icon.svelte';
 	import Chip from '#lib/ui/Chip.svelte';
 	import Button from '#lib/ui/Button.svelte';
@@ -59,7 +59,7 @@
 	$effect(() => {
 		const p = params();
 		kind = readKind(p.get('kind'));
-		filter = ((r) => ({ ...r, folder: folderFor(r.folder, kind, folders, canManage) }))(readFilter(p));
+		filter = ((r) => ({ ...r, mine: r.mine || untrack(() => remembersMine(p, session.s?.id)), folder: folderFor(r.folder, kind, folders, canManage) }))(readFilter(p));
 		sort = readSort(p, kind);
 		q = p.get('q')?.slice(0, 256) ?? '';
 		groupSets = p.get('group') === 'series';
@@ -197,7 +197,7 @@
 	// Titles with subtitles still wanted (movies and TV shows), from the same list the subtitles search uses.
 	let subsTitles = $state<Set<number> | null>(null);
 	const seesAnyone = $derived(session.can('users') && !session.kid);
-	const marks = createLibraryMarks(() => myId, () => seesAnyone, () => setFilter({ mine: true }));
+	const marks = createLibraryMarks(() => seesAnyone);
 	const ctx = $derived<FilterContext>({ askers: (t) => linkedPeople(t).map((p) => p.id), me: myId, seriesOf: (t) => seriesOfTitle.get(t.id), subsMissing: (t) => !!subsTitles?.has(t.id), mine: marks.mine, watchedAnyone: marks.anyone ? (t) => marks.anyone!.has(t.id) : undefined });
 	const ofThisKind = $derived(titles.filter((t) => ofKind(t, kind) && matchesTitleQuery(t, query, indexedIds)));
 	const counts = $derived(filterCounts(ofThisKind, filter, ctx));
@@ -249,7 +249,7 @@
 	let sortOpen = $state(false);
 	function setFilter(patch: Partial<FilterState>) {
 		filter = { ...filter, ...patch };
-		if ('mine' in patch) rememberMine(!!patch.mine);
+		if ('mine' in patch) rememberMine(session.s?.id, !!patch.mine);
 		syncUrl();
 	}
 	function clearSearch() {
@@ -259,7 +259,7 @@
 	}
 	function clearFilters() {
 		filter = { ...noFilter };
-		rememberMine(false);
+		rememberMine(session.s?.id, false);
 		clearSearch();
 	}
 	function setSort(key: SortKey, dir?: SortDir) {

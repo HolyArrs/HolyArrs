@@ -145,16 +145,17 @@ func (h *Handlers) home(w http.ResponseWriter, r *http.Request) {
 	)
 	now := time.Now()
 	me := h.UserID(r)
-	// With the personal view on, Coming this week is only what they follow.
+	// With the personal view on, Coming this week is only their own titles.
 	soonWhere, soonArgs := where, args
-	personal, err := h.personalView(r)
+	personal, watching, err := h.personalView(r)
 	if err != nil {
 		webserver.Internal(w, "discover", err)
 		return
 	}
 	if personal {
-		soonWhere += " AND t.id IN (SELECT title_id FROM follows WHERE user_id = ?)"
-		soonArgs = append(slices.Clone(args), me)
+		ids, _ := json.Marshal(watching)
+		soonWhere += " AND t.id IN (SELECT title_id FROM follows WHERE user_id = ? UNION SELECT value FROM json_each(?))"
+		soonArgs = append(slices.Clone(args), me, string(ids))
 	}
 	kinds := h.homeKinds()
 	tag := webserver.TagFor(

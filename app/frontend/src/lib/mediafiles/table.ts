@@ -49,7 +49,7 @@ export interface FilterState {
 	subs: boolean;
 	// Only titles anybody watched on a media server (owner and admins); ignored until that list is known.
 	watched: boolean;
-	// My Stuff: what the person requested, follows or watched.
+	// My Stuff: what the person follows or watched.
 	mine?: boolean;
 	// Only titles with more than one copy: extra copies found on disk, or files in several Versions.
 	copies: boolean;
