@@ -5,6 +5,7 @@ import (
 	"testing"
 	"time"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -101,6 +102,8 @@ func TestNameLanguageBeatsSource(t *testing.T) {
 	}{
 		{"Title.2017.POLISH.1080p.WEB.H264-GROUP", []string{"pl"}},
 		{"Title.2017.POLISH.MULTi-Subs.1080p.WEB.H264-GROUP", []string{"pl"}},
+		{"Doctor.Strange.in.the.Multiverse.of.Madness.2022.POLISH.Multi-Subs.1080p.WEB-GRP", []string{"pl"}},
+		{"Title.2017.POLISH.Multi.Subtitles.1080p.WEB-GRP", []string{"pl"}},
 		{"Title.2017.1080p.WEB.H264-GROUP", src},
 		{"Title.2017.MULTi.VFF.1080p.Multi-Subs.WEB-GRP", src},
 		{"Title.2017.POLISH.MULTi.1080p.WEB.H264-GROUP", src},
@@ -153,14 +156,15 @@ func TestFileReportLanguagesBeatName(t *testing.T) {
 		t.Fatalf("got %v, want the file's %v", p.Languages, it.Languages)
 	}
 	again := Item{Title: it.Title}
-	again.readStored(toMap(toMap(p)))
+	// As a version before this one stored it: the list, nothing on where it came from.
+	again.readStored(toMap(map[string]any{"source_languages": it.Languages}), domain.Source{Extra: map[string]string{extraSiteKind: siteUnit3D}})
 	if q := parseItem(again, releasename.Hints{}); !slices.Equal(q.Languages, it.Languages) {
 		t.Errorf("judged again: %v, want %v", q.Languages, it.Languages)
 	}
 	// A tag only a person filled in stays a tag when judged again.
 	tag := Item{Title: it.Title, Languages: it.Languages}
 	again = Item{Title: it.Title}
-	again.readStored(toMap(toMap(parseItem(tag, releasename.Hints{}))))
+	again.readStored(toMap(toMap(parseItem(tag, releasename.Hints{}))), domain.Source{})
 	if q := parseItem(again, releasename.Hints{}); !slices.Equal(again.Languages, it.Languages) || !slices.Equal(q.Languages, []string{"pl"}) {
 		t.Errorf("stored tag %v read %v, want pl", again.Languages, q.Languages)
 	}
@@ -179,6 +183,7 @@ func TestTitleWordVersionAudio(t *testing.T) {
 	}{
 		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"en"}, "en", true},
 		{"The.Italian.Job.1080p.BluRay.x264-GRP", nil, "en", true},
+		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"it"}, "en", true},
 		{"The.Italian.Job.1080p.BluRay.x264-GRP", []string{"en", "it"}, "it", true},
 		{"The.Italian.Job.2003.POLISH.1080p.BluRay.x264-GRP", []string{"en", "pl"}, "en", false},
 	} {

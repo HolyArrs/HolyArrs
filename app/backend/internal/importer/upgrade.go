@@ -134,7 +134,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if fakes.on {
-			langs := append(slices.Clone(u.rules.Language.Wanted), nameExcuses(plan[i].SourceFile, u.relName, facts)...)
+			langs := append(slices.Concat(u.rules.Language.Wanted, ver.AudioLanguages), nameExcuses(plan[i].SourceFile, u.relName, facts)...)
 			if why := heldWhy(facts, minutes, original, langs); why != "" {
 				u.copyWhy = why
 				plan[i].Method, plan[i].TargetPath = "refuse", ""

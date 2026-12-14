@@ -5,6 +5,7 @@ import (
 	"slices"
 	"strings"
 
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -39,17 +40,13 @@ func addLanguages(have []string, v string) []string {
 // the file's own report always win. lib is the shows the name may be of: a
 // season named in it ("Show Rising 1-6") is read as that season.
 func parseItem(it Item, h releasename.Hints, lib ...mediafiles.TitleRef) releasename.Result {
-	p := mediafiles.ParseForLibrary(it.Title, h, lib)
 	if len(it.Languages) == 0 {
-		return p
+		return mediafiles.ParseForLibrary(it.Title, h, lib)
 	}
-	p.SourceLanguages, p.AudioListed = slices.Clone(it.Languages), it.AudioListed
-	named := p.Languages
-	if len(h.NoLanguage) > 0 {
-		h.NoLanguage = nil
-		named = mediafiles.ParseForLibrary(it.Title, h, lib).Languages
-	}
-	if len(named) > 0 && !p.MoreAudio() && !it.AudioListed {
+	h.NoLanguage = nil // the tag says it for this very release
+	p := mediafiles.ParseForLibrary(it.Title, h, lib)
+	p.SourceLanguages = slices.Clone(it.Languages)
+	if len(p.Languages) > 0 && !p.MoreAudio() && !it.AudioListed {
 		return p
 	}
 	p.Languages = slices.Clone(it.Languages)
@@ -61,13 +58,13 @@ func parseItem(it Item, h releasename.Hints, lib ...mediafiles.TitleRef) release
 	return p
 }
 
-// readStored takes back the languages the Source sent for a stored Release.
-func (it *Item) readStored(parsed map[string]any) {
+// readStored takes back the languages src sent for a stored Release.
+func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	raw, _ := parsed["source_languages"].([]any)
 	for _, v := range raw {
 		if s, ok := v.(string); ok && s != "" {
 			it.Languages = append(it.Languages, s)
 		}
 	}
-	it.AudioListed = parsed["audio_listed"] == true
+	it.AudioListed = src.Extra[extraSiteKind] == siteUnit3D
 }

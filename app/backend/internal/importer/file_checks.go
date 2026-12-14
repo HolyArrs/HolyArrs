@@ -46,14 +46,15 @@ func LengthOff(facts map[string]any, minutes int) string {
 // dual, original kept) excuses none, as a file with only that one broke it,
 // unless a track doesn't say its language and may be the missing one.
 func nameExcuses(file, relName string, facts map[string]any) []string {
-	untold := facts["audio_unknown"] == true
-	base := filepath.Base(file)
-	for _, n := range []string{relName, strings.TrimSuffix(base, filepath.Ext(base)), filepath.Base(filepath.Dir(file))} {
-		if p := releasename.Parse(n, releasename.Hints{}); p.MoreAudio() && !untold {
-			return nil
-		}
+	name := relName
+	if name == "" {
+		name = strings.TrimSuffix(filepath.Base(file), filepath.Ext(file))
 	}
-	return append(NameLanguages(file), releasename.Parse(relName, releasename.Hints{}).Languages...)
+	p := releasename.Parse(name, releasename.Hints{})
+	if p.MoreAudio() && facts["audio_unknown"] != true {
+		return nil
+	}
+	return append(NameLanguages(file), p.Languages...)
 }
 
 // heldWhy says why a movie file that passed the fake checks still needs a

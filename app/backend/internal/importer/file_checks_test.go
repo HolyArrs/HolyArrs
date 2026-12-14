@@ -106,15 +106,17 @@ func TestImportHoldsOneLanguageFile(t *testing.T) {
 		what, name string
 		tracks     []string
 		held       bool
+		version    string
 	}{
-		{"picked by hand, knowing", pre + "POLISH.1080p.WEB.H264-GRP", []string{"pl"}, false},
-		{"Multi-Subs is not audio", pre + "POLISH.MULTi-Subs.1080p.WEB.H264-GRP", []string{"pl"}, false},
-		{"MULTi with one language", pre + "POLISH.MULTi.1080p.WEB.H264-GRP", []string{"pl"}, true},
-		{"dual with one language", pre + "POLISH.DUAL.1080p.WEB.H264-GRP", []string{"pl"}, true},
-		{"German DL without the original", pre + "German.DL.1080p.WEB.H264-GRP", []string{"de"}, true},
-		{"no language in the name", pre + "1080p.WEB.H264-GRP", []string{"pl"}, true},
-		{"MULTi that kept its promise", pre + "POLISH.MULTi.1080p.WEB.H264-GRP", []string{"pl", "en"}, false},
-		{"German DL with an untagged track", pre + "German.DL.1080p.WEB.H264-GRP", []string{"de", ""}, false},
+		{"picked by hand, knowing", pre + "POLISH.1080p.WEB.H264-GRP", []string{"pl"}, false, ""},
+		{"Multi-Subs is not audio", pre + "POLISH.MULTi-Subs.1080p.WEB.H264-GRP", []string{"pl"}, false, ""},
+		{"MULTi with one language", pre + "POLISH.MULTi.1080p.WEB.H264-GRP", []string{"pl"}, true, ""},
+		{"dual with one language", pre + "POLISH.DUAL.1080p.WEB.H264-GRP", []string{"pl"}, true, ""},
+		{"German DL without the original", pre + "German.DL.1080p.WEB.H264-GRP", []string{"de"}, true, ""},
+		{"no language in the name", pre + "1080p.WEB.H264-GRP", []string{"pl"}, true, ""},
+		{"MULTi that kept its promise", pre + "POLISH.MULTi.1080p.WEB.H264-GRP", []string{"pl", "en"}, false, ""},
+		{"German DL with an untagged track", pre + "German.DL.1080p.WEB.H264-GRP", []string{"de", ""}, false, ""},
+		{"a French Version's French file", pre + "MULTi.VFF.1080p.WEB.H264-GRP", []string{"fr"}, false, `["fr"]`},
 	} {
 		t.Run(c.what, func(t *testing.T) {
 			w := setup(t)
@@ -131,6 +133,11 @@ func TestImportHoldsOneLanguageFile(t *testing.T) {
 			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
 				if _, err := tx.Exec("UPDATE titles SET original_language = 'en'"); err != nil {
 					return err
+				}
+				if c.version != "" {
+					if _, err := tx.Exec("UPDATE versions SET audio_languages = ?", c.version); err != nil {
+						return err
+					}
 				}
 				_, err := tx.Exec("UPDATE downloads SET files_seen = ?", seen)
 				return err

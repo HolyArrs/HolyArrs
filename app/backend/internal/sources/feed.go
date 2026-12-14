@@ -683,7 +683,7 @@ func (s *Searcher) storedFound(ctx context.Context, id int64) (found, bool) {
 	if rel.InfoHash != nil {
 		it.InfoHash = *rel.InfoHash
 	}
-	it.readStored(rel.Parsed)
+	it.readStored(rel.Parsed, src)
 	return found{src: src, item: it, relID: rel.ID, byID: matchedByID(rel)}, true
 }
 

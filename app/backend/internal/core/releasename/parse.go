@@ -202,10 +202,8 @@ type Result struct {
 	// knows them; Parse leaves both unset.
 	OriginalLanguage string   `json:"-"`
 	AudioLanguages   []string `json:"-"`
-	// SourceLanguages are the audio languages the Source sent. AudioListed
-	// says it read them from the file's own report.
+	// SourceLanguages are the audio languages the Source sent.
 	SourceLanguages []string `json:"source_languages,omitempty"`
-	AudioListed     bool     `json:"audio_listed,omitempty"`
 	// TitleYear is the matched title's year when the judge knows it (0:
 	// not known); a year trait test reads it when the name has no year.
 	TitleYear int `json:"-"`
@@ -231,13 +229,16 @@ func (r *Result) IsShow() bool { return r.Show != nil }
 func (r *Result) Has(f string) bool { return slices.Contains(r.Flags, f) }
 
 // multiSubs is a MULTi about subtitles, which says nothing about the audio.
-var multiSubs = regexp.MustCompile(`(?i)multi[ ._-]?subs?\b`)
+var (
+	multiSubs  = regexp.MustCompile(`(?i)\bmulti[ ._-]?sub(s|bed|titles?|titled)?\b`)
+	multiAudio = regexp.MustCompile(`(?i)(^|[^a-z0-9])multi($|[^a-z0-9])`)
+)
 
 // MoreAudio says the name promises audio besides the languages it shows:
 // MULTi (not only Multi-Subs), dual, or the original language kept.
 func (r *Result) MoreAudio() bool {
 	return r.Has("dual") || r.Has("original") ||
-		r.Has("multi") && strings.Contains(strings.ToLower(multiSubs.ReplaceAllString(r.Original, "")), "multi")
+		r.Has("multi") && multiAudio.MatchString(multiSubs.ReplaceAllString(r.Original, ""))
 }
 
 // Parse reads a Release name.
