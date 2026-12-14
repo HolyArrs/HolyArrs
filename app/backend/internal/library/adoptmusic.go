@@ -415,10 +415,8 @@ func planMusicAdopt(ctx context.Context, db Reader, artists metadata.ArtistProvi
 		// The artist the files' tags name goes before one that only shares its name.
 		tagged := func(m AdoptMatch) bool { return cands.tagged[strings.TrimPrefix(m.ID, "mbid:")] }
 		sort.SliceStable(ms, func(i, j int) bool {
-			if ms[i].Score != ms[j].Score {
-				return ms[i].Score > ms[j].Score
-			}
-			return tagged(ms[i]) && !tagged(ms[j])
+			a, b := ms[i], ms[j]
+			return a.Score > b.Score || a.Score == b.Score && tagged(a) && !tagged(b)
 		})
 		if len(ms) > 4 {
 			ms = ms[:4]
