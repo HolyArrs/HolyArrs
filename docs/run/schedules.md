@@ -21,7 +21,9 @@ The next timed run does not move. A job already waiting or running is not starte
 
 ## If HolyArrs was off
 
-A job that came due while HolyArrs or your computer was off runs once, shortly after the next start. Its next run then counts from that time, so jobs have no fixed hour.
+A job that came due while HolyArrs or your computer was off runs once, within a minute of the next start. Its next run then counts from that time, so jobs have no fixed hour.
+
+If the network, VPN or Prowlarr is not up yet, searches and the movie, show and artist refreshes wait and try again after 1, 2, 4 and 8 minutes.
 
 ## What a row shows
 

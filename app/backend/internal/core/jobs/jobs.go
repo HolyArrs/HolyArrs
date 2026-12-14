@@ -208,6 +208,15 @@ func (q *Queue) EnqueueIdleAt(ctx context.Context, kind string, subject *databas
 // workers.
 func (q *Queue) Start(ctx context.Context) error {
 	err := q.s.Write(ctx, func(tx *sql.Tx) error {
+		// Schedules and automatic searches waiting between tries get all their
+		// tries again: the network may be slow to come up on this start too. A
+		// schedule starts at once; searches keep their spread-out times.
+		if _, err := tx.Exec(`UPDATE jobs SET attempt = 0, run_after = CASE WHEN json_extract(params, '$.scheduled') THEN min(run_after, ?) ELSE run_after END
+			WHERE state = 'queued' AND attempt > 0 AND json_valid(params) AND json_extract(params, '$.by_hand') IS NOT 1
+			AND (json_extract(params, '$.scheduled') OR kind IN (?, ?, ?))`,
+			database.FormatTime(time.Now()), KindSearchSlot, KindSearchSeason, KindSearchAlbum); err != nil {
+			return err
+		}
 		_, err := tx.Exec("UPDATE jobs SET state = 'queued', progress_note = 'restarted after a stop', updated_at = ? WHERE state = 'running'",
 			database.FormatTime(time.Now()))
 		return err
@@ -369,6 +378,11 @@ func (q *Queue) enqueueAt(ctx context.Context, kind string, subject *database.Su
 				// a failed download) moves it back up instead of waiting with it.
 				if priority == "normal" {
 					_, err = tx.Exec("UPDATE jobs SET priority = 'normal' WHERE id = ? AND state = 'queued' AND priority = 'idle'", id)
+				}
+				// A person's ask does not wait out the pause between tries.
+				if byHand, _ := params["by_hand"].(bool); byHand && err == nil {
+					_, err = tx.Exec("UPDATE jobs SET run_after = ? WHERE id = ? AND state = 'queued' AND attempt > 0 AND run_after > ?",
+						database.FormatTime(runAfter), id, database.FormatTime(runAfter))
 				}
 				return err
 			}

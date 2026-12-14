@@ -141,6 +141,22 @@ func (s *Service) RefreshPlan(ctx context.Context, byHand bool, lastStart *time.
 	return ids, why, nil
 }
 
+// AgainIfDown says whether a scheduled refresh stops here and runs again in a
+// few minutes: every lookup so far failed and the metadata source is out of
+// reach, as right after the computer starts. It stops after noAccessInARow
+// lookups, so a network that swallows them is not waited on for the whole
+// Library; the last try goes through them all, since another source may answer.
+func AgainIfDown(r *jobs.Run, err error, tried, all, failed int) (stop bool, again error) {
+	scheduled, _ := r.Job.Params["scheduled"].(bool)
+	byHand, _ := r.Job.Params["by_hand"].(bool)
+	early := tried >= noAccessInARow && r.Job.Attempt < r.Job.MaxAttempts
+	if scheduled && !byHand && failed == tried && (tried == all || early) &&
+		(errors.Is(err, metadata.ErrServiceUnavailable) || errors.Is(err, metadata.ErrMusicUnavailable)) {
+		return true, r.Later(err)
+	}
+	return false, err
+}
+
 // noAccessInARow is how many lookups in a row the metadata server may
 // refuse (a dropped install sign-in, which the install makes again by
 // itself) before a run pauses. One refusal is the sign-in, not the
@@ -196,6 +212,9 @@ func (s *Service) handleRefreshTitles(ctx context.Context, r *jobs.Run) error {
 		out, err := s.RefreshTitle(ctx, id, JobActor(r), &r.Job.ID)
 		if err != nil {
 			failed = append(failed, fmt.Sprintf("title %d: %v", id, err))
+			if stop, again := AgainIfDown(r, err, i+1, len(ids), len(failed)); stop {
+				return again
+			}
 			if !errors.Is(err, metadata.ErrNoAccess) {
 				refused = 0
 				continue

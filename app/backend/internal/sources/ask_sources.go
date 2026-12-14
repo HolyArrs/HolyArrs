@@ -171,6 +171,25 @@ func noAnswer(failures []string, answered int, skipped []skippedSource) (reason 
 	return "no Source answered: " + strings.Join(failures, "; "), map[string]any{"sources": skipped}, true, failed
 }
 
+// endNoAnswer ends a search no Source answered. One HolyArrs runs on its own
+// asks again in a few minutes while a Source is only out of reach: a missed
+// nightly search runs as soon as the computer is on, before its VPN or
+// Prowlarr is up, and would otherwise wait for the next night. Its later
+// tries add nothing to History.
+func (s *Searcher) endNoAnswer(ctx context.Context, r *jobs.Run, by domain.Actor, titleID, slotID int64, reason string, data map[string]any, skipped []skippedSource, failed, person bool) error {
+	down := !person && slices.ContainsFunc(skipped, func(k skippedSource) bool { return k.Why == KindDown })
+	if !down || r.Job.Attempt <= 1 {
+		s.addEvent(ctx, by, &r.Job.ID, titleID, slotID, EventSearchFailed, reason, data)
+	}
+	switch {
+	case down && r.Job.Attempt < r.Job.MaxAttempts:
+		return r.Later(errors.New(reason))
+	case failed:
+		return errors.New(reason)
+	}
+	return nil
+}
+
 // folderTagsNote is what a search says when its Library folder asks only tagged
 // Sources and none of the Sources it can use has one of the tags.
 const folderTagsNote = "No Source this search can use has this folder's tags, so Sources without the folder's tags were asked."
