@@ -553,8 +553,12 @@
 	.ptools { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 	.ptools :global(.dlfind) { flex: 1 1 260px; min-width: 0; }
 	/* Phones put the search on its own line with the tools under it, as the Import toolbar does: four tools beside it left the words no room. */
-	.ptools.phone { flex-wrap: wrap; }
-	.ptools.phone :global(.dlfind) { flex: 1 1 100%; }
+	/* On a phone the search and its buttons share one row. */
+	.ptools.phone { gap: 6px; }
+	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
+	.ptools.phone .cap { height: 52px; padding: 3px; }
+	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
+	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
 	/* From 768px the app's top search box searches plugins, so the page's own box steps out. */
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }

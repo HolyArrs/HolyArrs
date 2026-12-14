@@ -48,25 +48,6 @@ func AccountLanguages(ctx context.Context, q conn) []string {
 	return out
 }
 
-// LanguageUsers counts the accounts that picked each language. People who
-// follow the browser are not counted.
-func LanguageUsers(ctx context.Context, q conn) map[string]int {
-	out := map[string]int{}
-	rows, err := q.QueryContext(ctx, "SELECT language, COUNT(*) FROM user_profiles WHERE language <> '' GROUP BY language")
-	if err != nil {
-		return out
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var l string
-		var n int
-		if rows.Scan(&l, &n) == nil {
-			out[l] = n
-		}
-	}
-	return out
-}
-
 // HasOwner reports whether an owner account exists.
 func HasOwner(ctx context.Context, q conn) bool {
 	_, _, err := ownerIdentity(ctx, q)

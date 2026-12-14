@@ -1,7 +1,6 @@
 package accounts
 
 import (
-	"context"
 	"strings"
 	"testing"
 )
@@ -115,19 +114,5 @@ func TestMyOpensOn(t *testing.T) {
 	}
 	if _, out := ana.do(t, f, "PUT", "/api/v1/my/opens-on", `{"opens_on":"Home"}`); !strings.Contains(out, `"opens_on":"home"`) || !strings.Contains(out, `"display_name":"Ana"`) || !strings.Contains(out, `"language":"de"`) {
 		t.Fatalf("back to Home: %s", out)
-	}
-}
-
-// Each picked language counts its accounts; following the browser counts none.
-func TestLanguageUsers(t *testing.T) {
-	f := gated(t, Options{})
-	own := ownerOf(t, f)
-	kid := join(t, f, invite(t, f, own, `{"max_rating":"pg"}`), "kid")
-	join(t, f, invite(t, f, own, `{"max_rating":"pg"}`), "guest")
-	own.do(t, f, "PUT", "/api/v1/my/language", `{"language":"de"}`)
-	kid.do(t, f, "PUT", "/api/v1/my/language", `{"language":"de"}`)
-	got := LanguageUsers(context.Background(), f.s.Read())
-	if len(got) != 1 || got["de"] != 2 {
-		t.Fatalf("language users %v", got)
 	}
 }

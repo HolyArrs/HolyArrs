@@ -453,15 +453,10 @@ func TestLanguagesListShowsSizeBeforeInstall(t *testing.T) {
 	}
 }
 
-func TestLanguagesListUsersAndEnglishSize(t *testing.T) {
-	l := newLanguages(t, newPackServer(t), "1.2.1")
-	l.Users = func() map[string]int { return map[string]int{"en": 3, "fr": 1} }
-	rows := l.List()
-	if en := rows[indexOf(rows, "en")]; en.Size != 225*1024 || en.Users != 3 {
+func TestLanguagesListEnglishSize(t *testing.T) {
+	rows := newLanguages(t, newPackServer(t), "1.2.1").List()
+	if en := rows[indexOf(rows, "en")]; en.Size != 225*1024 {
 		t.Fatalf("en row %+v", en)
-	}
-	if rows[indexOf(rows, "fr")].Users != 1 || rows[indexOf(rows, "de")].Users != 0 {
-		t.Fatalf("rows %+v", rows)
 	}
 }
 

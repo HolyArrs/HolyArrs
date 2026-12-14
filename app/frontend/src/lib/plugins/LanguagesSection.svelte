@@ -10,7 +10,6 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import { onMount, tick } from 'svelte';
-	import { topLanguages } from '#lib/accounts/index.ts';
 	import AddOnHub from './AddOnHub.svelte';
 	import { englishName, languageAction, matchLanguage, nameIn, ownName, sortLanguageRows } from './languages.ts';
 	import { flagSvg } from './flags.ts';
@@ -21,34 +20,68 @@
 	let error = $state('');
 	let removing = $state<Locale | null>(null);
 	const owner = $derived(session.s.role === 'owner');
-	// The order is set when the page opens, so a card doesn't jump away from the button just pressed.
-	let order = $state<Locale[]>([]);
-	// How many of them were installed then (they come first in the order).
-	let placed = $state(0);
-	const byCode = $derived(new Map(rows.map((r) => [r.code, r])));
+	type Key = 'name' | 'country' | 'downloads' | 'size';
+	// Most popular first; a column heading sorts by that column, again to flip it.
+	let sort = $state<{ key: Key; dir: 1 | -1 }>({ key: 'downloads', dir: -1 });
+	// The top bar's Sort menu shows the same order: Most popular or Name, none for the other columns.
+	const menuSort = {
+		get value() {
+			return sort.key === 'downloads' && sort.dir === -1 ? 'first' : sort.key === 'name' && sort.dir === 1 ? 'name' : '';
+		},
+		set value(v: string) {
+			sort = v === 'name' ? { key: 'name', dir: 1 } : { key: 'downloads', dir: -1 };
+		}
+	};
+	function sortOn(key: Key) {
+		sort = sort.key === key ? { key, dir: sort.dir === 1 ? -1 : 1 } : { key, dir: key === 'downloads' || key === 'size' ? -1 : 1 };
+	}
 	const sizeOf = (r: LanguageRow) => (r.size ? t('plugins.languageSize', { n: Math.max(1, Math.round(r.size / 1024)) }) : '');
 	const stateOf = (r: LanguageRow) => t(r.state === 'built_in' ? 'plugins.languageBuiltIn' : r.state === 'installed' ? 'plugins.languageInstalled' : r.state === 'failed' ? 'plugins.languageFailed' : 'plugins.stateNotInstalled');
-	const items = $derived(
-		order
-			.map((c) => byCode.get(c))
-			.filter((r): r is LanguageRow => !!r)
-			.map((r) => ({ key: r.code, name: ownName(r.code), about: englishName(r.code), mark: r.code.split('-')[0].toUpperCase(), group: stateOf(r), fact: sizeOf(r), installed: r.state === 'built_in' || r.state === 'installed', lang: r.code, row: r }))
-	);
-	// Installed first, then what can be added; each A to Z by the name in the language on screen.
-	function groups(list: typeof items, sort: 'first' | 'name') {
+	const items = $derived.by(() => {
 		const by = new Intl.Collator(lang.value);
-		const named = list.map((i) => ({ ...i, local: nameIn(i.key, lang.value) }))
-			.sort((a, b) => (sort === 'first' ? (b.row.downloads ?? 0) - (a.row.downloads ?? 0) || common(a.row.code) - common(b.row.code) : 0) || by.compare(a.local, b.local));
-		const have = new Set(order.slice(0, placed));
-		const top = named.filter((i) => have.has(i.row.code));
-		return [
-			{ id: 'installed', title: t('plugins.languagesInstalled', { n: top.length }), rows: top },
-			{ id: 'available', title: t(sort === 'name' ? 'plugins.languagesAvailable' : 'plugins.languagesAvailableUsed'), rows: named.filter((i) => !have.has(i.row.code)) }
-		].filter((g) => g.rows.length);
+		const list = sortLanguageRows(rows).map((r) => ({ key: r.code, name: ownName(r.code), about: englishName(r.code), mark: r.code.split('-')[0].toUpperCase(), group: stateOf(r), fact: sizeOf(r), installed: r.state === 'built_in' || r.state === 'installed', lang: r.code, row: r, local: nameIn(r.code, lang.value), country: countryOf(r.code), region: regionOf(r.code) }));
+		const val = (i: (typeof list)[number]) => (sort.key === 'downloads' ? (i.row.downloads ?? -1) : sort.key === 'size' ? (i.row.size ?? 0) : sort.key === 'country' ? i.country : i.local);
+		return list.sort((a, b) => {
+			const x = val(a), y = val(b);
+			return (typeof x === 'string' ? by.compare(x, y as string) : x - (y as number)) * sort.dir || by.compare(a.local, b.local);
+		});
+	});
+	// The region a flag's country is in, for the Region filter.
+	const REGIONS: Record<string, string[]> = {
+		americas: ['US', 'CA', 'BR', 'MX', 'AR', '419'],
+		asia: ['CN', 'TW', 'HK', 'JP', 'KR', 'IN', 'BD', 'ID', 'MY', 'PH', 'VN', 'TH', 'PK', 'AF', 'NP', 'LK', 'MM', 'KH', 'UZ', 'KZ', 'AZ', 'GE', 'AM', 'MN'],
+		middleEast: ['IL', 'IR', 'EG', 'SA', 'TR', 'IQ', 'AE'],
+		africa: ['ET', 'TZ', 'ZA', 'KE', 'NG']
+	};
+	function regionOf(code: string) {
+		const at = flagRegion(code);
+		return Object.keys(REGIONS).find((k) => REGIONS[k].includes(at)) ?? 'europe';
 	}
-	// Where a language sits in the widely used ones; the others come after them.
-	const common = (c: Locale) => (topLanguages.indexOf(c) + 1 || topLanguages.length + 1);
-	const usedBy = (r: LanguageRow) => (r.users ? t('plugins.languageUsedBy', { n: r.users }) : r.code === lang.value ? t('plugins.languageUsedByYou') : t('plugins.languageNotUsed'));
+	const drops = $derived([
+		{ id: 'status', label: t('downloads.fact.status'), seg: true, options: [{ id: 'installed', label: t('plugins.showInstalled') }, { id: 'not', label: t('plugins.stateNotInstalled') }] },
+		{ id: 'region', label: t('plugins.languageRegion'), options: (['europe', 'americas', 'asia', 'middleEast', 'africa'] as const).map((id) => ({ id, label: t(`plugins.region.${id}`) })) }
+	]);
+	function dropFits(i: (typeof items)[number], p: Record<string, string>) {
+		const st = p.status ?? 'all';
+		return (st === 'all' || (st === 'installed') === i.installed) && (!p.region || p.region === 'all' || p.region === i.region);
+	}
+	// The flag's country code: the code's own region, else the one the language is most used in.
+	function flagRegion(code: string) {
+		try {
+			return code.split('-')[1]?.length === 2 ? code.split('-')[1].toUpperCase() : (new Intl.Locale(code).maximize().region ?? '');
+		} catch {
+			return '';
+		}
+	}
+	// The country the flag stands for, named in the language on screen.
+	function countryOf(code: string) {
+		const at = flagRegion(code);
+		try {
+			return at ? (new Intl.DisplayNames([lang.value, 'en'], { type: 'region' }).of(at) ?? '') : '';
+		} catch {
+			return '';
+		}
+	}
 	// The row's button is swapped (Install <-> Remove) when its state changes; put focus back on the new one.
 	// Busy buttons stay focusable (aria-disabled), so focus never falls to the page meanwhile.
 	async function refocus(code: Locale) {
@@ -62,13 +95,6 @@
 			error = '';
 		} catch (err) {
 			error = message(err);
-		}
-		if (!order.length) {
-			// Installed first, then the most used, then the rest.
-			const has = (r: LanguageRow) => r.state === 'built_in' || r.state === 'installed';
-			const rank = (r: LanguageRow) => (has(r) ? 0 : topLanguages.includes(r.code) ? 1 : 2);
-			order = sortLanguageRows(rows).sort((a, b) => rank(a) - rank(b)).map((r) => r.code);
-			placed = rows.filter(has).length;
 		}
 		loaded = true;
 	}
@@ -115,25 +141,28 @@
 	{:else}<button type="button" class="get" aria-label={r.state === 'failed' ? t('accounts.language.retry') : t('plugins.installName', { name: i.name })} aria-disabled={wait} onclick={() => add(r.code)} data-testid="language-install">{#if wait}<span class="spin" aria-hidden="true"></span>{:else}<Icon name={r.state === 'failed' ? 'refresh' : 'plus'} size={14} />{/if}{t(r.state === 'failed' ? 'accounts.language.retry' : 'plugins.install')}</button>{/if}
 {/snippet}
 
-{#snippet list(shown: typeof items, show: (i: (typeof items)[number]) => void, sort: 'first' | 'name')}
+{#snippet head(key: Key, label: string, c = '')}
+	<span class={c} aria-sort={sort.key === key ? (sort.dir === 1 ? 'ascending' : 'descending') : undefined}><button type="button" class="sorter" class:on={sort.key === key} onclick={() => sortOn(key)}>{label}{#if sort.key === key}<span aria-hidden="true">{sort.dir === 1 ? ' ↑' : ' ↓'}</span>{/if}</button></span>
+{/snippet}
+
+{#snippet list(shown: typeof items, show: (i: (typeof items)[number]) => void)}
 	<div class="langs" data-testid="languages-list">
-		<div class="cols head" aria-hidden="true"><span></span><span>{t('plugins.sortName')}</span><span class="c">{t('plugins.languageEnglishName')}</span><span class="c">{t('plugins.languageUsers')}</span><span class="c">{t('downloads.fact.size')}</span><span></span></div>
-		{#each groups(shown, sort) as g (g.id)}
-			<h3>{g.title}</h3>
-			<ul>
-				{#each g.rows as i (i.key)}
-					<li class="cols" data-testid="language-row" data-id={i.key}>
-						<button type="button" class="open" aria-label={t('plugins.openDetails', { name: i.name })} onclick={() => show(i)}></button>
-						<svg class="flag" viewBox="0 0 30 20" aria-hidden="true">{@html flagSvg(i.key)}</svg>
-						<span class="names"><bdi class="own" lang={i.lang}>{i.name}</bdi></span>
-						<span class="c local">{i.local}</span>
-						<span class="c use" class:none={!i.row.users && i.key !== lang.value}>{i.installed ? usedBy(i.row) : ''}</span>
-						<span class="c size">{i.fact}{#if i.row.downloads != null}{' · ' + t('plugins.languageDownloads', { n: i.row.downloads.toLocaleString(lang.value) })}{/if}</span>
-						<span class="st">{@render action(i)}</span>
-					</li>
-				{/each}
-			</ul>
-		{/each}
+		<div class="cols head">
+			<span></span>{@render head('name', t('plugins.sortName'))}{@render head('country', t('plugins.languageCountry'), 'c')}{@render head('downloads', t('plugins.languageDownloadsHead'), 'n dl')}{@render head('size', t('downloads.fact.size'), 'c n')}<span></span>
+		</div>
+		<ul>
+			{#each shown as i (i.key)}
+				<li class="cols" data-testid="language-row" data-id={i.key}>
+					<button type="button" class="open" aria-label={t('plugins.openDetails', { name: i.name })} onclick={() => show(i)}></button>
+					<span class="lead"><span class="dot" class:on={i.installed} title={i.group}></span><svg class="flag" viewBox="0 0 30 20" aria-hidden="true">{@html flagSvg(i.key)}</svg></span>
+					<span class="names"><span class="own">{i.local}</span>{#if i.name !== i.local}{' '}<bdi class="native" lang={i.lang}>({i.name})</bdi>{/if}</span>
+					<span class="c local">{i.country}</span>
+					<span class="n dl size">{i.row.downloads != null ? i.row.downloads.toLocaleString(lang.value) : '—'}</span>
+					<span class="c n size">{i.fact}</span>
+					<span class="st">{@render action(i)}</span>
+				</li>
+			{/each}
+		</ul>
 	</div>
 {/snippet}
 
@@ -146,11 +175,15 @@
 		{items}
 		{action}
 		{list}
-		startByName
 		art={flagSvg}
 		chips={[]}
 		fits={() => true}
-		match={(i, term) => matchLanguage(i.key, term)}
+		{drops}
+		{dropFits}
+		presorted
+		showMenu={false}
+		bind:sortBy={menuSort.value}
+		match={(i, term) => matchLanguage(i.key, term) || i.country.toLocaleLowerCase().includes(term.trim().toLocaleLowerCase())}
 		firstSort={t('plugins.sortPopular')}
 		groupLabel={t('downloads.fact.status')}
 		factLabel={t('downloads.fact.size')}
@@ -163,23 +196,27 @@
 
 <style>
 	.langs { display: grid; gap: 4px; padding: 4px; }
-	h3 { margin: 10px 4px 2px; color: var(--text-muted); font: var(--t-footnote); font-weight: 600; }
 	ul { display: grid; gap: 3px; margin: 0; padding: 0; list-style: none; }
-	.cols { display: grid; grid-template-columns: 32px minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr) minmax(150px, 1fr) 96px; align-items: center; gap: var(--s-3); padding: 0 12px 0 14px; }
+	.cols { display: grid; grid-template-columns: 46px minmax(0, 2fr) minmax(0, 1fr) minmax(64px, 0.6fr) minmax(56px, 0.5fr) 110px; align-items: center; gap: var(--s-3); padding: 0 12px 0 14px; }
 	.head { margin-top: 4px; color: var(--text-muted); font: var(--t-footnote); }
+	.sorter { padding: 0; border: 0; background: none; color: inherit; font: inherit; white-space: nowrap; cursor: pointer; }
+	.sorter.on { color: var(--text); }
+	.sorter:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; border-radius: 4px; }
+	.n { text-align: right; }
 	li { position: relative; min-height: 50px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }
 	li > .st { pointer-events: auto; display: inline-flex; justify-content: flex-end; }
-	.flag { width: 32px; height: 22px; border-radius: 4px; box-shadow: 0 0 0 1px var(--line-strong); }
-	.names { min-width: 0; overflow: hidden; white-space: nowrap; }
+	.lead { display: inline-flex; align-items: center; gap: 6px; }
+	.dot { width: 8px; height: 8px; flex: none; border-radius: 50%; background: var(--line-strong); }
+	.dot.on { background: var(--ok); }
+	.flag { width: 32px; height: 22px; flex: none; border-radius: 4px; box-shadow: 0 0 0 1px var(--line-strong); }
+	.names { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.native { color: var(--text-muted); font-size: 13px; }
 	.local, .size { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--text-muted); font-size: 13px; }
 	.size { font-variant-numeric: tabular-nums; }
 	li:hover, li:has(.open:focus-visible) { background: var(--surface-2); }
 	li:has(.open:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; }
 	.open { position: absolute; inset: 0; border: 0; border-radius: inherit; background: none; cursor: pointer; outline: none; }
 	li > :not(.open) { position: relative; pointer-events: none; }
-	.own { font: var(--t-headline); font-size: 14px; overflow: hidden; text-overflow: ellipsis; }
-	.use { color: var(--ok-text, var(--ok)); font-size: 12px; font-weight: 600; white-space: nowrap; }
-	.use.none { color: var(--wait); }
-	.own { display: block; font-size: 15px; }
-	@container (max-width: 560px) { .cols { grid-template-columns: 32px minmax(0, 1fr) auto; } .c, .head { display: none; } }
+	.own { font: var(--t-headline); font-size: 15px; overflow: hidden; text-overflow: ellipsis; }
+	@container (max-width: 560px) { .cols { grid-template-columns: 46px minmax(0, 1fr) 52px auto; gap: var(--s-2); padding: 0 8px 0 10px; } .c { display: none; } }
 </style>

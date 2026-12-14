@@ -560,8 +560,12 @@
 	.hub { container-type: inline-size; }
 	.ptools { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 	.ptools :global(.dlfind) { flex: 1 1 260px; min-width: 0; }
-	.ptools.phone { flex-wrap: wrap; }
-	.ptools.phone :global(.dlfind) { flex: 1 1 100%; }
+	/* On a phone the search and its buttons share one row. */
+	.ptools.phone { gap: 6px; }
+	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
+	.ptools.phone .cap { height: 52px; padding: 3px; }
+	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
+	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }
 	.cap { display: flex; flex: none; align-items: center; gap: 2px; height: 52px; box-sizing: border-box; padding: 3px; border: 1px solid var(--line); border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--surface-1) 72%, transparent); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 6px 20px -10px rgb(0 0 0 / 0.35); }
