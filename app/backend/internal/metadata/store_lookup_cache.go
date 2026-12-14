@@ -88,12 +88,54 @@ func (c LookupCache) Put(ctx context.Context, key string, body []byte, now, expi
 	})
 }
 
+const (
+	trimPrefixCountRangeSQL  = "SELECT count(*) FROM lookup_cache WHERE key >= ? AND key < ?"
+	trimPrefixDeleteRangeSQL = "DELETE FROM lookup_cache WHERE key IN (SELECT key FROM lookup_cache WHERE key >= ? AND key < ? ORDER BY fetched_at DESC LIMIT -1 OFFSET ?)"
+)
+
+// prefixUpperBound returns the smallest string strictly greater than every key
+// starting with prefix under SQLite's BINARY collation, or false when prefix
+// is empty or cannot be incremented.
+func prefixUpperBound(prefix string) (string, bool) {
+	b := []byte(prefix)
+	for i := len(b) - 1; i >= 0; i-- {
+		if b[i] < 0xff {
+			out := make([]byte, i+1)
+			copy(out, b[:i+1])
+			out[i]++
+			return string(out), true
+		}
+	}
+	return "", false
+}
+
 // TrimPrefix keeps the newest keep rows whose key starts with prefix and
 // drops the older ones.
 func (c LookupCache) TrimPrefix(ctx context.Context, prefix string, keep int) error {
+	if keep < 0 {
+		keep = 0
+	}
+	hi, bounded := prefixUpperBound(prefix)
+	var count int64
+	var err error
+	if bounded {
+		err = c.Store.Read().QueryRowContext(ctx, trimPrefixCountRangeSQL, prefix, hi).Scan(&count)
+	} else {
+		err = c.Store.Read().QueryRowContext(ctx, "SELECT count(*) FROM lookup_cache WHERE key >= ?", prefix).Scan(&count)
+	}
+	if err != nil {
+		return err
+	}
+	if count <= int64(keep) {
+		return nil
+	}
 	return c.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(`DELETE FROM lookup_cache WHERE key IN (SELECT key FROM lookup_cache WHERE key LIKE ?
-			ORDER BY fetched_at DESC LIMIT -1 OFFSET ?)`, prefix+"%", keep)
+		if bounded {
+			_, err := tx.Exec(trimPrefixDeleteRangeSQL, prefix, hi, keep)
+			return err
+		}
+		_, err := tx.Exec(`DELETE FROM lookup_cache WHERE key IN (SELECT key FROM lookup_cache WHERE key >= ?
+			ORDER BY fetched_at DESC LIMIT -1 OFFSET ?)`, prefix, keep)
 		return err
 	})
 }
