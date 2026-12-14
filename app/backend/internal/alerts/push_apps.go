@@ -36,9 +36,9 @@ var (
 // ntfyDefault is the public ntfy server, used when none is given.
 const ntfyDefault = "https://ntfy.sh"
 
-// What each app takes in one message.
+// What each app takes in one message: ntfy counts bytes, the others letters.
 const (
-	ntfyMax      = 4096
+	ntfyMax      = 4095 // ntfy takes 4096 bytes or more as a file
 	gotifyMax    = 4096
 	pushMax      = 1024
 	pushTitleMax = 250
@@ -151,8 +151,9 @@ func scrub(reason string, secrets ...string) error {
 
 // ntfy posts the message to the Alert's topic: the text (with who asked and a
 // short description) as the body, the subject as the Title header, the first
-// link as Click and the picture as an attachment ntfy links to. A message
-// ntfy refuses with the picture is sent again without it.
+// link as Click, the title's pages as buttons and the picture as an
+// attachment ntfy links to. A message ntfy refuses with the picture is sent
+// again without it.
 func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	token, err := s.secret(ctx, a.PasswordSecretID)
 	if err != nil {
@@ -169,7 +170,7 @@ func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	if token != "" && checkAppToken(token, ErrNtfyToken) != nil {
 		return fail("the ntfy access token is broken; type it again", nil)
 	}
-	text := cutRunes(withAsker(strings.TrimSpace(m.Text), m), ntfyMax)
+	text := cutBytes(withAsker(strings.TrimSpace(m.Text), m), ntfyMax)
 	req, err := http.NewRequestWithContext(ctx, http.MethodPost, server+"/"+strings.TrimSpace(a.Topic), strings.NewReader(text))
 	if err != nil {
 		return fail("the ntfy address does not look right", nil)
@@ -183,6 +184,13 @@ func (s *Sender) ntfy(ctx context.Context, a domain.Alert, m Message) error {
 	}
 	if token != "" {
 		req.Header.Set("Authorization", "Bearer "+token)
+	}
+	var buttons []string
+	for _, b := range telegramButtons(m) {
+		buttons = append(buttons, "view, "+b["text"]+", "+b["url"])
+	}
+	if len(buttons) > 0 {
+		req.Header.Set("Actions", strings.Join(buttons, "; "))
 	}
 	if picture := s.telegramPhoto(m); picture != "" {
 		req.Header.Set("Attach", picture)

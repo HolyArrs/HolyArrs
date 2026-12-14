@@ -5,6 +5,7 @@ import (
 	"strings"
 	"testing"
 	"time"
+	"unicode/utf8"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
@@ -65,5 +66,42 @@ func TestNtfyNoPublicPictureSendsText(t *testing.T) {
 	calls, err := ntfySend(t, ok200, Message{Moment: MomentReady, Subject: "x", Text: "Hi", Poster: "http://192.168.1.2/p.jpg"})
 	if err != nil || len(calls) != 1 || calls[0].header.Get("Attach") != "" || !strings.HasPrefix(calls[0].body, "Hi") {
 		t.Fatalf("calls %+v %v", calls, err)
+	}
+}
+
+// ntfy counts bytes, not letters, and takes 4096 or more as a file, which a
+// server without file storage refuses.
+func TestNtfyKeepsItsByteLimit(t *testing.T) {
+	for _, letter := range []string{"a", "é", "語", "🎬"} {
+		calls, err := ntfySend(t, ok200, Message{Moment: MomentReady, Subject: "x", Text: strings.Repeat(letter, 5000), Poster: tgPoster, AskedBy: []string{"ana"}, About: "A duke."})
+		if err != nil || len(calls) != 1 {
+			t.Fatalf("%s: calls %d %v", letter, len(calls), err)
+		}
+		body := calls[0].body
+		if len(body) > 4095 || len(body) < 4080 || !utf8.ValidString(body) || !strings.HasSuffix(body, "…") {
+			t.Errorf("%s: %d bytes, valid %v", letter, len(body), utf8.ValidString(body))
+		}
+	}
+}
+
+// The title's pages open from buttons, the same ones as under a Telegram
+// message.
+func TestNtfyLinkButtons(t *testing.T) {
+	mbid := "0a1b2c3d-0000-4000-8000-00000000abcd"
+	for _, c := range []struct {
+		name, want string
+		m          Message
+	}{
+		{"movie", "view, TMDB, https://www.themoviedb.org/movie/438631; view, IMDb, https://www.imdb.com/title/tt1160419/", Message{Movie: &Movie{TMDB: "438631", IMDb: "tt1160419"}}},
+		{"show", "view, TMDB, https://www.themoviedb.org/tv/1399", Message{Show: &Show{TMDB: "1399"}}},
+		{"album", "view, MusicBrainz, https://musicbrainz.org/release-group/" + mbid, Message{AlbumMBID: mbid}},
+		{"hostile id", "", Message{Movie: &Movie{TMDB: "1; http, x, https://evil.example", IMDb: "tt1\r\nX-Evil: 1"}}},
+		{"no title", "", Message{}},
+	} {
+		c.m.Moment, c.m.Subject, c.m.Text = MomentReady, "x", "Ready"
+		calls, err := ntfySend(t, ok200, c.m)
+		if err != nil || len(calls) != 1 || calls[0].header.Get("Actions") != c.want {
+			t.Errorf("%s: calls %+v %v", c.name, calls, err)
+		}
 	}
 }

@@ -47,7 +47,7 @@ These four get the same short message as Discord: a title line and the details b
 
 Telegram sends it with the title's poster, or the album cover or artist photo for music. Request messages also say who asked and give a short description. Buttons under the message open the title on TMDB and IMDb, or on MusicBrainz for music. A message with no picture, with text too long for a photo caption, or whose photo Telegram refuses, arrives as text.
 
-ntfy sends the same picture as an attachment, and request messages say who asked and give a short description. The ntfy app downloads the picture from where it is hosted, so your ntfy server does not need attachments turned on. A message with no picture, or whose picture ntfy refuses, arrives as text.
+ntfy sends the same picture as an attachment, with the same buttons, and request messages say who asked and give a short description. The ntfy app downloads the picture from where it is hosted, so your ntfy server does not need attachments turned on. A message with no picture, or whose picture ntfy refuses, arrives as text.
 
 ### Webhook
 
