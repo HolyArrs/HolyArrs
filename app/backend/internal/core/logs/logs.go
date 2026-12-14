@@ -78,6 +78,8 @@ var (
 	pairKey = regexp.MustCompile(`(?i)\b((?:x-)?api[-_ ]?key|token|access[-_ ]?token|password|passwd|secret|client[-_ ]?secret|cookie|set-cookie|authorization|passkey|setup[-_ ]?code)("?\s*[:=]\s*)(?:"([^"]*)"|'([^']*)'|([^\s"',;&]+))`)
 	// Authorization: Bearer xyz, Basic xyz
 	bearer = regexp.MustCompile(`(?i)\b(bearer|basic)\s+[A-Za-z0-9._~+/=-]{8,}`)
+	// the same for text with titles in it, where Basic starts a name
+	signIn = regexp.MustCompile(`(?i)\b(bearer|authorization: ?basic)\s+[A-Za-z0-9._~+/=-]{8,}`)
 	// HolyArrs API keys
 	hak = regexp.MustCompile(`\bhak_[A-Za-z0-9_-]+`)
 	// long token-like runs: 32+ letters, digits, - or _ holding both letters and digits
@@ -638,12 +640,12 @@ func isWord(c byte) bool {
 
 // RedactKeys is RedactPatterns for text that holds release names: the
 // long-token guess takes only unbroken runs, which a name's separators break.
-func RedactKeys(s string) string { return redactRuns(redactKeys(s)) }
+func RedactKeys(s string) string { return redactRuns(redactKeys(s, signIn)) }
 
-func redactKeys(s string) string {
+func redactKeys(s string, header *regexp.Regexp) string {
 	s = urlCreds.ReplaceAllString(s, "${1}"+Hidden+"@")
 	s = queryKey.ReplaceAllString(s, "${1}"+Hidden)
-	s = bearer.ReplaceAllString(s, "${1} "+Hidden)
+	s = header.ReplaceAllString(s, "${1} "+Hidden)
 	s = pairKey.ReplaceAllStringFunc(s, func(m string) string {
 		sm := pairKey.FindStringSubmatch(m)
 		switch {
@@ -671,7 +673,7 @@ func redactRuns(s string) string {
 var unbroken = regexp.MustCompile(`[A-Za-z0-9]{32,}`)
 
 func redactPatterns(s string) string {
-	s = redactKeys(s)
+	s = redactKeys(s, bearer)
 	var b strings.Builder
 	last := 0
 	for _, ix := range longTok.FindAllStringIndex(s, -1) {

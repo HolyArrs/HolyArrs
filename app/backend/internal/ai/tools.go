@@ -201,6 +201,7 @@ func (h *Handlers) callTool(r *http.Request, who webserver.Caller, name string, 
 	if t.long {
 		most = listPage
 	}
+	t.outside.redact(out)
 	data := tidyKeep(out, 0, most, keepSet(t.keep), false)
 	m, ok := data.(map[string]any)
 	if !ok {

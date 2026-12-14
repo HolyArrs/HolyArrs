@@ -14,20 +14,25 @@ const recentFailures = 5
 // The outside text in each read tool's answer.
 var (
 	downloadsOutside = outside{
-		names: []string{"downloads.name", "downloads.tags", "downloads.category", "downloads.tracker"},
-		lines: []string{"downloads.text", "downloads.refused_why"},
+		names:  []string{"downloads.name", "downloads.tags", "downloads.category", "downloads.tracker"},
+		lines:  []string{"downloads.text", "downloads.refused_why"},
+		errors: []string{"downloads.clear_waiting.reason"},
 	}
-	decisionOutside = outside{names: []string{"items.release_name"}, lines: []string{"items.reason"}}
-	detailOutside   = outside{
+	decisionOutside = outside{
+		names: []string{"items.release_name", "items.import_file", "items.copy.name", "items.incoming.name",
+			"items.copy.read.group", "items.incoming.read.group", "items.copy.read.edition", "items.incoming.read.edition"},
+		lines: []string{"items.reason"},
+	}
+	detailOutside = outside{
 		names:  []string{"download.name", "download.tags", "download.category", "download.tracker"},
 		lines:  []string{"download.text", "download.refused_why", "log.summary"},
-		errors: []string{"torrent_error", "trackers.tracker", "trackers.message"},
+		errors: []string{"download.clear_waiting.reason", "torrent_error", "trackers.tracker", "trackers.message"},
 	}
 	healthOutside = outside{errors: []string{"states.reason", "checks.message", "downloaders.error"}}
 )
 
 func toolDownloads(h *Handlers, r *http.Request, who webserver.Caller, _ map[string]any) (any, error) {
-	v, err := h.read(r, who, "/api/v1/downloads/view")
+	v, err := h.read(r, who, "/api/v1/downloads/view?outside_limit=5000")
 	out, ok := v.(map[string]any)
 	if err != nil || !ok {
 		return v, err
@@ -48,7 +53,7 @@ func downloadRank(v any) int {
 	switch {
 	case row["replaced"] == true:
 		return 2 // a failed copy HolyArrs already moved on from
-	case phase == "stalled", phase == "failed", phase == "needs_a_decision", row["refused_why"] != nil && row["refused_why"] != "":
+	case phase == "stalled", phase == "failed", phase == "needs_a_decision", phase == "import_refused", row["refused_why"] != nil && row["refused_why"] != "":
 		return 0
 	case phase == "done", phase == "removed", phase == "vanished":
 		return 2
@@ -77,7 +82,7 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 	if !ok {
 		return v, nil
 	}
-	view, err := h.read(r, who, "/api/v1/downloads/view")
+	view, err := h.read(r, who, "/api/v1/downloads/view?outside_limit=1")
 	if err != nil {
 		return nil, err
 	}
@@ -103,6 +108,8 @@ func toolDownloadDetail(h *Handlers, r *http.Request, who webserver.Caller, args
 				trackers = append(trackers, item)
 			}
 			out["trackers"] = trackers
+		} else {
+			out["trackers_unavailable"] = true
 		}
 	}
 	return out, nil

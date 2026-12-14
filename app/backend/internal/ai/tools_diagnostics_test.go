@@ -3,10 +3,13 @@ package ai
 import (
 	"encoding/json"
 	"net/http"
+	"reflect"
+	"slices"
 	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 )
 
 // diagRig answers the routes the Downloads, Sources and Health pages read,
@@ -255,6 +258,7 @@ func TestLineRedaction(t *testing.T) {
 		map[string]any{"summary": "tracker refused passkey 0a1b2c3d4e5f60718293a4b5c6d7e8f9 today"},
 		map[string]any{"summary": "Sent Movie-Title-2024-1080p-BluRay-x264-GROUP to qB"},
 	}}
+	detailOutside.redact(m)
 	detailOutside.mark(m)
 	if s := marked(t, at(t, m, "log", 0)["summary"]); strings.Contains(s, "0a1b2c3d") {
 		t.Fatalf("bare key left in: %s", s)
@@ -351,5 +355,135 @@ func TestHealthTroubleFirst(t *testing.T) {
 	// The client did not say: that is not a full disk.
 	if _, ok := at(t, m, "downloaders", 0)["free_space"]; ok {
 		t.Fatal("unknown free space shown as a number")
+	}
+}
+
+// fill puts a word in every string of v, so a field nobody marked shows.
+func fill(v reflect.Value, depth int) {
+	if depth > 8 {
+		return
+	}
+	switch v.Kind() {
+	case reflect.String:
+		v.SetString("word")
+	case reflect.Pointer:
+		v.Set(reflect.New(v.Type().Elem()))
+		fill(v.Elem(), depth+1)
+	case reflect.Slice:
+		v.Set(reflect.MakeSlice(v.Type(), 1, 1))
+		fill(v.Index(0), depth+1)
+	case reflect.Struct:
+		for i := range v.NumField() {
+			if v.Field(i).CanSet() {
+				fill(v.Field(i), depth+1)
+			}
+		}
+	}
+}
+
+// unmarked lists the paths of the plain strings left in an answer.
+func unmarked(v any, path string, out *[]string) {
+	switch x := v.(type) {
+	case map[string]any:
+		if x["untrusted_content"] == true {
+			return
+		}
+		for k, val := range x {
+			unmarked(val, strings.TrimPrefix(path+"."+k, "."), out)
+		}
+	case []any:
+		for _, val := range x {
+			unmarked(val, path, out)
+		}
+	case string:
+		if x == "word" && !slices.Contains(*out, path) {
+			*out = append(*out, path)
+		}
+	}
+}
+
+// Every text field the routes can send is either marked or on this list of
+// HolyArrs' own words. A new field fails here until someone decides which.
+func TestEveryOutsideFieldIsMarked(t *testing.T) {
+	ours := strings.Fields(`state label phase title version downloader downloader_kind protocol slot_state kind covers album
+		episodes.label episodes.name episodes.state cleanup_wait requested_by source_name client_hint tracker_problem group live_key limits.action`)
+	var row downloads.DownloadRow
+	var item downloads.DecisionView
+	var detail downloads.DownloadDetailView
+	fill(reflect.ValueOf(&row).Elem(), 0)
+	fill(reflect.ValueOf(&item).Elem(), 0)
+	fill(reflect.ValueOf(&detail).Elem(), 0)
+	row.ID, row.Outside = 4, false
+	g := newRig(t)
+	g.h.Inner = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		switch r.URL.Path {
+		case "/api/v1/downloads/view":
+			webserver.WriteJSON(w, http.StatusOK, map[string]any{"downloads": []any{row}})
+		case "/api/v1/downloads/4/detail":
+			webserver.WriteJSON(w, http.StatusOK, detail)
+		case "/api/v1/needs-decision":
+			webserver.WriteJSON(w, http.StatusOK, map[string]any{"items": []any{item}})
+		default:
+			webserver.WriteJSON(w, http.StatusOK, map[string]any{})
+		}
+	})
+	for tool, own := range map[string][]string{
+		"downloads":       prefixed("downloads.", ours),
+		"download_detail": append(prefixed("download.", ours), "downloader", "requested_by", "log.kind"),
+		"needs_decision":  prefixed("items.", strings.Fields(decisionOwn)),
+	} {
+		m, text, isErr := g.tool(tool, map[string]any{"id": float64(4)})
+		if isErr {
+			t.Fatal(text)
+		}
+		var left []string
+		unmarked(m, "", &left)
+		slices.Sort(left)
+		for _, p := range left {
+			if !slices.Contains(own, p) {
+				t.Errorf("%s: %s is neither marked nor known as HolyArrs' own words", tool, p)
+			}
+		}
+	}
+}
+
+const decisionOwn = `album kind title version why episode.label episode.name episode.state pack.label pack.name pack.state
+	copy.read.audio copy.read.channels copy.read.codec copy.read.format copy.read.hdr copy.read.languages copy.read.source
+	incoming.read.audio incoming.read.channels incoming.read.codec incoming.read.format incoming.read.hdr incoming.read.languages incoming.read.source`
+
+func prefixed(p string, list []string) []string {
+	out := []string{}
+	for _, s := range list {
+		out = append(out, p+s)
+	}
+	return out
+}
+
+func TestRedactionShapes(t *testing.T) {
+	const key = "0a1b2c3d4e5f60718293a4b5c6d7e8f9"
+	for _, in := range []string{
+		strings.Repeat("x ", 140) + "key was " + key,
+		"key 0a1b2c3d-4e5f-6071-8293-a4b5c6d7e8f9",
+		"invalid passkey 0a1b2c3d4e5f60718293",
+		"rsskey=0a1b2c3d4e auth=0a1b2c3d pass=0a1b2c3d",
+		"user:0a1b2c3d@tracker.example",
+		"tracker.example/0a1b2c3d4e5f60718293/announce",
+		"0a1b2c3d4e5f6071\u200b8293a4b5c6d7e8f9",
+	} {
+		g := newRig(t)
+		g.h.Inner = http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			webserver.WriteJSON(w, http.StatusOK, map[string]any{"torrent_error": in, "log": []any{map[string]any{"summary": in}}})
+		})
+		_, text, _ := g.tool("download_detail", map[string]any{"id": float64(4)})
+		if strings.Contains(text, "0a1b2c3d") {
+			t.Errorf("%q left a key in: %s", in, text)
+		}
+	}
+	for _, in := range []string{"Sent Basic Instinct.1992.1080p.BluRay.x264-GRP", "Sent Passengers.2016.2160p.UHD.BluRay.x265-GROUP to qB", "Sent The.Token.2021.1080p.WEB.h264-ABC"} {
+		m := map[string]any{"log": []any{map[string]any{"summary": in}}}
+		detailOutside.redact(m)
+		if got := at(t, m, "log", 0)["summary"]; got != in {
+			t.Errorf("%q became %q", in, got)
+		}
 	}
 }
