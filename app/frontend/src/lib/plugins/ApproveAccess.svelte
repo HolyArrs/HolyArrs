@@ -183,7 +183,8 @@
 	.limits legend { grid-column: 1 / -1; padding: 0; margin-bottom: 4px; font-size: 12px; font-weight: 600; color: var(--text-muted); }
 	.limits legend.lab { font-size: 12px; }
 	.row { display: grid; gap: 4px; align-content: start; min-width: 0; }
-	.add { align-content: end; }
+	/* The whole line: one number box's column is too narrow for the button's words. */
+	.add { grid-column: 1 / -1; justify-items: start; }
 	/* The own-server box spans the card so its example address shows in full. */
 	.wide { grid-column: 1 / -1; }
 	.lab { font-size: 12px; overflow-wrap: anywhere; }

@@ -167,10 +167,9 @@ for (const width of [1366, 375]) {
 		await page.getByTestId('plugins-add').getByRole('button', { name: 'Add a plugin' }).click();
 		const addSheet = page.getByTestId('plugins-add-sheet');
 		await expect(addSheet).toContainText('Plugins come from the signed HolyArrs list.');
-		// Two choices. "Build with AI" shows the one-line prompt with a Copy button.
+		// Two choices. "Build with AI" shows the one-line prompt and copies it at once.
 		await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
 		await addSheet.getByTestId('plugins-add-ai').click();
-		await addSheet.getByTestId('plugins-add-copy-prompt').click();
 		await expect(addSheet.getByTestId('plugins-add-ai-panel').getByRole('status')).toHaveText('Prompt copied');
 		const prompt = 'Read https://holyarrs.com/ai/plugin.md and help me make a HolyArrs plugin. My idea: <describe it here>';
 		await expect(addSheet.getByTestId('plugins-add-prompt')).toHaveText(prompt);
@@ -230,7 +229,7 @@ for (const width of [1366, 375]) {
 		await expect(panel.getByTestId('plugin-reach')).toBeHidden();
 		await panel.getByRole('tab', { name: /^Can access/ }).click();
 		await expect(panel.getByTestId('plugin-reach')).toBeVisible();
-		await expect(panel.getByRole('link', { name: /: HolyArrs\/HolyArrs-Plugins$/ })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins');
+		await expect(panel.getByRole('link', { name: 'Source: HolyArrs/HolyArrs-Plugins' })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins');
 		await expect(panel.getByTestId('plugin-contact').getByRole('button', { name: 'Contact: support@holyarrs.com' })).toHaveAttribute('title', 'support@holyarrs.com');
 		await expect(panel.getByRole('link', { name: '1.2.0' })).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins/releases/tag/tailscale-v1.2.0');
 		await expect(panel.getByTestId('plugin-reach')).toContainText("Connect to Tailscale's servers");
@@ -1406,10 +1405,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 	});
 }
 
-// Known app bugs. test.fail runs each one and expects it to fail, so fixing the bug turns the test red:
-// then drop the test.fail line.
 test('plugins: Build with AI copies the prompt at once', async ({ browser }) => {
-	test.fail(true, 'The choice says "Copies a prompt for your AI", but picking it copies nothing since the new Add sheet');
 	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
 	await signIn(page, owner());
 	await withFake(page, []);
@@ -1421,29 +1417,39 @@ test('plugins: Build with AI copies the prompt at once', async ({ browser }) => 
 });
 
 test('plugins: the Add folder button shows its whole label', async ({ browser }) => {
-	test.fail(true, 'The button sits in a column made for number boxes, so desktops read "Add fold…"');
 	const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
 	await signIn(page, owner());
 	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: [heavy] } }));
 	await page.goto('/add-ons#heavy');
 	const label = page.getByTestId('plugin-folder-add').locator('span');
+	await label.scrollIntoViewIfNeeded();
+	await page.waitForTimeout(400);
+	await page.screenshot({ path: test.info().outputPath('add-folder.png') });
 	expect(await label.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
 });
 
 test('plugins: a wrapped facts line never starts with a dot', async ({ browser }) => {
-	test.fail(true, 'The dot is dropped only up to 600 px wide, but a long repository name wraps the line on desktops too');
 	const page = await (await browser.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
 	await signIn(page, owner());
 	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: stress } }));
 	await page.goto('/add-ons#ultra');
 	const facts = page.getByTestId('plugin-chips');
 	await expect(facts).toBeVisible();
-	const dots = await facts.locator('dd').evaluateAll((ds) => ds.filter((d, i) => i > 0 && d.getBoundingClientRect().top > ds[i - 1].getBoundingClientRect().bottom - 2 && getComputedStyle(d, '::before').content !== 'none').length);
-	expect(dots).toBe(0);
+	await page.waitForTimeout(400);
+	await page.screenshot({ path: test.info().outputPath('facts-wrap.png') });
+	// A fact that starts a line sits its dot's width outside the window's text, where the dot is clipped away.
+	const m = await facts.evaluate((dl) => {
+		const edge = dl.parentElement!.getBoundingClientRect().left;
+		const ds = [...dl.querySelectorAll('dd')].map((d) => ({ top: Math.round(d.getBoundingClientRect().top), left: d.getBoundingClientRect().left, dot: parseFloat(getComputedStyle(d, '::before').width) }));
+		const starts = ds.filter((d, i) => i === 0 || d.top > ds[i - 1].top + 10);
+		return { lines: starts.length, off: starts.filter((d) => Math.abs(d.left + d.dot - edge) > 1).length, clip: getComputedStyle(dl).clipPath };
+	});
+	expect(m.lines, 'the line wraps').toBeGreaterThan(1);
+	expect(m.clip).toContain('inset');
+	expect(m.off).toBe(0);
 });
 
 test('plugins: the link to the code is called Source', async ({ browser }) => {
-	test.fail(true, 'The Sources to Indexers rename also changed plugins.factSource, so screen readers hear "Indexer: owner/name"');
 	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
 	await signIn(page, owner());
 	await withFake(page, []);

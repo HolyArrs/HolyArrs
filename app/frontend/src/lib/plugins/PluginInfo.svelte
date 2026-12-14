@@ -264,12 +264,16 @@
 	.clean .devs .dev { padding: 0; background: none; box-shadow: none; }
 	.clean .pic { border-radius: 22%; }
 
-	.factline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; padding-block: 10px; border-block: 1px solid var(--line); color: var(--text-muted); --cfs: 13px; --cpx: 0px; }
+	.factline { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 0; margin: 0; padding-block: 10px; color: var(--text-muted); --cfs: 13px; --cpx: 0px; }
 	.factline dt { display: none; }
 	.factline dd { margin: 0; display: inline-flex; align-items: center; white-space: nowrap; }
-	.factline dd + dt + dd::before { content: '·'; margin-inline: 10px; color: var(--text-muted); }
+	/* Every fact has its dot in a fixed space before it, and the line starts that much further out, where it is clipped:
+	   the first fact of any line, wrapped or not, shows no dot. */
+	.factline { --dot: 24px; margin-inline-start: calc(-1 * var(--dot)); clip-path: inset(0 -4px 0 calc(var(--dot) - 4px)); background: linear-gradient(var(--line), var(--line)) no-repeat right top / calc(100% - var(--dot)) 1px; }
+	:global([dir='rtl']) .factline { clip-path: inset(0 calc(var(--dot) - 4px) 0 -4px); background-position: left top; }
+	.factline dd::before { content: '·'; flex: none; width: var(--dot); text-align: center; color: var(--text-muted); }
 	/* A phone wraps the line, and a wrapped line must not start with a dot: the facts sit apart by gaps alone. */
-	@media (max-width: 600px) { .factline { gap: 4px 14px; } .factline dd + dt + dd::before { content: none; } }
+	@media (max-width: 600px) { .factline { --dot: 0px; gap: 4px 14px; } .factline dd::before { content: none; } }
 	.factline .dnum { display: none; }
 	.factline .src { min-height: 0; padding: 0; background: none; box-shadow: none; color: var(--text); font-weight: 500; }
 	.factline .src:hover { background: none; box-shadow: none; text-decoration: underline; }
@@ -312,7 +316,7 @@
 	.panes { display: grid; min-width: 0; }
 	.pane { grid-area: 1 / 1; display: grid; gap: var(--s-3); align-content: start; min-width: 0; }
 	.pane[hidden] { display: grid; visibility: hidden; }
-	.foot { border-bottom: 0; padding-bottom: 0; }
+	.foot { padding-bottom: 0; }
 	/* Install: top right, beside close. On phones it takes its own full-width row under the name. */
 	.tabbed .acts { grid-area: auto; margin: 0; justify-self: auto; align-self: auto; }
 	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: none; }

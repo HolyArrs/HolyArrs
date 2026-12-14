@@ -184,7 +184,7 @@
 	"plugins.contact": "Contact",
 	"plugins.factDevelopers": "Developers",
 	"plugins.factSize": "Size",
-	"plugins.factSource": "Indexer",
+	"plugins.factSource": "Source",
 	"plugins.copied": "Copied",
 	"plugins.settings": "Settings",
 	"plugins.settingsName": "{name} settings",
