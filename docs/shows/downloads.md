@@ -40,6 +40,19 @@ Torrent files are hardlinked when the download and the Library share a disk: the
 A download fills one Version. For a show kept in HD and 4K, each pack goes to its own Version's folder, for example `Copper Valley (2025)` and `Copper Valley (2025) [4K]`.
 :::
 
+## Watch a pack's first episodes while it downloads
+
+A season pack can take hours. With this on, qBittorrent fetches the next two episodes first, and each episode joins your Library about a minute after its own file is complete. It is off until you turn it on.
+
+1. Open **Settings > Download Handling**.
+2. Turn on **Import a pack's episodes as each one finishes** and save.
+
+You should see finished episodes in your Library while the others still say downloading. The rest follow as they finish, and no episode is imported twice. qBittorrent keeps seeding.
+
+- **Your own file priorities win.** If you set a priority on an episode in the torrent, HolyArrs leaves the order to you.
+- **These wait for the whole torrent as before:** other Downloaders, hands-off mode, downloads a plugin checks, path pairs that place links, and torrents qBittorrent keeps in a separate folder until they are done.
+- A read-only Downloader still imports early, but HolyArrs does not change its file order.
+
 ## Get a season pack a few episodes at a time
 
 When the only release for a season is a whole-season pack, HolyArrs can take a few episodes from it at a time instead of the whole season. You keep the disk space for what you are about to watch.
