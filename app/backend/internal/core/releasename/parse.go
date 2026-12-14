@@ -202,8 +202,8 @@ type Result struct {
 	// knows them; Parse leaves both unset.
 	OriginalLanguage string   `json:"-"`
 	AudioLanguages   []string `json:"-"`
-	// SourceLanguages are the audio languages the Source sent, for the judge
-	SourceLanguages []string `json:"-"`
+	// SourceLanguages are the audio languages the Source sent, kept with the parse for the judge
+	SourceLanguages []string `json:"source_languages,omitempty"`
 	// TitleYear is the matched title's year when the judge knows it (0:
 	// not known); a year trait test reads it when the name has no year.
 	TitleYear int `json:"-"`
