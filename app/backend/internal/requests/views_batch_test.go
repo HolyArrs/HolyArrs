@@ -38,11 +38,6 @@ func TestRequestsViewsBatchQueryPlans(t *testing.T) {
 	if !strings.Contains(titlePlan, "SEARCH titles USING INTEGER PRIMARY KEY") || strings.Contains(titlePlan, "SCAN titles") {
 		t.Errorf("viewsTitleStatesBatchSQL should PK-search titles, got: %s", titlePlan)
 	}
-
-	srcPlan := explainRequestsPlan(t, db, askSourceIDsBatchSQL, "[1,2,3]")
-	if !strings.Contains(srcPlan, "SEARCH asks USING INTEGER PRIMARY KEY") || strings.Contains(srcPlan, "SCAN asks") {
-		t.Errorf("askSourceIDsBatchSQL should PK-search asks, got: %s", srcPlan)
-	}
 }
 
 func TestAddAlsoDeclinedBatchNoTurnedDownFastPath(t *testing.T) {

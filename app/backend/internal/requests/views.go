@@ -98,6 +98,8 @@ type View struct {
 	// OwnedOn names the media servers that already hold an open plain ask's
 	// title in a library counted as owned, so it need not be approved.
 	OwnedOn []string `json:"owned_on,omitempty"`
+	// sourceIDs are the ask's ids, for AddAlsoDeclined.
+	sourceIDs map[string]string
 }
 
 // Views reads asks matching where (SQL on asks a), newest first.
@@ -142,10 +144,21 @@ func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View,
 	if err != nil {
 		return nil, err
 	}
-	for _, a := range as {
+	// Only an open plain ask says which media servers already hold it.
+	owned := make([]mediaservers.OwnedTitle, len(as))
+	for i, a := range as {
+		if (a.State == domain.AskAsked || a.State == domain.AskApproved) && !a.FourK {
+			owned[i] = mediaservers.OwnedTitle{Kind: a.Kind, IDs: a.SourceIDs}
+		}
+	}
+	ownedOn, err := mediaservers.OwnedOnEach(ctx, db, owned)
+	if err != nil {
+		return nil, err
+	}
+	for i, a := range as {
 		v := View{ID: a.ID, Kind: a.Kind, TMDBID: a.TMDBID, Ref: a.Ref, Seasons: a.Seasons, FutureOnly: a.FutureOnly, FourK: a.FourK, Quality: a.Quality, Name: a.Name, Year: a.Year, Poster: a.Poster, State: a.State, StateLabel: StateLabels[a.State],
 			TitleID: a.TitleID, AskedBy: Who{ID: a.AskedBy, Name: userName(a.AskedBy)}, AskedAt: a.AskedAt, DecidedAt: a.DecidedAt, Note: a.Note,
-			AutoApproved: a.AutoApproved, AvailableAt: a.AvailableAt, People: []Asker{}}
+			AutoApproved: a.AutoApproved, AvailableAt: a.AvailableAt, People: []Asker{}, sourceIDs: a.SourceIDs}
 		if a.ViaPlugin != nil {
 			v.ViaPlugin = *a.ViaPlugin
 		}
@@ -184,11 +197,7 @@ func (s *Service) Views(ctx context.Context, where string, args ...any) ([]View,
 				v.StateLabel = "Ready to listen"
 			}
 		}
-		if (a.State == domain.AskAsked || a.State == domain.AskApproved) && (a.Kind == "movie" || a.Kind == "show") && !a.FourK {
-			if v.OwnedOn, err = mediaservers.OwnedOn(ctx, db, a.Kind, a.SourceIDs); err != nil {
-				return nil, err
-			}
-		}
+		v.OwnedOn = ownedOn[i]
 		// An approved ask whose title was deleted from the Library since will not arrive.
 		if a.State == domain.AskApproved && a.TitleID != nil {
 			if titleStates[*a.TitleID] == "removed" {
@@ -359,15 +368,6 @@ func (s *Service) AddAlsoDeclined(ctx context.Context, vs []View) {
 		return
 	}
 
-	// Only shows and artists need source_ids; movies match by (kind, tmdb_id, four_k).
-	var srcNeed []int64
-	for i := range vs {
-		if vs[i].Kind == "show" || vs[i].Kind == "artist" {
-			srcNeed = append(srcNeed, vs[i].ID)
-		}
-	}
-	srcByAsk := loadAskSourceIDs(ctx, db, srcNeed)
-
 	shown := map[int64]Who{}
 	who := func(id int64) Who {
 		if w, ok := shown[id]; ok {
@@ -386,23 +386,17 @@ func (s *Service) AddAlsoDeclined(ctx context.Context, vs []View) {
 		var ords []int
 		switch v.Kind {
 		case "artist":
-			if mb := srcByAsk[v.ID]["musicbrainz"]; mb != "" {
+			if mb := v.sourceIDs["musicbrainz"]; mb != "" {
 				ords = byArtist[mb]
 			}
 		case "show":
-			if src := srcByAsk[v.ID]; len(src) > 0 {
-				var merged []int
-				for _, k := range showDeclineKeys {
-					if val := src[k]; val != "" {
-						merged = append(merged, byShow[k+"\x00"+val]...)
-					}
+			for _, k := range showDeclineKeys {
+				if val := v.sourceIDs[k]; val != "" {
+					ords = append(ords, byShow[k+"\x00"+val]...)
 				}
-				if len(merged) > 1 {
-					slices.Sort(merged)
-					merged = slices.Compact(merged)
-				}
-				ords = merged
 			}
+			slices.Sort(ords)
+			ords = slices.Compact(ords)
 		default:
 			if v.TMDBID != "" {
 				ords = byMovie[movieDeclineKey{kind: v.Kind, tmdbID: v.TMDBID, fourK: v.FourK}]
@@ -425,35 +419,6 @@ func (s *Service) AddAlsoDeclined(ctx context.Context, vs []View) {
 		}
 		v.AlsoDeclined = &list
 	}
-}
-
-func loadAskSourceIDs(ctx context.Context, db *sql.DB, ids []int64) map[int64]map[string]string {
-	out := make(map[int64]map[string]string, len(ids))
-	if len(ids) == 0 {
-		return out
-	}
-	raw, err := json.Marshal(ids)
-	if err != nil {
-		return out
-	}
-	rows, err := db.QueryContext(ctx, askSourceIDsBatchSQL, string(raw))
-	if err != nil {
-		return out
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var id int64
-		var srcRaw string
-		if err := rows.Scan(&id, &srcRaw); err != nil {
-			continue
-		}
-		var src map[string]string
-		if json.Unmarshal([]byte(srcRaw), &src) == nil {
-			out[id] = src
-		}
-	}
-	_ = rows.Err()
-	return out
 }
 
 // Message is an in-app message for one person.
