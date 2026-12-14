@@ -131,7 +131,13 @@ FROM jobs
 WHERE state IN ('queued', 'running')
 GROUP BY kind`
 
-const scheduleLatestFinishedWhere = `id IN (SELECT max(id) FROM jobs WHERE state IN ('done', 'failed', 'cancelled') GROUP BY kind)`
+// scheduleLatestFinishedWhere is the newest finished Job of every schedule,
+// or of one kind when its argument is not "".
+// One lookup per kind in the jobs_finished index: a GROUP BY over jobs would
+// read the whole Job history.
+const scheduleLatestFinishedWhere = `id IN (SELECT (SELECT j.id FROM jobs j
+	WHERE j.kind = s.kind AND j.state IN ('done', 'failed', 'cancelled')
+	ORDER BY j.id DESC LIMIT 1) FROM schedules s WHERE ? IN ('', s.kind))`
 
 type scheduleLiveCount struct {
 	live    int
@@ -159,8 +165,8 @@ func loadScheduleLiveCounts(ctx context.Context, db *sql.DB) (map[string]schedul
 	return counts, nil
 }
 
-func loadScheduleLatestFinished(ctx context.Context, db *sql.DB) (map[string]domain.Job, error) {
-	jobs, err := database.Select[domain.Job](ctx, db, "jobs", scheduleLatestFinishedWhere)
+func loadScheduleLatestFinished(ctx context.Context, db *sql.DB, only string) (map[string]domain.Job, error) {
+	jobs, err := database.Select[domain.Job](ctx, db, "jobs", scheduleLatestFinishedWhere, only)
 	if err != nil {
 		return nil, err
 	}
@@ -215,21 +221,31 @@ func (h *ScheduleHandlers) buildScheduleView(sc domain.Schedule, live, running i
 	return v
 }
 
-func (h *ScheduleHandlers) scheduleView(ctx context.Context, db *sql.DB, sc domain.Schedule) (ScheduleView, error) {
-	var live int
-	var running int
-	if err := db.QueryRowContext(ctx, "SELECT count(*), coalesce(sum(state = 'running'), 0) FROM jobs WHERE kind = ? AND state IN ('queued', 'running')", sc.Kind).Scan(&live, &running); err != nil {
-		return ScheduleView{}, err
-	}
-	jobs, err := database.Select[domain.Job](ctx, db, "jobs", "kind = ? AND state IN ('done', 'failed', 'cancelled') ORDER BY id DESC LIMIT 1", sc.Kind)
+// scheduleViews answers scs in order, reading their Jobs together.
+func (h *ScheduleHandlers) scheduleViews(ctx context.Context, scs ...domain.Schedule) ([]ScheduleView, error) {
+	db := h.Store.Read()
+	counts, err := loadScheduleLiveCounts(ctx, db)
 	if err != nil {
-		return ScheduleView{}, err
+		return nil, err
 	}
-	var last *domain.Job
-	if len(jobs) == 1 {
-		last = &jobs[0]
+	only := ""
+	if len(scs) == 1 {
+		only = scs[0].Kind
 	}
-	return h.buildScheduleView(sc, live, running, last), nil
+	latest, err := loadScheduleLatestFinished(ctx, db, only)
+	if err != nil {
+		return nil, err
+	}
+	out := make([]ScheduleView, 0, len(scs))
+	for _, sc := range scs {
+		c := counts[sc.Kind]
+		var last *domain.Job
+		if j, ok := latest[sc.Kind]; ok {
+			last = &j
+		}
+		out = append(out, h.buildScheduleView(sc, c.live, c.running, last))
+	}
+	return out, nil
 }
 
 // LoopView is one supervised background loop on the Schedules page.
@@ -241,31 +257,15 @@ type LoopView struct {
 // listSchedules answers every scheduled Job kind and every background
 // loop the supervisor runs, with last and next run and state.
 func (h *ScheduleHandlers) listSchedules(w http.ResponseWriter, r *http.Request) {
-	ctx := r.Context()
-	db := h.Store.Read()
-	scs, err := database.Select[domain.Schedule](ctx, db, "schedules", "1=1 ORDER BY id")
+	scs, err := database.Select[domain.Schedule](r.Context(), h.Store.Read(), "schedules", "1=1 ORDER BY id")
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	liveCounts, err := loadScheduleLiveCounts(ctx, db)
+	out, err := h.scheduleViews(r.Context(), scs...)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
-	}
-	latestFinished, err := loadScheduleLatestFinished(ctx, db)
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	out := make([]ScheduleView, 0, len(scs))
-	for _, sc := range scs {
-		c := liveCounts[sc.Kind]
-		var last *domain.Job
-		if j, ok := latestFinished[sc.Kind]; ok {
-			last = &j
-		}
-		out = append(out, h.buildScheduleView(sc, c.live, c.running, last))
 	}
 	loops := []LoopView{}
 	if h.States != nil {
@@ -417,12 +417,12 @@ func (h *ScheduleHandlers) putSchedule(w http.ResponseWriter, r *http.Request) {
 	if !ok {
 		return
 	}
-	v, err := h.scheduleView(r.Context(), h.Store.Read(), sc)
+	out, err := h.scheduleViews(r.Context(), sc)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, v)
+	webserver.WriteJSON(w, http.StatusOK, out[0])
 }
 
 // span says a number of seconds in minutes, hours or days.

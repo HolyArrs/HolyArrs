@@ -5,12 +5,12 @@ import (
 	"database/sql"
 	"encoding/json"
 	"reflect"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
-	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 func explainDetails(t *testing.T, db *sql.DB, query string) []string {
@@ -35,30 +35,53 @@ func explainDetails(t *testing.T, db *sql.DB, query string) []string {
 	return details
 }
 
+// Every read of a kind's newest finished Job goes through jobs_finished, so
+// its cost does not grow with the Job history.
 func TestSchedulesBatchQueryPlans(t *testing.T) {
 	t.Parallel()
 	f := newCtl(t)
 	db := f.s.Read()
 
 	for _, tc := range []struct {
-		name string
-		sql  string
+		name  string
+		sql   string
+		index string
 	}{
-		{"liveCounts", scheduleLiveCountsSQL},
-		{"latestFinished", "SELECT * FROM jobs WHERE " + scheduleLatestFinishedWhere},
+		{"liveCounts", scheduleLiveCountsSQL, "jobs_next"},
+		{"latestFinished", "SELECT * FROM jobs WHERE " + strings.ReplaceAll(scheduleLatestFinishedWhere, "?", "''"), "jobs_finished"},
 	} {
-		details := explainDetails(t, db, tc.sql)
-		joined := strings.Join(details, " | ")
-		if !strings.Contains(joined, "jobs_next") {
-			t.Errorf("%s: expected jobs_next index in plan, got: %s", tc.name, joined)
+		joined := strings.Join(explainDetails(t, db, tc.sql), " | ")
+		if !strings.Contains(joined, tc.index) {
+			t.Errorf("%s: expected the %s index in the plan, got: %s", tc.name, tc.index, joined)
 		}
-		if strings.Contains(joined, "SCAN jobs") {
-			t.Errorf("%s: unexpected full table scan on jobs: %s", tc.name, joined)
+		if strings.Contains(joined, "SCAN jobs") || strings.Contains(joined, "SCAN j ") || strings.Contains(joined, "TEMP B-TREE FOR ORDER BY") {
+			t.Errorf("%s: the plan reads the whole Job history: %s", tc.name, joined)
 		}
 	}
 }
 
-func TestListSchedulesMatchesScheduleView(t *testing.T) {
+// A damaged Job never breaks what does not show it: the list for a kind
+// without a schedule, and saving one schedule for any other kind.
+func TestDamagedJobStaysWithItsKind(t *testing.T) {
+	t.Parallel()
+	f := newCtl(t)
+	damaged := func(kind string) {
+		t.Helper()
+		if err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+			_, err := tx.Exec(`INSERT INTO jobs (created_at, created_by, updated_at, updated_by, kind, state, run_after, result, asked_by)
+				VALUES ('2026-01-01T00:00:00Z', '{"kind":"system"}', '2026-01-01T00:00:00Z', '{"kind":"system"}', ?, 'done', '2026-01-01T00:00:00Z', '{broken', '{"kind":"system"}')`, kind)
+			return err
+		}); err != nil {
+			t.Fatal(err)
+		}
+	}
+	damaged("not_scheduled")
+	do(t, "GET", f.srv.URL+"/api/v1/schedules", "", 200)
+	damaged("rescan_library")
+	do(t, "PUT", f.srv.URL+"/api/v1/schedules/feed_check", `{"every_s":900}`, 200)
+}
+
+func TestListSchedulesReadsEveryKind(t *testing.T) {
 	t.Parallel()
 	f := newCtl(t)
 	ctx := context.Background()
@@ -68,6 +91,8 @@ func TestListSchedulesMatchesScheduleView(t *testing.T) {
 	laterStart := now.Add(-2 * time.Minute)
 	laterEnd := now.Add(-90 * time.Second)
 
+	// Queued Jobs wait an hour, so the fixture's own workers never take one.
+	runAfter := now.Add(time.Hour)
 	err := f.s.Write(ctx, func(tx *sql.Tx) error {
 		rows := []struct {
 			kind    string
@@ -102,7 +127,7 @@ func TestListSchedulesMatchesScheduleView(t *testing.T) {
 			if _, err := tx.Exec(
 				`INSERT INTO jobs (created_at, created_by, updated_at, updated_by, kind, params, priority, state, attempt, max_attempts, run_after, started_at, ended_at, result, error, asked_by)
 				 VALUES (?, '{"kind":"system"}', ?, '{"kind":"system"}', ?, '{}', 'normal', ?, 1, 3, ?, ?, ?, ?, ?, '{"kind":"system"}')`,
-				database.FormatTime(now), database.FormatTime(now), r.kind, r.state, database.FormatTime(now), sAt, eAt, r.result, errCol,
+				database.FormatTime(now), database.FormatTime(now), r.kind, r.state, database.FormatTime(runAfter), sAt, eAt, r.result, errCol,
 			); err != nil {
 				return err
 			}
@@ -132,28 +157,24 @@ func TestListSchedulesMatchesScheduleView(t *testing.T) {
 		t.Fatalf("search_missing unexpected: %+v", missing)
 	}
 
-	// Full parity against single-schedule scheduleView for every schedule row.
-	scs, err := database.Select[domain.Schedule](ctx, f.s.Read(), "schedules", "1=1 ORDER BY id")
-	if err != nil {
+	if health.LastJob != "" || missing.LastJobEnded == nil || !missing.LastJobEnded.Equal(laterEnd) {
+		t.Fatalf("last finished Job wrong: health_check %+v, search_missing %+v", health, missing)
+	}
+	// A kind that never ran is listed, waiting, with no last Job.
+	never := scheduleNamed(t, got, "rescan_library")
+	if never.State != "waiting" || never.LastJob != "" || never.LastJobEnded != nil || never.LastJobSeconds != nil {
+		t.Fatalf("rescan_library unexpected: %+v", never)
+	}
+
+	// Changing one schedule answers the same row as the list.
+	var one ScheduleView
+	if err := json.Unmarshal(do(t, "PUT", f.srv.URL+"/api/v1/schedules/search_missing", `{"every_s":`+strconv.FormatInt(missing.EverySeconds, 10)+`}`, 200), &one); err != nil {
 		t.Fatal(err)
 	}
-	if len(got.Schedules) != len(scs) {
-		t.Fatalf("schedule count mismatch: got %d want %d", len(got.Schedules), len(scs))
-	}
-	for i, sc := range scs {
-		want, err := f.sch.scheduleView(ctx, f.s.Read(), sc)
-		if err != nil {
-			t.Fatal(err)
-		}
-		// Compare JSON-normalized representations so time formatting matches HTTP output.
-		wantJSON, _ := json.Marshal(want)
-		gotJSON, _ := json.Marshal(got.Schedules[i])
-		var wantMap, gotMap map[string]any
-		_ = json.Unmarshal(wantJSON, &wantMap)
-		_ = json.Unmarshal(gotJSON, &gotMap)
-		if !reflect.DeepEqual(gotMap, wantMap) {
-			t.Errorf("schedule %s mismatch:\n got: %s\nwant: %s", sc.Kind, gotJSON, wantJSON)
-		}
+	// Saving an interval works the next run out again; the rest is the same.
+	one.NextRun, missing.NextRun = nil, nil
+	if !reflect.DeepEqual(one, missing) {
+		t.Fatalf("one schedule %+v, in the list %+v", one, missing)
 	}
 }
 
