@@ -1424,3 +1424,41 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await page.context().close();
 	});
 }
+
+// #2147: on a network let in without signing in, signing in as someone else never passes through signed out.
+// The menu must follow the person at once, not on the next minute's read.
+test('plugins: pinned pages follow the person signing in over a no-login visit', async ({ browser }) => {
+	test.setTimeout(90_000);
+	const own = await (await browser.newContext()).newPage();
+	await signIn(own, owner());
+	const { csrf } = (await (await own.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const headers = { 'X-CSRF-Token': csrf };
+	const inv = (await (await own.request.post('/api/v1/users/invites', { headers, data: { role: 'member' } })).json()) as { path: string };
+	const guest = await browser.newContext();
+	const joined = await guest.request.post(`/api/v1/auth/invites/${inv.path.split('/').filter(Boolean).pop()}`, { data: { ...owner(), name: 'visitor' } });
+	expect(joined.ok(), await joined.text()).toBe(true);
+	const visitor = (await (await guest.request.get('/api/v1/auth/me')).json()) as { id: number };
+	await guest.close();
+	const skip = await own.request.put('/api/v1/auth/settings', { headers, data: { skip_login_local_network: true, local_networks: ['127.0.0.1/32'], local_person: visitor.id } });
+	expect(skip.ok(), await skip.text()).toBe(true);
+	try {
+		const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+		let signedIn = false;
+		page.on('response', (r) => {
+			if (r.url().endsWith('/api/v1/auth/login') && r.ok()) signedIn = true;
+		});
+		await page.route('**/api/v1/plugin-pages', (route) =>
+			route.fulfill({ json: { pages: [{ plugin: 'p', id: 'x', title: signedIn ? 'Owner page' : 'Visitor page', pinned: true, sidebar: { section: 'activity' } }] } })
+		);
+		const menu = page.getByRole('complementary').getByRole('navigation');
+		await page.goto('/');
+		await expect(menu.getByRole('link', { name: 'Visitor page' })).toBeVisible();
+		await signIn(page, owner());
+		await expect(menu.getByRole('link', { name: 'Owner page' })).toBeVisible({ timeout: 15_000 });
+		await expect(menu.getByRole('link', { name: 'Visitor page' })).toHaveCount(0);
+		await page.context().close();
+	} finally {
+		await own.request.put('/api/v1/auth/settings', { headers, data: { skip_login_local_network: false } });
+		await own.context().close();
+	}
+});
