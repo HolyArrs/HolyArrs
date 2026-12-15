@@ -121,15 +121,17 @@
 					<div class="srow side" data-testid="seerr-side-{s.side}">
 						<div class="txt">
 							<span class="label">{t('arrapi.seerr.addAs', { what: sideWhat(s.side), app: sideWord[s.side].app })}</span>
-							<span class="hint"><Words key="arrapi.seerr.urlBase" vars={{ path: s.path }} codeClass="mono" /></span>
-							{#if s.key}
-								<span class="hint" data-testid="seerr-key-{s.side}">{s.key.last_used_at
-									? t('arrapi.seerr.keyUsed', { hint: s.key.hint.replace(/^[.…]+/, ''), owner: s.key.owner, ago: ago(s.key.last_used_at) })
-									: t('arrapi.seerr.keyNew', { hint: s.key.hint.replace(/^[.…]+/, ''), owner: s.key.owner })}</span>
-								{#if !s.key.owner_active}<span class="hint warn">{t('arrapi.seerr.ownerOff', { owner: s.key.owner })}</span>{/if}
-							{:else}
-								<span class="hint">{t('arrapi.seerr.noKey')}</span>
-							{/if}
+							<span class="hint hint-stack">
+								<span class="hint-line"><Words key="arrapi.seerr.urlBase" vars={{ path: s.path }} codeClass="mono" /></span>
+								{#if s.key}
+									<span class="hint-line" data-testid="seerr-key-{s.side}">{s.key.last_used_at
+										? t('arrapi.seerr.keyUsed', { hint: s.key.hint.replace(/^[.…]+/, ''), owner: s.key.owner, ago: ago(s.key.last_used_at) })
+										: t('arrapi.seerr.keyNew', { hint: s.key.hint.replace(/^[.…]+/, ''), owner: s.key.owner })}</span>
+									{#if !s.key.owner_active}<span class="hint-line warn">{t('arrapi.seerr.ownerOff', { owner: s.key.owner })}</span>{/if}
+								{:else}
+									<span class="hint-line">{t('arrapi.seerr.noKey')}</span>
+								{/if}
+							</span>
 						</div>
 						<div class="ctl">
 							<Button variant="plain" type="button" onclick={() => copy(s.path, t('arrapi.seerr.urlCopied'))} aria-label={t('arrapi.seerr.copyUrl', { app: sideWord[s.side].app })}><Icon name="copy" size={16} /></Button>
@@ -179,6 +181,8 @@
 
 <style>
 	.side .ctl { flex-wrap: wrap; justify-content: flex-end; }
+	.hint-stack { display: flex; flex-direction: column; gap: 2px; }
+	.hint-line { display: block; }
 	.warn { color: var(--wait-text, var(--text)); }
 	.fresh { display: flex; flex-direction: column; gap: 8px; padding: var(--s-4); border: 1px solid var(--ha-red); background: var(--ha-red-soft); border-radius: var(--r-btn); }
 	.key { word-break: break-all; font-size: 14px; }
