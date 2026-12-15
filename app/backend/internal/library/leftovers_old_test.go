@@ -33,6 +33,10 @@ func TestSameEpisode(t *testing.T) {
 		numbered(8, 7, 18, "2015-03-06", "Episode 18"),
 		numbered(9, 7, 19, "2015-03-13", "Episode 19"),
 		numbered(10, 7, 20, "2015-03-20", "Real Name"),
+		numbered(11, 9, 1, "2017-10-01", "Episode 1"),
+		numbered(12, 9, 2, "2017-10-01", "Episode 2"),
+		numbered(13, 9, 3, "2017-10-08", "Episode 3"),
+		numbered(14, 9, 4, "2017-10-09", "Episode 4"),
 	}
 	cases := []struct {
 		name string
@@ -55,6 +59,9 @@ func TestSameEpisode(t *testing.T) {
 		{name: "counted name here, two days apart", old: OldEpisode{Season: 7, Number: 19, AirDate: "2015-03-15", Title: "Another Name"}},
 		{name: "counted name here, other number", old: OldEpisode{Season: 7, Number: 21, AirDate: "2015-03-06", Title: "Another Name"}},
 		{name: "real name here, name differs", old: OldEpisode{Season: 7, Number: 20, AirDate: "2015-03-20", Title: "Other Name"}},
+		{name: "counted names, two the same night, number picks", old: OldEpisode{Season: 9, Number: 2, AirDate: "2017-10-01", Title: "Night Two"}, want: 12},
+		{name: "counted name a day later, another episode on the old day", old: OldEpisode{Season: 9, Number: 3, AirDate: "2017-10-09", Title: "Daily Off"}},
+		{name: "season 0 specials are not placed by number", old: OldEpisode{Season: 0, Number: 1, AirDate: "2017-10-01", Title: "Special"}},
 		{name: "no numbers in the old list", old: OldEpisode{AirDate: "2015-03-06", Title: "Another Name"}},
 		{name: "no day", old: oldEp("", "Pilot")},
 		{name: "no name", old: oldEp("2020-01-01", "")},
@@ -170,5 +177,35 @@ func TestPlanOldEpisodesNotComparable(t *testing.T) {
 	want, free := planOldEpisodes(files, old, eps, map[int64][]int64{1: {1}, 2: {2}, 3: {3}}, true)
 	if len(want) != 0 || len(free) != 0 {
 		t.Errorf("want %v, free %v", want, free)
+	}
+}
+
+// #2274: a source that names its episodes only "Episode N" still takes the
+// old app's files by season and number, double nights included, and a file
+// already on its counted episode stays.
+func TestPlanOldEpisodesCountedNames(t *testing.T) {
+	eps := []mediafiles.Item{
+		numbered(1, 9, 1, "2017-10-01", "Episode 1"),
+		numbered(2, 9, 2, "2017-10-01", "Episode 2"),
+		numbered(3, 9, 3, "2017-10-09", "Episode 3"),
+		numbered(4, 9, 4, "2017-10-15", "Episode 4"),
+	}
+	old := map[string][]OldEpisode{
+		"a.mkv": {{Season: 9, Number: 1, AirDate: "2017-10-01", Title: "Pitch One"}},
+		"b.mkv": {{Season: 9, Number: 2, AirDate: "2017-10-01", Title: "Pitch Two"}},
+		"c.mkv": {{Season: 9, Number: 3, AirDate: "2017-10-08", Title: "Pitch Three"}},
+		"d.mkv": {{Season: 9, Number: 4, AirDate: "2017-10-15", Title: "Pitch Four"}},
+	}
+	files := []mediafiles.File{{ID: 1, RelativePath: "s/a.mkv"}, {ID: 2, RelativePath: "s/b.mkv"}, {ID: 3, RelativePath: "s/c.mkv"}, {ID: 4, RelativePath: "s/d.mkv"}}
+	held := map[int64][]int64{4: {4}}
+	for _, fresh := range []bool{true, false} {
+		want, free := planOldEpisodes(files, old, eps, held, fresh)
+		var got []int64
+		for _, m := range want {
+			got = append(got, m.FileID, m.EpisodeIDs[0])
+		}
+		if !slices.Equal(got, []int64{1, 1, 2, 2, 3, 3}) || free != nil {
+			t.Errorf("fresh=%v: placed %v, freed %v", fresh, got, free)
+		}
 	}
 }

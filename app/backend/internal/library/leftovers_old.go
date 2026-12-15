@@ -241,10 +241,11 @@ func sameEpisodes(old []OldEpisode, eps episodeIndex, names map[string]int) []in
 type episodeIndex struct {
 	name   map[string][]mediafiles.Item
 	number map[[2]int]mediafiles.Item
+	day    map[string]int // episodes that aired each day
 }
 
 func indexEpisodes(eps []mediafiles.Item) episodeIndex {
-	out := episodeIndex{name: make(map[string][]mediafiles.Item, len(eps)), number: make(map[[2]int]mediafiles.Item, len(eps))}
+	out := episodeIndex{name: make(map[string][]mediafiles.Item, len(eps)), number: make(map[[2]int]mediafiles.Item, len(eps)), day: map[string]int{}}
 	for _, e := range eps {
 		if e.Name != nil {
 			n := plainName(*e.Name)
@@ -252,6 +253,9 @@ func indexEpisodes(eps []mediafiles.Item) episodeIndex {
 		}
 		if e.Numbers.Season != nil && e.Numbers.Episode != nil {
 			out.number[[2]int{*e.Numbers.Season, *e.Numbers.Episode}] = e
+		}
+		if d := airDay(e); d != "" {
+			out.day[d]++
 		}
 	}
 	return out
@@ -266,7 +270,9 @@ var reCountingName = regexp.MustCompile(`^(episode|part|chapter|day|show|week)?\
 // episode's both here and in the old list, still tells it. When no episode
 // here has the name at all and the source here only counts its episodes
 // ("Episode 18"), the episode with the old one's own season and number is it
-// if it aired within a day of the old one. 0 means unknown.
+// if it aired the same day, or a day apart when nothing here aired on the
+// old day (a show dated a day off by time zone, not a daily show numbered
+// one off). 0 means unknown.
 func sameEpisode(o OldEpisode, eps episodeIndex, names map[string]int) int64 {
 	name := plainName(o.Title)
 	if o.AirDate == "" || name == "" {
@@ -286,7 +292,10 @@ func sameEpisode(o OldEpisode, eps episodeIndex, names map[string]int) int64 {
 		return named[0].ID
 	case len(named) == 0 && o.Season > 0 && o.Number > 0:
 		e, ok := eps.number[[2]int{o.Season, o.Number}]
-		if ok && e.Name != nil && reCountingName.MatchString(plainName(*e.Name)) && daysApart(airDay(e), o.AirDate) <= 1 {
+		if !ok || e.Name == nil || !reCountingName.MatchString(plainName(*e.Name)) {
+			return 0
+		}
+		if d := airDay(e); d == o.AirDate || daysApart(d, o.AirDate) == 1 && eps.day[o.AirDate] == 0 {
 			return e.ID
 		}
 	}
