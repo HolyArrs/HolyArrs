@@ -368,6 +368,15 @@ export function platformLabel(p: string): string {
 /** Only https links are shown as links. */
 export const safeLink = (u: string | undefined): string => (u && /^https:\/\/[^\s"'<>]+$/.test(u) ? u : '');
 
+/** The version's GitHub release: tag <id>-v<version> in the shared plugins repo, the plain version in a plugin's own repo. */
+export function versionLink(p: Pick<Plugin, 'id' | 'version' | 'repo'>): string {
+	const repo = safeLink(p.repo);
+	if (!/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(repo)) return '';
+	const base = repo.replace(/\/$/, '');
+	const tag = /\/holyarrs-plugins$/i.test(base) ? `${p.id}-v${p.version}` : p.version;
+	return `${base}/releases/tag/${encodeURIComponent(tag)}`;
+}
+
 const DAY = 86_400_000;
 const dayMs = (d?: string) => (d && /^\d{4}-\d{2}-\d{2}/.test(d) ? Date.parse(d.slice(0, 10) + 'T00:00:00Z') : NaN);
 

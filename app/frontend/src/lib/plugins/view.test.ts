@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { abilities, categories, categoryLabel, categoryOf, developers, findPlugins, inTab, notices, platformLabel, safeLink, shownName, sortPlugins, reaches, pluginName, pluginState, shownVersion, noLockNotice, showsNoLockCard, showsNoLockTag, stateLabel, pluginAbout } from './view.ts';
 import { eventLabel, needLabel, newAbilities } from './view.ts';
 import { isNew, freshUpdate, trendingIds, shortDate, pluginIcon, devPicture, takesOwnerHosts, showsSigned } from './view.ts';
+import { versionLink } from './view.ts';
 import { approveSnapshot, folderChoices, scopeLine, scopeLines } from './view.ts';
 import type { Plugin } from './types.ts';
 
@@ -287,5 +288,18 @@ describe('pluginAbout', () => {
 		expect(of('archive', 'Something new.')).toBe('Something new.');
 		expect(of('unlisted', line)).toBe(line);
 		expect(of('archive')).toBe('');
+	});
+});
+
+describe('versionLink', () => {
+	it('uses the plain version as the tag in a plugin\'s own repo', () => {
+		expect(versionLink({ id: 'my-tool', version: '1.6.2', repo: 'https://github.com/someone/my-tool/' })).toBe('https://github.com/someone/my-tool/releases/tag/1.6.2');
+	});
+	it('puts the plugin id in front in the shared plugins repo', () => {
+		expect(versionLink({ id: 'tailscale', version: '1.0.0', repo: 'https://github.com/HolyArrs/HolyArrs-Plugins' })).toBe('https://github.com/HolyArrs/HolyArrs-Plugins/releases/tag/tailscale-v1.0.0');
+	});
+	it('gives no link outside a GitHub repo', () => {
+		expect(versionLink({ id: 'a', version: '1.0.0' })).toBe('');
+		expect(versionLink({ id: 'a', version: '1.0.0', repo: 'https://example.com/someone/a' })).toBe('');
 	});
 });
