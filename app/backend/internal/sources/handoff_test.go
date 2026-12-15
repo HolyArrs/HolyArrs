@@ -7,6 +7,8 @@ import (
 	"strings"
 	"testing"
 	"time"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 func handoffSource(t *testing.T, srvURL, body string) string {
@@ -78,31 +80,32 @@ func TestHandoffRefusals(t *testing.T) {
 	do(t, "POST", srv.URL+"/api/v1/sources/handoff", `{"code":"`+code+`","cookie":"a=b"}`, 200)
 }
 
-func TestHandoffCodeLifeAndMisses(t *testing.T) {
+func TestHandoffCodeLife(t *testing.T) {
 	t.Parallel()
 	var c handoffCodes
 	now := time.Now()
-	a, _ := c.make(1, now)
-	b, _ := c.make(1, now)
-	if _, ok := c.take(a, now); ok {
+	who := domain.Actor{Kind: "user", ID: 7}
+	a, _ := c.make(1, who, now)
+	b, _ := c.make(1, who, now)
+	if _, _, ok := c.take(a, now); ok {
 		t.Fatal("the older code for the same Source still works")
 	}
-	if id, ok := c.take(b, now.Add(handoffLife-time.Second)); !ok || id != 1 {
-		t.Fatal("fresh code refused")
+	if id, by, ok := c.take(b, now.Add(handoffLife-time.Second)); !ok || id != 1 || by != who {
+		t.Fatal("fresh code refused or lost who made it")
 	}
-	d, _ := c.make(2, now)
-	if _, ok := c.take(d, now.Add(handoffLife+time.Second)); ok {
+	if _, _, ok := c.take(b, now); ok {
+		t.Fatal("a code worked twice")
+	}
+	d, _ := c.make(2, who, now)
+	if _, _, ok := c.take(d, now.Add(handoffLife+time.Second)); ok {
 		t.Fatal("expired code worked")
 	}
-	var c2 handoffCodes
-	e, _ := c2.make(3, now)
-	for i := 0; i < handoffMisses; i++ {
-		c2.take("WRONG", now)
+	// Wrong codes never close the door on the right one.
+	e, _ := c.make(3, who, now)
+	for i := 0; i < 100; i++ {
+		c.take("WRONG", now)
 	}
-	if _, ok := c2.take(e, now); ok {
-		t.Fatal("codes work after too many misses")
-	}
-	if id, ok := c2.take(e, now.Add(handoffMissFor+time.Second)); !ok || id != 3 {
-		t.Fatal("codes stay shut after the minute")
+	if id, _, ok := c.take(e, now); !ok || id != 3 {
+		t.Fatal("wrong codes locked the right one out")
 	}
 }

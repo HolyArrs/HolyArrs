@@ -20,26 +20,23 @@ import (
 // for ten minutes, for that Source only.
 
 const (
-	handoffLife    = 10 * time.Minute
-	handoffMaxLen  = 4096
-	handoffMisses  = 20 // wrong codes in one window before every code is refused
-	handoffMissFor = time.Minute
+	handoffLife   = 10 * time.Minute
+	handoffMaxLen = 4096
 )
 
 type handoffCode struct {
 	source int64
+	by     domain.Actor // who made the code; the save is recorded under them
 	until  time.Time
 }
 
 // handoffCodes keeps the live codes in memory; a restart drops them.
 type handoffCodes struct {
-	mu      sync.Mutex
-	codes   map[string]handoffCode
-	misses  int
-	missEnd time.Time
+	mu    sync.Mutex
+	codes map[string]handoffCode
 }
 
-func (c *handoffCodes) make(source int64, now time.Time) (string, error) {
+func (c *handoffCodes) make(source int64, by domain.Actor, now time.Time) (string, error) {
 	b := make([]byte, 10)
 	if _, err := rand.Read(b); err != nil {
 		return "", err
@@ -55,30 +52,23 @@ func (c *handoffCodes) make(source int64, now time.Time) (string, error) {
 			delete(c.codes, k)
 		}
 	}
-	c.codes[code] = handoffCode{source: source, until: now.Add(handoffLife)}
+	c.codes[code] = handoffCode{source: source, by: by, until: now.Add(handoffLife)}
 	return code, nil
 }
 
-// take returns the Source a code was made for and uses the code up. A code
-// that does not fit counts as a miss; too many misses close the door for a minute.
-func (c *handoffCodes) take(code string, now time.Time) (int64, bool) {
+// take returns the Source a code was made for and who made it, and uses the
+// code up. An 80-bit code cannot be guessed over a network, so wrong codes are
+// not counted: a count would only let a stranger lock the hand-off for everyone.
+func (c *handoffCodes) take(code string, now time.Time) (int64, domain.Actor, bool) {
 	code = strings.ToUpper(strings.ReplaceAll(strings.TrimSpace(code), " ", ""))
 	c.mu.Lock()
 	defer c.mu.Unlock()
-	if now.After(c.missEnd) {
-		c.misses, c.missEnd = 0, now.Add(handoffMissFor)
-	}
-	if c.misses >= handoffMisses {
-		return 0, false
-	}
 	v, ok := c.codes[code]
-	if !ok || now.After(v.until) {
-		c.misses++
-		delete(c.codes, code)
-		return 0, false
-	}
 	delete(c.codes, code)
-	return v.source, true
+	if !ok || now.After(v.until) {
+		return 0, domain.Actor{}, false
+	}
+	return v.source, v.by, true
 }
 
 func (h *Handlers) handoffRoutes(m *webserver.Router) {
@@ -112,7 +102,7 @@ func (h *Handlers) makeHandoff(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, "this Source does not sign in with a browser cookie")
 		return
 	}
-	code, err := h.handoff.make(id, time.Now())
+	code, err := h.handoff.make(id, actorOf(r), time.Now())
 	if err != nil {
 		webserver.Internal(w, "sources", err)
 		return
@@ -140,7 +130,7 @@ func (h *Handlers) receiveHandoff(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, ErrSiteLogin.Error())
 		return
 	}
-	id, ok := h.handoff.take(in.Code, time.Now())
+	id, by, ok := h.handoff.take(in.Code, time.Now())
 	if !ok {
 		webserver.Fail(w, http.StatusForbidden, "that code is wrong or has run out; make a new one on the Source's edit screen")
 		return
@@ -152,7 +142,7 @@ func (h *Handlers) receiveHandoff(w http.ResponseWriter, r *http.Request) {
 		sourceError(w, err)
 		return
 	}
-	x, err := Change(r.Context(), h.Store, h.Vault, id, Input{Name: src.Name, APIKey: cookie, SiteLogin: &login, SiteAgent: &agent}, actorOf(r))
+	x, err := Change(r.Context(), h.Store, h.Vault, id, Input{Name: src.Name, APIKey: cookie, SiteLogin: &login, SiteAgent: &agent}, by)
 	if err != nil {
 		sourceError(w, err)
 		return
