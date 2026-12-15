@@ -5,8 +5,9 @@ import (
 	"compress/gzip"
 	"database/sql"
 	"encoding/json"
+	"io"
+	"net/http"
 	"os"
-
 	"testing"
 	"time"
 )
@@ -70,4 +71,56 @@ func TestMovieGridScale(t *testing.T) {
 			}
 		})
 	}
+	t.Run("filter counts", func(t *testing.T) {
+		for run := 1; run <= 3; run++ {
+			start := time.Now()
+			body := do(t, "GET", srv.URL+"/api/v1/library/grid?kind=movie&mode=facets", "", http.StatusOK)
+			elapsed := time.Since(start)
+			var facets struct{ Counts json.RawMessage }
+			decodeJSON(t, body, &facets)
+			if len(facets.Counts) == 0 {
+				t.Fatal("filter counts missing")
+			}
+			t.Logf("run %d: GET %v, %d decoded bytes", run, elapsed, len(body))
+		}
+	})
+	t.Run("conditional page", func(t *testing.T) {
+		path := srv.URL + "/api/v1/library/grid?kind=movie"
+		resp, err := http.Get(path)
+		if err != nil {
+			t.Fatal(err)
+		}
+		tag := resp.Header.Get("ETag")
+		_, err = io.Copy(io.Discard, resp.Body)
+		resp.Body.Close()
+		if err != nil || tag == "" {
+			t.Fatalf("page validator missing or unreadable: %v", err)
+		}
+		check := func(label string) {
+			req, err := http.NewRequest("GET", path, nil)
+			if err != nil {
+				t.Fatal(err)
+			}
+			req.Header.Set("If-None-Match", tag)
+			start := time.Now()
+			r, err := http.DefaultClient.Do(req)
+			if err != nil {
+				t.Fatal(err)
+			}
+			r.Body.Close()
+			if r.StatusCode != http.StatusNotModified {
+				t.Fatalf("%s: %d", label, r.StatusCode)
+			}
+			t.Logf("%s: HTTP 304, %v", label, time.Since(start))
+		}
+		check("immediate")
+		err = store.Write(t.Context(), func(tx *sql.Tx) error {
+			_, err := tx.Exec("UPDATE sources SET name=name||' changed' WHERE id=(SELECT min(id) FROM sources)")
+			return err
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		check("after an unrelated write")
+	})
 }

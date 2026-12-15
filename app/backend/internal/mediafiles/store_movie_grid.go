@@ -10,15 +10,22 @@ import (
 
 // MovieGridKey holds the local fields the default Movies order and visibility check read.
 type MovieGridKey struct {
-	ID        int64     `db:"id"`
-	Year      *int      `db:"year"`
-	Name      string    `db:"name"`
-	Rating    string    `db:"rating"`
-	CreatedAt time.Time `db:"created_at"`
+	ID        int64      `db:"id"`
+	Year      *int       `db:"year"`
+	Name      string     `db:"name"`
+	Rating    string     `db:"rating"`
+	Keep      bool       `db:"keep_up_to_date"`
+	Cinema    *time.Time `db:"cinema_date"`
+	Digital   *time.Time `db:"digital_date"`
+	Physical  *time.Time `db:"physical_date"`
+	Runtime   int        `db:"runtime_minutes"`
+	Score     *float64   `db:"score"`
+	Votes     int        `db:"votes"`
+	CreatedAt time.Time  `db:"created_at"`
 }
 
 func MovieGridKeys(ctx context.Context, s *database.Store) ([]MovieGridKey, error) {
-	return database.Select[MovieGridKey](ctx, s.Read(), "titles", "kind='movie' AND state!='removed'")
+	return database.Select[MovieGridKey](ctx, s.Reader(ctx), "titles", "kind='movie' AND state!='removed'")
 }
 
 // MoviesByOrderedIDs keeps the page order while loading complete records for enrichment.
@@ -27,7 +34,7 @@ func MoviesByOrderedIDs(ctx context.Context, s *database.Store, ids []int64) ([]
 	if err != nil {
 		return nil, err
 	}
-	titles, err := database.Select[Title](ctx, s.Read(), "titles", "kind='movie' AND state!='removed' AND id IN (SELECT value FROM json_each(?))", string(data))
+	titles, err := database.Select[Title](ctx, s.Reader(ctx), "titles", "kind='movie' AND state!='removed' AND id IN (SELECT value FROM json_each(?))", string(data))
 	if err != nil {
 		return nil, err
 	}

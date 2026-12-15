@@ -187,6 +187,7 @@
   "POST /api/v1/library/cleanup-rules": "library.change",
   "PUT /api/v1/library/cleanup-rules/{id}": "library.change",
   "DELETE /api/v1/library/cleanup-rules/{id}": "library.change",
+  "GET /api/v1/library/grid": "library.read",
   "GET /api/v1/library/leaving-soon": "library.read",
   "GET /api/v1/titles/{id}/keep": "library.read",
   "PUT /api/v1/titles/{id}/keep": "library.change",

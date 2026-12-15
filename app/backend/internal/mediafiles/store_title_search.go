@@ -77,9 +77,9 @@ func searchTitleRecords[T any](ctx context.Context, s *database.Store, query, ki
 	}
 	if strings.TrimSpace(query) == "" {
 		if kind != "" {
-			return database.Select[T](ctx, s.Read(), "titles", "state != 'removed' AND kind = ? ORDER BY sort_name, id", kind)
+			return database.Select[T](ctx, s.Reader(ctx), "titles", "state != 'removed' AND kind = ? ORDER BY sort_name, id", kind)
 		}
-		return database.Select[T](ctx, s.Read(), "titles", "state != 'removed' ORDER BY sort_name, id")
+		return database.Select[T](ctx, s.Reader(ctx), "titles", "state != 'removed' ORDER BY sort_name, id")
 	}
 	words := strings.FieldsFunc(norm.NFC.String(query), func(r rune) bool {
 		return !unicode.IsLetter(r) && !unicode.IsNumber(r) && !unicode.IsMark(r)
@@ -103,11 +103,11 @@ func searchTitleRecords[T any](ctx context.Context, s *database.Store, query, ki
 		words[i] = `"` + word + `"*`
 	}
 	if kind != "" {
-		return database.Select[T](ctx, s.Read(), "titles",
+		return database.Select[T](ctx, s.Reader(ctx), "titles",
 			"state != 'removed' AND kind = ? AND id IN (SELECT rowid FROM title_search WHERE title_search MATCH ?) ORDER BY sort_name, id",
 			kind, strings.Join(words, " AND "))
 	}
-	return database.Select[T](ctx, s.Read(), "titles",
+	return database.Select[T](ctx, s.Reader(ctx), "titles",
 		"state != 'removed' AND id IN (SELECT rowid FROM title_search WHERE title_search MATCH ?) ORDER BY sort_name, id",
 		strings.Join(words, " AND "))
 }

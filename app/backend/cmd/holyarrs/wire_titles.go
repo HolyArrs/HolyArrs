@@ -67,6 +67,10 @@ func (a *handlers) tv() *discover.ViewHandlers {
 func (a *handlers) publishTitle(r *http.Request, id int64) { a.tv().PublishTitle(r.Context(), id) }
 
 func (a *handlers) titlesTag(r *http.Request) string {
+	return webserver.TagFor(a.titleReadKey(r), strconv.FormatInt(time.Now().UTC().Truncate(time.Minute).Unix(), 10))
+}
+
+func (a *handlers) titleReadKey(r *http.Request) string {
 	who, signed := webserver.From(r.Context())
 	kid := a.kidMax(r)
 	safeMode := a.s.Parts != nil && a.s.Parts.SafeMode
@@ -78,7 +82,6 @@ func (a *handlers) titlesTag(r *http.Request) string {
 		kid.Max+":"+strings.Join(kid.Hidden, ","),
 		metadata.TextLanguage(r),
 		fmt.Sprintf("%t:%t:%t:%t", safeMode, a.partIsOn(parts.Movies), a.partIsOn(parts.Shows), a.partIsOn(parts.Music)),
-		strconv.FormatInt(time.Now().UTC().Truncate(time.Minute).Unix(), 10),
 	)
 }
 
@@ -154,7 +157,7 @@ func (a *handlers) buildTitleRows(r *http.Request, ts []mediafiles.Title, select
 	grid := []gridTitle{}
 	who, signed := webserver.From(r.Context())
 	manage := !signed || who.Has(webserver.PermManageLibrary)
-	ctx, err := discover.WithTitleFacts(discover.WithLookupMemo(r.Context()), a.s.Store.Read(), selection)
+	ctx, err := discover.WithTitleFacts(discover.WithLookupMemo(r.Context()), a.s.Store.Reader(r.Context()), selection)
 	if err == nil {
 		if wantGrid {
 			ctx, err = a.tv().WithTitleBatchGrid(ctx, selection)
@@ -163,10 +166,10 @@ func (a *handlers) buildTitleRows(r *http.Request, ts []mediafiles.Title, select
 		}
 	}
 	if err == nil {
-		ctx, err = discover.WithShowBatch(ctx, a.s.Store.Read(), ts)
+		ctx, err = discover.WithShowBatch(ctx, a.s.Store.Reader(ctx), ts)
 	}
 	if err == nil && wantGrid && (kind == "" || kind == "show") {
-		err = discover.WithShowResolutions(ctx, a.s.Store.Read(), selection)
+		err = discover.WithShowResolutions(ctx, a.s.Store.Reader(r.Context()), selection)
 	}
 	if err != nil {
 		return nil, nil, err
