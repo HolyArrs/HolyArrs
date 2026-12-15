@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { owner, signIn } from '../helpers/helpers.ts';
+import { noSidewaysScroll, owner, signIn } from '../helpers/helpers.ts';
 
 // Settings layout (#2224): buttons keep their fill, help lines do not overlap, a long choice fits
 // its box, and frosted Glass keeps the words off the card edges.
@@ -60,4 +60,51 @@ test('frosted Glass pads each section', async () => {
 	await expect(section).toBeVisible();
 	await page.evaluate(() => document.documentElement.setAttribute('data-frosted', ''));
 	await expect(section).toHaveCSS('padding-left', '18px');
+});
+
+// Stress: every width from a small phone to 200% zoom, and right to left. Nothing runs off the side,
+// no two help lines share a spot, the button is filled and inside the page, and Glass keeps its padding.
+for (const [label, width, rtl] of [['320px', 320, false], ['700px', 700, false], ['200% zoom', 960, false], ['right to left', 1440, true]] as const) {
+	test(`holds at ${label}`, async () => {
+		await page.setViewportSize({ width, height: 900 });
+		for (const path of ['/settings/api', '/settings/search', '/settings/account']) {
+			await page.goto(path);
+			await expect(page.locator('section.ui-settings').first()).toBeVisible();
+			if (rtl) await page.evaluate(() => document.documentElement.setAttribute('dir', 'rtl'));
+			await page.evaluate(() => document.documentElement.setAttribute('data-frosted', ''));
+			await noSidewaysScroll(page);
+			const overlaps = await page.evaluate(() => {
+				const hits: string[] = [];
+				for (const row of document.querySelectorAll('.srow .txt')) {
+					const hs = [...row.querySelectorAll(':scope > .hint')].map((h) => h.getBoundingClientRect());
+					for (let i = 1; i < hs.length; i++) if (hs[i].top < hs[i - 1].bottom - 1) hits.push(row.textContent!.slice(0, 40));
+				}
+				return hits;
+			});
+			expect(overlaps, `${path} at ${label}`).toEqual([]);
+			const s = await page.locator('section.ui-settings').first().evaluate((el) => getComputedStyle(el).paddingInlineStart);
+			expect(s, `${path} at ${label}`).toBe('18px');
+		}
+		await page.goto('/settings/api');
+		const make = page.getByRole('button', { name: 'Make a key', exact: true }).first();
+		await expect(make).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+		const box = (await make.boundingBox())!;
+		expect(box.x).toBeGreaterThanOrEqual(0);
+		expect(box.x + box.width).toBeLessThanOrEqual(width);
+	});
+}
+
+test('a session from an API key names its sign-in method in words', async ({ browser }) => {
+	await page.setViewportSize({ width: 1920, height: 1080 });
+	await page.goto('/settings/api');
+	await page.locator('#key-label').fill('layout-check');
+	const made = page.waitForResponse((r) => r.url().endsWith('/api/v1/auth/keys') && r.request().method() === 'POST');
+	await page.getByRole('button', { name: 'Make a key', exact: true }).first().click();
+	const { key } = await (await made).json();
+	const ctx = await browser.newContext({ extraHTTPHeaders: { 'X-Api-Key': key } });
+	const p = await ctx.newPage();
+	await p.goto('/settings/account');
+	await expect(p.locator('main')).toContainText('Sign-in method');
+	await expect(p.locator('main')).not.toContainText('accounts.account.');
+	await ctx.close();
 });
