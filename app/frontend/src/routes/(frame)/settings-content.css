@@ -332,6 +332,8 @@
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings :is(.ui-group > .ui-group-label, fieldset > legend),
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { display: block; width: 100%; box-sizing: border-box; margin: 0 0 8px; padding: 0 0 8px; border: 0; border-bottom: 1px solid var(--line) !important; font: 600 18px/1.3 var(--font-ui); color: var(--text); }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > .advanced > summary { display: flex; align-items: center; gap: 6px; }
-/* Frosted Glass draws a sheet behind each section (tokens.css): keep the words off its edges, and it needs no particle band. */
+/* Particle themes put a band of the page colour behind a section's heading (settings +layout.svelte). Give the words their room above them again (none at the sides, so the heading lines up with the rows), and keep its bottom corners square so the line under the heading runs straight. */
+:root[data-particles]:not([data-particles-off], [data-particles-idle], [data-motion='reduce']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { padding: 6px 0 8px; border-radius: var(--r-sm) var(--r-sm) 0 0; }
+/* Frosted Glass draws a sheet behind each section (tokens.css): keep the words off its edges. The sheet already keeps particles off the words, so the heading needs no band. */
 :root[data-frosted]:not([data-look='minimal']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings { padding: 16px 18px; border-radius: calc(12px * var(--radius-scale, 1)); }
-:root[data-frosted]:not([data-look='minimal']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { background: none; }
+:root[data-frosted]:not([data-look='minimal']) .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; border-radius: 0; background: none; }

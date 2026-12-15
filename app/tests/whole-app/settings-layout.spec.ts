@@ -108,3 +108,34 @@ test('a session from an API key names its sign-in method in words', async ({ bro
 	await expect(p.locator('main')).not.toContainText('accounts.account.');
 	await ctx.close();
 });
+
+// A particle band behind a section heading (#2224, follow-up from #2229): the words get their room above
+// them again, and the line under the heading runs straight to both ends. Frosted Glass has its
+// own sheet, so it draws no band and no round corners on the heading.
+for (const [label, attrs, band] of [
+	['a particle theme', ['data-particles'], true],
+	['frosted Glass', ['data-frosted'], false],
+	['frosted Glass with particles', ['data-frosted', 'data-particles'], false]
+] as const) {
+	test(`the section heading line runs straight with ${label}`, async () => {
+		await page.setViewportSize({ width: 1920, height: 1080 });
+		await page.goto('/settings/api');
+		const header = page.locator('section.ui-settings > header').first();
+		await expect(header).toBeVisible();
+		await page.evaluate((names) => {
+			const root = document.documentElement;
+			for (const n of ['data-particles-off', 'data-particles-idle', 'data-motion']) root.removeAttribute(n);
+			for (const n of names) root.setAttribute(n, '');
+		}, [...attrs]);
+		await expect(header).toHaveCSS('border-bottom-left-radius', '0px');
+		await expect(header).toHaveCSS('border-bottom-right-radius', '0px');
+		if (band) {
+			await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+			await expect(header).toHaveCSS('padding-top', '6px');
+			await expect(header).toHaveCSS('padding-left', '0px');
+		} else {
+			await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+			await expect(header).toHaveCSS('padding-top', '0px');
+		}
+	});
+}
