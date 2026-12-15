@@ -183,10 +183,13 @@ func (a *Web) downloadDetail(w http.ResponseWriter, r *http.Request) {
 	if out.RequestedBy == "" {
 		out.RequestedBy = "HolyArrs"
 	}
-	// A row the Downloader's id came back to starts afresh, so its Log starts at its latest send; the older life stays in History.
-	rows, err := a.Store.ReadEvents().QueryContext(ctx, `SELECT at, kind, summary FROM events WHERE download_id = ?
+	// The Log shows this row's current life only; older lines stay in History. A row the
+	// Downloader's id came back to starts afresh at its latest send, and lines older than the
+	// row belong to another download that had this number (History is a separate database,
+	// so a main database restored without it hands old numbers out again).
+	rows, err := a.Store.ReadEvents().QueryContext(ctx, `SELECT at, kind, summary FROM events WHERE download_id = ? AND at >= ?
 		AND id >= COALESCE((SELECT max(id) FROM events WHERE download_id = ? AND kind = 'download_sent'), 0)
-		ORDER BY at DESC, id DESC LIMIT 200`, id, id)
+		ORDER BY at DESC, id DESC LIMIT 200`, id, database.FormatTime(d.CreatedAt), id)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
