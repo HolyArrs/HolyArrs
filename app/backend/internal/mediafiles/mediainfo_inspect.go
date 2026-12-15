@@ -23,7 +23,7 @@ import (
 const (
 	maxElements = 4096
 	maxDepth    = 12
-	maxTracks   = 128
+	maxTracks   = 256
 	maxString   = 256
 	// maxPrivate is the most bytes of one codec setup (Matroska
 	// CodecPrivate, an MP4 sample entry) read into memory.
@@ -122,6 +122,7 @@ type headers struct {
 	tracks    []Track
 	duration  time.Duration
 	found     bool // the movie header (Segment, moov) was there
+	cut       bool // tracks past a reading limit were left out
 }
 
 // losslessCodecs are the audio codecs that keep every sample.
@@ -264,7 +265,8 @@ func isPicture(t Track) bool {
 }
 
 func buildInfo(h headers, size int64) Info {
-	info := Info{Container: h.container, Duration: h.duration, Tracks: h.tracks}
+	// A track left out may be audio, so the languages read are not all of them.
+	info := Info{Container: h.container, Duration: h.duration, Tracks: h.tracks, AudioUnknown: h.cut}
 	var videoCodecs []string
 	firstVideo := true
 	hasVideo := slices.ContainsFunc(h.tracks, func(t Track) bool { return t.Kind == "video" && !isPicture(t) })

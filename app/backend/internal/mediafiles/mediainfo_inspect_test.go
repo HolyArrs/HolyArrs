@@ -274,9 +274,9 @@ func TestInspectReaderAtRejectsInvalidSize(t *testing.T) {
 func TestInspectReaderAtRejectsTrackAndStringBudgets(t *testing.T) {
 	tracks := make([][]byte, maxTracks+1)
 	for i := range tracks {
-		tracks[i] = mkvTrack(2, "A_AAC", "eng", "", nil)
+		tracks[i] = mp4Track("soun", "mp4a", "", "eng")
 	}
-	tooManyTracks := matroskaFixture("matroska", tracks...)
+	tooManyTracks := append(mp4Box("ftyp", []byte("isom\x00\x00\x00\x00isom")), mp4Movie(tracks...)...)
 	if _, err := InspectReaderAt(bytes.NewReader(tooManyTracks), int64(len(tooManyTracks))); err == nil || !strings.Contains(err.Error(), "track budget") {
 		t.Fatalf("track budget error = %v", err)
 	}
@@ -419,6 +419,8 @@ func ebmlSize(size int) []byte {
 		return []byte{0x80 | byte(size)}
 	case size < 0x3fff:
 		return []byte{0x40 | byte(size>>8), byte(size)}
+	case size < 0xfffffff:
+		return []byte{0x10 | byte(size>>24), byte(size >> 16), byte(size >> 8), byte(size)}
 	default:
 		panic("test EBML payload too large")
 	}

@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"encoding/binary"
+	"errors"
 	"io"
 	"math"
 	"strings"
@@ -146,6 +147,9 @@ func (p *matroskaParser) readSegment(start, end int64, h *headers) error {
 				break
 			}
 			tracks, err := p.readTracks(element.start, element.end, 2)
+			if errors.Is(err, ErrLimit) && len(tracks) > 0 {
+				h.cut, err = true, nil // keep the tracks read so far
+			}
 			if err != nil {
 				return err
 			}
