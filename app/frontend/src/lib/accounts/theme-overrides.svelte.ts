@@ -23,6 +23,13 @@ function keep() {
 	}
 }
 
+/** The changes kept for a theme. An own theme's number can be given to a new theme later (or belong to another account on
+ *  a shared browser), so changes made for a different theme are never shown on it; they are left alone, not deleted. */
+export function overrideFor(key: string, id: string): ThemeFile | undefined {
+	const o = overrides[key];
+	return o && (!key.startsWith('mine:') || o.id === id) ? o : undefined;
+}
+
 export function setOverride(key: string, file: ThemeFile) {
 	overrides[key] = file;
 	keep();

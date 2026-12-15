@@ -38,7 +38,7 @@
 	import { fitChips, arrowKeys } from './actions.ts';
 	import { devLink, devPicture, isProject, shortDate, numDate, readPluginsLook, savePluginsLook, shortCount, isNew, trendingIds, type PluginsLook } from './view.ts';
 	import type { Plugin } from './types.ts';
-	import { ThemeEditor, ThemeSheets, ThemeAddSheet, ThemeMini, BUILT_IN, activeTheme, dropOwnTheme, loadAccountTheme, loadOwnThemes, ownThemes, setThemePick, switchTheme, theme, overrides, clearOverride, type ThemeFile, type EditInfo } from '#lib/accounts/index.ts';
+	import { ThemeEditor, ThemeSheets, ThemeAddSheet, ThemeMini, BUILT_IN, activeTheme, dropOwnTheme, loadAccountTheme, loadOwnThemes, ownThemes, setThemePick, switchTheme, theme, overrides, overrideFor, clearOverride, type ThemeFile, type EditInfo } from '#lib/accounts/index.ts';
 
 
 	const canManage = $derived(session.s.role === 'owner' || session.s.role === 'admin');
@@ -257,8 +257,8 @@
 	}
 	// The person's changes to a theme (theme-overrides), and the file shown for it with them.
 	const ovKey = (it: Item) => (it.kind === 'mine' ? `mine:${it.mine}` : it.kind === 'plugin' ? `plugin:${it.plugin}:${it.id}` : it.id);
-	const customized = (it: Item) => !!overrides[ovKey(it)];
-	const shownFile = (it: Item) => overrides[ovKey(it)] ?? it.file ?? peeks[it.id] ?? BUILT_IN.find((b) => b.id === it.id);
+	const customized = (it: Item) => !!overrideFor(ovKey(it), it.id);
+	const shownFile = (it: Item) => overrideFor(ovKey(it), it.id) ?? it.file ?? peeks[it.id] ?? BUILT_IN.find((b) => b.id === it.id);
 	// A pack not installed yet: its signed file is fetched for a look (GET /theme-packs/{id}/preview), never installed or put in use.
 	let peeks = $state<Record<string, TF>>({});
 	const peeking = new Set<string>();
