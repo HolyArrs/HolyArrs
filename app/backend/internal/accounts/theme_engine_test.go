@@ -51,6 +51,28 @@ func TestCheckThemeEngineBlocks(t *testing.T) {
 	}
 }
 
+// The hat pictures are kept like any other asset, and a copy keeps the pack it takes them from.
+func TestCheckThemeHatAndCopy(t *testing.T) {
+	var raw map[string]any
+	b, _ := json.Marshal(builtIn[0])
+	_ = json.Unmarshal(b, &raw)
+	raw["id"], raw["from"] = "mine", "christmas"
+	raw["decor"] = map[string]any{"hat": "hat.webp", "hatStill": "../hat.webp"}
+	in, _ := json.Marshal(raw)
+	th, _, err := CheckTheme(in)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if th.From != "christmas" || th.Decor["hat"] != "hat.webp" || th.Decor["hatStill"] != nil {
+		t.Fatalf("from %q decor %v", th.From, th.Decor)
+	}
+	raw["from"] = "../x"
+	in, _ = json.Marshal(raw)
+	if th, _, _ = CheckTheme(in); th.From != "" {
+		t.Fatalf("bad from kept: %q", th.From)
+	}
+}
+
 func TestThemeAssetOK(t *testing.T) {
 	for p, ok := range map[string]bool{
 		"dark.webp": true, "fish/clownfish.webp": true, "fonts/vt.woff2": false,

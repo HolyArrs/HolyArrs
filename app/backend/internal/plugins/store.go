@@ -278,7 +278,15 @@ func (s *Store) Remove(id string, mode RemoveMode, stop ...func() error) error {
 		os.Rename(trash, dir)
 		return err
 	}
-	return os.RemoveAll(trash)
+	var pinErr error
+	if m, err := s.pins(); err != nil {
+		pinErr = err
+	} else if m[id] != nil {
+		delete(m, id)
+		pinErr = s.savePins(m)
+	}
+	// The plugin's files go even when its pins could not be forgotten.
+	return errors.Join(pinErr, os.RemoveAll(trash))
 }
 
 // ProgramPath is where an installed plugin's program lives.
@@ -438,6 +446,33 @@ func (s *Store) SetApproval(id string, a *Approval) error {
 		return fmt.Errorf("%w: %s", ErrNotInstalled, id)
 	}
 	p.Approval = a
+	return s.save(st)
+}
+
+// EditMounts sets the recorded mount of every approved folder to what edit
+// returns for it, saving only a change.
+func (s *Store) EditMounts(edit func(id, name string, g FolderGrant) string) error {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	st, err := s.Load()
+	if err != nil {
+		return err
+	}
+	changed := false
+	for id, p := range st.Plugins {
+		if p.Approval == nil {
+			continue
+		}
+		for name, g := range p.Approval.Grants {
+			if mount := edit(id, name, g); mount != g.Mount {
+				g.Mount, changed = mount, true
+				p.Approval.Grants[name] = g
+			}
+		}
+	}
+	if !changed {
+		return nil
+	}
 	return s.save(st)
 }
 

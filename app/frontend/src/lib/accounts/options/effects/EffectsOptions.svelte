@@ -1,12 +1,11 @@
 <script lang="ts">
 	// The theme editor's Effects page: a big live stage with the particle kinds beside it and every control below.
-	import { to } from '#lib/core/paths.ts';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import { mediaUrl } from '../../theme-custom.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import { SCHEMA } from '../../theme-file.ts';
+	import { SCHEMA, fishOf, hasFish } from '../../theme-file.ts';
 	import MiniParticles from '../../MiniParticles.svelte';
-	import { DEFAULT_FISH, loadFishArt, type FishArt } from '../../particles-aquarium.ts';
+	import { loadFishArt, type FishArt } from '../../particles-aquarium.ts';
 	import { budget, COLOURS, draw, isKind, makeSprite, newEnv, setupCode, spawn, step, stepEnv, type Kind, type Particle, type Env } from '../../particles.ts';
 
 	let { draft, ownParts, setParticles, spriteUpload, upErr, amountText, mode = 'dark' }: {
@@ -17,7 +16,8 @@
 	const pt = $derived(draft.custom?.particles);
 	const kind = $derived(ownParts ? '__own' : draft.effects.particles);
 	const on = $derived(kind !== 'none');
-	const KINDS = $derived([...(SCHEMA.effects.particles as readonly string[]), '__own']);
+	// The fish tank is offered only when the theme brings fish pictures.
+	const KINDS = $derived([...(SCHEMA.effects.particles as readonly string[]).filter((p) => p !== 'aquarium' || hasFish(draft)), '__own']);
 	const name = (p: string) => (p === '__own' ? t('accounts.theme.ed.yourOwn') : p === 'none' ? t('accounts.theme.none') : t('accounts.theme.p.' + p));
 	const GLYPH: Record<string, string> = { none: '∅', snow: '❄', aquarium: '🐟', stars: '✦', fireflies: '✺', leaves: '❦', rain: '╱', code: '⌗', orbs: '●', __own: '✎' };
 	const glyph = (p: string) => GLYPH[p] ?? '•';
@@ -67,7 +67,7 @@
 		stepEnv(m.env, m.k, dt, t, CW, CH, Math.random);
 		for (let i = 0; i < m.ps.length; i++) if (!step(m.k, m.ps[i], dt, t, CW, CH, Math.random, m.env.wind)) m.ps[i] = spawn(m.k, CW, CH, Math.random, false, i, 1);
 		const sprite = (c: string) => (m.sprites.has(c) ? m.sprites.get(c)! : (m.sprites.set(c, makeSprite(c)), m.sprites.get(c)!));
-		draw(m.ctx, m.k, m.ps, m.cols, t, CW, CH, true, { layer: 'all', alpha: 1, dt, sprite, env: m.env, a: 1, dpr: 2, fish: m.k === 'aquarium' ? (tileFish ??= loadFishArt(to(DEFAULT_FISH))) : undefined });
+		draw(m.ctx, m.k, m.ps, m.cols, t, CW, CH, true, { layer: 'all', alpha: 1, dt, sprite, env: m.env, a: 1, dpr: 2, fish: m.k === 'aquarium' ? (tileFish ??= loadFishArt(fishOf(draft, mode))) : undefined });
 	}
 	function loop(now: number) {
 		const dt = Math.min(0.05, (now - last) / 1000) * spd;

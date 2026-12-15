@@ -16,7 +16,8 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { to } from '#lib/core/paths.ts';
-	import { pluginPages, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
+	import { pagesNow, refreshPluginPages } from '#lib/ui/plugin-pages.svelte.ts';
 	import '../(frame)/settings-content.css';
 	import { date } from '#lib/core/format.ts';
 	import { PluginInfo, PluginSettings, AddSheet, DevActions, NoLockCard, NoNetLockCard, ApproveAccess, wheelSideways, fitChips, tagRoom, arrowKeys, tint, RefreshButton } from '#lib/plugins/index.ts';
@@ -39,8 +40,8 @@
 
 	const owner = $derived(session.s.role === 'owner');
 	let ov = $state<PluginOverview | null>(null);
-	// Running plugins' own pages: each opens from its card, never from the sidebar (#1453).
-	let pages = $state<PluginPageEntry[]>([]);
+	// Running plugins' own pages: each opens from its card. The sidebar shares the list, so a pinned link follows Stop and Start at once.
+	const pages = $derived(pagesNow.list);
 	const firstPage = (p: Plugin) => pages.find((x) => x.plugin === p.id);
 	const pageHref = (pg: PluginPageEntry) => to(`/add-ons/${encodeURIComponent(pg.plugin)}/${encodeURIComponent(pg.id)}`);
 	let loaded = $state(false);
@@ -120,10 +121,6 @@
 				].filter((x) => x.list.length)
 			: [{ key: 'all', title: '', list: shown }]
 	);
-
-
-	// The Linux-only note is information, not a fault: once closed it stays closed on this device.
-	const LINUX_SEEN = 'holyarrs-plugins-linux-seen', linuxNote = $derived(t('plugins.linuxOnly'));
 	// Every page note (list error, Linux-only, dev mode, refresh error) goes to the bell once per visit; nothing stays on the page.
 	function moreItems(sel: Plugin): MenuItem[] {
 		const s = pluginState(sel), up = hasUpdate(sel) && !sel.needs_app;
@@ -141,11 +138,11 @@
 	}
 	$effect(() => {
 		if (!ov) return;
-		if (ov.list_bad) tellOnce('list', "Couldn't read the plugin list", 'fail', t('plugins.listBad'));
-		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, n === linuxNote ? 'Plugins run only on Linux' : 'Plugins', 'info', n);
+		if (ov.list_bad) tellOnce('list', t('plugins.listBadTitle'), 'fail', t('plugins.listBad'));
+		for (const n of notices(ov)) if (n !== t('plugins.listBad')) tellOnce(n, t('plugins.tabPlugins'), 'info', n);
 		if (ov.dev_mode) tellOnce('dev', t('plugins.devTitle'), 'info', t('plugins.devBanner', { dir: ov.dev_dir ?? '' }));
 	});
-	$effect(() => { if (ov && error) tellOnce('err', "Couldn't refresh plugins", 'fail', error); });
+	$effect(() => { if (ov && error) tellOnce('err', t('plugins.loadFailed'), 'fail', error); });
 	const canInstall = $derived(!!ov && ov.key_set && ov.can_run);
 	const sel = $derived(all.find((p) => p.id === openId) ?? null);
 	// List look V7 groups the rows under their category.
@@ -159,7 +156,7 @@
 	let linked = false;
 	async function load() {
 		try {
-			[ov, pages] = await Promise.all([api.get<PluginOverview>('/plugins'), pluginPages()]);
+			[ov] = await Promise.all([api.get<PluginOverview>('/plugins'), refreshPluginPages()]);
 			error = '';
 			// A link to /add-ons#<id> opens that plugin's dialog once.
 			if (!linked) {
@@ -226,6 +223,8 @@
 		document.querySelector<HTMLElement>(`[data-testid="plugin-row"][data-id="${CSS.escape(id)}"] .open`)?.focus();
 	}
 
+	// A plugin that just started adds its pages a moment later.
+	const pagesSoon = () => setTimeout(() => void refreshPluginPages(), 3000);
 	async function act(p: Plugin, run: () => Promise<unknown>, done: string, fail: string) {
 		if (busy) return;
 		busy = p.id;
@@ -239,6 +238,7 @@
 			await load();
 			busy = '';
 			removing = null;
+			pagesSoon();
 		}
 		// After a removal from the panel, focus goes back to the tile (or the list).
 		if (!panelOpen) {
@@ -272,6 +272,7 @@
 		} finally {
 			clearInterval(poll);
 			await load();
+			pagesSoon();
 			busy = installing = '';
 		}
 		if (ok) {
@@ -467,7 +468,7 @@
 	<div class="settings-content" bind:clientWidth={pageWidth}>
 		{#if noLockCard}<NoLockCard {ov} reload={load} />{/if}
 		{#if noNetCard}<NoNetLockCard {ov} reload={load} />{/if}
-			<div class="ptools" class:phone role="toolbar" aria-label={t('plugins.toolsLabel')}>
+			<div class="ptools" class:phone class:five={updates.length > 0} role="toolbar" aria-label={t('plugins.toolsLabel')}>
 				<span class="pfind"><DlFind bind:term={pluginScope.term} shown={shown.length} total={all.length} searchKey="" placeholder={t('plugins.search')} testid="plugins-find" /></span>
 				{#if vw < 768}{@render addBtn()}{/if}
 				{#if vw < 768}{@render pageTools()}{/if}
@@ -549,15 +550,17 @@
 	/* The toolbar row: the same search well and glass capsule as the Library's toolbar. */
 	.ptools { position: relative; z-index: 2; grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; }
 	.ptools :global(.dlfind) { flex: 1 1 260px; min-width: 0; }
-	/* Phones put the search on its own line with the tools under it, as the Import toolbar does: four tools beside it left the words no room. */
 	/* On a phone the search and its buttons share one row. */
 	.ptools.phone { gap: 6px; }
 	.ptools.phone :global(.dlfind) { flex: 1 1 0; min-width: 0; }
+	/* The buttons leave no room for typed words, and the fifth one (Update) none for the hint: the search then takes the whole line and the buttons move under it. */
+	.ptools.phone.five, .ptools.phone:has(:global(.dlfind.has)) { flex-wrap: wrap; }
+	.ptools.phone.five :global(.dlfind), .ptools.phone :global(.dlfind.has) { flex-basis: 100%; }
 	.ptools.phone .cap { height: 52px; padding: 3px; }
 	.ptools.phone .cap :global(.ui-ibtn), .ptools.phone .cap :global(.trigger) { width: 38px; }
 	.ptools.phone :global(.kb), .ptools.phone :global(.note) { display: none; }
-	/* While typing, the tools step aside so the words have the whole row. */
-	.ptools.phone:has(:global(.dlfind:focus-within)) .cap { display: none; }
+	/* While typing, the tools step aside so the words have the whole row. Where they already sit under the search they stay: bringing them back on blur would move the page under the finger. */
+	.ptools.phone:not(.five):has(:global(.dlfind:focus-within:not(.has))) .cap { display: none; }
 	/* From 768px the app's top search box searches plugins, so the page's own box steps out. */
 	.pfind { display: contents; }
 	@media (min-width: 768px) { .ptools { display: none; } }

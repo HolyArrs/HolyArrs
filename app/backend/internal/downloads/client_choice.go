@@ -61,6 +61,7 @@ type settings struct {
 	removeFailed         bool
 	failDangerous        bool
 	replaceVanished      bool
+	earlyEpisodes        bool
 	// removeStalled off leaves stalled and dead torrents in the Downloader to seed.
 	removeStalled bool
 	// deadRule marks a failure from the dead or crawling torrent rule (set by failDead).
@@ -373,6 +374,8 @@ func (m *Manager) settings(ctx context.Context) settings {
 				st.replaceVanished = v != "false"
 			case SettingRemoveStalled:
 				st.removeStalled = v != "false"
+			case SettingEarlyEpisodes:
+				st.earlyEpisodes = v == "true"
 			case SettingDeadMetadata:
 				if nerr == nil && n > 0 {
 					st.deadMetadata = time.Duration(n * float64(time.Minute))

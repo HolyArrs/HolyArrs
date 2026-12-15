@@ -126,6 +126,9 @@ func TestKeptKeysBounded(t *testing.T) {
 	for i := range metadata.KeptPerPrefix + 5 {
 		metadata.KeepOnDisk(ctx, st, "extras|movie:"+lbItoa(int64(i+1)), metadata.TitleExtras{Scores: []metadata.OutsideScore{}})
 	}
+	if err := (metadata.LookupCache{Store: st}).TrimKind(ctx, "extras", metadata.KeptPerPrefix); err != nil {
+		t.Fatal(err)
+	}
 	var n int
 	if err := st.Read().QueryRow("SELECT count(*) FROM lookup_cache WHERE key LIKE 'extras|%'").Scan(&n); err != nil || n != metadata.KeptPerPrefix {
 		t.Fatalf("kept %d %v", n, err)

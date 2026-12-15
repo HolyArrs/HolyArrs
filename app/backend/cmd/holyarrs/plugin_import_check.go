@@ -61,6 +61,15 @@ func wireImportCheck(im *importer.Importer, b *hooks.Broker, engine func() *plug
 		}
 		return checkAll(ctx, b, holders, func(id string) hooks.ImportCheckJob { return importCheckJob(ask, engine(), id) }, trouble)
 	}
+	// A plugin looks only when one checks imports now, or one whose owner
+	// chose to hold downloads it cannot check is set up (checkAll).
+	im.CheckOn = func() bool {
+		if len(b.Providers(hooks.ImportCheck)) > 0 {
+			return true
+		}
+		e := engine()
+		return e != nil && len(e.ImportCheckHolders()) > 0
+	}
 	return trouble
 }
 

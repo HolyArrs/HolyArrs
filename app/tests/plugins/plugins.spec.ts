@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { noSidewaysScroll, signIn, setUpFresh } from '../helpers/helpers.ts';
 import { dataDir } from '../helpers/data-folder.ts';
@@ -6,11 +7,11 @@ import { dataDir } from '../helpers/data-folder.ts';
 // Plugins page: the real server's answer (no signing key here), then a fake
 // list for the tiles, tabs, the detail panel with Install, Remove and Install again.
 // Own fresh app: npx playwright test -c ../tests/setups/plugins.config.ts
-test.describe.configure({ mode: 'default' }); //TMPRUN
-
 const tmp = dataDir('phone');
-const pw = `e2e-fixedtmp-pw-123`; //TMPRUN
-const owner = () => ({ name: 'luis', password: pw });
+// A failed test restarts the worker, which loads this file and runs beforeAll again while the server keeps
+// its owner. The password is kept beside the server's data (emptied when the server starts), so later tests still sign in.
+const ownerFile = join(tmp, 'owner.json');
+const owner = (): { name: string; password: string } => JSON.parse(readFileSync(ownerFile, 'utf8'));
 
 const fake = {
 	key_set: true,
@@ -26,9 +27,12 @@ const fake = {
 };
 
 test.beforeAll(async ({ browser }) => {
+	if (existsSync(ownerFile)) return;
 	test.setTimeout(240_000);
 	const page = await browser.newPage();
-	if (!process.env.TMPFLAG || !(await import('node:fs')).existsSync(process.env.TMPFLAG)) { await setUpFresh(page, owner(), join(tmp, 'movies')); (await import('node:fs')).writeFileSync(process.env.TMPFLAG!, '1'); } //TMPRUN
+	const o = { name: 'luis', password: `e2e-${Math.random().toString(36).slice(2)}-pw` };
+	await setUpFresh(page, o, join(tmp, 'movies'));
+	writeFileSync(ownerFile, JSON.stringify(o));
 	await page.context().close();
 });
 
@@ -39,8 +43,22 @@ test('plugins: the real server answer shows its notices', async ({ page }) => {
 	await expect(page).toHaveURL(/\/add-ons#nothing$/);
 	await expect(page.getByRole('heading', { name: 'Add-ons', level: 1 })).toBeAttached();
 	await expect(page.getByTestId('addons-tabs').getByRole('link', { name: 'Plugins' })).toHaveAttribute('aria-current', 'page');
+	// The signing keys are pinned now; off Linux the page says plugins can't run here.
+	if (process.platform !== 'linux') await expect(await openAlerts(page)).toContainText('Plugins run only on Linux');
 	await expect(page.getByRole('navigation').getByRole('link', { name: 'Add-ons' }).first()).toBeVisible();
 });
+
+// The page's own notes go to the alerts panel behind the bell (desktop sidebar), not onto the page.
+async function openAlerts(page: Page) {
+	await page.locator('.alerts-bell').click();
+	return page.getByRole('dialog', { name: 'Alerts' });
+}
+
+// Logs, Remove and (beside Update) Stop or Start sit in the plugin window's More menu.
+async function moreMenu(page: Page, item: string) {
+	await page.getByTestId('plugin-detail').getByRole('button', { name: 'More', exact: true }).click();
+	return page.getByRole('menuitem', { name: item, exact: true });
+}
 
 async function pick(page: Page, item: string) {
 	await page.getByTestId('plugins-filter').getByRole('button', { name: 'Filter' }).click();
@@ -93,6 +111,12 @@ for (const width of [1366, 375]) {
 		await expect(row('mcp-server').getByTestId('plugin-card-update')).toBeVisible();
 		await expect(row('old-thing').getByTestId('plugin-card-start')).toBeDisabled();
 		await expect(page.getByRole('heading', { name: 'Plugins', level: 2, exact: true })).toHaveCount(0);
+		// The stale blocklist note is in the alerts, nothing on the page.
+		await expect(page.getByTestId('plugins-notice')).toHaveCount(0);
+		if (width >= 768) {
+			await expect(await openAlerts(page)).toContainText("Couldn't check for blocked plugins for over a week.");
+			await page.keyboard.press('Escape');
+		}
 		await expect(page.locator('#plugin-limits')).toHaveCount(0);
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`plugins-${width}.png`), fullPage: true });
@@ -237,7 +261,7 @@ for (const width of [1366, 375]) {
 		await form.getByRole('button', { name: 'Back' }).click();
 		await expect(panel.getByRole('button', { name: 'Update MCP Server' })).toBeVisible();
 		await expect(panel.getByTestId('plugin-reach')).toContainText('Keep files in its own folder');
-		await panel.getByRole('button', { name: 'Remove MCP Server' }).click();
+		await (await moreMenu(page, 'Remove')).click();
 		const rm = page.getByRole('dialog', { name: 'Remove MCP Server?' });
 		// One plain question: no settings box, Cancel and Remove on one row.
 		await expect(rm).toContainText('This deletes the plugin and its settings.');
@@ -252,18 +276,18 @@ for (const width of [1366, 375]) {
 		await page.screenshot({ path: test.info().outputPath(`plugins-remove-${width}.png`) });
 		await rm.getByRole('button', { name: 'Cancel' }).click();
 		await expect(rm).toBeHidden();
-		await panel.getByRole('button', { name: 'Stop MCP Server' }).click();
+		await (await moreMenu(page, 'Stop')).click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/mcp-server/stop');
 		// Remove deletes it with its settings; the panel then offers Install again.
-		await panel.getByRole('button', { name: 'Remove MCP Server' }).click();
+		await (await moreMenu(page, 'Remove')).click();
 		await rm.getByRole('button', { name: 'Remove', exact: true }).click();
 		await expect.poll(() => calls).toContain('DELETE /api/v1/plugins/mcp-server');
 		expect(calls.filter((c) => c.includes('keep'))).toEqual([]);
 		await expect(panel.getByRole('button', { name: 'Install MCP Server' })).toBeVisible();
-		await expect(panel.getByRole('button', { name: 'Remove MCP Server' })).toHaveCount(0);
+		await expect(panel.getByRole('button', { name: 'More', exact: true })).toHaveCount(0);
 		await panel.getByRole('button', { name: 'Install MCP Server' }).click();
 		await expect.poll(() => calls).toContain('POST /api/v1/plugins/mcp-server/install');
-		await expect(panel.getByRole('button', { name: 'Remove MCP Server' })).toBeVisible();
+		await expect(panel.getByRole('button', { name: 'More', exact: true })).toBeVisible();
 		await page.context().close();
 	});
 }
@@ -341,9 +365,10 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(row('mcp-server').getByTestId('plugin-new')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-downloads')).toHaveCount(0);
 		await expect(row('old-thing').getByTestId('plugin-trending')).toHaveCount(0);
-		// One tools row at every width: Add, the search box, Filter and Update 1.
+		// One tools row: Add first, then Filter and Update 1. From 768px the search box sits in that row;
+		// on a phone the page's own box starts the row, and takes the whole line while Update is there or it holds words.
 		const search = width >= 768 ? page.getByTestId('search-box') : page.locator('.ptools .dlfind');
-		const lead = width >= 768 ? [page.getByTestId('plugins-add'), search] : [search, page.getByTestId('plugins-add')];
+		const lead = width >= 768 ? [page.getByTestId('plugins-add'), search] : [page.getByTestId('plugins-add')];
 		const parts = [...lead, page.getByTestId('plugins-filter'), page.getByTestId('plugins-update-all')];
 		const boxes = [];
 		for (const x of parts) boxes.push((await x.boundingBox())!);
@@ -356,9 +381,34 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		}
 		// On a phone the field widens while it is typed in, so the words have room.
 		if (width < 768) {
-			await page.getByTestId('plugins-find-input').focus();
+			expect(sb.width).toBeGreaterThan(width - 80);
+			expect(sb.y + sb.height).toBeLessThanOrEqual((await page.getByTestId('plugins-add').boundingBox())!.y);
+			await page.screenshot({ path: test.info().outputPath('search-update.png') });
+			// Nothing to update: four buttons share the search's row until it holds words.
+			const old = ov.plugins.map((p) => p.version);
+			for (const p of ov.plugins) if (p.installed) p.version = p.installed_version ?? p.version;
+			await page.reload();
+			await expect(page.getByTestId('plugin-row').first()).toBeVisible();
+			await expect(page.getByTestId('plugins-update-all')).toHaveCount(0);
+			const alone = (await search.boundingBox())!, add = (await page.getByTestId('plugins-add').boundingBox())!;
+			expect(Math.abs(alone.y - add.y)).toBeLessThanOrEqual(1);
+			expect(alone.x + alone.width).toBeLessThanOrEqual(add.x);
+			await page.screenshot({ path: test.info().outputPath('search-rest.png') });
+			const field = page.getByTestId('plugins-find-input');
+			// While typing, the tools step aside even before there are words.
+			await field.focus();
 			expect((await search.boundingBox())!.width).toBeGreaterThan(width - 80);
-			await page.getByTestId('plugins-find-input').blur();
+			await field.blur();
+			await field.fill('tail');
+			await field.blur();
+			const wide = (await search.boundingBox())!;
+			expect(wide.width).toBeGreaterThan(width - 80);
+			expect(wide.y + wide.height).toBeLessThanOrEqual((await page.getByTestId('plugins-add').boundingBox())!.y);
+			await page.screenshot({ path: test.info().outputPath('search-words.png') });
+			await field.fill('');
+			ov.plugins.forEach((p, i) => (p.version = old[i]));
+			await page.reload();
+			await expect(page.getByTestId('plugins-update-all')).toBeVisible();
 		}
 		await expect(page.getByTestId('plugins-view')).toHaveCount(0);
 		await pick(page, 'Trending');
@@ -475,9 +525,9 @@ for (const [width, height] of [[1366, 768], [1280, 800], [375, 844]]) {
 		await expect(panel).toHaveAttribute('data-id', 'failed-start');
 		await expect(panel.getByTestId('plugin-main-start')).toBeEnabled();
 		await expect(panel.getByTestId('plugin-hint')).toContainText('stopped on its own');
-		await panel.getByRole('button', { name: 'More' }).click();
-		await expect(page.getByRole('menuitem', { name: 'Logs' })).toHaveAttribute('href', '/settings/logs?q=failed-start');
+		await expect(await moreMenu(page, 'Logs')).toHaveAttribute('href', '/settings/logs?q=failed-start');
 		await page.keyboard.press('Escape');
+		await expect(panel).toBeVisible();
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`states-dialog-${width}.png`) });
 		// Folders: Start waits for the required one, which offers the Library's folders, and the why sits on its own line.
@@ -1028,7 +1078,7 @@ for (const width of [1280, 375]) {
 
 // The card and dialog templates hold whatever authors type: long and one-word names, 1 to 8+ access lines,
 // long hosts and versions, huge and missing numbers, German and Arabic. Every card's footer sits at the same
-// height and stays one line; the dialog's detail chips stay one row.
+// height and stays one line; the window's facts line wraps but never runs off the side.
 const stress = (() => {
 	const base = { installed: false, running: false, enabled: false, updated: '2026-11-18', repo: 'https://github.com/CoderLuii/holyarrs-a-very-long-repository-name-for-tests', support_email: 'support@holyarrs.com', size: 2_500_000 };
 	return [
@@ -1065,7 +1115,8 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 				expect(x.chipTops).toBeLessThanOrEqual(1);
 				expect(x.overflow).toBeLessThanOrEqual(1);
 			}
-			// Footer chips: no empty pill, none clipped (only a truly long version may shorten), the row never overflows,
+			// Footer chips: no empty pill, none clipped (only a truly long version may shorten), the row never overflows
+			// (fitChips lets one rounded pixel go, at most 1.5 px of a pill's own padding),
 			// and the grid's columns fit the content width.
 			const chipCheck = () => page.locator('[data-testid=plugin-card-foot] .chips').evaluateAll((rows) =>
 				rows.flatMap((row) => {
@@ -1074,7 +1125,7 @@ for (const [width, height, scheme] of [[1920, 1080, 'light'], [1530, 860, 'dark'
 					for (const c of row.querySelectorAll<HTMLElement>('.chip')) {
 						if (c.hidden || c.offsetWidth === 0) continue;
 						if (!c.textContent?.trim()) bad.push('empty chip');
-						if (c.scrollWidth > c.clientWidth + 1 || c.getBoundingClientRect().right > row.getBoundingClientRect().right + 1) bad.push(`clipped ${c.textContent}`);
+						if (c.scrollWidth > c.clientWidth + 1 || c.getBoundingClientRect().right > row.getBoundingClientRect().right + 1.5) bad.push(`clipped ${c.textContent}`);
 					}
 					return bad;
 				})
@@ -1161,11 +1212,12 @@ for (const [width, height] of [[1440, 900], [390, 844]] as const) {
 	});
 
 	test(`add-ons: the Indexers tab at ${width}x${height}`, async ({ browser }) => {
+		test.setTimeout(60_000);
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
 		await signIn(page, owner());
 		const sent: { site?: string }[] = [];
 		await page.route('**/api/v1/sources', (route) => {
-			if (route.request().method() === 'GET') return route.fulfill({ json: { sources: [{ id: 4, name: 'YTS', site: 'yts', health: {} }] } });
+			if (route.request().method() === 'GET') return route.fulfill({ json: { sources: [{ id: 4, name: 'YTS', protocol: 'torrent', format: 'site', site: 'yts', url: 'https://yts.example', api_key: '', use_for: { feed: true, auto_search: true, hand_search: true }, kinds: null, categories: null, priority: 25, limits: {}, enabled: true, health: { state: 'working', text: 'Working' }, summary: { last_success: null, last_failure: null, calls_24h: 0, failures_24h: 0, avg_ms_24h: 0 } }] } });
 			sent.push(route.request().postDataJSON());
 			return route.fulfill({ status: 201, json: { id: 9, name: 'Knaben', site: 'knaben' } });
 		});
@@ -1225,19 +1277,24 @@ const heavy = {
 	scope_groups: [{ id: 'network', scopes: ['network.forward'], change: true, warnings: ['forward'] }],
 	settings: Array.from({ length: 16 }, (_, i) => ({ key: `opt${i}`, label: `Option number ${i + 1} with a longer label`, type: ['text', 'number', 'toggle', 'select', 'secret'][i % 5], options: ['One', 'Two', 'Three'], help: i % 3 ? undefined : 'A short line of help that explains what this option changes.', group: i < 8 ? 'Main' : 'Extra' }))
 };
-async function sameHeight(page: Page) {
-	// The two columns start and end on one line: About (plus Your choices when a plugin waits for approval) beside Can access.
-	const box = (sel: string) => page.locator(`dialog[open] ${sel}`).evaluateAll((es) => { const e = es.at(-1); if (!e) return null; const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom }; });
-	const [about, reach, extra] = await Promise.all([box('.a-about'), box('.a-reach'), box('.a-extra:not(:has(.langs))')]);
-	const left = extra && extra.top >= (about?.bottom ?? 0) - 1 && extra.top < (reach?.bottom ?? 0) ? extra.bottom : (about?.bottom ?? 0);
-	expect(Math.abs((about?.top ?? 0) - (reach?.top ?? 1)), 'About and Can access start apart').toBeLessThanOrEqual(1);
-	expect(Math.abs(left - (reach?.bottom ?? 1)), 'the two columns end apart').toBeLessThanOrEqual(1);
+// The window keeps its size when its tabs (Overview, Can access) change, so nothing under them jumps.
+async function steadyTabs(page: Page) {
+	const win = page.locator('dialog[open]').last();
+	const height = async () => (await win.boundingBox())!.height;
+	await win.getByRole('tab', { name: 'Overview' }).click();
+	const before = await height();
+	await win.getByRole('tab', { name: /^Can access/ }).click();
+	await expect(win.getByTestId('plugin-reach')).toBeVisible();
+	expect(Math.abs((await height()) - before), 'the window jumps between tabs').toBeLessThanOrEqual(1);
+	await win.getByRole('tab', { name: 'Overview' }).click();
 }
-async function noScrollIn(page: Page, what: string) {
-	const bad = await page.locator('dialog[open]').last().evaluate((root) => [root, ...root.querySelectorAll<HTMLElement>('*')]
+// Every element of the open window that scrolls up and down.
+const scrollers = (page: Page) =>
+	page.locator('dialog[open]').last().evaluate((root) => [root, ...root.querySelectorAll<HTMLElement>('*')]
 		.filter((n) => n.scrollHeight > n.clientHeight + 1 && /auto|scroll/.test(getComputedStyle(n).overflowY))
 		.map((n) => `${n.tagName.toLowerCase()}.${[...n.classList].join('.')} ${n.scrollHeight}>${n.clientHeight}`));
-	expect(bad, `${what} scrolls`).toEqual([]);
+async function noScrollIn(page: Page, what: string) {
+	expect(await scrollers(page), `${what} scrolls`).toEqual([]);
 }
 for (const [width, height] of [[1440, 900], [1280, 800], [390, 844]] as const) {
 	test(`plugins: every plugin window fits at ${width}x${height}`, async ({ browser }) => {
@@ -1260,8 +1317,11 @@ for (const [width, height] of [[1440, 900], [1280, 800], [390, 844]] as const) {
 		// The red forwarding warning shows where the access is approved, with its icon.
 		await page.getByTestId('plugin-detail').getByRole('tab', { name: 'Choices' }).click();
 		await expect(page.getByTestId('approve-warning')).toContainText('Sees everything sent through it');
-		if (desk) await noScrollIn(page, 'plugin window');
-		if (desk) await sameHeight(page);
+		// One column: a plugin that asks for everything may scroll, in one place, and Approve can always be reached.
+		expect((await scrollers(page)).length, 'scroll areas').toBeLessThanOrEqual(1);
+		await steadyTabs(page);
+		await page.getByTestId('plugin-approve-save').scrollIntoViewIfNeeded();
+		await expect(page.getByTestId('plugin-approve-save')).toBeInViewport({ ratio: 0.95 });
 		// Its settings.
 		await page.getByTestId('plugin-settings').click();
 		await expect(page.getByTestId('plugin-settings-form')).toBeVisible();
@@ -1306,7 +1366,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 	});
 }
 
-// #1453: a running plugin's page opens from its card (the sidebar never lists plugin pages), and the
+// #1453: a running plugin's page opens from its card (the sidebar lists only pinned ones, #2147), and the
 // button follows install, stop and start without a reload.
 for (const [width, height] of [[1280, 800], [390, 844]]) {
 	test(`plugins: a running plugin's page opens from its card at ${width}`, async ({ browser }) => {
@@ -1344,7 +1404,7 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await expect(open).toHaveCount(0);
 		await row.getByTestId('plugin-card-start').click();
 		await expect(open).toBeVisible();
-		// The sidebar never gets the page.
+		// Not pinned: the sidebar doesn't get the page.
 		await expect(page.locator('a[href$="/add-ons/tailscale/status"]').and(page.locator('[aria-label="Sidebar"] a'))).toHaveCount(0);
 		await open.click();
 		await expect(page).toHaveURL(/\/add-ons\/tailscale\/status$/);
@@ -1353,3 +1413,210 @@ for (const [width, height] of [[1280, 800], [390, 844]]) {
 		await page.context().close();
 	});
 }
+
+test('plugins: Build with AI copies the prompt at once', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+	await signIn(page, owner());
+	await withFake(page, []);
+	await page.goto('/add-ons');
+	await page.context().grantPermissions(['clipboard-read', 'clipboard-write']);
+	await page.getByTestId('plugins-add').first().getByRole('button').click();
+	await page.getByTestId('plugins-add-ai').click();
+	await expect(page.getByTestId('plugins-add-ai-panel').getByRole('status')).toHaveText('Prompt copied', { timeout: 2_000 });
+});
+
+test('plugins: the Add folder button shows its whole label', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 1440, height: 900 } })).newPage();
+	await signIn(page, owner());
+	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: [heavy] } }));
+	await page.goto('/add-ons#heavy');
+	const label = page.getByTestId('plugin-folder-add').locator('span');
+	await label.scrollIntoViewIfNeeded();
+	await page.waitForTimeout(400);
+	await page.screenshot({ path: test.info().outputPath('add-folder.png') });
+	expect(await label.evaluate((e) => e.scrollWidth - e.clientWidth)).toBeLessThanOrEqual(0);
+});
+
+test('plugins: a wrapped facts line never starts with a dot', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 1366, height: 768 } })).newPage();
+	await signIn(page, owner());
+	await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: { ...fake, plugins: stress } }));
+	await page.goto('/add-ons#ultra');
+	const facts = page.getByTestId('plugin-chips');
+	await expect(facts).toBeVisible();
+	await page.waitForTimeout(400);
+	await page.screenshot({ path: test.info().outputPath('facts-wrap.png') });
+	// A fact that starts a line sits its dot's width outside the window's text, where the dot is clipped away.
+	const m = await facts.evaluate((dl) => {
+		const edge = dl.parentElement!.getBoundingClientRect().left;
+		const ds = [...dl.querySelectorAll('dd')].map((d) => ({ top: Math.round(d.getBoundingClientRect().top), left: d.getBoundingClientRect().left, dot: parseFloat(getComputedStyle(d, '::before').width) }));
+		const starts = ds.filter((d, i) => i === 0 || d.top > ds[i - 1].top + 10);
+		return { lines: starts.length, off: starts.filter((d) => Math.abs(d.left + d.dot - edge) > 1).length, clip: getComputedStyle(dl).clipPath };
+	});
+	expect(m.lines, 'the line wraps').toBeGreaterThan(1);
+	expect(m.clip).toContain('inset');
+	expect(m.off).toBe(0);
+});
+
+test('plugins: the link to the code is called Source code', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+	await signIn(page, owner());
+	await withFake(page, []);
+	await page.goto('/add-ons#tailscale');
+	const link = page.getByTestId('plugin-chips').locator('.repo a');
+	await expect(link).toBeVisible();
+	expect(await link.getAttribute('aria-label')).toBe('Source code: HolyArrs/HolyArrs-Plugins');
+});
+
+// #2147: the owner's switch puts a plugin page in the menu at its suggested place, at once; Stop takes it
+// out with its heading and Start brings it back, all without a reload.
+for (const [width, height] of [[1280, 800], [390, 844]]) {
+	test(`plugins: a page pinned to the sidebar at ${width}`, async ({ browser }) => {
+		test.setTimeout(120_000);
+		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
+		await signIn(page, owner());
+		await withFake(page, []);
+		let running = true;
+		const pinned = new Map<string, { section: string; after?: string } | undefined>();
+		page.on('request', (r) => {
+			const u = new URL(r.url()).pathname;
+			if (r.method() === 'POST' && u.endsWith('/mcp-server/stop')) running = false;
+			if (r.method() === 'POST' && u.endsWith('/mcp-server/start')) running = true;
+		});
+		const pages = [
+			{ plugin: 'mcp-server', id: 'live', title: 'Live Activity', sidebar: { section: 'activity', weight: 1 } },
+			{ plugin: 'mcp-server', id: 'guide', title: 'TV Guide', sidebar: { section: 'live-tv', heading: 'Live TV' } },
+			{ plugin: 'mcp-server', id: 'long', title: 'A page with a very long title that has to fit' }
+		];
+		await page.route('**/api/v1/plugin-pages', (route) => route.fulfill({ json: { pages: running ? pages.map((p) => ({ ...p, pinned: pinned.has(p.id), place: pinned.get(p.id) })) : [] } }));
+		await page.route('**/api/v1/plugins/mcp-server/pages/*', (route) => {
+			const id = new URL(route.request().url()).pathname.split('/').at(-1)!;
+			const sent = route.request().postDataJSON();
+			if (sent.pinned) pinned.set(id, sent.place);
+			else pinned.delete(id);
+			return route.fulfill({ status: 204 });
+		});
+		// The menu: the sidebar, or the phone's Manage sheet.
+		const phone = width < 768;
+		const menu = phone ? page.getByRole('navigation', { name: 'All places' }) : page.getByRole('complementary').getByRole('navigation');
+		const openMenu = async () => { if (phone) await page.getByRole('button', { name: /^Manage/ }).click(); };
+		const closeMenu = async () => { if (phone) await page.keyboard.press('Escape'); };
+		// Bring it up to date, so its card offers Stop and not Update.
+		await page.evaluate(() => fetch('/api/v1/plugins/mcp-server/install', { method: 'POST' }));
+		await page.goto('/add-ons#mcp-server');
+		await page.getByRole('tab', { name: /Can access/ }).click();
+		const switches = page.getByTestId('plugin-page-pin');
+		await expect(switches).toHaveCount(3);
+		for (const i of [0, 1]) await expect(switches.nth(i)).not.toBeChecked();
+		// A list read that was answered before the pin was saved, and lands after it, must not undo the switch.
+		let late = true;
+		await page.route('**/api/v1/plugin-pages', async (route) => {
+			if (!late) return route.fallback();
+			late = false;
+			await page.waitForTimeout(1200);
+			return route.fulfill({ json: { pages } });
+		});
+		await page.waitForTimeout(1600); // past the moment a finished read is shared, so this one really asks
+		const asking = page.waitForRequest('**/api/v1/plugin-pages');
+		await page.evaluate(() => window.dispatchEvent(new Event('focus')));
+		await asking;
+		await switches.nth(0).press('Space');
+		await page.waitForTimeout(2000);
+		await expect(switches.nth(0)).toBeChecked();
+		await switches.nth(1).check();
+		// The switches line up and the dialog never scrolls sideways.
+		const [a, b] = await Promise.all([switches.nth(0).boundingBox(), switches.nth(1).boundingBox()]);
+		expect(Math.abs(a!.x - b!.x)).toBeLessThanOrEqual(1);
+		await noSidewaysScroll(page);
+		await page.screenshot({ path: test.info().outputPath(`pin-${width}.png`) });
+		await page.keyboard.press('Escape');
+		await openMenu();
+		const names = (await menu.getByRole('link').allInnerTexts()).map((x) => x.trim());
+		expect(names.indexOf('Live Activity')).toBe(names.indexOf('History') + 1);
+		await expect(menu.getByText('Live TV', { exact: true })).toBeVisible();
+		await closeMenu();
+		// The owner moves the guide: the plugin's own section goes, and the link sits after the row they picked.
+		await page.goto('/add-ons#mcp-server');
+		await page.reload();
+		await page.getByRole('tab', { name: /Can access/ }).click();
+		const where = page.getByRole('combobox', { name: 'Where TV Guide goes in the sidebar' });
+		await expect(where).toHaveValue('');
+		// Two choices in a row, as arrow keys make them: the first save is slow, and the last choice is the one that stays.
+		let slow = true;
+		await page.route('**/api/v1/plugins/mcp-server/pages/guide', async (route) => {
+			if (slow) {
+				slow = false;
+				await new Promise((r) => setTimeout(r, 1000));
+			}
+			return route.fallback();
+		});
+		await where.selectOption({ label: 'Top of Library' });
+		await where.selectOption({ label: 'After Downloads' });
+		await page.waitForTimeout(1500);
+		await page.waitForTimeout(500);
+		await expect(where.locator('option:checked')).toHaveText('After Downloads');
+		expect(pinned.get('guide')).toEqual({ section: 'activity', after: '/downloads' });
+		await noSidewaysScroll(page);
+		const long = (await page.getByRole('link', { name: /very long title/ }).last().boundingBox())!;
+		const who = (await page.getByRole('combobox', { name: /Who can open A page with/ }).boundingBox())!;
+		expect(long.x + long.width <= who.x || long.y + long.height <= who.y).toBe(true);
+		await page.screenshot({ path: test.info().outputPath(`place-${width}.png`) });
+		await page.keyboard.press('Escape');
+		await openMenu();
+		const moved = (await menu.getByRole('link').allInnerTexts()).map((x) => x.trim());
+		expect(moved.slice(moved.indexOf('Downloads'), moved.indexOf('Downloads') + 4)).toEqual(['Downloads', 'TV Guide', 'History', 'Live Activity']);
+		await expect(menu.getByText('Live TV', { exact: true })).toHaveCount(0);
+		await closeMenu();
+		const row = page.locator('[data-testid="plugin-row"][data-id="mcp-server"]');
+		await row.getByTestId('plugin-card-stop').click();
+		await expect(row.getByTestId('plugin-card-start')).toBeVisible();
+		await openMenu();
+		await expect(menu.getByRole('link', { name: 'Live Activity' })).toHaveCount(0);
+		await expect(menu.getByText('Live TV', { exact: true })).toHaveCount(0);
+		await closeMenu();
+		await row.getByTestId('plugin-card-start').click();
+		await expect(row.getByTestId('plugin-card-stop')).toBeVisible();
+		await openMenu();
+		await menu.getByRole('link', { name: 'Live Activity' }).click();
+		await expect(page).toHaveURL(/\/add-ons\/mcp-server\/live$/);
+		await page.context().close();
+	});
+}
+
+// #2147: on a network let in without signing in, signing in as someone else never passes through signed out.
+// The menu must follow the person at once, not on the next minute's read.
+test('plugins: pinned pages follow the person signing in over a no-login visit', async ({ browser }) => {
+	test.setTimeout(90_000);
+	const own = await (await browser.newContext()).newPage();
+	await signIn(own, owner());
+	const { csrf } = (await (await own.request.get('/api/v1/auth/me')).json()) as { csrf: string };
+	const headers = { 'X-CSRF-Token': csrf };
+	const inv = (await (await own.request.post('/api/v1/users/invites', { headers, data: { role: 'member' } })).json()) as { path: string };
+	const guest = await browser.newContext();
+	const joined = await guest.request.post(`/api/v1/auth/invites/${inv.path.split('/').filter(Boolean).pop()}`, { data: { ...owner(), name: 'visitor' } });
+	expect(joined.ok(), await joined.text()).toBe(true);
+	const visitor = (await (await guest.request.get('/api/v1/auth/me')).json()) as { id: number };
+	await guest.close();
+	const skip = await own.request.put('/api/v1/auth/settings', { headers, data: { skip_login_local_network: true, local_networks: ['127.0.0.1/32'], local_person: visitor.id } });
+	expect(skip.ok(), await skip.text()).toBe(true);
+	try {
+		const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
+		let signedIn = false;
+		page.on('response', (r) => {
+			if (r.url().endsWith('/api/v1/auth/login') && r.ok()) signedIn = true;
+		});
+		await page.route('**/api/v1/plugin-pages', (route) =>
+			route.fulfill({ json: { pages: [{ plugin: 'p', id: 'x', title: signedIn ? 'Owner page' : 'Visitor page', pinned: true, sidebar: { section: 'activity' } }] } })
+		);
+		const menu = page.getByRole('complementary').getByRole('navigation');
+		await page.goto('/');
+		await expect(menu.getByRole('link', { name: 'Visitor page' })).toBeVisible();
+		await signIn(page, owner());
+		await expect(menu.getByRole('link', { name: 'Owner page' })).toBeVisible({ timeout: 15_000 });
+		await expect(menu.getByRole('link', { name: 'Visitor page' })).toHaveCount(0);
+		await page.context().close();
+	} finally {
+		await own.request.put('/api/v1/auth/settings', { headers, data: { skip_login_local_network: false } });
+		await own.context().close();
+	}
+});

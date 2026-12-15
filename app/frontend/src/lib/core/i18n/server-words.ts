@@ -113,6 +113,12 @@ function dotted(text: string, depth: number): string {
 
 // A History row starts its sentence with a capital letter; the stored line starts in lower case.
 function lookCapped(text: string): string {
+	// "The file for S02E15 could not be placed: ...; ..." is one line with its reasons after it: read it whole before the split at "; ".
+	if (/^The file\b/.test(text) && text.includes('; ')) {
+		const low = 't' + text.slice(1);
+		const said = dotted(low, 0);
+		if (said !== low) return said[0].toUpperCase() + said.slice(1);
+	}
 	const line = dotted(text, 0);
 	if (line !== text || !/^\p{Lu}/u.test(text)) return line;
 	const low = dotted(text[0].toLowerCase() + text.slice(1), 0);
@@ -164,7 +170,7 @@ function look(text: string, depth: number): string {
 			const v = m[i + 1];
 			const step = /^step\d?$/.test(s) ? steps.get(v) : undefined;
 			// A {d} gap is a whole earlier line ("{d}; ..." notes added to it), so it is read like a line of its own: it is always shorter, so this ends. A {names} gap holds names (albums), shown as written.
-			vars[s] = step ? t(step) : s === 'names' ? v : isPath(v) ? ltr(v) : dotted(v, s === 'd' ? depth : depth + 1);
+			vars[s] = step ? t(step) : s === 'names' ? v : s === 'time' && utcTime.test(v) ? utcWords(v) : isPath(v) ? ltr(v) : dotted(v, s === 'd' ? depth : depth + 1);
 		});
 		return t(tp.key, vars);
 	}
@@ -209,6 +215,14 @@ function shapedSlot(slot: string, v: string): string | undefined {
 	if (!exact.has(v) && lower.has(v.toLowerCase())) return shapedSlot('genre', v);
 	const line = look(v, 2);
 	return line !== v || exact.has(v) ? line : undefined;
+}
+
+// "14 Dec 21:49 UTC", as health writes a time, in the app's language.
+const utcTime = /^(\d{1,2}) (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) (\d\d):(\d\d) UTC$/;
+function utcWords(v: string): string {
+	const [, day, mon, h, m] = utcTime.exec(v)!;
+	const at = new Date(Date.UTC(new Date().getFullYear(), MONTHS.indexOf(mon), Number(day), Number(h), Number(m)));
+	return new Intl.DateTimeFormat(appLocale(), { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', timeZone: 'UTC', timeZoneName: 'short' }).format(at);
 }
 
 // "Friday" as the app's language writes a weekday (1 January 2023 was a Sunday).

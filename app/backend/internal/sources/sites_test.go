@@ -399,7 +399,7 @@ func TestKnabenFeedCategories(t *testing.T) {
 	}
 	knaben := cards.Builtin()["knaben"]
 	for _, c := range cases {
-		b, _, err := cardRequest(knaben, "https://api.knaben.org", c.q)
+		b, _, err := cardRequest(knaben, "https://api.knaben.org", c.q, "")
 		var body struct {
 			Categories []int `json:"categories"`
 		}

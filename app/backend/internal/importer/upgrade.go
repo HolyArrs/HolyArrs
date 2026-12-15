@@ -39,8 +39,6 @@ type upgrade struct {
 	copyWhy string
 }
 
-func plainStep(s string) string { return strings.ReplaceAll(s, "_", " ") }
-
 func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver mediafiles.Version, d domain.Download, root string, plan []mediafiles.PlanStep, cands []Candidate, fakes fakeRules, minutes int, original string) (upgrade, error) {
 	u := upgrade{facts: map[string]map[string]any{}}
 	var pr mediafiles.PickRules
@@ -139,8 +137,7 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 			continue
 		}
 		if fakes.on {
-			langs := append(slices.Clone(u.rules.Language.Wanted), NameLanguages(plan[i].SourceFile)...)
-			langs = append(langs, releasename.Parse(u.relName, releasename.Hints{}).Languages...)
+			langs := append(slices.Concat(u.rules.Language.Wanted, ver.AudioLanguages), nameExcuses(plan[i].SourceFile, u.relName, facts)...)
 			if why := heldWhy(facts, minutes, original, langs); why != "" {
 				u.copyWhy = why
 				plan[i].Method, plan[i].TargetPath = "refuse", ""
@@ -181,12 +178,12 @@ func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.P
 	sure := releasename.Parse(name, releasename.Hints{}).Source.Conf == releasename.Sure
 	if fIdx >= 0 && sure && hasOld {
 		if oStep, oIdx := mediafiles.StepOf(oldName, rules); mediafiles.RankStep(rules, oIdx) > mediafiles.RankStep(rules, fIdx) {
-			return fmt.Sprintf("file is %s, lower than the copy in place (%s)", plainStep(fStep), plainStep(oStep))
+			return fmt.Sprintf("file is %s, lower than the copy in place (%s)", mediafiles.StepWord(fStep), mediafiles.StepWord(oStep))
 		}
 	}
 	if hasOld {
 		if step := belowRules(rules, oldName, name, relName); step != "" {
-			return fmt.Sprintf("file is %s, which this Version's Pick rules don't allow, so it can't replace the copy in place; choose another Version", plainStep(step))
+			return fmt.Sprintf("file is %s, which this Version's Pick rules don't allow, so it can't replace the copy in place; choose another Version", mediafiles.StepWord(step))
 		}
 	}
 	return ""

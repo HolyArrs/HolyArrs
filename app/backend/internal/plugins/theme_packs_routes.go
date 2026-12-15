@@ -145,7 +145,11 @@ func (h *ThemePackHandlers) asset(w http.ResponseWriter, r *http.Request) {
 	w.Header().Set("Content-Type", assetType(rel))
 	w.Header().Set("X-Content-Type-Options", "nosniff")
 	// The version is in the address, so the file never changes there.
-	w.Header().Set("Cache-Control", "public, max-age=31536000, immutable")
+	cache := "public, max-age=31536000, immutable"
+	if r.PathValue("version") == currentThemeVersion {
+		cache = "no-cache"
+	}
+	w.Header().Set("Cache-Control", cache)
 	http.ServeContent(w, r, "", fi.ModTime(), f)
 }
 

@@ -66,8 +66,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return err
 	}
 	// The app log for the log viewer: every line also goes to a capped
-	// file in the config folder, secrets masked; the program output (docker
-	// logs) is masked the same way.
+	// file in the config folder; it and the docker logs have secrets masked.
 	applogs, err := logs.Open(filepath.Join(c.ConfigDir, "logs"))
 	if err != nil {
 		if nw := database.NotWritable(c.ConfigDir, err); nw != nil {
@@ -645,7 +644,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return media.AdvancePacks(ctx, ids, dm.Advance)
 	}})
 	optional(jobs.Loop{Name: "watch_history", Label: "Watch history read", Every: 30 * time.Minute, Run: media.CheckPeopleAndHistory}) // removed people; history only while it is on
-	optional(jobs.Loop{Name: "plex_playback", Label: "Plex playback", Every: mediaservers.PlaybackPollInterval, Deadline: 20 * time.Second, Run: media.PollPlayback})
+	optional(jobs.Loop{Name: "plex_playback", Label: "Playback", Every: mediaservers.PlaybackPollInterval, Deadline: 20 * time.Second, Run: media.PollPlayback})
 	optional(jobs.Loop{Name: "owned_titles", Label: "Owned titles read", Every: 30 * time.Minute, Run: media.ReadOwned}) // only libraries counted as owned
 	optional(jobs.Loop{Name: "plex_labels", Label: "Plex labels", Every: 15 * time.Minute, Run: media.LabelPass})        // only while the owner keeps it on
 	media.Art = lib

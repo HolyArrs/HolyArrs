@@ -35,6 +35,15 @@ describe('calendar', () => {
 		expect(shiftMonth(2026, 0, -1)).toEqual({ year: 2025, month: 11 });
 		expect(ymd(new Date(2026, 0, 5))).toBe('2026-01-05');
 	});
+
+	it('preserves order for dense days without quadratic spreads', () => {
+		const entries = Array.from({ length: 2000 }, (_, i) => e(i + 1, 'cinema', '2026-10-13T00:00:00Z'));
+		const g = monthGrid(2026, 9, entries, '2026-10-13');
+		const d13 = g.flat().find((d) => d.day === '2026-10-13')!;
+		expect(d13.items).toHaveLength(2000);
+		expect(d13.items[0].title_id).toBe(1);
+		expect(d13.items[1999].title_id).toBe(2000);
+	});
 });
 
 describe('calendar week', () => {

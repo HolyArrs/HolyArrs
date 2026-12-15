@@ -3,6 +3,7 @@ package subtitles
 import (
 	"cmp"
 	"context"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -124,6 +125,56 @@ type FileView struct {
 	Subtitles    []Subtitle `json:"subtitles"`
 }
 
+const titleSubtitleFilesSQL = `SELECT f.id, f.relative_path, f.version_id, s.item_id, COALESCE(ve.label, '')
+FROM files f
+JOIN slots s ON s.id = json_extract(f.slot_ids, '$[0]')
+LEFT JOIN versions ve ON ve.id = f.version_id
+WHERE f.id IN (SELECT value FROM json_each(?))
+ORDER BY f.id`
+
+// fileViews reads the Files of one title with their wishes and subtitle rows,
+// in the same few queries however many Files there are.
+func fileViews(ctx context.Context, db reader, titleID int64, ids []int64) ([]FileView, error) {
+	files := []FileView{}
+	if len(ids) == 0 {
+		return files, nil
+	}
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return nil, err
+	}
+	rows, err := db.QueryContext(ctx, titleSubtitleFilesSQL, string(raw))
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var v FileView
+		if err := rows.Scan(&v.FileID, &v.RelativePath, &v.VersionID, &v.ItemID, &v.VersionLabel); err != nil {
+			return nil, err
+		}
+		files = append(files, v)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	subs, err := ListForMany(ctx, db, ids)
+	if err != nil {
+		return nil, err
+	}
+	resolve := newWishResolver(ctx, db)
+	for i := range files {
+		v := &files[i]
+		if v.Wish, err = resolve.For(ctx, titleID, v.VersionID, v.ItemID); err != nil {
+			return nil, err
+		}
+		if v.Subtitles = subs[v.FileID]; v.Subtitles == nil {
+			v.Subtitles = []Subtitle{}
+		}
+	}
+	return files, nil
+}
+
 func (a *Handlers) titleSubtitles(w http.ResponseWriter, r *http.Request) {
 	t, ok := a.titleID(w, r)
 	if !ok {
@@ -135,21 +186,22 @@ func (a *Handlers) titleSubtitles(w http.ResponseWriter, r *http.Request) {
 		subtitleError(w, err)
 		return
 	}
-	ids, err := FilesOf(ctx, db, t.ID, 0)
+	var itemID int64
+	if raw := r.URL.Query().Get("item_id"); raw != "" {
+		if itemID, err = strconv.ParseInt(raw, 10, 64); err != nil || itemID <= 0 {
+			webserver.Fail(w, http.StatusBadRequest, "item_id must be the id of one episode")
+			return
+		}
+	}
+	ids, err := FilesOf(ctx, db, t.ID, itemID)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	files := []FileView{}
-	for _, id := range ids {
-		v := FileView{FileID: id}
-		if err := db.QueryRowContext(ctx, `SELECT f.relative_path, f.version_id, s.item_id, COALESCE(ve.label, '') FROM files f JOIN slots s ON s.id = json_extract(f.slot_ids, '$[0]') LEFT JOIN versions ve ON ve.id = f.version_id WHERE f.id = ?`,
-			id).Scan(&v.RelativePath, &v.VersionID, &v.ItemID, &v.VersionLabel); err != nil {
-			continue
-		}
-		v.Wish, _ = WishFor(ctx, db, t.ID, v.VersionID, v.ItemID)
-		v.Subtitles, _ = ListFor(ctx, db, id)
-		files = append(files, v)
+	files, err := fileViews(ctx, db, t.ID, ids)
+	if err != nil {
+		webserver.Internal(w, "api", err)
+		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"wishes": wishes, "files": files})
 }

@@ -375,7 +375,7 @@
 	.settings-content :global(section.ui-settings.danger > .body) { border-color: color-mix(in srgb, var(--fail) 40%, transparent); }
 	/* Rows inside a sheet: room to breathe, a hairline between. */
 	.settings-content :global(section.ui-settings > .body > :is(.srow, .field, ul > li, .row)), .settings-content :global(section.ui-settings > .body > form:not(.ask) > :is(.srow, .field)) { padding-block: 14px; min-height: 64px; box-sizing: border-box; }
-	.settings-content :global(section.ui-settings > .body > * + *), .settings-content :global(section.ui-settings > .body > form:not(.ask) > * + *) { box-shadow: inset 0 1px 0 var(--line); margin-top: 0 !important; }
+	.settings-content :global(section.ui-settings > .body > * + :not(.ui-btn, .input)), .settings-content :global(section.ui-settings > .body > form:not(.ask) > * + :not(.ui-btn, .input)) { box-shadow: inset 0 1px 0 var(--line); margin-top: 0 !important; }
 	.settings-content :global(section.ui-settings > .body > :first-child:last-child:not(.srow, .field)) { padding-block: 14px; }
 	.settings-content :global(section.ui-settings > .body > :is(ul, ol, p, .row)) { padding-block: 12px; }
 	/* Lists inside a sheet: one rhythm. The list starts at the sheet's top edge (no extra gap on the first row), and every row has the same 12px padding and 60px minimum, whatever it holds. */

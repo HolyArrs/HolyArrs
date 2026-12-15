@@ -280,6 +280,41 @@ func eachWatchedBy(ctx context.Context, q database.Lister, a watchAccount, fn fu
 	return rows.Err()
 }
 
+// RecentShows lists the shows a person saw an episode of since a time, on
+// their linked accounts, Trakt or Simkl. A play without a date counts. The
+// owner's own extras (Kodi, marks set here) are left out.
+func RecentShows(ctx context.Context, q watchReader, userID int64, since time.Time) ([]int64, error) {
+	if userID == 0 || !WatchHistoryOn(ctx, q) {
+		return nil, nil
+	}
+	mine, err := accountsOf(ctx, q, userID)
+	if err != nil {
+		return nil, err
+	}
+	const recent = " AND episode > 0 AND (last_watched_at IS NULL OR last_watched_at >= ?)"
+	day := since.UTC().Format("2006-01-02")
+	query := "SELECT title_id FROM trakt_watch_state WHERE user_id = ?" + recent + " UNION SELECT title_id FROM simkl_watch_state WHERE user_id = ?" + recent
+	args := []any{userID, day, userID, day}
+	for _, a := range mine {
+		query += " UNION SELECT title_id FROM watch_state WHERE media_server_id = ? AND account_key = ?" + recent
+		args = append(args, a.server, a.key, day)
+	}
+	rows, err := q.QueryContext(ctx, query, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
 // WatchedByAnyone lists the titles any account watched, linked here or not.
 func WatchedByAnyone(ctx context.Context, q watchReader) (AnyoneWatched, error) {
 	out := AnyoneWatched{Enabled: WatchHistoryOn(ctx, q), Titles: []int64{}}

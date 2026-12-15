@@ -96,7 +96,7 @@
 
 	const passMark = $derived(set ? (movie ? set.pass_mark_movie : set.pass_mark_episode) : 0);
 	const step = $derived(set?.sync_step_ms ?? 500);
-	const myFiles = $derived((data?.files ?? []).filter((f) => !itemId || f.item_id === itemId));
+	const myFiles = $derived(data?.files ?? []);
 	const ownRow = $derived((data?.wishes ?? []).find((w) => (itemId ? w.item_id === itemId : !w.item_id && !w.version_id)));
 	const resolved = $derived(myFiles[0]?.wish);
 	const shown = $derived.by(() => {
@@ -110,7 +110,7 @@
 
 	async function load() {
 		try {
-			data = await api.get<TitleSubtitles>(`/titles/${titleId}/subtitles`);
+			data = await api.get<TitleSubtitles>(`/titles/${titleId}/subtitles${itemId ? `?item_id=${itemId}` : ''}`);
 			missingCount = myFiles.reduce((n, f) => n + missing(f.subtitles).length, 0);
 			error = '';
 		} catch (e) {
@@ -300,7 +300,23 @@
 	// Runs the cleanup steps from Settings again; the text before goes to the holding folder.
 	// A subtitle another app left there is cleaned only after the owner says yes.
 	async function clean(id?: number, found = false) {
-		const others = id ? 0 : (data?.files ?? []).flatMap((f) => present(f.subtitles)).filter(foundSrt).length;
+		let others = 0;
+		if (!id) {
+			// Clean all covers the whole title, but an episode's panel loaded only its own Files.
+			let all = data;
+			if (itemId) {
+				cleaning = -1;
+				try {
+					all = await api.get<TitleSubtitles>(`/titles/${titleId}/subtitles`);
+				} catch (e) {
+					toasts.push(t('subtitles.panel.cleanFailed'), 'fail', { body: message(e) });
+					return;
+				} finally {
+					cleaning = 0;
+				}
+			}
+			others = (all?.files ?? []).flatMap((f) => present(f.subtitles)).filter(foundSrt).length;
+		}
 		if (found && !(await ask(t('subtitles.panel.cleanFoundAsk'), { yes: t('subtitles.panel.clean') }))) return;
 		if (others && !(await ask(t('subtitles.panel.cleanAllFoundAsk', { n: others }), { yes: t('subtitles.panel.cleanAll') }))) return;
 		const q = found || others ? '?found=true' : '';

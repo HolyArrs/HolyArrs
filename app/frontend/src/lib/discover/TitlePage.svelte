@@ -399,6 +399,8 @@
 	const networkOf = (d: TitleDetails) => d.network ?? d.show?.network ?? '';
 	// The hero says what it is (year, length or seasons, genres, age rating, scores); the details under the story say only what the hero does not.
 	const personHref = (id?: string) => (id ? to(`/people/${id.replace(/^tmdb:/, '')}`) : undefined);
+	// Crew rows carry the role code; actors carry their character's name.
+	const crewWord = (role?: string) => (role === 'creator' ? t('discover.titlePage.role.creator') : role === 'director' ? t('discover.titlePage.role.director') : role);
 	/** The director (movies) or creators (shows). */
 	const makers = $derived((info?.crew ?? []).filter((p) => p.role === (kind === 'show' ? 'creator' : 'director')));
 	const madeBy = $derived(kind === 'show' ? t('discover.titlePage.createdBy') : t('discover.titlePage.directedBy'));
@@ -592,7 +594,7 @@
 			{#if d.cast.length}
 				<Shelf title={t('discover.titlePage.castAndCrew')} item="112px" anchor="title-cast" whole onseeall={() => (allCast = true)}>
 					{#each d.cast.slice(0, 12) as p, i (p.name + i)}
-						<PersonCircle name={p.name} role={p.role} image={p.image} href={personHref(p.id)} />
+						<PersonCircle name={p.name} role={crewWord(p.role)} image={p.image} href={personHref(p.id)} />
 					{/each}
 				</Shelf>
 			{/if}
@@ -703,7 +705,7 @@
 		<Sheet bind:open={allCast} title={t('discover.titlePage.castAndCrew')} size="lg">
 			<ul class="all-grid people">
 				{#each d.cast as p, i (p.name + i)}
-					<li><PersonCircle name={p.name} role={p.role} image={p.image} href={personHref(p.id)} /></li>
+					<li><PersonCircle name={p.name} role={crewWord(p.role)} image={p.image} href={personHref(p.id)} /></li>
 				{/each}
 			</ul>
 		</Sheet>

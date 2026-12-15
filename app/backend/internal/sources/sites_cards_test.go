@@ -39,10 +39,10 @@ func TestNewCardSites(t *testing.T) {
 	}
 	// EZTV is asked by IMDb id only; without one there is no search.
 	eztv := cards.Builtin()["eztv"]
-	if _, ok, _ := cardRequest(eztv, eztv.Addresses[0], Query{TV: true, Title: "Copper Valley"}); ok {
+	if _, ok, _ := cardRequest(eztv, eztv.Addresses[0], Query{TV: true, Title: "Copper Valley"}, ""); ok {
 		t.Error("eztv: searched without an IMDb id")
 	}
-	b, ok, err := cardRequest(eztv, eztv.Addresses[0], Query{TV: true, Title: "Copper Valley", IMDb: "903747"})
+	b, ok, err := cardRequest(eztv, eztv.Addresses[0], Query{TV: true, Title: "Copper Valley", IMDb: "903747"}, "")
 	if !ok || err != nil || b.URL != "https://eztvx.to/api/get-torrents?limit=100&imdb_id=0903747" {
 		t.Errorf("eztv: %q %v %v", b.URL, ok, err)
 	}

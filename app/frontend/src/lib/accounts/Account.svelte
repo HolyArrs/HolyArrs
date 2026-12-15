@@ -216,7 +216,7 @@
 	}
 
 	const MIN_LENGTH = $derived(session.s.minPassword);
-	const via = (k: string): string => (['session', 'api_key', 'local_network'].includes(k) ? t(`accounts.account.via.${k}`) : k);
+	const via = (k: string): string => (['session', 'api_key', 'local_network'].includes(k) ? t(`accounts.account.via.${k === 'api_key' ? 'api_keyLabel' : k}`) : k);
 	function authMethodWord(method: string): string {
 		if (method === 'local_password' || method === 'local_setup') return t('accounts.account.method.passwordLabel');
 		if (method === 'oidc' || method.startsWith('oidc:')) return t('accounts.account.method.sso');
@@ -225,7 +225,7 @@
 		const server: Record<string, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby' };
 		return server[method] ?? method;
 	}
-	const viaShort = (k: string): string => (['session', 'api_key', 'local_network'].includes(k) ? t(`accounts.account.viaShort.${k}`) : k);
+	const viaShort = (k: string): string => (['session', 'api_key', 'local_network'].includes(k) ? t(`accounts.account.viaShort.${k === 'api_key' ? 'api_keyLabel' : k}`) : k);
 
 	let current = $state('');
 	let next = $state('');

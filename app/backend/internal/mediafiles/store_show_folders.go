@@ -3,7 +3,7 @@ package mediafiles
 import (
 	"context"
 	"database/sql"
-	"errors"
+	"encoding/json"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
@@ -49,25 +49,70 @@ func LiveVersionFolders(ctx context.Context, q database.Lister) ([]FolderUse, er
 	return out, rows.Err()
 }
 
-// TitleVersions lists a title's Versions in id order.
-func TitleVersions(ctx context.Context, q database.Lister, titleID int64) ([]Version, error) {
-	return database.Select[Version](ctx, q, "versions", "title_id = ? ORDER BY id", titleID)
+const (
+	ShowFoldersFoundBatchSQL = `SELECT version_id, relative_path, MIN(id) FROM files
+		WHERE version_id IN (SELECT value FROM json_each(?)) AND state = 'present'
+		AND origin NOT IN ('imported', 'adopted') GROUP BY version_id`
+	ShowFoldersPendingBatchSQL = `SELECT f.version_id, COUNT(*)
+		FROM rename_steps rs
+		CROSS JOIN files f ON f.id = rs.file_id
+		WHERE rs.state = 'pending' AND f.version_id IN (SELECT value FROM json_each(?))
+		GROUP BY f.version_id`
+)
+
+// FolderBusy holds the per-Version show-folder blockers loaded in batch.
+type FolderBusy struct {
+	Found   string
+	Pending int
 }
 
-// ShowFolderBusy says what keeps a Version's folder from moving now: a
-// present file it did not import or adopt (its path), and how many rename
-// steps of its files are still open.
-func ShowFolderBusy(ctx context.Context, q database.Querier, versionID int64) (found string, pending int, err error) {
-	err = q.QueryRowContext(ctx, `SELECT relative_path FROM files WHERE version_id = ? AND state = 'present'
-		AND origin NOT IN ('imported', 'adopted') LIMIT 1`, versionID).Scan(&found)
-	if err != nil && !errors.Is(err, sql.ErrNoRows) {
-		return "", 0, err
+// ShowFoldersBusyBatch loads found non-adopted files and pending rename_steps
+// for a batch of Version IDs in two indexed queries.
+func ShowFoldersBusyBatch(ctx context.Context, q database.Lister, versionIDs []int64) (map[int64]FolderBusy, error) {
+	out := map[int64]FolderBusy{}
+	if len(versionIDs) == 0 {
+		return out, nil
 	}
-	if err := q.QueryRowContext(ctx, `SELECT COUNT(*) FROM rename_steps WHERE state = 'pending'
-		AND file_id IN (SELECT id FROM files WHERE version_id = ?)`, versionID).Scan(&pending); err != nil {
-		return "", 0, err
+	raw, err := json.Marshal(versionIDs)
+	if err != nil {
+		return nil, err
 	}
-	return found, pending, nil
+	arg := string(raw)
+	rows, err := q.QueryContext(ctx, ShowFoldersFoundBatchSQL, arg)
+	if err != nil {
+		return nil, err
+	}
+	for rows.Next() {
+		var vid int64
+		var first int64
+		var rel string
+		if err := rows.Scan(&vid, &rel, &first); err != nil {
+			rows.Close()
+			return nil, err
+		}
+		out[vid] = FolderBusy{Found: rel}
+	}
+	err = rows.Err()
+	rows.Close()
+	if err != nil {
+		return nil, err
+	}
+	rows, err = q.QueryContext(ctx, ShowFoldersPendingBatchSQL, arg)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var vid int64
+		var pending int
+		if err := rows.Scan(&vid, &pending); err != nil {
+			return nil, err
+		}
+		cur := out[vid]
+		cur.Pending = pending
+		out[vid] = cur
+	}
+	return out, rows.Err()
 }
 
 // InsertFolderStep journals a show folder step; its error column holds the

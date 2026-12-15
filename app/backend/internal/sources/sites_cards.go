@@ -76,7 +76,7 @@ func cardText(card *cards.Card, q Query) string {
 
 // cardRequest builds the call for q; ok is false when the site has nothing
 // to ask for it.
-func cardRequest(card *cards.Card, base string, q Query) (b cards.Built, ok bool, err error) {
+func cardRequest(card *cards.Card, base string, q Query, secret string) (b cards.Built, ok bool, err error) {
 	kinds := queryKinds(card, q)
 	if len(kinds) == 0 {
 		return b, false, nil
@@ -96,12 +96,28 @@ func cardRequest(card *cards.Card, base string, q Query) (b cards.Built, ok bool
 	if !q.feed && q.IMDb == "" && !strings.Contains(r.Path+string(r.Body), "{text}") {
 		return b, false, nil
 	}
-	b, err = card.Build(r, base, cards.Query{Text: text, IMDb: q.IMDb, Kinds: kinds})
+	cq := cards.Query{Text: text, IMDb: q.IMDb, Kinds: kinds}
+	switch card.SignIn.Type {
+	case "key":
+		cq.Key = strings.TrimSpace(secret)
+	case "cookie":
+		cq.Cookie = iptCookie(secret)
+	}
+	b, err = card.Build(r, base, cq)
 	return b, err == nil, err
 }
 
+// cardCookieGone is what the person sees when a cookie site no longer takes the cookie.
+func cardCookieGone(card *cards.Card) string {
+	return card.Name + " no longer takes the cookie; copy a fresh one"
+}
+
 func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, q Query) ([]Item, error) {
-	b, ok, err := cardRequest(card, base, q)
+	cookieSite := card.SignIn.Type == "cookie"
+	if cookieSite && iptCookie(c.cfg.APIKey) == "" {
+		return nil, &Error{Kind: KindLoginRefused, Msg: card.Name + " needs your browser cookie"}
+	}
+	b, ok, err := cardRequest(card, base, q, c.cfg.APIKey)
 	if !ok {
 		return nil, err
 	}
@@ -109,11 +125,22 @@ func (c *Client) cardSearch(ctx context.Context, card *cards.Card, base string, 
 	for k, v := range b.Headers {
 		head.Set(k, v)
 	}
+	if agent := strings.TrimSpace(c.cfg.SiteAgent); cookieSite && agent != "" {
+		// A cookie made behind a bot check only works with the browser that made it.
+		head.Set("User-Agent", agent)
+	}
 	raw, err := c.send(ctx, b.Method, b.URL, b.Body, head)
+	var se *Error
+	if cookieSite && errors.As(err, &se) && se.Kind == KindLoginRefused {
+		return nil, &Error{Kind: KindLoginRefused, Msg: cardCookieGone(card)}
+	}
 	if err != nil {
 		return nil, err
 	}
 	items, err := parseCard(card, base, raw)
+	if cookieSite && errors.As(err, &se) && se.Kind == KindLoginRefused {
+		return nil, &Error{Kind: KindLoginRefused, Msg: cardCookieGone(card)}
+	}
 	if err != nil {
 		return nil, err
 	}

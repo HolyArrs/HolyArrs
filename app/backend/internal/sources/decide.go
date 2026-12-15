@@ -226,6 +226,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			set.SlotIDs = []int64{c.sl.ID}
 			rels[i].WholeMinutes = ref.Runtime
 		}
+		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], set)
 		vs[i] = copyChoiceVerdict(c.ti, c.ver, rels[i], mediafiles.Judge(rels[i], set, body))
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
@@ -313,18 +314,18 @@ func cmpBool(a, b bool) int {
 
 // pickWinner returns the index of the best Release whose Source is within its limit, or -1. Releases ranked above it that were skipped for a limit are marked passed over, and the winner is marked chosen or held when it was not the top rank.
 func (s *Searcher) pickWinner(ctx context.Context, all []found, vs []mediafiles.Verdict, now time.Time) int {
+	byRank := make([]int, len(vs)+1)
+	for r := range byRank {
+		byRank[r] = -1
+	}
+	for k := range vs {
+		if r := vs[k].Rank; vs[k].Passed && r >= 1 && r <= len(vs) {
+			byRank[r] = k
+		}
+	}
 	order := make([]int, 0, len(vs))
-	for r := 1; ; r++ {
-		i := -1
-		for k := range vs {
-			if vs[k].Passed && vs[k].Rank == r {
-				i = k
-			}
-		}
-		if i < 0 {
-			break
-		}
-		order = append(order, i)
+	for r := 1; r <= len(vs) && byRank[r] >= 0; r++ {
+		order = append(order, byRank[r])
 	}
 	// A Release held because its downloads or its route keep stalling goes
 	// last while its hold lasts: the next best Release is sent meanwhile, and
@@ -433,9 +434,6 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 			}
 			if rels[i].WholeMinutes > 0 {
 				rel.Parsed[runtimeKey] = rels[i].WholeMinutes
-			}
-			if len(f.item.Languages) > 0 {
-				rel.Parsed[sourceLanguagesKey] = f.item.Languages
 			}
 			if !f.item.Published.IsZero() {
 				p := f.item.Published

@@ -63,7 +63,7 @@ export class LiveJobs {
 		if (kind === 'migrate_move') return say('core.settings.move.label');
 		if (kind === 'migrate_undo') return say('settings.move.undoMove');
 		// Names are kept as the server sends them and shown in the picked language.
-		return this.names[kind] ? serverWords(this.names[kind]) : kind.replace(/_/g, ' ');
+		return serverWords(this.names[kind] ?? kind.replace(/_/g, ' '));
 	}
 	learn(rows: StatusRow[]) {
 		for (const r of rows) {

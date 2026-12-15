@@ -132,7 +132,7 @@ export function pick<T extends RowBits>(rows: T[], tabs: Tab[], show: string, su
 }
 
 /** Count of rows per stage in one pass. */
-function stageCounts(rows: RowBits[]): Map<Stage, number> {
+export function stageCounts(rows: RowBits[]): Map<Stage, number> {
 	const byStage = new Map<Stage, number>();
 	for (const r of rows) {
 		const s = stageOf(r);
@@ -142,8 +142,7 @@ function stageCounts(rows: RowBits[]): Map<Stage, number> {
 }
 
 /** Every tab with its row count. */
-export function counts(rows: RowBits[], tabs: Tab[]): Counted[] {
-	const byStage = stageCounts(rows);
+export function counts(rows: RowBits[], tabs: Tab[], byStage: Map<Stage, number> = stageCounts(rows)): Counted[] {
 	return tabs.map((t) => ({
 		key: t.key,
 		label: t.label,
@@ -208,13 +207,13 @@ export function moreOf(o: { rest: Rest; src: '' | 'usenet' | 'torrent'; partial:
 }
 
 /** A tab's sub-tabs with their counts. */
-export function subCounts(rows: RowBits[], tab: Tab | undefined): Counted[] {
+export function subCounts(rows: RowBits[], tab: Tab | undefined, byStage?: Map<Stage, number>): Counted[] {
 	if (!tab) return [];
-	const byStage = stageCounts(rows);
+	const map = byStage ?? stageCounts(rows);
 	return tab.subs.map((s) => ({
 		key: s.key,
 		label: s.label,
-		count: s.stages.reduce((a, st) => a + (byStage.get(st) ?? 0), 0),
+		count: s.stages.reduce((a, st) => a + (map.get(st) ?? 0), 0),
 		hint: s.hint
 	}));
 }

@@ -185,6 +185,12 @@ func TestThemePackInstallServeUpdateRemove(t *testing.T) {
 		}
 	}
 
+	// A copy of the theme asks for the installed version, which is not cached for good.
+	cur := "/api/v1/public/theme-assets/ocean/current/assets/light.webp"
+	if r := get(cur, ""); r.Code != 200 || r.Header().Get("Cache-Control") != "no-cache" {
+		t.Fatalf("current: %d %v", r.Code, r.Header())
+	}
+
 	// A bad update leaves the installed pack in place.
 	bad := zipOf(t, zfile{name: "theme.json", body: themeJSON("ocean")}, zfile{name: "assets/light.webp", body: []byte("not a webp at all")})
 	ts.publish(t, 2, map[string][]byte{"ocean@1.1.0": bad})

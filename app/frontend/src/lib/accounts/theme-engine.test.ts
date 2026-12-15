@@ -4,7 +4,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { BUILT_IN, BUILT_IN_IDS, assetOK, assetUrl, checkTheme, type ThemeFile } from './theme-file.ts';
+import { BUILT_IN, BUILT_IN_IDS, assetOK, assetUrl, checkTheme, hasFish, hasHat, keepFiles, type ThemeFile } from './theme-file.ts';
 import { paint } from './theme-apply.ts';
 
 // Retro, Matrix, Glass, Christmas and Ocean are theme packs now; their theme files are kept here as test copies.
@@ -82,6 +82,39 @@ describe('theme looks come from their JSON', () => {
 		}
 		// The Ocean pack brings its own fish, served from the installed pack.
 		expect(paint(byId('ocean')).vars.dark!['--particles-sprites']).toContain('/api/v1/public/theme-assets/ocean/');
+	});
+
+	it('the Santa hat and the fish show only when the theme brings the pictures', () => {
+		const pack = paint(byId('christmas'));
+		expect(pack.flags.logo).toBe('santa-hat');
+		expect(pack.vars.dark!['--logo-hat']).toBe('url("/api/v1/public/theme-assets/christmas/1.0.0/assets/hat.webp")');
+		expect(pack.vars.light!['--logo-hat-still']).toBe('url("/api/v1/public/theme-assets/christmas/1.0.0/assets/hat-still.webp")');
+		// Saved before themes brought their own pictures: loads, asks for nothing.
+		const old = JSON.parse(JSON.stringify(byId('christmas'))) as ThemeFile;
+		delete old.decor;
+		old.effects.particles = 'aquarium';
+		const c = checkTheme(old);
+		expect(c.ok && c.theme.effects.logo).toBe('santa-hat');
+		if (!c.ok) return;
+		const p = paint(c.theme);
+		expect(p.flags.logo).toBeUndefined();
+		expect(p.flags.particles).toBe('aquarium');
+		for (const k of ['--logo-hat', '--logo-hat-still', '--particles-sprites']) expect(p.vars.dark![k]).toBeUndefined();
+		expect([hasHat(c.theme), hasFish(c.theme)]).toEqual([false, false]);
+		expect([hasHat(byId('christmas')), hasFish(byId('ocean'))]).toEqual([true, true]);
+	});
+
+	it('a copy still finds the pack files, through export and import', () => {
+		const copy = JSON.parse(JSON.stringify(byId('christmas'))) as ThemeFile;
+		keepFiles(copy);
+		copy.id = 'christmas-2-abc';
+		const c = checkTheme(JSON.stringify(copy));
+		expect(c.ok && c.theme.from).toBe('christmas');
+		if (!c.ok) return;
+		expect(paint(c.theme).vars.dark!['--logo-hat']).toBe('url("/api/v1/public/theme-assets/christmas/current/assets/hat.webp")');
+		const plain = base();
+		keepFiles(plain);
+		expect(plain.from).toBeUndefined();
 	});
 
 	it('sheets and glass panels take the theme surface; the HolyArrs palette keeps its own grey', () => {

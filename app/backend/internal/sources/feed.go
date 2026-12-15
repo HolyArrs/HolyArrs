@@ -138,13 +138,14 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			}
 			read++
 			s.recovered(ctx, src)
+			seenByTitle, err := releasesSeen(ctx, db, src.ID, answer.items)
+			if err != nil {
+				return err
+			}
 			for _, it := range answer.items {
-				seen, refused, err := releaseSeen(ctx, db, src.ID, it.Title)
-				if err != nil {
-					return err
-				}
-				if !seen {
-					all = append(all, found{src: src, item: it, keys: answer.keys, relID: refused})
+				st := seenByTitle[it.Title]
+				if !st.seen {
+					all = append(all, found{src: src, item: it, keys: answer.keys, relID: st.refused})
 				} else {
 					drops.add(src, it.Title, dropSeen)
 				}
@@ -185,13 +186,14 @@ func (s *Searcher) HandleFeed(ctx context.Context, r *jobs.Run) error {
 			}
 			read++
 			s.recovered(ctx, src)
+			seenByTitle, err := releasesSeen(ctx, db, src.ID, items)
+			if err != nil {
+				return err
+			}
 			for _, it := range items {
-				seen, refused, err := releaseSeen(ctx, db, src.ID, it.Title)
-				if err != nil {
-					return err
-				}
-				if !seen {
-					all = append(all, found{src: src, item: it, keys: secretValues(cl.cfg), relID: refused})
+				st := seenByTitle[it.Title]
+				if !st.seen {
+					all = append(all, found{src: src, item: it, keys: secretValues(cl.cfg), relID: st.refused})
 				} else {
 					drops.add(src, it.Title, dropSeen)
 				}
@@ -683,7 +685,7 @@ func (s *Searcher) storedFound(ctx context.Context, id int64) (found, bool) {
 	if rel.InfoHash != nil {
 		it.InfoHash = *rel.InfoHash
 	}
-	it.Languages = storedSourceLanguages(rel.Parsed)
+	it.readStored(rel.Parsed, src)
 	return found{src: src, item: it, relID: rel.ID, byID: matchedByID(rel)}, true
 }
 

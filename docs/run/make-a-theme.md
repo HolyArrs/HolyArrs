@@ -13,6 +13,8 @@ You can make a theme without writing any code. A theme is colours, fonts, a back
 2. Change the **colours**, **fonts**, **background** and **effects**. The app updates as you go, in light and dark.
 3. Name it and save it. It shows under **My themes**, ready to **Apply**.
 
+**Fish tank** and **Santa hat** are offered when the theme brings their pictures, such as Ocean and Christmas from the theme list.
+
 Use your own pictures, or ones you are free to share. Don't use film posters, characters or logos that belong to someone else.
 
 ## Build with AI

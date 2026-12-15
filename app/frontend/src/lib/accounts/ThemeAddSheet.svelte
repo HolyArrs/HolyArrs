@@ -12,7 +12,7 @@
 	import ThemeMini from './ThemeMini.svelte';
 	import { readShared } from './theme-share.ts';
 	import { keepOwnTheme } from './theme.svelte.ts';
-	import { BUILT_IN, SCHEMA, type ThemeFile } from './theme-file.ts';
+	import { BUILT_IN, keepFiles, SCHEMA, type ThemeFile } from './theme-file.ts';
 
 	type Start = { key: string; name: string; file: ThemeFile };
 	let {
@@ -166,6 +166,7 @@
 		const start = options.find((o) => o.key === from)?.file ?? BLANK;
 		const f = structuredClone($state.snapshot(start)) as ThemeFile;
 		const slug = name.trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 28) || 'theme';
+		keepFiles(f);
 		f.id = `${slug}-${Math.random().toString(36).slice(2, 8)}`;
 		f.name = name.trim().slice(0, NAME_MAX);
 		f.author = '';

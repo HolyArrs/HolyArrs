@@ -511,16 +511,37 @@ func FilesOf(ctx context.Context, db *sql.DB, titleID, itemID int64) ([]int64, e
 	return out, rows.Err()
 }
 
+const listForManyWhere = "file_id IN (SELECT value FROM json_each(?)) ORDER BY file_id, place, language, id DESC"
+
 // ListFor lists a File's subtitle rows, newest first within each place.
 func ListFor(ctx context.Context, db *sql.DB, fileID int64) ([]Subtitle, error) {
-	rs, err := database.Select[Subtitle](ctx, db, "subtitles", "file_id = ? ORDER BY place, language, id DESC", fileID)
-	if rs == nil {
-		rs = []Subtitle{}
+	m, err := ListForMany(ctx, db, []int64{fileID})
+	if rs := m[fileID]; rs != nil {
+		return rs, err
+	}
+	return []Subtitle{}, err
+}
+
+// ListForMany lists subtitle rows for many Files in one query, grouped by file_id
+// in the same order as ListFor.
+func ListForMany(ctx context.Context, db database.Lister, fileIDs []int64) (map[int64][]Subtitle, error) {
+	out := make(map[int64][]Subtitle, len(fileIDs))
+	if len(fileIDs) == 0 {
+		return out, nil
+	}
+	raw, err := json.Marshal(fileIDs)
+	if err != nil {
+		return nil, err
+	}
+	rs, err := database.Select[Subtitle](ctx, db, "subtitles", listForManyWhere, string(raw))
+	if err != nil {
+		return nil, err
 	}
 	for i := range rs {
 		rs[i].Picture = rs[i].Place == "built_in" && rs[i].Codec != nil && container.PictureCodec(*rs[i].Codec)
+		out[rs[i].FileID] = append(out[rs[i].FileID], rs[i])
 	}
-	return rs, err
+	return out, nil
 }
 
 func fmtWant(w Want) string {

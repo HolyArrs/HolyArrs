@@ -182,6 +182,9 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 					j.Files = full.Files
 				}
 			}
+			if ok && j.State == StateDownloading {
+				m.packEarly(ctx, dr, &d, e, dst)
+			}
 			if m.applyPaused(ctx, dr, d, j, ok, dst, restarted, pause) {
 				active++
 			}
@@ -558,6 +561,10 @@ func (m *Manager) stateMoved(ctx context.Context, from string, d *domain.Downloa
 	}
 	for _, sid := range d.SlotIDs {
 		if to != "" {
+			var sl mediafiles.Slot
+			if mediafiles.LoadSlot(ctx, m.Store.Read(), sid, &sl) == nil && sl.ActiveDownloadID != nil && *sl.ActiveDownloadID != d.ID {
+				continue // another download fills it now
+			}
 			if err := mediafiles.MoveSlot(ctx, m.Store, sid, to, reason, domain.System); err == nil {
 				m.publish("slot", map[string]any{"id": sid, "state": to, "reason": reason})
 			}

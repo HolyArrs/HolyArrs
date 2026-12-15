@@ -22,6 +22,9 @@ const seasonAsks = 6
 
 var seasonWait = 3 * time.Second
 
+// SeasonNames lets another module's list (Downloads) name episodes as these pages do.
+var SeasonNames = seasonNames
+
 // seasonNames is the page language's episode names of a trusted TMDB show,
 // by TMDB season and episode number. A season TMDB cannot read keeps English.
 func seasonNames(ctx context.Context, md metadata.Provider, tmdbID, lang string, seasons []int) map[[2]int]string {

@@ -245,7 +245,8 @@ func GrabLink(ctx context.Context, s *database.Store, sec SecretReader, rel doma
 		}
 		return "", fmt.Errorf("the Release's Source: %w", err)
 	}
-	return grabWithSource(ctx, src, sec, rel.LinkRef, hasHidden)
+	// A Release stored by an older version may still hold a link that names no server.
+	return grabWithSource(ctx, src, sec, fullLink(src.URL, src.Format, rel.LinkRef), hasHidden)
 }
 
 func toMap(v any) map[string]any {
@@ -533,11 +534,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, restState(c, from), reason, by)
 				s.publish("slot", map[string]any{"id": slotID, "state": restState(c, from), "reason": reason})
 			}
-			s.addEvent(ctx, by, &jobID, ti.ID, slotID, EventSearchFailed, reason, noted(data, note))
-			if !failed {
-				return nil
-			}
-			return errors.New(reason)
+			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show)
 		}
 		dropped, droppedBy = q.drops.total()
 		if dropped > 0 {

@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { plexPort, plexServerToken } from '../fakes/index.mjs';
+import { jellyfinPort, jellyKey, plexPort, plexServerToken } from '../fakes/index.mjs';
 import { noSidewaysScroll, owner, signIn } from '../helpers/helpers.ts';
 
 test('Plex playback is opt-in and a resumed play appears once in history', async ({ page }) => {
@@ -93,5 +93,78 @@ test('Plex playback is opt-in and a resumed play appears once in history', async
 			headers: { 'X-CSRF-Token': csrf },
 			data: { delete_files: false, never_add: false, apply: true }
 		});
+	}
+});
+
+test('Jellyfin playback shows while it streams and is kept in history', async ({ page }) => {
+	test.setTimeout(60_000);
+	await signIn(page, owner());
+	const { csrf } = await (await page.request.get('/api/v1/auth/me')).json();
+	const jellyfin = `http://127.0.0.1:${jellyfinPort}`;
+	const added = await page.request.post('/api/v1/media-servers', {
+		headers: { 'X-CSRF-Token': csrf },
+		data: { name: 'Playback Lab Jellyfin', kind: 'jellyfin', url: jellyfin, token: jellyKey, allow_local_network: true }
+	});
+	expect(added.status()).toBe(201);
+	const { id } = await added.json();
+	let second = 0;
+	const stream = async (playing: boolean) => {
+		const data = !playing ? [] : [{
+			Id: 'jf-session', UserId: 'jf-1', UserName: 'Demo Viewer', DeviceName: 'Demo TV', RemoteEndPoint: '192.168.1.20',
+			NowPlayingItem: { Id: 'f00d', Type: 'Movie', Name: 'Moonlit Station', RunTimeTicks: 600_000_000, ProviderIds: { Tmdb: '900415' }, ImageTags: { Primary: 'a' } },
+			PlayState: { PositionTicks: 50_000_000, IsPaused: false, PlayMethod: 'DirectPlay' }
+		}];
+		expect((await page.request.put(`${jellyfin}/lab/sessions`, { data })).status()).toBe(204);
+	};
+
+	try {
+		await stream(true);
+		await page.goto('/settings/media-servers');
+		await page.getByTestId('playback-monitoring').getByRole('checkbox', { name: 'Playback Lab Jellyfin' }).check();
+		await page.getByRole('link', { name: 'Playback', exact: true }).first().click();
+
+		const panel = page.getByRole('region', { name: 'Playback', exact: true });
+		await expect(panel.getByText('Moonlit Station')).toBeVisible({ timeout: 15_000 });
+		await expect(panel.getByText('Demo Viewer · Demo TV')).toBeVisible();
+		await expect(panel.getByText('Direct play')).toBeVisible();
+		await expect.poll(() => panel.locator('.streams img').evaluate((img) => img instanceof HTMLImageElement && img.complete && img.naturalWidth > 0)).toBe(true);
+		await stream(false);
+		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible({ timeout: 15_000 });
+		await panel.getByText('Details', { exact: true }).click();
+		await expect(panel.getByText('LAN', { exact: true })).toBeVisible();
+		await expect(panel.getByTestId('buffering-observed')).toHaveCount(0);
+
+		// A second server: the page opens on both together, and each can still be seen alone.
+		const plex = await page.request.post('/api/v1/media-servers', {
+			headers: { 'X-CSRF-Token': csrf },
+			data: { name: 'Playback Lab Plex 2', kind: 'plex', url: `http://127.0.0.1:${plexPort}`, token: plexServerToken, allow_local_network: true, monitor_playback: true }
+		});
+		expect(plex.status()).toBe(201);
+		second = (await plex.json()).id;
+		await page.goto('/activity/playback');
+		const picker = page.getByLabel('Server', { exact: true });
+		await expect(picker.locator('option')).toHaveText(['All servers', 'Playback Lab Jellyfin', 'Playback Lab Plex 2']);
+		await expect(picker).toHaveValue('all');
+		await expect(panel.locator('.history').getByText('Demo Viewer · Demo TV · Playback Lab Jellyfin · Direct play')).toBeVisible();
+		await expect(panel.getByTestId('playback-days')).toHaveCount(0);
+		await panel.getByRole('radio', { name: '7 days' }).click();
+		await expect(panel.getByTestId('playback-days').getByRole('heading', { name: 'Plays per day' })).toBeVisible();
+		await expect(panel.getByTestId('playback-days').locator('.slot')).toHaveCount(7);
+		const chart = panel.getByRole('slider', { name: 'Plays per day' });
+		await expect(chart).toHaveAttribute('aria-valuetext', /1 play/);
+		await chart.press('Home');
+		await expect(chart).toHaveAttribute('aria-valuetext', /0 plays/);
+		await panel.getByRole('radio', { name: '90 days' }).click();
+		await expect(panel.getByRole('heading', { name: 'Plays per week' })).toBeVisible();
+		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();
+
+		await page.setViewportSize({ width: 390, height: 844 });
+		await noSidewaysScroll(page);
+		await picker.selectOption({ label: 'Playback Lab Plex 2' });
+		await expect(panel.getByTestId('playback-metrics').getByText('0 plays', { exact: true })).toBeVisible();
+	} finally {
+		await stream(false);
+		if (second) await page.request.delete(`/api/v1/media-servers/${second}`, { headers: { 'X-CSRF-Token': csrf } });
+		await page.request.delete(`/api/v1/media-servers/${id}`, { headers: { 'X-CSRF-Token': csrf } });
 	}
 });

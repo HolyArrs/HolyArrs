@@ -67,3 +67,31 @@ test('a long custom quality set name leaves the presets readable, desktop and ph
 		for (const m of made) await call('DELETE', `/pick-rules/${m}`);
 	}
 });
+
+// #2209: a ready-made set whose steps were edited is described by what it picks, in full on a phone.
+test('an edited ready-made set says what it picks', async ({ page }) => {
+	await signIn(page, owner());
+	const call = await api(page);
+	const { titles } = (await (await call('GET', '/titles')).json()) as { titles: { id: number; name: string }[] };
+	const id = titles.find((x) => x.name === 'Marigold Bellows')!.id;
+	const rules = ((await (await call('GET', `/titles/${id}`)).json()) as { pick_rules_id: number }).pick_rules_id;
+	const set = (await (await call('GET', `/pick-rules/${rules}`)).json()) as { name: string; kinds: string[]; body: { steps: { quality: string; allowed: boolean }[]; good_enough_at: string } };
+	const on = ['720p_tv', '720p_web', '2160p_web'];
+	const body = { ...set.body, steps: set.body.steps.map((x) => ({ ...x, allowed: on.includes(x.quality) })), good_enough_at: '2160p_web' };
+	const row = page.getByTestId('quality-row').locator('small');
+	try {
+		expect((await call('PUT', `/pick-rules/${rules}`, { name: set.name, kinds: set.kinds, body })).ok()).toBe(true);
+		for (const width of [1280, 390, 320]) {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto(`/library/${id}?tab=library`);
+			await expect(row).toHaveText('Edited: 720p TV to 720p web · 4K web (2160p). Good enough at 4K web (2160p)', { timeout: 20_000 });
+			expect(await row.evaluate((e) => e.scrollWidth > e.clientWidth + 1), `cut off at ${width}`).toBe(false);
+			expect((await fits(page, 'quality-row')).clipped, `at ${width}`).toEqual([]);
+		}
+		await expect(page.getByText(`${set.name}, edited`, { exact: true })).toBeVisible();
+	} finally {
+		expect((await call('PUT', `/pick-rules/${rules}`, { name: set.name, kinds: set.kinds, body: set.body })).ok()).toBe(true);
+	}
+	await page.reload();
+	await expect(row).not.toContainText('Edited', { timeout: 20_000 });
+});

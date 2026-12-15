@@ -2,7 +2,10 @@ package library
 
 import (
 	"context"
+	"errors"
+	"io/fs"
 	"os"
+	"path/filepath"
 	"sort"
 	"strings"
 
@@ -14,12 +17,14 @@ import (
 // filesystem lookup caches a rename plan reads, so each is read once for the
 // whole plan instead of once per file.
 type planRows struct {
-	versions  map[int64]mediafiles.Version
-	folders   map[int64]mediafiles.LibraryFolder
-	slotItems map[int64]mediafiles.Item
-	rootOK    map[string]bool
-	inside    map[string]bool
-	dirs      map[string]*dirIndex
+	versions        map[int64]mediafiles.Version
+	versionsByTitle map[int64][]mediafiles.Version
+	folders         map[int64]mediafiles.LibraryFolder
+	slotItems       map[int64]mediafiles.Item
+	rootOK          map[string]bool
+	inside          map[string]bool
+	dirs            map[string]*dirIndex
+	liveFolders     map[int64]map[string][]int64 // nil until a movie would move
 }
 
 func (r *planRows) statRootOK(root string) bool {
@@ -35,6 +40,9 @@ func (r *planRows) statRootOK(root string) bool {
 	return ok
 }
 
+// insideReal is importer.InsideReal, remembered for the plan. A plain folder,
+// or one not there yet, is inside when its parent is: that saves resolving the
+// whole Library path again for every title. Anything else is checked in full.
 func (r *planRows) insideReal(root, dir string) bool {
 	if r.inside == nil {
 		r.inside = map[string]bool{}
@@ -43,7 +51,12 @@ func (r *planRows) insideReal(root, dir string) bool {
 	if ok, seen := r.inside[key]; seen {
 		return ok
 	}
-	ok := importer.InsideReal(root, dir)
+	ok := false
+	if strings.HasPrefix(dir, filepath.Clean(root)+string(filepath.Separator)) {
+		fi, err := os.Lstat(dir)
+		ok = (err == nil && fi.IsDir() || errors.Is(err, fs.ErrNotExist)) && r.insideReal(root, filepath.Dir(dir))
+	}
+	ok = ok || importer.InsideReal(root, dir)
 	r.inside[key] = ok
 	return ok
 }
@@ -54,21 +67,62 @@ func (r *planRows) insideReal(root, dir string) bool {
 // not scanned again for each of them. Names outside ASCII get every entry,
 // as case folding there is not a plain lower-casing.
 func (r *planRows) readDir(dir, base string) ([]os.DirEntry, bool) {
+	d := r.index(dir)
+	if d == nil {
+		return nil, false
+	}
+	return d.startingWith(base + "."), true
+}
+
+// index reads a folder once per plan; nil when it cannot be read.
+func (r *planRows) index(dir string) *dirIndex {
 	if r.dirs == nil {
 		r.dirs = map[string]*dirIndex{}
 	}
 	d, seen := r.dirs[dir]
 	if !seen {
-		ents, err := os.ReadDir(dir)
-		if err == nil {
+		if ents, err := os.ReadDir(dir); err == nil {
 			d = newDirIndex(ents)
 		}
 		r.dirs[dir] = d
 	}
-	if d == nil {
-		return nil, false
+	return d
+}
+
+// liveFolderIndex reads every live Version's folder once: Library folder ->
+// lowercase folder -> Version ids.
+func liveFolderIndex(ctx context.Context, db Reader) (map[int64]map[string][]int64, error) {
+	uses, err := mediafiles.LiveVersionFolders(ctx, db)
+	if err != nil {
+		return nil, err
 	}
-	return d.startingWith(base + "."), true
+	out := map[int64]map[string][]int64{}
+	for _, u := range uses {
+		if out[u.LibraryFolderID] == nil {
+			out[u.LibraryFolderID] = map[string][]int64{}
+		}
+		k := strings.ToLower(u.Folder)
+		out[u.LibraryFolderID][k] = append(out[u.LibraryFolderID][k], u.VersionID)
+	}
+	return out, nil
+}
+
+// folderUsedByOther says whether another live Version already holds folder in
+// the Library folder lf, in any case. The index is read at the first movie
+// that would move, so a plan that moves none never reads it.
+func (r *planRows) folderUsedByOther(ctx context.Context, db Reader, lf, version int64, folder string) (bool, error) {
+	if r.liveFolders == nil {
+		var err error
+		if r.liveFolders, err = liveFolderIndex(ctx, db); err != nil {
+			return false, err
+		}
+	}
+	for _, id := range r.liveFolders[lf][strings.ToLower(folder)] {
+		if id != version {
+			return true, nil
+		}
+	}
+	return false, nil
 }
 
 // dirIndex is a folder's entries with their lower-case names in order.
@@ -121,12 +175,13 @@ func isASCII(s string) bool {
 // mainFiles reads the main Files of the Titles in one go, by Title, in id
 // order, with their Versions, every Library folder, and the Items of their
 // Slots (for shows and music).
-func mainFiles(ctx context.Context, db Reader, titles []mediafiles.Title) (map[int64][]mediafiles.File, planRows, error) {
-	rows := planRows{
-		versions: map[int64]mediafiles.Version{},
-		folders:  map[int64]mediafiles.LibraryFolder{},
-		rootOK:   map[string]bool{},
-		inside:   map[string]bool{},
+func mainFiles(ctx context.Context, db Reader, titles []mediafiles.Title) (map[int64][]mediafiles.File, *planRows, error) {
+	rows := &planRows{
+		versions:        map[int64]mediafiles.Version{},
+		versionsByTitle: map[int64][]mediafiles.Version{},
+		folders:         map[int64]mediafiles.LibraryFolder{},
+		rootOK:          map[string]bool{},
+		inside:          map[string]bool{},
 	}
 	ids := make([]int64, len(titles))
 	kindByID := make(map[int64]string, len(titles))
@@ -140,6 +195,10 @@ func mainFiles(ctx context.Context, db Reader, titles []mediafiles.Title) (map[i
 	}
 	for _, v := range vs {
 		rows.versions[v.ID] = v
+		rows.versionsByTitle[v.TitleID] = append(rows.versionsByTitle[v.TitleID], v)
+	}
+	for _, list := range rows.versionsByTitle {
+		sort.Slice(list, func(i, j int) bool { return list[i].ID < list[j].ID })
 	}
 	for _, lf := range lfs {
 		rows.folders[lf.ID] = lf

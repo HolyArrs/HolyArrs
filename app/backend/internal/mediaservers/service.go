@@ -109,7 +109,7 @@ func fill(in Input, m *domain.MediaServer, isNew bool) error {
 	}
 	m.Name, m.PathFrom, m.PathTo, m.WebURL = name, from, to, web
 	m.Enabled = orKeep(in.Enabled, m.Enabled)
-	m.MonitorPlayback = m.Kind == "plex" && orKeep(in.MonitorPlayback, m.MonitorPlayback)
+	m.MonitorPlayback = monitorsPlayback(m.Kind) && orKeep(in.MonitorPlayback, m.MonitorPlayback)
 	m.OnImport, m.OnRename, m.OnDelete = orKeep(in.OnImport, m.OnImport), orKeep(in.OnRename, m.OnRename), orKeep(in.OnDelete, m.OnDelete)
 	m.AllowLocal = orKeep(in.AllowLocal, m.AllowLocal)
 	m.PlainPassword = orKeep(in.PlainPassword, m.PlainPassword) && m.Kind == "subsonic"

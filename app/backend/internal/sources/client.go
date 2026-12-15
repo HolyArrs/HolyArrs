@@ -531,9 +531,10 @@ type Item struct {
 	TMDb int
 	IMDb string
 	// Languages are the audio languages the Source sends for the release
-	// (Torznab/Newznab "language"); when set they win over the languages
-	// read from the name, as in the old apps.
-	Languages []string
+	// (Torznab/Newznab "language"); see parseItem for when they count.
+	// AudioListed says they come from the file's own report.
+	Languages   []string
+	AudioListed bool
 }
 
 type rssXML struct {
@@ -677,7 +678,36 @@ func (c *Client) searchWith(ctx context.Context, q Query, caps Caps, v url.Value
 	if err != nil {
 		return nil, err
 	}
-	return parseItems(body, c.cfg.Protocol)
+	return c.items(body)
+}
+
+// items reads a result answer. A link that names no server, as RundfunkArr's
+// does, is read from the Source's own address, without the key in its query.
+func (c *Client) items(body []byte) ([]Item, error) {
+	items, err := parseItems(body, c.cfg.Protocol)
+	if err != nil {
+		return nil, err
+	}
+	for n := range items {
+		items[n].Link = fullLink(c.cfg.URL, c.cfg.Format, items[n].Link)
+	}
+	return items, nil
+}
+
+// fullLink completes a link that names no server from its Source's address.
+func fullLink(source, format, link string) string {
+	ref, err := url.Parse(link)
+	if err != nil || ref.Scheme != "" || link == "" || format == "site" {
+		return link
+	}
+	if format != "rss" {
+		source = feedAddress(source)
+	}
+	base, err := url.Parse(source)
+	if err != nil || base.Host == "" {
+		return link
+	}
+	return base.ResolveReference(ref).String()
 }
 
 // withSubCategories adds to each parent category asked (2000, 5000: a whole
@@ -732,7 +762,7 @@ func (c *Client) feed(ctx context.Context, categories []int, observer func(strin
 	if err != nil {
 		return nil, err
 	}
-	return parseItems(body, c.cfg.Protocol)
+	return c.items(body)
 }
 
 // Test checks that the Source answers: its caps for Torznab and Newznab, its

@@ -75,6 +75,8 @@ type ThemeFile struct {
 	Name    string `json:"name"`
 	Author  string `json:"author"`
 	Version string `json:"version"`
+	// From is the theme pack a copy takes its pictures and videos from.
+	From string `json:"from,omitempty"`
 	// Description is the About text; Contact an https link or an email.
 	Description string            `json:"description,omitempty"`
 	Contact     string            `json:"contact,omitempty"`
@@ -224,6 +226,9 @@ func CheckTheme(b []byte) (ThemeFile, []ThemeNudge, error) {
 			Speed:     jsRound(themeNum(ef["speed"], themeRules.Effects.Speed)*10) / 10,
 			Tint:      themePick(ef["tint"], themeRules.Effects.Tint),
 		},
+	}
+	if s, _ := raw["from"].(string); themeIDRe.MatchString(s) && s != id {
+		t.From = s
 	}
 	if t.Effects.Tint == "custom" {
 		if s, ok := ef["tintColour"].(string); ok {

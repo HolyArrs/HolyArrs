@@ -64,6 +64,8 @@ Searches for a Version also read the language tags in each Release name, such as
 - A name with no language tag counts as the title's original language, unless its Source says otherwise (below).
 - A name that clearly lacks a language the Version needs is refused.
 - `MULTI`, or `DUAL` with no language named, may hold any language, so these names only get a warning.
+- A language in the name wins over the language tag a Source sends with it. The Source's tag counts when the name shows no language, or is `MULTI` or `DUAL`.
+- UNIT3D Sources read the languages from the file's own media report, so those win over the name.
 - Subtitle tags such as `VOSTFR` or `SUBFRENCH` never count as audio.
 
 The file's real tracks are still checked on import.

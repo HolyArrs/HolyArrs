@@ -24,6 +24,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -147,7 +148,7 @@ type Auth struct {
 	inviteJoins inviteJoinLimit
 	// plexJoins serialises invite joins that may share Plex libraries.
 	plexJoins sync.Mutex
-	envReset    bool // HOLYARRS_RESET_OWNER made a code at start-up
+	envReset  bool // HOLYARRS_RESET_OWNER made a code at start-up
 }
 
 // Options tunes Auth.
@@ -199,6 +200,11 @@ func New(s *database.Store, opt Options) *Auth {
 	if a.http == nil {
 		a.http = &http.Client{Timeout: 15 * time.Second}
 	}
+	plex := *a.http // its calls carry X-Plex-Token
+	if plex.CheckRedirect == nil {
+		plex.CheckRedirect = outbound.SameOriginRedirect
+	}
+	a.http = &plex
 	server := *a.http
 	server.CheckRedirect = func(*http.Request, []*http.Request) error { return http.ErrUseLastResponse }
 	a.server = &server

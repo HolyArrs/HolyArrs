@@ -4,10 +4,12 @@ import (
 	"context"
 	"encoding/xml"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -16,6 +18,7 @@ import (
 
 const PlaybackPollInterval = 5 * time.Second
 const playbackMaxGap = 2 * PlaybackPollInterval
+const playbackTimeout = 4 * time.Second
 
 type playbackKey struct {
 	Session string
@@ -150,18 +153,31 @@ func playbackPlayerState(state string) string {
 	}
 }
 
-// PollPlayback observes only the Plex connections whose owners enabled monitoring.
+// monitorsPlayback reports the kinds of server whose streams can be read.
+func monitorsPlayback(kind string) bool {
+	return kind == "plex" || kind == "jellyfin" || kind == "emby"
+}
+
+// PollPlayback observes only the connections whose owners enabled monitoring.
 func (l *Linker) PollPlayback(ctx context.Context) error {
 	servers, err := playbackServers(ctx, l.Store.Read())
 	if err != nil {
 		return err
 	}
-	var errs []error
-	for _, server := range servers {
-		if err := l.pollPlaybackSource(ctx, server); err != nil {
-			errs = append(errs, err)
-		}
+	// All at once: a server that hangs must not cost the others watch time.
+	errs := make([]error, len(servers))
+	var wg sync.WaitGroup
+	for i, server := range servers {
+		wg.Go(func() {
+			defer func() {
+				if p := recover(); p != nil {
+					errs[i] = fmt.Errorf("playback check panicked (%T)", p) // the type only: the text may hold a secret
+				}
+			}()
+			errs[i] = l.pollPlaybackSource(ctx, server)
+		})
 	}
+	wg.Wait()
 	return errors.Join(errs...)
 }
 
@@ -169,19 +185,42 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 	if ctx.Err() != nil {
 		return ctx.Err()
 	}
-	request, cancel := context.WithTimeout(ctx, 4*time.Second)
-	body, err := l.do(request, server.MediaServer, http.MethodGet, "/status/sessions?includeGuids=1", nil) // External API path
-	cancel()
+	// One limit for the streams and every lookup: a longer pass would leave a gap in all servers' watch time.
+	request, cancel := context.WithTimeout(ctx, playbackTimeout)
+	defer cancel()
+	var body []byte
+	var err error
+	parse := parsePlayback
+	if server.Kind == "plex" {
+		body, err = l.do(request, server.MediaServer, http.MethodGet, "/status/sessions?includeGuids=1", nil) // External API path
+	} else {
+		parse = func(body []byte) (map[playbackKey]playbackSample, error) {
+			return parseJellyPlayback(body, func(item, source string) (jellyCopy, bool) {
+				return l.jellyCopyOf(request, server.MediaServer, item, source)
+			})
+		}
+		body, err = l.sessions(request, server.MediaServer)
+	}
 	if err != nil {
 		return storePlaybackUnavailable(ctx, l.Store, server.ID, server.Generation)
 	}
-	samples, err := parsePlayback(body)
+	samples, err := parse(body)
 	if err != nil {
 		return storePlaybackUnavailable(ctx, l.Store, server.ID, server.Generation)
 	}
 	for key, sample := range samples {
-		if sample.showKey != "" {
-			sample.guids = append(sample.guids, l.showGUIDs(ctx, server.MediaServer, sample.showKey)...)
+		switch {
+		case server.Kind != "plex":
+			item := sample.showKey // an episode is matched by its series
+			if item == "" && sample.kind == "movie" && len(sample.guids) == 0 {
+				item = sample.key.Item
+			}
+			if item != "" {
+				sample.guids = l.jellyItemGUIDs(request, server.MediaServer, item)
+				samples[key] = sample
+			}
+		case sample.showKey != "":
+			sample.guids = append(sample.guids, l.showGUIDs(request, server.MediaServer, sample.showKey)...)
 			samples[key] = sample
 		}
 	}
@@ -200,7 +239,7 @@ func (l *Linker) showGUIDs(ctx context.Context, m domain.MediaServer, key string
 	if ids, ok := l.playbackShows.Load(cacheKey); ok {
 		return ids.([]string)
 	}
-	request, cancel := context.WithTimeout(ctx, 4*time.Second)
+	request, cancel := context.WithTimeout(ctx, playbackTimeout)
 	defer cancel()
 	b, err := l.do(request, m, http.MethodGet, "/library/metadata/"+url.PathEscape(key), nil) // External API path
 	if err != nil {

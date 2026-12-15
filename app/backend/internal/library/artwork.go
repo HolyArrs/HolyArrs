@@ -628,12 +628,11 @@ func (c *ArtworkCache) trim() {
 	}
 	var fs []f
 	var total int64
+	kept := keptSet(es)
 	for _, e := range es {
-		if e.IsDir() || strings.HasPrefix(e.Name(), ".") {
+		// A kept one is a plugin's picture: it can't be fetched again.
+		if e.IsDir() || strings.HasPrefix(e.Name(), ".") || kept[e.Name()] {
 			continue
-		}
-		if _, err := os.Stat(filepath.Join(c.Dir, keepName(e.Name()))); err == nil {
-			continue // a plugin's picture: it can't be fetched again
 		}
 		if in, err := e.Info(); err == nil {
 			fs = append(fs, f{filepath.Join(c.Dir, e.Name()), in.Size(), in.ModTime()})

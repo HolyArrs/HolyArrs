@@ -118,6 +118,12 @@
 				<Chip label={t('mediafiles.filter.missing')} icon="subtitle" count={counts.subs} selected={!!filter.subs} onclick={() => setFilter({ subs: !filter.subs })} />
 			</div>
 		{/if}
+		{#if counts.mine || filter.mine}
+			<h3 class="sf-h">{t('mediafiles.myStuff')}</h3>
+			<div class="sf-chips">
+				<Chip label={t('mediafiles.myStuff')} icon="bellOn" count={loaded ? counts.mine : undefined} selected={!!filter.mine} onclick={() => setFilter({ mine: !filter.mine })} />
+			</div>
+		{/if}
 		{#if anyoneWatched && kind !== 'artist' && (counts.watched || filter.watched)}
 			<h3 class="sf-h">{t('mediafiles.watched.all')}</h3>
 			<div class="sf-chips">

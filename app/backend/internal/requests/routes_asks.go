@@ -105,7 +105,18 @@ func (h *AskHandlers) askError(w http.ResponseWriter, err error) {
 	}
 }
 
+// askViews reads asks as the person reading may see them.
 func (h *AskHandlers) askViews(r *http.Request, where string, args ...any) ([]View, error) {
+	vs, err := h.readAsks(r, where, args...)
+	if err == nil {
+		h.addDetail(r, vs)
+	}
+	return vs, err
+}
+
+// readAsks is askViews without addDetail, which must run on every ask sent:
+// it also hides from members who decided.
+func (h *AskHandlers) readAsks(r *http.Request, where string, args ...any) ([]View, error) {
 	// Asks of a Library part hidden from the person stay out (#1346).
 	if hide := (metadata.View{Hidden: h.Person(r).Hidden}).HiddenKinds(); len(hide) > 0 {
 		where = "(" + where + ") AND a.kind NOT IN (?" + strings.Repeat(",?", len(hide)-1) + ")"
@@ -125,6 +136,12 @@ func (h *AskHandlers) askViews(r *http.Request, where string, args ...any) ([]Vi
 			vs[i].Mine = vs[i].Mine || p.ID == me
 		}
 	}
+	return vs, nil
+}
+
+// addDetail fills what only the asks sent need, so a list reads it for its
+// page and not for every ask.
+func (h *AskHandlers) addDetail(r *http.Request, vs []View) {
 	// Where each approved ask is now: the search's own words for
 	// why one waits are for people who approve.
 	h.Svc.AddSteps(r.Context(), vs, mayApprove(r))
@@ -136,7 +153,6 @@ func (h *AskHandlers) askViews(r *http.Request, where string, args ...any) ([]Vi
 	} else {
 		HideDeciderNames(vs)
 	}
-	return vs, nil
 }
 
 // listAsks lists everyone's asks for people who approve and for plugins,
@@ -164,7 +180,7 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		where = append(where, "a.state = ?")
 		args = append(args, st)
 	}
-	vs, err := h.askViews(r, strings.Join(where, " AND "), args...)
+	vs, err := h.readAsks(r, strings.Join(where, " AND "), args...)
 	if err != nil {
 		webserver.Internal(w, "api", err)
 		return
@@ -193,6 +209,7 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 	off, _ := strconv.Atoi(r.URL.Query().Get("offset"))
 	vs = vs[min(max(off, 0), len(vs)):]
 	vs = vs[:min(len(vs), askLimitParam(r, 200))]
+	h.addDetail(r, vs)
 	// Only the page sent: approvers see progress on every ask, others on their own.
 	h.addDownloads(r.Context(), vs, mayApprove(r))
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"asks": vs, "counts": counts, "total": total})

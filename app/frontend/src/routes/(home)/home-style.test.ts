@@ -27,6 +27,7 @@ describe('Home page styles', () => {
 		expect(narrow).toMatch(/\.wide-only\s*\{[^}]*display:\s*none/);
 		expect(narrow).toMatch(/\.phone-only\s*\{[^}]*display:\s*flex/);
 		expect(narrow).toMatch(/\.note\s*\{[^}]*flex-basis:\s*100%/);
+		expect(media('(max-width: 767px)')).toMatch(/\.note\s*\{[^}]*flex-basis:\s*100%/);
 	});
 	it('makes the Home | System switch a 44px tap on phones', () => {
 		expect(media('(max-width: 767px)')).toMatch(/.top-row .ui-seg button\s*\{[^}]*min-height:\s*44px/);

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.0: themes, 1080p and 4K side by side, and many more sites.** 1.3.32 added a desktop Tags menu, 6 fixes and 3 security fixes. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.1: season packs import episode by episode, Jellyfin and Emby playback, and faster big Libraries.** 1.4.0 added themes, 1080p and 4K side by side, and many more sites. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >

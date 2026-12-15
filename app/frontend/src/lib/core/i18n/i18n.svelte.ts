@@ -120,6 +120,12 @@ export function pluralKey(base: string, n: number, l: string = lang.value): stri
 	return `${base}.${new Intl.PluralRules(l === 'en' ? 'en' : bcp47(l as Locale)).select(n)}`;
 }
 
+/** A counted line whose single key was split into plural forms: a pack that has only the old line keeps showing it until it gains the forms. */
+export function pluralOr(base: string, n: number, old: string, vars?: Record<string, string | number>): string {
+	const k = pluralKey(base, n);
+	return t(lang.value !== 'en' && lang.words[k] === en[k] && lang.words[old] !== undefined && lang.words[old] !== en[old] ? old : k, vars);
+}
+
 /** A counted line with the right plural form for the app's language. */
 export function tn(base: string, n: number): string {
 	return t(pluralKey(base, n), { n });

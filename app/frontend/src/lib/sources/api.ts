@@ -193,6 +193,12 @@ const suggested = ['knaben', 'thepiratebay', 'yts', 'eztv', 'nyaa', 'subsplease'
 const animeSites = ['subsplease', 'nyaa', 'acgrip', 'mikan', 'tokyotoshokan', 'bangumimoe'];
 const siteLanguage: Record<string, string> = { torrent9: 'fr', bigfangroup: 'ru', acgrip: 'zh', mikan: 'zh', bangumimoe: 'zh' };
 
+// cookieSite says whether a built-in site signs in only with the browser cookie.
+export function cookieSite(id: string): boolean {
+	const s = builtInSites.find((x) => x.id === id);
+	return !!(s as { cookie?: boolean } | undefined)?.cookie;
+}
+
 export type SiteChoice = (typeof builtInSites)[number] & { anime: boolean; language: string; suggested: boolean };
 export type SiteFilter = 'all' | 'movie' | 'tv' | 'music' | 'anime';
 
@@ -265,7 +271,9 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 			? f.site_login === 'cookie'
 				? { site_login: 'cookie', site_agent: f.site_agent.trim() }
 				: { site_login: 'passkey', site_user: f.site_user.trim() }
-			: {}),
+			: f.format === 'site' && cookieSite(f.site)
+				? { site_agent: f.site_agent.trim() }
+				: {}),
 		protocol: f.format === 'site' ? 'torrent' : f.protocol,
 		url: f.url.trim(),
 		api_key: f.api_key,

@@ -128,8 +128,11 @@ func NewService(o ServiceOptions) (*Service, error) {
 	return &Service{base: u.String(), access: o.Access, http: &cl}, nil
 }
 
+// serviceCallTimeout ends one call to the server, waits and re-asks included.
+const serviceCallTimeout = 18 * time.Second
+
 func serviceContext(ctx context.Context) (context.Context, context.CancelFunc) {
-	return context.WithTimeout(ctx, 18*time.Second)
+	return context.WithTimeout(ctx, serviceCallTimeout)
 }
 
 func serviceFallback(ctx context.Context, err error) bool {

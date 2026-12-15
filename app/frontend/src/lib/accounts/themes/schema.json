@@ -73,7 +73,9 @@
 			"iconTiles": ["rainbow", "accent"],
 			"pickedStyle": ["fill", "tint"],
 			"shelfHalo": false,
-			"accentFill": [40, 88, 88]
+			"accentFill": [40, 88, 88],
+			"hat": "asset:image",
+			"hatStill": "asset:image"
 		},
 		"particles": {
 			"drawMode": ["auto", "dark"],

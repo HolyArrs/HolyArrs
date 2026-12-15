@@ -59,7 +59,8 @@
 	const subsOwn = $derived(subs?.wishes.find((w) => w.item_id === ep?.id));
 	// No wish means the show default; a wish with no languages means off.
 	const subsMode = $derived<'default' | 'off' | 'custom'>(!subsOwn ? 'default' : subsOwn.languages.length ? 'custom' : 'off');
-	const subsFile = $derived(subs?.files.find((f) => f.item_id === ep?.id));
+	// One File can hold two episodes, so it may carry the other one's item_id.
+	const subsFile = $derived(subs?.files[0]);
 	const subsHint = $derived.by(() => {
 		if (subsMode === 'off') return t('shows.sheet.noSubs');
 		const wanted = subsFile?.wish?.languages ?? subsOwn?.languages ?? [];
@@ -115,11 +116,14 @@
 				.get<{ episodes?: { number: number; overview?: string }[] }>(`/metadata/show/${encodeURIComponent(tmdb)}/seasons/${e.season}`)
 				.then((r) => (story = r.episodes?.find((x) => x.number === e.episode)?.overview ?? ''), () => {});
 	});
-	$effect(() => { if (open && ep && manage) { subsMore = false; void loadSubs(); } });
+	$effect(() => { if (open && ep && manage) { subs = null; subsMore = false; void loadSubs(); } });
 
 	async function loadSubs() {
-		if (!ep) return;
-		try { subs = await api.get<TitleSubtitles>(`/titles/${titleId}/subtitles`); } catch { subs = null; }
+		const id = ep?.id;
+		if (!id) return;
+		let got: TitleSubtitles | null = null;
+		try { got = await api.get<TitleSubtitles>(`/titles/${titleId}/subtitles?item_id=${id}`); } catch { /* shown as not loaded */ }
+		if (ep?.id === id) subs = got; // a late answer for another episode is dropped
 	}
 	async function setSubs(mode: 'default' | 'off') {
 		if (!ep || mode === subsMode) return;

@@ -26,12 +26,22 @@ const PageCSP = "sandbox allow-scripts allow-forms; default-src 'none'; script-s
 func (h *Handlers) pages(w http.ResponseWriter, r *http.Request) {
 	who, _ := webserver.From(r.Context())
 	ps := []PluginPage{}
+	var pins map[string]map[string]Place
+	if h.Pinned != nil {
+		pins = h.Pinned()
+	}
 	for _, p := range h.Reg.Pages() {
 		if !h.mayOpen(who, p.Plugin, p.ID) {
 			continue
 		}
 		if h.Name != nil {
 			p.PluginName = h.Name(p.Plugin)
+		}
+		if at, ok := pins[p.Plugin][p.ID]; ok {
+			p.Pinned = true
+			if at.Section != "" {
+				p.Place = &at
+			}
 		}
 		if who.Role == webserver.RoleOwner && h.Access != nil {
 			p.For, p.Kids = h.Access(p.Plugin, p.ID)

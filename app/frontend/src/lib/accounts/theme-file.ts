@@ -12,6 +12,8 @@ export interface ThemeFile {
 	name: string;
 	author: string;
 	version: string;
+	/** The theme pack a copy takes its pictures and videos from. */
+	from?: string;
 	/** The About text (at most DESCRIPTION_MAX characters) and a way to reach the maker (an https link or an email). */
 	description?: string;
 	contact?: string;
@@ -124,6 +126,7 @@ export function checkTheme(input: unknown): Checked {
 			tint: pick(obj(raw.effects).tint, schema.effects.tint)
 		}
 	};
+	if (typeof raw.from === 'string' && raw.from !== id && new RegExp(schema.idPattern).test(raw.from)) out.from = raw.from;
 	const tc = out.effects.tint === 'custom' ? parseColour(obj(raw.effects).tintColour) : null;
 	if (tc) out.effects.tintColour = formatColour([tc[0], tc[1], tc[2], 1]);
 	const nudged: Nudge[] = [];
@@ -194,9 +197,32 @@ export function assetOK(p: string, kind: string): boolean {
 }
 
 /** Where a theme's files are served: a built-in's in static/themes/<id>/, a theme pack's from the server (plugins/theme_packs.go AssetBase). */
-export function assetUrl(t: Pick<ThemeFile, 'id' | 'version'>, path: string): string {
+export function assetUrl(t: Pick<ThemeFile, 'id' | 'version' | 'from'>, path: string): string {
 	if (BUILT_IN_IDS.includes(t.id)) return to(`/themes/${t.id}/${path}`);
+	if (t.from) return to(`/api/v1/public/theme-assets/${encodeURIComponent(t.from)}/current/assets/${path}`);
 	return to(`/api/v1/public/theme-assets/${encodeURIComponent(t.id)}/${encodeURIComponent(t.version)}/assets/${path}`);
+}
+
+/** The theme's Santa hat pictures in a mode, moving and still; null unless it brings both. */
+export function hatOf(t: ThemeFile, mode: Mode): { anim: string; still: string } | null {
+	const anim = sectionValue(t, mode, 'decor', 'hat'), still = sectionValue(t, mode, 'decor', 'hatStill');
+	return typeof anim === 'string' && typeof still === 'string' ? { anim: assetUrl(t, anim), still: assetUrl(t, still) } : null;
+}
+
+export const hasHat = (t: ThemeFile): boolean => !!(hatOf(t, 'light') || hatOf(t, 'dark'));
+
+/** The theme's own fish pictures folder, '' when it brings none. */
+export function fishOf(t: ThemeFile, mode: Mode): string {
+	const dir = sectionValue(t, mode, 'particles', 'sprites');
+	return typeof dir === 'string' ? assetUrl(t, dir) : '';
+}
+
+export const hasFish = (t: ThemeFile): boolean => !!(fishOf(t, 'light') || fishOf(t, 'dark'));
+
+/** Call before giving a copy its new id, so it keeps finding the pack's pictures and videos. */
+export function keepFiles(t: ThemeFile): void {
+	const b = t.backdrop, files = [t.displayFont?.file, t.sound?.ambient, ...[b?.light, b?.dark].flatMap((m) => [m?.image, m?.phoneImage, m?.video, m?.card])];
+	if (files.some((v) => typeof v === 'string') || hasHat(t) || hasFish(t)) t.from ??= t.id;
 }
 
 /** A section value with the schema default filled in: the mode's override, then the theme's own, then the default. */

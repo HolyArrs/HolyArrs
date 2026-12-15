@@ -34,6 +34,7 @@ MarkStatus
 MaxParentalRating
 MediaContainer
 MediaInfo
+MediaSourceId
 Metadata
 Metascore
 MinPostTime
@@ -42,6 +43,7 @@ NZBFilename
 NZBID
 NZBName
 Name
+NowPlayingItem
 ParStatus
 Parameters
 ParentIndexNumber
@@ -64,6 +66,7 @@ ServerName
 Source
 Status
 TotalRecordCount
+TranscodingInfo
 Type
 UnpackStatus
 UpdateType
@@ -71,6 +74,7 @@ Updates
 UrlStatus
 User
 UserData
+UserId
 Value
 Version
 _embedded
@@ -966,6 +970,7 @@ hdmovielogo
 hdr
 head
 headers
+heading
 health
 health_checked_at
 health_reason
@@ -1391,6 +1396,7 @@ more_versions
 most_replayed
 mostly_gone
 motion
+mount
 mounted
 move
 move_completed
@@ -1505,6 +1511,7 @@ next_run
 next_search
 next_try
 next_try_at
+no_buffering
 no_caps
 no_downloader
 no_file_lock
@@ -1634,6 +1641,7 @@ pacing
 pack
 pack_alerts
 pack_digest
+pack_episodes
 pack_id
 pack_minutes
 pack_slot_ids
@@ -1700,6 +1708,7 @@ permissions
 perms
 person
 person_id
+personal_view
 phase
 photo
 physical
@@ -1718,6 +1727,7 @@ picture_big
 picture_xl
 pictures
 pin
+pinned
 place
 place_of_birth
 placed_by
@@ -2062,6 +2072,7 @@ secret
 secret_set
 secrets_set
 section
+section_weight
 sections
 secure_url
 security
@@ -2148,6 +2159,7 @@ shown
 shows
 shows_per_week
 side
+sidebar
 sign_in
 sign_in_id
 sign_in_name
@@ -2228,6 +2240,7 @@ source_audio
 source_data
 source_file
 source_id
+source_languages
 source_name
 source_resolution
 source_video
@@ -2273,9 +2286,11 @@ step
 step_reached
 step_s
 steps
+steps_edited
 still
 still_path
 stopped
+stops_at
 storage
 storage_group
 store_albums
@@ -2494,6 +2509,7 @@ type
 types
 u
 ui
+unavailable
 undo
 undo_files
 undo_job_id
