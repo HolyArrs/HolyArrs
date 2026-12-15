@@ -169,6 +169,7 @@ func (n *NZBGet) Add(ctx context.Context, r AddRequest) (string, error) {
 	if magnet != "" {
 		return "", errors.New("the Release file is not an NZB document")
 	}
+	payload = bytes.TrimPrefix(payload, []byte("\xef\xbb\xbf")) // some indexers start the file with a byte-order mark
 	if fixed, ok := repairNZB(payload); ok && !validNZB(payload) {
 		payload = fixed
 	}
