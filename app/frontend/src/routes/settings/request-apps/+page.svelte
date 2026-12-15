@@ -4,6 +4,7 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
 	import { to } from '#lib/core/paths.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 </script>
 
 <svelte:head><title>{t('core.settings.requestApps.label')} · HolyArrs</title></svelte:head>
@@ -17,7 +18,7 @@
 
 <SettingsCard id="request-apps-how" title={t('settings.requestApps.howTitle')} icon="wish">
 	<p class="small muted">{t('settings.requestApps.how')}</p>
-	<div class="row"><a href={to('/settings/api')}>{t('settings.requestApps.keyLink')}</a></div>
+	<div class="row"><a href={to(session.s.role === 'owner' ? '/settings/api#keys-card' : '/settings/account#keys-me')}>{t('settings.requestApps.keyLink')}</a></div>
 </SettingsCard>
 
 <style>

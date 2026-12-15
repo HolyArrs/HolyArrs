@@ -255,6 +255,34 @@ func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
 	if resp, _ := call(t, bare, "GET", f.srv.URL+"/api/v1/titles", "", map[string]string{"Authorization": "Bearer " + out.Access}); resp.StatusCode != 401 {
 		t.Fatalf("bearer off the AI route: %d", resp.StatusCode)
 	}
+
+	// 7. The key cap: a code allowed before the person filled it gets no key,
+	// and the allow page then says so to the person.
+	_, body = call(t, c, "POST", f.srv.URL+"/api/v1/auth/ai-connect", string(allowBody), map[string]string{CSRFHeader: csrf})
+	_ = json.Unmarshal([]byte(body), &allow)
+	back, _ = url.Parse(allow.Redirect)
+	var uid int64
+	_ = f.s.Read().QueryRow("SELECT owner_user_id FROM api_keys WHERE scope = '[\"mcp\"]' LIMIT 1").Scan(&uid)
+	held := 0
+	if err := f.s.WriteCore(context.Background(), func(tx *sql.Tx) error {
+		n, err := countKeys(context.Background(), tx, uid)
+		for i := n; err == nil && i < maxKeysEach; i++ {
+			_, err = insertKey(context.Background(), tx, database.FormatTime(time.Now()), `"test"`, uid, "filler", `["read"]`, "", "filler-hash-"+itoa(int64(i)), "abcd")
+		}
+		held = maxKeysEach
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if resp, body := tok(form(back.Query().Get("code"), verifier)); resp.StatusCode != 400 || !strings.Contains(body, "invalid_grant") {
+		t.Fatalf("token at the cap: %d %s", resp.StatusCode, body)
+	}
+	if n, _ := countKeys(context.Background(), f.s.Read(), uid); n != held {
+		t.Fatalf("keys after a refused token: %d, want %d", n, held)
+	}
+	if resp, body := call(t, c, "POST", f.srv.URL+"/api/v1/auth/ai-connect", string(allowBody), map[string]string{CSRFHeader: csrf}); resp.StatusCode != 409 || !strings.Contains(body, "revoke one first") {
+		t.Fatalf("allow at the cap: %d %s", resp.StatusCode, body)
+	}
 	// A revoked or wrong key is told to sign in again.
 	resp, _ = call(t, bare, "POST", f.srv.URL+"/api/v1/mcp", `{}`, map[string]string{"Authorization": "Bearer " + out.Access + "x"})
 	if resp.StatusCode != 401 || !strings.Contains(resp.Header.Get("WWW-Authenticate"), `error="invalid_token"`) {

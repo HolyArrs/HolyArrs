@@ -76,7 +76,7 @@ For installs made by a tool, with nobody to open the wizard. HolyArrs reads thes
 | `HOLYARRS_OWNER_PASSWORD_FILE` | File holding that owner's password, at most 4096 bytes. One newline at the end is dropped. Read only while there is no owner. | none | `/run/secrets/holyarrs_owner` |
 | `HOLYARRS_API_KEY_FILE` | File holding an API key for the owner, made like HolyArrs makes one: `hak_` and 43 random characters. HolyArrs keeps one key from it and replaces that key when the file changes. A key that was deleted, or removed by a password change, stops the start until the file holds a new one. Needs an owner. | none | `/run/secrets/holyarrs_api_key` |
 | `HOLYARRS_CONFIG_FILE` | A YAML file with your Library folders, download apps, Indexers, Alerts and settings, applied at every start. Needs an owner. See [Set up from a config file](../run/config-file.md). | none | `/config-file/holyarrs.yaml` |
-| `HOLYARRS_API_KEY_SCOPES` | Scopes of that key, comma separated, as for a key made in **Settings > API Keys**. | `all` | `read,write` |
+| `HOLYARRS_API_KEY_SCOPES` | Scopes of that key, comma separated, as for a key made in **My account > API keys**. | `all` | `read,write` |
 
 ## Recovery and troubleshooting
 
