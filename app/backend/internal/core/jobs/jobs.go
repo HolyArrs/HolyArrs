@@ -217,6 +217,10 @@ func (q *Queue) Start(ctx context.Context) error {
 			database.FormatTime(time.Now()), KindSearchSlot, KindSearchSeason, KindSearchAlbum); err != nil {
 			return err
 		}
+		// Sends queued before they had priority go ahead of the searches too.
+		if _, err := tx.Exec("UPDATE jobs SET priority = 'now' WHERE state IN ('queued', 'running') AND kind = ?", KindGrab); err != nil {
+			return err
+		}
 		_, err := tx.Exec("UPDATE jobs SET state = 'queued', progress_note = 'restarted after a stop', updated_at = ? WHERE state = 'running'",
 			database.FormatTime(time.Now()))
 		return err
@@ -364,6 +368,11 @@ func (q *Queue) enqueueAt(ctx context.Context, kind string, subject *database.Su
 	}
 	if runAfter.IsZero() {
 		runAfter = time.Now()
+	}
+	// A send is short and must not wait behind the searches queued before it: a
+	// Search now on many artists queues hundreds of them.
+	if kind == KindGrab {
+		priority = "now"
 	}
 	j := &Job{Kind: kind, Subject: subject, Params: params, Priority: priority, State: "queued",
 		MaxAttempts: q.opt.MaxAttempts, RunAfter: runAfter.UTC(), AskedBy: by}
