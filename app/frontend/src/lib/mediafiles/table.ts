@@ -1,7 +1,7 @@
 // Library table: column layout, sorting, filtering and saved views.
 import type { ShowInfo, TitleView } from '../core/types.ts';
 import { filters, filterStatuses, matches, ofKind, type Filter, type Kind } from './library.ts';
-import { airedEpisodes, keepLook, libraryState } from './library-state.ts';
+import { airedEpisodes, allEpisodes, keepLook, libraryState } from './library-state.ts';
 import { shownScore } from '../core/rating.ts';
 import { t as tr } from '../core/i18n/i18n.svelte.ts';
 
@@ -256,9 +256,10 @@ export { airedEpisodes };
 // a show is kept when anything in it is ticked (keepLook), whatever its switch says.
 const isKept = (t: TitleView) => (t.kind === 'show' ? keepLook(t) !== 'off' : t.keep_up_to_date);
 
-// Episodes and tracks not out yet do not count against completeness.
-export function progressOf(t: TitleView): { have: number; total: number } {
-	if (t.kind === 'show' && t.show) return { have: t.show.in_library, total: airedEpisodes(t.show) };
+// Episodes and tracks not out yet do not count against completeness (total); a show's written count is of
+// every episode (all), as its show page counts them.
+export function progressOf(t: TitleView): { have: number; total: number; all?: number } {
+	if (t.kind === 'show' && t.show) return { have: t.show.in_library, total: airedEpisodes(t.show), all: allEpisodes(t.show) };
 	if (t.kind === 'artist' && t.artist) return { have: t.artist.in_library, total: Math.max(0, t.artist.tracks - t.artist.not_out_yet) };
 	const have = t.slots.some((s) => s.state === 'in_library' || s.state === 'better_wanted') ? 1 : 0;
 	return { have, total: 1 };

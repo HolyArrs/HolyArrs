@@ -3,6 +3,7 @@
 export type * from './types.ts';
 export { activeCount } from './table.ts';
 export { airedEpisodes } from './table.ts';
+export { allEpisodes } from './library-state.ts';
 export { autoFolder } from './title-defaults.ts';
 export { bulkSearchBody } from './table.ts';
 export { folderFor } from './table.ts';

@@ -354,8 +354,8 @@ export const isProgressCol = (c: Column) => c.id === 'episodes' || c.id === 'tra
 export const colPx = (c: Column) => Math.max(84, parseInt(c.width.replace(/^minmax\((\d+)px.*$/, '$1'), 10) || 150);
 
 /** A fact for the Rows view: counts for progress columns, "14 d ago" for dates that are recent by nature. */
-export function rowCell(t: TitleView, c: Column, p: { have: number; total: number }, series: string): string {
-	if (isProgressCol(c)) return p.total ? `${p.have}/${p.total}` : '';
+export function rowCell(t: TitleView, c: Column, p: { have: number; total: number; all?: number }, series: string): string {
+	if (isProgressCol(c)) return p.total ? `${p.have}/${p.all ?? p.total}` : '';
 	if (c.id === 'release' && t.kind === 'movie' && t.digital_date && Date.parse(t.digital_date) <= Date.now()) return date(t.digital_date);
 	if (c.id === 'added') return ago(t.added_at);
 	if (c.id === 'activity') return ago(t.last_activity);
