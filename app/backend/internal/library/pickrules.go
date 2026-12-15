@@ -74,7 +74,7 @@ var defaultRuleKeys = map[string]string{"movie_pick_rules_id": "movie", "show_pi
 func pickRulesUse(ctx context.Context, q Reader, id int64) (Use, map[string]bool, error) {
 	var u Use
 	kinds := map[string]bool{}
-	rows, err := q.QueryContext(ctx, `SELECT t.kind, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.pick_rules_id = ? GROUP BY t.kind`, id)
+	rows, err := q.QueryContext(ctx, `SELECT t.kind, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.pick_rules_id = ? AND t.state != 'removed' GROUP BY t.kind`, id)
 	if err != nil {
 		return u, nil, err
 	}
@@ -278,6 +278,15 @@ func DeletePickRules(ctx context.Context, st *database.Store, id int64, by domai
 		if u.Total() > 0 {
 			return ErrPickRulesInUse
 		}
+		// Removed titles are hidden, so they don't count as a use. Their old
+		// Versions move to another preset so the rule can go.
+		var other int64
+		if err := tx.QueryRow("SELECT id FROM pick_rules WHERE id != ? ORDER BY preset DESC, id LIMIT 1", id).Scan(&other); err != nil {
+			return err
+		}
+		if _, err = tx.Exec("UPDATE versions SET pick_rules_id = ? WHERE pick_rules_id = ?", other, id); err != nil {
+			return err
+		}
 		_, err = tx.Exec("DELETE FROM pick_rules WHERE id = ?", id)
 		return err
 	})
@@ -307,7 +316,7 @@ func PickRulesUses(ctx context.Context, st *database.Store) (map[int64]Use, erro
 		}
 		return rows.Err()
 	}
-	if err := count(`SELECT v.pick_rules_id, count(*) FROM versions v JOIN titles t ON t.id = v.title_id GROUP BY v.pick_rules_id`, func(u *Use, n int) { u.Versions += n }); err != nil {
+	if err := count(`SELECT v.pick_rules_id, count(*) FROM versions v JOIN titles t ON t.id = v.title_id WHERE t.state != 'removed' GROUP BY v.pick_rules_id`, func(u *Use, n int) { u.Versions += n }); err != nil {
 		return nil, err
 	}
 	if err := count(`SELECT default_pick_rules_id, count(*) FROM library_folders WHERE default_pick_rules_id IS NOT NULL GROUP BY default_pick_rules_id`,

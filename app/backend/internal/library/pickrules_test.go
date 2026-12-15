@@ -245,3 +245,33 @@ func TestPickRulesUsedByShowList(t *testing.T) {
 		t.Fatalf("drop unused movie: %v", err)
 	}
 }
+
+// TestPickRulesRemovedTitlesDontCount: a removed title is hidden, so its
+// Version must not block deleting the rule (#2257).
+func TestPickRulesRemovedTitlesDontCount(t *testing.T) {
+	s := open(t)
+	ctx := context.Background()
+	p, _ := CreatePickRules(ctx, s, PickRulesInput{Name: "Mine", Kinds: []string{"movie"}, Body: mediafiles.GoodEveryday()}, domain.System)
+	addFolder(t, s)
+	if _, err := AddMovie(ctx, s, dune, AddOptions{PickRulesID: p.ID}, nil, now, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if err := DeletePickRules(ctx, s, p.ID, domain.System); !errors.Is(err, ErrPickRulesInUse) {
+		t.Fatalf("visible title must block: %v", err)
+	}
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE titles SET state = 'removed'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if u, err := PickRulesUse(ctx, s, p.ID); err != nil || u.Total() != 0 {
+		t.Fatalf("use %+v %v", u, err)
+	}
+	if m, err := PickRulesUses(ctx, s); err != nil || m[p.ID].Total() != 0 {
+		t.Fatalf("uses %+v %v", m[p.ID], err)
+	}
+	if err := DeletePickRules(ctx, s, p.ID, domain.System); err != nil {
+		t.Fatalf("delete: %v", err)
+	}
+}
