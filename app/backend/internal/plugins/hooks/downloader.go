@@ -4,6 +4,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strings"
 	"time"
 
@@ -20,6 +21,12 @@ type AddJob struct {
 	Magnet   string `json:"magnet,omitempty"`
 	InfoHash string `json:"info_hash,omitempty"`
 	Stopped  bool   `json:"stopped,omitempty"`
+	// Sent only for a Downloader the plugin serves in place of a built-in
+	// kind, whose code reads them: the folder to save in, ids that belong to
+	// other downloads, and a lookup after a restart that must never add again.
+	SavePath      string   `json:"save_path,omitempty"`
+	Skip          []string `json:"skip,omitempty"`
+	ReconcileOnly bool     `json:"reconcile_only,omitempty"`
 }
 
 // PluginEngine is a download client served by a plugin through the Broker.
@@ -29,6 +36,10 @@ type PluginEngine struct {
 	Plugin string
 	// Wait is how long one call waits for the plugin; 0 means 30 seconds.
 	Wait time.Duration
+	// Conn is the Downloader the plugin serves in place of a built-in kind.
+	// Every job then carries it as "downloader"; nil sends none, as for a
+	// Downloader of the plugin's own kind (plugin://<id>).
+	Conn *downloads.PluginConn
 }
 
 var _ downloads.Engine = (*PluginEngine)(nil)
@@ -37,6 +48,12 @@ func (e *PluginEngine) call(ctx context.Context, op string, in, out any) error {
 	w := e.Wait
 	if w <= 0 {
 		w = 30 * time.Second
+	}
+	if e.Conn != nil {
+		var err error
+		if in, err = withDownloader(in, *e.Conn); err != nil {
+			return err
+		}
 	}
 	raw, err := e.Broker.Call(ctx, e.Plugin, Downloader, op, in, w)
 	if err != nil {
@@ -65,7 +82,16 @@ func (e *PluginEngine) Health(ctx context.Context) (downloads.Health, error) {
 // Add hands the plugin the release file or magnet.
 func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string, error) {
 	a := AddJob{Name: r.Name, Category: r.Category, InfoHash: r.InfoHash, Stopped: r.Stopped}
+	if e.Conn != nil {
+		a.SavePath, a.ReconcileOnly = r.SavePath, r.ReconcileOnly
+		for id := range r.Skip {
+			a.Skip = append(a.Skip, id)
+		}
+		slices.Sort(a.Skip)
+	}
 	switch {
+	case a.ReconcileOnly:
+		// A lookup sends nothing to add.
 	case len(r.File) > 0:
 		a.File = r.File
 	case strings.HasPrefix(r.URL, "magnet:"):
@@ -78,6 +104,9 @@ func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string,
 	}
 	if err := e.call(ctx, "add", a, &v); err != nil {
 		return "", err
+	}
+	if v.ID == "" && a.ReconcileOnly {
+		return "", nil // not found: the caller treats it as not known yet
 	}
 	if v.ID == "" {
 		return "", errors.New("the plugin took the release but gave no id")
@@ -128,4 +157,25 @@ func (e *PluginEngine) PauseItem(ctx context.Context, id string) error {
 // ResumeItem resumes one download.
 func (e *PluginEngine) ResumeItem(ctx context.Context, id string) error {
 	return e.call(ctx, "resume", map[string]string{"id": id}, nil)
+}
+
+// withDownloader adds the Downloader to a job's fields. Jobs stay one flat
+// object, so a plugin reads its own fields where it always did.
+func withDownloader(in any, c downloads.PluginConn) (map[string]json.RawMessage, error) {
+	out := map[string]json.RawMessage{}
+	if in != nil {
+		b, err := json.Marshal(in)
+		if err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal(b, &out); err != nil {
+			return nil, err
+		}
+	}
+	conn, err := json.Marshal(c)
+	if err != nil {
+		return nil, err
+	}
+	out["downloader"] = conn
+	return out, nil
 }

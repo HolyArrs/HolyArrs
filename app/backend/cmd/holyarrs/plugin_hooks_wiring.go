@@ -196,6 +196,17 @@ func wirePluginLists(ol *requests.OutsideLists, b *hooks.Broker, engine func() *
 	}}
 }
 
+// pluginServed is the plugin that serves a built-in Downloader kind, nil
+// while the downloader_plugins switch is off.
+func pluginServed(reg *hooks.Registry) func(plugin string, c downloads.PluginConn) downloads.Engine {
+	if !startup.FeatureOn(startup.DownloaderPlugins) {
+		return nil
+	}
+	return func(plugin string, c downloads.PluginConn) downloads.Engine {
+		return &hooks.PluginEngine{Broker: reg.Broker, Plugin: plugin, Conn: &c}
+	}
+}
+
 // pluginMediaServer is the media server a plugin serves.
 func pluginMediaServer(reg *hooks.Registry) func(id string) mediaservers.Provider {
 	return func(id string) mediaservers.Provider { return &hooks.PluginServer{Broker: reg.Broker, Plugin: id} }

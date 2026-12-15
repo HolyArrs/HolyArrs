@@ -107,6 +107,7 @@ Remove the name and restart to turn it off. Hidden settings come back when you t
 | `go_back` | The **Go back** panel on the Status page. The steps in [Go back](#go-back-to-the-older-version) work without it |
 | `process_files` | A plugin changes new files after import: **Default audio after import** in **Settings > Library folders**. See [Pick the default audio track after import](../library/audio-versions.md#pick-the-default-audio-track-after-import) |
 | `plugin_lists` | Outside lists of kind **From a plugin**, read by a plugin you installed |
+| `downloader_plugins` | A plugin serves a Transmission Downloader in place of HolyArrs's own code. Set through the API only for now; see [Plugins](../dev/plugins.md#serve-a-built-in-downloader-kind) |
 
 Nothing changed after adding a switch? Check the spelling (lowercase, underscores) and restart the container, not only the page.
 
