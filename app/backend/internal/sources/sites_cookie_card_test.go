@@ -141,3 +141,34 @@ func TestCookieCardFileHeader(t *testing.T) {
 		t.Fatalf("public site got %v %v", h, err)
 	}
 }
+
+// TorrentDay is in the add list with its card's address and pacing.
+func TestTorrentDayIsAddable(t *testing.T) {
+	s, ok := SiteByID("torrentday")
+	if !ok || !s.Private || s.URL != "https://www.torrentday.com" || s.GapMS != 3000 || s.PerHour != 60 {
+		t.Fatalf("site %+v ok %v", s, ok)
+	}
+}
+
+// A TorrentDay Source searches through the shipped card on a stand-in
+// server: the cookie goes in the header and the .torrent is fetched with it.
+func TestTorrentDaySearchesWithShippedCard(t *testing.T) {
+	var hits atomic.Int32
+	srv := tdServer(t, &hits, 0)
+	c := New(Config{URL: srv.URL, Format: "site", Site: "torrentday", Protocol: "torrent", AllowLocal: true, APIKey: "Cookie: " + tdCookie, SiteAgent: "Mozilla/5.0 Test"})
+	for _, q := range []Query{{Title: "Ocean's Eleven", Year: 2001}, {feed: true}} {
+		items, err := c.Search(context.Background(), q)
+		if err != nil || len(items) != 2 || items[0].Title != "Ocean's Eleven 2001 1080p" {
+			t.Fatalf("%+v: items %v err %v", q, items, err)
+		}
+		if strings.Contains(items[0].Link, "secretpass") || !strings.HasSuffix(items[0].Link, ".torrent") {
+			t.Fatalf("link %q", items[0].Link)
+		}
+	}
+	ref := int64(7)
+	src := domain.Source{URL: "https://www.torrentday.com", SecretRef: &ref, Extra: map[string]string{extraSiteKind: "torrentday", extraSiteAgent: "UA"}}
+	h, err := FileHeader(context.Background(), src, tdSecrets{7: tdCookie})
+	if err != nil || h.Get("Cookie") != tdCookie || h.Get("User-Agent") != "UA" {
+		t.Fatalf("file header %v err %v", h, err)
+	}
+}

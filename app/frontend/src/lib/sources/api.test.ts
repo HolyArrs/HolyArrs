@@ -127,25 +127,22 @@ describe('a built-in site that asks for a user id', async () => {
 		expect(formBody(f)).not.toHaveProperty('site_user');
 		expect(builtInSites.filter((s) => s.user).map((s) => s.id)).toEqual(['iptorrents']);
 	});
-	it('sends the user agent for a site that signs in by cookie only', async () => {
+	it('signs in to TorrentDay with the browser cookie and its user agent only', async () => {
 		const { builtInSites, cookieSite } = await import('./api.ts');
-		expect(builtInSites.filter((s) => cookieSite(s.id))).toEqual([]);
+		expect(builtInSites.filter((s) => cookieSite(s.id)).map((s) => s.id)).toEqual(['torrentday']);
 		expect(cookieSite('nope')).toBe(false);
-		(builtInSites as unknown as Record<string, unknown>[]).push({ id: 'cookiesite', user: false, cookie: true, name: 'CookieSite', url: 'https://cookiesite.test', key: true, kinds: ['movie'], gap_ms: 3000, per_hour: 60, timeout_s: 30 });
-		try {
-			const f = emptyForm();
-			f.format = 'site';
-			pickSite(f, 'cookiesite');
-			f.api_key = 'uid=1; pass=x';
-			f.site_agent = ' Mozilla/5.0 ';
-			const body = formBody(f);
-			expect(body).toMatchObject({ site: 'cookiesite', api_key: 'uid=1; pass=x', site_agent: 'Mozilla/5.0', protocol: 'torrent' });
-			expect(body).not.toHaveProperty('site_login');
-			pickSite(f, 'knaben');
-			expect(formBody(f)).not.toHaveProperty('site_agent');
-		} finally {
-			(builtInSites as unknown as unknown[]).pop();
-		}
+		const f = emptyForm();
+		f.format = 'site';
+		pickSite(f, 'torrentday');
+		f.api_key = 'uid=1; pass=x';
+		f.site_agent = ' Mozilla/5.0 ';
+		const body = formBody(f);
+		expect(body).toMatchObject({ site: 'torrentday', url: 'https://www.torrentday.com', api_key: 'uid=1; pass=x', site_agent: 'Mozilla/5.0', protocol: 'torrent' });
+		expect(body).not.toHaveProperty('site_login');
+		expect(body).not.toHaveProperty('site_user');
+		expect(f).toMatchObject({ gap_ms: 3000, searches_per_window: 60, kinds: ['movie', 'tv', 'music'] });
+		pickSite(f, 'knaben');
+		expect(formBody(f)).not.toHaveProperty('site_agent');
 	});
 	it('offers YTS as a public movie source with its current API address', () => {
 		const f = emptyForm();
