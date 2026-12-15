@@ -425,7 +425,7 @@ func (p *matroskaParser) each(start, end int64, depth int, visit func(ebmlElemen
 
 func (p *matroskaParser) readElement(position, parentEnd int64, allowUnknown bool) (ebmlElement, int64, error) {
 	p.elements++
-	if p.elements > maxElements {
+	if p.elements > maxHeaderElements {
 		return ebmlElement{}, 0, overLimit("inspect matroska: element budget exceeded")
 	}
 	id, idLength, _, err := p.readVINT(position, 4, true)

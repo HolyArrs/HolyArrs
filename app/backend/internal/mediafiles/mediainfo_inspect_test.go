@@ -304,8 +304,8 @@ func TestInspectReaderAtInvalidExtendedLanguageDoesNotFallBack(t *testing.T) {
 }
 
 func TestInspectReaderAtEnforcesElementBudget(t *testing.T) {
-	payload := make([]byte, 0, (maxElements+1)*8)
-	for range maxElements + 1 {
+	payload := make([]byte, 0, (maxHeaderElements+1)*8)
+	for range maxHeaderElements + 1 {
 		payload = append(payload, mp4Box("free", nil)...)
 	}
 	data := append(mp4Box("ftyp", []byte("isom\x00\x00\x00\x00isom")), payload...)

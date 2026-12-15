@@ -23,8 +23,12 @@ import (
 const (
 	maxElements = 4096
 	maxDepth    = 12
-	maxTracks   = 128
-	maxString   = 256
+	// maxTracks leaves room for remuxes with a hundred or more subtitle tracks.
+	maxTracks = 512
+	// maxHeaderElements is maxElements for Matroska and MP4 headers, which
+	// spend a dozen or more on every track.
+	maxHeaderElements = 16384
+	maxString         = 256
 	// maxPrivate is the most bytes of one codec setup (Matroska
 	// CodecPrivate, an MP4 sample entry) read into memory.
 	maxPrivate = 8192

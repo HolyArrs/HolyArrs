@@ -481,7 +481,7 @@ func (p *mp4Parser) walk(start, end int64, depth int, visit func(mp4BoxHeader) e
 	}
 	for position := start; position < end; {
 		p.elements++
-		if p.elements > maxElements {
+		if p.elements > maxHeaderElements {
 			return overLimit("inspect mp4: element budget exceeded")
 		}
 		box, err := p.readBox(position, end)
