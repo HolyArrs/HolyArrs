@@ -16,6 +16,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import type { IconName } from '#lib/ui/Icon.svelte';
 	import type { Tint } from '#lib/core/settings.ts';
+	import { requestStatus } from './request-status.ts';
 	import { createHomeOverview } from './home-overview.svelte.ts';
 	import { createHomeDisk } from './home-disk.svelte.ts';
 	import { createHomeAttention } from './home-attention.svelte.ts';
@@ -46,6 +47,13 @@
 		tileArt: { pop: string[]; soon: string[]; week: { count: number; posters: string[] }; building: boolean };
 	};
 	let { overview, disk, admin, settled, attentionView, uncheckedParts, retrying, retry, approver, kid, uncheckedAsks, downloading, fetchingAll, home, uncheckedDl, now, uncheckedHealth, health, picTile, tileArt }: Props = $props();
+	// The personal view's Requests tile: each of the person's own open requests with a colour and a plain reason, the ones that need someone first.
+	const toneRank = { red: 0, yellow: 1, green: 2 };
+	const personalAsks = $derived(
+		attentionView.mineShown
+			.map((a) => ({ id: a.id, name: a.name, status: requestStatus(a) }))
+			.sort((a, b) => toneRank[a.status.tone] - toneRank[b.status.tone])
+	);
 	// Tile art: a picture that cannot load drops out and the next takes its place; with none left the tile keeps its plain sheet.
 	const badArt = new SvelteSet<string>();
 	const popArt = $derived(tileArt.pop.find((b) => !badArt.has(b)));
@@ -161,6 +169,13 @@
 					{:else if approving}
 						<span class="num">{n(attentionView.waitingCount)}</span>
 						<span class="sm">{t(attentionView.waitingCount === 1 ? 'home.askToLookAt2' : 'home.asksToLookAt2')}</span>
+					{:else if home?.personal && personalAsks.length}
+						<span class="reqs" data-testid="home-request-status">
+							{#each personalAsks.slice(0, 2) as r (r.id)}
+								<span class="req {r.status.tone}"><i aria-hidden="true"></i><b>{r.name}</b><em>{r.status.reason}</em></span>
+							{/each}
+							{#if personalAsks.length > 2}<span class="req more">{t('home.requestMore', { n: n(personalAsks.length - 2) })}</span>{/if}
+						</span>
 					{:else if attentionView.mineOpen}
 						<span class="num">{n(attentionView.mineOpen)}</span>
 						<span class="sm">{t('home.stillOpen2')}{attentionView.mineDeclined ? ` · ${t('home.turnedDown', { n: n(attentionView.mineDeclined) })}` : ''}</span>
@@ -425,6 +440,15 @@
 	.tile.art .lab, .tile.art .go { color: #fff; }
 	.tile.art .sm { color: rgb(255 255 255 / 82%); }
 
+	.reqs { margin-top: auto; display: grid; gap: 5px; min-width: 0; }
+	.req { display: grid; grid-template-columns: 8px minmax(0, 1fr); column-gap: 7px; align-items: baseline; min-width: 0; font: var(--t-footnote); }
+	.req i { width: 8px; height: 8px; border-radius: 50%; background: var(--text-muted); align-self: center; grid-row: span 2; }
+	.req.green i { background: var(--ok); }
+	.req.yellow i { background: var(--wait); }
+	.req.red i { background: var(--fail); }
+	.req b { font-weight: 650; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.req em { font-style: normal; color: var(--text-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	.req.more { display: block; color: var(--text-muted); }
 	.ask-stack { margin-top: auto; display: flex; align-items: center; }
 	.ask-stack img { width: 38px; height: auto; aspect-ratio: 2 / 3; object-fit: cover; border-radius: calc(7px * var(--radius-scale, 1)); margin-inline-start: -12px; background: var(--surface-3); box-shadow: 0 0 0 2.5px var(--sheet-b), 0 6px 14px -4px color-mix(in srgb, var(--shade, #000) 35%, transparent); }
 	.ask-stack img:first-child { margin-inline-start: 0; }

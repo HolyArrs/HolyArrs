@@ -131,6 +131,8 @@ On a shared server, everyone's shows fill everyone's Calendar. **Personal view**
 
 Their **Calendar**, their calendar link and **Coming this week** on Home then show what they follow, and shows they watched in the past year on a linked media server, Trakt or Simkl. A request follows the title once it is approved. The Library still shows everything, and no file is touched. Owners and admins always see everything.
 
+On **Home**, the requests tile lists the member's own open requests, each with a green, yellow or red dot and a short reason, such as waiting for approval, looking for a release, not out yet or turned down. In **Explore**, what they watched joins their requests as a signal for picks, titles already in the Library that they have not watched rank a little higher, and a **Ready to watch** row lists Library titles that fit their taste. Without a linked media server or Trakt account, only requests and follows count.
+
 ## Set up two-factor sign-in
 
 Each person does this for their own account.

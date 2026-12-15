@@ -294,5 +294,11 @@
 	"home.joined.gotIt": "Got it",
 	"home.joined.explore": "Open {explore}",
 	"home.joined.watch": "Watch on {server}: sign in as {account}.",
-	"home.joined.open": "Open {server}"
+	"home.joined.open": "Open {server}",
+	"home.requestTurnedDown": "Turned down",
+	"home.requestWaitingApproval": "Waiting for approval",
+	"home.requestInLibrary": "In the Library",
+	"home.requestAdding": "Adding it now",
+	"home.requestLooking": "Looking for a release",
+	"home.requestMore": "+{n} more"
 }
