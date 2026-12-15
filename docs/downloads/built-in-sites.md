@@ -1,6 +1,6 @@
 ---
 title: Built-in sites
-description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan, IPTorrents, TorrentDay or any UNIT3D tracker as a Source, with no Jackett or Prowlarr in between."
+description: "Add Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan, IPTorrents, TorrentDay, TorrentLeech or any UNIT3D tracker as a Source, with no Jackett or Prowlarr in between."
 level: Setup
 sidebar: { order: 4 }
 ---
@@ -32,6 +32,7 @@ Each one becomes an ordinary Source. Priority, use and limits work as on any oth
 | Mikan | Shows and movies (anime) | Nothing | Yes |
 | IPTorrents | Movies, shows, music | Your own user ID and passkey | Yes |
 | TorrentDay | Movies, shows, music | Your browser cookie | Yes |
+| TorrentLeech | Movies, shows, music | Your browser cookie | Yes |
 | UNIT3D | Movies and shows | The tracker's address and your API token | Yes |
 
 All of them hand out torrents, so you need a torrent Downloader. See [Downloaders](downloaders.md).
@@ -40,7 +41,7 @@ All of them hand out torrents, so you need a torrent Downloader. See [Downloader
 
 With no Sources yet, **Settings > Sources** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
 
-In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents, TorrentDay, UNIT3D) opens **Add a Source** with the site filled in. **Add a Source** shows the same list.
+In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents, TorrentDay, TorrentLeech, UNIT3D) opens **Add a Source** with the site filled in. **Add a Source** shows the same list.
 
 A site you already have, also through Jackett or Prowlarr, is left out. Setup does not show the list after an import.
 
@@ -55,7 +56,7 @@ The owner also finds every built-in site under **Add-ons** > **Indexers**, with 
 
    You should see the name, **Address** and limits filled in for you.
 
-5. For IPTorrents, fill in **User ID** and **Passkey**. For TorrentDay, paste your **Cookie**. For UNIT3D, type the tracker's **Address** and your **API token**. See below.
+5. For IPTorrents, fill in **User ID** and **Passkey**. For TorrentDay and TorrentLeech, paste your **Cookie**. For UNIT3D, type the tracker's **Address** and your **API token**. See below.
 6. Press **Save**. HolyArrs tests it right away.
 
    You should see **Working** under it.
@@ -104,15 +105,15 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 
 **IPTorrents** is a private site. It searches with your own account, through the site's own RSS. A search gives the 100 newest matches, with their seeders.
 
-**TorrentDay** is a private site. It searches with your own account, through the site's own list, and hands out files only to your signed-in browser, so HolyArrs fetches each file with your cookie and sends the file to your Downloader.
+**TorrentDay** and **TorrentLeech** are private sites. Each searches with your own account, through the site's own list, and hands out files only to your signed-in browser, so HolyArrs fetches each file with your cookie and sends the file to your Downloader. TorrentLeech shows upload times in your account's time zone, so set the account to UTC for right ages.
 
-## TorrentDay: browser cookie
+## TorrentDay and TorrentLeech: browser cookie
 
-HolyArrs never signs in for you. Sign in to TorrentDay in your browser, copy the whole Cookie line from a request to the site, and paste it into **Cookie**. HolyArrs keeps it encrypted and never puts it in a link.
+HolyArrs never signs in for you. Sign in to the site in your browser, copy the whole Cookie line from a request to the site, and paste it into **Cookie**. HolyArrs keeps it encrypted and never puts it in a link.
 
 If your browser passed a bot check to get there, also paste its **Browser user agent**.
 
-A cookie runs out when you sign out or the site ends your session. HolyArrs then says TorrentDay no longer takes the cookie: copy a fresh one.
+A cookie runs out when you sign out or the site ends your session. HolyArrs then says the site no longer takes the cookie: copy a fresh one.
 
 Treat the cookie like a password. Anyone who has it can use your account.
 
@@ -142,7 +143,7 @@ A Source you added earlier with a cookie keeps working. To switch it, open it, f
 | You see | Try |
 |---|---|
 | IPTorrents says it needs your user ID and your passkey | Fill in both **User ID** and **Passkey** |
-| TorrentDay needs your browser cookie, or no longer takes it | Sign in on the site and paste a fresh **Cookie** |
+| TorrentDay or TorrentLeech needs your browser cookie, or no longer takes it | Sign in on the site and paste a fresh **Cookie** |
 | IPTorrents refused the user ID or the passkey | Check both against your profile page. The user ID is digits only |
 | TorrentsCSV or Internet Archive never grabs new episodes on its own | Expected. It has no newest list. Searches still work |
 | The site answers with something odd | The site may be down or have moved. Try **Test** later, or fix the **Address** |
