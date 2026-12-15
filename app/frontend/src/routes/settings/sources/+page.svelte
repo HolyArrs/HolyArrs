@@ -20,7 +20,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, pickSite, freeleechKnown, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, cookieSite, pickSite, freeleechKnown, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -144,6 +144,8 @@
 	});
 	const siteNeedsKey = $derived(builtInSites.find((x) => x.id === form.site)?.key ?? false);
 	const siteNeedsUser = $derived(builtInSites.find((x) => x.id === form.site)?.user ?? false);
+	// A cookie site signs in only with the browser cookie, as IPTorrents can.
+	const siteCookie = $derived(cookieSite(form.site) || (siteNeedsUser && form.site_login === 'cookie'));
 
 	function setFormat(v: string) {
 		form.format = v as SourceForm['format'];
@@ -292,7 +294,7 @@
 						</select>
 					</Field>
 				{/if}
-				{#if siteNeedsUser && form.site_login === 'cookie'}
+				{#if siteCookie}
 					<Field id="so-key" label={t('settings.sources.siteCookieLabel')} hint={t('settings.sources.siteCookieHint')}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>
@@ -304,7 +306,7 @@
 						<input id="so-user" class="input mono" bind:value={form.site_user} inputmode="numeric" pattern="[0-9]*" autocomplete="off" spellcheck="false" />
 					</Field>
 				{/if}
-				{#if siteNeedsKey && !(siteNeedsUser && form.site_login === 'cookie')}
+				{#if siteNeedsKey && !siteCookie}
 					<Field id="so-key" label={form.site === 'unit3d' ? t('settings.sources.tokenLabel') : t('settings.sources.siteKeyLabel')} hint={form.site === 'unit3d' ? t('settings.sources.tokenHint') : t('settings.sources.siteKeyHint')}>
 						<input id="so-key" class="input mono" type="password" bind:value={form.api_key} autocomplete="new-password" spellcheck="false" />
 					</Field>

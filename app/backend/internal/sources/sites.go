@@ -149,7 +149,7 @@ func (c *Client) siteSearch(ctx context.Context, q Query, observer func(string, 
 	base := strings.TrimRight(c.cfg.URL, "/")
 	// A repeated search by episode number is answered before it waits or counts.
 	if card := cards.Current()[c.cfg.Site]; card != nil && card.SearchText == "episode_number" && !q.feed {
-		if b, ok, _ := cardRequest(card, base, q); ok {
+		if b, ok, _ := cardRequest(card, base, q, c.cfg.APIKey); ok {
 			if items, ok := c.answerAgain(b.URL); ok {
 				return items, nil
 			}
@@ -617,6 +617,9 @@ func (c *Client) siteTest(ctx context.Context) (int, error) {
 // fetches the file with this cookie and sends the file instead. Nil for
 // every other Source, and the cookie is never put in a link.
 func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.Header, error) {
+	if card := cards.Current()[src.Extra[extraSiteKind]]; card != nil && card.SignIn.Type == "cookie" {
+		return cookieFileHeader(ctx, src, sec)
+	}
 	if src.Extra[extraSiteKind] != "iptorrents" {
 		return nil, nil
 	}
@@ -637,6 +640,19 @@ func FileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.
 	}
 	if c := k.cookie(); c != "" {
 		return http.Header{"Cookie": {c}}, nil
+	}
+	return nil, nil
+}
+
+// cookieFileHeader is the cookie a site card that signs in by cookie needs
+// for its files: such a site hands them out only to a signed-in browser.
+func cookieFileHeader(ctx context.Context, src domain.Source, sec SecretReader) (http.Header, error) {
+	cfg, err := ConfigFor(ctx, src, sec)
+	if err != nil {
+		return nil, err
+	}
+	if c := iptCookie(cfg.APIKey); c != "" {
+		return iptCookieHeader(c, cfg.SiteAgent), nil
 	}
 	return nil, nil
 }

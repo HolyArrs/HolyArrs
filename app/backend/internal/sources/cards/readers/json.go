@@ -13,10 +13,8 @@ type jsonRow struct {
 }
 
 func jsonRows(raw []byte, path []string) ([]row, error) {
-	d := json.NewDecoder(bytes.NewReader(raw))
-	d.UseNumber()
-	var top any
-	if err := d.Decode(&top); err != nil {
+	top, err := decodeJSON(raw)
+	if err != nil {
 		return nil, ErrNotList
 	}
 	if m, isObj := top.(map[string]any); isObj {
@@ -123,4 +121,61 @@ func (r jsonRow) get(path, _ string) (string, bool) {
 		return "", false
 	}
 	return "", false
+}
+
+func decodeJSON(raw []byte) (any, error) {
+	var top any
+	d := json.NewDecoder(bytes.NewReader(raw))
+	d.UseNumber()
+	err := d.Decode(&top)
+	if err == nil {
+		return top, nil
+	}
+	// Some sites write an apostrophe as \' (PHP addslashes), which strict
+	// JSON rejects. Only an answer that failed is rewritten, so a valid one
+	// is never touched.
+	fixed, changed := unescapeApostrophes(raw)
+	if !changed {
+		return nil, err
+	}
+	top = nil
+	d = json.NewDecoder(bytes.NewReader(fixed))
+	d.UseNumber()
+	if err := d.Decode(&top); err != nil {
+		return nil, err
+	}
+	return top, nil
+}
+
+// unescapeApostrophes turns \' into ' inside strings. Each backslash is read
+// together with the character after it, so \\' (an escaped backslash, then
+// a quote) is left as it is, and every other escape is kept.
+func unescapeApostrophes(raw []byte) ([]byte, bool) {
+	if !bytes.Contains(raw, []byte(`\'`)) {
+		return raw, false
+	}
+	out := make([]byte, 0, len(raw))
+	inString, changed := false, false
+	for i := 0; i < len(raw); i++ {
+		c := raw[i]
+		switch {
+		case !inString:
+			inString = c == '"'
+			out = append(out, c)
+		case c == '"':
+			inString = false
+			out = append(out, c)
+		case c == '\\' && i+1 < len(raw):
+			i++
+			if raw[i] == '\'' {
+				changed = true
+			} else {
+				out = append(out, '\\')
+			}
+			out = append(out, raw[i])
+		default:
+			out = append(out, c)
+		}
+	}
+	return out, changed
 }
