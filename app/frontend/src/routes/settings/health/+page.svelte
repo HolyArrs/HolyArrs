@@ -1,7 +1,6 @@
 <script lang="ts">
 	import Embed from '../(home)/Embed.svelte';
 	import Schedules from '../schedules/+page.svelte';
-	import Storage from '../storage/+page.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Field from '#lib/ui/Field.svelte';
@@ -17,7 +16,7 @@
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { serverWords } from '#lib/core/i18n/server-words.ts';
+	import { indexerCheck, serverWords } from '#lib/core/i18n/server-words.ts';
 	import { live } from '#lib/core/live.svelte.ts';
 	import { ago } from '#lib/core/format.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -147,11 +146,16 @@
 		{:else}
 			<ul class="rows checks">
 				{#each checks.checks as c (c.key)}
+					{@const ix = indexerCheck(c.key)}
 					{@const nm = c.key === 'backups:key' ? { label: t('settings.backups.key'), subject: '' } : checkName(c.kind, c.subject)}
 					<li data-testid="health-check" data-state={c.state}>
 						<span class="grow small">
-							<b>{nm.label}</b>{#if nm.subject}{' '}<span class="subj" title={nm.subject}>{shortPath(nm.subject)}</span>{/if}
-							{#if c.message}<br /><span class="muted">{serverWords(c.message)}</span>{/if}
+							{#if ix}
+								<b>{ix.label}</b><br /><span class="muted">{ix.message}</span>
+							{:else}
+								<b>{nm.label}</b>{#if nm.subject}{' '}<span class="subj" title={nm.subject}>{shortPath(nm.subject)}</span>{/if}
+								{#if c.message}<br /><span class="muted">{serverWords(c.message)}</span>{/if}
+							{/if}
 						</span>
 						<!-- A fine check says nothing more: the card's heading already says Fine. -->
 						{#if c.state !== 'ok'}
@@ -206,10 +210,9 @@
 	{/if}
 {/if}
 
-<!-- Maintenance also holds the job timers and the storage settings, each under its own heading. -->
+<!-- Maintenance also holds the job timers under their own heading; Storage has its own page. -->
 <Embed>
 	<div id="jobs" tabindex="-1"><Schedules /></div>
-	{#if session.can('owner')}<div id="storage" tabindex="-1"><Storage /></div>{/if}
 </Embed>
 
 <style>

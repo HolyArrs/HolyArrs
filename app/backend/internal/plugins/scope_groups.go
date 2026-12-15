@@ -34,8 +34,13 @@ func scopeWarning(scope string) string {
 	case scope == "sources.import-check":
 		// It can stop an import: "pass" lets a download in, "reject" turns it down.
 		return "import-check"
+	case scope == "system.gpu":
+		return "gpu"
 	case scope == "sources.metadata":
 		return "ratings"
+	case scope == "files.process":
+		// It writes a new copy of each new video, which then replaces the original.
+		return "process"
 	case scope == "sources.subtitles":
 		// A subtitle site plugin's files are saved beside the videos.
 		return "subtitles"

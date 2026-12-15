@@ -104,6 +104,48 @@ test('Settings > Subtitles: English and Spanish become the default languages; th
 	await axe(page, 'settings subtitles');
 });
 
+for (const locale of ['en', 'de']) {
+	test(`Saved and new subtitle pickers show their selections in ${locale}`, async ({ page }) => {
+		await signIn(page, owner());
+		if (locale === 'de') {
+			// A small named pack keeps the test independent of downloaded translations.
+			const words = {
+				'subtitles.wants.add': 'Sprache hinzufügen',
+				'subtitles.wants.language': 'Sprache',
+				'subtitles.wants.hi': 'Untertitelart',
+				'subtitles.wants.forced': 'Nur fremdsprachige Stellen',
+				'subtitles.hi.normal': 'Zuerst normale (für Hörgeschädigte, wenn es nur die gibt)',
+				'subtitles.hi.either': 'Egal'
+			};
+			await page.route('**/api/v1/languages/de/pack', (route) => route.fulfill({ json: { keys: Object.keys(words), values: Object.values(words) } }));
+			await page.route('**/api/v1/my/profile', (route) => route.fulfill({ json: { language: 'de', display_name: '' } }));
+		}
+		const languages = page.waitForResponse('**/api/v1/subtitles/languages');
+		await page.goto('/settings/subtitles');
+		expect((await languages).status()).toBe(200);
+		await expect(page.locator('#def-lang-0')).toHaveValue('en');
+		await expect(page.locator('#def-hi-0')).toHaveValue('normal');
+		await page.getByRole('button', { name: locale === 'de' ? 'Sprache hinzufügen' : 'Add a language' }).click();
+		for (const [i, code, name] of [[0, 'de', locale === 'de' ? 'Deutsch' : 'German'], [2, 'it', locale === 'de' ? 'Italienisch' : 'Italian']] as const) {
+			const language = page.locator(`#def-lang-${i}`);
+			const type = page.locator(`#def-hi-${i}`);
+			// The label sits above its picker, never beside or over it.
+			for (const id of [`def-lang-${i}`, `def-hi-${i}`]) {
+				const label = (await page.locator(`label[for="${id}"]`).boundingBox())!;
+				expect(label.y + label.height).toBeLessThanOrEqual((await page.locator(`#${id}`).boundingBox())!.y + 1);
+			}
+			// selectOption also works on a picker squeezed down to its arrow.
+			for (const picker of [language, type]) {
+				expect(await picker.evaluate((el) => el.clientWidth)).toBeGreaterThan(120);
+			}
+			await language.selectOption(code);
+			await expect(language.locator('option:checked')).toHaveText(name);
+			await type.selectOption('either');
+			await expect(type.locator('option:checked')).toHaveText(locale === 'de' ? 'Egal' : 'No preference');
+		}
+	});
+}
+
 test('Subtitle sites: the lab site is added and tested; a site that needs your account waits for its key; pause and remove', async () => {
 	await page.getByRole('button', { name: 'Add a Subtitle site' }).click();
 	await page.getByRole('radio', { name: /^Lab subtitle site \(/ }).check();

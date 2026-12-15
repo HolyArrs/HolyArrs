@@ -80,7 +80,8 @@ type UpdateState struct {
 
 // Engine runs the checks.
 type Engine struct {
-	Store *database.Store
+	Status StatusCache
+	Store  *database.Store
 	// Version is this program's version, for the update check.
 	Version string
 	// Backups reads the newest backup (nil skips the check).
@@ -530,13 +531,7 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 		return nil, err
 	}
 	var out []Result
-	anyOn, hasAuto, hasFeed := false, false, false
 	for _, s := range ss {
-		if s.State == "enabled" {
-			anyOn = true
-			hasAuto = hasAuto || s.UseFor.AutoSearch
-			hasFeed = hasFeed || s.UseFor.Feed
-		}
 		h := sources.HealthOf(s)
 		r := Result{Key: "source:" + strconv.FormatInt(s.ID, 10), Kind: "source", Subject: s.Name, State: OK}
 		if h.State == sources.StateUnreachable || h.State == sources.StateAuthFailed {
@@ -544,17 +539,32 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 		}
 		out = append(out, r)
 	}
+	return append(out, sourceCoverage(ss)...), nil
+}
+
+// A recovery can restore the only feed or automatic search before the next full check.
+func sourceCoverage(ss []domain.Source) []Result {
+	var out []Result
+	anyOn, hasAuto, hasFeed := false, false, false
+	for _, s := range ss {
+		if s.State == "enabled" {
+			anyOn = true
+			hasAuto = hasAuto || s.UseFor.AutoSearch
+			hasFeed = hasFeed || s.UseFor.Feed
+		}
+	}
 	// Like the old apps: with Sources on, say when none watch their newest
 	// list or none search on their own, since that half then never runs.
+	// The words match the app's health.check.feed and health.check.auto, so Alerts say the same.
 	if anyOn && !hasFeed {
-		out = append(out, Result{Key: "sources:feed", Kind: "source", Subject: "Sources", State: Warning,
-			Message: "No turned-on Source watches its newest list, so new releases are found only by searches"})
+		out = append(out, Result{Key: "sources:feed", Kind: "source", Subject: "Indexers", State: Warning,
+			Message: "No enabled Indexer checks for new Releases, so only searches find them. Turn on RSS monitoring for at least one enabled Indexer."})
 	}
 	if anyOn && !hasAuto {
-		out = append(out, Result{Key: "sources:auto", Kind: "source", Subject: "Sources", State: Warning,
-			Message: "No turned-on Source is used for automatic search, so missing items are never searched for on their own"})
+		out = append(out, Result{Key: "sources:auto", Kind: "source", Subject: "Indexers", State: Warning,
+			Message: "No enabled Indexer is used for automatic searches, so missing titles are never searched for on their own. Turn on Automatic searches for at least one enabled Indexer."})
 	}
-	return out, nil
+	return out
 }
 
 // downloaders warns about every Downloader that does not answer or turned

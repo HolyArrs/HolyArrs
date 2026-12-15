@@ -86,7 +86,7 @@ export const pageWords: Record<string, string> = {
 };
 
 /** Pages shown inside Maintenance: search opens Maintenance at their heading. */
-export const inMaintenance: Record<string, string> = { '/settings/schedules': 'jobs', '/settings/storage': 'storage' };
+export const inMaintenance: Record<string, string> = { '/settings/schedules': 'jobs' };
 
 export const settingIndex: SettingEntry[] = [
 	e('/settings/appearance', 'theme', 'Theme', 'appearance light dark automatic mode colours colors night'),

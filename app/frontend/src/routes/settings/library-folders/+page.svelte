@@ -18,7 +18,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { FileCheck, SavedTrailersCard, StorageGroups } from '#lib/mediafiles/index.ts';
+	import { FileCheck, FolderProcess, SavedTrailersCard, StorageGroups } from '#lib/mediafiles/index.ts';
 	import { folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -542,6 +542,12 @@
 					</div>
 				</div>
 			{/if}
+			{#if f.kind !== 'music' && !f.look_only && !session.held('process_files') && (canEdit || f.process_recipe?.default_audio || f.process_recipe?.keep_audio)}
+				<div class="nt np" data-testid="folder-process">
+					<label class="ql" for="pd-{f.id}">{t('settings.libraryFolders.processDefault')}</label>
+					<div class="nv"><FolderProcess folder={f} {canEdit} onsaved={took} /></div>
+				</div>
+			{/if}
 			{#if canEdit || f.look_only}
 				<div class="nt lo" data-testid="folder-look-only">
 					<span class="ql" aria-hidden="true"></span>
@@ -755,9 +761,10 @@
 	}
 
 	@container settings (max-width: 820px) {
-		.folder { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: 'ic grow grow' 'ic st st' 'ic q q' 'ic free acts' 'ic nt nt' 'ic na na' 'ic lo lo' 'ic flt flt'; row-gap: 6px; }
+		.folder { grid-template-columns: 40px minmax(0, 1fr) auto; grid-template-areas: 'ic grow grow' 'ic st st' 'ic q q' 'ic free acts' 'ic nt nt' 'ic na na' 'ic np np' 'ic lo lo' 'ic flt flt'; row-gap: 6px; }
 		.folder .nt { grid-area: nt; grid-template-columns: minmax(0, 1fr); }
 		.folder .nt.na { grid-area: na; }
+		.folder .nt.np { grid-area: np; }
 		.folder .nt.lo { grid-area: lo; }
 		.folder .nt.flt { grid-area: flt; }
 		.nt.lo .ql { display: none; }
@@ -786,7 +793,7 @@
 	/* Phones: the buttons take their own line at the row's end (change path, then remove, last), so a long Rename label cannot squeeze the name. */
 	/* The state takes its own line too, so a long state never squeezes the name. */
 	@container settings (max-width: 440px) {
-		.folder { grid-template-areas: 'ic grow grow' 'ic st st' 'ic free free' 'ic q q' 'ic acts acts' 'ic nt nt' 'ic na na' 'ic lo lo' 'ic flt flt'; }
+		.folder { grid-template-areas: 'ic grow grow' 'ic st st' 'ic free free' 'ic q q' 'ic acts acts' 'ic nt nt' 'ic na na' 'ic np np' 'ic lo lo' 'ic flt flt'; }
 		.folder .st { justify-self: start; white-space: normal; line-height: 1.3; }
 		.folder .acts { justify-self: end; flex-wrap: wrap; justify-content: flex-end; margin-inline-end: -8px; }
 	}

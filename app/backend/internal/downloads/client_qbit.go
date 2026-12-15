@@ -159,6 +159,19 @@ func (q *Qbittorrent) Health(ctx context.Context) (Health, error) {
 	return h, nil
 }
 
+// addRefused handles an add qBittorrent took nothing from. A torrent it already
+// has in our category counts as a failure too, so it is looked for first; otherwise the no is
+// about the torrent itself (debrid stand-ins send it when the provider refuses
+// the file), another try gets the same answer, and the Release is turned down.
+func (q *Qbittorrent) addRefused(ctx context.Context, hash string, r AddRequest) (string, error) {
+	if r.Category != "" && releasename.ValidInfoHash(hash) && !r.Skip[hash] {
+		if j, err := q.Get(ctx, hash); err == nil && sameCategory(j.Category, r.Category) && !r.Skip[j.ID] {
+			return j.ID, nil
+		}
+	}
+	return "", releaseRefused{"qbittorrent refused the torrent"}
+}
+
 // errQbitNotListed says why a send stays unconfirmed when the torrent is not in the list.
 var errQbitNotListed = errors.New("qBittorrent does not list this torrent (it keeps no history)")
 
@@ -220,7 +233,7 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 		}
 		_, _ = w.Write(r.File)
 		_ = mw.Close()
-		code, b, err = q.callRaw(ctx, "torrents/add", mw.FormDataContentType(), body.Bytes())
+		code, b, err = q.callRaw(ctx, "torrents/add", mw.FormDataContentType(), body.Bytes(), http.StatusConflict)
 	} else {
 		f := url.Values{"urls": {r.URL}}
 		if r.Category != "" {
@@ -234,7 +247,12 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 			// arrives and qBittorrent (4.5+) stops it then, before any file data.
 			f.Set("stopCondition", "MetadataReceived")
 		}
-		code, b, err = q.callRaw(ctx, "torrents/add", "application/x-www-form-urlencoded", []byte(f.Encode()))
+		code, b, err = q.callRaw(ctx, "torrents/add", "application/x-www-form-urlencoded", []byte(f.Encode()), http.StatusConflict)
+	}
+	// qBittorrent took nothing: old servers answer 200 "Fails.", API 2.14+ a 409.
+	// Another app answering on the port is an error from callRaw, not a no.
+	if err == nil && (code == http.StatusConflict || strings.TrimSpace(string(b)) == "Fails.") {
+		return q.addRefused(ctx, hash, r)
 	}
 	if err != nil {
 		// A 4xx answer (400 bad arguments, 415 unreadable torrent file) is a clear no.
@@ -272,9 +290,6 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 			getErr = errQbitNotListed
 		}
 		return "", errors.Join(ErrUncertain, err, getErr)
-	}
-	if strings.TrimSpace(string(b)) == "Fails." {
-		return "", errors.New("qbittorrent refused the torrent")
 	}
 	if releasename.ValidInfoHash(hash) {
 		return hash, nil

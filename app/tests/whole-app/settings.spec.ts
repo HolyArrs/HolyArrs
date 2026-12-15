@@ -40,6 +40,34 @@ test('Settings home: the section cards; a card opens its section, a page shows i
 	await expect(page.locator('.sx-ghost')).toHaveCount(0);
 });
 
+test('the owner can open Folders from Libraries and Storage from System', async () => {
+	await page.goto('/settings');
+	for (const [group, label, path, content] of [
+		['Libraries', 'Folders', '/settings/library-folders', 'Storage groups'],
+		['System', 'Storage', '/settings/storage', 'What is using space']
+	]) {
+		await page.getByTestId('settings-group').filter({ has: page.getByRole('heading', { name: group, exact: true }) }).click();
+		await page.getByTestId('section-pages').getByRole('link', { name: new RegExp('^' + label) }).click();
+		await expect(page).toHaveURL(path);
+		await expect(page.getByRole('heading', { name: content, exact: true })).toBeVisible();
+		await expect(page.getByTestId('settings-nav').getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page');
+		await page.getByTestId('settings-back').click();
+		await expect(page.getByTestId('settings-group-name')).toHaveText(group);
+		await page.getByTestId('settings-back').click();
+	}
+});
+
+test('Storage has one home: search opens its own page, Maintenance keeps only the jobs', async () => {
+	await page.goto('/settings');
+	await page.getByTestId('search-box').fill('disk space');
+	await page.getByRole('link', { name: 'Storage System · page' }).click();
+	await expect(page).toHaveURL('/settings/storage');
+	await expect(page.getByRole('heading', { name: 'What is using space', exact: true })).toBeVisible();
+	await page.goto('/settings/health');
+	await expect(page.locator('#jobs')).toBeAttached();
+	await expect(page.locator('#storage')).toHaveCount(0);
+});
+
 test('leaving Profile for Settings shows the cards, with no sheet left over the page', async () => {
 	// Profile is not one of the home's cards, so the sheet that covers the page for the move back has nothing to shrink into.
 	await page.goto('/settings/account');

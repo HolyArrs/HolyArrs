@@ -13,7 +13,7 @@ Keep a file you like. A protected copy is never replaced by an upgrade.
 | | Look only | Protect this copy |
 |---|---|---|
 | Covers | Every file in one Library folder | One movie or episode file |
-| Where you set it | **Settings > Library folders** | The title page |
+| Where you set it | **Settings > Libraries > Folders** | The title page |
 | Downloads | Nothing is downloaded into the folder | Nothing replaces this file. Other episodes and Versions still download. |
 | Upgrades | None | None for this file |
 | **Rename files** | Never renamed | Still renamed |

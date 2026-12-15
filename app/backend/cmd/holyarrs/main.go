@@ -529,13 +529,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Subtitles: searches after imports and better copies, two schedules.
 	subs := &subtitles.Service{Store: s, Live: hub, Vault: vault}
 	subs.Register(q)
-	if !c.SafeMode {
-		s.OnEvent(func(e domain.Event) {
-			if pc.On(parts.Subtitles) {
-				subs.OnEvent(e)
-			}
-		})
-	}
+	proc := newProcessor(s, q, hub, c.SafeMode, pc, subs) // a plugin changes new files after import (held back)
 	im.OnLowSpace = he.LowSpace
 	// Slots a crash left searching go back to looking before any Job runs
 	// (in safe mode nothing searches; the next normal start does it).
@@ -549,13 +543,14 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	}
 	var pluginEvents atomic.Pointer[plugins.Engine] // set once the plugins start below; their sites are wired before any Job runs
 	wireSourcePlugins(phooks.Broker, pluginEvents.Load, s.Read())
+	wireProcessPlugins(proc, phooks.Broker, pluginEvents.Load)
 	wireImportCheck(im, phooks.Broker, pluginEvents.Load, he)
 	wireReleasePolicy(sr, phooks, pluginEvents.Load, optional)
 	if err := q.Start(ctx); err != nil {
 		return err
 	}
 	defer q.Stop()
-	for p, label := range map[jobs.Pool]string{jobs.PoolCore: "Core workers", jobs.PoolIO: "Search and download workers", jobs.PoolHeavy: "Import and scan workers", jobs.PoolMigrate: "Import from other apps worker", jobs.PoolTranslate: "Subtitle translation worker", jobs.PoolMake: "Subtitle plugin worker", jobs.PoolRescan: "Library rescan worker"} {
+	for p, label := range map[jobs.Pool]string{jobs.PoolCore: "Core workers", jobs.PoolIO: "Search and download workers", jobs.PoolHeavy: "Import and scan workers", jobs.PoolMigrate: "Import from other apps worker", jobs.PoolTranslate: "Subtitle translation worker", jobs.PoolMake: "Subtitle plugin worker", jobs.PoolRescan: "Library rescan worker", jobs.PoolProcess: "File change plugin worker"} {
 		if pools[p] == 0 {
 			reg.Set(jobs.StageKey("jobs_"+string(p)), "stage", label, jobs.Off, notStarted)
 			continue
@@ -631,7 +626,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 			pe.DeliverEvent(ev, id, p)
 		}
 	})
-	media := &mediaservers.Linker{Store: s, Vault: vault, Paused: c.SafeMode, Asked: requests.AskedForLabels(s), Favs: requests.FavouriteList(s), PluginServer: pluginMediaServer(phooks),
+	media := &mediaservers.Linker{Store: s, Vault: vault, Paused: c.SafeMode, Hold: proc.Hold, Asked: requests.AskedForLabels(s), Favs: requests.FavouriteList(s), PluginServer: pluginMediaServer(phooks),
 		Langs: mediaservers.TrackLanguages{Norm: subtitles.NormLanguage, Match: subtitles.LangMatches, Three: subtitles.ThreeLetter}, Trakt: ol.TraktAuth, Simkl: ol.SimklAuth}
 	reg.AlsoWait(func() { media.Stop(); media.Wait() })
 	au.SetMediaLinks(accounts.MediaLinks{Servers: media.LinkServers, Accounts: media.ServerAccounts, Linked: media.ReadWatchHistorySoon,

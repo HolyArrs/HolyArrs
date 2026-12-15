@@ -68,7 +68,7 @@ After saving, you cannot change the site of a Source. To switch, add a new one.
 
 **Knaben** searches by title and sorts by seeders. Its newest list shows the latest uploads.
 
-**TorrentsCSV** only searches. It has no newest list, so turning on **Newest list** for it finds nothing.
+**TorrentsCSV** only searches. It has no newest list, so turning on **RSS monitoring** for it finds nothing.
 
 **SubsPlease** searches by the show's title alone, because it numbers episodes its own way. Its newest list shows the latest episodes.
 

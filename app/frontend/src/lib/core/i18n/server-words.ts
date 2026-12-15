@@ -89,10 +89,44 @@ for (const [key, line] of Object.entries(en as Record<string, string>)) {
 const fixed = (r: RegExp) => r.source.replace(/\(\.\+\?\)/g, '').length;
 for (const list of [templates, listLines, itemLines]) list.sort((a, b) => fixed(b.re) - fixed(a.re));
 
+// Two checks cover all Indexers, not one site, so they are shown by their check key in the app's language, with the setting that fixes them.
+// `said` holds every English line the server sent for them: older History rows and Settings status keep the old wording.
+const indexerChecks: Record<string, { key: string; setting: string; said: string[] }> = {
+	'sources:feed': {
+		key: 'health.check.feed',
+		setting: 'settings.sources.newest',
+		said: ['No turned-on Source watches its newest list, so new releases are found only by searches', 'No enabled Indexer checks for new Releases, so only searches find them. Turn on RSS monitoring for at least one enabled Indexer.']
+	},
+	'sources:auto': {
+		key: 'health.check.auto',
+		setting: 'settings.sources.auto',
+		said: ['No turned-on Source is used for automatic search, so missing items are never searched for on their own', 'No enabled Indexer is used for automatic searches, so missing titles are never searched for on their own. Turn on Automatic searches for at least one enabled Indexer.']
+	}
+};
+const indexerSubject = /^(?:Sources|Indexers): /;
+
+/** The heading and message of an all-Indexers check by its key, or null for any other check. */
+export function indexerCheck(check: unknown): { label: string; message: string } | null {
+	const c = typeof check === 'string' ? indexerChecks[check] : undefined;
+	return c ? { label: t('health.groups.sources'), message: t(c.key, { setting: t(c.setting) }) } : null;
+}
+
+/** The key of the all-Indexers check a stored line is from (with or without its subject), or null. */
+export function indexerCheckOf(text: string): string | null {
+	const bare = text.trim().replace(indexerSubject, '');
+	for (const [key, c] of Object.entries(indexerChecks)) if (c.said.includes(bare)) return key;
+	return null;
+}
+
 /** A server line in the app's language; unknown text (and null or undefined) comes back unchanged. */
 export function serverWords<T extends string | null | undefined>(text: T): T;
 export function serverWords(text: string | null | undefined): string | null | undefined {
 	if (!text) return text;
+	const check = indexerCheckOf(text);
+	if (check) {
+		const { label, message } = indexerCheck(check)!;
+		return indexerSubject.test(text.trim()) ? `${label}: ${message}` : message;
+	}
 	if (lang.value === 'en') return text;
 	if (cache.lang !== lang.words) cache.lang = lang.words, cache.lines.clear();
 	let line = cache.lines.get(text);

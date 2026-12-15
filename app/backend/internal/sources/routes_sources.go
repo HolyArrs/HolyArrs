@@ -278,20 +278,21 @@ func (h *Handlers) trySource(w http.ResponseWriter, r *http.Request) {
 		sourceError(w, err)
 		return
 	}
-	if x.State == "paused" {
-		y, err := SetPaused(r.Context(), h.Store, id, false, actorOf(r))
-		if err != nil {
-			sourceError(w, err)
-			return
-		}
-		x = y
-	}
 	h.runTest(w, r, x, true)
 }
 
 // runTest checks a Source and writes the answer. repause puts a failing
 // Source back on its back-off pause.
 func (h *Handlers) runTest(w http.ResponseWriter, r *http.Request, x domain.Source, repause bool) {
+	wasFailing := resting(x)
+	if repause && x.State == "paused" {
+		y, err := SetPaused(r.Context(), h.Store, x.ID, false, actorOf(r))
+		if err != nil {
+			sourceError(w, err)
+			return
+		}
+		x = y
+	}
 	var sec SecretReader
 	if h.Vault != nil {
 		sec = h.Vault
@@ -339,9 +340,13 @@ func (h *Handlers) runTest(w http.ResponseWriter, r *http.Request, x domain.Sour
 		}
 	} else {
 		if x.Extra[extraTestFailed] != "" {
-			if h.Store.Write(r.Context(), func(tx *sql.Tx) error { return recoverSourceTx(tx, r.Context(), x.ID) }) == nil &&
-				database.Get(r.Context(), h.Store.Read(), "sources", x.ID, &x) == nil {
-				h.PublishSource(x)
+			if err := h.Store.Write(r.Context(), func(tx *sql.Tx) error { return recoverSourceTx(tx, r.Context(), x.ID) }); err != nil {
+				sourceError(w, err)
+				return
+			}
+			if err := database.Get(r.Context(), h.Store.Read(), "sources", x.ID, &x); err != nil {
+				sourceError(w, err)
+				return
 			}
 		}
 		out["text"] = "The Source answered."
@@ -352,8 +357,15 @@ func (h *Handlers) runTest(w http.ResponseWriter, r *http.Request, x domain.Sour
 		if x.State == "paused" {
 			if y, err := SetPaused(r.Context(), h.Store, x.ID, false, actorOf(r)); err == nil {
 				x = y
-				h.PublishSource(x)
 			}
+		}
+		if wasFailing && HealthOf(x).State == StateWorking {
+			if h.Search != nil {
+				if search := h.search(); search != nil && search.OnRecovered != nil {
+					search.OnRecovered(r.Context())
+				}
+			}
+			h.PublishSource(x)
 		}
 	}
 	out["health"] = HealthOf(x)

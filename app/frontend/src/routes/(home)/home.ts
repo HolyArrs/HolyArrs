@@ -6,7 +6,7 @@ import { stageOf } from '#lib/downloads/index.ts';
 import type { CalendarEntry, HealthCheck, TitleView } from '#lib/core/types.ts';
 import type { Fresh } from '#lib/ui/fresh.ts';
 import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
-import { serverWords } from '#lib/core/i18n/server-words.ts';
+import { indexerCheck, serverWords } from '#lib/core/i18n/server-words.ts';
 import { serverRow, type ServerRow } from '#lib/discover/index.ts';
 import type { ExploreRow } from '#lib/ui/title-cards.ts';
 
@@ -169,6 +169,11 @@ function healthItem(c: HealthCheck, tone: 'fail' | 'wait', word: string, action:
 	const w = healthWords()[kind];
 	const level = tone === 'fail' ? 'error' : 'warning';
 	const href = admin ? healthFix(c.kind) : '/health';
+	const ix = indexerCheck(c.key);
+	if (ix) {
+		const { label, message } = ix;
+		return { key: `h${c.key}`, tone, word, text: message, title: label, reason: message, cause: `health:${c.key}`, detail: `${label}: ${message}`, href, action };
+	}
 	return {
 		key: `h${c.key}`,
 		tone,

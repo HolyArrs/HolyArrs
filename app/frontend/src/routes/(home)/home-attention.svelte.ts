@@ -10,7 +10,8 @@ import type { HomeContext } from './home-context.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 export function createHomeAttention(ctx: Pick<HomeContext, 'checks' | 'health' | 'settled' | 'uncheckedParts' | 'folders' | 'owner' | 'rows' | 'admin' | 'downloads' | 'manager' | 'uncheckedDl' | 'uncheckedHealth' | 'home' | 'asks' | 'askCounts' | 'toApprove' | 'waitingTotal'>) {
-	const failingChecks = (kind: string) => (ctx.checks?.checks ?? []).filter((c) => c.kind === kind && shownState(c) !== 'ok');
+	// The all-Indexers checks (sources:feed, sources:auto) name no Source, so they are not counted as one; Needs attention shows them.
+	const failingChecks = (kind: string) => (ctx.checks?.checks ?? []).filter((c) => c.kind === kind && !c.key.startsWith('sources:') && shownState(c) !== 'ok');
 	const srcs = $derived(partCount(ctx.health?.sources, failingChecks('source').map((c) => c.subject)));
 	const dls = $derived(partCount(ctx.health?.downloaders, failingChecks('downloader').map((c) => c.subject)));
 	const partsRead = $derived(ctx.settled && !!ctx.health && !ctx.uncheckedParts);

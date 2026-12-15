@@ -58,6 +58,12 @@
    ]
   },
   {
+   "id": "gpu",
+   "areas": [
+    "system.gpu"
+   ]
+  },
+  {
    "id": "system",
    "areas": [
     "system"
@@ -71,7 +77,8 @@
   }
  ],
  "new": [
-  "network.forward"
+  "network.forward",
+  "system.gpu"
  ],
  "routes": {
   "DELETE /api/v1/asks/{id}": "requests.change",
@@ -224,6 +231,7 @@
   "GET /api/v1/plugin-hooks/mediaserver": "media-servers.provider",
   "GET /api/v1/plugin-hooks/metadata": "sources.metadata",
   "GET /api/v1/plugin-hooks/pages": "pages.add",
+  "GET /api/v1/plugin-hooks/process": "files.process",
   "GET /api/v1/plugin-hooks/release-policy": "sources.release-policy",
   "GET /api/v1/plugin-hooks/releases": "sources.releases",
   "GET /api/v1/plugin-hooks/sections": "pages.title-section",
@@ -338,6 +346,7 @@
   "POST /api/v1/plugin-hooks/metadata": "sources.metadata",
   "POST /api/v1/plugin-hooks/notify": "alerts.webhooks.send",
   "POST /api/v1/plugin-hooks/pages": "pages.add",
+  "POST /api/v1/plugin-hooks/process": "files.process",
   "POST /api/v1/plugin-hooks/release-policy": "sources.release-policy",
   "POST /api/v1/plugin-hooks/releases": "sources.releases",
   "POST /api/v1/plugin-hooks/sections": "pages.title-section",

@@ -9,7 +9,10 @@
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { barHeight, ms, opWords, uses, healthTone, healthWord, pausedUntil } from '#lib/sources/index.ts';
-	import type { SourceCall, SourceDay, SourceView } from '#lib/sources/index.ts';
+	import type { SourceCall, SourceDay, SourceHealth, SourceView } from '#lib/sources/index.ts';
+	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
+	import { live } from '#lib/core/live.svelte.ts';
+	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
 	import { api } from '#lib/core/api.ts';
@@ -36,6 +39,7 @@
 		} finally {
 			trying = false;
 			await load();
+			void recheckSettingsStatus('source');
 		}
 	}
 
@@ -54,6 +58,14 @@
 		void span;
 		load();
 	});
+
+	onMount(() => live.on('source', (data) => {
+		const event = data as { id?: number; health?: SourceHealth };
+		if (!trying && src && event?.id === src.id) {
+			if (event.health?.state === 'working' && tried && !tried.ok) tried = null;
+			void load();
+		}
+	}));
 
 	const most = $derived(Math.max(0, ...days.map((d) => d.calls)));
 	const slowest = $derived(Math.max(0, ...days.map((d) => d.avg_ms)));
@@ -94,7 +106,7 @@
 		<div class="card tile">
 			<span class="label">{t('settings.sourceDetail.state')}</span>
 			<span class="big">{healthWord(src.health)}</span>
-			<span class="xs muted">{[serverWords(src.health.text), pausedUntil(src.health) ? `${pausedUntil(src.health)}.` : ''].filter(Boolean).join(' ')}</span>
+			<span class="xs muted" data-testid="source-text">{[serverWords(src.health.text), pausedUntil(src.health) ? `${pausedUntil(src.health)}.` : ''].filter(Boolean).join(' ')}</span>
 			{#if tried}<span class="testline" data-testid="source-tried"><TestTag ok={tried.ok} text={tried.text} hover={tried.hover} extra={tried.extra} />{#if !tried.ok}<span class="xs bad-text">{serverWords(tried.text)}<ConnectHelp text={tried.text} /></span>{/if}</span>{/if}
 		</div>
 		<div class="card tile">

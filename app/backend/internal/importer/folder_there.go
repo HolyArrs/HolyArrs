@@ -81,7 +81,7 @@ func onlyOwnEntries(dir string) bool {
 	for {
 		names, err := f.Readdirnames(16)
 		for _, name := range names {
-			if name != HoldingDir && name != GoneDir && !strings.HasPrefix(name, ".holyarrs-check-") && !strings.HasPrefix(name, ".holyarrs-link-") {
+			if name != HoldingDir && name != GoneDir && name != ProcessingDir && !strings.HasPrefix(name, ".holyarrs-check-") && !strings.HasPrefix(name, ".holyarrs-link-") {
 				return false
 			}
 		}
