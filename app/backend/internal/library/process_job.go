@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"fmt"
+	"log"
 	"maps"
 	"os"
 	"path/filepath"
@@ -85,6 +86,8 @@ type Processor struct {
 	mu      sync.Mutex
 	held    []*heldEvent
 	endedAt map[int64]time.Time // files whose change ended lately, by when
+	// heldFiles are the files an Event waits for, by when the wait began.
+	heldFiles map[int64]time.Time
 }
 
 // processFailed is a change that ran and failed. It is not tried again on
@@ -218,9 +221,13 @@ func (p *Processor) Process(ctx context.Context, fileID int64, by domain.Actor) 
 		res.Skipped = "the Library folder changes nothing after import"
 		return res, nil
 	}
-	if state, err := mediafiles.ProcessedState(ctx, p.Store.Read(), fileID); err != nil || state == "done" {
-		res.Skipped = "the file was already changed"
+	state, err := mediafiles.ProcessedState(ctx, p.Store.Read(), fileID)
+	if err != nil {
 		return res, err
+	}
+	if state == "done" {
+		res.Skipped = "the file was already changed"
+		return res, nil
 	}
 	live := filepath.Join(t.Folder.Path, filepath.FromSlash(t.File.RelativePath))
 	before, err := os.Stat(live)
@@ -245,7 +252,7 @@ func (p *Processor) Process(ctx context.Context, fileID int64, by domain.Actor) 
 	}
 	defer os.RemoveAll(work)
 	var langs []string
-	for _, a := range audioTracks(orig.Tracks) {
+	for _, a := range tracksOfKind(orig.Tracks, "audio") {
 		langs = append(langs, trackLanguage(a))
 	}
 	made, err := p.Call(ctx, ProcessAsk{FileID: fileID, File: live, Work: work, Audio: plan, Languages: langs})
@@ -305,8 +312,7 @@ func (p *Processor) swap(ctx context.Context, t mediafiles.ProcessTarget, live, 
 		}
 	}
 	if err := os.Rename(newFile, live); err != nil {
-		_ = os.Rename(held, live)
-		return res, fmt.Errorf("the new file could not be put in place: %w", err)
+		return res, putBack(held, live, fmt.Errorf("the new file could not be put in place: %w", err))
 	}
 	facts := importer.InspectFacts(live)
 	f := t.File
@@ -336,8 +342,7 @@ func (p *Processor) swap(ctx context.Context, t mediafiles.ProcessTarget, live, 
 	})
 	if err != nil {
 		// Nothing was recorded: the original goes back.
-		_ = os.Rename(held, live)
-		return res, err
+		return res, putBack(held, live, err)
 	}
 	res.Held = filepath.ToSlash(heldRel)
 	data := map[string]any{"file_id": f.ID, "plugin": res.Plugin, "held_file_id": heldID, "moved_to": res.Held}
@@ -345,7 +350,8 @@ func (p *Processor) swap(ctx context.Context, t mediafiles.ProcessTarget, live, 
 		data["moved_to"], data["deleted"], res.Held = "", true, ""
 	}
 	name, plugin := filepath.Base(live), res.Plugin
-	p.event(ctx, t, EventProcessed, fmt.Sprintf("Processed %s with %s", name, plugin), data, by)
+	summary := fmt.Sprintf("Processed %s with %s", name, plugin)
+	p.event(ctx, t, EventProcessed, summary, data, by)
 	return res, nil
 }
 
@@ -403,4 +409,15 @@ func madeIn(work, name string) (string, error) {
 		return "", errors.New("the plugin's new file is not a plain file")
 	}
 	return p, nil
+}
+
+// putBack returns the set-aside original to its place after a failed swap.
+// When even that fails, the error says where the original is, so the owner
+// can move it back by hand.
+func putBack(held, live string, cause error) error {
+	if err := os.Rename(held, live); err != nil {
+		log.Printf("process: the original stays at %s, it could not go back to %s: %v", held, live, err)
+		return fmt.Errorf("%w; the original is at %s", cause, held)
+	}
+	return cause
 }

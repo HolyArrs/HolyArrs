@@ -29,21 +29,11 @@ func trackLanguage(t mediafiles.Track) string {
 	return l
 }
 
-func audioTracks(tracks []mediafiles.Track) []mediafiles.Track {
-	var out []mediafiles.Track
-	for _, t := range tracks {
-		if t.Kind == "audio" {
-			out = append(out, t)
-		}
-	}
-	return out
-}
-
 // planAudio works out the audio tracks a recipe keeps and marks, and says
 // whether that changes the file. A track whose language is not known is
 // kept, and so is every track when none would be left.
 func planAudio(tracks []mediafiles.Track, r mediafiles.ProcessRecipe, folderLangs []string) (AudioPlan, bool) {
-	audio := audioTracks(tracks)
+	audio := tracksOfKind(tracks, "audio")
 	plan := AudioPlan{Default: -1}
 	for i, t := range audio {
 		l := trackLanguage(t)
@@ -109,7 +99,7 @@ func checkProcessed(orig, made mediafiles.Info, plan AudioPlan) error {
 	if len(tracksOfKind(made.Tracks, "subtitle")) != len(tracksOfKind(orig.Tracks, "subtitle")) {
 		return errors.New("the new file's subtitle tracks are not the original's")
 	}
-	oa, ma := audioTracks(orig.Tracks), audioTracks(made.Tracks)
+	oa, ma := tracksOfKind(orig.Tracks, "audio"), tracksOfKind(made.Tracks, "audio")
 	if len(ma) != len(plan.Keep) {
 		return fmt.Errorf("the new file has %d audio tracks, %d were asked for", len(ma), len(plan.Keep))
 	}

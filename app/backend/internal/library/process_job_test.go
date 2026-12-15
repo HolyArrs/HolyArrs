@@ -50,6 +50,7 @@ type processWorld struct {
 // French and English and makes French the default.
 func newProcessWorld(t *testing.T, answer func(ask ProcessAsk) (ProcessMade, error)) *processWorld {
 	t.Helper()
+	t.Setenv("HOLYARRS_FLAGS", "process_files")
 	ctx := context.Background()
 	_, s, lf, id := renameWorld(t)
 	lf, err := UpdateFolder(ctx, s, lf.ID, FolderChange{NewTitleAudio: &[]string{"fr", "en"},
@@ -303,5 +304,17 @@ func waitEnded(t *testing.T, ended chan int64, want int64) {
 		}
 	case <-time.After(5 * time.Second):
 		t.Fatal("the change Job did not end")
+	}
+}
+
+func TestProcessRecipeIsNotSavedWhileTheSwitchIsOff(t *testing.T) {
+	t.Setenv("HOLYARRS_FLAGS", "")
+	_, s, lf, _ := renameWorld(t)
+	lf, err := UpdateFolder(context.Background(), s, lf.ID, FolderChange{Process: &mediafiles.ProcessRecipe{DefaultAudio: "fr"}}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !lf.Process.Empty() {
+		t.Fatalf("a recipe was saved with the switch off: %+v", lf.Process)
 	}
 }

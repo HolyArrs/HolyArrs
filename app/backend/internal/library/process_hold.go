@@ -52,11 +52,15 @@ func (p *Processor) Hold(e domain.Event, deliver func(domain.Event)) bool {
 	files := p.toProcess(context.Background(), e)
 	p.mu.Lock()
 	defer p.mu.Unlock()
+	if p.heldFiles == nil {
+		p.heldFiles = map[int64]time.Time{}
+	}
 	h := &heldEvent{files: map[int64]bool{}, e: e, deliver: deliver}
 	for _, id := range files {
 		// A change can end before a listener sees the Event.
 		if _, done := p.endedAt[id]; !done {
 			h.files[id] = true
+			p.heldFiles[id] = p.now()
 		}
 	}
 	if len(h.files) == 0 {
@@ -96,6 +100,8 @@ func (p *Processor) ended(ctx context.Context, fileID int64) {
 		}
 	}
 	p.endedAt[fileID] = now
+	_, wasHeld := p.heldFiles[fileID]
+	delete(p.heldFiles, fileID)
 	p.held = slices.DeleteFunc(p.held, func(h *heldEvent) bool {
 		delete(h.files, fileID)
 		if len(h.files) == 0 {
@@ -109,7 +115,9 @@ func (p *Processor) ended(ctx context.Context, fileID int64) {
 		h.timer.Stop()
 		h.deliver(h.e)
 	}
-	if p.AfterProcess != nil {
+	// A held Event already gave its listeners the file, now or when the hold
+	// ran out. Only a hold lost on a restart leaves the work to do here.
+	if !wasHeld && p.AfterProcess != nil {
 		p.AfterProcess(ctx, fileID)
 	}
 }

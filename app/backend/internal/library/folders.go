@@ -6,6 +6,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"os"
 	"path"
 	"path/filepath"
@@ -540,7 +541,7 @@ func UpdateFolder(ctx context.Context, s *database.Store, id int64, c FolderChan
 		if c.Flat != nil {
 			lf.Flat = *c.Flat && lf.Kind == "movie"
 		}
-		if c.Process != nil {
+		if c.Process != nil && startup.FeatureOn(startup.ProcessFiles) {
 			r, err := folderRecipe(lf.Kind, *c.Process)
 			if err != nil {
 				return err
