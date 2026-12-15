@@ -8,19 +8,19 @@ import (
 
 // MovieGridSlot contains the slot facts used to filter and order Movies.
 type MovieGridSlot struct {
-	TitleID, VersionID, FolderID int64
-	State, Download, FileState   string
-	Resolution                   int
-	Runtime                      any
+	TitleID, VersionID, FolderID, DownloadID int64
+	State, FileState                         string
+	Resolution                               int
+	Runtime                                  any
 }
 
 // MovieGridSlots includes a version without a slot so folder counts still include it.
 func MovieGridSlots(ctx context.Context, db database.Lister) ([]MovieGridSlot, error) {
-	rows, err := db.QueryContext(ctx, `SELECT v.title_id,v.id,v.library_folder_id,coalesce(s.state,''),coalesce(d.state,''),coalesce(f.state,''),
+	rows, err := db.QueryContext(ctx, `SELECT v.title_id,v.id,v.library_folder_id,coalesce(s.state,''),coalesce(s.active_download_id,0),coalesce(f.state,''),
 	 CASE WHEN json_valid(f.quality) THEN coalesce(CAST(json_extract(f.quality,'$.resolution') AS INTEGER),0) ELSE 0 END,
 	 CASE WHEN json_valid(f.media_info) THEN json_extract(f.media_info,'$.runtime_seconds') END
 	 FROM titles t JOIN versions v ON v.title_id=t.id
-	 LEFT JOIN slots s ON s.version_id=v.id LEFT JOIN downloads d ON d.id=s.active_download_id LEFT JOIN files f ON f.id=s.file_id
+	 LEFT JOIN slots s ON s.version_id=v.id LEFT JOIN files f ON f.id=s.file_id
 	 WHERE t.kind='movie' AND t.state!='removed' ORDER BY s.id`)
 	if err != nil {
 		return nil, err
@@ -29,7 +29,7 @@ func MovieGridSlots(ctx context.Context, db database.Lister) ([]MovieGridSlot, e
 	var out []MovieGridSlot
 	for rows.Next() {
 		var s MovieGridSlot
-		if err := rows.Scan(&s.TitleID, &s.VersionID, &s.FolderID, &s.State, &s.Download, &s.FileState, &s.Resolution, &s.Runtime); err != nil {
+		if err := rows.Scan(&s.TitleID, &s.VersionID, &s.FolderID, &s.State, &s.DownloadID, &s.FileState, &s.Resolution, &s.Runtime); err != nil {
 			return nil, err
 		}
 		out = append(out, s)

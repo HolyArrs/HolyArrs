@@ -12,6 +12,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/discover"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
@@ -21,10 +22,15 @@ import (
 	"golang.org/x/text/language"
 )
 
+type movieRankSlot struct {
+	mediafiles.MovieGridSlot
+	Download string
+}
+
 type movieRecord struct {
 	mediafiles.MovieGridKey
 	sortName                            string
-	slots                               []mediafiles.MovieGridSlot
+	slots                               []movieRankSlot
 	statuses                            movieStatuses
 	folders                             map[int64]movieStatuses
 	resolutions                         map[int]bool
@@ -77,7 +83,7 @@ func gridLower(s string) string {
 
 func (m *movieRecord) rank() int {
 	has := map[string]bool{}
-	var active *mediafiles.MovieGridSlot
+	var active *movieRankSlot
 	for i := range m.slots {
 		s := &m.slots[i]
 		has[s.State] = true
@@ -199,6 +205,19 @@ func (a *handlers) movieFacts(r *http.Request, q url.Values, records []movieReco
 		if err != nil {
 			return nil, err
 		}
+		var downloadStates map[int64]string
+		if sortKey == "status" {
+			var downloadIDs []int64
+			for _, slot := range slots {
+				if slot.DownloadID > 0 && ids[slot.TitleID] != nil {
+					downloadIDs = append(downloadIDs, slot.DownloadID)
+				}
+			}
+			downloadStates, err = downloads.StatesForIDs(ctx, db, downloadIDs)
+			if err != nil {
+				return nil, err
+			}
+		}
 		for _, s := range slots {
 			m := ids[s.TitleID]
 			if m == nil {
@@ -210,7 +229,7 @@ func (a *handlers) movieFacts(r *http.Request, q url.Values, records []movieReco
 				m.folders = map[int64]movieStatuses{}
 			}
 			if sortKey == "status" {
-				m.slots = append(m.slots, s)
+				m.slots = append(m.slots, movieRankSlot{s, downloadStates[s.DownloadID]})
 			}
 			m.statuses.mark(s)
 			if manage {
