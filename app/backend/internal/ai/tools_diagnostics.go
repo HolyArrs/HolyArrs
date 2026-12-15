@@ -15,7 +15,7 @@ const recentFailures = 5
 var (
 	downloadsOutside = outside{
 		names:  []string{"downloads.name", "downloads.tags", "downloads.category", "downloads.tracker"},
-		lines:  []string{"downloads.text", "downloads.refused_why"},
+		lines:  []string{"downloads.text", "downloads.refused_why", "downloads.processing_note"},
 		errors: []string{"downloads.clear_waiting.reason"},
 	}
 	decisionOutside = outside{
@@ -25,7 +25,7 @@ var (
 	}
 	detailOutside = outside{
 		names:  []string{"download.name", "download.tags", "download.category", "download.tracker"},
-		lines:  []string{"download.text", "download.refused_why", "log.summary"},
+		lines:  []string{"download.text", "download.refused_why", "download.processing_note", "log.summary"},
 		errors: []string{"download.clear_waiting.reason", "torrent_error", "trackers.tracker", "trackers.message"},
 	}
 	healthOutside = outside{errors: []string{"states.reason", "checks.message", "downloaders.error"}}
