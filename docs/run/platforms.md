@@ -65,7 +65,7 @@ Give your downloader the same mount at the same path, `/data`, and set its save 
 
 ### Separate mounts
 
-Mounting `/movies`, `/tv`, `/music` and `/downloads` one by one works, but every import becomes a full copy. Each mount is its own filesystem inside the container, and a hardlink can't cross filesystems. Separate shares or datasets under one parent copy too. **Settings > Library folders** warns when HolyArrs has to copy. To switch later without importing again, see [Move to one data folder](../library/move-to-one-folder.md).
+Mounting `/movies`, `/tv`, `/music` and `/downloads` one by one works, but every import becomes a full copy. Each mount is its own filesystem inside the container, and a hardlink can't cross filesystems. Separate shares or datasets under one parent copy too. **Settings > Libraries > Folders** warns when HolyArrs has to copy. To switch later without importing again, see [Move to one data folder](../library/move-to-one-folder.md).
 
 ### Let your disks sleep
 

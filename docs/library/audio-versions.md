@@ -25,7 +25,7 @@ To keep only one copy, in your language, set the languages on the main Version i
 
 - **One title:** on the title page, edit the main Version and enter its audio languages, such as `it`.
 - **Many titles:** in the Library, select the titles, open **Quality**, choose **Audio languages** and enter the codes. Each movie's or show's main Version gets them. Artists are left out. An empty box takes any audio again.
-- **New titles:** in **Settings > Library folders**, fill **Audio for new titles** on a movie or show folder. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
+- **New titles:** in **Settings > Libraries > Folders**, fill **Audio for new titles** on a movie or show folder. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
 
 ## How languages are matched
 

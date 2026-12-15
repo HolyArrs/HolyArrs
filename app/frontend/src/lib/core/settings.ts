@@ -17,7 +17,7 @@ export interface Section {
 	tint: Tint;
 	need?: 'users' | 'self' | 'library' | 'owner';
 	feature?: string;
-	// Opened from inside another page (a library card, a link), not listed in its section.
+	// Pages reached through another page can stay out of the section list and navigation.
 	hidden?: boolean;
 }
 
@@ -51,7 +51,7 @@ export const sections: Section[] = [
 	{ href: '/settings/tmdb', group: 'libraries', tint: 'purple', get label() { return t('core.settings.tmdb.label'); }, icon: 'image', get about() { return t('core.settings.tmdb.about'); } },
 	{ href: '/settings/subtitles', group: 'libraries', tint: 'amber', get label() { return t('core.settings.subtitles.label'); }, icon: 'subtitle', get about() { return t('core.settings.subtitles.about'); } },
 	{ href: '/settings/cleanup', group: 'libraries', tint: 'red', get label() { return t('core.settings.cleanup.label'); }, icon: 'trash', get about() { return t('core.settings.cleanup.about'); }, need: 'users' },
-	{ href: '/settings/library-folders', group: 'libraries', hidden: true, tint: 'blue', get label() { return t('core.settings.libraryFolders.label'); }, icon: 'folder', get about() { return t('core.settings.libraryFolders.about'); } },
+	{ href: '/settings/library-folders', group: 'libraries', tint: 'blue', get label() { return t('core.settings.libraryFolders.label'); }, icon: 'folder', get about() { return t('core.settings.libraryFolders.about'); } },
 	{ href: '/settings/title-defaults', group: 'libraries', hidden: true, tint: 'orange', get label() { return t('core.settings.titleDefaults.label'); }, icon: 'sliders', get about() { return t('core.settings.titleDefaults.about'); }, need: 'library' },
 	{ href: '/settings/music', group: 'libraries', hidden: true, tint: 'pink', get label() { return t('core.settings.music.label'); }, icon: 'music', get about() { return t('core.settings.music.about'); } },
 
@@ -84,7 +84,7 @@ export const sections: Section[] = [
 	{ href: '/settings/this-app', group: 'system', tint: 'gray', get label() { return t('core.settings.thisApp.label'); }, icon: 'info', get about() { return t('core.settings.thisApp.about'); } },
 	{ href: '/settings/health', group: 'system', tint: 'green', get label() { return t('core.settings.health.label'); }, icon: 'tools', get about() { return t('core.settings.health.about'); } },
 	{ href: '/settings/schedules', group: 'system', hidden: true, tint: 'orange', get label() { return t('core.settings.schedules.label'); }, icon: 'clock', get about() { return t('core.settings.schedules.about'); } },
-	{ href: '/settings/storage', group: 'system', hidden: true, tint: 'blue', get label() { return t('core.settings.storage.label'); }, icon: 'gauge', get about() { return t('core.settings.storage.about'); }, need: 'owner' },
+	{ href: '/settings/storage', group: 'system', tint: 'blue', get label() { return t('core.settings.storage.label'); }, icon: 'gauge', get about() { return t('core.settings.storage.about'); }, need: 'owner' },
 
 	{ href: '/settings/account', group: 'profile', tint: 'gray', get label() { return t('core.settings.account.label'); }, icon: 'user', get about() { return t('core.settings.account.about'); }, need: 'self' },
 	{ href: '/settings/security', group: 'profile', hidden: true, tint: 'graphite', get label() { return t('core.settings.security.label'); }, icon: 'eyeOff', get about() { return t('core.settings.security.about'); }, need: 'self' },

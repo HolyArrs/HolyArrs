@@ -87,6 +87,16 @@ describe('settings groups', () => {
 		expect(sections.some((s) => s.href === '/settings/logs')).toBe(false);
 	});
 
+	it('lists Folders for people who can change settings and keeps Storage for the owner', () => {
+		const pages = grouped(visible(sections, (p) => p === 'settings')).flatMap((g) => g.items.map((s) => s.href));
+		expect(pages).toContain('/settings/library-folders');
+		expect(pages).not.toContain('/settings/storage');
+
+		const owner = grouped(visible(sections, () => true));
+		expect(owner.find((g) => g.group.id === 'libraries')?.items).toContainEqual(expect.objectContaining({ href: '/settings/library-folders' }));
+		expect(owner.find((g) => g.group.id === 'system')?.items).toContainEqual(expect.objectContaining({ href: '/settings/storage' }));
+	});
+
 	it('finds the page a nested path belongs to, and a section by its own address', () => {
 		expect(sectionFor(sections, '/settings/sources/3')?.label).toBe('Indexers');
 		expect(groupAt('/settings/apps')?.label).toBe('Connected Apps');

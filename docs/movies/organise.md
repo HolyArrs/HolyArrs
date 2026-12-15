@@ -11,7 +11,7 @@ Adopt movies you already have, tidy file names or remove a movie. Only the owner
 HolyArrs takes over a folder of movies as it is. It moves and renames nothing.
 
 1. Open **Library**, then **Import a library**.
-2. Pick a Library folder. If it is not listed, add it on **Settings > Library folders**.
+2. Pick a Library folder. If it is not listed, add it on **Settings > Libraries > Folders**.
 3. Press **Scan**. HolyArrs reads the name and year from each folder and looks the movie up on TMDB.
 4. Check the groups:
 
