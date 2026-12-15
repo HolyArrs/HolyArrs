@@ -49,6 +49,7 @@ Silo is still before its first stable release, so its API may change. HolyArrs m
 People can [sign in with Silo](../users/sign-in.md#sign-in-with-silo-preview), and be linked to their Silo account. Silo also gets the [Open in Silo](#address-for-browsers) button and can [count libraries as owned](#count-libraries-as-owned).
 
 - **Watched**: Silo's API has no list of what each account marked as watched, so HolyArrs counts the plays Silo recorded as finished. A title marked as watched by hand in Silo, without playing it to the end, does not count.
+- **Profiles**: each Silo profile counts as its own watch account, so a clean-up rule's **Finished by** can pick one person on an account a household shares. The account's main profile keeps the account's name; another profile shows under its own name.
 
 ## Media servers from plugins
 
