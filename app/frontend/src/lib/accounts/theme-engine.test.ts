@@ -231,3 +231,62 @@ describe('an imported theme that shares a built-in id', () => {
 		expect(again.activeTheme().dark?.accent).toBe('#abcdef');
 	});
 });
+
+describe('a removed own theme leaves no copy behind', () => {
+	let store: Record<string, string>;
+	beforeEach(() => {
+		store = {};
+		const root = { dataset: {} as Record<string, string>, style: Object.assign([] as string[], { setProperty: () => {}, removeProperty: () => {} }), ownerDocument: { querySelector: () => null } };
+		vi.stubGlobal('document', { documentElement: root, addEventListener: () => {} });
+		vi.stubGlobal('localStorage', { getItem: (k: string) => store[k] ?? null, setItem: (k: string, v: string) => (store[k] = v), removeItem: (k: string) => delete store[k] });
+		vi.stubGlobal('matchMedia', () => ({ matches: false, addEventListener: () => {} }));
+		vi.resetModules();
+	});
+	afterEach(() => {
+		vi.unstubAllGlobals();
+		vi.restoreAllMocks();
+	});
+
+	const file = (id: string, accent: string): ThemeFile => {
+		const t = JSON.parse(JSON.stringify(byId('holyarrs'))) as ThemeFile;
+		t.id = id;
+		t.name = id;
+		t.dark!.accent = accent;
+		return t;
+	};
+	const serve = async (themes: { id: number; theme: ThemeFile }[]) => {
+		const { api } = await import('#lib/core/api.ts');
+		vi.spyOn(api, 'get').mockResolvedValue({ themes, max: 50 });
+		vi.spyOn(api, 'del').mockResolvedValue(undefined);
+	};
+
+	it('drops the changes with the theme it removes', async () => {
+		const s = await import('./theme.svelte.ts');
+		const o = await import('./theme-overrides.svelte.ts');
+		await serve([]);
+		o.setOverride('mine:1', file('red', '#ff0000'));
+		await s.dropOwnTheme(1);
+		expect(o.overrides['mine:1']).toBeUndefined();
+		expect(store['holyarrs.theme-overrides']).toBe('{}');
+	});
+
+	it('never puts an older theme on a new one that got its number', async () => {
+		const s = await import('./theme.svelte.ts');
+		const o = await import('./theme-overrides.svelte.ts');
+		o.setOverride('mine:1', file('red', '#ff0000'));
+		s.setThemePick({ id: 'green', mine: 1, file: file('green', '#00ff00') });
+		await serve([{ id: 1, theme: file('green', '#00ff00') }]);
+		await s.loadOwnThemes();
+		expect(o.overrides['mine:1']).toBeUndefined();
+		expect(s.activeTheme().dark?.accent).toBe('#00ff00');
+	});
+
+	it('keeps the changes of the theme still there', async () => {
+		const s = await import('./theme.svelte.ts');
+		const o = await import('./theme-overrides.svelte.ts');
+		o.setOverride('mine:1', file('red', '#ff00ff'));
+		await serve([{ id: 1, theme: file('red', '#ff0000') }]);
+		await s.loadOwnThemes();
+		expect(o.overrides['mine:1']?.dark?.accent).toBe('#ff00ff');
+	});
+});

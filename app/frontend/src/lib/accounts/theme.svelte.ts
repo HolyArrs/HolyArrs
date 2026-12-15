@@ -4,7 +4,7 @@ import { api } from '#lib/core/api.ts';
 import { session } from '#lib/core/session.svelte.ts';
 import { BUILT_IN, checkTheme, formatColour, rgbHsl, type ThemeFile } from './theme-file.ts';
 import { applyPainted, paint, pickMode, type Painted } from './theme-apply.ts';
-import { overrides } from './theme-overrides.svelte.ts';
+import { clearOverride, overrides } from './theme-overrides.svelte.ts';
 
 export type Theme = 'light' | 'dark';
 export type ThemeChoice = Theme | 'system';
@@ -275,7 +275,14 @@ export async function loadOwnThemes(): Promise<void> {
 		if (theme.plugin && !ownThemes.plugins.some((p) => p.plugin === theme.plugin && p.theme.id === theme.id)) await loadAccountTheme();
 		for (const o of ownThemes.list) {
 			const c = checkTheme(o.theme);
-			if (c.ok) known.set(pickKey({ id: c.theme.id, mine: o.id }), c.theme);
+			if (!c.ok) continue;
+			const k = pickKey({ id: c.theme.id, mine: o.id });
+			known.set(k, c.theme);
+			// The server can give a removed theme's number to a new one: changes kept for another theme are dropped.
+			if (overrides[k] && overrides[k].id !== c.theme.id) {
+				clearOverride(k);
+				if (theme.mine === o.id) show();
+			}
 		}
 		for (const o of ownThemes.plugins) {
 			const c = checkTheme(o.theme);
@@ -297,6 +304,7 @@ export async function keepOwnTheme(t: ThemeFile, id = 0): Promise<{ id: number; 
 /** Removes one of the person's own themes; when it is the one in use, HolyArrs takes over. */
 export async function dropOwnTheme(id: number): Promise<void> {
 	await api.del(`/my/themes/${id}`);
+	clearOverride(pickKey({ id: '', mine: id }));
 	if (theme.mine === id) switchTheme({ id: 'holyarrs', mine: 0 });
 	await loadOwnThemes();
 }

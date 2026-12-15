@@ -338,7 +338,10 @@
 		busy = it.key;
 		try {
 			if (it.kind === 'mine') await dropOwnTheme(it.mine!);
-			else await api.del(`/theme-packs/${encodeURIComponent(it.id)}`);
+			else {
+				await api.del(`/theme-packs/${encodeURIComponent(it.id)}`);
+				clearOverride(ovKey(it));
+			}
 			if (inUse(it)) switchTheme({ id: 'holyarrs', mine: 0, plugin: '' });
 			toasts.push(it.kind === 'mine' ? t('accounts.theme.deleted') : t('accounts.theme.packRemoved', { name: it.name }), 'ok');
 		} catch (e) {
