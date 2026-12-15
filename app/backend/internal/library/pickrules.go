@@ -278,13 +278,15 @@ func DeletePickRules(ctx context.Context, st *database.Store, id int64, by domai
 		if u.Total() > 0 {
 			return ErrPickRulesInUse
 		}
-		// Removed titles are hidden, so they don't count as a use. Their old
-		// Versions move to another preset so the rule can go.
-		var other int64
-		if err := tx.QueryRow("SELECT id FROM pick_rules WHERE id != ? ORDER BY preset DESC, id LIMIT 1", id).Scan(&other); err != nil {
-			return err
-		}
-		if _, err = tx.Exec("UPDATE versions SET pick_rules_id = ? WHERE pick_rules_id = ?", other, id); err != nil {
+		// Removed titles are hidden, so they don't count as a use, but their
+		// kept Versions still point here. Each moves to another rule for its
+		// own kind (presets first), or any other rule when none fits.
+		if _, err = tx.Exec(`UPDATE versions SET pick_rules_id = coalesce(
+			(SELECT r.id FROM pick_rules r, titles t WHERE t.id = versions.title_id AND r.id != ?1
+				AND EXISTS (SELECT 1 FROM json_each(r.kinds) WHERE value = CASE t.kind WHEN 'artist' THEN 'music' ELSE t.kind END)
+				ORDER BY r.preset DESC, r.id LIMIT 1),
+			(SELECT id FROM pick_rules WHERE id != ?1 ORDER BY preset DESC, id LIMIT 1))
+			WHERE pick_rules_id = ?1`, id); err != nil {
 			return err
 		}
 		_, err = tx.Exec("DELETE FROM pick_rules WHERE id = ?", id)
