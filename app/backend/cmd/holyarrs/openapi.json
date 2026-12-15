@@ -35453,8 +35453,72 @@
     },
     "/api/v1/sources/handoff": {
       "post": {
-        "responses": {},
-        "summary": "",
+        "description": "Called by a browser add-on with no sign-in: the one-time code is the key. Saves the cookie (and the browser user agent) as the Source's sign-in, then tests the Source and answers with the test result and the Source's name. When site is sent it must be the Source's own site.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "agent": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "cookie": {
+                    "type": "string"
+                  },
+                  "site": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "code",
+                  "cookie"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{name, ok, text, ms, health}: saved, with the test result."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No cookie, a cookie that is too long, a bad user agent, or a cookie from another site; the code still works."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Wrong, used or ended code."
+          }
+        },
+        "security": [],
+        "summary": "Hand a site cookie to a Source",
+        "tags": [
+          "Sources"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "public",
         "x-holyarrs-scope": "write"
@@ -35588,6 +35652,7 @@
     },
     "/api/v1/sources/{id}/handoff": {
       "post": {
+        "description": "A one-time code a browser add-on sends with a site's cookie. It works once, for 10 minutes, for this Source only; a new one replaces the old. Only IPTorrents and built-in sites that sign in with a browser cookie.",
         "parameters": [
           {
             "in": "path",
@@ -35598,8 +35663,42 @@
             }
           }
         ],
-        "responses": {},
-        "summary": "",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                }
+              }
+            },
+            "description": "{code, expires_in} (seconds)."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "This Source does not sign in with a browser cookie."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such Source."
+          }
+        },
+        "summary": "Make a hand-off code for a cookie Source",
+        "tags": [
+          "Sources"
+        ],
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"

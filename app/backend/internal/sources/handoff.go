@@ -19,6 +19,8 @@ import (
 // screen, the add-on sends the code with the cookie, and the code works once,
 // for ten minutes, for that Source only.
 
+const handoffWrong = "that code is wrong or has run out; make a new one for the Source"
+
 const (
 	handoffLife   = 10 * time.Minute
 	handoffMaxLen = 4096
@@ -56,19 +58,53 @@ func (c *handoffCodes) make(source int64, by domain.Actor, now time.Time) (strin
 	return code, nil
 }
 
-// take returns the Source a code was made for and who made it, and uses the
-// code up. An 80-bit code cannot be guessed over a network, so wrong codes are
-// not counted: a count would only let a stranger lock the hand-off for everyone.
-func (c *handoffCodes) take(code string, now time.Time) (int64, domain.Actor, bool) {
-	code = strings.ToUpper(strings.ReplaceAll(strings.TrimSpace(code), " ", ""))
+// take returns what a code was made for and uses the code up. An 80-bit code
+// cannot be guessed over a network, so wrong codes are not counted: a count
+// would only let a stranger lock the hand-off for everyone.
+func (c *handoffCodes) take(code string, now time.Time) (handoffCode, bool) {
+	code = cleanCode(code)
 	c.mu.Lock()
 	defer c.mu.Unlock()
 	v, ok := c.codes[code]
 	delete(c.codes, code)
-	if !ok || now.After(v.until) {
-		return 0, domain.Actor{}, false
+	return v, ok && !now.After(v.until)
+}
+
+// putBack gives a taken code back when the save failed, unless a newer code
+// for that Source was made meanwhile.
+func (c *handoffCodes) putBack(code string, v handoffCode) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	for _, o := range c.codes {
+		if o.source == v.source {
+			return
+		}
 	}
-	return v.source, v.by, true
+	c.codes[cleanCode(code)] = v
+}
+
+// forget drops the codes of a removed Source, so its number, if used again,
+// is not reached through them.
+func (c *handoffCodes) forget(source int64) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	for k, v := range c.codes {
+		if v.source == source {
+			delete(c.codes, k)
+		}
+	}
+}
+
+// peek says which Source a live code is for, without using it up.
+func (c *handoffCodes) peek(code string, now time.Time) (int64, bool) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	v, ok := c.codes[cleanCode(code)]
+	return v.source, ok && !now.After(v.until)
+}
+
+func cleanCode(code string) string {
+	return strings.ToUpper(strings.ReplaceAll(strings.TrimSpace(code), " ", ""))
 }
 
 func (h *Handlers) handoffRoutes(m *webserver.Router) {
@@ -107,18 +143,21 @@ func (h *Handlers) makeHandoff(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "sources", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"code": code, "expires_in": int(handoffLife.Seconds())})
+	webserver.WriteJSONNoStore(w, http.StatusOK, map[string]any{"code": code, "expires_in": int(handoffLife.Seconds())})
 }
 
 type handoffBody struct {
 	Code   string `json:"code"`
 	Cookie string `json:"cookie"`
 	Agent  string `json:"agent"`
+	// Site is the address of the page the cookie was taken from; when sent, it
+	// must be the Source's own site, so one site's cookie never reaches another.
+	Site string `json:"site"`
 }
 
 func (h *Handlers) receiveHandoff(w http.ResponseWriter, r *http.Request) {
 	var in handoffBody
-	if !webserver.Decode(w, r, &in, "send code (from the Source's edit screen), cookie (the browser cookie) and optional agent (the browser user agent)") {
+	if !webserver.Decode(w, r, &in, "send code (made for the Source), cookie (the browser cookie), and optionally agent (the browser user agent) and site (the address the cookie came from)") {
 		return
 	}
 	cookie := iptCookie(in.Cookie)
@@ -130,23 +169,51 @@ func (h *Handlers) receiveHandoff(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, ErrSiteLogin.Error())
 		return
 	}
-	id, by, ok := h.handoff.take(in.Code, time.Now())
+	now := time.Now()
+	id, ok := h.handoff.peek(in.Code, now)
 	if !ok {
-		webserver.Fail(w, http.StatusForbidden, "that code is wrong or has run out; make a new one on the Source's edit screen")
+		webserver.Fail(w, http.StatusForbidden, handoffWrong)
 		return
 	}
-	login := "cookie"
-	agent := in.Agent
 	var src domain.Source
 	if err := database.Get(r.Context(), h.Store.Read(), "sources", id, &src); err != nil {
 		sourceError(w, err)
 		return
 	}
-	x, err := Change(r.Context(), h.Store, h.Vault, id, Input{Name: src.Name, APIKey: cookie, SiteLogin: &login, SiteAgent: &agent}, by)
+	if src.Format != "site" || !takesCookie(src.Extra[extraSiteKind]) {
+		h.handoff.forget(id)
+		webserver.Fail(w, http.StatusBadRequest, "this Source no longer signs in with a browser cookie")
+		return
+	}
+	// A cookie from another site keeps the code, so the right one can still be sent.
+	site := strings.TrimSpace(in.Site)
+	if site != "" && !strings.Contains(site, "://") {
+		site = "https://" + site
+	}
+	if site != "" && !sameSite(siteHost(site), siteHost(src.URL)) {
+		webserver.Fail(w, http.StatusBadRequest, "this code is for "+src.Name+" at "+siteHost(src.URL)+"; send the cookie from that site")
+		return
+	}
+	held, ok := h.handoff.take(in.Code, now)
+	if !ok || held.source != id {
+		webserver.Fail(w, http.StatusForbidden, handoffWrong)
+		return
+	}
+	login := "cookie"
+	agent := in.Agent
+	change := Input{Name: src.Name, APIKey: cookie, SiteAgent: &agent}
+	// IPTorrents also takes user id + passkey, so it is switched to its cookie;
+	// a cookie card signs in only one way.
+	if src.Extra[extraSiteKind] == "iptorrents" {
+		change.SiteLogin = &login
+	}
+	x, err := Change(r.Context(), h.Store, h.Vault, id, change, held.by)
 	if err != nil {
+		h.handoff.putBack(in.Code, held)
 		sourceError(w, err)
 		return
 	}
 	h.PublishSource(x)
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"name": x.Name})
+	// The Source is checked straight away, so the add-on can say whether searches work.
+	h.runTestWith(w, r, x, false, held.by, map[string]any{"name": x.Name})
 }

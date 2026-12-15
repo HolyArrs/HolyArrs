@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"strconv"
 	"strings"
+	"sync/atomic"
 	"testing"
 	"time"
 
@@ -87,17 +88,17 @@ func TestHandoffCodeLife(t *testing.T) {
 	who := domain.Actor{Kind: "user", ID: 7}
 	a, _ := c.make(1, who, now)
 	b, _ := c.make(1, who, now)
-	if _, _, ok := c.take(a, now); ok {
+	if _, ok := c.take(a, now); ok {
 		t.Fatal("the older code for the same Source still works")
 	}
-	if id, by, ok := c.take(b, now.Add(handoffLife-time.Second)); !ok || id != 1 || by != who {
+	if v, ok := c.take(b, now.Add(handoffLife-time.Second)); !ok || v.source != 1 || v.by != who {
 		t.Fatal("fresh code refused or lost who made it")
 	}
-	if _, _, ok := c.take(b, now); ok {
+	if _, ok := c.take(b, now); ok {
 		t.Fatal("a code worked twice")
 	}
 	d, _ := c.make(2, who, now)
-	if _, _, ok := c.take(d, now.Add(handoffLife+time.Second)); ok {
+	if _, ok := c.take(d, now.Add(handoffLife+time.Second)); ok {
 		t.Fatal("expired code worked")
 	}
 	// Wrong codes never close the door on the right one.
@@ -105,7 +106,82 @@ func TestHandoffCodeLife(t *testing.T) {
 	for i := 0; i < 100; i++ {
 		c.take("WRONG", now)
 	}
-	if id, _, ok := c.take(e, now); !ok || id != 3 {
+	if v, ok := c.take(e, now); !ok || v.source != 3 {
 		t.Fatal("wrong codes locked the right one out")
+	}
+}
+
+// The whole add-on path on the shipped TorrentDay card: the code, the cookie
+// from the site's own page, the save, and a check that searches work.
+func TestHandoffTorrentDayEndToEnd(t *testing.T) {
+	t.Parallel()
+	var hits atomic.Int32
+	site := tdServer(t, &hits, 0)
+	srv, _ := sourceServer(t)
+	id := handoffSource(t, srv.URL, `{"name":"TD","format":"site","site":"torrentday","url":"`+site.URL+`","allow_local_network":true}`)
+	code := handoffMake(t, srv.URL, id)
+	// A cookie from another site is turned away and the code still works.
+	do(t, "POST", srv.URL+"/api/v1/sources/handoff", `{"code":"`+code+`","cookie":"`+tdCookie+`","site":"https://other.example/browse"}`, 400)
+	before := hits.Load()
+	var out struct {
+		Name string `json:"name"`
+		OK   bool   `json:"ok"`
+		Text string `json:"text"`
+	}
+	raw := do(t, "POST", srv.URL+"/api/v1/sources/handoff", `{"code":"`+code+`","cookie":"Cookie: `+tdCookie+`","agent":"Mozilla/5.0 Test","site":"`+site.URL+`/browse.php"}`, 200)
+	_ = json.Unmarshal(raw, &out)
+	if out.Name != "TD" || !out.OK || hits.Load() == before || strings.Contains(string(raw), "secretpass") {
+		t.Fatalf("answer %s, site asked %d times", raw, hits.Load()-before)
+	}
+	// An old cookie saves, and the answer says the site turned it down.
+	code = handoffMake(t, srv.URL, id)
+	_ = json.Unmarshal(do(t, "POST", srv.URL+"/api/v1/sources/handoff", `{"code":"`+code+`","cookie":"uid=1; pass=old","agent":"Mozilla/5.0 Test"}`, 200), &out)
+	if out.OK || out.Text == "" {
+		t.Fatalf("old cookie answer %+v", out)
+	}
+}
+
+func TestHandoffSiteMatch(t *testing.T) {
+	t.Parallel()
+	for _, c := range []struct {
+		site string
+		ok   bool
+	}{{"https://www.torrentday.com/t", true}, {"torrentday.com", true}, {"HTTPS://TorrentDay.com", true}, {"https://evil.com/?torrentday.com", false}, {"https://torrentday.com.evil.com", false}} {
+		s := c.site
+		if !strings.Contains(s, "://") {
+			s = "https://" + s
+		}
+		if got := sameSite(siteHost(s), siteHost("https://www.torrentday.com")); got != c.ok {
+			t.Errorf("%s: %v", c.site, got)
+		}
+	}
+}
+
+// A removed Source's codes go with it; a failed save gives the code back.
+func TestHandoffForgetAndPutBack(t *testing.T) {
+	t.Parallel()
+	srv, _ := sourceServer(t)
+	id := handoffSource(t, srv.URL, `{"name":"IPT","format":"site","site":"iptorrents","site_user":"5","api_key":"x"}`)
+	code := handoffMake(t, srv.URL, id)
+	do(t, "DELETE", srv.URL+"/api/v1/sources/"+id, "", 204)
+	do(t, "POST", srv.URL+"/api/v1/sources/handoff", `{"code":"`+code+`","cookie":"a=b"}`, 403)
+
+	var c handoffCodes
+	now := time.Now()
+	k, _ := c.make(5, domain.Actor{}, now)
+	v, _ := c.take(k, now)
+	c.putBack(k, v)
+	if got, ok := c.take(k, now); !ok || got.source != 5 {
+		t.Fatal("code not given back")
+	}
+	k2, _ := c.make(5, domain.Actor{}, now)
+	v2, _ := c.take(k2, now)
+	newer, _ := c.make(5, domain.Actor{}, now)
+	c.putBack(k2, v2)
+	if _, ok := c.take(k2, now); ok {
+		t.Fatal("an older code came back over a newer one")
+	}
+	if _, ok := c.take(newer, now); !ok {
+		t.Fatal("newer code lost")
 	}
 }

@@ -68,7 +68,17 @@ func (a *Auth) Middleware(next http.Handler) http.Handler {
 			// First-run setup checks the host name itself: a home name is
 			// accepted there with no proxy in between (hosts.go).
 			setup := r.Method == http.MethodPost && r.URL.Path == "/api/v1/auth/setup" || setupOutsidePath(r)
-			if unsafeMethod(r.Method) && a.refuse(w, r, !setup) {
+			// A browser add-on's hand-off comes from another origin by nature
+			// and carries a one-time code the browser never adds on its own, so
+			// the cross-site guard would stop only the add-on; the host name is
+			// still checked.
+			if r.Method == http.MethodPost && r.URL.Path == "/api/v1/sources/handoff" {
+				if !a.hostAllowed(r) {
+					a.logRefusedHost(r.Host)
+					fail(w, http.StatusForbidden, hostRefusedMsg(r.Host))
+					return
+				}
+			} else if unsafeMethod(r.Method) && a.refuse(w, r, !setup) {
 				return
 			}
 			next.ServeHTTP(w, r)
@@ -182,7 +192,8 @@ func public(r *http.Request) bool {
 		"POST /api/v1/auth/setup/plex/start", "POST /api/v1/auth/setup/plex/finish",
 		"POST /api/v1/auth/setup/media-server/jellyfin", "POST /api/v1/auth/setup/media-server/emby",
 		"GET /api/v1/auth/setup/discover", "GET /api/v1/public/languages", "GET /api/v1/public/custom.css",
-		"POST /api/v1/auth/owner-reset/code", "POST /api/v1/auth/owner-reset/check", "POST /api/v1/auth/owner-reset/finish":
+		"POST /api/v1/auth/owner-reset/code", "POST /api/v1/auth/owner-reset/check", "POST /api/v1/auth/owner-reset/finish",
+		"POST /api/v1/sources/handoff": // a browser add-on hands over a site cookie; the one-time code is the key
 		return true
 	}
 	if rest, ok := strings.CutPrefix(r.URL.Path, "/api/v1/auth/setup/language/"); ok && (r.Method == http.MethodPost || r.Method == http.MethodDelete) && rest != "" && !strings.Contains(rest, "/") {

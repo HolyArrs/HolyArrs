@@ -228,6 +228,7 @@ func (h *Handlers) deleteSource(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.search().ForgetSource(id)
+	h.handoff.forget(id)
 	w.WriteHeader(http.StatusNoContent)
 }
 
@@ -284,9 +285,14 @@ func (h *Handlers) trySource(w http.ResponseWriter, r *http.Request) {
 // runTest checks a Source and writes the answer. repause puts a failing
 // Source back on its back-off pause.
 func (h *Handlers) runTest(w http.ResponseWriter, r *http.Request, x domain.Source, repause bool) {
+	h.runTestWith(w, r, x, repause, actorOf(r), map[string]any{})
+}
+
+// runTestWith is runTest for a given person, with fields of the caller's own in the answer.
+func (h *Handlers) runTestWith(w http.ResponseWriter, r *http.Request, x domain.Source, repause bool, by domain.Actor, out map[string]any) {
 	wasFailing := resting(x)
 	if repause && x.State == "paused" {
-		y, err := SetPaused(r.Context(), h.Store, x.ID, false, actorOf(r))
+		y, err := SetPaused(r.Context(), h.Store, x.ID, false, by)
 		if err != nil {
 			sourceError(w, err)
 			return
@@ -309,7 +315,7 @@ func (h *Handlers) runTest(w http.ResponseWriter, r *http.Request, x domain.Sour
 	items, err := New(cfg).Test(ctx)
 	took := time.Since(start)
 	Record(context.WithoutCancel(r.Context()), h.Store, x.ID, "test", took, err)
-	out := map[string]any{"ok": err == nil, "ms": took.Milliseconds()}
+	out["ok"], out["ms"] = err == nil, took.Milliseconds()
 	if err != nil {
 		// Worked out once, outside the database write: it may look at the address.
 		dial := probeDialOf(x)
@@ -355,7 +361,7 @@ func (h *Handlers) runTest(w http.ResponseWriter, r *http.Request, x domain.Sour
 		}
 		out["items"] = items
 		if x.State == "paused" {
-			if y, err := SetPaused(r.Context(), h.Store, x.ID, false, actorOf(r)); err == nil {
+			if y, err := SetPaused(r.Context(), h.Store, x.ID, false, by); err == nil {
 				x = y
 			}
 		}
