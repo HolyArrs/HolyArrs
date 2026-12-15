@@ -694,7 +694,9 @@ POST /api/v1/settings/trakt-signin/check settings
 POST /api/v1/shows add
 POST /api/v1/sources settings
 POST /api/v1/sources/check settings
+POST /api/v1/sources/handoff settings
 POST /api/v1/sources/{id}/pause settings
+POST /api/v1/sources/{id}/handoff settings
 POST /api/v1/sources/{id}/resume settings
 POST /api/v1/sources/{id}/test settings
 POST /api/v1/sources/{id}/try settings

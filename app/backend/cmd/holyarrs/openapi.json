@@ -35451,6 +35451,15 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/sources/handoff": {
+      "post": {
+        "responses": {},
+        "summary": "",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "public",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/sources/sites": {
       "get": {
         "description": "The sites HolyArrs can read directly as a Source, with no Prowlarr or Jackett: their id, name, address, media types, whether they need your own key, and their polite limits.",
@@ -35572,6 +35581,25 @@
         "tags": [
           "Sources"
         ],
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/sources/{id}/handoff": {
+      "post": {
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {},
+        "summary": "",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"

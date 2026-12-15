@@ -34,6 +34,7 @@ type Handlers struct {
 	// PartOn says whether a part of the app (Shows, Movies) is switched on.
 	PartOn func(parts.Part) bool
 
+	handoff     handoffCodes
 	bridgeOnce  sync.Once
 	bridgeSvc   *BridgeService
 	bridgeLimit bridgeLimiter
@@ -42,6 +43,7 @@ type Handlers struct {
 // Routes registers every route of this module.
 func (h *Handlers) Routes(m *webserver.Router) {
 	h.sourceRoutes(m)
+	h.handoffRoutes(m)
 	h.searchRoutes(m)
 	h.bridgeRoutes(m)
 	h.followedGroupRoutes(m)

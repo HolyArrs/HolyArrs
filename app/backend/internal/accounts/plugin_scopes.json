@@ -733,6 +733,8 @@
   "POST /api/v1/settings/plex-labels/run",
   "POST /api/v1/settings/subtitles/translator/test",
   "POST /api/v1/settings/trakt-signin",
+  "POST /api/v1/sources/handoff",
+  "POST /api/v1/sources/{id}/handoff",
   "POST /api/v1/settings/trakt-signin/check",
   "POST /api/v1/sources",
   "POST /api/v1/sources/{id}/test",

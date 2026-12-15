@@ -132,6 +132,7 @@ age
 ageHours
 ageMinutes
 age_seconds
+agent
 agree
 ai
 ai_translated
@@ -502,6 +503,7 @@ content_path
 content_ratings
 content_urls
 controls
+cookie
 cookies
 copies
 copies_expected
