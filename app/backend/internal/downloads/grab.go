@@ -321,6 +321,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	// Download with the Slot still chosen.
 	moved := []int64{slotID}
 	adopted := false
+	// The send's Log line is stamped before the row is written, so a state line the poller
+	// writes in between still falls inside this life (the Log starts at the latest send).
+	sentAt := time.Now().UTC()
 	err = m.Store.Write(ctx, func(tx *sql.Tx) error {
 		// Another caller can reconcile an accepted send before the original caller
 		// returns. Adopt that committed pair instead of resetting it.
@@ -447,7 +450,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	if adopted {
 		return dl.ID, nil // The caller that committed it owns its notifications.
 	}
-	m.event(ctx, dl, "download_sent", fmt.Sprintf("Sent %s to %s", rel.Name, d.Name))
+	m.eventAt(ctx, dl, "download_sent", fmt.Sprintf("Sent %s to %s", rel.Name, d.Name), sentAt)
 	m.pushSeedGoal(ctx, d, *dl)
 	for _, id := range moved {
 		m.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotDownloading})

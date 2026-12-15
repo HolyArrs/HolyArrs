@@ -3,10 +3,12 @@ package downloads
 import (
 	"context"
 	"encoding/json"
+	"strings"
 	"testing"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -16,10 +18,11 @@ import (
 func TestDownloadLogShowsOnlyThisLife(t *testing.T) {
 	t.Parallel()
 	type line struct {
-		ago     time.Duration // before the row was made when negative
+		at      time.Duration // from the moment the row was made; negative is before it
 		kind    string
 		summary string
 	}
+	// Lines are written in the order listed, so a later line can carry an earlier time.
 	for _, c := range []struct {
 		name  string
 		lines []line
@@ -31,13 +34,23 @@ func TestDownloadLogShowsOnlyThisLife(t *testing.T) {
 			{3 * time.Second, "download_sent", "Sent New.Release to SABnzbd"},
 			{4 * time.Second, "download_queued", "Queued"},
 		}, []string{"Queued", "Sent New.Release to SABnzbd"}},
+		{"a state line written before the send line", []line{
+			{1 * time.Second, "download_sent", "Sent Old.Release to SABnzbd"},
+			{4 * time.Second, "download_queued", "Queued"},
+			{3 * time.Second, "download_sent", "Sent New.Release to SABnzbd"},
+		}, []string{"Queued", "Sent New.Release to SABnzbd"}},
 		{"number handed out again", []line{
 			{-time.Hour, "download_sent", "Sent Other.Release to SABnzbd"},
 			{-time.Hour + time.Second, "download_finished", "Finished"},
 			{time.Second, "download_queued", "Queued"},
 		}, []string{"Queued"}},
-		{"never sent by HolyArrs", []line{
+		{"number handed out again to a new send", []line{
+			{-time.Hour, "download_sent", "Sent Other.Release to SABnzbd"},
+			{-50 * time.Millisecond, "download_sent", "Sent New.Release to SABnzbd"},
 			{time.Second, "download_queued", "Queued"},
+		}, []string{"Queued", "Sent New.Release to SABnzbd"}},
+		{"never sent by HolyArrs", []line{
+			{0, "download_queued", "Queued"},
 			{2 * time.Second, "download_finished", "Finished"},
 		}, []string{"Finished", "Queued"}},
 		{"nothing logged yet", nil, []string{}},
@@ -56,7 +69,7 @@ func TestDownloadLogShowsOnlyThisLife(t *testing.T) {
 			}
 			for _, l := range c.lines {
 				id := x.dlID
-				if err := x.s.AddEvent(ctx, &database.Event{At: born.Add(l.ago), Kind: l.kind, DownloadID: &id, Summary: l.summary}); err != nil {
+				if err := x.s.AddEvent(ctx, &database.Event{At: born.Add(l.at), Kind: l.kind, DownloadID: &id, Summary: l.summary}); err != nil {
 					t.Fatal(err)
 				}
 			}
@@ -72,6 +85,56 @@ func TestDownloadLogShowsOnlyThisLife(t *testing.T) {
 			for i := range got {
 				if got[i] != c.want[i] {
 					t.Fatalf("log %q, want %q", got, c.want)
+				}
+			}
+		})
+	}
+}
+
+// Through a real send: a new row's Log opens with its send line, and a row that started afresh
+// for the same torrent shows none of its earlier life.
+func TestDownloadLogThroughARealSend(t *testing.T) {
+	t.Parallel()
+	logOf := func(t *testing.T, w *world, id int64) []string {
+		t.Helper()
+		rows, err := downloadLog(context.Background(), w.s.ReadEvents(), w.download(t, id))
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer rows.Close()
+		var got []string
+		for rows.Next() {
+			var at, kind, summary string
+			if err := rows.Scan(&at, &kind, &summary); err != nil {
+				t.Fatal(err)
+			}
+			got = append(got, kind+": "+summary)
+		}
+		return got
+	}
+	for _, reused := range []bool{false, true} {
+		t.Run(map[bool]string{false: "new row", true: "row started afresh"}[reused], func(t *testing.T) {
+			t.Parallel()
+			w, m, c, did := resendRig(t, resendEngines[0].harness)
+			if reused {
+				old := w.oldRow(t, did, c.release.InfoHash, "failed")
+				for _, k := range []string{"download_sent", "download_failed"} {
+					if err := w.s.AddEvent(context.Background(), &database.Event{Kind: k, DownloadID: &old, Summary: "Old.Release " + k}); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
+			id, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			got := logOf(t, w, id)
+			if len(got) == 0 || !strings.HasPrefix(got[len(got)-1], "download_sent: Sent ") {
+				t.Fatalf("log does not open with the send: %q", got)
+			}
+			for _, l := range got {
+				if strings.Contains(l, "Old.Release") {
+					t.Fatalf("earlier life in the Log: %q", got)
 				}
 			}
 		})

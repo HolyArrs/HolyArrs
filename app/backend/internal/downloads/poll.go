@@ -275,8 +275,17 @@ func (m *Manager) event(ctx context.Context, d *domain.Download, kind, summary s
 	m.eventWith(ctx, d, kind, summary, nil)
 }
 
+// eventAt is event stamped with a time taken earlier.
+func (m *Manager) eventAt(ctx context.Context, d *domain.Download, kind, summary string, at time.Time) {
+	m.eventFull(ctx, d, kind, summary, nil, at)
+}
+
 // eventWith is event with extra data keys for the History row.
 func (m *Manager) eventWith(ctx context.Context, d *domain.Download, kind, summary string, extra map[string]any) {
+	m.eventFull(ctx, d, kind, summary, extra, time.Time{})
+}
+
+func (m *Manager) eventFull(ctx context.Context, d *domain.Download, kind, summary string, extra map[string]any, at time.Time) {
 	id := d.ID
 	data := map[string]any{"state": d.State, "progress": d.Progress, "save_path": d.SavePath}
 	for k, v := range extra {
@@ -293,7 +302,7 @@ func (m *Manager) eventWith(ctx context.Context, d *domain.Download, kind, summa
 	if db.QueryRowContext(ctx, "SELECT name FROM downloaders WHERE id = ?", d.DownloaderID).Scan(&name) == nil {
 		data["downloader"] = name
 	}
-	e := &domain.Event{Kind: kind, DownloadID: &id, Summary: summary, Data: data}
+	e := &domain.Event{At: at, Kind: kind, DownloadID: &id, Summary: summary, Data: data}
 	if len(d.SlotIDs) > 1 {
 		data["slot_ids"] = d.SlotIDs // a pack: Alerts name every episode
 	}
