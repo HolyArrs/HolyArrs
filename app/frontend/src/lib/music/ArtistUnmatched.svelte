@@ -151,7 +151,7 @@
 				<span class="um-text">
 					<b title={l.relative_path} dir="auto">{fileName(l.relative_path)}</b>
 					<small>{bytes(l.size)} · {t(unmatchedReason(l.reason), { name: l.music?.owner ?? l.music?.pressing ?? '' })}</small>
-					{#if l.music?.album_name}<small dir="auto">{t('music.unmatched.closest', { album: l.music.album_name })}</small>{/if}
+					{#if l.music?.album_name}<small dir="auto">{l.music.track_name ? t('music.unmatched.closestTrack', { track: l.music.track_name, album: l.music.album_name }) : t('music.unmatched.closest', { album: l.music.album_name })} · {t('music.unmatched.nextStep')}</small>{/if}
 				</span>
 				<span class="um-acts">
 					<Button size="sm" variant="secondary" onclick={() => dismiss(l, true)}>{t('discover.leftovers.leaveAlone')}</Button>

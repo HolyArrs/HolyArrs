@@ -23,6 +23,7 @@ type MusicLeftover struct {
 	AlbumID   int64  `json:"album_id,omitempty"`
 	AlbumName string `json:"album_name,omitempty"`
 	TrackID   int64  `json:"track_id,omitempty"`
+	TrackName string `json:"track_name,omitempty"`
 	Owner     string `json:"owner,omitempty"`
 	Pressing  string `json:"pressing,omitempty"` // the other Pressing of the album the file belongs to
 }
@@ -172,7 +173,7 @@ func (s *Service) musicLeftovers(ctx context.Context, t mediafiles.Title, ls []L
 				if l.Reason == importer.FoundNoRecording || l.Reason == importer.FoundHasFile {
 					checkPressing = append(checkPressing, pressingCheck{li, ff})
 				}
-				if ff.Reason == importer.FoundNoTrack || ff.Reason == importer.FoundNoRecording || ff.Reason == importer.FoundUnsure {
+				if ff.Reason == importer.FoundNoTrack || ff.Reason == importer.FoundNoRecording || ff.Reason == importer.FoundUnsure || ff.Reason == importer.FoundHasFile {
 					byAlbum[ff.AlbumID] = append(byAlbum[ff.AlbumID], ff)
 				}
 			}
@@ -192,6 +193,9 @@ func (s *Service) musicLeftovers(ctx context.Context, t mediafiles.Title, ls []L
 	for i := range ls {
 		if m := ls[i].Music; m != nil && m.AlbumID != 0 {
 			m.AlbumName = nameOf(m.AlbumID)
+			if m.TrackID != 0 {
+				_ = db.QueryRowContext(ctx, "SELECT name FROM items WHERE id = ?", m.TrackID).Scan(&m.TrackName)
+			}
 		}
 	}
 	pressings := map[int64][]domain.AlbumPressing{}
@@ -247,8 +251,11 @@ func pressingHint(files []importer.FoundMusicFile, ps []domain.AlbumPressing) (P
 	fits := func(p domain.AlbumPressing) int {
 		n := 0
 		for _, f := range files {
-			if f.Tags.ReleaseID != "" && strings.EqualFold(f.Tags.ReleaseID, p.MBID) {
-				n++
+			if f.Tags.ReleaseID != "" {
+				// The file names its pressing: it fits that one and no other.
+				if strings.EqualFold(f.Tags.ReleaseID, p.MBID) {
+					n++
+				}
 				continue
 			}
 			title := f.Tags.Title

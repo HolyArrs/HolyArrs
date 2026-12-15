@@ -426,6 +426,8 @@
 	"music.unmatched.noTracks": "This album lists no tracks",
 	"music.unmatched.replaceAsk": "This track has a file. That file stays on disk and is listed here.",
 	"music.unmatched.closest": "Closest: {album}",
+	"music.unmatched.closestTrack": "Closest: {track}, on {album}",
+	"music.unmatched.nextStep": "Match it to a track, or leave it alone.",
 	"music.unmatched.pressingTitle": "{album}: another pressing fits better",
 	"music.unmatched.pressingBody": "{fits} of {files} files fit {pressing} ({tracks} tracks). The chosen pressing fits {chosen}.",
 	"music.unmatched.usePressing": "Use this pressing",

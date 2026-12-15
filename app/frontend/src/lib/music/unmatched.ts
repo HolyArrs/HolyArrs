@@ -5,7 +5,7 @@ export type MusicLeftover = {
 	size: number;
 	reason: string;
 	dismissed: boolean;
-	music?: { album_id?: number; album_name?: string; track_id?: number; owner?: string; pressing?: string };
+	music?: { album_id?: number; album_name?: string; track_id?: number; track_name?: string; owner?: string; pressing?: string };
 };
 
 export const fileName = (p: string) => p.slice(p.lastIndexOf('/') + 1);
