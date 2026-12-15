@@ -109,7 +109,7 @@ func (h *Handlers) playback(w http.ResponseWriter, r *http.Request) {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return
 	}
-	filter := playbackFilter{account: playbackText(query.Get("account"), 160), title: playbackText(query.Get("title"), 500), offset: offset}
+	filter := playbackFilter{account: playbackText(query.Get("account"), 160), title: playbackText(query.Get("title"), 500), library: playbackText(query.Get("library"), 160), offset: offset}
 	if from := query.Get("from"); from != "" {
 		day, err := time.Parse(time.DateOnly, from)
 		if err != nil {

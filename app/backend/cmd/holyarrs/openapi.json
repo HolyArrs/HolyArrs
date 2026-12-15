@@ -22476,12 +22476,20 @@
         "x-holyarrs-scope": "admin"
       },
       "get": {
-        "description": "Owner browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles and viewers and plays per UTC day for the requested filters. The id all reads every server together, saved history included, with people matched by name.",
+        "description": "Owner browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles, viewers and libraries and plays per UTC day for the requested filters. The id all reads every server together, saved history included, with people matched by name.",
         "parameters": [
           {
             "description": "Person to include in the history: an account from people.",
             "in": "query",
             "name": "account",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Library, as the media server names it, to include in the history (Plex only).",
+            "in": "query",
+            "name": "library",
             "schema": {
               "type": "string"
             }

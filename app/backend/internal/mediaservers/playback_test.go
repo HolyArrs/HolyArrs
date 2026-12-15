@@ -321,3 +321,50 @@ func TestPlaybackResumeAfterStopIsOnePlay(t *testing.T) {
 		t.Fatalf("a new watch a day later joined the old play: plays=%d", v.Plays)
 	}
 }
+
+// Plex names the library of each play; the page counts plays per library and
+// can narrow the history to one. Servers that don't name it add nothing.
+func TestPlaybackCountsPlaysPerLibrary(t *testing.T) {
+	w := newWorld(t)
+	on := true
+	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: "http://localhost:32400", Token: tok, MonitorPlayback: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	state, err := playbackStateFor(t.Context(), w.s.Read(), m.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	start := time.Date(2026, 12, 1, 18, 0, 0, 0, time.UTC)
+	save := func(at time.Time, xml string) {
+		t.Helper()
+		samples, err := parsePlayback([]byte(`<MediaContainer size="` + strconv.Itoa(strings.Count(xml, "<Video")) + `">` + xml + `</MediaContainer>`))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := savePlaybackSnapshot(t.Context(), w.s, m.ID, state.generation, samples, at, true); err != nil {
+			t.Fatal(err)
+		}
+	}
+	movie := strings.Replace(demoMovieSession, `title="The Matrix"`, `title="The Matrix" librarySectionTitle="Movies"`, 1)
+	episode := strings.Replace(demoEpisodeSession, `title="The Signal"`, `title="The Signal" librarySectionTitle="TV Shows"`, 1)
+	save(start, movie+episode)
+	save(start.Add(5*time.Second), movie+episode)
+	save(start.Add(10*time.Second), "")
+	save(start.Add(time.Hour), demoMovieSession) // no library named: counted nowhere
+	save(start.Add(time.Hour+5*time.Second), "")
+	view := readPlaybackForTest(t, w, m, playbackFilter{}, start.Add(2*time.Hour))
+	names := map[string]int{}
+	for _, l := range view.TopLibraries {
+		names[l.Name] = l.Plays
+	}
+	if len(names) != 2 || names["Movies"] != 1 || names["TV Shows"] != 1 {
+		t.Fatalf("libraries = %+v", view.TopLibraries)
+	}
+	if view.Plays != 3 {
+		t.Fatalf("plays = %d, want 3", view.Plays)
+	}
+	if one := readPlaybackForTest(t, w, m, playbackFilter{library: "Movies"}, start.Add(2*time.Hour)); one.Plays != 1 || len(one.History) != 1 || one.History[0].Library != "Movies" {
+		t.Fatalf("library filter: plays=%d history=%+v", one.Plays, one.History)
+	}
+}

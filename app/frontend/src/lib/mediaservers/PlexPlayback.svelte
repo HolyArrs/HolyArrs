@@ -49,6 +49,7 @@
 		methods: { method: Play['method']; plays: number }[] | null;
 		top_titles: Rank[] | null;
 		top_viewers: Rank[] | null;
+		top_libraries: Rank[] | null;
 		days: PlayDay[] | null;
 		/** The servers that did not answer, when every server is shown together. */
 		unavailable?: string[];
@@ -62,7 +63,7 @@
 	let view = $state<Playback | null>(null);
 	let error = $state('');
 	let offset = $state(0);
-	let fields = $state({ title: '', account: '', from: '', through: '' });
+	let fields = $state({ title: '', account: '', library: '', from: '', through: '' });
 	let filters = $state({ ...fields });
 	// The dates the shown answer was asked for.
 	let drawn = $state({ from: '', through: '' });
@@ -123,7 +124,7 @@
 		void refresh();
 	}
 
-	function filterRank(key: 'title' | 'account', value: string) {
+	function filterRank(key: 'title' | 'account' | 'library', value: string) {
 		fields[key] = value;
 		filters = { ...filters, [key]: value };
 		offset = 0;
@@ -204,13 +205,13 @@
 	{/if}
 {/snippet}
 
-{#snippet ranking(title: string, rows: Rank[], kind: 'title' | 'account')}
+{#snippet ranking(title: string, rows: Rank[], kind: 'title' | 'account' | 'library')}
 	<section class="ranking tp-sheet">
 		<h3>{title}</h3>
 		<ul>
 			{#each rows as row (row.key)}
 				<li>
-					<button type="button" onclick={() => filterRank(kind, kind === 'title' ? row.name : row.key)}>{row.name || t('mediafiles.copies.unknown')}</button>
+					<button type="button" onclick={() => filterRank(kind, kind === 'account' ? row.key : row.name)}>{row.name || t('mediafiles.copies.unknown')}</button>
 					<span>{duration(row.watch_ms / 1000)} · {playCount(row.plays)}</span>
 				</li>
 			{/each}
@@ -322,6 +323,12 @@
 				{@render ranking(t('library.stats.titles'), view.top_titles, 'title')}
 				{@render ranking(t('discover.search.people'), view.top_viewers, 'account')}
 			</div>
+		{/if}
+		{#if view.top_libraries?.length}
+			<div class="rankings">{@render ranking(t('library.stats.libraries'), view.top_libraries, 'library')}</div>
+		{/if}
+		{#if filters.library}
+			<Button size="sm" type="button" onclick={() => filterRank('library', '')}>{t('library.stats.allLibraries')}</Button>
 		{/if}
 		{#if !view.history?.length}
 			<p class="muted">{t('library.copies.nothingMatches')}</p>

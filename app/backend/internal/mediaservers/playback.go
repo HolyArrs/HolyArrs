@@ -36,6 +36,7 @@ type playbackSample struct {
 	details               streamDetails
 	thumb, file           string
 	showKey               string
+	library               string
 }
 
 type plexPlayback struct {
@@ -49,6 +50,7 @@ type plexPlayback struct {
 	ShowGUID   string `xml:"grandparentGuid,attr"`
 	ShowKey    string `xml:"grandparentRatingKey,attr"`
 	GUID       string `xml:"guid,attr"`
+	Library    string `xml:"librarySectionTitle,attr"`
 	Guids      []struct {
 		ID string `xml:"id,attr"`
 	} `xml:"Guid"`
@@ -124,6 +126,7 @@ func parsePlayback(body []byte) (map[playbackKey]playbackSample, error) {
 		if len(part.File) <= 4096 {
 			sample.file = part.File
 		}
+		sample.library = playbackText(p.Library, 160)
 		if plexThumbPath.MatchString(p.Thumb) {
 			sample.thumb = p.Thumb
 		}

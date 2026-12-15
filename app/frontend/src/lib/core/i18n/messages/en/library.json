@@ -372,6 +372,8 @@
 	"library.stats.loading": "Loading Library stats",
 	"library.stats.empty": "Nothing in the Library yet",
 	"library.stats.emptyText": "Stats show up once titles have files.",
+	"library.stats.allLibraries": "All libraries",
+	"library.stats.libraries": "Libraries",
 	"library.stats.titles": "Titles",
 	"library.stats.fileCount": "Files",
 	"library.stats.onDisk": "On disk",
