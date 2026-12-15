@@ -16,20 +16,28 @@ export interface CatalogFilter {
 	/** Original languages to show and to leave out (two letters). */
 	lang: string[];
 	nolang: string[];
+	/** The country a title comes from (two letters), or empty for any. */
+	origin: string;
 	/** Only what is on the streaming services this person picked. */
 	mine: boolean;
 }
 
-export const emptyFilter = (): CatalogFilter => ({ sort: 'popular', with: [], without: [], from: '', to: '', min: 0, max: 10, lang: [], nolang: [], mine: false });
+export const emptyFilter = (): CatalogFilter => ({ sort: 'popular', with: [], without: [], from: '', to: '', min: 0, max: 10, lang: [], nolang: [], origin: '', mine: false });
 
 /** The languages the panel offers. */
 export const CATALOG_LANGS = ['ar', 'cs', 'da', 'de', 'el', 'en', 'es', 'fa', 'fi', 'fr', 'he', 'hi', 'hu', 'id', 'it', 'ja', 'ko', 'nl', 'no', 'pl', 'pt', 'ro', 'ru', 'sv', 'ta', 'te', 'th', 'tl', 'tr', 'uk', 'vi', 'zh'];
+
+/** The countries of origin the panel offers. */
+export const CATALOG_COUNTRIES = [
+	'AR', 'AT', 'AU', 'BE', 'BR', 'CA', 'CH', 'CL', 'CN', 'CO', 'CZ', 'DE', 'DK', 'EG', 'ES', 'FI', 'FR', 'GB', 'GR', 'HK', 'HU', 'ID', 'IE', 'IL', 'IN', 'IR', 'IS', 'IT', 'JP',
+	'KR', 'MX', 'MY', 'NG', 'NL', 'NO', 'NZ', 'PH', 'PL', 'PT', 'RO', 'RU', 'SA', 'SE', 'SG', 'TH', 'TR', 'TW', 'UA', 'US', 'VN', 'ZA'
+];
 
 /** The most languages one filter can ask to show (the server reads each apart). */
 export const MAX_LANG = 5;
 export const MAX_PICK = 10;
 
-const KEYS = ['sort', 'with', 'without', 'from', 'to', 'min', 'max', 'lang', 'nolang', 'mine'] as const;
+const KEYS = ['sort', 'with', 'without', 'from', 'to', 'min', 'max', 'lang', 'nolang', 'origin', 'mine'] as const;
 
 export function parseFilter(q: Pick<URLSearchParams, 'get'>): CatalogFilter {
 	const list = (k: string, ok: RegExp, cap: number) => [...new Set((q.get(k) ?? '').split(',').filter((v) => ok.test(v)))].slice(0, cap);
@@ -46,6 +54,7 @@ export function parseFilter(q: Pick<URLSearchParams, 'get'>): CatalogFilter {
 		max: score('max', 10),
 		lang: list('lang', /^[a-z]{2}$/, MAX_LANG),
 		nolang: list('nolang', /^[a-z]{2}$/, MAX_PICK),
+		origin: /^[A-Z]{2}$/.test(q.get('origin') ?? '') ? q.get('origin')! : '',
 		mine: q.get('mine') === 'true'
 	};
 }

@@ -5,8 +5,8 @@
 	import Chip from '#lib/ui/Chip.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
-	import { CATALOG_LANGS, MAX_LANG, cyclePick, emptyFilter, type CatalogFilter, type CatalogSort } from './catalog.ts';
-	import { langName } from './title-words.ts';
+	import { CATALOG_COUNTRIES, CATALOG_LANGS, MAX_LANG, cyclePick, emptyFilter, type CatalogFilter, type CatalogSort } from './catalog.ts';
+	import { countryName, langName } from './title-words.ts';
 	import type { Genre } from './genres.ts';
 
 	let { open = $bindable(false), value, genres, services = 0, onapply }: { open?: boolean; value: CatalogFilter; genres: Genre[]; services?: number; onapply: (f: CatalogFilter) => void } = $props();
@@ -22,6 +22,8 @@
 		{ value: 'newest', label: t('discover.catalog.newest') }
 	] as { value: CatalogSort; label: string }[]);
 	const langs = $derived(CATALOG_LANGS.map((code) => ({ code, name: langName(code) })).sort((a, b) => a.name.localeCompare(b.name)));
+	// A country from the address stays pickable when the panel does not offer it.
+	const countries = $derived([...new Set([...CATALOG_COUNTRIES, ...(draft.origin ? [draft.origin] : [])])].map((code) => ({ code, name: countryName(code) })).sort((a, b) => a.name.localeCompare(b.name)));
 	const scores = Array.from({ length: 11 }, (_, i) => i);
 
 	function genre(id: string) {
@@ -79,6 +81,13 @@
 					<Chip label={l.name} selected={draft.lang.includes(l.code)} excluded={draft.nolang.includes(l.code)} onclick={() => language(l.code)} />
 				{/each}
 			</div>
+		</fieldset>
+		<fieldset>
+			<legend>{t('discover.catalog.originCountry')}</legend>
+			<select class="input" aria-label={t('discover.catalog.originCountry')} data-testid="catalog-origin" bind:value={draft.origin}>
+				<option value="">{t('discover.catalog.anyCountry')}</option>
+				{#each countries as c (c.code)}<option value={c.code}>{c.name}</option>{/each}
+			</select>
 		</fieldset>
 	</div>
 	{#snippet footer()}
