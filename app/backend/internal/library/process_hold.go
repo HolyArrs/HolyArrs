@@ -30,7 +30,7 @@ func isImport(e domain.Event) bool { return e.Kind == "import_done" || e.Kind ==
 // OnEvent queues a change for each new file of an import whose Library
 // folder asks for one.
 func (p *Processor) OnEvent(e domain.Event) {
-	if !p.on() || !isImport(e) {
+	if !isImport(e) || !p.ready() {
 		return
 	}
 	ctx := context.Background()
@@ -46,7 +46,7 @@ func (p *Processor) OnEvent(e domain.Event) {
 // processHoldLimit, then gives it with deliver. It reports whether it kept
 // the Event; when not, the listener takes it now.
 func (p *Processor) Hold(e domain.Event, deliver func(domain.Event)) bool {
-	if !p.on() || !isImport(e) {
+	if !isImport(e) || !p.ready() {
 		return false
 	}
 	files := p.toProcess(context.Background(), e)

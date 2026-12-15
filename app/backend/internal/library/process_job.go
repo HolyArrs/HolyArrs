@@ -34,15 +34,22 @@ const (
 )
 
 // A plugin that is not running (stopped, restarting, or HolyArrs just
-// started) is asked again about once a minute, as a new Job, for a day.
+// started), or a disk without room for the copy, is tried again as a new
+// Job: after a minute, then twice as long each time up to half an hour,
+// for a day (about 55 tries, not 1,440).
 var (
 	processRetryEvery = time.Minute
+	processRetryMax   = 30 * time.Minute
 	processWaitLimit  = 24 * time.Hour
 )
 
 // ErrProcessorGone is a change no plugin could take: none is running, or the
 // one asked stopped while it worked. The Job asks again later.
 var ErrProcessorGone = errors.New("no plugin that changes files is running")
+
+// errNoRoom is a disk that cannot hold the plugin's copy beside the
+// original right now. The Job waits as for a stopped plugin.
+var errNoRoom = errors.New("not enough free space for the new copy")
 
 // ProcessAsk is one file for a plugin to change.
 type ProcessAsk struct {
@@ -78,7 +85,10 @@ type Processor struct {
 	// Inspect reads a video's tracks; nil uses mediafiles.Inspect.
 	Inspect func(path string) (mediafiles.Info, error)
 	// On says whether the held-back feature is on; nil reads the switch.
-	On  func() bool
+	On func() bool
+	// Installed says whether a turned-on plugin holds files.process. With
+	// none, imports are neither held nor queued; nil counts as yes.
+	Installed func() bool
 	Now func() time.Time
 
 	q *jobs.Queue
@@ -103,6 +113,11 @@ func (p *Processor) on() bool {
 		return p.On()
 	}
 	return startup.FeatureOn(startup.ProcessFiles)
+}
+
+// ready is on() and a plugin that changes files is installed.
+func (p *Processor) ready() bool {
+	return p.on() && (p.Installed == nil || p.Installed())
 }
 
 func (p *Processor) now() time.Time {
@@ -164,7 +179,7 @@ func (p *Processor) handle(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(res.asMap())
 	case ctx.Err() != nil:
 		return err // stopped: the queue runs it again after the restart
-	case errors.Is(err, ErrProcessorGone):
+	case errors.Is(err, ErrProcessorGone), errors.Is(err, errNoRoom):
 		return p.waitForPlugin(ctx, r, err)
 	default:
 		p.failed(ctx, fileID, res.Plugin, err, by)
@@ -193,8 +208,13 @@ func (p *Processor) waitForPlugin(ctx context.Context, r *jobs.Run, gone error) 
 	if r.Job.DedupeKey != nil && *r.Job.DedupeKey == key {
 		key += ":wait"
 	}
-	at := p.now().Add(processRetryEvery)
-	if _, _, err := p.q.EnqueueAt(ctx, KindProcess, r.Job.Subject, map[string]any{"wait_since": database.FormatTime(since)}, key, domain.System, at); err != nil {
+	every := processRetryEvery
+	if n, ok := r.Job.Params["wait_every_ms"].(float64); ok && n > 0 {
+		every = min(2*time.Duration(n)*time.Millisecond, processRetryMax)
+	}
+	at := p.now().Add(every)
+	params := map[string]any{"wait_since": database.FormatTime(since), "wait_every_ms": every.Milliseconds()}
+	if _, _, err := p.q.EnqueueAt(ctx, KindProcess, r.Job.Subject, params, key, domain.System, at); err != nil {
 		return err // the queue tries this Job again
 	}
 	r.SetResult(map[string]any{"waiting": gone.Error(), "next_try": database.FormatTime(at)})
@@ -208,6 +228,10 @@ func (p *Processor) Process(ctx context.Context, fileID int64, by domain.Actor) 
 	var res ProcessResult
 	if !p.on() {
 		res.Skipped = "changing files after import is turned off"
+		return res, nil
+	}
+	if !p.ready() {
+		res.Skipped = "no plugin that changes files is installed"
 		return res, nil
 	}
 	t, err := mediafiles.ReadProcessTarget(ctx, p.Store.Read(), fileID)
@@ -245,6 +269,10 @@ func (p *Processor) Process(ctx context.Context, fileID int64, by domain.Actor) 
 	}
 	if p.Call == nil {
 		return res, ErrProcessorGone
+	}
+	// The copy is written beside the original, so the disk holds both for a while.
+	if err := checkSpace(t.Folder.Path, before.Size()); err != nil {
+		return res, fmt.Errorf("%w: %v", errNoRoom, err)
 	}
 	work := filepath.Join(t.Folder.Path, importer.ProcessingDir, strconv.FormatInt(fileID, 10))
 	if err := freshDir(work); err != nil {

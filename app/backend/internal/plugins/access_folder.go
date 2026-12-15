@@ -12,3 +12,22 @@ func (e *Engine) FolderOf(id, file string) (name, rel string, ok bool) {
 func (e *Engine) WritableFolderOf(id, file string) (name, rel string, ok bool) {
 	return e.folderOf(id, file, true)
 }
+
+// AnyTurnedOnWith says whether an installed, turned-on plugin was granted
+// scope (covers decides what a grant includes). A plugin that is only
+// restarting still counts.
+func (e *Engine) AnyTurnedOnWith(scope string, covers func(held []string, need string) bool) bool {
+	if e.init() != nil {
+		return false
+	}
+	st, err := e.store.Load()
+	if err != nil {
+		return false
+	}
+	for id, p := range st.Plugins {
+		if p.Enabled && covers(e.GrantedScopes(id), scope) {
+			return true
+		}
+	}
+	return false
+}

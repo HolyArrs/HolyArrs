@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"slices"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -45,6 +46,12 @@ func newProcessor(s *database.Store, q *jobs.Queue, hub *webserver.LiveHub, safe
 // and the work folder are only inside folders the owner gave it, and must be
 // allowed to write where the work folder is.
 func wireProcessPlugins(p *library.Processor, b *hooks.Broker, engine func() *plugins.Engine) {
+	// No import waits, and no Job is queued, without such a plugin. While the
+	// plugins are still starting, a recipe folder's imports wait as before.
+	p.Installed = func() bool {
+		e := engine()
+		return e == nil || e.AnyTurnedOnWith(hooks.Scopes[hooks.Process], accounts.PluginScopesCover)
+	}
 	p.Call = func(ctx context.Context, ask library.ProcessAsk) (library.ProcessMade, error) {
 		ids := b.Providers(hooks.Process)
 		if len(ids) == 0 {
