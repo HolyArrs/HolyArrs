@@ -66,9 +66,16 @@ func TestSettingsMetadataPickAndKeys(t *testing.T) {
 	if st != 200 || a["mode"] != "full" || a["locked"] != false || a["note"] != nil {
 		t.Fatalf("default: %d %v", st, a)
 	}
+	// #2254: with no own key the metadata server answers for TheTVDB, so it can be picked.
+	if got := sourceState(a, "tvdb"); got != "on" {
+		t.Fatalf("tvdb with the server and no own key: %q", got)
+	}
 	st, a = modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"mode":"own","keys":{"`+KeyTMDB+`":"own-tmdb-fixture","mdblist_key":"  "}}`)
 	if st != 200 || a["mode"] != "own" || h.Modes.Current() != ModeOwn {
 		t.Fatalf("own: %d %v", st, a)
+	}
+	if got := sourceState(a, "tvdb"); got != "needs_key" {
+		t.Fatalf("tvdb with own keys and no TheTVDB key: %q", got)
 	}
 	keys := a["keys"].(map[string]any)
 	if keys["tmdb_token"] != true || keys["mdblist_key"] != false {
@@ -100,6 +107,17 @@ func TestSettingsMetadataPickAndKeys(t *testing.T) {
 	if st, _ := modeCall(t, srv, "PUT", "/api/v1/settings/metadata", `{"keys":{"apple_key":"x"}}`); st != 400 {
 		t.Fatalf("unknown key: %d", st)
 	}
+}
+
+// sourceState is one row's state in a Settings answer.
+func sourceState(a map[string]any, id string) string {
+	for _, r := range a["sources"].([]any) {
+		if m := r.(map[string]any); m["id"] == id {
+			s, _ := m["state"].(string)
+			return s
+		}
+	}
+	return ""
 }
 
 func srvBody(t *testing.T, srv *httptest.Server) string {
