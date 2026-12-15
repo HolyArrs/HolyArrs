@@ -186,3 +186,23 @@ test('the notification bell counts a duplicate update warning once', async ({ br
 	await expect(panel).toContainText('9.9.9');
 	await ctx.close();
 });
+
+test('the top bar fills the workspace while Settings stays centred on wide screens', async () => {
+	await page.goto('/settings/sources');
+	await expect(page.locator('.settings-shell')).toBeVisible();
+	const bar = page.locator('.ui-topbar');
+	for (const width of [2558, 3440]) {
+		await page.setViewportSize({ width, height: 1080 });
+		await expect(bar).toBeVisible();
+		const left = await page.locator('.ui-sidebar').evaluate(el => el.getBoundingClientRect().right);
+		const right = await page.locator('.ui-shell').evaluate(el => el.getBoundingClientRect().right);
+		expect(await bar.boundingBox()).toMatchObject({ x: left, width: right - left });
+		expect(await page.locator('#main').boundingBox()).toMatchObject({ x: (left + right - 1800) / 2, width: 1800 });
+		expect(await page.locator('.settings-shell').boundingBox()).toMatchObject({ x: (left + right - 1120) / 2, width: 1120 });
+		await noSidewaysScroll(page);
+	}
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(bar).toBeHidden();
+	await expect(page.locator('.ui-tabbar')).toBeVisible();
+	await noSidewaysScroll(page);
+});

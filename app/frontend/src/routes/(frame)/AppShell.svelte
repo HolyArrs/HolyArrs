@@ -104,25 +104,23 @@
 	:global(html[data-motion='reduce']) .ui-shell { --dur-fold: 0s; }
 	@media (prefers-reduced-motion: reduce) { .ui-shell { --dur-fold: 0s; } }
 	/* The shared frame layer. --frame-top is the top bar's strip: none without a top bar, while it has glided away, or over a page
-	   hero (the bar is clear there). On ultrawide screens the top bar is a centred column, so the strip follows it (--frame-gap). */
+	   hero (the bar is clear there). */
 	.ui-shell { --frame-top: var(--topbar); }
-	.ui-frame { --frame-gap: 0px; }
 	.ui-shell:not(:has(.content > :global(.ui-topbar))), .ui-shell:has(.content > :global(.ui-topbar.away)), :global(html.over-hero) .ui-shell { --frame-top: 0px; }
 	.ui-frame { display: none; }
 	@property --frame-s { syntax: '<length>'; inherits: false; initial-value: 0px; }
-	@property --frame-g { syntax: '<length-percentage>'; inherits: false; initial-value: 0px; }
 	@property --frame-h { syntax: '<length>'; inherits: false; initial-value: 0px; }
 	@media (min-width: 768px) {
 		.ui-frame {
-			--frame-s: var(--space); --frame-g: var(--frame-gap); --frame-h: var(--frame-top);
+			--frame-s: var(--space); --frame-h: var(--frame-top);
 			display: block; position: fixed; inset: 0; z-index: 29; pointer-events: none;
 			-webkit-backdrop-filter: var(--frame-filter); backdrop-filter: var(--frame-filter);
-			clip-path: polygon(0 0, calc(var(--frame-s) + var(--frame-g)) 0, calc(100% - var(--frame-g)) 0, calc(100% - var(--frame-g)) var(--frame-h), calc(var(--frame-s) + var(--frame-g)) var(--frame-h), calc(var(--frame-s) + var(--frame-g)) 0, var(--frame-s) 0, var(--frame-s) 100%, 0 100%);
+			clip-path: polygon(0 0, 100% 0, 100% var(--frame-h), var(--frame-s) var(--frame-h), var(--frame-s) 100%, 0 100%);
 			/* The measures ease, not the clip-path: a half-way clip-path does not count as the same shape when a quick second click turns the
 			   fold round, so it ran the full time again and the glass trailed the sidebar edge by up to 90px. */
-			transition: --frame-s var(--dur-fold) var(--ease-fold), --frame-g var(--dur-fold) var(--ease-fold), --frame-h var(--dur) var(--ease-out);
+			transition: --frame-s var(--dur-fold) var(--ease-fold), --frame-h var(--dur) var(--ease-out);
 		}
-		:global(:root[dir='rtl']) .ui-frame { clip-path: polygon(100% 0, calc(100% - var(--frame-s) - var(--frame-g)) 0, var(--frame-g) 0, var(--frame-g) var(--frame-h), calc(100% - var(--frame-s) - var(--frame-g)) var(--frame-h), calc(100% - var(--frame-s) - var(--frame-g)) 0, calc(100% - var(--frame-s)) 0, calc(100% - var(--frame-s)) 100%, 100% 100%); }
+		:global(:root[dir='rtl']) .ui-frame { clip-path: polygon(100% 0, 0 0, 0 var(--frame-h), calc(100% - var(--frame-s)) var(--frame-h), calc(100% - var(--frame-s)) 100%, 100% 100%); }
 		/* The bars give up their own blur to the shared layer (theirs would each sample a different patch of the backdrop). The sidebar's
 		   edge line starts under the top bar, so the corner reads as one piece; the top bar's rim would draw a line down the join. */
 		:global(:root:not([data-frosted][data-floating-bars]:not([data-look='minimal']))) .ui-shell > :global(.ui-sidebar:not(.overlay)),
@@ -136,10 +134,9 @@
 		/* Floating bars stand apart, each with its own glass. */
 		:global(:root[data-frosted][data-floating-bars]:not([data-look='minimal'])) .ui-frame { display: none; }
 	}
-	@media (min-width: 2100px) { .ui-frame { --frame-gap: max(0px, (100% - var(--space) - 1800px) / 2); } }
 	.scrim { position: fixed; inset: 0; z-index: 39; background: var(--scrim); border: 0; animation: fade var(--dur-fast) var(--ease-out) both; }
 	@keyframes fade { from { opacity: 0; } }
 	/* Ultrawide: keep the page in a centred column instead of stretching edge to edge. */
-	@media (min-width: 2100px) { .content > :global(*) { max-width: 1800px; margin-inline: auto; } }
+	@media (min-width: 2100px) { .content > :global(main) { max-width: 1800px; margin-inline: auto; } }
 	@media (max-width: 767px) { .content { margin-inline-start: 0; } .scrim { display: none; } }
 </style>
