@@ -2,8 +2,10 @@ package main
 
 import (
 	"database/sql"
+	"math"
 	"net/http"
 	"net/url"
+	"strconv"
 	"testing"
 )
 
@@ -114,4 +116,11 @@ func TestMovieGridCountsOnlyVisibleTitles(t *testing.T) {
 			delete(allowed, entry.ID)
 		}
 	}
+}
+
+func TestMovieGridResolutionRange(t *testing.T) {
+	srv, _, _ := setup(t)
+	path := srv.URL + "/api/v1/library/grid?kind=movie&resolution="
+	do(t, "GET", path+strconv.Itoa(math.MaxInt), "", http.StatusOK)
+	do(t, "GET", path+strconv.FormatUint(uint64(math.MaxInt)+1, 10), "", http.StatusBadRequest)
 }

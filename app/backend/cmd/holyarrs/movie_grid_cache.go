@@ -1,15 +1,12 @@
 package main
 
 import (
-	"context"
 	"net/http"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
-
-type movieGridKeyContext struct{}
 
 // These plain movie queries depend on main database rows, caller access and
 // the current parts. Translated titles can change in the provider cache,
@@ -37,30 +34,37 @@ func (a *handlers) moviePageCacheKey(r *http.Request) string {
 func (a *handlers) cachedMovieGrid(w http.ResponseWriter, r *http.Request) {
 	webserver.CacheHeaders(w, "", true)
 	key := a.moviePageCacheKey(r)
-	if key != "" {
-		if webserver.Unchanged(w, r, key) {
+	if key != "" && webserver.Unchanged(w, r, key) {
+		return
+	}
+
+	result, status, err := a.readMovieGrid(r)
+	if err != nil {
+		if r.Context().Err() != nil {
 			return
 		}
-		r = r.WithContext(context.WithValue(r.Context(), movieGridKeyContext{}, key))
-	}
-	ctx, closeRead, err := a.s.Store.BeginRead(r.Context())
-	if err != nil {
-		if r.Context().Err() == nil {
+		if status == http.StatusInternalServerError {
 			webserver.Internal(w, "api", err)
+		} else {
+			webserver.Fail(w, status, err.Error())
 		}
 		return
 	}
-	defer closeRead()
-	a.movieGrid(movieGridWriter{w, closeRead}, r.WithContext(ctx))
-}
-
-func (a *handlers) writeMovieGrid(w http.ResponseWriter, r *http.Request, body any, rows []gridTitle) {
-	key, _ := r.Context().Value(movieGridKeyContext{}).(string)
-	if key != "" && key == a.moviePageCacheKey(r) && movieGridRowsStable(rows) {
-		webserver.WriteKeyedJSON(w, r, key, body)
+	if result.stable && key != "" && key == a.moviePageCacheKey(r) {
+		webserver.WriteKeyedJSON(w, r, key, result.body)
 		return
 	}
-	webserver.WriteTaggedJSON(w, r, body)
+	webserver.WriteTaggedJSON(w, r, result.body)
+}
+
+// Finish the snapshot before encoding or transferring a response to a slow client.
+func (a *handlers) readMovieGrid(r *http.Request) (movieGridResult, int, error) {
+	ctx, closeRead, err := a.s.Store.BeginRead(r.Context())
+	if err != nil {
+		return movieGridResult{}, http.StatusInternalServerError, err
+	}
+	defer closeRead()
+	return a.movieGrid(r.WithContext(ctx))
 }
 
 // A chosen slot's reason can change at its wait deadline without a write.
@@ -74,20 +78,4 @@ func movieGridRowsStable(rows []gridTitle) bool {
 		}
 	}
 	return true
-}
-
-// Release the snapshot before transferring the response to a slow client.
-type movieGridWriter struct {
-	http.ResponseWriter
-	closeRead func()
-}
-
-func (w movieGridWriter) WriteHeader(status int) {
-	w.closeRead()
-	w.ResponseWriter.WriteHeader(status)
-}
-
-func (w movieGridWriter) Write(b []byte) (int, error) {
-	w.closeRead()
-	return w.ResponseWriter.Write(b)
 }

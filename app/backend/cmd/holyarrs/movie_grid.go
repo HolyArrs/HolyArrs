@@ -126,21 +126,23 @@ func movieView(r *http.Request, q url.Values, entries []movieEntry, ms []*movieR
 	return webserver.TagFor(canonical.Encode(), hex.EncodeToString(h.Sum(nil)), strconv.FormatInt(who.UserID, 10), who.Role, strconv.FormatInt(who.KeyID, 10), strconv.FormatBool(who.Has(webserver.PermManageLibrary)), strconv.FormatBool(who.Has(webserver.PermApprove)), metadata.TextLanguage(r), viewer.Max, strings.Join(viewer.Hidden, ","))
 }
 
-func (a *handlers) movieGrid(w http.ResponseWriter, r *http.Request) {
+type movieGridResult struct {
+	body   map[string]any
+	stable bool
+}
+
+func (a *handlers) movieGrid(r *http.Request) (movieGridResult, int, error) {
 	q := r.URL.Query()
 	offset, limit, err := gridQuery(q)
 	if err != nil {
-		webserver.Fail(w, 400, err.Error())
-		return
+		return movieGridResult{}, http.StatusBadRequest, err
 	}
 	if q.Get("mode") == "ids" && !discover.SeesLibraryDetail(r.Context()) {
-		webserver.Fail(w, 403, "library management permission required")
-		return
+		return movieGridResult{}, http.StatusForbidden, errors.New("library management permission required")
 	}
 	keys, err := a.movieKeys(r)
 	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
+		return movieGridResult{}, http.StatusInternalServerError, err
 	}
 	viewer := a.kidMax(r)
 	records := make([]movieRecord, 0, len(keys))
@@ -154,18 +156,15 @@ func (a *handlers) movieGrid(w http.ResponseWriter, r *http.Request) {
 	if query != "" {
 		indexed, err = mediafiles.MovieGridSearchIDs(r.Context(), a.s.Store, query)
 		if errors.Is(err, mediafiles.ErrTitleSearchQuery) {
-			webserver.Fail(w, 400, err.Error())
-			return
+			return movieGridResult{}, http.StatusBadRequest, err
 		}
 		if err != nil {
-			webserver.Internal(w, "api", err)
-			return
+			return movieGridResult{}, http.StatusInternalServerError, err
 		}
 	}
 	names, err := a.movieFacts(r, q, records)
 	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
+		return movieGridResult{}, http.StatusInternalServerError, err
 	}
 	filter := movieFilterFor(q)
 	words := strings.FieldsFunc(gridLower(query), gridSpace)
@@ -204,8 +203,7 @@ func (a *handlers) movieGrid(w http.ResponseWriter, r *http.Request) {
 	entries := movieEntries(matched, names, q, metadata.TextLanguage(r))
 	view := movieView(r, q, entries, matched, viewer)
 	if q.Has("view") && q.Get("view") != view {
-		webserver.Fail(w, 409, "grid order changed")
-		return
+		return movieGridResult{}, http.StatusConflict, errors.New("grid order changed")
 	}
 	body := map[string]any{"entry_total": len(entries), "kind_total": len(records), "matched_titles": len(matched), "view": view}
 	switch q.Get("mode") {
@@ -213,8 +211,7 @@ func (a *handlers) movieGrid(w http.ResponseWriter, r *http.Request) {
 		body["counts"], body["askers"] = movieFacets(searched, filter)
 		body["missing_count"] = missing
 		body["better_count"] = better
-		webserver.WriteTaggedJSON(w, r, body)
-		return
+		return movieGridResult{body: body}, http.StatusOK, nil
 	case "ids":
 		ids := make([]int64, 0, len(matched))
 		selection := make([]movieSelection, 0, len(matched))
@@ -228,8 +225,7 @@ func (a *handlers) movieGrid(w http.ResponseWriter, r *http.Request) {
 		}
 		body["ids"] = ids
 		body["selection"] = selection
-		webserver.WriteTaggedJSON(w, r, body)
-		return
+		return movieGridResult{body: body}, http.StatusOK, nil
 	}
 	locate, _ := strconv.ParseInt(q.Get("locate"), 10, 64)
 	if q.Get("sort") == "name" && q.Get("group") != "series" {
@@ -264,17 +260,14 @@ func (a *handlers) movieGrid(w http.ResponseWriter, r *http.Request) {
 	if len(ids) > 0 {
 		titles, err := mediafiles.MoviesByOrderedIDs(r.Context(), a.s.Store, ids)
 		if err != nil {
-			webserver.Internal(w, "api", err)
-			return
+			return movieGridResult{}, http.StatusInternalServerError, err
 		}
 		_, rows, err = a.buildTitleRows(r, titles, mediafiles.SelectTitleIDs(titles), "movie", true)
 		if err != nil {
-			webserver.Internal(w, "api", err)
-			return
+			return movieGridResult{}, http.StatusInternalServerError, err
 		}
 		if len(rows) != len(ids) {
-			webserver.Fail(w, 409, "grid order changed")
-			return
+			return movieGridResult{}, http.StatusConflict, errors.New("grid order changed")
 		}
 	}
 	mixed := make([]any, 0, len(page))
@@ -290,7 +283,7 @@ func (a *handlers) movieGrid(w http.ResponseWriter, r *http.Request) {
 	body["entries"] = mixed
 	body["limit"] = limit
 	body["offset"] = offset
-	a.writeMovieGrid(w, r, body, rows)
+	return movieGridResult{body: body, stable: movieGridRowsStable(rows)}, http.StatusOK, nil
 }
 
 type movieCopySelection struct {

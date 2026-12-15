@@ -3,8 +3,10 @@ package main
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 	"time"
 
@@ -144,5 +146,21 @@ func TestMovieGridSharesOneReadConnection(t *testing.T) {
 		if resp.StatusCode != http.StatusOK {
 			t.Fatalf("%s: %d", suffix, resp.StatusCode)
 		}
+	}
+}
+
+func TestMovieGridInvalidParameterIsJSON(t *testing.T) {
+	srv, _, _ := setup(t)
+	resp, err := http.Get(srv.URL + "/api/v1/library/grid?kind=movie&unexpected-name=1")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer resp.Body.Close()
+	var reply struct{ Error string }
+	if err = json.NewDecoder(resp.Body).Decode(&reply); err != nil {
+		t.Fatal(err)
+	}
+	if resp.StatusCode != http.StatusBadRequest || resp.Header.Get("Content-Type") != "application/json" || resp.Header.Get("X-Content-Type-Options") != "nosniff" || reply.Error == "" || strings.Contains(reply.Error, "unexpected-name") {
+		t.Fatalf("invalid parameter response: status %d, headers %v, message %q", resp.StatusCode, resp.Header, reply.Error)
 	}
 }

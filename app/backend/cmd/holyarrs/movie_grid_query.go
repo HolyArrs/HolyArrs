@@ -38,7 +38,7 @@ func gridQuery(q url.Values) (int, int, error) {
 	for key, values := range q {
 		allowed, ok := movieGridValues[key]
 		if !ok || len(values) != 1 || len(allowed) > 0 && !slices.Contains(allowed, values[0]) {
-			return 0, 0, errors.New("invalid grid parameter: " + key)
+			return 0, 0, errors.New("invalid grid parameter")
 		}
 		switch key {
 		case "folder", "series", "resolution", "locate", "requester", "limit", "offset":
@@ -89,7 +89,8 @@ type movieFilter struct {
 
 func movieFilterFor(q url.Values) movieFilter {
 	num := func(k string) int64 { n, _ := strconv.ParseInt(q.Get(k), 10, 64); return n }
-	return movieFilter{show: q.Get("show"), kept: q.Get("kept"), codec: q.Get("codec"), folder: num("folder"), asker: num("requester"), collection: num("series"), resolution: int(num("resolution")), length: q.Has("length"), copies: q.Has("copies"), subs: q.Has("subs"), watched: q.Has("watched"), mine: q.Has("mine")}
+	resolution, _ := strconv.Atoi(q.Get("resolution"))
+	return movieFilter{show: q.Get("show"), kept: q.Get("kept"), codec: q.Get("codec"), folder: num("folder"), asker: num("requester"), collection: num("series"), resolution: resolution, length: q.Has("length"), copies: q.Has("copies"), subs: q.Has("subs"), watched: q.Has("watched"), mine: q.Has("mine")}
 }
 func (m *movieRecord) statusAt(folder int64) movieStatuses {
 	if folder > 0 {
