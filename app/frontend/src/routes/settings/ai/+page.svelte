@@ -41,12 +41,11 @@
 	let editBusy = $state(false);
 
 	const isOwner = $derived(session.s.role === 'owner');
-	const canEdit = $derived(session.s.role === 'owner' || session.s.role === 'admin');
 	const url = $derived(typeof window === 'undefined' ? '/api/v1/mcp' : aiURL(window.location.origin, getBase()));
 	const aiKeys = $derived(keys.filter(isAIKey));
 
 	function keyNote(e: unknown): string {
-		return e instanceof ApiError && e.status === 403 ? t('settings.ai.signInKeys') : message(e);
+		return e instanceof ApiError && e.status === 403 && e.body?.code === 'reauth' ? t('settings.ai.signInKeys') : message(e);
 	}
 
 	async function load() {
@@ -232,11 +231,11 @@
 					{#each aiKeys as k (k.id)}
 						<li>
 							<div class="grow">
-								<div class="name">{k.label} <span class="mono xs muted">{k.hint}</span></div>
+								<div class="name">{k.label} <span class="mono xs muted">{k.hint}</span>{#if k.owner} <span class="xs muted">· {t('arrapi.keys.of', { owner: k.owner })}</span>{/if}</div>
 								{#if k.mcp_groups}<div class="xs muted" data-testid="ai-key-groups">{t('settings.ai.canDo', { list: groupShort(k) || t('settings.ai.groupNone') })}</div>{/if}
 								<div class="xs muted">{t('settings.ai.made', { date: date(k.created_at) })} · {k.last_used_at ? t('settings.ai.lastUsed', { ago: ago(k.last_used_at) }) : t('settings.ai.neverUsed')}</div>
 							</div>
-							{#if canEdit && k.mcp_groups}<Button variant="plain" type="button" data-testid="ai-key-edit" aria-label={t('settings.ai.editName', { name: k.label })} onclick={() => askEdit(k)}>{t('settings.ai.edit')}</Button>{/if}
+							<!-- Each key listed here is the person's own, or any for the owner. -->{#if k.mcp_groups}<Button variant="plain" type="button" data-testid="ai-key-edit" aria-label={t('settings.ai.editName', { name: k.label })} onclick={() => askEdit(k)}>{t('settings.ai.edit')}</Button>{/if}
 							<Button variant="destructive" type="button" onclick={() => askRevoke(k)}>{t('settings.ai.revoke')}</Button>
 						</li>
 					{/each}

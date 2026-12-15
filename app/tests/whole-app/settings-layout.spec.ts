@@ -21,7 +21,7 @@ test('a primary button standing directly in a form keeps its fill', async () => 
 	await expect(make).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
-test('the name box beside it keeps its top border', async () => {
+test('the key name box keeps its top border', async () => {
 	await expect(page.locator('#key-label')).not.toHaveCSS('border-top-width', '0px');
 });
 
