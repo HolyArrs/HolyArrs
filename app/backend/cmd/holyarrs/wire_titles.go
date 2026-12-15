@@ -133,8 +133,25 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 	if (strings.TrimSpace(query) != "" || kind != "") && len(ts) <= 1000 {
 		selection = mediafiles.SelectTitleIDs(ts)
 	}
+	wantGrid := r.URL.Query().Has("grid")
+	out, grid, err := a.buildTitleRows(r, ts, selection, kind, wantGrid)
+	if err != nil {
+		if r.Context().Err() == nil {
+			webserver.Internal(w, "api", err)
+		}
+		return
+	}
+	webserver.CacheHeaders(w, "", false)
+	if wantGrid {
+		webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": grid})
+		return
+	}
+	webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": out})
+}
+
+func (a *handlers) buildTitleRows(r *http.Request, ts []mediafiles.Title, selection mediafiles.TitleSelection, kind string, wantGrid bool) ([]TitleView, []gridTitle, error) {
 	out := []TitleView{}
-	grid, wantGrid := []gridTitle{}, r.URL.Query().Has("grid")
+	grid := []gridTitle{}
 	who, signed := webserver.From(r.Context())
 	manage := !signed || who.Has(webserver.PermManageLibrary)
 	ctx, err := discover.WithTitleFacts(discover.WithLookupMemo(r.Context()), a.s.Store.Read(), selection)
@@ -152,16 +169,12 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		err = discover.WithShowResolutions(ctx, a.s.Store.Read(), selection)
 	}
 	if err != nil {
-		if r.Context().Err() != nil {
-			return
-		}
-		webserver.Internal(w, "api", err)
-		return
+		return nil, nil, err
 	}
 	fillText := discover.TitleTextFiller(r, a.s.Metadata, ts)
 	for _, t := range ts {
 		if r.Context().Err() != nil {
-			return
+			return nil, nil, r.Context().Err()
 		}
 		if p, ok := parts.ForTitleKind(t.Kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
 			continue // its part is off: hidden, not removed (safe mode lists every title)
@@ -171,11 +184,7 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		}
 		v, err := a.titleView(ctx, t)
 		if err != nil {
-			if r.Context().Err() != nil {
-				return
-			}
-			webserver.Internal(w, "api", err)
-			return
+			return nil, nil, err
 		}
 		fillText(&v, t.TrustedTMDB())
 		if v.Artist != nil {
@@ -193,15 +202,7 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		}
 		out = append(out, v)
 	}
-	if r.Context().Err() != nil {
-		return
-	}
-	webserver.CacheHeaders(w, "", false)
-	if wantGrid {
-		webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": grid})
-		return
-	}
-	webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": out})
+	return out, grid, r.Context().Err()
 }
 
 func (a *handlers) titleID(w http.ResponseWriter, r *http.Request) (mediafiles.Title, bool) {

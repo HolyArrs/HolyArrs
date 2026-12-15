@@ -57,6 +57,7 @@ func (a *handlers) byHandRoutes(m *http.ServeMux) {
 // register themselves from cmd/holyarrs/wiring.go instead.
 func (a *handlers) Routes(rt *webserver.Router) {
 	m := rt.Mux()
+	m.HandleFunc("GET /api/v1/library/grid", a.movieGrid)
 	m.HandleFunc("GET /api/v1/titles", a.listTitles)
 	if a.s.Store != nil { // some tests build the API without a store
 		(&downloads.TagHandlers{DB: a.s.Store.Read()}).Routes(m)

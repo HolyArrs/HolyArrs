@@ -21191,6 +21191,103 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/library/grid": {
+      "get": {
+        "description": "Movies ordered by newest added first. Send the view token on later requests to detect a changed order.",
+        "operationId": "listMovieGridPage",
+        "parameters": [
+          {
+            "description": "Find matches in displayed titles and years or the Library title search index.",
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "maxLength": 256,
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "kind",
+            "required": true,
+            "schema": {
+              "enum": [
+                "movie"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "offset",
+            "required": false,
+            "schema": {
+              "default": 0,
+              "minimum": 0,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "limit",
+            "required": false,
+            "schema": {
+              "default": 96,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "view",
+            "required": false,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "schema": {
+              "enum": [
+                "added"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "dir",
+            "required": false,
+            "schema": {
+              "enum": [
+                "desc"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Page of visible movie entries with offset, limit, entry_total, matched_titles, kind_total and view."
+          },
+          "304": {
+            "description": "Page contents match If-None-Match."
+          },
+          "400": {
+            "description": "Invalid paging or sorting parameters."
+          },
+          "409": {
+            "description": "The view changed. Read a fresh page."
+          }
+        },
+        "summary": "Read a page of the Movies library",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "signed_in",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/library/leaving-soon": {
       "get": {
         "description": "Titles clean-up rules picked, soonest first, with the day each leaves. A Kid sees only titles within their age rating.",
