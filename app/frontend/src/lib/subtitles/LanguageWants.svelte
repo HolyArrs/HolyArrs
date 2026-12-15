@@ -26,7 +26,7 @@
 <ul class="wants" data-testid="wish-editor">
 	{#each wants as w, i (i)}
 		{@const name = langName(w.language, langs) || t('subtitles.wants.thisLanguage')}
-		<li class="want" data-testid="wish-row">
+		<li class="want row-fields" data-testid="wish-row">
 			<div class="field">
 				<label for="{id}-lang-{i}">{t('subtitles.wants.language')}</label>
 				<select id="{id}-lang-{i}" class="input" bind:value={w.language}>
