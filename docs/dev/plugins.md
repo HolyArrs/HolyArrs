@@ -161,6 +161,31 @@ The plugin asks for the `sources.import-check` action. The Plugins page shows it
 
 Every plugin is asked at once, and an import waits up to 10 minutes for the answers. When a plugin is stopped, too slow, or answers with an error or anything else, Health shows a warning for that plugin until its next good answer, and the import goes on unchecked. The owner can turn on **Hold downloads when it can't check them** for the plugin on the Plugins page; the download then waits in Review instead.
 
+## File change hook
+
+Held back: it exists only while `process_files` is on (see [Setup](setup.md#turn-on-a-held-back-feature)).
+
+A plugin can change new files after import, for example to mark the audio track in the owner's language as default or to drop audio tracks they don't want. HolyArrs owns the timing, the check and the swap; the plugin only writes a new file.
+
+The plugin asks for the `files.process` action. The Plugins page shows it with the "Can replace your new videos" warning. It needs a folder in `access.folders` that holds the Library folder, with `"mode": "read_write"`, so it can write in the work folder. With several such plugins, the first by id serves.
+
+- `GET /api/v1/plugin-hooks/process` waits up to 25 seconds and answers `200` with a job, or `204` when none came. Ask again.
+- `POST /api/v1/plugin-hooks/process` with `{"job": "<id>", "data": {"name": "<file name>"}}`, or `{"job": "<id>", "error": "<why>"}`.
+
+The job's op is `"process"`:
+
+```json
+{"file_id": 4182, "file": {"folder": "media", "path": "movies/Arrival (2016)/Arrival (2016).mkv"},
+ "work": {"folder": "media", "path": "movies/.holyarrs-processing/4182"},
+ "audio": {"keep": [0, 1], "default": 1, "languages": ["en", "fr", "de"]}}
+```
+
+- `file` is the video, inside one of the plugin's folders. Read it; never change it.
+- `work` is an empty folder on the same disk. Write the new file there, with the same extension, and answer its name. HolyArrs empties the folder afterwards.
+- `audio.keep` lists the audio tracks to keep, in order, counted from 0 among the audio tracks only (ffmpeg's `0:a:N`). `audio.default` is the one to mark default, or `-1` to leave the marks. `audio.languages` is each original audio track's language, `""` when it names none. Copy every other track as it is.
+
+HolyArrs waits up to 6 hours, in a Job of its own. Then it checks the new file: a regular file in the work folder, the same video, a length within 1% of the original, the same number of subtitle tracks, and the audio tracks asked for, in order, with the right default. Only then does it rename the file into place and move the original to Recently deleted. Any other answer, an `error`, or a failed check leaves the original as it was, and History shows why; the Job is not tried again. A plugin that is stopped or restarting is asked again about once a minute, for a day.
+
 ## Subtitle site hook
 
 A plugin can be a subtitle site that HolyArrs searches, scores and saves from like any other, for example one that writes subtitles from the video's audio with a Whisper server the owner runs.

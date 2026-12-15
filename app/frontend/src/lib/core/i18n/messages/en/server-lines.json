@@ -2868,5 +2868,7 @@
 	"server.sources.that-address-can-t-be-used": "That address can't be used: it is a cloud's internal address.",
 	"server.sources.the-address-can-t-be-used": "The address can't be used.",
 	"server.sources.the-address-must-start-with-http": "The address must start with http:// or https://, with no name, password or ? part.",
-	"server.sources.this-prowlarr-can-t-connect-to": "This Prowlarr can't connect to {kind} apps."
+	"server.sources.this-prowlarr-can-t-connect-to": "This Prowlarr can't connect to {kind} apps.",
+	"server.library.could-not-process-with": "Could not process {name} with {plugin}: {msg}",
+	"server.library.could-not-process": "Could not process {name}: {msg}"
 }

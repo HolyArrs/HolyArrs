@@ -77,6 +77,8 @@ export default defineConfig({
 		{ name: 'watchedanyone', testMatch: '**/mediafiles/watched-anyone.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'organise', testMatch: '**/mediafiles/organise.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'folderextras', testMatch: '**/mediafiles/folder-extras.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
+		// A plugin changes new files after import: the folder's default audio settings.
+		{ name: 'folderprocess', testMatch: '**/mediafiles/folder-process.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		{ name: 'folderrestyle', testMatch: '**/mediafiles/folder-restyle.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },
 		// #1733: the storage group editor's folder tabs, per-kind order and a drag across its edge.
 		{ name: 'storagetabs', testMatch: '**/mediafiles/storage-groups-editor.spec.ts', use: { ...devices['Desktop Chrome'] }, dependencies: ['setup'] },

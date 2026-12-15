@@ -20,6 +20,7 @@ export { barOf } from './poster.ts';
 export { blocker } from './import-files.ts';
 export type { FolderList, ImportMode } from './import-files.ts';
 export { default as FolderPicker } from './FolderPicker.svelte';
+export { default as FolderProcess } from './FolderProcess.svelte';
 export { builtInDefaults } from './title-defaults.ts';
 export { canAdopt } from './organise.ts';
 export { changedParts } from './title-defaults.ts';

@@ -662,6 +662,15 @@ func (e *Engine) DownloadTypes(id string) []string {
 // finds it under HOLYARRS_PLUGIN_FOLDER_<NAME>. ok is false when no folder
 // of id holds it, or its approval does not cover what it asks for.
 func (e *Engine) FolderOf(id, file string) (name, rel string, ok bool) {
+	return e.folderOf(id, file, false)
+}
+
+// WritableFolderOf is FolderOf for a folder id may also write in.
+func (e *Engine) WritableFolderOf(id, file string) (name, rel string, ok bool) {
+	return e.folderOf(id, file, true)
+}
+
+func (e *Engine) folderOf(id, file string, writable bool) (name, rel string, ok bool) {
 	if len(e.GrantedScopes(id)) == 0 {
 		return "", "", false
 	}
@@ -671,6 +680,9 @@ func (e *Engine) FolderOf(id, file string) (name, rel string, ok bool) {
 	}
 	m := e.readManifest(id)
 	for _, g := range grantsFor(m, approvalFor(p, m)) {
+		if writable && g.Mode != FolderReadWrite {
+			continue
+		}
 		roots := []string{filepath.Clean(g.Path)}
 		if real, err := filepath.EvalSymlinks(g.Path); err == nil && real != roots[0] {
 			roots = append(roots, real)

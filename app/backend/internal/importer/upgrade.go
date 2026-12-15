@@ -24,6 +24,11 @@ import (
 // HoldingDir is the folder name where replaced files wait before removal.
 const HoldingDir = ".holyarrs-replaced"
 
+// ProcessingDir is the hidden folder at the root of a Library folder where
+// plugins write changed files. It sits on the same disk as the videos, so
+// swapping a changed file in is a rename, never a copy of a whole film.
+const ProcessingDir = ".holyarrs-processing"
+
 type upgrade struct {
 	rules   mediafiles.PickRulesBody
 	old     *mediafiles.File

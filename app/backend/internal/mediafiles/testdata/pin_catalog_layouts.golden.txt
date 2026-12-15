@@ -16,6 +16,7 @@ NewTitleAudio []string `db:"new_title_audio,json"`
 LookOnly bool `db:"look_only"`
 Flat bool `db:"flat"`
 StandIn bool `db:"stand_in"`
+Process ProcessRecipe `db:"process_recipe,json"`
 == Title
 Meta Meta ``
 Kind string `db:"kind"`

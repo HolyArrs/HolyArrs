@@ -474,6 +474,9 @@ type FolderChange struct {
 	LookOnly          *bool     `json:"look_only"`
 	// Flat changes only the setting: no file moves either way.
 	Flat *bool `json:"flat"`
+	// Process is what a plugin changes in each new file after import
+	// (held back).
+	Process *mediafiles.ProcessRecipe `json:"process_recipe"`
 }
 
 // UpdateFolder changes a Library folder's label, default Pick rules (id 0
@@ -536,6 +539,13 @@ func UpdateFolder(ctx context.Context, s *database.Store, id int64, c FolderChan
 		}
 		if c.Flat != nil {
 			lf.Flat = *c.Flat && lf.Kind == "movie"
+		}
+		if c.Process != nil {
+			r, err := folderRecipe(lf.Kind, *c.Process)
+			if err != nil {
+				return err
+			}
+			lf.Process = r
 		}
 		// Without tags there is nothing to keep to, and a tag typed later must not bring the switch back unasked.
 		if len(lf.NewTitleTags) == 0 {

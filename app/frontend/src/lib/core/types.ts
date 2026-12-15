@@ -415,6 +415,16 @@ export interface LibraryFolder {
 	look_only?: boolean;
 	/** Movies sit as files right in this folder, no folder each. */
 	flat?: boolean;
+	/** What a plugin changes in each new file after import (held back). */
+	process_recipe?: ProcessRecipe;
+}
+
+/** What a plugin changes in a new file after import. */
+export interface ProcessRecipe {
+	/** Two-letter language of the audio track players start with. */
+	default_audio?: string;
+	/** Drop the audio tracks outside the folder's audio for new titles. */
+	keep_audio?: boolean;
 }
 
 export interface Reason {

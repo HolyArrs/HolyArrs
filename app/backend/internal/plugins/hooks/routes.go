@@ -11,6 +11,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -95,6 +96,10 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/plugin-hooks/import-check", h.answer(ImportCheck))
 	m.HandleFunc("GET /api/v1/plugin-hooks/subtitles", h.next(Subtitles))
 	m.HandleFunc("POST /api/v1/plugin-hooks/subtitles", h.answer(Subtitles))
+	if startup.FeatureOn(startup.ProcessFiles) {
+		m.HandleFunc("GET /api/v1/plugin-hooks/process", h.next(Process))
+		m.HandleFunc("POST /api/v1/plugin-hooks/process", h.answer(Process))
+	}
 	m.HandleFunc("GET /api/v1/plugin-hooks/release-policy", h.next(ReleasePolicy))
 	m.HandleFunc("POST /api/v1/plugin-hooks/release-policy", h.answerPolicy)
 	// App side.
