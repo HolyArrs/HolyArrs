@@ -428,6 +428,8 @@
 	"music.unmatched.closest": "Closest: {album}",
 	"music.unmatched.closestTrack": "Closest: {track}, on {album}",
 	"music.unmatched.nextStep": "Match it to a track, or leave it alone.",
+	"music.unmatched.nextStepPressing": "Use the pressing above to match it.",
+	"music.unmatched.pressingTagged": "{fits} of {files} files are tagged as another pressing of this album.",
 	"music.unmatched.pressingTitle": "{album}: another pressing fits better",
 	"music.unmatched.pressingBody": "{fits} of {files} files fit {pressing} ({tracks} tracks). The chosen pressing fits {chosen}.",
 	"music.unmatched.usePressing": "Use this pressing",
