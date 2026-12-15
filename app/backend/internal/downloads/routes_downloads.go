@@ -371,6 +371,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	local := mediafiles.LocalNames(r, a.Metadata, db, titleIDs)
+	a.localEpisodes(r, db, slots)
 	waits := ClearWaits(ctx, db)
 	rows := make([]DownloadRow, 0, len(ds))
 	shown := map[clientKey]bool{}

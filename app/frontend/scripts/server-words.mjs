@@ -546,6 +546,31 @@ for (const file of walk(root)) {
 
 for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t, mod);
 
+// Lines written outside the calls above (#2220): the parts' names in cmd/holyarrs, what a schedule does, a
+// Source's health line, why the files of a download were turned down, and runs without a schedule (named by
+// their kind, as health activeJobs does).
+{
+	const read = (p) => readFileSync(join(root, p), 'utf8');
+	const say = (t, mod) => t && !found.has(t) && found.set(t, mod);
+	const main = read('../cmd/holyarrs/main.go');
+	for (const re of [/jobs\.Pool\w+: "([^"]+)"/g, /"stage", "([^"]+)"/g, /jobs\.Loop\{Name: "\w+", Label: "([^"]+)"/g])
+		for (const m of main.matchAll(re)) say(m[1], 'health');
+	const schedules = read('health/routes_schedules.go');
+	for (const m of schedules.matchAll(/About: "([^"]+)"/g)) say(m[1], 'health');
+	const kinds = read('core/jobs/pools.go').match(/"\w+":\s+Pool\w+/g) ?? [];
+	for (const k of kinds) {
+		const kind = k.slice(1, k.indexOf('"', 1));
+		if (!new RegExp(`"${kind}":\\s+\\{Label`).test(schedules)) say(kind.replace(/_/g, ' '), 'health');
+	}
+	for (const m of read('sources/health.go').matchAll(/Text: "([^"]+)"[,}]/g)) say(m[1], 'sources');
+	for (const f of ['importer/upgrade.go', 'importer/shows_helpers.go'])
+		for (const m of read(f).matchAll(/return (?=(?:fmt\.Sprintf\()?"(?:file |the ))/g)) {
+			const t = template(expr(read(f), m.index + m[0].length));
+			// The ladder steps are shown by their Pick rules page names (server-words.ts {step} gaps).
+			say(t?.replace('{fstep}', '{step}').replace('{ostep}', '{step2}'), 'importer');
+		}
+}
+
 // The rotating row titles (suggest/titles/*.json, key|text|flags). A decade fills as "1990s", so the line keeps
 // its number gap ("{decade}s"); a genre gap is a lower-case genre word. server-words.ts reads these as shaped lines.
 for (const name of readdirSync(join(root, 'suggest', 'titles')).filter((n) => n.endsWith('.json')))
