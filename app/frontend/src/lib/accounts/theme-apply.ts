@@ -1,7 +1,7 @@
 // Turns a checked theme into CSS values for <html>. The base mode still sets data-theme, so every fixed colour that is right for light or dark stays right; a theme only swaps the palette inside that mode.
 
 import { customVars } from './theme-custom.svelte.ts';
-import { SCHEMA, assetUrl, contrast, formatColour, nudge, over, parseColour, readBackgrounds, sectionValue, type Mode, type ThemeFile, BUILT_IN, AUTO_KEYS, autoColour } from './theme-file.ts';
+import { SCHEMA, assetUrl, contrast, fishOf, hasHat, hatOf, formatColour, nudge, over, parseColour, readBackgrounds, sectionValue, type Mode, type ThemeFile, BUILT_IN, AUTO_KEYS, autoColour } from './theme-file.ts';
 
 export interface ApplyOptions {
 	/** Any #rrggbb on top of the theme. */
@@ -86,8 +86,8 @@ export function paint(t: ThemeFile, o: ApplyOptions = {}): Painted {
 	}
 	// Frosted: Glass with see-through surfaces, so cards blur what is behind them (tokens.css). Opaque themes keep plain glass bars.
 	if (t.effects.glass && isFrosted(t)) flags.frosted = '';
-	// BrandMark and the loading screens read this: a decoration from the fixed list, drawn by the app.
-	if (t.effects.logo && t.effects.logo !== 'none') flags.logo = t.effects.logo;
+	// BrandMark and the loading screens read this: a decoration from the fixed list, with the theme's own pictures (modeVars).
+	if (t.effects.logo && t.effects.logo !== 'none' && hasHat(t)) flags.logo = t.effects.logo;
 	if (t.shape.shadow !== 'soft') flags.shadow = t.shape.shadow;
 	// Square or classic controls (tokens.css); modern sets nothing, so today's look stays exact.
 	if (t.shape.controls && t.shape.controls !== 'modern') flags.controls = t.shape.controls;
@@ -201,8 +201,13 @@ function modeVars(t: ThemeFile, mode: Mode, o: ApplyOptions): Record<string, str
 	if (set('particles', 'drawMode')) out['--particles-draw'] = String(sectionValue(t, mode, 'particles', 'drawMode'));
 	if (set('particles', 'pace')) out['--particles-pace'] = String(sectionValue(t, mode, 'particles', 'pace'));
 	if (set('particles', 'orbMix')) out['--orb-mix'] = `${sectionValue(t, mode, 'particles', 'orbMix')}%`;
-	const sprites = sectionValue(t, mode, 'particles', 'sprites');
-	if (typeof sprites === 'string') out['--particles-sprites'] = JSON.stringify(assetUrl(t, sprites));
+	const fish = fishOf(t, mode);
+	if (fish) out['--particles-sprites'] = JSON.stringify(fish);
+	const hat = hatOf(t, mode);
+	if (hat) {
+		out['--logo-hat'] = `url(${JSON.stringify(hat.anim)})`;
+		out['--logo-hat-still'] = `url(${JSON.stringify(hat.still)})`;
+	}
 	for (const k of ['ok', 'wait', 'fail', 'info']) {
 		out[`--${k}-text`] = formatColour(nudge(parseColour(pal[k])!, bgs, SCHEMA.minContrast));
 	}

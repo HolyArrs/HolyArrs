@@ -84,6 +84,10 @@
 		"speed": 1,
 		"tint": "own"
 	},
+	"decor": {
+		"hat": "hat.webp",
+		"hatStill": "hat-still.webp"
+	},
 	"surface": {
 		"bar": 40,
 		"sidebar": 38

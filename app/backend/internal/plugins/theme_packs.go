@@ -49,6 +49,9 @@ var themeAssetRe = regexp.MustCompile(`^(assets/([a-z0-9][a-z0-9-]{0,31}/)?)?[a-
 // themeAssetDirRe is a folder entry some zip tools add.
 var themeAssetDirRe = regexp.MustCompile(`^assets/([a-z0-9][a-z0-9-]{0,31}/)?$`)
 
+// currentThemeVersion in an asset address means the installed version.
+const currentThemeVersion = "current"
+
 // Theme pack refusals.
 var (
 	ErrThemePack     = errors.New("theme pack failed its check")
@@ -360,7 +363,8 @@ func (t *ThemePacks) Asset(id, version, rel string) (*os.File, error) {
 	}
 	// The pack's version, or the version its theme.json names (the web app
 	// builds asset addresses from the theme file alone: theme-file.ts assetUrl).
-	if p.Version != version {
+	// A copy of the theme asks for whichever version is installed.
+	if version != currentThemeVersion && p.Version != version {
 		if th, ok := t.readTheme(id); !ok || th.Version != version {
 			return nil, fs.ErrNotExist
 		}
