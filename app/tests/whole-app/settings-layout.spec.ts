@@ -21,6 +21,10 @@ test('a primary button standing directly in a form keeps its fill', async () => 
 	await expect(make).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 });
 
+test('the name box beside it keeps its top border', async () => {
+	await expect(page.locator('#key-label')).not.toHaveCSS('border-top-width', '0px');
+});
+
 test('the help lines in a row are drawn under each other', async () => {
 	await page.goto('/settings/api');
 	const on = page.getByTestId('seerr-on');

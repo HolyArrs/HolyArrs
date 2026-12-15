@@ -240,7 +240,7 @@
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header { padding: 0 0 8px; margin-bottom: 8px; border-bottom: 1px solid var(--line); }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > header h2 { font: 600 18px/1.3 var(--font-ui); color: var(--text); }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings > :is(.body, footer) { padding: 0 !important; gap: 0; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; }
-.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings :is(.body, .ui-group, .adv-body, form) > :where(:not(.ui-btn)) { box-shadow: none !important; border-top: 0 !important; background: none; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings :is(.body, .ui-group, .adv-body, form) > :where(:not(.ui-btn, .input)) { box-shadow: none !important; border-top: 0 !important; background: none; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings :is(.body, .adv-body) :is(.field, .checkline:not(.box), .srow):not(.ask *, .row-fields *, .pm *) { min-height: 0 !important; padding: 8px 0 !important; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings .ui-group { display: block; padding: 0 !important; margin-top: 24px; }
 .settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings .ui-group > .ui-group-label { float: none; display: block; width: 100%; box-sizing: border-box; margin: 0 0 4px; padding: 0; border: 0; font: 600 15px/1.3 var(--font-ui); color: var(--text-muted); }
@@ -269,10 +269,14 @@
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow { display: grid !important; grid-template-columns: var(--l-w) minmax(0, var(--c-w)) !important; column-gap: var(--c-gap) !important; row-gap: 4px; align-items: center; }
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .txt { display: contents; }
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .txt > :is(.label, label) { grid-column: 1; grid-row: 1; justify-self: end; text-align: end; font-weight: 400 !important; }
-	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .txt > .hint { grid-column: 2; grid-row: auto; }
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .txt > .hint { grid-column: 2; grid-row: 2; }
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .txt > .hint ~ .hint { grid-row: 3; }
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .txt > .hint ~ .hint ~ .hint { grid-row: 4; }
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings .srow > .ctl { grid-column: 2; grid-row: 1; width: 100% !important; max-width: none; justify-self: stretch; justify-content: flex-start; }
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow:has(> .ctl .switch) { grid-template-columns: var(--l-w) auto minmax(0, 1fr) !important; }
-	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow:has(> .ctl .switch) > .txt > .hint { grid-column: 3; grid-row: auto; }
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow:has(> .ctl .switch) > .txt > .hint { grid-column: 3; grid-row: 1; }
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow:has(> .ctl .switch) > .txt > .hint ~ .hint { grid-row: 2; }
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow:has(> .ctl .switch) > .txt > .hint ~ .hint ~ .hint { grid-row: 3; }
 	.settings-shell.settings-shell .settings-content.settings-content.settings-content .srow > .below { grid-column: 2 / -1; }
 }
 @container settings (max-width: 599.98px) {
