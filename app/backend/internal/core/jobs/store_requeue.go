@@ -32,7 +32,7 @@ func (q *Queue) requeue(j Job, result map[string]any, wait time.Duration) {
 	if err != nil || result == nil {
 		res = []byte("{}")
 	}
-	if err := q.s.Write(ctx, func(tx *sql.Tx) error {
+	if err := q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE jobs SET state = 'queued', attempt = attempt - 1, run_after = ?, result = ?, error = NULL, updated_at = ? WHERE id = ?",
 			database.FormatTime(now.Add(wait)), string(res), database.FormatTime(now), j.ID)
 		return err

@@ -208,7 +208,7 @@ func (q *Queue) EnqueueIdleAt(ctx context.Context, kind string, subject *databas
 // Start puts Jobs left running by a crash back in the queue and starts the
 // workers.
 func (q *Queue) Start(ctx context.Context) error {
-	err := q.s.Write(ctx, func(tx *sql.Tx) error {
+	err := q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		// Schedules and automatic searches waiting between tries get all their
 		// tries again: the network may be slow to come up on this start too. A
 		// schedule starts at once; searches keep their spread-out times.
@@ -274,7 +274,7 @@ func (r *Run) TakePrepared() any {
 // Progress records how far the Job is (0 to 1) with a short note.
 func (r *Run) Progress(ctx context.Context, p float64, note string) error {
 	p = min(max(p, 0), 1)
-	err := r.q.s.Write(ctx, func(tx *sql.Tx) error {
+	err := r.q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE jobs SET progress = ?, progress_note = ?, updated_at = ? WHERE id = ?",
 			p, note, database.FormatTime(time.Now()), r.Job.ID)
 		return err
@@ -310,7 +310,7 @@ func (r *Run) SaveResult(ctx context.Context, v map[string]any) error {
 	if err != nil {
 		return err
 	}
-	return r.q.s.Write(ctx, func(tx *sql.Tx) error {
+	return r.q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE jobs SET result = ?, updated_at = ? WHERE id = ?", string(res), database.FormatTime(time.Now()), r.Job.ID)
 		return err
 	})
@@ -319,7 +319,7 @@ func (r *Run) SaveResult(ctx context.Context, v map[string]any) error {
 // Cancel stops a queued or running Job.
 func (q *Queue) Cancel(ctx context.Context, id int64) error {
 	var state string
-	err := q.s.Write(ctx, func(tx *sql.Tx) error {
+	err := q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		if err := tx.QueryRow("SELECT state FROM jobs WHERE id = ?", id).Scan(&state); err != nil {
 			return err
 		}
@@ -371,7 +371,7 @@ func (q *Queue) enqueueAt(ctx context.Context, kind string, subject *database.Su
 	if dedupeKey != "" {
 		j.DedupeKey = &dedupeKey
 	}
-	err = q.s.Write(ctx, func(tx *sql.Tx) error {
+	err = q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		if dedupeKey != "" {
 			err := tx.QueryRow("SELECT id FROM jobs WHERE dedupe_key = ? AND state IN ('queued', 'running')", dedupeKey).Scan(&id)
 			if err == nil {
@@ -493,7 +493,7 @@ func (q *Queue) claim(ctx context.Context, pool Pool) (Job, bool, error) {
 	if err != nil {
 		return j, false, err
 	}
-	err = q.s.Write(ctx, func(tx *sql.Tx) error {
+	err = q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		// A part may have been turned off since the check above, and a
 		// Job of it queued after that: claim through the gate instead.
 		if q.activeGate() != nil {
@@ -635,7 +635,7 @@ func (q *Queue) claimHeldCheck(ctx context.Context, g Gate, c gatedCand) (Job, b
 	var j Job
 	id := c.id
 	found := false
-	err := q.s.Write(ctx, func(tx *sql.Tx) error {
+	err := q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		if g.Held(ctx, tx, c.kind, c.subject) {
 			return nil // turned off meanwhile: it waits
 		}
@@ -733,7 +733,7 @@ func (q *Queue) finish(j Job, result map[string]any, runErr error, code string, 
 	q.clearPrepared(j.ID)
 	now := time.Now().UTC()
 	ctx := context.Background()
-	_ = q.s.Write(ctx, func(tx *sql.Tx) error {
+	_ = q.s.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		ts := database.FormatTime(now)
 		switch {
 		case cancelled:
