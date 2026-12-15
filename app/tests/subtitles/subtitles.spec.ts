@@ -129,6 +129,11 @@ for (const locale of ['en', 'de']) {
 		for (const [i, code, name] of [[0, 'de', locale === 'de' ? 'Deutsch' : 'German'], [2, 'it', locale === 'de' ? 'Italienisch' : 'Italian']] as const) {
 			const language = page.locator(`#def-lang-${i}`);
 			const type = page.locator(`#def-hi-${i}`);
+			// The label sits above its picker, never beside or over it.
+			for (const id of [`def-lang-${i}`, `def-hi-${i}`]) {
+				const label = (await page.locator(`label[for="${id}"]`).boundingBox())!;
+				expect(label.y + label.height).toBeLessThanOrEqual((await page.locator(`#${id}`).boundingBox())!.y + 1);
+			}
 			// selectOption also works on a picker squeezed down to its arrow.
 			for (const picker of [language, type]) {
 				expect(await picker.evaluate((el) => el.clientWidth)).toBeGreaterThan(120);
