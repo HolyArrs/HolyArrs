@@ -22,7 +22,7 @@ test('Plex playback is opt-in and a resumed play appears once in history', async
 	const { id } = await added.json();
 	const setState = async (state: 'playing' | 'paused' | 'buffering' | 'stopped') => {
 		const data = state === 'stopped' ? '<MediaContainer size="0"/>' : `<MediaContainer size="1">
-			<Video type="movie" ratingKey="100" title="Moonlit Station" viewOffset="5000" duration="60000" thumb="/library/metadata/100/thumb/1">
+			<Video type="movie" ratingKey="100" title="Moonlit Station" librarySectionTitle="Movies" viewOffset="5000" duration="60000" thumb="/library/metadata/100/thumb/1">
 				<User id="12" title="Demo Viewer"/><Player title="Demo TV" state="${state}"/><Session id="test-session" bandwidth="6200" location="lan"/>
 				<Guid id="tmdb://900415"/><Media videoCodec="hevc"><Part decision="directplay"/></Media>
 			</Video></MediaContainer>`;
@@ -72,9 +72,19 @@ test('Plex playback is opt-in and a resumed play appears once in history', async
 		await setState('stopped');
 		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible({ timeout: 15_000 });
 		await expect(panel.locator('.history').getByText('Moonlit Station')).toHaveCount(1);
+		// The library the server names is counted, and a click narrows the history to it.
+		const libraries = panel.locator('.ranking').filter({ has: page.getByRole('heading', { name: 'Libraries', exact: true }) });
+		await expect(libraries.getByRole('button', { name: 'Movies', exact: true })).toBeVisible();
+		await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/libraries-desktop.png` : undefined, fullPage: true });
+		await libraries.getByRole('button', { name: 'Movies', exact: true }).click();
+		await expect(panel.getByRole('button', { name: 'All libraries', exact: true })).toBeVisible();
+		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();
+		await panel.getByRole('button', { name: 'All libraries', exact: true }).click();
+		await expect(panel.getByRole('button', { name: 'All libraries', exact: true })).toHaveCount(0);
 
 		await page.setViewportSize({ width: 390, height: 844 });
 		await noSidewaysScroll(page);
+		await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/libraries-390.png` : undefined, fullPage: true });
 		await panel.getByRole('searchbox', { name: 'Title' }).fill('Unplayed title');
 		await panel.getByRole('button', { name: 'Filter', exact: true }).click();
 		await expect(panel.getByText('Nothing matches.')).toBeVisible();
