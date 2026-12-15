@@ -33,8 +33,8 @@ test('Default audio after import saves, and dropping tracks needs the folder lan
 	await row.getByLabel('Default audio after import').press('Tab');
 	await expect.poll(async () => (await recipeOf(page, id)).default_audio).toBe('fr');
 
-	await row.getByLabel('Audio for new titles').fill('fr, en');
-	await row.getByLabel('Audio for new titles').press('Tab');
+	await row.getByTestId(`na-${id}`).fill('fr, en');
+	await row.getByTestId(`na-${id}`).press('Tab');
 	await expect(keep).toBeEnabled();
 	await keep.check();
 	await expect.poll(async () => (await recipeOf(page, id)).keep_audio).toBe(true);
