@@ -139,16 +139,15 @@ func (h *Handlers) homeAt(w http.ResponseWriter, r *http.Request, now time.Time)
 	kinds := h.homeKinds()
 	where, args := homeWhere(kinds, max)
 	var revision, key string
-	// Translation text can change in the provider cache without a library write.
 	// Personal-view settings and watch history are covered by the store revision.
-	if metadata.TextLanguage(r) == "en" {
-		revision = h.Store.HomeTag()
-		if revision != "" {
-			key = webserver.TagFor("home", revision,
-				fmt.Sprintf("%t:%d:%t:%t:%t:%t", signed, me, v.Owner, v.Approver, v.Kid, !signed || who.Has(webserver.PermSettings)),
-				max.Max, strings.Join(max.Hidden, ","), strings.Join(kinds, ","),
-				fmt.Sprint(now.UTC().Truncate(time.Minute).Unix()))
-		}
+	// Translation text can reach the provider cache without a library write; the
+	// minute in the key shows it within a minute, as before (#2227).
+	revision = h.Store.HomeTag()
+	if revision != "" {
+		key = webserver.TagFor("home", revision,
+			fmt.Sprintf("%t:%d:%t:%t:%t:%t", signed, me, v.Owner, v.Approver, v.Kid, !signed || who.Has(webserver.PermSettings)),
+			max.Max, strings.Join(max.Hidden, ","), strings.Join(kinds, ","), metadata.TextLanguage(r),
+			fmt.Sprint(now.UTC().Truncate(time.Minute).Unix()))
 	}
 	w.Header().Add("Vary", "Cookie, Authorization, X-Api-Key, X-Holyarrs-For-User, X-HolyArrs-Language, Accept-Language")
 	if key != "" && webserver.Unchanged(w, r, key) {

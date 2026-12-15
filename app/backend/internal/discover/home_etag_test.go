@@ -197,9 +197,14 @@ func TestHomeRevalidationExpiryAndVisibility(t *testing.T) {
 	}
 
 	// A translated name may arrive in the provider cache without a database commit.
-	original := get(now, "es", "")
+	// Other languages keep the early 304 and show it at the next minute.
+	early := now.Add(-90 * time.Second)
+	original := get(early, "es", "")
 	if original.Code != 200 || !strings.Contains(original.Body.String(), "Tonight") {
 		t.Fatalf("initial translation fallback: %d %s", original.Code, original.Body)
+	}
+	if again := get(early, "es", original.Header().Get("ETag")); again.Code != 304 {
+		t.Fatalf("unchanged translated Home: %d", again.Code)
 	}
 	h.Metadata = spanishText{metadata.Lab()}
 	translated := get(now, "es", original.Header().Get("ETag"))
