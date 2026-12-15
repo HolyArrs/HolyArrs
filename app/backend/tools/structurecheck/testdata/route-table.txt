@@ -244,6 +244,7 @@ GET /api/v1/needs-decision auth=manage_library scope=read assurance=false part=m
 GET /api/v1/never-add auth=manage_library scope=read assurance=false part=media
 GET /api/v1/openapi.json auth=signed_in scope=read assurance=false part=core
 GET /api/v1/outside-lists auth=settings scope=read assurance=false part=media
+GET /api/v1/outside-lists/plugin-lists auth=settings scope=read assurance=false part=media
 GET /api/v1/own-traits auth=manage_library scope=read assurance=false part=media
 GET /api/v1/parts auth=signed_in scope=read assurance=false part=core
 GET /api/v1/people/popular auth=signed_in scope=read assurance=false part=movies
@@ -258,6 +259,7 @@ GET /api/v1/plugin-hooks/downloader auth=owner scope=admin assurance=false part=
 GET /api/v1/plugin-hooks/events auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/import-check auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/links auth=owner scope=admin assurance=false part=core
+GET /api/v1/plugin-hooks/lists auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/mediaserver auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/metadata auth=owner scope=admin assurance=false part=core
 GET /api/v1/plugin-hooks/pages auth=owner scope=admin assurance=false part=core
@@ -645,6 +647,7 @@ POST /api/v1/plugin-hooks/botcheck auth=owner scope=admin assurance=false part=c
 POST /api/v1/plugin-hooks/downloader auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/import-check auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/link auth=owner scope=admin assurance=false part=core
+POST /api/v1/plugin-hooks/lists auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/mediaserver auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/metadata auth=owner scope=admin assurance=false part=core
 POST /api/v1/plugin-hooks/notify auth=owner scope=admin assurance=false part=core

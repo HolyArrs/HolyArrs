@@ -34,7 +34,7 @@ const SeasonsFirst = "first"
 var (
 	ErrName        = errors.New("a list needs a name of at most 80 characters")
 	ErrNameTaken   = errors.New("another Outside list has that name")
-	ErrKind        = errors.New("kind must be tmdb_list, trakt_list or mdblist_list")
+	ErrKind        = errors.New("kind must be tmdb_list, trakt_list, mdblist_list, simkl_list or plugin_list")
 	ErrRef         = errors.New("for TMDB give the list number or its link; for Trakt give user/list, user/watchlist, a chart (trending, popular, anticipated, boxoffice, watched-weekly) or the link; for MDBList give user/list or the link")
 	ErrEvery       = errors.New("sync_every_hours must be between 6 and 168")
 	ErrTitleKind   = errors.New("title_kind must be movie or show")
@@ -102,6 +102,10 @@ func NormalListRef(kind, ref string) (string, error) {
 	case ListSimkl:
 		if s := strings.ToLower(ref); simklStatus(s) {
 			return s, nil
+		}
+	case ListPlugin:
+		if _, _, ok := splitPluginRef(ref); ok {
+			return ref, nil
 		}
 	case ListMDBList:
 		if m := mdblistURL.FindStringSubmatch(ref); m != nil {

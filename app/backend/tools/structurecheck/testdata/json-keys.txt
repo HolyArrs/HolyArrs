@@ -2520,6 +2520,7 @@ types
 u
 ui
 unavailable
+unchanged
 undo
 undo_files
 undo_job_id

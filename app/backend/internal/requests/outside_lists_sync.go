@@ -66,6 +66,8 @@ type OutsideLists struct {
 	// Asks makes the Requests of lists set to request instead of add.
 	// It gives nil while the server is still starting.
 	Asks func() *Service
+	// Plugins reads plugin lists; nil while the plugin lists switch is off.
+	Plugins ListSource
 	// RequestsOn says the Requests part is on (nil: on).
 	RequestsOn func() bool
 }
@@ -142,13 +144,12 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 	case ListSimkl:
 		es, err = s.fetchSimkl(ctx, l)
 		if errors.Is(err, errSimklUnchanged) {
-			// Nothing changed on Simkl since the last read: keep its result
-			// rather than show an empty one.
-			now := database.FormatTime(s.now())
-			return res, s.Store.Write(ctx, func(tx *sql.Tx) error {
-				_, err := tx.Exec(unchangedSQL, now, now, l.ID)
-				return err
-			})
+			return res, s.keepUnchanged(ctx, l.ID)
+		}
+	case ListPlugin:
+		var unchanged bool
+		if es, unchanged, err = s.fetchPlugin(ctx, l.Ref, l.TitleKind); err == nil && unchanged {
+			return res, s.keepUnchanged(ctx, l.ID)
 		}
 	default:
 		err = ErrKind
@@ -192,6 +193,16 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 	}
 	s.record(ctx, l, res, firstFail, by)
 	return res, nil
+}
+
+// keepUnchanged marks a list read when its service said nothing changed
+// since the last read, keeping the last result rather than an empty one.
+func (s *OutsideLists) keepUnchanged(ctx context.Context, id int64) error {
+	now := database.FormatTime(s.now())
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(unchangedSQL, now, now, id)
+		return err
+	})
 }
 
 // now returns the current time in UTC, from the test clock when one is set.

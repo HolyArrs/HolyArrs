@@ -27863,6 +27863,63 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/outside-lists/plugin-lists": {
+      "get": {
+        "description": "The lists running plugins offer, each with the ref to save on an Outside list of kind plugin_list. 404 while lists from plugins are not turned on.",
+        "operationId": "listPluginLists",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "lists": {
+                      "items": {
+                        "properties": {
+                          "name": {
+                            "type": "string"
+                          },
+                          "plugin": {
+                            "type": "string"
+                          },
+                          "plugin_name": {
+                            "type": "string"
+                          },
+                          "ref": {
+                            "type": "string"
+                          },
+                          "title_kind": {
+                            "enum": [
+                              "movie",
+                              "show"
+                            ],
+                            "type": "string"
+                          }
+                        },
+                        "type": "object"
+                      },
+                      "type": "array"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Lists."
+          },
+          "404": {
+            "description": "Lists from plugins are not turned on."
+          }
+        },
+        "summary": "Lists plugins offer",
+        "tags": [
+          "Outside lists"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/outside-lists/{id}": {
       "delete": {
         "description": "Movies it added stay.",
@@ -29292,6 +29349,30 @@
           }
         },
         "summary": "Remove a plugin's link to a person",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
+    "/api/v1/plugin-hooks/lists": {
+      "get": {
+        "responses": {
+          "200": {
+            "description": "A job, or 204 when none came"
+          }
+        },
+        "summary": "Next Outside list job for a plugin",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Answer taken"
+          }
+        },
+        "summary": "Answer an Outside list job",
         "x-holyarrs-part": "core",
         "x-holyarrs-permission": "owner",
         "x-holyarrs-scope": "admin"

@@ -329,6 +329,29 @@ HolyArrs waits up to 30 seconds for each answer. A plugin that has not asked for
 
 A watch history pass that comes back empty, or with under half the rows the last pass kept, is not saved: the old rows stay and the card says how many came back. So send the whole history in every pass, never only what changed.
 
+## Outside list hook
+
+A plugin can read Outside lists for HolyArrs, for example the lists of a site HolyArrs doesn't read itself. The plugin only fetches the entries. Everything after stays in HolyArrs: the Never-add list, Requests and who they are made as, 4K, the Library folder, Pick rules and the list's result line.
+
+This hook is held back. It works only on a server started with `plugin_lists` in `HOLYARRS_FLAGS`; see [Setup](setup.md#turn-on-a-held-back-feature).
+
+The plugin asks for the `requests.list-source` action. The owner then adds an Outside list of kind **From a plugin** (`"kind": "plugin_list"`) and picks one of the lists the plugin offers. The list is saved with the ref `plugin://<id>/<list>`, the last part being the plugin's own name for it.
+
+The plugin polls for work with its token and answers each job:
+
+- `GET /api/v1/plugin-hooks/lists` waits up to 25 seconds and answers `200` with a job, or `204` when none came. Ask again.
+- `POST /api/v1/plugin-hooks/lists` with `{"job": "<id>", "data": <answer>}`, or `{"job": "<id>", "error": "<why>"}`.
+
+| Op | Payload | Answer |
+| --- | --- | --- |
+| `lists` | none | `[{"ref": "ana/top", "name": "Ana's top", "title_kind": "movie"}]` |
+| `entries` | `{"ref": "ana/top", "title_kind": "movie"}` | `{"entries": [{"tmdb": "329865", "imdb": "tt2543164", "name": "Arrival"}], "unchanged": false}` |
+
+- **lists**: what the Outside list form offers. `title_kind` is `movie` or `show`; others and empty refs are skipped. Refs are up to 200 characters, names are cut to 80. At most 200 lists. HolyArrs waits 5 seconds and leaves out a plugin that doesn't answer.
+- **entries**: the list's movies or shows. Each entry has a `tmdb`, `imdb` or `tvdb` id; an id of another shape is dropped and an entry left with no id counts as skipped. At most 5000 entries; a longer answer is refused whole, so a read never adds half a list. Answer `{"unchanged": true}` when nothing changed since your last answer: the list keeps its last result. HolyArrs waits up to 30 seconds.
+
+A plugin that has not asked for work in 90 seconds counts as not running. Its lists then say **plugin not running** and keep what they added.
+
 ## Plugin pages
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.
