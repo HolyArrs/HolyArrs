@@ -38,6 +38,9 @@ func scopeWarning(scope string) string {
 		return "gpu"
 	case scope == "sources.metadata":
 		return "ratings"
+	case scope == "files.process":
+		// It writes a new copy of each new video, which then replaces the original.
+		return "process"
 	case scope == "sources.subtitles":
 		// A subtitle site plugin's files are saved beside the videos.
 		return "subtitles"

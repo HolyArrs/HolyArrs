@@ -31,7 +31,24 @@ type LibraryFolder struct {
 	// StandIn: not a real folder; a hands-off title with no Library folder
 	// of its kind points here (see StandInFolder).
 	StandIn bool `db:"stand_in"`
+	// Process is what a plugin changes in each new file after import
+	// (held back); empty changes nothing.
+	Process ProcessRecipe `db:"process_recipe,json"`
 }
+
+// ProcessRecipe is what a plugin changes in a new file after import. HolyArrs
+// works out the exact tracks from it, so every plugin follows the same rules.
+type ProcessRecipe struct {
+	// DefaultAudio marks the first audio track in this language (two
+	// letters) as the one players start with.
+	DefaultAudio string `json:"default_audio,omitempty"`
+	// KeepAudio drops the audio tracks outside the folder's languages for
+	// new titles. The last audio track is never dropped.
+	KeepAudio bool `json:"keep_audio,omitempty"`
+}
+
+// Empty says whether the recipe changes nothing.
+func (r ProcessRecipe) Empty() bool { return r.DefaultAudio == "" && !r.KeepAudio }
 
 // Title is one movie, show or artist in the Library.
 type Title struct {

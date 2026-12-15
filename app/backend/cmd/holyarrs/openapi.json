@@ -29385,6 +29385,31 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugin-hooks/process": {
+      "get": {
+        "description": "Held back (process_files). Needs the files.process scope: the plugin writes a changed copy of a new video, which HolyArrs checks and swaps in.",
+        "responses": {
+          "200": {
+            "description": "A job (change one new file), or 204 when none came"
+          }
+        },
+        "summary": "Next file change job for a plugin",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      },
+      "post": {
+        "responses": {
+          "200": {
+            "description": "Answer taken"
+          }
+        },
+        "summary": "Answer a file change job",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugin-hooks/release-policy": {
       "get": {
         "description": "Needs the sources.release-policy scope: the plugin is sent release names and can affect automatic selection (prefer, reject, hold or upgrade).",

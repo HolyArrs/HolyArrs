@@ -18,7 +18,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { FileCheck, SavedTrailersCard, StorageGroups } from '#lib/mediafiles/index.ts';
+	import { FileCheck, FolderProcess, SavedTrailersCard, StorageGroups } from '#lib/mediafiles/index.ts';
 	import { folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -540,6 +540,12 @@
 						<input id="na-{f.id}" class="input mono" dir="ltr" value={(f.new_title_audio ?? []).join(', ')} placeholder="it" disabled={!canEdit} autocomplete="off" spellcheck="false" aria-describedby="na-{f.id}-hint" data-testid="na-{f.id}" onchange={(e) => void saveAudio(f, e.currentTarget)} />
 						<p class="hint" id="na-{f.id}-hint">{t('settings.libraryFolders.newAudioHint')}</p>
 					</div>
+				</div>
+			{/if}
+			{#if f.kind !== 'music' && !f.look_only && !session.held('process_files') && (canEdit || f.process_recipe?.default_audio || f.process_recipe?.keep_audio)}
+				<div class="nt na" data-testid="folder-process">
+					<label class="ql" for="pd-{f.id}">{t('settings.libraryFolders.processDefault')}</label>
+					<div class="nv"><FolderProcess folder={f} {canEdit} onsaved={took} /></div>
 				</div>
 			{/if}
 			{#if canEdit || f.look_only}
