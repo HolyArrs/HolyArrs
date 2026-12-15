@@ -157,6 +157,8 @@ Keys and proxy passwords are stored encrypted and shown hidden. Moving a Source 
 
 <details class="ha-more"><summary>Health page and what is kept</summary>
 
+An Indexer can be **Working** and still be close to a limit. **Settings > Downloads > Indexers** and each **Health** page list the reasons for the warning across all Indexers. Check which Indexer the message names. If none watch the newest list or search automatically, turn on **Newest list** or **Automatic searches** for at least one Indexer.
+
 **Health** on a Source shows its state and last answer, average response time, calls, failures and picked Releases per day over 7, 14, 30 or 90 days, and recent calls.
 
 Calls that found something, failed or recovered are kept 90 days. Quiet checks that found nothing new are kept in memory only, so an idle server does not write to disk all the time. They are gone after a restart.

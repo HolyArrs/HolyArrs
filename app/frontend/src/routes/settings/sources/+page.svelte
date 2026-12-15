@@ -112,7 +112,10 @@
 		// A Source that pauses or answers again updates its row without a reload.
 		return live.on('source', (d) => {
 			const v = d as { id?: number; health?: SourceHealth };
-			if (v?.id && v.health) sources = sources.map((x) => (x.id === v.id ? { ...x, health: v.health! } : x));
+			if (!v?.id || !v.health) return;
+			const health = v.health;
+			if (health.state === 'working' && !results[v.id]?.ok) delete results[v.id];
+			sources = sources.map((x) => x.id === v.id ? { ...x, health, state: health.state === 'working' ? 'enabled' : x.state } : x);
 		});
 	});
 
@@ -207,6 +210,7 @@
 		try {
 			await api.post(`/sources/${s.id}/${paused ? 'pause' : 'resume'}`);
 			await load();
+			void recheckSettingsStatus('source');
 		} catch (err) {
 			toasts.push(paused ? t('settings.sources.couldntPause') : t('settings.sources.couldntResume'), 'fail', { body: message(err) });
 		}
@@ -443,7 +447,7 @@
 							{#if s.allow_local_network} · {t('settings.sources.mayReach')}{/if}
 							{#if s.tags?.length} · <span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
 						</div>
-				<p class="note" class:bad-text={s.health.state !== 'working' && s.health.state !== 'disabled'} class:sr-only={s.health.state === 'working' || s.health.state === 'disabled' || s.state === 'paused' || (results[s.id] && !results[s.id].ok)} data-testid="source-text">{serverWords(s.health.text)}{until(s.health)}</p>
+				<p class="note" class:bad-text={s.health.state !== 'working' && s.health.state !== 'disabled'} class:sr-only={s.health.state === 'working' || s.health.state === 'disabled' || (results[s.id]?.ok === false && results[s.id].text === s.health.text)} data-testid="source-text">{serverWords(s.health.text)}{until(s.health)}</p>
 				{#if s.health.block === 'bot_check' || results[s.id]?.text.includes("site's bot check")}<p class="note"><a href="#connect-bridge" data-testid="source-bridge-link">{t('settings.sources.bridge')}</a></p>{/if}
 				{#if results[s.id]}
 					{#if !results[s.id].ok}<p class="note bad-text" role="status" data-testid="source-test">{serverWords(results[s.id].text)}<ConnectHelp text={results[s.id].text} /></p>{/if}

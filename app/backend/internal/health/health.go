@@ -80,7 +80,8 @@ type UpdateState struct {
 
 // Engine runs the checks.
 type Engine struct {
-	Store *database.Store
+	Status StatusCache
+	Store  *database.Store
 	// Version is this program's version, for the update check.
 	Version string
 	// Backups reads the newest backup (nil skips the check).
@@ -530,6 +531,20 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 		return nil, err
 	}
 	var out []Result
+	for _, s := range ss {
+		h := sources.HealthOf(s)
+		r := Result{Key: "source:" + strconv.FormatInt(s.ID, 10), Kind: "source", Subject: s.Name, State: OK}
+		if h.State == sources.StateUnreachable || h.State == sources.StateAuthFailed {
+			r.State, r.Message = Warning, "Source "+s.Name+": "+h.Text
+		}
+		out = append(out, r)
+	}
+	return append(out, sourceCoverage(ss)...), nil
+}
+
+// A recovery can restore the only feed or automatic search before the next full check.
+func sourceCoverage(ss []domain.Source) []Result {
+	var out []Result
 	anyOn, hasAuto, hasFeed := false, false, false
 	for _, s := range ss {
 		if s.State == "enabled" {
@@ -537,12 +552,6 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 			hasAuto = hasAuto || s.UseFor.AutoSearch
 			hasFeed = hasFeed || s.UseFor.Feed
 		}
-		h := sources.HealthOf(s)
-		r := Result{Key: "source:" + strconv.FormatInt(s.ID, 10), Kind: "source", Subject: s.Name, State: OK}
-		if h.State == sources.StateUnreachable || h.State == sources.StateAuthFailed {
-			r.State, r.Message = Warning, "Source "+s.Name+": "+h.Text
-		}
-		out = append(out, r)
 	}
 	// Like the old apps: with Sources on, say when none watch their newest
 	// list or none search on their own, since that half then never runs.
@@ -554,7 +563,7 @@ func (e *Engine) sources(ctx context.Context) ([]Result, error) {
 		out = append(out, Result{Key: "sources:auto", Kind: "source", Subject: "Sources", State: Warning,
 			Message: "No turned-on Source is used for automatic search, so missing items are never searched for on their own"})
 	}
-	return out, nil
+	return out
 }
 
 // downloaders warns about every Downloader that does not answer or turned

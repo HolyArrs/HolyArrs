@@ -1,3 +1,4 @@
+import { createServer } from 'node:http';
 import { expect, test, type Page } from '@playwright/test';
 import { owner, signIn } from '../helpers/helpers.ts';
 import { indexerKey, indexerPort } from '../fakes/index.mjs';
@@ -181,4 +182,88 @@ test('a Source whose chosen Downloader is gone says so and goes back to any', as
 	await expect(row).toBeVisible();
 	const saved = ((await (await call('GET', '/sources')).json()) as { sources: { id: number; downloader_id: number }[] }).sources.find((x) => x.id === src.id);
 	expect(saved?.downloader_id).toBe(0);
+});
+
+test('Try now clears a recovered Indexer from Settings, its row and its Health page', async () => {
+	let up = false;
+	const feed = createServer((_, res) => {
+		res.writeHead(up ? 200 : 401, { 'Content-Type': 'application/xml' });
+		res.end(up ? '<rss version="2.0"><channel><title>Lab</title></channel></rss>' : 'refused');
+	});
+	await new Promise<void>((resolve) => feed.listen(0, '127.0.0.1', resolve));
+	const addr = feed.address();
+	if (!addr || typeof addr === 'string') throw new Error('Missing feed port');
+	const { csrf } = await (await page.request.get('/api/v1/auth/me')).json();
+	const headers = { 'X-CSRF-Token': csrf };
+	await page.goto('/settings/sources');
+	await addSource('Retry feed', 'rss', `http://127.0.0.1:${addr.port}/rss`);
+	const row = page.getByTestId('source').filter({ hasText: 'Retry feed' });
+	const link = row.getByRole('link', { name: 'Retry feed' });
+	await expect(row.getByTestId('source-test')).toBeVisible();
+	const path = (await link.getAttribute('href'))!.replace('/settings/', '/api/v1/');
+	try {
+		// Put the failing feed on backoff and save the failed check.
+		expect((await (await page.request.post(path + '/try', { headers })).json()).ok).toBe(false);
+		expect((await page.request.post('/api/v1/health/checks/run?only=source', { headers })).ok()).toBe(true);
+		await page.reload();
+		const nav = page.getByTestId('settings-nav').getByRole('link', { name: /Indexers/ });
+		await expect(nav).toContainText('needs attention');
+		await expect(page.getByTestId('source-warnings')).toContainText('The Source Retry feed is not answering');
+		await expect(row.getByTestId('source-state')).not.toHaveText('Working');
+		const reason = 'Key or password refused';
+		await expect(row.getByTestId('source-text')).toContainText(reason);
+		await expect(row.getByTestId('source-text')).not.toHaveClass(/sr-only/);
+		await link.click();
+		await expect(page.getByTestId('health-state')).toBeVisible();
+		await expect(page.getByTestId('source-warnings')).toContainText('The Source Retry feed is not answering');
+		await expect(page.getByTestId('source-text')).toContainText(reason);
+		await expect(page.getByTestId('source-text')).toBeVisible();
+
+		// A repeated failure keeps the last test result until a live recovery.
+		const tried = page.getByTestId('source-tried');
+		const failedCheck = page.waitForResponse((r) => r.url().endsWith('/health/checks/run?only=source'));
+		await page.getByTestId('source-try').click();
+		await expect(tried).toContainText('Not connected');
+		expect((await failedCheck).ok()).toBe(true);
+		const refresh = page.waitForResponse((r) => r.url().includes(path + '/stats?'));
+		expect((await (await page.request.post(path + '/try', { headers })).json()).ok).toBe(false);
+		await refresh;
+		await expect(tried).toContainText('Not connected');
+		up = true;
+		expect((await (await page.request.post(path + '/try', { headers })).json()).ok).toBe(true);
+		await expect(page.getByTestId('health-state')).toHaveText('Working');
+		await expect(tried).toHaveCount(0);
+
+		up = false;
+		expect((await (await page.request.post(path + '/try', { headers })).json()).ok).toBe(false);
+		await expect(page.getByTestId('source-try')).toBeVisible();
+		up = true;
+		const recheck = page.waitForResponse((r) => r.url().endsWith('/health/checks/run?only=source'));
+		await page.getByTestId('source-try').click();
+		expect((await recheck).ok()).toBe(true);
+		await expect(page.getByTestId('health-state')).toHaveText('Working');
+		await expect(page.getByTestId('page-status')).toHaveText('All set');
+		await expect(tried).toContainText('Connected');
+		await expect(page.getByTestId('source-warnings')).toHaveCount(0);
+		await expect(nav).not.toContainText('needs attention');
+		await nav.click();
+		await expect(row.getByTestId('source-state')).toHaveText('Working');
+		await expect(page.getByTestId('page-status')).toHaveText('All set');
+
+		// The RSS feed still works when the only automatic search is turned off.
+		const other = page.getByTestId('source').filter({ hasText: 'Lab Torznab' });
+		await other.hover();
+		await other.getByRole('button', { name: 'Pause' }).click();
+		await expect(page.getByTestId('source-warnings')).toContainText('automatic search');
+		await link.click();
+		await expect(page.getByTestId('health-state')).toHaveText('Working');
+		await expect(page.getByTestId('source-warnings')).toContainText('automatic search');
+		await nav.click();
+		await other.hover();
+		await other.getByRole('button', { name: 'Resume' }).click();
+		await expect(page.getByTestId('page-status')).toHaveText('All set');
+	} finally {
+		feed.close();
+		await page.request.delete(path, { headers });
+	}
 });
