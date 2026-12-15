@@ -23,7 +23,7 @@ import (
 // The card list can also come from the indexers site, signed, so a fixed or
 // new card reaches installs without a new release. The built-in list stays
 // the floor: a downloaded list is used only when it is newer than it, and a
-// site the list has no usable card for keeps its built-in one.
+// site the list names but cannot use here keeps its built-in one.
 
 const (
 	// DefaultListURL serves the signed card list.
@@ -133,15 +133,32 @@ func (u *Updater) apply(raw []byte) error {
 	if len(got) == 0 {
 		return errors.New("the list has no cards this version can use")
 	}
-	// A site whose card is missing or unusable here keeps its built-in card.
-	for id, c := range Builtin() {
-		if got[id] == nil {
-			got[id] = c
+	// A site the list names but whose card is unusable here keeps its
+	// built-in card; a site the list leaves out is turned off.
+	builtin := Builtin()
+	for _, id := range listedIDs(payload) {
+		if got[id] == nil && builtin[id] != nil {
+			got[id] = builtin[id]
 		}
 	}
 	current.Store(&got)
 	currentCounter.Store(counterOf(payload))
 	return nil
+}
+
+// listedIDs is every site id the list names, usable here or not.
+func listedIDs(list []byte) []string {
+	var x struct {
+		Cards []struct {
+			ID string `json:"id"`
+		} `json:"cards"`
+	}
+	_ = json.Unmarshal(list, &x)
+	ids := make([]string, 0, len(x.Cards))
+	for _, c := range x.Cards {
+		ids = append(ids, c.ID)
+	}
+	return ids
 }
 
 var currentCounter atomic.Uint64

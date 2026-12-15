@@ -87,8 +87,8 @@ func TestUpdaterSwapsSavesAndRefuses(t *testing.T) {
 	}
 }
 
-// A card this version cannot use, or one missing from the downloaded list,
-// must not take its site away: the built-in card stays.
+// A card the list names but this version cannot use must not take its site
+// away: the built-in card stays.
 func TestBuiltinCardStaysWhenTheListHasNoUsableOne(t *testing.T) {
 	pub, priv, _ := ed25519.GenerateKey(rand.Reader)
 	u := &Updater{Keys: []ed25519.PublicKey{pub}}
@@ -96,7 +96,6 @@ func TestBuiltinCardStaysWhenTheListHasNoUsableOne(t *testing.T) {
 	for name, change := range map[string]func(all []any) []any{
 		"newer format": func(all []any) []any { all[0].(map[string]any)["format"] = Version + 1; return all },
 		"broken card":  func(all []any) []any { all[0].(map[string]any)["addresses"] = []string{}; return all },
-		"missing":      func(all []any) []any { return all[1:] },
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Cleanup(func() { current.Store(nil); currentCounter.Store(0) })
@@ -119,6 +118,26 @@ func TestBuiltinCardStaysWhenTheListHasNoUsableOne(t *testing.T) {
 				t.Fatalf("the list's good cards must still be used, got %+v", got)
 			}
 		})
+	}
+}
+
+// A site the signed list leaves out is turned off: no built-in card comes back.
+func TestSiteLeftOutOfTheListIsTurnedOff(t *testing.T) {
+	t.Cleanup(func() { current.Store(nil); currentCounter.Store(0) })
+	pub, priv, _ := ed25519.GenerateKey(rand.Reader)
+	u := &Updater{Keys: []ed25519.PublicKey{pub}}
+	id := firstID(t)
+	var x map[string]any
+	if err := json.Unmarshal(list(t, inUse()+1, "Downloaded"), &x); err != nil {
+		t.Fatal(err)
+	}
+	x["cards"] = x["cards"].([]any)[1:]
+	payload, _ := json.Marshal(x)
+	if err := u.apply(sign(t, priv, payload)); err != nil {
+		t.Fatal(err)
+	}
+	if got := Current()[id]; got != nil {
+		t.Fatalf("%s: left out of the list, want no card, got %+v", id, got)
 	}
 }
 
