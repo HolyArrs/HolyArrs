@@ -61,11 +61,12 @@ func HDRLabel(kinds string) string {
 // File's MediaInfo): a hash-named file says nothing in its name, and a mono
 // release rarely writes 1.0, while the inspection still knows. A label the
 // release name gave stays, as it is the finer of the two (DTS-HD MA against
-// the inspection's DTS).
+// the inspection's DTS), unless the inspection read a different codec: a
+// release named DD whose audio is really EAC3 is named EAC3.
 func (f *NameFacts) AddMedia(info map[string]any) {
-	if f.Audio == "" {
-		if ac, ok := info["audio_codec"].(string); ok && ac != "" {
-			f.Audio = AudioLabel(ac)
+	if ac, ok := info["audio_codec"].(string); ok && ac != "" {
+		if l := AudioLabel(ac); f.Audio == "" || !sameAudio(f.Audio, l) {
+			f.Audio = l
 		}
 	}
 	if f.Channels == "" {
@@ -78,6 +79,12 @@ func (f *NameFacts) AddMedia(info map[string]any) {
 			f.HDR = HDRLabel(h)
 		}
 	}
+}
+
+// sameAudio says a release name's audio label and the inspection's name the
+// same codec, the release's possibly more finely.
+func sameAudio(release, inspected string) bool {
+	return release == inspected || release == "DTS-HD" && inspected == "DTS"
 }
 
 // NeedsMedia says a pattern uses a word the inspection can fill and the

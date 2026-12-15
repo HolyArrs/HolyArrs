@@ -425,6 +425,12 @@ func TestFileFactsAudioAndHDR(t *testing.T) {
 	if fa = fileFacts(mediafiles.Title{Name: "Old Film", Year: &year}, f); fa.Audio != "FLAC" || fa.Channels != "1.0" {
 		t.Fatalf("mono: audio %q channels %q", fa.Audio, fa.Channels)
 	}
+	dd := "Tracker.2024.S04E01.Safe.Harbor.1080p.DSNP.WEB-DL.DD.5.1.H.264-playWEB"
+	f = mediafiles.File{ReleaseName: &dd, RelativePath: "Tracker (2024)/Season 04/x.mkv",
+		MediaInfo: map[string]any{"audio_codec": "eac3", "audio_channels": "5.1"}}
+	if fa = fileFacts(mediafiles.Title{Name: "Tracker", Year: &year}, f); fa.Audio != "EAC3" {
+		t.Fatalf("mislabelled release: audio %q", fa.Audio)
+	}
 }
 
 func TestFileFactsStoredGroup(t *testing.T) {
