@@ -194,7 +194,6 @@ var RoutePerms = map[string]webserver.Perm{
 	"GET /api/v1/users/{id}/avatar":              webserver.NeedSignedIn,
 
 	// Looking at the Library and searching for titles.
-	"GET /api/v1/library/grid":                             webserver.NeedSignedIn,
 	"GET /api/v1/titles":                                   webserver.NeedSignedIn,
 	"GET /api/v1/titles/owned":                             webserver.NeedSignedIn,
 	"GET /api/v1/library/search":                           webserver.NeedSignedIn,
