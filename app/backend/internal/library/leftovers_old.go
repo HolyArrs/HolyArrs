@@ -114,7 +114,7 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 	for _, e := range eps {
 		byID[e.ID] = e
 	}
-	named := byName(eps)
+	named := indexEpisodes(eps)
 	found := map[int64][]int64{}
 	claims := map[int64]int{} // how many files the old list puts on each episode
 	for _, f := range files {
@@ -224,7 +224,7 @@ func daysApart(a, b string) int {
 
 // sameEpisodes is the episode here for each old one, or nil when any has
 // none for certain.
-func sameEpisodes(old []OldEpisode, eps map[string][]mediafiles.Item, names map[string]int) []int64 {
+func sameEpisodes(old []OldEpisode, eps episodeIndex, names map[string]int) []int64 {
 	var ids []int64
 	for _, o := range old {
 		id := sameEpisode(o, eps, names)
@@ -236,13 +236,22 @@ func sameEpisodes(old []OldEpisode, eps map[string][]mediafiles.Item, names map[
 	return ids
 }
 
-// byName is the episodes under each plain name.
-func byName(eps []mediafiles.Item) map[string][]mediafiles.Item {
-	out := make(map[string][]mediafiles.Item, len(eps))
+// episodeIndex is the episodes here under each plain name and under each
+// season and number.
+type episodeIndex struct {
+	name   map[string][]mediafiles.Item
+	number map[[2]int]mediafiles.Item
+}
+
+func indexEpisodes(eps []mediafiles.Item) episodeIndex {
+	out := episodeIndex{name: make(map[string][]mediafiles.Item, len(eps)), number: make(map[[2]int]mediafiles.Item, len(eps))}
 	for _, e := range eps {
 		if e.Name != nil {
 			n := plainName(*e.Name)
-			out[n] = append(out[n], e)
+			out.name[n] = append(out.name[n], e)
+		}
+		if e.Numbers.Season != nil && e.Numbers.Episode != nil {
+			out.number[[2]int{*e.Numbers.Season, *e.Numbers.Episode}] = e
 		}
 	}
 	return out
@@ -254,13 +263,16 @@ var reCountingName = regexp.MustCompile(`^(episode|part|chapter|day|show|week)?\
 // sameEpisode is the one episode here with o's name (case, spaces and
 // punctuation set aside) that aired the same day. Sources can date one
 // episode a day apart: then a name that is more than a count, and only one
-// episode's both here and in the old list, still tells it. 0 means unknown.
-func sameEpisode(o OldEpisode, eps map[string][]mediafiles.Item, names map[string]int) int64 {
+// episode's both here and in the old list, still tells it. When no episode
+// here has the name at all and the source here only counts its episodes
+// ("Episode 18"), the episode with the old one's own season and number is it
+// if it aired within a day of the old one. 0 means unknown.
+func sameEpisode(o OldEpisode, eps episodeIndex, names map[string]int) int64 {
 	name := plainName(o.Title)
 	if o.AirDate == "" || name == "" {
 		return 0
 	}
-	named := eps[name]
+	named := eps.name[name]
 	var day []mediafiles.Item
 	for _, e := range named {
 		if airDay(e) == o.AirDate {
@@ -272,6 +284,11 @@ func sameEpisode(o OldEpisode, eps map[string][]mediafiles.Item, names map[strin
 		return day[0].ID
 	case len(day) == 0 && len(named) == 1 && names[name] == 1 && !reCountingName.MatchString(name) && daysApart(airDay(named[0]), o.AirDate) <= 1:
 		return named[0].ID
+	case len(named) == 0 && o.Season > 0 && o.Number > 0:
+		e, ok := eps.number[[2]int{o.Season, o.Number}]
+		if ok && e.Name != nil && reCountingName.MatchString(plainName(*e.Name)) && daysApart(airDay(e), o.AirDate) <= 1 {
+			return e.ID
+		}
 	}
 	return 0
 }

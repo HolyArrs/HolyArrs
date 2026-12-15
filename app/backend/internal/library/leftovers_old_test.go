@@ -14,6 +14,12 @@ func hereEp(id int64, day, name string) mediafiles.Item {
 	return mediafiles.Item{ID: id, AirDay: &day, Name: &name}
 }
 
+func numbered(id int64, season, number int, day, name string) mediafiles.Item {
+	e := hereEp(id, day, name)
+	e.Numbers = mediafiles.Numbers{Season: &season, Episode: &number}
+	return e
+}
+
 // An old episode is one here only when its air day and name leave no doubt.
 func TestSameEpisode(t *testing.T) {
 	eps := []mediafiles.Item{
@@ -24,6 +30,9 @@ func TestSameEpisode(t *testing.T) {
 		hereEp(5, "2022-01-01", "Reunion"),
 		hereEp(6, "2023-05-05", "Twice"),
 		hereEp(7, "2023-05-05", "Twice"),
+		numbered(8, 7, 18, "2015-03-06", "Episode 18"),
+		numbered(9, 7, 19, "2015-03-13", "Episode 19"),
+		numbered(10, 7, 20, "2015-03-20", "Real Name"),
 	}
 	cases := []struct {
 		name string
@@ -41,12 +50,18 @@ func TestSameEpisode(t *testing.T) {
 		{name: "name in two seasons, day picks", old: oldEp("2022-01-01", "Reunion"), want: 5},
 		{name: "name in two seasons, day off", old: oldEp("2022-01-02", "Reunion")},
 		{name: "two episodes fit", old: oldEp("2023-05-05", "Twice")},
+		{name: "counted name here, number and day agree", old: OldEpisode{Season: 7, Number: 18, AirDate: "2015-03-06", Title: "Sworkit, Clean Sleep"}, want: 8},
+		{name: "counted name here, a day apart", old: OldEpisode{Season: 7, Number: 19, AirDate: "2015-03-14", Title: "Another Name"}, want: 9},
+		{name: "counted name here, two days apart", old: OldEpisode{Season: 7, Number: 19, AirDate: "2015-03-15", Title: "Another Name"}},
+		{name: "counted name here, other number", old: OldEpisode{Season: 7, Number: 21, AirDate: "2015-03-06", Title: "Another Name"}},
+		{name: "real name here, name differs", old: OldEpisode{Season: 7, Number: 20, AirDate: "2015-03-20", Title: "Other Name"}},
+		{name: "no numbers in the old list", old: OldEpisode{AirDate: "2015-03-06", Title: "Another Name"}},
 		{name: "no day", old: oldEp("", "Pilot")},
 		{name: "no name", old: oldEp("2020-01-01", "")},
 	}
 	for _, c := range cases {
 		names := map[string]int{plainName(c.old.Title): max(c.seen, 1)}
-		if got := sameEpisode(c.old, byName(eps), names); got != c.want {
+		if got := sameEpisode(c.old, indexEpisodes(eps), names); got != c.want {
 			t.Errorf("%s: got %d, want %d", c.name, got, c.want)
 		}
 	}
