@@ -171,8 +171,12 @@ func TestSourceTableStates(t *testing.T) {
 	if SourceOn("charts", ModeOwn, all) || !SourceOn("charts", ModeServer, none) {
 		t.Fatal("charts come only from the server")
 	}
-	if SourceOn("tvdb", ModeServer, none) || !SourceOn("tvdb", ModeServer, all) || SourceOn("tvdb", ModeOff, all) {
-		t.Fatal("tvdb needs its key, in every mode but off")
+	if !SourceOn("tvdb", ModeServer, none) || !SourceOn("tvdb", ModeServer, all) || SourceOn("tvdb", ModeOff, all) ||
+		SourceOn("tvdb", ModeOwn, none) || !SourceOn("tvdb", ModeOwn, all) {
+		t.Fatal("tvdb: the server serves it without a key; own keys mode needs the key; off is off")
+	}
+	if strings.Contains(strings.Join(ModeHosts(ModeServer, none), " "), "thetvdb.com") {
+		t.Fatal("server mode without a key asks the server, not TheTVDB")
 	}
 	hosts := strings.Join(ModeHosts(ModeServer, none), " ")
 	if !strings.Contains(hosts, "api.holyarrs.com") || strings.Contains(hosts, "api.themoviedb.org") {

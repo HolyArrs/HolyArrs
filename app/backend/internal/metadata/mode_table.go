@@ -15,7 +15,8 @@ type SourceRow struct {
 	Server bool
 	// Own: asked directly in Your own keys mode; Key, when set, is the own
 	// key it needs. Everywhere: asked directly in every mode but off, once
-	// Key is set (TheTVDB, OMDb).
+	// Key is set (TheTVDB, OMDb); with Server too, HolyArrs server mode needs
+	// no key (TheTVDB).
 	Own        bool
 	Key        string
 	Everywhere bool
@@ -35,7 +36,7 @@ var ServerHosts = []string{"api.holyarrs.com"}
 var SourceTable = []SourceRow{
 	{ID: "tmdb", Name: "Movie and show details, search and Explore", Server: true, Own: true, Key: KeyTMDB, Hosts: []string{"api.themoviedb.org", "image.tmdb.org"}},
 	{ID: "tvmaze", Name: "TVmaze show details and air times", Server: true, Own: true, Hosts: []string{"api.tvmaze.com", "static.tvmaze.com"}},
-	{ID: "tvdb", Name: "TheTVDB show details", Everywhere: true, Key: KeyTVDB, Hosts: []string{"api4.thetvdb.com", "artworks.thetvdb.com"}},
+	{ID: "tvdb", Name: "TheTVDB show details", Server: true, Everywhere: true, Key: KeyTVDB, Hosts: []string{"api4.thetvdb.com", "artworks.thetvdb.com"}},
 	{ID: "music", Name: "Artists and albums", Server: true, Own: true, Hosts: []string{"musicbrainz.org", "api.deezer.com", "en.wikipedia.org"}},
 	{ID: "music_art", Name: "Artist pictures and album covers", Server: true, Own: true, Hosts: []string{"cdn-images.dzcdn.net", "coverartarchive.org", "archive.org", "ia<digits>.us.archive.org", "dn<digits>.ca.archive.org"}},
 	{ID: "trailers", Name: "Trailers", Server: true, Own: true, Key: KeyTMDB, Hosts: []string{"www.youtube.com"}},
@@ -66,6 +67,8 @@ func (r SourceRow) state(mode Mode, has func(string) bool, extras ...string) str
 		return "off"
 	case r.Everywhere && keyed:
 		return "on"
+	case r.Everywhere && r.Server && mode == ModeServer:
+		return "on" // no own key: the metadata server asks for it
 	case r.Everywhere:
 		return "needs_key"
 	case mode == ModeServer && r.Server:
@@ -110,7 +113,7 @@ func ModeHosts(mode Mode, has func(string) bool, extras ...string) []string {
 		}
 	}
 	for _, r := range SourceTable {
-		direct := r.Everywhere || mode == ModeOwn && r.Own || mode == ModeServer && r.ID == "trailers" || mode == ModeServer && r.ID == "tmdb"
+		direct := r.Everywhere && (r.Key == "" || has(r.Key)) || mode == ModeOwn && r.Own || mode == ModeServer && r.ID == "trailers" || mode == ModeServer && r.ID == "tmdb"
 		if r.state(mode, has) != "on" || !direct {
 			continue
 		}
