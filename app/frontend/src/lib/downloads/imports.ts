@@ -94,7 +94,9 @@ export function filesGone(im: ImportRecord | undefined): boolean {
 export function failReason(im: ImportRecord | undefined): string | null {
 	if (!im || im.State !== 'failed') return null;
 	const err = im.Result?.find((r) => r.error)?.error?.trim();
-	if (err) return err.length > 80 ? `${err.slice(0, 77)}…` : err;
+	// The server says it in English: show it in the picked language first, then shorten it.
+	const said = err ? serverWords(err) : '';
+	if (said) return said.length > 80 ? `${said.slice(0, 77)}…` : said;
 	return t('downloads.import.noFile');
 }
 

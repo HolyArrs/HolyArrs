@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t, appLocale, pluralKey } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, appLocale, pluralOr } from '#lib/core/i18n/i18n.svelte.ts';
 	import { createCalendarScroll, type CalendarAnswer } from '#lib/discover/index.ts';
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
@@ -437,7 +437,7 @@
 {#snippet searchMissingBtn(primary: boolean)}
 	<!-- Search every missing date of the week in view; shown only when there is one to search. -->
 	{#if canManage && missingInWeek.length}
-		{@const label = t(pluralKey('discover.calendar.searchMissing', missingInWeek.length), { n: missingInWeek.length.toLocaleString(appLocale()) })}
+		{@const label = pluralOr('discover.calendar.searchMissing', missingInWeek.length, 'discover.calendar.searchMissing', { n: missingInWeek.length.toLocaleString(appLocale()) })}
 		{#if primary}
 			<Button variant="secondary" size="sm" icon="search" busy={searchingMissing} onclick={searchMissing} data-testid="cal-search-missing">{label}</Button>
 		{:else}
