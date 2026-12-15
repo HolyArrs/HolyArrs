@@ -63,3 +63,30 @@ func LocalNames(r *http.Request, p metadata.Provider, q database.Lister, ids []i
 	}
 	return out
 }
+
+// ShowTMDBIDs is the shows' TMDB ids. Unlike TextRefs it keeps shows
+// the user renamed: their episode names are still TMDB's.
+func ShowTMDBIDs(ctx context.Context, q database.Lister, ids []int64) map[int64]string {
+	out := map[int64]string{}
+	if len(ids) == 0 {
+		return out
+	}
+	args := make([]any, len(ids))
+	for i, id := range ids {
+		args[i] = id
+	}
+	rows, err := q.QueryContext(ctx, `SELECT id, COALESCE(CAST(json_extract(source_ids, '$.tmdb') AS TEXT), '') FROM titles
+		WHERE kind = 'show' AND id IN (?`+strings.Repeat(", ?", len(ids)-1)+`)`, args...)
+	if err != nil {
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var tmdb string
+		if rows.Scan(&id, &tmdb) == nil && tmdb != "" {
+			out[id] = tmdb
+		}
+	}
+	return out
+}
