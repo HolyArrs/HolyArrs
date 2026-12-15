@@ -274,7 +274,9 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 		return "", errors.Join(ErrUncertain, err, getErr)
 	}
 	if strings.TrimSpace(string(b)) == "Fails." {
-		return "", errors.New("qbittorrent refused the torrent")
+		// qBittorrent (and debrid stand-ins) answer this for the torrent itself, so
+		// another try sends the same no: the Release is turned down instead.
+		return "", releaseRefused{"qbittorrent refused the torrent"}
 	}
 	if releasename.ValidInfoHash(hash) {
 		return hash, nil

@@ -33,13 +33,18 @@ func TestSendThatGetsNoAnswerWaitsForTheRest(t *testing.T) {
 	}
 }
 
-// A Downloader that answers and says no is not a wait.
+// A Downloader that answers and says no is not a wait: the Release is
+// turned down at once, so the next search takes another one.
 func TestRefusedSendIsNotAWait(t *testing.T) {
 	w, m := setup(t)
 	w.fake.addFails = true
-	err := m.HandleGrab(context.Background(), grabRun(w, 1))
-	var re *RestingError
-	if err == nil || errors.As(err, &re) {
-		t.Fatalf("error %v, want a plain refusal", err)
+	if err := m.HandleGrab(context.Background(), grabRun(w, 1)); err != nil {
+		t.Fatalf("error %v, want the refusal handled", err)
+	}
+	if r := w.release(t); r.State != "turned_down" {
+		t.Fatalf("release is %s, want turned_down", r.State)
+	}
+	if s := w.slot(t); s.State == "chosen" {
+		t.Fatal("slot still chosen")
 	}
 }
