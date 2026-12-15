@@ -87,6 +87,41 @@ func TestUpdaterSwapsSavesAndRefuses(t *testing.T) {
 	}
 }
 
+// A card this version cannot use, or one missing from the downloaded list,
+// must not take its site away: the built-in card stays.
+func TestBuiltinCardStaysWhenTheListHasNoUsableOne(t *testing.T) {
+	pub, priv, _ := ed25519.GenerateKey(rand.Reader)
+	u := &Updater{Keys: []ed25519.PublicKey{pub}}
+	id := firstID(t)
+	for name, change := range map[string]func(all []any) []any{
+		"newer format": func(all []any) []any { all[0].(map[string]any)["format"] = Version + 1; return all },
+		"broken card":  func(all []any) []any { all[0].(map[string]any)["addresses"] = []string{}; return all },
+		"missing":      func(all []any) []any { return all[1:] },
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Cleanup(func() { current.Store(nil); currentCounter.Store(0) })
+			var x map[string]any
+			if err := json.Unmarshal(list(t, inUse()+1, "Downloaded"), &x); err != nil {
+				t.Fatal(err)
+			}
+			all := x["cards"].([]any)
+			other := all[1].(map[string]any)
+			other["name"] = "Fixed"
+			x["cards"] = change(all)
+			payload, _ := json.Marshal(x)
+			if err := u.apply(sign(t, priv, payload)); err != nil {
+				t.Fatal(err)
+			}
+			if got := Current()[id]; got == nil || got != Builtin()[id] {
+				t.Fatalf("%s: want the built-in card, got %+v", id, got)
+			}
+			if got := Current()[other["id"].(string)]; got == nil || got.Name != "Fixed" {
+				t.Fatalf("the list's good cards must still be used, got %+v", got)
+			}
+		})
+	}
+}
+
 func TestUpdaterRefusesRedirectAndHTTP(t *testing.T) {
 	srv := httptest.NewTLSServer(http.RedirectHandler("https://example.org/x", http.StatusFound))
 	defer srv.Close()
