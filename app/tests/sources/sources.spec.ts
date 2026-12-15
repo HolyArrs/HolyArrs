@@ -51,6 +51,27 @@ test('a Source is added, tested, shows a wrong key in plain words, pauses and re
 	await expect(row.getByTestId('source-state')).toHaveText('Working');
 });
 
+test('the feed setting and its health warning use the same words from the language pack', async ({ page }) => {
+	await signIn(page, owner());
+	const words = {
+		'health.groups.sources': 'Indexer',
+		'server.migrate.sources': 'Quellen',
+		'settings.sources.newest': 'RSS-Überwachung',
+		'settings.sources.newestHint': 'HolyArrs prüft diesen Indexer regelmäßig auf neue Releases.',
+		'health.check.feed': 'Bei keinem aktiven Indexer ist die {setting} aktiviert. Neue Releases werden daher nur über Suchanfragen gefunden. Aktiviere sie bei mindestens einem Indexer.'
+	};
+	await page.route('**/api/v1/languages/de/pack', (route) => route.fulfill({ json: { keys: Object.keys(words), values: Object.values(words) } }));
+	await page.route('**/api/v1/my/profile', (route) => route.fulfill({ json: { language: 'de', display_name: '' } }));
+	await page.goto('/settings/sources');
+	await page.getByRole('button', { name: 'Add an Indexer' }).first().click();
+	await expect(page.getByRole('checkbox', { name: /RSS-Überwachung/ })).toHaveAccessibleName(/prüft diesen Indexer regelmäßig/);
+
+	const feed = { key: 'sources:feed', kind: 'source', subject: 'Sources', state: 'warning', message: 'No turned-on Source watches its newest list, so new releases are found only by searches', since: new Date().toISOString() };
+	await page.route('**/api/v1/health/checks', (route) => route.fulfill({ json: { checks: [feed], worst: 'warning' } }));
+	await page.goto('/settings/health');
+	await expect(page.getByTestId('health-check').locator('.grow')).toHaveText('Indexer: ' + words['health.check.feed'].replaceAll('{setting}', 'RSS-Überwachung'));
+});
+
 test('an rss feed is read and its passkey stays hidden', async () => {
 	await addSource('Lab feed', 'rss', `${base}/rss?passkey=hidden-lab-pk`);
 	const row = page.getByTestId('source').filter({ hasText: 'Lab feed' });

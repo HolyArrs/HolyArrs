@@ -8,6 +8,7 @@
 	"health.check.configDisk": "Config folder space",
 	"health.check.configFolder": "Config folder mapping",
 	"health.check.configSteps": "Make a backup first and download it. Then map /config to a folder in your container settings, start HolyArrs and restore the backup.",
+	"health.check.feed": "No enabled Indexer checks for new Releases, so only searches find them. Turn on {setting} for at least one enabled Indexer.",
 	"health.check.folder": "Folder",
 	"health.check.freeSpace": "Free space",
 	"health.check.update": "Update",

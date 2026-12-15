@@ -315,7 +315,7 @@
 				</Field>
 			{/if}
 			<SettingGroup label={t('settings.sources.useFor')}>
-				<label class="checkline"><input type="checkbox" bind:checked={form.feed} /><span><b>{t('settings.sources.newest')}</b></span></label>
+				<label class="checkline"><input type="checkbox" bind:checked={form.feed} /><span><b>{t('settings.sources.newest')}</b><br /><span class="hint">{t('settings.sources.newestHint')}</span></span></label>
 				{#if form.format !== 'rss'}
 					<label class="checkline"><input type="checkbox" bind:checked={form.auto_search} /><span><b>{t('settings.sources.auto')}</b></span></label>
 					<label class="checkline"><input type="checkbox" bind:checked={form.hand_search} /><span><b>{t('settings.sources.hand')}</b></span></label>

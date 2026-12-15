@@ -39,7 +39,7 @@ describe('sources', () => {
 	});
 
 	it('lists what a Source is used for', () => {
-		expect(uses(saved)).toBe('newest list · search by hand');
+		expect(uses(saved)).toBe('RSS monitoring · search by hand');
 		expect(uses({ use_for: { feed: false, auto_search: false, hand_search: false } })).toBe('not used');
 	});
 

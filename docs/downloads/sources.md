@@ -13,7 +13,7 @@ A Source is a feed HolyArrs asks for Releases. It reads 4 kinds itself:
 |---|---|---|
 | Torznab | Torrents (Jackett and Prowlarr give these) | Yes |
 | Newznab | Usenet | Yes |
-| RSS | Newest Releases only | No |
+| RSS | RSS monitoring only | No |
 | Built-in site | Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, IPTorrents, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive or Mikan, or any UNIT3D tracker, read directly | Yes |
 
 Thirteen torrent sites are built in, so you need no Jackett or Prowlarr for them. See [Built-in sites](built-in-sites.md). Pick **Built-in site** under **Kind of feed** when you add a Source.
@@ -138,9 +138,9 @@ More in [Troubleshooting](../../help/troubleshooting/).
 
 | Setting | What it does | Default | Change it when |
 |---|---|---|---|
-| Use it for | **Newest list** reads new Releases now and then. **Automatic searches** lets HolyArrs ask it on its own. **Choose a release** lets you ask it from a title page. RSS only does the newest list | | A Source is slow or noisy |
+| Use it for | **RSS monitoring** checks this Source regularly for new Releases. Turn it on for at least one enabled Source or only searches will find new Releases. **Automatic searches** lets HolyArrs ask it on its own. **Choose a release** lets you ask it from a title page. RSS feeds support only **RSS monitoring** | | A Source is slow or noisy |
 | Media | Which kinds of title it is asked about: movies, TV shows, music | | A site carries one kind only |
-| Only when the others find nothing | Movie, episode, season and album searches ask this Source only when your other Sources give no Release that passes the Pick rules, or none of them answers. Check releases, the newest list and a list you open in Choose a release still ask it. Sonarr, Radarr and Prowlarr have no such choice: priority there only breaks ties | off | The Source allows few searches a day |
+| Only when the others find nothing | Movie, episode, season and album searches ask this Source only when your other Sources give no Release that passes the Pick rules, or none of them answers. Check releases, **RSS monitoring** and a list you open in Choose a release still ask it. Sonarr, Radarr and Prowlarr have no such choice: priority there only breaks ties | off | The Source allows few searches a day |
 | Priority | 1 to 50. Lower is asked first and wins ties between equal Releases | 25 | You trust one Source more |
 | Fewest seeders | Torrents with fewer seeders are skipped. Uses the count the trackers report, not the site's, when they answer | 1 | You want healthier torrents |
 | Tags | Only titles with a matching tag use it. Empty means all titles. A title without tags uses only Sources without tags. A title gets its tags from its Library folder, from Tags when it is added, or from the Tags row on its Library tab | Empty | A Source is for some titles only |

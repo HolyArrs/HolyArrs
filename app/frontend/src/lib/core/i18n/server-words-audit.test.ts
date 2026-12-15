@@ -2,12 +2,41 @@ import { afterEach, describe, expect, it } from 'vitest';
 import en from './messages/en/server-lines.json';
 import { lang } from './i18n.svelte.ts';
 import { serverWords } from './server-words.ts';
+import { pinned } from '../../alerts/attention-alerts.ts';
 import { checkName } from '../../health/checks.ts';
 
 const start = { value: lang.value, words: lang.words };
 afterEach(() => {
 	lang.value = start.value;
 	lang.words = start.words;
+});
+
+describe('feed monitoring warnings', () => {
+	const message = 'No turned-on Source watches its newest list, so new releases are found only by searches';
+	const status = `Sources: ${message}`;
+
+	it('shows the same setting and advice for stored messages and Settings status in English', () => {
+		expect(serverWords(message)).toContain('Turn on RSS monitoring');
+		expect(serverWords(status)).toBe(`Indexers: ${serverWords(message)}`);
+	});
+
+	it('uses the Indexers label only for the feed warning, even when the bell splits it', () => {
+		lang.value = 'de';
+		lang.words = {
+			'health.groups.sources': 'Indexer',
+			'health.check.feed': 'Aktiviere die {setting}.',
+			'settings.sources.newest': 'RSS-Überwachung',
+			'server.migrate.sources': 'Quellen'
+		};
+		const body = 'Aktiviere die RSS-Überwachung.';
+		expect(serverWords(message)).toBe(body);
+		expect(serverWords(status)).toBe(`Indexer: ${body}`);
+		expect(serverWords('Sources')).toBe('Quellen');
+		const href = '/settings/sources';
+		const [feed, other] = pinned([status, 'Sources: Other warning'].map((text) => ({ text, href, group: 'copies', severity: 'warning' })), [{ href, label: 'Indexer' }]);
+		expect(feed).toMatchObject({ title: 'Indexer', body });
+		expect(other).toMatchObject({ title: 'Sources', body: 'Other warning' });
+	});
 });
 
 describe('the lines of the Spanish audit (#2053)', () => {

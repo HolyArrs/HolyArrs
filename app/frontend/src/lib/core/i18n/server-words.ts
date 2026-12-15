@@ -89,10 +89,27 @@ for (const [key, line] of Object.entries(en as Record<string, string>)) {
 const fixed = (r: RegExp) => r.source.replace(/\(\.\+\?\)/g, '').length;
 for (const list of [templates, listLines, itemLines]) list.sort((a, b) => fixed(b.re) - fixed(a.re));
 
+// This check covers all Indexers. Its server subject is not a site name.
+export function feedWarning() {
+	return { label: t('health.groups.sources'), message: t('health.check.feed', { setting: t('settings.sources.newest') }) };
+}
+
+// Settings status has no check key, and older History rows can carry just the message.
+const feedMessage = 'No turned-on Source watches its newest list, so new releases are found only by searches';
+const feedStatus = `Sources: ${feedMessage}`;
+
+export function isFeedWarning(text: string): boolean {
+	return text === feedMessage || text === feedStatus;
+}
+
 /** A server line in the app's language; unknown text (and null or undefined) comes back unchanged. */
 export function serverWords<T extends string | null | undefined>(text: T): T;
 export function serverWords(text: string | null | undefined): string | null | undefined {
 	if (!text) return text;
+	if (isFeedWarning(text)) {
+		const { label, message } = feedWarning();
+		return text === feedStatus ? `${label}: ${message}` : message;
+	}
 	if (lang.value === 'en') return text;
 	if (cache.lang !== lang.words) cache.lang = lang.words, cache.lines.clear();
 	let line = cache.lines.get(text);
