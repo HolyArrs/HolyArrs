@@ -1,12 +1,13 @@
 package downloads
 
 import (
+	"context"
 	"net/http"
 	"slices"
+	"strings"
 	"sync"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -33,18 +34,14 @@ func (a *Web) localEpisodes(r *http.Request, q database.Lister, slots map[int64]
 	if len(ids) == 0 {
 		return
 	}
-	refs, err := mediafiles.TextRefs(r.Context(), q, ids)
-	if err != nil {
-		return
-	}
 	names := map[int64]map[[2]int]string{}
 	var mu sync.Mutex
 	var wg sync.WaitGroup
-	for id, ref := range refs {
+	for id, tmdb := range showTMDBIDs(r.Context(), q, ids) {
 		wg.Add(1)
 		go func() {
 			defer wg.Done()
-			n := a.SeasonNames(r.Context(), a.Metadata, ref[1], lang, seasons[id])
+			n := a.SeasonNames(r.Context(), a.Metadata, tmdb, lang, seasons[id])
 			mu.Lock()
 			defer mu.Unlock()
 			names[id] = n
@@ -57,4 +54,28 @@ func (a *Web) localEpisodes(r *http.Request, q database.Lister, slots map[int64]
 			slots[slot] = si
 		}
 	}
+}
+
+// showTMDBIDs is the shows' TMDB ids. Unlike mediafiles.TextRefs it keeps shows
+// the user renamed: their episode names are still TMDB's.
+func showTMDBIDs(ctx context.Context, q database.Lister, ids []int64) map[int64]string {
+	args := make([]any, len(ids))
+	for i, id := range ids {
+		args[i] = id
+	}
+	out := map[int64]string{}
+	rows, err := q.QueryContext(ctx, `SELECT id, COALESCE(CAST(json_extract(source_ids, '$.tmdb') AS TEXT), '') FROM titles
+		WHERE kind = 'show' AND id IN (?`+strings.Repeat(", ?", len(ids)-1)+`)`, args...)
+	if err != nil {
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var tmdb string
+		if rows.Scan(&id, &tmdb) == nil && tmdb != "" {
+			out[id] = tmdb
+		}
+	}
+	return out
 }
