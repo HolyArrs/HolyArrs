@@ -3,7 +3,9 @@ package discover
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
+	"fmt"
 	"net/http"
 	"sort"
 	"strconv"
@@ -13,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -354,6 +357,12 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 	if err != nil {
 		webserver.Internal(w, "discover", err)
 		return
+	}
+	if !never && kind == "show" && head.TitleID != 0 {
+		if never, err = ownedShowNeverAdd(r.Context(), h.Store.Read(), head.TitleID); err != nil {
+			webserver.Internal(w, "discover", err)
+			return
+		}
 	}
 	similar, err := h.JoinItems(r.Context(), h.KidItems(r.Context(), max, e.Details.Similar, 0), me, len(e.Details.Similar))
 	if err != nil {
@@ -743,4 +752,26 @@ func (c *reviewCache) GetReviews(key string) (*metadata.ReviewPage, time.Time, b
 
 func (c *reviewCache) PutReviews(key string, p *metadata.ReviewPage) {
 	c.Cache.Put(key, Entry{At: time.Now(), Reviews: p})
+}
+
+// ownedShowNeverAdd says whether a show in the Library is on the Never-add
+// list by any of its ids, as adding and asking check: an entry brought over
+// from an old app may hold only a TVDB id (#2258). Only the title page asks,
+// so rows of cards keep their one TMDB lookup.
+func ownedShowNeverAdd(ctx context.Context, db database.Querier, titleID int64) (bool, error) {
+	var raw string
+	if err := db.QueryRowContext(ctx, "SELECT source_ids FROM titles WHERE id = ?", titleID).Scan(&raw); err != nil {
+		return false, err
+	}
+	var all map[string]any
+	if err := json.Unmarshal([]byte(raw), &all); err != nil {
+		return false, nil
+	}
+	ids := map[string]string{}
+	for k, v := range all {
+		if v != nil {
+			ids[k] = fmt.Sprint(v)
+		}
+	}
+	return library.ShowOnNeverAdd(ctx, db, ids)
 }

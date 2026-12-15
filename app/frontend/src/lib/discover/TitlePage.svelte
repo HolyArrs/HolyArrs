@@ -59,6 +59,7 @@
 	import { chosenToast, LeavingBadge } from '#lib/mediafiles/index.ts';
 	import type { Choice, ReleaseView } from '#lib/core/types.ts';
 	import { hiddenPill, type Hide } from './hidden.ts';
+	import { neverAddEntries } from './never-add.ts';
 	import { createLibraryLanding } from '#lib/ui/library-landing.ts';
 	const land = createLibraryLanding(() => own.landOnOpen);
 
@@ -335,7 +336,10 @@
 		allowing = true;
 		try {
 			const { never_add } = await api.get<{ never_add: NeverAddEntry[] }>('/never-add');
-			for (const n of never_add.filter((x) => (x.kind || 'movie') === d.kind && x.ids.tmdb === d.tmdb)) await api.del(`/never-add/${n.id}`);
+			// Owned: the Library title's ids too, so an entry brought over from an old app (TVDB or IMDb only) is found.
+			const hits = neverAddEntries(never_add, d.kind, { ...(owned?.ids ?? {}), tmdb: d.tmdb });
+			// None left (taken off elsewhere meanwhile): the title is allowed either way.
+			for (const n of hits) await api.del(`/never-add/${n.id}`);
 			if (details) details = { ...details, neverAdd: false };
 			toasts.push(t('settings.outsideLists.allowedAgain', { name: d.name }), 'ok');
 		} catch (err) {
@@ -555,6 +559,9 @@
 					{#if own.held.length}<ActionButton icon="star" pill label={t('mediafiles.heldBetter.title')} caption={t('mediafiles.filter.better')} onclick={() => (own.heldOpen = true)} data-testid="hero-better-copy" />{/if}
 					{#if ownShown || titleMenu.length}<ActionMenu label={t('discover.titlePage.moreActions')} caption={t('discover.titlePage.more')} icon="more" items={titleMenu} />{/if}
 					{#if mayAsk}{#if oneButton}{@render askCopyButton(d)}{:else}{@render ask4kButton(d)}{/if}{/if}
+					{#if manage && d.neverAdd && (d.kind === 'movie' || d.kind === 'show')}
+						<ActionButton icon="check" pill label={t('discover.titlePage.allowAgainLabel', { name: d.name })} caption={t('discover.titlePage.allowAgain')} disabled={allowing} onclick={() => allowAgain(d)} data-testid="hero-allow-again" />
+					{/if}
 					{#if mayAsk && d.kind === 'show' && d.show && !d.neverAdd && (askable.length > 0 || copyMissing(showCopyLines, d.copies ?? []))}
 						<ActionButton icon="wish" pill label={t('discover.titlePage.askFor', { name: d.name })} caption={t('discover.titlePage.request')} onclick={() => askShow?.open(d.show as LookupShow, kept, complete)} data-testid="hero-ask-seasons" />
 					{/if}
