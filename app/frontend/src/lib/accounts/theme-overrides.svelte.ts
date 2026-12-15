@@ -1,6 +1,7 @@
 // A person's changes to a theme, kept per theme on this device and used whenever that theme is shown. Reset to
 // original drops them. Keyed like the theme pick (pickKey): a built-in or pack by its id, an own theme as mine:N, a plugin's as plugin:P:id.
 import type { ThemeFile } from './theme-file.ts';
+import { dropFiles } from './theme-custom.svelte.ts';
 
 const KEY = 'holyarrs.theme-overrides';
 
@@ -28,6 +29,12 @@ export function setOverride(key: string, file: ThemeFile) {
 }
 
 export function clearOverride(key: string) {
+	const gone = overrides[key];
+	if (!gone) return;
 	delete overrides[key];
 	keep();
+	// Its own pictures, video and fonts go too, unless another theme's changes still use them.
+	const used = (f: ThemeFile | undefined) => JSON.stringify(f?.custom ?? {}).match(/idb:[a-z0-9]+/g) ?? [];
+	const kept = new Set(Object.values(overrides).flatMap(used));
+	void dropFiles(used(gone).filter((k) => !kept.has(k)));
 }

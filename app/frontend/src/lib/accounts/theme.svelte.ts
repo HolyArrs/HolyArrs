@@ -297,6 +297,8 @@ export async function loadOwnThemes(): Promise<void> {
 export async function keepOwnTheme(t: ThemeFile, id = 0): Promise<{ id: number; theme: ThemeFile; nudged: unknown[] }> {
 	const r = id ? await api.put<{ id: number; theme: ThemeFile; nudged: unknown[] }>(`/my/themes/${id}`, t) : await api.post<{ id: number; theme: ThemeFile; nudged: unknown[] }>('/my/themes', t);
 	known.set(pickKey({ id: r.theme.id, mine: r.id }), r.theme);
+	// A new theme starts clean, even when it got the number of one deleted earlier.
+	if (!id) clearOverride(pickKey({ id: '', mine: r.id }));
 	await loadOwnThemes();
 	return r;
 }
