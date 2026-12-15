@@ -29,6 +29,8 @@ const (
 	// spend a dozen or more on every track.
 	maxHeaderElements = 16384
 	maxString         = 256
+	// maxSampleEntries is the most codec entries one MP4 track may list.
+	maxSampleEntries = 128
 	// maxPrivate is the most bytes of one codec setup (Matroska
 	// CodecPrivate, an MP4 sample entry) read into memory.
 	maxPrivate = 8192

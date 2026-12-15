@@ -260,7 +260,7 @@ func (p *mp4Parser) readSTSD(box mp4BoxHeader, track *mp4TrackState) error {
 		return err
 	}
 	count := binary.BigEndian.Uint32(header[4:8])
-	if count > maxTracks {
+	if count > maxSampleEntries {
 		return overLimit("inspect mp4: sample description budget exceeded")
 	}
 	position := box.payloadStart + 8
