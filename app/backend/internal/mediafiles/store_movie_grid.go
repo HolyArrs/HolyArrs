@@ -34,7 +34,9 @@ func MoviesByOrderedIDs(ctx context.Context, s *database.Store, ids []int64) ([]
 	if err != nil {
 		return nil, err
 	}
-	titles, err := database.Select[Title](ctx, s.Reader(ctx), "titles", "kind='movie' AND state!='removed' AND id IN (SELECT value FROM json_each(?))", string(data))
+	// The page already names at most 100 primary keys. Using titles_kind here
+	// makes SQLite walk every movie again to test whether its ID is in the page.
+	titles, err := database.Select[Title](ctx, s.Reader(ctx), "titles NOT INDEXED", "kind='movie' AND state!='removed' AND id IN (SELECT value FROM json_each(?))", string(data))
 	if err != nil {
 		return nil, err
 	}
