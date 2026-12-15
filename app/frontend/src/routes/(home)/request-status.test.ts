@@ -25,6 +25,12 @@ describe('requestStatus', () => {
 		expect(requestStatus(ask({ title_id: undefined })).tone).toBe('red');
 		expect(requestStatus(ask({ step: { kind: 'waiting_on_admin' } })).tone).toBe('red');
 	});
+	it('a download that failed is red, and not out yet names its date', () => {
+		expect(requestStatus(ask({ step: { kind: 'waiting', failed: true } }))).toEqual({ tone: 'red', reason: 'Download failed, trying again' });
+		const out = requestStatus(ask({ step: { kind: 'not_out', out_at: '2027-03-05T00:00:00Z' } }));
+		expect(out.tone).toBe('yellow');
+		expect(out.reason).toMatch(/^Not out until .*2027/);
+	});
 	it('a title still being added is not a failure', () => {
 		expect(requestStatus(ask({ title_id: undefined, adding: true }))).toEqual({ tone: 'yellow', reason: 'Adding it now' });
 	});

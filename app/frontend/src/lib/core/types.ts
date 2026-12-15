@@ -291,6 +291,10 @@ export interface AskStep {
 	text?: string;
 	searched_at?: string;
 	next_search?: string;
+	/** Every missing part was downloaded and failed; it is looked for again (waiting only). */
+	failed?: boolean;
+	/** When something not out yet comes out (not_out only). */
+	out_at?: string;
 }
 
 export interface Ask extends ServerOwned {

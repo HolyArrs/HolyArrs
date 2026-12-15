@@ -1,6 +1,7 @@
 // The personal Requests tile: one status per request, a colour and a plain reason.
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 import { serverWords } from '#lib/core/i18n/server-words.ts';
+import { date } from '#lib/core/format.ts';
 import type { Ask } from '#lib/core/types.ts';
 
 /** green: on its way; yellow: waiting, nothing for the person to do; red: it will not arrive unless someone acts. */
@@ -32,9 +33,9 @@ export function requestStatus(a: Pick<Ask, 'state' | 'problem' | 'title_id' | 'a
 		case 'searching':
 			return { tone: 'yellow', reason: t('home.requestLooking') };
 		case 'waiting':
-			return { tone: 'yellow', reason: t('home.requestLooking') };
+			return a.step.failed ? { tone: 'red', reason: t('requests.cards.step.failed') } : { tone: 'yellow', reason: t('home.requestLooking') };
 		case 'not_out':
-			return { tone: 'yellow', reason: t('requests.cards.step.notOut') };
+			return { tone: 'yellow', reason: a.step.out_at ? t('requests.cards.step.outOn', { date: date(a.step.out_at) }) : t('requests.cards.step.notOut') };
 		case 'waiting_on_admin':
 			return { tone: 'red', reason: t('requests.cards.step.waitingAdmin') };
 		case 'not_kept':

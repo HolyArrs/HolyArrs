@@ -28,6 +28,12 @@ type Step struct {
 	// NextSearch is when the search for missing looks next, for an ask not
 	// looked for yet (waiting only; empty when that search is off).
 	NextSearch *time.Time `json:"next_search,omitempty"`
+	// Failed says every missing part was downloaded and failed (waiting only):
+	// it is looked for again, but nothing has come yet.
+	Failed bool `json:"failed,omitempty"`
+	// OutAt is the first date something not out yet comes out (not_out only,
+	// when it is known).
+	OutAt *time.Time `json:"out_at,omitempty"`
 }
 
 // AddSteps fills Step on approved asks that are not in the Library yet.
@@ -113,13 +119,13 @@ func (r *stepReader) step(ctx context.Context, v View) (Step, bool) {
 	defer rows.Close()
 	seen := map[mediafiles.SlotState]bool{}
 	var slotIDs, partIDs []int64
-	reason, missing := "", 0
-	var searched *time.Time
+	reason, missing, failed := "", 0, 0
+	var searched, outAt *time.Time
 	for rows.Next() {
 		var id, part int64
 		var state, why string
-		var at sql.NullString
-		if rows.Scan(&id, &state, &why, &part, &at) != nil {
+		var at, air sql.NullString
+		if rows.Scan(&id, &state, &why, &part, &at, &air) != nil {
 			continue
 		}
 		st := mediafiles.SlotState(state)
@@ -129,8 +135,15 @@ func (r *stepReader) step(ctx context.Context, v View) (Step, bool) {
 			partIDs = append(partIDs, part)
 		}
 		switch st {
+		case mediafiles.SlotNotOutYet:
+			if t, ok := parseAt(air); ok && (outAt == nil || t.Before(*outAt)) {
+				outAt = &t
+			}
 		case mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected:
 			missing++
+			if st == mediafiles.SlotFailed {
+				failed++
+			}
 			// Only a search's own words say why nothing came: a slot never
 			// looked for still has the reason it is wanted ("aired …").
 			if t, ok := parseAt(at); ok {
@@ -158,13 +171,13 @@ func (r *stepReader) step(ctx context.Context, v View) (Step, bool) {
 	case seen[mediafiles.SlotSearching] || seen[mediafiles.SlotHeld] || r.searchQueued(ctx, titleID, slotIDs, partIDs):
 		return Step{Kind: "searching"}, true
 	case missing > 0:
-		st := Step{Kind: "waiting", Text: reason, SearchedAt: searched}
+		st := Step{Kind: "waiting", Text: reason, SearchedAt: searched, Failed: failed == missing}
 		if searched == nil {
 			st.NextSearch = r.nextSearch(ctx)
 		}
 		return st, true
 	case seen[mediafiles.SlotNotOutYet]:
-		return Step{Kind: "not_out"}, true
+		return Step{Kind: "not_out", OutAt: outAt}, true
 	// Future seasons only, and no next episode listed yet: it waits for one,
 	// it is not being got.
 	case v.Kind == "show" && v.FutureOnly:

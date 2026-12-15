@@ -172,7 +172,7 @@
 					{:else if home?.personal && personalAsks.length}
 						<span class="reqs" data-testid="home-request-status">
 							{#each personalAsks.slice(0, 2) as r (r.id)}
-								<span class="req {r.status.tone}"><i aria-hidden="true"></i><b>{r.name}</b><em>{r.status.reason}</em></span>
+								<span class="req {r.status.tone}"><i aria-hidden="true"></i><b>{r.name}</b><em title={r.status.reason}>{r.status.reason}</em></span>
 							{/each}
 							{#if personalAsks.length > 2}<span class="req more">{t('home.requestMore', { n: n(personalAsks.length - 2) })}</span>{/if}
 						</span>

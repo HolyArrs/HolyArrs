@@ -231,6 +231,8 @@
 	"requests.cards.step.importing": "Adding it to the Library",
 	"requests.cards.step.waitingAdmin": "Waiting on an admin",
 	"requests.cards.step.notOut": "Not out yet",
+	"requests.cards.step.outOn": "Not out until {date}",
+	"requests.cards.step.failed": "Download failed, trying again",
 	"requests.cards.step.notKept": "Not kept up to date",
 	"requests.cards.step.nothingYet": "Nothing found yet · last looked {ago}",
 	"requests.cards.step.notLooked": "Not looked for yet",

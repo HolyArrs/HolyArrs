@@ -18,7 +18,8 @@ const base = { kind: 'movie', tmdb_id: '1', state_label: '', asked_by: who, aske
 const asks = [
 	{ ...base, id: 1, name: 'The Long Dark', state: 'approved', title_id: 11, step: { kind: 'downloading' } },
 	{ ...base, id: 2, name: 'Quiet Harbour', state: 'asked' },
-	{ ...base, id: 3, name: 'Midnight Run', state: 'approved', title_id: 12, step: { kind: 'waiting', searched_at: '2026-12-14T10:00:00Z' } },
+	{ ...base, id: 3, name: 'Midnight Run', state: 'approved', title_id: 12, step: { kind: 'waiting', failed: true, searched_at: '2026-12-14T10:00:00Z' } },
+	{ ...base, id: 6, name: 'Spring Tide', state: 'approved', title_id: 14, step: { kind: 'not_out', out_at: '2027-03-05T00:00:00Z' } },
 	{ ...base, id: 4, name: 'Old Gold', state: 'approved', title_id: 13, problem: 'It was deleted from the Library after it was approved.' },
 	{ ...base, id: 5, name: 'Late Show', state: 'turned_down' }
 ];
@@ -61,7 +62,7 @@ for (const [w, h] of [[1280, 900], [390, 844]] as const) {
 		const rows = list.locator('.req:not(.more)');
 		await expect(rows).toHaveCount(2);
 		await expect(rows.nth(0)).toHaveClass(/red/);
-		await expect(list.locator('.more')).toContainText('+3 more');
+		await expect(list.locator('.more')).toContainText('+4 more');
 		// Nothing spills out of the tile.
 		const box = (await list.boundingBox())!;
 		const outer = (await page.getByTestId('home-request-status').locator('xpath=ancestor::a[1]').boundingBox())!;
