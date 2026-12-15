@@ -37,6 +37,7 @@ func TestPlaybackFromJellyfinAndEmby(t *testing.T) {
 			w := newWorld(t)
 			movie, show := watchTitles(t, w)
 			var playing atomic.Bool
+			var ancestors atomic.Int32
 			playing.Store(true)
 			srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
 				switch {
@@ -48,6 +49,12 @@ func TestPlaybackFromJellyfinAndEmby(t *testing.T) {
 					_, _ = io.WriteString(rw, `{"Items":[{"ProviderIds":{"Tvdb":"100"}}]}`)
 				case r.URL.Path == "/Items":
 					_, _ = io.WriteString(rw, `{"Items":[{}]}`)
+				case r.URL.Path == "/Items/a1/Ancestors":
+					ancestors.Add(1)
+					_, _ = io.WriteString(rw, `[{"Name":"The Matrix","Type":"Folder"},{"Name":"Films","Type":"CollectionFolder"},{"Name":"Media Folders","Type":"UserRootFolder"}]`)
+				case r.URL.Path == "/Items/c0ffee/Ancestors": // an episode is placed by its series
+					ancestors.Add(1)
+					_, _ = io.WriteString(rw, `[{"Name":"Series","Type":"CollectionFolder"},{"Name":"root","Type":"AggregateFolder"}]`)
 				case r.URL.Path == "/Items/a1/Images/Primary":
 					_, _ = io.WriteString(rw, "\xff\xd8\xff\xe0 poster")
 				default:
@@ -62,8 +69,13 @@ func TestPlaybackFromJellyfinAndEmby(t *testing.T) {
 				t.Fatalf("monitoring = %t, err %v", m.MonitorPlayback, err)
 			}
 			l := &Linker{Store: w.s, Vault: w.v}
-			if err := l.PollPlayback(ctx); err != nil {
-				t.Fatal(err)
+			for range 2 {
+				if err := l.PollPlayback(ctx); err != nil {
+					t.Fatal(err)
+				}
+			}
+			if ancestors.Load() != 2 {
+				t.Fatalf("libraries read %d times, want once per item", ancestors.Load())
 			}
 			view := readPlaybackForTest(t, w, m, playbackFilter{}, time.Now())
 			if len(view.Active) != 2 || view.Stale {
@@ -74,11 +86,17 @@ func TestPlaybackFromJellyfinAndEmby(t *testing.T) {
 				switch p.Title {
 				case "The Matrix":
 					moviePlay = p.ID
+					if p.Library != "Films" {
+						t.Fatalf("movie library = %q", p.Library)
+					}
 					if p.TitleID == nil || *p.TitleID != movie || p.Method != "direct_play" || p.PositionMS != 6000 || p.DurationMS != 60000 ||
 						p.State != "playing" || p.Person != "Alex" || p.Device != "TV" || p.Details.SourceVideo != "hevc" || p.Details.SourceAudio != "ac3" || p.Details.SourceResolution != "2160p" {
 						t.Fatalf("movie: %+v %+v", p, p.Details)
 					}
 				case "Severance · Good News":
+					if p.Library != "Series" {
+						t.Fatalf("episode library = %q", p.Library)
+					}
 					if p.TitleID == nil || *p.TitleID != show || p.Method != "transcode" || p.State != "paused" ||
 						p.Details.OutputHeight != 720 || p.Details.VideoDecision != "transcode" || p.Details.AudioDecision != "copy" || p.Details.BandwidthKbps != 4000 || p.Details.Hardware != "nvenc" {
 						t.Fatalf("episode: %+v %+v", p, p.Details)
@@ -104,6 +122,9 @@ func TestPlaybackFromJellyfinAndEmby(t *testing.T) {
 			view = readPlaybackForTest(t, w, m, playbackFilter{}, time.Now())
 			if len(view.Active) != 0 || view.Plays != 2 {
 				t.Fatalf("stopped plays: %+v", view)
+			}
+			if len(view.TopLibraries) != 2 || len(view.Libraries) != 2 || view.Libraries[0].Name != "Films" || view.Libraries[1].Name != "Series" {
+				t.Fatalf("libraries: top %+v, filter %+v", view.TopLibraries, view.Libraries)
 			}
 		})
 	}
@@ -357,5 +378,44 @@ func TestPlaybackLinksATitleWhoseIDsComeLate(t *testing.T) {
 		if len(active) != 1 || (n > 0) != (active[0].TitleID != nil && *active[0].TitleID == movie) {
 			t.Fatalf("pass %d: %+v", n, active)
 		}
+	}
+}
+
+// A server that is down is asked again on the next pass; one that answers
+// without a library is not asked about that item again.
+func TestPlaybackLibraryLookupRetriesOnlyOnFailure(t *testing.T) {
+	w := newWorld(t)
+	var calls atomic.Int32
+	var down atomic.Bool
+	down.Store(true)
+	srv := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		calls.Add(1)
+		switch {
+		case down.Load():
+			http.Error(rw, "busy", http.StatusServiceUnavailable)
+		case r.URL.Path == "/Items/a1/Ancestors":
+			_, _ = io.WriteString(rw, `[{"Name":"root","Type":"AggregateFolder"}]`)
+		default:
+			http.NotFound(rw, r)
+		}
+	}))
+	defer srv.Close()
+	on := true
+	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Jellyfin", Kind: "jellyfin", URL: srv.URL, Token: tok, AllowLocal: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	l := &Linker{Store: w.s, Vault: w.v}
+	if got := l.jellyLibrary(t.Context(), m, "a1"); got != "" || calls.Load() != 1 {
+		t.Fatalf("down: %q after %d calls", got, calls.Load())
+	}
+	down.Store(false)
+	for range 2 {
+		if got := l.jellyLibrary(t.Context(), m, "a1"); got != "" {
+			t.Fatalf("library = %q", got)
+		}
+	}
+	if calls.Load() != 2 {
+		t.Fatalf("asked %d times, want 2 (once down, once answered)", calls.Load())
 	}
 }

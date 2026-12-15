@@ -22487,7 +22487,7 @@
             }
           },
           {
-            "description": "Library, as the media server names it, to include in the history (Plex only).",
+            "description": "Library, as the media server names it, to include in the history: a name from libraries.",
             "in": "query",
             "name": "library",
             "schema": {

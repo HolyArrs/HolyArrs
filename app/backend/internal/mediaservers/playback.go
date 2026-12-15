@@ -220,8 +220,13 @@ func (l *Linker) pollPlaybackSource(ctx context.Context, server playbackSource) 
 			}
 			if item != "" {
 				sample.guids = l.jellyItemGUIDs(request, server.MediaServer, item)
-				samples[key] = sample
 			}
+			// The library is the same for every episode of a show: one lookup per series or movie.
+			if item = sample.showKey; item == "" {
+				item = sample.key.Item
+			}
+			sample.library = l.jellyLibrary(request, server.MediaServer, item)
+			samples[key] = sample
 		case sample.showKey != "":
 			sample.guids = append(sample.guids, l.showGUIDs(request, server.MediaServer, sample.showKey)...)
 			samples[key] = sample

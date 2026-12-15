@@ -101,6 +101,8 @@ export function startJellyfinFake() {
 			return send(res, 204, '');
 		}
 		if (req.method === 'GET' && req.url === '/Sessions') return send(res, 200, sessions);
+		// The library a playing item is in, as its ancestors say it.
+		if (req.method === 'GET' && req.url === '/Items/f00d/Ancestors') return send(res, 200, [{ Name: 'Films', Type: 'CollectionFolder' }, { Name: 'root', Type: 'AggregateFolder' }]);
 		if (req.method === 'GET' && req.url?.startsWith('/Items/f00d/Images/Primary')) {
 			res.writeHead(200, { 'Content-Type': 'image/png' });
 			return res.end(picture);

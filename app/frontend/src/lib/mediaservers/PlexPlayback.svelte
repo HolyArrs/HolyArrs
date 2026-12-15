@@ -43,6 +43,8 @@
 		active: Play[] | null;
 		history: Play[] | null;
 		people: { account: string; name: string }[] | null;
+		/** Libraries the servers named, for the filter (Plex, Jellyfin and Emby). */
+		libraries: { name: string }[] | null;
 		plays: number;
 		watch_ms: number;
 		viewers: number;
@@ -280,7 +282,7 @@
 			<h2>{t('settings.mediaServers.playback.history')}</h2>
 			<SegmentedControl size="sm" label={t('settings.mediaServers.playback.range')} options={ranges} value={range} onchange={setRange} testid="playback-range" />
 		</div>
-		<form class="filters" onsubmit={filter}>
+		<form class="filters" class:with-library={view.libraries?.length || fields.library} onsubmit={filter}>
 			<Field id={uid + '-title'} label={t('mediafiles.list.title')}>
 				<input id={uid + '-title'} class="input" type="search" bind:value={fields.title} maxlength="500" />
 			</Field>
@@ -292,6 +294,19 @@
 					{/each}
 				</select>
 			</Field>
+			{#if view.libraries?.length || fields.library}
+				<Field id={uid + '-library'} label={t('settings.mediaServers.playback.library')}>
+					<select id={uid + '-library'} class="input" bind:value={fields.library}>
+						<option value="">{t('library.stats.allLibraries')}</option>
+						{#each view.libraries ?? [] as library (library.name)}
+							<option value={library.name}>{library.name}</option>
+						{/each}
+						{#if fields.library && !view.libraries?.some((library) => library.name === fields.library)}
+							<option value={fields.library}>{fields.library}</option>
+						{/if}
+					</select>
+				</Field>
+			{/if}
 			<Field id={uid + '-from'} label={t('downloads.hd.from') + ' (UTC)'}>
 				<input id={uid + '-from'} class="input" type="date" bind:value={fields.from} max={fields.through || undefined} />
 			</Field>
@@ -322,13 +337,8 @@
 			<div class="rankings">
 				{@render ranking(t('library.stats.titles'), view.top_titles, 'title')}
 				{@render ranking(t('discover.search.people'), view.top_viewers, 'account')}
+				{#if view.top_libraries?.length}{@render ranking(t('library.stats.libraries'), view.top_libraries, 'library')}{/if}
 			</div>
-		{/if}
-		{#if view.top_libraries?.length}
-			<div class="rankings">{@render ranking(t('library.stats.libraries'), view.top_libraries, 'library')}</div>
-		{/if}
-		{#if filters.library}
-			<Button size="sm" type="button" onclick={() => filterRank('library', '')}>{t('library.stats.allLibraries')}</Button>
 		{/if}
 		{#if !view.history?.length}
 			<p class="muted">{t('library.copies.nothingMatches')}</p>
@@ -383,7 +393,7 @@
 	.stream-clock { white-space: nowrap; font-variant-numeric: tabular-nums; }
 	.metric b { font: var(--t-title2); }
 	.history-title { margin-top: var(--s-4); display: flex; gap: var(--s-2); align-items: center; justify-content: space-between; flex-wrap: wrap; }
-	.rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: var(--s-3); }
+	.rankings { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: var(--s-3); }
 	.ranking ul { list-style: none; margin: var(--s-2) 0 0; padding: 0; }
 	.ranking li { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-3); padding-block: var(--s-1); }
 	.ranking li > span { color: var(--text-muted); font: var(--t-footnote); flex: 0 0 auto; }
@@ -395,10 +405,12 @@
 	progress, meter { width: 100%; height: 10px; accent-color: var(--accent-fill); }
 	progress { margin-top: var(--s-2); }
 	.filters { display: grid; grid-template-columns: minmax(0, 1fr) repeat(3, minmax(0, 140px)) auto; gap: var(--s-3); align-items: end; }
+	.filters.with-library { grid-template-columns: minmax(0, 1fr) repeat(4, minmax(0, 140px)) auto; }
 	.history-row { flex-wrap: wrap; padding-block: var(--s-3); overflow-wrap: anywhere; }
 	.history-row + .history-row { border-top: 1px solid var(--line); }
 	.details { text-align: end; color: var(--text-muted); font: var(--t-footnote); display: grid; flex: none; }
 	.pagination { display: flex; gap: var(--s-2); }
-	@media (max-width: 940px) { .filters { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+	@media (max-width: 1180px) { .filters.with-library { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+	@media (max-width: 940px) { .filters, .filters.with-library { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 	@media (max-width: 540px) { .history-row { display: grid; } .details { text-align: start; display: flex; gap: var(--s-2); } }
 </style>

@@ -76,11 +76,14 @@ test('Plex playback is opt-in and a resumed play appears once in history', async
 		const libraries = panel.locator('.ranking').filter({ has: page.getByRole('heading', { name: 'Libraries', exact: true }) });
 		await expect(libraries.getByRole('button', { name: 'Movies', exact: true })).toBeVisible();
 		await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/libraries-desktop.png` : undefined, fullPage: true });
+		const library = panel.getByRole('combobox', { name: 'Library', exact: true });
 		await libraries.getByRole('button', { name: 'Movies', exact: true }).click();
-		await expect(panel.getByRole('button', { name: 'All libraries', exact: true })).toBeVisible();
+		await expect(library).toHaveValue('Movies');
 		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();
-		await panel.getByRole('button', { name: 'All libraries', exact: true }).click();
-		await expect(panel.getByRole('button', { name: 'All libraries', exact: true })).toHaveCount(0);
+		await library.selectOption('');
+		await panel.getByRole('button', { name: 'Filter', exact: true }).click();
+		await expect(library).toHaveValue('');
+		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();
 
 		await page.setViewportSize({ width: 390, height: 844 });
 		await noSidewaysScroll(page);
@@ -143,6 +146,7 @@ test('Jellyfin playback shows while it streams and is kept in history', async ({
 		await panel.getByText('Details', { exact: true }).click();
 		await expect(panel.getByText('LAN', { exact: true })).toBeVisible();
 		await expect(panel.getByTestId('buffering-observed')).toHaveCount(0);
+		await expect(panel.locator('.ranking').filter({ has: page.getByRole('heading', { name: 'Libraries', exact: true }) }).getByRole('button', { name: 'Films', exact: true })).toBeVisible();
 
 		// A second server: the page opens on both together, and each can still be seen alone.
 		const plex = await page.request.post('/api/v1/media-servers', {

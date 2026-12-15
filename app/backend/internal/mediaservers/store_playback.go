@@ -242,23 +242,29 @@ type playbackPerson struct {
 }
 
 type playbackPage struct {
-	Name         string              `json:"name"`
-	Enabled      bool                `json:"enabled"`
-	Stale        bool                `json:"stale"`
-	LastSeenAt   *string             `json:"last_seen_at"`
-	Active       []playbackViewEntry `json:"active"`
-	History      []playbackViewEntry `json:"history"`
-	People       []playbackPerson    `json:"people"`
-	Plays        int                 `json:"plays"`
-	WatchMS      int64               `json:"watch_ms"`
-	Viewers      int                 `json:"viewers"`
-	Methods      []playbackMethod    `json:"methods"`
-	TopTitles    []playbackRank      `json:"top_titles"`
-	TopViewers   []playbackRank      `json:"top_viewers"`
-	TopLibraries []playbackRank      `json:"top_libraries"`
-	Days         []playbackDay       `json:"days"`
+	Name       string              `json:"name"`
+	Enabled    bool                `json:"enabled"`
+	Stale      bool                `json:"stale"`
+	LastSeenAt *string             `json:"last_seen_at"`
+	Active     []playbackViewEntry `json:"active"`
+	History    []playbackViewEntry `json:"history"`
+	People     []playbackPerson    `json:"people"`
+	// Libraries lists every library named in the saved plays, for the filter.
+	Libraries    []playbackLibrary `json:"libraries"`
+	Plays        int               `json:"plays"`
+	WatchMS      int64             `json:"watch_ms"`
+	Viewers      int               `json:"viewers"`
+	Methods      []playbackMethod  `json:"methods"`
+	TopTitles    []playbackRank    `json:"top_titles"`
+	TopViewers   []playbackRank    `json:"top_viewers"`
+	TopLibraries []playbackRank    `json:"top_libraries"`
+	Days         []playbackDay     `json:"days"`
 	// Unavailable names the servers behind Stale in the view of every server.
 	Unavailable []string `json:"unavailable,omitempty"`
+}
+
+type playbackLibrary struct {
+	Name string `db:"library" json:"name"`
 }
 
 type playbackDay struct {
@@ -395,6 +401,11 @@ func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filt
 	if err != nil {
 		return out, err
 	}
+	out.Libraries, err = database.Select[playbackLibrary](ctx, q,
+		"(SELECT DISTINCT library FROM plex_playbacks WHERE "+scope+" AND library <> '')", "1=1 ORDER BY lower(library), library", scopeArgs...)
+	if err != nil {
+		return out, err
+	}
 	where := scope + " AND ended_at IS NOT NULL"
 	args := slices.Clone(scopeArgs)
 	if filter.account != "" {
@@ -436,7 +447,7 @@ func readPlayback(ctx context.Context, q watchReader, m domain.MediaServer, filt
 	if err != nil {
 		return out, err
 	}
-	// Only plays whose server names the library (Plex) are counted here.
+	// Only plays whose library is known are counted here.
 	out.TopLibraries, err = rank("library", "library", " AND library <> ''")
 	if err != nil {
 		return out, err

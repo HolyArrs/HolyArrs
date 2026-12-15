@@ -11,6 +11,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
@@ -276,4 +277,36 @@ func (l *Linker) jellyCopyOf(ctx context.Context, m domain.MediaServer, item, so
 		}
 	}
 	return jellyCopy{}, false
+}
+
+// jellyLibrary names the library an item is in, once per item: the sessions
+// list does not say it, the item's ancestors do (Jellyfin and Emby alike).
+func (l *Linker) jellyLibrary(ctx context.Context, m domain.MediaServer, id string) string {
+	cacheKey := strconv.FormatInt(m.ID, 10) + "|" + m.URL + "|library|" + id
+	if name, ok := l.playbackShows.Load(cacheKey); ok {
+		return name.(string)
+	}
+	if ctx.Err() != nil {
+		return ""
+	}
+	// Short: a server that hangs here must not use up the pass the other lookups share.
+	ctx, cancel := context.WithTimeout(ctx, time.Second)
+	defer cancel()
+	b, err := l.do(ctx, m, http.MethodGet, "/Items/"+url.PathEscape(id)+"/Ancestors", nil) // External API path
+	if err != nil {
+		return "" // tried again on the next pass
+	}
+	var ancestors []struct{ Name, Type string }
+	if json.Unmarshal(b, &ancestors) != nil {
+		return ""
+	}
+	for _, a := range ancestors {
+		if a.Type == "CollectionFolder" {
+			name := playbackText(a.Name, 160)
+			l.playbackShows.Store(cacheKey, name)
+			return name
+		}
+	}
+	l.playbackShows.Store(cacheKey, "") // the server answered: the item has no library to name
+	return ""
 }

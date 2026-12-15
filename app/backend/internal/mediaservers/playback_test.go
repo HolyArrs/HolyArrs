@@ -361,6 +361,9 @@ func TestPlaybackCountsPlaysPerLibrary(t *testing.T) {
 	if len(names) != 2 || names["Movies"] != 1 || names["TV Shows"] != 1 {
 		t.Fatalf("libraries = %+v", view.TopLibraries)
 	}
+	if len(view.Libraries) != 2 || view.Libraries[0].Name != "Movies" || view.Libraries[1].Name != "TV Shows" {
+		t.Fatalf("filter libraries = %+v", view.Libraries)
+	}
 	if view.Plays != 3 {
 		t.Fatalf("plays = %d, want 3", view.Plays)
 	}
