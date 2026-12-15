@@ -22,7 +22,7 @@ test('Plex playback is opt-in and a resumed play appears once in history', async
 	const { id } = await added.json();
 	const setState = async (state: 'playing' | 'paused' | 'buffering' | 'stopped') => {
 		const data = state === 'stopped' ? '<MediaContainer size="0"/>' : `<MediaContainer size="1">
-			<Video type="movie" ratingKey="100" title="Moonlit Station" librarySectionTitle="Movies" viewOffset="5000" duration="60000" thumb="/library/metadata/100/thumb/1">
+			<Video type="movie" ratingKey="100" title="Moonlit Station" viewOffset="5000" duration="60000" thumb="/library/metadata/100/thumb/1">
 				<User id="12" title="Demo Viewer"/><Player title="Demo TV" state="${state}"/><Session id="test-session" bandwidth="6200" location="lan"/>
 				<Guid id="tmdb://900415"/><Media videoCodec="hevc"><Part decision="directplay"/></Media>
 			</Video></MediaContainer>`;
@@ -72,22 +72,8 @@ test('Plex playback is opt-in and a resumed play appears once in history', async
 		await setState('stopped');
 		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible({ timeout: 15_000 });
 		await expect(panel.locator('.history').getByText('Moonlit Station')).toHaveCount(1);
-		// The library the server names is counted, and a click narrows the history to it.
-		const libraries = panel.locator('.ranking').filter({ has: page.getByRole('heading', { name: 'Libraries', exact: true }) });
-		await expect(libraries.getByRole('button', { name: 'Movies', exact: true })).toBeVisible();
-		await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/libraries-desktop.png` : undefined, fullPage: true });
-		const library = panel.getByRole('combobox', { name: 'Library', exact: true });
-		await libraries.getByRole('button', { name: 'Movies', exact: true }).click();
-		await expect(library).toHaveValue('Movies');
-		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();
-		await library.selectOption('');
-		await panel.getByRole('button', { name: 'Filter', exact: true }).click();
-		await expect(library).toHaveValue('');
-		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();
-
 		await page.setViewportSize({ width: 390, height: 844 });
 		await noSidewaysScroll(page);
-		await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/libraries-390.png` : undefined, fullPage: true });
 		await panel.getByRole('searchbox', { name: 'Title' }).fill('Unplayed title');
 		await panel.getByRole('button', { name: 'Filter', exact: true }).click();
 		await expect(panel.getByText('Nothing matches.')).toBeVisible();
@@ -179,6 +165,53 @@ test('Jellyfin playback shows while it streams and is kept in history', async ({
 	} finally {
 		await stream(false);
 		if (second) await page.request.delete(`/api/v1/media-servers/${second}`, { headers: { 'X-CSRF-Token': csrf } });
+		await page.request.delete(`/api/v1/media-servers/${id}`, { headers: { 'X-CSRF-Token': csrf } });
+	}
+});
+
+test('Plex plays are counted per library, and the Library filter narrows the history', async ({ page }) => {
+	test.setTimeout(60_000);
+	await signIn(page, owner());
+	const { csrf } = await (await page.request.get('/api/v1/auth/me')).json();
+	const plex = `http://127.0.0.1:${plexPort}`;
+	const added = await page.request.post('/api/v1/media-servers', {
+		headers: { 'X-CSRF-Token': csrf },
+		data: { name: 'Library Lab Plex', kind: 'plex', url: plex, token: plexServerToken, allow_local_network: true, monitor_playback: true }
+	});
+	expect(added.status()).toBe(201);
+	const { id } = await added.json();
+	const play = (key: string, title: string, library: string) => `<Video type="movie" ratingKey="${key}" title="${title}" librarySectionTitle="${library}" viewOffset="5000" duration="60000">
+		<User id="12" title="Demo Viewer"/><Player title="Demo TV" state="playing"/><Session id="s-${key}"/><Media><Part decision="directplay"/></Media></Video>`;
+	const set = async (videos: string[]) => expect((await page.request.put(`${plex}/lab/sessions`, { data: `<MediaContainer size="${videos.length}">${videos.join('')}</MediaContainer>` })).status()).toBe(204);
+
+	try {
+		await set([play('201', 'Harbor Lights', 'Movies'), play('202', 'Paper Comets', '4K Movies')]);
+		await page.goto(`/activity/playback?server=${id}`);
+		const panel = page.getByRole('region', { name: 'Playback', exact: true });
+		await expect(panel.getByText('Harbor Lights')).toBeVisible({ timeout: 15_000 });
+		await set([]);
+		await expect(panel.getByTestId('playback-metrics').getByText('2 plays', { exact: true })).toBeVisible({ timeout: 15_000 });
+
+		const libraries = panel.locator('.ranking').filter({ has: page.getByRole('heading', { name: 'Libraries', exact: true }) });
+		await expect(libraries.getByRole('button')).toHaveText(['4K Movies', 'Movies']);
+		const library = panel.getByRole('combobox', { name: 'Library', exact: true });
+		await expect(library.locator('option')).toHaveText(['All libraries', '4K Movies', 'Movies']);
+		await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/libraries-desktop.png` : undefined, fullPage: true });
+
+		await libraries.getByRole('button', { name: 'Movies', exact: true }).click();
+		await expect(library).toHaveValue('Movies');
+		await expect(panel.getByTestId('playback-metrics').getByText('1 play', { exact: true })).toBeVisible();
+		await expect(panel.locator('.history').getByText('Harbor Lights')).toHaveCount(1);
+		await expect(panel.locator('.history').getByText('Paper Comets')).toHaveCount(0);
+
+		await page.setViewportSize({ width: 390, height: 844 });
+		await noSidewaysScroll(page);
+		await page.screenshot({ path: process.env.SHOT_DIR ? `${process.env.SHOT_DIR}/libraries-390.png` : undefined, fullPage: true });
+		await library.selectOption('');
+		await panel.getByRole('button', { name: 'Filter', exact: true }).click();
+		await expect(panel.getByTestId('playback-metrics').getByText('2 plays', { exact: true })).toBeVisible();
+	} finally {
+		await set([]);
 		await page.request.delete(`/api/v1/media-servers/${id}`, { headers: { 'X-CSRF-Token': csrf } });
 	}
 });
