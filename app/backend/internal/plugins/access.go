@@ -554,8 +554,9 @@ func (e *Engine) startAccess(id string, env []string) (StartAccess, error) {
 		slog.Warn("plugins: folder mounts not saved", "plugin", id, "err", err)
 	}
 	if accounts.PluginScopesCover(e.GrantedScopes(id), "system.gpu") {
-		if acc.GPU = gpuOn(); !acc.GPU {
-			slog.Warn("plugins: approved for the graphics card, which is off", "plugin", id, "set", envGPU+"=true")
+		var why string
+		if acc.GPU, why = gpuGrant(); !acc.GPU {
+			slog.Warn("plugins: approved for the graphics card, "+why, "plugin", id)
 		}
 	}
 	acc.Events = eventsFor(m, a)

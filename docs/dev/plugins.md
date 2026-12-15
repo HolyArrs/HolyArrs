@@ -409,11 +409,13 @@ Stopping: HolyArrs sends the plugin's process group SIGTERM and waits up to 5 se
 
 A plugin that asks for the `system.gpu` action can use the graphics card once the owner approves it and HolyArrs runs with `HOLYARRS_PLUGIN_GPU=true`. Without that setting the plugin starts without the card, and the log says so. With it, the sandbox also lets the plugin:
 
-- open `/dev/nvidia*` and `/dev/dri`;
+- open `/dev/nvidia*`, `/dev/dri` and `/dev/dxg` (Docker Desktop on Windows);
 - read and run files in the system library folders (`/lib`, `/lib64`, `/usr/lib`, `/usr/lib64`), so a driver and a dynamically linked program load;
 - read `/proc` and the hardware folders under `/sys` that drivers look at;
-- write files that already exist under `/proc`, because NVIDIA's library names its threads there. The plugin can then change a few settings of other processes of the same user, HolyArrs among them, such as which is stopped first when memory runs out. It still cannot read their memory or open their files;
-- call `listen()`, which NVIDIA's library needs on a local socket as it starts. The filter cannot tell socket kinds apart, so such a plugin can also accept network connections.
+- write files that already exist under `/proc`, because NVIDIA's library names its threads there. HolyArrs marks itself not dumpable while such a plugin runs, so its own files there belong to root and the plugin cannot change it. Other plugins of the same user stay reachable for small settings such as their thread names or which is stopped first when memory runs out, never their memory or files;
+- call `listen()`, which NVIDIA's library needs on a local socket as it starts. The filter cannot tell socket kinds apart, so HolyArrs makes such a plugin's TCP sockets itself, bound to the loopback address: a listening one can be reached only from the same machine (inside the container, unless HolyArrs uses the host's network), never from the network. Without the network lock (the owner turned it off) it can also accept network connections.
+
+HolyArrs gives no card while it runs as root (`PUID=0`): as root, `/proc` reaches the kernel's own settings.
 
 This reaches well beyond the normal sandbox, so ask for it only when the plugin needs the card.
 

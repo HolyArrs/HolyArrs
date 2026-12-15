@@ -152,7 +152,10 @@ func buildFilter(mode string, mayListen bool) ([]unix.SockFilter, error) {
 // buildFilterFor builds the program for one GOARCH's kernel ABI.
 // mayListen is for a plugin using the graphics card: NVIDIA's library
 // listens on a local socket as it starts, and the filter cannot tell which
-// kind of socket a listen is for.
+// kind of socket a listen is for. So such a plugin's TCP sockets come from
+// the supervisor, bound to the loopback address, and a listen on one is never
+// reachable from the network. Without inet sockets (netNone) every listen is
+// local, and netOpen is the owner's choice of no lock.
 func buildFilterFor(mode, goarch string, mayListen bool) ([]unix.SockFilter, error) {
 	t, ok := sysTables[goarch]
 	if !ok {
@@ -216,8 +219,12 @@ func buildFilterFor(mode, goarch string, mayListen bool) ([]unix.SockFilter, err
 	p.stmt(unix.BPF_ALU|unix.BPF_AND|unix.BPF_K, 0xf) // SOCK_TYPE_MASK
 	p.jump(jeq, unix.SOCK_STREAM, "", "eacces")
 	p.load(offArgLo(2))
-	p.jump(jeq, 0, "allow", "")
-	p.jump(jeq, unix.IPPROTO_TCP, "allow", "eacces")
+	tcp := "allow"
+	if mayListen && mode == netNotify {
+		tcp = "notify"
+	}
+	p.jump(jeq, 0, tcp, "")
+	p.jump(jeq, unix.IPPROTO_TCP, tcp, "eacces")
 
 	p.label("socketpair")
 	p.load(offArgLo(0))
@@ -240,6 +247,8 @@ func buildFilterFor(mode, goarch string, mayListen bool) ([]unix.SockFilter, err
 	p.load(offArgLo(2))
 	p.jump(jset, unix.MSG_FASTOPEN, "eacces", "allow")
 
+	p.label("notify")
+	p.ret(retNotify)
 	p.label("allow")
 	p.ret(retAllow)
 	p.label("eacces")

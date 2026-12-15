@@ -28,8 +28,9 @@ type gpuPaths struct {
 func hostGPU() *gpuPaths {
 	nvidia, _ := filepath.Glob("/dev/nvidia*")
 	return &gpuPaths{
-		Devices: append(nvidia, "/dev/dri"),
-		Libs:    []string{"/lib", "/lib64", "/usr/lib", "/usr/lib64"},
+		// /dev/dxg and /usr/lib/wsl are the card under Docker Desktop on Windows (WSL).
+		Devices: append(nvidia, "/dev/dri", "/dev/dxg"),
+		Libs:    []string{"/lib", "/lib64", "/usr/lib", "/usr/lib64", "/usr/lib/wsl"},
 		Info:    []string{"/etc/ld.so.cache", "/sys/bus/pci", "/sys/class/drm", "/sys/dev/char", "/sys/devices", "/sys/module"},
 		Proc:    []string{"/proc"},
 	}

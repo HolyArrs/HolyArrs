@@ -6,7 +6,10 @@ import (
 	"context"
 	"os"
 	"path/filepath"
+	"strconv"
 	"testing"
+
+	"golang.org/x/sys/unix"
 )
 
 // Only a plugin with the GPU grant reaches the graphics paths: it may write a
@@ -106,5 +109,40 @@ func TestLinuxSandboxGPUThreadName(t *testing.T) {
 		if err := p.Wait(); (err == nil) != gpu {
 			t.Errorf("GPU %t: writing a thread name: %v", gpu, err)
 		}
+	}
+}
+
+// With the network lock a card plugin may listen on a local socket, never a
+// network one, and cannot change HolyArrs through /proc.
+func TestLinuxSandboxGPUGuards(t *testing.T) {
+	requireNetLock(t)
+	_, data, probe := probeDirs(t)
+	run := func(args ...string) error {
+		p, err := (ExecRunner{Sandbox: LinuxSandbox{NetLock: true}}).Start(context.Background(), Spec{Program: probe, Args: args, DataDir: data, GPU: true, SelfAddr: "127.0.0.1:9"})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return p.Wait()
+	}
+	if err := run("listen"); err != nil {
+		t.Errorf("local listen: %v", err)
+	}
+	if err := run("listennet"); err == nil {
+		t.Error("the plugin listened where the network reaches it")
+	}
+	if os.Geteuid() == 0 {
+		return // as root the plugin gets no card (gpuGrant); not dumpable does not stop root
+	}
+	if d, _ := unix.PrctlRetInt(unix.PR_GET_DUMPABLE, 0, 0, 0, 0); d != 0 {
+		t.Errorf("HolyArrs still dumpable: %d", d)
+	}
+	app := "/proc/" + strconv.Itoa(os.Getpid())
+	for _, f := range []string{"oom_score_adj", "comm", "coredump_filter", "clear_refs"} {
+		if err := run("openw", app+"/"+f); err == nil {
+			t.Errorf("the plugin opened HolyArrs's %s for writing", f)
+		}
+	}
+	if err := run("openw", "/proc/thread-self/comm"); err != nil {
+		t.Errorf("own thread name: %v", err)
 	}
 }
