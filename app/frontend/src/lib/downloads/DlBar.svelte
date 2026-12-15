@@ -7,7 +7,7 @@
 	import { tip } from './tip.ts';
 	import { actionName } from './action-name.ts';
 	import { KIND_TABS } from './size.ts';
-	import { NO_LABELS, type LabelKind, type LabelPick } from './manage.ts';
+	import { NO_LABELS, flipLabel, type LabelKind, type LabelPick } from './manage.ts';
 
 	// Download toolbar: actions on the left, Library and Sources filters on the right. On phones one compact bar replaces it.
 	type Act = { key: string; icon: IconName; label: string; hint: string; disabled: boolean; busy?: boolean; run?: () => void; href?: string; more?: { label: string; onselect: () => void }[] };
@@ -102,7 +102,7 @@
 			{ id: 'tag', title: t('downloads.bar.tags') }
 		] as { id: LabelKind; title: string }[]).filter((g) => labelOpts[g.id].length)
 	);
-	const lCount = $derived(groups.filter((g) => labelOpts[g.id].some((o) => o.key === labelOn[g.id])).length);
+	const lCount = $derived(groups.filter((g) => labelOpts[g.id].some((o) => labelOn[g.id].includes(o.key))).length);
 	const fCount = $derived((kindOn ? 1 : 0) + (srcOn ? 1 : 0) + (trackOn ? 1 : 0) + lCount);
 	const addAct = $derived(actions.find((a) => a.key === 'add'));
 	const clearAll = () => {
@@ -230,8 +230,8 @@
 		{/if}
 		{#each groups as g (g.id)}
 			<section aria-label={g.title}><h3>{g.title}</h3><div class="fg">
-				{@render opt(!labelOn[g.id], t('downloads.bar.everything'), undefined, () => (labelOn = { ...labelOn, [g.id]: '' }), `dl-f-${g.id}`, '')}
-				{#each labelOpts[g.id] as o (o.key)}{@render opt(labelOn[g.id] === o.key, o.label, o.count, () => (labelOn = { ...labelOn, [g.id]: o.key }), `dl-f-${g.id}`, o.key)}{/each}
+				{@render opt(!labelOn[g.id].length, t('downloads.bar.everything'), undefined, () => (labelOn = { ...labelOn, [g.id]: [] }), `dl-f-${g.id}`, '')}
+				{#each labelOpts[g.id] as o (o.key)}{@render opt(labelOn[g.id].includes(o.key), o.label, o.count, () => (labelOn = flipLabel(labelOn, g.id, o.key)), `dl-f-${g.id}`, o.key)}{/each}
 			</div></section>
 		{/each}
 	</div>

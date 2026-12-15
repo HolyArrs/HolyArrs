@@ -31,7 +31,7 @@
 	import { ALL, counts, emptyOf, moreOf, pick, showOf, stageCounts, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
 	import { controllable, pausable } from './usenet.ts';
 	import { poster, who } from './row-art.ts';
-	import { NO_LABELS, byClient, byLabels, byTracker, countLabel, labelOptions, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
+	import { NO_LABELS, byClient, byLabels, byTracker, countLabel, flipLabel, labelOptions, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
 	import { problem } from './problem.ts';
 	import { historyTotals, inHistory, matches, moving, totals } from './sections.ts';
 	import { tick, untrack } from 'svelte';
@@ -124,16 +124,15 @@
 	const labelOpts = $derived({ who: labelOptions(bySource, 'who'), category: labelOptions(bySource, 'category'), tag: labelOptions(bySource, 'tag') });
 	// A pick whose rows have all gone stops narrowing the list.
 	const labelKey = $derived.by(() => {
-		const live = (k: LabelKind) => (labelOpts[k].some((o) => o.key === labelOn[k]) ? labelOn[k] : '');
+		const live = (k: LabelKind) => labelOn[k].filter((key) => labelOpts[k].some((o) => o.key === key));
 		return { who: live('who'), category: live('category'), tag: live('tag') };
 	});
-	const labelled = $derived(!!(labelKey.who || labelKey.category || labelKey.tag));
+	const labelled = $derived(!!(labelKey.who.length || labelKey.category.length || labelKey.tag.length));
 	// What each pick is called, for its chip above the list.
-	const labelChips = $derived((['who', 'category', 'tag'] as LabelKind[]).flatMap((k) => {
-		const o = labelOpts[k].find((x) => x.key === labelKey[k]);
-		return o ? [{ k, label: o.label }] : [];
-	}));
-	const dropLabel = (k: LabelKind) => (labelOn = { ...labelOn, [k]: '' });
+	const labelChips = $derived((['who', 'category', 'tag'] as LabelKind[]).flatMap((k) =>
+		labelOpts[k].filter((o) => labelKey[k].includes(o.key)).map((o) => ({ k, key: o.key, label: o.label }))
+	));
+	const dropLabel = (k: LabelKind, key: string) => (labelOn = flipLabel(labelOn, k, key));
 	// The picks live in the address next to the tab, like the Library's filters.
 	$effect(() => {
 		const pick = labelOn;
@@ -575,7 +574,7 @@
 <div class="col" bind:this={colEl}>
 <!-- svelte-ignore a11y_no_static_element_interactions -->
 <div class="tabrow" data-testid="dl-tabrow" onkeydown={navKey}><div class="tabs" role="tablist" aria-label={t('downloads.list.status')}>{@render pills()}</div>{#if problemWords(trackProblems)}<button type="button" class="trchip" class:on={trackKey === 'p:any'} aria-pressed={trackKey === 'p:any'} onclick={() => (trackOn = trackKey === 'p:any' ? '' : 'p:any')} data-testid="dl-tracker-issues">{problemWords(trackProblems)}</button>{/if}<DlStatus down="{bytes(sum.speed)}/s" up={noUp ? '' : `${bytes(upSum)}/s`} eta={etaWords} free={dls.freeAll.length ? freeSize(Math.min(...dls.freeAll)) : ''} today={dls.sumOf('day_down') ? bytes(dls.sumOf('day_down')) : ''} session={dls.sumOf('session_down') ? bytes(dls.sumOf('session_down')) : ''} review={reviewShown(watch, toReview)} onreview={openReview} more={morePop} limit={Number.isFinite(capNow) ? `${bytes(capNow)}/s` : ''} onlimit={watch ? undefined : onlimit} held={watch ? '' : to('/library/held')} /></div>
-{#if labelChips.length}<div class="lchips" role="group" aria-label={t('downloads.bar.filters')} data-testid="dl-label-chips">{#each labelChips as c (c.k)}<Chip label={c.label} selected onclick={() => dropLabel(c.k)} onremove={() => dropLabel(c.k)} />{/each}</div>{/if}
+{#if labelChips.length}<div class="lchips" role="group" aria-label={t('downloads.bar.filters')} data-testid="dl-label-chips">{#each labelChips as c (c.k + c.key)}<Chip label={c.label} selected onclick={() => dropLabel(c.k, c.key)} onremove={() => dropLabel(c.k, c.key)} />{/each}</div>{/if}
 <p class="qline" data-testid="dl-qline">{#if onlimit && !watch}<button type="button" class="qd qbtn" onclick={() => onlimit?.()} title={Number.isFinite(capNow) ? t('downloads.list.limitChange', { speed: `${bytes(capNow)}/s` }) : t('downloads.list.setLimit')} data-testid="dl-q-down"><span class="sr">{t('downloads.list.speedSr')} </span>↓ {bytes(sum.speed)}/s{#if Number.isFinite(capNow)}<span class="qcap"><Icon name="gauge" size={12} /><span class="sr">{t('downloads.list.limitSr')} </span>{bytes(capNow)}/s</span>{:else}<span class="sr">. {t('downloads.list.setLimit')}</span>{/if}</button>{:else}<span class="qd" data-testid="dl-q-down">↓ {bytes(sum.speed)}/s</span>{/if}{#if dls.freeAll.length}<span class="qs" aria-hidden="true">·</span><span class="qt" data-testid="dl-q-free">{t('downloads.list.free', { size: freeSize(Math.min(...dls.freeAll)) })}</span>{/if}{#if etaWords}<span class="qs" aria-hidden="true">·</span><span class="qt">{t('downloads.list.left', { time: etaWords })}</span>{/if}{#if reviewShown(watch, toReview)}<button type="button" class="qrv" onclick={openReview} data-testid="dl-q-review">{reviewWord(toReview)}</button>{/if}</p>
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
 <div class="listbox" bind:this={cols.listEl} onscroll={nearEnd} data-testid="dl-listbox" use:overlayScroll={{ header: ".chead" }}>
