@@ -247,7 +247,7 @@ func Remove(ctx context.Context, s *database.Store, id int64, by domain.Actor) e
 		_, err = tx.Exec(`UPDATE downloads SET state = 'cleaned', cleaned_at = ?, updated_at = ?,
 			state_reason = CASE WHEN state_reason LIKE 'dangerous files%' THEN state_reason ELSE ? END
 			WHERE downloader_id = ? AND state IN ('failed', 'vanished')`,
-			database.FormatTime(time.Now()), database.FormatTime(time.Now()), mediafiles.DownloaderRemovedReason, id)
+			database.FormatTime(time.Now()), database.FormatTime(time.Now()), DownloaderRemovedReason, id)
 		return err
 	})
 }

@@ -44,7 +44,7 @@ func TestHandleSearchMissing_SlotOfFailedDownload(t *testing.T) {
 				t.Fatal(err)
 			}
 			var picked []int64
-			sr := &Searcher{Store: f.s, OnChosen: func(_ context.Context, slotID, _ int64) { picked = append(picked, slotID) }}
+			sr := &Searcher{Store: f.s, NoDownloadWaited: noDownloadWaited, OnChosen: func(_ context.Context, slotID, _ int64) { picked = append(picked, slotID) }}
 			j := runKind(t, f, sr, jobs.KindSearchMissing, nil, nil)
 			if j.State != "done" {
 				t.Fatalf("missing search %s %+v", j.State, j.Error)

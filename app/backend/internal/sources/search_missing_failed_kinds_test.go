@@ -47,7 +47,7 @@ func TestSearchMissing_FailedDownloadEpisodeAndTrack(t *testing.T) {
 						t.Fatal(err)
 					}
 				}
-				sr := &Searcher{Store: f.s}
+				sr := &Searcher{Store: f.s, NoDownloadWaited: noDownloadWaited}
 				j := runKind(t, f, sr, jobs.KindSearchMissing, nil, map[string]any{"which": "missing"})
 				if j.State != "done" {
 					t.Fatalf("missing search %s %+v", j.State, j.Error)

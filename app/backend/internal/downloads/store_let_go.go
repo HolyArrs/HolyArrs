@@ -1,4 +1,4 @@
-package mediafiles
+package downloads
 
 // DownloaderRemovedReason is the reason a failed or removed-outside download
 // is closed with when its Downloader is removed.
