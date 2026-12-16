@@ -151,7 +151,7 @@ func TestMovieGridSharesOneReadConnection(t *testing.T) {
 
 func TestMovieGridInvalidParameterIsJSON(t *testing.T) {
 	srv, _, _ := setup(t)
-	resp, err := http.Get(srv.URL + "/api/v1/library/grid?kind=movie&unexpected-name=1")
+	resp, err := http.Get(srv.URL + "/api/v1/library/grid?kind=movie&sort=unexpected-name")
 	if err != nil {
 		t.Fatal(err)
 	}

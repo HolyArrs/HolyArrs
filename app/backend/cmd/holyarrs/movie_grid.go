@@ -140,105 +140,37 @@ func (a *handlers) movieGrid(r *http.Request) (movieGridResult, int, error) {
 	if q.Get("mode") == "ids" && !discover.SeesLibraryDetail(r.Context()) {
 		return movieGridResult{}, http.StatusForbidden, errors.New("library management permission required")
 	}
-	keys, err := a.movieKeys(r)
-	if err != nil {
-		return movieGridResult{}, http.StatusInternalServerError, err
+	paging := q.Get("mode") == ""
+	rev, _ := r.Context().Value(movieRevisionKey{}).(string)
+	key := ""
+	if paging {
+		key = movieOrderKey(rev, a.movieViewerKey(r), q)
 	}
-	viewer := a.kidMax(r)
-	records := make([]movieRecord, 0, len(keys))
-	for _, k := range keys {
-		if viewer.Allows("movie", k.Rating) {
-			records = append(records, movieRecord{MovieGridKey: k, sortName: movieSortName(k.Name)})
-		}
-	}
-	query := strings.TrimSpace(q.Get("q"))
-	var indexed map[int64]bool
-	if query != "" {
-		indexed, err = mediafiles.MovieGridSearchIDs(r.Context(), a.s.Store, query)
-		if errors.Is(err, mediafiles.ErrTitleSearchQuery) {
-			return movieGridResult{}, http.StatusBadRequest, err
-		}
-		if err != nil {
-			return movieGridResult{}, http.StatusInternalServerError, err
-		}
-	}
-	names, err := a.movieFacts(r, q, records)
-	if err != nil {
-		return movieGridResult{}, http.StatusInternalServerError, err
-	}
-	filter := movieFilterFor(q)
-	words := strings.FieldsFunc(gridLower(query), gridSpace)
-	searched := make([]*movieRecord, 0, len(records))
-	matched := make([]*movieRecord, 0, len(records))
-	missing, better := 0, 0
-	for i := range records {
-		m := &records[i]
-		if q.Get("mode") == "facets" {
-			s := m.statusAt(filter.folder)
-			if s["missing"] {
-				missing++
+	order := movieOrderCache.get(key)
+	if order == nil || key == "" {
+		var result *movieGridResult
+		var status int
+		order, result, status, err = a.movieOrderFor(r, q)
+		if err != nil || result != nil {
+			if result != nil {
+				return *result, status, err
 			}
-			if s["better"] {
-				better++
-			}
+			return movieGridResult{}, status, err
 		}
-		if len(words) > 0 && !indexed[m.ID] {
-			name := gridLower(m.Name)
-			year := ""
-			if m.Year != nil {
-				year = strconv.Itoa(*m.Year)
-			}
-			if slices.ContainsFunc(words, func(w string) bool { return !strings.Contains(name, w) && w != year }) {
-				continue
-			}
-		}
-		if q.Get("mode") == "facets" {
-			searched = append(searched, m)
-		}
-		if filter.passes(m, "") {
-			matched = append(matched, m)
+		if key != "" {
+			movieOrderCache.put(key, order)
 		}
 	}
-	orderMovies(matched, q)
-	entries := movieEntries(matched, names, q, metadata.TextLanguage(r))
-	view := movieView(r, q, entries, matched, viewer)
+	entries, view := order.entries, order.view
 	if q.Has("view") && q.Get("view") != view {
 		return movieGridResult{}, http.StatusConflict, errors.New("grid order changed")
 	}
-	body := map[string]any{"entry_total": len(entries), "kind_total": len(records), "matched_titles": len(matched), "view": view}
-	switch q.Get("mode") {
-	case "facets":
-		body["counts"], body["askers"] = movieFacets(searched, filter)
-		body["missing_count"] = missing
-		body["better_count"] = better
-		return movieGridResult{body: body}, http.StatusOK, nil
-	case "ids":
-		ids := make([]int64, 0, len(matched))
-		selection := make([]movieSelection, 0, len(matched))
-		for _, m := range matched {
-			ids = append(ids, m.ID)
-			s := movieSelection{ID: m.ID, Name: m.Name, Later: m.later()}
-			if c := m.copy; c != nil && !c.Protected {
-				s.Copy = &movieCopySelection{c.FileID, c.VersionID}
-			}
-			selection = append(selection, s)
-		}
-		body["ids"] = ids
-		body["selection"] = selection
-		return movieGridResult{body: body}, http.StatusOK, nil
-	}
+	body := map[string]any{"entry_total": len(entries), "kind_total": order.kindTotal, "matched_titles": order.matched, "view": view}
 	locate, _ := strconv.ParseInt(q.Get("locate"), 10, 64)
-	if q.Get("sort") == "name" && q.Get("group") != "series" {
-		letters := map[string]int64{}
-		for _, m := range matched {
-			l := gridLetter(m.sortName)
-			if letters[l] == 0 || q.Get("dir") == "desc" {
-				letters[l] = m.ID
-			}
-		}
-		body["letters"] = letters
+	if order.letters != nil {
+		body["letters"] = order.letters
 		if q.Has("letter") {
-			locate = letters[q.Get("letter")]
+			locate = order.letters[q.Get("letter")]
 		}
 	}
 	if q.Has("locate") || q.Has("letter") {
@@ -295,4 +227,112 @@ type movieSelection struct {
 	Name  string              `json:"name"`
 	Later bool                `json:"later"`
 	Copy  *movieCopySelection `json:"copy,omitempty"`
+}
+
+// movieOrderFor reads, filters and orders every visible movie. Facet and
+// selection modes answer here directly (result is set).
+func (a *handlers) movieOrderFor(r *http.Request, q url.Values) (order *movieOrder, result *movieGridResult, status int, err error) {
+	fail := func(code int, e error) (*movieOrder, *movieGridResult, int, error) { return nil, nil, code, e }
+	done := func(body map[string]any) (*movieOrder, *movieGridResult, int, error) {
+		return nil, &movieGridResult{body: body}, http.StatusOK, nil
+	}
+	keys, err := a.movieKeys(r)
+	if err != nil {
+		return fail(http.StatusInternalServerError, err)
+	}
+	viewer := a.kidMax(r)
+	records := make([]movieRecord, 0, len(keys))
+	for _, k := range keys {
+		if viewer.Allows("movie", k.Rating) {
+			records = append(records, movieRecord{MovieGridKey: k, sortName: movieSortName(k.Name)})
+		}
+	}
+	query := strings.TrimSpace(q.Get("q"))
+	var indexed map[int64]bool
+	if query != "" {
+		indexed, err = mediafiles.MovieGridSearchIDs(r.Context(), a.s.Store, query)
+		if errors.Is(err, mediafiles.ErrTitleSearchQuery) {
+			return nil, nil, http.StatusBadRequest, err
+		}
+		if err != nil {
+			return fail(http.StatusInternalServerError, err)
+		}
+	}
+	names, err := a.movieFacts(r, q, records)
+	if err != nil {
+		return fail(http.StatusInternalServerError, err)
+	}
+	filter := movieFilterFor(q)
+	words := strings.FieldsFunc(gridLower(query), gridSpace)
+	searched := make([]*movieRecord, 0, len(records))
+	matched := make([]*movieRecord, 0, len(records))
+	missing, better := 0, 0
+	for i := range records {
+		m := &records[i]
+		if q.Get("mode") == "facets" {
+			s := m.statusAt(filter.folder)
+			if s["missing"] {
+				missing++
+			}
+			if s["better"] {
+				better++
+			}
+		}
+		if len(words) > 0 && !indexed[m.ID] {
+			name := gridLower(m.Name)
+			year := ""
+			if m.Year != nil {
+				year = strconv.Itoa(*m.Year)
+			}
+			if slices.ContainsFunc(words, func(w string) bool { return !strings.Contains(name, w) && w != year }) {
+				continue
+			}
+		}
+		if q.Get("mode") == "facets" {
+			searched = append(searched, m)
+		}
+		if filter.passes(m, "") {
+			matched = append(matched, m)
+		}
+	}
+	orderMovies(matched, q)
+	entries := movieEntries(matched, names, q, metadata.TextLanguage(r))
+	view := movieView(r, q, entries, matched, viewer)
+	if q.Has("view") && q.Get("view") != view {
+		return fail(http.StatusConflict, errors.New("grid order changed"))
+	}
+	body := map[string]any{"entry_total": len(entries), "kind_total": len(records), "matched_titles": len(matched), "view": view}
+	switch q.Get("mode") {
+	case "facets":
+		body["counts"], body["askers"] = movieFacets(searched, filter)
+		body["missing_count"] = missing
+		body["better_count"] = better
+		return done(body)
+	case "ids":
+		ids := make([]int64, 0, len(matched))
+		selection := make([]movieSelection, 0, len(matched))
+		for _, m := range matched {
+			ids = append(ids, m.ID)
+			s := movieSelection{ID: m.ID, Name: m.Name, Later: m.later()}
+			if c := m.copy; c != nil && !c.Protected {
+				s.Copy = &movieCopySelection{c.FileID, c.VersionID}
+			}
+			selection = append(selection, s)
+		}
+		body["ids"] = ids
+		body["selection"] = selection
+		return done(body)
+	}
+	order = &movieOrder{entries: entries, view: view, kindTotal: len(records), matched: len(matched)}
+	if q.Get("sort") == "name" && q.Get("group") != "series" {
+		letters := map[string]int64{}
+		for _, m := range matched {
+			l := gridLetter(m.sortName)
+			if letters[l] == 0 || q.Get("dir") == "desc" {
+				letters[l] = m.ID
+			}
+		}
+		order.letters = letters
+	}
+	return order, nil, http.StatusOK, nil
 }

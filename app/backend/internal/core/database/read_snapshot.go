@@ -35,3 +35,10 @@ func (s *Store) Reader(ctx context.Context) Reader {
 	}
 	return s.read
 }
+
+// PinRead fixes the snapshot of a BeginRead context now. SQLite takes it at
+// the first read, not at BEGIN, so a revision checked afterwards matches it.
+func (s *Store) PinRead(ctx context.Context) error {
+	var n int
+	return s.Reader(ctx).QueryRowContext(ctx, "SELECT 1 FROM sqlite_master LIMIT 1").Scan(&n)
+}

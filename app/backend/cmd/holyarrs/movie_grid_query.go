@@ -37,7 +37,12 @@ var movieGridValues = map[string][]string{
 func gridQuery(q url.Values) (int, int, error) {
 	for key, values := range q {
 		allowed, ok := movieGridValues[key]
-		if !ok || len(values) != 1 || len(allowed) > 0 && !slices.Contains(allowed, values[0]) {
+		if !ok {
+			// Unknown parameters from plugins or older pages are ignored.
+			delete(q, key)
+			continue
+		}
+		if len(values) != 1 || len(allowed) > 0 && !slices.Contains(allowed, values[0]) {
 			return 0, 0, errors.New("invalid grid parameter")
 		}
 		switch key {
