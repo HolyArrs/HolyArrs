@@ -48,6 +48,7 @@ const sabStatsRetry = 10 * time.Minute
 
 type sabQueue struct {
 	Queue struct {
+		Paused   bool   `json:"paused"`
 		Status   string `json:"status"`
 		KBPerSec string `json:"kbpersec"`
 		Slots    []struct {
@@ -582,7 +583,7 @@ func (s *Sabnzbd) jobs(ctx context.Context, q url.Values) ([]Job, error) {
 		out = append(out, j)
 	}
 	whole := q.Get("category") == "" && q.Get("nzo_ids") == ""
-	sabShare(out, s.meter.rates(out, s.clock()), int64(num(qu.Queue.KBPerSec)*1024), whole)
+	sabFinalizeQueue(out, &s.meter, s.clock(), int64(num(qu.Queue.KBPerSec)*1024), sabQueuePaused(qu.Queue.Paused, qu.Queue.Status), whole)
 	hq := url.Values{"start": {"0"}, "limit": {"200"}}
 	for _, k := range []string{"category", "nzo_ids"} {
 		if v := q.Get(k); v != "" {

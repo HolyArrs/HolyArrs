@@ -2,6 +2,7 @@ package downloads
 
 import (
 	"math"
+	"strings"
 	"sync"
 	"time"
 )
@@ -112,4 +113,39 @@ func (s *Sabnzbd) clock() time.Time {
 		return s.now()
 	}
 	return time.Now()
+}
+
+func sabQueuePaused(paused bool, status string) bool {
+	return paused || strings.EqualFold(status, "Paused")
+}
+
+// sabFinalizeQueue keeps the head Downloading slot active so a dead head job
+// still trips stall detection, while demoting trailing zero-speed slots to
+// StateQueued after sabMeter and sabShare run so parallel pre-fetches still
+// measure a rate.
+func sabFinalizeQueue(jobs []Job, meter *sabMeter, now time.Time, totalSpeed int64, paused, whole bool) {
+	if paused {
+		for i := range jobs {
+			if jobs[i].State == StateDownloading {
+				jobs[i].State = StatePaused
+			}
+		}
+	}
+	sabShare(jobs, meter.rates(jobs, now), totalSpeed, whole)
+	if paused {
+		return
+	}
+	seenHead := false
+	for i := range jobs {
+		if jobs[i].State != StateDownloading {
+			continue
+		}
+		if !seenHead {
+			seenHead = true
+			continue
+		}
+		if jobs[i].Speed == 0 {
+			jobs[i].State = StateQueued
+		}
+	}
 }
