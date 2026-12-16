@@ -22,12 +22,14 @@ var (
 	reMultiSeason = regexp.MustCompile(`(?i)\bS(\d{1,2})` + sep + `?-` + sep + `?S(\d{1,2})\b`)
 	// "S01-03", "S01.S02.S03", "Season 1-3", "Seasons 1 - 3", "Seasons 1 to 3".
 	reSeasonRange = regexp.MustCompile(`(?i)\b(?:S(\d{1,2})-(\d{1,2})|S(\d{1,2})(?:[\s.]S\d{1,2})*[\s.]S(\d{1,2})|Season` + sep + `?(\d{1,2})-(\d{1,2})|Seasons` + sep + `?(\d{1,2})` + sep + `?(?:-|to)` + sep + `?(\d{1,2}))\b`)
-	// "S01 and S02", "S01 & S02", "S01 and 2": those two seasons.
-	reSeasonAnd = regexp.MustCompile(`(?i)\bS(\d{1,2})(?:` + sep + `+and` + sep + `+|` + sep + `*&` + sep + `*)(?:S(\d{1,2})|(\d{1,2}))\b`)
-	// What may follow a second season without its S: the end, or a year,
-	// resolution or common tag, in brackets or not. "S01 and 2 Specials",
-	// "S01 and 2 (Movies)" and "S01 & 5.1" stay out.
-	reAfterSeasonAnd = regexp.MustCompile(`(?i)^` + sep + `*(?:$|[-\[(` + `\s._]` + sep + `*(?:\d{3,4}[pi]?|Complete|WEB(?:-?(?:DL|Rip))?|Blu-?Ray|BDRip|DVDRip|HDTV|MP4|MKV|[xh]\.?26[45])\b)`)
+	// "S01 and S02", "S01 & S02", "S01 + S02", "S01, S02 and S03",
+	// "Season 1 and 2", "Seasons 1, 2 and 3": a list of seasons.
+	seasonJoin     = `(?:` + sep + `*[,&+]` + sep + `*(?:and` + sep + `+)?|` + sep + `+and` + sep + `+)`
+	reSeasonList   = regexp.MustCompile(`(?i)\b(?:S(\d{1,2})|Seasons?` + sep + `?(\d{1,2}))((?:` + seasonJoin + `(?:S\d{1,2}|Season` + sep + `?\d{1,2}|\d{1,2})\b)+)`)
+	reListItem     = regexp.MustCompile(`(?i)(S|Season` + sep + `?)?(\d{1,2})`)
+	reListChannels = regexp.MustCompile(`^[.,]\d(?:\D|$)`)
+	// The word after a list that ends in a bare number.
+	reListNext = regexp.MustCompile(`^[\s._\-\[(]*([^\s._\-\[\]()]*)`)
 	// S01E05, S01.E05, S01-E05, S01 - E05, S01.Ep05, ValleyS01E05, S01E05a,
 	// then more episodes: E06, -06, -E06, +E06, &E06, .S01E06, " - S01E06".
 	reEpisodes = regexp.MustCompile(`(?i)(?:\b|(?-i:[a-z]))S` + seasonNum + seGap + `Ep?\.?(\d{1,4})(?-i:[ab])?((?:(?:` + sep + `?[-+&]?` + sep + `?|\s-\s)(?:S\d{1,4})?Ep?\d{1,4}|-\d{1,4})*)(?:v(\d))?\b`)
@@ -202,24 +204,45 @@ func czechSeason(s string) (showHit, int, int, bool) {
 	return showHit{kind: KindSeasonPack, n: ShowNumbers{Seasons: sp, Special: sp[0] == 0}}, m[2], end, true
 }
 
-// seasonAnd reads two seasons joined by "and" or "&". A second number without
-// its S counts only when it is the next season and no other word follows it.
-func seasonAnd(s string) (showHit, int, int, bool) {
-	m := reSeasonAnd.FindStringSubmatchIndex(s)
-	// "S01, S02 and S03" is a longer list.
+// seasonList reads seasons listed with "and", "&", "+" or commas. Each
+// season must be higher than the one before. A number without its S or
+// Season word counts only when it is the next season; when the list ends
+// on one, the name must end there or go on with a year or a word the
+// parser knows (a quality, source or language tag), so "S01 and 2 Specials"
+// and "S04 & 5.1 Audio" stay one season.
+func seasonList(s string) (showHit, int, int, bool) {
+	m := reSeasonList.FindStringSubmatchIndex(s)
+	// A season named before it: the list is not the release's numbers.
 	if m == nil || reSeasonBefore.MatchString(s[:m[0]]) {
 		return showHit{}, 0, 0, false
 	}
-	a, b := atoi(s[m[2]:m[3]]), 0
-	if m[4] >= 0 {
-		b = atoi(s[m[4]:m[5]])
-	} else if b = atoi(s[m[6]:m[7]]); b != a+1 || !reAfterSeasonAnd.MatchString(s[m[1]:]) {
+	from, to := m[2], m[3]
+	if from < 0 {
+		from, to = m[4], m[5]
+	}
+	seasons, bare := []int{atoi(s[from:to])}, false
+	for _, it := range reListItem.FindAllStringSubmatch(s[m[6]:m[7]], -1) {
+		n, last := atoi(it[2]), seasons[len(seasons)-1]
+		bare = it[1] == ""
+		if n <= last || bare && n != last+1 {
+			return showHit{}, 0, 0, false
+		}
+		seasons = append(seasons, n)
+	}
+	// "S04 & 5.1 Audio", "S01 & 2.0": channels, not a season.
+	if rest := s[m[1]:]; bare && (reListChannels.MatchString(rest) || !knownNext(rest)) {
 		return showHit{}, 0, 0, false
 	}
-	if b <= a {
-		return showHit{}, 0, 0, false
-	}
-	return showHit{kind: KindMultiSeason, n: ShowNumbers{Seasons: []int{a, b}}}, m[0], m[1], true
+	return showHit{kind: KindMultiSeason, n: ShowNumbers{Seasons: seasons}}, m[0], m[1], true
+}
+
+// containerWords are file kinds some names carry in place of a tag.
+var containerWords = setOf("mp4", "mkv", "avi", "m4v")
+
+// knownNext says the name ends here or its next word is a year or a tag.
+func knownNext(rest string) bool {
+	w := reListNext.FindStringSubmatch(rest)[1]
+	return w == "" || isYearNum(w) || isTag(w) || isLangWord(w) || containerWords[strings.ToLower(w)]
 }
 
 // findShow looks for episode numbers in a name (group and extensions
@@ -285,7 +308,7 @@ func findNumbers(s string, anime, show bool) (showHit, int, int, bool) {
 		return h, m[0], m[1], true
 	}
 	// After the episode forms, so a name with an episode of its own keeps it.
-	if h, start, end, ok := seasonAnd(s); ok {
+	if h, start, end, ok := seasonList(s); ok {
 		return h, start, end, true
 	}
 	if m := reDailyYMD.FindStringSubmatchIndex(s); m != nil {

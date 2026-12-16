@@ -27,8 +27,8 @@ func TestSeasonsJoinedByAnd(t *testing.T) {
 		// Not a second season.
 		{"Copper Valley S01 and 2 - Movies 1080p WEB-DL", "Copper Valley", KindSeasonPack, []int{1}, nil},
 		{"Copper Valley S01 and 2 (Movies) 1080p WEB-DL", "Copper Valley", KindSeasonPack, []int{1}, nil},
-		// A longer list is left as it was read before.
-		{"Copper Valley S01, S02 and S03 1080p WEB-DL", "Copper Valley", KindSeasonPack, []int{1}, nil},
+		// A longer list is read whole.
+		{"Copper Valley S01, S02 and S03 1080p WEB-DL", "Copper Valley", KindMultiSeason, []int{1, 2, 3}, nil},
 		{"Copper Valley S01 and 2 Specials 1080p WEB-DL", "Copper Valley", KindSeasonPack, []int{1}, nil},
 		{"Copper Valley S01 and 12 Episodes 1080p", "Copper Valley", KindSeasonPack, []int{1}, nil},
 		{"Copper Valley S01 & 2.0 Audio 1080p WEB-DL", "Copper Valley", KindSeasonPack, []int{1}, nil},
