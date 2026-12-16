@@ -224,7 +224,7 @@ func copyAtomic(src, dst string) error {
 	if err != nil {
 		return err
 	}
-	if err := files.CopyData(out, in); err != nil {
+	if _, err := files.CopyData(out, in); err != nil {
 		out.Close()
 		os.Remove(tmp)
 		return err

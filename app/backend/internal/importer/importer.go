@@ -359,7 +359,7 @@ func copyFile(src, dst string) (err error) {
 	activeParts.Store(tmp, true)
 	defer activeParts.Delete(tmp)
 	defer os.Remove(tmp)
-	if err = files.CopyData(out, in); err != nil {
+	if _, err = files.CopyData(out, in); err != nil {
 		_ = out.Close()
 		return err
 	}
@@ -428,7 +428,7 @@ func copyDirect(src, dst string) (err error) {
 			_ = os.Remove(dst)
 		}
 	}()
-	if err = files.CopyData(out, in); err != nil {
+	if _, err = files.CopyData(out, in); err != nil {
 		return err
 	}
 	if err = out.Sync(); err != nil {

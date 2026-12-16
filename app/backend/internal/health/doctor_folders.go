@@ -4,6 +4,7 @@ import (
 	"context"
 	"fmt"
 	"os"
+	"slices"
 	"strings"
 	"time"
 
@@ -145,7 +146,7 @@ func CheckFolders(ctx context.Context, db database.Lister, savePath string, budg
 				links[i] = library.LinkPaths(ctx, db, f.Path, downloads, tags)
 			}
 			h := library.CheckUse(mediafiles.LibraryFolder{Path: f.Path, LookOnly: lookOnly[f.Path] && f.Role != "downloads"}, links[i])
-			f.Linked = len(links[i]) > 0 && !lookOnly[f.Path]
+			f.Linked = !lookOnly[f.Path] && slices.ContainsFunc(links[i], func(p string) bool { return p != "" })
 			f.State, f.Reason, f.Free = h.State, h.Reason, h.FreeSpace
 			if f.State == "ok" && h.Reason != "" {
 				f.State = "low_space"
