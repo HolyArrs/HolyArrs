@@ -671,6 +671,7 @@
 	"mediafiles.cleanup.daysAgo": "days ago",
 	"mediafiles.cleanup.days": "Days",
 	"mediafiles.cleanup.who": "Who must finish it (none ticked: everyone)",
+	"mediafiles.cleanup.goneWho": "Someone with no watch history now (untick to drop)",
 	"mediafiles.cleanup.lastWatched": "Last watched at least",
 	"mediafiles.cleanup.addedUnwatched": "Never watched and added at least",
 	"mediafiles.cleanup.askedBy": "Asked for by",

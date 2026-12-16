@@ -1083,6 +1083,7 @@ isAvailable
 isDrc
 isUpgrade
 is_finished
+is_primary
 is_private
 iso_3166_1
 iso_639_1
@@ -1798,6 +1799,7 @@ production_companies
 profile
 profile_id
 profile_key
+profile_name
 profile_path
 profiles
 progress
