@@ -607,6 +607,7 @@ POST /api/v1/manual-import/folders admin
 POST /api/v1/manual-import/scan control
 POST /api/v1/mcp see
 POST /api/v1/media-servers settings
+POST /api/v1/media-servers/{id}/playback/tautulli admin
 POST /api/v1/media-servers/{id}/test settings
 POST /api/v1/messages/read see
 POST /api/v1/migrate/downloaders admin
@@ -701,8 +702,8 @@ POST /api/v1/shows add
 POST /api/v1/sources settings
 POST /api/v1/sources/check settings
 POST /api/v1/sources/handoff settings
-POST /api/v1/sources/{id}/pause settings
 POST /api/v1/sources/{id}/handoff settings
+POST /api/v1/sources/{id}/pause settings
 POST /api/v1/sources/{id}/resume settings
 POST /api/v1/sources/{id}/test settings
 POST /api/v1/sources/{id}/try settings

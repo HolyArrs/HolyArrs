@@ -137,6 +137,8 @@ Open **Details** on a live card or a recorded play to see video, audio, and subt
 
 When the selected Plex file matches a present Library file, HolyArrs shows its version. Use the connection's path map if Plex and HolyArrs see the same files under different paths. A title match still links to the Library when a file match is unavailable.
 
+**Import from Tautulli.** If Tautulli has kept history for a Plex server, switch monitoring on for it, then select **Import from Tautulli** next to the server. Enter the address of Tautulli and its API key (in Tautulli: **Settings > Web Interface > API**). HolyArrs adds the finished movie and episode plays it does not already have, so running it again adds only new ones. The key is used for the import and is not saved. Keep the page open until it finishes. Imported plays show the person, device, playback method and watch time, without stream details or a progress position. **Clear playback history** removes them too.
+
 ### Reach the local network
 
 On by default, since media servers are almost always at home. Turn it off for a server on the internet. HolyArrs never calls cloud metadata addresses, whatever this says.

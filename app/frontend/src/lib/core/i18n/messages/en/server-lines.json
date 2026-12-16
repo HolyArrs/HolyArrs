@@ -2920,5 +2920,8 @@
 	"server.sources.send-the-site-s-cookie-as": "send the site's cookie as one line",
 	"server.sources.this-code-is-for-at-send": "this code is for {name} at {url}; send the cookie from that site",
 	"server.sources.this-source-does-not-sign-in": "this Source does not sign in with a browser cookie",
-	"server.sources.this-source-no-longer-signs-in": "this Source no longer signs in with a browser cookie"
+	"server.sources.this-source-no-longer-signs-in": "this Source no longer signs in with a browser cookie",
+	"server.mediaservers.tautulli-keeps-plex-history-only": "Tautulli keeps Plex history only",
+	"server.mediaservers.tautulli-did-not-answer-check-the": "Tautulli did not answer. Check the address and the API key",
+	"server.mediaservers.the-tautulli-address-must-be-an": "the Tautulli address must be an http or https link, like http://192.168.1.10:8181"
 }

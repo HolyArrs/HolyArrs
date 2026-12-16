@@ -538,6 +538,7 @@ The Auth column is the permission a caller needs, as pinned in the snapshot. The
 | PUT | `/api/v1/media-servers/{id}/playback` | owner |  |
 | DELETE | `/api/v1/media-servers/{id}/playback` | owner |  |
 | GET | `/api/v1/media-servers/{id}/playback/{play}/poster` | owner |  |
+| POST | `/api/v1/media-servers/{id}/playback/tautulli` | owner |  |
 | POST | `/api/v1/media-servers/{id}/test` | settings |  |
 
 ## messages

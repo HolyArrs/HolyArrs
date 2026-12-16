@@ -700,6 +700,7 @@
   "POST /api/v1/live/interest",
   "POST /api/v1/mcp",
   "POST /api/v1/media-servers",
+  "POST /api/v1/media-servers/{id}/playback/tautulli",
   "POST /api/v1/media-servers/{id}/test",
   "POST /api/v1/migrate/downloaders",
   "POST /api/v1/migrate/dry-run",

@@ -123,6 +123,7 @@ var RouteScopes = map[string]string{
 	"GET /api/v1/media-servers/{id}/playback/{play}/poster": webserver.ScopeAdmin,
 	"PUT /api/v1/media-servers/{id}/playback":               webserver.ScopeAdmin,
 	"DELETE /api/v1/media-servers/{id}/playback":            webserver.ScopeAdmin,
+	"POST /api/v1/media-servers/{id}/playback/tautulli":     webserver.ScopeAdmin,
 
 	// My account's sign-in and the keys themselves.
 	"GET /api/v1/auth/keys":                     webserver.ScopeAdmin,
