@@ -550,3 +550,7 @@ You should see `ok`.
 
 - [Plugins](../run/plugins.md)
 - [Releasing](releasing.md)
+
+## Other hooks
+
+The `downloader`, `releases`, `release-policy`, `tools`, `sections`, `home-widget`, `users`, `stream` and `notify` hooks are listed in [API routes](api-routes.md) and not described here yet.

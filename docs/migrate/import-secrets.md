@@ -175,7 +175,7 @@ An unknown key or a file over 256 KB stops the whole import before anything is s
 | `smtp.host` | Server name only, no scheme or port. |
 | `smtp.port` | 1 to 65535. Default `587`. |
 | `smtp.from` | One plain email address. |
-| Old-app blocks | Used in **Import from Old Apps** with **Use the saved key**. Never shown, owner only, deleted after one successful read. |
+| Old-app blocks | Used in **Import from Old Apps** with **Use the saved key**. Never shown, owner only, deleted as described in [The key you typed](what-is-read.md#the-key-you-typed). |
 
 </details>
 

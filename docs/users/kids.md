@@ -41,7 +41,7 @@ A PG limit shows movies rated G or PG and shows rated TV-Y to TV-PG. Only US rat
 
 ### Permissions
 
-A Kid account holds only the two ask permissions. Others open Library screens such as Downloads and History, which the limit does not cover. To give more, clear the limit in the same change. Only members can have a limit; making them an admin clears it for good.
+A Kid account holds only request permissions: Request titles, Request 4K and the approved-without-waiting ones. Others open Library screens such as Downloads and History, which the limit does not cover. To give more, clear the limit in the same change. Only members can have a limit; making them an admin clears it for good.
 
 ## What the child sees
 
@@ -55,7 +55,7 @@ HolyArrs hides titles on the server, so every screen and app gets the same answe
 | A TMDB title page above the limit | "This title is rated above what this account may see." |
 | People pages, movie series | Allowed movies only |
 | Trailers | Never play on their own |
-| Searches and Explore loads | 30 a minute |
+| Searches and Explore loads | 240 a minute |
 
 Asking above the limit is refused with their own limit named, for example "This account can ask only for titles rated up to PG." Music asks are refused too.
 

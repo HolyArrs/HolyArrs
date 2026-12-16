@@ -13,7 +13,7 @@ Do these in order.
 
 1. [Setup](setup.md): install the tools, build the program and open it on port `6262`.
 2. [Contributing](contributing.md): make a change and open a pull request.
-3. [Testing](testing.md): run the checks that CI runs.
+3. [Testing](testing.md): run the checks.
 
 ## Learn the code
 
