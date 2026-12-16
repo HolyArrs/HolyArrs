@@ -664,7 +664,7 @@
 				const changed = !movies.matches(movieQuery, movieScope);
 				if (changed) { movies.reset(movieQuery, movieScope); stopSelecting(); loaded = false; }
 				const anchor = restoreScroll?.peek()?.a?.id ?? (changed ? undefined : anchorOf([...document.querySelectorAll('.library [data-title-id]')], window.innerHeight, null)?.id);
-				const ok = await movies.read(restoreScroll?.peek()?.a?.offset ?? (changed ? 0 : movies.start), anchor, true);
+				const ok = await movies.read(restoreScroll?.peek()?.a?.offset ?? (changed ? 0 : movies.start), anchor, !changed);
 				if (seq === loadSeq && mounted && ok) { myId = session.s.id; error = ''; loadRevision++; }
 				return ok;
 			}
