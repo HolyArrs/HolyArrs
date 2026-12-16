@@ -5,6 +5,7 @@ import (
 	"net/url"
 	"slices"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -70,5 +71,65 @@ func TestHandleSeason_PackTakenForBothSeasonsGrabsNothing(t *testing.T) {
 	}
 	if st := f.state(t, "S01E01"); st != mediafiles.SlotDownloading {
 		t.Fatalf("S01E01 is %s", st)
+	}
+}
+
+// One season 1 episode was taken: the packs holding it are skipped, and only
+// the episodes still looking are searched on their own.
+func TestHandleSeason_EpisodeTakenQueuesOnlyTheRest(t *testing.T) {
+	f, j, grabs := seasonOneAfterTaken(t, "S01E02")
+	if len(grabs) != 0 {
+		t.Fatalf("grabs %v", grabs)
+	}
+	if n, _ := j.Result["episodes_queued"].(float64); n != 2 {
+		t.Fatalf("episodes queued %v, want 2", j.Result["episodes_queued"])
+	}
+	if st := f.state(t, "S01E02"); st != mediafiles.SlotDownloading {
+		t.Fatalf("S01E02 is %s", st)
+	}
+}
+
+// A feed check that loses the two-season pack takes the season 1 pack.
+func TestFeedCheck_PackTakenPicksNext(t *testing.T) {
+	lf := &liveFeed{}
+	lf.set(feedOf(item(packOne, time.Now().Add(-2*time.Hour), 50, ""), item(packBoth, time.Now().Add(-2*time.Hour), 6000, "")))
+	f := threeSeasonShow(t, lf.url(t))
+	feedOn(t, f.fixture)
+	var grabs []int64
+	sr := &Searcher{Store: f.s, OnChosen: func(_ context.Context, _, rel int64) { grabs = append(grabs, rel) }}
+	beforeSettle = func(int64) {
+		exec(t, f.fixture, "UPDATE slots SET state = 'downloading' WHERE id IN (?, ?)", f.slots["S02E01"], f.slots["S02E02"])
+	}
+	t.Cleanup(func() { beforeSettle = nil })
+	if j := runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil); j.State != "done" {
+		t.Fatalf("feed job %s %+v", j.State, j.Error)
+	}
+	one := relByName(t, f.fixture, packOne)
+	if one.State != "chosen" || !slices.Equal(grabs, []int64{one.ID}) {
+		t.Fatalf("season 1 pack %s, grabs %v", one.State, grabs)
+	}
+	if st := f.state(t, "S01E01"); st != mediafiles.SlotChosen {
+		t.Fatalf("S01E01 is %s", st)
+	}
+}
+
+// An album search whose track was taken meanwhile grabs no other album
+// release over it.
+func TestHandleAlbum_TrackTakenGrabsNothing(t *testing.T) {
+	ms := &musicServer{answer: func(url.Values) []string {
+		return []string{mp3, flac, "Velvet Cartography - Low Tide Atlas (2019) [FLAC] [CD]#3"}
+	}}
+	f := seedArtist(t, ms.start(t))
+	var grabs []int64
+	sr := &Searcher{Store: f.s, OnChosen: func(_ context.Context, _, rel int64) { grabs = append(grabs, rel) }}
+	beforeSettle = func(int64) {
+		exec(t, f.fixture, "UPDATE slots SET state = 'downloading' WHERE id = ?", f.slots["Low Tide Atlas 1-2"])
+	}
+	t.Cleanup(func() { beforeSettle = nil })
+	if j := f.albumJob(t, sr, lta, nil); j.State != "done" {
+		t.Fatalf("album job %s %+v", j.State, j.Error)
+	}
+	if len(grabs) != 0 || f.state(t, "Low Tide Atlas 1-1") != mediafiles.SlotWanted {
+		t.Fatalf("grabs %v, 1-1 %s", grabs, f.state(t, "Low Tide Atlas 1-1"))
 	}
 }

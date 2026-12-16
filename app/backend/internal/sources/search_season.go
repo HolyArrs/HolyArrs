@@ -461,7 +461,8 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	result["chosen"], result["held"] = chosen, held
 	var left []*epSlot
 	for _, e := range looking {
-		if set.target[e.sl.ID] && !took[e.sl.ID] {
+		// An episode another search took meanwhile is not searched on its own.
+		if set.target[e.sl.ID] && !took[e.sl.ID] && slices.Contains(pickStates, s.slotState(ctx, e.sl.ID)) {
 			left = append(left, e)
 		}
 	}
