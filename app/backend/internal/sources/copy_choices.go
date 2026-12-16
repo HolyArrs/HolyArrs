@@ -56,23 +56,33 @@ func refuseCopyChoice(v mediafiles.Verdict, rule, detail string) mediafiles.Verd
 	return v
 }
 
-// copyChoiceVerdict adds the checks that depend on the Version a movie or show is chosen for. A wrong or unclear edition refuses a movie Release. A name that clearly lacks an audio language the Version needs is refused; an unclear one only warns, because the media inspected at import decides.
-func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rel mediafiles.ReleaseFacts, v mediafiles.Verdict) mediafiles.Verdict {
+// copyChoiceVerdict adds the checks that depend on the Version a movie or show is chosen for, and the existing copy's edition when the Version names none. A wrong or unclear edition refuses a movie Release. A name that clearly lacks an audio language the Version needs is refused; an unclear one only warns, because the media inspected at import decides.
+func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, cur *mediafiles.Current, rel mediafiles.ReleaseFacts, v mediafiles.Verdict) mediafiles.Verdict {
 	movie := ti.Kind == "" || ti.Kind == "movie"
 	if !movie && ti.Kind != "show" {
 		return v
 	}
-	if wanted := strings.TrimSpace(ver.Edition); wanted != "" && movie {
+	wanted := strings.TrimSpace(ver.Edition)
+	fromCopy := false
+	if wanted == "" && cur != nil {
+		wanted = strings.TrimSpace(cur.Edition)
+		fromCopy = wanted != ""
+	}
+	if wanted != "" && movie {
+		thisTarget, selTarget := "this Version", "the selected Version"
+		if fromCopy {
+			thisTarget, selTarget = "the copy in place", "the copy in place"
+		}
 		editions := rel.Parse.Edition
 		switch {
 		case len(editions) == 0:
-			return refuseCopyChoice(v, "edition_unknown", "edition is unknown; choose a Release that states the edition for this Version")
+			return refuseCopyChoice(v, "edition_unknown", "edition is unknown; choose a Release that states the edition for "+thisTarget)
 		case len(editions) > 1:
-			return refuseCopyChoice(v, "edition_ambiguous", "edition is ambiguous for the selected Version")
+			return refuseCopyChoice(v, "edition_ambiguous", "edition is ambiguous for "+selTarget)
 		case importer.EditionKey(editions[0]) == importer.EditionKey(wanted):
-			v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "edition", Effect: "pass", Detail: "edition matches this Version"})
+			v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "edition", Effect: "pass", Detail: "edition matches " + thisTarget})
 		default:
-			return refuseCopyChoice(v, "edition_wrong", "edition does not match the selected Version")
+			return refuseCopyChoice(v, "edition_wrong", "edition does not match "+selTarget)
 		}
 	}
 	original := ""

@@ -227,7 +227,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			rels[i].WholeMinutes = ref.Runtime
 		}
 		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], set)
-		vs[i] = copyChoiceVerdict(c.ti, c.ver, rels[i], mediafiles.Judge(rels[i], set, body))
+		vs[i] = copyChoiceVerdict(c.ti, c.ver, c.cur, rels[i], mediafiles.Judge(rels[i], set, body))
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
