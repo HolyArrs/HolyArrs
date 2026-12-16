@@ -116,8 +116,12 @@ func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMat
 // watched it at least Days ago, and so did someone of each who asked for
 // the show, as for a whole title.
 func finishedEpisode(f *FinishedBy, t mediafiles.CleanupCandidate, e mediafiles.CleanupEpisode, s *cleanupSnap, now time.Time) bool {
+	chosen, ok := s.chosen(f)
+	if !ok {
+		return false
+	}
 	ct := cleanupTitle{id: t.ID, kind: t.Kind, name: t.Name, askers: s.askers[t.ID], eps: []seenKey{{t.ID, e.Season, e.Episode}}}
-	return len(pickWatched([]cleanupTitle{ct}, s.seen, s.chosen(f), s.askerAccts, now.AddDate(0, 0, -f.Days))) == 1
+	return len(pickWatched([]cleanupTitle{ct}, s.seen, chosen, s.askerAccts, now.AddDate(0, 0, -f.Days))) == 1
 }
 
 // planEpisodes puts the delete plan a hand delete would show on the first

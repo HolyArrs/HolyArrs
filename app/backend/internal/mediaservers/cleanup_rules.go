@@ -642,20 +642,9 @@ func meets(k CleanupConditions, t mediafiles.CleanupCandidate, s *cleanupSnap, n
 // finishedByAll is the watched clean-up list's own test for one title:
 // every chosen person finished it at least Days ago, and so did each asker.
 func finishedByAll(f *FinishedBy, t mediafiles.CleanupCandidate, s *cleanupSnap, now time.Time) bool {
-	chosen := s.people
-	if len(f.People) > 0 {
-		chosen = nil
-		for _, a := range s.people {
-			if slices.Contains(f.People, accountKey(a)) {
-				chosen = append(chosen, a)
-			}
-		}
-		// A chosen person the watch history no longer has (a server or
-		// account removed, or a shared Silo account whose plays moved to its
-		// profiles) has finished nothing: leaving them out would pick more.
-		if len(chosen) < len(f.People) {
-			return false
-		}
+	chosen, ok := s.chosen(f)
+	if !ok {
+		return false
 	}
 	ct := cleanupTitle{id: t.ID, kind: t.Kind, name: t.Name, askers: s.askers[t.ID]}
 	for _, e := range t.Episodes {
@@ -665,10 +654,13 @@ func finishedByAll(f *FinishedBy, t mediafiles.CleanupCandidate, s *cleanupSnap,
 }
 
 // chosen are the watch accounts a Finished by condition names; no names
-// means everyone the watch history knows.
-func (s *cleanupSnap) chosen(f *FinishedBy) []watchAccount {
+// means everyone the watch history knows. It is not ok when a chosen person
+// is one the watch history no longer has (a server or account removed, or a
+// shared Silo account whose plays moved to its profiles): they have finished
+// nothing, and leaving them out would pick more.
+func (s *cleanupSnap) chosen(f *FinishedBy) ([]watchAccount, bool) {
 	if len(f.People) == 0 {
-		return s.people
+		return s.people, true
 	}
 	var out []watchAccount
 	for _, a := range s.people {
@@ -676,7 +668,7 @@ func (s *cleanupSnap) chosen(f *FinishedBy) []watchAccount {
 			out = append(out, a)
 		}
 	}
-	return out
+	return out, len(out) >= len(f.People)
 }
 
 // skipWhy is why a rule must leave a title alone, "" when it may pick it.

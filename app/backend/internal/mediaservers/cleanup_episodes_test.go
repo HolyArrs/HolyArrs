@@ -73,6 +73,8 @@ func TestCleanupEpisodeConditions(t *testing.T) {
 		{"finished by everyone 30 days ago", ep(CleanupConditions{FinishedBy: &FinishedBy{Days: 30}}), []int64{51}},
 		{"finished by ana 30 days ago", ep(CleanupConditions{FinishedBy: &FinishedBy{People: []string{"1:ana"}, Days: 30}}), []int64{51, 52}},
 		{"finished by everyone, no wait", ep(CleanupConditions{FinishedBy: &FinishedBy{Days: 0}}), []int64{51, 52}},
+		// Someone named the watch history no longer has finished nothing.
+		{"finished by ana and someone gone", ep(CleanupConditions{FinishedBy: &FinishedBy{People: []string{"1:ana", "1:gone"}, Days: 30}}), []int64{}},
 		{"keep the newest 1", ep(CleanupConditions{KeepNewest: intp(1)}), []int64{51, 52}},
 		{"keep the newest 3", ep(CleanupConditions{KeepNewest: intp(3)}), []int64{}},
 		{"keep the newest 2 and finished by ana", ep(CleanupConditions{KeepNewest: intp(2), FinishedBy: &FinishedBy{People: []string{"1:ana"}, Days: 30}}), []int64{51}},
