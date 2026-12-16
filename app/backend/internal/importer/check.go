@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"log"
 	"path/filepath"
 	"strconv"
@@ -22,6 +23,8 @@ const (
 	// CheckReplace: import the files in Dir in place of the download's.
 	CheckReplace = "replace"
 )
+
+var errChangedDuringCheck = errors.New("the download changed while a plugin checked it; importing it again")
 
 // ReviewHeldPrefix starts the reason of a Slot a check held in Review. Import
 // again on its card is the person deciding: that import skips the check.
@@ -97,7 +100,8 @@ func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, d domain.D
 // where they are and the Slot goes to Review (review) or the Release is
 // turned down and searched again (reject). repl is set when a plugin handed
 // back files to import instead; a ProcessingError says one is still working.
-func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr domain.Downloader, sl mediafiles.Slot, kind string, by domain.Actor) (imp *mediafiles.Import, handled bool, repl *replacement, err error) {
+// seen gets the files as they were when the plugins were asked.
+func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr domain.Downloader, sl mediafiles.Slot, kind string, by domain.Actor, seen checkedFiles) (imp *mediafiles.Import, handled bool, repl *replacement, err error) {
 	// Ask when any Slot of the download still waits for it, not only the
 	// first one: the others of a pack or album may be live while it is not.
 	var live []int64
@@ -121,6 +125,10 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 	// HolyArrs judges the download first, so a plugin only works on files
 	// that would be imported and is never blamed for a download's faults.
 	importing, all := im.importable(ctx, d.ID, live, by)
+	for _, f := range d.FilesSeen {
+		seen.take([]string{inSameNamedFolder(filepath.Join(root, filepath.FromSlash(strings.ReplaceAll(f.Name, `\`, "/"))))})
+	}
+	seen.take(importing)
 	if !all {
 		importing = []string{}
 	}
@@ -130,6 +138,16 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 		// Hold or refuse under the files lock, so no other import of this
 		// download places files between the Slot reads below and the writes.
 		defer im.Store.LockFiles()()
+	}
+	// A side file that turned up while they looked was never offered to them.
+	if (ans.Answer == CheckPass || ans.Answer == CheckReplace) && len(seen) > 0 {
+		var now []string
+		if ReadSideFiles(ctx, im.Store.Read()).On { // only those can join a download's files
+			now, _ = im.importable(ctx, d.ID, live, by)
+		}
+		if !seen.same(now) {
+			return nil, false, nil, errChangedDuringCheck
+		}
 	}
 	switch ans.Answer {
 	case CheckWait:
