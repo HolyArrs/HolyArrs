@@ -2920,5 +2920,8 @@
 	"server.sources.send-the-site-s-cookie-as": "send the site's cookie as one line",
 	"server.sources.this-code-is-for-at-send": "this code is for {name} at {url}; send the cookie from that site",
 	"server.sources.this-source-does-not-sign-in": "this Source does not sign in with a browser cookie",
-	"server.sources.this-source-no-longer-signs-in": "this Source no longer signs in with a browser cookie"
+	"server.sources.this-source-no-longer-signs-in": "this Source no longer signs in with a browser cookie",
+	"server.mediaservers.give-both-sides-of-the-path": "give both sides of the path map, or neither",
+	"server.mediaservers.use-each-holyarrs-path-only-once": "use each HolyArrs path only once",
+	"server.mediaservers.keep-the-first-path-pair-or": "keep the first path pair or clear the extra path mappings too"
 }

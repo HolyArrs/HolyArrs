@@ -15,9 +15,9 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
-	import { OwnedLibraries, PlexServerPick, ReadLibraries, monitorsPlayback, ownsKind, setPlaybackSources, type MediaServerView } from '#lib/mediaservers/index.ts';
+	import { OwnedLibraries, PlexServerPick, ReadLibraries, monitorsPlayback, ownsKind, setPlaybackSources, type MediaServerPath, type MediaServerView } from '#lib/mediaservers/index.ts';
 	import { to } from '#lib/core/paths.ts';
-	import { onMount } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
@@ -49,8 +49,6 @@
 		on_import: true,
 		on_rename: true,
 		on_delete: true,
-		path_from: '',
-		path_to: '',
 		allow_local_network: true,
 		web_url: '',
 		plain_password: false,
@@ -294,10 +292,28 @@
 		if (p && !form.name.trim()) form.name = p.name ?? p.id;
 	}
 
+	const emptyPath = (): MediaServerPath => ({ path_from: '', path_to: '' });
+	let paths = $state([emptyPath()]);
+
+	function serverPaths(m: MediaServerView): MediaServerPath[] {
+		const first = m.path_from ? [{ path_from: m.path_from, path_to: m.path_to }] : [];
+		return [...first, ...(m.extra_path_mappings ?? [])];
+	}
+
+	async function changePaths(remove?: number) {
+		if (remove === undefined) paths.push(emptyPath());
+		else paths.splice(remove, 1);
+		if (!paths.length) paths.push(emptyPath());
+		await tick();
+		const focus = Math.min(remove ?? paths.length - 1, paths.length - 1);
+		document.getElementById(`ms-from-${focus}`)?.focus();
+	}
+
 	function startAdd() {
 		isNew = true;
-		editing = { ...blank(), id: 0 } as MediaServerView;
+		editing = { ...blank(), ...emptyPath(), id: 0 } as MediaServerView;
 		form = blank();
+		paths = [emptyPath()];
 		pluginPick = '';
 		providers = null;
 		formError = '';
@@ -306,6 +322,8 @@
 	function startChange(m: MediaServerView) {
 		isNew = false;
 		editing = m;
+		paths = serverPaths(m).map((pair) => ({ ...pair }));
+		if (!paths.length) paths.push(emptyPath());
 		const { monitor_playback: _monitor, ...server } = m;
 		form = { ...server, token: '', username: '', use_plex_sign_in: false }; // Empty keeps the stored token.
 		formError = '';
@@ -316,10 +334,12 @@
 		busy = true;
 		formError = '';
 		try {
+			const [first, ...extra_path_mappings] = isNew && form.kind === 'subsonic' ? [emptyPath()] : paths;
+			const data = { ...form, ...first, extra_path_mappings };
 			// The Plex sign-in stands in for the token only for a picked Plex server.
-			if (isNew) await api.post('/media-servers', { ...form, use_plex_sign_in: form.kind === 'plex' && form.use_plex_sign_in });
+			if (isNew) await api.post('/media-servers', { ...data, use_plex_sign_in: form.kind === 'plex' && form.use_plex_sign_in });
 			else {
-				await api.put(`/media-servers/${editing!.id}`, form);
+				await api.put(`/media-servers/${editing!.id}`, data);
 				const id = editing!.id;
 				results = Object.fromEntries(Object.entries(results).filter(([k]) => Number(k) !== id));
 			}
@@ -461,15 +481,21 @@
 				<label class="checkline"><input type="checkbox" bind:checked={form.on_delete} /><span><b>{t('settings.mediaServers.aDelete')}</b><br /><span class="hint">{t('settings.mediaServers.aDeleteHint')}</span></span></label>
 			</fieldset>
 			{#if form.kind !== 'subsonic'}
-				<div class="two">
-					<Field id="ms-from" label={t('settings.mediaServers.pathFrom')}>
-						<input id="ms-from" class="input mono" bind:value={form.path_from} placeholder="/data/movies" autocomplete="off" />
-					</Field>
-					<Field id="ms-to" label={t('settings.mediaServers.pathTo')}>
-						<input id="ms-to" class="input mono" bind:value={form.path_to} placeholder="/movies" autocomplete="off" />
-					</Field>
-				</div>
+				{#each paths as pair, i (pair)}
+					<div class="mapping">
+						<div class="two">
+							<Field id={`ms-from-${i}`} label={t('settings.mediaServers.pathFrom')}>
+								<input id={`ms-from-${i}`} class="input mono" bind:value={pair.path_from} required={paths.length > 1 || !!pair.path_to} placeholder="/data/movies" autocomplete="off" />
+							</Field>
+							<Field id={`ms-to-${i}`} label={t('settings.mediaServers.pathTo')}>
+								<input id={`ms-to-${i}`} class="input mono" bind:value={pair.path_to} required={paths.length > 1 || !!pair.path_from} placeholder="/movies" autocomplete="off" />
+							</Field>
+						</div>
+						<IconButton icon="x" tipSide="below-end" label={t('settings.mediaServers.removePath', { n: i + 1 })} disabled={paths.length === 1 && !pair.path_from && !pair.path_to} onclick={() => changePaths(i)} />
+					</div>
+				{/each}
 				<p class="hint">{t('settings.mediaServers.pathHint')}</p>
+				<Button type="button" variant="secondary" icon="plus" onclick={() => changePaths()}>{t('settings.mediaServers.addPath')}</Button>
 			{/if}
 			{#if form.kind !== 'plugin'}
 			<label class="checkline">
@@ -506,7 +532,10 @@
 					{#if results[m.id]}<TestTag ok={results[m.id].ok} text={results[m.id].text} hover={results[m.id].hover} app={kindName(m.kind)} extra={results[m.id].extra} testid="media-test" />{/if}
 				</div>
 				<p class="small muted mono addr">{m.url}</p>
-				<p class="small muted">{moments(m)}{m.path_from ? ` · ${t('settings.mediaServers.pathMap', { from: m.path_from, to: m.path_to })}` : ''}</p>
+				<p class="small muted">{moments(m)}</p>
+				{#each serverPaths(m) as pair (pair.path_from)}
+					<p class="small muted addr">{t('settings.mediaServers.pathMap', { from: pair.path_from, to: pair.path_to })}</p>
+				{/each}
 				{#if results[m.id] && !results[m.id].ok}
 					<p class="small bad-text" data-testid="media-result">{serverWords(results[m.id].text)}<ConnectHelp text={results[m.id].text} /></p>
 				{:else if m.last_error}
@@ -665,9 +694,15 @@
 		padding: 0;
 		margin: var(--s-5) 0 0;
 	}
+	.mapping {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) auto;
+		align-items: end;
+		gap: var(--s-2);
+	}
 	.two {
 		display: grid;
-		grid-template-columns: 1fr 1fr;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: var(--s-3);
 		margin-top: var(--s-4);
 	}
@@ -717,7 +752,7 @@
 	}
 	@media (max-width: 600px) {
 		.two {
-			grid-template-columns: 1fr;
+			grid-template-columns: minmax(0, 1fr);
 		}
 	}
 </style>

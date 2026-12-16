@@ -250,6 +250,7 @@ for (const line of ['the server did not answer', 'the server is on the local net
 	"the server's answer was too big to read", 'the server turned down the token', 'the server answered {code}', 'the token could not be read',
 	"paste the server's token (Plex) or API key (Jellyfin, Emby)", 'the address must be an http or https link with a host, like http://192.168.1.10:32400'])
 	handLines[line] = 'mediaservers';
+for (const line of ['keep the first path pair or clear the extra path mappings too', 'use each HolyArrs path only once', 'give both sides of the path map, or neither']) handLines[line] = 'mediaservers';
 // mediaservers plugin_server.go: a media server served by a plugin that is stopped, and a watch history read that looked broken (markError).
 for (const line of ['plugin not running', 'the plugin gave {n} watch history rows, down from {had}; the old ones are kept']) handLines[line] = 'mediaservers';
 // downloads Covers: the short line naming what a season or album download holds.

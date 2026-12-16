@@ -3173,6 +3173,13 @@
           "enabled": {
             "type": "boolean"
           },
+          "extra_path_mappings": {
+            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins.",
+            "items": {
+              "$ref": "#/components/schemas/MediaServerPath"
+            },
+            "type": "array"
+          },
           "id": {
             "type": "integer"
           },
@@ -3236,6 +3243,13 @@
           "enabled": {
             "type": "boolean"
           },
+          "extra_path_mappings": {
+            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins. On edit, omit this array to keep the extra pairs or send [] to clear them. Omit both primary fields to keep the first pair. To clear all mappings, send two empty strings and [].",
+            "items": {
+              "$ref": "#/components/schemas/MediaServerPath"
+            },
+            "type": "array"
+          },
           "kind": {
             "description": "Set when adding only.",
             "enum": [
@@ -3288,6 +3302,23 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "MediaServerPath": {
+        "properties": {
+          "path_from": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "path_to": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path_from",
+          "path_to"
+        ],
         "type": "object"
       },
       "Message": {

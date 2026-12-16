@@ -76,6 +76,10 @@ Pick which changes the server hears about: **An import**, **A rename**, **A dele
 
 Fill **HolyArrs path** and **Same folder on the server** only when the two see files under different paths. If HolyArrs sees `/movies` and the server sees `/media/movies`, enter `/movies` first and `/media/movies` second. Fill both or neither.
 
+Choose **Add path mapping** for each additional folder. For example, the same server can see `/tv-i` as `/mnt/media/i/data/tv` and `/movies-h` as `/mnt/media/h/data/movies`. Use the remove button beside a pair to drop it, then select **Save**.
+
+HolyArrs uses the most specific matching folder, regardless of row order. A pair for `/tv/kids` takes priority over `/tv` for shows under `/tv/kids`. Neither matches `/tv-old`. Paths without a match stay as they are. Changing a mapping leaves files in place.
+
 ### Address for browsers
 
 Jellyfin, Emby and Silo only. Enter the address people open the server at on their phone or computer, like `https://jellyfin.example.com`. Library title pages the server has then show an **Open in Jellyfin** (or **Open in Emby**, **Open in Silo**) button that opens the title in the server's web app, in a new tab. Only people who manage the Library see the button. Leave it empty for no button. Plex has no button.
