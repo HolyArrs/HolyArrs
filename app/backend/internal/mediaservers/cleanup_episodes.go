@@ -1,0 +1,285 @@
+package mediaservers
+
+import (
+	"context"
+	"database/sql"
+	"fmt"
+	"log"
+	"slices"
+	"sort"
+	"time"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+)
+
+// An episode rule picks a show's episodes instead of the show. The show
+// stays in the Library and keeps getting new episodes; the episodes it
+// deletes stop being kept up to date, so they are not downloaded again.
+// The show's own reasons to be left alone (Keep, a Download on its way, an
+// ask not available yet, added today) hold for each of its episodes.
+
+// RemoveEpisodesFunc deletes episodes of a show and keeps the show
+// (library.Service.RemoveEpisodes); apply false only plans.
+type RemoveEpisodesFunc func(ctx context.Context, titleID int64, sc library.RemoveScope, c library.RemoveChoice, apply bool, by domain.Actor) (library.RemovePlan, error)
+
+// maxKeepNewest bounds Keep the newest; a long-running show has a few
+// thousand episodes at most.
+const maxKeepNewest = 1000
+
+// checkEpisodeRule refuses an episode rule that cannot be saved. Only the
+// conditions that make sense for one episode are taken; Leaving soon on a
+// media server and never adding again are for whole titles.
+func checkEpisodeRule(r CleanupRule, watchOn bool) error {
+	k := r.Conditions
+	switch {
+	case r.Kind != "show":
+		return ruleError("a rule that applies to episodes is for shows")
+	case k.LastWatchedDays != nil || k.AddedUnwatchedDays != nil || len(k.AskedBy) > 0 || k.InCollection != "":
+		return ruleError("a rule that applies to episodes takes Finished by and Keep the newest only")
+	case r.NeverAdd:
+		return ruleError("never add again is for a rule that applies to whole titles")
+	case r.PlexLabel:
+		return ruleError("Leaving soon on media servers is for a rule that applies to whole titles")
+	case k.FinishedBy == nil && k.KeepNewest == nil:
+		return ruleError("a rule needs at least one condition")
+	case k.KeepNewest != nil && (*k.KeepNewest < 1 || *k.KeepNewest > maxKeepNewest):
+		return ruleError(fmt.Sprintf("keep the newest 1 to %d episodes", maxKeepNewest))
+	case k.FinishedBy != nil && (k.FinishedBy.Days < 0 || k.FinishedBy.Days > 3650):
+		return ruleError("days are 0 to 3650")
+	case k.FinishedBy != nil && !watchOn:
+		return ruleError("turn on watch history first: watch conditions need it")
+	}
+	return nil
+}
+
+// inScope says a rule looks at a title.
+func inScope(r CleanupRule, t mediafiles.CleanupCandidate) bool {
+	return t.Kind == r.Kind && (r.LibraryFolderID == nil || slices.Contains(t.Folders, *r.LibraryFolderID))
+}
+
+// episodeCount is how many episodes an episode rule looks at.
+func (s *cleanupSnap) episodeCount(r CleanupRule) int {
+	n := 0
+	for _, t := range s.titles {
+		if inScope(r, t) {
+			n += len(s.episodes[t.ID])
+		}
+	}
+	return n
+}
+
+// evaluateEpisodes lists the episodes an episode rule picks, show by show,
+// each with the conditions met and, for those left alone, why.
+func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMatch {
+	out := []CleanupMatch{}
+	k := r.Conditions
+	for _, t := range s.titles {
+		if !inScope(r, t) {
+			continue
+		}
+		eps := slices.Clone(s.episodes[t.ID])
+		sort.Slice(eps, func(i, j int) bool {
+			if eps[i].Season != eps[j].Season {
+				return eps[i].Season < eps[j].Season
+			}
+			return eps[i].Episode < eps[j].Episode
+		})
+		if k.KeepNewest != nil {
+			eps = eps[:max(len(eps)-*k.KeepNewest, 0)]
+		}
+		skip := skipWhy(t, s, now)
+		for _, e := range eps {
+			var why []string
+			if k.FinishedBy != nil {
+				if !s.watchOn || !finishedEpisode(k.FinishedBy, t, e, s, now) {
+					continue
+				}
+				why = append(why, "finished_by")
+			}
+			if k.KeepNewest != nil {
+				why = append(why, "keep_newest")
+			}
+			m := CleanupMatch{TitleID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, EpisodeID: e.ItemID, Season: e.Season, Episode: e.Episode,
+				Bytes: e.Bytes, Why: why, Skip: skip}
+			if m.Skip == "" && e.Protected {
+				m.Skip = "protected"
+			}
+			out = append(out, m)
+		}
+	}
+	return out
+}
+
+// finishedEpisode is Finished by for one episode: every chosen person
+// watched it at least Days ago, and so did someone of each who asked for
+// the show, as for a whole title.
+func finishedEpisode(f *FinishedBy, t mediafiles.CleanupCandidate, e mediafiles.CleanupEpisode, s *cleanupSnap, now time.Time) bool {
+	ct := cleanupTitle{id: t.ID, kind: t.Kind, name: t.Name, askers: s.askers[t.ID], eps: []seenKey{{t.ID, e.Season, e.Episode}}}
+	return len(pickWatched([]cleanupTitle{ct}, s.seen, s.chosen(f), s.askerAccts, now.AddDate(0, 0, -f.Days))) == 1
+}
+
+// planEpisodes puts the delete plan a hand delete would show on the first
+// episode of each show: one plan for the show's picked episodes together,
+// since a file can hold more than one of them.
+func (c *Cleanup) planEpisodes(ctx context.Context, matches []CleanupMatch) {
+	if c.RemoveEpisodes == nil {
+		return
+	}
+	first := map[int64]int{}
+	ids := map[int64][]int64{}
+	var order []int64
+	for i, m := range matches {
+		if _, ok := first[m.TitleID]; !ok {
+			first[m.TitleID] = i
+			order = append(order, m.TitleID)
+		}
+		ids[m.TitleID] = append(ids[m.TitleID], m.EpisodeID)
+	}
+	for n, title := range order {
+		if n >= cleanupPreviewMax {
+			return
+		}
+		p, err := c.RemoveEpisodes(ctx, title, library.RemoveScope{EpisodeIDs: ids[title]}, library.RemoveChoice{DeleteFiles: true}, false, domain.System)
+		if err == nil {
+			matches[first[title]].Plan = &p
+		}
+	}
+}
+
+// runEpisodes is a run's pass of the episode rules that are on: new picks
+// are marked Leaving soon, marks that no longer match are dropped, and the
+// episodes whose wait is over are deleted, within the run's limits.
+func (c *Cleanup) runEpisodes(ctx context.Context, by domain.Actor, rules []CleanupRule, marks map[int64]episodeMark, snap *cleanupSnap, now time.Time, res *CleanupRunResult) error {
+	byID := map[int64]CleanupRule{}
+	want := map[int64]CleanupMatch{}
+	ruleOf := map[int64]int64{}
+	for _, r := range rules {
+		byID[r.ID] = r
+		if r.State != "on" || r.AppliesTo != "episodes" {
+			continue
+		}
+		var picked []CleanupMatch
+		for _, m := range evaluate(r, snap, now) {
+			if m.Skip == "" {
+				picked = append(picked, m)
+			}
+		}
+		if n := snap.scopeCount(r); ruleTooWide(r, len(picked), n) {
+			res.Stopped = append(res.Stopped, r.Name)
+			c.event(ctx, by, domain.EventCleanupStopped, fmt.Sprintf("Clean-up rule %s picked %d of %d episodes and was held back", r.Name, len(picked), n),
+				map[string]any{"rule_id": r.ID, "picked": len(picked), "episodes": n})
+			continue
+		}
+		for _, m := range picked {
+			if _, ok := want[m.EpisodeID]; !ok {
+				want[m.EpisodeID], ruleOf[m.EpisodeID] = m, r.ID
+			}
+		}
+	}
+	var newNames []string
+	err := c.Store.Write(ctx, func(tx *sql.Tx) error {
+		for id := range marks {
+			if _, ok := want[id]; !ok {
+				if err := dropEpisodeMark(tx, id); err != nil {
+					return err
+				}
+				delete(marks, id)
+				res.Unmarked++
+			}
+		}
+		for id, m := range want {
+			r := byID[ruleOf[id]]
+			mk := episodeMark{ItemID: id, TitleID: m.TitleID, RuleID: r.ID, Why: m.Why, Bytes: m.Bytes, MarkedAt: now, LeavesAt: now.AddDate(0, 0, r.GraceDays)}
+			if old, had := marks[id]; had {
+				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, old.LeavesAt
+			} else {
+				res.Marked++
+				newNames = append(newNames, fmt.Sprintf("%s S%02dE%02d", m.Name, m.Season, m.Episode))
+			}
+			if err := putEpisodeMark(tx, mk); err != nil {
+				return err
+			}
+			marks[id] = mk
+		}
+		return nil
+	})
+	if err != nil {
+		return err
+	}
+	if len(newNames) > 0 {
+		sort.Strings(newNames)
+		c.event(ctx, by, domain.EventCleanupMarked, fmt.Sprintf("%d episodes are leaving soon", len(newNames)), map[string]any{"episodes": newNames})
+	}
+	c.removeDueEpisodes(ctx, by, marks, now, res)
+	return nil
+}
+
+// removeDueEpisodes deletes the marked episodes whose wait is over, a show's
+// due episodes in one delete, oldest waits first. Each show counts as one
+// title against the run's limit on titles, after the titles it deleted, and
+// the episodes have the run's limit on size of their own.
+func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks map[int64]episodeMark, now time.Time, res *CleanupRunResult) {
+	if c.RemoveEpisodes == nil {
+		return
+	}
+	type show struct {
+		id    int64
+		first time.Time
+		ids   []int64
+		bytes int64
+	}
+	shows := map[int64]*show{}
+	for _, m := range marks {
+		if m.LeavesAt.After(now) {
+			continue
+		}
+		sh := shows[m.TitleID]
+		if sh == nil {
+			sh = &show{id: m.TitleID, first: m.LeavesAt}
+			shows[m.TitleID] = sh
+		}
+		if m.LeavesAt.Before(sh.first) {
+			sh.first = m.LeavesAt
+		}
+		sh.ids = append(sh.ids, m.ItemID)
+		sh.bytes += m.Bytes
+	}
+	due := make([]*show, 0, len(shows))
+	for _, sh := range shows {
+		slices.Sort(sh.ids)
+		due = append(due, sh)
+	}
+	sort.Slice(due, func(i, j int) bool {
+		if !due[i].first.Equal(due[j].first) {
+			return due[i].first.Before(due[j].first)
+		}
+		return due[i].id < due[j].id
+	})
+	var bytes int64
+	done := res.Removed
+	for _, sh := range due {
+		if done >= cleanupMaxTitles || bytes+sh.bytes > cleanupMaxBytes || ctx.Err() != nil {
+			return // the rest goes on the next run
+		}
+		if _, err := c.RemoveEpisodes(ctx, sh.id, library.RemoveScope{EpisodeIDs: sh.ids}, library.RemoveChoice{DeleteFiles: true}, true, by); err != nil {
+			log.Printf("clean-up rules: episodes of title %d: %v", sh.id, err)
+			continue
+		}
+		done++
+		bytes += sh.bytes
+		res.RemovedEpisodes += len(sh.ids)
+		_ = c.Store.Write(context.WithoutCancel(ctx), func(tx *sql.Tx) error {
+			for _, id := range sh.ids {
+				if err := dropEpisodeMark(tx, id); err != nil {
+					return err
+				}
+			}
+			return nil
+		})
+		for _, id := range sh.ids {
+			delete(marks, id)
+		}
+	}
+}

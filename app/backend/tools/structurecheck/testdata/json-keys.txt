@@ -218,6 +218,7 @@ app_profiles
 app_token
 app_version
 applied
+applies_to
 apply
 applyTags
 approval
@@ -716,6 +717,7 @@ episode_count
 episode_default_minutes
 episode_group
 episode_group_id
+episode_id
 episode_ids
 episode_info
 episode_name
@@ -1117,6 +1119,7 @@ keep
 keep_audio
 keep_complete
 keep_edition
+keep_newest
 keep_specials
 keep_up_to_date
 kept
@@ -1957,6 +1960,7 @@ remove_search_again
 remove_stalled
 remove_turn_down
 removed
+removed_episodes
 rename_on_import
 replace
 replace_under_min
