@@ -33,3 +33,22 @@ func TestInspectReaderAtReadsManyTracks(t *testing.T) {
 		t.Fatalf("tracks %d, audio %d, subtitles %d, video %q", len(got.Tracks), got.AudioTracks, len(got.SubtitleTracks), got.VideoCodec)
 	}
 }
+
+// Past the cap the first tracks still give the details, as for AVI and TS.
+func TestInspectReaderAtKeepsFirstTracksPastTheCap(t *testing.T) {
+	mkv := [][]byte{mkvEntry(1, 1, "V_MPEGH/ISO/HEVC")}
+	mp4 := [][]byte{mp4Track("vide", "hvc1", "", "und")}
+	for i := 1; i <= maxTracks; i++ {
+		mkv = append(mkv, mkvEntry(0x11, uint64(i+1), "S_TEXT/UTF8"))
+		mp4 = append(mp4, mp4Track("soun", "mp4a", "", "eng"))
+	}
+	for name, data := range map[string][]byte{
+		"matroska": matroskaFixture("matroska", mkv...),
+		"mp4":      append(mp4Box("ftyp", []byte("isom\x00\x00\x00\x00isom")), mp4Movie(mp4...)...),
+	} {
+		got, err := InspectReaderAt(bytes.NewReader(data), int64(len(data)))
+		if err != nil || len(got.Tracks) != maxTracks || got.VideoCodec != "hevc" || got.Status != "partial" {
+			t.Fatalf("%s: %d tracks, video %q, status %q, error %v", name, len(got.Tracks), got.VideoCodec, got.Status, err)
+		}
+	}
+}

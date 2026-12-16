@@ -92,7 +92,8 @@ func (p *mp4Parser) parseMovie(start, end int64, depth int, h *headers) error {
 		case "trak":
 			p.tracks++
 			if p.tracks > maxTracks {
-				return overLimit("inspect mp4: track budget exceeded")
+				h.skipped = true
+				return nil
 			}
 			track, err := p.parseTrack(box.payloadStart, box.end, depth+1)
 			if err != nil {

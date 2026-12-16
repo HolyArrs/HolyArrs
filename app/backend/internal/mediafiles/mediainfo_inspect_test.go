@@ -277,8 +277,9 @@ func TestInspectReaderAtRejectsTrackAndStringBudgets(t *testing.T) {
 		tracks[i] = mkvTrack(2, "A_AAC", "eng", "", nil)
 	}
 	tooManyTracks := matroskaFixture("matroska", tracks...)
-	if _, err := InspectReaderAt(bytes.NewReader(tooManyTracks), int64(len(tooManyTracks))); err == nil || !strings.Contains(err.Error(), "track budget") {
-		t.Fatalf("track budget error = %v", err)
+	// Tracks past the cap are skipped; the rest is still read.
+	if got, err := InspectReaderAt(bytes.NewReader(tooManyTracks), int64(len(tooManyTracks))); err != nil || len(got.Tracks) != maxTracks || got.Status != "partial" {
+		t.Fatalf("over the track cap: %d tracks, status %q, error %v", len(got.Tracks), got.Status, err)
 	}
 
 	// A string over the cap is cut, not refused.
@@ -419,6 +420,8 @@ func ebmlSize(size int) []byte {
 		return []byte{0x80 | byte(size)}
 	case size < 0x3fff:
 		return []byte{0x40 | byte(size>>8), byte(size)}
+	case size < 0x1fffff:
+		return []byte{0x20 | byte(size>>16), byte(size >> 8), byte(size)}
 	default:
 		panic("test EBML payload too large")
 	}
