@@ -3,7 +3,7 @@
 	// Releases found for an episode, season or album, with pick and turn down actions.
 	import { untrack } from 'svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import { chooseWarnings, facts, keyReasons, pager, verdict, verdictTone } from './releases.ts';
+	import { allChosen, chooseWarnings, facts, keyReasons, pager, verdict, verdictTone } from './releases.ts';
 	import type { ReleaseSource, ReleaseScope as Scope } from './releases.ts';
 	import { api, ApiError, message } from '../core/api.ts';
 	import { bytes } from '../core/format.ts';
@@ -184,7 +184,7 @@
 	{/if}
 	{#if total}<p class="xs muted">{t('mediafiles.showReleases.found', { n: total })}</p>{/if}
 	<p class="small muted" aria-live="polite" data-testid="search-running">
-		{running.length ? t('mediafiles.showReleases.searching') : ''}
+		{running.length ? t('mediafiles.showReleases.searching') : allChosen(releases) ? t('mediafiles.releaseSheet.allChosen') : ''}
 	</p>
 	{#if loaded && releases.length === 0 && !running.length}
 		<p class="small muted">{t('mediafiles.showReleases.nothing')}</p>

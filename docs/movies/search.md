@@ -23,12 +23,15 @@ You should see the movie on **Downloads** within a minute. If nothing passes the
 
    | Label | Means |
    | --- | --- |
-   | Would be chosen | The one HolyArrs would pick. |
+   | Recommended or Would be chosen | The one HolyArrs would pick. |
+   | Previously chosen | This release was picked earlier. Check **Downloads** for its status. |
    | Passed over | Passed the Pick rules, lost to a better one. |
    | Turned away by the rules | Failed the Pick rules, or matched no movie. |
    | Turned down | Someone said never to pick it for this movie. |
 
-3. Press **Choose** on the one you want, then confirm.
+3. Press **Pick** on the one you want. If the list shows **Choose**, press it and review the confirmation dialog.
+
+**Good matches** can include previous choices. If every release shown was already chosen, switch to **All** to review any releases that did not pass.
 
 You should see the movie on **Downloads**. Each release lists its Source, size, seeders, points and the reasons that decided it.
 
@@ -60,7 +63,9 @@ To search every missing title now, open **Library**, filter to **Missing** and p
 
 ### Confirm warnings
 
-The confirm box warns you when the release failed the Pick rules or was turned down. The button then says **Choose anyway**. It also warns when the movie is not out yet, or when the Version already has a good enough copy that this one would replace.
+If the release failed the Pick rules or was turned down, **Pick** shows the reasons in the row. Press **Pick anyway** to send it.
+
+In the **Choose** dialog, the override button says **Choose anyway**. The dialog also warns when the movie is not out yet or the Version already has a good enough copy that this one would replace.
 
 ### Turn down a release
 

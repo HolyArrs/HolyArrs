@@ -38,6 +38,7 @@
 		children,
 		advanced,
 		advancedId,
+		advancedName,
 		footer,
 		folds = false
 	}: {
@@ -49,6 +50,8 @@
 		children?: Snippet;
 		advanced?: Snippet;
 		advancedId?: string;
+		// Says what is inside, as in "Advanced: search timing".
+		advancedName?: string;
 		footer?: Snippet;
 		/** Starts folded to its title and status; people open the ones they need (remembered per person). */
 		folds?: boolean;
@@ -86,7 +89,7 @@
 	{#if children && !shut}<div class="body" id="{uid}-b">{@render children()}</div>{/if}
 	{#if advanced && !shut}
 		<details class="advanced" {open} ontoggle={toggled} data-testid="advanced">
-			<summary><Icon name="chevronRight" size={15} /><span>{t('ui.settingsCard.advanced')}</span></summary>
+			<summary><Icon name="chevronRight" size={15} /><span>{advancedName ? t('ui.settingsCard.advancedNamed', { name: advancedName }) : t('ui.settingsCard.advanced')}</span></summary>
 			<div class="adv-body">{@render advanced()}</div>
 		</details>
 	{/if}

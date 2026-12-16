@@ -17,7 +17,7 @@
 	import { api } from '#lib/core/api.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { catalogPath, emptyFilter, type CatalogFilter } from './catalog.ts';
-	import { langName } from './title-words.ts';
+	import { countryName, langName } from './title-words.ts';
 	import type { Genre } from './genres.ts';
 
 	/** What the page knows about a card: its live state, where it opens and what this person may do with it. */
@@ -117,6 +117,7 @@
 		if (f.min > 0 || f.max < 10) out.push({ key: 'score', label: t('discover.catalog.scoreRange', { min: f.min, max: f.max }), next: { ...f, min: 0, max: 10 } });
 		for (const l of f.lang) out.push({ key: `l${l}`, label: langName(l), next: { ...f, lang: without(f.lang, l) } });
 		for (const l of f.nolang) out.push({ key: `n${l}`, label: langName(l), excluded: true, next: { ...f, nolang: without(f.nolang, l) } });
+		if (f.origin) out.push({ key: 'origin', label: countryName(f.origin), next: { ...f, origin: '' } });
 		return out;
 	});
 </script>

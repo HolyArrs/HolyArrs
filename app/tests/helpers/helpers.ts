@@ -151,7 +151,7 @@ export async function signIn(page: Page, o: Owner) {
 
 /** libraryStatus picks a Library status in the toolbar's Sort and filter panel (all, missing, not_out_yet, better, have). */
 export async function libraryStatus(scope: Page | Locator, value: 'all' | 'missing' | 'gaps' | 'not_out_yet' | 'better' | 'have') {
-	const names = { all: /^All/, missing: /^Missing/, gaps: /^Has missing episodes/, not_out_yet: /^Upcoming/, better: /^Better copy/, have: /^In library/ };
+	const names = { all: /^All/, missing: /^Missing/, gaps: /^Has missing episodes/, not_out_yet: /^Upcoming/, better: /^Below good enough/, have: /^In library/ };
 	await scope.getByRole('button', { name: /^Sort( &|)/ }).first().click();
 	await scope.getByRole('region', { name: 'Filter' }).getByRole('button', { name: names[value] }).first().click();
 	await ('keyboard' in scope ? scope : scope.page()).keyboard.press('Escape');

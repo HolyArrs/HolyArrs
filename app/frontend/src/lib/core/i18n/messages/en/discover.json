@@ -18,6 +18,8 @@
 	"discover.catalog.from": "From",
 	"discover.catalog.to": "To",
 	"discover.catalog.originalLanguage": "Original language",
+	"discover.catalog.originCountry": "Country of origin",
+	"discover.catalog.anyCountry": "Any country",
 	"discover.catalog.clearAll": "Clear all",
 	"discover.catalog.showResults": "Show results",
 	"discover.catalog.fromValue": "From {value}",

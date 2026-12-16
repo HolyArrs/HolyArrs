@@ -47,6 +47,8 @@ Old apps often run in other containers and see folders under other names. A rule
 | "Unmonitor deleted episodes" and "Unmonitor deleted movies" | **Stop looking for them** in **Deleted episodes** and **Deleted movies** under **Settings > Naming**, listed with Naming. |
 | Discord, webhook and email notifications | **Alerts**, off until you type the link, address or mail password. |
 
+HolyArrs checks adopted files against the **Pick rules** assigned during import. A file below **Good enough** stays in the Library. HolyArrs looks for a better copy when **Keep up to date** is on.
+
 An indexer is a site that lists releases; in HolyArrs it is a **Source**.
 
 A movie in both a 1080p Radarr and a 4K Radarr comes over as one title: the 1080p copy is its main Version and the 4K copy a 4K Version, each file staying where it is. For a title already in the Library, or one an earlier import brought without its 4K copy, add the 4K copy on the title page. When both Radarrs keep the movie in the same folder, only the 1080p copy comes over, with the file the 1080p Radarr recorded: a 4K Version needs a folder of its own, so move the 4K file to one and add it on the title page. If that folder holds only the 4K file (the 1080p file is gone), the main Version links the 4K file, so leave it where it is.

@@ -53,6 +53,7 @@ Silo is still before its first stable release, so its API may change. HolyArrs m
 People can [sign in with Silo](../users/sign-in.md#sign-in-with-silo-preview), and be linked to their Silo account. Silo also gets the [Open in Silo](#address-for-browsers) button and can [count libraries as owned](#count-libraries-as-owned).
 
 - **Watched**: Silo's API has no list of what each account marked as watched, so HolyArrs counts the plays Silo recorded as finished. A title marked as watched by hand in Silo, without playing it to the end, does not count.
+- **Profiles**: each Silo profile counts as its own watch account, so a clean-up rule's **Finished by** can pick one person on an account a household shares. The account's main profile keeps the account's name; another profile shows under its own name.
 
 ## Media servers from plugins
 
@@ -140,6 +141,8 @@ Open **Details** on a live card or a recorded play to see video, audio, and subt
 
 When the selected Plex file matches a present Library file, HolyArrs shows its version. Use the connection's path map if Plex and HolyArrs see the same files under different paths. A title match still links to the Library when a file match is unavailable.
 
+**Import from Tautulli.** If Tautulli has kept history for a Plex server, switch monitoring on for it, then select **Import from Tautulli** next to the server. Enter the address of Tautulli and its API key (in Tautulli: **Settings > Web Interface > API**). HolyArrs adds the finished movie and episode plays it does not already have, so running it again adds only new ones. The key is used for the import and is not saved. Keep the page open until it finishes; **Stop** ends it after the page being read, and running it again picks up the rest. Imported plays show the person, device, playback method and watch time, without stream details or a progress position. **Clear playback history** removes them too.
+
 ### Reach the local network
 
 On by default, since media servers are almost always at home. Turn it off for a server on the internet. HolyArrs never calls cloud metadata addresses, whatever this says.
@@ -183,6 +186,7 @@ The card shows the last check or the last error. Each update also lands in [Hist
 | A title on the server does not show as owned | The server has no TMDB, TVDB or IMDb id for it (fix the match on the server), or its library is not counted as owned, or the next read has not run yet |
 | "only Plex, Jellyfin, Emby and Silo libraries can count as owned" | Kodi and Navidrome servers are only told to look again; they cannot count as owned |
 | The server scans, but nothing new shows | The paths differ. Set the path pair |
+| "Silo rejected the folder scan (HTTP 400)" in History | Open the Event and check **Folder** against the path inside Silo. If they differ, set the [path pair](#paths). A 400 can have other causes. Check the error code under **Why** if shown |
 | "Another app answered" when testing Silo | The address points at Silo's Jellyfin-compatible port. Use the port of Silo's web app |
 | "Key or password refused" when testing Silo | The key is scoped or not an admin's. Make a full-access key |
 

@@ -28,16 +28,19 @@ You should see the episodes on **Downloads** within a minute, and in the **Searc
 
    | Label | Means |
    | --- | --- |
-   | Would be chosen | The one HolyArrs would pick. |
+   | Recommended or Would be chosen | The one HolyArrs would pick. |
+   | Previously chosen | This release was picked earlier. Check **Downloads** for its status. |
    | Passed over | Passed the Pick rules, lost to a better one. |
    | Turned away by the rules | Failed the Pick rules, or matched no episode. |
    | Turned down | Someone said never to pick it. |
 
-3. Press **Choose** on the one you want, then confirm. For a season pack, the box lists the episodes it fills.
+3. Press **Pick** on the one you want. If the list shows **Choose**, press it and review the confirmation dialog. For a season pack, the dialog lists the episodes it fills.
+
+**Good matches** can include previous choices. If every release shown was already chosen, switch to **All** to review any releases that did not pass.
 
 You should see the episodes on **Downloads**. Each release lists the episodes it holds, its Source, size, seeders, points, rank and the reasons that decided it.
 
-The confirm box warns you when the release failed the rules (the button then says **Choose anyway**), when the episode has not aired, or when you already have a good enough copy.
+If the release failed the rules, **Pick** shows the reasons in the row. Press **Pick anyway** to send it. In the **Choose** dialog, the override button says **Choose anyway**. The dialog also warns when the episode has not aired or you already have a good enough copy.
 
 On a season's list, **Choose anyway** also takes a release named for the show with only a site word before it (such as `Watch`), a release tag after it (such as `Uncut`) or its own group beside it. The release must still name a season or episode. A show with a one-word name is never loosened, and a name that belongs to another show in your library is refused.
 
@@ -130,7 +133,7 @@ Feed check interval and the nightly search count are shared with movies, see [Se
 | One episode | `Copper.Valley.S01E02.1080p.WEB-DL` |
 | Several episodes | `S01E02E03` or `S01E02-E04` |
 | A whole season (season pack) | `Copper.Valley.S01.1080p.BluRay` |
-| Several seasons | `S01-S03` |
+| Several seasons | `S01-S03`, `S01 and S02`, `Seasons 1, 2 and 3` |
 | An air date, for talk shows and news | `The.Late.Lamp.Show.2025.03.14` |
 | A running number, for anime | `[Group] Starfall Kitchen - 112 [1080p]` |
 | A special | `S00E03`, `S04E00` or `OVA 02` |

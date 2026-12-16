@@ -257,7 +257,7 @@ func TestWaitRunsOut(t *testing.T) {
 			im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer {
 				return CheckAnswer{Answer: CheckWait, Waiting: []string{"enc"}, Hold: c.hold}
 			}}
-			ctx := withWaiting(context.Background(), []string{"enc"}, true)
+			ctx := withWaiting(context.Background(), []string{"enc"}, true, nil)
 			imp, err := im.Import(ctx, w.dlID, false, domain.System)
 			if err != nil || imp.State != c.state {
 				t.Fatalf("import %+v err %v", imp, err)
