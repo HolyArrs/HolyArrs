@@ -354,7 +354,6 @@
 </script>
 
 <svelte:window bind:scrollY onscroll={keeper.mark} />
-
 <!-- The rail column is kept while loading too, so the cards do not narrow when it appears. -->
 <div class:has-rail={railOn || (!loaded && sort.key === 'name' && !grouped)} class="with-rail">
 	<div class="content" use:boxWidth={(w) => (listWidth = w)}>
