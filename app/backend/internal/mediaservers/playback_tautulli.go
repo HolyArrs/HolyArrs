@@ -21,7 +21,7 @@ import (
 
 // The history is brought over a page at a time: the browser asks for the next
 // one, so nothing runs on after the owner leaves and the key is never saved.
-const tautulliPageSize = 200
+const tautulliPageSize = 100
 
 // An imported play is known by Tautulli's row, so a second import adds nothing.
 const tautulliSession = "tautulli:"
@@ -153,11 +153,16 @@ type plexItemFacts struct {
 }
 
 // plexFacts reads a movie's or show's outside ids and library. An item that
-// left Plex has neither; its plays are still kept under their title.
-func (l *Linker) plexFacts(ctx context.Context, m domain.MediaServer, key string) plexItemFacts {
+// left Plex has neither; its plays are still kept under their title. A server
+// that did not answer is an error: a play saved unlinked is not read again.
+func (l *Linker) plexFacts(ctx context.Context, m domain.MediaServer, key string) (plexItemFacts, error) {
 	b, err := l.do(ctx, m, http.MethodGet, "/library/metadata/"+url.PathEscape(key)+"?includeGuids=1", nil) // External API path
 	if err != nil {
-		return plexItemFacts{}
+		var silent noAnswer
+		if errors.As(err, &silent) {
+			return plexItemFacts{}, err
+		}
+		return plexItemFacts{}, nil
 	}
 	type item struct {
 		Guids []struct {
@@ -170,13 +175,13 @@ func (l *Linker) plexFacts(ctx context.Context, m domain.MediaServer, key string
 		Shows   []item `xml:"Directory"`
 	}
 	if outbound.UnmarshalXML(b, &mc) != nil {
-		return plexItemFacts{}
+		return plexItemFacts{}, nil
 	}
 	out := plexItemFacts{library: playbackText(mc.Library, 160)}
 	for _, found := range append(mc.Videos, mc.Shows...) {
 		out.guids = append(out.guids, guidIDs(found.Guids)...)
 	}
-	return out
+	return out, nil
 }
 
 type importedPlay struct {
@@ -299,7 +304,9 @@ func (l *Linker) importTautulli(ctx context.Context, m domain.MediaServer, addre
 		}
 		found, ok := facts[item]
 		if !ok {
-			found = l.plexFacts(ctx, m, item)
+			if found, err = l.plexFacts(ctx, m, item); err != nil {
+				return tautulliResult{}, err
+			}
 			facts[item] = found
 		}
 		plays[i].guids, plays[i].library = found.guids, found.library

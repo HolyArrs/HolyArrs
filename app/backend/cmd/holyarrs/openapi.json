@@ -22937,7 +22937,7 @@
     },
     "/api/v1/media-servers/{id}/playback/tautulli": {
       "post": {
-        "description": "Owner browser session only, Plex servers only. Reads one page of up to 200 plays from a Tautulli history, oldest first, and adds the finished movie and episode plays not already recorded. Send start from the last answer's next until done is true. The API key is not saved.",
+        "description": "Owner browser session only, Plex servers only. Reads one page of up to 100 plays from a Tautulli history, oldest first, and adds the finished movie and episode plays not already recorded. Send start from the last answer's next until done is true. The API key is not saved.",
         "parameters": [
           {
             "in": "path",

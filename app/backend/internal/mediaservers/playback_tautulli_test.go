@@ -4,16 +4,23 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"sync/atomic"
 	"testing"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
 
 func TestImportTautulliHistory(t *testing.T) {
 	w := newWorld(t)
 	movie, _ := watchTitles(t, w)
+	var down atomic.Bool
 	plex := httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
+		if down.Load() && r.URL.Path != "/accounts" {
+			http.Error(rw, "busy", http.StatusServiceUnavailable)
+			return
+		}
 		switch r.URL.Path {
 		case "/accounts":
 			fmt.Fprint(rw, `<MediaContainer><Account id="1" name="Alex"/></MediaContainer>`)
@@ -49,6 +56,12 @@ func TestImportTautulliHistory(t *testing.T) {
 	if _, err := l.importTautulli(ctx, m, tautulli.URL+"/tautulli/", "wrong", 0); err != errTautulli {
 		t.Fatalf("a refused key: %v", err)
 	}
+	down.Store(true)
+	if _, err := l.importTautulli(ctx, m, tautulli.URL+"/tautulli/", "k", 0); err == nil {
+		t.Fatal("a silent Plex saved unlinked plays")
+	}
+	down.Store(false)
+	outbound.Reset()
 	out, err := l.importTautulli(ctx, m, tautulli.URL+"/tautulli/", "k", 0)
 	if err != nil || out != (tautulliResult{Next: 4, Total: 4, Added: 2, Done: true}) {
 		t.Fatalf("first import %+v, %v", out, err)
