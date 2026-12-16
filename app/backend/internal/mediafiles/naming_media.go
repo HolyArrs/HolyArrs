@@ -65,7 +65,10 @@ func HDRLabel(kinds string) string {
 // release named DD whose audio is really EAC3 is named EAC3.
 func (f *NameFacts) AddMedia(info map[string]any) {
 	if ac, ok := info["audio_codec"].(string); ok && ac != "" {
-		if l := AudioLabel(ac); f.Audio == "" || !sameAudio(f.Audio, l) {
+		// Only a codec we know replaces a release's label; an odd one
+		// (a server's "pcm_s24le") only fills a blank.
+		_, known := audioLabels[strings.ToLower(strings.TrimSpace(ac))]
+		if l := AudioLabel(ac); f.Audio == "" || known && !sameAudio(f.Audio, l) {
 			f.Audio = l
 		}
 	}
@@ -84,13 +87,16 @@ func (f *NameFacts) AddMedia(info map[string]any) {
 // sameAudio says a release name's audio label and the inspection's name the
 // same codec, the release's possibly more finely.
 func sameAudio(release, inspected string) bool {
-	return release == inspected || release == "DTS-HD" && inspected == "DTS"
+	return release == inspected ||
+		inspected == "DTS" && strings.HasPrefix(release, "DTS") || // DTS-HD, DTS_X, DTS_ES
+		inspected == "PCM" && release == "LPCM"
 }
 
 // NeedsMedia says a pattern uses a word the inspection can fill and the
-// release name left empty, so an import reads the file before naming it.
+// release name left empty, or {audio}, which the file's codec can correct,
+// so an import reads the file before naming it.
 func (f NameFacts) NeedsMedia(patterns ...string) bool {
-	need := map[string]bool{"audio": f.Audio == "", "audio_channels": f.Channels == "", "hdr": f.HDR == "", "hdr_type": f.HDR == ""}
+	need := map[string]bool{"audio": true, "audio_channels": f.Channels == "", "hdr": f.HDR == "", "hdr_type": f.HDR == ""}
 	for _, p := range patterns {
 		for w, empty := range need {
 			if empty && UsesWord(p, w) {

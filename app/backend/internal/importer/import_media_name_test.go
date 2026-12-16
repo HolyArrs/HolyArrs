@@ -22,6 +22,12 @@ func TestImportNamesMediaFromTheFile(t *testing.T) {
 		t.Fatalf("movie:\n got  %q\n want %q", got, want)
 	}
 
+	// A release name that says another codec and gives the channels is still read.
+	dd := mkvFile(t, "Old.Film.1950.1080p.WEB-DL.DD.5.1.H.264-GROUP.mkv", "eng")
+	if got := tg.fileName(releasename.Parse(filepath.Base(dd), releasename.Hints{}), dd); !strings.Contains(got, "[AAC 5.1]") {
+		t.Fatalf("mislabelled: %q", got)
+	}
+
 	sh := ns.For(mediafiles.PartShows)
 	sh.EpisodePattern = "{Series Title} - {season:00}x{episode:00} {[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}"
 	ep := mkvFile(t, "Show.S01E02.1080p.WEB.AAC.x264-GRP.mkv", "eng")

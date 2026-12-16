@@ -3,8 +3,6 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
-### Fixed
-- Renaming a file names the audio codec found in the file when the release name says a different one. ([#2290](https://github.com/HolyArrs/HolyArrs/issues/2290)) [@ahatzz11]
 
 ## [1.4.1] - 2026-12-14
 ### Added
