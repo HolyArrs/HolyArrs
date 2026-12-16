@@ -121,6 +121,7 @@ type Manager struct {
 	missed           map[int64]missCount     // downloads missing from their Downloader, by id
 	moveTo           map[int64]string        // where a download's client moves its files once done (Job.MoveTo), by download id
 	emptySince       map[int64]time.Time     // Downloaders that answer with none of the followed jobs, since when
+	takenFromDisk    map[int64]bool          // finished downloads imported from disk after the Downloader dropped them
 	polls            map[int64]pollMark      // the last good read of a Downloader and whether one failed since, by Downloader id
 	sessions         map[int64]string        // a Downloader's client run id, by Downloader id
 	restarts         map[int64]time.Time     // when that client last started again, by Downloader id
@@ -420,6 +421,37 @@ func (m *Manager) moveTarget(id int64) string {
 	m.mu.Lock()
 	defer m.mu.Unlock()
 	return m.moveTo[id]
+}
+
+// fromDisk marks or reads a download imported from disk after its Downloader
+// dropped it: the job is known gone, so the row ends once the import settles,
+// with no second wait. Kept in memory; after a restart the usual checks apply.
+func (m *Manager) fromDisk(id int64, set *bool) bool {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if set != nil {
+		if !*set {
+			delete(m.takenFromDisk, id)
+			return false
+		}
+		if m.takenFromDisk == nil {
+			m.takenFromDisk = map[int64]bool{}
+		}
+		m.takenFromDisk[id] = true
+	}
+	return m.takenFromDisk[id]
+}
+
+// goneRows keeps the rows imported from disk: the only finished rows checked
+// while a Downloader's list is empty.
+func (m *Manager) goneRows(rows []domain.Download) []domain.Download {
+	var out []domain.Download
+	for _, d := range rows {
+		if m.fromDisk(d.ID, nil) {
+			out = append(out, d)
+		}
+	}
+	return out
 }
 
 func (m *Manager) seen(id int64) {

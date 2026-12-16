@@ -200,7 +200,11 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 				active++
 			}
 		}
-		if rows := finished[dr.ID]; len(rows) > 0 && !empty {
+		rows := finished[dr.ID]
+		if empty {
+			rows = m.goneRows(rows)
+		}
+		if len(rows) > 0 {
 			m.checkFinished(ctx, e, dr, rows, have, v, fromStore, readAt)
 		}
 	}
@@ -506,6 +510,11 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 	}); err != nil {
 		return !errors.Is(err, database.ErrNotFound)
 	}
+	if !found && onDisk {
+		// Marked only once saved: the row ends as soon as its import is done.
+		on := true
+		m.fromDisk(d.ID, &on)
+	}
 	m.publish("download", next)
 	if next.State != d.State {
 		m.stateMoved(ctx, d.State, &next)
@@ -727,7 +736,9 @@ func (m *Manager) finishedFromSnapshots(ctx context.Context, db *sql.DB, rows ma
 		}
 		have := jobIndex(snapshotJobs(v, dr.Categories()))
 		if m.clientLooksEmpty(did, len(v.Items), len(list)) {
-			continue
+			if list = m.goneRows(list); len(list) == 0 {
+				continue
+			}
 		}
 		m.checkFinished(ctx, e, dr, list, have, v, true, v.ReadAt)
 	}
