@@ -9,15 +9,18 @@ import { dataDir } from '../helpers/data-folder.ts';
 // Smaller tap targets inside pages are written to .tmp-phone/audit.json.
 const tmp = dataDir('phone');
 const pages = [
-	'/', '/explore', '/popular', '/search', '/library', '/library/copies', '/library/held',
-	'/library/import', '/library/missing-subtitles', '/library/rename', '/library/turned-down', '/calendar',
-	'/requests', '/downloads', '/downloads/decide', '/downloads/history', '/downloads/turned-down', '/health', '/account',
-	'/settings', '/settings/account', '/settings/alerts', '/settings/api', '/settings/appearance', '/settings/backups',
-	'/settings/danger', '/settings/downloaders', '/settings/health', '/settings/library-folders', '/settings/logs',
-	'/settings/media-servers', '/settings/move', '/settings/music', '/settings/naming', '/settings/outside-lists',
-	'/settings/parts', '/settings/pick-rules', '/settings/schedules', '/settings/search', '/settings/sign-in',
-	'/settings/sources', '/settings/subtitles', '/settings/this-app', '/settings/title-defaults', '/settings/tmdb',
-	'/settings/users', '/settings/requests'
+	'/', '/explore', '/popular', '/search', '/activity/playback', '/ai', '/library', '/library/copies', '/library/deleted',
+	'/library/held', '/library/import', '/library/import-files', '/library/leaving-soon', '/library/missing-subtitles',
+	'/library/rename', '/library/stats', '/library/turned-down', '/calendar', '/requests', '/requests/reports', '/downloads',
+	'/downloads/groups', '/downloads/history', '/health', '/add-ons', '/add-ons/indexers', '/add-ons/languages', '/add-ons/themes',
+	'/settings', '/settings/account', '/settings/ai', '/settings/alerts', '/settings/api', '/settings/appearance',
+	'/settings/backups', '/settings/cleanup', '/settings/danger', '/settings/download-apps', '/settings/download-handling',
+	'/settings/downloaders', '/settings/email', '/settings/health', '/settings/home-explore', '/settings/library-folders',
+	'/settings/media-servers', '/settings/move', '/settings/music', '/settings/my-alerts', '/settings/naming',
+	'/settings/outside-lists', '/settings/parts', '/settings/pick-rules', '/settings/remote-access', '/settings/request-apps',
+	'/settings/requests', '/settings/schedules', '/settings/search', '/settings/security', '/settings/sign-in', '/settings/sources',
+	'/settings/storage', '/settings/subtitles', '/settings/this-app', '/settings/title-defaults', '/settings/tmdb',
+	'/settings/users'
 ];
 
 async function measure(page: Page) {
