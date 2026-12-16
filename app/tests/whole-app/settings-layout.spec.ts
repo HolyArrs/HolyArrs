@@ -106,6 +106,10 @@ test('a session from an API key names its sign-in method in words', async ({ bro
 	await p.goto('/settings/account');
 	await expect(p.locator('main')).toContainText('Sign-in method');
 	await expect(p.locator('main')).not.toContainText('accounts.account.');
+	const keys = p.locator('#keys-me');
+	await keys.locator('summary').click();
+	await expect(keys).toContainText('Sign in through the browser without an API key');
+	await expect(keys.getByTestId('confirm-sign-in')).toHaveCount(0);
 	await ctx.close();
 });
 

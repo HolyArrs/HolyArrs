@@ -25,7 +25,7 @@ A key never does more than you may: it follows your permissions and limits, and 
 
 Each person can make up to 50 keys by default. AI keys count toward the limit. App sign-ins on your devices and your calendar link do not. To change the limit for everyone, set [`HOLYARRS_API_KEY_LIMIT`](../reference/env-vars.md) to a positive whole number and restart HolyArrs. Existing keys keep working. If you hold as many keys as the limit or more, revoke enough to make room before making another.
 
-A key cannot make or revoke another key, except a key of the owner or an admin, for their scripts. AI keys are not in this list: see and change them in **Settings > AI apps**. If you can no longer open that page, they show here so you can revoke them. The owner also sees everyone's keys in **Settings > API**, with each person's name, and everyone else's calendar link, to revoke one that leaked.
+A key cannot make or revoke another key, except a key of the owner or an admin, for their scripts. AI keys are not in this list: see and change them in **Settings > AI Apps**. If you can no longer open that page, they show here so you can revoke them. The owner also sees everyone's keys in **Settings > API**, with each person's name, and everyone else's calendar link, to revoke one that leaked.
 
 ## Forgot your password
 

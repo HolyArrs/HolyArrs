@@ -110,7 +110,7 @@ Each AI key has eight tick boxes. They limit what the app can do within the perm
 | Delete | Remove or delete anything | No |
 | Admin | Users, sign-in, keys, backups, updates, restarts and logs | No |
 | Approve requests | Approve or decline pending requests, without full Admin (Admin can do this too) | No |
-| Plugin tools | Use tools provided by plugins | No |
+| Plugin tools | Use tools that plugins add | No |
 
 When an app tries something its key doesn't allow, it gets a message naming the tick box, such as "This key can't Delete."
 
@@ -126,7 +126,7 @@ When an app tries something its key doesn't allow, it gets a message naming the 
 | "request from another site or host name refused" | Add the name to `HOLYARRS_ALLOWED_HOSTS`. |
 | "This AI app is not registered with HolyArrs." | Remove HolyArrs from the app and add it again. |
 | "Sign in with your password to manage AI keys." | Sign out and back in with your password, or ask the owner. |
-| "you hold as many API keys as a person may" | Revoke a key in **My account > API keys** or **Settings > AI apps**, then connect again. |
+| "you hold as many API keys as a person may" | Revoke a key in **My account > API keys** or **Settings > AI Apps**, then connect again. |
 | A tool is missing | Check the person's permissions and which parts are on. |
 | "too many calls from this key" | Wait the seconds shown. |
 | "the person has not approved this yet" | Open the link the app gave you (`/ai/approve`) while signed in, and press Approve. |

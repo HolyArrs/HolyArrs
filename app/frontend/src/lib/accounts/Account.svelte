@@ -241,6 +241,9 @@
 		if (page.url.hash === '#pw-current' && (session.s.hasPassword || session.s.localRecent)) pwOpen = true;
 	});
 
+	// Setting or changing a password revokes all keys, including any still shown for copying.
+	let keyRevision = $state(0);
+
 	async function changePassword(e: SubmitEvent) {
 		e.preventDefault();
 		pwError = '';
@@ -250,6 +253,7 @@
 		const first = !session.s.hasPassword;
 		try {
 			await api.post('/auth/password', first ? { new: next } : { current, new: next });
+			keyRevision++;
 			current = next = again = '';
 			pwOpen = false;
 			if (first) session.s.hasPassword = true;
@@ -592,7 +596,11 @@
 {#if shows('security')}<SettingsCard id="sessions-me" title={t('accounts.account.devices')} description={t('accounts.account.devicesDesc')} icon="tv" children={plain ? undefined : devicesBody} advanced={plain ? devicesBody : undefined} />{/if}
 
 <!-- Each person's own API keys, folded for everyone: most people never need one. -->
-{#if keys && shows('security')}<SettingsCard id="keys-me" title={t('arrapi.keys.title')} description={t('arrapi.keys.desc')} icon="key" advanced={keys} />{/if}
+{#if keys && shows('security')}
+	<SettingsCard id="keys-me" title={t('arrapi.keys.title')} description={t('arrapi.keys.desc')} icon="key">
+		{#snippet advanced()}{#key keyRevision}{@render keys()}{/key}{/snippet}
+	</SettingsCard>
+{/if}
 
 {#snippet pluginsBody()}<PluginLinks />{/snippet}
 {#if shows('account')}<SettingsCard id="plugin-links" title={t('accounts.pluginLinks.title')} description={t('accounts.pluginLinks.desc')} icon="plug" children={plain ? undefined : pluginsBody} advanced={plain ? pluginsBody : undefined} />{/if}

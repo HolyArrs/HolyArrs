@@ -40,7 +40,8 @@
 
 	// On My account the confirm box stands in for the keys until confirmed. Someone with no way to
 	// confirm (no password, in by a trusted proxy) still sees their keys, with what would let them change them.
-	const askHere = $derived(mine && (session.s.localRecent || session.s.hasPassword !== false || outsideWay(session.s) !== '' || session.s.via === 'local_network'));
+	const viaKey = $derived(mine && session.s.via === 'api_key');
+	const askHere = $derived(mine && !viaKey && (session.s.localRecent || session.s.hasPassword !== false || outsideWay(session.s) !== '' || session.s.via === 'local_network'));
 	const cannotConfirm = $derived(mine && !askHere);
 	// Only the owner can give a password to someone in by a trusted proxy; the owner sets their own with a reset code.
 	const proxyMember = $derived(session.s.authMethod === 'forward_auth' && session.s.role !== 'owner');
@@ -54,7 +55,7 @@
 	}
 	// Loads again once a confirm lands, so the keys appear without a reload. Listing needs no fresh confirm.
 	$effect(() => {
-		if (askHere && !session.s.localRecent) return;
+		if (viaKey || (askHere && !session.s.localRecent)) return;
 		void (async () => {
 			try {
 				keys = (await api.get<{ keys: ApiKey[] }>(listPath)).keys;
@@ -108,7 +109,9 @@
 	}
 </script>
 
-{#if cannotConfirm}
+{#if viaKey}
+	<div class="srow"><p class="notice below">{t('arrapi.keys.browserSignIn')}</p></div>
+{:else if cannotConfirm}
 	<div class="srow" data-testid="keys-cannot-confirm">
 		<p class="notice warn below">{#if proxyMember}{t('arrapi.keys.askOwner')}{:else}<Words key="arrapi.keys.setPassword" links={{ a: to('/settings/account#profile-me') }} />{/if}</p>
 	</div>
