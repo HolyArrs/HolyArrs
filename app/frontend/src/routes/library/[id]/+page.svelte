@@ -32,7 +32,7 @@
 	import TitleSection from '#lib/ui/TitleSection.svelte';
 	import type { MenuItem } from '#lib/ui/Menu.svelte';
 	import { artistSheets, askShowSheet, quickAskSheet } from '#lib/requests/index.ts';
-	import { slotNotes, facts, keyReasons, pager, verdict, verdictTone, RenamePreview, CopyControls, deleteSummary, artName, crumbFor, qualityBadges } from '#lib/mediafiles/index.ts';
+	import { allChosen, slotNotes, facts, keyReasons, pager, verdict, verdictTone, RenamePreview, CopyControls, deleteSummary, artName, crumbFor, qualityBadges } from '#lib/mediafiles/index.ts';
 	import { ReportSheet } from '#lib/requests/index.ts';
 	import { percent, timeLeft, groupLabel, kindTone, FilePoints } from '#lib/downloads/index.ts';
 	import { SubtitlePanel } from '#lib/subtitles/index.ts';
@@ -464,7 +464,7 @@
 						</div>
 					{/if}
 					<p class="small muted" aria-live="polite" data-testid="search-running">
-						{running.length ? tr('mediafiles.showReleases.searching') : ''}
+						{running.length ? tr('mediafiles.showReleases.searching') : allChosen(releases) ? tr('mediafiles.releaseSheet.allChosen') : ''}
 					</p>
 					{#if releases.length === 0}
 						{#if !running.length}

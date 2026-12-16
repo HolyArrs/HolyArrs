@@ -30,6 +30,7 @@ Press **Filters** (next to **Genres**) on **All**, **Movies** or **Shows**, pick
 | **Released** | From and to dates |
 | **TMDB score** | From and to, 0 to 10 |
 | **Original language** | Tap once to show a language (up to 5), twice to hide it |
+| **Country of origin** | Only titles from one country |
 
 Each pick shows as a chip over the grid; press its **x** to take it away, or **Clear all** to get the rows back. The picks are kept in the address, so you can bookmark them. With several genres, a title must have all of them.
 
