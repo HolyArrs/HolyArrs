@@ -1,8 +1,13 @@
 package downloads
 
 import (
+	"context"
 	"errors"
 	"strings"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 )
 
 // staleGrab is a grab whose choice is gone: the Slot is no longer chosen for
@@ -86,4 +91,21 @@ func onlyNotNZB(err error) (notAnNZB, bool) {
 	}
 	var na notAnNZB
 	return na, errors.As(err, &na)
+}
+
+// endNotNZB ends a grab whose Source answered with something other than an NZB.
+// Reading the link again at once gets the same answer and counts against the
+// account (#2312), so the grab ends after one read. The first such answer may be
+// a one-off (a limit page), so the Release is only passed over; a second one for
+// the same Release on a later grab turns it down and the Slot is searched again.
+// A Newznab error speaks for the Source and never turns the Release down.
+func (m *Manager) endNotNZB(ctx context.Context, r *jobs.Run, relID int64, err error) bool {
+	na, ok := onlyNotNZB(err)
+	if !ok {
+		return false
+	}
+	turnDown := !na.source && m.notNZBBefore(ctx, relID)
+	m.giveUp(ctx, r.Job.Subject.ID, relID, err.Error(), turnDown, domain.Actor{Kind: "job", ID: r.Job.ID}, map[string]any{notNZBMark: true})
+	r.SetResult(map[string]any{"not_sent": err.Error()})
+	return true
 }
