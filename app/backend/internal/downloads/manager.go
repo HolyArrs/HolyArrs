@@ -288,7 +288,7 @@ func (m *Manager) EngineFor(ctx context.Context, d domain.Downloader) (Engine, e
 // engineWith builds the built-in adapter for d with the given key or password.
 func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error) {
 	if m.pluginServed(d) {
-		return m.PluginServe(d.Plugin, PluginConn{ID: d.ID, URL: d.URL, Username: d.Username, Secret: secret, Category: d.Category}), nil
+		return m.PluginServe(d.Plugin, PluginConn{ID: d.ID, URL: d.URL, Username: d.Username, Secret: secret, Category: d.Category, Categories: d.Categories()}), nil
 	}
 	h := Client(d.URL, d.AllowLocal)
 	caps := m.speedCapOf(d.ID)

@@ -3,6 +3,8 @@ package hooks
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"reflect"
 	"testing"
 	"time"
 
@@ -32,7 +34,7 @@ func TestPluginEngineSendsTheDownloaderOnEveryOp(t *testing.T) {
 		}
 		return Answer{Data: json.RawMessage(`{}`)}
 	})
-	conn := downloads.PluginConn{ID: 7, URL: "http://transmission:9091", Username: "me", Secret: "pw", Category: "holyarrs"}
+	conn := downloads.PluginConn{ID: 7, URL: "http://transmission:9091", Username: "me", Secret: "pw", Category: "holyarrs", Categories: []string{"holyarrs", "tv"}}
 	e := &PluginEngine{Broker: b, Plugin: "transmission", Conn: &conn, Wait: time.Second}
 	ctx := context.Background()
 	if _, err := e.Health(ctx); err != nil {
@@ -55,7 +57,7 @@ func TestPluginEngineSendsTheDownloaderOnEveryOp(t *testing.T) {
 	}
 	for i, p := range seen {
 		var got downloads.PluginConn
-		if err := json.Unmarshal(p["downloader"], &got); err != nil || got != conn {
+		if err := json.Unmarshal(p["downloader"], &got); err != nil || !reflect.DeepEqual(got, conn) {
 			t.Fatalf("job %d: downloader = %s, want %+v", i, p["downloader"], conn)
 		}
 	}
@@ -110,5 +112,61 @@ func TestPluginEngineServedAddCarriesWhatTheBuiltInUses(t *testing.T) {
 	if len(adds) != 2 || adds[0].SavePath != "/downloads" || len(adds[0].Skip) != 1 || adds[0].Skip[0] != "ffff" ||
 		!adds[1].ReconcileOnly || len(adds[1].File) != 0 || adds[1].InfoHash != "0123" {
 		t.Fatalf("adds %+v", adds)
+	}
+}
+
+// A served Downloader's get errors are read as the built-in code's are: only
+// "not found" says the download is gone, and another category says the owner
+// moved it. An outage must never read as a download removed by hand.
+func TestPluginEngineServedGetErrors(t *testing.T) {
+	b := newTestBroker(map[string][]string{"transmission": {"sources.downloader"}})
+	var answer string
+	stub(t, b, "transmission", Downloader, func(Job) Answer { return Answer{Error: answer} })
+	served := &PluginEngine{Broker: b, Plugin: "transmission", Conn: &downloads.PluginConn{ID: 1, URL: "http://t:9091"}, Wait: time.Second}
+	own := &PluginEngine{Broker: b, Plugin: "transmission", Wait: time.Second}
+	for _, c := range []struct {
+		answer          string
+		notFound, other bool
+	}{
+		{"download not found in the Downloader", true, false},
+		{"the torrent belongs to another category", false, true},
+		{"the Downloader did not answer", false, false},
+		{"the Downloader wants a sign-in", false, false},
+	} {
+		answer = c.answer
+		_, err := served.Get(context.Background(), "0123456789abcdef0123456789abcdef01234567")
+		if errors.Is(err, downloads.ErrNotFound) != c.notFound || errors.Is(err, downloads.ErrOtherCategory) != c.other || err == nil {
+			t.Errorf("%q: got %v", c.answer, err)
+		}
+		// A plugin Downloader of its own kind keeps reading every error as not found.
+		if _, err := own.Get(context.Background(), "x"); !errors.Is(err, downloads.ErrNotFound) {
+			t.Errorf("own kind %q: got %v", c.answer, err)
+		}
+	}
+}
+
+// An add to a served Downloader whose outcome is unknown, said by the plugin
+// or because its answer never came, stops HolyArrs sending the Release on.
+func TestPluginEngineServedAddUncertain(t *testing.T) {
+	b := newTestBroker(map[string][]string{"transmission": {"sources.downloader"}})
+	var answer string
+	var hang time.Duration
+	stub(t, b, "transmission", Downloader, func(Job) Answer { time.Sleep(hang); return Answer{Error: answer} })
+	e := &PluginEngine{Broker: b, Plugin: "transmission", Conn: &downloads.PluginConn{ID: 1, URL: "http://t:9091"}, Wait: 200 * time.Millisecond}
+	add := func() error {
+		_, err := e.Add(context.Background(), downloads.AddRequest{Name: "A", Category: "c", File: []byte("x")})
+		return err
+	}
+	answer = downloads.ErrUncertain.Error() + "\ntransmission gave no unambiguous torrent identity"
+	if err := add(); !errors.Is(err, downloads.ErrUncertain) {
+		t.Fatalf("plugin said unknown: %v", err)
+	}
+	answer = "the magnet needs its matching info hash"
+	if err := add(); err == nil || errors.Is(err, downloads.ErrUncertain) {
+		t.Fatalf("a plain refusal: %v", err)
+	}
+	answer, hang = "", 600*time.Millisecond
+	if err := add(); !errors.Is(err, downloads.ErrUncertain) {
+		t.Fatalf("no answer in time: %v", err)
 	}
 }

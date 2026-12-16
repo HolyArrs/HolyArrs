@@ -103,6 +103,9 @@ func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string,
 		ID string `json:"id"`
 	}
 	if err := e.call(ctx, "add", a, &v); err != nil {
+		if e.Conn != nil {
+			return "", servedAddErr(err)
+		}
 		return "", err
 	}
 	if v.ID == "" && a.ReconcileOnly {
@@ -125,9 +128,35 @@ func (e *PluginEngine) List(ctx context.Context, category string) ([]downloads.J
 func (e *PluginEngine) Get(ctx context.Context, id string) (downloads.Job, error) {
 	var out downloads.Job
 	if err := e.call(ctx, "get", map[string]string{"id": id}, &out); err != nil {
+		if e.Conn != nil {
+			return downloads.Job{}, servedGetErr(err)
+		}
 		return downloads.Job{}, downloads.ErrNotFound
 	}
 	return out, nil
+}
+
+// servedGetErr reads a served Downloader's get error the way the built-in
+// code's errors are read. Only "not found" says the download is gone; an
+// outage or a sign-in problem must leave the download as it is.
+func servedGetErr(err error) error {
+	switch err.Error() {
+	case downloads.ErrNotFound.Error():
+		return downloads.ErrNotFound
+	case downloads.ErrOtherCategory.Error():
+		return downloads.ErrOtherCategory
+	}
+	return err
+}
+
+// servedAddErr marks an add whose outcome is unknown, so HolyArrs looks the
+// torrent up again rather than send the Release somewhere else: the plugin
+// said so, or its answer never came back.
+func servedAddErr(err error) error {
+	if strings.HasPrefix(err.Error(), downloads.ErrUncertain.Error()) || errors.Is(err, ErrTimeout) || errors.Is(err, ErrDropped) {
+		return errors.Join(downloads.ErrUncertain, err)
+	}
+	return err
 }
 
 // Remove removes one download, with its files when asked. A plugin that

@@ -33,7 +33,14 @@ type PluginConn struct {
 	Username string `json:"username,omitempty"`
 	Secret   string `json:"secret,omitempty"`
 	Category string `json:"category,omitempty"`
+	// Categories are every category HolyArrs follows on the Downloader, the
+	// main one first, as the built-in code takes them.
+	Categories []string `json:"categories,omitempty"`
 }
+
+// ErrOtherCategory is the answer for a download that now sits in a category
+// HolyArrs does not follow: the owner moved it, so it is not gone.
+var ErrOtherCategory = errTransmissionForeign
 
 // pluginServable are the built-in kinds a plugin may serve. Each kind is
 // added once its official plugin answers what HolyArrs asks of that kind;

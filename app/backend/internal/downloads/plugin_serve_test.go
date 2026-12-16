@@ -6,6 +6,8 @@ import (
 	"encoding/json"
 	"io"
 	"net/http"
+	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -17,7 +19,7 @@ import (
 // A Transmission Downloader with a plugin set is served by that plugin, which
 // gets the address and sign-in the owner saved on the Downloader.
 func TestPluginServesTransmission(t *testing.T) {
-	d := domain.Downloader{Adapter: "transmission", Protocol: "torrent", URL: "http://transmission:9091", Username: "me", Category: "holyarrs", Plugin: "transmission"}
+	d := domain.Downloader{Adapter: "transmission", Protocol: "torrent", URL: "http://transmission:9091", Username: "me", Category: "holyarrs", CategoryShows: "tv", Plugin: "transmission"}
 	d.ID = 7
 	m := &Manager{}
 	e, err := m.engineWith(d, "pw")
@@ -34,8 +36,8 @@ func TestPluginServesTransmission(t *testing.T) {
 	if e, err = m.engineWith(d, "pw"); err != nil || e != client {
 		t.Fatalf("engine %T %v", e, err)
 	}
-	want := PluginConn{ID: 7, URL: "http://transmission:9091", Username: "me", Secret: "pw", Category: "holyarrs"}
-	if plugin != "transmission" || conn != want {
+	want := PluginConn{ID: 7, URL: "http://transmission:9091", Username: "me", Secret: "pw", Category: "holyarrs", Categories: []string{"holyarrs", "tv"}}
+	if plugin != "transmission" || !reflect.DeepEqual(conn, want) {
 		t.Fatalf("plugin %q conn %+v", plugin, conn)
 	}
 	d.Plugin = ""
@@ -143,5 +145,44 @@ func TestPluginServeRoutes(t *testing.T) {
 	_ = json.Unmarshal(do(t, "PUT", on.URL+"/api/v1/downloaders/"+itoa(d.ID), body(map[string]any{"name": "T", "plugin": ""}), 200), &cleared)
 	if cleared.Plugin != "" {
 		t.Fatalf("cleared plugin stayed %q", cleared.Plugin)
+	}
+}
+
+// A served Downloader gets the file with trackers and web seeds that point at
+// the home network left out, as the built-in Transmission code sends it,
+// unless the Source may reach the home network.
+func TestGrabToPluginServedTransmissionCleansTheFile(t *testing.T) {
+	home := []byte("d8:announce24:http://10.0.0.5/announce4:infod6:lengthi1e4:name1:a12:piece lengthi16384e6:pieces20:aaaaaaaaaaaaaaaaaaaae8:url-listl20:http://192.168.1.9/xee")
+	want, err := torrentFileHash(home)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, allow := range []bool{false, true} {
+		w, m := setup(t)
+		w.exec(t, "UPDATE downloaders SET adapter = 'transmission', plugin = 'transmission'")
+		w.exec(t, "UPDATE sources SET url = 'plugin://idx', allow_local_network = ?", allow)
+		w.exec(t, "UPDATE releases SET link_ref = 'plugin://idx/get?id=1', info_hash = NULL WHERE id = ?", w.relID)
+		client := &pluginClient{}
+		m.Engine = nil
+		m.PluginServe = func(string, PluginConn) Engine { return client }
+		m.SourceTransport = func(context.Context, domain.Source) (http.RoundTripper, error) {
+			return rtFunc(func(r *http.Request) (*http.Response, error) {
+				return &http.Response{StatusCode: 200, Header: http.Header{"Content-Type": {"application/x-bittorrent"}},
+					Body: io.NopCloser(bytes.NewReader(home)), Request: r}, nil
+			}), nil
+		}
+		if _, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System); err != nil {
+			t.Fatal(err)
+		}
+		if len(client.adds) != 1 {
+			t.Fatalf("allow %v: plugin got %d adds", allow, len(client.adds))
+		}
+		got := string(client.adds[0].File)
+		if has := strings.Contains(got, "10.0.0.5") || strings.Contains(got, "192.168.1.9"); has != allow {
+			t.Fatalf("allow %v: home addresses kept = %v: %q", allow, has, got)
+		}
+		if h, err := torrentFileHash(client.adds[0].File); err != nil || h != want {
+			t.Fatalf("allow %v: the info hash changed: %v %v", allow, h, err)
+		}
 	}
 }

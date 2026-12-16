@@ -202,6 +202,13 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 		// Known from the .torrent before anything downloads.
 		return "", false, releaseRefused{PackedReason}
 	}
+	if served && file != nil && !allowLocal {
+		// The built-in Transmission code cleans the file itself. A plugin can't
+		// tell which Sources may reach the home network, so it is cleaned here.
+		if file, err = safeTorrent(file); err != nil {
+			return "", false, errors.New("the Release file is not a torrent")
+		}
+	}
 	if d.Adapter == "qbittorrent" && file != nil {
 		// Some trackers print a newline after the file; qBittorrent reads past it.
 		file = bytes.TrimRight(file, " \t\r\n")
