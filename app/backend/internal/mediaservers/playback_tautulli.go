@@ -2,7 +2,6 @@ package mediaservers
 
 import (
 	"context"
-	"database/sql"
 	"encoding/json"
 	"errors"
 	"io"
@@ -16,7 +15,6 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // The history is brought over a page at a time: the browser asks for the next
@@ -241,41 +239,6 @@ func tautulliPlays(rows []tautulliRow, accounts map[string]playbackPerson) []imp
 		out = append(out, p)
 	}
 	return out
-}
-
-// saveImportedPlays adds the plays not already there and says how many it added.
-func saveImportedPlays(ctx context.Context, store *database.Store, server int64, plays []importedPlay) (int, error) {
-	added := 0
-	err := store.Write(ctx, func(tx *sql.Tx) error {
-		added = 0
-		keys, err := mediafiles.TitlesBySourceID(ctx, tx)
-		if err != nil {
-			return err
-		}
-		for _, p := range plays {
-			title := playbackTitle(playbackSample{kind: p.kind, guids: p.guids}, keys)
-			res, err := tx.ExecContext(ctx, `INSERT INTO plex_playbacks(media_server_id, session_key, account_key, item_key, title_id,
-				title, person, device, method, state, position_ms, duration_ms, watch_ms, started_at, seen_at, ended_at, library)
-				SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', 0, 0, ?, ?, ?, ?, ?
-				WHERE NOT EXISTS (SELECT 1 FROM plex_playbacks WHERE media_server_id = ? AND (session_key = ?
-					OR (session_key NOT LIKE ? AND account_key = ? AND item_key = ? AND started_at <= ? AND seen_at >= ?)))`,
-				server, p.session, p.account, p.item, title, playbackText(p.title, 500), playbackText(p.person, 160),
-				playbackText(p.device, 160), p.method, p.watched, database.FormatTime(p.started), database.FormatTime(p.stopped),
-				database.FormatTime(p.stopped), p.library,
-				server, p.session, tautulliSession+"%", p.account, p.item,
-				database.FormatTime(p.started.Add(tautulliOverlap)), database.FormatTime(p.started.Add(-tautulliOverlap)))
-			if err != nil {
-				return err
-			}
-			n, err := res.RowsAffected()
-			if err != nil {
-				return err
-			}
-			added += int(n)
-		}
-		return nil
-	})
-	return added, err
 }
 
 type tautulliResult struct {
