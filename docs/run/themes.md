@@ -45,3 +45,7 @@ Select **Remove** on the theme. HolyArrs goes back to the look it had before. If
 
 - [Make a theme](/run/make-a-theme/)
 - [Share a theme with everyone](/dev/share-a-theme/)
+
+## Custom CSS
+
+The owner or an admin can add extra styles in **Settings > Look & Language > Custom CSS**. They apply to every page and person, sign-in included, and are off by default. An update may change pages and break them.

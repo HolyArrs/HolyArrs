@@ -95,6 +95,10 @@ Pick the selected resolution again, remove its chip or select **Clear filters** 
 
 The Out column shows the digital date on its own once it has passed, and **Home release** in front of it while it is still ahead. A movie with no digital date shows its cinema date instead, **Cinemas** in front of a date still to come and **In cinemas** once it has opened. With no cinema date either, the column shows the physical date, or **Not known**.
 
+## Library stats
+
+**Library stats**, under **Sort and filter**, shows what your files are (resolution, codecs, HDR, size) and, with **Read watch history** on, who watched what. **Clean up watched titles** lists titles everyone you pick has finished, biggest first. Requested titles wait for the person who asked. Nothing is removed until you confirm each one.
+
 ## Related
 
 - [Downloaders](../downloads/downloaders.md)

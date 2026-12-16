@@ -98,6 +98,8 @@ If a whole Library folder is gone, or most of its files vanish at once, HolyArrs
 
 A colon becomes " - " by default, because Windows and many shares cannot store colons. "Dune: Part Two" is filed as "Dune - Part Two". Change this, and the patterns, under **Settings > Naming**.
 
+Files that don't belong to the movie show under [Leftover files](../shows/organise.md#leftover-files).
+
 ## If it does not work
 
 **A folder shows as Not matched.**

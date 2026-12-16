@@ -135,6 +135,10 @@ Deleting a show, season, episodes, movie or album with its files also takes the 
 
 HolyArrs also keeps the folder while deleted files in it can still be restored from **Recently deleted**. Remove it once their holding days are over, or delete its `.holyarrs-replaced` folder on disk. A folder that is gone from disk has nothing left to restore, so it can always be removed once no title in the Library uses it.
 
+## You renamed a title's folder
+
+On the title's **Library** tab, open the Version's menu and pick **Folder renamed? Point to it**. For several titles, select them in the Library and press **Relink folders**. Only the saved folder name changes; nothing on disk moves.
+
 ## If it does not work
 
 **Symptom:** the state says "Each import makes a full copy (uses extra space)".

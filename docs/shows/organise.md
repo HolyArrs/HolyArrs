@@ -99,6 +99,10 @@ The show page has a **History** card with the latest rows. **All 12 rows** (the 
 
 Show Alerts name the show and episodes, like "In the Library: Copper Valley S01E02". A season pack sends one Alert listing every episode. For one Alert per episode, change **Season packs** on **Settings > Where to Send**.
 
+## Leftover files
+
+**Rescan folder** on a title's **Library** tab looks for new or moved files. Files that fill no episode, or are not the movie's file, show under **Leftover files**. **Match** one by hand, or choose **Leave alone**. Matching keeps the file where it is.
+
 ## If it does not work
 
 **The scan finds nothing in a folder that has shows.**

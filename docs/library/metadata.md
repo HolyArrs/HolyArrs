@@ -72,6 +72,10 @@ To leave your install out of the install count, turn off **Count this install** 
 
 Every outside address HolyArrs contacts, and how your own TMDB key changes what goes where, is in [Outside addresses](../run/outside-hosts.md).
 
+## Use your own title
+
+On a movie or show's **Library** tab, press **Change** next to **Your title**. HolyArrs shows your name everywhere; searches and other apps still use the original. Files keep their names until you rename them.
+
 ## If it does not work
 
 **Symptom:** you set `HOLYARRS_METADATA_URL` and nothing loads.
@@ -81,7 +85,7 @@ Every outside address HolyArrs contacts, and how your own TMDB key changes what 
 **Fix:** check `HOLYARRS_DEEZER_URL` is not `off`.
 
 **Symptom:** lookups fail on a network that only lets traffic out through a proxy, even with `HTTPS_PROXY` set.
-**Fix:** HolyArrs ignores proxy variables on purpose. Let it reach the addresses in [Outside addresses](../run/outside-hosts.md). Why is in [Proxy variables](../reference/env-vars.md#proxy-variables).
+**Fix:** HolyArrs ignores proxy variables on purpose. Set the proxy in **Settings > General > Proxy**, or let it reach the addresses in [Outside addresses](../run/outside-hosts.md). Why is in [Proxy variables](../reference/env-vars.md#proxy-variables).
 
 ## For experts
 

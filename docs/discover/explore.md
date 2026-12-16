@@ -78,6 +78,10 @@ If you asked for a show, you get a notice when new episodes arrive, at most once
 
 Kid accounts see fewer rows, each checked against their age limit. A title with no rating for your region is hidden. See [Kid accounts](../users/kids.md).
 
+## Hide a title from browsing
+
+The owner or an admin can open a title and choose **More > Hide from browsing…** to hide that title or a whole genre, for everyone or one person. It leaves Explore, New & Popular, search and suggestions. Links, the Library and requests still work. This is not a parental block; for that, give a [Kid account](../users/kids.md) an age limit.
+
 ## If it does not work
 
 **Symptom:** the page has few rows.

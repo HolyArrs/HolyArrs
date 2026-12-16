@@ -101,6 +101,10 @@ The cut-off check reads only the start and the structure of MKV, WebM and MP4 fi
 
 Some Sources give no size or post date. Automatic searches then show "size unknown" or "date unknown" and may still take the release. To decide on those yourself, turn on **Hold Releases of unknown size or date for you**.
 
+### Check a release name
+
+In **Settings > Quality Rules**, paste a name under **Check a release name** to see how HolyArrs reads it and how your quality sets judge it. Nothing is searched or downloaded.
+
 ## If it does not work
 
 **Nothing is found.**
