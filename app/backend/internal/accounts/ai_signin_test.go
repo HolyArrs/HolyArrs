@@ -92,6 +92,8 @@ func TestAIRegisterLimited(t *testing.T) {
 // signInAIApp runs the sign-in an AI app does (MCP authorization): learn
 // where to sign in, register, open the browser, allow, swap the code.
 func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
+	const limit = 3
+	t.Setenv(EnvAPIKeyLimit, itoa(limit))
 	f := setup(t, Options{})
 	turnAIOn(t, f)
 	m := http.NewServeMux()
@@ -266,10 +268,10 @@ func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
 	held := 0
 	if err := f.s.WriteCore(context.Background(), func(tx *sql.Tx) error {
 		n, err := countKeys(context.Background(), tx, uid)
-		for i := n; err == nil && i < maxKeysEach; i++ {
+		for i := n; err == nil && i < limit; i++ {
 			_, err = insertKey(context.Background(), tx, database.FormatTime(time.Now()), `"test"`, uid, "filler", `["read"]`, "", "filler-hash-"+itoa(int64(i)), "abcd")
 		}
-		held = maxKeysEach
+		held = limit
 		return err
 	}); err != nil {
 		t.Fatal(err)

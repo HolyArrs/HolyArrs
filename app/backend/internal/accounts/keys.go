@@ -23,16 +23,28 @@ type KeyView struct {
 	CreatedAt  string   `json:"created_at"`
 	LastUsedAt *string  `json:"last_used_at,omitempty"`
 	Scopes     []string `json:"scopes"`
-	// MCPGroups are an AI key's tick boxes; left out for other keys.
-	MCPGroups []string `json:"mcp_groups,omitempty"`
+	// MCPGroups are an AI key's tick boxes; an empty list still allows editing.
+	MCPGroups []string `json:"mcp_groups,omitzero"`
 	// Owner names the key's person when it is not the caller's own (the
 	// owner's full list), so nobody takes another person's key for theirs.
 	Owner string `json:"owner,omitempty"`
 }
 
-// maxKeysEach caps how many API keys one person holds, so a person or a
-// leaked key cannot fill the table.
-const maxKeysEach = 50
+const (
+	EnvAPIKeyLimit     = "HOLYARRS_API_KEY_LIMIT"
+	defaultAPIKeyLimit = 50
+)
+
+// A malformed setting must not silently remove the limit.
+func apiKeyLimit(raw string) int {
+	if raw = strings.TrimSpace(raw); raw != "" {
+		if n, err := strconv.Atoi(raw); err == nil && n > 0 {
+			return n
+		}
+		log.Printf("auth: %s must be a positive whole number, using %d", EnvAPIKeyLimit, defaultAPIKeyLimit)
+	}
+	return defaultAPIKeyLimit
+}
 
 // errTooManyKeys is the answer at the cap.
 var errTooManyKeys = errors.New("too many API keys")
@@ -142,6 +154,11 @@ func mixesMCP(scopes []string) bool {
 	return slices.Contains(scopes, webserver.ScopeMCP) && len(slices.Compact(slices.Sorted(slices.Values(scopes)))) > 1
 }
 
+// Only owner and admin scripts may manage credentials on behalf of a person.
+func canManageKeys(who webserver.Caller) bool {
+	return who.Via != "api_key" || who.Has(webserver.NeedUsers)
+}
+
 func (a *Auth) makeKey(w http.ResponseWriter, r *http.Request) {
 	if !webserver.RequireStrong(w, r) {
 		return
@@ -158,7 +175,7 @@ func (a *Auth) makeKey(w http.ResponseWriter, r *http.Request) {
 	// A key makes no keys for everyday people: a leaked key could otherwise
 	// make new ones that outlive its revoking. Admins' scripts still may.
 	who, _ := webserver.From(r.Context())
-	if who.Via == "api_key" && !who.Has(webserver.NeedUsers) {
+	if !canManageKeys(who) {
 		fail(w, http.StatusForbidden, "sign in to make an API key; a key cannot make one")
 		return
 	}
@@ -214,7 +231,7 @@ func (a *Auth) makeKey(w http.ResponseWriter, r *http.Request) {
 	actor, _ := json.Marshal(webserver.Actor(r.Context()))
 	var id int64
 	err := a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
-		if err := atKeyCap(r.Context(), tx, who.UserID); err != nil {
+		if err := a.atKeyCap(r.Context(), tx, who.UserID); err != nil {
 			return err
 		}
 		var err error
@@ -308,7 +325,7 @@ func (a *Auth) deleteKey(w http.ResponseWriter, r *http.Request) {
 	var holder int64
 	who, _ := webserver.From(r.Context())
 	// As with making one: a leaked key must not revoke the person's other keys.
-	if who.Via == "api_key" && !who.Has(webserver.NeedUsers) {
+	if !canManageKeys(who) {
 		fail(w, http.StatusForbidden, "sign in to revoke an API key; a key cannot revoke one")
 		return
 	}

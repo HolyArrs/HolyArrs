@@ -10255,7 +10255,7 @@
                 }
               }
             },
-            "description": "The person already holds 50 API keys; revoke one first."
+            "description": "The person has reached the API key limit. Revoke one first."
           }
         },
         "summary": "Allow an AI app that is signing in",
@@ -11038,7 +11038,7 @@
         "x-holyarrs-scope": "admin"
       },
       "post": {
-        "description": "Answers the key once; only its hash is kept. A key calling a route outside its scopes is refused with 403. Each person holds at most 50 keys; app sign-ins and the calendar link do not count. A key makes no key unless its person is the owner or an admin.",
+        "description": "Answers the key once; only its hash is kept. A key calling a route outside its scopes is refused with 403. The per-person limit defaults to 50 keys (HOLYARRS_API_KEY_LIMIT). App sign-ins and the calendar link do not count. A key makes no key unless its person is the owner or an admin.",
         "operationId": "makeKey",
         "requestBody": {
           "content": {
@@ -11105,7 +11105,7 @@
                 }
               }
             },
-            "description": "The person already holds 50 API keys; revoke one first."
+            "description": "The person has reached the API key limit. Revoke one first."
           }
         },
         "summary": "Make an API key",

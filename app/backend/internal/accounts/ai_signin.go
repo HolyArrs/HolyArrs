@@ -489,7 +489,7 @@ func (a *Auth) aiConnectAllow(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	// Say so here, where the person is: at the token swap only the AI app hears it.
-	if errors.Is(atKeyCap(r.Context(), a.s.Read(), who.UserID), errTooManyKeys) {
+	if errors.Is(a.atKeyCap(r.Context(), a.s.Read(), who.UserID), errTooManyKeys) {
 		fail(w, http.StatusConflict, "you hold as many API keys as a person may; revoke one first")
 		return
 	}
@@ -561,7 +561,7 @@ func (a *Auth) issueAIKey(r *http.Request, c aiCode) (string, error) {
 	scopes, _ := json.Marshal([]string{webserver.ScopeMCP})
 	var id int64
 	err = a.s.WriteCore(r.Context(), func(tx *sql.Tx) error {
-		if err := atKeyCap(r.Context(), tx, c.user); err != nil {
+		if err := a.atKeyCap(r.Context(), tx, c.user); err != nil {
 			return err
 		}
 		var err error

@@ -9,7 +9,7 @@
 	import { outsideWay } from '#lib/ui/sensitive.ts';
 	import { session } from '#lib/core/session.svelte.ts';
 	import { api, ApiError } from '#lib/core/api.ts';
-	import { plainMessage as message } from '#lib/core/settings.ts';
+	import { mayOpen, plainMessage as message, sectionFor, sections } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { ago, date } from '#lib/core/format.ts';
 	import type { ApiKey } from '#lib/core/types.ts';
@@ -45,7 +45,13 @@
 	// Only the owner can give a password to someone in by a trusted proxy; the owner sets their own with a reset code.
 	const proxyMember = $derived(session.s.authMethod === 'forward_auth' && session.s.role !== 'owner');
 	// AI keys (scope mcp) belong to Settings > AI; someone who may no longer open it still revokes theirs here.
-	const shown = $derived(session.can('settings') ? keys.filter((k) => !k.scopes?.includes('mcp')) : keys);
+	const aiPage = sectionFor(sections, '/settings/ai');
+	const shown = $derived(aiPage && mayOpen(aiPage, session.can) ? keys.filter((k) => !k.scopes?.includes('mcp')) : keys);
+
+	function keyName(k: ApiKey) {
+		const owner = k.owner ? ' · ' + t('arrapi.keys.of', { owner: k.owner }) : '';
+		return `${k.label} ${k.hint}${owner}`;
+	}
 	// Loads again once a confirm lands, so the keys appear without a reload. Listing needs no fresh confirm.
 	$effect(() => {
 		if (askHere && !session.s.localRecent) return;
@@ -78,7 +84,8 @@
 	}
 
 	async function revoke(k: ApiKey) {
-		if (!(await ask(t('arrapi.keys.revokeConfirm', { label: k.label }), { yes: t('ui.ask.revoke'), danger: true }))) return;
+		const prompt = t('arrapi.keys.revokeConfirm', { label: keyName(k) });
+		if (!(await ask(prompt, { yes: t('ui.ask.revoke'), danger: true }))) return;
 		try {
 			await api.del(`/auth/keys/${k.id}`);
 			keys = keys.filter((x) => x.id !== k.id);
@@ -151,10 +158,18 @@
 	{#each shown as k (k.id)}
 		<div class="srow" data-testid="api-key">
 			<div class="txt">
-				<span class="label">{k.label} <span class="mono xs muted">{k.hint}</span>{#if k.scopes?.includes('mcp')} <span class="xs muted">· {t('arrapi.keys.ai')}</span>{/if}{#if k.owner} <span class="xs muted">· {t('arrapi.keys.of', { owner: k.owner })}</span>{/if}</span>
+				<span class="label">
+					{k.label} <span class="mono xs muted">{k.hint}</span>
+					{#if k.scopes?.includes('mcp')}<span class="xs muted"> · {t('arrapi.keys.ai')}</span>{/if}
+					{#if k.owner}<span class="xs muted"> · {t('arrapi.keys.of', { owner: k.owner })}</span>{/if}
+				</span>
 				<span class="hint">{k.last_used_at ? t('arrapi.keys.madeUsed', { made: date(k.created_at), ago: ago(k.last_used_at) }) : t('arrapi.keys.madeNever', { made: date(k.created_at) })}</span>
 			</div>
-			{#if canRevoke}<div class="ctl"><Button type="button" onclick={() => revoke(k)} aria-label={t('arrapi.keys.revokeName', { label: k.label })}>{t('arrapi.keys.revoke')}</Button></div>{/if}
+			{#if canRevoke}
+				<div class="ctl">
+					<Button type="button" onclick={() => revoke(k)} aria-label={t('arrapi.keys.revokeName', { label: keyName(k) })}>{t('arrapi.keys.revoke')}</Button>
+				</div>
+			{/if}
 		</div>
 	{:else}
 		<div class="srow">

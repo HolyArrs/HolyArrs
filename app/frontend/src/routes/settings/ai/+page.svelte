@@ -232,10 +232,10 @@
 						<li>
 							<div class="grow">
 								<div class="name">{k.label} <span class="mono xs muted">{k.hint}</span>{#if k.owner} <span class="xs muted">· {t('arrapi.keys.of', { owner: k.owner })}</span>{/if}</div>
-								{#if k.mcp_groups}<div class="xs muted" data-testid="ai-key-groups">{t('settings.ai.canDo', { list: groupShort(k) || t('settings.ai.groupNone') })}</div>{/if}
+								<div class="xs muted" data-testid="ai-key-groups">{t('settings.ai.canDo', { list: groupShort(k) || t('settings.ai.groupNone') })}</div>
 								<div class="xs muted">{t('settings.ai.made', { date: date(k.created_at) })} · {k.last_used_at ? t('settings.ai.lastUsed', { ago: ago(k.last_used_at) }) : t('settings.ai.neverUsed')}</div>
 							</div>
-							<!-- Each key listed here is the person's own, or any for the owner. -->{#if k.mcp_groups}<Button variant="plain" type="button" data-testid="ai-key-edit" aria-label={t('settings.ai.editName', { name: k.label })} onclick={() => askEdit(k)}>{t('settings.ai.edit')}</Button>{/if}
+							<Button variant="plain" type="button" data-testid="ai-key-edit" aria-label={t('settings.ai.editName', { name: k.label })} onclick={() => askEdit(k)}>{t('settings.ai.edit')}</Button>
 							<Button variant="destructive" type="button" onclick={() => askRevoke(k)}>{t('settings.ai.revoke')}</Button>
 						</li>
 					{/each}
@@ -280,6 +280,12 @@
 	</Sheet>
 
 	<Sheet bind:open={revokeOpen} size="sm" title={revoking ? t('settings.ai.revokeName', { name: revoking.label }) : t('settings.ai.revoke')}>
+		{#if revoking}
+			<p>
+				<span class="mono">{revoking.hint}</span>
+				{#if revoking.owner} · {t('arrapi.keys.of', { owner: revoking.owner })}{/if}
+			</p>
+		{/if}
 		<p class="hint">{t('settings.ai.revokeDesc')}</p>
 		{#snippet footer()}<FormActions oncancel={() => (revokeOpen = false)} cancelLabel={t('settings.ai.keepIt')}>{#snippet primary()}<Button variant="destructive" type="button" disabled={revokeBusy} onclick={() => revoking && void revoke(revoking)}>{t('settings.ai.revoke')}</Button>{/snippet}</FormActions>{/snippet}
 	</Sheet>
