@@ -13,6 +13,11 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
+type dirCache struct {
+	index   *dirIndex
+	missing bool
+}
+
 // planRows holds the Versions, Library folders, Slot items, and per-plan
 // filesystem lookup caches a rename plan reads, so each is read once for the
 // whole plan instead of once per file.
@@ -23,7 +28,7 @@ type planRows struct {
 	slotItems       map[int64]mediafiles.Item
 	rootOK          map[string]bool
 	inside          map[string]bool
-	dirs            map[string]*dirIndex
+	dirs            map[string]dirCache
 	liveFolders     map[int64]map[string][]int64 // nil until a movie would move
 }
 
@@ -74,19 +79,82 @@ func (r *planRows) readDir(dir, base string) ([]os.DirEntry, bool) {
 	return d.startingWith(base + "."), true
 }
 
+// indexStatus reads a folder once per plan and remembers whether it failed
+// because the folder does not exist.
+func (r *planRows) indexStatus(dir string) (*dirIndex, bool) {
+	if r.dirs == nil {
+		r.dirs = map[string]dirCache{}
+	}
+	c, seen := r.dirs[dir]
+	if !seen {
+		ents, err := os.ReadDir(dir)
+		if err == nil {
+			c.index = newDirIndex(ents)
+		} else {
+			c.missing = errors.Is(err, fs.ErrNotExist)
+		}
+		r.dirs[dir] = c
+	}
+	return c.index, c.missing
+}
+
 // index reads a folder once per plan; nil when it cannot be read.
 func (r *planRows) index(dir string) *dirIndex {
-	if r.dirs == nil {
-		r.dirs = map[string]*dirIndex{}
-	}
-	d, seen := r.dirs[dir]
-	if !seen {
-		if ents, err := os.ReadDir(dir); err == nil {
-			d = newDirIndex(ents)
-		}
-		r.dirs[dir] = d
-	}
+	d, _ := r.indexStatus(dir)
 	return d
+}
+
+// checkFileMove verifies the Library root is reachable, the source file exists,
+// and no other file already occupies toRel. Cached folder listings avoid
+// per-file os.Stat calls when the source is an exact-named regular file and
+// the target name is absent.
+func (r *planRows) checkFileMove(root, fromRel, toRel string) string {
+	fromLocal := filepath.FromSlash(fromRel)
+	toLocal := filepath.FromSlash(toRel)
+	if !filepath.IsLocal(fromLocal) || !filepath.IsLocal(toLocal) {
+		return "the name would leave the Library folder"
+	}
+	if !r.statRootOK(root) {
+		return "the Library folder cannot be reached"
+	}
+	fromAbs := filepath.Join(root, fromLocal)
+	toAbs := filepath.Join(root, toLocal)
+	fromBase := filepath.Base(fromAbs)
+	toBase := filepath.Base(toAbs)
+
+	dFrom, fromMissing := r.indexStatus(filepath.Dir(fromAbs))
+	if fromMissing {
+		return "the file is not on disk"
+	}
+	var fromEnt os.DirEntry
+	if dFrom != nil {
+		var ok bool
+		fromEnt, ok = dFrom.findFold(fromBase)
+		if !ok {
+			return "the file is not on disk"
+		}
+	}
+
+	dTo, toMissing := r.indexStatus(filepath.Dir(toAbs))
+	toAbsent := toMissing
+	if !toAbsent && dTo != nil {
+		_, exists := dTo.findFold(toBase)
+		toAbsent = !exists
+	}
+	if toAbsent && dFrom != nil && fromEnt.Name() == fromBase && fromEnt.Type().IsRegular() {
+		return ""
+	}
+
+	self, err := os.Stat(fromAbs)
+	if err != nil {
+		return "the file is not on disk"
+	}
+	if !toAbsent {
+		if other, err := os.Stat(toAbs); err == nil && !os.SameFile(self, other) {
+			return "a file named " + toBase + " is already there"
+		}
+	}
+	return ""
 }
 
 // liveFolderIndex reads every live Version's folder once: Library folder ->
@@ -141,6 +209,41 @@ func newDirIndex(ents []os.DirEntry) *dirIndex {
 	}
 	sort.Slice(d.order, func(a, b int) bool { return d.lower[d.order[a]] < d.lower[d.order[b]] })
 	return d
+}
+
+// findFold returns an entry matching name case-insensitively, preferring an
+// exact-case match when more than one entry folds to name.
+func (d *dirIndex) findFold(name string) (os.DirEntry, bool) {
+	if d == nil {
+		return nil, false
+	}
+	var first os.DirEntry
+	pick := func(e os.DirEntry) bool {
+		if e.Name() == name {
+			first = e
+			return true
+		}
+		if first == nil {
+			first = e
+		}
+		return false
+	}
+	if d.ascii && isASCII(name) {
+		low := strings.ToLower(name)
+		i := sort.Search(len(d.order), func(i int) bool { return d.lower[d.order[i]] >= low })
+		for ; i < len(d.order) && d.lower[d.order[i]] == low; i++ {
+			if pick(d.ents[d.order[i]]) {
+				break
+			}
+		}
+	} else {
+		for _, e := range d.ents {
+			if strings.EqualFold(e.Name(), name) && pick(e) {
+				break
+			}
+		}
+	}
+	return first, first != nil
 }
 
 // startingWith is the entries whose name starts with prefix in any case,

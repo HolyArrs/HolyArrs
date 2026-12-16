@@ -468,3 +468,189 @@ func TestFileFactsStoredGroup(t *testing.T) {
 		t.Fatalf("stored indexer tag: %q", fa.Group)
 	}
 }
+
+func TestDirIndexFindFold(t *testing.T) {
+	var nilIdx *dirIndex
+	if _, ok := nilIdx.findFold("x.mkv"); ok {
+		t.Fatal("nil dirIndex matched")
+	}
+
+	asciiDir := t.TempDir()
+	for _, name := range []string{"Alpha.mkv", "Beta.mkv", "Zed.mkv"} {
+		writeFile(t, filepath.Join(asciiDir, name), "x")
+	}
+	// Try creating a second case variant on case-sensitive filesystems to verify exact-case preference.
+	betaLower := filepath.Join(asciiDir, "beta.mkv")
+	hasBothBeta := false
+	if !caseInsensitive(asciiDir) {
+		writeFile(t, betaLower, "y")
+		hasBothBeta = true
+	}
+	ents, err := os.ReadDir(asciiDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d := newDirIndex(ents)
+	if !d.ascii {
+		t.Fatal("expected ascii index")
+	}
+	if e, ok := d.findFold("alpha.MKV"); !ok || e.Name() != "Alpha.mkv" {
+		t.Fatalf("fold match = (%v, %v)", e, ok)
+	}
+	if hasBothBeta {
+		if e, ok := d.findFold("beta.mkv"); !ok || e.Name() != "beta.mkv" {
+			t.Fatalf("exact preference = (%v, %v)", e, ok)
+		}
+	}
+	if _, ok := d.findFold("Missing.mkv"); ok {
+		t.Fatal("matched missing entry")
+	}
+	// Non-ASCII query against an ASCII index falls back to EqualFold (Kelvin sign vs k).
+	writeFile(t, filepath.Join(asciiDir, "k.mkv"), "k")
+	ents, err = os.ReadDir(asciiDir)
+	if err != nil {
+		t.Fatal(err)
+	}
+	d = newDirIndex(ents)
+	if e, ok := d.findFold("K.mkv"); !ok || e.Name() != "k.mkv" {
+		t.Fatalf("unicode fold against ascii index = (%v, %v)", e, ok)
+	}
+
+	nonASCII := t.TempDir()
+	writeFile(t, filepath.Join(nonASCII, "Amélie.mkv"), "x")
+	ents, err = os.ReadDir(nonASCII)
+	if err != nil {
+		t.Fatal(err)
+	}
+	nd := newDirIndex(ents)
+	if nd.ascii {
+		t.Fatal("expected non-ascii index")
+	}
+	if e, ok := nd.findFold("AMÉLIE.MKV"); !ok || e.Name() != "Amélie.mkv" {
+		t.Fatalf("non-ascii fold = (%v, %v)", e, ok)
+	}
+	if _, ok := nd.findFold("Other.mkv"); ok {
+		t.Fatal("matched missing non-ascii entry")
+	}
+}
+
+func TestPlanRowsCheckFileMove(t *testing.T) {
+	root := t.TempDir()
+	srcDir := filepath.Join(root, "From")
+	dstDir := filepath.Join(root, "To")
+	srcRel := "From/movie.mkv"
+	dstRel := "To/Movie (2024).mkv"
+	srcFile := filepath.Join(srcDir, "movie.mkv")
+	dstFile := filepath.Join(dstDir, "Movie (2024).mkv")
+	writeFile(t, srcFile, "video")
+
+	var rows planRows
+	if got := rows.checkFileMove(root, "../escape.mkv", dstRel); !strings.Contains(got, "leave the Library folder") {
+		t.Fatalf("non-local source = %q", got)
+	}
+	if got := rows.checkFileMove(root, srcRel, "../escape.mkv"); !strings.Contains(got, "leave the Library folder") {
+		t.Fatalf("non-local target = %q", got)
+	}
+	if got := rows.checkFileMove(filepath.Join(root, "missing-root"), srcRel, dstRel); !strings.Contains(got, "cannot be reached") {
+		t.Fatalf("missing root = %q", got)
+	}
+	if got := rows.checkFileMove(root, "MissingDir/a.mkv", dstRel); got != "the file is not on disk" {
+		t.Fatalf("missing source dir = %q", got)
+	}
+	if got := rows.checkFileMove(root, "From/absent.mkv", dstRel); got != "the file is not on disk" {
+		t.Fatalf("missing source file = %q", got)
+	}
+	// Regular file fast-path when target directory does not exist.
+	if got := rows.checkFileMove(root, srcRel, dstRel); got != "" {
+		t.Fatalf("fast-path missing target dir = %q", got)
+	}
+	// Regular file fast-path when target directory exists without colliding file.
+	writeFile(t, filepath.Join(dstDir, "other.mkv"), "other")
+	rows = planRows{}
+	if got := rows.checkFileMove(root, srcRel, dstRel); got != "" {
+		t.Fatalf("fast-path absent target file = %q", got)
+	}
+	// Target collision.
+	writeFile(t, dstFile, "taken")
+	rows = planRows{}
+	if got := rows.checkFileMove(root, srcRel, dstRel); got != "a file named Movie (2024).mkv is already there" {
+		t.Fatalf("target collision = %q", got)
+	}
+	// Symlink source falls back to os.Stat (valid symlink succeeds, dangling symlink fails).
+	linkDir := filepath.Join(root, "Links")
+	if err := os.MkdirAll(linkDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	validLink := filepath.Join(linkDir, "link.mkv")
+	danglingLink := filepath.Join(linkDir, "dangling.mkv")
+	if err := os.Symlink(srcFile, validLink); err != nil {
+		t.Skip("symlinks unsupported:", err)
+	}
+	if err := os.Symlink(filepath.Join(srcDir, "gone.mkv"), danglingLink); err != nil {
+		t.Fatal(err)
+	}
+	rows = planRows{}
+	if got := rows.checkFileMove(root, "Links/link.mkv", "To/fresh.mkv"); got != "" {
+		t.Fatalf("valid symlink = %q", got)
+	}
+	if got := rows.checkFileMove(root, "Links/dangling.mkv", "To/fresh.mkv"); got != "the file is not on disk" {
+		t.Fatalf("dangling symlink = %q", got)
+	}
+	// Same underlying file (hard link) is allowed by os.SameFile.
+	sameLink := filepath.Join(dstDir, "same.mkv")
+	if err := os.Link(srcFile, sameLink); err == nil {
+		rows = planRows{}
+		if got := rows.checkFileMove(root, srcRel, "To/same.mkv"); got != "" {
+			t.Fatalf("same file hardlink = %q", got)
+		}
+	}
+}
+
+func TestPlanRenameMissingSourceFastPathAndKinds(t *testing.T) {
+	// Movie: missing source and regular-file fast-path.
+	_, s, lf, id := renameWorld(t)
+	ctx := context.Background()
+	f := putFile(t, s, lf, id, "Dune - Part Two (2024)/x.mkv", "Dune.Part.Two.2024.1080p.BluRay-HOLYARRS", "imported")
+	plan, err := PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 1 || plan[0].Skip != "" || plan[0].To == "" {
+		t.Fatalf("movie fast-path plan = %+v, err = %v", plan, err)
+	}
+	writeFile(t, filepath.Join(lf.Path, filepath.FromSlash(plan[0].To)), "collision")
+	plan, err = PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 1 || !strings.Contains(plan[0].Skip, "is already there") {
+		t.Fatalf("movie target collision plan = %+v, err = %v", plan, err)
+	}
+	if err := os.Remove(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))); err != nil {
+		t.Fatal(err)
+	}
+	plan, err = PlanRename(ctx, s.Read(), []int64{id})
+	if err != nil || len(plan) != 1 || plan[0].Skip != "the file is not on disk" {
+		t.Fatalf("movie missing source plan = %+v, err = %v", plan, err)
+	}
+
+	// Show: episode rename still plans cleanly when movie fact computation is skipped.
+	sw := newShowWorld(t)
+	sh := sw.addShow(t, "Severance", 2022, "Severance (2022)", 2)
+	showPlan, err := PlanRename(ctx, sw.s.Read(), []int64{sh.id})
+	if err != nil || len(showPlan) != 2 {
+		t.Fatalf("show plan = %+v, err = %v", showPlan, err)
+	}
+	for _, st := range showPlan {
+		if st.Skip != "" || st.To == "" || !strings.Contains(st.To, "Season 1") {
+			t.Fatalf("unexpected show step %+v", st)
+		}
+	}
+
+	// Artist: track rename still plans cleanly when movie fact computation is skipped.
+	svc, ms, _, mlf := musicService(t)
+	aID, vID := refreshedLabArtist(t, svc)
+	sl := trackSlots(t, ms, aID)
+	putTrack(t, ms, mlf.Path, vID, "Lab Band/old days/track1.flac", "imported", sl[rgOld+":1:1"])
+	artistPlan, err := PlanRename(ctx, ms.Read(), []int64{aID})
+	if err != nil || len(artistPlan) != 1 {
+		t.Fatalf("artist plan = %+v, err = %v", artistPlan, err)
+	}
+	if artistPlan[0].Skip != "" || artistPlan[0].To != "Lab Band/Old Days (2010)/01 - Song 1.flac" {
+		t.Fatalf("unexpected artist step %+v", artistPlan[0])
+	}
+}

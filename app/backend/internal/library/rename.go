@@ -524,32 +524,9 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			}
 			st := RenameStep{FileID: f.ID, TitleID: t.ID, TitleName: t.Name, VersionID: v.ID, LibraryFolderID: lf.ID, Origin: f.Origin,
 				From: f.RelativePath, root: lf.Path}
-			facts := fileFacts(t, f)
-			to := path.Join(path.Dir(f.RelativePath), importer.NameWithEdition(ns, mediafiles.FileName(ns, facts), facts.Edition))
-			if path.Dir(f.RelativePath) == "." {
-				to = path.Join(v.FolderName, importer.NameWithEdition(ns, mediafiles.FileName(ns, facts), facts.Edition))
-			}
-			if t.Kind == "movie" {
-				moved, why, restyle := movieFolderMove(ns, t, v, lf.Path, f.RelativePath, to, facts, rows)
-				st.FolderKept, st.restyle = why, restyle
-				if moved != to {
-					// Two Versions never move into one new folder.
-					k := strings.ToLower(lf.Path + "|" + path.Dir(moved))
-					used, err := rows.folderUsedByOther(ctx, db, lf.ID, v.ID, path.Dir(moved))
-					if err != nil {
-						return nil, err
-					}
-					if used {
-						st.FolderKept = "the folder keeps its name " + path.Base(v.FolderName) + ": another movie or copy already uses the folder " + path.Base(path.Dir(moved))
-					} else if other, ok := claimed[k]; !ok || other == v.ID {
-						claimed[k] = v.ID
-						to = moved
-					} else {
-						st.FolderKept = "the folder keeps its name " + path.Base(v.FolderName) + ": another movie or copy in this rename gets the folder " + path.Base(path.Dir(moved))
-					}
-				}
-			}
-			if t.Kind == "show" {
+			var to string
+			switch t.Kind {
+			case "show":
 				// An episode file: show folder, season folder, episode name,
 				// the same function the import uses.
 				eps, err := fileEpisodes(ctx, db, f, rows.slotItems)
@@ -577,8 +554,7 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 					season = importer.ExistingSeasonFolder(filepath.Join(lf.Path, filepath.FromSlash(v.FolderName)), ef.Season, season)
 				}
 				to = path.Join(folder, season, mediafiles.EpisodeFile(sns, ef))
-			}
-			if t.Kind == "artist" {
+			case "artist":
 				// A track file: artist folder, album folder, disc folder,
 				// track name, the same function the album import uses.
 				tf, partID, ok, err := trackFacts(ctx, db, t, f, albums, rows.slotItems)
@@ -590,6 +566,32 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 				}
 				to = mediafiles.TrackPath(ns, v.FolderName, tf)
 				st.AlbumID = partID
+			default:
+				facts := fileFacts(t, f)
+				to = path.Join(path.Dir(f.RelativePath), importer.NameWithEdition(ns, mediafiles.FileName(ns, facts), facts.Edition))
+				if path.Dir(f.RelativePath) == "." {
+					to = path.Join(v.FolderName, importer.NameWithEdition(ns, mediafiles.FileName(ns, facts), facts.Edition))
+				}
+				if t.Kind == "movie" {
+					moved, why, restyle := movieFolderMove(ns, t, v, lf.Path, f.RelativePath, to, facts, rows)
+					st.FolderKept, st.restyle = why, restyle
+					if moved != to {
+						// Two Versions never move into one new folder.
+						k := strings.ToLower(lf.Path + "|" + path.Dir(moved))
+						used, err := rows.folderUsedByOther(ctx, db, lf.ID, v.ID, path.Dir(moved))
+						if err != nil {
+							return nil, err
+						}
+						if used {
+							st.FolderKept = "the folder keeps its name " + path.Base(v.FolderName) + ": another movie or copy already uses the folder " + path.Base(path.Dir(moved))
+						} else if other, ok := claimed[k]; !ok || other == v.ID {
+							claimed[k] = v.ID
+							to = moved
+						} else {
+							st.FolderKept = "the folder keeps its name " + path.Base(v.FolderName) + ": another movie or copy in this rename gets the folder " + path.Base(path.Dir(moved))
+						}
+					}
+				}
 			}
 			fromAbs := filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))
 			toAbs := filepath.Join(lf.Path, filepath.FromSlash(to))
@@ -609,15 +611,7 @@ func planTitle(ctx context.Context, db Reader, ns mediafiles.NamingSettings, t m
 			case !rows.insideReal(lf.Path, filepath.Dir(fromAbs)) || !rows.insideReal(lf.Path, filepath.Dir(toAbs)):
 				st.Skip = "a link leads the file or its new name outside the Library folder"
 			default:
-				if !rows.statRootOK(lf.Path) {
-					st.Skip = "the Library folder cannot be reached"
-				} else if self, err := os.Stat(fromAbs); err != nil {
-					st.Skip = "the file is not on disk"
-				} else if other, err := os.Stat(toAbs); err == nil {
-					if !os.SameFile(self, other) {
-						st.Skip = "a file named " + path.Base(to) + " is already there"
-					}
-				}
+				st.Skip = rows.checkFileMove(lf.Path, f.RelativePath, to)
 			}
 			if st.Skip == "" {
 				st.To = to
