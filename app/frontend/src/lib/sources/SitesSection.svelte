@@ -194,6 +194,7 @@
 	.head button.c .arrow { position: absolute; left: 100%; padding-left: 3px; }
 	.head button:hover, .head button.on { color: var(--text); }
 	.head button:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; border-radius: 2px; }
+	@media (pointer: coarse) { .head button { min-height: 44px; } }
 	.arrow { opacity: 0.4; }
 	.on .arrow { opacity: 1; }
 	li { position: relative; min-height: 56px; border-top: 1px solid var(--line); }
@@ -222,6 +223,8 @@
 	/* A phone, as on the website: the name across, then category, languages and the marks below. */
 	@container (max-width: 760px) {
 		.head { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+		/* A finger needs the full 44px; the buttons take the row's padding and gap instead of adding to them. */
+		@media (pointer: coarse) { .head { padding-block: 0; row-gap: 0; } }
 		.head > span { display: none; }
 		/* Website order: name (Add beside it here), then categories | protocol | access, then languages | status on the right. */
 		li.cols { grid-template-columns: minmax(0, 1fr) auto auto; gap: 6px 12px; padding: 14px 16px; }

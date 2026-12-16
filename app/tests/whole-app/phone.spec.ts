@@ -76,3 +76,21 @@ test('phone: What\'s new rows fit and read at 360 and 390', async ({ page }) => 
 		}
 	}
 });
+
+test('phone: the sort buttons over the Add-ons tables are big enough to tap', async ({ page }) => {
+	await signIn(page, owner());
+	await page.setViewportSize({ width: 390, height: 800 });
+	for (const [url, heads] of [
+		['/add-ons/indexers', '.cols.head button'],
+		['/add-ons/languages', '.cols.head button.sorter']
+	] as const) {
+		await page.goto(url);
+		const buttons = page.locator(heads);
+		await expect(buttons.first()).toBeVisible();
+		const sizes = await buttons.evaluateAll((els) =>
+			els.filter((e) => (e as HTMLElement).offsetParent).map((e) => ({ n: (e.textContent ?? '').trim(), h: e.getBoundingClientRect().height }))
+		);
+		expect(sizes.length, `${url} shows no sort buttons`).toBeGreaterThan(0);
+		for (const s of sizes) expect(s.h, `${url}: sort button "${s.n}" is ${Math.round(s.h)}px tall`).toBeGreaterThanOrEqual(44);
+	}
+});
