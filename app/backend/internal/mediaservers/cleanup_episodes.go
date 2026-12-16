@@ -319,11 +319,15 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 					b += marks[id].Bytes
 				}
 			}
-			if len(fit) == 0 && bytes == 0 {
-				fit, b = sh.ids[:1], marks[sh.ids[0]].Bytes // one episode bigger than a run's limit
+			if fit = wholeFiles(fit, filesOf, mates); len(fit) == 0 && bytes == 0 {
+				fit = fileGroup(sh.ids, filesOf, mates) // one file bigger than a run's limit
 			}
-			if fit = wholeFiles(fit, filesOf, mates); len(fit) == 0 {
+			if len(fit) == 0 {
 				continue
+			}
+			b = 0
+			for _, id := range fit {
+				b += marks[id].Bytes
 			}
 			sh.ids, sh.bytes = fit, b
 		}
@@ -332,7 +336,7 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 		// keeps its mark and its keep up to date.
 		p, err := c.RemoveEpisodes(ctx, sh.id, library.RemoveScope{EpisodeIDs: sh.ids}, library.RemoveChoice{DeleteFiles: true}, false, by)
 		if err != nil || p.Skipped {
-			log.Printf("clean-up rules: episodes of title %d wait: %v", sh.id, err)
+			log.Printf("clean-up rules: episodes of title %d wait (protected or not planned): %v", sh.id, err)
 			continue
 		}
 		held := map[int64]bool{}
@@ -385,4 +389,22 @@ func wholeFiles(ids []int64, filesOf, mates map[int64][]int64) []int64 {
 		}
 		ids = kept
 	}
+}
+
+// fileGroup is the first episode of ids with every episode it shares a file
+// with, so a file too big for one run still goes whole.
+func fileGroup(ids []int64, filesOf, mates map[int64][]int64) []int64 {
+	in := map[int64]bool{ids[0]: true}
+	out := []int64{ids[0]}
+	for i := 0; i < len(out); i++ {
+		for _, f := range filesOf[out[i]] {
+			for _, m := range mates[f] {
+				if !in[m] && slices.Contains(ids, m) {
+					in[m] = true
+					out = append(out, m)
+				}
+			}
+		}
+	}
+	return out
 }

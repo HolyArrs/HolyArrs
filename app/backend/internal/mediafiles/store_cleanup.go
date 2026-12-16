@@ -97,8 +97,8 @@ type CleanupEpisode struct {
 	FileIDs []int64
 	Kept    bool
 	// Folders are the Library folders its files are in; Shared says one of
-	// its files also holds something other than a numbered episode (a
-	// special), which an episode rule never picks.
+	// its files also holds something other than a numbered episode of this
+	// show (a special, or another show's episode), which a rule never picks.
 	Folders []int64
 	Shared  bool
 }
@@ -109,7 +109,7 @@ func CleanupEpisodes(ctx context.Context, db database.Lister) (map[int64][]Clean
 	rows, err := db.QueryContext(ctx, `SELECT i.title_id, i.id, json_extract(i.numbers, '$.season'), COALESCE(json_extract(i.numbers, '$.episode'), 0),
 		SUM(f.size), MAX(f.protected), group_concat(f.id), MAX(f.origin NOT IN ('imported', 'adopted') OR lf.look_only),
 		group_concat(DISTINCT lf.id), MAX(EXISTS (SELECT 1 FROM slots o JOIN items oi ON oi.id = o.item_id WHERE o.file_id = f.id
-			AND NOT (oi.kind = 'episode' AND COALESCE(json_extract(oi.numbers, '$.season'), 0) > 0)))
+			AND (oi.title_id != i.title_id OR NOT (oi.kind = 'episode' AND COALESCE(json_extract(oi.numbers, '$.season'), 0) > 0))))
 		FROM items i JOIN titles t ON t.id = i.title_id AND t.kind = 'show' AND t.state != 'removed'
 		JOIN (SELECT DISTINCT item_id, file_id FROM slots WHERE file_id IS NOT NULL) s ON s.item_id = i.id
 		JOIN files f ON f.id = s.file_id AND f.state = 'present'

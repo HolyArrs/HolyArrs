@@ -263,3 +263,15 @@ func TestCleanupEpisodeHandsOffDuringWait(t *testing.T) {
 		t.Fatalf("%+v keep %d disk %d", res, keep, onDisk(t, dir))
 	}
 }
+
+// Two episodes in one file bigger than a run's limit still go, together.
+func TestCleanupEpisodeOversizeFileGoesWhole(t *testing.T) {
+	w, _, ids, c, calls := episodeWorld(t)
+	execAll(t, w, "UPDATE slots SET file_id = (SELECT file_id FROM slots WHERE item_id = "+strconv.FormatInt(ids[0], 10)+") WHERE item_id = "+strconv.FormatInt(ids[1], 10),
+		"UPDATE files SET size = 322122547200") // 300 GiB, counted for each episode in it
+	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", GraceDays: 0, Conditions: CleanupConditions{KeepNewest: intp(2)}})
+	res, err := c.Run(context.Background(), domain.System)
+	if err != nil || res.RemovedEpisodes != 2 || len(*calls) != 2 || len((*calls)[1].ids) != 2 {
+		t.Fatalf("%+v %v, calls %+v", res, err, *calls)
+	}
+}
