@@ -176,6 +176,7 @@ const connectionErrors = new Set([
 	serverLines['server.core.blocked-local-network-turn-on-may'],
 	serverLines['server.core.certificate-not-trusted-use-the-name'],
 	serverLines['server.core.it-speaks-http-not-https-start'],
+	serverLines['server.core.it-speaks-https-not-http-start'],
 	serverLines['server.core.name-not-found-check-the-host'],
 	serverLines['server.core.no-answer-in-time-check-the'],
 	serverLines['server.core.nothing-answers-on-that-port-check'],
@@ -190,7 +191,11 @@ const mediaErrors = new Set(Object.entries(serverLines)
 function mediaFailure(d: Record<string, unknown>): string {
 	const error = str(d.reason) || str(d.error);
 	const status = num(d.http_status) || Number(/^the server answered (\d{3})$/.exec(error)?.[1]);
-	const reason = mediaErrors.has(error) || connectionErrors.has(error) ? plainWhy(error) : '';
+	// Other words (a plugin's, or ours with no fixed line) stay readable unless
+	// they could carry an address, a page or Kodi's own message.
+	const known = mediaErrors.has(error) || connectionErrors.has(error);
+	const plain = !status && !/:\/\/|<|^Kodi refused/.test(error);
+	const reason = known || plain ? plainWhy(error) : '';
 	if (Number.isInteger(status) && status >= 300 && status < 600) {
 		const rejected = d.media_server_kind === 'silo' && (status === 400 || status === 422) && !reason;
 		return join(say(rejected ? 'downloads.hl.siloRejected' : 'downloads.hl.mediaReply', { status }), reason);

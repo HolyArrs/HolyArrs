@@ -295,6 +295,12 @@ describe('media server failures', () => {
 		expect(view({ error: 'Kodi refused the call: https://secret@host' }).title).toBe('Kodi refused the call');
 	});
 
+	it('keeps a plugin server\'s own words, but none with an address', () => {
+		expect(view({ error: 'the library is locked' }).title).toBe('Could not update the media server · the library is locked');
+		expect(view({ error: 'Get http://user:pw@host failed' }).title).toBe('Could not update the media server');
+		expect(view({ error: 'It speaks https, not http. Start the address with https://.' }).title).toMatch(/^Could not reach the media server/);
+	});
+
 	it('does not call an absent scan endpoint a folder rejection', () => {
 		expect(view({ media_server_kind: 'silo', http_status: 404 }).title).toBe('The media server answered with HTTP 404');
 	});
