@@ -155,7 +155,7 @@
 	"settings.users.bothCopies": "Always get both copies",
 	"settings.users.bothCopiesHint": "Each request adds the standard and the 4K copy, without them picking.",
 	"settings.users.libraryAccess": "Library access",
-	"settings.users.libraryAccessHint": "Turned off, this person never sees it.",
+	"settings.users.libraryAccessHint": "Turning off a media type hides it from the library and Explore and prevents this person from requesting it, even with request permission.",
 	"settings.users.accessMovies": "Movies",
 	"settings.users.accessShows": "TV shows",
 	"settings.users.accessMusic": "Music"
