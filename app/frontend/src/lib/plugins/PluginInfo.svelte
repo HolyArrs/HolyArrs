@@ -11,7 +11,7 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import PluginPagesLinks from './PluginPagesLinks.svelte';
 	import PluginActivity from './PluginActivity.svelte';
-	import { scopeWarnings, resourcesLine, scopeLines, abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, offReason, safeLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned, foldersMissing } from './view.ts';
+	import { scopeWarnings, resourcesLine, scopeLines, abilities, categoryLabel, categoryOf, developers, pluginAbout, pluginState, offReason, safeLink, versionLink, noLockNotice, shownName, shownVersion, freshUpdate, shortCount, shortDate, pluginIcon, devPicture, devLink, isProject, brokenPics as broken, showsSigned, foldersMissing } from './view.ts';
 	import Avatar from '#lib/ui/Avatar.svelte';
 	import ClampText from './ClampText.svelte';
 	import type { Plugin, PluginOverview } from './types.ts';
@@ -32,13 +32,7 @@
 	const onGithub = $derived(/^https:\/\/(www\.)?github\.com\//.test(repo));
 	// The dialog's About: the long description and the steps as one short block.
 	const aboutParas = $derived([...(p.long_description || pluginAbout(p)).split(/\n+/).filter(Boolean), ...(p.how_it_works?.length ? [p.how_it_works.join(' ')] : [])]);
-	// The version links to its GitHub release: <id>-v<version> in the shared plugins repo, v<version> in a plugin's own repo.
-	const releaseLink = $derived.by(() => {
-		if (!repo || !/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(repo)) return '';
-		const base = repo.replace(/\/$/, '');
-		const tag = /\/holyarrs-plugins$/i.test(base) ? `${p.id}-v${p.version}` : `v${p.version}`;
-		return `${base}/releases/tag/${encodeURIComponent(tag)}`;
-	});
+	const releaseLink = $derived(versionLink(p));
 	const email = $derived(p.support_email ?? '');
 	const support = $derived(safeLink(p.support_url));
 	// Contact copies the email (no mailto: many people have no mail app set up); with no email it opens the support page.

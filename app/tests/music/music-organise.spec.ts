@@ -221,7 +221,7 @@ test('the album page, import and delete work at phone width', async ({ browser }
 
 test('delete an album from the Library list without opening its page', async () => {
 	await page.goto('/library?kind=artist');
-	await page.getByRole('link', { name: /Copper Wren/ }).first().click();
+	await page.locator('[data-testid="library-card"], [data-testid="library-row"]', { hasText: 'Copper Wren' }).click();
 	await openInLibrary(page);
 	await page.getByTestId('artist-tabs').getByRole('tab', { name: 'Library' }).click();
 	const album = page.getByTestId('album').filter({ hasText: 'Low Orbit' });
@@ -271,7 +271,7 @@ test('delete an album from the Library list without opening its page', async () 
 
 test('deleting the whole artist with Never-add keeps files it only found and leaves the Library', async () => {
 	await page.goto('/library?kind=artist');
-	await page.getByRole('link', { name: /Copper Wren/ }).first().click();
+	await page.locator('[data-testid="library-card"], [data-testid="library-row"]', { hasText: 'Copper Wren' }).click();
 	// The Library card opens the music artist page; Delete artist sits in the Library tab of its Library page.
 	await openInLibrary(page);
 	await artistSetting(page, /^Delete artist/);

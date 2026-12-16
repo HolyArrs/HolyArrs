@@ -590,6 +590,12 @@ func finishedByAll(f *FinishedBy, t mediafiles.CleanupCandidate, s *cleanupSnap,
 				chosen = append(chosen, a)
 			}
 		}
+		// A chosen person the watch history no longer has (a server or
+		// account removed, or a shared Silo account whose plays moved to its
+		// profiles) has finished nothing: leaving them out would pick more.
+		if len(chosen) < len(f.People) {
+			return false
+		}
 	}
 	ct := cleanupTitle{id: t.ID, kind: t.Kind, name: t.Name, askers: s.askers[t.ID]}
 	for _, e := range t.Episodes {

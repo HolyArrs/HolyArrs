@@ -185,6 +185,7 @@ GET /api/v1/library-folders/{id}/tidy see
 GET /api/v1/library/cleanup-rules see
 GET /api/v1/library/cleanup-rules/{id}/preview see
 GET /api/v1/library/copies see
+GET /api/v1/library/grid see
 GET /api/v1/library/leaving-soon see
 GET /api/v1/library/search see
 GET /api/v1/library/stats see

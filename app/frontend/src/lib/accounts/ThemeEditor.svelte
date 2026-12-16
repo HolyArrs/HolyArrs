@@ -25,7 +25,7 @@
 	import { rainLevel } from './particles-citynight.ts';
 	import { snowLevel } from './snow.ts';
 	import { activeTheme, dropOwnTheme, keepOwnTheme, pickKey, previewTheme, setThemePick, switchTheme, theme } from './theme.svelte.ts';
-	import { setOverride } from './theme-overrides.svelte.ts';
+	import { clearOverride, setOverride } from './theme-overrides.svelte.ts';
 
 	// Save keeps the changes on the theme itself (your own theme on the server, any other as this theme's own changes on this
 	// device, reset from the theme's menu). Save as new theme makes a separate copy. copy: start as a copy (Save makes a new theme).
@@ -385,6 +385,8 @@
 			const r = await keepOwnTheme(c.theme, asNew ? 0 : mine);
 			// The server keeps no own media; this browser keeps it with the theme as its own changes.
 			if (c.theme.custom) { r.theme.custom = c.theme.custom; setOverride(asNew ? `mine:${r.id}` : (ovKeyGiven ?? pickKey(theme)), r.theme); }
+			// Saved without own pictures or fonts: older kept changes must not hide the saved theme.
+			else if (!asNew) clearOverride(ovKeyGiven ?? pickKey(theme));
 			if (live) {
 				previewTheme(null);
 				switchTheme({ id: r.theme.id, mine: r.id, file: r.theme });

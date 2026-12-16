@@ -185,6 +185,7 @@ GET /api/v1/library-folders/{id}/tidy auth=manage_library scope=read assurance=f
 GET /api/v1/library/cleanup-rules auth=users scope=admin assurance=false part=media
 GET /api/v1/library/cleanup-rules/{id}/preview auth=users scope=admin assurance=false part=media
 GET /api/v1/library/copies auth=manage_library scope=read assurance=false part=movies
+GET /api/v1/library/grid auth=signed_in scope=read assurance=false part=media
 GET /api/v1/library/leaving-soon auth=signed_in scope=read assurance=false part=media
 GET /api/v1/library/search auth=signed_in scope=read assurance=false part=media
 GET /api/v1/library/stats auth=manage_library scope=admin assurance=false part=media

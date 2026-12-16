@@ -15,11 +15,12 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // KindGrab is the Job kind that sends a chosen Release to a Downloader.
-const KindGrab = "grab"
+const KindGrab = jobs.KindGrab
 
 // vanishAfterMisses is how many syncs in a row a download must be missing from
 // its Downloader before it counts as vanished. An empty list while a share
