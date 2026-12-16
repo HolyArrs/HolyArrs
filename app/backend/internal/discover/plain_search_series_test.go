@@ -37,12 +37,13 @@ func (seriesProvider) CollectionParts(context.Context, string) ([]metadata.Disco
 // the series on a title page would for this account.
 func TestPlainSearchSeriesParts(t *testing.T) {
 	for _, c := range []struct {
-		max  string
+		view metadata.View
 		want []string
 	}{
-		{"", []string{"1", "2", "3", "4"}},
-		{"PG-13", []string{"1", "3"}},
-		{"PG", []string{"1"}},
+		{metadata.View{}, []string{"1", "2", "3", "4"}},
+		{metadata.View{Max: "PG-13"}, []string{"1", "3"}},
+		{metadata.View{Max: "PG"}, []string{"1"}},
+		{metadata.View{Hidden: []string{"movies"}}, []string{}},
 	} {
 		s, err := database.Open(t.TempDir(), database.Options{})
 		if err != nil {
@@ -56,7 +57,7 @@ func TestPlainSearchSeriesParts(t *testing.T) {
 		h := testHandlers(s, p)
 		h.FillCardArt = func(*http.Request, []ItemView) {}
 		h.QueueCardItems = func(context.Context, []engine.Item) {}
-		h.KidMax = func(*http.Request) metadata.View { return metadata.View{Max: c.max} }
+		h.KidMax = func(*http.Request) metadata.View { return c.view }
 		h.CardFresh = func(context.Context, metadata.DiscoverItem, int64) (*engine.Fresh, error) { return nil, nil }
 		rec := httptest.NewRecorder()
 		h.plainSearch(rec, httptest.NewRequest(http.MethodGet, "/api/v1/search?q=Part+One+collection", nil))
@@ -71,7 +72,7 @@ func TestPlainSearchSeriesParts(t *testing.T) {
 			got = append(got, v.TMDBID)
 		}
 		if !slices.Equal(got, c.want) {
-			t.Errorf("max %q: more = %v, want %v (%s)", c.max, got, c.want, rec.Body)
+			t.Errorf("view %+v: more = %v, want %v (%s)", c.view, got, c.want, rec.Body)
 		}
 	}
 }
