@@ -451,19 +451,24 @@ func (a *Auth) reportEnv(ctx context.Context, e EnvSetup, d envDone) {
 // key back in.
 var errRevokedUnreadable = errors.New("the list of removed " + EnvAPIKey + " keys (setting " + settingsGroup + "/" + keyRevokedSetting + ") cannot be read")
 
-// revokedKeys reads keyRevokedSetting. An unreadable list is an error, never
-// an empty one.
+// revokedKeys reads keyRevokedSetting.
 func revokedKeys(ctx context.Context, q database.Querier) ([]string, error) {
-	v, found, err := database.SettingFound(ctx, q, settingsGroup, keyRevokedSetting)
+	return revokedList(ctx, q, keyRevokedSetting, errRevokedUnreadable)
+}
+
+// revokedList reads a list of removed key hashes. An unreadable list is the
+// error unreadable, never an empty one.
+func revokedList(ctx context.Context, q database.Querier, setting string, unreadable error) ([]string, error) {
+	v, found, err := database.SettingFound(ctx, q, settingsGroup, setting)
 	if err != nil {
-		return nil, fmt.Errorf("%w: %w", errRevokedUnreadable, err)
+		return nil, fmt.Errorf("%w: %w", unreadable, err)
 	}
 	if !found {
 		return nil, nil
 	}
 	var out []string
 	if err := json.Unmarshal([]byte(v), &out); err != nil {
-		return nil, fmt.Errorf("%w: %w", errRevokedUnreadable, err)
+		return nil, fmt.Errorf("%w: %w", unreadable, err)
 	}
 	return out, nil
 }
@@ -495,7 +500,12 @@ func noteRevokedOf(ctx context.Context, tx *sql.Tx, userID int64, by domain.Acto
 // noteRevoked adds a deleted key's hash to keyRevokedSetting. Call it in the
 // write that deleted the key.
 func noteRevoked(ctx context.Context, tx *sql.Tx, hash string, by domain.Actor, now time.Time) error {
-	list, err := revokedKeys(ctx, tx)
+	return noteRevokedIn(ctx, tx, keyRevokedSetting, errRevokedUnreadable, hash, by, now)
+}
+
+// noteRevokedIn adds hash to the list setting, keeping the newest maxRevoked.
+func noteRevokedIn(ctx context.Context, tx *sql.Tx, setting string, unreadable error, hash string, by domain.Actor, now time.Time) error {
+	list, err := revokedList(ctx, tx, setting, unreadable)
 	if err != nil {
 		return err
 	}
@@ -505,7 +515,7 @@ func noteRevoked(ctx context.Context, tx *sql.Tx, hash string, by domain.Actor, 
 	list = append(list, hash)
 	list = list[max(0, len(list)-maxRevoked):]
 	v, _ := json.Marshal(list)
-	return database.PutSetting(tx, settingsGroup, keyRevokedSetting, string(v), by, now)
+	return database.PutSetting(tx, settingsGroup, setting, string(v), by, now)
 }
 
 // systemEvent records a change HolyArrs made on its own at start.

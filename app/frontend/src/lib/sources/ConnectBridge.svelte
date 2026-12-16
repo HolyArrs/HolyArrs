@@ -65,6 +65,8 @@
 	let result = $state<{ ok: boolean; text: string; tested?: boolean; extra?: string } | null>(null);
 	let errors = $state<Record<string, string>>({});
 	let keysNeeded = $state<string[]>([]);
+	// The keys asked for are set by the config file: a new one is no choice, so only typing them is offered.
+	let keysFromFile = $state(false);
 	let newKeys = $state(false);
 	let typedKeys = $state<Record<string, string>>({ sonarr: '', radarr: '', lidarr: '' });
 	let checking = $state<number | null>(null);
@@ -219,6 +221,7 @@
 		result = null;
 		errors = {};
 		keysNeeded = [];
+		keysFromFile = false;
 		reauthFor = null;
 	}
 
@@ -283,6 +286,7 @@
 			typedKeys = { sonarr: '', radarr: '', lidarr: '' };
 			newKeys = false;
 			keysNeeded = [];
+			keysFromFile = false;
 			await load();
 			onchange?.();
 			// The focused Link button is gone with the form: keep focus on the step.
@@ -292,6 +296,8 @@
 			if (isReauth(e)) askPassword('connect');
 			else if (e instanceof ApiError && e.status === 409 && e.body.need === 'keys' && Array.isArray(e.body.sides)) {
 				keysNeeded = e.body.sides as string[];
+				keysFromFile = e.body.from_file === true;
+				if (keysFromFile) newKeys = false;
 				result = { ok: false, text: message(e) };
 			} else if (!fieldError(e)) result = { ok: false, text: compact ? reachWords(message(e)) : message(e) };
 		} finally {
@@ -454,7 +460,7 @@
 					{/if}
 					{#if keysNeeded.length}
 						<div class="keys" data-testid="bridge-keys">
-							<label class="check"><input type="checkbox" bind:checked={newKeys} data-testid="bridge-new-keys" /> <span>{t('sources.bridge.replaceKeys')}</span></label>
+							{#if !keysFromFile}<label class="check"><input type="checkbox" bind:checked={newKeys} data-testid="bridge-new-keys" /> <span>{t('sources.bridge.replaceKeys')}</span></label>{/if}
 							{#if !newKeys}
 								<p class="hint">{keysNeeded.length === 1 ? t('sources.bridge.currentKey') : t('sources.bridge.currentKeys')}</p>
 								{#each keysNeeded as side (side)}

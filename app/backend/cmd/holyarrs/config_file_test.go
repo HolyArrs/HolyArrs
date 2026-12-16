@@ -42,6 +42,12 @@ func (l *lockedLog) String() string {
 // and stops it.
 func startWithConfig(t *testing.T, dir string, use func(get func(string) string)) string {
 	t.Helper()
+	return startWithConfigAt(t, dir, func(_ string, get func(string) string) { use(get) })
+}
+
+// startWithConfigAt is startWithConfig that also hands use the address.
+func startWithConfigAt(t *testing.T, dir string, use func(addr string, get func(string) string)) string {
+	t.Helper()
 	out := &lockedLog{}
 	prev := log.Writer()
 	log.SetOutput(out)
@@ -73,7 +79,7 @@ func startWithConfig(t *testing.T, dir string, use func(get func(string) string)
 	}
 	key := os.Getenv("TEST_API_KEY")
 	// "PUT /path {json}" sends a change; a bare path reads.
-	use(func(path string) string {
+	use(addr, func(path string) string {
 		method, body := "GET", ""
 		if m, rest, ok := strings.Cut(path, " "); ok {
 			method, path, body = m, rest, ""
