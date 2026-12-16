@@ -54,9 +54,6 @@ const notNZBMark = "not_an_nzb"
 // notNZBBefore says whether a grab of the Release in the last 30 days already
 // got an answer that was not an NZB.
 func (m *Manager) notNZBBefore(ctx context.Context, releaseID int64) bool {
-	var seen bool
-	err := m.Store.ReadEvents().QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM events WHERE kind = 'download_failed'
-		AND at >= ? AND json_extract(data, '$.release_id') = ? AND json_extract(data, '$.`+notNZBMark+`') = 1)`,
-		database.FormatTime(m.now().Add(-30*24*time.Hour)), releaseID).Scan(&seen)
+	seen, err := m.Store.EventFlagSince(ctx, "download_failed", notNZBMark, releaseID, m.now().Add(-30*24*time.Hour))
 	return err == nil && seen
 }

@@ -190,7 +190,9 @@ func (n *NZBGet) Add(ctx context.Context, r AddRequest) (string, error) {
 	if !strings.HasSuffix(strings.ToLower(name), ".nzb") {
 		name += ".nzb"
 	}
-	params := []any{name, base64.StdEncoding.EncodeToString(payload), r.Category, 0, false, false, "", 0, "SCORE", false,
+	// No auto category argument: only newer NZBGet has it, and older ones then keep none of
+	// the parameters, so the job could not be found again (seen on 21.1).
+	params := []any{name, base64.StdEncoding.EncodeToString(payload), r.Category, 0, false, false, "", 0, "SCORE",
 		[]map[string]string{{"Name": nzbgetMarker, "Value": id}}}
 	var native int
 	if err := n.appendRPC(ctx, params, &native); err != nil {

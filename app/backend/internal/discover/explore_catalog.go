@@ -44,12 +44,15 @@ type catalogFilter struct {
 	from, to       string
 	min, max       float64
 	langs, noLangs []string
+	// origin is the country a title comes from, empty for any.
+	origin string
 	// services are TMDB watch provider ids joined by |, in region.
 	services, region string
 }
 
 // exploreCatalog answers GET /api/v1/explore/catalog?type=&sort=popular|score|newest
-// &with=&without=<genre ids>&from=&to=<date>&min=&max=<score>&lang=&nolang=<codes>&page=:
+// &with=&without=<genre ids>&from=&to=<date>&min=&max=<score>&lang=&nolang=<codes>
+// &origin=<country>&page=:
 // the Explore grid. Lists are comma-joined; next is the page to ask for after
 // this one, 0 at the end.
 func (h *Handlers) exploreCatalog(w http.ResponseWriter, r *http.Request) {
@@ -265,6 +268,9 @@ func catalogQuery(ctx context.Context, lister metadata.ExploreLister, f catalogF
 	if f.min > 0 {
 		v.Set("vote_average.gte", strconv.FormatFloat(f.min, 'f', -1, 64))
 	}
+	if f.origin != "" {
+		v.Set("with_origin_country", f.origin)
+	}
 	if f.services != "" {
 		v.Set("with_watch_providers", f.services)
 		v.Set("watch_region", f.region)
@@ -331,6 +337,10 @@ func parseCatalog(q url.Values) (catalogFilter, int, error) {
 	code := func(l string) bool { return len(l) == 2 && l[0] >= 'a' && l[0] <= 'z' && l[1] >= 'a' && l[1] <= 'z' }
 	if len(f.langs) > catalogMaxLang || len(f.noLangs) > catalogMaxPick || !all(f.langs, code) || !all(f.noLangs, code) {
 		return f, 0, errors.New("lang and nolang must be two-letter language codes")
+	}
+	f.origin = strings.ToUpper(q.Get("origin"))
+	if f.origin != "" && !IsCountry(f.origin) {
+		return f, 0, errors.New("origin must be a two-letter country code")
 	}
 	f.services, f.region = q.Get("services"), strings.ToUpper(q.Get("region"))
 	if (f.services != "" || f.region != "") && (!metadata.ServiceIDs(f.services) || !IsCountry(f.region)) {

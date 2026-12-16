@@ -82,16 +82,7 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"not_sent": rr.msg})
 		return nil
 	}
-	if na, ok := onlyNotNZB(err); ok {
-		// The Source answered with something other than an NZB. Reading the link
-		// again at once gets the same answer and counts against the account (#2312),
-		// so this grab ends after one read. The first such answer may be a one-off
-		// (a limit page), so the Release is only passed over; a second one for the
-		// same Release on a later grab turns it down and the Slot is searched again.
-		// A Newznab error speaks for the Source and never turns the Release down.
-		turnDown := !na.source && m.notNZBBefore(ctx, int64(relID))
-		m.giveUp(ctx, r.Job.Subject.ID, int64(relID), err.Error(), turnDown, domain.Actor{Kind: "job", ID: r.Job.ID}, map[string]any{notNZBMark: true})
-		r.SetResult(map[string]any{"not_sent": err.Error()})
+	if m.endNotNZB(ctx, r, int64(relID), err) {
 		return nil
 	}
 	var fe interface{ Final() bool }
@@ -310,10 +301,8 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				fails = append(fails, err)
 				if unreachable(err) {
 					failed = append(failed, d.ID)
-				}
-				if errors.As(err, new(notAnNZB)) {
-					// The next Downloader would read the same link and get the same answer.
-					break
+				} else if errors.As(err, new(notAnNZB)) {
+					break // the next Downloader would read the same link and get the same answer
 				}
 				continue
 			}
