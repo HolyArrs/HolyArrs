@@ -24,7 +24,7 @@ Add one movie and follow it from search to a file in your Library.
 ## Watch it happen
 
 1. HolyArrs searches every source and picks the best release that passes the Pick rules.
-2. Open **Downloads**. The movie moves through the tabs: **Queued**, **Downloading**, then **Importing**.
+2. Open **Downloads**. The movie's row reads **Queued**, **Downloading**, then **Importing**.
 3. When the row leaves **Importing**, the file is in your movies folder, renamed.
 
    You should see the file in your Library folder and on the movie's page.

@@ -5,7 +5,7 @@ level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 19 torrent sites itself, and any tracker that runs UNIT3D. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 20 torrent sites itself, and any tracker that runs UNIT3D. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Source. Priority, use and limits work as on any other Source. See [Sources](sources.md).
 

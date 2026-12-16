@@ -30,7 +30,7 @@ One line per word. Where older apps such as Sonarr and Radarr use another name, 
 | **Library folder** | A folder where HolyArrs keeps finished movies, shows or music. | Root folder |
 | **Limit** | How many requests a member may make in a time window, such as 5 movies a week. | Request quota |
 | **Linked apps** | The other apps HolyArrs talks to: downloaders, sources and media servers. | |
-| **Needs a decision** | An import waiting for a person to approve or discard its plan. | |
+| **Needs a decision** | A download HolyArrs could not finish on its own, waiting for a person to choose. Downloads lists it under **Review**. | |
 | **Never-add list** | Titles outside lists must never add. | Import list exclusions |
 | **Outside list** | A feed of titles to add automatically. | Import list |
 | **Owner, Admin, Member** | The 3 roles. Owner can do everything; Admin runs the library and approves requests; Member asks for titles. | |

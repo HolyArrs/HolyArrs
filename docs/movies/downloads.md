@@ -4,27 +4,28 @@ description: Follow movie downloads, fix stuck ones and settle movies that need 
 level: Setup
 ---
 
-See what is downloading and fix what gets stuck. Only the owner and admins see this screen.
+See what is downloading and fix what gets stuck. Everyone signed in can open Downloads. Members see only what they asked for; the actions below need the owner or an admin.
 
 When HolyArrs chooses a release, it sends it to a **Downloader** (qBittorrent or SABnzbd, for example) and watches it until the file is in your Library.
 
 ## Watch your downloads
 
 1. Open **Downloads** in the menu.
-2. Pick a tab to filter the rows.
+2. Pick **All**, **Waiting**, **In progress**, **Problems** or **Done**. Waiting, In progress and Problems then show smaller tabs.
 
 You should see each movie with its release, progress, speed, time left and Downloader. Rows update by themselves.
 
 | Tab | Means |
 | --- | --- |
-| Queued | Starts when the Downloader has room. |
-| Paused | Paused in the Downloader, or the row says "The Downloader can't use the files" (most often a share that mounted late). Once the share is there, use **Check again** on the row, or recheck it in the Downloader. After about 3 days the health check turns red. |
-| Downloading | Taking in data, or stalled while it keeps trying. |
-| Checking | Checking its data on disk, or moving to a new folder. |
-| Importing | Done. Being checked and moved into your Library. |
-| Failed | Failed, removed outside HolyArrs, or the files did not match. |
-| Review | HolyArrs could not finish and needs you to choose. |
+| Waiting > Queued | Starts when the Downloader has room. |
+| Waiting > Paused | Paused in the Downloader, or the row says "The Downloader can't use the files" (most often a share that mounted late). Once the share is there, use **Check again** on the row, or recheck it in the Downloader. After about 3 days the health check turns red. |
+| In progress > Downloading | Taking in data, or stalled while it keeps trying. |
+| In progress > Checking | Checking its data on disk, or moving to a new folder. |
+| In progress > Importing | Done. Being checked and moved into your Library. |
+| Problems > Failed | Failed, removed outside HolyArrs, or the files did not match. |
+| Problems > Review | HolyArrs could not finish and needs you to choose. |
 | Problems | Failed and Review rows together. |
+| Done | Finished: in your Library, or still being shared. |
 
 A download with no progress for 6 h counts as stalled. After 24 h without progress HolyArrs searches again. A stall alone never turns the release down and never deletes its files, since the Downloader or its VPN may just be offline: the same release can be picked again and resume. The stall clock pauses while the Downloader is unreachable or checking the torrent, for 10 minutes after it comes back or HolyArrs starts, and across a gap in polling (the computer slept, or HolyArrs was down).
 

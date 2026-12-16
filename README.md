@@ -403,7 +403,7 @@ More: [Troubleshooting](https://docs.HolyArrs.com/help/troubleshooting/).
 
 Read [CONTRIBUTING](.github/CONTRIBUTING.md), then [Architecture](docs/dev/architecture.md) and [Setup](docs/dev/setup.md). Open an issue before a big change.
 
-On your first pull request a bot asks you to accept a short licence agreement ([CLA.md](.github/CLA.md)). One click, once.
+On your first pull request a bot asks you to accept a short licence agreement ([CLA.md](.github/CLA.md)). You reply with one sentence, once.
 
 ## Licence
 

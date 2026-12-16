@@ -4,7 +4,7 @@ description: Follow show downloads, see how season packs are settled and fix stu
 level: Setup
 ---
 
-See what is downloading, how finished episodes are placed and what to do when a download goes wrong. Only the owner and admins see these screens.
+See what is downloading, how finished episodes are placed and what to do when a download goes wrong. Everyone signed in can open Downloads. Members see only what they asked for; the actions below need the owner or an admin.
 
 When HolyArrs chooses a release, it sends it to a **Downloader** and watches it until each episode is in your Library. The tabs, **Mark failed** and **Remove** all work as on [Movie downloads](../movies/downloads.md).
 

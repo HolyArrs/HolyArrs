@@ -81,6 +81,7 @@ When the owner deletes a person, or revokes or removes a link that made accounts
 | Request 4K | Pick the 4K quality when asking | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Movie requests approved without waiting | Movie and music requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Show requests approved without waiting | Show requests skip approval | Yes | No, unless [new people start with it](#choose-what-new-people-start-with) |
+| 4K requests approved without waiting | 4K requests skip approval, for the kinds already approved without waiting. Needs Request 4K | No | No, unless [new people start with it](#choose-what-new-people-start-with) |
 | Approve or turn down requests | Decide other people's requests | Yes | No |
 | Run the Library | Search, organise and manage Library work | Yes | No |
 | Change settings | Open and change ordinary settings | No | No |

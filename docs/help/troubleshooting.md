@@ -57,7 +57,7 @@ See [Downloaders](../downloads/downloaders/) and [Sources](../downloads/sources/
 
 1. Give HolyArrs and the downloader the same download folder at the same path, such as `/downloads`, or set **Downloader's path** and **HolyArrs' path** on the downloader.
 2. Run the doctor and fix any `FAIL` on the download or Library folders.
-3. Check the downloads list for items marked **Needs a decision**, and approve or discard the plan.
+3. Open **Downloads > Problems > Review**, open the row and choose what to do.
 
 ## Imports are copies, not hardlinks
 

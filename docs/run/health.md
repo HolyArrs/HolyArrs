@@ -34,6 +34,13 @@ HolyArrs keeps one free space reading a day for each Library folder, taken from 
 | Key kit | A key kit was saved for the current master key, or nothing needs it yet (a quiet recommendation once a password is saved) | Saved passwords and backups have gone 7 days without a key kit | |
 | Trailer reader (when trailers are on) | Lookups work | 5 different videos failed in a row. If YouTube refuses the reader sooner, the row says so | |
 | Update | You run the newest version | A newer HolyArrs is out | |
+| Downloader for | | Your Sources find a kind of download that no Downloader takes | |
+| Downloader added twice | | One app is added twice, or two Downloaders share a category | |
+| Downloader save folder (Usenet) | HolyArrs can reach finished files | No save folder is set, so finished downloads cannot be imported | |
+| Imported downloads waiting to be cleared | Nothing waits | Removing one from its Downloader failed. HolyArrs tries again | |
+| People check (Jellyfin, Emby, Silo) | The server's user list can be read | The list cannot be read, so removed people are not noticed | |
+| Plugin import check | | A plugin could not check the last download | |
+| Public address (with **Show and warn on match**) | The Downloader's address differs from HolyArrs' | The two are the same, so no separate VPN is in front of the Downloader | |
 
 A paused source or downloader counts as fine.
 

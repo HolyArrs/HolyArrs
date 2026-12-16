@@ -48,6 +48,9 @@ HolyArrs still opens on Home while something waits for you there:
 
 | Group | Pages |
 |---|---|
+| Top of the menu | Home, Explore, New & Popular |
+| **Library** | Movies, TV shows, Music |
+| **Your stuff** | Calendar, Requests (members also see Downloads here) |
 | **Activity** | Downloads, History |
 | **System** | Status, Add-ons (owner only), Settings |
 
