@@ -62,6 +62,8 @@ type CheckAnswer struct {
 	Dir string
 	// Waiting are the plugins to wait for (wait).
 	Waiting []string
+	// Hold (wait): one of them must not be skipped when the wait runs out.
+	Hold bool
 }
 
 // askCheck puts the download to the plugins and returns the strictest
@@ -87,6 +89,9 @@ func (im *Importer) askCheck(ctx context.Context, sl mediafiles.Slot, d domain.D
 	}
 	ans := im.Check(ctx, ask)
 	if ans.Answer == CheckWait && w.giveUp {
+		if ans.Hold {
+			return CheckAnswer{Answer: CheckReview, Reason: ans.Reason}
+		}
 		return CheckAnswer{Answer: CheckPass}
 	}
 	return ans
