@@ -179,6 +179,7 @@ The card shows the last check or the last error. Each update also lands in [Hist
 | A title on the server does not show as owned | The server has no TMDB, TVDB or IMDb id for it (fix the match on the server), or its library is not counted as owned, or the next read has not run yet |
 | "only Plex, Jellyfin, Emby and Silo libraries can count as owned" | Kodi and Navidrome servers are only told to look again; they cannot count as owned |
 | The server scans, but nothing new shows | The paths differ. Set the path pair |
+| "Silo rejected the folder scan (HTTP 400)" in History | Open the Event and check **Folder** against the path inside Silo. If they differ, set the [path pair](#paths). A 400 can have other causes. Check the error code under **Why** if shown |
 | "Another app answered" when testing Silo | The address points at Silo's Jellyfin-compatible port. Use the port of Silo's web app |
 | "Key or password refused" when testing Silo | The key is scoped or not an admin's. Make a full-access key |
 

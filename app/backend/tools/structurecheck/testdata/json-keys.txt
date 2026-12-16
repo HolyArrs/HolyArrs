@@ -739,6 +739,7 @@ error
 errorCode
 errorDescription
 errorMessage
+error_code
 error_kind
 error_string
 errors
