@@ -61,7 +61,7 @@ HolyArrs talks to rTorrent over XML-RPC. The **Address** is that link, not the r
 
 An address with no path gets `/RPC2`. Tested with rTorrent 0.16.25 and ruTorrent 5.3.18.
 
-HolyArrs fetches each `.torrent` file itself and sends it to rTorrent, so rTorrent never contacts the Source.
+HolyArrs fetches each `.torrent` file itself and sends it to rTorrent, so rTorrent never contacts the Indexer.
 
 ### rTorrent on a seedbox
 
@@ -76,7 +76,7 @@ HolyArrs talks to aria2 over JSON-RPC. The default **Address** is `http://host:6
 - Tested with aria2 1.36.0. aria2 1.34 or newer is needed.
 - HolyArrs uses JSON-RPC because some aria2 builds leave XML-RPC out.
 
-HolyArrs fetches each `.torrent` file itself and sends it to aria2, so aria2 never contacts the Source. HolyArrs sends torrents and magnet links only; it never uses aria2 for direct downloads.
+HolyArrs fetches each `.torrent` file itself and sends it to aria2, so aria2 never contacts the Indexer. HolyArrs sends torrents and magnet links only; it never uses aria2 for direct downloads.
 
 For a very large `.torrent`, raise `--rpc-max-request-size` (2M by default). Keep `rpc-save-upload-metadata=true` so a torrent HolyArrs sent survives an aria2 restart. aria2 then leaves a `<hash>.torrent` copy in its download folder, and HolyArrs does not delete it. HolyArrs also asks aria2 to write its session file as soon as it has taken a Release, so a killed aria2 finds it again with `--save-session` and `--input-file`. Keep `--max-download-result` at 1 or more (the default is 1000): at 0, aria2 drops a download the moment it finishes, so HolyArrs never sees one finish and nothing is imported.
 
@@ -143,9 +143,9 @@ Off means new downloads still go there, but HolyArrs never pauses, changes or re
 
 Torrent Downloaders only, and off by default. When it is on, HolyArrs removes a torrent it sent once the import is done and seeding is over. Seeding is over when the torrent app stops seeding it on its own. With qBittorrent and rTorrent you can also set a ratio goal or a seeding time goal; whichever comes first counts. An unknown ratio or seeding time never counts.
 
-A Source can have its own seeding goal (see [Sources](sources.md)). A torrent from that Source uses the Source's goal instead of the Downloader's, and qBittorrent gets it when HolyArrs sends the torrent.
+An Indexer can have its own seeding goal (see [Indexers](sources.md)). A torrent from that Indexer uses the Indexer's goal instead of the Downloader's, and qBittorrent gets it when HolyArrs sends the torrent.
 
-With no goal on the Source or the Downloader, a stopped qBittorrent torrent counts as seeded only once it reached one of its share limits in qBittorrent (its own, or qBittorrent's for all torrents). A torrent you pause yourself stays.
+With no goal on the Indexer or the Downloader, a stopped qBittorrent torrent counts as seeded only once it reached one of its share limits in qBittorrent (its own, or qBittorrent's for all torrents). A torrent you pause yourself stays.
 
 A torrent whose import was refused goes the same way once seeding is over, with its files, when **Remove failed downloads** is on. It is never removed before then, so a private tracker does not count it against you.
 
@@ -230,8 +230,8 @@ If nothing else passes your rules and no copy is in place, the title shows **Nee
 **Cause:** `max-download-result=0` in `aria2.conf`: aria2 drops a download as soon as it finishes, so nothing is left to import.
 **Fix:** Raise it, for example `max-download-result=1000`, then press **Test** again.
 
-**Symptom:** A `.torrent` or `.nzb` from a Source with a proxy is refused.
-**Cause:** Transmission, Deluge, rTorrent, aria2 and NZBGet cannot take those files through a proxied Source yet. Magnet links work.
+**Symptom:** A `.torrent` or `.nzb` from an Indexer with a proxy is refused.
+**Cause:** Transmission, Deluge, rTorrent, aria2 and NZBGet cannot take those files through a proxied Indexer yet. Magnet links work.
 
 **Symptom:** A row says **Check whether this download arrived**.
 **Cause:** The connection dropped while qBittorrent, Transmission, Deluge, rTorrent, aria2 or NZBGet was taking a Release. HolyArrs does not send it again by itself.
@@ -324,6 +324,6 @@ A listed Downloader stays read only whatever its switch says, even after remove 
 
 ## Related
 
-- [Sources](../sources/)
+- [Indexers](../sources/)
 - [History](../history/)
 - [Folders](../../start/folders/)

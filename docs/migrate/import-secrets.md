@@ -5,7 +5,7 @@ level: Setup
 sidebar: { order: 6 }
 ---
 
-Fill in one file with your Sources, Downloaders, media servers, subtitle sites and mail, import it, and skip typing each key in Settings.
+Fill in one file with your Indexers, Downloaders, media servers, subtitle sites and mail, import it, and skip typing each key in Settings.
 
 ## Before you start
 
@@ -40,7 +40,7 @@ Fill in one file with your Sources, Downloaders, media servers, subtitle sites a
    You should see one `would set` line per item.
 
 7. Run it for real (same command without `-dry-run`). You should see `set` lines and exit code `0`.
-8. Check new Sources and Downloaders, then resume them. Test new media servers and Alerts, then turn them on.
+8. Check new Indexers and Downloaders, then resume them. Test new media servers and Alerts, then turn them on.
 9. Delete the file on the host (see [Delete the file](#delete-the-file)). Delete the API key too if you no longer need it.
 
 :::caution
@@ -55,7 +55,7 @@ The file holds every secret in plain text until you delete it. Delete it on the 
 | `tmdb`, `tvdb` | Accepted from older files. Metadata needs no keys. |
 | `opensubtitles`, `subdl` | A subtitle site with your account. |
 | `addic7ed` | An Addic7ed subtitle site, shows only. |
-| `indexers` | One Source per entry, **paused**. |
+| `indexers` | One Indexer per entry, **paused**. |
 | `jackett`, `prowlarr` | Their key fills any `indexers` entry on the same address that has no key. |
 | `qbittorrent`, `sabnzbd` | A Downloader, **paused**. |
 | `nzbget`, `transmission`, `deluge` | Skipped. The import cannot set these up yet; add them in **Settings > Downloaders**. |
@@ -93,12 +93,12 @@ Running it again is safe. Matching items say `unchanged`; only changed items are
 
 | Item | Matched by |
 | --- | --- |
-| Sources | name |
+| Indexers | name |
 | Downloaders, media servers | kind and address |
 | Alerts | name and kind |
 | Subtitle sites, old apps | kind |
 
-A Source or Downloader whose address or key changed is paused again. Once you resume one yourself, a rerun leaves it running. An empty `api_key` on an `indexers` entry keeps the stored key; add `clear_key: true` to remove it.
+An Indexer or Downloader whose address or key changed is paused again. Once you resume one yourself, a rerun leaves it running. An empty `api_key` on an `indexers` entry keeps the stored key; add `clear_key: true` to remove it.
 
 ## Delete the file
 

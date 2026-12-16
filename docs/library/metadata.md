@@ -103,7 +103,7 @@ On a movie or show's **Library** tab, press **Change** next to **Your title**. H
 
 Headers sent: `Accept`, `Cache-Control`, `If-None-Match`, and `X-Fetch: ahead` when a page is loaded ahead of time. With **Count this install** off, requests also carry `X-Country-Count: off` and the server leaves your install out of the count.
 
-Never sent: your files, folder paths or file names; your library, downloads or history; user names, passwords or who asked for what; keys and addresses of your Downloaders, Sources, media servers and lists. Apart from the country count, HolyArrs has no telemetry.
+Never sent: your files, folder paths or file names; your library, downloads or history; user names, passwords or who asked for what; keys and addresses of your Downloaders, Indexers, media servers and lists. Apart from the country count, HolyArrs has no telemetry.
 
 </details>
 

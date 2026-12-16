@@ -23,7 +23,7 @@ The list shows main movie files that are present, with their Version, 50 rows a 
 2. Select **Review**. HolyArrs checks each copy again and shows what it will search.
 3. Select **Start**. You should see results saved for each Version.
 
-HolyArrs searches each Version with its current Pick rules. It does not pick, grab, replace or delete anything, and it does not change your rules. A better Release may not exist.
+HolyArrs searches each Version with its current Quality Rules. It does not pick, grab, replace or delete anything, and it does not change your rules. A better Release may not exist.
 
 ## Where the codec comes from
 

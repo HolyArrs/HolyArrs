@@ -86,7 +86,7 @@ It acts as the person who connected it, with their permissions, request limit an
 | `needs_decision` | Movies, episodes and tracks waiting for a person to decide, and why | The person may manage the Library |
 | `my_asks` | Your requests and how many more you may make | Requests is on |
 | `health` | Whether HolyArrs and its apps work, and whether the metadata server answers (`metadata_server`). With `detail`, also each check with its message, each Downloader (reachable, speed, free space) and Library disk space | The person may manage the Library |
-| `list_sources` | Each Source's health, its calls in the last day and its recent failures | The person may manage the Library |
+| `list_sources` | Each Indexer's health, its calls in the last day and its recent failures | The person may manage the Library |
 | `library_folders` | Lists the Library folders titles can be added to, with their ids, for `ask_for_title` | Requests is on and the person may manage the Library |
 | `ask_for_title` | Requests a movie or show, after you agree. For a show it can name seasons and episodes, like season 1 or S01E01; the approve page lists them. Someone who manages the Library can also choose the Library folder it lands in, like Anime instead of TV Shows; the approve page shows it, and an approver can still pick another | Requests is on and the person may request |
 | `decide` | For a slot from `needs_decision`: search again, turn the release down and search again, import the finished file, or stop looking. Stopping, and an import that replaces the file a title has, wait for your OK, the same way as `ask_for_title` | The person may manage the Library |
@@ -106,7 +106,7 @@ Each AI key also has eight tick boxes, a second limit on top of the tools above.
 | See library and activity | Look at your library, calendar, downloads and history | Yes |
 | Add and request | Add titles, ask for titles, follow and report | Yes |
 | Control downloads | Start searches, pause or move downloads, rename and import files | Yes |
-| Change settings | Change downloaders, sources, folders, alerts and other settings | Yes |
+| Change settings | Change downloaders, indexers, folders, alerts and other settings | Yes |
 | Delete | Remove or delete anything | No |
 | Admin | Users, sign-in, keys, backups, updates, restarts and logs | No |
 | Approve requests | Approve or decline pending requests, without full Admin (Admin can do this too) | No |

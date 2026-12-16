@@ -29,7 +29,7 @@ Open **Settings > People**, change the person and set their weekly asks. An empt
 
 ### Where approved titles go
 
-These decide where approved titles go and which Pick rules they get.
+These decide where approved titles go and which Quality Rules they get.
 
 | Setting | What it does | Default |
 |---|---|---|
@@ -37,7 +37,7 @@ These decide where approved titles go and which Pick rules they get.
 | **Show folder**, **Show quality** | The same for shows | First show Library folder, and that folder's quality |
 | **Music folder**, **Music quality** | The same for artists and albums | First music Library folder, and that folder's quality |
 | **Search when approved** | Search as soon as a request is approved. Movies at once, shows at the next feed check | On |
-| **4K copy** | Folder and Pick rules for approved 4K requests, kept as their own copy | Same folder as other requests, and the quality named 4K |
+| **4K copy** | Folder and Quality Rules for approved 4K requests, kept as their own copy | Same folder as other requests, and the quality named 4K |
 | **Anime** | For anime movies and anime shows each: folder, quality, whether a 4K copy is added, and the 4K folder and quality | Same as other requests |
 
 A title counts as anime when its page says so. A quality or folder the person or the approver picks wins over the anime one, and a person's own folder wins over the anime folder.
@@ -60,7 +60,7 @@ These are the buttons in the **Quality** row on the request sheet, one list for 
 |---|---|
 | **Standard** | The movie or show quality above, as the title's main copy |
 | **4K** | The **4K copy** above, kept as its own copy. Offered once a 4K quality is set up |
-| A quality you add | Its own Pick rules, and its own folder when you pick one. The title's main copy, or kept as its own copy when you switch that on |
+| A quality you add | Its own Quality Rules, and its own folder when you pick one. The title's main copy, or kept as its own copy when you switch that on |
 
 Rename a line or switch off **Show to people** to hide it. Kid accounts always get the first line shown. With only one line shown, the request sheet has no Quality row.
 

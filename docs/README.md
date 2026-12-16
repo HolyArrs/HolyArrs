@@ -1,7 +1,7 @@
 # HolyArrs docs
 
 New here? Start with [Install HolyArrs with Docker](start/install.mdx), then [First run](start/first-run.md). On a NAS, see [Platforms](#platforms).
-- [Connect a Downloader and a Source](start/connect.md)
+- [Connect a Downloader and an Indexer](start/connect.md)
 - [Your first title](start/first-title.md)
 - [Folders](start/folders.md)
 
@@ -24,7 +24,7 @@ Writing code for HolyArrs? Go to [For developers](#for-developers).
 | Shows | [Searching](shows/search.md), [downloads](shows/downloads.md), [organising](shows/organise.md) |
 | Music | [Searching](music/search.md), [downloads](music/downloads.md), [organising](music/organise.md) |
 | Explore and the calendar | [Explore](discover/explore.md), [people](discover/popular-people.md), [calendar](discover/calendar.md) |
-| Sources | [Sources, Jackett and Prowlarr](downloads/sources.md), [built-in sites](downloads/built-in-sites.md), [bot checks](downloads/flaresolverr.md), [find titles in the Library](downloads/library-search.md) |
+| Indexers | [Indexers, Jackett and Prowlarr](downloads/sources.md), [built-in sites](downloads/built-in-sites.md), [bot checks](downloads/flaresolverr.md), [find titles in the Library](downloads/library-search.md) |
 | Downloads | [Downloaders](downloads/downloaders.md), [history](downloads/history.md), [VPN](downloads/vpn.md) |
 | Subtitles | [Subtitles](library/subtitles.md), [scoring](library/subtitle-scoring.md) |
 | Files and folders | [Library folders](library/folders.md), [move to one data folder](library/move-to-one-folder.md), [codecs and media inspection](library/codecs-inspection.md), [audio versions](library/audio-versions.md), [protected copies](library/protected-copies.md), [save to device](library/save-to-device.md) |
@@ -99,7 +99,7 @@ A changing number or token is in square brackets.
 | Remote access | `/settings/remote-access` | [Remote access](run/remote-access.md) |
 | Features | `/settings/parts` | [Parts and safe mode](run/parts-safe-mode.md) |
 | Sign-in | `/settings/sign-in` | [Sign-in and passwords](users/sign-in.md) |
-| Indexers | `/settings/sources` | [Sources](downloads/sources.md) |
+| Indexers | `/settings/sources` | [Indexers](downloads/sources.md) |
 | General | `/settings/this-app` | [Updates](run/updates.md), [URL base](run/url-base.md) |
 | Status > Logs | `/health?tab=logs` | [Logs](run/logs.md) |
 | Maintenance | `/settings/health` | [Health checks](run/health.md), [schedules](run/schedules.md) |

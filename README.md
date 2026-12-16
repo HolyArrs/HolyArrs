@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.2: TorrentDay, plugins that use your graphics card, playback per Library and a faster Home.** 1.4.1 added season packs that import episode by episode, and Jellyfin and Emby playback. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.4: security fixes, please update.** 1.4.3 added Plex history import from Tautulli, an Explore filter by country and TorrentLeech built in. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >
@@ -83,7 +83,7 @@ services:
 docker compose up -d
 ```
 
-Open `http://your-server:6262` and make the owner account. A short setup walks you through folders, a downloader and a Source.
+Open `http://your-server:6262` and make the owner account. A short setup walks you through folders, a downloader and an Indexer.
 
 No API keys to hunt down. No second container. Every setting is explained in [the manual](#manual) further down.
 
@@ -110,7 +110,7 @@ So I built it.
 
 ## 🎬 Ask for a title, and it shows up in your library
 
-Someone asks for a title. HolyArrs searches your Sources, picks the best release with your Pick rules, sends it to your downloader and files it in your library. Your media server hears about it when it lands.
+Someone asks for a title. HolyArrs searches your Indexers, picks the best release with your Quality Rules, sends it to your downloader and files it in your library. Your media server hears about it when it lands.
 
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HolyArrs/.github/main/profile/tiles-dark.png"><img src="https://raw.githubusercontent.com/HolyArrs/.github/main/profile/tiles-light.png" width="100%" alt="Browse like a streaming app. Ask for anything. It finds it. Straight to your downloader. Subtitles kept. Into your library." /></picture>
 
@@ -118,7 +118,7 @@ Someone asks for a title. HolyArrs searches your Sources, picks the best release
 |---|---|
 | 🍿 **Explore** | Browse like a streaming app. Hover a title and the trailer plays. |
 | 🙋 **Requests** | A movie, a whole show or one season. You approve, or let trusted people skip the queue. Plex and Pulsarr watchlists can become requests. |
-| 🎯 **Pick rules** | You decide which release wins: size, quality, language. |
+| 🎯 **Quality Rules** | You decide which release wins: size, quality, language. |
 | 💬 **Subtitles** | In the languages you pick, found on subtitle sites and kept with the file. |
 | 📅 **Calendar** | What's airing next for everything you follow. |
 | 🔔 **Alerts** | Discord, email, Telegram, ntfy, Gotify, Pushover or a webhook. |
@@ -150,7 +150,7 @@ Someone asks for a title. HolyArrs searches your Sources, picks the best release
 
 - **Downloaders:** qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet
 - **Media servers:** Plex, Jellyfin, Emby, Silo (preview), Kodi, Navidrome/Subsonic
-- **Sources:** built-in torrent sites, any Torznab or Newznab indexer, or your Prowlarr or Jackett
+- **Indexers:** built-in torrent sites, any Torznab or Newznab indexer, or your Prowlarr or Jackett
 
 <a id="moving"></a>
 
@@ -160,15 +160,15 @@ Open **Settings > Import from Old Apps**, add each old app's address and API key
 
 | From | What comes over |
 |---|---|
-| Sonarr, Radarr, Lidarr | Library folders, titles, quality profiles as Pick rules, exclusions, naming, indexers and download clients |
-| Prowlarr | Indexers as Sources |
+| Sonarr, Radarr, Lidarr | Library folders, titles, quality profiles as Quality Rules, exclusions, naming, indexers and download clients |
+| Prowlarr | Indexers |
 | Bazarr | Default subtitle languages and subtitle sites that need no account |
 | Seerr, Overseerr | People and their waiting or approved requests |
 | qBittorrent, SABnzbd | Downloaders |
 
 HolyArrs only reads your old apps and changes nothing in them, so you can run both side by side until you trust it.
 
-Keys and passwords stay behind; you type them in again or import them from a file. Custom formats come over as traits of the Pick rules that score them; tags don't. Sonarr and Radarr bring recent download history. Media files never move. Step by step: [Import from other apps](https://docs.HolyArrs.com/migrate/).
+Keys and passwords stay behind; you type them in again or import them from a file. Custom formats come over as traits of the Quality Rules that score them; tags don't. Sonarr and Radarr bring recent download history. Media files never move. Step by step: [Import from other apps](https://docs.HolyArrs.com/migrate/).
 
 ## 🧭 What it doesn't do yet
 
@@ -312,7 +312,7 @@ HolyArrs never changes the owner of your media or download folders. Give that us
 
 Open `http://your-server:6262` and make the owner account right away. There is no default password. Until you make it, whoever opens HolyArrs first becomes the owner.
 
-The setup that opens next asks for your folders, a downloader and a Source. Guide: [First run](https://docs.HolyArrs.com/start/first-run/).
+The setup that opens next asks for your folders, a downloader and an Indexer. Guide: [First run](https://docs.HolyArrs.com/start/first-run/).
 
 <a id="media-folders"></a>
 

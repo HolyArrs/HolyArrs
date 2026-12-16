@@ -20,8 +20,8 @@ Set up the folders, subtitles, audio and media server links that decide how your
 | [Codecs and inspection](codecs-inspection.md) | What HolyArrs reads from each file |
 | [Media servers](media-servers.md) | Link Plex, Jellyfin, Emby, Silo, Kodi or Navidrome and map paths between containers |
 | [Metadata](metadata.md) | Where names, dates and posters come from, and what your install sends |
-| [Data packs](data-packs.md) | Copy Pick rules and naming patterns between installs with a JSON pack |
-| [TRaSH Guides scores](trash-guides.md) | Use a TRaSH Guides profile's scores as Pick rules points, and sync again later |
+| [Data packs](data-packs.md) | Copy Quality Rules and naming patterns between installs with a JSON pack |
+| [TRaSH Guides scores](trash-guides.md) | Use a TRaSH Guides profile's scores as Quality Rules points, and sync again later |
 | [Trailers](trailers.md) | Turn trailers on or off and fix trailers that do not play |
 
 New install: start with [Library folders](folders.md). The shared-folder layout that keeps imports instant is in [Folders and hardlinks](../start/folders.md).
@@ -36,7 +36,7 @@ Change either in **Settings → My account → Preferences**: **Library titles o
 
 ## Reading the status
 
-**Below good enough** means you already have a copy that falls short of your Pick rules. For example, **17 · Below good enough** counts 17 episodes or tracks in your Library. A better release may not be available.
+**Below good enough** means you already have a copy that falls short of your Quality Rules. For example, **17 · Below good enough** counts 17 episodes or tracks in your Library. A better release may not be available.
 
 **Approved** refers to the request. You can see it before the title comes out, even when no search is running.
 

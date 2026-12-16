@@ -73,7 +73,7 @@ For installs made by a tool, with nobody to open the wizard. HolyArrs reads thes
 | `HOLYARRS_OWNER_NAME` | Name of the owner to make when there is none yet. Needs `HOLYARRS_OWNER_PASSWORD_FILE`. Once an owner exists, it changes nothing. | none | `admin` |
 | `HOLYARRS_OWNER_PASSWORD_FILE` | File holding that owner's password, at most 4096 bytes. One newline at the end is dropped. Read only while there is no owner. | none | `/run/secrets/holyarrs_owner` |
 | `HOLYARRS_API_KEY_FILE` | File holding an API key for the owner, made like HolyArrs makes one: `hak_` and 43 random characters. HolyArrs keeps one key from it and replaces that key when the file changes. A key that was deleted, or removed by a password change, stops the start until the file holds a new one. Needs an owner. | none | `/run/secrets/holyarrs_api_key` |
-| `HOLYARRS_CONFIG_FILE` | A YAML file with your Library folders, download apps, Sources, Alerts and settings, applied at every start. Needs an owner. See [Set up from a config file](../run/config-file.md). | none | `/config-file/holyarrs.yaml` |
+| `HOLYARRS_CONFIG_FILE` | A YAML file with your Library folders, download apps, Indexers, Alerts and settings, applied at every start. Needs an owner. See [Set up from a config file](../run/config-file.md). | none | `/config-file/holyarrs.yaml` |
 | `HOLYARRS_API_KEY_SCOPES` | Scopes of that key, comma separated, as for a key made in **Settings > API Keys**. | `all` | `read,write` |
 
 ## Recovery and troubleshooting
@@ -132,7 +132,7 @@ When one of them is set, the log says so at start and the doctor shows a warning
 What to do instead:
 
 - Let HolyArrs reach the addresses in [Outside addresses](../run/outside-hosts.md) through your firewall.
-- For a Source that needs another route, set **Proxy** on that Source. It takes an HTTP or SOCKS5 proxy. See [Sources](../downloads/sources.md#for-experts).
+- For an Indexer that needs another route, set **Proxy** on that Indexer. It takes an HTTP or SOCKS5 proxy. See [Indexers](../downloads/sources.md#for-experts).
 
 ## For experts
 
@@ -158,7 +158,7 @@ Each adds one item at start. Used for demos and tests; the first-run wizard does
 | --- | --- |
 | `HOLYARRS_MOVIES` | A movie Library folder. |
 | `HOLYARRS_QBITTORRENT_URL` | A qBittorrent downloader. |
-| `HOLYARRS_SOURCE_URL` | A Torznab source with no key. |
+| `HOLYARRS_SOURCE_URL` | A Torznab indexer with no key. |
 
 </details>
 

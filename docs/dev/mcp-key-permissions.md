@@ -17,7 +17,7 @@
 | `see` | See library and activity | every GET/HEAD not below; plus POST reads (explore counts, live interest, mark messages read, naming example) and the `/mcp` routes themselves |
 | `add` | Add and request | every other write: titles, asks, follows, music, artists, shows, hidden, never-add, reports, old-app movie/series/episode writes |
 | `control` | Control downloads | writes under downloads, downloaders/{id}/..., holding, needs-decision, releases, manual-import, rename, imports, search/, jobs, subtitles/, library copies search, any `.../search` or `.../rescan`, old-app `command` and `queue` |
-| `settings` | Change settings | GET and writes under `/api/v1/settings`; writes to downloaders (add, edit, test), sources, bridges, media servers, library folders, subtitle sites, pick rules, own traits, schedules, alerts, ask limits, outside lists, tags, watch services, `my` and `account`, health check run; old-app config, profiles, indexers, notifications, tags |
+| `settings` | Change settings | GET and writes under `/api/v1/settings`; writes to downloaders (add, edit, test), indexers, bridges, media servers, library folders, subtitle sites, Quality Rules, own traits, schedules, alerts, ask limits, outside lists, tags, watch services, `my` and `account`, health check run; old-app config, profiles, indexers, notifications, tags |
 | `delete` | Delete | every DELETE, and every write with a path word `remove`, `delete`, `trash`, `clean`, `clear-now` or `abandon` |
 | `approve` | Approve requests | approve and turn down an ask (pinned in `overrides`; `Allows` also lets `admin` through) |
 | `plugins` | Plugin tools | tools that plugins add; off until the owner ticks it |

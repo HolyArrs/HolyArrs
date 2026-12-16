@@ -7,7 +7,7 @@ sidebar: { order: 10 }
 
 This page lists every outside address HolyArrs contacts on its own. Use it to set up a firewall that blocks outgoing traffic by default.
 
-Your own services are not listed: Sources, Downloaders, media servers, alert apps, subtitle sites, single sign-on providers and old apps you import from. HolyArrs contacts those only at the address you set.
+Your own services are not listed: Indexers, Downloaders, media servers, alert apps, subtitle sites, single sign-on providers and old apps you import from. HolyArrs contacts those only at the address you set.
 
 Every address below uses HTTPS on port 443. HolyArrs also needs DNS.
 

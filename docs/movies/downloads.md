@@ -38,7 +38,7 @@ A first download can sit in Queued or Downloading for a while. That is the Downl
 1. Open the row's menu and pick **Mark failed**.
 2. Confirm.
 
-HolyArrs turns the release down, removes it and its files from the Downloader, and searches for the next release. If nothing passes the Pick rules, the movie moves to **Review**.
+HolyArrs turns the release down, removes it and its files from the Downloader, and searches for the next release. If nothing passes the Quality Rules, the movie moves to **Review**.
 
 ## Remove a download
 
@@ -61,9 +61,9 @@ A movie lands in **Review** when HolyArrs cannot go on alone: it ran out of rele
 
 | Choice | What happens |
 | --- | --- |
-| Search again | Searches every Source now. If nothing passes, the movie stays with the new reason. |
+| Search again | Searches every Indexer now. If nothing passes, the movie stays with the new reason. |
 | Choose a release by hand | Opens the movie's release list. See [Search for movies](search.md#choose-a-release-yourself). |
-| Try another Version | Opens the movie's Versions so other Pick rules apply, for example 720p when no 1080p exists. Says **Add another Version** when the movie has only one. |
+| Try another Version | Opens the movie's Versions so other Quality Rules apply, for example 720p when no 1080p exists. Says **Add another Version** when the movie has only one. |
 | Add to Turned down | Turns down the last release, then searches again. |
 | Stop looking | Turns **Keep up to date** off for that Version. Files on disk stay. |
 

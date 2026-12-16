@@ -24,11 +24,11 @@ A movie or show Version can have its own Downloader, its own category, or both. 
 
 1. Add your Downloaders under **Settings > Downloaders**.
 2. For a movie, open the actions menu on a Version and choose **Download settings**. For a show, press **Change** on the Version. You can also set both while adding a Version.
-3. Under **Download with**, choose a Downloader. **Automatic** uses the usual Source, title tags and Downloader priority.
+3. Under **Download with**, choose a Downloader. **Automatic** uses the usual Indexer, title tags and Downloader priority.
 4. Under **Category**, type a category. Leave it empty to use the Downloader's own category.
 5. Save.
 
-A Version's Downloader takes priority over a Downloader set on the Source. It only applies to downloads it can handle: a torrent Downloader has no say over Usenet releases. If the chosen Downloader is down, HolyArrs waits and does not send to another one.
+A Version's Downloader takes priority over a Downloader set on the Indexer. It only applies to downloads it can handle: a torrent Downloader has no say over Usenet releases. If the chosen Downloader is down, HolyArrs waits and does not send to another one.
 
 qBittorrent makes a new category itself. In SABnzbd and NZBGet, make the category there first. A Downloader's "after import" category still applies once the download is imported.
 

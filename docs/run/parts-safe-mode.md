@@ -38,7 +38,7 @@ If you can't reach the page, set `HOLYARRS_SAFE_MODE=1` in Compose or start with
 | Subtitles | Subtitle settings, the missing subtitles page, searches and checks | Subtitle files beside your videos stay. |
 | Requests | Request pages and asking for titles | Existing requests stay and return when it is back on. Following titles keeps working. |
 
-Always on: sign-in and accounts, library folders, sources, downloaders and downloads, alerts, history, backups, health checks, settings and the API.
+Always on: sign-in and accounts, library folders, indexers, downloaders and downloads, alerts, history, backups, health checks, settings and the API.
 
 - Subtitles need Movies or TV shows. Requests need Movies, TV shows or Music. HolyArrs refuses a change that breaks this and says what to change first.
 - A queued job for a part that is off waits and runs once the part is on.

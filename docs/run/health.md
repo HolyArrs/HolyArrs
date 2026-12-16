@@ -27,14 +27,14 @@ HolyArrs keeps one free space reading a day for each Library folder, taken from 
 | Config folder space | Room to spare | Under 1 GB free on its disk | Under 256 MB free. HolyArrs cannot save anything when it is full |
 | Library folder | There and writable | On another disk than downloads, so imports are copied | Gone (disk or share not mounted) or not writable |
 | Free space | Room to spare | Under the warning size (1024 MB by default), or the disk is full within the warning days (14 by default) | An import was refused moments ago for space |
-| Source | Working, or paused by you | Cannot be reached, or refused its key | |
+| Indexer | Working, or paused by you | Cannot be reached, or refused its key | |
 | Downloader | Working, or paused by you | Does not answer, or refused the sign-in | |
 | Waiting downloads | No download waits for its files | A download waits because the downloader cannot use its files, often a share that mounted late | One has waited about 3 days |
 | Backups | A recent backup exists | No backup yet, or the newest is old | The last scheduled backup failed |
 | Key kit | A key kit was saved for the current master key, or nothing needs it yet (a quiet recommendation once a password is saved) | Saved passwords and backups have gone 7 days without a key kit | |
 | Trailer reader (when trailers are on) | Lookups work | 5 different videos failed in a row. If YouTube refuses the reader sooner, the row says so | |
 | Update | You run the newest version | A newer HolyArrs is out | |
-| Downloader for | | Your Sources find a kind of download that no Downloader takes | |
+| Downloader for | | Your Indexers find a kind of download that no Downloader takes | |
 | Downloader added twice | | One app is added twice, or two Downloaders share a category | |
 | Downloader save folder (Usenet) | HolyArrs can reach finished files | No save folder is set, so finished downloads cannot be imported | |
 | Imported downloads waiting to be cleared | Nothing waits | Removing one from its Downloader failed. HolyArrs tries again | |
@@ -42,7 +42,7 @@ HolyArrs keeps one free space reading a day for each Library folder, taken from 
 | Plugin import check | | A plugin could not check the last download | |
 | Public address (with **Show and warn on match**) | The Downloader's address differs from HolyArrs' | The two are the same, so no separate VPN is in front of the Downloader | |
 
-A paused source or downloader counts as fine.
+A paused indexer or downloader counts as fine.
 
 ## Get an Alert
 

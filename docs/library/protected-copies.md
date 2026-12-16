@@ -37,7 +37,7 @@ Protection survives restarts and rescans, even while the file is missing for a w
 Use this for a second copy beside this one, such as 4K next to HD.
 
 1. Select **Keep this copy and add another Version**.
-2. Choose a label, a Library folder and Pick rules. Add an edition and audio languages if you want.
+2. Choose a label, a Library folder and Quality Rules. Add an edition and audio languages if you want.
 3. Select **Protect and add Version**.
 
 Both happen in one step. If it fails, nothing changes. It does not start a download or copy the file into the new Version.
@@ -84,7 +84,7 @@ To allow upgrades but not lose something, such as Atmos or Dolby Vision, add it 
 <details class="ha-more"><summary>Edge cases</summary>
 
 - A show file that covers several episodes cannot be partly replaced by a season pack while protected.
-- Protection does not change other titles, Versions or Pick rules.
+- Protection does not change other titles, Versions or Quality Rules.
 
 </details>
 

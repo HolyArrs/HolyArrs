@@ -37,15 +37,15 @@ Find your symptom, read the cause, follow the fix. The examples use the containe
 
 **Symptom:** titles stay missing and nothing reaches your downloader.
 
-**Cause:** no source answers, the downloader is not connected, or no release passes your pick rules.
+**Cause:** no indexer answers, the downloader is not connected, or no release passes your Quality Rules.
 
 **Fix:**
 
 1. Open **Settings > Downloaders** and click **Test** on your downloader. It should pass.
-2. Open **Settings > Indexers** and click **Test** on each source.
+2. Open **Settings > Indexers** and click **Test** on each indexer.
 3. On the title, open **Choose a release** to see every result and the reasons it was not picked.
 
-See [Downloaders](../downloads/downloaders/) and [Sources](../downloads/sources/).
+See [Downloaders](../downloads/downloaders/) and [Indexers](../downloads/sources/).
 
 ## Downloaded but not imported
 

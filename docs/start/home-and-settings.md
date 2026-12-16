@@ -26,7 +26,7 @@ After setup, Home shows:
 |---|---|
 | **Needs attention** or **All good** | Problems to fix, or none |
 | Downloads | How many are waiting, downloading and importing |
-| Sources and Downloaders | How many are working |
+| Indexers and Downloaders | How many are working |
 | **Coming up** | Air dates and releases; the owner gets a link to the Calendar |
 | Shortcuts | Explore, trending, Calendar, Search |
 | Uptime | How long HolyArrs has been running |
@@ -62,7 +62,7 @@ You see only the pages your account may use.
 
 ## Settings
 
-Open **Settings** from the menu. You see only the screens your account may use, and only for parts that are on. The Settings home lists what needs attention, such as a source that does not answer or no recent backup, with a link to the fix.
+Open **Settings** from the menu. You see only the screens your account may use, and only for parts that are on. The Settings home lists what needs attention, such as an indexer that does not answer or no recent backup, with a link to the fix.
 
 | Account | Sees |
 |---|---|
@@ -90,7 +90,7 @@ Motion follows your device's Reduce motion setting.
 | You see | Fix |
 |---|---|
 | A Settings screen is missing | Its part is off, or your account may not use it. Ask the owner. |
-| Home keeps showing setup steps | Finish all four: a Library folder, a source, a downloader and a title. |
+| Home keeps showing setup steps | Finish all four: a Library folder, an indexer, a downloader and a title. |
 | A folder is not found | Use the path inside the container. See [Folders](../folders/). |
 
 ## For experts
@@ -104,7 +104,7 @@ Motion follows your device's Reduce motion setting.
 | **Keep up to date** | on | on |
 | **Search when added** | on | off |
 
-If a saved folder or Pick rules set is removed later, HolyArrs falls back to the built-in choice and Settings flags it.
+If a saved folder or Quality Rules set is removed later, HolyArrs falls back to the built-in choice and Settings flags it.
 
 </details>
 
