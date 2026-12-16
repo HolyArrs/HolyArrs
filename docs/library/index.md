@@ -25,11 +25,19 @@ Set up the folders, subtitles, audio and media server links that decide how your
 
 New install: start with [Library folders](folders.md). The shared-folder layout that keeps imports instant is in [Folders and hardlinks](../start/folders.md).
 
+Movies loads more titles as you scroll. Search, sorting, filter counts and **Select all** cover every matching movie you can see, including movies further down the list.
+
 ## Opening a title
 
 A movie or TV show opened from the Library starts on its **Library** tab, at the management controls. Opened from any other page (Explore, New & Popular, Search, Calendar and the rest), it starts on **Overview**.
 
 Change either in **Settings → My account → Preferences**: **Library titles open at** and **Other titles open at**, each **Overview** or **Library**. The choices are saved on your account across devices. A title that is not in your Library yet always opens on Overview. Music pages are unchanged. Returning to the Library keeps your filters.
+
+## Reading the status
+
+**Below good enough** means you already have a copy that falls short of your Pick rules. For example, **17 · Below good enough** counts 17 episodes or tracks in your Library. A better release may not be available.
+
+**Approved** refers to the request. You can see it before the title comes out, even when no search is running.
 
 ## Find shows with missing episodes
 

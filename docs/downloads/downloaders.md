@@ -157,7 +157,7 @@ This choice needs **HolyArrs can change this Downloader** on.
 
 ### Give up on dead torrents sooner
 
-Under **When downloads go wrong**, open **Advanced**. Off by default. A torrent fails, and HolyArrs searches again, when it is stuck finding its files for longer than the minutes you set, or when it stays slower than the speed you set for the hours you set. Paused and queued time does not count.
+Under **When downloads go wrong**, open **Advanced: stalled, dead and removed downloads**. Off by default. A torrent fails, and HolyArrs searches again, when it is stuck finding its files for longer than the minutes you set, or when it stays slower than the speed you set for the hours you set. Paused and queued time does not count.
 
 ## Follow a download
 

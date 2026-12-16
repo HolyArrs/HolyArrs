@@ -23,6 +23,8 @@ Only the owner and admins see music search. Movies and shows work the same way, 
    You should see every Release found, with its verdict and the reasons in plain words.
 4. Choose one. It fills every track it holds.
 
+**Would be chosen** marks the release HolyArrs recommends. **Previously chosen** means the release was picked earlier. Check **Downloads** for its status.
+
 Turn a Release down and HolyArrs never picks it again for this album.
 
 ## What HolyArrs searches by itself

@@ -31,6 +31,7 @@
 	"ui.saveBar.stay": "Stay",
 	"ui.saveBar.leaveWithoutSaving2": "Leave without saving",
 	"ui.settingsCard.advanced": "Advanced",
+	"ui.settingsCard.advancedNamed": "Advanced: {name}",
 	"ui.shelf.scrollBack": "Scroll {title} back",
 	"ui.shelf.scrollForward": "Scroll {title} forward",
 	"ui.skOrbit.loading": "Loading",
