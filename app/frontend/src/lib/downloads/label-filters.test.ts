@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { emptyOf } from './status-tabs.ts';
-import { AUTOMATIC, NONE, NO_LABELS, byLabels, flipLabel, labelOptions, labelsFrom, labelsInto } from './manage.ts';
+import { AUTOMATIC, NONE, NO_LABELS, byLabels, flipLabel, labelOptions, liveKeys, labelsFrom, labelsInto } from './manage.ts';
 
 const rows = [
 	{ requested_by: 'bo', category: 'films', tags: ['4k', 'keep'], automatic: true },
@@ -37,6 +37,12 @@ describe('Downloads filters by person, category and tag', () => {
 		expect(two).toEqual({ who: ['=ana', '=bo'], category: [], tag: [] });
 		expect(flipLabel(two, 'who', '=ana').who).toEqual(['=bo']);
 		expect(NO_LABELS.who).toEqual([]);
+	});
+	it('a pick with no rows to show is left out until they come back', () => {
+		const opts = labelOptions(rows, 'who');
+		expect(liveKeys(['=ana', '=gone'], opts)).toEqual(['=ana']);
+		expect(liveKeys(['=gone'], opts)).toEqual([]);
+		expect(liveKeys([], opts)).toEqual([]);
 	});
 	it('a person named like the automatic key stays a person', () => {
 		expect(labelOptions([{ requested_by: AUTOMATIC }], 'who')[0].key).toBe(`=${AUTOMATIC}`);

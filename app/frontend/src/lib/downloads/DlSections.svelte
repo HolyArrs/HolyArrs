@@ -31,7 +31,7 @@
 	import { ALL, counts, emptyOf, moreOf, pick, showOf, stageCounts, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
 	import { controllable, pausable } from './usenet.ts';
 	import { poster, who } from './row-art.ts';
-	import { NO_LABELS, byClient, byLabels, byTracker, countLabel, flipLabel, labelOptions, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
+	import { NO_LABELS, byClient, byLabels, byTracker, countLabel, flipLabel, labelOptions, liveKeys, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
 	import { problem } from './problem.ts';
 	import { historyTotals, inHistory, matches, moving, totals } from './sections.ts';
 	import { tick, untrack } from 'svelte';
@@ -124,7 +124,7 @@
 	const labelOpts = $derived({ who: labelOptions(bySource, 'who'), category: labelOptions(bySource, 'category'), tag: labelOptions(bySource, 'tag') });
 	// A pick whose rows have all gone stops narrowing the list.
 	const labelKey = $derived.by(() => {
-		const live = (k: LabelKind) => labelOn[k].filter((key) => labelOpts[k].some((o) => o.key === key));
+		const live = (k: LabelKind) => liveKeys(labelOn[k], labelOpts[k]);
 		return { who: live('who'), category: live('category'), tag: live('tag') };
 	});
 	const labelled = $derived(!!(labelKey.who.length || labelKey.category.length || labelKey.tag.length));
@@ -132,7 +132,8 @@
 	const labelChips = $derived((['who', 'category', 'tag'] as LabelKind[]).flatMap((k) =>
 		labelOpts[k].filter((o) => labelKey[k].includes(o.key)).map((o) => ({ k, key: o.key, label: o.label }))
 	));
-	const dropLabel = (k: LabelKind, key: string) => (labelOn = flipLabel(labelOn, k, key));
+	// Changing a filter drops its hidden picks, so what the sheet shows is all that applies.
+	const dropLabel = (k: LabelKind, key: string) => (labelOn = flipLabel({ ...labelOn, [k]: labelKey[k] }, k, key));
 	// The picks live in the address next to the tab, like the Library's filters.
 	$effect(() => {
 		const pick = labelOn;

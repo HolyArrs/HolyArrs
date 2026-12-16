@@ -240,6 +240,11 @@ export function labelsInto(q: URLSearchParams, pick: LabelPick): void {
 	}
 }
 
+/** The ticked keys that still have rows to show; a hidden one comes back with its rows until the filter is changed. */
+export function liveKeys(on: string[], opts: { key: string }[]): string[] {
+	return on.filter((key) => opts.some((o) => o.key === key));
+}
+
 /** The picks with one value ticked, or unticked when it was on. */
 export function flipLabel(pick: LabelPick, kind: LabelKind, key: string): LabelPick {
 	const on = pick[kind];
