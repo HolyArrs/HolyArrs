@@ -260,9 +260,17 @@ func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
 
 	// 7. The key cap: a code allowed before the person filled it gets no key,
 	// and the allow page then says so to the person.
-	_, body = call(t, c, "POST", f.srv.URL+"/api/v1/auth/ai-connect", string(allowBody), map[string]string{CSRFHeader: csrf})
-	_ = json.Unmarshal([]byte(body), &allow)
-	back, _ = url.Parse(allow.Redirect)
+	previous := back.Query().Get("code")
+	resp, body = call(t, c, "POST", f.srv.URL+"/api/v1/auth/ai-connect", string(allowBody), map[string]string{CSRFHeader: csrf})
+	if resp.StatusCode != http.StatusOK {
+		t.Fatalf("allow before filling the limit: %d %s", resp.StatusCode, body)
+	}
+	allow.Redirect = ""
+	jsonOf(t, body, &allow)
+	back, err = url.Parse(allow.Redirect)
+	if err != nil || back.Query().Get("code") == "" || back.Query().Get("code") == previous {
+		t.Fatal("expected a fresh code before filling the limit")
+	}
 	var uid int64
 	_ = f.s.Read().QueryRow("SELECT owner_user_id FROM api_keys WHERE scope = '[\"mcp\"]' LIMIT 1").Scan(&uid)
 	held := 0
@@ -276,7 +284,13 @@ func TestAIAppSignsInWithoutAPastedKey(t *testing.T) {
 	}); err != nil {
 		t.Fatal(err)
 	}
-	if resp, body := tok(form(back.Query().Get("code"), verifier)); resp.StatusCode != 400 || !strings.Contains(body, "invalid_grant") {
+	resp, body = tok(form(back.Query().Get("code"), verifier))
+	var failure struct {
+		Error       string `json:"error"`
+		Description string `json:"error_description"`
+	}
+	jsonOf(t, body, &failure)
+	if resp.StatusCode != http.StatusBadRequest || failure.Error != "invalid_grant" || !strings.Contains(failure.Description, "revoke one") {
 		t.Fatalf("token at the cap: %d %s", resp.StatusCode, body)
 	}
 	if n, _ := countKeys(context.Background(), f.s.Read(), uid); n != held {

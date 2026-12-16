@@ -35,6 +35,7 @@
 	"arrapi.seerr.close": "Close",
 	"arrapi.seerr.deleteFiles": "Let these apps delete files",
 	"arrapi.seerr.deleteFilesHint": "Seerr stores keys in plain text. Leave off unless needed.",
+	"arrapi.keys.browserSignIn": "Sign in through the browser without an API key to manage your keys.",
 	"arrapi.keys.signInAgain": "Sign in again to manage API keys.",
 	"arrapi.keys.makeFail": "Couldn't make key",
 	"arrapi.keys.revokeConfirm": "Revoke the API key \"{label}\"? Anything using it stops working.",

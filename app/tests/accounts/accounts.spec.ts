@@ -316,13 +316,21 @@ test('sign in with Jellyfin makes a member', async ({ browser }) => {
 
 	// A first HolyArrs password, for when Jellyfin is down.
 	const first = `${mediaUser.password}-holyarrs`;
-	await mum.goto('/account');
+	await mum.goto('/settings/account');
+	const keys = mum.locator('#keys-me');
+	await keys.locator('summary').click();
+	await keys.getByLabel('Key name').fill('Before password');
+	await keys.getByRole('button', { name: 'Make a key' }).click();
+	await expect(keys.locator('code.key')).toBeVisible();
+	await expect(keys.getByTestId('api-key')).toHaveCount(1);
 	await mum.getByRole('button', { name: 'Set a password' }).click();
 	await expect(mum.getByLabel('Current password')).toHaveCount(0);
 	await mum.getByLabel('New password', { exact: true }).fill(first);
 	await mum.getByLabel('Confirm new password').fill(first);
 	await mum.getByRole('button', { name: 'Set password' }).click();
 	await expect(mum.getByText('Password set', { exact: false })).toBeVisible();
+	await expect(keys.locator('code.key')).toHaveCount(0);
+	await expect(keys.getByTestId('api-key')).toHaveCount(0);
 	const back = await fresh(browser);
 	await back.goto('/login');
 	await back.getByLabel('Name').fill('Mum');

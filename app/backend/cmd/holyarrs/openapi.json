@@ -11040,18 +11040,45 @@
                   "label": {
                     "type": "string"
                   },
-                  "scopes": {
-                    "description": "What the key may call: all (every route but the controls; the default) and control (the controls). A key cannot make a key with a scope it does not hold; only the owner and admins may give control.",
+                  "mcp_groups": {
+                    "description": "AI keys only. Omit to use the default groups or send an empty list to select none.",
                     "items": {
                       "enum": [
+                        "see",
+                        "add",
+                        "control",
+                        "settings",
+                        "delete",
+                        "admin",
+                        "approve",
+                        "plugins"
+                      ],
+                      "type": "string"
+                    },
+                    "type": "array"
+                  },
+                  "scopes": {
+                    "description": "Defaults to all (read, write and admin). Only the owner and admins may give control. AI keys require settings permission and use mcp alone. A key cannot grant a scope it does not hold.",
+                    "items": {
+                      "enum": [
+                        "health_read",
+                        "metrics_read",
+                        "calendar_read",
+                        "read",
+                        "write",
+                        "admin",
+                        "control",
                         "all",
-                        "control"
+                        "mcp"
                       ],
                       "type": "string"
                     },
                     "type": "array"
                   }
                 },
+                "required": [
+                  "label"
+                ],
                 "type": "object"
               }
             }
@@ -11188,7 +11215,8 @@
                         "settings",
                         "delete",
                         "admin",
-                        "approve"
+                        "approve",
+                        "plugins"
                       ],
                       "type": "string"
                     },
