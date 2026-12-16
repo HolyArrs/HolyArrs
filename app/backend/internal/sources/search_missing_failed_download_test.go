@@ -17,7 +17,7 @@ import (
 // removed by a person, is left alone.
 func TestHandleSearchMissing_SlotOfFailedDownload(t *testing.T) {
 	for state, want := range map[string]bool{
-		"failed": true, "vanished": false, "cleaned": false,
+		"failed": true, "vanished": true, "cleaned": false, "cleaned with its Downloader": true,
 		"sent": false, "queued": false, "downloading": false, "stalled": false, "paused": false, "finished": false, "seeding": false,
 	} {
 		t.Run(state, func(t *testing.T) {
@@ -29,7 +29,12 @@ func TestHandleSearchMissing_SlotOfFailedDownload(t *testing.T) {
 				if _, err := database.Insert(tx, "downloaders", dr, domain.System); err != nil {
 					return err
 				}
-				d := &domain.Download{DownloaderID: dr.ID, SlotIDs: []int64{f.slotID}, ExternalID: "a", State: state, FilesSeen: []domain.SeenFile{}, StartedBy: domain.System}
+				rowState, reason := state, (*string)(nil)
+				if state == "cleaned with its Downloader" {
+					gone := "the Downloader was removed"
+					rowState, reason = "cleaned", &gone
+				}
+				d := &domain.Download{DownloaderID: dr.ID, SlotIDs: []int64{f.slotID}, ExternalID: "a", State: rowState, StateReason: reason, FilesSeen: []domain.SeenFile{}, StartedBy: domain.System}
 				if _, err := database.Insert(tx, "downloads", d, domain.System); err != nil {
 					return err
 				}
