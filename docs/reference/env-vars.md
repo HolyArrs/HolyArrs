@@ -24,6 +24,11 @@ Every variable the HolyArrs container reads. Most installs set only `PUID`, `PGI
 | `HOLYARRS_PLUGIN_GPU` | `true` lets a plugin you approved use the graphics card. This widens that plugin's sandbox; without the network lock it can also accept network connections. Ignored when HolyArrs runs as root. With NVIDIA, also set up its container toolkit. | off | `true` |
 | `HOLYARRS_UPDATE_CHECK` | `off` starts with **Tell me about new versions** off: no update request at all. For installs updated by Watchtower or similar. Changing the switch later wins. | on | `off` |
 | `HOLYARRS_UPDATES` | Fixes **Install updates** to `off`, `ask` or `auto`, so it cannot be changed in the app. `off` also runs the version in the image. | not set | `ask` |
+| `HOLYARRS_PLUGIN_LIST_URL` | Where the signed plugin and language list comes from. | `https://plugins.holyarrs.com` | |
+| `HOLYARRS_THEME_LIST_URL` | Where the signed theme list comes from. | `https://themes.holyarrs.com` | |
+| `HOLYARRS_CARD_LIST_URL` | Where the signed list of built-in site cards comes from. See [Outside hosts](../run/outside-hosts.md). | `indexers.holyarrs.com` | |
+| `HOLYARRS_TAILSCALE_LOGIN_SERVER` | Your own Headscale server for the Tailscale plugin. See [Remote access](../run/remote-access.md). | none | `https://headscale.example.com` |
+| `HOLYARRS_RESET_OWNER` | `1` writes a one-time owner reset code to the log at start. Remove it once you are back in. See [Sign-in](../users/sessions.md). | off | `1` |
 | `HOLYARRS_MASTER_KEY_FILE` | Read the vault's master key from its own file. The `PUID` user must be able to read it. | `/config/holyarrs.key` | `/keys/holyarrs.key` |
 
 ### Names in the Sonarr and Radarr shape
