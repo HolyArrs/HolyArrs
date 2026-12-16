@@ -498,3 +498,54 @@ func TestSabQueueQueuedDoesNotStallInPoll(t *testing.T) {
 		t.Fatalf("after head leaves: state %q, want downloading", d.State)
 	}
 }
+
+func TestSabListCategoryQueuedBehindOtherCategory(t *testing.T) {
+	var mu sync.Mutex
+	mbLeft := "100.00"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		switch q.Get("mode") {
+		case "queue":
+			if q.Get("category") != "movies" {
+				t.Fatalf("expected category=movies, got %q", q.Get("category"))
+			}
+			mu.Lock()
+			left := mbLeft
+			mu.Unlock()
+			fmt.Fprintf(w, `{"queue":{"paused":false,"status":"Downloading","kbpersec":"10000","noofslots_total":1,"slots":[{"index":0,"nzo_id":"sab-movies-1","filename":"Movie.2024","cat":"movies","mb":"100","mbleft":%q,"percentage":"0","status":"Downloading","timeleft":"0:01:00"}]}}`, left)
+		case "history":
+			_, _ = w.Write([]byte(`{"history":{"noofslots":0,"last_history_update":1,"slots":[]}}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	now := time.Date(2026, 12, 16, 12, 0, 0, 0, time.UTC)
+	s := NewSabnzbd(srv.URL, sabKey, nil)
+	s.now = func() time.Time { return now }
+	ctx := context.Background()
+
+	// Poll 1: unmeasured first sample stays StateDownloading.
+	jobs, err := s.List(ctx, "movies")
+	if err != nil || len(jobs) != 1 || jobs[0].State != StateDownloading {
+		t.Fatalf("poll 1: got %+v (%v), want 1 StateDownloading", jobs, err)
+	}
+
+	// Poll 2: no progress while queue totalSpeed > 0 demotes filtered slot to StateQueued.
+	now = now.Add(2 * time.Second)
+	jobs, err = s.List(ctx, "movies")
+	if err != nil || len(jobs) != 1 || jobs[0].State != StateQueued {
+		t.Fatalf("poll 2: got %+v (%v), want 1 StateQueued", jobs, err)
+	}
+
+	// Poll 3: once mbleft drops, the slot returns to StateDownloading with Speed > 0.
+	mu.Lock()
+	mbLeft = "80.00"
+	mu.Unlock()
+	now = now.Add(2 * time.Second)
+	jobs, err = s.List(ctx, "movies")
+	if err != nil || len(jobs) != 1 || jobs[0].State != StateDownloading || jobs[0].Speed <= 0 {
+		t.Fatalf("poll 3: got %+v (%v), want 1 StateDownloading with Speed > 0", jobs, err)
+	}
+}
