@@ -441,14 +441,35 @@ func external(at string, m map[string]any) (value string, isRef bool, err error)
 		path, _ := v.(string)
 		b, err := readRegular(path, maxConfigValue)
 		if err != nil {
-			return "", true, fmt.Errorf("%s: the file %q %w", at, path, err)
+			return "", true, &valueFileError{path: path, err: fmt.Errorf("%s: the file %q %w", at, path, err)}
 		}
 		if value = startup.FileValue(b); value == "" {
-			return "", true, fmt.Errorf("%s: the file %q is empty", at, path)
+			return "", true, &valueFileError{path: path, err: fmt.Errorf("%s: the file %q is empty", at, path)}
 		}
 		return value, true, nil
 	}
 	return "", false, nil
+}
+
+// valueFileError is a from_file value that could not be read. It carries the
+// path so the failure page, which anyone can open, can leave it out.
+type valueFileError struct {
+	path string
+	err  error
+}
+
+func (e *valueFileError) Error() string { return e.err.Error() }
+
+func (e *valueFileError) Unwrap() error { return e.err }
+
+// ValueFilePath is the from_file path an error from ReadConfigFile names,
+// or "".
+func ValueFilePath(err error) string {
+	var vf *valueFileError
+	if errors.As(err, &vf) {
+		return vf.path
+	}
+	return ""
 }
 
 // readRegular reads a plain file; a pipe or a device would hold the start.

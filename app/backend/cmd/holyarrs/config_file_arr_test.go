@@ -184,6 +184,26 @@ func TestConfigFileOldAppKeyPlaceholderHoldsTheStart(t *testing.T) {
 	}
 }
 
+// A from_file that cannot be read holds the start, and the page, which
+// anyone can open, does not show where the secret was looked for.
+func TestConfigFileSecretPathStaysOffThePage(t *testing.T) {
+	clearEnvSetupVars(t)
+	t.Setenv(accounts.EnvOwnerName, "river")
+	t.Setenv(accounts.EnvOwnerPassword, envSetupFile(t, "a long enough phrase\n"))
+	missing := filepath.ToSlash(filepath.Join(t.TempDir(), "secret-qbit-password"))
+	t.Setenv(setupmod.EnvConfigFile, envSetupFile(t, "version: 1\nold_app_keys:\n  sonarr: {from_file: "+missing+"}\n"))
+	page := heldStart(t, t.TempDir())
+	if !strings.Contains(page, "old_app_keys.sonarr: the file named there cannot be read") || strings.Contains(page, "secret-qbit-password") {
+		t.Fatalf("held page: %s", page)
+	}
+	// check-config is for the operator, so it still names the file.
+	var out, errOut bytes.Buffer
+	_ = checkConfigCmd([]string{"-file", os.Getenv(setupmod.EnvConfigFile)}, &out, &errOut)
+	if !strings.Contains(errOut.String(), missing) {
+		t.Fatalf("check-config: %s", errOut.String())
+	}
+}
+
 // Safe mode leaves the keys alone, so a refused key cannot block it.
 func TestConfigFileOldAppKeysNotInSafeMode(t *testing.T) {
 	file, err := setupmod.ReadConfigFile(envSetupFile(t, "version: 1\nold_app_keys:\n  sonarr: "+arrFileKey()+"\n"))

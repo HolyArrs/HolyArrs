@@ -31,7 +31,9 @@ func readConfigFile(ctx context.Context, s *database.Store) (*setupmod.ConfigFil
 	}
 	file, err := setupmod.ReadConfigFile(path)
 	if err != nil {
-		return nil, accounts.Refused(err, path)
+		// The page is open to anyone: neither the file's path nor the path of
+		// a secret it names goes on it. The log keeps both.
+		return nil, accounts.Refused(err, path, setupmod.ValueFilePath(err))
 	}
 	if !accounts.HasOwner(ctx, s.Read()) {
 		return nil, accounts.Refused(errors.New(setupmod.EnvConfigFile + " is set but there is no owner yet: set " +
