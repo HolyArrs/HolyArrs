@@ -2,6 +2,7 @@ package importer
 
 import (
 	"context"
+	"errors"
 	"os"
 	"path/filepath"
 	"runtime"
@@ -9,6 +10,7 @@ import (
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // What is placed is what the plugins looked at: a file that changes, or one
@@ -107,5 +109,43 @@ func copyTo(t *testing.T, from, to string) {
 	}
 	if err := os.WriteFile(to, b, 0o666); err != nil {
 		t.Fatal(err)
+	}
+}
+
+// A plugin that answered wait may later answer from what it saw first. When
+// the files changed in between, a person decides; when not, it imports.
+func TestPluginCheckChangedBetweenWaits(t *testing.T) {
+	for _, changed := range []bool{true, false} {
+		t.Run(map[bool]string{true: "changed", false: "unchanged"}[changed], func(t *testing.T) {
+			w := setup(t)
+			answer := CheckWait
+			im := &Importer{Store: w.s, Check: func(context.Context, CheckAsk) CheckAnswer {
+				return CheckAnswer{Answer: answer, Waiting: []string{"enc"}}
+			}}
+			ctx, by := context.Background(), domain.Actor{Kind: "job", ID: 1}
+			_, err := im.Import(ctx, w.dlID, false, by)
+			var busy *ProcessingError
+			if !errors.As(err, &busy) || len(busy.Files) == 0 {
+				t.Fatalf("first ask: %v", err)
+			}
+			if changed {
+				rewrite(t, filepath.Join(w.dl, relName+".mkv"), time.Now().Add(time.Second))
+			}
+			answer = CheckPass
+			if _, err := im.Import(withWaiting(ctx, busy.Plugins, false, busy.Files), w.dlID, false, by); err != nil {
+				t.Fatal(err)
+			}
+			var sl mediafiles.Slot
+			if err := mediafiles.LoadSlot(ctx, w.s.Read(), w.slotID, &sl); err != nil {
+				t.Fatal(err)
+			}
+			want := mediafiles.SlotInLibrary
+			if changed {
+				want = mediafiles.SlotNeedsADecision
+			}
+			if sl.State != want {
+				t.Fatalf("slot %s (%v), want %s", sl.State, sl.LastReason, want)
+			}
+		})
 	}
 }

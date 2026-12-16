@@ -1,7 +1,9 @@
 package importer
 
 import (
+	"fmt"
 	"io/fs"
+	"maps"
 	"os"
 )
 
@@ -44,3 +46,20 @@ func (c checkedFiles) same(importing []string) bool {
 	}
 	return true
 }
+
+// marks are the files as noted, in a form a waiting import Job keeps between
+// asks: a plugin that answered wait may answer from what it saw first.
+func (c checkedFiles) marks() map[string]string {
+	out := make(map[string]string, len(c))
+	for p, fi := range c {
+		if fi == nil {
+			out[p] = "missing"
+		} else if !fi.IsDir() {
+			out[p] = fmt.Sprintf("%d/%d/%d/%d", fi.Size(), fi.ModTime().UnixNano(), changeTime(fi), fileNumber(fi))
+		}
+	}
+	return out
+}
+
+// sameMarks says the files are as first noted: none changed, none came or went.
+func sameMarks(first, now map[string]string) bool { return maps.Equal(first, now) }

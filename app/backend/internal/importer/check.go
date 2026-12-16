@@ -149,9 +149,20 @@ func (im *Importer) checkBeforeImport(ctx context.Context, d domain.Download, dr
 			return nil, false, nil, errChangedDuringCheck
 		}
 	}
+	// A plugin that answered wait may answer from what it saw first: files
+	// changed since then were never looked at, so a person decides.
+	first := waitingFrom(ctx).files
+	if len(first) > 0 && (ans.Answer == CheckPass || ans.Answer == CheckReplace) && !sameMarks(first, seen.marks()) {
+		ans = CheckAnswer{Answer: CheckReview, Reason: "the files changed while a plugin worked on them"}
+		dropUnpack(root, d.ID)
+		defer im.Store.LockFiles()()
+	}
 	switch ans.Answer {
 	case CheckWait:
-		return nil, false, nil, &ProcessingError{Plugins: ans.Waiting, Reason: ans.Reason}
+		if len(first) == 0 {
+			first = seen.marks()
+		}
+		return nil, false, nil, &ProcessingError{Plugins: ans.Waiting, Reason: ans.Reason, Files: first}
 	case CheckReplace:
 		// A plugin's files that would not do are never a reason to lose the
 		// download: the originals are imported as if it had not answered.

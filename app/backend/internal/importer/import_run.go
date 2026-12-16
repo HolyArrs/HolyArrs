@@ -101,6 +101,10 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			(s2.ActiveDownloadID == nil) != (sl.ActiveDownloadID == nil) {
 			return nil, errChangedDuringCheck
 		}
+		// Again under the lock, right before planning and placing.
+		if !seen.same(nil) {
+			return nil, errChangedDuringCheck
+		}
 		// Replacement files are smaller by design, so the originals answer
 		// the check against the size the Release claimed.
 		if repl != nil && im.originalsMatch(ctx, db, d) {

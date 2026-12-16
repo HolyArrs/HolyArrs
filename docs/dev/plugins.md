@@ -163,7 +163,7 @@ Every plugin is asked at once, and an import waits up to 10 minutes for the answ
 
 ### Working on a download first
 
-A plugin can change what is imported, for example by re-encoding the video. The download itself is never touched: if one of its files changes, or a side file is added, while you are asked, that import stops and you are asked again later.
+A plugin can change what is imported, for example by re-encoding the video. The download itself is never touched: if one of its files changes, or a side file is added, while you are asked, that import stops and you are asked again later. If they change after you answered `wait`, a later `pass` or `replace` puts the download in Review instead.
 
 `wait` says the plugin is still working. Nothing is placed, and HolyArrs asks again in a minute without holding anything up, so start the work and answer straight away. Ask by `download_id` whether it is done. A plugin that answered `wait` is still waited for while it restarts or answers with an error. After 48 hours the original is imported. Meanwhile the Downloads screen shows the download as **Processing**, followed by the first 60 characters of `reason`, so say there what you are doing, such as `encoding, 40%`.
 
