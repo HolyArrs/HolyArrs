@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
@@ -161,5 +162,108 @@ func TestWikiNameCannotPoison(t *testing.T) {
 	_ = buildHandlers(services{Store: st, Version: "test"})
 	if k, ok := metadata.LoadKept[metadata.WikiFacts](context.Background(), st, "wiki|person:5"); !ok || k.V.Born != "by " {
 		t.Fatalf("disk %+v %v", k, ok)
+	}
+}
+
+func TestTitlesOwnedConditionalReadSkipsBuilding(t *testing.T) {
+	r := lbNewAskRig(t)
+	a := r.ana.call("POST", "/api/v1/asks", `{"id":"tmdb:693134"}`, 201)
+	r.owner.call("POST", "/api/v1/asks/"+lbItoa(lbAskOf(t, a).ID)+"/approve", `{}`, 200)
+
+	m := http.NewServeMux()
+	(&mediafiles.OwnedHandlers{Store: r.st, KidMax: accounts.KidMax, KindOn: func(string) bool { return true }}).Routes(m)
+
+	getFor := func(ctx context.Context, who webserver.Caller, ifNoneMatch string) *httptest.ResponseRecorder {
+		req := httptest.NewRequest(http.MethodGet, "/api/v1/titles/owned", nil).WithContext(webserver.ContextWith(ctx, who))
+		if ifNoneMatch != "" {
+			req.Header.Set("If-None-Match", ifNoneMatch)
+		}
+		rec := httptest.NewRecorder()
+		m.ServeHTTP(rec, req)
+		return rec
+	}
+
+	ana := webserver.Caller{UserID: r.ana.id}
+	bo := webserver.Caller{UserID: r.bo.id}
+
+	first := getFor(t.Context(), ana, "")
+	tag := first.Header().Get("ETag")
+	if first.Code != http.StatusOK || tag == "" {
+		t.Fatalf("first GET = %d, ETag %q", first.Code, tag)
+	}
+
+	// Bookkeeping writes must not invalidate the early HomeTag check.
+	if err := r.st.WriteBookkeeping(t.Context(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO jobs (created_at,created_by,updated_at,updated_by,kind,run_after,asked_by)
+			VALUES ('2026-01-01','{}','2026-01-01','{}','fixture','2026-01-01','{}')`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if err := r.st.WriteCore(t.Context(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO known_places (user_key, ip_key, last_at) VALUES ('name:ana', 'ip:203.0.113.10', '2026-01-01T00:00:00Z')`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	// Exhaust read connections so a 304 can only succeed without querying SQLite.
+	db := r.st.Read()
+	var conns []*sql.Conn
+	for range db.Stats().MaxOpenConnections {
+		conn, err := db.Conn(t.Context())
+		if err != nil {
+			t.Fatal(err)
+		}
+		conns = append(conns, conn)
+	}
+	release := func() {
+		for _, c := range conns {
+			_ = c.Close()
+		}
+		conns = nil
+	}
+	defer release()
+
+	ctx, cancel := context.WithTimeout(t.Context(), 200*time.Millisecond)
+	defer cancel()
+	cached := getFor(ctx, ana, tag)
+	if cached.Code != http.StatusNotModified || cached.Body.Len() != 0 || ctx.Err() != nil {
+		t.Fatalf("conditional GET = %d, len=%d, ctx=%v", cached.Code, cached.Body.Len(), ctx.Err())
+	}
+	if vary := cached.Header().Get("Vary"); vary == "" {
+		t.Fatalf("missing Vary on 304")
+	}
+	release()
+
+	// Per-viewer isolation: bo has no PermApprove and did not ask, so bo must not hit ana's key.
+	boResp := getFor(t.Context(), bo, tag)
+	if boResp.Code != http.StatusOK || boResp.Header().Get("ETag") == tag {
+		t.Fatalf("bo with ana tag = %d, ETag=%q (ana=%q)", boResp.Code, boResp.Header().Get("ETag"), tag)
+	}
+
+	// An ordinary unrelated write advances HomeTag, but content-hash 304 fallback still returns 304.
+	if err := r.st.Write(t.Context(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO jobs (created_at,created_by,updated_at,updated_by,kind,run_after,asked_by)
+			VALUES ('2026-01-01','{}','2026-01-01','{}','fixture','2026-01-01','{}')`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	fallback := getFor(t.Context(), ana, tag)
+	if fallback.Code != http.StatusNotModified {
+		t.Fatalf("content-hash fallback = %d, want 304", fallback.Code)
+	}
+
+	// Changing a slot's state changes the payload and returns 200 with a new ETag.
+	if err := r.st.Write(t.Context(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE slots SET state = 'in_library'`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	changed := getFor(t.Context(), ana, tag)
+	if changed.Code != http.StatusOK || changed.Header().Get("ETag") == tag {
+		t.Fatalf("after adding title = %d, ETag=%q", changed.Code, changed.Header().Get("ETag"))
 	}
 }

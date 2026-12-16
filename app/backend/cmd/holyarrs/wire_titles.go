@@ -66,17 +66,20 @@ func (a *handlers) tv() *discover.ViewHandlers {
 // publishTitle sends the changed title to live pages (discover.PublishTitle).
 func (a *handlers) publishTitle(r *http.Request, id int64) { a.tv().PublishTitle(r.Context(), id) }
 
-func (a *handlers) titlesTag(r *http.Request) string {
-	return webserver.TagFor(a.titleReadKey(r), strconv.FormatInt(time.Now().UTC().Truncate(time.Minute).Unix(), 10))
+func (a *handlers) titlesTagFor(r *http.Request, rev string, minute int64) string {
+	if rev == "" {
+		return ""
+	}
+	return webserver.TagFor(a.titleReadKey(r, rev), strconv.FormatInt(minute, 10))
 }
 
-func (a *handlers) titleReadKey(r *http.Request) string {
+func (a *handlers) titleReadKey(r *http.Request, rev string) string {
 	who, signed := webserver.From(r.Context())
 	kid := a.kidMax(r)
 	safeMode := a.s.Parts != nil && a.s.Parts.SafeMode
 	return webserver.TagFor(
 		"titles",
-		a.s.Store.MainTag(),
+		rev,
 		r.URL.RawQuery,
 		fmt.Sprintf("%t:%d:%s:%d:%t:%t:%s", signed, who.UserID, who.Role, who.KeyID, who.Has(webserver.PermManageLibrary), who.Has(webserver.PermApprove), strings.Join(who.HiddenParts, ",")),
 		kid.Max+":"+strings.Join(kid.Hidden, ","),
@@ -93,18 +96,24 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	wantBrief := r.URL.Query().Has("brief")
-	var tag string
-	if !wantBrief {
-		tag = a.titlesTag(r)
-		webserver.CacheHeaders(w, "", false)
-		if webserver.Unchanged(w, r, tag) {
-			return
-		}
+	minute := time.Now().UTC().Truncate(time.Minute).Unix()
+	homeRev := a.s.Store.HomeTag()
+	homeKey := a.titlesTagFor(r, homeRev, minute)
+	var mainRev, mainKey string
+	if !wantBrief && homeRev != "" {
+		mainRev = a.s.Store.MainTag()
+		mainKey = a.titlesTagFor(r, mainRev, minute)
+	}
+	webserver.CacheHeaders(w, "", false)
+	if homeKey != "" && webserver.Unchanged(w, r, homeKey) {
+		return
+	}
+	if mainKey != "" && webserver.Unchanged(w, r, mainKey) {
+		return
 	}
 	if kind != "" {
 		if p, ok := parts.ForTitleKind(kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
-			webserver.CacheHeaders(w, "", false)
-			webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": []TitleView{}})
+			a.writeTitlesJSON(w, r, homeKey, homeRev, mainKey, mainRev, false, map[string]any{"titles": []TitleView{}})
 			return
 		}
 	}
@@ -121,12 +130,18 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if wantBrief {
-		a.listTitlesBrief(w, r, ts)
+		brief, err := a.buildTitlesBrief(r, ts)
+		if err != nil {
+			if r.Context().Err() == nil {
+				webserver.Internal(w, "api", err)
+			}
+			return
+		}
+		a.writeTitlesJSON(w, r, homeKey, homeRev, "", "", false, map[string]any{"titles": brief})
 		return
 	}
 	if len(ts) == 0 {
-		webserver.CacheHeaders(w, "", false)
-		webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": []TitleView{}})
+		a.writeTitlesJSON(w, r, homeKey, homeRev, mainKey, mainRev, false, map[string]any{"titles": []TitleView{}})
 		return
 	}
 	// A narrow search reads facts for its matches only; a wide one (over
@@ -144,12 +159,34 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		}
 		return
 	}
-	webserver.CacheHeaders(w, "", false)
 	if wantGrid {
-		webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": grid})
+		a.writeTitlesJSON(w, r, homeKey, homeRev, mainKey, mainRev, !movieGridRowsStable(grid), map[string]any{"titles": grid})
 		return
 	}
-	webserver.WriteKeyedJSON(w, r, tag, map[string]any{"titles": out})
+	a.writeTitlesJSON(w, r, homeKey, homeRev, mainKey, mainRev, titleViewsHaveChosen(out), map[string]any{"titles": out})
+}
+
+func (a *handlers) writeTitlesJSON(w http.ResponseWriter, r *http.Request, homeKey, homeRev, mainKey, mainRev string, hasChosen bool, body any) {
+	if !hasChosen && homeKey != "" && a.s.Store.HomeTag() == homeRev {
+		webserver.WriteKeyedJSON(w, r, homeKey, body)
+		return
+	}
+	if hasChosen && mainKey != "" && a.s.Store.HomeTag() != "" && a.s.Store.MainTag() == mainRev {
+		webserver.WriteKeyedJSON(w, r, mainKey, body)
+		return
+	}
+	webserver.WriteTaggedJSON(w, r, body)
+}
+
+func titleViewsHaveChosen(rows []TitleView) bool {
+	for _, row := range rows {
+		for _, slot := range row.Slots {
+			if slot.State == string(mediafiles.SlotChosen) {
+				return true
+			}
+		}
+	}
+	return false
 }
 
 func (a *handlers) buildTitleRows(r *http.Request, ts []mediafiles.Title, selection mediafiles.TitleSelection, kind string, wantGrid bool) ([]TitleView, []gridTitle, error) {
