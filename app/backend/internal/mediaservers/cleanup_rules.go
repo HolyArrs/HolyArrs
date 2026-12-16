@@ -17,6 +17,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
@@ -187,6 +188,8 @@ type cleanupSnap struct {
 	askerAccts  map[int64][]watchAccount
 	openAsk     map[int64]bool
 	downloading map[int64]bool
+	// handsOff: deletes keep files on disk (episode rules skip then).
+	handsOff    bool
 	folderCount map[int64]int
 	// collected and unread are by collection name in lower case.
 	collected map[string]map[int64]bool
@@ -487,6 +490,7 @@ func (c *Cleanup) snapshot(ctx context.Context, rules ...CleanupRule) (*cleanupS
 		if s.episodes, err = mediafiles.CleanupEpisodes(ctx, q); err != nil {
 			return nil, err
 		}
+		s.handsOff = parts.HandsOff(ctx, q)
 	}
 	if s.watchOn {
 		people, err := cleanupPeople(ctx, q)

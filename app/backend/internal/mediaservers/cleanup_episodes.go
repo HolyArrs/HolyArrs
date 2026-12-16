@@ -86,16 +86,38 @@ func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMat
 			}
 			return eps[i].Episode < eps[j].Episode
 		})
+		all := eps
 		if k.KeepNewest != nil {
 			eps = eps[:max(len(eps)-*k.KeepNewest, 0)]
 		}
 		skip := skipWhy(t, s, now)
+		if skip == "" && s.handsOff {
+			skip = "hands_off" // a delete would keep the files and only stop looking
+		}
+		var picked []mediafiles.CleanupEpisode
 		for _, e := range eps {
+			if k.FinishedBy != nil && (!s.watchOn || !finishedEpisode(k.FinishedBy, t, e, s, now)) {
+				continue
+			}
+			picked = append(picked, e)
+		}
+		// A file that also holds an episode that is not picked stays, so an
+		// episode in it would lose its keep-up-to-date and keep its file.
+		going := map[int64]bool{}
+		for _, e := range picked {
+			going[e.ItemID] = true
+		}
+		stays := map[int64]bool{}
+		for _, e := range all {
+			if !going[e.ItemID] {
+				for _, f := range e.FileIDs {
+					stays[f] = true
+				}
+			}
+		}
+		for _, e := range picked {
 			var why []string
 			if k.FinishedBy != nil {
-				if !s.watchOn || !finishedEpisode(k.FinishedBy, t, e, s, now) {
-					continue
-				}
 				why = append(why, "finished_by")
 			}
 			if k.KeepNewest != nil {
@@ -103,8 +125,14 @@ func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMat
 			}
 			m := CleanupMatch{TitleID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, EpisodeID: e.ItemID, Season: e.Season, Episode: e.Episode,
 				Bytes: e.Bytes, Why: why, Skip: skip}
-			if m.Skip == "" && e.Protected {
+			switch {
+			case m.Skip != "":
+			case e.Protected:
 				m.Skip = "protected"
+			case e.Kept:
+				m.Skip = "file_kept"
+			case slices.ContainsFunc(e.FileIDs, func(f int64) bool { return stays[f] }):
+				m.Skip = "shared_file"
 			}
 			out = append(out, m)
 		}
@@ -264,8 +292,24 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 	var bytes int64
 	done := res.Removed
 	for _, sh := range due {
-		if done >= cleanupMaxTitles || bytes+sh.bytes > cleanupMaxBytes || ctx.Err() != nil {
+		if done >= cleanupMaxTitles || ctx.Err() != nil {
 			return // the rest goes on the next run
+		}
+		if bytes+sh.bytes > cleanupMaxBytes {
+			// Take what fits now, the rest on the next run; a show too big for
+			// one run never holds back the shows after it.
+			var fit []int64
+			var b int64
+			for _, id := range sh.ids {
+				if bytes+b+marks[id].Bytes <= cleanupMaxBytes {
+					fit = append(fit, id)
+					b += marks[id].Bytes
+				}
+			}
+			if len(fit) == 0 {
+				continue
+			}
+			sh.ids, sh.bytes = fit, b
 		}
 		if _, err := c.RemoveEpisodes(ctx, sh.id, library.RemoveScope{EpisodeIDs: sh.ids}, library.RemoveChoice{DeleteFiles: true}, true, by); err != nil {
 			log.Printf("clean-up rules: episodes of title %d: %v", sh.id, err)

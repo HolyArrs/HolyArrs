@@ -119,6 +119,9 @@ func (h *Handlers) editCleanupRule(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	in.Meta, in.PreviewedAt = old.Meta, old.PreviewedAt
+	if in.AppliesTo == "" {
+		in.AppliesTo = old.AppliesTo // a client that does not know episode rules
+	}
 	if !sameScope(old, in) {
 		in.PreviewedAt = nil // what was previewed is not what runs
 	}
@@ -381,7 +384,6 @@ func readRule(w http.ResponseWriter, r *http.Request) (CleanupRule, bool) {
 		return in, false
 	}
 	in.Conditions.InCollection = strings.TrimSpace(in.Conditions.InCollection)
-	appliesTo(&in) // a rule sent before rules could apply to episodes
 	return in, true
 }
 

@@ -92,16 +92,21 @@ type CleanupEpisode struct {
 	// counts for each of them.
 	Bytes     int64
 	Protected bool
+	// FileIDs are its present files; Kept says one of them is a file
+	// HolyArrs never deletes (found on disk, or in a look-only folder).
+	FileIDs []int64
+	Kept    bool
 }
 
 // CleanupEpisodes lists, per show, the episodes with a present file, specials
 // left out as CleanupCandidates leaves them out.
 func CleanupEpisodes(ctx context.Context, db database.Lister) (map[int64][]CleanupEpisode, error) {
 	rows, err := db.QueryContext(ctx, `SELECT i.title_id, i.id, json_extract(i.numbers, '$.season'), COALESCE(json_extract(i.numbers, '$.episode'), 0),
-		SUM(f.size), MAX(f.protected)
+		SUM(f.size), MAX(f.protected), group_concat(f.id), MAX(f.origin NOT IN ('imported', 'adopted') OR lf.look_only)
 		FROM items i JOIN titles t ON t.id = i.title_id AND t.kind = 'show' AND t.state != 'removed'
 		JOIN (SELECT DISTINCT item_id, file_id FROM slots WHERE file_id IS NOT NULL) s ON s.item_id = i.id
 		JOIN files f ON f.id = s.file_id AND f.state = 'present'
+		JOIN versions v ON v.id = f.version_id JOIN library_folders lf ON lf.id = v.library_folder_id
 		WHERE i.kind = 'episode' AND COALESCE(json_extract(i.numbers, '$.season'), 0) > 0
 		GROUP BY i.id ORDER BY i.title_id, i.id`)
 	if err != nil {
@@ -112,9 +117,11 @@ func CleanupEpisodes(ctx context.Context, db database.Lister) (map[int64][]Clean
 	for rows.Next() {
 		var title int64
 		var e CleanupEpisode
-		if err := rows.Scan(&title, &e.ItemID, &e.Season, &e.Episode, &e.Bytes, &e.Protected); err != nil {
+		var files string
+		if err := rows.Scan(&title, &e.ItemID, &e.Season, &e.Episode, &e.Bytes, &e.Protected, &files, &e.Kept); err != nil {
 			return nil, err
 		}
+		e.FileIDs = splitIDs(files)
 		out[title] = append(out[title], e)
 	}
 	return out, rows.Err()
