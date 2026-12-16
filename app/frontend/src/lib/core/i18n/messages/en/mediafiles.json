@@ -712,6 +712,7 @@
 	"mediafiles.cleanup.skip.hands_off": "Hands-off mode keeps files on disk",
 	"mediafiles.cleanup.skip.file_kept": "Its file is one HolyArrs never deletes",
 	"mediafiles.cleanup.skip.shared_file": "Its file also holds an episode that stays",
+	"mediafiles.cleanup.skip.other_folder": "It also has a copy in another Library folder",
 	"mediafiles.storage.title": "Storage groups",
 	"mediafiles.storage.useLabel": "Use storage groups",
 	"mediafiles.storage.useHint": "Off: a new title goes to the first Library folder of its kind, as before. Groups you made are kept.",

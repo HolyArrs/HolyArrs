@@ -131,7 +131,9 @@ func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMat
 				m.Skip = "protected"
 			case e.Kept:
 				m.Skip = "file_kept"
-			case slices.ContainsFunc(e.FileIDs, func(f int64) bool { return stays[f] }):
+			case r.LibraryFolderID != nil && slices.ContainsFunc(e.Folders, func(f int64) bool { return f != *r.LibraryFolderID }):
+				m.Skip = "other_folder" // deleting it would take its copy in another folder too
+			case e.Shared || slices.ContainsFunc(e.FileIDs, func(f int64) bool { return stays[f] }):
 				m.Skip = "shared_file"
 			}
 			out = append(out, m)
@@ -244,7 +246,7 @@ func (c *Cleanup) runEpisodes(ctx context.Context, by domain.Actor, rules []Clea
 		sort.Strings(newNames)
 		c.event(ctx, by, domain.EventCleanupMarked, fmt.Sprintf("%d episodes are leaving soon", len(newNames)), map[string]any{"episodes": newNames})
 	}
-	c.removeDueEpisodes(ctx, by, marks, now, res)
+	c.removeDueEpisodes(ctx, by, marks, snap, now, res)
 	return nil
 }
 
@@ -252,9 +254,18 @@ func (c *Cleanup) runEpisodes(ctx context.Context, by domain.Actor, rules []Clea
 // due episodes in one delete, oldest waits first. Each show counts as one
 // title against the run's limit on titles, after the titles it deleted, and
 // the episodes have the run's limit on size of their own.
-func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks map[int64]episodeMark, now time.Time, res *CleanupRunResult) {
+func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks map[int64]episodeMark, snap *cleanupSnap, now time.Time, res *CleanupRunResult) {
 	if c.RemoveEpisodes == nil {
 		return
+	}
+	filesOf, mates := map[int64][]int64{}, map[int64][]int64{}
+	for _, eps := range snap.episodes {
+		for _, e := range eps {
+			filesOf[e.ItemID] = e.FileIDs
+			for _, f := range e.FileIDs {
+				mates[f] = append(mates[f], e.ItemID)
+			}
+		}
 	}
 	type show struct {
 		id    int64
@@ -281,7 +292,9 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 	due := make([]*show, 0, len(shows))
 	for _, sh := range shows {
 		slices.Sort(sh.ids)
-		due = append(due, sh)
+		if sh.ids = wholeFiles(sh.ids, filesOf, mates); len(sh.ids) > 0 {
+			due = append(due, sh)
+		}
 	}
 	sort.Slice(due, func(i, j int) bool {
 		if !due[i].first.Equal(due[j].first) {
@@ -306,10 +319,31 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 					b += marks[id].Bytes
 				}
 			}
-			if len(fit) == 0 {
+			if len(fit) == 0 && bytes == 0 {
+				fit, b = sh.ids[:1], marks[sh.ids[0]].Bytes // one episode bigger than a run's limit
+			}
+			if fit = wholeFiles(fit, filesOf, mates); len(fit) == 0 {
 				continue
 			}
 			sh.ids, sh.bytes = fit, b
+		}
+		// Check the plan first: an episode whose files would stay (hands-off
+		// or a look-only folder turned on since, a file protected since)
+		// keeps its mark and its keep up to date.
+		p, err := c.RemoveEpisodes(ctx, sh.id, library.RemoveScope{EpisodeIDs: sh.ids}, library.RemoveChoice{DeleteFiles: true}, false, by)
+		if err != nil || p.Skipped {
+			log.Printf("clean-up rules: episodes of title %d wait: %v", sh.id, err)
+			continue
+		}
+		held := map[int64]bool{}
+		for _, h := range p.Held {
+			held[h.FileID] = true
+		}
+		sh.ids = slices.DeleteFunc(sh.ids, func(id int64) bool {
+			return len(filesOf[id]) == 0 || slices.ContainsFunc(filesOf[id], func(f int64) bool { return !held[f] })
+		})
+		if sh.ids = wholeFiles(sh.ids, filesOf, mates); len(sh.ids) == 0 {
+			continue
 		}
 		if _, err := c.RemoveEpisodes(ctx, sh.id, library.RemoveScope{EpisodeIDs: sh.ids}, library.RemoveChoice{DeleteFiles: true}, true, by); err != nil {
 			log.Printf("clean-up rules: episodes of title %d: %v", sh.id, err)
@@ -329,5 +363,26 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 		for _, id := range sh.ids {
 			delete(marks, id)
 		}
+	}
+}
+
+// wholeFiles keeps the episodes whose every file goes with all the episodes
+// it holds: an episode whose file-mate is not going now waits for it, as a
+// delete keeps a file that still holds an episode that stays.
+func wholeFiles(ids []int64, filesOf, mates map[int64][]int64) []int64 {
+	for {
+		in := map[int64]bool{}
+		for _, id := range ids {
+			in[id] = true
+		}
+		kept := slices.DeleteFunc(slices.Clone(ids), func(id int64) bool {
+			return slices.ContainsFunc(filesOf[id], func(f int64) bool {
+				return slices.ContainsFunc(mates[f], func(m int64) bool { return !in[m] })
+			})
+		})
+		if len(kept) == len(ids) {
+			return kept
+		}
+		ids = kept
 	}
 }

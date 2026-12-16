@@ -246,7 +246,14 @@ func episodeWorld(t *testing.T) (*world, int64, []int64, *Cleanup, *[]episodeCal
 			})
 			return library.RemovePlan{TitleID: title, Scope: "episodes", Applied: true}, err
 		}
-		return library.RemovePlan{TitleID: title, Scope: "episodes"}, nil
+		p := library.RemovePlan{TitleID: title, Scope: "episodes"}
+		for _, id := range sc.EpisodeIDs {
+			var f int64
+			if w.s.Read().QueryRow("SELECT file_id FROM slots WHERE item_id = ?", id).Scan(&f) == nil {
+				p.Held = append(p.Held, library.RemoveFile{FileID: f})
+			}
+		}
+		return p, nil
 	}
 	return w, show, ids, c, &calls
 }
@@ -287,10 +294,11 @@ func TestCleanupEpisodeRunMarksWaitsThenDeletes(t *testing.T) {
 	if res, err = c.Run(ctx, domain.System); err != nil || res.RemovedEpisodes != 2 || res.Removed != 0 {
 		t.Fatalf("after the wait: %+v %v", res, err)
 	}
-	if len(*calls) != 1 {
+	// One plan, then one delete for the show.
+	if len(*calls) != 2 || (*calls)[0].apply {
 		t.Fatalf("calls %+v", *calls)
 	}
-	if got := (*calls)[0]; got.title != show || !reflect.DeepEqual(got.ids, ids[:2]) || !got.apply || !got.c.DeleteFiles || got.c.NeverAdd {
+	if got := (*calls)[1]; got.title != show || !reflect.DeepEqual(got.ids, ids[:2]) || !got.apply || !got.c.DeleteFiles || got.c.NeverAdd {
 		t.Fatalf("remove call %+v", got)
 	}
 	if marks, _ = listEpisodeMarks(ctx, w.s.Read()); len(marks) != 0 {

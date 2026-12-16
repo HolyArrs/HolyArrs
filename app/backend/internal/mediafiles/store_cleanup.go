@@ -96,13 +96,20 @@ type CleanupEpisode struct {
 	// HolyArrs never deletes (found on disk, or in a look-only folder).
 	FileIDs []int64
 	Kept    bool
+	// Folders are the Library folders its files are in; Shared says one of
+	// its files also holds something other than a numbered episode (a
+	// special), which an episode rule never picks.
+	Folders []int64
+	Shared  bool
 }
 
 // CleanupEpisodes lists, per show, the episodes with a present file, specials
 // left out as CleanupCandidates leaves them out.
 func CleanupEpisodes(ctx context.Context, db database.Lister) (map[int64][]CleanupEpisode, error) {
 	rows, err := db.QueryContext(ctx, `SELECT i.title_id, i.id, json_extract(i.numbers, '$.season'), COALESCE(json_extract(i.numbers, '$.episode'), 0),
-		SUM(f.size), MAX(f.protected), group_concat(f.id), MAX(f.origin NOT IN ('imported', 'adopted') OR lf.look_only)
+		SUM(f.size), MAX(f.protected), group_concat(f.id), MAX(f.origin NOT IN ('imported', 'adopted') OR lf.look_only),
+		group_concat(DISTINCT lf.id), MAX(EXISTS (SELECT 1 FROM slots o JOIN items oi ON oi.id = o.item_id WHERE o.file_id = f.id
+			AND NOT (oi.kind = 'episode' AND COALESCE(json_extract(oi.numbers, '$.season'), 0) > 0)))
 		FROM items i JOIN titles t ON t.id = i.title_id AND t.kind = 'show' AND t.state != 'removed'
 		JOIN (SELECT DISTINCT item_id, file_id FROM slots WHERE file_id IS NOT NULL) s ON s.item_id = i.id
 		JOIN files f ON f.id = s.file_id AND f.state = 'present'
@@ -117,11 +124,11 @@ func CleanupEpisodes(ctx context.Context, db database.Lister) (map[int64][]Clean
 	for rows.Next() {
 		var title int64
 		var e CleanupEpisode
-		var files string
-		if err := rows.Scan(&title, &e.ItemID, &e.Season, &e.Episode, &e.Bytes, &e.Protected, &files, &e.Kept); err != nil {
+		var files, folders string
+		if err := rows.Scan(&title, &e.ItemID, &e.Season, &e.Episode, &e.Bytes, &e.Protected, &files, &e.Kept, &folders, &e.Shared); err != nil {
 			return nil, err
 		}
-		e.FileIDs = splitIDs(files)
+		e.FileIDs, e.Folders = splitIDs(files), splitIDs(folders)
 		out[title] = append(out[title], e)
 	}
 	return out, rows.Err()

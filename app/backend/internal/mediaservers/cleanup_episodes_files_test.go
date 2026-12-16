@@ -150,7 +150,7 @@ func TestCleanupEpisodeBigShowInParts(t *testing.T) {
 	execAll(t, w, "UPDATE files SET size = 214748364800") // 200 GiB each
 	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", GraceDays: 0, Conditions: CleanupConditions{KeepNewest: intp(1)}})
 	res, err := c.Run(context.Background(), domain.System)
-	if err != nil || res.RemovedEpisodes != 2 || len(*calls) != 1 || len((*calls)[0].ids) != 2 || (*calls)[0].ids[0] != ids[0] {
+	if err != nil || res.RemovedEpisodes != 2 || len(*calls) != 2 || !(*calls)[1].apply || len((*calls)[1].ids) != 2 || (*calls)[1].ids[0] != ids[0] {
 		t.Fatalf("first run %+v %v, calls %+v", res, err, *calls)
 	}
 	if res, _ = c.Run(context.Background(), domain.System); res.RemovedEpisodes != 1 {
@@ -168,5 +168,98 @@ func TestCleanupEpisodeRuleEditKeepsScope(t *testing.T) {
 	got, _ := getCleanupRule(context.Background(), w.s.Read(), r.ID)
 	if rec.Code != 200 || got.AppliesTo != "episodes" || got.Conditions.KeepNewest == nil || got.State != "off" {
 		t.Fatalf("%d %s: %+v", rec.Code, rec.Body, got)
+	}
+}
+
+// A rule for one Library folder leaves alone an episode that also has a copy
+// in another folder: deleting it would take that copy too.
+func TestCleanupEpisodeOtherFolderSkipped(t *testing.T) {
+	w, ids, c, dir := realEpisodes(t)
+	var lf int64
+	_ = w.s.Read().QueryRow("SELECT id FROM library_folders LIMIT 1").Scan(&lf)
+	other := filepath.ToSlash(t.TempDir())
+	// A copy of E1 in a second Library folder: each row copied with a new id.
+	cp := func(table, where, set string) []string {
+		return []string{"DROP TABLE IF EXISTS temp.cp", "CREATE TEMP TABLE cp AS SELECT * FROM " + table + " WHERE " + where,
+			"UPDATE temp.cp SET id = NULL, " + set, "INSERT INTO " + table + " SELECT * FROM temp.cp"}
+	}
+	slot := "(SELECT file_id FROM slots WHERE item_id = " + strconv.FormatInt(ids[0], 10) + ")"
+	var qs []string
+	qs = append(qs, cp("library_folders", "id = "+strconv.FormatInt(lf, 10), "path = '"+other+"'")...)
+	qs = append(qs, cp("versions", "id = (SELECT version_id FROM files WHERE id = "+slot+")", "library_folder_id = (SELECT max(id) FROM library_folders), is_main = 0, label = '4K'")...)
+	qs = append(qs, cp("files", "id = "+slot, "version_id = (SELECT max(id) FROM versions)")...)
+	qs = append(qs, cp("slots", "item_id = "+strconv.FormatInt(ids[0], 10), "version_id = (SELECT max(id) FROM versions), file_id = (SELECT max(id) FROM files)")...)
+	execAll(t, w, append(qs, "UPDATE files SET slot_ids = (SELECT json_group_array(id) FROM slots WHERE file_id = files.id)")...)
+	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", LibraryFolderID: &lf, GraceDays: 3, Conditions: CleanupConditions{KeepNewest: intp(2)}})
+	runs := runDays(t, c)
+	if runs[0].Marked != 1 || runs[1].RemovedEpisodes != 1 || runs[2].Marked != 0 || onDisk(t, dir) != 3 {
+		t.Fatalf("runs %+v, %d files left", runs, onDisk(t, dir))
+	}
+}
+
+// A file that also holds a special stays, so its episode is left alone.
+func TestCleanupEpisodeFileWithSpecialSkipped(t *testing.T) {
+	w, ids, c, dir := realEpisodes(t)
+	var show int64
+	_ = w.s.Read().QueryRow("SELECT title_id FROM items WHERE id = ?", ids[0]).Scan(&show)
+	id0 := strconv.FormatInt(ids[0], 10)
+	execAll(t, w,
+		"INSERT INTO items(title_id, kind, numbers, keep_up_to_date, source_ids, created_at, updated_at, created_by, updated_by) SELECT title_id, 'episode', '{\"season\":0,\"episode\":1}', 1, '{}', created_at, updated_at, created_by, updated_by FROM items WHERE id = "+id0,
+		"INSERT INTO slots(item_id, version_id, state, file_id, created_at, updated_at, created_by, updated_by) SELECT (SELECT max(id) FROM items), version_id, state, file_id, created_at, updated_at, created_by, updated_by FROM slots WHERE item_id = "+id0,
+		"UPDATE files SET slot_ids = (SELECT json_group_array(id) FROM slots WHERE file_id = files.id)")
+	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", GraceDays: 3, Conditions: CleanupConditions{KeepNewest: intp(2)}})
+	runs := runDays(t, c)
+	var keep int
+	_ = w.s.Read().QueryRow("SELECT keep_up_to_date FROM items WHERE id = ?", ids[0]).Scan(&keep)
+	if runs[0].Marked != 1 || runs[1].RemovedEpisodes != 1 || runs[2].Marked != 0 || onDisk(t, dir) != 3 || keep != 1 {
+		t.Fatalf("runs %+v, %d files left, keep %d", runs, onDisk(t, dir), keep)
+	}
+}
+
+// Two episodes in one file, marked on different days: the first waits for
+// the second, then both go together with their file.
+func TestCleanupEpisodeFileMatesGoTogether(t *testing.T) {
+	w, ids, c, dir := realEpisodes(t)
+	execAll(t, w, "UPDATE slots SET file_id = (SELECT file_id FROM slots WHERE item_id = "+strconv.FormatInt(ids[0], 10)+") WHERE item_id = "+strconv.FormatInt(ids[1], 10),
+		"UPDATE files SET slot_ids = (SELECT json_group_array(id) FROM slots WHERE file_id = files.id)")
+	_ = os.Remove(filepath.Join(dir, "s", "S1E2.mkv"))
+	rule := saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", GraceDays: 3, Conditions: CleanupConditions{KeepNewest: intp(2)}})
+	at := time.Now()
+	c.Now = func() time.Time { return at }
+	// Day 0: only E1 is marked (as if E2 had been picked later).
+	execAll(t, w, "INSERT INTO cleanup_episode_marks(item_id, title_id, rule_id, marked_at, leaves_at) SELECT id, title_id, "+strconv.FormatInt(rule.ID, 10)+", '"+at.UTC().Format(time.RFC3339)+"', '"+at.UTC().Format(time.RFC3339)+"' FROM items WHERE id = "+strconv.FormatInt(ids[0], 10))
+	res, _ := c.Run(context.Background(), domain.System) // E2 gets marked now, E1 is due but waits
+	var keep int
+	_ = w.s.Read().QueryRow("SELECT keep_up_to_date FROM items WHERE id = ?", ids[0]).Scan(&keep)
+	if res.RemovedEpisodes != 0 || keep != 1 || onDisk(t, dir) != 3 {
+		t.Fatalf("E1 went alone: %+v keep %d disk %d", res, keep, onDisk(t, dir))
+	}
+	at = at.AddDate(0, 0, 4)
+	if res, _ = c.Run(context.Background(), domain.System); res.RemovedEpisodes != 2 || onDisk(t, dir) != 2 {
+		t.Fatalf("together: %+v disk %d", res, onDisk(t, dir))
+	}
+}
+
+// Hands-off turned on during the wait: the plan keeps the files, so nothing
+// is deleted and the episodes stay kept up to date.
+func TestCleanupEpisodeHandsOffDuringWait(t *testing.T) {
+	w, ids, c, dir := realEpisodes(t)
+	saveRule(t, w, CleanupRule{Kind: "show", AppliesTo: "episodes", GraceDays: 3, Conditions: CleanupConditions{KeepNewest: intp(2)}})
+	at := time.Now()
+	c.Now = func() time.Time { return at }
+	if res, _ := c.Run(context.Background(), domain.System); res.Marked != 2 {
+		t.Fatalf("not marked: %+v", res)
+	}
+	snapOld := c.RemoveEpisodes
+	c.RemoveEpisodes = func(ctx context.Context, title int64, sc library.RemoveScope, ch library.RemoveChoice, apply bool, by domain.Actor) (library.RemovePlan, error) {
+		ch.DeleteFiles = false // what hands-off does inside the Library's delete
+		return snapOld(ctx, title, sc, ch, apply, by)
+	}
+	at = at.AddDate(0, 0, 4)
+	res, _ := c.Run(context.Background(), domain.System)
+	var keep int
+	_ = w.s.Read().QueryRow("SELECT keep_up_to_date FROM items WHERE id = ?", ids[0]).Scan(&keep)
+	if res.RemovedEpisodes != 0 || keep != 1 || onDisk(t, dir) != 4 {
+		t.Fatalf("%+v keep %d disk %d", res, keep, onDisk(t, dir))
 	}
 }
