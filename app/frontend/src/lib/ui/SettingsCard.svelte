@@ -126,7 +126,7 @@
 	.adv-body { padding: 0 20px 18px; display: flex; flex-direction: column; gap: 12px; }
 	footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 12px 20px; background: var(--surface-2); border-top: 1px solid var(--line); }
 	/* Folding card: the whole title row opens it; the button's hit area covers the row. */
-	header.fold, :global(.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings) > header.fold { position: relative; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 12px; cursor: pointer; }
+	header.fold { position: relative; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 12px; cursor: pointer; }
 	header.fold > div { flex: 1 1 0 !important; min-width: 0; width: auto !important; display: block !important; }
 	header.fold h2 { white-space: nowrap; }
 	.fold-btn { all: unset; cursor: pointer; }

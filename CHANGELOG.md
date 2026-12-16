@@ -4,6 +4,31 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-15
+### Added
+- TorrentDay is built in, and signs in with your browser cookie. ([#2245](https://github.com/HolyArrs/HolyArrs/issues/2245)) [@lightningdocfd]
+- Playback counts per Library for Plex, Jellyfin and Emby. ([#1128](https://github.com/HolyArrs/HolyArrs/issues/1128)) [@spupuz]
+- Plugins can use your graphics card, once you approve it. ([#2268](https://github.com/HolyArrs/HolyArrs/issues/2268)) [@roormonger]
+- Shows list their episodes and how many are in the Library. ([#1990](https://github.com/HolyArrs/HolyArrs/issues/1990)) [@thommonz]
+- Personal view: request status on Home, watch history in picks. ([#1280](https://github.com/HolyArrs/HolyArrs/issues/1280)) [@NotCavnfox]
+- Plugins can work on a download before it is imported. ([#2273](https://github.com/HolyArrs/HolyArrs/issues/2273)) [@roormonger]
+- Plugins can change new files after import. ([#2256](https://github.com/HolyArrs/HolyArrs/issues/2256)) [@baptiste-gislot]
+### Fixed
+- Movies and Home load faster on very big Libraries. ([#2227](https://github.com/HolyArrs/HolyArrs/issues/2227)) [@jcharette, @sittingmongoose]
+- A title on the Never-add list can be allowed again. ([#2258](https://github.com/HolyArrs/HolyArrs/issues/2258)) [@jt196]
+- Removed titles no longer block deleting a Pick rule. ([#2257](https://github.com/HolyArrs/HolyArrs/issues/2257)) [@daviddu26]
+- Sonarr imports place files that TMDB names only Episode N. ([#2274](https://github.com/HolyArrs/HolyArrs/issues/2274)) [@tydude001]
+- A qBittorrent Fails answer turns the release down. ([#2259](https://github.com/HolyArrs/HolyArrs/issues/2259)) [@espensgr]
+- A download's Log shows only its own events. ([#2265](https://github.com/HolyArrs/HolyArrs/issues/2265))
+- A healthy Indexer no longer shows Needs attention. ([#2232](https://github.com/HolyArrs/HolyArrs/issues/2232)) [@grtn91]
+- RSS monitoring is explained and its warning is translated. ([#2234](https://github.com/HolyArrs/HolyArrs/issues/2234)) [@grtn91]
+- Folders and Storage show in Settings navigation. ([#2233](https://github.com/HolyArrs/HolyArrs/issues/2233)) [@grtn91]
+- The top bar reaches the edges on very wide screens. ([#2235](https://github.com/HolyArrs/HolyArrs/issues/2235)) [@grtn91]
+- TheTVDB can be picked in Details from without an own key. ([#2254](https://github.com/HolyArrs/HolyArrs/issues/2254)) [@BuzzMoody]
+- Language and type pickers are readable in Settings. ([#2231](https://github.com/HolyArrs/HolyArrs/issues/2231)) [@grtn91]
+- Unmatched files name the closest song and offer a next step. ([#2266](https://github.com/HolyArrs/HolyArrs/issues/2266))
+- A plugin's version link opens its real release page. ([#2293](https://github.com/HolyArrs/HolyArrs/issues/2293))
+
 ## [1.4.1] - 2026-12-14
 ### Added
 - Built-in sites can sign in with your browser cookie, like TorrentDay. ([#2245](https://github.com/HolyArrs/HolyArrs/issues/2245)) [@lightningdocfd]

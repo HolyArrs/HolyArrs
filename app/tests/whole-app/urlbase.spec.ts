@@ -50,7 +50,7 @@ test('the app works under /holyarrs behind a proxy', async ({ page }) => {
 	await expect(page).toHaveURL(`${root}/settings/system`);
 	await page.locator('main').getByRole('link', { name: /^General/ }).click();
 	await expect(page).toHaveURL(`${root}/settings/this-app`);
-	await expect(page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Maintenance', exact: true })).toHaveAttribute('href', '/holyarrs/settings/health');
+	await expect(page.getByRole('navigation', { name: 'Main' }).first().getByRole('link', { name: /^Maintenance(, needs attention)?$/ })).toHaveAttribute('href', '/holyarrs/settings/health');
 	// The URL base in use is on Status, About.
 	await page.goto(`${root}/health?tab=about`);
 	await expect(page.getByTestId('url-base')).toContainText('/holyarrs');

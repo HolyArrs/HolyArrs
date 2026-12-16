@@ -32,11 +32,11 @@
 	const onGithub = $derived(/^https:\/\/(www\.)?github\.com\//.test(repo));
 	// The dialog's About: the long description and the steps as one short block.
 	const aboutParas = $derived([...(p.long_description || pluginAbout(p)).split(/\n+/).filter(Boolean), ...(p.how_it_works?.length ? [p.how_it_works.join(' ')] : [])]);
-	// The version links to its GitHub release: <id>-v<version> in the shared plugins repo, v<version> in a plugin's own repo.
+	// The version links to its GitHub release: <id>-v<version> in the shared plugins repo, <version> as it is in a plugin's own repo (no v prefix).
 	const releaseLink = $derived.by(() => {
 		if (!repo || !/^https:\/\/github\.com\/[^/]+\/[^/]+\/?$/.test(repo)) return '';
 		const base = repo.replace(/\/$/, '');
-		const tag = /\/holyarrs-plugins$/i.test(base) ? `${p.id}-v${p.version}` : `v${p.version}`;
+		const tag = /\/holyarrs-plugins$/i.test(base) ? `${p.id}-v${p.version}` : `${p.version}`;
 		return `${base}/releases/tag/${encodeURIComponent(tag)}`;
 	});
 	const email = $derived(p.support_email ?? '');

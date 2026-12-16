@@ -765,7 +765,6 @@
 	/* Default languages reads top to bottom like the other cards: each toggle its own row, the hint and the list under it. */
 	.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 	.kinds-toggles { display: flex; flex-wrap: wrap; gap: 8px 28px; }
-	.kinds-toggles .checkline { width: auto; flex: none; gap: 10px; }
 	.stack { width: 100%; align-items: flex-start !important; justify-content: flex-start !important; }
 	.stack :global(.wants), .stack :global(.wants *) { text-align: start; justify-content: flex-start; }
 	.stack :global(.wants), .stack :global(.add) { margin: 0; text-align: start; }
