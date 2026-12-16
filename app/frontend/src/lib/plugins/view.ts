@@ -149,7 +149,7 @@ export function reaches(p: Plugin): string[] {
 		if (!hosts.includes('*')) out.push(t('plugins.netLocked'));
 	}
 	if (p.reaches_app) out.push(known.has(p.id) ? t(`plugins.can.${p.id}.app`) : t('plugins.canApp'));
-	if (p.scope_groups) out.push(...p.scope_groups.map(groupLine));
+	if (p.scope_groups) out.push(...p.scope_groups.flatMap(installLines));
 	else for (const a of p.access?.actions ?? []) out.push(knownActions.has(a) ? t(`plugins.act.${a.replace('.', '_')}`) : t('plugins.canAction', { action: a }));
 	const events = p.access?.events ?? [];
 	if (events.length) out.push(t('plugins.canEvents', { events: events.map(eventLabel).join(', ') }));
@@ -169,7 +169,15 @@ export function groupLine(g: ScopeGroup): string {
 }
 
 // Scopes that do more than their group's line says get a line of their own.
-const ownScopeLine: Record<string, string> = { 'media-servers.provider': 'plugins.scope.mediaServersProvider' };
+const ownScopeLine: Record<string, string> = { 'media-servers.provider': 'plugins.scope.mediaServersProvider', 'requests.list-source': 'plugins.scope.requestsListSource' };
+
+// A list source picks titles and makes no requests itself, so its group's line must not speak for it.
+function installLines(g: ScopeGroup): string[] {
+	if (!g.scopes.includes('requests.list-source')) return [groupLine(g)];
+	const rest = g.scopes.filter((s) => s !== 'requests.list-source');
+	const own = scopeLine('requests.list-source', g.id);
+	return rest.length ? [groupLine({ ...g, change: rest.some((s) => !s.endsWith('.read')) }), own] : [own];
+}
 
 /** One granted scope in plain words: its own line, or its group's line for reading or changing. */
 export function scopeLine(scope: string, groupId: string): string {

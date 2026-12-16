@@ -741,6 +741,7 @@ error
 errorCode
 errorDescription
 errorMessage
+error_code
 error_kind
 error_string
 errors
@@ -883,6 +884,7 @@ freeleech
 freeleech_only
 french_versions
 fresh
+friendly_name
 from
 fromRev
 from_folder
@@ -937,6 +939,8 @@ grabs
 grabs_30d
 grabs_per_window
 grace_days
+grandparent_rating_key
+grandparent_title
 grant_types
 grants
 group
@@ -1247,6 +1251,7 @@ listed
 listen_count
 listeners
 listeners_change_today
+live
 live_key
 local
 local_network_allowed
@@ -1748,8 +1753,10 @@ plan_hash
 plans
 platforms
 play_count
+play_duration
 playabilityStatus
 playcount
+player
 playerStoryboardSpecRenderer
 plays
 plex
@@ -1872,6 +1879,7 @@ rated
 rating
 ratingKey
 rating_country
+rating_key
 ratings
 ratio
 ratio_limit
@@ -1896,6 +1904,7 @@ recommendations
 recording
 recording_id
 recordings
+recordsFiltered
 redirect_from_env
 redirect_uris
 redirect_url
@@ -1982,6 +1991,7 @@ resolution
 resolutions
 resource
 resources
+response
 restart_needed
 restarts
 restricted
@@ -2009,6 +2019,7 @@ rootFolderPath
 rotten_tomatoes
 routes
 routine_days
+row_id
 row_type
 rows
 rule
@@ -2488,6 +2499,7 @@ traits
 trakt
 trakt_rating
 trakt_votes
+transcode_decision
 translate_from
 translated
 translations
@@ -2526,6 +2538,7 @@ types
 u
 ui
 unavailable
+unchanged
 undo
 undo_files
 undo_job_id

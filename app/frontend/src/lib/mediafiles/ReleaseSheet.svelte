@@ -316,8 +316,8 @@
 			</div>
 		{:else}
 			{#if !loading && !running.length && allChosen(sorted)}
-				<div class="rs-run" aria-live="polite">
-					{t('mediafiles.releaseSheet.allChosen')}
+				<div class="rs-run rs-wrap" aria-live="polite" data-testid="release-all-chosen">
+					<span>{t('mediafiles.releaseSheet.allChosen')}</span>
 					{#if filter === 'good' && hidden}<button type="button" class="rs-link" onclick={() => (filter = 'all')}>{t('mediafiles.releaseSheet.showHidden', { n: hidden })}</button>{/if}
 				</div>
 			{/if}
@@ -397,6 +397,9 @@
 	.rs-spin { width: 14px; height: 14px; border-radius: calc(99px * var(--radius-scale, 1)); border: 2px solid color-mix(in srgb, var(--info) 30%, transparent); border-top-color: var(--info); animation: spin .8s linear infinite; }
 	@keyframes spin { to { transform: rotate(360deg); } }
 	.rs-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+	/* Text first, the link drops under it when the line is short (phone). */
+	.rs-wrap { flex-wrap: wrap; row-gap: 4px; }
+	.rs-wrap .rs-link { white-space: nowrap; }
 	.rs-row { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); }
 	.rs-row.best { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ok) 70%, transparent); }
 	.rs-row.off { color: var(--text-muted); }
