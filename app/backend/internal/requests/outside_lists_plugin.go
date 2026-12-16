@@ -11,6 +11,8 @@ import (
 	"regexp"
 	"strings"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -46,12 +48,13 @@ type PluginListEntry struct {
 }
 
 // ListSource asks the plugins that serve lists. Lists leaves out a plugin
-// that does not answer. Entries answers unchanged when the plugin says the
+// that does not answer. Entries gets since, the time of the last clean read
+// ("" when the whole list is needed). It answers unchanged when the plugin says the
 // list is the same as at its last read, and ErrPluginNotRunning when the
 // plugin can't be asked.
 type ListSource interface {
 	Lists(ctx context.Context) ([]PluginList, error)
-	Entries(ctx context.Context, plugin, ref, titleKind string) (entries []PluginListEntry, unchanged bool, err error)
+	Entries(ctx context.Context, plugin, ref, titleKind, since string) (entries []PluginListEntry, unchanged bool, err error)
 }
 
 // splitPluginRef cuts a stored plugin list ref into the plugin id and its
@@ -69,15 +72,24 @@ func splitPluginRef(ref string) (plugin, list string, ok bool) {
 }
 
 // fetchPlugin reads a plugin list through the plugin that serves it.
-func (s *OutsideLists) fetchPlugin(ctx context.Context, ref, titleKind string) ([]entry, bool, error) {
+func (s *OutsideLists) fetchPlugin(ctx context.Context, l domain.OutsideList) ([]entry, bool, error) {
 	if s.Plugins == nil {
 		return nil, false, ErrPluginListsOff
 	}
-	plugin, list, ok := splitPluginRef(ref)
+	plugin, list, ok := splitPluginRef(l.Ref)
 	if !ok {
-		return nil, false, ErrRef
+		return nil, false, ErrPluginRef
 	}
-	got, unchanged, err := s.Plugins.Entries(ctx, plugin, list, titleKind)
+	// "unchanged" may only stand in for a read that went through: otherwise a
+	// re-added list stays empty and a failed title is never tried again.
+	since := ""
+	if l.LastSyncedAt != nil && l.LastError == "" {
+		since = database.FormatTime(*l.LastSyncedAt)
+	}
+	got, unchanged, err := s.Plugins.Entries(ctx, plugin, list, l.TitleKind, since)
+	if err == nil && unchanged && since == "" {
+		err = errors.New("the plugin answered unchanged when the whole list was asked for")
+	}
 	if err != nil || unchanged {
 		return nil, unchanged, err
 	}

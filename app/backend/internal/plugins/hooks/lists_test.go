@@ -48,7 +48,7 @@ func TestPluginListsOps(t *testing.T) {
 	if ls[0] != (requests.PluginList{Plugin: "mdblist", PluginName: "MDBList", Ref: "ana/top", Name: "Ana's top list", TitleKind: "movie"}) {
 		t.Fatalf("first list %+v", ls[0])
 	}
-	es, unchanged, err := p.Entries(ctx, "mdblist", "ana/top", "movie")
+	es, unchanged, err := p.Entries(ctx, "mdblist", "ana/top", "movie", "")
 	// A bad id is dropped but the entry stays, so the read counts it as skipped.
 	if err != nil || unchanged || len(es) != 4 || es[0].TMDB != "603" || es[0].IMDB != "tt0133093" || es[1].TVDB != "81189" || es[2] != (requests.PluginListEntry{Name: "Odd"}) {
 		t.Fatalf("entries %+v %v %v", es, unchanged, err)
@@ -60,7 +60,7 @@ func TestPluginListsOps(t *testing.T) {
 
 func TestPluginListsUnchangedAndLimits(t *testing.T) {
 	p := newListPlugin(t, map[string]string{"entries": `{"entries":[{"tmdb":"603"}],"unchanged":true}`}, nil)
-	if es, unchanged, err := p.Entries(context.Background(), "mdblist", "ana/top", "movie"); err != nil || !unchanged || es != nil {
+	if es, unchanged, err := p.Entries(context.Background(), "mdblist", "ana/top", "movie", ""); err != nil || !unchanged || es != nil {
 		t.Fatalf("unchanged %+v %v %v", es, unchanged, err)
 	}
 
@@ -74,7 +74,7 @@ func TestPluginListsUnchangedAndLimits(t *testing.T) {
 	}
 	b.WriteString(`]}`)
 	p = newListPlugin(t, map[string]string{"entries": b.String()}, nil)
-	if _, _, err := p.Entries(context.Background(), "mdblist", "big", "movie"); err == nil || !strings.Contains(err.Error(), "too many") {
+	if _, _, err := p.Entries(context.Background(), "mdblist", "big", "movie", ""); err == nil || !strings.Contains(err.Error(), "too many") {
 		t.Fatalf("a list over the limit was taken: %v", err)
 	}
 }
@@ -83,7 +83,7 @@ func TestPluginListsUnchangedAndLimits(t *testing.T) {
 // it rather than failing the whole picker.
 func TestPluginListsStoppedPlugin(t *testing.T) {
 	p := newListPlugin(t, map[string]string{"lists": `[{"ref":"a","name":"A","title_kind":"movie"}]`}, nil)
-	if _, _, err := p.Entries(context.Background(), "quiet", "a", "movie"); !errors.Is(err, requests.ErrPluginNotRunning) {
+	if _, _, err := p.Entries(context.Background(), "quiet", "a", "movie", ""); !errors.Is(err, requests.ErrPluginNotRunning) {
 		t.Fatalf("stopped plugin: %v", err)
 	}
 	ls, err := p.Lists(context.Background())

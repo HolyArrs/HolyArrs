@@ -345,10 +345,10 @@ The plugin polls for work with its token and answers each job:
 | Op | Payload | Answer |
 | --- | --- | --- |
 | `lists` | none | `[{"ref": "ana/top", "name": "Ana's top", "title_kind": "movie"}]` |
-| `entries` | `{"ref": "ana/top", "title_kind": "movie"}` | `{"entries": [{"tmdb": "329865", "imdb": "tt2543164", "name": "Arrival"}], "unchanged": false}` |
+| `entries` | `{"ref": "ana/top", "title_kind": "movie", "since": "<time>"}` | `{"entries": [{"tmdb": "329865", "imdb": "tt2543164", "name": "Arrival"}], "unchanged": false}` |
 
 - **lists**: what the Outside list form offers. `title_kind` is `movie` or `show`; others and empty refs are skipped. Refs are up to 200 characters, names are cut to 80. At most 200 lists. HolyArrs waits 5 seconds and leaves out a plugin that doesn't answer.
-- **entries**: the list's movies or shows. Each entry has a `tmdb`, `imdb` or `tvdb` id; an id of another shape is dropped and an entry left with no id counts as skipped. At most 5000 entries; a longer answer is refused whole, so a read never adds half a list. Answer `{"unchanged": true}` when nothing changed since your last answer: the list keeps its last result. HolyArrs waits up to 30 seconds.
+- **entries**: the list's movies or shows. Each entry has a `tmdb`, `imdb` or `tvdb` id; an id of another shape is dropped and an entry left with no id counts as skipped. At most 5000 entries; a longer answer is refused whole, so a read never adds half a list. `since` is when the list's last read with no failure started; after the list is edited it is left out. When it is there and nothing changed since, answer `{"unchanged": true}`: the list keeps its last result. Without `since`, send the whole list. HolyArrs waits up to 30 seconds.
 
 A plugin that has not asked for work in 90 seconds counts as not running. Its lists then say **plugin not running** and keep what they added.
 

@@ -3,11 +3,14 @@ package requests
 import (
 	"context"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
@@ -19,12 +22,18 @@ type fakeListSource struct {
 	unchanged bool
 	err       error
 	asked     []string // plugin, ref and title kind of each read
+	since     string   // what the last read was told
+	during    func()   // runs while the plugin reads
 }
 
 func (f *fakeListSource) Lists(context.Context) ([]PluginList, error) { return f.lists, nil }
 
-func (f *fakeListSource) Entries(_ context.Context, plugin, ref, titleKind string) ([]PluginListEntry, bool, error) {
+func (f *fakeListSource) Entries(_ context.Context, plugin, ref, titleKind, since string) ([]PluginListEntry, bool, error) {
 	f.asked = append(f.asked, plugin+" "+ref+" "+titleKind)
+	f.since = since
+	if f.during != nil {
+		f.during()
+	}
 	return f.entries, f.unchanged, f.err
 }
 
@@ -39,7 +48,7 @@ func TestNormalPluginListRef(t *testing.T) {
 	}
 	for _, bad := range []string{"", "plugin://", "plugin://mdblist", "plugin://mdblist/", "plugin://MDB_list/x", "mdblist/ana/top",
 		"plugin://mdblist/a\nb", "plugin://mdblist/" + strings.Repeat("x", 201)} {
-		if _, err := NormalListRef(ListPlugin, bad); !errors.Is(err, ErrRef) {
+		if _, err := NormalListRef(ListPlugin, bad); !errors.Is(err, ErrPluginRef) {
 			t.Errorf("%q taken: %v", bad, err)
 		}
 	}
@@ -88,6 +97,23 @@ func TestPluginListSync(t *testing.T) {
 		t.Fatalf("unchanged read shows %q, was %q", after.LastResult, before.LastResult)
 	}
 
+	// The whole list is asked for after a failed read, and "unchanged" then
+	// is refused: a list added again would otherwise stay empty.
+	if src.since == "" {
+		t.Fatal("a repeat read was not told when the last one was")
+	}
+	if err := RemoveOutsideList(ctx, e.s, l.ID); err != nil {
+		t.Fatal(err)
+	}
+	if l, err = AddOutsideList(ctx, e.s, OutsideListInput{Name: "Ana again", Kind: ListPlugin, Ref: "plugin://mdblist/ana/top"}, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	for range 2 {
+		if _, err := e.svc.Sync(ctx, l.ID, domain.System); err == nil || src.since != "" {
+			t.Fatalf("unchanged taken for a whole read: %v since %q", err, src.since)
+		}
+	}
+
 	src.unchanged, src.err = false, ErrPluginNotRunning
 	if _, err := e.svc.Sync(ctx, l.ID, domain.System); !errors.Is(err, ErrPluginNotRunning) {
 		t.Fatalf("stopped plugin: %v", err)
@@ -131,5 +157,70 @@ func TestPluginListRoutes(t *testing.T) {
 	}
 	if code, body := call(h, "POST", "/api/v1/outside-lists", add); code != http.StatusCreated {
 		t.Fatalf("saved with the switch on: %d %s", code, body)
+	}
+}
+
+// A read is stamped with when it started, so a list that changed while its
+// titles were added is newer than the stamp; and any edit of a plugin list
+// makes its next read ask for the whole list again.
+func TestPluginListStampAndEdit(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+	src := &fakeListSource{entries: []PluginListEntry{{TMDB: "900002", Name: "Paper Harbour"}}}
+	e.svc.Plugins = src
+	clock := time.Date(2026, 12, 15, 12, 0, 0, 0, time.UTC)
+	e.svc.Now = func() time.Time { clock = clock.Add(time.Minute); return clock }
+	l, err := AddOutsideList(ctx, e.s, OutsideListInput{Name: "Ana top", Kind: ListPlugin, Ref: "plugin://mdblist/ana/top"}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	started := clock.Add(time.Minute) // the first now() of the sync
+	if _, err := e.svc.Sync(ctx, l.ID, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	got, _ := GetOutsideList(ctx, e.s.Read(), l.ID)
+	if got.LastSyncedAt == nil || !got.LastSyncedAt.Equal(started) {
+		t.Fatalf("stamped %v, the read started %v", got.LastSyncedAt, started)
+	}
+	if _, err := e.svc.Sync(ctx, l.ID, domain.System); err != nil || src.since != database.FormatTime(started) {
+		t.Fatalf("repeat read told %q, want %q (%v)", src.since, database.FormatTime(started), err)
+	}
+	in := OutsideListInput{Name: "Ana top", Kind: ListPlugin, Ref: "plugin://mdblist/ana/top", SyncEveryHours: 12}
+	if _, err := EditOutsideList(ctx, e.s, l.ID, in, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := e.svc.Sync(ctx, l.ID, domain.System); err != nil || src.since != "" {
+		t.Fatalf("read after an edit told %q (%v)", src.since, err)
+	}
+	if _, err := NormalListRef(ListPlugin, "nope"); err == nil || strings.Contains(err.Error(), "TMDB") {
+		t.Fatalf("a bad plugin ref says %v", err)
+	}
+}
+
+// A list pointed elsewhere while it was being read keeps the edit's cleared
+// stamp: the old read must not tell the next one "since".
+func TestPluginListEditDuringRead(t *testing.T) {
+	e := setup(t)
+	ctx := context.Background()
+	src := &fakeListSource{entries: []PluginListEntry{{TMDB: "900002", Name: "Paper Harbour"}}}
+	e.svc.Plugins = src
+	l, err := AddOutsideList(ctx, e.s, OutsideListInput{Name: "Ana top", Kind: ListPlugin, Ref: "plugin://mdblist/ana/top"}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	n := 0
+	src.during = func() {
+		n++
+		in := OutsideListInput{Name: "Ana top", Kind: ListPlugin, Ref: fmt.Sprintf("plugin://mdblist/ana/other%d", n), SyncEveryHours: 12}
+		if _, err := EditOutsideList(ctx, e.s, l.ID, in, domain.System); err != nil {
+			t.Error(err)
+		}
+	}
+	for _, unchanged := range []bool{false, true} {
+		src.unchanged = unchanged
+		_, _ = e.svc.Sync(ctx, l.ID, domain.System)
+		if got, _ := GetOutsideList(ctx, e.s.Read(), l.ID); got.LastSyncedAt != nil {
+			t.Fatalf("unchanged=%v: the old read stamped the edited list %v", unchanged, got.LastSyncedAt)
+		}
 	}
 }

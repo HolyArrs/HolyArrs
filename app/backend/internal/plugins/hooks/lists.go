@@ -8,6 +8,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
@@ -60,23 +61,34 @@ func (p *PluginLists) call(ctx context.Context, plugin, op string, in, out any, 
 func (p *PluginLists) Lists(ctx context.Context) ([]requests.PluginList, error) {
 	ids := p.Broker.Providers(Lists)
 	slices.Sort(ids)
+	// Plugins are asked side by side, so one slow plugin costs the picker 5 s, not 5 s each.
+	type offer struct {
+		Ref       string `json:"ref"`
+		Name      string `json:"name"`
+		TitleKind string `json:"title_kind"`
+	}
+	got := make([][]offer, len(ids))
+	var wg sync.WaitGroup
+	for i, id := range ids {
+		wg.Add(1)
+		go func() {
+			defer wg.Done()
+			var in []offer
+			if err := p.call(ctx, id, "lists", nil, &in, 5*time.Second); err == nil && len(in) <= maxPluginLists {
+				got[i] = in
+			}
+		}()
+	}
+	wg.Wait()
 	out := []requests.PluginList{}
-	for _, id := range ids {
-		var in []struct {
-			Ref       string `json:"ref"`
-			Name      string `json:"name"`
-			TitleKind string `json:"title_kind"`
-		}
-		if err := p.call(ctx, id, "lists", nil, &in, 5*time.Second); err != nil || len(in) > maxPluginLists {
-			continue
-		}
+	for i, id := range ids {
 		name := id
 		if p.Name != nil {
 			if n := strings.TrimSpace(p.Name(id)); n != "" {
 				name = n
 			}
 		}
-		for _, l := range in {
+		for _, l := range got[i] {
 			ref := strings.TrimSpace(l.Ref)
 			if ref == "" || len(ref) > 200 || strings.ContainsAny(ref, "\x00\r\n") || (l.TitleKind != "movie" && l.TitleKind != "show") {
 				continue
@@ -93,7 +105,7 @@ func (p *PluginLists) Lists(ctx context.Context) ([]requests.PluginList, error) 
 
 // Entries reads one list. Entries with no id HolyArrs can look up keep only
 // their name, so the sync counts them as skipped rather than guessing.
-func (p *PluginLists) Entries(ctx context.Context, plugin, ref, titleKind string) ([]requests.PluginListEntry, bool, error) {
+func (p *PluginLists) Entries(ctx context.Context, plugin, ref, titleKind, since string) ([]requests.PluginListEntry, bool, error) {
 	w := p.Wait
 	if w <= 0 {
 		w = 30 * time.Second
@@ -107,7 +119,11 @@ func (p *PluginLists) Entries(ctx context.Context, plugin, ref, titleKind string
 		} `json:"entries"`
 		Unchanged bool `json:"unchanged"`
 	}
-	if err := p.call(ctx, plugin, "entries", map[string]string{"ref": ref, "title_kind": titleKind}, &in, w); err != nil {
+	ask := map[string]string{"ref": ref, "title_kind": titleKind}
+	if since != "" {
+		ask["since"] = since
+	}
+	if err := p.call(ctx, plugin, "entries", ask, &in, w); err != nil {
 		return nil, false, err
 	}
 	if in.Unchanged {

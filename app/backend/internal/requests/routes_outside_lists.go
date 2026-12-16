@@ -108,7 +108,7 @@ func (h *OutsideListHandlers) listError(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, ErrNameTaken), errors.Is(err, library.ErrNoShowFolder):
 		webserver.Fail(w, http.StatusConflict, err.Error())
-	case errors.Is(err, ErrName), errors.Is(err, ErrKind), errors.Is(err, ErrRef), errors.Is(err, ErrEvery),
+	case errors.Is(err, ErrName), errors.Is(err, ErrKind), errors.Is(err, ErrRef), errors.Is(err, ErrPluginRef), errors.Is(err, ErrEvery),
 		errors.Is(err, ErrTitleKind), errors.Is(err, ErrSeasons), errors.Is(err, ErrRulesKind), errors.Is(err, ErrFourKChoice):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	default:

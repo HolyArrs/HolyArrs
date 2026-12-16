@@ -124,7 +124,7 @@
 			traktMasked = (await api.get<{ key: string }>('/settings/trakt-key').catch(() => ({ key: '' }))).key;
 			mdblistMasked = (await api.get<{ key: string }>('/settings/mdblist-key').catch(() => ({ key: '' }))).key;
 			trakt = await api.get<TraktStatus>('/settings/trakt-signin').catch(() => null);
-			await loadPluginLists();
+			void loadPluginLists(); // a slow plugin must not hold the page
 			hasData = true;
 			error = '';
 		} catch (e) {
