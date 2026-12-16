@@ -130,7 +130,18 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 			if !ok && !asked {
 				asked, restarted = true, m.restartedAt(ctx, e, dr.ID)
 			}
-			if fromStore && !ok && !readAt.After(d.UpdatedAt) || !ok && empty && !forgotSince(d, restarted) {
+			unread := fromStore && !ok && !readAt.After(d.UpdatedAt)
+			held := !ok && empty && !forgotSince(d, restarted)
+			if !ok && !unread {
+				m.noteAbsent(d.ID)
+			}
+			if held {
+				// Removing the only torrent empties the list too: one that finished and
+				// left its files is not held.
+				_, done := m.completeOnDisk(d, dr)
+				held = !done
+			}
+			if unread || held {
 				// Missing from a snapshot no newer than the row means unknown, so a grab the
 				// client has not listed yet is never marked vanished.
 				active++

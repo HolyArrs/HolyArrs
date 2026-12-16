@@ -141,9 +141,10 @@ type Manager struct {
 // time of the last one counted (a reused snapshot counts once), and when the
 // first was counted.
 type missCount struct {
-	n     int
-	at    time.Time
-	first time.Time
+	n      int
+	at     time.Time
+	first  time.Time
+	absent time.Time // first not listed, held or not
 }
 
 // speedCap is what a person capped a Downloader's speeds to, in bytes per second.
@@ -362,6 +363,9 @@ func (m *Manager) missedLongEnough(id int64, readAt time.Time) bool {
 		m.missed = map[int64]missCount{}
 	}
 	c := m.missed[id]
+	if c.absent.IsZero() {
+		c.absent = now
+	}
 	if readAt.IsZero() || !readAt.Equal(c.at) {
 		c.n++
 		c.at = readAt
@@ -373,12 +377,28 @@ func (m *Manager) missedLongEnough(id int64, readAt time.Time) bool {
 	return c.n >= vanishAfterMisses && now.Sub(c.first) >= vanishMissingFor
 }
 
-// missedSince is when a download was first missed from its Downloader's list
-// in the current run of misses, zero if it is not missing.
+// noteAbsent keeps when a download was first not listed, also while its
+// Downloader's empty list is held and no miss counts yet.
+func (m *Manager) noteAbsent(id int64) {
+	now := m.now()
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.missed == nil {
+		m.missed = map[int64]missCount{}
+	}
+	c := m.missed[id]
+	if c.absent.IsZero() {
+		c.absent = now
+		m.missed[id] = c
+	}
+}
+
+// missedSince is when a download was first not on its Downloader's list in the
+// current absence, zero if it is listed.
 func (m *Manager) missedSince(id int64) time.Time {
 	m.mu.Lock()
 	defer m.mu.Unlock()
-	return m.missed[id].first
+	return m.missed[id].absent
 }
 
 // noteMoveTo keeps where a listed download's files will be moved once done,
