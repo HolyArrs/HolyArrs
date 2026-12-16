@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"bytes"
+	"errors"
 	"testing"
 )
 
@@ -29,8 +30,8 @@ func TestInspectReaderAtReadsManyTracks(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(got.Tracks) != 158 || got.AudioTracks != 17 || len(got.SubtitleTracks) != 140 || got.VideoCodec != "hevc" {
-		t.Fatalf("tracks %d, audio %d, subtitles %d, video %q", len(got.Tracks), got.AudioTracks, len(got.SubtitleTracks), got.VideoCodec)
+	if len(got.Tracks) != 158 || got.AudioTracks != 17 || len(got.SubtitleTracks) != 140 || got.VideoCodec != "hevc" || got.Status != "complete" {
+		t.Fatalf("tracks %d, audio %d, subtitles %d, video %q, status %q", len(got.Tracks), got.AudioTracks, len(got.SubtitleTracks), got.VideoCodec, got.Status)
 	}
 }
 
@@ -50,5 +51,17 @@ func TestInspectReaderAtKeepsFirstTracksPastTheCap(t *testing.T) {
 		if err != nil || len(got.Tracks) != maxTracks || got.VideoCodec != "hevc" || got.Status != "partial" {
 			t.Fatalf("%s: %d tracks, video %q, status %q, error %v", name, len(got.Tracks), got.VideoCodec, got.Status, err)
 		}
+	}
+}
+
+// Skipping tracks still counts elements: a flood of empty entries is refused.
+func TestInspectReaderAtRefusesMatroskaElementFlood(t *testing.T) {
+	entries := make([][]byte, maxHeaderElements+1)
+	for i := range entries {
+		entries[i] = []byte{0xae, 0x80}
+	}
+	data := matroskaFixture("matroska", entries...)
+	if _, err := InspectReaderAt(bytes.NewReader(data), int64(len(data))); !errors.Is(err, ErrLimit) {
+		t.Fatalf("error = %v, want ErrLimit", err)
 	}
 }
