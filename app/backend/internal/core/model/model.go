@@ -162,8 +162,9 @@ type PathMap struct {
 
 // SeedGoal says when seeding is done.
 type SeedGoal struct {
-	Ratio   *float64 `json:"ratio,omitempty"`
-	Minutes *int     `json:"minutes,omitempty"`
+	Ratio       *float64 `json:"ratio,omitempty"`
+	Minutes     *int     `json:"minutes,omitempty"`
+	IdleMinutes *int     `json:"idle_minutes,omitempty"`
 	// DeleteFiles: removing a torrent after seeding also deletes its download
 	// files, only when that is safe.
 	DeleteFiles bool `json:"delete_files,omitempty"`

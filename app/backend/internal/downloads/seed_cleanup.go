@@ -8,6 +8,7 @@ import (
 	"path"
 	"path/filepath"
 	"strings"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -17,14 +18,15 @@ import (
 // Remove after seeding: a torrent HolyArrs grabbed and imported leaves its
 // Downloader once seeding is done, when the Downloader is set to do that (off
 // by default). Seeding is done when the client stopped the torrent itself, or
-// when the Downloader's ratio or time goal is met (qBittorrent and rTorrent).
-// The download files go too only when asked and only when that is safe.
+// when the Downloader's ratio, time, or idle goal is met (qBittorrent and
+// rTorrent; idle limit on qBittorrent). The download files go too only when
+// asked and only when that is safe.
 
 var (
 	// ErrSeedTorrent means removing after seeding was asked of a Usenet Downloader.
 	ErrSeedTorrent = errors.New("removing after seeding is for torrent Downloaders")
 	// ErrSeedGoal means the seeding goal is out of range or the Downloader cannot report it.
-	ErrSeedGoal = errors.New("a seeding goal works with qBittorrent and rTorrent: a ratio above 0 and up to 1000, or 1 minute to 1 year")
+	ErrSeedGoal = errors.New("a seeding goal works with qBittorrent and rTorrent (idle limit with qBittorrent): a ratio above 0 and up to 1000, or 1 minute to 1 year")
 )
 
 // SeedingChoice is what a Downloader does with a torrent once it is imported
@@ -33,6 +35,7 @@ type SeedingChoice struct {
 	Remove      bool     `json:"remove"`
 	Ratio       *float64 `json:"ratio"`
 	Minutes     *int     `json:"minutes"`
+	IdleMinutes *int     `json:"idle_minutes"`
 	DeleteFiles bool     `json:"delete_files"`
 }
 
@@ -41,10 +44,13 @@ var seedGoalAdapters = map[string]bool{"qbittorrent": true, "rtorrent": true}
 
 // applySeeding checks c and stores it on d.
 func applySeeding(c SeedingChoice, d *domain.Downloader) error {
-	if c.Ratio != nil && (*c.Ratio <= 0 || *c.Ratio > 1000) || c.Minutes != nil && (*c.Minutes < 1 || *c.Minutes > 525600) {
+	if c.Ratio != nil && (*c.Ratio <= 0 || *c.Ratio > 1000) || c.Minutes != nil && (*c.Minutes < 1 || *c.Minutes > 525600) || c.IdleMinutes != nil && (*c.IdleMinutes < 1 || *c.IdleMinutes > 525600) {
 		return ErrSeedGoal
 	}
 	if (c.Ratio != nil || c.Minutes != nil) && !seedGoalAdapters[d.Adapter] {
+		return ErrSeedGoal
+	}
+	if c.IdleMinutes != nil && d.Adapter != "qbittorrent" {
 		return ErrSeedGoal
 	}
 	if c.Remove && d.Protocol != "torrent" {
@@ -54,13 +60,13 @@ func applySeeding(c SeedingChoice, d *domain.Downloader) error {
 	if c.Remove {
 		d.AfterImport = "remove"
 	}
-	d.SeedGoal = domain.SeedGoal{Ratio: c.Ratio, Minutes: c.Minutes, DeleteFiles: c.DeleteFiles}
+	d.SeedGoal = domain.SeedGoal{Ratio: c.Ratio, Minutes: c.Minutes, IdleMinutes: c.IdleMinutes, DeleteFiles: c.DeleteFiles}
 	return nil
 }
 
 // seedingView is d's choice as the API shows it.
 func seedingView(d domain.Downloader) SeedingChoice {
-	return SeedingChoice{Remove: d.AfterImport == "remove", Ratio: d.SeedGoal.Ratio, Minutes: d.SeedGoal.Minutes, DeleteFiles: d.SeedGoal.DeleteFiles}
+	return SeedingChoice{Remove: d.AfterImport == "remove", Ratio: d.SeedGoal.Ratio, Minutes: d.SeedGoal.Minutes, IdleMinutes: d.SeedGoal.IdleMinutes, DeleteFiles: d.SeedGoal.DeleteFiles}
 }
 
 // tidy runs the slow checks beside the Downloader health check: remove after
@@ -132,7 +138,7 @@ func (m *Manager) cleanSeeded(ctx context.Context) {
 					continue
 				}
 			}
-			if why := seedingDoneGoal(dr, g, j); why != "" {
+			if why := seedingDoneGoalAt(dr, g, j, m.now()); why != "" {
 				m.removeSeeded(ctx, dr, e, d, j, why, refused[d.ID])
 			}
 		}
@@ -198,12 +204,20 @@ func seedingDone(dr domain.Downloader, j Job) string {
 
 // hasSeedGoal says g is a goal dr can check.
 func hasSeedGoal(dr domain.Downloader, g domain.SeedGoal) bool {
+	if dr.Adapter == "qbittorrent" && g.IdleMinutes != nil && *g.IdleMinutes > 0 {
+		return true
+	}
 	return seedGoalAdapters[dr.Adapter] && ((g.Ratio != nil && *g.Ratio > 0) || (g.Minutes != nil && *g.Minutes > 0))
 }
 
 // seedingDoneGoal is seedingDone with goal g: the Source's when it has one,
 // else the Downloader's.
 func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, j Job) string {
+	return seedingDoneGoalAt(dr, g, j, time.Now())
+}
+
+// seedingDoneGoalAt checks g at now.
+func seedingDoneGoalAt(dr domain.Downloader, g domain.SeedGoal, j Job, now time.Time) string {
 	if j.State != StateFinished || j.Progress < 1 || clientError(j.Detail) {
 		return ""
 	}
@@ -221,6 +235,9 @@ func seedingDoneGoal(dr domain.Downloader, g domain.SeedGoal, j Job) string {
 	}
 	if g.Minutes != nil && *g.Minutes > 0 && j.SeedingTime > 0 && j.SeedingTime >= int64(*g.Minutes)*60 {
 		return fmt.Sprintf("it seeded for the %d minute goal", *g.Minutes)
+	}
+	if dr.Adapter == "qbittorrent" && g.IdleMinutes != nil && *g.IdleMinutes > 0 && j.LastActivity > 0 && now.Unix()-j.LastActivity >= int64(*g.IdleMinutes)*60 {
+		return fmt.Sprintf("it was idle for the %d minute goal", *g.IdleMinutes)
 	}
 	return ""
 }

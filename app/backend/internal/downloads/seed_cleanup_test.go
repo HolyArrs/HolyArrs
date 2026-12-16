@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"strings"
 	"testing"
+	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
@@ -269,16 +270,23 @@ func TestErroredTorrentNeverSeeded(t *testing.T) {
 func TestSeedingChoiceChecks(t *testing.T) {
 	r := 0.05
 	mins := 60
+	idle := 120
+	zeroIdle := 0
+	tooLongIdle := 525601
 	bad := -1.0
 	cases := []struct {
 		adapter string
 		in      SeedingChoice
 		err     error
 	}{
-		{"qbittorrent", SeedingChoice{Remove: true, Ratio: &r, Minutes: &mins, DeleteFiles: true}, nil},
+		{"qbittorrent", SeedingChoice{Remove: true, Ratio: &r, Minutes: &mins, IdleMinutes: &idle, DeleteFiles: true}, nil},
+		{"qbittorrent", SeedingChoice{Remove: true, IdleMinutes: &zeroIdle}, ErrSeedGoal},
+		{"qbittorrent", SeedingChoice{Remove: true, IdleMinutes: &tooLongIdle}, ErrSeedGoal},
 		{"rtorrent", SeedingChoice{Remove: true, Ratio: &r}, nil},
+		{"rtorrent", SeedingChoice{Remove: true, IdleMinutes: &idle}, ErrSeedGoal},
 		{"transmission", SeedingChoice{Remove: true}, nil},
 		{"transmission", SeedingChoice{Remove: true, Ratio: &r}, ErrSeedGoal},
+		{"transmission", SeedingChoice{Remove: true, IdleMinutes: &idle}, ErrSeedGoal},
 		{"sabnzbd", SeedingChoice{Remove: true}, ErrSeedTorrent},
 		{"qbittorrent", SeedingChoice{Remove: true, Ratio: &bad}, ErrSeedGoal},
 	}
@@ -292,10 +300,13 @@ func TestSeedingChoiceChecks(t *testing.T) {
 	}
 	var d domain.Downloader
 	d.Adapter, d.Protocol = "qbittorrent", "torrent"
-	if err := applySeeding(SeedingChoice{Remove: true, Ratio: &r, DeleteFiles: true}, &d); err != nil || d.AfterImport != "remove" || !d.SeedGoal.DeleteFiles || *d.SeedGoal.Ratio != r {
+	if err := applySeeding(SeedingChoice{Remove: true, Ratio: &r, IdleMinutes: &idle, DeleteFiles: true}, &d); err != nil || d.AfterImport != "remove" || !d.SeedGoal.DeleteFiles || *d.SeedGoal.Ratio != r || d.SeedGoal.IdleMinutes == nil || *d.SeedGoal.IdleMinutes != idle {
 		t.Fatalf("%v %+v", err, d)
 	}
-	if err := applySeeding(SeedingChoice{}, &d); err != nil || d.AfterImport != "leave" || d.SeedGoal.DeleteFiles || d.SeedGoal.Ratio != nil {
+	if view := seedingView(d); view.IdleMinutes == nil || *view.IdleMinutes != idle {
+		t.Fatalf("seedingView: %+v", view)
+	}
+	if err := applySeeding(SeedingChoice{}, &d); err != nil || d.AfterImport != "leave" || d.SeedGoal.DeleteFiles || d.SeedGoal.Ratio != nil || d.SeedGoal.IdleMinutes != nil {
 		t.Fatalf("off: %v %+v", err, d)
 	}
 }
@@ -337,5 +348,37 @@ func TestSeedCleanupWaitsForGoalWhenPaused(t *testing.T) {
 	m.cleanSeeded(context.Background())
 	if len(eng.removed) != 1 {
 		t.Fatalf("goal met but removed %v", eng.removed)
+	}
+}
+
+func TestSeedingDoneGoalAtIdle(t *testing.T) {
+	now := time.Unix(1_700_000_000, 0)
+	idle := 60
+	qbit := domain.Downloader{Name: "Q", Adapter: "qbittorrent"}
+	rtor := domain.Downloader{Name: "R", Adapter: "rtorrent"}
+	g := domain.SeedGoal{IdleMinutes: &idle}
+	if !hasSeedGoal(qbit, g) {
+		t.Fatal("hasSeedGoal must be true for qbittorrent with idle_minutes")
+	}
+	if hasSeedGoal(rtor, g) {
+		t.Fatal("hasSeedGoal must be false for non-qbittorrent with idle_minutes only")
+	}
+	cases := []struct {
+		name string
+		dr   domain.Downloader
+		j    Job
+		want string
+	}{
+		{"idle met while seeding", qbit, Job{State: StateFinished, Progress: 1, Detail: "uploading", LastActivity: now.Unix() - 3600}, "it was idle for the 60 minute goal"},
+		{"idle met while paused", qbit, Job{State: StateFinished, Progress: 1, Detail: "pausedUP", LastActivity: now.Unix() - 3601}, "it was idle for the 60 minute goal"},
+		{"one second short", qbit, Job{State: StateFinished, Progress: 1, Detail: "uploading", LastActivity: now.Unix() - 3599}, ""},
+		{"unknown last activity", qbit, Job{State: StateFinished, Progress: 1, Detail: "pausedUP", LastActivity: 0}, ""},
+		{"paused before idle goal", qbit, Job{State: StateFinished, Progress: 1, Detail: "stoppedUP", LastActivity: now.Unix() - 600}, ""},
+		{"ignored on non-qbittorrent when uploading", rtor, Job{State: StateFinished, Progress: 1, Detail: "seeding", LastActivity: now.Unix() - 3600}, ""},
+	}
+	for _, c := range cases {
+		if got := seedingDoneGoalAt(c.dr, g, c.j, now); got != c.want {
+			t.Errorf("%s: got %q, want %q", c.name, got, c.want)
+		}
 	}
 }

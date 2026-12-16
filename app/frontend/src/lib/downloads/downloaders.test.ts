@@ -289,11 +289,12 @@ describe('removing a finished download', () => {
 
 describe('after seeding', () => {
 	it('starts off and sends no goals', () => {
-		expect(formBody(emptyForm('qbittorrent')).after_seeding).toEqual({ remove: false, ratio: null, minutes: null, delete_files: false });
+		expect(formBody(emptyForm('qbittorrent')).after_seeding).toEqual({ remove: false, ratio: null, minutes: null, idle_minutes: null, delete_files: false });
 	});
 	it('turns hours into minutes and keeps goals for qBittorrent and rTorrent only', () => {
-		const f = { ...emptyForm('rtorrent'), seed_remove: true, seed_ratio: 2 as const, seed_hours: 1.5, seed_delete_files: true };
+		const f = { ...emptyForm('rtorrent'), seed_remove: true, seed_ratio: 2 as const, seed_hours: 1.5, seed_idle_hours: 3, seed_delete_files: true };
 		expect(seedingBody(f)).toEqual({ remove: true, ratio: 2, minutes: 90, delete_files: true });
+		expect(seedingBody({ ...f, kind: 'qbittorrent' })).toEqual({ remove: true, ratio: 2, minutes: 90, idle_minutes: 180, delete_files: true });
 		expect(seedingBody({ ...f, kind: 'transmission' })).toEqual({ remove: true, ratio: null, minutes: null, delete_files: true });
 	});
 	it('never deletes files when remove is off, and Usenet sends nothing', () => {

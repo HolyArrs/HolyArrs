@@ -76,6 +76,7 @@ export interface SeedingChoice {
 	remove: boolean;
 	ratio: number | null;
 	minutes: number | null;
+	idle_minutes?: number | null;
 	delete_files: boolean;
 }
 
@@ -149,6 +150,8 @@ export interface DownloaderForm {
 	seed_ratio: number | '' | null;
 	/** Seeding time goal in hours; empty means none. */
 	seed_hours: number | '' | null;
+	/** Idle seeding time goal in hours (qBittorrent only); empty means none. */
+	seed_idle_hours: number | '' | null;
 	seed_delete_files: boolean;
 	category_after_import: string;
 	after_import_mode: 'off' | 'single' | 'type';
@@ -273,6 +276,7 @@ export function emptyForm(kind: DownloaderView['kind'] = 'qbittorrent'): Downloa
 		seed_remove: false,
 		seed_ratio: '',
 		seed_hours: '',
+		seed_idle_hours: '',
 		seed_delete_files: false,
 		// qBittorrent keeps seeding and hides imported torrents in their own category by default.
 		category_after_import: kind === 'qbittorrent' ? 'holyarrs-imported' : '',
@@ -305,7 +309,8 @@ export function formFrom(d: DownloaderView): DownloaderForm {
 		tags: [...(d.tags ?? [])],
 		seed_remove: !!d.after_seeding?.remove,
 		seed_ratio: d.after_seeding?.ratio ?? '',
-		seed_hours: d.after_seeding?.minutes ? Math.round((d.after_seeding.minutes / 60) * 100) / 100 : '',
+		seed_hours: hoursOf(d.after_seeding?.minutes),
+		seed_idle_hours: d.kind === 'qbittorrent' ? hoursOf(d.after_seeding?.idle_minutes) : '',
 		seed_delete_files: !!d.after_seeding?.delete_files,
 		category_after_import: d.category_after_import ?? '',
 		after_import_mode: d.after_import_per_type ? 'type' : d.category_after_import ? 'single' : 'off',
@@ -363,6 +368,15 @@ function goal(v: number | '' | null): number | null {
 	return v === '' || v === null || !Number.isFinite(n) || n <= 0 ? null : n;
 }
 
+function hoursOf(minutes: number | null | undefined): number | '' {
+	return minutes ? Math.round((minutes / 60) * 100) / 100 : '';
+}
+
+function minutesOf(v: number | '' | null): number | null {
+	const hours = goal(v);
+	return hours === null ? null : Math.max(1, Math.round(hours * 60));
+}
+
 /** Which After seeding fields a Downloader gets: none for Usenet, goals only where ratio and time are reported. */
 /** What happens to a finished torrent: removed after seeding, kept seeding but moved out of HolyArrs' view, or kept and shown. */
 export type Completed = 'remove' | 'hide' | 'keep';
@@ -399,11 +413,11 @@ export function deadRuleOn(s: Pick<DownloaderSettings, 'dead_metadata_minutes' |
 /** The after_seeding body: goals only where the Downloader can report them. */
 export function seedingBody(f: DownloaderForm): SeedingChoice {
 	const goals = seedGoalKinds.includes(f.kind);
-	const hours = goals ? goal(f.seed_hours) : null;
 	return {
 		remove: f.seed_remove,
 		ratio: goals ? goal(f.seed_ratio) : null,
-		minutes: hours === null ? null : Math.max(1, Math.round(hours * 60)),
+		minutes: goals ? minutesOf(f.seed_hours) : null,
+		...(f.kind === 'qbittorrent' ? { idle_minutes: minutesOf(f.seed_idle_hours) } : {}),
 		delete_files: f.seed_remove && f.seed_delete_files
 	};
 }

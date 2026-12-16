@@ -149,6 +149,8 @@
 	"settings.downloaders.seedRatioHint": "Leave empty to let {app} decide. An unknown ratio never counts.",
 	"settings.downloaders.seedHours": "Seed time goal",
 	"settings.downloaders.seedHoursHint": "Whichever comes first.",
+	"settings.downloaders.seedIdleHours": "Idle time goal",
+	"settings.downloaders.seedIdleHoursHint": "Time with no transfer in qBittorrent. Whichever goal comes first.",
 	"settings.downloaders.seedDelete": "Also delete its files",
 	"settings.downloaders.seedDeleteHint": "Never when your library folder is inside the download, or another download uses the same files.",
 	"settings.downloaders.deadRule": "Give up on dead torrents sooner",
