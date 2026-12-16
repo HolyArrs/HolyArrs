@@ -82,6 +82,18 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"not_sent": rr.msg})
 		return nil
 	}
+	if na, ok := onlyNotNZB(err); ok {
+		// The Source answered with something other than an NZB. Reading the link
+		// again at once gets the same answer and counts against the account (#2312),
+		// so this grab ends after one read. The first such answer may be a one-off
+		// (a limit page), so the Release is only passed over; a second one for the
+		// same Release on a later grab turns it down and the Slot is searched again.
+		// A Newznab error speaks for the Source and never turns the Release down.
+		turnDown := !na.source && m.notNZBBefore(ctx, int64(relID))
+		m.giveUp(ctx, r.Job.Subject.ID, int64(relID), err.Error(), turnDown, domain.Actor{Kind: "job", ID: r.Job.ID}, map[string]any{notNZBMark: true})
+		r.SetResult(map[string]any{"not_sent": err.Error()})
+		return nil
+	}
 	var fe interface{ Final() bool }
 	if errors.As(err, &fe) && fe.Final() {
 		// The Release can never be sent, so it is turned down and the Slot is searched
@@ -299,6 +311,10 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				if unreachable(err) {
 					failed = append(failed, d.ID)
 				}
+				if errors.As(err, new(notAnNZB)) {
+					// The next Downloader would read the same link and get the same answer.
+					break
+				}
 				continue
 			}
 			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
@@ -470,8 +486,8 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 // meanwhile is left as it is. Without turnDown the Release is passed over once
 // no Slot is chosen for it and no Download came of it, so it no longer reads as
 // sent and a search can pick it again.
-func (m *Manager) giveUp(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor) {
-	m.giveUpOne(ctx, slotID, releaseID, reason, turnDown, by)
+func (m *Manager) giveUp(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor, extra ...map[string]any) {
+	m.giveUpOne(ctx, slotID, releaseID, reason, turnDown, by, extra...)
 	// A season pack is one grab for many Slots: the others chosen for the same
 	// Release would wait forever for a send that will not come.
 	rows, err := m.Store.Read().QueryContext(ctx, `SELECT id FROM slots WHERE state = 'chosen' AND chosen_release_id = ? AND id <> ?
@@ -495,7 +511,7 @@ func (m *Manager) giveUp(ctx context.Context, slotID, releaseID int64, reason st
 	}
 }
 
-func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor) {
+func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor, extra ...map[string]any) {
 	freed := false
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
 		res, err := tx.ExecContext(ctx, "UPDATE slots SET chosen_release_id = NULL WHERE id = ? AND state = 'chosen' AND chosen_release_id = ?", slotID, releaseID)
@@ -530,7 +546,7 @@ func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason
 		return
 	}
 	m.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotWanted, "reason": reason, "not_sent": true})
-	m.notSentEvent(ctx, slotID, releaseID, reason, by)
+	m.notSentEvent(ctx, slotID, releaseID, reason, by, extra...)
 	if turnDown && m.OnFailed != nil {
 		m.OnFailed(ctx, slotID)
 	}
