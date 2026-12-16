@@ -58,9 +58,9 @@ func countKeys(ctx context.Context, q conn, userID int64) (int, error) {
 }
 
 // atKeyCap is errTooManyKeys when the person may make no more keys.
-func atKeyCap(ctx context.Context, q conn, userID int64) error {
+func (a *Auth) atKeyCap(ctx context.Context, q conn, userID int64) error {
 	n, err := countKeys(ctx, q, userID)
-	if err == nil && n >= maxKeysEach {
+	if err == nil && n >= a.keyLimit {
 		return errTooManyKeys
 	}
 	return err

@@ -77,6 +77,7 @@ For installs made by a tool, with nobody to open the wizard. HolyArrs reads thes
 | `HOLYARRS_API_KEY_FILE` | File holding an API key for the owner, made like HolyArrs makes one: `hak_` and 43 random characters. HolyArrs keeps one key from it and replaces that key when the file changes. A key that was deleted, or removed by a password change, stops the start until the file holds a new one. Needs an owner. | none | `/run/secrets/holyarrs_api_key` |
 | `HOLYARRS_CONFIG_FILE` | A YAML file with your Library folders, download apps, Indexers, Alerts and settings, applied at every start. Needs an owner. See [Set up from a config file](../run/config-file.md). | none | `/config-file/holyarrs.yaml` |
 | `HOLYARRS_API_KEY_SCOPES` | Scopes of that key, comma separated, as for a key made in **My account > API keys**. | `all` | `read,write` |
+| `HOLYARRS_API_KEY_LIMIT` | Maximum API keys each person can make, including AI keys. Use a positive whole number. An invalid value logs a warning and uses 50. Lowering the limit keeps existing keys. | `50` | `100` |
 
 ## Recovery and troubleshooting
 

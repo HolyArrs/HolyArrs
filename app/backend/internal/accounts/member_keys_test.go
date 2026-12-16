@@ -11,58 +11,59 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
+type testAPIKey struct {
+	ID  int64  `json:"id"`
+	Key string `json:"key"`
+}
+
+func newTestAPIKey(t *testing.T, f *fixture, p person, label string, scopes ...string) testAPIKey {
+	t.Helper()
+	body, err := json.Marshal(map[string]any{"label": label, "scopes": scopes})
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp, out := p.do(t, f, "POST", "/api/v1/auth/keys", string(body))
+	if resp.StatusCode != 201 {
+		t.Fatalf("%s: %d %s", label, resp.StatusCode, out)
+	}
+	var m testAPIKey
+	jsonOf(t, out, &m)
+	return m
+}
+
+func listTestKeys(t *testing.T, f *fixture, p person, path string) []KeyView {
+	t.Helper()
+	resp, out := p.do(t, f, "GET", path, "")
+	if resp.StatusCode != 200 {
+		t.Fatalf("%s: %d %s", path, resp.StatusCode, out)
+	}
+	var v struct {
+		Keys []KeyView `json:"keys"`
+	}
+	jsonOf(t, out, &v)
+	return v.Keys
+}
+
 // route: GET /api/v1/auth/keys
 // route: POST /api/v1/auth/keys
 // route: DELETE /api/v1/auth/keys/{id}
-// Every person keeps their own API keys: they list and revoke only theirs,
-// the owner's full list names each key's person, ?mine=1 gives only the
-// caller's own, a key makes no key for an everyday person, and each person
-// holds at most maxKeysEach keys. App sign-ins and the calendar link are not
-// API keys here: neither is listed with them nor counted toward the cap, but
-// calendar keys made by hand are.
 func TestEachPersonOwnKeys(t *testing.T) {
 	f := gated(t, Options{})
 	own := ownerOf(t, f)
 	ana := join(t, f, invite(t, f, own, `{}`), "ana")
 	bo := join(t, f, invite(t, f, own, `{}`), "bo")
-	type made struct {
-		ID  int64  `json:"id"`
-		Key string `json:"key"`
-	}
-	mk := func(p person, label string) made {
-		t.Helper()
-		resp, out := p.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"`+label+`","scopes":["read","write"]}`)
-		if resp.StatusCode != 201 {
-			t.Fatalf("%s: %d %s", label, resp.StatusCode, out)
-		}
-		var m made
-		jsonOf(t, out, &m)
-		return m
-	}
-	list := func(p person, path string) []KeyView {
-		t.Helper()
-		resp, out := p.do(t, f, "GET", path, "")
-		if resp.StatusCode != 200 {
-			t.Fatalf("%s: %d %s", path, resp.StatusCode, out)
-		}
-		var v struct {
-			Keys []KeyView `json:"keys"`
-		}
-		jsonOf(t, out, &v)
-		return v.Keys
-	}
 	// The owner's list shows each person's shown name, as the rest of the app does.
 	if resp, out := bo.do(t, f, "PUT", "/api/v1/my/profile", `{"display_name":"Bo B."}`); resp.StatusCode != 200 {
 		t.Fatalf("bo's name: %d %s", resp.StatusCode, out)
 	}
-	anaKey := mk(ana, "ana phone")
-	mk(bo, "bo phone")
-	mk(own, "owner script")
+	anaKey := newTestAPIKey(t, f, ana, "ana phone", "read", "write")
+	newTestAPIKey(t, f, bo, "bo phone", "read", "write")
+	newTestAPIKey(t, f, own, "owner script", "read", "write")
 
-	if ks := list(ana, "/api/v1/auth/keys"); len(ks) != 1 || ks[0].Label != "ana phone" || ks[0].Owner != "" {
+	if ks := listTestKeys(t, f, ana, "/api/v1/auth/keys"); len(ks) != 1 || ks[0].Label != "ana phone" || ks[0].Owner != "" {
 		t.Errorf("ana sees %+v, want only her own key", ks)
 	}
-	all := list(own, "/api/v1/auth/keys")
+	all := listTestKeys(t, f, own, "/api/v1/auth/keys")
 	names := map[string]string{}
 	for _, k := range all {
 		names[k.Label] = k.Owner
@@ -70,46 +71,67 @@ func TestEachPersonOwnKeys(t *testing.T) {
 	if len(all) != 3 || names["ana phone"] != "ana" || names["bo phone"] != "Bo B." || names["owner script"] != "" {
 		t.Errorf("owner's list %+v, want every key with the other people named", names)
 	}
-	if ks := list(own, "/api/v1/auth/keys?mine=1"); len(ks) != 1 || ks[0].Label != "owner script" {
+	if ks := listTestKeys(t, f, own, "/api/v1/auth/keys?mine=1"); len(ks) != 1 || ks[0].Label != "owner script" {
 		t.Errorf("owner's own keys %+v", ks)
 	}
 	if resp, _ := bo.do(t, f, "DELETE", fmt.Sprintf("/api/v1/auth/keys/%d", anaKey.ID), ""); resp.StatusCode != 404 {
 		t.Errorf("bo revokes ana's key: %d, want 404", resp.StatusCode)
 	}
+}
 
+func TestMemberKeyManagement(t *testing.T) {
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	ana := join(t, f, invite(t, f, own, `{}`), "ana")
+	// Reach the handlers with admin scope so the route gate cannot mask a missing role check.
+	anaKey := newTestAPIKey(t, f, ana, "ana all", "all")
 	// A key makes and revokes no key for an everyday person.
-	if resp, out := call(t, &http.Client{}, "POST", f.srv.URL+"/api/v1/auth/keys", `{"label":"more"}`, map[string]string{APIKeyHeader: anaKey.Key}); resp.StatusCode != 403 {
+	if resp, out := call(t, &http.Client{}, "POST", f.srv.URL+"/api/v1/auth/keys", `{"label":"more"}`, map[string]string{APIKeyHeader: anaKey.Key}); resp.StatusCode != 403 || !strings.Contains(out, "a key cannot make one") {
 		t.Errorf("ana's key makes a key: %d %s", resp.StatusCode, out)
 	}
-	anaOther := mk(ana, "ana laptop")
-	if resp, out := call(t, &http.Client{}, "DELETE", fmt.Sprintf("%s/api/v1/auth/keys/%d", f.srv.URL, anaOther.ID), "", map[string]string{APIKeyHeader: anaKey.Key}); resp.StatusCode != 403 {
+	anaOther := newTestAPIKey(t, f, ana, "ana laptop", "read", "write")
+	if resp, out := call(t, &http.Client{}, "DELETE", fmt.Sprintf("%s/api/v1/auth/keys/%d", f.srv.URL, anaOther.ID), "", map[string]string{APIKeyHeader: anaKey.Key}); resp.StatusCode != 403 || !strings.Contains(out, "a key cannot revoke one") {
 		t.Errorf("ana's key revokes her other key: %d %s", resp.StatusCode, out)
 	}
 
-	// An owner's or admin's key still may, for their scripts.
-	_, out := own.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"owner all","scopes":["all"]}`)
-	var ownAll made
-	jsonOf(t, out, &ownAll)
+	appID, _ := newAppToken(t, f, ana, "Ana TV")
+	if resp, out := call(t, &http.Client{}, "DELETE", fmt.Sprintf("%s/api/v1/auth/app-tokens/%d", f.srv.URL, appID), "", map[string]string{APIKeyHeader: anaKey.Key}); resp.StatusCode != 403 || !strings.Contains(out, "a key cannot remove one") {
+		t.Errorf("ana's key removes an app sign-in: %d %s", resp.StatusCode, out)
+	}
+	// Only the owner and admins hand out the control scope.
+	if resp, out := ana.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"x","scopes":["control"]}`); resp.StatusCode != 403 {
+		t.Fatalf("a member's control key: %d %s", resp.StatusCode, out)
+	}
+}
+
+func TestOwnerAndAdminKeyManagement(t *testing.T) {
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	ownAll := newTestAPIKey(t, f, own, "owner all", "all")
 	if resp, out := call(t, &http.Client{}, "POST", f.srv.URL+"/api/v1/auth/keys", `{"label":"from a key","scopes":["read"]}`, map[string]string{APIKeyHeader: ownAll.Key}); resp.StatusCode != 201 {
 		t.Errorf("owner's key makes a key: %d %s", resp.StatusCode, out)
 	}
 
 	// So does an admin's key, and it revokes the admin's own keys.
 	cy := join(t, f, invite(t, f, own, `{"role":"admin"}`), "cy")
-	cyAll := made{}
-	_, out = cy.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"cy all","scopes":["all"]}`)
-	jsonOf(t, out, &cyAll)
+	cyAll := newTestAPIKey(t, f, cy, "cy all", "all")
 	cyKey := map[string]string{APIKeyHeader: cyAll.Key}
 	resp, out := call(t, &http.Client{}, "POST", f.srv.URL+"/api/v1/auth/keys", `{"label":"cy script","scopes":["read"]}`, cyKey)
 	if resp.StatusCode != 201 {
 		t.Fatalf("admin's key makes a key: %d %s", resp.StatusCode, out)
 	}
-	var cyScript made
+	var cyScript testAPIKey
 	jsonOf(t, out, &cyScript)
 	if resp, out := call(t, &http.Client{}, "DELETE", fmt.Sprintf("%s/api/v1/auth/keys/%d", f.srv.URL, cyScript.ID), "", cyKey); resp.StatusCode != 204 {
 		t.Errorf("admin's key revokes the admin's key: %d %s", resp.StatusCode, out)
 	}
+}
 
+func TestCalendarAndAppKeysAtCap(t *testing.T) {
+	t.Setenv(EnvAPIKeyLimit, "")
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	bo := join(t, f, invite(t, f, own, `{}`), "bo")
 	// Bo's app sign-in and calendar link stay out of his list and the count,
 	// while a calendar key he makes by hand is listed and counted.
 	newAppToken(t, f, bo, "Bo TV")
@@ -123,22 +145,11 @@ func TestEachPersonOwnKeys(t *testing.T) {
 	if resp, out := bo.do(t, f, "POST", "/api/v1/auth/keys", `{"label":" calendar LINK ","scopes":["calendar_read"]}`); resp.StatusCode != 400 {
 		t.Fatalf("a key labelled as the calendar link: %d %s", resp.StatusCode, out)
 	}
-	// Only the owner and admins hand out the control scope.
-	if resp, out := bo.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"x","scopes":["control"]}`); resp.StatusCode != 403 {
-		t.Fatalf("a member's control key: %d %s", resp.StatusCode, out)
-	}
 	// The owner still sees bo's calendar link, to revoke it if it leaks.
-	if !slices.ContainsFunc(list(own, "/api/v1/auth/keys"), func(k KeyView) bool { return k.Label == calendarLinkLabel && k.Owner == "Bo B." }) {
+	if !slices.ContainsFunc(listTestKeys(t, f, own, "/api/v1/auth/keys"), func(k KeyView) bool { return k.Label == calendarLinkLabel && k.Owner == "bo" }) {
 		t.Errorf("the owner's list lacks bo's calendar link")
 	}
-	// A member's key signs none of the member's apps out.
-	_, out = ana.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"ana all","scopes":["all"]}`)
-	var anaAll made
-	jsonOf(t, out, &anaAll)
-	if resp, out := call(t, &http.Client{}, "DELETE", f.srv.URL+"/api/v1/auth/app-tokens/1", "", map[string]string{APIKeyHeader: anaAll.Key}); resp.StatusCode != 403 || !strings.Contains(out, "a key cannot remove one") {
-		t.Errorf("ana's key removes an app sign-in: %d %s", resp.StatusCode, out)
-	}
-	held := list(bo, "/api/v1/auth/keys")
+	held := listTestKeys(t, f, bo, "/api/v1/auth/keys")
 	for _, k := range held {
 		if slices.Contains(k.Scopes, "app") || k.Label == calendarLinkLabel {
 			t.Errorf("bo's list holds his app sign-in or calendar link: %+v", k)
@@ -151,8 +162,8 @@ func TestEachPersonOwnKeys(t *testing.T) {
 		t.Errorf("bo's count %d (%v), want the %d listed keys", n, err, len(held))
 	}
 	// At the cap a person must revoke one first.
-	for i := len(held); i < maxKeysEach; i++ {
-		mk(bo, fmt.Sprintf("bo %d", i))
+	for i := len(held); i < defaultAPIKeyLimit; i++ {
+		newTestAPIKey(t, f, bo, fmt.Sprintf("bo %d", i), "read", "write")
 	}
 	resp, out2 := bo.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"one too many"}`)
 	var e struct {
@@ -201,4 +212,30 @@ func TestMemberAIAndKidKeys(t *testing.T) {
 	if resp, out := kai.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"kai ai","scopes":["mcp"]}`); resp.StatusCode != 403 {
 		t.Errorf("a kid makes an AI key: %d %s, want 403", resp.StatusCode, out)
 	}
+}
+
+func TestAPIKeyLimit(t *testing.T) {
+	for _, raw := range []string{"", " ", "0", "-1", "3.5", "invalid", "999999999999999999999999"} {
+		if got := apiKeyLimit(raw); got != 50 {
+			t.Errorf("limit %q: got %d, want 50", raw, got)
+		}
+	}
+	if got := apiKeyLimit(" 100 "); got != 100 {
+		t.Errorf("higher limit: got %d, want 100", got)
+	}
+
+	t.Setenv(EnvAPIKeyLimit, "2")
+	f := gated(t, Options{})
+	own := ownerOf(t, f)
+	ana := join(t, f, invite(t, f, own, `{}`), "ana")
+	first := newTestAPIKey(t, f, own, "phone", "read")
+	newTestAPIKey(t, f, own, "assistant", "mcp")
+	if resp, out := own.do(t, f, "POST", "/api/v1/auth/keys", `{"label":"extra"}`); resp.StatusCode != http.StatusConflict {
+		t.Fatalf("mixed keys at limit: %d %s", resp.StatusCode, out)
+	}
+	newTestAPIKey(t, f, ana, "phone", "read")
+	if resp, out := own.do(t, f, "DELETE", fmt.Sprintf("/api/v1/auth/keys/%d", first.ID), ""); resp.StatusCode != http.StatusNoContent {
+		t.Fatalf("revoke at limit: %d %s", resp.StatusCode, out)
+	}
+	newTestAPIKey(t, f, own, "replacement", "read")
 }

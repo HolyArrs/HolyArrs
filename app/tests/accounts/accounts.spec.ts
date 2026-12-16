@@ -135,7 +135,13 @@ test('a member makes and revokes their own API key from My account, and the owne
 	await expect(card.locator('code.key')).toContainText('hak_');
 
 	await own.goto('/settings/api');
-	await expect(own.locator('#keys-card')).toContainText("ana's key");
+	const row = own.getByTestId('api-key').filter({ hasText: 'ana phone' });
+	await expect(row).toContainText("ana's key");
+	const hint = await row.locator('.mono').innerText();
+	await row.getByRole('button', { name: 'Revoke' }).click();
+	await expect(own.getByTestId('ask-text')).toContainText("ana's key");
+	await expect(own.getByTestId('ask-text')).toContainText(hint);
+	await own.getByTestId('ask-no').click();
 
 	await card.getByRole('button', { name: 'Revoke' }).click();
 	await ana.getByTestId('ask-yes').click();

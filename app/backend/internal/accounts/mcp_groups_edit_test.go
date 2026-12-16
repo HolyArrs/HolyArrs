@@ -32,6 +32,13 @@ func TestEditKeyMCPGroups(t *testing.T) {
 	if _, out := own.do(t, f, "GET", "/api/v1/auth/keys", ""); !strings.Contains(out, `"mcp_groups":["see","approve"]`) {
 		t.Fatalf("list: %s", out)
 	}
+	// Clearing every box must survive a reload as an explicit empty selection.
+	if resp, out := own.do(t, f, "PUT", path, `{"mcp_groups":[]}`); resp.StatusCode != 200 {
+		t.Fatalf("clear: %d %s", resp.StatusCode, out)
+	}
+	if _, out := own.do(t, f, "GET", "/api/v1/auth/keys", ""); !strings.Contains(out, `"mcp_groups":[]`) {
+		t.Fatalf("list after clearing: %s", out)
+	}
 	if resp, out := own.do(t, f, "PUT", path, `{"mcp_groups":["fly"]}`); resp.StatusCode != 400 {
 		t.Fatalf("unknown group: %d %s", resp.StatusCode, out)
 	}
