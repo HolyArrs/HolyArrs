@@ -46,14 +46,14 @@ func TestNeedsNewerApp(t *testing.T) {
 		t.Fatalf("refusal: %v", out)
 	}
 	// A dev build skips the check.
-	e2 := &plugins.Engine{Dir: t.TempDir(), ListURL: e.ListURL, Keys: e.Keys, Runner: &pluginstest.FakeRunner{}, HTTP: e.HTTP, AppVersion: "dev"}
+	e2 := &plugins.Engine{Dir: t.TempDir(), ListURL: e.ListURL, Keys: e.Keys, Runner: &pluginstest.FakeRunner{}, HTTP: e.HTTP, AppVersion: "dev", Platform: e.Platform}
 	defer e2.StopAll()
 	if _, err := e2.Install(context.Background(), "tailscale"); err != nil {
 		t.Fatalf("dev build refused: %v", err)
 	}
 	// An unstamped lab build (0.0.0-skeleton) lists no needs_app; a real 1.2.1 release compares (1.2.0 needed: fine).
 	for _, c := range []struct{ app, min, want string }{{"0.0.0-skeleton", "9.0.0", ""}, {"1.2.1", "1.2.0", ""}, {"1.2.1", "1.3.0", "1.3.0"}} {
-		e3 := &plugins.Engine{Dir: t.TempDir(), ListURL: e.ListURL, Keys: e.Keys, Runner: &pluginstest.FakeRunner{}, HTTP: e.HTTP, AppVersion: c.app}
+		e3 := &plugins.Engine{Dir: t.TempDir(), ListURL: e.ListURL, Keys: e.Keys, Runner: &pluginstest.FakeRunner{}, HTTP: e.HTTP, AppVersion: c.app, Platform: e.Platform}
 		ls.publishWith("1.0.0", pluginFile, 1, func(m map[string]any) { m["min_app_version"] = c.min })
 		got, _ := row(t, call(t, mux(e3), "GET", "/api/v1/plugins", http.StatusOK), "tailscale")["needs_app"].(string)
 		if got != c.want {

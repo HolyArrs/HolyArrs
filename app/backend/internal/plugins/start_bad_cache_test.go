@@ -115,7 +115,7 @@ func TestStartAfterBadCacheOnlyListReasons(t *testing.T) {
 
 func restart(e *plugins.Engine, listURL string) (*plugins.Engine, *pluginstest.FakeRunner) {
 	run := &pluginstest.FakeRunner{}
-	return &plugins.Engine{Dir: e.Dir, ListURL: listURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP}, run
+	return &plugins.Engine{Dir: e.Dir, ListURL: listURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP, Platform: e.Platform}, run
 }
 
 func plugin(t *testing.T, e *plugins.Engine) map[string]any {
