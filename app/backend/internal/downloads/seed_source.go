@@ -99,13 +99,7 @@ func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d doma
 			return sg.SetSeedGoal(ctx, d.ExternalID, *g)
 		})
 	} else {
-		l := ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: -2}
-		if g.Ratio != nil {
-			l.Ratio = *g.Ratio
-		}
-		if g.Minutes != nil {
-			l.SeedingMinutes = int64(*g.Minutes)
-		}
+		l := qbitShareLimitsOf(*g)
 		// ControlEngine reaches the client itself under the outbound guard, as
 		// the share-limits route does; the guard alone has no SetShareLimits.
 		err = m.ControlEngine(ctx, dr, func(e Engine) error {
@@ -124,6 +118,20 @@ func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d doma
 // globalShareReader reads a client's own share limits (qBittorrent).
 type globalShareReader interface {
 	globalShareLimits(ctx context.Context) (qbitGlobalLimits, error)
+}
+
+func qbitShareLimitsOf(g domain.SeedGoal) ShareLimits {
+	l := ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: -2}
+	if g.Ratio != nil {
+		l.Ratio = *g.Ratio
+	}
+	if g.Minutes != nil {
+		l.SeedingMinutes = int64(*g.Minutes)
+	}
+	if g.IdleMinutes != nil {
+		l.InactiveMinutes = int64(*g.IdleMinutes)
+	}
+	return l
 }
 
 // globalLimitsOf reads dr's own share limits, nil when they cannot be read.

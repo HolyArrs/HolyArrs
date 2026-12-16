@@ -150,6 +150,13 @@ func TestPushSeedGoalToQbittorrent(t *testing.T) {
 	if len(le.set) != 1 {
 		t.Fatal("unsupported adapter must not take the goal")
 	}
+	idle := 180
+	if got := qbitShareLimitsOf(domain.SeedGoal{IdleMinutes: &idle}); got != (ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: 180}) {
+		t.Fatalf("qbitShareLimitsOf(idle) = %v", got)
+	}
+	if got := qbitShareLimitsOf(domain.SeedGoal{}); got != (ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: -2}) {
+		t.Fatalf("qbitShareLimitsOf(empty) = %v", got)
+	}
 }
 
 type transmissionGoalCall struct {
