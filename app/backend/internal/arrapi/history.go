@@ -259,21 +259,23 @@ func (h *handler) historyInclude(ctx context.Context, r *http.Request, rows []hi
 		if !queryBool(r, "includeMovie") {
 			return nil
 		}
-		cache := map[int64]*movie{}
+		var ids []int64
+		for _, x := range rows {
+			ids = append(ids, x.MovieID)
+		}
+		if len(ids) == 0 {
+			return nil
+		}
+		ms, err := h.loadMovies(ctx, false, "id IN "+idList(ids))
+		if err != nil {
+			return err
+		}
+		by := map[int64]*movie{}
+		for i := range ms {
+			by[ms[i].ID] = &ms[i]
+		}
 		for i := range rows {
-			id := rows[i].MovieID
-			if _, ok := cache[id]; !ok {
-				m, found, err := h.oneMovie(ctx, id, false)
-				if err != nil {
-					return err
-				}
-				if found {
-					cache[id] = &m
-				} else {
-					cache[id] = nil
-				}
-			}
-			rows[i].Movie = cache[id]
+			rows[i].Movie = by[rows[i].MovieID]
 		}
 		return nil
 	}
