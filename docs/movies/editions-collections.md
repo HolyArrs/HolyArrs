@@ -36,7 +36,7 @@ qBittorrent makes a new category itself. In SABnzbd and NZBGet, make the categor
 
 You do not need a second HolyArrs for 3D. One Version of a movie can take only 3D releases, with its own folder, searches and upgrades. Your other Versions keep blocking 3D, so they never grab it by mistake.
 
-1. Open **Settings > Pick rules**, open the rules your movies use and press **Make a copy**. Name the copy, for example 3D.
+1. Open **Settings > Quality Rules**, open the rules your movies use and press **Make a copy**. Name the copy, for example 3D.
 2. Under **Must have**, add **3D**. The built-in rules list 3D under **Never**; adding it to **Must have** takes it out of **Never**.
 3. Check **Size**. 3D releases are often bigger than normal ones, so raise the largest size if it is low. Save.
 4. Open the movie and press **Add a Version**.
@@ -52,7 +52,7 @@ A collection is a movie series, such as every Dune film. HolyArrs groups movies 
 1. Open **Library** and pick **Movies**.
 2. Open the sort and filter panel and turn on **Group by collection**.
 
-You should see each collection with its movies under it. To see one collection, pick it under **Collection** in the same panel.
+You should see each collection with its movies under it. A collection lists the movies you lack; **Add all missing** adds them. To see one collection, pick it under **Collection** in the same panel.
 
 ## Remove a collection
 

@@ -51,7 +51,7 @@ You can change the steps in a ready-made set. The artist page then says **edited
 
 ### Settings
 
-Open **Settings > Search** and find the music part.
+Open **Settings > Searching** and find the music part.
 
 | Setting | What it does | Default | Change it when |
 |---|---|---|---|

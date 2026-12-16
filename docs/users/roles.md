@@ -5,11 +5,11 @@ level: Setup
 sidebar: { order: 2 }
 ---
 
-Give each person in your home their own account with only the rights they need. The owner and admins work in **Settings > Users and roles**.
+Give each person in your home their own account with only the rights they need. The owner and admins work in **Settings > People**.
 
 ## Invite someone
 
-1. Open **Settings > Users and roles**.
+1. Open **Settings > People**.
 2. Choose **Member**. The owner can also choose **Admin**.
 3. Check the permissions. The role's defaults are already ticked.
 4. Add a private note if you want to remember who the link is for.
@@ -94,7 +94,7 @@ Who can grant what:
 
 ## Choose what new people start with
 
-By default a new member can only ask. The owner can change that under **Settings > Users and roles > New people**. Tick any of **Request titles**, **Request 4K**, **Movie requests approved without waiting**, **Show requests approved without waiting** and **4K requests approved without waiting** (that last one needs **Request 4K** and at least one of the other two), then select **Save**.
+By default a new member can only ask. The owner can change that under **Settings > People > New people**. Tick any of **Request titles**, **Request 4K**, **Movie requests approved without waiting**, **Show requests approved without waiting** and **4K requests approved without waiting** (that last one needs **Request 4K** and at least one of the other two), then select **Save**.
 
 The list applies to everyone made from then on:
 
@@ -113,14 +113,18 @@ Select **Apply** to set the same request permissions on the members already here
 
 ## Change a person
 
-1. Open **Settings > Users and roles** and pick the person.
+1. Open **Settings > People** and pick the person.
 2. Change the role or permissions. A new role ticks its defaults before you save.
-3. Optional: set weekly request limits for movies, shows and music, 0 to 1000 each. Empty uses the default from **Settings > Request rules**; 0 means no limit. People who can approve have no limit.
+3. Optional: set weekly request limits for movies, shows and music, 0 to 1000 each. Empty uses the default from **Settings > Requests**; 0 means no limit. People who can approve have no limit.
 4. Select **Save**.
 
 **Turn off** signs the person out everywhere, removes their API keys and blocks sign-in until you turn them on. The account stays.
 
 These changes need a password sign-in. If you came in through the local network shortcut, sign in with your password first.
+
+### Hide a whole library
+
+Select **Change** next to the member and turn off a library under **Library access** (movies, TV shows or music). They never see it.
 
 ### Show a member only their own titles
 
@@ -148,7 +152,7 @@ To make new backup codes or turn two-factor off, enter a current app code or an 
 
 ### Require two-factor for admins
 
-The owner turns this on under **Settings > Sign-in and security**. An admin without two-factor can then open only **My account** until they set it up. Members are not affected.
+The owner turns this on under **Settings > Sign-in**. An admin without two-factor can then open only **My account** until they set it up. Members are not affected.
 
 ### Profile picture
 

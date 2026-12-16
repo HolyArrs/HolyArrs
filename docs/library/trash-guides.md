@@ -14,7 +14,7 @@ Use the scores from a [TRaSH Guides](https://trash-guides.info) profile as point
 
 ## Apply a profile
 
-1. Open **Settings > Pick rules** and open a set. Save any changes first.
+1. Open **Settings > Quality Rules** and open a set. Save any changes first.
 2. In **TRaSH Guides**, pick **Shows** or **Movies**, then **Show TRaSH profiles**.
 3. Pick a profile and select **Apply profile**.
 

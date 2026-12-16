@@ -40,9 +40,9 @@ The Plugins page shows these lists to the owner before install. Installing appro
 
 A plugin can bring up to 10 themes. List them in `themes`; each path is `themes/<name>.json` (lowercase letters, digits, `-` and `_`) and the file is published next to `manifest.json` in the same version folder. For a developer-folder plugin, put the files in a `themes` folder beside `holyarrs-plugin.json`.
 
-Each file is a normal theme file, the same format people import in Settings > Appearance, checked the same way when the plugin installs or updates: unknown keys are dropped, colours are checked and text is nudged until it reads well. A file over 8 KB, one that is not a theme, a path of another shape, an id that a built-in theme uses or that the plugin already used, and anything past the tenth is skipped. The owner sees a plain warning for each skipped file when they open the plugin; the install itself never fails because of a theme.
+Each file is a normal theme file, the same format people import in Settings > Look & Language, checked the same way when the plugin installs or updates: unknown keys are dropped, colours are checked and text is nudged until it reads well. A file over 8 KB, one that is not a theme, a path of another shape, an id that a built-in theme uses or that the plugin already used, and anything past the tenth is skipped. The owner sees a plain warning for each skipped file when they open the plugin; the install itself never fails because of a theme.
 
-Good themes show under **From plugins** on the Add-ons page, Themes tab, and in Settings > Appearance, with the plugin's name. They are read-only. While the plugin is stopped, or once it is removed, its themes are gone, and anyone using one gets the server's default theme.
+Good themes show under **From plugins** on the Add-ons page, Themes tab, and in Settings > Look & Language, with the plugin's name. They are read-only. While the plugin is stopped, or once it is removed, its themes are gone, and anyone using one gets the server's default theme.
 
 ### What a plugin gets
 
@@ -323,7 +323,7 @@ HolyArrs waits up to 30 seconds for each answer. A plugin that has not asked for
 - **health**: answers **Test**. Name and version are cut to 60 characters each.
 - **libraries**: `kind` is `movie`, `show` or `music`; other kinds and empty keys are skipped. At most 200 libraries with 50 paths each; a longer list is turned down whole. Keys are up to 200 characters.
 - **refresh**: `change` is `Created`, `Modified` or `Deleted`, `kind` is `movie`, `show` or `artist`. Paths are on the server's side, after the owner's [path pair](../library/media-servers.md#paths). A library scan the owner starts sends each folder of the picked libraries as `Modified`.
-- **people**: up to 5000 accounts; ids up to 200 characters, repeats dropped. The owner links each person in **Settings > Users**. Plugin servers never offer sign-in, and a person's link shows as `plugin:<id>`.
+- **people**: up to 5000 accounts; ids up to 200 characters, repeats dropped. The owner links each person in **Settings > People**. Plugin servers never offer sign-in, and a person's link shows as `plugin:<id>`.
 - **watch_history**: pages of up to 5000 `plays`, each `{"account": "u1", "account_name": "Ana", "kind": "movie" | "episode", "ids": ["tmdb:329865"], "season": 1, "episode": 2, "plays": 3, "last_played": "2026-11-30T20:15:00Z"}`. `ids` are `tmdb:`, `tvdb:` or `imdb:` ids, at most 5 used, the show's ids for an episode. An episode needs `episode` 1 or more; `last_played` is RFC 3339 or a plain date. Give `next` for the next page, or `""` on the last; the cursor is up to 500 characters, and a pass reads at most 200 pages. Rows for titles not in the Library are skipped.
 - **item_link**: the title's page on the server, `http` or `https` only, up to 2000 characters. Answer `{"url": ""}` when the server doesn't have the title. The **Open in** button is named after the media server.
 

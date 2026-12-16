@@ -49,7 +49,7 @@ Writing code for HolyArrs? Go to [For developers](#for-developers).
 - [Troubleshooting](help/troubleshooting.md): the log, the doctor check, the support bundle, the version
 - [FAQ](help/faq.md)
 - [Parts, safe mode, controls and API keys](run/parts-safe-mode.md)
-- [Held back in the first release](run/updates.md#held-back-features)
+- [Held-back features](run/updates.md#held-back-features)
 
 ## Find a guide by page
 
@@ -109,7 +109,7 @@ A changing number or token is in square brackets.
 
 - [Architecture](dev/architecture.md): the code map
 - [Setup](dev/setup.md): build and run from source
-- [Modules](dev/modules.md): the 20 modules, the layer order and the rules between them
+- [Modules](dev/modules.md): the 25 modules, the layer order and the rules between them
 - [Testing](dev/testing.md)
 - [The HolyArrs API](dev/api.md)
 - [Releasing](dev/releasing.md)

@@ -31,7 +31,7 @@ To keep only one copy, in your language, set the languages on the main Version i
 
 This is a held-back feature: add `process_files` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features). It also needs a plugin that changes files, with write access to the Library folder.
 
-In **Settings > Library folders**, on a movie or show folder:
+In **Settings > Libraries > Folders**, on a movie or show folder:
 
 - **Default audio after import:** a language code, such as `fr`. Each new movie or episode gets a copy with that audio track marked default, so players start with it.
 - **Also drop audio tracks outside "Audio for new titles":** the copy keeps only the tracks in those languages. A track with no language is kept, and so is every track when none would be left.
@@ -72,7 +72,7 @@ The file's real tracks are still checked on import.
 
 ### Sources whose names leave out the language
 
-Some trackers require one audio language on every release but never put it in the name. In **Settings > Sources**, open the Source and fill **When a name shows no language** with that language's code, such as `uk`. A name from that Source with no language tag then counts as having those languages. So does a name with only `DUAL`, or only `MULTI` when **What MULTi means** is empty. A name that does say its languages, such as `Eng`, keeps them.
+Some trackers require one audio language on every release but never put it in the name. In **Settings > Indexers**, open the Source and fill **When a name shows no language** with that language's code, such as `uk`. A name from that Source with no language tag then counts as having those languages. So does a name with only `DUAL`, or only `MULTI` when **What MULTi means** is empty. A name that does say its languages, such as `Eng`, keeps them.
 
 **What MULTi means** on the same Source does the same for names tagged `MULTI`.
 

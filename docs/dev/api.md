@@ -9,7 +9,7 @@ Call the same JSON API the web app uses, under `/api/v1`, from your own scripts.
 
 ## Make your first call
 
-1. Open **Settings > API > API keys** and make a key with only the scopes it needs. Copy it now, because it is shown once.
+1. Open **Settings > API Keys** and make a key with only the scopes it needs. Copy it now, because it is shown once.
 2. Send it in the `X-Api-Key` header on every call. Never put it in the address.
 3. Call the base address `http://your-server:6262/api/v1`. Under a URL base of `/holyarrs`, call `http://your-server:6262/holyarrs/api/v1`.
 
@@ -57,7 +57,7 @@ It counts only the ask's own copy, seasons, episodes or albums. A season pack co
 
 ### Find a route
 
-**Settings > API** shows the base address, the scopes, example calls, and every route with its scope and permission. The OpenAPI file is at `/api/v1/openapi.json` when you are signed in. [API routes](api-routes.md) lists every route.
+**Settings > API Keys** shows the base address, the scopes, example calls, and every route with its scope and permission. The OpenAPI file is at `/api/v1/openapi.json` when you are signed in. [API routes](api-routes.md) lists every route.
 
 ### Talk to HolyArrs as an older app
 
@@ -71,7 +71,7 @@ Seerr, Overseerr, Bazarr and similar apps do not use this API. They talk to Holy
 
 **Symptom.** 403 on one route.
 **Cause.** The key's scope does not cover that route.
-**Fix.** Check the route's scope on **Settings > API**.
+**Fix.** Check the route's scope on **Settings > API Keys**.
 
 **Symptom.** 404 on every call.
 **Cause.** The URL base is missing.

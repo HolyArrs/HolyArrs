@@ -32,7 +32,7 @@ Example: to see why a movie was grabbed last night, open the movie, press **All 
 
 ## How long rows are kept
 
-Open **Settings > This app** and find the **History** card.
+Open **Settings > General** and find the **History** card.
 
 | Setting | Covers | Default |
 |---|---|---|

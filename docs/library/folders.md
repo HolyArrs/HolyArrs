@@ -51,7 +51,7 @@ Under 100 MB free adds a low space note. Imports work until the disk fills.
 New in 1.1.3. Each folder can start new titles with its own quality, such as 4K for a `/movies-4k` folder.
 
 1. On the folder's card in **Settings > Libraries > Folders**, select the **Quality** row.
-2. Pick a quality, or **Use the default** to follow the default for that kind of title. The defaults are the **Quality** choices in **Settings > Movies and TV defaults**.
+2. Pick a quality, or **Default (name)** to follow the default for that kind of title. The defaults are the **Quality** choices in **Settings > Folders > Defaults for new titles**.
 
 The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
 
@@ -111,7 +111,7 @@ Storage groups put Library folders on different drives together, so new titles f
 
 A new group is tried after the others. The chip on each group shows its priority: groups are tried from 1 up. Use **Up** and **Down** on a group to change its place. No two groups share a priority.
 
-While a group holds a folder of a kind, the default folder in **Settings > Title defaults** and **Settings > Requests** reads **Automatic (storage groups)** instead of the first folder: new titles and approved requests with no folder of their own are placed by the groups.
+While a group holds a folder of a kind, the default folder in **Settings > Folders > Defaults for new titles** and **Settings > Requests** reads **Automatic (storage groups)** instead of the first folder: new titles and approved requests with no folder of their own are placed by the groups.
 
 With **Automatic (storage groups)** picked, the add box shows under the folder where the title will go.
 

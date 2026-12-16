@@ -16,7 +16,7 @@ A Source is a feed HolyArrs asks for Releases. It reads 4 kinds itself:
 | RSS | RSS monitoring only | No |
 | Built-in site | Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS, IPTorrents, The Pirate Bay, LimeTorrents, Tokyo Toshokan, Bangumi Moe, TorrentDownload, 1337x, Torrent9, BigFANGroup, ACG.RIP, EZTV, Internet Archive, Mikan or TorrentDay, or any UNIT3D tracker, read directly | Yes |
 
-Thirteen torrent sites are built in, so you need no Jackett or Prowlarr for them. See [Built-in sites](built-in-sites.md). Pick **Built-in site** under **Kind of feed** when you add a Source.
+Nineteen torrent sites are built in, so you need no Jackett or Prowlarr for them. See [Built-in sites](built-in-sites.md). Pick **Built-in site** under **Kind of feed** when you add a Source.
 
 Most other torrent sites have no feed of their own. For those, run Jackett or Prowlarr next to HolyArrs. They sign in to the sites and give HolyArrs one feed per site.
 
@@ -24,7 +24,7 @@ Most other torrent sites have no feed of their own. For those, run Jackett or Pr
 
 Already run one of them? Linking brings in every site at once.
 
-1. Open **Settings > Sources** and find the **Prowlarr or Jackett** card.
+1. Open **Settings > Indexers** and find the **Prowlarr or Jackett** card.
 2. Press **Link**, then pick **Jackett** or **Prowlarr**.
 3. Type the **Address**. Usual ports: `9117` for Jackett, `9696` for Prowlarr. For Jackett, include the base path if you set one.
 4. Paste the **API key**. Jackett shows it on its main page. Prowlarr has it under **Settings > General**.
@@ -38,10 +38,10 @@ Already run one of them? Linking brings in every site at once.
 Prowlarr needs a HolyArrs password on your account first. The card links to your account page if you have none.
 :::
 
-## Add a Source by hand
+## Add an Indexer by hand
 
-1. Open **Settings > Sources**.
-2. Press **Add a Source**.
+1. Open **Settings > Indexers**.
+2. Press **Add an Indexer**.
 3. Type a name and pick the **Kind of feed**.
 4. Paste the **Address**. For Torznab and Newznab, paste the **Key** too.
 5. Press **Save**. HolyArrs tests it right away.
@@ -150,6 +150,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 | Proxy | Sends every call through an HTTP or SOCKS5 proxy, such as `socks5://name@host:1080` or `http://host:3128` | Empty | The site needs another route |
 | Reach the local network | Lets it call this machine or your home network | Off | Jackett or Prowlarr runs at home |
 | Proxy may be on the local network | The same, for the proxy | Off | Your proxy runs at home |
+| Freeleech only | Takes only releases the site marks as freeleech. You can still pick others by hand | Off | Your tracker counts downloads against your ratio |
 
 Keys and proxy passwords are stored encrypted and shown hidden. Moving a Source to another host asks for the key again. Local network access never opens cloud metadata addresses.
 
@@ -157,7 +158,7 @@ Keys and proxy passwords are stored encrypted and shown hidden. Moving a Source 
 
 <details class="ha-more"><summary>Health page and what is kept</summary>
 
-An Indexer can be **Working** and still be close to a limit. **Settings > Downloads > Indexers** and each **Health** page list the reasons for the warning across all Indexers. Check which Indexer the message names. If none watch the newest list or search automatically, turn on **Newest list** or **Automatic searches** for at least one Indexer.
+An Indexer can be **Working** and still be close to a limit. **Settings > Indexers** and its **Health** page say why and name the Indexer. If none is monitored or searched automatically, turn on **RSS monitoring** or **Automatic searches** for at least one.
 
 **Health** on a Source shows its state and last answer, average response time, calls, failures and picked Releases per day over 7, 14, 30 or 90 days, and recent calls.
 

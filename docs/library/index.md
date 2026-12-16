@@ -15,9 +15,10 @@ Set up the folders, subtitles, audio and media server links that decide how your
 | [Subtitle scoring](subtitle-scoring.md) | How HolyArrs rates a subtitle before it keeps it |
 | [Audio versions](audio-versions.md) | Keep a second language track and match it to your preference |
 | [Protected copies](protected-copies.md) | Keep a file safe from replacement |
+| [Move to one data folder](move-to-one-folder.md) | Switch separate mounts to one so imports are instant. |
 | [Save to device](save-to-device.md) | Save a movie or episode file to the device you are using |
 | [Codecs and inspection](codecs-inspection.md) | What HolyArrs reads from each file |
-| [Media servers](media-servers.md) | Link Jellyfin, Plex or Emby and map paths between containers |
+| [Media servers](media-servers.md) | Link Plex, Jellyfin, Emby, Silo, Kodi or Navidrome and map paths between containers |
 | [Metadata](metadata.md) | Where names, dates and posters come from, and what your install sends |
 | [Data packs](data-packs.md) | Copy Pick rules and naming patterns between installs with a JSON pack |
 | [TRaSH Guides scores](trash-guides.md) | Use a TRaSH Guides profile's scores as Pick rules points, and sync again later |
@@ -33,27 +34,27 @@ Change either in **Settings → My account → Preferences**: **Library titles o
 
 ## Find shows with missing episodes
 
-Open **Sort & filter** and pick **Has missing episodes** under **Status**. It lists every show with an aired episode that has no file, whether or not it is kept up to date. Open the line under a show to see which episodes. Nothing is searched for or downloaded by picking it.
+Open **Sort and filter** and pick **Has missing episodes** under **Status**. It lists every show with an aired episode that has no file, whether or not it is kept up to date. Open the line under a show to see which episodes. Nothing is searched for or downloaded by picking it.
 
 **Missing** is narrower: it counts only episodes that are kept up to date.
 
 ## Show only your titles
 
-Open **Sort & filter** and pick **My Stuff**. It keeps the titles you follow or have watched, requests included. The choice is remembered for you in this browser until you clear it. Unfollowing a title takes it out, unless you have watched it.
+Open **Sort and filter** and pick **My Stuff**. It keeps the titles you follow or have watched, requests included. The choice is remembered for you in this browser until you clear it. Unfollowing a title takes it out, unless you have watched it.
 
 ## Filter by Library folder
 
-People who manage the Library can open **Sort & filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.
+People who manage the Library can open **Sort and filter** and choose a **Library folder** when more than one folder exists for the shelf being shown. Folders use their label, or their path when no label is set.
 
 A title matches if any of its Versions is assigned to that folder, including Versions whose files have not arrived yet. A title with several Versions in the same folder counts once. The counts reflect your other filters.
 
-With a folder chosen, **Search all missing** and **Search all for a better copy** search only the Versions in that folder.
+With a folder chosen, **Search all missing** and **Search all for better copies** search only the Versions in that folder.
 
 The choice stays in the page address after a reload and is included when you save a filter. Choose **Any folder**, select the chosen folder again, or remove its active filter to clear it. A saved choice for a folder that was removed can still be cleared this way.
 
 ## Sorting the Library
 
-Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **Descending** under **Order**. A title with no value for the sort stays at the bottom either way.
+Open **Sort and filter**, pick a sort under **Sort by**, then **Ascending** or **Descending** under **Order**. A title with no value for the sort stays at the bottom either way.
 
 | Showing | Sorts |
 |---|---|
@@ -64,7 +65,7 @@ Open **Sort & filter**, pick a sort under **Sort by**, then **Ascending** or **D
 
 ### Resolution
 
-In **Movies** or **TV shows**, open **Sort & filter** and pick a **Resolution**, such as **720p**, **1080p** or **4K**. The count is the number of titles with a file at that resolution under the other filters you picked. A movie with several copies, or a show with episodes at different resolutions, appears under each one; a file missing from disk does not count.
+In **Movies** or **TV shows**, open **Sort and filter** and pick a **Resolution**, such as **720p**, **1080p** or **4K**. The count is the number of titles with a file at that resolution under the other filters you picked. A movie with several copies, or a show with episodes at different resolutions, appears under each one; a file missing from disk does not count.
 
 Pick the selected resolution again, remove its chip or select **Clear filters** to show every resolution. The page address keeps your choice, and you can save it with **Save this filter**.
 
@@ -76,7 +77,7 @@ Pick the selected resolution again, remove its chip or select **Clear filters** 
 - While you sort by Score, every view shows it: a Score column first in **Rows**, the first fact in **Banners** and **Overview**, the line under each name on a phone, and a small ★ badge on each poster in **Posters**. Titles without a score show nothing.
 - The Score column goes away when you pick another sort, unless you turned it on yourself.
 - Music has no score, so the Music sort list leaves it out. A show that has only ever taken its details from TVMaze has none either.
-- Titles already in your Library get their score over the next few scheduled refreshes, up to 300 movies and 300 shows each run. To fill every title now, open **Settings > Schedules** and select **Run now** on **Refresh movie details** and **Refresh show details**. With **Refresh movie details** turned off, movies fill only with **Run now**.
+- Titles already in your Library get their score over the next few scheduled refreshes, up to 300 movies and 300 shows each run. To fill every title now, open **Settings > Jobs** and select **Run now** on **Refresh movie details** and **Refresh show details**. With **Refresh movie details** turned off, movies fill only with **Run now**.
 
 ### Out
 

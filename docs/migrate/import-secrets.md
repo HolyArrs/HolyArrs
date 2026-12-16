@@ -10,7 +10,7 @@ Fill in one file with your Sources, Downloaders, media servers, subtitle sites a
 ## Before you start
 
 - HolyArrs runs in Docker with its config at `/config`.
-- You can make an owner API key in **Settings > API > API keys**.
+- You can make an owner API key in **Settings > API Keys**.
 
 ## Import the file
 
@@ -30,7 +30,7 @@ Fill in one file with your Sources, Downloaders, media servers, subtitle sites a
      - /srv/holyarrs/holyarrs-secrets.yaml:/run/secrets/holyarrs.yaml:ro
    ```
 
-5. Make an owner API key with the **admin** scope in **Settings > API > API keys**. Put it in the file's `holyarrs` block with the address `http://127.0.0.1:6262`.
+5. Make an owner API key with the **admin** scope in **Settings > API Keys**. Put it in the file's `holyarrs` block with the address `http://127.0.0.1:6262`.
 6. Try a dry run. It changes nothing:
 
    ```sh
@@ -51,7 +51,7 @@ The file holds every secret in plain text until you delete it. Delete it on the 
 
 | In the file | Becomes |
 | --- | --- |
-| `trakt.client_id` | The Trakt app key (**Settings > Outside lists**). |
+| `trakt.client_id` | The Trakt app key (**Settings > Lists & Tracking**). |
 | `tmdb`, `tvdb` | Accepted from older files. Metadata needs no keys. |
 | `opensubtitles`, `subdl` | A subtitle site with your account. |
 | `addic7ed` | An Addic7ed subtitle site, shows only. |
@@ -133,7 +133,7 @@ On SSDs and copy-on-write file systems, old blocks may stay on disk. The keys th
 | `-dry-run` | Only say what would be set. | off |
 | `-config <folder>` | The config folder. | `/config` |
 | `-delete` | After a run with no failures, overwrite the file with zeros and delete it. | off |
-| `-forget-move-credentials` | Delete every saved old-app key, then stop. While HolyArrs runs, stop it first, or pass `-file` with `holyarrs.address` and `holyarrs.owner_api_key` so it goes through the API. Removing a read under **Settings > Import from other apps** forgets the key kept for that read. | off |
+| `-forget-move-credentials` | Delete every saved old-app key, then stop. While HolyArrs runs, stop it first, or pass `-file` with `holyarrs.address` and `holyarrs.owner_api_key` so it goes through the API. Removing a read under **Settings > Import from Old Apps** forgets the key kept for that read. | off |
 | `-allow-http-lan` | Allow plain `http://` to a home-network address. Prints a warning. | off |
 | `-allow-readable-file` | Accept a file other users may read. Docker Desktop on Windows shows every file as readable. | off |
 

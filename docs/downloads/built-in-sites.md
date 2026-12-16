@@ -5,7 +5,7 @@ level: Setup
 sidebar: { order: 4 }
 ---
 
-HolyArrs can read 18 torrent sites itself, and any tracker that runs UNIT3D. You do not need Jackett or Prowlarr for them.
+HolyArrs can read 19 torrent sites itself, and any tracker that runs UNIT3D. You do not need Jackett or Prowlarr for them.
 
 Each one becomes an ordinary Source. Priority, use and limits work as on any other Source. See [Sources](sources.md).
 
@@ -38,18 +38,18 @@ All of them hand out torrents, so you need a torrent Downloader. See [Downloader
 
 ## Suggested sites
 
-With no Sources yet, **Settings > Sources** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
+With no Sources yet, **Settings > Indexers** and the first run setup show **Suggested sites**: Knaben, The Pirate Bay, YTS, EZTV, Nyaa and SubsPlease. They need no account. Press one to add it; HolyArrs tests it right away.
 
-In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents, TorrentDay, UNIT3D) opens **Add a Source** with the site filled in. **Add a Source** shows the same list.
+In Settings, **More built-in sites** lists all the others. Filter them by **Movies**, **TV shows**, **Music** or **Anime**. Each says what it serves, its language when it is not English, and whether it needs your account. A site that needs your account (IPTorrents, TorrentDay, UNIT3D) opens **Add an Indexer** with the site filled in. **Add an Indexer** shows the same list.
 
 A site you already have, also through Jackett or Prowlarr, is left out. Setup does not show the list after an import.
 
-The owner also finds every built-in site under **Add-ons** > **Indexers**, with the ones already added marked **Added**. Filter by **Category**, **Language**, **Protocol**, **Access** and **Status**, or sort by a column. **Add** adds an open site right away; a site that needs your account opens **Add a Source**. **Status** shows how the site answered the last check by the HolyArrs indexers website. The **+** button opens **Add an indexer**, where you can also ask for a site on GitHub.
+The owner also finds every built-in site under **Add-ons** > **Indexers**, with the ones already added marked **Added**. Filter by **Category**, **Language**, **Protocol**, **Access** and **Status**, or sort by a column. **Add** adds an open site right away; a site that needs your account opens **Add an Indexer**. **Status** shows how the site answered the last check by the HolyArrs indexers website. The **+** button opens **Add an indexer**, where you can also ask for a site on GitHub.
 
 ## Add a built-in site
 
-1. Open **Settings > Sources**.
-2. Press **Add a Source**.
+1. Open **Settings > Indexers**.
+2. Press **Add an Indexer**.
 3. Set **Kind of feed** to **Built-in site**.
 4. Pick the **Site**.
 

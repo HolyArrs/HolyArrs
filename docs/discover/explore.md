@@ -108,10 +108,6 @@ Kid accounts see fewer rows, each checked against their age limit. A title with 
 
 </details>
 
-## Building
-
-The owner table of row title performance is not in this release.
-
 ## Related
 
 - [New & Popular and People](popular-people.md)

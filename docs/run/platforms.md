@@ -100,7 +100,7 @@ More fixes: [Troubleshooting](../help/troubleshooting.md).
 
 <details class="ha-more"><summary>Why HolyArrs refuses some config paths</summary>
 
-HolyArrs keeps its databases in `/config`. Network shares and most FUSE paths (mergerfs, rclone, sshfs) can corrupt them, so HolyArrs refuses to start on one and says why. NFS and SMB stay refused: database locking over a network is not safe.
+HolyArrs keeps its databases in `/config`. Network shares and most FUSE paths (mergerfs, rclone, sshfs) can corrupt them, so HolyArrs refuses to start on one and says why. NFS stays refused, and SMB is refused unless you set `HOLYARRS_ALLOW_CIFS_FOLDER=1`: database locking over a network is not safe.
 
 On Unraid, `/mnt/user` is a FUSE path too, but on one machine with working locks. There HolyArrs starts on its own, runs the database in a slower, safer mode (a rollback journal with full sync instead of WAL), and shows a warning in Status. A database moved onto the user share switches mode at the next start, and back again when it moves off. If the mover moves the database while HolyArrs runs, it can still be damaged, so keep the mover off appdata. For full speed, use a pool path, an array disk path such as `/mnt/disk1/appdata/holyarrs` (the database then stays on that one disk; keep the mover off it), or make appdata Exclusive: turn on **Permit exclusive shares** in **Settings > Global Share Settings**, then set **Shares > appdata** to primary storage on one pool and secondary storage to none.
 

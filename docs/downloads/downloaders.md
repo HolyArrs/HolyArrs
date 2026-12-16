@@ -159,9 +159,13 @@ This choice needs **HolyArrs can change this Downloader** on.
 
 Under **When downloads go wrong**, open **Advanced**. Off by default. A torrent fails, and HolyArrs searches again, when it is stuck finding its files for longer than the minutes you set, or when it stays slower than the speed you set for the hours you set. Paused and queued time does not count.
 
+Decypharr works as a qBittorrent or SABnzbd Downloader.
+
 ## Follow a download
 
 A title's page shows each download: waiting its turn, downloading with speed and time left, stalled, or failed with the reason.
+
+**Add a torrent** on **Downloads** sends your own torrent to a Downloader.
 
 Press **Mark failed** to end a download you do not want. HolyArrs then:
 
@@ -257,7 +261,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 
 <details class="ha-more"><summary>Stop all automatic downloads</summary>
 
-On **Settings > Downloaders**, turn off **Download on its own** and press **Save**. Searches, feed checks and Keep up to date still list what they find, but nothing is sent until you choose a release yourself. Downloads already running carry on.
+On **Settings > Download Handling**, turn off **Download on its own** and press **Save**. Searches, feed checks and Keep up to date still list what they find, but nothing is sent until you choose a release yourself. Downloads already running carry on.
 
 </details>
 
@@ -272,11 +276,12 @@ HolyArrs treats these like **Mark failed**:
 - No progress for the give-up time. Waiting its turn, paused in the Downloader, and repairing or unpacking at 100% do not count.
 - The download was removed outside HolyArrs. It is replaced with the next Release. A torrent the Downloader removed the moment it finished, for example at a seed ratio it already met, is imported instead when its files are complete in its save folder.
 
-These settings sit under **When downloads go wrong** on **Settings > Downloaders**. Press **Save** in the bar that appears after a change.
+These settings sit under **When downloads go wrong** on **Settings > Download Handling**. Press **Save** in the bar that appears after a change.
 
 | Setting | Default | Change it when |
 |---|---|---|
 | Remove failed downloads from the Downloader | on | You want to inspect failures (off). On also deletes their files |
+| Remove stalled and dead torrents too (shown while Remove failed downloads is on) | on | You want them to keep seeding (off). A torrent tagged `holyarrs-keep` in the download app is never failed for stalling |
 | When a download fails and nothing else passes | Ask me | You want HolyArrs to keep looking on its own (**Keep waiting**). Only when no copy is in place |
 | Add matched titles to your Library | off | You want a sure match already in a Downloader added without searching |
 | Automatically import matched external downloads | off | You add torrents in your client yourself, in a HolyArrs category, and want them imported once finished. They need a title match, fill only copies you do not have, and stay in the client. Hands-off mode and Look only folders are respected |

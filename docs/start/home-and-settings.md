@@ -14,7 +14,7 @@ The switch at the top shows **Home** or **System**.
 Until setup is done, Home lists what is left, each linking to its screen:
 
 - Choose a Library folder
-- Add a Source
+- Add an Indexer
 - Add a Downloader
 - Add your first title
 
@@ -49,7 +49,7 @@ HolyArrs still opens on Home while something waits for you there:
 | Group | Pages |
 |---|---|
 | **Activity** | Downloads, History |
-| **System** | Status, Plugins (owner only), Settings |
+| **System** | Status, Add-ons (owner only), Settings |
 
 You see only the pages your account may use.
 
@@ -72,13 +72,13 @@ Open **Settings** from the menu. You see only the screens your account may use, 
 
 | Screen | Use it to |
 |---|---|
-| **Settings > Parts** | Turn Movies, Shows, Music, Subtitles and Requests on or off |
-| **Settings > Movies and TV defaults** | Set what a newly added movie or show gets |
-| **Settings > Appearance** | Theme (**Automatic**, **Dark**, **Light**), **Play trailers by themselves**, **Show Library art on the sign-in page**, and **Ratings**: up to three scores beside the year on title pages. The Library's **Score** sort always uses the members' average, whatever you pick here |
+| **Settings > Features** | Turn Movies, Shows, Music, Subtitles and Requests on or off |
+| **Settings > Folders > Defaults for new titles** | Set what a newly added movie or show gets |
+| **Settings > Look & Language** | Theme (**Automatic**, **Dark**, **Light**), **Play trailers by themselves**, **Show Library art on the sign-in page**, and **Ratings**: up to three scores beside the year on title pages. The Library's **Score** sort always uses the members' average, whatever you pick here |
 | **Settings > Libraries > Folders** | Add and check folders. See [Folders](../folders/) |
 | **Settings > Backups** | Back up, and **Download key kit** |
 
-Turn on **Settings > Appearance > For everyone > Discreet sign-in** for a plain sign-in page. It hides the logo, artwork and remembered accounts on every device. Passwords, enabled sign-in providers such as Plex, and password recovery remain available.
+Turn on **Settings > Look & Language > For everyone > Discreet sign-in** for a plain sign-in page. It hides the logo, artwork and remembered accounts on every device. Passwords, enabled sign-in providers such as Plex, and password recovery remain available.
 
 Motion follows your device's Reduce motion setting.
 

@@ -15,4 +15,4 @@ Go from an empty server to your first title in five steps. Do them in order.
 
 After step 5, [Home and Settings](./home-and-settings/) shows where everything lives.
 
-Coming from Sonarr, Radarr or other apps? Pick **Bring my apps** in step 3. See [Moving from other apps](../migrate/).
+Coming from Sonarr, Radarr or other apps? Pick **Import from my apps** in step 3. See [Moving from other apps](../migrate/).

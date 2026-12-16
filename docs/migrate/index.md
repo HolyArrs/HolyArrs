@@ -17,7 +17,7 @@ HolyArrs only reads the old apps. Nothing in them changes, and your media files 
 
 ## Import your setup
 
-1. Open **Settings > Import from other apps**. You should see four steps in a row at the top.
+1. Open **Settings > Import from Old Apps**. You should see four steps in a row at the top.
 2. **Read your apps:** click **Add an app** for each old app. You should see each app listed with a switch.
 3. **What to import:** turn on the groups you want to bring over.
 4. **Import:** HolyArrs checks what will be added first. Nothing changes yet. Answer any row under **Needs a choice**, then click **Import** and confirm. You can leave the page while it runs.
@@ -42,11 +42,11 @@ Each item below comes over paused or off. Type its secret, check it, then turn i
 
 | Item | Where | What to do |
 | --- | --- | --- |
-| Sources | **Settings > Sources** | Type the key, then resume. |
+| Sources | **Settings > Indexers** | Type the key, then resume. |
 | Downloaders | **Settings > Downloaders** | Type the password or key, then resume. |
-| Alerts | **Settings > Alerts** | Type the link or mail password, then turn on. |
-| Outside lists | **Settings > Outside lists** | Check folder and Pick rules, then turn on. A Trakt list needs your Trakt key first. |
-| People | **Settings > Users and roles** | Send invites. |
+| Alerts | **Settings > Where to Send** | Type the link or mail password, then turn on. |
+| Outside lists | **Settings > Lists & Tracking** | Check folder and Pick rules, then turn on. A Trakt list needs your Trakt key first. |
+| People | **Settings > People** | Send invites. |
 
 A Source, Downloader or Alert that had tags in the old app now serves every title of its kind. Check it before you turn it on.
 
@@ -129,6 +129,7 @@ A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. G
 | [Sonarr and Radarr](sonarr-radarr.md) | Bring over folders, shows, movies and their rules. Do this first. |
 | [Lidarr, Bazarr and Prowlarr](lidarr-bazarr-prowlarr.md) | Bring over music, subtitle languages and Sources. |
 | [Seerr and Overseerr](requests-apps.md) | Bring over people and open requests. |
+| [Profilarr](profilarr.md) | Keep Profilarr or Recyclarr, or bring formats over. |
 | [Read your old apps](what-is-read.md) | See exactly what HolyArrs reads and keeps. |
 | [Import keys from a file](import-secrets.md) | Type many keys at once. |
 

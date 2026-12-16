@@ -14,7 +14,7 @@ Questions and ideas go to the [community forum](https://community.holyarrs.com).
 
 ## Setup
 
-You need Go (version in `go.mod`), Node.js 22 and make.
+You need Go (version in `go.mod`), Node.js 24 and make.
 
     git clone https://github.com/HolyArrs/HolyArrs.git
     cd HolyArrs

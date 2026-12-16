@@ -42,7 +42,7 @@ Find your symptom, read the cause, follow the fix. The examples use the containe
 **Fix:**
 
 1. Open **Settings > Downloaders** and click **Test** on your downloader. It should pass.
-2. Open **Settings > Sources** and click **Test** on each source.
+2. Open **Settings > Indexers** and click **Test** on each source.
 3. On the title, open **Choose a release** to see every result and the reasons it was not picked.
 
 See [Downloaders](../downloads/downloaders/) and [Sources](../downloads/sources/).

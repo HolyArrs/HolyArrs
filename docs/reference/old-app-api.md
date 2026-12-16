@@ -13,10 +13,10 @@ This is a small API made only for those apps. For your own scripts, use the [Hol
 
 It is off by default. While off, every address under `/sonarr/` and `/radarr/` answers 404.
 
-1. Open **Settings > API**.
+1. Open **Settings > API Keys**.
 2. On the **Requests from Seerr and Overseerr** card, switch on **Answer Seerr and Overseerr**.
 3. Click **Make key** next to **Shows**. This is the Sonarr-side key. Copy it now; it is shown once.
-4. Click **Make key** next to **Movies**. This is the Radarr-side key. Copy it too.
+4. Click **Make key** next to **Movies**. This is the Radarr-side key. Copy it too. With Music on, **Make key** next to **Music** does the same for `/lidarr`.
 5. Note the address for each side on the card, such as `/sonarr`. Under a URL base it shows `/holyarrs/sonarr`. Use what the card shows.
 
 Making a key asks for your password again if you have not signed in with it recently. Then set up each app: see [Old-app API clients](../reference/old-app-api-clients/).

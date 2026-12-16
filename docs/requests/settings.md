@@ -6,7 +6,7 @@ level: Setup
 
 Limit how much people ask for and set where approved titles go. Only the owner and admins change these.
 
-Open **Settings > Request rules** (`http://your-server:6262/settings/requests`).
+Open **Settings > Requests** (`http://your-server:6262/settings/requests`).
 
 ## Set weekly limits
 
@@ -25,7 +25,7 @@ Each limit covers a rolling 7 days and counts one kind only. Approvers have no l
 
 ### One person's own limit
 
-Open **Settings > Users and roles**, change the person and set their weekly asks. An empty box uses the default.
+Open **Settings > People**, change the person and set their weekly asks. An empty box uses the default.
 
 ### Where approved titles go
 
@@ -46,7 +46,7 @@ A title counts as anime when its page says so. A quality or folder the person or
 
 ### Both copies from one request
 
-Switch on **Also keep a 4K copy** in **Settings > Movies and TV defaults** and every new movie or show gets a 1080p and a 4K Version, from a request, a Plex watchlist, an Outside list, an import, a connected Radarr or Sonarr style app, or an add by hand. A title already in the Library is not changed. This applies to everyone's requests, including people who may not request 4K. There must be a 4K quality: pick one there, or name one **4K**.
+Switch on **Also keep a 4K copy** in **Settings > Folders > Defaults for new titles** and every new movie or show gets a 1080p and a 4K Version, from a request, a Plex watchlist, an Outside list, an import, a connected Radarr or Sonarr style app, or an add by hand. A title already in the Library is not changed. This applies to everyone's requests, including people who may not request 4K. There must be a 4K quality: pick one there, or name one **4K**.
 
 ### Approvals
 
@@ -85,7 +85,7 @@ With **Let people pick more than one** on, people tap as many Quality tiles as t
 **Cause:** the value is outside 0 to 1000.
 
 **Symptom:** someone still hits a limit after you raised it.
-**Cause:** they have their own limit. **Fix:** clear it in **Settings > Users and roles**.
+**Cause:** they have their own limit. **Fix:** clear it in **Settings > People**.
 
 ## For experts
 

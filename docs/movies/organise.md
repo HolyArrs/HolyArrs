@@ -61,7 +61,7 @@ The preview says why it skips a file:
 :::caution
 **Also delete its files** moves files to the holding folder. HolyArrs removes them for good after 7 days by default.
 
-With **Settings > Naming and files > Delete files at once** on, deleted and replaced files skip the holding folder and are removed for good, with no way to take them back. It is off by default.
+With **Settings > Naming > Delete files at once** on, deleted and replaced files skip the holding folder and are removed for good, with no way to take them back. It is off by default.
 :::
 
 1. Open the movie and press **Delete**.
@@ -90,13 +90,13 @@ The file and the subtitles beside it move to `.holyarrs-replaced`, so **Recently
 
 Once a day HolyArrs checks the Library on disk. A file that disappeared is marked missing, and one that comes back is marked present. By default HolyArrs does not download a missing file again by itself. It can still replace it with a better copy while the movie wants one.
 
-**Deleted movies** under **Settings > Naming and files** changes that. With **Stop looking for them**, a movie whose file a rescan finds deleted gets **Keep up to date** turned off. A movie with more than one Version keeps it while another Version's file is still on disk; only the Version whose file went stops. This is Radarr's "Unmonitor deleted movies". The import from Radarr carries your choice over. With **Look for them again**, the movie is wanted again, as in Radarr with that switch off; the missing file stays listed, so it can come back. A protected copy is never looked for again, and when most of a Library folder's files are gone at once nothing is marked missing, so a drive that dropped never starts downloads. Whichever you pick, a search you start looks for a new copy, unless the copy is protected: remove its protection first.
+**Deleted movies** under **Settings > Naming** changes that. With **Stop looking for them**, a movie whose file a rescan finds deleted gets **Keep up to date** turned off. A movie with more than one Version keeps it while another Version's file is still on disk; only the Version whose file went stops. This is Radarr's "Unmonitor deleted movies". The import from Radarr carries your choice over. With **Look for them again**, the movie is wanted again, as in Radarr with that switch off; the missing file stays listed, so it can come back. A protected copy is never looked for again, and when most of a Library folder's files are gone at once nothing is marked missing, so a drive that dropped never starts downloads. Whichever you pick, a search you start looks for a new copy, unless the copy is protected: remove its protection first.
 
 If a whole Library folder is gone, or most of its files vanish at once, HolyArrs warns you and marks nothing missing. This covers a disk that did not mount.
 
 ### File names
 
-A colon becomes " - " by default, because Windows and many shares cannot store colons. "Dune: Part Two" is filed as "Dune - Part Two". Change this, and the patterns, under **Settings > Naming and files**.
+A colon becomes " - " by default, because Windows and many shares cannot store colons. "Dune: Part Two" is filed as "Dune - Part Two". Change this, and the patterns, under **Settings > Naming**.
 
 ## If it does not work
 
@@ -115,7 +115,7 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 
 ## For experts
 
-<details class="ha-more"><summary>Settings reference: Settings > Naming and files</summary>
+<details class="ha-more"><summary>Settings reference: Settings > Naming</summary>
 
 **Where files go**
 

@@ -7,7 +7,7 @@ sidebar: { order: 4, label: "Step 4 of 5: Connect" }
 
 Connect one downloader and one source. When both pass **Test**, HolyArrs can find and fetch titles.
 
-HolyArrs does not download by itself. A **downloader** (qBittorrent, SABnzbd and others) fetches files. A **source** is a feed HolyArrs searches for releases. Six torrent sites are built in (Knaben, TorrentsCSV, SubsPlease, Nyaa, YTS and IPTorrents); for other sites, link Prowlarr or Jackett.
+HolyArrs does not download by itself. A **downloader** (qBittorrent, SABnzbd and others) fetches files. A **source** is a feed HolyArrs searches for releases. Many torrent sites are [built in](../downloads/built-in-sites.md); for other sites, link Prowlarr or Jackett.
 
 ## Before you start
 
@@ -37,7 +37,7 @@ HolyArrs does not download by itself. A **downloader** (qBittorrent, SABnzbd and
 
 ## Link Prowlarr or Jackett
 
-1. Open **Settings > Sources** and find the **Prowlarr or Jackett** card.
+1. Open **Settings > Indexers** and find the **Prowlarr or Jackett** card.
 2. Press **Link** and pick **Prowlarr** or **Jackett**.
 3. Type the **Address**. Usual ports: `9696` for Prowlarr, `9117` for Jackett. For Jackett, include its base path if you use one.
 4. Paste the **API key**. Prowlarr: **Settings > General**. Jackett: its main page.
@@ -95,7 +95,7 @@ Stored keys are encrypted and never shown again. Moving a downloader to a new ho
 
 <details class="ha-more"><summary>Sources by hand</summary>
 
-HolyArrs reads Torznab (torrents), Newznab (Usenet) and RSS (newest only, no search) feeds itself, and 4 torrent sites directly: pick **Built-in site** under **Kind of feed**, then the **Site**, and skip the **Address** and **Key** (only IPTorrents needs your own user ID and passkey). **Settings > Sources > Add a Source**, pick **Kind of feed**, paste **Address** and **Key**, tick **Reach the local network** for a feed on your home network, **Save**. It tests right away. Full page: [Sources](../../downloads/sources/).
+HolyArrs reads Torznab (torrents), Newznab (Usenet) and RSS (newest only, no search) feeds itself, and many torrent sites directly: pick **Built-in site** under **Kind of feed**, then the **Site**, and skip the **Address** and **Key** (only IPTorrents needs your own user ID and passkey). **Settings > Indexers > Add an Indexer**, pick **Kind of feed**, paste **Address** and **Key**, tick **Reach the local network** for a feed on your home network, **Save**. It tests right away. Full page: [Sources](../../downloads/sources/).
 
 </details>
 

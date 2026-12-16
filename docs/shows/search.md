@@ -64,7 +64,7 @@ An episode is looked for only when **Keep up to date** is on for the show, its s
 - When a pack and single episodes are equally good, the pack wins.
 - A release with more than one season is turned away unless you allow it.
 
-Change these on **Settings > Search**, see the settings reference below.
+Change these on **Settings > Searching**, see the settings reference below.
 
 ### Shows that take a few episodes at a time
 
@@ -109,7 +109,7 @@ For downloads that fail or stall, see [Show downloads](downloads.md).
 
 ## For experts
 
-<details class="ha-more"><summary>Settings reference: Settings > Search</summary>
+<details class="ha-more"><summary>Settings reference: Settings > Searching</summary>
 
 | Setting | What it does | Default | Change it when |
 | --- | --- | --- | --- |

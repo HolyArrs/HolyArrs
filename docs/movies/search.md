@@ -100,7 +100,7 @@ Some Sources give no size or post date. Automatic searches then show "size unkno
 
 **Nothing is found.**
 Cause: a Source is down, or the Pick rules turn everything away.
-Fix: test your Sources on **Settings > Sources**, then use **Choose a release** to read why each release failed.
+Fix: test your Sources on **Settings > Indexers**, then use **Choose a release** to read why each release failed.
 
 **The movie is never searched at night.**
 Cause: **Keep up to date** is off, or the movie is not out.
@@ -116,7 +116,7 @@ For downloads that fail or stall, see [Movie downloads](downloads.md).
 
 ## Settings
 
-<details class="ha-more"><summary>Settings reference: Settings > Search</summary>
+<details class="ha-more"><summary>Settings reference: Settings > Searching</summary>
 
 The page also has **Check feeds now** and **Find a better copy for all**, which start at once.
 
@@ -124,13 +124,13 @@ The page also has **Check feeds now** and **Find a better copy for all**, which 
 | --- | --- | --- | --- |
 | Titles to search each night | Longest unsearched first, 0 to 500. 0 turns it off. | 20 | Your Sources limit searches, or you have a large backlog. |
 | Also find better copies each night | The nightly search also covers titles below Good enough. | Off | You want upgrades without waiting for feeds. |
-| Check Source feeds every (minutes) | 10 to 120. 0 turns them off. | 15 | A Source limits requests. |
+| Check Indexer feeds every (minutes) | 10 to 120. 0 turns them off. | 15 | A Source limits requests. |
 | Turn down Releases posted before release | The early check. | On | Rarely. |
 | Hours a Release may be early | Grace for time zones, 0 to 720. | 24 | Good releases get turned away as early. |
 | Turn down fakes by size and file type | Size and file kind checks, and the empty and cut-off file checks at import. | On | Rarely. |
 | Turn down downloads with the wrong audio | When every audio track names its language and the Version's languages are not all there, the Release is turned down for that movie or episode, removed like a failed download and the search runs again. A file with an unnamed or unreadable track still waits in Review, and so does a Release you chose yourself. | Off | Names like MULTi or DUAL often bring files without your language. |
 | Check file sizes at import | Smallest sizes and the release size check at import. | On | Rarely. |
-| Smallest video file to place (MB) | 0 uses 1 MB per minute of the movie. Any other value replaces that. | 0 | Short films get refused. |
+| Smallest video file to import (MB) | 0 uses 1 MB per minute of the movie. Any other value replaces that. | 0 | Short films get refused. |
 | Hold Releases of unknown size or date for you | Automatic searches keep such releases for your choice. | Off | Your Sources often omit size or date. |
 
 </details>

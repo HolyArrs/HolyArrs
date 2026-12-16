@@ -15,7 +15,7 @@ Seerr, Overseerr, Bazarr, Unpackerr, Prowlarr, Helmarr and the Homepage Sonarr w
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Every call answers 404 | The feature is off, or the address is wrong | Switch on **Answer Seerr and Overseerr** in **Settings > API**. Copy the address from the card, URL base included. |
+| Every call answers 404 | The feature is off, or the address is wrong | Switch on **Answer Seerr and Overseerr** in **Settings > API Keys**. Copy the address from the card, URL base included. |
 | 401 | Key wrong or replaced | Make a new key and paste it into the app. |
 | 403 | The key's owner is turned off or can't manage the Library. Prowlarr also needs permission to change settings. | Make a new key as someone with both permissions. |
 | A `hak_` key is refused | HolyArrs API keys don't work here | Use the keys from the **Requests from Seerr and Overseerr** card. |

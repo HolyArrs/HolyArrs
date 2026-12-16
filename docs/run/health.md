@@ -10,14 +10,14 @@ HolyArrs checks itself on a timer and tells you when something is wrong.
 ## See the checks
 
 1. Open **Home**. Anything that needs a look shows there.
-2. For the full list, open **Settings > Health checks**. Each result shows its state and since when.
+2. For the full list, open **Settings > Maintenance**. Each result shows its state and since when.
 3. Select **Check again** to run every check now. You should see the results refresh.
 
 Checks run every 5 minutes, at start, and right after an import is refused for lack of space. The **Status** page at `/health` shows free space per Library folder, and the date its disk is full.
 
 ## When a disk will be full
 
-HolyArrs keeps one free space reading a day for each Library folder, taken from the health check. From the last 30 days it works out how fast the disk usually fills, so one clean-up or one odd day does not change it much,, and the **Status** page shows **Full around** a date next to the free space. Nothing shows while there are fewer than 7 days of readings, when the disk is not filling, or when the date is more than a year away.
+HolyArrs keeps one free space reading a day for each Library folder, taken from the health check. From the last 30 days it works out how fast the disk usually fills, so one clean-up or one odd day does not change it much, and the **Status** page shows **Full around** a date next to the free space. Nothing shows while there are fewer than 7 days of readings, when the disk is not filling, or when the date is more than a year away.
 
 ## What each check means
 
@@ -43,7 +43,7 @@ Create an [Alert](../users/alerts.md) with the **Health** moment. You get one me
 
 ## Choices
 
-On **Settings > Health checks**. **Check every** and **Alert after** sit under the card's advanced part.
+On **Settings > Maintenance**. **Check every** and **Alert after** sit under the card's advanced part.
 
 | Setting | Default | Change it when |
 |---|---|---|

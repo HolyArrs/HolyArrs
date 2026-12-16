@@ -9,13 +9,13 @@ A Kid account is a member with an age-rating limit. They see and ask for only mo
 
 ## Make a Kid account
 
-1. Turn off **Skip sign-in on my local network** in **Settings > Sign-in and security**. With it on, everyone at home is the owner, so a limit cannot be set. See [Sign-in and passwords](sign-in.md).
-2. Open **Settings > Users and roles** and start an invite as a **Member**.
+1. Turn off **Skip sign-in on my local network** in **Settings > Sign-in**. With it on, everyone at home is the owner, so a limit cannot be set. See [Sign-in and passwords](sign-in.md).
+2. Open **Settings > People** and start an invite as a **Member**.
 3. Pick an age limit, for example **PG**.
 4. Keep only **Request titles**, plus **Movie requests approved without waiting** or **Show requests approved without waiting** if you want.
 5. Make the link and give it to the child. You should see the invite listed as open. See [Users and roles](roles.md#invite-someone).
 
-To limit an existing member, pick a limit on their row in **Settings > Users and roles**. It applies from their next click, with no sign-out, and their API keys follow it.
+To limit an existing member, pick a limit on their row in **Settings > People**. It applies from their next click, with no sign-out, and their API keys follow it.
 
 ## Choices
 
@@ -80,7 +80,7 @@ Asking above the limit is refused with their own limit named, for example "This 
 **Fix:** make them a member first.
 
 **Symptom:** the child got in with a second account.
-**Cause:** Plex, Jellyfin and single sign-on can let new people join as ordinary members with no limit. **Settings > Users and roles** warns when a Kid account exists and joining is open.
+**Cause:** Plex, Jellyfin and single sign-on can let new people join as ordinary members with no limit. **Settings > People** warns when a Kid account exists and joining is open.
 **Fix:** link the child's outside accounts to their Kid account, or let only listed names join.
 
 ## For experts

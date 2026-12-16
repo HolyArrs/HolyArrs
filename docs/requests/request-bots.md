@@ -13,7 +13,7 @@ Every ask goes through the normal request rules: permissions, weekly limits and 
 
 It is off by default. While off, every address under `/seerr/` answers 404. Only the owner and admins change it.
 
-1. Open **Settings > API**.
+1. Open **Settings > API Keys**.
 2. On the **Requests from Seerr and Overseerr** card, switch on **Answer request bots**.
    You should see a row named **Add HolyArrs to the bot as Seerr or Overseerr**.
 3. Click **Make key**. Making a key asks for your password again if you have not signed in with it recently.

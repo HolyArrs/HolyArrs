@@ -82,19 +82,7 @@ Fix: remove it with **Add its Release to Turned down** on.
 
 ## Settings
 
-<details class="ha-more"><summary>Settings reference: Settings > Downloaders</summary>
-
-| Setting | What it does | Default | Change it when |
-| --- | --- | --- | --- |
-| Stalled after (hours) | When a row counts as stalled, 0.1 to 168. Queued or paused time does not count, and neither does time the Downloader was away or checking the torrent. | 6 | Slow, rare releases get flagged too early. |
-| Try the next Release after (hours) | When a stalled download gives way to the next release, counted from the last progress. At least the stalled time, at most 720. While you leave it as it was, it follows a higher Stalled after (hours) as you type, and goes back when you lower that again. If you changed it yourself and it is still lower, the save is refused and points to it. | 24 | You prefer to wait longer for rare releases. |
-| Remove failed downloads from the Downloader | Removes failed downloads and their files. | On | You want to inspect failed downloads. |
-| When a download fails and nothing else passes | Ask me sends the movie to Review. Keep waiting looks for it again in the feed check and the nightly search. Only when no copy is in place. | Ask me | You would rather wait for a new release than decide. |
-| Replace downloads removed outside HolyArrs | Off sends those movies to Review. | On | You remove downloads by hand on purpose. |
-| Try the next Downloader | When one Downloader fails, the next of the same kind takes the release. | On | You want one Downloader only. |
-| When you remove a download | Where the Remove box starts: what happens in the download app (Remove it, Leave it there), and to this release (Block, search again; Block it only; Don't block it). | Remove it; Block, search again | Your usual choice differs. |
-
-</details>
+Failed and stalled downloads follow [When downloads go wrong](../downloads/downloaders.md).
 
 ## Related
 

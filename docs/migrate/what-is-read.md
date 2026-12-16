@@ -11,7 +11,7 @@ A **read** is HolyArrs's copy of one app's setup. It is kept until you import it
 
 ## Read an app
 
-1. Open **Settings > Import from other apps** and click **Add an app**.
+1. Open **Settings > Import from Old Apps** and click **Add an app**.
 2. Pick the app, then type its address and API key.
 3. Click **Check connection**. You should see the app and version within a few seconds.
 4. Start the read. A big library takes a few minutes. **Stop reading** stops it; closing the sheet does not.

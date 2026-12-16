@@ -19,8 +19,8 @@ HolyArrs tells the server to look at a folder again after it imports, renames or
 1. Open **Settings > Media servers**.
 2. Select **Add a media server**.
 3. Enter a **Name**. Each server needs its own, up to 80 characters.
-4. Pick the **Kind**: Plex, Jellyfin, Emby or Silo. You cannot change it later.
-5. Enter the **Address** with `http` or `https`, such as `http://192.168.1.10:32400` for Plex, `http://192.168.1.10:8096` for Jellyfin and Emby, or `http://192.168.1.10:8090` for Silo.
+4. Pick the **Kind**: Plex, Jellyfin, Emby, Silo, Kodi or Navidrome / Subsonic. You cannot change it later.
+5. Enter the **Address** with `http` or `https`, such as `http://192.168.1.10:32400` for Plex, `http://192.168.1.10:8096` for Jellyfin and Emby, `http://192.168.1.10:8090` for Silo, or `http://192.168.1.10:4533` for Navidrome.
 6. Paste the **Plex token**, or the **API key** for Jellyfin, Emby and Silo.
 7. Select **Save**, then **Test** on the new card. You should see the library names (Plex), the server name and version (Jellyfin, Emby), or Silo and its version.
 
@@ -35,6 +35,10 @@ HolyArrs asks Kodi to scan each new folder and to clean out removed ones. The co
 - **Watched**: with **Read watch history** on, HolyArrs reads what Kodi has played every 30 minutes. Kodi keeps one play count for the profile in use, not one per person, so it shows as one account. It counts in your Watched marks (the owner's), in **Watched by anyone** and in watched clean-up.
 - **Marking watched (API)**: the owner can mark a movie or an episode with `PUT /api/v1/titles/{id}/watched`, for example `{"watched": true, "season": 1, "episode": 2}` (leave out `season` and `episode` for a movie, add `last_played` for an earlier time). HolyArrs writes it to Kodi within 30 minutes, and keeps trying while Kodi is off. A play Kodi saw after that time wins.
 - Kodi stores times without a time zone, so run HolyArrs with the same time zone as the Kodi box (`TZ`).
+
+## Navidrome or Subsonic
+
+For music. Enter its address (usually port `4533`), user name and password. HolyArrs tells it to look again after music changes.
 
 ## Silo (preview)
 
@@ -62,7 +66,7 @@ A plugin can connect HolyArrs to a media server it knows how to talk to. The plu
 If no plugin is listed, none of your installed plugins can act as a media server yet; **Go to Add-ons** opens the Add-ons page.
 
 - **Choices**: [Update it after](#update-it-after), [Paths](#paths) and [Send updates](#send-updates) work as for the other kinds. There is no address for browsers: the plugin gives the **Open in** link for each title itself, named after the server.
-- **People**: the owner links people to their account on the server in **Settings > Users**. There is no sign-in with a plugin's server.
+- **People**: the owner links people to their account on the server in **Settings > People**. There is no sign-in with a plugin's server.
 - **Watched**: with **Read watch history** on, HolyArrs reads it from the plugin. If a read comes back empty, or with under half the rows the last read kept, HolyArrs keeps the old rows and the card says why, so a plugin that broke never wipes what you watched.
 - **Plugin stopped**: while the plugin isn't running, the card shows **plugin not running**, updates wait, and nothing read before is lost. Start the plugin again on the **Plugins** page.
 
@@ -120,7 +124,7 @@ A show counts as owned as a whole for now. Asking for the whole show is turned d
 
 #### Better copies of owned titles
 
-For Plex, Jellyfin and Emby, HolyArrs also reads the quality the server reports, every 6 hours: resolution, HDR, video codec and audio codec. Plex names HDR only per item, so HolyArrs asks it for 4K copies only. The page of an owned title that is not in your Library shows it. When it is below good enough in your [pick rules](pick-rules.md), people who manage the Library see **Better copy**. It adds the title, and only a release better than the copy on the server is downloaded. A show keeps just the episodes on the server that are below good enough, in aired order; missing episodes, ones still to air and new seasons are not downloaded unless you switch them on.
+For Plex, Jellyfin and Emby, HolyArrs also reads the quality the server reports, every 6 hours: resolution, HDR, video codec and audio codec. Plex names HDR only per item, so HolyArrs asks it for 4K copies only. The page of an owned title that is not in your Library shows it. When it is below good enough in your **Quality Rules**, people who manage the Library see **Better copy**. It adds the title, and only a release better than the copy on the server is downloaded. A show keeps just the episodes on the server that are below good enough, in aired order; missing episodes, ones still to air and new seasons are not downloaded unless you switch them on.
 
 A title the server no longer has stops counting at the next read. Switching a library off, switching the server off or removing it stops counting its titles. The card shows how many movies and shows the last read found, and when.
 

@@ -26,7 +26,7 @@ You can also skip Profilarr and bring the formats and profiles straight from Son
 
 ## Connect Profilarr
 
-1. Open **Settings > API**. On the **Requests from Seerr and Overseerr** card, switch on **Answer Seerr and Overseerr**. You should see a row for **Shows** and one for **Movies**.
+1. Open **Settings > API Keys**. On the **Requests from Seerr and Overseerr** card, switch on **Answer Seerr and Overseerr**. You should see a row for **Shows** and one for **Movies**.
 2. Click **Make key** next to **Shows**. Copy the key now; it is shown once.
 3. Click **Make key** next to **Movies**. Copy that key too.
 4. In Profilarr, add a Sonarr server. Use HolyArrs's address and port with `/sonarr` at the end, such as `http://your-server:6262/sonarr`, and the **Shows** key.
@@ -67,7 +67,7 @@ Recyclarr finds a profile by its name, ignoring case. If a profile in your Recyc
 
 No Profilarr? Bring the formats and profiles over once.
 
-1. Open **Settings > Import from other apps** and read Sonarr or Radarr. See [Sonarr and Radarr](sonarr-radarr.md).
+1. Open **Settings > Import from Old Apps** and read Sonarr or Radarr. See [Sonarr and Radarr](sonarr-radarr.md).
 2. At **What to import**, leave **Pick rules** on. You should see **Bring formats and scores** under it.
 3. Leave **Bring formats and scores** on. Each profile that scores formats becomes its own Pick rules, with those formats as traits.
 4. Import. Each set of Pick rules lists **Traits** it got and what was **Left out**.

@@ -150,7 +150,7 @@ Someone asks for a title. HolyArrs searches your Sources, picks the best release
 
 - **Downloaders:** qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet
 - **Media servers:** Plex, Jellyfin, Emby
-- **Sources:** any Torznab or Newznab indexer, or Prowlarr or Jackett
+- **Sources:** built-in torrent sites (no Prowlarr or Jackett needed), any Torznab or Newznab indexer, or Prowlarr or Jackett
 - **Imports your setup from:** Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Seerr, Overseerr, qBittorrent, SABnzbd
 
 <a id="moving"></a>

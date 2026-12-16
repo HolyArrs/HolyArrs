@@ -28,7 +28,7 @@ Put it on the same Docker network as HolyArrs. It listens on port `8191`.
 1. Open **System > Add-ons** and select **Install** on the **FlareSolverr** card. It asks for the bot-check action and shows "Sees everything sent through it": it is handed each page it opens, the Source's key included.
 2. Open the plugin. Under **Your choices**, type `flaresolverr:8191` in **Also allow your own server**, and select **Save**. The plugin reaches nothing else.
 3. Select **Settings** and set **FlareSolverr address** to `http://flaresolverr:8191`. That is the default, so leave it if your container has that name. Select **Save**.
-4. Open **Settings > Sources**. On each Source with a key, type the key (and the proxy password, if it has one) again and save. HolyArrs hands a key only to the bot-check plugin it was typed for.
+4. Open **Settings > Indexers**. On each Source with a key, type the key (and the proxy password, if it has one) again and save. HolyArrs hands a key only to the bot-check plugin it was typed for.
 5. On a **Blocked** Source, select **Try now**. You should see **Working**.
 
 ## What it does and does not do
@@ -37,7 +37,7 @@ Put it on the same Docker network as HolyArrs. It listens on port `8191`.
 - When the Source has a proxy, FlareSolverr is told to use it too, so the site sees one address.
 - The page must be on the Source's own site, and the Source's **Reach the local network** setting still holds. HolyArrs checks this before and after FlareSolverr opens the page.
 - FlareSolverr gets 60 seconds per page.
-- It does not turn a website into a feed. A site with no feed of its own, such as 1337x, still needs Jackett or Prowlarr: add the site there (both can use FlareSolverr too), then link that app on **Settings > Sources**.
+- It does not turn a website into a feed. A site with no feed of its own, such as 1337x, still needs Jackett or Prowlarr: add the site there (both can use FlareSolverr too), then link that app on **Settings > Indexers**.
 - The plugin never writes a page's address, its key or a cookie in the log.
 
 ## If it does not work

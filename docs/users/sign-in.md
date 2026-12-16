@@ -5,11 +5,11 @@ level: Setup
 sidebar: { order: 1 }
 ---
 
-Decide how people sign in: password length, a home-network shortcut, and outside sign-in. Only the owner changes these, in **Settings > Sign-in and security**.
+Decide how people sign in: password length, a home-network shortcut, and outside sign-in. Only the owner changes these, in **Settings > Sign-in**.
 
 ## Set the shortest password
 
-1. Open **Settings > Sign-in and security > Passwords**.
+1. Open **Settings > Sign-in > Passwords**.
 2. Type a number from 4 to 64. The default is 8.
 3. Select **Save**. You should see the new number stay after a reload.
 
@@ -23,7 +23,7 @@ HolyArrs slows repeated wrong sign-ins, but a short password is still easy to gu
 
 Devices on your home network open HolyArrs as the person you pick, with no password. Off by default.
 
-1. Open **Settings > Sign-in and security > Local network**.
+1. Open **Settings > Sign-in > Local network**.
 2. Under **Who opens HolyArrs at home**, pick a person. The owner is picked by default; pick a Kid profile if children use this network.
 3. List your **Home networks**, one per line, up to 32. Use a range (`192.168.1.0/24`, `fd00::/8`) or one address (`192.168.1.20`). Each line is checked as you type, with a fix for each typo. **Add usual home ranges** adds `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` and `fc00::/7`. Tick **Also my Tailscale range** to add `100.64.0.0/10`; only do this if the tailnet is yours alone, since a shared tailnet lets other people in too.
 4. Turn the switch on and save. The card shows your own address and whether it is covered.
@@ -63,7 +63,7 @@ People who use Silo can sign in to HolyArrs with their Silo name and password. H
 
 One OpenID Connect provider can sign people in. It shows as a button on the sign-in page.
 
-1. Open **Settings > Sign-in and security > Single sign-on**.
+1. Open **Settings > Sign-in > Single sign-on**.
 2. Type the provider's issuer and select **Test**. No secret is sent for the test.
 3. Type the client id and client secret. Tick **Public client** if the provider uses no secret.
 4. Copy the **Callback address** and register that exact address at the provider.
@@ -99,7 +99,7 @@ You type the secret again. Old links are removed and everyone who used single si
 ### Unlink a sign-in
 
 - Your own: **My account > Linked sign-ins > Unlink**. It needs a recent password confirmation, and is refused if it is your only way in.
-- Anyone's: the owner uses **Settings > Users and roles**. If it is the person's only way in, HolyArrs asks once more.
+- Anyone's: the owner uses **Settings > People**. If it is the person's only way in, HolyArrs asks once more.
 
 Unlinking signs out the devices that used it. If joining is open, the same person can come back as a new member. Turn joining off to keep them out.
 
