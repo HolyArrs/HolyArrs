@@ -2228,6 +2228,7 @@
           },
           "fail_dangerous": {
             "default": true,
+            "description": "always true: a download that holds programs or fakes always fails; kept for older clients, a saved value is ignored",
             "type": "boolean"
           },
           "failed_nothing_passes": {
