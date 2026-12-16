@@ -29,7 +29,7 @@ Seerr stores keys in plain text in its settings file. That is why **Let these ap
 
 | Setting | What it does | Default |
 |---|---|---|
-| **Answer Seerr and Overseerr** | Turns `/sonarr` and `/radarr` on or off together. | Off |
+| **Answer Seerr and Overseerr** | Turns `/sonarr`, `/radarr` and `/lidarr` on or off together. | Off |
 | **Make key** / **New key** | Makes the key for that side. A new key stops the old one at once. | |
 | **Remove key** | Deletes that side's key. Apps using it are refused. | |
 | **Let these apps delete files** | When off, removing a title in an app leaves the files, and deleting one episode or movie file is refused. When on, files go to the holding folder first, like every HolyArrs delete. | Off |
@@ -75,7 +75,8 @@ Signed in with your password. Key calls need a recent password sign-in.
 | Let apps delete files | `PUT /api/v1/settings/old-app-api` with `{"delete_files": true}` |
 | Make the Sonarr-side key | `POST /api/v1/settings/old-app-api/keys/sonarr` |
 | Make the Radarr-side key | `POST /api/v1/settings/old-app-api/keys/radarr` |
-| Remove a key | `DELETE /api/v1/settings/old-app-api/keys/sonarr` (or `radarr`) |
+| Make the Music key | `POST /api/v1/settings/old-app-api/keys/lidarr` |
+| Remove a key | `DELETE /api/v1/settings/old-app-api/keys/sonarr` (or `radarr`, `lidarr`) |
 
 </details>
 

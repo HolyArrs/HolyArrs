@@ -25,7 +25,7 @@ Devices on your home network open HolyArrs as the person you pick, with no passw
 
 1. Open **Settings > Sign-in > Local network**.
 2. Under **Who opens HolyArrs at home**, pick a person. The owner is picked by default; pick a Kid profile if children use this network.
-3. List your **Home networks**, one per line, up to 32. Use a range (`192.168.1.0/24`, `fd00::/8`) or one address (`192.168.1.20`). Each line is checked as you type, with a fix for each typo. **Add usual home ranges** adds `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` and `fc00::/7`. Tick **Also my Tailscale range** to add `100.64.0.0/10`; only do this if the tailnet is yours alone, since a shared tailnet lets other people in too.
+3. List your **Home networks**, one per line, up to 32. Use a range (`192.168.1.0/24`, `fd00::/8`) or one address (`192.168.1.20`). Each line is checked as you type, with a fix for each typo. **Add usual home ranges** adds `10.0.0.0/8`, `172.16.0.0/12`, `192.168.0.0/16` and `fc00::/7`. Tick **Add my Tailscale range** to add `100.64.0.0/10`; only do this if the tailnet is yours alone, since a shared tailnet lets other people in too.
 4. Turn the switch on and save. The card shows your own address and whether it is covered.
 
 The visitor gets the picked person's role and limits. If that person is removed or turned off, everyone signs in again until you pick someone else. While any [Kid account](kids.md) or open age-limited invite exists, only a Kid can be picked. Making API keys, changing sign-in settings, reading or replacing secrets and restoring backups still ask for a password. Scripts that change things need an API key; a local visit alone is refused.
@@ -137,14 +137,14 @@ If a reverse proxy already signs people in, HolyArrs accepts the name it passes.
   - The id is the 32-character Jellyfin user id (letters a to f and digits; capitals and the usual UUID dashes are accepted and cleaned up). A header sent twice or holding anything else refuses the sign-in. With no header, the person signs in by name.
   - With joining off, an unknown proxy name is refused whatever id it sends. A known proxy name is still checked against its id, and gets one saved if it had none.
   - With joining on, a new proxy name whose id belongs to a person who has no proxy link yet (for example someone who so far signed in on the Jellyfin page) joins that person's account instead of making a second one. The change is recorded on the Events page and in the log.
-  - A person who already has a proxy link keeps it. A different proxy name that presents their id is refused, so a renamed proxy name does not move the account. The person can link the new name themselves from **My account > Link trusted proxy sign-in**.
+  - A person who already has a proxy link keeps it. A different proxy name that presents their id is refused, so a renamed proxy name does not move the account. The person can link the new name themselves from **My account > Linked sign-ins > Link > Trusted proxy**.
   - A new proxy person is linked to their Jellyfin id. A person who joined through the proxy before the header was set gets the id added the next time they sign in.
   - A member an import brought over who has not signed in yet is not turned on by the proxy; a new proxy name gets its own account, as without the header. That member is turned on by their first Jellyfin sign-in.
   - When a proxy name that already has a link arrives with an id, the id must be theirs. If it belongs to a different person, or the person is linked to a different Jellyfin id, the sign-in is refused and nothing changes for either. This stops a Jellyfin user who later carries someone's old name from getting their account.
   - The first id seen for a person is the one kept. Turn the header on before any Jellyfin names are reused. If a name was handed to someone else before its owner signed in with the header, the new holder's id is saved to that account. An admin can then remove the link and rename the account.
   - Left empty, the header is ignored.
 
-Keep HolyArrs reachable only through that proxy. Trusting a proxy address means trusting every name it sends. Link it to an account from **My account > Link trusted proxy sign-in**.
+Keep HolyArrs reachable only through that proxy. Trusting a proxy address means trusting every name it sends. Link it to an account from **My account > Linked sign-ins > Link > Trusted proxy**.
 
 </details>
 

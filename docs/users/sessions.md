@@ -7,7 +7,7 @@ sidebar: { order: 4 }
 
 ## Sign out a device
 
-1. Open **My account > Signed-in devices**. Each row shows a device name such as "Firefox on Windows", when it signed in and when it was last used. Yours says **This device**.
+1. Open **My account > Devices**. Each row shows a device name such as "Firefox on Windows", when it signed in and when it was last used. Yours says **This device**.
 2. Select **Sign out** on a row. You should see the row disappear; that device's next click goes to sign-in.
 3. Or select **Sign out all other devices** to keep only this one.
 

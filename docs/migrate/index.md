@@ -59,7 +59,7 @@ To type many keys at once, see [Import keys from a file](import-secrets.md).
 - **Media files.** The import never moves, renames, copies or deletes a file.
 - **Keys, passwords, tokens and cookies.** The Import step and the report list each under **Keys to type again**.
 - **Settings with no match here.** Each one is on the **not imported** list with its reason.
-- **History.** The old apps' history is not read. The person who asked for a title does come over.
+- **Older history.** Sonarr and Radarr bring their newest 5,000 sent, imported and failed downloads each, onto each title's History. Other history, and Lidarr's, is not read. The person who asked for a title does come over.
 
 ## If it does not work
 
@@ -118,7 +118,7 @@ Body of plan, dry-run and moves (moves also take `"plan_hash"`):
 }
 ```
 
-A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `outside_lists`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
+A person choice is `owner` (old app's owner only), `admin`, `merge` or `skip`. Groups you can skip: `folders`, `pick_rules`, `titles`, `never_add`, `turned_down`, `outside_lists`, `sources`, `downloaders`, `naming`, `subtitles`, `people`, `wishlist`, `alerts`.
 
 </details>
 

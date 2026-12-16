@@ -9,7 +9,7 @@ Call the same JSON API the web app uses, under `/api/v1`, from your own scripts.
 
 ## Make your first call
 
-1. Open **Settings > API Keys** and make a key with only the scopes it needs. Copy it now, because it is shown once.
+1. Open **Settings > API Keys** and make a key. Copy it now, because it is shown once. A key made there has the `all` scope. For a narrower one, call `POST /api/v1/auth/keys` once with that key and `{"label": "monitor", "scopes": ["health_read"]}`, then revoke the first key.
 2. Send it in the `X-Api-Key` header on every call. Never put it in the address.
 3. Call the base address `http://your-server:6262/api/v1`. Under a URL base of `/holyarrs`, call `http://your-server:6262/holyarrs/api/v1`.
 

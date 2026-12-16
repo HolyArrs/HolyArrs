@@ -157,19 +157,19 @@ Someone asks for a title. HolyArrs searches your Sources, picks the best release
 
 ## 🚚 Bring your old setup with you
 
-Open **Settings > Import from Old Apps**, add each old app's address and API key (or a backup zip), pick what comes over, then select **Import**. You can undo an import later.
+Open **Settings > Import from Old Apps**, add each old app's address and API key (qBittorrent: or user name and password), or a backup zip, pick what comes over, then select **Import**. You can undo an import later.
 
 | From | What comes over |
 |---|---|
 | Sonarr, Radarr, Lidarr | Library folders, titles, quality profiles as Pick rules, exclusions, naming, indexers and download clients |
 | Prowlarr | Indexers as Sources |
-| Bazarr | Default subtitle languages |
+| Bazarr | Default subtitle languages and subtitle sites that need no account |
 | Seerr, Overseerr | People and their waiting or approved requests |
 | qBittorrent, SABnzbd | Downloaders |
 
 HolyArrs only reads your old apps and changes nothing in them, so you can run both side by side until you trust it.
 
-Keys and passwords stay behind; you type them in again or import them from a file. Custom formats come over as traits of the Pick rules that score them; tags and history don't. Media files never move. Step by step: [Import from other apps](https://docs.HolyArrs.com/migrate/).
+Keys and passwords stay behind; you type them in again or import them from a file. Custom formats come over as traits of the Pick rules that score them; tags don't. Sonarr and Radarr bring recent download history. Media files never move. Step by step: [Import from other apps](https://docs.HolyArrs.com/migrate/).
 
 ## 🧭 What it doesn't do yet
 
@@ -282,7 +282,7 @@ Each one is written `<outside>:<inside>`. Change the left side only.
 | `-v /tv` | Optional. A shows Library folder. |
 | `-v /music` | Optional. A music Library folder. |
 | `-v /downloads` | Optional. Your downloader's download folder. |
-| `--read-only=true` | Optional. Only `/config` and `/tmp` need to be writable. |
+| `--read-only=true` | Optional. Add `--tmpfs /tmp`; only `/config` and `/tmp` need to be writable. |
 | `--user=1000:1000` | Optional. Start as a fixed user. `PUID` and `PGID` are then ignored. |
 
 More variables (reverse proxy, URL base, save path): [Environment variables](https://docs.HolyArrs.com/reference/env-vars/).

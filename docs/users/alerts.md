@@ -29,7 +29,7 @@ In Discord, open the channel settings, then **Integrations > Webhooks**, and cop
 | **Mail server**, **Port** | Your mail server |
 | **Security** | STARTTLS (port 587), TLS (port 465) or None. None only for a mail server on your own network |
 | **From address** | The sender address |
-| **Mail username**, **Mail password** | The mail account |
+| **Mail user name**, **Mail password** | The mail account |
 | **Staff addresses** | One or more, split by commas |
 
 Messages about a request go to the people who asked, at their account address. Everything else goes to the staff addresses.

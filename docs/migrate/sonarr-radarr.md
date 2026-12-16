@@ -34,6 +34,7 @@ Old apps often run in other containers and see folders under other names. A rule
 | Custom formats | Traits of the Pick rules that score them, with the same points. Name, release group, source, resolution, size, language (Original too), Sonarr release type, and Radarr edition, year and remux or full-disc tests come over, with required and negate kept. A format scored 0, or with a test HolyArrs can't read, is not brought; each one is on the **Not imported** list with its reason. See [Limits](profilarr.md#limits). |
 | Exclusions | The **Never-add** list. |
 | Blocklist | The **Turned down** list of each title that comes over, so those releases are never taken again. A show's release is turned down for the exact episodes Sonarr kept for it; when those can't be read, for the episodes its name gives (season and episode, anime number or air date). A name that gives no episode is listed as Not imported instead of turning down the whole show. Each one is kept under the Source with the old indexer's name, or else the first Source of its protocol, so add or link your Sources first. |
+| History | The newest 5,000 sent, imported and failed downloads from each app, on each title's History. |
 | Radarr's release stage per movie, and its availability delay | Each movie's **Release gate** and gate delay, up to 365 days. Your default for new movies stays. |
 | Sonarr's series type and new seasons choice per show | Each show's **Episode order** (Standard: **Season and episode**, Daily: **By air day**, Anime: **One running number**) and **New seasons**. Your defaults for new shows stay. |
 | The untagged default wait rule | The preferred protocol and Usenet and torrent waits on the matched Pick rules, up to 7 days. See [Waits](#waits). |
@@ -76,7 +77,7 @@ The old default wait rule comes over only when it differs from that app's own de
 
 ## What stays behind
 
-Tag-scoped wait rules (listed with their waits, so you can set them under Pick rules), release word rules, language profiles, tags, list kinds HolyArrs does not read (IMDb, Plex, another Radarr or Sonarr, Trakt popular, watched or collection lists), MDBList lists (add them again under **Settings > Lists & Tracking**), metadata writers, download categories and notification kinds other than Discord, webhook and email. Each is on the **Not imported** list with its reason. Auto-tag rules and history are not read.
+Tag-scoped wait rules (listed with their waits, so you can set them under Pick rules), release word rules, language profiles, tags, list kinds HolyArrs does not read (IMDb, Plex, another Radarr or Sonarr, Trakt popular, watched or collection lists), MDBList lists (add them again under **Settings > Lists & Tracking**), metadata writers, download categories and notification kinds other than Discord, webhook and email. Each is on the **Not imported** list with its reason. Auto-tag rules are not read.
 
 ## If it does not work
 
