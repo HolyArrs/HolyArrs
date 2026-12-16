@@ -1,6 +1,7 @@
 package mediaservers
 
 import (
+	"cmp"
 	"context"
 	"encoding/json"
 	"errors"
@@ -9,6 +10,7 @@ import (
 	"net/url"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -20,11 +22,17 @@ import (
 // one, so nothing runs on after the owner leaves and the key is never saved.
 const tautulliPageSize = 100
 
+// tautulliLookups is how many Plex lookups one page runs at once.
+const tautulliLookups = 4
+
 // An imported play is known by Tautulli's row, so a second import adds nothing.
 const tautulliSession = "tautulli:"
 
 // A play HolyArrs recorded itself this close to a Tautulli one is the same play.
 const tautulliOverlap = 10 * time.Minute
+
+// A recorded play that started this long before a Tautulli one is never the same play.
+const tautulliLongest = 24 * time.Hour
 
 var (
 	errTautulli    = errors.New("Tautulli did not answer. Check the address and the API key")
@@ -186,6 +194,8 @@ type importedPlay struct {
 	started, stopped                                                               time.Time
 	watched                                                                        int64
 	guids                                                                          []string
+	// libraryOnly: the show is unknown, so the episode itself gives the library and no ids.
+	libraryOnly bool
 }
 
 // tautulliPlays keeps the finished movie and episode plays of a page.
@@ -231,6 +241,9 @@ func tautulliPlays(rows []tautulliRow, accounts map[string]playbackPerson) []imp
 		}
 		if kind == "episode" {
 			p.kind, p.factsKey = "show", string(r.ShowKey)
+			if p.factsKey == "" {
+				p.factsKey, p.libraryOnly = p.item, true
+			}
 			if r.Show != "" {
 				p.title = string(r.Show) + " · " + p.title
 			}
@@ -259,19 +272,39 @@ func (l *Linker) importTautulli(ctx context.Context, m domain.MediaServer, addre
 	}
 	plays := tautulliPlays(rows, accounts)
 	facts := map[string]plexItemFacts{}
-	for i := range plays {
-		item := plays[i].factsKey
-		if item == "" {
-			continue
+	var items []string
+	for _, p := range plays {
+		if _, seen := facts[p.factsKey]; p.factsKey != "" && !seen {
+			facts[p.factsKey] = plexItemFacts{}
+			items = append(items, p.factsKey)
 		}
-		found, ok := facts[item]
-		if !ok {
-			if found, err = l.plexFacts(ctx, m, item); err != nil {
-				return tautulliResult{}, err
-			}
+	}
+	// A few at once: a page names up to 100 titles, and Plex answers each in its own request.
+	var mu sync.Mutex
+	var failed error
+	sem := make(chan struct{}, tautulliLookups)
+	var wg sync.WaitGroup
+	for _, item := range items {
+		sem <- struct{}{}
+		wg.Go(func() {
+			defer func() { <-sem }()
+			found, err := l.plexFacts(ctx, m, item)
+			mu.Lock()
+			defer mu.Unlock()
 			facts[item] = found
+			failed = cmp.Or(failed, err)
+		})
+	}
+	wg.Wait()
+	if failed != nil {
+		return tautulliResult{}, failed
+	}
+	for i := range plays {
+		found := facts[plays[i].factsKey]
+		plays[i].library = found.library
+		if !plays[i].libraryOnly {
+			plays[i].guids = found.guids
 		}
-		plays[i].guids, plays[i].library = found.guids, found.library
 	}
 	if err := ctx.Err(); err != nil {
 		return tautulliResult{}, err // never save a page half looked up

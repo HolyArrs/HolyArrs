@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -37,11 +38,12 @@ func TestImportTautulliHistory(t *testing.T) {
 			fmt.Fprint(rw, `{"response":{"result":"error","message":"Invalid apikey"}}`)
 			return
 		}
-		fmt.Fprint(rw, `{"response":{"result":"success","data":{"recordsFiltered":4,"data":[
+		fmt.Fprint(rw, `{"response":{"result":"success","data":{"recordsFiltered":5,"data":[
 			{"row_id":1,"date":1700000000,"stopped":1700003600,"play_duration":3000,"user_id":999,"user":"alex","friendly_name":"Al","player":"TV",
 			 "media_type":"movie","rating_key":18,"grandparent_rating_key":"","title":"The Matrix","transcode_decision":"direct play","live":0},
 			{"row_id":2,"started":1700100000,"stopped":1700101800,"duration":1500,"user_id":42,"user":"sam","friendly_name":"Sam",
 			 "media_type":"episode","rating_key":"19","grandparent_rating_key":20,"title":"The Signal","grandparent_title":"Deep Space","transcode_decision":"transcode"},
+			{"row_id":4,"started":1700400000,"stopped":1700401000,"play_duration":900,"user_id":42,"media_type":"episode","rating_key":18,"grandparent_rating_key":null,"title":"Pilot","grandparent_title":"Old Show"},
 			{"row_id":3,"date":1700200000,"stopped":1700200100,"user_id":42,"media_type":"track","rating_key":5,"title":"A song"},
 			{"row_id":null,"date":1700300000,"stopped":0,"user_id":42,"media_type":"movie","rating_key":18,"title":"Still playing"}
 		]}}}`)
@@ -63,7 +65,7 @@ func TestImportTautulliHistory(t *testing.T) {
 	down.Store(false)
 	outbound.Reset()
 	out, err := l.importTautulli(ctx, m, tautulli.URL+"/tautulli/", "k", 0)
-	if err != nil || out != (tautulliResult{Next: 4, Total: 4, Added: 2, Done: true}) {
+	if err != nil || out != (tautulliResult{Next: 5, Total: 5, Added: 3, Done: true}) {
 		t.Fatalf("first import %+v, %v", out, err)
 	}
 	again, err := l.importTautulli(ctx, m, tautulli.URL+"/tautulli", "k", 0)
@@ -71,10 +73,14 @@ func TestImportTautulliHistory(t *testing.T) {
 		t.Fatalf("second import %+v, %v", again, err)
 	}
 	view := readPlaybackForTest(t, w, m, playbackFilter{}, time.Now())
-	if view.Plays != 2 || view.WatchMS != 4_500_000 || view.Viewers != 2 || len(view.History) != 2 {
+	if view.Plays != 3 || view.WatchMS != 5_400_000 || view.Viewers != 2 || len(view.History) != 3 {
 		t.Fatalf("imported view %+v", view)
 	}
-	episode, film := view.History[0], view.History[1]
+	orphan, episode, film := view.History[0], view.History[1], view.History[2]
+	// No show key: the library comes from the episode, which must not link the movie it shares ids with.
+	if orphan.Library != "Films" || orphan.TitleID != nil {
+		t.Fatalf("episode without its show %+v", orphan)
+	}
 	if film.Account != "1" || film.Person != "Alex" || film.Library != "Films" || film.Method != "direct_play" || film.TitleID == nil || *film.TitleID != movie {
 		t.Fatalf("imported movie %+v", film)
 	}
@@ -100,5 +106,36 @@ func TestImportTautulliKeepsRecordedPlay(t *testing.T) {
 	later.session, later.started, later.stopped = tautulliSession+"8", at.Add(24*time.Hour), at.Add(25*time.Hour)
 	if n, err := saveImportedPlays(ctx, w.s, m.ID, []importedPlay{same, later}); err != nil || n != 1 {
 		t.Fatalf("added %d, %v", n, err)
+	}
+	// A stop and resume HolyArrs kept as one play that began an hour earlier.
+	resumed := own
+	resumed.session, resumed.started, resumed.stopped = tautulliSession+"9", at.Add(50*time.Minute), at.Add(55*time.Minute)
+	if n, err := saveImportedPlays(ctx, w.s, m.ID, []importedPlay{resumed}); err != nil || n != 0 {
+		t.Fatalf("resumed part added %d, %v", n, err)
+	}
+}
+
+// Each check reads the start-time index: a full read of every play would hold
+// the write lock for seconds on a big history.
+func TestImportTautulliCheckUsesIndex(t *testing.T) {
+	w := newWorld(t)
+	rows, err := w.s.Read().QueryContext(t.Context(), "EXPLAIN QUERY PLAN "+insertImported, make([]any, 22)...)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	var plans []string
+	for rows.Next() {
+		var id, parent, unused int
+		var detail string
+		if err := rows.Scan(&id, &parent, &unused, &detail); err != nil {
+			t.Fatal(err)
+		}
+		plans = append(plans, detail)
+	}
+	for _, detail := range plans {
+		if strings.Contains(detail, "plex_playbacks") && !strings.Contains(detail, "started_at>") {
+			t.Fatalf("the duplicate check reads every play of the server: %q", plans)
+		}
 	}
 }

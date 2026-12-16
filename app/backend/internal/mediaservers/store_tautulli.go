@@ -19,16 +19,13 @@ func saveImportedPlays(ctx context.Context, store *database.Store, server int64,
 		}
 		for _, p := range plays {
 			title := playbackTitle(playbackSample{kind: p.kind, guids: p.guids}, keys)
-			res, err := tx.ExecContext(ctx, `INSERT INTO plex_playbacks(media_server_id, session_key, account_key, item_key, title_id,
-				title, person, device, method, state, position_ms, duration_ms, watch_ms, started_at, seen_at, ended_at, library)
-				SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', 0, 0, ?, ?, ?, ?, ?
-				WHERE NOT EXISTS (SELECT 1 FROM plex_playbacks WHERE media_server_id = ? AND (session_key = ?
-					OR (session_key NOT LIKE ? AND account_key = ? AND item_key = ? AND started_at <= ? AND seen_at >= ?)))`,
+			res, err := tx.ExecContext(ctx, insertImported,
 				server, p.session, p.account, p.item, title, playbackText(p.title, 500), playbackText(p.person, 160),
 				playbackText(p.device, 160), p.method, p.watched, database.FormatTime(p.started), database.FormatTime(p.stopped),
 				database.FormatTime(p.stopped), p.library,
-				server, p.session, tautulliSession+"%", p.account, p.item,
-				database.FormatTime(p.started.Add(tautulliOverlap)), database.FormatTime(p.started.Add(-tautulliOverlap)))
+				// Bounded by start time, so the check reads the history index, not every play.
+				server, database.FormatTime(p.started.Add(-tautulliLongest)), database.FormatTime(p.started.Add(tautulliOverlap)),
+				p.session, tautulliSession+"%", p.account, p.item, database.FormatTime(p.started.Add(-tautulliOverlap)))
 			if err != nil {
 				return err
 			}
@@ -42,3 +39,11 @@ func saveImportedPlays(ctx context.Context, store *database.Store, server int64,
 	})
 	return added, err
 }
+
+// insertImported adds a Tautulli play unless that row, or a play HolyArrs
+// recorded itself around the same start, is already there.
+const insertImported = `INSERT INTO plex_playbacks(media_server_id, session_key, account_key, item_key, title_id,
+				title, person, device, method, state, position_ms, duration_ms, watch_ms, started_at, seen_at, ended_at, library)
+				SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', 0, 0, ?, ?, ?, ?, ?
+				WHERE NOT EXISTS (SELECT 1 FROM plex_playbacks WHERE media_server_id = ? AND started_at BETWEEN ? AND ? AND (session_key = ?
+					OR (session_key NOT LIKE ? AND account_key = ? AND item_key = ? AND seen_at >= ?)))`
