@@ -117,7 +117,7 @@ Someone asks for a title. HolyArrs searches your Sources, picks the best release
 | | |
 |---|---|
 | 🍿 **Explore** | Browse like a streaming app. Hover a title and the trailer plays. |
-| 🙋 **Requests** | A whole show or one season. You approve, or let trusted people skip the queue. Plex and Pulsarr watchlists can become requests. |
+| 🙋 **Requests** | A movie, a whole show or one season. You approve, or let trusted people skip the queue. Plex and Pulsarr watchlists can become requests. |
 | 🎯 **Pick rules** | You decide which release wins: size, quality, language. |
 | 💬 **Subtitles** | In the languages you pick, found on subtitle sites and kept with the file. |
 | 📅 **Calendar** | What's airing next for everything you follow. |
@@ -151,7 +151,6 @@ Someone asks for a title. HolyArrs searches your Sources, picks the best release
 - **Downloaders:** qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet
 - **Media servers:** Plex, Jellyfin, Emby, Silo (preview), Kodi, Navidrome/Subsonic
 - **Sources:** built-in torrent sites, any Torznab or Newznab indexer, or your Prowlarr or Jackett
-- **Imports your setup from:** Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Seerr, Overseerr, qBittorrent, SABnzbd
 
 <a id="moving"></a>
 
@@ -338,7 +337,7 @@ docker compose pull
 docker compose up -d
 ```
 
-If the new version changes how data is stored, HolyArrs makes a backup first. To go back to it: `docker exec holyarrs /holyarrs restore --pre-update`, then `docker restart holyarrs`. Never remove `/config` during an update. See [Updates](https://docs.HolyArrs.com/run/updates/).
+If the new version changes how data is stored, HolyArrs makes a backup first. To go back, follow [Go back to the older version](https://docs.HolyArrs.com/run/updates/#go-back-to-the-older-version). Never remove `/config` during an update.
 
 ## Security
 
@@ -396,7 +395,7 @@ More: [Troubleshooting](https://docs.HolyArrs.com/help/troubleshooting/).
 | --- | --- |
 | A question | The [HolyArrs Community](https://community.holyarrs.com), or [Discord](https://discord.com/invite/mthsvesKpC) |
 | An idea or a vote | The [HolyArrs Community](https://community.holyarrs.com), [r/HolyArrs](https://reddit.com/r/HolyArrs) and the [roadmap](https://holyarrs.com/roadmap/) |
-| A bug | [Issues](https://github.com/HolyArrs/HolyArrs/issues) (bugs and roadmap only) |
+| A bug | [Issues](https://github.com/HolyArrs/HolyArrs/issues) (bugs, roadmap and planned pull requests) |
 | A security problem | [SECURITY](.github/SECURITY.md) |
 | Anything else | support@HolyArrs.com |
 

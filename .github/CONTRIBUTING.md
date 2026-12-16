@@ -56,8 +56,10 @@ Before you open a pull request:
 
     go vet ./...
     go test ./...
+    go test -tags structure ./app/backend/tools/structurecheck
     cd app/frontend
     npm run check
+    npm run lint
     npm test
 
 If you changed a page, also run its browser tests:

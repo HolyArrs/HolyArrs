@@ -1,6 +1,6 @@
 # Word check (for people working on HolyArrs)
 
-HolyArrs uses its own words (see `glossary.md` beside the repo). A few upstream coined words must never appear on screens, in the docs, in the API file or in the plans.
+HolyArrs uses its own words. The list is `bannedWords` in `app/backend/cmd/holyarrs/words_test.go`. A few upstream coined words must never appear on screens, in the docs, in the API file or in the plans.
 
 ## What checks it
 

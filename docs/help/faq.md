@@ -49,7 +49,7 @@ The image holds only the HolyArrs program, so there is less for an attacker to u
 
 ## Does HolyArrs send anything home?
 
-Only what the metadata server needs to answer a lookup. See [Metadata](../library/metadata/).
+Lookups for titles and pictures, plus a count of installs by country that you can turn off with **Count this install** in **Settings > General**. Your files, library, users and keys never leave your server. See [Metadata](../library/metadata/).
 
 ## Related
 

@@ -13,14 +13,12 @@ Make the owner account and tell HolyArrs what you collect. Nobody can use the ap
 2. Pick an owner name and a password of at least 8 characters, or sign in with Plex, Jellyfin or Emby.
 3. Sign in.
 
-   You should see **What should HolyArrs do?** (after a Plex, Jellyfin or Emby sign-in, **Connect your media servers** comes first).
+   You should see **Connect your media servers**. Link Plex, Jellyfin, Emby or Silo, or press **Skip for now**.
 
 ## Answer the setup steps
 
-1. **What should HolyArrs do?** Turn on the parts you want (movies, TV shows, music and more), or pick **Import from my apps** to copy titles, folders and settings from Sonarr, Radarr, Lidarr, Overseerr and others. HolyArrs only reads them; your files and old apps stay as they are. See [Moving from other apps](../migrate/index.md).
-2. **Where's your media?** Type a folder for each part, as HolyArrs sees it inside the container, such as `/data/media/movies`. Press **Continue**.
-
-   Add a folder for each part, press **Skip for now**, or choose **Don't let HolyArrs touch my files (hands-off mode)**. TV shows start ticked in step 1; untick them if you only want movies.
+1. **What should HolyArrs do?** Press **Start fresh** and turn on the parts you want (movies, TV shows, music and more), or pick **Import from my apps** to copy titles, folders and settings from Sonarr, Radarr, Lidarr, Overseerr and others. HolyArrs only reads them; your files and old apps stay as they are. See [Moving from other apps](../migrate/index.md).
+2. **Where's your media?** Type a folder for each part, as HolyArrs sees it inside the container, such as `/data/media/movies`, and press Enter or the check mark to save it. Then press **Continue**. You can instead press **Skip for now**, or choose **Don't let HolyArrs touch my files (hands-off mode)**. TV shows start on; turn them off if you only want movies.
 
    Keep these folders in the same mount as your downloads, such as `/data/media/movies` next to `/data/downloads`. Then imports are instant and take no extra space. Folders on separate mounts, such as `/movies` and `/downloads`, make every import a full copy. See [Folders](folders.md).
 3. **Where should we search?** Link Prowlarr or Jackett, add a suggested built-in site, or press **Skip for now** and add one later in **Settings > Indexers**. Also covered in [Connect](../connect/).

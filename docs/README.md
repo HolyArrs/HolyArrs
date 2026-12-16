@@ -1,6 +1,9 @@
 # HolyArrs docs
 
 New here? Start with [Install HolyArrs with Docker](start/install.mdx), then [First run](start/first-run.md). On a NAS, see [Platforms](#platforms).
+- [Connect a Downloader and a Source](start/connect.md)
+- [Your first title](start/first-title.md)
+- [Folders](start/folders.md)
 
 Writing code for HolyArrs? Go to [For developers](#for-developers).
 
@@ -21,9 +24,9 @@ Writing code for HolyArrs? Go to [For developers](#for-developers).
 | Shows | [Searching](shows/search.md), [downloads](shows/downloads.md), [organising](shows/organise.md) |
 | Music | [Searching](music/search.md), [downloads](music/downloads.md), [organising](music/organise.md) |
 | Explore and the calendar | [Explore](discover/explore.md), [people](discover/popular-people.md), [calendar](discover/calendar.md) |
-| Sources | [Sources, built-in sites, Jackett and Prowlarr](downloads/sources.md), [find titles in the Library](downloads/library-search.md) |
-| Downloads | [Downloaders](downloads/downloaders.md), [history](downloads/history.md) |
-| Subtitles | [Subtitles](library/subtitles.md) |
+| Sources | [Sources, Jackett and Prowlarr](downloads/sources.md), [built-in sites](downloads/built-in-sites.md), [bot checks](downloads/flaresolverr.md), [find titles in the Library](downloads/library-search.md) |
+| Downloads | [Downloaders](downloads/downloaders.md), [history](downloads/history.md), [VPN](downloads/vpn.md) |
+| Subtitles | [Subtitles](library/subtitles.md), [scoring](library/subtitle-scoring.md) |
 | Files and folders | [Library folders](library/folders.md), [move to one data folder](library/move-to-one-folder.md), [codecs and media inspection](library/codecs-inspection.md), [audio versions](library/audio-versions.md), [protected copies](library/protected-copies.md), [save to device](library/save-to-device.md) |
 | Media servers | [Plex, Jellyfin and Emby](library/media-servers.md) |
 | Metadata | [Metadata and privacy](library/metadata.md), [trailers](library/trailers.md), [data packs](library/data-packs.md), [TRaSH Guides scores](library/trash-guides.md) |
@@ -34,6 +37,8 @@ Writing code for HolyArrs? Go to [For developers](#for-developers).
 | AI apps (held back) | [MCP plugin](reference/ai.md) |
 | Set up from a file | [Config file](run/config-file.md) |
 | Backups | [Backups](run/backups.md) |
+| Themes | [Themes](run/themes.md), [make a theme](run/make-a-theme.md) |
+| Server setup | [Environment variables](reference/env-vars.md), [outside addresses](run/outside-hosts.md), [own certificates](run/own-certificates.md), [probes](run/probes.md), [Proxmox](run/proxmox.md) |
 | Health | [Health checks](run/health.md), [logs](run/logs.md), [schedules](run/schedules.md) |
 | Updates | [Updates](run/updates.md) |
 | Plugins and remote access | [Plugins](run/plugins.md), [remote access with Tailscale](run/remote-access.md) |
@@ -50,6 +55,8 @@ Writing code for HolyArrs? Go to [For developers](#for-developers).
 - [FAQ](help/faq.md)
 - [Parts, safe mode, controls and API keys](run/parts-safe-mode.md)
 - [Held-back features](run/updates.md#held-back-features)
+- [Get support](help/get-support.md)
+- [Glossary](help/glossary.md)
 
 ## Find a guide by page
 
