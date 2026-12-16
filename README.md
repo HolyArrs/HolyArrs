@@ -149,15 +149,15 @@ Someone asks for a title. HolyArrs searches your Sources, picks the best release
 <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HolyArrs/.github/main/profile/works-dark.png"><img src="https://raw.githubusercontent.com/HolyArrs/.github/main/profile/works-light.png" width="100%" alt="Downloaders: qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet. Media servers: Plex, Jellyfin, Emby." /></picture>
 
 - **Downloaders:** qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet
-- **Media servers:** Plex, Jellyfin, Emby
-- **Sources:** built-in torrent sites (no Prowlarr or Jackett needed), any Torznab or Newznab indexer, or Prowlarr or Jackett
+- **Media servers:** Plex, Jellyfin, Emby, Silo (preview), Kodi, Navidrome/Subsonic
+- **Sources:** built-in torrent sites, any Torznab or Newznab indexer, or your Prowlarr or Jackett
 - **Imports your setup from:** Sonarr, Radarr, Lidarr, Prowlarr, Bazarr, Seerr, Overseerr, qBittorrent, SABnzbd
 
 <a id="moving"></a>
 
 ## 🚚 Bring your old setup with you
 
-Open **Settings > Import from other apps**, add each old app's address and API key (or a backup zip), pick what comes over, then select **Import**. You can undo an import later.
+Open **Settings > Import from Old Apps**, add each old app's address and API key (or a backup zip), pick what comes over, then select **Import**. You can undo an import later.
 
 | From | What comes over |
 |---|---|

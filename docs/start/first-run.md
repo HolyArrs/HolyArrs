@@ -9,8 +9,8 @@ Make the owner account and tell HolyArrs what you collect. Nobody can use the ap
 
 ## Make the owner
 
-1. Open `http://your-server:6262`.
-2. Pick an owner name and a password of at least 8 characters.
+1. Open `http://your-server:6262` and pick your language.
+2. Pick an owner name and a password of at least 8 characters, or sign in with Plex, Jellyfin or Emby.
 3. Sign in.
 
    You should see **What should HolyArrs do?** (after a Plex, Jellyfin or Emby sign-in, **Connect your media servers** comes first).
@@ -20,22 +20,22 @@ Make the owner account and tell HolyArrs what you collect. Nobody can use the ap
 1. **What should HolyArrs do?** Turn on the parts you want (movies, TV shows, music and more), or pick **Import from my apps** to copy titles, folders and settings from Sonarr, Radarr, Lidarr, Overseerr and others. HolyArrs only reads them; your files and old apps stay as they are. See [Moving from other apps](../migrate/index.md).
 2. **Where's your media?** Type a folder for each part, as HolyArrs sees it inside the container, such as `/data/media/movies`. Press **Continue**.
 
-   Every part you leave ticked needs a folder. TV shows start ticked; untick it if you only want movies.
+   Add a folder for each part, press **Skip for now**, or choose **Don't let HolyArrs touch my files (hands-off mode)**. TV shows start ticked in step 1; untick them if you only want movies.
 
    Keep these folders in the same mount as your downloads, such as `/data/media/movies` next to `/data/downloads`. Then imports are instant and take no extra space. Folders on separate mounts, such as `/movies` and `/downloads`, make every import a full copy. See [Folders](folders.md).
-3. **Where should we search?** Link Prowlarr or Jackett, or press **Skip for now** and add a built-in site later in **Settings > Indexers**. Also covered in [Connect](../connect/).
+3. **Where should we search?** Link Prowlarr or Jackett, add a suggested built-in site, or press **Skip for now** and add one later in **Settings > Indexers**. Also covered in [Connect](../connect/).
 4. **Which app downloads?** Connect your downloader, or press **Skip for now**. [Connect](../connect/) walks through it.
 5. **Which subtitles do you want?** Shown when Subtitles is on.
 6. **Your HolyArrs address.** Invite links use it.
 7. **You're set.** Press **Open Home**, or **Invite family** to turn on Requests and add users.
 
-If **Import from my apps** found a downloader or a source, HolyArrs skips that step.
+What **Import from my apps** brought is already listed on the search and downloader steps; press **Continue**.
 
 ## Choices
 
 ### Skip for now
 
-The folder, downloader and source steps each have it. Skipped steps show as **Not set** on the last screen; each opens the matching Settings page.
+The folder, search, downloader and subtitle steps each have it. **Finish setup later** leaves the wizard. Skipped steps show as **Not set** on the last screen; each opens the matching Settings page.
 
 ### Change your answers later
 

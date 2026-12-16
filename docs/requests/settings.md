@@ -46,7 +46,7 @@ A title counts as anime when its page says so. A quality or folder the person or
 
 ### Both copies from one request
 
-Switch on **Also keep a 4K copy** in **Settings > Folders > Defaults for new titles** and every new movie or show gets a 1080p and a 4K Version, from a request, a Plex watchlist, an Outside list, an import, a connected Radarr or Sonarr style app, or an add by hand. A title already in the Library is not changed. This applies to everyone's requests, including people who may not request 4K. There must be a 4K quality: pick one there, or name one **4K**.
+Switch on **Also keep a 4K copy** in **Settings > Libraries > Defaults for new titles** and every new movie or show gets a 1080p and a 4K Version, from a request, a Plex watchlist, an Outside list, an import, a connected Radarr or Sonarr style app, or an add by hand. A title already in the Library is not changed. This applies to everyone's requests, including people who may not request 4K. There must be a 4K quality: pick one there, or name one **4K**.
 
 ### Approvals
 

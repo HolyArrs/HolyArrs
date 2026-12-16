@@ -77,7 +77,7 @@ Pick the selected resolution again, remove its chip or select **Clear filters** 
 - While you sort by Score, every view shows it: a Score column first in **Rows**, the first fact in **Banners** and **Overview**, the line under each name on a phone, and a small ★ badge on each poster in **Posters**. Titles without a score show nothing.
 - The Score column goes away when you pick another sort, unless you turned it on yourself.
 - Music has no score, so the Music sort list leaves it out. A show that has only ever taken its details from TVMaze has none either.
-- Titles already in your Library get their score over the next few scheduled refreshes, up to 300 movies and 300 shows each run. To fill every title now, open **Settings > Jobs** and select **Run now** on **Refresh movie details** and **Refresh show details**. With **Refresh movie details** turned off, movies fill only with **Run now**.
+- Titles already in your Library get their score over the next few scheduled refreshes, up to 300 movies and 300 shows each run. To fill every title now, open **Settings > Maintenance**, find **Jobs** and select **Run now** on **Refresh movie details** and **Refresh show details**. With **Refresh movie details** turned off, movies fill only with **Run now**.
 
 ### Out
 

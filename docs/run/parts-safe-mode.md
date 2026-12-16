@@ -46,7 +46,7 @@ Always on: sign-in and accounts, library folders, sources, downloaders and downl
 
 ### Restart, pause and shut down
 
-**Settings > Restart & Shut Down** (owner and admins) has **Restart HolyArrs**, **Restart in safe mode** and **Shut down**, plus **Pause**, **Resume** and **Restart** for each background task, such as backups or download sync.
+**Settings > Restart & Shut Down** (owner and admins) has **Restart HolyArrs**, **Restart in safe mode** and **Shut down**. **Settings > Features** has **Pause**, **Resume** and **Restart** for each background task, such as backups or download sync.
 
 - Controls that stop something ask you to confirm within 60 s.
 - Every control used is written to History with your name.

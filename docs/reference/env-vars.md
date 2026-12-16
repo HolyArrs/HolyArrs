@@ -23,6 +23,7 @@ Every variable the HolyArrs container reads. Most installs set only `PUID`, `PGI
 | `HOLYARRS_IP_CHECK` | `off` starts with the **Public address** check on the **Status** page off. Changing it there later wins. | on | `off` |
 | `HOLYARRS_PLUGIN_GPU` | `true` lets a plugin you approved use the graphics card. This widens that plugin's sandbox; without the network lock it can also accept network connections. Ignored when HolyArrs runs as root. With NVIDIA, also set up its container toolkit. | off | `true` |
 | `HOLYARRS_UPDATE_CHECK` | `off` starts with **Tell me about new versions** off: no update request at all. For installs updated by Watchtower or similar. Changing the switch later wins. | on | `off` |
+| `HOLYARRS_UPDATES` | Fixes **Install updates** to `off`, `ask` or `auto`, so it cannot be changed in the app. `off` also runs the version in the image. | not set | `ask` |
 | `HOLYARRS_MASTER_KEY_FILE` | Read the vault's master key from its own file. The `PUID` user must be able to read it. | `/config/holyarrs.key` | `/keys/holyarrs.key` |
 
 ### Names in the Sonarr and Radarr shape

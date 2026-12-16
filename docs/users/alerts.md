@@ -12,7 +12,7 @@ An Alert sends a message when something happens: a request waits, a download fin
 1. Open **Settings > Where to Send** and select **Add an Alert**.
 2. Give it a **Name** and pick a **Kind**: Discord, email, Telegram, ntfy, Gotify, Pushover or **Webhook (JSON)**.
 3. Fill in the kind's fields (see [Kinds](#kinds)).
-4. Under **When to send**, untick the moments you do not want. All start ticked; **All of these** and **None of these** work on a whole group.
+4. Under **When to send**, untick the moments you do not want. All start ticked except **Daily summary** and **Cover art changed**; **All of these** and **None of these** work on a whole group.
 5. Leave **Send messages** on and select **Save**.
 6. Select **Send a test** on the card. You should see the message arrive and the card show **Last sent**.
 

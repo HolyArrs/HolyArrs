@@ -11,7 +11,7 @@ This is a small API made only for those apps. For your own scripts, use the [Hol
 
 ## Turn it on
 
-It is off by default. While off, every address under `/sonarr/` and `/radarr/` answers 404.
+It is off by default. While off, every address under `/sonarr/`, `/radarr/` and `/lidarr/` answers 404.
 
 1. Open **Settings > API Keys**.
 2. On the **Requests from Seerr and Overseerr** card, switch on **Answer Seerr and Overseerr**.

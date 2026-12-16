@@ -54,7 +54,7 @@ A stopped copy is no longer searched for, and on a show the episodes you had kep
 
 ## Keep only some things
 
-To allow upgrades but not lose something, such as Atmos or Dolby Vision, add it to **Keep** in Settings, Pick rules. A file that has it is only replaced by a release that has it too. You can still pick another release by hand.
+To allow upgrades but not lose something, such as Atmos or Dolby Vision, add it to **Keep** in **Settings > Quality Rules**. A file that has it is only replaced by a release that has it too. You can still pick another release by hand.
 
 ## Remove protection
 

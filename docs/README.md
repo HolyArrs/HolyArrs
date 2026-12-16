@@ -16,7 +16,7 @@ Writing code for HolyArrs? Go to [For developers](#for-developers).
 
 | Area | Guides |
 |---|---|
-| Requests | [Asking](requests/asking.md), [approving](requests/approving.md), [reports](requests/reports.md), [limits and Request rules](requests/settings.md) |
+| Requests | [Asking](requests/asking.md), [approving](requests/approving.md), [reports](requests/reports.md), [limits and settings](requests/settings.md) |
 | Movies | [Searching](movies/search.md), [downloads](movies/downloads.md), [organising](movies/organise.md), [editions and collections](movies/editions-collections.md) |
 | Shows | [Searching](shows/search.md), [downloads](shows/downloads.md), [organising](shows/organise.md) |
 | Music | [Searching](music/search.md), [downloads](music/downloads.md), [organising](music/organise.md) |
@@ -81,28 +81,28 @@ A changing number or token is in square brackets.
 | Allow an AI app | `/ai` | [MCP plugin](reference/ai.md) (held back) |
 | Add-ons (Plugins, Themes, Languages and Indexers tabs) | `/add-ons`, `/add-ons/themes`, `/add-ons/languages`, `/add-ons/indexers` (the old `/plugins` addresses forward) | [Plugins](run/plugins.md) |
 | Settings | `/settings` | [Home and Settings](start/home-and-settings.md#settings) |
-| Request rules | `/settings/requests` | [Weekly limits and Request rules](requests/settings.md) |
-| AI apps | `/settings/ai` | [MCP plugin](reference/ai.md) (held back) |
+| Requests | `/settings/requests` | [Weekly limits and request settings](requests/settings.md) |
+| AI Apps | `/settings/ai` | [MCP plugin](reference/ai.md) (held back) |
 | Alerts | `/settings/alerts` | [Alerts](users/alerts.md) |
 | Backups | `/settings/backups` | [Backups](run/backups.md) |
-| Import from other apps | `/settings/move` | [Import from other apps](migrate/index.md) |
+| Import from Old Apps | `/settings/move` | [Moving from other apps](migrate/index.md) |
 | Downloaders | `/settings/downloaders` | [Downloaders](downloads/downloaders.md) |
-| Library folders | `/settings/library-folders` | [Library folders](library/folders.md) |
+| Folders | `/settings/library-folders` | [Library folders](library/folders.md) |
 | Media servers | `/settings/media-servers` | [Media servers](library/media-servers.md) |
 | Remote access | `/settings/remote-access` | [Remote access](run/remote-access.md) |
-| Parts | `/settings/parts` | [Parts and safe mode](run/parts-safe-mode.md) |
-| Sign-in and security | `/settings/sign-in` | [Sign-in and passwords](users/sign-in.md) |
-| Sources | `/settings/sources` | [Sources](downloads/sources.md) |
-| This app | `/settings/this-app` | [Logs](run/logs.md), [updates](run/updates.md), [URL base](run/url-base.md) |
-| Logs | `/settings/logs` | [Logs](run/logs.md) |
-| Schedules | `/settings/schedules` | [Schedules](run/schedules.md) |
-| API | `/settings/api` | [The HolyArrs API](dev/api.md) |
-| Metadata | `/settings/tmdb` | [Metadata](library/metadata.md) |
-| Users and roles | `/settings/users` | [Users and roles](users/roles.md), [kid accounts](users/kids.md) |
-| Naming and files | `/settings/naming` | Organising [movies](movies/organise.md), [shows](shows/organise.md), [music](music/organise.md) |
-| Outside lists | `/settings/outside-lists` | [Ask for a title](requests/asking.md) (no Outside lists guide yet) |
-| Search settings | `/settings/search` | Searching for [movies](movies/search.md), [shows](shows/search.md), [music](music/search.md) |
-| Music defaults | `/settings/music` | [Organising music](music/organise.md) |
+| Features | `/settings/parts` | [Parts and safe mode](run/parts-safe-mode.md) |
+| Sign-in | `/settings/sign-in` | [Sign-in and passwords](users/sign-in.md) |
+| Indexers | `/settings/sources` | [Sources](downloads/sources.md) |
+| General | `/settings/this-app` | [Updates](run/updates.md), [URL base](run/url-base.md) |
+| Status > Logs | `/health?tab=logs` | [Logs](run/logs.md) |
+| Maintenance | `/settings/health` | [Health checks](run/health.md), [schedules](run/schedules.md) |
+| API Keys | `/settings/api` | [The HolyArrs API](dev/api.md) |
+| Posters & Info | `/settings/tmdb` | [Metadata](library/metadata.md) |
+| People | `/settings/users` | [Users and roles](users/roles.md), [kid accounts](users/kids.md) |
+| Naming | `/settings/naming` | Organising [movies](movies/organise.md), [shows](shows/organise.md), [music](music/organise.md) |
+| Lists & Tracking | `/settings/outside-lists` | [Ask for a title](requests/asking.md) (no Outside lists guide yet) |
+| Searching | `/settings/search` | Searching for [movies](movies/search.md), [shows](shows/search.md), [music](music/search.md) |
+| New Music | `/settings/music` | [Organising music](music/organise.md) |
 | Subtitles | `/settings/subtitles` | [Subtitles](library/subtitles.md) |
 
 ## For developers

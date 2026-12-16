@@ -69,7 +69,7 @@ Mounting `/movies`, `/tv`, `/music` and `/downloads` one by one works, but every
 
 ### Let your disks sleep
 
-These jobs wake the media disks. Change how often they run on the **Schedules** page.
+These jobs wake the media disks. Change how often they run under **Jobs** on **Settings > Maintenance**.
 
 | Job | What it reads |
 |---|---|
@@ -88,7 +88,7 @@ These jobs wake the media disks. Change how often they run on the **Schedules** 
 
 | Symptom | Cause | Fix |
 |---|---|---|
-| Won't start, names a FUSE path or network share | `/config` is not on local disk (for example mergerfs, rclone, NFS or SMB) | Move `/config` to a local disk or pool path, such as `/mnt/<pool>/appdata/holyarrs`, or `/mnt/disk1/appdata/holyarrs` with no pool. For mergerfs or another FUSE path, `HOLYARRS_ALLOW_FUSE_FOLDER=1` keeps it there with a warning. |
+| Won't start, names a FUSE path or network share | `/config` is not on local disk (for example mergerfs, rclone, NFS or SMB) | Move `/config` to a local disk or pool path, such as `/mnt/<pool>/appdata/holyarrs`, or `/mnt/disk1/appdata/holyarrs` with no pool. For mergerfs or another FUSE path, `HOLYARRS_ALLOW_FUSE_FOLDER=1` keeps it there with a warning. For an SMB share, `HOLYARRS_ALLOW_CIFS_FOLDER=1` starts there, but it is not safe. |
 | Status warns about an Unraid user share | `/config` points at `/mnt/user`, so the database runs in a slower, safer mode | Optional: move `/config` to `/mnt/<pool>/appdata/holyarrs`, `/mnt/disk1/appdata/holyarrs`, or make appdata Exclusive. Keep the mover off appdata. |
 | Stays stopped after a restart or restore | Auto-restart is off | Turn it on and start the container. |
 | Imports fail with a permission error | The `PUID` user can't write to media | Give it read and write in the NAS permissions screen (on Synology: **Control Panel > Shared Folder > Edit > Permissions**). |

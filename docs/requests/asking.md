@@ -36,7 +36,7 @@ An outside list can make requests instead of adding titles to the Library: open 
 
 ## Your own accounts
 
-Everyone can link their own accounts under **Settings > Account**:
+Under **Settings > Account** you can link your own accounts. Each shows once the owner has set it up:
 
 - Trakt or Simkl, to bring in what you watch there.
 - WeTrakr, to keep your requests and watchlist in step.

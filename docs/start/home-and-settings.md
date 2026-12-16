@@ -35,7 +35,7 @@ Home updates by itself. If more changes arrive during an update, Home finishes i
 
 ## Choose the page HolyArrs opens on
 
-Each person picks the page HolyArrs opens on. Open **My account**, find **Preferences** and set **Opens on** to **Home**, **Explore**, **New & Popular** or **Library**. It starts on **Home** and follows you to every device.
+Each person picks it under **Settings > Home & Explore**: set **Opens on** to **Home**, **Explore**, **New & Popular** or **Library**. It starts on **Home** and follows you to every device.
 
 With another page picked, opening HolyArrs or signing in goes to that page. If that page is turned off for you, HolyArrs opens on Home. A link to another page still opens that page, and **Home** in the menu still opens Home.
 
@@ -64,7 +64,7 @@ Open **Settings** from the menu. You see only the screens your account may use, 
 | Account | Sees |
 |---|---|
 | Owner | Every screen |
-| Admin | Usual screens, plus **Import from other apps**, **Parts**, **Users and roles** and **Logs** |
+| Admin | Usual screens, plus **Import from Old Apps**, **Features** and **People** |
 | Member with **Change settings** | Usual screens |
 | Everyone | **My account** |
 
@@ -73,8 +73,8 @@ Open **Settings** from the menu. You see only the screens your account may use, 
 | Screen | Use it to |
 |---|---|
 | **Settings > Features** | Turn Movies, Shows, Music, Subtitles and Requests on or off |
-| **Settings > Folders > Defaults for new titles** | Set what a newly added movie or show gets |
-| **Settings > Look & Language** | Theme (**Automatic**, **Dark**, **Light**), **Play trailers by themselves**, **Show Library art on the sign-in page**, and **Ratings**: up to three scores beside the year on title pages. The Library's **Score** sort always uses the members' average, whatever you pick here |
+| **Settings > Libraries > Defaults for new titles** | Set what a newly added movie or show gets |
+| **Settings > Look & Language** | Theme (**Light**, **Dark**, **System**), **Play trailers by themselves**, **Show Library art on the sign-in page**, and **Ratings**: up to three scores beside the year on title pages. The Library's **Score** sort always uses the members' average, whatever you pick here |
 | **Settings > Libraries > Folders** | Add and check folders. See [Folders](../folders/) |
 | **Settings > Backups** | Back up, and **Download key kit** |
 
@@ -92,12 +92,12 @@ Motion follows your device's Reduce motion setting.
 
 ## For experts
 
-<details class="ha-more"><summary>Movies and TV defaults</summary>
+<details class="ha-more"><summary>Movie and show defaults</summary>
 
 | Setting | Movies | Shows |
 |---|---|---|
 | Library folder | your choice | your choice |
-| Pick rules | your choice | your choice |
+| Quality | your choice | your choice |
 | **Keep up to date** | on | on |
 | **Search when added** | on | off |
 

@@ -5,7 +5,7 @@ level: Setup
 sidebar: { order: 5 }
 ---
 
-Every timed job lives in **Settings > Jobs**.
+Every timed job lives in **Settings > Maintenance**, under **Jobs**.
 
 ## Run a job now
 
@@ -42,7 +42,10 @@ If the network, VPN or Prowlarr is not up yet, searches and the movie, show and 
 | Try Held releases again | 1 min to 1 h | |
 | Read Plex watchlists | 3 min to 1 h | Settings > Requests |
 | Read Outside lists | 15 min to 1 day, 5-min steps | |
-| Health checks | 1 min to 1 day | Settings > General |
+| Read WeTrakr watchlists | 15 min to 1 day, 5-min steps | Settings > Requests |
+| Run clean-up rules | 6 h to 7 days | |
+| Clean up old Releases | 6 h to 7 days | |
+| Health checks | 1 min to 1 day | Settings > Maintenance |
 | Check Library folders | 1 h to 1 day | |
 | Find artist pictures | 1 h to 7 days | |
 | Look for missing subtitles | 1 h to 7 days | Settings > Subtitles |

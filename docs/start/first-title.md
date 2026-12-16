@@ -41,13 +41,13 @@ On the movie, press **Choose a release**. HolyArrs lists every result with a lab
 
 ### Start new movies and shows on 4K
 
-The add dialog opens on the **Quality** set in **Settings > Folders > Defaults for new titles**, one for movies and one for shows. Pick 4K there, or any other set, then press **Save** in the bar that appears. Choose **The folder's own quality** to follow the quality of each [Library folder](../library/folders.md#give-a-folder-its-own-quality) instead. Request rules and Outside lists can set their own.
+The add dialog opens on the **Quality** set in **Settings > Libraries > Defaults for new titles**, one for movies and one for shows. Pick 4K there, or any other set, then press **Save** in the bar that appears. Choose **The folder's own quality** to follow the quality of each [Library folder](../library/folders.md#give-a-folder-its-own-quality) instead. Request rules and Outside lists can set their own.
 
 In hands-off mode with no Library folder there is no folder quality to follow, so that choice is not offered. An add starts on the first set, **Standard**, until you pick another.
 
 ### Search later
 
-Untick **Search when added** to add now and search later with **Search now** on the movie. The add dialog remembers your choice for the next movie or show, and it is the same setting as in **Settings > Folders > Defaults for new titles**. Every day HolyArrs also searches for up to 20 missing titles by itself.
+Untick **Search when added** to add now and search later with **Search now** on the movie. The add dialog remembers your choice for the next movie or show, and it is the same setting as in **Settings > Libraries > Defaults for new titles**. Every day HolyArrs also searches for up to 20 missing titles by itself.
 
 **Add for later** also adds it without downloading.
 
