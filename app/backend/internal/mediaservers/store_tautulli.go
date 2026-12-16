@@ -24,7 +24,7 @@ func saveImportedPlays(ctx context.Context, store *database.Store, server int64,
 				playbackText(p.device, 160), p.method, p.watched, database.FormatTime(p.started), database.FormatTime(p.stopped),
 				database.FormatTime(p.stopped), p.library,
 				// Bounded by start time, so the check reads the history index, not every play.
-				server, database.FormatTime(p.started.Add(-tautulliLongest)), database.FormatTime(p.started.Add(tautulliOverlap)),
+				server, database.FormatTime(p.started.Add(-tautulliLongest)), database.FormatTime(p.stopped),
 				p.session, tautulliSession+"%", p.account, p.item, database.FormatTime(p.started.Add(-tautulliOverlap)))
 			if err != nil {
 				return err
@@ -41,7 +41,7 @@ func saveImportedPlays(ctx context.Context, store *database.Store, server int64,
 }
 
 // insertImported adds a Tautulli play unless that row, or a play HolyArrs
-// recorded itself around the same start, is already there.
+// recorded itself over the same time (even one first seen late), is already there.
 const insertImported = `INSERT INTO plex_playbacks(media_server_id, session_key, account_key, item_key, title_id,
 				title, person, device, method, state, position_ms, duration_ms, watch_ms, started_at, seen_at, ended_at, library)
 				SELECT ?, ?, ?, ?, ?, ?, ?, ?, ?, 'unknown', 0, 0, ?, ?, ?, ?, ?

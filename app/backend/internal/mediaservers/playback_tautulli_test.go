@@ -107,6 +107,17 @@ func TestImportTautulliKeepsRecordedPlay(t *testing.T) {
 	if n, err := saveImportedPlays(ctx, w.s, m.ID, []importedPlay{same, later}); err != nil || n != 1 {
 		t.Fatalf("added %d, %v", n, err)
 	}
+	// A play HolyArrs first saw half an hour in (it was restarted).
+	late := own
+	late.session, late.started, late.stopped = "s2", at.Add(48*time.Hour+30*time.Minute), at.Add(50*time.Hour)
+	if n, err := saveImportedPlays(ctx, w.s, m.ID, []importedPlay{late}); err != nil || n != 1 {
+		t.Fatal(n, err)
+	}
+	whole := own
+	whole.session, whole.started, whole.stopped = tautulliSession+"10", at.Add(48*time.Hour), at.Add(50*time.Hour)
+	if n, err := saveImportedPlays(ctx, w.s, m.ID, []importedPlay{whole}); err != nil || n != 0 {
+		t.Fatalf("a play first seen late was counted twice: %d, %v", n, err)
+	}
 	// A stop and resume HolyArrs kept as one play that began an hour earlier.
 	resumed := own
 	resumed.session, resumed.started, resumed.stopped = tautulliSession+"9", at.Add(50*time.Minute), at.Add(55*time.Minute)
@@ -137,5 +148,51 @@ func TestImportTautulliCheckUsesIndex(t *testing.T) {
 		if strings.Contains(detail, "plex_playbacks") && !strings.Contains(detail, "started_at>") {
 			t.Fatalf("the duplicate check reads every play of the server: %q", plans)
 		}
+	}
+}
+
+func TestTautulliRowsKeptOut(t *testing.T) {
+	now := time.Unix(1800000000, 0)
+	accounts := map[string]playbackPerson{"alex": {Account: "1", Name: "Alex"}}
+	rows := []tautulliRow{
+		{Row: "1", Started: "1700000000", Stopped: "99999999999", UserID: "5", User: "sam", MediaType: "movie", Key: "1"},
+		{Row: "2", Started: "1700000000", Stopped: "1700003000", UserID: "5", User: "sam", FriendlyName: "alex", MediaType: "movie", Key: "1"},
+	}
+	plays := tautulliPlays(rows, accounts, now)
+	if len(plays) != 1 || plays[0].account != "5" {
+		t.Fatalf("a future play was kept, or a display name took another account: %+v", plays)
+	}
+}
+
+// A live play soon after an imported one starts its own row: the imported
+// one keeps its Tautulli mark and its watch time.
+func TestLivePlayLeavesImportedPlay(t *testing.T) {
+	w := newWorld(t)
+	ctx := t.Context()
+	on := true
+	m, err := Add(ctx, w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: "http://127.0.0.1:32400", Token: tok, MonitorPlayback: &on}, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	now := time.Now().UTC().Truncate(time.Second)
+	imported := importedPlay{session: tautulliSession + "1", account: "1", item: "18", title: "The Matrix", method: "direct_play",
+		started: now.Add(-time.Hour), stopped: now.Add(-10 * time.Minute), watched: 3000}
+	if n, err := saveImportedPlays(ctx, w.s, m.ID, []importedPlay{imported}); err != nil || n != 1 {
+		t.Fatal(n, err)
+	}
+	state, err := playbackStateFor(ctx, w.s.Read(), m.ID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sample, err := parsePlayback([]byte(`<MediaContainer size="1">` + demoMovieSession + `</MediaContainer>`))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := savePlaybackSnapshot(ctx, w.s, m.ID, state.generation, sample, now, false); err != nil {
+		t.Fatal(err)
+	}
+	var marked int
+	if err := w.s.Read().QueryRowContext(ctx, "SELECT COUNT(*) FROM plex_playbacks WHERE session_key = ? AND ended_at IS NOT NULL", imported.session).Scan(&marked); err != nil || marked != 1 {
+		t.Fatalf("the live play took over the imported one: %d, %v", marked, err)
 	}
 }

@@ -199,7 +199,9 @@ type importedPlay struct {
 }
 
 // tautulliPlays keeps the finished movie and episode plays of a page.
-func tautulliPlays(rows []tautulliRow, accounts map[string]playbackPerson) []importedPlay {
+func tautulliPlays(rows []tautulliRow, accounts map[string]playbackPerson, now time.Time) []importedPlay {
+	// A play dated in the future is a broken row; it would sort as the newest for good.
+	latest := now.Add(24 * time.Hour).Unix()
 	var out []importedPlay
 	for _, r := range rows {
 		started := r.Started.int()
@@ -208,7 +210,7 @@ func tautulliPlays(rows []tautulliRow, accounts map[string]playbackPerson) []imp
 		}
 		kind := string(r.MediaType)
 		if (kind != "movie" && kind != "episode") || r.Live.int() == 1 || r.Row.int() == 0 || r.UserID == "" || r.Key == "" ||
-			len(r.UserID) > 160 || len(r.Key) > 160 || started == 0 || r.Stopped.int() < started {
+			len(r.UserID) > 160 || len(r.Key) > 160 || started == 0 || r.Stopped.int() < started || r.Stopped.int() > latest {
 			continue
 		}
 		watched := r.PlayDuration.int()
@@ -225,11 +227,9 @@ func tautulliPlays(rows []tautulliRow, accounts map[string]playbackPerson) []imp
 		if p.person == "" {
 			p.person = string(r.User)
 		}
-		for _, name := range []loose{r.User, r.FriendlyName} {
-			if account, ok := accounts[strings.ToLower(string(name))]; ok {
-				p.account, p.person = account.Account, account.Name
-				break
-			}
+		// Only the Plex user name: a display name can be anyone's.
+		if account, ok := accounts[strings.ToLower(string(r.User))]; ok {
+			p.account, p.person = account.Account, account.Name
 		}
 		switch strings.ToLower(string(r.Decision)) {
 		case "direct play":
@@ -270,7 +270,7 @@ func (l *Linker) importTautulli(ctx context.Context, m domain.MediaServer, addre
 	if err != nil {
 		return tautulliResult{}, err
 	}
-	plays := tautulliPlays(rows, accounts)
+	plays := tautulliPlays(rows, accounts, time.Now())
 	facts := map[string]plexItemFacts{}
 	var items []string
 	for _, p := range plays {
