@@ -30,7 +30,8 @@ test('phone: bottom menu, one column, no sideways scroll on any page', async ({ 
 		'/settings/alerts',
 		'/account',
 		'/requests',
-		'/settings/this-app'
+		'/settings/this-app',
+		'/settings/appearance'
 	]) {
 		await page.goto(url);
 		await expect(page.getByRole('heading', { level: 1 })).toBeVisible();

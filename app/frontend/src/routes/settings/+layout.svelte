@@ -468,5 +468,7 @@
 	@media (max-width: 767px) {
 		.settings-content :global(:is(ul.card, div.card)) { padding: 2px 14px; }
 		.settings-content :global(section.ui-settings > .body > :not(form, .ui-table)), .settings-content :global(section.ui-settings > .body > form:not(.row) > *) { padding-inline: 14px; }
+		/* The table bleeds by the same gutter as the rows beside it, or it pokes past a narrow screen. */
+		.settings-content :global(section.ui-settings > .body > .ui-table) { margin-inline: -14px; }
 	}
 </style>
