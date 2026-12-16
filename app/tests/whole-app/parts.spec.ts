@@ -59,7 +59,9 @@ test('a part that is off hides its pages and says so on a direct link', async ()
 	await page.getByTestId('settings-group').filter({ hasText: 'Downloads' }).click();
 	const pages = page.getByTestId('section-pages');
 	await expect(pages.getByRole('link', { name: /^Indexers/ })).toBeVisible();
+	await page.setViewportSize({ width: 390, height: 844 }); // the back link is the phone's way round
 	await page.getByTestId('settings-back').click();
+	await page.setViewportSize({ width: 1280, height: 720 });
 	await page.getByTestId('settings-group').filter({ hasText: 'Libraries' }).click();
 	await expect(page.getByTestId('library-cards')).toBeVisible();
 	await expect(page.getByTestId('library-cards').getByRole('link', { name: 'Defaults for new music' })).toHaveCount(0);

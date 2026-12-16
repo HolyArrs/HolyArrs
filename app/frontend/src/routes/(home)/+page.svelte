@@ -42,7 +42,7 @@
 	import { inbox } from '#lib/core/inbox.svelte.ts';
 	import type { DownloadRow } from '#lib/core/types.ts';
 	import type { Ask, LibraryFolder } from '#lib/core/types.ts';
-	import type { Counts } from '#lib/requests/index.ts';
+	import { coalesce, type Counts } from '#lib/requests/index.ts';
 
 	// Home is "my stuff": the server sends the row order per person (GET /home); every row hides when it has nothing.
 	let loaded = $state(false);
@@ -161,41 +161,68 @@
 		return { kind: type === 'home_soon' ? 'coming' : 'new_season', text: serverWords(c.line) };
 	}
 
-	async function loadHome() {
+	let readingHome: Promise<void> | undefined;
+	function loadHome() {
+		return (readingHome ??= readHome().finally(() => { readingHome = undefined; }));
+	}
+	async function readHome() {
 		try {
-			home = await api.get<HomeAnswer>('/home');
+			const answer = await api.get<HomeAnswer>('/home', visit.signal);
+			if (visit.signal.aborted) return;
+			home = answer;
 			failed = false;
 		} catch {
-			failed = true;
+			if (!visit.signal.aborted) failed = true;
 		}
 	}
 
-	async function loadAll() {
+	// Wait for every read in this pass before starting the one requested by later events.
+	// Retry awaits the pass it requested, even if another event arrives during that pass.
+	let lastRead = Promise.resolve();
+	let scheduled = false;
+	function loadAll(): Promise<void> {
+		if (!scheduled && !visit.signal.aborted) {
+			scheduled = true;
+			lastRead = lastRead.then(runScheduled, runScheduled);
+		}
+		return lastRead;
+	}
+	async function runScheduled() {
+		scheduled = false;
+		if (!visit.signal.aborted) await readAll();
+	}
+
+	async function readAll() {
+		// A live change may have arrived after a progress poll began. Read again after it settles.
+		if (readingHome) await readingHome;
+		if (visit.signal.aborted) return;
 		// The first screen (the Home answer) loads now; the bigger asks wait until the sign-in hand-off has left, so its frames stay smooth.
 		// Home shows as soon as its answer is in. Only the first visit of the session also waits for the tile pictures, for 1.5 s at most; pictures that come later fade in.
 		const homeRead = loadHome();
 		const art = (artReady ??= loadTileArt());
-		const picksRead = homeRead.then(() => (home?.rows?.includes('welcome') ? loadPicks() : undefined));
+		const picksRead = homeRead.then(() => (!visit.signal.aborted && home?.rows?.includes('welcome') ? loadPicks() : undefined));
 		const wait = pictureWait();
 		const ready = Promise.all([homeRead, checkMetadata()]).then(([, up]) => (up && wait ? Promise.all([art, picksRead]).then(decoded) : undefined));
 		const first = Promise.race([ready, new Promise<void>((r) => {
 			const w = setTimeout(r, wait);
 			endWait = () => (clearTimeout(w), r());
 		})]).then(() => homeRead).then(() => {
-			if (home) loaded = true;
+			if (!visit.signal.aborted && home) loaded = true;
 		});
 		await afterHandoff();
+		if (visit.signal.aborted) return;
 		const [, fo, dl, he, ch, as, wa] = await Promise.allSettled([
 			first,
-			manager ? api.get<{ library_folders: LibraryFolder[] }>('/library-folders') : Promise.resolve(null),
+			manager ? api.get<{ library_folders: LibraryFolder[] }>('/library-folders', visit.signal) : Promise.resolve(null),
 			// Members may only read the Library and their own asks; the rest needs manage_library.
-			manager ? api.get<{ downloads: DownloadRow[] }>(homeDownloadsURL) : Promise.resolve(null),
-			manager ? api.get<Health>('/health') : Promise.resolve(null),
+			manager ? api.get<{ downloads: DownloadRow[] }>(homeDownloadsURL, visit.signal) : Promise.resolve(null),
+			manager ? api.get<Health>('/health', visit.signal) : Promise.resolve(null),
 			// The checks need manage_library only; people without Settings get Status links instead of Fix.
-			manager ? api.get<HealthChecks>('/health/checks') : Promise.resolve(null),
-			canAsk ? api.get<{ asks: Ask[]; counts: Counts }>('/asks?mine=1') : Promise.resolve(null),
-			canAsk && approver && !session.kid ? api.get<{ asks: Ask[]; total: number }>('/asks?state=asked&limit=20') : Promise.resolve(null)
+			manager ? api.get<HealthChecks>('/health/checks', visit.signal) : Promise.resolve(null),
+			canAsk ? api.get<{ asks: Ask[]; counts: Counts }>('/asks?mine=1', visit.signal) : Promise.resolve(null),
+			canAsk && approver && !session.kid ? api.get<{ asks: Ask[]; total: number }>('/asks?state=asked&limit=20', visit.signal) : Promise.resolve(null)
 		]);
+		if (visit.signal.aborted) return;
 		if (fo.status === 'fulfilled' && fo.value) folders = fo.value.library_folders;
 		if (dl.status === 'fulfilled' && dl.value) downloads = dl.value.downloads ?? [];
 		if (he.status === 'fulfilled' && he.value) health = he.value;
@@ -216,21 +243,22 @@
 	const AGAIN_EVERY = 3000;
 	const AGAIN_FOR = 120000;
 	// Set once Home is left: the waits and the asking-again stop, so a left page is not kept alive by its timers.
-	let gone = false;
+	const visit = new AbortController();
 	let endWait = () => {};
 	const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 	async function untilFull<T extends { building: boolean }>(read: () => Promise<T | null>, full: (v: T) => boolean, keep: (v: T) => void): Promise<void> {
 		const stop = Date.now() + AGAIN_FOR;
-		for (;;) {
+		while (!visit.signal.aborted) {
 			const got = await read().catch(() => null);
-			if (gone) return;
+			if (visit.signal.aborted) return;
 			if (got) keep(got);
-			if ((got && (full(got) || !got.building)) || Date.now() > stop || gone) return;
+			if ((got && (full(got) || !got.building)) || Date.now() > stop) return;
 			await pause(AGAIN_EVERY);
 		}
 	}
 	// The tiles' pictures, decoded at the size the tiles show them, so they paint with the grid.
 	function decoded(): Promise<unknown> {
+		if (visit.signal.aborted) return Promise.resolve();
 		const urls = [...tileArt.pop.map((b) => sized(b, 'backdrop')), ...tileArt.soon.slice(0, 3).map((p) => sized(p, 'poster', 400)), ...tileArt.week.posters.map((p) => sized(p, 'poster', 80)), ...(home?.soon ?? []).slice(0, 3).flatMap((c) => (c.poster ? [sized(c.poster, 'poster', 400), sized(c.poster, 'poster', 80)] : []))];
 		return Promise.all(
 			urls.map((u) => {
@@ -248,7 +276,7 @@
 		picksTried = true;
 		const tz = Intl.DateTimeFormat().resolvedOptions().timeZone;
 		await untilFull(
-			() => api.get<HeadAnswer>(headPath({ type: 'all', tz })).then((a) => ({ building: !!a.building, rows: welcomeRows(a.head ?? []) })),
+			() => api.get<HeadAnswer>(headPath({ type: 'all', tz }), visit.signal).then((a) => ({ building: !!a.building, rows: welcomeRows(a.head ?? []) })),
 			(r) => r.rows.length > 0,
 			(r) => (picks = r.rows)
 		);
@@ -258,7 +286,7 @@
 	let artReady: Promise<void> | undefined;
 	function loadTileArt(): Promise<void> {
 		return untilFull(
-			() => api.get<NewAnswer>(newPath('all', 0)).then((a) => {
+			() => api.get<NewAnswer>(newPath('all', 0), visit.signal).then((a) => {
 				const pop = (a.hero ?? []).map((h) => h.backdrop).filter((b): b is string => !!b).slice(0, 3);
 				const soon = (a.rail ?? []).flatMap((d) => d.items).filter((i) => i.upcoming && i.poster).map((i) => i.poster as string);
 				// Coming this week on an empty Library: New & Popular's releases from today to six days on (already within the Kid limit).
@@ -270,7 +298,7 @@
 			(a) => a.art.pop.length > 0 && a.art.soon.length > 0,
 			(a) => (tileArt = { ...a.art, building: a.building })
 		).finally(() => {
-			if (!gone) tileArt = tilesSettled(tileArt);
+			if (!visit.signal.aborted) tileArt = tilesSettled(tileArt);
 		});
 	}
 
@@ -330,11 +358,7 @@
 		void loadAll();
 		// The greeting's time of day and "today" move on without a fetch.
 		const clock = setInterval(() => (now = new Date()), 300000);
-		let timer: ReturnType<typeof setTimeout> | undefined;
-		const soonLoad = () => {
-			clearTimeout(timer);
-			timer = setTimeout(loadAll, 250);
-		};
+		const soonLoad = coalesce(loadAll, 250);
 		// A download's progress ticks every few seconds; Home re-reads on a new state, or at most once a minute for progress.
 		const seen = new Map<number, string>();
 		let lastTick = Date.now();
@@ -345,9 +369,9 @@
 		};
 		const offs = [live.on('title', soonLoad), live.on('import', soonLoad), live.on('resync', soonLoad), live.on('health', soonLoad), live.on('ask', soonLoad), live.on('ask_removed', soonLoad), live.on('download', onDownload)];
 		return () => {
-			gone = true;
+			visit.abort();
 			endWait();
-			clearTimeout(timer);
+			soonLoad.cancel();
 			clearInterval(clock);
 			offs.forEach((off) => off());
 		};

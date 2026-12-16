@@ -126,6 +126,9 @@
 	.tslot > :global(*) { min-width: 0; }
 	.tslot:not(.shown) > :global(*) { overflow: hidden; }
 	/* "shown", not "on": app.css asks html:has(.slim-wrap.on), so any "on" class flipping restyled the whole page as the fold began. */
+	/* The button inside keeps its 36px, so 0fr alone left a blank gap before the arrows; max-width takes it to nothing. */
+	.tslot { max-width: 44px; transition-property: grid-template-columns, max-width, opacity, visibility; }
+	.tslot:not(.shown) { max-width: 0; overflow: hidden; }
 	.tslot:not(.shown) { grid-template-columns: 0fr; opacity: 0; visibility: hidden; transition: grid-template-columns var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), opacity var(--dur-fast) var(--ease-out), visibility 0s linear var(--dur-fold, var(--dur)); }
 	.crumbs { display: flex; align-items: center; flex: 0 1 auto; min-width: 0; max-width: 100%; margin-inline-start: 8px; height: 44px; padding: 0 18px; font: 500 13px/1 var(--font-ui); color: var(--text-muted); white-space: nowrap; }
 	/* The place you came from gives way (with an ellipsis) before this page's name collapses. */
@@ -133,7 +136,11 @@
 	.crumbs a:hover { color: var(--text); }
 	.crumbs .sep { margin: 0 6px; opacity: .5; }
 	/* The page name stays on one line (the full name is in its title); where the bar is tight the place you came from steps out first, so neither is cut to a couple of letters. The search stays centred. */
-	.crumbs .here { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; min-width: 0; line-height: 24px; max-width: 28vw; color: var(--text); font-weight: 600; }
+	/* The page name shows whole (up to 240px, then an ellipsis): the bar's left side grows for it, and the search steps right if it must, instead of the name shrinking to "Imp…". */
+	.crumbs .here { display: block; flex: none; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; width: max-content; max-width: 240px; line-height: 24px; color: var(--text); font-weight: 600; }
+	.crumbs { flex: none; padding-inline: 14px; }
+	/* A size container cannot grow with its content, so the left side is a plain box that the grid widens for the name. */
+	.lead { min-width: max-content; container-type: normal; }
 	@container lead (max-width: 380px) { .crumbs a, .crumbs .sep { display: none; } }
 	@media (max-width: 1099px) { .crumbs { display: none; } }
 	@media (max-width: 767px) { .ui-topbar { display: none; } }

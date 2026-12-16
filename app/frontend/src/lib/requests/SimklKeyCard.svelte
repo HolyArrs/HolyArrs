@@ -40,7 +40,7 @@
 	}
 </script>
 
-<SettingsCard id="simkl-card" title={t('settings.outsideLists.simklKey')} description={masked ? t('settings.outsideLists.keySaved') : t('settings.outsideLists.notSet')}>
+<SettingsCard folds id="simkl-card" title={t('settings.outsideLists.simklKey')} description={masked ? t('settings.outsideLists.keySaved') : t('settings.outsideLists.notSet')}>
 	<p class="small muted">{t('settings.outsideLists.simklInfo')}</p>
 	<form onsubmit={save}>
 		<Field id="simkl" label={masked ? t('settings.outsideLists.replaceSimklKey') : t('settings.outsideLists.pasteSimklKey')}>

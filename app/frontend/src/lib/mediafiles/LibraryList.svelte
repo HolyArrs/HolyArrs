@@ -478,7 +478,7 @@
 											{#if !phone}
 												<span class="lk"><KeepBell look={keepLook(t)} label={keepWords(t)} href={keepHref(t)} /></span>{#if !rowCols.length}<span></span>{/if}
 												{#each rowCols as c (c.id)}
-													{#if c.id === 'status'}<span class="ls {ls?.tone ?? 'idle'}" class:half={ls?.half} title={ls?.detail ?? ls?.label} data-testid="library-status" data-state={ls?.key}><i class="dot" aria-hidden="true"></i>{ls?.label ?? '—'}</span>
+													{#if c.id === 'status'}<span class="ls {ls?.tone ?? 'idle'}" class:half={ls?.half} title={ls?.detail ?? ls?.label} data-testid="library-status" data-state={ls?.key}><i class="dot" aria-hidden="true"></i><span class="ls-l">{ls?.label ?? '—'}</span></span>
 													{:else}<span class="lc" title={cellTitle(t, c, seriesOf(t))}><PersonText text={rowCell(t, c, p, seriesOf(t)) || '—'} /></span>{/if}
 												{/each}
 												{#if rowCut}<span></span>{/if}
@@ -624,6 +624,8 @@
 	.lt a { min-width: 0; color: var(--text); font: 600 14px/1.25 var(--font-ui); text-decoration: none; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow-wrap: anywhere; }
 	.lt small { flex: none; color: var(--text-muted); font: 500 12.5px/1 var(--font-ui); }
 	.ls { display: inline-flex; align-items: center; gap: 7px; min-width: 0; color: var(--text); font: var(--t-callout); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+	/* A table cell's status wraps to a second line instead of cutting off a longer translation. */
+	.ls-l { min-width: 0; white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 	.ls .dot { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--text-faint); }
 	.ls.ok .dot { background: var(--ok); } /* half full while some of what is out is not there */ .ls.half .dot { background: linear-gradient(90deg, var(--ok) 50%, transparent 50%); box-shadow: inset 0 0 0 1.5px var(--ok); }
 	.ls.info .dot { background: var(--info); }

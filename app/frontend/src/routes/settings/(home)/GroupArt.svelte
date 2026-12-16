@@ -294,7 +294,7 @@
 	@keyframes sweep { to { transform: translateX(100%); } }
 
 	/* Connected apps: a strict grid of app tiles (44px, 12px gaps) on a wall turned like the Library's, sliding up 13 rows a minute and looping every LOOP rows (set on the layer). Only the wall layer moves (one composited layer); tiles are never turned on their own. The clip keeps 18px clear under two lines of words (they run 28px into the box). */
-	.apps { clip-path: inset(46px 0 0 0); }
+	.apps { clip-path: inset(0); }
 	.apps .defs { position: absolute; width: 0; height: 0; }
 	.apps .wal { position: absolute; inset: -60px -40px; transform: rotate(-12deg); }
 	.apps .wl { position: absolute; inset: 0; animation: a-wall 60s linear infinite; will-change: transform; backface-visibility: hidden; }

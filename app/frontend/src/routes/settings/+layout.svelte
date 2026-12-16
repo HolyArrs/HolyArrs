@@ -191,13 +191,12 @@
 		<div class="group-top">
 			<!-- Settings home is for staff; a member on their own pages goes back Home instead of being bounced. -->
 			<a class="back-home" href={to(back.href)} data-testid="settings-back" aria-label={t('settings.layout.backTo', { name: back.name })}><Icon name="chevronLeft" size={17} /><span class="back-name">{back.name}</span></a>
-			{@render pill()}
 		</div>
 		{#if sectionPage}
-			<h1 class="group-name" data-testid="settings-group-name">{sectionPage.label}</h1>
+			<div class="name-row"><h1 class="group-name" data-testid="settings-group-name">{sectionPage.label}</h1>{@render pill()}</div>
 			<p class="group-line">{sectionPage.line}</p>
 		{:else if currentGroup}
-			<p class="group-name" data-testid="settings-group-name">{currentGroup.group.label}</p>
+			<div class="name-row"><p class="group-name" data-testid="settings-group-name">{currentGroup.group.label}</p>{@render pill()}</div>
 			{#if currentGroup.items.length > 1}
 				<nav class="caps" aria-label={t('settings.layout.sections')} data-testid="settings-nav" bind:this={capsRow}>
 					{#each currentGroup.items as section (section.href)}
@@ -260,6 +259,7 @@
 	.flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
 	.group-top { display: flex; align-items: center; gap: 12px; min-height: 36px; }
 	.page-status { margin-left: auto; }
+	.name-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
 	.back-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.group-line { margin: -8px 0 18px; color: var(--text-muted); font: var(--t-subhead); }
 	.back-home { max-width: 100%; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -6px; padding: 0 12px 0 4px; border-radius: var(--r-pill); color: var(--accent-text); font: var(--t-callout); font-weight: 500; transition: background var(--dur-fast) var(--ease-out); }
@@ -337,9 +337,16 @@
 	.cap:hover { background: none; color: var(--text); }
 	.cap[aria-current='page'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
 	@media (pointer: coarse) { .caps { border-radius: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
+	/* Desktop: one row. Tabs give up side padding and a little type size so every tab fits on the line; narrower screens wrap as before. */
+	/* From 768px the sidebar lists the same pages, so the pill tabs only show on phones. */
+	@media (min-width: 768px) { .caps, .group-top { display: none; } }
+	@media (min-width: 1000px) {
+		.caps { flex-wrap: nowrap; }
+		.cap { flex: 0 1 auto; padding-inline: clamp(7px, 0.9vw, 16px); font-size: clamp(12.5px, 1.2vw, 14px); white-space: nowrap; }
+	}
 	@media (max-width: 767px) {
 		.group-name { font-size: 30px; }
-		.caps { margin-bottom: 16px; }
+		.caps { margin-bottom: 16px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
 		.cap { padding: 6px 14px; }
 	}
 	/* The open section's own title: a quiet bar with its buttons on the right (the tab already names it). */

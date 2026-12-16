@@ -31,7 +31,7 @@ After setup, Home shows:
 | Shortcuts | Explore, trending, Calendar, Search |
 | Uptime | How long HolyArrs has been running |
 
-Home updates by itself. If a card says **Could not read**, press **Try again**.
+Home updates by itself. If more changes arrive during an update, Home finishes it and checks again. If a card says **Could not read**, press **Try again**.
 
 ## Choose the page HolyArrs opens on
 

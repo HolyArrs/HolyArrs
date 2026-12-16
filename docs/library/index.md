@@ -33,6 +33,12 @@ A movie or TV show opened from the Library starts on its **Library** tab, at the
 
 Change either in **Settings → My account → Preferences**: **Library titles open at** and **Other titles open at**, each **Overview** or **Library**. The choices are saved on your account across devices. A title that is not in your Library yet always opens on Overview. Music pages are unchanged. Returning to the Library keeps your filters.
 
+## Reading the status
+
+**Below good enough** means you already have a copy that falls short of your Pick rules. For example, **17 · Below good enough** counts 17 episodes or tracks in your Library. A better release may not be available.
+
+**Approved** refers to the request. You can see it before the title comes out, even when no search is running.
+
 ## Find shows with missing episodes
 
 Open **Sort & filter** and pick **Has missing episodes** under **Status**. It lists every show with an aired episode that has no file, whether or not it is kept up to date. Open the line under a show to see which episodes. Nothing is searched for or downloaded by picking it.

@@ -20,6 +20,10 @@ curl -H "X-Api-Key: $HOLYARRS_KEY" "http://your-server:6262/api/v1/health"
 
 You should get JSON back. Errors are `{"error": "plain words"}` with an HTTP status. Secrets come back masked.
 
+### Recheck Home
+
+Keep the body and `ETag` from `GET /api/v1/home` for the same signed-in person and language. Send the tag in `If-None-Match` on the next read. A `304` has no body and lets you reuse the saved answer. A `200` supplies the current answer and its tag.
+
 ## Choices
 
 ### Pick a scope

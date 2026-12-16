@@ -496,7 +496,7 @@
 		</ul>
 	{/if}
 
-	<SettingsCard id="trakt-card" title={t('settings.outsideLists.traktKey')} description={traktMasked ? t('settings.outsideLists.keySaved') : t('settings.outsideLists.notSet')}>
+	<SettingsCard folds id="trakt-card" title={t('settings.outsideLists.traktKey')} description={traktMasked ? t('settings.outsideLists.keySaved') : t('settings.outsideLists.notSet')}>
 		<p class="small muted">
 			{t('settings.outsideLists.traktInfo')}{hasTrakt && !traktMasked ? ' ' + t('settings.outsideLists.traktCannotRead') : ''}
 		</p>
@@ -555,7 +555,8 @@
 		{/if}
 	</SettingsCard>
 
-	<SettingsCard id="mdblist-card" title={t('settings.outsideLists.mdblistKey')} description={`${mdblistMasked ? t('settings.outsideLists.keySaved') : t('settings.outsideLists.notSet')}. ${t('settings.outsideLists.mdblistInfo')}`}>
+	<SettingsCard folds id="mdblist-card" title={t('settings.outsideLists.mdblistKey')} description={mdblistMasked ? t('settings.outsideLists.keySaved') : t('settings.outsideLists.notSet')}>
+		<p class="xs muted hint-block">{t('settings.outsideLists.mdblistInfo')}</p>
 		<form onsubmit={(e) => saveMDBList(e)}>
 			<Field id="mdblist" label={mdblistMasked ? t('settings.outsideLists.replaceMdblistKey') : t('settings.outsideLists.pasteMdblistKey')}>
 				<input id="mdblist" class="input mono" type="password" bind:value={mdblistKey} autocomplete="off" spellcheck="false" />

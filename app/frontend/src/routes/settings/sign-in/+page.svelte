@@ -63,6 +63,8 @@
 	let savingReset = $state(false);
 	let minLength = $state(4);
 	let savingMinLength = $state(false);
+	// Four bars for the shortest allowed password: under 8 weak, 8-11 fair, 12-15 good, 16 or more strong.
+	const lvl = $derived.by(() => { const n = Number(minLength) || 0; return n >= 16 ? 4 : n >= 12 ? 3 : n >= 8 ? 2 : 1; });
 	let savingWay = $state<WayName | ''>('');
 	const isOwner = $derived(session.s.role === 'owner');
 	const wayWord: Record<WayName, string> = { plex: 'Plex', jellyfin: 'Jellyfin', emby: 'Emby', silo: 'Silo' };
@@ -345,13 +347,14 @@
 			<fieldset disabled={!isOwner}>
 				<div class="srow">
 					<div class="txt"><label class="label" for="min-pw">{t('settings.signIn.shortest')}</label><span id="min-pw-hint" class="hint">{t('settings.signIn.shortestHint')}</span></div>
-					<div class="ctl pw-ctl"><input id="min-pw" class="input" type="number" min="4" max="64" step="1" required bind:value={minLength} aria-describedby={Number(minLength) < 8 ? 'min-pw-hint min-pw-warn' : 'min-pw-hint'} /></div>
+					<div class="ctl pw-ctl"><input id="min-pw" class="input" type="number" min="4" max="64" step="1" required bind:value={minLength} aria-describedby="min-pw-hint min-pw-warn" /><div class="pw-meter" data-lvl={lvl} data-testid="min-pw-meter">
+	<div class="bars" aria-hidden="true">{#each [1, 2, 3, 4] as i (i)}<i class:on={i <= lvl}></i>{/each}</div>
+	<p id="min-pw-warn" class="meter-row">
+		<b>{t(`settings.signIn.strength${lvl}`)} · {t('settings.signIn.characters', { n: Number(minLength) || 0 })}</b>
+		{#if lvl === 1}<span>{t('settings.signIn.shortWarnShort')}</span>{/if}
+	</p>
+</div></div>
 				</div>
-				{#if Number(minLength) < 8}
-					<p id="min-pw-warn" class="notice warn">
-						{t('settings.signIn.shortWarn')}
-					</p>
-				{/if}
 				{#if isOwner}
 					<div class="pw-save"><Button variant="primary" type="submit" disabled={savingMinLength} aria-busy={savingMinLength}>{t('settings.signIn.save')}</Button></div>
 				{:else}
@@ -618,4 +621,14 @@
 	.sign-in-page { display: contents; }
 	.sign-in-page :global(label.switch) { display: flex; flex-direction: row-reverse; justify-content: space-between; width: 100%; margin-top: 0 !important; }
 	.sign-in-page :global(label.switch input) { right: 0; }
+	/* How strong the shortest allowed password is: four bars, filled by length. */
+	.pw-meter { margin-top: 8px; }
+	.pw-ctl { display: flex; flex-direction: column; }
+	.pw-meter .bars { display: flex; gap: 4px; }
+	.pw-meter .bars i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-3); transition: background var(--dur) var(--ease-out); }
+	.pw-meter[data-lvl="1"] .on { background: var(--warn, #e0a92e); }
+	.pw-meter[data-lvl="2"] .on { background: var(--warn, #e0a92e); }
+	.pw-meter[data-lvl="3"] .on, .pw-meter[data-lvl="4"] .on { background: var(--ok, #3fb950); }
+	.meter-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 6px 0 0; font: var(--t-footnote); color: var(--text-muted); }
+	.pw-meter[data-lvl="3"] b, .pw-meter[data-lvl="4"] b { color: var(--ok, #3fb950); }
 </style>

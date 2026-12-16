@@ -76,7 +76,7 @@ test('history on the movie page links to the movie in History', async () => {
 
 test('health: checks run on Maintenance, show on Home, and their settings are saved', async () => {
 	await page.goto('/settings/this-app');
-	await page.getByTestId('settings-nav').getByRole('link', { name: 'Maintenance', exact: true }).click();
+	await page.getByRole('link', { name: 'Maintenance', exact: true }).filter({ visible: true }).first().click();
 	await expect(page.getByRole('heading', { name: 'Maintenance', level: 1 })).toBeVisible();
 	await page.getByRole('button', { name: 'Check again' }).click();
 	const checks = page.getByTestId('health-check');

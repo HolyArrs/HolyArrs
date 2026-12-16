@@ -656,9 +656,9 @@
 	{#if watch}
 	<EmptyState icon="download" title={t('downloads.page.nothingOnWay')} text={t('downloads.page.watchText')} />
 	{:else}
-	<EmptyState icon="download" title={t('downloads.page.noDownloads')} text={t('downloads.page.liveText')} action={{ label: t('downloads.page.addMedia'), href: to('/search'), icon: 'search' }} />
+	<EmptyState icon="download" title={t('downloads.page.noDownloads')} text={t('downloads.page.liveText')} />
 	{/if}
-	{#if !watch}<div class="aside-link"><Button href={to('/settings/downloaders')}>{t('downloads.page.downloaders')}</Button>{#if torrentClients.length}<Button onclick={() => (addOpen = true)} data-testid="dl-add-empty">{t('downloads.page.addTorrent')}</Button>{/if}<Button icon="refresh" busy={refreshing} onclick={refreshNow} data-testid="dl-refresh-empty">{t('downloads.act.checkAgain')}</Button><Button href={to('/library/held')}>{t('downloads.all.held')}</Button></div>{/if}
+	{#if !watch}<div class="aside-link"><Button variant="primary" icon="search" href={to('/search')}>{t('downloads.page.addMedia')}</Button><Button href={to('/settings/downloaders')}>{t('downloads.page.downloaders')}</Button>{#if torrentClients.length}<Button onclick={() => (addOpen = true)} data-testid="dl-add-empty">{t('downloads.page.addTorrent')}</Button>{/if}<Button icon="refresh" busy={refreshing} onclick={refreshNow} data-testid="dl-refresh-empty">{t('downloads.act.checkAgain')}</Button><Button href={to('/library/held')}>{t('downloads.all.held')}</Button></div>{/if}
 	</div>
 {:else}
 	{#if error}<div class="pad"><LoadError hasData message={t('downloads.page.couldNotLoad')} onretry={load} /></div>{/if}

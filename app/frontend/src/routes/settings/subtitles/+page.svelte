@@ -286,6 +286,7 @@
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}
 	<form class="sc-form" id="subtitle-form" onsubmit={saveSettings} aria-label={t('settings.subtitles.defaultLangs')}>
 		<SettingsCard id="lang-card" title={t('settings.subtitles.defaultLangs')} description={t('settings.subtitles.defaultLangsDesc')}>
+			<!-- Same rows as every card: name on the left, controls and their hint on the right. -->
 			<label class="checkline">
 				<input type="checkbox" bind:checked={settings.search_movies} data-testid="subtitle-search-movies" />
 				<span><b>{t('settings.subtitles.searchMovies')}</b></span>
@@ -294,7 +295,6 @@
 				<input type="checkbox" bind:checked={settings.search_shows} data-testid="subtitle-search-shows" />
 				<span><b>{t('settings.subtitles.searchShows')}</b></span>
 			</label>
-			<p class="xs muted hint-block">{t('settings.subtitles.searchKindHint')}</p>
 			<!-- A list for a kind that is not searched would do nothing, so it hides; its languages are kept. -->
 			{#if settings.search_movies || (settings.search_shows && !settings.show_languages)}
 				{#if settings.show_languages && settings.search_shows}<p><b>{t('settings.subtitles.movies')}</b></p>{/if}
@@ -757,11 +757,15 @@
 			flex-direction: column;
 		}
 	}
-	/* No languages yet: the note and Add a language share one row. */
-	:global(#lang-card > .body:has(> .wants > li.none)) { flex-direction: row !important; flex-wrap: wrap; column-gap: 12px; align-items: center; justify-content: space-between; min-height: 64px; }
-	:global(#lang-card > .body:has(> .wants > li.none) > *) { margin: 0 !important; box-shadow: none !important; padding-block: 12px !important; }
-	:global(#lang-card > .body:has(> .wants > li.none) > .add) { padding-inline: 14px !important; }
+	/* Default languages reads top to bottom: toggles, then the list (or its empty note), then Add a language. */
+	:global(.settings-content #lang-card > .body) { display: flex !important; flex-direction: column !important; flex-wrap: nowrap !important; align-items: stretch !important; }
 	:global(#lang-card .add .ui-btn) { white-space: nowrap; }
 	/* With languages listed: Add a language sits with the rows (no line above it) and keeps room before the line below. */
 	:global(.settings-content #lang-card > .body > .add) { box-shadow: none !important; padding-bottom: 14px; }
+	/* Default languages reads top to bottom like the other cards: each toggle its own row, the hint and the list under it. */
+	.stack { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+	.kinds-toggles { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+	.stack { width: 100%; align-items: flex-start !important; justify-content: flex-start !important; }
+	.stack :global(.wants), .stack :global(.wants *) { text-align: start; justify-content: flex-start; }
+	.stack :global(.wants), .stack :global(.add) { margin: 0; text-align: start; }
 </style>

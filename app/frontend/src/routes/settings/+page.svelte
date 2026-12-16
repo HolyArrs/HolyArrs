@@ -130,7 +130,7 @@
 <svelte:head><title>{t('settings.home.title')} · HolyArrs</title></svelte:head>
 <svelte:window onkeydown={(e) => { key(e); slash(e); }} />
 
-<div class="sx-home" bind:this={home}>
+<div class="sx-home" class:searching={query.trim()} bind:this={home}>
 	<div class="sx-head">
 		<h1 class="sr-only">{t('settings.home.title')}</h1>
 		<div class="find">
@@ -200,6 +200,8 @@
 	/* Desktop: a compact landing, at most 640px tall and 1180px wide, centred. On short windows it shrinks to fit (main's 24px top and 64px bottom padding taken out), so it never scrolls. */
 	/* Desktop: the grid sits in the middle of the window, across and down, and grows with it (no scroll). */
 	.sx-home { display: flex; flex-direction: column; justify-content: safe center; width: 100%; max-width: min(1480px, calc((100dvh - var(--topbar) - 88px) * 1.9)); margin-inline: auto; margin-bottom: -40px; height: calc(100dvh - var(--topbar) - 48px); min-height: 420px; }
+	/* While searching, the box stays at the top whether there are many results, few or none. */
+	.sx-home.searching { justify-content: flex-start; }
 	.lede { margin: -14px 0 22px; color: var(--text-muted); font: var(--t-body); }
 	/* The top bar hides its search on this page; the field lives here on every width, with Finish setup as a pill at the row's end. */
 	.sx-head { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 0 0 18px; }
@@ -226,7 +228,7 @@
 	.li-txt strong { display: block; font: 600 16px/1.3 var(--font-ui); }
 	.li-txt span { display: block; margin-top: 2px; color: var(--text-muted); font: 400 13px/1.35 var(--font-ui); }
 	.phone-list .chip { position: static; flex: none; }
-	.sx-card { position: relative; display: block; min-width: 0; border-radius: var(--r-panel); color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+	.sx-card { position: relative; display: block; min-width: 0; container-type: inline-size; border-radius: var(--r-panel); color: var(--text); text-decoration: none; -webkit-tap-highlight-color: transparent; }
 	.sx-card[data-group='libraries'] { grid-row: span 2; }
 	.sx-card:focus-visible { outline: none; }
 	.sx-card:focus-visible .sx-face { box-shadow: var(--focus-ring), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
@@ -247,6 +249,14 @@
 	.pp { display: block; margin-top: 4px; color: var(--text-muted); font: var(--t-subhead); }
 	.sx-card[data-group='libraries'] .nm { font-size: 30px; letter-spacing: -0.022em; }
 	.chip { position: absolute; z-index: 2; top: 20px; right: 20px; }
+	/* Every width: words first, the drawing fills what is left under them, so text never sits on the animation.
+	   The title shrinks with the card to stay on one line. */
+	.sx-face { display: flex; flex-direction: column; }
+	.art-hold { position: relative; flex: 1 1 0; min-height: 0; margin: 10px -24px -24px; }
+	.art-hold :global(.sx-art) { top: 0; }
+	.nm { white-space: nowrap; font-size: clamp(13px, 8.8cqi, 22px); }
+	.sx-card[data-group='libraries'] .nm { font-size: clamp(18px, 9cqi, 30px); }
+	.chip { position: static; align-self: flex-start; margin-top: 8px; }
 	.art-hold :global(.sx-art) { transition: transform 700ms var(--ease-out); }
 	@media (hover: hover) {
 		.sx-card:hover .sx-face { transform: translateY(-3px); }

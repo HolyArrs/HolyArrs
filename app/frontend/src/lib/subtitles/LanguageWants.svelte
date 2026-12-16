@@ -154,4 +154,9 @@
 			width: 100%;
 		}
 	}
+	/* Inside Settings the shared label-left rows must not reach into a language row: each field stacks its label over its menu. */
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings) .want .field { display: flex !important; flex-direction: column !important; align-items: stretch !important; gap: 4px; padding: 0 !important; min-height: 0 !important; grid-template-columns: none !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings) .want .field > label { align-self: flex-start !important; width: auto !important; max-width: none !important; text-align: start !important; justify-self: start !important; font: var(--t-footnote) !important; color: var(--text-muted) !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings) .want .field > select { width: 100% !important; max-width: none !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content section.ui-settings) .want .checkline { display: inline-flex !important; grid-template-columns: none !important; align-items: center; gap: 8px; padding: 0 !important; width: auto !important; }
 </style>

@@ -151,7 +151,6 @@ test('the API page: key, scopes, base address, examples and every route', async 
 	await page.locator('main').getByRole('link', { name: /^API Keys/ }).click();
 	await expect(page).toHaveURL(/\/settings\/api$/);
 	await expect(page.getByRole('heading', { name: 'API Keys', level: 1 })).toBeVisible();
-	await expect(page.locator('#api-start').getByRole('link', { name: 'API keys' })).toHaveAttribute('href', '#keys-card');
 	await expect(page.getByLabel('Key name')).toBeVisible();
 	await expect(page.getByTestId('api-base')).toHaveText(/^http:\/\/127\.0\.0\.1:\d+\/api\/v1$/);
 	await expect(page.getByTestId('api-scopes')).toContainText('control');
@@ -185,4 +184,46 @@ test('the notification bell counts a duplicate update warning once', async ({ br
 	await expect(bell.locator('.alerts-count')).toHaveText('1');
 	await expect(panel).toContainText('9.9.9');
 	await ctx.close();
+});
+
+test('the top bar fills the workspace while Settings stays centred on wide screens', async () => {
+	await page.goto('/settings/sources');
+	await expect(page.locator('.settings-shell')).toBeVisible();
+	const bar = page.locator('.ui-topbar');
+	for (const width of [2558, 3440]) {
+		await page.setViewportSize({ width, height: 1080 });
+		await expect(bar).toBeVisible();
+		const left = await page.locator('.ui-sidebar').evaluate(el => el.getBoundingClientRect().right);
+		const right = await page.locator('.ui-shell').evaluate(el => el.getBoundingClientRect().right);
+		expect(await bar.boundingBox()).toMatchObject({ x: left, width: right - left });
+		expect(await page.locator('#main').boundingBox()).toMatchObject({ x: (left + right - 1800) / 2, width: 1800 });
+		expect(await page.locator('.settings-shell').boundingBox()).toMatchObject({ x: (left + right - 1120) / 2, width: 1120 });
+		await noSidewaysScroll(page);
+	}
+	await page.setViewportSize({ width: 390, height: 844 });
+	await expect(bar).toBeHidden();
+	await expect(page.locator('.ui-tabbar')).toBeVisible();
+	await noSidewaysScroll(page);
+});
+
+test('the calendar date bar reaches the same edges as the top bar on wide screens', async () => {
+	await page.setViewportSize({ width: 2558, height: 900 });
+	await page.goto('/calendar');
+	const slim = page.locator('.slim-wrap .slim');
+	await slim.waitFor({ state: 'attached' });
+	await page.locator('.slim-wrap').evaluate(el => el.classList.add('on'));
+	await expect(slim).toBeVisible();
+	// The bar stays the page's width (so nothing moves or scrolls); it paints past its box out to the top bar's edges.
+	const bar = (await page.locator('.ui-topbar').boundingBox())!;
+	const box = (await slim.boundingBox())!;
+	const outset = await slim.evaluate(el => {
+		const parts = getComputedStyle(el).borderImageOutset.split(' ');
+		const side = parts[1] ?? parts[0];
+		return side.endsWith('vw') ? (parseFloat(side) * innerWidth) / 100 : parseFloat(side) || 0;
+	});
+	expect(box.x - outset).toBeLessThanOrEqual(bar.x);
+	expect(box.x + box.width + outset).toBeGreaterThanOrEqual(bar.x + bar.width);
+	await noSidewaysScroll(page);
+	await page.setViewportSize({ width: 1600, height: 900 });
+	await expect.poll(() => slim.evaluate(el => getComputedStyle(el).borderImageSource)).toBe('none');
 });

@@ -54,6 +54,7 @@ test('a Trakt list needs the Trakt key, then adds its movie', async () => {
 	const row = page.getByTestId('outside-list').filter({ hasText: 'Trakt favourites' });
 	await expect(row).toContainText('Trakt key', { timeout: 15_000 });
 
+	await page.locator('#trakt-card').getByTestId('card-fold').click();
 	await page.getByLabel('Paste the Trakt key').fill(traktKey);
 	await page.locator('form').filter({ has: page.locator('#trakt') }).getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByText('Trakt key saved').first()).toBeVisible();
@@ -78,6 +79,7 @@ test('an MDBList list adds its movie without a key, then reads through the API o
 	await expect(row.getByTestId('list-result')).toContainText('1 added', { timeout: 15_000 });
 	expect((await hits()).api).toBe(0);
 
+	await card.getByTestId('card-fold').click();
 	await card.getByLabel('Paste your MDBList API key').fill(mdblistKey);
 	await card.getByRole('button', { name: 'Save', exact: true }).click();
 	await expect(page.getByText('MDBList key saved').first()).toBeVisible();

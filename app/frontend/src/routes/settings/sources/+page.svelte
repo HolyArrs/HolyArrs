@@ -20,7 +20,7 @@
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
 	import { ConnectBridge } from '#lib/sources/index.ts';
 	import { partOff } from '#lib/mediafiles/index.ts';
-	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, cookieSite, pickSite, freeleechKnown, sendToChoices, SuggestedSites, type SourceForm } from '#lib/sources/index.ts';
+	import { healthTone, healthWord, pausedUntil, SourceCheck, emptyForm, formBody, formFrom, ms, uses, builtInSites, cookieSite, pickSite, freeleechKnown, sendToChoices, type SourceForm } from '#lib/sources/index.ts';
 	import type { SourceHealth, SourceView } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -245,14 +245,13 @@
 
 <p class="small muted lead">
 	{t('settings.sources.lead')}
-	{t('settings.sources.builtIn', { sites: ltr(builtInSites.map((x) => x.name).join(', ')), site: t('settings.sources.site'), kind: t('settings.sources.feedKind') })}
 </p>
 
 {#if !editing}<FromPlugin kind="source" taken={sources.map((x) => x.url)} onadded={load} />{/if}
 
 {#if editing && isNew && !partOff('sources')}
 	<!-- A form someone has started typing in stays open. -->
-	<SuggestedSites onpick={pickAccountSite} onadded={async () => { if (!form.name && !form.url) editing = null; await added(); }} />
+	<a class="sites-link" href={to('/add-ons/indexers')} data-testid="sources-builtin-link">{t('settings.sources.browseBuiltIn')} ›</a>
 {/if}
 
 {#if editing}
@@ -428,7 +427,7 @@
 		text={t('settings.sources.noneText')}
 		action={{ label: t('settings.sources.add'), onclick: startAdd, icon: 'plus' }}
 	/>
-	<SuggestedSites onpick={pickAccountSite} onadded={added} />
+	<p class="sites-link-row"><a class="sites-link" href={to('/add-ons/indexers')} data-testid="sources-builtin-link">{t('settings.sources.browseBuiltIn')} ›</a></p>
 	<ConnectBridge onchange={load} />
 {:else}
 	{#if error}<LoadError hasData message={error} onretry={load} />{/if}
@@ -574,4 +573,8 @@
 	.acts { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 6px; min-width: 0; }
 	.note { margin: 6px 0 0; font: 400 13px/1.35 var(--font-ui); color: var(--text-muted); }
 	.name { color: inherit; text-decoration: none; } .name:hover { text-decoration: underline; }
+	/* The built-in sites live in Add-ons › Indexers; here one link points there. */
+	.sites-link { color: var(--accent-text); font: var(--t-callout); font-weight: 600; text-decoration: none; }
+	.sites-link:hover { text-decoration: underline; }
+	.sites-link-row { margin: -28px 0 24px; text-align: center; }
 </style>

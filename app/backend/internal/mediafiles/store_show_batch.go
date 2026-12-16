@@ -62,6 +62,20 @@ func ShowSeasonRows(ctx context.Context, db database.Lister, titleIDs []int64) (
 	return out, rows.Err()
 }
 
+// Materialize the preferred version before joining episodes so a long-running
+// show only sorts its versions once. A show without a version still has episodes.
+const showEpisodeRowsSQL = `WITH main_versions AS MATERIALIZED (
+	SELECT t.id AS title_id, (SELECT v.id FROM versions v WHERE v.title_id = t.id
+		ORDER BY v.is_main DESC, v.id LIMIT 1) AS version_id
+	FROM titles t WHERE t.id IN (SELECT value FROM json_each(?))
+)
+SELECT i.part_id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date,
+	COALESCE(s.state, ''), s.file_id IS NOT NULL, COALESCE(s.last_reason, '')
+FROM main_versions m
+JOIN parts p ON p.title_id = m.title_id AND p.kind = 'season'
+JOIN items i ON i.part_id = p.id
+LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = m.version_id`
+
 // ShowEpisodeRows reads episodes and their main-version slot states for the given show title IDs in one query.
 func ShowEpisodeRows(ctx context.Context, db database.Lister, titleIDs []int64) ([]ShowEpisodeRow, error) {
 	if len(titleIDs) == 0 {
@@ -71,14 +85,7 @@ func ShowEpisodeRows(ctx context.Context, db database.Lister, titleIDs []int64) 
 	if err != nil {
 		return nil, err
 	}
-	rows, err := db.QueryContext(ctx, `SELECT i.part_id, i.air_date, COALESCE(i.air_day, ''), i.keep_up_to_date,
-		COALESCE(s.state, ''), s.file_id IS NOT NULL, COALESCE(s.last_reason, '')
-		FROM items i
-		JOIN parts p ON p.id = i.part_id AND p.kind = 'season'
-		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = (
-			SELECT id FROM versions WHERE title_id = p.title_id ORDER BY is_main DESC, id LIMIT 1
-		)
-		WHERE p.title_id IN (SELECT value FROM json_each(?))`, string(idsJSON))
+	rows, err := db.QueryContext(ctx, showEpisodeRowsSQL, string(idsJSON))
 	if err != nil {
 		return nil, err
 	}

@@ -452,9 +452,11 @@
 		align-items: center;
 		column-gap: var(--s-4);
 	}
+	/* The three limits on one line, the shared hint under them (side by side the hint squeezed the limits to a letter wide). */
 	.kinds {
 		display: flex;
-		column-gap: var(--s-4);
+		flex-direction: column;
+		row-gap: var(--s-3);
 	}
 	.who {
 		flex: 1 1 160px;

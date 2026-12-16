@@ -198,10 +198,11 @@
 	.acc-row { position: relative; display: flex; align-items: center; gap: 8px; height: 18px; margin-bottom: 4px; padding: 0 12px; color: var(--text-muted); font: 600 12px/1.2 var(--font-ui); white-space: nowrap; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.acc-row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
 	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
-	.collapsed .acc-row { justify-content: center; padding: 0; height: 14px; }
+	/* Folded: the group name row takes no room, so each line sits halfway between its two groups. */
+	.collapsed .acc-row { justify-content: center; padding: 0; height: 0; overflow: hidden; }
 	/* Folded: the heading word leaves the row (so the flag centres) but stays where it was while it fades. */
 	.collapsed .acc-row .label { position: absolute; inset-inline: 12px 0; opacity: 0; text-overflow: clip; }
-	.collapsed .acc + .acc { margin-top: 2px; border-top: 1px solid var(--line-strong); padding-top: 2px; }
+	.collapsed .acc + .acc { margin-top: 11px; border-top: 1px solid var(--line-strong); padding-top: 6px; }
 	ul.sub { gap: 0; }
 	ul.sub :global(.ui-sbi) { min-height: 28px; font-size: 14px; font-weight: 400; }
 	ul.sub :global(.ui-sbi.current) { font-weight: 500; }

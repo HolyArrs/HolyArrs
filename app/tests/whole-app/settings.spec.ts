@@ -30,6 +30,8 @@ test('Settings home: the section cards; a card opens its section, a page shows i
 	await expect(page.getByTestId('settings-group-name')).toHaveText('Downloads');
 	await page.locator('main').getByRole('link', { name: /Indexers/ }).first().click();
 	await expect(page).toHaveURL(/\/settings\/sources$/);
+	// From 768px the sidebar lists the pages and the top bar goes back; the back link and the page tabs are the phone's way round.
+	await page.setViewportSize({ width: 390, height: 844 });
 	const nav = page.getByRole('navigation', { name: 'Settings sections' });
 	await expect(nav.getByRole('link', { name: 'Downloaders', exact: true })).toBeVisible();
 	await expect(nav.getByRole('link', { name: 'Folders', exact: true })).toHaveCount(0);
@@ -38,6 +40,7 @@ test('Settings home: the section cards; a card opens its section, a page shows i
 	await page.getByTestId('settings-back').click();
 	await expect(page).toHaveURL(/\/settings$/);
 	await expect(page.locator('.sx-ghost')).toHaveCount(0);
+	await page.setViewportSize({ width: 1280, height: 720 });
 });
 
 test('the owner can open Folders from Libraries and Storage from System', async () => {
@@ -50,10 +53,9 @@ test('the owner can open Folders from Libraries and Storage from System', async 
 		await page.getByTestId('section-pages').getByRole('link', { name: new RegExp('^' + label) }).click();
 		await expect(page).toHaveURL(path);
 		await expect(page.getByRole('heading', { name: content, exact: true })).toBeVisible();
-		await expect(page.getByTestId('settings-nav').getByRole('link', { name: label, exact: true })).toHaveAttribute('aria-current', 'page');
-		await page.getByTestId('settings-back').click();
-		await expect(page.getByTestId('settings-group-name')).toHaveText(group);
-		await page.getByTestId('settings-back').click();
+		// Wide screens: the Settings menu on the side marks the page you are on.
+		await expect(page.getByRole('link', { name: label, exact: true }).and(page.locator('[aria-current="page"]'))).toBeVisible();
+		await page.goto('/settings');
 	}
 });
 
@@ -70,6 +72,8 @@ test('Storage has one home: search opens its own page, Maintenance keeps only th
 
 test('leaving Profile for Settings shows the cards, with no sheet left over the page', async () => {
 	// Profile is not one of the home's cards, so the sheet that covers the page for the move back has nothing to shrink into.
+	// From 768px the sidebar lists the pages and the top bar goes back; the back link and the page tabs are the phone's way round.
+	await page.setViewportSize({ width: 390, height: 844 });
 	await page.goto('/settings/account');
 	await expect(page.locator('#profile-me')).toBeVisible();
 	await page.getByTestId('settings-back').click();
@@ -78,6 +82,7 @@ test('leaving Profile for Settings shows the cards, with no sheet left over the 
 	await expect(page).toHaveURL(/\/settings$/);
 	await expect(page.getByTestId('settings-group')).toHaveCount(7);
 	await expect(page.locator('.sx-ghost')).toHaveCount(0);
+	await page.setViewportSize({ width: 1280, height: 720 });
 });
 
 test('search finds one setting, and its link scrolls to it, opens Advanced and highlights it', async () => {
@@ -165,8 +170,8 @@ test('leaving with unsaved changes asks first; Stay keeps them, Leave goes', asy
 	await page.goto('/settings/requests');
 	await page.getByLabel('Movie requests', { exact: true }).fill('7');
 	await expect(page.getByTestId('savebar')).toBeVisible();
-	// Another page of the People group, from its capsule row.
-	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Sign-in' }).click();
+	// Another page of the group, from the Settings menu on the side.
+	await page.locator('aside').getByRole('link', { name: 'Sign-in', exact: true }).click();
 	const ask = page.getByRole('dialog', { name: 'Leave without saving?' });
 	await expect(ask).toBeVisible();
 	await ask.getByRole('button', { name: 'Stay' }).click();
@@ -174,8 +179,8 @@ test('leaving with unsaved changes asks first; Stay keeps them, Leave goes', asy
 	await expect(page).toHaveURL(/\/settings\/requests$/);
 	await expect(page.getByLabel('Movie requests', { exact: true })).toHaveValue('7');
 
-	// Another page of the People group, from its capsule row.
-	await page.getByRole('navigation', { name: 'Settings sections' }).getByRole('link', { name: 'Sign-in' }).click();
+	// Another page of the group, from the Settings menu on the side.
+	await page.locator('aside').getByRole('link', { name: 'Sign-in', exact: true }).click();
 	await page.getByRole('dialog', { name: 'Leave without saving?' }).getByRole('button', { name: 'Leave without saving' }).click();
 	await expect(page.getByRole('heading', { name: 'Sign-in', level: 1 })).toBeVisible();
 	await page.goto('/settings/requests');

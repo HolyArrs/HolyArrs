@@ -38,7 +38,8 @@
 		children,
 		advanced,
 		advancedId,
-		footer
+		footer,
+		folds = false
 	}: {
 		title: string;
 		description?: string;
@@ -49,6 +50,8 @@
 		advanced?: Snippet;
 		advancedId?: string;
 		footer?: Snippet;
+		/** Starts folded to its title and status; people open the ones they need (remembered per person). */
+		folds?: boolean;
 	} = $props();
 	const uid = $props.id();
 
@@ -60,6 +63,11 @@
 	$effect(() => {
 		open = readOpen(storeKey);
 	});
+	let shown = $state(false);
+	const cardKey = $derived(storeKey + ':card');
+	$effect(() => { if (folds) shown = readOpen(cardKey); });
+	function flip() { shown = !shown; writeOpen(cardKey, shown); }
+	const shut = $derived(folds && !shown);
 	function toggled(e: Event) {
 		open = (e.currentTarget as HTMLDetailsElement).open;
 		writeOpen(storeKey, open);
@@ -67,21 +75,22 @@
 </script>
 
 <section class="ui-settings" class:danger={tone === 'danger'} {id} aria-labelledby="{uid}-t" tabindex="-1">
-	<header>
+	<header class:fold={folds}>
 		{#if icon}<span class="ic"><Icon name={icon} size={18} /></span>{/if}
 		<div>
-			<h2 id="{uid}-t">{title}</h2>
-			{#if description}<p title={description}>{description}</p>{/if}
+			<h2 id="{uid}-t">{#if folds}<button type="button" class="fold-btn" aria-expanded={shown} aria-controls="{uid}-b" onclick={flip} data-testid="card-fold">{title}</button>{:else}{title}{/if}</h2>
+			{#if description}<p>{description}</p>{/if}
 		</div>
+		{#if folds}<span class="chev" class:up={shown} aria-hidden="true"><Icon name="chevronDown" size={16} /></span>{/if}
 	</header>
-	{#if children}<div class="body">{@render children()}</div>{/if}
-	{#if advanced}
+	{#if children && !shut}<div class="body" id="{uid}-b">{@render children()}</div>{/if}
+	{#if advanced && !shut}
 		<details class="advanced" {open} ontoggle={toggled} data-testid="advanced">
 			<summary><Icon name="chevronRight" size={15} /><span>{t('ui.settingsCard.advanced')}</span></summary>
 			<div class="adv-body">{@render advanced()}</div>
 		</details>
 	{/if}
-	{#if footer}<footer>{@render footer()}</footer>{/if}
+	{#if footer && !shut}<footer>{@render footer()}</footer>{/if}
 </section>
 
 <style>
@@ -116,4 +125,15 @@
 	.advanced[open] summary :global(.icon) { transform: rotate(90deg); }
 	.adv-body { padding: 0 20px 18px; display: flex; flex-direction: column; gap: 12px; }
 	footer { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 12px 20px; background: var(--surface-2); border-top: 1px solid var(--line); }
+	/* Folding card: the whole title row opens it; the button's hit area covers the row. */
+	header.fold { position: relative; display: flex !important; flex-direction: row !important; flex-wrap: nowrap !important; align-items: center !important; gap: 12px; cursor: pointer; }
+	header.fold > div { flex: 1 1 0 !important; min-width: 0; width: auto !important; display: block !important; }
+	header.fold h2 { white-space: nowrap; }
+	.fold-btn { all: unset; cursor: pointer; }
+	.fold-btn::after { content: ''; position: absolute; inset: 0; }
+	.fold-btn:focus-visible { outline: none; }
+	header.fold:has(.fold-btn:focus-visible) { box-shadow: var(--focus-ring); border-radius: var(--r-sm); }
+	.chev { flex: none; display: grid; place-items: center; width: 32px; height: 32px; color: var(--text-muted); transition: transform var(--dur) var(--ease-out); }
+	.chev.up { transform: rotate(180deg); }
+	@media (prefers-reduced-motion: reduce) { .chev { transition: none; } }
 </style>

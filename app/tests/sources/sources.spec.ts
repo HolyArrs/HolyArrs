@@ -236,8 +236,10 @@ test('Try now clears a recovered Indexer from Settings, its row and its Health p
 		expect((await (await page.request.post(path + '/try', { headers })).json()).ok).toBe(false);
 		expect((await page.request.post('/api/v1/health/checks/run?only=source', { headers })).ok()).toBe(true);
 		await page.reload();
-		const nav = page.getByTestId('settings-nav').getByRole('link', { name: /Indexers/ });
-		await expect(nav).toContainText('needs attention');
+		// The Settings menu marks the page, and the page's own status says so.
+		const nav = page.locator('aside').getByRole('link', { name: /^Indexers/ });
+		await expect(nav).toHaveAccessibleName('Indexers, needs attention');
+		await expect(page.getByTestId('page-status')).toContainText(/needs attention/i);
 		await expect(page.getByTestId('source-warnings')).toContainText('The Source Retry feed is not answering');
 		await expect(row.getByTestId('source-state')).not.toHaveText('Working');
 		const reason = 'Key or password refused';
@@ -275,7 +277,7 @@ test('Try now clears a recovered Indexer from Settings, its row and its Health p
 		await expect(page.getByTestId('page-status')).toHaveText('All set');
 		await expect(tried).toContainText('Connected');
 		await expect(page.getByTestId('source-warnings')).toHaveCount(0);
-		await expect(nav).not.toContainText('needs attention');
+		await expect(nav).toHaveAccessibleName('Indexers');
 		await nav.click();
 		await expect(row.getByTestId('source-state')).toHaveText('Working');
 		await expect(page.getByTestId('page-status')).toHaveText('All set');
