@@ -2,6 +2,7 @@ package suggest
 
 import (
 	"context"
+	"errors"
 	"slices"
 	"sync"
 	"time"
@@ -19,9 +20,12 @@ type Paced struct {
 	// The long-run rate stays one per Gap.
 	Burst int
 	// Who names a call's asker (nil: everyone is asker 0).
-	Who  func(context.Context) int64
-	mu   sync.Mutex
-	next time.Time
+	Who func(context.Context) int64
+	// MaxWaiting is the most calls one asker other than 0 may have waiting;
+	// more get ErrQueueFull at once (0: no limit).
+	MaxWaiting int
+	mu         sync.Mutex
+	next       time.Time
 	// wait holds each asker's calls in order; turn is whose go comes next.
 	wait  map[int64][]chan struct{}
 	turn  []int64
@@ -29,6 +33,9 @@ type Paced struct {
 	// Calls counts the calls let through.
 	Calls int
 }
+
+// ErrQueueFull: the asker already has MaxWaiting calls waiting.
+var ErrQueueFull = errors.New("too many lookups waiting; try again soon")
 
 // List waits for its turn, then asks the Source.
 func (p *Paced) List(ctx context.Context, q Request) ([]Item, error) {
@@ -41,6 +48,10 @@ func (p *Paced) List(ctx context.Context, q Request) ([]Item, error) {
 	if p.wait == nil {
 		p.wait = map[int64][]chan struct{}{}
 	}
+	if who != 0 && p.MaxWaiting > 0 && len(p.wait[who]) >= p.MaxWaiting {
+		p.mu.Unlock()
+		return nil, ErrQueueFull
+	}
 	if len(p.wait[who]) == 0 {
 		p.turn = append(p.turn, who)
 	}
@@ -50,8 +61,10 @@ func (p *Paced) List(ctx context.Context, q Request) ([]Item, error) {
 	select {
 	case <-ready:
 	case <-ctx.Done():
-		p.leave(who, ready)
-		return nil, ctx.Err()
+		if p.leave(who, ready) {
+			return nil, ctx.Err()
+		}
+		// Let through at the same moment: the slot is spent either way.
 	}
 	return p.Source.List(ctx, q)
 }
@@ -97,18 +110,19 @@ func (p *Paced) release() {
 }
 
 // leave takes a call that gave up out of the queue; it uses no slot.
-func (p *Paced) leave(who int64, ready chan struct{}) {
+func (p *Paced) leave(who int64, ready chan struct{}) bool {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	q := p.wait[who]
 	i := slices.Index(q, ready)
 	if i < 0 {
-		return
+		return false
 	}
 	if q = slices.Delete(q, i, i+1); len(q) > 0 {
 		p.wait[who] = q
-		return
+		return true
 	}
 	delete(p.wait, who)
 	p.turn = slices.DeleteFunc(p.turn, func(x int64) bool { return x == who })
+	return true
 }

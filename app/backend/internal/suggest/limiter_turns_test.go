@@ -2,6 +2,7 @@ package suggest
 
 import (
 	"context"
+	"errors"
 	"testing"
 	"time"
 )
@@ -53,5 +54,31 @@ func TestPacedTakesTurns(t *testing.T) {
 		case <-time.After(2 * time.Second):
 			t.Fatalf("%s never went", want)
 		}
+	}
+}
+
+// One asker's waiting calls are capped; the pool builds (asker 0) are not.
+func TestPacedCapsWaiting(t *testing.T) {
+	p := &Paced{Source: make(refSource, 8), Gap: time.Hour, MaxWaiting: 2, Who: func(ctx context.Context) int64 {
+		n, _ := ctx.Value(askerKey{}).(int64)
+		return n
+	}}
+	ctx, stop := context.WithCancel(context.Background())
+	defer stop()
+	_, _ = p.List(ctx, Request{}) // the first goes at once
+	for _, who := range []int64{1, 1, 0, 0, 0} {
+		go func() { _, _ = p.List(context.WithValue(ctx, askerKey{}, who), Request{}) }()
+	}
+	for {
+		p.mu.Lock()
+		n := len(p.wait[1]) + len(p.wait[0])
+		p.mu.Unlock()
+		if n == 5 {
+			break
+		}
+		time.Sleep(time.Millisecond)
+	}
+	if _, err := p.List(context.WithValue(ctx, askerKey{}, int64(1)), Request{}); !errors.Is(err, ErrQueueFull) {
+		t.Fatalf("third waiting call: %v", err)
 	}
 }
