@@ -45,6 +45,12 @@
 		tileArt: { pop: string[]; soon: string[]; week: { count: number; posters: string[] }; building: boolean };
 	};
 	let { overview, disk, admin, settled, attentionView, uncheckedParts, retrying, retry, approver, kid, uncheckedAsks, downloading, fetchingAll, home, uncheckedDl, now, uncheckedHealth, health, picTile, tileArt }: Props = $props();
+	// Wait to mount the System board until System is actually shown, so Home does not run hidden event-count polls on load.
+	let systemOpened = $state(false);
+	$effect(() => {
+		if (!overview.showSystem) systemOpened = false;
+		else if (overview.shown === 'system') systemOpened = true;
+	});
 	// The personal view's Requests tile: each of the person's own open requests with a colour and a plain reason, the ones that need someone first.
 	const toneRank = { red: 0, yellow: 1, green: 2 };
 	const personalAsks = $derived(
@@ -374,7 +380,7 @@
 				{#if pl.pic}{@render picTile(pl.pic, pl.shape, pl.shape === 'tall')}{:else if pl.stat}{@render stat(pl.stat, pl.shape)}{/if}
 			{/each}
 		</div>
-		{#if overview.showSystem}
+		{#if overview.showSystem && (systemOpened || overview.shown === 'system')}
 			<div class="bento" class:gone={overview.shown !== 'system'} inert={overview.shown !== 'system'} data-testid="home-system">
 				<HomeSystemBoard {head} {wait} {diskTile} {admin} {settled} {uncheckedDl} {uncheckedParts} {uncheckedHealth} {retrying} {retry} {downloading} {fetchingAll} {attentionView} {health} {now} />
 			</div>

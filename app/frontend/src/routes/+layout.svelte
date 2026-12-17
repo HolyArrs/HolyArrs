@@ -37,13 +37,15 @@
 	import { playbackSources, forgetPlaybackSources, refreshPlaybackSources } from '#lib/mediaservers/index.ts';
 	import { navigateWithTransition } from '#lib/core/motion.ts';
 	import { loadUISettings } from '#lib/core/trailer/autoplay.svelte.ts';
-	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, arrived, leaving } from '#lib/discover/index.ts';
+	import { installPersonPrefetch, installHeroAhead, checkHero, installScrollBar, showBar, topBar, arrived, leaving } from '#lib/discover/index.ts';
 	import { forgetMusicPrefetch, installMusicPrefetch, prefetchMusicOnScreen, installArtistVideoPrefetch } from '#lib/music/index.ts';
 	import { installHeroPrefetch } from '#lib/metadata/index.ts';
 	import { idlePages, installRowAhead } from '#lib/core/smart-preload.ts';
 	import { preloadHero } from '#lib/core/tmdb-image.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
 	import AppShell from './(frame)/AppShell.svelte';
+	import { pageTopbar } from '#lib/core/top-crumbs.svelte.ts';
+	import { resolveTopbarState } from './(frame)/topbar-state.ts';
 	import PosterWall from './(frame)/PosterWall.svelte';
 	import Sidebar from './(frame)/Sidebar.svelte';
 	import Avatar from '#lib/ui/Avatar.svelte';
@@ -479,6 +481,15 @@
 		else void goto(to(openingHere()), { replace: true }).finally(() => (openingAtRoot = false));
 	});
 
+	const shellVisible = $derived(!bare && ready && !firstRunWelcome && !(session.s.setupOpen && path !== '/login') && !toOpening);
+	const topbarState = $derived(resolveTopbarState({ shellVisible, topHidden, pageTopbarActive: pageTopbar.active, barHidden: topBar.hidden }));
+	$effect(() => {
+		document.documentElement.dataset.topbar = topbarState;
+		return () => {
+			delete document.documentElement.dataset.topbar;
+		};
+	});
+
 	// Which parts are on: asked on page changes and every minute.
 	$effect(() => {
 		void path;
@@ -617,7 +628,7 @@
 	<a class="skip" href="#main">{t('frame.layout.skip')}</a>
 	<!-- Background behind every page: plain by default, or this Library's posters (Settings > Appearance). Settings home draws its own. -->
 	{#if backdrop.value === 'posters' && path !== '/settings' && !minimalLook()}<PosterWall />{/if}
-	<AppShell {collapsed} {overlay} onscrim={() => closeOverlay()}>
+	<AppShell {collapsed} {overlay} {topbarState} onscrim={() => closeOverlay()}>
 		{#snippet sidebar()}
 			<Sidebar
 				id="sidebar"
