@@ -40,7 +40,7 @@ func TestReleasePolicyAvailableFromPersistedState(t *testing.T) {
 		t.Fatalf("not available after install, starts %d", len(run.Starts))
 	}
 	// A restart: a new Engine reads the same folder.
-	again := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP}
+	again := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP, Platform: e.Platform}
 	if !again.ReleasePolicyAvailable("policy") || again.ReleasePolicyAvailable("other") {
 		t.Fatal("restart changed availability")
 	}

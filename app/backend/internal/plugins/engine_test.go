@@ -127,8 +127,10 @@ func (ls *listServer) sign(l plugins.List) []byte {
 func newEngine(t *testing.T, ls *listServer, keys ...ed25519.PublicKey) (*plugins.Engine, *pluginstest.FakeRunner) {
 	t.Helper()
 	run := &pluginstest.FakeRunner{}
+	// The stand-in serves only the linux-amd64 layout, so the tests pass on
+	// any machine instead of asking for the host's own list.
 	e := &plugins.Engine{Dir: filepath.Join(t.TempDir(), "plugins"), ListURL: ls.srv.URL + "/list", Keys: keys,
-		Runner: run, HTTP: ls.srv.Client()}
+		Runner: run, HTTP: ls.srv.Client(), Platform: plugins.PlatformAMD64}
 	t.Cleanup(e.StopAll)
 	return e, run
 }
@@ -238,7 +240,7 @@ func TestKeptRemoveLeftoverIsCleared(t *testing.T) {
 	}
 
 	run := &pluginstest.FakeRunner{}
-	e2 := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP}
+	e2 := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP, Platform: e.Platform}
 	defer e2.StopAll()
 	m := mux(e2)
 	p := row(t, call(t, m, "GET", "/api/v1/plugins", http.StatusOK), "tailscale")
@@ -265,7 +267,7 @@ func TestStartEnabledOnAppStart(t *testing.T) {
 
 	// A new Engine on the same folder, as after a restart.
 	run := &pluginstest.FakeRunner{}
-	e2 := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP}
+	e2 := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run, HTTP: e.HTTP, Platform: e.Platform}
 	defer e2.StopAll()
 	e2.StartEnabled()
 	if len(run.Starts) != 1 {
@@ -282,7 +284,7 @@ func TestStartEnabledOnAppStart(t *testing.T) {
 		t.Fatal(err)
 	}
 	run3 := &pluginstest.FakeRunner{}
-	e3 := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run3, HTTP: e.HTTP}
+	e3 := &plugins.Engine{Dir: e.Dir, ListURL: e.ListURL, Keys: e.Keys, Runner: run3, HTTP: e.HTTP, Platform: e.Platform}
 	e3.StartEnabled()
 	if len(run3.Starts) != 0 {
 		t.Fatal("tampered plugin started")
