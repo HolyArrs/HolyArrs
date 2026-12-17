@@ -80,6 +80,29 @@ To keep just one file from being replaced, use **Protect this copy** instead. Ho
 
 The full comparison is in [Protected copies](protected-copies.md#protect-this-copy-or-look-only).
 
+## rclone folders
+
+Held back: turn on `rclone_folders` first, see [Held-back features](../run/updates.md#held-back-features). A movie or show folder can be a remote from rclone instead of a path on disk, such as a debrid account, a NAS over SFTP or SMB, or a WebDAV server. No mount is needed. HolyArrs reads the remote itself and never writes, renames, moves or deletes anything in it.
+
+1. Put an `rclone.conf` with your remotes in the HolyArrs config folder (`/config/rclone.conf` in Docker). Make it as you would for rclone itself. For example, zurg and a read-only union of it:
+
+   ```ini
+   [zurg]
+   type = webdav
+   url = http://zurg:9999/dav
+   vendor = other
+
+   [movies]
+   type = union
+   upstreams = zurg:movies:ro
+   ```
+
+2. In **Settings > Libraries > Folders**, add a movie or show folder with the path `remote:movies:`, or `remote:movies:some/folder` for a folder inside the remote. It is always look-only.
+
+The Docker image has rclone built in with these remote types: WebDAV, S3 (and S3-compatible storage such as Backblaze B2, Wasabi, MinIO and Cloudflare R2), SFTP, SMB, FTP, HTTP, local, alias, union, combine and crypt. To reach another type, such as a cloud drive, run rclone yourself with `rclone serve webdav` and add it as a WebDAV remote. HolyArrs reads `rclone.conf` on each scan, so a change needs no restart. Outside Docker, put the `rclone` program beside the HolyArrs program or anywhere on the PATH. Music in rclone folders comes later.
+
+When a remote holds more than one folder of a movie, the import keeps one as the movie's file and records the others as extra copies. The filter **More than one copy** finds those movies. To get a better copy, open the movie, press **Add a Version** and pick a normal Library folder: HolyArrs downloads into that folder, never into the remote. A show in an rclone folder is not kept up to date: new episodes that appear on the remote come in with the next scan. A new folder or file on the remote shows on the next scan after about two minutes.
+
 ## Change a folder's path
 
 New in 1.1.0. Use it when the files already sit somewhere else: a new mount point, a renamed share, or a move to one data folder. HolyArrs does not import anything again.

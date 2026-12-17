@@ -3,7 +3,6 @@ package health
 import (
 	"context"
 	"fmt"
-	"os"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -15,6 +14,7 @@ import (
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
@@ -440,8 +440,10 @@ func (e *Engine) folders(ctx context.Context) ([]Result, error) {
 		id := strconv.FormatInt(lf.ID, 10)
 		name := lf.Path
 		r := Result{Key: "library_folder:" + id, Kind: "library_folder", Subject: name, State: OK}
-		st, err := os.Stat(lf.Path)
+		st, err := library.StatFolder(lf.Path)
 		switch {
+		case library.RcloneProblem(lf.Path, err) != "":
+			r.State, r.Message = Error, "Library folder "+name+" cannot be read through rclone: "+library.RcloneProblem(lf.Path, err)
 		case err != nil:
 			r.State, r.Message = Error, "Library folder "+name+" cannot be reached (is the disk or share mounted?)"
 		case !st.IsDir():

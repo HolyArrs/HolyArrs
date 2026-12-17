@@ -7,7 +7,6 @@ import (
 	"fmt"
 	"io/fs"
 	"math"
-	"os"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -185,7 +184,7 @@ func listVideosWhere(lib, folder string, limit int, keep func(rel string) bool) 
 	// Never nil: the list goes to the page as JSON, and a folder with no
 	// video must read as an empty list there, not as null.
 	out := []AdoptVideo{}
-	_ = filepath.WalkDir(root, func(p string, e fs.DirEntry, err error) error {
+	_ = folderWalk(root, func(p string, e fs.DirEntry, err error) error {
 		if err != nil {
 			return nil
 		}
@@ -330,7 +329,7 @@ func PlanAdoptFrom(ctx context.Context, db Reader, md metadata.Provider, folderI
 		return AdoptPlan{}, err
 	}
 	p := AdoptPlan{Kind: "movie", LibraryFolderID: lf.ID, Path: lf.Path, Folders: []AdoptCandidate{}, Counts: map[string]int{}, Limit: ns.AdoptScanLimit}
-	ents, err := os.ReadDir(lf.Path)
+	ents, err := folderReadDir(lf.Path)
 	if err != nil {
 		return p, fmt.Errorf("the Library folder cannot be read: %w", err)
 	}
@@ -633,8 +632,8 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 	if !validFolder(c.Folder) {
 		return 0, "", errors.New("the folder must be one folder directly in the Library folder")
 	}
-	fi, err := os.Lstat(filepath.Join(lf.Path, c.Folder))
-	if err != nil || !importer.InsideRealFile(lf.Path, filepath.Join(lf.Path, c.Folder)) {
+	fi, err := folderLstat(filepath.Join(lf.Path, c.Folder))
+	if err != nil || !folderInside(lf.Path, filepath.Join(lf.Path, c.Folder), true) {
 		return 0, "", errors.New("no such folder in the Library folder")
 	}
 	fileOnly := fi.Mode().IsRegular() && videoExt[strings.ToLower(path.Ext(c.Folder))] && !sampleVideo(path.Base(c.Folder))
@@ -690,7 +689,7 @@ func (s *Service) adoptOne(ctx context.Context, lf mediafiles.LibraryFolder, c A
 // with no folder of its own (folder_name ”); the biggest cut of it is the
 // File. Nothing on disk changes.
 func (s *Service) adoptLoose(ctx context.Context, lf mediafiles.LibraryFolder, c AdoptChoice, by domain.Actor) (int64, string, error) {
-	ents, err := os.ReadDir(lf.Path)
+	ents, err := folderReadDir(lf.Path)
 	if err != nil {
 		return 0, "", fmt.Errorf("the Library folder cannot be read: %w", err)
 	}

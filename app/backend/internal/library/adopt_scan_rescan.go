@@ -145,7 +145,7 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		if f.State == "present" && f.Origin == "found" && len(f.SlotIDs) == 0 && !f.Protected {
 			hasUnlinkedFound[f.VersionID] = true
 		}
-		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		_, statErr := folderStat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
 			info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill)
@@ -213,7 +213,7 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 				if err != nil {
 					return err
 				}
-				_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(cur.RelativePath)))
+				_, statErr := folderStat(filepath.Join(lf.Path, filepath.FromSlash(cur.RelativePath)))
 				if !ok || c.to == "missing" && !errors.Is(statErr, os.ErrNotExist) || c.to == "present" && statErr != nil {
 					continue
 				}

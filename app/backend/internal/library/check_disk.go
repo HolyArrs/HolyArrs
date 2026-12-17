@@ -92,7 +92,7 @@ func lookOnDisk(root, rel string, dirs map[string][]os.DirEntry) diskState {
 	if !filepath.IsLocal(filepath.FromSlash(rel)) {
 		return diskUnknown
 	}
-	_, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel)))
+	_, err := folderStat(filepath.Join(root, filepath.FromSlash(rel)))
 	switch {
 	case err == nil:
 		return diskThere
