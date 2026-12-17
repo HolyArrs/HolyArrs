@@ -78,6 +78,8 @@
 	"settings.subtitles.searchHours": "Look for missing subtitles every",
 	"settings.subtitles.batch": "Files per run, at most",
 	"settings.subtitles.batchHint": "Protects site rate limits",
+	"settings.subtitles.makeCap": "Plugin subtitles being made, at most",
+	"settings.subtitles.makeCapHint": "Raise it if your plugin keeps its own queue",
 	"settings.subtitles.slowDown": "Slow down after three weeks",
 	"settings.subtitles.slowDownHint": "Then weekly",
 	"settings.subtitles.everyHours": "Every",
