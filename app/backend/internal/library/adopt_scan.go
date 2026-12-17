@@ -240,7 +240,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	for _, f := range files {
 		s.lockFree("looking")
 		knownPaths[strings.ToLower(f.RelativePath)] = true
-		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		_, statErr := folderStat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
 			_, stored, err := s.inspectFile(ctx, lf, f, backfill, originals[f.VersionID], by)
@@ -351,11 +351,11 @@ func libraryFile(root, relative string) (string, os.FileInfo) {
 		return "", nil
 	}
 	full := filepath.Join(root, rel)
-	fi, err := os.Lstat(full)
+	fi, err := folderLstat(full)
 	if linked, ok := importer.LinkedFile(full); ok {
 		fi = linked
 	}
-	if err != nil || !fi.Mode().IsRegular() || !importer.InsideRealFile(root, full) {
+	if err != nil || !fi.Mode().IsRegular() || !folderInside(root, full, true) {
 		return "", nil
 	}
 	return full, fi
@@ -382,7 +382,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	if unchanged && !backfill {
 		return old, false
 	}
-	fresh := importer.InspectFacts(full, original)
+	fresh := inspectFacts(full, original)
 	if unchanged && fresh["inspection_status"] == "error" {
 		return old, false
 	}
@@ -453,7 +453,7 @@ func (s *Service) othersGone(ctx context.Context, lf mediafiles.LibraryFolder, t
 			return false, err
 		}
 		checked++
-		if _, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(rel))); !errors.Is(err, os.ErrNotExist) {
+		if _, err := folderStat(filepath.Join(lf.Path, filepath.FromSlash(rel))); !errors.Is(err, os.ErrNotExist) {
 			return false, nil
 		}
 	}
@@ -489,7 +489,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 // unreachable says why a Library folder looks like a dropped mount: it is
 // gone, or empty while the database knows files in it.
 func unreachable(dir string, known int) string {
-	ents, err := os.ReadDir(dir)
+	ents, err := folderReadDir(dir)
 	if err != nil {
 		return "the folder is not there"
 	}

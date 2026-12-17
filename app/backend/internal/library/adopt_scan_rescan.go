@@ -51,7 +51,7 @@ func folderAway(ctx context.Context, db database.Querier, lf mediafiles.LibraryF
 
 // offDisk says a recorded file is certainly not on disk.
 func offDisk(root, rel string) bool {
-	_, err := os.Stat(filepath.Join(root, filepath.FromSlash(rel)))
+	_, err := folderStat(filepath.Join(root, filepath.FromSlash(rel)))
 	return errors.Is(err, os.ErrNotExist)
 }
 
@@ -179,7 +179,7 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 			return err
 		}
 		knownPaths[strings.ToLower(f.RelativePath)] = true
-		fi, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		fi, statErr := folderStat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if (f.State == "present" || statErr == nil) && f.Origin == "found" && len(f.SlotIDs) == 0 && !f.Protected {
 			hasUnlinkedFound[f.VersionID] = true
 		}
@@ -258,7 +258,7 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 				if err != nil {
 					return err
 				}
-				_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(cur.RelativePath)))
+				_, statErr := folderStat(filepath.Join(lf.Path, filepath.FromSlash(cur.RelativePath)))
 				if !ok || c.to == "missing" && !errors.Is(statErr, os.ErrNotExist) || c.to == "present" && statErr != nil {
 					continue
 				}

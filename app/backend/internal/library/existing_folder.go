@@ -44,7 +44,7 @@ func ExistingFolder(root, want, name string, year int, taken func(string) bool) 
 // then one year off. Names compare ignoring case, accents and punctuation
 // on every system. A folder tagged with another title's id never matches.
 func FindFolder(root, want string, f FolderFacts, taken func(string) bool) string {
-	return findFolder(root, want, f, taken, os.ReadDir, nil)
+	return findFolder(root, want, f, taken, folderReadDir, nil)
 }
 
 // findFolder is FindFolder reading folders through readDir, so a caller
@@ -94,8 +94,8 @@ func existingParent(root, parent string) string {
 	parts := strings.Split(strings.Trim(parent, "/"), "/")
 	dir := root
 	for i, p := range parts {
-		if _, err := os.Stat(filepath.Join(dir, p)); err != nil {
-			ents, err := os.ReadDir(dir)
+		if _, err := folderStat(filepath.Join(dir, p)); err != nil {
+			ents, err := folderReadDir(dir)
 			if err != nil {
 				return parent
 			}

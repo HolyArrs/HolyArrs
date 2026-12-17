@@ -5,7 +5,6 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"os"
 	"path"
 	"path/filepath"
@@ -223,10 +222,10 @@ func (s *Service) linkedTwin(ctx context.Context, lf mediafiles.LibraryFolder, v
 		return false
 	}
 	full := filepath.Join(lf.Path, filepath.FromSlash(rel))
-	if !importer.InsideReal(lf.Path, full) {
+	if !folderInside(lf.Path, full, false) {
 		return false
 	}
-	fi, err := os.Stat(full)
+	fi, err := folderStat(full)
 	if err != nil {
 		return false
 	}
@@ -240,7 +239,7 @@ func (s *Service) linkedTwin(ctx context.Context, lf mediafiles.LibraryFolder, v
 		if rows.Scan(&other) != nil {
 			return false
 		}
-		if oi, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(other))); err == nil && os.SameFile(fi, oi) {
+		if oi, err := folderStat(filepath.Join(lf.Path, filepath.FromSlash(other))); err == nil && os.SameFile(fi, oi) {
 			return true
 		}
 	}
