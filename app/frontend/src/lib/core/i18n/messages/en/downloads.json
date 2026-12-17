@@ -1,4 +1,9 @@
 {
+	"downloads.space.wait": "Waiting for space",
+	"downloads.space.unknown": "Cannot check space. Check the folders in Settings > Downloaders.",
+	"downloads.space.control": "HolyArrs could not pause or resume this transfer. Check the Downloader.",
+	"downloads.space.behind": "Waiting for {name}.",
+	"downloads.space.short": "Needs {size} more.",
 	"downloads.hk.via": "{who} via {plugin}",
 	"downloads.act.addHint": "Add torrents by link or file",
 	"downloads.act.again": "Download again",

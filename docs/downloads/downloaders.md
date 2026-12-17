@@ -317,6 +317,19 @@ A listed Downloader stays read only whatever its switch says, even after remove 
 
 </details>
 
+## Reserve space for unpacking
+
+Turn on the [held-back feature](../run/updates.md#held-back-features) `unpack_space`, then open **Settings > Downloaders**. **Reserve space for unpacking** starts off.
+
+1. Turn it on and enter each **Download folder** as HolyArrs sees it. A single mapped folder is filled in for you. Use a folder on the actual download drive.
+2. Enter an **Unpack folder** if the Downloader writes the output on another drive. Leave it empty for the same drive.
+3. Set the estimated unpacked size. At 160%, a 10 GB archive needs another 16 GB. For a copy on the unpack drive, allow room for an extra copy. Leave that off for a move or hardlink.
+4. Save. Check **Downloads** for **Waiting for space** and how much more room the Release needs.
+
+HolyArrs keeps the minimum free space from your file settings. It counts only the bytes still to download, estimates the output for Usenet and suspected archives, and uses the sizes in RAR headers when it unpacks. The estimate can be wrong. The final space check still applies.
+
+HolyArrs checks local folders on each drive together. Missing folders, network shares and unknown Release sizes can prevent a check. New sends wait until space can be checked. For a read-only Downloader or one without individual pause controls, HolyArrs can hold new sends only. It leaves transfers you paused alone. Turning the setting off lets HolyArrs resume transfers it paused on the next check. If you resume a transfer while space is still low, HolyArrs can pause it again.
+
 ## Related
 
 - [Sources](../sources/)

@@ -20,7 +20,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
-	import { AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
+	import { UnpackSpace, AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
@@ -108,6 +108,7 @@
 		try {
 			const next = (await api.get<{ downloaders: DownloaderView[] }>('/downloaders')).downloaders;
 			list = next;
+			if (settings.unpack_space && !dirty && next.some((d) => !settings.unpack_space?.paths[d.id])) void loadSettings();
 			listOk = true;
 			error = '';
 			// Show the list now; uncertain sends fill in when they arrive.
@@ -499,6 +500,13 @@
 {/if}
 
 {#if !handling}
+{#if settings.unpack_space && !editing && list.length}
+	<form class="sc-form settings" id="space-form" onsubmit={saveSettings}>
+		<UnpackSpace bind:space={settings.unpack_space} {list} />
+		{#if setError}<p class="form-error" role="alert">{setError}</p>{/if}
+	</form>
+	<SaveBar {dirty} form="space-form" saving={setBusy} ondiscard={() => (settings = JSON.parse(saved))} />
+{/if}
 {#if !loaded}
 	<SkSettings rows={1} />
 {:else if error && !listOk}

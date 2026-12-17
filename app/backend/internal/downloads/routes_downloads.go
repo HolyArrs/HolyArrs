@@ -574,6 +574,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	rows = append(rows, page...)
 	out := map[string]any{"downloads": rows, "totals": total, "clients": health, "outside_total": len(outside), "next_cursor": next,
 		"outside_rest": outsideRest(outside, cursor, len(page)), "own_rest": ownRest(ctx, db, older, names, inClient)}
+	if manage && spaceFeature() {
+		out["space_waits"] = a.Manager().spaceWaits(ctx)
+	}
 	if a.syncOn() {
 		// Someone is watching: the reader reads faster (no write, no call).
 		a.DLSync.Watched()

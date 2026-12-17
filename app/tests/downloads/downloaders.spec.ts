@@ -377,3 +377,26 @@ test('tags are set on a Downloader and on a title, and shown where they are kept
 	await page.goto('/settings/downloaders');
 	await expect(row('Lab SABnzbd').getByTestId('downloader-tags')).toHaveCount(0);
 });
+
+test('space for unpacking is optional and saves a separate output folder', async () => {
+	test.skip(!process.env.HOLYARRS_FLAGS?.split(',').includes('unpack_space'), 'Held back');
+	await page.goto('/settings/downloaders');
+	const toggle = page.getByTestId('reserve-space');
+	await expect(toggle).not.toBeChecked();
+	await toggle.check();
+	const download = page.locator('input[id^="space-from-"]').filter({ visible: true }).first();
+	const output = page.locator('input[id^="space-to-"]').first();
+	await download.fill('/downloads');
+	await output.fill('/unpack');
+	await page.locator('#space-estimate').fill('152');
+	const save = page.getByTestId('savebar').getByRole('button', { name: 'Save' });
+	await save.click();
+	await expect(page.getByText('Downloader settings saved')).toBeVisible();
+	await page.reload();
+	await expect(toggle).toBeChecked();
+	await expect(output).toHaveValue('/unpack');
+	await expect(page.locator('#space-estimate')).toHaveValue('152');
+	await toggle.uncheck();
+	await save.click();
+	await expect(page.getByText('Downloader settings saved')).toBeVisible();
+});

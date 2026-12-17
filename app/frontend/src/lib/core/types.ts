@@ -623,6 +623,7 @@ export interface DownloadView {
 }
 
 export interface DownloadRow extends DownloadView {
+	spaceNote?: string;
 	phase: string;
 	name: string;
 	title_id?: number;

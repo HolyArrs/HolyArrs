@@ -345,7 +345,9 @@ func openSource(src string) (*os.File, error) {
 	return os.Open(src)
 }
 
-func copyFile(src, dst string) (err error) {
+func copyFile(src, dst string) error { return copyWithProgress(src, dst, nil) }
+
+func copyWithProgress(src, dst string, started func(string)) (err error) {
 	in, err := openSource(src)
 	if err != nil {
 		return err
@@ -357,6 +359,9 @@ func copyFile(src, dst string) (err error) {
 	}
 	tmp := out.Name()
 	activeParts.Store(tmp, true)
+	if started != nil {
+		started(tmp)
+	}
 	defer activeParts.Delete(tmp)
 	defer os.Remove(tmp)
 	if _, err = files.CopyData(out, in); err != nil {

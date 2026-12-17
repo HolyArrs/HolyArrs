@@ -83,6 +83,11 @@ export interface SeedingChoice {
 export const seedGoalKinds: DownloaderView['kind'][] = ['qbittorrent', 'rtorrent'];
 
 export interface DownloaderSettings {
+	unpack_space?: {
+		enabled: boolean;
+		percent: number;
+		paths: Record<number, { download: string; unpack: string; copy: boolean }>;
+	};
 	stalled_after_hours: number;
 	stalled_act_hours: number;
 	remove_failed: boolean;

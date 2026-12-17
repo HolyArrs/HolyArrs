@@ -110,3 +110,4 @@ export { checkBrought, type BroughtInfo } from './brought.ts';
 export { default as BroughtKey } from './BroughtKey.svelte';
 export { fetchSabKey, type SabKeyResult } from './sab-key.ts';
 export { default as ImportedCategories } from './ImportedCategories.svelte';
+export { default as UnpackSpace } from './UnpackSpace.svelte';

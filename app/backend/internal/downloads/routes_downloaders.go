@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"net/http"
 	"strconv"
@@ -309,13 +310,14 @@ func (a *Web) markFailed(w http.ResponseWriter, r *http.Request) {
 
 // DownloaderSettings are the choices on Settings > Downloaders.
 type DownloaderSettings struct {
-	StalledAfterHours float64 `json:"stalled_after_hours"`
-	StalledActHours   float64 `json:"stalled_act_hours"`
-	RemoveFailed      bool    `json:"remove_failed"`
+	Space             *SpaceSettings `json:"unpack_space,omitempty"`
+	StalledAfterHours float64        `json:"stalled_after_hours"`
+	StalledActHours   float64        `json:"stalled_act_hours"`
+	RemoveFailed      bool           `json:"remove_failed"`
 	// FailDangerous is always on: a download that holds programs or fakes always
 	// fails. Kept so older clients still read it; a saved value is ignored.
-	FailDangerous     bool    `json:"fail_dangerous"`
-	ReplaceVanished   bool    `json:"replace_vanished"`
+	FailDangerous   bool `json:"fail_dangerous"`
+	ReplaceVanished bool `json:"replace_vanished"`
 	// RemoveStalled off keeps stalled and dead torrents seeding in the
 	// Downloader; left out of a save, it stays as it is.
 	RemoveStalled      *bool   `json:"remove_stalled,omitempty"`
@@ -366,6 +368,26 @@ type DownloaderSettings struct {
 func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, error) {
 	st := DownloaderSettings{StalledAfterHours: 6, StalledActHours: 24, RemoveFailed: true, FailDangerous: true, ReplaceVanished: true, GrabSpacingSeconds: 2, TryNextDownloader: true,
 		RemoveDeleteFiles: true, RemoveSearchAgain: true}
+	if spaceFeature() {
+		cfg, err := spaceSettings(ctx, a.Store.Read())
+		if err != nil {
+			return st, err
+		}
+		clients, err := a.Manager().Downloaders(ctx)
+		if err != nil {
+			return st, err
+		}
+		for _, d := range clients {
+			if _, ok := cfg.Paths[d.ID]; !ok {
+				p := SpacePaths{}
+				if len(d.PathMap) == 1 {
+					p.Download = d.PathMap[0].Ours
+				}
+				cfg.Paths[d.ID] = p
+			}
+		}
+		st.Space = &cfg
+	}
 	rows, err := a.Store.Read().QueryContext(ctx, "SELECT grp, key, value FROM settings WHERE grp IN ('links', 'what_to_pick')")
 	if err != nil {
 		return st, err
@@ -574,6 +596,14 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 		{"links", "remove_delete_files", strconv.FormatBool(in.RemoveDeleteFiles)},
 		{"links", "remove_turn_down", strconv.FormatBool(in.RemoveTurnDown)},
 		{"links", "remove_search_again", strconv.FormatBool(in.RemoveSearchAgain)},
+	}
+	if in.Space != nil && spaceFeature() {
+		if !in.Space.valid() {
+			webserver.Fail(w, http.StatusBadRequest, errSpaceSettings.Error())
+			return
+		}
+		b, _ := json.Marshal(in.Space)
+		vals = append(vals, struct{ grp, key, value string }{"links", "unpack_space", string(b)})
 	}
 	if in.RemoveInClient != "" {
 		vals = append(vals, struct{ grp, key, value string }{"links", "remove_in_client", in.RemoveInClient})
