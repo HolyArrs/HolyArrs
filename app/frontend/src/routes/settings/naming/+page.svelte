@@ -9,6 +9,8 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { airDateChoices, colonChoices, deletedChoice, deletedChoices, multiEpisodeChoices, illegalChoices, withDeletedChoice, type DeletedChoice, musicWords, showWords, type EpisodeExamples, type FileRules, type MusicExamples, type NamingSettings, type NamingView } from '#lib/mediafiles/index.ts';
 	import { onMount } from 'svelte';
+	import { LocalFilesCard, LOCAL_FILES_FEATURE } from '#lib/mediafiles/index.ts';
+	import { session } from '#lib/core/session.svelte.ts';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -490,6 +492,8 @@
 			<div class="ctl"><Button type="button" onclick={cleanNow} disabled={cleaning} aria-busy={cleaning}>{t('settings.naming.clearNow')}</Button></div>
 		</div>
 	</SettingsCard>
+	<!-- Saves on its own, outside the form, so a stale form save never touches these choices. -->
+	{#if !session.held(LOCAL_FILES_FEATURE)}<LocalFilesCard />{/if}
 	<SaveBar {dirty} form="naming-form" saving={busy} disabled={!!exampleError} ondiscard={discard} />
 {/if}
 

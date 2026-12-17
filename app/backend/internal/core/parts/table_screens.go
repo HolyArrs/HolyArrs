@@ -174,6 +174,7 @@ var jobOwners = map[string]Owner{
 	"scan_title":          ByTitle,
 	"rescan_title":        ByTitle,
 	"write_id_files":      ByTitle,
+	"write_local_files":   ByTitle,
 	"move_title":          ByTitle,
 	"scan_library_folder": ByTitle,
 	"adopt_library":       ByTitle,

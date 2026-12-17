@@ -167,6 +167,41 @@ They are written for every title when you turn them on, then again after an impo
 - An NFO that HolyArrs did not write is never replaced. Delete the first comment line in one HolyArrs wrote to keep it as your own.
 - Movies get no `.plexmatch`: Plex documents it for shows only. Movies sharing a folder, flat Library folders and look-only folders get no ID files.
 
+## Artwork and details files
+
+ID files only name the title. To give Kodi, Jellyfin, Emby or Plex everything without fetching it, HolyArrs can save artwork and full NFO files beside your movies and shows. This is a held-back feature: add `local_artwork_nfo` to `HOLYARRS_FLAGS` (see [Held-back features](../run/updates.md)). Then open **Settings > Naming, Artwork and details files** and turn on **Save artwork and details files**. It starts off, also after an update, even when ID files are on.
+
+- **Details files (NFO)**: `movie.nfo`, `tvshow.nfo` and one NFO per episode file, with the title, original title, plot, tagline, genres, TMDB, IMDb and TheTVDB ids, cast and crew, dates, certification, ratings, studios and season and episode numbers.
+- **Poster**, **Background**, **Banner**, **Logo**: in the movie's or show's folder, as `poster.jpg`, `fanart.jpg`, `banner.jpg` and `clearlogo.png`. A movie that shares its folder, or sits in a flat Library folder, gets files named after its video file, such as `Movie Name (Year)-poster.jpg`, so movies never overwrite each other.
+- **Season posters**: `season01-poster.jpg`, and `season-specials-poster.jpg` for specials.
+- **Episode pictures**: `Episode File-thumb.jpg` beside each episode.
+
+**Language** sets the language of titles, plots, genres and artwork with lettering, apart from the app's language, audio and subtitles. **If missing, use** fills each field the first language lacks; choose **Nothing** to leave it empty. Backgrounds are picked without lettering. **Per Library folder** gives one folder its own files, for example no episode pictures in a folder Plex reads.
+
+When files are saved:
+
+- After each import, for the titles that got files. A file that could not be saved is listed under **skipped** with the reason; the import itself never fails because of it. **Try again** fills it again.
+- **Fill missing files** adds only files that are not there, for the whole Library, or for one title from its page under Naming.
+- **Refresh saved files** writes again only the files HolyArrs saved and nobody changed since. It never adds missing ones.
+- A refresh that fails leaves the saved file as it is and lists it under **skipped**; **Try again** refreshes it. A skipped file you then put there yourself drops off the list and stays yours.
+
+What is never touched:
+
+- Artwork and NFO files you put there yourself, and files HolyArrs saved that you or another app changed since. HolyArrs remembers a fingerprint of each file it saved and checks it before every change.
+- Look-only folders, and everything while the app runs hands-off.
+- Turning saving off, or removing the switch, stops new work, including Jobs already waiting. The files already saved stay.
+
+When files move:
+
+- Renaming an episode or movie file renames its own NFO and picture with it, unless one of them was changed.
+- An ID-only NFO HolyArrs wrote earlier is replaced with the full one when you fill missing files. **ID files for media servers** keeps working as before for titles and folders with saving off.
+
+Limits:
+
+- Banners come from the metadata server. With your own TMDB key, none is saved and the banner is listed as skipped.
+- After a crash during a rename, the picture and NFO of that file stay under the old name. Fill missing files saves new ones.
+- Deleting a title leaves its saved files in the folder.
+
 ## Check that it works
 
 The card shows the last check or the last error. Each update also lands in [History](../downloads/history.md) as **Told the media server about it** or **Could not reach the media server**, with the reason. [Health checks](../run/health.md) lists each server and its state.

@@ -135,6 +135,9 @@ var tableOwner = map[string]string{
 	"title_search":            "mediafiles",
 	"release_stalls":          "mediafiles",
 
+	// library
+	"local_files": "library",
+
 	// discover
 	"hidden": "discover",
 

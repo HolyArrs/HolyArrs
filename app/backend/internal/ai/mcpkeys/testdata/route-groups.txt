@@ -193,6 +193,7 @@ GET /api/v1/library/stats/watched see
 GET /api/v1/library/unmatched-music see
 GET /api/v1/library/watched-by-anyone see
 GET /api/v1/library/watched-cleanup see
+GET /api/v1/local-files/skipped see
 GET /api/v1/logs admin
 GET /api/v1/logs/download admin
 GET /api/v1/mcp see
@@ -305,6 +306,7 @@ GET /api/v1/settings/hands-off settings
 GET /api/v1/settings/health settings
 GET /api/v1/settings/import-folders settings
 GET /api/v1/settings/ip-check settings
+GET /api/v1/settings/local-files settings
 GET /api/v1/settings/mdblist-key settings
 GET /api/v1/settings/metadata settings
 GET /api/v1/settings/music settings
@@ -602,6 +604,8 @@ POST /api/v1/library/copies/search/preview control
 POST /api/v1/library/stats/check control
 POST /api/v1/links/{kind}/{id}/restart admin
 POST /api/v1/live/interest see
+POST /api/v1/local-files/fill add
+POST /api/v1/local-files/refresh add
 POST /api/v1/manual-import control
 POST /api/v1/manual-import/folders admin
 POST /api/v1/manual-import/scan control
@@ -839,6 +843,7 @@ PUT /api/v1/settings/hands-off settings
 PUT /api/v1/settings/health settings
 PUT /api/v1/settings/import-folders settings
 PUT /api/v1/settings/ip-check settings
+PUT /api/v1/settings/local-files settings
 PUT /api/v1/settings/mdblist-key settings
 PUT /api/v1/settings/metadata settings
 PUT /api/v1/settings/music settings

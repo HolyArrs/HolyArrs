@@ -253,6 +253,7 @@ artwork
 artwork_cache_gb
 artwork_gb
 artwork_gb_choices
+artwork_kinds
 as_of
 ask
 ask_4k
@@ -789,6 +790,7 @@ failed_nothing_passes
 failure_count
 failures
 failures_24h
+fallback_language
 family
 fans
 favourite
@@ -953,6 +955,7 @@ grouped
 groups
 groups_claim
 guess
+guest_stars
 guid
 h
 hand_search
@@ -1525,6 +1528,7 @@ next_run
 next_search
 next_try
 next_try_at
+nfo
 no_buffering
 no_caps
 no_downloader
@@ -1818,6 +1822,7 @@ processes
 processing
 processing_note
 production_companies
+production_countries
 profile
 profile_id
 profile_key
@@ -1910,7 +1915,9 @@ redirect_uris
 redirect_url
 redirect_urls
 ref
+refresh
 refresh_token
+refreshed
 refreshed_at
 refs
 refuse_early_releases
