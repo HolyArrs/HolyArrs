@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { tick, flushSync, type Snippet } from 'svelte';
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import TopMenu from './TopMenu.svelte';
@@ -305,10 +305,10 @@
 					{#each sources as s (s.key)}{@render opt(srcOn === s.key, s.label, srcCount(s.key), () => (srcOn = s.key), 'dl-f-src', s.key)}{/each}
 				</div></section>
 				{#if hasTrk}
-					<section aria-label={t('downloads.bar.trackers')}><h3 class="th3">{t('downloads.bar.trackers')}{#if trackBad.length}<em>{trackBad.length} {trackBad.length === 1 ? 'problem' : 'problems'}</em>{/if}</h3><div class="fg">
+					<section aria-label={t('downloads.bar.trackers')}><h3 class="th3">{t('downloads.bar.trackers')}{#if trackBad.length}<em>{tn('downloads.bar.problems', trackBad.length)}</em>{/if}</h3><div class="fg">
 						{@render opt(!trackOn, t('downloads.bar.allTrackers'), trackAll, () => (trackOn = ''), 'dl-f-trk', '')}
 						{#each trackHosts as o (o.key)}{@render opt(trackOn === o.key, o.label, o.count, () => (trackOn = o.key), 'dl-f-trk', o.key, trackBad.some((p) => p.host === o.label))}{/each}
-					</div>{#if trackBad.length}<button type="button" class="pa2" onclick={() => { trackOn = 'p:any'; fOpen = false; }} data-testid="dl-tracker-show">Show downloads with problems</button>{/if}</section>
+					</div>{#if trackBad.length}<button type="button" class="pa2" onclick={() => { trackOn = 'p:any'; fOpen = false; }} data-testid="dl-tracker-show">{t('downloads.bar.showProblems')}</button>{/if}</section>
 				{/if}
 			{:else}
 				{#each groups.filter((g) => g.id === sec) as g (g.id)}

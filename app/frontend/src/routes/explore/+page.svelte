@@ -531,7 +531,7 @@
 	<!-- The sidebar and the pills say where you are; the page opens straight on its pills and hero. -->
 	<h1 class="sr-only">{t('discover.explore.explore')}</h1>
 	<div class="types-mark" bind:this={typesMark} aria-hidden="true"></div>
-	<div class="types" class:stuck={typesStuck} class:wait={!partsNow.answer} data-pin-pills>
+	<div class="types" class:stuck={typesStuck} class:wait={!partsNow.answer && !partsNow.failed} data-pin-pills>
 		<div class="pillbox">
 			<SegmentedControl options={typeOptions} value={type} label={t('discover.explore.show')} testid="explore-type" announce={(l) => t('discover.explore.showing', { label: l })} onchange={setType} />
 			<div class="filter-seg"><CatalogButton {catalog} musicGenres={genreView.musicGenres} /></div>

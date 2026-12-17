@@ -44,9 +44,9 @@ test('history: day by day, with a Filter, one title and a details panel', async 
 	await page.keyboard.press('Escape');
 	await expect(page.getByTestId('history-chips')).toContainText('Renamed');
 	await expect.poll(async () => (await rows.evaluateAll((els) => els.map((e) => e.getAttribute('data-kind')))).every((k) => /^rename/.test(k ?? ''))).toBe(true);
-	// The details panel tells the picked row's reasons and paths.
+	// The row opens in place and tells its reasons and paths.
 	await rows.first().click();
-	await expect(page.getByTestId('look-pane').locator('dl').first()).toContainText('From');
+	await expect(page.getByTestId('history-inplace').locator('dl').first()).toContainText('From');
 
 	// A date range in the future matches nothing.
 	await page.goto('/downloads/history?from=2099-01-01');
@@ -72,7 +72,7 @@ test('history shows the rejected Silo folder and a path mapping hint', async () 
 		const row = page.getByTestId('history-row').first();
 		await expect(row).toContainText('Silo rejected the folder scan (HTTP 400)');
 		await row.click();
-		const panel = page.getByTestId('look-pane');
+		const panel = page.getByTestId('history-inplace');
 		await expect(panel).toContainText('/tv/Second');
 		await expect(panel).not.toContainText('/tv/First');
 		await expect(panel).toContainText('malformed_request');

@@ -27,7 +27,7 @@
 					{#if c.error}<button type="button" class="xbn quiet retry" onclick={() => void dls.read()} data-testid="sb-retry">{t('health.sections.tryAgain')}</button>{/if}
 				</div>
 				{#if word && !c.error}<p class="cstate" data-testid="sb-connection">{word}</p>{/if}
-				{#if c.error}<p class="cstate bad">Can't reach it. Trying again every minute.</p>
+				{#if c.error}<p class="cstate bad">{t('downloads.more.unreachable')}</p>
 				{:else if s}
 					<div class="mcg">
 						<span><small>{t('downloads.pf.down')}</small>{bytes(s.speed)}/s</span>

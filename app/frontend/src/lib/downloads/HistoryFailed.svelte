@@ -13,7 +13,7 @@
 	const week: HistoryFilter = { from: whenFrom(7), hideFeed: true, groups: [], limit: 200, offset: 0 };
 	const kinds = tabKinds('problems');
 	const feed = new EventFeed(200);
-	const reload = () => feed.load(week, kinds);
+	const reload = () => feed.load({ ...week, from: whenFrom(7) }, kinds);
 	onMount(() => {
 		untrack(reload);
 		return feed.watch(reload);

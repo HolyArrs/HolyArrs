@@ -41,7 +41,7 @@
 			</span>
 		{/if}
 		{#if betterCount > 0}
-			<button type="button" class="f" aria-label={findLabel} title={findLabel} disabled={searching} onclick={onfind} data-testid="search-all-better"><Icon name="search" size={19} /></button>
+			<button type="button" class="f" aria-label={findLabel} title={findLabel} disabled={searching} onclick={onfind} data-testid="search-all-better-tb"><Icon name="search" size={19} /></button>
 		{/if}
 	</span>
 {/if}

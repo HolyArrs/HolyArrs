@@ -31,7 +31,7 @@
 	import { ALL, counts, emptyOf, moreOf, pick, showOf, stageCounts, subCounts, tabsFor, withRest, type Rest } from './status-tabs.ts';
 	import { controllable, pausable } from './usenet.ts';
 	import { poster, who } from './row-art.ts';
-	import { NO_LABELS, byClient, byLabels, byTracker, countLabel, flipLabel, labelOptions, liveKeys, labelsFrom, labelsInto, pickRange, problemWords, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
+	import { NO_LABELS, byClient, byLabels, byTracker, countLabel, flipLabel, labelOptions, liveKeys, labelsFrom, labelsInto, pickRange, toolbarTargets, trackerOptions, type BulkAction, type LabelKind, type LabelPick, type SteerMode } from './manage.ts';
 	import { problem } from './problem.ts';
 	import { historyTotals, inHistory, matches, moving, totals } from './sections.ts';
 	import { tick, untrack } from 'svelte';

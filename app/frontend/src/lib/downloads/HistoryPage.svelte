@@ -173,7 +173,7 @@
 	</span>
 	{#if wide}
 		<span class="cap side-btn" class:on={side}>
-			<IconButton icon="sidebar" variant="tinted" tipSide="below-end" label={side ? t('downloads.hpage.hideDetails') : t('downloads.hpage.showDetails')} aria-pressed={side} aria-controls="history-search-details" onclick={toggleSide} data-testid="history-details-toggle" />
+			<IconButton icon="sidebar" variant="tinted" tipSide="below-end" label={side ? t('downloads.hpage.hideDetails') : t('downloads.hpage.showDetails')} aria-pressed={side} aria-controls={wide && side ? 'history-search-details' : undefined} onclick={toggleSide} data-testid="history-details-toggle" />
 		</span>
 	{/if}
 </div>

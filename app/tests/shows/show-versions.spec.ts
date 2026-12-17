@@ -90,9 +90,9 @@ test('Search now on the season fills each Version with its own pack; History nam
 		await page.reload();
 		await expect(page.getByTestId('history-version').filter({ hasText: '4K' }).first()).toBeVisible({ timeout: 2000 });
 	}).toPass({ timeout: 60_000 });
-	// A download's steps fold into one row; picking it shows each step in the details panel.
+	// A download's steps fold into one row; opening it shows each step.
 	await page.locator('[data-testid="history-row"][data-steps]').first().click();
-	const pane = page.getByTestId('look-pane');
+	const pane = page.getByTestId('history-inplace');
 	await expect(pane.getByTestId('history-steps').locator('li')).toHaveCount(3);
 	await expect(pane.getByTestId('history-steps').locator('[data-state="done"]').first()).toBeVisible();
 });

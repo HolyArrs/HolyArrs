@@ -206,7 +206,7 @@
 	{/if}
 	{#if toasts.past.length}
 		<ul class="tlist">
-			{#each days as d (d.label)}
+			{#each days as d (d.label + d.rows[0].id)}
 				<li class="lb">{d.label}</li>
 				{#each d.rows as p (p.id)}
 					<!-- One pattern for every row: time | symbol | text column | the one action | ⋯ with the rest. -->
