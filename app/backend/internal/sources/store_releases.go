@@ -188,6 +188,12 @@ func sourceName(ctx context.Context, q database.Querier, id int64) string {
 	return name
 }
 
+// ReleaseNames returns the name of each Release in ids that still exists, in
+// one read, for modules that keep a Release's id.
+func ReleaseNames(ctx context.Context, q database.Lister, ids []int64) (map[int64]string, error) {
+	return releaseNames(ctx, q, ids)
+}
+
 // releaseNames returns the name of each Release in ids that still exists,
 // in one read.
 func releaseNames(ctx context.Context, q database.Lister, ids []int64) (map[int64]string, error) {
