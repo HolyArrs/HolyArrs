@@ -55,6 +55,16 @@ func EditionFileName(name, edition string) string {
 // InspectFacts reads the media facts of a file.
 func InspectFacts(file string) map[string]any {
 	i, err := mediafiles.Inspect(file)
+	var fi os.FileInfo
+	if st, serr := os.Stat(file); serr == nil {
+		fi = st
+	}
+	return FactsFrom(file, i, err, fi)
+}
+
+// FactsFrom is the media facts of file from i, as Inspect read it (err when
+// it could not), and fi, the file's details (nil when unknown).
+func FactsFrom(file string, i mediafiles.Info, err error, fi os.FileInfo) map[string]any {
 	if err != nil {
 		i = mediafiles.Info{Status: "error", AudioUnknown: true}
 	}
@@ -84,7 +94,7 @@ func InspectFacts(file string) map[string]any {
 		// Audio proof stays unchanged.
 		facts["name_languages"] = NameLanguages(file)
 	}
-	if fi, err := os.Stat(file); err == nil {
+	if fi != nil {
 		facts["inspection_size"] = fi.Size()
 		facts["inspection_modified"] = strconv.FormatInt(fi.ModTime().UnixNano(), 10)
 	}

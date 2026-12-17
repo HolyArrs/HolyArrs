@@ -50,7 +50,12 @@ RUN set -eu; \
 # itself leaves it 755 with some BuildKit versions.
 RUN mkdir -p /out/config /out/rootfs/tmp && chown 1000:1000 /out/config && chmod 1777 /out/rootfs/tmp
 
-# Final stage: an empty image with only HolyArrs, CA certificates and the
+# Tools stage: outside programs HolyArrs runs, for the target platform and
+# pinned like the other images. rclone reads the remotes of rclone folders
+# (docs/library/folders.md). Add another program here and copy it below.
+FROM rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134 AS tools
+
+# Final stage: an empty image with only HolyArrs, rclone, CA certificates and the
 # licences. No shell and no system tools: HolyArrs is one static Go program
 # with its own time zone database, RAR/7z/zip reader and healthcheck.
 FROM scratch
@@ -61,9 +66,12 @@ LABEL org.opencontainers.image.title="HolyArrs" \
       org.opencontainers.image.version="$VERSION"
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=build /out/holyarrs /holyarrs
+# HolyArrs looks for rclone beside its own program first.
+COPY --from=tools /usr/local/bin/rclone /rclone
 COPY --from=build /out/rootfs/ /
 COPY --from=build --chown=1000:1000 /out/config /config
 COPY LICENSE /LICENSE
+ADD --checksum=sha256:8cd2e9e750b90a04b7d82dbbca3930c696ae0309d7c10464f90a44f45754cd04 https://raw.githubusercontent.com/rclone/rclone/v1.76.1/COPYING /LICENSE.rclone
 # No GOMEMLIMIT here: the program aims at 384 MiB by itself, and on a small
 # machine or a container limited to about 2.5 GiB or less it turns on its
 # low-memory mode and aims lower (a quarter of the memory, 192-384 MiB; see
