@@ -433,7 +433,7 @@ func TestStalledPackLeavesAnotherDownloadsEpisode(t *testing.T) {
 	w.exec(t, "INSERT INTO downloads SELECT * FROM d2")
 	w.exec(t, "UPDATE slots SET active_download_id = 9999 WHERE id = ?", d.SlotIDs[0])
 	d.State = "stalled"
-	m.stateMoved(context.Background(), "downloading", &d)
+	m.stateMoved(context.Background(), &d)
 	state := func(id int64) (s string) {
 		_ = w.s.Read().QueryRow("SELECT state FROM slots WHERE id = ?", id).Scan(&s)
 		return s

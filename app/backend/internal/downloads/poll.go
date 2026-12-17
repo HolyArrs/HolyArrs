@@ -398,7 +398,7 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 		failReason = PackedReason
 		next.StateReason = &failReason
 	case j.State == StateFinished:
-		next.State, next.Progress = "finished", 1
+		next.State, next.Progress, next.StateReason = "finished", 1, nil
 		next.FinishedAt = &now
 		next.Speed, next.UpSpeed, next.ETA = 0, 0, nil
 	case j.State == StateFailed:
@@ -521,7 +521,7 @@ func (m *Manager) applyPaused(ctx context.Context, dr domain.Downloader, d domai
 	}
 	m.publish("download", next)
 	if next.State != d.State {
-		m.stateMoved(ctx, d.State, &next)
+		m.stateMoved(ctx, &next)
 	}
 	return isActive(next.State)
 }
@@ -582,7 +582,7 @@ func hours(d time.Duration) string {
 	return fmt.Sprintf("%d minutes", int(d.Minutes()))
 }
 
-func (m *Manager) stateMoved(ctx context.Context, from string, d *domain.Download) {
+func (m *Manager) stateMoved(ctx context.Context, d *domain.Download) {
 	m.event(ctx, d, "download_"+d.State, fmt.Sprintf("Download %s: %s", d.ExternalID[:min(8, len(d.ExternalID))], d.State))
 	var to mediafiles.SlotState
 	reason := ""
@@ -593,17 +593,22 @@ func (m *Manager) stateMoved(ctx context.Context, from string, d *domain.Downloa
 	case "stalled":
 		to = mediafiles.SlotStalled
 	case "downloading", "finished":
-		// Back from stalled, or finished straight from stalled: the Slots wait for this
-		// download again, so the import finds them.
-		if from == "stalled" {
-			to = mediafiles.SlotDownloading
-		}
+		// Move any Slot still marked stalled back to downloading so the import finds it,
+		// even if the download paused, queued, or missed an earlier slot update in between.
+		to = mediafiles.SlotDownloading
+		reason = ""
 	}
-	for _, sid := range d.SlotIDs {
-		if to != "" {
+	if to != "" {
+		for _, sid := range d.SlotIDs {
 			var sl mediafiles.Slot
-			if mediafiles.LoadSlot(ctx, m.Store.Read(), sid, &sl) == nil && sl.ActiveDownloadID != nil && *sl.ActiveDownloadID != d.ID {
+			if err := mediafiles.LoadSlot(ctx, m.Store.Read(), sid, &sl); err != nil {
+				continue
+			}
+			if sl.ActiveDownloadID != nil && *sl.ActiveDownloadID != d.ID {
 				continue // another download fills it now
+			}
+			if to == mediafiles.SlotDownloading && sl.State != mediafiles.SlotStalled {
+				continue
 			}
 			if err := mediafiles.MoveSlot(ctx, m.Store, sid, to, reason, domain.System); err == nil {
 				m.publish("slot", map[string]any{"id": sid, "state": to, "reason": reason})
