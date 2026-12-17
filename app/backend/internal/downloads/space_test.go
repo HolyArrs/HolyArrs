@@ -179,7 +179,7 @@ func TestSpaceBudgetWhileUnpacking(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	w.exec(t, "UPDATE releases SET size=?,name='Show.rar' WHERE id=?", 79*gb, w.relID)
+	w.exec(t, "UPDATE releases SET size=?,name='Show.rar' WHERE id=?", int64(79*gb), w.relID)
 	w.exec(t, "UPDATE downloads SET state='downloading',progress=1 WHERE id=?", id)
 	setSpace(t, w, dir, true)
 	m.diskSpace.observed = map[int64]Job{id: {Detail: "Extracting"}}
