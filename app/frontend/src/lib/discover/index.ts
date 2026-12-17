@@ -61,6 +61,7 @@ export { heroFallback } from './hero-fallback.ts';
 export { installPersonPrefetch } from './person-prefetch.ts';
 export { installScrollBar } from './scroll-bar.svelte.ts';
 export { isRanked } from './popular.ts';
+export { keptRead } from './calendar-titles.ts';
 export { itemDot } from './calendar.ts';
 export { leaveOut } from './popular.ts';
 export { leaving } from './came-from.svelte.ts';
