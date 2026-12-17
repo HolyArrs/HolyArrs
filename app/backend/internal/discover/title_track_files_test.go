@@ -91,6 +91,12 @@ func TestAddPluginFiles(t *testing.T) {
 	folderOf := func(granted []string) FolderOf {
 		return func(_, file string) (string, string, bool) {
 			for _, g := range granted {
+				// AddPluginFiles passes the file with links followed, so
+				// follow them in the grant too, as the engine does (the
+				// temp folder is behind a link on macOS).
+				if real, err := filepath.EvalSymlinks(g); err == nil {
+					g = real
+				}
 				if r, err := filepath.Rel(g, file); err == nil && filepath.IsLocal(r) {
 					return "MUSIC", filepath.ToSlash(r), true
 				}

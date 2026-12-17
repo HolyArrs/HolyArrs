@@ -22,12 +22,23 @@ func UnsafeFolder(p, dataDir string) bool {
 	return pathsOverlap(p, realPath(dataDir))
 }
 
+// realPath is p with links followed. A path that does not exist yet keeps
+// its missing tail on its deepest existing parent, so it compares like the
+// folders around it when a parent is a link (on macOS /var is one).
 func realPath(p string) string {
 	p = filepath.Clean(p)
-	if r, err := filepath.EvalSymlinks(p); err == nil {
-		return r
+	rest := ""
+	for d := p; ; {
+		if r, err := filepath.EvalSymlinks(d); err == nil {
+			return filepath.Join(r, rest)
+		}
+		up := filepath.Dir(d)
+		if up == d {
+			return p
+		}
+		rest = filepath.Join(filepath.Base(d), rest)
+		d = up
 	}
-	return p
 }
 
 func pathsOverlap(a, b string) bool {
