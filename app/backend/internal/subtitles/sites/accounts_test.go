@@ -303,6 +303,29 @@ func TestSubdl(t *testing.T) {
 	}
 }
 
+// subdl takes "hi" as a filter: hi=1 gives only hearing-impaired subtitles
+// and hi=0 only the others, so it is left out and each answer says which it is.
+func TestSubdlAsksForBothKinds(t *testing.T) {
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Query().Has("hi") {
+			t.Errorf("asked with hi=%q", r.URL.Query().Get("hi"))
+		}
+		_, _ = w.Write([]byte(`{"status": true, "subtitles": [{"url": "/subtitle/1-1.zip", "language": "EN"}, {"url": "/subtitle/1-2.zip", "language": "EN", "hi": true}]}`))
+	}))
+	t.Cleanup(srv.Close)
+	s, err := New("subdl", Config{Name: "subdl", URL: srv.URL + "/api/v1", Key: fakeKey, GapMS: 1, AllowLocal: true})
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, q := range []Query{{Kind: "movie", TMDB: "77"}, {Kind: "movie", Title: "The Lantern"}} {
+		q.Languages = []string{"en"}
+		got, err := s.Search(context.Background(), q)
+		if err != nil || len(got) != 2 || got[0].HearingImpaired || !got[1].HearingImpaired {
+			t.Fatalf("%+v %v", got, err)
+		}
+	}
+}
+
 func TestFileHash(t *testing.T) {
 	dir := t.TempDir()
 	p := filepath.Join(dir, "v.mkv")

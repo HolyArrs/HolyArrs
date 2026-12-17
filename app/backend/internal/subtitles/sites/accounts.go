@@ -429,7 +429,6 @@ func (s *subdl) Search(ctx context.Context, q Query) ([]Candidate, error) {
 	v.Set("api_key", s.c.cfg.Key)
 	v.Set("languages", strings.Join(codes, ","))
 	v.Set("subs_per_page", "30")
-	v.Set("hi", "1")
 	switch q.Kind {
 	case "episode":
 		if q.Season <= 0 || q.Episode <= 0 {
