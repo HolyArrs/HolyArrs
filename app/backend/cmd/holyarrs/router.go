@@ -94,6 +94,16 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	(&movies.Handlers{Lib: a.s.Library, KidMax: a.kidMax, AllowedTitleIDs: a.allowedTitleIDs}).Routes(m)
 	a.mf.Routes(m)
 	mediafiles.TrailerRoutes{Store: a.s.Store, Queue: a.s.Queue}.Routes(m)
+	if startup.FeatureOn(startup.ThemeSongs) {
+		// Registered whenever the switch is on, so the routes and their
+		// permissions never depend on how the server was put together; a
+		// server built without providers answers, but finds nothing.
+		themes := &library.ThemeSongs{Store: a.s.Store, Queue: a.s.Queue}
+		if a.s.Library != nil && a.s.Library.Themes != nil {
+			themes = a.s.Library.Themes
+		}
+		(&library.ThemeSongHandlers{Themes: themes}).Routes(m)
+	}
 	a.dl.Routes(m)
 	(&library.OrganiseHandlers{OrganiseDeps: library.OrganiseDeps{Store: a.s.Store, Lib: a.s.Library, Queue: a.s.Queue, TitleID: a.titleID, Fail: library.WriteError}}).Routes(m)
 	(&library.FileSaveHandlers{Store: a.s.Store}).Routes(m)

@@ -436,11 +436,14 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	lib.OwnedOn = func(ctx context.Context, kind string, ids map[string]string) ([]string, error) {
 		return mediaservers.OwnedOn(ctx, s.Read(), kind, ids)
 	}
+	lib.Themes = themeSongs(s, q, pc, version)
 	// An upgrade whose folder pattern holds file words renames its folder.
 	cleared := im.OnImported
 	im.OnImported = func(ctx context.Context, downloadID int64) {
 		cleared(ctx, downloadID)
 		lib.FollowFolderAfterImport(ctx, downloadID)
+		// A title's first import looks for its theme song (when turned on).
+		lib.Themes.AfterImport(ctx, downloadID)
 	}
 	// TMDB copies are kept at most six months (TMDB's rule).
 	go lib.Artwork.KeepTMDBFresh(ctx)

@@ -48,6 +48,8 @@ type Service struct {
 	Store    *database.Store
 	Queue    *jobs.Queue
 	Metadata metadata.Provider
+	// Themes saves theme songs beside movies and shows; nil saves none.
+	Themes *ThemeSongs
 	// Shows are the show details sources (tmdb, tvmaze, tvdb); nil has none.
 	Shows metadata.ShowSources
 	// Artists is MusicBrainz (or a mirror); nil has no music details.
@@ -137,6 +139,9 @@ func (s *Service) Register(q *jobs.Queue) {
 	q.Handle(KindRescanTitle, s.handleRescanTitle)
 	q.Handle(KindRecheckPickRules, s.handleRecheckPickRules)
 	q.Handle(KindWriteIDFiles, s.handleWriteIDFiles)
+	if s.Themes != nil {
+		s.Themes.Register(q)
+	}
 }
 
 func (s *Service) Publish(topic string, v any) {

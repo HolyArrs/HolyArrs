@@ -2930,5 +2930,14 @@
 	"server.mediaservers.tautulli-did-not-answer-check-the": "Tautulli did not answer. Check the address and the API key",
 	"server.mediaservers.tautulli-keeps-plex-history-only": "Tautulli keeps Plex history only",
 	"server.mediaservers.the-tautulli-address-must-be-an": "the Tautulli address must be an http or https link, like http://192.168.1.10:8181",
-	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them"
+	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them",
+	"server.health.fill-theme-songs": "fill theme songs",
+	"server.health.find-theme-song": "find theme song",
+	"server.health.save-theme-song": "save theme song",
+	"server.library.could-not-do-that-with-the": "could not do that with the theme song",
+	"server.library.could-not-read-the-setting": "could not read the setting",
+	"server.library.could-not-read-the-theme-song": "could not read the theme song",
+	"server.library.the-file-is-not-mp3-audio": "the file is not MP3 audio",
+	"server.library.the-file-is-too-large-for": "the file is too large for a theme song",
+	"server.library.the-provider-did-not-give-playable": "the provider did not give playable audio"
 }
