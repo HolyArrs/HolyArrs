@@ -39,7 +39,7 @@ test('history: day by day, with a Filter, one title and a details panel', async 
 
 	// Filter, then Renamed: only renames, kept in the address and shown as a chip.
 	await page.getByTestId('history-search-bar').getByRole('button', { name: /^Filter/ }).click();
-	await page.getByRole('dialog', { name: 'Filter' }).getByRole('button', { name: 'Renamed', exact: true }).click();
+	await page.getByRole('dialog', { name: 'Filter' }).getByRole('checkbox', { name: 'Renamed', exact: true }).click();
 	await expect(page).toHaveURL(/step=renamed/);
 	await page.keyboard.press('Escape');
 	await expect(page.getByTestId('history-chips')).toContainText('Renamed');
@@ -85,10 +85,9 @@ test('history shows the rejected Silo folder and a path mapping hint', async () 
 test('history on the movie page links to the movie in History', async () => {
 	await page.goto('/library');
 	await page.getByRole('link', { name: /Cinder Waltz/ }).first().click();
-	// The movie's History sits in its Library tab; a row opens History kept to the movie.
-	await page.getByRole('tab', { name: /^Library/ }).click();
-	await expect(page.getByRole('heading', { name: 'History', exact: true })).toBeVisible();
-	const row = page.getByTestId('history-row').first();
+	// The movie's History has its own tab; a row opens History kept to the movie.
+	await page.getByRole('tab', { name: /^History/ }).click();
+	const row = page.getByTestId('history-pane').getByTestId('history-row').first();
 	await expect(row).toBeVisible();
 	await row.click();
 	await expect(page).toHaveURL(/\/downloads\/history\?title=\d+/);

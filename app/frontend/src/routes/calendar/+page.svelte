@@ -569,11 +569,11 @@
 					{:else if agenda.length === 0}
 						<EmptyState compact icon="calendar" title={t('discover.calendar.noDatesFrom', { rangeName })} />
 					{:else}
-						<CalListRows days={agenda} layout={1} today={todayKey} {look} {follows} {flipping} onfollow={flipFollow} />
+						<CalListRows days={agenda} layout={1} today={todayKey} {look} {follows} {flipping} ahead={nothingAhead ? t('discover.calendarScroll.nothingFromToday') : ''} onfollow={flipFollow} />
 					{/if}
 				</div>
 			{/key}
-			{#if nothingAhead}<p class="more-note ahead" data-testid="cal-nothing-ahead">{t('discover.calendarScroll.nothingFromToday')}</p>{/if}
+			{#if nothingAhead && (view === 'cards' || filteredOut || agenda.length === 0)}<p class="more-note ahead" data-testid="cal-nothing-ahead">{t('discover.calendarScroll.nothingFromToday')}</p>{/if}
 			<!-- Reaching the end loads the next weeks, up to a year. -->
 			<div class="endless" use:scroller.endless={fetching} aria-hidden="true"></div>
 			{#if fetching}<p class="more-note" role="status">{t('discover.calendar.loadingTheNextWeeks')}</p>{/if}
@@ -624,7 +624,10 @@
 	@media (min-width: 1024px) { .cal-body.month-off { grid-template-columns: minmax(0, 1fr) 0px; column-gap: 0px; } }
 	.cal-body .side { transition: top var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out), transform var(--dur) var(--ease-out); }
 	.cal-body.month-off .side { opacity: 0; transform: translateX(24px); pointer-events: none; overflow: hidden; visibility: hidden; width: 0; padding: 0; outline: 0; box-shadow: none; }
-	.month-btn { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 10px; border: 0; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+	.month-btn { display: inline-flex; align-items: center; gap: 2px; height: 36px; padding: 0 10px; border: 0; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); color: var(--text); cursor: pointer; transition: background var(--dur-fast) var(--ease-out); }
+	/* Control row matches the search field: 14px outer, 10px inner. */
+	.tools :global(.ui-seg), .slim :global(.ui-seg), .tools :global(.trigger.button), .slim :global(.trigger.button) { border-radius: calc(14px * var(--radius-scale, 1)); }
+	.tools :global(.ui-seg .thumb), .slim :global(.ui-seg .thumb), .tools :global(.ui-seg button), .slim :global(.ui-seg button) { border-radius: calc(10px * var(--radius-scale, 1)); }
 	.month-btn.sm { height: 32px; padding: 0 8px; }
 	.month-btn:hover { background: var(--surface-3); }
 	.month-btn:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -633,6 +636,7 @@
 	.cal-main { min-width: 0; }
 	.side { position: sticky; top: calc(var(--topbar) + 16px); padding: 14px; border-radius: var(--r-panel); background: var(--surface-1); outline: 1px solid var(--line); box-shadow: var(--shadow-card); }
 	.phone-only { display: none; }
+	.phone-only :global(.ui-ibtn) { border-radius: var(--r-btn); }
 	.wide-only:empty { display: none; }
 	.sheet-mini, .sheet-filters { display: flex; flex-direction: column; gap: 16px; padding: 4px 0 12px; }
 	.sheet-mini .range-nav { justify-content: space-between; }
@@ -682,7 +686,7 @@
 	.showing button.on .n { background: var(--surface-3); color: var(--text); }
 	.follow-note { display: flex; align-items: center; gap: 8px; margin: 0 0 16px; color: var(--text-muted); font: var(--t-callout); animation: view-in var(--dur) var(--ease-out) both; }
 	/* Today, once it shows: a soft ring pulses twice so the eye finds it. */
-	.today-btn { display: inline-flex; border-radius: var(--r-pill); animation: today-ping 1.2s var(--ease-out) 2; }
+	.today-btn { display: inline-flex; border-radius: var(--r-btn); animation: today-ping 1.2s var(--ease-out) 2; }
 	@keyframes today-ping { from { box-shadow: 0 0 0 0 color-mix(in srgb, var(--accent-fill) 55%, transparent); } to { box-shadow: 0 0 0 10px transparent; } }
 	/* While the bar shows, the small month and picked days sit below it. */
 	.cal-body.barred .side { top: calc(var(--topbar) + 76px); }
@@ -732,7 +736,7 @@
 	:global(html:not([data-theme='dark'])) .row-bell :global(.ui-ibtn) { background: rgb(255 255 255 / .7); }
 	.row-bell :global(.ui-ibtn) { color: var(--text-faint); transition: color var(--dur-fast) var(--ease-out), background var(--dur-fast) var(--ease-out); }
 	.item:hover .row-bell :global(.ui-ibtn), .row-bell :global(.ui-ibtn:focus-visible) { color: var(--text-muted); }
-	.row-bell.on :global(.ui-ibtn) { color: var(--accent-text); }
+	.row-bell.on :global(.ui-ibtn) { color: var(--text); }
 	.it a { color: var(--text); font: var(--t-headline); font-size: 15px; overflow-wrap: anywhere; }
 	.it a:hover { text-decoration: underline; text-underline-offset: 3px; }
 	.sub { color: var(--text-muted); font: var(--t-subhead); font-weight: 400; min-height: 1lh; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

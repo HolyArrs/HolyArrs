@@ -128,6 +128,7 @@ export { anchorOf, lander, listWaits, placeGate, placeTop, reading, untilSettled
 export { libraryBrief, LIBRARY_KEEP } from './owned.ts';
 export { keepLook, keepWords, libraryState, partlyKept, seasonLook, type KeepLook } from './library-state.ts';
 export { keepWholeShow, nextShowKeep, restoreTicks, snapshotTicks, ticksKey, ticksMoved, type TickSnapshot } from './show-keep.ts';
+export { default as KeepSwitch } from './KeepSwitch.svelte';
 export { default as KeepBell } from './KeepBell.svelte';
 export { createReloader } from './reload.ts';
 export { gridWho, keptGrid, libraryGrid, libraryGridPath, libraryTitles } from './owned.ts';
