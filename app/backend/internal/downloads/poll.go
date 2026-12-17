@@ -116,7 +116,11 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 		// while after it starts or waits for its share (see clientLooksEmpty).
 		empty := m.clientLooksEmpty(dr.ID, listed, len(list)+len(finished[dr.ID]))
 		dst := st
-		dst.downloaderStuck = downloaderStuck(list, have, st.stallAfter, m.now())
+		dst.downloaderStuck = downloaderStuck(list, have, st.stallAfter, time.Time{}, m.now())
+		if dst.downloaderStuck {
+			// Read only now: most ticks need no look at past Downloads.
+			dst.downloaderStuck = downloaderStuck(list, have, st.stallAfter, lastFinished(ctx, db, dr.ID), m.now())
+		}
 		// restarted is when the client started again, if that is known: it then forgot
 		// every download it was given, so one it does not list was not removed by hand.
 		// Asked for once, and only when a download is missing.
@@ -535,7 +539,8 @@ const StuckReason = "every download on this Downloader stopped at the same time;
 // downloading and none of them moved for the stall time: the Downloader's own
 // connection, not the Releases. Waiting, paused, complete and unlisted rows
 // don't count either way; one row that moved means it is not the connection.
-func downloaderStuck(list []domain.Download, have map[string]Job, stallAfter time.Duration, now time.Time) bool {
+// finished is when a download on it last finished (zero: none did).
+func downloaderStuck(list []domain.Download, have map[string]Job, stallAfter time.Duration, finished, now time.Time) bool {
 	n := 0
 	for _, d := range list {
 		j, ok := have[d.ExternalID]
@@ -554,6 +559,12 @@ func downloaderStuck(list []domain.Download, have map[string]Job, stallAfter tim
 		}
 		if j.Progress > d.Progress || d.ProgressAt == nil || now.Sub(*d.ProgressAt) < stallAfter {
 			return false
+		}
+		if finished.Sub(*d.ProgressAt) >= stallAfter/2 {
+			// Another download finished long after this one stopped, so the connection
+			// worked and this is a dead torrent. Half the stall time leaves room for a
+			// connection that died right after that finish.
+			continue
 		}
 		n++
 	}
