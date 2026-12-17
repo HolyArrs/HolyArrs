@@ -74,6 +74,8 @@ func (l *Linker) plexPlays(ctx context.Context, m domain.MediaServer, since int6
 				Account    string `xml:"accountID,attr"`
 				ViewedAt   int64  `xml:"viewedAt,attr"`
 			} `xml:"Video"`
+			// Plex counts music and other non-video entries towards the page size.
+			Other []struct{} `xml:",any"`
 		}
 		if err := outbound.UnmarshalXML(b, &mc); err != nil {
 			return nil, errors.New("the server's answer was not a Plex watch history")
@@ -106,7 +108,7 @@ func (l *Linker) plexPlays(ctx context.Context, m domain.MediaServer, since int6
 			}
 			out = append(out, p)
 		}
-		if older || len(mc.Videos) < watchPage {
+		if older || len(mc.Videos)+len(mc.Other) < watchPage {
 			return out, nil
 		}
 	}
