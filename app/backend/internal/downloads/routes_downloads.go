@@ -380,6 +380,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	local := mediafiles.LocalNames(r, a.Metadata, db, titleIDs)
 	a.localEpisodes(r, db, slots)
 	waits := ClearWaits(ctx, db)
+	latest := map[int64]int64{}
+	recordLatestSlots(latest, ds)
+	recordLatestSlots(latest, older)
 	rows := make([]DownloadRow, 0, len(ds))
 	shown := map[clientKey]bool{}
 	for _, d := range ds {
@@ -422,7 +425,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		}
-		own := ownStateOf(d, slots, refused)
+		own := ownStateOf(d, slots, refused, latest)
 		row.Phase = own.phase
 		// The save folder on the host is for people who manage the Library.
 		if !manage {
@@ -573,7 +576,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	page, next := pageOutside(outside, cursor, outsideLimit(r))
 	rows = append(rows, page...)
 	out := map[string]any{"downloads": rows, "totals": total, "clients": health, "outside_total": len(outside), "next_cursor": next,
-		"outside_rest": outsideRest(outside, cursor, len(page)), "own_rest": ownRest(ctx, db, older, names, inClient)}
+		"outside_rest": outsideRest(outside, cursor, len(page)), "own_rest": ownRest(ctx, db, older, names, inClient, latest)}
 	if a.syncOn() {
 		// Someone is watching: the reader reads faster (no write, no call).
 		a.DLSync.Watched()

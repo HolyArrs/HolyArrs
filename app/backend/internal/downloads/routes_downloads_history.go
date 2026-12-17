@@ -35,14 +35,26 @@ type ownState struct {
 	replaced, pending bool
 }
 
+// recordLatestSlots records the highest download ID seen for each Slot.
+func recordLatestSlots(latest map[int64]int64, ds []domain.Download) {
+	for _, d := range ds {
+		for _, id := range d.SlotIDs {
+			if d.ID > latest[id] {
+				latest[id] = d.ID
+			}
+		}
+	}
+}
+
 // ownStateOf works out a download's ownState. The view's rows and the count
 // of the history it leaves out both use it, so the two always agree.
-func ownStateOf(d domain.Download, slots map[int64]slotInfo, refused map[int64]string) ownState {
+func ownStateOf(d domain.Download, slots map[int64]slotInfo, refused map[int64]string, latest map[int64]int64) ownState {
 	var o ownState
 	var kind string
+	var si slotInfo
 	if len(d.SlotIDs) > 0 {
-		if si, ok := slots[d.SlotIDs[0]]; ok && si.full {
-			o.slot, kind = si.line.State, si.kind
+		if s, ok := slots[d.SlotIDs[0]]; ok && s.full {
+			o.slot, kind, si = s.line.State, s.kind, s
 		}
 	}
 	// An upgrade reuses the Slot: an earlier download does not take its state (#1933).
@@ -58,15 +70,19 @@ func ownStateOf(d domain.Download, slots map[int64]slotInfo, refused map[int64]s
 	if o.phase == "needs_a_decision" && waitingForFiles(d, slots) {
 		o.phase, o.pending = "waiting_to_import", true
 	}
-	o.replaced = (d.State == "failed" || d.State == "vanished") && o.slot != "" &&
-		o.slot != string(mediafiles.SlotFailed) && o.slot != string(mediafiles.SlotNeedsADecision)
+	if (d.State == "failed" || d.State == "vanished") && o.slot != "" {
+		// A failed try is replaced once the Slot moved on, another download now
+		// owns it, or a newer try took its place on the same Slot.
+		superseded := (si.active.Valid && si.active.Int64 != d.ID) || latest[d.SlotIDs[0]] > d.ID
+		o.replaced = (o.slot != string(mediafiles.SlotFailed) && o.slot != string(mediafiles.SlotNeedsADecision)) || superseded
+	}
 	return o
 }
 
 // ownRest counts, per Downloader id and stage, the downloads of HolyArrs'
 // own a view answer left out, in the shape of outsideRest so the page adds
 // them to its tabs the same way.
-func ownRest(ctx context.Context, db *sql.DB, older []domain.Download, names map[int64]domain.Downloader, inClient map[clientKey]bool) map[string]RestOf {
+func ownRest(ctx context.Context, db *sql.DB, older []domain.Download, names map[int64]domain.Downloader, inClient map[clientKey]bool, latest map[int64]int64) map[string]RestOf {
 	rest := map[string]RestOf{}
 	keep := older[:0:0]
 	for _, d := range older {
@@ -93,7 +109,7 @@ func ownRest(ctx context.Context, db *sql.DB, older []domain.Download, names map
 		refused, _ = mediafiles.RefusedDownloads(ctx, db, doneIDs)
 	}
 	for _, d := range older {
-		o := ownStateOf(d, slots, refused)
+		o := ownStateOf(d, slots, refused, latest)
 		row := DownloadRow{DownloadView: DownloadViewOf(d), Phase: o.phase, Replaced: o.replaced}
 		k := strconv.FormatInt(d.DownloaderID, 10)
 		e, ok := rest[k]
