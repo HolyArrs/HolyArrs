@@ -27,7 +27,7 @@ import (
 
 const (
 	// DefaultListURL serves the signed card list.
-	DefaultListURL = "https://indexers.holyarrs.com/cards.signed.json"
+	DefaultListURL = "https://api.holyarrs.com/addons/indexers/indexers.json"
 	// CheckEvery is how often the list is fetched again.
 	CheckEvery  = 24 * time.Hour
 	maxListSize = 4 << 20

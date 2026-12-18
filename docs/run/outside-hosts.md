@@ -59,9 +59,10 @@ With `HOLYARRS_ADDON_UPDATES=off`, the blocklist is still checked every 6 hours,
 
 | Address | What for | When | Turn off or change |
 |---|---|---|---|
-| `plugins.holyarrs.com` | The signed plugin list, blocklist and plugin files, and language packs | At start and every 6 hours, language packs once a day, and when you open Add-ons or install something | `HOLYARRS_PLUGIN_LIST_URL` |
-| `themes.holyarrs.com` | The signed theme list, and theme files for preview and install | Only when an admin opens **Add-ons** > **Themes** or installs a theme | `HOLYARRS_THEME_LIST_URL` |
-| `indexers.holyarrs.com` | The signed list of built-in site cards, and each site's last check shown on **Add-ons** > **Indexers** | The card list about a minute after start, then daily; the check results when the Indexers tab opens, at most once an hour | `HOLYARRS_CARD_LIST_URL` for the card list. The check results have no switch |
+| `api.holyarrs.com/addons/plugins/` | The signed plugin list, blocklist, plugin files, plugin pictures and download numbers | At start and every 6 hours, and when you open Add-ons or install something | `HOLYARRS_PLUGIN_LIST_URL` |
+| `api.holyarrs.com/addons/languages/` | The signed language list and language packs | Once a day, and when you add or change a language | Follows `HOLYARRS_PLUGIN_LIST_URL`: with it set, language files come from that address |
+| `api.holyarrs.com/addons/themes/` | The signed theme list, and theme files for preview and install | Only when an admin opens **Add-ons** > **Themes** or installs a theme | `HOLYARRS_THEME_LIST_URL` |
+| `api.holyarrs.com/addons/indexers/` | The signed list of built-in site cards, and each site's last check shown on **Add-ons** > **Indexers** | The card list about a minute after start, then daily; the check results when the Indexers tab opens, at most once an hour | `HOLYARRS_CARD_LIST_URL` for the card list. The check results have no switch |
 | `image.tmdb.org` | Posters and backdrops | When a picture is first saved, and to keep saved ones fresh | Always on. If it cannot be reached, the picture comes through the metadata server |
 | `api.themoviedb.org` | Movie, show, people and Explore lookups, and TMDB lists | Only with `HOLYARRS_TMDB_KEY` set, or while the metadata server is down if a TMDB key is saved in **Settings > Posters & Info** | Unset the key to use the metadata server instead |
 | `www.youtube.com` | Reads a trailer's video address. Never signs in | Trailer lookup rounds, every 5 min, and when a trailer file is saved | Turn off **Play trailers by themselves** in **Settings > Look & Language** and **Trailer files** in **Settings > Libraries > Folders** |
@@ -76,6 +77,8 @@ With `HOLYARRS_ADDON_UPDATES=off`, the blocklist is still checked every 6 hours,
 | `mdblist.com` | MDBList lists, read by their public link | Each time an MDBList list is read, with no MDBList key saved. Never while lookups are off | Remove your MDBList lists in **Settings > Lists & Tracking** |
 | `api.mdblist.com` | MDBList lists, read with your MDBList key | Each time an MDBList list is read, with an MDBList key saved in **Settings > Lists & Tracking**. Never while lookups are off | Remove the key to use the public link instead, or remove your MDBList lists |
 | `www.omdbapi.com` | IMDb, Rotten Tomatoes and Metacritic scores for Library movies and shows | Only with an OMDb key saved in **Settings > Posters & Info**: up to 20 titles every 30 minutes, each at most once a week. Never while lookups are off | Remove the OMDb key |
+
+`plugins.holyarrs.com`, `themes.holyarrs.com`, `languages.holyarrs.com` and `indexers.holyarrs.com` are the older add-on addresses. They keep serving versions before 1.4.6 only; 1.4.6 and later never call them.
 
 With the HolyArrs server, music lookups (MusicBrainz, Deezer, Wikipedia) and TVmaze go through the metadata server; your install does not contact them itself. TheTVDB is contacted only with your own TheTVDB key and PIN; otherwise TVDB ids come from TMDB and TVmaze.
 

@@ -71,6 +71,8 @@ type ThemePacks struct {
 	Dir string
 	// ListURL is the https base themes.json and the packs are served from.
 	ListURL string
+	// PackExt is the pack file ending below ListURL; empty means ".theme".
+	PackExt string
 	// Keys are the pinned theme list keys, apart from the plugin keys.
 	Keys []ed25519.PublicKey
 	// Engine gives the HTTP client and the app version.
@@ -244,7 +246,11 @@ func (t *ThemePacks) fetchListed(ctx context.Context, id string, have func(Entry
 	}
 	rel := en.FileURL
 	if rel == "" {
-		rel = "themes/" + id + "-" + en.Version + ".theme"
+		ext := t.PackExt
+		if ext == "" {
+			ext = ".theme"
+		}
+		rel = "themes/" + id + "-" + en.Version + ext
 	}
 	body, err := t.fetcher().fetchBody(ctx, rel, maxThemePack)
 	if err != nil {

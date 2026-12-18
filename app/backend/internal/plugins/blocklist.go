@@ -273,7 +273,7 @@ func (e *Engine) startInput() (StartInput, error) {
 // reasonListsUnreachable is the plain reason shown while the cached lists
 // fail their check (an older signing key, a missing or damaged file) and the
 // fresh ones have not been fetched yet.
-const reasonListsUnreachable = "Couldn't check the plugin list. Plugins start again once plugins.holyarrs.com can be reached."
+const reasonListsUnreachable = "Couldn't check the plugin list. Plugins start again once the plugin list can be reached."
 
 // cacheOK says whether the cached lists pass their check. When they do not,
 // the enabled plugins wait with the plain reason instead of failing on the
