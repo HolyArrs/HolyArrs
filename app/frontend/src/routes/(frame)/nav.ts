@@ -243,6 +243,27 @@ export function writeSidebarPref(storage: Pick<Storage, 'setItem'> | undefined, 
 	}
 }
 
+export const SIDEBAR_SHUT_KEY = 'holyarrs.sidebar.shut';
+
+/** Reads which menu sections were folded; anything unreadable means all open. */
+export function readShutSections(storage: Pick<Storage, 'getItem'> | undefined): string[] {
+	try {
+		const v: unknown = JSON.parse(storage?.getItem(SIDEBAR_SHUT_KEY) ?? '[]');
+		return Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : [];
+	} catch {
+		return [];
+	}
+}
+
+/** Saves the folded sections; a refusal only means they last this visit. */
+export function writeShutSections(storage: Pick<Storage, 'setItem'> | undefined, ids: string[]): void {
+	try {
+		storage?.setItem(SIDEBAR_SHUT_KEY, JSON.stringify(ids));
+	} catch {
+		// Private windows may refuse storage.
+	}
+}
+
 /** Maps a viewport width onto the three shell layouts. */
 export function shellMode(width: number): ShellMode {
 	return width < 768 ? 'phone' : width < 1120 ? 'tablet' : 'desktop';
