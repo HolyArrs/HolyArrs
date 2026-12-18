@@ -2,6 +2,7 @@ package downloads
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 	"time"
@@ -134,10 +135,10 @@ func stuckOnMetadata(j Job) bool {
 	return j.State == StateDownloading && j.Size <= 0 && j.Progress == 0 && len(j.Files) == 0
 }
 
-// pauseSupersededMagnet keeps a retained magnet from waking up later and
+// pauseSupersededTorrent keeps a retained torrent from waking up later and
 // downloading a second copy. Only the Slot's previous Download can qualify,
 // and only after its replacement is safely recorded.
-func (m *Manager) pauseSupersededMagnet(ctx context.Context, dr domain.Downloader, previous *int64, next domain.Download) {
+func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Downloader, previous *int64, next domain.Download) {
 	if previous == nil || *previous == next.ID {
 		return
 	}
@@ -145,19 +146,25 @@ func (m *Manager) pauseSupersededMagnet(ctx context.Context, dr domain.Downloade
 		next.ReleaseID == nil || len(next.SlotIDs) != 1 || next.PackFiles != nil {
 		return
 	}
-	if st := m.settings(ctx); st.removeFailed || !st.removeStalled || st.deadMetadata <= 0 {
+	st := m.settings(ctx)
+	if st.removeFailed || !st.removeStalled {
 		return
 	}
 	db := m.Store.Read()
 	var old domain.Download
-	if database.Get(ctx, db, "downloads", *previous, &old) != nil || old.State != "failed" ||
-		old.StateReason == nil || !strings.HasPrefix(*old.StateReason, metadataTimeout) ||
+	if database.Get(ctx, db, "downloads", *previous, &old) != nil || old.State != "failed" || old.StateReason == nil ||
 		old.DownloaderID != dr.ID || old.Category != next.Category || old.ExternalID == "" || strings.EqualFold(old.ExternalID, next.ExternalID) ||
 		old.ReleaseID == nil || *old.ReleaseID == *next.ReleaseID || len(old.SlotIDs) != 1 || old.SlotIDs[0] != next.SlotIDs[0] ||
-		old.Progress != 0 || len(old.FilesSeen) != 0 || old.PackFiles != nil || old.CleanedAt != nil {
+		old.StartedAt == nil || old.Progress < 0 || old.Progress >= 1 || old.PackFiles != nil || old.CleanedAt != nil {
 		return
 	}
-	if !mayPauseRelease(ctx, db, *old.ReleaseID) {
+	stalled := strings.HasPrefix(*old.StateReason, StallPrefix)
+	if !stalled && (st.deadMetadata <= 0 || !strings.HasPrefix(*old.StateReason, metadataTimeout)) {
+		return
+	}
+	var replacement domain.Release
+	if !mayPauseRelease(ctx, db, *old.ReleaseID, stalled) ||
+		database.Get(ctx, db, "releases", *next.ReleaseID, &replacement) != nil || releaseIsPack(replacement) {
 		return
 	}
 	// Metadata, a tag or a manual change in the client may have arrived
@@ -169,18 +176,23 @@ func (m *Manager) pauseSupersededMagnet(ctx context.Context, dr domain.Downloade
 		if !controls || !inspects {
 			return nil
 		}
+		// A successful add can return the hash before the torrent appears.
+		// A torrent adopted by hash may belong to a different category.
+		live, err := e.Get(ctx, next.ExternalID)
+		if errors.Is(err, ErrNotFound) {
+			return nil
+		}
+		if err != nil || !strings.EqualFold(live.ID, next.ExternalID) || live.Category != next.Category ||
+			live.Detail == "" || !(live.State == StateDownloading || live.State == StateQueued || live.State == StateFinished && live.Progress == 1) {
+			return err
+		}
 		p, err := inspector.Properties(ctx, old.ExternalID)
-		if err != nil || p.Private == nil || *p.Private || p.Downloaded != 0 || p.Uploaded != 0 || p.Size != 0 || p.DoneAt != nil {
+		if err != nil || p.Private == nil || *p.Private || p.Speed != 0 || p.UpSpeed != 0 || p.DoneAt != nil || p.SeedingTime != 0 {
 			return err
 		}
 		j, err := e.Get(ctx, old.ExternalID)
-		if err != nil || !strings.EqualFold(j.ID, old.ExternalID) || strings.EqualFold(j.AltID, next.ExternalID) ||
-			j.Detail != "metaDL" || j.State != StateDownloading || j.Category != old.Category || len(j.Tags) != 0 ||
-			j.Progress != 0 || j.Size > 0 || len(j.Files) != 0 || j.DoneAt != 0 || j.AddedAt > old.UpdatedAt.Unix() {
+		if err != nil || sameJob(live, j.ID) || sameJob(live, j.AltID) || !stillStuck(old, j, p, stalled) {
 			return err
-		}
-		if l := j.Limits; l != nil && (l.Ratio != -2 || l.SeedingMinutes != -2 || l.InactiveMinutes != -2) {
-			return nil
 		}
 		if followed, err := mediafiles.FollowedDownloads(ctx, db); err != nil || followed[old.ID] {
 			return nil
@@ -192,18 +204,49 @@ func (m *Manager) pauseSupersededMagnet(ctx context.Context, dr domain.Downloade
 		return
 	}
 	if err != nil {
-		m.event(ctx, &old, "download_changed", "Could not pause the old magnet in "+dr.Name+": "+firstLine(err.Error()))
+		m.event(ctx, &old, "download_changed", "Could not pause the old torrent in "+dr.Name+": "+firstLine(err.Error()))
 	} else {
-		m.event(ctx, &old, "download_changed", "Paused the magnet still waiting for metadata after sending its replacement to "+dr.Name)
+		m.event(ctx, &old, "download_changed", "Paused the old torrent after confirming its replacement in "+dr.Name)
 	}
+}
+
+// A fresh start, a changed file selection or any progress since the failure
+// means the person or the swarm has taken over.
+func stillStuck(old domain.Download, j Job, p TorrentDetail, stalled bool) bool {
+	if !strings.EqualFold(j.ID, old.ExternalID) || j.Category != old.Category || len(j.Tags) != 0 ||
+		j.AddedAt <= 0 || j.AddedAt > old.StartedAt.Unix() || j.State != StateDownloading || j.DoneAt != 0 || j.SeedingTime != 0 ||
+		j.Speed != 0 || j.UpSpeed != 0 || j.Progress != old.Progress || len(j.Files) != len(old.FilesSeen) {
+		return false
+	}
+	if l := j.Limits; l != nil && (l.Ratio != -2 || l.SeedingMinutes != -2 || l.InactiveMinutes != -2) {
+		return false
+	}
+	if !stalled {
+		return j.Detail == "metaDL" && j.Progress == 0 && j.Size <= 0 && len(j.Files) == 0 && p.Size == 0 && p.Downloaded == 0 && p.Uploaded == 0
+	}
+	if j.Detail != "stalledDL" || j.Size <= 0 || p.Size <= 0 || len(j.Files) == 0 {
+		return false
+	}
+	for i, f := range j.Files {
+		seen := old.FilesSeen[i]
+		if f.Name != seen.Name || f.Size != seen.Size || f.Priority != seen.Priority {
+			return false
+		}
+	}
+	return true
 }
 
 // qBittorrent cannot know the private flag for certain until metadata
 // arrives. Respect the Source's rules and skip known private sites as well.
-func mayPauseRelease(ctx context.Context, db database.Querier, id int64) bool {
+func mayPauseRelease(ctx context.Context, db database.Querier, id int64, stalled bool) bool {
 	var rel domain.Release
 	var src domain.Source
-	if database.Get(ctx, db, "releases", id, &rel) != nil || rel.State != "turned_down" || releaseIsPack(rel) || rel.Parsed["freeleech"] == true ||
+	// A stall leaves the Release chosen so the person can resume it later.
+	state := "turned_down"
+	if stalled {
+		state = "chosen"
+	}
+	if database.Get(ctx, db, "releases", id, &rel) != nil || rel.State != state || releaseIsPack(rel) || rel.Parsed["freeleech"] == true ||
 		database.Get(ctx, db, "sources", rel.SourceID, &src) != nil || src.Limits.SeedGoal != nil || src.Limits.FreeleechOnly {
 		return false
 	}

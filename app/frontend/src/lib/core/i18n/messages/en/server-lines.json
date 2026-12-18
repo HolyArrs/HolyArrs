@@ -2931,6 +2931,6 @@
 	"server.mediaservers.tautulli-keeps-plex-history-only": "Tautulli keeps Plex history only",
 	"server.mediaservers.the-tautulli-address-must-be-an": "the Tautulli address must be an http or https link, like http://192.168.1.10:8181",
 	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them",
-	"server.downloads.could-not-pause-the-old-magnet": "Could not pause the old magnet in {name}: {error}",
-	"server.downloads.paused-the-magnet-still-waiting-for": "Paused the magnet still waiting for metadata after sending its replacement to {name}"
+	"server.downloads.could-not-pause-the-old-torrent": "Could not pause the old torrent in {name}: {error}",
+	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}"
 }

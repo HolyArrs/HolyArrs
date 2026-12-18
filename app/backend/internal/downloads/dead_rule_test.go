@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"slices"
+	"strings"
 	"testing"
 	"time"
 
@@ -58,15 +59,23 @@ func TestDeadRuleStuckOnMetadata(t *testing.T) {
 	wantFailedPath(t, w, id, "metadata", false)
 }
 
-func TestPauseSupersededMagnet(t *testing.T) {
+func TestPauseSupersededTorrent(t *testing.T) {
 	const replacement = "e0d30bf8704c5b4072a4ace55734837786c2ae7e"
 	for _, tc := range []struct {
 		name   string
 		change map[string]any
 		setup  func(*testing.T, *world, int64)
 		pause  bool
+		pack   bool
+		stall  bool
 	}{
 		{name: "still empty", pause: true},
+		{name: "stalled", stall: true, pause: true},
+		{name: "stall progress", stall: true, change: map[string]any{"progress": 0.25}},
+		{name: "stall downloading", stall: true, change: map[string]any{"state": "downloading"}},
+		{name: "stall receiving", stall: true, change: map[string]any{"dlspeed": 100}},
+		{name: "stall uploading", stall: true, change: map[string]any{"upspeed": 100}},
+		{name: "stall private", stall: true, change: map[string]any{"properties": map[string]any{"total_size": 1000, "is_private": true}}},
 		{name: "size unknown", pause: true, change: map[string]any{
 			"size": -1, "completion_on": -1, "ratio_limit": -2, "seeding_time_limit": -2, "inactive_seeding_time_limit": -2,
 			"properties": map[string]any{"total_size": -1, "total_downloaded": 0, "total_uploaded": 0, "is_private": false, "completion_date": -1},
@@ -80,7 +89,13 @@ func TestPauseSupersededMagnet(t *testing.T) {
 		{name: "shared download", setup: func(t *testing.T, w *world, id int64) { w.followingSlot(t, "downloading", id) }},
 		{name: "metadata arrived", change: map[string]any{"state": "downloading", "size": 1000}},
 		{name: "received data", change: map[string]any{"properties": map[string]any{"is_private": false, "total_downloaded": 1000}}},
-		{name: "added again", change: map[string]any{"added_on": time.Now().Add(time.Hour).Unix()}},
+		{name: "added again", setup: func(t *testing.T, w *world, _ int64) { w.fake.set(hash, map[string]any{"added_on": w.now().Unix()}) }},
+		{name: "missing add time", change: map[string]any{"added_on": 0}},
+		{name: "missing replacement", setup: func(t *testing.T, w *world, _ int64) { w.fake.drop(replacement) }},
+		{name: "pack replacement", pack: true},
+		{name: "outside replacement", setup: func(t *testing.T, w *world, _ int64) { w.fake.set(replacement, map[string]any{"category": "other"}) }},
+		{name: "failed replacement", setup: func(t *testing.T, w *world, _ int64) { w.fake.set(replacement, map[string]any{"state": "error"}) }},
+		{name: "hybrid replacement", setup: func(t *testing.T, w *world, _ int64) { w.fake.set(replacement, map[string]any{"infohash_v1": hash}) }},
 		{name: "tag added", change: map[string]any{"tags": "holyarrs-keep"}},
 		{name: "private", change: map[string]any{"properties": map[string]any{"is_private": true}}},
 		{name: "client goal", change: map[string]any{"ratio_limit": 2}},
@@ -93,29 +108,55 @@ func TestPauseSupersededMagnet(t *testing.T) {
 			w, m := setup(t)
 			letChange(t, m)
 			w.setting(t, SettingRemoveFailed, "false")
-			w.exec(t, setRule(SettingDeadMetadata, "30"))
+			if !tc.stall {
+				w.exec(t, setRule(SettingDeadMetadata, "30"))
+			}
 			w.exec(t, "UPDATE releases SET link_ref = ?", "magnet:?xt=urn:btih:"+hash)
 			first, err := m.Grab(ctx, w.slotID, w.relID, domain.System)
 			if err != nil {
 				t.Fatal(err)
 			}
-			w.fake.set(hash, map[string]any{"state": "metaDL", "category": "holyarrs", "properties": map[string]any{"total_size": 0, "is_private": false}})
+			w.fake.set(hash, map[string]any{"category": "holyarrs", "added_on": w.now().Unix()})
+			if tc.stall {
+				w.fake.set(hash, map[string]any{"state": "stalledDL", "progress": 0.2, "size": 1000,
+					"properties": map[string]any{"total_size": 1000, "total_downloaded": 200, "is_private": false}})
+				w.fake.files[hash] = []map[string]any{{"name": "movie.mkv", "size": 1000, "progress": 0.2, "priority": 1}}
+			} else {
+				w.fake.set(hash, map[string]any{"state": "metaDL", "properties": map[string]any{"total_size": 0, "is_private": false}})
+				w.fake.files[hash] = []map[string]any{}
+			}
 			if _, err := m.SyncOnce(ctx); err != nil {
 				t.Fatal(err)
 			}
-			w.advance(31 * time.Minute)
-			m.deadRule(ctx)
-			wantFailedPath(t, w, first, "metadata", false)
+			if tc.stall {
+				w.advance(24 * time.Hour)
+				if _, err := m.SyncOnce(ctx); err != nil {
+					t.Fatal(err)
+				}
+				d := w.download(t, first)
+				if d.State != "failed" || d.StateReason == nil || !strings.HasPrefix(*d.StateReason, StallPrefix) ||
+					w.release(t).State != "chosen" || len(w.failedSlots) != 1 || len(d.FilesSeen) != 1 {
+					t.Fatalf("expected a retained stalled torrent, got %s %v, release %s, files %v", d.State, d.StateReason, w.release(t).State, d.FilesSeen)
+				}
+			} else {
+				w.advance(31 * time.Minute)
+				m.deadRule(ctx)
+				wantFailedPath(t, w, first, "metadata", false)
+			}
 			if slices.Contains(w.fake.steps, "stop "+hash) {
 				t.Fatal("stopped before finding a replacement")
 			}
 			w.fake.set(hash, tc.change)
+			w.fake.set(replacement, map[string]any{"state": "downloading", "category": "holyarrs", "size": 1000, "progress": 0.1})
 			if tc.setup != nil {
 				tc.setup(t, w, first)
 			}
 			rel := w.release(t)
 			rel.ID, rel.Name, rel.State = 0, "Dune.Part.Two.2024.1080p.WEB.H265", "chosen"
 			rel.InfoHash, rel.LinkRef = ptr(replacement), "magnet:?xt=urn:btih:"+replacement
+			if tc.pack {
+				rel.Parsed["kind"] = map[string]any{"value": "season_pack"}
+			}
 			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
 				_, err := database.Insert(tx, "releases", &rel, domain.System)
 				return err

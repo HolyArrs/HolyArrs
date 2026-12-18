@@ -456,7 +456,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	}
 	m.eventAt(ctx, dl, "download_sent", fmt.Sprintf("Sent %s to %s", rel.Name, d.Name), sentAt)
 	m.pushSeedGoal(ctx, d, *dl)
-	m.pauseSupersededMagnet(ctx, d, current.ActiveDownloadID, *dl)
+	m.pauseSupersededTorrent(ctx, d, current.ActiveDownloadID, *dl)
 	for _, id := range moved {
 		m.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotDownloading})
 	}
