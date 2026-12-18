@@ -766,8 +766,7 @@
 	li.person {
 		display: grid;
 		grid-template-columns: 40px minmax(0, 1fr);
-		column-gap: var(--s-3);
-		row-gap: var(--s-3);
+		gap: var(--s-3);
 		align-items: start;
 	}
 	li.person > :not(:first-child) {
@@ -778,11 +777,7 @@
 		justify-content: flex-start;
 		margin: 0;
 	}
-	@media (max-width: 600px) {
-		li.person > .acts {
-			grid-column: 1 / -1;
-		}
-	}
+	@media (max-width: 600px) { li.person > .acts { grid-column: 1 / -1; } }
 	.limit-row {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));
