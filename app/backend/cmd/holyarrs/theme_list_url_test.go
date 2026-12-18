@@ -51,3 +51,13 @@ func TestThemePackEnding(t *testing.T) {
 		t.Fatalf("set address: %q", p.PackExt)
 	}
 }
+
+// The default theme address without its trailing slash or with an
+// upper-case host still serves .holytheme packs.
+func TestThemePackEndingNormalised(t *testing.T) {
+	for _, u := range []string{"https://api.holyarrs.com/addons/themes", "https://API.holyarrs.com/addons/themes/"} {
+		if p := newThemePacks(config{ThemeListURL: u, ConfigDir: t.TempDir()}, nil, new(accounts.Auth)); p.PackExt != ".holytheme" {
+			t.Errorf("%s: %q", u, p.PackExt)
+		}
+	}
+}

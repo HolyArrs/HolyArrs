@@ -79,7 +79,7 @@ func newThemePacks(c config, pe *plugins.Engine, au *accounts.Auth) *plugins.The
 		}
 	}
 	packs := &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Keys: keys, Engine: pe}
-	if c.ThemeListURL == defaultThemeListURL {
+	if sameListURL(c.ThemeListURL, defaultThemeListURL) {
 		packs.PackExt = ".holytheme"
 	}
 	au.SetThemePacks(packs.Themes)
