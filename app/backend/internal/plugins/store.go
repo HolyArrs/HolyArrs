@@ -51,6 +51,9 @@ type State struct {
 	// DevMode is the owner's choice to run unsigned plugins from the
 	// developer folder (dev.go); off by default.
 	DevMode bool `json:"dev_mode,omitempty"`
+	// AutoUpdates is the owner's "Add-on updates" choice; nil uses
+	// HOLYARRS_ADDON_UPDATES (autoupdates.go).
+	AutoUpdates *bool `json:"auto_updates,omitempty"`
 	// TestVersions lists the plugins whose owner asked for test versions.
 	TestVersions map[string]bool `json:"test_versions,omitempty"`
 	// BlockCheckedAt is when the blocklist last verified.

@@ -588,7 +588,9 @@ func (l *Languages) Keep(ctx context.Context, want func() []string) {
 	wait := time.Minute
 	for {
 		next := 24 * time.Hour
-		if err := l.keepCycle(ctx, want()); err != nil {
+		if !l.Engine.AutoUpdatesOn() {
+			next = time.Hour // "Add-on updates" is off: look again later
+		} else if err := l.keepCycle(ctx, want()); err != nil {
 			next = wait
 			wait = min(wait*2, 6*time.Hour)
 		} else {

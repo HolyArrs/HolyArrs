@@ -3,6 +3,8 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- An **Add-on updates** switch on Add-ons (or `HOLYARRS_ADDON_UPDATES=off`) stops plugin, language and indexer list checks. Metadata has its own setting.
 
 ## [1.4.5] - 2026-12-17
 ### Changed

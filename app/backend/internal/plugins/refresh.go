@@ -31,6 +31,9 @@ func (e *Engine) Refresh(ctx context.Context) (changed bool, err error) {
 	if err := e.CheckBlocklist(ctx); err != nil {
 		return false, err
 	}
+	// Plugins waiting on a check start, as after the 6-hour one; with
+	// "Add-on updates" off this press is the only check.
+	e.startAfterCheck()
 	after, err := e.store.Load()
 	if err != nil {
 		return false, err

@@ -139,6 +139,8 @@ export interface PluginOverview {
 	no_net_lock_asked?: boolean;
 	/** The owner runs unsigned plugins from dev_dir. */
 	dev_mode?: boolean;
+	/** "Add-on updates": false means lists are fetched only on Refresh or install. */
+	auto_updates?: boolean;
 	dev_dir?: string;
 	/** The language packs' download numbers; that card is not a listed plugin. */
 	language_packs?: Plugin['stats'];

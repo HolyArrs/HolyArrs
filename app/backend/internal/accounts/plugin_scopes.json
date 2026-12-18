@@ -817,6 +817,7 @@
   "POST /api/v1/plugins/{id}/dev-install",
   "POST /api/v1/plugins/{id}/test-event",
   "PUT /api/v1/plugins/dev-mode",
+  "PUT /api/v1/plugins/auto-updates",
   "PUT /api/v1/plugins/{id}/test-versions",
   "PUT /api/v1/plugins/{id}/owner-hosts",
   "PUT /api/v1/plugins/{id}/settings",

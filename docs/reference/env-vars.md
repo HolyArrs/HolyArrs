@@ -22,6 +22,7 @@ Every variable the HolyArrs container reads. Most installs set only `PUID`, `PGI
 | `HOLYARRS_TRUSTED_PROXIES` | Your reverse proxy's address or network, comma separated. Needed for real client addresses. | none | `172.18.0.0/16` |
 | `HOLYARRS_IP_CHECK` | `off` starts with the **Public address** check on the **Status** page off. Changing it there later wins. | on | `off` |
 | `HOLYARRS_PLUGIN_GPU` | `true` lets a plugin you approved use the graphics card. This widens that plugin's sandbox; without the network lock it can also accept network connections. Ignored when HolyArrs runs as root. With NVIDIA, also set up its container toolkit. | off | `true` |
+| `HOLYARRS_ADDON_UPDATES` | `off` starts with **Add-on updates** off: no plugin list, blocklist, language pack or site card checks on their own. **Refresh** on **Add-ons** and installs still fetch. Changing the switch later wins. | on | `off` |
 | `HOLYARRS_UPDATE_CHECK` | `off` starts with **Tell me about new versions** off: no update request at all. For installs updated by Watchtower or similar. Changing the switch later wins. | on | `off` |
 | `HOLYARRS_UPDATES` | Fixes **Install updates** to `off`, `ask` or `auto`, so it cannot be changed in the app. `off` also runs the version in the image. | not set | `ask` |
 | `HOLYARRS_PLUGIN_LIST_URL` | Where the signed plugin and language list comes from. | `https://plugins.holyarrs.com` | |

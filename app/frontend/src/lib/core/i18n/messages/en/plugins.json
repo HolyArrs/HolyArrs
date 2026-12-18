@@ -481,5 +481,10 @@
 	"plugins.cat.remoteAccess": "Remote access",
 	"plugins.cat.sources": "Sources",
 	"plugins.cat.tools": "Tools",
-	"plugins.download": "{n} download"
+	"plugins.download": "{n} download",
+	"plugins.autoUpdates": "Add-on updates",
+	"plugins.autoUpdatesHint": "Checks for plugin, language and indexer updates by itself. When off, press Refresh to check.",
+	"plugins.autoUpdatesOn": "Add-on updates are on",
+	"plugins.autoUpdatesOff": "Add-on updates are off. Press Refresh to check.",
+	"plugins.autoUpdatesFailed": "Couldn't change add-on updates"
 }

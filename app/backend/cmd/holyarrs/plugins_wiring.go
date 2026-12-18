@@ -92,7 +92,7 @@ func keepLanguages(ctx context.Context, l *plugins.Languages, accountLangs func(
 	if l == nil {
 		return
 	}
-	if !l.NewVersion() {
+	if !l.NewVersion() || !l.Engine.AutoUpdatesOn() {
 		go l.Keep(ctx, accountLangs)
 		return
 	}

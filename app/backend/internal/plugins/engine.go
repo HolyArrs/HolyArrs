@@ -244,6 +244,9 @@ type Overview struct {
 	// DevMode is on when the owner runs unsigned plugins from DevDir.
 	DevMode bool   `json:"dev_mode"`
 	DevDir  string `json:"dev_dir,omitempty"`
+	// AutoUpdates is "Add-on updates": off, lists and packs are fetched only
+	// when someone opens Add-ons or installs.
+	AutoUpdates bool `json:"auto_updates"`
 	// LanguagePacks are the language packs' download numbers, when known;
 	// that card is not a listed plugin.
 	LanguagePacks *Stat    `json:"language_packs,omitempty"`
@@ -272,6 +275,10 @@ func (e *Engine) List(ctx context.Context) (*Overview, error) {
 		ov.DevDir = e.DevDir()
 	}
 	e.showNetLock(ov, st)
+	ov.AutoUpdates = AutoUpdatesEnv()
+	if st.AutoUpdates != nil {
+		ov.AutoUpdates = *st.AutoUpdates
+	}
 	if !st.BlockCheckedAt.IsZero() {
 		at := st.BlockCheckedAt
 		ov.BlocklistCheckedAt = &at

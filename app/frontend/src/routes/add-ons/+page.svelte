@@ -104,7 +104,8 @@
 		{ kind: 'heading', label: t('plugins.show') },
 		{ label: t('plugins.showAll'), checked: showOnly === 'all', onselect: () => (showOnly = 'all') },
 		{ label: t('plugins.showInstalled'), checked: showOnly === 'installed', onselect: () => (showOnly = 'installed') },
-		{ label: updates.length ? t('plugins.showUpdatesN', { n: updates.length }) : t('plugins.showUpdates'), checked: showOnly === 'updates', onselect: () => (showOnly = 'updates') }
+		{ label: updates.length ? t('plugins.showUpdatesN', { n: updates.length }) : t('plugins.showUpdates'), checked: showOnly === 'updates', onselect: () => (showOnly = 'updates') },
+		...(owner && ov ? [{ kind: 'separator' as const }, { label: t('plugins.autoUpdates'), hint: t('plugins.autoUpdatesHint'), switch: true, checked: ov.auto_updates !== false, onselect: () => setAutoUpdates(ov?.auto_updates === false), testid: 'plugins-auto-updates' }] : [])
 	]);
 	let addOpen = $state(false);
 	const all = $derived(ov?.plugins ?? []);
@@ -154,6 +155,21 @@
 	const asking = $derived(noLockCard && (askLock || !ov?.no_file_lock_asked));
 
 	let linked = false;
+	// "Add-on updates": off, lists and language packs are fetched only when
+	// someone presses Refresh or installs.
+	async function setAutoUpdates(on: boolean) {
+		if (!ov) return;
+		const was = ov.auto_updates;
+		ov.auto_updates = on;
+		try {
+			await api.put('/plugins/auto-updates', { on });
+			toasts.push(t(on ? 'plugins.autoUpdatesOn' : 'plugins.autoUpdatesOff'), 'ok');
+		} catch (e) {
+			ov.auto_updates = was;
+			toasts.push(t('plugins.autoUpdatesFailed'), 'fail', { body: message(e) });
+		}
+	}
+
 	async function load() {
 		try {
 			[ov] = await Promise.all([api.get<PluginOverview>('/plugins'), refreshPluginPages()]);

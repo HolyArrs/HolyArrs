@@ -700,7 +700,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	pe := startPlugins(ctx, c, key, version, phooks, sender)
 	pluginEvents.Store(pe)
 	defer pe.StopAll()
-	go cardUpdates(c).Run(ctx)
+	go cardUpdates(c, pe).Run(ctx)
 	au.SetPluginThemes(pe.Themes)
 	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })

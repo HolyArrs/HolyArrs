@@ -36,6 +36,23 @@ If your proxy hands out another range, set `HOLYARRS_FAKEIP_RANGES` to it instea
 
 What the install sends is listed in [Metadata](../library/metadata.md#for-experts). To leave your install out of the install count, turn off **Count this install** in **Settings > General**.
 
+## What turns each off
+
+Metadata and add-on updates are separate. Turning one off leaves the other as it is.
+
+| Path | Feature | What turns it off |
+|---|---|---|
+| `api.holyarrs.com/v1/...` | Title, show and music details, charts, ratings, the **Public address** check | **Where details come from** set to **Your own keys** or **Off** in **Settings > Posters & Info**, or `HOLYARRS_METADATA_MODE` |
+| Plugin list, blocklist (`plugins.holyarrs.com`, later `api.holyarrs.com/addons/...`) | Checks for new and blocked plugins every 6 hours | **Add-on updates** off, in the filter menu on **Add-ons**, or `HOLYARRS_ADDON_UPDATES=off` |
+| `languages.json` and language packs | Keeps language packs current once a day | **Add-on updates** off, or `HOLYARRS_ADDON_UPDATES=off` |
+| Site card list (`indexers.holyarrs.com`, later `api.holyarrs.com/addons/indexers/indexers.json`) | New and fixed built-in indexer sites once a day | **Add-on updates** off, or `HOLYARRS_ADDON_UPDATES=off` |
+| Theme list and files | Only when someone opens **Add-ons > Themes** or installs a theme | Not opening Themes |
+| Plugin files, theme files, language packs you pick | Only when you install or update one | Not installing |
+| Plugin download numbers and indexer site checks | Only while **Add-ons** is open | Not opening Add-ons |
+| `updates.holyarrs.com` | HolyArrs update check | **Tell me about new versions** on **Status**, or `HOLYARRS_UPDATE_CHECK=off` |
+
+With **Add-on updates** off, nothing is fetched for add-ons until someone presses **Refresh** on **Add-ons** or installs something. A first start of a new version then shows English until the packs are fetched. Plugins that wait for a list check start after a **Refresh**.
+
 ## Other addresses
 
 | Address | What for | When | Turn off or change |

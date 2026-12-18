@@ -12,17 +12,14 @@ import (
 	"time"
 )
 
-// Run checks the blocklist every BlockEvery until ctx ends.
+// Run checks the blocklist every BlockEvery until ctx ends. With "Add-on
+// updates" off it fetches nothing; opening Add-ons still checks.
 func (e *Engine) Run(ctx context.Context) {
 	every := e.BlockEvery
 	if every <= 0 {
 		every = DefaultBlockEvery
 	}
-	if err := e.CheckBlocklist(ctx); err != nil {
-		log.Printf("plugins: blocklist check: %v", err)
-	} else {
-		e.startAfterCheck()
-	}
+	e.autoCheck(ctx)
 	t := time.NewTicker(every)
 	defer t.Stop()
 	for {
@@ -30,12 +27,20 @@ func (e *Engine) Run(ctx context.Context) {
 		case <-ctx.Done():
 			return
 		case <-t.C:
-			if err := e.CheckBlocklist(ctx); err != nil {
-				log.Printf("plugins: blocklist check: %v", err)
-			} else {
-				e.startAfterCheck()
-			}
+			e.autoCheck(ctx)
 		}
+	}
+}
+
+// autoCheck is one of Run's checks, skipped while "Add-on updates" is off.
+func (e *Engine) autoCheck(ctx context.Context) {
+	if !e.AutoUpdatesOn() {
+		return
+	}
+	if err := e.CheckBlocklist(ctx); err != nil {
+		log.Printf("plugins: blocklist check: %v", err)
+	} else {
+		e.startAfterCheck()
 	}
 }
 
