@@ -861,17 +861,28 @@
 		.add-form :global(.ti .input), .nt .nv :global(.input) { min-height: 44px; height: 44px; }
 	}
 
-	/* The settings for every folder: framed cards with one rhythm, a shorter label column, and Save lined up under the fields it saves. */
-	.lf-extras { --l-w: 220px; display: flex; flex-direction: column; gap: 16px; margin-top: 4px; padding-top: 28px; border-top: 1px solid var(--line); }
+	/* The settings for every folder: framed cards with one rhythm. */
+	.lf-extras { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; padding-top: 28px; border-top: 1px solid var(--line); }
 	.lf-extras :global(.sc-form) { margin: 0; }
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings) {
 		padding: 18px 22px 20px; border: var(--sheet-edge, 1px solid var(--line)); border-radius: var(--sheet-r, calc(20px * var(--radius-scale, 1))); background: var(--sheet-bg, var(--surface-1));
 	}
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings > header) { margin-bottom: 4px; }
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .row) { margin-top: 12px !important; }
-	@container settings (min-width: 600px) {
-		:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings :is(.row, .body > .hint:last-child)) { padding-inline-start: calc(var(--l-w) + var(--c-gap, 20px)) !important; }
-	}
+	/* Inside these cards everything lines up on the start edge: a field's label sits above its box, and the box keeps a readable width. */
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *)) { display: grid !important; grid-template-columns: minmax(0, 560px) !important; row-gap: 6px; justify-content: start; padding: 10px 0 !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > *) { grid-column: 1 !important; grid-row: auto !important; justify-self: stretch !important; text-align: start !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > :first-child) { justify-self: start !important; font-weight: 500 !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > :is(input, select, textarea)) { width: 100% !important; max-width: 100% !important; }
+	/* Switches read like Hands-off mode, without its frame: the name in bold with its help under it, the switch at the end of the line. */
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *)) { display: flex !important; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0 !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) + .checkline:not(.box)) { border-top: 1px solid var(--line) !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span) { display: flex !important; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span > br) { display: none; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span > :is(b, strong)) { justify-self: auto !important; text-align: start !important; font: 600 14px/1.3 var(--font-ui) !important; color: var(--text); }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span > .hint) { max-width: none !important; margin: 0 !important; font-size: 12px !important; line-height: 1.4 !important; color: var(--text-muted); text-align: start !important; }
+	/* Save goes on the start edge too, under the fields it saves. */
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings :is(.row, .body > .hint:last-child)) { padding-inline-start: 0 !important; }
 	@container settings (max-width: 600px) {
 		:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings) { padding: 14px 14px 16px; }
 	}
