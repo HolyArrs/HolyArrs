@@ -27,6 +27,8 @@ export interface NavSection {
 	label: string | null;
 	/** A Settings section's icon: shown on its accordion row. */
 	icon?: IconName;
+	/** A Settings section's own page: its heading links there. */
+	href?: string;
 	items: NavItem[];
 }
 
