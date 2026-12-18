@@ -62,6 +62,10 @@ func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.L
 	return &plugins.Languages{Dir: filepath.Join(c.ConfigDir, "languages"), Engine: pe, Upgraded: upgraded}
 }
 
+// defaultThemePackURL serves the .holytheme packs; the theme list address
+// with .theme files stays the fallback.
+const defaultThemePackURL = "https://api.holyarrs.com/addons/themes/"
+
 // defaultThemeListURL is the folder the signed theme list is fetched from:
 // themes.json, stats.json and themes/<id>-<version>.theme sit under it.
 const defaultThemeListURL = "https://themes.holyarrs.com/"
@@ -77,6 +81,9 @@ func newThemePacks(c config, pe *plugins.Engine, au *accounts.Auth) *plugins.The
 		}
 	}
 	packs := &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Keys: keys, Engine: pe}
+	if c.ThemeListURL == defaultThemeListURL {
+		packs.PackURL = defaultThemePackURL
+	}
 	au.SetThemePacks(packs.Themes)
 	return packs
 }
