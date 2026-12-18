@@ -70,9 +70,8 @@ type ThemePacks struct {
 	Dir string
 	// ListURL is the https base themes.json and the packs are served from.
 	ListURL string
-	// PackURL is the https base tried first for .holytheme packs; the
-	// list address with .theme is the fallback. Empty uses ListURL.
-	PackURL string
+	// PackExt is the pack file ending below ListURL; empty means ".theme".
+	PackExt string
 	// Keys are the pinned theme list keys, apart from the plugin keys.
 	Keys []ed25519.PublicKey
 	// Engine gives the HTTP client and the app version.
@@ -242,45 +241,27 @@ func (t *ThemePacks) fetchListed(ctx context.Context, id string, have func(Entry
 	if have(en) {
 		return en, nil, nil
 	}
-	type src struct{ base, rel string }
-	srcs := []src{{t.ListURL, en.FileURL}}
-	if en.FileURL == "" {
-		// .holytheme below PackURL is the current address; .theme below
-		// the list address the older one.
-		name := "themes/" + id + "-" + en.Version
-		first := t.PackURL
-		if first == "" {
-			first = t.ListURL
+	rel := en.FileURL
+	if rel == "" {
+		ext := t.PackExt
+		if ext == "" {
+			ext = ".theme"
 		}
-		srcs = []src{{first, name + ".holytheme"}, {t.ListURL, name + ".theme"}}
+		rel = "themes/" + id + "-" + en.Version + ext
 	}
-	for i, s := range srcs {
-		var packed []byte
-		if packed, err = t.fetchPack(ctx, s.base, s.rel, en.SHA256); err == nil {
-			return en, packed, nil
-		}
-		if i+1 < len(srcs) {
-			log.Printf("themes: %s%s: %v; trying %s%s", s.base, s.rel, err, srcs[i+1].base, srcs[i+1].rel)
-		}
-	}
-	return en, nil, err
-}
-
-// fetchPack downloads one theme pack and checks it against the list's hash.
-func (t *ThemePacks) fetchPack(ctx context.Context, base, rel, sha string) ([]byte, error) {
-	body, err := (&Engine{ListURL: base, HTTP: t.Engine.HTTP}).fetchBody(ctx, rel, maxThemePack)
+	body, err := t.fetcher().fetchBody(ctx, rel, maxThemePack)
 	if err != nil {
-		return nil, err
+		return en, nil, err
 	}
 	packed, err := readCapped(body, maxThemePack)
 	body.Close()
 	if err != nil {
-		return nil, err
+		return en, nil, err
 	}
-	if got := sha256Hex(packed); got != sha {
-		return nil, fmt.Errorf("%w: theme pack %s, list %s", ErrHashMismatch, got, sha)
+	if got := sha256Hex(packed); got != en.SHA256 {
+		return en, nil, fmt.Errorf("%w: theme pack %s, list %s", ErrHashMismatch, got, en.SHA256)
 	}
-	return packed, nil
+	return en, packed, nil
 }
 
 // Remove deletes an installed pack.

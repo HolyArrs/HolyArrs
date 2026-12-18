@@ -4,7 +4,7 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 ### Changed
-- The indexer list and theme files download from api.holyarrs.com/addons (indexers.json, .holytheme), with indexers.holyarrs.com and themes.holyarrs.com as the fallback.
+- Add-ons (plugins, themes, languages and indexers) now all download from one address, api.holyarrs.com/addons.
 
 ## [1.4.5] - 2026-12-17
 ### Changed

@@ -18,8 +18,9 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
-// defaultPluginListURL serves the signed plugin list, blocklist and files.
-const defaultPluginListURL = "https://plugins.holyarrs.com/"
+// defaultPluginListURL serves the signed plugin list, blocklist, files,
+// pictures and download numbers.
+const defaultPluginListURL = "https://api.holyarrs.com/addons/plugins/"
 
 // startPlugins builds the Engine and, outside safe mode, starts the
 // enabled plugins and the blocklist check; they stop when ctx ends.
@@ -62,13 +63,10 @@ func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.L
 	return &plugins.Languages{Dir: filepath.Join(c.ConfigDir, "languages"), Engine: pe, Upgraded: upgraded}
 }
 
-// defaultThemePackURL serves the .holytheme packs; the theme list address
-// with .theme files stays the fallback.
-const defaultThemePackURL = "https://api.holyarrs.com/addons/themes/"
-
 // defaultThemeListURL is the folder the signed theme list is fetched from:
-// themes.json, stats.json and themes/<id>-<version>.theme sit under it.
-const defaultThemeListURL = "https://themes.holyarrs.com/"
+// themes.json, stats.json and themes/<id>-<version>.holytheme sit under it.
+// A set address serves .theme files, as before.
+const defaultThemeListURL = "https://api.holyarrs.com/addons/themes/"
 
 // newThemePacks keeps the theme packs in <config>/themes, checked with the
 // theme list's own pinned keys (lab builds add the lab key). Nothing is
@@ -82,7 +80,7 @@ func newThemePacks(c config, pe *plugins.Engine, au *accounts.Auth) *plugins.The
 	}
 	packs := &plugins.ThemePacks{Dir: filepath.Join(c.ConfigDir, "themes"), ListURL: c.ThemeListURL, Keys: keys, Engine: pe}
 	if c.ThemeListURL == defaultThemeListURL {
-		packs.PackURL = defaultThemePackURL
+		packs.PackExt = ".holytheme"
 	}
 	au.SetThemePacks(packs.Themes)
 	return packs

@@ -28,9 +28,6 @@ import (
 const (
 	// DefaultListURL serves the signed card list.
 	DefaultListURL = "https://api.holyarrs.com/addons/indexers/indexers.json"
-	// FallbackListURL is the list's older address, tried when the default
-	// one can't be used.
-	FallbackListURL = "https://indexers.holyarrs.com/cards.signed.json"
 	// CheckEvery is how often the list is fetched again.
 	CheckEvery  = 24 * time.Hour
 	maxListSize = 4 << 20
@@ -63,13 +60,10 @@ func Current() map[string]*Card {
 
 // Updater fetches the signed card list and swaps it in when it checks out.
 type Updater struct {
-	URL string
-	// Fallback is tried when URL can't be reached, answers an error or
-	// serves a list that fails its checks. Empty means none.
-	Fallback string
-	Dir      string // where the last good list is kept
-	HTTP     *http.Client
-	Keys     []ed25519.PublicKey // nil means the pinned keys
+	URL  string
+	Dir  string // where the last good list is kept
+	HTTP *http.Client
+	Keys []ed25519.PublicKey // nil means the pinned keys
 }
 
 // Run loads the saved list, then checks the site now and every CheckEvery
@@ -101,8 +95,11 @@ func (u *Updater) Run(ctx context.Context) {
 // Check fetches the list once, and uses and saves it when it is good and
 // newer than the cards in use.
 func (u *Updater) Check(ctx context.Context) error {
-	raw, err := u.fetchGood(ctx)
-	if errors.Is(err, errNotNewer) {
+	raw, err := u.fetch(ctx)
+	if err != nil {
+		return err
+	}
+	if err := u.apply(raw); errors.Is(err, errNotNewer) {
 		return nil
 	} else if err != nil {
 		return err
@@ -212,36 +209,11 @@ func (u *Updater) keys() []ed25519.PublicKey {
 	return out
 }
 
-// fetchGood fetches and applies the list from URL, and from Fallback when
-// URL fails. A good list that is not newer stops there.
-func (u *Updater) fetchGood(ctx context.Context) ([]byte, error) {
-	addrs := []string{u.URL}
-	if u.Fallback != "" && u.Fallback != u.URL {
-		addrs = append(addrs, u.Fallback)
-	}
-	var first error
-	for i, a := range addrs {
-		raw, err := u.fetch(ctx, a)
-		if err == nil {
-			if err = u.apply(raw); err == nil || errors.Is(err, errNotNewer) {
-				return raw, err
-			}
-		}
-		if first == nil {
-			first = err
-		}
-		if i+1 < len(addrs) {
-			log.Printf("site cards: %s: %v; trying %s", a, err, addrs[i+1])
-		}
-	}
-	return nil, first
-}
-
 // fetch GETs the list over https, refusing redirects that leave its host.
-func (u *Updater) fetch(ctx context.Context, listURL string) ([]byte, error) {
-	addr, err := url.Parse(listURL)
+func (u *Updater) fetch(ctx context.Context) ([]byte, error) {
+	addr, err := url.Parse(u.URL)
 	if err != nil || addr.Scheme != "https" || addr.Host == "" {
-		return nil, fmt.Errorf("list address %q is not https", listURL)
+		return nil, fmt.Errorf("list address %q is not https", u.URL)
 	}
 	c := http.Client{Timeout: time.Minute}
 	if u.HTTP != nil {
@@ -253,7 +225,7 @@ func (u *Updater) fetch(ctx context.Context, listURL string) ([]byte, error) {
 		}
 		return nil
 	}
-	req, err := http.NewRequestWithContext(ctx, http.MethodGet, listURL, nil)
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, u.URL, nil)
 	if err != nil {
 		return nil, err
 	}
