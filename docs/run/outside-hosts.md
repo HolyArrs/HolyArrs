@@ -38,14 +38,14 @@ What the install sends is listed in [Metadata](../library/metadata.md#for-expert
 
 ## What turns each off
 
-Set `HOLYARRS_OFFLINE=on` for zero calls to HolyArrs. It covers every row below and never touches your own services (indexers, download clients, media servers, Tailscale). The other switches work on their own too; metadata and add-on updates are separate.
+Set `HOLYARRS_OFFLINE=on` for zero calls to HolyArrs. It covers every row below and never touches your own services (indexers, download clients, media servers, Tailscale), even when one of the list addresses below points at your own server. While it is on, installed plugins stay installed but do not start (they show **not started: offline mode is on**) and the blocklist can't refresh; turn it off and restart HolyArrs to start them again. The other switches work on their own too; metadata and add-on updates are separate.
 
 | Address | Feature | What turns it off |
 |---|---|---|
 | `api.holyarrs.com/v1/...`, `/metadata` | Title, show and music details, charts, ratings, the install count | **Where details come from** set to **Your own keys** or **Off** in **Settings > Posters & Info**, `HOLYARRS_METADATA_MODE`, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com/cdn-cgi/trace`, `/v1/ip` | The **Public address** check | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com` pictures | Picture fallback when `image.tmdb.org` fails | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
-| `api.holyarrs.com/addons/...`, `plugins.holyarrs.com` | Plugin list and blocklist, every 6 hours | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/addons/...`, `plugins.holyarrs.com` | Plugin list and blocklist, every 6 hours | Plugin list: `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on`. Blocklist: only `HOLYARRS_OFFLINE=on` |
 | `languages.json` and language packs | Keeps language packs current once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
 | `indexers.holyarrs.com`, `api.holyarrs.com/addons/indexers/...` | Built-in indexer site list once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
 | `themes.holyarrs.com`, theme files | Only when someone opens **Add-ons > Themes** or installs a theme | Not opening Themes, or `HOLYARRS_OFFLINE=on` |
@@ -53,7 +53,7 @@ Set `HOLYARRS_OFFLINE=on` for zero calls to HolyArrs. It covers every row below 
 | Plugin download numbers and indexer site checks | Only while **Add-ons** is open | Not opening Add-ons, or `HOLYARRS_OFFLINE=on` |
 | `updates.holyarrs.com` | HolyArrs update check | **Tell me about new versions** on **Status**, `HOLYARRS_UPDATE_CHECK=off`, or `HOLYARRS_OFFLINE=on` |
 
-With `HOLYARRS_ADDON_UPDATES=off`, nothing is fetched for add-ons until someone presses **Refresh** on **Add-ons** or installs something. A first start of a new version then shows English until the packs are fetched. With `HOLYARRS_OFFLINE=on`, **Refresh**, installs and **Check now** are turned off and say so. **Status** shows each of Metadata, Add-on updates and App update checks as on or off.
+With `HOLYARRS_ADDON_UPDATES=off`, the blocklist is still checked every 6 hours, so a plugin pulled for safety is still stopped. Nothing else is fetched for add-ons until someone presses **Refresh** on **Add-ons** or installs something. A first start of a new version then shows English until the packs are fetched. With `HOLYARRS_OFFLINE=on`, **Refresh**, installs and **Check now** are turned off and say so. **Status** shows each of Metadata, Add-on updates and App update checks as on or off.
 
 ## Other addresses
 

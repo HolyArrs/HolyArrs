@@ -8,10 +8,11 @@ import (
 )
 
 // AutoUpdatesOn says whether add-on updates are fetched on their own: the
-// plugin list and blocklist every few hours, language packs once a day and
-// the site-card list once a day. HOLYARRS_ADDON_UPDATES=off (or false, 0,
-// no) or HOLYARRS_OFFLINE=on turns it off; Refresh by click still fetches
-// unless offline mode is on. The metadata setting has no say here.
+// plugin list every few hours, language packs once a day and the site-card
+// list once a day. HOLYARRS_ADDON_UPDATES=off (or false, 0, no) or
+// HOLYARRS_OFFLINE=on turns it off; Refresh by click still fetches unless
+// offline mode is on. The blocklist is checked regardless, except offline.
+// The metadata setting has no say here.
 func (e *Engine) AutoUpdatesOn() bool {
 	return AutoUpdatesEnv() && !outbound.Offline()
 }

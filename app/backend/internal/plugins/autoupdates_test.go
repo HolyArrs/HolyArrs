@@ -7,6 +7,8 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
+	"strings"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
@@ -36,16 +38,52 @@ func runFor(f func(ctx context.Context)) {
 	f(ctx)
 }
 
-func TestAutoUpdatesOffFetchesNoPluginLists(t *testing.T) {
+// pathsAsked is a list address that records the paths asked of it.
+func pathsAsked(t *testing.T) (*httptest.Server, func() []string) {
+	t.Helper()
+	var mu sync.Mutex
+	var paths []string
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		paths = append(paths, r.URL.Path)
+		mu.Unlock()
+		http.NotFound(w, r)
+	}))
+	t.Cleanup(srv.Close)
+	return srv, func() []string { mu.Lock(); defer mu.Unlock(); return append([]string(nil), paths...) }
+}
+
+// With add-on updates off the blocklist is still checked (it is a safety
+// list, not an update); the plugin list is not fetched.
+func TestAutoUpdatesOffStillChecksBlocklist(t *testing.T) {
 	t.Setenv("HOLYARRS_ADDON_UPDATES", "off")
-	srv, hits := counted(t)
+	srv, asked := pathsAsked(t)
 	e := autoEngine(t, srv)
 	runFor(e.Run)
-	if n := hits.Load(); n != 0 {
-		t.Fatalf("plugin list and blocklist asked %d times while off", n)
+	var block bool
+	for _, p := range asked() {
+		if strings.HasSuffix(p, "/blocklist.json") {
+			block = true
+		} else if strings.Contains(p, "plugins") {
+			t.Fatalf("plugin list asked while add-on updates are off: %v", asked())
+		}
+	}
+	if !block {
+		t.Fatalf("blocklist not checked while add-on updates are off: %v", asked())
 	}
 	if ov, err := e.List(context.Background()); err != nil || ov.AutoUpdates || ov.Offline {
 		t.Fatalf("overview auto_updates/offline = %+v, %v; want false/false", ov, err)
+	}
+}
+
+// Offline mode stops the blocklist check too: nothing is asked.
+func TestOfflineChecksNoLists(t *testing.T) {
+	t.Setenv(outbound.EnvOffline, "on")
+	srv, asked := pathsAsked(t)
+	e := autoEngine(t, srv)
+	runFor(e.Run)
+	if a := asked(); len(a) != 0 {
+		t.Fatalf("asked %v while offline", a)
 	}
 }
 

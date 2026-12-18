@@ -43,7 +43,7 @@ func recorder(t *testing.T) (*httptest.Server, func() []string) {
 func TestOfflineBlocksOnlyHolyArrs(t *testing.T) {
 	holy, holyHits := recorder(t)
 	own, ownHits := recorder(t)
-	AddHolyArrsURL(holy.URL) // a HolyArrs address set by the Docker settings
+	holyExtra.Store(holy.Listener.Addr().String(), true) // stands in for a marked HolyArrs address
 	t.Cleanup(func() { holyExtra.Delete(holy.Listener.Addr().String()) })
 	cl := &http.Client{Transport: &http.Transport{DialContext: PolicyDialer(func(net.IP) bool { return true }).DialContext}}
 
@@ -77,5 +77,33 @@ func TestOfflineBlocksOnlyHolyArrs(t *testing.T) {
 		t.Fatalf("HolyArrs address with offline mode off: %v", err)
 	} else {
 		res.Body.Close()
+	}
+}
+
+// A configured address is marked only when its host is a HolyArrs one: an
+// owner's own server set there is never blocked by offline mode.
+func TestAddHolyArrsURLOnlyHolyArrsHosts(t *testing.T) {
+	t.Cleanup(func() { holyExtra.Clear() })
+	for _, u := range []string{"http://192.168.1.5:8080/plugins/", "https://mirror.example.com/", "https://holyarrs.com.example.net/"} {
+		AddHolyArrsURL(u)
+	}
+	t.Setenv(EnvOffline, "on")
+	for _, a := range []string{"192.168.1.5:8080", "mirror.example.com:443", "holyarrs.com.example.net:443"} {
+		if HolyArrsAddr(a) || offlineRefused(a) != nil {
+			t.Errorf("%s is blocked; an owner's own host must not be", a)
+		}
+	}
+	AddHolyArrsURL("https://lab.holyarrs.com:8443/")
+	if !HolyArrsAddr("lab.holyarrs.com:8443") || !errors.Is(offlineRefused("lab.holyarrs.com:8443"), ErrOffline) {
+		t.Error("a HolyArrs host on its own port is not blocked")
+	}
+}
+
+// An address without a port still counts by its name.
+func TestHolyArrsAddrWithoutPort(t *testing.T) {
+	for a, want := range map[string]bool{"api.holyarrs.com": true, "holyarrs.com.": true, "example.com": false, "[::1]": false} {
+		if got := HolyArrsAddr(a); got != want {
+			t.Errorf("HolyArrsAddr(%q) = %v, want %v", a, got, want)
+		}
 	}
 }

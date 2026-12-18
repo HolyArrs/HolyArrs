@@ -33,11 +33,12 @@ var holyExtra sync.Map
 
 // AddHolyArrsURL marks a configured HolyArrs address (metadata server,
 // plugin, theme or site card list, update list) so offline mode blocks it
-// too, wherever it points. Only that host and port are marked.
+// too. Only a HolyArrs host is marked; one set to any other host (the
+// owner's own mirror) is ignored, so offline never blocks it.
 func AddHolyArrsURL(raw string) {
 	u, err := url.Parse(strings.TrimSpace(raw))
-	if err != nil || u.Host == "" {
-		return
+	if err != nil || u.Host == "" || !holyHost(u.Hostname()) {
+		return // the owner's own server is never blocked
 	}
 	holyExtra.Store(strings.ToLower(urlAddr(u)), true)
 }
@@ -60,15 +61,26 @@ func urlAddr(u *url.URL) string {
 func HolyArrsAddr(addr string) bool {
 	host, port, err := net.SplitHostPort(addr)
 	if err != nil {
-		host = addr
+		// No port: only the HolyArrs names count (marked ones carry a port).
+		return holyHost(strings.Trim(addr, "[]"))
 	}
-	host = strings.TrimSuffix(strings.ToLower(host), ".")
-	if host == "holyarrs.com" || strings.HasSuffix(host, ".holyarrs.com") || host == "holyarrs-api.coderluii.dev" {
+	if holyHost(host) {
 		return true
 	}
+	host = strings.TrimSuffix(strings.ToLower(host), ".")
 	_, ok := holyExtra.Load(net.JoinHostPort(host, port))
 	return ok
 }
+
+// holyHost says host is holyarrs.com, a name below it, or the old metadata name.
+func holyHost(host string) bool {
+	host = strings.TrimSuffix(strings.ToLower(host), ".")
+	return host == "holyarrs.com" || strings.HasSuffix(host, ".holyarrs.com") || host == "holyarrs-api.coderluii.dev"
+}
+
+// OfflineRefused is offlineRefused for dialers outside this package (the
+// plugin network proxy).
+func OfflineRefused(addr string) error { return offlineRefused(addr) }
 
 // offlineRefused answers ErrOffline when offline mode is on and addr is a
 // HolyArrs address. Every PolicyDialer and BuiltinDialer asks it first, so

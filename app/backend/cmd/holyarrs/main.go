@@ -383,7 +383,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return err
 	})
-	// HolyArrs addresses set by the Docker settings are blocked in offline mode too.
+	// HolyArrs addresses set by the Docker settings are blocked in offline mode too;
+	// one pointing at any other host (the owner's own) is left alone.
 	for _, u := range []string{metadata.ServiceURL(), c.PluginListURL, c.CardListURL, c.ThemeListURL, updates.DefaultURL} {
 		outbound.AddHolyArrsURL(u)
 	}
