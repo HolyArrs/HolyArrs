@@ -64,7 +64,7 @@ const defaultLanguageListURL = "https://api.holyarrs.com/addons/languages/"
 // the default one; a set address serves them as before) and checked with the same pinned keys.
 func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.Languages {
 	l := &plugins.Languages{Dir: filepath.Join(c.ConfigDir, "languages"), Engine: pe, Upgraded: upgraded}
-	if c.PluginListURL == defaultPluginListURL {
+	if sameListURL(c.PluginListURL, defaultPluginListURL) {
 		l.ListURL = defaultLanguageListURL
 	}
 	return l
