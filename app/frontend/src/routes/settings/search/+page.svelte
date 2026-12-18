@@ -8,7 +8,7 @@
 	import SaveBar from '#lib/ui/SaveBar.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import { feedMinutesOk } from '#lib/mediafiles/index.ts';
-	import type { SearchSettings } from '#lib/sources/index.ts';
+	import { FollowedGroups, type SearchSettings } from '#lib/sources/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
@@ -250,6 +250,9 @@
 		</SettingsCard>
 		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 	</form>
+	<SettingsCard id="followed-groups" title="Followed release groups" description="Follow a release group by name. Its new releases show up in History, under From groups you follow.">
+		<FollowedGroups part="manage" />
+	</SettingsCard>
 	<SaveBar {dirty} form="search-form" saving={busy} ondiscard={() => (settings = JSON.parse(saved))} />
 
 {/if}
