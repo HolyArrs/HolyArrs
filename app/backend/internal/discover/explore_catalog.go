@@ -3,6 +3,7 @@ package discover
 import (
 	"context"
 	"errors"
+	"math"
 	"net/http"
 	"net/url"
 	"slices"
@@ -43,6 +44,9 @@ type catalogFilter struct {
 	with, without  []string // genre names of the tab's first kind
 	from, to       string
 	min, max       float64
+	// minVotes is the fewest TMDB votes a title may have (0 for any); rated drops titles nobody has scored.
+	minVotes int
+	rated    bool
 	langs, noLangs []string
 	// origin is the country a title comes from, empty for any.
 	origin string
@@ -262,6 +266,10 @@ func catalogQuery(ctx context.Context, lister metadata.ExploreLister, f catalogF
 	default:
 		v.Set("sort_by", "popularity.desc")
 	}
+	votes = max(votes, f.minVotes)
+	if f.rated {
+		votes = max(votes, 1)
+	}
 	if votes > 0 {
 		v.Set("vote_count.gte", strconv.Itoa(votes))
 	}
@@ -307,13 +315,21 @@ func parseCatalog(q url.Values) (catalogFilter, int, error) {
 		into *float64
 	}{{"min", &f.min}, {"max", &f.max}} {
 		if t := q.Get(s.name); t != "" {
-			n, err := strconv.Atoi(t)
-			if err != nil || n < 0 || n > 10 {
-				return f, 0, errors.New("min and max must be a score from 0 to 10")
+			n, err := strconv.ParseFloat(t, 64)
+			if err != nil || n < 0 || n > 10 || n*2 != math.Trunc(n*2) {
+				return f, 0, errors.New("min and max must be a score from 0 to 10, in steps of 0.5")
 			}
-			*s.into = float64(n)
+			*s.into = n
 		}
 	}
+	if t := q.Get("votes"); t != "" {
+		n, err := strconv.Atoi(t)
+		if err != nil || n < 0 || n > 100000 {
+			return f, 0, errors.New("votes must be a number from 0 to 100000")
+		}
+		f.minVotes = n
+	}
+	f.rated = q.Get("rated") == "1"
 	list := func(name string) []string {
 		if q.Get(name) == "" {
 			return nil
