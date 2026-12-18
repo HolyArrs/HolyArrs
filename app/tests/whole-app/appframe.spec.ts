@@ -227,8 +227,16 @@ test('menu section headings fold their rows, and the choice is kept', async () =
 	await expect(library).toHaveAttribute('aria-expanded', 'true');
 	expect(await folded('Stats')).toBe(false);
 
+	// A Settings heading's name opens the section's own page and lights up; the chevron beside it folds.
 	await page.goto('/settings/downloaders');
-	const downloads = side.getByRole('button', { name: 'Downloads', exact: true });
+	const heading = side.getByTestId('settings-menu-section').getByRole('link', { name: 'Downloads', exact: true });
+	await heading.click();
+	await expect(page).toHaveURL(/\/settings\/downloads$/);
+	await expect(heading).toHaveAttribute('aria-current', 'page');
+	await expect(side.locator('.pill')).toHaveClass(/\bon\b/);
+	await page.goto('/settings/downloaders');
+	await expect(heading).not.toHaveAttribute('aria-current', 'page');
+	const downloads = side.getByRole('button', { name: 'Pages in Downloads', exact: true });
 	await expect(downloads).toHaveAttribute('aria-expanded', 'true');
 	await expect(side.locator('.pill')).toHaveClass(/\bon\b/);
 	// Folding the open page's section hides the selected fill with it.
