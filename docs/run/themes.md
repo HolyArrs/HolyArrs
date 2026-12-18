@@ -37,7 +37,7 @@ Select **Remove** on the theme. HolyArrs goes back to the look it had before. If
 
 | Problem | Fix |
 |---|---|
-| The list is empty or won't load | HolyArrs needs to reach `themes.holyarrs.com`. See [Outside addresses](/run/outside-hosts/). |
+| The list is empty or won't load | HolyArrs needs to reach `api.holyarrs.com/addons/themes/`. See [Outside addresses](/run/outside-hosts/). |
 | A theme looks different in dark and light | That's normal. Each theme has a look for both. Check **Settings** > **Look & Language** for which one you use. |
 | I changed my mind about a theme | Select **Apply** on another one, or **Remove** it. |
 
