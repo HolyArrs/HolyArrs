@@ -642,7 +642,7 @@ Translating your plugin is not required, but it is encouraged. Write it in Engli
 
 ## How publishing works
 
-Plugins are served from `https://plugins.holyarrs.com`, the Cloudflare R2 bucket `holyarrs-plugins`. The `HolyArrs/HolyArrs-Plugins` repo holds the workflows that fill it. The bucket holds:
+Plugins are served from `https://api.holyarrs.com/addons/plugins/`, backed by the Cloudflare R2 bucket `holyarrs-plugins`. The `HolyArrs/HolyArrs-Plugins` repo holds the workflows that fill it. The bucket holds:
 
 - `plugins.json`: the signed list of every installable version for linux/amd64.
 - `plugins-linux-arm64.json` and `plugins-linux-arm-v7.json`: the same list for the other CPU types.

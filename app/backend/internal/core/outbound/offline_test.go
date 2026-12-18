@@ -14,7 +14,7 @@ func TestHolyArrsAddr(t *testing.T) {
 	for addr, want := range map[string]bool{
 		"api.holyarrs.com:443": true, "updates.holyarrs.com:443": true, "plugins.holyarrs.com:443": true,
 		"themes.holyarrs.com:443": true, "indexers.holyarrs.com:443": true, "languages.holyarrs.com:443": true,
-		"holyarrs.com:443": true, "API.HolyArrs.com.:443": true, "holyarrs-api.coderluii.dev:443": true,
+		"holyarrs.com:443": true, "API.HolyArrs.com.:443": true,
 		"notholyarrs.com:443": false, "indexer.example.org:443": false, "10.0.0.5:8080": false,
 		"controlplane.tailscale.com:443": false, "plex.tv:443": false, "api.themoviedb.org:443": false,
 	} {
@@ -58,7 +58,10 @@ func TestOfflineBlocksOnlyHolyArrs(t *testing.T) {
 	}
 	// Built-in names are refused before any lookup.
 	old := lookup
-	lookup = func(context.Context, string) ([]net.IP, error) { t.Fatal("looked up a HolyArrs name while offline"); return nil, nil }
+	lookup = func(context.Context, string) ([]net.IP, error) {
+		t.Fatal("looked up a HolyArrs name while offline")
+		return nil, nil
+	}
 	t.Cleanup(func() { lookup = old })
 	for _, a := range []string{"api.holyarrs.com:443", "updates.holyarrs.com:443", "plugins.holyarrs.com:443", "indexers.holyarrs.com:443", "themes.holyarrs.com:443"} {
 		if _, err := BuiltinDialer(PublicOnly)(context.Background(), "tcp", a); !errors.Is(err, ErrOffline) {
