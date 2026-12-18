@@ -10,6 +10,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // deadDownload is a grabbed torrent still downloading, read from a stand-in
@@ -62,15 +63,35 @@ func TestDeadRuleStuckOnMetadata(t *testing.T) {
 func TestPauseSupersededTorrent(t *testing.T) {
 	const replacement = "e0d30bf8704c5b4072a4ace55734837786c2ae7e"
 	for _, tc := range []struct {
-		name   string
-		change map[string]any
-		setup  func(*testing.T, *world, int64)
-		pause  bool
-		pack   bool
-		stall  bool
+		name    string
+		change  map[string]any
+		setup   func(*testing.T, *world, int64)
+		pause   bool
+		pack    bool
+		stall   bool
+		waiting bool
 	}{
 		{name: "still empty", pause: true},
 		{name: "stalled", stall: true, pause: true},
+		{name: "normal timeout still waiting for metadata", stall: true, waiting: true, pause: true},
+		{name: "normal timeout metadata arrived", stall: true, waiting: true, change: map[string]any{"state": "downloading", "size": 1000}},
+		{name: "custom share action", stall: true, change: map[string]any{"ratio_limit": -2, "seeding_time_limit": -2, "inactive_seeding_time_limit": -2, "share_limit_action": "EnableSuperSeeding"}},
+		{name: "custom share mode", stall: true, change: map[string]any{"ratio_limit": -2, "seeding_time_limit": -2, "inactive_seeding_time_limit": -2, "share_limits_mode": "MatchAll"}},
+		{name: "client defaults", stall: true, pause: true, change: map[string]any{"ratio_limit": -2, "seeding_time_limit": -2, "inactive_seeding_time_limit": -2, "share_limit_action": "Default", "share_limits_mode": "Default"}},
+		{name: "new activity", stall: true, setup: func(t *testing.T, w *world, id int64) {
+			w.fake.set(hash, map[string]any{"last_activity": w.download(t, id).UpdatedAt.Unix() + 1})
+		}},
+		{name: "file selection changed", stall: true, setup: func(t *testing.T, w *world, _ int64) { w.fake.files[hash][0]["priority"] = 0 }},
+		{name: "folder changed", stall: true, change: map[string]any{"save_path": "/different"}},
+		{name: "unexpected upload", change: map[string]any{"uploaded": 10}},
+		{name: "unrecognized replacement state", setup: func(t *testing.T, w *world, _ int64) { w.fake.set(replacement, map[string]any{"state": "unavailable"}) }},
+		{name: "queued replacement", pause: true, setup: func(t *testing.T, w *world, _ int64) { w.fake.set(replacement, map[string]any{"state": "queuedDL"}) }},
+		{name: "one track from an album", stall: true, setup: func(t *testing.T, w *world, _ int64) {
+			w.exec(t, "UPDATE releases SET parsed = json_object('kind',json_object('value','album'))")
+		}},
+		{name: "multi episode release", stall: true, setup: func(t *testing.T, w *world, _ int64) {
+			w.exec(t, "UPDATE releases SET parsed = json_object('kind',json_object('value','multi_episode'))")
+		}},
 		{name: "stall progress", stall: true, change: map[string]any{"progress": 0.25}},
 		{name: "stall downloading", stall: true, change: map[string]any{"state": "downloading"}},
 		{name: "stall receiving", stall: true, change: map[string]any{"dlspeed": 100}},
@@ -107,6 +128,7 @@ func TestPauseSupersededTorrent(t *testing.T) {
 			ctx := context.Background()
 			w, m := setup(t)
 			letChange(t, m)
+			m.StallAfter, m.ActAfter = 0, 0
 			w.setting(t, SettingRemoveFailed, "false")
 			if !tc.stall {
 				w.exec(t, setRule(SettingDeadMetadata, "30"))
@@ -116,8 +138,8 @@ func TestPauseSupersededTorrent(t *testing.T) {
 			if err != nil {
 				t.Fatal(err)
 			}
-			w.fake.set(hash, map[string]any{"category": "holyarrs", "added_on": w.now().Unix()})
-			if tc.stall {
+			w.fake.set(hash, map[string]any{"category": "holyarrs", "added_on": w.now().Unix(), "save_path": "/downloads"})
+			if tc.stall && !tc.waiting {
 				w.fake.set(hash, map[string]any{"state": "stalledDL", "progress": 0.2, "size": 1000,
 					"properties": map[string]any{"total_size": 1000, "total_downloaded": 200, "is_private": false}})
 				w.fake.files[hash] = []map[string]any{{"name": "movie.mkv", "size": 1000, "progress": 0.2, "priority": 1}}
@@ -134,8 +156,12 @@ func TestPauseSupersededTorrent(t *testing.T) {
 					t.Fatal(err)
 				}
 				d := w.download(t, first)
+				wantFiles := 1
+				if tc.waiting {
+					wantFiles = 0
+				}
 				if d.State != "failed" || d.StateReason == nil || !strings.HasPrefix(*d.StateReason, StallPrefix) ||
-					w.release(t).State != "chosen" || len(w.failedSlots) != 1 || len(d.FilesSeen) != 1 {
+					w.release(t).State != "chosen" || len(w.failedSlots) != 1 || len(d.FilesSeen) != wantFiles {
 					t.Fatalf("expected a retained stalled torrent, got %s %v, release %s, files %v", d.State, d.StateReason, w.release(t).State, d.FilesSeen)
 				}
 			} else {
@@ -175,6 +201,29 @@ func TestPauseSupersededTorrent(t *testing.T) {
 				t.Fatalf("steps %v, deleted %v, want pause of first torrent: %v", w.fake.steps, w.fake.deleted, tc.pause)
 			}
 		})
+	}
+}
+
+// A retry may choose the first torrent again. It could have been paused by
+// HolyArrs or by the owner, so never leave the slot silently waiting for it.
+func TestRetryRetainedPause(t *testing.T) {
+	ctx := context.Background()
+	w, m := setup(t)
+	letChange(t, m)
+	w.setting(t, SettingRemoveFailed, "false")
+	w.exec(t, "UPDATE releases SET link_ref = ?", "magnet:?xt=urn:btih:"+hash)
+	first := grabbed(t, w, m)
+	w.exec(t, "UPDATE downloads SET state = 'failed', state_reason = 'no progress for 24 hours', category = 'holyarrs' WHERE id = ?", first)
+	w.fake.set(hash, map[string]any{"state": "stoppedDL", "category": "holyarrs"})
+	w.exec(t, "UPDATE slots SET state='chosen', chosen_release_id=? WHERE id=?", w.relID, w.slotID)
+	w.exec(t, "UPDATE releases SET state='chosen' WHERE id=?", w.relID)
+	steps := len(w.fake.steps)
+	if err := m.HandleGrab(ctx, grabRun(w, 1)); err != nil {
+		t.Fatal(err)
+	}
+	sl := w.slot(t)
+	if sl.ActiveDownloadID != nil || sl.State != mediafiles.SlotNeedsADecision || sl.LastReason == nil || !strings.Contains(*sl.LastReason, "paused") || len(w.fake.steps) != steps {
+		t.Fatalf("retry left slot %s, reason %v, steps %v", sl.State, sl.LastReason, w.fake.steps[steps:])
 	}
 }
 

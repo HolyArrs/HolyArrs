@@ -9,7 +9,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
@@ -164,11 +164,12 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 	}
 	var replacement domain.Release
 	if !mayPauseRelease(ctx, db, *old.ReleaseID, stalled) ||
-		database.Get(ctx, db, "releases", *next.ReleaseID, &replacement) != nil || releaseIsPack(replacement) {
+		database.Get(ctx, db, "releases", *next.ReleaseID, &replacement) != nil || multipleItems(replacement) {
 		return
 	}
 	// Metadata, a tag or a manual change in the client may have arrived
 	// while the search ran. Leave the torrent alone on any uncertainty.
+	gen := m.Generation(dr.ID)
 	attempted := false
 	err := m.ControlEngine(ctx, dr, func(e Engine) error {
 		c, controls := e.(Controller)
@@ -179,11 +180,19 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 		// A successful add can return the hash before the torrent appears.
 		// A torrent adopted by hash may belong to a different category.
 		live, err := e.Get(ctx, next.ExternalID)
+		for i := 1; errors.Is(err, ErrNotFound) && i < qbitConfirm.tries; i++ {
+			select {
+			case <-ctx.Done():
+				return ctx.Err()
+			case <-time.After(qbitConfirm.every):
+			}
+			live, err = e.Get(ctx, next.ExternalID)
+		}
 		if errors.Is(err, ErrNotFound) {
 			return nil
 		}
 		if err != nil || !strings.EqualFold(live.ID, next.ExternalID) || live.Category != next.Category ||
-			live.Detail == "" || !(live.State == StateDownloading || live.State == StateQueued || live.State == StateFinished && live.Progress == 1) {
+			!replacementReady(live) {
 			return err
 		}
 		p, err := inspector.Properties(ctx, old.ExternalID)
@@ -194,7 +203,11 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 		if err != nil || sameJob(live, j.ID) || sameJob(live, j.AltID) || !stillStuck(old, j, p, stalled) {
 			return err
 		}
-		if followed, err := mediafiles.FollowedDownloads(ctx, db); err != nil || followed[old.ID] {
+		// The checks above can take several requests. An edit or a failed
+		// replacement invalidates the original permission to pause.
+		var current domain.Downloader
+		if database.Get(ctx, db, "downloaders", dr.ID, &current) != nil || readOnlyFor(current) || current.Removed || current.State == "disabled" ||
+			current.URL != dr.URL || !exclusiveRetry(ctx, db, old.ID, next.ID, j) || m.Generation(dr.ID) != gen {
 			return nil
 		}
 		attempted = true
@@ -210,23 +223,47 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 	}
 }
 
+// The general qBittorrent state mapper treats new state names as downloading.
+// Only a known state is evidence for stopping a different torrent.
+func replacementReady(j Job) bool {
+	switch j.Detail {
+	case "queuedDL", "checkingDL", "allocating", "checkingResumeData", "moving",
+		"downloading", "stalledDL", "metaDL", "forcedDL", "forcedMetaDL":
+		return j.State == StateQueued || j.State == StateDownloading
+	}
+	return j.State == StateFinished && j.Progress == 1
+}
+
+// A multi-episode file may have been selected for only one missing episode.
+func multipleItems(r domain.Release) bool {
+	switch releaseKind(r) {
+	case releasename.KindMultiEpisode, releasename.KindAlbum:
+		return true
+	}
+	return releaseIsPack(r)
+}
+
 // A fresh start, a changed file selection or any progress since the failure
 // means the person or the swarm has taken over.
 func stillStuck(old domain.Download, j Job, p TorrentDetail, stalled bool) bool {
 	if !strings.EqualFold(j.ID, old.ExternalID) || j.Category != old.Category || len(j.Tags) != 0 ||
 		j.AddedAt <= 0 || j.AddedAt > old.StartedAt.Unix() || j.State != StateDownloading || j.DoneAt != 0 || j.SeedingTime != 0 ||
-		j.Speed != 0 || j.UpSpeed != 0 || j.Progress != old.Progress || len(j.Files) != len(old.FilesSeen) {
+		j.Speed != 0 || j.UpSpeed != 0 || j.Progress != old.Progress || j.LastActivity > old.UpdatedAt.Unix() ||
+		j.SavePath != "" && old.SavePath != "" && j.SavePath != old.SavePath || j.customShareRule || len(j.Files) != len(old.FilesSeen) {
 		return false
 	}
 	if l := j.Limits; l != nil && (l.Ratio != -2 || l.SeedingMinutes != -2 || l.InactiveMinutes != -2) {
 		return false
 	}
-	if !stalled {
-		return j.Detail == "metaDL" && j.Progress == 0 && j.Size <= 0 && len(j.Files) == 0 && p.Size == 0 && p.Downloaded == 0 && p.Uploaded == 0
+	// The normal no-progress timer can also expire before metadata arrives.
+	if j.Detail == "metaDL" {
+		return j.Progress == 0 && j.Size <= 0 && len(j.Files) == 0 && j.Uploaded == 0 && p.Size == 0 && p.Downloaded == 0 && p.Uploaded == 0
 	}
-	if j.Detail != "stalledDL" || j.Size <= 0 || p.Size <= 0 || len(j.Files) == 0 {
+	if !stalled || j.Detail != "stalledDL" || j.Size <= 0 || p.Size <= 0 || len(j.Files) == 0 {
 		return false
 	}
+	// FilesSeen is captured when metadata first arrives. Its individual
+	// percentages can be old, so compare progress on the Download above.
 	for i, f := range j.Files {
 		seen := old.FilesSeen[i]
 		if f.Name != seen.Name || f.Size != seen.Size || f.Priority != seen.Priority {
@@ -246,7 +283,7 @@ func mayPauseRelease(ctx context.Context, db database.Querier, id int64, stalled
 	if stalled {
 		state = "chosen"
 	}
-	if database.Get(ctx, db, "releases", id, &rel) != nil || rel.State != state || releaseIsPack(rel) || rel.Parsed["freeleech"] == true ||
+	if database.Get(ctx, db, "releases", id, &rel) != nil || rel.State != state || multipleItems(rel) || rel.Parsed["freeleech"] == true ||
 		database.Get(ctx, db, "sources", rel.SourceID, &src) != nil || src.Limits.SeedGoal != nil || src.Limits.FreeleechOnly {
 		return false
 	}

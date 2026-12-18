@@ -4,10 +4,12 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // rowBusy holds for a Download row still in the Downloader's hands or waiting on
@@ -60,4 +62,70 @@ func heldBy(ctx context.Context, tx *sql.Tx, downloaderID int64, externalID stri
 	}
 	followed, err := mediafiles.FollowedDownloads(ctx, tx)
 	return id, followed[id], err
+}
+
+// The same qBittorrent instance can have several Downloader entries. Another
+// live row for either hash is enough to leave this torrent alone.
+func exclusiveRetry(ctx context.Context, db database.Lister, old, next int64, j Job) bool {
+	followed, err := mediafiles.FollowedDownloads(ctx, db)
+	if err != nil || followed[old] || !followed[next] {
+		return false
+	}
+	rows, err := db.QueryContext(ctx, `SELECT id, `+rowBusy+` FROM downloads WHERE id <> ?
+        AND external_id <> '' AND external_id COLLATE NOCASE IN (?, ?)`, old, j.ID, j.AltID)
+	if err != nil {
+		return false
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var busy bool
+		if rows.Scan(&id, &busy) != nil || busy || followed[id] {
+			return false
+		}
+	}
+	return rows.Err() == nil
+}
+
+// A previous pause could be the owner's. If a later search picks that same
+// torrent, ask instead of restarting it or waiting indefinitely.
+var errPausedRetry = errors.New("this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release")
+
+func (m *Manager) pausedRetry(ctx context.Context, dr domain.Downloader, slotID int64, j Job) error {
+	if dr.Adapter != "qbittorrent" || j.Category == "" || j.Category != dr.Category || (j.Detail != "stoppedDL" && j.Detail != "pausedDL") {
+		return nil
+	}
+	var reason string
+	err := m.Store.Read().QueryRowContext(ctx, `SELECT coalesce(state_reason,'') FROM downloads
+        WHERE downloader_id=? AND external_id=? AND category=? AND state='failed'
+        AND EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value=?)`, dr.ID, j.ID, j.Category, slotID).Scan(&reason)
+	if errors.Is(err, sql.ErrNoRows) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	if strings.HasPrefix(reason, StallPrefix) || strings.HasPrefix(reason, metadataTimeout) {
+		return errPausedRetry
+	}
+	return nil
+}
+
+func (m *Manager) grabDecision(ctx context.Context, slotID, releaseID int64, reason error, by domain.Actor) error {
+	if !errors.Is(reason, errPausedRetry) {
+		return mediafiles.MoveSlot(ctx, m.Store, slotID, mediafiles.SlotNeedsADecision, reason.Error(), by)
+	}
+	return m.Store.Write(ctx, func(tx *sql.Tx) error {
+		var sl mediafiles.Slot
+		if err := database.Get(ctx, tx, "slots", slotID, &sl); err != nil {
+			return err
+		}
+		if sl.State != mediafiles.SlotChosen || sl.ChosenReleaseID == nil || *sl.ChosenReleaseID != releaseID {
+			return ErrNotActive
+		}
+		if err := mediafiles.ClearSlotDownloadTx(tx, slotID); err != nil {
+			return err
+		}
+		return mediafiles.MoveSlotTx(tx, slotID, mediafiles.SlotNeedsADecision, reason.Error(), by)
+	})
 }

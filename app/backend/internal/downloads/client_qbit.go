@@ -91,6 +91,7 @@ type qbitTorrent struct {
 	SeedLimit   *int64   `json:"seeding_time_limit"`
 	IdleLimit   *int64   `json:"inactive_seeding_time_limit"`
 	ShareAction string   `json:"share_limit_action"`
+	ShareMode   string   `json:"share_limits_mode"`
 	DoneOn      int64    `json:"completion_on"`
 	QueuePos    int      `json:"priority"`
 	Tracker     string   `json:"tracker"`
@@ -651,7 +652,8 @@ func jobFromTorrent(t qbitTorrent) Job {
 	return Job{ID: strings.ToLower(t.Hash), AltID: alt, Name: t.Name, Category: t.Category, Tags: splitTags(t.Tags), SavePath: save, ContentPath: t.ContentPath,
 		Size: t.Size, Progress: t.Progress, Speed: t.DLSpeed, UpSpeed: max(t.UPSpeed, 0), Seeds: max(t.NumSeeds, 0), Peers: max(t.NumLeechs, 0), SeedsTotal: max(t.NumComplete, 0), PeersTotal: max(t.NumIncompl, 0), ETA: eta, State: state, Detail: detail,
 		AddedAt: max(t.AddedOn, 0), Ratio: max(t.Ratio, 0), Limits: t.limits(),
-		DoneAt: max(t.DoneOn, 0), QueuePos: max(t.QueuePos, 0), Tracker: HostOnly(t.Tracker), TrackerProblem: t.problem(),
+		customShareRule: t.ShareMode != "" && t.ShareMode != "Default" || t.ShareAction != "" && t.ShareAction != "Default",
+		DoneAt:          max(t.DoneOn, 0), QueuePos: max(t.QueuePos, 0), Tracker: HostOnly(t.Tracker), TrackerProblem: t.problem(),
 		LimitDown: max(t.DLLimit, 0), LimitUp: max(t.UPLimit, 0),
 		LastActivity: max(t.LastAct, 0), SeedingTime: max(t.SeedTime, 0), SeenComplete: max(t.SeenDone, 0), Uploaded: max(t.Uploaded, 0), TimeActive: max(t.TimeActive, 0), Availability: t.avail()}
 }

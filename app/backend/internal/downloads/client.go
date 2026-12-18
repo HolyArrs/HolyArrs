@@ -97,6 +97,8 @@ type Job struct {
 	Ratio   float64
 	// Limits are the torrent's own seeding rules, nil when the client does not report them.
 	Limits *ShareLimits
+	// qBittorrent can override the action or mode without changing a numeric limit.
+	customShareRule bool
 	// DoneAt is unix seconds when the torrent finished, 0 if not yet. QueuePos is its place in the client queue, 0 if not queued.
 	// Tracker is the host it works with now, empty if none.
 	DoneAt   int64

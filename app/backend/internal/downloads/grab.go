@@ -35,12 +35,9 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	}
 	id, err := m.Grab(ctx, r.Job.Subject.ID, int64(relID), by)
 	var te *TagsError
-	if errors.As(err, &te) || errors.Is(err, ErrOutsideTorrent) {
-		// No Downloader takes the title's tags, or the torrent sits in the Downloader
-		// outside HolyArrs's category where HolyArrs may not take it. Trying again
-		// changes nothing until a person acts, so the Slot waits on a decision. A Slot
-		// that moved on meanwhile refuses the change; nothing is left to do then.
-		if mediafiles.MoveSlot(ctx, m.Store, r.Job.Subject.ID, mediafiles.SlotNeedsADecision, err.Error(), domain.Actor{Kind: "job", ID: r.Job.ID}) == nil {
+	if errors.As(err, &te) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
+		// Retry cannot fix a tag mismatch, an outside torrent or a paused retry.
+		if m.grabDecision(ctx, r.Job.Subject.ID, int64(relID), err, domain.Actor{Kind: "job", ID: r.Job.ID}) == nil {
 			m.publish("slot", map[string]any{"id": r.Job.Subject.ID, "state": mediafiles.SlotNeedsADecision, "reason": err.Error(), "not_sent": true})
 		}
 		r.SetResult(map[string]any{"not_sent": err.Error()})
@@ -295,7 +292,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			m.sabVersionCategory(ctx, d)
 			ext, own, err := m.send(ctx, d, rel, slotID, hash, window > 0)
 			if err != nil {
-				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) {
+				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
 					return 0, err
 				}
 				fails = append(fails, err)

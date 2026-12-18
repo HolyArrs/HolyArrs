@@ -92,6 +92,9 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 			if hiddenItem(d, j) {
 				return "", false, ErrOutsideTorrent
 			}
+			if err := m.pausedRetry(ctx, d, slotID, j); err != nil {
+				return "", false, err
+			}
 			if j.ID != "" {
 				hash = j.ID
 			}
@@ -231,6 +234,9 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 				}
 				if hiddenItem(d, j) {
 					return "", false, ErrOutsideTorrent
+				}
+				if err := m.pausedRetry(ctx, d, slotID, j); err != nil {
+					return "", false, err
 				}
 				if j.ID != "" {
 					h = j.ID
