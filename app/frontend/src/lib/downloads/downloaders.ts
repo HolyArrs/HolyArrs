@@ -391,6 +391,19 @@ export function seedingFields(kind: DownloaderView['kind']): 'none' | 'remove' |
 	return seedGoalKinds.includes(kind) ? 'goals' : 'remove';
 }
 
+/**
+ * Which Download Handling settings can do anything with the Downloaders added:
+ * torrent and Usenet settings need one of that kind, and importing a pack's
+ * episodes one by one needs a qBittorrent HolyArrs may change.
+ */
+export function handlingKinds(list: DownloaderView[]): { torrent: boolean; usenet: boolean; pack: boolean } {
+	return {
+		torrent: list.some((d) => d.protocol === 'torrent'),
+		usenet: list.some((d) => d.protocol === 'usenet'),
+		pack: list.some((d) => d.kind === 'qbittorrent' && d.writable && !d.writable_locked)
+	};
+}
+
 /** The dead torrent rule counts as on while either check has a number. */
 export function deadRuleOn(s: Pick<DownloaderSettings, 'dead_metadata_minutes' | 'crawl_kbps'>): boolean {
 	return !!Number(s.dead_metadata_minutes) || !!Number(s.crawl_kbps);

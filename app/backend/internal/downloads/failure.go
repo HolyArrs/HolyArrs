@@ -569,7 +569,8 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		}
 	}
 	m.eventWith(ctx, &next, kind, summary, extra)
-	leave := next.State == "failed" && st.removeFailed && !st.removeStalled && (stalled || st.deadRule)
+	// Only a torrent has anything to seed; a stalled Usenet job is removed whatever the setting says.
+	leave := next.State == "failed" && st.removeFailed && !st.removeStalled && dr.Protocol == "torrent" && (stalled || st.deadRule)
 	if leave {
 		m.event(ctx, &next, "download_changed", "Left in "+dr.Name+" to keep seeding (Remove stalled and dead torrents is off)")
 	}
