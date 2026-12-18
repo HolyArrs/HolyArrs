@@ -248,7 +248,7 @@
 	/* The arrow hangs outside the label so a centred heading stays over its values. */
 	.sorter { position: relative; }
 	.arrow { position: absolute; left: 100%; padding-left: 3px; }
-	.sorter:focus-visible { outline: 2px solid var(--focus, var(--accent)); outline-offset: 2px; border-radius: 4px; }
+	.sorter:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; border-radius: 4px; }
 	/* Every column but Name is centred: heading and values on one axis. */
 	.c, .n { text-align: center; }
 	.head > :last-child, li > .st { justify-self: center; }
@@ -267,7 +267,7 @@
 	.seg { display: inline-flex; align-items: center; height: 36px; padding: 2px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); max-width: 100%; overflow-x: auto; scrollbar-width: none; }
 	.seg > button, .seg :global(.trigger) { display: inline-flex; align-items: center; gap: 6px; height: 100%; padding: 0 10px; border: 0; border-radius: calc(var(--r-btn) - 2px); background: none; box-shadow: none; color: var(--text-muted); font: inherit; font-size: 13px; white-space: nowrap; cursor: pointer; flex: none; }
 	.seg > button.on { background: var(--surface-3, var(--surface-2)); color: var(--text); }
-	.seg > button:focus-visible, .seg :global(.trigger:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 1px; }
+	.seg > button:focus-visible, .seg :global(.trigger:focus-visible) { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 1px; }
 	.sflag { width: 18px; height: 12px; border-radius: 2px; box-shadow: 0 0 0 1px var(--line-strong); }
 	/* Compact steps, matched to the hub's filter row (fit-row.ts): smaller text, then no names, then one flag picker. */
 	.one { display: none; position: relative; align-items: center; gap: 6px; height: 36px; padding: 0 28px 0 10px; border-radius: var(--r-btn); background: var(--surface-1); box-shadow: 0 0 0 1px var(--line); }

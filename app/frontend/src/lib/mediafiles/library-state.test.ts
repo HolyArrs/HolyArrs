@@ -36,7 +36,7 @@ describe('libraryState: movies', () => {
 		expect(label(movie([slot('wanted')], fourK))).toBe('Missing');
 		expect(label(movie([slot('in_library', { file: { RelativePath: 'a', Size: 1, AddedAt: '', Quality: { resolution: 2160 } } })]))).toBe('In library');
 		const ask = (state: string) => [{ state, title_id: 1 }] as unknown as TitleView['asks'];
-		expect(label(movie([slot('wanted')], { asks: ask('approved') }))).toBe('Approved');
+		expect(label(movie([slot('wanted')], { asks: ask('approved') }))).toBe('Requested');
 		expect(label(movie([slot('wanted')], { asks: ask('asked') }))).toBe('Waiting');
 		expect(label(movie([slot('wanted')], { asks: ask('turned_down') }))).toBe('Declined');
 		expect(label(movie([slot('not_out_yet')], { cinema_date: '2027-05-01T00:00:00Z' }))).toMatch(/^Upcoming · /);
@@ -54,9 +54,9 @@ describe('libraryState: shows', () => {
 	it('shows approval without implying a search or ownership before release', () => {
 		const upcoming = show({ in_library: 0, not_out_yet: 10, next_air_date: '2027-05-01' }, approved);
 		const state = libraryState(upcoming, now);
-		expect(state).toMatchObject({ key: 'approved', label: 'Approved', tone: 'idle' });
+		expect(state).toMatchObject({ key: 'approved', label: 'Requested', tone: 'idle' });
 		expect(isProblem(state)).toBe(false);
-		expect(libraryState(movie([slot('not_out_yet')], approved), now)).toMatchObject({ key: 'approved', label: 'Approved', tone: 'idle' });
+		expect(libraryState(movie([slot('not_out_yet')], approved), now)).toMatchObject({ key: 'approved', label: 'Requested', tone: 'idle' });
 	});
 	it('counts only copies below good enough and keeps the more urgent states first', () => {
 		const owned = { episodes: 30, in_library: 30 };
