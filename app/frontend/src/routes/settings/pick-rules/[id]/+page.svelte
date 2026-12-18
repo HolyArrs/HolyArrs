@@ -737,7 +737,7 @@
 	.all { display: contents; border: 0; padding: 0; margin: 0; }
 	.synced-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
 	.synced-row .grow { display: flex; flex-direction: column; min-width: 0; flex: 1; }
-	.skipped { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+	.skipped { margin: 8px 0 0; padding-inline-start: 18px; display: flex; flex-direction: column; gap: 4px; }
 	.loading { display: flex; flex-direction: column; gap: 16px; }
 	.ro { font: var(--t-body); }
 	.group { border: 0; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
