@@ -44,6 +44,10 @@ type Languages struct {
 	// state file.
 	Dir    string
 	Engine *Engine
+	// ListURL is the https base tried first for languages.json and the
+	// packs; the Engine's list address is the fallback. Empty uses only
+	// the Engine's.
+	ListURL string
 	// Upgraded says whether this install existed before packs did; it is
 	// read once, when the state file is first written, and kept there.
 	Upgraded func() bool
@@ -286,7 +290,7 @@ func (l *Languages) install(ctx context.Context, code string) error {
 	l.mu.Lock()
 	last, lastBlock := l.st.ListCounter, l.st.BlockCounter
 	l.mu.Unlock()
-	list, block, err := l.fetchLists(ctx, last, lastBlock)
+	list, block, base, err := l.fetchLists(ctx, last, lastBlock)
 	if err != nil {
 		return err
 	}
@@ -315,12 +319,7 @@ func (l *Languages) install(ctx context.Context, code string) error {
 	if rel == "" {
 		rel = "languages/" + code + "/" + en.Version + ".json.bz2"
 	}
-	body, err := e.fetchBody(ctx, rel, maxPackSize)
-	if err != nil {
-		return err
-	}
-	tmp, err := spoolPack(body, l.Dir, en.SHA256)
-	body.Close()
+	tmp, err := l.fetchPack(ctx, base, rel, en.SHA256)
 	if err != nil {
 		return err
 	}
@@ -391,7 +390,7 @@ func (l *Languages) LoadSizes(ctx context.Context) {
 	}
 	ctx, cancel := context.WithTimeout(ctx, 5*time.Second)
 	defer cancel()
-	list, _, err := l.fetchLists(ctx, last, lastBlock)
+	list, _, _, err := l.fetchLists(ctx, last, lastBlock)
 	if err != nil {
 		return
 	}
@@ -421,6 +420,35 @@ func pickPack(entries []Entry, code, app string) (Entry, bool) {
 }
 
 // spoolPack keeps r in a temp file below dir when its hash is want.
+// fetchPack spools the pack from base, the host the list came from, and
+// from the plugin list address when that fails or the hash does not match.
+func (l *Languages) fetchPack(ctx context.Context, base, rel, sha string) (string, error) {
+	e := l.Engine
+	bases := []string{base}
+	if base != e.ListURL {
+		bases = append(bases, e.ListURL)
+	}
+	var first error
+	for _, b := range bases {
+		body, err := e.fetchBodyFrom(ctx, b, rel, maxPackSize)
+		if err == nil {
+			var tmp string
+			tmp, err = spoolPack(body, l.Dir, sha)
+			body.Close()
+			if err == nil {
+				return tmp, nil
+			}
+		}
+		if first == nil {
+			first = err
+		}
+		if b != e.ListURL {
+			log.Printf("languages: %s: %v; trying %s", b, err, e.ListURL)
+		}
+	}
+	return "", first
+}
+
 func spoolPack(r io.Reader, dir, want string) (string, error) {
 	if err := os.MkdirAll(dir, 0o700); err != nil {
 		return "", fmt.Errorf("languages folder: %w", err)
