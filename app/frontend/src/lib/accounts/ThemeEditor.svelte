@@ -598,8 +598,8 @@
 	.ft-ico { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1px dashed currentColor; opacity: .8; }
 	.ft-n { max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font: var(--t-footnote); }
 	@media (hover: hover) { .ftile:not([aria-checked='true']):hover { color: var(--text); } }
-	.ftile[aria-checked='true'] { background: var(--seg-thumb, var(--surface-2)); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 2px var(--accent); }
-	.ftile:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.ftile[aria-checked='true'] { background: var(--seg-thumb, var(--surface-2)); color: var(--text); font-weight: 600; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text) 35%, transparent); }
+	.ftile:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; }
 	.ownfonts { display: grid; gap: 4px; }
 	.ofont { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; }
 	.ofs { font-size: 18px; white-space: nowrap; }
