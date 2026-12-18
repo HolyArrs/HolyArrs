@@ -331,12 +331,13 @@
 	.settings-shell:not(.home) .settings-workspace { max-width: none; }
 	.group-name { margin: 2px 0 14px; font: var(--t-large-title); letter-spacing: var(--t-large-title-track, -0.022em); }
 	/* Section tabs: the Status tab track (one pill, the open tab lifted in white). A row too long for the screen (a phone, or long words in de, hu, fi, ar) wraps onto more lines instead of hiding its last tabs past the edge; the corners stay round on one line and soften on two. */
-	.caps { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; margin: 0 0 20px; padding: 2px; border-radius: calc(18px * var(--radius-scale, 1)); background: var(--surface-2); overflow-x: visible; }
+	/* The track sits centred under the section name; each tab's corners are the track's less its 2px inset, so the open tab fits inside the curve. */
+	.caps { --caps-r: calc(18px * var(--radius-scale, 1)); display: flex; justify-content: center; flex-wrap: wrap; gap: 2px; width: fit-content; max-width: 100%; margin: 0 auto 20px; padding: 2px; border-radius: var(--caps-r); background: var(--surface-2); overflow-x: visible; }
 	/* A single label wider than the screen (long words in bg, ca, nl) breaks onto a second line inside its tab. */
-	.cap { min-height: 32px; height: auto; max-width: 100%; padding: 6px 16px; white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
+	.cap { min-height: 32px; height: auto; max-width: 100%; padding: 6px 16px; border-radius: calc(var(--caps-r) - 2px); white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
 	.cap:hover { background: none; color: var(--text); }
 	.cap[aria-current='page'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
-	@media (pointer: coarse) { .caps { border-radius: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
+	@media (pointer: coarse) { .caps { --caps-r: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
 	/* Desktop: one row. Tabs give up side padding and a little type size so every tab fits on the line; narrower screens wrap as before. */
 	/* From 768px the sidebar lists the same pages, so the pill tabs only show on phones. */
 	@media (min-width: 768px) { .caps, .group-top { display: none; } }

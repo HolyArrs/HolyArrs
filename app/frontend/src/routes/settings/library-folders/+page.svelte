@@ -735,8 +735,11 @@
 		width: 100%;
 		min-width: 0;
 	}
+	/* Both path boxes start at the same height, three lines, and grow with what is typed in them. */
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras textarea.input { height: auto !important; min-height: calc(3lh + 20px) !important; max-height: 18lh; field-sizing: content; resize: vertical; }
 	/* Hands-off on its own full-width row, then Add a folder on its own row at the start, just above the groups. */
-	.fl-bar { display: flex; flex-direction: column; align-items: stretch; gap: 20px; margin-bottom: 24px; }
+	/* Add a folder sits close to the folders it adds to; the wider space separates it from Hands-off mode above. */
+	.fl-bar { display: flex; flex-direction: column; align-items: stretch; gap: 32px; margin-bottom: 12px; }
 	.fl-add { display: flex; justify-content: flex-start; }
 	/* Hands-off: a quiet panel with the mode's name, what it does, and its switch; tinted while it is on, as the whole page then works differently. */
 	.fl-bar .ho.checkline { min-width: 0; margin: 0; padding: 12px 16px; gap: 16px; border: var(--sheet-edge, 1px solid var(--line)); border-radius: calc(14px * var(--radius-scale, 1)); background: var(--sheet-bg, var(--surface-1)); cursor: pointer; }
@@ -796,8 +799,10 @@
 	.why { display: block; margin-top: 6px; font: 500 13px/1.4 var(--font-ui); color: var(--fail-text, var(--fail)); overflow-wrap: anywhere; }
 	.why.wait { color: var(--wait-text, var(--wait)); }
 	/* The state and the quality at the card's foot; the state wraps under when space is short. */
-	.foot { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 12px; margin-top: auto; padding-top: 14px; min-width: 0; }
-	.qline { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; max-width: 100%; font: 500 12px/1.3 var(--font-ui); }
+	/* Status and quality each get their own line, whatever their length, so every card reads the same. */
+	.foot { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-top: auto; padding-top: 14px; min-width: 0; }
+	/* Starts where the status chip's dot does, so the two lines read as one column. */
+	.qline { display: inline-flex; align-items: baseline; gap: 6px; min-width: 0; max-width: 100%; padding-inline-start: 10px; font: 500 12px/1.3 var(--font-ui); }
 	.qline .qv { font-size: 13px; }
 	/* The state is a quiet pill; a long state in any language wraps inside it. */
 	.st { flex: 0 1 auto; display: inline-flex; align-items: center; flex-wrap: wrap; gap: 4px 6px; max-width: 100%; min-width: 0; padding: 4px 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text-muted); font: 500 12px/1.3 var(--font-ui); }
@@ -870,7 +875,12 @@
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings > header) { margin-bottom: 4px; }
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .row) { margin-top: 12px !important; }
 	/* Inside these cards everything lines up on the start edge: a field's label sits above its box, and the box keeps a readable width. */
-	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *)) { display: grid !important; grid-template-columns: minmax(0, 560px) !important; row-gap: 6px; justify-content: start; padding: 10px 0 !important; }
+	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *)) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto !important; align-content: start; row-gap: 6px; padding: 10px 0 !important; }
+	/* Wide cards: fields that follow each other share a row in two columns (Picture quality beside Audio language, Folders beside Watched folders); switches, buttons and everything else keep the whole width. */
+	@container settings (min-width: 700px) {
+		:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings > .body) { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 12px !important; row-gap: 0 !important; align-items: start; }
+		:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings > .body > :not(.field)) { grid-column: 1 / -1; }
+	}
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > *) { grid-column: 1 !important; grid-row: auto !important; justify-self: stretch !important; text-align: start !important; }
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > :first-child) { justify-self: start !important; font-weight: 500 !important; }
 	:global(.settings-shell.settings-shell .settings-content.settings-content.settings-content) .lf-extras :global(section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > :is(input, select, textarea)) { width: 100% !important; max-width: 100% !important; }

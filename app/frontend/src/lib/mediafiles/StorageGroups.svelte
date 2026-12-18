@@ -233,7 +233,7 @@
 
 <!-- A wrapper with no box of its own: inside a Settings card the card's spacing rules would otherwise reach the dialog and pin it to the top. -->
 <div class="sheet-host">
-<Sheet bind:open {placement} title={editing ? t('mediafiles.storage.edit') : t('mediafiles.storage.add')}>
+<Sheet bind:open {placement} size={placement === 'center' ? 'lg' : 'md'} title={editing ? t('mediafiles.storage.edit') : t('mediafiles.storage.add')}>
 	<form class="editor" onsubmit={(e) => { e.preventDefault(); void save(); }}>
 		<label class="row-f">{t('mediafiles.storage.name')}<input class="input" bind:value={draft.name} maxlength="100" required data-testid="storage-name" /></label>
 		<label class="row-f">{t('mediafiles.storage.strategyLabel')}
@@ -242,8 +242,14 @@
 			</select>
 			<span class="xs muted shint" data-testid="storage-strategy-hint"><span class="si sm" aria-hidden="true"><Icon name={strategyIcon(draft.strategy)} size={16} /></span><span>{strategyHint(draft.strategy)}</span></span>
 		</label>
-		<Field id="storage-min-free" label={t('mediafiles.storage.minFree')} hint={t('mediafiles.storage.minFreeHint')} unit={t('health.unit.gb')}>
-			<input id="storage-min-free" class="input num" type="number" min="0" step="0.1" inputmode="decimal" bind:value={draft.minFreeGB} aria-describedby="storage-min-free-hint" data-testid="storage-min-free" />
+		<Field id="storage-min-free" label={t('mediafiles.storage.minFree')} hint={t('mediafiles.storage.minFreeHint')}>
+			<!-- The box is drawn by the wrapper, so the unit can follow the number inside it: 0 GB, 32 GB, 100 GB. -->
+			<!-- Nothing to keep shows as the 0 placeholder, so typing 20 gives 20, not 020. -->
+			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+			<span class="input numbox" onclick={(e) => e.currentTarget.querySelector('input')?.focus()}>
+				<input id="storage-min-free" class="num" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" bind:value={() => draft.minFreeGB || null, (v) => (draft.minFreeGB = v ?? 0)} aria-describedby="storage-min-free-unit storage-min-free-hint" data-testid="storage-min-free" />
+				<span class="numunit" id="storage-min-free-unit">{t('health.unit.gb')}</span>
+			</span>
 		</Field>
 		<label class="cond"><input type="checkbox" bind:checked={draft.enabled} /> {t('mediafiles.storage.enabled')}</label>
 		<fieldset>
@@ -323,4 +329,11 @@
 	.order { margin: 0; padding-left: var(--s-4); display: grid; gap: 2px; min-width: 0; }
 	.order li { display: flex; align-items: center; gap: var(--s-1); min-width: 0; }
 	.what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+	/* Same height and corners the shared Settings rules give a field's own input. */
+	.numbox { display: flex !important; align-items: center; gap: 0.3em; box-sizing: border-box; height: var(--c-h, auto); min-height: var(--c-h, var(--tap)); border-radius: 8px; cursor: text; }
+	.numbox:focus-within { border-color: var(--line-strong); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text, #fff) 14%, transparent); }
+	.numbox input { field-sizing: content; min-width: 1ch; max-width: 100%; width: auto; padding: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; appearance: textfield; -moz-appearance: textfield; }
+	.numbox input::placeholder { color: inherit; opacity: 1; }
+	.numbox input::-webkit-inner-spin-button, .numbox input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+	.numunit { color: var(--text-muted); white-space: nowrap; }
 </style>
