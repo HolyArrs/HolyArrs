@@ -32,8 +32,6 @@ If your proxy hands out another range, set `HOLYARRS_FAKEIP_RANGES` to it instea
 | Turn off | Pick **Your own keys** or **Off** under **Where details come from** in **Settings > Posters & Info** (or set `HOLYARRS_METADATA_MODE`). Nothing is sent to it then, unless you tick extras under Your own keys. See [By choice](#by-choice) |
 | Point elsewhere | `HOLYARRS_METADATA_URL`. Restart after changing |
 
-`holyarrs-api.coderluii.dev` is the server's old address. HolyArrs still loads pictures saved under it, but only while `HOLYARRS_METADATA_URL` is unset. It answers until version 2.
-
 What the install sends is listed in [Metadata](../library/metadata.md#for-experts). To leave your install out of the install count, turn off **Count this install** in **Settings > General**.
 
 ## What turns each off
@@ -45,10 +43,10 @@ Set `HOLYARRS_OFFLINE=on` for zero calls to HolyArrs. It covers every row below 
 | `api.holyarrs.com/v1/...`, `/metadata` | Title, show and music details, charts, ratings, the install count | **Where details come from** set to **Your own keys** or **Off** in **Settings > Posters & Info**, `HOLYARRS_METADATA_MODE`, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com/cdn-cgi/trace`, `/v1/ip` | The **Public address** check | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com` pictures | Picture fallback when `image.tmdb.org` fails | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
-| `api.holyarrs.com/addons/...`, `plugins.holyarrs.com` | Plugin list and blocklist, every 6 hours | Plugin list: `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on`. Blocklist: only `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/addons/...` | Plugin list and blocklist, every 6 hours | Plugin list: `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on`. Blocklist: only `HOLYARRS_OFFLINE=on` |
 | `languages.json` and language packs | Keeps language packs current once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
-| `indexers.holyarrs.com`, `api.holyarrs.com/addons/indexers/...` | Built-in indexer site list once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
-| `themes.holyarrs.com`, theme files | Only when someone opens **Add-ons > Themes** or installs a theme | Not opening Themes, or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/addons/indexers/...` | Built-in indexer site list once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/addons/themes/...`, theme files | Only when someone opens **Add-ons > Themes** or installs a theme | Not opening Themes, or `HOLYARRS_OFFLINE=on` |
 | Plugin files, theme files, language packs you pick | Only when you install or update one | Not installing, or `HOLYARRS_OFFLINE=on` |
 | Plugin download numbers and indexer site checks | Only while **Add-ons** is open | Not opening Add-ons, or `HOLYARRS_OFFLINE=on` |
 | `updates.holyarrs.com` | HolyArrs update check | **Tell me about new versions** on **Status**, `HOLYARRS_UPDATE_CHECK=off`, or `HOLYARRS_OFFLINE=on` |

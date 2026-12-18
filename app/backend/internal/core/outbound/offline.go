@@ -75,7 +75,7 @@ func HolyArrsAddr(addr string) bool {
 // holyHost says host is holyarrs.com, a name below it, or the old metadata name.
 func holyHost(host string) bool {
 	host = strings.TrimSuffix(strings.ToLower(host), ".")
-	return host == "holyarrs.com" || strings.HasSuffix(host, ".holyarrs.com") || host == "holyarrs-api.coderluii.dev"
+	return host == "holyarrs.com" || strings.HasSuffix(host, ".holyarrs.com")
 }
 
 // OfflineRefused is offlineRefused for dialers outside this package (the
