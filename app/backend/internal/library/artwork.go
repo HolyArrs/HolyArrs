@@ -91,9 +91,10 @@ func TVDBArtworkURL(p string) (string, bool) {
 }
 
 // PictureSources is the app's ArtworkCache.Allowed list for the metadata
-// server at server: TMDB, the server's own pictures, TVmaze and TheTVDB.
+// server at server: TMDB, the server's own pictures (under /v1/img and
+// /metadata/img), TVmaze and TheTVDB.
 func PictureSources(server string) []string {
-	return []string{metadata.ImageBase + "/", server + "/v1/img/", TVMazeImages, TVDBImages}
+	return []string{metadata.ImageBase + "/", server + "/v1/img/", server + "/metadata/img/", TVMazeImages, TVDBImages}
 }
 
 // ErrArtworkURL means a picture URL is not from an allowed place.
