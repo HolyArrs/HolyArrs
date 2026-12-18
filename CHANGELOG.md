@@ -4,8 +4,8 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 ### Added
-- `HOLYARRS_OFFLINE=on` stops every call to HolyArrs's own servers: metadata, add-on and app updates, the install count and the public address check. Your indexers, download clients and media servers keep working.
-- `HOLYARRS_ADDON_UPDATES=off` stops the automatic plugin, language and indexer list checks. **Refresh** on Add-ons still checks.
+- `HOLYARRS_OFFLINE=on` stops every call to HolyArrs's own servers: metadata, add-on and app updates, the install count and the public address check. Plugins don't start while it is on. Install, Update and Refresh on Plugins, Themes and Languages are turned off and say why. Your indexers, download clients and media servers keep working.
+- `HOLYARRS_ADDON_UPDATES=off` stops the automatic plugin, language and indexer list checks; the blocklist is still checked. **Refresh** on Add-ons still checks.
 - **Status** shows whether Metadata, Add-on updates and App update checks are on.
 
 ## [1.4.5] - 2026-12-17

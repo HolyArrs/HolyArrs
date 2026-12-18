@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"io"
 	"io/fs"
 	"log"
@@ -132,6 +133,8 @@ type ThemePackStats struct {
 type ThemePackList struct {
 	Packs []ThemePackRow `json:"packs"`
 	Error string         `json:"error,omitempty"`
+	// Offline is HOLYARRS_OFFLINE=on: Refresh, installs and updates are off.
+	Offline bool `json:"offline,omitempty"`
 }
 
 // AssetBase is where a pack's files are served.
@@ -141,7 +144,7 @@ func AssetBase(id, version string) string {
 
 // List fetches the signed theme list and shows it with the installed packs.
 func (t *ThemePacks) List(ctx context.Context) ThemePackList {
-	out := ThemePackList{Packs: []ThemePackRow{}}
+	out := ThemePackList{Packs: []ThemePackRow{}, Offline: outbound.Offline()}
 	list, err := t.fetchList(ctx)
 	if err != nil {
 		out.Error = shortReason(err)

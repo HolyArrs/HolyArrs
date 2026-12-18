@@ -46,7 +46,10 @@
 	// server, only updates them.
 	const CACHE = 'holyarrs.theme-packs';
 	const cached = (() => { try { return JSON.parse(localStorage.getItem(CACHE) ?? 'null') as { list: { packs: PackRow[]; error?: string } | null; packs: PackTheme[] } | null; } catch { return null; } })();
-	let list = $state<{ packs: PackRow[]; error?: string } | null>(cached?.list ?? null);
+	let list = $state<{ packs: PackRow[]; error?: string; offline?: boolean } | null>(cached?.list ?? null);
+	// Offline mode: Install, Update, Update all and Refresh are turned off with the note.
+	const offline = $derived(!!list?.offline);
+	const offTip = $derived(offline ? t('plugins.offline') : undefined);
 	let listFailed = $state('');
 	let packs = $state<PackTheme[]>(cached?.packs ?? []);
 	let loaded = $state(!!cached);
@@ -426,8 +429,8 @@
 	<span class="abox" class:split={more}>
 	{#if busy === it.key}<span class="get step" role="status"><span class="spin" aria-hidden="true"></span>{t('accounts.theme.packInstall')}</span>
 	{:else if it.needsApp}<span class="xs muted need nchip">{t('accounts.theme.packNeedsApp', { version: it.needsApp })}</span>
-	{:else if !it.installed}<button type="button" class="get" aria-label={t('accounts.theme.packInstallName', { name: it.name })} disabled={!canManage || !!busy} onclick={() => install(it)} data-testid="theme-card-install"><Icon name="plus" size={14} />{t('accounts.theme.packInstall')}</button>
-	{:else if it.update}<button type="button" class="get" aria-label={t('accounts.theme.packUpdateName', { name: it.name })} disabled={!canManage || !!busy} onclick={() => install(it)} data-testid="theme-card-update"><Icon name="download" size={14} />{t('accounts.theme.packUpdate')}</button>
+	{:else if !it.installed}<button type="button" class="get" aria-label={t('accounts.theme.packInstallName', { name: it.name })} disabled={!canManage || !!busy || offline} title={offTip} onclick={() => install(it)} data-testid="theme-card-install"><Icon name="plus" size={14} />{t('accounts.theme.packInstall')}</button>
+	{:else if it.update}<button type="button" class="get" aria-label={t('accounts.theme.packUpdateName', { name: it.name })} disabled={!canManage || !!busy || offline} title={offTip} onclick={() => install(it)} data-testid="theme-card-update"><Icon name="download" size={14} />{t('accounts.theme.packUpdate')}</button>
 	{:else if inUse(it)}<span class="get step" role="status" aria-label={`${it.name}: ${t('accounts.theme.inUse')}`} data-testid="theme-card-inuse"><Icon name="check" size={14} />{t('accounts.theme.inUse')}</span>
 	{:else}<button type="button" class="get" aria-label={t('accounts.theme.packUseName', { name: it.name })} disabled={!it.file} onclick={() => use(it)} data-testid="theme-card-use"><Icon name="check" size={14} />{t('accounts.theme.packUse')}</button>{/if}
 	{#if more}<span class="get x" data-testid="theme-customize"><Menu label={t('accounts.theme.hub.moreFor', { name: it.name })} variant="icon" icon="chevronDown" items={gearItems(it)} width={184} align="end" portal panelClass="tmenu" /></span>{/if}
@@ -537,10 +540,10 @@
 {/snippet}
 
 {#snippet pageTools()}
-	<span class="cap" data-testid="themes-refresh"><IconButton icon="refresh" label={t('accounts.theme.hub.refresh')} class="trefresh" disabled={refreshing} aria-busy={refreshing || undefined} onclick={refresh} /></span>
+	<span class="cap" data-testid="themes-refresh"><IconButton icon="refresh" label={offline ? `${t('accounts.theme.hub.refresh')}: ${t('plugins.offline')}` : t('accounts.theme.hub.refresh')} class="trefresh" disabled={refreshing || offline} aria-busy={refreshing || undefined} onclick={refresh} /></span>
 	<span class="cap" data-testid="themes-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>
 	<span class="cap" data-testid="themes-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
-	{#if updates.length && canManage}<span class="cap bextra" data-testid="themes-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!!busy} onclick={updateAll} />{:else}<Button icon="download" disabled={!!busy} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
+	{#if updates.length && canManage}<span class="cap bextra" data-testid="themes-update-all">{#if phone}<IconButton icon="download" label={t('plugins.updateN', { n: updates.length })} disabled={!!busy || offline} onclick={updateAll} />{:else}<Button icon="download" disabled={!!busy || offline} title={offTip} onclick={updateAll}>{t('plugins.updateN', { n: updates.length })}</Button>{/if}</span>{/if}
 {/snippet}
 
 <!-- The theme window: the live preview, who made it and how to reach them, the version and About, and the actions. -->

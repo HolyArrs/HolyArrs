@@ -41,4 +41,20 @@ describe('offline mode', () => {
 		const on = render(RefreshButton, { props: { onlist: () => {} } }).body;
 		expect(on).not.toContain('Offline mode is on');
 	});
+
+	it('turns Install and Update on Themes off with the note', async () => {
+		const packs = [
+			{ id: 'a', name: 'Dusk', state: 'available', version: '1.0.0' },
+			{ id: 'b', name: 'Dawn', state: 'installed', version: '1.1.0', installed: '1.0.0', update: true }
+		];
+		const store = new Map([['holyarrs.theme-packs', JSON.stringify({ list: { packs, offline: true }, packs: [] })]]);
+		vi.stubGlobal('localStorage', { getItem: (k: string) => store.get(k) ?? null, setItem: () => {}, removeItem: () => {} });
+		const { session } = await import('../core/session.svelte.ts');
+		session.s.role = 'owner';
+		const ThemeHub = (await import('../plugins/ThemeHub.svelte')).default;
+		const { body } = render(ThemeHub);
+		vi.unstubAllGlobals();
+		expect(body).toMatch(/<button[^>]*disabled[^>]*title="Offline mode is on"[^>]*data-testid="theme-card-install"/);
+		expect(body).toMatch(/<button[^>]*disabled[^>]*title="Offline mode is on"[^>]*data-testid="theme-card-update"/);
+	}, 60_000);
 });

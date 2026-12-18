@@ -3,6 +3,7 @@ package plugins
 import (
 	"context"
 	"errors"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"net/http"
 	"time"
 
@@ -83,7 +84,7 @@ func (h *LanguageHandlers) list(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	h.Languages.LoadSizes(r.Context())
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"languages": h.Languages.List(), "auto_browser": h.Languages.AutoBrowser()})
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"languages": h.Languages.List(), "auto_browser": h.Languages.AutoBrowser(), "offline": outbound.Offline()})
 }
 
 func (h *LanguageHandlers) install(w http.ResponseWriter, r *http.Request) {
