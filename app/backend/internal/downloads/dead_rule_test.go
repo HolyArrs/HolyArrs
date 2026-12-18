@@ -2,9 +2,12 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
+	"slices"
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
@@ -53,6 +56,85 @@ func TestDeadRuleStuckOnMetadata(t *testing.T) {
 	w.advance(2 * time.Minute)
 	m.deadRule(context.Background())
 	wantFailedPath(t, w, id, "metadata", false)
+}
+
+func TestPauseSupersededMagnet(t *testing.T) {
+	const replacement = "e0d30bf8704c5b4072a4ace55734837786c2ae7e"
+	for _, tc := range []struct {
+		name   string
+		change map[string]any
+		setup  func(*testing.T, *world, int64)
+		pause  bool
+	}{
+		{name: "still empty", pause: true},
+		{name: "size unknown", pause: true, change: map[string]any{
+			"size": -1, "completion_on": -1, "ratio_limit": -2, "seeding_time_limit": -2, "inactive_seeding_time_limit": -2,
+			"properties": map[string]any{"total_size": -1, "total_downloaded": 0, "total_uploaded": 0, "is_private": false, "completion_date": -1},
+		}},
+		{name: "keep stalled torrents", setup: func(t *testing.T, w *world, _ int64) { w.exec(t, setRule(SettingRemoveStalled, "false")) }},
+		{name: "read only", setup: func(t *testing.T, w *world, _ int64) { w.exec(t, "UPDATE downloaders SET writable = 0") }},
+		{name: "private site", setup: func(t *testing.T, w *world, _ int64) {
+			w.exec(t, `UPDATE sources SET format = 'site', extra = '{"site":"unit3d"}'`)
+		}},
+		{name: "source goal", setup: func(t *testing.T, w *world, _ int64) { sourceGoal(t, w, `{"minutes":60}`) }},
+		{name: "shared download", setup: func(t *testing.T, w *world, id int64) { w.followingSlot(t, "downloading", id) }},
+		{name: "metadata arrived", change: map[string]any{"state": "downloading", "size": 1000}},
+		{name: "received data", change: map[string]any{"properties": map[string]any{"is_private": false, "total_downloaded": 1000}}},
+		{name: "added again", change: map[string]any{"added_on": time.Now().Add(time.Hour).Unix()}},
+		{name: "tag added", change: map[string]any{"tags": "holyarrs-keep"}},
+		{name: "private", change: map[string]any{"properties": map[string]any{"is_private": true}}},
+		{name: "client goal", change: map[string]any{"ratio_limit": 2}},
+		{name: "paused", change: map[string]any{"state": "stoppedDL"}},
+		{name: "forced", change: map[string]any{"state": "forcedMetaDL"}},
+		{name: "category changed", change: map[string]any{"category": "other"}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			w, m := setup(t)
+			letChange(t, m)
+			w.setting(t, SettingRemoveFailed, "false")
+			w.exec(t, setRule(SettingDeadMetadata, "30"))
+			w.exec(t, "UPDATE releases SET link_ref = ?", "magnet:?xt=urn:btih:"+hash)
+			first, err := m.Grab(ctx, w.slotID, w.relID, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			w.fake.set(hash, map[string]any{"state": "metaDL", "category": "holyarrs", "properties": map[string]any{"total_size": 0, "is_private": false}})
+			if _, err := m.SyncOnce(ctx); err != nil {
+				t.Fatal(err)
+			}
+			w.advance(31 * time.Minute)
+			m.deadRule(ctx)
+			wantFailedPath(t, w, first, "metadata", false)
+			if slices.Contains(w.fake.steps, "stop "+hash) {
+				t.Fatal("stopped before finding a replacement")
+			}
+			w.fake.set(hash, tc.change)
+			if tc.setup != nil {
+				tc.setup(t, w, first)
+			}
+			rel := w.release(t)
+			rel.ID, rel.Name, rel.State = 0, "Dune.Part.Two.2024.1080p.WEB.H265", "chosen"
+			rel.InfoHash, rel.LinkRef = ptr(replacement), "magnet:?xt=urn:btih:"+replacement
+			if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := database.Insert(tx, "releases", &rel, domain.System)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			w.exec(t, "UPDATE slots SET state = 'chosen', chosen_release_id = ? WHERE id = ?", rel.ID, w.slotID)
+			second, err := m.Grab(ctx, w.slotID, rel.ID, domain.System)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if sl := w.slot(t); sl.ActiveDownloadID == nil || *sl.ActiveDownloadID != second || first == second {
+				t.Fatal("the Slot did not move to the replacement")
+			}
+			if slices.Contains(w.fake.steps, "stop "+hash) != tc.pause || slices.Contains(w.fake.steps, "stop "+replacement) || len(w.fake.deleted) != 0 {
+				t.Fatalf("steps %v, deleted %v, want pause of first torrent: %v", w.fake.steps, w.fake.deleted, tc.pause)
+			}
+		})
+	}
 }
 
 func TestDeadRuleMetadataNeedsNoMetadata(t *testing.T) {

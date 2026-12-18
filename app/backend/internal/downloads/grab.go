@@ -322,10 +322,10 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			return 0, grabFailed(fails)
 		}
 	}
-	// The Download row and the Slot move are one write, so a kill cannot leave a
-	// Download with the Slot still chosen.
+	// Commit the Download and the Slot move together so a crash cannot leave the Slot chosen.
 	moved := []int64{slotID}
 	adopted := false
+	var current mediafiles.Slot
 	// The send's Log line is stamped before the row is written, so a state line the poller
 	// writes in between still falls inside this life (the Log starts at the latest send).
 	sentAt := time.Now().UTC()
@@ -378,7 +378,6 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				}
 			}
 		}
-		var current mediafiles.Slot
 		if err := database.Get(ctx, tx, "slots", slotID, &current); err != nil {
 			return err
 		}
@@ -457,6 +456,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	}
 	m.eventAt(ctx, dl, "download_sent", fmt.Sprintf("Sent %s to %s", rel.Name, d.Name), sentAt)
 	m.pushSeedGoal(ctx, d, *dl)
+	m.pauseSupersededMagnet(ctx, d, current.ActiveDownloadID, *dl)
 	for _, id := range moved {
 		m.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotDownloading})
 	}

@@ -8,6 +8,8 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 // The faster rule for dead or crawling torrents, off by default: a torrent
@@ -21,6 +23,8 @@ const (
 	SettingCrawlKBps    = "crawl_kbps"
 	SettingCrawlHours   = "crawl_hours"
 )
+
+const metadataTimeout = "stuck on metadata for "
 
 // crawlMark is where a torrent stood when its speed window started.
 type crawlMark struct {
@@ -89,7 +93,7 @@ func (m *Manager) deadReason(st settings, d domain.Download, j Job) string {
 		// From the last start or resume, as the stall timer: paused time never counts.
 		since := lastMoved(d)
 		if st.deadMetadata > 0 && now.Sub(since) >= st.deadMetadata {
-			return "stuck on metadata for " + hours(now.Sub(since))
+			return metadataTimeout + hours(now.Sub(since))
 		}
 		return ""
 	}
@@ -128,6 +132,86 @@ func stuckOnMetadata(j Job) bool {
 		return true
 	}
 	return j.State == StateDownloading && j.Size <= 0 && j.Progress == 0 && len(j.Files) == 0
+}
+
+// pauseSupersededMagnet keeps a retained magnet from waking up later and
+// downloading a second copy. Only the Slot's previous Download can qualify,
+// and only after its replacement is safely recorded.
+func (m *Manager) pauseSupersededMagnet(ctx context.Context, dr domain.Downloader, previous *int64, next domain.Download) {
+	if previous == nil || *previous == next.ID {
+		return
+	}
+	if dr.Adapter != "qbittorrent" || readOnlyFor(dr) || dr.Removed || dr.State == "disabled" || next.Category == "" || next.ExternalID == "" ||
+		next.ReleaseID == nil || len(next.SlotIDs) != 1 || next.PackFiles != nil {
+		return
+	}
+	if st := m.settings(ctx); st.removeFailed || !st.removeStalled || st.deadMetadata <= 0 {
+		return
+	}
+	db := m.Store.Read()
+	var old domain.Download
+	if database.Get(ctx, db, "downloads", *previous, &old) != nil || old.State != "failed" ||
+		old.StateReason == nil || !strings.HasPrefix(*old.StateReason, metadataTimeout) ||
+		old.DownloaderID != dr.ID || old.Category != next.Category || old.ExternalID == "" || strings.EqualFold(old.ExternalID, next.ExternalID) ||
+		old.ReleaseID == nil || *old.ReleaseID == *next.ReleaseID || len(old.SlotIDs) != 1 || old.SlotIDs[0] != next.SlotIDs[0] ||
+		old.Progress != 0 || len(old.FilesSeen) != 0 || old.PackFiles != nil || old.CleanedAt != nil {
+		return
+	}
+	if !mayPauseRelease(ctx, db, *old.ReleaseID) {
+		return
+	}
+	// Metadata, a tag or a manual change in the client may have arrived
+	// while the search ran. Leave the torrent alone on any uncertainty.
+	attempted := false
+	err := m.ControlEngine(ctx, dr, func(e Engine) error {
+		c, controls := e.(Controller)
+		inspector, inspects := e.(TorrentInspector)
+		if !controls || !inspects {
+			return nil
+		}
+		p, err := inspector.Properties(ctx, old.ExternalID)
+		if err != nil || p.Private == nil || *p.Private || p.Downloaded != 0 || p.Uploaded != 0 || p.Size != 0 || p.DoneAt != nil {
+			return err
+		}
+		j, err := e.Get(ctx, old.ExternalID)
+		if err != nil || !strings.EqualFold(j.ID, old.ExternalID) || strings.EqualFold(j.AltID, next.ExternalID) ||
+			j.Detail != "metaDL" || j.State != StateDownloading || j.Category != old.Category || len(j.Tags) != 0 ||
+			j.Progress != 0 || j.Size > 0 || len(j.Files) != 0 || j.DoneAt != 0 || j.AddedAt > old.UpdatedAt.Unix() {
+			return err
+		}
+		if l := j.Limits; l != nil && (l.Ratio != -2 || l.SeedingMinutes != -2 || l.InactiveMinutes != -2) {
+			return nil
+		}
+		if followed, err := mediafiles.FollowedDownloads(ctx, db); err != nil || followed[old.ID] {
+			return nil
+		}
+		attempted = true
+		return c.PauseItem(ctx, old.ExternalID)
+	})
+	if !attempted {
+		return
+	}
+	if err != nil {
+		m.event(ctx, &old, "download_changed", "Could not pause the old magnet in "+dr.Name+": "+firstLine(err.Error()))
+	} else {
+		m.event(ctx, &old, "download_changed", "Paused the magnet still waiting for metadata after sending its replacement to "+dr.Name)
+	}
+}
+
+// qBittorrent cannot know the private flag for certain until metadata
+// arrives. Respect the Source's rules and skip known private sites as well.
+func mayPauseRelease(ctx context.Context, db database.Querier, id int64) bool {
+	var rel domain.Release
+	var src domain.Source
+	if database.Get(ctx, db, "releases", id, &rel) != nil || rel.State != "turned_down" || releaseIsPack(rel) || rel.Parsed["freeleech"] == true ||
+		database.Get(ctx, db, "sources", rel.SourceID, &src) != nil || src.Limits.SeedGoal != nil || src.Limits.FreeleechOnly {
+		return false
+	}
+	if src.Format == "site" {
+		site, ok := sources.SiteByID(src.Extra["site"])
+		return ok && !site.Private
+	}
+	return src.Format == "torznab"
 }
 
 func (m *Manager) dropCrawlMark(id int64) {
