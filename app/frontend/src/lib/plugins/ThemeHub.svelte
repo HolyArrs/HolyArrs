@@ -661,7 +661,7 @@
 	.card.s3 :global(.pic) { box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.35); }
 	.card { transition: box-shadow 200ms ease, background-color 200ms ease; }
 	.card:is(:hover, :has(.open:focus-visible)) { z-index: 2; background: var(--surface-2); }
-	.card:has(.open:focus-visible) { outline: 2px solid var(--focus, var(--accent)); outline-offset: 3px; }
+	.card:has(.open:focus-visible) { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 3px; }
 	.card > .udot { position: absolute; top: 12px; right: 12px; width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 2px var(--surface-1); }
 	.udot.inl { display: inline-block; width: 7px; height: 7px; margin-left: 6px; border-radius: 50%; background: var(--accent); vertical-align: middle; }
 
@@ -687,7 +687,7 @@
 	}
 	.get { display: inline-flex; align-items: center; justify-content: center; gap: 5px; height: 32px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: var(--accent-fill, var(--accent)); color: var(--on-accent, #fff); font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
 	.get:hover:not(:disabled) { filter: brightness(1.08); }
-	.get:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+	.get:focus-visible { outline: 2px solid color-mix(in srgb, var(--text, #fff) 35%, transparent); outline-offset: 2px; }
 	.get:disabled { opacity: 0.55; cursor: default; }
 	.get.step { cursor: default; color: var(--ok-text, var(--text)); background: transparent; box-shadow: inset 0 0 0 1px var(--line); filter: none; }
 	.need { color: var(--text-muted); }
@@ -712,7 +712,7 @@
 	.shut { flex: none; }
 	.thead .tacts { flex: none; margin-inline-start: auto; align-self: flex-start; }
 	.tacts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
-	.tacts :global(.ui-btn) { height: 32px; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill); font-size: 13px; font-weight: 600; }
+	.tacts :global(.ui-btn) { height: 32px; min-height: 32px; padding: 0 14px; border-radius: var(--r-btn); font-size: 13px; font-weight: 600; }
 	.tabout { display: grid; gap: var(--s-2); }
 	.tabout h3 { margin: 0; font-size: 12px; font-weight: 600; color: var(--text-muted); }
 	.tabout p { margin: 0; overflow-wrap: anywhere; }
