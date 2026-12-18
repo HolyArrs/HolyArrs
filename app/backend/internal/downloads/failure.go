@@ -575,9 +575,11 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 	}
 	if next.State == "failed" && st.removeFailed && !leave {
 		if e, err := m.engine(ctx, dr); err == nil {
-			// Keep the files when the client itself reported the failure, so the user can look at them.
+			// Keep the files when a torrent client itself reported the failure, so the user can look at them.
+			// Usenet failures leave broken chunks in the client's incomplete folder once the history entry is removed.
 			// A stall keeps them too: the download may only have paused.
-			deleteFiles, kept := !strings.HasPrefix(reason, clientSaysPrefix) && !stalled, ""
+			clientKept := strings.HasPrefix(reason, clientSaysPrefix) && dr.Protocol != "usenet"
+			deleteFiles, kept := !clientKept && !stalled, ""
 			if deleteFiles {
 				if kept = m.sharedKeep(ctx, e, dr, []string{next.ExternalID})[next.ExternalID]; kept != "" {
 					deleteFiles = false
