@@ -345,6 +345,9 @@
 		.pact { order: 3; flex: 1 0 100%; margin-left: 0; flex-wrap: wrap; padding-bottom: 4px; }
 		.pact .xbt { flex-wrap: wrap; }
 		.dpane { height: min(60dvh, calc(100dvh - var(--tabbar, 56px) - env(safe-area-inset-bottom) - 340px), 520px) !important; }
+		/* On a short screen the title, tabs and buttons fill most of the sheet, so the whole sheet scrolls, not just the details under them. */
+		.dpane { overflow-y: auto; overscroll-behavior: contain; }
+		.pb { flex: none; overflow: visible; }
 		.grab { display: grid; place-items: center; order: -1; flex: 1 0 100%; height: 44px; margin: -13px 0; padding: 0; border: 0; background: none; cursor: grab; touch-action: none; }
 		.grab i { width: 40px; height: 4px; border-radius: calc(2px * var(--radius-scale, 1)); background: var(--line-strong, var(--text-muted)); }
 		.dpane.shut .grab { display: none; }
