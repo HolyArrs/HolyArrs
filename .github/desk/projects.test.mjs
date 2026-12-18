@@ -165,15 +165,12 @@ function fake({ deny = false } = {}) {
 test('test_sync_writes_both_projects', async () => {
   const gh = fake();
   const r = await syncProjects(gh, { log: () => {} });
-  // Both boards hold the PR, the open issue and the closed issue still in Reply (Reply on the Dashboard, New on the Roadmap).
-  assert.deepEqual(r, { Dashboard: { added: 2, moved: 1, archived: 0 }, Roadmap: { added: 2, moved: 1, archived: 0 } });
-  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-Reply'));
-  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && /Bugs/.test(w[2])));
-  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '1-New'));
-  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[1] === 'P2'));
+  // Both boards hold the PR and the open issue; the closed issue still in Reply comes off both (closed is closed).
+  assert.deepEqual(r, { Dashboard: { added: 2, moved: 0, archived: 1 }, Roadmap: { added: 2, moved: 0, archived: 1 } });
+  assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '2-old'));
+  assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
   assert.ok(gh.writes.some((w) => w[0] === 'addProjectV2ItemById' && w[1] === 'P2' && w[2] === 'I1'));
-  assert.ok(!gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '2-old'));
-  assert.ok(!gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
+  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '2-New')); // the open issue in Reply shows as New
 });
 
 test('test_sync_dry_writes_nothing', async () => {
@@ -186,15 +183,13 @@ test('test_sync_missing_permission_names_it', async () => {
   await assert.rejects(syncProjects(fake({ deny: true }), { log: () => {} }), /Projects \(write\)/);
 });
 
-test('test_closed_issue_in_reply_stays_on_dashboard_as_reply', () => {
-  const closed = { id: 'C', label: 'HolyArrs#5', repo: 'HolyArrs/HolyArrs', isPR: false, desk: 'Reply', closedReply: true };
-  assert.deepEqual(place(closed), { dashboard: 'Reply', roadmap: 'New', fieldOnly: false });
-  const dash = plan([closed], [{ itemId: 'iC', contentId: 'C', open: false, status: null }, { itemId: 'iX', contentId: 'X', open: false, status: 'New' }], 'dashboard');
-  assert.deepEqual(dash.move.map((m) => [m.itemId, m.status]), [['iC', 'Reply']]);
-  assert.deepEqual(dash.archive.map((a) => a.itemId), ['iX']);
-  const road = plan([closed], [{ itemId: 'rC', contentId: 'C', open: false, status: 'Bugs' }], 'roadmap');
-  assert.deepEqual(road.archive, []); // the Roadmap keeps the same card, shown as New
-  assert.deepEqual(road.move.map((m) => [m.itemId, m.status]), [['rC', 'New']]);
+test('test_closed_issue_comes_off_both_boards_even_in_reply', () => {
+  // Closed items are never in the open list, so a closed card (Desk Reply or not) is archived on both boards.
+  for (const which of ['dashboard', 'roadmap']) {
+    const p = plan([], [{ itemId: 'iC', contentId: 'C', open: false, status: 'New' }], which);
+    assert.deepEqual(p.archive.map((a) => a.itemId), ['iC']);
+    assert.deepEqual(p.move, []);
+  }
 });
 
 test('test_private_repo_never_reaches_roadmap', () => {
