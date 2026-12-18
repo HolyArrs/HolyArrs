@@ -92,37 +92,26 @@ func (l *Languages) fetchLists(ctx context.Context, last, lastBlock uint64) (*Li
 	return list, block, base, nil
 }
 
-// fetchList takes the signed languages list from ListURL first and from the
-// plugin list address when that host can't be reached, answers an error,
-// or serves a list that fails the signature or counter check.
+// fetchList takes the signed languages list from the language address.
 func (l *Languages) fetchList(ctx context.Context, last uint64) (*List, string, error) {
 	e := l.Engine
-	var first error
-	for _, base := range l.bases() {
-		raw, err := e.fetchFrom(ctx, base, "languages.json")
-		if err == nil {
-			var list *List
-			list, _, err = verifyWith(LanguageKeys(e.Keys), raw, KindLanguages, last)
-			if err == nil {
-				return list, base, nil
-			}
-			err = fmt.Errorf("language list: %w", err)
-		}
-		if first == nil {
-			first = err
-		}
-		if base != e.ListURL {
-			log.Printf("languages: %s: %v; trying %s", base, err, e.ListURL)
-		}
+	base := l.base()
+	raw, err := e.fetchFrom(ctx, base, "languages.json")
+	if err != nil {
+		return nil, "", err
 	}
-	return nil, "", first
+	list, _, err := verifyWith(LanguageKeys(e.Keys), raw, KindLanguages, last)
+	if err != nil {
+		return nil, "", fmt.Errorf("language list: %w", err)
+	}
+	return list, base, nil
 }
 
-// bases lists where language files come from: ListURL first when set, then
-// the plugin list address.
-func (l *Languages) bases() []string {
-	if l.ListURL == "" || l.ListURL == l.Engine.ListURL {
-		return []string{l.Engine.ListURL}
+// base is where language files come from: ListURL when set, else the
+// plugin list address.
+func (l *Languages) base() string {
+	if l.ListURL == "" {
+		return l.Engine.ListURL
 	}
-	return []string{l.ListURL, l.Engine.ListURL}
+	return l.ListURL
 }

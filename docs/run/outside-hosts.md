@@ -40,8 +40,7 @@ What the install sends is listed in [Metadata](../library/metadata.md#for-expert
 
 | Address | What for | When | Turn off or change |
 |---|---|---|---|
-| `plugins.holyarrs.com` | The signed plugin list, blocklist and plugin files, and language packs when `languages.holyarrs.com` can't be used | At start and every 6 hours, language packs once a day, and when you open Add-ons or install something | `HOLYARRS_PLUGIN_LIST_URL` |
-| `languages.holyarrs.com` | The signed language list and language packs | Once a day, and when you add or change a language | Follows `HOLYARRS_PLUGIN_LIST_URL`: only used while that is the default |
+| `plugins.holyarrs.com` | The signed plugin list, blocklist and plugin files, and language packs | At start and every 6 hours, language packs once a day, and when you open Add-ons or install something | `HOLYARRS_PLUGIN_LIST_URL` |
 | `themes.holyarrs.com` | The signed theme list, and theme files for preview and install | Only when an admin opens **Add-ons** > **Themes** or installs a theme | `HOLYARRS_THEME_LIST_URL` |
 | `indexers.holyarrs.com` | The signed list of built-in site cards, and each site's last check shown on **Add-ons** > **Indexers** | The card list about a minute after start, then daily; the check results when the Indexers tab opens, at most once an hour | `HOLYARRS_CARD_LIST_URL` for the card list. The check results have no switch |
 | `image.tmdb.org` | Posters and backdrops | When a picture is first saved, and to keep saved ones fresh | Always on. If it cannot be reached, the picture comes through the metadata server |

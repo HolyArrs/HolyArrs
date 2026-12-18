@@ -56,13 +56,12 @@ func startPlugins(ctx context.Context, c config, key []byte, appVersion string, 
 	return pe
 }
 
-// defaultLanguageListURL serves languages.json and the packs; the plugin
-// list address stays the fallback.
-const defaultLanguageListURL = "https://languages.holyarrs.com/"
+// defaultLanguageListURL serves languages.json and the packs.
+const defaultLanguageListURL = "https://api.holyarrs.com/addons/languages/"
 
 // newLanguages keeps the language packs in <config>/languages, fetched from
-// languages.holyarrs.com first (only when the plugin list address is the
-// default one) and checked with the same pinned keys.
+// api.holyarrs.com/addons/languages/ (only when the plugin list address is
+// the default one; a set address serves them as before) and checked with the same pinned keys.
 func newLanguages(c config, pe *plugins.Engine, upgraded func() bool) *plugins.Languages {
 	l := &plugins.Languages{Dir: filepath.Join(c.ConfigDir, "languages"), Engine: pe, Upgraded: upgraded}
 	if c.PluginListURL == defaultPluginListURL {
