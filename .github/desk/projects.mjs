@@ -2,10 +2,12 @@
 // the HolyArrs org: HolyArrs Dashboard (private, number 1) and HolyArrs Roadmap
 // (public, number 2). Adds what is missing, moves Status where it differs (pull
 // requests and other-repo issues only; see place) and
-// archives items that closed or merged (closed issues still in Reply stay on the Dashboard). Writes only what differs. Used by
+// archives items that closed or merged (closed issues still in Reply stay on both boards). Writes only what differs. Used by
 // desk.yml and locally for a dry check:
 //   GH_TOKEN=$(gh auth token) node .github/desk/projects.mjs --dry
-import { DESK_FIELD, ROADMAP_FIELD, NEEDS_INFO, STAGES, isUs, isBotLogin } from './decide.mjs';
+import { DESK_FIELD, ROADMAP_FIELD, NEEDS_INFO, CONFIRMED, FIXING, STAGES, isUs, isBotLogin } from './decide.mjs';
+
+const REQUESTS = '🙋 Requests';
 
 export const ORG = 'HolyArrs';
 export const DASHBOARD = 1;
@@ -53,24 +55,40 @@ function status(pr) {
 // Returns { dashboard, roadmap, fieldOnly }; null = not on that project.
 // fieldOnly: on the Roadmap, add the card but never set or move its Status.
 // The Dashboard Status always mirrors Desk, so issues and PRs group together.
+// The Roadmap holds the same cards as the Dashboard; only Reply and Waiting are
+// desk words. Reply shows publicly as New, Waiting as Needs info.
+export const publicStatus = (s) => (s === 'Reply' ? 'New' : s === 'Waiting' ? 'Needs info' : s);
+
+// Status of an issue in an add-on repo: an answer owed or a release wins, then the
+// stage label (Needs info -> Waiting, Confirmed/Fixing -> Bugs, Requests -> Voting), else New.
+function addonStatus(it) {
+  const s = status(it);
+  if (s === 'Reply' || s === 'Scheduled') return s;
+  const l = it.labels ?? [];
+  if (l.includes(NEEDS_INFO)) return 'Waiting';
+  if (l.includes(CONFIRMED) || l.includes(FIXING)) return 'Bugs';
+  if (l.includes(REQUESTS)) return 'Voting';
+  return 'New';
+}
+
 export function place(item) {
   // A closed issue whose Desk is still Reply is waiting on an answer: it stays on
   // the Dashboard with Status Reply, so the board can sort it to the top.
-  if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
+  if (item.closedReply) return { dashboard: 'Reply', roadmap: item.private ? null : 'New', fieldOnly: false };
   if (item.isPR) {
     const status = prStatus(item);
     if (!status) return { dashboard: null, roadmap: null, fieldOnly: false };
-    return { dashboard: status, roadmap: !item.private && isRelease(item.milestone) ? 'Scheduled' : null, fieldOnly: false };
+    return { dashboard: status, roadmap: item.private ? null : publicStatus(status), fieldOnly: false };
   }
-  // A PR is on the public Roadmap only while it is in a release; otherwise its linked issue shows the idea.
-  // The public Roadmap shows every open issue: untriaged ones under New.
+  // The public Roadmap holds the same cards as the Dashboard: every open issue and pull request.
   // Private repos (security-advisory forks and the like) never reach the public Roadmap.
   // Waiting on the reporter shows publicly as Needs info (board Status only; the
   // Roadmap issue field keeps the stage, since its options can't change without a reset).
   // Issues in the other repos get no Desk from the bot, so their Status comes from
   // the same rules as pull requests. A Desk or Roadmap value set by hand wins.
-  const own = item.repo && item.repo !== MAIN_REPO ? status(item) : 'New';
-  let roadmap = item.private ? null : item.roadmap ?? (['New', 'Scheduled'].includes(own) ? own : 'Planned');
+  const addon = !!item.repo && item.repo !== MAIN_REPO;
+  const own = addon ? addonStatus(item) : 'New';
+  let roadmap = item.private ? null : item.roadmap ?? (addon ? publicStatus(own) : 'New');
   if (roadmap && roadmap !== 'New' && item.labels?.includes(NEEDS_INFO)) roadmap = 'Needs info';
   return { dashboard: item.desk ?? own, roadmap, fieldOnly: false };
 }
