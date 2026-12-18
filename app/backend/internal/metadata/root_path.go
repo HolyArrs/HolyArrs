@@ -25,12 +25,17 @@ func (p *RootPath) RoundTrip(req *http.Request) (*http.Response, error) {
 	}
 	host := p.Host
 	if host == "" {
-		if u, err := url.Parse(DefaultServiceURL); err == nil {
-			host = u.Host
-		}
+		host = DefaultServiceURL
+	} else if !strings.Contains(host, "://") {
+		host = "https://" + host
 	}
+	want := ""
+	if u, err := url.Parse(host); err == nil {
+		want = u.Hostname()
+	}
+	// Hostname, not Host, so an explicit :443 still counts.
 	rest, ok := strings.CutPrefix(req.URL.Path, "/v1/")
-	if req.URL.Host != host || !ok {
+	if !strings.EqualFold(req.URL.Hostname(), want) || !ok {
 		return next.RoundTrip(req)
 	}
 	alt := req.Clone(req.Context())

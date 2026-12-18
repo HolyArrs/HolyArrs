@@ -259,7 +259,7 @@ func StableArtworkURL(url string) bool {
 		return false
 	}
 	switch p := u.Path; {
-	case strings.Contains(p, "/v1/img/"):
+	case metadata.HasPictureRoot(p, ""):
 		return u.Query().Get("v") == ""
 	case strings.Contains(p, "/v1/music/cover/"), strings.Contains(p, "/release-group/"), strings.Contains(p, "/release/"):
 		return true
@@ -683,7 +683,7 @@ func (c *ArtworkCache) rehome(raw string) string {
 		return raw
 	}
 	u, err := neturl.Parse(raw)
-	if err != nil || u.Scheme != "https" || u.User != nil || !strings.HasPrefix(u.Path, "/v1/img/") {
+	if err != nil || u.Scheme != "https" || u.User != nil || !hasRootPrefix(u.Path) {
 		return raw
 	}
 	own, err := neturl.Parse(c.Server)
@@ -695,6 +695,12 @@ func (c *ArtworkCache) rehome(raw string) string {
 		out += "?" + u.RawQuery
 	}
 	return out
+}
+
+// hasRootPrefix says path starts with one of the server's picture roots.
+func hasRootPrefix(path string) bool {
+	_, ok := metadata.CutPictureRoot(path)
+	return ok
 }
 
 // allowedAt says url itself is from an allowed place.
