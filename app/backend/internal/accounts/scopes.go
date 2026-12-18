@@ -64,6 +64,7 @@ var RoutePerms = map[string]webserver.Perm{
 	"PUT /api/v1/plugins/file-lock":                     webserver.NeedOwner,
 	"PUT /api/v1/plugins/net-lock":                      webserver.NeedOwner,
 	"PUT /api/v1/plugins/dev-mode":                      webserver.NeedOwner,
+	"PUT /api/v1/plugins/auto-updates":                  webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/dev-install":             webserver.NeedOwner,
 	"POST /api/v1/plugins/{id}/test-event":              webserver.NeedOwner,
 	"PUT /api/v1/plugins/{id}/test-versions":            webserver.NeedOwner,

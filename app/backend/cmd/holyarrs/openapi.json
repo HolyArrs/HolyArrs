@@ -30238,6 +30238,36 @@
         "x-holyarrs-scope": "admin"
       }
     },
+    "/api/v1/plugins/auto-updates": {
+      "put": {
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "on": {
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Saved; off, plugin, language and site card lists are fetched only on Refresh or install"
+          },
+          "400": {
+            "description": "Body is not {\"on\": true|false}"
+          }
+        },
+        "summary": "Turn Add-on updates on or off",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "owner",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/plugins/dev-mode": {
       "put": {
         "requestBody": {
