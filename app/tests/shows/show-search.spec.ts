@@ -32,7 +32,7 @@ async function openSeason(p: Page, name: string) {
 	return s;
 }
 
-const states = (s: Locator) => s.locator('.lib-ep-st');
+const states = (s: Locator) => s.locator('[data-testid="status-label"]');
 
 // The Pick a release sheet a season or episode button opened: Search now when nothing was searched yet, then All.
 async function sheetReleases(p: Page, label: string): Promise<Locator> {
