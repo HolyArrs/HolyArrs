@@ -386,12 +386,12 @@
 <style>
 	.rs { display: grid; gap: 14px; }
 	.rs-bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; row-gap: 8px; }
-	.rs-seg { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 7%, transparent); }
-	.rs-seg button { height: 30px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: none; color: var(--text); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
+	.rs-seg { display: inline-flex; padding: 3px; border-radius: calc(14px * var(--radius-scale, 1)); background: color-mix(in srgb, var(--text) 7%, transparent); }
+	.rs-seg button { height: 30px; padding: 0 14px; border: 0; border-radius: calc(10px * var(--radius-scale, 1)); background: none; color: var(--text); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
 	.rs-seg button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	@media (pointer: coarse) { .rs-seg button { height: 40px; } }
 	.rs-seg button.on { background: var(--surface-1, var(--bg)); color: var(--text); box-shadow: 0 1px 3px color-mix(in srgb, var(--shade, #000) 18%, transparent); }
-	.rs-search, .rs-primary { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
+	.rs-search, .rs-primary { display: inline-flex; align-items: center; gap: 7px; height: 34px; padding: 0 14px; border: 0; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 8%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
 	.rs-primary { height: 40px; padding: 0 18px; background: var(--text); color: var(--bg); font-size: 14px; }
 	.rs-run { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: var(--r-card); background: color-mix(in srgb, var(--info) 12%, transparent); font: 500 13px/1.3 var(--font-ui); }
 	.rs-spin { width: 14px; height: 14px; border-radius: calc(99px * var(--radius-scale, 1)); border: 2px solid color-mix(in srgb, var(--info) 30%, transparent); border-top-color: var(--info); animation: spin .8s linear infinite; }
@@ -422,10 +422,10 @@
 	.rs-name { font: 600 14px/1.35 var(--font-ui); overflow: hidden; overflow-wrap: anywhere; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
 	.rs-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; }
 	.rs-sort { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); }
-	.rs-sort select, .rs-q { height: 34px; padding: 0 12px; border: 0; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); }
+	.rs-sort select, .rs-q { height: 34px; padding: 0 12px; border: 0; border-radius: var(--r-btn); background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text); font: 600 13px/1 var(--font-ui); }
 	.rs-q { flex: 1 1 160px; min-width: 0; }
 	.rs-chips { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 6px; color: var(--text-muted); font: 600 12.5px/1 var(--font-ui); }
-	.rs-chips button { height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); border-radius: var(--r-pill); background: none; color: var(--text); font: 600 12.5px/1 var(--font-ui); cursor: pointer; }
+	.rs-chips button { height: 30px; padding: 0 12px; border: 1px solid color-mix(in srgb, var(--text) 18%, transparent); border-radius: var(--r-btn); background: none; color: var(--text); font: 600 12.5px/1 var(--font-ui); cursor: pointer; }
 	.rs-chips button.on { background: var(--text); color: var(--bg); border-color: transparent; }
 	.rs-all { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 	.rs-warn { color: var(--wait-text); font: 600 12.5px/1.35 var(--font-ui); }
@@ -433,7 +433,7 @@
 	.rs-more { justify-self: center; }
 	.rs-acts { display: inline-flex; align-items: center; gap: 12px; }
 	.rs-words-open { font: 600 13px/1 var(--font-ui); }
-	.rs-words { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 4px 0 14px; border-radius: var(--r-pill); background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text-muted); }
+	.rs-words { display: flex; align-items: center; gap: 8px; height: 42px; padding: 0 4px 0 14px; border-radius: 14px; background: color-mix(in srgb, var(--text) 7%, transparent); color: var(--text-muted); }
 	.rs-words:focus-within { box-shadow: var(--focus-ring); }
 	.rs-wq { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: none; color: var(--text); font: 600 14px/1 var(--font-ui); outline: none; }
 	@media (pointer: coarse) { .rs-x { width: 44px; height: 44px; } .rs-choose, .rs-sort select, .rs-q { height: 44px; } .rs-chips button { height: 40px; } }
@@ -455,10 +455,10 @@
 	.rs-why.fail { color: var(--fail-text); }
 	.rs-why.hold, .rs-why.warn { color: var(--wait-text); }
 	.rs-act { display: flex; align-items: center; gap: 8px; flex: none; }
-	.rs-choose { height: 34px; padding: 0 16px; border: 0; border-radius: var(--r-pill); background: var(--text); color: var(--bg); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
+	.rs-choose { height: 34px; padding: 0 16px; border: 0; border-radius: var(--r-btn); background: var(--text); color: var(--bg); font: 600 13px/1 var(--font-ui); cursor: pointer; white-space: nowrap; }
 	.rs-choose.quiet { background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
 	.rs-choose.warn { background: var(--wait); color: #111; }
-	.rs-x { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--r-pill); background: none; color: var(--text-muted); cursor: pointer; }
+	.rs-x { display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: var(--r-btn); background: none; color: var(--text-muted); cursor: pointer; }
 	.rs-x:hover { background: color-mix(in srgb, var(--text) 8%, transparent); }
 	.rs-empty { display: grid; justify-items: center; gap: 6px; padding: 48px 16px; text-align: center; color: var(--text); }
 	.rs-empty p { margin: 0; max-width: 34ch; }
