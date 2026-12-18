@@ -3,6 +3,8 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Changed
+- Add-ons (plugins, themes, languages and indexers) now all download from one address, api.holyarrs.com/addons.
 
 ## [1.4.5] - 2026-12-17
 ### Changed

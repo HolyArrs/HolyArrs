@@ -2,7 +2,8 @@
 // the HolyArrs org: HolyArrs Dashboard (private, number 1) and HolyArrs Roadmap
 // (public, number 2). Adds what is missing, moves Status where it differs (pull
 // requests and other-repo issues only; see place) and
-// archives items that closed or merged, on both boards. Writes only what differs. Used by
+// archives items that closed or merged, on both boards (a closed issue still in Reply
+// stays on the Dashboard as Reply, off the Roadmap). Writes only what differs. Used by
 // desk.yml and locally for a dry check:
 //   GH_TOKEN=$(gh auth token) node .github/desk/projects.mjs --dry
 import { DESK_FIELD, ROADMAP_FIELD, NEEDS_INFO, CONFIRMED, FIXING, STAGES, isUs, isBotLogin } from './decide.mjs';
@@ -72,6 +73,9 @@ function addonStatus(it) {
 }
 
 export function place(item) {
+  // A closed issue whose Desk is still Reply is waiting on our answer: it stays on
+  // the Dashboard as Reply and never shows on the public Roadmap.
+  if (item.closedReply) return { dashboard: 'Reply', roadmap: null, fieldOnly: false };
   if (item.isPR) {
     const status = prStatus(item);
     if (!status) return { dashboard: null, roadmap: null, fieldOnly: false };
@@ -150,6 +154,15 @@ function prFields(n) {
   };
 }
 
+// Closed issues in this repo still in Reply. Search can't filter on Desk, so it
+// reads closed issues updated in the last 90 days (a pending answer means a
+// recent comment) and keeps the Reply ones.
+export async function listClosedReply(github, now = new Date()) {
+  const since = new Date(now.getTime() - 90 * 86400e3).toISOString().slice(0, 10);
+  const rows = await listOpen(github, `repo:${MAIN_REPO} is:issue is:closed updated:>=${since}`);
+  return rows.filter((r) => r.desk === 'Reply').map((r) => ({ ...r, closedReply: true }));
+}
+
 export async function listOpen(github, q = `org:${ORG} is:open`) {
   const out = [];
   let cursor = null;
@@ -199,8 +212,8 @@ async function write(github, query, vars) {
 }
 
 export async function syncProjects(github, { dry = false, log = console.log } = {}) {
-  // Only open items; closed ones (any Desk value) come off both boards like any closed item.
-  const open = await listOpen(github);
+  // Open items, plus closed issues still in Reply (Dashboard only); every other closed item comes off.
+  const open = [...await listOpen(github), ...await listClosedReply(github)];
   const result = {};
   for (const [name, number, which] of [['Dashboard', DASHBOARD, 'dashboard'], ['Roadmap', ROADMAP, 'roadmap']]) {
     const proj = await readProject(github, number);

@@ -165,10 +165,12 @@ function fake({ deny = false } = {}) {
 test('test_sync_writes_both_projects', async () => {
   const gh = fake();
   const r = await syncProjects(gh, { log: () => {} });
-  // Both boards hold the PR and the open issue; the closed issue still in Reply comes off both (closed is closed).
-  assert.deepEqual(r, { Dashboard: { added: 2, moved: 0, archived: 1 }, Roadmap: { added: 2, moved: 0, archived: 1 } });
+  // Both boards hold the PR and the open issue; the closed issue still in Reply stays on the
+  // Dashboard (moved to Reply) and comes off the Roadmap.
+  assert.deepEqual(r, { Dashboard: { added: 2, moved: 1, archived: 0 }, Roadmap: { added: 2, moved: 0, archived: 1 } });
   assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '2-old'));
-  assert.ok(gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
+  assert.ok(!gh.writes.some((w) => w[0] === 'archiveProjectV2Item' && w[2] === '1-old'));
+  assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[1] === 'P1' && w[2] === '1-Reply'));
   assert.ok(gh.writes.some((w) => w[0] === 'addProjectV2ItemById' && w[1] === 'P2' && w[2] === 'I1'));
   assert.ok(gh.writes.some((w) => w[0] === 'updateProjectV2ItemFieldValue' && w[2] === '2-New')); // the open issue in Reply shows as New
 });
@@ -252,4 +254,15 @@ test('an issue in another repo takes its Status from its stage label, and a hand
   assert.deepEqual(where({ desk: 'Voting', roadmap: 'Voting' }), ['Voting', 'Voting']);
   // The main repo still follows its fields only.
   assert.deepEqual(where({ repo: MAIN }), ['New', 'New']);
+});
+
+test('test_closed_issue_in_reply_stays_on_dashboard_off_roadmap', () => {
+  const closed = { id: 'C', label: 'HolyArrs#5', repo: MAIN, isPR: false, desk: 'Reply', closedReply: true };
+  assert.deepEqual(place(closed), { dashboard: 'Reply', roadmap: null, fieldOnly: false });
+  const dash = plan([closed], [{ itemId: 'iC', contentId: 'C', open: false, status: null }, { itemId: 'iX', contentId: 'X', open: false, status: 'New' }], 'dashboard');
+  assert.deepEqual(dash.move.map((m) => [m.itemId, m.status]), [['iC', 'Reply']]);
+  assert.deepEqual(dash.archive.map((a) => a.itemId), ['iX']);
+  const road = plan([closed], [{ itemId: 'rC', contentId: 'C', open: false, status: 'New' }], 'roadmap');
+  assert.deepEqual(road.archive.map((a) => a.itemId), ['rC']);
+  assert.deepEqual(plan([closed], [], 'roadmap').add, []);
 });
