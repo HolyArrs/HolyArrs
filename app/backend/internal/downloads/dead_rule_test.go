@@ -204,10 +204,8 @@ func TestPauseSupersededTorrent(t *testing.T) {
 	}
 }
 
-// A retry may choose the first torrent again. It could have been paused by
-// HolyArrs or by the owner, so never leave the slot silently waiting for it.
-func TestRetryRetainedPause(t *testing.T) {
-	ctx := context.Background()
+func retainedPause(t *testing.T) (*world, *Manager) {
+	t.Helper()
 	w, m := setup(t)
 	letChange(t, m)
 	w.setting(t, SettingRemoveFailed, "false")
@@ -217,6 +215,14 @@ func TestRetryRetainedPause(t *testing.T) {
 	w.fake.set(hash, map[string]any{"state": "stoppedDL", "category": "holyarrs"})
 	w.exec(t, "UPDATE slots SET state='chosen', chosen_release_id=? WHERE id=?", w.relID, w.slotID)
 	w.exec(t, "UPDATE releases SET state='chosen' WHERE id=?", w.relID)
+	return w, m
+}
+
+// A retry may choose the first torrent again. It could have been paused by
+// HolyArrs or by the owner, so never leave the slot silently waiting for it.
+func TestRetryRetainedPause(t *testing.T) {
+	ctx := context.Background()
+	w, m := retainedPause(t)
 	steps := len(w.fake.steps)
 	if err := m.HandleGrab(ctx, grabRun(w, 1)); err != nil {
 		t.Fatal(err)
@@ -224,6 +230,52 @@ func TestRetryRetainedPause(t *testing.T) {
 	sl := w.slot(t)
 	if sl.ActiveDownloadID != nil || sl.State != mediafiles.SlotNeedsADecision || sl.LastReason == nil || !strings.Contains(*sl.LastReason, "paused") || len(w.fake.steps) != steps {
 		t.Fatalf("retry left slot %s, reason %v, steps %v", sl.State, sl.LastReason, w.fake.steps[steps:])
+	}
+}
+
+// A single-slot decision would leave other episodes chosen indefinitely.
+func TestPausedRetrySkipsPack(t *testing.T) {
+	w, m := retainedPause(t)
+	rel := domain.Release{Parsed: map[string]any{"kind": map[string]any{"value": "season_pack"}}}
+	dr := domain.Downloader{ID: 1, Adapter: "qbittorrent"}
+	j := Job{ID: hash, Detail: "stoppedDL"}
+	if err := m.pausedRetry(context.Background(), dr, domain.Release{}, w.slotID, j); err != errPausedRetry {
+		t.Fatalf("single retry: %v", err)
+	}
+	if err := m.pausedRetry(context.Background(), dr, rel, w.slotID, j); err != nil {
+		t.Fatalf("pack received a single-slot refusal: %v", err)
+	}
+}
+
+// Losing either write must leave a pending attempt for the next pass.
+func TestPausedRetryWriteFailure(t *testing.T) {
+	for _, tc := range []struct{ table, state string }{
+		{"slots", "needs_a_decision"},
+		{"downloader_attempts", "resolved"},
+	} {
+		t.Run(tc.table, func(t *testing.T) {
+			ctx := context.Background()
+			w, m := retainedPause(t)
+			before := w.slot(t)
+			steps := len(w.fake.steps)
+			w.exec(t, "CREATE TRIGGER fail_write BEFORE UPDATE OF state ON "+tc.table+" WHEN NEW.state='"+tc.state+"' BEGIN SELECT RAISE(ABORT, 'blocked write'); END")
+			if err := m.HandleGrab(ctx, grabRun(w, 1)); err == nil || !strings.Contains(err.Error(), "blocked write") {
+				t.Fatalf("expected write error, got %v", err)
+			}
+			a, err := unfinishedAttempt(ctx, w.s.Read(), w.relID, w.slotID)
+			sl := w.slot(t)
+			if err != nil || a == nil || a.State != "pending" || sl.State != mediafiles.SlotChosen || sl.ActiveDownloadID == nil || before.ActiveDownloadID == nil || *sl.ActiveDownloadID != *before.ActiveDownloadID {
+				t.Fatalf("partial write: attempt %v, error %v, slot %+v", a, err, sl)
+			}
+			w.exec(t, "DROP TRIGGER fail_write")
+			w.advance(notArrivedGrace + time.Minute)
+			m.settleAttempts(ctx)
+			a, err = unfinishedAttempt(ctx, w.s.Read(), w.relID, w.slotID)
+			sl = w.slot(t)
+			if err != nil || a != nil || sl.ActiveDownloadID != nil || sl.State != mediafiles.SlotNeedsADecision || sl.LastReason == nil || *sl.LastReason != "not sent: "+errPausedRetry.Error() || len(w.fake.steps) != steps {
+				t.Fatalf("recovery: attempt %v, error %v, slot %+v, steps %v", a, err, sl, w.fake.steps)
+			}
+		})
 	}
 }
 

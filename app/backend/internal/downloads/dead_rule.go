@@ -203,8 +203,16 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 		if err != nil || sameJob(live, j.ID) || sameJob(live, j.AltID) || !stillStuck(old, j, p, stalled) {
 			return err
 		}
-		// The checks above can take several requests. An edit or a failed
-		// replacement invalidates the original permission to pause.
+		// The replacement or the owner's permission can change during inspection.
+		again, err := e.Get(ctx, next.ExternalID)
+		if err != nil || !strings.EqualFold(again.ID, live.ID) || again.Category != next.Category ||
+			!replacementReady(again) || sameJob(again, j.ID) || sameJob(again, j.AltID) {
+			return err
+		}
+		now := m.settings(ctx)
+		if now.removeFailed || !now.removeStalled || !stalled && now.deadMetadata <= 0 {
+			return nil
+		}
 		var current domain.Downloader
 		if database.Get(ctx, db, "downloaders", dr.ID, &current) != nil || readOnlyFor(current) || current.Removed || current.State == "disabled" ||
 			current.URL != dr.URL || !exclusiveRetry(ctx, db, old.ID, next.ID, j) || m.Generation(dr.ID) != gen {

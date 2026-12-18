@@ -51,6 +51,9 @@ type AddRequest struct {
 	Skip map[string]bool
 	// Stopped adds the torrent without starting it, so its files can be chosen first (qBittorrent).
 	Stopped bool
+	// confirmed receives the job when qBittorrent finds it by lookup after an add.
+	// A successful new add leaves it empty, even when intentionally stopped.
+	confirmed *Job
 }
 
 // File is one file inside a download.

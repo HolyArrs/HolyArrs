@@ -37,8 +37,8 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	var te *TagsError
 	if errors.As(err, &te) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
 		// Retry cannot fix a tag mismatch, an outside torrent or a paused retry.
-		if m.grabDecision(ctx, r.Job.Subject.ID, int64(relID), err, domain.Actor{Kind: "job", ID: r.Job.ID}) == nil {
-			m.publish("slot", map[string]any{"id": r.Job.Subject.ID, "state": mediafiles.SlotNeedsADecision, "reason": err.Error(), "not_sent": true})
+		if saveErr := m.grabDecision(ctx, r.Job.Subject.ID, int64(relID), err, domain.Actor{Kind: "job", ID: r.Job.ID}); saveErr != nil {
+			return saveErr
 		}
 		r.SetResult(map[string]any{"not_sent": err.Error()})
 		return nil

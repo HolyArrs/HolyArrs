@@ -160,6 +160,15 @@ func (q *Qbittorrent) Health(ctx context.Context) (Health, error) {
 	return h, nil
 }
 
+// Keep the state seen at confirmation so the caller can check a paused retry
+// without another round trip to the client.
+func (r AddRequest) confirmedID(j Job) string {
+	if r.confirmed != nil {
+		*r.confirmed = j
+	}
+	return j.ID
+}
+
 // addRefused handles an add qBittorrent took nothing from. A torrent it already
 // has in our category counts as a failure too, so it is looked for first; otherwise the no is
 // about the torrent itself (debrid stand-ins send it when the provider refuses
@@ -167,7 +176,7 @@ func (q *Qbittorrent) Health(ctx context.Context) (Health, error) {
 func (q *Qbittorrent) addRefused(ctx context.Context, hash string, r AddRequest) (string, error) {
 	if r.Category != "" && releasename.ValidInfoHash(hash) && !r.Skip[hash] {
 		if j, err := q.Get(ctx, hash); err == nil && sameCategory(j.Category, r.Category) && !r.Skip[j.ID] {
-			return j.ID, nil
+			return r.confirmedID(j), nil
 		}
 	}
 	return "", releaseRefused{"qbittorrent refused the torrent"}
@@ -283,7 +292,7 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 				continue
 			}
 			if getErr == nil && sameCategory(j.Category, r.Category) && !r.Skip[j.ID] {
-				return j.ID, nil
+				return r.confirmedID(j), nil
 			}
 			break
 		}
