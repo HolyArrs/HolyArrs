@@ -62,13 +62,15 @@ type CalendarEntry struct {
 	// A movie, for the words under its card: genres, length (Runtime),
 	// directors, the top-billed cast, the movie series it belongs to, and
 	// its cinema day and first day out to watch at home (digital or disc).
-	Genres     []string   `json:"genres,omitempty"`
-	Directors  []string   `json:"directors,omitempty"`
-	Cast       []string   `json:"cast,omitempty"`
-	Collection string     `json:"collection,omitempty"`
-	Studio     string     `json:"studio,omitempty"`
-	CinemaDate *time.Time `json:"cinema_date,omitempty"`
-	HomeDate   *time.Time `json:"home_date,omitempty"`
+	Genres       []string   `json:"genres,omitempty"`
+	Directors    []string   `json:"directors,omitempty"`
+	Cast         []string   `json:"cast,omitempty"`
+	Collection   string     `json:"collection,omitempty"`
+	Studio       string     `json:"studio,omitempty"`
+	CinemaDate   *time.Time `json:"cinema_date,omitempty"`
+	DigitalDate  *time.Time `json:"digital_date,omitempty"`
+	PhysicalDate *time.Time `json:"physical_date,omitempty"`
+	HomeDate     *time.Time `json:"home_date,omitempty"`
 	// An album: its length in minutes (every track with a known length),
 	// and its place among the artist's releases of the same kind (1 for the
 	// first album; extra kinds such as live or compilation are not counted).
@@ -109,6 +111,8 @@ func movieDetails(e *CalendarEntry, t mediafiles.Title, series map[int64]string)
 	e.Collection = series[t.ID]
 	e.Studio = t.Studio
 	e.CinemaDate = t.CinemaDate
+	e.DigitalDate = t.DigitalDate
+	e.PhysicalDate = t.PhysicalDate
 	for _, d := range []*time.Time{t.DigitalDate, t.PhysicalDate} {
 		if d != nil && (e.HomeDate == nil || d.Before(*e.HomeDate)) {
 			e.HomeDate = d

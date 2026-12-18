@@ -67,8 +67,18 @@ func (h *Handlers) calendar(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
+	libraryEmpty := false
+	if len(out) == 0 {
+		var one int
+		err := h.Store.Read().QueryRowContext(r.Context(), "SELECT 1 FROM titles WHERE state != 'removed' LIMIT 1").Scan(&one)
+		if err != nil && err != sql.ErrNoRows {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		libraryEmpty = err == sql.ErrNoRows
+	}
 	answer := map[string]any{"from": from.Format("2006-01-02"), "to": to.Format("2006-01-02"), "titles": titles, "dates": out,
-		"my_follows": mine, "people": people}
+		"my_follows": mine, "people": people, "library_empty": libraryEmpty}
 	if personal {
 		answer["personal"] = true
 	}
