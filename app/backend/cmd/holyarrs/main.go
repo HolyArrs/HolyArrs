@@ -7,6 +7,7 @@ import (
 	"fmt"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/arrapi"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/updates"
 
 	"io"
 	"log"
@@ -28,6 +29,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/requests"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/downloads"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/health"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
@@ -381,6 +383,14 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		}
 		return err
 	})
+	// HolyArrs addresses set by the Docker settings are blocked in offline mode too;
+	// one pointing at any other host (the owner's own) is left alone.
+	for _, u := range []string{metadata.ServiceURL(), c.PluginListURL, c.CardListURL, c.ThemeListURL, updates.DefaultURL} {
+		outbound.AddHolyArrsURL(u)
+	}
+	if outbound.Offline() {
+		log.Printf("network: %s is on: no calls to HolyArrs servers (metadata, add-on and app updates)", outbound.EnvOffline)
+	}
 	hosted, err := metadata.NewHosted(vault)
 	if err != nil {
 		return fmt.Errorf("metadata server: %w", err)
@@ -699,8 +709,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Plugins stop before run returns, so none outlives HolyArrs (also in safe mode, where one can still be started by hand).
 	pe := startPlugins(ctx, c, key, version, phooks, sender)
 	pluginEvents.Store(pe)
+	uc.MetadataOn, uc.AddonUpdatesOn = hosted.Modes.Server, pe.AutoUpdatesOn
 	defer pe.StopAll()
-	go cardUpdates(c).Run(ctx)
+	go cardUpdates(c, pe).Run(ctx)
 	au.SetPluginThemes(pe.Themes)
 	packs := newThemePacks(c, pe, au)
 	langs := newLanguages(c, pe, func() bool { return accounts.HasOwner(ctx, s.Read()) })

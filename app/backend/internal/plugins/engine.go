@@ -13,9 +13,14 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
 
 // Engine refusals.
+
+// ErrOfflineNotStarted: HOLYARRS_OFFLINE=on starts no plugin process.
+var ErrOfflineNotStarted = errors.New("not started: offline mode is on")
 var (
 	ErrNoKey     = errors.New("plugin signing key not set yet")
 	ErrNotLinux  = errors.New("plugins run only on Linux")
@@ -244,6 +249,12 @@ type Overview struct {
 	// DevMode is on when the owner runs unsigned plugins from DevDir.
 	DevMode bool   `json:"dev_mode"`
 	DevDir  string `json:"dev_dir,omitempty"`
+	// AutoUpdates is false when HOLYARRS_ADDON_UPDATES=off or offline mode
+	// stops the automatic list, language and site-card checks.
+	AutoUpdates bool `json:"auto_updates"`
+	// Offline is HOLYARRS_OFFLINE=on: nothing is fetched from HolyArrs, so
+	// Refresh, installs and updates are turned off.
+	Offline bool `json:"offline,omitempty"`
 	// LanguagePacks are the language packs' download numbers, when known;
 	// that card is not a listed plugin.
 	LanguagePacks *Stat    `json:"language_packs,omitempty"`
@@ -272,6 +283,7 @@ func (e *Engine) List(ctx context.Context) (*Overview, error) {
 		ov.DevDir = e.DevDir()
 	}
 	e.showNetLock(ov, st)
+	ov.AutoUpdates, ov.Offline = e.AutoUpdatesOn(), outbound.Offline()
 	if !st.BlockCheckedAt.IsZero() {
 		at := st.BlockCheckedAt
 		ov.BlocklistCheckedAt = &at
@@ -334,6 +346,9 @@ func (e *Engine) List(ctx context.Context) (*Overview, error) {
 			p.Version = in.Version
 		}
 		_, p.Running = e.procs[id]
+		if outbound.Offline() && !p.Running && (in.Enabled || listsReason(in.DisabledReason)) {
+			p.DisabledReason = ErrOfflineNotStarted.Error()
+		}
 		p.ThemeWarnings = e.savedThemes(id).Warnings
 		im := e.readManifest(id)
 		e.showAccess(p, in, im)
@@ -394,6 +409,9 @@ func (e *Engine) cachedList(ctx context.Context) (raw []byte, bad bool) {
 // none); an update keeps what was approved and is held at start when it
 // asks for more.
 func (e *Engine) Install(ctx context.Context, id string, approve ...ApproveInput) (*Installed, error) {
+	if outbound.Offline() {
+		return nil, outbound.ErrOffline
+	}
 	if err := e.init(); err != nil {
 		return nil, err
 	}
@@ -603,6 +621,9 @@ func (e *Engine) Start(ctx context.Context, id string) error {
 // with the request that started it. A failed start disables the plugin with
 // the reason.
 func (e *Engine) start(id string) error {
+	if outbound.Offline() {
+		return ErrOfflineNotStarted // stays enabled: it starts once offline mode is off
+	}
 	e.mu.Lock()
 	defer e.mu.Unlock()
 	if _, ok := e.procs[id]; ok {
@@ -756,12 +777,20 @@ func (e *Engine) dropKept() {
 // StartEnabled starts every enabled plugin at app start. A plugin that
 // fails its start checks is disabled by them and logged.
 func (e *Engine) StartEnabled() {
-	e.prefetchStats() // the Plugins page shows the numbers on its first view
+	if e.AutoUpdatesOn() {
+		e.prefetchStats() // the Plugins page shows the numbers on its first view
+	}
 	if _, err := os.Stat(e.Dir); errors.Is(err, os.ErrNotExist) {
 		return // nothing installed yet
 	}
 	if err := e.init(); err != nil {
 		log.Printf("plugins: %v", err)
+		return
+	}
+	if outbound.Offline() {
+		// Nothing starts and the lists can't be checked: leave every plugin
+		// as it is, so all start again once offline mode is off.
+		log.Printf("plugins: %v", ErrOfflineNotStarted)
 		return
 	}
 	cacheOK := e.cacheOK()
@@ -778,7 +807,9 @@ func (e *Engine) StartEnabled() {
 			log.Printf("plugins: %s not started: %v", id, ErrNotLinux)
 			continue
 		}
-		if err := e.start(id); err != nil {
+		if err := e.start(id); errors.Is(err, ErrOfflineNotStarted) {
+			log.Printf("plugins: %s %v", id, err)
+		} else if err != nil {
 			log.Printf("plugins: %s not started, disabled: %v", id, err)
 		}
 	}

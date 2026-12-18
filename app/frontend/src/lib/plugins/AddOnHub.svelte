@@ -29,6 +29,7 @@
 		rowid,
 		testid,
 		onrefresh,
+		offline = false,
 		add,
 		action,
 		art,
@@ -74,6 +75,8 @@
 		rowid: string;
 		testid: string;
 		onrefresh: () => Promise<void>;
+		/** Offline mode is on: Refresh is turned off with the note. */
+		offline?: boolean;
 		/** The + button, when there is something to add by hand. */
 		add?: { label: string; href?: string; onclick?: () => void };
 		/** The main button of one item; big in its window. */
@@ -167,7 +170,7 @@
 {/snippet}
 
 {#snippet tools()}
-	<span class="cap" data-testid="{testid}-refresh"><IconButton icon="refresh" label={t('plugins.refreshList')} class="hrefresh" disabled={refreshing} aria-busy={refreshing || undefined} onclick={refresh} /></span>
+	<span class="cap" data-testid="{testid}-refresh"><IconButton icon="refresh" label={offline ? `${t('plugins.refreshList')}: ${t('plugins.offline')}` : t('plugins.refreshList')} class="hrefresh" disabled={refreshing || offline} aria-busy={refreshing || undefined} onclick={refresh} /></span>
 	{#if filterItems.length}<span class="cap" data-testid="{testid}-filter"><Menu label={t('plugins.filter')} variant="icon" icon="sliders" items={filterItems} width={220} align="end" /></span>{/if}
 	<span class="cap" data-testid="{testid}-mode"><IconButton icon={modeNow.icon} label={t(modeNow.label)} onclick={nextMode} /></span>
 {/snippet}
