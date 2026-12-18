@@ -513,6 +513,7 @@
 		{#if vw < 768}{@render addBtn()}{@render pageTools()}{/if}
 	</div>
 	<SegBar label={t('accounts.theme.hub.cats')} testid="themes-tabs" bind:value={tab} options={[{ id: 'all', label: t('plugins.tabAll') }, ...tabs.map((c) => ({ id: c.id, label: catLabel(c.id) }))]} />
+	{#if offline}<p class="offnote xs muted" data-testid="themes-offline">{t('plugins.offline')}</p>{/if}
 	<div class="plist" role="region" aria-label={t('accounts.theme.hub.themes')}>
 		{#if !loaded && !shown.length}<p class="small muted">…</p>
 		{:else if shown.length === 0 && view !== 'list'}
@@ -606,6 +607,7 @@
 	:global(:is(.btools, .blead)) .cap :global(.ui-btn) { height: 42px; padding-inline: 16px; border: 0; border-radius: var(--r-pill); background: none; box-shadow: none; }
 	.ptools .cap :global(.ui-btn) { height: 44px; border-radius: var(--r-btn); }
 	:global(.ui-srow.tabs) { grid-column: 1 / -1; margin-block: calc(var(--s-1) * -1); }
+	.offnote { grid-column: 1 / -1; margin: 0; }
 	.plist { grid-column: 1 / -1; outline: none; container-type: inline-size; }
 
 	.sech { margin: var(--s-4) 0 var(--s-1); font-size: 15px; font-weight: 600; letter-spacing: normal; }

@@ -135,6 +135,8 @@ func (h *LanguageHandlers) pack(w http.ResponseWriter, r *http.Request) {
 
 func failLanguage(w http.ResponseWriter, err error) {
 	switch {
+	case offlineFetch(err):
+		webserver.Fail(w, http.StatusConflict, offlineMessage)
 	case errors.Is(err, ErrNotListed):
 		webserver.Fail(w, http.StatusNotFound, "no pack for this language and app version")
 	case errors.Is(err, ErrNoKey):

@@ -117,6 +117,8 @@ func NewHosted(v *secrets.Vault) (*Hosted, error) {
 		log.Printf("metadata: %s is not full, own or off, so lookups are off", EnvMode)
 	case modes.Locked():
 		log.Printf("metadata: details come from %s (set by the Docker settings)", modes.Current())
+	case modes.OffByOffline():
+		log.Printf("metadata: off, because offline mode is on (%s)", outbound.EnvOffline)
 	case h.OwnKey:
 		log.Printf("metadata: TMDB directly with the key from the environment")
 	default:
