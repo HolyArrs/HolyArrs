@@ -52,6 +52,9 @@
   <picture><source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/HolyArrs/.github/main/profile/hero-dark.webp"><img src="https://raw.githubusercontent.com/HolyArrs/.github/main/profile/hero-light.webp" width="100%" alt="HolyArrs Explore: hover a title and the trailer plays" /></picture>
 </p>
 
+> [!NOTE]
+> **HolyArrs is young and still in beta.** Run it next to your current setup and tell us what breaks on [Discord](https://discord.com/invite/mthsvesKpC) or in [an issue](https://github.com/HolyArrs/HolyArrs/issues/new/choose).
+
 <a id="quick-start"></a>
 
 ## 🚀 Running in two minutes
@@ -151,6 +154,18 @@ Someone asks for a title. HolyArrs searches your Indexers, picks the best releas
 - **Downloaders:** qBittorrent, Transmission, Deluge, rTorrent, aria2, SABnzbd, NZBGet
 - **Media servers:** Plex, Jellyfin, Emby, Silo (preview), Kodi, Navidrome/Subsonic
 - **Indexers:** built-in torrent sites, any Torznab or Newznab indexer, or your Prowlarr or Jackett
+
+## 🧩 Add-ons
+
+Make HolyArrs yours with add-ons, each in its own repository:
+
+| | |
+|---|---|
+| 🔌 **[Plugins](https://holyarrs.com/add-ons/plugins/)** | 14 plugins that add features. [HolyArrs-Plugins](https://github.com/HolyArrs/HolyArrs-Plugins) |
+| 🎨 **[Themes](https://holyarrs.com/add-ons/themes/)** | 5 themes that change the look. [HolyArrs-Themes](https://github.com/HolyArrs/HolyArrs-Themes) |
+| 🌍 **[Languages](https://holyarrs.com/add-ons/languages/)** | 75 languages, English included. [HolyArrs-Languages](https://github.com/HolyArrs/HolyArrs-Languages) |
+| 🔎 **[Indexers](https://holyarrs.com/add-ons/indexers/)** | 11 built-in sites. [HolyArrs-Indexers](https://github.com/HolyArrs/HolyArrs-Indexers) |
+| 📦 **[Templates](https://holyarrs.com/add-ons/templates/)** | Install templates for your platform. [HolyArrs-Templates](https://github.com/HolyArrs/HolyArrs-Templates) |
 
 <a id="moving"></a>
 
