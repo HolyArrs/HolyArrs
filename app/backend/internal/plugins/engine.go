@@ -13,6 +13,8 @@ import (
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 )
 
 // Engine refusals.
@@ -244,9 +246,12 @@ type Overview struct {
 	// DevMode is on when the owner runs unsigned plugins from DevDir.
 	DevMode bool   `json:"dev_mode"`
 	DevDir  string `json:"dev_dir,omitempty"`
-	// AutoUpdates is "Add-on updates": off, lists and packs are fetched only
-	// when someone opens Add-ons or installs.
+	// AutoUpdates is false when HOLYARRS_ADDON_UPDATES=off or offline mode
+	// stops the automatic list, language and site-card checks.
 	AutoUpdates bool `json:"auto_updates"`
+	// Offline is HOLYARRS_OFFLINE=on: nothing is fetched from HolyArrs, so
+	// Refresh, installs and updates are turned off.
+	Offline bool `json:"offline,omitempty"`
 	// LanguagePacks are the language packs' download numbers, when known;
 	// that card is not a listed plugin.
 	LanguagePacks *Stat    `json:"language_packs,omitempty"`
@@ -275,10 +280,7 @@ func (e *Engine) List(ctx context.Context) (*Overview, error) {
 		ov.DevDir = e.DevDir()
 	}
 	e.showNetLock(ov, st)
-	ov.AutoUpdates = AutoUpdatesEnv()
-	if st.AutoUpdates != nil {
-		ov.AutoUpdates = *st.AutoUpdates
-	}
+	ov.AutoUpdates, ov.Offline = e.AutoUpdatesOn(), outbound.Offline()
 	if !st.BlockCheckedAt.IsZero() {
 		at := st.BlockCheckedAt
 		ov.BlocklistCheckedAt = &at
@@ -401,6 +403,9 @@ func (e *Engine) cachedList(ctx context.Context) (raw []byte, bad bool) {
 // none); an update keeps what was approved and is held at start when it
 // asks for more.
 func (e *Engine) Install(ctx context.Context, id string, approve ...ApproveInput) (*Installed, error) {
+	if outbound.Offline() {
+		return nil, outbound.ErrOffline
+	}
 	if err := e.init(); err != nil {
 		return nil, err
 	}

@@ -7,6 +7,7 @@ import (
 	"os"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 )
 
@@ -17,6 +18,9 @@ const RefreshEvery = 30 * time.Second
 // Refresh fetches the signed plugin lists now, as the 6-hour check does,
 // and says whether a newer plugin list or blocklist came.
 func (e *Engine) Refresh(ctx context.Context) (changed bool, err error) {
+	if outbound.Offline() {
+		return false, outbound.ErrOffline
+	}
 	if err := e.init(); err != nil {
 		return false, err
 	}
@@ -32,7 +36,7 @@ func (e *Engine) Refresh(ctx context.Context) (changed bool, err error) {
 		return false, err
 	}
 	// Plugins waiting on a check start, as after the 6-hour one; with
-	// "Add-on updates" off this press is the only check.
+	// HOLYARRS_ADDON_UPDATES=off this press is the only check.
 	e.startAfterCheck()
 	after, err := e.store.Load()
 	if err != nil {

@@ -116,7 +116,6 @@ var routeOwners = map[string]Owner{
 	"PUT /api/v1/plugins/file-lock":                     Core,
 	"PUT /api/v1/plugins/net-lock":                      Core,
 	"PUT /api/v1/plugins/dev-mode":                      Core,
-	"PUT /api/v1/plugins/auto-updates":                  Core,
 	"POST /api/v1/plugins/{id}/dev-install":             Core,
 	"POST /api/v1/plugins/{id}/test-event":              Core,
 	"PUT /api/v1/plugins/{id}/test-versions":            Core,

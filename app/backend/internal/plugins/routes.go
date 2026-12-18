@@ -40,7 +40,6 @@ func (h *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("PUT /api/v1/plugins/file-lock", sessionOnly(h.fileLock))
 	m.HandleFunc("PUT /api/v1/plugins/net-lock", sessionOnly(h.netLock))
 	m.HandleFunc("PUT /api/v1/plugins/dev-mode", sessionOnly(h.devMode))
-	m.HandleFunc("PUT /api/v1/plugins/auto-updates", sessionOnly(h.autoUpdates))
 	m.HandleFunc("POST /api/v1/plugins/{id}/dev-install", sessionOnly(h.devInstall))
 	m.HandleFunc("POST /api/v1/plugins/{id}/test-event", sessionOnly(h.testEvent))
 	m.HandleFunc("PUT /api/v1/plugins/{id}/test-versions", sessionOnly(h.testVersions))
@@ -201,25 +200,6 @@ func (h *Handlers) devMode(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if err := h.Engine.SetDevMode(*body.On); err != nil {
-		fail(w, err)
-		return
-	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"on": *body.On})
-}
-
-// autoUpdates turns "Add-on updates" on or off.
-func (h *Handlers) autoUpdates(w http.ResponseWriter, r *http.Request) {
-	if !h.ready(w) {
-		return
-	}
-	var body struct {
-		On *bool `json:"on"`
-	}
-	if err := json.NewDecoder(http.MaxBytesReader(w, r.Body, 1<<10)).Decode(&body); err != nil || body.On == nil {
-		webserver.Fail(w, http.StatusBadRequest, `send {"on": true} or {"on": false}`)
-		return
-	}
-	if err := h.Engine.SetAutoUpdates(*body.On); err != nil {
 		fail(w, err)
 		return
 	}

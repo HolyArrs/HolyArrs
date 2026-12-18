@@ -38,20 +38,22 @@ What the install sends is listed in [Metadata](../library/metadata.md#for-expert
 
 ## What turns each off
 
-Metadata and add-on updates are separate. Turning one off leaves the other as it is.
+Set `HOLYARRS_OFFLINE=on` for zero calls to HolyArrs. It covers every row below and never touches your own services (indexers, download clients, media servers, Tailscale). The other switches work on their own too; metadata and add-on updates are separate.
 
-| Path | Feature | What turns it off |
+| Address | Feature | What turns it off |
 |---|---|---|
-| `api.holyarrs.com/v1/...` | Title, show and music details, charts, ratings, the **Public address** check | **Where details come from** set to **Your own keys** or **Off** in **Settings > Posters & Info**, or `HOLYARRS_METADATA_MODE` |
-| Plugin list, blocklist (`plugins.holyarrs.com`, later `api.holyarrs.com/addons/...`) | Checks for new and blocked plugins every 6 hours | **Add-on updates** off, in the filter menu on **Add-ons**, or `HOLYARRS_ADDON_UPDATES=off` |
-| `languages.json` and language packs | Keeps language packs current once a day | **Add-on updates** off, or `HOLYARRS_ADDON_UPDATES=off` |
-| Site card list (`indexers.holyarrs.com`, later `api.holyarrs.com/addons/indexers/indexers.json`) | New and fixed built-in indexer sites once a day | **Add-on updates** off, or `HOLYARRS_ADDON_UPDATES=off` |
-| Theme list and files | Only when someone opens **Add-ons > Themes** or installs a theme | Not opening Themes |
-| Plugin files, theme files, language packs you pick | Only when you install or update one | Not installing |
-| Plugin download numbers and indexer site checks | Only while **Add-ons** is open | Not opening Add-ons |
-| `updates.holyarrs.com` | HolyArrs update check | **Tell me about new versions** on **Status**, or `HOLYARRS_UPDATE_CHECK=off` |
+| `api.holyarrs.com/v1/...`, `/metadata` | Title, show and music details, charts, ratings, the install count | **Where details come from** set to **Your own keys** or **Off** in **Settings > Posters & Info**, `HOLYARRS_METADATA_MODE`, or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/cdn-cgi/trace`, `/v1/ip` | The **Public address** check | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com` pictures | Picture fallback when `image.tmdb.org` fails | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/addons/...`, `plugins.holyarrs.com` | Plugin list and blocklist, every 6 hours | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
+| `languages.json` and language packs | Keeps language packs current once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
+| `indexers.holyarrs.com`, `api.holyarrs.com/addons/indexers/...` | Built-in indexer site list once a day | `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on` |
+| `themes.holyarrs.com`, theme files | Only when someone opens **Add-ons > Themes** or installs a theme | Not opening Themes, or `HOLYARRS_OFFLINE=on` |
+| Plugin files, theme files, language packs you pick | Only when you install or update one | Not installing, or `HOLYARRS_OFFLINE=on` |
+| Plugin download numbers and indexer site checks | Only while **Add-ons** is open | Not opening Add-ons, or `HOLYARRS_OFFLINE=on` |
+| `updates.holyarrs.com` | HolyArrs update check | **Tell me about new versions** on **Status**, `HOLYARRS_UPDATE_CHECK=off`, or `HOLYARRS_OFFLINE=on` |
 
-With **Add-on updates** off, nothing is fetched for add-ons until someone presses **Refresh** on **Add-ons** or installs something. A first start of a new version then shows English until the packs are fetched. Plugins that wait for a list check start after a **Refresh**.
+With `HOLYARRS_ADDON_UPDATES=off`, nothing is fetched for add-ons until someone presses **Refresh** on **Add-ons** or installs something. A first start of a new version then shows English until the packs are fetched. With `HOLYARRS_OFFLINE=on`, **Refresh**, installs and **Check now** are turned off and say so. **Status** shows each of Metadata, Add-on updates and App update checks as on or off.
 
 ## Other addresses
 
