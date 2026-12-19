@@ -37,7 +37,7 @@ func ServiceURL() string {
 // TMDBPath is where the metadata server answers TMDB reads with TMDB's own
 // JSON; a TMDB client with this base and an installation credential works
 // unchanged.
-const TMDBPath = "/v1/tmdb"
+const TMDBPath = "/metadata/v1/tmdb"
 
 // Base is the server origin, without a trailing slash.
 func (s *Service) Base() string { return s.base }
@@ -96,7 +96,7 @@ func (h *serviceHold) backOff(now time.Time) {
 func (s *Service) register(ctx context.Context) (string, error) {
 	ctx, cancel := context.WithTimeout(ctx, 15*time.Second)
 	defer cancel()
-	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, s.base+"/v1/installations", http.NoBody)
+	req, _ := http.NewRequestWithContext(ctx, http.MethodPost, s.base+"/metadata/v1/installations", http.NoBody)
 	req.Header.Set("Accept", "application/json")
 	resp, err := s.http.Do(req)
 	if err != nil {
