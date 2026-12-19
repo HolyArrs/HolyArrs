@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: çevrimdışı mod.** Tek bir ayar, HolyArrs'ın kendi sunucularına yapılan her çağrıyı durdurur. [Yenilikler](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: daha az takılan indirme.** Ölü ve duran torrentler, Usenet içe aktarmaları ve meta veri başlığı düzeltildi. [Yenilikler](https://holyarrs.com/whats-new/)
 
 > HolyArrs'ındaki her afiş, fragman ve puan, kendim çalıştırıp ödediğim bir sunucudan geliyor; böylece herkes için ücretsiz kalıyor. HolyArrs film gecene biraz güzellik kattıysa, sponsor olmak hepimiz için ışıkları açık tutar 💛
 >

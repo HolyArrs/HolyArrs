@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="ስፖንሰሮች"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: ከመስመር ውጭ ሁነታ።** አንድ ቅንብር ወደ HolyArrs የራሱ አገልጋዮች የሚደረጉ ጥሪዎችን ሁሉ ያቆማል። [አዲስ ነገሮችን ይመልከቱ](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: ጥቂት የተቀረቀሩ ውርዶች።** የሞቱና የቆሙ ቶረንቶች፣ የዩዝኔት ማስመጣቶች እና የሜታዳታ ባነር ተስተካክለዋል። [አዲስ ነገሮችን ይመልከቱ](https://holyarrs.com/whats-new/)
 
 > በእርስዎ HolyArrs ውስጥ ያለው እያንዳንዱ ፖስተር፣ ትሬለር እና ነጥብ እኔ ራሴ ከማስኬደው እና ከምከፍልበት አገልጋይ ይመጣል፤ ስለዚህ ለሁሉም ሰው ነፃ ሆኖ ይቀጥላል። HolyArrs የፊልም ምሽትዎን ትንሽ የተሻለ ካደረገው፣ አንድ ስፖንሰር ለሁላችንም መብራቱን እንዲበራ ያደርጋል 💛
 >

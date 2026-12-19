@@ -2,10 +2,9 @@ package metadata
 
 import "strings"
 
-// pictureRoots are the two roots the server serves stored pictures under:
-// /v1/img/ (every app so far) and /metadata/img/ (where links move once
-// app versions before 1.4.6 retire). The app accepts both.
-var pictureRoots = []string{"/v1/img/", "/metadata/img/"}
+// pictureRoots are the roots of stored pictures: /metadata/v1/img/, the one
+// the server answers with.
+var pictureRoots = []string{"/metadata/v1/img/"}
 
 // CutPictureRoot cuts a picture root off the start of path and returns the
 // rest ({kind}/{id}/{file}).
