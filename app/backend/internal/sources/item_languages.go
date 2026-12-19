@@ -73,6 +73,9 @@ func withSourceAudio(p releasename.Result, it Item) releasename.Result {
 			p.Audio.Channels = a.Channels
 		}
 	}
+	if p.Audio.Format == a.Format && p.Audio.Channels == "" {
+		p.Audio.Channels = a.Channels
+	}
 	if a.Atmos && p.Audio.Format == a.Format {
 		p.Audio.Atmos = true
 	}
@@ -88,9 +91,17 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 		}
 	}
 	it.AudioListed = src.Extra[extraSiteKind] == siteUnit3D
+	it.Audio = storedAudio(parsed)
+}
+
+// storedAudio takes back the audio track a Source's report named for a
+// stored Release; the zero value when it named none.
+func storedAudio(parsed map[string]any) releasename.Audio {
+	var a releasename.Audio
 	if m, ok := parsed["source_audio"].(map[string]any); ok {
-		it.Audio.Format, _ = m["format"].(string)
-		it.Audio.Channels, _ = m["channels"].(string)
-		it.Audio.Atmos, _ = m["atmos"].(bool)
+		a.Format, _ = m["format"].(string)
+		a.Channels, _ = m["channels"].(string)
+		a.Atmos, _ = m["atmos"].(bool)
 	}
+	return a
 }

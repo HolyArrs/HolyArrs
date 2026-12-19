@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -171,6 +172,9 @@ func parseUnit3D(body []byte) ([]Item, error) {
 		}
 		it.AudioListed = len(it.Languages) > 0
 		it.Audio = mediaInfoAudio(x.MediaInfo)
+		if it.Audio.Format == "" {
+			it.Audio = bdInfoAudio(x.BDInfo)
+		}
 		if n := x.IMDb.num(); n > 0 {
 			it.IMDb = strconv.FormatInt(n, 10)
 		}
@@ -234,7 +238,9 @@ func mediaInfoAudio(report string) releasename.Audio {
 		if audio && !done && !strings.Contains(strings.ToLower(title), "commentary") {
 			if f := mediaInfoAudioFormat(format, commercial); f != "" {
 				out.Format, out.Channels = f, mediaInfoChannels(channels)
-				out.Atmos = strings.Contains(strings.ToLower(commercial), "atmos") || strings.Contains(strings.ToLower(format), "joc")
+				// JOC (E-AC-3) and 16-ch (TrueHD) are how MediaInfo marks Atmos without a commercial name.
+				f := strings.ToLower(format)
+				out.Atmos = strings.Contains(strings.ToLower(commercial), "atmos") || strings.Contains(f, "joc") || strings.Contains(f, "16-ch")
 				done = true
 			}
 		}
@@ -281,7 +287,7 @@ func mediaInfoAudioFormat(format, commercial string) string {
 		switch {
 		case strings.Contains(c, "dts:x"), strings.Contains(c, "dts-x"):
 			return "dts_x"
-		case strings.Contains(c, "master audio"):
+		case strings.Contains(c, "master audio"), strings.Contains(f, "xll"):
 			return "dts_hd_ma"
 		}
 		return "dts"
@@ -293,6 +299,8 @@ func mediaInfoAudioFormat(format, commercial string) string {
 		return "opus"
 	case strings.HasPrefix(f, "mpeg audio"):
 		return "mp3"
+	case f == "pcm":
+		return "lpcm"
 	}
 	return ""
 }
@@ -340,6 +348,69 @@ func bdInfoLanguages(report string) []string {
 }
 
 var bdColumns = regexp.MustCompile(`\s{2,}`)
+
+// bdInfoAudio reads the main audio track of a disc's BDInfo report: the
+// first non-commentary line of the quick summary ("Audio: English / Dolby
+// TrueHD/Atmos Audio / 7.1 / ...") or of the full report's AUDIO table.
+func bdInfoAudio(report string) releasename.Audio {
+	table := false
+	for _, line := range strings.Split(report, "\n") {
+		line = strings.TrimSpace(line)
+		if strings.Contains(strings.ToLower(line), "commentary") {
+			continue
+		}
+		var codec, rest string
+		if r, ok := strings.CutPrefix(line, "Audio:"); ok {
+			// Fields are split by " / ": a codec name holds a bare "/" ("Dolby TrueHD/Atmos Audio").
+			parts := strings.Split(r, " / ")
+			if len(parts) < 2 {
+				continue
+			}
+			codec, rest = parts[1], strings.Join(parts[2:], " / ")
+		} else if strings.HasSuffix(line, ":") && line == strings.ToUpper(line) {
+			table = line == "AUDIO:"
+			continue
+		} else if cols := bdColumns.Split(line, -1); table && len(cols) >= 4 && cols[0] != "Codec" && !strings.HasPrefix(cols[0], "---") {
+			codec, rest = cols[0], cols[3]
+		} else {
+			continue
+		}
+		if a := bdCodecAudio(codec, rest); a.Format != "" {
+			return a
+		}
+	}
+	return releasename.Audio{}
+}
+
+// bdCodecAudio maps a BDInfo codec name and the text after it (channels
+// first, as in "7.1 / 48 kHz") to an audio track.
+func bdCodecAudio(codec, rest string) releasename.Audio {
+	c := strings.ToLower(codec)
+	var a releasename.Audio
+	switch {
+	case strings.Contains(c, "truehd"):
+		a.Format = "truehd"
+	case strings.Contains(c, "dts:x"), strings.Contains(c, "dts-x"):
+		a.Format = "dts_x"
+	case strings.Contains(c, "dts-hd master"):
+		a.Format = "dts_hd_ma"
+	case strings.Contains(c, "dts"):
+		a.Format = "dts"
+	case strings.Contains(c, "digital plus"):
+		a.Format = "eac3"
+	case strings.Contains(c, "dolby digital"):
+		a.Format = "ac3"
+	case strings.Contains(c, "lpcm"):
+		a.Format = "lpcm"
+	default:
+		return a
+	}
+	a.Atmos = strings.Contains(c, "atmos")
+	if ch := strings.TrimSpace(strings.Split(rest, " / ")[0]); slices.Contains([]string{"1.0", "2.0", "5.1", "7.1"}, ch) {
+		a.Channels = ch
+	}
+	return a
+}
 
 // unit3dDownload is a download link: /torrent/download/<id>.<rsskey>.
 var unit3dDownload = regexp.MustCompile(`^(.*/torrent/download/)(\d+)\.[^/?#]+$`)
