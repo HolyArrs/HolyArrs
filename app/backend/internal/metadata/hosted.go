@@ -131,7 +131,7 @@ func (s *Service) register(ctx context.Context) (string, error) {
 }
 
 // Health answers whether the metadata server is up, asking its cheap
-// /readyz at most once per TTL (default a minute).
+// /metadata/v1/readyz at most once per TTL (default a minute).
 type Health struct {
 	Service *Service
 	TTL     time.Duration
@@ -164,7 +164,7 @@ func (h *Health) ask(ctx context.Context) error {
 	// Waiting at our own Gate is not the server being down.
 	ctx, cancel := afterGate(ctx, 5*time.Second)
 	defer cancel()
-	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, h.Service.base+"/readyz", nil)
+	req, _ := http.NewRequestWithContext(ctx, http.MethodGet, h.Service.base+"/metadata/v1/readyz", nil)
 	resp, err := h.Service.http.Do(req)
 	if err != nil {
 		return err
