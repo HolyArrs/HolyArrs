@@ -501,3 +501,81 @@ func TestUsenetClientFailureDeletesFiles(t *testing.T) {
 		})
 	}
 }
+
+// NZBGet gets the history command that also clears the failed job's folder.
+func TestUsenetClientFailureDeletesNZBGetFiles(t *testing.T) {
+	w, m := setup(t)
+	f, base := startNZBGet(t)
+	n := NewNZBGet(base, f.user, f.pass, nil)
+	ext, err := n.Add(context.Background(), ownSource(AddRequest{URL: nzbSource(t), Name: "bad", Category: "holyarrs", OperationKey: "bad", AllowLocal: true}))
+	if err != nil {
+		t.Fatal(err)
+	}
+	f.mu.Lock()
+	h := f.groups[0]
+	f.groups = nil
+	h["NZBID"], h["Status"] = 909, "FAILURE/PAR"
+	f.history = []map[string]any{h}
+	f.mu.Unlock()
+	m.Engine = func(domain.Downloader) (Engine, error) { return NewNZBGet(base, f.user, f.pass, nil), nil }
+	drID := w.addDownloader(t, &domain.Downloader{
+		Name: "Lab NZBGet", Adapter: "nzbget", Protocol: "usenet",
+		URL: base, Category: "holyarrs", Priority: 1, AfterImport: "leave",
+		State: "ok", AllowLocal: true,
+	})
+	dr := w.downloader(t, drID)
+	d := domain.Download{DownloaderID: drID, ExternalID: ext, ReleaseID: ptr(w.relID), SlotIDs: []int64{w.slotID}, State: "downloading"}
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		var err error
+		d.ID, err = database.Insert(tx, "downloads", &d, domain.System)
+		if err != nil {
+			return err
+		}
+		_, err = tx.Exec("UPDATE slots SET state = 'downloading', active_download_id = ? WHERE id = ?", d.ID, w.slotID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	reason := clientSaysPrefix + "Par repair failed"
+	next := d
+	next.State, next.StateReason = "failed", &reason
+	if !m.failed(context.Background(), dr, d, next, m.settings(context.Background()), domain.System) {
+		t.Fatal("failed returned false")
+	}
+	f.mu.Lock()
+	defer f.mu.Unlock()
+	if len(f.edits) != 1 || f.edits[0] != "HistoryFinalDelete" {
+		t.Fatalf("edits %v, want [HistoryFinalDelete]", f.edits)
+	}
+}
+
+// A Usenet Downloader that cannot delete files still drops the failed job, keeping them.
+func TestUsenetClientFailureFallsBackToKeepFiles(t *testing.T) {
+	w, m := setup(t)
+	c := &noDeleteClient{}
+	m.Engine = func(domain.Downloader) (Engine, error) { return c, nil }
+	drID := w.addDownloader(t, &domain.Downloader{
+		Name: "Lab Usenet plugin", Adapter: "sabnzbd", Protocol: "usenet",
+		URL: "http://127.0.0.1:1", Category: "holyarrs", Priority: 1, AfterImport: "leave",
+		State: "ok", AllowLocal: true,
+	})
+	dr := w.downloader(t, drID)
+	d := domain.Download{DownloaderID: drID, ExternalID: sabBad, ReleaseID: ptr(w.relID), SlotIDs: []int64{w.slotID}, State: "downloading"}
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		var err error
+		d.ID, err = database.Insert(tx, "downloads", &d, domain.System)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	reason := clientSaysPrefix + "Repair failed"
+	next := d
+	next.State, next.StateReason = "failed", &reason
+	m.failed(context.Background(), dr, d, next, m.settings(context.Background()), domain.System)
+	if got := c.calls(); len(got) != 2 || !got[0] || got[1] {
+		t.Fatalf("removes %v, want [true false]", got)
+	}
+	if n := countEvents(t, w, "download_not_removed", d.ID); n != 0 {
+		t.Fatalf("%d not-removed lines", n)
+	}
+}
