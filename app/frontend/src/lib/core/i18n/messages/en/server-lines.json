@@ -1387,7 +1387,6 @@
 	"server.plugins.plugins-are-not-set-up-in": "plugins are not set up in this build",
 	"server.accounts.finish-setup-on-the-home-network": "Finish setup on the home network first.",
 	"server.accounts.api-key-changed": "API key {label} changed",
-	"server.accounts.only-the-owner-and-admins-may-2": "only the owner and admins may change a key, signed in",
 	"server.metadata.your-router-or-vpn-is-sending": "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list.",
 	"server.metadata.your-router-or-vpn-is-sending-2": "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list. If that doesn't help, set HOLYARRS_ALLOW_FAKEIP=1 and restart HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "send {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
@@ -2930,5 +2929,12 @@
 	"server.mediaservers.tautulli-did-not-answer-check-the": "Tautulli did not answer. Check the address and the API key",
 	"server.mediaservers.tautulli-keeps-plex-history-only": "Tautulli keeps Plex history only",
 	"server.mediaservers.the-tautulli-address-must-be-an": "the Tautulli address must be an http or https link, like http://192.168.1.10:8181",
-	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them"
+	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them",
+	"server.accounts.sign-in-to-change-a-key-line": "sign in to change a key; a key cannot change one",
+	"server.accounts.sign-in-to-make-an-api": "sign in to make an API key; a key cannot make one",
+	"server.accounts.an-ai-key-needs-the-settings": "an AI key needs the settings permission, as connecting an AI app does",
+	"server.accounts.you-hold-as-many-api-keys": "you hold as many API keys as a person may; revoke one first",
+	"server.accounts.sign-in-to-revoke-an-api": "sign in to revoke an API key; a key cannot revoke one",
+	"server.accounts.that-label-is-kept-for-the": "that label is kept for the calendar link",
+	"server.accounts.sign-in-to-remove-an-app": "sign in to remove an app sign-in; a key cannot remove one"
 }
