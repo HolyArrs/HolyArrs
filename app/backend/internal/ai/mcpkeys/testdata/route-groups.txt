@@ -322,6 +322,7 @@ GET /api/v1/settings/status settings
 GET /api/v1/settings/subtitles settings
 GET /api/v1/settings/subtitles/translator settings
 GET /api/v1/settings/theme settings
+GET /api/v1/settings/theme-songs settings
 GET /api/v1/settings/theme/css settings
 GET /api/v1/settings/title-defaults settings
 GET /api/v1/settings/trailers settings
@@ -368,6 +369,8 @@ GET /api/v1/titles/{id}/rename see
 GET /api/v1/titles/{id}/search-outcome see
 GET /api/v1/titles/{id}/seasons see
 GET /api/v1/titles/{id}/subtitles see
+GET /api/v1/titles/{id}/theme-song see
+GET /api/v1/titles/{id}/theme-song/candidates/{candidate}/preview see
 GET /api/v1/titles/{id}/trailer see
 GET /api/v1/titles/{id}/versions/{vid}/relink see
 GET /api/v1/trailer/batch see
@@ -725,6 +728,7 @@ POST /api/v1/subtitles/{id}/turn-down control
 POST /api/v1/system/key-kit admin
 POST /api/v1/theme-packs/import add
 POST /api/v1/theme-packs/{id} add
+POST /api/v1/theme-songs/fill add
 POST /api/v1/titles add
 POST /api/v1/titles/delete delete
 POST /api/v1/titles/refresh add
@@ -742,6 +746,8 @@ POST /api/v1/titles/{id}/rescan control
 POST /api/v1/titles/{id}/search control
 POST /api/v1/titles/{id}/seasons/{number}/pack-next add
 POST /api/v1/titles/{id}/subtitles/clean delete
+POST /api/v1/titles/{id}/theme-song add
+POST /api/v1/titles/{id}/theme-song/choose add
 POST /api/v1/titles/{id}/trailer add
 POST /api/v1/titles/{id}/versions add
 POST /api/v1/titles/{id}/versions/{vid}/adopt add
@@ -855,6 +861,7 @@ PUT /api/v1/settings/simkl-key settings
 PUT /api/v1/settings/subtitles settings
 PUT /api/v1/settings/subtitles/translator settings
 PUT /api/v1/settings/theme settings
+PUT /api/v1/settings/theme-songs settings
 PUT /api/v1/settings/theme/css settings
 PUT /api/v1/settings/title-defaults settings
 PUT /api/v1/settings/trailers settings
@@ -878,6 +885,7 @@ PUT /api/v1/titles/{id}/keep add
 PUT /api/v1/titles/{id}/leftovers/{fid} add
 PUT /api/v1/titles/{id}/seasons/{number} add
 PUT /api/v1/titles/{id}/subtitle-wish add
+PUT /api/v1/titles/{id}/theme-song/file add
 PUT /api/v1/titles/{id}/versions/{vid} add
 PUT /api/v1/titles/{id}/watched add
 PUT /api/v1/users/new-people admin

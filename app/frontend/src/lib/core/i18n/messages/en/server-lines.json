@@ -2934,5 +2934,14 @@
 	"server.downloads.could-not-pause-the-old-torrent": "Could not pause the old torrent in {name}: {error}",
 	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
-	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed"
+	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
+	"server.health.fill-theme-songs": "fill theme songs",
+	"server.health.find-theme-song": "find theme song",
+	"server.health.save-theme-song": "save theme song",
+	"server.library.could-not-do-that-with-the": "could not do that with the theme song",
+	"server.library.could-not-read-the-setting": "could not read the setting",
+	"server.library.could-not-read-the-theme-song": "could not read the theme song",
+	"server.library.the-file-is-not-mp3-audio": "the file is not MP3 audio",
+	"server.library.the-file-is-too-large-for": "the file is too large for a theme song",
+	"server.library.the-provider-did-not-give-playable": "the provider did not give playable audio"
 }
