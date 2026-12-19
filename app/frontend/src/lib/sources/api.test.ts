@@ -46,7 +46,7 @@ describe('sources', () => {
 	it('round-trips a saved Source through the form', () => {
 		const b = formBody(formFrom(saved));
 		expect(b.api_key).toBe('••••••••');
-		expect(b.limits).toEqual({ searches_per_window: 100, window_seconds: 7200, gap_ms: 0, timeout_ms: 15000, seed_goal: {} });
+		expect(b.limits).toEqual({ searches_per_window: 100, grabs_per_window: 0, window_seconds: 7200, gap_ms: 0, timeout_ms: 15000, seed_goal: {} });
 		expect(b.use_for).toEqual({ feed: true, auto_search: false, hand_search: true });
 		expect(b.priority).toBe(10);
 		expect(b.proxy).toBe('socks5://me@10.0.0.2:1080');
@@ -194,10 +194,12 @@ describe('seed goal (#948)', () => {
 	});
 });
 
-it('keeps a pick limit set elsewhere when the form is saved (#1719)', () => {
+it('sends the pick limit from the form and 0 clears it', () => {
 	const src = { ...saved, limits: { ...saved.limits, grabs_per_window: 7 } };
-	expect((formBody(formFrom(src)).limits as { grabs_per_window?: number }).grabs_per_window).toBe(7);
-	expect(formBody(formFrom(saved)).limits).not.toHaveProperty('grabs_per_window');
+	const f = formFrom(src);
+	expect((formBody(f).limits as { grabs_per_window?: number }).grabs_per_window).toBe(7);
+	expect((formBody({ ...f, grabs_per_window: 0 }).limits as { grabs_per_window?: number }).grabs_per_window).toBe(0);
+	expect((formBody(formFrom(saved)).limits as { grabs_per_window?: number }).grabs_per_window).toBe(0);
 });
 
 it('freeleech only is sent for torrent Torznab Sources and left out otherwise (#1289)', () => {
