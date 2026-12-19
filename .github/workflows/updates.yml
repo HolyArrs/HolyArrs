@@ -1,4 +1,4 @@
-name: HolyArrs - Update list
+name: HolyArrs - In-app updates
 run-name: ${{ inputs.version || github.event.workflow_run.head_branch }}
 
 # Signs the bare Linux programs of a published version, adds the signatures
@@ -12,7 +12,7 @@ run-name: ${{ inputs.version || github.event.workflow_run.head_branch }}
 #
 # Environment "update-signing" (runs from main only):
 #   secrets UPDATE_SIGNING_KEY (plain key from "updatekey keygen -plain -pipe"),
-#           CLOUDFLARE_API_TOKEN (R2 write on the updates bucket only),
+#           R2_UPDATES_API_TOKEN (R2 write on the updates bucket only),
 #           CLOUDFLARE_ACCOUNT_ID
 #   var     UPDATES_BUCKET (the R2 bucket behind updates.holyarrs.com)
 # The key is written to the runner's temp folder, used and shredded, even
@@ -164,7 +164,7 @@ jobs:
 
       - name: Upload the list
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.R2_UPDATES_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           BUCKET: ${{ vars.UPDATES_BUCKET }}
         run: |
