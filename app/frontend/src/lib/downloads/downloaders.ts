@@ -33,7 +33,7 @@ export function samePathPair(p: PathMap): boolean {
 export interface DownloaderView {
 	id: number;
 	name: string;
-	kind: 'qbittorrent' | 'sabnzbd' | 'transmission' | 'nzbget' | 'deluge' | 'rtorrent' | 'aria2' | 'plugin-torrent' | 'plugin-usenet' | 'plugin';
+	kind: 'qbittorrent' | 'sabnzbd' | 'transmission' | 'nzbget' | 'deluge' | 'rtorrent' | 'aria2' | 'plugin-torrent' | 'plugin-usenet' | 'plugin' | 'holyarrs-torrent' | 'holyarrs-usenet' | 'holyarrs-soulseek' | 'holyarrs-direct';
 	/** torrent, usenet, or (kind plugin) a download type the plugin brings, such as soulseek. */
 	protocol: string;
 	url: string;
@@ -209,7 +209,11 @@ export const kindWords: Record<DownloaderView['kind'], string> = {
 	},
 	get plugin() {
 		return t('settings.downloaders.pluginKind');
-	}
+	},
+	'holyarrs-torrent': 'HolyArrs Torrent',
+	'holyarrs-usenet': 'HolyArrs Usenet',
+	'holyarrs-soulseek': 'HolyArrs Soulseek',
+	'holyarrs-direct': 'HolyArrs Direct'
 };
 
 const stateKeys: Record<DownloaderHealth['state'], string> = {
@@ -266,7 +270,7 @@ export function emptyForm(kind: DownloaderView['kind'] = 'qbittorrent'): Downloa
 		url: kind === 'sabnzbd' ? 'http://' : 'http://',
 		username: '',
 		secret: '',
-		category: kind === 'sabnzbd' ? 'movies' : 'holyarrs',
+		category: kind === 'sabnzbd' ? 'movies' : kind === 'holyarrs-soulseek' ? 'music' : 'holyarrs',
 		category_movies: '',
 		category_shows: '',
 		category_music: '',
@@ -392,7 +396,7 @@ export function withCompleted(f: DownloaderForm, c: Completed): DownloaderForm {
 }
 
 export function seedingFields(kind: DownloaderView['kind']): 'none' | 'remove' | 'goals' {
-	if (kind === 'sabnzbd' || kind === 'nzbget' || kind === 'plugin') return 'none';
+	if (kind === 'sabnzbd' || kind === 'nzbget' || kind === 'plugin' || kind === 'holyarrs-usenet' || kind === 'holyarrs-soulseek' || kind === 'holyarrs-direct') return 'none';
 	return seedGoalKinds.includes(kind) ? 'goals' : 'remove';
 }
 
