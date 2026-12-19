@@ -85,7 +85,7 @@ test('phone: a blocked import shows its reason in a readable part of the details
 	await page.route('**/api/v1/downloads/view**', async (route) => {
 		const res = await route.fetch();
 		const body = await res.json();
-		await route.fulfill({ response: res, json: { ...body, downloads: [row] } });
+		await route.fulfill({ response: res, json: { ...body, downloads: [row, { ...row, id: 990002, title: 'Quiet Harbour', name: 'Quiet.Harbour.2023.1080p.WEB-DL.x264-GROUP', year: 2023, import_folder: '/downloads/complete/Quiet.Harbour.2023' }] } });
 	});
 	for (const [width, height] of [[360, 640], [390, 700]] as const) {
 		await page.setViewportSize({ width, height });
@@ -107,9 +107,21 @@ test('phone: a blocked import shows its reason in a readable part of the details
 		await reason.scrollIntoViewIfNeeded();
 		await expect(reason).toBeInViewport();
 		await page.screenshot({ path: test.info().outputPath(`blocked-sheet-${width}x${height}-reason.png`) });
+		// Scrolled down, the grab bar is still there to close the sheet.
+		const grab = sheet.getByTestId('dl-pane-grab');
+		await expect(grab).toBeInViewport();
+		expect(await sheet.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
 		const byHand = sheet.getByTestId('dl-import-by-hand');
 		await byHand.scrollIntoViewIfNeeded();
 		await expect(byHand).toBeInViewport();
+		await sheet.evaluate((el) => (el.scrollTop = el.scrollHeight));
+		expect(await sheet.evaluate((el) => el.scrollTop)).toBeGreaterThan(0);
+		// Another download opens at the top of its details, not where the last one was left.
+		await page.locator('[data-testid="dl-table-row"]').filter({ hasText: 'Quiet Harbour' }).getByTestId('dl-line').click();
+		await expect(sheet).toContainText('Quiet Harbour');
+		await expect.poll(() => sheet.evaluate((el) => el.scrollTop)).toBe(0);
+		await grab.click();
+		await expect(sheet).toHaveCount(0);
 		await noSidewaysScroll(page);
 	}
 });
