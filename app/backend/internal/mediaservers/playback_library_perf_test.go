@@ -141,14 +141,15 @@ func TestPlaybackLibraryQueryPlans(t *testing.T) {
 			t.Fatalf("%s all-servers TopLibraries plan regressed:\n%s", phase, plan)
 		}
 
-		// 5. Filtered totals by library seeks plex_playbacks_library by (media_server_id, library, ended_at).
+		// 5. Filtered totals by library seek plex_playbacks_library by (media_server_id, library).
 		totalsByLibSQL := "SELECT COUNT(*), COALESCE(SUM(watch_ms), 0), COUNT(DISTINCT account_key) FROM plex_playbacks WHERE media_server_id = ? AND ended_at IS NOT NULL AND library = ?"
 		plan = playbackExplainPlan(t, w, totalsByLibSQL, m1.ID, "Movies")
-		if !strings.Contains(plan, "INDEX plex_playbacks_library (media_server_id=? AND library=? AND ended_at>?)") {
+		if !strings.Contains(plan, "INDEX plex_playbacks_library (media_server_id=? AND library=?)") {
 			t.Fatalf("%s library-filtered totals plan regressed:\n%s", phase, plan)
 		}
 
-		// 6. Sibling guard: unfiltered and library-filtered History still use plex_playbacks_history.
+		// 6. History stays newest-first without a sort: unfiltered on plex_playbacks_history,
+		// library-filtered on either index but never through a temp B-tree.
 		histUnfilteredSQL := "SELECT id FROM plex_playbacks WHERE media_server_id = ? AND ended_at IS NOT NULL ORDER BY started_at DESC, id DESC LIMIT 50 OFFSET 0"
 		plan = playbackExplainPlan(t, w, histUnfilteredSQL, m1.ID)
 		if !strings.Contains(plan, "INDEX plex_playbacks_history (media_server_id=?)") {
@@ -156,8 +157,15 @@ func TestPlaybackLibraryQueryPlans(t *testing.T) {
 		}
 		histFilteredSQL := "SELECT id FROM plex_playbacks WHERE media_server_id = ? AND ended_at IS NOT NULL AND library = ? ORDER BY started_at DESC, id DESC LIMIT 50 OFFSET 0"
 		plan = playbackExplainPlan(t, w, histFilteredSQL, m1.ID, "Movies")
-		if !strings.Contains(plan, "INDEX plex_playbacks_history (media_server_id=?)") {
+		if strings.Contains(plan, "TEMP B-TREE") {
 			t.Fatalf("%s library-filtered History plan regressed:\n%s", phase, plan)
+		}
+
+		// 6b. A library and a date range together seek the library index on started_at.
+		weekSQL := "SELECT COUNT(*), COALESCE(SUM(watch_ms), 0) FROM plex_playbacks WHERE media_server_id = ? AND ended_at IS NOT NULL AND library = ? AND started_at >= ? AND started_at < ?"
+		plan = playbackExplainPlan(t, w, weekSQL, m1.ID, "Movies", "2025-01-01T00:00:00Z", "2025-01-08T00:00:00Z")
+		if !strings.Contains(plan, "started_at>? AND started_at<?") {
+			t.Fatalf("%s library and date range plan regressed:\n%s", phase, plan)
 		}
 
 		// 7. Sibling guard: Tautulli duplicate check still uses plex_playbacks_history with started_at>.
@@ -175,6 +183,31 @@ func TestPlaybackLibraryQueryPlans(t *testing.T) {
 		t.Fatal(err)
 	}
 	assertPlans("post-ANALYZE")
+	// A big history: 200k plays on two servers and seven libraries (stats from a real ANALYZE). SQLite picks
+	// indexes from these numbers, so the plans must hold at that size too.
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		for _, q := range []string{
+			"DELETE FROM sqlite_stat1 WHERE tbl = 'plex_playbacks'",
+			"INSERT INTO sqlite_stat1(tbl, idx, stat) VALUES ('plex_playbacks', NULL, '200000')",
+			"INSERT INTO sqlite_stat1(tbl, idx, stat) VALUES ('plex_playbacks', 'plex_playbacks_history', '200000 100000 1 1')",
+			"INSERT INTO sqlite_stat1(tbl, idx, stat) VALUES ('plex_playbacks', 'plex_playbacks_library', '200000 100000 14286 1 1 1 1')",
+			"INSERT INTO sqlite_stat1(tbl, idx, stat) VALUES ('plex_playbacks', 'plex_playbacks_title', '200000 200000')",
+			"INSERT INTO sqlite_stat1(tbl, idx, stat) VALUES ('plex_playbacks', 'plex_playbacks_file', '200000 200000')",
+			"INSERT INTO sqlite_stat1(tbl, idx, stat) VALUES ('plex_playbacks', 'plex_playbacks_version', '200000 200000')",
+			"INSERT INTO sqlite_stat1(tbl, idx, stat) VALUES ('plex_playbacks', 'plex_playbacks_active', '200 200 1 1 1')",
+			"ANALYZE sqlite_schema",
+		} {
+			if _, err := tx.ExecContext(ctx, q); err != nil {
+				return err
+			}
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	// Read connections keep the stats they loaded; open fresh ones.
+	w.s.Read().SetMaxIdleConns(0)
+	assertPlans("large-history")
 
 	now := time.Date(2025, 2, 1, 0, 0, 0, 0, time.UTC)
 
