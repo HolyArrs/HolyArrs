@@ -400,15 +400,23 @@ describe('completed downloads', () => {
 
 	it('works out which Download Handling settings can apply', () => {
 		const qbit: DownloaderView = { ...saved, id: 3, kind: 'qbittorrent', protocol: 'torrent' };
-		expect(handlingKinds([])).toEqual({ torrent: false, usenet: false, pack: false });
-		expect(handlingKinds([saved])).toEqual({ torrent: false, usenet: true, pack: false });
-		expect(handlingKinds([saved, qbit])).toEqual({ torrent: true, usenet: true, pack: true });
-		expect(handlingKinds([{ ...qbit, kind: 'transmission' }])).toEqual({ torrent: true, usenet: false, pack: false });
-		expect(handlingKinds([{ ...saved, kind: 'plugin-torrent', protocol: 'torrent' }])).toEqual({ torrent: true, usenet: false, pack: false });
+		expect(handlingKinds([])).toEqual({ torrent: false, usenet: false, pack: false, wait: false });
+		expect(handlingKinds([saved])).toEqual({ torrent: false, usenet: true, pack: false, wait: false });
+		expect(handlingKinds([saved, qbit])).toEqual({ torrent: true, usenet: true, pack: true, wait: true });
+		expect(handlingKinds([{ ...qbit, kind: 'transmission' }])).toEqual({ torrent: true, usenet: false, pack: false, wait: false });
+		expect(handlingKinds([{ ...saved, kind: 'plugin-torrent', protocol: 'torrent' }])).toEqual({ torrent: true, usenet: false, pack: false, wait: false });
 		// Packs need a qBittorrent HolyArrs may change.
 		expect(handlingKinds([{ ...qbit, writable: false }]).pack).toBe(false);
 		expect(handlingKinds([{ ...qbit, writable_locked: true }]).pack).toBe(false);
 		// A plugin's own download type, such as soulseek, is neither kind.
-		expect(handlingKinds([{ ...saved, kind: 'plugin', protocol: 'soulseek' }])).toEqual({ torrent: false, usenet: false, pack: false });
+		expect(handlingKinds([{ ...saved, kind: 'plugin', protocol: 'soulseek' }])).toEqual({ torrent: false, usenet: false, pack: false, wait: false });
+		// The built-in engines count by their protocol; only a qBittorrent takes packs one episode at a time.
+		expect(handlingKinds([{ ...saved, kind: 'holyarrs-torrent', protocol: 'torrent' }])).toEqual({ torrent: true, usenet: false, pack: false, wait: false });
+		expect(handlingKinds([{ ...saved, kind: 'holyarrs-usenet', protocol: 'usenet' }, { ...saved, id: 9, kind: 'holyarrs-torrent', protocol: 'torrent' }]).wait).toBe(true);
+		expect(handlingKinds([{ ...saved, kind: 'holyarrs-soulseek', protocol: 'soulseek' }, { ...saved, id: 9, kind: 'holyarrs-direct', protocol: 'direct' }])).toEqual({ torrent: false, usenet: false, pack: false, wait: false });
+		// A saved preference still holds the other kind back, so the wait rule stays until it is cleared.
+		expect(handlingKinds([saved], 'torrent').wait).toBe(true);
+		expect(handlingKinds([saved], 'usenet').wait).toBe(true);
+		expect(handlingKinds([saved], 'either').wait).toBe(false);
 	});
 });

@@ -76,9 +76,6 @@
 	// Kept open while on, so typing a 0 into one box does not hide the boxes mid-edit.
 	let deadOpen = $state(false);
 	const deadOn = $derived(deadOpen || deadRuleOn(settings));
-	// Settings that need a kind of Downloader nobody added are left out; saved values stay.
-	// Without the list, every setting shows rather than guessing.
-	const kinds = $derived(listOk ? handlingKinds(list) : { torrent: true, usenet: true, pack: true });
 	function setDead(on: boolean) {
 		deadOpen = on;
 		settings.dead_metadata_minutes = on ? 30 : 0;
@@ -87,6 +84,8 @@
 	}
 	let setBusy = $state(false);
 	let saved = $state('');
+	// Settings for a Downloader kind nobody added are left out (saved values stay); without the list, all show.
+	const kinds = $derived(listOk ? handlingKinds(list, saved ? (JSON.parse(saved) as DownloaderSettings).prefer_kind : undefined) : { torrent: true, usenet: true, pack: true, wait: true });
 	const dirty = $derived(!!saved && JSON.stringify(settings) !== saved);
 	let setError = $state('');
 	let stallFields = $state<ReturnType<typeof StallFields>>();
@@ -627,7 +626,7 @@
 				</select>
 			</Field>
 		</SettingGroup>
-		{#if kinds.torrent && kinds.usenet}
+		{#if kinds.wait}
 		<SettingGroup label={t('settings.downloaders.waitTitle')} id="wait-rule">
 			<Field id="st-prefer" label={t('settings.downloaders.prefer')}>
 				<select id="st-prefer" class="input" bind:value={settings.prefer_kind}>
