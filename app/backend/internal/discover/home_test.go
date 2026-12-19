@@ -244,6 +244,20 @@ func TestHomeLibraryCountsSharedAndMissingFiles(t *testing.T) {
 	if g := got["show"]; g.Items != 3 || g.OnDisk != 2 || g.Size != 200 {
 		t.Fatalf("%+v", g)
 	}
+	// The shared file's first episode is dropped: its size still counts once, on the episode left.
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE items SET dropped_at = ? WHERE id = (SELECT min(id) FROM items)`, database.FormatTime(time.Now()))
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	got, err = homeLibraryCounts(ctx, s.Read(), "t.state != 'removed'", nil, time.Now(), []string{"show"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if g := got["show"]; g.Items != 2 || g.OnDisk != 1 || g.Size != 200 {
+		t.Fatalf("after drop: %+v", g)
+	}
 }
 
 // homeStore is a fresh database with one Library folder (id 1).

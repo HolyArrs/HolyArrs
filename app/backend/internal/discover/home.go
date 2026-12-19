@@ -323,7 +323,7 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 			COALESCE(sum((s.state IN ('wanted', 'chosen') AND i.keep_up_to_date = 1 AND (i.kind != 'episode' OR i.air_date <= ?)) OR s.state IN ('searching', 'held', 'failed', 'needs_a_decision', 'rejected')), 0),
 			COALESCE(sum(s.state IN ('downloading', 'stalled', 'importing')), 0),
 			-- A file that covers several episodes is one file: its size is added once, on its first slot.
-			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') AND NOT EXISTS (SELECT 1 FROM slots s2 WHERE s2.file_id = f.id AND s2.id < s.id) THEN f.size END), 0),
+			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') AND NOT EXISTS (SELECT 1 FROM slots s2 JOIN gi i2 ON i2.id = s2.item_id WHERE s2.file_id = f.id AND s2.id < s.id AND s2.state IN ('in_library', 'better_wanted')) THEN f.size END), 0),
 			COALESCE(sum(s.state = 'better_wanted'), 0)
 		FROM titles t
 		LEFT JOIN gi i ON i.title_id = t.id

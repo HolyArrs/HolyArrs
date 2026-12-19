@@ -35,4 +35,9 @@ func TestInfoOfLeavesOutSpecials(t *testing.T) {
 	if info, err = InfoOf(ctx, s.Read(), ti); err != nil || info.Episodes != 6 || info.InLibrary != 2 {
 		t.Fatalf("specials kept: %+v %v", info, err)
 	}
+	// A file marked missing is not on disk, whatever the Slot says.
+	set("UPDATE files SET state = 'missing' WHERE id = (SELECT file_id FROM slots WHERE id = ?)", eps["S01E01"].SlotID)
+	if info, err = InfoOf(ctx, s.Read(), ti); err != nil || info.InLibrary != 1 {
+		t.Fatalf("missing file: %+v %v", info, err)
+	}
 }

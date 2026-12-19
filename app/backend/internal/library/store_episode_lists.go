@@ -116,7 +116,7 @@ func SeasonCounts(ctx context.Context, q database.Lister, titleIDs []int64, now 
 		sum(COALESCE(f.state = 'present', 0) OR (i.keep_up_to_date = 1 AND i.air_date IS NOT NULL AND i.air_date <= ?)),
 		COALESCE(sum(f.state = 'present'), 0),
 		-- A file that covers several episodes is one file: its size is added once, on its first slot.
-		COALESCE(sum(CASE WHEN f.state = 'present' AND NOT EXISTS (SELECT 1 FROM slots s2 WHERE s2.file_id = f.id AND s2.id < s.id) THEN f.size END), 0),
+		COALESCE(sum(CASE WHEN f.state = 'present' AND NOT EXISTS (SELECT 1 FROM slots s2 JOIN items i2 ON i2.id = s2.item_id WHERE s2.file_id = f.id AND s2.id < s.id AND i2.dropped_at IS NULL) THEN f.size END), 0),
 		min(CASE WHEN i.keep_up_to_date = 1 AND i.air_date > ? THEN i.air_date END),
 		max(CASE WHEN i.keep_up_to_date = 1 AND i.air_date <= ? THEN i.air_date END),
 		COALESCE(group_concat(DISTINCT f.release_group), ''), max(CASE WHEN i.air_date <= ? THEN i.air_date END), min(i.air_date)
