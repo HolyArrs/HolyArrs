@@ -77,15 +77,8 @@ func (f *NameFacts) AddMedia(info map[string]any) {
 		}
 	}
 	// A release can identify Atmos where the container only gives its base codec.
-	if f.Audio == "EAC3" || f.Audio == "TrueHD" {
-		codec, _ := info["audio_codec"].(string)
-		name := strings.ToLower(f.Release)
-		if (codec == "" || AudioLabel(codec) == f.Audio) && (strings.Contains(name, "atmos") || strings.Contains(name, "ddpa")) {
-			audio := releasename.Parse(f.Release, releasename.Hints{}).Audio
-			if audio.Atmos && (audio.Format == "" || AudioLabel(audio.Format) == f.Audio) {
-				f.Audio += " Atmos"
-			}
-		}
+	if codec, _ := info["audio_codec"].(string); codec == "" || AudioLabel(codec) == f.Audio {
+		f.AddAtmos(f.Release, f.Torrent)
 	}
 	if f.Channels == "" {
 		if ch, ok := info["audio_channels"].(string); ok {
@@ -95,6 +88,26 @@ func (f *NameFacts) AddMedia(info map[string]any) {
 	if f.HDR == "" {
 		if h, ok := info["hdr"].(string); ok && h != "" {
 			f.HDR = HDRLabel(h)
+		}
+	}
+}
+
+// AddAtmos adds Atmos to an EAC3 or TrueHD label when one of names (the
+// release, the download, the file's current name) says Atmos for that same
+// codec: the container header names only the base codec, as the Atmos badge
+// reads it (NameAudio).
+func (f *NameFacts) AddAtmos(names ...string) {
+	if f.Audio != "EAC3" && f.Audio != "TrueHD" {
+		return
+	}
+	for _, n := range names {
+		// Reading a name is slow next to this check; most names have no Atmos.
+		if low := strings.ToLower(n); !strings.Contains(low, "atmos") && !strings.Contains(low, "ddpa") {
+			continue
+		}
+		if a := releasename.Parse(n, releasename.Hints{}).Audio; a.Atmos && (a.Format == "" || AudioLabel(a.Format) == f.Audio) {
+			f.Audio += " Atmos"
+			return
 		}
 	}
 }
