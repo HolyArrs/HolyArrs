@@ -21,6 +21,8 @@ It is off by default. While off, every address under `/sonarr/`, `/radarr/` and 
 
 Making a key asks for your password again if you have not signed in with it recently. Then set up each app: see [Old-app API clients](../reference/old-app-api-clients/).
 
+On NixOS, Kubernetes and other setups run from files, the switch and both keys can come from the [config file](../run/config-file/#old-app-api-keys) instead, so nobody has to open the card.
+
 :::caution
 Seerr stores keys in plain text in its settings file. That is why **Let these apps delete files** is off by default.
 :::
@@ -34,7 +36,7 @@ Seerr stores keys in plain text in its settings file. That is why **Let these ap
 | **Remove key** | Deletes that side's key. Apps using it are refused. | |
 | **Let these apps delete files** | When off, removing a title in an app leaves the files, and deleting one episode or movie file is refused. When on, files go to the holding folder first, like every HolyArrs delete. | Off |
 
-For each key the card shows its last 4 characters, who made it and when it was last used.
+For each key the card shows its last 4 characters, who made it and when it was last used. A key from the config file says **Set by the config file**: change it there, as removing or replacing it on the card stops HolyArrs at its next start until the file names a new key.
 
 ## For experts
 

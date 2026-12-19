@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"os"
 	"reflect"
 	"regexp"
@@ -14,6 +15,7 @@ import (
 
 	"go.yaml.in/yaml/v3"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/secrets"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/startup"
@@ -136,6 +138,8 @@ type ConfigFile struct {
 
 	lists    map[string][]map[string]any
 	settings map[string]map[string]any
+	// arrKeys holds the old_app_keys block: a key per side.
+	arrKeys map[string]string
 	// secretItems holds the maps that had a secret looked up into them.
 	secretItems map[string]bool
 	hidden      []string
@@ -181,6 +185,10 @@ func parseConfig(data []byte) (*ConfigFile, error) {
 			if err := c.readSettings(value); err != nil {
 				return nil, err
 			}
+		case key == oldAppKeys:
+			if err := c.readArrKeys(value); err != nil {
+				return nil, err
+			}
 		default:
 			i := slices.IndexFunc(sections, func(s section) bool { return s.name == key })
 			if i < 0 {
@@ -221,6 +229,68 @@ func (c *ConfigFile) readSettings(value any) error {
 		c.settings[name] = body
 	}
 	return nil
+}
+
+// oldAppKeys is the block that sets the keys of the arr API (/sonarr and the
+// others). They are set at start, before anything is served, not through the
+// API like the rest of the file: a key a person removed must stop the start.
+const oldAppKeys = "old_app_keys"
+
+func (c *ConfigFile) readArrKeys(value any) error {
+	if value == nil {
+		return nil
+	}
+	m, ok := value.(map[string]any)
+	if !ok {
+		return fmt.Errorf("%s holds one key per side: %s", oldAppKeys, strings.Join(accounts.ArrSides, ", "))
+	}
+	for side := range m {
+		if !slices.Contains(accounts.ArrSides, side) {
+			return fmt.Errorf("unknown key %s.%s; the sides are %s", oldAppKeys, side, strings.Join(accounts.ArrSides, ", "))
+		}
+	}
+	if err := c.lookUp(oldAppKeys, oldAppKeys, m); err != nil {
+		return err
+	}
+	c.arrKeys = map[string]string{}
+	seen := map[string]string{}
+	// In the sides' order, so the first error is the same at every start.
+	for _, side := range accounts.ArrSides {
+		v, ok := m[side]
+		if !ok {
+			continue
+		}
+		where := oldAppKeys + "." + side
+		var k string
+		switch x := v.(type) {
+		case string:
+			k = x
+		case int, float64:
+			// A key of digits only reads as a number in YAML.
+			return fmt.Errorf("%s reads as a number; put the key in quotes", where)
+		default:
+			return fmt.Errorf("%s is the key itself, or {from_file: <path>} or {from_env: <name>}", where)
+		}
+		k = strings.TrimSpace(k)
+		c.hide(k)
+		if msg := accounts.ArrKeyProblem(k); msg != "" {
+			return fmt.Errorf("%s: %s", where, msg)
+		}
+		if other, ok := seen[k]; ok {
+			return fmt.Errorf("%s holds the same key as %s.%s; each side needs its own", where, oldAppKeys, other)
+		}
+		seen[k] = side
+		c.arrKeys[side] = k
+	}
+	return nil
+}
+
+// OldAppKeys is the old_app_keys block, a key per side; nil without one.
+func (c *ConfigFile) OldAppKeys() map[string]string {
+	if len(c.arrKeys) == 0 {
+		return nil
+	}
+	return maps.Clone(c.arrKeys)
 }
 
 func (c *ConfigFile) readList(s section, value any) error {
@@ -330,6 +400,9 @@ func (c *ConfigFile) Summary() string {
 	if n := len(c.settings); n > 0 {
 		parts = append(parts, fmt.Sprintf("%d settings blocks", n))
 	}
+	if n := len(c.arrKeys); n > 0 {
+		parts = append(parts, fmt.Sprintf("%d %s", n, oldAppKeys))
+	}
 	if len(parts) == 0 {
 		return "nothing to apply"
 	}
@@ -368,14 +441,35 @@ func external(at string, m map[string]any) (value string, isRef bool, err error)
 		path, _ := v.(string)
 		b, err := readRegular(path, maxConfigValue)
 		if err != nil {
-			return "", true, fmt.Errorf("%s: the file %q %w", at, path, err)
+			return "", true, &valueFileError{path: path, err: fmt.Errorf("%s: the file %q %w", at, path, err)}
 		}
 		if value = startup.FileValue(b); value == "" {
-			return "", true, fmt.Errorf("%s: the file %q is empty", at, path)
+			return "", true, &valueFileError{path: path, err: fmt.Errorf("%s: the file %q is empty", at, path)}
 		}
 		return value, true, nil
 	}
 	return "", false, nil
+}
+
+// valueFileError is a from_file value that could not be read. It carries the
+// path so the failure page, which anyone can open, can leave it out.
+type valueFileError struct {
+	path string
+	err  error
+}
+
+func (e *valueFileError) Error() string { return e.err.Error() }
+
+func (e *valueFileError) Unwrap() error { return e.err }
+
+// ValueFilePath is the from_file path an error from ReadConfigFile names,
+// or "".
+func ValueFilePath(err error) string {
+	var vf *valueFileError
+	if errors.As(err, &vf) {
+		return vf.path
+	}
+	return ""
 }
 
 // readRegular reads a plain file; a pipe or a device would hold the start.
