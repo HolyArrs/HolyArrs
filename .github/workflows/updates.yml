@@ -14,7 +14,7 @@ run-name: ${{ inputs.version || github.event.workflow_run.head_branch }}
 #   secrets UPDATE_SIGNING_KEY (plain key from "updatekey keygen -plain -pipe"),
 #           R2_UPDATES_ACCESS_KEY_ID, R2_UPDATES_SECRET_ACCESS_KEY (S3-style R2
 #           key pair, read and write on the updates bucket only),
-#           CLOUDFLARE_ACCOUNT_ID (for the R2 S3 endpoint)
+#           R2_ACCOUNT_ID (for the R2 S3 endpoint)
 #   var     UPDATES_BUCKET (the R2 bucket behind updates.holyarrs.com)
 # The key is written to the runner's temp folder, used and shredded, even
 # when a step fails. It is never printed.
@@ -159,11 +159,11 @@ jobs:
           AWS_ACCESS_KEY_ID: ${{ secrets.R2_UPDATES_ACCESS_KEY_ID }}
           AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_UPDATES_SECRET_ACCESS_KEY }}
           AWS_DEFAULT_REGION: auto
-          R2_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           BUCKET: ${{ vars.UPDATES_BUCKET }}
         run: |
           [ -n "$BUCKET" ] || { echo "::error::UPDATES_BUCKET is not set"; exit 1; }
-          [ -n "$R2_ACCOUNT_ID" ] || { echo "::error::CLOUDFLARE_ACCOUNT_ID is not set"; exit 1; }
+          [ -n "$R2_ACCOUNT_ID" ] || { echo "::error::R2_ACCOUNT_ID is not set"; exit 1; }
           [ -n "$AWS_ACCESS_KEY_ID" ] && [ -n "$AWS_SECRET_ACCESS_KEY" ] || { echo "::error::R2_UPDATES key pair is not set"; exit 1; }
           EP="https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com"
           s3() { aws s3api --endpoint-url "$EP" "$@"; }
