@@ -703,6 +703,30 @@ for (const width of [1366, 390]) {
 	});
 }
 
+// #2490: a developer plugin has many actions; they wrap under the name instead of covering it.
+for (const width of [1366, 390]) {
+	test(`plugins: developer actions never cover the name at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: width > 500 ? 768 : 844 } })).newPage();
+		await signIn(page, owner());
+		const ov = structuredClone(fake) as typeof fake & { dev_mode?: boolean; plugins: Record<string, unknown>[] };
+		ov.dev_mode = true;
+		const fields = [{ key: 'greeting', label: 'Greeting', type: 'text', default: 'hi' }];
+		ov.plugins.push({ id: 'whisper', version: '0.0.1', dev: true, installed: true, running: true, enabled: true, name: 'Whisper Subtitles', access: { hosts: [], folders: [], actions: [], events: ['library.item.added'] }, settings: fields });
+		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: ov }));
+		await page.goto('/add-ons#whisper');
+		const panel = page.getByTestId('plugin-detail');
+		await expect(panel.getByTestId('plugin-dev-test-event')).toBeVisible();
+		const name = (await panel.getByRole('heading', { name: 'Whisper Subtitles' }).boundingBox())!;
+		const acts = (await panel.getByTestId('plugin-dev-install').boundingBox())!;
+		const overlap = name.x < acts.x + acts.width && acts.x < name.x + name.width && name.y < acts.y + acts.height && acts.y < name.y + name.height;
+		expect(overlap).toBe(false);
+		// The name keeps a readable width: not squeezed to a few letters.
+		expect(name.width).toBeGreaterThan(150);
+		await noSidewaysScroll(page);
+		await page.context().close();
+	});
+}
+
 // an empty number box turns Save off and says why; a whole number turns it back on.
 for (const width of [1366, 390]) {
 	test(`plugins: empty number setting blocks Save at ${width}`, async ({ browser }) => {

@@ -170,9 +170,9 @@
 
 <style>
 	.info { display: grid; gap: var(--s-4); min-width: 0; }
-	.dhead { display: flex; gap: var(--s-4); align-items: center; min-width: 0; }
+	.dhead { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-4); align-items: center; min-width: 0; }
 	.shut { align-self: flex-start; margin-inline-start: auto; flex: none; }
-	.who { min-width: 0; display: grid; gap: var(--s-1); }
+	.who { min-width: 0; display: grid; gap: var(--s-1); flex: 1 1 14rem; }
 	.dname:focus { outline: none; }
 	.dname { margin: 0; font: var(--t-headline); font-size: 22px; font-weight: 650; letter-spacing: normal; overflow-wrap: anywhere; }
 	.pic { flex: none; width: var(--pic); height: var(--pic); border-radius: calc(var(--pic) * 0.23); object-fit: contain; box-shadow: 0 0 0 1px var(--line); }
@@ -326,7 +326,7 @@
 	.foot { padding-bottom: 0; }
 	/* Install: top right, beside close. On phones it takes its own full-width row under the name. */
 	.tabbed .acts { grid-area: auto; margin: 0; justify-self: auto; align-self: auto; }
-	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: none; }
+	.dhead > .acts { margin-inline-start: auto; align-self: flex-start; flex: 0 1 auto; min-width: 0; }
 	@media (max-width: 767px) {
 		.dhead { flex-wrap: wrap; }
 		.dhead > .acts { margin-inline: 0 -48px; flex: 1 1 100%; }
