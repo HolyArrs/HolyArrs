@@ -205,14 +205,14 @@ func newStandInWorld(t *testing.T) *standInWorld {
 	w := &standInWorld{mode: map[string]string{}, asks: map[string]int{}, real: jpegOf(t, photo(160, 160, 3))}
 	grey := greyPerson(t)
 	w.srv = httptest.NewServer(http.HandlerFunc(func(rw http.ResponseWriter, r *http.Request) {
-		parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/") // v1 img artist <mbid> 500.webp
-		if len(parts) != 5 || parts[2] != "artist" {
+		parts := strings.Split(strings.Trim(r.URL.Path, "/"), "/") // metadata v1 img artist <mbid> 500.webp
+		if len(parts) != 6 || parts[3] != "artist" {
 			http.NotFound(rw, r)
 			return
 		}
 		w.mu.Lock()
-		mode := w.mode[parts[3]]
-		w.asks[parts[3]]++
+		mode := w.mode[parts[4]]
+		w.asks[parts[4]]++
 		w.mu.Unlock()
 		switch mode {
 		case "real":
