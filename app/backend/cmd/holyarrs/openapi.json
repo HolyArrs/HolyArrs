@@ -2571,6 +2571,10 @@
             "description": "Make a movie whose file a rescan finds deleted from disk wanted again. Not with unkeep_deleted_movies.",
             "type": "boolean"
           },
+          "look_again_deleted_tracks": {
+            "description": "Make a music track whose file a rescan finds deleted from disk wanted again (default on, as Lidarr). Not with unkeep_deleted_tracks.",
+            "type": "boolean"
+          },
           "min_free_mb": {
             "description": "Free space an import must leave on the disk.",
             "minimum": 100,
@@ -2585,6 +2589,10 @@
           },
           "unkeep_deleted_movies": {
             "description": "Turn Keep up to date off for a movie whose file a rescan finds deleted from disk.",
+            "type": "boolean"
+          },
+          "unkeep_deleted_tracks": {
+            "description": "Turn Keep up to date off for a music track whose file a rescan finds deleted from disk.",
             "type": "boolean"
           }
         },

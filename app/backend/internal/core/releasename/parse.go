@@ -367,6 +367,12 @@ func Parse(name string, h Hints) Result {
 			}
 		}
 		after := reSeparators.Split(strings.Trim(tail, " ._"), -1)
+		// "-FLUX.heb", "-FLUX heb": a Hebrew-subtitle upload of the group's
+		// release. The suffix says nothing about the audio and is not part
+		// of the group; the old apps do not read "heb" either.
+		if len(after) == 2 && strings.EqualFold(after[1], "heb") {
+			after = after[:1]
+		}
 		before := s[:i]
 		if j := strings.LastIndexAny(before, " ._()[]"); j >= 0 {
 			before = before[j+1:]
