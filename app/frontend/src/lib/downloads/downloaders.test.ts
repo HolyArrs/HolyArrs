@@ -22,6 +22,22 @@ const saved: DownloaderView = {
 };
 
 describe('downloaders', () => {
+	it('keeps built-in picks and saved settings without submitting unsupported seeding options', () => {
+		for (const kind of ['holyarrs-direct', 'holyarrs-soulseek', 'holyarrs-usenet', 'holyarrs-torrent'] as const) {
+			const first = emptyForm(kind);
+			expect(first.name).toBeTruthy();
+			expect(formBody(first).kind).toBe(kind);
+			expect(formBody(formFrom({ ...saved, kind })).kind).toBe(kind);
+			expect(formBody(formFrom({ ...saved, kind })).secret).toBe(saved.secret);
+			if (kind === 'holyarrs-torrent') {
+				expect(seedingFields(kind)).toBe('remove');
+				expect(formBody(first)).toHaveProperty('after_seeding');
+			} else {
+				expect(seedingFields(kind)).toBe('none');
+				expect(formBody(first)).not.toHaveProperty('after_seeding');
+			}
+		}
+	});
 	it('colours health and download states', () => {
 		expect(healthTone('working')).toBe('ok');
 		expect(healthTone('paused')).toBe('idle');

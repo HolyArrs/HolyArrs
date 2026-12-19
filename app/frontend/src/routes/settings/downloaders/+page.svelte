@@ -169,6 +169,12 @@
 		{ id: 'usenet', title: t('settings.downloaders.usenetHead'), tiles: [
 			{ value: 'sabnzbd' as const, name: 'SABnzbd', badge: 'SB', hue: 45, hint: t('settings.downloaders.mostUsed') },
 			{ value: 'nzbget' as const, name: 'NZBGet', badge: 'NG', hue: 140 }
+		] },
+		{ id: 'builtin', title: 'HolyArrs Built-in', tiles: [
+			{ value: 'holyarrs-torrent' as const, name: 'HolyArrs Torrent', badge: 'HT', hue: 160 },
+			{ value: 'holyarrs-usenet' as const, name: 'HolyArrs Usenet', badge: 'HU', hue: 160 },
+			{ value: 'holyarrs-soulseek' as const, name: 'HolyArrs Soulseek', badge: 'HS', hue: 160 },
+			{ value: 'holyarrs-direct' as const, name: 'HolyArrs Direct', badge: 'HD', hue: 160 }
 		] }
 	]);
 
@@ -426,10 +432,10 @@
 					</Field>
 				</div>
 			{:else}
-				{@const key = form.kind === 'sabnzbd' || form.kind === 'qbittorrent'}
-				<Field id="dl-secret" label={key ? t('settings.downloaders.apiKeyLabel') : form.kind === 'aria2' ? t('settings.downloaders.secretTokenLabel') : t('settings.downloaders.passwordLabel')}>
+				{@const key = form.kind === 'sabnzbd' || form.kind === 'qbittorrent' || form.kind.startsWith('holyarrs-')}
+				<Field id="dl-secret" label={form.kind === 'aria2' || form.kind.startsWith('holyarrs-') ? t('settings.downloaders.secretTokenLabel') : key ? t('settings.downloaders.apiKeyLabel') : t('settings.downloaders.passwordLabel')}>
 					<span class="keybox"><input id="dl-secret" class="input" class:mono={key} type="password" bind:value={form.secret} autocomplete="new-password" spellcheck="false" required={isNew && form.kind !== 'aria2' && form.kind !== 'qbittorrent'} data-testid="dl-secret" />{#if form.kind === 'sabnzbd' && /^https?:\/\/[^/]/.test(form.url.trim())}<span class="key-acts"><button type="button" class="key-fetch" onclick={sabFetch} disabled={fetching} aria-busy={fetching} data-testid="dl-key-fetch">{t('welcome.link.fetchKey')}</button><a class="key-get" href={form.url.trim().replace(/\/+$/, '') + '/config/general/'} target="_blank" rel="noopener noreferrer" data-testid="dl-key-page">{t('welcome.link.getKey')}<Icon name="arrowUpRight" size={14} /></a></span>{/if}</span>{#if sabUser !== null}<span class="sablogin"><input class="input" bind:value={sabUser} placeholder={t('settings.downloaders.sabUser')} aria-label={t('settings.downloaders.sabUser')} autocomplete="off" data-testid="dl-sab-user" /><input class="input" type="password" bind:value={sabPass} placeholder={t('settings.downloaders.sabPass')} aria-label={t('settings.downloaders.sabPass')} autocomplete="off" data-testid="dl-sab-pass" /></span>{/if}{#if keyNote}<span class="hint" role="status">{keyNote}</span>{/if}
-					<span class="hint">{form.kind === 'sabnzbd' ? t('settings.downloaders.secretSab') : form.kind === 'qbittorrent' ? t('settings.downloaders.secretQbit') : form.kind === 'aria2' ? t('settings.downloaders.secretAria2') : t('settings.downloaders.secretDeluge')} {t('settings.downloaders.secretKept')}</span>
+					<span class="hint">{form.kind.startsWith('holyarrs-') ? 'HOLYARRS_ENGINE_TOKEN' : form.kind === 'sabnzbd' ? t('settings.downloaders.secretSab') : form.kind === 'qbittorrent' ? t('settings.downloaders.secretQbit') : form.kind === 'aria2' ? t('settings.downloaders.secretAria2') : t('settings.downloaders.secretDeluge')} {t('settings.downloaders.secretKept')}</span>
 				</Field>
 			{/if}
 			{#if form.kind === 'deluge'}
@@ -517,7 +523,7 @@
 							<span class="name">{d.name}</span>
 							{#if results[d.id]}<TestTag ok={results[d.id].ok} text={results[d.id].text} app={kindWords[d.kind]} testid="downloader-version" />{/if}
 						</div>
-						<div class="sub">{kindWords[d.kind]} · {d.protocol === 'usenet' ? t('settings.downloaders.usenetWord') : d.protocol === 'torrent' ? t('settings.downloaders.torrentsWord') : d.protocol}</div>
+						<div class="sub">{kindWords[d.kind]} · {d.protocol === 'direct' ? 'HTTP / HTTPS' : d.protocol === 'soulseek' ? 'Soulseek' : d.protocol === 'usenet' ? t('settings.downloaders.usenetWord') : d.protocol === 'torrent' ? t('settings.downloaders.torrentsWord') : d.protocol}</div>
 						<div class="sr-only">{hostOf(d.url)} · 
 							{t('settings.downloaders.priorityCategory', { priority: d.priority, category: d.category })}
 							{#if d.tags?.length} · <span data-testid="downloader-tags">{t('settings.downloaders.tagsList', { tags: d.tags.join(', ') })}</span>{/if}

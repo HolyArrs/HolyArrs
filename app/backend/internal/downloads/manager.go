@@ -284,6 +284,26 @@ func (m *Manager) EngineFor(ctx context.Context, d domain.Downloader) (Engine, e
 func (m *Manager) engineWith(d domain.Downloader, secret string) (Engine, error) {
 	h := Client(d.URL, d.AllowLocal)
 	caps := m.speedCapOf(d.ID)
+	if protocol, ok := builtInProtocol(d.Adapter); ok {
+		switch protocol {
+		case "torrent":
+			q := NewBuiltInTorrent(d.URL, secret, h)
+			q.cats = d.Categories()
+			return q, nil
+		case "usenet":
+			return NewBuiltInUsenet(d.URL, secret, h), nil
+		case "soulseek":
+			e := NewBuiltInSoulseek(d.URL, secret, h)
+			e.Category, e.Others = d.Category, otherCategories(d)
+			return e, nil
+		case "direct":
+			e := NewBuiltInDirect(d.URL, secret, h)
+			e.Category, e.Others = d.Category, otherCategories(d)
+			e.PathMap, e.SaveRoot = d.PathMap, m.SavePath
+			e.Keep = m.libraryFolders
+			return e, nil
+		}
+	}
 	switch d.Adapter {
 	case "qbittorrent":
 		q := NewQbittorrentKey(d.URL, secret, h)

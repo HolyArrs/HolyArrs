@@ -307,6 +307,7 @@ available
 available_at
 avatar
 averageRuntime
+averageSpeed
 avg_age
 avg_ms
 avg_ms_24h
@@ -379,6 +380,7 @@ bypass_if_above_score
 bypass_if_highest_quality
 bypass_local
 bytes
+bytesTransferred
 bytes_completed
 c
 cache_hours
@@ -603,7 +605,9 @@ digital
 digitalRelease
 digital_date
 dir
+directories
 directors
+directory
 disabled_reason
 disagree
 disambiguation
@@ -1093,6 +1097,7 @@ ip
 ips
 isAlias
 isAvailable
+isConnected
 isDrc
 isUpgrade
 is_finished
@@ -1719,6 +1724,7 @@ per_minute
 per_week
 per_window
 percent
+percentComplete
 percentOfEpisodes
 percent_done
 percentage
@@ -1985,6 +1991,7 @@ repo
 report
 report_id
 requested
+requestedAt
 requested_by
 requests
 require_two_factor_admins
