@@ -22,6 +22,7 @@ func TestInfoOfLeavesOutSpecials(t *testing.T) {
 		}
 	}
 	set("UPDATE slots SET state = 'in_library' WHERE id IN (?, ?)", eps["S00E01"].SlotID, eps["S01E01"].SlotID)
+	giveSlotFiles(t, s)
 	set("UPDATE parts SET keep_up_to_date = 0 WHERE title_id = ? AND number = 0", ti.ID)
 	info, err := InfoOf(ctx, s.Read(), ti)
 	if err != nil {

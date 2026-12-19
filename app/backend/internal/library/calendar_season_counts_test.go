@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"strconv"
 	"strings"
 	"testing"
 
@@ -122,6 +123,13 @@ func TestAddSeasonCountsMixedOrderAndMainVersion(t *testing.T) {
 	a2 := exec(`INSERT INTO items (created_at, created_by, updated_at, updated_by, title_id, kind, numbers, source_ids, keep_up_to_date) VALUES (?, '{}', ?, '{}', ?, 'episode', '{"season":2,"episode":1,"alt_season":7,"alt_episode":4}', '{}', 1)`, now, now, altID)
 	exec(`INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state) VALUES (?, '{}', ?, '{}', ?, ?, 'in_library')`, now, now, a1, altMain)
 	exec(`INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state) VALUES (?, '{}', ?, '{}', ?, ?, 'wanted')`, now, now, a2, altMain)
+
+	// Slots that say they hold a file hold a present one.
+	for _, row := range [][2]int64{{ep21, stdMain}, {ep22, stdAltVer}, {ep23, stdMain}, {a1, altMain}} {
+		fid := exec(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by, state) VALUES (?, '{}', ?, '{}', '[]', ?, ?, 100, ?, 'imported', 'copy', 'present')`,
+			now, now, row[1], "f"+strconv.FormatInt(row[0], 10), now)
+		exec(`UPDATE slots SET file_id = ? WHERE item_id = ? AND version_id = ?`, fid, row[0], row[1])
+	}
 
 	s2, s7 := 2, 7
 	grp := "grp1"

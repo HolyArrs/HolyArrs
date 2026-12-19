@@ -47,6 +47,10 @@ func TestTitleFactsSizeSkipsReplaced(t *testing.T) {
 			ex(`INSERT INTO files (created_at, created_by, updated_at, updated_by, slot_ids, version_id, relative_path, size, added_at, origin, placed_by, state) VALUES (?, ?, ?, ?, '[]', ?, ?, ?, ?, 'imported', 'copy', ?)`,
 				ts, by, ts, by, ver, name, size, ts, st)
 		}
+		// The present file fills the movie's Slot, as an imported file does.
+		item := ex(`INSERT INTO items (created_at, created_by, updated_at, updated_by, title_id, kind) VALUES (?, ?, ?, ?, ?, 'movie')`, ts, by, ts, by, title)
+		ex(`INSERT INTO slots (created_at, created_by, updated_at, updated_by, item_id, version_id, state, file_id)
+			SELECT ?, ?, ?, ?, ?, ?, 'in_library', id FROM files WHERE relative_path = 'small.mkv'`, ts, by, ts, by, item, ver)
 		return nil
 	})
 	if err != nil {

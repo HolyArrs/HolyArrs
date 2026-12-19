@@ -541,13 +541,13 @@ main_ver AS (
 SELECT i.title_id, w.season,
 	max(json_extract(i.numbers, '$.episode')),
 	count(*),
-	sum(CASE WHEN s.item_id IS NOT NULL THEN 1 ELSE 0 END)
+	sum(CASE WHEN cf.id IS NOT NULL THEN 1 ELSE 0 END)
 FROM wanted w
 JOIN items i ON i.title_id = w.title_id
 	AND json_extract(i.numbers, '$.season') = w.season
 LEFT JOIN main_ver mv ON mv.title_id = i.title_id
 LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
-	AND EXISTS (SELECT 1 FROM files cf WHERE cf.id = s.file_id AND cf.state = 'present')
+LEFT JOIN files cf ON cf.id = s.file_id AND cf.state = 'present'
 WHERE i.kind = 'episode' AND i.dropped_at IS NULL
 GROUP BY i.title_id, w.season`
 
@@ -569,12 +569,12 @@ SELECT i.title_id,
 	max(CASE WHEN json_extract(i.numbers, '$.alt_season') IS NOT NULL AND json_extract(i.numbers, '$.alt_episode') IS NOT NULL
 		THEN json_extract(i.numbers, '$.alt_episode') ELSE json_extract(i.numbers, '$.episode') END),
 	count(*),
-	sum(CASE WHEN s.item_id IS NOT NULL THEN 1 ELSE 0 END)
+	sum(CASE WHEN cf.id IS NOT NULL THEN 1 ELSE 0 END)
 FROM ids
 JOIN items i ON i.title_id = ids.title_id
 LEFT JOIN main_ver mv ON mv.title_id = i.title_id
 LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
-	AND EXISTS (SELECT 1 FROM files cf WHERE cf.id = s.file_id AND cf.state = 'present')
+LEFT JOIN files cf ON cf.id = s.file_id AND cf.state = 'present'
 WHERE i.kind = 'episode' AND i.dropped_at IS NULL
 GROUP BY i.title_id, sn`
 
