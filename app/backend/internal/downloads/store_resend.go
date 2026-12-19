@@ -169,26 +169,34 @@ func (m *Manager) savePausedDecision(ctx context.Context, slotID, releaseID, att
 		// A pack is one torrent for all its Slots: the others chosen for this
 		// same Release wait with it, or they would sit in chosen for good.
 		ids = []int64{slotID}
-		rows, err := tx.QueryContext(ctx, `SELECT s.id FROM slots s WHERE s.state = 'chosen' AND s.chosen_release_id = ? AND s.id <> ?
-			AND EXISTS (SELECT 1 FROM downloader_attempts a, json_each(a.slot_snapshots) j WHERE a.id = ?
-				AND json_extract(j.value, '$.id') = s.id AND json_extract(j.value, '$.created_at') = s.created_at)`,
-			releaseID, slotID, attemptID)
+		rows, err := tx.QueryContext(ctx, `SELECT json_extract(j.value, '$.id'), json_extract(j.value, '$.created_at')
+			FROM downloader_attempts a, json_each(a.slot_snapshots) j WHERE a.id = ?`, attemptID)
 		if err != nil {
 			return err
 		}
+		type snap struct {
+			id      int64
+			created any
+		}
+		var snaps []snap
 		for rows.Next() {
-			var id int64
-			if err := rows.Scan(&id); err != nil {
+			var s snap
+			if err := rows.Scan(&s.id, &s.created); err != nil {
 				rows.Close()
 				return err
 			}
-			ids = append(ids, id)
+			snaps = append(snaps, s)
 		}
 		if err := rows.Err(); err != nil {
 			rows.Close()
 			return err
 		}
 		rows.Close()
+		for _, s := range snaps {
+			if s.id != slotID && mediafiles.ChosenForRelease(ctx, tx, s.id, releaseID, s.created) {
+				ids = append(ids, s.id)
+			}
+		}
 		for _, id := range ids {
 			if err := mediafiles.ClearSlotDownloadTx(tx, id); err != nil {
 				return err

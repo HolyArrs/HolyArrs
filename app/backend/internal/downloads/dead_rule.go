@@ -11,6 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
@@ -249,9 +250,10 @@ func slotsMovedOn(ctx context.Context, db database.Querier, old domain.Download)
 		return false
 	}
 	for _, id := range old.SlotIDs {
-		var n int
-		if db.QueryRowContext(ctx, `SELECT count(*) FROM slots s JOIN downloads d ON d.id = s.active_download_id
-			WHERE s.id = ? AND d.id <> ? AND s.state IN ('downloading', 'importing') AND d.state IN (`+activeStates+`, 'finished')`, id, old.ID).Scan(&n) != nil || n == 0 {
+		did, ok := mediafiles.SlotActiveDownload(ctx, db, id)
+		var d domain.Download
+		if !ok || did == old.ID || database.Get(ctx, db, "downloads", did, &d) != nil ||
+			!slices.Contains([]string{"sent", "queued", "downloading", "stalled", "paused", "finished"}, d.State) {
 			return false
 		}
 	}
