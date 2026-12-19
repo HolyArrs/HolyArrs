@@ -134,9 +134,11 @@ func showResolutions(ctx context.Context, db database.Lister, selection mediafil
 // has a present file linked to an episode Slot: the Library's "More than one
 // copy" filter matches a show with files in more than one.
 func showVersionsWithFiles(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) (map[int64]int, error) {
-	rows, err := db.QueryContext(ctx, `SELECT v.title_id, count(DISTINCT s.version_id)
-		FROM slots s JOIN files f ON f.id = s.file_id JOIN versions v ON v.id = s.version_id JOIN titles t ON t.id = v.title_id
-		WHERE t.kind = 'show' AND f.state = 'present'`+selection.And("v.title_id")+` GROUP BY v.title_id`, selection.Args()...)
+	// EXISTS stops at a Version's first present file, so a big library reads
+	// one Slot per Version instead of every episode.
+	rows, err := db.QueryContext(ctx, `SELECT v.title_id, count(*) FROM versions v JOIN titles t ON t.id = v.title_id
+		WHERE t.kind = 'show' AND EXISTS (SELECT 1 FROM slots s JOIN files f ON f.id = s.file_id
+			WHERE s.version_id = v.id AND f.state = 'present')`+selection.And("v.title_id")+` GROUP BY v.title_id`, selection.Args()...)
 	if err != nil {
 		return nil, err
 	}
