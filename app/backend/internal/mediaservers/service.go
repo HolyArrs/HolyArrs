@@ -342,7 +342,9 @@ type Linker struct {
 	// owned runs the owned titles read (owned.go).
 	owned ownedRun
 
-	mu      sync.Mutex
+	mu sync.Mutex
+	// kodiMu keeps Kodi batches one at a time (see kodiTell).
+	kodiMu  sync.Mutex
 	pending map[string]string // folder -> change
 	kinds   map[string]string // folder -> title kind (movie, show, artist)
 	timer   *time.Timer
