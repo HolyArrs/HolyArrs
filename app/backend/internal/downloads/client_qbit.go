@@ -396,6 +396,14 @@ func rootedFileNames(files []File, save, content string) []File {
 			}
 		}
 	}
+	// One file whose content path is its name without the extension: the client
+	// keeps a folder of that name and reports the bare file name (Decypharr, #2436).
+	if !rooted && !folder && len(files) == 1 && prefix != "" && !strings.Contains(prefix, "/") {
+		n := strings.ReplaceAll(files[0].Name, `\`, "/")
+		if n != prefix && !strings.Contains(n, "/") && strings.TrimSuffix(n, path.Ext(n)) == prefix {
+			folder = true
+		}
+	}
 	if !rooted && !folder {
 		return files
 	}
