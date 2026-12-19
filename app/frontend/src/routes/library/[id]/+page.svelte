@@ -16,7 +16,7 @@
 	import TitleHero, { richMetadata, runtimeWords, shortFolder, type RichMeta } from '#lib/ui/TitleHero.svelte';
 	import ActionButton from '#lib/ui/ActionButton.svelte';
 	import FollowButton from '#lib/ui/FollowButton.svelte';
-	import AskedByLine from '#lib/ui/AskedByLine.svelte';
+	import AskedByLine from './AskedByLine.svelte';
 	import { loadAskedBy, type AskedByAnswer } from '#lib/ui/asked-by.ts';
 	import ActionMenu from '#lib/ui/ActionMenu.svelte';
 	import { pluginPages, withPluginActions, type PluginPageEntry } from '#lib/ui/plugin-cards.ts';

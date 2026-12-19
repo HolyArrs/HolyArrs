@@ -181,7 +181,7 @@ for (const width of [1366, 375]) {
 		// "Build with code": two links, the guide and the template.
 		await addSheet.getByTestId('plugins-add-dev').click();
 		await expect(addSheet.getByRole('link')).toHaveCount(2);
-		await expect(addSheet.getByTestId('plugins-add-guide')).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/docs/making-a-plugin.md');
+		await expect(addSheet.getByTestId('plugins-add-guide')).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins/blob/main/docs/making-plugins.md');
 		await expect(addSheet.getByTestId('plugins-add-template')).toHaveAttribute('href', 'https://github.com/HolyArrs/HolyArrs-Plugins/tree/main/docs/template');
 		await noSidewaysScroll(page);
 		await page.screenshot({ path: test.info().outputPath(`add-sheet-${width}.png`) });
@@ -1457,6 +1457,50 @@ test('plugins: a wrapped facts line never starts with a dot', async ({ browser }
 	expect(m.clip).toContain('inset');
 	expect(m.off).toBe(0);
 });
+
+// A developer plugin shows the most actions; with the no file lock tag they no longer fit beside the name.
+for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]] as const) {
+	test(`plugins: many actions leave the name readable and the window still at ${width}`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
+		await signIn(page, owner());
+		const ov = { ...fake, blocklist_stale: false, dev_mode: true, no_file_lock: true, file_lock_reason: 'blocked', allow_no_file_lock: true, no_file_lock_asked: true, plugins: [{ id: 'whisper-subtitles', version: '0.4.0', dev: true, installed: true, running: true, enabled: true, name: 'Whisper Subtitles', access: { hosts: [], folders: [], actions: [], events: ['import.done'] }, settings: [{ key: 'model', label: 'Model', type: 'text' }] }] };
+		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: ov }));
+		await page.goto('/add-ons#whisper-subtitles');
+		const win = page.getByTestId('plugin-detail');
+		await expect(win.getByTestId('plugin-dev-test-event')).toBeVisible();
+		await expect(win.getByTestId('plugin-nolock')).toBeVisible();
+		await page.waitForTimeout(300);
+		await page.screenshot({ path: test.info().outputPath(`many-actions-${width}.png`) });
+		const m = await win.evaluate((w) => {
+			const box = (e: Element) => e.getBoundingClientRect();
+			const hit = (a: DOMRect, b: DOMRect) => a.left < b.right - 1 && b.left < a.right - 1 && a.top < b.bottom - 1 && b.top < a.bottom - 1;
+			const name = w.querySelector('.dname')!;
+			const close = box(w.querySelector('[data-testid=plugin-detail-close]')!);
+			const items = [...w.querySelector('[data-testid=plugin-acts]')!.children].filter((e) => (e as HTMLElement).offsetWidth > 0).map((e) => ({ id: e.getAttribute('data-testid') ?? e.className, r: box(e), cut: e.scrollWidth - e.clientWidth }));
+			// The name breaks only between words: as many lines as words at most, never a word split over two.
+			const words = (name.textContent ?? '').trim().split(/\s+/).length;
+			const lines = Math.round(box(name).height / parseFloat(getComputedStyle(name).lineHeight));
+			return {
+				sideways: w.scrollWidth - w.clientWidth,
+				covered: items.filter((i) => hit(i.r, box(name))).map((i) => i.id),
+				underClose: items.filter((i) => hit(i.r, close)).map((i) => i.id),
+				outside: items.filter((i) => i.r.right > box(w).right + 1).map((i) => i.id),
+				cut: items.filter((i) => i.cut > 1).map((i) => i.id),
+				// A button label ends in an ellipsis when its button is squeezed.
+				labelCut: [...w.querySelectorAll('[data-testid=plugin-acts] .ui-btn > span')].filter((e) => e.scrollWidth - e.clientWidth > 1).map((e) => e.textContent),
+				nameLines: lines,
+				words
+			};
+		});
+		expect(m.sideways, 'the window scrolls sideways').toBeLessThanOrEqual(0);
+		expect(m.covered, 'actions over the name').toEqual([]);
+		expect(m.underClose, 'actions under the close button').toEqual([]);
+		expect(m.outside, 'actions past the window edge').toEqual([]);
+		expect(m.cut, 'actions with cut text').toEqual([]);
+		expect(m.labelCut, 'button labels cut short').toEqual([]);
+		expect(m.nameLines, 'the name wraps inside a word').toBeLessThanOrEqual(m.words);
+	});
+}
 
 test('plugins: the link to the code is called Source code', async ({ browser }) => {
 	const page = await (await browser.newContext({ viewport: { width: 1280, height: 800 } })).newPage();
