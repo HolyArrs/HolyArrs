@@ -34,6 +34,7 @@ export interface SubtitleSettings {
 	better_hours: number;
 	better_days: number;
 	batch: number;
+	make_cap: number;
 	adaptive: boolean;
 	sync_from_fps: number;
 	sync_to_fps: number;
