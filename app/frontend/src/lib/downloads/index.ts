@@ -44,7 +44,7 @@ export { fieldKey } from './pick-rules.ts';
 export { deviceFamilies, frenchVersions, spanishVersions } from './pick-rules.ts';
 export { formBody } from './downloaders.ts';
 export { formFrom } from './downloaders.ts';
-export { seedGoalKinds, seedingBody, seedingFields, deadRuleOn, completedOf, withCompleted, type Completed } from './downloaders.ts';
+export { seedGoalKinds, seedingBody, seedingFields, deadRuleOn, handlingKinds, completedOf, withCompleted, type Completed } from './downloaders.ts';
 export { fromAnswer } from './dl-store.ts';
 export { groupDownloads } from './history.ts';
 export { default as HistoryTimeline } from './HistoryTimeline.svelte';

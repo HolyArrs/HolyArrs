@@ -286,10 +286,12 @@ HolyArrs treats these like **Mark failed**:
 
 These settings sit under **When downloads go wrong** on **Settings > Download Handling**. Press **Save** in the bar that appears after a change.
 
+A setting that only works with one kind of Downloader shows only once one of that kind is added: the torrent settings need a torrent Downloader, **Import a pack's episodes as each one finishes** needs a qBittorrent HolyArrs may change, and **Prefer** with **Wait for the other kind** needs both Usenet and torrent Downloaders. What you saved before stays, so it comes back as it was.
+
 | Setting | Default | Change it when |
 |---|---|---|
 | Remove failed downloads from the Downloader | on | You want to inspect failures (off). On also deletes their files |
-| Remove stalled and dead torrents too (shown while Remove failed downloads is on) | on | You want them to keep seeding (off). A torrent tagged `holyarrs-keep` in the download app is never failed for stalling |
+| Remove stalled and dead torrents too (shown while Remove failed downloads is on) | on | You want them to keep seeding (off). A torrent tagged `holyarrs-keep` in the download app is never failed for stalling. A stalled Usenet job is removed either way |
 | When a download fails and nothing else passes | Ask me | You want HolyArrs to keep looking on its own (**Keep waiting**). Only when no copy is in place |
 | Add matched titles to your Library | off | You want a sure match already in a Downloader added without searching |
 | Automatically import matched external downloads | off | You add torrents in your client yourself, in a HolyArrs category, and want them imported once finished. They need a title match, fill only copies you do not have, and stay in the client. Hands-off mode and Look only folders are respected |
@@ -332,7 +334,7 @@ A listed Downloader stays read only whatever its switch says, even after remove 
 
 ## Reserve space for unpacking
 
-Turn on the [held-back feature](../run/updates.md#held-back-features) `unpack_space`, then open **Settings > Downloaders**. **Reserve space for unpacking** starts off.
+Turn on the [held-back feature](../run/updates.md#held-back-features) `unpack_space`, then open **Settings > Download Handling**. **Reserve space for unpacking** starts off.
 
 1. Turn it on and enter each **Download folder** as HolyArrs sees it. A single mapped folder is filled in for you. Use a folder on the actual download drive.
 2. Enter an **Unpack folder** if the Downloader writes the output on another drive. Leave it empty for the same drive.

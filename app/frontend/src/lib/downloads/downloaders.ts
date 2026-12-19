@@ -400,6 +400,24 @@ export function seedingFields(kind: DownloaderView['kind']): 'none' | 'remove' |
 	return seedGoalKinds.includes(kind) ? 'goals' : 'remove';
 }
 
+/**
+ * Which Download Handling settings can do anything with the Downloaders added:
+ * torrent and Usenet settings need one of that kind, and importing a pack's
+ * episodes one by one needs a qBittorrent HolyArrs may change. The wait rule
+ * needs both kinds, but stays while a saved preference still holds grabs back,
+ * so it can be cleared.
+ */
+export function handlingKinds(list: DownloaderView[], preferKind?: DownloaderSettings['prefer_kind']): { torrent: boolean; usenet: boolean; pack: boolean; wait: boolean } {
+	const torrent = list.some((d) => d.protocol === 'torrent');
+	const usenet = list.some((d) => d.protocol === 'usenet');
+	return {
+		torrent,
+		usenet,
+		pack: list.some((d) => d.kind === 'qbittorrent' && d.writable && !d.writable_locked),
+		wait: (torrent && usenet) || preferKind === 'usenet' || preferKind === 'torrent'
+	};
+}
+
 /** The dead torrent rule counts as on while either check has a number. */
 export function deadRuleOn(s: Pick<DownloaderSettings, 'dead_metadata_minutes' | 'crawl_kbps'>): boolean {
 	return !!Number(s.dead_metadata_minutes) || !!Number(s.crawl_kbps);

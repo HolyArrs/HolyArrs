@@ -1,6 +1,6 @@
 {
 	"downloads.space.wait": "Waiting for space",
-	"downloads.space.unknown": "Cannot check space. Check the folders in Settings > Downloaders.",
+	"downloads.space.unknown": "Cannot check space. Check the folders in Settings > Download Handling.",
 	"downloads.space.control": "HolyArrs could not pause or resume this transfer. Check the Downloader.",
 	"downloads.space.behind": "Waiting for {name}.",
 	"downloads.space.short": "Needs {size} more.",

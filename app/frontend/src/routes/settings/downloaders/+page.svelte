@@ -20,7 +20,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import TestTag from '#lib/ui/TestTag.svelte';
 	import ConnectHelp from '#lib/ui/ConnectHelp.svelte';
-	import { UnpackSpace, AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
+	import { UnpackSpace, AppTiles, FailedNothingField, StallFields, KindCategories, ImportedCategories, MissingCategory, emptyForm, samePathPair, formBody, formFrom, testBody, healthLabel, healthTone, kindWords, pendingAttempts, seedingFields, handlingKinds, completedOf, withCompleted, type Completed, deadRuleOn, addressPlaceholder, categoryHint, type DownloaderAttempt, type DownloaderForm, type DownloaderHealth, type DownloaderSettings, type DownloaderView } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api } from '#lib/core/api.ts';
 	import { fetchSabKey } from '#lib/downloads/index.ts';
@@ -84,6 +84,8 @@
 	}
 	let setBusy = $state(false);
 	let saved = $state('');
+	// Settings for a Downloader kind nobody added are left out (saved values stay); without the list, all show.
+	const kinds = $derived(listOk ? handlingKinds(list, saved ? (JSON.parse(saved) as DownloaderSettings).prefer_kind : undefined) : { torrent: true, usenet: true, pack: true, wait: true });
 	const dirty = $derived(!!saved && JSON.stringify(settings) !== saved);
 	let setError = $state('');
 	let stallFields = $state<ReturnType<typeof StallFields>>();
@@ -108,7 +110,6 @@
 		try {
 			const next = (await api.get<{ downloaders: DownloaderView[] }>('/downloaders')).downloaders;
 			list = next;
-			if (settings.unpack_space && !dirty && next.some((d) => !settings.unpack_space?.paths[d.id])) void loadSettings();
 			listOk = true;
 			error = '';
 			// Show the list now; uncertain sends fill in when they arrive.
@@ -506,13 +507,6 @@
 {/if}
 
 {#if !handling}
-{#if settings.unpack_space && !editing && list.length}
-	<form class="sc-form settings" id="space-form" onsubmit={saveSettings}>
-		<UnpackSpace bind:space={settings.unpack_space} {list} />
-		{#if setError}<p class="form-error" role="alert">{setError}</p>{/if}
-	</form>
-	<SaveBar {dirty} form="space-form" saving={setBusy} ondiscard={() => (settings = JSON.parse(saved))} />
-{/if}
 {#if !loaded}
 	<SkSettings rows={1} />
 {:else if error && !listOk}
@@ -576,11 +570,10 @@
 		{/each}
 	</ul>
 {/if}
-
 {/if}
 
 {#if handling}
-{#if !saved}
+{#if !saved || !loaded}
 	{#if setLoadError && error && !listOk}
 		<!-- the list's error above already offers one retry for both -->
 	{:else if setLoadError}
@@ -596,17 +589,19 @@
 			<input id="auto-downloads" type="checkbox" bind:checked={settings.auto_downloads} />
 			<span><b>{t('settings.downloaders.autoGrab')}</b><br /><span class="hint">{t('settings.downloaders.autoGrabHint')}</span></span>
 		</label>
-		<label class="checkline">
-			<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
-			<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
-		</label>
+		{#if kinds.pack}
+			<label class="checkline">
+				<input id="pack-episodes" type="checkbox" bind:checked={settings.pack_episodes} />
+				<span><b>{t('settings.downloaders.packEpisodes')}</b><br /><span class="hint">{t('settings.downloaders.packEpisodesHint')}</span></span>
+			</label>
+		{/if}
 	</SettingsCard>
 	<SettingsCard id="wrong-card" title={t('settings.downloaders.wrong')} advancedName={t('settings.downloaders.wrongAdvanced')}>
 		<label class="checkline">
 			<input id="remove-failed" type="checkbox" bind:checked={settings.remove_failed} />
 			<span><b>{t('settings.downloaders.removeFailedDl')}</b><br /><span class="hint">{t('settings.downloaders.removeFailedHint')}</span></span>
 		</label>
-		{#if settings.remove_failed}
+		{#if settings.remove_failed && kinds.torrent}
 			<label class="checkline">
 				<input id="remove-stalled" type="checkbox" bind:checked={settings.remove_stalled} />
 				<span><b>{t('settings.downloaders.removeStalled')}</b><br /><span class="hint">{t('settings.downloaders.removeStalledHint')}</span></span>
@@ -636,6 +631,7 @@
 				</select>
 			</Field>
 		</SettingGroup>
+		{#if kinds.wait}
 		<SettingGroup label={t('settings.downloaders.waitTitle')} id="wait-rule">
 			<Field id="st-prefer" label={t('settings.downloaders.prefer')}>
 				<select id="st-prefer" class="input" bind:value={settings.prefer_kind}>
@@ -648,8 +644,10 @@
 				<input id="st-wait-other" class="input" type="number" min="0" max="10080" step="1" bind:value={settings.wait_other_minutes} disabled={settings.prefer_kind === 'either'} aria-describedby="st-wait-other-hint" />
 			</Field>
 		</SettingGroup>
+		{/if}
 		{#snippet advanced()}
 			<StallFields bind:this={stallFields} bind:after={settings.stalled_after_hours} bind:act={settings.stalled_act_hours} savedAct={saved ? (JSON.parse(saved) as DownloaderSettings).stalled_act_hours : undefined} />
+			{#if kinds.torrent}
 			<label class="checkline">
 				<input id="dead-rule" type="checkbox" checked={deadOn} onchange={(e) => setDead(e.currentTarget.checked)} />
 				<span><b>{t('settings.downloaders.deadRule')}</b><br /><span class="hint">{t('settings.downloaders.deadRuleHint')}</span></span>
@@ -666,6 +664,7 @@
 						</Field>
 					<p class="hint">{t('settings.downloaders.crawlHint')}</p>
 			{/if}
+			{/if}
 			<label class="checkline">
 				<input id="replace-removed" type="checkbox" bind:checked={settings.replace_vanished} />
 				<span><b>{t('settings.downloaders.replace')}</b><br /><span class="hint">{t('settings.downloaders.replaceHint')}</span></span>
@@ -676,6 +675,7 @@
 			</label>
 		{/snippet}
 	</SettingsCard>
+	{#if settings.unpack_space && list.length}<UnpackSpace bind:space={settings.unpack_space} {list} />{/if}
 	{#if setError}<p class="form-error" role="alert">{setError}</p>{/if}
 </form>
 <SaveBar {dirty} form="wrong-form" saving={setBusy} ondiscard={() => ((settings = JSON.parse(saved)), stallFields?.clear())} />
