@@ -431,10 +431,14 @@ type capsXML struct {
 
 // Caps reads what the Source can do and remembers it.
 func (c *Client) Caps(ctx context.Context) (Caps, error) {
+	return c.capsWith(ctx, c.cfg.Observe)
+}
+
+func (c *Client) capsWith(ctx context.Context, observer func(string, time.Duration, error)) (Caps, error) {
 	if c.cfg.Format == "site" {
 		return c.siteCaps()
 	}
-	body, err := c.get(ctx, "caps", url.Values{"t": {"caps"}})
+	body, err := c.getWithObserver(ctx, "caps", url.Values{"t": {"caps"}}, observer)
 	if err != nil {
 		return Caps{}, err
 	}
@@ -751,6 +755,20 @@ func (c *Client) feed(ctx context.Context, categories []int, observer func(strin
 	if c.cfg.Format != "rss" {
 		v.Set("t", "search")
 		if len(categories) > 0 {
+			// Language sections (5100 TV - DE, 2100 Movies - DE) sit beside the
+			// asked top-level ranges: widen the feed as a search does. A caps
+			// failure leaves the categories as asked.
+			c.mu.Lock()
+			caps := c.caps
+			c.mu.Unlock()
+			if caps == nil {
+				if got, err := c.capsWith(ctx, observer); err == nil {
+					caps = &got
+				}
+			}
+			if caps != nil {
+				categories = withSubCategories(categories, caps.Categories)
+			}
 			cs := make([]string, len(categories))
 			for i, n := range categories {
 				cs[i] = strconv.Itoa(n)
