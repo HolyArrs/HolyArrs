@@ -2158,6 +2158,7 @@ sha256
 shadow
 shape
 share_limit_action
+share_limits_mode
 share_ratio
 shelf
 show

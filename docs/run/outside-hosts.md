@@ -40,7 +40,7 @@ Set `HOLYARRS_OFFLINE=on` for zero calls to HolyArrs. It covers every row below 
 
 | Address | Feature | What turns it off |
 |---|---|---|
-| `api.holyarrs.com/v1/...`, `/metadata` | Title, show and music details, charts, ratings, the install count | **Where details come from** set to **Your own keys** or **Off** in **Settings > Posters & Info**, `HOLYARRS_METADATA_MODE`, or `HOLYARRS_OFFLINE=on` |
+| `api.holyarrs.com/metadata/v1/` | Title, show and music details, charts, ratings, the install count | **Where details come from** set to **Your own keys** or **Off** in **Settings > Posters & Info**, `HOLYARRS_METADATA_MODE`, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com/cdn-cgi/trace`, `/v1/ip` | The **Public address** check | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com` pictures | Picture fallback when `image.tmdb.org` fails | The metadata setting above, or `HOLYARRS_OFFLINE=on` |
 | `api.holyarrs.com/addons/...` | Plugin list and blocklist, every 6 hours | Plugin list: `HOLYARRS_ADDON_UPDATES=off` or `HOLYARRS_OFFLINE=on`. Blocklist: only `HOLYARRS_OFFLINE=on` |
@@ -75,8 +75,6 @@ With `HOLYARRS_ADDON_UPDATES=off`, the blocklist is still checked every 6 hours,
 | `mdblist.com` | MDBList lists, read by their public link | Each time an MDBList list is read, with no MDBList key saved. Never while lookups are off | Remove your MDBList lists in **Settings > Lists & Tracking** |
 | `api.mdblist.com` | MDBList lists, read with your MDBList key | Each time an MDBList list is read, with an MDBList key saved in **Settings > Lists & Tracking**. Never while lookups are off | Remove the key to use the public link instead, or remove your MDBList lists |
 | `www.omdbapi.com` | IMDb, Rotten Tomatoes and Metacritic scores for Library movies and shows | Only with an OMDb key saved in **Settings > Posters & Info**: up to 20 titles every 30 minutes, each at most once a week. Never while lookups are off | Remove the OMDb key |
-
-`plugins.holyarrs.com`, `themes.holyarrs.com`, `languages.holyarrs.com` and `indexers.holyarrs.com` are the older add-on addresses. They keep serving versions before 1.4.6 only; 1.4.6 and later never call them.
 
 With the HolyArrs server, music lookups (MusicBrainz, Deezer, Wikipedia) and TVmaze go through the metadata server; your install does not contact them itself. TheTVDB is contacted only with your own TheTVDB key and PIN; otherwise TVDB ids come from TMDB and TVmaze.
 
