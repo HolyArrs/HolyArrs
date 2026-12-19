@@ -642,7 +642,7 @@ Translating your plugin is not required, but it is encouraged. Write it in Engli
 
 ## How publishing works
 
-Plugins are served from `https://plugins.holyarrs.com`, the Cloudflare R2 bucket `holyarrs-plugins`. The `HolyArrs/HolyArrs-Plugins` repo holds the workflows that fill it. The bucket holds:
+Plugins are served from `https://api.holyarrs.com/addons/plugins/`, backed by the Cloudflare R2 bucket `holyarrs-plugins`. The `HolyArrs/HolyArrs-Plugins` repo holds the workflows that fill it. The bucket holds:
 
 - `plugins.json`: the signed list of every installable version for linux/amd64.
 - `plugins-linux-arm64.json` and `plugins-linux-arm-v7.json`: the same list for the other CPU types.
@@ -657,7 +657,7 @@ Each list has a counter that goes up with every change; all the plugin lists of 
 
 The `publish.yml` workflow in `HolyArrs/HolyArrs-Plugins`:
 
-1. Checks out the app repo at a tag.
+1. Checks out the app repo at `app_ref`: a release tag, or a full commit on `main`.
 2. Builds the plugin folder named in its catalog entry for linux/amd64, linux/arm64 and linux/arm/v7 (`publish.py build --src <dir> --out <dir>` does only this step, with nothing signed).
 3. Runs `deploy/release/plugins/publish.py`, which writes the manifest, adds the version to the list and raises the counter. It starts from the live lists, and refuses when the version already exists.
 4. Signs the lists with the signing key from the `plugin-signing` environment (it has no passphrase, so the run needs nobody), then runs `pluginkey check`, the same install check the app runs.

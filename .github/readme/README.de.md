@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: Sicherheitskorrekturen, bitte aktualisieren.** 1.4.3 brachte den Import des Plex-Verlaufs aus Tautulli, einen Länderfilter in Explore und TorrentLeech eingebaut. [Was ist neu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: weniger hängende Downloads.** Tote und festgefahrene Torrents, Usenet-Importe und das Metadaten-Banner sind behoben. [Was ist neu](https://holyarrs.com/whats-new/)
 
 > Jedes Poster, jeder Trailer und jede Bewertung in deinem HolyArrs kommt von einem Server, den ich selbst betreibe und bezahle, damit es für alle kostenlos bleibt. Wenn HolyArrs deinen Filmabend ein bisschen schöner gemacht hat, hält ein Sponsoring für uns alle das Licht an 💛
 >

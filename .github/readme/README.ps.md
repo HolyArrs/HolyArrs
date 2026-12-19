@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="ملاتړي"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: امنیتي سمونې، مهرباني وکړئ تازه یې کړئ.** 1.4.3 کې له Tautulli څخه د Plex تاریخچې راوړل، د هېواد له مخې د Explore فلټر او جوړ شوی TorrentLeech اضافه شول. [وګورئ څه نوي دي](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.8: لږ ایسار شوي ډاونلوډونه.** مړه او درېدلي تورنټونه، د Usenet واردات او د میټاډاټا بینر سم شول. [وګورئ څه نوي دي](https://holyarrs.com/whats-new/)
 
 > ستاسو په HolyArrs کې هر پوسټر، ټریلر او نمره له یوه سرور څخه راځي چې زه یې پخپله چلوم او پیسې یې ورکوم، نو د ټولو لپاره وړیا پاتې کیږي. که HolyArrs ستاسو د فلم شپه یو څه ښه کړې وي، یو ملاتړی زموږ د ټولو لپاره څراغونه روښانه ساتي 💛
 >
