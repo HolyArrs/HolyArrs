@@ -391,3 +391,15 @@ func TestNetLockWithCard(t *testing.T) {
 		t.Run(name, f)
 	}
 }
+
+// A probe that cannot even start its helper says the check failed, never
+// that the kernel is old (#2434).
+func TestRunNetProbeHelperMissingIsNotOldKernel(t *testing.T) {
+	old := netProbeHelper
+	netProbeHelper = filepath.Join(t.TempDir(), "no-such-helper")
+	t.Cleanup(func() { netProbeHelper = old })
+	ok, reason := runNetProbe()
+	if ok || reason != NetLockUnknown {
+		t.Fatalf("got ok=%v reason=%q, want false %q", ok, reason, NetLockUnknown)
+	}
+}
