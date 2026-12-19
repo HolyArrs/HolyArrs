@@ -253,7 +253,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	t.oneVideo = videos == 1
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {
-		ext := strings.ToLower(filepath.Ext(c.Path))
+		ext := candidateExt(c.Path)
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
 		p := releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size, Show: true})
 		if videos == 1 && videoExt[ext] && !p.IsShow() && !isSample(c.Path, p) && !extraName(c.Path) {

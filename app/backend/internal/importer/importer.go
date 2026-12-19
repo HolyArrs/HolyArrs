@@ -75,6 +75,38 @@ func (t Target) fileName(p releasename.Result, source string) string {
 	return NameWithEdition(ns, name, t.Edition)
 }
 
+// candidateExt recognizes an extensionless download only when its container
+// has a video track. Audio-only MP4 files can have the same signature.
+func candidateExt(source string) string {
+	if ext := filepath.Ext(source); ext != "" {
+		return strings.ToLower(ext)
+	}
+	if !filepath.IsAbs(source) {
+		return ""
+	}
+	fi, err := os.Stat(source)
+	if err != nil || !fi.Mode().IsRegular() {
+		return ""
+	}
+	info, err := mediafiles.Inspect(source)
+	if err != nil {
+		return ""
+	}
+	for _, track := range info.Tracks {
+		if track.Kind == "video" {
+			switch info.Container {
+			case "matroska":
+				return ".mkv"
+			case "mp4":
+				return ".mp4"
+			case "webm":
+				return ".webm"
+			}
+		}
+	}
+	return ""
+}
+
 // libraryExt splits a video's file name into its name and the extension it
 // gets in the Library. A ".ts" or ".m2ts" ending on a file that is Matroska
 // or MP4 inside ("x.mkv.ts", #1615) takes the real extension, and an inner
@@ -83,6 +115,9 @@ func libraryExt(source string) (base, ext string) {
 	name := filepath.Base(source)
 	ext = filepath.Ext(name)
 	base = strings.TrimSuffix(name, ext)
+	if ext == "" {
+		return base, candidateExt(source)
+	}
 	if l := strings.ToLower(ext); l != ".ts" && l != ".m2ts" {
 		return base, ext
 	}
@@ -220,9 +255,9 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 	var steps []mediafiles.PlanStep
 	var mains []int
 	videos := videoFiles(cands)
-	t.oneVideo = videoFiles(cands) == 1
+	t.oneVideo = videos == 1
 	for _, c := range cands {
-		ext := strings.ToLower(filepath.Ext(c.Path))
+		ext := candidateExt(c.Path)
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
 		p := releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size})
 		if p.Title.Value == "" {
