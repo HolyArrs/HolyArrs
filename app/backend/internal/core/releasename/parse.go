@@ -367,8 +367,10 @@ func Parse(name string, h Hints) Result {
 			}
 		}
 		after := reSeparators.Split(strings.Trim(tail, " ._"), -1)
-		// A .heb upload suffix on the group says nothing about the audio.
-		if len(after) == 2 && strings.EqualFold(tail, after[0]+".heb") {
+		// "-FLUX.heb", "-FLUX heb": a Hebrew-subtitle upload of the group's
+		// release. The suffix says nothing about the audio and is not part
+		// of the group; the old apps do not read "heb" either.
+		if len(after) == 2 && strings.EqualFold(after[1], "heb") {
 			after = after[:1]
 		}
 		before := s[:i]
