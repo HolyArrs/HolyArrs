@@ -31,6 +31,24 @@ func scanFolders(rows *sql.Rows) ([]string, error) {
 	return out, rows.Err()
 }
 
+// FlatRoots returns the cleaned paths of the flat movie Library folders. On a
+// read error it returns what it has, so callers fall back to title folders.
+func FlatRoots(ctx context.Context, db database.Lister) map[string]bool {
+	out := map[string]bool{}
+	rows, err := db.QueryContext(ctx, "SELECT path FROM library_folders WHERE flat = 1 AND stand_in = 0")
+	if err != nil {
+		return out
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var p string
+		if rows.Scan(&p) == nil {
+			out[filepath.Clean(p)] = true
+		}
+	}
+	return out
+}
+
 // TitleFolders returns the folders of a title, one per version, main version
 // first. A version in a flat Library folder has no folder name; its folder is
 // the Library folder root. Any other version without a folder name is left out.

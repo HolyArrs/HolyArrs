@@ -557,12 +557,11 @@ func (l *Linker) Flush(ctx context.Context) {
 		log.Printf("media servers: %v", err)
 		return
 	}
-	folders := make([]string, 0, len(batch))
+	folders, flatRoots := make([]string, 0, len(batch)), mediafiles.FlatRoots(ctx, l.Store.Read())
 	for f := range batch {
 		folders = append(folders, f)
 	}
 	sort.Strings(folders)
-	flatRoots := flatLibraryRoots(ctx, l.Store.Read())
 	for _, m := range ms {
 		var send []Update
 		for _, f := range folders {
@@ -598,11 +597,9 @@ func (l *Linker) Flush(ctx context.Context) {
 type Update struct {
 	Path   string `json:"path"`
 	Change string `json:"change"`
-	// Kind is the title kind (movie, show, artist); empty counts as movie.
+	// Kind is the title kind (empty = movie); Flat: Path is a flat movie Library folder root.
 	Kind string `json:"-"`
-	// Flat is set when Path is the root of a flat movie Library folder: the
-	// root itself changed, it is not a title folder inside a library.
-	Flat bool `json:"-"`
+	Flat bool   `json:"-"`
 }
 
 func (l *Linker) record(ctx context.Context, m domain.MediaServer, sent []Update, sendErr error) {
@@ -800,22 +797,4 @@ func (l *Linker) Test(ctx context.Context, m domain.MediaServer) (string, error)
 		markOK(ctx, l.Store, m.ID, now)
 	}
 	return res, err
-}
-
-// flatLibraryRoots are the paths of the flat movie Library folders.
-func flatLibraryRoots(ctx context.Context, db database.Lister) map[string]bool {
-	out := map[string]bool{}
-	rows, err := db.QueryContext(ctx, "SELECT path FROM library_folders WHERE flat = 1 AND stand_in = 0")
-	if err != nil {
-		log.Printf("media servers: flat Library folders: %v", err)
-		return out
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var p string
-		if rows.Scan(&p) == nil {
-			out[filepath.Clean(p)] = true
-		}
-	}
-	return out
 }
