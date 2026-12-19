@@ -182,6 +182,12 @@ This needs **HolyArrs can change this Downloader** and a Torznab Indexer or a pu
 
 A Torznab Indexer can pass along private torrents before qBittorrent knows they are private. To keep those magnets running, set a seeding goal on the Indexer or tag the torrent `holyarrs-keep` in qBittorrent.
 
+### Fill a short Usenet queue from slow torrents
+
+Same place, with both a torrent and a Usenet Downloader added. Off by default. When the Usenet queue holds fewer items than you set, a torrent that moved slower than the speed you set for the minutes you set fails, and HolyArrs searches its title again, so your Pick rules can choose a Usenet Release. A torrent past the percent you set is never moved. At most the number you set move each hour, and never more than the queue is short.
+
+HolyArrs does not pick Usenet for you. The search follows your Pick rules, so set a rule that prefers Usenet first. A Usenet Source can still stop picking at its own pick limit, and the search may then choose another torrent.
+
 Decypharr works as a qBittorrent or SABnzbd Downloader. By default it makes links into a mounted drive instead of files. For those, add a path pair under [Paths](#paths), even if both sides are the same, and tick **Place a link instead of copying**. The drive must be at the same path in Decypharr, HolyArrs and your media server. Your media server also needs the download folder, at the same path as in HolyArrs.
 
 A finished Usenet download stays in its Downloader for as long as a Library file is a link to its files, also when you remove it in HolyArrs without its files: Decypharr as a SABnzbd Downloader deletes the files with every removal. History says **Left in** the Downloader. About ten minutes after you removed it, it shows on **Downloads** again as one from outside HolyArrs. You can remove it there once the Library file is gone or replaced, or in the Downloader itself, which breaks the link.
