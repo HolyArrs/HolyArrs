@@ -1,7 +1,7 @@
 import { type MenuItem } from '#lib/ui/Menu.svelte';
 import type { HeldBetter } from '#lib/mediafiles/index.ts';
 import { ShowVersions } from '#lib/shows/index.ts';
-import { airedEpisodes, allEpisodes, keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
+import { allEpisodes, keepWords, leftInDownloader, qualityBadges } from '#lib/mediafiles/index.ts';
 import { MovieVersions } from '#lib/movies/index.ts';
 import { tick } from 'svelte';
 import { pickTab, readTab, visibleTabs, type TitleTab, type TitleTabItem } from '#lib/ui/title-tabs.ts';
@@ -101,7 +101,8 @@ export function createOwnedTitle() {
 				const sh = o.show;
 				if ((sh.downloading ?? 0) > 0) return { kind: 'downloading', label: sh.downloading === 1 ? t('discover.titleOwned.downloadingEpisodeOne') : t('discover.titleOwned.downloadingEpisodeOther', { n: sh.downloading ?? 0 }) };
 				if ((sh.failed ?? 0) > 0) return { kind: 'failed', label: t('discover.titleOwned.failedCount', { n: sh.failed ?? 0 }) };
-				if (sh.episodes && sh.in_library >= airedEpisodes(sh)) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
+				const listed = allEpisodes(sh);
+				if (listed > 0 && sh.in_library >= listed) return { kind: 'have', label: t('discover.titleOwned.inLibrary') };
 				return { kind: sh.in_library ? 'have' : 'missing', label: t('discover.titleOwned.episodesOf', { have: sh.in_library, total: allEpisodes(sh) }) };
 			}
 			if (ownDownload) return { kind: 'downloading', label: ownDownload.download ? t('discover.titleOwned.downloadingPercent', { percent: Math.floor(Math.min(Math.max(ownDownload.download.progress, 0), 1) * 100) }) : t('discover.titleOwned.downloading') };

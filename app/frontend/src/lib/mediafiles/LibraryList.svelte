@@ -550,7 +550,7 @@
 												{#if t.kind !== 'movie'}
 													<span class="ov-prog">
 														<span class="meter {tone(t)}" aria-hidden="true"><i style="width: {p.total ? (p.have / p.total) * 100 : 0}%"></i></span>
-														{#if p.total}<span class="ov-count" aria-hidden="true">{p.have}/{p.total}</span>{/if}
+														{#if p.all ?? p.total}<span class="ov-count" aria-hidden="true">{p.have}/{p.all ?? p.total}</span>{/if}
 													</span>
 												{/if}
 												<span class="sr-only">{progressText(t)}</span>
