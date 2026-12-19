@@ -204,6 +204,9 @@ type Result struct {
 	AudioLanguages   []string `json:"-"`
 	// SourceLanguages are the audio languages the Source sent.
 	SourceLanguages []string `json:"source_languages,omitempty"`
+	// SourceAudio is the main audio track the Source's own report named;
+	// it fills Audio when the release name says none.
+	SourceAudio *Audio `json:"source_audio,omitempty"`
 	// TitleYear is the matched title's year when the judge knows it (0:
 	// not known); a year trait test reads it when the name has no year.
 	TitleYear int `json:"-"`
