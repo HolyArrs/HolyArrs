@@ -1459,7 +1459,7 @@ test('plugins: a wrapped facts line never starts with a dot', async ({ browser }
 });
 
 // A developer plugin shows the most actions; with the no file lock tag they no longer fit beside the name.
-for (const [width, height] of [[1440, 900], [1024, 768], [390, 844]] as const) {
+for (const [width, height] of [[1440, 900], [1024, 768], [390, 844], [320, 640]] as const) {
 	test(`plugins: many actions leave the name readable and the window still at ${width}`, async ({ browser }) => {
 		const page = await (await browser.newContext({ viewport: { width, height } })).newPage();
 		await signIn(page, owner());
@@ -1486,6 +1486,8 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844]] as const) {
 				underClose: items.filter((i) => hit(i.r, close)).map((i) => i.id),
 				outside: items.filter((i) => i.r.right > box(w).right + 1).map((i) => i.id),
 				cut: items.filter((i) => i.cut > 1).map((i) => i.id),
+				// A button label ends in an ellipsis when its button is squeezed.
+				labelCut: [...w.querySelectorAll('[data-testid=plugin-acts] .ui-btn > span')].filter((e) => e.scrollWidth - e.clientWidth > 1).map((e) => e.textContent),
 				nameLines: lines,
 				words
 			};
@@ -1495,6 +1497,7 @@ for (const [width, height] of [[1440, 900], [1024, 768], [390, 844]] as const) {
 		expect(m.underClose, 'actions under the close button').toEqual([]);
 		expect(m.outside, 'actions past the window edge').toEqual([]);
 		expect(m.cut, 'actions with cut text').toEqual([]);
+		expect(m.labelCut, 'button labels cut short').toEqual([]);
 		expect(m.nameLines, 'the name wraps inside a word').toBeLessThanOrEqual(m.words);
 	});
 }
