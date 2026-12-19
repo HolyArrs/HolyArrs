@@ -299,6 +299,9 @@ func TestBareBatchRange(t *testing.T) {
 		{"[Group] Copper Valley 01-12 [1080p][Batch]", "Copper Valley", span(1, 12)},
 		{"[Group] Copper Valley 2 01 ~ 26 (BD 1080p)", "Copper Valley 2", span(1, 26)},
 		{"[Group] Copper Valley - 01-12 [1080p]", "Copper Valley", span(1, 12)},
+		{"[Group] Copper Valley 01-12v2 [1080p]", "Copper Valley", span(1, 12)},
+		{"[Group] Copper Valley 01-12 END [1080p]", "Copper Valley", span(1, 12)},
+		{"[Group] Copper Valley 01-24 Complete (BD 1080p)", "Copper Valley", span(1, 24)},
 	} {
 		for _, h := range []Hints{{}, {Show: true}} {
 			p := Parse(c.name, h)

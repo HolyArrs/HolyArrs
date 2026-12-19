@@ -60,7 +60,8 @@ var (
 	// reAnimeRange is a batch's range with no brackets, right before the tags
 	// or the end: "Show 001-367 (Seasons 1-10) [1080p]", "Show 01 ~ 26". A
 	// spaced dash stays out: in "Copper 13 - 25" the 13 is part of the title.
-	reAnimeRange = regexp.MustCompile(`\s(\d{2,4})(?:-|\s?~\s?)(\d{2,4})\s*(?:[\[(]|$)`)
+	// A version ("01-12v2") or an end word ("01-12 END") may follow it.
+	reAnimeRange = regexp.MustCompile(`(?i)\s(\d{2,4})(?:-|\s?~\s?)(\d{2,4})(?:v\d)?(?:\s+(?:END|Fin|Final|Complete|Batch))?\s*(?:[\[(]|$)`)
 	// A word that makes such a range count something else ("Season 01-03").
 	reNotRange = regexp.MustCompile(`(?i)\b(?:Seasons?|Series|Episodes?|Eps?\.?|Parts?|Movies?|Films?|Vol(?:ume)?s?\.?|OVAs?|OADs?|Specials?|Dis[ck]s?|BD|DVD|CD)$`)
 	// reSeasonBefore is a season named before such a range ("Show S2 (13-24)"),
