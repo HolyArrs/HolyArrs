@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { untrack } from 'svelte';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	// Sheet for downloads added outside HolyArrs that could not be matched to one title for sure (never other apps' Usenet categories). Picking a choice adds the title if missing and links the download. Reads only from HolyArrs, no outside lookups.
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -35,16 +36,35 @@
 		};
 	});
 
-	async function read() {
+	// Closed, the page needs only the count (brief=1); the rows and their choices are read when the sheet opens.
+	// `shown` keeps the rows through the sheet's exit animation; `full` says data holds the rows.
+	let shown = $state(false);
+	let full = $state(false);
+	let seq = 0;
+	async function read(rows = open) {
+		const my = ++seq;
 		try {
-			data = await api.get<Matches>('/downloads/matches');
+			const d = await api.get<Matches>(rows ? '/downloads/matches' : '/downloads/matches?brief=1');
+			if (my !== seq) return;
+			// A count-only read during the exit animation keeps the rows on screen.
+			if (!rows && shown && data) {
+				data = { ...data, counts: d.counts, pending: d.pending };
+				return;
+			}
+			data = d;
+			full = rows;
 		} catch {
 			// A failed read leaves the banner hidden.
 		}
 	}
 	$effect(() => {
 		void refresh;
-		void read();
+		void read(untrack(() => open));
+	});
+	$effect(() => {
+		if (!open) return;
+		shown = true;
+		if (!untrack(() => full)) void read(true);
 	});
 
 	async function pick(m: Match, body: Record<string, unknown>) {
@@ -75,8 +95,8 @@
 	}
 </script>
 
-<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md">
-	{#if open}
+<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md" onclose={() => { seq++; shown = full = false; }}>
+	{#if shown && full}
 		<ul class="ml" data-testid="dl-match-list">
 			{#each list as m (m.id)}
 				<li class="mi">
