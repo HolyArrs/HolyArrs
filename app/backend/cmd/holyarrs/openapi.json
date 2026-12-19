@@ -22418,6 +22418,23 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/media-servers/playback-sources": {
+      "get": {
+        "description": "Owner or admin browser session only. The Plex, Jellyfin and Emby connections with playback monitoring on, as id, name and kind, so the playback page can list them without the Settings permission.",
+        "responses": {
+          "200": {
+            "description": "The monitored connections under media_servers, each with id, name and kind only."
+          },
+          "403": {
+            "description": "Owner or admin browser session required."
+          }
+        },
+        "summary": "List playback sources",
+        "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/media-servers/watch-links": {
       "get": {
         "description": "The switched-on Plex servers, and Jellyfin and Emby servers with a browser address, that have this Library movie or show, each with the link that opens it in the server's web app (Plex at app.plex.tv). A server that cannot be reached is left out.",
@@ -22805,7 +22822,7 @@
         "x-holyarrs-scope": "admin"
       },
       "get": {
-        "description": "Owner browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles, viewers and libraries and plays per UTC day for the requested filters. The id all reads every server together, saved history included, with people matched by name.",
+        "description": "Owner or admin browser session only. Returns the latest active streams and up to 50 stopped plays, with plays, viewers, observed watch time, and playback method counts for the selected history filters. Includes stream details when recorded and top titles, viewers and libraries and plays per UTC day for the requested filters. The id all reads every server together, saved history included, with people matched by name.",
         "parameters": [
           {
             "description": "Person to include in the history: an account from people.",
@@ -22875,7 +22892,7 @@
             "description": "Invalid history filter."
           },
           "403": {
-            "description": "Owner browser session required."
+            "description": "Owner or admin browser session required."
           },
           "404": {
             "description": "No such media server."
@@ -22883,7 +22900,7 @@
         },
         "summary": "Read playback",
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "owner",
+        "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       },
       "put": {
@@ -23000,7 +23017,7 @@
     },
     "/api/v1/media-servers/{id}/playback/{play}/poster": {
       "get": {
-        "description": "Owner browser session only. Serves the cover Plex reported for the recorded play.",
+        "description": "Owner or admin browser session only. Serves the cover Plex reported for the recorded play.",
         "parameters": [
           {
             "in": "path",
@@ -23024,7 +23041,7 @@
             "description": "Poster image."
           },
           "403": {
-            "description": "Owner browser session required."
+            "description": "Owner or admin browser session required."
           },
           "404": {
             "description": "Poster unavailable."
@@ -23032,7 +23049,7 @@
         },
         "summary": "Read a recorded Plex poster",
         "x-holyarrs-part": "core",
-        "x-holyarrs-permission": "owner",
+        "x-holyarrs-permission": "users",
         "x-holyarrs-scope": "admin"
       }
     },

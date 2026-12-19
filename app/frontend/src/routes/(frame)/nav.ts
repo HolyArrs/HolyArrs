@@ -105,7 +105,7 @@ export function buildNav(input: NavInput): NavSection[] {
 		{
 			id: 'activity',
 			label: t('frame.nav.activity'),
-			items: input.allowed('manage') || input.allowed('staff')
+			items: input.allowed('manage') || input.allowed('staff') || (input.playbackEnabled && input.allowed('owner_or_admin'))
 				? [
 						{ href: '/downloads', label: t('frame.nav.downloads'), icon: 'download', need: 'manage_library', also: ['/downloads/decide'], ...downloadsBadge(input) },
 						{ href: '/downloads/history', label: t('frame.nav.history'), icon: 'clock', need: 'manage_library' },

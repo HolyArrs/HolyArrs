@@ -57,10 +57,15 @@ func (h *Handlers) playbackSources(w http.ResponseWriter, r *http.Request) {
 		internalError(w, err)
 		return
 	}
-	out := []View{}
+	type source struct {
+		ID   int64  `json:"id"`
+		Name string `json:"name"`
+		Kind string `json:"kind"`
+	}
+	out := []source{}
 	for _, m := range ms {
 		if monitorsPlayback(m.Kind) && m.MonitorPlayback {
-			out = append(out, View{ID: m.ID, Name: m.Name, Kind: m.Kind, MonitorPlayback: true})
+			out = append(out, source{ID: m.ID, Name: m.Name, Kind: m.Kind})
 		}
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"media_servers": out})

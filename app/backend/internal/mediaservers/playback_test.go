@@ -231,7 +231,8 @@ func TestPlaybackRequiresOwnerSession(t *testing.T) {
 func TestPlaybackReadsAreForOwnerAndAdmin(t *testing.T) {
 	w := newWorld(t)
 	h := Handlers{Store: w.s, Vault: w.v}
-	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: "http://localhost:32400", Token: tok}, domain.System)
+	on := true
+	m, err := Add(t.Context(), w.s, w.v, Input{Name: "Plex", Kind: "plex", URL: "http://localhost:32400", Token: tok, MonitorPlayback: &on}, domain.System)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -249,6 +250,9 @@ func TestPlaybackReadsAreForOwnerAndAdmin(t *testing.T) {
 			mux.ServeHTTP(res, httptest.NewRequestWithContext(ctx, "GET", p, nil))
 			if p == path && want == 200 && res.Code == 403 || p != path && res.Code != want {
 				t.Fatalf("GET %s as %s got %d, want %d", p, caller, res.Code, want)
+			}
+			if p != path && want == 200 && (strings.Contains(res.Body.String(), "url") || !strings.Contains(res.Body.String(), `"name":"Plex"`)) {
+				t.Fatalf("sources as %s should list the server by id, name and kind only: %s", caller, res.Body)
 			}
 		}
 	}
