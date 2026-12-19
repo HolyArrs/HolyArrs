@@ -141,7 +141,7 @@
 					{@render wait()}
 				{:else}
 					<span class="num dk-num {picked ? `dk-${picked.kind}` : ''}">{bytes(shown).split(' ')[0]}<small>{bytes(shown).split(' ')[1]}{picked ? ` ${picked.label}` : ''}</small></span>
-					<span class="sm dk-sm" class:fail={disk.diskState === 'error'} class:warn={disk.diskState === 'warning'}>{disk.diskLine}</span>
+					<span class="sm dk-sm" class:fail={disk.diskState === 'error'} class:warn={disk.diskState === 'warning'}>{shown === 0 && !picked && free !== undefined && disk.diskState === 'ok' ? t('home.noFilesYet', { size: bytes(free) }) : disk.diskLine}</span>
 					{#if kinds.length || free !== undefined}
 						<!-- svelte-ignore a11y_no_static_element_interactions -->
 						<span class="dk-bar" role="img" aria-label={[...kinds.map((c) => `${c.label} ${bytes(c.size)}`), ...(free !== undefined ? [t('home.free', { size: bytes(free) })] : [])].join(', ')} onpointerleave={() => (diskPick = null)}>

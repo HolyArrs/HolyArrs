@@ -151,6 +151,7 @@
 	"home.freeOnTheFullest": "{size} free on the fullest disk",
 	"home.onlyFreeOnThe": "Only {size} free on the fullest disk",
 	"home.free": "{size} free",
+	"home.noFilesYet": "No files in your Library yet · {size} free",
 	"home.onlyFree": "Only {size} free",
 	"home.thingNeedsALook": "{n} thing needs a look",
 	"home.thingsNeedALook": "{n} things need a look",
