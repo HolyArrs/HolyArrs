@@ -118,6 +118,7 @@ added_unwatched_days
 addic7ed
 adding
 addition_date
+addon_updates
 address
 addresses
 admin
@@ -298,6 +299,7 @@ auto_download
 auto_downloads
 auto_search
 auto_update_safe
+auto_updates
 automatic
 autoplay_trailers
 availability
@@ -1573,6 +1575,7 @@ ocr
 off
 off_reason
 official
+offline
 offset
 offset_ms
 ok
@@ -2570,6 +2573,7 @@ up_speed
 upcoming
 update
 updateScheduledTask
+update_check
 update_check_default
 update_check_every_days
 update_check_local

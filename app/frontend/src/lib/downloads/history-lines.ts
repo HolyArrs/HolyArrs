@@ -25,6 +25,8 @@ export interface LineContext {
 	/** The signed-in member, named "you". */
 	me?: number;
 	now?: Date;
+	/** On a title's own page the poster and name repeat the page: rows show only what happened (episode, version, step). */
+	hideTitle?: boolean;
 }
 
 export interface Bit {

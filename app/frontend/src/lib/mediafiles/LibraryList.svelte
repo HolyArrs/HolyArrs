@@ -324,7 +324,7 @@
 		return t.kind === 'artist' && t.ids?.musicbrainz ? artistHref(t.ids.musicbrainz) : titleLink(t);
 	}
 	// a show's bell opens its Library settings, where its seasons and episodes are ticked.
-	const keepHref = (t: TitleView) => (t.kind === 'show' ? `${openLink(t)}${openLink(t).includes('?') ? '&' : '?'}tab=library` : undefined);
+	const keepHref = (t: TitleView) => (t.kind === 'show' ? openLink(t).replace('&tab=overview', '&tab=library') : undefined);
 
 	let foldOpen = $state<number | null>(null);
 	let missingOf = $state<Record<number, EpisodeView[] | 'loading' | 'error'>>({});
@@ -670,7 +670,7 @@
 	.rows.overview .entry::before { left: 16px; }
 	.entry.first::before { display: none; }
 	.entry:hover { background: color-mix(in srgb, var(--text) 4%, transparent); }
-	.entry:focus-visible { box-shadow: inset 0 0 0 2px var(--accent); }
+	.entry:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	.entry.selected { background: color-mix(in srgb, var(--accent) 9%, transparent); }
 	/* Coming back from a title, the one you opened is marked by a thin line that fades away by itself. */
 	.entry.last-opened { animation: last-row 2.6s var(--ease-out) both; }
@@ -755,9 +755,9 @@
 	.grid > li { position: relative; min-width: 0; display: flex; flex-direction: column; gap: 4px; scroll-margin-top: 120px; }
 	.grid > li:hover, .grid > li:focus-within { z-index: 2; }
 	.grid > li.last-opened { outline: 1px solid transparent; outline-offset: 4px; border-radius: var(--r-card); animation: last-ring 2.6s var(--ease-out) both; }
-	.grid > li.selected { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: var(--r-card); }
+	.grid > li.selected { outline: 2px solid color-mix(in srgb, var(--text) 35%, transparent); outline-offset: 4px; border-radius: var(--r-card); }
 	.pick { position: absolute; inset: 0 0 auto 0; aspect-ratio: var(--poster-ratio, 2 / 3); z-index: 3; display: block; padding: 0; border: 0; border-radius: var(--r-card); background: transparent; cursor: pointer; }
-	.pick[aria-pressed='true'] { background: rgb(0 0 0 / 30%); box-shadow: inset 0 0 0 3px var(--accent); }
+	.pick[aria-pressed='true'] { background: rgb(0 0 0 / 30%); box-shadow: inset 0 0 0 3px color-mix(in srgb, var(--text) 35%, transparent); }
 	.pick:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.pick-dot { position: absolute; left: 8px; top: 8px; width: 24px; height: 24px; display: grid; place-items: center; border-radius: 50%; border: 2px solid #fff; background: rgb(0 0 0 / 35%); color: #fff; }
 	.pick[aria-pressed='true'] .pick-dot { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--accent-ink, #fff); animation: pick-pop var(--dur) var(--ease-spring); }
