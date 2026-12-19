@@ -71,7 +71,7 @@ func TestOwnTraitsKeptBySizeMigration(t *testing.T) {
 	}
 }
 
-// 0231 widens the match check of own_traits so a trait can match by specs.
+// 0234 widens the match check of own_traits so a trait can match by specs.
 // It keeps every trait with all its columns, the counter that never gives an
 // id again, both unique indexes, and the formats that point at a trait.
 func TestOwnTraitsKeptBySpecsMigration(t *testing.T) {
