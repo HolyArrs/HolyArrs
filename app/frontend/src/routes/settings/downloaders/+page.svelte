@@ -471,6 +471,11 @@
 									<Field id="dl-seed-hours" label={t('settings.downloaders.seedHours')} hint={t('settings.downloaders.seedHoursHint')} unit={t('health.unit.hours')}>
 										<input id="dl-seed-hours" class="input" type="number" min="0" step="any" inputmode="decimal" bind:value={form.seed_hours} />
 									</Field>
+									{#if form.kind === 'qbittorrent'}
+										<Field id="dl-seed-idle-hours" label={t('settings.downloaders.seedIdleHours')} hint={t('settings.downloaders.seedIdleHoursHint')} unit={t('health.unit.hours')}>
+											<input id="dl-seed-idle-hours" class="input" type="number" min="0" step="any" inputmode="decimal" bind:value={form.seed_idle_hours} />
+										</Field>
+									{/if}
 							{/if}
 							<label class="checkline">
 								<input type="checkbox" bind:checked={form.seed_delete_files} data-testid="dl-seed-delete" />

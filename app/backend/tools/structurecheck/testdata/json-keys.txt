@@ -1029,6 +1029,7 @@ icon_url
 id
 idPattern
 id_files
+idle_minutes
 ids
 ignore_picture_tracks
 illegal
