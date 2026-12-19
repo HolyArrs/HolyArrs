@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: নিরাপত্তা সংশোধন, অনুগ্রহ করে আপডেট করুন।** 1.4.3 যোগ করেছে Tautulli থেকে Plex হিস্ট্রি ইমপোর্ট, Explore-এ দেশ অনুযায়ী ফিল্টার আর বিল্ট-ইন TorrentLeech। [নতুন কী আছে দেখুন](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: অফলাইন মোড।** একটি সেটিং HolyArrs-এর নিজস্ব সার্ভারে সব কল বন্ধ করে। [নতুন কী আছে দেখুন](https://holyarrs.com/whats-new/)
 
 > আপনার HolyArrs-এর প্রতিটি পোস্টার, ট্রেলার আর স্কোর আসে এমন একটি সার্ভার থেকে, যেটা আমি নিজে চালাই আর নিজের টাকায় চালাই, যাতে এটা সবার জন্য বিনামূল্যে থাকে। HolyArrs আপনার মুভি নাইট একটু ভালো করে থাকলে, একজন স্পনসর আমাদের সবার জন্য আলোটা জ্বালিয়ে রাখে 💛
 >

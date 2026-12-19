@@ -4,6 +4,32 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.4.6] - 2026-12-18
+### Added
+- `HOLYARRS_OFFLINE=on` stops every call to HolyArrs's own servers: metadata, add-on and app updates, the install count and the public address check. Plugins don't start while it is on. Install, Update and Refresh on Plugins, Themes and Languages are turned off and say why. Your indexers, download clients and media servers keep working. ([#2539](https://github.com/HolyArrs/HolyArrs/pull/2539))
+- `HOLYARRS_ADDON_UPDATES=off` stops the automatic plugin, language and indexer list checks; the blocklist is still checked. **Refresh** on Add-ons still checks. ([#2539](https://github.com/HolyArrs/HolyArrs/pull/2539))
+- **Status** shows whether Metadata, Add-on updates and App update checks are on. ([#2539](https://github.com/HolyArrs/HolyArrs/pull/2539))
+### Changed
+- Add-ons (plugins, themes, languages and indexers) now all download from one address, api.holyarrs.com/addons. ([#2531](https://github.com/HolyArrs/HolyArrs/pull/2531))
+### Fixed
+- Offline mode and the Languages page work as described. ([#2546](https://github.com/HolyArrs/HolyArrs/pull/2546))
+## [1.4.5] - 2026-12-17
+### Changed
+- A big look-and-feel pass: every page is cleaner, calmer and finally consistent. ([#2464](https://github.com/HolyArrs/HolyArrs/issues/2464))
+- One calm top bar on every page, blended into the sidebar. ([#2464](https://github.com/HolyArrs/HolyArrs/issues/2464))
+- Boxes, buttons and corners match, so the app feels like one piece. ([#2464](https://github.com/HolyArrs/HolyArrs/issues/2464))
+- History reads cleaner, with details right where you click. ([#2464](https://github.com/HolyArrs/HolyArrs/issues/2464))
+- History details open right inside the row. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Sign-ins fold by the hour and open in place. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Failed History rows say what went wrong in plain words. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Downloads has a taller header, even spacing and counts inline. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Movies, TV shows and Music share one toolbar look. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Calendar cards are all the same width. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Status and Requests tabs use the same shapes. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Plugin pages scroll like the rest of the app. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+### Fixed
+- Versions stays hidden on a movie with no file yet. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
+- Explore and Popular type bars no longer jump on load. ([#2482](https://github.com/HolyArrs/HolyArrs/issues/2482))
 ## [1.4.4] - 2026-12-16
 ### Added
 - A Kid account's series search follows its age limit. ([#2389](https://github.com/HolyArrs/HolyArrs/issues/2389)) [@antoinegaubil]

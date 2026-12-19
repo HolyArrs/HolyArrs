@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4：安全修复，请更新。**1.4.3 新增了从 Tautulli 导入 Plex 历史、Explore 按国家筛选，以及内置 TorrentLeech。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: 离线模式。** 一个设置即可停止所有对 HolyArrs 自有服务器的请求。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 里每一张海报、每一段预告片和每一个评分，都来自我自己运营、自己付费的服务器，所以它对所有人都免费。如果 HolyArrs 让你的电影之夜更好了一点，赞助一下，就能为我们所有人留着这盏灯 💛
 >
