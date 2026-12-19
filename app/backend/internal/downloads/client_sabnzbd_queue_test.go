@@ -2,6 +2,7 @@ package downloads
 
 import (
 	"context"
+	"database/sql"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
@@ -10,6 +11,9 @@ import (
 	"sync"
 	"testing"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 type sabPaged struct {
@@ -303,4 +307,245 @@ func (f *sabPaged) serve(t *testing.T) string {
 	}))
 	t.Cleanup(srv.Close)
 	return srv.URL
+}
+
+func TestSabQueueQueuedBehindActive(t *testing.T) {
+	var mu sync.Mutex
+	bLeft := 100.0
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		if r.URL.Query().Get("mode") == "history" {
+			_, _ = w.Write([]byte(`{"history":{"slots":[]}}`))
+			return
+		}
+		fmt.Fprintf(w, `{"queue":{"paused":false,"status":"Downloading","kbpersec":"5000","noofslots_total":3,"slots":[
+			{"index":0,"nzo_id":"a","filename":"Job.A","cat":"movies","mb":"100","mbleft":"100","percentage":"0","status":"Downloading","timeleft":"0:05:00"},
+			{"index":1,"nzo_id":"b","filename":"Job.B","cat":"movies","mb":"100","mbleft":"%.2f","percentage":"0","status":"Downloading","timeleft":"0:10:00"},
+			{"index":2,"nzo_id":"c","filename":"Job.C","cat":"movies","mb":"100","mbleft":"100","percentage":"0","status":"Downloading","timeleft":"0:15:00"}
+		]}}`, bLeft)
+	}))
+	t.Cleanup(srv.Close)
+
+	at := time.Unix(1700000000, 0)
+	s := NewSabnzbd(srv.URL, sabKey, nil)
+	s.now = func() time.Time { return at }
+
+	// Head job stays StateDownloading even at 0% so dead head NZBs can stall;
+	// waiting jobs behind it with no progress/rate are StateQueued.
+	p, err := s.Queue(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantStates := []string{StateDownloading, StateQueued, StateQueued}
+	for i, want := range wantStates {
+		if p.Jobs[i].State != want {
+			t.Fatalf("read 1 job %s: state %q, want %q", p.Jobs[i].ID, p.Jobs[i].State, want)
+		}
+	}
+
+	// Once job b starts moving in parallel, its measured rate makes it StateDownloading.
+	mu.Lock()
+	bLeft = 80.0
+	mu.Unlock()
+	at = at.Add(2 * time.Second)
+	p, err = s.Queue(context.Background())
+	if err != nil {
+		t.Fatal(err)
+	}
+	wantStates = []string{StateDownloading, StateDownloading, StateQueued}
+	for i, want := range wantStates {
+		if p.Jobs[i].State != want {
+			t.Fatalf("read 2 job %s: state %q, want %q", p.Jobs[i].ID, p.Jobs[i].State, want)
+		}
+	}
+}
+
+func TestSabQueueGlobalPausedMapsDownloadingToPaused(t *testing.T) {
+	for _, tc := range []struct {
+		name   string
+		paused bool
+		status string
+	}{
+		{"paused flag", true, "Paused"},
+		{"paused status only", false, "Paused"},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+				if r.URL.Query().Get("mode") == "history" {
+					_, _ = w.Write([]byte(`{"history":{"slots":[]}}`))
+					return
+				}
+				fmt.Fprintf(w, `{"queue":{"paused":%t,"status":%q,"kbpersec":"0","noofslots_total":1,"slots":[
+					{"index":0,"nzo_id":"a","filename":"Job.A","cat":"movies","mb":"100","mbleft":"100","percentage":"0","status":"Downloading","timeleft":"0:05:00"}
+				]}}`, tc.paused, tc.status)
+			}))
+			t.Cleanup(srv.Close)
+
+			s := NewSabnzbd(srv.URL, sabKey, nil)
+			p, err := s.Queue(context.Background())
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(p.Jobs) != 1 || p.Jobs[0].State != StatePaused || p.Jobs[0].Speed != 0 {
+				t.Fatalf("queue: %+v", p.Jobs)
+			}
+			js, err := s.List(context.Background(), "movies")
+			if err != nil {
+				t.Fatal(err)
+			}
+			if len(js) != 1 || js[0].State != StatePaused || js[0].Speed != 0 {
+				t.Fatalf("list: %+v", js)
+			}
+		})
+	}
+}
+
+func TestSabQueueQueuedDoesNotStallInPoll(t *testing.T) {
+	w, m := setup(t)
+	letChange(t, m)
+	m.ClockGuard = true
+	m.StallAfter, m.ActAfter = 10*time.Minute, 10*time.Minute
+	ctx := context.Background()
+
+	var mu sync.Mutex
+	headInQueue := true
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		mu.Lock()
+		defer mu.Unlock()
+		q := r.URL.Query()
+		if q.Get("mode") == "history" {
+			_, _ = w.Write([]byte(`{"history":{"noofslots":0,"last_history_update":1,"slots":[]}}`))
+			return
+		}
+		if q.Get("mode") == "version" {
+			_, _ = w.Write([]byte(`{"version":"5.1.3"}`))
+			return
+		}
+		if q.Get("mode") == "addurl" || q.Get("mode") == "addfile" {
+			_, _ = w.Write([]byte(`{"status":true,"nzo_ids":["sab-queued"]}`))
+			return
+		}
+		if q.Get("mode") == "get_cats" {
+			_, _ = w.Write([]byte(`{"categories":["*","movies"]}`))
+			return
+		}
+		if headInQueue {
+			_, _ = w.Write([]byte(`{"queue":{"paused":false,"status":"Downloading","kbpersec":"5000","noofslots_total":2,"slots":[
+				{"index":0,"nzo_id":"sab-head","filename":"Head.Job","cat":"movies","mb":"100","mbleft":"50","percentage":"50","status":"Downloading","timeleft":"0:05:00"},
+				{"index":1,"nzo_id":"sab-queued","filename":"Queued.Job","cat":"movies","mb":"100","mbleft":"100","percentage":"0","status":"Downloading","timeleft":"0:10:00"}
+			]}}`))
+			return
+		}
+		_, _ = w.Write([]byte(`{"queue":{"paused":false,"status":"Downloading","kbpersec":"5000","noofslots_total":1,"slots":[
+			{"index":0,"nzo_id":"sab-queued","filename":"Queued.Job","cat":"movies","mb":"100","mbleft":"100","percentage":"0","status":"Downloading","timeleft":"0:10:00"}
+		]}}`))
+	}))
+	t.Cleanup(srv.Close)
+
+	m.FromVault = func(context.Context, int64) (string, error) { return sabKey, nil }
+	var ref int64
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		res, err := tx.Exec(`INSERT INTO secrets (kind, value, created_at, created_by, updated_at, updated_by) VALUES ('downloader_key', 'sealed', '', '{}', '', '{}')`)
+		if err != nil {
+			return err
+		}
+		ref, err = res.LastInsertId()
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	w.addDownloader(t, &domain.Downloader{Name: "SAB", Adapter: "sabnzbd", Protocol: "usenet", URL: srv.URL, Category: "movies", Priority: 1, AllowLocal: true, SecretRef: &ref})
+
+	var relID int64
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		r := &domain.Release{SourceID: 1, Name: "Queued.Job", LinkRef: "http://fake-indexer/q.nzb", Protocol: "usenet",
+			Size: 100 << 20, Flags: []string{}, Parsed: map[string]any{}, MatchedSlotIDs: []int64{w.slotID}, Verdict: map[string]any{}, FoundBy: "auto_search", State: "chosen"}
+		if _, err := database.Insert(tx, "releases", r, domain.System); err != nil {
+			return err
+		}
+		relID = r.ID
+		_, err := tx.Exec("UPDATE slots SET chosen_release_id = ? WHERE id = ?", r.ID, w.slotID)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	dlID, err := m.Grab(ctx, w.slotID, relID, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	// Poll past ActAfter while sab-queued is waiting behind sab-head.
+	for i := 0; i < 30; i++ {
+		w.clock = w.clock.Add(30 * time.Second)
+		if _, err := m.SyncOnce(ctx); err != nil {
+			t.Fatal(err)
+		}
+		if d := w.download(t, dlID); d.State != "queued" {
+			t.Fatalf("tick %d: state %q, want queued", i, d.State)
+		}
+	}
+
+	// Once sab-head leaves, sab-queued becomes downloading with a fresh clock.
+	mu.Lock()
+	headInQueue = false
+	mu.Unlock()
+	w.clock = w.clock.Add(30 * time.Second)
+	if _, err := m.SyncOnce(ctx); err != nil {
+		t.Fatal(err)
+	}
+	if d := w.download(t, dlID); d.State != "downloading" {
+		t.Fatalf("after head leaves: state %q, want downloading", d.State)
+	}
+}
+
+func TestSabListCategoryQueuedBehindOtherCategory(t *testing.T) {
+	var mu sync.Mutex
+	mbLeft := "100.00"
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		q := r.URL.Query()
+		switch q.Get("mode") {
+		case "queue":
+			if q.Get("category") != "movies" {
+				t.Fatalf("expected category=movies, got %q", q.Get("category"))
+			}
+			mu.Lock()
+			left := mbLeft
+			mu.Unlock()
+			fmt.Fprintf(w, `{"queue":{"paused":false,"status":"Downloading","kbpersec":"10000","noofslots_total":1,"slots":[{"index":0,"nzo_id":"sab-movies-1","filename":"Movie.2024","cat":"movies","mb":"100","mbleft":%q,"percentage":"0","status":"Downloading","timeleft":"0:01:00"}]}}`, left)
+		case "history":
+			_, _ = w.Write([]byte(`{"history":{"noofslots":0,"last_history_update":1,"slots":[]}}`))
+		default:
+			http.NotFound(w, r)
+		}
+	}))
+	defer srv.Close()
+
+	now := time.Date(2026, 12, 16, 12, 0, 0, 0, time.UTC)
+	s := NewSabnzbd(srv.URL, sabKey, nil)
+	s.now = func() time.Time { return now }
+	ctx := context.Background()
+
+	// Poll 1: unmeasured first sample stays StateDownloading.
+	jobs, err := s.List(ctx, "movies")
+	if err != nil || len(jobs) != 1 || jobs[0].State != StateDownloading {
+		t.Fatalf("poll 1: got %+v (%v), want 1 StateDownloading", jobs, err)
+	}
+
+	// Poll 2: no progress while queue totalSpeed > 0 demotes filtered slot to StateQueued.
+	now = now.Add(2 * time.Second)
+	jobs, err = s.List(ctx, "movies")
+	if err != nil || len(jobs) != 1 || jobs[0].State != StateQueued {
+		t.Fatalf("poll 2: got %+v (%v), want 1 StateQueued", jobs, err)
+	}
+
+	// Poll 3: once mbleft drops, the slot returns to StateDownloading with Speed > 0.
+	mu.Lock()
+	mbLeft = "80.00"
+	mu.Unlock()
+	now = now.Add(2 * time.Second)
+	jobs, err = s.List(ctx, "movies")
+	if err != nil || len(jobs) != 1 || jobs[0].State != StateDownloading || jobs[0].Speed <= 0 {
+		t.Fatalf("poll 3: got %+v (%v), want 1 StateDownloading with Speed > 0", jobs, err)
+	}
 }
