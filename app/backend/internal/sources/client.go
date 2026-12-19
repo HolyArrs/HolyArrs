@@ -18,6 +18,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/doctor"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 const (
@@ -535,6 +536,9 @@ type Item struct {
 	// AudioListed says they come from the file's own report.
 	Languages   []string
 	AudioListed bool
+	// Audio is the main audio track the Source's own report names (UNIT3D
+	// MediaInfo); the zero value says it named none.
+	Audio releasename.Audio
 }
 
 type rssXML struct {

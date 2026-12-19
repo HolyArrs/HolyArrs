@@ -10,6 +10,8 @@ import (
 	"strconv"
 	"strings"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 // A UNIT3D Source is any tracker that runs UNIT3D: the person gives its
@@ -168,6 +170,7 @@ func parseUnit3D(body []byte) ([]Item, error) {
 			it.Languages = bdInfoLanguages(x.BDInfo)
 		}
 		it.AudioListed = len(it.Languages) > 0
+		it.Audio = mediaInfoAudio(x.MediaInfo)
 		if n := x.IMDb.num(); n > 0 {
 			it.IMDb = strconv.FormatInt(n, 10)
 		}
@@ -218,6 +221,96 @@ func mediaInfoLanguages(report string) []string {
 	}
 	end()
 	return langs
+}
+
+// mediaInfoAudio reads the main audio track (the first one that is not a
+// commentary) from a MediaInfo text report: its format, channels and Atmos.
+// A report that names no known format gives the zero value.
+func mediaInfoAudio(report string) releasename.Audio {
+	var out releasename.Audio
+	var format, commercial, channels, title string
+	audio, done := false, false
+	end := func() {
+		if audio && !done && !strings.Contains(strings.ToLower(title), "commentary") {
+			if f := mediaInfoAudioFormat(format, commercial); f != "" {
+				out.Format, out.Channels = f, mediaInfoChannels(channels)
+				out.Atmos = strings.Contains(strings.ToLower(commercial), "atmos") || strings.Contains(strings.ToLower(format), "joc")
+				done = true
+			}
+		}
+		audio, format, commercial, channels, title = false, "", "", "", ""
+	}
+	for _, line := range strings.Split(report, "\n") {
+		line = strings.TrimSpace(line)
+		key, value, ok := strings.Cut(line, ":")
+		if !ok {
+			if line != "" {
+				end()
+				audio = line == "Audio" || strings.HasPrefix(line, "Audio #")
+			}
+			continue
+		}
+		value = strings.TrimSpace(value)
+		switch strings.TrimSpace(key) {
+		case "Format":
+			format = value
+		case "Commercial name":
+			commercial = value
+		case "Channel(s)":
+			channels = value
+		case "Title":
+			title = value
+		}
+	}
+	end()
+	return out
+}
+
+// mediaInfoAudioFormat maps MediaInfo's format (and its commercial name) to
+// the reader's audio format; "" for one it does not know.
+func mediaInfoAudioFormat(format, commercial string) string {
+	f, c := strings.ToLower(format), strings.ToLower(commercial)
+	switch {
+	case strings.HasPrefix(f, "e-ac-3"), strings.Contains(c, "dolby digital plus"):
+		return "eac3"
+	case strings.HasPrefix(f, "ac-3"), c == "dolby digital":
+		return "ac3"
+	case strings.HasPrefix(f, "mlp fba"), strings.Contains(c, "truehd"):
+		return "truehd"
+	case strings.HasPrefix(f, "dts"):
+		switch {
+		case strings.Contains(c, "dts:x"), strings.Contains(c, "dts-x"):
+			return "dts_x"
+		case strings.Contains(c, "master audio"):
+			return "dts_hd_ma"
+		}
+		return "dts"
+	case strings.HasPrefix(f, "aac"):
+		return "aac"
+	case f == "flac":
+		return "flac"
+	case f == "opus":
+		return "opus"
+	case strings.HasPrefix(f, "mpeg audio"):
+		return "mp3"
+	}
+	return ""
+}
+
+// mediaInfoChannels turns "6 channels" into "5.1"; "" for a count it does not know.
+func mediaInfoChannels(v string) string {
+	n, _ := strconv.Atoi(strings.Fields(v + " 0")[0])
+	switch n {
+	case 1:
+		return "1.0"
+	case 2:
+		return "2.0"
+	case 6:
+		return "5.1"
+	case 8:
+		return "7.1"
+	}
+	return ""
 }
 
 // bdInfoLanguages reads the audio languages of a disc's BDInfo report: the

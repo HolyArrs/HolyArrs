@@ -188,3 +188,33 @@ func TestUnit3DFreeleechSpellings(t *testing.T) {
 		t.Errorf("commentary row read: %v", got)
 	}
 }
+
+const unit3dDDPReport = "General\r\nFormat : Matroska\r\n\r\n" +
+	"Audio #1\r\nTitle : Director commentary\r\nFormat : AAC\r\nChannel(s) : 2 channels\r\n\r\n" +
+	"Audio #2\r\nFormat : E-AC-3\r\nCommercial name : Dolby Digital Plus\r\nChannel(s) : 6 channels\r\nLanguage : English\r\n"
+
+func TestMediaInfoAudioFillsWhatTheNameLeavesOut(t *testing.T) {
+	a := mediaInfoAudio(unit3dDDPReport)
+	if a.Format != "eac3" || a.Channels != "5.1" || a.Atmos {
+		t.Fatalf("audio = %+v", a)
+	}
+	// The name says nothing about audio: the report fills it, so ddp_audio scores.
+	p := parseItem(Item{Title: "Movie 2024 2160p WEB-DL HEVC-GRP", Audio: a}, releasename.Hints{})
+	if p.Audio.Format != "eac3" || p.SourceAudio == nil {
+		t.Fatalf("parse = %+v", p.Audio)
+	}
+	// A name that states its audio keeps it.
+	p = parseItem(Item{Title: "Movie 2024 2160p WEB-DL DTS-HD.MA.5.1 HEVC-GRP", Audio: a}, releasename.Hints{})
+	if p.Audio.Format == "eac3" {
+		t.Fatalf("the name's audio lost: %+v", p.Audio)
+	}
+	if got := mediaInfoAudio("Audio\r\nFormat : E-AC-3\r\nCommercial name : Dolby Digital Plus with Dolby Atmos\r\nChannel(s) : 8 channels\r\n"); !got.Atmos || got.Channels != "7.1" {
+		t.Fatalf("atmos = %+v", got)
+	}
+	// Stored Releases give it back.
+	var it Item
+	it.readStored(map[string]any{"source_audio": map[string]any{"format": "eac3", "channels": "5.1"}}, domain.Source{})
+	if it.Audio.Format != "eac3" {
+		t.Fatalf("stored = %+v", it.Audio)
+	}
+}
