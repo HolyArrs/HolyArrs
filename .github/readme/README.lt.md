@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: mažiau strigusių atsisiuntimų.** Pataisyti negyvi ir sustoję torentai, Usenet importai ir metaduomenų reklamjuostė. [Žiūrėti, kas naujo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.9: pataisymai Kodi, subtitrams ir failų pavadinimams.** Kodi bibliotekos atnaujinimai, subdl subtitrai, Atmos failų pavadinimuose ir pavadinimo ištrynimas dabar veikia kaip reikia. [Žiūrėti, kas naujo](https://holyarrs.com/whats-new/)
 
 > Kiekvienas tavo HolyArrs plakatas, anonsas ir įvertinimas ateina iš serverio, kurį pats laikau ir apmoku, todėl visiems tai lieka nemokama. Jei HolyArrs padarė tavo filmų vakarą šiek tiek geresnį, rėmėjas padeda mums visiems išlaikyti šviesą 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: deskarga trabatu gutxiago.** Torrent hil eta gelditu, Usenet inportazioak eta metadatuen bannerra konpondu dira. [Berritasunak](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.9: Kodi, azpitituluen eta fitxategi-izenen konponketak.** Kodi liburutegiaren eguneratzeak, subdl azpitituluak, Atmos fitxategi-izenetan eta titulu bat ezabatzea behar bezala dabiltza orain. [Berritasunak](https://holyarrs.com/whats-new/)
 
 > Zure HolyArrs-eko poster, trailer eta puntuazio guztiak nik neuk mantentzen eta ordaintzen dudan zerbitzari batetik datoz, denontzat doakoa izaten jarrai dezan. HolyArrs-ek zure film-gaua pixka bat hobetu badu, babesle izateak argiak piztuta mantentzen ditu denontzat 💛
 >
