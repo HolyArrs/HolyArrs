@@ -167,3 +167,27 @@ func TestAudioChoiceVerdict_NameShowsAudio(t *testing.T) {
 		}
 	}
 }
+
+// Which names count as unsure (ranked after names that show the language), and
+// strict mode refusing a bare name when the original language is unknown (#2541).
+func TestAudioChoiceVerdict_UnsureMarks(t *testing.T) {
+	for _, c := range []struct {
+		name, original string
+		strict         bool
+		pass, unsure   bool
+	}{
+		{"Quiet.Harbour.2019.DUAL.1080p.WEB.H264-GROUP", "en", false, true, true},
+		{"Quiet.Harbour.2019.MULTi.1080p.WEB.H264-GROUP", "en", false, true, true},
+		{"Quiet.Harbour.2019.ITA.1080p.WEB.H264-GROUP", "en", false, true, false},
+		{"Quiet.Harbour.2019.1080p.WEB.H264-GROUP", "", false, true, true},
+		{"Quiet.Harbour.2019.1080p.WEB.H264-GROUP", "", true, false, false},
+		{"Quiet.Harbour.2019.1080p.WEB.H264-GROUP", "it", true, true, false}, // Italian original: a bare name is Italian
+		{"Quiet.Harbour.2019.DUAL.1080p.WEB.H264-GROUP", "it", true, true, false},
+	} {
+		p := releasename.Parse(c.name, releasename.Hints{})
+		v := audioChoiceVerdict([]string{"it"}, c.original, p, mediafiles.Verdict{Passed: true}, c.strict)
+		if v.Passed != c.pass || v.AudioUnsure != c.unsure {
+			t.Errorf("%s original %q strict %v: passed %v unsure %v, want %v %v: %+v", c.name, c.original, c.strict, v.Passed, v.AudioUnsure, c.pass, c.unsure, v.Reasons)
+		}
+	}
+}

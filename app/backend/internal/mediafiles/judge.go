@@ -180,6 +180,10 @@ type Verdict struct {
 	// PolicyBatch is the provider whose answer to the same batch could have shaped this verdict's rank or rivals, even with no advice on it. Never stored; settlement checks it.
 	PolicyBatch string `json:"-"`
 
+	// AudioUnsure: the name does not prove an audio language the Version
+	// needs (MULTI, DUAL or no language word); ranking puts names that prove it first.
+	AudioUnsure bool `json:"-"`
+
 	sizeOff int64 // distance from the middle of the size band, for ranking
 	// originalOnly: the language step passed only on the original language
 	// while other languages are wanted (the language wait applies).

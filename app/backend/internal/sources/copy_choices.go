@@ -111,16 +111,19 @@ func audioChoiceVerdict(need []string, original string, p releasename.Result, v 
 	case missing == "" && unread == "":
 		return v
 	case missing == "":
+		v.AudioUnsure = true
 		v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "audio_language_hint", Effect: "warn",
 			Detail: "Release names do not show " + mediafiles.LanguageName(unread) + " audio; inspected media decides at import"})
 		return v
-	case unclear && strict:
-		return refuseCopyChoice(v, "audio_language_unclear", "the name does not say it has "+mediafiles.LanguageName(missing)+" audio (MULTI or DUAL), and the Search setting asks for the name to show it")
+	case (unclear || len(have) == 0) && strict:
+		return refuseCopyChoice(v, "audio_language_unclear", "the name does not show "+mediafiles.LanguageName(missing)+" audio, and Search settings ask for names that show it")
 	case len(have) == 0:
+		v.AudioUnsure = true
 		v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "audio_language_hint", Effect: "warn",
 			Detail: "no language in the name and the original language is unknown; inspected media decides at import"})
 		return v
 	case unclear:
+		v.AudioUnsure = true
 		v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "audio_language_hint", Effect: "warn",
 			Detail: "MULTI or DUAL may hold " + mediafiles.LanguageName(missing) + " audio; inspected media decides at import"})
 		return v
