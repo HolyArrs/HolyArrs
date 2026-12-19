@@ -137,6 +137,10 @@ type Checks struct {
 	// EpisodeMinutes is the length taken for an episode of unknown length
 	// by the fake-size floor (default 20).
 	EpisodeMinutes int
+	// NameShowsAudio refuses a Release whose name does not clearly show the
+	// audio language the Version needs (DUAL or MULTI with no language read),
+	// instead of leaving it to the inspected file at import.
+	NameShowsAudio bool
 }
 
 // Reason is one line of a Verdict.

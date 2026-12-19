@@ -57,7 +57,7 @@ func refuseCopyChoice(v mediafiles.Verdict, rule, detail string) mediafiles.Verd
 }
 
 // copyChoiceVerdict adds the checks that depend on the Version a movie or show is chosen for. A wrong or unclear edition refuses a movie Release. A name that clearly lacks an audio language the Version needs is refused; an unclear one only warns, because the media inspected at import decides.
-func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rel mediafiles.ReleaseFacts, v mediafiles.Verdict) mediafiles.Verdict {
+func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rel mediafiles.ReleaseFacts, v mediafiles.Verdict, strict bool) mediafiles.Verdict {
 	movie := ti.Kind == "" || ti.Kind == "movie"
 	if !movie && ti.Kind != "show" {
 		return v
@@ -79,11 +79,11 @@ func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rel mediafil
 	if ti.OriginalLanguage != nil {
 		original = *ti.OriginalLanguage
 	}
-	return audioChoiceVerdict(ver.AudioLanguages, original, rel.Parse, v)
+	return audioChoiceVerdict(ver.AudioLanguages, original, rel.Parse, v, strict)
 }
 
 // audioChoiceVerdict checks the audio languages a Version needs against the languages a Release name claims. A name with no language is read as the original language. MULTI, or a DUAL name that names no language, may hold any language, so a gap there only warns; a MULTI whose Source says what MULTi means there holds those languages only.
-func audioChoiceVerdict(need []string, original string, p releasename.Result, v mediafiles.Verdict) mediafiles.Verdict {
+func audioChoiceVerdict(need []string, original string, p releasename.Result, v mediafiles.Verdict, strict bool) mediafiles.Verdict {
 	if len(need) == 0 {
 		return v
 	}
@@ -114,6 +114,8 @@ func audioChoiceVerdict(need []string, original string, p releasename.Result, v 
 		v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "audio_language_hint", Effect: "warn",
 			Detail: "Release names do not show " + mediafiles.LanguageName(unread) + " audio; inspected media decides at import"})
 		return v
+	case unclear && strict:
+		return refuseCopyChoice(v, "audio_language_unclear", "the name does not say it has "+mediafiles.LanguageName(missing)+" audio (MULTI or DUAL), and the Search setting asks for the name to show it")
 	case len(have) == 0:
 		v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "audio_language_hint", Effect: "warn",
 			Detail: "no language in the name and the original language is unknown; inspected media decides at import"})
