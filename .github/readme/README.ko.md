@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: 보안 수정이 포함됐으니 업데이트하세요.** 1.4.3에서는 Tautulli에서 Plex 기록 가져오기, Explore의 국가별 필터, 내장 TorrentLeech가 추가됐어요. [새로운 기능](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: 오프라인 모드.** 설정 하나로 HolyArrs 자체 서버로 가는 모든 호출을 막습니다. [새로운 기능](https://holyarrs.com/whats-new/)
 
 > HolyArrs의 모든 포스터, 예고편, 평점은 제가 직접 운영하고 비용을 내는 서버에서 와요. 그래서 모두에게 무료로 유지돼요. HolyArrs 덕분에 영화 보는 밤이 조금 더 즐거워졌다면, 후원으로 우리 모두의 불을 계속 밝혀 주세요 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorët"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: rregullime sigurie, përditësoje.** 1.4.3 shtoi importimin e historikut të Plex nga Tautulli, një filtër Explore sipas vendit dhe TorrentLeech të integruar. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: modaliteti jashtë linje.** Një cilësim ndalon çdo thirrje drejt serverëve të HolyArrs. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
 
 > Çdo poster, trailer dhe vlerësim në HolyArrs-in tënd vjen nga një server që e mbaj dhe e paguaj vetë, ndaj mbetet falas për të gjithë. Nëse HolyArrs ta bëri pak më të mirë mbrëmjen e filmit, një sponsor i mban dritat ndezur për të gjithë ne 💛
 >

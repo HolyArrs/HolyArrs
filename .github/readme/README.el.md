@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: διορθώσεις ασφαλείας, κάνε ενημέρωση.** Η 1.4.3 πρόσθεσε εισαγωγή του ιστορικού Plex από το Tautulli, φίλτρο ανά χώρα στο Explore και ενσωματωμένο TorrentLeech. [Δες τι νέο υπάρχει](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: λειτουργία εκτός σύνδεσης.** Μία ρύθμιση σταματά κάθε κλήση προς τους διακομιστές του HolyArrs. [Δες τι νέο υπάρχει](https://holyarrs.com/whats-new/)
 
 > Κάθε αφίσα, τρέιλερ και βαθμολογία στο HolyArrs σου έρχεται από έναν διακομιστή που τρέχω και πληρώνω ο ίδιος, για να μένει δωρεάν για όλους. Αν το HolyArrs έκανε τη βραδιά ταινίας λίγο καλύτερη, ένας χορηγός κρατά τα φώτα αναμμένα για όλους μας 💛
 >

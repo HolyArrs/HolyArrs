@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="ਸਪਾਂਸਰ"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: ਸੁਰੱਖਿਆ ਸੁਧਾਰ, ਕਿਰਪਾ ਕਰਕੇ ਅੱਪਡੇਟ ਕਰੋ।** 1.4.3 ਵਿੱਚ Tautulli ਤੋਂ Plex ਇਤਿਹਾਸ ਇੰਪੋਰਟ, ਦੇਸ਼ ਮੁਤਾਬਕ Explore ਫਿਲਟਰ ਅਤੇ ਬਿਲਟ-ਇਨ TorrentLeech ਜੋੜੇ ਗਏ। [ਵੇਖੋ ਨਵਾਂ ਕੀ ਹੈ](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: ਆਫ਼ਲਾਈਨ ਮੋਡ।** ਇੱਕ ਸੈਟਿੰਗ HolyArrs ਦੇ ਆਪਣੇ ਸਰਵਰਾਂ ਨੂੰ ਹਰ ਕਾਲ ਰੋਕ ਦਿੰਦੀ ਹੈ। [ਵੇਖੋ ਨਵਾਂ ਕੀ ਹੈ](https://holyarrs.com/whats-new/)
 
 > ਤੁਹਾਡੇ HolyArrs ਦਾ ਹਰ ਪੋਸਟਰ, ਟ੍ਰੇਲਰ ਅਤੇ ਸਕੋਰ ਇੱਕ ਸਰਵਰ ਤੋਂ ਆਉਂਦਾ ਹੈ ਜੋ ਮੈਂ ਖ਼ੁਦ ਚਲਾਉਂਦਾ ਹਾਂ ਅਤੇ ਜਿਸਦਾ ਖ਼ਰਚਾ ਖ਼ੁਦ ਭਰਦਾ ਹਾਂ, ਤਾਂ ਜੋ ਇਹ ਸਾਰਿਆਂ ਲਈ ਮੁਫ਼ਤ ਰਹੇ। ਜੇ HolyArrs ਨੇ ਤੁਹਾਡੀ ਫ਼ਿਲਮੀ ਸ਼ਾਮ ਨੂੰ ਥੋੜ੍ਹਾ ਬਿਹਤਰ ਬਣਾਇਆ ਹੈ, ਤਾਂ ਇੱਕ ਸਪਾਂਸਰ ਸਾਡੇ ਸਾਰਿਆਂ ਲਈ ਦੀਵਾ ਜਗਦਾ ਰੱਖਦਾ ਹੈ 💛
 >
