@@ -35,4 +35,10 @@ func TestCrossWithCyrillicLetter(t *testing.T) {
 			t.Errorf("%q: wrongly read episodes %v", n, p.Show.Episodes)
 		}
 	}
+	// A frame size with the Cyrillic letter is still a resolution.
+	for _, n := range []string{"Polar Night [01х01-08 из 10] (2024) WEB-DL 1920х1080", "Polar Night 2024 1920Х1080 WEB-DL"} {
+		if p := Parse(n, Hints{Show: true}); p.Resolution.Value != 1080 {
+			t.Errorf("%q: want resolution 1080, got %+v", n, p.Resolution)
+		}
+	}
 }
