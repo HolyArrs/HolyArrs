@@ -547,7 +547,7 @@ JOIN items i ON i.title_id = w.title_id
 	AND json_extract(i.numbers, '$.season') = w.season
 LEFT JOIN main_ver mv ON mv.title_id = i.title_id
 LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
-	AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))
+	AND EXISTS (SELECT 1 FROM files cf WHERE cf.id = s.file_id AND cf.state = 'present')
 WHERE i.kind = 'episode' AND i.dropped_at IS NULL
 GROUP BY i.title_id, w.season`
 
@@ -574,7 +574,7 @@ FROM ids
 JOIN items i ON i.title_id = ids.title_id
 LEFT JOIN main_ver mv ON mv.title_id = i.title_id
 LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.version_id
-	AND (s.file_id IS NOT NULL OR s.state IN ('in_library', 'better_wanted'))
+	AND EXISTS (SELECT 1 FROM files cf WHERE cf.id = s.file_id AND cf.state = 'present')
 WHERE i.kind = 'episode' AND i.dropped_at IS NULL
 GROUP BY i.title_id, sn`
 

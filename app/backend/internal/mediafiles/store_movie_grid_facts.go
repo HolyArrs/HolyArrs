@@ -38,7 +38,7 @@ func MovieGridSlots(ctx context.Context, db database.Lister) ([]MovieGridSlot, e
 }
 
 func MovieGridSizes(ctx context.Context, db database.Lister) (map[int64]int64, error) {
-	rows, err := db.QueryContext(ctx, `SELECT v.title_id,sum(f.size) FROM titles t JOIN versions v ON v.title_id=t.id JOIN files f ON f.version_id=v.id WHERE t.kind='movie' AND t.state!='removed' AND f.state='present' GROUP BY v.title_id`)
+	rows, err := db.QueryContext(ctx, `SELECT v.title_id,sum(f.size) FROM titles t JOIN versions v ON v.title_id=t.id JOIN files f ON f.version_id=v.id WHERE t.kind='movie' AND t.state!='removed' AND f.state='present' AND (f.role!='main' OR `+MainMediaSQL+`) GROUP BY v.title_id`)
 	if err != nil {
 		return nil, err
 	}

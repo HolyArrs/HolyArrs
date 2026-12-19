@@ -31,7 +31,7 @@ type titleFactsKey struct{}
 // WithTitleFacts reads the facts for the selected Titles and keeps them on ctx for View.
 func WithTitleFacts(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) (context.Context, error) {
 	f := &titleFacts{sizes: map[int64]int64{}, activity: map[int64]time.Time{}, versions: map[int64][]mediafiles.Version{}}
-	rows, err := db.QueryContext(ctx, `SELECT v.title_id, COALESCE(SUM(f.size), 0) FROM files f JOIN versions v ON v.id = f.version_id WHERE f.state = 'present'`+selection.And("v.title_id")+` GROUP BY v.title_id`, selection.Args()...)
+	rows, err := db.QueryContext(ctx, `SELECT v.title_id, COALESCE(SUM(f.size), 0) FROM files f JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id WHERE f.state = 'present' AND (f.role != 'main' OR `+mediafiles.MainMediaSQL+`)`+selection.And("v.title_id")+` GROUP BY v.title_id`, selection.Args()...)
 	if err != nil {
 		return ctx, err
 	}
