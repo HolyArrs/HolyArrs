@@ -370,6 +370,14 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	held, _ := mediafiles.CleanupWaiting(ctx, db, holdIDs)
+	// Videos no episode fits keep their download and can be imported by hand (#2571).
+	doneDL := []int64{}
+	for _, d := range ds {
+		if d.State == "finished" || d.State == "seeding" {
+			doneDL = append(doneDL, d.ID)
+		}
+	}
+	unmatched, _ := mediafiles.UnmatchedWaiting(ctx, db, doneDL)
 	slots := slotInfos(ctx, db, slotIDs)
 	titleIDs := []int64{}
 	for _, si := range slots {
@@ -447,6 +455,12 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 				label = si.line.Label
 			}
 			row.CleanupWait = append(row.CleanupWait, label)
+		}
+		if left := unmatched[d.ID]; len(left) > 0 {
+			row.CleanupWait = append(row.CleanupWait, left...)
+			if manage && row.ImportFolder == "" {
+				row.ImportFolder = a.importer().ReviewFolder(ctx, d.ID)
+			}
 		}
 		if why, ok := refused[d.ID]; ok {
 			row.RefusedWhy = why
