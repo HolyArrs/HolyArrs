@@ -140,6 +140,7 @@
 	"settings.users.needs": "Needs {what}",
 	"settings.users.serverAccount": "Server account",
 	"settings.users.pickAccount": "Pick an account on a media server",
+	"settings.users.kodiNote": "Kodi has no accounts to pick. What it plays already counts for the owner, with nothing to link.",
 	"settings.users.accountLinked": "Linked to {name}",
 	"settings.users.removedOnServer": "Removed on the {word} server, so turned off here",
 	"settings.users.delete": "Delete",

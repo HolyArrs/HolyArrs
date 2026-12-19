@@ -12,6 +12,8 @@
 	let { user, links, onchange }: { user: { id: number; name: string }; links: { provider: string; name: string }[]; onchange: () => void } = $props();
 
 	let servers = $state<Server[] | null>(null);
+	// Kodi has one profile and no accounts to pick: the owner gets its plays on their own, so say that here.
+	let kodi = $state(false);
 	let open = $state(false);
 	let pick = $state('');
 	let busy = $state(false);
@@ -24,9 +26,18 @@
 		if (!servers) {
 			try {
 				servers = (await api.get<{ servers: Server[] }>('/users/media-accounts')).servers;
+				kodi = await hasKodi();
 			} catch (err) {
 				error = message(err);
 			}
+		}
+	}
+
+	async function hasKodi(): Promise<boolean> {
+		try {
+			return (await api.get<{ media_servers: { kind: string; enabled: boolean }[] }>('/media-servers')).media_servers.some((m) => m.kind === 'kodi' && m.enabled);
+		} catch {
+			return false;
 		}
 	}
 
@@ -80,11 +91,12 @@
 		<Button type="button" onclick={save} disabled={!pick || busy} busy={busy}>{t('accounts.security.link')}</Button>
 		<Button variant="plain" type="button" onclick={() => (open = false)}>{t('accounts.signin.cancel')}</Button>
 	{/if}
+	{#if open && kodi}<p class="xs muted kodi-note" data-testid="kodi-owner-note">{t('settings.users.kodiNote')}</p>{/if}
 	{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 </div>
 
 <style>
 	.media-link { display: contents; }
-	.media-link .form-error { flex-basis: 100%; }
+	.media-link .form-error, .media-link .kodi-note { flex-basis: 100%; }
 	.media-link select { max-width: 100%; min-width: 0; }
 </style>
