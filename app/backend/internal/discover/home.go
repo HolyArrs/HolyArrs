@@ -6,12 +6,13 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	"net/http"
 	"slices"
 	"strings"
 	"sync"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
@@ -37,89 +38,6 @@ const (
 	homeSeasonDays  = 30 // New season: a season that started or starts within a month
 	homeCardsMax    = 20
 )
-
-// homeViewer is who looks at Home: a Kid, an owner (runs the Library) or
-// a member, and whether they decide other people's asks.
-type homeViewer struct {
-	Owner, Approver, Kid bool
-}
-
-// homeHas says which rows the server already knows to be empty. A row the
-// server does not fill (asks, approval) is listed and the web
-// app hides it when it has nothing.
-type homeHas struct {
-	Empty                                          bool // nothing in the Library and nobody asked yet
-	Attention, Arrived, NewSeason, Following, Soon bool
-}
-
-// homeRows is Home's row order for one viewer. Members never get the
-// owner rows; a Kid gets only Just arrived, their asks and new seasons;
-// an empty household gets one welcome card.
-func homeRows(v homeViewer, has homeHas) []string {
-	if has.Empty {
-		return []string{homeWelcome}
-	}
-	var out []string
-	add := func(row string, ok bool) {
-		if ok {
-			out = append(out, row)
-		}
-	}
-	if v.Kid {
-		add(homeArrived, has.Arrived)
-		add(homeAsks, true)
-		add(homeNewSeason, has.NewSeason)
-		return out
-	}
-	add(homeAttention, v.Owner && has.Attention)
-	add(homeArrived, has.Arrived)
-	add(homeApproval, v.Approver)
-	add(homeAsks, true)
-	add(homeNewSeason, has.NewSeason)
-	add(homeFollowing, has.Following)
-	add(homeSoon, has.Soon)
-	add(homeDiscover, true)
-	return out
-}
-
-// homeAlbum is one new album on an artist's Just arrived card.
-type homeAlbum struct {
-	ID    int64  `json:"id"`
-	Name  string `json:"name"`
-	Cover string `json:"cover"`
-}
-
-// HomeCard is one card on a Home row the server fills.
-type HomeCard struct {
-	Key      string      `json:"key"`
-	Kind     string      `json:"kind"`
-	TitleID  int64       `json:"title_id"`
-	Name     string      `json:"name"`
-	Year     *int        `json:"year,omitempty"`
-	Line     string      `json:"line,omitempty"`
-	Href     string      `json:"href"`
-	Backdrop string      `json:"backdrop,omitempty"`
-	Poster   string      `json:"poster,omitempty"`
-	Logo     string      `json:"logo,omitempty"`
-	Season   int         `json:"season,omitempty"`
-	Albums   []homeAlbum `json:"albums,omitempty"`
-	At       string      `json:"at,omitempty"`
-}
-
-type homeArt struct {
-	backdrop, poster, logo string
-}
-
-func homeArtOf(backdrop, logo string, artwork sql.NullString) homeArt {
-	a := homeArt{backdrop: backdrop, logo: logo}
-	var posters []string
-	if artwork.Valid && json.Unmarshal([]byte(artwork.String), &posters) == nil {
-		if links := ArtworkLinks(posters); len(links) > 0 {
-			a.poster = links[0]
-		}
-	}
-	return a
-}
 
 // home answers GET /api/v1/home: the row order for the signed-in person
 // and the rows only the server can fill (Just arrived, New season,
@@ -685,9 +603,10 @@ func homeComingSoonSQL(where string) string {
 }
 
 const (
-	homeArrivalsLimit      = 2000
-	homeArrivalsProbeFiles = 4000
-	homeArrivalsSelect     = `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, t.created_at,
+	homeArrivalsLimit       = 2000
+	homeArrivalsProbeFiles  = 4000
+	homeArrivalsSampleFiles = 200
+	homeArrivalsSelect      = `SELECT t.id, t.kind, t.name, t.year, t.backdrop, t.logo, t.artwork, t.created_at,
 		i.id, COALESCE(p.id, 0), COALESCE(p.number, 0), COALESCE(p.name, ''), f.added_at`
 	homeArrivalsCutoffSQL = `SELECT added_at FROM files WHERE state = 'present' AND role = 'main' ORDER BY added_at DESC LIMIT 1 OFFSET ?`
 )
@@ -706,6 +625,16 @@ type homeArrivalRow struct {
 	Number   int
 	PartName string
 	At       string
+}
+
+// homeArrivalsSampleSQL counts the view's rows among the newest files
+// (added_at >= the sample cutoff).
+func homeArrivalsSampleSQL(where string) string {
+	return `SELECT count(*) FROM files f
+		CROSS JOIN slots s ON s.file_id = f.id
+		CROSS JOIN items i ON i.id = s.item_id
+		CROSS JOIN titles t ON t.id = i.title_id
+		WHERE f.added_at >= ? AND f.state = 'present' AND f.role = 'main' AND ` + where
 }
 
 func homeArrivalsExistsSQL(where string) string {
@@ -756,6 +685,21 @@ func homeArrivalsRows(ctx context.Context, db *sql.DB, where string, args []any)
 	}
 	if err != nil {
 		return nil, err
+	}
+
+	// A view that matches few of the newest files (a Kid rating, Movies
+	// only while shows keep arriving) would walk the whole probe for
+	// nothing; a small sample of the newest files says so first.
+	var sampleAt string
+	if err := db.QueryRowContext(ctx, homeArrivalsCutoffSQL, homeArrivalsSampleFiles).Scan(&sampleAt); err != nil {
+		return nil, err
+	}
+	var hits int
+	if err := db.QueryRowContext(ctx, homeArrivalsSampleSQL(where), append([]any{sampleAt}, args...)...).Scan(&hits); err != nil {
+		return nil, err
+	}
+	if hits*homeArrivalsProbeFiles < homeArrivalsLimit*homeArrivalsSampleFiles {
+		return scanHomeArrivalRows(ctx, db, homeArrivalsTitlesSQL(where), args...)
 	}
 
 	boundedArgs := make([]any, 0, 1+len(args))

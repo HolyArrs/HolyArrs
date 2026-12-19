@@ -1,6 +1,8 @@
 package discover
 
 import (
+	"database/sql"
+	"encoding/json"
 	"fmt"
 	"net/http"
 	"time"
@@ -79,4 +81,87 @@ func homeArtistLine(n int, albums []homeAlbum) string {
 		return fmt.Sprintf("%d new albums", n)
 	}
 	return "New music"
+}
+
+// homeViewer is who looks at Home: a Kid, an owner (runs the Library) or
+// a member, and whether they decide other people's asks.
+type homeViewer struct {
+	Owner, Approver, Kid bool
+}
+
+// homeHas says which rows the server already knows to be empty. A row the
+// server does not fill (asks, approval) is listed and the web
+// app hides it when it has nothing.
+type homeHas struct {
+	Empty                                          bool // nothing in the Library and nobody asked yet
+	Attention, Arrived, NewSeason, Following, Soon bool
+}
+
+// homeRows is Home's row order for one viewer. Members never get the
+// owner rows; a Kid gets only Just arrived, their asks and new seasons;
+// an empty household gets one welcome card.
+func homeRows(v homeViewer, has homeHas) []string {
+	if has.Empty {
+		return []string{homeWelcome}
+	}
+	var out []string
+	add := func(row string, ok bool) {
+		if ok {
+			out = append(out, row)
+		}
+	}
+	if v.Kid {
+		add(homeArrived, has.Arrived)
+		add(homeAsks, true)
+		add(homeNewSeason, has.NewSeason)
+		return out
+	}
+	add(homeAttention, v.Owner && has.Attention)
+	add(homeArrived, has.Arrived)
+	add(homeApproval, v.Approver)
+	add(homeAsks, true)
+	add(homeNewSeason, has.NewSeason)
+	add(homeFollowing, has.Following)
+	add(homeSoon, has.Soon)
+	add(homeDiscover, true)
+	return out
+}
+
+// homeAlbum is one new album on an artist's Just arrived card.
+type homeAlbum struct {
+	ID    int64  `json:"id"`
+	Name  string `json:"name"`
+	Cover string `json:"cover"`
+}
+
+// HomeCard is one card on a Home row the server fills.
+type HomeCard struct {
+	Key      string      `json:"key"`
+	Kind     string      `json:"kind"`
+	TitleID  int64       `json:"title_id"`
+	Name     string      `json:"name"`
+	Year     *int        `json:"year,omitempty"`
+	Line     string      `json:"line,omitempty"`
+	Href     string      `json:"href"`
+	Backdrop string      `json:"backdrop,omitempty"`
+	Poster   string      `json:"poster,omitempty"`
+	Logo     string      `json:"logo,omitempty"`
+	Season   int         `json:"season,omitempty"`
+	Albums   []homeAlbum `json:"albums,omitempty"`
+	At       string      `json:"at,omitempty"`
+}
+
+type homeArt struct {
+	backdrop, poster, logo string
+}
+
+func homeArtOf(backdrop, logo string, artwork sql.NullString) homeArt {
+	a := homeArt{backdrop: backdrop, logo: logo}
+	var posters []string
+	if artwork.Valid && json.Unmarshal([]byte(artwork.String), &posters) == nil {
+		if links := ArtworkLinks(posters); len(links) > 0 {
+			a.poster = links[0]
+		}
+	}
+	return a
 }

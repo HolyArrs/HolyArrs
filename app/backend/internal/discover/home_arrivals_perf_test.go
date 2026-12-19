@@ -55,6 +55,11 @@ func TestHomeArrivalsQueryPlans(t *testing.T) {
 		t.Errorf("cutoff query did not use covering files_added_at index: %s", cutoffPlan)
 	}
 
+	samplePlan := explainPlan(t, db, homeArrivalsSampleSQL(allWhere), append([]any{"2026-01-01T00:00:00Z"}, allArgs...)...)
+	if !strings.Contains(samplePlan, "COVERING INDEX files_added_at (added_at>?)") {
+		t.Errorf("sample count did not read a range of files_added_at: %s", samplePlan)
+	}
+
 	boundedPlan := explainPlan(t, db, homeArrivalsFilesSQL(allWhere, true), append([]any{"2026-01-01T00:00:00Z"}, allArgs...)...)
 	for _, want := range []string{"COVERING INDEX files_added_at", "INDEX slots_file (file_id=?)", "USE TEMP B-TREE FOR LAST TERM OF ORDER BY"} {
 		if !strings.Contains(boundedPlan, want) {
