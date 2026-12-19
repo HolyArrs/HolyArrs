@@ -220,7 +220,7 @@ func sideCandidates(dir string) (files []string, real, all int) {
 					walk(p, depth+1, true)
 				}
 			case e.Type().IsRegular():
-				if IsVideo(filepath.Ext(p)) {
+				if IsVideo(candidateExt(p)) {
 					all++
 					if !isSample(p, releasename.Parse(e.Name(), releasename.Hints{})) {
 						real++

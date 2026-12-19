@@ -75,22 +75,26 @@ func (t Target) fileName(p releasename.Result, source string) string {
 	return NameWithEdition(ns, name, t.Edition)
 }
 
-// candidateExt recognizes an extensionless download only when its container
-// has a video track. Audio-only MP4 files can have the same signature.
+// candidateExt is a file's extension, read from its container when the name
+// says nothing: no extension, or a scrambled one longer than any media
+// extension ("x.adsflkjads", #2551), unless that only marks a part file of a
+// named video ("x.mkv.crdownload"). Only a container with a video track
+// counts: audio-only MP4 files can have the same signature.
 func candidateExt(source string) string {
-	if ext := filepath.Ext(source); ext != "" {
-		return strings.ToLower(ext)
+	ext := strings.ToLower(filepath.Ext(source))
+	if ext != "" && (len(ext) <= 5 || IsMedia(filepath.Ext(strings.TrimSuffix(source, filepath.Ext(source))))) {
+		return ext
 	}
 	if !filepath.IsAbs(source) {
-		return ""
+		return ext
 	}
 	fi, err := os.Stat(source)
 	if err != nil || !fi.Mode().IsRegular() {
-		return ""
+		return ext
 	}
 	info, err := mediafiles.Inspect(source)
 	if err != nil {
-		return ""
+		return ext
 	}
 	for _, track := range info.Tracks {
 		if track.Kind == "video" {
@@ -104,7 +108,7 @@ func candidateExt(source string) string {
 			}
 		}
 	}
-	return ""
+	return ext
 }
 
 // libraryExt splits a video's file name into its name and the extension it
@@ -115,8 +119,8 @@ func libraryExt(source string) (base, ext string) {
 	name := filepath.Base(source)
 	ext = filepath.Ext(name)
 	base = strings.TrimSuffix(name, ext)
-	if ext == "" {
-		return base, candidateExt(source)
+	if real := candidateExt(source); !strings.EqualFold(real, ext) {
+		return base, real
 	}
 	if l := strings.ToLower(ext); l != ".ts" && l != ".m2ts" {
 		return base, ext
