@@ -65,6 +65,19 @@ func TestRootPathNeverFallsBackToV1(t *testing.T) {
 	}
 }
 
+// Health asks the root /readyz; on the default server it is sent under
+// /metadata/v1/ with every other server call.
+func TestRootPathSendsReadyzToMetadata(t *testing.T) {
+	var seen []string
+	p := &RootPath{Next: record(200, nil, &seen)}
+	if resp, err := send(t, p, "GET", "/readyz"); err != nil || resp.StatusCode != 200 {
+		t.Fatalf("%v %v", resp, err)
+	}
+	if got := strings.Join(seen, "|"); got != "GET /metadata/v1/readyz" {
+		t.Fatalf("sent %s", got)
+	}
+}
+
 // Other hosts and paths outside /v1/ pass through untouched.
 func TestRootPathLeavesOthersAlone(t *testing.T) {
 	var seen []string
