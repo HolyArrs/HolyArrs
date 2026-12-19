@@ -38,20 +38,22 @@ const (
 
 // Errors from checking a media server.
 var (
-	ErrName     = errors.New("a media server needs a name of at most 80 characters")
-	ErrNameUsed = errors.New("another media server has that name")
-	ErrKind     = errors.New("kind must be plex, jellyfin, emby, subsonic, kodi, silo or plugin")
-	ErrURL      = errors.New("the address must be an http or https link with a host, like http://192.168.1.10:32400")
-	ErrNoKey    = errors.New("paste the server's token (Plex) or API key (Jellyfin, Emby, Silo)")
-	ErrPathMap  = errors.New("give both sides of the path map, or neither")
-	ErrWebURL   = errors.New("the browser address must be an http or https link with a host, like http://192.168.1.10:8096")
+	ErrName          = errors.New("a media server needs a name of at most 80 characters")
+	ErrNameUsed      = errors.New("another media server has that name")
+	ErrKind          = errors.New("kind must be plex, jellyfin, emby, subsonic, kodi, silo or plugin")
+	ErrURL           = errors.New("the address must be an http or https link with a host, like http://192.168.1.10:32400")
+	ErrNoKey         = errors.New("paste the server's token (Plex) or API key (Jellyfin, Emby, Silo)")
+	ErrDuplicatePath = errors.New("use each HolyArrs path only once")
+	ErrFirstPath     = errors.New("keep the first path pair or clear the extra path mappings too")
+	ErrPathMap       = errors.New("give both sides of the path map, or neither")
+	ErrWebURL        = errors.New("the browser address must be an http or https link with a host, like http://192.168.1.10:8096")
 	// ErrKeyAgain keeps a stored token from going to another server.
 	ErrKeyAgain = errors.New("type the token again when the server address changes")
 )
 
 // IsInputError says err is a refusal of what was sent.
 func IsInputError(err error) bool {
-	for _, e := range []error{ErrName, ErrNoUser, ErrNoKodiUser, ErrPlainHTTP, ErrPluginAddress, ErrKind, ErrURL, ErrNoKey, ErrPathMap, ErrWebURL, ErrKeyAgain} {
+	for _, e := range []error{ErrName, ErrNoUser, ErrNoKodiUser, ErrPlainHTTP, ErrPluginAddress, ErrKind, ErrURL, ErrNoKey, ErrPathMap, ErrFirstPath, ErrDuplicatePath, ErrWebURL, ErrKeyAgain} {
 		if errors.Is(err, e) {
 			return true
 		}
@@ -99,15 +101,14 @@ func fill(in Input, m *domain.MediaServer, isNew bool) error {
 	if isNew && in.Token == "" && !isPlugin(*m) {
 		return ErrNoKey
 	}
-	from, to := strings.TrimSpace(in.PathFrom), strings.TrimSpace(in.PathTo)
-	if (from == "") != (to == "") {
-		return ErrPathMap
+	if err := setPathMappings(m, in); err != nil {
+		return err
 	}
 	web := strings.TrimRight(strings.TrimSpace(in.WebURL), "/")
 	if web != "" && checkURL(web) != nil {
 		return ErrWebURL
 	}
-	m.Name, m.PathFrom, m.PathTo, m.WebURL = name, from, to, web
+	m.Name, m.WebURL = name, web
 	m.Enabled = orKeep(in.Enabled, m.Enabled)
 	m.MonitorPlayback = monitorsPlayback(m.Kind) && orKeep(in.MonitorPlayback, m.MonitorPlayback)
 	m.OnImport, m.OnRename, m.OnDelete = orKeep(in.OnImport, m.OnImport), orKeep(in.OnRename, m.OnRename), orKeep(in.OnDelete, m.OnDelete)

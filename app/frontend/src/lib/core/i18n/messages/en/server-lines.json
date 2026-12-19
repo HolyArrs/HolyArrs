@@ -2934,5 +2934,8 @@
 	"server.downloads.could-not-pause-the-old-torrent": "Could not pause the old torrent in {name}: {error}",
 	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
-	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed"
+	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
+	"server.mediaservers.give-both-sides-of-the-path": "give both sides of the path map, or neither",
+	"server.mediaservers.keep-the-first-path-pair-or": "keep the first path pair or clear the extra path mappings too",
+	"server.mediaservers.use-each-holyarrs-path-only-once": "use each HolyArrs path only once"
 }
