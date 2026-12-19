@@ -74,6 +74,9 @@ func (f RemoveFile) Root() string { return f.root }
 // moveSubtitle moves one held subtitle; tests make it fail.
 var moveSubtitle = moveFile
 
+// deleteHeld removes a video in place when delete at once is on; tests make it fail.
+var deleteHeld = removeInPlace
+
 // RemovePlan says what deleting a movie does.
 type RemovePlan struct {
 	TitleID int64  `json:"title_id"`
@@ -447,7 +450,7 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 		}
 		var diskErr error
 		if atOnce {
-			diskErr = removeInPlace(h.root, h.Path)
+			diskErr = deleteHeld(h.root, h.Path)
 		} else {
 			diskErr = moveFile(filepath.Join(h.root, filepath.FromSlash(h.Path)), filepath.Join(h.root, filepath.FromSlash(h.To)))
 		}

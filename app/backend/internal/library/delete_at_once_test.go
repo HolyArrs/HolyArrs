@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -133,5 +134,44 @@ func TestDeleteAtOnceDoesNotTouchHoldingOrCopy(t *testing.T) {
 	}
 	if n, err := svc.HeldCount(ctx, 0); err != nil || n != 0 {
 		t.Fatalf("count %d %v", n, err)
+	}
+}
+
+// A delete that fails part way leaves the failed File and every File after it
+// on disk and in the Library; only the ones already removed are gone.
+func TestDeleteAtOnceFailureKeepsTheRest(t *testing.T) {
+	svc, s, lf, id, _ := deleteWorld(t)
+	ctx := context.Background()
+	rules := importer.DefaultFileRules()
+	rules.DeleteAtOnce = true
+	if err := importer.SaveFileRules(ctx, s, rules, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	preview, err := svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true}, false, domain.System)
+	if err != nil || len(preview.Held) != 2 {
+		t.Fatalf("preview %v %+v", err, preview)
+	}
+	calls := 0
+	pd := deleteHeld
+	deleteHeld = func(root, rel string) error {
+		calls++
+		if calls == 2 {
+			return errors.New("disk said no")
+		}
+		return pd(root, rel)
+	}
+	t.Cleanup(func() { deleteHeld = pd })
+	if _, err := svc.Remove(ctx, id, RemoveChoice{DeleteFiles: true}, true, domain.System); err == nil || !strings.Contains(err.Error(), "disk said no") {
+		t.Fatalf("want the disk error, got %v", err)
+	}
+	first, second := preview.Held[0], preview.Held[1]
+	if onDisk(lf, first.Path) || fileRow(t, s, first.FileID).State != "gone" {
+		t.Fatalf("first file not deleted: %+v", fileRow(t, s, first.FileID))
+	}
+	if f := fileRow(t, s, second.FileID); !onDisk(lf, second.Path) || f.State != "present" || f.RelativePath != second.Path {
+		t.Fatalf("failed file not kept: on disk %v, row %+v", onDisk(lf, second.Path), f)
+	}
+	if _, err := os.Lstat(filepath.Join(lf.Path, importer.HoldingDir)); !os.IsNotExist(err) {
+		t.Fatalf("holding dir created: %v", err)
 	}
 }
