@@ -33,7 +33,7 @@ func send(t *testing.T, p *RootPath, method, path string) (*http.Response, error
 	return p.RoundTrip(req)
 }
 
-// Reads, pictures and the install count all go to /metadata/, once each.
+// Reads, pictures and the install count all go to /metadata/v1/, once each.
 func TestRootPathSendsEveryCallToMetadata(t *testing.T) {
 	var seen []string
 	p := &RootPath{Next: record(200, nil, &seen)}
@@ -42,7 +42,7 @@ func TestRootPathSendsEveryCallToMetadata(t *testing.T) {
 			t.Fatalf("%v: %v %v", c, resp, err)
 		}
 	}
-	want := "GET /metadata/movie/tmdb/603|GET /metadata/img/movie/603/500.webp|GET /metadata/art/movie/603|POST /metadata/installations"
+	want := "GET /metadata/v1/movie/tmdb/603|GET /metadata/v1/img/movie/603/500.webp|GET /metadata/v1/art/movie/603|POST /metadata/v1/installations"
 	if got := strings.Join(seen, "|"); got != want {
 		t.Fatalf("sent %s", got)
 	}
@@ -55,12 +55,12 @@ func TestRootPathNeverFallsBackToV1(t *testing.T) {
 	for _, code := range []int{404, 401, 403, 429, 500} {
 		var seen []string
 		resp, err := send(t, &RootPath{Next: record(code, nil, &seen)}, "POST", "/v1/installations")
-		if err != nil || resp.StatusCode != code || len(seen) != 1 || seen[0] != "POST /metadata/installations" {
+		if err != nil || resp.StatusCode != code || len(seen) != 1 || seen[0] != "POST /metadata/v1/installations" {
 			t.Fatalf("%d: %v %v %v", code, resp, err, seen)
 		}
 	}
 	var seen []string
-	if _, err := send(t, &RootPath{Next: record(0, errors.New("net down"), &seen)}, "GET", "/v1/control"); err == nil || len(seen) != 1 || seen[0] != "GET /metadata/control" {
+	if _, err := send(t, &RootPath{Next: record(0, errors.New("net down"), &seen)}, "GET", "/v1/control"); err == nil || len(seen) != 1 || seen[0] != "GET /metadata/v1/control" {
 		t.Fatalf("network error: %v %v", err, seen)
 	}
 }

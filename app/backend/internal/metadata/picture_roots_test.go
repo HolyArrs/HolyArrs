@@ -11,6 +11,7 @@ func TestOwnPictureBothRoots(t *testing.T) {
 	for u, want := range map[string]bool{
 		"https://api.holyarrs.com/v1/img/movie/12/500.webp":           true,
 		"https://api.holyarrs.com/metadata/img/movie/12/500.webp?v=3": true,
+		"https://api.holyarrs.com/metadata/v1/img/movie/12/500.webp":  true,
 		"https://api.holyarrs.com/metadata/other/movie/12/500.webp":   false,
 		"https://elsewhere.example/metadata/img/movie/12/500.webp":    false,
 	} {
@@ -20,7 +21,7 @@ func TestOwnPictureBothRoots(t *testing.T) {
 	}
 }
 
-// An explicit :443 on the default server still goes to /metadata/.
+// An explicit :443 on the default server still goes to /metadata/v1/.
 func TestRootPathExplicitPort(t *testing.T) {
 	var seen []string
 	p := &RootPath{Next: record(200, nil, &seen)}
@@ -32,7 +33,7 @@ func TestRootPathExplicitPort(t *testing.T) {
 	}
 	req, _ := http.NewRequest("GET", "https://other.example/v1/control", http.NoBody)
 	p.RoundTrip(req)
-	want := []string{"GET /metadata/control", "GET /metadata/control", "GET /v1/control"}
+	want := []string{"GET /metadata/v1/control", "GET /metadata/v1/control", "GET /v1/control"}
 	if len(seen) != 3 || seen[0] != want[0] || seen[1] != want[1] || seen[2] != want[2] {
 		t.Fatalf("sent %v", seen)
 	}

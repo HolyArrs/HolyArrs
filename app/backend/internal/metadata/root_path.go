@@ -6,12 +6,12 @@ import (
 	"strings"
 )
 
-// api.holyarrs.com reads by root: /metadata/... is the metadata server,
+// api.holyarrs.com reads by root: /metadata/v1/... is the metadata server,
 // /addons/... the add-on store. RootPath sends every call to the default
-// server (reads, the install count, pictures) under /metadata/ instead of
-// /v1/. There is no fallback to /v1/: the server keeps answering /v1/ only
-// for older app versions. Code above keeps writing /v1/ addresses, so the
-// switch lives in this one place.
+// server (reads, the install count, pictures) under /metadata/v1/ instead
+// of /v1/. There is no fallback: /metadata/v1/ is the only path the server
+// answers from 1.4.7, and a breaking change gets a new /metadata/v2/. Code
+// above keeps writing /v1/ addresses, so the switch lives in this one place.
 type RootPath struct {
 	Next http.RoundTripper
 	// Host is the server the switch applies to (default: DefaultServiceURL).
@@ -39,7 +39,7 @@ func (p *RootPath) RoundTrip(req *http.Request) (*http.Response, error) {
 		return next.RoundTrip(req)
 	}
 	alt := req.Clone(req.Context())
-	alt.URL.Path = "/metadata/" + rest
+	alt.URL.Path = "/metadata/v1/" + rest
 	alt.URL.RawPath = ""
 	return next.RoundTrip(alt)
 }

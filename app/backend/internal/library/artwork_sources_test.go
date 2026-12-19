@@ -19,6 +19,7 @@ func TestPictureSourcesTVMaze(t *testing.T) {
 		"https://image.tmdb.org/t/p/w342/x.jpg",
 		"https://api.example.test/v1/img/tmdb/w342/x.jpg",
 		"https://api.example.test/metadata/img/tmdb/w342/x.jpg",
+		"https://api.example.test/metadata/v1/img/tmdb/w342/x.jpg",
 		"https://artworks.thetvdb.com/banners/posters/76479-3.jpg",
 	} {
 		if !c.allowed(u) {
