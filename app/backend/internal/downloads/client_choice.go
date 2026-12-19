@@ -73,6 +73,10 @@ type settings struct {
 	deadMetadata time.Duration
 	crawlKBps    float64
 	crawlHours   time.Duration
+	// The Usenet queue fill; fillBelow 0 is off.
+	fillBelow, fillPerHour int
+	fillKBps, fillPercent  float64
+	fillMinutes            time.Duration
 }
 
 // Client returns the HTTP client for one Downloader. It never follows a redirect
@@ -388,6 +392,26 @@ func (m *Manager) settings(ctx context.Context) settings {
 			case SettingCrawlHours:
 				if nerr == nil && n > 0 {
 					st.crawlHours = time.Duration(n * float64(time.Hour))
+				}
+			case SettingFillBelow:
+				if nerr == nil && n > 0 {
+					st.fillBelow = int(n)
+				}
+			case SettingFillKBps:
+				if nerr == nil && n >= 0 {
+					st.fillKBps = n
+				}
+			case SettingFillMinutes:
+				if nerr == nil && n > 0 {
+					st.fillMinutes = time.Duration(n * float64(time.Minute))
+				}
+			case SettingFillPercent:
+				if nerr == nil && n >= 0 {
+					st.fillPercent = n
+				}
+			case SettingFillPerHour:
+				if nerr == nil && n > 0 {
+					st.fillPerHour = int(n)
 				}
 			}
 		}

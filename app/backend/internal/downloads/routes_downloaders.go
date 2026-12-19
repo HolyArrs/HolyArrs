@@ -357,6 +357,13 @@ type DownloaderSettings struct {
 	DeadMetadataMinutes *float64 `json:"dead_metadata_minutes,omitempty"`
 	CrawlKBps           *float64 `json:"crawl_kbps,omitempty"`
 	CrawlHours          *float64 `json:"crawl_hours,omitempty"`
+	// The Usenet queue fill, UsenetFillBelow 0 for off (the default). Left out
+	// of a save, each stays as it is.
+	UsenetFillBelow   *float64 `json:"usenet_fill_below,omitempty"`
+	UsenetFillKBps    *float64 `json:"usenet_fill_kbps,omitempty"`
+	UsenetFillMinutes *float64 `json:"usenet_fill_minutes,omitempty"`
+	UsenetFillPercent *float64 `json:"usenet_fill_max_percent,omitempty"`
+	UsenetFillPerHour *float64 `json:"usenet_fill_per_hour,omitempty"`
 	// FailedNothingPasses: "ask" (default) or "wait" when a failed download
 	// leaves nothing else that passes. Left out of a save, it stays as it is.
 	FailedNothingPasses *string `json:"failed_nothing_passes,omitempty"`
@@ -453,6 +460,16 @@ func (a *Web) readDownloaderSettings(ctx context.Context) (DownloaderSettings, e
 			st.CrawlKBps = &n
 		case "links/" + SettingCrawlHours:
 			st.CrawlHours = &n
+		case "links/" + SettingFillBelow:
+			st.UsenetFillBelow = &n
+		case "links/" + SettingFillKBps:
+			st.UsenetFillKBps = &n
+		case "links/" + SettingFillMinutes:
+			st.UsenetFillMinutes = &n
+		case "links/" + SettingFillPercent:
+			st.UsenetFillPercent = &n
+		case "links/" + SettingFillPerHour:
+			st.UsenetFillPerHour = &n
 		}
 	}
 	if !validInClient(st.RemoveInClient) {
@@ -579,6 +596,10 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 	if in.RemoveInClient != "" {
 		in.RemoveDeleteFiles = in.RemoveInClient == InClientRemove
 	}
+	if msg := usenetFillProblem(in); msg != "" {
+		webserver.Fail(w, http.StatusBadRequest, msg)
+		return
+	}
 	if msg := deadRuleProblem(in); msg != "" {
 		webserver.Fail(w, http.StatusBadRequest, msg)
 		return
@@ -641,7 +662,9 @@ func (a *Web) putDownloaderSettings(w http.ResponseWriter, r *http.Request) {
 	for _, f := range []struct {
 		key string
 		v   *float64
-	}{{SettingDeadMetadata, in.DeadMetadataMinutes}, {SettingCrawlKBps, in.CrawlKBps}, {SettingCrawlHours, in.CrawlHours}} {
+	}{{SettingDeadMetadata, in.DeadMetadataMinutes}, {SettingCrawlKBps, in.CrawlKBps}, {SettingCrawlHours, in.CrawlHours},
+		{SettingFillBelow, in.UsenetFillBelow}, {SettingFillKBps, in.UsenetFillKBps}, {SettingFillMinutes, in.UsenetFillMinutes},
+		{SettingFillPercent, in.UsenetFillPercent}, {SettingFillPerHour, in.UsenetFillPerHour}} {
 		if f.v != nil {
 			vals = append(vals, struct{ grp, key, value string }{"links", f.key, strconv.FormatFloat(*f.v, 'f', -1, 64)})
 		}
@@ -675,6 +698,28 @@ func deadRuleProblem(in DownloaderSettings) string {
 		return "crawl_kbps is 0 (off) to 100000"
 	case *in.CrawlHours != 0 && (*in.CrawlHours < 1 || *in.CrawlHours > 168):
 		return "crawl_hours is 0 (off) or 1 to 168"
+	}
+	return ""
+}
+
+// usenetFillProblem checks the Usenet queue fill numbers; 0 in the first is off.
+func usenetFillProblem(in DownloaderSettings) string {
+	in.UsenetFillBelow, in.UsenetFillKBps, in.UsenetFillMinutes = orZero(in.UsenetFillBelow), orZero(in.UsenetFillKBps), orZero(in.UsenetFillMinutes)
+	in.UsenetFillPercent, in.UsenetFillPerHour = orZero(in.UsenetFillPercent), orZero(in.UsenetFillPerHour)
+	whole := func(p *float64) bool { return *p == float64(int(*p)) }
+	switch {
+	case *in.UsenetFillBelow < 0 || *in.UsenetFillBelow > 1000 || !whole(in.UsenetFillBelow):
+		return "usenet_fill_below is 0 (off) to 1000"
+	case *in.UsenetFillBelow == 0:
+		return ""
+	case *in.UsenetFillKBps < 0 || *in.UsenetFillKBps > 100000:
+		return "usenet_fill_kbps is 0 to 100000"
+	case *in.UsenetFillMinutes < 5 || *in.UsenetFillMinutes > 1440:
+		return "usenet_fill_minutes is 5 to 1440"
+	case *in.UsenetFillPercent < 0 || *in.UsenetFillPercent > 100:
+		return "usenet_fill_max_percent is 0 to 100"
+	case *in.UsenetFillPerHour < 1 || *in.UsenetFillPerHour > 1000 || !whole(in.UsenetFillPerHour):
+		return "usenet_fill_per_hour is 1 to 1000"
 	}
 	return ""
 }

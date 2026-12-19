@@ -128,6 +128,8 @@ type Manager struct {
 	restarts         map[int64]time.Time     // when that client last started again, by Downloader id
 	caps             map[int64]speedCap      // speed caps set by a person, by Downloader id
 	crawl            map[int64]crawlMark     // speed windows of the crawling torrent rule, by download id
+	fill             map[int64]crawlMark     // speed windows of the Usenet queue fill, by download id
+	fillMoves        []time.Time             // when the Usenet queue fill last moved a torrent
 	relinkTried      map[int64]time.Time     // last look for a removed Downloader's download in the others, by download id
 	adoptedAt        time.Time               // last look for outside torrents to import
 	rereading        map[int64]bool          // downloads whose Import again reads their folder now

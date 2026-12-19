@@ -2626,6 +2626,11 @@ used
 used_at
 used_by
 usenet_delay
+usenet_fill_below
+usenet_fill_kbps
+usenet_fill_max_percent
+usenet_fill_minutes
+usenet_fill_per_hour
 user
 user_agent
 user_code
