@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.8: mas kaunting natigil na download.** Naayos na ang mga patay at huminto na torrent, mga Usenet import, at ang metadata banner. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.9: mga ayos para sa Kodi, subtitle at pangalan ng file.** Gumagana na nang tama ang mga update ng Kodi library, mga subdl subtitle, Atmos sa mga pangalan ng file at pagtanggal ng title. [Tingnan ang mga bago](https://holyarrs.com/whats-new/)
 
 > Ang bawat poster, trailer at score sa HolyArrs mo ay galing sa server na ako mismo ang nagpapatakbo at nagbabayad, kaya nananatili itong libre para sa lahat. Kung napaganda nang kaunti ng HolyArrs ang movie night mo, ang sponsor ang nagpapanatiling bukas ang ilaw para sa ating lahat 💛
 >
