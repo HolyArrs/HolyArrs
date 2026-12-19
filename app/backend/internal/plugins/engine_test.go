@@ -70,13 +70,6 @@ func newListServer(t *testing.T) (*listServer, ed25519.PublicKey) {
 	ls.srv = httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		ls.mu.Lock()
 		defer ls.mu.Unlock()
-		// The engines here leave Platform empty, so on an arm machine they ask
-		// for that platform's names; serve the same files for them.
-		if hp := plugins.HostPlatform(); hp != plugins.PlatformAMD64 {
-			r.URL.Path = strings.ReplaceAll(r.URL.Path, "/"+hp+"/", "/")
-			r.URL.Path = strings.Replace(r.URL.Path, plugins.ListName(hp), plugins.ListName(plugins.PlatformAMD64), 1)
-			r.URL.Path = strings.Replace(r.URL.Path, plugins.TestListName(hp), plugins.TestListName(plugins.PlatformAMD64), 1)
-		}
 		base := "/list/plugins/tailscale/" + ls.version
 		for v, mf := range ls.extra {
 			switch r.URL.Path {
