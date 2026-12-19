@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="ስፖንሰሮች"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4፦ የደህንነት ጥገናዎች፣ እባክዎ ያዘምኑ።** 1.4.3 የPlex ታሪክን ከTautulli ማስገባትን፣ በExplore ውስጥ በአገር ማጣሪያን እና አብሮገነብ TorrentLeech አክሏል። [አዲስ ነገሮችን ይመልከቱ](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.7: አዲስ የሜታዳታ አድራሻ።** ከ1.4.7 በፊት ያለ እያንዳንዱ ስሪት ሜታዳታ ማግኘቱን ለመቀጠል መዘመን አለበት። [አዲስ ነገሮችን ይመልከቱ](https://holyarrs.com/whats-new/)
 
 > በእርስዎ HolyArrs ውስጥ ያለው እያንዳንዱ ፖስተር፣ ትሬለር እና ነጥብ እኔ ራሴ ከማስኬደው እና ከምከፍልበት አገልጋይ ይመጣል፤ ስለዚህ ለሁሉም ሰው ነፃ ሆኖ ይቀጥላል። HolyArrs የፊልም ምሽትዎን ትንሽ የተሻለ ካደረገው፣ አንድ ስፖንሰር ለሁላችንም መብራቱን እንዲበራ ያደርጋል 💛
 >

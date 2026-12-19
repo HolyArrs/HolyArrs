@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: perbaikan keamanan, harap perbarui.** 1.4.3 menambahkan impor riwayat Plex dari Tautulli, filter negara di Explore, dan TorrentLeech bawaan. [Lihat yang baru](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.7: alamat metadata baru.** Setiap versi sebelum 1.4.7 harus diperbarui agar tetap mendapat metadata. [Lihat yang baru](https://holyarrs.com/whats-new/)
 
 > Setiap poster, trailer, dan skor di HolyArrs kamu berasal dari server yang saya jalankan dan bayar sendiri, supaya tetap gratis untuk semua orang. Kalau HolyArrs membuat malam nonton kamu sedikit lebih menyenangkan, sponsor membantu menjaga semuanya tetap menyala untuk kita semua 💛
 >
