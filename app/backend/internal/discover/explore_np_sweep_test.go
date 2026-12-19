@@ -68,7 +68,7 @@ func TestNewRowsCacheHitSkipsHousehold(t *testing.T) {
 		return false
 	})
 
-	key := "7|all||US|2026-12-17"
+	key := "7|all||US|8|9|2026-12-17"
 	newPages.put(key, newPage{key: key, picked: true})
 
 	pg, building := hd.newRows(context.Background(), req, 7, "all")
@@ -87,8 +87,27 @@ func TestNewRowsCacheMissUsesExplorePrefs(t *testing.T) {
 	if building {
 		t.Fatal("building = true when no kinds are on")
 	}
-	wantKey := "7|all||US|2026-12-17"
+	wantKey := "7|all||US|8|9|2026-12-17"
 	if pg.key != wantKey || !pg.picked {
 		t.Fatalf("got key=%q picked=%v, want key=%q picked=true", pg.key, pg.picked, wantKey)
+	}
+}
+
+// A member who changes their streaming services gets a page built for the
+// new ones, not the one kept for the old ones.
+func TestNewRowsServicesChangeMisses(t *testing.T) {
+	hd, req := newRowsTestSetup(t, func(parts.Part) bool { return false })
+
+	first, _ := hd.newRows(context.Background(), req, 7, "all")
+	err := hd.Store.Write(context.Background(), func(tx *sql.Tx) error {
+		_, txErr := tx.Exec(`UPDATE explore_prefs SET services = '337' WHERE member_id = 7`)
+		return txErr
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	second, _ := hd.newRows(context.Background(), req, 7, "all")
+	if second.key == first.key {
+		t.Fatalf("services changed but the kept page %q is served", first.key)
 	}
 }

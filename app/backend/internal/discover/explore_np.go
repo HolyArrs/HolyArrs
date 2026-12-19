@@ -419,7 +419,9 @@ func (f newFacts) dated(it engine.Item) {
 func (hd *Handlers) newRows(ctx context.Context, r *http.Request, me int64, sw string) (newPage, bool) {
 	now := hd.Explore.Now().UTC()
 	svcPrefs, region := hd.explorePrefs(ctx, me)
-	key := strconv.FormatInt(me, 10) + "|" + sw + "|" + hd.KidMax(r).Max + "|" + region + "|" + now.Format("2006-01-02")
+	// The services are in the key: a member who changes them gets a page
+	// built for the new ones, not the kept one.
+	key := strconv.FormatInt(me, 10) + "|" + sw + "|" + hd.KidMax(r).Max + "|" + region + "|" + svcPrefs + "|" + now.Format("2006-01-02")
 	if p, ok := newPages.get(key); ok {
 		return p, false
 	}
