@@ -250,3 +250,54 @@ func TestReconcileFoundMusicLooseFiles(t *testing.T) {
 		t.Fatalf("%d found files left, want 1", left)
 	}
 }
+
+// Issue 2525: an album kept up to date whose files a rescan finds gone from
+// disk is wanted again, not left In library with missing files.
+func TestRescanLooksAgainForDeletedAlbum(t *testing.T) {
+	svc, s, lf, slots := reconcileWorld(t)
+	ctx := context.Background()
+	dir := filepath.Join(lf.Path, "Reco Band", "Fifteen (2015)")
+	var files []string
+	for i := 1; i <= 15; i++ {
+		p := filepath.Join(dir, fmt.Sprintf("%02d - Song Number %d.mp3", i, i))
+		id3File(t, p, 100, [2]string{"TALB", "Fifteen"}, [2]string{"TRCK", fmt.Sprintf("%d/15", i)}, [2]string{"TIT2", fmt.Sprintf("Song Number %d", i)})
+		files = append(files, p)
+	}
+	for i, n := range []string{"Alpha", "Beta"} {
+		id3File(t, filepath.Join(lf.Path, "Reco Band", "Other (2017)", fmt.Sprintf("%02d - %s.mp3", i+1, n)), 100,
+			[2]string{"TALB", "Other"}, [2]string{"TRCK", fmt.Sprintf("%d/2", i+1)}, [2]string{"TIT2", n})
+	}
+	// Other albums still on disk, so the mass-gone guard sees one album go.
+	for i := 1; i <= 40; i++ {
+		id3File(t, filepath.Join(lf.Path, "Reco Band", "Bootlegs", fmt.Sprintf("%02d - Live.mp3", i)), 50)
+	}
+	if _, err := svc.Rescan(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if len(linkedPaths(t, s)) < 17 {
+		t.Fatalf("setup: only %d linked", len(linkedPaths(t, s)))
+	}
+	for _, p := range files {
+		if err := os.Remove(p); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if r, err := svc.Rescan(ctx, domain.System); err != nil || r.Missing != 15 {
+		t.Fatalf("%+v %v", r, err)
+	}
+	for i, sid := range slots["Fifteen"] {
+		var state string
+		var file *int64
+		if err := s.Read().QueryRow("SELECT state, file_id FROM slots WHERE id = ?", sid).Scan(&state, &file); err != nil {
+			t.Fatal(err)
+		}
+		if state != "wanted" || file != nil {
+			t.Errorf("track %d is %s, file kept %v", i+1, state, file != nil)
+		}
+	}
+	var other string
+	_ = s.Read().QueryRow("SELECT state FROM slots WHERE id = ?", slots["Other"][0]).Scan(&other)
+	if other == "wanted" {
+		t.Errorf("Other, still on disk, went back to wanted")
+	}
+}
