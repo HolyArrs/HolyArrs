@@ -13,7 +13,7 @@
 		"test": "vitest run",
 		"e2e": "playwright test",
 		"test:e2e:plugins": "playwright test --config ../tests/setups/plugins.config.ts",
-		"test:e2e:phone-audit": "playwright test --config ../tests/setups/phone-audit.config.ts"
+		"test:e2e:phone-audit": "npm run build && playwright test --config ../tests/setups/phone-audit.config.ts"
 	},
 	"devDependencies": {
 		"@axe-core/playwright": "^4.13.0",

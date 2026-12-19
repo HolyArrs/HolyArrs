@@ -83,7 +83,7 @@ After a page layout change, also run the phone audit. It opens every page at 360
 npm --prefix app/frontend run test:e2e:phone-audit
 ```
 
-Add a new page to its list in `app/tests/whole-app/phone-audit.spec.ts`.
+The command builds the web app first. A new page goes in the list in `app/tests/whole-app/phone-audit.spec.ts`, or in its `notAudited` list with the reason; the audit fails until it is in one of them.
 
 ### Where a new test goes
 
