@@ -1,6 +1,10 @@
 package mediafiles
 
-import "strings"
+import (
+	"strings"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
+)
 
 // audioLabels are the display names of the audio codecs the release parser
 // and the media inspection read.
@@ -70,6 +74,17 @@ func (f *NameFacts) AddMedia(info map[string]any) {
 		_, known := audioLabels[strings.ToLower(strings.TrimSpace(ac))]
 		if l := AudioLabel(ac); f.Audio == "" || known && !sameAudio(f.Audio, l) {
 			f.Audio = l
+		}
+	}
+	// A release can identify Atmos where the container only gives its base codec.
+	if f.Audio == "EAC3" || f.Audio == "TrueHD" {
+		codec, _ := info["audio_codec"].(string)
+		name := strings.ToLower(f.Release)
+		if (codec == "" || AudioLabel(codec) == f.Audio) && (strings.Contains(name, "atmos") || strings.Contains(name, "ddpa")) {
+			audio := releasename.Parse(f.Release, releasename.Hints{}).Audio
+			if audio.Atmos && (audio.Format == "" || AudioLabel(audio.Format) == f.Audio) {
+				f.Audio += " Atmos"
+			}
 		}
 	}
 	if f.Channels == "" {
