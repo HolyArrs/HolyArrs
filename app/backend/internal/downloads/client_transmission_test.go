@@ -12,6 +12,8 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 type fakeTransmission struct {
@@ -473,7 +475,7 @@ func newTransmissionHarness(t *testing.T, modern bool) (conformance, *fakeTransm
 
 func transmissionHarness(t *testing.T) conformance { c, _ := newTransmissionHarness(t, true); return c }
 
-func TestTransmissionSetSeedRatio(t *testing.T) {
+func TestTransmissionSetSeedGoal(t *testing.T) {
 	for _, modern := range []bool{false, true} {
 		name := "legacy"
 		if modern {
@@ -493,12 +495,13 @@ func TestTransmissionSetSeedRatio(t *testing.T) {
 			defer srv.Close()
 			tr := NewTransmission(srv.URL, "", "", nil)
 			tr.modern = modern
-			if err := tr.setSeedRatio(context.Background(), strings.ToUpper(hash), 2.25); err != nil {
+			ratio, minutes := 2.25, 4320
+			if err := tr.setSeedGoal(context.Background(), strings.ToUpper(hash), domain.SeedGoal{Ratio: &ratio, Minutes: &minutes}); err != nil {
 				t.Fatal(err)
 			}
-			wantMethod, wantArgsKey, wantRatioKey, wantModeKey := "torrent-set", "arguments", "seedRatioLimit", "seedRatioMode"
+			wantMethod, wantArgsKey, wantRatioKey, wantModeKey, wantIdleKey, wantIdleModeKey := "torrent-set", "arguments", "seedRatioLimit", "seedRatioMode", "seedIdleLimit", "seedIdleMode"
 			if modern {
-				wantMethod, wantArgsKey, wantRatioKey, wantModeKey = "torrent_set", "params", "seed_ratio_limit", "seed_ratio_mode"
+				wantMethod, wantArgsKey, wantRatioKey, wantModeKey, wantIdleKey, wantIdleModeKey = "torrent_set", "params", "seed_ratio_limit", "seed_ratio_mode", "seed_idle_limit", "seed_idle_mode"
 			}
 			if got["method"] != wantMethod {
 				t.Fatalf("method = %v, want %s", got["method"], wantMethod)
@@ -508,10 +511,24 @@ func TestTransmissionSetSeedRatio(t *testing.T) {
 			if len(ids) != 1 || ids[0] != hash {
 				t.Fatalf("ids = %v, want [%s]", args["ids"], hash)
 			}
-			if args[wantRatioKey] != 2.25 || args[wantModeKey] != float64(1) {
+			if args[wantRatioKey] != 2.25 || args[wantModeKey] != float64(1) || args[wantIdleKey] != float64(4320) || args[wantIdleModeKey] != float64(1) {
 				t.Fatalf("args = %v", args)
 			}
-			if err := tr.setSeedRatio(context.Background(), "bad", 2.0); !errors.Is(err, errBadHash) {
+			// Ratio only: the idle limit stays on the client's own setting.
+			got = nil
+			if err := tr.setSeedGoal(context.Background(), hash, domain.SeedGoal{Ratio: &ratio}); err != nil {
+				t.Fatal(err)
+			}
+			args, _ = got[wantArgsKey].(map[string]any)
+			if _, ok := args[wantIdleKey]; ok || args[wantRatioKey] != 2.25 {
+				t.Fatalf("ratio-only args = %v", args)
+			}
+			// Nothing to set: no call at all.
+			got = nil
+			if err := tr.setSeedGoal(context.Background(), hash, domain.SeedGoal{}); err != nil || got != nil {
+				t.Fatalf("empty goal sent %v (err=%v)", got, err)
+			}
+			if err := tr.setSeedGoal(context.Background(), "bad", domain.SeedGoal{Ratio: &ratio}); !errors.Is(err, errBadHash) {
 				t.Fatalf("bad hash err = %v, want errBadHash", err)
 			}
 		})

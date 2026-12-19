@@ -60,13 +60,14 @@ func releaseIsPack(rel domain.Release) bool {
 	return false
 }
 
-// seedRatioSetter sets a torrent's per-torrent ratio limit (Transmission).
-type seedRatioSetter interface {
-	setSeedRatio(ctx context.Context, id string, ratio float64) error
+// seedGoalSetter sets a torrent's own seeding goal (Transmission).
+type seedGoalSetter interface {
+	setSeedGoal(ctx context.Context, id string, g domain.SeedGoal) error
 }
 
 // pushSeedGoal hands a new torrent its Source's goal, so the client stops
-// seeding there. qBittorrent takes ratio and seeding time; Transmission takes ratio.
+// seeding there. qBittorrent and Transmission take it here (qBittorrent also on
+// add); Deluge takes the ratio on add.
 func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d domain.Download) {
 	if (dr.Adapter != "qbittorrent" && dr.Adapter != "transmission") || d.ExternalID == "" || readOnlyFor(dr) {
 		return
@@ -77,15 +78,12 @@ func (m *Manager) pushSeedGoal(ctx context.Context, dr domain.Downloader, d doma
 	}
 	var err error
 	if dr.Adapter == "transmission" {
-		if g.Ratio == nil {
-			return
-		}
 		err = m.ControlEngine(ctx, dr, func(e Engine) error {
-			sr, ok := e.(seedRatioSetter)
+			sg, ok := e.(seedGoalSetter)
 			if !ok {
 				return nil
 			}
-			return sr.setSeedRatio(ctx, d.ExternalID, *g.Ratio)
+			return sg.setSeedGoal(ctx, d.ExternalID, *g)
 		})
 	} else {
 		l := ShareLimits{Ratio: -2, SeedingMinutes: -2, InactiveMinutes: -2}
@@ -206,5 +204,5 @@ func qbitLimitMet(j Job, g *qbitGlobalLimits, now time.Time) (met, ok bool) {
 var (
 	_ ShareLimiter      = (*Qbittorrent)(nil)
 	_ globalShareReader = (*Qbittorrent)(nil)
-	_ seedRatioSetter   = (*Transmission)(nil)
+	_ seedGoalSetter    = (*Transmission)(nil)
 )

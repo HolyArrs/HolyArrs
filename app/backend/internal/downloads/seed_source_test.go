@@ -144,25 +144,25 @@ func TestPushSeedGoalToQbittorrent(t *testing.T) {
 	}
 }
 
-type transmissionRatioCall struct {
-	id    string
-	ratio float64
+type transmissionGoalCall struct {
+	id string
+	g  domain.SeedGoal
 }
 
-type transmissionRatioEngine struct {
+type transmissionGoalEngine struct {
 	*seedEngine
-	calls []transmissionRatioCall
+	calls []transmissionGoalCall
 	err   error
 }
 
-func (e *transmissionRatioEngine) setSeedRatio(_ context.Context, id string, ratio float64) error {
-	e.calls = append(e.calls, transmissionRatioCall{id: id, ratio: ratio})
+func (e *transmissionGoalEngine) setSeedGoal(_ context.Context, id string, g domain.SeedGoal) error {
+	e.calls = append(e.calls, transmissionGoalCall{id: id, g: g})
 	return e.err
 }
 
 func TestPushSeedGoalToTransmission(t *testing.T) {
 	w, m, id, eng := seededDownload(t, "transmission", `{}`, Job{Detail: "6"})
-	te := &transmissionRatioEngine{seedEngine: eng}
+	te := &transmissionGoalEngine{seedEngine: eng}
 	m.Engine = func(domain.Downloader) (Engine, error) { return te, nil }
 	m.Forget(w.download(t, id).DownloaderID)
 	d := w.download(t, id)
@@ -171,13 +171,13 @@ func TestPushSeedGoalToTransmission(t *testing.T) {
 
 	sourceGoal(t, w, `{"minutes":90}`)
 	m.pushSeedGoal(context.Background(), dr, d)
-	if len(te.calls) != 0 {
-		t.Fatalf("minutes-only must not call setSeedRatio: %v", te.calls)
+	if len(te.calls) != 1 || te.calls[0].g.Ratio != nil || te.calls[0].g.Minutes == nil || *te.calls[0].g.Minutes != 90 {
+		t.Fatalf("minutes-only calls %+v", te.calls)
 	}
 
 	sourceGoal(t, w, `{"ratio":1.5,"minutes":90}`)
 	m.pushSeedGoal(context.Background(), dr, d)
-	if len(te.calls) != 1 || te.calls[0].id != d.ExternalID || te.calls[0].ratio != 1.5 {
+	if len(te.calls) != 2 || te.calls[1].id != d.ExternalID || te.calls[1].g.Ratio == nil || *te.calls[1].g.Ratio != 1.5 {
 		t.Fatalf("calls %+v", te.calls)
 	}
 

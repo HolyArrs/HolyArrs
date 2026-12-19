@@ -56,7 +56,7 @@ type AddRequest struct {
 	// confirmed receives the job when qBittorrent finds it by lookup after an add.
 	// A successful new add leaves it empty, even when intentionally stopped.
 	confirmed *Job
-	// SeedGoal hands the Source's ratio or seeding-time goal to the client on add (qBittorrent).
+	// SeedGoal hands the Source's ratio or seeding-time goal to the client on add (qBittorrent, Deluge).
 	SeedGoal *domain.SeedGoal
 }
 
