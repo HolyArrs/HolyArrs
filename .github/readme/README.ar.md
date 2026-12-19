@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: إصلاحات أمنية، يُرجى التحديث.** أضاف 1.4.3 استيراد سجل Plex من Tautulli، ومرشّحًا حسب البلد في Explore، وTorrentLeech مدمجًا. [ما الجديد](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: وضع عدم الاتصال.** إعداد واحد يوقف كل اتصال بخوادم HolyArrs الخاصة. [ما الجديد](https://holyarrs.com/whats-new/)
 
 > كل ملصق وإعلان وتقييم في HolyArrs لديك يأتي من خادم أشغّله وأدفع تكلفته بنفسي، ليبقى مجانيًا للجميع. إذا جعل HolyArrs سهرة الأفلام عندك أجمل قليلًا، فرعايتك تُبقي الأنوار مضاءة لنا جميعًا 💛
 >

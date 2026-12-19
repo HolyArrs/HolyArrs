@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: תיקוני אבטחה, נא לעדכן.** 1.4.3 הוסיפה ייבוא היסטוריית Plex מ-Tautulli, סינון לפי מדינה ב-Explore ו-TorrentLeech מובנה. [מה חדש](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: מצב לא מקוון.** הגדרה אחת עוצרת כל פנייה לשרתים של HolyArrs. [מה חדש](https://holyarrs.com/whats-new/)
 
 > כל פוסטר, טריילר וציון ב-HolyArrs שלך מגיעים משרת שאני מפעיל ומשלם עליו בעצמי, כדי שישאר חינמי לכולם. אם HolyArrs שיפר קצת את ערב הסרט שלך, תמיכה כספית שומרת על האור דלוק בשבילנו כולנו 💛
 >

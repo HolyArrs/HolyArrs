@@ -22,6 +22,8 @@ export { blocker } from './import-files.ts';
 export type { FolderList, ImportMode } from './import-files.ts';
 export { default as FolderPicker } from './FolderPicker.svelte';
 export { default as FolderProcess } from './FolderProcess.svelte';
+export { default as LibraryFolderGroups } from './LibraryFolderGroups.svelte';
+export { freeParts, kindIcon, kindWord, sizeParts } from './folder-card.ts';
 export { builtInDefaults } from './title-defaults.ts';
 export { canAdopt } from './organise.ts';
 export { changedParts } from './title-defaults.ts';

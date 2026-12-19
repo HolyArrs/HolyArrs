@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: безбедносне исправке, ажурирај.** 1.4.3 је додала увоз Plex историје из Tautulli-ја, филтер по земљи у Explore-у и уграђени TorrentLeech. [Погледај шта је ново](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: офлајн режим.** Једно подешавање зауставља сваки позив ка серверима HolyArrs-а. [Погледај шта је ново](https://holyarrs.com/whats-new/)
 
 > Сваки постер, трејлер и оцена у твом HolyArrs-у долази са сервера који сам водим и плаћам сâм, да би остао бесплатан за све. Ако је HolyArrs учинио твоје филмске вечери мало лепшим, спонзор држи светло упаљеним за све нас 💛
 >
