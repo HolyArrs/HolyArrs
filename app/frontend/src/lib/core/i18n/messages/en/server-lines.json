@@ -2806,6 +2806,7 @@
 	"server.importer.holds": "holds {names}",
 	"server.mediaservers.invalid-playback-history-date-range": "invalid playback history date range",
 	"server.mediaservers.sign-in-as-the-owner-to": "sign in as the owner to manage playback",
+	"server.mediaservers.sign-in-as-the-owner-or-an": "sign in as the owner or an admin to see playback",
 	"server.health.read-wetrakr-watchlists": "Read WeTrakr watchlists",
 	"server.requests.holyarrs-is-still-starting-try-again": "HolyArrs is still starting; try again",
 	"server.requests.sign-in-with-wetrakr-first": "sign in with WeTrakr first",

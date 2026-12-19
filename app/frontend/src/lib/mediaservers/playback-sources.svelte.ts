@@ -30,7 +30,7 @@ export function forgetPlaybackSources() {
 export async function refreshPlaybackSources() {
 	const id = ++request;
 	try {
-		const { media_servers } = await api.get<{ media_servers: MediaServerView[] }>('/media-servers');
+		const { media_servers } = await api.get<{ media_servers: MediaServerView[] }>('/media-servers/playback-sources');
 		if (id === request) setPlaybackSources(media_servers);
 	} catch (err) {
 		if (id === request) {

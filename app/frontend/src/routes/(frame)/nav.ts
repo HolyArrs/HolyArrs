@@ -4,7 +4,7 @@ import type { IconName } from '#lib/ui/Icon.svelte';
 import type { PluginPageEntry } from '#lib/ui/plugin-cards.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
-export type Need = 'manage_library' | 'settings' | 'wishlist' | 'approve' | 'staff' | 'manage' | 'owner' | null;
+export type Need = 'manage_library' | 'settings' | 'wishlist' | 'approve' | 'staff' | 'manage' | 'owner' | 'owner_or_admin' | null;
 
 export interface NavItem {
 	href: string;
@@ -109,7 +109,7 @@ export function buildNav(input: NavInput): NavSection[] {
 				? [
 						{ href: '/downloads', label: t('frame.nav.downloads'), icon: 'download', need: 'manage_library', also: ['/downloads/decide'], ...downloadsBadge(input) },
 						{ href: '/downloads/history', label: t('frame.nav.history'), icon: 'clock', need: 'manage_library' },
-						...(input.playbackEnabled ? [{ href: '/activity/playback', label: t('settings.mediaServers.playback.title'), icon: 'play', need: 'owner' } as const] : [])
+						...(input.playbackEnabled ? [{ href: '/activity/playback', label: t('settings.mediaServers.playback.title'), icon: 'play', need: 'owner_or_admin' } as const] : [])
 					]
 				: []
 		},
