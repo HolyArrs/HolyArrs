@@ -7,7 +7,6 @@ import (
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -96,10 +95,6 @@ func (m *Manager) pausedRetry(ctx context.Context, dr domain.Downloader, rel dom
 	if dr.Adapter != "qbittorrent" || (j.Detail != "stoppedDL" && j.Detail != "pausedDL") {
 		return nil
 	}
-	// A single decision cannot settle a whole pack. Leave its Slots together.
-	if len(rel.MatchedSlotIDs) > 1 || len(sources.PickSlots(rel)) > 1 || multipleItems(rel) {
-		return nil
-	}
 	// Two Downloader entries can address the same torrent under different categories.
 	rows, err := m.Store.Read().QueryContext(ctx, `SELECT d.id, d.adapter, d.url, coalesce(x.state_reason,'')
         FROM downloads x JOIN downloaders d ON d.id=x.downloader_id
@@ -134,7 +129,13 @@ func (m *Manager) grabDecision(ctx context.Context, slotID, releaseID int64, rea
 	var attempt *pausedAttempt
 	var err error
 	if errors.As(reason, &attempt) {
-		err = m.savePausedDecision(ctx, slotID, releaseID, attempt.id, by)
+		var ids []int64
+		ids, err = m.savePausedDecision(ctx, slotID, releaseID, attempt.id, by)
+		for _, id := range ids {
+			if id != slotID && err == nil {
+				m.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotNeedsADecision, "reason": reason.Error(), "not_sent": true})
+			}
+		}
 	} else {
 		err = mediafiles.MoveSlot(ctx, m.Store, slotID, mediafiles.SlotNeedsADecision, reason.Error(), by)
 	}
@@ -145,8 +146,9 @@ func (m *Manager) grabDecision(ctx context.Context, slotID, releaseID int64, rea
 	return nil
 }
 
-func (m *Manager) savePausedDecision(ctx context.Context, slotID, releaseID, attemptID int64, by domain.Actor) error {
-	return m.Store.Write(ctx, func(tx *sql.Tx) error {
+func (m *Manager) savePausedDecision(ctx context.Context, slotID, releaseID, attemptID int64, by domain.Actor) ([]int64, error) {
+	var ids []int64
+	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
 		var sl mediafiles.Slot
 		if err := database.Get(ctx, tx, "slots", slotID, &sl); err != nil {
 			return err
@@ -164,9 +166,38 @@ func (m *Manager) savePausedDecision(ctx context.Context, slotID, releaseID, att
 		if err := m.resolveAttemptTx(ctx, tx, attemptID); err != nil {
 			return err
 		}
-		if err := mediafiles.ClearSlotDownloadTx(tx, slotID); err != nil {
+		// A pack is one torrent for all its Slots: the others chosen for this
+		// same Release wait with it, or they would sit in chosen for good.
+		ids = []int64{slotID}
+		rows, err := tx.QueryContext(ctx, `SELECT s.id FROM slots s WHERE s.state = 'chosen' AND s.chosen_release_id = ? AND s.id <> ?
+			AND EXISTS (SELECT 1 FROM downloader_attempts a, json_each(a.slot_snapshots) j WHERE a.id = ?
+				AND json_extract(j.value, '$.id') = s.id AND json_extract(j.value, '$.created_at') = s.created_at)`,
+			releaseID, slotID, attemptID)
+		if err != nil {
 			return err
 		}
-		return mediafiles.MoveSlotTx(tx, slotID, mediafiles.SlotNeedsADecision, "not sent: "+errPausedRetry.Error(), by)
+		for rows.Next() {
+			var id int64
+			if err := rows.Scan(&id); err != nil {
+				rows.Close()
+				return err
+			}
+			ids = append(ids, id)
+		}
+		if err := rows.Err(); err != nil {
+			rows.Close()
+			return err
+		}
+		rows.Close()
+		for _, id := range ids {
+			if err := mediafiles.ClearSlotDownloadTx(tx, id); err != nil {
+				return err
+			}
+			if err := mediafiles.MoveSlotTx(tx, id, mediafiles.SlotNeedsADecision, "not sent: "+errPausedRetry.Error(), by); err != nil {
+				return err
+			}
+		}
+		return nil
 	})
+	return ids, err
 }

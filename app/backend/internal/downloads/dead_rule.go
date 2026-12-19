@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"time"
 
@@ -143,7 +144,7 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 		return
 	}
 	if dr.Adapter != "qbittorrent" || readOnlyFor(dr) || dr.Removed || dr.State == "disabled" || next.Category == "" || next.ExternalID == "" ||
-		next.ReleaseID == nil || len(next.SlotIDs) != 1 || next.PackFiles != nil {
+		next.ReleaseID == nil || len(next.SlotIDs) == 0 || next.PackFiles != nil {
 		return
 	}
 	st := m.settings(ctx)
@@ -154,7 +155,7 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 	var old domain.Download
 	if database.Get(ctx, db, "downloads", *previous, &old) != nil || old.State != "failed" || old.StateReason == nil ||
 		old.DownloaderID != dr.ID || old.Category != next.Category || old.ExternalID == "" || strings.EqualFold(old.ExternalID, next.ExternalID) ||
-		old.ReleaseID == nil || *old.ReleaseID == *next.ReleaseID || len(old.SlotIDs) != 1 || old.SlotIDs[0] != next.SlotIDs[0] ||
+		old.ReleaseID == nil || *old.ReleaseID == *next.ReleaseID || !slices.ContainsFunc(next.SlotIDs, func(id int64) bool { return slices.Contains(old.SlotIDs, id) }) ||
 		old.StartedAt == nil || old.Progress < 0 || old.Progress >= 1 || old.PackFiles != nil || old.CleanedAt != nil {
 		return
 	}
@@ -162,9 +163,7 @@ func (m *Manager) pauseSupersededTorrent(ctx context.Context, dr domain.Download
 	if !stalled && (st.deadMetadata <= 0 || !strings.HasPrefix(*old.StateReason, metadataTimeout)) {
 		return
 	}
-	var replacement domain.Release
-	if !mayPauseRelease(ctx, db, *old.ReleaseID, stalled) ||
-		database.Get(ctx, db, "releases", *next.ReleaseID, &replacement) != nil || multipleItems(replacement) {
+	if !mayPauseRelease(ctx, db, *old.ReleaseID, stalled) || !slotsMovedOn(ctx, db, old) {
 		return
 	}
 	// Metadata, a tag or a manual change in the client may have arrived
@@ -242,6 +241,23 @@ func replacementReady(j Job) bool {
 	return j.State == StateFinished && j.Progress == 1
 }
 
+// slotsMovedOn says every Slot of the old Download now waits on another live
+// Download. A season pack or album stays untouched until each of its episodes
+// or tracks has its replacement, whether one new pack or one grab each.
+func slotsMovedOn(ctx context.Context, db database.Querier, old domain.Download) bool {
+	if len(old.SlotIDs) == 0 {
+		return false
+	}
+	for _, id := range old.SlotIDs {
+		var n int
+		if db.QueryRowContext(ctx, `SELECT count(*) FROM slots s JOIN downloads d ON d.id = s.active_download_id
+			WHERE s.id = ? AND d.id <> ? AND s.state IN ('downloading', 'importing') AND d.state IN (`+activeStates+`, 'finished')`, id, old.ID).Scan(&n) != nil || n == 0 {
+			return false
+		}
+	}
+	return true
+}
+
 // A multi-episode file may have been selected for only one missing episode.
 func multipleItems(r domain.Release) bool {
 	switch releaseKind(r) {
@@ -291,7 +307,7 @@ func mayPauseRelease(ctx context.Context, db database.Querier, id int64, stalled
 	if stalled {
 		state = "chosen"
 	}
-	if database.Get(ctx, db, "releases", id, &rel) != nil || rel.State != state || multipleItems(rel) || rel.Parsed["freeleech"] == true ||
+	if database.Get(ctx, db, "releases", id, &rel) != nil || rel.State != state || rel.Parsed["freeleech"] == true ||
 		database.Get(ctx, db, "sources", rel.SourceID, &src) != nil || src.Limits.SeedGoal != nil || src.Limits.FreeleechOnly {
 		return false
 	}
