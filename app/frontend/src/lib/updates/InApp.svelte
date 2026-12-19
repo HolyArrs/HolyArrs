@@ -14,6 +14,8 @@
 		mode: Mode;
 		mode_locked: boolean;
 		check_on: boolean;
+		/** HOLYARRS_OFFLINE is on: the check cannot be turned on. */
+		offline?: boolean;
 		source: 'image' | 'update';
 		previous?: string;
 		launch: { rollback?: string; exec_error?: string; chosen?: boolean; left?: string; to?: string };
@@ -121,8 +123,8 @@
 		<div class="sx-h"><h2 id="s-inapp">{t('health.sx.updating')}</h2></div>
 		<div class="sx-card">
 			<label class="sx-row">
-				<span class="sx-tx"><b>{t('updates.inApp.checkOn')}</b>{#if !view.check_on}<small data-testid="in-app-check-off">{t('updates.inApp.checkOffHint')}</small>{:else}<small>{t('health.sx.noticeSub')}</small>{/if}</span>
-				<span class="sx-sw"><input type="checkbox" bind:checked={checkOn} onchange={setCheckOn} data-testid="update-check-on" aria-label={t('updates.inApp.checkOn')} /></span>
+				<span class="sx-tx"><b>{t('updates.inApp.checkOn')}</b>{#if view.offline}<small data-testid="in-app-check-off">{t('updates.offline')}</small>{:else if !view.check_on}<small data-testid="in-app-check-off">{t('updates.inApp.checkOffHint')}</small>{:else}<small>{t('health.sx.noticeSub')}</small>{/if}</span>
+				<span class="sx-sw"><input type="checkbox" bind:checked={checkOn} onchange={setCheckOn} disabled={!!view.offline} title={view.offline ? t('updates.offline') : undefined} data-testid="update-check-on" aria-label={t('updates.inApp.checkOn')} /></span>
 			</label>
 			{#if view.available}
 				<div class="sx-row wrap">

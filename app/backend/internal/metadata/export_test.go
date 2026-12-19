@@ -96,21 +96,21 @@ func (f *exportTMDB) handle(t *testing.T, w http.ResponseWriter, r *http.Request
 }
 
 // hostedExport is the production setup: no own TMDB key, so every read goes
-// through the metadata server's /v1/tmdb with the install's credential.
+// through the metadata server's /metadata/v1/tmdb with the install's credential.
 func hostedExport(t *testing.T) (Provider, *exportTMDB) {
 	t.Helper()
 	f := &exportTMDB{}
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch {
-		case r.Method == http.MethodPost && r.URL.Path == "/v1/installations":
+		case r.Method == http.MethodPost && r.URL.Path == "/metadata/v1/installations":
 			w.WriteHeader(201)
 			_, _ = w.Write([]byte(`{"schema_version":1,"` + "tok" + `en":"` + fixtureInstall + `"}`))
-		case strings.HasPrefix(r.URL.Path, "/v1/tmdb/"):
+		case strings.HasPrefix(r.URL.Path, "/metadata/v1/tmdb/"):
 			if r.Header.Get("Authorization") != "Bearer "+fixtureInstall {
 				w.WriteHeader(401)
 				return
 			}
-			f.handle(t, w, r, strings.TrimPrefix(r.URL.Path, "/v1/tmdb"))
+			f.handle(t, w, r, strings.TrimPrefix(r.URL.Path, "/metadata/v1/tmdb"))
 		default:
 			w.WriteHeader(404)
 		}

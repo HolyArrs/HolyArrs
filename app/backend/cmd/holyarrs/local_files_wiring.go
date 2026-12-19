@@ -14,7 +14,9 @@ import (
 func savedBanner(art func(ctx context.Context, kind, id string) (metadata.ServerArt, error), server string) func(ctx context.Context, kind, tmdbID string) (string, error) {
 	return func(ctx context.Context, kind, tmdbID string) (string, error) {
 		a, err := art(ctx, kind, tmdbID)
-		if err != nil || !strings.HasPrefix(a.Banner, server+"/v1/img/") {
+		path, fromServer := strings.CutPrefix(a.Banner, server)
+		_, picture := metadata.CutPictureRoot(path)
+		if err != nil || !fromServer || !picture {
 			return "", err
 		}
 		return a.Banner, nil
