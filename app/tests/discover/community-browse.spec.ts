@@ -218,6 +218,18 @@ for (const viewport of viewports) {
 	test.describe(`${viewport.name} community browsing`, () => {
 		test.use({ viewport: { width: viewport.width, height: viewport.height } });
 
+		test('the person About sheet is readable in light mode', async ({ page }) => {
+			await page.emulateMedia({ colorScheme: 'light', reducedMotion: 'reduce' });
+			await signedInCommunity(page);
+			await page.goto('/people/202');
+			await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
+			await page.getByTestId('person-about').click();
+			const sheet = page.getByTestId('person-about-sheet');
+			await expect(sheet).toBeVisible();
+			const contrast = await new AxeBuilder({ page }).include('[data-testid="person-about-sheet"]').withRules(['color-contrast']).analyze();
+			expect(contrast.violations).toHaveLength(0);
+		});
+
 		test('disambiguates a person by stable identity, shows the card filmography, and follows title credits', async ({ page }, testInfo) => {
 			await signedInCommunity(page);
 			// The old People list now opens Search's People tab; a person's own page is unchanged.
