@@ -8,6 +8,8 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
+	import { AppTiles } from '#lib/downloads/index.ts';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -117,9 +119,27 @@
 		void loadPack();
 	});
 
+	let kindChosen = $state(false);
+	const kindGroups = $derived([
+		{ id: 'apps', title: t('settings.alerts.kind'), tiles: [
+			{ value: 'discord' as const, name: 'Discord', badge: 'Dc', hue: 235 },
+			{ value: 'telegram' as const, name: 'Telegram', badge: 'Tg', hue: 200 },
+			{ value: 'ntfy' as const, name: 'ntfy', badge: 'nt', hue: 150 },
+			{ value: 'gotify' as const, name: 'Gotify', badge: 'Go', hue: 190 },
+			{ value: 'pushover' as const, name: 'Pushover', badge: 'Po', hue: 210 },
+			{ value: 'email' as const, name: t('settings.alerts.email'), badge: '@', hue: 25 },
+			{ value: 'webhook' as const, name: t('settings.alerts.webhookJson'), badge: '{}', hue: 280 }
+		] }
+	]);
+	function pickKind(k: Kind) {
+		form = switchKind(form, k);
+		kindChosen = true;
+	}
+
 	function startAdd() {
 		isNew = true;
 		const kind: Kind = emailOnly ? 'email' : 'discord';
+		kindChosen = emailOnly;
 		editing = { id: 0, name: '', kind, enabled: true, moments: [...startMoments] };
 		form = { name: '', kind, enabled: true, moments: [...startMoments], url: '', smtp_host: '', smtp_port: 587, smtp_security: 'starttls', smtp_from: '', smtp_user: '', smtp_pass: '', staff_to: '', secret: '', webhook_auth: 'sign', bot_token: '', chat_id: '', thread_id: '', server_url: '', topic: '', user_key: '', app_token: '', clear_app_token: false, allow_local_network: false };
 		formError = '';
@@ -199,25 +219,18 @@
 	{emailOnly ? t('settings.alerts.emailLead') : t('settings.alerts.lead')}
 </p>
 
+<Sheet open={!!editing} title={isNew || !editing ? t('settings.alerts.add') : t('settings.alerts.change', { name: editing.name })} placement="center" size="lg" onclose={() => (editing = null)}>
 {#if editing}
 	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.alerts.add') : t('settings.alerts.change', { name: editing.name })}>
 		<SettingsCard title={isNew ? t('settings.alerts.add') : t('settings.alerts.change', { name: editing.name })}>
-			<Field id="al-name" label={t('settings.alerts.name')} style="margin-top: var(--s-4)">
+			{#if isNew}
+				<!-- Picked from tiles, as a media server is: the rest of the form follows the kind chosen. -->
+				<AppTiles name="al-kind" groups={kindGroups} value={kindChosen ? form.kind : undefined} onpick={pickKind} />
+			{/if}
+			{#if !isNew || kindChosen}
+			<Field id="al-name" label={t('settings.alerts.name')}>
 				<input id="al-name" class="input" bind:value={form.name} maxlength="80" required />
 			</Field>
-			{#if isNew}
-				<Field id="al-kind" label={t('settings.alerts.kind')}>
-					<select id="al-kind" class="input" bind:value={() => form.kind, (k) => (form = switchKind(form, k))}>
-						<option value="discord">Discord</option>
-						<option value="telegram">Telegram</option>
-						<option value="ntfy">ntfy</option>
-						<option value="gotify">Gotify</option>
-						<option value="pushover">Pushover</option>
-						<option value="email">{t('settings.alerts.email')}</option>
-						<option value="webhook">{t('settings.alerts.webhookJson')}</option>
-					</select>
-				</Field>
-			{/if}
 			{#if form.kind === 'webhook'}
 				<Field id="al-hook" label={t('settings.alerts.hookLink')} hint={t('settings.alerts.hookLinkHint')}>
 					<input id="al-hook" class="input mono" bind:value={form.url} autocomplete="off" spellcheck="false" placeholder="https://example.com/holyarrs" />
@@ -327,11 +340,13 @@
 				<input type="checkbox" bind:checked={form.enabled} />
 				<span><b>{t('settings.alerts.send')}</b></span>
 			</label>
+			{/if}
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
 			<FormActions save={t('settings.alerts.save')} disabled={!form.name.trim()} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.alerts.cancel')} />
 		</SettingsCard>
 	</form>
 {/if}
+</Sheet>
 
 {#if !loaded}
 	<SkSettings rows={2} />

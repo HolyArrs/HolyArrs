@@ -84,7 +84,7 @@
 	}
 	/* The Settings row grid would split label and control, so stack them here. */
 	.ask > :global(.field) { display: flex !important; flex-direction: column; align-items: stretch !important; gap: 6px; padding-block: 0 !important; border-top: 0 !important; box-shadow: none !important; }
-	.ask > :global(.field > label) { display: block; text-align: left; justify-self: start; }
+	.ask > :global(.field > label) { display: block; text-align: start; justify-self: start; }
 	.ask { padding-block: 14px; }
 	.go {
 		padding-bottom: 2px;

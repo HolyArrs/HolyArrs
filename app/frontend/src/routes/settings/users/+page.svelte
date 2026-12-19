@@ -564,7 +564,7 @@
 	{/if}
 {/snippet}
 
-<Sheet bind:open={devOpen} title={devicesOf ? t('settings.users.devicesOf', { name: devicesOf.name }) : ''} size="md" onclose={() => (devicesOf = null)}>
+<Sheet bind:open={devOpen} title={devicesOf ? t('settings.users.devicesOf', { name: devicesOf.name }) : ''} placement="center" size="lg" onclose={() => (devicesOf = null)}>
 	{#if devicesOf}
 		<Sessions path="/users/{devicesOf.id}/sessions" name={devicesOf.name} />
 		<AppTokens path="/users/{devicesOf.id}/app-tokens" />
@@ -583,7 +583,7 @@
 	{#snippet footer()}<FormActions save={t('settings.users.setPasswordLabel')} form="user-password" disabled={!pwNew} oncancel={() => (pwOpen = false)} cancelLabel={t('settings.users.cancel')} />{/snippet}
 </Sheet>
 
-<Sheet bind:open={editOpen} title={editing ? t('settings.users.change2', { name: editing.name }) : ''} size="md" onclose={() => (editing = null)}>
+<Sheet bind:open={editOpen} title={editing ? t('settings.users.change2', { name: editing.name }) : ''} placement="center" size="lg" onclose={() => (editing = null)}>
 	{#if editing}
 		<form id="user-edit" onsubmit={saveEdit}>
 			{#if isOwner}
@@ -648,7 +648,7 @@
 	{#snippet footer()}<FormActions save={t('settings.users.save')} form="user-edit" busy={saving} oncancel={() => (editOpen = false)} cancelLabel={t('settings.users.cancel')} />{/snippet}
 </Sheet>
 
-<Sheet bind:open={inviteOpen} title={t('settings.users.invite')} size="md">
+<Sheet bind:open={inviteOpen} title={t('settings.users.invite')} placement="center" size="lg">
 	<div id="invite-card">
 		{#if uses === 1 && days !== 0}<p class="small muted" style="margin-bottom: var(--s-4)">{t('settings.users.oneTime')}</p>{/if}
 		<form class="invite" id="invite-form" onsubmit={makeInvite}>
@@ -762,10 +762,22 @@
 			white-space: nowrap;
 		}
 	}
-	.person,
-	.acts {
-		flex-wrap: wrap;
+	/* Two lines per person: who they are and what they may do, then their buttons under the name, so a long row of buttons never squeezes the words. */
+	li.person {
+		display: grid;
+		grid-template-columns: 40px minmax(0, 1fr);
+		gap: var(--s-3);
+		align-items: start;
 	}
+	li.person > :not(:first-child) {
+		grid-column: 2;
+	}
+	li.person > .acts {
+		flex-wrap: wrap;
+		justify-content: flex-start;
+		margin: 0;
+	}
+	@media (max-width: 600px) { li.person > .acts { grid-column: 1 / -1; } }
 	.limit-row {
 		display: grid;
 		grid-template-columns: repeat(3, minmax(0, 1fr));

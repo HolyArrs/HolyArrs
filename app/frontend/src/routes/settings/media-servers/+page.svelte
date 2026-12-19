@@ -10,6 +10,8 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
+	import { AppTiles } from '#lib/downloads/index.ts';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
@@ -39,6 +41,22 @@
 	let error = $state('');
 	let editing = $state<MediaServerView | null>(null);
 	let isNew = $state(false);
+	let kindChosen = $state(false);
+	const kindGroups = $derived([
+		{ id: 'servers', title: t('settings.mediaServers.kind'), tiles: [
+			{ value: 'plex' as const, name: 'Plex', badge: 'Px', hue: 40 },
+			{ value: 'jellyfin' as const, name: 'Jellyfin', badge: 'Jf', hue: 275 },
+			{ value: 'emby' as const, name: 'Emby', badge: 'Em', hue: 135 },
+			{ value: 'subsonic' as const, name: 'Navidrome / Subsonic', badge: 'Nd', hue: 210 },
+			{ value: 'kodi' as const, name: 'Kodi', badge: 'Ko', hue: 195 },
+			{ value: 'silo' as const, name: 'Silo', badge: 'Si', hue: 0 },
+			{ value: 'plugin' as const, name: t('plugins.fromPlugin'), badge: '+', hue: 230 }
+		] }
+	]);
+	function pickKind(k: Kind) {
+		form.kind = k;
+		kindChosen = true;
+	}
 	const blank = () => ({
 		name: '',
 		kind: 'jellyfin' as Kind,
@@ -296,6 +314,7 @@
 
 	function startAdd() {
 		isNew = true;
+		kindChosen = false;
 		editing = { ...blank(), id: 0 } as MediaServerView;
 		form = blank();
 		pluginPick = '';
@@ -377,25 +396,18 @@
 	{/snippet}
 </PageHeader>
 
+<Sheet open={!!editing} title={isNew || !editing ? t('settings.mediaServers.add') : t('settings.mediaServers.change', { name: editing.name })} placement="center" size="lg" onclose={() => (editing = null)}>
 {#if editing}
 	<form class="sc-form" use:editForm={isNew ? null : editing.id} onsubmit={save} aria-label={isNew ? t('settings.mediaServers.add') : t('settings.mediaServers.change', { name: editing.name })}>
 		<SettingsCard title={isNew ? t('settings.mediaServers.add') : t('settings.mediaServers.change', { name: editing.name })}>
-			<Field id="ms-name" label={t('settings.mediaServers.name')} style="margin-top: var(--s-4)">
+			{#if isNew}
+				<!-- Picked from tiles, as a downloader is: the rest of the form follows the server chosen. -->
+				<AppTiles name="ms-kind" groups={kindGroups} value={kindChosen ? form.kind : undefined} onpick={pickKind} />
+			{/if}
+			{#if !isNew || kindChosen}
+			<Field id="ms-name" label={t('settings.mediaServers.name')}>
 				<input id="ms-name" class="input" bind:value={form.name} maxlength="80" required />
 			</Field>
-			{#if isNew}
-				<Field id="ms-kind" label={t('settings.mediaServers.kind')}>
-					<select id="ms-kind" class="input" bind:value={form.kind}>
-						<option value="plex">Plex</option>
-						<option value="jellyfin">Jellyfin</option>
-						<option value="emby">Emby</option>
-						<option value="subsonic">Navidrome / Subsonic</option>
-						<option value="kodi">Kodi</option>
-						<option value="silo">Silo</option>
-						<option value="plugin">{t('plugins.fromPlugin')}</option>
-					</select>
-				</Field>
-			{/if}
 			{#if isNew && form.kind === 'plugin'}
 				{#if providers?.length}
 					<Field id="ms-plugin" label={t('settings.mediaServers.pluginLabel')}>
@@ -481,11 +493,13 @@
 				<input type="checkbox" bind:checked={form.enabled} />
 				<span><b>{t('settings.mediaServers.send')}</b></span>
 			</label>
+			{/if}
 			{#if formError}<p class="form-error" role="alert">{formError}</p>{/if}
 			<FormActions save={t('settings.mediaServers.save')} disabled={!form.name.trim() || (isNew && form.kind === 'plugin' && !form.url)} {busy} oncancel={() => (editing = null)} cancelLabel={t('settings.mediaServers.cancel')} />
 		</SettingsCard>
 	</form>
 {/if}
+</Sheet>
 
 {#if !loaded}
 	<SkSettings rows={2} />
@@ -496,9 +510,9 @@
 	<EmptyState icon="tv" title={t('settings.mediaServers.none')} text={t('settings.mediaServers.noneText')} action={{ label: t('settings.mediaServers.add'), onclick: startAdd, icon: 'plus' }} />
 {:else}
 	{#if error}<LoadError hasData={true} message={error} onretry={load} />{/if}
-	<ul class="list">
+	<ul class="list item-cards">
 		{#each withoutEditing(servers, editing?.id) as m (m.id)}
-			<li class="card" data-testid="media-server" data-edit-row={m.id}>
+			<li class="card item-card" data-testid="media-server" data-edit-row={m.id}>
 				<div class="head">
 					<h2 class="h3">{m.name}</h2>
 					<span class="chip">{kindName(m.kind)}</span>
@@ -516,7 +530,7 @@
 				{/if}
 				{#if ownsKind(m.kind) && m.token}<OwnedLibraries server={m} />{/if}
 				{#if m.kind === 'plex' && m.token}<ReadLibraries server={m} />{/if}
-				<div class="row actions">
+				<div class="row actions item-acts">
 					<Button type="button" disabled={testing === m.id} aria-busy={testing === m.id} onclick={() => test(m)}>{t('settings.mediaServers.test')}</Button>
 					{#if isOwner && monitorsPlayback(m.kind) && m.monitor_playback}
 						<Button href={to(`/activity/playback?server=${m.id}`)}>{t('settings.mediaServers.playback.title')}</Button>
