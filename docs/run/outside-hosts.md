@@ -76,8 +76,6 @@ With `HOLYARRS_ADDON_UPDATES=off`, the blocklist is still checked every 6 hours,
 | `api.mdblist.com` | MDBList lists, read with your MDBList key | Each time an MDBList list is read, with an MDBList key saved in **Settings > Lists & Tracking**. Never while lookups are off | Remove the key to use the public link instead, or remove your MDBList lists |
 | `www.omdbapi.com` | IMDb, Rotten Tomatoes and Metacritic scores for Library movies and shows | Only with an OMDb key saved in **Settings > Posters & Info**: up to 20 titles every 30 minutes, each at most once a week. Never while lookups are off | Remove the OMDb key |
 
-`plugins.holyarrs.com`, `themes.holyarrs.com`, `languages.holyarrs.com` and `indexers.holyarrs.com` are the older add-on addresses. They are retired; add-ons are served only from `api.holyarrs.com/addons/`.
-
 With the HolyArrs server, music lookups (MusicBrainz, Deezer, Wikipedia) and TVmaze go through the metadata server; your install does not contact them itself. TheTVDB is contacted only with your own TheTVDB key and PIN; otherwise TVDB ids come from TMDB and TVmaze.
 
 When someone opens a show's season in a language other than English, the season lookup names that language (for example `language=es-ES`), so the metadata server, or TMDB with your own key, sees which app languages your people use. Title pages and Explore cards send no language.

@@ -31,12 +31,14 @@ const (
 	// CheckEvery is how often the list is fetched again.
 	CheckEvery  = 24 * time.Hour
 	maxListSize = 4 << 20
-	savedName   = "cards.signed.json"
+	savedName   = "indexers.json"
+	// oldSavedName is the name the saved list had before; it is renamed on start.
+	oldSavedName = "cards.signed.json"
 )
 
 // pinnedKeys are the ed25519 public keys (base64) a downloaded card list must
-// be signed with. The private key is the CARDS_SIGNING_KEY secret of the
-// indexers repo; with no keys here no list is accepted.
+// be signed with. The private key is the INDEXER_SIGNING_KEY secret of the
+// HolyArrs-Indexers repo; with no keys here no list is accepted.
 var pinnedKeys = []string{
 	"7cnIhtBbgmQ+VR1UFoP9k1dmFyrN28d9ckPuVBCz4CQ=", // main
 }
@@ -78,6 +80,7 @@ func (u *Updater) Run(ctx context.Context) {
 	if len(u.keys()) == 0 {
 		return
 	}
+	u.renameOld()
 	if raw, err := os.ReadFile(filepath.Join(u.Dir, savedName)); err == nil {
 		if err := u.apply(raw); err != nil {
 			log.Printf("site cards: saved list: %v", err)
@@ -255,4 +258,19 @@ func (u *Updater) fetch(ctx context.Context) ([]byte, error) {
 		return nil, errors.New("the list is too large")
 	}
 	return raw, nil
+}
+
+// renameOld moves a list saved under the old name to the new one, once.
+func (u *Updater) renameOld() {
+	old := filepath.Join(u.Dir, oldSavedName)
+	if _, err := os.Stat(old); err != nil {
+		return
+	}
+	if _, err := os.Stat(filepath.Join(u.Dir, savedName)); err == nil {
+		_ = os.Remove(old)
+		return
+	}
+	if err := os.Rename(old, filepath.Join(u.Dir, savedName)); err != nil {
+		log.Printf("site cards: rename saved list: %v", err)
+	}
 }
