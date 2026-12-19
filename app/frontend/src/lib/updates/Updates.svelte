@@ -65,6 +65,9 @@
 		unchecked: t('updates.said.unchecked')
 	});
 	const link = $derived(releaseLink(upd?.link));
+	// Read-only lines: what calls HolyArrs's own servers now.
+	const outside = $derived(real?.outside);
+	const outsideSays = (s: string) => t(s === 'on' ? 'updates.outside.on' : s === 'offline' ? 'updates.outside.offline' : 'updates.outside.off');
 
 	// The subject starts with "Trailer reader"; keep only what follows it.
 	const readerSays = $derived.by(() => {
@@ -88,17 +91,29 @@
 					<small>{t('health.sx.youHave', { version: upd?.version ? plainVersion(upd.version) : '\u2026' })}</small>
 				{:else}
 					<b>{upd?.version ? plainVersion(upd.version) : '\u2026'}</b>
-					<small class:am={standing === 'problem'}>{said[standing]}{#if standing === 'problem' && upd?.problem} {upd.problem}{/if}</small>
+					<small class:am={standing === 'problem'}>{upd?.offline ? t('updates.offline') : said[standing]}{#if standing === 'problem' && upd?.problem} {upd.problem}{/if}</small>
 				{/if}
 			</div>
 			<div class="sx-ac">
 				{#if link}<a class="sx-b q" href={link} target="_blank" rel="noopener noreferrer">{standing === 'behind' ? "What's new" : t('updates.band.whatChanged')}</a>{/if}
+				{#if canAct && upd?.offline}<button type="button" class="sx-b q" disabled title={t('updates.offline')} data-testid="update-check-offline">{t('updates.band.checkNow')}</button>{/if}
 				{#if canAct && upd?.on}<button type="button" class="sx-b q" aria-busy={busy} disabled={busy} onclick={check}>{upd.checked_at ? t('updates.band.checkAgain') : t('updates.band.checkNow')}</button>{/if}
 				{#if canAct && standing === 'behind' && ready}<button type="button" class="sx-b p" aria-busy={ready.busy} disabled={ready.busy} onclick={ready.install} data-testid="in-app-update-now">{t('health.sx.update')}</button>{/if}
 			</div>
 		</div>
 	</div>
 </section>
+
+{#if outside}
+	<section class="sx-sec" aria-labelledby="s-outside" data-testid="status-outside">
+		<div class="sx-h"><h2 id="s-outside">{t('updates.outside.title')}</h2></div>
+		<div class="sx-card">
+			{#each [['metadata', t('updates.outside.metadata'), outside.metadata], ['addons', t('updates.outside.addons'), outside.addon_updates], ['app', t('updates.outside.app'), outside.update_check]] as [id, name, state] (id)}
+				<div class="sx-row" data-testid="outside-{id}" data-state={state}><span class="sx-tx"><b>{name}</b></span><span class="sx-nt">{outsideSays(state)}</span></div>
+			{/each}
+		</div>
+	</section>
+{/if}
 
 <Releases {upd} />
 

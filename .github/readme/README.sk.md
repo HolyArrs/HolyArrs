@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: bezpečnostné opravy, aktualizuj.** 1.4.3 pridala import histórie Plexu z Tautulli, filter podľa krajiny v Explore a vstavaný TorrentLeech. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.7: nová adresa metadát.** Každú verziu pred 1.4.7 treba aktualizovať, aby ďalej dostávala metadáta. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
 
 > Každý plagát, trailer a hodnotenie v tvojom HolyArrs pochádza zo servera, ktorý prevádzkujem a platím sám, aby zostal zadarmo pre všetkých. Ak HolyArrs spravil tvoj filmový večer o trochu lepším, sponzorstvo nám všetkým udrží svetlá zapnuté 💛
 >

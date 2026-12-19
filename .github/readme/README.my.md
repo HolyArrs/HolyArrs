@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="စပွန်ဆာများ"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: လုံခြုံရေး ပြင်ဆင်မှုများ၊ update လုပ်ပါ။** 1.4.3 တွင် Tautulli မှ Plex မှတ်တမ်း import၊ နိုင်ငံအလိုက် Explore filter နှင့် built-in TorrentLeech ထည့်ခဲ့သည်။ [အသစ်များကို ကြည့်ရန်](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.7: မက်တာဒေတာ လိပ်စာအသစ်။** မက်တာဒေတာ ဆက်ရရန် 1.4.7 မတိုင်မီ ဗားရှင်းတိုင်းကို အပ်ဒိတ်လုပ်ရမည်။ [အသစ်များကို ကြည့်ရန်](https://holyarrs.com/whats-new/)
 
 > သင့် HolyArrs ထဲရှိ poster၊ trailer နှင့် ရမှတ်တိုင်းသည် ကျွန်တော်ကိုယ်တိုင် run ပြီး ကိုယ်တိုင်ငွေပေးထားသော server မှ လာခြင်းဖြစ်၍ လူတိုင်းအတွက် အခမဲ့ ဆက်ရှိနေသည်။ HolyArrs က သင့်ရုပ်ရှင်ညကို နည်းနည်းပိုကောင်းစေခဲ့ရင်၊ စပွန်ဆာတစ်ယောက်က ကျွန်တော်တို့ အားလုံးအတွက် မီးဆက်လင်းနေအောင် ကူညီပေးပါသည် 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: رفع مشکلات امنیتی، لطفاً به‌روزرسانی کنید.** نسخهٔ 1.4.3 وارد کردن تاریخچهٔ Plex از Tautulli، فیلتر کشور در Explore و TorrentLeech داخلی را اضافه کرد. [ببینید چه چیزی تازه است](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.7: نشانی تازه فراداده.** هر نسخه پیش از 1.4.7 باید به‌روز شود تا همچنان فراداده بگیرد. [ببینید چه چیزی تازه است](https://holyarrs.com/whats-new/)
 
 > هر پوستر، تریلر و امتیازی که در HolyArrs می‌بینید از سروری می‌آید که خودم اجرا می‌کنم و هزینه‌اش را خودم می‌دهم تا برای همه رایگان بماند. اگر HolyArrs شب فیلم شما را کمی بهتر کرده، یک حامی مالی چراغ را برای همهٔ ما روشن نگه می‌دارد 💛
 >

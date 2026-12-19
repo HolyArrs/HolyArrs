@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorlar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: təhlükəsizlik düzəlişləri, zəhmət olmasa yeniləyin.** 1.4.3 Tautulli-dən Plex tarixçəsinin idxalını, Explore-da ölkəyə görə filtri və daxili TorrentLeech-i əlavə etdi. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.7: yeni metadata ünvanı.** 1.4.7-dən əvvəlki hər versiya metadata almağa davam etmək üçün yenilənməlidir. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
 
 > HolyArrs-dakı hər poster, treyler və reytinq mənim özüm işlətdiyim və pulunu özüm ödədiyim serverdən gəlir, ona görə də hamı üçün pulsuz qalır. HolyArrs kino gecənizi bir az daha yaxşı etdisə, bir sponsor hamımız üçün işıqları yanılı saxlayır 💛
 >

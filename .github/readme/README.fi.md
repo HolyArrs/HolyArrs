@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: tietoturvakorjauksia, päivitäthän.** 1.4.3 toi Plex-historian tuonnin Tautullista, Explore-suodattimen maan mukaan ja sisäänrakennetun TorrentLeechin. [Katso mitä uutta](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.7: uusi metatieto-osoite.** Jokainen 1.4.7:ää vanhempi versio on päivitettävä, jotta metatiedot tulevat edelleen. [Katso mitä uutta](https://holyarrs.com/whats-new/)
 
 > Jokainen julisteesi, traileri ja arvosana HolyArrsissa tulee palvelimelta, jota ylläpidän ja maksan itse, jotta se pysyy kaikille ilmaisena. Jos HolyArrs paransi elokuvailtaasi edes vähän, sponsorointi pitää valot päällä meille kaikille 💛
 >
