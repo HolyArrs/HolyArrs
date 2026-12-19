@@ -3,6 +3,12 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- `HOLYARRS_OFFLINE=on` stops every call to HolyArrs's own servers: metadata, add-on and app updates, the install count and the public address check. Plugins don't start while it is on. Install, Update and Refresh on Plugins, Themes and Languages are turned off and say why. Your indexers, download clients and media servers keep working.
+- `HOLYARRS_ADDON_UPDATES=off` stops the automatic plugin, language and indexer list checks; the blocklist is still checked. **Refresh** on Add-ons still checks.
+- **Status** shows whether Metadata, Add-on updates and App update checks are on.
+### Changed
+- Add-ons (plugins, themes, languages and indexers) now all download from one address, api.holyarrs.com/addons.
 
 ## [1.4.5] - 2026-12-17
 ### Changed
