@@ -343,7 +343,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		}
 		rels[i].WholeMinutes = ss.WholeMinutes
 		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], ss)
-		vs[i] = copyChoiceVerdict(set.ti, set.ver, ss.Current, rels[i], mediafiles.Judge(rels[i], ss, body))
+		vs[i] = copyChoiceVerdict(set.ti, set.ver, "", rels[i], mediafiles.Judge(rels[i], ss, body))
 	}
 	if set.window > 0 {
 		// A pack is taken only when no single episode passes for its episodes.
