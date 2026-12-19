@@ -33,7 +33,8 @@ const unfilledSlotsSQL = `SELECT s.id FROM slots s WHERE s.id IN (SELECT value F
 // was filled from elsewhere, removed or rejected, so its download is not
 // held forever. A pack with an episode still waiting for this download is
 // not settled, even when its newest import is done: episodes can be imported
-// one by one as each finishes. slotIDs are the download's Slots.
+// one by one as each finishes. A video of the pack no episode fits (a pack
+// with more episodes than the show) holds it too. slotIDs are the download's Slots.
 func ImportSettled(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []int64) (bool, error) {
 	var ok bool
 	err := db.QueryRowContext(ctx, `SELECT COALESCE(
@@ -42,6 +43,7 @@ func ImportSettled(ctx context.Context, db *sql.DB, downloadID int64, slotIDs []
 			WHEN 'partly_done' THEN NOT EXISTS (`+waitingSlotsSQL+`)
 			WHEN 'failed' THEN json_array_length(?2) > 0 AND NOT EXISTS (`+unfilledSlotsSQL+`)
 			ELSE 0 END
+		AND NOT EXISTS (SELECT 1 FROM json_each(COALESCE((SELECT i.plan FROM imports i WHERE i.download_id = ?1 ORDER BY i.id DESC LIMIT 1), '[]')) st WHERE json_extract(st.value, '$.unmatched') = 1)
 		AND NOT EXISTS (SELECT 1 FROM imports i WHERE i.download_id = ?1 AND i.state IN ('planned', 'waiting_for_you', 'approved', 'placing'))
 		AND NOT EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND s.state IN ('importing', 'needs_a_decision'))
 		AND NOT (json_array_length(?2) > 1 AND EXISTS (SELECT 1 FROM slots s WHERE s.active_download_id = ?1 AND s.state = 'downloading' AND s.id IN (SELECT value FROM json_each(?2)))), 0)`,

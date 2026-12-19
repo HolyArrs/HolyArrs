@@ -663,3 +663,36 @@ func TestRefusedShowDownloadMissingAnEpisodeIsKept(t *testing.T) {
 		t.Fatalf("import %s, named for removal %v", imp.State, gone)
 	}
 }
+
+// A pack with one more episode than the show has (a split finale, a bonus):
+// the extra file is left alone, the History line names it, and the download
+// is not settled, so no cleanup removes the only copy (#2571).
+func TestPackExtraEpisodeHoldsTheDownload(t *testing.T) {
+	extra := "Copper.Valley.S01E05.1080p.WEB.H264-HOLYARRS.mkv"
+	w := showSetup(t, []int{1, 2, 3, 4}, ep(1), ep(2), ep(3), ep(4), extra)
+	ctx := context.Background()
+	imp, err := (&Importer{Store: w.s}).Import(ctx, w.dlID, false, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var left bool
+	for _, st := range imp.Plan {
+		if filepath.Base(st.SourceFile) == extra {
+			left = st.Method == "skip" && st.Unmatched
+		}
+	}
+	if !left {
+		t.Fatalf("the extra file is not marked unmatched: %+v", imp.Plan)
+	}
+	if ok, err := mediafiles.ImportSettled(ctx, w.s.Read(), w.dlID, []int64{w.slots[1], w.slots[2], w.slots[3], w.slots[4]}); err != nil || ok {
+		t.Fatalf("settled %v %v with a file nobody took", ok, err)
+	}
+	var summary string
+	_ = w.s.ReadEvents().QueryRow("SELECT summary FROM events WHERE kind LIKE 'import_%' ORDER BY id DESC LIMIT 1").Scan(&summary)
+	if !strings.Contains(summary, extra) {
+		t.Errorf("History line %q does not name the file", summary)
+	}
+	if _, err := os.Stat(filepath.Join(w.dl, packName, extra)); err != nil {
+		t.Error("the extra file was touched")
+	}
+}

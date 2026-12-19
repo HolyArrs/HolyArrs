@@ -327,7 +327,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 				}
 			}
 			if len(found) == 0 && grabbedAs == "" {
-				s.Method, s.Why = "skip", []string{why + "; left alone"}
+				s.Method, s.Why, s.Unmatched = "skip", []string{why + "; left alone"}, true
 				break
 			}
 			if len(want) == 0 {

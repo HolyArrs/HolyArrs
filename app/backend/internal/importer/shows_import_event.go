@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"fmt"
+	"path/filepath"
 	"strconv"
 	"strings"
 
@@ -89,4 +90,15 @@ func anyMissing(ids []int64, slots map[int64]*showSlot) bool {
 		}
 	}
 	return false
+}
+
+// unmatchedFiles names the videos of a plan no episode fits.
+func unmatchedFiles(plan []mediafiles.PlanStep) []string {
+	var out []string
+	for _, st := range plan {
+		if st.Unmatched {
+			out = append(out, filepath.Base(st.SourceFile))
+		}
+	}
+	return out
 }
