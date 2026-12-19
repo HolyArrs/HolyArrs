@@ -226,6 +226,9 @@ for (const viewport of viewports) {
 			await page.getByTestId('person-about').click();
 			const sheet = page.getByTestId('person-about-sheet');
 			await expect(sheet).toBeVisible();
+			const base = await sheet.evaluate((el) => getComputedStyle(el.closest('.ui-sheet')!).backgroundColor);
+			const [r, g, b] = base.match(/[\d.]+/g)!.map(Number);
+			expect(Math.max(r, g, b), `window base ${base}`).toBeLessThan(60);
 			const contrast = await new AxeBuilder({ page }).include('[data-testid="person-about-sheet"]').withRules(['color-contrast']).analyze();
 			expect(contrast.violations).toHaveLength(0);
 		});
