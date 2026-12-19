@@ -3,8 +3,9 @@
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import SidebarItem from './SidebarItem.svelte';
-	import type { NavItem, NavSection } from './nav.ts';
-	import type { Snippet } from 'svelte';
+	import Icon from '#lib/ui/Icon.svelte';
+	import { readShutSections, writeShutSections, type NavItem, type NavSection } from './nav.ts';
+	import { untrack, type Snippet } from 'svelte';
 	import { reducedMotion } from '#lib/core/motion.ts';
 	import { warmCancel, warmHover, warmNow } from '#lib/discover/index.ts';
 
@@ -42,27 +43,55 @@
 		footer?: Snippet;
 		/** The list a row's red dot opens. */
 		dotPanel?: Snippet<[() => void]>;
-		/** Settings: small section headings with every page shown under them, in tighter rows. */
+		/** Settings: a heading per section that folds its pages away. */
 		accordion?: boolean;
 	} = $props();
 
 	let list = $state<HTMLElement>();
 	let pill = $state<{ top: number; height: number; on: boolean; still: boolean }>({ top: 0, height: 0, on: false, still: true });
 
+	// Each section heading folds its section away. The choice is kept between visits, arriving on a page opens its section, and
+	// the icons-only menu shows every row because it has no headings to unfold them with. A section without a heading never folds.
+	const store = (): Storage | undefined => {
+		try {
+			return localStorage;
+		} catch {
+			return undefined;
+		}
+	};
+	let shut = $state<string[]>(typeof window === 'undefined' ? [] : readShutSections(store()));
+	const isOpen = (s: NavSection) => !s.label || collapsed || !shut.includes(s.id);
+	function flip(sid: string) {
+		shut = shut.includes(sid) ? shut.filter((x) => x !== sid) : [...shut, sid];
+		writeShutSections(store(), shut);
+	}
+	$effect(() => {
+		const home = sections.find((s) => s.href === currentHref || s.items.some((i) => i.href === currentHref));
+		if (home) untrack(() => shut.includes(home.id) && flip(home.id));
+	});
+
 	// Move the selected fill to the current row after each change. While the menu folds or opens, the section headings ease to their
 	// new height and the rows glide with them, so the fill rides along frame by frame (no slide of its own) until the fold settles.
+	// A section folding or opening moves the rows under it the same way, so the fill rides along then too.
 	let wasCollapsed: boolean | undefined;
+	let wasShut: string | undefined;
 	$effect(() => {
 		void currentHref;
 		void sections;
+		const shutNow = shut.join();
 		if (!list) return;
-		const folding = wasCollapsed !== undefined && wasCollapsed !== collapsed;
+		const widthMoved = wasCollapsed !== undefined && wasCollapsed !== collapsed;
+		const sectionMoved = wasShut !== undefined && wasShut !== shutNow;
+		const folding = widthMoved || sectionMoved;
 		wasCollapsed = collapsed;
-		const until = performance.now() + (folding && aside ? (parseFloat(getComputedStyle(aside).transitionDuration) || 0) * 1000 + 120 : 0);
+		wasShut = shutNow;
+		const ms = widthMoved && aside ? (parseFloat(getComputedStyle(aside).transitionDuration) || 0) * 1000 : sectionMoved ? 600 : 0;
+		const until = performance.now() + (folding ? ms + 120 : 0);
 		let raf = 0;
 		const place = () => {
 			const row = list?.querySelector<HTMLElement>('[aria-current="page"]');
-			if (!row || !list) return void (pill = { ...pill, on: false });
+			// No fill for a row folded away, nor for a section heading while the icons-only menu hides the headings.
+			if (!row || !list || row.closest('.fold.shut') || (collapsed && row.closest('.acc-row'))) return void (pill = { ...pill, on: false });
 			const first = !pill.on;
 			// Measure against the list: the row's own offsetTop is relative to its positioned <li>, which is always 0.
 			const top = row.getBoundingClientRect().top - list.getBoundingClientRect().top;
@@ -99,6 +128,16 @@
 	let scroller = $state<HTMLElement>();
 	let more = $state(false);
 	const edge = () => { if (scroller) more = scroller.scrollHeight - scroller.scrollTop - scroller.clientHeight > 1; };
+	// The scrollbar shows only while the menu scrolls; the faded bottom edge already says there is more below.
+	let scrolling = $state(false);
+	let idle: ReturnType<typeof setTimeout> | undefined;
+	const onscroll = () => {
+		edge();
+		scrolling = true;
+		clearTimeout(idle);
+		idle = setTimeout(() => (scrolling = false), 800);
+	};
+	$effect(() => () => clearTimeout(idle));
 	$effect(() => {
 		if (!scroller || !list) return;
 		const ro = new ResizeObserver(edge);
@@ -118,24 +157,37 @@
 			<IconButton bind:node={toggle} icon="sidebar" label={collapsed ? t('frame.sidebar.show') : t('frame.sidebar.hide')} aria-expanded={!collapsed} aria-controls={id} tipSide={collapsed ? 'right' : 'below'} onclick={ontoggle} />
 		</span>
 	</div>
-	<nav aria-label={t('frame.tabs.main')} class="scroll" class:more bind:this={scroller} onscroll={edge}>
+	<nav aria-label={t('frame.tabs.main')} class="scroll" class:more class:scrolling bind:this={scroller} {onscroll}>
 		<div class="list" bind:this={list}>
 			<span class="pill" class:on={pill.on} class:still={pill.still} style="transform: translateY({pill.top}px); height: {pill.height}px" aria-hidden="true"></span>
 			{#each sections as s (s.id)}
+				{@const open = isOpen(s)}
 				<div class="section" class:acc={accordion}>
 					{#if accordion}
-						<div class="acc-row" id="{id}-sec-{s.id}" title={collapsed ? (s.label ?? undefined) : undefined} data-testid="settings-menu-section">
-							<span class="label">{s.label}</span>
+						<!-- The name opens the section's own page; the chevron beside it folds the section. -->
+						<div class="acc-row" class:shut={!open} id="{id}-sec-{s.id}" title={collapsed ? (s.label ?? undefined) : undefined} data-testid="settings-menu-section">
+							{#if s.href}<a class="t" href={link(s.href)} aria-current={currentHref === s.href ? 'page' : undefined} tabindex={collapsed ? -1 : undefined} onclick={onpick}>{s.label}</a>{:else}<span class="t">{s.label}</span>{/if}
 							{#if s.items.some((i) => i.dot)}<span class="flag" aria-hidden="true"></span>{/if}
+							<button type="button" class="fold-btn" aria-expanded={open} aria-controls="{id}-list-{s.id}" aria-label={t('frame.sidebar.sectionPages', { name: s.label ?? '' })} tabindex={collapsed ? -1 : undefined} onclick={() => flip(s.id)}>
+								<span class="chev" aria-hidden="true"><Icon name="chevronDown" size={14} stroke={2} /></span>
+							</button>
 						</div>
-					{:else if s.label}<div class="sec" id="{id}-sec-{s.id}"><span class="t">{s.label}</span><span class="div" aria-hidden="true"></span></div>{/if}
-					<ul id="{id}-list-{s.id}" class:sub={accordion} aria-labelledby={s.label ? `${id}-sec-${s.id}` : undefined}>
-						{#each s.items as item (key(s, item))}
-							<li onpointerenter={() => warmHover(item.href)} onpointerleave={warmCancel} onpointerdown={() => warmNow(item.href)}>
-								<SidebarItem href={link(item.href)} label={item.label} icon={item.icon} current={currentHref === item.href} {collapsed} badge={item.badge} badgeLabel={item.badgeLabel} ring={item.ring} dot={item.dot} {dotPanel} badgeTestid={item.href === '/downloads' ? 'nav-decide' : undefined} onclick={onpick} />
-							</li>
-						{/each}
-					</ul>
+					{:else if s.label}
+						<button type="button" class="sec" class:shut={!open} id="{id}-sec-{s.id}" aria-expanded={open} aria-controls="{id}-list-{s.id}" tabindex={collapsed ? -1 : undefined} onclick={() => flip(s.id)}>
+							<span class="t">{s.label}</span>
+							<span class="chev" aria-hidden="true"><Icon name="chevronDown" size={14} stroke={2} /></span>
+							<span class="div" aria-hidden="true"></span>
+						</button>
+					{/if}
+					<div class="fold" class:shut={!open} inert={!open}>
+						<ul id="{id}-list-{s.id}" aria-labelledby={s.label ? `${id}-sec-${s.id}` : undefined}>
+							{#each s.items as item (key(s, item))}
+								<li onpointerenter={() => warmHover(item.href)} onpointerleave={warmCancel} onpointerdown={() => warmNow(item.href)}>
+									<SidebarItem href={link(item.href)} label={item.label} icon={item.icon} current={currentHref === item.href} {collapsed} badge={item.badge} badgeLabel={item.badgeLabel} ring={item.ring} dot={item.dot} {dotPanel} badgeTestid={item.href === '/downloads' ? 'nav-decide' : undefined} onclick={onpick} />
+								</li>
+							{/each}
+						</ul>
+					</div>
 				</div>
 			{/each}
 		</div>
@@ -180,9 +232,9 @@
 	.pill.on { opacity: 1; }
 	.pill.still { transition: opacity var(--dur-fast) var(--ease-out); }
 	.section + .section { margin-top: 14px; }
-	.sec { height: 26px; padding: 6px 12px 0; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); white-space: nowrap; overflow: hidden; position: relative; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
+	.sec { display: flex; align-items: center; gap: 8px; width: 100%; height: 26px; padding: 6px 10px 0 12px; border: 0; border-radius: calc(7px * var(--radius-scale, 1)); background: none; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); text-align: start; white-space: nowrap; overflow: hidden; position: relative; cursor: pointer; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), color var(--dur-fast) var(--ease-out); }
 	.section + .section { transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
-	.sec .t { display: block; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
+	.sec .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
 	.collapsed .sec .t { opacity: 0; }
 	.div { position: absolute; left: 14px; right: 14px; top: 13px; height: 1px; background: var(--line-strong); opacity: 0; transition: opacity var(--label-dur) var(--ease-out), top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
 	.collapsed .div { opacity: 1; }
@@ -191,31 +243,50 @@
 	.collapsed .sec { height: 14px; padding-top: 0; }
 	.collapsed .div { top: 7px; }
 	.scroll.more { -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); mask-image: linear-gradient(to bottom, #000 calc(100% - 56px), transparent); }
-	/* Short windows: a scrollbar that always shows, so a cut-off menu reads as scrollable. */
-	@media (max-height: 800px) { .scroll.more { scrollbar-width: thin; scrollbar-color: var(--text-muted) transparent; } }
+	/* The thumb keeps its room but stays clear until the menu moves, so the rows never shift when it appears. */
+	.scroll { scrollbar-color: transparent transparent; transition: scrollbar-color var(--dur-fast) var(--ease-out); }
+	.scroll.scrolling { scrollbar-color: var(--text-muted) transparent; }
 	ul { display: flex; flex-direction: column; gap: 2px; }
 	li { position: relative; }
-	/* Settings: every section open, a small heading with its icon, pages in tighter rows; the menu scrolls on its own when the window is short. */
-	.acc + .acc { margin-top: 16px; transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
-	.acc-row { position: relative; display: flex; align-items: center; gap: 8px; height: 18px; margin-bottom: 4px; padding: 0 10px 0 12px; color: var(--text-muted); font: 600 12px/1.2 var(--font-ui); white-space: nowrap; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
-	.acc-row .label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
+	/* Settings: the heading carries the section's name as a link, its red flag and a fold button, with the same height, spacing and rows as the main menu, so moving between them does not shift. */
+	.acc + .acc { margin-top: 14px; transition: margin-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
+	.acc-row { position: relative; display: flex; align-items: center; gap: 8px; height: 26px; padding: 6px 10px 0 12px; color: var(--text-muted); font: 600 12px/1.3 var(--font-ui); white-space: nowrap; transition: height var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), padding-top var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)), margin-bottom var(--dur-fold, var(--dur)) var(--ease-fold, var(--ease-out)); }
+	.sec:hover { color: var(--text); }
+	.sec:focus-visible, .acc-row a.t:focus-visible, .fold-btn:focus-visible { outline: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
+	.chev { flex: none; display: grid; place-items: center; transition: rotate var(--dur) var(--ease-out); }
+	/* Open points down at the rows; folded points up, where the rows went. */
+	.shut .chev { rotate: 180deg; }
+	.collapsed .chev, .collapsed .fold-btn { display: none; }
+	/* Settings heading: the name is a link to the section's page and sits above the selected fill when that page is open.
+	   Its padding gives the fill room around the word without moving it; the space below keeps the fill clear of the first row. */
+	.acc-row { margin-bottom: 8px; }
+	.acc-row > * { position: relative; z-index: 1; }
+	.acc-row a.t { display: block; line-height: 20px; margin-block: -4px; padding-block: 4px; border-radius: calc(7px * var(--radius-scale, 1)); color: inherit; text-decoration: none; transition: color var(--dur-fast) var(--ease-out), opacity var(--label-dur) var(--ease-out) var(--label-delay); }
+	.acc-row a.t:hover, .acc-row a.t[aria-current='page'] { color: var(--text); }
+	/* The fold button: its own small hover so the two targets read apart; on touch it reaches 44px without moving the row. */
+	.fold-btn { flex: none; display: grid; place-items: center; width: 24px; height: 20px; margin-inline-end: -5px; padding: 0; border: 0; border-radius: calc(6px * var(--radius-scale, 1)); background: none; color: inherit; cursor: pointer; transition: background var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
+	.fold-btn:hover { background: color-mix(in srgb, var(--surface-3) 70%, transparent); color: var(--text); }
+	@media (pointer: coarse) { .fold-btn::before { content: ''; position: absolute; inset: -12px -10px; } }
+	/* The rows fold to nothing from their real height; the slim inline margin keeps a row's dot button from being clipped. */
+	.fold { display: grid; grid-template-rows: 1fr; transition: grid-template-rows var(--dur) var(--ease-out); }
+	.fold.shut { grid-template-rows: 0fr; }
+	.fold > ul { min-height: 0; overflow: hidden; margin-inline: -4px; padding-inline: 4px; }
+	@media (prefers-reduced-motion: reduce) { .fold, .chev { transition: none; } }
+	.acc-row .t { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; transition: opacity var(--label-dur) var(--ease-out) var(--label-delay); }
 	.acc-row .flag { flex: none; width: 7px; height: 7px; border-radius: 50%; background: var(--fail); }
 	/* Folded: the group name row takes no room, so each line sits halfway between its two groups. */
-	.collapsed .acc-row { justify-content: center; padding: 0; height: 0; overflow: hidden; }
+	.collapsed .acc-row { justify-content: center; padding: 0; height: 0; margin-bottom: 0; overflow: hidden; }
 	/* Folded: the heading word leaves the row (so the flag centres) but stays where it was while it fades. */
-	.collapsed .acc-row .label { position: absolute; inset-inline: 12px 0; opacity: 0; text-overflow: clip; }
+	.collapsed .acc-row .t { position: absolute; inset-inline: 12px 0; opacity: 0; text-overflow: clip; }
 	.collapsed .acc + .acc { margin-top: 11px; border-top: 1px solid var(--line-strong); padding-top: 6px; }
-	ul.sub { gap: 0; }
-	ul.sub :global(.ui-sbi) { min-height: 28px; font-size: 14px; font-weight: 400; }
-	ul.sub :global(.ui-sbi.current) { font-weight: 500; }
-	@media (pointer: coarse) { ul.sub :global(.ui-sbi) { min-height: 44px; } }
 	.foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
 	/* Short windows (1366x768 and below, phones sideways): tighter rows so more of the menu shows above the account bar. */
 	@media (max-height: 800px) {
 		.ui-sidebar { padding-block: 6px; }
 		.top { margin-bottom: 2px; }
 		.section + .section { margin-top: 6px; }
-		.sec { height: 20px; padding-top: 3px; }
+		.sec, .acc-row { height: 20px; padding-top: 3px; }
+		.acc-row { margin-bottom: 6px; }
 		ul { gap: 0; }
 	}
 	@media (max-width: 767px) { .ui-sidebar { display: none; } }
