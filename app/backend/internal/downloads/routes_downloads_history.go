@@ -3,6 +3,7 @@ package downloads
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"net/http"
 	"slices"
 	"strconv"
@@ -46,15 +47,64 @@ func recordLatestSlots(latest map[int64]int64, ds []domain.Download) {
 	}
 }
 
+// newerTriesElsewhere adds to latest the newest try on another Downloader
+// for each Slot a failed download of ds is on. ?client= reads one
+// Downloader's rows, so without it a row the full view shows as replaced
+// would flip back to a problem. Rows the list leaves out (cleaned, vanished)
+// do not count, as in the full view. On a read error the view keeps what it has.
+func newerTriesElsewhere(ctx context.Context, db *sql.DB, latest map[int64]int64, client int64, groups ...[]domain.Download) {
+	var ids []int64
+	from := int64(-1)
+	for _, ds := range groups {
+		for _, d := range ds {
+			if d.State != "failed" && d.State != "vanished" {
+				continue
+			}
+			ids = append(ids, d.SlotIDs...)
+			if from < 0 || d.ID < from {
+				from = d.ID
+			}
+		}
+	}
+	if len(ids) == 0 {
+		return
+	}
+	list, _ := json.Marshal(ids)
+	rs, err := db.QueryContext(ctx, `SELECT j.value, MAX(d.id) FROM downloads d, json_each(d.slot_ids) j
+		WHERE d.id > ? AND d.downloader_id <> ? AND d.state NOT IN ('cleaned', 'vanished')
+		AND j.value IN (SELECT value FROM json_each(?)) GROUP BY j.value`, from, client, string(list))
+	if err != nil {
+		return
+	}
+	defer rs.Close()
+	for rs.Next() {
+		var slot, id int64
+		if rs.Scan(&slot, &id) == nil && id > latest[slot] {
+			latest[slot] = id
+		}
+	}
+}
+
+// supersededOn says whether every Slot of d has a newer try the list shows.
+// The Slot's own download pointer is not used: it can still name a try a
+// person removed, which would hide the only live problem.
+func supersededOn(d domain.Download, latest map[int64]int64) bool {
+	for _, id := range d.SlotIDs {
+		if latest[id] <= d.ID {
+			return false
+		}
+	}
+	return len(d.SlotIDs) > 0
+}
+
 // ownStateOf works out a download's ownState. The view's rows and the count
 // of the history it leaves out both use it, so the two always agree.
 func ownStateOf(d domain.Download, slots map[int64]slotInfo, refused map[int64]string, latest map[int64]int64) ownState {
 	var o ownState
 	var kind string
-	var si slotInfo
 	if len(d.SlotIDs) > 0 {
-		if s, ok := slots[d.SlotIDs[0]]; ok && s.full {
-			o.slot, kind, si = s.line.State, s.kind, s
+		if si, ok := slots[d.SlotIDs[0]]; ok && si.full {
+			o.slot, kind = si.line.State, si.kind
 		}
 	}
 	// An upgrade reuses the Slot: an earlier download does not take its state (#1933).
@@ -71,10 +121,10 @@ func ownStateOf(d domain.Download, slots map[int64]slotInfo, refused map[int64]s
 		o.phase, o.pending = "waiting_to_import", true
 	}
 	if (d.State == "failed" || d.State == "vanished") && o.slot != "" {
-		// A failed try is replaced once the Slot moved on, another download now
-		// owns it, or a newer try took its place on the same Slot.
-		superseded := (si.active.Valid && si.active.Int64 != d.ID) || latest[d.SlotIDs[0]] > d.ID
-		o.replaced = (o.slot != string(mediafiles.SlotFailed) && o.slot != string(mediafiles.SlotNeedsADecision)) || superseded
+		// A failed try is replaced once the Slot moved on, or once every Slot it
+		// was for has a newer try: a pack retried for one episode is still the
+		// last try of the others.
+		o.replaced = (o.slot != string(mediafiles.SlotFailed) && o.slot != string(mediafiles.SlotNeedsADecision)) || supersededOn(d, latest)
 	}
 	return o
 }

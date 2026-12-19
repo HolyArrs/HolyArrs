@@ -383,6 +383,9 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	latest := map[int64]int64{}
 	recordLatestSlots(latest, ds)
 	recordLatestSlots(latest, older)
+	if only > 0 {
+		newerTriesElsewhere(ctx, db, latest, only, ds, older)
+	}
 	rows := make([]DownloadRow, 0, len(ds))
 	shown := map[clientKey]bool{}
 	for _, d := range ds {
