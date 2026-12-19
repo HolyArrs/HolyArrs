@@ -23,11 +23,26 @@ func UnsafeFolder(p, dataDir string) bool {
 }
 
 func realPath(p string) string {
+	return resolveLinks(p)
+}
+
+// resolveLinks follows links in p even when the end of the path does not
+// exist yet: the nearest folder that exists is resolved and the rest is put
+// back, so /var/x/new and /private/var/x/new compare equal.
+func resolveLinks(p string) string {
 	p = filepath.Clean(p)
-	if r, err := filepath.EvalSymlinks(p); err == nil {
-		return r
+	rest := ""
+	for q := p; ; {
+		if r, err := filepath.EvalSymlinks(q); err == nil {
+			return filepath.Join(r, rest)
+		}
+		up := filepath.Dir(q)
+		if up == q {
+			return p
+		}
+		rest = filepath.Join(filepath.Base(q), rest)
+		q = up
 	}
-	return p
 }
 
 func pathsOverlap(a, b string) bool {
