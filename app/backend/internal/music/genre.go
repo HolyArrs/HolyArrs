@@ -65,8 +65,7 @@ func musicGenreArt(g metadata.MusicGenre) string {
 func musicGenreArts(g metadata.MusicGenre) []string {
 	var out []string
 	for i, a := range g.Arts {
-		// The server writes /metadata/v1/music/genres/tile/ (older ones /metadata/v1/).
-		if i > 3 || !strings.HasPrefix(a, "/metadata/v1/music/genres/tile/") && !strings.HasPrefix(a, "/metadata/v1/music/genres/tile/") {
+		if i > 3 || !strings.HasPrefix(a, "/metadata/v1/music/genres/tile/") {
 			continue
 		}
 		u, err := url.Parse(a)
