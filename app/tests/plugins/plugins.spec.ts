@@ -1620,3 +1620,37 @@ test('plugins: pinned pages follow the person signing in over a no-login visit',
 		await own.context().close();
 	}
 });
+
+// #2537: on a phone a developer plugin's six actions wrap with whole labels instead of squeezing into one cut row.
+for (const width of [320, 360, 390]) {
+	test(`plugins: a developer plugin's actions keep whole labels on a ${width} px phone`, async ({ browser }) => {
+		const page = await (await browser.newContext({ viewport: { width, height: 800 }, hasTouch: true, isMobile: true })).newPage();
+		await signIn(page, owner());
+		const ov = { ...fake, blocklist_stale: false, dev_mode: true, plugins: [{ id: 'whisper-subtitles', version: '0.4.0', dev: true, installed: true, running: true, enabled: true, name: 'Whisper Subtitles', access: { hosts: [], folders: [], actions: [], events: ['import.done'] }, settings: [{ key: 'model', label: 'Model', type: 'text' }] }] };
+		await page.route('**/api/v1/plugins**', (route) => route.fulfill({ json: ov }));
+		await page.goto('/add-ons#whisper-subtitles');
+		const win = page.getByTestId('plugin-detail');
+		await expect(win.getByTestId('plugin-dev-test-event')).toBeVisible();
+		await page.waitForTimeout(300);
+		await page.screenshot({ path: test.info().outputPath(`dev-actions-${width}.png`) });
+		const m = await win.evaluate((w) => {
+			const acts = w.querySelector('[data-testid=plugin-acts]')!;
+			const wr = w.getBoundingClientRect();
+			const btns = [...acts.querySelectorAll('.ui-btn')].filter((e) => (e as HTMLElement).offsetWidth > 0) as HTMLElement[];
+			return {
+				count: btns.length,
+				cut: btns.filter((b) => { const s = b.querySelector('span') ?? b; return s.scrollWidth > s.clientWidth + 1 || b.scrollHeight > b.clientHeight + 1; }).map((b) => b.textContent?.trim()),
+				narrow: btns.filter((b) => b.offsetWidth < 40).map((b) => b.textContent?.trim()),
+				outside: btns.filter((b) => { const r = b.getBoundingClientRect(); return r.left < wr.left - 1 || r.right > wr.right + 1; }).map((b) => b.textContent?.trim()),
+				rows: new Set(btns.map((b) => Math.round(b.getBoundingClientRect().top))).size,
+				sideways: w.scrollWidth - w.clientWidth
+			};
+		});
+		expect(m.count, 'all developer actions show').toBeGreaterThanOrEqual(5);
+		expect(m.cut, 'actions with cut or wrapped labels').toEqual([]);
+		expect(m.narrow, 'actions narrower than a tap target').toEqual([]);
+		expect(m.outside, 'actions past the window edge').toEqual([]);
+		expect(m.rows, 'rows of actions').toBeLessThanOrEqual(3);
+		expect(m.sideways, 'the window scrolls sideways').toBeLessThanOrEqual(0);
+	});
+}
