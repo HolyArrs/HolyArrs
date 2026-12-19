@@ -846,6 +846,27 @@ test('plugins: the file lock card folds after Allow even if the re-read is stale
 	await card.getByRole('button', { name: 'Allow' }).click();
 	await expect(card).toContainText('Signed plugins run here without the file lock.');
 	await expect(card.getByRole('button', { name: 'Allow' })).toHaveCount(0);
+	// Change, then Keep off, still with the stale re-read: the card says off.
+	await card.getByRole('button', { name: 'Change' }).click();
+	await card.getByRole('button', { name: 'Keep off' }).click();
+	await expect(card).toContainText('Plugins stay stopped until this system has the file lock.');
+	await page.context().close();
+});
+
+// A save that fails keeps the question, so Allow can be tried again.
+test('plugins: the file lock card keeps its question when the save fails', async ({ browser }) => {
+	const page = await (await browser.newContext({ viewport: { width: 390, height: 844 } })).newPage();
+	await signIn(page, owner());
+	const ov = { ...fake, blocklist_stale: false, no_file_lock: true, file_lock_reason: 'blocked', allow_no_file_lock: false, no_file_lock_asked: false };
+	await page.route('**/api/v1/plugins**', async (route) => {
+		if (route.request().method() === 'GET') return route.fulfill({ json: ov });
+		return route.fulfill({ status: 500, json: { error: 'disk full' } });
+	});
+	await page.goto('/add-ons');
+	const card = page.getByTestId('plugins-nolock');
+	await card.getByRole('button', { name: 'Allow' }).click();
+	await expect(card.getByRole('button', { name: 'Allow' })).toBeEnabled();
+	await expect(card).toContainText('Let signed plugins run with the other safety limits?');
 	await page.context().close();
 });
 
