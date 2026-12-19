@@ -77,3 +77,28 @@ func TestExtensionlessVideoSideFiles(t *testing.T) {
 		t.Fatalf("files %v real %d all %d", files, real, all)
 	}
 }
+
+// A dotted release name without an extension keeps all of its words, and an
+// audiobook with a cover picture is not taken for a video.
+func TestExtensionlessNameKept(t *testing.T) {
+	dir := t.TempDir()
+	src := filepath.Join(dir, "Some.Movie.2024.1080p.WEB-DL.H264-GRP")
+	sizedMKV(t, src, 1920, 1080)
+	if base, ext := libraryExt(src); base != "Some.Movie.2024.1080p.WEB-DL.H264-GRP" || ext != ".mkv" {
+		t.Fatalf("libraryExt = %q %q", base, ext)
+	}
+	if got := releaseStem(src); got != "Some.Movie.2024.1080p.WEB-DL.H264-GRP" {
+		t.Fatalf("releaseStem = %q", got)
+	}
+	if got := releaseStem(filepath.Join(dir, "Show.S01E02.mkv")); got != "Show.S01E02" {
+		t.Fatalf("releaseStem of a named video = %q", got)
+	}
+	book := filepath.Join(dir, "a8f7d6e5c4b3a291")
+	data := append(audioMP4Box("ftyp", []byte("M4B \x00\x00\x00\x00isom")), audioMP4Box("moov", append(audioMP4Track("soun", "mp4a", "und"), audioMP4Track("vide", "jpeg", "und")...))...)
+	if err := os.WriteFile(book, data, 0600); err != nil {
+		t.Fatal(err)
+	}
+	if got := candidateExt(book); got != "" {
+		t.Fatalf("audiobook with a cover = %q", got)
+	}
+}

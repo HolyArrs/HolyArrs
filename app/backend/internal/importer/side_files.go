@@ -108,7 +108,7 @@ type sideFile struct{ src, target string }
 // gets none. Each name is the video's new name, the language code and tags
 // read from the side file, then a copy number when two would collide.
 func sideFilesFor(video, target string, candidates []string, onlyVideo, show bool, types []string) []sideFile {
-	stem := strings.TrimSuffix(filepath.Base(video), filepath.Ext(video))
+	stem := nameStem(filepath.Base(video))
 	tstem := strings.TrimSuffix(target, filepath.Ext(target))
 	short := releaseStem(filepath.Base(video))
 	var eps string

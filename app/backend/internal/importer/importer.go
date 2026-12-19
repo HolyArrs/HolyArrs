@@ -78,11 +78,12 @@ func (t Target) fileName(p releasename.Result, source string) string {
 // candidateExt is a file's extension, read from its container when the name
 // says nothing: no extension, or a scrambled one longer than any media
 // extension ("x.adsflkjads", #2551), unless that only marks a part file of a
-// named video ("x.mkv.crdownload"). Only a container with a video track
-// counts: audio-only MP4 files can have the same signature.
+// named video ("x.mkv.crdownload"). Only a container with a moving video
+// track counts: audio-only MP4 files and audiobooks with a cover can have
+// the same signature.
 func candidateExt(source string) string {
 	ext := strings.ToLower(filepath.Ext(source))
-	if ext != "" && (len(ext) <= 5 || IsMedia(filepath.Ext(strings.TrimSuffix(source, filepath.Ext(source))))) {
+	if ext != "" && (len(ext) <= maxExt || IsMedia(filepath.Ext(strings.TrimSuffix(source, filepath.Ext(source))))) {
 		return ext
 	}
 	if !filepath.IsAbs(source) {
@@ -97,7 +98,7 @@ func candidateExt(source string) string {
 		return ext
 	}
 	for _, track := range info.Tracks {
-		if track.Kind == "video" {
+		if track.Kind == "video" && !track.Picture() {
 			switch info.Container {
 			case "matroska":
 				return ".mkv"
@@ -111,6 +112,23 @@ func candidateExt(source string) string {
 	return ext
 }
 
+// maxExt is the longest extension, dot included, read as one. A longer dotted
+// tail is part of the name ("x.WEB-DL.H264-GRP") or scrambled.
+const maxExt = 5
+
+// nameStem is a file name without its extension; a tail longer than any
+// extension stays.
+func nameStem(name string) string {
+	if ext := filepath.Ext(name); len(ext) <= maxExt {
+		return strings.TrimSuffix(name, ext)
+	}
+	return name
+}
+
+// IsVideoFile reports whether the file at p is a video, by its extension or,
+// when its name has none, by its container (#2551).
+func IsVideoFile(p string) bool { return videoExt[candidateExt(p)] }
+
 // libraryExt splits a video's file name into its name and the extension it
 // gets in the Library. A ".ts" or ".m2ts" ending on a file that is Matroska
 // or MP4 inside ("x.mkv.ts", #1615) takes the real extension, and an inner
@@ -120,7 +138,8 @@ func libraryExt(source string) (base, ext string) {
 	ext = filepath.Ext(name)
 	base = strings.TrimSuffix(name, ext)
 	if real := candidateExt(source); !strings.EqualFold(real, ext) {
-		return base, real
+		// The name had no real extension: all of it stays.
+		return name, real
 	}
 	if l := strings.ToLower(ext); l != ".ts" && l != ".m2ts" {
 		return base, ext
@@ -141,7 +160,7 @@ func libraryExt(source string) (base, ext string) {
 func releaseStem(source string) string {
 	name := filepath.Base(source)
 	ext := strings.ToLower(filepath.Ext(name))
-	name = name[:len(name)-len(ext)]
+	name = nameStem(name)
 	if inner := filepath.Ext(name); (ext == ".ts" || ext == ".m2ts") && videoExt[strings.ToLower(inner)] {
 		name = strings.TrimSuffix(name, inner)
 	}
