@@ -22,51 +22,62 @@ import (
 // text is the Settings line, "" when no title is counted.
 func Stranded(ctx context.Context, st *database.Store) (n int, text string, err error) {
 	db := st.Read()
-	srcs, err := database.Select[domain.Source](ctx, db, "sources", anyState)
+	srcs, err := loadStrandedSources(ctx, db)
 	if err != nil {
 		return 0, "", err
 	}
-	titles, err := database.Select[mediafiles.Title](ctx, db, "titles", "state = 'active' AND keep_up_to_date = 1")
+	return strandedFrom(ctx, db, srcs)
+}
+
+// StrandedWithSources counts stranded titles using an already-loaded Sources list.
+func StrandedWithSources(ctx context.Context, st *database.Store, srcs []domain.Source) (n int, text string, err error) {
+	return strandedFrom(ctx, st.Read(), srcs)
+}
+
+func strandedFrom(ctx context.Context, db database.Lister, srcs []domain.Source) (n int, text string, err error) {
+	// Keep only the states anyState selects so callers passing all rows match.
+	known := make([]domain.Source, 0, len(srcs))
+	for _, src := range srcs {
+		if src.State == "enabled" || src.State == "paused" || src.State == "disabled" {
+			known = append(known, src)
+		}
+	}
+	// The Sources an automatic search may ask for each kind, and the tags of
+	// every Source of the kind (copyOf reads those for a folder's tags).
+	usable, kinds := map[string][]domain.Source{}, map[string][][]string{}
+	var activeKinds []string
+	for _, kind := range []string{"movie", "show", "artist"} {
+		kinds[kind] = kindTags(known, kind)
+		for _, src := range known {
+			if ofKind(src, kind) && (src.State == "enabled" || src.State == "paused") && src.Format != "rss" && src.UseFor.AutoSearch {
+				usable[kind] = append(usable[kind], src)
+			}
+		}
+		if len(usable[kind]) > 0 {
+			activeKinds = append(activeKinds, kind)
+		}
+	}
+	if len(activeKinds) == 0 {
+		return 0, "", nil
+	}
+	titles, versions, rules, folder, err := loadStrandedInputs(ctx, db, activeKinds)
 	if err != nil || len(titles) == 0 {
-		return 0, "", err
-	}
-	versions, err := database.Select[mediafiles.Version](ctx, db, "versions", "keep_up_to_date = 1")
-	if err != nil {
-		return 0, "", err
-	}
-	rules, err := database.Select[mediafiles.PickRules](ctx, db, "pick_rules", "1=1")
-	if err != nil {
-		return 0, "", err
-	}
-	folder, err := mediafiles.FolderSourceTags(ctx, db, 0)
-	if err != nil {
 		return 0, "", err
 	}
 	ruleTags := make(map[int64][]string, len(rules))
 	for _, pr := range rules {
 		ruleTags[pr.ID] = pr.Body.Tags
 	}
-	copies := map[int64][]mediafiles.Version{}
+	copies := map[int64][]strandedVersion{}
 	for _, v := range versions {
 		copies[v.TitleID] = append(copies[v.TitleID], v)
-	}
-	// The Sources an automatic search may ask for each kind, and the tags of
-	// every Source of the kind (copyOf reads those for a folder's tags).
-	usable, kinds := map[string][]domain.Source{}, map[string][][]string{}
-	for _, kind := range []string{"movie", "show", "artist"} {
-		kinds[kind] = kindTags(srcs, kind)
-		for _, src := range srcs {
-			if ofKind(src, kind) && src.State != "disabled" && src.Format != "rss" && src.UseFor.AutoSearch {
-				usable[kind] = append(usable[kind], src)
-			}
-		}
 	}
 	for _, ti := range titles {
 		asks := usable[ti.Kind]
 		if len(asks) == 0 {
 			continue
 		}
-		stuck := slices.ContainsFunc(copies[ti.ID], func(v mediafiles.Version) bool {
+		stuck := slices.ContainsFunc(copies[ti.ID], func(v strandedVersion) bool {
 			cp := copyOf(ti.Tags, folder[ti.ID][v.ID], kinds[ti.Kind])
 			rt := ruleTags[v.PickRulesID]
 			return !slices.ContainsFunc(asks, func(src domain.Source) bool {
