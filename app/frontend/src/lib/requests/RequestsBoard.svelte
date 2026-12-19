@@ -53,7 +53,7 @@
 
 	// What an empty tab says.
 	const calm = (tab: string): { title: string; text: string } | undefined =>
-		['pending', 'processing', 'done'].includes(tab) ? { title: t(`requests.board.calm.${tab}.title`), text: t(`requests.board.calm.${tab}.text`) } : undefined;
+		['pending', 'upcoming', 'processing', 'done'].includes(tab) ? { title: t(`requests.board.calm.${tab}.title`), text: t(`requests.board.calm.${tab}.text`) } : undefined;
 
 	// The status line with what the page knows: not out yet (from the release and air dates). Partly in the Library ("1 of 2 ready") needs which asked seasons and albums are in the Library, which the asks list does not carry yet.
 	const firstAir = (a: Ask) => (season: number) => {
@@ -65,6 +65,8 @@
 		if (a.state !== 'approved' || !a.title_id) return lifecycle(a);
 		const live = ctx.live(a);
 		if (live.phase || a.kind === 'artist') return lifecycle(a, live);
+		// The server's date first: it is when searching starts (a movie's release gate), which can be later than the release dates.
+		if (live.upcoming) return lifecycle(a, { upcoming: live.upcoming });
 		const out = upcoming(a, ctx.info(a), firstAir(a));
 		// A known date first; else the server's "not out yet".
 		return lifecycle(a, out ? { upcoming: shortDate(out) } : live.upcoming !== undefined ? { upcoming: live.upcoming } : {});

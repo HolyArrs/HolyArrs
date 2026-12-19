@@ -25,6 +25,14 @@ func (v View) Failed() bool {
 	return v.State == domain.AskApproved && !v.Adding && (v.TitleID == nil || v.Problem != "")
 }
 
+// Upcoming says the ask was approved and nothing it covers is out yet:
+// a movie before its release gate opens, a show whose asked episodes
+// have not aired. It needs its Step (AddSteps). Requests lists these
+// apart from Processing, since there is nothing to get until then.
+func (v View) Upcoming() bool {
+	return v.State == domain.AskApproved && !v.Failed() && v.Step != nil && v.Step.Kind == StepNotOut
+}
+
 // Remove deletes an ask in any state, for a person who approves. Only the
 // request goes: its title, files, downloads and follows stay, and everyone
 // who asked simply no longer sees it.
