@@ -15358,7 +15358,7 @@
     },
     "/api/v1/downloaders/{id}/bulk": {
       "post": {
-        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). Removing torrents HolyArrs did not send needs the settings permission.",
+        "description": "Runs one action on many torrents of one torrent Downloader in one call: start, pause, check again, ask trackers again, queue top, bottom, up or down, force start on or off, or remove (with or without files). On a read-only Downloader of any kind, \"hide\" takes ended jobs off the Downloads screen and leaves them in the Downloader. Removing or hiding items HolyArrs did not send needs the settings permission.",
         "parameters": [
           {
             "in": "path",

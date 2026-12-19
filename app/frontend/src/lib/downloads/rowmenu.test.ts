@@ -1,4 +1,4 @@
-import { paneKeys, rowItems, skippedWords } from './rowmenu.ts';
+import { hidesOnly, mayRemove, paneKeys, rowItems, skippedWords } from './rowmenu.ts';
 import { describe, expect, it } from 'vitest';
 
 const tor = { can_act: true, protocol: 'torrent', downloader_kind: 'qbittorrent', downloader_id: 1, hash: 'h', phase: 'downloading', state: 'downloading' };
@@ -76,5 +76,25 @@ describe('Remove with some rows left out', () => {
 	it('falls back to a plain reason for other rows', () => {
 		const other = { can_act: false };
 		expect(skippedWords([mine, other], [mine])).toContain("can't be removed");
+	});
+});
+
+describe('Remove on a read-only Downloader (#2547)', () => {
+	const done = { can_act: false, client_locked: true, hide_only: true, state: 'done', phase: 'done' };
+	const running = { can_act: false, client_locked: true, hide_only: false, state: 'downloading', phase: 'downloading' };
+	it('offers Remove on an ended job, which only hides it', () => {
+		expect(mayRemove(done)).toBe(true);
+		expect(hidesOnly(done)).toBe(true);
+		expect(rowItems(done)).toContain('remove');
+	});
+	it('still refuses a running job', () => {
+		expect(mayRemove(running)).toBe(false);
+		expect(hidesOnly(running)).toBe(false);
+	});
+	it('a removed Downloader clears the record, not a hide', () => {
+		expect(hidesOnly({ ...done, downloader_gone: true })).toBe(false);
+	});
+	it('names the running ones left out of a select-all', () => {
+		expect(skippedWords([done, running], [done])).toContain('still running');
 	});
 });

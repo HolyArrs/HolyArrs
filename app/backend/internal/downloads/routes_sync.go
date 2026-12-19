@@ -38,12 +38,13 @@ func (a *Web) storeRows(ctx context.Context, names map[int64]domain.Downloader, 
 	}
 	sortDownloaders(ds)
 	var rows []DownloadRow
+	hidden := hiddenKeys(ctx, a.read())
 	for _, d := range ds {
 		snap := sy.Store.Current(d.ID)
 		health = append(health, syncHealth(d, snap.Meta()))
 		out := make([]DownloadRow, 0, len(snap.Items))
 		for _, j := range snap.Items {
-			if j.ID == "" || shown[clientKey{d.ID, strings.ToLower(j.ID)}] || hiddenItem(d, j) {
+			if k := (clientKey{d.ID, strings.ToLower(j.ID)}); j.ID == "" || shown[k] || hidden[k] || hiddenItem(d, j) {
 				continue
 			}
 			out = append(out, clientRow(d, j))

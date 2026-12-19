@@ -2930,5 +2930,10 @@
 	"server.mediaservers.tautulli-did-not-answer-check-the": "Tautulli did not answer. Check the address and the API key",
 	"server.mediaservers.tautulli-keeps-plex-history-only": "Tautulli keeps Plex history only",
 	"server.mediaservers.the-tautulli-address-must-be-an": "the Tautulli address must be an http or https link, like http://192.168.1.10:8181",
-	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them"
+	"server.importer.the-files-changed-while-a-plugin": "the files changed while a plugin worked on them",
+	"server.downloads.hashes-are-the-downloader-s-own": "hashes are the Downloader's own item ids",
+	"server.downloads.hashes-needs-1-to-1000-item": "hashes needs 1 to 1000 item ids",
+	"server.downloads.holyarrs-may-change-this-downloader-remove": "HolyArrs may change this Downloader: remove the jobs instead",
+	"server.downloads.only-finished-or-failed-jobs-can": "only finished or failed jobs can be hidden; {item} is still running",
+	"server.downloads.the-downloader-does-not-list": "the Downloader does not list {item}"
 }

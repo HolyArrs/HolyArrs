@@ -2,7 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, skippedWords, expand, groupRows } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -406,8 +406,8 @@
 			choice.delete_files = true;
 			if (choice.in_client) choice.in_client = 'remove';
 		}
-		// A removed Downloader's rows: no Downloader is left to delete files from.
-		if (ok.every((r) => r.downloader_gone)) choice.delete_files = false;
+		// A removed Downloader's rows: no Downloader is left to delete files from. A read-only one's ended jobs are only hidden: it keeps them and their files.
+		if (ok.every((r) => r.downloader_gone || hidesOnly(r))) choice = { ...choice, delete_files: false, in_client: ok.every(hidesOnly) ? undefined : choice.in_client };
 		removeError = '';
 		removeOpen = true;
 	}
@@ -439,7 +439,26 @@
 		let kept = 0;
 		try {
 			// Client items go in one call per qBittorrent; HolyArrs' own each through HolyArrs.
-			const outsideRows = list.filter((r) => r.client_item);
+			const outsideRows = list.filter((r) => r.client_item && !hidesOnly(r));
+			// Ended jobs of a read-only Downloader: hidden here, 1000 to a call, and the Downloader keeps them.
+			const hideRows = new Map<number, DownloadRow[]>();
+			for (const r of list) {
+				if (!r.client_item || !hidesOnly(r) || !r.downloader_id || !r.hash) continue;
+				const rows = hideRows.get(r.downloader_id);
+				if (rows) rows.push(r);
+				else hideRows.set(r.downloader_id, [r]);
+			}
+			for (const [id, rows] of hideRows) {
+				for (let i = 0; i < rows.length; i += 1000) {
+					const part = rows.slice(i, i + 1000);
+					try {
+						await api.post(`/downloaders/${id}/bulk`, { action: 'hide', hashes: part.map((r) => r.hash) });
+					} catch (err) {
+						bad.push(message(err));
+						part.forEach((r) => failed.add(r));
+					}
+				}
+			}
 			for (const [id, rows] of byClient(outsideRows)) {
 				try {
 					const res = await api.post<{ files_kept?: unknown[] }>(`/downloaders/${id}/bulk`, { action: 'remove', hashes: rows.map((r) => r.hash), delete_files: choice.delete_files });
@@ -475,7 +494,9 @@
 				removeOpen = false;
 				const one = list.length === 1 && !list[0].client_item;
 				const searching = one && choice.turn_down && choice.search_again;
-				toasts.push(list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed'), 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
+				const hid = list.filter(hidesOnly).length;
+				const said = hid === list.length ? (hid > 1 ? t('downloads.page.nHidden', { count: hid }) : t('downloads.page.hidden')) : list.length > 1 ? t('downloads.page.nRemoved', { count: list.length }) : t('downloads.page.removed');
+				toasts.push(said, 'ok', searching ? { body: t('downloads.page.nextRelease') } : {});
 				if (notes.length) toasts.push(t('downloads.rm.clientRefused'), 'fail', { body: notes.join(' · ') });
 				if (kept || left) toasts.push(t('downloads.rm.filesKept'), 'info', { body: tn('downloads.rm.filesKeptBody', left || kept) });
 			}
@@ -683,7 +704,11 @@
 			{:else}
 				<ul class="many" data-testid="dl-remove-list">{#each targets.slice(0, 6) as r (r.id)}<li>{who(r)}</li>{/each}{#if targets.length > 6}<li class="hint">{t('downloads.page.andMore', { count: targets.length - 6 })}</li>{/if}</ul>
 			{/if}
-			{#if !targets.every((r) => r.downloader_gone)}
+			{#if targets.some(hidesOnly)}
+			{@const names = [...new Set(targets.filter(hidesOnly).map((r) => r.downloader).filter(Boolean))]}
+			<p class="hint" data-testid="dl-remove-hide-only">{t(names.length > 1 ? 'downloads.rm.hideOnlyMany' : targets.filter(hidesOnly).length === 1 ? 'downloads.rm.hideOnlyOne' : 'downloads.rm.hideOnly', { name: names[0] ?? '' })}</p>
+			{/if}
+			{#if !targets.every((r) => r.downloader_gone || hidesOnly(r))}
 			{#if choice.in_client}
 			<fieldset class="ask" data-testid="dl-remove-in-client">
 				<legend>{t('downloads.rm.inClient')}</legend>
@@ -717,7 +742,7 @@
 	{#snippet footer()}
 		{@const n = targets.length - blocked.length}
 		<Button variant="plain" onclick={() => (removeOpen = false)}>{t('downloads.sel.cancel')}</Button>
-		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.in_client ? choice.in_client === 'remove' : choice.delete_files, removableTargets, shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
+		<Button variant="destructive" type="submit" form="remove-form" busy={removeBusy} disabled={removeBusy || n === 0} data-testid="dl-remove-confirm">{targets.every(hidesOnly) ? (n > 1 ? t('downloads.page.hideCount', { count: n }) : t('downloads.act.hide')) : n > 1 ? t('downloads.page.removeCount', { count: n }) : t('downloads.act.remove')}{removeDeletesFiles(choice.in_client ? choice.in_client === 'remove' : choice.delete_files, removableTargets, shared) ? t('downloads.page.andDeleteFiles') : ''}</Button>
 	{/snippet}
 </Sheet>
 
