@@ -3,6 +3,7 @@ package mediafiles
 import (
 	"database/sql"
 	"encoding/json"
+	"fmt"
 	"math"
 	"net/http"
 	"strings"
@@ -75,6 +76,12 @@ func (a *OwnedHandlers) titlesOwned(w http.ResponseWriter, r *http.Request) {
 	// asks mark a title requested (the body, so the ETag, is per person).
 	who, signed := webserver.From(r.Context())
 	all := !signed || who.Has(webserver.PermApprove)
+	w.Header().Add("Vary", "Cookie, Authorization, X-Api-Key, X-Holyarrs-For-User")
+	rev := a.Store.HomeTag()
+	key := ownedCacheKey(rev, all, who.UserID, max, a.KindOn)
+	if key != "" && webserver.Unchanged(w, r, key) {
+		return
+	}
 	rows, err := a.Store.Read().QueryContext(r.Context(), ownedSQL, all, who.UserID)
 	if err != nil {
 		webserver.Internal(w, "api", err)
@@ -131,8 +138,28 @@ func (a *OwnedHandlers) titlesOwned(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	w.Header().Set("Vary", "Cookie, Authorization")
-	webserver.WriteTaggedJSON(w, r, map[string]any{"items": out})
+	body := map[string]any{"items": out}
+	if key != "" && a.Store.HomeTag() == rev {
+		webserver.WriteKeyedJSON(w, r, key, body)
+		return
+	}
+	webserver.WriteTaggedJSON(w, r, body)
+}
+
+func ownedCacheKey(rev string, all bool, userID int64, max metadata.View, kindOn func(string) bool) string {
+	if rev == "" {
+		return ""
+	}
+	if all {
+		userID = 0
+	}
+	return webserver.TagFor(
+		"titles-owned",
+		rev,
+		fmt.Sprintf("%t:%d", all, userID),
+		max.Max+":"+strings.Join(max.Hidden, ","),
+		fmt.Sprintf("%t:%t:%t", kindOn("movie"), kindOn("show"), kindOn("artist")),
+	)
 }
 
 func max64(a, b float64) float64 {

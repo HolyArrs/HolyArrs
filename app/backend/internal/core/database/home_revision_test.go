@@ -60,6 +60,31 @@ func TestHomeRevisionTracksCommittedChanges(t *testing.T) {
 	}
 }
 
+func TestHomeRevisionIgnoresKnownPlaces(t *testing.T) {
+	s, err := Open(t.TempDir(), Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { s.Close() })
+	before := s.HomeTag()
+	mainBefore := s.MainTag()
+	if before == "" || mainBefore == "" {
+		t.Fatalf("missing initial tags: home=%q main=%q", before, mainBefore)
+	}
+	if err := s.WriteCore(t.Context(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO known_places (user_key, ip_key, last_at) VALUES ('name:alice', 'ip:203.0.113.10', '2026-01-01T00:00:00Z')`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if got := s.HomeTag(); got != before {
+		t.Fatalf("known_places write changed HomeTag: got %q, want %q", got, before)
+	}
+	if got := s.MainTag(); got == mainBefore {
+		t.Fatalf("known_places write did not advance MainTag: still %q", got)
+	}
+}
+
 // A reader holding a rollback journal can delay Commit after the row changes
 // have run. During that interval neither revision can safely be published.
 func TestHomeRevisionDuringRollbackJournalCommit(t *testing.T) {

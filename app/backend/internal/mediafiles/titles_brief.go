@@ -1,6 +1,7 @@
 package mediafiles
 
 import (
+	"context"
 	"net/http"
 	"time"
 
@@ -33,27 +34,38 @@ type BriefSlot struct {
 // title is shown (its part is on and it fits a Kid's limit), name gives the
 // name in the page's language.
 func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Store, ts []Title, keep func(Title) bool, name func(Title) string) {
+	out, err := BuildTitlesBrief(r.Context(), store, ts, keep, name)
+	if err != nil {
+		if r.Context().Err() == nil {
+			webserver.Internal(w, "api", err)
+		}
+		return
+	}
+	webserver.WriteTaggedJSON(w, r, map[string]any{"titles": out})
+}
+
+// BuildTitlesBrief builds the brief titles list of ts; keep says whether a
+// title is shown (its part is on and it fits a Kid's limit), name gives the
+// name in the page's language.
+func BuildTitlesBrief(ctx context.Context, store *database.Store, ts []Title, keep func(Title) bool, name func(Title) string) ([]TitleBrief, error) {
 	// Like the full list, only movies carry their slots (all of them, by id).
 	slots := map[int64][]BriefSlot{}
-	rows, err := store.Read().QueryContext(r.Context(), `SELECT i.title_id, s.state FROM slots s
+	rows, err := store.Read().QueryContext(ctx, `SELECT i.title_id, s.state FROM slots s
 		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id WHERE t.kind = 'movie' ORDER BY s.id`)
 	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
+		return nil, err
 	}
 	defer rows.Close()
 	for rows.Next() {
 		var id int64
 		var st string
 		if err := rows.Scan(&id, &st); err != nil {
-			webserver.Internal(w, "api", err)
-			return
+			return nil, err
 		}
 		slots[id] = append(slots[id], BriefSlot{State: st})
 	}
 	if err := rows.Err(); err != nil {
-		webserver.Internal(w, "api", err)
-		return
+		return nil, err
 	}
 	out := []TitleBrief{}
 	for _, t := range ts {
@@ -67,5 +79,5 @@ func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Sto
 		}
 		out = append(out, b)
 	}
-	webserver.WriteTaggedJSON(w, r, map[string]any{"titles": out})
+	return out, nil
 }
