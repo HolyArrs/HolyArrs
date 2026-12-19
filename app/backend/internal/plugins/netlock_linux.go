@@ -14,6 +14,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"syscall"
 	"time"
 	"unsafe"
 
@@ -22,6 +23,12 @@ import (
 
 // netProbeArg starts this binary as the network lock probe child.
 const netProbeArg = "__holyarrs-netlock-probe"
+
+// netProbeEnv marks the probe child. A binary that never hands netProbeArg to
+// RunSandboxHelper (a test binary whose TestMain forgot it) would run its own
+// code instead; with this mark set it refuses to start another probe, so the
+// probe can never spawn probes.
+const netProbeEnv = "HOLYARRS_NETLOCK_PROBE_CHILD=1"
 
 // Exit codes of the probe child.
 const (
@@ -71,6 +78,9 @@ func errnoReason(err error) string {
 }
 
 func runNetProbe() (bool, string) {
+	if os.Getenv("HOLYARRS_NETLOCK_PROBE_CHILD") != "" {
+		return false, FileLockOldKernel
+	}
 	helper := netProbeHelper
 	if helper == "" {
 		self, err := os.Executable()
@@ -100,10 +110,12 @@ func runNetProbe() (bool, string) {
 	parent, child := os.NewFile(uintptr(fds[0]), "probe-parent"), os.NewFile(uintptr(fds[1]), "probe-child")
 	defer parent.Close()
 	cmd := exec.Command(helper, netProbeArg, strconv.Itoa(ln.Addr().(*net.TCPAddr).Port))
-	cmd.Env = []string{}
+	cmd.Env = []string{netProbeEnv}
 	cmd.ExtraFiles = []*os.File{child}
 	var why strings.Builder // the helper names the call that failed here
 	cmd.Stderr = &limitWriter{w: &why, n: 512}
+	// The child dies with us, so a probe is never left behind holding ports.
+	cmd.SysProcAttr = &syscall.SysProcAttr{Pdeathsig: syscall.SIGKILL}
 	if err := cmd.Start(); err != nil {
 		child.Close()
 		return probeUnknown("helper start", err)

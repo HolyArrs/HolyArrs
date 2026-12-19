@@ -13,7 +13,10 @@
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { type Decision, type DownloadRow } from '#lib/core/types.ts';
 	type ClientHealth = { id: number; name: string; health: 'ok' | 'slow' | 'offline' | 'waiting' | 'checking' | 'degraded' | (string & {}); stale?: boolean; seen_at?: string };
-	type ViewAnswer = { downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; own_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
+	import { bytes } from '#lib/core/format.ts';
+	type SpaceWait = { download_id?: number; name: string; behind?: string; short?: number; unknown?: boolean; unsupported?: boolean };
+	let spaceWaits = $state<SpaceWait[]>([]);
+	type ViewAnswer = { space_waits?: SpaceWait[]; downloads: DownloadRow[]; totals?: { speed: number; up_speed: number }; clients?: ClientHealth[]; outside_total?: number; outside_rest?: Rest; own_rest?: Rest; next_cursor?: string; boot?: string; revs?: Record<string, number> };
 	import { session } from '#lib/core/session.svelte.ts';
 	import Button from '#lib/ui/Button.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -134,8 +137,20 @@
 		clearTimeout(heldTimer);
 		heldTimer = setTimeout(() => (held = null), 60_000);
 	}
+	const pendingSpace = $derived(spaceWaits.filter((w) => !w.download_id || !rowIds.has(w.download_id)));
+	const spaceById = $derived(new Map(spaceWaits.map((w) => [w.download_id, w])));
+	function spaceLine(w: SpaceWait) {
+		return [
+			t(w.unsupported ? 'downloads.space.control' : w.unknown ? 'downloads.space.unknown' : 'downloads.space.wait'),
+			w.behind ? t('downloads.space.behind', { name: w.behind }) : '',
+			w.short ? t('downloads.space.short', { size: bytes(w.short) }) : ''
+		].filter(Boolean).join(' ');
+	}
 	const baseRows = $derived([
-		...groupRows(rows).map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
+		...groupRows(rows).map((r) => {
+			const w = spaceById.get(r.id);
+			return w ? { ...r, spaceNote: spaceLine(w) } : r;
+		}).map((r) => (showsReview(r, decisionsByDownload.has(r.id)) ? { ...r, phase: 'needs_a_decision', label: t('downloads.status.review') } : r)),
 		...decisions.items.filter((d) => !(d.download_id && rowIds.has(d.download_id))).map(decisionRow)
 	]);
 	const allRows = $derived(held && openId === held.id && !baseRows.some((r) => r.id === held!.id) ? [...baseRows, held] : baseRows);
@@ -243,6 +258,7 @@
 			if (seq !== loadSeq) return;
 			rows = d.downloads.map(withId);
 			clientHealth = d.clients ?? [];
+			spaceWaits = d.space_waits ?? [];
 			upTotal = d.totals?.up_speed;
 			moreOutside = !!d.next_cursor;
 			outsideRest = d.outside_rest ?? {};
@@ -649,9 +665,16 @@
 <!-- One heading in every state (loading, error, empty, list), for screen readers and the menu check. -->
 <h1 class="sr">{t('downloads.page.heading')}</h1>
 <!-- While the first read is on its way the bar and tabs stay drawn and only the list waits (the page loader inside DlSections). -->
+{#if !watch && pendingSpace.length}
+	<ul class="notes" aria-live="polite" data-testid="space-waits">
+		{#each pendingSpace as wait (wait)}
+			<li><b>{wait.name}</b> · {spaceLine(wait)}</li>
+		{/each}
+	</ul>
+{/if}
 {#if loaded && error && allRows.length === 0}
 	<div class="pad"><LoadError hasData={false} message={t('downloads.page.couldNotLoad')} onretry={load} /></div>
-{:else if loaded && allRows.length === 0}
+{:else if loaded && allRows.length === 0 && !spaceWaits.length}
 	<div class="pad">
 	{#if watch}
 	<EmptyState icon="download" title={t('downloads.page.nothingOnWay')} text={t('downloads.page.watchText')} />

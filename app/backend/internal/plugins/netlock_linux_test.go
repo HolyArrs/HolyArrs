@@ -438,3 +438,24 @@ func TestRunNetProbeHelperExitReasons(t *testing.T) {
 		}
 	}
 }
+
+// A probe child that runs ordinary code instead of the probe (its TestMain
+// skipped RunSandboxHelper) must not start probes of its own (#2502).
+func TestNetProbeChildStartsNoProbe(t *testing.T) {
+	dir := t.TempDir()
+	marker := filepath.Join(dir, "started")
+	helper := filepath.Join(dir, "helper.sh")
+	if err := os.WriteFile(helper, []byte("#!/bin/sh\ntouch "+marker+"\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	saved := netProbeHelper
+	netProbeHelper = helper
+	t.Cleanup(func() { netProbeHelper = saved })
+	t.Setenv("HOLYARRS_NETLOCK_PROBE_CHILD", "1")
+	if ok, reason := runNetProbe(); ok || reason != FileLockOldKernel {
+		t.Fatalf("runNetProbe in a probe child = %v, %q; want false, %q", ok, reason, FileLockOldKernel)
+	}
+	if _, err := os.Stat(marker); err == nil {
+		t.Fatal("a probe child started another probe")
+	}
+}

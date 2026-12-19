@@ -462,9 +462,7 @@ func MissingTitles(ctx context.Context, db database.Lister) ([]MissingTitle, err
 	return out, rows.Err()
 }
 
-// MissingList lists wanted subtitles that are not present yet. It can narrow
-// to one language, kind or title, and sorts by title name, then episode.
-func MissingList(ctx context.Context, db *sql.DB, mf MissingFilter, limit, offset int) ([]MissingRow, int, error) {
+func missingWhere(mf MissingFilter) (string, []any) {
 	where := ""
 	var args []any
 	if mf.Language != "" {
@@ -479,6 +477,33 @@ func MissingList(ctx context.Context, db *sql.DB, mf MissingFilter, limit, offse
 		where += " AND t.id = ?"
 		args = append(args, mf.TitleID)
 	}
+	return where, args
+}
+
+// MissingTitleIDs lists the distinct title IDs missing a wanted subtitle
+// matching mf, without counting rows or loading title names.
+func MissingTitleIDs(ctx context.Context, db database.Lister, mf MissingFilter) ([]int64, error) {
+	where, args := missingWhere(mf)
+	rows, err := db.QueryContext(ctx, "SELECT DISTINCT i.title_id"+missingFrom+where, args...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []int64{}
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
+// MissingList lists wanted subtitles that are not present yet. It can narrow
+// to one language, kind or title, and sorts by title name, then episode.
+func MissingList(ctx context.Context, db *sql.DB, mf MissingFilter, limit, offset int) ([]MissingRow, int, error) {
+	where, args := missingWhere(mf)
 	from := missingFrom + where
 	var total int
 	if err := db.QueryRowContext(ctx, "SELECT count(*)"+from, args...).Scan(&total); err != nil {

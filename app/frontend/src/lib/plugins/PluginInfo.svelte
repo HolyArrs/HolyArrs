@@ -330,6 +330,6 @@
 	@media (max-width: 767px) {
 		.dhead { flex-wrap: wrap; }
 		.dhead > .acts { margin-inline: 0 -48px; flex: 1 1 100%; }
-		.dhead > .acts :global(.ui-btn) { flex: 1; height: 40px; min-height: 40px; }
+		.dhead > .acts :global(.ui-btn) { flex: 1 1 auto; height: 40px; min-height: 40px; }
 	}
 </style>
