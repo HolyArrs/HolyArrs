@@ -63,7 +63,7 @@ var (
 	// letters after the number are another word ("ED2K").
 	bonusClip = regexp.MustCompile(`(?:^|[\s._\[(])(?:OP|ED|(?i:PV|CM|Menu|Preview|Trailer|Teaser|Creditless[\s._]+(?:Opening|Ending)))[\s._]?\d+[a-z]?(?:[\s._\-\])]|$)`)
 	// bonusFolders hold bonus material in a pack.
-	bonusFolders = []string{"extra", "extras", "bonus", "special features", "featurettes", "sps", "specials", "nc", "ncop", "nced", "menu", "menus", "ova", "ovas", "season 00", "season 0"}
+	bonusFolders = []string{"extra", "extras", "bonus", "special features", "featurette", "featurettes", "behind the scenes", "deleted scenes", "interviews", "shorts", "trailers", "sps", "specials", "nc", "ncop", "nced", "menu", "menus", "ova", "ovas", "season 00", "season 0"}
 )
 
 // packExtra says a file of a pack is bonus material. Its number counts
@@ -125,6 +125,7 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 		m.early = map[int64]earlyMark{}
 	}
 	mark := m.early[d.ID]
+	first := mark.at.IsZero() // the first pass since HolyArrs started
 	if !mark.at.IsZero() && now.Sub(mark.at) < earlyEvery {
 		m.mu.Unlock()
 		return
@@ -147,8 +148,9 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 		if f.Priority == 0 || !importer.IsVideo(path.Ext(f.Name)) {
 			continue
 		}
-		sh := releasename.Parse(path.Base(f.Name), releasename.Hints{Show: true}).Show
-		if packExtra(f.Name, rooted, sh) {
+		p := releasename.Parse(path.Base(f.Name), releasename.Hints{Show: true})
+		sh := p.Show
+		if importer.IsSample(f.Name, p) || packExtra(f.Name, rooted, sh) {
 			continue
 		}
 		if f.Progress >= 1 {
@@ -173,6 +175,13 @@ func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain
 		}
 		return a.i - b.i
 	})
+	if first && mark.raised == nil {
+		idx := make([]int, len(eps))
+		for k, f := range eps {
+			idx[k] = f.i
+		}
+		mark.raised = adoptRaised(idx, j.Files)
+	}
 	byHand := false
 	for _, f := range eps {
 		// Every file starts at normal. A priority other than the one this pass
@@ -286,4 +295,25 @@ func (m *Manager) episodesWaiting(ctx context.Context, d domain.Download) bool {
 	}
 	wait, err := mediafiles.SlotsWaiting(ctx, m.Store.Read(), d.ID)
 	return err != nil || wait
+}
+
+// adoptRaised takes the raised priorities found on the first pass after a
+// restart or an update as this feature's own: at most as many files as it
+// raises, each at a priority it uses (two at 7 is what 1.4.7 and earlier set).
+// Anything else is left as a person's choice.
+func adoptRaised(eps []int, files []File) map[int]int {
+	raised := map[int]int{}
+	for _, i := range eps {
+		switch pr := files[i].Priority; {
+		case pr == filePriorityNormal:
+		case slices.Contains(earlyPriorities, pr):
+			raised[i] = pr
+		default:
+			return nil
+		}
+	}
+	if len(raised) == 0 || len(raised) > len(earlyPriorities) {
+		return nil
+	}
+	return raised
 }

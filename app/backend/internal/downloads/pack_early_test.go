@@ -445,3 +445,45 @@ func TestStalledPackLeavesAnotherDownloadsEpisode(t *testing.T) {
 		t.Fatalf("the pack's own episode is %s", got)
 	}
 }
+
+// A sample of the first episode is not the first episode.
+func TestPackEarlySkipsSamples(t *testing.T) {
+	w, m, id, _ := earlyWorld(t)
+	for i, n := range []string{"Sample/Lab.Show.S01E01.mkv", "Lab.Show.S01E01.sample.mkv", "Lab.Show.S01E01.mkv", "Lab.Show.S01E02.mkv"} {
+		w.fake.files[hash][i]["name"] = "Lab.Show.S01/" + n
+		setFile(w, i, 0, 1)
+	}
+	look(t, w, m, id)
+	if want := []string{"prio 2=7", "prio 3=6"}; !slices.Equal(w.fake.steps, want) {
+		t.Fatalf("steps %v, want %v", w.fake.steps, want)
+	}
+}
+
+// After a restart mid-download, or an update from a build that set two files
+// to 7, the order goes on instead of being taken for a person's choice.
+func TestPackEarlyGoesOnMidDownloadAfterARestart(t *testing.T) {
+	for _, prios := range [][2]int{{7, 6}, {7, 7}} {
+		w, m, id, _ := earlyWorld(t)
+		setFile(w, 0, 1, 1)
+		setFile(w, 1, 0.5, prios[0])
+		setFile(w, 2, 0.1, prios[1])
+		look(t, w, m, id) // the first pass since the start
+		setFile(w, 1, 1, 7)
+		setFile(w, 2, 0.1, 6)
+		w.fake.steps = nil
+		look(t, w, m, id)
+		if want := []string{"prio 2=7", "prio 3=6"}; !slices.Equal(w.fake.steps, want) {
+			t.Fatalf("%v: steps %v, want %v", prios, w.fake.steps, want)
+		}
+	}
+}
+
+// A person's own priorities found after a restart are still left alone.
+func TestPackEarlyKeepsAPersonsPriorityAfterARestart(t *testing.T) {
+	w, m, id, _ := earlyWorld(t)
+	setFile(w, 2, 0.1, 2)
+	look(t, w, m, id)
+	if len(w.fake.steps) != 0 {
+		t.Fatalf("changed the person's choice: %v", w.fake.steps)
+	}
+}
