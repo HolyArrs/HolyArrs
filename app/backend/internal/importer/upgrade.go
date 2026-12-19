@@ -153,12 +153,14 @@ func checkUpgrade(ctx context.Context, db *sql.DB, sl mediafiles.Slot, ver media
 	return u, nil
 }
 
-// cutKey is the EditionKey an upgrade compares with the copy in place. A remaster is the same cut restored, so it names no cut there.
+// cutKey is the EditionKey an upgrade compares with the copy in place. A remaster is the same cut restored, and a release that names no cut is most likely the theatrical one, so neither names a cut there.
 func cutKey(edition string) string {
-	if k := EditionKey(edition); k != "remastered" {
+	switch k := EditionKey(edition); k {
+	case "remastered", "theatrical":
+		return ""
+	default:
 		return k
 	}
-	return ""
 }
 
 func lieOf(name, relName string, hasOld bool, oldName string, rules mediafiles.PickRulesBody, facts map[string]any) string {

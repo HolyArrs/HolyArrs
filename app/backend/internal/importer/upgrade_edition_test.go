@@ -36,17 +36,35 @@ func upgradeOverEdition(t *testing.T, oldEdition string) (*mediafiles.Import, me
 	return imp, old
 }
 
-// A remaster is the same cut, so an upgrade without the word replaces it without asking.
+// A remaster or a theatrical copy is the cut a plain release has, so an upgrade without the word replaces it without asking.
 func TestUpgradeReplacesARemasterOfTheSameCut(t *testing.T) {
-	imp, old := upgradeOverEdition(t, "Remastered")
-	if imp.State != "done" || old.State != "replaced" {
-		t.Fatalf("import %s, old copy %s, why %v", imp.State, old.State, imp.Plan[0].Why)
+	for _, edition := range []string{"Remastered", "Theatrical"} {
+		imp, old := upgradeOverEdition(t, edition)
+		if imp.State != "done" || old.State != "replaced" {
+			t.Fatalf("%s: import %s, old copy %s, why %v", edition, imp.State, old.State, imp.Plan[0].Why)
+		}
+	}
+}
+
+func TestCutKey(t *testing.T) {
+	for _, c := range []struct {
+		old, new string
+		same     bool
+	}{
+		{"Remastered", "", true}, {"REMASTERED", "Theatrical", true}, {"Theatrical", "", true},
+		{"Directors Cut", "", false}, {"Directors Cut", "Remastered", false}, {"Directors Cut", "Theatrical", false},
+		{"Directors Cut", "directors-cut", true}, {"Extended", "Unrated", false}, {"", "Extended", true},
+	} {
+		blocks := cutKey(c.old) != "" && cutKey(c.old) != cutKey(c.new)
+		if blocks == c.same {
+			t.Errorf("old %q new %q: blocks %v", c.old, c.new, blocks)
+		}
 	}
 }
 
 // A named cut still keeps a file that does not say it is the same cut.
 func TestUpgradeKeepsAnotherCut(t *testing.T) {
-	for _, edition := range []string{"Directors Cut", "Extended", "IMAX"} {
+	for _, edition := range []string{"Directors Cut", "Extended", "IMAX", "Uncut", "Final Cut"} {
 		imp, old := upgradeOverEdition(t, edition)
 		if imp.State == "done" || old.State != "present" || !slices.Contains(imp.Plan[0].Why, editionDiffersWhy) {
 			t.Fatalf("%s: import %s, old copy %s, why %v", edition, imp.State, old.State, imp.Plan[0].Why)
