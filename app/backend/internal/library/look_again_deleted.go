@@ -18,24 +18,41 @@ func (s *Service) lookAgainDeleted(ctx context.Context, lf mediafiles.LibraryFol
 	if f.Role != "main" || lf.Kind != "movie" && lf.Kind != "show" && lf.Kind != "music" {
 		return nil
 	}
-	if lf.Kind == "music" {
-		// Music has no deleted-file switch: an album kept up to date is
-		// wanted again, one the owner stopped keeping is left alone.
-		return s.lookAgainFree(ctx, f, by)
-	}
 	rules, err := importer.ReadFileRules(ctx, s.Store.Read())
 	if err != nil {
 		return err
 	}
-	if lf.Kind == "movie" && !rules.LookAgainDeletedMovies || lf.Kind == "show" && !rules.LookAgainDeletedEpisodes {
+	if !lookAgainFor(rules, lf.Kind) {
 		return nil
 	}
-	return s.lookAgainFree(ctx, f, by)
-}
-
-func (s *Service) lookAgainFree(ctx context.Context, f mediafiles.File, by domain.Actor) error {
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
 		_, err := mediafiles.LookAgainMissingTx(ctx, tx, f.ID, s.now(), by)
 		return err
 	})
+}
+
+// lookAgainFor and unkeepFor read the owner's deleted-file choice for a
+// Library folder kind.
+func lookAgainFor(r importer.FileRules, kind string) bool {
+	switch kind {
+	case "movie":
+		return r.LookAgainDeletedMovies
+	case "show":
+		return r.LookAgainDeletedEpisodes
+	case "music":
+		return r.LookAgainDeletedTracks
+	}
+	return false
+}
+
+func unkeepFor(r importer.FileRules, kind string) bool {
+	switch kind {
+	case "movie":
+		return r.UnkeepDeletedMovies
+	case "show":
+		return r.UnkeepDeletedEpisodes
+	case "music":
+		return r.UnkeepDeletedTracks
+	}
+	return false
 }
