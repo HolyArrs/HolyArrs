@@ -294,3 +294,7 @@ export { createLibraryMarks, rememberMine, remembersMine } from './my-stuff.svel
 export { MoviePages, movieGridQuery, type MovieSelection } from './movie-pages.svelte.ts';
 export { LibrarySelection } from './library-selection.svelte.ts';
 export { libraryIndexedSearch } from './library-indexed-search.svelte.ts';
+export { default as LocalFilesCard } from './LocalFilesCard.svelte';
+export { default as TitleLocalFiles } from './TitleLocalFiles.svelte';
+export { LOCAL_FILES_FEATURE, fillLocalFiles, refreshLocalFiles, skippedLocalFiles, readLocalFiles, saveLocalFiles, skipKind, skipReason } from './local-files.ts';
+export type { LocalFiles, LocalFilesChange, LocalSkip, ArtKind } from './local-files.ts';

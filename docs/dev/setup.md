@@ -121,6 +121,7 @@ Then `seed -config ./config` adds the demo library and `seed -config ./config -r
 | `go_back` | Steps to go back to the previous version |
 | `process_files` | A plugin changes new files after import (`process` hook) |
 | `plugin_lists` | Outside lists read by a plugin ([Outside list hook](plugins.md#outside-list-hook)) |
+| `local_artwork_nfo` | Artwork and full NFO files saved beside Library media (`write_local_files` Job, `/api/v1/local-files` routes) |
 
 To add one, register its name with `startup.RegisterFeature` and check `startup.FeatureOn` before you register its routes. The names live in `app/backend/internal/core/startup` (`feature.go`).
 

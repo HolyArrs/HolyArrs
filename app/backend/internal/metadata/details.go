@@ -434,8 +434,9 @@ func (t *TMDB) Details(ctx context.Context, kind, tmdbID string) (Details, error
 type tmdbReleaseCountry struct {
 	Country string `json:"iso_3166_1"`
 	Dates   []struct {
-		Date string `json:"release_date"`
-		Type int    `json:"type"`
+		Date          string `json:"release_date"`
+		Type          int    `json:"type"`
+		Certification string `json:"certification"`
 	} `json:"release_dates"`
 }
 

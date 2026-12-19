@@ -646,6 +646,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	if !c.SafeMode {
 		media.Watch(ctx)
 		lib.WatchIDFiles()
+		lib.WatchLocalFiles()
 	}
 	optional(jobs.Loop{Name: "pack_watched", Label: "Season packs watched check", Every: 15 * time.Minute, Run: func(ctx context.Context) error {
 		ids, err := downloads.PackTitles(ctx, s.Read())
@@ -705,6 +706,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Artist packages are copied to disk on a schedule (no credential sent);
 	// the hosted music source answers from them first.
 	pkgs, own := &music.PackageSync{Store: s, Source: hosted.Service}, ownExtras(hosted)
+	lib.Banner = savedBanner(metadata.ModeArt(hosted.Modes, hosted.Service.Art, own.Art), hosted.Service.Base())
 	hosted.Service.SetLocalMusic(pkgs)
 	// Plugins stop before run returns, so none outlives HolyArrs (also in safe mode, where one can still be started by hand).
 	pe := startPlugins(ctx, c, key, version, phooks, sender)

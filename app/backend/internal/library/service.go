@@ -81,6 +81,12 @@ type Service struct {
 	// TraktRatings reads Trakt ratings with the Trakt client id
 	// (TraktPass); nil reads none.
 	TraktRatings *metadata.TraktRatings
+	// Exporter reads what saved details files hold; nil uses the one the
+	// details source offers.
+	Exporter metadata.Exporter
+	// Banner is the address of a movie's or show's banner (kind, TMDB id)
+	// on the metadata server, "" for none; nil saves no banners.
+	Banner func(ctx context.Context, kind, tmdbID string) (string, error)
 	// Now is the clock (time.Now when nil).
 	Now func() time.Time
 	// DownloadRunning says whether a download is still in its Downloader's
@@ -137,6 +143,7 @@ func (s *Service) Register(q *jobs.Queue) {
 	q.Handle(KindRescanTitle, s.handleRescanTitle)
 	q.Handle(KindRecheckPickRules, s.handleRecheckPickRules)
 	q.Handle(KindWriteIDFiles, s.handleWriteIDFiles)
+	q.Handle(KindWriteLocalFiles, s.handleWriteLocalFiles)
 }
 
 func (s *Service) Publish(topic string, v any) {

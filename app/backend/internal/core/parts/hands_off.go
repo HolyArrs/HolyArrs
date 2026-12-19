@@ -27,7 +27,7 @@ const HandsOffFilesText = "Hands-off mode is on, so HolyArrs leaves the download
 // folder. While hands-off mode is on they are not queued, and ones already
 // queued wait until it is turned off.
 var HandsOffKinds = map[string]bool{
-	"check_library_folders": true, "scan_title": true, "rescan_title": true, "write_id_files": true, "move_title": true, "rename_files": true,
+	"check_library_folders": true, "scan_title": true, "rescan_title": true, "write_id_files": true, "write_local_files": true, "move_title": true, "rename_files": true,
 	"clean_holding": true, "scan_library_folder": true, "adopt_library": true, "rescan_library": true, "migrate_move": true,
 	"cleanup_rules": true,
 }
@@ -47,6 +47,7 @@ var HandsOffRoutes = map[string]bool{
 	"POST /api/v1/titles/{id}/versions/{vid}/adopt":  true,
 	"POST /api/v1/titles/{id}/versions/{vid}/relink": true,
 	"POST /api/v1/titles/relink":                     true,
+	"POST /api/v1/local-files/fill":                  true, "POST /api/v1/local-files/refresh": true,
 }
 
 // HandsOffSubtitlesReason is why Subtitles is off while hands-off mode is on.

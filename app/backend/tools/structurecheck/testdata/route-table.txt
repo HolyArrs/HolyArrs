@@ -193,6 +193,7 @@ GET /api/v1/library/stats/watched auth=manage_library scope=admin assurance=fals
 GET /api/v1/library/unmatched-music auth=manage_library scope=admin assurance=false part=music
 GET /api/v1/library/watched-by-anyone auth=users scope=admin assurance=false part=media
 GET /api/v1/library/watched-cleanup auth=users scope=admin assurance=false part=media
+GET /api/v1/local-files/skipped auth=manage_library scope=read assurance=false part=media
 GET /api/v1/logs auth=users scope=admin assurance=false part=core
 GET /api/v1/logs/download auth=users scope=admin assurance=false part=core
 GET /api/v1/mcp auth=signed_in scope=mcp assurance=false part=core
@@ -305,6 +306,7 @@ GET /api/v1/settings/hands-off auth=owner scope=admin assurance=false part=core
 GET /api/v1/settings/health auth=settings scope=read assurance=false part=core
 GET /api/v1/settings/import-folders auth=settings scope=read assurance=false part=media
 GET /api/v1/settings/ip-check auth=settings scope=read assurance=false part=core
+GET /api/v1/settings/local-files auth=manage_library scope=read assurance=false part=media
 GET /api/v1/settings/mdblist-key auth=settings scope=admin assurance=false part=core
 GET /api/v1/settings/metadata auth=settings scope=read assurance=false part=core
 GET /api/v1/settings/music auth=manage_library scope=read assurance=false part=music
@@ -602,6 +604,8 @@ POST /api/v1/library/copies/search/preview auth=manage_library scope=write assur
 POST /api/v1/library/stats/check auth=manage_library scope=write assurance=false part=media
 POST /api/v1/links/{kind}/{id}/restart auth=users scope=control assurance=false part=core
 POST /api/v1/live/interest auth=signed_in scope=write assurance=false part=core
+POST /api/v1/local-files/fill auth=manage_library scope=write assurance=false part=media
+POST /api/v1/local-files/refresh auth=manage_library scope=write assurance=false part=media
 POST /api/v1/manual-import auth=settings scope=write assurance=false part=media
 POST /api/v1/manual-import/folders auth=users scope=admin assurance=false part=media
 POST /api/v1/manual-import/scan auth=settings scope=write assurance=false part=media
@@ -839,6 +843,7 @@ PUT /api/v1/settings/hands-off auth=owner scope=control assurance=false part=cor
 PUT /api/v1/settings/health auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/import-folders auth=users scope=admin assurance=false part=media
 PUT /api/v1/settings/ip-check auth=settings scope=write assurance=false part=core
+PUT /api/v1/settings/local-files auth=settings scope=write assurance=false part=media
 PUT /api/v1/settings/mdblist-key auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/metadata auth=settings scope=write assurance=false part=core
 PUT /api/v1/settings/music auth=settings scope=write assurance=false part=music
