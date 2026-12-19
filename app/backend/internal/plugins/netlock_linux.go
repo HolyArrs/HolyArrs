@@ -5,7 +5,6 @@ package plugins
 import (
 	"errors"
 	"fmt"
-	"strings"
 	"log"
 	"net"
 	"net/netip"
@@ -13,6 +12,7 @@ import (
 	"os/exec"
 	"runtime"
 	"strconv"
+	"strings"
 	"sync"
 	"time"
 	"unsafe"
