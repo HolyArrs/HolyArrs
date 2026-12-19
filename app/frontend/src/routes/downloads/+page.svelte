@@ -2,7 +2,7 @@
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
 	import { libraryBrief } from '#lib/mediafiles/index.ts';
-	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, expand, groupRows } from '#lib/downloads/index.ts';
+	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, skippedWords, expand, groupRows } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { to } from '#lib/core/paths.ts';
@@ -387,11 +387,14 @@
 		askRemoveMany([r], withFiles);
 	}
 	function askRemoveMany(picked: DownloadRow[], withFiles = false) {
-		const ok = expand(picked).filter(mayRemove);
+		const asked = expand(picked);
+		const ok = asked.filter(mayRemove);
+		const skip = skippedWords(asked, ok);
 		if (!ok.length) {
-			toasts.push(t('downloads.page.cantRemove'), 'info', { body: t('downloads.list.notFromHere') });
+			toasts.push(t('downloads.page.cantRemove'), 'info', { body: skip || t('downloads.list.notFromHere') });
 			return;
 		}
+		if (skip) toasts.push(t('downloads.page.removeSkipped', { count: asked.length - ok.length }), 'info', { body: skip });
 		targets = ok;
 		const own = ok.length === 1 && !ok[0].client_item;
 		const start = removeStart(settings);

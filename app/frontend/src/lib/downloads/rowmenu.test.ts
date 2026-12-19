@@ -1,4 +1,4 @@
-import { paneKeys, rowItems } from './rowmenu.ts';
+import { paneKeys, rowItems, skippedWords } from './rowmenu.ts';
 import { describe, expect, it } from 'vitest';
 
 const tor = { can_act: true, protocol: 'torrent', downloader_kind: 'qbittorrent', downloader_id: 1, hash: 'h', phase: 'downloading', state: 'downloading' };
@@ -61,5 +61,20 @@ describe('pane menu keys', () => {
 	it('gives a copy no Remove where the row may not be removed', () => {
 		expect(paneKeys({ ...tor, client_locked: true }, true)).not.toContain('remove');
 		expect(paneKeys({ ...tor, can_act: false }, true)).not.toContain('remove');
+	});
+});
+
+describe('Remove with some rows left out', () => {
+	const mine = { can_act: true, client_locked: false };
+	const locked = { can_act: true, client_locked: true };
+	it('says nothing when every row can go', () => {
+		expect(skippedWords([mine, mine], [mine, mine])).toBe('');
+	});
+	it('names a read-only Downloader when that is why rows were left out', () => {
+		expect(skippedWords([mine, locked, locked], [mine])).toContain('read-only');
+	});
+	it('falls back to a plain reason for other rows', () => {
+		const other = { can_act: false };
+		expect(skippedWords([mine, other], [mine])).toContain("can't be removed");
 	});
 });
