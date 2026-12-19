@@ -137,6 +137,10 @@ type Checks struct {
 	// EpisodeMinutes is the length taken for an episode of unknown length
 	// by the fake-size floor (default 20).
 	EpisodeMinutes int
+	// NameShowsAudio refuses a Release whose name does not clearly show the
+	// audio language the Version needs (DUAL or MULTI with no language read),
+	// instead of leaving it to the inspected file at import.
+	NameShowsAudio bool
 }
 
 // Reason is one line of a Verdict.
@@ -175,6 +179,10 @@ type Verdict struct {
 	PolicyHold     bool   `json:"-"`
 	// PolicyBatch is the provider whose answer to the same batch could have shaped this verdict's rank or rivals, even with no advice on it. Never stored; settlement checks it.
 	PolicyBatch string `json:"-"`
+
+	// AudioUnsure: the name does not prove an audio language the Version
+	// needs (MULTI, DUAL or no language word); ranking puts names that prove it first.
+	AudioUnsure bool `json:"-"`
 
 	sizeOff int64 // distance from the middle of the size band, for ranking
 	// originalOnly: the language step passed only on the original language
