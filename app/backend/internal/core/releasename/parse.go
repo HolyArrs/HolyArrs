@@ -367,6 +367,10 @@ func Parse(name string, h Hints) Result {
 			}
 		}
 		after := reSeparators.Split(strings.Trim(tail, " ._"), -1)
+		// A .heb upload suffix on the group says nothing about the audio.
+		if len(after) == 2 && strings.EqualFold(tail, after[0]+".heb") {
+			after = after[:1]
+		}
 		before := s[:i]
 		if j := strings.LastIndexAny(before, " ._()[]"); j >= 0 {
 			before = before[j+1:]
