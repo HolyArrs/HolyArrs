@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: แก้ไขด้านความปลอดภัย โปรดอัปเดต** 1.4.3 เพิ่มการนำเข้าประวัติ Plex จาก Tautulli ตัวกรอง Explore ตามประเทศ และ TorrentLeech ในตัว [ดูว่ามีอะไรใหม่](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: โหมดออฟไลน์** การตั้งค่าเดียวหยุดการเรียกทั้งหมดไปยังเซิร์ฟเวอร์ของ HolyArrs [ดูว่ามีอะไรใหม่](https://holyarrs.com/whats-new/)
 
 > โปสเตอร์ ตัวอย่าง และคะแนนทุกอย่างใน HolyArrs ของคุณมาจากเซิร์ฟเวอร์ที่ผมดูแลและจ่ายเงินเอง เพื่อให้ใช้ฟรีได้สำหรับทุกคน ถ้า HolyArrs ทำให้คืนดูหนังของคุณดีขึ้นอีกนิด การเป็นผู้สนับสนุนช่วยให้ไฟยังติดอยู่สำหรับพวกเราทุกคน 💛
 >

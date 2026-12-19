@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Commanditaires"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4 : correctifs de sécurité, fais la mise à jour s'il te plaît.** La 1.4.3 a ajouté l'importation de l'historique Plex depuis Tautulli, un filtre par pays dans Explore et TorrentLeech intégré. [Voir les nouveautés](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: mode hors ligne.** Un seul réglage bloque tout appel aux serveurs de HolyArrs. [Voir les nouveautés](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note dans ton HolyArrs vient d'un serveur que je fais rouler et que je paie moi-même, pour que ça reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée cinéma un peu plus agréable, un commanditaire garde les lumières allumées pour nous tous 💛
 >

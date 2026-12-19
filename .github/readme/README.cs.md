@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: bezpečnostní opravy, aktualizuj prosím.** 1.4.3 přidala import historie Plexu z Tautulli, filtr podle země v Explore a vestavěný TorrentLeech. [Co je nového](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.6: offline režim.** Jedno nastavení zastaví každé volání na vlastní servery HolyArrs. [Co je nového](https://holyarrs.com/whats-new/)
 
 > Každý plakát, trailer i hodnocení ve tvém HolyArrs pochází ze serveru, který sám provozuji a platím, aby zůstal zdarma pro všechny. Pokud ti HolyArrs udělal filmový večer o něco lepší, sponzorství nám všem udrží světla zapnutá 💛
 >
