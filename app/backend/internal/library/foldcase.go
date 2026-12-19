@@ -12,7 +12,11 @@ import (
 // differ only in case as one name. It probes dir, or the nearest parent
 // whose name has a letter, by asking for that name with its case swapped;
 // with nothing to probe it goes by the platform (Windows and macOS fold).
+// A remote read through rclone is taken as case-sensitive.
 func FoldsCase(dir string) bool {
+	if isRclone(dir) {
+		return false
+	}
 	for p := filepath.Clean(dir); ; {
 		base := filepath.Base(p)
 		if swapped := swapCase(base); swapped != base {
