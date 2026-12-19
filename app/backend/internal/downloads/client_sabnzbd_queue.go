@@ -98,6 +98,7 @@ type sabQueueFull struct {
 			MBLeft     string `json:"mbleft"`
 			Percentage string `json:"percentage"`
 			Status     string `json:"status"`
+			Priority   string `json:"priority"`
 			TimeLeft   string `json:"timeleft"`
 			TimeAdded  int64  `json:"time_added"`
 			AvgAge     string `json:"avg_age"`
@@ -136,13 +137,13 @@ func (s *Sabnzbd) Queue(ctx context.Context) (QueuePage, error) {
 				pos = start + i + 1
 			}
 			raw = append(raw, Job{ID: x.ID, Name: x.Filename, Category: x.Cat, Size: int64(mb * 1024 * 1024), Progress: min(max(pr, 0), 1),
-				ETA: clock(x.TimeLeft), State: sabQueueState(x.Status), Detail: x.Status, AddedAt: x.TimeAdded, QueuePos: pos, PostedAt: sabPostedAt(x.AvgAge, time.Now())})
+				ETA: clock(x.TimeLeft), State: sabSlotState(x.Status, x.Priority, paused), Detail: x.Status, AddedAt: x.TimeAdded, QueuePos: pos, PostedAt: sabPostedAt(x.AvgAge, time.Now())})
 		}
 		if len(qu.Queue.Slots) < sabPage || start+len(qu.Queue.Slots) >= qu.Queue.Total {
 			break
 		}
 	}
-	sabFinalizeQueue(raw, &s.meter, s.clock(), speed, paused, true)
+	sabFinalizeQueue(raw, &s.meter, s.clock(), speed)
 	p.Jobs = raw
 	return p, nil
 }

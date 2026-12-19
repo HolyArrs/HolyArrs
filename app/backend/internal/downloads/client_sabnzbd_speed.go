@@ -115,28 +115,37 @@ func (s *Sabnzbd) clock() time.Time {
 	return time.Now()
 }
 
+// sabQueuePaused reports whether SABnzbd's whole queue is paused, by a
+// person, a timed pause, a full disk, a quota or "pause during processing".
 func sabQueuePaused(paused bool, status string) bool {
 	return paused || strings.EqualFold(status, "Paused")
 }
 
-// sabFinalizeQueue keeps the head Downloading slot active so a dead head job
-// still trips stall detection, while demoting zero-speed slots to StateQueued
-// after sabMeter and sabShare run so parallel pre-fetches still measure a rate.
-// When whole is false (filtered by category or nzo_ids) and totalSpeed > 0, a
-// measured zero-speed slot is waiting behind an active job in another slice.
-func sabFinalizeQueue(jobs []Job, meter *sabMeter, now time.Time, totalSpeed int64, paused, whole bool) {
-	if paused {
-		for i := range jobs {
-			if jobs[i].State == StateDownloading {
-				jobs[i].State = StatePaused
-			}
-		}
+// sabSlotState is the state of one queue slot. SABnzbd keeps calling a job
+// Downloading while the whole queue is paused; only a forced job really goes
+// on then, so every other one counts as paused and its clocks wait.
+func sabSlotState(status, priority string, queuePaused bool) string {
+	st := sabQueueState(status)
+	if queuePaused && st == StateDownloading && !sabForced(priority) {
+		return StatePaused
 	}
-	rates := meter.rates(jobs, now)
-	sabShare(jobs, rates, totalSpeed, whole)
-	if paused {
-		return
-	}
+	return st
+}
+
+// sabForced is true for SABnzbd's Force priority, sent as a word in the queue
+// and as the number 2 by older versions.
+func sabForced(priority string) bool {
+	p := strings.TrimSpace(priority)
+	return strings.EqualFold(p, "Force") || p == "2"
+}
+
+// sabFinalizeQueue shares SABnzbd's one speed among the Downloading jobs of
+// the whole queue and then marks the ones that only wait their turn as
+// queued. SABnzbd calls every unpaused job Downloading, also the ones behind
+// the active one, so a job with no measured speed counts as waiting, except
+// the first one: a dead job at the head still has to stall.
+func sabFinalizeQueue(jobs []Job, meter *sabMeter, now time.Time, totalSpeed int64) {
+	sabShare(jobs, meter.rates(jobs, now), totalSpeed, true)
 	seenHead := false
 	for i := range jobs {
 		if jobs[i].State != StateDownloading {
@@ -144,15 +153,45 @@ func sabFinalizeQueue(jobs []Job, meter *sabMeter, now time.Time, totalSpeed int
 		}
 		if !seenHead {
 			seenHead = true
-			if !whole && totalSpeed > 0 {
-				if _, measured := rates[jobs[i].ID]; measured && jobs[i].Speed == 0 {
-					jobs[i].State = StateQueued
-				}
-			}
 			continue
 		}
 		if jobs[i].Speed == 0 {
 			jobs[i].State = StateQueued
 		}
 	}
+}
+
+// sabKeep keeps the jobs that SABnzbd's own category and nzo_ids filters
+// would return: comma-separated lists, categories in any case, and Default
+// for jobs without a category.
+func sabKeep(jobs []Job, category, ids string) []Job {
+	if category == "" && ids == "" {
+		return jobs
+	}
+	in := func(list, v string, fold bool) bool {
+		if list == "" {
+			return true
+		}
+		for _, x := range strings.Split(list, ",") {
+			x = strings.TrimSpace(x)
+			if fold && strings.EqualFold(x, "Default") {
+				x = "*"
+			}
+			if x == v || fold && strings.EqualFold(x, v) {
+				return true
+			}
+		}
+		return false
+	}
+	out := jobs[:0:0]
+	for _, j := range jobs {
+		cat := j.Category
+		if cat == "" {
+			cat = "*"
+		}
+		if in(category, cat, true) && in(ids, j.ID, false) {
+			out = append(out, j)
+		}
+	}
+	return out
 }
