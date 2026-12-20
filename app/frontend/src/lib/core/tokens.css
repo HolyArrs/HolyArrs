@@ -502,7 +502,7 @@ html[data-motion='reduce'] :not(#hl, #hl *), html[data-motion='reduce'] :not(#hl
    shadows that press in, square switches, joined tabs, dotted focus and striped
    title bars. Edges are rings (box-shadow) or recoloured 1px borders, so no size moves. */
 :root[data-controls] { --r-sm: 0px; --r-btn: 0px; --r-pill: 0px; }
-:root[data-controls] :is(.ui-btn, .ui-btn.sm, .ui-ibtn, .ui-chip, .ui-chip .main, .ui-chip .rm, .ui-pill, .ui-badge, .ui-seg, .ui-seg button, .ui-seg .thumb, .ui-ibtn .count, .ui-pop .panel, .ui-pop .icon, .ui-pop .button, .ui-pop .row, .ui-menu .item, .input, .switch .sw) { border-radius: 0; }
+:root[data-controls] :is(.ui-btn, .ui-btn.sm, .ui-ibtn, .ui-chip, .ui-chip .main, .ui-chip .rm, .ui-pill, .ui-badge, .ui-seg, .ui-seg button, .ui-seg .thumb, .addon-seg, .addon-seg > button, .addon-seg .smore .trigger, .ui-ibtn .count, .ui-pop .panel, .ui-pop .icon, .ui-pop .button, .ui-pop .row, .ui-menu .item, .input, .switch .sw) { border-radius: 0; }
 :root[data-controls] .switch .sw.sw::after, :root[data-controls] .ui-ibtn[data-tip]::after { border-radius: 0; }
 :root[data-controls] .ui-avatar:not(.bare) { border-radius: calc(2px * var(--radius-scale, 1)); }
 :root[data-controls] .ui-pill i { border-radius: 0; }
