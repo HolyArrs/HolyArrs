@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: mode luring.** Satu pengaturan menghentikan setiap panggilan ke server milik HolyArrs. [Lihat yang baru](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: pustaka besar lebih cepat, halaman ponsel lebih baik.** Beranda, Film, Kalender, dan Jelajahi terbuka jauh lebih cepat di pustaka besar, dan beberapa tata letak ponsel sudah diperbaiki. [Lihat yang baru](https://holyarrs.com/whats-new/)
 
 > Setiap poster, trailer, dan skor di HolyArrs kamu berasal dari server yang saya jalankan dan bayar sendiri, supaya tetap gratis untuk semua orang. Kalau HolyArrs membuat malam nonton kamu sedikit lebih menyenangkan, sponsor membantu menjaga semuanya tetap menyala untuk kita semua 💛
 >

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: オフラインモード。** 1 つの設定で HolyArrs 自身のサーバーへの通信をすべて止めます。 [新機能を見る](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: 大きなライブラリが高速に、スマホ表示も改善。** 大きなライブラリでも、ホーム、映画、カレンダー、探索がずっと速く開き、スマホのレイアウトもいくつか修正されました。 [新機能を見る](https://holyarrs.com/whats-new/)
 
 > HolyArrs のポスター、予告編、スコアはすべて、私が自分で運営し費用を払っているサーバーから届いています。だから誰でも無料で使えます。HolyArrs で映画の夜が少しでも楽しくなったなら、スポンサーになってみんなの明かりを灯し続けてください 💛
 >

@@ -344,6 +344,8 @@ type StatusHandlers struct {
 	// was not understood (nil: not known).
 	MetadataMode func() (mode, bad string)
 	UpdateNewer  func(context.Context) bool
+	// StalledDownloaders is the Manager's answer, which knows live speeds (nil: the database alone).
+	StalledDownloaders func(context.Context, time.Time) (map[int64]time.Time, map[int64]string, error)
 	// SkipLocal and OutsideJoin are the sign-in settings (nil: no sign-in).
 	SkipLocal   func() bool
 	OutsideJoin func(context.Context) bool
@@ -434,8 +436,12 @@ func (a *StatusHandlers) statusInput(ctx context.Context, now time.Time) (Status
 		}
 	}
 	// A failed count says nothing rather than failing the whole status.
-	if _, text, err := sources.Stranded(ctx, a.Store); err == nil {
-		in.SourcesStranded = text
+	// With the Sources part off the answer is thrown away below, so the
+	// count (every active keep-up-to-date title) is not read at all.
+	if a.Engine.SourcesOn == nil || a.Engine.SourcesOn() {
+		if _, text, err := sources.Stranded(ctx, a.Store); err == nil {
+			in.SourcesStranded = text
+		}
 	}
 	if a.Engine.SourcesOn != nil && !a.Engine.SourcesOn() {
 		// The Sources part is off: no Source needs a fix, and none is missing.
@@ -453,7 +459,13 @@ func (a *StatusHandlers) statusInput(ctx context.Context, now time.Time) (Status
 	if err != nil {
 		return in, err
 	}
-	stalled, _, _ := downloads.StalledDownloaders(ctx, db, now) // no answer leaves the health as it is
+	stalledNow := a.StalledDownloaders
+	if stalledNow == nil {
+		stalledNow = func(ctx context.Context, now time.Time) (map[int64]time.Time, map[int64]string, error) {
+			return downloads.StalledDownloaders(ctx, db, now)
+		}
+	}
+	stalled, _, _ := stalledNow(ctx, now) // no answer leaves the health as it is
 	in.Downloaders = []NamedState{}
 	for _, d := range dls {
 		in.Downloaders = append(in.Downloaders, NamedState{d.Name, downloads.StalledHealth(downloads.HealthOf(d, now), stalled[d.ID]).State})

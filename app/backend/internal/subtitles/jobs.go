@@ -15,6 +15,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // Register adds the subtitle Job kinds to q and lets the Service use the
@@ -432,8 +433,19 @@ type MissingFilter struct {
 	TitleID  int64  // limits the list to one movie or show
 }
 
+const missingWhere = `s.place = 'wish' AND s.state IN ('wanted', 'none_good_enough') AND f.state = 'present' AND t.state != 'removed'`
+
 const missingFrom = ` FROM subtitles s JOIN files f ON f.id = s.file_id JOIN slots sl ON sl.id = json_extract(f.slot_ids, '$[0]')
-		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE s.place = 'wish' AND s.state IN ('wanted', 'none_good_enough') AND f.state = 'present' AND t.state != 'removed'`
+		JOIN items i ON i.id = sl.item_id JOIN titles t ON t.id = i.title_id WHERE ` + missingWhere
+
+func missingTitlesFrom(selection mediafiles.TitleSelection) string {
+	if selection.HasIDs() {
+		return ` FROM titles t NOT INDEXED CROSS JOIN items i ON i.title_id = t.id CROSS JOIN slots sl ON sl.item_id = i.id
+		CROSS JOIN files f ON f.version_id = sl.version_id AND sl.id = json_extract(f.slot_ids, '$[0]')
+		CROSS JOIN subtitles s ON s.file_id = f.id WHERE ` + missingWhere + selection.And("t.id")
+	}
+	return missingFrom + selection.And("t.id")
+}
 
 // MissingTitle is a movie or show missing at least one subtitle.
 type MissingTitle struct {
@@ -446,7 +458,11 @@ type MissingTitle struct {
 // MissingTitles lists by name the movies and shows missing a wanted subtitle,
 // with a count for each. It feeds the title filter of the missing list.
 func MissingTitles(ctx context.Context, db database.Lister) ([]MissingTitle, error) {
-	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*)"+missingFrom+" GROUP BY t.id ORDER BY t.sort_name, t.id")
+	return MissingTitlesFor(ctx, db, mediafiles.TitleSelection{})
+}
+
+func MissingTitlesFor(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) ([]MissingTitle, error) {
+	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*)"+missingTitlesFrom(selection)+" GROUP BY t.id ORDER BY t.sort_name, t.id", selection.Args()...)
 	if err != nil {
 		return nil, err
 	}

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: modo offline.** Uma definição para todas as chamadas aos servidores do próprio HolyArrs. [Veja as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: bibliotecas grandes mais rápidas, melhores páginas no telemóvel.** Início, Filmes, Calendário e Explorar abrem muito mais depressa em bibliotecas grandes, e vários esquemas do telemóvel foram corrigidos. [Veja as novidades](https://holyarrs.com/whats-new/)
 
 > Todos os posters, trailers e classificações no teu HolyArrs vêm de um servidor que eu próprio giro e pago, para que continue gratuito para toda a gente. Se o HolyArrs tornou a tua noite de cinema um pouco melhor, um patrocínio mantém as luzes acesas para todos nós 💛
 >

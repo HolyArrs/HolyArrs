@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorët"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: modaliteti jashtë linje.** Një cilësim ndalon çdo thirrje drejt serverëve të HolyArrs. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: bibliotekat e mëdha më shpejt, faqet e telefonit më mirë.** Kryefaqja, Filmat, Kalendari dhe Eksploro hapen shumë më shpejt te bibliotekat e mëdha, dhe disa faqosje të telefonit u rregulluan. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
 
 > Çdo poster, trailer dhe vlerësim në HolyArrs-in tënd vjen nga një server që e mbaj dhe e paguaj vetë, ndaj mbetet falas për të gjithë. Nëse HolyArrs ta bëri pak më të mirë mbrëmjen e filmit, një sponsor i mban dritat ndezur për të gjithë ne 💛
 >

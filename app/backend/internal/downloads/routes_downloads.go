@@ -60,6 +60,9 @@ type DownloadRow struct {
 	// is off, or it is listed read only): pause, queue and torrent controls are off,
 	// Mark failed and Remove (HolyArrs' own records) still work.
 	ClientLocked bool `json:"client_locked,omitempty"`
+	// HideOnly says Remove only takes this ended job off the Downloads
+	// screen: its Downloader is read-only and keeps it (#2547).
+	HideOnly bool `json:"hide_only,omitempty"`
 	// DownloaderGone says the row's Downloader was removed and no other one
 	// holds it: Remove clears HolyArrs' own record only.
 	DownloaderGone bool `json:"downloader_gone,omitempty"`
@@ -370,6 +373,14 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		}
 	}
 	held, _ := mediafiles.CleanupWaiting(ctx, db, holdIDs)
+	// Videos no episode fits keep their download and can be imported by hand (#2571).
+	doneDL := []int64{}
+	for _, d := range ds {
+		if d.State == "finished" || d.State == "seeding" {
+			doneDL = append(doneDL, d.ID)
+		}
+	}
+	unmatched, _ := mediafiles.UnmatchedWaiting(ctx, db, doneDL)
 	slots := slotInfos(ctx, db, slotIDs)
 	titleIDs := []int64{}
 	for _, si := range slots {
@@ -380,6 +391,12 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	local := mediafiles.LocalNames(r, a.Metadata, db, titleIDs)
 	a.localEpisodes(r, db, slots)
 	waits := ClearWaits(ctx, db)
+	latest := map[int64]int64{}
+	recordLatestSlots(latest, ds)
+	recordLatestSlots(latest, older)
+	if only > 0 {
+		newerTriesElsewhere(ctx, db, latest, only, ds, older)
+	}
 	rows := make([]DownloadRow, 0, len(ds))
 	shown := map[clientKey]bool{}
 	for _, d := range ds {
@@ -422,7 +439,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 				}
 			}
 		}
-		own := ownStateOf(d, slots, refused)
+		own := ownStateOf(d, slots, refused, latest)
 		row.Phase = own.phase
 		// The save folder on the host is for people who manage the Library.
 		if !manage {
@@ -448,6 +465,12 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 			}
 			row.CleanupWait = append(row.CleanupWait, label)
 		}
+		if left := unmatched[d.ID]; len(left) > 0 {
+			row.CleanupWait = append(row.CleanupWait, left...)
+			if manage && row.ImportFolder == "" {
+				row.ImportFolder = a.importer().ReviewFolder(ctx, d.ID)
+			}
+		}
 		if why, ok := refused[d.ID]; ok {
 			row.RefusedWhy = why
 			if manage {
@@ -468,12 +491,14 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 		// and no import is placing its files.
 		row.CanAct = (row.Active || ended && !ReadOnlyFor(n) && row.Phase != "importing" || d.State == "failed") && manage
 		row.ClientLocked = ReadOnlyFor(n)
+		row.HideOnly = manage && row.ClientLocked && (ended && row.Phase != "importing" || d.State == "failed")
 		if n.ID == 0 || n.Removed {
 			// Its Downloader was removed: only HolyArrs' own record can change,
 			// and a finished one can still be removed.
 			row.DownloaderGone = row.Active || ended || d.State == "failed"
 			row.CanAct = manage && row.DownloaderGone
 			row.ClientLocked = true
+			row.HideOnly = false
 		}
 		row.CanImport = manage && ended && row.Phase == "waiting_to_import" && !pendingFiles
 		row.Replaced = own.replaced
@@ -573,7 +598,7 @@ func (a *Web) DownloadsView(w http.ResponseWriter, r *http.Request) {
 	page, next := pageOutside(outside, cursor, outsideLimit(r))
 	rows = append(rows, page...)
 	out := map[string]any{"downloads": rows, "totals": total, "clients": health, "outside_total": len(outside), "next_cursor": next,
-		"outside_rest": outsideRest(outside, cursor, len(page)), "own_rest": ownRest(ctx, db, older, names, inClient)}
+		"outside_rest": outsideRest(outside, cursor, len(page)), "own_rest": ownRest(ctx, db, older, names, inClient, latest)}
 	if a.syncOn() {
 		// Someone is watching: the reader reads faster (no write, no call).
 		a.DLSync.Watched()

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: mod offline.** O singură setare oprește orice apel către serverele HolyArrs. [Vezi ce e nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: biblioteci mari mai rapide, pagini mai bune pe telefon.** Acasă, Filme, Calendar și Explorează se deschid mult mai repede pe biblioteci mari, iar mai multe aspecte pe telefon au fost reparate. [Vezi ce e nou](https://holyarrs.com/whats-new/)
 
 > Fiecare poster, trailer și scor din HolyArrs-ul tău vine de la un server pe care îl țin și îl plătesc eu, ca să rămână gratuit pentru toată lumea. Dacă HolyArrs ți-a făcut seara de film puțin mai frumoasă, un sponsor ține luminile aprinse pentru noi toți 💛
 >

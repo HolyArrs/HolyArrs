@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: chế độ ngoại tuyến.** Một cài đặt chặn mọi lệnh gọi tới máy chủ riêng của HolyArrs. [Xem có gì mới](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: thư viện lớn nhanh hơn, trang trên điện thoại tốt hơn.** Trang chủ, Phim, Lịch và Khám phá mở nhanh hơn nhiều trên thư viện lớn, và một số bố cục trên điện thoại đã được sửa. [Xem có gì mới](https://holyarrs.com/whats-new/)
 
 > Mọi poster, trailer và điểm đánh giá trong HolyArrs của bạn đều đến từ một máy chủ do chính tôi vận hành và trả tiền, để nó luôn miễn phí cho mọi người. Nếu HolyArrs làm buổi xem phim của bạn vui hơn một chút, một lượt tài trợ sẽ giúp giữ đèn sáng cho tất cả chúng ta 💛
 >

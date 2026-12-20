@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorlar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: oflayn rejim.** Bir ayar HolyArrs-ın öz serverlərinə edilən bütün sorğuları dayandırır. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: daha sürətli böyük kitabxanalar, daha yaxşı telefon səhifələri.** Ana səhifə, Filmlər, Təqvim və Kəşf böyük kitabxanalarda xeyli tez açılır, bir neçə telefon düzülüşü düzəldildi. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
 
 > HolyArrs-dakı hər poster, treyler və reytinq mənim özüm işlətdiyim və pulunu özüm ödədiyim serverdən gəlir, ona görə də hamı üçün pulsuz qalır. HolyArrs kino gecənizi bir az daha yaxşı etdisə, bir sponsor hamımız üçün işıqları yanılı saxlayır 💛
 >

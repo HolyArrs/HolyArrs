@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.6: offline mode.** One setting stops every call to HolyArrs's own servers. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: faster big libraries, better phone pages.** Home, Movies, Calendar and Explore open much quicker on big libraries, and several phone layouts are fixed. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >
