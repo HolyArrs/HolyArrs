@@ -34,14 +34,17 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		by = r.Job.AskedBy
 	}
 	id, err := m.Grab(ctx, r.Job.Subject.ID, int64(relID), by)
+	var wait *spaceNotice
+	if errors.As(err, &wait) {
+		r.SetResult(map[string]any{"space_wait": wait})
+		r.RunAgain(30 * time.Second)
+		return nil
+	}
 	var te *TagsError
-	if errors.As(err, &te) || errors.Is(err, ErrOutsideTorrent) {
-		// No Downloader takes the title's tags, or the torrent sits in the Downloader
-		// outside HolyArrs's category where HolyArrs may not take it. Trying again
-		// changes nothing until a person acts, so the Slot waits on a decision. A Slot
-		// that moved on meanwhile refuses the change; nothing is left to do then.
-		if mediafiles.MoveSlot(ctx, m.Store, r.Job.Subject.ID, mediafiles.SlotNeedsADecision, err.Error(), domain.Actor{Kind: "job", ID: r.Job.ID}) == nil {
-			m.publish("slot", map[string]any{"id": r.Job.Subject.ID, "state": mediafiles.SlotNeedsADecision, "reason": err.Error(), "not_sent": true})
+	if errors.As(err, &te) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
+		// Retry cannot fix a tag mismatch, an outside torrent or a paused retry.
+		if saveErr := m.grabDecision(ctx, r.Job.Subject.ID, int64(relID), err, domain.Actor{Kind: "job", ID: r.Job.ID}); saveErr != nil {
+			return saveErr
 		}
 		r.SetResult(map[string]any{"not_sent": err.Error()})
 		return nil
@@ -258,7 +261,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			cands = fit
 			dls, skipped = m.order(fit, now)
 			// A Downloader whose Download just stalled (a dead VPN) is tried last.
-			if stalled, _, err := m.stalledDownloaders(ctx, now); err == nil {
+			if stalled, _, err := m.StalledDownloaders(ctx, now); err == nil {
 				dls = stalledLast(dls, stalled)
 			}
 			// Each Downloader sends with its category for the title's kind, unless
@@ -292,10 +295,21 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				break
 			}
 			d = dls[i]
+			var release func()
+			if attempt == nil && spaceFeature() {
+				var wait *spaceNotice
+				release, wait = m.reserveSend(ctx, d, rel, slotID)
+				if wait != nil {
+					return 0, wait
+				}
+			}
 			m.sabVersionCategory(ctx, d)
 			ext, own, err := m.send(ctx, d, rel, slotID, hash, window > 0)
 			if err != nil {
-				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) {
+				if release != nil {
+					release()
+				}
+				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
 					return 0, err
 				}
 				fails = append(fails, err)
@@ -305,6 +319,9 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 					break // the next Downloader would read the same link and get the same answer
 				}
 				continue
+			}
+			if release != nil {
+				defer release()
 			}
 			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
 				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now}
@@ -322,10 +339,10 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			return 0, grabFailed(fails)
 		}
 	}
-	// The Download row and the Slot move are one write, so a kill cannot leave a
-	// Download with the Slot still chosen.
+	// Commit the Download and the Slot move together so a crash cannot leave the Slot chosen.
 	moved := []int64{slotID}
 	adopted := false
+	var current mediafiles.Slot
 	// The send's Log line is stamped before the row is written, so a state line the poller
 	// writes in between still falls inside this life (the Log starts at the latest send).
 	sentAt := time.Now().UTC()
@@ -378,7 +395,6 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				}
 			}
 		}
-		var current mediafiles.Slot
 		if err := database.Get(ctx, tx, "slots", slotID, &current); err != nil {
 			return err
 		}
@@ -457,6 +473,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	}
 	m.eventAt(ctx, dl, "download_sent", fmt.Sprintf("Sent %s to %s", rel.Name, d.Name), sentAt)
 	m.pushSeedGoal(ctx, d, *dl)
+	m.pauseSupersededTorrent(ctx, d, current.ActiveDownloadID, *dl)
 	for _, id := range moved {
 		m.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotDownloading})
 	}
@@ -766,35 +783,4 @@ func (m *Manager) settleLostChoices(ctx context.Context) {
 		log.Printf("downloads: warning: Release %d chosen for Slot %d was never sent to a Downloader; the Slot goes back to wanted", p[1], p[0])
 		m.giveUp(ctx, p[0], p[1], lostChoiceReason, false, domain.System)
 	}
-}
-
-// sourceDownloader is the one Downloader the Release's Source sends to, or nil
-// for any. A chosen Downloader that was removed, or is for the other protocol,
-// counts as any.
-func sourceDownloader(ctx context.Context, db database.Querier, rel domain.Release, all []domain.Downloader) *domain.Downloader {
-	var src domain.Source
-	if database.Get(ctx, db, "sources", rel.SourceID, &src) != nil || src.DownloaderID == nil {
-		return nil
-	}
-	for i := range all {
-		if all[i].ID == *src.DownloaderID {
-			return &all[i]
-		}
-	}
-	return nil
-}
-
-// versionDownloader returns a Version's chosen Downloader when it is among
-// all, the active Downloaders of this Release's protocol. One that was
-// removed or takes another protocol leaves the automatic selection in place.
-func versionDownloader(v mediafiles.Version, all []domain.Downloader) *domain.Downloader {
-	if v.DownloaderID == nil {
-		return nil
-	}
-	for i := range all {
-		if all[i].ID == *v.DownloaderID {
-			return &all[i]
-		}
-	}
-	return nil
 }

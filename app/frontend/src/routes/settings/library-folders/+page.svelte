@@ -1,6 +1,7 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { folderExample } from '#lib/setup/index.ts';
 	import { SkSettings } from '#lib/ui/sk/index.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import SettingsCard from '#lib/ui/SettingsCard.svelte';
@@ -20,8 +21,7 @@
 	import { api, ApiError } from '#lib/core/api.ts';
 	import { recheckSettingsStatus } from '#lib/alerts/index.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
-	import { FileCheck, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, freeParts, kindWord, sizeParts } from '#lib/mediafiles/index.ts';
-	import { folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
+	import { FileCheck, FolderProcess, LibraryFolderGroups, SavedTrailersCard, StorageGroups, freeParts, kindWord, sizeParts, folderMissing, qualityFor, qualityBody, qualityValue, qualityChoices, defaultChoice, savedDefaults } from '#lib/mediafiles/index.ts';
 	import type { TitleDefaults } from '#lib/mediafiles/index.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -471,7 +471,7 @@
 			</select>
 		</Field>
 		<Field id="lf-path" label={t('settings.libraryFolders.path')}>
-			<input id="lf-path" class="input mono" bind:value={path} placeholder={kind === 'show' ? '/shows' : kind === 'music' ? '/music' : '/movies'} autocomplete="off" spellcheck="false" />
+			<input id="lf-path" class="input mono" bind:value={path} placeholder={folderExample[kind]} autocomplete="off" spellcheck="false" />
 		</Field>
 		<div class="field">
 			<label for="lf-label">{t('settings.libraryFolders.name')} <span class="muted">{t('settings.libraryFolders.optional')}</span></label>
