@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: correccions per a Kodi, subtítols i noms de fitxer.** Les actualitzacions de la biblioteca de Kodi, els subtítols de subdl, Atmos als noms de fitxer i l'eliminació d'un títol ara funcionen com cal. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: correccions per a la cerca, els noms de llançaments i el Calendari.** Ara funcionen com cal la cerca de títols en francès, els llançaments alemanys de Newznab, els números d'episodi en ciríl·lic i un Calendari que amaga les parts desactivades. [Mira què hi ha de nou](https://holyarrs.com/whats-new/)
 
 > Cada pòster, tràiler i puntuació del teu HolyArrs ve d'un servidor que porto i pago jo mateix, perquè segueixi sent gratuït per a tothom. Si HolyArrs t'ha fet la nit de pel·lícula una mica millor, un patrocini ens manté els llums encesos a tots 💛
 >

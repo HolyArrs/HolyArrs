@@ -4,6 +4,22 @@ All notable changes to HolyArrs are listed here. The format follows [Keep a Chan
 
 ## [Unreleased]
 
+## [1.4.10] - 2026-12-19
+### Added
+- Admins can now see Currently Playing. Only the owner can change or clear it. ([#2471](https://github.com/HolyArrs/HolyArrs/issues/2471)) [@revog]
+- Remove on finished and failed jobs of a read-only downloader now hides them from Downloads. The downloader keeps them. ([#2547](https://github.com/HolyArrs/HolyArrs/issues/2547))
+### Fixed
+- French titles are found when you search by name. ([#2526](https://github.com/HolyArrs/HolyArrs/issues/2526)) [@alexbaril1410-stack] [@wlatic]
+- Saving a pick rule that matches by specs works again. ([#2350](https://github.com/HolyArrs/HolyArrs/issues/2350)) [@PipeSick]
+- German releases on Newznab indexers with language sections are found. ([#2483](https://github.com/HolyArrs/HolyArrs/issues/2483)) [@david-stefan-hermann]
+- Dolby Digital Plus, TrueHD, DTS and Atmos pick rules score releases whose indexer lists the audio. ([#2374](https://github.com/HolyArrs/HolyArrs/issues/2374)) [@lantura]
+- A batch with its episode range right after the title is read correctly. ([#2465](https://github.com/HolyArrs/HolyArrs/issues/2465)) [@wai-lau]
+- Season and episode numbers written with the Cyrillic letter х are read. ([#2362](https://github.com/HolyArrs/HolyArrs/issues/2362)) [@hateitwtf] [@wai-lau]
+- Plex watch history keeps reading past music entries. ([#2475](https://github.com/HolyArrs/HolyArrs/issues/2475)) [@igno2k]
+- Calendar hides albums, shows and movies of a part that is turned off. ([#2409](https://github.com/HolyArrs/HolyArrs/issues/2409)) [@kabatp]
+- Home says "No files in your Library yet" instead of a bare 0 B. ([#2499](https://github.com/HolyArrs/HolyArrs/issues/2499)) [@cjannarbor]
+- The account page no longer crashes in dev mode. ([#2554](https://github.com/HolyArrs/HolyArrs/issues/2554)) [@grtn91]
+
 ## [1.4.9] - 2026-12-19
 ### Added
 - Skip Releases that don't name the audio language is a new Search setting. Off by default, names that show the language still rank first. ([#2541](https://github.com/HolyArrs/HolyArrs/issues/2541)) [@buonhobo]

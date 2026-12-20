@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Noddwyr"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: atgyweiriadau ar gyfer Kodi, isdeitlau ac enwau ffeiliau.** Mae diweddariadau llyfrgell Kodi, isdeitlau subdl, Atmos mewn enwau ffeiliau a dileu teitl bellach yn gweithio fel y dylent. [Gweld beth sy'n newydd](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: atebion ar gyfer chwilio, enwau datganiadau a'r Calendr.** Mae chwilio teitlau Ffrangeg, datganiadau Newznab Almaeneg, rhifau penodau Cyrilig a Chalendr sy'n cuddio rhannau sydd wedi'u diffodd bellach yn gweithio fel y dylent. [Gweld beth sy'n newydd](https://holyarrs.com/whats-new/)
 
 > Daw pob poster, trelar a sgôr yn eich HolyArrs o weinydd rwy'n ei redeg ac yn talu amdano fy hun, felly mae'n aros yn rhad ac am ddim i bawb. Os gwnaeth HolyArrs noson ffilm ychydig yn well, mae nawdd yn cadw'r goleuadau ymlaen i ni i gyd 💛
 >

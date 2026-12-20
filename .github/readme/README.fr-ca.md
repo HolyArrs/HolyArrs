@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Commanditaires"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: correctifs pour Kodi, les sous-titres et les noms de fichiers.** Les mises à jour de la bibliothèque Kodi, les sous-titres subdl, Atmos dans les noms de fichiers et la suppression d'un titre fonctionnent maintenant comme il se doit. [Voir les nouveautés](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: correctifs pour la recherche, les noms de versions et le Calendrier.** La recherche de titres français, les versions allemandes de Newznab, les numéros d'épisode en cyrillique et un Calendrier qui masque les parties désactivées fonctionnent maintenant comme il se doit. [Voir les nouveautés](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note dans ton HolyArrs vient d'un serveur que je fais rouler et que je paie moi-même, pour que ça reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée cinéma un peu plus agréable, un commanditaire garde les lumières allumées pour nous tous 💛
 >
