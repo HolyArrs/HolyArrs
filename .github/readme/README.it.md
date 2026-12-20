@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: correzioni per Kodi, sottotitoli e nomi dei file.** Gli aggiornamenti della libreria Kodi, i sottotitoli subdl, Atmos nei nomi dei file e l'eliminazione di un titolo ora funzionano come devono. [Novità](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: correzioni per la ricerca, i nomi delle release e il Calendario.** La ricerca dei titoli francesi, le release tedesche di Newznab, i numeri di episodio in cirillico e un Calendario che nasconde le parti disattivate ora funzionano come dovrebbero. [Novità](https://holyarrs.com/whats-new/)
 
 > Ogni locandina, trailer e voto del tuo HolyArrs arriva da un server che gestisco e pago di tasca mia, così resta gratis per tutti. Se HolyArrs ha reso la tua serata film un po' più bella, una sponsorizzazione tiene le luci accese per tutti noi 💛
 >

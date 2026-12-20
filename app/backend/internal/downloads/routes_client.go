@@ -74,6 +74,7 @@ func clientRow(d domain.Downloader, j Job) DownloadRow {
 		LimitDown: j.LimitDown, LimitUp: j.LimitUp, LiveKey: LiveKey(d.ID, j.ID),
 	}
 	row.Seeding = st == "seeding"
+	row.HideOnly = hideOnly(row.ClientLocked, st)
 	row.Path = j.ContentPath
 	if row.Path == "" {
 		row.Path = j.SavePath

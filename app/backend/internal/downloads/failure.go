@@ -176,8 +176,18 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	if !removable(d.State) {
 		return "", ErrNotActive
 	}
-	if d.State == "failed" && readOnlyFor(dr) {
-		gone = true
+	// On a Downloader HolyArrs may only read, an ended job leaves only
+	// HolyArrs: its record ends and the job is hidden from Downloads, while
+	// the Downloader keeps it (#2547).
+	hide := false
+	if !gone && readOnlyFor(dr) && (d.State == "failed" || finishedState(d.State)) {
+		if finishedState(d.State) {
+			if err := m.doneSettled(ctx, d, &c); err != nil {
+				return "", err
+			}
+		}
+		gone, hide = true, d.ExternalID != ""
+		c.InClient, c.DeleteFiles = InClientLeave, false
 	}
 	// A running download on a Downloader HolyArrs may only read stays:
 	// removing it here would end HolyArrs' record while it goes on there.
@@ -238,6 +248,11 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 		}
 		if err := database.Update(tx, "downloads", &next, by); err != nil {
 			return err
+		}
+		if hide {
+			if err := hideItem(tx, d.DownloaderID, d.ExternalID, database.FormatTime(cleanNow)); err != nil {
+				return err
+			}
 		}
 		if !gone {
 			pending := 0
