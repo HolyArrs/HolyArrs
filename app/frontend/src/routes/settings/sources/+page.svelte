@@ -444,10 +444,10 @@
 				</div>
 				<div class="sr-only">{s.url}{#if s.format === 'rss' && s.api_key}?{s.api_key}{/if} · 
 							{t('settings.sources.priorityUses', { priority: s.priority, uses: uses(s) })}
-							{#if s.api_key && s.format !== 'rss'} · {t('settings.sources.keyIs', { key: s.api_key })}{/if}
-							{#if s.proxy} · {t('settings.sources.through', { proxy: s.proxy })}{/if}
-							{#if s.allow_local_network} · {t('settings.sources.mayReach')}{/if}
-							{#if s.tags?.length} · <span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
+							{#if s.api_key && s.format !== 'rss'}{' · '}{t('settings.sources.keyIs', { key: s.api_key })}{/if}
+							{#if s.proxy}{' · '}{t('settings.sources.through', { proxy: s.proxy })}{/if}
+							{#if s.allow_local_network}{' · '}{t('settings.sources.mayReach')}{/if}
+							{#if s.tags?.length}{' · '}<span data-testid="source-tags">{t('settings.sources.tagsList', { tags: s.tags.join(', ') })}</span>{/if}
 						</div>
 				<dl class="facts">
 					<div><dt>{t('settings.sources.colType')}</dt><dd>{s.format === 'rss' ? 'RSS' : s.format === 'site' ? (builtInSites.find((x) => x.id === s.site)?.name ?? t('settings.sources.site')) : words(s.format)} · {words(s.protocol)}</dd></div>

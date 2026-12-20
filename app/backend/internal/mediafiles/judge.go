@@ -84,6 +84,8 @@ type Current struct {
 	// Protocol is the protocol the file was downloaded on ("": not known,
 	// such as files from before it was stored or added by hand).
 	Protocol string
+	// Edition is the existing file's recorded edition ("": not known).
+	Edition string
 	// parse is the file's name as read, kept so Judge can score it again
 	// once it knows the title (its original language and year).
 	parse *releasename.Result
