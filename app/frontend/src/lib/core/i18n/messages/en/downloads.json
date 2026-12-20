@@ -1429,6 +1429,7 @@
 	"downloads.filePoints.stepBelow": "Quality is {have}; good enough starts at {need}",
 	"downloads.filePoints.pointsBelow": "{n} points short of good enough",
 	"downloads.filePoints.version": "Misses this version's edition or audio languages",
+	"downloads.filePoints.language": "Misses the Pick rules' wanted language",
 	"downloads.filePoints.noTraits": "No traits with points fit this file",
 	"downloads.filePoints.unknownStep": "not known",
 	"downloads.brought.hiddenKey": "{app} doesn't share this key. Paste it once: {where}.",

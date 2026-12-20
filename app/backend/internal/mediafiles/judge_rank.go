@@ -256,15 +256,19 @@ func ReachesGoodEnough(releaseName string, rules PickRulesBody) bool {
 // ReachesGoodEnoughFor is ReachesGoodEnough for a file of Title t: language
 // and year tests read t's original language and year (withTitle).
 func ReachesGoodEnoughFor(releaseName string, t Title, rules PickRulesBody) bool {
-	return reachesGoodEnough(releaseName, "", t, rules)
+	return reachesGoodEnough(releaseName, "", nil, t, rules)
 }
 
-// reachesGoodEnough is ReachesGoodEnoughFor with the group stored on the
-// File (withGroup).
-func reachesGoodEnough(releaseName, group string, t Title, rules PickRulesBody) bool {
+// reachesGoodEnough is ReachesGoodEnoughFor with the group and audio
+// languages stored on the File.
+func reachesGoodEnough(releaseName, group string, audio []string, t Title, rules PickRulesBody) bool {
 	p := releasename.Parse(releaseName, hintsFor(rules))
+	p.AudioLanguages = audio
 	withTitle(&p, t)
 	withGroup(&p, group)
+	if !meetsLanguage(p, rules) {
+		return false
+	}
 	idx := rankStep(rules, stepIndex(rules, StepFor(p)))
 	if idx < 0 || idx < stepIndex(rules, rules.GoodEnoughAt) {
 		return false
