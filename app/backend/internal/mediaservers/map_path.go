@@ -1,9 +1,15 @@
 package mediaservers
 
 import (
+	"errors"
 	"strings"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+)
+
+var (
+	ErrDuplicatePath = errors.New("use each HolyArrs path only once")
+	ErrFirstPath     = errors.New("keep the first path pair or clear the extra path mappings too")
 )
 
 func setPathMappings(m *domain.MediaServer, in Input) error {

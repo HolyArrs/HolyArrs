@@ -38,15 +38,13 @@ const (
 
 // Errors from checking a media server.
 var (
-	ErrName          = errors.New("a media server needs a name of at most 80 characters")
-	ErrNameUsed      = errors.New("another media server has that name")
-	ErrKind          = errors.New("kind must be plex, jellyfin, emby, subsonic, kodi, silo or plugin")
-	ErrURL           = errors.New("the address must be an http or https link with a host, like http://192.168.1.10:32400")
-	ErrNoKey         = errors.New("paste the server's token (Plex) or API key (Jellyfin, Emby, Silo)")
-	ErrDuplicatePath = errors.New("use each HolyArrs path only once")
-	ErrFirstPath     = errors.New("keep the first path pair or clear the extra path mappings too")
-	ErrPathMap       = errors.New("give both sides of the path map, or neither")
-	ErrWebURL        = errors.New("the browser address must be an http or https link with a host, like http://192.168.1.10:8096")
+	ErrName     = errors.New("a media server needs a name of at most 80 characters")
+	ErrNameUsed = errors.New("another media server has that name")
+	ErrKind     = errors.New("kind must be plex, jellyfin, emby, subsonic, kodi, silo or plugin")
+	ErrURL      = errors.New("the address must be an http or https link with a host, like http://192.168.1.10:32400")
+	ErrNoKey    = errors.New("paste the server's token (Plex) or API key (Jellyfin, Emby, Silo)")
+	ErrPathMap  = errors.New("give both sides of the path map, or neither")
+	ErrWebURL   = errors.New("the browser address must be an http or https link with a host, like http://192.168.1.10:8096")
 	// ErrKeyAgain keeps a stored token from going to another server.
 	ErrKeyAgain = errors.New("type the token again when the server address changes")
 )

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorlar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: Kodi, altyazılar və fayl adları üçün düzəlişlər.** Kodi kitabxanasının yenilənməsi, subdl altyazıları, fayl adlarında Atmos və başlığın silinməsi indi lazımi qaydada işləyir. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: axtarış, buraxılış adları və Təqvim üçün düzəlişlər.** Fransızca başlıq axtarışı, Almanca Newznab buraxılışları, kiril epizod nömrələri və söndürülmüş hissələri gizlədən Təqvim indi düzgün işləyir. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
 
 > HolyArrs-dakı hər poster, treyler və reytinq mənim özüm işlətdiyim və pulunu özüm ödədiyim serverdən gəlir, ona görə də hamı üçün pulsuz qalır. HolyArrs kino gecənizi bir az daha yaxşı etdisə, bir sponsor hamımız üçün işıqları yanılı saxlayır 💛
 >

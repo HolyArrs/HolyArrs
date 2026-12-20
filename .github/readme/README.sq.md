@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorët"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: rregullime për Kodi, titrat dhe emrat e skedarëve.** Përditësimet e bibliotekës së Kodi, titrat nga subdl, Atmos në emrat e skedarëve dhe fshirja e një titulli tani funksionojnë siç duhet. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: rregullime për kërkimin, emrat e botimeve dhe Kalendarin.** Kërkimi i titujve francezë, botimet gjermane të Newznab, numrat cirilikë të episodeve dhe një Kalendar që fsheh pjesët e çaktivizuara tani funksionojnë siç duhet. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
 
 > Çdo poster, trailer dhe vlerësim në HolyArrs-in tënd vjen nga një server që e mbaj dhe e paguaj vetë, ndaj mbetet falas për të gjithë. Nëse HolyArrs ta bëri pak më të mirë mbrëmjen e filmit, një sponsor i mban dritat ndezur për të gjithë ne 💛
 >

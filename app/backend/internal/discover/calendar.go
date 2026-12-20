@@ -10,6 +10,7 @@ import (
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediaservers"
@@ -98,6 +99,7 @@ func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles str
 	if err != nil {
 		return nil, 0, 0, err
 	}
+	es = h.calendarPartsOn(es)
 	if max := h.KidMax(r); max.Limited() {
 		ids := make([]int64, len(es))
 		for i, e := range es {
@@ -130,7 +132,9 @@ func (h *Handlers) calendarDates(r *http.Request, from, to time.Time, titles str
 		return nil, 0, 0, err
 	}
 	if titles == library.CalendarAll || titles == library.CalendarShows {
-		out = append(out, h.waitingEpisodes(r.Context(), from, to, h.KidMax(r))...)
+		if h.calendarKindOn("episode") {
+			out = append(out, h.waitingEpisodes(r.Context(), from, to, h.KidMax(r))...)
+		}
 	}
 	personal, watching, err := h.personalView(r)
 	if err != nil {
@@ -371,4 +375,29 @@ func (h *Handlers) calendarFollows(ctx context.Context, es []library.CalendarEnt
 		out[i] = calendarRow{CalendarEntry: e, Following: w.me, Followers: w.seen}
 	}
 	return out, mine, people, nil
+}
+
+// calendarKindOn says whether the part a Calendar entry kind belongs to is
+// on (or safe mode shows every part). Movie dates, episodes and albums
+// belong to Movies, Shows and Music.
+func (h *Handlers) calendarKindOn(kind string) bool {
+	title := "movie"
+	switch kind {
+	case "episode":
+		title = "show"
+	case "album":
+		title = "artist"
+	}
+	p, ok := parts.ForTitleKind(title)
+	if !ok || h.PartOn == nil || h.PartOn(p) {
+		return true
+	}
+	return h.Parts != nil && h.Parts.SafeMode
+}
+
+// calendarPartsOn drops the entries of a part that is turned off, so what
+// was kept after it was switched off does not show on the Calendar or in
+// its feed.
+func (h *Handlers) calendarPartsOn(es []library.CalendarEntry) []library.CalendarEntry {
+	return slices.DeleteFunc(es, func(e library.CalendarEntry) bool { return !h.calendarKindOn(e.Kind) })
 }

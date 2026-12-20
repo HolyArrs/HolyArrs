@@ -1000,6 +1000,7 @@ hero
 hh
 hi
 hi_suffix
+hide_only
 hidden
 hidden_for_you
 hidden_parts

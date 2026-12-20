@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: fixes for Kodi, subtitles and file names.** Kodi library updates, subdl subtitles, Atmos in file names and deleting a title now work as they should. [See what's new](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: fixes for search, release names and the Calendar.** French title search, German Newznab releases, Cyrillic episode numbers and a Calendar that hides turned-off parts now work as they should. [See what's new](https://holyarrs.com/whats-new/)
 
 > Every poster, trailer and score in your HolyArrs comes from a server I run and pay for myself, so it stays free for everyone. If HolyArrs made movie night a little better, a sponsor keeps the lights on for all of us 💛
 >

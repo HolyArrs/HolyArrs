@@ -8,7 +8,7 @@ import (
 
 func TestMediaServerPathMappingsMigration(t *testing.T) {
 	dir := t.TempDir()
-	old, err := Open(dir, Options{MainMigrations: upTo(t, 233)})
+	old, err := Open(dir, Options{MainMigrations: upTo(t, 235)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -24,7 +24,7 @@ func TestMediaServerPathMappingsMigration(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	s, err := Open(dir, Options{MainMigrations: upTo(t, 234)})
+	s, err := Open(dir, Options{MainMigrations: upTo(t, 236)})
 	if err != nil {
 		t.Fatal(err)
 	}
