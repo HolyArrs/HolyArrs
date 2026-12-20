@@ -642,6 +642,8 @@ export interface DownloadRow extends DownloadView {
 	clear_waiting?: { next_try: string; tries: number; reason?: string };
 	can_act: boolean;
 	client_locked?: boolean;
+	/** An ended job on a read-only Downloader: Remove only hides it here, and the Downloader keeps it. */
+	hide_only?: boolean;
 	/** Its Downloader was removed and no other one holds it: Remove clears HolyArrs' own record only. */
 	downloader_gone?: boolean;
 	/** Finished and still waiting for its import: Import again asks for it. */

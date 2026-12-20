@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: תיקונים ל-Kodi, לכתוביות ולשמות קבצים.** עדכוני ספריית Kodi, כתוביות subdl, Atmos בשמות קבצים ומחיקת כותר עובדים עכשיו כמו שצריך. [מה חדש](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: תיקונים לחיפוש, לשמות הגרסאות וליומן.** חיפוש כותרות בצרפתית, גרסאות Newznab בגרמנית, מספרי פרקים בקירילית ויומן שמסתיר חלקים כבויים פועלים עכשיו כמו שצריך. [מה חדש](https://holyarrs.com/whats-new/)
 
 > כל פוסטר, טריילר וציון ב-HolyArrs שלך מגיעים משרת שאני מפעיל ומשלם עליו בעצמי, כדי שישאר חינמי לכולם. אם HolyArrs שיפר קצת את ערב הסרט שלך, תמיכה כספית שומרת על האור דלוק בשבילנו כולנו 💛
 >

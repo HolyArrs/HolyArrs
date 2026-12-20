@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: Kodi、字幕、ファイル名の修正。** Kodi ライブラリの更新、subdl の字幕、ファイル名の Atmos、タイトルの削除が正しく動作するようになりました。 [新機能を見る](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: 検索、リリース名、カレンダーの修正です。** フランス語タイトルの検索、ドイツ語の Newznab リリース、キリル文字のエピソード番号、オフにした部分を隠すカレンダーが正しく動作するようになりました。 [新機能を見る](https://holyarrs.com/whats-new/)
 
 > HolyArrs のポスター、予告編、スコアはすべて、私が自分で運営し費用を払っているサーバーから届いています。だから誰でも無料で使えます。HolyArrs で映画の夜が少しでも楽しくなったなら、スポンサーになってみんなの明かりを灯し続けてください 💛
 >

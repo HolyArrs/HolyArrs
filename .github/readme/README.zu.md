@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Abaxhasi"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: ukulungiswa kwe-Kodi, ama-subtitle namagama amafayela.** Izibuyekezo zelabhulali ye-Kodi, ama-subtitle e-subdl, i-Atmos emagameni amafayela nokususa isihloko manje kusebenza ngendlela efanele. [Bona okusha](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: izilungiso zosesho, amagama ezinhlelo ezikhishiwe kanye neKhalenda.** Ukusesha izihloko zesiFulentshi, ukukhishwa kwe-Newznab yesiJalimane, izinombolo zezinhlobo zesiCyrillic kanye neKhalenda efihla izingxenye ezivaliwe manje kusebenza kahle. [Bona okusha](https://holyarrs.com/whats-new/)
 
 > Wonke ama-poster, ama-trailer nezikolo ku-HolyArrs yakho kuvela kuseva engiyiqhuba futhi ngiyikhokhele ngokwami, ngakho ihlala imahhala kuwo wonke umuntu. Uma i-HolyArrs yenze ubusuku bakho be-movie baba ngcono kancane, umxhasi ugcina izibani zikhanya kithi sonke 💛
 >
