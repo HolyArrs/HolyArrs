@@ -101,5 +101,17 @@
 	"settings.libraryFolders.trailersLanguageHint": "Used when a trailer has it. Most trailers have one language only.",
 	"settings.libraryFolders.trailersOriginal": "Original language",
 	"settings.libraryFolders.trailersSaved": "Trailer settings saved",
-	"settings.libraryFolders.trailersNotSaved": "Couldn't save the trailer settings"
+	"settings.libraryFolders.trailersNotSaved": "Couldn't save the trailer settings",
+	"settings.libraryFolders.themeSongs": "Theme songs",
+	"settings.libraryFolders.themeSongsDesc": "Download theme songs and save them as theme.mp3 in each title's own folder, so Plex, Jellyfin, Emby and Kodi can play them when you open the title.",
+	"settings.libraryFolders.themeSongsMovies": "Download theme songs for movies",
+	"settings.libraryFolders.themeSongsMoviesHint": "Looks for a movie's theme after its first import.",
+	"settings.libraryFolders.themeSongsShows": "Download theme songs for TV shows",
+	"settings.libraryFolders.themeSongsShowsHint": "Looks for a show's theme after its first import.",
+	"settings.libraryFolders.themeSongsKeep": "A theme.mp3 already in a folder is never replaced. Look-only folders and folders that hold more than one title are skipped. Turning this off deletes nothing.",
+	"settings.libraryFolders.themeSongsFill": "Fill missing themes",
+	"settings.libraryFolders.themeSongsFilling": "Looking for missing themes. This runs in the background.",
+	"settings.libraryFolders.themeSongsNotFilled": "Couldn't start looking for missing themes",
+	"settings.libraryFolders.themeSongsSaved": "Theme song settings saved",
+	"settings.libraryFolders.themeSongsNotSaved": "Couldn't save the theme song settings"
 }

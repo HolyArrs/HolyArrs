@@ -9,6 +9,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/backups"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/migrate"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 )
@@ -20,7 +21,7 @@ const maxBody = 1 << 20
 func limitBodies(h http.Handler) http.Handler {
 	// These handlers set their own, larger limits.
 	ownLimit := func(path string) bool {
-		return path == backups.RestorePath || path == accounts.AvatarUploadPath || path == migrate.ReadPath || path == plugins.ThemeImportPath
+		return path == backups.RestorePath || path == accounts.AvatarUploadPath || path == migrate.ReadPath || path == plugins.ThemeImportPath || library.IsThemeSongFilePath(path)
 	}
 	return webserver.LimitBodies(maxBody, ownLimit, h)
 }

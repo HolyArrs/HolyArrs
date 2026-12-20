@@ -117,6 +117,7 @@ var tableOwner = map[string]string{
 	// mediafiles
 	"titles":                  "mediafiles",
 	"saved_trailers":          "mediafiles",
+	"theme_songs":             "library",
 	"processed_files":         "mediafiles",
 	"items":                   "mediafiles",
 	"versions":                "mediafiles",
