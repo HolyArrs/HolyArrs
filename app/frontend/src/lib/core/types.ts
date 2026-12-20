@@ -76,6 +76,8 @@ export interface TitleView {
 	resolutions?: number[];
 	// Extra copies of the title found on disk (Library list only).
 	extra_copies?: number;
+	// How many of a show's versions have a present episode file (Library list only).
+	file_versions?: number;
 	asks?: Ask[];
 	show?: ShowInfo;
 	// The different qualities among a show's files (title page only).
