@@ -71,6 +71,7 @@ func (m *Manager) tidy(ctx context.Context) {
 	}
 	m.cleanSeeded(ctx)
 	m.deadRule(ctx)
+	m.fillUsenet(ctx)
 }
 
 // cleanSeeded removes every candidate whose seeding is done. Candidates are

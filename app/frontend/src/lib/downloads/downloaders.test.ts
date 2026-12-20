@@ -1,5 +1,5 @@
 import { decisionName, doneInLibrary, doneLine, groupDecisions, manyWords, phaseTone, removeBody, removeFilesWords, removeStart, releaseOf, withRelease, rowName, split, whyWords } from './downloaders.ts';
-import { completedOf, withCompleted, removeDeletesFiles, removeTitle, removeSent, samePathPair, seedingBody, seedingFields, deadRuleOn, handlingKinds, downloadTone, emptyForm, formBody, formFrom, healthLabel, healthTone, pendingAttempts, percent, timeLeft, type DownloaderAttempt, type DownloaderView } from './downloaders.ts';
+import { completedOf, withCompleted, removeDeletesFiles, removeTitle, removeSent, samePathPair, seedingBody, seedingFields, deadRuleOn, usenetFillOn, handlingKinds, downloadTone, emptyForm, formBody, formFrom, healthLabel, healthTone, pendingAttempts, percent, timeLeft, type DownloaderAttempt, type DownloaderView } from './downloaders.ts';
 import { describe, expect, it } from 'vitest';
 import { type Decision, type DownloadRow } from '../core/types.ts';
 
@@ -335,6 +335,14 @@ describe('dead torrent rule', () => {
 		expect(deadRuleOn({ crawl_kbps: 10 })).toBe(true);
 		expect(deadRuleOn({ dead_metadata_minutes: 0, crawl_kbps: 0 })).toBe(false);
 		expect(deadRuleOn({})).toBe(false);
+	});
+});
+
+describe('usenet queue fill', () => {
+	it('is on only with a queue size', () => {
+		expect(usenetFillOn({ usenet_fill_below: 5 })).toBe(true);
+		expect(usenetFillOn({ usenet_fill_below: 0 })).toBe(false);
+		expect(usenetFillOn({})).toBe(false);
 	});
 });
 

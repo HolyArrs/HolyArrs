@@ -121,6 +121,12 @@ export interface DownloaderSettings {
 	/** Crawl rule, 0 for off: slower than N KB/s for H hours. */
 	crawl_kbps?: number;
 	crawl_hours?: number;
+	/** Usenet queue fill, 0 for off: when the queue holds fewer than N items, slow torrents are searched again. */
+	usenet_fill_below?: number;
+	usenet_fill_kbps?: number;
+	usenet_fill_minutes?: number;
+	usenet_fill_max_percent?: number;
+	usenet_fill_per_hour?: number;
 }
 
 /** The public recovery record for one uncertain send. It has no Downloader address, request marker or error text on purpose. */
@@ -419,6 +425,25 @@ export function handlingKinds(list: DownloaderView[], preferKind?: DownloaderSet
 }
 
 /** The dead torrent rule counts as on while either check has a number. */
+export function usenetFillOn(s: Pick<DownloaderSettings, 'usenet_fill_below'>): boolean {
+	return !!Number(s.usenet_fill_below);
+}
+
+/** The dead, crawl and fill rule numbers as numbers, blanks as 0 (off). */
+export function usenetFillBody(s: DownloaderSettings) {
+	const n = (v: unknown) => Number(v) || 0;
+	return {
+		dead_metadata_minutes: n(s.dead_metadata_minutes),
+		crawl_kbps: n(s.crawl_kbps),
+		crawl_hours: n(s.crawl_hours),
+		usenet_fill_below: n(s.usenet_fill_below),
+		usenet_fill_kbps: n(s.usenet_fill_kbps),
+		usenet_fill_minutes: n(s.usenet_fill_minutes),
+		usenet_fill_max_percent: n(s.usenet_fill_max_percent),
+		usenet_fill_per_hour: n(s.usenet_fill_per_hour)
+	};
+}
+
 export function deadRuleOn(s: Pick<DownloaderSettings, 'dead_metadata_minutes' | 'crawl_kbps'>): boolean {
 	return !!Number(s.dead_metadata_minutes) || !!Number(s.crawl_kbps);
 }

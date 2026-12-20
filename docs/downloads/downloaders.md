@@ -167,6 +167,12 @@ This needs **HolyArrs can change this Downloader** and a Torznab Indexer or a pu
 
 A Torznab Indexer can pass along private torrents before qBittorrent knows they are private. To keep those magnets running, set a seeding goal on the Indexer or tag the torrent `holyarrs-keep` in qBittorrent.
 
+### Fill a short Usenet queue from slow torrents
+
+Same place, with both a torrent and a Usenet Downloader added. Off by default. When the Usenet queue holds fewer items than you set, a torrent that moved slower than the speed you set for the minutes you set fails, and HolyArrs searches its title again, so your Pick rules can choose a Usenet Release. A torrent past the percent you set is never moved. At most the number you set move each hour, and never more than the queue is short.
+
+HolyArrs does not pick Usenet for you. The search follows your Pick rules, so set a rule that prefers Usenet first. A Usenet Source can still stop picking at its own pick limit, and the search may then choose another torrent.
+
 Decypharr works as a qBittorrent or SABnzbd Downloader.
 
 ## Follow a download
