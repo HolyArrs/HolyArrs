@@ -506,7 +506,7 @@
 													{#if kind === 'all'}{kindLabel(t.kind)}{#if t.year} · {t.year}{/if}{#if sort.key === 'score' && !phone && scoreText(t)} · ★ {scoreText(t)}{/if}{/if}
 													{#if ls && (kind === 'all' || phone || (chosenCols.some((c) => c.id === 'status') && !shownCols.some((c) => c.id === 'status')))}<span class="ls {ls.tone}" class:half={ls.half} title={ls.detail ?? ls.label} data-testid="library-status" data-state={ls.key}><i class="dot" aria-hidden="true"></i>{ls.label}</span>{/if}
 												</span>
-												{#if phone}<span class="facts"><PersonText text={factCols.slice(0, 3).map((c) => (isProgressCol(c) ? `${p.have}/${p.all ?? p.total}` : cell(t, c, seriesOf(t)))).filter(Boolean).join(' · ')} /></span>{/if}
+												{#if phone}<span class="facts"><PersonText text={factCols.slice(0, 3).map((c) => (isProgressCol(c) ? ((p.all ?? p.total) ? `${p.have}/${p.all ?? p.total}` : '') : cell(t, c, seriesOf(t)))).filter(Boolean).join(' · ')} /></span>{/if}
 											</span>
 											{#if kind !== 'all'}
 												{#each shownCols as c (c.id)}
@@ -550,7 +550,7 @@
 												{#if t.kind !== 'movie'}
 													<span class="ov-prog">
 														<span class="meter {tone(t)}" aria-hidden="true"><i style="width: {p.total ? (p.have / p.total) * 100 : 0}%"></i></span>
-														{#if p.total}<span class="ov-count" aria-hidden="true">{p.have}/{p.total}</span>{/if}
+														{#if p.all ?? p.total}<span class="ov-count" aria-hidden="true">{p.have}/{p.all ?? p.total}</span>{/if}
 													</span>
 												{/if}
 												<span class="sr-only">{progressText(t)}</span>

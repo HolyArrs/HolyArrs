@@ -16931,7 +16931,7 @@
     },
     "/api/v1/downloads/matches": {
       "get": {
-        "description": "Torrents added outside HolyArrs that could not be matched to one title for sure, with their looked-up choices, and how many torrents are linked, unsure, not media or skipped.",
+        "description": "Torrents added outside HolyArrs that could not be matched to one title for sure, with their looked-up choices, and how many torrents are linked, unsure, not media or skipped. brief=1 sends only the counts.",
         "responses": {
           "200": {
             "description": "OK"

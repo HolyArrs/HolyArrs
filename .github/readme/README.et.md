@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: parandused otsingule, väljalaskenimedele ja Kalendrile.** Prantsuse pealkirjade otsing, saksa Newznabi väljalasked, kirillitsas episoodinumbrid ja Kalender, mis peidab väljalülitatud osad, töötavad nüüd nii, nagu peab. [Mis uut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: kiiremad suured kogud, paremad telefonilehed.** Avaleht, Filmid, Kalender ja Avasta avanevad suurtes kogudes palju kiiremini ning mitu telefoniküljendust on parandatud. [Mis uut](https://holyarrs.com/whats-new/)
 
 > Iga poster, treiler ja hinnang sinu HolyArrsis tuleb serverist, mida ma ise pean ja mille eest ise maksan, et see jääks kõigile tasuta. Kui HolyArrs tegi sinu filmiõhtu veidi paremaks, hoiab sponsor tuled meil kõigil põlemas 💛
 >

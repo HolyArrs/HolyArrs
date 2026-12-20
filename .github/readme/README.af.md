@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Borge"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: regstellings vir soek, vrystellingsname en die Kalender.** Franse titelsoektog, Duitse Newznab-vrystellings, Kiriliese episodenommers en 'n Kalender wat afgeskakelde dele versteek werk nou soos dit moet. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: vinniger groot biblioteke, beter foonbladsye.** Tuis, Flieks, Kalender en Verken maak baie vinniger oop op groot biblioteke, en verskeie foonuitlegte is reggemaak. [Kyk wat is nuut](https://holyarrs.com/whats-new/)
 
 > Elke plakkaat, voorskou en telling in jou HolyArrs kom van 'n bediener wat ek self bestuur en self voor betaal, sodat dit vir almal gratis bly. As HolyArrs fliekaand 'n bietjie beter gemaak het, hou 'n borg die ligte aan vir ons almal 💛
 >

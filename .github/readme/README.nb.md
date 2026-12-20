@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: rettelser for søk, utgivelsesnavn og Kalenderen.** Fransk tittelsøk, tyske Newznab-utgivelser, kyrilliske episodenumre og en Kalender som skjuler avslåtte deler fungerer nå som de skal. [Se hva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: raskere store biblioteker, bedre telefonsider.** Hjem, Filmer, Kalender og Utforsk åpner mye raskere på store biblioteker, og flere telefonoppsett er rettet. [Se hva som er nytt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og vurdering i HolyArrs kommer fra en server jeg drifter og betaler for selv, slik at det forblir gratis for alle. Hvis HolyArrs har gjort filmkvelden din litt bedre, holder en sponsor lyset på for oss alle 💛
 >

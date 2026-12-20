@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: javítások a kereséshez, a kiadásnevekhez és a Naptárhoz.** A francia címkeresés, a német Newznab-kiadások, a cirill epizódszámok és a kikapcsolt részeket elrejtő Naptár mostantól úgy működik, ahogy kell. [Újdonságok](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: gyorsabb nagy könyvtárak, jobb telefonos oldalak.** A Kezdőlap, a Filmek, a Naptár és a Felfedezés sokkal gyorsabban nyílik meg nagy könyvtáraknál, és több telefonos elrendezés javult. [Újdonságok](https://holyarrs.com/whats-new/)
 
 > A HolyArrsodban minden poszter, trailer és értékelés egy általam üzemeltetett és fizetett szerverről jön, hogy mindenkinek ingyenes maradhasson. Ha a HolyArrs egy kicsit jobbá tette a filmes estédet, egy szponzoráció mindannyiunk számára életben tartja a projektet 💛
 >
