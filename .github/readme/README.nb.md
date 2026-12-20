@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.4: sikkerhetsrettelser, oppdater.** 1.4.3 la til import av Plex-historikk fra Tautulli, et Explore-filter etter land og innebygd TorrentLeech. [Se hva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: ryddigere telefonsider, tryggere utpakking.** Plugin-knapper, sorteringsknapper, musikklisten og Utforsk-traileren passer bedre på telefoner, og nedlastinger venter på ledig plass før de pakkes ut. [Se hva som er nytt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og vurdering i HolyArrs kommer fra en server jeg drifter og betaler for selv, slik at det forblir gratis for alle. Hvis HolyArrs har gjort filmkvelden din litt bedre, holder en sponsor lyset på for oss alle 💛
 >

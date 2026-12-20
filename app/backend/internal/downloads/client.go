@@ -4,6 +4,8 @@ import (
 	"context"
 	"errors"
 	"time"
+
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // State values every engine maps its own states onto.
@@ -51,6 +53,11 @@ type AddRequest struct {
 	Skip map[string]bool
 	// Stopped adds the torrent without starting it, so its files can be chosen first (qBittorrent).
 	Stopped bool
+	// confirmed receives the job when qBittorrent finds it by lookup after an add.
+	// A successful new add leaves it empty, even when intentionally stopped.
+	confirmed *Job
+	// SeedGoal hands the Source's ratio or seeding-time goal to the client on add (qBittorrent, Deluge).
+	SeedGoal *domain.SeedGoal
 }
 
 // File is one file inside a download.
@@ -97,6 +104,8 @@ type Job struct {
 	Ratio   float64
 	// Limits are the torrent's own seeding rules, nil when the client does not report them.
 	Limits *ShareLimits
+	// qBittorrent can override the action or mode without changing a numeric limit.
+	customShareRule bool
 	// DoneAt is unix seconds when the torrent finished, 0 if not yet. QueuePos is its place in the client queue, 0 if not queued.
 	// Tracker is the host it works with now, empty if none.
 	DoneAt   int64
