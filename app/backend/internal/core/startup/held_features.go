@@ -12,13 +12,15 @@ const (
 	GoBack        = "go_back"         // Go back to the previous version steps
 	ProcessFiles  = "process_files"   // A plugin changes new files after import
 	PluginLists   = "plugin_lists"    // Outside lists read by a plugin
+	// LocalArtworkNFO saves artwork and full NFO files beside Library media.
+	LocalArtworkNFO = "local_artwork_nfo"
 )
 
 // Register adds the held-back feature names to the registry. The program
 // wiring calls it once; calling it again does nothing.
 func RegisterHeldFeatures() {
 	registerOnce.Do(func() {
-		for _, n := range []string{AIApps, RowTitleStats, GoBack, ProcessFiles, PluginLists, UnpackSpace} {
+		for _, n := range []string{AIApps, RowTitleStats, GoBack, ProcessFiles, PluginLists, UnpackSpace, LocalArtworkNFO} {
 			RegisterFeature(n)
 		}
 	})

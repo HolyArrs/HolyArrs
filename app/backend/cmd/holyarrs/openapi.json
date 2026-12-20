@@ -3166,6 +3166,80 @@
         },
         "type": "object"
       },
+      "LocalFiles": {
+        "properties": {
+          "artwork": {
+            "items": {
+              "enum": [
+                "poster",
+                "fanart",
+                "banner",
+                "clearlogo",
+                "season_poster",
+                "episode_thumb"
+              ],
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "artwork_kinds": {
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "enabled": {
+            "description": "Saving is on. Off by default.",
+            "type": "boolean"
+          },
+          "fallback_language": {
+            "description": "Used per field when language has none; \"\" for none.",
+            "type": "string"
+          },
+          "folders": {
+            "additionalProperties": {
+              "properties": {
+                "artwork": {
+                  "items": {
+                    "enum": [
+                      "poster",
+                      "fanart",
+                      "banner",
+                      "clearlogo",
+                      "season_poster",
+                      "episode_thumb"
+                    ],
+                    "type": "string"
+                  },
+                  "type": "array"
+                },
+                "nfo": {
+                  "type": "boolean"
+                }
+              },
+              "type": "object"
+            },
+            "type": "object"
+          },
+          "language": {
+            "description": "Language of titles, plots, taglines, genres and artwork with lettering.",
+            "type": "string"
+          },
+          "languages": {
+            "items": {
+              "type": "string"
+            },
+            "readOnly": true,
+            "type": "array"
+          },
+          "nfo": {
+            "description": "Save full Kodi NFO files for movies, shows and episodes.",
+            "type": "boolean"
+          }
+        },
+        "type": "object"
+      },
       "MaskedKey": {
         "properties": {
           "key": {
@@ -21908,6 +21982,202 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/local-files/fill": {
+      "post": {
+        "description": "Queues a Job that saves only the files that are missing, for one title or the whole Library. Files already there, HolyArrs' own or anyone else's, are left alone; files skipped before are tried again.",
+        "operationId": "fillLocalFiles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "title_id": {
+                    "description": "One movie or show; leave out for the whole Library.",
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "job_id": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Queued."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such movie or show."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Saving is turned off."
+          }
+        },
+        "summary": "Fill missing artwork and NFO files",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/local-files/refresh": {
+      "post": {
+        "description": "Queues a Job that writes again only files HolyArrs saved and nobody changed since (checked by fingerprint). Missing files are not added.",
+        "operationId": "refreshLocalFiles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "title_id": {
+                    "description": "One movie or show; leave out for the whole Library.",
+                    "type": "integer"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
+        "responses": {
+          "202": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "job_id": {
+                      "type": "integer"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Queued."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such movie or show."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Saving is turned off."
+          }
+        },
+        "summary": "Refresh saved artwork and NFO files",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/local-files/skipped": {
+      "get": {
+        "description": "Files that could not be saved, and saved files whose last refresh failed (refresh true: Refresh tries them again; the saved file stays as it is), newest first, with a reason code (no_tmdb_id, details_unavailable, no_picture, picture_failed, no_banner_source, write_failed, episode_unknown). title_id narrows it to one title.",
+        "operationId": "listSkippedLocalFiles",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "title_id",
+            "required": false,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "properties": {
+                      "kind": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "reason": {
+                        "type": "string"
+                      },
+                      "refresh": {
+                        "type": "boolean"
+                      },
+                      "title_id": {
+                        "type": "integer"
+                      },
+                      "title_name": {
+                        "type": "string"
+                      },
+                      "tries": {
+                        "type": "integer"
+                      },
+                      "updated_at": {
+                        "type": "string"
+                      }
+                    },
+                    "type": "object"
+                  },
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Skipped files."
+          }
+        },
+        "summary": "Skipped artwork and NFO files",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      }
+    },
     "/api/v1/logs": {
       "get": {
         "description": "Log lines, newest first, from the capped log file in the config folder. Filters: level (info, warning or error: the least serious level shown), q (text, any case, up to 200 characters), from and to (a day or an RFC 3339 time; a day in to is included), offset and limit (up to 500). Secrets are masked when a line is written and again when it is read: every vault value, credentials in links, secret query parameters, key=value pairs with a secret name, bearer tokens, API keys and long token-like runs. Owner and admins only.",
@@ -33188,6 +33458,74 @@
         },
         "summary": "Set the public address check",
         "x-holyarrs-part": "core",
+        "x-holyarrs-permission": "settings",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/settings/local-files": {
+      "get": {
+        "description": "Whether artwork and full NFO files are saved beside Library media, which ones, in which languages, and each Library folder's own choice. Held back: the route exists only with local_artwork_nfo in HOLYARRS_FLAGS.",
+        "operationId": "getLocalFiles",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalFiles"
+                }
+              }
+            },
+            "description": "Choices."
+          }
+        },
+        "summary": "Saved artwork and NFO files",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "read"
+      },
+      "put": {
+        "description": "Saves only the fields sent; every other choice keeps its saved value. folders maps a Library folder id to the fields of its own choice to change (nfo, artwork; a folder without one starts from the general choice, {} starts it unchanged), or null to follow the general one again. null for any other value, unknown fields and trailing JSON are refused. language and fallback_language are app text languages; fallback_language \"\" uses none. Off by default on new installs and updates.",
+        "operationId": "putLocalFiles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LocalFiles"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LocalFiles"
+                }
+              }
+            },
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad value; nothing was saved."
+          }
+        },
+        "summary": "Change saved artwork and NFO files",
+        "tags": [
+          "Settings"
+        ],
+        "x-holyarrs-part": "media",
         "x-holyarrs-permission": "settings",
         "x-holyarrs-scope": "write"
       }

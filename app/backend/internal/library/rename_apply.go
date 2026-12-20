@@ -195,6 +195,7 @@ func (s *Service) applyRenameLocked(ctx context.Context, plan []RenameStep, jobI
 		}
 		plan[idx[r.st.FileID]].Result = "renamed"
 		done++
+		s.followLocalFiles(ctx, r.st.FileID, filepath.Join(r.st.root, filepath.FromSlash(r.st.From)), filepath.Join(r.st.root, filepath.FromSlash(r.st.To)))
 		emptied[[2]string{r.st.root, r.st.From}] = r.st.To
 		step := &plan[idx[r.st.FileID]]
 		k := 0
