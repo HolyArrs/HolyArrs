@@ -23,6 +23,8 @@ func (h *handler) configRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /config/mediamanagement/{id}", h.getMedia)
 	mux.HandleFunc("PUT /config/mediamanagement", h.putMedia)
 	mux.HandleFunc("PUT /config/mediamanagement/{id}", h.putMedia)
+	mux.HandleFunc("GET /config/downloadclient", h.getDownloadConfig)
+	mux.HandleFunc("GET /config/downloadclient/{id}", h.getDownloadConfig)
 	mux.HandleFunc("GET /config/naming", h.getNaming)
 	mux.HandleFunc("GET /config/naming/{id}", h.getNaming)
 	mux.HandleFunc("PUT /config/naming", h.putNaming)
@@ -249,6 +251,19 @@ func (h *handler) getMedia(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	writeJSON(w, http.StatusOK, m)
+}
+
+// getDownloadConfig answers the download handling settings. HolyArrs always
+// imports a finished download, and always turns a failed release down and
+// searches again, so both switches read as on and there is nothing to
+// store. The old apps keep these settings under id 1.
+func (h *handler) getDownloadConfig(w http.ResponseWriter, r *http.Request) {
+	if v := r.PathValue("id"); v != "" && v != "1" {
+		notFound(w)
+		return
+	}
+	writeJSON(w, http.StatusOK, obj{"id": 1, "downloadClientWorkingFolders": "_UNPACK_|_FAILED_", "enableCompletedDownloadHandling": true,
+		"autoRedownloadFailed": true, "autoRedownloadFailedFromInteractiveSearch": true})
 }
 
 func (h *handler) putMedia(w http.ResponseWriter, r *http.Request) {
