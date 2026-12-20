@@ -1387,7 +1387,6 @@
 	"server.plugins.plugins-are-not-set-up-in": "plugins are not set up in this build",
 	"server.accounts.finish-setup-on-the-home-network": "Finish setup on the home network first.",
 	"server.accounts.api-key-changed": "API key {label} changed",
-	"server.accounts.only-the-owner-and-admins-may-2": "only the owner and admins may change a key, signed in",
 	"server.metadata.your-router-or-vpn-is-sending": "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list.",
 	"server.metadata.your-router-or-vpn-is-sending-2": "Your router or VPN is sending HolyArrs to a fake address (198.18.x.x). This usually comes from Clash or Surge. Add {host} to its direct list. If that doesn't help, set HOLYARRS_ALLOW_FAKEIP=1 and restart HolyArrs.",
 	"server.mediaservers.send-enabled-true-label-holyarrs-askers": "send {\"enabled\": true, \"label\": \"holyarrs\", \"askers\": false}",
@@ -2941,5 +2940,12 @@
 	"server.downloads.could-not-pause-the-old-torrent": "Could not pause the old torrent in {name}: {error}",
 	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
-	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed"
+	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
+	"server.accounts.sign-in-to-change-a-key-line": "sign in to change a key; a key cannot change one",
+	"server.accounts.sign-in-to-make-an-api": "sign in to make an API key; a key cannot make one",
+	"server.accounts.an-ai-key-needs-the-settings": "an AI key needs the settings permission, as connecting an AI app does",
+	"server.accounts.you-hold-as-many-api-keys": "you hold as many API keys as a person may; revoke one first",
+	"server.accounts.sign-in-to-revoke-an-api": "sign in to revoke an API key; a key cannot revoke one",
+	"server.accounts.that-label-is-kept-for-the": "that label is kept for the calendar link",
+	"server.accounts.sign-in-to-remove-an-app": "sign in to remove an app sign-in; a key cannot remove one"
 }
