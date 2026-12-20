@@ -448,7 +448,7 @@
 		if (!canManage || kind !== 'show' || !!partOff('subtitles')) return;
 		if (Date.now() - subsAt < 60_000) return;
 		subsAt = Date.now();
-		void reading(waiting, 'subs', api.get<{ titles: { id: number }[] }>('/subtitles/missing?limit=1')).then((r) => (subsTitles = new Set((r.titles ?? []).map((x) => x.id))), () => {});
+		void reading(waiting, 'subs', api.get<{ title_ids: number[] }>('/subtitles/missing?kind=episode&ids_only=1')).then((r) => (subsTitles = new Set(r.title_ids ?? [])), () => {});
 	});
 	async function searchMissingSubs() {
 		subsSearching = true;

@@ -37855,7 +37855,7 @@
     },
     "/api/v1/subtitles/missing": {
       "get": {
-        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter).",
+        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter). With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
         "operationId": "missingSubtitles",
         "parameters": [
           {
@@ -37897,6 +37897,17 @@
             "schema": {
               "type": "integer"
             }
+          },
+          {
+            "description": "1 answers only title_ids (no rows, total or titles); limit and offset are ignored.",
+            "in": "query",
+            "name": "ids_only",
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -37904,48 +37915,67 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "properties": {
-                    "missing": {
-                      "items": {
-                        "$ref": "#/components/schemas/MissingSubtitle"
-                      },
-                      "type": "array"
-                    },
-                    "titles": {
-                      "items": {
-                        "properties": {
-                          "count": {
-                            "type": "integer"
+                  "oneOf": [
+                    {
+                      "properties": {
+                        "missing": {
+                          "items": {
+                            "$ref": "#/components/schemas/MissingSubtitle"
                           },
-                          "id": {
+                          "type": "array"
+                        },
+                        "titles": {
+                          "items": {
+                            "properties": {
+                              "count": {
+                                "type": "integer"
+                              },
+                              "id": {
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        },
+                        "total": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "missing",
+                        "total",
+                        "titles"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "title_ids": {
+                          "items": {
                             "format": "int64",
                             "type": "integer"
                           },
-                          "kind": {
-                            "type": "string"
-                          },
-                          "name": {
-                            "type": "string"
-                          }
-                        },
-                        "type": "object"
+                          "type": "array"
+                        }
                       },
-                      "type": "array"
-                    },
-                    "total": {
-                      "type": "integer"
+                      "required": [
+                        "title_ids"
+                      ],
+                      "type": "object"
                     }
-                  },
-                  "required": [
-                    "missing",
-                    "total",
-                    "titles"
-                  ],
-                  "type": "object"
+                  ]
                 }
               }
             },
-            "description": "The list and its total."
+            "description": "The list and its total, or only title_ids with ids_only=1."
           },
           "400": {
             "content": {

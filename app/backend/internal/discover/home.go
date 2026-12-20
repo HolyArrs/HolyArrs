@@ -130,7 +130,10 @@ func (h *Handlers) homeAt(w http.ResponseWriter, r *http.Request, now time.Time)
 			})
 		}
 	}
-	run(func() (err error) { library, err = homeLibraryCounts(ctx, db, where, args, now, kinds); return })
+	run(func() (err error) {
+		library, err = h.cachedHomeLibraryCounts(ctx, where, args, now, kinds, max)
+		return
+	})
 	wg.Wait()
 	if firstErr != nil {
 		webserver.Internal(w, "discover", firstErr)
@@ -221,6 +224,13 @@ type homeLibraryKind struct {
 // that are on (a kind that is on but empty is all zeros). Dropped seasons,
 // albums and episodes, and albums left out of an artist, are not counted.
 func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any, now time.Time, kinds []string) (map[string]homeLibraryKind, error) {
+	out, _, err := homeLibraryCountsWithNextAir(ctx, db, where, args, database.FormatTime(now), kinds)
+	return out, err
+}
+
+// homeLibraryCountsWithNextAir runs the Library count query at nowStr and also
+// returns the earliest future episode air_date that can change Missing counts.
+func homeLibraryCountsWithNextAir(ctx context.Context, db *sql.DB, where string, args []any, nowStr string, kinds []string) (map[string]homeLibraryKind, string, error) {
 	out := map[string]homeLibraryKind{}
 	for _, k := range kinds {
 		out[k] = homeLibraryKind{}
@@ -243,7 +253,8 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 			COALESCE(sum(s.state IN ('downloading', 'stalled', 'importing')), 0),
 			-- A file that covers several episodes is one file: its size is added once, on its first slot.
 			COALESCE(sum(CASE WHEN f.state = 'present' AND s.state IN ('in_library', 'better_wanted') AND NOT EXISTS (SELECT 1 FROM slots s2 JOIN gi i2 ON i2.id = s2.item_id WHERE s2.file_id = f.id AND s2.id < s.id AND s2.state IN ('in_library', 'better_wanted')) THEN f.size END), 0),
-			COALESCE(sum(s.state = 'better_wanted'), 0)
+			COALESCE(sum(s.state = 'better_wanted'), 0),
+			COALESCE(min(CASE WHEN s.state IN ('wanted', 'chosen') AND i.keep_up_to_date = 1 AND i.kind = 'episode' AND i.air_date > ? THEN i.air_date END), '')
 		FROM titles t
 		LEFT JOIN gi i ON i.title_id = t.id
 		LEFT JOIN parts p ON p.id = i.part_id
@@ -251,20 +262,24 @@ func homeLibraryCounts(ctx context.Context, db *sql.DB, where string, args []any
 		LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = mv.id
 		LEFT JOIN files f ON f.id = s.file_id
 		WHERE `+where+`
-		GROUP BY t.kind`, append([]any{database.FormatTime(now)}, args...)...)
+		GROUP BY t.kind`, append([]any{nowStr, nowStr}, args...)...)
 	if err != nil {
-		return nil, err
+		return nil, "", err
 	}
 	defer rows.Close()
+	nextAir := ""
 	for rows.Next() {
-		var kind string
+		var kind, rowNext string
 		var c homeLibraryKind
-		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size, &c.Better); err != nil {
-			return nil, err
+		if err := rows.Scan(&kind, &c.Titles, &c.Parts, &c.Items, &c.OnDisk, &c.Missing, &c.Downloading, &c.Size, &c.Better, &rowNext); err != nil {
+			return nil, "", err
 		}
 		out[kind] = c
+		if rowNext != "" && (nextAir == "" || rowNext < nextAir) {
+			nextAir = rowNext
+		}
 	}
-	return out, rows.Err()
+	return out, nextAir, rows.Err()
 }
 
 // homeArrivals is Just arrived: the latest additions, newest first, never

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.11: rýchlejšie veľké knižnice, lepšie stránky v telefóne.** Domov, Filmy, Kalendár a Preskúmať sa vo veľkých knižniciach otvárajú oveľa rýchlejšie a niekoľko rozložení v telefóne je opravených. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: upratanejšie stránky v telefóne, bezpečnejšie rozbaľovanie.** Tlačidlá pluginov, tlačidlá triedenia, hudobný zoznam a ukážka v Preskúmať sa v telefóne lepšie zmestia a sťahovania pred rozbalením počkajú na voľné miesto. [Pozri, čo je nové](https://holyarrs.com/whats-new/)
 
 > Každý plagát, trailer a hodnotenie v tvojom HolyArrs pochádza zo servera, ktorý prevádzkujem a platím sám, aby zostal zadarmo pre všetkých. Ak HolyArrs spravil tvoj filmový večer o trochu lepším, sponzorstvo nám všetkým udrží svetlá zapnuté 💛
 >
