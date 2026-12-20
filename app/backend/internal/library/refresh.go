@@ -98,12 +98,18 @@ func (s *Service) RefreshTitle(ctx context.Context, titleID int64, by domain.Act
 		if err := syncMovieCollection(ctx, tx, t.ID, m); err != nil {
 			return err
 		}
+		original := t.Original()
 		applyMovie(&t, m, now)
 		t.DroppedAt = nil
 		t.RefreshedAt = &now
 		t.GateDriver, t.GateOpensAt = Gate(t.ReleaseGate, t.GateDelayDays, DatesOf(t))
 		if err := database.Update(tx, "titles", &t, by); err != nil {
 			return err
+		}
+		if t.Original() != original {
+			if err := mediafiles.RepickMainAudioTx(ctx, tx, t, now, by); err != nil {
+				return err
+			}
 		}
 		if m.Runtime > 0 {
 			if _, err := tx.Exec("UPDATE items SET runtime = ? WHERE title_id = ? AND kind = 'movie'", m.Runtime, titleID); err != nil {

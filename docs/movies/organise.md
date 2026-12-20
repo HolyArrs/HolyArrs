@@ -146,7 +146,7 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 | `{title}`, `{sort_title}`, `{year}` | The title, the title with "The" moved to the end, the year | `Heat`, `Matrix, The`, `1995` |
 | `{title_first}` | The first letter of the sorted title. `0-9` for a digit, `#` for anything else. Use it for A to Z folders, like `{title_first}/{title} ({year})` | `M` for The Matrix |
 | `{quality}`, `{resolution}`, `{source}` | Resolution and source, or one of them | `2160p WEB`, `2160p`, `WEB` |
-| `{audio}` | The audio codec. Read from the file when the release name has none or names a different codec. An Atmos or DDPA release label adds Atmos when it agrees with the audio codec. | `EAC3 Atmos`, `DTS-HD`, `TrueHD` |
+| `{audio}` | The audio codec. Read from the file when the release name has none or names a different codec. The file's main audio track counts, not always the first: commentaries and audio descriptions are left out, a track in the title's original language comes first, then the best codec and the most channels. An Atmos or DDPA release label adds Atmos when it agrees with the audio codec. | `EAC3 Atmos`, `DTS-HD`, `TrueHD` |
 | `{hdr}` | The HDR kind. Empty for SDR. | `DolbyVision`, `HDR10+`, `DolbyVisionHDR10` |
 | `{edition}`, `{group}` | The edition, the release group | `Director's Cut`, `GRP` |
 | `{release}`, `{release_torrent}` | The whole release name, or the name of the download. See below. | `Heat.1995.1080p.BluRay.x264-GRP` |
@@ -180,7 +180,7 @@ When HolyArrs did not download the file, so there is no download name, both give
 A group tag such as `[SubsPlease]` is not a site, so it stays. New in 1.4.0: files named before keep their name until you run **Rename files**.
 
 A bracket whose words are all empty drops out: `[imdbid-{imdb}]` without an IMDb id leaves nothing.
-A bracket shared by two words, as in Radarr's `{[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}`, stays closed when one is empty: `[FLAC]`. When the release name has no audio codec, channels or HDR kind, the import and **Rename files** read them from the file, so a mono file is named `[FLAC 1.0]`.
+A bracket shared by two words, as in Radarr's `{[Mediainfo AudioCodec}{ Mediainfo AudioChannels]}`, stays closed when one is empty: `[FLAC]`. When the release name has no audio codec, channels or HDR kind, the import and **Rename files** read them from the file, so a mono file is named `[FLAC 1.0]`. The channels are read from the same audio track as `{audio}`, also when the release name gives others. The library stats and the quality check use that track too.
 With `{title} ({year}) - [{audio}.{resolution}.{hdr}.{source}-{group}]`:
 
 - `Dune - Part Two (2024) - [EAC3.2160p.DolbyVision.WEB-GRP].mkv`

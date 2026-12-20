@@ -481,14 +481,14 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	case "movie":
 		folder = movieFolder(ns, ver, lf, ti.Name, year)
-		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, oneVideo: oneVideo}
+		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, OriginalLanguage: ti.Original(), oneVideo: oneVideo}
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
 		release, p = t.movieName(src, p)
 	default:
 		folder = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
 		showNaming := ns.ForShow(ti)
 		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &showNaming,
-			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, oneVideo: oneVideo}
+			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, OriginalLanguage: ti.Original(), oneVideo: oneVideo}
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder
 		}
@@ -605,7 +605,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	if fi, err := os.Stat(target); err == nil {
 		size = fi.Size()
 	}
-	facts := InspectFacts(target)
+	facts := InspectFacts(target, ti.Original())
 	info := byHandInfo(ctx, im.Store.Read(), p, rec.download)
 	for k, v := range facts {
 		info[k] = v
