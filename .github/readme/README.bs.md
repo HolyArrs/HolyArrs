@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzori"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: popravke za Kodi, titlove i nazive datoteka.** Ažuriranja Kodi biblioteke, subdl titlovi, Atmos u nazivima datoteka i brisanje naslova sada rade kako treba. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: popravke za pretragu, nazive izdanja i Kalendar.** Pretraga francuskih naslova, njemačka Newznab izdanja, ćirilični brojevi epizoda i Kalendar koji skriva isključene dijelove sada rade kako treba. [Pogledaj šta je novo](https://holyarrs.com/whats-new/)
 
 > Svaki poster, trailer i ocjena u tvom HolyArrsu dolazi sa servera koji sam vodim i plaćam, da ostane besplatan za sve. Ako ti je HolyArrs malo uljepšao filmsko veče, sponzorstvo drži svjetla upaljena za sve nas 💛
 >

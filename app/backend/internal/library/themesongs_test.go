@@ -1530,7 +1530,7 @@ func allSettings(t *testing.T, db *sql.DB) map[string]string {
 func TestThemeSongsUpgradeKeepsSettings(t *testing.T) {
 	ctx := context.Background()
 	dir := t.TempDir()
-	old, err := database.Open(dir, database.Options{MainMigrations: migrationsBefore(t, 234)})
+	old, err := database.Open(dir, database.Options{MainMigrations: migrationsBefore(t, 236)})
 	if err != nil {
 		t.Fatal(err)
 	}

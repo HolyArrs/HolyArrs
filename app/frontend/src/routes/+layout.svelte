@@ -89,6 +89,7 @@
 		if (need === 'manage') return session.can('manage_library') || session.can('approve') || session.can('settings');
 		if (need === 'settings') return session.can('settings');
 		if (need === 'owner') return session.s.role === 'owner';
+		if (need === 'owner_or_admin') return session.s.role === 'owner' || session.s.role === 'admin';
 		return session.can(need);
 	}
 
@@ -118,7 +119,7 @@
 			.map(([k]) => k)
 	);
 	$effect(() => {
-		if (session.s.state !== 'signed_in' || !allowed('owner')) {
+		if (session.s.state !== 'signed_in' || !allowed('owner_or_admin')) {
 			forgetPlaybackSources();
 			return;
 		}

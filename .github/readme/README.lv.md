@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.9: labojumi Kodi, subtitriem un failu nosaukumiem.** Kodi bibliotēkas atjauninājumi, subdl subtitri, Atmos failu nosaukumos un nosaukuma dzēšana tagad darbojas, kā vajag. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.10: labojumi meklēšanai, izlaidumu nosaukumiem un Kalendāram.** Franču nosaukumu meklēšana, vācu Newznab izlaidumi, kirilicas sēriju numuri un Kalendārs, kas slēpj izslēgtās daļas, tagad darbojas, kā vajadzētu. [Skaties, kas jauns](https://holyarrs.com/whats-new/)
 
 > Katrs plakāts, treileris un vērtējums tavā HolyArrs nāk no servera, ko es pats uzturu un apmaksāju, lai tas paliktu bezmaksas visiem. Ja HolyArrs ir padarījis filmu vakaru mazliet labāku, sponsors palīdz mums visiem uzturēt gaismu 💛
 >
