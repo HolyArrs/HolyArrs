@@ -56,23 +56,33 @@ func refuseCopyChoice(v mediafiles.Verdict, rule, detail string) mediafiles.Verd
 	return v
 }
 
-// copyChoiceVerdict adds the checks that depend on the Version a movie or show is chosen for. A wrong or unclear edition refuses a movie Release. A name that clearly lacks an audio language the Version needs is refused; an unclear one only warns, because the media inspected at import decides.
-func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rel mediafiles.ReleaseFacts, v mediafiles.Verdict, strict bool) mediafiles.Verdict {
+// copyChoiceVerdict adds the checks that depend on the Version a movie or show is chosen for, and on the edition of the copy in place. A wrong or unclear edition refuses a movie Release. A name that clearly lacks an audio language the Version needs is refused; an unclear one only warns, because the media inspected at import decides.
+func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, copyEdition string, rel mediafiles.ReleaseFacts, v mediafiles.Verdict, strict bool) mediafiles.Verdict {
 	movie := ti.Kind == "" || ti.Kind == "movie"
 	if !movie && ti.Kind != "show" {
 		return v
 	}
-	if wanted := strings.TrimSpace(ver.Edition); wanted != "" && movie {
-		editions := rel.Parse.Edition
-		switch {
-		case len(editions) == 0:
-			return refuseCopyChoice(v, "edition_unknown", "edition is unknown; choose a Release that states the edition for this Version")
-		case len(editions) > 1:
-			return refuseCopyChoice(v, "edition_ambiguous", "edition is ambiguous for the selected Version")
-		case importer.EditionKey(editions[0]) == importer.EditionKey(wanted):
-			v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "edition", Effect: "pass", Detail: "edition matches this Version"})
-		default:
-			return refuseCopyChoice(v, "edition_wrong", "edition does not match the selected Version")
+	if movie {
+		// The importer refuses an upgrade whose edition differs from the copy in
+		// place even when it fits the Version, so both are checked here first.
+		for _, w := range []struct{ edition, this, sel string }{
+			{strings.TrimSpace(ver.Edition), "this Version", "the selected Version"},
+			{strings.TrimSpace(copyEdition), "the copy in place", "the copy in place"},
+		} {
+			if w.edition == "" {
+				continue
+			}
+			editions := rel.Parse.Edition
+			switch {
+			case len(editions) == 0:
+				return refuseCopyChoice(v, "edition_unknown", "edition is unknown; choose a Release that states the edition for "+w.this)
+			case len(editions) > 1:
+				return refuseCopyChoice(v, "edition_ambiguous", "edition is ambiguous for "+w.sel)
+			case importer.EditionKey(editions[0]) == importer.EditionKey(w.edition):
+				v.Reasons = append(v.Reasons, mediafiles.Reason{Step: "copy", Rule: "edition", Effect: "pass", Detail: "edition matches " + w.this})
+			default:
+				return refuseCopyChoice(v, "edition_wrong", "edition does not match "+w.sel)
+			}
 		}
 	}
 	original := ""
@@ -146,4 +156,22 @@ func withVersionAudio(body mediafiles.PickRulesBody, audio []string) mediafiles.
 	}
 	body.Language.Wanted = wanted
 	return body
+}
+
+// copyEditionOf is the edition recorded on a Slot's copy in place. A copy whose
+// name gives no step has no Current, so its file is read for the edition the
+// importer checks at an upgrade.
+func copyEditionOf(ctx context.Context, db *sql.DB, cur *mediafiles.Current, hasFile bool, sl mediafiles.Slot) string {
+	if cur != nil {
+		return cur.Edition
+	}
+	if !hasFile || sl.FileID == nil {
+		return ""
+	}
+	var f mediafiles.File
+	if mediafiles.LoadFile(ctx, db, *sl.FileID, &f) != nil {
+		return ""
+	}
+	edition, _ := f.MediaInfo["edition"].(string)
+	return edition
 }

@@ -2942,7 +2942,7 @@
 	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
 	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
+	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks",
 	"server.health.write-local-files": "write local files",
-	"server.library.no-movie-or-show-with-that": "no movie or show with that id",
-	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks"
+	"server.library.no-movie-or-show-with-that": "no movie or show with that id"
 }

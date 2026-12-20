@@ -105,6 +105,7 @@ Remove the name and restart to turn it off. Hidden settings come back when you t
 | `ai_apps` | Connect AI apps: **Settings > AI Apps**, the `/ai` page and its routes |
 | `row_title_stats` | Explore row title statistics in Appearance |
 | `go_back` | The **Go back** panel on the Status page. The steps in [Go back](#go-back-to-the-older-version) work without it |
+| `unpack_space` | [Reserve space for unpacking](../downloads/downloaders.md#reserve-space-for-unpacking) in **Settings > Download Handling** |
 | `process_files` | A plugin changes new files after import: **Default audio after import** in **Settings > Libraries > Folders**. See [Pick the default audio track after import](../library/audio-versions.md#pick-the-default-audio-track-after-import) |
 | `plugin_lists` | Outside lists of kind **From a plugin**, read by a plugin you installed |
 | `local_artwork_nfo` | **Artwork and details files** in **Settings > Naming**: artwork and full NFO files saved beside your movies and shows. See [Artwork and details files](../library/media-servers.md#artwork-and-details-files) |
