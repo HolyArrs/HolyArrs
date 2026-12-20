@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Patrocinadores"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: correccións para a busca, os nomes de lanzamentos e o Calendario.** Agora funcionan como deben a busca de títulos en francés, os lanzamentos alemáns de Newznab, os números de episodio en cirílico e un Calendario que agocha as partes desactivadas. [Mira as novidades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: bibliotecas grandes máis rápidas, mellores páxinas no móbil.** Inicio, Películas, Calendario e Explorar abren moito máis rápido en bibliotecas grandes, e corrixíronse varios deseños para móbil. [Mira as novidades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler e puntuación do teu HolyArrs vén dun servidor que manteño e pago eu mesmo, así segue sendo de balde para todo o mundo. Se HolyArrs fixo a túa noite de cine un pouco mellor, un patrocinio mantén as luces acesas para todos nós 💛
 >

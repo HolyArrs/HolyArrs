@@ -2,6 +2,7 @@
   "calendar": {
     "dates": [],
     "from": "string",
+    "library_empty": "bool",
     "my_follows": "number",
     "people": "number",
     "titles": "string",

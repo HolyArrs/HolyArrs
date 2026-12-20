@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Wafadhili"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: marekebisho ya utafutaji, majina ya matoleo na Kalenda.** Utafutaji wa majina ya Kifaransa, matoleo ya Newznab ya Kijerumani, namba za vipindi za Kisirili na Kalenda inayoficha sehemu zilizozimwa sasa vinafanya kazi ipasavyo. [Tazama mapya](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.11: maktaba kubwa kwa kasi zaidi, kurasa bora za simu.** Mwanzo, Filamu, Kalenda na Gundua hufunguka haraka zaidi kwenye maktaba kubwa, na mpangilio kadhaa wa simu umerekebishwa. [Tazama mapya](https://holyarrs.com/whats-new/)
 
 > Kila posta, trela na alama katika HolyArrs yako hutoka kwenye seva ninayoiendesha na kuilipia mwenyewe, ili ibaki bure kwa kila mtu. Kama HolyArrs imefanya usiku wako wa filamu kuwa bora kidogo, ufadhili unaweka taa zikiwaka kwa ajili yetu sote 💛
 >

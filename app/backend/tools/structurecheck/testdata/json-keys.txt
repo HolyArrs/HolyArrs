@@ -813,6 +813,7 @@ file_path
 file_pattern
 file_rules
 file_url
+file_versions
 filelist
 filename
 files
