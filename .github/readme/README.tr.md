@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.11: daha hızlı büyük kitaplıklar, daha iyi telefon sayfaları.** Ana Sayfa, Filmler, Takvim ve Keşfet büyük kitaplıklarda çok daha hızlı açılıyor ve birkaç telefon düzeni düzeltildi. [Yenilikler](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: daha derli toplu telefon sayfaları, daha güvenli açma.** Eklenti düğmeleri, sıralama düğmeleri, müzik listesi ve Keşfet fragmanı telefonlara daha iyi sığıyor ve indirmeler açmadan önce boş alanı bekliyor. [Yenilikler](https://holyarrs.com/whats-new/)
 
 > HolyArrs'ındaki her afiş, fragman ve puan, kendim çalıştırıp ödediğim bir sunucudan geliyor; böylece herkes için ücretsiz kalıyor. HolyArrs film gecene biraz güzellik kattıysa, sponsor olmak hepimiz için ışıkları açık tutar 💛
 >
