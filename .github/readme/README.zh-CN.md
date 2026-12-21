@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: 修复了搜索、发布名称和日历。** 法语标题搜索、德语 Newznab 发布、西里尔字母集数以及隐藏已关闭部分的日历现在都能正常工作。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: 手机页面更整洁，解压更安全。** 插件按钮、排序按钮、音乐列表和探索里的预告片在手机上更合适，下载会先等有足够空间再解压。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 里每一张海报、每一段预告片和每一个评分，都来自我自己运营、自己付费的服务器，所以它对所有人都免费。如果 HolyArrs 让你的电影之夜更好了一点，赞助一下，就能为我们所有人留着这盏灯 💛
 >

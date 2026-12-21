@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: verbeteringen voor zoeken, releasenamen en de Kalender.** Franse titelzoekopdrachten, Duitse Newznab-releases, Cyrillische afleveringsnummers en een Kalender die uitgeschakelde onderdelen verbergt werken nu zoals het hoort. [Wat is er nieuw](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: nettere telefoonpagina's, veiliger uitpakken.** Plugin-knoppen, sorteerknoppen, de muzieklijst en de Ontdekken-trailer passen beter op telefoons, en downloads wachten op vrije ruimte voordat ze worden uitgepakt. [Wat is er nieuw](https://holyarrs.com/whats-new/)
 
 > Elke poster, trailer en score in je HolyArrs komt van een server die ik zelf draai en betaal, zodat het voor iedereen gratis blijft. Heeft HolyArrs je filmavond een beetje beter gemaakt? Met een sponsor blijven de lichten aan voor ons allemaal 💛
 >

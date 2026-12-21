@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.10: correcciones para la búsqueda, los nombres de lanzamientos y el Calendario.** Ahora funcionan como deben la búsqueda de títulos en francés, los lanzamientos alemanes de Newznab, los números de episodio en cirílico y un Calendario que oculta las partes desactivadas. [Novedades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.12: páginas del celular más ordenadas, descompresión más segura.** Los botones de plugins, los botones de orden, la lista de música y el tráiler de Explorar se ajustan mejor al celular, y las descargas esperan espacio libre antes de descomprimir. [Novedades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler y puntuación de tu HolyArrs viene de un servidor que mantengo y pago yo mismo, para que siga siendo gratis para todos. Si HolyArrs hizo tu noche de películas un poco mejor, patrocinarlo mantiene las luces encendidas para todos 💛
 >
