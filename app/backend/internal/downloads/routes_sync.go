@@ -210,11 +210,13 @@ func TorrentLines(prev, cur Job) []LogLine {
 // already in the Library when the name is a sure match, and otherwise
 // leaves the choices in the Confirm match list. It adds a missing title
 // only with downloads_auto_add on.
+const matchOwnDownloadSQL = "SELECT COUNT(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = ?"
+
 func (a *Web) MatchLinkOnly(ctx context.Context, downloaderID int64, key, name, category string) (string, int64, error) {
 	db := a.Store.Read()
 	key = strings.ToLower(key)
 	var n int
-	if db.QueryRowContext(ctx, "SELECT COUNT(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = ?", downloaderID, key).Scan(&n) == nil && n > 0 {
+	if db.QueryRowContext(ctx, matchOwnDownloadSQL, downloaderID, key).Scan(&n) == nil && n > 0 {
 		return "own", 0, nil
 	}
 	var d domain.Downloader
