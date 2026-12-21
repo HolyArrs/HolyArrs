@@ -256,7 +256,7 @@ func (s *Sabnzbd) Add(ctx context.Context, r AddRequest) (string, error) {
 		q.Set("name", r.URL)
 		b, err = s.call(ctx, "addurl", q, true)
 		if errors.Is(err, errNoMode) {
-			// A SAB-like app that takes no address, only the file (RundfunkArr).
+			// Some SAB-like apps take only the file, not its address.
 			if r.File, err = readNZBFor(ctx, r); err == nil {
 				return s.Add(ctx, r)
 			}
@@ -430,7 +430,10 @@ func (s *Sabnzbd) do(req *http.Request, mode string) ([]byte, error) {
 		return nil, fmt.Errorf("sabnzbd refused the call (%s)", resp.Status)
 	}
 	// RundfunkArr says it with a 400 and {"error":"Invalid mode"}.
-	if resp.StatusCode == http.StatusNotFound || resp.StatusCode == http.StatusBadRequest && bytes.Contains(bytes.ToLower(b), []byte("invalid mode")) {
+	// Decypharr replies with 405 for addurl but still accepts addfile.
+	if resp.StatusCode == http.StatusNotFound ||
+		mode == "addurl" && resp.StatusCode == http.StatusMethodNotAllowed ||
+		resp.StatusCode == http.StatusBadRequest && bytes.Contains(bytes.ToLower(b), []byte("invalid mode")) {
 		return nil, fmt.Errorf("sabnzbd %s: %w", mode, errNoMode)
 	}
 	if resp.StatusCode < 200 || resp.StatusCode > 299 {
