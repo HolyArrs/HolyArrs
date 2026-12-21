@@ -69,6 +69,19 @@ func TestOutsideTorrentIsImportedWhenOptedIn(t *testing.T) {
 	}
 }
 
+func TestOutsideTorrentMatchesUppercaseExternalID(t *testing.T) {
+	w, m, _ := outsideWorld(t, "holyarrs")
+	autoImportOn(t, w)
+	exec41(t, w.s, `INSERT INTO downloads (downloader_id, category, external_id, state, progress, save_path, slot_ids, files_seen, started_by, started_at, finished_at, progress_at, created_at, created_by, updated_at, updated_by)
+		VALUES (1, 'holyarrs', upper(?), 'failed', 0, '/data/downloads/complete', '[]', '[]', '{}', '', '', '', '', '{}', '', '{}')`, hash)
+	if _, err := m.SyncOnce(context.Background()); err != nil {
+		t.Fatal(err)
+	}
+	if len(w.finshed) != 0 || downloadCount(t, w) != 1 {
+		t.Fatalf("uppercase external_id should prevent re-adoption: OnFinished %v, count %d", w.finshed, downloadCount(t, w))
+	}
+}
+
 func TestOutsideTorrentIsLeftAlone(t *testing.T) {
 	for name, c := range map[string]struct {
 		category string
