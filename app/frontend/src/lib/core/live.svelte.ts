@@ -66,6 +66,20 @@ export function createLive(factory: SourceFactory = (u) => new EventSource(u) as
 		run(listeners.get('*'));
 	}
 
+	// Scoped invalidation keeps unrelated cached reads warm during noisy SSE ticks.
+	const topicPrefixes: Record<string, string[]> = {
+		dl: [],
+		job: ['/jobs', '/health', '/settings/schedules'],
+		event: ['/events', '/health', '/subtitles', '/titles', '/reports'],
+		health: ['/health', '/settings/status'],
+		source: ['/sources', '/settings/status'],
+		downloader: ['/downloaders', '/settings/status'],
+		outside_list: ['/outside-lists'],
+		ask: ['/asks', '/requests', '/home', '/inbox'],
+		ask_removed: ['/asks', '/requests', '/home', '/inbox'],
+		releases: ['/titles', '/releases', '/shows']
+	};
+
 	function dispatch(raw: string) {
 		let msg: { topic?: unknown; data?: unknown };
 		try {
@@ -75,7 +89,9 @@ export function createLive(factory: SourceFactory = (u) => new EventSource(u) as
 		}
 		if (typeof msg.topic !== 'string') return;
 		status.last = Date.now();
-		api.forget();
+		const prefixes = topicPrefixes[msg.topic];
+		if (prefixes === undefined) api.forget();
+		else if (prefixes.length > 0) api.forgetPrefix(prefixes);
 		emit(msg.topic, msg.data);
 	}
 
