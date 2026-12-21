@@ -340,7 +340,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotSearching})
 	case from == mediafiles.SlotNotOutYet && (handSearch || skipGate),
-		from == mediafiles.SlotWanted, from == mediafiles.SlotBetterWanted, from == mediafiles.SlotStalled, from == mediafiles.SlotFailed, from == mediafiles.SlotRejected:
+		from == mediafiles.SlotWanted, from == mediafiles.SlotBetterWanted, from == mediafiles.SlotStalled && handSearch, from == mediafiles.SlotFailed, from == mediafiles.SlotRejected:
 		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, "searching", by); err != nil {
 			return err
 		}
