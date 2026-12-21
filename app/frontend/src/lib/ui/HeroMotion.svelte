@@ -25,6 +25,10 @@
 	} = $props();
 
 	let box = $state<HTMLElement>();
+	// Read once when the hero appears: a hero that grows in from a card in a page change (motion.ts marks it) keeps no fade of its
+	// own, and keeping that choice stops the fade from starting over once the change ends.
+	// svelte-ignore state_referenced_locally
+	const grownIn = !!vtName && typeof document !== 'undefined' && 'vtNav' in document.documentElement.dataset;
 	let active = $state(0);
 	let more = $state(false);
 	let ready = $state<boolean[]>([]);
@@ -96,7 +100,9 @@
 	}
 </script>
 
-<div class="ui-kb" bind:this={box} class:still>
+<!-- The name sits on the clipping box, not the drifting picture: a page change captures the named element whole, so a zoomed picture
+     would show past the hero's edges until the change ends. -->
+<div class="ui-kb" bind:this={box} class:still class:grown={grownIn} use:viewTransitionName={vtName}>
 	{#each shown as p, i (p)}
 		<div class="frame" class:on={i === active} style:--kb-delay="{-(i * 7)}s" style:--kb-dir={i % 2 ? 'alternate-reverse' : 'alternate'}>
 			<img
@@ -108,7 +114,6 @@
 				class:in={ready[i]}
 				style:object-position={position}
 				style:filter
-				use:viewTransitionName={i === 0 ? vtName : undefined}
 				onload={() => loaded(i)}
 				onerror={() => failed(i)}
 			/>
@@ -117,7 +122,7 @@
 </div>
 
 <style>
-	.ui-kb { position: absolute; inset: 0; overflow: hidden; contain: strict; }
+	.ui-kb { position: absolute; inset: 0; overflow: hidden; contain: strict; border-radius: var(--hero-r, 0); }
 	/* Long fade so slides blend instead of cut. */
 	.frame { position: absolute; inset: 0; opacity: 0; transition: opacity 1600ms var(--ease-in-out); will-change: opacity; }
 	.frame.on { opacity: 1; }
@@ -137,6 +142,9 @@
 		to { transform: scale(1.1) translate3d(-2.2%, -1.4%, 0); }
 	}
 	@keyframes kb-in { from { opacity: 0; } }
+	/* Grown in from a card during a page change: that growth is the entrance, so the picture shows at once. */
+	.grown .frame:first-child { animation: none; }
+	.grown .frame:first-child img { transition: none; }
 	/* Reduced motion is also set from script, so the class covers older engines. */
 	.still img, .still .frame { animation: none; transition: none; }
 	@media (prefers-reduced-motion: reduce) {

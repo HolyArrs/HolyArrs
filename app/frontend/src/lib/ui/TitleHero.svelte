@@ -68,6 +68,7 @@
 	import { ratingPicks, shownRatings } from './rating-picks.svelte.ts';
 	import { setTopCrumbs } from '../core/top-crumbs.svelte.ts';
 	import { viewTransitionName } from '../core/motion.ts';
+	import { whenLoaded } from './lazy-art.ts';
 	import { proxied, sized } from '../core/tmdb-image.ts';
 	import { heroPictures } from '../core/trailer/trailer.ts';
 	import { autoplayHere, loadUISettings, trailerClickSources } from '../core/trailer/autoplay.svelte.ts';
@@ -226,13 +227,30 @@
 		}
 	}
 
-	// Dark logos vanish on the dark hero, so they get inverted to white.
-	function checkLogo(src: string) {
+	// Dark logos vanish on the dark hero, so they get inverted to white. Settles once that is known (or after a short wait),
+	// so the logo shows in its final colour instead of flipping from dark to white.
+	function checkLogo(src: string): Promise<void> {
 		darkLogo = false;
-		const probe = new Image();
-		probe.crossOrigin = 'anonymous';
-		probe.onload = () => src === shownLogo && (darkLogo = logoIsDark(probe));
-		probe.src = src;
+		return new Promise((done) => {
+			const probe = new Image();
+			probe.crossOrigin = 'anonymous';
+			probe.onload = () => {
+				if (src === shownLogo) darkLogo = logoIsDark(probe);
+				done();
+			};
+			probe.onerror = () => done();
+			probe.src = src;
+			setTimeout(done, LOGO_CHECK_MS);
+		});
+	}
+	const LOGO_CHECK_MS = 300;
+	// The logo address that has loaded and been checked; the logo fades in once it matches the one shown.
+	let logoReady = $state<string | null>(null);
+	function logoLoaded(i?: HTMLImageElement) {
+		const want = shownLogo;
+		if (!i || !want) return;
+		wideLogo = i.naturalHeight > 0 && i.naturalWidth / i.naturalHeight > 6;
+		void checkLogo(i.src).then(() => (logoReady = want));
 	}
 	// Samples a tiny canvas; the size, alpha and brightness cutoffs just need to tell black from light.
 	function logoIsDark(img: HTMLImageElement): boolean {
@@ -281,7 +299,7 @@
 				<img class="cover" src={cover} alt="" decoding="async" use:viewTransitionName={vtName} />
 			{/if}
 			{#if shownLogo}
-				<h1 class="bb-logo" class:wide={wideLogo} class:dark={darkLogo}><img src={shownLogo} alt={title} onload={(e) => { const i = e.currentTarget as HTMLImageElement; wideLogo = i.naturalHeight > 0 && i.naturalWidth / i.naturalHeight > 6; checkLogo(i.src); }} onerror={() => (logo && shownLogo === proxied(logo) ? (logoFailed = true) : (fanartLogoFailed = true))} /></h1>
+				{#key shownLogo}<h1 class="bb-logo" class:wide={wideLogo} class:dark={darkLogo} class:in={logoReady === shownLogo}><img src={shownLogo} alt={title} use:whenLoaded={logoLoaded} onerror={() => (logo && shownLogo === proxied(logo) ? (logoFailed = true) : (fanartLogoFailed = true))} /></h1>{/key}
 			{:else}
 				<h1 class="bb-name" class:short={!!cover}>{title}</h1>
 			{/if}
@@ -332,6 +350,11 @@
 	.score { border-radius: var(--r-pill); padding: 0 9px 0 7px; background: rgb(255 255 255 / 12%); border-color: rgb(255 255 255 / 30%); }
 	.score svg { color: #f5c518; }
 	.hero-original { margin: 6px 0 0; max-width: 40ch; overflow-wrap: anywhere; color: rgb(255 255 255 / 80%); font: 500 clamp(13px, 1.1vw, 15px)/1.35 var(--font-ui); text-shadow: 0 1px 3px rgb(0 0 0 / 55%); }
+	/* The logo and the tagline arrive with the title's details; they fade in instead of popping onto the hero. */
+	.ui-thero :global(.bb-logo) { opacity: 0; transition: opacity var(--dur-slow) var(--ease-out); }
+	.ui-thero :global(.bb-logo.in) { opacity: 1; }
+	.hero-tagline { animation: hero-fade-in var(--dur-slow) var(--ease-out) both; }
+	@keyframes hero-fade-in { from { opacity: 0; } }
 	.hero-tagline { margin: 10px 0 0; max-width: 40ch; color: rgb(255 255 255 / 88%); font: italic 500 clamp(15px, 1.3vw, 18px)/1.35 var(--font-ui); text-shadow: 0 1px 3px rgb(0 0 0 / 55%), 0 0 18px rgb(0 0 0 / 45%); }
 	.story { max-width: 72ch; margin: var(--s-5) 0 0; font: 400 16px/1.55 var(--font-ui); color: var(--text); }
 	/* 44px keeps the member control a comfortable touch target */

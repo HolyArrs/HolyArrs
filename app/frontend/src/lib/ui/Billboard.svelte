@@ -213,11 +213,13 @@
 			<TrailerPlayer {sources} {title} sharp pausable top start={resumeAt} onexpand={expand} onplaying={heroPlaying} onended={() => ((playing = false), (finished = true), words.send('stop'))} onfail={() => ((playing = false), words.send('stop'))} />
 			{/key}
 		{/if}
-		<div class="shade" class:playing></div>
+		<!-- Named after the art, so in the page change they sit above the art growing in from a card and fade in with it, instead of
+		     hiding under it and showing only once the change is over. -->
+		<div class="shade" class:playing use:viewTransitionName={vtName ? `${vtName}-shade` : undefined}></div>
 	</div>
 	{/if}
 	{#if top}<div class="top">{@render top()}</div>{/if}
-	<div class="content" class:playing>
+	<div class="content" class:playing use:viewTransitionName={vtName && !minimal ? `${vtName}-copy` : undefined}>
 		<div class="heading">{@render heading()}</div>
 		{#if meta}<div class="meta">{@render meta()}</div>{/if}
 		{#if fold}
@@ -242,7 +244,7 @@
 	.art { position: absolute; inset: 0; z-index: -1; overflow: hidden; background: radial-gradient(110% 90% at 80% 20%, #2a2c33 0%, transparent 60%), linear-gradient(160deg, #1d1f25 0%, #0b0b0c 75%); }
 	/* Layered dark gradients keep light text readable on any art. */
 	.shade {
-		position: absolute; inset: 0; pointer-events: none;
+		position: absolute; inset: 0; pointer-events: none; border-radius: var(--hero-r);
 		background:
 			radial-gradient(70% 75% at 0% 100%, rgb(0 0 0 / 72%) 0%, rgb(0 0 0 / 45%) 40%, rgb(0 0 0 / 0%) 75%),
 			linear-gradient(to right, rgb(0 0 0 / 60%) 0%, rgb(0 0 0 / 0%) 60%),

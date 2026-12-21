@@ -6,13 +6,13 @@
 	import ArtPlaceholder from './ArtPlaceholder.svelte';
 	import Badge from './Badge.svelte';
 	import CardBadges, { type CardOwned } from './CardBadges.svelte';
-	import GrowCard from './GrowCard.svelte';
+	import GrowCard, { warmPreview } from './GrowCard.svelte';
 	import HoverPreview from './HoverPreview.svelte';
 	import Icon, { type IconName } from './Icon.svelte';
 	import StatusPill, { type StatusKind } from './StatusPill.svelte';
 	import { cardTemplate, type CardArtPick } from './card-art.ts';
 	import { freshLabel, shownFresh, typeWord, type Fresh } from './fresh.ts';
-	import { GROW_DELAY, nearArrow, rowArrows } from './grow.ts';
+	import { GROW_DELAY, GROW_WIDTH, MIN_SHOWN, restless, nearArrow, rowArrows, rowCut } from './grow.ts';
 	import { shelfNear, whenLoaded } from './lazy-art.ts';
 	import { press, viewTransitionName } from '../core/motion.ts';
 	import { sized } from '../core/tmdb-image.ts';
@@ -109,8 +109,9 @@
 	const art = $derived(src ? sized(src, posterFill ? 'poster' : 'backdrop', cw) : null);
 	const coverLogo = $derived(tpl?.variant === 'logo' && tpl.logo ? sized(tpl.logo, 'poster') || null : null);
 	// Smaller logo file for the card itself; the full size is kept for the grow preview.
-	const cardLogo = $derived(tpl?.variant === 'logo' && tpl.logo && cw ? sized(tpl.logo, 'poster', cw * 0.4) || null : null);
-	const growLogo = $derived(tpl ? (coverLogo ?? (tpl.variant === 'titled' && pick?.logo && !logoFailed ? sized(pick.logo, 'poster') || null : null)) : shownLogo);
+	// Sized for the grown card too, so the hover card shows the very file the tile has and the logo never reloads or blinks.
+	const cardLogo = $derived(tpl?.variant === 'logo' && tpl.logo && cw ? sized(tpl.logo, 'poster', Math.max(cw, GROW_WIDTH) * 0.4) || null : null);
+	const growLogo = $derived(tpl ? (cardLogo ?? coverLogo ?? (tpl.variant === 'titled' && pick?.logo && !logoFailed ? sized(pick.logo, 'poster') || null : null)) : shownLogo);
 	const kindIcon = $derived<IconName>(kind === 'show' || kind === 'episode' ? 'tv' : kind === 'artist' ? 'music' : 'film');
 	const pct = $derived(progress === undefined ? undefined : Math.max(0, Math.min(100, progress)));
 	const typedWord = $derived(typed ? typeWord(kind) : '');
@@ -148,16 +149,20 @@
 		open = true;
 	});
 	// svelte-ignore state_referenced_locally
-	const closer = dwell(cover ? 60 : 140, () => (cover ? (leaving = true) : (open = false)));
+	// A cover card shrinks as the pointer leaves, so the close answers at once; a pointer that comes back regrows it from where it is.
+	// The wait of 0 only lets the same move's enter on the card cancel it.
+	const closer = dwell(cover ? 0 : 140, () => (cover ? (leaving = true) : (open = false)));
 	const near = shelfNear();
 	function enter() {
 		if (!preview || !finePointer() || dragging() || scrollHold() || blocked()) return;
+		if (!open && !byKey && rowCut(artEl ?? root).share < MIN_SHOWN) return;
 		closer.cancel();
 		if (open && leaving) leaving = false;
 		if (!open) {
 			if (hoverWait === null && !byKey) return;
 			opener.start();
 			prefetchTrailer(preview.kind, preview.tmdb);
+			warmPreview(preview.kind, preview.tmdb, () => opener.pending || open);
 		}
 	}
 	// Near a row arrow the pointer is aiming at the arrow, not this card.
@@ -199,9 +204,9 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="ui-wide" class:gone={needsArt && (!src || failed)} class:cover class:big class:grown={cover && open} style:width bind:this={root} onpointerenter={(e) => ((byKey = false), byArrow(e) ? opener.cancel() : enter())} onpointermove={(e) => (e.movementX || e.movementY) && !open && (byArrow(e) ? opener.cancel() : !opener.pending && ((byKey = false), enter()))} onpointerleave={leave} onfocusin={(e) => (e.target as HTMLElement)?.matches?.(':focus-visible') && ((byKey = true), enter())} onfocusout={(e) => !root?.contains(e.relatedTarget as Node) && leave()} onpointerdown={() => opener.cancel()}>
+<div class="ui-wide" class:gone={needsArt && (!src || failed)} class:cover class:big class:grown={cover && open} class:raised={cover && open && !leaving} style:width data-grown={open ? '' : undefined} bind:this={root} onpointerenter={(e) => ((byKey = false), byArrow(e) ? opener.cancel() : enter())} onpointermove={(e) => (e.movementX || e.movementY) && !open && (byArrow(e) ? opener.cancel() : (opener.pending ? restless(e) && opener.start() : ((byKey = false), enter())))} onpointerleave={leave} onfocusin={(e) => (e.target as HTMLElement)?.matches?.(':focus-visible') && ((byKey = true), enter())} onfocusout={(e) => !root?.contains(e.relatedTarget as Node) && leave()} onpointerdown={() => opener.cancel()}>
 	<svelte:element this={href ? 'a' : 'div'} class="hit" href={href} role={href ? undefined : 'group'} bind:this={hit} use:press={'card'} aria-label={cover ? [title, typedWord, sub, stripWords].filter(Boolean).join(', ') : undefined} title={cover ? title : undefined}>
-		<span class="art" class:low={badgesAt === 'bottom' && (badges.length || status)} use:viewTransitionName={vtName} bind:this={artEl}>
+		<span class="art" class:low={badgesAt === 'bottom' && (badges.length || status)} use:viewTransitionName={cover && open ? undefined : vtName} bind:this={artEl}>
 			{#if !src || failed || !loaded}<ArtPlaceholder name={title} shape="wide" loading={!!src && !failed && near() && !loaded} />{/if}
 			<!-- A tall poster with no wide picture is shown whole over a blurred copy, never cut (#1174). -->
 			{#if tall && loaded && src && !failed}<img class="fill in" src={art} alt="" aria-hidden="true" decoding="async" />{/if}
@@ -242,7 +247,7 @@
 {/snippet}
 
 {#if open && preview && cover && artEl}
-	<GrowCard anchor={artEl} kind={preview.kind} tmdb={preview.tmdb} year={preview.year} {title} {href} image={loaded && !failed ? art : null} logo={growLogo} lifted={!!strip} {leaving} badge={marked ? wideBadges : undefined} action={growAction} owned={owned ?? null} followId={preview.titleId} {followTmdb} context={growContext} service={growService} onmore={onmore ? (r) => { shut(); onmore(r); } : undefined} onenter={() => { closer.cancel(); leaving = false; }} onleave={leave} onclose={(back) => { shut(); if (back) { hit?.focus(); opener.cancel(); } }} focusIn={byKey} ontab={tabOut} returnTo={hit} ongone={() => leaving && shut()} />
+	<GrowCard anchor={artEl} seamless {vtName} kind={preview.kind} tmdb={preview.tmdb} year={preview.year} {title} {href} image={loaded && !failed ? art : null} logo={growLogo} lifted={!!strip} {leaving} badge={marked ? wideBadges : undefined} action={growAction} owned={owned ?? null} followId={preview.titleId} {followTmdb} context={growContext} service={growService} onmore={onmore ? (r) => { shut(); onmore(r); } : undefined} onenter={() => { closer.cancel(); leaving = false; }} onleave={leave} onclose={(back) => { shut(); if (back) { hit?.focus(); opener.cancel(); } }} focusIn={byKey} ontab={tabOut} returnTo={hit} ongone={() => leaving && shut()} />
 {:else if open && preview && root}
 	<HoverPreview anchor={root} kind={preview.kind} tmdb={preview.tmdb} year={preview.year} {title} {href} {image} badge={marked ? wideBadges : undefined} onenter={() => closer.cancel()} onleave={leave} onclose={shut} />
 {/if}
@@ -303,7 +308,11 @@
 	}
 	.logo { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; object-position: left bottom; filter: drop-shadow(0 2px 8px rgb(0 0 0 / 0.5)); }
 	@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-		.cover a.hit:hover .art { transform: none; }
+		/* A cover tile rises the moment the pointer is on it, so the hover answers at once; the hover card then grows out of the risen tile and
+		   settles with it: the tile stays up while the card is open and starts down as the card shrinks. */
+		.cover a.hit:hover .art, .cover.raised .art { transform: scale(1.025); box-shadow: var(--shadow-lift); }
+		/* Hidden under the card, the tile settles faster than the card shrinks, so it is at rest when the card hands back to it. */
+		.cover.grown:not(.raised) .art { transition-duration: var(--dur-fast); }
 		.cover a.hit:hover img { transform: none; }
 	}
 </style>

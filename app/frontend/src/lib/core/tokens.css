@@ -447,6 +447,9 @@
 ::view-transition-old(bar) { display: none; }
 html[data-vt-root] main { view-transition-name: none; }
 html[data-vt-root]::view-transition-old(root), html[data-vt-root]::view-transition-new(root) { animation: revert; }
+/* Kept short, so the two pages show through each other only briefly while art growing in from a card keeps its own pace.
+   Old and new share the length, which keeps the unchanged shell solid through the fade. */
+html[data-vt-root]::view-transition-group(root) { animation-duration: var(--dur-fast); }
 
 /* Shared motion helpers used by lib/motion.ts actions. */
 [data-reveal='wait'] { opacity: 0; transform: translateY(var(--rise)); }

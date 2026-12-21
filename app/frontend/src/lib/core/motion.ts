@@ -226,9 +226,14 @@ export function navigateWithTransition(navigation: PageChange, doc: TransitionDo
 		if (long) html.dataset.vtRoot = '';
 		else delete html.dataset.vtRoot;
 	}
-	// Only the newest page change clears the mark, long or not.
+	// Marks the page change, so a hero picture growing in from a card skips its own fade-in (the growth is its entrance).
+	if (html) html.dataset.vtNav = '';
+	// Only the newest page change clears the marks, long or not.
 	const done = () => {
-		if (html && mine === rootFades) delete html.dataset.vtRoot;
+		if (html && mine === rootFades) {
+			delete html.dataset.vtRoot;
+			delete html.dataset.vtNav;
+		}
 	};
 	return new Promise((resolve) => {
 		let vt: { finished?: Promise<unknown> } | undefined;
@@ -236,6 +241,7 @@ export function navigateWithTransition(navigation: PageChange, doc: TransitionDo
 			vt = start.call(doc, async () => {
 				resolve();
 				await navigation.complete;
+				await heroPicture(doc);
 			}) as typeof vt;
 		} catch {
 			done();
@@ -245,6 +251,16 @@ export function navigateWithTransition(navigation: PageChange, doc: TransitionDo
 		if (vt?.finished) vt.finished.then(done, done);
 		else done();
 	});
+}
+
+// The new page is drawn live once captured, so a hero picture still loading would grow in as an empty dark box and fill in
+// after. The change holds a moment for it; a slow picture does not hold the page longer than that.
+const HERO_WAIT_MS = 200;
+function heroPicture(doc: TransitionDoc | undefined, ms = HERO_WAIT_MS): Promise<void> {
+	const q = (doc as { querySelector?: (s: string) => HTMLImageElement | null } | undefined)?.querySelector;
+	const img = q?.call(doc, '[data-hero] .ui-kb img, [data-hero] img');
+	if (!img || (img.complete && img.naturalWidth > 0) || typeof img.decode !== 'function') return Promise.resolve();
+	return Promise.race([img.decode().catch(() => {}), new Promise<void>((r) => setTimeout(r, ms))]);
 }
 
 // Largest box of the given aspect that fits the screen; bad ratios fall back to 16:9.

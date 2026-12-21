@@ -188,7 +188,8 @@
 	.arrow :global(.ui-ibtn) { box-shadow: var(--shadow-lift); background: var(--surface-1); color: var(--text); }
 	.left { inset-inline-start: -12px; }
 	.right { inset-inline-end: -12px; }
-	.wrap:hover .arrow:not(.hide) { opacity: 1; }
+	/* A grown card sits outside the row, so hovering it leaves the row; the row keeps its arrows while one of its cards is open. */
+	.wrap:hover .arrow:not(.hide), .wrap:has(.row :global([data-grown])) .arrow:not(.hide) { opacity: 1; }
 	.hide { pointer-events: none; }
 	@media (hover: none) { .arrow { display: none; } }
 	@media (max-width: 767px) { .row { grid-auto-columns: calc(var(--item) * .78); } }

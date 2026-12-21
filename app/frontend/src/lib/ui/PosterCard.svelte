@@ -6,12 +6,12 @@
 	import { watchWidth } from './watch-width';
 	import ArtPlaceholder from './ArtPlaceholder.svelte';
 	import CardBadges from './CardBadges.svelte';
-	import GrowCard from './GrowCard.svelte';
+	import GrowCard, { warmPreview } from './GrowCard.svelte';
 	import StatusPill, { type StatusKind } from './StatusPill.svelte';
 	import ProgressBar from './ProgressBar.svelte';
 	import { shownFresh, typeWord, type Fresh } from './fresh.ts';
 	import { shelfNear, whenLoaded } from './lazy-art.ts';
-	import { GROW_DELAY, nearArrow, rowArrows } from './grow.ts';
+	import { GROW_DELAY, MIN_SHOWN, restless, nearArrow, rowArrows, rowCut } from './grow.ts';
 	import { press, viewTransitionName } from '../core/motion.ts';
 	import { sized } from '../core/tmdb-image.ts';
 	import { pictureOf } from '../core/pictures.ts';
@@ -96,7 +96,9 @@
 		leaving = false;
 		open = true;
 	});
-	const closer = dwell(60, () => (leaving = true));
+	// The shrink starts as the pointer leaves, so the close answers at once; a pointer that comes back regrows the card from where it is.
+	// The wait of 0 only lets the same move's enter on the card cancel it.
+	const closer = dwell(0, () => (leaving = true));
 	const near = shelfNear();
 
 	const lazyAction = $derived(actionOnHover && finePointer());
@@ -131,12 +133,14 @@
 	function enter() {
 		hot = true;
 		if (!preview || !finePointer() || scrollHold() || modalOpen()) return;
+		if (!open && !byKey && rowCut(artEl).share < MIN_SHOWN) return;
 		closer.cancel();
 		if (open && leaving) leaving = false;
 		if (!open) {
 			if (hoverWait === null && !byKey) return;
 			opener.start();
 			prefetchTrailer(preview.kind, preview.tmdb);
+			warmPreview(preview.kind, preview.tmdb, () => opener.pending || open);
 		}
 	}
 	// Near a row arrow the pointer is aiming at the arrow, not this card.
@@ -190,9 +194,9 @@
 </script>
 
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="ui-poster" class:gone class:square={shape === 'square'} class:round={shape === 'round'} style:width bind:this={root} onpointerenter={(e) => ((byKey = false), byArrow(e) ? opener.cancel() : enter())} onpointermove={(e) => (e.movementX || e.movementY) && !open && (byArrow(e) ? opener.cancel() : !opener.pending && ((byKey = false), enter()))} onpointerleave={leave} onfocusin={focusIn} onfocusout={focusOut} onpointerdown={() => opener.cancel()}>
+<div class="ui-poster" class:gone class:square={shape === 'square'} class:round={shape === 'round'} style:width data-grown={open ? '' : undefined} bind:this={root} onpointerenter={(e) => ((byKey = false), byArrow(e) ? opener.cancel() : enter())} onpointermove={(e) => (e.movementX || e.movementY) && !open && (byArrow(e) ? opener.cancel() : (opener.pending ? restless(e) && opener.start() : ((byKey = false), enter())))} onpointerleave={leave} onfocusin={focusIn} onfocusout={focusOut} onpointerdown={() => opener.cancel()}>
 	<svelte:element this={href ? 'a' : 'div'} class="hit" href={href} aria-labelledby={href ? `${uid}-t` : undefined} aria-describedby={href && more ? `${uid}-d` : undefined} bind:this={hit} use:press={'card'}>
-		<span class="art" use:viewTransitionName={vtName} bind:this={artEl} style:background-color={tint}>
+		<span class="art" use:viewTransitionName={open ? undefined : vtName} bind:this={artEl} style:background-color={tint}>
 			{#if !image || failed || !loaded}
 				<ArtPlaceholder name={title} shape={shape === 'round' ? 'circle' : shape} loading={asking && !loaded} color={tint} />
 			{/if}
@@ -222,7 +226,7 @@
 {/snippet}
 
 {#if open && preview && artEl}
-	<GrowCard anchor={artEl} kind={preview.kind} tmdb={preview.tmdb} year={preview.year} {title} {href} image={null} {leaving} badge={owned || strip ? ownBadge : undefined} action={growAction ?? action} owned={owned ?? null} followId={preview.titleId} {followTmdb} onenter={() => { closer.cancel(); leaving = false; }} onleave={leave} onclose={(back) => { shut(); if (back) { hit?.focus(); opener.cancel(); } }} focusIn={byKey} ontab={tabOut} returnTo={hit} ongone={() => leaving && shut()} />
+	<GrowCard anchor={artEl} {vtName} kind={preview.kind} tmdb={preview.tmdb} year={preview.year} {title} {href} image={null} {leaving} badge={owned || strip ? ownBadge : undefined} action={growAction ?? action} owned={owned ?? null} followId={preview.titleId} {followTmdb} onenter={() => { closer.cancel(); leaving = false; }} onleave={leave} onclose={(back) => { shut(); if (back) { hit?.focus(); opener.cancel(); } }} focusIn={byKey} ontab={tabOut} returnTo={hit} ongone={() => leaving && shut()} />
 {/if}
 
 <style>

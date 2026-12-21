@@ -21,10 +21,31 @@ export const GROW_SCALE = 1.5;
 export const GROW_WIDTH = 414;
 export const GROW_MIN = 240;
 export const GROW_MAX = 560;
-export const GROW_MS = 220;
-export const SHRINK_MS = 180;
-export const GROW_DELAY = 400;
+export const GROW_MS = 320;
+export const SHRINK_MS = 220;
+// How long the pointer must rest on a card before it grows. Fast movement starts the wait again (restless), so a sweep opens nothing.
+export const GROW_DELAY = 100;
 export const TRAILER_AFTER = 0;
+// How much of a tile its row shows: the px cut off on each side by the row's edges, and the share left on screen.
+export function rowCut(el: Element | null | undefined): { left: number; right: number; share: number } {
+	const r = el?.getBoundingClientRect();
+	const row = el?.closest('.row')?.getBoundingClientRect();
+	if (!r || !row || r.width <= 0) return { left: 0, right: 0, share: 1 };
+	const left = Math.max(0, row.left - r.left);
+	const right = Math.max(0, r.right - row.right);
+	return { left, right, share: Math.max(0, r.width - left - right) / r.width };
+}
+
+// A tile mostly past the row's edge is a peek at what comes next, not one the pointer is aiming at, so hovering it opens nothing.
+export const MIN_SHOWN = 0.25;
+
+// Pointer travel per move event, in px, above which the pointer is still passing over rather than resting.
+export const SETTLE_PX = 6;
+
+export function restless(e: Pick<PointerEvent, 'movementX' | 'movementY'>, limit = SETTLE_PX): boolean {
+	return Math.hypot(e.movementX, e.movementY) > limit;
+}
+
 // Room around a row arrow where hovering a card does not start the grow timer.
 export const ARROW_PAD = 12;
 
