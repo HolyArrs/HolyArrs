@@ -350,13 +350,17 @@ func libraryFile(root, relative string) (string, os.FileInfo) {
 // confirmed edition, are retained. An unchanged file is read again only when
 // backfill is set, and a failed read of it (a network share timing out)
 // keeps the old facts so a later rescan tries again.
+func videoFactsUnchanged(old map[string]any, fi os.FileInfo) bool {
+	size, ok := inspectionSize(old["inspection_size"])
+	return ok && size == fi.Size() && fmt.Sprint(old["inspection_modified"]) == strconv.FormatInt(fi.ModTime().UnixNano(), 10)
+}
+
 func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool) (map[string]any, bool) {
 	full, fi := libraryFile(root, relative)
 	if fi == nil {
 		return nil, false
 	}
-	size, ok := inspectionSize(old["inspection_size"])
-	unchanged := ok && size == fi.Size() && fmt.Sprint(old["inspection_modified"]) == strconv.FormatInt(fi.ModTime().UnixNano(), 10)
+	unchanged := videoFactsUnchanged(old, fi)
 	if unchanged && !backfill {
 		return old, false
 	}

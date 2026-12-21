@@ -71,10 +71,10 @@
 			const base = `/people/${encodeURIComponent(id)}?role=${role}&sort=${sort}&page_size=100`;
 			// Opened from a face the pointer rested on: the first page is usually already here.
 			const first = await ((role === 'all' && takePrefetched(`${base}&page=1`)) || api.get<FilmographyPage>(`${base}&page=1`));
-			let all = first.movies;
-			for (let p = 2; p <= first.total_pages; p++) all = all.concat((await api.get<FilmographyPage>(`${base}&page=${p}`)).movies);
 			if (revision !== loadRevision) return;
-			// The personal rows stay as the first answer drew them (all roles).
+			const rest = await Promise.all(Array.from({ length: Math.max(0, first.total_pages - 1) }, (_, i) => api.get<FilmographyPage>(`${base}&page=${i + 2}`)));
+			if (revision !== loadRevision) return;
+			const all = [...first.movies, ...rest.flatMap((r) => r.movies)];
 			data = data && role !== 'all' ? { ...first, library: data.library, asked: data.asked, known_for: data.known_for, coming_soon: data.coming_soon, often_with: data.often_with, stats: data.stats } : first;
 			movies = all;
 		} catch (err) {

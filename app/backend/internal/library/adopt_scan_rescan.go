@@ -145,10 +145,16 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		if f.State == "present" && f.Origin == "found" && len(f.SlotIDs) == 0 && !f.Protected {
 			hasUnlinkedFound[f.VersionID] = true
 		}
-		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		fi, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
-			info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill)
+			var info map[string]any
+			var changed bool
+			if fi.Mode().IsRegular() && !backfill && videoFactsUnchanged(f.MediaInfo, fi) {
+				info = f.MediaInfo
+			} else {
+				info, changed = InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill)
+			}
 			replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
 			if changed || replaced {
 				seen := f

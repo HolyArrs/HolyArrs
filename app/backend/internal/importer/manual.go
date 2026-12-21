@@ -150,6 +150,10 @@ func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
 
 // ScanByHand lists the importable files under root.
 func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, error) {
+	return im.scanByHand(ctx, root, nil)
+}
+
+func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p string, fi os.FileInfo) bool) (ByHandScan, error) {
 	out := ByHandScan{Path: root, Files: []ByHandFile{}}
 	db := im.Store.Read()
 	out.DeleteAtOnce = DeletesAtOnce(ctx, db)
@@ -222,6 +226,9 @@ func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, er
 			fi, err = linked, nil
 		}
 		if err != nil {
+			return nil
+		}
+		if skip != nil && skip(p, fi) {
 			return nil
 		}
 		f := ByHandFile{Path: p, Name: filepath.Base(p), Size: fi.Size(), Kind: kind}
