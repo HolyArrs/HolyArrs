@@ -16,6 +16,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -244,6 +245,57 @@ func TestFileSaveRefusesLinksOutOfTheLibraryFolder(t *testing.T) {
 	if w := g.get("GET", g.record(g.dir+"/near.mkv", "main", "present"), nil, nil); w.Code != 200 || w.Body.String() != "inside" {
 		t.Fatalf("link inside: %d %s", w.Code, w.Body.String())
 	}
+}
+
+func TestFileSaveLinkedMount(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("symbolic links need extra rights on Windows")
+	}
+	g := newSaveRig(t)
+	mount := t.TempDir()
+	oldFollow, oldTargets := importer.FollowLinks, importer.LinkTargets
+	t.Cleanup(func() { importer.FollowLinks, importer.LinkTargets = oldFollow, oldTargets })
+	importer.FollowLinks, importer.LinkTargets = true, nil
+	target := filepath.Join(mount, ".ids", "a", "abc123")
+	writeFile(t, target, "movie bytes")
+	dir := filepath.Join(g.root, g.dir)
+	if err := os.MkdirAll(dir, 0755); err != nil {
+		t.Fatal(err)
+	}
+	link := func(name, dest string) {
+		t.Helper()
+		if err := os.Symlink(dest, filepath.Join(dir, name)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	link("movie.mkv", target)
+	id := g.record(g.dir+"/movie.mkv", "main", "present")
+	g.notFound("untrusted mount", g.get("GET", id, nil, nil))
+	importer.LinkTargets = []string{mount}
+	w := g.get("GET", id, nil, nil)
+	if w.Code != 200 || w.Body.String() != "movie bytes" || w.Header().Get("Content-Disposition") != "attachment; filename=movie.mkv" || w.Header().Get("Content-Type") != "video/x-matroska" {
+		t.Fatalf("linked save: %d %v %q", w.Code, w.Header(), w.Body.String())
+	}
+	w = g.get("GET", id, map[string]string{"Range": "bytes=6-"}, nil)
+	if w.Code != 206 || w.Body.String() != "bytes" {
+		t.Fatalf("linked resume: %d %q", w.Code, w.Body.String())
+	}
+	link("folder", filepath.Dir(target))
+	g.notFound("directory link", g.get("GET", g.record(g.dir+"/folder/abc123", "main", "present"), nil, nil))
+	outside := filepath.Join(t.TempDir(), "other.mkv")
+	writeFile(t, outside, "private")
+	if err := os.Symlink(outside, filepath.Join(mount, "escape")); err != nil {
+		t.Fatal(err)
+	}
+	link("other.mkv", filepath.Join(mount, "escape"))
+	g.notFound("indirect escape", g.get("GET", g.record(g.dir+"/other.mkv", "main", "present"), nil, nil))
+	importer.FollowLinks = false
+	g.notFound("following disabled", g.get("GET", id, nil, nil))
+	importer.FollowLinks = true
+	if err := os.Remove(target); err != nil {
+		t.Fatal(err)
+	}
+	g.notFound("missing target", g.get("GET", id, nil, nil))
 }
 
 func TestFileSaveNeverForAKid(t *testing.T) {
