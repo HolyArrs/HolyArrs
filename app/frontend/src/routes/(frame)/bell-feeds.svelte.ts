@@ -82,7 +82,9 @@ export function startBellFeeds(canManage: boolean): () => void {
 				})
 				.catch(() => {});
 		void check();
-		const timer = setInterval(check, 6 * 3600_000);
+		const timer = setInterval(() => {
+			if (document.visibilityState === 'visible') void check();
+		}, 6 * 3600_000);
 		stops.push(() => clearInterval(timer));
 
 		// Imported downloads the Downloader has not cleared yet: one pinned row with Clear now. Read from the Health checks every few minutes and soon after a download changes.
@@ -102,7 +104,9 @@ export function startBellFeeds(canManage: boolean): () => void {
 			await readClear();
 		};
 		void readClear();
-		const clearTimer = setInterval(readClear, 5 * 60_000);
+		const clearTimer = setInterval(() => {
+			if (document.visibilityState === 'visible') void readClear();
+		}, 5 * 60_000);
 		let soon: ReturnType<typeof setTimeout> | undefined;
 		stops.push(
 			live.on('download', () => {

@@ -102,7 +102,9 @@
 		if (!settingsOn) return;
 		void refreshSettingsStatus();
 		const off = live.on('source', () => void refreshSettingsStatus());
-		const t = setInterval(() => void refreshSettingsStatus(), 120_000);
+		const t = setInterval(() => {
+			if (document.visibilityState === 'visible') void refreshSettingsStatus();
+		}, 120_000);
 		return () => {
 			off();
 			clearInterval(t);
@@ -380,7 +382,9 @@
 		if (!pagesFor) return;
 		const read = () => void refreshPluginPages();
 		read();
-		const t = setInterval(read, 60_000);
+		const t = setInterval(() => {
+			if (document.visibilityState === 'visible') read();
+		}, 60_000);
 		window.addEventListener('focus', read);
 		return () => {
 			clearInterval(t);
@@ -496,7 +500,9 @@
 		void path;
 		if (session.s.state !== 'signed_in') return;
 		void refreshParts();
-		const t = setInterval(() => void refreshParts(), 60_000);
+		const t = setInterval(() => {
+			if (document.visibilityState === 'visible') void refreshParts();
+		}, 60_000);
 		return () => clearInterval(t);
 	});
 
@@ -506,7 +512,9 @@
 		void path;
 		if (!inboxOn) return;
 		void refreshInbox();
-		const t = setInterval(() => void refreshInbox(), 60_000);
+		const t = setInterval(() => {
+			if (document.visibilityState === 'visible') void refreshInbox();
+		}, 60_000);
 		return () => clearInterval(t);
 	});
 
@@ -517,7 +525,9 @@
 		if (!decisionsOn) return;
 		void refreshDecisions();
 		const off = live.on('slot', () => void refreshDecisions());
-		const t = setInterval(() => void refreshDecisions(), 60_000);
+		const t = setInterval(() => {
+			if (document.visibilityState === 'visible') void refreshDecisions();
+		}, 60_000);
 		return () => {
 			off();
 			clearInterval(t);

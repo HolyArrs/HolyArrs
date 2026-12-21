@@ -180,13 +180,20 @@
 		const c = series.find((s) => s.id === id);
 		return c ? missingByTmdb.get(collectionTmdb(c)) : undefined;
 	};
+	let movieQ = $state('');
+	$effect(() => {
+		const v = query;
+		if (!v) { movieQ = ''; return; }
+		const t = setTimeout(() => (movieQ = v), 200);
+		return () => clearTimeout(t);
+	});
 	const movieQuery = $derived.by(() => {
 		const grouped = groupSets && view !== 'posters';
 		const complete = grouped && missingMode === 'only' ? series.filter(c => {
 			const info = missingOfSet(c.id);
 			return info && !info.unread && info.parts.length === 0;
 		}).map(c => c.id) : [];
-		return movieGridQuery({ kind: 'movie', filter, q: query, sort, groupSets: grouped, missingMode }, complete);
+		return movieGridQuery({ kind: 'movie', filter, q: movieQ, sort, groupSets: grouped, missingMode }, complete);
 	});
 	const keepOf = (id: number) => series.find((s) => s.id === id)?.keep_complete ?? false;
 	async function setKeepSet(id: number, on: boolean) {

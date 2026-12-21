@@ -137,7 +137,9 @@
 	onMount(() => {
 		void load();
 		if (plugin.id === 'tailscale') void loadAI();
-		const timer = setInterval(tick, 5000);
+		const timer = setInterval(() => {
+			if (document.visibilityState === 'visible') void tick();
+		}, 5000);
 		return () => clearInterval(timer);
 	});
 
