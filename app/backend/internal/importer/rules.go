@@ -167,6 +167,14 @@ func (e *SpaceError) Error() string {
 
 const mib = 1 << 20
 
+// MinFreeSpace is the default free space, in bytes, an import needs.
+const MinFreeSpace = 100 << 20
+
+var freeSpaceOf = FreeSpace
+
+// CheckSpace fails when dir cannot hold size more bytes plus the default margin.
+func CheckSpace(dir string, size int64) error { return CheckSpaceMin(dir, size, MinFreeSpace/mib) }
+
 // CheckSpaceMin fails when dir cannot hold size more bytes plus minMB.
 func CheckSpaceMin(dir string, size int64, minMB int) error {
 	return checkSpaceReserved(existingDir(dir), size, 0, minMB)
