@@ -221,6 +221,7 @@ func (m *Manager) SyncOnce(ctx context.Context) (int, error) {
 		}
 	}
 	m.balanceSpace(ctx, observed)
+	m.keepEarlyMarks(dls)
 	return active, errors.Join(errs...)
 }
 
