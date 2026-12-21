@@ -61,7 +61,7 @@ func (m *Manager) adoptOutside(ctx context.Context) {
 	}
 	rs, err := db.QueryContext(ctx, `SELECT l.downloader_id, l.hash FROM client_links l
 		WHERE l.state = 'linked' AND l.title_id IS NOT NULL
-		AND lower(l.hash) NOT IN (SELECT lower(external_id) FROM downloads)
+		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.external_id IN (l.hash, lower(l.hash), upper(l.hash)))
 		AND EXISTS (SELECT 1 FROM items i JOIN slots s ON s.item_id = i.id WHERE i.title_id = l.title_id AND `+emptySlot+`)
 		ORDER BY l.downloader_id, l.hash`)
 	if err != nil {
@@ -76,6 +76,10 @@ func (m *Manager) adoptOutside(ctx context.Context) {
 		}
 	}
 	rs.Close()
+	if err := rs.Err(); err != nil {
+		log.Printf("downloads: reading outside torrents to import: %v", err)
+		return
+	}
 	taken := 0
 	views := map[int64]SyncView{}
 	for _, l := range links {
@@ -136,7 +140,7 @@ func (m *Manager) adoptTorrent(ctx context.Context, dr domain.Downloader, hash s
 		var n int
 		var slotsJSON, name, kind string
 		var titleID int64
-		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM downloads WHERE lower(external_id) = lower(?)", hash).Scan(&n); err != nil || n > 0 {
+		if err := tx.QueryRowContext(ctx, "SELECT COUNT(*) FROM downloads WHERE external_id IN (?, ?, ?)", hash, strings.ToLower(hash), strings.ToUpper(hash)).Scan(&n); err != nil || n > 0 {
 			return err
 		}
 		if err := tx.QueryRowContext(ctx, `SELECT l.slot_ids, l.name, l.title_id, t.kind FROM client_links l JOIN titles t ON t.id = l.title_id
