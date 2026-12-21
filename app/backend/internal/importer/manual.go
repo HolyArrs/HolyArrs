@@ -77,9 +77,9 @@ func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFo
 		var n int
 		// A found note whose episodes are all still empty does not count: the import links it.
 		if db.QueryRowContext(ctx, `SELECT count(*) FROM files f JOIN versions v ON v.id = f.version_id
-			WHERE v.library_folder_id = ? AND f.relative_path = ? AND f.state = 'present' AND f.slot_ids != '[]'
+			WHERE v.library_folder_id = ? AND lower(f.relative_path) = lower(?) AND f.relative_path = ? AND f.state IN ('present', 'missing') AND f.state = 'present' AND f.slot_ids != '[]'
 			AND NOT (f.origin = 'found' AND NOT EXISTS (SELECT 1 FROM json_each(f.slot_ids) j JOIN slots s ON s.id = j.value WHERE s.file_id IS NOT NULL))`,
-			lf.ID, filepath.ToSlash(rel)).Scan(&n) == nil && n > 0 {
+			lf.ID, filepath.ToSlash(rel), filepath.ToSlash(rel)).Scan(&n) == nil && n > 0 {
 			return true
 		}
 	}
