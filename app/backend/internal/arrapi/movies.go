@@ -297,7 +297,7 @@ func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, arg
 	if err != nil {
 		return nil, err
 	}
-	fs, err := library.MovieMainFiles(ctx, db, ids)
+	fs, err := library.MovieFileRecords(ctx, db, ids)
 	if err != nil {
 		return nil, err
 	}
@@ -339,6 +339,8 @@ func (h *handler) loadMovies(ctx context.Context, lookup bool, where string, arg
 		if f, ok := fileOf[v.ID]; ok {
 			m.MovieFileID, m.MovieFile = f.ID, mediaFileOf(h.side, f, lf.Path, v.FolderName)
 			m.MovieFile.MovieID = t.ID
+		}
+		if f, ok := fileOf[v.ID]; ok && f.State == "present" {
 			st.MovieFileCount, st.SizeOnDisk = 1, f.Size
 			if f.Group != nil {
 				st.ReleaseGroups = []string{*f.Group}

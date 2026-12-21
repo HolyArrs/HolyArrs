@@ -107,8 +107,18 @@ func MainFileOfItems(ctx context.Context, q database.Lister, itemIDs []int64) (m
 
 // MovieMainFiles reads the Files held in the main Version of the given movies.
 func MovieMainFiles(ctx context.Context, q database.Lister, titleIDs []int64) ([]mediafiles.File, error) {
+	return movieFileRecords(ctx, q, titleIDs, "state = 'present'")
+}
+
+// MovieFileRecords includes missing files still assigned to the main Version.
+// A downloader needs the path and id to reconcile a link it removes.
+func MovieFileRecords(ctx context.Context, q database.Lister, titleIDs []int64) ([]mediafiles.File, error) {
+	return movieFileRecords(ctx, q, titleIDs, "state IN ('present', 'missing')")
+}
+
+func movieFileRecords(ctx context.Context, q database.Lister, titleIDs []int64, state string) ([]mediafiles.File, error) {
 	return database.Select[mediafiles.File](ctx, q, "files", `id IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
-		JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`) AND state = 'present'`)
+		JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`) AND `+state)
 }
 
 // SeasonCount is what the episodes of one season add up to.

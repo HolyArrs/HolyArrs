@@ -90,7 +90,7 @@ func (h *handler) deleteMovieFile(w http.ResponseWriter, r *http.Request) {
 		message(w, http.StatusConflict, filesOff)
 		return
 	}
-	_, err = h.Library.RemoveFileOf(ctx, movie, id, library.RemoveChoice{DeleteFiles: true}, true, actor(r))
+	_, err = h.Library.RemoveMovieFile(ctx, movie, id, actor(r))
 	h.answerFileDelete(w, id, err)
 }
 

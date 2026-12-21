@@ -147,6 +147,8 @@ When a file loses articles, InfiniDysk can find its import in History and mark t
 
 If you want InfiniDysk to delete a broken file when a replacement takes too long, enable **Let these apps delete files** in Settings > API. This permission applies to other connected apps too. Verification works with it off.
 
+When InfiniDysk removes a dead link, it asks HolyArrs to clear the file record before it searches for a replacement. With **Let these apps delete files** on, the Sonarr and Radarr APIs accept that request even if a rescan already marked the file missing. There is no copy to restore from Recently deleted. Protected files and look-only folders stay protected.
+
 ## Unpackerr
 
 You don't need it. HolyArrs unpacks RAR sets itself during import, and imports only the files the download listed, so files Unpackerr unpacks beside them are never imported.
