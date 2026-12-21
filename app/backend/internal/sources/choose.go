@@ -300,26 +300,23 @@ func (s *Searcher) TurnDown(ctx context.Context, releaseID int64, reason string,
 
 // TurnDownFor rejects a Release for one Slot, or for all when slotID is 0. Slots that were holding it go back to looking.
 func (s *Searcher) TurnDownFor(ctx context.Context, releaseID, slotID int64, reason string, by domain.Actor) error {
-	var rel domain.Release
-	if err := database.Get(ctx, s.Store.Read(), "releases", releaseID, &rel); err != nil {
-		return ErrNoRelease
-	}
-	if slotID > 0 && len(rel.MatchedSlotIDs) > 0 && !slices.Contains(rel.MatchedSlotIDs, slotID) {
-		return ErrNoSlot
-	}
+	return s.TurnDownIf(ctx, releaseID, slotID, reason, by, nil)
+}
+
+// TurnDownIf is TurnDownFor with a check in the same transaction. A failed
+// check leaves the Release alone and publishes no events.
+func (s *Searcher) TurnDownIf(ctx context.Context, releaseID, slotID int64, reason string, by domain.Actor, check func(*sql.Tx) error) error {
 	if reason == "" {
 		reason = "turned down by hand"
 	}
+	var rel domain.Release
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		if err := markTurnedDownTx(tx, rel.ID, reason, by); err != nil {
-			return err
-		}
-		if slotID > 0 {
-			if err := setTurnedDownSlotsTx(tx, rel.ID, append(TurnedDownSlots(rel), slotID)); err != nil {
+		if check != nil {
+			if err := check(tx); err != nil {
 				return err
 			}
 		}
-		return unholdTx(tx, rel.ID, "Held Release turned down", by)
+		return turnDownTx(ctx, tx, releaseID, slotID, reason, by, &rel)
 	})
 	if err != nil {
 		return err
@@ -564,7 +561,9 @@ func (s *Searcher) packSlots(ctx context.Context, rel domain.Release) (out []int
 	if kind != "show" && kind != "artist" {
 		return nil, nil, kind
 	}
-	jr := mediafiles.ReleaseFacts{Name: rel.Name, Parse: releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Show: kind == "show", Music: kind == "artist"}), Size: rel.Size, Protocol: rel.Protocol}
+	// The report's audio counts here too, as it did when the Release was judged.
+	p := withSourceAudio(releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Show: kind == "show", Music: kind == "artist"}), Item{Audio: storedAudio(rel.Parsed)})
+	jr := mediafiles.ReleaseFacts{Name: rel.Name, Parse: p, Size: rel.Size, Protocol: rel.Protocol}
 	ups := s.policyUpgrades(ctx, rel.Name, rel.MatchedSlotIDs)
 	for _, id := range rel.MatchedSlotIDs {
 		if !s.takesPick(ctx, id) || turnedDownFor(rel, id) {

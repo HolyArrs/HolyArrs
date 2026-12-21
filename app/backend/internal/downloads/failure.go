@@ -176,8 +176,18 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 	if !removable(d.State) {
 		return "", ErrNotActive
 	}
-	if d.State == "failed" && readOnlyFor(dr) {
-		gone = true
+	// On a Downloader HolyArrs may only read, an ended job leaves only
+	// HolyArrs: its record ends and the job is hidden from Downloads, while
+	// the Downloader keeps it (#2547).
+	hide := false
+	if !gone && readOnlyFor(dr) && (d.State == "failed" || finishedState(d.State)) {
+		if finishedState(d.State) {
+			if err := m.doneSettled(ctx, d, &c); err != nil {
+				return "", err
+			}
+		}
+		gone, hide = true, d.ExternalID != ""
+		c.InClient, c.DeleteFiles = InClientLeave, false
 	}
 	// A running download on a Downloader HolyArrs may only read stays:
 	// removing it here would end HolyArrs' record while it goes on there.
@@ -238,6 +248,11 @@ func (m *Manager) RemoveSaid(ctx context.Context, downloadID int64, c RemoveChoi
 		}
 		if err := database.Update(tx, "downloads", &next, by); err != nil {
 			return err
+		}
+		if hide {
+			if err := hideItem(tx, d.DownloaderID, d.ExternalID, database.FormatTime(cleanNow)); err != nil {
+				return err
+			}
 		}
 		if !gone {
 			pending := 0
@@ -569,15 +584,18 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 		}
 	}
 	m.eventWith(ctx, &next, kind, summary, extra)
-	leave := next.State == "failed" && st.removeFailed && !st.removeStalled && (stalled || st.deadRule)
+	// Only a torrent has anything to seed; a stalled Usenet job is removed whatever the setting says.
+	leave := next.State == "failed" && st.removeFailed && !st.removeStalled && dr.Protocol == "torrent" && (stalled || st.deadRule)
 	if leave {
 		m.event(ctx, &next, "download_changed", "Left in "+dr.Name+" to keep seeding (Remove stalled and dead torrents is off)")
 	}
 	if next.State == "failed" && st.removeFailed && !leave {
 		if e, err := m.engine(ctx, dr); err == nil {
-			// Keep the files when the client itself reported the failure, so the user can look at them.
+			// Keep the files when a torrent client itself reported the failure, so the user can look at them.
+			// Usenet failures leave broken chunks in the client's incomplete folder once the history entry is removed.
 			// A stall keeps them too: the download may only have paused.
-			deleteFiles, kept := !strings.HasPrefix(reason, clientSaysPrefix) && !stalled, ""
+			clientKept := strings.HasPrefix(reason, clientSaysPrefix) && dr.Protocol != "usenet"
+			deleteFiles, kept := !clientKept && !stalled, ""
 			if deleteFiles {
 				if kept = m.sharedKeep(ctx, e, dr, []string{next.ExternalID})[next.ExternalID]; kept != "" {
 					deleteFiles = false
@@ -587,7 +605,12 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 				why := kept
 				m.event(ctx, &next, "download_changed", "Download removed; its files were kept: "+why)
 			}
-			if err := e.Remove(ctx, next.ExternalID, deleteFiles); err != nil && !errors.Is(err, ErrNotFound) {
+			err := e.Remove(ctx, next.ExternalID, deleteFiles)
+			if deleteFiles && errors.Is(err, ErrNotSupported) {
+				// A Downloader that cannot delete files still drops the failed job.
+				err = e.Remove(ctx, next.ExternalID, false)
+			}
+			if err != nil && !errors.Is(err, ErrNotFound) {
 				m.event(ctx, &next, "download_not_removed", fmt.Sprintf("Could not remove the failed download from %s: %v", dr.Name, firstLine(err.Error())))
 			}
 		}
