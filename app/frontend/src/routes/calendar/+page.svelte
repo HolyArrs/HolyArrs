@@ -417,6 +417,7 @@
 
 {#snippet typeSeg(primary: boolean)}
 	<SegmentedControl
+		fit
 		label={t('discover.calendar.moviesShowsOrMusic')}
 		testid={primary ? 'cal-titles' : undefined}
 		value={which}
