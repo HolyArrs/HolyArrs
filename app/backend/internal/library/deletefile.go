@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"errors"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -123,7 +124,12 @@ func leftoverCopy(f mediafiles.File, c RemoveChoice) bool {
 // again, and Keep up to date goes off for them only when the owner chose
 // that for files deleted from disk. The show stays.
 func (s *Service) RemoveEpisodeFile(ctx context.Context, showID, fileID int64, by domain.Actor) (RemovePlan, error) {
-	return s.removeOneFile(ctx, "show", showID, fileID, RemoveChoice{DeleteFiles: true}, true, by)
+	return s.removeOneFile(ctx, "show", showID, fileID, RemoveChoice{DeleteFiles: true, arrFile: true}, true, by)
+}
+
+// RemoveMovieFile handles a single file delete from the Radarr API.
+func (s *Service) RemoveMovieFile(ctx context.Context, movieID, fileID int64, by domain.Actor) (RemovePlan, error) {
+	return s.removeOneFile(ctx, "movie", movieID, fileID, RemoveChoice{DeleteFiles: true, arrFile: true}, true, by)
 }
 
 func (s *Service) removeOneFile(ctx context.Context, kind string, titleID, fileID int64, c RemoveChoice, apply bool, by domain.Actor) (RemovePlan, error) {
@@ -137,15 +143,21 @@ func (s *Service) removeOneFile(ctx context.Context, kind string, titleID, fileI
 	if p.Skipped {
 		return p, ErrProtectedFile
 	}
-	if len(p.Held) == 0 {
+	if len(p.Held) == 0 && p.absent == nil {
 		why := "it is kept"
 		if len(p.Kept) > 0 {
 			why = p.Kept[0].Why
 		}
 		return p, ErrFileKept{Why: why}
 	}
-	if err := s.holdFiles(ctx, &p, t.ID, by); err != nil {
-		return p, err
+	var removed RemoveFile
+	if p.absent != nil {
+		removed = *p.absent
+	} else {
+		if err := s.holdFiles(ctx, &p, t.ID, by); err != nil {
+			return p, err
+		}
+		removed = p.Held[0]
 	}
 	// The episodes the file held, named for hooks, alerts and media
 	// servers, read before its Slots are emptied.
@@ -166,20 +178,29 @@ func (s *Service) removeOneFile(ctx context.Context, kind string, titleID, fileI
 		return p, nil
 	}
 	var lf mediafiles.LibraryFolder
-	if database.Get(ctx, s.Store.Read(), "library_folders", p.Held[0].LibraryFolderID, &lf) == nil {
+	if database.Get(ctx, s.Store.Read(), "library_folders", removed.LibraryFolderID, &lf) == nil {
 		if err := s.unkeepDeleted(ctx, lf, f, by); err != nil {
 			return p, err
 		}
 	}
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
+		if p.absent != nil {
+			// Free the original path for a replacement without inventing a held copy.
+			gone := importer.GoneDir + "/" + f.RelativePath + "~" + strconv.FormatInt(f.ID, 10)
+			if err := s.markRemovedTx(ctx, tx, f.ID, gone, by); err != nil {
+				return err
+			}
+		}
 		return mediafiles.EmptySlotsOfFileTx(ctx, tx, f.ID, "its file was deleted", s.now(), by)
 	})
 	if err != nil {
 		return p, err
 	}
-	s.removeEmptyFolders(ctx, t.ID, p.Held, false)
+	if p.absent == nil {
+		s.removeEmptyFolders(ctx, t.ID, p.Held, false)
+	}
 	p.Applied = true
-	data := map[string]any{"file_id": f.ID, "path": f.RelativePath, "held_path": p.Held[0].To, "delete_files": true, "held": len(p.Held)}
+	data := map[string]any{"file_id": f.ID, "path": f.RelativePath, "held_path": removed.To, "delete_files": true, "held": len(p.Held)}
 	ev := &domain.Event{Actor: by, Kind: domain.EventMovieFileRemoved, TitleID: &t.ID, Summary: "Deleted " + filepath.Base(f.RelativePath) + " of " + t.Name,
 		Data: data, GroupKey: GroupKey(t.ID)}
 	if kind == "show" {

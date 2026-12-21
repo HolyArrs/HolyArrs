@@ -67,6 +67,24 @@ func EpisodeRows(ctx context.Context, q database.Lister, f EpisodeFilter) ([]med
 		where+" ORDER BY title_id, json_extract(numbers, '$.season'), json_extract(numbers, '$.episode')", f.Args...)
 }
 
+// ItemsOfMainFile lists the items a File holds in its title's main Version.
+func ItemsOfMainFile(ctx context.Context, q database.Lister, fileID int64) ([]int64, error) {
+	rows, err := q.QueryContext(ctx, `SELECT s.item_id FROM slots s JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE s.file_id = ?`, fileID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []int64
+	for rows.Next() {
+		var id int64
+		if err := rows.Scan(&id); err != nil {
+			return nil, err
+		}
+		out = append(out, id)
+	}
+	return out, rows.Err()
+}
+
 // MainFileOfItems says which File each of the items holds in its title's main
 // Version; an item without a File is left out.
 func MainFileOfItems(ctx context.Context, q database.Lister, itemIDs []int64) (map[int64]int64, error) {
@@ -89,8 +107,18 @@ func MainFileOfItems(ctx context.Context, q database.Lister, itemIDs []int64) (m
 
 // MovieMainFiles reads the Files held in the main Version of the given movies.
 func MovieMainFiles(ctx context.Context, q database.Lister, titleIDs []int64) ([]mediafiles.File, error) {
+	return movieFileRecords(ctx, q, titleIDs, "state = 'present'")
+}
+
+// MovieFileRecords includes missing files still assigned to the main Version.
+// A downloader needs the path and id to reconcile a link it removes.
+func MovieFileRecords(ctx context.Context, q database.Lister, titleIDs []int64) ([]mediafiles.File, error) {
+	return movieFileRecords(ctx, q, titleIDs, "state IN ('present', 'missing')")
+}
+
+func movieFileRecords(ctx context.Context, q database.Lister, titleIDs []int64, state string) ([]mediafiles.File, error) {
 	return database.Select[mediafiles.File](ctx, q, "files", `id IN (SELECT s.file_id FROM slots s JOIN items i ON i.id = s.item_id
-		JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`) AND state = 'present'`)
+		JOIN versions v ON v.id = s.version_id AND v.is_main = 1 WHERE i.kind = 'movie' AND s.file_id IS NOT NULL AND i.title_id IN `+idTuple(titleIDs)+`) AND `+state)
 }
 
 // SeasonCount is what the episodes of one season add up to.

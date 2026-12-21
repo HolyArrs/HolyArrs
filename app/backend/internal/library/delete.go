@@ -35,6 +35,8 @@ var ErrProtectedCopy = errors.New("a protected copy is retained; the whole title
 // Library. Both are off by default: files stay on disk, and lists may add
 // the movie again.
 type RemoveChoice struct {
+	// An Arr may have already unlinked the file before asking us to delete it.
+	arrFile               bool
 	DeleteFiles           bool `json:"delete_files"`
 	NeverAdd              bool `json:"never_add"`
 	AcknowledgeProtection bool `json:"acknowledge_protection"`
@@ -79,6 +81,7 @@ var deleteHeld = removeInPlace
 
 // RemovePlan says what deleting a movie does.
 type RemovePlan struct {
+	absent  *RemoveFile
 	TitleID int64  `json:"title_id"`
 	Name    string `json:"name"`
 	// Scope is what is deleted: title (the whole movie or show), season or
@@ -180,6 +183,12 @@ func planFile(ctx context.Context, db Reader, p *RemovePlan, t mediafiles.Title,
 		rf.Why, rf.Reason = "kept: the Library folder is look-only; HolyArrs never deletes files there", "look_only"
 	case f.Origin != "imported" && f.Origin != "adopted" && !leftoverCopy(f, c):
 		rf.Why, rf.Reason = "kept: found on disk, not imported or adopted; HolyArrs never deletes it", "found"
+	case c.arrFile && f.Role == "main" && missingForRemoval(lf.Path, f.RelativePath):
+		if err := importer.FolderThere(ctx, db, lf); err != nil {
+			return err
+		}
+		p.absent = &rf
+		return nil
 	case f.State == "missing" || (p.Scope == "title" || p.Scope == "version") && missingForRemoval(lf.Path, f.RelativePath):
 		rf.Why, rf.Reason = "kept: the file is not on disk", "missing"
 	default:
@@ -422,6 +431,17 @@ func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []
 	}
 }
 
+// Built-in tracks leave with the video. Beside subtitles keep their own state
+// until their files are moved or removed.
+func (s *Service) markRemovedTx(ctx context.Context, tx *sql.Tx, fileID int64, rel string, by domain.Actor) error {
+	now := s.now()
+	if err := mediafiles.MarkFileGoneTx(tx, fileID, rel, now, by); err != nil {
+		return err
+	}
+	_, err := tx.ExecContext(ctx, "UPDATE subtitles SET state = 'gone', updated_at = ? WHERE file_id = ? AND state = 'present' AND place <> 'beside'", database.FormatTime(now), fileID)
+	return err
+}
+
 // holdFiles moves each held File of a plan to the holding folder, or deletes
 // it in place when DeleteAtOnce is set. Each row updates first: a stop between
 // the two leaves the file where it was, never lost. On a failure the rest stay
@@ -436,14 +456,7 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			}
 		}
 		err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-			_, err := tx.Exec("UPDATE files SET state = 'gone', relative_path = ?, updated_at = ?, updated_by = ? WHERE id = ?",
-				targetRel, database.FormatTime(s.now()), ActorText(by), h.FileID)
-			if err == nil {
-				// Built-in tracks leave with the video; a beside subtitle's
-				// row changes only once that subtitle has moved or been removed (below).
-				_, err = tx.Exec("UPDATE subtitles SET state = 'gone', updated_at = ? WHERE file_id = ? AND state = 'present' AND place <> 'beside'", database.FormatTime(s.now()), h.FileID)
-			}
-			return err
+			return s.markRemovedTx(ctx, tx, h.FileID, targetRel, by)
 		})
 		if err != nil {
 			return err
