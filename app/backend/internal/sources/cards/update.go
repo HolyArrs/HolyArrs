@@ -31,12 +31,12 @@ const (
 	// CheckEvery is how often the list is fetched again.
 	CheckEvery  = 24 * time.Hour
 	maxListSize = 4 << 20
-	savedName   = "cards.signed.json"
+	savedName   = "indexers.json"
 )
 
 // pinnedKeys are the ed25519 public keys (base64) a downloaded card list must
-// be signed with. The private key is the CARDS_SIGNING_KEY secret of the
-// indexers repo; with no keys here no list is accepted.
+// be signed with. The private key is the INDEXER_SIGNING_KEY secret of the
+// HolyArrs-Indexers repo; with no keys here no list is accepted.
 var pinnedKeys = []string{
 	"7cnIhtBbgmQ+VR1UFoP9k1dmFyrN28d9ckPuVBCz4CQ=", // main
 }
