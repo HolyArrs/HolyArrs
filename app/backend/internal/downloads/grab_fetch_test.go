@@ -263,7 +263,7 @@ func publicFileServer(t *testing.T, body []byte) {
 
 // uploadOnlySab answers as RundfunkArr does (#2164): its SABnzbd side takes uploads only, has no
 // category list, and says "Invalid mode" with a 400 to any call it lacks. It is also the indexer.
-func uploadOnlySab(t *testing.T, nzb string, addURLStatus int) (srv *httptest.Server, uploads *[]string, reads *int) {
+func uploadOnlySab(t *testing.T, nzb string, addURLStatuses ...int) (srv *httptest.Server, uploads *[]string, reads *int) {
 	uploads, reads = &[]string{}, new(int)
 	srv = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		if r.URL.Path == "/nzb" {
@@ -274,8 +274,8 @@ func uploadOnlySab(t *testing.T, nzb string, addURLStatus int) (srv *httptest.Se
 		switch mode := r.URL.Query().Get("mode"); {
 		case mode == "queue", mode == "history":
 			_, _ = w.Write([]byte(`{"queue":{"slots":[],"paused":false},"history":{"slots":[]}}`))
-		case mode == "addurl" && addURLStatus != http.StatusBadRequest:
-			w.WriteHeader(addURLStatus)
+		case mode == "addurl" && len(addURLStatuses) > 0 && addURLStatuses[0] != http.StatusBadRequest:
+			w.WriteHeader(addURLStatuses[0])
 		case mode == "addfile" && r.Method == http.MethodPost:
 			f, _, err := r.FormFile("name")
 			if err != nil {
@@ -335,7 +335,7 @@ func TestGrabUploadsToASabThatTakesNoAddress(t *testing.T) {
 
 // A followed group's Release goes out as an outside download, with no Slot; it is uploaded too.
 func TestSendOutsideUploadsToASabThatTakesNoAddress(t *testing.T) {
-	srv, uploads, _ := uploadOnlySab(t, `<nzb><file/></nzb>`, http.StatusBadRequest)
+	srv, uploads, _ := uploadOnlySab(t, `<nzb><file/></nzb>`)
 	w, m := setup(t)
 	err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
 		_, err := tx.Exec("UPDATE downloaders SET adapter = 'sabnzbd', protocol = 'usenet', writable = 1, url = ?", srv.URL)
