@@ -631,8 +631,10 @@ func (im *Importer) importBackoff(ctx context.Context, downloadID int64) (bool, 
 // finished is dropped while an early import still runs, and that one may
 // have read the download before it finished.
 func earlyLeftDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
-	return idsOf(ctx, db, `SELECT DISTINCT d.id FROM downloads d, json_each(d.slot_ids) j JOIN slots s ON s.id = j.value
-		WHERE d.state IN ('finished', 'seeding') AND s.state = 'downloading' AND s.active_download_id = d.id
+	return idsOf(ctx, db, `SELECT DISTINCT d.id FROM slots s
+		CROSS JOIN downloads d ON d.id = s.active_download_id
+		WHERE s.state = 'downloading' AND d.state IN ('finished', 'seeding')
+		AND EXISTS (SELECT 1 FROM json_each(d.slot_ids) j WHERE j.value = s.id)
 		AND COALESCE(json_array_length(d.pack_files), 0) = 0 AND json_array_length(d.slot_ids) > 1
 		AND EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('done', 'partly_done'))
 		AND NOT EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('approved', 'placing', 'waiting_for_you'))
@@ -645,6 +647,13 @@ func earlyLeftDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
 // importing while no import job waits or runs for them: the app stopped
 // between waking the Slot and queueing its import, or the job was cancelled.
 func importingDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
+	var anyImporting int
+	if err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots WHERE state = 'importing')`).Scan(&anyImporting); err != nil {
+		return nil, err
+	}
+	if anyImporting == 0 {
+		return nil, nil
+	}
 	return idsOf(ctx, db, `SELECT DISTINCT d.id FROM downloads d, json_each(d.slot_ids) j JOIN slots s ON s.id = j.value
 		WHERE d.state IN ('finished', 'seeding') AND s.state = 'importing' AND (s.active_download_id IS NULL OR s.active_download_id = d.id)
 		AND NOT EXISTS (SELECT 1 FROM jobs q WHERE q.kind = ? AND q.state IN ('queued', 'running')
@@ -656,6 +665,14 @@ func importingDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
 // gave up after it began placing: their Slots wait on that card, and a later
 // try finishes what the fault cut short.
 func gaveUpDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
+	var anyGaveUp int
+	if err := db.QueryRowContext(ctx, `SELECT EXISTS (SELECT 1 FROM slots s JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
+		WHERE s.state = 'needs_a_decision' AND s.last_reason = ? AND t.kind IN ('show', 'artist'))`, gaveUpWhy).Scan(&anyGaveUp); err != nil {
+		return nil, err
+	}
+	if anyGaveUp == 0 {
+		return nil, nil
+	}
 	return idsOf(ctx, db, `SELECT DISTINCT d.id FROM downloads d, json_each(d.slot_ids) j JOIN slots s ON s.id = j.value
 		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
 		WHERE d.state IN ('finished', 'seeding') AND s.state = 'needs_a_decision' AND s.last_reason = ? AND t.kind IN ('show', 'artist')
@@ -671,10 +688,14 @@ func gaveUpDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
 // cleaned meanwhile) and no import job waits or runs for.
 func importingWithoutDownload(ctx context.Context, db *sql.DB) ([]int64, error) {
 	return idsOf(ctx, db, `SELECT s.id FROM slots s WHERE s.state = 'importing'
-		AND NOT EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j WHERE j.value = s.id
-			AND (s.active_download_id IS NULL OR s.active_download_id = d.id) AND d.state IN ('finished', 'seeding', 'sent', 'queued', 'downloading', 'stalled', 'paused'))
-		AND NOT EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j, jobs q WHERE j.value = s.id AND q.kind = ? AND q.state IN ('queued', 'running')
-			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = d.id)
+		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE s.active_download_id IS NOT NULL AND d.id = s.active_download_id
+			AND d.state IN ('finished', 'seeding', 'sent', 'queued', 'downloading', 'stalled', 'paused')
+			AND EXISTS (SELECT 1 FROM json_each(d.slot_ids) j WHERE j.value = s.id))
+		AND NOT EXISTS (SELECT 1 FROM downloads d, json_each(d.slot_ids) j WHERE s.active_download_id IS NULL AND j.value = s.id
+			AND d.state IN ('finished', 'seeding', 'sent', 'queued', 'downloading', 'stalled', 'paused'))
+		AND NOT EXISTS (SELECT 1 FROM jobs q CROSS JOIN downloads d ON d.id = json_extract(q.subject, '$.id')
+			WHERE q.kind = ? AND q.state IN ('queued', 'running') AND json_extract(q.subject, '$.type') = 'download'
+			AND EXISTS (SELECT 1 FROM json_each(d.slot_ids) j WHERE j.value = s.id))
 		ORDER BY s.id`, KindImport)
 }
 
