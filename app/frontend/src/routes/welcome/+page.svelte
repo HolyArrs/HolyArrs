@@ -751,9 +751,9 @@
 		/* The one setup card (setup-glass.css): the same box as the sign-in page's setup steps, centred inside the frame. The step's own content scrolls inside it if it ever runs long; the page never does. */
 		.welcome.over-art { width: 100%; min-height: 100dvh; padding: 0; display: grid; place-items: center; }
 		:global(main:has(> .welcome.over-art)) { padding: 0; }
-		/* Title at the same spot as the sign-in page's setup steps: 56 px under the step bar's 20 px margin. */
-		.glass .head { margin: clamp(24px, 4vh, 56px) 0 18px; }
-		.sheet.glass { box-sizing: border-box; width: var(--setup-w); height: var(--setup-h); display: flex; flex-direction: column; overflow: hidden; }
+		/* Title at the same spot as the sign-in page's setup steps (setup-glass.css). */
+		.glass .head { margin: var(--setup-top) 0 18px; }
+		.glass .corner { top: calc(var(--setup-pad) - 2px); } .sheet.glass { box-sizing: border-box; padding-block: var(--setup-pad); width: var(--setup-w); height: var(--setup-h); display: flex; flex-direction: column; overflow: hidden; }
 		.sheet.glass > :global(.card) { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
 		/* No big gaps: each step's content is one centred group in the card, at a size that fills it (scales with the window height so 900 px still fits). */
 		.sheet.glass > :global(.card) { display: flex; flex-direction: column; justify-content: flex-start; }

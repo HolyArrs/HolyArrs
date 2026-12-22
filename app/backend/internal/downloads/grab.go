@@ -518,7 +518,7 @@ func (m *Manager) giveUp(ctx context.Context, slotID, releaseID int64, reason st
 }
 
 func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor, extra ...map[string]any) {
-	freed := false
+	freed, to := false, mediafiles.SlotWanted
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
 		res, err := tx.ExecContext(ctx, "UPDATE slots SET chosen_release_id = NULL WHERE id = ? AND state = 'chosen' AND chosen_release_id = ?", slotID, releaseID)
 		if err != nil {
@@ -546,12 +546,18 @@ func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason
 		if _, err := tx.ExecContext(ctx, "UPDATE slots SET active_download_id = NULL WHERE id = ? AND active_download_id IS NOT NULL AND "+endedDownloadSQL("slots.active_download_id"), slotID); err != nil {
 			return err
 		}
-		return mediafiles.MoveSlotTx(tx, slotID, mediafiles.SlotWanted, "not sent: "+reason, by)
+		// One that still runs keeps it: the Slot goes back to waiting for it.
+		if _, active, _, err := mediafiles.SlotDownloadTx(tx, slotID); err != nil {
+			return err
+		} else if active.Valid {
+			to = mediafiles.SlotStalled
+		}
+		return mediafiles.MoveSlotTx(tx, slotID, to, "not sent: "+reason, by)
 	})
 	if err != nil || !freed {
 		return
 	}
-	m.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotWanted, "reason": reason, "not_sent": true})
+	m.publish("slot", map[string]any{"id": slotID, "state": to, "reason": reason, "not_sent": true})
 	m.notSentEvent(ctx, slotID, releaseID, reason, by, extra...)
 	if turnDown && m.OnFailed != nil {
 		m.OnFailed(ctx, slotID)

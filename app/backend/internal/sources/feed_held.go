@@ -11,28 +11,45 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 // Releases a Slot waits on: grabbing them, and freeing Slots whose wait failed.
 
 // freeFailedHeld sends Slots back to looking when the Release they wait
 // on was judged again and no longer passes. held maps each waiting Slot to
-// its Release; cands and vs are what was just judged.
+// its Release; cands and vs are what was just judged. Another Version waiting
+// on the same Release keeps its wait.
 func (s *Searcher) freeFailedHeld(ctx context.Context, by domain.Actor, held map[int64]int64, cands []found, vs []mediafiles.Verdict) error {
-	freed := map[int64]bool{}
-	for _, relID := range held {
-		if freed[relID] {
-			continue
-		}
+	for slotID, relID := range held {
 		for k := range cands {
 			if cands[k].relID != relID || vs[k].Passed {
 				continue
 			}
-			freed[relID] = true
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdTx(tx, relID, "Held Release no longer passes", by) }); err != nil {
+			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdVersionTx(tx, relID, slotID, "Held Release no longer passes", by) }); err != nil {
 				return err
 			}
 			break
+		}
+	}
+	return nil
+}
+
+// unholdVersionTx is unholdTx for every waiting Slot of this Slot's Version.
+func unholdVersionTx(tx *sql.Tx, releaseID, slotID int64, reason string, by domain.Actor) error {
+	list, err := mediafiles.SlotsHeldBy(tx, releaseID)
+	if err != nil {
+		return err
+	}
+	i := slices.IndexFunc(list, func(h mediafiles.HeldSlot) bool { return h.ID == slotID })
+	if i < 0 {
+		return nil // freed with another Slot
+	}
+	for _, h := range list {
+		if h.VersionID == list[i].VersionID {
+			if err := unholdTx(tx, releaseID, reason, by, h.ID); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
@@ -110,9 +127,7 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 			done[sl.ID] = true
 			continue
 		}
-		// A copy no longer kept up to date is not grabbed when its wait ends.
-		if c, err := s.loadSlot(ctx, sl.ID); err == nil && !slotKept(c) {
-			s.dropHeldNotKept(ctx, sl.ID, rel, by)
+		if s.dropHeldNotFor(ctx, sl.ID, rel, by) {
 			done[sl.ID] = true
 			continue
 		}
@@ -148,12 +163,9 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 					done[id] = true
 					continue
 				}
-				if id != sl.ID {
-					if c, err := s.loadSlot(ctx, id); err == nil && !slotKept(c) {
-						s.dropHeldNotKept(ctx, id, rel, by)
-						done[id] = true
-						continue
-					}
+				if id != sl.ID && s.dropHeldNotFor(ctx, id, rel, by) {
+					done[id] = true
+					continue
 				}
 				ok = append(ok, id)
 			}
@@ -181,6 +193,39 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 		}
 	}
 	return n, nil
+}
+
+// dropHeldNotFor takes a Slot out of its wait on rel when its copy no longer
+// wants it: the copy is not kept up to date, or it is the 4K copy and the
+// title's other copy covers the Release now.
+func (s *Searcher) dropHeldNotFor(ctx context.Context, slotID int64, rel domain.Release, by domain.Actor) bool {
+	c, err := s.loadSlot(ctx, slotID)
+	if err != nil {
+		return false
+	}
+	if !slotKept(c) {
+		s.dropHeldNotKept(ctx, slotID, rel, by)
+		return true
+	}
+	others, err := mediafiles.OtherCopies(ctx, s.Store.Read(), c.ver)
+	if err != nil {
+		return false
+	}
+	p := releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Show: c.ti.Kind == "show"})
+	why := mediafiles.LeftToOtherCopy(mediafiles.ReleaseFacts{Parse: p}, c.pr.Body, others[c.it.ID])
+	if why == "" {
+		return false
+	}
+	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
+		if err := unholdTx(tx, rel.ID, why, by, slotID); err != nil {
+			return err
+		}
+		if left, err := mediafiles.SlotsHeldBy(tx, rel.ID); err != nil || len(left) > 0 {
+			return err
+		}
+		return passOverHeldReleaseTx(tx, rel.ID, by)
+	})
+	return true
 }
 
 // heldNotKeptWhy is the reason on a Slot taken out of its wait because its

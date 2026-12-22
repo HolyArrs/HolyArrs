@@ -46,8 +46,14 @@
 	--setup-fr: 18px;
 	--setup-w: min(1180px, calc(100vw - 2 * (var(--setup-fr) + 120px)));
 	/* Never taller than the tallest step needs (Downloads, about 930 px), so a tall window does not leave big gaps. */
-	--setup-h: min(940px, calc(100dvh - 2 * (var(--setup-fr) + clamp(20px, 3.5vh, 40px))));
+	--setup-h: min(940px, calc(100dvh - 2 * (var(--setup-fr) + var(--setup-air))));
+	--setup-air: clamp(20px, 3.5vh, 40px);
+	/* The card's space above and below, and from the step bar to the title: the same on both pages, so titles never jump. */
+	--setup-pad: 34px;
+	--setup-top: clamp(24px, 4vh, 56px);
 }
+/* A laptop window at 125% or 150% scaling: less empty space round the header, so the step itself fits. */
+@media (min-width: 1100px) and (max-height: 740px) { :root { --setup-air: 8px; --setup-pad: 20px; --setup-top: 8px; } }
 @media (min-width: 1280px) { :root { --setup-fr: 22px; } }
 @media (min-width: 1440px) { :root { --setup-fr: 24px; } }
 @media (min-width: 1920px) { :root { --setup-fr: 32px; } }
@@ -95,6 +101,7 @@ html:has([data-signin-panel]) { scrollbar-gutter: auto; }
 .welcome.over-art[data-theme='light'] { --ink-2: #3a3a3c; --ink-ph: #5c5c60; }
 .welcome.over-art[data-theme='light'] .sheet.glass .input::placeholder { color: var(--ink-ph); opacity: 1; }
 .welcome.over-art[data-theme='light'] .sheet.glass :is(.hint, .muted, .alt, .tile-desc, .link, .quiet, .head p, .import-text span, .done-note, .app-count, .app-hint) { color: var(--ink-2); }
-@media (hover: hover) { .welcome.over-art[data-theme='light'] .sheet.glass :is(.alt, .quiet, .link):hover:not(:disabled) { color: var(--ink); } }
+.welcome.over-art[data-theme='light'] .sheet.glass :is(.skip-setup, .tiles .sub, .wants .none) { color: var(--ink-2); }
+@media (hover: hover) { .welcome.over-art[data-theme='light'] .sheet.glass :is(.alt, .quiet, .link, .skip-setup):hover:not(:disabled) { color: var(--ink); } }
 .welcome.over-art[data-theme='light'] .sheet.glass .tile { color: var(--ink-2); }
-.welcome.over-art[data-theme='light'] .sheet.glass .tile-label, .welcome.over-art[data-theme='light'] .sheet.glass .tile.on { color: var(--ink); }
+.welcome.over-art[data-theme='light'] .sheet.glass .tile-label, .welcome.over-art[data-theme='light'] .sheet.glass .tile.on, .welcome.over-art[data-theme='light'] .sheet.glass .tile.on .tile-desc { color: var(--ink); }

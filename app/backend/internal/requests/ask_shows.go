@@ -304,13 +304,10 @@ func covers(have, want []int) bool {
 	return true
 }
 
-// widen joins two season lists; either being the whole show gives the
-// whole show.
+// widen joins two season lists. An empty one adds nothing here: it is the
+// whole show only on an ask with no episodes, which widenParts checks.
 func widen(a, b []int) []int {
-	if len(a) == 0 || len(b) == 0 {
-		return []int{}
-	}
-	out := slices.Clone(a)
+	out := append([]int{}, a...)
 	for _, n := range b {
 		if !slices.Contains(out, n) {
 			out = append(out, n)
