@@ -32,8 +32,8 @@ const (
 var extraFileExts = map[string]bool{"log": true, "cue": true, "m3u": true, "m3u8": true, "jpg": true, "jpeg": true, "png": true,
 	"gif": true, "bmp": true, "webp": true, "nfo": true, "txt": true, "pdf": true, "sfv": true, "md5": true, "accurip": true}
 
-// albumLooking are the Slot states an album search can pick for. Failed, rejected and stalled tracks are tried again.
-var albumLooking = []mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected, mediafiles.SlotStalled}
+// albumLooking are the Slot states an album search can pick for. Failed and rejected tracks are tried again; a stalled one only by hand.
+var albumLooking = []mediafiles.SlotState{mediafiles.SlotWanted, mediafiles.SlotBetterWanted, mediafiles.SlotFailed, mediafiles.SlotRejected}
 
 // albumSet is one album of one artist with the tracks it is judged against. target holds the Slots this search is working for, and notOut those among them that are not out yet.
 type albumSet struct {
@@ -114,7 +114,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			continue
 		}
 		notOut := t.sl.State == mediafiles.SlotNotOutYet
-		if show || slices.Contains(albumLooking, t.sl.State) || notOut && (hand && !keptOnly || skipGate) {
+		if show || slices.Contains(albumLooking, t.sl.State) || hand && t.sl.State == mediafiles.SlotStalled || notOut && (hand && !keptOnly || skipGate) {
 			looking = append(looking, t)
 		}
 	}
@@ -138,7 +138,7 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 			if set.notOut[t.sl.ID] {
 				from = mediafiles.SlotNotOutYet
 			}
-			to := restSlotState(from, t.hasFile)
+			to := s.restSlot(ctx, t.sl, from, t.hasFile)
 			_ = mediafiles.MoveSlot(ctx, s.Store, t.sl.ID, to, reason, by)
 			s.publish("slot", map[string]any{"id": t.sl.ID, "state": to, "reason": reason})
 		}
@@ -423,6 +423,7 @@ func (s *Searcher) judgeAlbum(ctx context.Context, set albumSet, all []found, ha
 		vs[i] = mediafiles.Judge(rels[i], ss, set.pr.Body)
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
+	s.refuseLive(ctx, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	mediafiles.Rank(rels, vs, set.pr.Body)
 	return rels, vs

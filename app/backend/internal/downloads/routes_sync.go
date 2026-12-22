@@ -269,14 +269,20 @@ func (a *Web) MatchLinkOnly(ctx context.Context, downloaderID int64, key, name, 
 	// While an import from the old apps runs it waits: the import brings
 	// the title with its files, and a suggestion is matched again later.
 	if titleID == 0 && a.autoAddOn(ctx) && !parts.ImportRunning(ctx, db) {
-		// downloads_auto_add: add it the normal way (default folder and
-		// pick rules, no search; the files are already in the client).
-		// ensureTitle reuses a copy added before a restart, so never twice.
-		titleID, err = a.ensureTitle(ctx, c)
-		if err != nil && !isNoFolder(err) {
+		removed, err := a.removedTitle(ctx, c)
+		if err != nil {
 			return "", 0, err
 		}
-		added = err == nil && titleID != 0
+		if !removed {
+			// downloads_auto_add: add it the normal way (default folder and
+			// pick rules, no search; the files are already in the client).
+			// ensureTitle reuses a copy added before a restart, so never twice.
+			titleID, err = a.ensureTitle(ctx, c)
+			if err != nil && !isNoFolder(err) {
+				return "", 0, err
+			}
+			added = err == nil && titleID != 0
+		}
 	}
 	if titleID == 0 {
 		// A sure match not in the Library: suggested, waiting for a person
@@ -336,6 +342,18 @@ func (a *Web) libraryTitle(ctx context.Context, c Candidate) (int64, error) {
 		return library.TitleByTMDB(ctx, db, v)
 	}
 	return library.ShowByIDs(ctx, db, map[string]string{kind: v})
+}
+
+// removedTitle reports whether the candidate was previously deleted from the
+// Library, so automatic matching leaves it as a suggestion instead of
+// re-adding it.
+func (a *Web) removedTitle(ctx context.Context, c Candidate) (bool, error) {
+	db := a.Store.Read()
+	idKind, v, _ := strings.Cut(c.ID, ":")
+	if c.Kind == "movie" {
+		return library.RemovedTitleByID(ctx, db, "movie", "tmdb", v)
+	}
+	return library.RemovedTitleByID(ctx, db, c.Kind, idKind, v)
 }
 
 // Rematch makes every waiting or given-up item in the reader's match queue

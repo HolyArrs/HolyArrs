@@ -165,7 +165,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'the group {group} is blocked in these Pick rules': 'mediafiles',
 	// mediafiles judge.go and judge_steps.go: a Release's step, points and good-enough reasons; a {step} gap holds a
 	// ladder step as the Pick rules page names it (StepWord), and server-words.ts shows it in the picked language.
-	'{step} is allowed': 'mediafiles', '{step} is not allowed in these Pick rules': 'mediafiles',
+	'{step} is allowed': 'mediafiles', '{step} is not allowed in these Pick rules': 'mediafiles', '{step} is left to the other copy; this 4K copy waits for 2160p': 'mediafiles',
 	"{step} is lower than the current file's {step2}": 'mediafiles', 'reaches good enough, which starts at {step}': 'mediafiles',
 	'below good enough, which starts at {step}': 'mediafiles', 'below good enough, which needs {n} points': 'mediafiles',
 	'{n} points': 'mediafiles', '{n} points (needs at least {min})': 'mediafiles', '{n} points, needs at least {min}': 'mediafiles',
