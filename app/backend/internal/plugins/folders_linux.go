@@ -26,7 +26,8 @@ func folderID(path string) (dev, ino uint64, err error) {
 // way (openat2 RESOLVE_NO_SYMLINKS; older kernels check the path resolves
 // to itself) and checks it is still the same folder: the same device and
 // inode, or the very same mount (see mountOf; Unraid's mover changes the
-// inode of a user share's folder, a server restart its device).
+// inode of a user share's folder, a server restart its device). On NFS only
+// the device may differ.
 func openFolder(path string, dev, ino uint64, mount string) (*os.File, error) {
 	how := unix.OpenHow{Flags: unix.O_PATH | unix.O_DIRECTORY | unix.O_CLOEXEC, Resolve: unix.RESOLVE_NO_SYMLINKS | unix.RESOLVE_NO_MAGICLINKS}
 	fd, err := unix.Openat2(unix.AT_FDCWD, path, &how)
@@ -52,7 +53,7 @@ func openFolder(path string, dev, ino uint64, mount string) (*os.File, error) {
 	if uint64(st.Dev) == dev && st.Ino == ino {
 		return f, nil
 	}
-	if mount == "" || mountOf(f, path) != mount {
+	if mount == "" || mountOf(f, path) != mount || (onNFS(mount) && st.Ino != ino) {
 		f.Close()
 		return nil, fmt.Errorf("%s is another folder now", path)
 	}
@@ -67,8 +68,10 @@ var procRoot = "/proc/self"
 // the root of a shfs or mergerfs mount there: the filesystem type, its source and the
 // folder inside it that was mounted. Such a filesystem may give one folder a new inode at any time, while the mount
 // table still pins which folder is at path, and a mount point cannot be
-// renamed or replaced from inside the container. "" for anything else,
-// where only the inode identifies the folder.
+// renamed or replaced from inside the container. For a folder anywhere on an
+// NFS share it names the share, which stands in for the device: that is only
+// the number free on this host when the share was mounted. "" for anything
+// else, where only the device and inode identify the folder.
 func mountOf(f *os.File, path string) string {
 	info, err := os.ReadFile(fmt.Sprintf("%s/fdinfo/%d", procRoot, f.Fd()))
 	if err != nil {
@@ -91,6 +94,9 @@ func mountOf(f *os.File, path string) string {
 			continue
 		}
 		root := a[3]
+		if b[0] == "nfs" || b[0] == "nfs4" {
+			return b[0] + " " + b[1] + " " + root
+		}
 		// A whole filesystem (root "/") names no folder, and a deleted one
 		// is gone: both stay with the inode.
 		if unescapeMount(a[4]) != path || (b[0] != "fuse.shfs" && b[0] != "fuse.mergerfs") || root == "/" || strings.HasSuffix(root, "//deleted") {
