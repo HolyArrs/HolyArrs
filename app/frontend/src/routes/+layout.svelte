@@ -676,7 +676,7 @@
 					{#if s.label}<h3>{s.label}</h3>{/if}
 					<ul>
 						{#each s.items as item (item.href + item.label)}
-							<li><SidebarItem href={link(item.href)} label={item.label} icon={item.icon} current={here === item.href} badge={item.badge} badgeLabel={item.badgeLabel} onclick={() => (moreOpen = false)} /></li>
+							<li><SidebarItem href={link(item.href)} label={item.label} icon={item.icon} image={item.image} current={here === item.href} badge={item.badge} badgeLabel={item.badgeLabel} onclick={() => (moreOpen = false)} /></li>
 						{/each}
 					</ul>
 				</div>

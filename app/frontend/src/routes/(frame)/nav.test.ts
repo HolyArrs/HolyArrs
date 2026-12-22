@@ -172,6 +172,14 @@ describe('pinned plugin pages (#2147)', () => {
 	it('puts a page with no suggestion under one plugin heading', () => {
 		expect(at({ ...owner, pages: [page('b'), page('a')] }, 'plugin-')).toEqual(['+a', '+b']);
 	});
+	it("shows the plugin's own picture, and the plug without a usable one", () => {
+		const item = (plugin_icon?: string) => buildNav({ ...owner, pages: [{ ...page('p'), plugin_icon }] }).flatMap((s) => s.items).find((i) => i.href === '/add-ons/live/p');
+		expect(item('data:image/svg+xml;base64,AA==')?.image).toBe('data:image/svg+xml;base64,AA==');
+		for (const none of [undefined, '', 'https://example.com/x.png']) {
+			expect(item(none)).toMatchObject({ icon: 'plug' });
+			expect(item(none)?.image).toBeUndefined();
+		}
+	});
 	it('lists nothing unpinned and leaves no empty heading', () => {
 		expect(buildNav({ ...owner, pages: [page('a', { section: 'tv', heading: 'Live TV' }, false)] })).toEqual(buildNav(owner));
 	});

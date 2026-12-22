@@ -58,7 +58,10 @@ type Handlers struct {
 	// id; a Place with no section leaves the spot to the plugin.
 	Pinned func() map[string]map[string]Place
 	// Name is a plugin's display name; nil or "" leaves only its id.
-	Name     func(plugin string) string
+	Name func(plugin string) string
+	// Icon is a plugin's own picture as a data URL; nil or "" leaves the
+	// app's plug icon.
+	Icon     func(plugin string) string
 	notified notifyLimit
 }
 

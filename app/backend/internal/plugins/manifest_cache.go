@@ -72,6 +72,16 @@ func (e *Engine) DisplayName(id string) string {
 	return ""
 }
 
+// DisplayIcon is the picture in an installed plugin's signed manifest, a
+// data URL, or "" when it has none. Unlike the logo on the plugin list, every
+// signed-in person may see it.
+func (e *Engine) DisplayIcon(id string) string {
+	if m := e.readManifest(id); m != nil {
+		return m.Icon
+	}
+	return ""
+}
+
 func (e *Engine) readManifest(id string) *Manifest {
 	if !idRe.MatchString(id) {
 		return nil
