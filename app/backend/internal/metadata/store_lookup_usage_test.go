@@ -118,3 +118,97 @@ func mustUsage(t *testing.T, c LookupCache) []CacheUse {
 	}
 	return u
 }
+
+func TestLookupCacheUsagePlan(t *testing.T) {
+	c, s := usageCache(t)
+	ctx, now := context.Background(), time.Now()
+	for i := range 20 {
+		k := "details|m" + string(rune('a'+i))
+		if i%3 == 0 {
+			k = "plain" + string(rune('a'+i))
+		}
+		if err := c.Put(ctx, k, big(200), now, now.Add(time.Hour)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	wantUsage := mustUsage(t, c)
+	var wantTotal int64
+	if err := s.Read().QueryRowContext(ctx, lookupCacheTotalBytesSQL).Scan(&wantTotal); err != nil {
+		t.Fatal(err)
+	}
+
+	checkPlan := func(name, query string, forbid string) {
+		t.Helper()
+		rows, err := s.Read().QueryContext(ctx, "EXPLAIN QUERY PLAN "+query)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer rows.Close()
+		var details []string
+		for rows.Next() {
+			var id, parent, notused int
+			var detail string
+			if err := rows.Scan(&id, &parent, &notused, &detail); err != nil {
+				t.Fatal(err)
+			}
+			details = append(details, detail)
+		}
+		if err := rows.Err(); err != nil {
+			t.Fatal(err)
+		}
+		plan := strings.Join(details, " | ")
+		if !strings.Contains(plan, "lookup_cache_usage") {
+			t.Fatalf("%s plan did not use lookup_cache_usage: %s", name, plan)
+		}
+		if forbid != "" && strings.Contains(plan, forbid) {
+			t.Fatalf("%s plan unexpectedly contained %q: %s", name, forbid, plan)
+		}
+
+		// Confirm the statement never reads body blobs from the table cursor.
+		// In Usage, SQLite may seek table cursor 0 once per group to read key (col 0)
+		// for the output alias, so forbid any read of body (col 1) on cursor 0.
+		opRows, err := s.Read().QueryContext(ctx, "EXPLAIN "+query)
+		if err != nil {
+			t.Fatal(err)
+		}
+		defer opRows.Close()
+		for opRows.Next() {
+			var addr, p1, p2, p3, p5 int
+			var opcode string
+			var p4, comment sql.NullString
+			if err := opRows.Scan(&addr, &opcode, &p1, &p2, &p3, &p4, &p5, &comment); err != nil {
+				t.Fatal(err)
+			}
+			if opcode == "Column" && p1 == 0 && p2 == 1 {
+				t.Fatalf("%s plan read body blob from lookup_cache table: %s", name, plan)
+			}
+		}
+		if err := opRows.Err(); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	checkPlan("Usage", lookupCacheUsageSQL, "USE TEMP B-TREE FOR GROUP BY")
+	checkPlan("CapTo", lookupCacheTotalBytesSQL, "")
+
+	// Compare output against the unindexed table scan.
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.Exec("DROP INDEX lookup_cache_usage")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	gotUsage := mustUsage(t, c)
+	var gotTotal int64
+	if err := s.Read().QueryRowContext(ctx, lookupCacheTotalBytesSQL).Scan(&gotTotal); err != nil {
+		t.Fatal(err)
+	}
+	if len(gotUsage) != len(wantUsage) || gotTotal != wantTotal {
+		t.Fatalf("indexed vs unindexed mismatch: usage=%v vs %v total=%d vs %d", wantUsage, gotUsage, wantTotal, gotTotal)
+	}
+	for i := range wantUsage {
+		if wantUsage[i] != gotUsage[i] {
+			t.Fatalf("usage[%d] mismatch: indexed=%+v unindexed=%+v", i, wantUsage[i], gotUsage[i])
+		}
+	}
+}
