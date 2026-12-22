@@ -143,6 +143,65 @@ func newDirIndex(ents []os.DirEntry) *dirIndex {
 	return d
 }
 
+// entry checks name in the cached folder listing. ok is false when the
+// listing or name is non-ASCII, so callers fall back to the filesystem for
+// Unicode case folding.
+func (d *dirIndex) entry(name string) (exact os.DirEntry, anyCase bool, ok bool) {
+	if !d.ascii || !isASCII(name) {
+		return nil, false, false
+	}
+	p := strings.ToLower(name)
+	i := sort.Search(len(d.order), func(i int) bool { return d.lower[d.order[i]] >= p })
+	for ; i < len(d.order) && d.lower[d.order[i]] == p; i++ {
+		anyCase = true
+		e := d.ents[d.order[i]]
+		if e.Name() == name {
+			return e, true, true
+		}
+	}
+	return nil, anyCase, true
+}
+
+// checkRenamePaths checks that fromAbs exists and toAbs does not name a
+// different file, reusing cached folder listings when safe and falling back
+// to os.Stat for unreadable folders, non-ASCII names, symlinks, or matching
+// target names.
+func (r *planRows) checkRenamePaths(fromAbs, toAbs, toBase string) string {
+	fromExists := false
+	if d := r.index(filepath.Dir(fromAbs)); d != nil {
+		if e, anyCase, ok := d.entry(filepath.Base(fromAbs)); ok {
+			switch {
+			case !anyCase:
+				return "the file is not on disk"
+			case e != nil && e.Type()&os.ModeSymlink == 0:
+				fromExists = true
+			}
+		}
+	}
+	var self os.FileInfo
+	if !fromExists {
+		var err error
+		if self, err = os.Stat(fromAbs); err != nil {
+			return "the file is not on disk"
+		}
+	}
+	if d := r.index(filepath.Dir(toAbs)); d != nil {
+		if _, anyCase, ok := d.entry(filepath.Base(toAbs)); ok && !anyCase {
+			return ""
+		}
+	}
+	if self == nil {
+		var err error
+		if self, err = os.Stat(fromAbs); err != nil {
+			return "the file is not on disk"
+		}
+	}
+	if other, err := os.Stat(toAbs); err == nil && !os.SameFile(self, other) {
+		return "a file named " + toBase + " is already there"
+	}
+	return ""
+}
+
 // startingWith is the entries whose name starts with prefix in any case,
 // in name order.
 func (d *dirIndex) startingWith(prefix string) []os.DirEntry {
