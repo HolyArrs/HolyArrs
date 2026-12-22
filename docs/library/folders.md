@@ -24,6 +24,8 @@ You need the **Change settings** permission. First-run setup adds one folder; ad
 
 To manage which titles appear on **Leaving soon**, search Settings for **Leaving soon** and open **Clean-up rules**.
 
+To keep one title out of every rule, switch on **Never clean up this title** in its menu. To start every new title that way, search Settings for **Never clean up new movies** or **Never clean up new shows** and switch on **Never clean up**. It covers titles however they are added, also a folder of files you bring in, and leaves the titles already in the Library as they are.
+
 A rule with **Show them as Leaving soon in Plex, Jellyfin and Emby** turned on puts a `Leaving soon` label on its titles in Plex and adds them to a `Leaving soon` collection in Jellyfin and Emby. HolyArrs takes off only what it put on. Both happen on the daily clean-up run, so a title you keep, or a rule you turn off, clears on the next run.
 
 A rule can also pick titles that are **In a media server collection named** what you type, such as `Ask for deletion`. Make that collection in Plex, Jellyfin, Emby or Silo and add movies or shows to it; anyone your server lets add to it can put a title up for deletion. The titles still wait on Leaving soon, go to Recently deleted, and follow every other limit. Taking a title out of the collection takes it off Leaving soon on the next run. While a media server cannot be read, its titles are held and nothing is deleted for them.

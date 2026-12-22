@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // ErrBadFolder says a Movies and TV default names a Library folder that is
@@ -24,6 +25,8 @@ type KindDefaults struct {
 	PickRulesID     int64 `json:"pick_rules_id"`
 	KeepUpToDate    bool  `json:"keep_up_to_date"`
 	SearchOnAdd     bool  `json:"search_on_add"`
+	// NeverCleanUp starts each new title marked so no clean-up rule picks it.
+	NeverCleanUp bool `json:"never_clean_up"`
 	// FourK also keeps a 4K Version of each new title, in its own Library
 	// folder and on its own Pick rules. 0 means the Pick rules' folder or
 	// the main copy's, and the Pick rules named 4K.
@@ -48,7 +51,8 @@ func BuiltInTitleDefaults() TitleDefaults {
 var TitleDefaultKeys = []string{"movie_library_folder_id", "movie_pick_rules_id", "movie_keep_up_to_date", "movie_search_on_add",
 	"show_library_folder_id", "show_pick_rules_id", "show_keep_up_to_date", "show_search_on_add",
 	"movie_four_k", "movie_four_k_library_folder_id", "movie_four_k_pick_rules_id",
-	"show_four_k", "show_four_k_library_folder_id", "show_four_k_pick_rules_id"}
+	"show_four_k", "show_four_k_library_folder_id", "show_four_k_pick_rules_id",
+	"movie_never_clean_up", "show_never_clean_up"}
 
 func (d *TitleDefaults) field(key string) (*KindDefaults, string) {
 	if len(key) > 6 && key[:6] == "movie_" {
@@ -85,6 +89,8 @@ func ReadTitleDefaults(ctx context.Context, db database.Lister) (TitleDefaults, 
 			kd.KeepUpToDate = v == "true"
 		case "search_on_add":
 			kd.SearchOnAdd = v == "true"
+		case "never_clean_up":
+			kd.NeverCleanUp = v == "true"
 		case "four_k":
 			kd.FourK = v == "true"
 		case "four_k_library_folder_id":
@@ -110,6 +116,18 @@ func SavedKeep(ctx context.Context, db database.Lister, kind string) (*bool, err
 		keep = d.Show.KeepUpToDate
 	}
 	return &keep, nil
+}
+
+// ApplyNeverCleanUp marks a movie or show just added as Never clean up when
+// the saved default for its kind says so. It runs with the insert, so no
+// clean-up run sees the title without its mark, and every way of adding a
+// title follows the same switch.
+func ApplyNeverCleanUp(ctx context.Context, tx *sql.Tx, kind string, titleID int64, by domain.Actor) error {
+	v, err := database.Setting(ctx, tx, "what_to_pick", kind+"_never_clean_up")
+	if err != nil || v != "true" {
+		return err
+	}
+	return mediafiles.SetTitleKeep(ctx, tx, titleID, true, by)
 }
 
 // AdoptKeep is the Keep up to date an import adds a folder with: the saved
@@ -179,7 +197,8 @@ func SetTitleDefaults(ctx context.Context, s *database.Store, d TitleDefaults, k
 			kd, name := d.field(k)
 			v := map[string]string{"library_folder_id": strconv.FormatInt(kd.LibraryFolderID, 10), "pick_rules_id": strconv.FormatInt(kd.PickRulesID, 10),
 				"keep_up_to_date": strconv.FormatBool(kd.KeepUpToDate), "search_on_add": strconv.FormatBool(kd.SearchOnAdd),
-				"four_k": strconv.FormatBool(kd.FourK), "four_k_library_folder_id": strconv.FormatInt(kd.FourKLibraryFolderID, 10),
+				"never_clean_up": strconv.FormatBool(kd.NeverCleanUp),
+				"four_k":         strconv.FormatBool(kd.FourK), "four_k_library_folder_id": strconv.FormatInt(kd.FourKLibraryFolderID, 10),
 				"four_k_pick_rules_id": strconv.FormatInt(kd.FourKPickRulesID, 10)}[name]
 			_, err := tx.Exec(`INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by) VALUES ('what_to_pick', ?, ?, ?, ?, ?, ?)
 				ON CONFLICT (grp, key) DO UPDATE SET value = excluded.value, updated_at = excluded.updated_at, updated_by = excluded.updated_by`,

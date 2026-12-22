@@ -10,6 +10,8 @@ export interface KindDefaults {
 	four_k?: boolean;
 	four_k_library_folder_id?: number;
 	four_k_pick_rules_id?: number;
+	// Start each new title marked so no clean-up rule picks it.
+	never_clean_up?: boolean;
 }
 
 // Each kind keeps its own defaults.

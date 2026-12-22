@@ -319,6 +319,9 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if _, err := database.Insert(tx, "titles", &t, by); err != nil {
 			return err
 		}
+		if err := library.ApplyNeverCleanUp(ctx, tx, "show", t.ID, by); err != nil {
+			return err
+		}
 		if opt.SeasonsDiffer {
 			if err := mediafiles.MarkSeasonsDifferTx(ctx, tx, t.ID); err != nil {
 				return err

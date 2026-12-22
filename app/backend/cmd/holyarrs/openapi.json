@@ -3013,6 +3013,10 @@
             "format": "int64",
             "type": "integer"
           },
+          "never_clean_up": {
+            "description": "Start each new title marked Never clean up, so no clean-up rule picks it.",
+            "type": "boolean"
+          },
           "pick_rules_id": {
             "description": "0 means the folder's own Pick rules.",
             "format": "int64",

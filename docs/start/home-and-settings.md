@@ -103,6 +103,7 @@ Motion follows your device's Reduce motion setting.
 | Quality | your choice | your choice |
 | **Keep up to date** | on | on |
 | **Search when added** | on | off |
+| **Never clean up** | off | off |
 
 If a saved folder or Quality Rules set is removed later, HolyArrs falls back to the built-in choice and Settings flags it.
 
