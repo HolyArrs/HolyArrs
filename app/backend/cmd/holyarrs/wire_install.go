@@ -137,16 +137,18 @@ func markReady(ctx context.Context, addr string) {
 	if updateRun == nil {
 		return
 	}
-	updateRun.Ready(updates.HealthyAfter, func() bool {
-		if ctx.Err() != nil {
-			return false
-		}
-		c := http.Client{Timeout: 5 * time.Second}
-		resp, err := c.Get("http://" + addr + "/healthz")
-		if err != nil {
-			return false
-		}
-		resp.Body.Close()
-		return resp.StatusCode < 500
-	})
+	updateRun.Ready(updates.HealthyAfter, func() bool { return ctx.Err() == nil && answers(addr) })
+}
+
+// answers says the server on addr answers. It asks with a client of its own:
+// the shared one refuses an address that stands for every host, and may go
+// through the app proxy.
+func answers(addr string) bool {
+	c := http.Client{Timeout: 5 * time.Second, Transport: &http.Transport{DisableKeepAlives: true}}
+	resp, err := c.Get(healthBase(addr) + "/healthz")
+	if err != nil {
+		return false
+	}
+	resp.Body.Close()
+	return resp.StatusCode < 500
 }
