@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { createClient } from '../core/api.ts';
 import { ownedIndex, ownedMark, ownedTitle, type ExploreCard } from '#lib/ui/title-cards.ts';
-import { libraryBrief, libraryGrid, libraryTitles, ownedLibrary, stubTitle } from './owned.ts';
+import { libraryBrief, libraryBriefByIds, libraryGrid, libraryRecentBrief, librarySearchBrief, libraryTitles, ownedLibrary, stubTitle } from './owned.ts';
 
 const reply = (status: number, body: unknown) => new Response(JSON.stringify(body), { status });
 const card = (ref: string, kind: 'movie' | 'show' | 'artist' = 'movie') => ({ key: ref, kind, ref, name: 'x' }) as unknown as ExploreCard;
@@ -79,5 +79,35 @@ describe('ownedLibrary', () => {
 		expect(await libraryBrief(c)).toEqual([{ id: 1, kind: 'movie', name: 'A', artwork: [], slots: [] }]);
 		await libraryBrief(c);
 		expect(asked).toEqual(['/api/v1/titles?brief=1']);
+	});
+	it('dedupes and chunks brief lookups by id and skips empty requests', async () => {
+		const asked: string[] = [];
+		const c = createClient(async (u) => {
+			asked.push(u);
+			return reply(200, { titles: [{ id: 1, kind: 'movie', name: 'A', artwork: [], slots: [] }] });
+		}, () => undefined);
+		expect(await libraryBriefByIds([], c)).toEqual([]);
+		expect(await libraryBriefByIds([0, -5, Number.NaN], c)).toEqual([]);
+		const ids = Array.from({ length: 205 }, (_, i) => i + 1);
+		ids.push(1, 2);
+		await libraryBriefByIds(ids, c);
+		expect(asked).toHaveLength(2);
+		expect(asked[0]).toBe(`/api/v1/titles?brief=1&ids=${Array.from({ length: 200 }, (_, i) => i + 1).join(',')}`);
+		expect(asked[1]).toBe('/api/v1/titles?brief=1&ids=201,202,203,204,205');
+	});
+	it('fetches recent brief titles and brief searches with expected queries', async () => {
+		const asked: string[] = [];
+		const c = createClient(async (u) => (asked.push(u), reply(200, { titles: [] })), () => undefined);
+		await libraryRecentBrief(20, 'movie', c);
+		await libraryRecentBrief(20, 'show', c);
+		await libraryRecentBrief(10, 'all', c);
+		expect(await librarySearchBrief('   ', c)).toEqual([]);
+		await librarySearchBrief('Dune Part Two', c);
+		expect(asked).toEqual([
+			'/api/v1/titles?brief=1&recent=20&kind=movie',
+			'/api/v1/titles?brief=1&recent=20&kind=show',
+			'/api/v1/titles?brief=1&recent=10',
+			'/api/v1/titles?brief=1&q=Dune%20Part%20Two'
+		]);
 	});
 });

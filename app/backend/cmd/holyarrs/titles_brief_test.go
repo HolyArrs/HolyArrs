@@ -2,12 +2,20 @@ package main
 
 import (
 	"encoding/json"
+	"fmt"
 	"net/http"
+	"net/http/httptest"
 	"slices"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
 // route: GET /api/v1/titles
@@ -86,5 +94,101 @@ func TestTitlesBriefMatchesFull(t *testing.T) {
 		if again.StatusCode != http.StatusNotModified {
 			t.Fatalf("If-None-Match: %d, want 304", again.StatusCode)
 		}
+	}
+}
+
+// route: GET /api/v1/titles
+func TestTitlesBriefIDsAndRecent(t *testing.T) {
+	t.Parallel()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	q := jobs.New(s, jobs.Options{})
+	tmdb := &fakeShowSource{shows: map[string]metadata.Show{"tmdb:100": apiShow("tmdb", "100")}}
+	lib := &library.Service{Store: s, Queue: q, Shows: metadata.ShowSources{"tmdb": tmdb}}
+	srv := httptest.NewServer(routes(buildHandlers(services{Store: s, Queue: q, Library: lib, Metadata: metadata.Lab()}), config{}))
+	t.Cleanup(srv.Close)
+	do(t, "POST", srv.URL+"/api/v1/library-folders", fmt.Sprintf(`{"path":%q,"kind":"movie","label":"Movies"}`, t.TempDir()), 201)
+	do(t, "POST", srv.URL+"/api/v1/library-folders", fmt.Sprintf(`{"path":%q,"kind":"show","label":"Shows"}`, t.TempDir()), 201)
+	var first, second struct {
+		Title TitleView `json:"title"`
+	}
+	if err := json.Unmarshal(do(t, "POST", srv.URL+"/api/v1/titles", `{"id":"tmdb:693134"}`, 201), &first); err != nil {
+		t.Fatal(err)
+	}
+	if err := json.Unmarshal(do(t, "POST", srv.URL+"/api/v1/shows", `{"id":"tmdb:100"}`, 201), &second); err != nil {
+		t.Fatal(err)
+	}
+	id1, id2 := first.Title.ID, second.Title.ID
+
+	var byIDs struct {
+		Titles []mediafiles.TitleBrief `json:"titles"`
+	}
+	raw := do(t, "GET", srv.URL+"/api/v1/titles?brief=1&ids="+strconv.FormatInt(id1, 10)+","+strconv.FormatInt(id1, 10), "", 200)
+	if err := json.Unmarshal(raw, &byIDs); err != nil {
+		t.Fatal(err)
+	}
+	if len(byIDs.Titles) != 1 || byIDs.Titles[0].ID != id1 {
+		t.Fatalf("brief ids returned %+v, want only %d", byIDs.Titles, id1)
+	}
+	if len(byIDs.Titles[0].Slots) == 0 {
+		t.Fatalf("expected movie slots for %d, got none", id1)
+	}
+
+	var recent struct {
+		Titles []mediafiles.TitleBrief `json:"titles"`
+	}
+	recURL := srv.URL + "/api/v1/titles?brief=1&recent=1&kind=movie"
+	recRaw := do(t, "GET", recURL, "", 200)
+	if err := json.Unmarshal(recRaw, &recent); err != nil {
+		t.Fatal(err)
+	}
+	if len(recent.Titles) != 1 || recent.Titles[0].ID != id1 {
+		t.Fatalf("brief recent=1&kind=movie returned %+v, want id %d", recent.Titles, id1)
+	}
+	recAllRaw := do(t, "GET", srv.URL+"/api/v1/titles?brief=1&recent=1", "", 200)
+	if err := json.Unmarshal(recAllRaw, &recent); err != nil {
+		t.Fatal(err)
+	}
+	if len(recent.Titles) != 1 || recent.Titles[0].ID != max(id1, id2) {
+		t.Fatalf("brief recent=1 returned %+v, want id %d", recent.Titles, max(id1, id2))
+	}
+
+	resp, err := http.Get(recURL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	resp.Body.Close()
+	if tag := resp.Header.Get("ETag"); tag != "" {
+		req, _ := http.NewRequest("GET", recURL, nil)
+		req.Header.Set("If-None-Match", tag)
+		again, err := http.DefaultClient.Do(req)
+		if err != nil {
+			t.Fatal(err)
+		}
+		again.Body.Close()
+		if again.StatusCode != http.StatusNotModified {
+			t.Fatalf("recent If-None-Match: %d, want 304", again.StatusCode)
+		}
+	}
+
+	tooMany := make([]string, 501)
+	for i := range tooMany {
+		tooMany[i] = strconv.Itoa(i + 1)
+	}
+	for _, bad := range []string{
+		"/api/v1/titles?brief=1&ids=",
+		"/api/v1/titles?brief=1&ids=abc",
+		"/api/v1/titles?brief=1&ids=0",
+		"/api/v1/titles?brief=1&ids=" + strings.Join(tooMany, ","),
+		"/api/v1/titles?brief=1&recent=0",
+		"/api/v1/titles?brief=1&recent=201",
+		"/api/v1/titles?brief=1&ids=" + strconv.FormatInt(id1, 10) + "&recent=5",
+		"/api/v1/titles?brief=1&ids=" + strconv.FormatInt(id1, 10) + "&q=dune",
+		"/api/v1/titles?brief=1&recent=5&q=dune",
+	} {
+		do(t, "GET", srv.URL+bad, "", 400)
 	}
 }

@@ -1,11 +1,19 @@
 package mediafiles
 
 import (
+	"encoding/json"
 	"net/http"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+)
+
+const (
+	briefMovieSlotsAllSQL = `SELECT i.title_id, s.state FROM slots s
+		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id WHERE t.kind = 'movie' ORDER BY s.id`
+	briefMovieSlotsByIDsSQL = `SELECT i.title_id, s.state FROM slots s
+		JOIN items i ON i.id = s.item_id WHERE i.title_id IN (SELECT value FROM json_each(?)) ORDER BY s.id`
 )
 
 // TitleBrief is one entry of GET /api/v1/titles?brief=1: only what Downloads,
@@ -33,33 +41,54 @@ type BriefSlot struct {
 // title is shown (its part is on and it fits a Kid's limit), name gives the
 // name in the page's language.
 func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Store, ts []Title, keep func(Title) bool, name func(Title) string) {
-	// Like the full list, only movies carry their slots (all of them, by id).
-	slots := map[int64][]BriefSlot{}
-	rows, err := store.Read().QueryContext(r.Context(), `SELECT i.title_id, s.state FROM slots s
-		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id WHERE t.kind = 'movie' ORDER BY s.id`)
-	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var id int64
-		var st string
-		if err := rows.Scan(&id, &st); err != nil {
-			webserver.Internal(w, "api", err)
-			return
-		}
-		slots[id] = append(slots[id], BriefSlot{State: st})
-	}
-	if err := rows.Err(); err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	out := []TitleBrief{}
+	kept := make([]Title, 0, len(ts))
+	var movieIDs []int64
 	for _, t := range ts {
 		if !keep(t) {
 			continue
 		}
+		kept = append(kept, t)
+		if t.Kind == "movie" {
+			movieIDs = append(movieIDs, t.ID)
+		}
+	}
+	// Like the full list, only movies carry their slots (all of them, by id).
+	// Skip the slots query when no movies are returned, and filter by id for small subsets.
+	slots := map[int64][]BriefSlot{}
+	if len(movieIDs) > 0 {
+		q := briefMovieSlotsAllSQL
+		var args []any
+		if len(movieIDs) <= 1000 {
+			raw, err := json.Marshal(movieIDs)
+			if err != nil {
+				webserver.Internal(w, "api", err)
+				return
+			}
+			q = briefMovieSlotsByIDsSQL
+			args = []any{string(raw)}
+		}
+		rows, err := store.Read().QueryContext(r.Context(), q, args...)
+		if err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+		defer rows.Close()
+		for rows.Next() {
+			var id int64
+			var st string
+			if err := rows.Scan(&id, &st); err != nil {
+				webserver.Internal(w, "api", err)
+				return
+			}
+			slots[id] = append(slots[id], BriefSlot{State: st})
+		}
+		if err := rows.Err(); err != nil {
+			webserver.Internal(w, "api", err)
+			return
+		}
+	}
+	out := []TitleBrief{}
+	for _, t := range kept {
 		b := TitleBrief{ID: t.ID, Kind: t.Kind, Name: name(t), Artwork: artworkLinks(t.Artwork),
 			CinemaDate: t.CinemaDate, DigitalDate: t.DigitalDate, PhysicalDate: t.PhysicalDate, Slots: slots[t.ID]}
 		if b.Slots == nil {

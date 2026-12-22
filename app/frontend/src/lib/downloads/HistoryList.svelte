@@ -36,6 +36,7 @@
 		people,
 		me,
 		keep,
+		ontitleids,
 		actions
 	}: {
 		filter: HistoryFilter;
@@ -60,6 +61,8 @@
 		me?: number;
 		/** Keeps only some Events, a filter the server does not do. */
 		keep?: (e: EventRecord) => boolean;
+		/** Called when loaded events reference Library title IDs. */
+		ontitleids?: (ids: number[]) => void;
 		/** Buttons under the picked row's details. */
 		actions: Snippet<[HistoryRow]>;
 	} = $props();
@@ -83,6 +86,11 @@
 	$effect(() => {
 		episodeName = feed.episode;
 		total = feed.total;
+	});
+	$effect(() => {
+		if (!ontitleids || !feed.events.length) return;
+		const ids = [...new Set(feed.events.map((e) => e.TitleID).filter((id): id is number => !!id && id > 0))];
+		if (ids.length) ontitleids(ids);
 	});
 
 	const ctx = $derived<LineContext>({ titles: titleById, people, me });

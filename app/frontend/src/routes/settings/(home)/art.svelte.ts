@@ -1,7 +1,7 @@
 // The Settings home's own pictures: posters from this Library and the people on this install. The first paint uses what this device kept from the last visit (or nothing: the cards then show line art), and the shared Library read the rest of the app already makes (libraryBrief, kept 60 s) fills it in after. No new server work: people come from /users only for those who may see Users, and only after the page is up.
 
 import { pickPosters, type Person } from './pick.ts';
-import { libraryBrief } from '#lib/mediafiles/index.ts';
+import { libraryRecentBrief } from '#lib/mediafiles/index.ts';
 import { api } from '#lib/core/api.ts';
 import { proxied } from '#lib/core/tmdb-image.ts';
 import { to } from '#lib/core/paths.ts';
@@ -31,7 +31,8 @@ export function startArt(member: number | undefined, mayUsers: boolean, self: Pe
 	const mine = ++started;
 	const withSelf = (list: Person[]) => (list.some((p) => p.name === self.name) ? list : [self, ...list]).slice(0, 12);
 	if (!homeArt.people.length && self.name) homeArt.people = [self];
-	void libraryBrief()
+	void Promise.all([libraryRecentBrief(20, 'movie'), libraryRecentBrief(20, 'show')])
+		.then(([movies, shows]) => [...movies, ...shows])
 		.then((titles) => {
 			if (mine !== started) return;
 			const posters = pickPosters(titles).map(small);

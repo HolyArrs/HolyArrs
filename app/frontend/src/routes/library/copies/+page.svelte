@@ -5,7 +5,7 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
-	import { LibraryToolPage, languageName, titleArt, codecLabel, copiesQuery, copyCodecs, copyKey, copySorts, toggleCopy, type CopyCodec, type LibraryCopy, type CopySearchPreview, type CopySearchResult, type CopySelection, type CopySort, type LibraryCopyPage } from '#lib/mediafiles/index.ts';
+	import { LibraryToolPage, languageName, titleArtFor, codecLabel, copiesQuery, copyCodecs, copyKey, copySorts, toggleCopy, type CopyCodec, type LibraryCopy, type CopySearchPreview, type CopySearchResult, type CopySelection, type CopySort, type LibraryCopyPage } from '#lib/mediafiles/index.ts';
 	import { DlFind } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { api, message } from '#lib/core/api.ts';
@@ -35,6 +35,7 @@
 		try {
 			page = await api.get<LibraryCopyPage>(copiesQuery({ q, codec, sort, limit: pageSize, offset }));
 			error = '';
+			void titleArtFor(page.copies.map((c) => c.title_id)).then((m) => (art = m));
 		} catch (e) {
 			error = message(e);
 		} finally {
@@ -99,9 +100,9 @@
 		void load();
 	}
 
-	// Posters for the rows, from one brief read of the Library.
+	// Posters for the rows, fetched only for the title IDs on this page.
 	let art = $state<Map<number, string>>(new Map());
-	onMount(() => { load(); void titleArt().then((m) => (art = m)); return () => clearTimeout(typing); });
+	onMount(() => { load(); return () => clearTimeout(typing); });
 </script>
 
 <svelte:head><title>{t('library.copies.title')} · HolyArrs</title></svelte:head>

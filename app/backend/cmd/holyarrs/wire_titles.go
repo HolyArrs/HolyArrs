@@ -108,7 +108,37 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	ts, err := mediafiles.SearchTitlesOfKind(r.Context(), a.s.Store, query, kind)
+	var ts []mediafiles.Title
+	var err error
+	hasIDs := r.URL.Query().Has("ids")
+	hasRecent := r.URL.Query().Has("recent")
+	if wantBrief && (hasIDs || hasRecent) {
+		if hasIDs && hasRecent {
+			webserver.Fail(w, http.StatusBadRequest, "ids and recent cannot be combined")
+			return
+		}
+		if strings.TrimSpace(query) != "" {
+			webserver.Fail(w, http.StatusBadRequest, "q cannot be combined with ids or recent")
+			return
+		}
+		if hasIDs {
+			ids, ok := parseBriefIDs(r.URL.Query().Get("ids"))
+			if !ok {
+				webserver.Fail(w, http.StatusBadRequest, "ids must be 1 to 500 comma-separated positive integers")
+				return
+			}
+			ts, err = mediafiles.TitlesByIDs(r.Context(), a.s.Store, ids, kind)
+		} else {
+			recent, rerr := strconv.Atoi(strings.TrimSpace(r.URL.Query().Get("recent")))
+			if rerr != nil || recent < 1 || recent > 200 {
+				webserver.Fail(w, http.StatusBadRequest, "recent must be an integer from 1 to 200")
+				return
+			}
+			ts, err = mediafiles.RecentTitles(r.Context(), a.s.Store, kind, recent)
+		}
+	} else {
+		ts, err = mediafiles.SearchTitlesOfKind(r.Context(), a.s.Store, query, kind)
+	}
 	if errors.Is(err, mediafiles.ErrTitleSearchQuery) {
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 		return

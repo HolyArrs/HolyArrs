@@ -21,8 +21,9 @@
 	import { live } from '../core/live.svelte.ts';
 	import type { EventRecord, TitleView } from '../core/types.ts';
 	import { session } from '../core/session.svelte.ts';
+	import { librarySearchBrief } from '#lib/mediafiles/index.ts';
 
-	let { titleById, people, me }: { titleById: Map<number, TitleView>; people: Map<number, string>; me?: number } = $props();
+	let { titleById, people, me, ontitleids }: { titleById: Map<number, TitleView>; people: Map<number, string>; me?: number; ontitleids?: (ids: number[]) => void } = $props();
 
 	const st = $derived(readSearch(page.url.searchParams));
 	// Owners and admins can narrow to one Source's grabs and pauses; feed checks stay hidden.
@@ -44,12 +45,28 @@
 		...(srcIds.length ? [{ key: 'source', label: srcName, change: { source: undefined } }] : [])
 	]);
 	const kinds = $derived(stepKinds(st.steps));
-	// The server filters by title id, so text naming one Library title exactly is sent as that id.
-	const exact = $derived.by(() => {
-		const t = st.q.trim().toLowerCase();
-		if (!t) return undefined;
-		const hits = [...titleById.values()].filter((x) => x.name.toLowerCase() === t);
-		return hits.length === 1 ? hits[0].id : undefined;
+	// The server filters by title id, so text naming one Library title exactly is resolved via a narrow brief search.
+	let exact = $state<number | undefined>(undefined);
+	let exactSeq = 0;
+	$effect(() => {
+		const term = st.q.trim().toLowerCase();
+		if (!term || link.title) {
+			exact = undefined;
+			return;
+		}
+		const seq = ++exactSeq;
+		const timer = setTimeout(() => {
+			void librarySearchBrief(term)
+				.then((list) => {
+					if (seq !== exactSeq) return;
+					const hits = list.filter((x) => x.name.toLowerCase() === term);
+					exact = hits.length === 1 ? hits[0].id : undefined;
+				})
+				.catch(() => {
+					if (seq === exactSeq) exact = undefined;
+				});
+		}, 150);
+		return () => clearTimeout(timer);
 	});
 	const filter = $derived<HistoryFilter>({ title: link.title ?? exact, episode: link.episode, from: st.from, to: st.to, source: srcId, hideFeed: true, groups: [], limit: 200, offset: 0 });
 	const keep = $derived.by(() => {
@@ -188,7 +205,7 @@
 {/if}
 <FilterWin bind:open {phone} {st} {members} {sources} {srcIds} {people} {me} active={chips.length} {total} {counted} {problem} {set} onclear={clearAll} />
 
-<List {filter} {kinds} {titleById} {empty} onall={filtered ? clearAll : undefined} {wide} {phone} {side} panelId="history-search-details" {people} {me} {keep} paused={!liveOn} bind:episodeName bind:total>
+<List {filter} {kinds} {titleById} {empty} onall={filtered ? clearAll : undefined} {wide} {phone} {side} panelId="history-search-details" {people} {me} {keep} {ontitleids} paused={!liveOn} bind:episodeName bind:total>
 	{#snippet actions(row)}<DetailActions {row} {titleById} />{/snippet}
 </List>
 

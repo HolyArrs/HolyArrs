@@ -5,7 +5,7 @@
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import ProgressBar from '#lib/ui/ProgressBar.svelte';
-	import { titleArt, pager, LibraryToolPage } from '#lib/mediafiles/index.ts';
+	import { titleArtFor, pager, LibraryToolPage } from '#lib/mediafiles/index.ts';
 	import { jobsDone, langChoices, langName, titleChoices, missingName, missingQuery, missingWords, wantLabel, type Language, type MissingRow, type MissingTitle } from '#lib/subtitles/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -52,6 +52,7 @@
 			total = r.total;
 			titles = r.titles;
 			error = '';
+			void titleArtFor(r.missing.map((x) => x.title_id)).then((m) => (art = m));
 		} catch (e) {
 			error = message(e);
 		} finally {
@@ -80,11 +81,10 @@
 		}
 	}
 
-	// Posters for the rows, from one brief read of the Library.
+	// Posters for the rows, fetched only for the title IDs on this page.
 	let art = $state<Map<number, string>>(new Map());
 	onMount(() => {
 		void load();
-		void titleArt().then((m) => (art = m));
 		api.get<{ languages: Language[] }>('/subtitles/languages').then((r) => (langs = r.languages), () => {});
 		let timer: ReturnType<typeof setTimeout> | undefined;
 		const soon = () => {

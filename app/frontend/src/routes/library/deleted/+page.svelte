@@ -7,7 +7,7 @@
 	import LoadError from '#lib/ui/LoadError.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
-	import { titleArt, LibraryToolPage, daysLeft, daysLeftWords, heldFileName as fileName, heldOfReason, type HeldFile, type RestoreResult, type RestoreHow } from '#lib/mediafiles/index.ts';
+	import { titleArtFor, LibraryToolPage, daysLeft, daysLeftWords, heldFileName as fileName, heldOfReason, type HeldFile, type RestoreResult, type RestoreHow } from '#lib/mediafiles/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
@@ -42,16 +42,16 @@
 			files = r.files;
 			picked = new Set([...picked].filter((id) => files.some((f) => f.id === id)));
 			error = '';
+			void titleArtFor(r.files.map((f) => f.title_id)).then((m) => (art = m));
 		} catch (e) {
 			error = message(e);
 		} finally {
 			loaded = true;
 		}
 	}
-	// Posters for the rows, from one brief read of the Library.
+	// Posters for the rows, fetched only for the title IDs on this page.
 	let art = $state<Map<number, string>>(new Map());
 	onMount(() => {
-		void titleArt().then((m) => (art = m));
 		void api.get<{ holding_days: number }>('/settings/files').then((r) => (keepDays = r.holding_days), () => {});
 	});
 	$effect(() => {

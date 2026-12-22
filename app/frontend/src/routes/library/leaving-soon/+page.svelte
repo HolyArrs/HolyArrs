@@ -4,7 +4,7 @@
 	import Button from '#lib/ui/Button.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { titleArt, LibraryToolPage } from '#lib/mediafiles/index.ts';
+	import { titleArtFor, LibraryToolPage } from '#lib/mediafiles/index.ts';
 	import { daysUntil, whyWords, type LeavingTitle } from '#lib/mediafiles/index.ts';
 	import { onMount } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
@@ -26,6 +26,7 @@
 		try {
 			titles = (await api.get<{ titles: LeavingTitle[] }>('/library/leaving-soon')).titles;
 			error = '';
+			void titleArtFor(titles.map((x) => x.id)).then((m) => (art = m));
 		} catch (e) {
 			error = message(e);
 		} finally {
@@ -34,7 +35,6 @@
 	}
 	onMount(() => {
 		void load();
-		void titleArt().then((m) => (art = m));
 	});
 
 	async function keep(x: LeavingTitle) {

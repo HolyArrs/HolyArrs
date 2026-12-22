@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { ask } from '#lib/ui/ask.svelte.ts';
 	import { t, tn } from '#lib/core/i18n/i18n.svelte.ts';
-	import { libraryBrief } from '#lib/mediafiles/index.ts';
+	import { briefTitleLoader, mergeBriefTitles } from '#lib/mediafiles/index.ts';
 	import { decisionName, manyWords, mergeRest, removeBody, removeFilesWords, removeDeletesFiles, removeTitle, doneLine, doneInLibrary, finishedOwn, removeStart, releaseOf, withRelease, type ReleaseChoice, rowName, rowPath, type DownloaderSettings, type DownloaderView, type RemoveChoice, applyPatch, fromAnswer, isDl, mergeClient, wentStale, type Sync, dlPush, decisions, refreshDecisions, DlSections, ConfirmMatch, byDownload, AddTorrents, SteerSheet, BULK_DONE, byClient, oneByOne, type BulkAction, showsReview, mayRemove, hidesOnly, skippedWords, expand, groupRows, spaceLine, type SpaceWait, SpaceWaits } from '#lib/downloads/index.ts';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -288,15 +288,19 @@
 		}, 400);
 	}
 
+	// Fetch brief title records only for the IDs present in loaded rows and decisions.
+	const needTitles = briefTitleLoader(
+		(r) => {
+			titles = mergeBriefTitles(titles, r);
+			clearNote('titles');
+		},
+		() => note('titles', t('downloads.page.noPosters')),
+		() => (titlesReady = true)
+	);
+	$effect(() => needTitles([...rows.map((r) => r.title_id ?? 0), ...decisions.items.map((d) => d.title_id ?? 0)], loaded));
+
 	onMount(() => {
 		void load();
-		void libraryBrief()
-			.then((r) => {
-				titles = r;
-				clearNote('titles');
-			})
-			.catch(() => note('titles', t('downloads.page.noPosters')))
-			.finally(() => (titlesReady = true));
 		// The remove defaults are a settings read; without that permission the server's own defaults stand (no 403 in the console).
 		if (session.can('settings')) api
 				.get<DownloaderSettings>('/settings/downloaders')

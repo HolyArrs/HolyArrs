@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	// History: every step from the ask to the media server, newest first, with a search bar and one Filter. Routine work is left out.
-	import { libraryBrief } from '#lib/mediafiles/index.ts';
+	import { briefTitleLoader, mergeBriefTitles } from '#lib/mediafiles/index.ts';
 	import { HistoryPage as SearchLook } from '#lib/downloads/index.ts';
 	import { FollowedGroups } from '#lib/sources/index.ts';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
@@ -12,9 +12,16 @@
 	import { session } from '#lib/core/session.svelte.ts';
 	import type { TitleView } from '#lib/core/types.ts';
 
-	// The Library titles and member names, for search, posters and "who".
+	// The Library titles referenced by loaded events (or ?title=), fetched by ID for posters and names.
 	let titles = $state<TitleView[]>([]);
 	const titleById = $derived(new Map(titles.map((t) => [t.id, t])));
+	const needTitles = briefTitleLoader((r) => {
+		titles = mergeBriefTitles(titles, r);
+	});
+	$effect(() => {
+		const tid = Number(page.url.searchParams.get('title')) || 0;
+		if (tid > 0) needTitles([tid]);
+	});
 	let people = $state<Map<number, string>>(new Map());
 	let me = $state<number | undefined>();
 	// The feed tab shows only when at least one release group is followed.
@@ -30,9 +37,6 @@
 				.then((r) => (followed = r.length))
 				.catch(() => {});
 		me = session.s.id;
-		void libraryBrief()
-			.then((r) => (titles = r))
-			.catch(() => {});
 		void api
 			.get<{ users: { id: number; name: string }[] }>('/users')
 			.then((r) => (people = new Map(r.users.map((u) => [u.id, u.name]))))
@@ -48,7 +52,7 @@
 {#if tab === 'groups'}
 	<FollowedGroups part="feed" />
 {:else}
-	<div class="hist"><SearchLook {titleById} {people} {me} /></div>
+	<div class="hist"><SearchLook {titleById} {people} {me} ontitleids={needTitles} /></div>
 {/if}
 
 <style>

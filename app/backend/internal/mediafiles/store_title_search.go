@@ -77,6 +77,39 @@ func SearchTitlesOfKind(ctx context.Context, s *database.Store, query, kind stri
 	return searchTitleRecords[Title](ctx, s, query, kind)
 }
 
+const (
+	titlesByIDsWhere     = "state != 'removed' AND id IN (SELECT value FROM json_each(?)) ORDER BY sort_name, id"
+	titlesByIDsKindWhere = "state != 'removed' AND +kind = ? AND id IN (SELECT value FROM json_each(?)) ORDER BY sort_name, id"
+	recentTitlesWhere    = "state != 'removed' ORDER BY id DESC LIMIT ?"
+	recentTitlesKindSQL  = "kind = ? AND state IN ('added', 'looked_up', 'active', 'lookup_failed') ORDER BY id DESC LIMIT ?"
+)
+
+// TitlesByIDs returns non-removed Titles matching ids, optionally narrowed to kind.
+func TitlesByIDs(ctx context.Context, s *database.Store, ids []int64, kind string) ([]Title, error) {
+	if len(ids) == 0 {
+		return []Title{}, nil
+	}
+	raw, err := json.Marshal(ids)
+	if err != nil {
+		return nil, err
+	}
+	if kind != "" {
+		return database.Select[Title](ctx, s.Reader(ctx), "titles", titlesByIDsKindWhere, kind, string(raw))
+	}
+	return database.Select[Title](ctx, s.Reader(ctx), "titles", titlesByIDsWhere, string(raw))
+}
+
+// RecentTitles returns up to limit newest non-removed Titles, optionally narrowed to kind.
+func RecentTitles(ctx context.Context, s *database.Store, kind string, limit int) ([]Title, error) {
+	if limit <= 0 {
+		return []Title{}, nil
+	}
+	if kind != "" {
+		return database.Select[Title](ctx, s.Reader(ctx), "titles", recentTitlesKindSQL, kind, limit)
+	}
+	return database.Select[Title](ctx, s.Reader(ctx), "titles", recentTitlesWhere, limit)
+}
+
 func searchTitleRecords[T any](ctx context.Context, s *database.Store, query, kind string) ([]T, error) {
 	if utf8.RuneCountInString(query) > 256 {
 		return nil, ErrTitleSearchQuery
