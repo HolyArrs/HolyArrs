@@ -571,7 +571,8 @@ func (s *Searcher) lostRace(ctx context.Context, releaseID int64, by domain.Acto
 	})
 }
 
-// passOverHeldTx passes over the Slot's held Release unless it is the one to keep, and clears the hold.
+// passOverHeldTx ends the Slot's wait. The Release it waited on is passed over
+// too, unless it is the one to keep or another Slot still waits on it.
 func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 	held, err := mediafiles.HeldReleaseOf(context.Background(), tx, slotID)
 	if err != nil {
@@ -582,12 +583,13 @@ func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 			return err
 		}
 	}
-	if held.Valid && held.Int64 != keep {
-		if err := passOverHeldReleaseTx(tx, held.Int64, by); err != nil {
-			return err
-		}
+	if err := mediafiles.ClearSlotHeldTx(tx, slotID); err != nil || !held.Valid || held.Int64 == keep {
+		return err
 	}
-	return mediafiles.ClearSlotHeldTx(tx, slotID)
+	if left, err := mediafiles.SlotsHeldBy(tx, held.Int64); err != nil || len(left) > 0 {
+		return err
+	}
+	return passOverHeldReleaseTx(tx, held.Int64, by)
 }
 
 // restSlotState returns the state a Slot goes back to when it stays unsettled.
