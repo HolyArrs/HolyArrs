@@ -101,6 +101,7 @@ html:has([data-signin-panel]) { scrollbar-gutter: auto; }
 .welcome.over-art[data-theme='light'] { --ink-2: #3a3a3c; --ink-ph: #5c5c60; }
 .welcome.over-art[data-theme='light'] .sheet.glass .input::placeholder { color: var(--ink-ph); opacity: 1; }
 .welcome.over-art[data-theme='light'] .sheet.glass :is(.hint, .muted, .alt, .tile-desc, .link, .quiet, .head p, .import-text span, .done-note, .app-count, .app-hint) { color: var(--ink-2); }
-@media (hover: hover) { .welcome.over-art[data-theme='light'] .sheet.glass :is(.alt, .quiet, .link):hover:not(:disabled) { color: var(--ink); } }
+.welcome.over-art[data-theme='light'] .sheet.glass :is(.skip-setup, .tiles .sub, .wants .none) { color: var(--ink-2); }
+@media (hover: hover) { .welcome.over-art[data-theme='light'] .sheet.glass :is(.alt, .quiet, .link, .skip-setup):hover:not(:disabled) { color: var(--ink); } }
 .welcome.over-art[data-theme='light'] .sheet.glass .tile { color: var(--ink-2); }
 .welcome.over-art[data-theme='light'] .sheet.glass .tile-label, .welcome.over-art[data-theme='light'] .sheet.glass .tile.on, .welcome.over-art[data-theme='light'] .sheet.glass .tile.on .tile-desc { color: var(--ink); }
