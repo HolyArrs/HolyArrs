@@ -122,6 +122,7 @@ type SlotSet struct {
 	// their lengths is known (RuntimeMinutes 0): the fake-size floor then
 	// counts Checks.EpisodeMinutes for each.
 	FloorEpisodes int
+	OtherCopy     int // what another copy of the Item takes (see OtherCopies)
 	// Checks are the early and fake-size checks (4.3.5); the zero value
 	// checks nothing.
 	Checks Checks
@@ -697,6 +698,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 		v.Step = &StepRef{Index: idx, Name: step}
 		v.add("step", "allowed", "pass", StepWord(step)+" is allowed", 0)
 	}
+	v.leaveToOtherCopy(rel, rules, set.OtherCopy)
 
 	// 4. Better than what we have.
 	if set.Current != nil && v.Step != nil {

@@ -182,6 +182,10 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		outSince = movieOut(c.ti)
 	}
 	body := withVersionAudio(c.pr.Body, c.ver.AudioLanguages)
+	others, err := mediafiles.OtherCopies(ctx, s.Store.Read(), c.ver)
+	if err != nil {
+		return nil, nil, err
+	}
 	rels := make([]mediafiles.ReleaseFacts, len(all))
 	vs := make([]mediafiles.Verdict, len(all))
 	ms := make([]mediafiles.Match, len(all))
@@ -221,7 +225,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 			rels[i].PolicyUpgrade = up
 		}
 		set := mediafiles.SlotSet{Match: m, RuntimeMinutes: ref.Runtime, Out: out, MinSeeders: f.src.MinSeeders, FreeleechOnly: f.src.Limits.FreeleechOnly, TurnedDown: turned,
-			HandSearch: hand, Listing: c.listing, SkipGate: skipGate, Current: c.cur, OutSince: outSince, Checks: checks}
+			HandSearch: hand, Listing: c.listing, SkipGate: skipGate, Current: c.cur, OutSince: outSince, OtherCopy: others[c.it.ID], Checks: checks}
 		if byID {
 			set.MatchReasons = append(set.MatchReasons, mediafiles.Reason{Step: "match", Rule: sourceIDRule, Effect: "pass", Detail: "the Source's id for it is this movie's"})
 		}
@@ -405,7 +409,7 @@ func (s *Searcher) storeAll(ctx context.Context, by domain.Actor, jobID *int64, 
 					}
 					fresh[k] = upd
 				}
-				if err := updateJudgedTx(tx, f.relID, state, hold, v, fresh, by); err != nil {
+				if err := updateJudgedTx(tx, f.relID, slotID, state, hold, v, fresh, by); err != nil {
 					return err
 				}
 				// A Release judged again keeps the counts it was judged with.
