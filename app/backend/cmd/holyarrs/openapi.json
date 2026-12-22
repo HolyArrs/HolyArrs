@@ -19006,6 +19006,99 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/files/{id}/subtitles/upload": {
+      "post": {
+        "description": "Saves a SubRip file a person uploads beside the video as <video name>.<language>.srt, marked as made by hand. The name comes from the File and the chosen language, never from the upload. Nothing is replaced: a file already at that name, one HolyArrs saved included, answers 409 and stays as it is. The file is plain SubRip text of up to 5 MB; archives, WebVTT and ASS are refused.",
+        "operationId": "uploadSubtitle",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "properties": {
+                  "file": {
+                    "description": "The .srt file. Its own file name is ignored.",
+                    "format": "binary",
+                    "type": "string"
+                  },
+                  "language": {
+                    "description": "A language code or name, such as en or pt-br.",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "file",
+                  "language"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "204": {
+            "description": "Saved."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The file is not one SubRip file, or the language is unknown."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such File."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "A file already exists at the subtitle name, or the File is not a video of a movie or an episode in a writable Library folder."
+          },
+          "413": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The upload is over 5 MB."
+          }
+        },
+        "summary": "Upload a subtitle",
+        "tags": [
+          "Subtitles"
+        ],
+        "x-holyarrs-part": "subtitles",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/followed-groups": {
       "get": {
         "description": "Every followed release group, with whether its new releases download on their own and how many releases are noted.",

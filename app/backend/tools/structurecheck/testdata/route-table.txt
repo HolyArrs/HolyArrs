@@ -581,6 +581,7 @@ POST /api/v1/explore/strip/counts auth=signed_in scope=write assurance=false par
 POST /api/v1/files/{id}/subtitles/choices auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/files/{id}/subtitles/choose auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/files/{id}/subtitles/translate auth=manage_library scope=write assurance=false part=subtitles
+POST /api/v1/files/{id}/subtitles/upload auth=manage_library scope=write assurance=false part=subtitles
 POST /api/v1/followed-groups auth=settings scope=write assurance=false part=core
 POST /api/v1/followed-groups/releases/{id}/download auth=settings scope=write assurance=false part=core
 POST /api/v1/health/checks/run auth=manage_library scope=write assurance=false part=core

@@ -472,6 +472,12 @@ func (s *Service) save(ctx context.Context, fc *fileCtx, row *Subtitle, text, fo
 // writeHeld is writeAt that tells onHeld where each replaced file will be
 // held, before row is recorded, so row can note it.
 func (s *Service) writeHeld(ctx context.Context, fc *fileCtx, row *Subtitle, text, rel string, old *Subtitle, by domain.Actor, onHeld func([]heldSubtitle)) (string, error) {
+	return s.writeHeldMode(ctx, fc, row, text, rel, old, by, onHeld, false)
+}
+
+// writeHeldMode is writeHeld. With exclusive set nothing may exist at rel, not
+// even a file the app saved, and the file is installed without replacing.
+func (s *Service) writeHeldMode(ctx context.Context, fc *fileCtx, row *Subtitle, text, rel string, old *Subtitle, by domain.Actor, onHeld func([]heldSubtitle), exclusive bool) (string, error) {
 	full := filepath.Join(fc.lib, filepath.FromSlash(rel))
 	dir := filepath.Dir(full)
 	if !strings.HasPrefix(full, filepath.Clean(fc.lib)+string(filepath.Separator)) || !importer.InsideReal(fc.lib, dir) {
@@ -484,6 +490,9 @@ func (s *Service) writeHeld(ctx context.Context, fc *fileCtx, row *Subtitle, tex
 		replace = append(replace, *old)
 	}
 	if fi, err := os.Lstat(full); err == nil {
+		if exclusive {
+			return "", ErrSubtitleExists
+		}
 		if !fi.Mode().IsRegular() {
 			return "", fmt.Errorf("%s is not a regular file", rel)
 		}
@@ -608,7 +617,11 @@ func (s *Service) writeHeld(ctx context.Context, fc *fileCtx, row *Subtitle, tex
 			return "", err
 		}
 	}
-	if err := renameInto(tmpName, full); err != nil {
+	install := renameInto
+	if exclusive {
+		install = installNew
+	}
+	if err := install(tmpName, full); err != nil {
 		// Move the held files back to their names so nothing has changed.
 		putBack()
 		forget()
