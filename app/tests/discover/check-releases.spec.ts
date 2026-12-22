@@ -126,3 +126,35 @@ test('a resolution filter the new list does not have is dropped', async ({ page 
 	// Only 1080p came back: the 2160p filter must not hide it.
 	await expect(sheet.getByText('Iron.Lullaby.2015.1080p.BluRay')).toBeVisible();
 });
+
+test("a row shown while the next check runs is picked from its own check", async ({ page }) => {
+	let n = 0;
+	let letGo: () => void = () => {};
+	const held = new Promise<void>((r) => (letGo = r));
+	const picks: { path: string; release_id: number }[] = [];
+	await page.route('**/api/v1/releases/check', (r) => r.fulfill({ json: { job_ids: [7700 + ++n] } }));
+	await page.route(/\/api\/v1\/releases\/check\/7701$/, (r) => r.fulfill({ json: { releases: [release(1, 'Iron.Lullaby.2015.OLD.ONE'), release(2, 'Iron.Lullaby.2015.OLD.TWO')], total: 2, limit: 100, offset: 0, running_job_ids: [] } }));
+	await page.route(/\/api\/v1\/releases\/check\/7702$/, async (r) => {
+		await held;
+		await r.fulfill({ json: { releases: [release(1, 'Iron.Lullaby.2015.NEW.ONE')], total: 1, limit: 100, offset: 0, running_job_ids: [] } }).catch(() => {});
+	});
+	// The add and the pick are answered here, so the movie stays out of the Library.
+	await page.route('**/api/v1/titles', (r) => r.fulfill({ json: { title: { id: 990011, kind: 'movie', name: 'Iron Lullaby' } } }));
+	await page.route(/\/api\/v1\/releases\/check\/\d+\/pick$/, (r) => {
+		picks.push({ path: new URL(r.request().url()).pathname, release_id: JSON.parse(r.request().postData() ?? '{}').release_id });
+		return r.fulfill({ status: 410, json: { error: 'these results are no longer kept; check releases again' } });
+	});
+	await page.route(/\/api\/v1\/titles\/990011\/search$/, (r) => r.fulfill({ json: {} }));
+	const { sheet } = await openCheck(page);
+	await sheet.getByTestId('release-sheet-search').click();
+	await expect(sheet.getByText('Iron.Lullaby.2015.OLD.TWO')).toBeVisible();
+	const asked = page.waitForRequest(/\/api\/v1\/releases\/check\/7702$/);
+	await sheet.getByRole('button', { name: 'Search again' }).click();
+	await asked;
+	// The new check has not listed yet: the old row's number is the old check's.
+	await sheet.getByTestId('release').filter({ hasText: 'Iron.Lullaby.2015.OLD.TWO' }).getByRole('button', { name: 'Pick', exact: true }).click();
+	await page.getByRole('button', { name: 'Add and choose a release' }).click();
+	await expect.poll(() => picks.length).toBe(1);
+	letGo();
+	expect(picks).toEqual([{ path: '/api/v1/releases/check/7701/pick', release_id: 2 }]);
+});
