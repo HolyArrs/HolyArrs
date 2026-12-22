@@ -365,6 +365,16 @@ var leadTags = map[string]bool{"ita": true, "eng": true, "multi": true, "fre": t
 // safetyTraits are checked by the safety step, so the never step leaves them out.
 var safetyTraits = map[string]bool{"sample": true, "executable": true, "password_protected": true, "disc_image": true, "packed": true}
 
+// traitMatchesKnown is traitMatches with a known flag for facts that only a
+// probed library file can provide.
+func traitMatchesKnown(trait string, p releasename.Result) (hit, known bool, why string) {
+	if id, ok := OwnTraitID(trait); ok {
+		return ownMatchesKnown(id, p)
+	}
+	hit, why = traitMatches(trait, p)
+	return hit, true, why
+}
+
 // traitMatches says whether a named Trait matches. Points Traits need a sure
 // field (a "likely" web_dl from a bare "WEB" earns nothing).
 func traitMatches(trait string, p releasename.Result) (bool, string) {
@@ -622,7 +632,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 		v.add("hard", "blocked_group", "fail", fmt.Sprintf("the group %s is blocked in these Pick rules", p.Group.Value), 0)
 	}
 	for _, tr := range rules.MustHave {
-		if ok, why := traitMatches(tr, p); !ok {
+		if ok, known, why := traitMatchesKnown(tr, p); known && !ok {
 			v.add("hard", "must_have:"+tr, "fail", "must have: "+why, 0)
 		}
 	}

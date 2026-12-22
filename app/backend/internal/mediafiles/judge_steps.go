@@ -354,6 +354,10 @@ func (v *Verdict) betterStock(rel ReleaseFacts, rules PickRulesBody, cur *Curren
 	if fixCounts && pol.MaxAgeDays > 0 && !cur.ImportedAt.IsZero() && time.Since(cur.ImportedAt) > time.Duration(pol.MaxAgeDays)*24*time.Hour {
 		fixCounts = false
 	}
+	if idx >= curIdx && mustHaveUpgrade(p, rules, cur) {
+		v.add("better", "must_have", "pass", "meets a Must-have trait the current file misses", 0)
+		return
+	}
 	if idx >= curIdx && languageUpgrade(p, rules, cur) {
 		v.add("better", "language", "pass", "in a wanted language; the current file is not", 0)
 		return
@@ -434,7 +438,10 @@ func lostTrait(rel ReleaseFacts, keep []string, cur *Current) string {
 	for _, trait := range keep {
 		if has, why := traitMatches(trait, *cur.parse); !has {
 			continue
-		} else if ok, _ := traitMatches(trait, p); !ok {
+		} else if ok, known, _ := traitMatchesKnown(trait, p); known && !ok {
+			// A Release lists no subtitles, so for those a Release is not
+			// taken to lose them: a kept subtitle trait would otherwise
+			// hold the file for good. The new file is probed on import.
 			return why
 		}
 	}

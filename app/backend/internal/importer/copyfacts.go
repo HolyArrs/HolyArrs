@@ -121,15 +121,20 @@ func factsOf(i mediafiles.Info) map[string]any {
 	if len(i.AudioCodecs) > 0 {
 		facts["audio_codec"] = i.AudioCodecs[0]
 	}
-	subs := []string{}
-	seen := map[string]bool{}
-	for _, t := range i.SubtitleTracks {
-		if t.Language != "" && !seen[t.Language] {
-			seen[t.Language] = true
-			subs = append(subs, t.Language)
+	// A header the reader could not follow to the end may hide subtitle
+	// tracks, so only a complete read says which languages a file has
+	// (an empty list then means none).
+	if i.Status == "complete" {
+		subs := []string{}
+		seen := map[string]bool{}
+		for _, t := range i.SubtitleTracks {
+			if t.Language != "" && !seen[t.Language] {
+				seen[t.Language] = true
+				subs = append(subs, t.Language)
+			}
 		}
+		facts["subtitle_languages"] = subs
 	}
-	facts["subtitle_languages"] = subs
 	// The first audio track is what players start with; an untagged one names no language.
 	videos, firstAudio, seenAudio := 0, "", false
 	for _, t := range i.Tracks {

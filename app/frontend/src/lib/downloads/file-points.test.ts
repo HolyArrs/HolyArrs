@@ -19,4 +19,8 @@ describe('filePointsWhy', () => {
 		const why = filePointsWhy({ ...base, step: '', step_reached: false, good_enough_points: null, good_enough: false }, step);
 		expect(why).toHaveLength(1);
 	});
+	it('names a missing wanted language', () => {
+		const why = filePointsWhy({ ...base, good_enough: false, meets_language: false }, step);
+		expect(why).toEqual(["Misses the Pick rules' wanted language"]);
+	});
 });

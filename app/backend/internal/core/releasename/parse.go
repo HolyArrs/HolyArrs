@@ -202,6 +202,11 @@ type Result struct {
 	// knows them; Parse leaves both unset.
 	OriginalLanguage string   `json:"-"`
 	AudioLanguages   []string `json:"-"`
+	// SubtitleLanguages are the subtitle languages a library file holds,
+	// built in or beside the video. Nil means not known, as for every
+	// Release (a search result lists none); an empty list means the file
+	// is known to have none.
+	SubtitleLanguages []string `json:"-"`
 	// SourceLanguages are the audio languages the Source sent.
 	SourceLanguages []string `json:"source_languages,omitempty"`
 	// SourceAudio is the main audio track the Source's own report named;

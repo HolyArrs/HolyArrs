@@ -16,7 +16,7 @@ import (
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,
 // its size, import time and stored group).
 func CurrentOfOwnedFile(f File, name string, audio []string, t Title, rules PickRulesBody) Current {
-	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, f.AddedAt, audio, t, rules)
+	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, f.AddedAt, audio, FileSubtitles(f.MediaInfo), t, rules)
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
 	cur.Edition, _ = f.MediaInfo["edition"].(string)
@@ -25,7 +25,7 @@ func CurrentOfOwnedFile(f File, name string, audio []string, t Title, rules Pick
 
 // ScoreOwnedFile is ScoreTitleFile for File f.
 func ScoreOwnedFile(f File, name string, audio []string, t Title, rules PickRulesBody) FilePoints {
-	return filePoints(currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, time.Time{}, audio, t, rules), rules)
+	return filePoints(currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, time.Time{}, audio, FileSubtitles(f.MediaInfo), t, rules), rules)
 }
 
 // OwnedFileReachesGoodEnough is OwnedReachesGoodEnoughFor for File f.

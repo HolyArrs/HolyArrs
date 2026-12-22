@@ -37,23 +37,88 @@ func (v *Verdict) languageWait(rel ReleaseFacts, rules PickRulesBody, set SlotSe
 	return false
 }
 
-// languageUpgrade says whether a Release in a wanted language replaces a
-// current file that has none of them, when the rules set a language wait.
+// meetsLanguage reports whether a file satisfies the rules' wanted language
+// requirement. When no language is wanted or no language can be told, it
+// counts as satisfied. A file with no audio facts and no language word in its
+// name is read as being in its title's original language (languagesOf), so
+// it misses a wanted language until it is probed when that original
+// language is another one.
+func meetsLanguage(p releasename.Result, rules PickRulesBody) bool {
+	want := rules.Language.Wanted
+	if len(want) == 0 {
+		return true
+	}
+	langs := languagesOf(p)
+	if len(langs) == 0 {
+		return true
+	}
+	for _, l := range langs {
+		if containsLanguage(want, l) {
+			return true
+		}
+		if rules.Language.OriginalOK && p.OriginalLanguage != "" && SameLanguage(l, p.OriginalLanguage) {
+			return true
+		}
+	}
+	return false
+}
+
+// meetsMustHave reports whether a library file holds the Must-have traits
+// that read its subtitle languages. A Release is only checked for them in
+// the search once its subtitles are known, which is never, so the file
+// decides after import: one with no known English subtitles is not good
+// enough, and a Release replaces it for them only when it lists them.
+// Other Must-have traits are checked on the Release's name, which a file
+// was already chosen by, so they never hold a file back here.
+func meetsMustHave(p releasename.Result, rules PickRulesBody) bool {
+	for _, trait := range rules.MustHave {
+		if !readsSubtitles(trait) {
+			continue
+		}
+		if hit, known, _ := traitMatchesKnown(trait, p); !known || !hit {
+			return false
+		}
+	}
+	return true
+}
+
+func mustHaveUpgrade(rel releasename.Result, rules PickRulesBody, cur *Current) bool {
+	return cur != nil && cur.parse != nil && !meetsMustHave(*cur.parse, rules) && meetsMustHave(rel, rules)
+}
+
+// languageUpgrade says whether a Release replaces a current file that lacks
+// the rules' wanted languages, either because the current file misses a
+// mandatory language requirement or because the rules set a language wait.
 func languageUpgrade(rel releasename.Result, rules PickRulesBody, cur *Current) bool {
 	want := rules.Language.Wanted
-	if rules.Language.WaitDays <= 0 || !rules.Language.OriginalOK || len(want) == 0 || cur == nil || cur.parse == nil {
-		return false
-	}
-	has := func(langs []string) bool {
-		return slices.ContainsFunc(langs, func(l string) bool { return containsLanguage(want, l) })
-	}
-	if !has(rel.Languages) {
+	if len(want) == 0 || cur == nil || cur.parse == nil {
 		return false
 	}
 	p := *cur.parse
 	if p.OriginalLanguage == "" {
 		p.OriginalLanguage = rel.OriginalLanguage
 	}
+	hasWanted := func(langs []string) bool {
+		return slices.ContainsFunc(langs, func(l string) bool { return containsLanguage(want, l) })
+	}
+	if !meetsLanguage(p, rules) {
+		if hasWanted(rel.Languages) {
+			return true
+		}
+		if rules.Language.OriginalOK && rel.OriginalLanguage != "" &&
+			((len(rel.Languages) == 0 && !rel.Has("dual") && !rel.Has("multi")) ||
+				slices.ContainsFunc(rel.Languages, func(l string) bool { return SameLanguage(l, rel.OriginalLanguage) }) ||
+				(len(rel.Languages) > 0 && rel.MoreAudio())) {
+			return true
+		}
+		return false
+	}
+	if rules.Language.WaitDays <= 0 || !rules.Language.OriginalOK {
+		return false
+	}
+	if !hasWanted(rel.Languages) {
+		return false
+	}
 	langs := languagesOf(p)
-	return len(langs) > 0 && !has(langs)
+	return len(langs) > 0 && !hasWanted(langs)
 }

@@ -21,7 +21,7 @@ var SpecSources = []string{"cam", "telesync", "telecine", "workprint", "dvd", "t
 var SpecResolutions = []int{360, 480, 540, 576, 720, 1080, 2160}
 
 // specKinds are the test kinds a person may use, in the order shown.
-var specKinds = []string{"name", "group", "language", "source", "resolution", "size", "release_type", "edition", "year"}
+var specKinds = []string{"name", "group", "language", "subtitle", "source", "resolution", "size", "release_type", "edition", "year"}
 
 // spanishVariants are the language values a language test takes besides
 // the codes, "original" and "any": Spain's and Latin America's Spanish.
@@ -31,6 +31,17 @@ var spanishVariants = []string{"es-es", "es-419"}
 // HolyArrs reads.
 func specLanguageKnown(v string) bool {
 	if v == "original" || v == "any" || slices.Contains(spanishVariants, v) {
+		return true
+	}
+	_, ok := langNames[v]
+	return ok
+}
+
+// specSubtitleKnown says a subtitle test's value (without "!") is a
+// language HolyArrs reads or "any". A subtitle track names no original
+// language or Spanish region, so those values are not taken.
+func specSubtitleKnown(v string) bool {
+	if v == "any" {
 		return true
 	}
 	_, ok := langNames[v]
@@ -64,6 +75,12 @@ func CheckOwnSpecs(specs []OwnSpec) ([]OwnSpec, error) {
 		case "language":
 			v, except := strings.CutPrefix(strings.ToLower(s.Value), "!")
 			if !specLanguageKnown(v) || except && v == "any" {
+				return nil, fieldErr("specs", "Condition %d: pick a language.", n)
+			}
+			s.Value = strings.ToLower(s.Value)
+		case "subtitle":
+			v, except := strings.CutPrefix(strings.ToLower(s.Value), "!")
+			if !specSubtitleKnown(v) || except && v == "any" {
 				return nil, fieldErr("specs", "Condition %d: pick a language.", n)
 			}
 			s.Value = strings.ToLower(s.Value)

@@ -2,6 +2,7 @@ package mediafiles
 
 import (
 	"regexp"
+	"slices"
 	"strings"
 	"sync/atomic"
 
@@ -24,6 +25,9 @@ type ownTrait struct {
 	// synced trait had a test that could not be read.
 	specs []ownSpec
 	bad   bool
+	// subtitle is set when a test reads subtitle languages, which only a
+	// probed library file has.
+	subtitle bool
 }
 
 var ownTraits atomic.Pointer[map[int64]ownTrait]
@@ -41,6 +45,7 @@ func SetOwnTraits(ts []OwnTrait) {
 			} else {
 				o.specs, o.bad = compileSpecs(t.Specs)
 				o.bad = !o.bad
+				o.subtitle = slices.ContainsFunc(t.Specs, func(s OwnSpec) bool { return s.Kind == "subtitle" })
 			}
 			m[t.ID] = o
 			continue
@@ -71,60 +76,80 @@ func SetOwnTraits(ts []OwnTrait) {
 	ownTraits.Store(&m)
 }
 
-// ownMatches is traitMatches for an own trait: the name test finds any term
-// in the Release name, the group test needs the release group to be one of
-// the words or fit one of the patterns.
-func ownMatches(id int64, p releasename.Result) (bool, string) {
+// readsSubtitles says a trait has a subtitle test.
+func readsSubtitles(trait string) bool {
+	id, ok := OwnTraitID(trait)
+	if !ok {
+		return false
+	}
 	all := ownTraits.Load()
 	if all == nil {
-		return false, "unknown trait"
+		return false
+	}
+	return (*all)[id].subtitle
+}
+
+// ownMatchesKnown is ownMatches with a known flag for facts that only a
+// probed library file can provide.
+func ownMatchesKnown(id int64, p releasename.Result) (hit, known bool, why string) {
+	all := ownTraits.Load()
+	if all == nil {
+		return false, true, "unknown trait"
 	}
 	t, ok := (*all)[id]
 	if !ok {
-		return false, "a trait that was deleted"
+		return false, true, "a trait that was deleted"
 	}
 	if t.bad {
-		return false, t.name + ": a test could not be read"
+		return false, true, t.name + ": a test could not be read"
 	}
 	if t.specs != nil {
-		return formatMatches(t.name, t.specs, p)
+		return formatMatchesKnown(t.name, t.specs, p)
 	}
 	if t.size != nil {
 		if p.Size <= 0 {
-			return false, t.name + ": the size is not known"
+			return false, true, t.name + ": the size is not known"
 		}
 		if t.size.fits(p.Size) {
-			return true, t.name + ": size " + sizeWord(p.Size)
+			return true, true, t.name + ": size " + sizeWord(p.Size)
 		}
-		return false, t.name + ": size " + sizeWord(p.Size) + " is outside it"
+		return false, true, t.name + ": size " + sizeWord(p.Size) + " is outside it"
 	}
 	if t.group {
 		g := p.Group.Value
 		if g == "" {
-			return false, t.name + ": the release group is not known"
+			return false, true, t.name + ": the release group is not known"
 		}
 		for _, w := range t.plain {
 			if strings.EqualFold(g, w) {
-				return true, t.name + ": release group " + g
+				return true, true, t.name + ": release group " + g
 			}
 		}
 		for _, re := range t.pats {
 			if re.MatchString(g) {
-				return true, t.name + ": release group " + g
+				return true, true, t.name + ": release group " + g
 			}
 		}
-		return false, t.name + ": release group " + g + " is not one of them"
+		return false, true, t.name + ": release group " + g + " is not one of them"
 	}
 	low := strings.ToLower(p.Original)
 	for _, w := range t.plain {
 		if strings.Contains(low, w) {
-			return true, t.name + ": the name has " + w
+			return true, true, t.name + ": the name has " + w
 		}
 	}
 	for _, re := range t.pats {
 		if m := re.FindString(p.Original); m != "" {
-			return true, t.name + ": the name has " + m
+			return true, true, t.name + ": the name has " + m
 		}
 	}
-	return false, t.name + ": none of its words are in the name"
+	return false, true, t.name + ": none of its words are in the name"
+}
+
+// ownMatches is traitMatches for an own trait: the name test finds any term
+// in the Release name, the group test needs the release group to be one of
+// the words or fit one of the patterns.
+func ownMatches(id int64, p releasename.Result) (bool, string) {
+	hit, _, why := ownMatchesKnown(id, p)
+	return hit, why
 }

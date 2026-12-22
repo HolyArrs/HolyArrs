@@ -197,7 +197,7 @@ export function checkOwnTrait(name: string, terms: string[]): Record<string, str
 }
 
 /** Condition kinds a person may build a trait from, in the order shown. */
-export const specKinds = ['name', 'group', 'language', 'source', 'resolution', 'size', 'release_type', 'edition', 'year'] as const;
+export const specKinds = ['name', 'group', 'language', 'subtitle', 'source', 'resolution', 'size', 'release_type', 'edition', 'year'] as const;
 export type SpecKind = (typeof specKinds)[number];
 export const specSources = ['cam', 'telesync', 'telecine', 'workprint', 'dvd', 'tv', 'web_dl', 'web_rip', 'bluray', 'remux', 'disc_image'] as const;
 export const specResolutions = ['2160', '1080', '720', '576', '540', '480', '360'] as const;
@@ -218,7 +218,7 @@ export interface SpecRow {
 
 /** A blank row of a kind, with a usable first value for the pick lists. */
 export function blankSpec(kind: SpecKind = 'name'): SpecRow {
-	const first: Partial<Record<SpecKind, string>> = { language: 'original', source: 'web_dl', resolution: '1080', release_type: 'season_pack' };
+	const first: Partial<Record<SpecKind, string>> = { language: 'original', subtitle: 'en', source: 'web_dl', resolution: '1080', release_type: 'season_pack' };
 	return { kind, value: first[kind] ?? '', lo: '', hi: '', negate: false, required: false };
 }
 

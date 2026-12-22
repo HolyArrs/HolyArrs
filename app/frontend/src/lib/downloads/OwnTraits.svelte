@@ -46,7 +46,8 @@
 	// What a condition fits, in words: "Language: not Latino", "Source: WEB-DL".
 	function valueWord(kind: string, value: string): string {
 		switch (kind) {
-			case 'language': {
+			case 'language':
+			case 'subtitle': {
 				const [, ex, v] = /^(!?)(.*)$/.exec(value) ?? ['', '', value];
 				return ex ? t('downloads.ot.allBut', { what: langWord(v) }) : langWord(v);
 			}
@@ -70,7 +71,7 @@
 	const imported = $derived((list ?? []).filter((o) => o.source === 'import' || o.source === 'arrapi'));
 	const appWord = (o: OwnTrait) => ({ sonarr: 'Sonarr', radarr: 'Radarr' })[o.app ?? ''] ?? '';
 	const specWord = (k: string) =>
-		({ name: t('downloads.ot.kindName'), group: t('downloads.ot.kindGroup'), source: t('downloads.ot.kindSource'), modifier: t('downloads.ot.kindSource'), resolution: t('downloads.ot.kindResolution'), size: t('downloads.ot.kindSize'), edition: t('downloads.ot.kindEdition'), language: t('downloads.ot.kindLanguage'), release_type: t('downloads.ot.kindReleaseType'), year: t('downloads.ot.kindYear') })[k] ?? k;
+		({ name: t('downloads.ot.kindName'), group: t('downloads.ot.kindGroup'), source: t('downloads.ot.kindSource'), modifier: t('downloads.ot.kindSource'), resolution: t('downloads.ot.kindResolution'), size: t('downloads.ot.kindSize'), edition: t('downloads.ot.kindEdition'), language: t('downloads.ot.kindLanguage'), subtitle: t('downloads.ot.kindSubtitle'), release_type: t('downloads.ot.kindReleaseType'), year: t('downloads.ot.kindYear') })[k] ?? k;
 	const specSummary = (o: OwnTrait) => (o.specs ?? []).map((s) => t(s.negate ? 'downloads.ot.specNot' : 'downloads.ot.spec', { name: s.name, kind: specWord(s.kind) })).join(', ');
 	const sizeWords = (term: string) => {
 		const { over, upTo } = sizeParts(term);
@@ -287,6 +288,11 @@
 						{#if r.kind === 'language'}
 							<select class="input" aria-label={t('downloads.ot.value')} bind:value={rows[i].value}>
 								{#each specLanguageExtras as v (v)}<option value={v}>{t(`downloads.ot.lang.${v}`)}</option>{/each}
+								{#each languages as [code, l] (code)}<option value={code}>{l}</option>{/each}
+							</select>
+						{:else if r.kind === 'subtitle'}
+							<select class="input" aria-label={t('downloads.ot.value')} bind:value={rows[i].value}>
+								<option value="any">{t('downloads.ot.lang.any')}</option>
 								{#each languages as [code, l] (code)}<option value={code}>{l}</option>{/each}
 							</select>
 						{:else if r.kind === 'source'}

@@ -11,11 +11,13 @@ describe('trait conditions', () => {
 	it('starts pick lists on a usable value', () => {
 		expect(blankSpec('language').value).toBe('original');
 		expect(specOf(blankSpec('release_type')).value).toBe('season_pack');
+		expect(specOf(blankSpec('subtitle')).value).toBe('en');
 	});
 	it('flags what the server would refuse', () => {
 		expect(checkSpecs([])).not.toBeNull();
 		expect(checkSpecs([blankSpec('name')])?.at).toBe(0);
 		expect(checkSpecs([blankSpec('language'), { ...blankSpec('year'), lo: '2020', hi: '1990' }])?.at).toBe(1);
 		expect(checkSpecs([blankSpec('language'), { ...blankSpec('name'), value: 'CASTELLANO' }])).toBeNull();
+		expect(checkSpecs([blankSpec('language'), blankSpec('subtitle')])).toBeNull();
 	});
 });
