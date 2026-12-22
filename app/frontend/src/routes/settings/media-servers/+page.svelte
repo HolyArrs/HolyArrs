@@ -334,7 +334,8 @@
 		busy = true;
 		formError = '';
 		try {
-			const [first, ...extra_path_mappings] = isNew && form.kind === 'subsonic' ? [emptyPath()] : paths;
+			const rows = paths.filter((p) => p.path_from.trim() || p.path_to.trim()); // a blank row counts as none
+			const [first = emptyPath(), ...extra_path_mappings] = isNew && form.kind === 'subsonic' ? [] : rows;
 			const data = { ...form, ...first, extra_path_mappings };
 			// The Plex sign-in stands in for the token only for a picked Plex server.
 			if (isNew) await api.post('/media-servers', { ...data, use_plex_sign_in: form.kind === 'plex' && form.use_plex_sign_in });
@@ -482,20 +483,20 @@
 			</fieldset>
 			{#if form.kind !== 'subsonic'}
 				{#each paths as pair, i (pair)}
-					<div class="mapping">
+					<div class="mapping" role="group" aria-label={t('settings.mediaServers.pathPair', { n: i + 1 })}>
 						<div class="two">
 							<Field id={`ms-from-${i}`} label={t('settings.mediaServers.pathFrom')}>
-								<input id={`ms-from-${i}`} class="input mono" bind:value={pair.path_from} required={paths.length > 1 || !!pair.path_to} placeholder="/data/movies" autocomplete="off" />
+								<input id={`ms-from-${i}`} class="input mono" bind:value={pair.path_from} required={!!pair.path_to.trim()} placeholder="/data/movies" autocomplete="off" />
 							</Field>
 							<Field id={`ms-to-${i}`} label={t('settings.mediaServers.pathTo')}>
-								<input id={`ms-to-${i}`} class="input mono" bind:value={pair.path_to} required={paths.length > 1 || !!pair.path_from} placeholder="/movies" autocomplete="off" />
+								<input id={`ms-to-${i}`} class="input mono" bind:value={pair.path_to} required={!!pair.path_from.trim()} placeholder="/movies" autocomplete="off" />
 							</Field>
 						</div>
 						<IconButton icon="x" tipSide="below-end" label={t('settings.mediaServers.removePath', { n: i + 1 })} disabled={paths.length === 1 && !pair.path_from && !pair.path_to} onclick={() => changePaths(i)} />
 					</div>
 				{/each}
 				<p class="hint">{t('settings.mediaServers.pathHint')}</p>
-				<Button type="button" variant="secondary" icon="plus" onclick={() => changePaths()}>{t('settings.mediaServers.addPath')}</Button>
+				<div class="add-pair"><Button type="button" variant="secondary" size="sm" icon="plus" onclick={() => changePaths()}>{t('settings.downloaders.addPair')}</Button></div>
 			{/if}
 			{#if form.kind !== 'plugin'}
 			<label class="checkline">
@@ -695,11 +696,25 @@
 		padding: 0;
 		margin: var(--s-5) 0 0;
 	}
+	/* No wider than a path box and its label, so the remove button stands beside the pair. */
 	.mapping {
 		display: grid;
-		grid-template-columns: minmax(0, 1fr) auto;
+		grid-template-columns: minmax(0, calc(var(--l-w) + var(--c-gap) + var(--c-wide))) auto;
+		justify-content: start;
 		align-items: end;
 		gap: var(--s-2);
+	}
+	/* The space a settings row keeps under its box. */
+	.mapping > :global(button) {
+		margin-bottom: 8px;
+	}
+	.add-pair {
+		margin-block: var(--s-2);
+	}
+	@container settings (min-width: 600px) {
+		.add-pair {
+			margin-inline-start: calc(var(--l-w) + var(--c-gap));
+		}
 	}
 	.two {
 		display: grid;

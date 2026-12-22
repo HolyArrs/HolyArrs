@@ -81,9 +81,11 @@ Pick which changes the server hears about: **An import**, **A rename**, **A dele
 
 Fill **HolyArrs path** and **Same folder on the server** only when the two see files under different paths. If HolyArrs sees `/movies` and the server sees `/media/movies`, enter `/movies` first and `/media/movies` second. Fill both or neither.
 
-Choose **Add path mapping** for each additional folder. For example, the same server can see `/tv-i` as `/mnt/media/i/data/tv` and `/movies-h` as `/mnt/media/h/data/movies`. Use the remove button beside a pair to drop it, then select **Save**.
+Choose **Add a path pair** for each additional folder. For example, the same server can see `/tv-i` as `/mnt/media/i/data/tv` and `/movies-h` as `/mnt/media/h/data/movies`. Use the remove button beside a pair to drop it, then select **Save**.
 
-HolyArrs uses the most specific matching folder, regardless of row order. A pair for `/tv/kids` takes priority over `/tv` for shows under `/tv/kids`. Neither matches `/tv-old`. Paths without a match stay as they are. Changing a mapping leaves files in place.
+HolyArrs uses the most specific matching folder, regardless of row order. A pair for `/tv/kids` takes priority over `/tv` for shows under `/tv/kids`. Neither matches `/tv-old`. Paths without a match stay as they are. Changing a pair leaves files in place.
+
+After adding a pair, select **Test** to clear an earlier error. HolyArrs does not ask again for folders the server refused before, so scan the library once on the server.
 
 ### Address for browsers
 
@@ -185,6 +187,7 @@ The card shows the last check or the last error. Each update also lands in [Hist
 | "the server has no movie, TV or music library" | Add a library in Plex, then test again |
 | "type the token again when the server address changes" | Paste the token again and save |
 | "give both sides of the path map, or neither" | Fill both path boxes, or clear both |
+| "use each HolyArrs path only once" | Two path pairs have the same HolyArrs path. Change or remove one |
 | "the browser address must be an http or https link with a host" | Enter the full address with `http://` or `https://` |
 | No Open in button on a title page | The server lacks that title, or its address for browsers is empty, or the server did not answer |
 | A title on the server does not show as owned | The server has no TMDB, TVDB or IMDb id for it (fix the match on the server), or its library is not counted as owned, or the next read has not run yet |

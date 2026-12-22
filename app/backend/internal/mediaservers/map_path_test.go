@@ -40,6 +40,20 @@ func TestMapPathLongestFolder(t *testing.T) {
 	if got := MapPath(m, "/film"); got != "/all/film" {
 		t.Fatal(got)
 	}
+	m = domain.MediaServer{PathFrom: "/data/media", PathTo: "/"}
+	if got := MapPath(m, "/data/media/tv/Show"); got != "/tv/Show" {
+		t.Fatal(got)
+	}
+}
+
+// The config file compares how a server reads with how it read after the last
+// save. A new field in every answer makes the first start after an update send
+// the file's key again, over one changed only in the app.
+func TestServerWithOnePairReadsAsBefore(t *testing.T) {
+	b, err := json.Marshal(ViewOf(domain.MediaServer{PathFrom: "/tv", PathTo: "/shows", ExtraPathMappings: []domain.MediaServerPath{}}))
+	if err != nil || strings.Contains(string(b), "extra_path_mappings") {
+		t.Fatalf("%s %v", b, err)
+	}
 }
 
 func TestMediaServerPathEdits(t *testing.T) {
@@ -61,7 +75,7 @@ func TestMediaServerPathEdits(t *testing.T) {
 			if err := json.Unmarshal(rec.Body.Bytes(), &v); err != nil {
 				t.Fatal(err)
 			}
-			if v.Token != secrets.Masked || v.ExtraPathMappings == nil {
+			if v.Token != secrets.Masked {
 				t.Fatalf("invalid view %+v", v)
 			}
 		}
@@ -77,6 +91,10 @@ func TestMediaServerPathEdits(t *testing.T) {
 	if v.PathFrom != "/new" || v.OnDelete || !slices.Equal(v.ExtraPathMappings, want) {
 		t.Fatalf("edited %+v", v)
 	}
+	v = send("PUT", `{"name":"Home","extra_path_mappings":null}`, 200) // a blank list in a config file
+	if v.PathFrom != "/new" || !slices.Equal(v.ExtraPathMappings, want) {
+		t.Fatalf("null extras %+v", v)
+	}
 	before := mustGet(t, w, 1)
 	if err := setPathMappings(&before, Input{pathPairSet: true}); err != ErrFirstPath {
 		t.Fatalf("clearing the first pair with additional rows: %v", err)
@@ -84,8 +102,8 @@ func TestMediaServerPathEdits(t *testing.T) {
 	for _, fields := range []string{
 		`"path_from":"/movies/","path_to":"/other"`,
 		`"path_from":"","path_to":""`,
+		`"path_from":null,"path_to":null`,
 		`"path_from":"/tv"`,
-		`"extra_path_mappings":null`,
 		`"extra_path_mappings":[{}]`,
 		`"extra_path_mappings":[{"path_from":"/x","path_to":" "}]`,
 		`"extra_path_mappings":[{"path_from":"D:\\TV","path_to":"/a"},{"path_from":"d:\\tv/","path_to":"/b"}]`,
@@ -105,8 +123,12 @@ func TestMediaServerPathEdits(t *testing.T) {
 	if len(v.ExtraPathMappings) != 0 || v.PathFrom != "/new" {
 		t.Fatalf("clear extras %+v", v)
 	}
-	send("PUT", `{"name":"Home","path_from":"","path_to":""}`, 200)
-	if m := mustGet(t, w, 1); m.PathFrom != "" || m.PathTo != "" || len(m.ExtraPathMappings) != 0 {
-		t.Fatalf("clear %+v", m)
+	// A blank line in a config file arrives as null.
+	for _, empty := range []string{`""`, "null"} {
+		send("PUT", `{"name":"Home","path_from":"/new","path_to":"/shows"}`, 200)
+		send("PUT", `{"name":"Home","path_from":`+empty+`,"path_to":`+empty+`}`, 200)
+		if m := mustGet(t, w, 1); m.PathFrom != "" || m.PathTo != "" || len(m.ExtraPathMappings) != 0 {
+			t.Fatalf("clear with %s: %+v", empty, m)
+		}
 	}
 }

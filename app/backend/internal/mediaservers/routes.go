@@ -238,13 +238,10 @@ func readInput(w http.ResponseWriter, r *http.Request) (Input, bool) {
 		webserver.Fail(w, http.StatusBadRequest, inputHelp)
 		return in, false
 	}
-	from, hasFrom := fields["path_from"]
-	to, hasTo := fields["path_to"]
-	if hasFrom != hasTo || string(from) == "null" || string(to) == "null" || string(fields["extra_path_mappings"]) == "null" {
-		webserver.Fail(w, http.StatusBadRequest, inputHelp)
-		return in, false
-	}
-	in.pathPairSet = hasFrom
+	// A blank line in a config file arrives as null, which reads as empty text.
+	_, from := fields["path_from"]
+	_, to := fields["path_to"]
+	in.pathPairSet = from || to
 	if in.Token == secrets.Masked {
 		in.Token = ""
 	}

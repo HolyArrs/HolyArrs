@@ -3183,7 +3183,7 @@
             "type": "boolean"
           },
           "extra_path_mappings": {
-            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins.",
+            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins. Left out when there are none.",
             "items": {
               "$ref": "#/components/schemas/MediaServerPath"
             },

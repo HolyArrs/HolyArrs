@@ -81,13 +81,13 @@ func MapPath(m domain.MediaServer, p string) string {
 		return p
 	}
 	rest := p[best:]
-	to = strings.TrimRight(to, `/\`)
-	if strings.Contains(to, "/") {
+	folder := strings.TrimRight(to, `/\`)
+	if strings.HasPrefix(to, "/") || strings.Contains(folder, "/") { // "/" alone is the server's root
 		rest = strings.ReplaceAll(rest, `\`, "/")
 	} else {
 		rest = strings.ReplaceAll(rest, "/", `\`)
 	}
-	return to + rest
+	return folder + rest
 }
 
 // winPath says whether p is a Windows path: a drive letter or \\server.

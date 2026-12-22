@@ -120,7 +120,8 @@ test('Media servers keep several path mappings on one connection', async ({ page
 		const save = form.getByRole('button', { name: 'Save', exact: true });
 		await edit.click();
 		await expect(from).toHaveValue('/tv-i');
-		await form.getByRole('button', { name: 'Add path mapping' }).click();
+		const add = form.getByRole('button', { name: 'Add a path pair' });
+		await add.click();
 		await expect(from.nth(1)).toBeFocused();
 		await from.nth(1).fill('/movies-h');
 		await save.click();
@@ -131,6 +132,7 @@ test('Media servers keep several path mappings on one connection', async ({ page
 		await expect(form.getByRole('alert')).toContainText('Use each HolyArrs path only once');
 		await from.nth(1).fill('/movies-h');
 		await noSidewaysScroll(page);
+		await add.click(); // a row left blank is not saved
 		await save.click();
 		await expect(card).toContainText('/mnt/media/h/data/movies');
 		await page.reload();
@@ -141,7 +143,7 @@ test('Media servers keep several path mappings on one connection', async ({ page
 		await form.getByRole('button', { name: 'Cancel' }).click();
 		await expect(card).toContainText('/mnt/media/h/data/movies');
 		await edit.click();
-		const remove = form.getByRole('button', { name: 'Remove path mapping 1' });
+		const remove = form.getByRole('button', { name: 'Remove path pair 1' });
 		await remove.click();
 		await expect(from).toHaveValue('/movies-h');
 		await save.click();

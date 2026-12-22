@@ -37,7 +37,7 @@ type Input struct {
 
 	MonitorPlayback *bool `json:"monitor_playback"`
 
-	// Empty strings clear the first pair only when both fields were sent.
+	// Empty strings clear the first pair only when a path field was sent.
 	pathPairSet bool
 }
 
@@ -55,7 +55,9 @@ type View struct {
 	PathFrom string `json:"path_from"`
 	PathTo   string `json:"path_to"`
 
-	ExtraPathMappings []domain.MediaServerPath `json:"extra_path_mappings"`
+	// Left out when empty, so a server with one pair reads as it always did:
+	// the config file compares that with what it saved last.
+	ExtraPathMappings []domain.MediaServerPath `json:"extra_path_mappings,omitempty"`
 
 	AllowLocal bool   `json:"allow_local_network"`
 	WebURL     string `json:"web_url"`
@@ -72,9 +74,6 @@ func ViewOf(m domain.MediaServer) View {
 	v := View{ID: m.ID, Name: m.Name, Kind: m.Kind, URL: m.URL, Enabled: m.Enabled, MonitorPlayback: m.MonitorPlayback, OnImport: m.OnImport, OnRename: m.OnRename,
 		OnDelete: m.OnDelete, PathFrom: m.PathFrom, PathTo: m.PathTo, ExtraPathMappings: m.ExtraPathMappings,
 		AllowLocal: m.AllowLocal, WebURL: m.WebURL, PlainPassword: m.PlainPassword, LastOKAt: m.LastOKAt, LastError: m.LastError}
-	if v.ExtraPathMappings == nil {
-		v.ExtraPathMappings = []domain.MediaServerPath{}
-	}
 	if m.TokenSecretID != nil {
 		v.Token = secrets.Masked
 	}
