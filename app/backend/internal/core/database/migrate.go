@@ -125,8 +125,8 @@ func MarkUsed(p, from, to string) error {
 func UsedBy(p string) (from, to string) {
 	b, _ := os.ReadFile(p + ".sha256")
 	_, note, _ := strings.Cut(string(b), usedMark)
-	from, to, _ = strings.Cut(strings.TrimSpace(note), " > ")
-	return strings.TrimSpace(from), to
+	from, to, _ = strings.Cut(strings.TrimSuffix(note, "\n"), " > ")
+	return from, to
 }
 
 // EmbeddedMigrations lists the built-in steps of one database in order. dir
@@ -258,7 +258,7 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 	if len(ms) == 0 {
 		return "", nil
 	}
-	pinned := ""
+	pinned, resumed := "", false
 	// An update of existing data says what it is doing (the saved log
 	// level is not applied yet): on a big library it takes a while.
 	began, to := time.Now(), ms[len(ms)-1].version
@@ -270,7 +270,7 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 		if err := os.MkdirAll(backupDir, 0o750); err != nil {
 			return "", fmt.Errorf("%w (%s): the backups folder %s cannot be made: %v; the data was not changed", ErrBackup, label, backupDir, err)
 		}
-		stale, _ := filepath.Glob(filepath.Join(backupDir, label+"-pre-update-*.db.partial"))
+		stale, _ := filepath.Glob(filepath.Join(backupDir, label+"-pre-update-*.db.partial*"))
 		for _, p := range stale {
 			_ = os.Remove(p)
 		}
@@ -280,11 +280,9 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 			return "", err
 		}
 		var err error
-		if kept, from := cutOffBackup(backupDir, label, cur); kept != "" {
-			// A raw, checked copy is only left when an update was cut off
-			// (a good start adopts it), so resume with that backup.
+		if kept, from := cutOffBackup(backupDir, label, w.owner.ranAt()); kept != "" {
 			log.Printf("store: resuming an update that was cut off; keeping the backup from %d (%s)", from, kept)
-			pinned = kept
+			pinned, resumed = kept, from < cur
 		}
 		if pinned == "" {
 			log.Printf("store: backing up %s data first", label)
@@ -327,6 +325,9 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 	if err != nil {
 		return "", err
 	}
+	if resumed {
+		before = nil // what the steps before the cut changed was never checked
+	}
 	for i, m := range ms {
 		// Written before the step runs, so a long one is named.
 		if cur > 0 {
@@ -359,10 +360,11 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 	if cur > 0 {
 		log.Printf("store: checking %s data after the update", label)
 	}
-	// Only what these steps made or changed is checked. A check of the whole
-	// file reads every page in tree order, which takes most of an hour on a
-	// large library on a small machine, and a checked backup is there already.
-	// Foreign keys were checked inside each step.
+	// Only the tables and indexes these steps made or altered are checked, not
+	// rows a step rewrote in place. A check of the whole file reads every page
+	// in tree order, which takes most of an hour on a large library on a small
+	// machine, and a checked backup is there already. Foreign keys were
+	// checked inside each step.
 	res, err := checkChanged(conn, before)
 	if err != nil || res != "ok" {
 		if err != nil {
@@ -417,9 +419,12 @@ func changedTables(q querier, before map[string][2]string) ([]string, error) {
 	return out, nil
 }
 
-// checkChanged runs integrity_check on each changed table and its indexes;
-// "ok" means sound.
+// checkChanged runs integrity_check on each table changed since before and its
+// indexes, or on the whole file when before is nil; "ok" means sound.
 func checkChanged(q querier, before map[string][2]string) (string, error) {
+	if before == nil {
+		return integrityCheck(q, "")
+	}
 	tables, err := changedTables(q, before)
 	if err != nil {
 		return "", err
@@ -433,9 +438,14 @@ func checkChanged(q querier, before map[string][2]string) (string, error) {
 	return "ok", nil
 }
 
-// integrityCheck runs PRAGMA integrity_check on one table; "ok" means sound.
+// integrityCheck runs PRAGMA integrity_check on one table, or on the whole
+// file when table is ""; "ok" means sound.
 func integrityCheck(q querier, table string) (string, error) {
-	rows, err := q.QueryContext(context.Background(), `PRAGMA integrity_check("`+strings.ReplaceAll(table, `"`, `""`)+`")`)
+	check := "PRAGMA integrity_check"
+	if table != "" {
+		check += `("` + strings.ReplaceAll(table, `"`, `""`) + `")`
+	}
+	rows, err := q.QueryContext(context.Background(), check)
 	if err != nil {
 		return "", err
 	}
@@ -472,12 +482,6 @@ func foreignKeyCheck(q querier) (string, error) {
 		return "", err
 	}
 	return fmt.Sprintf("%s row %d points to a missing %s", table, rowid.Int64, parent), nil
-}
-
-func quickCheck(db *sql.DB) (string, error) {
-	var res string
-	err := db.QueryRow("PRAGMA quick_check").Scan(&res)
-	return res, err
 }
 
 // checkSpace refuses when the backups disk cannot hold a copy of the
@@ -532,11 +536,12 @@ func humanSize(n uint64) string {
 	return fmt.Sprintf("%.1f %cB", f, "KMGTP"[i])
 }
 
-// cutOffBackup returns the newest raw pre-update copy for label that has a
-// sha256 file and matches it, and the schema it was taken at. A copy from an
-// update that finished (cur is past it) or that HolyArrs has run since is
-// passed over: it still waits to be made into a backup.
-func cutOffBackup(backupDir, label string, cur int) (string, int) {
+// cutOffBackup returns the newest raw pre-update copy for label that matches
+// its sha256 file and was left by an update that was cut off, and the schema it
+// was taken at. ran is when the version that last ran on the data first did: a
+// copy HolyArrs has run since is passed over, as it lacks what was written
+// after it and only waits to be made into a backup.
+func cutOffBackup(backupDir, label string, ran time.Time) (string, int) {
 	ps, _ := filepath.Glob(filepath.Join(backupDir, label+"-pre-update-*.db"))
 	sort.Sort(sort.Reverse(sort.StringSlice(ps)))
 	for _, p := range ps {
@@ -544,8 +549,13 @@ func cutOffBackup(backupDir, label string, cur int) (string, int) {
 			continue
 		}
 		var from, to int
-		rest := strings.TrimPrefix(filepath.Base(p), label+"-pre-update-")
-		if _, err := fmt.Sscanf(rest, "%04d-to-%04d-", &from, &to); err != nil || cur >= to {
+		var at string
+		rest := strings.TrimSuffix(strings.TrimPrefix(filepath.Base(p), label+"-pre-update-"), ".db")
+		if _, err := fmt.Sscanf(rest, "%04d-to-%04d-%s", &from, &to, &at); err != nil {
+			continue
+		}
+		// Older builds do not mark their copies, so the time tells.
+		if made, err := time.Parse(copyTime, at); err != nil || ran.After(made) {
 			continue
 		}
 		if err := CheckBackupSum(p); err != nil {
@@ -557,34 +567,49 @@ func cutOffBackup(backupDir, label string, cur int) (string, int) {
 	return "", 0
 }
 
-// pinnedBackup copies the database with VACUUM INTO to a .partial file,
-// checks the copy (quick_check, read-only), writes its sha256 next to it
-// and only then names it .db. It returns the backup's path.
+// VersionSetting is the this_app setting that names the version that last ran
+// on the data. It is saved before that version first serves.
+const VersionSetting = "app_version"
+
+// ranAt is when the version that last ran on the data first did, zero when
+// that is not known.
+func (s *Store) ranAt() time.Time {
+	if s == nil {
+		return time.Time{}
+	}
+	var at string
+	_ = s.main.db.QueryRow("SELECT updated_at FROM settings WHERE grp = 'this_app' AND key = ?", VersionSetting).Scan(&at)
+	t, _ := time.Parse(time.RFC3339Nano, at)
+	return t
+}
+
+// copyTime is how a raw copy's name holds the time it was made.
+const copyTime = "20060102T150405.000Z"
+
+// copyCheckTime is how long the check of the copy before an update may take.
+var copyCheckTime = 30 * time.Second
+
+// pinnedBackup copies the database page by page to a .partial file, checks
+// the copy, writes its sha256 next to it and only then names it .db. It
+// returns the backup's path. The app is down meanwhile, so the file is read
+// from start to end: writing the data anew (VACUUM INTO) reads it in tree
+// order, a seek for each page, which takes up to an hour on a large library.
 func pinnedBackup(w *writer, backupDir, label string, from, to int) (string, error) {
 	if _, err := w.db.Exec("PRAGMA wal_checkpoint(TRUNCATE)"); err != nil {
 		return "", fmt.Errorf("checkpoint: %w", err)
 	}
-	name := fmt.Sprintf("%s-pre-update-%04d-to-%04d-%s.db", label, from, to, time.Now().UTC().Format("20060102T150405.000Z"))
+	name := fmt.Sprintf("%s-pre-update-%04d-to-%04d-%s.db", label, from, to, time.Now().UTC().Format(copyTime))
 	final := filepath.Join(backupDir, name)
 	part := final + ".partial"
 	fail := func(err error) (string, error) {
 		_ = os.Remove(part)
 		return "", err
 	}
-	if _, err := w.db.Exec("VACUUM INTO ?", part); err != nil {
+	if err := steppedCopy(w.db, part, -1); err != nil {
 		return fail(fmt.Errorf("copy: %w", err))
 	}
-	ro, err := sql.Open("sqlite", fileURI(part)+"?mode=ro")
-	if err != nil {
-		return fail(err)
-	}
-	res, err := quickCheck(ro)
-	_ = ro.Close()
-	if err != nil {
+	if err := checkCopy(part); err != nil {
 		return fail(fmt.Errorf("check: %w", err))
-	}
-	if res != "ok" {
-		return fail(fmt.Errorf("check: %s", res))
 	}
 	sum, err := fileSHA256(part)
 	if err != nil {
@@ -605,6 +630,36 @@ func pinnedBackup(w *writer, backupDir, label string, from, to int) (string, err
 	}
 	log.Printf("store: backup before the %s update %04d -> %04d: %s (sha256 %s)", label, from, to, final, sum)
 	return final, nil
+}
+
+// checkCopy makes the copy one plain file (it says WAL when the data does) and
+// refuses it when it is damaged, as the data then is too. The check reads in
+// tree order as well, so on a large copy it stops when its time is up: going
+// back checks all of it.
+func checkCopy(p string) error {
+	db, err := sql.Open("sqlite", fileURI(p))
+	if err != nil {
+		return err
+	}
+	defer db.Close()
+	db.SetMaxOpenConns(1)
+	// EXCLUSIVE: a WAL file otherwise needs shared memory, which a backups
+	// folder on a network share may not have.
+	if _, err := db.Exec("PRAGMA locking_mode=EXCLUSIVE; PRAGMA journal_mode=DELETE"); err != nil {
+		return err
+	}
+	ctx, cancel := context.WithTimeout(context.Background(), copyCheckTime)
+	defer cancel()
+	var res string
+	err = db.QueryRowContext(ctx, "PRAGMA quick_check").Scan(&res)
+	if ctx.Err() != nil {
+		log.Printf("store: the copy is large, so its check stopped after %s; going back to it would check all of it", copyCheckTime)
+		return nil
+	}
+	if err == nil && res != "ok" {
+		err = errors.New(res)
+	}
+	return err
 }
 
 func fileSHA256(p string) (string, error) {

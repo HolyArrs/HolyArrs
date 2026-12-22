@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"runtime"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -32,10 +33,11 @@ import (
 var migrationCopyRx = regexp.MustCompile(`^(main|events)-(?:before-(\d{4})|pre-update-(\d{4})-to-(\d{4}))-(.*)\.db$`)
 
 type rawCopy struct {
-	label    string
-	path     string
-	from, to int
-	at       string // the time in its name
+	label       string
+	path        string
+	from, to    int
+	at          string // the time in its name
+	was, became string // the versions before and after its update, when noted
 }
 
 // AdoptMigrationCopies turns the raw database copies the store makes before
@@ -72,6 +74,7 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 			continue
 		}
 		c := rawCopy{label: mm[1], path: p, at: mm[5]}
+		c.was, c.became = database.UsedBy(p)
 		if mm[2] != "" {
 			c.to, _ = strconv.Atoi(mm[2])
 			c.from = c.to - 1
@@ -103,20 +106,19 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 		raws = keep
 	}
 	// Copies of more than one update are there when HolyArrs stopped before
-	// it had made the earlier ones into a backup. An update copies main
-	// first, so a main copy, or a second events copy, begins the next one.
-	// Older groups first, so backup times keep their order.
+	// it had made the earlier ones into a backup. Those of one update came
+	// from the same version, and there is one of each database at most.
 	sort.SliceStable(raws, func(i, j int) bool { return raws[i].at < raws[j].at })
 	var groups [][]rawCopy
 	for i, c := range raws {
-		if i == 0 || c.label == "main" || raws[i-1].label == "events" {
+		if i == 0 || c.was != raws[i-1].was || slices.ContainsFunc(groups[len(groups)-1], func(d rawCopy) bool { return d.label == c.label }) {
 			groups = append(groups, nil)
 		}
 		groups[len(groups)-1] = append(groups[len(groups)-1], c)
 	}
 	n := 0
 	for _, g := range groups {
-		from, to := database.UsedBy(g[0].path)
+		from, to := g[0].was, g[0].became
 		files := map[string]string{}
 		var parts []string
 		for _, c := range g {
@@ -144,98 +146,33 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 				meta.Detail = "before updating the data (" + strings.Join(parts, ", ") + ")"
 			}
 		}
-		log.Printf("backup: making the copy from before the update (%s) into a backup", strings.Join(parts, ", "))
-		if _, err := m.write(ctx, KindPreUpdate, files, edit); err != nil {
-			return n, err
+		at, err := time.Parse(stampLayout, g[0].at)
+		if err != nil {
+			at = m.now()
 		}
-		for _, c := range g {
-			if err := os.Remove(c.path); err != nil {
+		// The backup carries the time of the copy, so one that is there
+		// already was made from it, and only removing the copy was left.
+		if !fileExists(filepath.Join(m.backupDir(), fileName(KindPreUpdate, at))) {
+			if m.Store != nil { // the app writes to the same disk meanwhile
+				if err := m.room(sizeOfAll(g)); err != nil {
+					return n, err
+				}
+			}
+			log.Printf("backup: making the copy from before the update (%s) into a backup", strings.Join(parts, ", "))
+			if _, err := m.write(ctx, KindPreUpdate, at, files, edit); err != nil {
 				return n, err
 			}
-			_ = os.Remove(c.path + ".sha256")
+		}
+		// The first one, which names the backup, goes last.
+		for i := len(g) - 1; i >= 0; i-- {
+			if err := os.Remove(g[i].path); err != nil {
+				return n, err
+			}
+			_ = os.Remove(g[i].path + ".sha256")
 			n++
 		}
 	}
 	return n, nil
-}
-
-// Began notes that this version now runs on the data: on the copies an update
-// left, which version they came from, and in the settings, that an update
-// backup is due. It is quick and comes before anything else changes the data,
-// so a stop before those backups are made loses neither.
-func (m *Manager) Began(ctx context.Context) error {
-	last, err := m.setting(ctx, settingVersion)
-	if err != nil {
-		return err
-	}
-	es, _ := os.ReadDir(m.backupDir())
-	for _, e := range es {
-		if migrationCopyRx.MatchString(e.Name()) {
-			if err := database.MarkUsed(filepath.Join(m.backupDir(), e.Name()), last, m.Version); err != nil {
-				log.Printf("backup: %s could not be marked as used: %v", e.Name(), err)
-			}
-		}
-	}
-	if last == m.Version {
-		return nil
-	}
-	return m.Store.Write(ctx, func(tx *sql.Tx) error {
-		if err := database.PutSetting(tx, "this_app", settingUpdateDue, last, domain.System, m.now()); err != nil {
-			return err
-		}
-		return database.PutSetting(tx, "this_app", settingVersion, m.Version, domain.System, m.now())
-	})
-}
-
-// Run is one turn of the backups loop: it finishes what an update left to do,
-// then makes the scheduled backup when one is due.
-func (m *Manager) Run(ctx context.Context) error {
-	left := m.settle(ctx)
-	err := m.Pass(ctx)
-	if left == nil || ctx.Err() != nil {
-		return err
-	}
-	log.Printf("backup: %v", left)
-	m.mu.Lock()
-	m.lastErr = left.Error()
-	m.mu.Unlock()
-	return left
-}
-
-// settle makes the backups an update left to do, once per start. The app
-// already serves by then, as this takes many minutes on a large library, so
-// it never begins without room for them. What fails is tried again next
-// turn; AfterStart waits for the copies, as it drops older pre-update backups.
-func (m *Manager) settle(ctx context.Context) error {
-	if m.settled {
-		return nil
-	}
-	if !m.Off(ctx) {
-		if err := m.room(m.rawSize()); err != nil {
-			return err
-		}
-	}
-	if _, err := m.adopt(ctx); err != nil {
-		return err
-	}
-	if err := m.AfterStart(ctx); err != nil {
-		return err
-	}
-	m.settled = true
-	return nil
-}
-
-// rawSize is the size of the copies waiting to be made into backups, which
-// their zips never go far beyond.
-func (m *Manager) rawSize() int64 {
-	var n int64
-	es, _ := os.ReadDir(m.backupDir())
-	for _, e := range es {
-		if fi, err := e.Info(); err == nil && migrationCopyRx.MatchString(e.Name()) {
-			n += fi.Size()
-		}
-	}
-	return n
 }
 
 // AfterStart runs once the app started fine. It keeps the newest

@@ -259,8 +259,8 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return err
 	}
 	// Run also makes the backups an update leaves to do, so the app serves
-	// while they are made.
-	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 2 * time.Hour, Run: bm.Run})
+	// while they are made: hours, on a large library and a hard disk.
+	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 6 * time.Hour, Run: bm.Run})
 	if err := ensure(ctx, s, c); err != nil {
 		return fmt.Errorf("setup: %w", err)
 	}

@@ -3,7 +3,10 @@ package backups
 import (
 	"archive/zip"
 	"context"
+	"crypto/sha256"
 	"database/sql"
+	"encoding/hex"
+	"errors"
 	"os"
 	"path/filepath"
 	"strings"
@@ -11,6 +14,7 @@ import (
 	"testing/fstest"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // The first turn of the loop finishes what an update left to do; later turns
@@ -74,23 +78,79 @@ func rowsIn(t *testing.T, dir, file, table string) string {
 	return got.String
 }
 
+// openData opens the config folder with extra steps for each database.
+func openData(t *testing.T, dir string, main, events map[string]string) *database.Store {
+	t.Helper()
+	if _, err := CleanLeftovers(dir); err != nil {
+		t.Fatal(err)
+	}
+	s, err := database.Open(dir, database.Options{
+		MainMigrations:   builtIn(t, "migrations/main", main),
+		EventsMigrations: builtIn(t, "migrations/events", events)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	return s
+}
+
+// start is openData up to where version v serves.
+func start(t *testing.T, dir, v string, main, events map[string]string) (*Manager, *database.Store) {
+	t.Helper()
+	s := openData(t, dir, main, events)
+	m := &Manager{Store: s, Dir: dir, Version: v}
+	if err := m.Began(t.Context()); err != nil {
+		t.Fatal(err)
+	}
+	return m, s
+}
+
+// waysBack describes every pre-update backup, oldest first: the versions, the
+// rows of the seen table in each database, and that no raw copy is left.
+func waysBack(t *testing.T, m *Manager) []string {
+	t.Helper()
+	if raws, _ := filepath.Glob(filepath.Join(m.backupDir(), "*.db*")); len(raws) != 0 {
+		t.Fatalf("copies left: %v", raws)
+	}
+	all, err := m.List()
+	if err != nil {
+		t.Fatal(err)
+	}
+	var out []string
+	for _, b := range all {
+		if b.Kind != KindPreUpdate {
+			continue
+		}
+		dir := t.TempDir()
+		unzipTo(t, b.Path, dir)
+		got := b.FromVersion + " to " + b.ToVersion + ":"
+		for _, file := range []string{database.MainFile, database.EventsFile} {
+			if fileExists(filepath.Join(dir, file)) {
+				got += " " + rowsIn(t, dir, file, "seen")
+			} else {
+				got += " none"
+			}
+		}
+		out = append([]string{got}, out...)
+	}
+	return out
+}
+
+var (
+	oneStep  = map[string]string{"9001_mark.sql": "CREATE TABLE one(v)"}
+	twoSteps = map[string]string{"9001_mark.sql": "CREATE TABLE one(v)", "9002_mark.sql": "CREATE TABLE two(v)"}
+)
+
 // HolyArrs stops while the copies of an update are still being made into a
 // backup, and the next start is a second update. Each update keeps its own
-// way back: main and events from the same moment, with everything written up
-// to it.
+// way back, once: main and events from the same moment, with everything
+// written up to it.
 func TestKilledUpdateBackupThenASecondUpdate(t *testing.T) {
-	first := map[string]string{"9001_mark.sql": "CREATE TABLE one(v)"}
-	both := map[string]string{"9001_mark.sql": first["9001_mark.sql"], "9002_mark.sql": "CREATE TABLE two(v)"}
-	for name, killed := range map[string]func(t *testing.T, m *Manager){
-		"before it began": func(*testing.T, *Manager) {},
-		"half way": func(t *testing.T, m *Manager) {
-			p := filepath.Join(m.backupDir(), fileName(KindPreUpdate, m.now())+".part")
-			if err := os.WriteFile(p, []byte("half a zip"), 0o600); err != nil {
-				t.Fatal(err)
-			}
-		},
-		"zip done, copies not removed": func(t *testing.T, m *Manager) {
-			raws, _ := filepath.Glob(filepath.Join(m.backupDir(), "*-pre-update-*.db*"))
+	// zipped makes the backup and puts back the copies keep names, as if
+	// HolyArrs stopped before it had removed them.
+	zipped := func(keep string) func(t *testing.T, m *Manager) {
+		return func(t *testing.T, m *Manager) {
+			raws, _ := filepath.Glob(filepath.Join(m.backupDir(), keep+"-pre-update-*.db*"))
 			saved := map[string][]byte{}
 			for _, p := range raws {
 				saved[p], _ = os.ReadFile(p)
@@ -103,77 +163,140 @@ func TestKilledUpdateBackupThenASecondUpdate(t *testing.T) {
 					t.Fatal(err)
 				}
 			}
+		}
+	}
+	for name, killed := range map[string]func(t *testing.T, m *Manager){
+		"before it began": func(*testing.T, *Manager) {},
+		"half way": func(t *testing.T, m *Manager) {
+			p := filepath.Join(m.backupDir(), fileName(KindPreUpdate, m.now())+".part")
+			if err := os.WriteFile(p, []byte("half a zip"), 0o600); err != nil {
+				t.Fatal(err)
+			}
 		},
+		"zip done, no copy removed":  zipped("*"),
+		"zip done, one copy removed": zipped("main"),
 	} {
 		t.Run(name, func(t *testing.T) {
 			dir := t.TempDir()
-			ctx := t.Context()
-			open := func(v string, main, events map[string]string) (*Manager, *database.Store) {
-				t.Helper()
-				if _, err := CleanLeftovers(dir); err != nil {
-					t.Fatal(err)
-				}
-				s, err := database.Open(dir, database.Options{
-					MainMigrations:   builtIn(t, "migrations/main", main),
-					EventsMigrations: builtIn(t, "migrations/events", events)})
-				if err != nil {
-					t.Fatal(err)
-				}
-				t.Cleanup(func() { _ = s.Close() })
-				m := &Manager{Store: s, Dir: dir, Version: v}
-				if err := m.Began(ctx); err != nil {
-					t.Fatal(err)
-				}
-				return m, s
-			}
-			m, s := open("1.0.0", nil, nil)
-			if err := m.Run(ctx); err != nil {
+			m, s := start(t, dir, "1.0.0", nil, nil)
+			if err := m.Run(t.Context()); err != nil {
 				t.Fatal(err)
 			}
 			write(t, s, "CREATE TABLE seen(v); INSERT INTO seen VALUES ('a')", "CREATE TABLE seen(v); INSERT INTO seen VALUES ('a')")
 			_ = s.Close()
 
 			// The first update changes both databases and serves for a while.
-			m, s = open("1.1.0", first, first)
+			m, s = start(t, dir, "1.1.0", oneStep, oneStep)
 			write(t, s, "INSERT INTO seen VALUES ('b')", "INSERT INTO seen VALUES ('b')")
 			killed(t, m)
 			_ = s.Close()
 
 			// The second one changes main only.
-			m, s = open("1.2.0", both, first)
+			m, s = start(t, dir, "1.2.0", twoSteps, oneStep)
 			write(t, s, "INSERT INTO seen VALUES ('c')", "INSERT INTO seen VALUES ('c')")
-			if err := m.Run(ctx); err != nil {
+			if err := m.Run(t.Context()); err != nil {
 				t.Fatal(err)
 			}
 			_ = s.Close()
 
-			if raws, _ := filepath.Glob(filepath.Join(dir, "backups", "*.db*")); len(raws) != 0 {
-				t.Fatalf("copies left: %v", raws)
+			got := strings.Join(waysBack(t, m), "; ")
+			if got != "1.0.0 to 1.1.0: a a; 1.1.0 to 1.2.0: a,b none" {
+				t.Fatalf("ways back: %s", got)
+			}
+			if n := kept(t, m, KindUpdate); n != 1 {
+				t.Fatalf("update backups %d", n)
+			}
+		})
+	}
+}
+
+// An update is cut off before HolyArrs serves, and the next start is a newer
+// version still. Its way back is the data from before the first of the two, in
+// one backup: going back needs both databases from the same moment.
+func TestUpdateCutOffThenANewerVersion(t *testing.T) {
+	for name, events := range map[string]map[string]string{
+		"main done, events not begun": nil,
+		"both done":                   oneStep,
+	} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			_, s := start(t, dir, "1.0.0", nil, nil)
+			write(t, s, "CREATE TABLE seen(v); INSERT INTO seen VALUES ('a')", "CREATE TABLE seen(v); INSERT INTO seen VALUES ('a')")
+			_ = s.Close()
+			_ = openData(t, dir, oneStep, events).Close()
+			m, _ := start(t, dir, "1.2.0", twoSteps, twoSteps)
+			if err := m.Run(t.Context()); err != nil {
+				t.Fatal(err)
+			}
+			if got := strings.Join(waysBack(t, m), "; "); got != "1.0.0 to 1.2.0: a a" {
+				t.Fatalf("ways back: %s", got)
+			}
+		})
+	}
+}
+
+// The copies of one update make one backup, whatever the clock did between
+// them, and never go together with those of another.
+func TestCopiesOfOneUpdateMakeOneBackup(t *testing.T) {
+	s := openData(t, t.TempDir(), nil, nil)
+	src, _, err := s.Snapshot(t.TempDir())
+	if err != nil {
+		t.Fatal(err)
+	}
+	db, err := os.ReadFile(src)
+	if err != nil {
+		t.Fatal(err)
+	}
+	sum := sha256.Sum256(db)
+	for name, c := range map[string]struct {
+		copies []string // label, hour, versions
+		want   string
+	}{
+		"clock went back":           {[]string{"events 10 1.0 > 1.1", "main 11 1.0 > 1.1"}, "events+main 1.0 to 1.1"},
+		"two updates":               {[]string{"main 10 1.0 > 1.1", "events 11 1.0 > 1.1", "main 12 1.1 > 1.2"}, "events+main 1.0 to 1.1; main 1.1 to 1.2"},
+		"the second only events":    {[]string{"main 10 1.0 > 1.1", "events 11 1.1 > 1.2"}, "main 1.0 to 1.1; events 1.1 to 1.2"},
+		"the second noted, one not": {[]string{"main 10 1.0 > 1.1", "events 11 1.0 > 1.2"}, "events+main 1.0 to 1.1"},
+		"version before not known":  {[]string{"main 10  > 1.1", "events 11  > 1.1"}, "events+main  to "},
+		"an older build's":          {[]string{"main 10", "events 11"}, "events+main  to "},
+		"more of an older build's":  {[]string{"main 10", "main 11", "events 12"}, "main  to ; events+main  to "},
+	} {
+		t.Run(name, func(t *testing.T) {
+			m := &Manager{Dir: t.TempDir(), Version: "9.9.9"}
+			if err := os.MkdirAll(m.backupDir(), 0o750); err != nil {
+				t.Fatal(err)
+			}
+			for _, x := range c.copies {
+				f := strings.SplitN(x, " ", 3)
+				p := filepath.Join(m.backupDir(), f[0]+"-pre-update-0001-to-0002-20261023T"+f[1]+"0000.000Z.db")
+				if err := errors.Join(os.WriteFile(p, db, 0o600), os.WriteFile(p+".sha256", []byte(hex.EncodeToString(sum[:])+"  x\n"), 0o600)); err != nil {
+					t.Fatal(err)
+				}
+				if len(f) == 3 {
+					from, to, _ := strings.Cut(f[2], " > ")
+					if err := database.MarkUsed(p, strings.TrimPrefix(from, "> "), strings.TrimPrefix(to, "> ")); err != nil {
+						t.Fatal(err)
+					}
+				}
+			}
+			if _, err := m.AdoptMigrationCopies(); err != nil {
+				t.Fatal(err)
 			}
 			all, err := m.List()
 			if err != nil {
 				t.Fatal(err)
 			}
-			want := map[int]string{}
+			var got []string
 			for _, b := range all {
-				if b.Kind != KindPreUpdate {
-					continue
+				var in []string
+				for _, n := range names(t, b.Path) {
+					if base, ok := map[string]string{database.MainFile: "main", database.EventsFile: "events"}[n]; ok {
+						in = append(in, base)
+					}
 				}
-				out := t.TempDir()
-				unzipTo(t, b.Path, out)
-				meta, _ := readMeta(b.Path)
-				got := "main " + rowsIn(t, out, database.MainFile, "seen")
-				if fileExists(filepath.Join(out, database.EventsFile)) {
-					got += ", events " + rowsIn(t, out, database.EventsFile, "seen")
-				}
-				want[meta.SchemaMain] = b.FromVersion + " to " + b.ToVersion + ": " + got
+				got = append([]string{strings.Join(in, "+") + " " + b.FromVersion + " to " + b.ToVersion}, got...)
 			}
-			sm, _ := database.SchemaVersions()
-			if want[sm] != "1.0.0 to 1.1.0: main a, events a" || want[9001] != "1.1.0 to 1.2.0: main a,b" {
-				t.Fatalf("ways back %v", want)
-			}
-			if n := kept(t, m, KindUpdate); n != 1 {
-				t.Fatalf("update backups %d", n)
+			if s := strings.Join(got, "; "); s != c.want {
+				t.Fatalf("backups %q, want %q", s, c.want)
 			}
 		})
 	}
@@ -231,34 +354,44 @@ func TestCopyFromAFailedUpdateIsNotReusedOnceTheAppRan(t *testing.T) {
 // The app serves while these backups are made, so they never fill its disk.
 // The copy stays as it is and everything is made once there is room.
 func TestRunWaitsForRoom(t *testing.T) {
-	m, s, _, _ := setup(t)
-	ctx := t.Context()
-	if err := m.Run(ctx); err != nil {
-		t.Fatal(err)
-	}
-	src, _, err := s.Snapshot(t.TempDir())
-	if err != nil {
-		t.Fatal(err)
-	}
-	raw := filepath.Join(m.backupDir(), "main-pre-update-0001-to-0002-20261023T030000.000Z.db")
-	if err := os.Rename(src, raw); err != nil {
-		t.Fatal(err)
-	}
-	m = &Manager{Store: s, Dir: m.Dir, Version: "1.2.4", FreeSpace: func(string) int64 { return 1024 }}
-	if err := m.Run(ctx); err == nil {
-		t.Fatal("no error without room")
-	}
-	if _, _, last, _ := m.State(ctx); !strings.Contains(last, "Not enough free space") {
-		t.Fatalf("health is told %q", last)
-	}
-	if !fileExists(raw) || kept(t, m, KindPreUpdate)+kept(t, m, KindUpdate) != 0 {
-		t.Fatal("the copy should wait as it is")
-	}
-	m.FreeSpace = nil
-	if err := m.Run(ctx); err != nil {
-		t.Fatal(err)
-	}
-	if fileExists(raw) || kept(t, m, KindPreUpdate) != 1 || kept(t, m, KindUpdate) != 1 {
-		t.Fatal("not made once there was room")
+	for preset, updates := range map[Preset]int{Balanced: 1, Off: 0} {
+		t.Run(string(preset), func(t *testing.T) {
+			m, s, _, _ := setup(t)
+			ctx := t.Context()
+			if err := m.Run(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if err := m.SetPreset(ctx, preset, domain.System); err != nil {
+				t.Fatal(err)
+			}
+			src, _, err := s.Snapshot(t.TempDir())
+			if err != nil {
+				t.Fatal(err)
+			}
+			raw := filepath.Join(m.backupDir(), "main-pre-update-0001-to-0002-20261023T030000.000Z.db")
+			if err := os.MkdirAll(m.backupDir(), 0o750); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Rename(src, raw); err != nil {
+				t.Fatal(err)
+			}
+			m = &Manager{Store: s, Dir: m.Dir, Version: "1.2.4", FreeSpace: func(string) int64 { return 1024 }}
+			if err := m.Run(ctx); err == nil {
+				t.Fatal("no error without room")
+			}
+			if _, _, last, _ := m.State(ctx); !strings.Contains(last, "Not enough free space") {
+				t.Fatalf("health is told %q", last)
+			}
+			if !fileExists(raw) || kept(t, m, KindPreUpdate)+kept(t, m, KindUpdate) != 0 {
+				t.Fatal("the copy should wait as it is")
+			}
+			m.FreeSpace = nil
+			if err := m.Run(ctx); err != nil {
+				t.Fatal(err)
+			}
+			if fileExists(raw) || kept(t, m, KindPreUpdate) != 1 || kept(t, m, KindUpdate) != updates {
+				t.Fatal("not made once there was room")
+			}
+		})
 	}
 }
