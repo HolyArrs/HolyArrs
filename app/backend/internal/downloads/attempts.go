@@ -293,6 +293,30 @@ func (m *Manager) claimAttempt(ctx context.Context, d domain.Downloader, release
 	return a, err
 }
 
+// alsoChosen lists the other Slots of the Slot's Version chosen for the Release
+// that no grab Job or send of their own covers: a season pack or discography is
+// one grab for many Slots.
+func (m *Manager) alsoChosen(ctx context.Context, slotID, releaseID int64) []int64 {
+	rows, err := m.Store.Read().QueryContext(ctx, `SELECT id FROM slots WHERE state = 'chosen' AND chosen_release_id = ? AND id <> ?
+		AND version_id = (SELECT version_id FROM slots WHERE id = ?)
+		AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'grab' AND j.state IN ('queued', 'running')
+			AND json_extract(j.subject, '$.id') = slots.id AND json_extract(j.params, '$.release_id') = ?)
+		AND NOT EXISTS (SELECT 1 FROM downloader_attempts a WHERE a.state = 'pending' AND a.release_id = ?
+			AND EXISTS (SELECT 1 FROM json_each(a.slot_snapshots) x WHERE json_extract(x.value, '$.id') = slots.id))`, releaseID, slotID, slotID, releaseID, releaseID)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var rest []int64
+	for rows.Next() {
+		var id int64
+		if rows.Scan(&id) == nil {
+			rest = append(rest, id)
+		}
+	}
+	return rest
+}
+
 func journalAdapter(adapter string) bool {
 	return adapter == "nzbget" || adapter == "transmission" || adapter == "deluge" || adapter == "rtorrent" || adapter == "aria2" || adapter == "qbittorrent"
 }
