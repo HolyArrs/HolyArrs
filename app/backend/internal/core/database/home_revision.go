@@ -15,8 +15,8 @@ type homeRevision struct {
 }
 
 // HomeTag preserves the revision for observed queue or sign-in writes that
-// changed only jobs, schedules or sessions. All other commits invalidate it.
-// An empty tag means a relevant commit is in progress.
+// changed only jobs, schedules, sessions or known_places. All other commits
+// invalidate it. An empty tag means a relevant commit is in progress.
 func (s *Store) HomeTag() string {
 	if s == nil || s.main == nil {
 		return ""
@@ -47,7 +47,7 @@ func (w *homeWrite) record(change sqlite.SQLitePreUpdateData) {
 	}
 	if change.DatabaseName == "main" {
 		switch change.TableName {
-		case "jobs", "schedules", "sessions":
+		case "jobs", "schedules", "sessions", "known_places":
 			w.ignored = true
 			return
 		}
