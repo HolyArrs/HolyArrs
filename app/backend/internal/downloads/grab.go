@@ -37,12 +37,17 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	var sg staleGrab
 	if errors.As(err, &sg) {
 		// The Slot this Job is named after moved on: a pack is still sent for the
-		// others, unless it was turned down meanwhile.
+		// others, but not for one it was turned down for meanwhile.
 		var rel domain.Release
-		if rest := m.alsoChosen(ctx, r.Job.Subject.ID, int64(relID)); len(rest) > 0 &&
-			database.Get(ctx, m.Store.Read(), "releases", int64(relID), &rel) == nil && rel.State != "turned_down" {
-			r.Job.Subject = &domain.Subject{Type: "slot", ID: rest[0]}
-			id, err = m.Grab(ctx, rest[0], int64(relID), by)
+		if database.Get(ctx, m.Store.Read(), "releases", int64(relID), &rel) == nil {
+			only := sources.TurnedDownSlots(rel)
+			rest := slices.DeleteFunc(m.alsoChosen(ctx, r.Job.Subject.ID, int64(relID)), func(id int64) bool {
+				return slices.Contains(only, id) || rel.State == "turned_down" && len(only) == 0
+			})
+			if len(rest) > 0 {
+				r.Job.Subject = &domain.Subject{Type: "slot", ID: rest[0]}
+				id, err = m.Grab(ctx, rest[0], int64(relID), by)
+			}
 		}
 	}
 	var wait *spaceNotice

@@ -73,27 +73,34 @@ func TestPackNotSentTellsEverySlot(t *testing.T) {
 
 // While a pack waits to be sent, the Slot its Job is named after takes another
 // Release. The pack is still sent for the others chosen for it: its own copy's
-// first, else another copy's that no Job asks for. One turned down is not sent.
+// first, else another copy's that no Job asks for. A Slot it was turned down for
+// is passed by.
 func TestPackSentForTheRestWhenItsFirstSlotMovedOn(t *testing.T) {
 	const moveOn = "UPDATE slots SET state = 'wanted', chosen_release_id = NULL WHERE id = ?"
-	for name, c := range map[string]struct{ noneLeft, turnedDown bool }{
-		"its own copy first":  {},
-		"then another copy":   {noneLeft: true},
-		"not one turned down": {turnedDown: true},
+	for name, c := range map[string]struct {
+		secondMoved            bool
+		turnedDownFor, sentFor string
+	}{
+		"its own copy first":                    {sentFor: "second"},
+		"then another copy":                     {secondMoved: true, sentFor: "other copy"},
+		"not one turned down":                   {turnedDownFor: "all"},
+		"one turned down for the first":         {turnedDownFor: "first", sentFor: "second"},
+		"not for the one it is turned down for": {turnedDownFor: "second", sentFor: "other copy"},
 	} {
 		t.Run(name, func(t *testing.T) {
 			w, m := setup(t)
-			otherCopy := sibling(t, w, 1)
+			slots := map[string]int64{"first": w.slotID, "other copy": sibling(t, w, 1)}
 			second, grab := packOfTwo(t, w)
+			slots["second"] = second
 			w.exec(t, moveOn, w.slotID)
-			want := []int64{second}
-			if c.noneLeft {
+			if c.secondMoved {
 				w.exec(t, moveOn, second)
-				want = []int64{otherCopy}
 			}
-			if c.turnedDown {
+			if c.turnedDownFor != "" {
 				w.exec(t, "UPDATE releases SET state = 'turned_down' WHERE id = ?", w.relID)
-				want = nil
+			}
+			if id := slots[c.turnedDownFor]; id > 0 {
+				w.exec(t, "UPDATE releases SET verdict = json_set(verdict, '$.turned_down_slot_ids', json_array(?)) WHERE id = ?", id, w.relID)
 			}
 			if err := m.HandleGrab(context.Background(), grab); err != nil {
 				t.Fatal(err)
@@ -101,9 +108,12 @@ func TestPackSentForTheRestWhenItsFirstSlotMovedOn(t *testing.T) {
 			if st := w.slot(t).State; st != mediafiles.SlotWanted {
 				t.Errorf("the Slot that moved on is %s, want it left alone", st)
 			}
-			var got []int64
+			var got, want []int64
 			if w.countDownloads(t) > 0 {
 				got = w.download(t, 1).SlotIDs
+			}
+			if id := slots[c.sentFor]; id > 0 {
+				want = []int64{id}
 			}
 			if !slices.Equal(got, want) {
 				t.Errorf("the pack was sent for %v, want %v", got, want)
