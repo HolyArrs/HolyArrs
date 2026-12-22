@@ -286,3 +286,57 @@ func TestUnwritableBackupFolderRefuses(t *testing.T) {
 		t.Fatalf("version %d", v)
 	}
 }
+
+// A copy from a finished update that is still waiting to be adopted is not
+// the way back from the next one: that one takes its own.
+func TestFinishedUpdatesCopyIsNotReused(t *testing.T) {
+	dir := t.TempDir()
+	for _, ms := range []fstest.MapFS{v1, v2} {
+		s, err := openAt(t, dir, ms)
+		if err != nil {
+			t.Fatal(err)
+		}
+		_ = s.Close()
+	}
+	v3 := fstest.MapFS{"0001_a.sql": v2["0001_a.sql"], "0002_b.sql": v2["0002_b.sql"],
+		"0003_c.sql": {Data: []byte("CREATE TABLE c(z);")}}
+	s, err := openAt(t, dir, v3)
+	if err != nil {
+		t.Fatal(err)
+	}
+	got := preUpdateCopies(t, dir)
+	if len(got) != 2 || len(s.CheckedUpdateCopies()) != 1 || !strings.Contains(s.CheckedUpdateCopies()[0], "0002-to-0003") {
+		t.Fatalf("copies %v, checked %v", got, s.CheckedUpdateCopies())
+	}
+	for _, p := range got {
+		for _, side := range []string{"-wal", "-shm"} {
+			if _, err := os.Stat(p + side); !os.IsNotExist(err) {
+				t.Fatalf("%s left beside the copy", p+side)
+			}
+		}
+	}
+}
+
+// The check after an update covers what the steps made or changed.
+func TestChangedTables(t *testing.T) {
+	s, err := openAt(t, t.TempDir(), fstest.MapFS{"0001_a.sql": {Data: []byte(
+		"CREATE TABLE same(x); CREATE TABLE wide(x); CREATE TABLE indexed(x); CREATE TABLE rows_only(x); CREATE TABLE gone(x);")}})
+	if err != nil {
+		t.Fatal(err)
+	}
+	before, err := schemaOf(s.main.db)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.main.db.Exec(`ALTER TABLE wide ADD COLUMN y; CREATE INDEX i ON indexed(x);
+		INSERT INTO rows_only VALUES (1); DROP TABLE gone; CREATE TABLE "odd ""name"(x)`); err != nil {
+		t.Fatal(err)
+	}
+	got, err := changedTables(s.main.db, before)
+	if err != nil || strings.Join(got, ",") != `indexed,odd "name,wide` {
+		t.Fatalf("%v %v", got, err)
+	}
+	if res, err := checkChanged(s.main.db, before); err != nil || res != "ok" {
+		t.Fatalf("%q %v", res, err)
+	}
+}

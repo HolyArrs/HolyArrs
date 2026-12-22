@@ -64,6 +64,7 @@ type Manager struct {
 	mu      sync.Mutex
 	lastErr string // the last scheduled backup's error, "" after a good one
 	passed  bool   // a scheduled pass has finished since start
+	settled bool   // the backups an update left to do are done (Run only)
 }
 
 // Info is one backup file.

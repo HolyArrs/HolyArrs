@@ -44,6 +44,10 @@ type rawCopy struct {
 // A copy that does not match its sha256 file is left where it is and
 // logged. It needs no open store (the restore command uses it too).
 func (m *Manager) AdoptMigrationCopies() (int, error) {
+	return m.adopt(context.Background())
+}
+
+func (m *Manager) adopt(ctx context.Context) (int, error) {
 	es, err := os.ReadDir(m.backupDir())
 	if errors.Is(err, os.ErrNotExist) {
 		return 0, nil
@@ -151,7 +155,7 @@ func (m *Manager) AdoptMigrationCopies() (int, error) {
 				meta.Detail = "before updating the data (" + strings.Join(parts, ", ") + ")"
 			}
 		}
-		if _, err := m.write(context.Background(), KindPreUpdate, files, edit); err != nil {
+		if _, err := m.write(ctx, KindPreUpdate, files, edit); err != nil {
 			return n, err
 		}
 		for _, c := range g {
@@ -176,6 +180,31 @@ func (m *Manager) lastVersion() string {
 		return ""
 	}
 	return v
+}
+
+// Run is one turn of the backups loop. The first turns finish what an update
+// left to do, while the app already serves: on a large library this takes
+// many minutes. Then the scheduled backup is made when due.
+func (m *Manager) Run(ctx context.Context) error {
+	if !m.settled {
+		log.Printf("backup: checking for backups to finish")
+		if _, err := m.adopt(ctx); err != nil && ctx.Err() == nil {
+			log.Printf("backup: %v", err)
+		}
+		if err := m.AfterStart(ctx); err != nil {
+			// Scheduled backups still run; this is tried again next turn.
+			_ = m.Pass(ctx)
+			if ctx.Err() == nil {
+				log.Printf("backup: %v", err)
+				m.mu.Lock()
+				m.lastErr = err.Error()
+				m.mu.Unlock()
+			}
+			return err
+		}
+		m.settled = true
+	}
+	return m.Pass(ctx)
 }
 
 // AfterStart runs once the app started fine. It keeps the newest

@@ -13,6 +13,7 @@ import (
 	"os"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -252,7 +253,7 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 			return "", err
 		}
 		var err error
-		if kept, from := cutOffBackup(backupDir, label); kept != "" {
+		if kept, from := cutOffBackup(backupDir, label, cur); kept != "" {
 			// A raw, checked copy is only left when an update was cut off
 			// (a good start adopts it), so resume with that backup.
 			log.Printf("store: resuming an update that was cut off; keeping the backup from %d (%s)", from, kept)
@@ -295,6 +296,10 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 		after = "FULL"
 	}
 	defer func() { _, _ = conn.ExecContext(ctx, "PRAGMA synchronous="+after) }()
+	before, err := schemaOf(conn)
+	if err != nil {
+		return "", err
+	}
 	for i, m := range ms {
 		// Written before the step runs, so a long one is named.
 		if cur > 0 {
@@ -327,13 +332,11 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 	if cur > 0 {
 		log.Printf("store: checking %s data after the update", label)
 	}
-	res, err := integrityCheck(conn)
-	if err == nil && res == "ok" {
-		var bad string
-		if bad, err = foreignKeyCheck(conn); err == nil && bad != "" {
-			res = "foreign key check: " + bad
-		}
-	}
+	// Only what these steps made or changed is checked. A check of the whole
+	// file reads every page in tree order, which takes most of an hour on a
+	// large library on a small machine, and a checked backup is there already.
+	// Foreign keys were checked inside each step.
+	res, err := checkChanged(conn, before)
 	if err != nil || res != "ok" {
 		if err != nil {
 			res = err.Error()
@@ -350,9 +353,62 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 	return pinned, nil
 }
 
-// integrityCheck runs the full PRAGMA integrity_check; "ok" means sound.
-func integrityCheck(q querier) (string, error) {
-	rows, err := q.QueryContext(context.Background(), "PRAGMA integrity_check")
+// schemaOf describes every table and index, keyed by kind and name, with the
+// table it belongs to first.
+func schemaOf(q querier) (map[string][2]string, error) {
+	rows, err := q.QueryContext(context.Background(),
+		"SELECT type || ' ' || name, tbl_name, rootpage || ' ' || coalesce(sql, '') FROM sqlite_schema WHERE type IN ('table', 'index')")
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string][2]string{}
+	for rows.Next() {
+		var key, table, def string
+		if err := rows.Scan(&key, &table, &def); err != nil {
+			return nil, err
+		}
+		out[key] = [2]string{table, def}
+	}
+	return out, rows.Err()
+}
+
+// changedTables lists the tables that are new or changed since before, or
+// have a new or changed index.
+func changedTables(q querier, before map[string][2]string) ([]string, error) {
+	now, err := schemaOf(q)
+	if err != nil {
+		return nil, err
+	}
+	var out []string
+	for key, v := range now {
+		if before[key] != v && !slices.Contains(out, v[0]) {
+			out = append(out, v[0])
+		}
+	}
+	sort.Strings(out)
+	return out, nil
+}
+
+// checkChanged runs integrity_check on each changed table and its indexes;
+// "ok" means sound.
+func checkChanged(q querier, before map[string][2]string) (string, error) {
+	tables, err := changedTables(q, before)
+	if err != nil {
+		return "", err
+	}
+	for _, t := range tables {
+		res, err := integrityCheck(q, t)
+		if err != nil || res != "ok" {
+			return res, err
+		}
+	}
+	return "ok", nil
+}
+
+// integrityCheck runs PRAGMA integrity_check on one table; "ok" means sound.
+func integrityCheck(q querier, table string) (string, error) {
+	rows, err := q.QueryContext(context.Background(), `PRAGMA integrity_check("`+strings.ReplaceAll(table, `"`, `""`)+`")`)
 	if err != nil {
 		return "", err
 	}
@@ -450,21 +506,23 @@ func humanSize(n uint64) string {
 }
 
 // cutOffBackup returns the newest raw pre-update copy for label that has a
-// sha256 file and matches it, and the schema it was taken at.
-func cutOffBackup(backupDir, label string) (string, int) {
+// sha256 file and matches it, and the schema it was taken at. A copy whose
+// update the data is already past (cur) is from a finished update that is
+// still waiting to be adopted, so it is passed over.
+func cutOffBackup(backupDir, label string, cur int) (string, int) {
 	ps, _ := filepath.Glob(filepath.Join(backupDir, label+"-pre-update-*.db"))
 	sort.Sort(sort.Reverse(sort.StringSlice(ps)))
 	for _, p := range ps {
 		if _, err := os.Stat(p + ".sha256"); err != nil {
 			continue
 		}
-		if err := CheckBackupSum(p); err != nil {
-			log.Printf("store: not resuming with %s: %v", filepath.Base(p), err)
-			continue
-		}
 		var from, to int
 		rest := strings.TrimPrefix(filepath.Base(p), label+"-pre-update-")
-		if _, err := fmt.Sscanf(rest, "%04d-to-%04d-", &from, &to); err != nil {
+		if _, err := fmt.Sscanf(rest, "%04d-to-%04d-", &from, &to); err != nil || cur >= to {
+			continue
+		}
+		if err := CheckBackupSum(p); err != nil {
+			log.Printf("store: not resuming with %s: %v", filepath.Base(p), err)
 			continue
 		}
 		return p, from

@@ -131,7 +131,7 @@ Before changing stored data, HolyArrs:
 2. Copies each database to `backups`, checks the copy and writes a sha256 file beside it. After 3 failed copies, nothing changes.
 3. Runs each update step on its own and checks it. A failed step is undone; finished steps stay. Start the same version again to carry on from the failed step with the same copy.
 
-After the first good start the copy becomes `holyarrs-backup-pre-update-<time>.zip`, described like "before updating from 1.1.0 to 1.2.0". It shows in **Settings > Backups** and `holyarrs restore --list`. The newest 3 are kept; the backup schedule never removes them. A fresh install or an update that leaves the data alone makes none. This copy is made even when **Settings > Backups > How often** is **Off**.
+Once the app is open again, the copy becomes `holyarrs-backup-pre-update-<time>.zip`, described like "before updating from 1.1.0 to 1.2.0". It shows in **Settings > Backups** and `holyarrs restore --list`. The newest 3 are kept; the backup schedule never removes them. A fresh install or an update that leaves the data alone makes none. This copy is made even when **Settings > Backups > How often** is **Off**. On a large library, turning the copy into that file takes several minutes in the background.
 
 </details>
 
