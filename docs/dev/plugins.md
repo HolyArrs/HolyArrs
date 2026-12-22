@@ -21,8 +21,8 @@ Each published version has a `manifest.json`. The release tools build it from `h
 | `name` | Shown on the Plugins page |
 | `version` | Plain `X.Y.Z`. A published version never changes |
 | `author` | Who made it |
-| `access.hosts` | Websites the plugin may reach, up to 10. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
-| `access.folders` | Folders the owner picks for it at install, up to 10. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
+| `access.hosts` | Websites the plugin may reach, up to 100. Plain lowercase names; `*.example.com` covers every name under `example.com` but not `example.com` itself. No addresses, ports or paths |
+| `access.folders` | Folders the owner picks for it at install, up to 100. Either a name (read only), or `{"name": "music", "mode": "read" or "read_write", "why": "...", "required": true}` |
 | `access.actions` | HolyArrs actions it may call |
 | `access.events` | Optional. What happens in HolyArrs that the plugin wants to be told, such as `["library.add"]`. See [Events](#events) |
 | `min_app_version` | Oldest HolyArrs that may install it |
