@@ -8,6 +8,8 @@ export interface AxeOptions {
 	include?: string;
 	/** Wait for every animation, endless ones too (by default only the ones that finish). */
 	waitAll?: boolean;
+	/** Text axe can't judge (over a picture or a gradient) fails too, instead of passing unchecked. */
+	strict?: boolean;
 }
 
 /**
@@ -22,7 +24,7 @@ export async function axe(p: Page, where: string, o: AxeOptions = {}) {
 	if (o.only) b = b.withRules(o.only);
 	if (o.include) b = b.include(o.include);
 	const r = await b.analyze();
-	const bad = r.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+	const bad = [...r.violations, ...(o.strict ? r.incomplete : [])].filter((v) => v.impact === 'serious' || v.impact === 'critical');
 	if (bad.length) console.log('AXE', where, bad.map((v) => v.id + ' ' + v.nodes.slice(0, 3).map((n) => n.target.join(' ') + ' [' + (n.any?.[0]?.message ?? '') + ']').join(' | ')).join(' ;; '));
 	expect(bad.map((v) => v.id), where).toEqual([]);
 }
