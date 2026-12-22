@@ -1,6 +1,7 @@
 package sources
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -654,7 +655,15 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 		groups[k] = append(groups[k], c)
 	}
 	rules := s.musicRules(ctx)
-	for _, k := range order {
+	// One Version after another, with what it waits on read before its first
+	// album is settled: a discography chosen for one album is no longer held,
+	// and the next one may wait on it too.
+	slices.SortStableFunc(order, func(a, b key) int { return cmp.Compare(a.ver, b.ver) })
+	var waiting map[int64]found
+	for i, k := range order {
+		if i == 0 || k.ver != order[i-1].ver {
+			waiting = s.waitingOn(ctx, cs, k.ver)
+		}
 		group := groups[k]
 		var part mediafiles.Part
 		if err := mediafiles.LoadPart(ctx, s.Store.Read(), k.part, &part); err != nil {
@@ -683,7 +692,7 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 				for _, f := range cands {
 					dup = dup || f.relID == *c.sl.HeldReleaseID
 				}
-				if f, ok := s.storedFound(ctx, *c.sl.HeldReleaseID); ok && !dup && c.from.takes(f.src.Tags, c.pr.Body.Tags) {
+				if f, ok := waiting[*c.sl.HeldReleaseID]; ok && !dup && c.from.takes(f.src.Tags, c.pr.Body.Tags) {
 					cands = append(cands, f)
 				}
 			}

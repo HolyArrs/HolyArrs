@@ -151,3 +151,76 @@ func TestAlbumWait_DiscographyRefusedForOneAlbumOnly(t *testing.T) {
 		})
 	}
 }
+
+// The wait on a discography ends and a feed check comes first: every album
+// that waits on it gets it, not only the first one judged.
+func TestAlbumWait_OverDuringAFeedCheck(t *testing.T) {
+	var feed []string
+	f, sr := waitingDiscography(t, &feed)
+	f.waitOver(t)
+	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+	f.wantTracks(t, "after the feed check", append(hsTracks[:2:2], ltaTracks...), mediafiles.SlotChosen)
+	if rel := relByName(t, f.fixture, discogName); rel.State != "chosen" || len(PickSlots(rel)) != len(hsTracks)+len(ltaTracks) {
+		t.Errorf("the discography is %s for %v, want chosen for every track", rel.State, PickSlots(rel))
+	}
+}
+
+// Two copies of an artist wait on one discography. A download fills one copy,
+// so when the wait is over only one copy asks for it.
+func TestAlbumWait_OverDuringAFeedCheckForTwoCopies(t *testing.T) {
+	feed := []string{discography}
+	f, sr := twoAlbums(t, &feed)
+	f.addCopy(t)
+	setSetting(t, f.fixture, SettingDiscography, "true")
+	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+	feed = []string{otherRecord}
+	copies := map[int64]bool{}
+	sr.OnChosen = func(_ context.Context, slotID, _ int64) {
+		var c int64
+		if err := f.s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", slotID).Scan(&c); err != nil {
+			t.Error(err)
+		}
+		copies[c] = true
+	}
+	f.waitOver(t)
+	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+	f.wantTracks(t, "after the feed check", append(hsTracks[:2:2], ltaTracks...), mediafiles.SlotChosen)
+	if len(copies) != 1 {
+		t.Errorf("%d copies asked for the same download, want 1", len(copies))
+	}
+}
+
+// waitOver ends every wait and takes the wait off, as when its time has come.
+func (f artistFix) waitOver(t *testing.T) {
+	t.Helper()
+	exec(t, f.fixture, "UPDATE pick_rules SET body = json_set(body, '$.protocol.wait_minutes_torrent', 0) WHERE name = ?", mediafiles.LosslessFirstName)
+	endWait(t, f.fixture)
+}
+
+// addCopy gives the artist a second Version that wants every track too.
+func (f artistFix) addCopy(t *testing.T) {
+	t.Helper()
+	err := f.s.Write(t.Context(), func(tx *sql.Tx) error {
+		var v mediafiles.Version
+		if err := database.Get(t.Context(), tx, "versions", f.verID, &v); err != nil {
+			return err
+		}
+		v.ID, v.Label, v.FolderName, v.IsMain = 0, "Second", v.FolderName+" Second", false
+		if _, err := database.Insert(tx, "versions", &v, domain.System); err != nil {
+			return err
+		}
+		for _, id := range f.slots {
+			var sl mediafiles.Slot
+			if err := database.Get(t.Context(), tx, "slots", id, &sl); err != nil {
+				return err
+			}
+			if _, err := database.Insert(tx, "slots", &mediafiles.Slot{ItemID: sl.ItemID, VersionID: v.ID, State: mediafiles.SlotWanted}, domain.System); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+}
