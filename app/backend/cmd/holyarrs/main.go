@@ -255,6 +255,9 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	loop(jobs.Loop{Name: "log_secrets", Label: "Log masking", Every: time.Minute, Run: refreshLogSecrets})
 	bm := &backups.Manager{Store: s, Dir: c.ConfigDir, Version: version, CheckKey: func(p string) error { return secrets.CheckFile(p, key) },
 		Key: key, KeyFromEnv: os.Getenv(secrets.EnvKeyFile) != "", Stop: ctx}
+	if err := bm.Began(ctx); err != nil {
+		return err
+	}
 	// Run also makes the backups an update leaves to do, so the app serves
 	// while they are made.
 	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 2 * time.Hour, Run: bm.Run})

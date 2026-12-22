@@ -404,6 +404,9 @@ func (m *Manager) Prune(p Preset) error {
 const (
 	settingPreset  = "backup_preset"
 	settingVersion = "app_version"
+	// settingUpdateDue is the version before this one while the update backup
+	// is still to be made, "" once it is.
+	settingUpdateDue = "update_backup_due"
 )
 
 func (m *Manager) setting(ctx context.Context, key string) (string, error) {
@@ -481,22 +484,23 @@ func (m *Manager) Tick(ctx context.Context) error {
 // copy of the databases and the zip, so about twice their size. Unknown free
 // space never refuses.
 func (m *Manager) roomFor() error {
-	free := m.FreeSpace
-	if free == nil {
-		free = importer.FreeSpace
-	}
-	n := free(m.Dir)
-	if n < 0 {
-		return nil
-	}
 	var need int64
 	for _, f := range []string{database.MainFile, database.MainFile + "-wal", database.EventsFile, database.EventsFile + "-wal"} {
 		if st, err := os.Stat(filepath.Join(m.Dir, f)); err == nil {
 			need += st.Size()
 		}
 	}
-	need *= 2
-	if n >= need {
+	return m.room(2 * need)
+}
+
+// room refuses when less than need is free on the config disk.
+func (m *Manager) room(need int64) error {
+	free := m.FreeSpace
+	if free == nil {
+		free = importer.FreeSpace
+	}
+	n := free(m.Dir)
+	if n < 0 || n >= need {
 		return nil
 	}
 	return fmt.Errorf("Not enough free space: it needs about %d MB but only %d MB are free on the disk that holds the config folder. Free some space there", (need>>20)+1, n>>20)

@@ -29,18 +29,18 @@ import (
 // migrationCopyRx matches the store's pinned pre-update copies
 // (main-pre-update-0039-to-0040-<time>.db) and older builds' copies made
 // before each migration (main-before-0039-<time>.db).
-var migrationCopyRx = regexp.MustCompile(`^(main|events)-(?:before-(\d{4})|pre-update-(\d{4})-to-(\d{4}))-.*\.db$`)
+var migrationCopyRx = regexp.MustCompile(`^(main|events)-(?:before-(\d{4})|pre-update-(\d{4})-to-(\d{4}))-(.*)\.db$`)
 
 type rawCopy struct {
 	label    string
 	path     string
 	from, to int
-	mod      time.Time
+	at       string // the time in its name
 }
 
 // AdoptMigrationCopies turns the raw database copies the store makes before
-// an update into pre-update backups with a version file. The newest main
-// and events copies go into one backup, so restoring it takes both back.
+// an update into pre-update backups with a version file. The main and events
+// copies of one update go into one backup, so restoring it takes both back.
 // A copy that does not match its sha256 file is left where it is and
 // logged. It needs no open store (the restore command uses it too).
 func (m *Manager) AdoptMigrationCopies() (int, error) {
@@ -48,6 +48,11 @@ func (m *Manager) AdoptMigrationCopies() (int, error) {
 }
 
 func (m *Manager) adopt(ctx context.Context) (int, error) {
+	if m.Store != nil {
+		if err := m.Began(ctx); err != nil {
+			return 0, err
+		}
+	}
 	es, err := os.ReadDir(m.backupDir())
 	if errors.Is(err, os.ErrNotExist) {
 		return 0, nil
@@ -66,16 +71,13 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 			log.Printf("backup: not adopting %s: %v", e.Name(), err)
 			continue
 		}
-		c := rawCopy{label: mm[1], path: p}
+		c := rawCopy{label: mm[1], path: p, at: mm[5]}
 		if mm[2] != "" {
 			c.to, _ = strconv.Atoi(mm[2])
 			c.from = c.to - 1
 		} else {
 			c.from, _ = strconv.Atoi(mm[3])
 			c.to, _ = strconv.Atoi(mm[4])
-		}
-		if fi, err := e.Info(); err == nil {
-			c.mod = fi.ModTime()
 		}
 		raws = append(raws, c)
 	}
@@ -100,34 +102,21 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 		}
 		raws = keep
 	}
-	sort.SliceStable(raws, func(i, j int) bool { return raws[i].mod.After(raws[j].mod) })
-	// The newest copy of each database together, every other copy on its
-	// own; older groups first, so backup times keep their order.
+	// Copies of more than one update are there when HolyArrs stopped before
+	// it had made the earlier ones into a backup. An update copies main
+	// first, so a main copy, or a second events copy, begins the next one.
+	// Older groups first, so backup times keep their order.
+	sort.SliceStable(raws, func(i, j int) bool { return raws[i].at < raws[j].at })
 	var groups [][]rawCopy
-	var first []rawCopy
-	seen := map[string]bool{}
-	for i := len(raws) - 1; i >= 0; i-- {
-		c := raws[i]
-		newest := true
-		for _, d := range raws[:i] {
-			if d.label == c.label {
-				newest = false
-				break
-			}
+	for i, c := range raws {
+		if i == 0 || c.label == "main" || raws[i-1].label == "events" {
+			groups = append(groups, nil)
 		}
-		if newest && !seen[c.label] {
-			seen[c.label] = true
-			first = append(first, c)
-			continue
-		}
-		groups = append(groups, []rawCopy{c})
+		groups[len(groups)-1] = append(groups[len(groups)-1], c)
 	}
-	if len(first) > 0 {
-		groups = append(groups, first)
-	}
-	prev := m.lastVersion()
 	n := 0
 	for _, g := range groups {
+		from, to := database.UsedBy(g[0].path)
 		files := map[string]string{}
 		var parts []string
 		for _, c := range g {
@@ -148,13 +137,14 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 					meta.SchemaEvents = c.from
 				}
 			}
-			if prev != "" && prev != m.Version {
-				meta.Version, meta.FromVersion, meta.ToVersion = prev, prev, m.Version
-				meta.Detail = fmt.Sprintf("before updating from %s to %s", prev, m.Version)
+			if from != "" && from != to {
+				meta.Version, meta.FromVersion, meta.ToVersion = from, from, to
+				meta.Detail = fmt.Sprintf("before updating from %s to %s", from, to)
 			} else {
 				meta.Detail = "before updating the data (" + strings.Join(parts, ", ") + ")"
 			}
 		}
+		log.Printf("backup: making the copy from before the update (%s) into a backup", strings.Join(parts, ", "))
 		if _, err := m.write(ctx, KindPreUpdate, files, edit); err != nil {
 			return n, err
 		}
@@ -169,42 +159,83 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 	return n, nil
 }
 
-// lastVersion is the version of the build that ran before this one, when a
-// store is open ("" otherwise).
-func (m *Manager) lastVersion() string {
-	if m.Store == nil {
-		return ""
-	}
-	v, err := m.setting(context.Background(), settingVersion)
+// Began notes that this version now runs on the data: on the copies an update
+// left, which version they came from, and in the settings, that an update
+// backup is due. It is quick and comes before anything else changes the data,
+// so a stop before those backups are made loses neither.
+func (m *Manager) Began(ctx context.Context) error {
+	last, err := m.setting(ctx, settingVersion)
 	if err != nil {
-		return ""
+		return err
 	}
-	return v
-}
-
-// Run is one turn of the backups loop. The first turns finish what an update
-// left to do, while the app already serves: on a large library this takes
-// many minutes. Then the scheduled backup is made when due.
-func (m *Manager) Run(ctx context.Context) error {
-	if !m.settled {
-		log.Printf("backup: checking for backups to finish")
-		if _, err := m.adopt(ctx); err != nil && ctx.Err() == nil {
-			log.Printf("backup: %v", err)
-		}
-		if err := m.AfterStart(ctx); err != nil {
-			// Scheduled backups still run; this is tried again next turn.
-			_ = m.Pass(ctx)
-			if ctx.Err() == nil {
-				log.Printf("backup: %v", err)
-				m.mu.Lock()
-				m.lastErr = err.Error()
-				m.mu.Unlock()
+	es, _ := os.ReadDir(m.backupDir())
+	for _, e := range es {
+		if migrationCopyRx.MatchString(e.Name()) {
+			if err := database.MarkUsed(filepath.Join(m.backupDir(), e.Name()), last, m.Version); err != nil {
+				log.Printf("backup: %s could not be marked as used: %v", e.Name(), err)
 			}
+		}
+	}
+	if last == m.Version {
+		return nil
+	}
+	return m.Store.Write(ctx, func(tx *sql.Tx) error {
+		if err := database.PutSetting(tx, "this_app", settingUpdateDue, last, domain.System, m.now()); err != nil {
 			return err
 		}
-		m.settled = true
+		return database.PutSetting(tx, "this_app", settingVersion, m.Version, domain.System, m.now())
+	})
+}
+
+// Run is one turn of the backups loop: it finishes what an update left to do,
+// then makes the scheduled backup when one is due.
+func (m *Manager) Run(ctx context.Context) error {
+	left := m.settle(ctx)
+	err := m.Pass(ctx)
+	if left == nil || ctx.Err() != nil {
+		return err
 	}
-	return m.Pass(ctx)
+	log.Printf("backup: %v", left)
+	m.mu.Lock()
+	m.lastErr = left.Error()
+	m.mu.Unlock()
+	return left
+}
+
+// settle makes the backups an update left to do, once per start. The app
+// already serves by then, as this takes many minutes on a large library, so
+// it never begins without room for them. What fails is tried again next
+// turn; AfterStart waits for the copies, as it drops older pre-update backups.
+func (m *Manager) settle(ctx context.Context) error {
+	if m.settled {
+		return nil
+	}
+	if !m.Off(ctx) {
+		if err := m.room(m.rawSize()); err != nil {
+			return err
+		}
+	}
+	if _, err := m.adopt(ctx); err != nil {
+		return err
+	}
+	if err := m.AfterStart(ctx); err != nil {
+		return err
+	}
+	m.settled = true
+	return nil
+}
+
+// rawSize is the size of the copies waiting to be made into backups, which
+// their zips never go far beyond.
+func (m *Manager) rawSize() int64 {
+	var n int64
+	es, _ := os.ReadDir(m.backupDir())
+	for _, e := range es {
+		if fi, err := e.Info(); err == nil && migrationCopyRx.MatchString(e.Name()) {
+			n += fi.Size()
+		}
+	}
+	return n
 }
 
 // AfterStart runs once the app started fine. It keeps the newest
@@ -213,6 +244,9 @@ func (m *Manager) Run(ctx context.Context) error {
 // makes an update backup and drops older update backups; pre-update
 // backups are never dropped by that.
 func (m *Manager) AfterStart(ctx context.Context) error {
+	if err := m.Began(ctx); err != nil {
+		return err
+	}
 	all, err := m.List()
 	if err != nil {
 		return err
@@ -237,17 +271,18 @@ func (m *Manager) AfterStart(ctx context.Context) error {
 			update = true
 		}
 	}
-	last, err := m.setting(ctx, settingVersion)
-	if err != nil {
+	last, err := m.setting(ctx, settingUpdateDue)
+	if err != nil || last == "" {
 		return err
 	}
-	if last == m.Version {
-		return nil
-	}
-	if last != "" && !m.Off(ctx) {
+	if !m.Off(ctx) {
+		if err := m.roomFor(); err != nil {
+			return err
+		}
+		log.Printf("backup: version %s -> %s, making a backup", last, m.Version)
 		b, err := m.Create(ctx, KindUpdate)
 		if err != nil {
-			return fmt.Errorf("backup before update: %w", err)
+			return fmt.Errorf("backup after the update: %w", err)
 		}
 		log.Printf("backup: version %s -> %s, made %s", last, m.Version, b.Name)
 		all, err := m.List()
@@ -260,7 +295,7 @@ func (m *Manager) AfterStart(ctx context.Context) error {
 			}
 		}
 	}
-	return m.setSetting(ctx, settingVersion, m.Version, domain.System)
+	return m.setSetting(ctx, settingUpdateDue, "", domain.System)
 }
 
 // NewestPreUpdate returns the newest pre-update backup this build can

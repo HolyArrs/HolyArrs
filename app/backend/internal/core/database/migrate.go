@@ -102,6 +102,33 @@ func CheckBackupSum(p string) error {
 	return nil
 }
 
+// usedMark begins the line MarkUsed adds to a copy's sha256 file.
+const usedMark = "\n# used: "
+
+// MarkUsed notes, in the sha256 file of a pre-update backup, that HolyArrs now
+// runs on this data and which versions ran before and after the backup. The
+// first note stays. The backup lacks what is written from here on, so a later
+// update never resumes with it.
+func MarkUsed(p, from, to string) error {
+	b, err := os.ReadFile(p + ".sha256")
+	if errors.Is(err, os.ErrNotExist) || strings.Contains(string(b), usedMark) {
+		return nil
+	}
+	if err != nil {
+		return err
+	}
+	return files.WriteFileSynced(p+".sha256", []byte(strings.TrimRight(string(b), "\n")+usedMark+from+" > "+to+"\n"), 0o600)
+}
+
+// UsedBy returns the versions MarkUsed noted ("" when it did not, or when the
+// version is not known).
+func UsedBy(p string) (from, to string) {
+	b, _ := os.ReadFile(p + ".sha256")
+	_, note, _ := strings.Cut(string(b), usedMark)
+	from, to, _ = strings.Cut(strings.TrimSpace(note), " > ")
+	return strings.TrimSpace(from), to
+}
+
 // EmbeddedMigrations lists the built-in steps of one database in order. dir
 // is "migrations/main" or "migrations/events". Tests of other packages use it
 // to build older schemas.
@@ -506,14 +533,14 @@ func humanSize(n uint64) string {
 }
 
 // cutOffBackup returns the newest raw pre-update copy for label that has a
-// sha256 file and matches it, and the schema it was taken at. A copy whose
-// update the data is already past (cur) is from a finished update that is
-// still waiting to be adopted, so it is passed over.
+// sha256 file and matches it, and the schema it was taken at. A copy from an
+// update that finished (cur is past it) or that HolyArrs has run since is
+// passed over: it still waits to be made into a backup.
 func cutOffBackup(backupDir, label string, cur int) (string, int) {
 	ps, _ := filepath.Glob(filepath.Join(backupDir, label+"-pre-update-*.db"))
 	sort.Sort(sort.Reverse(sort.StringSlice(ps)))
 	for _, p := range ps {
-		if _, err := os.Stat(p + ".sha256"); err != nil {
+		if b, err := os.ReadFile(p + ".sha256"); err != nil || strings.Contains(string(b), usedMark) {
 			continue
 		}
 		var from, to int
