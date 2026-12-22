@@ -305,11 +305,11 @@ func dangerousDownloads(ctx context.Context, db *sql.DB) ([]dangerousPair, error
 // updateJudgedTx records a new verdict on a Release that is already stored:
 // its state follows the verdict unless it is chosen, its verdict for this
 // Slot is merged in, the Slots it matched are added to, and the Slots it was
-// chosen or held for stay listed. A Release another Version still waits on
-// keeps waiting: only what was judged for slotID's Version is merged in.
+// chosen or held for stay listed. A Release another Version or album still
+// waits on keeps waiting: only what was judged for slotID is merged in.
 func updateJudgedTx(tx *sql.Tx, releaseID, slotID int64, state string, hold *time.Time, v mediafiles.Verdict, bySlot map[string]any, by domain.Actor) error {
 	if state != "held" {
-		if waits, err := mediafiles.OtherVersionWaitsTx(tx, releaseID, slotID); err != nil {
+		if _, waits, err := mediafiles.WaitersTx(tx, releaseID, slotID); err != nil {
 			return err
 		} else if waits {
 			_, err := tx.Exec(`UPDATE releases SET verdict = json_set(verdict, '$.by_slot', json_patch(COALESCE(json_extract(verdict, '$.by_slot'), '{}'), json(?))),

@@ -79,13 +79,30 @@ func coveredItems(ctx context.Context, q database.Lister, versionID int64, each 
 	return rows.Err()
 }
 
-// OtherVersionWaitsTx says whether a Slot of another Version than this Slot's
-// waits on the Release.
-func OtherVersionWaitsTx(tx *sql.Tx, releaseID, slotID int64) (bool, error) {
-	var waits bool
-	err := tx.QueryRow(`SELECT EXISTS (SELECT 1 FROM slots WHERE held_release_id = ? AND state = 'held'
-		AND version_id <> (SELECT version_id FROM slots WHERE id = ?))`, releaseID, slotID).Scan(&waits)
-	return waits, err
+// WaitersTx splits the Slots waiting on the Release by what a verdict for
+// slotID speaks for: with lists those of its Version and, for music, its
+// album, since each album is judged alone. elsewhere says another one waits too.
+func WaitersTx(tx *sql.Tx, releaseID, slotID int64) (with []int64, elsewhere bool, err error) {
+	rows, err := tx.Query(`SELECT w.id, w.version_id = s.version_id AND (i.kind <> 'track' OR wi.part_id IS i.part_id)
+		FROM slots w JOIN items wi ON wi.id = w.item_id JOIN slots s ON s.id = ? JOIN items i ON i.id = s.item_id
+		WHERE w.held_release_id = ? AND w.state = 'held'`, slotID, releaseID)
+	if err != nil {
+		return nil, false, err
+	}
+	defer rows.Close()
+	for rows.Next() {
+		var id int64
+		var same bool
+		if err := rows.Scan(&id, &same); err != nil {
+			return nil, false, err
+		}
+		if same {
+			with = append(with, id)
+		} else {
+			elsewhere = true
+		}
+	}
+	return with, elsewhere, rows.Err()
 }
 
 func (v *Verdict) leaveToOtherCopy(rel ReleaseFacts, rules PickRulesBody, other int) {

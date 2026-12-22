@@ -18,15 +18,15 @@ import (
 
 // freeFailedHeld sends Slots back to looking when the Release they wait
 // on was judged again and no longer passes. held maps each waiting Slot to
-// its Release; cands and vs are what was just judged. Another Version waiting
-// on the same Release keeps its wait.
+// its Release; cands and vs are what was just judged. Another Version or
+// album waiting on the same Release keeps its wait.
 func (s *Searcher) freeFailedHeld(ctx context.Context, by domain.Actor, held map[int64]int64, cands []found, vs []mediafiles.Verdict) error {
 	for slotID, relID := range held {
 		for k := range cands {
 			if cands[k].relID != relID || vs[k].Passed {
 				continue
 			}
-			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdVersionTx(tx, relID, slotID, "Held Release no longer passes", by) }); err != nil {
+			if err := s.Store.Write(ctx, func(tx *sql.Tx) error { return unholdJudgedTx(tx, relID, slotID, "Held Release no longer passes", by) }); err != nil {
 				return err
 			}
 			break
@@ -35,24 +35,13 @@ func (s *Searcher) freeFailedHeld(ctx context.Context, by domain.Actor, held map
 	return nil
 }
 
-// unholdVersionTx is unholdTx for every waiting Slot of this Slot's Version.
-func unholdVersionTx(tx *sql.Tx, releaseID, slotID int64, reason string, by domain.Actor) error {
-	list, err := mediafiles.SlotsHeldBy(tx, releaseID)
-	if err != nil {
-		return err
+// unholdJudgedTx is unholdTx for the waiting Slots judged together with this one.
+func unholdJudgedTx(tx *sql.Tx, releaseID, slotID int64, reason string, by domain.Actor) error {
+	with, _, err := mediafiles.WaitersTx(tx, releaseID, slotID)
+	if err != nil || len(with) == 0 {
+		return err // none left: freed with another Slot
 	}
-	i := slices.IndexFunc(list, func(h mediafiles.HeldSlot) bool { return h.ID == slotID })
-	if i < 0 {
-		return nil // freed with another Slot
-	}
-	for _, h := range list {
-		if h.VersionID == list[i].VersionID {
-			if err := unholdTx(tx, releaseID, reason, by, h.ID); err != nil {
-				return err
-			}
-		}
-	}
-	return nil
+	return unholdTx(tx, releaseID, reason, by, with...)
 }
 
 // grabHeld chooses the Held Releases whose wait is over and returns how many Slots were settled.

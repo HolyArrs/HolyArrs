@@ -118,14 +118,13 @@ func SlotAlbumNames(ctx context.Context, q database.Lister, slotIDs []int64) (ma
 
 // HeldSlot is a Slot that holds a Release, and whether it has a file.
 type HeldSlot struct {
-	ID        int64
-	VersionID int64
-	HasFile   bool
+	ID      int64
+	HasFile bool
 }
 
 // SlotsHeldBy lists the Slots in the held state that hold a Release.
 func SlotsHeldBy(tx *sql.Tx, releaseID int64) ([]HeldSlot, error) {
-	rows, err := tx.Query("SELECT id, version_id, file_id IS NOT NULL FROM slots WHERE held_release_id = ? AND state = 'held'", releaseID)
+	rows, err := tx.Query("SELECT id, file_id IS NOT NULL FROM slots WHERE held_release_id = ? AND state = 'held'", releaseID)
 	if err != nil {
 		return nil, err
 	}
@@ -133,7 +132,7 @@ func SlotsHeldBy(tx *sql.Tx, releaseID int64) ([]HeldSlot, error) {
 	var out []HeldSlot
 	for rows.Next() {
 		var h HeldSlot
-		if err := rows.Scan(&h.ID, &h.VersionID, &h.HasFile); err != nil {
+		if err := rows.Scan(&h.ID, &h.HasFile); err != nil {
 			return nil, err
 		}
 		out = append(out, h)
