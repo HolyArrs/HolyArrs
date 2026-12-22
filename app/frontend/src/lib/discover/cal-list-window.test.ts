@@ -34,4 +34,9 @@ describe('#2495 Calendar List draws days near the screen only', () => {
 		expect(src).toContain('.lay1 .rw { height: 68px; min-height: 0; }');
 		expect(src).toContain('.lay1 .ph { height: calc(var(--n) * 68px); }');
 	});
+
+	it('reuses Intl.DateTimeFormat instances across days instead of calling toLocaleDateString per row', () => {
+		expect(src).not.toContain('toLocaleDateString');
+		expect(src).toContain('new Intl.DateTimeFormat(');
+	});
 });

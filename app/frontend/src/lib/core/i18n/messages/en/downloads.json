@@ -116,6 +116,7 @@
 	"downloads.cm.matching": "Matching downloads",
 	"downloads.cm.none": "No title found for this name.",
 	"downloads.cm.notMedia": "Not media",
+	"downloads.cm.showMore": "Show more ({shown} of {total})",
 	"downloads.cm.skip": "Skip",
 	"downloads.cm.startFailed": "Couldn't start matching",
 	"downloads.cm.sure": "Sure matches link on their own",

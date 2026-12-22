@@ -20,7 +20,10 @@
 		if (!open) clearTimeout(later);
 		return () => clearTimeout(later);
 	});
+	const PAGE = 50;
+	let shownCount = $state(PAGE);
 	const list = $derived(data?.matches ?? []);
+	const visible = $derived(list.slice(0, shownCount));
 	const count = $derived(data?.counts?.unsure ?? list.length);
 	const words = $derived(bannerWords(count));
 
@@ -95,10 +98,10 @@
 	}
 </script>
 
-<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md" onclose={() => { seq++; shown = full = false; }}>
+<Sheet bind:open title={t('downloads.cm.title')} description={t('downloads.cm.desc')} size="md" onclose={() => { seq++; shown = full = false; shownCount = PAGE; }}>
 	{#if shown && full}
 		<ul class="ml" data-testid="dl-match-list">
-			{#each list as m (m.id)}
+			{#each visible as m (m.id)}
 				<li class="mi">
 					<p class="mn" title={m.name}>{m.name}</p>
 					{#if m.candidates.length}
@@ -123,6 +126,11 @@
 				<li class="none">{t('downloads.cm.every')}</li>
 			{/each}
 		</ul>
+		{#if list.length > visible.length}
+			<div class="more">
+				<Button variant="plain" onclick={() => (shownCount += PAGE)} data-testid="dl-match-more">{t('downloads.cm.showMore', { shown: visible.length, total: list.length })}</Button>
+			</div>
+		{/if}
 	{/if}
 	{#snippet footer()}
 		<Button variant="plain" onclick={matchNow} busy={running} disabled={running}>{t('downloads.cm.matchNow')}</Button>
@@ -146,4 +154,5 @@
 	.ma { display: flex; gap: 14px; }
 	.lk { min-height: 32px; padding: 0; border: 0; background: none; color: var(--accent-text, var(--accent)); font: var(--t-subhead, var(--t-callout)); cursor: pointer; }
 	.none { margin: 0; color: var(--text-muted); font: var(--t-subhead, var(--t-callout)); }
+	.more { display: flex; justify-content: center; margin-top: 14px; }
 </style>
