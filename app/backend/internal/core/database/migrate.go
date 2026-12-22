@@ -262,7 +262,7 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 			log.Printf("store: backing up %s data first", label)
 		}
 		for try := 1; pinned == "" && try <= backupTries; try++ {
-			if pinned, err = takeBackup(w, backupDir, label, cur, to); err == nil {
+			if pinned, err = takeBackup(w, path, backupDir, label, cur, to); err == nil {
 				break
 			}
 			log.Printf("store: backup before the %s update (try %d of %d): %v", label, try, backupTries, err)
@@ -472,11 +472,14 @@ func cutOffBackup(backupDir, label string) (string, int) {
 	return "", 0
 }
 
-// pinnedBackup copies the database with VACUUM INTO to a .partial file,
-// checks the copy (quick_check, read-only), writes its sha256 next to it
-// and only then names it .db. It returns the backup's path.
-func pinnedBackup(w *writer, backupDir, label string, from, to int) (string, error) {
-	if _, err := w.db.Exec("PRAGMA wal_checkpoint(TRUNCATE)"); err != nil {
+// pinnedBackup checkpoints the WAL and copies the database to a .partial
+// file while computing its sha256 in the same pass (falling back to VACUUM
+// INTO if the checkpoint did not leave the file standalone). It checks the
+// copy (quick_check, read-only), writes its sha256 next to it and only then
+// names it .db. It returns the backup's path.
+func pinnedBackup(w *writer, src, backupDir, label string, from, to int) (string, error) {
+	var busy, logPages, checkpointed int
+	if err := w.db.QueryRow("PRAGMA wal_checkpoint(TRUNCATE)").Scan(&busy, &logPages, &checkpointed); err != nil {
 		return "", fmt.Errorf("checkpoint: %w", err)
 	}
 	name := fmt.Sprintf("%s-pre-update-%04d-to-%04d-%s.db", label, from, to, time.Now().UTC().Format("20060102T150405.000Z"))
@@ -486,8 +489,16 @@ func pinnedBackup(w *writer, backupDir, label string, from, to int) (string, err
 		_ = os.Remove(part)
 		return "", err
 	}
-	if _, err := w.db.Exec("VACUUM INTO ?", part); err != nil {
-		return fail(fmt.Errorf("copy: %w", err))
+	var sum string
+	if busy == 0 && logPages == checkpointed && emptyOrMissing(src+"-wal") && emptyOrMissing(src+"-journal") {
+		var err error
+		if sum, err = copyFileSHA256(src, part); err != nil {
+			return fail(fmt.Errorf("copy: %w", err))
+		}
+	} else {
+		if _, err := w.db.Exec("VACUUM INTO ?", part); err != nil {
+			return fail(fmt.Errorf("copy: %w", err))
+		}
 	}
 	ro, err := sql.Open("sqlite", fileURI(part)+"?mode=ro")
 	if err != nil {
@@ -501,9 +512,11 @@ func pinnedBackup(w *writer, backupDir, label string, from, to int) (string, err
 	if res != "ok" {
 		return fail(fmt.Errorf("check: %s", res))
 	}
-	sum, err := fileSHA256(part)
-	if err != nil {
-		return fail(err)
+	if sum == "" {
+		sum, err = fileSHA256(part)
+		if err != nil {
+			return fail(err)
+		}
 	}
 	if err := files.SyncFile(part); err != nil {
 		return fail(fmt.Errorf("sync: %w", err))
@@ -520,6 +533,33 @@ func pinnedBackup(w *writer, backupDir, label string, from, to int) (string, err
 	}
 	log.Printf("store: backup before the %s update %04d -> %04d: %s (sha256 %s)", label, from, to, final, sum)
 	return final, nil
+}
+
+func emptyOrMissing(p string) bool {
+	fi, err := os.Stat(p)
+	return errors.Is(err, os.ErrNotExist) || (err == nil && fi.Size() == 0)
+}
+
+func copyFileSHA256(src, dst string) (string, error) {
+	in, err := os.Open(src)
+	if err != nil {
+		return "", err
+	}
+	defer in.Close()
+	out, err := os.OpenFile(dst, os.O_CREATE|os.O_WRONLY|os.O_TRUNC, 0o600)
+	if err != nil {
+		return "", err
+	}
+	h := sha256.New()
+	buf := make([]byte, 1<<20)
+	if _, err := io.CopyBuffer(io.MultiWriter(out, h), in, buf); err != nil {
+		_ = out.Close()
+		return "", err
+	}
+	if err := out.Close(); err != nil {
+		return "", err
+	}
+	return hex.EncodeToString(h.Sum(nil)), nil
 }
 
 func fileSHA256(p string) (string, error) {

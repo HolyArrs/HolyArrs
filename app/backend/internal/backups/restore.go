@@ -51,6 +51,12 @@ func (m *Manager) AdoptMigrationCopies() (int, error) {
 	if err != nil {
 		return 0, err
 	}
+	checked := map[string]bool{}
+	if m.Store != nil {
+		for _, p := range m.Store.CheckedUpdateCopies() {
+			checked[filepath.Clean(p)] = true
+		}
+	}
 	var raws []rawCopy
 	for _, e := range es {
 		mm := migrationCopyRx.FindStringSubmatch(e.Name())
@@ -58,9 +64,11 @@ func (m *Manager) AdoptMigrationCopies() (int, error) {
 			continue
 		}
 		p := filepath.Join(m.backupDir(), e.Name())
-		if err := database.CheckBackupSum(p); err != nil {
-			log.Printf("backup: not adopting %s: %v", e.Name(), err)
-			continue
+		if !checked[filepath.Clean(p)] {
+			if err := database.CheckBackupSum(p); err != nil {
+				log.Printf("backup: not adopting %s: %v", e.Name(), err)
+				continue
+			}
 		}
 		c := rawCopy{label: mm[1], path: p}
 		if mm[2] != "" {
@@ -78,10 +86,6 @@ func (m *Manager) AdoptMigrationCopies() (int, error) {
 	if m.Store != nil && m.Off(context.Background()) {
 		// Backups are off: a copy that only guarded an update this start
 		// finished and checked goes; any other is still the way back.
-		checked := map[string]bool{}
-		for _, p := range m.Store.CheckedUpdateCopies() {
-			checked[filepath.Clean(p)] = true
-		}
 		keep := raws[:0]
 		for _, c := range raws {
 			if !checked[filepath.Clean(c.path)] {

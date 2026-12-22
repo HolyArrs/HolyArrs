@@ -255,13 +255,23 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	loop(jobs.Loop{Name: "log_secrets", Label: "Log masking", Every: time.Minute, Run: refreshLogSecrets})
 	bm := &backups.Manager{Store: s, Dir: c.ConfigDir, Version: version, CheckKey: func(p string) error { return secrets.CheckFile(p, key) },
 		Key: key, KeyFromEnv: os.Getenv(secrets.EnvKeyFile) != "", Stop: ctx}
-	if _, err := bm.AdoptMigrationCopies(); err != nil {
-		log.Printf("backup: %v", err)
+	var afterStartDone atomic.Bool
+	runBackups := func(ctx context.Context) error {
+		if !afterStartDone.Load() {
+			if n, err := bm.AdoptMigrationCopies(); err != nil {
+				log.Printf("backup: %v", err)
+			} else if n > 0 {
+				log.Printf("backup: adopted %d pre-update copy file(s)", n)
+			}
+			if err := bm.AfterStart(ctx); err != nil {
+				log.Printf("backup: %v", err)
+				return err
+			}
+			afterStartDone.Store(true)
+		}
+		return bm.Pass(ctx)
 	}
-	if err := bm.AfterStart(ctx); err != nil {
-		return err
-	}
-	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 2 * time.Hour, Run: bm.Pass})
+	loop(jobs.Loop{Name: "backups", Label: "Backups", Every: 10 * time.Minute, Deadline: 2 * time.Hour, Run: runBackups})
 	if err := ensure(ctx, s, c); err != nil {
 		return fmt.Errorf("setup: %w", err)
 	}

@@ -95,7 +95,7 @@ func TestUpdateRefusedAfterThreeFailedBackups(t *testing.T) {
 	}
 	_ = s.Close()
 	old, tries := takeBackup, 0
-	takeBackup = func(*writer, string, string, int, int) (string, error) {
+	takeBackup = func(*writer, string, string, string, int, int) (string, error) {
 		tries++
 		return "", errors.New("disk said no")
 	}
@@ -284,5 +284,85 @@ func TestUnwritableBackupFolderRefuses(t *testing.T) {
 	}
 	if v, _ := s.Version(); v != 1 {
 		t.Fatalf("version %d", v)
+	}
+}
+
+func TestPinnedBackupDirectCopyAndSHA256(t *testing.T) {
+	dir := t.TempDir()
+	s, err := openAt(t, dir, v1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if _, err := s.main.db.Exec("INSERT INTO a(x) VALUES ('hello')"); err != nil {
+		t.Fatal(err)
+	}
+	src := filepath.Join(dir, MainFile)
+	bdir := filepath.Join(dir, "backups")
+	if err := os.MkdirAll(bdir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	got, err := pinnedBackup(s.main, src, bdir, "main", 1, 2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := CheckBackupSum(got); err != nil {
+		t.Fatalf("checksum: %v", err)
+	}
+	ro, err := openPool(got, 2000, true, 1, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ro.Close()
+	var val string
+	if err := ro.QueryRow("SELECT x FROM a").Scan(&val); err != nil || val != "hello" {
+		t.Fatalf("copied row = %q, err = %v", val, err)
+	}
+}
+
+func TestPinnedBackupFallsBackWhenWALBusy(t *testing.T) {
+	dir := t.TempDir()
+	s, err := openAt(t, dir, v1)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	if s.rollback {
+		t.Skip("WAL test only applies when WAL is enabled")
+	}
+	if _, err := s.main.db.Exec("INSERT INTO a(x) VALUES ('before-reader')"); err != nil {
+		t.Fatal(err)
+	}
+	tx, err := s.Read().Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	var n int
+	if err := tx.QueryRow("SELECT count(*) FROM a").Scan(&n); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := s.main.db.Exec("INSERT INTO a(x) VALUES ('after-reader')"); err != nil {
+		t.Fatal(err)
+	}
+	src := filepath.Join(dir, MainFile)
+	bdir := filepath.Join(dir, "backups")
+	if err := os.MkdirAll(bdir, 0o750); err != nil {
+		t.Fatal(err)
+	}
+	got, err := pinnedBackup(s.main, src, bdir, "main", 1, 2)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := CheckBackupSum(got); err != nil {
+		t.Fatalf("checksum: %v", err)
+	}
+	ro, err := openPool(got, 2000, true, 1, false)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer ro.Close()
+	if err := ro.QueryRow("SELECT count(*) FROM a").Scan(&n); err != nil || n != 2 {
+		t.Fatalf("copied rows = %d, err = %v", n, err)
 	}
 }
