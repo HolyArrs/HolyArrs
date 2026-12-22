@@ -25,7 +25,7 @@ type Track struct {
 // Versions (the feed check may choose one Release for both). With an intent, only
 // the Slots it covered count, even when SQLite has reused a Slot's numeric id.
 // A Slot that could not be read is left out, and err says so.
-func alsoChosen(ctx context.Context, db database.Querier, rel domain.Release, slotID, versionID, intentID int64) (ids []int64, err error) {
+func alsoChosen(ctx context.Context, db database.Querier, rel domain.Release, slotID, versionID, intentID int64) (slots []mediafiles.Slot, err error) {
 	many := sources.PickSlots(rel)
 	if !slices.Contains(many, slotID) {
 		return nil, nil
@@ -55,37 +55,67 @@ func alsoChosen(ctx context.Context, db database.Querier, rel domain.Release, sl
 				continue
 			}
 		}
-		ids = append(ids, id)
+		slots = append(slots, s)
 	}
-	return ids, err
+	return slots, err
 }
 
-// neededTracks lists the tracks a grab of rel for slotID should fill, or nil for
-// a movie or show. It is nil too when any track can't be read in full: a partial
-// list would leave tracks behind.
-func neededTracks(ctx context.Context, db database.Querier, rel domain.Release, slotID int64) []Track {
+type trackSelection struct {
+	slots   map[int64]mediafiles.Slot
+	partial bool
+}
+
+// A Slot may have changed or its ID may have been reused while the plugin answered.
+func (sel trackSelection) includes(s mediafiles.Slot) bool {
+	if sel.slots == nil {
+		return true
+	}
+	old, ok := sel.slots[s.ID]
+	return ok && old.ItemID == s.ItemID && old.CreatedAt.Equal(s.CreatedAt)
+}
+
+// neededTracks reads the album and the chosen Slots in one snapshot. Leave the
+// list out for a movie, a show or any unreadable track so none are left behind.
+func (m *Manager) neededTracks(ctx context.Context, rel domain.Release, slotID int64, req *AddRequest, sel *trackSelection) {
+	ctx, closeRead, err := m.Store.BeginRead(ctx)
+	if err != nil {
+		return
+	}
+	defer closeRead()
+	db := m.Store.Reader(ctx)
 	var sl mediafiles.Slot
-	if database.Get(ctx, db, "slots", slotID, &sl) != nil {
-		return nil
+	if mediafiles.LoadSlot(ctx, db, slotID, &sl) != nil {
+		return
+	}
+	_, album, ok, tracksOK := mediafiles.AlbumTracksOf(ctx, db, sl.ItemID)
+	if !ok || !tracksOK || len(album) == 0 {
+		return
 	}
 	more, err := alsoChosen(ctx, db, rel, slotID, sl.VersionID, 0)
 	if err != nil {
-		return nil
+		return
 	}
-	ids := append([]int64{slotID}, more...)
-	out := make([]Track, 0, len(ids))
-	for _, id := range ids {
-		var s mediafiles.Slot
-		var it mediafiles.Item
-		if database.Get(ctx, db, "slots", id, &s) != nil || database.Get(ctx, db, "items", s.ItemID, &it) != nil ||
-			it.Kind != "track" || it.Numbers.Track == nil || it.Name == nil || *it.Name == "" {
-			return nil
+	items := make(map[int64]mediafiles.Item, len(album))
+	for _, it := range album {
+		items[it.ID] = it
+	}
+	slots := make(map[int64]mediafiles.Slot, 1+len(more))
+	out := make([]Track, 0, 1+len(more))
+	for _, s := range append([]mediafiles.Slot{sl}, more...) {
+		it := items[s.ItemID]
+		if it.Numbers.Track == nil || it.Name == nil || *it.Name == "" {
+			return
 		}
 		t := Track{Disc: 1, Number: *it.Numbers.Track, Title: *it.Name}
 		if it.Numbers.Disc != nil {
 			t.Disc = *it.Numbers.Disc
 		}
 		out = append(out, t)
+		slots[s.ID] = s
 	}
-	return out
+	sel.slots = slots
+	req.Tracks = out
+	if len(out) < len(album) {
+		req.PartialTracks = &sel.partial
+	}
 }

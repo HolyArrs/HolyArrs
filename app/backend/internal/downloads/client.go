@@ -60,6 +60,8 @@ type AddRequest struct {
 	SeedGoal *domain.SeedGoal
 	// Tracks is the album tracks this grab should fill, for a plugin Downloader. Nil means everything.
 	Tracks []Track
+	// PartialTracks receives the plugin's confirmation only for a subset of a known album.
+	PartialTracks *bool
 }
 
 // File is one file inside a download.

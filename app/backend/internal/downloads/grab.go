@@ -177,6 +177,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 	// through an Import is an old one (the same Release chosen again), so it is sent
 	// again, not waited on.
 	var dl *domain.Download
+	var tracks trackSelection
 	if prior, err := database.Select[domain.Download](ctx, db, "downloads",
 		"release_id = ? AND state IN ("+activeStates+", 'finished') AND EXISTS (SELECT 1 FROM json_each(slot_ids) WHERE value = ?)"+
 			" AND NOT EXISTS (SELECT 1 FROM imports i WHERE i.download_id = downloads.id AND (i.state = 'rejected' OR downloads.state = 'finished')) ORDER BY id DESC LIMIT 1",
@@ -303,7 +304,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				}
 			}
 			m.sabVersionCategory(ctx, d)
-			ext, own, err := m.send(ctx, d, rel, slotID, hash, window > 0)
+			ext, own, err := m.send(ctx, d, rel, slotID, hash, window > 0, &tracks)
 			if err != nil {
 				if release != nil {
 					release()
@@ -323,7 +324,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				defer release()
 			}
 			dl = &domain.Download{DownloaderID: d.ID, Category: d.Category, ReleaseID: &rel.ID, SlotIDs: []int64{slotID}, ExternalID: ext, State: "sent",
-				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now}
+				FilesSeen: []domain.SeenFile{}, SavePath: m.SavePath, StartedBy: by, ProgressAt: &now, PartialTracks: tracks.partial}
 			if window > 0 && own {
 				dl.PackFiles = []domain.PackFile{}
 			}
@@ -398,13 +399,17 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			return err
 		}
 		if current.State != mediafiles.SlotChosen || current.ChosenReleaseID == nil || *current.ChosenReleaseID != rel.ID ||
-			!current.CreatedAt.Equal(sl.CreatedAt) || current.VersionID != sl.VersionID {
+			!current.CreatedAt.Equal(sl.CreatedAt) || current.VersionID != sl.VersionID || !tracks.includes(current) {
 			return errors.New("the Slot changed while sending this Release")
 		}
 		// A season pack, album or multi-episode Release chosen for several Slots is one
 		// Download for all of them. A Slot that can't be read is left out.
 		also, _ := alsoChosen(ctx, tx, rel, slotID, current.VersionID, intentID)
-		for _, id := range also {
+		for _, other := range also {
+			id := other.ID
+			if !tracks.includes(other) || dl.ID > 0 && dl.PartialTracks && !slices.Contains(dl.SlotIDs, id) {
+				continue
+			}
 			moved = append(moved, id)
 			if !slices.Contains(dl.SlotIDs, id) {
 				dl.SlotIDs = append(dl.SlotIDs, id)

@@ -363,7 +363,7 @@ These work the same way. Each needs its action in `access.actions`. A hook that 
 | Op | Payload | Answer |
 | --- | --- | --- |
 | `health` | `null` | `{"version": "1.2"}` |
-| `add` | `{"name", "category", "file", "magnet", "info_hash", "stopped", "tracks"}` | `{"id": "<your id>"}` |
+| `add` | `{"name", "category", "file", "magnet", "info_hash", "stopped", "tracks"}` | `{"id": "<your id>"}` with optional `partial_tracks` |
 | `list` | `{"category"}` | a list of downloads |
 | `get` | `{"id"}` | one download; `error` means not found |
 | `remove` | `{"id", "delete_files"}` | anything |
@@ -377,7 +377,15 @@ For an album, `tracks` lists the tracks this grab should fill, which can be fewe
 {"tracks": [{"disc": 2, "number": 3, "title": "The Future"}]}
 ```
 
-`disc` starts at 1, and `number` is the track's number on that disc. `tracks` is left out for movies and shows, and when HolyArrs can't read the full list. It is a hint: you may fetch the whole album. If you fetch only some files, list only those in `Files`, with their total in `Size`.
+`disc` starts at 1, and `number` is the track's number on that disc. HolyArrs leaves out `tracks` for movies and shows, and when it can't read the full list. You may always fetch the whole album. List only the files you queued in `Files`, with their total in `Size`.
+
+If you queued every requested track and deliberately skipped other tracks on the Release, confirm that in the `add` reply.
+
+```json
+{"id": "job-42", "partial_tracks": true}
+```
+
+For a whole album, including a fallback when a match is unclear, omit `partial_tracks` or return `false`. HolyArrs skips the comparison with the whole Release's size only when it requested fewer tracks than the chosen pressing and you confirmed the selection. Track length and minimum file size checks still apply.
 
 A download's fields are written as `ID`, `Name`, `Category`, `SavePath`, `ContentPath`, `Size`, `Progress` (0 to 1), `Speed` (bytes per second), `ETA` (seconds), `State` (`queued`, `downloading`, `paused`, `finished` or `failed`), `Detail` and `Files` (`name`, `size`, `progress`, `priority`). The full set is `Job` in `app/backend/internal/downloads/client.go`.
 

@@ -168,9 +168,9 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	filled := hardlinkedSlots(plan)
 	olds := map[int][]mediafiles.File{}
 	inspected := map[string]map[string]any{}
-	fakes := im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by).forSomeTracks(ctx, db, d, dr)
+	fakes := im.refuseFakes(ctx, db).sparingHandPicks(ctx, im.Store, d.ReleaseID, by)
 	var claimed int64
-	if d.ReleaseID != nil {
+	if d.ReleaseID != nil && !(music && d.PartialTracks) {
 		_ = db.QueryRowContext(ctx, "SELECT COALESCE(size, 0) FROM releases WHERE id = ?", *d.ReleaseID).Scan(&claimed)
 	}
 	claimedSet := claimSet(d, cands, early)

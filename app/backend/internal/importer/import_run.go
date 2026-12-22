@@ -111,7 +111,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 		// Replacement files are smaller by design, so the originals answer
 		// the check against the size the Release claimed.
-		if repl != nil && im.originalsMatch(ctx, db, d, dr) {
+		if repl != nil && im.originalsMatch(ctx, db, d) {
 			repl.apply(&d, &dr)
 			ctx = withReplacement(ctx, repl)
 		}

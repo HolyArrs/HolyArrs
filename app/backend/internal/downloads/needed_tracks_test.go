@@ -41,11 +41,18 @@ func trackRig(t *testing.T) (*world, *Manager, *pluginClient, []int64) {
 		if err := database.Get(context.Background(), tx, "items", first.ItemID, &it); err != nil {
 			return err
 		}
+		album := &mediafiles.Part{TitleID: it.TitleID, Kind: "album", Name: "First Light", SourceIDs: map[string]string{}, Pressings: []mediafiles.Pressing{}, SecondaryTypes: []string{}}
+		if _, err := database.Insert(tx, "parts", album, domain.System); err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE items SET part_id = ? WHERE id = ?", album.ID, it.ID); err != nil {
+			return err
+		}
 		for _, x := range []struct {
 			disc, number int
 			name         string
 		}{{1, 2, "Glass River"}, {2, 1, "Night Train"}} {
-			n := &mediafiles.Item{TitleID: it.TitleID, Kind: "track", Name: &x.name, Numbers: mediafiles.Numbers{Disc: &x.disc, Track: &x.number}}
+			n := &mediafiles.Item{TitleID: it.TitleID, PartID: &album.ID, Kind: "track", Name: &x.name, Numbers: mediafiles.Numbers{Disc: &x.disc, Track: &x.number}}
 			if _, err := database.Insert(tx, "items", n, domain.System); err != nil {
 				return err
 			}
@@ -60,6 +67,68 @@ func trackRig(t *testing.T) (*world, *Manager, *pluginClient, []int64) {
 		t.Fatal(err)
 	}
 	return w, m, client, slots
+}
+
+func TestGrabRechecksOnlyRequestedTracks(t *testing.T) {
+	w, m, client, slots := trackRig(t)
+	w.exec(t, "UPDATE releases SET verdict = json_set(verdict, '$.pick_slot_ids', json(?))", jsonIDs(slots))
+	w.exec(t, "UPDATE slots SET chosen_release_id = NULL WHERE id = ?", slots[2])
+	client.onAdd = func(r AddRequest) {
+		if len(r.Tracks) != 2 || r.Tracks[1].Title != "Glass River" {
+			t.Fatalf("tracks %+v", r.Tracks)
+		}
+		w.exec(t, "UPDATE slots SET chosen_release_id = NULL WHERE id = ?", slots[1])
+		w.exec(t, "UPDATE slots SET chosen_release_id = ? WHERE id = ?", w.relID, slots[2])
+	}
+	id, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if d := w.download(t, id); !slices.Equal(d.SlotIDs, slots[:1]) || d.PartialTracks {
+		t.Fatalf("download covers %v, partial %v, want only %v without confirmation", d.SlotIDs, d.PartialTracks, slots[0])
+	}
+}
+
+func TestGrabRejectsChangedTrack(t *testing.T) {
+	w, m, client, _ := trackRig(t)
+	client.onAdd = func(AddRequest) {
+		w.exec(t, "UPDATE slots SET chosen_release_id = NULL WHERE id = ?", w.slotID)
+	}
+	if _, err := m.Grab(context.Background(), w.slotID, w.relID, domain.System); err == nil || w.countDownloads(t) != 0 {
+		t.Fatalf("changed Slot accepted, err %v", err)
+	}
+}
+
+func TestGrabPartialTracksOnRetry(t *testing.T) {
+	w, m, client, slots := trackRig(t)
+	ctx := context.Background()
+	client.onAdd = func(r AddRequest) {
+		if r.PartialTracks == nil {
+			t.Fatal("no way to confirm the subset")
+		}
+		*r.PartialTracks = true
+	}
+	id, err := m.Grab(ctx, w.slotID, w.relID, domain.System)
+	if err != nil || !w.download(t, id).PartialTracks {
+		t.Fatalf("partial download not recorded, err %v", err)
+	}
+	// A retry that finds the first download cannot add tracks to the plugin's queue.
+	w.exec(t, "UPDATE releases SET verdict = json_set(verdict, '$.pick_slot_ids', json(?))", jsonIDs(slots))
+	w.exec(t, "UPDATE slots SET state = 'chosen', active_download_id = NULL, chosen_release_id = ?", w.relID)
+	if got, err := m.Grab(ctx, w.slotID, w.relID, domain.System); err != nil || got != id || len(client.adds) != 1 || !slices.Equal(w.download(t, id).SlotIDs, slots[:1]) {
+		t.Fatalf("retry changed the download, got %d, err %v", got, err)
+	}
+	// A fresh add that returns the same ID must replace the old confirmation.
+	w.exec(t, "UPDATE downloads SET state = 'failed'")
+	w.exec(t, "UPDATE slots SET state = 'chosen', active_download_id = NULL, chosen_release_id = ?", w.relID)
+	client.onAdd = func(r AddRequest) {
+		if len(r.Tracks) != len(slots) || r.PartialTracks != nil {
+			t.Fatal("a full album cannot confirm a subset")
+		}
+	}
+	if got, err := m.Grab(ctx, w.slotID, w.relID, domain.System); err != nil || got != id || len(client.adds) != 2 || w.download(t, id).PartialTracks {
+		t.Fatalf("fresh send kept the old confirmation, got %d, err %v", got, err)
+	}
 }
 
 func TestGrabTellsPluginNeededTracks(t *testing.T) {

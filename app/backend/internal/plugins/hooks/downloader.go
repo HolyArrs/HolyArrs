@@ -76,13 +76,17 @@ func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string,
 		return "", errors.New("a plugin download client takes the release file, and it could not be read")
 	}
 	var v struct {
-		ID string `json:"id"`
+		ID            string `json:"id"`
+		PartialTracks bool   `json:"partial_tracks"`
 	}
 	if err := e.call(ctx, "add", a, &v); err != nil {
 		return "", err
 	}
 	if v.ID == "" {
 		return "", errors.New("the plugin took the release but gave no id")
+	}
+	if r.PartialTracks != nil && len(r.Tracks) > 0 {
+		*r.PartialTracks = v.PartialTracks
 	}
 	return clip(v.ID, 200), nil
 }
