@@ -165,28 +165,40 @@ func TestAlbumWait_OverDuringAFeedCheck(t *testing.T) {
 	}
 }
 
-// Two copies of an artist wait on one discography. A download fills one copy,
-// so when the wait is over only one copy asks for it.
-func TestAlbumWait_OverDuringAFeedCheckForTwoCopies(t *testing.T) {
-	feed := []string{discography}
-	f, sr := twoAlbums(t, &feed)
-	f.addCopy(t)
-	setSetting(t, f.fixture, SettingDiscography, "true")
-	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
-	feed = []string{otherRecord}
-	copies := map[int64]bool{}
-	sr.OnChosen = func(_ context.Context, slotID, _ int64) {
-		var c int64
-		if err := f.s.Read().QueryRow("SELECT version_id FROM slots WHERE id = ?", slotID).Scan(&c); err != nil {
-			t.Error(err)
-		}
-		copies[c] = true
-	}
-	f.waitOver(t)
-	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
-	f.wantTracks(t, "after the feed check", append(hsTracks[:2:2], ltaTracks...), mediafiles.SlotChosen)
-	if len(copies) != 1 {
-		t.Errorf("%d copies asked for the same download, want 1", len(copies))
+// A release that several albums take is one download. It is asked for once, when
+// every album has it: one chosen after the send started may not get into it.
+// A download fills one copy, so another copy waiting on it is left out.
+func TestAlbumWait_OneSendForEveryAlbum(t *testing.T) {
+	all := append(hsTracks[:2:2], ltaTracks...)
+	for name, tc := range map[string]struct{ waits, twoCopies bool }{
+		"chosen at once":              {},
+		"after a wait":                {waits: true},
+		"after a wait for two copies": {waits: true, twoCopies: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			feed := []string{discography}
+			f, sr := twoAlbums(t, &feed)
+			setSetting(t, f.fixture, SettingDiscography, "true")
+			if tc.twoCopies {
+				f.addCopy(t)
+			}
+			if tc.waits {
+				runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+				f.wantTracks(t, "after the first feed check", all, mediafiles.SlotHeld)
+				feed = []string{otherRecord}
+			}
+			f.waitOver(t)
+			sends := 0
+			sr.OnChosen = func(context.Context, int64, int64) {
+				sends++
+				f.wantTracks(t, "when the send is asked for", all, mediafiles.SlotChosen)
+			}
+			runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+			f.wantTracks(t, "after the feed check", all, mediafiles.SlotChosen)
+			if sends != 1 {
+				t.Errorf("the discography was asked for %d times, want once", sends)
+			}
+		})
 	}
 }
 
