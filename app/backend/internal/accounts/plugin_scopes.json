@@ -320,6 +320,7 @@
   "POST /api/v1/files/{id}/subtitles/choices": "files.change",
   "POST /api/v1/files/{id}/subtitles/choose": "files.change",
   "POST /api/v1/files/{id}/subtitles/translate": "files.change",
+  "POST /api/v1/files/{id}/subtitles/upload": "files.change",
   "POST /api/v1/health/checks/run": "system.health.change",
   "POST /api/v1/hidden": "library.hidden.change",
   "POST /api/v1/holding/clean": "files.delete",

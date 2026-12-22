@@ -1,5 +1,5 @@
 import { expect, test, type Browser, type Page } from '@playwright/test';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { subsPort } from '../fakes/index.mjs';
 import { moviesDir, noSidewaysScroll, owner, signIn, libraryTool, openSeasonNamed, episodeAction, openAdvanced, openLibraryTab, openOwnTab, openSubtitles } from '../helpers/helpers.ts';
@@ -307,6 +307,39 @@ test('Movie page: its own languages, every result with score and reasons, Choose
 	await expect(down).toHaveCount(1, { timeout: 15_000 });
 	await down.click();
 	await expect(page.getByRole('main')).toContainText(/Turned down .*\.fr\.srt from Lab subtitle site/);
+});
+
+test('Movie page: Upload SRT saves the picked language beside the video and never overwrites it', async () => {
+	await page.goto('/library');
+	await page.getByRole('link', { name: /Quill Atlas/ }).first().click();
+	const card = await openSubtitles(page);
+	const dest = join(dirname(files.movie), 'Quill.Atlas.2011.1080p.BluRay.x264-LAB.it.srt');
+	const srt = (text: string) => ({ name: 'mine.srt', mimeType: 'application/x-subrip', buffer: Buffer.from(`1\n00:00:01,000 --> 00:00:02,000\n${text}\n`) });
+
+	await card.getByTestId('subtitle-upload').click();
+	const form = card.getByTestId('subtitle-upload-form');
+	const save = form.getByRole('button', { name: 'Upload subtitle' });
+	await expect(save).toBeDisabled(); // a file and an explicit language are both needed
+	await form.getByLabel('SRT file').setInputFiles(srt('Ciao'));
+	await expect(save).toBeDisabled();
+	await form.getByLabel('Language').selectOption('it');
+	await save.click();
+	await expect(form).toHaveCount(0);
+	await expect(card.getByTestId('subtitle-row').filter({ hasText: 'Italian' })).toContainText('Chosen by hand');
+	expect(readFileSync(dest, 'utf8')).toContain('Ciao');
+
+	// A second upload for the same language is refused, the form stays open with its picks, and the file is untouched.
+	await card.getByTestId('subtitle-upload').click();
+	await form.getByLabel('SRT file').setInputFiles(srt('Changed'));
+	await form.getByLabel('Language').selectOption('it');
+	const rejected = page.waitForResponse((r) => r.request().method() === 'POST' && /\/files\/\d+\/subtitles\/upload$/.test(r.url()));
+	await save.click();
+	expect((await rejected).status()).toBe(409);
+	await expect(form.getByRole('alert')).toBeVisible();
+	await expect(form.getByLabel('Language')).toHaveValue('it');
+	await expect(save).toBeEnabled();
+	expect(readFileSync(dest, 'utf8')).toContain('Ciao');
+	await axe(page, 'upload srt', '[data-testid="subtitles"]');
 });
 
 test('Cleanup: English gets its own steps, the other languages keep theirs; Clean again on a subtitle and a title', async () => {

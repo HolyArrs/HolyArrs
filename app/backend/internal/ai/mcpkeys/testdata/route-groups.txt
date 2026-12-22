@@ -581,6 +581,7 @@ POST /api/v1/explore/strip/counts see
 POST /api/v1/files/{id}/subtitles/choices add
 POST /api/v1/files/{id}/subtitles/choose add
 POST /api/v1/files/{id}/subtitles/translate add
+POST /api/v1/files/{id}/subtitles/upload add
 POST /api/v1/followed-groups add
 POST /api/v1/followed-groups/releases/{id}/download add
 POST /api/v1/health/checks/run settings

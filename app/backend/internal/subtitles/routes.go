@@ -51,6 +51,7 @@ func (a *Handlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("POST /api/v1/subtitles/missing/search", a.searchMissingSubtitles)
 	m.HandleFunc("POST /api/v1/files/{id}/subtitles/choices", a.subtitleChoices)
 	m.HandleFunc("POST /api/v1/files/{id}/subtitles/choose", a.chooseSubtitle)
+	m.HandleFunc("POST /api/v1/files/{id}/subtitles/upload", a.uploadSubtitle)
 	m.HandleFunc("POST /api/v1/subtitles/{id}/sync", a.syncSubtitle)
 	m.HandleFunc("POST /api/v1/subtitles/{id}/sync/undo", a.undoSyncSubtitle)
 	m.HandleFunc("POST /api/v1/subtitles/{id}/turn-down", a.turnDownSubtitle)
