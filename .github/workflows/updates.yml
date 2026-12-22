@@ -65,9 +65,11 @@ env:
 jobs:
   sign:
     name: Sign the programs and the update list
+    # Only this repo's own runs count.
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      github.event.workflow_run.conclusion == 'success'
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 20
     environment: update-signing

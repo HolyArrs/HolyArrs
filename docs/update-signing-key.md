@@ -12,10 +12,9 @@ release) carries its own `.minisig`. The app trusts only the public keys in
 is empty the app reads GitHub releases instead: the update notice still
 shows, but nothing can be installed.
 
-The notice never depends on the list: when the list cannot be read, the
-GitHub release check still says a new version exists. Automatic updating is
-off by default; Ask me and Automatic are the owner's choice in Settings or
-`HOLYARRS_UPDATES`.
+When the list cannot be read, the GitHub release check still says a new
+version exists. Automatic updating is off by default; Ask me and Automatic
+are the owner's choice in Settings or `HOLYARRS_UPDATES`.
 
 ## Making the key (once)
 
@@ -46,6 +45,8 @@ it, so a list that stopped at an older version hides every newer one.
 A tag-started run never marks a release safe for Automatic. To mark one
 safe (or one way, or a security release), start the workflow by hand with
 those boxes ticked; the new list gets a higher serial and replaces the old.
+Building that version's downloads again lists it without them, so start it by
+hand once more after that.
 
 ## Rotating
 
