@@ -38,6 +38,10 @@ fails until both match.
 writes the key to the runner's temp folder, signs each program and the list,
 checks them against `main.pub`, shreds the key, adds the signatures to the
 release and uploads the list to the R2 bucket behind updates.holyarrs.com.
+On its own it only lists the newest release.
+
+Check the list after every release. While it can be read, the app believes
+it, so a list that stopped at an older version hides every newer one.
 
 A tag-started run never marks a release safe for Automatic. To mark one
 safe (or one way, or a security release), start the workflow by hand with
