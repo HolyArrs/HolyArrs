@@ -491,20 +491,21 @@ func (m *Manager) roomFor() error {
 			need += st.Size()
 		}
 	}
-	return m.room(2 * need)
+	return m.room(m.Dir, "config", 2*need)
 }
 
-// room refuses when less than need is free on the config disk.
-func (m *Manager) room(need int64) error {
+// room refuses when less than need is free on the disk that holds dir, the
+// folder it calls name.
+func (m *Manager) room(dir, name string, need int64) error {
 	free := m.FreeSpace
 	if free == nil {
 		free = importer.FreeSpace
 	}
-	n := free(m.Dir)
+	n := free(dir)
 	if n < 0 || n >= need {
 		return nil
 	}
-	return fmt.Errorf("Not enough free space: it needs about %d MB but only %d MB are free on the disk that holds the config folder. Free some space there", (need>>20)+1, n>>20)
+	return fmt.Errorf("Not enough free space: it needs about %d MB but only %d MB are free on the disk that holds the %s folder. Free some space there", (need>>20)+1, n>>20, name)
 }
 
 // noSpace is said when the disk filled up during a backup.

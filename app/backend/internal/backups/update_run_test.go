@@ -12,6 +12,7 @@ import (
 	"strings"
 	"testing"
 	"testing/fstest"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -297,6 +298,69 @@ func TestCopiesOfOneUpdateMakeOneBackup(t *testing.T) {
 			}
 			if s := strings.Join(got, "; "); s != c.want {
 				t.Fatalf("backups %q, want %q", s, c.want)
+			}
+		})
+	}
+}
+
+// Going back by command makes the copy into a backup itself. A try that was
+// stopped half way is no obstacle to the next one.
+func TestAHalfMadeBackupIsMadeAgain(t *testing.T) {
+	dir := t.TempDir()
+	_, s := start(t, dir, "1.0.0", nil, nil)
+	_ = s.Close()
+	m, s := start(t, dir, "1.1.0", oneStep, nil)
+	_ = s.Close()
+	raws, _ := filepath.Glob(filepath.Join(m.backupDir(), "main-pre-update-*.db"))
+	if len(raws) != 1 {
+		t.Fatalf("copies %v", raws)
+	}
+	at, err := time.Parse(stampLayout, migrationCopyRx.FindStringSubmatch(filepath.Base(raws[0]))[5])
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(filepath.Join(m.backupDir(), fileName(KindPreUpdate, at)+".part"), []byte("half a zip"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	bm, unlock, err := OpenDir(dir, "1.0.0")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer unlock()
+	if n := kept(t, bm, KindPreUpdate); n != 1 {
+		t.Fatalf("backups %d", n)
+	}
+	if left, _ := filepath.Glob(filepath.Join(m.backupDir(), "*.part")); len(left) != 0 {
+		t.Fatalf("left behind: %v", left)
+	}
+}
+
+// The room is measured where each file goes: the copy's zip in the backups
+// folder, which can be a disk of its own, and other backups in the config
+// folder first.
+func TestRoomIsMeasuredWhereTheBackupGoes(t *testing.T) {
+	for name, c := range map[string]struct {
+		full string // the folder whose disk is full
+		made int
+		says string
+	}{"config folder": {".", 1, "config folder"}, "backups folder": {"backups", 0, "backups folder"}} {
+		t.Run(name, func(t *testing.T) {
+			dir := t.TempDir()
+			_, s := start(t, dir, "1.0.0", nil, nil)
+			_ = s.Close()
+			m, _ := start(t, dir, "1.1.0", oneStep, nil)
+			m.FreeSpace = func(d string) int64 {
+				if filepath.Clean(d) == filepath.Join(dir, c.full) {
+					return 1024
+				}
+				return 1 << 40
+			}
+			err := m.settle(t.Context())
+			if err == nil || !strings.Contains(err.Error(), "the disk that holds the "+c.says) {
+				t.Fatalf("said %v", err)
+			}
+			if n := kept(t, m, KindPreUpdate); n != c.made {
+				t.Fatalf("pre-update backups %d, want %d", n, c.made)
 			}
 		})
 	}

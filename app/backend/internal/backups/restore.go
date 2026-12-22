@@ -152,9 +152,11 @@ func (m *Manager) adopt(ctx context.Context) (int, error) {
 		}
 		// The backup carries the time of the copy, so one that is there
 		// already was made from it, and only removing the copy was left.
-		if !fileExists(filepath.Join(m.backupDir(), fileName(KindPreUpdate, at))) {
+		if made := filepath.Join(m.backupDir(), fileName(KindPreUpdate, at)); !fileExists(made) {
+			// A try that was cut off left this one, under the same name.
+			_ = os.Remove(made + ".part")
 			if m.Store != nil { // the app writes to the same disk meanwhile
-				if err := m.room(sizeOfAll(g)); err != nil {
+				if err := m.room(m.backupDir(), "backups", sizeOfAll(g)); err != nil {
 					return n, err
 				}
 			}

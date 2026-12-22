@@ -608,6 +608,7 @@ func pinnedBackup(w *writer, backupDir, label string, from, to int) (string, err
 	if err := steppedCopy(w.db, part, -1); err != nil {
 		return fail(fmt.Errorf("copy: %w", err))
 	}
+	ownerOnly(part)
 	if err := checkCopy(part); err != nil {
 		return fail(fmt.Errorf("check: %w", err))
 	}

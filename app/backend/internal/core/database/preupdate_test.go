@@ -5,6 +5,7 @@ import (
 	"errors"
 	"os"
 	"path/filepath"
+	"runtime"
 	"strings"
 	"testing"
 	"testing/fstest"
@@ -332,6 +333,9 @@ func TestCopyBeforeUpdateIsOnePlainFile(t *testing.T) {
 			}
 			if es, _ := filepath.Glob(filepath.Join(dir, "backups", "*")); len(es) != 2 {
 				t.Fatalf("more than the copy and its sha256 file: %v", es)
+			}
+			if fi, err := os.Stat(got[0]); err != nil || (runtime.GOOS != "windows" && fi.Mode().Perm()&0o077 != 0) {
+				t.Fatalf("the copy holds password hashes, so it is for the owner only: %v, %v", fi.Mode(), err)
 			}
 		})
 	}
