@@ -68,17 +68,17 @@ func TestCheckRenamePathsUsesCachedListings(t *testing.T) {
 		to   string
 		want string
 	}{
-		{name: "ok_new_target", from: from, to: filepath.Join(root, "b.mkv"), want: ""},
-		{name: "missing_source", from: filepath.Join(root, "missing.mkv"), to: filepath.Join(root, "b.mkv"), want: "the file is not on disk"},
-		{name: "target_exists", from: from, to: taken, want: "a file named taken.mkv is already there"},
-		{name: "broken_symlink", from: broken, to: filepath.Join(root, "b.mkv"), want: "the file is not on disk"},
-		{name: "non_ascii_source", from: nonASCII, to: filepath.Join(root, "b.mkv"), want: ""},
-		{name: "same_file_case_check", from: from, to: from, want: ""},
-		{name: "missing_target_dir", from: from, to: filepath.Join(root, "newdir", "b.mkv"), want: ""},
+		{name: "ok_new_target", from: "a.mkv", to: "b.mkv", want: ""},
+		{name: "missing_source", from: "missing.mkv", to: "b.mkv", want: "the file is not on disk"},
+		{name: "target_exists", from: "a.mkv", to: "taken.mkv", want: "a file named taken.mkv is already there"},
+		{name: "broken_symlink", from: "broken.mkv", to: "b.mkv", want: "the file is not on disk"},
+		{name: "non_ascii_source", from: "Amélie.mkv", to: "b.mkv", want: ""},
+		{name: "same_file_case_check", from: "a.mkv", to: "a.mkv", want: ""},
+		{name: "missing_target_dir", from: "a.mkv", to: "newdir/b.mkv", want: ""},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
-			got := rows.checkRenamePaths(tc.from, tc.to, filepath.Base(tc.to))
+			got := rows.checkRenamePaths(root, tc.from, tc.to)
 			if got != tc.want {
 				t.Fatalf("checkRenamePaths(%q, %q) = %q, want %q", tc.from, tc.to, got, tc.want)
 			}

@@ -5,6 +5,7 @@ import (
 	"errors"
 	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 	"sort"
 	"strings"
@@ -162,11 +163,15 @@ func (d *dirIndex) entry(name string) (exact os.DirEntry, anyCase bool, ok bool)
 	return nil, anyCase, true
 }
 
-// checkRenamePaths checks that fromAbs exists and toAbs does not name a
-// different file, reusing cached folder listings when safe and falling back
-// to os.Stat for unreadable folders, non-ASCII names, symlinks, or matching
-// target names.
-func (r *planRows) checkRenamePaths(fromAbs, toAbs, toBase string) string {
+// checkRenamePaths checks that fromRel exists inside root and toRel does not
+// name a different file, reusing cached folder listings when safe and falling
+// back to os.OpenRoot for unreadable folders, non-ASCII names, symlinks, or
+// matching target names.
+func (r *planRows) checkRenamePaths(root, fromRel, toRel string) string {
+	fromPath := filepath.FromSlash(fromRel)
+	toPath := filepath.FromSlash(toRel)
+	fromAbs := filepath.Join(root, fromPath)
+	toAbs := filepath.Join(root, toPath)
 	fromExists := false
 	if d := r.index(filepath.Dir(fromAbs)); d != nil {
 		if e, anyCase, ok := d.entry(filepath.Base(fromAbs)); ok {
@@ -178,26 +183,29 @@ func (r *planRows) checkRenamePaths(fromAbs, toAbs, toBase string) string {
 			}
 		}
 	}
-	var self os.FileInfo
-	if !fromExists {
-		var err error
-		if self, err = os.Stat(fromAbs); err != nil {
-			return "the file is not on disk"
-		}
-	}
+	targetKnownAbsent := false
 	if d := r.index(filepath.Dir(toAbs)); d != nil {
 		if _, anyCase, ok := d.entry(filepath.Base(toAbs)); ok && !anyCase {
-			return ""
+			targetKnownAbsent = true
 		}
 	}
-	if self == nil {
-		var err error
-		if self, err = os.Stat(fromAbs); err != nil {
-			return "the file is not on disk"
-		}
+	if fromExists && targetKnownAbsent {
+		return ""
 	}
-	if other, err := os.Stat(toAbs); err == nil && !os.SameFile(self, other) {
-		return "a file named " + toBase + " is already there"
+	dir, err := os.OpenRoot(root)
+	if err != nil {
+		return "the Library folder cannot be reached"
+	}
+	defer dir.Close()
+	self, err := dir.Stat(fromPath)
+	if err != nil {
+		return "the file is not on disk"
+	}
+	if targetKnownAbsent {
+		return ""
+	}
+	if other, err := dir.Stat(toPath); err == nil && !os.SameFile(self, other) {
+		return "a file named " + path.Base(toRel) + " is already there"
 	}
 	return ""
 }
