@@ -17,9 +17,15 @@ type NumberedSlot struct {
 	AirDate  string // YYYY-MM-DD, empty when unknown
 }
 
-// TitleSlotNumbers lists every Slot of a title that is not removed.
+// TitleSlotNumbers lists every Slot of a title that is not removed. A show's
+// season and episode are the ones release names use (EpisodeRef.Named): in a
+// chosen episode order or an anime split those are the alt numbers, while
+// the stored ones are TMDB's own and name nothing the old apps or indexers
+// write.
 func TitleSlotNumbers(ctx context.Context, q database.Lister, titleID int64) ([]NumberedSlot, error) {
-	rows, err := q.QueryContext(ctx, `SELECT s.id, COALESCE(json_extract(i.numbers, '$.season'), 0), COALESCE(json_extract(i.numbers, '$.episode'), 0),
+	rows, err := q.QueryContext(ctx, `SELECT s.id,
+		CASE WHEN json_extract(i.numbers, '$.alt_season') > 0 THEN json_extract(i.numbers, '$.alt_season') ELSE COALESCE(json_extract(i.numbers, '$.season'), 0) END,
+		CASE WHEN json_extract(i.numbers, '$.alt_season') > 0 THEN COALESCE(json_extract(i.numbers, '$.alt_episode'), 0) ELSE COALESCE(json_extract(i.numbers, '$.episode'), 0) END,
 		COALESCE(json_extract(i.numbers, '$.absolute'), 0), COALESCE(substr(i.air_date, 1, 10), '')
 		FROM slots s JOIN items i ON i.id = s.item_id WHERE i.title_id = ? AND s.state != 'removed' ORDER BY s.id`, titleID)
 	if err != nil {

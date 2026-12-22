@@ -54,18 +54,22 @@ func scoreTraits(p releasename.Result, rules PickRulesBody) (int, []traitHit) {
 	return int(max(-MaxPoints, min(MaxPoints, n))), hits
 }
 
+// releaseKey is a release name reduced to its letters and digits in lower
+// case, so the same release written with other separators compares equal.
+func releaseKey(s string) string {
+	return strings.Map(func(r rune) rune {
+		if unicode.IsLetter(r) || unicode.IsDigit(r) {
+			return unicode.ToLower(r)
+		}
+		return -1
+	}, s)
+}
+
 // sameRelease says two release names are one release, written with other
 // separators or case ("S W A T S01 DDP5 1" and "S.W.A.T.S01.DDP5.1").
 func sameRelease(a, b string) bool {
-	key := func(s string) string {
-		return strings.Map(func(r rune) rune {
-			if unicode.IsLetter(r) || unicode.IsDigit(r) {
-				return unicode.ToLower(r)
-			}
-			return -1
-		}, s)
-	}
-	return key(a) != "" && key(a) == key(b)
+	ka := releaseKey(a)
+	return ka != "" && ka == releaseKey(b)
 }
 
 // gainOver reports whether points beat cur by at least step, worked out in
