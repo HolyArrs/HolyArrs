@@ -9,7 +9,12 @@ import (
 	"log"
 	"os"
 	"path/filepath"
+	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
+
+	"golang.org/x/text/unicode/norm"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
@@ -463,6 +468,112 @@ func MissingTitles(ctx context.Context, db database.Lister) ([]MissingTitle, err
 
 func MissingTitlesFor(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) ([]MissingTitle, error) {
 	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*)"+missingTitlesFrom(selection)+" GROUP BY t.id ORDER BY t.sort_name, t.id", selection.Args()...)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := []MissingTitle{}
+	for rows.Next() {
+		var m MissingTitle
+		if err := rows.Scan(&m.ID, &m.Name, &m.Kind, &m.Count); err != nil {
+			return nil, err
+		}
+		out = append(out, m)
+	}
+	return out, rows.Err()
+}
+
+// MissingTitleSearch narrows a bounded page of titles missing a wanted subtitle.
+type MissingTitleSearch struct {
+	Language string // two-letter language code
+	Kind     string // movie or episode
+	TitleID  int64  // limits the list to one movie or show
+	Query    string // prefix words matched against title_search
+	Limit    int    // max titles returned; <=0 defaults to 50
+}
+
+const missingTitlesPageFrom = ` FROM titles t CROSS JOIN items i ON i.title_id = t.id CROSS JOIN slots sl ON sl.item_id = i.id
+		CROSS JOIN files f ON f.version_id = sl.version_id AND sl.id = json_extract(f.slot_ids, '$[0]')
+		CROSS JOIN subtitles s ON s.file_id = f.id WHERE ` + missingWhere
+
+// missingTitleFTSTerms turns a free-text search query into a quoted FTS5 prefix
+// expression matching title_search. It returns empty=true when the query has no
+// searchable letters or numbers.
+func missingTitleFTSTerms(query string) (expr string, empty bool, err error) {
+	if utf8.RuneCountInString(query) > 256 {
+		return "", false, mediafiles.ErrTitleSearchQuery
+	}
+	words := strings.FieldsFunc(norm.NFC.String(query), func(r rune) bool {
+		return !unicode.IsLetter(r) && !unicode.IsNumber(r) && !unicode.IsMark(r)
+	})
+	terms := words[:0]
+	for _, word := range words {
+		if strings.ContainsFunc(word, func(r rune) bool { return unicode.IsLetter(r) || unicode.IsNumber(r) }) {
+			terms = append(terms, word)
+		}
+	}
+	if len(terms) > 16 {
+		return "", false, mediafiles.ErrTitleSearchQuery
+	}
+	if len(terms) == 0 {
+		return "", true, nil
+	}
+	for i, word := range terms {
+		terms[i] = `"` + word + `"*`
+	}
+	return strings.Join(terms, " AND "), false, nil
+}
+
+// missingTitlesPageQuery builds the production SQL and arguments for
+// MissingTitlesPage. Shared with query-plan tests so tests pin the exact SQL.
+func missingTitlesPageQuery(opts MissingTitleSearch) (query string, args []any, empty bool, err error) {
+	limit := opts.Limit
+	if limit <= 0 {
+		limit = 50
+	}
+	var where strings.Builder
+	if opts.TitleID > 0 {
+		where.WriteString(" AND t.id = ?")
+		args = append(args, opts.TitleID)
+	} else if strings.TrimSpace(opts.Query) != "" {
+		expr, noTerms, err := missingTitleFTSTerms(opts.Query)
+		if err != nil {
+			return "", nil, false, err
+		}
+		if noTerms {
+			return "", nil, true, nil
+		}
+		where.WriteString(" AND t.id IN (SELECT rowid FROM title_search WHERE title_search MATCH ?)")
+		args = append(args, expr)
+	}
+	if opts.Kind == "movie" {
+		where.WriteString(" AND t.kind = 'movie' AND i.kind = 'movie'")
+	} else if opts.Kind == "episode" {
+		where.WriteString(" AND t.kind = 'show' AND i.kind = 'episode'")
+	}
+	if opts.Language != "" {
+		where.WriteString(" AND s.language = ?")
+		args = append(args, opts.Language)
+	}
+	args = append(args, limit)
+	// Driving from titles in titles_name order lets SQLite stream GROUP BY and
+	// ORDER BY (t.sort_name, t.id) and stop as soon as LIMIT titles are found.
+	sqlStr := "SELECT t.id, t.name, t.kind, count(*)" + missingTitlesPageFrom + where.String() +
+		" GROUP BY t.sort_name, t.id ORDER BY t.sort_name, t.id LIMIT ?"
+	return sqlStr, args, false, nil
+}
+
+// MissingTitlesPage returns up to opts.Limit movies and shows missing a wanted
+// subtitle, narrowed by opts and ordered by sort_name, id.
+func MissingTitlesPage(ctx context.Context, db database.Lister, opts MissingTitleSearch) ([]MissingTitle, error) {
+	sqlStr, args, empty, err := missingTitlesPageQuery(opts)
+	if err != nil {
+		return nil, err
+	}
+	if empty {
+		return []MissingTitle{}, nil
+	}
+	rows, err := db.QueryContext(ctx, sqlStr, args...)
 	if err != nil {
 		return nil, err
 	}

@@ -6,7 +6,7 @@ export { jobsDone } from './api.ts';
 export { kindCovers } from './api.ts';
 export { langChoices, langName, titleChoices } from './api.ts';
 export { missingName } from './api.ts';
-export { missingQuery } from './api.ts';
+export { missingQuery, missingTitlesQuery } from './api.ts';
 export { missingWords } from './api.ts';
 export { siteBody } from './api.ts';
 export { siteForm } from './api.ts';

@@ -37855,7 +37855,7 @@
     },
     "/api/v1/subtitles/missing": {
       "get": {
-        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter). With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
+        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter). With omit_titles=1 it skips the full titles list and returns only missing and total. With titles_only=1 it answers only a bounded titles list narrowed by q, language, kind, title and limit. With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
         "operationId": "missingSubtitles",
         "parameters": [
           {
@@ -37908,6 +37908,36 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "description": "1 skips the full titles list and answers only missing and total.",
+            "in": "query",
+            "name": "omit_titles",
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "1 answers only a bounded titles list (default limit 50, max 200), optionally narrowed by q, language, kind or title.",
+            "in": "query",
+            "name": "titles_only",
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "Prefix search words for titles_only=1.",
+            "in": "query",
+            "name": "q",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -37951,7 +37981,35 @@
                       },
                       "required": [
                         "missing",
-                        "total",
+                        "total"
+                      ],
+                      "type": "object"
+                    },
+                    {
+                      "properties": {
+                        "titles": {
+                          "items": {
+                            "properties": {
+                              "count": {
+                                "type": "integer"
+                              },
+                              "id": {
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
                         "titles"
                       ],
                       "type": "object"
@@ -37975,7 +38033,7 @@
                 }
               }
             },
-            "description": "The list and its total, or only title_ids with ids_only=1."
+            "description": "The list and its total (with optional titles), only titles with titles_only=1, or only title_ids with ids_only=1."
           },
           "400": {
             "content": {

@@ -13,6 +13,7 @@ import {
 	missing,
 	missingName,
 	missingQuery,
+	missingTitlesQuery,
 	missingWords,
 	offsetWords,
 	ours,
@@ -101,7 +102,11 @@ describe('present and missing subtitles', () => {
 		expect(missingName({ title: 'Show', kind: 'episode', season: 1, episode: 2 })).toBe('Show S01E02');
 		expect(missingName({ title: 'Movie', kind: 'movie' })).toBe('Movie');
 		expect(missingQuery({ language: 'es', kind: 'movie', title: 3 }, 100, 0)).toBe('language=es&kind=movie&title=3&limit=100');
+		expect(missingQuery({ language: 'es', kind: 'movie', title: 3, omitTitles: true }, 100, 0)).toBe('language=es&kind=movie&title=3&omit_titles=1&limit=100');
 		expect(missingQuery({}, 50, 100)).toBe('limit=50&offset=100');
+		expect(missingTitlesQuery({ language: 'es', kind: 'episode', q: '  Harbour  ' }, 25)).toBe('titles_only=1&language=es&kind=episode&q=Harbour&limit=25');
+		expect(missingTitlesQuery({ title: 42 }, 1)).toBe('titles_only=1&title=42&limit=1');
+		expect(missingTitlesQuery({})).toBe('titles_only=1&limit=50');
 	});
 });
 

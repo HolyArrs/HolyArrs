@@ -398,14 +398,26 @@ export function missingName(r: Pick<MissingRow, 'title' | 'kind' | 'season' | 'e
 	return r.title;
 }
 
-export function missingQuery(f: { language?: string; kind?: string; title?: number }, limit: number, offset: number): string {
+export function missingQuery(f: { language?: string; kind?: string; title?: number; omitTitles?: boolean }, limit: number, offset: number): string {
 	const q = new URLSearchParams();
 	if (f.language) q.set('language', f.language);
 	if (f.kind) q.set('kind', f.kind);
 	if (f.title) q.set('title', String(f.title));
+	if (f.omitTitles) q.set('omit_titles', '1');
 	q.set('limit', String(limit));
 	if (offset) q.set('offset', String(offset));
 	return q.toString();
+}
+
+export function missingTitlesQuery(f: { language?: string; kind?: string; title?: number; q?: string }, limit = 50): string {
+	const p = new URLSearchParams();
+	p.set('titles_only', '1');
+	if (f.language) p.set('language', f.language);
+	if (f.kind) p.set('kind', f.kind);
+	if (f.title) p.set('title', String(f.title));
+	if (f.q?.trim()) p.set('q', f.q.trim());
+	p.set('limit', String(limit));
+	return p.toString();
 }
 
 export function siteState(s: Pick<SiteView, 'state' | 'pause_reason' | 'paused_until' | 'pause_said' | 'has_account'>, k: SiteKind | undefined, when: (s: string) => string): { label: string; text: string; tone: 'ok' | 'wait' | 'fail' | 'idle' } {

@@ -334,9 +334,53 @@ func (a *Handlers) missingSubtitles(w http.ResponseWriter, r *http.Request) {
 		webserver.WriteJSON(w, http.StatusOK, map[string]any{"title_ids": ids})
 		return
 	}
+	if q.Get("titles_only") == "1" {
+		limit := min(limitOf(r, 50), 200)
+		titles, err := MissingTitlesPage(ctx, db, MissingTitleSearch{
+			Language: lang,
+			Kind:     kind,
+			TitleID:  titleID,
+			Query:    q.Get("q"),
+			Limit:    limit,
+		})
+		if err != nil {
+			if errors.Is(err, mediafiles.ErrTitleSearchQuery) {
+				webserver.Fail(w, http.StatusBadRequest, err.Error())
+				return
+			}
+			webserver.Internal(w, "api", err)
+			return
+		}
+		ids := make([]int64, 0, len(titles))
+		for _, t := range titles {
+			ids = append(ids, t.ID)
+		}
+		names := mediafiles.LocalNames(r, a.Metadata, db, ids)
+		for i := range titles {
+			titles[i].Name = cmp.Or(names[titles[i].ID], titles[i].Name)
+		}
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"titles": titles})
+		return
+	}
 	rows, total, err := MissingList(ctx, db, MissingFilter{Language: lang, Kind: kind, TitleID: titleID}, limitOf(r, 100), max(offset, 0))
 	if err != nil {
 		webserver.Internal(w, "api", err)
+		return
+	}
+	if q.Get("omit_titles") == "1" {
+		seen := make(map[int64]struct{}, len(rows))
+		ids := make([]int64, 0, len(rows))
+		for _, row := range rows {
+			if _, ok := seen[row.TitleID]; !ok {
+				seen[row.TitleID] = struct{}{}
+				ids = append(ids, row.TitleID)
+			}
+		}
+		names := mediafiles.LocalNames(r, a.Metadata, db, ids)
+		for i := range rows {
+			rows[i].Title = cmp.Or(names[rows[i].TitleID], rows[i].Title)
+		}
+		webserver.WriteJSON(w, http.StatusOK, map[string]any{"missing": rows, "total": total})
 		return
 	}
 	titles, err := MissingTitles(ctx, db)
