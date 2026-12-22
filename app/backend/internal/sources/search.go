@@ -69,6 +69,10 @@ type Searcher struct {
 	// that Downloader's name. Nil: such Releases cannot be sent.
 	SendOutside func(ctx context.Context, downloaderID int64, protocol, name, link, infoHash string, src domain.Source) (string, error)
 
+	// ReleaseFiles reads a torrent Release's file list from its .torrent,
+	// for a release check's Files. Nil: the list cannot be read.
+	ReleaseFiles func(ctx context.Context, rel domain.Release) (any, error)
+
 	// SearchMovies looks films up by name and year, to tell apart films whose
 	// names differ little. Nil: not looked up.
 	SearchMovies func(ctx context.Context, name string, year int) ([]metadata.Movie, error)

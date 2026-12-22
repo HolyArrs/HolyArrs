@@ -158,3 +158,76 @@ test("a row shown while the next check runs is picked from its own check", async
 	letGo();
 	expect(picks).toEqual([{ path: '/api/v1/releases/check/7701/pick', release_id: 2 }]);
 });
+
+test("a checked release's files are read through its check", async ({ page }) => {
+	const read: string[] = [];
+	await page.route('**/api/v1/releases/check', (r) => r.fulfill({ json: { job_ids: [7401] } }));
+	await page.route(/\/api\/v1\/releases\/check\/7401$/, (r) => r.fulfill({ json: { releases: [release(1, 'Iron.Lullaby.2015.1080p.WEB-DL')], total: 1, limit: 100, offset: 0, running_job_ids: [] } }));
+	await page.route(/\/api\/v1\/(releases\/check\/\d+\/files\/\d+|release-files\/\d+)$/, (r) => {
+		read.push(new URL(r.request().url()).pathname);
+		return r.fulfill({ json: { files: [{ path: 'Iron.Lullaby.2015.1080p.WEB-DL.mkv', size: 4_000_000_000 }], total: 1 } });
+	});
+	const { sheet } = await openCheck(page);
+	await sheet.getByTestId('release-sheet-search').click();
+	await sheet.getByTestId('release-files').click();
+	await expect(sheet.getByTestId('release-file-list')).toContainText('Iron.Lullaby.2015.1080p.WEB-DL.mkv');
+	// The check numbers its releases from 1: a stored release with that id is another one.
+	expect(read).toEqual(['/api/v1/releases/check/7401/files/1']);
+});
+
+test("a new check closes the old check's file list, and gone results say so", async ({ page }) => {
+	let n = 0;
+	await page.route('**/api/v1/releases/check', (r) => r.fulfill({ json: { job_ids: [7500 + ++n] } }));
+	await page.route(/\/api\/v1\/releases\/check\/750\d$/, (r) => {
+		const id = Number(new URL(r.request().url()).pathname.split('/').pop());
+		return r.fulfill({ json: { releases: [release(1, `Iron.Lullaby.2015.CHECK${id}`)], total: 1, limit: 100, offset: 0, running_job_ids: [] } });
+	});
+	await page.route(/\/api\/v1\/releases\/check\/7501\/files\/1$/, (r) => r.fulfill({ json: { files: [{ path: 'first.mkv', size: 1 }], total: 1 } }));
+	await page.route(/\/api\/v1\/releases\/check\/7502\/files\/1$/, (r) => r.fulfill({ status: 410, json: { error: 'these results are no longer kept; check releases again' } }));
+	const { sheet } = await openCheck(page);
+	await sheet.getByTestId('release-sheet-search').click();
+	await expect(sheet.getByText('Iron.Lullaby.2015.CHECK7501')).toBeVisible();
+	await sheet.getByTestId('release-files').click();
+	await expect(sheet.getByTestId('release-file-list')).toContainText('first.mkv');
+
+	await sheet.getByRole('button', { name: 'Search again' }).click();
+	await expect(sheet.getByText('Iron.Lullaby.2015.CHECK7502')).toBeVisible();
+	// The new row 1 is another release: its panel is closed, not stuck on loading.
+	await expect(sheet.getByTestId('release-file-list')).toHaveCount(0);
+	await expect(sheet.getByTestId('release-files')).toHaveAttribute('aria-expanded', 'false');
+	await sheet.getByTestId('release-files').click();
+	await expect(sheet.getByTestId('release-file-list')).toHaveText('these results are no longer kept; check releases again');
+});
+
+test("a row shown while the next check runs reads its own check's files", async ({ page }) => {
+	let n = 0;
+	let letGo: () => void = () => {};
+	const held = new Promise<void>((r) => (letGo = r));
+	const read: string[] = [];
+	await page.route('**/api/v1/releases/check', (r) => r.fulfill({ json: { job_ids: [7600 + ++n] } }));
+	await page.route(/\/api\/v1\/releases\/check\/7601$/, (r) => r.fulfill({ json: { releases: [release(1, 'Iron.Lullaby.2015.OLD.CHECK')], total: 1, limit: 100, offset: 0, running_job_ids: [] } }));
+	await page.route(/\/api\/v1\/releases\/check\/7602$/, async (r) => {
+		await held;
+		await r.fulfill({ json: { releases: [release(1, 'Iron.Lullaby.2015.NEW.CHECK')], total: 1, limit: 100, offset: 0, running_job_ids: [] } }).catch(() => {});
+	});
+	await page.route(/\/api\/v1\/releases\/check\/760\d\/files\/1$/, (r) => {
+		const path = new URL(r.request().url()).pathname;
+		read.push(path);
+		return r.fulfill({ json: { files: [{ path: path.includes('7601') ? 'old.mkv' : 'new.mkv', size: 1 }], total: 1 } });
+	});
+	const { sheet } = await openCheck(page);
+	await sheet.getByTestId('release-sheet-search').click();
+	await expect(sheet.getByText('Iron.Lullaby.2015.OLD.CHECK')).toBeVisible();
+	const asked = page.waitForRequest(/\/api\/v1\/releases\/check\/7602$/);
+	await sheet.getByRole('button', { name: 'Search again' }).click();
+	await asked;
+	// The new check has not listed yet: the old row's files are the old check's.
+	await sheet.getByTestId('release-files').click();
+	await expect(sheet.getByTestId('release-file-list')).toContainText('old.mkv');
+	letGo();
+	await expect(sheet.getByText('Iron.Lullaby.2015.NEW.CHECK')).toBeVisible();
+	await expect(sheet.getByTestId('release-file-list')).toHaveCount(0);
+	await sheet.getByTestId('release-files').click();
+	await expect(sheet.getByTestId('release-file-list')).toContainText('new.mkv');
+	expect(read).toEqual(['/api/v1/releases/check/7601/files/1', '/api/v1/releases/check/7602/files/1']);
+});

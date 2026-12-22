@@ -66,7 +66,8 @@
 		},
 		async pick(r) {
 			onpick(r, rulesId, checkOf(r));
-		}
+		},
+		filesPath: (r) => `/releases/check/${checkOf(r)}/files/${r.id}`
 	};
 </script>
 
