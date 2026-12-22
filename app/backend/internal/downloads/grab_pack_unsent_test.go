@@ -43,20 +43,26 @@ func TestPackNotSentTellsEverySlot(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			w, m := setup(t)
 			second, grab := packOfTwo(t, w)
+			otherCopy := sibling(t, w, 1)
 			moved := addSibling(t, w, otherRelease(t, w))
 			block(t, w)
 			if err := m.HandleGrab(context.Background(), grab); err != nil {
 				t.Fatalf("the Job should end, not retry: %v", err)
 			}
-			a, b := w.slot(t), slotByID(t, w, second)
-			if a.State != mediafiles.SlotNeedsADecision || b.State != mediafiles.SlotWanted {
-				t.Fatalf("the Slots are %s and %s, want one to need a decision and the other wanted", a.State, b.State)
+			why := func(sl mediafiles.Slot) string {
+				if sl.LastReason == nil {
+					return ""
+				}
+				return *sl.LastReason
 			}
-			if a.LastReason == nil || b.LastReason == nil {
-				t.Fatalf("a Slot has no reason: %v and %v", a.LastReason, b.LastReason)
+			a := w.slot(t)
+			if a.State != mediafiles.SlotNeedsADecision || why(a) == "" {
+				t.Fatalf("the first Slot is %s with the reason %q, want it to need a decision", a.State, why(a))
 			}
-			if *a.LastReason != *b.LastReason {
-				t.Errorf("the reasons are %q and %q, want the same one", *a.LastReason, *b.LastReason)
+			for _, id := range []int64{second, otherCopy} {
+				if b := slotByID(t, w, id); b.State != mediafiles.SlotWanted || why(b) != why(a) {
+					t.Errorf("Slot %d is %s with the reason %q, want wanted with %q", id, b.State, why(b), why(a))
+				}
 			}
 			if st := slotByID(t, w, moved).State; st != mediafiles.SlotChosen {
 				t.Errorf("the Slot with another Release is %s, want still chosen", st)
@@ -66,19 +72,43 @@ func TestPackNotSentTellsEverySlot(t *testing.T) {
 }
 
 // While a pack waits to be sent, the Slot its Job is named after takes another
-// Release. The pack is still sent for the other Slots chosen for it.
+// Release. The pack is still sent for the others chosen for it: its own copy's
+// first, else another copy's that no Job asks for. One turned down is not sent.
 func TestPackSentForTheRestWhenItsFirstSlotMovedOn(t *testing.T) {
-	w, m := setup(t)
-	second, grab := packOfTwo(t, w)
-	w.exec(t, "UPDATE slots SET state = 'wanted', chosen_release_id = NULL WHERE id = ?", w.slotID)
-	if err := m.HandleGrab(context.Background(), grab); err != nil {
-		t.Fatal(err)
-	}
-	if a, b := w.slot(t).State, slotByID(t, w, second).State; a != mediafiles.SlotWanted || b != mediafiles.SlotDownloading {
-		t.Fatalf("the Slots are %s and %s, want the first left alone and the other downloading", a, b)
-	}
-	if d := w.download(t, 1); !slices.Equal(d.SlotIDs, []int64{second}) {
-		t.Errorf("the Download is for %v, want only %d", d.SlotIDs, second)
+	const moveOn = "UPDATE slots SET state = 'wanted', chosen_release_id = NULL WHERE id = ?"
+	for name, c := range map[string]struct{ noneLeft, turnedDown bool }{
+		"its own copy first":  {},
+		"then another copy":   {noneLeft: true},
+		"not one turned down": {turnedDown: true},
+	} {
+		t.Run(name, func(t *testing.T) {
+			w, m := setup(t)
+			otherCopy := sibling(t, w, 1)
+			second, grab := packOfTwo(t, w)
+			w.exec(t, moveOn, w.slotID)
+			want := []int64{second}
+			if c.noneLeft {
+				w.exec(t, moveOn, second)
+				want = []int64{otherCopy}
+			}
+			if c.turnedDown {
+				w.exec(t, "UPDATE releases SET state = 'turned_down' WHERE id = ?", w.relID)
+				want = nil
+			}
+			if err := m.HandleGrab(context.Background(), grab); err != nil {
+				t.Fatal(err)
+			}
+			if st := w.slot(t).State; st != mediafiles.SlotWanted {
+				t.Errorf("the Slot that moved on is %s, want it left alone", st)
+			}
+			var got []int64
+			if w.countDownloads(t) > 0 {
+				got = w.download(t, 1).SlotIDs
+			}
+			if !slices.Equal(got, want) {
+				t.Errorf("the pack was sent for %v, want %v", got, want)
+			}
+		})
 	}
 }
 

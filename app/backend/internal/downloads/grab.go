@@ -36,8 +36,11 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	id, err := m.Grab(ctx, r.Job.Subject.ID, int64(relID), by)
 	var sg staleGrab
 	if errors.As(err, &sg) {
-		// The Slot this Job is named after moved on: a pack is still sent for the others.
-		if rest := m.alsoChosen(ctx, r.Job.Subject.ID, int64(relID)); len(rest) > 0 {
+		// The Slot this Job is named after moved on: a pack is still sent for the
+		// others, unless it was turned down meanwhile.
+		var rel domain.Release
+		if rest := m.alsoChosen(ctx, r.Job.Subject.ID, int64(relID)); len(rest) > 0 &&
+			database.Get(ctx, m.Store.Read(), "releases", int64(relID), &rel) == nil && rel.State != "turned_down" {
 			r.Job.Subject = &domain.Subject{Type: "slot", ID: rest[0]}
 			id, err = m.Grab(ctx, rest[0], int64(relID), by)
 		}
@@ -505,8 +508,8 @@ func (m *Manager) giveUp(ctx context.Context, slotID, releaseID int64, reason st
 	m.freeOthers(ctx, slotID, releaseID, reason, by)
 }
 
-// freeOthers puts the other Slots a grab was for back to wanted with the reason
-// it ended, or they would wait forever for a send that will not come.
+// freeOthers puts the other Slots a grab was for back to wanted at once with the
+// reason it ended, since no send will come for them.
 func (m *Manager) freeOthers(ctx context.Context, slotID, releaseID int64, reason string, by domain.Actor) {
 	for _, id := range m.alsoChosen(ctx, slotID, releaseID) {
 		m.giveUpOne(ctx, id, releaseID, reason, false, by)
