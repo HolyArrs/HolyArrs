@@ -58,6 +58,8 @@ type AddRequest struct {
 	confirmed *Job
 	// SeedGoal hands the Source's ratio or seeding-time goal to the client on add (qBittorrent, Deluge).
 	SeedGoal *domain.SeedGoal
+	// Tracks is the album tracks this grab should fill, for a plugin Downloader. Nil means everything.
+	Tracks []Track
 }
 
 // File is one file inside a download.

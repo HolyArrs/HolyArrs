@@ -280,6 +280,9 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 	req := AddRequest{URL: link, File: file, Name: rel.Name, Category: d.Category, SavePath: m.SavePath, InfoHash: hash, Skip: skip,
 		AllowLocal: allowLocal, SourceURL: src.URL, OperationKey: fmt.Sprintf("%d:%d:%d", d.ID, rel.ID, slotID), Stopped: stopped,
 		SeedGoal: goalOf(src.Limits.SeedGoal, releaseIsPack(rel))}
+	if PluginAdapter(d.Adapter) {
+		req.Tracks = neededTracks(ctx, m.Store.Read(), rel, slotID)
+	}
 	if a != nil {
 		req.AttemptMarker, req.ReconcileOnly = a.marker, !a.created
 	}

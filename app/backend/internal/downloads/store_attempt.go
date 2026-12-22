@@ -4,6 +4,8 @@ import (
 	"context"
 	"database/sql"
 	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 )
 
 // resolveAttempt marks a pending Downloader attempt resolved. It returns
@@ -44,4 +46,12 @@ func (m *Manager) dueAttempts(ctx context.Context, cutoff string, limit int) ([]
 		out = append(out, p)
 	}
 	return out, rows.Err()
+}
+
+// attemptSlotCreated is the created_at a send attempt kept for a Slot it covered,
+// or sql.ErrNoRows when it did not cover that Slot.
+func attemptSlotCreated(ctx context.Context, db database.Querier, attemptID, slotID int64) (created string, err error) {
+	err = db.QueryRowContext(ctx, `SELECT json_extract(j.value, '$.created_at') FROM downloader_attempts a, json_each(a.slot_snapshots) j
+		WHERE a.id = ? AND json_extract(j.value, '$.id') = ?`, attemptID, slotID).Scan(&created)
+	return created, err
 }

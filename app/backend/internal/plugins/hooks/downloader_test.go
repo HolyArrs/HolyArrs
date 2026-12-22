@@ -78,6 +78,13 @@ func TestPluginDownloaderTable(t *testing.T) {
 			}
 		}
 	}
+	want := downloads.Track{Disc: 2, Number: 3, Title: "The Future"}
+	if _, err := e.Add(ctx, downloads.AddRequest{Name: "Dune", File: []byte("x"), Tracks: []downloads.Track{want}}); err != nil {
+		t.Fatal(err)
+	}
+	if a := got[len(got)-1]; len(a.Tracks) != 1 || a.Tracks[0] != want || got[0].Tracks != nil {
+		t.Fatalf("tracks %+v, without any %+v", a.Tracks, got[0].Tracks)
+	}
 	if l, err := e.List(ctx, ""); err != nil || len(l) != 1 || l[0].Name != "Dune" {
 		t.Fatalf("list %v %v", l, err)
 	}

@@ -19,7 +19,6 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 // HandleGrab runs a grab Job: params release_id, subject the Slot.
@@ -402,36 +401,18 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 			!current.CreatedAt.Equal(sl.CreatedAt) || current.VersionID != sl.VersionID {
 			return errors.New("the Slot changed while sending this Release")
 		}
-		// A season pack or multi-episode Release chosen for several Slots is one
-		// Download for all of them. Only Slots still chosen for this same Release count,
-		// since an old pick list can name a Slot chosen since for another one. Only
-		// Slots of the grabbed Slot's Version count, so one Download never fills two
-		// Versions (the feed check may choose one Release for both).
-		if many := sources.PickSlots(rel); len(many) > 1 && slices.Contains(many, slotID) {
-			var version int64
-			if err := tx.QueryRow("SELECT version_id FROM slots WHERE id = ?", slotID).Scan(&version); err != nil {
+		// A season pack, album or multi-episode Release chosen for several Slots is one
+		// Download for all of them. A Slot that can't be read is left out.
+		also, _ := alsoChosen(ctx, tx, rel, slotID, current.VersionID, intentID)
+		for _, id := range also {
+			moved = append(moved, id)
+			if !slices.Contains(dl.SlotIDs, id) {
+				dl.SlotIDs = append(dl.SlotIDs, id)
+			}
+		}
+		if dl.ID > 0 && len(moved) > 1 {
+			if _, err := tx.Exec("UPDATE downloads SET slot_ids = ? WHERE id = ?", jsonIDs(dl.SlotIDs), dl.ID); err != nil {
 				return err
-			}
-			for _, id := range many {
-				var st string
-				var chosenFor, versionOf sql.NullInt64
-				// A late response may only attach the identities its intent covered, even when
-				// SQLite has reused a Slot's numeric id.
-				if id == slotID || tx.QueryRow(`SELECT state, chosen_release_id, version_id FROM slots s WHERE id = ?
-					AND (? = 0 OR EXISTS (SELECT 1 FROM downloader_attempts a, json_each(a.slot_snapshots) j
-					WHERE a.id = ? AND json_extract(j.value, '$.id') = s.id AND json_extract(j.value, '$.created_at') = s.created_at))`, id, intentID, intentID).Scan(&st, &chosenFor, &versionOf) != nil ||
-					st != string(mediafiles.SlotChosen) || chosenFor.Int64 != rel.ID || versionOf.Int64 != version {
-					continue
-				}
-				moved = append(moved, id)
-				if !slices.Contains(dl.SlotIDs, id) {
-					dl.SlotIDs = append(dl.SlotIDs, id)
-				}
-			}
-			if dl.ID > 0 && len(moved) > 1 {
-				if _, err := tx.Exec("UPDATE downloads SET slot_ids = ? WHERE id = ?", jsonIDs(dl.SlotIDs), dl.ID); err != nil {
-					return err
-				}
 			}
 		}
 		if dl.ID == 0 {

@@ -20,6 +20,8 @@ type AddJob struct {
 	Magnet   string `json:"magnet,omitempty"`
 	InfoHash string `json:"info_hash,omitempty"`
 	Stopped  bool   `json:"stopped,omitempty"`
+	// Tracks is the album tracks still needed; the plugin may fetch only those.
+	Tracks []downloads.Track `json:"tracks,omitempty"`
 }
 
 // PluginEngine is a download client served by a plugin through the Broker.
@@ -64,7 +66,7 @@ func (e *PluginEngine) Health(ctx context.Context) (downloads.Health, error) {
 
 // Add hands the plugin the release file or magnet.
 func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string, error) {
-	a := AddJob{Name: r.Name, Category: r.Category, InfoHash: r.InfoHash, Stopped: r.Stopped}
+	a := AddJob{Name: r.Name, Category: r.Category, InfoHash: r.InfoHash, Stopped: r.Stopped, Tracks: r.Tracks}
 	switch {
 	case len(r.File) > 0:
 		a.File = r.File

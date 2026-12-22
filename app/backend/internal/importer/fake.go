@@ -11,15 +11,18 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
 type fakeRules struct {
-	on       bool
-	floors   bool
-	replaced bool // the files are a plugin's, not the Release's own
-	minVideo int64
-	minTrack int64
+	on         bool
+	floors     bool
+	replaced   bool // the files are a plugin's, not the Release's own
+	someTracks bool // only some of the album was asked for, so it holds less than the Release says
+	minVideo   int64
+	minTrack   int64
 	// wrongAudio turns a Release down when its audio lacks the Version's languages. Off unless set.
 	wrongAudio bool
 }
@@ -98,11 +101,26 @@ func (fr fakeRules) fakeFileOf(path string, music bool, minutes int, relName str
 	return "", nil
 }
 
+// forSomeTracks notes whether a plugin Downloader was asked for only some of an
+// album's tracks (the add job's tracks list). Not when the album can't be read.
+func (fr fakeRules) forSomeTracks(ctx context.Context, db *sql.DB, d domain.Download, dr domain.Downloader) fakeRules {
+	if !strings.HasPrefix(dr.Adapter, "plugin") || len(d.SlotIDs) == 0 {
+		return fr
+	}
+	var sl mediafiles.Slot
+	if database.Get(ctx, db, "slots", d.SlotIDs[0], &sl) != nil {
+		return fr
+	}
+	_, tracks, ok, tracksOK := mediafiles.AlbumTracksOf(ctx, db, sl.ItemID)
+	fr.someTracks = ok && tracksOK && len(d.SlotIDs) < len(tracks)
+	return fr
+}
+
 // claimMismatch compares the Release's claimed size with the video or audio
 // the download holds, measured from the files to import: a RAR set counts
 // what it unpacked to, not only the sample beside it.
 func (fr fakeRules) claimMismatch(claimed int64, cands []Candidate) string {
-	if !fr.on || !fr.floors || fr.replaced || claimed <= 0 || len(cands) == 0 {
+	if !fr.on || !fr.floors || fr.replaced || fr.someTracks || claimed <= 0 || len(cands) == 0 {
 		return ""
 	}
 	var held int64

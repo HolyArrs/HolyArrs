@@ -416,7 +416,7 @@ func InsideReal(root, p string) bool { return insideReal(root, p) }
 
 // originalsMatch says the download's own files are about the size its Release
 // claimed. When they are not, the originals are imported so they are refused.
-func (im *Importer) originalsMatch(ctx context.Context, db *sql.DB, d domain.Download) bool {
+func (im *Importer) originalsMatch(ctx context.Context, db *sql.DB, d domain.Download, dr domain.Downloader) bool {
 	if d.ReleaseID == nil {
 		return true
 	}
@@ -426,5 +426,5 @@ func (im *Importer) originalsMatch(ctx context.Context, db *sql.DB, d domain.Dow
 	for _, f := range d.FilesSeen {
 		cands = append(cands, Candidate{Path: f.Name, Size: f.Size})
 	}
-	return im.refuseFakes(ctx, db).claimMismatch(claimed, cands) == ""
+	return im.refuseFakes(ctx, db).forSomeTracks(ctx, db, d, dr).claimMismatch(claimed, cands) == ""
 }
