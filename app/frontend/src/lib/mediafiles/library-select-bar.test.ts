@@ -16,6 +16,10 @@ describe('Library select bar', () => {
 		expect(render(LibrarySelectBar, { props: props(false) }).body).toContain('data-testid="select-relink"');
 		expect(render(LibrarySelectBar, { props: { ...props(false), relinkOn: false } }).body).not.toContain('data-testid="select-relink"');
 	});
+	it('offers Clean-up on a computer only when there is something to offer', () => {
+		expect(render(LibrarySelectBar, { props: { ...props(false), cleanupItems: [{ label: 'Never clean up' }] } }).body).toContain('data-testid="select-cleanup"');
+		expect(render(LibrarySelectBar, { props: props(false) }).body).not.toContain('select-cleanup');
+	});
 	it('names the shows-only Season folders menu even when it folds to its icon', () => {
 		const body = render(LibrarySelectBar, { props: { ...props(false), kind: 'show' as const, folderItems: [{ label: 'On' }] } }).body;
 		expect(body).toMatch(/data-testid="select-season-folders"[^>]*title="Season folders"|title="Season folders"[^>]*data-testid="select-season-folders"/);

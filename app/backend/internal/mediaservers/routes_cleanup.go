@@ -4,6 +4,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"maps"
 	"net/http"
 	"slices"
@@ -15,6 +16,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/webserver"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -53,6 +55,7 @@ func (h *Handlers) cleanupRoutes(m *http.ServeMux) {
 	m.HandleFunc("GET /api/v1/library/leaving-soon", h.leavingSoon)
 	m.HandleFunc("GET /api/v1/titles/{id}/keep", h.getKeep)
 	m.HandleFunc("PUT /api/v1/titles/{id}/keep", h.putKeep)
+	m.HandleFunc("POST /api/v1/titles/keep", h.keepTitles)
 }
 
 func (h *Handlers) cleanupOn(w http.ResponseWriter) bool {
@@ -361,6 +364,41 @@ func (h *Handlers) putKeep(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"keep": in.Keep})
+}
+
+// keepTitles sets or clears the Keep mark of several titles in one go, all or
+// none; kept titles leave the Leaving soon list at once. keep has to be sent:
+// left out by mistake it would open the titles to every rule.
+func (h *Handlers) keepTitles(w http.ResponseWriter, r *http.Request) {
+	var in struct {
+		IDs  []int64 `json:"ids"`
+		Keep *bool   `json:"keep"`
+	}
+	const help = `send {"ids": [<title id>, ...], "keep": true} or "keep": false`
+	if !webserver.Decode(w, r, &in, help) {
+		return
+	}
+	if in.Keep == nil {
+		webserver.Fail(w, http.StatusBadRequest, help)
+		return
+	}
+	if len(in.IDs) == 0 || len(in.IDs) > library.BulkMax {
+		webserver.Fail(w, http.StatusBadRequest, fmt.Sprintf("send 1 to %d ids", library.BulkMax))
+		return
+	}
+	var applied int64
+	err := h.Store.Write(r.Context(), func(tx *sql.Tx) error {
+		var err error
+		if applied, err = mediafiles.SetTitlesKeep(r.Context(), tx, in.IDs, *in.Keep, actorOf(r)); err != nil || !*in.Keep {
+			return err
+		}
+		return dropKeptMarks(r.Context(), tx, in.IDs)
+	})
+	if err != nil {
+		internalError(w, err)
+		return
+	}
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"keep": *in.Keep, "applied": applied})
 }
 
 // sameScope says two rules pick the same titles.

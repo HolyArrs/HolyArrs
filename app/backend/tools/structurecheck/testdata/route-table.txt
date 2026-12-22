@@ -728,6 +728,7 @@ POST /api/v1/theme-packs/import auth=users scope=admin assurance=false part=core
 POST /api/v1/theme-packs/{id} auth=users scope=admin assurance=false part=core
 POST /api/v1/titles auth=manage_library scope=write assurance=false part=movies
 POST /api/v1/titles/delete auth=manage_library scope=write assurance=false part=media
+POST /api/v1/titles/keep auth=users scope=admin assurance=false part=media
 POST /api/v1/titles/refresh auth=manage_library scope=write assurance=false part=media
 POST /api/v1/titles/relink auth=manage_library scope=write assurance=false part=media
 POST /api/v1/titles/relink/suggest auth=manage_library scope=write assurance=false part=media

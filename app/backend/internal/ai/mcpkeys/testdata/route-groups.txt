@@ -728,6 +728,7 @@ POST /api/v1/theme-packs/import add
 POST /api/v1/theme-packs/{id} add
 POST /api/v1/titles add
 POST /api/v1/titles/delete delete
+POST /api/v1/titles/keep add
 POST /api/v1/titles/refresh add
 POST /api/v1/titles/relink add
 POST /api/v1/titles/relink/suggest add

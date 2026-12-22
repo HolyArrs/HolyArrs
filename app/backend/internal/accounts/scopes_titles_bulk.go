@@ -7,4 +7,5 @@ func init() {
 	for _, r := range []string{"POST /api/v1/titles/delete", "POST /api/v1/titles/relink/suggest", "POST /api/v1/titles/relink"} {
 		RoutePerms[r] = webserver.PermManageLibrary
 	}
+	RoutePerms["POST /api/v1/titles/keep"] = webserver.NeedUsers // as one title's Keep mark
 }

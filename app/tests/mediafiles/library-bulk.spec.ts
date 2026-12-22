@@ -163,6 +163,28 @@ test('Pick rules: two ticked movies move to the chosen rules', async ({ page }) 
 	}
 });
 
+test('Clean-up: two ticked movies are kept from clean-up rules, then opened to them again', async ({ page }) => {
+	await signIn(page, owner());
+	const call = await api(page);
+	const titles = (await freshSet(call, false)).slice(0, 2);
+	const kept = async (id: number) => ((await (await call('GET', `/titles/${id}/keep`)).json()) as { keep: boolean }).keep;
+	for (const t of titles) expect(await kept(t.id), t.name).toBe(false);
+
+	const bar = await selectTitles(page, titles);
+	const pick = async (item: string) => {
+		await bar.getByRole('button', { name: 'Clean-up', exact: true }).click();
+		await page.getByRole('menu', { name: 'Clean-up for the selected titles' }).getByRole('menuitem', { name: item, exact: true }).click();
+	};
+	await pick('Never clean up');
+	await expect(page.getByRole('status').filter({ hasText: '2 titles kept from clean-up rules' })).toBeVisible();
+	for (const t of titles) expect(await kept(t.id), t.name).toBe(true);
+
+	await expect(bar).toContainText('2 selected');
+	await pick('Allow clean-up');
+	await expect(page.getByRole('status').filter({ hasText: 'Clean-up rules may pick 2 titles' })).toBeVisible();
+	for (const t of titles) expect(await kept(t.id), t.name).toBe(false);
+});
+
 test('Tags: two ticked movies get tags added and taken off, keeping their other tags', async ({ page }) => {
 	await signIn(page, owner());
 	const call = await api(page);

@@ -287,7 +287,7 @@ export type { ReleaseCheck } from './releases.ts';
 export { chosenToast } from './chosen-toast.ts';
 export { daysUntil, whyWords, type LeavingTitle } from './cleanup-rules.ts';
 export type { BulkRemove, RelinkCopy, RelinkResult } from './bulk.ts';
-export { eachTitle, bulkReport, refreshTitle, relinkReport } from './library-actions.ts';
+export { eachTitle, cleanupMenu, bulkReport, refreshTitle, relinkReport } from './library-actions.ts';
 export { default as LibraryCards } from './LibraryCards.svelte';
 export { removeCopy, stopItems } from './version-stop.ts';
 export { createLibraryMarks, rememberMine, remembersMine } from './my-stuff.svelte.ts';
