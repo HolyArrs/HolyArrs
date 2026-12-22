@@ -80,6 +80,11 @@
 		:global(.step.intro-step) .intro-feats { margin-top: 28px; }
 		:global(.step.intro-step) .title { font-size: clamp(32px, 3.6vh, 40px); }
 	}
+	/* Short desktop windows: the rows go two by two, so Welcome fits the card and nothing has to scroll. */
+	@media (min-width: 1100px) and (max-height: 890px) {
+		:global(.step.intro-step) .intro-feats { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 1fr; width: min(100%, 760px); margin-top: 16px; }
+		.lead.intro-by { margin-top: 12px; }
+	}
 	@media (max-width: 600px) {
 		.title { font-size: 20px; line-height: 1.15; }
 		.lead { margin: var(--s-1) 0 var(--gap); }

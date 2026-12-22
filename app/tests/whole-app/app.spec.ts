@@ -87,11 +87,19 @@ test('first run makes the owner, adds the key and folder, then returns Home', as
 	await expect(page.getByRole('heading', { name: 'Pick your languages' })).toBeVisible();
 	await page.getByTestId('setup-lang-go').click();
 	await expect(page.getByTestId('setup-bar')).toHaveAttribute('data-phase', 'welcome');
-	// At 720 px tall Welcome's text runs past the setup card: the text scrolls and Get started stays in view at the foot.
+	// Get started stays in view on a short window.
 	const start = page.getByTestId('setup-start');
 	await expect(start).toBeInViewport({ ratio: 0.9 });
 	await start.click();
 	await expect(page.getByRole('heading', { name: 'Your HolyArrs account' })).toBeVisible();
+
+	// A laptop window (1080p at 150% leaves about 600 px): every field and the button are in view with nothing to scroll.
+	for (const height of [720, 600]) {
+		await page.setViewportSize({ width: 1280, height });
+		for (const id of ['#name', '#display', '#password', '#pwAgain']) await expect(page.locator(id)).toBeInViewport({ ratio: 1 });
+		await expect(page.getByRole('button', { name: 'Create account and continue' })).toBeInViewport({ ratio: 0.9 });
+	}
+	await page.setViewportSize({ width: 1280, height: 720 });
 
 	// No setup code: whoever opens a fresh HolyArrs first makes the owner.
 	const o = newOwner();
@@ -102,8 +110,14 @@ test('first run makes the owner, adds the key and folder, then returns Home', as
 	await expect(page.getByTestId('setup-bar').getByRole('link')).toHaveCount(0);
 	await page.getByLabel('Username').fill(o.name);
 	await page.getByLabel('Password', { exact: true }).fill(o.password);
+	// A password typed wrong: the message shows and the button stays in view under it.
+	await page.getByLabel('Confirm password').fill(`${o.password}x`);
+	const create = page.getByRole('button', { name: 'Create account and continue' });
+	await create.click();
+	await expect(page.getByRole('alert')).toBeInViewport({ ratio: 1 });
+	await expect(create).toBeInViewport({ ratio: 0.9 });
 	await page.getByLabel('Confirm password').fill(o.password);
-	await page.getByRole('button', { name: 'Create account and continue' }).click();
+	await create.click();
 
 	// The wizard opens at Media server (optional), then Parts with the two ways in (import or start fresh).
 	await expect(page).toHaveURL(/\/welcome\?first=1&step=server$/);

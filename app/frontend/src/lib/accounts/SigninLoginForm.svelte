@@ -47,8 +47,8 @@
 	let picError = $state('');
 	// The picked file while the crop shows.
 	let cropping = $state<File | null>(null);
-	// The circle's size, the same while cropping (180 px on the desktop card, 150 px otherwise).
-	const picSize = typeof matchMedia === 'function' && matchMedia('(min-width: 1100px)').matches ? 164 : 150;
+	// The crop circle's size: the avatar's own (164 px on the desktop card, 150 px otherwise), or 120 px on a short desktop window, where the 84 px avatar is too small to crop in. Read when the crop opens.
+	const picSize = () => (!matchMedia('(min-width: 1100px)').matches ? 150 : matchMedia('(max-height: 890px)').matches ? 120 : 164);
 	const initials = $derived(
 		(display.trim() || name.trim())
 			.split(/\s+/)
@@ -108,9 +108,9 @@
 	{#if mode === 'setup'}
 		<div class="acct-grid">
 			<div class="pic">
-				<!-- A picked photo is cropped right here: the circle shows it, the controls take the hint's fixed space, so nothing else moves. -->
+				<!-- A picked photo is cropped right here: the circle shows it, the controls take the hint's fixed space, so nothing else moves (on a short desktop window the crop is a little taller). -->
 				{#if cropping}
-					<AvatarCrop file={cropping} size={picSize} oncancel={() => { cropping = null; refocus(); }} onfail={() => { cropping = null; picError = t('welcome.account.picType'); refocus(); }} ondone={cropped} />
+					<AvatarCrop file={cropping} size={picSize()} oncancel={() => { cropping = null; refocus(); }} onfail={() => { cropping = null; picError = t('welcome.account.picType'); refocus(); }} ondone={cropped} />
 				{:else}
 					<button bind:this={avatarBtn} type="button" class="avatar" aria-label={t('welcome.account.picture')} onclick={() => picker?.click()} data-testid="setup-avatar">
 						{#if preview}<img src={preview} alt="" />{:else}<span class="pic-empty">{#if initials}<span class="pic-ini" aria-hidden="true">{initials}</span>{:else}<Icon name="user" size={40} />{/if}</span>{/if}<span class="pic-hover" aria-hidden="true"><Icon name="image" size={28} /></span>
@@ -219,16 +219,19 @@
 		.acct .submit { margin-top: 36px; margin-inline-start: 240px; }
 			/* The error lines up with the fields and the button, not the whole card. */
 		.acct .form-error { width: min(100%, 900px); margin-inline: auto; box-sizing: border-box; }
-		/* On a short window the picture and fields scroll, so the button stays at the card's foot; 6 px of room keeps their focus rings whole. Below 80 px the whole step scrolls instead. The doubled class outranks the login page's rule that sizes the grid. */
-		:global(.panel.setup) .acct.acct .acct-grid { flex: 0 1 auto; min-height: 80px; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 6px; padding: 6px; margin: -6px max(-6px, (100% - 912px) / 2); width: min(calc(100% + 12px), 912px); }
-		/* When the whole step scrolls, its scroll range and Tab both leave room under the button for its ring and shadow. */
-		:global(.panel.setup) .acct .submit { padding-bottom: 18px; margin-bottom: -18px; }
-		:global(.panel.setup) .acct .submit :global(.ui-btn) { scroll-margin-block: 6px 18px; }
 		/* Setup's sign-in: the account step's field size and spacing. */
 		.acct-in .fields { gap: 36px 24px; }
 		.acct-in.acct-in .fields :global(.input) { height: 56px; min-height: 56px; font-size: 17px; }
 			.acct-in .submit { margin-top: 36px; }
 		}
+	/* Short desktop windows (the full-size step with an error showing needs 890 px): a smaller picture and closer rows, so nothing has to scroll. */
+	@media (min-width: 1100px) and (max-height: 890px) {
+		.acct .avatar { width: 84px; height: 84px; font-size: 28px; }
+		.acct .pic { padding-top: 0; }
+		.acct .fields { gap: 12px 24px; }
+		.acct.acct.acct .fields :global(.input.input) { height: 44px; min-height: 44px; }
+		.acct .form-error { margin-block: 8px 0; }
+	}
 	@media (max-width: 600px) {
 		.acct-grid { grid-template-columns: 1fr; gap: var(--gap-field, 16px); }
 		.acct-in .fields { grid-template-columns: 1fr; }
