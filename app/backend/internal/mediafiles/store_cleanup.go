@@ -168,15 +168,23 @@ func TitleKeep(ctx context.Context, db database.Querier, id int64) (bool, error)
 
 // SetTitleKeep sets or clears the Keep mark of a movie or show.
 func SetTitleKeep(ctx context.Context, tx *sql.Tx, id int64, keep bool, by database.Actor) error {
-	res, err := tx.ExecContext(ctx, "UPDATE titles SET keep = ?, updated_at = ?, updated_by = ? WHERE id = ? AND kind IN ('movie', 'show') AND state != 'removed'",
-		keep, database.FormatTime(time.Now().UTC()), actorJSON(by), id)
-	if err != nil {
-		return err
-	}
-	if n, _ := res.RowsAffected(); n == 0 {
+	n, err := SetTitlesKeep(ctx, tx, []int64{id}, keep, by)
+	if err == nil && n == 0 {
 		return ErrNoTitle
 	}
-	return nil
+	return err
+}
+
+// SetTitlesKeep sets or clears the Keep mark of several movies and shows and
+// says how many of them are in the Library.
+func SetTitlesKeep(ctx context.Context, tx *sql.Tx, ids []int64, keep bool, by database.Actor) (int64, error) {
+	res, err := tx.ExecContext(ctx, `UPDATE titles SET keep = ?, updated_at = ?, updated_by = ?
+		WHERE id IN (SELECT value FROM json_each(?)) AND kind IN ('movie', 'show') AND state != 'removed'`,
+		keep, database.FormatTime(time.Now().UTC()), actorJSON(by), idsJSON(ids))
+	if err != nil {
+		return 0, err
+	}
+	return res.RowsAffected()
 }
 
 // TitleBriefs is the kind, name, year and rating of each title asked for

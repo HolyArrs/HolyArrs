@@ -28,6 +28,8 @@
 		/** Shows: Follow the naming setting / On / Off for their season folders. */
 		folderItems?: MenuItem[];
 		tagsItems: MenuItem[];
+		/** Movies and shows, for who may change it: Never clean up / Allow clean-up. */
+		cleanupItems?: MenuItem[];
 		pickAll: () => void;
 		setKeep: (ids: number[], keep: boolean) => void;
 		searchTitles: (ids: number[]) => void;
@@ -38,7 +40,7 @@
 		askDelete: (ids: number[]) => void;
 		stopSelecting: () => void;
 	};
-	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], folderItems = [], tagsItems, pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
+	let { selecting, phone, kind, busy, pickedCount, pickedIds, shownCount, allPicked, copyPicksCount, phoneActs, moveItems, rulesItems, musicItems = [], folderItems = [], tagsItems, cleanupItems = [], pickAll, setKeep, searchTitles, laterIds = [], downloadNow, reviewCopies, renameTitles, relinkTitles, relinkOn = true, askDelete, stopSelecting }: Props = $props();
 	// Phones: the actions open as a bottom sheet with full-size rows, not a dropdown over the list and the tab bar.
 	let sheetOpen = $state(false);
 	type Act = Extract<MenuItem, { label: string; kind?: 'item' }>;
@@ -77,6 +79,7 @@
 			{#if kind === 'show' && folderItems.length}<span class="bar-menu" title={t('shows.page.seasonFolders')} data-testid="select-season-folders"><Menu label={t('shows.page.seasonFolders')} variant="button" items={folderItems} width={260} placement="above" portal>{#snippet trigger()}<Icon name="folder" size={16} /><span>{t('shows.page.seasonFolders')}</span>{/snippet}</Menu></span>{/if}
 			{#if rulesItems.length}<Menu label={t('mediafiles.select.qualityLabel')} variant="button" text={t('mediafiles.select.quality')} icon="star" items={rulesItems} width={220} placement="above" portal />{/if}
 			<Menu label={t('mediafiles.select.tags')} variant="button" text={t('mediafiles.select.tags')} icon="tag" items={tagsItems} width={200} placement="above" portal />
+			{#if cleanupItems.length}<span class="bar-menu" title={t('mediafiles.select.cleanup')} data-testid="select-cleanup"><Menu label={t('mediafiles.select.cleanupLabel')} variant="button" text={t('mediafiles.select.cleanup')} icon="shield" items={cleanupItems} width={240} placement="above" portal /></span>{/if}
 			<Button size="md" icon="search" disabled={busy || !pickedCount} onclick={() => searchTitles(pickedIds)}>{t('mediafiles.select.searchNow')}</Button>
 			<Button size="md" icon="pencil" disabled={busy || !pickedCount} onclick={() => renameTitles(pickedIds)} data-testid="select-rename">{t('library.rename.title')}</Button>
 			{#if relinkOn}<Button size="md" icon="folder" disabled={busy || !pickedCount} onclick={() => relinkTitles(pickedIds)} data-testid="select-relink">{t('mediafiles.bulk.relink')}</Button>{/if}

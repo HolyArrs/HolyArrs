@@ -28,6 +28,8 @@ New install: start with [Library folders](folders.md). The shared-folder layout 
 
 Movies loads more titles as you scroll. Search, sorting, filter counts and **Select all** cover every matching movie you can see, including movies further down the list.
 
+To keep many titles out of [clean-up rules](folders.md#add-a-folder), choose **Select**, tick the titles or use **Select all**, then pick **Clean-up > Never clean up**. They also leave **Leaving soon** at once. **Allow clean-up** lets rules pick them again. Only the owner and admins see these. For one title, use **Never clean up this title** in its menu.
+
 ## Opening a title
 
 A movie or TV show opened from the Library starts on its **Library** tab, at the management controls. Opened from any other page (Explore, New & Popular, Search, Calendar and the rest), it starts on **Overview**.

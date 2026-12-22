@@ -38907,6 +38907,58 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/keep": {
+      "post": {
+        "description": "{\"ids\": [...], \"keep\": true} keeps every clean-up rule away from the titles and takes them off Leaving soon; false lets rules pick them again. Up to 1000 movies and shows, all in one go. Needs the owner or an admin.",
+        "operationId": "keepTitles",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "ids": {
+                    "description": "Title ids.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
+                  "keep": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "ids",
+                  "keep"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The new keep value, and applied: how many of the titles are in the Library."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body, no keep, no ids, or more than the limit."
+          }
+        },
+        "summary": "Set the Keep mark of several titles",
+        "x-holyarrs-part": "media",
+        "x-holyarrs-permission": "users",
+        "x-holyarrs-scope": "admin"
+      }
+    },
     "/api/v1/titles/lookup": {
       "get": {
         "description": "Finds movies by name, tmdb:<id> or imdb:<tt id>, and says whether each is in the Library or on the Never-add list. For a Kid (a member with an age-rating limit), only movies their limit allows are listed.",

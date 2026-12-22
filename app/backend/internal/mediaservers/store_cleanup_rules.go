@@ -167,6 +167,20 @@ func dropCleanupMark(tx *sql.Tx, titleID int64) error {
 	return err
 }
 
+// dropKeptMarks takes several kept titles, and the episodes of kept shows, off
+// the Leaving soon list.
+func dropKeptMarks(ctx context.Context, tx *sql.Tx, titleIDs []int64) error {
+	ids, err := json.Marshal(titleIDs)
+	if err != nil {
+		return err
+	}
+	if _, err := tx.ExecContext(ctx, "DELETE FROM cleanup_marks WHERE title_id IN (SELECT value FROM json_each(?))", string(ids)); err != nil {
+		return err
+	}
+	_, err = tx.ExecContext(ctx, "DELETE FROM cleanup_episode_marks WHERE title_id IN (SELECT value FROM json_each(?))", string(ids))
+	return err
+}
+
 // episodeMark is one episode on the Leaving soon list.
 type episodeMark struct {
 	ItemID   int64
