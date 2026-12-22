@@ -219,6 +219,11 @@
 		.acct .submit { margin-top: 36px; margin-inline-start: 240px; }
 			/* The error lines up with the fields and the button, not the whole card. */
 		.acct .form-error { width: min(100%, 900px); margin-inline: auto; box-sizing: border-box; }
+		/* On a short window the picture and fields scroll, so the button stays at the card's foot; 6 px of room keeps their focus rings whole. Below 80 px the whole step scrolls instead. The doubled class outranks the login page's rule that sizes the grid. */
+		:global(.panel.setup) .acct.acct .acct-grid { flex: 0 1 auto; min-height: 80px; overflow-y: auto; overscroll-behavior: contain; scroll-padding-block: 6px; padding: 6px; margin: -6px max(-6px, (100% - 912px) / 2); width: min(calc(100% + 12px), 912px); }
+		/* When the whole step scrolls, its scroll range and Tab both leave room under the button for its ring and shadow. */
+		:global(.panel.setup) .acct .submit { padding-bottom: 18px; margin-bottom: -18px; }
+		:global(.panel.setup) .acct .submit :global(.ui-btn) { scroll-margin-block: 6px 18px; }
 		/* Setup's sign-in: the account step's field size and spacing. */
 		.acct-in .fields { gap: 36px 24px; }
 		.acct-in.acct-in .fields :global(.input) { height: 56px; min-height: 56px; font-size: 17px; }

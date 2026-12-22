@@ -751,10 +751,10 @@
 		.panel.setup :global(.field label) { font-size: 15px; }
 		.panel.setup :global(.input) { min-height: 52px; height: 52px; font-size: 17px; }
 		.panel.setup :global(.submit .ui-btn) { min-height: 48px; height: 48px; font-size: 17px; } .panel.setup :global(.submit .ui-btn.primary) { border-radius: var(--r-card); }
-		/* Same frame as the wizard steps: the logo and step bar at one spot, the title at one spot, and the main button on the card's foot at the card's full width, so nothing moves between steps. */
+		/* Same frame as the wizard steps: the logo and step bar at one spot, the title at one spot, and the main button on the card's foot at the card's full width, so nothing moves between steps. The card's height is fixed: on Welcome and the account step their own list scrolls so the button stays at the foot, and the step scrolls as a last resort, with room so focus rings and the button's shadow are not cut. */
 		.panel.setup.welcome-intro :global(.brand) { font-size: inherit; gap: 10px; margin-bottom: 0; }
 		.panel.setup.welcome-intro :global(.brand img) { width: 28px; height: 28px; }
-		.panel.setup > .step, .panel.setup > .step.intro-step, .panel.setup > .step:not(.intro-step) { flex: 1 1 auto; min-height: 0; width: 100%; margin: clamp(24px, 4vh, 56px) 0 0; display: flex; flex-direction: column; justify-content: flex-start; }
+		.panel.setup > .step, .panel.setup > .step.intro-step, .panel.setup > .step:not(.intro-step) { flex: 1 1 auto; min-height: 0; width: 100%; margin: clamp(24px, 4vh, 56px) 0 0; display: flex; flex-direction: column; justify-content: flex-start; } .panel.setup > .step.intro-step, .panel.setup > .step:has(:global(.acct)) { margin: calc(clamp(24px, 4vh, 56px) - 6px) -6px -18px; padding: 6px 6px 18px; scroll-padding-block: 6px; width: calc(100% + 12px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; }
 		.panel.setup > .step > :global(form) { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
 		.panel.setup > .step :global(.acct-grid), .panel.setup > .step :global(.tiles), .panel.setup > .step :global(.provs), .panel.setup > .step > :global(.form-error) { width: min(100%, 900px); margin-inline: auto; box-sizing: border-box; }
 		.panel.setup { padding-bottom: 34px; }

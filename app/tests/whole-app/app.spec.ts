@@ -87,7 +87,10 @@ test('first run makes the owner, adds the key and folder, then returns Home', as
 	await expect(page.getByRole('heading', { name: 'Pick your languages' })).toBeVisible();
 	await page.getByTestId('setup-lang-go').click();
 	await expect(page.getByTestId('setup-bar')).toHaveAttribute('data-phase', 'welcome');
-	await page.getByTestId('setup-start').click();
+	// At 720 px tall Welcome's text runs past the setup card: the text scrolls and Get started stays in view at the foot.
+	const start = page.getByTestId('setup-start');
+	await expect(start).toBeInViewport({ ratio: 0.9 });
+	await start.click();
 	await expect(page.getByRole('heading', { name: 'Your HolyArrs account' })).toBeVisible();
 
 	// No setup code: whoever opens a fresh HolyArrs first makes the owner.
