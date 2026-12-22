@@ -44,11 +44,18 @@ type Installer struct {
 	Keys []PublicKey
 	// Client downloads (tests); nil uses a client limited to allowed hosts.
 	Client *http.Client
-	// Check replaces the dry run (tests).
-	Check func(ctx context.Context, bin string) error
+	// Check replaces the dry run of bin on the data in dir (tests).
+	Check func(ctx context.Context, bin, dir string) error
 	// Snapshot copies the databases into dir before a release that
 	// changes them.
 	Snapshot func(dir string) error
+	// BackupFor finds the newest backup from before an update for a version
+	// that reads the main and events data only up to these (0: as they are);
+	// nil when none is kept.
+	BackupFor func(main, events int) (*Backup, error)
+	// PutBack checks a backup and puts it in place for the next start, once
+	// reads finds it readable in the folder it was unpacked in.
+	PutBack func(name string, reads func(dir string) error) error
 	// Busy says what still runs that an update must wait for ("" when idle).
 	Busy func() string
 	// Restart stops the app cleanly and starts the launcher again.
@@ -57,7 +64,8 @@ type Installer struct {
 	IdleWait time.Duration
 
 	mu         sync.Mutex
-	installing bool
+	installing bool // a switch to another version is under way
+	goingBack  bool // and it is one back
 	preparing  string
 	prog       Progress
 	staged     *Installed
@@ -66,10 +74,12 @@ type Installer struct {
 
 // Progress is the install's current step.
 type Progress struct {
-	Phase   string    `json:"phase"`
-	Version string    `json:"version,omitempty"`
-	Message string    `json:"message,omitempty"`
-	At      time.Time `json:"at"`
+	Phase   string `json:"phase"`
+	Version string `json:"version,omitempty"`
+	Message string `json:"message,omitempty"`
+	// Back says this is about going back, not about an update.
+	Back bool      `json:"back,omitempty"`
+	At   time.Time `json:"at"`
 }
 
 // ErrNotReady says there is no checked download to install.
@@ -185,26 +195,6 @@ func (in *Installer) Install(ctx context.Context) (err error) {
 	return nil
 }
 
-// GoBack leaves the running downloaded version: it goes on the skip list
-// and the launcher returns to the previous version (or the image's),
-// putting the database copy back when one was made.
-func (in *Installer) GoBack() error {
-	if os.Getenv(envFromVolume) != "1" {
-		return errors.New("this is the image's own version; there is nothing to go back to")
-	}
-	if !in.canGoBack() {
-		return errNoCopy
-	}
-	f := in.folder()
-	f.addSkip(in.Version)
-	_ = f.write(goBackFile, Installed{Version: in.Version})
-	in.progress(PhaseRestarting, in.Version, "")
-	if in.Restart != nil {
-		in.Restart()
-	}
-	return nil
-}
-
 // Previous is the version "Go back" returns to: a downloaded one, or the
 // image's when none is kept ("" when the image itself runs).
 func (in *Installer) Previous(imageVersion string) string {
@@ -291,25 +281,12 @@ func (in *Installer) copyDB(f folder, version string) error {
 	return nil
 }
 
-var errNoCopy = errors.New("this version changed the database and no copy from before it is kept, so going back is not safe")
-
-// canGoBack is false when going back would reach the image's version on a
-// database the running version changed, with no copy to put back.
-func (in *Installer) canGoBack() bool {
-	f := in.folder()
-	var p, cur Installed
-	if f.read(previousFile, &p) && p.Version != "" {
-		return true
-	}
-	if !f.read(currentFile, &cur) || cur.Version != in.Version || !cur.Migrates {
-		return true
-	}
-	return copyFor(f) == in.Version
-}
-
 func (in *Installer) progress(phase, version, msg string) {
 	in.mu.Lock()
 	defer in.mu.Unlock()
+	if in.goingBack {
+		return // a download that still runs has no say any more
+	}
 	in.prog = Progress{Phase: phase, Version: version, Message: msg, At: time.Now().UTC()}
 }
 

@@ -48,6 +48,9 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	'send {"allow": true} or {"allow": false}',
 	// plugins/page_access.go: a guard for a bad body, Settings only sends the places it offers.
 	'send {"pinned": true, "place": {"section": "activity", "after": "/downloads"}}',
+	// updates/install_routes.go: going back over the API; the page asks with its own words.
+	'send nothing, or {"data": true} to put back the data from before the update too',
+	'the update changed how the data is stored, so the data from before it has to go back too; send {"data": true} to agree',
 	// Audio tag names the importer reads from a file: names, never shown.
 	'ALBUM', 'ALBUMARTIST', 'ARTIST', 'DISCNUMBER', 'MUSICBRAINZ_TRACKID', 'TITLE', 'TRACKNUMBER', 'this AI action is not waiting any more; it was used, denied or timed out']);
 // Lines the scan cannot put together: a control's Event starts with the person's name (setup ControlEvent)
@@ -237,6 +240,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 		"this is the image's own version; there is nothing to go back to", 'still busy with {what}; try again when it finishes', '{n} imports',
 		'the database could not be copied, so nothing was changed: {err}',
 		'this version changed the database and no copy from before it is kept, so going back is not safe',
+		'the backup from before the update is not ready yet; try again in a few minutes, or see the log', 'an update is being installed; try again when it is done',
+		'the older version cannot read the data from before the update, so nothing was changed; see the log',
 		'switching versions in place only works on Linux', 'HOLYARRS_UPDATES sets the update mode, so it cannot be changed here',
 		'the update mode is off, ask or auto', 'no newer version', 'this version was withdrawn', 'you went back from this version, so it is skipped',
 		'this version needs a new image: pull it to update', 'update to {version} first (pull that image), then this one',

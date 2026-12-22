@@ -494,7 +494,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	he := &health.Engine{Store: s, Version: version, StartedAt: time.Now(), UnreadUserLists: func(ctx context.Context) map[string]string { return accounts.UnreadUserLists(ctx, s.Read()) }, ConfigUnmapped: unmapped, ConfigDir: c.ConfigDir, Publish: func(topic string, data any) { hub.Publish(topic, data) },
 		Backups: backupsHealth(bm), SourcesOn: sourcesOn, SavePath: c.SavePath}
 	uc := newUpdateChecker(s)
-	switching := wireInstaller(c, s, uc, stop)
+	switching := wireInstaller(c, s, uc, bm, stop)
 	WireUpdateChecks(he, uc)
 	he.Register(q)
 	// A Source or Downloader that answers again clears its Health row at once.

@@ -275,13 +275,8 @@ func (m *Manager) NewestPreUpdate() (Info, error) {
 
 // StageNamed checks a backup from the backups folder and stages it, like an
 // upload.
-func (m *Manager) StageNamed(ctx context.Context, name string) error {
-	f, err := m.Open(name)
-	if err != nil {
-		return err
-	}
-	defer f.Close()
-	return m.Stage(ctx, f)
+func (m *Manager) StageNamed(_ context.Context, name string) error {
+	return m.StageFor(name, nil)
 }
 
 func (m *Manager) path(name string) (string, error) {
@@ -335,7 +330,9 @@ var allowed = map[string]bool{MetaFile: true, database.MainFile: true, database.
 
 // Stage checks an uploaded backup and puts it in place for the next start.
 // Nothing is staged unless every check passes.
-func (m *Manager) Stage(_ context.Context, r io.Reader) (err error) {
+func (m *Manager) Stage(_ context.Context, r io.Reader) error { return m.stage(r, nil) }
+
+func (m *Manager) stage(r io.Reader, reads func(dir string) error) (err error) {
 	tmp, err := os.MkdirTemp(m.Dir, ".restore-")
 	if err != nil {
 		return err
@@ -460,7 +457,7 @@ func (m *Manager) Stage(_ context.Context, r io.Reader) (err error) {
 	if meta == nil || meta.App != "holyarrs" {
 		return errors.New("this is not a HolyArrs backup")
 	}
-	if !got[database.MainFile] {
+	if !got[database.MainFile] && (reads == nil || !got[database.EventsFile]) {
 		return errors.New("the backup holds no database")
 	}
 	sm, se := database.SchemaVersions()
@@ -475,7 +472,7 @@ func (m *Manager) Stage(_ context.Context, r io.Reader) (err error) {
 			return fmt.Errorf("%s in the backup is damaged: %w", name, err)
 		}
 	}
-	if m.CheckKey != nil {
+	if m.CheckKey != nil && got[database.MainFile] {
 		if err := m.CheckKey(filepath.Join(out, database.MainFile)); err != nil {
 			return fmt.Errorf("the backup's secrets cannot be read with this master key (moving to a new machine? see \"Move to a new machine\" in the HolyArrs docs, in docs/run/backups.md): %w", err)
 		}
@@ -485,6 +482,11 @@ func (m *Manager) Stage(_ context.Context, r io.Reader) (err error) {
 	// failure here never leaves neither.
 	if err := os.WriteFile(filepath.Join(out, readyFile), []byte(meta.CreatedAt.Format(time.RFC3339)+"\n"), 0o600); err != nil {
 		return err
+	}
+	if reads != nil {
+		if err := reads(out); err != nil {
+			return err
+		}
 	}
 	staged := filepath.Join(m.Dir, StagedDir)
 	prev := filepath.Join(tmp, "previous")

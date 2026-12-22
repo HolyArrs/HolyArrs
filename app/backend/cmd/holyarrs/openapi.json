@@ -8750,7 +8750,23 @@
     },
     "/api/v1/app/update/go-back": {
       "post": {
-        "description": "Puts back the version that ran before the last update.",
+        "description": "Puts back the version that ran before the last update and restarts. When that version cannot read the data because the update changed how it is stored, the answer is 409 with data_from: send data=true to put back the backup from before the update too. Changes made since then are left behind, in backups/before-restore-<time>. That part needs the owner and a password sign-in from the last few minutes, or an API key.",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "data": {
+                    "description": "Put back the data from before the update too, when the older version needs it.",
+                    "type": "boolean"
+                  }
+                },
+                "type": "object"
+              }
+            }
+          },
+          "required": false
+        },
         "responses": {
           "202": {
             "content": {
@@ -8761,6 +8777,46 @@
               }
             },
             "description": "The updater's state"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad input."
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The data from before the update has to go back too, and this is not the owner, or not a password sign-in from the last few minutes or an API key."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "data_from": {
+                      "description": "When the backup was made that has to go back too; send data=true to agree.",
+                      "format": "date-time",
+                      "type": "string"
+                    },
+                    "error": {
+                      "type": "string"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "Nothing changed: the data has to go back too (data_from), or there is nothing to go back to, with the reason."
           }
         },
         "summary": "Go back to the previous version",
