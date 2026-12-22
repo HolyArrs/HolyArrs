@@ -115,11 +115,11 @@ Nothing changed after adding a switch? Check the spelling (lowercase, underscore
 
 <details class="ha-more"><summary>What the check sends</summary>
 
-One request to `updates.holyarrs.com` for the signed list of releases (`v1/manifest.json` and its `.minisig`); when that list cannot be read, one request to `api.github.com` for the newest release instead. Each goes with only `User-Agent: HolyArrs/<version>`. No account, key or media list. With the check off, no request at all.
+One request to `updates.holyarrs.com` for the signed list of releases (`v1/manifest.json` and its `.minisig`); when that list cannot be read, one request to `api.github.com` for the newest release instead. With your own **Release feed** that address is asked instead, and the signed list only while **Install updates** is on **Ask me** or **Automatic**. Each goes with only `User-Agent: HolyArrs/<version>`. No account, key or media list. With the check off, no request at all.
 
 The last answer is saved, so a restart does not check before it is due. One check waits at most 15 s, reads at most 512 KB and follows at most 3 redirects, never switching between http and https. A release-notes link shows only when it points to the HolyArrs release pages on GitHub; otherwise the version shows as plain text.
 
-**Release feed** accepts a GitHub-style release answer, a list of releases, any JSON with `version`, or plain text holding the version. Cloud metadata addresses are always refused. A test version counts as older than the plain version.
+**Release feed** accepts a GitHub-style release answer, a list of releases, any JSON with `version`, or plain text holding the version. It decides which version you are told about, and a version installs from the app only when your feed and the signed list name the same one. Cloud metadata addresses are always refused. A test version counts as older than the plain version.
 
 </details>
 
