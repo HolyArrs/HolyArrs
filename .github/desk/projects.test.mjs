@@ -256,6 +256,22 @@ test('an issue in another repo takes its Status from its stage label, and a hand
   assert.deepEqual(where({ repo: MAIN }), ['New', 'New']);
 });
 
+test('a pull request in an add-on repo leaves New on any label, since those repos have no area labels', () => {
+  const where = (over = {}) => { const p = place(pr({ repo: 'HolyArrs/HolyArrs-Plugins', labels: ['👍 Confirmed'], ...over })); return [p.dashboard, p.roadmap]; };
+  const theirs = [{ author: 'someone', isBot: false, createdAt: at(1) }];
+  for (const l of ['👍 Confirmed', '🔧 Fixing', '⛔ Blocked', '🙋 Requests']) assert.deepEqual(where({ labels: [l] }), ['Planned', 'Planned']);
+  assert.deepEqual(where({ labels: ['❓ Needs info'] }), ['Waiting', 'Needs info']);
+  assert.deepEqual(where({ isDraft: true }), ['Waiting', 'Needs info']);
+  assert.deepEqual(where({ comments: theirs }), ['Reply', 'New']);
+  // Not sorted yet: no label, or nobody assigned.
+  assert.deepEqual(where({ labels: [] }), ['New', 'New']);
+  assert.deepEqual(where({ assignees: [], comments: theirs }), ['New', 'New']);
+  // The app repo still needs an area label.
+  assert.deepEqual(where({ repo: MAIN }), ['New', 'New']);
+  // An issue there with only a stage label shows Reply too.
+  assert.deepEqual(where({ isPR: false, comments: theirs }), ['Reply', 'New']);
+});
+
 test('test_closed_issue_in_reply_stays_on_dashboard_off_roadmap', () => {
   const closed = { id: 'C', label: 'HolyArrs#5', repo: MAIN, isPR: false, desk: 'Reply', closedReply: true };
   assert.deepEqual(place(closed), { dashboard: 'Reply', roadmap: null, fieldOnly: false });

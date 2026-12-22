@@ -38,8 +38,12 @@ export function prStatus(pr) {
 }
 
 // Also the Status of an issue in another repo, where the Desk bot sets no fields.
+// The other repos have no area labels, so there any label counts as sorted.
 function status(pr) {
-  if (!pr.assignees?.length || !(pr.labels ?? []).some((l) => !NOT_AREA.has(l))) return 'New';
+  const labels = pr.labels ?? [];
+  const addon = !!pr.repo && pr.repo !== MAIN_REPO;
+  const sorted = addon ? labels.length > 0 : labels.some((l) => !NOT_AREA.has(l));
+  if (!pr.assignees?.length || !sorted) return 'New';
   // Someone else spoke last (bot comments don't count either way).
   const talk = [...(pr.comments ?? []), ...(pr.reviews ?? []).filter((r) => r.body).map((r) => ({ author: r.author, createdAt: r.submittedAt }))]
     .filter((c) => !c.isBot && !isBotLogin(c.author)).sort((a, b) => (a.createdAt < b.createdAt ? -1 : 1));
@@ -48,7 +52,7 @@ function status(pr) {
   const ours = (pr.reviews ?? []).filter((r) => isUs(r) && ['APPROVED', 'CHANGES_REQUESTED'].includes(r.state))
     .sort((a, b) => (a.submittedAt < b.submittedAt ? -1 : 1)).at(-1);
   if (isRelease(pr.milestone)) return 'Scheduled';
-  if (pr.isDraft || ours?.state === 'CHANGES_REQUESTED') return 'Waiting';
+  if (pr.isDraft || ours?.state === 'CHANGES_REQUESTED' || (addon && labels.includes(NEEDS_INFO))) return 'Waiting';
   return 'Planned';
 }
 
