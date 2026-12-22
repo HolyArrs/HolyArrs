@@ -49,6 +49,8 @@
 	@media (hover: hover) { .tile:hover { border-color: var(--line-strong); } }
 	.tile:active { transform: scale(0.98); }
 	.tile.on { border-color: color-mix(in srgb, var(--text) 35%, transparent); background: color-mix(in srgb, var(--text) 10%, transparent); color: var(--text); }
+	/* The picked fill drops grey text under 4.5:1, so the description takes the tile's own colour, like the icon. */
+	.tile.on .tile-desc { color: inherit; }
 	.tile:has(input:focus-visible) { box-shadow: var(--focus-ring); }
 	.tick {
 		position: absolute;

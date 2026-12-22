@@ -1,5 +1,6 @@
 import { expect, test, type BrowserContext, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { axe } from '../helpers/axe.ts';
 import { finishFirstRun, moviesDir, newOwner, owner, plainForm, signIn, signOut, noSidewaysScroll, libraryStatus, libraryView, addFromSearch, reachSetupAccount } from '../helpers/helpers.ts';
 
 test.describe.configure({ mode: 'serial' });
@@ -154,6 +155,14 @@ test('first run makes the owner, adds the key and folder, then returns Home', as
 	await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 	await page.setViewportSize({ width: 1280, height: 720 });
 	// Back walks to Parts.
+	await page.getByRole('button', { name: 'Back' }).click();
+	// The light card is see-through, so axe can't judge its text over the pictures. Without them it lies on the near-black page, the hardest case for a picked tile's dark text.
+	await page.getByTestId('welcome-fresh').click();
+	await expect(page.locator('.welcome')).toHaveAttribute('data-theme', 'light');
+	await expect(page.locator('.tile.on .tile-desc').first()).toBeVisible();
+	await page.getByTestId('signin-art').evaluate((el) => (el.style.display = 'none'));
+	await axe(page, 'Parts tiles on the light setup card', { include: '.tiles', only: ['color-contrast'], strict: true });
+	await page.getByTestId('signin-art').evaluate((el) => (el.style.display = ''));
 	await page.getByRole('button', { name: 'Back' }).click();
 	// The browser tests use every part: Music here, Requests through Invite family.
 	await finishFirstRun(page, moviesDir, { tv: true, music: true, invite: true });
