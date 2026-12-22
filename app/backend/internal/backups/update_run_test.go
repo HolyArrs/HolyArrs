@@ -366,6 +366,44 @@ func TestRoomIsMeasuredWhereTheBackupGoes(t *testing.T) {
 	}
 }
 
+// The database is busy just when the update backup is done, so its note cannot
+// be taken away. The backup is there: that is no error, and it is not made
+// again on every turn.
+func TestABusyDatabaseDoesNotMakeTheUpdateBackupAgain(t *testing.T) {
+	m, _, _, dir := setup(t)
+	ctx := t.Context()
+	if err := m.AfterStart(ctx); err != nil {
+		t.Fatal(err)
+	}
+	m.Version = "1.2.4"
+	if err := m.Began(ctx); err != nil {
+		t.Fatal(err)
+	}
+	other, err := sql.Open("sqlite", "file:"+filepath.ToSlash(filepath.Join(dir, database.MainFile))+"?_txlock=immediate")
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer other.Close()
+	tx, err := other.Begin()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer tx.Rollback()
+	made := func() []string {
+		zips, _ := filepath.Glob(filepath.Join(m.backupDir(), "holyarrs-backup-update-*.zip"))
+		return zips
+	}
+	if err := m.Run(ctx); err != nil || len(made()) != 1 {
+		t.Fatalf("error %v, update backups %v", err, made())
+	}
+	first := made()[0]
+	_ = tx.Rollback()
+	m.Now = func() time.Time { return time.Date(2026, 10, 13, 3, 10, 0, 0, time.UTC) }
+	if err := m.Run(ctx); err != nil || len(made()) != 1 || made()[0] != first {
+		t.Fatalf("error %v, made again: %v, first %s", err, made(), first)
+	}
+}
+
 func unzipTo(t *testing.T, z, dir string) {
 	t.Helper()
 	r, err := zip.OpenReader(z)

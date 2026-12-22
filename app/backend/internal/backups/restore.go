@@ -234,7 +234,12 @@ func (m *Manager) AfterStart(ctx context.Context) error {
 			}
 		}
 	}
-	return m.setSetting(ctx, settingUpdateDue, "", domain.System)
+	// Nothing is left to do, so a busy database here is no failed backup: at
+	// worst the next start makes it again.
+	if err := m.setSetting(ctx, settingUpdateDue, "", domain.System); err != nil {
+		log.Printf("backup: could not note that the backup for %s is done: %v", m.Version, err)
+	}
+	return nil
 }
 
 // NewestPreUpdate returns the newest pre-update backup this build can
