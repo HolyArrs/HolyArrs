@@ -109,6 +109,7 @@
 	"library.missingSubs.both": "Movies and episodes",
 	"library.missingSubs.movieOrShow": "Movie or show",
 	"library.missingSubs.all": "All of them",
+	"library.missingSubs.typeMore": "Showing the first {n}. Type to find the rest.",
 	"library.missingSubs.searchAll": "Search all",
 	"library.missingSubs.done": "Subtitle searches done",
 	"library.missingSubs.searched": "Searched {done} of {total} files.",

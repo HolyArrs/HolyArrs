@@ -37855,7 +37855,7 @@
     },
     "/api/v1/subtitles/missing": {
       "get": {
-        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter). With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
+        "description": "Wished subtitles not there yet, by title then episode; language, kind (movie, episode) and title narrow it; limit and offset page it. titles lists every movie and show with missing subtitles (for a filter); titles=0 leaves it out and titles_only=1 answers only it. With ids_only=1 it answers only title_ids: the movies and shows the same filter matches, with no rows, count or names (cheap check for a page filter).",
         "operationId": "missingSubtitles",
         "parameters": [
           {
@@ -37908,6 +37908,28 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "description": "0 leaves titles out of the reply.",
+            "in": "query",
+            "name": "titles",
+            "schema": {
+              "enum": [
+                "0"
+              ],
+              "type": "string"
+            }
+          },
+          {
+            "description": "1 answers only titles (no rows or total); the other filters are still checked but not applied, and limit and offset are ignored. ids_only=1 takes priority over it.",
+            "in": "query",
+            "name": "titles_only",
+            "schema": {
+              "enum": [
+                "1"
+              ],
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -37939,6 +37961,9 @@
                               },
                               "name": {
                                 "type": "string"
+                              },
+                              "year": {
+                                "type": "integer"
                               }
                             },
                             "type": "object"
@@ -37951,8 +37976,7 @@
                       },
                       "required": [
                         "missing",
-                        "total",
-                        "titles"
+                        "total"
                       ],
                       "type": "object"
                     },
@@ -37970,12 +37994,45 @@
                         "title_ids"
                       ],
                       "type": "object"
+                    },
+                    {
+                      "additionalProperties": false,
+                      "properties": {
+                        "titles": {
+                          "items": {
+                            "properties": {
+                              "count": {
+                                "type": "integer"
+                              },
+                              "id": {
+                                "format": "int64",
+                                "type": "integer"
+                              },
+                              "kind": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "year": {
+                                "type": "integer"
+                              }
+                            },
+                            "type": "object"
+                          },
+                          "type": "array"
+                        }
+                      },
+                      "required": [
+                        "titles"
+                      ],
+                      "type": "object"
                     }
                   ]
                 }
               }
             },
-            "description": "The list and its total, or only title_ids with ids_only=1."
+            "description": "The list and its total, only title_ids with ids_only=1, or only titles with titles_only=1."
           },
           "400": {
             "content": {

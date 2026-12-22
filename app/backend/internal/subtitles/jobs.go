@@ -453,6 +453,8 @@ type MissingTitle struct {
 	Name  string `json:"name"`
 	Kind  string `json:"kind"`
 	Count int    `json:"count"`
+	// Year tells same-named titles apart in the filter; 0 when unknown.
+	Year int `json:"year,omitempty"`
 }
 
 // MissingTitles lists by name the movies and shows missing a wanted subtitle,
@@ -462,7 +464,7 @@ func MissingTitles(ctx context.Context, db database.Lister) ([]MissingTitle, err
 }
 
 func MissingTitlesFor(ctx context.Context, db database.Lister, selection mediafiles.TitleSelection) ([]MissingTitle, error) {
-	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*)"+missingTitlesFrom(selection)+" GROUP BY t.id ORDER BY t.sort_name, t.id", selection.Args()...)
+	rows, err := db.QueryContext(ctx, "SELECT t.id, t.name, t.kind, count(*), COALESCE(t.year, 0)"+missingTitlesFrom(selection)+" GROUP BY t.id ORDER BY t.sort_name, t.id", selection.Args()...)
 	if err != nil {
 		return nil, err
 	}
@@ -470,7 +472,7 @@ func MissingTitlesFor(ctx context.Context, db database.Lister, selection mediafi
 	out := []MissingTitle{}
 	for rows.Next() {
 		var m MissingTitle
-		if err := rows.Scan(&m.ID, &m.Name, &m.Kind, &m.Count); err != nil {
+		if err := rows.Scan(&m.ID, &m.Name, &m.Kind, &m.Count, &m.Year); err != nil {
 			return nil, err
 		}
 		out = append(out, m)
