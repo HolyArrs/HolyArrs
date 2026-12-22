@@ -233,6 +233,7 @@ func (s *Searcher) judgeAll(ctx context.Context, c slotCtx, all []found, out, ha
 		vs[i] = copyChoiceVerdict(c.ti, c.ver, c.copyEdition, rels[i], mediafiles.Judge(rels[i], set, body), checks.NameShowsAudio)
 	}
 	s.refuseOverLimits(ctx, rels, vs, time.Now())
+	s.refuseLive(ctx, all, vs)
 	s.holdStalled(ctx, rels, vs, hand, time.Now())
 	for i := range vs {
 		pv.finish(i, &vs[i])
@@ -585,11 +586,7 @@ func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 	return mediafiles.ClearSlotHeldTx(tx, slotID)
 }
 
-// restState returns the state a Slot goes back to when it stays unsettled.
-func restState(c slotCtx, from mediafiles.SlotState) mediafiles.SlotState {
-	return restSlotState(from, c.hasFile)
-}
-
+// restSlotState returns the state a Slot goes back to when it stays unsettled.
 func restSlotState(from mediafiles.SlotState, hasFile bool) mediafiles.SlotState {
 	switch {
 	case from == mediafiles.SlotNotOutYet:

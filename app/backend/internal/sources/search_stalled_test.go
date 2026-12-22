@@ -92,3 +92,25 @@ func TestHandleSearchSlot_SkipsStalledUnlessByHand(t *testing.T) {
 		t.Fatalf("manual search %s %+v, slot %s", j.State, j.Result, f.state(t, "S01E01"))
 	}
 }
+
+// An automatic album search leaves a stalled track alone; one started by hand
+// still includes it.
+func TestHandleAlbum_SkipsStalledUnlessByHand(t *testing.T) {
+	for _, hand := range []bool{false, true} {
+		ms := &musicServer{answer: func(url.Values) []string { return []string{flac} }}
+		f := seedArtist(t, ms.start(t))
+		markSlotStalled(t, f.s, f.slots["Low Tide Atlas 1-1"])
+		want := mediafiles.SlotStalled
+		params := map[string]any{}
+		if hand {
+			want, params = mediafiles.SlotChosen, map[string]any{"by_hand": true}
+		}
+		f.albumJob(t, &Searcher{Store: f.s}, lta, params)
+		if st := f.state(t, "Low Tide Atlas 1-1"); st != want {
+			t.Fatalf("by hand %v: stalled track is %s, want %s", hand, st, want)
+		}
+		if st := f.state(t, "Low Tide Atlas 1-2"); st != mediafiles.SlotChosen {
+			t.Fatalf("by hand %v: wanted track is %s", hand, st)
+		}
+	}
+}

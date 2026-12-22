@@ -265,7 +265,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 			if !set.target[e.sl.ID] {
 				continue
 			}
-			to := restSlotState(e.sl.State, e.hasFile)
+			to := s.restSlot(ctx, e.sl, e.sl.State, e.hasFile)
 			if st := s.slotState(ctx, e.sl.ID); st == mediafiles.SlotSearching {
 				_ = mediafiles.MoveSlot(ctx, s.Store, e.sl.ID, to, reason, by)
 				s.publish("slot", map[string]any{"id": e.sl.ID, "state": to, "reason": reason})
