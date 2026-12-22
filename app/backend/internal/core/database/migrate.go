@@ -250,8 +250,8 @@ func plan(w *writer, src fs.FS, label string) ([]migration, int, error) {
 }
 
 // migrate applies pending migrations in order. When the database already
-// held data it first takes one checked backup (pinned: the way back from
-// this update), after checking there is room for it and the update.
+// held data it first takes one backup (pinned: the way back from this
+// update), after checking there is room for it and the update.
 // Migrations run with synchronous=FULL and the result is checked.
 // onUpdating, when set, is called before existing data is updated.
 func migrate(w *writer, path string, ms []migration, cur int, backupDir, label string, onUpdating func()) (string, error) {
@@ -363,7 +363,7 @@ func migrate(w *writer, path string, ms []migration, cur int, backupDir, label s
 	// Only the tables and indexes these steps made or altered are checked, not
 	// rows a step rewrote in place. A check of the whole file reads every page
 	// in tree order, which takes most of an hour on a large library on a small
-	// machine, and a checked backup is there already. Foreign keys were
+	// machine, and the copy from before the update is there. Foreign keys were
 	// checked inside each step.
 	res, err := checkChanged(conn, before)
 	if err != nil || res != "ok" {
@@ -652,7 +652,7 @@ func checkCopy(p string) error {
 	defer cancel()
 	var res string
 	err = db.QueryRowContext(ctx, "PRAGMA quick_check").Scan(&res)
-	if ctx.Err() != nil {
+	if err != nil && ctx.Err() != nil {
 		log.Printf("store: the copy is large, so its check stopped after %s; going back to it would check all of it", copyCheckTime)
 		return nil
 	}
