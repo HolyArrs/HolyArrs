@@ -57,7 +57,7 @@ type playbackSource struct {
 // between them could let a snapshot from the old connection use the new generation.
 func playbackServers(ctx context.Context, q database.Lister) ([]playbackSource, error) {
 	return database.Select[playbackSource](ctx, q, `(SELECT media_servers.*, COALESCE(plex_playback_state.generation, 0) AS playback_generation
-		FROM media_servers LEFT JOIN plex_playback_state ON media_server_id = media_servers.id)`, "kind IN ('plex', 'jellyfin', 'emby') AND monitor_playback = 1")
+		FROM media_servers LEFT JOIN plex_playback_state ON media_server_id = media_servers.id)`, "kind IN ('plex', 'jellyfin', 'emby', 'silo') AND monitor_playback = 1")
 }
 
 func playbackStateFor(ctx context.Context, q database.Querier, id int64) (playbackState, error) {
@@ -87,7 +87,7 @@ func resetPlayback(ctx context.Context, tx *sql.Tx, id int64, clear bool) error 
 
 func currentPlayback(ctx context.Context, tx *sql.Tx, id, generation int64) (playbackState, bool, error) {
 	var enabled bool
-	err := tx.QueryRowContext(ctx, "SELECT kind IN ('plex', 'jellyfin', 'emby') AND monitor_playback = 1 FROM media_servers WHERE id = ?", id).Scan(&enabled)
+	err := tx.QueryRowContext(ctx, "SELECT kind IN ('plex', 'jellyfin', 'emby', 'silo') AND monitor_playback = 1 FROM media_servers WHERE id = ?", id).Scan(&enabled)
 	if errors.Is(err, sql.ErrNoRows) {
 		return playbackState{}, false, nil
 	}

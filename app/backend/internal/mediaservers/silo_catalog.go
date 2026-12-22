@@ -28,6 +28,14 @@ type siloCatalogItem struct {
 	TmdbID    string `json:"tmdb_id"`
 	TvdbID    string `json:"tvdb_id"`
 	SeriesID  string `json:"series_id"`
+	// Read only for what is playing.
+	LibraryIDs []string `json:"library_ids"`
+	Poster     string   `json:"poster_url"`
+	Versions   []struct {
+		FileID    string `json:"file_id"`
+		LibraryID string `json:"library_id"`
+		Path      string `json:"file_path"`
+	} `json:"versions"`
 }
 
 // ids are the item's ids as the servers name them (tvdb:1, tmdb:2, imdb:tt3).
@@ -280,24 +288,27 @@ func (l *Linker) siloWatchers(ctx context.Context, m domain.MediaServer, plays [
 		}
 		profiles[pl.UserID] = list
 	}
-	return func(pl siloPlay) (string, string) {
-		list := profiles[pl.UserID]
-		if pl.ProfileID == "" || list == nil {
-			return pl.UserID, pl.Username
-		}
-		pr, known := list[pl.ProfileID]
-		if known && pr.IsPrimary {
-			return pl.UserID, pl.Username
-		}
-		name := pl.ProfileName
-		if known && pr.Name != "" {
-			name = pr.Name // the name Silo shows now, not the one at the time of the play
-		}
-		if name == "" {
-			name = pl.ProfileID
-		}
-		return pl.UserID + ":" + pl.ProfileID, name
-	}, nil
+	return func(pl siloPlay) (string, string) { return siloWatcher(pl, profiles[pl.UserID]) }, nil
+}
+
+// siloWatcher is the key and name of the watch account a play counts for,
+// given its account's profiles (nil when Silo has no list of them).
+func siloWatcher(pl siloPlay, profiles map[string]siloProfile) (string, string) {
+	if pl.ProfileID == "" || profiles == nil {
+		return pl.UserID, pl.Username
+	}
+	pr, known := profiles[pl.ProfileID]
+	if known && pr.IsPrimary {
+		return pl.UserID, pl.Username
+	}
+	name := pl.ProfileName
+	if known && pr.Name != "" {
+		name = pr.Name // the name Silo shows now, not the one at the time of the play
+	}
+	if name == "" {
+		name = pl.ProfileID
+	}
+	return pl.UserID + ":" + pl.ProfileID, name
 }
 
 // siloProfiles reads one Silo account's profiles. Silo keeps only a few per

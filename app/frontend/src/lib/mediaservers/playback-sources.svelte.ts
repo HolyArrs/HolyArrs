@@ -11,7 +11,7 @@ export const playbackSources = $state<{ servers: Pick<MediaServerView, 'id' | 'n
 let request = 0;
 
 export function monitorsPlayback(kind: string): boolean {
-	return kind === 'plex' || kind === 'jellyfin' || kind === 'emby';
+	return kind === 'plex' || kind === 'jellyfin' || kind === 'emby' || kind === 'silo';
 }
 
 export function setPlaybackSources(servers: MediaServerView[]) {

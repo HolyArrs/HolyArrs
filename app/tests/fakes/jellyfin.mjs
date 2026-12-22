@@ -17,6 +17,8 @@ export function startJellyfinFake() {
 	/** @type {unknown[]} */
 	let sessions = [];
 	/** @type {unknown[]} */
+	let siloSessions = [];
+	/** @type {unknown[]} */
 	const updates = [];
 	const jelly = createServer(async (req, res) => {
 		// A single sign-on provider: discovery for the Settings Test button, and a
@@ -77,11 +79,19 @@ export function startJellyfinFake() {
 		if (req.url?.startsWith('/silo/')) {
 			const url = new URL(req.url, 'http://x');
 			const page = (/** @type {unknown[]} */ items) => ({ items, page: { has_more: false } });
+			// What is streaming on Silo, set by the playback spec.
+			if (req.method === 'PUT' && url.pathname === '/silo/lab/sessions') {
+				siloSessions = JSON.parse((await body(req)) || '[]');
+				return send(res, 204, '');
+			}
 			if (req.method === 'GET' && url.pathname === '/silo/api/v2/system/info') return send(res, 200, { server_version: '0.9.0', api_major: 2 });
 			if (req.headers.authorization !== `Bearer ${jellyKey}`) return send(res, 401, '');
 			if (req.method === 'GET' && url.pathname === '/silo/api/v2/scan/capabilities') return send(res, 200, { state: 'available' });
 			if (req.method === 'GET' && url.pathname === '/silo/api/v2/libraries') return send(res, 200, { items: [] });
 			if (req.method === 'GET' && url.pathname === '/silo/api/v2/admin/users') return send(res, 200, page([{ id: 'si-1', username: 'Mum', enabled: true }]));
+			if (req.method === 'GET' && url.pathname === '/silo/api/v2/admin/sessions') return send(res, 200, page(siloSessions));
+			if (req.method === 'GET' && url.pathname === '/silo/api/v2/admin/users/si-1/profiles')
+				return send(res, 200, page([{ id: 'p-1', name: 'Mum', is_primary: true }, { id: 'p-2', name: 'Demo Viewer', is_primary: false }]));
 			if (req.method === 'GET' && url.pathname === '/silo/api/v2/admin/playback-history') return send(res, 200, page([]));
 			if (req.method === 'GET' && url.pathname === '/silo/api/v2/admin/catalog/items')
 				return send(res, 200, page(url.searchParams.get('type') === 'movie' ? [{ content_id: 'movie-tmdb-900415', type: 'movie', tmdb_id: '900415', imdb_id: 'tt9004150' }] : []));
