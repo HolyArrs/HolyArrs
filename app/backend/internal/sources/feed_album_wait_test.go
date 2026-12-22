@@ -165,6 +165,26 @@ func TestAlbumWait_OverDuringAFeedCheck(t *testing.T) {
 	}
 }
 
+// A person turns the discography down while a feed check is between two albums.
+// It stays turned down, so no later search takes it again.
+func TestAlbumWait_TurnedDownDuringAFeedCheck(t *testing.T) {
+	var feed []string
+	f, sr := waitingDiscography(t, &feed)
+	id := relByName(t, f.fixture, discogName).ID
+	t.Cleanup(func() { beforeSettle = nil })
+	beforeSettle = func(int64) {
+		beforeSettle = nil
+		if err := sr.TurnDown(t.Context(), id, "", domain.System); err != nil {
+			t.Error(err)
+		}
+	}
+	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
+	f.wantTracks(t, "after the feed check", append(hsTracks[:2:2], ltaTracks...), mediafiles.SlotWanted)
+	if st := relByName(t, f.fixture, discogName).State; st != "turned_down" {
+		t.Errorf("the discography is %s, want turned down", st)
+	}
+}
+
 // A release that several albums take is one download. It is asked for once, when
 // every album has it: one chosen after the send started may not get into it.
 // A download fills one copy, so another copy waiting on it is left out.

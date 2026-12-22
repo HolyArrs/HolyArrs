@@ -1,7 +1,6 @@
 package sources
 
 import (
-	"cmp"
 	"context"
 	"database/sql"
 	"errors"
@@ -655,24 +654,22 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 		groups[k] = append(groups[k], c)
 	}
 	rules := s.musicRules(ctx)
-	// A Release several albums take is one download. Each Version asks for it
-	// once, after every album is settled: one chosen after the send can miss it.
-	type send struct{ rel, ver, slot int64 }
-	var sends []send
+	// What this check chose. A Release several albums take is one download, so
+	// each Version asks for it once, after every album is settled: one chosen
+	// after the send can miss it.
+	type choice struct{ rel, ver, slot int64 }
+	var chose []choice
+	took := func(relID, verID int64) bool {
+		return slices.ContainsFunc(chose, func(x choice) bool { return x.rel == relID && x.ver == verID })
+	}
 	defer func() {
-		for _, x := range sends {
-			s.OnChosen(context.WithoutCancel(ctx), x.slot, x.rel)
+		for _, x := range chose {
+			if s.OnChosen != nil {
+				s.OnChosen(context.WithoutCancel(ctx), x.slot, x.rel)
+			}
 		}
 	}()
-	// One Version after another, with what it waits on read before its first
-	// album is settled: a discography chosen for one album is no longer held,
-	// and the next one may wait on it too.
-	slices.SortStableFunc(order, func(a, b key) int { return cmp.Compare(a.ver, b.ver) })
-	var waiting map[int64]found
-	for i, k := range order {
-		if i == 0 || k.ver != order[i-1].ver {
-			waiting = s.waitingOn(ctx, cs, k.ver)
-		}
+	for _, k := range order {
 		group := groups[k]
 		var part mediafiles.Part
 		if err := mediafiles.LoadPart(ctx, s.Store.Read(), k.part, &part); err != nil {
@@ -701,7 +698,8 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 				for _, f := range cands {
 					dup = dup || f.relID == *c.sl.HeldReleaseID
 				}
-				if f, ok := waiting[*c.sl.HeldReleaseID]; ok && !dup && c.from.takes(f.src.Tags, c.pr.Body.Tags) {
+				// One just chosen for another album is no longer held, and this one may wait on it too.
+				if f, ok := s.storedFound(ctx, *c.sl.HeldReleaseID, took(*c.sl.HeldReleaseID, k.ver)); ok && !dup && c.from.takes(f.src.Tags, c.pr.Body.Tags) {
 					cands = append(cands, f)
 				}
 			}
@@ -749,8 +747,8 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 			beforeSettle(first)
 		}
 		later := func(_ context.Context, slotID, relID int64) {
-			if s.OnChosen != nil && !slices.ContainsFunc(sends, func(x send) bool { return x.rel == relID && x.ver == k.ver }) {
-				sends = append(sends, send{relID, k.ver, slotID})
+			if !took(relID, k.ver) {
+				chose = append(chose, choice{relID, k.ver, slotID})
 			}
 		}
 		c1, h1, _, _ := s.settlePicks(ctx, by, jobID, set.ti.ID, set.labels(), cands, vs, ids, keep, "Feed check", group[0].note, later)

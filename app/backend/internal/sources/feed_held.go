@@ -44,20 +44,6 @@ func unholdJudgedTx(tx *sql.Tx, releaseID, slotID int64, reason string, by domai
 	return unholdTx(tx, releaseID, reason, by, with...)
 }
 
-// waitingOn loads the Releases that the Version's Slots in cs wait on.
-func (s *Searcher) waitingOn(ctx context.Context, cs []slotCtx, versionID int64) map[int64]found {
-	out := map[int64]found{}
-	for _, c := range cs {
-		if c.ver.ID != versionID || c.sl.State != mediafiles.SlotHeld || c.sl.HeldReleaseID == nil {
-			continue
-		}
-		if f, ok := s.storedFound(ctx, *c.sl.HeldReleaseID); ok {
-			out[*c.sl.HeldReleaseID] = f
-		}
-	}
-	return out
-}
-
 // grabHeld chooses the Held Releases whose wait is over and returns how many Slots were settled.
 func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, now time.Time) (int, error) {
 	if err := s.freeStallHeld(ctx, by, now); err != nil {
