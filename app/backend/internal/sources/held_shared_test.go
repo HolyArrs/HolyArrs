@@ -10,8 +10,8 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
-// One release can be waited on by several albums, episodes or copies. When one
-// of them takes a better release, the others keep their wait and get it.
+// One release can be waited on by several albums or copies, each judged alone.
+// When one of them takes a better release, the others keep their wait and get it.
 
 func TestSharedWait_OneAlbumTakesABetterRelease(t *testing.T) {
 	for name, tc := range map[string]struct {
@@ -64,11 +64,12 @@ func TestSharedWait_PassedOverOnceNobodyWaits(t *testing.T) {
 	}
 }
 
-// A person picks another release for one episode of a waiting pack.
-func TestSharedWait_OneEpisodePickedByHand(t *testing.T) {
+// A season pack is judged for its episodes together, and by default every one of
+// them must gain. When a person picks another release for one, it is let go.
+func TestSharedWait_SeasonPackLetGoWithOneEpisode(t *testing.T) {
 	var feed string
 	f, sr := heldPackShow(t, &feed)
-	pack := relByName(t, f.fixture, heldPack).ID
+	setSetting(t, f.fixture, SettingPackUpgrade, "all")
 	const single = "Copper.Valley.S01E01.720p.WEB-DL.H.264-QUILL"
 	feed = heldPackItem(single)
 	runKind(t, f.fixture, sr, jobs.KindFeedCheck, nil, nil)
@@ -78,10 +79,16 @@ func TestSharedWait_OneEpisodePickedByHand(t *testing.T) {
 	}
 	endWait(t, f.fixture)
 	runKind(t, f.fixture, sr, jobs.KindGrabHeld, nil, nil)
-	for ep, want := range map[string]int64{"S01E01": byHand, "S01E02": pack, "S01E03": pack} {
-		if got := heldOrChosen(t, f.fixture, f.slots[ep]); f.state(t, ep) != mediafiles.SlotChosen || got != want {
-			t.Errorf("%s after the wait: %s with release %d, want chosen with %d", ep, f.state(t, ep), got, want)
+	if got := heldOrChosen(t, f.fixture, f.slots["S01E01"]); got != byHand {
+		t.Errorf("S01E01 has release %d, want the one picked by hand %d", got, byHand)
+	}
+	for _, ep := range []string{"S01E02", "S01E03"} {
+		if st := f.state(t, ep); st != mediafiles.SlotWanted {
+			t.Errorf("%s after the wait: %s, want wanted", ep, st)
 		}
+	}
+	if st := relByName(t, f.fixture, heldPack).State; st != "passed_over" {
+		t.Errorf("the pack is %s, want passed over", st)
 	}
 }
 

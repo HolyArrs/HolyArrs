@@ -572,7 +572,7 @@ func (s *Searcher) lostRace(ctx context.Context, releaseID int64, by domain.Acto
 }
 
 // passOverHeldTx ends the Slot's wait. The Release it waited on is passed over
-// too, unless it is the one to keep or another Slot still waits on it.
+// too, unless it is the one to keep or another album or copy still waits on it.
 func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 	held, err := mediafiles.HeldReleaseOf(context.Background(), tx, slotID)
 	if err != nil {
@@ -586,7 +586,7 @@ func passOverHeldTx(tx *sql.Tx, slotID, keep int64, by domain.Actor) error {
 	if err := mediafiles.ClearSlotHeldTx(tx, slotID); err != nil || !held.Valid || held.Int64 == keep {
 		return err
 	}
-	if left, err := mediafiles.SlotsHeldBy(tx, held.Int64); err != nil || len(left) > 0 {
+	if _, elsewhere, err := mediafiles.WaitersTx(tx, held.Int64, slotID); err != nil || elsewhere {
 		return err
 	}
 	return passOverHeldReleaseTx(tx, held.Int64, by)
