@@ -171,6 +171,7 @@ export const settingIndex: SettingEntry[] = [
 	e('/settings/subtitles', 'pm-ep', 'Pass mark for episodes', 'subtitles score minimum episodes', true),
 	e('/settings/subtitles', 'pm-mov', 'Pass mark for movies', 'subtitles score minimum movies', true),
 	e('/settings/subtitles', 'embedded', 'Count subtitles inside the video', 'subtitles embedded inside', true),
+	e('/settings/subtitles', 'save-inside', 'Save subtitles from inside the video as SRT', 'subtitles extract embedded srt mkv', true),
 	e('/settings/subtitles', 'no-picture', 'Leave out picture subtitles', 'subtitles pgs vobsub image', true),
 	e('/settings/subtitles', 's-hours', 'Look for missing subtitles every', 'subtitles hours how often', true),
 	e('/settings/subtitles', 'better-subs', 'Look for better subtitles', 'subtitles upgrade better'),

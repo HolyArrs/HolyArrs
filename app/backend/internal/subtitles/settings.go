@@ -41,6 +41,9 @@ type Settings struct {
 	// IgnorePictureTracks leaves picture tracks such as PGS and VobSub out of it.
 	UseBuiltIn          bool `json:"use_built_in"`
 	IgnorePictureTracks bool `json:"ignore_picture_tracks"`
+	// SaveBuiltIn saves a wanted text track from inside the video as an SRT
+	// beside it. It does nothing while UseBuiltIn is off.
+	SaveBuiltIn bool `json:"save_built_in"`
 	// HISuffix is the tag used in hearing-impaired file names: hi, cc or sdh.
 	HISuffix string `json:"hi_suffix"`
 	// SearchHours is how often missing subtitles are searched for.
@@ -150,7 +153,7 @@ func (s *Settings) Validate() error {
 var settingKeys = []string{"subtitle_languages", "subtitle_pass_mark_movie", "subtitle_pass_mark_episode", "subtitle_use_built_in",
 	"subtitle_ignore_picture_tracks", "subtitle_hi_suffix", "subtitle_better", "subtitle_better_days", "subtitle_batch", "subtitle_adaptive",
 	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_clean",
-	"subtitle_search_movies", "subtitle_search_shows", "subtitle_show_languages"}
+	"subtitle_search_movies", "subtitle_search_shows", "subtitle_show_languages", "subtitle_save_built_in"}
 
 // reader is what the subtitle reads need: a pool, or a test's counter.
 type reader interface {
@@ -212,6 +215,10 @@ func ReadSettings(ctx context.Context, db reader) Settings {
 				if berr == nil {
 					s.IgnorePictureTracks = b
 				}
+			case "subtitle_save_built_in":
+				if berr == nil {
+					s.SaveBuiltIn = b
+				}
 			case "subtitle_hi_suffix":
 				if v == "hi" || v == "cc" || v == "sdh" {
 					s.HISuffix = v
@@ -272,7 +279,8 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		"subtitle_languages": string(langs), "subtitle_pass_mark_movie": strconv.Itoa(s.PassMarkMovie),
 		"subtitle_pass_mark_episode": strconv.Itoa(s.PassMarkEpisode), "subtitle_use_built_in": strconv.FormatBool(s.UseBuiltIn),
 		"subtitle_ignore_picture_tracks": strconv.FormatBool(s.IgnorePictureTracks), "subtitle_hi_suffix": s.HISuffix,
-		"subtitle_better": strconv.FormatBool(s.Better), "subtitle_better_days": strconv.Itoa(s.BetterDays),
+		"subtitle_save_built_in": strconv.FormatBool(s.SaveBuiltIn),
+		"subtitle_better":        strconv.FormatBool(s.Better), "subtitle_better_days": strconv.Itoa(s.BetterDays),
 		"subtitle_batch": strconv.Itoa(s.Batch), "subtitle_adaptive": strconv.FormatBool(s.Adaptive),
 		"subtitle_sync_from_fps": strconv.FormatFloat(s.SyncFromFPS, 'f', -1, 64), "subtitle_sync_to_fps": strconv.FormatFloat(s.SyncToFPS, 'f', -1, 64),
 		"subtitle_sync_step_ms":  strconv.Itoa(s.SyncStepMS),
@@ -314,6 +322,12 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 				if err := dropWanted(ctx, tx, kind); err != nil {
 					return err
 				}
+			}
+		}
+		if was.savesInside() != s.savesInside() {
+			// What counts as missing changed, so every File is looked at anew.
+			if _, err := tx.ExecContext(ctx, "UPDATE subtitle_looks SET wish = '[]'"); err != nil {
+				return err
 			}
 		}
 		for _, f := range then {

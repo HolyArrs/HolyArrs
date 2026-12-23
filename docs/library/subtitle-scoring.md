@@ -90,6 +90,7 @@ A better subtitle must score higher than the one it replaces.
 | Setting | What it does | Default | Range |
 |---|---|---|---|
 | **Count subtitles inside the video** | A language already inside the file counts as there. | On | |
+| **Save subtitles from inside the video as SRT** | A wanted text subtitle inside an MKV is saved beside it before any site is asked. See [Subtitles](subtitles.md#save-subtitles-from-inside-the-video). | Off | |
 | **Leave out picture subtitles** | Picture tracks from discs do not count, since many players can't show them. | Off | |
 | Hearing-impaired file ending | Ending on saved files. | `.hi` | `.hi`, `.cc`, `.sdh` |
 | **Sync fix** starting step | Step the Sync fix dialog starts with. | 500 ms | 10 to 60000 ms |

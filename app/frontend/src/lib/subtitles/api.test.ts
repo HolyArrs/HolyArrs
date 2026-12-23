@@ -85,6 +85,7 @@ describe('present and missing subtitles', () => {
 		expect(sourceLabel({ place: 'built_in', origin: 'found', codec: 'S_TEXT/UTF8' })).toBe('Inside the video (S_TEXT/UTF8)');
 		expect(sourceLabel({ place: 'beside', origin: 'found' })).toBe('Found beside the video');
 		expect(sourceLabel({ place: 'beside', origin: 'fetched', site: 'Lab' })).toBe('From Lab');
+		expect(sourceLabel({ place: 'beside', origin: 'fetched', site: 'the video', track_index: 2 })).toBe('Saved from inside the video');
 		expect(sourceLabel({ place: 'beside', origin: 'by_hand', site: 'Lab' })).toBe('Chosen by hand from Lab');
 	});
 	it('only offers fixes for files HolyArrs saved', () => {
