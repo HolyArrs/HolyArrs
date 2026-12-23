@@ -252,7 +252,7 @@ func TestCopyChoiceEditionVersionAndCopy(t *testing.T) {
 			ti.Kind = c.kind
 		}
 		rel := mediafiles.ReleaseFacts{Name: c.rel, Parse: parseItem(Item{Title: c.rel}, releasename.Hints{})}
-		v := copyChoiceVerdict(ti, mediafiles.Version{Edition: c.ver}, c.copy, rel, mediafiles.Verdict{Passed: true, Outcome: "chosen"}, false)
+		v := copyChoiceVerdict(ti, mediafiles.Version{Edition: c.ver}, mediafiles.LanguageRule{}, c.copy, rel, mediafiles.Verdict{Passed: true, Outcome: "chosen"}, false)
 		if v.Passed != c.ok {
 			t.Errorf("%s: passed %v, want %v (%+v)", c.name, v.Passed, c.ok, v.Reasons)
 		}

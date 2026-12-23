@@ -122,3 +122,26 @@ func showsLanguage(rel releasename.Result, download string, version []string, r 
 	}
 	return holdsLanguage(rel, version, r)
 }
+
+// losesLanguage says whether a DUAL or MULTi name that shows no wanted language
+// would replace a file whose tracks hold one. A Version's own languages are
+// checked at import, before the file is replaced.
+func losesLanguage(rel releasename.Result, rules PickRulesBody, cur *Current) bool {
+	r := rules.Language
+	if cur.parse == nil || len(cur.parse.VersionLanguages) > 0 || !r.AsksLanguage() || r.OriginalOK || !rel.MoreAudio() || r.NameShows(rel, cur.parse.OriginalLanguage) {
+		return false
+	}
+	return slices.ContainsFunc(cur.parse.AudioLanguages, func(l string) bool {
+		return slices.ContainsFunc(r.Wanted, func(w string) bool { return SameLanguage(l, w) && releasename.ReadsLanguage(w) })
+	})
+}
+
+// NameShows says whether a Release's name shows one of the languages the rules
+// want. A name with more audio tracks (DUAL, MULTi) holds the original one too.
+func (r LanguageRule) NameShows(p releasename.Result, original string) bool {
+	if p.OriginalLanguage == "" {
+		p.OriginalLanguage = original
+	}
+	r.OriginalOK = false
+	return showsLanguage(p, "", nil, r) || p.MoreAudio() && containsLanguage(r.Wanted, p.OriginalLanguage)
+}

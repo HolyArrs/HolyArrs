@@ -77,6 +77,12 @@ type sideConfig struct {
 	delay obj
 	sizes []obj
 	media obj
+	// only, when set, limits fold to the one kind of setting that was just
+	// sent ("delay", "sizes" or "media"), so a settings call does not apply
+	// the others again. steps, when set, limits the sizes to the quality
+	// steps whose rows that call changed.
+	only  string
+	steps map[string]bool
 }
 
 func (h *handler) loadConfig(ctx context.Context) (sideConfig, error) {
@@ -99,7 +105,7 @@ func (h *handler) loadConfig(ctx context.Context) (sideConfig, error) {
 
 // fold puts what c maps onto into a Pick rules body.
 func (c sideConfig) fold(b *mediafiles.PickRulesBody) {
-	if d := c.delay; d != nil {
+	if d := c.delay; d != nil && (c.only == "" || c.only == "delay") {
 		usenet, torrent := flag(d["enableUsenet"], true), flag(d["enableTorrent"], true)
 		prefer, _ := d["preferredProtocol"].(string)
 		switch {
@@ -113,17 +119,21 @@ func (c sideConfig) fold(b *mediafiles.PickRulesBody) {
 		b.Protocol = mediafiles.ProtocolRule{Prefer: prefer, WaitMinutesTorrent: waitOf(d["torrentDelay"]),
 			WaitMinutesUsenet: waitOf(d["usenetDelay"]), SkipWaitAtGoodEnough: flag(d["bypassIfHighestQuality"], false)}
 	}
-	if c.sizes != nil {
+	if c.sizes != nil && (c.only == "" || c.only == "sizes") {
 		limits := map[string]mediafiles.SizeLimit{}
 		for k, v := range b.SizeLimits {
 			limits[k] = v
 		}
 		for step, l := range stepLimits(c.sizes) {
-			limits[step] = l
+			// A row the call left as it was says nothing new: the limit a
+			// rule already has for its step (one an import brought) stays.
+			if c.steps == nil || c.steps[step] {
+				limits[step] = l
+			}
 		}
 		b.SizeLimits = limits
 	}
-	if c.media != nil {
+	if c.media != nil && (c.only == "" || c.only == "media") {
 		if mode, ok := properModes[strOf(c.media["downloadPropersAndRepacks"])]; ok {
 			b.ProperPolicy = mediafiles.ProperPolicy{Mode: mode}
 		}
@@ -187,13 +197,35 @@ func stepLimits(rows []obj) map[string]mediafiles.SizeLimit {
 	return out
 }
 
-// refold applies this side's settings to every Pick rules body it was sent.
-// A body the checks refuse is logged and left as it was.
-func (h *handler) refold(ctx context.Context, r *http.Request) error {
+// changedSteps are the quality steps of the rows in now that differ from
+// the same row of prev, which is how a settings call that sends back the
+// table it read changes no Pick rules.
+func changedSteps(prev, now []obj) map[string]bool {
+	was := map[int64]string{}
+	for _, row := range prev {
+		b, _ := json.Marshal(row)
+		was[int64(num(row["id"]))] = string(b)
+	}
+	steps := map[string]bool{}
+	for _, row := range now {
+		if b, _ := json.Marshal(row); was[int64(num(row["id"]))] == string(b) {
+			continue
+		}
+		q, _ := row["quality"].(obj)
+		steps[library.QualityStep(cmpOr(strOf(q["name"]), strOf(row["title"])))] = true
+	}
+	return steps
+}
+
+// refold applies one kind of this side's settings to every Pick rules body
+// it was sent. A body the checks refuse is logged and left as it was. steps
+// limits the sizes to the steps a call changed (nil: all).
+func (h *handler) refold(ctx context.Context, r *http.Request, kind string, steps map[string]bool) error {
 	c, err := h.loadConfig(ctx)
 	if err != nil {
 		return err
 	}
+	c.only, c.steps = kind, steps
 	ps, pushed, err := h.listedProfiles(ctx)
 	if err != nil {
 		return err
@@ -214,15 +246,52 @@ func (h *handler) refold(ctx context.Context, r *http.Request) error {
 	return nil
 }
 
-// saveAndFold stores one settings object and applies the side's settings.
+// saveAndFold stores one settings object and applies it to the Pick rules
+// this side was sent. What a call sends back unchanged is stored again but
+// applied to nothing, so reading a table and writing it back never undoes
+// what an import or the owner set on the rules.
 func (h *handler) saveAndFold(w http.ResponseWriter, r *http.Request, kind string, v any) bool {
-	if err := saveConfig(r.Context(), h.Store, h.side, kind, v, actor(r)); err != nil {
-		internalError(w, err)
-		return false
+	ctx := r.Context()
+	steps, same, err := h.whatChanged(ctx, kind, v)
+	if err == nil {
+		err = saveConfig(ctx, h.Store, h.side, kind, v, actor(r))
 	}
-	if err := h.refold(r.Context(), r); err != nil {
+	if err == nil && !same {
+		err = h.refold(ctx, r, kind, steps)
+	}
+	if err != nil {
 		internalError(w, err)
 		return false
 	}
 	return true
+}
+
+// whatChanged compares a settings object with the one stored (or, never
+// sent, the one listed): same when nothing differs, and for sizes the steps
+// whose rows differ.
+func (h *handler) whatChanged(ctx context.Context, kind string, v any) (steps map[string]bool, same bool, err error) {
+	if kind == "sizes" {
+		now, _ := v.([]obj)
+		prev, err := h.currentSizes(ctx)
+		if err != nil {
+			return nil, false, err
+		}
+		steps = changedSteps(prev, now)
+		return steps, len(steps) == 0, nil
+	}
+	var prev any
+	found, err := readConfig(ctx, h.Store, h.side, kind, &prev)
+	if err != nil {
+		return nil, false, err
+	}
+	if !found {
+		// Never sent: the app reads back its defaults, and sending those
+		// back is no change.
+		if prev = defaultMedia(); kind == "delay" {
+			prev = []obj{defaultDelay()}
+		}
+	}
+	was, _ := json.Marshal(prev)
+	now, _ := json.Marshal(v)
+	return nil, string(was) == string(now), nil
 }

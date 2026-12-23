@@ -350,7 +350,7 @@ func (s *Searcher) judgeShow(ctx context.Context, set showSet, all []found, hand
 		}
 		rels[i].WholeMinutes = ss.WholeMinutes
 		rels[i].Parse.Languages = mediafiles.AudioNamed(rels[i], ss)
-		vs[i] = copyChoiceVerdict(set.ti, set.ver, "", rels[i], mediafiles.Judge(rels[i], ss, body), checks.NameShowsAudio)
+		vs[i] = copyChoiceVerdict(set.ti, set.ver, body.Language, "", rels[i], mediafiles.Judge(rels[i], ss, body), checks.NameShowsAudio)
 	}
 	s.refuseLive(ctx, all, vs)
 	if set.window > 0 {

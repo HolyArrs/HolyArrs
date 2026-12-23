@@ -188,8 +188,8 @@ func cmpOr(a, b string) string {
 }
 
 // listedProfiles are the Pick rules this side lists, with the profile an
-// app sent for each (when one did). Music rules and rules sent to the
-// other side are left out.
+// app sent for each (when one did). Music rules, rules sent to the other
+// side and rules imported from the other app are left out.
 func (h *handler) listedProfiles(ctx context.Context) ([]mediafiles.PickRules, map[int64]pushedProfile, error) {
 	ps, err := database.Select[mediafiles.PickRules](ctx, h.Store.Read(), "pick_rules", "1=1 ORDER BY id")
 	if err != nil {
@@ -205,6 +205,9 @@ func (h *handler) listedProfiles(ctx context.Context) ([]mediafiles.PickRules, m
 			continue
 		}
 		if pp, ok := pushed[p.ID]; ok && pp.Side != h.side {
+			continue
+		}
+		if app := importedApp(p); app != "" && app != h.side {
 			continue
 		}
 		out = append(out, p)
@@ -414,9 +417,11 @@ func (h *handler) putProfile(w http.ResponseWriter, r *http.Request) {
 	h.saveProfile(w, r, id)
 }
 
-// ownPushed reads Pick rules this side may change: ones an app sent to it.
-// Others answer 409 (made in HolyArrs, or ready-made) or 404 (missing,
-// music, or sent to the other side). It returns false after answering.
+// ownPushed reads Pick rules this side may change: ones an app sent to it,
+// and ones imported from this side's old app (listed under their own name
+// until an app sends them). Others answer 409 (made in HolyArrs, or
+// ready-made) or 404 (missing, music, or sent or imported for the other
+// side). It returns false after answering.
 func (h *handler) ownPushed(ctx context.Context, w http.ResponseWriter, id int64) (mediafiles.PickRules, pushedProfile, bool) {
 	var p mediafiles.PickRules
 	err := database.Get(ctx, h.Store.Read(), "pick_rules", id, &p)
@@ -429,6 +434,11 @@ func (h *handler) ownPushed(ctx context.Context, w http.ResponseWriter, id int64
 	}
 	pp, err := profileRow(ctx, h.Store.Read(), id)
 	switch {
+	case errors.Is(err, database.ErrNotFound) && importedApp(p) == h.side:
+		return p, pushedProfile{PickRulesID: id, Side: h.side, Name: p.Name}, true
+	case errors.Is(err, database.ErrNotFound) && importedApp(p) != "":
+		notFound(w)
+		return p, pp, false
 	case errors.Is(err, database.ErrNotFound):
 		message(w, http.StatusConflict, "these Pick rules were made in HolyArrs; only profiles sent through this API can be changed or removed here")
 		return p, pp, false
@@ -484,9 +494,22 @@ func (h *handler) saveProfile(w http.ResponseWriter, r *http.Request, id int64) 
 		internalError(w, err)
 		return
 	}
-	cfg.fold(&body)
 	body.Synced = &mediafiles.SyncedProfile{From: mediafiles.SourceArrAPI, App: h.side, ProfileID: h.side + ":" + in.Name,
 		Name: clipName(in.Name), At: h.now().UTC().Format(time.RFC3339)}
+	if importedApp(old) == h.side {
+		// The link to the import stays, so importing again updates these
+		// rules instead of making a copy.
+		if body, err = h.keepImported(ctx, old, body, in); err != nil {
+			internalError(w, err)
+			return
+		}
+		body.Synced = old.Body.Synced
+	} else {
+		// A profile has no sizes, waits or repack choice of its own; those
+		// come from this side's settings. An imported profile keeps the ones
+		// it has: a settings call applies them to it when one really changes.
+		cfg.fold(&body)
+	}
 	by := actor(r)
 	var saved mediafiles.PickRules
 	if id != 0 {
