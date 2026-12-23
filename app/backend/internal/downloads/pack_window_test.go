@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -568,6 +569,40 @@ func TestPackWindowReadsSeasonNames(t *testing.T) {
 	pack, err := m.buildPack(context.Background(), domain.Download{SlotIDs: slots[:2]},
 		[]TorrentFile{{Name: "x/[Grp] Lab Show Rising - 01 (1080p).mkv", Size: 9}, {Name: "x/[Grp] Lab Show Rising - 02v2 (1080p).mkv", Size: 9}, {Name: "x/[Grp] Lab Show Rising - 03 (1080p).mkv", Size: 9}})
 	if err != nil || len(pack) != 3 || !pack[0].On || !pack[1].On || pack[2].On {
+		t.Fatalf("%+v %v", pack, err)
+	}
+}
+
+// The files of a season after a shorter one count from 1: "Rising - 03" is
+// not the season's first episode, though that has running number 3.
+func TestPackWindowSeasonAfterAShorterOne(t *testing.T) {
+	w, m, slots := packWindowWorld(t, false)
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		if _, err := tx.Exec("UPDATE parts SET name = 'Rising', number = 2 WHERE kind = 'season'"); err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE items SET numbers = json_set(numbers, '$.season', 2, '$.absolute', json_extract(numbers, '$.episode') + 2) WHERE kind = 'episode'"); err != nil {
+			return err
+		}
+		for e := 1; e <= 2; e++ {
+			var title int64
+			if err := tx.QueryRow("SELECT title_id FROM parts WHERE kind = 'season'").Scan(&title); err != nil {
+				return err
+			}
+			if _, err := database.Insert(tx, "items", &mediafiles.Item{TitleID: title, Kind: "episode", Numbers: mediafiles.Numbers{Season: ptr(1), Episode: ptr(e), Absolute: ptr(e)}, SourceIDs: map[string]string{}}, domain.System); err != nil {
+				return err
+			}
+		}
+		return nil
+	}); err != nil {
+		t.Fatal(err)
+	}
+	var files []TorrentFile
+	for n := 1; n <= 4; n++ {
+		files = append(files, TorrentFile{Name: fmt.Sprintf("x/[Grp] Lab Show Rising - %02d (1080p).mkv", n), Size: 9})
+	}
+	pack, err := m.buildPack(context.Background(), domain.Download{SlotIDs: slots[:2]}, files)
+	if err != nil || len(pack) != 4 || !pack[0].On || pack[0].I != 0 || !pack[1].On || pack[1].I != 1 || pack[2].On || pack[3].On {
 		t.Fatalf("%+v %v", pack, err)
 	}
 }
