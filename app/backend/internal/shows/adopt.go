@@ -11,6 +11,7 @@ import (
 	"path"
 	"path/filepath"
 	"regexp"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -153,12 +154,12 @@ func matchShowFolder(ctx context.Context, p metadata.ShowProvider, folder string
 // disagree, or naming an episode a bigger file holds too, is listed with
 // the reason and left alone.
 func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string) []library.AdoptEpisodeFile {
-	x := newEpisodeIndex(sh)
+	x, ref := newEpisodeIndex(sh), nameRef(sh)
 	out := make([]library.AdoptEpisodeFile, 0, len(vids))
 	ms := make([]fileMatch, 0, len(vids))
 	for _, v := range vids { // biggest first
 		var m fileMatch
-		p := releasename.Parse(path.Base(v.Path), releasename.Hints{Size: v.Size, Show: true})
+		p := mediafiles.ParseForShow(path.Base(v.Path), releasename.Hints{Size: v.Size}, ref, nil, order, x.refs)
 		switch {
 		case !p.IsShow():
 			m.why = "the file name gives no episode numbers"
@@ -558,7 +559,7 @@ func storedShow(ctx context.Context, db library.Reader, t mediafiles.Title) (met
 	}
 	// The source says whether the stored running numbers are its own or
 	// counted by place, which the matcher does not trust.
-	sh := metadata.Show{Source: t.MetadataSource, Name: t.Name, OtherNames: t.Aliases}
+	sh := metadata.Show{Source: t.MetadataSource, Name: t.Name, OtherNames: append(slices.Clone(t.Aliases), t.SearchName()), Seasons: storedSeasons(ctx, db, t.ID)}
 	if t.Year != nil {
 		sh.Year = *t.Year
 	}

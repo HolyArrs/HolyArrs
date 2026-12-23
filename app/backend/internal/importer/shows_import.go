@@ -112,7 +112,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&relName)
 	}
 	showNaming := ns.ForShow(ti)
-	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show"},
+	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show", SeasonNames: mediafiles.SeasonNamesOfTitle(ctx, db, ti.ID)},
 		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder

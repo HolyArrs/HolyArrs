@@ -170,13 +170,14 @@ func (m *Manager) buildPack(ctx context.Context, d domain.Download, files []Torr
 		refs[i] = e.ref
 		byItem[e.ref.ItemID] = e
 	}
+	show := mediafiles.ShowOfSlot(ctx, m.Store.Read(), d.SlotIDs[0])
 	var out []domain.PackFile
 	sizes := map[int]int64{}
 	for i, f := range files {
 		if !importer.IsVideo(path.Ext(f.Name)) {
 			continue
 		}
-		p := releasename.Parse(path.Base(f.Name), releasename.Hints{Show: true})
+		p := mediafiles.ParseForShow(path.Base(f.Name), releasename.Hints{}, show, nil, order, refs)
 		if mediafiles.IsPack(p) {
 			continue
 		}

@@ -554,3 +554,20 @@ func TestWidenRefusedByTheDownloaderUndoesTheRecord(t *testing.T) {
 		t.Fatalf("slot states %v active %v", got, active)
 	}
 }
+
+// A pack whose files give the season by its name ("Lab Show Rising - 02")
+// still has the files of the episodes asked for.
+func TestPackWindowReadsSeasonNames(t *testing.T) {
+	w, m, slots := packWindowWorld(t, false)
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE parts SET name = 'Rising' WHERE kind = 'season'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	pack, err := m.buildPack(context.Background(), domain.Download{SlotIDs: slots[:2]},
+		[]TorrentFile{{Name: "x/[Grp] Lab Show Rising - 01 (1080p).mkv", Size: 9}, {Name: "x/[Grp] Lab Show Rising - 02v2 (1080p).mkv", Size: 9}, {Name: "x/[Grp] Lab Show Rising - 03 (1080p).mkv", Size: 9}})
+	if err != nil || len(pack) != 3 || !pack[0].On || !pack[1].On || pack[2].On {
+		t.Fatalf("%+v %v", pack, err)
+	}
+}

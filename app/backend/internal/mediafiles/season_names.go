@@ -40,9 +40,9 @@ var (
 	leadingGroup = regexp.MustCompile(`^\s*[\[(][^\])]*[\])]\s*`)
 	// A season mark right after the season's name ("S01E01"): the name wins.
 	seasonMark = regexp.MustCompile(`^([\s._\-–]*)[Ss]\d{1,2}([Ee]\d)`)
-	// Episode numbers right after the name: "01", "1-6", "01 ~ 06", "01   03".
+	// Episode numbers right after the name: "01", "01v2", "1-6", "01 ~ 06", "01   03".
 	// Three digits at most, so a year or a size ("1080p") is never one.
-	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?:e|ep)?\s*(\d{1,3})|\s+(\d{1,3}))?(?:\b|$)`)
+	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?:e|ep)?\s*(\d{1,3})|\s+(\d{1,3}))?(v\d)?(?:\b|$)`)
 )
 
 // namedSeason is a "<show name> <season name>" found in a Release name: where
@@ -68,16 +68,58 @@ func ParseForLibrary(name string, h releasename.Hints, lib []TitleRef) releasena
 	if MatchTitle(p, lib).Title != nil {
 		return p
 	}
+	if read, ok := readNamedSeason(name, h, lib); ok {
+		return read
+	}
+	return p
+}
+
+// readNamedSeason reads a name that gives a show of lib and one of its season
+// names as that season of that show.
+func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (releasename.Result, bool) {
 	ns, ok := findNamedSeason(name, lib)
 	if !ok {
-		return p
+		return releasename.Result{}, false
 	}
 	read := releasename.Parse(seasonNameRewritten(name, ns), h)
 	if m := MatchTitle(read, lib); !read.IsShow() || m.Title == nil || m.Title.ID != ns.title.ID {
-		return p
+		return releasename.Result{}, false
 	}
 	read.Original = name
-	return read
+	return read, true
+}
+
+// ParseForShow is ParseForLibrary for a file of one show whose episodes eps
+// are known. "<show> <season name>" may be another name of the show too, and
+// then "- 42" after it can be episode 42 of that season or the show's running
+// number 42. It is the season's episode when the season has one, and the
+// running number when not. A season the name numbers itself ("S02E22") stands
+// while the show has that episode. A name that is another show's, one of
+// others, is only read as it stands.
+func ParseForShow(name string, h releasename.Hints, show TitleRef, others []TitleRef, order string, eps []EpisodeRef) releasename.Result {
+	h.Show, show.Kind = true, "show"
+	if len(show.SeasonNames) == 0 {
+		return releasename.Parse(name, h)
+	}
+	if p := releasename.Parse(name, h); MatchTitle(p, others).Title != nil {
+		return p
+	}
+	lib := []TitleRef{show}
+	p := ParseForLibrary(name, h, lib)
+	if !p.IsShow() || isPack(p) {
+		return p
+	}
+	if len(p.Show.Seasons) > 0 {
+		if found, _ := MatchEpisodes(p, order, eps); len(found) > 0 {
+			return p
+		}
+	}
+	if read, ok := readNamedSeason(name, h, lib); ok && !isPack(read) {
+		if found, _ := MatchEpisodes(read, order, eps); len(found) > 0 {
+			return read
+		}
+	}
+	return p
 }
 
 // findNamedSeason looks for a show's name followed straight away by one of
@@ -133,7 +175,7 @@ func seasonNameRewritten(name string, ns namedSeason) string {
 	if m := afterNumbers.FindStringSubmatch(rest); m != nil {
 		from, _ := strconv.Atoi(m[1])
 		to := 0
-		for _, s := range m[2:] {
+		for _, s := range m[2:4] {
 			if s != "" {
 				to, _ = strconv.Atoi(s)
 			}
@@ -141,12 +183,12 @@ func seasonNameRewritten(name string, ns namedSeason) string {
 		tail := rest[len(m[0]):]
 		switch {
 		case to == 0:
-			return fmt.Sprintf("%sS%02dE%02d %s", head, ns.season, from, tail)
+			return fmt.Sprintf("%sS%02dE%02d%s %s", head, ns.season, from, m[4], tail)
 		case to < from:
 			// A backwards range ("6-1") is not read as anything.
 			return name
 		case to > from:
-			return fmt.Sprintf("%sS%02dE%02d-E%02d %s", head, ns.season, from, to, tail)
+			return fmt.Sprintf("%sS%02dE%02d-E%02d %s %s", head, ns.season, from, to, m[4], tail)
 		}
 	}
 	return fmt.Sprintf("%sS%02d%s", head, ns.season, rest)

@@ -177,6 +177,7 @@ func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, er
 		}
 		refs = append(refs, mediafiles.TitleRef{ID: t.ID, Name: t.Name, Aliases: OtherNames(t), Year: year, Kind: t.Kind})
 	}
+	mediafiles.AddSeasonNames(ctx, db, refs)
 	cache := map[int64]*byHandTitle{}
 	music, err := newMusicLibrary(ctx, db)
 	if err != nil {
@@ -258,6 +259,11 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		f.Note = "already a file in the Library"
 	}
 	m := mediafiles.MatchTitle(p, refs)
+	if m.Title == nil { // a season given by its name
+		if sm := mediafiles.MatchTitle(mediafiles.ParseForLibrary(filepath.Base(f.Path), releasename.Hints{Size: f.Size, Show: true}, refs), refs); sm.Title != nil {
+			m = sm
+		}
+	}
 	if m.Title == nil {
 		if fp := releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size}); fp.Title.Value != "" {
 			if fm := mediafiles.MatchTitle(fp, refs); fm.Title != nil {
@@ -287,7 +293,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		if bt.t.EpisodeOrder != nil && *bt.t.EpisodeOrder != "" {
 			order = *bt.t.EpisodeOrder
 		}
-		sp := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size, Show: true})
+		sp := mediafiles.ParseForShow(filepath.Base(f.Path), releasename.Hints{Size: f.Size}, *m.Title, nil, order, bt.refs)
 		found, _, why := mediafiles.MatchRun(sp, order, bt.refs)
 		if len(found) == 0 {
 			f.Guess.Detail = why
