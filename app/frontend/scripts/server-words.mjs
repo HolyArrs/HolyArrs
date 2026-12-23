@@ -215,6 +215,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// sources choose.go: a forced pick's reasons, each ending in the verdict text.
 	// doctor.CategoryLine, the Category line with the missing category's name.
 	'Category missing: {name}. Add it in the download app, or pick another one here.': 'core',
+	// doctor.FolderLine, a folder a media server refused, by its path there.
+	'Not found on the server: {path}. If the path is different there, add a path pair in Settings > Media servers.': 'core',
 	// doctor.NameLine, a failed test line that shows what the address's name turned into.
 	"{name} → not found. HolyArrs can't find this name. Use the IP instead.": 'core',
 	'{name} → {ip} → refused on port {port}. The name works, but nothing answers on that port. Check the port.': 'core',

@@ -32,6 +32,7 @@ const (
 	WrongApp Cause = "wrong_app"
 	Category Cause = "category_missing"
 	Blocked  Cause = "local_network"
+	Folder   Cause = "folder_not_seen"
 )
 
 // causeWords is each cause's line: a short title, then the fix.
@@ -57,10 +58,23 @@ func CategoryLine(name string) string {
 	return "Category missing: " + name + ". Add it in the download app, or pick another one here."
 }
 
+const (
+	folderHead = "Not found on the server: "
+	folderFix  = ". If the path is different there, add a path pair in Settings > Media servers."
+)
+
+// FolderLine is the Folder line naming the folders a media server doesn't have.
+func FolderLine(folders ...string) string {
+	return folderHead + strings.Join(folders, ", ") + folderFix
+}
+
 // LineOf is the line for a stored error text, "" when its cause is unknown.
 // A missing category keeps its name: from a line, or from "(name)" at the end.
 func LineOf(msg string) string {
 	c := OfText(msg)
+	if c == Folder {
+		return msg // it names the folders
+	}
 	if c != Category {
 		return causeWords[c]
 	}
@@ -188,6 +202,9 @@ func OfText(msg string) Cause {
 	m := strings.ToLower(msg)
 	if m == "" {
 		return Unknown
+	}
+	if strings.HasPrefix(msg, folderHead) {
+		return Folder // first: a folder's name can hold any of the words below
 	}
 	for c, line := range causeWords {
 		if strings.Contains(msg, line) {

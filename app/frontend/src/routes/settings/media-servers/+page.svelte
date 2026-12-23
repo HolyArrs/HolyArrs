@@ -333,6 +333,7 @@
 		e.preventDefault();
 		busy = true;
 		formError = '';
+		const saved = editing?.id;
 		try {
 			const rows = paths.filter((p) => p.path_from.trim() || p.path_to.trim()); // a blank row counts as none
 			const [first = emptyPath(), ...extra_path_mappings] = isNew && form.kind === 'subsonic' ? [] : rows;
@@ -347,6 +348,9 @@
 			toasts.push(t('settings.mediaServers.saved', { name: form.name }), 'ok');
 			editing = null;
 			await load();
+			// The error on the card is from before this change: look again.
+			const failing = servers.find((m) => m.id === saved && m.enabled && m.last_error);
+			if (failing) void test(failing);
 			void recheckSettingsStatus();
 		} catch (err) {
 			formError = message(err);
@@ -530,7 +534,7 @@
 					<h2 class="h3">{m.name}</h2>
 					<span class="chip">{kindName(m.kind)}</span>
 					{#if !m.enabled}<span class="chip">{t('settings.mediaServers.off')}</span>{/if}
-					{#if results[m.id]}<TestTag ok={results[m.id].ok} text={results[m.id].text} hover={results[m.id].hover} app={kindName(m.kind)} extra={results[m.id].extra} testid="media-test" />{/if}
+					{#if results[m.id] && !results[m.id].text.startsWith('Not found on the server: ')}<TestTag ok={results[m.id].ok} text={results[m.id].text} hover={results[m.id].hover} app={kindName(m.kind)} extra={results[m.id].extra} testid="media-test" />{/if}
 				</div>
 				<p class="small muted mono addr">{m.url}</p>
 				<p class="small muted">{moments(m)}</p>
