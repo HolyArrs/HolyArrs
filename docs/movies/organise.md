@@ -66,7 +66,7 @@ Use this when a movie in the Library is the wrong one, such as the 1972 movie in
 
 You should see the right name, year and poster. The files stay where they are, and so do the Versions, **Keep up to date**, the Pick rules, the tags and the history. From now on HolyArrs looks for copies of the right movie. The files keep their old names until you press **Rename files**.
 
-What belonged to the wrong movie goes: your own title, extra search words, scores, requests and watched marks. HolyArrs refuses the change while a search, download or import for the movie is under way, and when the right movie is already in the Library. To take a change back, change the match again.
+What belonged to the wrong movie goes: your own title, extra search words, scores, requests and watched marks. People with an age limit stop following it, because the limit was checked for the wrong one. HolyArrs refuses the change while a search, download or import for the movie is under way, and when the right movie is already in the Library. To take a change back, change the match again.
 
 ## Delete a movie
 

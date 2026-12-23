@@ -70,7 +70,7 @@ Use this when a show in the Library is the wrong one, such as a remake with the 
 
 You should see the right name, seasons and episodes. No file moves on disk. Each file goes to the episode of the right show with the same season and episode number. Files named by air date or running number are placed by the right show's own dates and numbers. A file with no matching episode shows under [Leftover files](#leftover-files), where you can match it by hand.
 
-The Versions, **Keep up to date**, the Pick rules, the tags and the history stay. What belonged to the wrong show goes: your own title, extra search words, a chosen TMDB episode order, scores, requests and watched marks. HolyArrs refuses the change while a search, download or import for the show is under way, and when the right show is already in the Library. To take a change back, change the match again.
+The Versions, **Keep up to date**, the Pick rules, the tags and the history stay. What belonged to the wrong show goes: your own title, extra search words, a chosen TMDB episode order, scores, requests and watched marks. People with an age limit stop following it, because the limit was checked for the wrong one. HolyArrs refuses the change while a search, download or import for the show is under way, and when the right show is already in the Library. To take a change back, change the match again.
 
 ## Delete a show, a season or an episode
 
