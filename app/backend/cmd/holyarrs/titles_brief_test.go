@@ -120,6 +120,9 @@ func TestTitlesBriefByIDs(t *testing.T) {
 		}
 		out := map[int64]mediafiles.TitleBrief{}
 		for _, b := range x.Titles {
+			if _, twice := out[b.ID]; twice {
+				t.Fatalf("title %d is listed twice", b.ID)
+			}
 			out[b.ID] = b
 		}
 		return out
