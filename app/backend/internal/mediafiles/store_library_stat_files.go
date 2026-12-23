@@ -22,14 +22,10 @@ type libraryStatFilePage struct {
 
 func libraryStatFiles(ctx context.Context, s *database.Store, kind string, fact statFact, value string, after int64) (libraryStatFilePage, error) {
 	const pageSize = 50
-	extExpr := "''"
-	if kind == "artist" {
-		extExpr = "coalesce(json_extract(f.quality, '$.source'), '')"
-	}
 	page := libraryStatFilePage{Files: []libraryStatFile{}}
 	rows, err := s.Read().QueryContext(ctx, `SELECT f.id, t.id, t.name, f.size, lf.path, f.relative_path,
 		coalesce(json_extract(f.media_info, '$.inspection_status', ?), '[]'),
-		`+extExpr+statsFrom+`
+		coalesce(json_extract(f.quality, '$.source'), '')`+statsFrom+`
 		JOIN library_folders lf ON lf.id = v.library_folder_id`+statsWhere+`
 		AND t.kind = ? AND f.id > ?
 		ORDER BY f.id`, "$."+fact.key, kind, after)
