@@ -321,7 +321,7 @@ func init() {
 		"GET /api/v1/subtitle-sites/kinds", "GET /api/v1/subtitles/languages", "GET /api/v1/subtitles/missing",
 		"GET /api/v1/titles", "GET /api/v1/titles/owned", "GET /api/v1/library/grid", "GET /api/v1/library/search", "GET /api/v1/search/suggest", "GET /api/v1/search", "GET /api/v1/titles/lookup", "GET /api/v1/titles/{id}",
 		"GET /api/v1/titles/{id}/albums", "GET /api/v1/titles/{id}/episodes", "GET /api/v1/titles/{id}/releases", "GET /api/v1/titles/{id}/held-better",
-		"GET /api/v1/titles/{id}/rename", "GET /api/v1/titles/{id}/leftovers", "GET /api/v1/titles/{id}/versions/{vid}/relink", "GET /api/v1/titles/{id}/episode-groups", "GET /api/v1/titles/{id}/seasons", "GET /api/v1/titles/{id}/subtitles", "GET /api/v1/titles/{id}/search-outcome", "GET /api/v1/titles/{id}/points",
+		"GET /api/v1/titles/{id}/rename", "GET /api/v1/titles/{id}/leftovers", "GET /api/v1/titles/{id}/versions/{vid}/relink", "GET /api/v1/titles/{id}/episode-groups", "GET /api/v1/titles/{id}/seasons", "GET /api/v1/titles/{id}/subtitles", "GET /api/v1/titles/{id}/search-outcome", "GET /api/v1/titles/{id}/trace", "GET /api/v1/titles/{id}/points",
 		"GET /api/v1/turned-down", "GET /api/v1/users/{id}/avatar", "GET /api/v1/schedules", "GET /api/v1/app/update",
 	} {
 		ReadRoutes[r] = true
@@ -363,6 +363,7 @@ func init() {
 		"PUT /api/v1/storage-groups":         webserver.PermSettings,
 		"PUT /api/v1/storage-groups/{id}":    webserver.PermSettings,
 		"DELETE /api/v1/storage-groups/{id}": webserver.PermSettings,
+		"GET /api/v1/titles/{id}/trace":       webserver.NeedSignedIn,
 	} {
 		RoutePerms[r] = p
 	}
