@@ -128,7 +128,7 @@ func (h *handler) languages(w http.ResponseWriter, _ *http.Request) {
 // form the list has. A client that holds a language id from a file or a
 // profile asks for its name this way.
 func (h *handler) oneLanguage(w http.ResponseWriter, r *http.Request) {
-	// Not pathID: Any and Original have ids below zero on the Radarr side.
+	// Not pathID: Unknown is 0, and Any and Original are below zero.
 	id, err := strconv.ParseInt(r.PathValue("id"), 10, 64)
 	n, found := sideLanguages[h.side][id]
 	if err != nil || !found {
