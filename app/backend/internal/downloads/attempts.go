@@ -293,6 +293,34 @@ func (m *Manager) claimAttempt(ctx context.Context, d domain.Downloader, release
 	return a, err
 }
 
+// alsoChosen lists the other Slots chosen for the Release that no grab Job or
+// send of their own covers, those of the Slot's Version first: a season pack or
+// discography is one grab for many Slots. Another Version that has a grab Job of
+// its own for the Release is left to that. The + keeps SQLite to the waiting
+// Jobs; without it, it reads every past grab Job again for each Slot.
+func (m *Manager) alsoChosen(ctx context.Context, slotID, releaseID int64) []int64 {
+	rows, err := m.Store.Read().QueryContext(ctx, `SELECT s.id FROM slots s LEFT JOIN slots me ON me.id = ?
+		WHERE s.state = 'chosen' AND s.chosen_release_id = ? AND s.id <> ?
+		AND NOT EXISTS (SELECT 1 FROM jobs j JOIN slots o ON o.id = json_extract(j.subject, '$.id')
+			WHERE +j.kind = 'grab' AND j.state IN ('queued', 'running') AND json_extract(j.params, '$.release_id') = s.chosen_release_id
+			AND (o.id = s.id OR o.version_id = s.version_id AND s.version_id IS NOT me.version_id))
+		AND NOT EXISTS (SELECT 1 FROM downloader_attempts a WHERE a.state = 'pending' AND a.release_id = s.chosen_release_id
+			AND EXISTS (SELECT 1 FROM json_each(a.slot_snapshots) x WHERE json_extract(x.value, '$.id') = s.id))
+		ORDER BY s.version_id IS NOT me.version_id, s.id`, slotID, releaseID, slotID)
+	if err != nil {
+		return nil
+	}
+	defer rows.Close()
+	var rest []int64
+	for rows.Next() {
+		var id int64
+		if rows.Scan(&id) == nil {
+			rest = append(rest, id)
+		}
+	}
+	return rest
+}
+
 func journalAdapter(adapter string) bool {
 	return adapter == "nzbget" || adapter == "transmission" || adapter == "deluge" || adapter == "rtorrent" || adapter == "aria2" || adapter == "qbittorrent"
 }

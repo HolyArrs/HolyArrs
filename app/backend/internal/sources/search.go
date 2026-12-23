@@ -33,6 +33,10 @@ type Searcher struct {
 	// NoDownloadWaited is the SQL that is true when the Slot's Download column col
 	// is one a missing search need not wait for. Nil means only an empty column.
 	NoDownloadWaited func(col string) string
+	// LiveTorrents lists the info hashes a send would refuse as another Download's, each with its Release. Nil means none.
+	LiveTorrents func(ctx context.Context) (map[string]int64, error)
+	// DownloadLive says a Download is still in its Downloader. Nil means never.
+	DownloadLive func(ctx context.Context, downloadID int64) bool
 	// Secrets opens a Source's secret_ref, its API key. Nil means no keys.
 	Secrets SecretReader
 	// Queue takes the searches a missing search queues.
@@ -64,6 +68,10 @@ type Searcher struct {
 	// outside download (0: the first that takes the protocol) and returns
 	// that Downloader's name. Nil: such Releases cannot be sent.
 	SendOutside func(ctx context.Context, downloaderID int64, protocol, name, link, infoHash string, src domain.Source) (string, error)
+
+	// ReleaseFiles reads a torrent Release's file list from its .torrent,
+	// for a release check's Files. Nil: the list cannot be read.
+	ReleaseFiles func(ctx context.Context, rel domain.Release) (any, error)
 
 	// SearchMovies looks films up by name and year, to tell apart films whose
 	// names differ little. Nil: not looked up.
@@ -340,7 +348,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 		s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotSearching})
 	case from == mediafiles.SlotNotOutYet && (handSearch || skipGate),
-		from == mediafiles.SlotWanted, from == mediafiles.SlotBetterWanted, from == mediafiles.SlotStalled, from == mediafiles.SlotFailed, from == mediafiles.SlotRejected:
+		from == mediafiles.SlotWanted, from == mediafiles.SlotBetterWanted, from == mediafiles.SlotStalled && handSearch, from == mediafiles.SlotFailed, from == mediafiles.SlotRejected:
 		if err := mediafiles.MoveSlot(ctx, s.Store, slotID, mediafiles.SlotSearching, "searching", by); err != nil {
 			return err
 		}
@@ -363,7 +371,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			if s.slotState(ctx, slotID) != mediafiles.SlotSearching {
 				return
 			}
-			to := restState(c, from)
+			to := s.restSlot(ctx, &c.sl, from, c.hasFile)
 			if from == mediafiles.SlotNeedsADecision {
 				to = from
 			}
@@ -493,8 +501,8 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		if keptApart(got.note) {
 			note = got.note
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, restState(c, from), note, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": restState(c, from), "reason": note})
+				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), note, by)
+				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": note})
 			}
 			s.touchSearched(ctx, c.it.ID)
 			s.keptApartDone(ctx, r, by, ti.ID, slotID, handSearch, note)
@@ -534,8 +542,8 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 
 		if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok {
 			if !show && from != mediafiles.SlotHeld {
-				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, restState(c, from), reason, by)
-				s.publish("slot", map[string]any{"id": slotID, "state": restState(c, from), "reason": reason})
+				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, by)
+				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": reason})
 			}
 			return s.endNoAnswer(ctx, r, by, ti.ID, slotID, reason, noted(data, note), got.skipped, failed, handSearch || show)
 		}
@@ -612,7 +620,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 			reason = blocked
 		}
 		if from != mediafiles.SlotHeld {
-			to := restState(c, from)
+			to := s.restSlot(ctx, &c.sl, from, c.hasFile)
 			// A failed download with no other release and no copy in place goes to a person,
 			// unless the setting says to keep waiting: then it is wanted again and the feed
 			// check and the nightly search keep looking. With a copy it keeps looking for a better one.
@@ -750,7 +758,7 @@ func (s *Searcher) SweepSearching(ctx context.Context, olderThan time.Duration) 
 		if c.sl.LastReason != nil && *c.sl.LastReason == searchingGone {
 			from, why = mediafiles.SlotInLibrary, "a search was cut off; its file is still gone from disk"
 		}
-		to := restState(c, from)
+		to := s.restSlot(ctx, &c.sl, from, c.hasFile)
 		if mediafiles.MoveSlot(ctx, s.Store, sl.ID, to, why, domain.System) == nil {
 			n++
 		}

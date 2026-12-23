@@ -34,6 +34,22 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		by = r.Job.AskedBy
 	}
 	id, err := m.Grab(ctx, r.Job.Subject.ID, int64(relID), by)
+	var sg staleGrab
+	if errors.As(err, &sg) {
+		// The Slot this Job is named after moved on: a pack is still sent, now named
+		// after another Slot it was chosen for and not turned down for meanwhile.
+		var rel domain.Release
+		if database.Get(ctx, m.Store.Read(), "releases", int64(relID), &rel) == nil {
+			only := sources.TurnedDownSlots(rel)
+			rest := slices.DeleteFunc(m.alsoChosen(ctx, r.Job.Subject.ID, int64(relID)), func(id int64) bool {
+				return slices.Contains(only, id) || rel.State == "turned_down" && len(only) == 0
+			})
+			if len(rest) > 0 {
+				r.Job.Subject = &domain.Subject{Type: "slot", ID: rest[0]}
+				id, err = m.Grab(ctx, rest[0], int64(relID), by)
+			}
+		}
+	}
 	var wait *spaceNotice
 	if errors.As(err, &wait) {
 		r.SetResult(map[string]any{"space_wait": wait})
@@ -66,7 +82,6 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		r.SetResult(map[string]any{"not_sent": err.Error()})
 		return nil
 	}
-	var sg staleGrab
 	if errors.As(err, &sg) {
 		// The choice this Job was made for was replaced (or its title deleted): the
 		// new choice has its own Job, so this one ends without touching the Slot.
@@ -82,6 +97,7 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 			m.publish("slot", map[string]any{"id": r.Job.Subject.ID, "state": mediafiles.SlotNeedsADecision, "reason": reason, "not_sent": true})
 			m.notSentEvent(ctx, r.Job.Subject.ID, int64(relID), rr.msg, domain.Actor{Kind: "job", ID: r.Job.ID})
 		}
+		m.freeOthers(ctx, r.Job.Subject.ID, int64(relID), rr.msg, domain.Actor{Kind: "job", ID: r.Job.ID})
 		r.SetResult(map[string]any{"not_sent": rr.msg})
 		return nil
 	}
@@ -494,31 +510,19 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 // sent and a search can pick it again.
 func (m *Manager) giveUp(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor, extra ...map[string]any) {
 	m.giveUpOne(ctx, slotID, releaseID, reason, turnDown, by, extra...)
-	// A season pack is one grab for many Slots: the others chosen for the same
-	// Release would wait forever for a send that will not come.
-	rows, err := m.Store.Read().QueryContext(ctx, `SELECT id FROM slots WHERE state = 'chosen' AND chosen_release_id = ? AND id <> ?
-		AND NOT EXISTS (SELECT 1 FROM jobs j WHERE j.kind = 'grab' AND j.state IN ('queued', 'running')
-			AND json_extract(j.subject, '$.id') = slots.id AND json_extract(j.params, '$.release_id') = ?)
-		AND NOT EXISTS (SELECT 1 FROM downloader_attempts a WHERE a.state = 'pending' AND a.release_id = ?
-			AND EXISTS (SELECT 1 FROM json_each(a.slot_snapshots) x WHERE json_extract(x.value, '$.id') = slots.id))`, releaseID, slotID, releaseID, releaseID)
-	if err != nil {
-		return
-	}
-	var rest []int64
-	for rows.Next() {
-		var id int64
-		if rows.Scan(&id) == nil {
-			rest = append(rest, id)
-		}
-	}
-	rows.Close()
-	for _, id := range rest {
+	m.freeOthers(ctx, slotID, releaseID, reason, by)
+}
+
+// freeOthers puts the other Slots a grab was for back to wanted at once with the
+// reason it ended, since no send will come for them.
+func (m *Manager) freeOthers(ctx context.Context, slotID, releaseID int64, reason string, by domain.Actor) {
+	for _, id := range m.alsoChosen(ctx, slotID, releaseID) {
 		m.giveUpOne(ctx, id, releaseID, reason, false, by)
 	}
 }
 
 func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor, extra ...map[string]any) {
-	freed := false
+	freed, to := false, mediafiles.SlotWanted
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
 		res, err := tx.ExecContext(ctx, "UPDATE slots SET chosen_release_id = NULL WHERE id = ? AND state = 'chosen' AND chosen_release_id = ?", slotID, releaseID)
 		if err != nil {
@@ -546,12 +550,18 @@ func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason
 		if _, err := tx.ExecContext(ctx, "UPDATE slots SET active_download_id = NULL WHERE id = ? AND active_download_id IS NOT NULL AND "+endedDownloadSQL("slots.active_download_id"), slotID); err != nil {
 			return err
 		}
-		return mediafiles.MoveSlotTx(tx, slotID, mediafiles.SlotWanted, "not sent: "+reason, by)
+		// One that still runs keeps it: the Slot goes back to waiting for it.
+		if _, active, _, err := mediafiles.SlotDownloadTx(tx, slotID); err != nil {
+			return err
+		} else if active.Valid {
+			to = mediafiles.SlotStalled
+		}
+		return mediafiles.MoveSlotTx(tx, slotID, to, "not sent: "+reason, by)
 	})
 	if err != nil || !freed {
 		return
 	}
-	m.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotWanted, "reason": reason, "not_sent": true})
+	m.publish("slot", map[string]any{"id": slotID, "state": to, "reason": reason, "not_sent": true})
 	m.notSentEvent(ctx, slotID, releaseID, reason, by, extra...)
 	if turnDown && m.OnFailed != nil {
 		m.OnFailed(ctx, slotID)

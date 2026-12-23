@@ -128,10 +128,12 @@ The last answer is saved, so a restart does not check before it is due. One chec
 Before changing stored data, HolyArrs:
 
 1. Checks there is room for a copy and the update. If not, nothing changes. Skip with `HOLYARRS_SKIP_SPACE_CHECK=yes`.
-2. Copies each database to `backups`, checks the copy and writes a sha256 file beside it. After 3 failed copies, nothing changes.
-3. Runs each update step on its own and checks it. A failed step is undone; finished steps stay. Start the same version again to carry on from the failed step with the same copy.
+2. Copies each database to `backups`, checks the copy for up to 30 seconds and writes a sha256 file beside it. After 3 failed copies, nothing changes.
+3. Runs each update step on its own, then checks what the steps changed. A failed step is undone; finished steps stay. Start the same version again to carry on from the failed step with the same copy.
 
-After the first good start the copy becomes `holyarrs-backup-pre-update-<time>.zip`, described like "before updating from 1.1.0 to 1.2.0". It shows in **Settings > Backups** and `holyarrs restore --list`. The newest 3 are kept; the backup schedule never removes them. A fresh install or an update that leaves the data alone makes none. This copy is made even when **Settings > Backups > How often** is **Off**.
+Once the app is open again, the copy becomes `holyarrs-backup-pre-update-<time>.zip`, described like "before updating from 1.1.0 to 1.2.0". It shows in **Settings > Backups** and `holyarrs restore --list`. The newest 3 are kept; the backup schedule never removes them. A fresh install or an update that leaves the data alone makes none. On a large library this takes several minutes in the background. Go back within that time and the older version makes the file first, so its page takes longer to appear. Going back checks the whole backup, which also takes a while on a large library.
+
+With **Settings > Backups > How often** on **Off**, the copy still guards the update but is removed once the app is open.
 
 </details>
 

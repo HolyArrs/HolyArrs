@@ -78,9 +78,9 @@ type Current struct {
 	Group      string
 	Fix        int
 	ImportedAt time.Time
-	// Download is the name of the download the file came from ("": not
-	// known); a Release of the same name is never better (sameRelease).
-	Download string
+	// Download names the download the file came from, Release the file itself
+	// ("": not known); a Release of either name is never better (sameRelease).
+	Download, Release string
 	// Protocol is the protocol the file was downloaded on ("": not known,
 	// such as files from before it was stored or added by hand).
 	Protocol string
@@ -122,6 +122,7 @@ type SlotSet struct {
 	// their lengths is known (RuntimeMinutes 0): the fake-size floor then
 	// counts Checks.EpisodeMinutes for each.
 	FloorEpisodes int
+	OtherCopy     int // what another copy of the Item takes (see OtherCopies)
 	// Checks are the early and fake-size checks (4.3.5); the zero value
 	// checks nothing.
 	Checks Checks
@@ -697,6 +698,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 		v.Step = &StepRef{Index: idx, Name: step}
 		v.add("step", "allowed", "pass", StepWord(step)+" is allowed", 0)
 	}
+	v.leaveToOtherCopy(rel, rules, set.OtherCopy)
 
 	// 4. Better than what we have.
 	if set.Current != nil && v.Step != nil {

@@ -2942,5 +2942,6 @@
 	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
 	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
-	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks"
+	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks",
+	"server.mediafiles.is-left-to-the-other-copy": "{step} is left to the other copy; this 4K copy waits for 2160p"
 }

@@ -305,8 +305,19 @@ func dangerousDownloads(ctx context.Context, db *sql.DB) ([]dangerousPair, error
 // updateJudgedTx records a new verdict on a Release that is already stored:
 // its state follows the verdict unless it is chosen, its verdict for this
 // Slot is merged in, the Slots it matched are added to, and the Slots it was
-// chosen or held for stay listed.
-func updateJudgedTx(tx *sql.Tx, releaseID int64, state string, hold *time.Time, v mediafiles.Verdict, bySlot map[string]any, by domain.Actor) error {
+// chosen or held for stay listed. A Release another Version or album still
+// waits on keeps waiting: only what was judged for slotID is merged in.
+func updateJudgedTx(tx *sql.Tx, releaseID, slotID int64, state string, hold *time.Time, v mediafiles.Verdict, bySlot map[string]any, by domain.Actor) error {
+	if state != "held" {
+		if _, waits, err := mediafiles.WaitersTx(tx, releaseID, slotID); err != nil {
+			return err
+		} else if waits {
+			_, err := tx.Exec(`UPDATE releases SET verdict = json_set(verdict, '$.by_slot', json_patch(COALESCE(json_extract(verdict, '$.by_slot'), '{}'), json(?))),
+				matched_slot_ids = (SELECT json_group_array(value) FROM (SELECT value FROM json_each(matched_slot_ids) UNION SELECT value FROM json_each(?))),
+				updated_at = ?, updated_by = ? WHERE id = ?`, jsonText(bySlot), jsonText(nonNil(v.SlotIDs)), database.FormatTime(time.Now()), actorText(by), releaseID)
+			return err
+		}
+	}
 	_, err := tx.Exec(`UPDATE releases SET state = CASE WHEN state = 'chosen' THEN state ELSE ? END,
 					hold_until = CASE WHEN state = 'chosen' THEN hold_until ELSE ? END,
 					verdict = json_patch(json_patch(json_set(json(?), '$.by_slot', json_patch(COALESCE(json_extract(verdict, '$.by_slot'), '{}'), json(?))),

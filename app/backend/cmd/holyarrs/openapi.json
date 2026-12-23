@@ -31221,6 +31221,48 @@
         "x-holyarrs-scope": "read"
       }
     },
+    "/api/v1/releases/check/{id}/files/{rid}": {
+      "get": {
+        "description": "Lists the files of one release a check found, read from that release's own .torrent the same way as /release-files/{id}: files (at most 500, each path and size), total, or reason when there is no list. Nothing is sent to a Downloader or stored. 410 while the check runs or when its results are no longer kept.",
+        "parameters": [
+          {
+            "description": "The release check id (its Job id).",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          },
+          {
+            "description": "The release's id in the check's list.",
+            "in": "path",
+            "name": "rid",
+            "required": true,
+            "schema": {
+              "format": "int64",
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The files, or the reason there is no list."
+          },
+          "404": {
+            "description": "No release check with that id, or the check has no such release."
+          },
+          "410": {
+            "description": "The check is still running, or its results are no longer kept."
+          }
+        },
+        "summary": "The files inside a checked torrent release",
+        "x-holyarrs-part": "movies",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/releases/check/{id}/pick": {
       "post": {
         "description": "Body {release_id, title_id, force}. Once the movie is added, the release is judged again for its Slot, stored and chosen like a pick by hand. A failed one needs force. 410 when the check is no longer kept.",
@@ -38797,6 +38839,22 @@
               ],
               "type": "string"
             }
+          },
+          {
+            "description": "Optional: with brief=1, each title comes as a short entry (id, kind, name, artwork, dates, slot states) in place of its full Versions and Slots.",
+            "in": "query",
+            "name": "brief",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "description": "Optional, with brief=1 only: lists the brief entries (id, kind, name, artwork, dates, slot states) of these titles alone, up to 500 title ids joined by commas, so a page can read its own rows' posters without the whole Library. The same filters apply; ids that are unknown or hidden are left out. Cannot be combined with q.",
+            "in": "query",
+            "name": "ids",
+            "schema": {
+              "type": "string"
+            }
           }
         ],
         "responses": {
@@ -38826,7 +38884,7 @@
                 }
               }
             },
-            "description": "The search has more than 256 characters or 16 words."
+            "description": "The search has more than 256 characters or 16 words, or ids is not a list of up to 500 title ids with brief=1 and no q."
           }
         },
         "summary": "List the Library",
