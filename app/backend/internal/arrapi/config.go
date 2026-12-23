@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"io"
 	"log"
+	"maps"
 	"math"
 	"net/http"
 	"reflect"
@@ -77,12 +78,6 @@ type sideConfig struct {
 	delay obj
 	sizes []obj
 	media obj
-	// only, when set, limits fold to the one kind of setting that was just
-	// sent ("delay", "sizes" or "media"), so a settings call does not apply
-	// the others again. steps, when set, limits the sizes to the quality
-	// steps whose rows that call changed.
-	only  string
-	steps map[string]bool
 }
 
 func (h *handler) loadConfig(ctx context.Context) (sideConfig, error) {
@@ -105,7 +100,7 @@ func (h *handler) loadConfig(ctx context.Context) (sideConfig, error) {
 
 // fold puts what c maps onto into a Pick rules body.
 func (c sideConfig) fold(b *mediafiles.PickRulesBody) {
-	if d := c.delay; d != nil && (c.only == "" || c.only == "delay") {
+	if d := c.delay; d != nil {
 		usenet, torrent := flag(d["enableUsenet"], true), flag(d["enableTorrent"], true)
 		prefer, _ := d["preferredProtocol"].(string)
 		switch {
@@ -119,21 +114,17 @@ func (c sideConfig) fold(b *mediafiles.PickRulesBody) {
 		b.Protocol = mediafiles.ProtocolRule{Prefer: prefer, WaitMinutesTorrent: waitOf(d["torrentDelay"]),
 			WaitMinutesUsenet: waitOf(d["usenetDelay"]), SkipWaitAtGoodEnough: flag(d["bypassIfHighestQuality"], false)}
 	}
-	if c.sizes != nil && (c.only == "" || c.only == "sizes") {
+	if c.sizes != nil {
 		limits := map[string]mediafiles.SizeLimit{}
 		for k, v := range b.SizeLimits {
 			limits[k] = v
 		}
 		for step, l := range stepLimits(c.sizes) {
-			// A row the call left as it was says nothing new: the limit a
-			// rule already has for its step (one an import brought) stays.
-			if c.steps == nil || c.steps[step] {
-				limits[step] = l
-			}
+			limits[step] = l
 		}
 		b.SizeLimits = limits
 	}
-	if c.media != nil && (c.only == "" || c.only == "media") {
+	if c.media != nil {
 		if mode, ok := properModes[strOf(c.media["downloadPropersAndRepacks"])]; ok {
 			b.ProperPolicy = mediafiles.ProperPolicy{Mode: mode}
 		}
@@ -197,35 +188,84 @@ func stepLimits(rows []obj) map[string]mediafiles.SizeLimit {
 	return out
 }
 
-// changedSteps are the quality steps of the rows in now that differ from
-// the same row of prev, which is how a settings call that sends back the
-// table it read changes no Pick rules.
-func changedSteps(prev, now []obj) map[string]bool {
-	was := map[int64]string{}
-	for _, row := range prev {
-		b, _ := json.Marshal(row)
-		was[int64(num(row["id"]))] = string(b)
+// listedConfig is loadConfig with the values the side lists for what it was
+// never sent, so sending those back counts as no change.
+func (h *handler) listedConfig(ctx context.Context) (sideConfig, error) {
+	c, err := h.loadConfig(ctx)
+	if err != nil {
+		return c, err
 	}
-	steps := map[string]bool{}
-	for _, row := range now {
-		if b, _ := json.Marshal(row); was[int64(num(row["id"]))] == string(b) {
-			continue
-		}
-		q, _ := row["quality"].(obj)
-		steps[library.QualityStep(cmpOr(strOf(q["name"]), strOf(row["title"])))] = true
+	if c.delay == nil {
+		c.delay = defaultDelay()
 	}
-	return steps
+	if c.media == nil {
+		c.media = defaultMedia()
+	}
+	c.sizes, err = h.currentSizes(ctx)
+	return c, err
 }
 
-// refold applies one kind of this side's settings to every Pick rules body
-// it was sent. A body the checks refuse is logged and left as it was. steps
-// limits the sizes to the steps a call changed (nil: all).
-func (h *handler) refold(ctx context.Context, r *http.Request, kind string, steps map[string]bool) error {
+// foldImported puts on an imported body only what differs between was and c:
+// what an app sends back as it read it, or a switch that means nothing here,
+// leaves the sizes, waits and re-release rule the import or the owner set.
+func (c sideConfig) foldImported(b *mediafiles.PickRulesBody, was sideConfig) {
+	var before, after mediafiles.PickRulesBody
+	was.fold(&before)
+	c.fold(&after)
+	if a, o := after.Protocol, before.Protocol; a != o {
+		if a.Prefer != o.Prefer {
+			b.Protocol.Prefer = a.Prefer
+		}
+		if a.WaitMinutesTorrent != o.WaitMinutesTorrent {
+			b.Protocol.WaitMinutesTorrent = a.WaitMinutesTorrent
+		}
+		if a.WaitMinutesUsenet != o.WaitMinutesUsenet {
+			b.Protocol.WaitMinutesUsenet = a.WaitMinutesUsenet
+		}
+		if a.SkipWaitAtGoodEnough != o.SkipWaitAtGoodEnough {
+			b.Protocol.SkipWaitAtGoodEnough = a.SkipWaitAtGoodEnough
+		}
+	}
+	if after.ProperPolicy != before.ProperPolicy {
+		b.ProperPolicy = after.ProperPolicy
+	}
+	limits, old := maps.Clone(b.SizeLimits), importedLimits(was.sizes)
+	if limits == nil {
+		limits = map[string]mediafiles.SizeLimit{}
+	}
+	for step, l := range importedLimits(c.sizes) {
+		if l != old[step] {
+			limits[step] = l
+		}
+	}
+	if len(limits) > 0 {
+		b.SizeLimits = limits
+	}
+}
+
+// importedLimits reads a size table as an import does, preferred sizes too.
+func importedLimits(rows []obj) map[string]mediafiles.SizeLimit {
+	l := make([]library.OldQualitySize, 0, len(rows))
+	for _, row := range rows {
+		q, _ := row["quality"].(obj)
+		l = append(l, library.OldQualitySize{Quality: cmpOr(strOf(q["name"]), strOf(row["title"])),
+			Min: num(row["minSize"]), Max: num(row["maxSize"]), Preferred: num(row["preferredSize"])})
+	}
+	return library.OldSizeLimits(l)
+}
+
+// refold applies this side's settings to every Pick rules body it was sent,
+// and to imported ones what changed since was. A body the checks refuse is
+// logged and left as it was.
+func (h *handler) refold(ctx context.Context, r *http.Request, was sideConfig) error {
 	c, err := h.loadConfig(ctx)
 	if err != nil {
 		return err
 	}
-	c.only, c.steps = kind, steps
+	now, err := h.listedConfig(ctx)
+	if err != nil {
+		return err
+	}
 	ps, pushed, err := h.listedProfiles(ctx)
 	if err != nil {
 		return err
@@ -235,7 +275,11 @@ func (h *handler) refold(ctx context.Context, r *http.Request, kind string, step
 			continue
 		}
 		body := p.Body
-		c.fold(&body)
+		if importedApp(p) != "" {
+			now.foldImported(&body, was)
+		} else {
+			c.fold(&body)
+		}
 		if reflect.DeepEqual(body, p.Body) {
 			continue
 		}
@@ -246,52 +290,18 @@ func (h *handler) refold(ctx context.Context, r *http.Request, kind string, step
 	return nil
 }
 
-// saveAndFold stores one settings object and applies it to the Pick rules
-// this side was sent. What a call sends back unchanged is stored again but
-// applied to nothing, so reading a table and writing it back never undoes
-// what an import or the owner set on the rules.
+// saveAndFold stores one settings object and applies the side's settings.
 func (h *handler) saveAndFold(w http.ResponseWriter, r *http.Request, kind string, v any) bool {
-	ctx := r.Context()
-	steps, same, err := h.whatChanged(ctx, kind, v)
+	was, err := h.listedConfig(r.Context())
 	if err == nil {
-		err = saveConfig(ctx, h.Store, h.side, kind, v, actor(r))
+		err = saveConfig(r.Context(), h.Store, h.side, kind, v, actor(r))
 	}
-	if err == nil && !same {
-		err = h.refold(ctx, r, kind, steps)
+	if err == nil {
+		err = h.refold(r.Context(), r, was)
 	}
 	if err != nil {
 		internalError(w, err)
 		return false
 	}
 	return true
-}
-
-// whatChanged compares a settings object with the one stored (or, never
-// sent, the one listed): same when nothing differs, and for sizes the steps
-// whose rows differ.
-func (h *handler) whatChanged(ctx context.Context, kind string, v any) (steps map[string]bool, same bool, err error) {
-	if kind == "sizes" {
-		now, _ := v.([]obj)
-		prev, err := h.currentSizes(ctx)
-		if err != nil {
-			return nil, false, err
-		}
-		steps = changedSteps(prev, now)
-		return steps, len(steps) == 0, nil
-	}
-	var prev any
-	found, err := readConfig(ctx, h.Store, h.side, kind, &prev)
-	if err != nil {
-		return nil, false, err
-	}
-	if !found {
-		// Never sent: the app reads back its defaults, and sending those
-		// back is no change.
-		if prev = defaultMedia(); kind == "delay" {
-			prev = []obj{defaultDelay()}
-		}
-	}
-	was, _ := json.Marshal(prev)
-	now, _ := json.Marshal(v)
-	return nil, string(was) == string(now), nil
 }
