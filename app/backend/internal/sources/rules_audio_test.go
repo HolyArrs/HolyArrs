@@ -112,3 +112,46 @@ func TestJudge_RulesLanguageBeatsDual(t *testing.T) {
 		})
 	}
 }
+
+// A file in place that holds a wanted language is not replaced by a higher DUAL
+// that shows none; one that lacks it still is, and so is one in ITA by a better ITA.
+func TestJudge_DualNeverReplacesTheWantedLanguage(t *testing.T) {
+	ctx := context.Background()
+	const dual, ita = "Dune.Part.Two.2024.DUAL.1080p.WEB.H264-NEW", "Dune.Part.Two.2024.ITA.1080p.WEB.H264-NEW"
+	for _, c := range []struct {
+		name, tracks, release string
+		original              bool
+		passed                bool
+	}{
+		{"DUAL over Italian", `["it","en"]`, dual, false, false},
+		{"ITA over Italian", `["it","en"]`, ita, false, true},
+		{"ITA over English", `["en"]`, ita, false, true},
+		{"DUAL over English", `["en"]`, dual, false, true},
+		{"DUAL over Italian, original fine", `["it","en"]`, dual, true, true},
+	} {
+		t.Run(c.name, func(t *testing.T) {
+			f := seed(t, "http://127.0.0.1:1/api")
+			c0, err := (&Searcher{Store: f.s}).loadSlot(ctx, f.slotID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			exec(t, f, `UPDATE pick_rules SET body = json_set(body, '$.language', json(?))`, `{"wanted":["it"],"original_ok":`+strconv.FormatBool(c.original)+`}`)
+			exec(t, f, `INSERT INTO files (slot_ids, version_id, relative_path, size, added_at, quality, languages, media_info, origin, placed_by, role, state, created_at, updated_at, created_by, updated_by, release_name)
+				VALUES ('[]', ?, 'old.mkv', 900000000, '2020-01-01T00:00:00Z', '{}', '[]', json_object('audio_languages', json(?), 'audio_unknown', json('false')), 'imported', 'move', 'main', 'present', '2020-01-01T00:00:00Z', '2020-01-01T00:00:00Z', ?, ?, 'Dune.Part.Two.2024.ITA.720p.HDTV.x264-OLD')`,
+				c0.ver.ID, c.tracks, actorText(domain.System), actorText(domain.System))
+			exec(t, f, `UPDATE slots SET state = 'better_wanted', file_id = (SELECT max(id) FROM files) WHERE id = ?`, f.slotID)
+			sr := &Searcher{Store: f.s}
+			sl, err := sr.loadSlot(ctx, f.slotID)
+			if err != nil {
+				t.Fatal(err)
+			}
+			_, vs, err := sr.judgeAll(ctx, sl, []found{{src: domain.Source{ID: f.srcID}, item: Item{Title: c.release, Protocol: "torrent"}}}, true, true, false)
+			if err != nil {
+				t.Fatal(err)
+			}
+			if vs[0].Passed != c.passed {
+				t.Errorf("passed %v, want %v: %+v", vs[0].Passed, c.passed, vs[0].Reasons)
+			}
+		})
+	}
+}
