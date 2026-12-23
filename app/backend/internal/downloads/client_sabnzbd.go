@@ -352,16 +352,30 @@ func (s *Sabnzbd) Remove(ctx context.Context, id string, deleteFiles bool) error
 	}
 	_, qerr := s.call(ctx, "queue", url.Values{"name": {"delete"}, "value": {id}, "del_files": {del}}, true)
 	if qerr != nil && !errors.Is(qerr, errSabNo) {
+		if s.jobGone(ctx, id, qerr) {
+			return ErrNotFound
+		}
 		return qerr
 	}
 	_, herr := s.call(ctx, "history", url.Values{"name": {"delete"}, "value": {id}, "del_files": {del}, "archive": {"0"}}, true)
-	if herr != nil && !errors.Is(herr, errSabNo) {
+	if herr != nil && !errors.Is(herr, errSabNo) && !s.jobGone(ctx, id, herr) {
 		return herr
 	}
 	if qerr != nil && herr != nil {
 		return ErrNotFound
 	}
 	return nil
+}
+
+// jobGone reports whether a delete failed with err only because the job is
+// not there. Decypharr has one list for queue and history, so the first delete
+// takes the job and the next one is answered with a 500.
+func (s *Sabnzbd) jobGone(ctx context.Context, id string, err error) bool {
+	if unreachable(err) {
+		return false
+	}
+	_, err = s.Get(ctx, id)
+	return errors.Is(err, ErrNotFound)
 }
 
 func (s *Sabnzbd) call(ctx context.Context, mode string, q url.Values, keyed bool) ([]byte, error) {
