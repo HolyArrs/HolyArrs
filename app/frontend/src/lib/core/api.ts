@@ -267,14 +267,10 @@ export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: ()
 			shared.clear();
 		},
 		changes: () => changes,
-		forget: () => {
-			shared.clear();
+		/** Clears the shared answers; addresses starting with one of `keep` stay. */
+		forget: (keep: readonly string[] = []) => {
+			for (const k of shared.keys()) if (!keep.some((p) => k.startsWith(p))) shared.delete(k);
 			dropEarly();
-		},
-		forgetPrefix: (prefixes: string[]) => {
-			for (const k of shared.keys()) {
-				if (prefixes.some((p) => k.startsWith(p))) shared.delete(k);
-			}
 		},
 		/** With `lend`, a finished answer is shared even when the server said no-cache (a warm-up the page will use at once); unfinished answers never are. */
 		warm<T>(path: string, keep: number, lend = false): Promise<T> {
