@@ -205,7 +205,6 @@
 		return () => clearTimeout(waited);
 	});
 	// Page layouts picked with ?look=1|2|3 (0 is the plain page). All three follow the music artist page (short banner fading into a tinted page, photo line, slim bar, figures, numbered list, About card), made for movies: 1 the Known-for still, 2 the Known-for trailers playing muted, 3 a slow reel of Known-for stills.
-	const VIEWS = [{ value: 0, label: 'Now' }, { value: 1, label: 'A1 · Still' }, { value: 2, label: 'A2 · Trailers' }, { value: 3, label: 'A3 · Reel' }];
 	const view: number = 2;
 	const photo = $derived(data?.person.profile || wiki.image || '');
 	const yearsLine = $derived.by(() => {

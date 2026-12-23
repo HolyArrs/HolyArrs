@@ -436,7 +436,7 @@
 			<button type="button" role="radio" aria-checked={follows === k} class:on={follows === k} onclick={() => pickFollows(k)} data-testid="cal-follows-{k}">
 				<span class="tick" aria-hidden="true">{#if follows === k}<Icon name="check" size={16} />{/if}</span>
 				<span class="sw"><b>{followsWords[k].label}</b><span>{followsWords[k].text}</span></span>
-				<span class="n" aria-label="{followsCount[k]} {followsCount[k] === 1 ? 'date' : 'dates'} in view">{followsCount[k]}</span>
+				<span class="n" aria-label={t(followsCount[k] === 1 ? 'discover.calendar.dateInView' : 'discover.calendar.datesInView', { n: followsCount[k] })}>{followsCount[k]}</span>
 			</button>
 		{/each}
 	</div>

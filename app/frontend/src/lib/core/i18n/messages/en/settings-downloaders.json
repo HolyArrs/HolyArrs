@@ -206,5 +206,6 @@
 	"settings.downloaders.completedKeep": "Keep it and keep showing it",
 	"settings.downloaders.folderPaths": "Path mapping",
 	"settings.downloaders.colTheirs": "What {app} sees",
-	"settings.downloaders.colOurs": "What HolyArrs sees"
+	"settings.downloaders.colOurs": "What HolyArrs sees",
+	"settings.downloaders.builtInHead": "HolyArrs Built-in"
 }
