@@ -12,7 +12,8 @@ import {
 	titleChoices,
 	matchTitles,
 	titleIndex,
-	clampOption,
+	followOption,
+	hasSearch,
 	oncePer,
 	optionTitle,
 	missing,
@@ -262,15 +263,32 @@ describe('langName', () => {
 		normalize.mockRestore();
 		compare.mockRestore();
 	});
-	it('the title filter keeps the arrow-key place inside a list that shrank', () => {
+	it('the title filter reads the title at an arrow-key place', () => {
 		const shown = [{ id: 7 }, { id: 9 }];
 		expect(optionTitle(0, shown)).toBe(0);
 		expect(optionTitle(2, shown)).toBe(9);
 		expect(optionTitle(5, shown)).toBeUndefined();
 		expect(optionTitle(-1, shown)).toBeUndefined();
-		expect(clampOption(5, 2)).toBe(2);
-		expect(clampOption(1, 2)).toBe(1);
-		expect(clampOption(-1, 2)).toBe(-1);
+	});
+	it('the arrow-key place follows its title when a refresh changes the list', () => {
+		const before = [{ id: 3 }, { id: 5 }, { id: 7 }, { id: 9 }];
+		// An earlier title left: the place moves up with the title it was on.
+		expect(followOption(3, before, [{ id: 3 }, { id: 7 }, { id: 9 }])).toBe(2);
+		// A title came in ahead of it: the place moves down.
+		expect(followOption(2, before, [{ id: 1 }, { id: 3 }, { id: 5 }])).toBe(3);
+		// Its own title left: the place clears, and Enter falls back to what was typed.
+		expect(followOption(4, before, [{ id: 3 }, { id: 5 }])).toBe(-1);
+		// All of them and no place stay as they are.
+		expect(followOption(0, before, [])).toBe(0);
+		expect(followOption(-1, before, [{ id: 3 }])).toBe(-1);
+	});
+	it('punctuation alone is nothing to search for', () => {
+		expect(hasSearch('?')).toBe(false);
+		expect(hasSearch(' - ')).toBe(false);
+		expect(hasSearch('')).toBe(false);
+		expect(hasSearch('&')).toBe(true);
+		expect(hasSearch('é')).toBe(true);
+		expect(hasSearch('2015')).toBe(true);
 	});
 	it('the title filter matches every typed word and lists only the first matches', () => {
 		const titles = [{ name: 'Ángel Falls' }, { name: 'The Angel' }, { name: 'Bambi' }, { name: 'Fallen Angels' }];
