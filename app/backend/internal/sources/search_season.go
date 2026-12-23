@@ -290,6 +290,9 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 	sq.other = s.nameAsk(ctx, ti, hand)
 	s.addNames(ctx, &sq, ti, ver.AudioLanguages)
 	pinWords(&sq, words)
+	if !show && !hand {
+		sq.slots = targets
+	}
 	// ask runs every search of this season against one pass of Sources.
 	ask := func(pass askPass) (asked, error) {
 		var a asked
@@ -409,7 +412,7 @@ func (s *Searcher) HandleSeason(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	answered, note := got.answered, got.note
-	if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok {
+	if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok && len(picks) == 0 {
 		rest(reason)
 		return s.endNoAnswer(ctx, r, by, ti.ID, targets[0], reason, noted(data, note), got.skipped, failed, hand || show)
 	}

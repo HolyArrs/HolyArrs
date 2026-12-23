@@ -138,7 +138,7 @@ More in [Troubleshooting](../../help/troubleshooting/).
 
 | Setting | What it does | Default | Change it when |
 |---|---|---|---|
-| Use it for | **RSS monitoring** checks this Indexer regularly for new Releases. Turn it on for at least one enabled Indexer or only searches will find new Releases. **Automatic searches** lets HolyArrs ask it on its own. **Choose a release** lets you ask it from a title page. RSS feeds support only **RSS monitoring** | | An Indexer is slow or noisy |
+| Use it for | **RSS monitoring** checks this Indexer regularly for new Releases. Turn it on for at least one enabled Indexer or only searches will find new Releases. **Automatic searches** lets HolyArrs ask it on its own. **Choose a release** lets you ask it from a title page. RSS feeds support only **RSS monitoring**; a Release from one that lost to a better one is still used when that download fails | | An Indexer is slow or noisy |
 | Media | Which kinds of title it is asked about: movies, TV shows, music | | A site carries one kind only |
 | Only when the others find nothing | Movie, episode, season and album searches ask this Indexer only when your other Indexers give no Release that passes the Quality Rules, or none of them answers. Check releases, **RSS monitoring** and a list you open in Choose a release still ask it. Sonarr, Radarr and Prowlarr have no such choice: priority there only breaks ties | off | The Indexer allows few searches a day |
 | Priority | 1 to 50. Lower is asked first and wins ties between equal Releases | 25 | You trust one Indexer more |

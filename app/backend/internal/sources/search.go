@@ -273,6 +273,7 @@ func toMap(v any) map[string]any {
 }
 
 type found struct {
+	lost  bool // a stored Release that lost a pick before, see feedLosers
 	src   domain.Source
 	item  Item
 	keys  []string
@@ -418,6 +419,9 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	s.addNames(ctx, &q, ti, c.ver.AudioLanguages)
 	pinWords(&q, words)
 	q.drops = &dropTally{}
+	if !show && !handSearch {
+		q.slots = []int64{slotID}
+	}
 	jobID := r.Job.ID
 	var rels []mediafiles.ReleaseFacts
 	var vs []mediafiles.Verdict
@@ -440,7 +444,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 	var note string
 	winner := -1
 	if reuse, _ := r.Job.Params[reuseParam].(bool); reuse && !show && !handSearch {
-		if prev := s.recentFound(ctx, slotID, now); len(prev) > 0 {
+		if prev := s.recentFound(ctx, c, now); len(prev) > 0 {
 			if err := judge(prev); err != nil {
 				return err
 			}
@@ -547,7 +551,7 @@ func (s *Searcher) Handle(ctx context.Context, r *jobs.Run) error {
 		}
 		answered, note = got.answered, got.note
 
-		if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok {
+		if reason, data, ok, failed := noAnswer(got.failures, answered, got.skipped); ok && winner < 0 {
 			if !show && from != mediafiles.SlotHeld {
 				_ = mediafiles.MoveSlot(ctx, s.Store, slotID, s.restSlot(ctx, &c.sl, from, c.hasFile), reason, by)
 				s.publish("slot", map[string]any{"id": slotID, "state": s.restSlot(ctx, &c.sl, from, c.hasFile), "reason": reason})
