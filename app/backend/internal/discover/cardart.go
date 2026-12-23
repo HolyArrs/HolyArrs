@@ -157,9 +157,9 @@ func (c *CardArt) langsAsked() []string {
 	return out
 }
 
-// libraryCardArt is Home's card pictures for Library titles, by
-// "kind:tmdb id". Titles without a pick are queued for the paced filler
-// (no outside call on the request).
+// Library is the card pictures for Library titles, by "kind:tmdb id".
+// Titles without a fresh pick are queued for the paced filler (no outside
+// call on the request).
 func (c *CardArt) Library(r *http.Request, titles []mediafiles.Title) map[string]metadata.CardArt {
 	lang := metadata.TextLanguage(r)
 	c.NoteLang(lang)
@@ -176,15 +176,17 @@ func (c *CardArt) Library(r *http.Request, titles []mediafiles.Title) map[string
 	missing := false
 	for _, k := range keys {
 		row, ok := got[CardKey(k[0], k[1], lang)]
-		if !ok {
+		if !ok || time.Since(row.at) >= CardArtTTL || (row.HasTitle && row.Logo != "") {
 			missing = true
+		}
+		if !ok {
 			row, ok = got[CardKey(k[0], k[1], "en")]
 		}
 		if ok {
 			out[k[0]+":"+k[1]] = row.CardArt
 		}
 	}
-	// Queue whenever the requested language is missing, even if an English fallback was served.
+	// Queue whenever the requested language is missing or stale, even if an English fallback was served.
 	if missing {
 		c.QueueItems(context.WithoutCancel(r.Context()), items)
 	}
@@ -212,8 +214,10 @@ func (c *CardArt) Lookup(r *http.Request, kind string, backdrops map[string]stri
 	missing := false
 	for id := range backdrops {
 		row, ok := got[CardKey(kind, id, lang)]
-		if !ok {
+		if !ok || time.Since(row.at) >= CardArtTTL || (row.HasTitle && row.Logo != "") {
 			missing = true
+		}
+		if !ok {
 			row, ok = got[CardKey(kind, id, "en")]
 		}
 		if ok {
@@ -224,7 +228,7 @@ func (c *CardArt) Lookup(r *http.Request, kind string, backdrops map[string]stri
 			out[id] = p
 		}
 	}
-	// Queue whenever the requested language is missing, even if an English fallback was served.
+	// Queue whenever the requested language is missing or stale, even if an English fallback was served.
 	if missing {
 		c.QueueItems(context.WithoutCancel(r.Context()), items)
 	}
@@ -296,11 +300,20 @@ func (c *CardArt) QueueItems(ctx context.Context, all []engine.Item) {
 // the pick. A busy or missing source stops the run; the next pool build
 // queues what is left.
 func (c *CardArt) drain(ctx context.Context) {
+	cleared := false
 	defer func() {
-		c.mu.Lock()
-		c.running = false
-		c.mu.Unlock()
+		if !cleared {
+			c.mu.Lock()
+			c.running = false
+			c.mu.Unlock()
+		}
 	}()
+	stop := func() {
+		c.mu.Lock()
+		c.want, c.order, c.running = nil, nil, false
+		cleared = true
+		c.mu.Unlock()
+	}
 	gap := c.Gap
 	if gap <= 0 {
 		gap = cardArtGap
@@ -308,6 +321,8 @@ func (c *CardArt) drain(ctx context.Context) {
 	for {
 		c.mu.Lock()
 		if len(c.order) == 0 {
+			c.running = false
+			cleared = true
 			c.mu.Unlock()
 			return
 		}
@@ -320,12 +335,12 @@ func (c *CardArt) drain(ctx context.Context) {
 			continue
 		}
 		if c.Metadata == nil {
-			c.dropWants()
+			stop()
 			return
 		}
 		src, ok := metadata.CardArterFor(ctx, c.Metadata())
 		if !ok {
-			c.dropWants()
+			stop()
 			return
 		}
 		lctx, cancel := context.WithTimeout(ctx, 20*time.Second)
@@ -340,7 +355,7 @@ func (c *CardArt) drain(ctx context.Context) {
 		case err != nil:
 			if errors.Is(err, metadata.ErrRateLimited) || errors.Is(err, metadata.ErrNoAccess) || serverDown(err) || metadata.SourceOff(err) {
 				// The rest would fail the same way; the next pool build asks again.
-				c.dropWants()
+				stop()
 				return
 			}
 			log.Printf("explore: card art %s: %v", k, err)
@@ -350,12 +365,6 @@ func (c *CardArt) drain(ctx context.Context) {
 		_ = c.store(ctx, w, pick)
 		time.Sleep(gap)
 	}
-}
-
-func (c *CardArt) dropWants() {
-	c.mu.Lock()
-	c.want, c.order = nil, nil
-	c.mu.Unlock()
 }
 
 func (c *CardArt) store(ctx context.Context, w cardWant, p metadata.CardArt) error {

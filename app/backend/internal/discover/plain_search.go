@@ -32,6 +32,7 @@ var showGenres = map[string]string{
 func (h *Handlers) plainSearch(w http.ResponseWriter, r *http.Request) {
 	q := WithFilters(ParsePlainWords(r.URL.Query().Get("q")), r.URL.Query())
 	out := map[string]any{"query": q, "titles": []TitleView{}, "more": []ItemView{}}
+	webserver.CacheHeaders(w, "", false)
 	if q.Text == "" && !q.Filtered() {
 		webserver.WriteJSON(w, http.StatusOK, out)
 		return
@@ -114,7 +115,7 @@ func (h *Handlers) plainLibrary(ctx context.Context, r *http.Request, q PlainQue
 	}
 	fillText := TitleTextFiller(r, h.Metadata, picked)
 	var art map[string]metadata.CardArt
-	if h.Explore != nil {
+	if len(picked) > 0 && h.Explore != nil {
 		art = h.Explore.Cards.Library(r, picked)
 	}
 	views := make([]TitleView, 0, len(picked))

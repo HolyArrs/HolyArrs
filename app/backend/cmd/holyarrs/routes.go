@@ -168,7 +168,8 @@ func buildHandlers(s services) *handlers {
 	a.mf.FillTitleViews = func(r *http.Request, ts []mediafiles.Title, views []any) {
 		fillText := discover.TitleTextFiller(r, a.s.Metadata, ts)
 		art := a.explore.Cards.Library(r, ts)
-		for i, t := range ts {
+		for i := 0; i < len(ts) && i < len(views); i++ {
+			t := ts[i]
 			v, ok := views[i].(TitleView)
 			if !ok {
 				continue
@@ -181,7 +182,6 @@ func buildHandlers(s services) *handlers {
 			views[i] = v
 		}
 	}
-	a.mf.CardArt = a.explore.Cards.Library
 	a.watchOn.Metadata = s.Metadata
 	a.signin.Store, a.signin.Metadata, a.signin.ServeArtwork = s.Store, s.Metadata, library.ServeArtwork
 	a.signin.Artwork = func() *library.ArtworkCache {

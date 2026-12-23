@@ -36,8 +36,6 @@ type Deps struct {
 	// AlbumNames hands the albums a search matched to the music picture
 	// warmer; nil for none.
 	AlbumNames func([]AlbumName)
-	// CardArt is the card pictures for the titles (discover).
-	CardArt func(r *http.Request, titles []Title) map[string]metadata.CardArt
 	// RouteUsable says the signed-in person may use the route pattern, so
 	// KidGate leaves the 403 to the permission gate.
 	RouteUsable func(r *http.Request, pattern string) bool
