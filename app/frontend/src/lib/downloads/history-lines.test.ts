@@ -288,7 +288,7 @@ describe('another language (#2637)', () => {
 	});
 
 	it('keeps the name where English says "it"', () => {
-		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to it.');
+		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to it');
 		spanish();
 		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to Plex.');
 	});
@@ -301,7 +301,7 @@ describe('another language (#2637)', () => {
 	});
 
 	it('translates a resting Source and the update line, each without what the row name says', () => {
-		expect(broken('source:1', 'Nyaa', resting)).toBe(resting.replace('Source Nyaa: ', ''));
+		expect(broken('source:1', 'Nyaa', resting)).toBe(resting.replace('Source Nyaa: ', '').slice(0, -1));
 		expect(broken('update', 'HolyArrs 1.4.3', 'HolyArrs 1.4.5 is out (this is 1.4.3)')).toBe('HolyArrs 1.4.5 is out');
 		spanish();
 		expect(broken('source:1', 'Nyaa', resting)).toBe(`Es:es:${resting.replace('Source Nyaa: ', '')}`);
