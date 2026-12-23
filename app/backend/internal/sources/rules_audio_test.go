@@ -155,3 +155,17 @@ func TestJudge_DualNeverReplacesTheWantedLanguage(t *testing.T) {
 		})
 	}
 }
+
+// A pack picked by hand is read with the languages its Source sent, as when it was judged.
+func TestAsJudged_KeepsTheSourceLanguages(t *testing.T) {
+	const name = "Copper.Valley.S01.DUAL.1080p.WEB.H264-OXBOW"
+	it := mediafiles.LanguageRule{Wanted: []string{"it"}}
+	bare := releasename.Parse(name, releasename.Hints{Show: true})
+	stored := toMap(toMap(parseItem(Item{Title: name, Languages: []string{"it", "en"}}, releasename.Hints{Show: true})))
+	if p := asJudged(bare, stored); !it.NameShows(p, "en") {
+		t.Errorf("languages %v, want the Source's Italian", p.Languages)
+	}
+	if p := asJudged(bare, nil); it.NameShows(p, "en") {
+		t.Errorf("languages %v from nowhere", p.Languages)
+	}
+}

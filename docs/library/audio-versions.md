@@ -72,7 +72,7 @@ Searches for a Version also read the language tags in each Release name, such as
 
 Names that show the language come before `MULTI`, `DUAL` and names that show none, whatever their quality or points. To never pick those, turn on **Settings > Searching > Skip Releases that don't name the audio language**.
 
-A Version with no languages follows its Quality Rules the same way, except that one of the wanted languages is enough. A file in a wanted language is never replaced by a `MULTI` or `DUAL` name that does not show one. With **The original language is fine** on, `MULTI` and `DUAL` names count as holding the original, so they are never skipped, and come last only while the rules wait for a picked language. With it off, a name with only `MULTI` is refused unless the title's original language is one you want.
+A Version with no languages follows its Quality Rules the same way, except that one of the wanted languages is enough. A file in a wanted language is never replaced by a `MULTI` or `DUAL` name that does not show one, unless the file is below the smallest size its Quality Rules allow. With **The original language is fine** on, `MULTI` and `DUAL` names count as holding the original, so they are never skipped, and come last only while the rules wait for a picked language. With it off, a name with only `MULTI` is refused unless the title's original language is one you want.
 
 The file's real tracks are still checked on import.
 

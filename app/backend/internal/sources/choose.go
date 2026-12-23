@@ -561,8 +561,7 @@ func (s *Searcher) packSlots(ctx context.Context, rel domain.Release) (out []int
 	if kind != "show" && kind != "artist" {
 		return nil, nil, kind
 	}
-	// The report's audio counts here too, as it did when the Release was judged.
-	p := withSourceAudio(releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Show: kind == "show", Music: kind == "artist"}), Item{Audio: storedAudio(rel.Parsed)})
+	p := asJudged(releasename.Parse(rel.Name, releasename.Hints{Size: rel.Size, Show: kind == "show", Music: kind == "artist"}), rel.Parsed)
 	jr := mediafiles.ReleaseFacts{Name: rel.Name, Parse: p, Size: rel.Size, Protocol: rel.Protocol}
 	ups := s.policyUpgrades(ctx, rel.Name, rel.MatchedSlotIDs)
 	for _, id := range rel.MatchedSlotIDs {
