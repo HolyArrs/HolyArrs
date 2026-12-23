@@ -40528,6 +40528,96 @@
         "x-holyarrs-scope": "write"
       }
     },
+    "/api/v1/titles/{id}/match": {
+      "post": {
+        "description": "Makes the title another movie, show or artist. Its files, Versions and choices stay, no file moves, and what belonged to the old match (names, scores, requests, watched marks, found Releases) goes. An artist's files are placed on the new albums by Jobs that follow.",
+        "operationId": "changeTitleMatch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "id": {
+                    "description": "The right one: tmdb:<number> or imdb:<id> for a movie, tmdb:, tvdb:, tvmaze: or imdb: for a show, mbid:<id> for an artist.",
+                    "example": "tmdb:603",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "title": {
+                      "$ref": "#/components/schemas/TitleView"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The title as it is now."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body or id."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such title, or nothing has that id."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The title is already matched to it, another title in the Library is (title_id says which), it is on the Never-add list, or a search, download or import is under way."
+          }
+        },
+        "summary": "Change which movie, show or artist a title is",
+        "tags": [
+          "Library"
+        ],
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
     "/api/v1/titles/{id}/move": {
       "post": {
         "description": "Plans (apply false) or carries out (apply true) moving the main Version to another Library folder.",

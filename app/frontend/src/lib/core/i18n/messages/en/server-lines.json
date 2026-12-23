@@ -2945,5 +2945,6 @@
 	"server.mediaservers.give-both-sides-of-the-path": "give both sides of the path map, or neither",
 	"server.mediaservers.keep-the-first-path-pair-or": "keep the first path pair or clear the extra path mappings too",
 	"server.mediaservers.use-each-holyarrs-path-only-once": "use each HolyArrs path only once",
-	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks"
+	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks",
+	"server.library.changed-the-match-from-to": "Changed the match from {was} to {t}"
 }

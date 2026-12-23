@@ -88,7 +88,7 @@ export function isIncomplete(v: unknown): boolean {
 }
 
 // Browsing answers that leave out hidden titles.
-const BROWSING = /^\/(explore|discover|search|metadata|titles\/lookup|shows\/lookup)/;
+const BROWSING = /^\/(explore|discover|search|metadata|titles\/lookup|shows\/lookup|music\/artists)/;
 
 // One shared client per page; same-path GETs in flight or fresh are answered from one request.
 export function createClient(fetchFn: FetchFn = (i, o) => fetch(i, o), early: () => EarlyAsks | undefined = bootAsks) {

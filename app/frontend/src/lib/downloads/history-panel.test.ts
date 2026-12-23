@@ -104,6 +104,11 @@ describe('panelView', () => {
 		expect([v.verb.word, v.line]).toEqual(['Renamed', '']);
 		expect(facts(v)).toEqual([['When', 'Today, 10:00 PM'], ['File', 'Blade Runner (1982)/a.mkv'], ['From', 'Blade Runner (1982)/a 720p.mkv']]);
 	});
+	it('a changed match: both names in full, also when they are the same as the title', () => {
+		const v = panelView(one(ev('match_changed', { TitleID: 2, title_name: 'Blade Runner', Actor: { kind: 'user', id: 2 }, actor_name: 'home', Data: { from: 'Blade Runner (1982)', to: 'Blade Runner (2049)' } })), ctx);
+		expect([v.verb.word, v.line]).toEqual(['Changed', 'Now matched to Blade Runner (2049), it was Blade Runner (1982)']);
+		expect(facts(v)).toEqual([['When', 'Today, 10:00 PM'], ['By', 'home']]);
+	});
 	it('an ask for a title not in the Library: no art, Artist, what was asked, By', () => {
 		const v = panelView(one(ev('ask_made', { Summary: 'Maya asked for Tame Impala, every album', Actor: { kind: 'user', id: 3 }, actor_name: 'Maya', Data: { albums: 'every album', artist: 'mbid:x', ask_id: 11, asked_by: 'Maya' } })), ctx);
 		expect([v.verb.word, v.title, v.meta, v.line, v.art]).toEqual(['Asked', 'Tame Impala', 'Artist', 'Every album', null]);

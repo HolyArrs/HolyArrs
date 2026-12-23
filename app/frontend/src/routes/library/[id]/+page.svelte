@@ -8,7 +8,7 @@
 	import { createTitleChoose } from '#lib/mediafiles/index.ts';
 	import { createTitleRemove } from '#lib/mediafiles/index.ts';
 	import { createTitleSearch } from '#lib/mediafiles/index.ts';
-	import { LeavingBadge } from '#lib/mediafiles/index.ts';
+	import { ChangeMatchSheet, LeavingBadge } from '#lib/mediafiles/index.ts';
 	import '#lib/ui/title-page.css';
 	import { extrasIdOf } from '#lib/ui/library-art.ts';
 	import PageLoader from '#lib/ui/PageLoader.svelte';
@@ -250,12 +250,14 @@
 		{ label: tr('shows.page.renameFiles'), icon: 'copy', onselect: removeFlow.openRename },
 		{ label: tr('movies.versions.add'), icon: 'plus', onselect: versionsFlow.openVersion },
 		{ label: tr('library.title.refreshDetails'), icon: 'refresh', onselect: searchFlow.refresh, disabled: refreshing },
+		{ label: tr('mediafiles.match.title'), icon: 'pencil', onselect: () => (matchOpen = true) },
 		{ label: tr('shows.page.allHistory'), icon: 'clock', href: to(`/downloads/history?title=${id}`) },
 		{ kind: 'separator' },
 		{ label: tr('library.title.deleteMovie'), icon: 'trash', destructive: true, onselect: removeFlow.openDelete }
 	]);
 	// Report a problem: anyone, once the movie has a file; members get it as their only More item.
 	let reportOpen = $state(false);
+	let matchOpen = $state(false);
 	const mayReport = $derived(!!title && files.length > 0);
 	let actionPages = $state<PluginPageEntry[]>([]);
 	void pluginPages().then((p) => (actionPages = p));
@@ -336,6 +338,7 @@
 				<FollowButton titleId={title!.id} kind="movie" />
 			{/snippet}
 		</TitleHero>
+		{#if manage && title}<ChangeMatchSheet bind:open={matchOpen} titleId={title.id} name={title.provider_name || title.name} year={title.year} kind="movie" ondone={(t) => (title = t)} />{/if}
 		{#if mayReport && title}<ReportSheet bind:open={reportOpen} {title} />{/if}
 
 		{#if title.slots.some((s) => s.download)}

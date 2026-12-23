@@ -736,6 +736,7 @@ POST /api/v1/titles/{id}/files/{fid}/keep-and-add auth=manage_library scope=writ
 POST /api/v1/titles/{id}/leftovers/match auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/unmatch auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/leftovers/{fid}/version auth=manage_library scope=write assurance=false part=title
+POST /api/v1/titles/{id}/match auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/move auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/refresh auth=manage_library scope=write assurance=false part=title
 POST /api/v1/titles/{id}/rename auth=manage_library scope=write assurance=false part=title
