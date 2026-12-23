@@ -148,6 +148,8 @@
 	/* Unpicked segments lighten under the mouse, like the other tab bars. */
 	@media (hover: hover) { button:not([aria-checked='true'], [aria-disabled='true']):hover { color: var(--text); } }
 	button:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+	/* A fit bar may scroll sideways, which cuts off anything outside it: its ring is drawn inside the segment. */
+	.fit button:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	/* Only the picked segment takes focus in a wrapping bar: it shows the ring over its own fill. */
 	.wrap button[aria-checked='true']:focus-visible { box-shadow: var(--focus-ring), 0 1px 2px rgb(0 0 0 / 12%); }
 	@media (pointer: coarse) { button { min-height: 38px; } .sm button { min-height: 34px; } .wrap button { min-width: 44px; } }
