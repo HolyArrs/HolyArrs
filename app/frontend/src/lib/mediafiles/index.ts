@@ -51,6 +51,8 @@ export { default as ColumnChooser } from './ColumnChooser.svelte';
 export { default as CopyControls } from './CopyControls.svelte';
 export { default as RelinkFolder } from './RelinkFolder.svelte';
 export { default as DeleteSheet } from './DeleteSheet.svelte';
+export { default as ChangeMatchSheet } from './ChangeMatchSheet.svelte';
+export * from './title-lookup.ts';
 export { default as WatchedCleanup } from './WatchedCleanup.svelte';
 export { default as CleanupRules } from './CleanupRules.svelte';
 export { default as StorageGroups } from './StorageGroups.svelte';

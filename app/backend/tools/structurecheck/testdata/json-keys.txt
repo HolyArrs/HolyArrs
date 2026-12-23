@@ -780,6 +780,7 @@ externals
 extra
 extra_copies
 extra_folders
+extra_path_mappings
 extract
 extras
 f

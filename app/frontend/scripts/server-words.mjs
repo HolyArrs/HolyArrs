@@ -215,6 +215,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	// sources choose.go: a forced pick's reasons, each ending in the verdict text.
 	// doctor.CategoryLine, the Category line with the missing category's name.
 	'Category missing: {name}. Add it in the download app, or pick another one here.': 'core',
+	// doctor.FolderLine, a folder a media server refused, by its path there.
+	'Not found on the server: {path}. If the path is different there, add a path pair in Settings > Media servers.': 'core',
 	// doctor.NameLine, a failed test line that shows what the address's name turned into.
 	"{name} → not found. HolyArrs can't find this name. Use the IP instead.": 'core',
 	'{name} → {ip} → refused on port {port}. The name works, but nothing answers on that port. Check the port.': 'core',
@@ -250,6 +252,7 @@ for (const line of ['the server did not answer', 'the server is on the local net
 	"the server's answer was too big to read", 'the server turned down the token', 'the server answered {code}', 'the token could not be read',
 	"paste the server's token (Plex) or API key (Jellyfin, Emby)", 'the address must be an http or https link with a host, like http://192.168.1.10:32400'])
 	handLines[line] = 'mediaservers';
+for (const line of ['keep the first path pair or clear the extra path mappings too', 'use each HolyArrs path only once', 'give both sides of the path map, or neither']) handLines[line] = 'mediaservers';
 // History can show these fixed scan errors without repeating a server's response.
 for (const line of [
 	'type the user name and password the music server signs in with',
