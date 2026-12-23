@@ -110,6 +110,9 @@ func (h *Handlers) librarySearch(w http.ResponseWriter, r *http.Request) {
 			}
 			views = append(views, v)
 		}
+		if len(picked) > 0 && h.FillTitleViews != nil {
+			h.FillTitleViews(r, picked, views)
+		}
 		out["titles"] = views
 	}
 	words := FoldWords(term)

@@ -165,6 +165,22 @@ func buildHandlers(s services) *handlers {
 	}
 	a.mf.AlbumNames = a.albumNames
 	a.mf.TitleView = func(ctx context.Context, t mediafiles.Title) (any, error) { return a.titleView(ctx, t) }
+	a.mf.FillTitleViews = func(r *http.Request, ts []mediafiles.Title, views []any) {
+		fillText := discover.TitleTextFiller(r, a.s.Metadata, ts)
+		art := a.explore.Cards.Library(r, ts)
+		for i, t := range ts {
+			v, ok := views[i].(TitleView)
+			if !ok {
+				continue
+			}
+			id := t.TrustedTMDB()
+			fillText(&v, id)
+			if p, ok := art[t.Kind+":"+id]; ok {
+				discover.ApplyLibraryCardArt(&v, p)
+			}
+			views[i] = v
+		}
+	}
 	a.mf.CardArt = a.explore.Cards.Library
 	a.watchOn.Metadata = s.Metadata
 	a.signin.Store, a.signin.Metadata, a.signin.ServeArtwork = s.Store, s.Metadata, library.ServeArtwork

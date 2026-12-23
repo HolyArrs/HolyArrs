@@ -30,6 +30,9 @@ type Deps struct {
 	// TitleBatch readies ctx for many TitleView calls (facts and batch reads
 	// scoped to the matched titles); nil for none.
 	TitleBatch func(ctx context.Context, ts []Title) (context.Context, error)
+	// FillTitleViews overlays per-request localized text and card art onto the
+	// views built for ts; nil leaves the canonical views as they are.
+	FillTitleViews func(r *http.Request, ts []Title, views []any)
 	// AlbumNames hands the albums a search matched to the music picture
 	// warmer; nil for none.
 	AlbumNames func([]AlbumName)

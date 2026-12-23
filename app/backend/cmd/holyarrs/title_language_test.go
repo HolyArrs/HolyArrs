@@ -369,3 +369,88 @@ func TestMetadataSeasonInPersonsLanguage(t *testing.T) {
 		t.Fatalf("English season %+v", en)
 	}
 }
+
+// route: GET /api/v1/library/search
+// route: GET /api/v1/search/suggest
+// route: GET /api/v1/search
+// Search's "In your Library" row, live-search suggestions and plain search
+// show kept localized names and logos in the person's language.
+func TestSearchLibraryAndSuggestInPersonsLanguage(t *testing.T) {
+	t.Parallel()
+	var hits atomic.Int32
+	srv, s := discoverRig(t, languageTMDB(t, &hits))
+	// Populate kept texts for movie 11 ("Eleven" / Spanish "Once").
+	titleText(t, srv.URL+"/api/v1/metadata/movie/11", nil)
+	now := database.FormatTime(time.Now().UTC())
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		if _, err := tx.Exec(`INSERT INTO titles (kind, name, sort_name, year, state, metadata_source, why_added, new_parts_policy, pack_window, status, source_ids, aliases, genres, people, backdrop, logo, created_at, created_by, updated_at, updated_by)
+			VALUES ('movie', 'Eleven', 'eleven', 2024, 'active', 'tmdb', 'by_hand', 'all', 0, 'released', '{"tmdb":"11"}', '["Once"]', '["Drama"]', '[]', 'https://image.tmdb.org/t/p/w1280/en-bg.jpg', 'https://image.tmdb.org/t/p/w500/en-logo.png', ?, '{"kind":"system"}', ?, '{"kind":"system"}')`, now, now); err != nil {
+			return err
+		}
+		_, err := tx.Exec(`INSERT INTO card_art (kind, tmdb_id, lang, art, logo, has_title, fetched_at)
+			VALUES ('movie', '11', 'es', 'https://image.tmdb.org/t/p/w780/es-clean.jpg', 'https://image.tmdb.org/t/p/w500/es-logo.png', 0, ?)`, now)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+
+	type searchTitle struct {
+		Name     string `json:"name"`
+		Logo     string `json:"logo"`
+		Backdrop string `json:"backdrop"`
+	}
+	type libResp struct {
+		Titles []searchTitle `json:"titles"`
+	}
+	askLib := func(header map[string]string) libResp {
+		t.Helper()
+		b, _ := askIn(t, srv.URL+"/api/v1/library/search?q=eleven", header)
+		var out libResp
+		if err := json.Unmarshal(b, &out); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	esLib := askLib(map[string]string{"X-HolyArrs-Language": "es"})
+	if len(esLib.Titles) != 1 || esLib.Titles[0].Name != "Once" || esLib.Titles[0].Logo != "https://image.tmdb.org/t/p/w500/es-logo.png" || esLib.Titles[0].Backdrop != "https://image.tmdb.org/t/p/w780/es-clean.jpg" {
+		t.Fatalf("Spanish library search: %+v", esLib.Titles)
+	}
+	enLib := askLib(nil)
+	if len(enLib.Titles) != 1 || enLib.Titles[0].Name != "Eleven" || enLib.Titles[0].Logo != "https://image.tmdb.org/t/p/w500/en-logo.png" {
+		t.Fatalf("English library search: %+v", enLib.Titles)
+	}
+
+	type suggestResp struct {
+		Items []struct {
+			Kind string `json:"kind"`
+			Name string `json:"name"`
+		} `json:"items"`
+	}
+	askSuggest := func(header map[string]string) suggestResp {
+		t.Helper()
+		b, _ := askIn(t, srv.URL+"/api/v1/search/suggest?q=eleven&kind=movie", header)
+		var out suggestResp
+		if err := json.Unmarshal(b, &out); err != nil {
+			t.Fatal(err)
+		}
+		return out
+	}
+	esSug := askSuggest(map[string]string{"X-HolyArrs-Language": "es"})
+	if len(esSug.Items) != 1 || esSug.Items[0].Name != "Once" {
+		t.Fatalf("Spanish search suggest: %+v", esSug.Items)
+	}
+	enSug := askSuggest(nil)
+	if len(enSug.Items) != 1 || enSug.Items[0].Name != "Eleven" {
+		t.Fatalf("English search suggest: %+v", enSug.Items)
+	}
+
+	// Plain search also localizes Library titles and their card art.
+	b, _ := askIn(t, srv.URL+"/api/v1/search?q=drama+movies+from+2024", map[string]string{"X-HolyArrs-Language": "es"})
+	var plain libResp
+	if err := json.Unmarshal(b, &plain); err != nil {
+		t.Fatal(err)
+	}
+	if len(plain.Titles) != 1 || plain.Titles[0].Name != "Once" || plain.Titles[0].Logo != "https://image.tmdb.org/t/p/w500/es-logo.png" {
+		t.Fatalf("Spanish plain search library titles: %+v", plain.Titles)
+	}
+}

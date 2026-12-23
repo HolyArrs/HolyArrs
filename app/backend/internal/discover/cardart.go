@@ -66,7 +66,7 @@ type CardArtRow struct {
 // Read returns the stored picks for the titles in lang and English.
 func (c *CardArt) Read(ctx context.Context, keys [][2]string, lang string) map[string]CardArtRow {
 	out := map[string]CardArtRow{}
-	if c.Store() == nil || len(keys) == 0 {
+	if c.Store == nil || c.Store() == nil || len(keys) == 0 {
 		return out
 	}
 	for start := 0; start < len(keys); start += 200 {
@@ -173,16 +173,19 @@ func (c *CardArt) Library(r *http.Request, titles []mediafiles.Title) map[string
 	}
 	got := c.Read(r.Context(), keys, lang)
 	out := map[string]metadata.CardArt{}
+	missing := false
 	for _, k := range keys {
 		row, ok := got[CardKey(k[0], k[1], lang)]
 		if !ok {
+			missing = true
 			row, ok = got[CardKey(k[0], k[1], "en")]
 		}
 		if ok {
 			out[k[0]+":"+k[1]] = row.CardArt
 		}
 	}
-	if len(out) < len(keys) {
+	// Queue whenever the requested language is missing, even if an English fallback was served.
+	if missing {
 		c.QueueItems(context.WithoutCancel(r.Context()), items)
 	}
 	return out
@@ -206,9 +209,11 @@ func (c *CardArt) Lookup(r *http.Request, kind string, backdrops map[string]stri
 		items = append(items, engine.Item{Kind: kind, TMDBID: id, Backdrop: backdrop})
 	}
 	got := c.Read(r.Context(), keys, lang)
+	missing := false
 	for id := range backdrops {
 		row, ok := got[CardKey(kind, id, lang)]
 		if !ok {
+			missing = true
 			row, ok = got[CardKey(kind, id, "en")]
 		}
 		if ok {
@@ -219,7 +224,8 @@ func (c *CardArt) Lookup(r *http.Request, kind string, backdrops map[string]stri
 			out[id] = p
 		}
 	}
-	if len(out) < len(backdrops) {
+	// Queue whenever the requested language is missing, even if an English fallback was served.
+	if missing {
 		c.QueueItems(context.WithoutCancel(r.Context()), items)
 	}
 	return out
@@ -239,7 +245,7 @@ func (c *CardArt) QueuePool(ctx context.Context, pool *engine.Pool) {
 }
 
 func (c *CardArt) QueueItems(ctx context.Context, all []engine.Item) {
-	if c.Store() == nil {
+	if c.Store == nil || c.Store() == nil {
 		return
 	}
 	seen := map[string]bool{}
@@ -312,6 +318,10 @@ func (c *CardArt) drain(ctx context.Context) {
 		c.mu.Unlock()
 		if !ok {
 			continue
+		}
+		if c.Metadata == nil {
+			c.dropWants()
+			return
 		}
 		src, ok := metadata.CardArterFor(ctx, c.Metadata())
 		if !ok {
