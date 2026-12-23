@@ -237,7 +237,7 @@ test('a question or opened reasons on one release do not move to the next check'
 	let n = 0;
 	await page.route('**/api/v1/releases/check', (r) => r.fulfill({ json: { job_ids: [7800 + ++n] } }));
 	await page.route(/\/api\/v1\/releases\/check\/7801$/, (r) => r.fulfill({ json: { releases: [{ ...release(1, 'Iron.Lullaby.2015.OLD.CAM'), ...refused }, { ...release(2, 'Iron.Lullaby.2015.OLD.WHY'), ...refused }], total: 2, limit: 100, offset: 0, running_job_ids: [] } }));
-	await page.route(/\/api\/v1\/releases\/check\/7802$/, (r) => r.fulfill({ json: { releases: [release(1, 'Iron.Lullaby.2015.NEW.GOOD'), { ...release(2, 'Iron.Lullaby.2015.NEW.CAM'), ...refused }], total: 2, limit: 100, offset: 0, running_job_ids: [] } }));
+	await page.route(/\/api\/v1\/releases\/check\/7802$/, (r) => r.fulfill({ json: { releases: [{ ...release(1, 'Iron.Lullaby.2015.NEW.CAM'), ...refused }, { ...release(2, 'Iron.Lullaby.2015.NEW.WHY'), ...refused }], total: 2, limit: 100, offset: 0, running_job_ids: [] } }));
 	const { sheet } = await openCheck(page);
 	const row = (name: string) => sheet.getByTestId('release').filter({ hasText: `Iron.Lullaby.2015.${name}` });
 	await sheet.getByTestId('release-sheet-search').click();
@@ -248,8 +248,8 @@ test('a question or opened reasons on one release do not move to the next check'
 	await expect(row('OLD.WHY').getByRole('button', { name: 'Fewer reasons' })).toBeVisible();
 
 	await sheet.getByRole('button', { name: 'Search again' }).click();
-	// The new rows have the old rows' numbers, but nobody clicked these releases yet.
-	await expect(row('NEW.GOOD').getByRole('button', { name: 'Pick', exact: true })).toBeVisible();
+	// The new rows have the old rows' numbers, but nobody clicked these releases yet: a refused one asks first again.
+	await expect(row('NEW.CAM').getByRole('button', { name: 'Pick', exact: true })).toBeVisible();
 	await expect(sheet.getByText('This one broke the rules above')).toHaveCount(0);
-	await expect(row('NEW.CAM').getByRole('button', { name: 'All 3 reasons' })).toBeVisible();
+	await expect(row('NEW.WHY').getByRole('button', { name: 'All 3 reasons' })).toBeVisible();
 });
