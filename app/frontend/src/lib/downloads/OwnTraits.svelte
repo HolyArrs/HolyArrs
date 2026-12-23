@@ -9,7 +9,7 @@
 	import Sheet from '#lib/ui/Sheet.svelte';
 	import Field from '#lib/ui/Field.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
-	import { blankSpec, checkOwnTrait, checkSizeTrait, checkSpecs, languages, maxConditions, ownTerms, releaseTypes, sizeParts, sizeTerm, specKinds, specLanguageExtras, specOf, specResolutions, specRow, specSources, type SpecKind, type SpecRow } from './pick-rules.ts';
+	import { blankSpec, checkOwnTrait, checkSizeTrait, checkSpecs, indexerFlags, languages, maxConditions, ownTerms, releaseTypes, sizeParts, sizeTerm, specKinds, specLanguageExtras, specOf, specResolutions, specRow, specSources, type SpecKind, type SpecRow } from './pick-rules.ts';
 	import type { OwnTrait } from './types.ts';
 	import { onMount } from 'svelte';
 	import { api, ApiError } from '#lib/core/api.ts';
@@ -57,6 +57,8 @@
 				return `${value}p`;
 			case 'release_type':
 				return t(`downloads.ot.rt.${value}`);
+			case 'indexer_flag':
+				return t(`downloads.ot.flag.${value}`);
 			case 'size':
 				return sizeWords(value);
 		}
@@ -70,7 +72,7 @@
 	const imported = $derived((list ?? []).filter((o) => o.source === 'import' || o.source === 'arrapi'));
 	const appWord = (o: OwnTrait) => ({ sonarr: 'Sonarr', radarr: 'Radarr' })[o.app ?? ''] ?? '';
 	const specWord = (k: string) =>
-		({ name: t('downloads.ot.kindName'), group: t('downloads.ot.kindGroup'), source: t('downloads.ot.kindSource'), modifier: t('downloads.ot.kindSource'), resolution: t('downloads.ot.kindResolution'), size: t('downloads.ot.kindSize'), edition: t('downloads.ot.kindEdition'), language: t('downloads.ot.kindLanguage'), release_type: t('downloads.ot.kindReleaseType'), year: t('downloads.ot.kindYear') })[k] ?? k;
+		({ name: t('downloads.ot.kindName'), group: t('downloads.ot.kindGroup'), source: t('downloads.ot.kindSource'), modifier: t('downloads.ot.kindSource'), resolution: t('downloads.ot.kindResolution'), size: t('downloads.ot.kindSize'), edition: t('downloads.ot.kindEdition'), language: t('downloads.ot.kindLanguage'), release_type: t('downloads.ot.kindReleaseType'), year: t('downloads.ot.kindYear'), indexer_flag: t('downloads.ot.kindIndexerFlag') })[k] ?? k;
 	const specSummary = (o: OwnTrait) => (o.specs ?? []).map((s) => t(s.negate ? 'downloads.ot.specNot' : 'downloads.ot.spec', { name: s.name, kind: specWord(s.kind) })).join(', ');
 	const sizeWords = (term: string) => {
 		const { over, upTo } = sizeParts(term);
@@ -300,6 +302,10 @@
 						{:else if r.kind === 'release_type'}
 							<select class="input" aria-label={t('downloads.ot.value')} bind:value={rows[i].value}>
 								{#each releaseTypes as s (s)}<option value={s}>{t(`downloads.ot.rt.${s}`)}</option>{/each}
+							</select>
+						{:else if r.kind === 'indexer_flag'}
+							<select class="input" aria-label={t('downloads.ot.value')} bind:value={rows[i].value}>
+								{#each indexerFlags as s (s)}<option value={s}>{t(`downloads.ot.flag.${s}`)}</option>{/each}
 							</select>
 						{:else if r.kind === 'size' || r.kind === 'year'}
 							<div class="pair">
