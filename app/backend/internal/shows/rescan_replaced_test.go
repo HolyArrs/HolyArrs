@@ -17,6 +17,7 @@ import (
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/subtitles"
 )
 
 // writeSizedMP4 writes an MP4 whose video track header says width x
@@ -246,5 +247,65 @@ func TestRejudgeInspectedCodec(t *testing.T) {
 	}
 	if q := fileRow(t, s, fid).Quality; q.Codec != "h265" || q.Source != "web_dl" || q.Resolution != 1080 {
 		t.Fatalf("after: quality %+v", q)
+	}
+}
+
+func TestRescanReplacedFileClearsStaleBuiltInSubtitles(t *testing.T) {
+	svc, s, full, fid, _ := replacedEpisode(t)
+	ctx := context.Background()
+	now := time.Now().UTC()
+	ts := database.FormatTime(now)
+	err := s.Write(ctx, func(tx *sql.Tx) error {
+		for _, q := range []string{
+			`INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, track_index, codec, origin, state)
+				VALUES (?, '{}', ?, '{}', ?, 'fr', 'built_in', 2, 'S_TEXT/UTF8', 'found', 'present')`,
+			`INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, track_index, codec, origin, state)
+				VALUES (?, '{}', ?, '{}', ?, 'es', 'built_in', 3, 'S_TEXT/UTF8', 'found', 'present')`,
+			`INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, relative_path, origin, state)
+				VALUES (?, '{}', ?, '{}', ?, 'en', 'beside', 'Lab Show/Season 1/Lab Show - S01E02 - Second.en.srt', 'found', 'present')`,
+			`INSERT INTO subtitles (created_at, created_by, updated_at, updated_by, file_id, language, place, origin, state)
+				VALUES (?, '{}', ?, '{}', ?, 'de', 'wish', 'found', 'wanted')`,
+		} {
+			if _, err := tx.ExecContext(ctx, q, ts, ts, fid); err != nil {
+				return err
+			}
+		}
+		_, err := tx.ExecContext(ctx, `INSERT INTO subtitle_looks (file_id, looked_at, wish, video_size, video_modified, video_read)
+			VALUES (?, ?, '[]', 1, 1, 'true/false')`, fid, ts)
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	writeSizedMP4(t, full, 1920, 1080, 900, now.Add(-time.Hour))
+	if _, err := svc.Rescan(ctx, domain.System); err != nil {
+		t.Fatal(err)
+	}
+
+	var builtInCount, besideCount, wishCount, lookCount int
+	if err := s.Read().QueryRowContext(ctx, `SELECT count(*) FROM subtitles WHERE file_id = ? AND place = 'built_in'`, fid).Scan(&builtInCount); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Read().QueryRowContext(ctx, `SELECT count(*) FROM subtitles WHERE file_id = ? AND place = 'beside'`, fid).Scan(&besideCount); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Read().QueryRowContext(ctx, `SELECT count(*) FROM subtitles WHERE file_id = ? AND place = 'wish'`, fid).Scan(&wishCount); err != nil {
+		t.Fatal(err)
+	}
+	if err := s.Read().QueryRowContext(ctx, `SELECT count(*) FROM subtitle_looks WHERE file_id = ?`, fid).Scan(&lookCount); err != nil {
+		t.Fatal(err)
+	}
+	if builtInCount != 0 || lookCount != 0 || besideCount != 1 || wishCount != 1 {
+		t.Fatalf("got built_in=%d looks=%d beside=%d wish=%d, want 0, 0, 1, 1", builtInCount, lookCount, besideCount, wishCount)
+	}
+
+	f := fileRow(t, s, fid)
+	if err := subtitles.AddPresent(ctx, s.Read(), &f); err != nil {
+		t.Fatal(err)
+	}
+	gotLangs, _ := f.MediaInfo["subtitle_languages"].([]string)
+	if !reflect.DeepEqual(gotLangs, []string{"en"}) {
+		t.Fatalf("subtitle_languages = %#v, want [en]", gotLangs)
 	}
 }
