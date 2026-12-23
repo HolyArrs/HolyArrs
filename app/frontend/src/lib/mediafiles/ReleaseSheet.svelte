@@ -151,6 +151,8 @@
 			searches++;
 			const w = wordsOn && wordsOpen && wordsOk && typed !== name ? { words: typed } : {};
 			const ids = check ? await check.search() : (await api.post<{ job_ids: number[] }>(`/titles/${titleId}/search`, { ...(scope?.body ?? {}), choose: false, ...w })).job_ids;
+			// A new check numbers its releases from 1 again: an open question or opened reasons would move to another release.
+			if (check) confirmId = whyId = 0;
 			running = [...new Set([...running, ...ids])];
 		} catch (e) {
 			toasts.push(t('mediafiles.title.startFailed'), 'fail', { body: message(e) });
