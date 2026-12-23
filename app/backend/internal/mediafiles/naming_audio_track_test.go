@@ -50,6 +50,10 @@ func TestNamingAudioTrackChoice(t *testing.T) {
 		{"same codec, more channels", "", []map[string]any{audioTrack("ac3", "2.0", "en", false), audioTrack("ac3", "5.1", "en", false)}, "ac3", "AC3", "5.1"},
 		{"a tie keeps the first", "", []map[string]any{audioTrack("ac3", "5.1", "fr", false), audioTrack("ac3", "5.1", "en", false)}, "ac3", "AC3", "5.1"},
 		{"PCM beats AC3", "", []map[string]any{audioTrack("ac3", "5.1", "en", false), audioTrack("pcm", "2.0", "en", false)}, "pcm", "PCM", "2.0"},
+		{"DTS 5.1 beats stereo FLAC", "", []map[string]any{audioTrack("dts", "5.1", "en", false), audioTrack("flac", "2.0", "en", false)}, "dts", "DTS", "5.1"},
+		{"DTS 5.1 beats stereo PCM", "", []map[string]any{audioTrack("pcm", "2.0", "en", false), audioTrack("dts", "5.1", "en", false)}, "dts", "DTS", "5.1"},
+		{"TrueHD beats DTS", "", []map[string]any{audioTrack("dts", "7.1", "en", false), audioTrack("truehd", "5.1", "en", false)}, "truehd", "TrueHD", "5.1"},
+		{"ALAC beats MP3", "", []map[string]any{audioTrack("alac", "5.1", "en", false), audioTrack("mp3", "2.0", "en", false)}, "alac", "ALAC", "5.1"},
 		{"Chinese codes match", "cn", []map[string]any{audioTrack("truehd", "7.1", "en", false), audioTrack("ac3", "5.1", "zh", false)}, "ac3", "AC3", "5.1"},
 		{"no track list read yet", "en", nil, "aac", "AAC", "2.0"},
 	} {
@@ -99,7 +103,7 @@ func TestNamingAudioTrackFileName(t *testing.T) {
 // The codec and the channels in the name come from the same track, also
 // when the release name gives another codec, other channels or both.
 func TestNamingAudioSameTrackAsRelease(t *testing.T) {
-	info := map[string]any{"audio_codec": "truehd", "audio_channels": "7.1"}
+	info := map[string]any{"audio_codec": "truehd", "audio_channels": "7.1", "audio_track_list": []any{}}
 	noChannels := map[string]any{"audio_codec": "truehd"}
 	for _, c := range []struct {
 		name, release   string
@@ -108,7 +112,9 @@ func TestNamingAudioSameTrackAsRelease(t *testing.T) {
 	}{
 		{"another codec", "Movie.2024.1080p.WEB-DL.AAC2.0.H.264-GRP", info, "TrueHD", "7.1"},
 		{"other channels", "Movie.2024.1080p.BluRay.TrueHD.5.1.x264-GRP", info, "TrueHD", "7.1"},
-		{"a finer codec stays", "Movie.2024.1080p.BluRay.DTS-HD.MA.7.1.x264-GRP", map[string]any{"audio_codec": "dts", "audio_channels": "5.1"}, "DTS-HD", "5.1"},
+		{"a finer codec stays", "Movie.2024.1080p.BluRay.DTS-HD.MA.7.1.x264-GRP", map[string]any{"audio_codec": "dts", "audio_channels": "5.1", "audio_track_list": []any{}}, "DTS-HD", "5.1"},
+		{"no track list read yet", "Movie.2024.1080p.BluRay.DTS-HD.MA.7.1.x264-GRP", map[string]any{"audio_codec": "dts", "audio_channels": "5.1"}, "DTS-HD", "7.1"},
+		{"a 4.1 track counted as 5.0", "Movie.1979.1080p.BluRay.DTS-HD.MA.4.1.x264-GRP", map[string]any{"audio_codec": "dts", "audio_channels": "5.0", "audio_track_list": []any{}}, "DTS-HD", "4.1"},
 		{"another codec, channels not read", "Movie.2024.1080p.WEB-DL.AAC2.0.H.264-GRP", noChannels, "TrueHD", ""},
 		{"same codec, channels not read", "Movie.2024.1080p.BluRay.TrueHD.5.1.x264-GRP", noChannels, "TrueHD", "5.1"},
 		{"nothing read", "Movie.2024.1080p.WEB-DL.AAC2.0.H.264-GRP", map[string]any{}, "AAC", "2.0"},

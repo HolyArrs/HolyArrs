@@ -10,6 +10,7 @@ import (
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/importer"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -163,5 +164,28 @@ func TestRefreshRepicksMainAudio(t *testing.T) {
 	}
 	if got := audio(old.ID); got != "aac 2.0" {
 		t.Errorf("facts with no track list changed: %s", got)
+	}
+}
+
+// Change match to a movie in another language picks the main audio track of
+// its files again.
+func TestChangeMatchRepicksMainAudio(t *testing.T) {
+	svc, s, lf, id := renameWorld(t)
+	setOriginal(t, s, id, "hu")
+	f := putFile(t, s, lf, id, "Dune - Part Two (2024)/a.mkv", "Dune.Part.Two.2024.2160p.WEB-DL-GRP", "imported")
+	info := map[string]any{"audio_track_list": []map[string]any{
+		{"codec": "aac", "channels": "2.0", "language": "hu", "extra": false},
+		{"codec": "truehd", "channels": "7.1", "language": "en", "extra": false},
+	}}
+	mediafiles.SetMainAudio(info, "hu")
+	setInfo(t, s, f.ID, info)
+	m := dune
+	m.IDs, m.OriginalLanguage = map[string]string{"tmdb": "999001"}, "en"
+	svc.Metadata, svc.Queue = &metadata.Static{Movies: []metadata.Movie{m}}, jobs.New(s, jobs.Options{})
+	if err := svc.ChangeMatch(context.Background(), id, "tmdb:999001", domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if got := fileRow(t, s, f.ID).MediaInfo; got["audio_codec"] != "truehd" || got["audio_channels"] != "7.1" {
+		t.Errorf("after the change: %v %v", got["audio_codec"], got["audio_channels"])
 	}
 }
