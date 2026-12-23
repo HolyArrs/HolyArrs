@@ -637,7 +637,7 @@ func (s *Searcher) pickShow(ctx context.Context, all []found, vs []mediafiles.Ve
 		if s.noDownloader(ctx, all[i].item.Protocol, &vs[i]) {
 			continue
 		}
-		if over, why := s.overGrabLimit(ctx, all[i].src, now); over {
+		if over, why := s.overGrabLimit(ctx, all[i].src, now); over && !all[i].taken {
 			vs[i].Outcome = "passed_over"
 			vs[i].Reasons = append(vs[i].Reasons, mediafiles.Reason{Step: "rank", Rule: "source_limit", Effect: "rank", Detail: why})
 			continue

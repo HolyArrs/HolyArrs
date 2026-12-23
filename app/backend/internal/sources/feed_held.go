@@ -166,9 +166,15 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 		if len(pick) == 0 {
 			continue
 		}
-		if err := s.settleChosenMany(withDue(ctx, rel.ID, now), pick, rel.ID, rel.Name, by); errors.Is(err, ErrBusy) {
-			continue
-		} else if err != nil {
+		unlock := func() {}
+		if isDiscography(rel.Name, rel.Size) {
+			unlock = s.lockDiscography(ctx)
+		}
+		if err := s.settleChosenMany(withDue(ctx, rel.ID, now), pick, rel.ID, rel.Name, by); err != nil {
+			unlock()
+			if errors.Is(err, ErrBusy) {
+				continue
+			}
 			return n, err
 		}
 		n++
@@ -177,9 +183,8 @@ func (s *Searcher) grabHeld(ctx context.Context, by domain.Actor, jobID *int64, 
 			s.addEvent(ctx, by, jobID, titleID, id, EventReleaseChosen, "Wait over, chose "+rel.Name, map[string]any{"release_id": rel.ID, "was_held": true})
 			s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotChosen, "reason": "chose " + rel.Name})
 		}
-		if s.OnChosen != nil {
-			s.OnChosen(ctx, sl.ID, rel.ID)
-		}
+		s.sendAlbum(ctx, by, jobID, sl.ID, rel.ID)
+		unlock()
 	}
 	return n, nil
 }
