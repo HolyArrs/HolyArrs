@@ -3,6 +3,7 @@ package importer
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"path/filepath"
 	"slices"
 	"strings"
@@ -64,7 +65,6 @@ func TestPlanEpisodesSeasonNamesStillRefuse(t *testing.T) {
 		{"another show of the library has that name", bloodWar, otherShow},
 		{"an episode not wanted", strings.Replace(bloodWar, "E42", "E41", 1), bleach("Bleach S17E42 1080p WEB-DL-Knight", 1742)},
 		{"an episode not wanted, by alias", strings.Replace(bloodWar, "E42", "E41", 1), bleach("Bleach S17E42 1080p WEB-DL-Knight", 1742, alias)},
-		{"the running number of the episode wanted", bloodWar, bleach("Bleach S02E22 1080p WEB-DL-Knight", 222, alias)},
 	} {
 		if s := PlanEpisodes([]Candidate{{Path: "/dl/x/" + tc.file + ".mkv", Size: 1}}, tc.tgt)[0]; s.Method == "hardlink" {
 			t.Errorf("%s: placed on %v %v", tc.name, s.TargetSlotIDs, s.Why)
@@ -137,5 +137,42 @@ func TestScanByHandReadsSeasonNames(t *testing.T) {
 				t.Errorf("aliases %s, %s: guessed %+v, want slot %d", alias, f.Name, f.Guess, w.slots[i+2])
 			}
 		}
+	}
+}
+
+// While a pack still downloads, the files to come say how it counts.
+func TestPlanEpisodesNumberingCountsFilesToCome(t *testing.T) {
+	name := func(n int) Candidate {
+		return Candidate{Path: fmt.Sprintf("/dl/x/[G] Some Show Rising - %d [1080p].mkv", n), Size: 1}
+	}
+	tgt := ShowTarget{LibraryPath: "/lib", FolderName: "Some Show", Order: mediafiles.OrderAired, Show: mediafiles.TitleRef{ID: 1, Name: "Some Show", SeasonNames: map[int]string{2: "Rising"}}}
+	for n := 1; n <= 36; n++ {
+		ref := mediafiles.EpisodeRef{ItemID: int64(n), Season: 1, Episode: n, Absolute: n}
+		if n > 12 {
+			ref.Season, ref.Episode = 2, n-12
+			tgt.seen = append(tgt.seen, name(n))
+		}
+		tgt.Episodes = append(tgt.Episodes, Episode{Ref: ref, SlotID: int64(n), Wanted: n > 24})
+	}
+	for _, s := range PlanEpisodes([]Candidate{name(13), name(24)}, tgt) {
+		if s.Method == "hardlink" {
+			t.Errorf("%s placed on %v", s.SourceFile, s.TargetSlotIDs)
+		}
+	}
+}
+
+// A file whose own name gives the show and a bare number is guessed as before.
+func TestScanByHandPlainRunningNumber(t *testing.T) {
+	w := showSetup(t, nil, "Copper Valley - 03 [1080p].mkv")
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE items SET numbers = json_set(numbers, '$.absolute', json_extract(numbers, '$.episode')) WHERE kind = 'episode'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	seasonNamedRising(t, w)
+	sc, err := (&Importer{Store: w.s}).ScanByHand(context.Background(), filepath.Join(w.dl, packName))
+	if err != nil || len(sc.Files) != 1 || sc.Files[0].Guess.SlotID != w.slots[3] {
+		t.Fatalf("%+v %v", sc.Files, err)
 	}
 }

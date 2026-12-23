@@ -67,20 +67,20 @@ func TestParseForShow(t *testing.T) {
 	} {
 		show, eps := risingShow()
 		show.Aliases = tc.aliases
-		for _, bySeason := range []bool{false, true} {
+		for _, by := range []Numbering{NumberingUnsure, NumberingBySeason} {
 			want := tc.want
-			if bySeason && tc.wantBySeason != "" {
+			if by == NumberingBySeason && tc.wantBySeason != "" {
 				want = tc.wantBySeason
 			}
-			if got := label(ParseForShow(tc.file, releasename.Hints{}, show, tc.others, OrderAired, eps, bySeason)); got != want {
-				t.Errorf("%q (aliases %v, by season %v): read %s, want %s", tc.file, tc.aliases, bySeason, got, want)
+			if got := label(ParseForShow(tc.file, releasename.Hints{}, show, tc.others, OrderAired, eps, by)); got != want {
+				t.Errorf("%q (aliases %v, numbering %v): read %s, want %s", tc.file, tc.aliases, by, got, want)
 			}
 		}
 	}
 	// A recap, and a second part with its own numbers, are no season's episode.
 	show, eps := risingShow()
 	for _, file := range []string{"[G] Some Show Rising - 03.5 1080p", "[G] Some Show Rising 2 - 05 1080p"} {
-		if p := ParseForShow(file, releasename.Hints{}, show, nil, OrderAired, eps, true); p.Show != nil && len(p.Show.Seasons) > 0 {
+		if p := ParseForShow(file, releasename.Hints{}, show, nil, OrderAired, eps, NumberingBySeason); p.Show != nil && len(p.Show.Seasons) > 0 {
 			t.Errorf("%q: read %s", file, label(p))
 		}
 	}
@@ -98,40 +98,82 @@ func TestParseForShowOtherNumbering(t *testing.T) {
 			eps[i].AltSeason, eps[i].AltEpisode = 2, eps[i].Episode-6
 		}
 	}
-	if got := label(ParseForShow("Some Show Rising - 03 1080p", releasename.Hints{}, show, nil, OrderAired, eps, true)); got != "run [3]" {
+	if got := label(ParseForShow("Some Show Rising - 03 1080p", releasename.Hints{}, show, nil, OrderAired, eps, NumberingBySeason)); got != "run [3]" {
 		t.Fatal(got)
 	}
 }
 
-func TestCountsBySeason(t *testing.T) {
-	show, eps := risingShow()
+func TestNumberingOf(t *testing.T) {
 	names := func(from, to int) (out []string) {
 		for n := from; n <= to; n++ {
 			out = append(out, fmt.Sprintf("[G] Some Show Rising - %02d [1080p].mkv", n))
 		}
 		return out
 	}
-	ids := func(from, to int) (out []int64) {
+	ids := func(season, from, to int) (out []int64) {
 		for n := from; n <= to; n++ {
-			out = append(out, int64(200+n))
+			out = append(out, int64(season*100+n))
 		}
 		return out
 	}
+	whole := slices.Concat(ids(1, 1, 12), ids(2, 1, 24))
 	for _, tc := range []struct {
 		name   string
 		files  []string
 		wanted []int64
-		want   bool
+		want   Numbering
 	}{
-		{"the whole season from 1", names(1, 24), ids(1, 24), true},
-		{"the whole season by running number", names(13, 36), ids(1, 24), false},
-		{"by running number, only the end wanted", names(13, 36), ids(13, 24), false},
-		{"one file, wanted as the season's 15", names(15, 15), ids(15, 15), true},
-		{"one file, wanted as running number 15", names(15, 15), ids(3, 3), false},
-		{"one file, both wanted", names(15, 15), ids(1, 24), false},
+		{"the season from 1", names(1, 24), ids(2, 1, 24), NumberingBySeason},
+		{"the season's second half", names(13, 24), ids(2, 13, 24), NumberingBySeason},
+		{"the season by running number", names(13, 36), ids(2, 1, 24), NumberingByRunning},
+		{"by running number, only the end wanted", names(13, 36), ids(2, 13, 24), NumberingByRunning},
+		{"the whole show by running number", names(1, 36), whole, NumberingByRunning},
+		{"a run that ends inside the season", names(12, 24), whole, NumberingByRunning},
+		{"one file wanted as the season's 15", names(15, 15), ids(2, 15, 15), NumberingBySeason},
+		{"one file wanted as running number 15", names(15, 15), ids(2, 3, 3), NumberingByRunning},
+		{"one file, both wanted", names(15, 15), ids(2, 1, 24), NumberingUnsure},
+		{"a folder, nothing wanted", names(1, 24), nil, NumberingUnsure},
+		{"a folder by running number, nothing wanted", names(1, 36), nil, NumberingByRunning},
 	} {
-		if got := CountsBySeason(tc.files, show, nil, OrderAired, eps, func(id int64) bool { return slices.Contains(tc.wanted, id) }); got != tc.want {
-			t.Errorf("%s: %v", tc.name, got)
+		show, eps := risingShow()
+		var wanted func(int64) bool
+		if tc.wanted != nil {
+			wanted = func(id int64) bool { return slices.Contains(tc.wanted, id) }
+		}
+		for _, counted := range []bool{true, false} { // the source gives running numbers, or not
+			if !counted {
+				for i := range eps {
+					eps[i].Absolute = 0
+				}
+			}
+			if got := NumberingOf(tc.files, show, nil, OrderAired, eps, wanted); got != tc.want {
+				t.Errorf("%s (running numbers given: %v): %v, want %v", tc.name, counted, got, tc.want)
+			}
+		}
+	}
+}
+
+// The show's own name is never taken for "<other name> <season name>".
+func TestParseForShowOwnName(t *testing.T) {
+	show, eps := risingShow()
+	show.Name, show.Aliases = "Some Show Rising", []string{"Some Show"}
+	if got := label(ParseForShow("Some Show Rising - 03 1080p", releasename.Hints{}, show, nil, OrderAired, eps, NumberingUnsure)); got != "run [3]" {
+		t.Fatal(got)
+	}
+}
+
+func TestParseForLibraryNumberForms(t *testing.T) {
+	for file, want := range map[string]string{
+		"Some.Show.Rising.03.4K.WEB-G":      "S2 [3] v1",
+		"Some.Show.Rising.42V2.1080p.WEB-G": "S2 [42] v2",
+		"Some Show Rising 3v3 Match 1080p":  "S2 [] v1",
+		"Some Show Résumé - 03 1080p":       "S5 [3] v1",
+	} {
+		show, _ := risingShow()
+		show.SeasonNames[5] = "Resume"
+		show.Kind = "show"
+		if got := label(ParseForLibrary(file, releasename.Hints{Show: true}, []TitleRef{show})); got != want {
+			t.Errorf("%q: read %s, want %s", file, got, want)
 		}
 	}
 }

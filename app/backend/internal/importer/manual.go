@@ -294,7 +294,7 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		if bt.t.EpisodeOrder != nil && *bt.t.EpisodeOrder != "" {
 			order = *bt.t.EpisodeOrder
 		}
-		sp := mediafiles.ParseForShow(filepath.Base(f.Path), releasename.Hints{Size: f.Size}, *m.Title, nil, order, bt.refs, false)
+		sp := mediafiles.ParseForShow(filepath.Base(f.Path), releasename.Hints{Size: f.Size}, *m.Title, nil, order, bt.refs, mediafiles.NumberingUnsure)
 		if named && (sp.Show == nil || len(sp.Show.Seasons) == 0) {
 			return nil // the number may be the season's or a running one
 		}

@@ -40,8 +40,10 @@ type ShowTarget struct {
 	ByOrder bool
 	// oneVideo says the download holds a single video (episodeName).
 	oneVideo bool
-	// bySeason says its files count by season (mediafiles.CountsBySeason).
-	bySeason bool
+	// seen is every file the Downloader lists, those still to come included.
+	seen []Candidate
+	// numbering is how its files count episodes after a season's name.
+	numbering mediafiles.Numbering
 	// videosComing counts the videos of the download that are not here yet.
 	videosComing int
 	// Others are the library's other shows (see Target.Others).
@@ -208,7 +210,7 @@ func (t ShowTarget) grabbed(p releasename.Result, refs []mediafiles.EpisodeRef) 
 // parse reads a file or release name of the download, seasons named by their
 // name included, as search reads them.
 func (t ShowTarget) parse(name string, size int64, refs []mediafiles.EpisodeRef) releasename.Result {
-	return mediafiles.ParseForShow(name, releasename.Hints{Size: size}, t.Show, t.Others, t.Order, refs, t.bySeason)
+	return mediafiles.ParseForShow(name, releasename.Hints{Size: size}, t.Show, t.Others, t.Order, refs, t.numbering)
 }
 
 // extraName reports a file named as a bonus video (featurette, trailer,
@@ -259,13 +261,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	}
 	videos := videoFiles(cands) + t.videosComing
 	t.oneVideo = videos == 1
-	var names []string
-	for _, c := range cands {
-		if videoExt[candidateExt(c.Path)] {
-			names = append(names, filepath.Base(c.Path))
-		}
-	}
-	t.bySeason = mediafiles.CountsBySeason(names, t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted })
+	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands)), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted })
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {
 		ext := candidateExt(c.Path)

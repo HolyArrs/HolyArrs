@@ -155,11 +155,12 @@ func matchShowFolder(ctx context.Context, p metadata.ShowProvider, folder string
 // the reason and left alone.
 func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string) []library.AdoptEpisodeFile {
 	x, ref := newEpisodeIndex(sh), nameRef(sh)
+	by := folderNumbering(vids, ref, order, x.refs)
 	out := make([]library.AdoptEpisodeFile, 0, len(vids))
 	ms := make([]fileMatch, 0, len(vids))
 	for _, v := range vids { // biggest first
 		var m fileMatch
-		p := mediafiles.ParseForShow(path.Base(v.Path), releasename.Hints{Size: v.Size}, ref, nil, order, x.refs, false)
+		p := mediafiles.ParseForShow(path.Base(v.Path), releasename.Hints{Size: v.Size}, ref, nil, order, x.refs, by)
 		switch {
 		case !p.IsShow():
 			m.why = "the file name gives no episode numbers"

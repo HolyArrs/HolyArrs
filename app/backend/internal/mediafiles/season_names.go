@@ -44,7 +44,7 @@ var (
 	// Three digits at most, so a year or a size ("1080p") is never one.
 	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?:e|ep)?\s*(\d{1,3})|\s+(\d{1,3}))?([vV][0-4])?(?:\b|$)`)
 	// A half number ("03.5") is a recap between two episodes, not the third.
-	halfNumber = regexp.MustCompile(`^\.\d(?:\D|$)`)
+	halfNumber = regexp.MustCompile(`^\.\d(?:[^\dKk]|$)`)
 )
 
 // namedSeason is a "<show name> <season name>" found in a Release name: where
@@ -104,52 +104,34 @@ func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 		}
 		skip += len(g)
 	}
+	// Each run of words that may be a season's name, by its clean form: the
+	// number of words before it and in it. Looking the season names up here
+	// first keeps the costly show name check to the few shows with a hit.
 	spans := nameWords.FindAllStringIndex(name[skip:], -1)
-	lower := strings.ToLower(name)
+	runs := map[string][][2]int{}
+	for k := 1; k < len(spans) && k <= 8; k++ { // a show name is a few words
+		for m := 1; m <= 6 && k+m <= len(spans); m++ {
+			c := releasename.CleanName(name[skip+spans[k][0] : skip+spans[k+m-1][1]])
+			runs[c] = append(runs[c], [2]int{k, m})
+		}
+	}
 	var best namedSeason
 	bestWords := 0
 	for i := range lib {
 		t := &lib[i]
-		if t.Kind != "show" || !holdsSeasonName(lower, t.SeasonNames) {
+		if t.Kind != "show" {
 			continue
 		}
-		for k := 1; k < len(spans) && k <= 8; k++ { // a show name is a few words
-			if !nameMatch(t, releasename.CleanName(name[skip:skip+spans[k][0]])) {
-				continue
-			}
-			for n, sn := range t.SeasonNames {
-				want := releasename.CleanName(sn)
-				for m := 1; m <= 6 && k+m <= len(spans); m++ {
-					if releasename.CleanName(name[skip+spans[k][0]:skip+spans[k+m-1][1]]) != want {
-						continue
-					}
-					if m > bestWords {
-						best, bestWords = namedSeason{skip + spans[k][0], skip + spans[k+m-1][1], t, n}, m
-					}
-					break
+		for n, sn := range t.SeasonNames {
+			for _, r := range runs[releasename.CleanName(sn)] {
+				k, m := r[0], r[1]
+				if m > bestWords && nameMatch(t, releasename.CleanName(name[skip:skip+spans[k][0]])) {
+					best, bestWords = namedSeason{skip + spans[k][0], skip + spans[k+m-1][1], t, n}, m
 				}
 			}
 		}
 	}
 	return best, bestWords > 0
-}
-
-// holdsSeasonName says a lower-case name may hold one of the season names: it
-// has the longest plain word of one. It only spares the full comparison for
-// most of a large library, so a season name with no long plain word passes.
-func holdsSeasonName(lower string, names map[int]string) bool {
-	for _, n := range names {
-		word := ""
-		for _, w := range strings.FieldsFunc(strings.ToLower(n), func(r rune) bool { return r < 'a' || r > 'z' }) {
-			if len(w) > len(word) {
-				word = w
-			}
-		}
-		if len(word) < 5 || strings.Contains(lower, word) {
-			return true
-		}
-	}
-	return false
 }
 
 // seasonNameRewritten spells the season name as the season number, with the
@@ -160,7 +142,8 @@ func seasonNameRewritten(name string, ns namedSeason) string {
 	if m := seasonMark.FindStringSubmatchIndex(rest); m != nil {
 		return fmt.Sprintf("%sS%02d%s", head, ns.season, rest[m[4]:])
 	}
-	if m := afterNumbers.FindStringSubmatch(rest); m != nil {
+	// "3v3" is a match, not version 3 of episode 3.
+	if m := afterNumbers.FindStringSubmatch(rest); m != nil && (m[4] == "" || len(m[1]) > 1) {
 		from, _ := strconv.Atoi(m[1])
 		to := 0
 		for _, s := range m[2:4] {

@@ -2,6 +2,7 @@ package shows
 
 import (
 	"context"
+	"path"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -28,4 +29,17 @@ func storedSeasons(ctx context.Context, db library.Reader, titleID int64) []meta
 		out = append(out, metadata.Season{Number: n, Name: name})
 	}
 	return out
+}
+
+// folderNumbering is how the videos of a show folder count episodes after a
+// season's name.
+func folderNumbering(vids []library.AdoptVideo, show mediafiles.TitleRef, order string, eps []mediafiles.EpisodeRef) mediafiles.Numbering {
+	if len(show.SeasonNames) == 0 {
+		return mediafiles.NumberingUnsure
+	}
+	names := make([]string, len(vids))
+	for i, v := range vids {
+		names[i] = path.Base(v.Path)
+	}
+	return mediafiles.NumberingOf(names, show, nil, order, eps, nil)
 }

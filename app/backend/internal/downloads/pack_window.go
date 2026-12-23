@@ -171,20 +171,18 @@ func (m *Manager) buildPack(ctx context.Context, d domain.Download, files []Torr
 		byItem[e.ref.ItemID] = e
 	}
 	show := mediafiles.ShowOfSlot(ctx, m.Store.Read(), d.SlotIDs[0])
-	var names []string
-	for _, f := range files {
-		if importer.IsVideo(path.Ext(f.Name)) {
-			names = append(names, path.Base(f.Name))
-		}
+	all := make([]importer.Candidate, len(files))
+	for i, f := range files {
+		all[i] = importer.Candidate{Path: f.Name, Size: f.Size}
 	}
-	bySeason := mediafiles.CountsBySeason(names, show, nil, order, refs, func(id int64) bool { return slices.Contains(d.SlotIDs, byItem[id].slotID) })
+	by := mediafiles.NumberingOf(importer.EpisodeFileNames(all), show, nil, order, refs, func(id int64) bool { return slices.Contains(d.SlotIDs, byItem[id].slotID) })
 	var out []domain.PackFile
 	sizes := map[int]int64{}
 	for i, f := range files {
 		if !importer.IsVideo(path.Ext(f.Name)) {
 			continue
 		}
-		p := mediafiles.ParseForShow(path.Base(f.Name), releasename.Hints{}, show, nil, order, refs, bySeason)
+		p := mediafiles.ParseForShow(path.Base(f.Name), releasename.Hints{}, show, nil, order, refs, by)
 		if mediafiles.IsPack(p) {
 			continue
 		}
