@@ -117,17 +117,17 @@
 			}
 		}
 	}
+	// Live updates rebuild the action list. Fitting again would remount the tabs below the bar.
+	const actionLabels = $derived(actions.map((a) => a.label).join('|'));
 	$effect(() => {
 		void desk;
-		void actions.length;
+		void showSide;
+		void actionLabels;
 		void matchBar.count;
-		void groups.length;
-		void trackHosts.length;
-		void trackProblems;
 		void fCount;
 		void tabsOn;
 		void tabsSig;
-			void tick().then(fit);
+		void tick().then(fit);
 	});
 	$effect(() => {
 		if (!rowEl) return;
