@@ -26,15 +26,25 @@ describe('filePointsWhy', () => {
 	});
 });
 
-describe('FilePoints on a live update', () => {
-	// The title page hands titleId as an expression over its copy of the title, and each download progress update replaces
-	// that copy with the same values. If the load read the props directly it would empty the scores and fetch them again,
-	// so the file card shrinks for a moment and the Downloading and Versions sections below it jump.
-	const src = readFileSync(new URL('./FilePoints.svelte', import.meta.url), 'utf8');
-	it('loads once per file, not once per update of the title', () => {
-		const load = src.slice(src.indexOf('$effect(() => {'), src.indexOf('});', src.indexOf('$effect(() => {')));
-		expect(load).toContain('fp = null;');
-		expect(load).not.toMatch(/\b(titleId|slotId)\b/);
-		expect(src).toMatch(/const url = \$derived\(`\/titles\/\$\{titleId\}\/points\?slot=\$\{slotId\}`\);/);
+describe('Title page parts on a live update', () => {
+	// Each download progress update replaces the page's copy of the title, so these loads run again. They have to: an upgrade
+	// or other Quality Rules change the answer under the same address. But what is on screen stays until the new answer is
+	// here, or the row shrinks for a moment and everything below it jumps (#2625).
+	const effect = (file: string) => {
+		const src = readFileSync(new URL(file, import.meta.url), 'utf8');
+		const start = src.indexOf('$effect(() => {');
+		return src.slice(start, src.indexOf('\n\t});', start));
+	};
+	it('reads the points again, and empties them only for another Slot', () => {
+		const load = effect('./FilePoints.svelte');
+		expect(load).toContain('`/titles/${titleId}/points?slot=${slotId}`');
+		expect(load).toContain('if (url !== shown) fp = null;');
+		expect(load).not.toMatch(/^\t\tfp = null;/m);
+		expect(load).toContain('return () => ask.abort();');
+	});
+	it('empties the media server buttons only for another title', () => {
+		const load = effect('../mediaservers/WatchLinks.svelte');
+		expect(load).toContain('if (id !== shown) links = [];');
+		expect(load).not.toMatch(/^\t\tlinks = \[\];/m);
 	});
 });

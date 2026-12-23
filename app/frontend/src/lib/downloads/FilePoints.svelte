@@ -8,15 +8,17 @@
 	let { titleId, slotId }: { titleId: number; slotId: number } = $props();
 	let fp = $state<FilePointsView | null>(null);
 
-	// The address as a value. Callers pass titleId as an expression over their copy of the title, which every live update
-	// replaces with the same values; read directly, the load below would empty the scores and fetch them again, and the
-	// file card would shrink and grow back, moving everything under it.
-	const url = $derived(`/titles/${titleId}/points?slot=${slotId}`);
-
+	// The callers' copy of the title is replaced on every live update, so this runs again each time: that is how an upgrade
+	// or changed Quality Rules reach the scores. Only another Slot empties them first; emptying them each time would make the
+	// file card shrink and grow back, moving everything under it.
+	let shown = '';
 	$effect(() => {
-		const at = url;
-		fp = null;
-		void api.get<FilePointsView>(at).then((r) => (fp = r), () => (fp = null));
+		const url = `/titles/${titleId}/points?slot=${slotId}`;
+		if (url !== shown) fp = null;
+		shown = url;
+		const ask = new AbortController();
+		void api.alone<FilePointsView>(url, ask.signal).then((r) => (fp = r), () => { if (!ask.signal.aborted) fp = null; });
+		return () => ask.abort();
 	});
 
 	const total = $derived(fp ? (fp.good_enough_points != null ? t('downloads.filePoints.ofNeed', { n: fp.points, need: fp.good_enough_points }) : t('mediafiles.release.points', { n: fp.points })) : '');

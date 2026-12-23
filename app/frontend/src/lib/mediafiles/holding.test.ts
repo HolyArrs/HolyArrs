@@ -1,4 +1,3 @@
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { daysLeft, daysLeftWords, fileName } from './holding.ts';
 
@@ -36,18 +35,5 @@ describe('#489 held copies', () => {
 		const { soonestExpiry } = await import('./holding.ts');
 		expect(soonestExpiry([f(1, true, '2026-11-20T00:00:00Z'), f(2, false, '2026-11-18T00:00:00Z')])).toBe('2026-11-18T00:00:00Z');
 		expect(soonestExpiry([f(1, true, '2026-11-20T00:00:00Z'), f(2, false)])).toBeUndefined();
-	});
-});
-
-describe('TitleHeldCopies on a live update', () => {
-	// The title page hands titleId as an expression over its copy of the title, and each download progress update replaces
-	// that copy with the same values. If the effect read the prop directly it would fetch the list and listen again each time.
-	const src = readFileSync(new URL('./TitleHeldCopies.svelte', import.meta.url), 'utf8');
-	it('loads and listens once per title, not once per update of the title', () => {
-		const start = src.indexOf('$effect(() => {');
-		const effect = src.slice(start, src.indexOf('\n\t});', start));
-		expect(effect).toContain('void load(id);');
-		expect(effect).not.toMatch(/\btitleId\b/);
-		expect(src).toContain('const tid = $derived(titleId);');
 	});
 });

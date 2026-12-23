@@ -11,26 +11,22 @@
 
 	let files = $state<HeldFile[]>([]);
 
-	// The id as a value. Callers pass titleId as an expression over their copy of the title, which every live update
-	// replaces with the same values; read directly, the effect below would fetch the list again and listen again each time.
-	const tid = $derived(titleId);
-
 	async function load(id: number) {
 		try {
 			const r = await api.get<{ files: HeldFile[] }>(`/holding?title_id=${id}`);
-			if (id === tid) files = r.files ?? [];
+			if (id === titleId) files = r.files ?? [];
 		} catch {
 			// Only a hint: a failed read shows nothing.
 		}
 	}
 
 	$effect(() => {
-		const id = tid;
+		const id = titleId;
 		void load(id);
 		let wait: ReturnType<typeof setTimeout> | undefined;
 		const off = live.on('event', (e) => {
 			const ev = e as { Kind?: string; TitleID?: number };
-			if (ev.TitleID !== id || !/^(file_replaced|file_held|file_back|holding_cleaned)$/.test(ev.Kind ?? '')) return;
+			if (ev?.TitleID !== id || !/^(file_replaced|file_held|file_back|holding_cleaned)$/.test(ev.Kind ?? '')) return;
 			clearTimeout(wait);
 			wait = setTimeout(() => void load(id), 400);
 		});
