@@ -533,8 +533,10 @@ func (m *Manager) failed(ctx context.Context, dr domain.Downloader, old, next do
 			}
 		}
 		if replace && !stalled && next.ReleaseID != nil {
+			// Turned down already, by a person or an import: that reason stays.
 			if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL,
-				verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), updated_at = ? WHERE id = ?`,
+				verdict = CASE WHEN state = 'turned_down' AND json_extract(verdict, '$.turned_down_reason') IS NOT NULL THEN verdict
+					ELSE json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?) END, updated_at = ? WHERE id = ?`,
 				turnedDownWhy(next.State, reason), database.FormatTime(m.now()), *next.ReleaseID); err != nil {
 				return err
 			}
