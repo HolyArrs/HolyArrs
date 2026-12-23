@@ -491,7 +491,7 @@ func (set showSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, re
 			}
 			continue
 		}
-		if l := turnedFor(e.sl.ID); slices.Contains(l, rel.Name) || rel.InfoHash != "" && slices.Contains(l, rel.InfoHash) {
+		if rel.TurnedDownIn(turnedFor(e.sl.ID)) {
 			turnedSome = append(turnedSome, e.ref.Label())
 			targetTurned = targetTurned || isTarget
 			continue

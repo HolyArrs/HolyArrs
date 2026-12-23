@@ -529,7 +529,7 @@ func (set albumSet) lines(ss *mediafiles.SlotSet, rel mediafiles.ReleaseFacts, f
 		if !isTarget && !(t.kept && slices.Contains(lookingNow, t.sl.State)) {
 			continue
 		}
-		if l := turnedFor(t.sl.ID); slices.Contains(l, rel.Name) || rel.InfoHash != "" && slices.Contains(l, rel.InfoHash) {
+		if rel.TurnedDownIn(turnedFor(t.sl.ID)) {
 			turnedAll++
 			if isTarget {
 				targetTurned = true

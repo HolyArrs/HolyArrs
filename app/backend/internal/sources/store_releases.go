@@ -375,9 +375,22 @@ func passOverHeldReleaseTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 	return err
 }
 
+// refusedContent says a failed download was ended for what it held, or by a
+// person, so its name stays refused on every protocol. SABnzbd translates its
+// reasons: one not known here counts as a failed transfer, and the other
+// download's files get the same fake and dangerous checks.
+func refusedContent(why string) bool {
+	for _, p := range []string{"fake files", "dangerous files", "marked failed", "the Downloader says Marked bad", "the Downloader says Deleted in NZBGet by hand"} {
+		if strings.HasPrefix(why, p) {
+			return true
+		}
+	}
+	return strings.Contains(strings.ToLower(why), "unwanted ext")
+}
+
 // turnedDownNames lists the names and info hashes of Releases turned down
 // for the Slot, whole or for it alone. One whose download failed counts for
-// its own protocol only, unless its files were fake or dangerous.
+// its own protocol only, unless what it held was refused (refusedContent).
 func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, error) {
 	rows, err := db.QueryContext(ctx, `SELECT name, COALESCE(info_hash, ''), protocol, COALESCE(json_extract(verdict, '$.turned_down_reason'), '') FROM releases
 		WHERE (state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
@@ -393,7 +406,7 @@ func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, e
 		if err := rows.Scan(&n, &h, &protocol, &why); err != nil {
 			return nil, err
 		}
-		if why, failed := strings.CutPrefix(why, "the download failed: "); failed && !strings.HasPrefix(why, "fake files") && !strings.HasPrefix(why, "dangerous files") {
+		if why, failed := strings.CutPrefix(why, "the download failed: "); failed && !refusedContent(why) {
 			n = mediafiles.FailedOn(protocol, n)
 		}
 		out = append(out, n)

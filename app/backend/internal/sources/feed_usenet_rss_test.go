@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"fmt"
+	"net/url"
 	"strings"
 	"testing"
 	"time"
@@ -10,6 +11,7 @@ import (
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
 // nzbItem is one Release as a Usenet site's RSS feed lists it: no seeders.
@@ -72,6 +74,10 @@ func TestSearch_OtherProtocolAfterFailure(t *testing.T) {
 		{"usenet", "the download failed: missing articles", "usenet", false},
 		{"usenet", "the download failed: fake files instead of the media: a.exe", "torrent", false},
 		{"usenet", "the download failed: dangerous files: a.exe", "torrent", false},
+		{"usenet", "the download failed: marked failed by Sam", "torrent", false},
+		{"usenet", "the download failed: the Downloader says Aborted, unwanted extension detected", "torrent", false},
+		{"usenet", "the download failed: the Downloader says Marked bad in NZBGet (DELETED/BAD)", "torrent", false},
+		{"usenet", "the download failed: the Downloader says Repair failed, not enough repair blocks", "torrent", true},
 		{"usenet", "turned down by hand", "torrent", false},
 	} {
 		exec(t, f, "UPDATE releases SET protocol = ?, verdict = json_object('turned_down_reason', ?) WHERE id = ?", tc.was, tc.why, id)
@@ -83,5 +89,50 @@ func TestSearch_OtherProtocolAfterFailure(t *testing.T) {
 		if vs[0].Passed != tc.passes {
 			t.Errorf("%s after %s %q: passed %v, want %v: %v", tc.now, tc.was, tc.why, vs[0].Passed, tc.passes, vs[0].Reasons)
 		}
+	}
+}
+
+// A season pack whose Usenet download failed is not picked again, while the
+// torrent of the same name is.
+func TestSearch_PackAfterFailure(t *testing.T) {
+	const pack = "Copper.Valley.S01.1080p.WEB-DL.H.264-QUILL"
+	f := seedShow(t, "", nil)
+	id := addRelease(t, f.fixture, pack, "turned_down")
+	eps := []string{"S01E01", "S01E02", "S01E03"}
+	exec(t, f.fixture, `UPDATE releases SET protocol = 'usenet', matched_slot_ids = json_array(?, ?, ?),
+		verdict = json_object('turned_down_reason', 'the download failed: missing articles') WHERE id = ?`, f.slots[eps[0]], f.slots[eps[1]], f.slots[eps[2]], id)
+	sr := &Searcher{Store: f.s}
+	ctx := context.Background()
+	set, err := sr.loadShow(ctx, mustTitle(t, f), mustVersion(t, f))
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, l := range eps {
+		set.target[f.slots[l]] = true
+	}
+	for protocol, want := range map[string]bool{"usenet": false, "torrent": true} {
+		it := Item{Title: pack, Size: 3600 << 20, Protocol: protocol, Published: time.Now().Add(-time.Hour)}
+		_, vs, err := sr.judgeShow(ctx, set, []found{{src: domain.Source{ID: f.srcID}, item: it}}, false, false, sr.showRules(ctx))
+		if err != nil {
+			t.Fatal(err)
+		}
+		if vs[0].Passed != want {
+			t.Errorf("%s pack: passed %v, want %v: %v", protocol, vs[0].Passed, want, vs[0].Reasons)
+		}
+	}
+}
+
+// An album whose download failed is not picked again on the same protocol.
+func TestAlbumSearch_NotAgainAfterFailure(t *testing.T) {
+	ms := &musicServer{answer: func(url.Values) []string { return []string{flac} }}
+	f := seedArtist(t, ms.start(t))
+	sr := &Searcher{Store: f.s}
+	f.albumJob(t, sr, lta, map[string]any{"choose": false})
+	if err := sr.TurnDown(context.Background(), relByName(t, f.fixture, flac).ID, "the download failed: no files", domain.System); err != nil {
+		t.Fatal(err)
+	}
+	f.albumJob(t, sr, lta, nil)
+	if st := f.state(t, ltaTracks[0]); st != mediafiles.SlotWanted {
+		t.Fatalf("failed Release picked again: %s", st)
 	}
 }
