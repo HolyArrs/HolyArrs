@@ -130,7 +130,7 @@ var editions = []struct{ words, name string }{
 	{"directors cut", "Directors Cut"}, {"extended", "Extended"}, {"theatrical", "Theatrical"},
 	{"remastered", "Remastered"}, {"imax", "IMAX"}, {"unrated", "Unrated"}, {"anniversary", "Anniversary"},
 	{"final cut", "Final Cut"}, {"special edition", "Special Edition"}, {"open matte", "Open Matte"},
-	{"criterion", "Criterion"}, {"uncut", "Uncut"},
+	{"criterion", "Criterion"}, {"uncut", "Uncut"}, {"encore", "Encore"}, {"redux", "Redux"},
 }
 
 var nextYear = time.Now().Year() + 1

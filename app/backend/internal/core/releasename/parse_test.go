@@ -284,3 +284,20 @@ func TestHDRWordsHolyArrsWrites(t *testing.T) {
 		}
 	}
 }
+
+func TestEncoreAndReduxEditions(t *testing.T) {
+	for _, c := range []struct {
+		name  string
+		title string
+		want  []string
+	}{
+		{"Apocalypse.Now.1979.Redux.1080p.BluRay.x264-GRP", "Apocalypse Now", []string{"Redux"}},
+		{"Film.Title.2020.ENCORE.Edition.1080p.WEB-DL.H.265-GRP", "Film Title", []string{"Encore"}},
+		{"Encore.2020.1080p.WEB-DL.H.265-GRP", "Encore", nil},
+	} {
+		r := Parse(c.name, Hints{})
+		if r.Title.Value != c.title || !slices.Equal(r.Edition, c.want) {
+			t.Errorf("%s: title=%q edition=%v, want title=%q edition=%v", c.name, r.Title.Value, r.Edition, c.title, c.want)
+		}
+	}
+}
