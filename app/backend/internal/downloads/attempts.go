@@ -296,8 +296,8 @@ func (m *Manager) claimAttempt(ctx context.Context, d domain.Downloader, release
 // alsoChosen lists the other Slots chosen for the Release that no grab Job or
 // send of their own covers, those of the Slot's Version first: a season pack or
 // discography is one grab for many Slots. Another Version that has a grab Job of
-// its own for the Release is left to that. The + makes SQLite read the waiting
-// Jobs only: past ones are never trimmed, and it would read them all each time.
+// its own for the Release is left to that. The + keeps SQLite to the waiting
+// Jobs; without it, it reads every past grab Job again for each Slot.
 func (m *Manager) alsoChosen(ctx context.Context, slotID, releaseID int64) []int64 {
 	rows, err := m.Store.Read().QueryContext(ctx, `SELECT s.id FROM slots s LEFT JOIN slots me ON me.id = ?
 		WHERE s.state = 'chosen' AND s.chosen_release_id = ? AND s.id <> ?

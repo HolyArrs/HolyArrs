@@ -36,8 +36,8 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 	id, err := m.Grab(ctx, r.Job.Subject.ID, int64(relID), by)
 	var sg staleGrab
 	if errors.As(err, &sg) {
-		// The Slot this Job is named after moved on: a pack is still sent for the
-		// others, but not for one it was turned down for meanwhile.
+		// The Slot this Job is named after moved on: a pack is still sent, now named
+		// after another Slot it was chosen for and not turned down for meanwhile.
 		var rel domain.Release
 		if database.Get(ctx, m.Store.Read(), "releases", int64(relID), &rel) == nil {
 			only := sources.TurnedDownSlots(rel)
