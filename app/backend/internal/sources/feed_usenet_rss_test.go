@@ -1,0 +1,53 @@
+package sources
+
+import (
+	"context"
+	"fmt"
+	"strings"
+	"testing"
+	"time"
+
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/jobs"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+)
+
+// nzbItem is one Release as a Usenet site's RSS feed lists it: no seeders.
+func nzbItem(name string, pub time.Time) string {
+	return fmt.Sprintf(`<item><title>%s</title><pubDate>%s</pubDate><enclosure url="http://nzb/get/%s.nzb" length="4294967296" type="application/x-nzb"/></item>`,
+		name, pub.Format(time.RFC1123Z), strings.ToLower(name))
+}
+
+// A Usenet RSS feed and a torrent Indexer list the same quality at the same
+// priority: the Usenet Release is taken, because seeders only tell torrents
+// apart. A better torrent still wins.
+func TestFeed_UsenetRSSBesideTorrents(t *testing.T) {
+	const usenet, torrent = web1080, "Dune.Part.Two.2024.1080p.WEB-DL.DDP5.1.H.265-OTHER"
+	for _, tc := range []struct {
+		name, torrent, want string
+	}{
+		{"same quality", torrent, usenet},
+		{"better torrent", br1080, br1080},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			pub := time.Now().Add(-time.Hour)
+			tor, nzb := &liveFeed{}, &liveFeed{}
+			tor.set(feedOf(item(tc.torrent, pub, 500, "")))
+			nzb.set(feedOf(nzbItem(usenet, pub)))
+			f := seed(t, tor.url(t))
+			rss := addSource(t, f.s, "Usenet RSS", nzb.url(t), 25, "enabled")
+			exec(t, f, "UPDATE sources SET format = 'rss', protocol = 'usenet' WHERE id = ?", rss)
+			feedOn(t, f)
+			var got domain.Release
+			sr := &Searcher{Store: f.s, OnChosen: func(ctx context.Context, _, rel int64) {
+				_ = database.Get(ctx, f.s.Read(), "releases", rel, &got)
+			}}
+			if j := runKind(t, f, sr, jobs.KindFeedCheck, nil, nil); j.State != "done" {
+				t.Fatalf("feed job %s %v", j.State, j.Error)
+			}
+			if got.Name != tc.want {
+				t.Fatalf("chose %q (%s), want %q; verdict %v", got.Name, got.Protocol, tc.want, got.Verdict)
+			}
+		})
+	}
+}

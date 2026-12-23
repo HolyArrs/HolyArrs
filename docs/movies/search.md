@@ -82,7 +82,7 @@ Both lists have **Clear all**, which asks first.
 
 ### Usenet or torrent first
 
-**Prefer** in the Quality Rules' **Waiting** card makes Usenet or torrent win a tie. Turn on **Preferred protocol first** to make it win over a higher step or more points too. The other protocol is then used only when nothing on the preferred one passes. A wanted language and normal audio still come first, and a file that came on the preferred protocol is not replaced by a release on the other one.
+**Prefer** in the Quality Rules' **Waiting** card makes Usenet or torrent win a tie. With **Either**, the Indexer's priority decides, then Usenet wins, because a torrent also needs seeders. Turn on **Preferred protocol first** to make it win over a higher step or more points too. The other protocol is then used only when nothing on the preferred one passes. A wanted language and normal audio still come first, and a file that came on the preferred protocol is not replaced by a release on the other one.
 
 ## Fake and early releases
 

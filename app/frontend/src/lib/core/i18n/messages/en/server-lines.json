@@ -2833,6 +2833,7 @@
 	"server.mediafiles.lost-to-on-order-found": "lost to {release} on order found",
 	"server.mediafiles.lost-to-on-points-vs": "lost to {release} on points ({n} vs {m})",
 	"server.mediafiles.lost-to-on-preferred-protocol": "lost to {release} on preferred protocol",
+	"server.mediafiles.lost-to-on-protocol-usenet-needs-no": "lost to {release} on protocol (Usenet needs no seeders)",
 	"server.mediafiles.lost-to-on-published-time": "lost to {release} on published time",
 	"server.mediafiles.lost-to-on-quality-vs": "lost to {release} on quality ({n} vs {m})",
 	"server.mediafiles.lost-to-on-release-policy-hold": "lost to {release} on release policy hold ({n} vs {m})",
