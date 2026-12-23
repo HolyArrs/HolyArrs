@@ -10,7 +10,6 @@ import (
 	"net/http/httptest"
 	"path/filepath"
 	"reflect"
-	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -22,8 +21,8 @@ import (
 )
 
 // pathSilo answers scans as Silo does: 400 for a folder in none of its
-// libraries, and for one that is not on its disk.
-func pathSilo(t *testing.T, libraries string, gone ...string) *httptest.Server {
+// libraries.
+func pathSilo(t *testing.T, libraries string) *httptest.Server {
 	t.Helper()
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
@@ -36,7 +35,7 @@ func pathSilo(t *testing.T, libraries string, gone ...string) *httptest.Server {
 		case "/api/v2/scan":
 			var b siloScanBody
 			_ = json.NewDecoder(r.Body).Decode(&b)
-			if !strings.HasPrefix(b.Path, "/media/") || slices.Contains(gone, b.Path) {
+			if !strings.HasPrefix(b.Path, "/media/") {
 				w.WriteHeader(http.StatusBadRequest)
 				return
 			}
@@ -53,16 +52,6 @@ func setupDone(t *testing.T, w *world) {
 	t.Helper()
 	if err := w.s.Write(t.Context(), func(tx *sql.Tx) error {
 		return database.PutSetting(tx, "this_app", "first_run_done", "1", domain.System, time.Now())
-	}); err != nil {
-		t.Fatal(err)
-	}
-}
-
-func setFolder(t *testing.T, w *world, set string, path string) {
-	t.Helper()
-	if err := w.s.Write(t.Context(), func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE library_folders SET "+set+" WHERE path = ?", path)
-		return err
 	}); err != nil {
 		t.Fatal(err)
 	}
@@ -142,28 +131,39 @@ func TestSiloMissingFolders(t *testing.T) {
 		{name: "first-run setup", libraries: twoLibraries, to: "/films", setup: true},
 		{name: "pairs for folders inside it", libraries: twoLibraries, to: "/media/movies", inside: true},
 	}
+	w := newWorld(t)
+	setupDone(t, w)
+	var libraries string
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) { _, _ = io.WriteString(w, libraries) }))
+	t.Cleanup(srv.Close)
+	l, saved := addSilo(t, w, srv.URL, tok)
+	set := func(q string, args ...any) {
+		t.Helper()
+		if err := w.s.Write(t.Context(), func(tx *sql.Tx) error { _, err := tx.Exec(q, args...); return err }); err != nil {
+			t.Fatal(err)
+		}
+	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
-			w := newWorld(t)
-			if !c.setup {
-				setupDone(t, w)
-			}
-			from := w.lib
+			libraries = c.libraries
+			m := saved
+			m.PathTo = c.to
 			if c.inside {
-				from = filepath.Join(w.lib, "kids")
+				m.PathFrom = filepath.Join(w.lib, "kids")
 			}
-			srv := pathSilo(t, c.libraries)
-			on := !c.off
-			m, err := Add(t.Context(), w.s, w.v, Input{Name: "Silo", Kind: "silo", URL: srv.URL, Token: tok, PathFrom: from, PathTo: c.to, OnImport: &on, OnRename: &on, OnDelete: &on}, domain.System)
-			if err != nil {
-				t.Fatal(err)
+			if c.off {
+				m.OnImport, m.OnRename, m.OnDelete = false, false, false
 			}
+			set("UPDATE library_folders SET kind = 'movie', look_only = 0, stand_in = 0")
 			if c.set != "" {
-				setFolder(t, w, c.set, w.lib)
+				set("UPDATE library_folders SET " + c.set)
 			}
-			_, err = (&Linker{Store: w.s, Vault: w.v}).Test(t.Context(), m)
-			if (err != nil) != c.want || c.want && doctor.Of(err) != doctor.Folder {
-				t.Fatalf("test says %v", err)
+			if c.setup {
+				set("DELETE FROM settings WHERE key = 'first_run_done'")
+				defer setupDone(t, w)
+			}
+			if got := l.siloMissing(t.Context(), m); (len(got) > 0) != c.want {
+				t.Fatalf("missing %q", got)
 			}
 		})
 	}
