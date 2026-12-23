@@ -57,6 +57,20 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
+	// music explore_trending_music.go, explore_lists.go and explore_today.go: New & Popular's row lines and the words on its cards.
+	...Object.fromEntries(['Albums and EPs out in the last 7 days: charting, or by artists many people listen to', 'The most played new songs right now; each one asks for its album',
+		'New songs on the chart from the last two months; each one asks for its album', 'Albums, EPs and singles from artists in your Library, out in the last 90 days',
+		'Albums and EPs out in the last 7 days', 'Albums and EPs out in the last 30 days', 'Albums moving up the chart over the last 7 days', 'New singles and EPs from the last 45 days',
+		'Albums out in the next 60 days; your artists first, then the ones charting', 'New releases tagged {genre}', 'Chart this week, worldwide', 'Chart this week in {country}',
+		'New EP', 'New single', 'Climbing', 'Still huge', 'Popular now', 'Biggest right now', '#{n} album this week', '#{n} {place}', 'New entry · #{n}', 'Up {k} · #{k2}',
+		'Known for {title}', '+{amount} listeners today'].map((l) => [l, 'music'])),
+	// library delete.go and deleteshows.go: why a file stays on disk.
+	...Object.fromEntries(['kept: files stay on disk unless you choose to delete them', 'kept: the Library folder is look-only; HolyArrs never deletes files there',
+		'kept: found on disk, not imported or adopted; HolyArrs never deletes it', 'kept: the file is not on disk', 'kept: it also holds {names}, which stays', 'not in the Library'].map((l) => [l, 'library'])),
+	// library adoptmusic.go: why an album folder or a track was left alone.
+	...Object.fromEntries(['no album of this artist fits this folder name; its files are left alone', 'the album folder matches no album', 'the album is left out by the album kinds',
+		'{name} is left out by the album kinds in Settings > Music, so its files are left alone', "the album's Pressings could not be read; the files are matched when adopted",
+		'not in an album folder; left alone'].map((l) => [l, 'library'])),
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
 	"this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
 	// suggest rows.go RowTitle/TabTitle, build.go and titles.go fixedSubtitle: the plain row titles and head-row subtitles,

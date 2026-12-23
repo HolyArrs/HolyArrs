@@ -38,6 +38,17 @@ describe('the lines of the second Spanish audit (#2220)', () => {
 		expect(serverWords('A French public torrent site for films and shows.')).toMatch(/^es:/);
 	});
 
+	it('knows the lines and card words of New & Popular music, and why a file stays (#2637)', () => {
+		spanish();
+		for (const line of ['Albums and EPs out in the last 7 days', 'Chart this week, worldwide', 'New EP', 'Biggest right now', '#3 album this week', 'New entry · #4', 'Up 5 · #12', 'Known for Bad Guy',
+			'kept: the file is not on disk', 'kept: it also holds S01E02, S01E03, which stays', 'not in an album folder; left alone', 'not in the Library'])
+			expect(serverWords(line), line).toMatch(/^[eE]s:/);
+		expect(serverWords('Known for Bad Guy')).toBe('Es:Known for Bad Guy');
+		expect(serverWords('+12K listeners today')).toBe('es:+12K listeners today');
+		expect(serverWords('Chart this week in Spain')).toBe('Es:Chart this week in España');
+		expect(serverWords('#1 Crush')).toBe('#1 Crush');
+	});
+
 	it('reads the whole could-not-be-placed line, and the trailer reader time', () => {
 		spanish();
 		expect(serverWords('The file for S02E15 could not be placed: The Blacklist (2013) by clean name and year; holds S02E15; a sample, not the full video (it plays 3 minutes).'))

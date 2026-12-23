@@ -45,7 +45,7 @@
 	const today = `${nowDate.getFullYear()}-${pad(nowDate.getMonth() + 1)}-${pad(nowDate.getDate())}`;
 	const thisYear = nowDate.getFullYear();
 	const status = $derived(draft.from === today ? 'upcoming' : draft.to === today ? 'out' : 'any');
-	const statuses = $derived([{ value: 'any', label: t('discover.searchFilters.any') }, { value: 'out', label: t('home.outNow') }, { value: 'upcoming', label: t('mediafiles.filter.upcoming') }]);
+	const statuses = $derived([{ value: 'any', label: t('discover.catalog.any') }, { value: 'out', label: t('home.outNow') }, { value: 'upcoming', label: t('mediafiles.filter.upcoming') }]);
 	function setStatus(v: string) {
 		if (draft.from === today) draft.from = '';
 		if (draft.to === today) draft.to = '';
@@ -124,7 +124,7 @@
 	const releasedNote = $derived(draft.from || draft.to ? `${draft.from.slice(0, 4) || '…'} – ${draft.to.slice(0, 4) || '…'}` : '');
 	const scoreNote = $derived([draft.min > 0 && draft.max < 10 ? `${draft.min}–${draft.max}` : draft.min > 0 ? `${draft.min}+` : draft.max < 10 ? t('discover.catalog.upTo', { max: draft.max }) : '', draft.votes > 0 ? t('discover.catalog.nVotes', { n: draft.votes.toLocaleString(appLocale()) }) : ''].filter(Boolean).join(' · '));
 	const scoreOn = $derived(!!scoreNote || draft.rated);
-	const scoreRail = $derived(scoreNote || t('discover.searchFilters.any'));
+	const scoreRail = $derived(scoreNote || t('discover.catalog.any'));
 	const languageNote = $derived([draft.lang.length ? t('discover.catalog.nOn', { n: draft.lang.length }) : '', draft.nolang.length ? t('discover.catalog.nHidden', { n: draft.nolang.length }) : '', draft.origin ? countryName(draft.origin) : ''].filter(Boolean).join(', '));
 	const rail = $derived(
 		music ? ([{ id: 'genres', icon: 'list', label: t('discover.explore.genres'), note: '', on: false }] as { id: Section; icon: IconName; label: string; note: string; on: boolean }[]) : [
@@ -211,7 +211,7 @@
 								<span class="cap">{cap}</span>
 								<div class="st">
 									<button type="button" aria-label={t(`discover.catalog.${year_}Earlier`)} onclick={() => step(w as 'from' | 'to', -1)}>−</button>
-									<input type="number" inputmode="numeric" min="1900" max={thisYear + 5} placeholder={t('discover.searchFilters.any')} aria-label={t(`discover.catalog.${year_}`)} value={yearOf(draft[w as 'from' | 'to'])} onchange={(e) => year(w as 'from' | 'to', e.currentTarget.value)} />
+									<input type="number" inputmode="numeric" min="1900" max={thisYear + 5} placeholder={t('discover.catalog.any')} aria-label={t(`discover.catalog.${year_}`)} value={yearOf(draft[w as 'from' | 'to'])} onchange={(e) => year(w as 'from' | 'to', e.currentTarget.value)} />
 									<button type="button" aria-label={t(`discover.catalog.${year_}Later`)} onclick={() => step(w as 'from' | 'to', 1)}>+</button>
 								</div>
 							</div>
@@ -230,17 +230,17 @@
 							<div class="stp"><button type="button" aria-label={t('discover.catalog.toLower')} onclick={() => stepTo(-0.5)}>−</button><div><small>{t('discover.catalog.to')}</small><strong data-testid="catalog-to">{fmtScore(draft.max)}</strong></div><button type="button" aria-label={t('discover.catalog.toHigher')} onclick={() => stepTo(0.5)}>+</button></div>
 						</div>
 						<div class="cw" role="group" aria-label={t('discover.catalog.minScore')} data-testid="catalog-score">
-							{#each quick as n (n)}<button type="button" class="c" class:on={draft.min === n} aria-pressed={draft.min === n} onclick={() => lowest(n)}>{n === 0 ? t('discover.searchFilters.any') : `${n}+`}</button>{/each}
+							{#each quick as n (n)}<button type="button" class="c" class:on={draft.min === n} aria-pressed={draft.min === n} onclick={() => lowest(n)}>{n === 0 ? t('discover.catalog.any') : `${n}+`}</button>{/each}
 						</div>
 					</div>
 					{#if !lean}<div class="sc">
 						<div><h4>{t('discover.catalog.minVoters')}</h4><div class="src">{t('discover.catalog.minVotersHint')}</div></div>
-						<div class="val"><strong data-testid="catalog-votes-value">{draft.votes === 0 ? t('discover.searchFilters.any') : `${VOTE_STEPS[voteAt].toLocaleString(appLocale())}+`}</strong><span>{t('discover.catalog.votes')}</span></div>
+						<div class="val"><strong data-testid="catalog-votes-value">{draft.votes === 0 ? t('discover.catalog.any') : `${VOTE_STEPS[voteAt].toLocaleString(appLocale())}+`}</strong>{#if draft.votes > 0}<span>{t('discover.catalog.votes')}</span>{/if}</div>
 						<div class="rg" data-testid="catalog-votes">
 							<div class="tr"></div><div class="fl" style="width:{voteAt * 25}%"></div><div class="th" style="left:{voteAt * 25}%"></div>
 							<input type="range" min="0" max={VOTE_STEPS.length - 1} step="1" value={voteAt} aria-label={t('discover.catalog.minVoters')} aria-valuetext={draft.votes === 0 ? t('discover.catalog.anyVotes') : t('discover.catalog.orMoreVotes', { n: VOTE_STEPS[voteAt].toLocaleString(appLocale()) })} oninput={(e) => (draft.votes = VOTE_STEPS[Number(e.currentTarget.value)])} />
 						</div>
-						<div class="tk">{#each VOTE_STEPS as n, i (n)}<span class:on={i === voteAt} style="left:{i * 25}%">{n === 0 ? t('discover.searchFilters.any') : n.toLocaleString(appLocale())}</span>{/each}</div>
+						<div class="tk">{#each VOTE_STEPS as n, i (n)}<span class:on={i === voteAt} style="left:{i * 25}%">{n === 0 ? t('discover.catalog.any') : n.toLocaleString(appLocale())}</span>{/each}</div>
 					</div>{/if}
 				{:else}
 					<div class="lg" data-testid="catalog-lang">

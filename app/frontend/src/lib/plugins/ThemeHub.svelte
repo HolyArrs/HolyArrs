@@ -15,7 +15,7 @@
 <script lang="ts">
 	import { onMount, tick, untrack } from 'svelte';
 	import { copyText } from '#lib/ui/clipboard.ts';
-	import { t, appLocale } from '#lib/core/i18n/i18n.svelte.ts';
+	import { t, appLocale, lang } from '#lib/core/i18n/i18n.svelte.ts';
 	import { api } from '#lib/core/api.ts';
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import { toasts } from '#lib/core/toasts.svelte.ts';
@@ -159,8 +159,8 @@
 		christmas: 'accounts.theme.about.christmas',
 		ocean: 'accounts.theme.about.ocean'
 	};
-	// Our own themes' words come from the language files, not the theme file's English; a copy someone made keeps its own.
-	const ours = (it: Item) => (ABOUT[it.id] && it.author.toLowerCase() === 'holyarrs' && (it.kind === 'builtin' || it.kind === 'pack') ? t(ABOUT[it.id]) : '');
+	// Our own themes' words in the picked language; English, and a copy someone made, keeps the theme file's own.
+	const ours = (it: Item) => (lang.value !== 'en' && ABOUT[it.id] && it.author.toLowerCase() === 'holyarrs' && (it.kind === 'builtin' || it.kind === 'pack') ? t(ABOUT[it.id]) : '');
 	const contactOf = (it: Item) => it.file?.contact || (it.author.toLowerCase() === 'holyarrs' ? 'support@holyarrs.com' : '');
 
 	// Every theme as one list: built in, packs (installed or on the list), your own, and plugins' themes.
@@ -232,6 +232,7 @@
 	function about(it: Item): string {
 		const said = ours(it) || it.file?.description;
 		if (said) return said;
+		if (ABOUT[it.id]) return t(ABOUT[it.id]);
 		const modes = it.file ? (it.file.light && it.file.dark ? t('accounts.theme.lightDark') : it.file.light ? t('accounts.theme.lightOnly') : t('accounts.theme.darkOnly')) : '';
 		const from = it.kind === 'builtin' ? t('accounts.theme.hub.fromApp') : it.kind === 'mine' ? t('accounts.theme.hub.fromYou') : it.kind === 'plugin' ? t('accounts.theme.hub.fromPlugin', { name: it.author }) : it.row?.source === 'unsigned' ? t('accounts.theme.hub.fromHand') : t('accounts.theme.hub.fromList');
 		return modes ? t('accounts.theme.hub.aboutLine', { modes, from }) : from;
@@ -567,7 +568,7 @@
 				<div class="tacts">{@render acts(sel)}</div>
 				<span class="shut"><IconButton icon="x" label={t('ui.sheet.close')} variant="tinted" size="sm" tooltip={false} onclick={() => (modalOpen = false)} /></span>
 			</header>
-			<section class="tabout"><h3>{t('accounts.theme.hub.description')}</h3><p class="small" dir="auto">{aboutOf(sel)}</p></section>
+			<section class="tabout"><h3>{t('accounts.theme.hub.description')}</h3><p class="small" dir="auto">{about(sel)}</p></section>
 		</div>
 	{/if}
 </Sheet>

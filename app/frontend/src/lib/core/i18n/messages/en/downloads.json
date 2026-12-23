@@ -1573,7 +1573,8 @@
 	"downloads.hsum.requests": "{n} requests",
 	"downloads.hsum.change": "1 change",
 	"downloads.hsum.changes": "{n} changes",
-	"downloads.hl.you": "you",
+	"downloads.hl.addedYou": "Added to the Library by you",
+	"downloads.hl.addedAskYou": "Added after an ask by you",
 	"downloads.hpage.view": "History view",
 	"downloads.hpage.groups": "From groups you follow"
 }

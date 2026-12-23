@@ -681,7 +681,7 @@
 				{#if removeFlow.delPlan.kept.length}
 					<p class="xs muted">{tr('library.title.staying')}</p>
 					<ul class="files">
-						{#each removeFlow.delPlan.kept as f (f.file_id)}<li class="xs"><span class="mono path">{f.path}</span> <span class="muted">({f.why})</span></li>{/each}
+						{#each removeFlow.delPlan.kept as f (f.file_id)}<li class="xs"><span class="mono path">{f.path}</span> <span class="muted">({serverWords(f.why)})</span></li>{/each}
 					</ul>
 				{/if}
 			{/if}

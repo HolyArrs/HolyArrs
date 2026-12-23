@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { t } from '#lib/core/i18n/i18n.svelte.ts';
+	import { appLocale, t } from '#lib/core/i18n/i18n.svelte.ts';
 	import { serverWords } from '#lib/core/i18n/server-words.ts';
 	import type { Snippet } from 'svelte';
 	import { to } from '#lib/core/paths.ts';
@@ -72,7 +72,7 @@
 	const calNamed = $derived.by(() => {
 		const c = (home?.soon ?? []).find((x) => !!x.poster && x.poster === calPick) as { name?: string; kind?: string; at?: string; href?: string } | undefined;
 		if (!c?.name) return null;
-		const day = c.at ? `${new Intl.DateTimeFormat(undefined, { weekday: 'short' }).format(new Date(c.at))} ${new Date(c.at).getDate()}` : '';
+		const day = c.at ? `${new Intl.DateTimeFormat(appLocale(), { weekday: 'short' }).format(new Date(c.at))} ${new Date(c.at).getDate()}` : '';
 		return { href: c.href, name: c.name, sub: [c.kind === 'show' ? t('accounts.account.kind.show') : c.kind === 'movie' ? t('accounts.account.kind.movie') : t('home.music'), day].filter(Boolean).join(' · ') };
 	});
 	// Coming this week: what lands in this Library from now to seven days on; with nothing of its own, New & Popular's releases this week (never with the personal view on), so the tile is never empty. Both lists already keep to a Kid's limit.
@@ -90,7 +90,7 @@
 				art: c.backdrop && !badArt.has(c.backdrop) ? c.backdrop : c.poster!,
 				name: c.name,
 				href: c.href,
-				sub: [new Date(c.at!).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' }), c.kind === 'show' ? t('accounts.account.kind.show') : c.kind === 'movie' ? t('accounts.account.kind.movie') : t('home.music')].join(' · ')
+				sub: [new Date(c.at!).toLocaleDateString(appLocale(), { weekday: 'short', month: 'short', day: 'numeric' }), c.kind === 'show' ? t('accounts.account.kind.show') : c.kind === 'movie' ? t('accounts.account.kind.movie') : t('home.music')].join(' · ')
 			}));
 		return { mine, count: mine ? own.length : tileArt.week.count, posters: posters.filter((p) => !badArt.has(p)).slice(0, 4), scenes };
 	});
@@ -99,7 +99,7 @@
 		for (const c of [...overview.recentArrived, ...(home?.new_seasons ?? [])]) {
 			const cover = c.kind === 'artist' ? (c.albums?.[0]?.cover ?? c.poster) : c.poster;
 			if (!cover || badArt.has(cover) || out.some((x) => x.cover === cover)) continue;
-			const day = c.at ? new Date(c.at).toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) : '';
+			const day = c.at ? new Date(c.at).toLocaleDateString(appLocale(), { month: 'short', day: 'numeric' }) : '';
 			out.push({ href: c.href, cover, art: c.backdrop && !badArt.has(c.backdrop) ? c.backdrop : cover, name: c.name, sub: [serverWords(c.line), day].filter(Boolean).join(' · ') });
 			if (out.length === 3) break;
 		}

@@ -40,6 +40,8 @@ const shaped = new Set([
 	'server.mediafiles.is-the-original-language', 'server.mediafiles.is-wanted', 'server.mediafiles.language-not-wanted',
 	'server.mediafiles.multi-or-dual-may-hold-audio', 'server.mediafiles.no-language-in-the-name-assumed-2',
 	'server.mediafiles.release-names-do-not-show-audio', 'server.mediafiles.the-name-has-no-audio-which',
+	// A music card's words and row lines: chart places, a song's name, a genre, a country.
+	'server.music.line', 'server.music.album-this-week', 'server.music.new-entry', 'server.music.up', 'server.music.known-for', 'server.music.new-releases-tagged', 'server.music.chart-this-week-in',
 	// A show's season count ("S01 (8 episodes)"): numbers only, so a download's "S01E01, S01E03 (2 episodes)" is not read as it.
 	'server.shows.s-episodes',
 	// A Release's points lines: their gaps are numbers, so no other line ending in "points" is half-matched.

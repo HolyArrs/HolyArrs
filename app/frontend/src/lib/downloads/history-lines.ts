@@ -234,7 +234,9 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 			return eps.length || e.episode ? t(TAG.aired, say('downloads.hl.aired', { when: dayWord(e.At, now) })) : t(TAG.out, say('downloads.hl.outToWatch', { when: dayWord(e.At, now) }));
 		case 'title_added': {
 			const by = who(e, ctx);
-			const how = str(d.why_added) === 'list' ? (str(d.list_name) ? say('downloads.hl.addedListNamed', { list: str(d.list_name) }) : say('downloads.hl.addedList')) : str(d.why_added) === 'import' ? say('downloads.hl.addedImport') : str(d.why_added) === 'ask' ? (by ? say('downloads.hl.addedAskBy', { by }) : say('downloads.hl.addedAsk')) : by ? say('downloads.hl.addedBy', { by }) : say('downloads.hl.addedByApp');
+			// "by you" is a line of its own: most languages word it another way than "You".
+			const own = by !== '' && by === say('downloads.hs.who.me');
+			const how = str(d.why_added) === 'list' ? (str(d.list_name) ? say('downloads.hl.addedListNamed', { list: str(d.list_name) }) : say('downloads.hl.addedList')) : str(d.why_added) === 'import' ? say('downloads.hl.addedImport') : str(d.why_added) === 'ask' ? (own ? say('downloads.hl.addedAskYou') : by ? say('downloads.hl.addedAskBy', { by }) : say('downloads.hl.addedAsk')) : own ? say('downloads.hl.addedYou') : by ? say('downloads.hl.addedBy', { by }) : say('downloads.hl.addedByApp');
 			return t(TAG.added, how);
 		}
 		case 'list_synced': return t(TAG.added, say('downloads.hl.addedList'));
@@ -442,7 +444,7 @@ function who(e: EventRecord, ctx: LineContext): string {
 	const named = asActor(str(d.asked_by) || (Array.isArray(d.asked_by) ? str(d.asked_by[0]) : ''), e.actor_name);
 	if (e.Actor?.kind === 'user') {
 		const id = e.Actor.id;
-		return (id != null && ctx.people?.get(id)) || (id != null && id === ctx.me ? say('downloads.hl.you') : '') || shownPerson(e.actor_name) || shownPerson(named) || say('downloads.hl.aMember');
+		return (id != null && ctx.people?.get(id)) || (id != null && id === ctx.me ? say('downloads.hs.who.me') : '') || shownPerson(e.actor_name) || shownPerson(named) || say('downloads.hl.aMember');
 	}
 	return '';
 }

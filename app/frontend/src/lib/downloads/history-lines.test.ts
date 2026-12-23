@@ -293,6 +293,13 @@ describe('another language (#2637)', () => {
 		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to Plex.');
 	});
 
+	it('words your own add and ask as whole lines, and stands you alone as You', () => {
+		const own = (Kind: string, Data: Record<string, unknown> = {}) => eventText(ev(Kind, { Actor: { kind: 'user', id: 1 } as EventRecord['Actor'], Data }), { ...ctx, people: undefined }).line;
+		expect(own('title_added')).toBe('Added to the Library by you');
+		expect(own('title_added', { why_added: 'ask' })).toBe('Added after an ask by you');
+		expect(own('ask_made', { seasons: 'S01' })).toBe('You · S01');
+	});
+
 	it('translates a resting Source and the update line, each without what the row name says', () => {
 		expect(broken('source:1', 'Nyaa', resting)).toBe(resting.replace('Source Nyaa: ', ''));
 		expect(broken('update', 'HolyArrs 1.4.3', 'HolyArrs 1.4.5 is out (this is 1.4.3)')).toBe('HolyArrs 1.4.5 is out');
