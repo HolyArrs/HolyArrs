@@ -206,12 +206,12 @@ func TorrentLines(prev, cur Job) []LogLine {
 	return out
 }
 
+const matchOwnDownloadSQL = "SELECT COUNT(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = ?"
+
 // MatchLinkOnly is the reader's match lookup: it links an item to a title
 // already in the Library when the name is a sure match, and otherwise
 // leaves the choices in the Confirm match list. It adds a missing title
 // only with downloads_auto_add on.
-const matchOwnDownloadSQL = "SELECT COUNT(*) FROM downloads WHERE downloader_id = ? AND lower(external_id) = ?"
-
 func (a *Web) MatchLinkOnly(ctx context.Context, downloaderID int64, key, name, category string) (string, int64, error) {
 	db := a.Store.Read()
 	key = strings.ToLower(key)

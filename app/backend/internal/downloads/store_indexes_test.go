@@ -59,6 +59,12 @@ func TestDownloadsStateAndExternalIDQueryPlans(t *testing.T) {
 			args:      []any{1, "abc", "2026-01-01T00:00:00Z"},
 			wantIndex: "downloads_downloader_lower_external_id",
 		},
+		{
+			name:      "ownPeople",
+			query:     ownPeopleSQL,
+			args:      []any{1, `["abc"]`},
+			wantIndex: "(downloader_id=? AND external_id=?)",
+		},
 	}
 
 	for _, tc := range cases {

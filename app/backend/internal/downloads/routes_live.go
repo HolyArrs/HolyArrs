@@ -107,6 +107,12 @@ type dlOwn struct {
 	users map[string]map[int64]bool // key -> people whose asks it serves
 }
 
+// ownPeopleSQL selects external_id as stored: with lower() SQLite takes the
+// lower(external_id) index and reads every Download of the Downloader.
+const ownPeopleSQL = `SELECT DISTINCT d.external_id, p.user_id FROM downloads d, json_each(d.slot_ids) j
+	JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id JOIN asks a ON a.title_id = i.title_id JOIN ask_people p ON p.ask_id = a.id
+	WHERE d.downloader_id = ? AND d.external_id IN (SELECT value FROM json_each(?))`
+
 // ownRows reads which keys of client id are HolyArrs' own rows on the page
 // and, when anyone but a manager watches, whose asks each serves.
 func (a *Web) ownRows(ctx context.Context, id int64, ids []string, people bool) dlOwn {
@@ -123,9 +129,7 @@ func (a *Web) ownRows(ctx context.Context, id int64, ids []string, people bool) 
 	if !people || len(ids) == 0 {
 		return o
 	}
-	rs, err := db.QueryContext(ctx, `SELECT DISTINCT lower(d.external_id), p.user_id FROM downloads d, json_each(d.slot_ids) j
-		JOIN slots s ON s.id = j.value JOIN items i ON i.id = s.item_id JOIN asks a ON a.title_id = i.title_id JOIN ask_people p ON p.ask_id = a.id
-		WHERE d.downloader_id = ? AND d.external_id IN (SELECT value FROM json_each(?))`, id, idForms(ids))
+	rs, err := db.QueryContext(ctx, ownPeopleSQL, id, idForms(ids))
 	if err != nil {
 		return o
 	}
