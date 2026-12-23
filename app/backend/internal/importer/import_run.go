@@ -454,7 +454,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if up.old != nil {
 		oldRel = up.old.RelativePath
 	}
-	newName := ""
+	newName, newFacts := "", map[string]any(nil)
 	now := time.Now().UTC()
 	stuckRel := ""
 	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -496,7 +496,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 			name, p := t.movieName(step.SourceFile, releasename.Parse(filepath.Base(step.SourceFile), releasename.Hints{}))
 			p = withInspectedResolution(p, up.facts[step.SourceFile])
 			size := sizes[i]
-			newName = name
+			newName, newFacts = name, up.facts[step.SourceFile]
 			f := &mediafiles.File{SlotIDs: step.TargetSlotIDs, VersionID: ver.ID, RelativePath: filepath.ToSlash(rel), Size: size, AddedAt: now,
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
 				Languages: InspectedLanguages(up.facts[step.SourceFile]), MediaInfo: map[string]any{"step": mediafiles.StepFor(p), "torrent_name": t.ReleaseName, "protocol": t.Protocol}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
@@ -532,9 +532,15 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 		ge := false
 		if fileID > 0 {
-			ge = mediafiles.ReachesGoodEnoughFor(newName, ti, up.rules)
+			var holdsAudio bool
+			ge, holdsAudio = mediafiles.ImportedFile(newName, newFacts, ver, ti, up.rules)
 			if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", fileID, ge, sl.ID); err != nil {
 				return err
+			}
+			if why := lessThanAsked(0, holdsAudio); why != "" && d.ReleaseID != nil {
+				if err := notAgainForTx(tx, *d.ReleaseID, []int64{sl.ID}, why); err != nil {
+					return err
+				}
 			}
 			slotTo, reason = mediafiles.SlotInLibrary, "placed by "+how
 			if up.old != nil {

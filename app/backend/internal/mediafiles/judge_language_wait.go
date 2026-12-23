@@ -37,62 +37,88 @@ func (v *Verdict) languageWait(rel ReleaseFacts, rules PickRulesBody, set SlotSe
 	return false
 }
 
-// meetsLanguage reports whether a file satisfies the rules' wanted language
-// requirement. When no language is wanted or the file's language is unknown,
-// it counts as satisfied.
-func meetsLanguage(p releasename.Result, rules PickRulesBody) bool {
-	want := rules.Language.Wanted
-	if len(want) == 0 {
-		return true
-	}
-	langs := languagesOf(p)
-	if len(langs) == 0 {
-		return true
-	}
-	for _, l := range langs {
-		if containsLanguage(want, l) {
-			return true
-		}
-		if rules.Language.OriginalOK && p.OriginalLanguage != "" && SameLanguage(l, p.OriginalLanguage) {
-			return true
-		}
-	}
-	return false
+// AsksLanguage says whether the rules want certain languages. Sonarr profiles
+// and Radarr's "Any" come over as the list of every language a name can show,
+// 26 at first and 57 now: such a list asks for none.
+func (r LanguageRule) AsksLanguage() bool {
+	return len(r.Wanted) > 0 && len(r.Wanted) < 26
 }
 
-// languageUpgrade says whether a Release replaces a current file that lacks
-// the rules' wanted languages, either because the current file misses a
-// mandatory language requirement or because the rules set a language wait.
+// meetsLanguage says whether a file holds the audio it is wanted for: every
+// language its Version asks for, else one of the rules' (or the original one,
+// when that is fine). Only the file's own tracks can say it does not, so a
+// track that names no language, or a name alone, leaves the file as it is.
+func meetsLanguage(p releasename.Result, rules PickRulesBody) bool {
+	r := rules.Language
+	if p.Music != nil || len(p.AudioLanguages) == 0 || p.AudioUnlabelled {
+		return true
+	}
+	if len(p.VersionLanguages) == 0 && (!r.AsksLanguage() || r.OriginalOK && p.OriginalLanguage == "") {
+		return true
+	}
+	return holdsLanguage(p, p.VersionLanguages, r)
+}
+
+// holdsLanguage says whether a file's tracks, or what a Release's name says
+// (no word means the original language), are the audio wanted.
+func holdsLanguage(p releasename.Result, version []string, r LanguageRule) bool {
+	langs := languagesOf(p)
+	if len(p.AudioLanguages) == 0 && p.OriginalLanguage != "" && p.MoreAudio() {
+		langs = append(slices.Clip(langs), p.OriginalLanguage)
+	}
+	if len(version) > 0 {
+		return !slices.ContainsFunc(version, func(l string) bool { return !containsLanguage(langs, l) })
+	}
+	return slices.ContainsFunc(langs, func(l string) bool {
+		return containsLanguage(r.Wanted, l) || r.OriginalOK && SameLanguage(l, p.OriginalLanguage)
+	})
+}
+
+// languageUpgrade says whether a Release replaces a current file for its
+// audio: the file lacks what is wanted and the Release's name shows it, or the
+// rules set a language wait and the Release is in a wanted language that the
+// original-language file is not in.
 func languageUpgrade(rel releasename.Result, rules PickRulesBody, cur *Current) bool {
-	want := rules.Language.Wanted
-	if len(want) == 0 || cur == nil || cur.parse == nil {
+	if cur == nil || cur.parse == nil {
 		return false
 	}
+	// Judge knows the title from the Release, a pack's comparison from the file.
 	p := *cur.parse
 	if p.OriginalLanguage == "" {
 		p.OriginalLanguage = rel.OriginalLanguage
 	}
+	rel.OriginalLanguage = p.OriginalLanguage
+	if !meetsLanguage(p, rules) {
+		return showsLanguage(rel, cur.Download, p.VersionLanguages, rules.Language)
+	}
+	want := rules.Language.Wanted
+	if rules.Language.WaitDays <= 0 || !rules.Language.OriginalOK || len(want) == 0 {
+		return false
+	}
 	hasWanted := func(langs []string) bool {
 		return slices.ContainsFunc(langs, func(l string) bool { return containsLanguage(want, l) })
 	}
-	if !meetsLanguage(p, rules) {
-		if hasWanted(rel.Languages) {
-			return true
-		}
-		if rules.Language.OriginalOK && rel.OriginalLanguage != "" &&
-			((len(rel.Languages) == 0 && !rel.Has("dual") && !rel.Has("multi")) ||
-				slices.ContainsFunc(rel.Languages, func(l string) bool { return SameLanguage(l, rel.OriginalLanguage) }) ||
-				(len(rel.Languages) > 0 && rel.MoreAudio())) {
-			return true
-		}
-		return false
-	}
-	if rules.Language.WaitDays <= 0 || !rules.Language.OriginalOK {
-		return false
-	}
-	if !hasWanted(rel.Languages) {
-		return false
-	}
 	langs := languagesOf(p)
-	return len(langs) > 0 && !hasWanted(langs)
+	return hasWanted(rel.Languages) && len(langs) > 0 && !hasWanted(langs)
+}
+
+// showsLanguage says whether a Release's name shows the audio that a file
+// lacks. With no language word it is taken for the original one, and DUAL of a
+// foreign title for the original and English. Both are guesses: they count for
+// nothing when download, the Release the file came from, said just the same and
+// was wrong. MULTi may be any mix, and so may DUAL of an English title.
+func showsLanguage(rel releasename.Result, download string, version []string, r LanguageRule) bool {
+	if len(rel.Languages) == 0 {
+		dual, more := rel.Has("dual"), rel.MoreAudio()
+		was := releasename.Parse(download, releasename.Hints{})
+		switch {
+		case download != "" && len(was.Languages) == 0 && was.Has("dual") == dual && was.MoreAudio() == more:
+			return false
+		case dual && rel.OriginalLanguage != "" && rel.OriginalLanguage != "en":
+			rel.Languages = []string{rel.OriginalLanguage, "en"}
+		case dual || more && !rel.Has("original"):
+			return false
+		}
+	}
+	return holdsLanguage(rel, version, r)
 }

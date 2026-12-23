@@ -132,6 +132,10 @@ func TestLanguageWaitNeedsOriginalOK(t *testing.T) {
 		rr := dubRules(waitDays)
 		rr.Language.OriginalOK = false
 		cur := CurrentOf(bare, 4<<30, old, rr)
+		if v := judgeDub(de, rr, old, false, &cur); hasCode(v, "better.language") {
+			t.Fatalf("waitDays=%d: language upgrade over a file whose audio is not known: %+v", waitDays, v.Reasons)
+		}
+		cur = CurrentOfFile(bare, 4<<30, old, []string{"en"}, rr)
 		if v := judgeDub(de, rr, old, false, &cur); v.Outcome != "chosen" || !hasCode(v, "better.language") {
 			t.Fatalf("waitDays=%d: wanted language should replace a file missing it: %s %+v", waitDays, v.Outcome, v.Reasons)
 		}
@@ -162,7 +166,7 @@ func TestMandatoryLanguageUpgrade(t *testing.T) {
 			r := GoodEveryday()
 			r.Language = LanguageRule{Wanted: []string{"de"}, OriginalOK: false, WaitDays: 0}
 			r.GoodEnoughPoints = &zero
-			r.Traits = []TraitPoints{{Trait: "x265", Points: 75}}
+			r.Traits = []TraitPoints{{Trait: "hevc", Points: 75}}
 			r.Synced = tc.synced
 
 			curEN := CurrentOfTitleFile(en, 4<<30, old, []string{"en"}, title, r)
@@ -174,7 +178,7 @@ func TestMandatoryLanguageUpgrade(t *testing.T) {
 			}
 			// A release with fewer points still replaces a file missing the required language.
 			rLow := r
-			rLow.Traits = []TraitPoints{{Trait: "x264", Points: 75}}
+			rLow.Traits = []TraitPoints{{Trait: "h264", Points: 75}}
 			curENHigh := CurrentOfTitleFile("The.Lantern.Keepers.2021.1080p.WEB-DL.x264-QUILL", 4<<30, old, []string{"en"}, title, rLow)
 			if v := judgeDub(de, rLow, old, false, &curENHigh); v.Outcome != "chosen" || !hasCode(v, "better.language") {
 				t.Fatalf("lower-point German release should replace English-only copy: %s %+v", v.Outcome, v.Reasons)

@@ -27,6 +27,8 @@ To keep only one copy, in your language, set the languages on the main Version i
 - **Many titles:** in the Library, select the titles, open **Quality**, choose **Audio languages** and enter the codes. Each movie's or show's main Version gets them. Artists are left out. An empty box takes any audio again.
 - **New titles:** in **Settings > Libraries > Folders**, fill **Audio for new titles** on a movie or show folder. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
 
+A copy you already have in another language stays until a release in yours turns up at the same or a better quality. That release then replaces it. To keep the old copy, [protect it](protected-copies.md).
+
 ## Pick the default audio track after import
 
 This is a held-back feature: add `process_files` to `HOLYARRS_FLAGS` to turn it on. See [Held-back features](../run/updates.md#held-back-features). It also needs a plugin that changes files, with write access to the Library folder.
@@ -50,7 +52,7 @@ Only new imports are changed. Files already in the Library stay as they are.
 
 - Codes for one language are the same: `eng` matches `en`, `fra` matches `fr`.
 - Every language you list must be among the file's audio tracks.
-- A Version with no languages only looks at quality.
+- A Version with no languages follows the languages its Quality Rules want. For those, a copy with an unlabelled track is left as it is.
 - On import, only tracks found in the file count. Release names, subtitles and language tags in a name do not. See [Codecs and media inspection](codecs-inspection.md).
 - The title's original language describes the movie or show. It says nothing about a file's tracks.
 - One file with several languages can meet several Versions. An import still fills only the Version the download was for.
