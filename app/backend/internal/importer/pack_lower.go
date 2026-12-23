@@ -85,11 +85,13 @@ func lessThanAsked(lower int, holdsAudio bool) string {
 }
 
 // notAgainForTx keeps the same release from being grabbed again as the better
-// copy of the Slots it just filled with less than was asked for.
+// copy of the Slots it just filled with less than was asked for. One already turned
+// down whole stays so.
 func notAgainForTx(tx *sql.Tx, releaseID int64, slotIDs []int64, why string) error {
 	_, err := tx.Exec(`UPDATE releases SET verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason',
 		COALESCE(json_extract(verdict, '$.turned_down_reason'), ?), '$.turned_down_slot_ids',
 		(SELECT json_group_array(value) FROM (SELECT value FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), '[]'))
-		UNION SELECT value FROM json_each(?)))), updated_at = ? WHERE id = ?`, why, jsonIDs(slotIDs), database.FormatTime(time.Now()), releaseID)
+		UNION SELECT value FROM json_each(?)))), updated_at = ?
+		WHERE id = ? AND (state != 'turned_down' OR json_extract(verdict, '$.turned_down_slot_ids') IS NOT NULL)`, why, jsonIDs(slotIDs), database.FormatTime(time.Now()), releaseID)
 	return err
 }

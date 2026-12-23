@@ -265,6 +265,7 @@ func (s *services) fill() {
 			}}
 		if s.Downloads != nil {
 			s.Search.PackReady = s.Downloads.PackReady
+			s.Search.OnTurnedDown = s.Downloads.OnTurnedDown
 			s.Search.HasDownloader = s.Downloads.HasDownloader
 			s.Search.LiveTorrents, s.Search.DownloadLive = s.Downloads.LiveTorrents, s.Downloads.IsLive
 			s.Search.SendOutside = sendOutside(s.Downloads)

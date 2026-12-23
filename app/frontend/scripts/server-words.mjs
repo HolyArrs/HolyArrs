@@ -53,6 +53,8 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 // Lines the scan cannot put together: a control's Event starts with the person's name (setup ControlEvent)
 // and takes its verb from a map; a removal's reason may name who removed it.
 const handLines = { 'Because you have {name}': 'suggest', 
+	// downloads grab_turned_down.go: a Slot's reason kept in a const.
+	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
 	"this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
 	// suggest rows.go RowTitle/TabTitle, build.go and titles.go fixedSubtitle: the plain row titles and head-row subtitles,

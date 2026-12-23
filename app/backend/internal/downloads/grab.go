@@ -33,21 +33,22 @@ func (m *Manager) HandleGrab(ctx context.Context, r *jobs.Run) error {
 		// The person who picked it is who the download is for.
 		by = r.Job.AskedBy
 	}
+	if err := m.freeTurnedDown(ctx, int64(relID), r.Job.ID, by); err != nil {
+		return err
+	}
+	// Once more when it is over, for a turn-down that came during the send.
+	defer m.letGoTurnedDown(ctx, int64(relID), r.Job.ID, by)
 	id, err := m.Grab(ctx, r.Job.Subject.ID, int64(relID), by)
 	var sg staleGrab
 	if errors.As(err, &sg) {
 		// The Slot this Job is named after moved on: a pack is still sent, now named
 		// after another Slot it was chosen for and not turned down for meanwhile.
 		var rel domain.Release
-		if database.Get(ctx, m.Store.Read(), "releases", int64(relID), &rel) == nil {
-			only := sources.TurnedDownSlots(rel)
-			rest := slices.DeleteFunc(m.alsoChosen(ctx, r.Job.Subject.ID, int64(relID)), func(id int64) bool {
-				return slices.Contains(only, id) || rel.State == "turned_down" && len(only) == 0
-			})
-			if len(rest) > 0 {
-				r.Job.Subject = &domain.Subject{Type: "slot", ID: rest[0]}
-				id, err = m.Grab(ctx, rest[0], int64(relID), by)
-			}
+		getErr := database.Get(ctx, m.Store.Read(), "releases", int64(relID), &rel)
+		rest := slices.DeleteFunc(m.alsoChosen(ctx, r.Job.Subject.ID, int64(relID)), func(id int64) bool { return sources.TurnedDownFor(rel, id) })
+		if getErr == nil && len(rest) > 0 {
+			r.Job.Subject = &domain.Subject{Type: "slot", ID: rest[0]}
+			id, err = m.Grab(ctx, rest[0], int64(relID), by)
 		}
 	}
 	var wait *spaceNotice
@@ -325,7 +326,7 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 				if release != nil {
 					release()
 				}
-				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) {
+				if errors.Is(err, ErrUncertain) || errors.Is(err, ErrAttemptStopped) || errors.Is(err, ErrOutsideTorrent) || errors.Is(err, errPausedRetry) || errors.As(err, new(staleGrab)) {
 					return 0, err
 				}
 				fails = append(fails, err)
@@ -422,13 +423,21 @@ func (m *Manager) Grab(ctx context.Context, slotID, releaseID int64, by domain.A
 		// Download for all of them. Only Slots still chosen for this same Release count,
 		// since an old pick list can name a Slot chosen since for another one. Only
 		// Slots of the grabbed Slot's Version count, so one Download never fills two
-		// Versions (the feed check may choose one Release for both).
+		// Versions (the feed check may choose one Release for both). A Slot the Release
+		// was turned down for meanwhile is not filled.
 		if many := sources.PickSlots(rel); len(many) > 1 && slices.Contains(many, slotID) {
 			var version int64
 			if err := tx.QueryRow("SELECT version_id FROM slots WHERE id = ?", slotID).Scan(&version); err != nil {
 				return err
 			}
+			var latest domain.Release
+			if err := database.Get(ctx, tx, "releases", rel.ID, &latest); err != nil {
+				return err
+			}
 			for _, id := range many {
+				if id != slotID && sources.TurnedDownFor(latest, id) {
+					continue
+				}
 				var st string
 				var chosenFor, versionOf sql.NullInt64
 				// A late response may only attach the identities its intent covered, even when
@@ -524,39 +533,19 @@ func (m *Manager) freeOthers(ctx context.Context, slotID, releaseID int64, reaso
 func (m *Manager) giveUpOne(ctx context.Context, slotID, releaseID int64, reason string, turnDown bool, by domain.Actor, extra ...map[string]any) {
 	freed, to := false, mediafiles.SlotWanted
 	err := m.Store.Write(ctx, func(tx *sql.Tx) error {
-		res, err := tx.ExecContext(ctx, "UPDATE slots SET chosen_release_id = NULL WHERE id = ? AND state = 'chosen' AND chosen_release_id = ?", slotID, releaseID)
-		if err != nil {
-			return err
-		}
-		if n, err := res.RowsAffected(); err != nil || n == 0 {
+		var err error
+		if to, freed, err = freeChosenTx(ctx, tx, slotID, releaseID, "not sent: "+reason, by); err != nil || !freed {
 			return err
 		}
 		if turnDown {
-			if _, err := tx.ExecContext(ctx, `UPDATE releases SET state = 'turned_down', hold_until = NULL,
-				verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), updated_at = ? WHERE id = ?`,
-				"could not be sent: "+reason, database.FormatTime(m.now()), releaseID); err != nil {
-				return err
-			}
-		} else if _, err := tx.ExecContext(ctx, `UPDATE releases SET state = 'passed_over', hold_until = NULL, updated_at = ?, updated_by = ?
+			return sources.TurnDownWholeTx(tx, releaseID, "could not be sent: "+reason, by)
+		}
+		_, err = tx.ExecContext(ctx, `UPDATE releases SET state = 'passed_over', hold_until = NULL, updated_at = ?, updated_by = ?
 			WHERE id = ? AND state = 'chosen'
 			AND NOT EXISTS (SELECT 1 FROM slots WHERE chosen_release_id = releases.id)
 			AND NOT EXISTS (SELECT 1 FROM downloads WHERE release_id = releases.id)`,
-			database.FormatTime(m.now()), actorJSONText(by), releaseID); err != nil {
-			return err
-		}
-		freed = true
-		// A Download that was never taken or has ended must not hold the Slot,
-		// or no search looks at it again.
-		if _, err := tx.ExecContext(ctx, "UPDATE slots SET active_download_id = NULL WHERE id = ? AND active_download_id IS NOT NULL AND "+endedDownloadSQL("slots.active_download_id"), slotID); err != nil {
-			return err
-		}
-		// One that still runs keeps it: the Slot goes back to waiting for it.
-		if _, active, _, err := mediafiles.SlotDownloadTx(tx, slotID); err != nil {
-			return err
-		} else if active.Valid {
-			to = mediafiles.SlotStalled
-		}
-		return mediafiles.MoveSlotTx(tx, slotID, to, "not sent: "+reason, by)
+			database.FormatTime(m.now()), actorJSONText(by), releaseID)
+		return err
 	})
 	if err != nil || !freed {
 		return

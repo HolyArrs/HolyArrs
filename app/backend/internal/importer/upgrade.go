@@ -380,8 +380,8 @@ func (im *Importer) reject(ctx context.Context, imp *mediafiles.Import, sl media
 				if err := turnDownForTx(tx, *d.ReleaseID, []int64{sl.ID}, why, by); err != nil {
 					return err
 				}
-			}
-			if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down', verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?),
+			} else if _, err := tx.Exec(`UPDATE releases SET state = 'turned_down',
+				verdict = json_remove(json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), '$.turned_down_slot_ids'),
 				updated_at = ?, updated_by = ? WHERE id = ?`, why, database.FormatTime(time.Now()), actorText(by), *d.ReleaseID); err != nil {
 				return err
 			}

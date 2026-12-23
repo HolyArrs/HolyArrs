@@ -115,7 +115,7 @@ func (s *Searcher) showSearchSlots(ctx context.Context, rel domain.Release) (out
 	ups := s.policyUpgrades(ctx, rel.Name, heldSlots)
 	for _, e := range held {
 		sl := slots[e.ItemID]
-		if sl == nil || !canTakePick(sl.State) && !StuckChoice(*sl, time.Now()) || turnedDownFor(rel, sl.ID) {
+		if sl == nil || !canTakePick(sl.State) && !StuckChoice(*sl, time.Now()) || TurnedDownFor(rel, sl.ID) {
 			continue
 		}
 		if slotHasProtectedCopy(ctx, db, sl.ID) {

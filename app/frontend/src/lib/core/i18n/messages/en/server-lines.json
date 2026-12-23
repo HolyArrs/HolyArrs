@@ -2944,5 +2944,6 @@
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
 	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
 	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks",
-	"server.mediafiles.is-left-to-the-other-copy": "{step} is left to the other copy; this 4K copy waits for 2160p"
+	"server.mediafiles.is-left-to-the-other-copy": "{step} is left to the other copy; this 4K copy waits for 2160p",
+	"server.downloads.the-release-was-turned-down-before": "the Release was turned down before it was sent"
 }

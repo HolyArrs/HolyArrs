@@ -73,20 +73,23 @@ func turnDownTx(ctx context.Context, tx *sql.Tx, releaseID, slotID int64, reason
 	if slotID > 0 && len(rel.MatchedSlotIDs) > 0 && !slices.Contains(rel.MatchedSlotIDs, slotID) {
 		return ErrNoSlot
 	}
-	if err := markTurnedDownTx(tx, rel.ID, reason, by); err != nil {
+	if err := TurnDownWholeTx(tx, rel.ID, reason, by); err != nil {
 		return err
 	}
-	if slotID > 0 {
-		if err := setTurnedDownSlotsTx(tx, rel.ID, append(TurnedDownSlots(*rel), slotID)); err != nil {
+	only := TurnedDownSlots(*rel)
+	if whole := rel.State == "turned_down" && len(only) == 0; slotID > 0 && !whole {
+		if err := setTurnedDownSlotsTx(tx, rel.ID, append(only, slotID)); err != nil {
 			return err
 		}
 	}
 	return unholdTx(tx, rel.ID, "Held Release turned down", by)
 }
 
-// markTurnedDownTx puts a Release on the Turned down list with the reason.
-func markTurnedDownTx(tx *sql.Tx, releaseID int64, reason string, by domain.Actor) error {
-	_, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL, verdict = json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?),
+// TurnDownWholeTx puts a Release on the Turned down list with the reason, for
+// every Slot: an earlier turn-down for some of them no longer limits it.
+func TurnDownWholeTx(tx *sql.Tx, releaseID int64, reason string, by domain.Actor) error {
+	_, err := tx.Exec(`UPDATE releases SET state = 'turned_down', hold_until = NULL,
+			verdict = json_remove(json_set(COALESCE(verdict, '{}'), '$.turned_down_reason', ?), '$.turned_down_slot_ids'),
 			updated_at = ?, updated_by = ? WHERE id = ?`, reason, database.FormatTime(time.Now()), actorText(by), releaseID)
 	return err
 }

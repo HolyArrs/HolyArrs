@@ -27,6 +27,8 @@ type Searcher struct {
 	Live  Publisher
 	// OnChosen is told when a release is chosen for a Slot, to send it to a Downloader.
 	OnChosen func(ctx context.Context, slotID, releaseID int64)
+	// OnTurnedDown is told when a person turns a Release down, for Slots whose send still waits.
+	OnTurnedDown func(ctx context.Context, releaseID int64, by domain.Actor)
 	// SettleGone settles a Slot's download its Downloader no longer has, before a
 	// pick by hand is refused for it. Nil means never.
 	SettleGone func(ctx context.Context, slotID int64) bool
