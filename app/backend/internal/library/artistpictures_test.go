@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"fmt"
 	"net/http"
 	"net/http/httptest"
 	"path/filepath"
@@ -158,6 +159,67 @@ func TestArtistPicturesKeepWhatIsThere(t *testing.T) {
 	}
 	if len(w.order()) != n {
 		t.Fatalf("an artist with every picture was asked about again: %s", w.order())
+	}
+}
+
+// TestArtistPicturesLostComeBack: pictures whose cache files are gone are
+// fetched again by a refresh and by a page asking for one, also when their
+// address changed since; the saved names stay while the server has none.
+func TestArtistPicturesLostComeBack(t *testing.T) {
+	ctx := context.Background()
+	old := func(kind string) string { return ArtworkName("https://old.test/img/" + kind + ".webp") }
+	for _, tc := range []struct {
+		name   string
+		stored bool
+		ask    func(svc *Service, id int64) error
+	}{
+		{"refresh", true, func(svc *Service, id int64) error {
+			_, err := svc.RefreshArtist(ctx, id, domain.System, nil)
+			return err
+		}},
+		{"page asks for the photo", true, func(svc *Service, _ int64) error {
+			if got := svc.RestoreArtistPicture(ctx, old("artist")); svc.Artwork.lost("poster:"+got) || got == "" {
+				return fmt.Errorf("photo %q", got)
+			}
+			return nil
+		}},
+		{"page asks for the logo", true, func(svc *Service, _ int64) error {
+			if got := svc.RestoreArtistPicture(ctx, old("logo")); !strings.HasSuffix(got, ".png") {
+				return fmt.Errorf("logo %q", got)
+			}
+			return nil
+		}},
+		{"server has none", false, func(svc *Service, _ int64) error {
+			if got := svc.RestoreArtistPicture(ctx, old("artist")); got != old("artist") {
+				return fmt.Errorf("photo %q", got)
+			}
+			return nil
+		}},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			svc, s, _, _ := musicService(t)
+			id := addBareArtist(t, svc)
+			w := newPictureWorld(t)
+			w.photo, w.wide, w.logo = tc.stored, tc.stored, tc.stored
+			withPictureWorld(t, svc, w)
+			if err := s.Write(ctx, func(tx *sql.Tx) error {
+				_, err := tx.Exec("UPDATE titles SET artwork = ?, backdrop = ?, logo = ? WHERE id = ?",
+					`["poster:`+old("artist")+`"]`, artworkLink+old("wide"), artworkLink+old("logo"), id)
+				return err
+			}); err != nil {
+				t.Fatal(err)
+			}
+			if err := tc.ask(svc, id); err != nil {
+				t.Fatal(err)
+			}
+			ti := titleOf(t, s, id)
+			if len(ti.Artwork) != 1 || svc.artistPictureLost(ti) == tc.stored {
+				t.Fatalf("artwork %v backdrop %q logo %q (asked %s)", ti.Artwork, ti.Backdrop, ti.Logo, w.order())
+			}
+			if !tc.stored && (ti.Artwork[0] != "poster:"+old("artist") || ti.Backdrop != artworkLink+old("wide") || ti.Logo != artworkLink+old("logo")) {
+				t.Fatalf("saved names changed: %v %q %q", ti.Artwork, ti.Backdrop, ti.Logo)
+			}
+		})
 	}
 }
 
