@@ -23,7 +23,7 @@ HolyArrs never copies a file into a second Version on its own.
 
 To keep only one copy, in your language, set the languages on the main Version instead of adding a second one. A second Version means a second copy.
 
-- **One title:** on the title page, edit the main Version and enter its audio languages, such as `it`.
+- **One title:** on the title page, open the main Version, choose **Change** and enter its audio languages, such as `it`. A movie shows its Versions once it has a file; before that, use one of the next two ways.
 - **Many titles:** in the Library, select the titles, open **Quality**, choose **Audio languages** and enter the codes. Each movie's or show's main Version gets them. Artists are left out. An empty box takes any audio again.
 - **New titles:** in **Settings > Libraries > Folders**, fill **Audio for new titles** on a movie or show folder. Each new title added there, including approved requests, starts with those languages on its main Version. Titles already in the Library and titles brought in from files already in the folder keep what they have.
 
@@ -69,6 +69,10 @@ Searches for a Version also read the language tags in each Release name, such as
 - A language in the name wins over the language tag an Indexer sends with it. The Indexer's tag counts when the name shows no language, or is `MULTI` or `DUAL`.
 - UNIT3D Indexers read the languages from the file's own media report, so those win over the name.
 - Subtitle tags such as `VOSTFR` or `SUBFRENCH` never count as audio.
+
+Names that show the language come before `MULTI`, `DUAL` and names that show none, whatever their quality or points. To never pick those, turn on **Settings > Searching > Skip Releases that don't name the audio language**.
+
+A Version with no languages follows its Quality Rules the same way, except that one of the wanted languages is enough. A file in a wanted language is never replaced by a `MULTI` or `DUAL` name that does not show one, unless the file is below the smallest size its Quality Rules allow. With **The original language is fine** on, `MULTI` and `DUAL` names count as holding the original, so they are never skipped, and come last only while the rules wait for a picked language. With it off, a name with only `MULTI` is refused unless the title's original language is one you want.
 
 The file's real tracks are still checked on import.
 

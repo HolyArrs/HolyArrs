@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { filePointsWhy, type FilePointsView } from './file-points.ts';
 
@@ -22,5 +23,18 @@ describe('filePointsWhy', () => {
 	it('names a missing wanted language', () => {
 		const why = filePointsWhy({ ...base, good_enough: false, meets_language: false }, step);
 		expect(why).toEqual(["Misses the Pick rules' wanted language"]);
+	});
+});
+
+describe('FilePoints on a live update', () => {
+	// The title page hands titleId as an expression over its copy of the title, and each download progress update replaces
+	// that copy with the same values. If the load read the props directly it would empty the scores and fetch them again,
+	// so the file card shrinks for a moment and the Downloading and Versions sections below it jump.
+	const src = readFileSync(new URL('./FilePoints.svelte', import.meta.url), 'utf8');
+	it('loads once per file, not once per update of the title', () => {
+		const load = src.slice(src.indexOf('$effect(() => {'), src.indexOf('});', src.indexOf('$effect(() => {')));
+		expect(load).toContain('fp = null;');
+		expect(load).not.toMatch(/\b(titleId|slotId)\b/);
+		expect(src).toMatch(/const url = \$derived\(`\/titles\/\$\{titleId\}\/points\?slot=\$\{slotId\}`\);/);
 	});
 });

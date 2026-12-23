@@ -307,7 +307,7 @@ func (v *Verdict) better(rel ReleaseFacts, rules PickRulesBody, cur *Current, id
 		}
 	}
 	for _, r := range v.Reasons[n:] {
-		if r.Effect == "fail" && (r.Rule == "french_version" || r.Rule == "spanish_version" || r.Rule == "preferred_protocol") {
+		if r.Effect == "fail" && (r.Rule == "wanted_language" || r.Rule == "french_version" || r.Rule == "spanish_version" || r.Rule == "preferred_protocol") {
 			return
 		}
 	}
@@ -357,6 +357,10 @@ func (v *Verdict) betterStock(rel ReleaseFacts, rules PickRulesBody, cur *Curren
 	}
 	if idx >= curIdx && languageUpgrade(p, rules, cur) {
 		v.add("better", "language", "pass", "in a wanted language; the current file is not", 0)
+		return
+	}
+	if losesLanguage(p, rules, cur) {
+		v.add("better", "wanted_language", "fail", "the current file is in a wanted language; this name does not show one", 0)
 		return
 	}
 	switch frenchBetter(p, rules, cur) {
