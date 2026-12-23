@@ -49,7 +49,7 @@ Old apps often run in other containers and see folders under other names. A rule
 
 HolyArrs checks adopted files against the **Quality Rules** assigned during import. A file below **Good enough** stays in the Library. HolyArrs looks for a better copy when **Keep up to date** is on.
 
-HolyArrs can count more files below **Good enough** than the **Cutoff Unmet** page in Sonarr or Radarr. That page looks only at quality. HolyArrs also counts files that have the quality but are short of the profile's custom format score, because a release of the same quality with a higher score can still replace them, as in Sonarr and Radarr.
+HolyArrs can count more files below **Good enough** than Sonarr or Radarr list as below the cutoff. Their list looks only at quality. HolyArrs also counts files that have the quality but are short of the profile's custom format score, because a release of the same quality with a higher score can still replace them, as in Sonarr and Radarr.
 
 An **Indexer** is a site that lists releases.
 
