@@ -65,6 +65,8 @@ type TrashSpec struct {
 		// Size tests give their ends in GB.
 		Min float64 `json:"min"`
 		Max float64 `json:"max"`
+		// ExceptLanguage turns a language test into any other language.
+		ExceptLanguage bool `json:"exceptLanguage"`
 	} `json:"fields"`
 }
 
@@ -266,10 +268,7 @@ type TrashPlan struct {
 
 // trashSkippedKinds names the test kinds HolyArrs skips, for the app and docs.
 var trashSkippedKinds = map[string]string{
-	"LanguageSpecification":    "language",
 	"IndexerFlagSpecification": "indexer flag",
-	"ReleaseTypeSpecification": "release type",
-	"YearSpecification":        "year",
 }
 
 // Sources the old apps number, mapped to HolyArrs sources.
@@ -359,8 +358,12 @@ func trashConvert(app string, in []TrashSpec) ([]mediafiles.OwnSpec, []string) {
 		} else {
 			_ = json.Unmarshal(s.Fields.Value, &str)
 		}
-		specs = append(specs, FormatSpec{Name: s.Name, Implementation: s.Implementation, Negate: s.Negate, Required: s.Required,
-			Value: str, Min: s.Fields.Min, Max: s.Fields.Max})
+		fs := FormatSpec{Name: s.Name, Implementation: s.Implementation, Negate: s.Negate, Required: s.Required,
+			Value: str, Min: s.Fields.Min, Max: s.Fields.Max, Except: s.Fields.ExceptLanguage}
+		if s.Implementation == "LanguageSpecification" {
+			fs.Language = subtitleNames().OldAppLanguage(app, int64(num))
+		}
+		specs = append(specs, fs)
 	}
-	return ConvertFormat(app, specs, ConvertOptions{})
+	return ConvertFormat(app, specs)
 }
