@@ -543,6 +543,8 @@ func matroskaCodec(codec string, private []byte) string {
 		return "h264"
 	case "V_MPEGH/ISO/HEVC":
 		return "hevc"
+	case "V_MPEGI/ISO/VVC":
+		return "vvc"
 	case "V_AV1":
 		return "av1"
 	case "V_VP9":

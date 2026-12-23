@@ -557,6 +557,8 @@ func normalizeCodec(value string) string {
 		return "h264"
 	case "hvc1", "hev1", "dvh1", "dvhe":
 		return "hevc"
+	case "vvc1", "vvi1":
+		return "vvc"
 	case "av01", "dav1":
 		return "av1"
 	case "vp09":

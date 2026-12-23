@@ -184,6 +184,8 @@ func TestInspectReaderAtCodecNormalization(t *testing.T) {
 		{"avc3", "h264"},
 		{"hvc1", "hevc"},
 		{"hev1", "hevc"},
+		{"vvc1", "vvc"},
+		{"vvi1", "vvc"},
 		{"av01", "av1"},
 		{"vp09", "vp9"},
 		{"mp2v", "mpeg2"},
@@ -465,6 +467,17 @@ func TestInspectAudioWord(t *testing.T) {
 		got, err := InspectReaderAt(bytes.NewReader(c.data), int64(len(c.data)))
 		if err != nil || got.AudioWord() != c.want {
 			t.Errorf("%s: %q %v", name, got.AudioWord(), err)
+		}
+	}
+}
+
+func TestVVCCodecHelpers(t *testing.T) {
+	if got := matroskaCodec("V_MPEGI/ISO/VVC", nil); got != "vvc" {
+		t.Errorf("matroskaCodec V_MPEGI/ISO/VVC = %q, want vvc", got)
+	}
+	for _, fourcc := range []string{"VVC", "H266", "X266", "VVC1", "VVI1"} {
+		if got := aviVideoCodec(fourcc); got != "vvc" {
+			t.Errorf("aviVideoCodec(%q) = %q, want vvc", fourcc, got)
 		}
 	}
 }

@@ -47,7 +47,7 @@ var (
 	// comma it is left alone: "(US 2005)", "(Remastered 2019)", "(12 May 2019)".
 	reParenYearMixed = regexp.MustCompile(`[\s.]\((?:([^()0-9]*),\s*((?:19|20)\d\d)|((?:19|20)\d\d)(?:\s*,([^()0-9]*)|\s*[-–]\s*(?:19|20)?\d\d))\)`)
 	reChannels       = regexp.MustCompile(`(?:^|[^0-9])([1-9]) ([01])(?:$|[^0-9])`)
-	reH26x           = regexp.MustCompile(`\b[hx] ?26([45])\b`)
+	reH26x           = regexp.MustCompile(`\b[hx] ?26([456])\b`)
 	reFix            = regexp.MustCompile(`^(proper|repack|rerip)(\d)?$`)
 	reArticle        = regexp.MustCompile(`^(.*), (The|A|An)$`)
 	reDDP            = regexp.MustCompile(`^(ddpa|ddp|dd\+|eac3|ac3|dd|dts|aac|truehd|flac|opus|mp3|lpcm)(\d)?$`)
@@ -66,7 +66,7 @@ var tagWords = setOf(
 	"bluray", "blu-ray", "bdrip", "brrip", "bd", "remux", "bdremux", "uhdremux", "uhd", "4k",
 	"web", "web-dl", "webdl", "webrip", "web-rip", "webhd", "web-hd", "hdtv", "pdtv", "dvdrip", "dvdip", "dvd", "hdcam", "cam", "camrip",
 	"hdts", "ts", "telesync", "complete", "iso", "bdmv",
-	"x264", "x265", "h264", "h265", "hevc", "avc", "av1", "xvid", "vc1", "vc-1", "mpeg2", "10bit", "8bit",
+	"x264", "x265", "x266", "h264", "h265", "h266", "hevc", "vvc", "avc", "av1", "xvid", "vc1", "vc-1", "mpeg2", "10bit", "8bit",
 	"dv", "dovi", "hdr", "hdr10", "hdr10plus", "hdr10+", "hlg",
 	"atmos", "truehd", "dts-hd", "ma", "aac", "ac3", "eac3", "ddp", "opus", "flac",
 	"amzn", "nf", "dsnp", "hmax", "atvp",

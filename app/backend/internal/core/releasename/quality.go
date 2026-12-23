@@ -88,7 +88,7 @@ func pixelRes(w, h int) int {
 }
 
 // codecWords map a codec word to its codec. x264/h.264 forms are read by reH26x.
-var codecWords = map[string]string{"hevc": "h265", "avc": "h264", "av1": "av1", "vp9": "vp9", "xvid": "xvid", "divx": "divx",
+var codecWords = map[string]string{"hevc": "h265", "vvc": "h266", "avc": "h264", "av1": "av1", "vp9": "vp9", "xvid": "xvid", "divx": "divx",
 	"vc1": "vc1", "vc-1": "vc1", "mpeg2": "mpeg2", "mpeg-2": "mpeg2", "ma10p": "h265", "hi10": "h264", "hi10p": "h264"}
 
 // audioRank orders audio formats; a name that lists two keeps the better.
@@ -204,10 +204,10 @@ func readQuality(r *Result, low []string, flags map[string]bool) {
 	line := " " + strings.Join(low, " ") + " "
 	r.Codec.Conf = Unknown
 	if m := reH26x.FindStringSubmatch(line); m != nil {
-		r.Codec = sure(map[string]string{"4": "h264", "5": "h265"}[m[1]])
+		r.Codec = sure(map[string]string{"4": "h264", "5": "h265", "6": "h266"}[m[1]])
 	} else {
 		for _, t := range low {
-			if c, ok := codecWords[t]; ok && (r.Codec.Value == "" || t == "hevc" || t == "avc") {
+			if c, ok := codecWords[t]; ok && (r.Codec.Value == "" || t == "hevc" || t == "avc" || t == "vvc") {
 				r.Codec = sure(c)
 			}
 		}
