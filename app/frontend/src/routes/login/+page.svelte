@@ -619,13 +619,7 @@
 	.light :global(.input:hover) { border-color: rgb(0 0 0 / 0.16); }
 	.light :global(.input:focus-visible) { border-color: color-mix(in srgb, var(--text, #fff) 35%, transparent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text, #fff) 14%, transparent); }
 	.light :global(.input[aria-invalid='true']) { border-color: var(--fail); }
-	.light .link {
-		color: #1d1d1f;
-		font-weight: 600;
-		text-decoration: underline;
-		text-underline-offset: 3px;
-		text-decoration-color: rgb(0 0 0 / 0.25);
-	}
+	.light .link { color: #1d1d1f; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgb(0 0 0 / 0.25); }
 	.light .form-error { background: rgb(255 241 240 / 0.88); border-color: rgb(215 0 21 / 0.35); color: #9b0010; }
 	.light .corner :global(.ui-ibtn.glass) {
 		color: #1d1d1f;
