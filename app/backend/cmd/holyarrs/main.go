@@ -538,6 +538,11 @@ func serve(ctx context.Context, c config, o runOpts) error {
 	// Subtitles: searches after imports and better copies, two schedules.
 	subs := &subtitles.Service{Store: s, Live: hub, Vault: vault}
 	subs.Register(q)
+	lib.VideoReplaced = func(ctx context.Context) {
+		if pc.On(parts.Subtitles) {
+			_ = subs.QueueLook(ctx) // a timed look finds it too
+		}
+	}
 	proc := newProcessor(s, q, hub, c.SafeMode, pc, subs) // a plugin changes new files after import (held back)
 	im.OnLowSpace = he.LowSpace
 	// Slots a crash left searching go back to looking before any Job runs

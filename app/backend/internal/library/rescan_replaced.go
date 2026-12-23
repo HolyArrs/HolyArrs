@@ -55,7 +55,7 @@ func headerResolution(info map[string]any) int {
 // good enough state follow the new header. What the File's name facts say
 // about the old file is dropped first (dropStaleRelease).
 func (s *Service) updateReplacedFile(ctx context.Context, fileID int64, info map[string]any, by domain.Actor) error {
-	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
 		var f mediafiles.File
 		if err := database.Get(ctx, tx, "files", fileID, &f); err != nil {
 			return err
@@ -86,19 +86,12 @@ func (s *Service) updateReplacedFile(ctx context.Context, fileID int64, info map
 		if err := mediafiles.SetFileFactsTx(ctx, tx, f, s.now(), by); err != nil {
 			return err
 		}
-		if err := clearBuiltInSubtitlesTx(ctx, tx, fileID); err != nil {
-			return err
-		}
 		_, err := goodEnoughTx(ctx, tx, v, t.KeepUpToDate && v.KeepUpToDate, by)
 		return err
 	})
-}
-
-func clearBuiltInSubtitlesTx(ctx context.Context, tx *sql.Tx, fileID int64) error {
-	if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE file_id = ? AND place = 'built_in'", fileID); err != nil {
-		return err
+	if err == nil && s.VideoReplaced != nil {
+		s.VideoReplaced(ctx)
 	}
-	_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_looks WHERE file_id = ?", fileID)
 	return err
 }
 
