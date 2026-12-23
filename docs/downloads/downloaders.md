@@ -338,7 +338,7 @@ Turn on the [held-back feature](../run/updates.md#held-back-features) `unpack_sp
 
 1. Turn it on and enter each **Download folder** as HolyArrs sees it. A single mapped folder is filled in for you. Use a folder on the actual download drive.
 2. Enter an **Unpack folder** if the Downloader writes the output on another drive. Leave it empty for the same drive.
-3. Set the estimated unpacked size. At 160%, a 10 GB archive needs another 16 GB. For a copy on the unpack drive, allow room for an extra copy. Leave that off for a move or hardlink.
+3. Set the estimated unpacked size. At 160%, a 10 GB archive needs another 16 GB. When the import copies files to a Library folder on another drive, HolyArrs keeps that room on the Library drive by itself. Turn on the extra copy option as a fallback: it keeps the room on the unpack drive when HolyArrs knows of no such copy, or cannot measure the Library drive.
 4. Save. Check **Downloads** for **Waiting for space** and how much more room the Release needs.
 
 HolyArrs keeps the minimum free space from your file settings. It counts only the bytes still to download, estimates the output for Usenet and suspected archives, and uses the sizes in RAR headers when it unpacks. The estimate can be wrong. The final space check still applies.
