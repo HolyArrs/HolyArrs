@@ -37,7 +37,7 @@ func (s *Service) reconcileFoundTracksOf(ctx context.Context, lf mediafiles.Libr
 	db := s.Store.Read()
 	found, err := database.Select[mediafiles.File](ctx, db, "files",
 		`version_id = ? AND origin = 'found' AND state = 'present' AND role = 'main' AND protected = 0 AND (leftover_reason IS NULL OR substr(leftover_reason, 1, 6) = 'music_')
-		AND leftover_dismissed = 0 AND slot_ids = '[]'`, v.ID)
+		AND leftover_dismissed = 0 AND slot_ids = '[]' AND NOT `+mediafiles.FillsListed("files"), v.ID)
 	if err != nil || len(found) == 0 {
 		return 0, err
 	}

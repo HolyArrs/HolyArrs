@@ -93,6 +93,9 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 			}
 			return err
 		}
+		if err := s.adoptFilledNotes(ctx, lf.ID, 0, by); err != nil {
+			return err
+		}
 		var err error
 		files, err = mediafiles.FolderRescanFiles(ctx, db, lf.ID)
 		if err != nil {
