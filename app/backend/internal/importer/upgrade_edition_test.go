@@ -58,7 +58,7 @@ func TestCutKey(t *testing.T) {
 		{ParsedEdition("Heat 1995 Criterion Collection 1080p Blu-ray Remux AVC DTS-HD MA 5.1-GRP"),
 			ParsedEdition("Heat 1995 UHD BluRay 2160p DDP5.1 DV HDR x265-GRP2"), true},
 	} {
-		blocks := cutKey(c.old) != "" && cutKey(c.old) != cutKey(c.new)
+		blocks := CutKey(c.old) != "" && CutKey(c.old) != CutKey(c.new)
 		if blocks == c.same {
 			t.Errorf("old %q new %q: blocks %v", c.old, c.new, blocks)
 		}

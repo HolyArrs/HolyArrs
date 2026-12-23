@@ -366,9 +366,6 @@ func (p *Processor) swap(ctx context.Context, t mediafiles.ProcessTarget, live, 
 		if err := mediafiles.SetFileFactsTx(ctx, tx, f, now, by); err != nil {
 			return err
 		}
-		if err := clearBuiltInSubtitlesTx(ctx, tx, f.ID); err != nil {
-			return err
-		}
 		return mediafiles.SetProcessedTx(ctx, tx, f.ID, "done", res.Plugin, "", now)
 	})
 	if err != nil {

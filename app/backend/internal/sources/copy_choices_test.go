@@ -244,6 +244,12 @@ func TestCopyChoiceEditionVersionAndCopy(t *testing.T) {
 		{name: "version and copy agree", ver: "IMAX", copy: "IMAX", rel: "Dune.2021.IMAX.1080p.WEB-G", ok: true},
 		{name: "fits version, not copy", ver: "Extended", copy: "IMAX", rel: "Dune.2021.Extended.1080p.WEB-G", word: "does not match the copy in place"},
 		{name: "fits copy, not version", ver: "Extended", copy: "IMAX", rel: "Dune.2021.IMAX.1080p.WEB-G", word: "does not match the selected Version"},
+		{name: "copy is Criterion, unstated", copy: "Criterion", rel: "Heat 1995 UHD BluRay 2160p DDP5.1 DV HDR x265-GRP2", ok: true},
+		{name: "copy is Remastered, unstated", copy: "Remastered", rel: "Dune.2021.1080p.WEB-G", ok: true},
+		{name: "copy is Theatrical, unstated", copy: "Theatrical", rel: "Dune.2021.1080p.WEB-G", ok: true},
+		{name: "copy is Theatrical, another cut", copy: "Theatrical", rel: "Dune.2021.Extended.1080p.WEB-G", ok: true},
+		{name: "copy is Criterion, version still asks", ver: "Criterion", copy: "Criterion", rel: "Dune.2021.1080p.WEB-G", word: "unknown"},
+		{name: "copy is a cut, release is Criterion", copy: "Directors Cut", rel: "Dune.2021.Criterion.1080p.WEB-G", word: "does not match the copy in place"},
 		{name: "show ignores editions", kind: "show", copy: "IMAX", rel: "Show.S01E01.1080p.WEB-G", ok: true},
 		{name: "music ignores editions", kind: "music", copy: "IMAX", rel: "Artist-Album-2020-FLAC", ok: true},
 	} {

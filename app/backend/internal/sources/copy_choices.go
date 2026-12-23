@@ -64,7 +64,11 @@ func copyChoiceVerdict(ti mediafiles.Title, ver mediafiles.Version, rules mediaf
 	}
 	if movie {
 		// The importer refuses an upgrade whose edition differs from the copy in
-		// place even when it fits the Version, so both are checked here first.
+		// place even when it fits the Version, so both are checked here first. A
+		// copy that names no cut (Remastered, Theatrical, Criterion) stops neither.
+		if importer.CutKey(copyEdition) == "" {
+			copyEdition = ""
+		}
 		for _, w := range []struct{ edition, this, sel string }{
 			{strings.TrimSpace(ver.Edition), "this Version", "the selected Version"},
 			{strings.TrimSpace(copyEdition), "the copy in place", "the copy in place"},

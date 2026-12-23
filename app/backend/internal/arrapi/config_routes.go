@@ -5,8 +5,10 @@ import (
 	"net/http"
 	"slices"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/parts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/library"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/sources"
 )
 
 // configRoutes adds the settings routes both sides answer (see config.go).
@@ -24,6 +26,8 @@ func (h *handler) configRoutes(mux *http.ServeMux) {
 	mux.HandleFunc("GET /config/mediamanagement/{id}", h.getMedia)
 	mux.HandleFunc("PUT /config/mediamanagement", h.putMedia)
 	mux.HandleFunc("PUT /config/mediamanagement/{id}", h.putMedia)
+	mux.HandleFunc("GET /config/downloadclient", h.getDownloadConfig)
+	mux.HandleFunc("GET /config/downloadclient/{id}", h.getDownloadConfig)
 	mux.HandleFunc("GET /config/naming", h.getNaming)
 	mux.HandleFunc("GET /config/naming/{id}", h.getNaming)
 	mux.HandleFunc("PUT /config/naming", h.putNaming)
@@ -258,6 +262,27 @@ func (h *handler) getMedia(w http.ResponseWriter, r *http.Request) {
 	if _, err := readConfig(r.Context(), h.Store, h.side, "media", &m); err != nil {
 		internalError(w, err)
 		return
+	}
+	writeJSON(w, http.StatusOK, m)
+}
+
+// getDownloadConfig answers the download handling settings, which HolyArrs
+// has under other names. A finished download is imported unless hands-off
+// mode is on. A failed one is replaced unless automatic downloads or the
+// Sources part are off, also when a person picked it. Read only. The old
+// apps keep these settings under id 1.
+func (h *handler) getDownloadConfig(w http.ResponseWriter, r *http.Request) {
+	if v := r.PathValue("id"); v != "" && v != "1" {
+		notFound(w)
+		return
+	}
+	db := h.Store.Read()
+	again := sources.Setting(r.Context(), db, sources.SettingAutoDownloads) != "false" &&
+		(h.Search == nil || h.Search.SourcesOn == nil || h.Search.SourcesOn())
+	m := obj{"id": 1, "downloadClientWorkingFolders": "_UNPACK_|_FAILED_", "enableCompletedDownloadHandling": !parts.HandsOff(r.Context(), db),
+		"autoRedownloadFailed": again, "autoRedownloadFailedFromInteractiveSearch": again}
+	if h.side == "radarr" {
+		m["checkForFinishedDownloadInterval"] = 1 // minutes; only Radarr has it
 	}
 	writeJSON(w, http.StatusOK, m)
 }
