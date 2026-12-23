@@ -315,9 +315,8 @@ test('Missing subtitles: every movie missing Spanish, by show too, and Search al
 	await box.click();
 	await box.fill('fennel');
 	// A press on the list's padding keeps it open.
-	await options.first().locator('..').locator('..').click({ position: { x: 2, y: 2 } });
+	await options.first().locator('..').locator('..').click({ position: { x: 3, y: 30 } }); // clear of the rounded corner
 	await expect(options.first()).toBeVisible();
-	await box.press('ArrowDown');
 	await box.press('ArrowDown');
 	await box.press('Enter');
 	await expect(page).toHaveURL(new RegExp(`title=${fennel}`));
@@ -330,6 +329,8 @@ test('Missing subtitles: every movie missing Spanish, by show too, and Search al
 	await box.press('Escape');
 	await expect(box).toHaveValue(fennelYear);
 	await box.click();
+	// The name is selected just after the click.
+	await expect.poll(() => box.evaluate((e: HTMLInputElement) => (e.selectionEnd ?? 0) - (e.selectionStart ?? 0) === e.value.length)).toBe(true);
 	await page.keyboard.type('quill');
 	await expect(options.filter({ hasText: 'Quill Atlas' })).toHaveCount(1);
 	await box.press('Escape');

@@ -124,8 +124,11 @@
 	);
 
 	function show() {
-		// Typing over the chosen title's name replaces it.
-		if (value && !editing && !open) input?.select();
+		// Typing over the chosen title's name replaces it. Selected again after the click, which drops the selection of a name that was already selected.
+		if (value && !editing && !open) {
+			input?.select();
+			setTimeout(() => !editing && input?.select());
+		}
 		open = true;
 		firstUse();
 	}
@@ -154,7 +157,7 @@
 			if (!open) {
 				show();
 				active = down ? 0 : count - 1;
-			} else active = active < 0 ? (down ? 0 : count - 1) : (active + (down ? 1 : -1) + count) % count;
+			} else active = active < 0 ? (down ? Math.max(typed, 0) : count - 1) : (active + (down ? 1 : -1) + count) % count;
 		} else if (e.key === 'Enter') {
 			// Emptied box and Enter: back to all of them.
 			if (editing && !text.trim() && active < 0) {
@@ -277,7 +280,7 @@
 	/* Looks like the drop-downs beside it in the bar. */
 	.tf { position: relative; display: inline-flex; align-items: center; min-width: 0; }
 	.box {
-		width: 220px; min-width: 0; height: var(--topbar-in); min-height: var(--topbar-in); padding: 0 30px 0 14px;
+		width: 220px; min-width: 0; height: var(--topbar-in); min-height: var(--topbar-in); padding-block: 0; padding-inline: 14px 30px;
 		border: 0; border-radius: var(--r-btn); background: transparent; box-shadow: none; color: var(--text);
 		font: 600 13.5px/1 var(--font-ui); text-overflow: ellipsis;
 	}
