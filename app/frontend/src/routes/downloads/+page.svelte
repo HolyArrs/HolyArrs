@@ -774,8 +774,8 @@
 	.pad { padding: var(--s-6) var(--gutter); }
 	.matchpad { padding: 0 var(--gutter); }
 	.notes { list-style: none; margin: 0; padding: var(--s-2) var(--gutter) 0; display: grid; gap: 2px; color: var(--text-muted); font: var(--t-footnote); }
-	/* On desktop the notes live in the status popover (DlSections), behind a dot; the bare list is for phones. */
-	@media (min-width: 641px) { .notes { display: none; } }
+	/* On desktop the notes live in the status popover (DlSections), behind a dot; the bare list is for narrower screens. */
+	@media (min-width: 768px) { .notes { display: none; } }
 	.matchpad:empty { display: none; }
 	.aside-link { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin-top: -20px; }
 	/* Phones: one column at one width, so an odd count never leaves a short last row. */

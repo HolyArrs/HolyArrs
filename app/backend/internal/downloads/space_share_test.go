@@ -30,7 +30,7 @@ func TestSpaceMeasuresNetworkShares(t *testing.T) {
 		if b.disk(sub) != v {
 			t.Fatalf("two folders on %s were counted as two drives", dir)
 		}
-		if b.disk(filepath.Join(sub, "missing")) != nil {
+		if (&spaceBudget{}).disk(filepath.Join(sub, "missing")) != nil {
 			t.Fatal("a missing folder must stay unknown")
 		}
 	}

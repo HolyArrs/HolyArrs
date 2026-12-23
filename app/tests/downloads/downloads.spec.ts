@@ -89,11 +89,16 @@ test('a grab waiting for space says why on a wide screen and on a phone', async 
 	await page.getByRole('button', { name: 'More status' }).click();
 	await page.waitForTimeout(400);
 	await page.screenshot({ path: test.info().outputPath('space-wait-desktop.png') });
-	await expect(page.getByTestId('dl-note').filter({ hasText: why })).toHaveCount(1);
+	const line = page.getByTestId('dl-note').filter({ hasText: why });
+	await expect(line).toHaveCount(1);
+	// A long release name wraps instead of running out of the box.
+	expect((await line.boundingBox())!.width).toBeLessThanOrEqual(400);
 	await page.keyboard.press('Escape');
 	const size = page.viewportSize()!;
-	await page.setViewportSize({ width: 390, height: 800 });
-	await expect(page.getByTestId('space-waits').getByText(wait.name).first()).toBeVisible();
+	for (const width of [700, 390]) {
+		await page.setViewportSize({ width, height: 800 });
+		await expect(page.getByTestId('space-waits').getByText(wait.name).first()).toBeVisible();
+	}
 	await page.screenshot({ path: test.info().outputPath('space-wait-phone.png') });
 	await page.setViewportSize(size);
 	await page.unroute('**/api/v1/downloads/view**');
