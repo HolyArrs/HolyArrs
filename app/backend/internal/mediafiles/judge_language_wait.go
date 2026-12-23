@@ -122,3 +122,13 @@ func showsLanguage(rel releasename.Result, download string, version []string, r 
 	}
 	return holdsLanguage(rel, version, r)
 }
+
+// NameShows says whether a Release's name shows one of the languages the rules
+// want. A name with more audio tracks (DUAL, MULTi) holds the original one too.
+func (r LanguageRule) NameShows(p releasename.Result, original string) bool {
+	if p.OriginalLanguage == "" {
+		p.OriginalLanguage = original
+	}
+	r.OriginalOK = false
+	return showsLanguage(p, "", nil, r) || p.MoreAudio() && containsLanguage(r.Wanted, p.OriginalLanguage)
+}
