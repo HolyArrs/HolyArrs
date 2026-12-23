@@ -212,7 +212,7 @@ func TestResolverOutageIsNotABadName(t *testing.T) {
 func TestFolderLineKeepsItsCause(t *testing.T) {
 	for _, p := range []string{"/tv", "/tv/Timeout (2011)", "/tv/x509: 404 not found", "/tv/A. If B"} {
 		line := FolderLine(p, "/anime")
-		if OfText(line) != Folder || LineOf(line) != line || !strings.Contains(line, p+", /anime.") {
+		if OfText(line) != Folder || LineOf(line) != Line(Folder) || strings.Contains(LineOf(line), p) || !strings.Contains(line, p+", /anime.") {
 			t.Errorf("%q: %q", line, OfText(line))
 		}
 	}

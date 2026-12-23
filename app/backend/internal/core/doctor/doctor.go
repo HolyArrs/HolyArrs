@@ -48,6 +48,7 @@ var causeWords = map[Cause]string{
 	WrongApp: "Another app answered. Check the port: it belongs to something else.",
 	Category: "Category missing. Add it in the download app, or pick another one here.",
 	Blocked:  "Blocked: local network. Turn on \"Reach the local network\" if it runs at home.",
+	Folder:   "A folder was not found on the server. Its card in Settings > Media servers names it.",
 }
 
 // CategoryLine is the Category line naming the missing category.
@@ -63,7 +64,8 @@ const (
 	folderFix  = ". If the path is different there, add a path pair in Settings > Media servers."
 )
 
-// FolderLine is the Folder line naming the folders a media server doesn't have.
+// FolderLine names the folders a media server doesn't have. LineOf leaves the
+// names out: Health's state feed is open to keys that may not read the Library.
 func FolderLine(folders ...string) string {
 	return folderHead + strings.Join(folders, ", ") + folderFix
 }
@@ -72,9 +74,6 @@ func FolderLine(folders ...string) string {
 // A missing category keeps its name: from a line, or from "(name)" at the end.
 func LineOf(msg string) string {
 	c := OfText(msg)
-	if c == Folder {
-		return msg // it names the folders
-	}
 	if c != Category {
 		return causeWords[c]
 	}

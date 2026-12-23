@@ -775,7 +775,7 @@ func (l *Linker) Test(ctx context.Context, m domain.MediaServer) (string, error)
 	if errors.Is(err, outbound.ErrSuppressed) {
 		// Calls are held back after recent failures: say the last known
 		// cause in plain words and keep it stored.
-		if c := doctor.OfText(m.LastError); doctor.Line(c) != "" {
+		if c := doctor.OfText(m.LastError); c != doctor.Unknown && c != doctor.Folder {
 			return res, &held{doctor.Mark(c, nil)}
 		}
 		return res, &held{doctor.Mark(doctor.Timeout, nil)}
