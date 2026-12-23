@@ -167,7 +167,7 @@ This needs **HolyArrs can change this Downloader** and a Torznab Indexer or a pu
 
 A Torznab Indexer can pass along private torrents before qBittorrent knows they are private. To keep those magnets running, set a seeding goal on the Indexer or tag the torrent `holyarrs-keep` in qBittorrent.
 
-Decypharr works as a qBittorrent or SABnzbd Downloader.
+Decypharr works as a qBittorrent or SABnzbd Downloader. By default it makes links into a mounted drive instead of files. For those, add a path pair under [Paths](#paths), even if both sides are the same, and tick **Place a link instead of copying**. The drive must be at the same path in Decypharr, HolyArrs and your media server. Your media server also needs the download folder, at the same path as in HolyArrs.
 
 ## Follow a download
 
