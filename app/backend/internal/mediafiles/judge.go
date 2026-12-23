@@ -101,7 +101,7 @@ type SlotSet struct {
 	Out           bool // the ReleaseFacts gate is open (movies) or the air date passed
 	MinSeeders    *int
 	FreeleechOnly bool
-	TurnedDown    []string // names or info hashes turned down for these Slots
+	TurnedDown    []string // names, info hashes or FailedOn names turned down for these Slots
 	Current       *Current
 	HandSearch    bool // a person started a single-Item search
 	Listing       bool // the search only lists Releases; a person picks one, nothing is chosen on its own
@@ -673,7 +673,7 @@ func Judge(rel ReleaseFacts, set SlotSet, rules PickRulesBody) Verdict {
 	default:
 		v.add("hard", "gate", "fail", "the Title is not out yet", 0)
 	}
-	if slices.Contains(set.TurnedDown, rel.Name) || (rel.InfoHash != "" && slices.Contains(set.TurnedDown, rel.InfoHash)) {
+	if slices.Contains(set.TurnedDown, rel.Name) || slices.Contains(set.TurnedDown, FailedOn(rel.Protocol, rel.Name)) || (rel.InfoHash != "" && slices.Contains(set.TurnedDown, rel.InfoHash)) {
 		v.add("hard", "turned_down", "fail", "this Release was turned down for this Slot before", 0)
 	} else {
 		v.add("hard", "turned_down", "pass", "not turned down before", 0)

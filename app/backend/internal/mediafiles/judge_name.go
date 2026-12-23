@@ -216,3 +216,8 @@ func RemuxName(name, release string) string {
 	}
 	return name + " REMUX"
 }
+
+// FailedOn is a name in SlotSet.TurnedDown that counts for one protocol only:
+// a Usenet post with missing parts says nothing about the torrent of the same
+// name, and the other way round.
+func FailedOn(protocol, name string) string { return protocol + "\x00" + name }

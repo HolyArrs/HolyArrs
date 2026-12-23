@@ -51,3 +51,37 @@ func TestFeed_UsenetRSSBesideTorrents(t *testing.T) {
 		})
 	}
 }
+
+// A Usenet download that failed does not stop the torrent of the same name,
+// and the other way round. The failed one, fake files and a turn-down by a
+// person stay refused.
+func TestSearch_OtherProtocolAfterFailure(t *testing.T) {
+	f := seed(t, "")
+	src := domain.Source{Name: "S", Priority: 25}
+	id := addRelease(t, f, web1080, "turned_down")
+	c, err := (&Searcher{Store: f.s}).loadSlot(context.Background(), f.slotID)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, tc := range []struct {
+		was, why, now string
+		passes        bool
+	}{
+		{"usenet", "the download failed: missing articles", "torrent", true},
+		{"torrent", "the download failed: no files", "usenet", true},
+		{"usenet", "the download failed: missing articles", "usenet", false},
+		{"usenet", "the download failed: fake files instead of the media: a.exe", "torrent", false},
+		{"usenet", "the download failed: dangerous files: a.exe", "torrent", false},
+		{"usenet", "turned down by hand", "torrent", false},
+	} {
+		exec(t, f, "UPDATE releases SET protocol = ?, verdict = json_object('turned_down_reason', ?) WHERE id = ?", tc.was, tc.why, id)
+		it := Item{Title: web1080, Link: "http://x/a", Size: 4 << 30, Protocol: tc.now, Published: time.Now().Add(-time.Hour)}
+		_, vs, err := (&Searcher{Store: f.s}).judgeAll(context.Background(), c, []found{{src: src, item: it}}, true, false, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if vs[0].Passed != tc.passes {
+			t.Errorf("%s after %s %q: passed %v, want %v: %v", tc.now, tc.was, tc.why, vs[0].Passed, tc.passes, vs[0].Reasons)
+		}
+	}
+}

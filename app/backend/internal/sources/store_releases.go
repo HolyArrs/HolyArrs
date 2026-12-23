@@ -376,9 +376,10 @@ func passOverHeldReleaseTx(tx *sql.Tx, releaseID int64, by domain.Actor) error {
 }
 
 // turnedDownNames lists the names and info hashes of Releases turned down
-// for the Slot, whole or for it alone.
+// for the Slot, whole or for it alone. One whose download failed counts for
+// its own protocol only, unless its files were fake or dangerous.
 func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, error) {
-	rows, err := db.QueryContext(ctx, `SELECT name, COALESCE(info_hash, '') FROM releases
+	rows, err := db.QueryContext(ctx, `SELECT name, COALESCE(info_hash, ''), protocol, COALESCE(json_extract(verdict, '$.turned_down_reason'), '') FROM releases
 		WHERE (state = 'turned_down' AND EXISTS (SELECT 1 FROM json_each(COALESCE(json_extract(verdict, '$.turned_down_slot_ids'), matched_slot_ids))
 			WHERE value = ?))
 		OR (json_extract(verdict, '$.turned_down_slot_ids') IS NOT NULL AND EXISTS (SELECT 1 FROM json_each(json_extract(verdict, '$.turned_down_slot_ids')) WHERE value = ?))`, slotID, slotID)
@@ -388,9 +389,12 @@ func turnedDownNames(ctx context.Context, db *sql.DB, slotID int64) ([]string, e
 	defer rows.Close()
 	var out []string
 	for rows.Next() {
-		var n, h string
-		if err := rows.Scan(&n, &h); err != nil {
+		var n, h, protocol, why string
+		if err := rows.Scan(&n, &h, &protocol, &why); err != nil {
 			return nil, err
+		}
+		if why, failed := strings.CutPrefix(why, "the download failed: "); failed && !strings.HasPrefix(why, "fake files") && !strings.HasPrefix(why, "dangerous files") {
+			n = mediafiles.FailedOn(protocol, n)
 		}
 		out = append(out, n)
 		if h != "" {
