@@ -524,9 +524,12 @@ type Item struct {
 	Freeleech bool
 	// DoubleUpload: the site counts what is uploaded twice.
 	DoubleUpload bool
-	Published    time.Time
-	InfoHash     string
-	Files        int
+	// Flags are all the indexer flags the site gave (mediafiles.IndexerFlags),
+	// those two included; see addFlag.
+	Flags     []string
+	Published time.Time
+	InfoHash  string
+	Files     int
 	// InfoURL is the release's own page on the Source; "" when it gives none.
 	InfoURL string
 	// TVDB, TMDb and IMDb are the ids the Source gives for the release's

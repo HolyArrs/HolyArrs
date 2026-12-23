@@ -37,7 +37,9 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 			i.Published = t.UTC()
 		}
 		for _, a := range it.Attrs {
-			switch strings.ToLower(a.Name) {
+			name := strings.ToLower(a.Name)
+			i.readFlag(name, a.Value)
+			switch name {
 			case "seeders":
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Seeders = &n
@@ -45,15 +47,6 @@ func parseItems(body []byte, protocol string) ([]Item, error) {
 			case "peers":
 				if n, err := strconv.Atoi(a.Value); err == nil {
 					i.Peers = &n
-				}
-			case "tag":
-				// Prowlarr also names its flags as tags.
-				if strings.EqualFold(strings.TrimSpace(a.Value), "freeleech") {
-					i.Freeleech = true
-				}
-			case "downloadvolumefactor":
-				if f, err := strconv.ParseFloat(strings.TrimSpace(a.Value), 64); err == nil && f == 0 {
-					i.Freeleech = true
 				}
 			case "infohash":
 				if h := strings.ToLower(strings.TrimSpace(a.Value)); releasename.ValidInfoHash(h) {

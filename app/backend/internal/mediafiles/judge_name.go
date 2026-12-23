@@ -167,7 +167,7 @@ func OwnedReachesGoodEnoughFor(name string, mediaInfo map[string]any, t Title, r
 // on the File (withGroup).
 func ownedReachesGoodEnough(name string, mediaInfo map[string]any, group string, t Title, rules PickRulesBody) bool {
 	judge := JudgeName(name, mediaInfo)
-	if reachesGoodEnough(judge, group, t, rules) {
+	if reachesGoodEnough(judge, group, SourceFlags(mediaInfo), t, rules) {
 		return true
 	}
 	p := releasename.Parse(judge, hintsFor(rules))

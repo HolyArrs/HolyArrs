@@ -601,6 +601,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			for k, value := range inspected[step.SourceFile] {
 				f.MediaInfo[k] = value
 			}
+			keepGrabFlags(ctx, tx, d.ID, f.MediaInfo)
 			if !music {
 				f.Languages = InspectedLanguages(inspected[step.SourceFile])
 			}
@@ -627,7 +628,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			if r.FellBack {
 				how += " (hardlink not possible)"
 			}
-			ge := mediafiles.ReachesGoodEnoughFor(mediafiles.JudgeName(name, f.MediaInfo), ti, pr.Body)
+			ge := mediafiles.ImportedReachesGoodEnoughFor(mediafiles.JudgeName(name, f.MediaInfo), f.MediaInfo, ti, pr.Body)
 			for _, sid := range step.TargetSlotIDs {
 				ss := slots[sid]
 				if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", id, ge, sid); err != nil {
