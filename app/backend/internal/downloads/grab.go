@@ -758,13 +758,7 @@ func PackTitles(ctx context.Context, db *sql.DB) ([]int64, error) {
 // the Download with the first Slot only.
 func (m *Manager) settleLostChoices(ctx context.Context) {
 	now := m.now()
-	if err := m.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.ExecContext(ctx, `UPDATE downloader_attempts SET state = 'resolved', updated_at = ?
-			WHERE state = 'pending' AND downloader_id IN (SELECT id FROM downloaders WHERE removed = 1)`, now.Format(time.RFC3339Nano))
-		return err
-	}); err != nil {
-		log.Printf("downloads: could not close sends to removed Downloaders: %v", err)
-	}
+	m.closeRemovedSends(ctx, now)
 	rows, err := m.Store.Read().QueryContext(ctx, `SELECT s.id, s.chosen_release_id FROM slots s
 		WHERE s.state = 'chosen' AND s.chosen_release_id IS NOT NULL AND s.updated_at <= ?
 		AND NOT EXISTS (SELECT 1 FROM downloads d WHERE d.id = s.active_download_id AND d.state IN (`+activeStates+`))
