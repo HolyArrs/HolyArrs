@@ -1,38 +1,137 @@
 package mediafiles
 
 import (
+	"fmt"
 	"slices"
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 )
 
+// risingShow has 12 episodes, 24 in season 2 "Rising" (running 13 to 36) and
+// 12 in season 4 "2024", the first of which aired on 5 January 2024.
+func risingShow() (TitleRef, []EpisodeRef) {
+	var eps []EpisodeRef
+	add := func(season, n int) {
+		for e := 1; e <= n; e++ {
+			eps = append(eps, EpisodeRef{ItemID: int64(season*100 + e), Season: season, Episode: e, Absolute: len(eps) + 1})
+		}
+	}
+	add(1, 12)
+	add(2, 24)
+	add(4, 12)
+	eps[36].AirDay = "2024-01-05"
+	return TitleRef{ID: 1, Name: "Some Show", SeasonNames: map[int]string{2: "Rising", 4: "2024"}}, eps
+}
+
+func label(p releasename.Result) string {
+	switch {
+	case p.Show == nil:
+		return "none"
+	case p.Show.AirDate != "":
+		return p.Show.AirDate
+	case len(p.Show.Seasons) == 0:
+		return fmt.Sprint("run ", p.Show.Absolute)
+	}
+	return fmt.Sprintf("S%d %v v%d", p.Show.Seasons[0], p.Show.Episodes, p.Fix+1)
+}
+
 func TestParseForShow(t *testing.T) {
-	eps := []EpisodeRef{{ItemID: 1, Season: 1, Episode: 5, Absolute: 5}, {ItemID: 2, Season: 2, Episode: 3, Absolute: 15}, {ItemID: 3, Season: 2, Episode: 4, Absolute: 16}, {ItemID: 4, Season: 1, Episode: 3, Absolute: 3}}
-	names := map[int]string{2: "Rising"}
+	alias := []string{"Some Show Rising"}
+	other := []TitleRef{{ID: 9, Name: "Some Show Rising", Kind: "show"}}
 	for _, tc := range []struct {
-		name, file string
-		aliases    []string
-		others     []TitleRef
-		seasons    []int
-		episodes   []int
-		absolute   []int
-		fix        int
+		file         string
+		aliases      []string
+		others       []TitleRef
+		want         string
+		wantBySeason string // when the download counts by season; "" is the same
 	}{
-		{"season name", "Some Show Rising - 03 1080p", nil, nil, []int{2}, []int{3}, nil, 0},
-		{"season name with a version", "Some Show Rising - 03v2 1080p", nil, nil, []int{2}, []int{3}, nil, 1},
-		{"range with a version (which a range never keeps)", "Some Show Rising 03-04v2 1080p", nil, nil, []int{2}, []int{3, 4}, nil, 0},
-		{"season name that is an alias too", "Some Show Rising - 03 1080p", []string{"Some Show Rising"}, nil, []int{2}, []int{3}, nil, 0},
-		{"the season has no such episode", "Some Show Rising - 15 1080p", []string{"Some Show Rising"}, nil, nil, nil, []int{15}, 0},
-		{"its own season number stands", "Some Show Rising S01E05 1080p", []string{"Some Show Rising"}, nil, []int{1}, []int{5}, nil, 0},
-		{"its own season number has no such episode", "Some Show Rising S01E04 1080p", []string{"Some Show Rising"}, nil, []int{2}, []int{4}, nil, 0},
-		{"another show has that name", "Some Show Rising - 03 1080p", nil, []TitleRef{{ID: 9, Name: "Some Show Rising", Kind: "show"}}, nil, nil, []int{3}, 0},
-		{"plain name", "Some Show S01E05 1080p", nil, nil, []int{1}, []int{5}, nil, 0},
+		{"Some Show Rising - 03 1080p", nil, nil, "S2 [3] v1", ""},
+		{"Some Show Rising - 03v2 1080p", nil, nil, "S2 [3] v2", ""},
+		{"Some Show Rising - E03V2 1080p", nil, nil, "S2 [3] v2", ""},
+		{"Some Show Rising - 03 1080p", alias, nil, "S2 [3] v1", ""},
+		{"Some Show Rising - 03 1080p", nil, other, "run [3]", ""},
+		{"Some Show S01E05 1080p", nil, nil, "S1 [5] v1", ""},
+		// 15 is episode 15 of the season and the running number of its third.
+		{"Some Show Rising - 15 1080p", nil, nil, "run [15]", "S2 [15] v1"},
+		{"Some Show Rising - 15 1080p", alias, nil, "run [15]", "S2 [15] v1"},
+		// The season has no episode 30: only a running number.
+		{"Some Show Rising - 30 1080p", nil, nil, "run [30]", ""},
+		{"Some Show Rising - 30 1080p", alias, nil, "run [30]", ""},
+		// A season number with that episode in it stands; S00 always does.
+		{"Some Show Rising S01E05 1080p", nil, nil, "S1 [5] v1", ""},
+		{"Some Show Rising S01E05 1080p", alias, nil, "S1 [5] v1", ""},
+		{"Some Show Rising S01E14 1080p", nil, nil, "S2 [14] v1", ""},
+		{"Some Show Rising - S00E01 1080p", nil, nil, "S0 [1] v1", ""},
+		{"Some.Show.2024.01.05.1080p.WEB-GRP", nil, nil, "2024-01-05", ""},
 	} {
-		show := TitleRef{ID: 1, Name: "Some Show", Aliases: tc.aliases, SeasonNames: names}
-		p := ParseForShow(tc.file, releasename.Hints{}, show, tc.others, OrderAired, eps)
-		if p.Show == nil || !slices.Equal(p.Show.Seasons, tc.seasons) || !slices.Equal(p.Show.Episodes, tc.episodes) || !slices.Equal(p.Show.Absolute, tc.absolute) || p.Fix != tc.fix {
-			t.Errorf("%s: %q read %+v fix %d", tc.name, tc.file, p.Show, p.Fix)
+		show, eps := risingShow()
+		show.Aliases = tc.aliases
+		for _, bySeason := range []bool{false, true} {
+			want := tc.want
+			if bySeason && tc.wantBySeason != "" {
+				want = tc.wantBySeason
+			}
+			if got := label(ParseForShow(tc.file, releasename.Hints{}, show, tc.others, OrderAired, eps, bySeason)); got != want {
+				t.Errorf("%q (aliases %v, by season %v): read %s, want %s", tc.file, tc.aliases, bySeason, got, want)
+			}
+		}
+	}
+	// A recap, and a second part with its own numbers, are no season's episode.
+	show, eps := risingShow()
+	for _, file := range []string{"[G] Some Show Rising - 03.5 1080p", "[G] Some Show Rising 2 - 05 1080p"} {
+		if p := ParseForShow(file, releasename.Hints{}, show, nil, OrderAired, eps, true); p.Show != nil && len(p.Show.Seasons) > 0 {
+			t.Errorf("%q: read %s", file, label(p))
+		}
+	}
+}
+
+// Release names that number the seasons another way leave the season's name
+// open to two readings, so the file is left as it stands.
+func TestParseForShowOtherNumbering(t *testing.T) {
+	show, eps := risingShow()
+	for i := range eps {
+		if eps[i].Season == 2 {
+			eps[i].AltSeason, eps[i].AltEpisode = 3, eps[i].Episode
+		}
+		if eps[i].Season == 1 && eps[i].Episode > 6 {
+			eps[i].AltSeason, eps[i].AltEpisode = 2, eps[i].Episode-6
+		}
+	}
+	if got := label(ParseForShow("Some Show Rising - 03 1080p", releasename.Hints{}, show, nil, OrderAired, eps, true)); got != "run [3]" {
+		t.Fatal(got)
+	}
+}
+
+func TestCountsBySeason(t *testing.T) {
+	show, eps := risingShow()
+	names := func(from, to int) (out []string) {
+		for n := from; n <= to; n++ {
+			out = append(out, fmt.Sprintf("[G] Some Show Rising - %02d [1080p].mkv", n))
+		}
+		return out
+	}
+	ids := func(from, to int) (out []int64) {
+		for n := from; n <= to; n++ {
+			out = append(out, int64(200+n))
+		}
+		return out
+	}
+	for _, tc := range []struct {
+		name   string
+		files  []string
+		wanted []int64
+		want   bool
+	}{
+		{"the whole season from 1", names(1, 24), ids(1, 24), true},
+		{"the whole season by running number", names(13, 36), ids(1, 24), false},
+		{"by running number, only the end wanted", names(13, 36), ids(13, 24), false},
+		{"one file, wanted as the season's 15", names(15, 15), ids(15, 15), true},
+		{"one file, wanted as running number 15", names(15, 15), ids(3, 3), false},
+		{"one file, both wanted", names(15, 15), ids(1, 24), false},
+	} {
+		if got := CountsBySeason(tc.files, show, nil, OrderAired, eps, func(id int64) bool { return slices.Contains(tc.wanted, id) }); got != tc.want {
+			t.Errorf("%s: %v", tc.name, got)
 		}
 	}
 }

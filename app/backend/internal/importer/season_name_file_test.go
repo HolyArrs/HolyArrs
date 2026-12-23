@@ -116,7 +116,8 @@ func TestImportReadsSeasonNamesFromTheLibrary(t *testing.T) {
 // Import by hand suggests the episode of a file that names its season.
 func TestScanByHandReadsSeasonNames(t *testing.T) {
 	for _, alias := range []string{"[]", `["Copper Valley Rising"]`} {
-		w := showSetup(t, nil, "[Grp] Copper Valley Rising - E02 - Flood (1080p WEB-DL).mkv", "[Grp] Copper Valley Rising - E03v2 (1080p WEB-DL).mkv")
+		w := showSetup(t, nil, "[Grp] Copper Valley Rising - E02 - Flood (1080p WEB-DL).mkv", "[Grp] Copper Valley Rising - E03v2 (1080p WEB-DL).mkv",
+			"[Movie] Copper Valley Rising (2019) 1080p BluRay.mkv")
 		seasonNamedRising(t, w)
 		if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
 			_, err := tx.Exec("UPDATE titles SET aliases = ?", alias)
@@ -125,10 +126,13 @@ func TestScanByHandReadsSeasonNames(t *testing.T) {
 			t.Fatal(err)
 		}
 		sc, err := (&Importer{Store: w.s}).ScanByHand(context.Background(), filepath.Join(w.dl, packName))
-		if err != nil || len(sc.Files) != 2 {
+		if err != nil || len(sc.Files) != 3 {
 			t.Fatalf("%+v %v", sc, err)
 		}
-		for i, f := range sc.Files {
+		if g := sc.Files[2].Guess; g.SlotID != 0 {
+			t.Errorf("a movie was taken for an episode: %+v", g)
+		}
+		for i, f := range sc.Files[:2] {
 			if f.Guess.SlotID != w.slots[i+2] {
 				t.Errorf("aliases %s, %s: guessed %+v, want slot %d", alias, f.Name, f.Guess, w.slots[i+2])
 			}

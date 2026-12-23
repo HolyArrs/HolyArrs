@@ -159,7 +159,7 @@ func mapEpisodeFiles(vids []library.AdoptVideo, sh metadata.Show, order string) 
 	ms := make([]fileMatch, 0, len(vids))
 	for _, v := range vids { // biggest first
 		var m fileMatch
-		p := mediafiles.ParseForShow(path.Base(v.Path), releasename.Hints{Size: v.Size}, ref, nil, order, x.refs)
+		p := mediafiles.ParseForShow(path.Base(v.Path), releasename.Hints{Size: v.Size}, ref, nil, order, x.refs, false)
 		switch {
 		case !p.IsShow():
 			m.why = "the file name gives no episode numbers"

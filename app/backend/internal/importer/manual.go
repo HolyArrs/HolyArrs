@@ -259,9 +259,10 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		f.Note = "already a file in the Library"
 	}
 	m := mediafiles.MatchTitle(p, refs)
-	if m.Title == nil { // a season given by its name
-		if sm := mediafiles.MatchTitle(mediafiles.ParseForLibrary(filepath.Base(f.Path), releasename.Hints{Size: f.Size, Show: true}, refs), refs); sm.Title != nil {
-			m = sm
+	named := false
+	if m.Title == nil {
+		if sm := bySeasonName(f, refs); sm.Title != nil {
+			m, named = sm, true
 		}
 	}
 	if m.Title == nil {
@@ -293,7 +294,10 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		if bt.t.EpisodeOrder != nil && *bt.t.EpisodeOrder != "" {
 			order = *bt.t.EpisodeOrder
 		}
-		sp := mediafiles.ParseForShow(filepath.Base(f.Path), releasename.Hints{Size: f.Size}, *m.Title, nil, order, bt.refs)
+		sp := mediafiles.ParseForShow(filepath.Base(f.Path), releasename.Hints{Size: f.Size}, *m.Title, nil, order, bt.refs, false)
+		if named && (sp.Show == nil || len(sp.Show.Seasons) == 0) {
+			return nil // the number may be the season's or a running one
+		}
 		found, _, why := mediafiles.MatchRun(sp, order, bt.refs)
 		if len(found) == 0 {
 			f.Guess.Detail = why

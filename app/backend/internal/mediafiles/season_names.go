@@ -42,7 +42,9 @@ var (
 	seasonMark = regexp.MustCompile(`^([\s._\-–]*)[Ss]\d{1,2}([Ee]\d)`)
 	// Episode numbers right after the name: "01", "01v2", "1-6", "01 ~ 06", "01   03".
 	// Three digits at most, so a year or a size ("1080p") is never one.
-	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?:e|ep)?\s*(\d{1,3})|\s+(\d{1,3}))?(v\d)?(?:\b|$)`)
+	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?:e|ep)?\s*(\d{1,3})|\s+(\d{1,3}))?([vV][0-4])?(?:\b|$)`)
+	// A half number ("03.5") is a recap between two episodes, not the third.
+	halfNumber = regexp.MustCompile(`^\.\d(?:\D|$)`)
 )
 
 // namedSeason is a "<show name> <season name>" found in a Release name: where
@@ -89,39 +91,6 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (releasen
 	return read, true
 }
 
-// ParseForShow is ParseForLibrary for a file of one show whose episodes eps
-// are known. "<show> <season name>" may be another name of the show too, and
-// then "- 42" after it can be episode 42 of that season or the show's running
-// number 42. It is the season's episode when the season has one, and the
-// running number when not. A season the name numbers itself ("S02E22") stands
-// while the show has that episode. A name that is another show's, one of
-// others, is only read as it stands.
-func ParseForShow(name string, h releasename.Hints, show TitleRef, others []TitleRef, order string, eps []EpisodeRef) releasename.Result {
-	h.Show, show.Kind = true, "show"
-	if len(show.SeasonNames) == 0 {
-		return releasename.Parse(name, h)
-	}
-	if p := releasename.Parse(name, h); MatchTitle(p, others).Title != nil {
-		return p
-	}
-	lib := []TitleRef{show}
-	p := ParseForLibrary(name, h, lib)
-	if !p.IsShow() || isPack(p) {
-		return p
-	}
-	if len(p.Show.Seasons) > 0 {
-		if found, _ := MatchEpisodes(p, order, eps); len(found) > 0 {
-			return p
-		}
-	}
-	if read, ok := readNamedSeason(name, h, lib); ok && !isPack(read) {
-		if found, _ := MatchEpisodes(read, order, eps); len(found) > 0 {
-			return read
-		}
-	}
-	return p
-}
-
 // findNamedSeason looks for a show's name followed straight away by one of
 // its season names, at the start of the Release name (a group tag before it is
 // skipped). Other words between them, or a season name elsewhere in the name,
@@ -136,11 +105,12 @@ func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 		skip += len(g)
 	}
 	spans := nameWords.FindAllStringIndex(name[skip:], -1)
+	lower := strings.ToLower(name)
 	var best namedSeason
 	bestWords := 0
 	for i := range lib {
 		t := &lib[i]
-		if t.Kind != "show" || len(t.SeasonNames) == 0 {
+		if t.Kind != "show" || !holdsSeasonName(lower, t.SeasonNames) {
 			continue
 		}
 		for k := 1; k < len(spans) && k <= 8; k++ { // a show name is a few words
@@ -164,6 +134,24 @@ func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 	return best, bestWords > 0
 }
 
+// holdsSeasonName says a lower-case name may hold one of the season names: it
+// has the longest plain word of one. It only spares the full comparison for
+// most of a large library, so a season name with no long plain word passes.
+func holdsSeasonName(lower string, names map[int]string) bool {
+	for _, n := range names {
+		word := ""
+		for _, w := range strings.FieldsFunc(strings.ToLower(n), func(r rune) bool { return r < 'a' || r > 'z' }) {
+			if len(w) > len(word) {
+				word = w
+			}
+		}
+		if len(word) < 5 || strings.Contains(lower, word) {
+			return true
+		}
+	}
+	return false
+}
+
 // seasonNameRewritten spells the season name as the season number, with the
 // episode numbers after it in the form the name reader knows: "Show Rising
 // 1-6" is "Show S02E01-E06", "Show Rising" is "Show S02".
@@ -181,6 +169,9 @@ func seasonNameRewritten(name string, ns namedSeason) string {
 			}
 		}
 		tail := rest[len(m[0]):]
+		if halfNumber.MatchString(tail) {
+			return name
+		}
 		switch {
 		case to == 0:
 			return fmt.Sprintf("%sS%02dE%02d%s %s", head, ns.season, from, m[4], tail)
