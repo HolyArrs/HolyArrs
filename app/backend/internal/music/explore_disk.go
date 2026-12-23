@@ -101,7 +101,8 @@ func (h *Handlers) musicDiskWrite(ctx context.Context, prefix string, vals map[s
 		return
 	}
 	at, exp := database.FormatTime(now), database.FormatTime(now.Add(musicArtistTTL))
-	_ = h.Store.Write(ctx, func(tx *sql.Tx) error {
+	// Bookkeeping like the metadata lookups, so saving one keeps the Home revision.
+	_ = h.Store.WriteBookkeeping(ctx, func(tx *sql.Tx) error {
 		for id, v := range vals {
 			b, err := json.Marshal(v)
 			if err != nil {

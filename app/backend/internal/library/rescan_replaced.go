@@ -86,12 +86,23 @@ func (s *Service) updateReplacedFile(ctx context.Context, fileID int64, info map
 		if err := mediafiles.SetFileFactsTx(ctx, tx, f, s.now(), by); err != nil {
 			return err
 		}
+		if err := clearBuiltInSubtitlesTx(ctx, tx, fileID); err != nil {
+			return err
+		}
 		_, err := goodEnoughTx(ctx, tx, v, t.KeepUpToDate && v.KeepUpToDate, by)
 		return err
 	})
 	if err == nil && s.VideoReplaced != nil {
 		s.VideoReplaced(ctx)
 	}
+	return err
+}
+
+func clearBuiltInSubtitlesTx(ctx context.Context, tx *sql.Tx, fileID int64) error {
+	if _, err := tx.ExecContext(ctx, "DELETE FROM subtitles WHERE file_id = ? AND place = 'built_in'", fileID); err != nil {
+		return err
+	}
+	_, err := tx.ExecContext(ctx, "DELETE FROM subtitle_looks WHERE file_id = ?", fileID)
 	return err
 }
 

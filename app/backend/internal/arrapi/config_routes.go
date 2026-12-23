@@ -1,6 +1,7 @@
 package arrapi
 
 import (
+	"context"
 	"net/http"
 	"slices"
 
@@ -138,11 +139,21 @@ func (h *handler) deleteDelay(w http.ResponseWriter, r *http.Request) {
 // The size table: one row per quality of the side, MB a minute.
 
 func (h *handler) sizeRows(w http.ResponseWriter, r *http.Request) ([]obj, bool) {
-	var l []obj
-	found, err := readConfig(r.Context(), h.Store, h.side, "sizes", &l)
+	l, err := h.currentSizes(r.Context())
 	if err != nil {
 		internalError(w, err)
 		return nil, false
+	}
+	return l, true
+}
+
+// currentSizes is the size table as stored, or the untouched one (every row
+// 0 and open) when this side was never sent one.
+func (h *handler) currentSizes(ctx context.Context) ([]obj, error) {
+	var l []obj
+	found, err := readConfig(ctx, h.Store, h.side, "sizes", &l)
+	if err != nil {
+		return nil, err
 	}
 	if !found {
 		for i, q := range sideQualities[h.side] {
@@ -150,7 +161,7 @@ func (h *handler) sizeRows(w http.ResponseWriter, r *http.Request) ([]obj, bool)
 				"minSize": 0, "maxSize": nil, "preferredSize": nil})
 		}
 	}
-	return l, true
+	return l, nil
 }
 
 func (h *handler) listSizes(w http.ResponseWriter, r *http.Request) {
