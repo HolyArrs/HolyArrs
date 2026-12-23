@@ -93,6 +93,8 @@ func appLanguage(tag string) string {
 		return "he"
 	case "in":
 		return "id"
+	case "mo", "mol":
+		return "ro"
 	case "tl":
 		return "fil"
 	case "sh":
