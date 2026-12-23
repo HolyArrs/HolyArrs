@@ -82,6 +82,9 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	if err := database.Get(ctx, db, "releases", releaseID, &rel); err != nil {
 		return Choice{}, ErrNoRelease
 	}
+	if isDiscography(rel.Name, rel.Size) {
+		defer s.lockDiscography(ctx)()
+	}
 	if slotID == 0 && len(rel.MatchedSlotIDs) > 1 {
 		many, skipped, kind := s.packSlots(ctx, rel)
 		if len(many) > 1 || len(many) == 1 && len(skipped) > 0 {
@@ -214,7 +217,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 		if err := passOverHeldTx(tx, slotID, rel.ID, by); err != nil {
 			return err
 		}
-		if err := markChosenTx(tx, rel.ID, slotID, by); err != nil {
+		if err := pickReleaseTx(tx, rel.ID, "chosen", nil, []int64{slotID}, by); err != nil {
 			return err
 		}
 
@@ -234,9 +237,7 @@ func (s *Searcher) Choose(ctx context.Context, releaseID, slotID int64, force bo
 	}
 	s.addEvent(ctx, by, nil, c.ti.ID, slotID, EventChosenByHand, "Chosen by hand: "+rel.Name, data)
 	s.publish("slot", map[string]any{"id": slotID, "state": mediafiles.SlotChosen, "reason": "chosen by hand: " + rel.Name})
-	if s.OnChosen != nil {
-		s.OnChosen(ctx, slotID, rel.ID)
-	}
+	s.sendAlbum(ctx, by, nil, slotID, rel.ID)
 	return ch, nil
 }
 
@@ -771,9 +772,7 @@ func (s *Searcher) chooseMany(ctx context.Context, rel domain.Release, slots []i
 		s.addEvent(ctx, by, nil, titleID, id, EventChosenByHand, "Chosen by hand: "+rel.Name, data)
 		s.publish("slot", map[string]any{"id": id, "state": mediafiles.SlotChosen, "reason": "chosen by hand: " + rel.Name})
 	}
-	if s.OnChosen != nil {
-		s.OnChosen(ctx, took[0], rel.ID)
-	}
+	s.sendAlbum(ctx, by, nil, took[0], rel.ID)
 	return ch, nil
 }
 

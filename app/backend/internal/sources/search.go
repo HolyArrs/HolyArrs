@@ -80,6 +80,9 @@ type Searcher struct {
 	// OnRecovered is told when a failing Source answers again. Nil: no one.
 	OnRecovered func(ctx context.Context)
 
+	// discographyMu: see lockDiscography.
+	discographyMu sync.Mutex
+
 	mu         sync.Mutex
 	clients    map[int64]*Client
 	onAsk      func(name string)
@@ -274,6 +277,8 @@ type found struct {
 	relID int64
 	// byID: a stored Release that was matched by the id its Source gave.
 	byID bool
+	// taken: already chosen for another album of the same Version, so taking it for one more is no new download.
+	taken bool
 }
 
 // searchingGone is the reason a Slot carries while a hand search for a copy

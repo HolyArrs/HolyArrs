@@ -144,7 +144,7 @@ func (s *Searcher) settleChosenMany(ctx context.Context, slotIDs []int64, releas
 		}
 		return pickReleaseTx(tx, releaseID, "chosen", nil, slotIDs, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, slotIDs, by)
 	return err
 }
 
@@ -179,7 +179,7 @@ func (s *Searcher) settleHeldMany(ctx context.Context, slotIDs []int64, releaseI
 		}
 		return pickReleaseTx(tx, releaseID, "held", &until, slotIDs, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, slotIDs, by)
 	return err
 }
 

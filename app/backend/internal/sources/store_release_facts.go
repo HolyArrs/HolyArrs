@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
 // ReleaseFacts is what the old apps' History and hooks tell of a Release.
@@ -77,4 +78,9 @@ func listingKeys(ctx context.Context, q database.Lister, ids []int64) map[listin
 		}
 	}
 	return out
+}
+
+// heldReleases reads those of the Releases that are held, oldest first.
+func heldReleases(ctx context.Context, q database.Lister, ids []int64) ([]domain.Release, error) {
+	return database.Select[domain.Release](ctx, q, "releases", "state = 'held' AND id IN (SELECT value FROM json_each(?)) ORDER BY id", jsonText(ids))
 }

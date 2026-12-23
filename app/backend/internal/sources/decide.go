@@ -532,7 +532,7 @@ func (s *Searcher) settleChosen(ctx context.Context, slotID, releaseID int64, na
 		}
 		return pickReleaseTx(tx, releaseID, "chosen", nil, []int64{slotID}, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, []int64{slotID}, by)
 	return err
 }
 
@@ -560,15 +560,8 @@ func (s *Searcher) settleHeld(ctx context.Context, slotID, releaseID int64, name
 		}
 		return pickReleaseTx(tx, releaseID, "held", &until, []int64{slotID}, by)
 	})
-	s.settleLost(ctx, err, releaseID, by)
+	s.settleLost(ctx, err, releaseID, []int64{slotID}, by)
 	return err
-}
-
-// lostRace marks a Release that lost its Slot to another pick as passed over, unless it is already settled.
-func (s *Searcher) lostRace(ctx context.Context, releaseID int64, by domain.Actor) {
-	_ = s.Store.Write(ctx, func(tx *sql.Tx) error {
-		return passOverOpenTx(tx, releaseID, by)
-	})
 }
 
 // passOverHeldTx ends the Slot's wait. The Release it waited on is passed over

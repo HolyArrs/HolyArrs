@@ -219,6 +219,8 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	if hand {
 		foundBy = "hand_search"
 	}
+	defer s.lockDiscography(ctx)()
+	s.shareWait(ctx, ver.ID, all, rels, picks)
 	ids, err := s.storeAll(ctx, by, &jobID, foundBy, targets[0], all, rels, vs, show)
 	if err != nil {
 		return err
@@ -247,7 +249,9 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	if beforeSettle != nil {
 		beforeSettle(targets[0])
 	}
-	chosen, held, took, picks := s.settlePicks(ctx, by, &jobID, ti.ID, set.labels(), all, vs, ids, picks, "Album search", note, s.OnChosen)
+	chosen, held, took, picks := s.settlePicks(ctx, by, &jobID, ti.ID, set.labels(), all, vs, ids, picks, "Album search", note, func(ctx context.Context, slotID, relID int64) {
+		s.sendAlbum(ctx, by, &jobID, slotID, relID)
+	})
 	for _, pk := range picks {
 		if !took[pk.slots[0]] {
 			continue
@@ -262,7 +266,8 @@ func (s *Searcher) HandleAlbum(ctx context.Context, r *jobs.Run) error {
 	result["chosen"], result["held"] = chosen, held
 	left := 0
 	for _, id := range targets {
-		if !took[id] {
+		// One that another album's search took meanwhile is not left over.
+		if !took[id] && s.slotState(ctx, id) == mediafiles.SlotSearching {
 			left++
 		}
 	}
@@ -653,6 +658,7 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 		}
 		groups[k] = append(groups[k], c)
 	}
+	defer s.lockDiscography(ctx)()
 	rules := s.musicRules(ctx)
 	// What this check chose. A Release several albums take is one download, so
 	// each Version asks for it once, after every album is settled: one chosen
@@ -664,9 +670,7 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 	}
 	defer func() {
 		for _, x := range chose {
-			if s.OnChosen != nil {
-				s.OnChosen(context.WithoutCancel(ctx), x.slot, x.rel)
-			}
+			s.sendAlbum(ctx, by, jobID, x.slot, x.rel)
 		}
 	}()
 	for _, k := range order {
@@ -711,6 +715,7 @@ func (s *Searcher) feedArtist(ctx context.Context, by domain.Actor, jobID *int64
 			if id := storedID[keyOf(cands[i])]; id > 0 && cands[i].relID == 0 {
 				cands[i].relID = id
 			}
+			cands[i].taken = took(cands[i].relID, k.ver)
 		}
 		rels, vs := s.judgeAlbum(ctx, set, cands, false, false, rules)
 		picks := s.pickShow(ctx, cands, vs, time.Now().UTC())
