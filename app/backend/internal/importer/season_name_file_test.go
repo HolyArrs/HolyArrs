@@ -176,3 +176,21 @@ func TestScanByHandPlainRunningNumber(t *testing.T) {
 		t.Fatalf("%+v %v", sc.Files, err)
 	}
 }
+
+// Episodes this download placed earlier still say how it counts.
+func TestPlanEpisodesNumberingCountsPlacedEpisodes(t *testing.T) {
+	tgt := ShowTarget{LibraryPath: "/lib", FolderName: "Some Show", Order: mediafiles.OrderAired, Show: mediafiles.TitleRef{ID: 1, Name: "Some Show", SeasonNames: map[int]string{2: "Rising"}}}
+	for n := 1; n <= 36; n++ {
+		ref := mediafiles.EpisodeRef{ItemID: int64(n), Season: 1, Episode: n, Absolute: n}
+		if n > 12 {
+			ref.Season, ref.Episode = 2, n-12
+		}
+		if n > 12 && n <= 24 {
+			tgt.seen = append(tgt.seen, Candidate{Path: fmt.Sprintf("x/[G] Some Show Rising - %d [1080p].mkv", n), Size: 1})
+		}
+		tgt.Episodes = append(tgt.Episodes, Episode{Ref: ref, SlotID: int64(n), Wanted: n > 13, asked: n > 12})
+	}
+	if s := PlanEpisodes([]Candidate{{Path: "/dl/x/[G] Some Show Rising - 14 [1080p].mkv", Size: 1}}, tgt)[0]; s.Method == "hardlink" {
+		t.Fatalf("placed on %v, which may be another episode", s.TargetSlotIDs)
+	}
+}

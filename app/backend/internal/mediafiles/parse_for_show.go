@@ -35,10 +35,12 @@ func ParseForShow(name string, h releasename.Hints, show TitleRef, others []Titl
 
 // NumberingOf works out how the files of one download or folder count, from
 // all their names. A file that can only be a running number settles it. Else
-// wanted, the episodes the download was grabbed for, decides: the reading
-// that gives wanted episodes is the right one, and running numbers when both
-// do and they reach outside the season, or when files disagree. With wanted
-// nil, or when it does not tell, it is unsure.
+// wanted, the episodes the download was grabbed for, decides. A running number
+// from outside the season ("Show Rising - 01") speaks for running numbers when
+// that episode is wanted, and for the season when only the season's is. Failing
+// that, the reading that gives wanted episodes is the right one, and running
+// numbers when files disagree. With wanted nil, or when it does not tell, it
+// is unsure.
 func NumberingOf(names []string, show TitleRef, others []TitleRef, order string, eps []EpisodeRef, wanted func(itemID int64) bool) Numbering {
 	if len(show.SeasonNames) == 0 {
 		return NumberingUnsure
@@ -46,7 +48,7 @@ func NumberingOf(names []string, show TitleRef, others []TitleRef, order string,
 	all := func(es []EpisodeRef) bool {
 		return len(es) > 0 && !slices.ContainsFunc(es, func(e EpisodeRef) bool { return !wanted(e.ItemID) })
 	}
-	by := NumberingUnsure
+	by, outside := NumberingUnsure, false
 	for _, name := range names {
 		r := readForShow(name, releasename.Hints{}, show, others, order, eps)
 		if len(r.found) == 0 {
@@ -58,12 +60,20 @@ func NumberingOf(names []string, show TitleRef, others []TitleRef, order string,
 		if wanted == nil {
 			continue
 		}
-		switch season, running := all(r.found), all(r.running); {
-		case running && (!season || r.running[0].Season != r.found[0].Season):
+		season, running := all(r.found), all(r.running)
+		switch out := r.running != nil && r.running[0].Season != r.found[0].Season; {
+		case out && running:
 			return NumberingByRunning
-		case season && !running:
+		case out && season:
+			outside = true
+		case running && !season:
+			by = NumberingByRunning
+		case season && !running && by == NumberingUnsure:
 			by = NumberingBySeason
 		}
+	}
+	if outside {
+		return NumberingBySeason
 	}
 	return by
 }

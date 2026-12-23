@@ -23,6 +23,8 @@ type Episode struct {
 	Name   string
 	SlotID int64
 	Wanted bool
+	// asked says the download was grabbed for it, placed already or not.
+	asked bool
 }
 
 // ShowTarget describes the show a download is placed into.
@@ -261,7 +263,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 	}
 	videos := videoFiles(cands) + t.videosComing
 	t.oneVideo = videos == 1
-	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands)), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted })
+	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands)), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {
 		ext := candidateExt(c.Path)

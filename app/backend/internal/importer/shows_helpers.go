@@ -209,6 +209,7 @@ func showEpisodes(items []mediafiles.Item, slotOf map[int64]int64, slots map[int
 	var out []Episode
 	for _, it := range items {
 		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
+		e.asked = slots[e.SlotID] != nil
 		if it.Numbers.Season != nil {
 			e.Ref.Season = *it.Numbers.Season
 		}

@@ -125,6 +125,10 @@ func TestNumberingOf(t *testing.T) {
 	}{
 		{"the season from 1", names(1, 24), ids(2, 1, 24), NumberingBySeason},
 		{"the season's second half", names(13, 24), ids(2, 13, 24), NumberingBySeason},
+		{"the season from 1, only the start wanted", names(1, 24), ids(2, 1, 12), NumberingBySeason},
+		{"the season from 1, one episode wanted", names(1, 24), ids(2, 5, 5), NumberingBySeason},
+		{"the season from 1, all but the last wanted", names(1, 24), ids(2, 1, 23), NumberingBySeason},
+		{"the season's middle by running number", names(13, 24), ids(2, 1, 12), NumberingByRunning},
 		{"the season by running number", names(13, 36), ids(2, 1, 24), NumberingByRunning},
 		{"by running number, only the end wanted", names(13, 36), ids(2, 13, 24), NumberingByRunning},
 		{"the whole show by running number", names(1, 36), whole, NumberingByRunning},
