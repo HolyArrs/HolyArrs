@@ -253,7 +253,19 @@ test('first run makes the owner, adds the key and folder, then returns Home', as
 	await readableOnCard('.tiles');
 	await page.getByRole('button', { name: 'Back' }).click();
 	// The browser tests use every part: Music here, Requests through Invite family.
-	await finishFirstRun(page, moviesDir, { tv: true, music: true, invite: true, onSubtitles: () => readableOnCard('.wants .none') });
+	await finishFirstRun(page, moviesDir, {
+		tv: true,
+		music: true,
+		invite: true,
+		onSubtitles: async () => {
+			await readableOnCard('.wants .none');
+			// The longest step in a MacBook's browser window.
+			await page.goto('/welcome?first=1&step=sources');
+			await expect(page.getByTestId('suggested-sites')).toBeVisible();
+			await pressable('sources-continue', [[1440, 789]]);
+			await page.goto('/welcome?first=1&step=subtitles');
+		}
+	});
 
 	await page.goto('/');
 	await expect(page).toHaveURL(/\/$/);

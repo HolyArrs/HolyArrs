@@ -328,8 +328,9 @@
 	/* Short screens: less room around the heading and step bar, and below 740 px only the names. */
 	@media (min-width: 641px) and (max-height: 820px) {
 		:global(.welcome:has([data-testid='welcome-link']) .head) { margin-top: 8px !important; margin-bottom: 10px !important; }
-		:global(.welcome:has([data-testid='welcome-link']) .stepbar) { margin-top: 6px; margin-bottom: 8px; }
 	}
+	/* From 1100 px wide the bar has its own short-window size, the same on every step, so it doesn't jump. */
+	@media (min-width: 641px) and (max-width: 1099px) and (max-height: 820px) { :global(.welcome:has([data-testid='welcome-link']) .stepbar) { margin-top: 6px; margin-bottom: 8px; } }
 	@media (min-width: 641px) and (max-height: 740px) { .lwords .desc { display: none; } }
 	@media (max-width: 640px) { .lrow { flex-wrap: wrap; gap: 8px 12px; padding: 10px 14px; min-height: 60px; } .llogo, .llogo svg, .llogo img { width: 32px; height: 32px; } .lwords .lname { font-size: 16px; } .lpills { width: 100%; } }
 </style>
