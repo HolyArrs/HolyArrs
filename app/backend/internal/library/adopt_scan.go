@@ -202,6 +202,9 @@ func (s *Service) Rescan(ctx context.Context, by domain.Actor) (RescanResult, er
 // files in it when titleID is set. The unreachable and mass-gone guards
 // hold the same way either way.
 func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder, titleID int64, res *RescanResult, backfillLeft *int, by domain.Actor) error {
+	if err := s.adoptFilledNotes(ctx, lf.ID, titleID, by); err != nil {
+		return err
+	}
 	db := s.Store.Read()
 	files, err := database.Select[mediafiles.File](ctx, db, "files", `state IN ('present', 'missing') AND version_id IN
 		(SELECT v.id FROM versions v JOIN titles t ON t.id = v.title_id WHERE v.library_folder_id = ? AND t.state != 'removed' AND (? = 0 OR t.id = ?)) ORDER BY id`, lf.ID, titleID, titleID)
@@ -675,6 +678,14 @@ func (s *Service) linkFoundMovie(ctx context.Context, lf mediafiles.LibraryFolde
 		return s.markLeftovers(ctx, only, reason)
 	}
 	return err
+}
+
+// adoptFilledNotes puts right the files a Slot points at whose rows still say
+// found, as a restore from Recently deleted once left them.
+func (s *Service) adoptFilledNotes(ctx context.Context, libraryFolderID, titleID int64, by domain.Actor) error {
+	return s.Store.Write(ctx, func(tx *sql.Tx) error {
+		return mediafiles.AdoptFilledNotesTx(ctx, tx, libraryFolderID, titleID, s.now(), by)
+	})
 }
 
 // markLeftovers stores why found files stay notes.

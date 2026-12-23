@@ -89,7 +89,7 @@ func TestSiloTellKeepsGoingAfterARefusal(t *testing.T) {
 
 func TestSiloTestNamesSilo(t *testing.T) {
 	w := newWorld(t)
-	srv, _ := fakeServer(t, "silo", "")
+	srv, _ := fakeServer(t, "silo", "/data/movies")
 	l, m := addSilo(t, w, srv.URL, tok)
 	res, err := l.Test(context.Background(), m)
 	if err != nil || res != "Silo 0.9.0" {

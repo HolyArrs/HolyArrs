@@ -275,7 +275,7 @@ describe('media server failures', () => {
 	it('shows only the submitted Silo folder and suggests checking paths', () => {
 		const v = view({ media_server_kind: 'silo', http_status: 400, folder: '/mnt/tv/B', paths: ['/mnt/tv/A', '/mnt/tv/B/Deleted'], error_code: 'malformed_request', error: 'the server answered 400' });
 		expect(v.title).toBe('Silo rejected the folder scan (HTTP 400)');
-		expect(v.line).toContain('path mapping');
+		expect(v.line).toContain('path pair');
 		expect(facts(v).slice(1)).toEqual([['Folder', '/mnt/tv/B'], ['Why', 'malformed_request']]);
 	});
 

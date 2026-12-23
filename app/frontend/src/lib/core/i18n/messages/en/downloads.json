@@ -600,7 +600,7 @@
 	"downloads.hp.signInFailed": "Sign-in failed",
 	"downloads.hp.signedIn": "Signed in",
 	"downloads.hp.signedOut": "Signed out",
-	"downloads.hp.siloPaths": "Check that Silo can see this folder. If the paths differ, check the path mapping in Settings > Media servers.",
+	"downloads.hp.siloPaths": "Check that Silo can see this folder. If its path is different there, add a path pair in Settings > Media servers.",
 	"downloads.hp.todayAt": "Today, {time}",
 	"downloads.hp.when": "When",
 	"downloads.hp.why": "Why",

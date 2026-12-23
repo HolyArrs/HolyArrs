@@ -471,7 +471,8 @@ func (s *Service) restoreFile(ctx context.Context, h *heldRow, how string, by do
 				return err
 			}
 		}
-		return nil
+		// A found file that fills a Slot now is no leftover any more.
+		return mediafiles.AdoptFilledNotesTx(ctx, tx, h.lfID, h.TitleID, s.now(), by)
 	})
 	if err != nil {
 		_ = moveFile(to, from)
