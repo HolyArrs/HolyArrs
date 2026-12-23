@@ -68,6 +68,35 @@ func TestPackOldRewritesPlainRowsAndKeepsThemReadable(t *testing.T) {
 	}
 }
 
+// An answer saved again between the pass reading it and writing it back stays:
+// the trigger saves wiki|b anew while wiki|a is written.
+func TestPackOldKeepsAnswerSavedMeanwhile(t *testing.T) {
+	c, s := usageCache(t)
+	ctx, now := context.Background(), time.Now()
+	fetched, expires := database.FormatTime(now.Add(-time.Hour)), database.FormatTime(now.Add(time.Hour))
+	if err := s.Write(ctx, func(tx *sql.Tx) error {
+		for _, k := range []string{"wiki|a", "wiki|b"} {
+			if _, err := tx.Exec("INSERT INTO lookup_cache (key, body, fetched_at, expires_at) VALUES (?, ?, ?, ?)", k, big(1500), fetched, expires); err != nil {
+				return err
+			}
+		}
+		_, err := tx.Exec(`CREATE TRIGGER save_meanwhile AFTER UPDATE ON lookup_cache WHEN new.key = 'wiki|a' BEGIN
+			UPDATE lookup_cache SET body = CAST('new' AS BLOB), fetched_at = '` + database.FormatTime(now) + `' WHERE key = 'wiki|b'; END`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if n, err := c.PackOld(ctx, 10); err != nil || n != 1 {
+		t.Fatalf("PackOld = %d, %v; want only wiki|a packed", n, err)
+	}
+	if got, ok, err := c.Get(ctx, "wiki|a", now); err != nil || !ok || !bytes.Equal(got, big(1500)) {
+		t.Fatalf("wiki|a no longer reads back: ok=%v err=%v", ok, err)
+	}
+	if got, ok, err := c.Get(ctx, "wiki|b", now); err != nil || !ok || string(got) != "new" {
+		t.Fatalf("the newer answer was overwritten: ok=%v err=%v, %d bytes", ok, err, len(got))
+	}
+}
+
 func TestUsageClearAndCap(t *testing.T) {
 	c, _ := usageCache(t)
 	ctx := context.Background()
