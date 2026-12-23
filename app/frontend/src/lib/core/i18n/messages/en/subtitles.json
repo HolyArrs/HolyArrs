@@ -151,6 +151,7 @@
 	"subtitles.source.inside": "Inside the video",
 	"subtitles.source.insideCodec": "Inside the video ({codec})",
 	"subtitles.source.saved": "Saved by HolyArrs",
+	"subtitles.source.savedInside": "Saved from inside the video",
 	"subtitles.want.audioMissing": "only without {name} audio",
 	"subtitles.want.audioPresent": "only with {name} audio",
 	"subtitles.want.either": "normal or hearing-impaired",

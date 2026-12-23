@@ -20,6 +20,17 @@ Only staff see subtitles. Changing settings needs the **Change settings** permis
 
 Files brought in with **Import a library** are read the same way.
 
+## Save subtitles from inside the video
+
+In **Settings > Subtitles > More options**, tick **Save subtitles from inside the video as SRT** and click **Save**. When a title wants a language and the video has a text subtitle for it inside, HolyArrs saves that as an SRT beside the video. It is tried before any Subtitle site, so nothing is downloaded. The video itself is never changed.
+
+- It is off by default, and needs **Count subtitles inside the video**.
+- Files you already have are listed under **Library > Missing subtitles** until their subtitle is saved. The timed search works through them, or click **Search all**.
+- Only text subtitles inside MKV files can be saved. Picture subtitles (PGS, VobSub) and subtitles inside MP4 files can't, and count as there like before.
+- A subtitle named as a commentary, or as signs and songs only, is left inside. The Subtitle sites are asked for that language instead.
+- Styled subtitles (ASS) keep their text, italics, bold and underline. Other styling and positions are lost.
+- **Turn down** on a saved one keeps HolyArrs from saving it again.
+
 ## Turn search off for movies or shows
 
 In **Settings > Subtitles**, untick **Search subtitles for movies** or **Search subtitles for shows**, then click **Save**. HolyArrs stops looking for that whole kind, including titles you add later and titles with languages of their own. They also leave **Library > Missing subtitles**. Subtitle files you already have stay where they are, and your per-title languages come back when you tick the box again.
@@ -48,7 +59,7 @@ A movie page has a **Subtitles** card. A show page has one for the whole show. E
 
 A subtitle no person made carries a label: **Translated**, **Partly translated** (some lines kept the original language), **AI-translated** or **Machine-translated** (a site's own machine-made file), or **Written from the audio** (made by a plugin site, for example by speech-to-text). Picture subtitles inside the video are marked **Picture** and can't be translated.
 
-Each subtitle shows its language, kind (normal, hearing-impaired or forced), source (inside the video, beside it, a site, or chosen by hand), score and file name. Everything that happens shows in the title's **History** under Subtitles, and [Alerts](../users/alerts.md) can tell you too.
+Each subtitle shows its language, kind (normal, hearing-impaired or forced), source (inside the video, saved from inside it, beside it, a site, or chosen by hand), score and file name. Everything that happens shows in the title's **History** under Subtitles, and [Alerts](../users/alerts.md) can tell you too.
 
 ## Choices
 
@@ -154,6 +165,7 @@ How scoring works, when HolyArrs searches, and the sites it uses are in [Subtitl
 | Default languages | none | up to 10 |
 | **Hearing-impaired** file ending | `.hi` | `.hi`, `.cc`, `.sdh` |
 | **Count subtitles inside the video** | On | On or Off |
+| **Save subtitles from inside the video as SRT** | Off | On or Off |
 | **Leave out picture subtitles** | Off | On or Off |
 
 Scoring, schedule and Sync fix settings are in [Subtitle scoring and sites](subtitle-scoring.md).

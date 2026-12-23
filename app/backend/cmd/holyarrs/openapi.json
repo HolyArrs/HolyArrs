@@ -6912,6 +6912,10 @@
             "minimum": 0,
             "type": "integer"
           },
+          "save_built_in": {
+            "description": "Saves a wanted text track from inside an MKV as an SRT beside it, before any site is asked. Needs use_built_in.",
+            "type": "boolean"
+          },
           "search_hours": {
             "maximum": 168,
             "minimum": 1,

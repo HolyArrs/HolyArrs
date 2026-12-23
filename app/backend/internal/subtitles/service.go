@@ -397,7 +397,11 @@ func (s *Service) look(ctx context.Context, fc *fileCtx, by domain.Actor) (Statu
 		return st, err
 	}
 	st.Haves = append(append(st.Haves, inside...), beside...)
-	st.Missing = Missing(judged(fc.video(), fc.file.MediaInfo, wish.Wants).wanted(wish.Wants), st.Haves)
+	missing := Missing
+	if set.savesInside() && !fc.look { // nothing is saved in a look-only folder
+		missing = unsavedInside
+	}
+	st.Missing = missing(judged(fc.video(), fc.file.MediaInfo, wish.Wants).wanted(wish.Wants), st.Haves)
 	key := lookKey(wish.Wants, audioOf(fc.file.MediaInfo))
 	err = s.Store.Write(ctx, func(tx *sql.Tx) error {
 		if !same { // otherwise the recorded built-in rows stay

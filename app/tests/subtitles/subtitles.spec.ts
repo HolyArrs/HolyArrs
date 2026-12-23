@@ -542,6 +542,30 @@ test('Cleanup: English gets its own steps, the other languages keep theirs; Clea
 	await expect(page.getByRole('status').filter({ hasText: /Subtitles cleaned|Nothing to clean/ }).first()).toBeVisible();
 });
 
+test('Subtitles inside the video can be saved as SRT: off at first, kept once saved, and only while they count', async () => {
+	const count = page.getByLabel('Count subtitles inside the video');
+	const box = page.getByLabel('Save subtitles from inside the video as SRT');
+	const save = async () => {
+		await page.getByTestId('savebar').getByRole('button', { name: 'Save' }).click();
+		await expect(page.getByText('Subtitle settings saved')).toBeVisible();
+		await page.reload();
+		await openAll(page);
+	};
+	await page.goto('/settings/subtitles');
+	await openAll(page);
+	await expect(box).not.toBeChecked();
+	await box.check();
+	await count.uncheck();
+	await expect(box).toBeDisabled();
+	await count.check();
+	await save();
+	await expect(box).toBeChecked();
+	await axe(page, 'inside the video settings', '#inside-video');
+	await box.uncheck();
+	await save();
+	await expect(box).not.toBeChecked();
+});
+
 test('Show page: the show follows the default languages', async () => {
 	await page.goto('/library?kind=show');
 	await page.getByRole('link', { name: /Fennel Clock/ }).first().click();

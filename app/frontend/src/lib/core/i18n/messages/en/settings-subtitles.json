@@ -86,6 +86,8 @@
 	"settings.subtitles.insideAdvanced": "picture subtitles and file names",
 	"settings.subtitles.countInside": "Count subtitles inside the video",
 	"settings.subtitles.countInsideHint": "Skips languages already in the file",
+	"settings.subtitles.saveInside": "Save subtitles from inside the video as SRT",
+	"settings.subtitles.saveInsideHint": "Puts the languages you want beside the video before asking a site. MKV text subtitles only",
 	"settings.subtitles.noPicture": "Leave out picture subtitles",
 	"settings.subtitles.noPictureHint": "Many players can't show disc subtitles",
 	"settings.subtitles.hiSuffix": "Hearing-impaired files are named",

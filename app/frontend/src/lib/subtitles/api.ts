@@ -28,6 +28,7 @@ export interface SubtitleSettings {
 	pass_mark_episode: number;
 	use_built_in: boolean;
 	ignore_picture_tracks: boolean;
+	save_built_in: boolean;
 	hi_suffix: 'hi' | 'cc' | 'sdh';
 	search_hours: number;
 	better: boolean;
@@ -431,9 +432,10 @@ export function kindLabel(s: Pick<SubtitleRow, 'hearing_impaired' | 'forced'>): 
 	return t('subtitles.kind.normal');
 }
 
-export function sourceLabel(s: Pick<SubtitleRow, 'place' | 'origin' | 'site' | 'codec'>): string {
+export function sourceLabel(s: Pick<SubtitleRow, 'place' | 'origin' | 'site' | 'codec' | 'track_index'>): string {
 	if (s.place === 'built_in') return s.codec ? t('subtitles.source.insideCodec', { codec: s.codec }) : t('subtitles.source.inside');
 	if (s.origin === 'found') return t('subtitles.source.found');
+	if (s.track_index !== undefined && s.track_index !== null) return t('subtitles.source.savedInside');
 	if (s.origin === 'by_hand') return s.site ? t('subtitles.source.handFrom', { site: s.site }) : t('subtitles.source.hand');
 	return s.site ? t('subtitles.source.from', { site: s.site }) : t('subtitles.source.saved');
 }

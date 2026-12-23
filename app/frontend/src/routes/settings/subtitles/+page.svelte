@@ -563,6 +563,10 @@
 					<input id="embedded" form="subtitle-form" type="checkbox" bind:checked={settings.use_built_in} />
 					<span><b>{t('settings.subtitles.countInside')}</b><br /><span class="hint">{t('settings.subtitles.countInsideHint')}</span></span>
 				</label>
+				<label class="checkline">
+					<input id="save-inside" form="subtitle-form" type="checkbox" bind:checked={settings.save_built_in} disabled={!settings.use_built_in} />
+					<span><b>{t('settings.subtitles.saveInside')}</b><br /><span class="hint">{t('settings.subtitles.saveInsideHint')}</span></span>
+				</label>
 				{#snippet advanced()}
 					<label class="checkline">
 						<input id="no-picture" form="subtitle-form" type="checkbox" bind:checked={settings!.ignore_picture_tracks} disabled={!settings!.use_built_in} />
