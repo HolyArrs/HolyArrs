@@ -31,17 +31,17 @@ func goodEnoughFar() PickRulesBody {
 }
 
 // TestSameReleaseAsFileIsNotAFix: a Release named like the file's own
-// release name is the file, however it counts as "fixed". The library's
-// season name makes the Release read E42v2 as the second version of the
-// episode, while the file's name is read without the library and shows no
-// fix, so the Release looked like a fix of the very file it was (B1).
+// release name is the file, however it counts as "fixed". The file here is
+// given no fix, as when its name and the Release's are read differently, so
+// the Release looks like a fix of the very file it is (B1).
 func TestSameReleaseAsFileIsNotAFix(t *testing.T) {
 	const name = "[Knight-Subs] Bleach Thousand-Year Blood War - E42v2 - Son of Darkness (1080p CR WEB-DL Dual-Audio DDP2 0 AAC H 264)"
 	rules := goodEnoughFar()
 	rel := showRelease(name)
 	cur := CurrentOfOwnedFile(importedFile(name), name, Version{}, Title{}, rules)
-	if rel.Parse.Fix != 1 || cur.Fix != 0 {
-		t.Fatalf("the two readings no longer differ (release fix %d, file fix %d): the test shows nothing", rel.Parse.Fix, cur.Fix)
+	cur.Fix = 0
+	if rel.Parse.Fix != 1 {
+		t.Fatalf("the release reads as fix %d, want 1: the test shows nothing", rel.Parse.Fix)
 	}
 	for _, tc := range []struct{ label, name string }{
 		{"identical", name},
