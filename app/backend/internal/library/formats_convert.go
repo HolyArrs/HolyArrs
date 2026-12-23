@@ -116,12 +116,19 @@ func ConvertFormat(app string, in []FormatSpec) (specs []mediafiles.OwnSpec, ski
 				continue
 			}
 			o.Kind, o.Value = "year", strconv.Itoa(lo)+"-"+strconv.Itoa(hi)
-		default:
-			w := trashSkippedKinds[s.Implementation]
-			if w == "" {
-				w = strings.ToLower(strings.TrimSuffix(s.Implementation, "Specification"))
+		case "IndexerFlagSpecification":
+			flags := sonarrFlags
+			if app == "radarr" {
+				flags = radarrFlags
 			}
-			bad[w] = true
+			v, ok := flags[num]
+			if !ok {
+				bad["indexer flag"] = true
+				continue
+			}
+			o.Kind, o.Value = "indexer_flag", v
+		default:
+			bad[strings.ToLower(strings.TrimSuffix(s.Implementation, "Specification"))] = true
 			continue
 		}
 		out = append(out, o)

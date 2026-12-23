@@ -75,6 +75,9 @@ func TestTrashConvertKinds(t *testing.T) {
 		{"radarr", "ReleaseTypeSpecification", `{"value":3}`, "", "", "release type"},
 		{"radarr", "YearSpecification", `{"min":1990,"max":1999}`, "year", "1990-1999", ""},
 		{"radarr", "EditionSpecification", `{"value":"IMAX"}`, "edition", "IMAX", ""},
+		{"sonarr", "IndexerFlagSpecification", `{"value":8}`, "indexer_flag", "internal", ""},
+		{"radarr", "IndexerFlagSpecification", `{"value":32}`, "indexer_flag", "internal", ""},
+		{"radarr", "IndexerFlagSpecification", `{"value":1024}`, "", "", "indexer flag"},
 	}
 	for _, c := range cases {
 		var s TrashSpec

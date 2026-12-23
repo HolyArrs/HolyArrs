@@ -98,12 +98,17 @@ func TestTrashResyncTakesMoreTests(t *testing.T) {
 	t.Cleanup(func() { mediafiles.SetOwnTraits(nil) })
 	c := NewTrashGuides()
 	c.Raw, c.API = trashtest.Serve(t, map[string]string{
-		"docs/json/radarr/quality-profiles/hd.json": `{"trash_id":"m1","name":"HD","cutoffFormatScore":100,"formatItems":{"Tier":"r1","Not original":"r2"}}`,
+		"docs/json/radarr/quality-profiles/hd.json": `{"trash_id":"m1","name":"HD","cutoffFormatScore":100,"formatItems":{"Tier":"r1","Not original":"r2","Internal":"r3","AHD user":"r4"}}`,
 		"docs/json/radarr/cf/tier.json": `{"trash_id":"r1","name":"Tier","trash_scores":{"default":1800},"specifications":[
 			{"name":"BLURAY","implementation":"SourceSpecification","negate":false,"required":true,"fields":{"value":9}},
 			{"name":"Not REMUX","implementation":"QualityModifierSpecification","negate":true,"required":true,"fields":{"value":5}}]}`,
 		"docs/json/radarr/cf/orig.json": `{"trash_id":"r2","name":"Not original","trash_scores":{"default":-10000},"specifications":[
 			{"name":"Not original","implementation":"LanguageSpecification","negate":true,"required":true,"fields":{"value":-2}}]}`,
+		"docs/json/radarr/cf/internal.json": `{"trash_id":"r3","name":"Internal","trash_scores":{"default":25},"specifications":[
+			{"name":"Internal","implementation":"IndexerFlagSpecification","negate":false,"required":true,"fields":{"value":32}}]}`,
+		"docs/json/radarr/cf/ahd.json": `{"trash_id":"r4","name":"AHD user","trash_scores":{"default":10},"specifications":[
+			{"name":"x264","implementation":"ReleaseTitleSpecification","negate":false,"required":true,"fields":{"value":"x264"}},
+			{"name":"User","implementation":"IndexerFlagSpecification","negate":false,"required":false,"fields":{"value":1024}}]}`,
 		"docs/json/radarr/cf-groups/none.json": `{"name":"None"}`,
 	})
 	var old int64
@@ -122,14 +127,14 @@ func TestTrashResyncTakesMoreTests(t *testing.T) {
 		t.Fatal(err)
 	}
 	res, err := ApplyTrash(ctx, st, c, p.ID, "radarr", "m1", domain.System)
-	if err != nil || res.Added != 1 || res.Updated != 1 || len(res.Skipped) != 0 {
+	if err != nil || res.Added != 2 || res.Updated != 1 || len(res.Skipped) != 1 || res.Skipped[0].Name != "AHD user" {
 		t.Fatalf("sync: %+v %v", res, err)
 	}
 	points := map[string]int{}
 	for _, tp := range res.PickRules.Body.Traits {
 		points[tp.Trait] = tp.Points
 	}
-	if len(points) != 2 || points[mediafiles.OwnTraitKey(old)] != 1800 {
+	if len(points) != 3 || points[mediafiles.OwnTraitKey(old)] != 1800 {
 		t.Fatalf("points: %v", points)
 	}
 	english := "en"
@@ -144,6 +149,12 @@ func TestTrashResyncTakesMoreTests(t *testing.T) {
 	} {
 		if got := mediafiles.CurrentOfTitleFile(name, 0, time.Time{}, nil, ti, res.PickRules.Body).Points; got != want {
 			t.Errorf("%s: %d points, want %d", name, got, want)
+		}
+	}
+	for want, info := range map[int]map[string]any{1825: {mediafiles.SourceFlagsKey: []any{"internal"}}, 1800: {}} {
+		f := mediafiles.File{RelativePath: "Film.2020.1080p.BluRay.x264-GRP.mkv", MediaInfo: info}
+		if got := mediafiles.ScoreOwnedFile(f, "Film.2020.1080p.BluRay.x264-GRP", nil, ti, res.PickRules.Body).Points; got != want {
+			t.Errorf("file with %v: %d points, want %d", info, got, want)
 		}
 	}
 }

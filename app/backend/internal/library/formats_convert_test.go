@@ -1,6 +1,7 @@
 package library
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 	"testing"
@@ -29,7 +30,15 @@ func TestConvertFormat(t *testing.T) {
 		{"radarr", FormatSpec{Implementation: "YearSpecification", Min: 2000, Max: 1999}, "", "", "year"},
 		{"radarr", FormatSpec{Implementation: "QualityModifierSpecification", Value: "5"}, "modifier", "remux", ""},
 		{"radarr", FormatSpec{Implementation: "QualityModifierSpecification", Value: "3"}, "", "", "quality modifier"},
-		{"sonarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "1"}, "", "", "indexer flag"},
+		{"sonarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "1"}, "indexer_flag", "freeleech", ""},
+		{"sonarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "8"}, "indexer_flag", "internal", ""},
+		{"radarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "8"}, "indexer_flag", "golden", ""},
+		{"radarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "32"}, "indexer_flag", "internal", ""},
+		{"sonarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "16"}, "indexer_flag", "scene", ""},
+		{"radarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "128"}, "indexer_flag", "scene", ""},
+		{"radarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "64"}, "", "", "indexer flag"},
+		{"sonarr", FormatSpec{Implementation: "IndexerFlagSpecification", Value: "512"}, "", "", "indexer flag"},
+		{"sonarr", FormatSpec{Implementation: "IndexerFlagSpecification"}, "", "", "indexer flag"},
 		{"sonarr", FormatSpec{Implementation: "ReleaseTitleSpecification", Value: strings.Repeat("a", 1001)}, "", "", "unreadable pattern"},
 	}
 	for _, c := range cases {
@@ -42,6 +51,14 @@ func TestConvertFormat(t *testing.T) {
 		}
 		if len(skipped) != 0 || len(specs) != 1 || specs[0].Kind != c.kind || specs[0].Value != c.value {
 			t.Errorf("%s %+v: specs %+v skipped %v, want %s=%s", c.app, c.in, specs, skipped, c.kind, c.value)
+		}
+	}
+	// Every flag either app is read as must be one the judge can test.
+	for app, flags := range map[string]map[int]string{"sonarr": sonarrFlags, "radarr": radarrFlags} {
+		for n, f := range flags {
+			if !slices.Contains(mediafiles.IndexerFlags, f) {
+				t.Errorf("%s flag %d is %q, which no test takes", app, n, f)
+			}
 		}
 	}
 	over := mediafiles.SpecMaxTests + 1
