@@ -584,8 +584,9 @@
 		padding: var(--pad);
 		border-radius: calc(28px * var(--radius-scale, 1));
 		background: rgb(14 14 18 / 0.46);
-		-webkit-backdrop-filter: blur(40px) saturate(1.7) brightness(0.72);
-		backdrop-filter: blur(40px) saturate(1.7) brightness(0.72);
+		/* Darker than the sign-in page's: this card has small grey words on it, not just white ones, and they must stay readable over a bright picture. Setup's first steps use the same. */
+		-webkit-backdrop-filter: blur(40px) saturate(1.7) brightness(0.45);
+		backdrop-filter: blur(40px) saturate(1.7) brightness(0.45);
 		border: 1px solid rgb(255 255 255 / 0.07);
 		box-shadow: 0 0 0 1px rgb(0 0 0 / 0.35), 0 30px 90px rgb(0 0 0 / 0.55), 0 6px 18px rgb(0 0 0 / 0.35);
 	}
@@ -612,7 +613,7 @@
 	.sheet.glass :global(.ui-settings) { background: transparent; box-shadow: none; border-radius: 0; overflow: visible; } .sheet.glass :global(.ui-settings > header), .sheet.glass :global(.ui-settings > .body) { padding-left: 0; padding-right: 0; }
 	.sheet.glass :global(.ui-settings > header) { padding-top: 0; }
 	/* Its text follows the card's ink, so light mode reads dark. */
-	.sheet.glass :global(.ui-settings) { color: var(--ink); --text: var(--ink); --text-muted: rgb(var(--ink-rgb) / 0.72); --text-faint: rgb(var(--ink-rgb) / 0.55); } .sheet.glass :global(.ui-settings :is(h2, h3, label, legend, .label)) { color: var(--ink); }
+	.sheet.glass :global(.ui-settings) { color: var(--ink); --text: var(--ink); --text-muted: var(--ink-2); --text-faint: rgb(var(--ink-rgb) / 0.55); } .sheet.glass :global(.ui-settings :is(h2, h3, label, legend, .label)) { color: var(--ink); }
 	.sect { display: grid; gap: var(--s-3); min-width: 0; }
 	/* Desktop: no scrolling inside setup. The long steps widen the card and lay their parts side by side. */
 	@media (min-width: 1100px) {
@@ -727,7 +728,7 @@
 	/* Labels and hints centre over their fields on every step; typing stays left. */
 	.sheet.glass :global(.field) { text-align: center; }
 	.sheet.glass :global(.field .input) { text-align: start; }
-	.glass :global(.hint), .glass :global(.muted), .glass .hint { color: rgb(var(--ink-rgb) / 0.55); }
+	.glass :global(.hint), .glass :global(.muted), .glass .hint { color: var(--ink-2); }
 	/* Rows: flat, white hairlines. */
 	.glass .todo { border-color: rgb(var(--ink-rgb) / 0.1); }
 	.glass .todo > li { border-color: rgb(var(--ink-rgb) / 0.1); }

@@ -79,7 +79,7 @@
 	:global(.glass) .tile { border-color: rgb(var(--ink-rgb) / 0.14); background: transparent; color: rgb(var(--ink-rgb) / 0.75); }
 	@media (hover: hover) { :global(.glass) .tile:hover { border-color: rgb(var(--ink-rgb) / 0.24); background: rgb(var(--ink-rgb) / 0.05); } }
 	:global(.glass) .tile-label { color: var(--ink); }
-	:global(.glass) .tile-desc { color: rgb(var(--ink-rgb) / 0.62); }
+	:global(.glass) .tile-desc { color: var(--ink-2); }
 	:global(.glass) .tile.on { border-color: rgb(var(--ink-rgb) / 0.9); background: rgb(var(--ink-rgb) / 0.1); color: var(--ink); }
 	:global(.glass) .tile { border-radius: var(--g-r); }
 	:global(.glass) .tile { border-color: var(--g-line); background: var(--g-bg); }

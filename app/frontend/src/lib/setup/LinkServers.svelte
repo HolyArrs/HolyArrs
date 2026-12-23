@@ -267,7 +267,7 @@
 <style>
 	/* Same tiles as the sign-in ways (48 px mark, 20 px name, one plain line), three across. */
 	.lname { font: 600 20px/1.2 var(--font-ui); color: #fff; }
-	.desc { max-width: 30ch; font: 400 15px/1.35 var(--font-ui); opacity: 0.72; text-wrap: pretty; }
+	.desc { max-width: 30ch; font: 400 15px/1.35 var(--font-ui); text-wrap: pretty; }
 	/* The whole card is the button while not linked. */
 	.lhit { position: absolute; inset: 0; z-index: 2; border: 0; border-radius: inherit; background: none; cursor: pointer; }
 	.lhit:focus-visible { outline: none; box-shadow: var(--focus-ring); }
@@ -280,8 +280,6 @@
 	.link-form { --gap-field: 28px; --gap: 32px; max-width: 900px; width: 100%; margin-inline: auto; box-sizing: border-box; overflow-x: hidden; }
 	.link-form :global(label) { font-size: 15px; }
 	:global(.light) .lname { color: #1d1d1f; }
-	/* Light glass: dark ink that passes 4.5:1, and a hover that gets whiter instead of grey. */
-	:global(.light) .desc { opacity: 1; color: rgb(29 29 31 / 0.78); }
 	:global(.light) .lstate { color: rgb(21 128 61); }
 	.plex-first { display: flex; flex-direction: column; }
 	.plex-mark { display: grid; place-items: center; min-height: 160px; }
@@ -304,7 +302,7 @@
 	.lhit { position: absolute; inset: 0; border: 0; background: none; border-radius: inherit; cursor: pointer; }
 	.lhit:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	@media (hover: hover) { .lrow:has(.lhit:hover:not(:disabled)) { background: var(--g-bg-hover, transparent); border-color: var(--g-line-hover, var(--line-strong)); } }
-	.ltick { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-text); color: #fff; }
+	.ltick { flex: none; width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center; background: var(--ok); color: #fff; }
 	.ltick.todo { background: none; border: 1.5px solid rgb(var(--ink-rgb, 255 255 255) / 0.3); }
 	.llogo { flex: none; width: 56px; height: 56px; display: grid; place-items: center; }
 	.llogo svg,
@@ -317,10 +315,10 @@
 	.lpills .pb { min-height: 40px; height: 40px; padding: 0 16px; border-radius: var(--r-btn); border: 1px solid var(--g-line-hover, var(--line-strong)); background: none; color: var(--ink, var(--text)); font: 600 14px/1 var(--font-ui); white-space: nowrap; cursor: pointer; }
 	.lpills .pb:disabled { opacity: 0.5; cursor: not-allowed; }
 	@media (hover: hover) { .lpills .pb:hover:not(:disabled) { background: rgb(var(--ink-rgb, 255 255 255) / 0.12); } }
-	/* One column that always fits: the rows share the card's free height (82 px at most, smaller on shorter screens), so the step never scrolls. */
+	/* One column that always fits: the rows share the card's free height (82 px at most, smaller on shorter screens). Below about 640 px the list scrolls, so no row ever lies over Continue; it keeps room for one whole row. */
 	@media (min-width: 641px) {
 		.card[data-testid='welcome-link'] { display: flex; flex-direction: column; min-height: 0; }
-		.card.card[data-testid='welcome-link'] > .lrows { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 0; gap: clamp(4px, 1vh, 10px); margin-bottom: clamp(10px, 2.5vh, 24px); }
+		.card.card[data-testid='welcome-link'] > .lrows { display: flex; flex-direction: column; flex: 1 1 auto; min-height: 96px; overflow-y: auto; gap: clamp(4px, 1vh, 10px); margin-bottom: clamp(10px, 2.5vh, 24px); }
 		.lrow { flex: 0 1 82px; min-height: 40px; padding-block: 0; overflow: hidden; }
 		.llogo { width: clamp(28px, 5.5vh, 56px); height: clamp(28px, 5.5vh, 56px); }
 		.llogo svg, .llogo img { width: 85%; height: 85%; }

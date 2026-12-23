@@ -568,6 +568,8 @@
 	}
 	/* First-run setup: wider, so the six-step bar and the way tiles get room; welcome uses the same 672px content width, so steps never jump. */
 	.panel.setup { width: min(calc(740px / var(--z)), calc(100% / var(--z))); }
+	/* The wizard's glass (welcome page): darker, because the setup card has small grey words on it too. */
+	.panel.setup:not(.light) { -webkit-backdrop-filter: blur(40px) saturate(1.7) brightness(0.45); backdrop-filter: blur(40px) saturate(1.7) brightness(0.45); }
 	/* Setup header matches the wizard's: the 28px logo alone, the step bar right under it. */
 	.panel.setup :global(.brand) { margin-bottom: 0; min-height: 28px; }
 	.panel.setup :global(.brand span) { display: none; }
