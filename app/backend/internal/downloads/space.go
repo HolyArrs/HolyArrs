@@ -97,9 +97,8 @@ func (b *spaceBudget) disk(path string) *volume {
 			return v
 		}
 	}
-	if remote, _, err := files.IsNetworkShare(path); err != nil || remote {
-		return nil
-	}
+	// Shares count too (NAS, FUSE, Windows drives in WSL2): what matters here
+	// is how much fits, and imports already go by the same number.
 	probe := b.free
 	if probe == nil {
 		probe = files.DiskFree

@@ -343,7 +343,7 @@ Turn on the [held-back feature](../run/updates.md#held-back-features) `unpack_sp
 
 HolyArrs keeps the minimum free space from your file settings. It counts only the bytes still to download, estimates the output for Usenet and suspected archives, and uses the sizes in RAR headers when it unpacks. The estimate can be wrong. The final space check still applies.
 
-HolyArrs checks local folders on each drive together. Missing folders, network shares and unknown Release sizes can prevent a check. New sends wait until space can be checked. For a read-only Downloader or one without individual pause controls, HolyArrs can hold new sends only. It leaves transfers you paused alone. Turning the setting off lets HolyArrs resume transfers it paused on the next check. If you resume a transfer while space is still low, HolyArrs can pause it again.
+HolyArrs checks folders on each drive together. On a NAS share, a pool such as mergerfs or Unraid user shares, or a Windows drive in WSL2, it uses the free space the folder reports. A pool can report the space of all its disks together, so one disk can still fill up first. Missing folders and unknown Release sizes can prevent a check. New sends wait until space can be checked. For a read-only Downloader or one without individual pause controls, HolyArrs can hold new sends only. It leaves transfers you paused alone. Turning the setting off lets HolyArrs resume transfers it paused on the next check. If you resume a transfer while space is still low, HolyArrs can pause it again.
 
 ## Related
 
