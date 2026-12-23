@@ -109,6 +109,8 @@ func appLanguage(tag string) string {
 		return "id"
 	case "jw":
 		return "jv" // the old code for Javanese
+	case "mo", "mol":
+		return "ro"
 	case "tl":
 		return "fil"
 	case "sh":
