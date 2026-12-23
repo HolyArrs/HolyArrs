@@ -168,6 +168,9 @@ test('A movie page changes the audio languages of its main Version', async ({ pa
 	await expect(add.getByLabel('Required audio languages')).toHaveValue('');
 	await add.getByRole('button', { name: 'Cancel' }).click();
 	await page.setViewportSize({ width: 390, height: 844 });
+	await page.goto(`/library/${id}`);
+	await openLibraryTab(page);
+	await main.locator('summary').click();
 	await change.click();
 	await expect(audio).toHaveValue('it');
 	await noSidewaysScroll(page);
