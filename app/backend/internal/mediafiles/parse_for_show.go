@@ -94,12 +94,25 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	if len(show.SeasonNames) == 0 || r.plain.Kind.Value == releasename.KindDaily || MatchTitle(r.plain, others).Title != nil {
 		return r
 	}
-	if MatchTitle(r.plain, []TitleRef{{Name: show.Name, Kind: "show"}}).Title != nil && len(r.plain.Show.Seasons) == 0 {
+	sh := r.plain.Show
+	if sh == nil && r.plain.Year.Value > 0 {
+		return r // "Show Rising 2 (2021)" may well be a movie
+	}
+	// "Show Rising E05" gives no season: the plain reading only takes it for
+	// the first.
+	given := sh != nil && len(sh.Seasons) > 0
+	if given && slices.Equal(sh.Seasons, []int{1}) {
+		bare := h
+		bare.Show = false
+		given = releasename.Parse(name, bare).Show != nil
+	}
+	if !given && MatchTitle(r.plain, []TitleRef{{Name: show.Name, Kind: "show"}}).Title != nil {
 		return r
 	}
-	sh := r.plain.Show
-	if sh != nil && len(sh.Seasons) > 0 {
-		if sh.Special || slices.Contains(sh.Seasons, 0) {
+	if given {
+		// Only S01 is ever a stand-in for the season named: groups start again
+		// from it. Any other season is meant, also one the show does not have yet.
+		if sh.Special || !slices.Equal(sh.Seasons, []int{1}) {
 			return r
 		}
 		if found, _ := MatchEpisodes(r.plain, order, eps); len(found) > 0 {
@@ -118,14 +131,15 @@ func readForShow(name string, h releasename.Hints, show TitleRef, others []Title
 	r.read = read
 	season := read.Show.Seasons[0]
 	if found, _ := MatchEpisodes(read, order, eps); len(found) == len(read.Show.Episodes) && !slices.ContainsFunc(found, func(e EpisodeRef) bool {
-		// Release names that number this season another way (AltSeason) could
-		// mean either numbering.
-		s, n := e.Named()
-		return e.Season != season || s != e.Season || n != e.Episode
+		// Release names that count this season another way (AltEpisode) could
+		// mean either count. Another number for the season alone changes nothing.
+		// An episode found by its title alone says nothing about the number.
+		_, n := e.Named()
+		return e.Season != season || n != e.Episode || !slices.Contains(read.Show.Episodes, n)
 	}) {
 		r.found = found
 	}
-	if sh != nil && len(sh.Seasons) > 0 {
+	if given {
 		return r
 	}
 	if running := runningNumbers(read.Show.Episodes, eps); !slices.Equal(running, r.found) {

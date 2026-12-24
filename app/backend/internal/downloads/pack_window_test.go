@@ -606,3 +606,20 @@ func TestPackWindowSeasonAfterAShorterOne(t *testing.T) {
 		t.Fatalf("%+v %v", pack, err)
 	}
 }
+
+// A file of another season is not taken for one of the season asked for, also
+// when that season's name is in every file name.
+func TestPackWindowLeavesOtherSeasonsFiles(t *testing.T) {
+	w, m, slots := packWindowWorld(t, false)
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE parts SET name = 'Rising' WHERE kind = 'season'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	pack, err := m.buildPack(context.Background(), domain.Download{SlotIDs: slots[:1]},
+		[]TorrentFile{{Name: "x/Lab.Show.Rising.S01E01.1080p.mkv", Size: 9}, {Name: "x/Lab.Show.Rising.S02E01.1080p.mkv", Size: 99}})
+	if err != nil || len(pack) != 1 || pack[0].I != 0 || !pack[0].On {
+		t.Fatalf("%+v %v", pack, err)
+	}
+}

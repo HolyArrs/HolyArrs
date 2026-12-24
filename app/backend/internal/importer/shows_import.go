@@ -113,7 +113,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 	}
 	showNaming := ns.ForShow(ti)
 	t := ShowTarget{LibraryPath: lf.Path, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Aliases: OtherNames(ti), Year: year, Kind: "show", SeasonNames: mediafiles.SeasonNamesOfTitle(ctx, db, ti.ID)},
-		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != ""}
+		IDs: ti.SourceIDs, Order: mediafiles.OrderAired, ReleaseName: relName, Protocol: dr.Protocol, Naming: &showNaming, ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", OriginalLanguage: ti.Original()}
 	if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 		t.Order = *ti.EpisodeOrder
 	}
@@ -211,7 +211,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 		if !music && copyWhy == "" {
-			facts := InspectFacts(plan[i].SourceFile)
+			facts := InspectFacts(plan[i].SourceFile, ti.Original())
 			inspected[plan[i].SourceFile] = facts
 			copyWhy = unreadOr(copyRefusal(ver, filepath.Base(plan[i].SourceFile), relName, "", facts), facts, plan[i].SourceFile)
 		}
@@ -570,6 +570,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				}
 			}
 		}
+		short, shortWhy := []int64(nil), ""
 		for i, r := range imp.Result {
 			if r.Outcome != "placed" {
 				continue
@@ -627,7 +628,10 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			if r.FellBack {
 				how += " (hardlink not possible)"
 			}
-			ge := mediafiles.ReachesGoodEnoughFor(mediafiles.JudgeName(name, f.MediaInfo), ti, pr.Body)
+			ge, holdsAudio := mediafiles.ImportedFile(mediafiles.JudgeName(name, f.MediaInfo), f.MediaInfo, ver, ti, pr.Body)
+			if why := lessThanAsked(lower[i], holdsAudio); why != "" {
+				short, shortWhy = append(short, step.TargetSlotIDs...), why
+			}
 			for _, sid := range step.TargetSlotIDs {
 				ss := slots[sid]
 				if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", id, ge, sid); err != nil {
@@ -646,12 +650,6 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 						return err
 					}
 				}
-			}
-		}
-		var short []int64
-		for i, r := range imp.Result {
-			if lower[i] > 0 && r.Outcome == "placed" {
-				short = append(short, plan[i].TargetSlotIDs...)
 			}
 		}
 		var downFor []int64
@@ -716,7 +714,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			}
 		}
 		if len(short) > 0 && d.ReleaseID != nil {
-			if err := notAgainForTx(tx, *d.ReleaseID, short); err != nil {
+			if err := notAgainForTx(tx, *d.ReleaseID, short, shortWhy); err != nil {
 				return err
 			}
 		}

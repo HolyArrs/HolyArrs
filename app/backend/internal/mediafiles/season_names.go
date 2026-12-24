@@ -42,9 +42,10 @@ var (
 	seasonMark = regexp.MustCompile(`^([\s._\-–]*)[Ss]\d{1,2}([Ee]\d)`)
 	// Episode numbers right after the name: "01", "01v2", "1-6", "01 ~ 06", "01   03".
 	// Three digits at most, so a year or a size ("1080p") is never one.
-	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?:e|ep)?\s*(\d{1,3})|\s+(\d{1,3}))?([vV][0-4])?(?:\b|$)`)
-	// A half number ("03.5") is a recap between two episodes, not the third.
-	halfNumber = regexp.MustCompile(`^\.\d(?:[^\dKk]|$)`)
+	afterNumbers = regexp.MustCompile(`^[\s._\-–~]*(?:(?i:e|ep|episodes?)[\s._]*)?(\d{1,3})(?:\s*(?:[-–~]|to)\s*(?i:e|ep)?\s*(\d{1,3})|\s+(\d{1,3})\b)?([vV][0-4])?(?:\b|$)`)
+	// A half number ("03.5", "03.5v2") is a recap between two episodes, not the
+	// third; "03.4K" and "03.7th.Heaven" are the third.
+	halfNumber = regexp.MustCompile(`^\.\d(?:[^\p{L}\d]|[vV]\d|$)`)
 )
 
 // namedSeason is a "<show name> <season name>" found in a Release name: where
@@ -94,7 +95,8 @@ func readNamedSeason(name string, h releasename.Hints, lib []TitleRef) (releasen
 // findNamedSeason looks for a show's name followed straight away by one of
 // its season names, at the start of the Release name (a group tag before it is
 // skipped). Other words between them, or a season name elsewhere in the name,
-// do not count. The longest season name wins.
+// do not count. The longest season name wins, then the first in the name; one
+// that two seasons share says neither.
 func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 	skip := 0
 	for {
@@ -116,7 +118,7 @@ func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 		}
 	}
 	var best namedSeason
-	bestWords := 0
+	bestWords, shared := 0, false
 	for i := range lib {
 		t := &lib[i]
 		if t.Kind != "show" {
@@ -125,13 +127,16 @@ func findNamedSeason(name string, lib []TitleRef) (namedSeason, bool) {
 		for n, sn := range t.SeasonNames {
 			for _, r := range runs[releasename.CleanName(sn)] {
 				k, m := r[0], r[1]
-				if m > bestWords && nameMatch(t, releasename.CleanName(name[skip:skip+spans[k][0]])) {
-					best, bestWords = namedSeason{skip + spans[k][0], skip + spans[k+m-1][1], t, n}, m
+				start := skip + spans[k][0]
+				if m < bestWords || m == bestWords && (best.title != t || start > best.start) || !nameMatch(t, releasename.CleanName(name[skip:start])) {
+					continue
 				}
+				shared = m == bestWords && start == best.start
+				best, bestWords = namedSeason{start, skip + spans[k+m-1][1], t, n}, m
 			}
 		}
 	}
-	return best, bestWords > 0
+	return best, bestWords > 0 && !shared
 }
 
 // seasonNameRewritten spells the season name as the season number, with the
@@ -143,7 +148,7 @@ func seasonNameRewritten(name string, ns namedSeason) string {
 		return fmt.Sprintf("%sS%02d%s", head, ns.season, rest[m[4]:])
 	}
 	// "3v3" is a match, not version 3 of episode 3.
-	if m := afterNumbers.FindStringSubmatch(rest); m != nil && (m[4] == "" || len(m[1]) > 1) {
+	if m := afterNumbers.FindStringSubmatch(rest); m != nil && (m[4] == "" || len(m[1]) > 1 || m[2] != "") {
 		from, _ := strconv.Atoi(m[1])
 		to := 0
 		for _, s := range m[2:4] {

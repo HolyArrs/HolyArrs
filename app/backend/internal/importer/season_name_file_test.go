@@ -89,11 +89,12 @@ func TestPlanEpisodesAliasKeepsOtherNumbers(t *testing.T) {
 }
 
 // seasonNamedRising gives the show of w's only season a name of its own.
-func seasonNamedRising(t *testing.T, w showWorld) {
+func seasonNamedRising(t *testing.T, w showWorld) { seasonNamed(t, w, 1, "Rising") }
+
+func seasonNamed(t *testing.T, w showWorld, n int, name string) {
 	t.Helper()
-	n := 1
 	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
-		_, err := database.Insert(tx, "parts", &mediafiles.Part{TitleID: 1, Kind: "season", Number: &n, Name: "Rising", SourceIDs: map[string]string{},
+		_, err := database.Insert(tx, "parts", &mediafiles.Part{TitleID: 1, Kind: "season", Number: &n, Name: name, SourceIDs: map[string]string{},
 			Pressings: []mediafiles.Pressing{}, SecondaryTypes: []string{}}, domain.System)
 		return err
 	}); err != nil {
@@ -192,5 +193,50 @@ func TestPlanEpisodesNumberingCountsPlacedEpisodes(t *testing.T) {
 	}
 	if s := PlanEpisodes([]Candidate{{Path: "/dl/x/[G] Some Show Rising - 14 [1080p].mkv", Size: 1}}, tgt)[0]; s.Method == "hardlink" {
 		t.Fatalf("placed on %v, which may be another episode", s.TargetSlotIDs)
+	}
+}
+
+// The file may leave out the season's name that its release gives: it is still
+// the episode the release was grabbed for.
+func TestPlanEpisodesFileWithoutTheSeasonName(t *testing.T) {
+	release := "[Knight-Subs] Bleach Thousand-Year Blood War - 42 (1080p)"
+	for _, file := range []string{"[Knight-Subs] Bleach - 42 (1080p)", "[Knight-Subs] Thousand-Year Blood War - 42 (1080p)"} {
+		s := PlanEpisodes([]Candidate{{Path: "/dl/x/" + file + ".mkv", Size: 1}}, bleach(release, 1742))[0]
+		if s.Method != "hardlink" || !slices.Equal(s.TargetSlotIDs, []int64{1742}) {
+			t.Errorf("%q: %s %v %v", file, s.Method, s.TargetSlotIDs, s.Why)
+		}
+	}
+}
+
+// In a folder named after the show, a number the named season does not have is still
+// suggested as the running number it is.
+func TestScanByHandRunningNumberInTheShowFolder(t *testing.T) {
+	w := showSetup(t, nil, "[Grp] Copper Valley Rising - 14 [1080p].mkv")
+	if err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec("UPDATE items SET numbers = json_set(numbers, '$.absolute', json_extract(numbers, '$.episode') + 10) WHERE kind = 'episode'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	seasonNamedRising(t, w)
+	sc, err := (&Importer{Store: w.s}).ScanByHand(context.Background(), filepath.Join(w.dl, packName))
+	if err != nil || len(sc.Files) != 1 || sc.Files[0].Guess.SlotID != w.slots[4] {
+		t.Fatalf("%+v %v", sc.Files, err)
+	}
+}
+
+// A file named after another season than its number says is left to the user.
+func TestScanByHandNameAndNumberDisagree(t *testing.T) {
+	w := showSetup(t, nil, "mixed/Copper Valley Rising S01E02 1080p WEB-GRP.mkv", "mixed/Copper Valley.The Final Season.01.1080p.WEB-GRP.mkv")
+	seasonNamed(t, w, 2, "Rising")
+	seasonNamed(t, w, 3, "The Final Season")
+	sc, err := (&Importer{Store: w.s}).ScanByHand(context.Background(), filepath.Join(w.dl, packName))
+	if err != nil || len(sc.Files) != 2 {
+		t.Fatalf("%+v %v", sc, err)
+	}
+	for _, f := range sc.Files {
+		if f.Guess.SlotID != 0 {
+			t.Errorf("%s: guessed %+v", f.Name, f.Guess)
+		}
 	}
 }

@@ -191,7 +191,7 @@ func (m *Manager) buildPack(ctx context.Context, d domain.Download, files []Torr
 		if !importer.IsVideo(path.Ext(f.Name)) {
 			continue
 		}
-		p := mediafiles.ParseForShow(path.Base(f.Name), releasename.Hints{}, show, nil, order, refs, by)
+		p := mediafiles.ParseForShow(path.Base(f.Name), releasename.Hints{}, show, nil, order, whole, by)
 		if mediafiles.IsPack(p) {
 			continue
 		}

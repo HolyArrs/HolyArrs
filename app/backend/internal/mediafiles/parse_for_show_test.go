@@ -64,6 +64,13 @@ func TestParseForShow(t *testing.T) {
 		{"Some Show Rising S01E14 1080p", nil, nil, "S2 [14] v1", ""},
 		{"Some Show Rising - S00E01 1080p", nil, nil, "S0 [1] v1", ""},
 		{"Some.Show.2024.01.05.1080p.WEB-GRP", nil, nil, "2024-01-05", ""},
+		// No season in the name: it is not the first one's.
+		{"Some.Show.Rising.E03.1080p.WEB-GRP", nil, nil, "S2 [3] v1", ""},
+		{"Some.Show.Rising.E03.1080p.WEB-GRP", alias, nil, "S2 [3] v1", ""},
+		{"Some.Show.E03.1080p.WEB-GRP", nil, nil, "S1 [3] v1", ""},
+		// A season the show does not have yet is not the one named.
+		{"Some.Show.2024.S05E05.1080p.WEB-GRP", nil, nil, "S5 [5] v1", ""},
+		{"Some Show Rising 2 (2021) 1080p", nil, nil, "none", ""},
 	} {
 		show, eps := risingShow()
 		show.Aliases = tc.aliases
@@ -100,6 +107,24 @@ func TestParseForShowOtherNumbering(t *testing.T) {
 	}
 	if got := label(ParseForShow("Some Show Rising - 03 1080p", releasename.Hints{}, show, nil, OrderAired, eps, NumberingBySeason)); got != "run [3]" {
 		t.Fatal(got)
+	}
+	// Only the season has another number there, and the episode is the same.
+	if got := label(ParseForShow("Some Show Rising - 08 1080p", releasename.Hints{}, show, nil, OrderAired, eps, NumberingBySeason)); got != "S2 [8] v1" {
+		t.Fatal(got)
+	}
+}
+
+// A name two seasons share says neither; of two names in a row the first counts.
+func TestFindNamedSeasonIsTheSameEachTime(t *testing.T) {
+	for range 50 {
+		show := TitleRef{ID: 1, Name: "Some Show", Aliases: []string{"Some Show Rising"}, Kind: "show", SeasonNames: map[int]string{1: "Rising", 2: "Rising", 3: "Fallen"}}
+		if ns, ok := findNamedSeason("Some Show Rising - 05", []TitleRef{show}); ok {
+			t.Fatalf("season %d", ns.season)
+		}
+		delete(show.SeasonNames, 1)
+		if ns, ok := findNamedSeason("Some Show Rising Fallen - 05", []TitleRef{show}); !ok || ns.season != 2 {
+			t.Fatalf("season %d %v", ns.season, ok)
+		}
 	}
 }
 
@@ -157,6 +182,22 @@ func TestNumberingOf(t *testing.T) {
 	}
 }
 
+// An episode found by the title in the name does not say the number is the
+// season's: files 13 to 36 are running numbers.
+func TestNumberingOfTitlesInTheNames(t *testing.T) {
+	show, eps := risingShow()
+	var files []string
+	for i := range eps {
+		eps[i].Name = fmt.Sprintf("Tale %d", eps[i].ItemID)
+		if eps[i].Season == 2 {
+			files = append(files, fmt.Sprintf("Some Show Rising %03d Tale %d.mkv", eps[i].Episode+12, eps[i].ItemID))
+		}
+	}
+	if got := NumberingOf(files, show, nil, OrderAired, eps, func(id int64) bool { return id > 200 }); got != NumberingByRunning {
+		t.Fatal(got)
+	}
+}
+
 // The show's own name is never taken for "<other name> <season name>".
 func TestParseForShowOwnName(t *testing.T) {
 	show, eps := risingShow()
@@ -171,6 +212,9 @@ func TestParseForLibraryNumberForms(t *testing.T) {
 		"Some.Show.Rising.03.4K.WEB-G":      "S2 [3] v1",
 		"Some.Show.Rising.42V2.1080p.WEB-G": "S2 [42] v2",
 		"Some Show Rising 3v3 Match 1080p":  "S2 [] v1",
+		"Some Show Rising - 01 3v3 1080p":   "S2 [1] v1",
+		"Some Show Rising 1-3v2 1080p":      "S2 [1 2 3] v1",
+		"Some.Show.Rising.03.7th.Heaven":    "S2 [3] v1",
 		"Some Show Résumé - 03 1080p":       "S5 [3] v1",
 	} {
 		show, _ := risingShow()
@@ -178,6 +222,24 @@ func TestParseForLibraryNumberForms(t *testing.T) {
 		show.Kind = "show"
 		if got := label(ParseForLibrary(file, releasename.Hints{Show: true}, []TitleRef{show})); got != want {
 			t.Errorf("%q: read %s, want %s", file, got, want)
+		}
+	}
+}
+
+// "Ep 05" and "Episode 42v2" after a season's name are an episode of it, however they are written; "Ep 05" is not the whole season.
+func TestParseForLibraryEpisodeWordAfterTheSeasonName(t *testing.T) {
+	lib := []TitleRef{{ID: 1, Name: "Bleach", Kind: "show", SeasonNames: map[int]string{17: "Thousand-Year Blood War"}}}
+	for _, tc := range []struct {
+		after string
+		eps   []int
+		fix   int
+	}{
+		{"Episode 42", []int{42}, 0}, {"Episode 42v2", []int{42}, 1}, {"episode 42v2", []int{42}, 1}, {"Ep 05", []int{5}, 0},
+		{"EP05v2", []int{5}, 1}, {"Episodes 1-3", []int{1, 2, 3}, 0}, {"Extras", nil, 0},
+	} {
+		p := ParseForLibrary("Bleach Thousand-Year Blood War "+tc.after+" 1080p WEB", releasename.Hints{Show: true}, lib)
+		if p.Show == nil || !slices.Equal(p.Show.Seasons, []int{17}) || !slices.Equal(p.Show.Episodes, tc.eps) || p.Fix != tc.fix {
+			t.Errorf("%q: %+v, fix %d; want season 17, episodes %v, fix %d", tc.after, p.Show, p.Fix, tc.eps, tc.fix)
 		}
 	}
 }
