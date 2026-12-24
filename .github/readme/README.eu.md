@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: liburutegi handi azkarragoak, ondo dabiltzan aplikazio barruko eguneraketak.** Hasiera eta Liburutegiaren estatistikak orriek, eta eguneraketek, askoz denbora gutxiago behar dute liburutegi handi batean, aplikaziotik instalatutako eguneraketa instalatuta geratzen da, eta bilaketek argitalpen hobeak aukeratzen dituzte. [Berritasunak](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: azkarragoa liburutegi handiekin, aplikazioaren zati gehiago zure hizkuntzan.** Berreskaneatzeek, inportazioek eta Ezarpenak orriak askoz denbora gutxiago behar dute, denboraldia bere izenez aipatzen duten fitxategiak atal zuzenean kokatzen dira, eta alda dezakezu izenburu bat zein film, telesail edo artistarekin lotzen den. [Berritasunak](https://holyarrs.com/whats-new/)
 
 > Zure HolyArrs-eko poster, trailer eta puntuazio guztiak nik neuk mantentzen eta ordaintzen dudan zerbitzari batetik datoz, denontzat doakoa izaten jarrai dezan. HolyArrs-ek zure film-gaua pixka bat hobetu badu, babesle izateak argiak piztuta mantentzen ditu denontzat 💛
 >

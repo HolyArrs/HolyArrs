@@ -15,14 +15,27 @@ type homeRevision struct {
 }
 
 // HomeTag preserves the revision for observed queue, sign-in or provider cache
-// writes that changed only jobs, schedules, sessions or lookup_cache. All other
-// commits invalidate it.
+// writes that changed only jobs, schedules, sessions, known_places or
+// lookup_cache. All other commits invalidate it.
 // An empty tag means a relevant commit is in progress.
 func (s *Store) HomeTag() string {
 	if s == nil || s.main == nil {
 		return ""
 	}
-	rev := &s.main.home
+	return s.tag(&s.main.home)
+}
+
+// LibraryTag is a revision that moves only on commits that change files,
+// versions, slots, titles, items or parts (or that run before anyone asked for
+// it, or that rebuild a table). An empty tag means such a commit may be in progress.
+func (s *Store) LibraryTag() string {
+	if s == nil || s.main == nil {
+		return ""
+	}
+	return s.tag(&s.main.library)
+}
+
+func (s *Store) tag(rev *homeRevision) string {
 	rev.observing.Store(true)
 	n := rev.version.Load()
 	if n%2 != 0 {
@@ -37,18 +50,23 @@ func (s *Store) WriteBookkeeping(ctx context.Context, fn func(*sql.Tx) error) er
 	return s.main.queueWrite(ctx, fn, writeBookkeeping)
 }
 
+// homeWrite is what one transaction changed, as HomeTag and LibraryTag see it.
 type homeWrite struct {
 	ignored bool
 	other   bool
+	library bool
 }
 
 func (w *homeWrite) record(change sqlite.SQLitePreUpdateData) {
-	if w.other {
+	if w.library {
 		return
 	}
 	if change.DatabaseName == "main" {
 		switch change.TableName {
-		case "jobs", "schedules", "sessions", "lookup_cache":
+		case "files", "versions", "slots", "titles", "items", "parts":
+			w.library, w.other = true, true
+			return
+		case "jobs", "schedules", "sessions", "known_places", "lookup_cache":
 			w.ignored = true
 			return
 		}
@@ -65,9 +83,13 @@ func (w *homeWrite) begin(ctx context.Context, db *sql.DB) (*sql.Tx, func(), err
 	}
 	hook := func(callback sqlite.PreUpdateHookFn) error {
 		return conn.Raw(func(raw any) error {
-			if h, ok := raw.(sqlite.HookRegisterer); ok {
-				h.RegisterPreUpdateHook(callback)
+			h, ok := raw.(sqlite.HookRegisterer)
+			if !ok {
+				// Rows it cannot watch count as changed, so both tags move.
+				w.other, w.library = true, true
+				return nil
 			}
+			h.RegisterPreUpdateHook(callback)
 			return nil
 		})
 	}
