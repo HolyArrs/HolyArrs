@@ -1,6 +1,7 @@
 import { panelView, pathBits, shortPath, whenText, type PanelContext } from './history-panel.ts';
 import { groupDownloads, type HistoryRow } from './history.ts';
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it } from 'vitest';
+import { lang } from '#lib/core/i18n/i18n.svelte.ts';
 import type { EventRecord } from '../core/types.ts';
 
 let id = 0;
@@ -313,5 +314,22 @@ describe('media server failures', () => {
 	it('never repeats arbitrary response text, codes or URLs in the details', () => {
 		const v = view({ media_server_kind: 'silo', error: '<html>secret</html>', folder: 'https://secret@host/tv', error_code: 'sa_secret' });
 		expect(JSON.stringify(v)).not.toContain('secret');
+	});
+});
+
+describe('another language (#2637)', () => {
+	const start = { value: lang.value, words: lang.words };
+	afterEach(() => {
+		lang.value = start.value;
+		lang.words = start.words;
+	});
+
+	it('names what a health row is about in the picked language, and leaves English and other names alone', () => {
+		const title = (subject: string, message: string) => panelView(one(ev('health_broken', { Summary: message, Actor: { kind: 'system' }, Data: { state: 'warning', subject, message } })), ctx).title;
+		const all = () => [title('Nyaa', 'Source Nyaa: HolyArrs could not reach it.'), title('NZBGet', 'Downloader NZBGet does not answer'), title('Trailer reader', 'YouTube asks to confirm')];
+		expect(all()).toEqual(['Source Nyaa', 'Downloader NZBGet', 'Trailer reader']);
+		lang.value = 'es';
+		lang.words = { 'health.link.source': 'Indexador', 'health.link.downloader': 'Gestor de descargas' };
+		expect(all()).toEqual(['Indexador Nyaa', 'Gestor de descargas NZBGet', 'Trailer reader']);
 	});
 });
