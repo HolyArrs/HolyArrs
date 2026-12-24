@@ -15,6 +15,8 @@ When HolyArrs chooses a release, it sends it to a **Downloader** (qBittorrent or
 
 You should see each movie with its release, progress, speed, time left and Downloader. Rows update by themselves.
 
+Under **Filters > Source**, pick a network or tracker. This browser tab remembers your choices when you reload or return to **Downloads**. Pick **Any network** and **All trackers** to see every source again.
+
 | Tab | Means |
 | --- | --- |
 | Waiting > Queued | Starts when the Downloader has room. |

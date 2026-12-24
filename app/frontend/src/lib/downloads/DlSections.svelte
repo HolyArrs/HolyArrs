@@ -114,9 +114,22 @@
 	// The Downloads search narrows every tab, so the tab counts follow it.
 	const q = $derived(dlScope.term);
 	const searched = $derived(q.trim() ? typed.filter((r) => matches(r, q)) : typed);
+	// Keep Source across visits in this tab without sharing it with another account.
+	const sourceKey = `holyarrs.downloads.source.${session.s.id}`;
 	let srcOn = $state<'' | 'usenet' | 'torrent'>('');
-	const bySource = $derived(srcOn ? searched.filter((r) => protocolOf(r) === srcOn) : searched);
 	let trackOn = $state('');
+	try {
+		const kept = sessionStorage.getItem(sourceKey);
+		if (kept === 'usenet' || kept === 'torrent') srcOn = kept;
+		trackOn = sessionStorage.getItem(`${sourceKey}.tracker`) ?? '';
+	} catch { /* Storage may be unavailable. */ }
+	$effect(() => {
+		try {
+			sessionStorage.setItem(sourceKey, srcOn);
+			sessionStorage.setItem(`${sourceKey}.tracker`, trackOn);
+		} catch { /* The picks still work on this page. */ }
+	});
+	const bySource = $derived(srcOn ? searched.filter((r) => protocolOf(r) === srcOn) : searched);
 	const trackOpts = $derived(trackerOptions(bySource));
 	const trackHosts = $derived(trackOpts.filter((o) => o.key.startsWith('host:')));
 	const trackProblems = $derived(bySource.filter((r) => r.tracker_problem).length);
