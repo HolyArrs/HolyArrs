@@ -165,13 +165,12 @@ func (d *dirIndex) entry(name string) (exact os.DirEntry, anyCase bool, ok bool)
 
 // checkRenamePaths checks that fromRel exists inside root and toRel does not
 // name a different file, reusing cached folder listings when safe and falling
-// back to os.OpenRoot for unreadable folders, non-ASCII names, symlinks, or
-// matching target names.
+// back to os.Stat for unreadable folders, non-ASCII names, symlinks, or
+// matching target names. os.Stat follows links on purpose: a Library file may
+// be a link into a streaming mount, which os.Root refuses.
 func (r *planRows) checkRenamePaths(root, fromRel, toRel string) string {
-	fromPath := filepath.FromSlash(fromRel)
-	toPath := filepath.FromSlash(toRel)
-	fromAbs := filepath.Join(root, fromPath)
-	toAbs := filepath.Join(root, toPath)
+	fromAbs := filepath.Join(root, filepath.FromSlash(fromRel))
+	toAbs := filepath.Join(root, filepath.FromSlash(toRel))
 	fromExists := false
 	if d := r.index(filepath.Dir(fromAbs)); d != nil {
 		if e, anyCase, ok := d.entry(filepath.Base(fromAbs)); ok {
@@ -192,19 +191,14 @@ func (r *planRows) checkRenamePaths(root, fromRel, toRel string) string {
 	if fromExists && targetKnownAbsent {
 		return ""
 	}
-	dir, err := os.OpenRoot(root)
-	if err != nil {
-		return "the Library folder cannot be reached"
-	}
-	defer dir.Close()
-	self, err := dir.Stat(fromPath)
+	self, err := os.Stat(fromAbs)
 	if err != nil {
 		return "the file is not on disk"
 	}
 	if targetKnownAbsent {
 		return ""
 	}
-	if other, err := dir.Stat(toPath); err == nil && !os.SameFile(self, other) {
+	if other, err := os.Stat(toAbs); err == nil && !os.SameFile(self, other) {
 		return "a file named " + path.Base(toRel) + " is already there"
 	}
 	return ""

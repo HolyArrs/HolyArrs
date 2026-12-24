@@ -58,7 +58,7 @@ func TestCheckRenamePathsUsesCachedListings(t *testing.T) {
 		}
 	}
 	if err := os.Symlink(filepath.Join(root, "nowhere.mkv"), broken); err != nil {
-		t.Fatal(err)
+		t.Skip(err)
 	}
 
 	var rows planRows
