@@ -2,9 +2,14 @@ package mediaservers
 
 import (
 	"context"
+	"fmt"
+	"net/http"
+	"strconv"
+	"strings"
 	"testing"
 	"time"
 
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 )
 
@@ -115,5 +120,39 @@ func TestCleanupEpisodeWaitChanged(t *testing.T) {
 				t.Fatalf("mark %+v", m)
 			}
 		})
+	}
+}
+
+// Saving a rule that has been on for weeks: it needs no new preview while it
+// picks the same titles, and a wait that is not sent stays as it was.
+func TestCleanupRuleSavedWhileOn(t *testing.T) {
+	w, _, c, _ := cleanupWorld(t, 4)
+	do := cleanupMux(w, c)
+	rule := saveRule(t, w, CleanupRule{Name: "Old", GraceDays: 7, Conditions: CleanupConditions{LastWatchedDays: intp(0)}})
+	execSQL(t, w, "UPDATE cleanup_rules SET previewed_at = ?", database.FormatTime(time.Now().AddDate(0, 0, -10)))
+	for _, s := range []struct {
+		name, state, wait string
+		watched           int
+		code, days        int // the answer, and the wait saved after it
+	}{
+		{"longer", "on", `"grace_days":30,`, 0, http.StatusOK, 30},
+		{"shorter", "on", `"grace_days":3,`, 0, http.StatusOK, 3},
+		{"no wait sent", "on", ``, 0, http.StatusOK, 3},
+		{"empty wait", "on", `"grace_days":null,`, 0, http.StatusOK, 3},
+		{"0 typed on purpose", "on", `"grace_days":0,`, 0, http.StatusOK, 0},
+		{"picks something else", "on", `"grace_days":30,`, 5, http.StatusConflict, 0},
+		{"off", "off", `"grace_days":30,`, 0, http.StatusOK, 30},
+		{"on again", "on", `"grace_days":30,`, 0, http.StatusConflict, 30},
+	} {
+		rec := do(nil, "PUT", "/api/v1/library/cleanup-rules/"+strconv.FormatInt(rule.ID, 10),
+			fmt.Sprintf(`{"name":"Old","kind":"movie","state":%q,%s"conditions":{"last_watched_days":%d}}`, s.state, s.wait, s.watched))
+		got, err := getCleanupRule(context.Background(), w.s.Read(), rule.ID)
+		if rec.Code != s.code || err != nil || got.GraceDays != s.days {
+			t.Fatalf("%s: %d %s, saved wait %d, %v", s.name, rec.Code, rec.Body, got.GraceDays, err)
+		}
+	}
+	rec := do(nil, "POST", "/api/v1/library/cleanup-rules", `{"name":"New","kind":"movie","conditions":{"last_watched_days":0}}`)
+	if rec.Code != http.StatusCreated || !strings.Contains(rec.Body.String(), `"grace_days":14`) {
+		t.Fatalf("new rule without a wait: %d %s", rec.Code, rec.Body)
 	}
 }

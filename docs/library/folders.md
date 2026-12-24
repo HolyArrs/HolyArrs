@@ -26,7 +26,7 @@ To manage which titles appear on **Leaving soon**, search Settings for **Leaving
 
 A rule with **Show them as Leaving soon in Plex, Jellyfin and Emby** turned on puts a `Leaving soon` label on its titles in Plex and adds them to a `Leaving soon` collection in Jellyfin and Emby. HolyArrs takes off only what it put on. Both happen on the daily clean-up run, so a title you keep, or a rule you turn off, clears on the next run.
 
-When you raise **Days on Leaving soon before it is deleted**, titles already on **Leaving soon** get the longer wait too, counted from the day they were picked; their dates change on the next run. A shorter wait is only for titles picked after the change: the ones already listed keep the date they show.
+When you raise a rule's **Days on Leaving soon before it is deleted**, the titles it already put on **Leaving soon** get the longer wait too, counted from the day they were picked; their dates change on the next run. A shorter wait is only for titles picked after the change: the ones already listed keep the date they show.
 
 A rule can also pick titles that are **In a media server collection named** what you type, such as `Ask for deletion`. Make that collection in Plex, Jellyfin, Emby or Silo and add movies or shows to it; anyone your server lets add to it can put a title up for deletion. The titles still wait on Leaving soon, go to Recently deleted, and follow every other limit. Taking a title out of the collection takes it off Leaving soon on the next run. While a media server cannot be read, its titles are held and nothing is deleted for them.
 
