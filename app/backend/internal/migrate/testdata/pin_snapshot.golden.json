@@ -321,6 +321,9 @@
       ]
     }
   ],
+  "collections": [
+    "s"
+  ],
   "notifications": [
     {
       "id": 7,

@@ -41,6 +41,7 @@ func fullSnapshots() []Input {
 		RemotePathMappings: []RemotePathMapping{{Host: "qbit", RemotePath: "/downloads/", LocalPath: "/data/downloads/"},
 			{Host: "elsewhere", RemotePath: "/dl", LocalPath: "/data/dl"}, {Host: "qbit", RemotePath: "relative", LocalPath: "/data/x"}},
 		ImportLists:   []Provider{prov("Trakt", "TraktListImport", nil, "accessToken")},
+		Collections:   []string{"Lab Collection"},
 		Notifications: []Provider{prov("Discord", "Discord", nil, "webHookUrl"), prov("Mail", "Email", map[string]any{"server": "smtp.example", "port": int64(465), "useEncryption": "1", "from": "a@example.org", "to": []any{"b@example.org"}}, "password"), prov("Chat", "Slack", nil, "webHookUrl")},
 		Metadata:      []Provider{prov("Kodi", "XbmcMetadata", nil)},
 		Settings:      map[string]any{"availability_delay": int64(7), "unkeep_deleted": true},

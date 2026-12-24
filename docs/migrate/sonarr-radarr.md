@@ -81,7 +81,7 @@ The old default wait rule comes over only when it differs from that app's own de
 
 ## What stays behind
 
-Tag-scoped wait rules (listed with their waits, so you can set them under Quality Rules), release word rules, language profiles, tags, list kinds HolyArrs does not read (IMDb, Plex, another Radarr or Sonarr, Trakt popular, watched or collection lists), MDBList lists (add them again under **Settings > Lists & Tracking**), metadata writers, download categories and notification kinds other than Discord, webhook and email. Each is on the **Not imported** list with its reason. Auto-tag rules are not read.
+Tag-scoped wait rules (listed with their waits, so you can set them under Quality Rules), release word rules, language profiles, tags, list kinds HolyArrs does not read (IMDb, Plex, another Radarr or Sonarr, Trakt popular, watched or collection lists), MDBList lists (add them again under **Settings > Lists & Tracking**), the monitoring of Radarr collections (turn on **Keep complete** for [the collection](../movies/editions-collections.md#see-a-collection)), metadata writers, download categories and notification kinds other than Discord, webhook and email. Each is on the **Not imported** list with its reason. Auto-tag rules are not read.
 
 ## If it does not work
 

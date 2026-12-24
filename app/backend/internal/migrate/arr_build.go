@@ -137,6 +137,11 @@ func (r arrReader) build(in *arrRows) *Snapshot {
 		s.RemotePathMappings = append(s.RemotePathMappings, RemotePathMapping{Host: clip(str(m["host"]), 200),
 			RemotePath: clip(str(m["remotepath"]), 1000), LocalPath: clip(str(m["localpath"]), 1000)})
 	}
+	for _, m := range in.sets["collections"] {
+		if boolean(m["monitored"]) {
+			s.Collections = append(s.Collections, clip(str(m["title"]), 200))
+		}
+	}
 	s.Notifications = linkSafe(prov(in.sets["notifications"]), true)
 	s.Metadata = prov(in.sets["metadata"])
 	s.AppLinks = prov(in.sets["applinks"])
