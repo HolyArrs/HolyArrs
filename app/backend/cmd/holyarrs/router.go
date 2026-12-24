@@ -78,7 +78,7 @@ func (a *handlers) Routes(rt *webserver.Router) {
 	(&requests.TitleDefaultsHandlers{Store: a.s.Store, Actor: actor}).Routes(m)
 	a.dlh.Routes(m)
 	(&library.FolderHandlers{Store: a.s.Store, DownloadPaths: a.downloadPaths, Actor: actor, Fail: library.WriteError}).Routes(m)
-	lists := &requests.OutsideListHandlers{Store: a.s.Store, Queue: a.s.Queue, Secrets: a.s.Secrets, TraktAuth: a.s.Lists.TraktAuth, SimklAuth: a.s.Lists.SimklAuth, Actor: actor, LibraryError: library.WriteError, Plugins: a.s.Lists.Plugins}
+	lists := &requests.OutsideListHandlers{Store: a.s.Store, Queue: a.s.Queue, Secrets: a.s.Secrets, TraktAuth: a.s.Lists.TraktAuth, SimklAuth: a.s.Lists.SimklAuth, Actor: actor, LibraryError: library.WriteError, Plugins: a.s.Lists.Plugins, Lists: a.s.Lists}
 	if a.s.Media != nil {
 		lists.TraktChanged = a.s.Media.ReadWatchHistorySoon
 	}

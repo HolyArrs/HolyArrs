@@ -13,7 +13,7 @@ describe('outside lists', () => {
 		expect(listLink('mdblist_list', 'bad')).toBe('');
 	});
 	it('offers MDBList and Simkl lists beside TMDB and Trakt', () => {
-		expect(listKinds.map(([k]) => k)).toEqual(['tmdb_list', 'trakt_list', 'mdblist_list', 'simkl_list']);
+		expect(listKinds.map(([k]) => k)).toEqual(['tmdb_list', 'tmdb_discover', 'trakt_list', 'mdblist_list', 'simkl_list']);
 	});
 	it('offers plugin lists only while turned on, or for a list that already is one', () => {
 		expect(listKindsWith(false).map(([k]) => k)).not.toContain('plugin_list');

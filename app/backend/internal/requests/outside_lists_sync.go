@@ -140,6 +140,8 @@ func (s *OutsideLists) Sync(ctx context.Context, id int64, by domain.Actor) (Out
 	switch l.Kind {
 	case ListTMDB:
 		es, err = s.fetchTMDB(ctx, l.Ref, l.TitleKind)
+	case ListTMDBDiscover:
+		es, err = s.fetchTMDBDiscover(ctx, l.Ref, l.TitleKind)
 	case ListTrakt:
 		es, err = s.fetchTrakt(ctx, l)
 	case ListMDBList:

@@ -34,7 +34,7 @@ const SeasonsFirst = "first"
 var (
 	ErrName        = errors.New("a list needs a name of at most 80 characters")
 	ErrNameTaken   = errors.New("another Outside list has that name")
-	ErrKind        = errors.New("kind must be tmdb_list, trakt_list, mdblist_list, simkl_list or plugin_list")
+	ErrKind        = errors.New("kind must be tmdb_list, trakt_list, mdblist_list, simkl_list, plugin_list or tmdb_discover")
 	ErrRef         = errors.New("for TMDB give the list number or its link; for Trakt give user/list, user/watchlist, a chart (trending, popular, anticipated, boxoffice, watched-weekly) or the link; for MDBList give user/list or the link")
 	ErrPluginRef   = errors.New("pick one of the lists a plugin offers")
 	ErrEvery       = errors.New("sync_every_hours must be between 6 and 168")
@@ -116,6 +116,9 @@ func NormalListRef(kind, ref string) (string, error) {
 		if traktPair.MatchString(ref) {
 			return ref, nil
 		}
+	case ListTMDBDiscover:
+		_, norm, err := ParseDiscoverRule(ref)
+		return norm, err
 	default:
 		return "", ErrKind
 	}
@@ -300,6 +303,8 @@ func fill(ctx context.Context, tx *sql.Tx, in OutsideListInput, l *domain.Outsid
 	l.Seasons, l.NewSeasons = seasons, newSeasons
 	if in.MakeRequests != nil {
 		l.MakeRequests = *in.MakeRequests
+	} else if l.ID == 0 && in.Kind == ListTMDBDiscover {
+		l.MakeRequests = true
 	}
 	return nil
 }
