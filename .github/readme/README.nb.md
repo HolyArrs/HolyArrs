@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: ryddigere telefonsider, tryggere utpakking.** Plugin-knapper, sorteringsknapper, musikklisten og Utforsk-traileren passer bedre på telefoner, og nedlastinger venter på ledig plass før de pakkes ut. [Se hva som er nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.13: raskere store biblioteker, oppdateringer i appen som virker.** Hjem, Bibliotekstatistikk og oppdateringer tar langt mindre tid med et stort bibliotek, en oppdatering installert inne i appen forblir installert, og søk velger bedre utgivelser. [Se hva som er nytt](https://holyarrs.com/whats-new/)
 
 > Hver eneste plakat, trailer og vurdering i HolyArrs kommer fra en server jeg drifter og betaler for selv, slik at det forblir gratis for alle. Hvis HolyArrs har gjort filmkvelden din litt bedre, holder en sponsor lyset på for oss alle 💛
 >

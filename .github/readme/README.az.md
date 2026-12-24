@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorlar"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: səliqəli telefon səhifələri, daha təhlükəsiz açma.** Plagin düymələri, çeşidləmə düymələri, musiqi siyahısı və Kəşf treyleri telefonlara daha yaxşı sığır, endirmələr isə açmadan əvvəl boş yer gözləyir. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.13: böyük kitabxanalar daha sürətli, tətbiqdə yeniləmələr işləyir.** Ana səhifə, Kitabxana statistikası və yeniləmələr böyük kitabxanada xeyli az vaxt aparır, tətbiqin içindən quraşdırılan yeniləmə quraşdırılmış qalır, axtarışlar isə daha yaxşı buraxılışlar seçir. [Yeniliklərə baxın](https://holyarrs.com/whats-new/)
 
 > HolyArrs-dakı hər poster, treyler və reytinq mənim özüm işlətdiyim və pulunu özüm ödədiyim serverdən gəlir, ona görə də hamı üçün pulsuz qalır. HolyArrs kino gecənizi bir az daha yaxşı etdisə, bir sponsor hamımız üçün işıqları yanılı saxlayır 💛
 >

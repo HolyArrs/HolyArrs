@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsorët"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: faqe telefoni më të rregullta, shpaketim më i sigurt.** Butonat e shtesave, butonat e renditjes, lista e muzikës dhe trailer-i te Eksploro përshtaten më mirë në telefon, dhe shkarkimet presin për hapësirë të lirë para shpaketimit. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.13: biblioteka të mëdha më të shpejta, përditësime në aplikacion që funksionojnë.** Kreu, Statistikat e Bibliotekës dhe përditësimet marrin shumë më pak kohë në një bibliotekë të madhe, një përditësim i instaluar nga aplikacioni mbetet i instaluar, dhe kërkimet zgjedhin publikime më të mira. [Shih çfarë ka të re](https://holyarrs.com/whats-new/)
 
 > Çdo poster, trailer dhe vlerësim në HolyArrs-in tënd vjen nga një server që e mbaj dhe e paguaj vetë, ndaj mbetet falas për të gjithë. Nëse HolyArrs ta bëri pak më të mirë mbrëmjen e filmit, një sponsor i mban dritat ndezur për të gjithë ne 💛
 >
