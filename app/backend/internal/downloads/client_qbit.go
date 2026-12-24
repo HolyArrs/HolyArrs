@@ -475,13 +475,14 @@ func (q *Qbittorrent) Remove(ctx context.Context, id string, deleteFiles bool) e
 	return err
 }
 
-// signIn logs in with the user and password. A refused sign-in is remembered for a while and returned at once, to protect the address from a ban.
-// A 403 means banned; a 200 with the word Fails. or a 401 means wrong credentials.
 type qbitSignIn struct {
-	done chan struct{}
-	err  error
+	done   chan struct{}
+	err    error
+	gaveUp bool // the caller that sent it left or ran out of time
 }
 
+// signIn logs in with the user and password. A refused sign-in is remembered for a while and returned at once, to protect the address from a ban.
+// A 403 means banned; a 200 with the word Fails. or a 401 means wrong credentials.
 func (q *Qbittorrent) signIn(ctx context.Context) error {
 	q.signInMu.Lock()
 	if !q.refusedAt.IsZero() && time.Since(q.refusedAt) < qbitSignInPause {
@@ -493,6 +494,9 @@ func (q *Qbittorrent) signIn(ctx context.Context) error {
 		q.signInMu.Unlock()
 		select {
 		case <-call.done:
+			if call.gaveUp {
+				return q.signIn(ctx) // that says nothing about qBittorrent
+			}
 			return call.err
 		case <-ctx.Done():
 			return ctx.Err()
@@ -511,7 +515,7 @@ func (q *Qbittorrent) signIn(ctx context.Context) error {
 	case 2:
 		q.refusedAt, q.refusedErr = time.Now(), err
 	}
-	call.err = err
+	call.err, call.gaveUp = err, err != nil && ctx.Err() != nil
 	q.signInCall = nil
 	close(call.done)
 	q.signInMu.Unlock()

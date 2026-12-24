@@ -50,7 +50,7 @@ type TrailerSaver interface {
 	Save(ctx context.Context, kind, id, lang string, maxHeight int, dest string) (metadata.SavedTrailer, error)
 }
 
-// SavedTrailers saves trailers beside titles; one is written at a time.
+// SavedTrailers saves trailers beside titles; one at a time per title.
 type SavedTrailers struct {
 	Store  *database.Store
 	Source TrailerSaver
