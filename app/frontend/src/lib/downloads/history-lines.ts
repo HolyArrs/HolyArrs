@@ -272,6 +272,7 @@ export function eventText(e: EventRecord, ctx: LineContext = {}): RowText {
 			return t(TAG.changed, join(say('downloads.hl.settingsChangedCap'), keepLine(c)));
 		}
 		case 'details_source_changed': return t(TAG.changed, say('downloads.hl.detailsSource'));
+		case 'match_changed': return t(TAG.changed, say('downloads.hl.matchChanged', { to: str(d.to), from: str(d.from) }));
 		case 'version_changed': return t(TAG.changed, say('downloads.hl.versionsChanged'));
 		case 'renamed': return t(TAG.changed, say('downloads.hl.renamed'));
 		case 'rename_planned': return t(TAG.changed, say('downloads.hl.renameReady'));

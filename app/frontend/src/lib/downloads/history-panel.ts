@@ -295,7 +295,7 @@ function factSet(row: HistoryRow, failedAt: StepKey | ''): Label[] {
 	if (row.steps.length || /^(release_chosen|release_chosen_by_hand|download_(sent|queued|downloading|finished|seeding|stalled|paused|failed|vanished))$/.test(k)) return DOWNLOAD;
 	if (k === 'needs_decision' || k === 'stopped_looking') return ['Release'];
 	if (/^(renamed|rename_planned)$/.test(k)) return ['File', 'From'];
-	if (/^(title_removed|episodes_removed|movie_file_removed|file_held|holding_cleaned)$/.test(k)) return ['By'];
+	if (/^(match_changed|title_removed|episodes_removed|movie_file_removed|file_held|holding_cleaned)$/.test(k)) return ['By'];
 	if (/^download_(removed|not_removed)$/.test(k)) return ['By', 'Downloader'];
 	if (/^(ai_)?(ask|report)_/.test(k)) return ['By'];
 	if (k.startsWith('subtitle_')) return ['Source', 'File'];
@@ -382,6 +382,8 @@ function lineOf(row: HistoryRow, ctx: PanelContext, failedAt: StepKey | '', fall
 		case 'search_failed': return { line: say('downloads.hl.searchFailed'), long: false };
 		case 'file_missing': return { line: missingLine(e), long: false };
 		case 'file_back': return { line: say('downloads.hk.fileBack'), long: false };
+		// Both names are often the same, so they are never shortened to "it".
+		case 'match_changed': return { line: say('downloads.hl.matchChanged', { to: str(d.to), from: str(d.from) }), long: true };
 		case 'renamed':
 		case 'release_chosen':
 		case 'release_chosen_by_hand':

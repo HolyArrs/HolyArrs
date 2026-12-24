@@ -417,6 +417,7 @@
 
 {#snippet typeSeg(primary: boolean)}
 	<SegmentedControl
+		fit
 		label={t('discover.calendar.moviesShowsOrMusic')}
 		testid={primary ? 'cal-titles' : undefined}
 		value={which}
@@ -535,7 +536,8 @@
 					{:else if agenda.length === 0}
 						<EmptyState compact icon="calendar" title={t('discover.calendar.noDatesFrom', { rangeName })} />
 					{:else}
-						<CalListRows days={agenda} layout={1} today={todayKey} {look} {follows} {flipping} ahead={nothingAhead ? t('discover.calendarScroll.nothingFromToday') : ''} onfollow={flipFollow} />
+						<!-- Another choice of dates starts afresh: days drawn before would all fill up with the new list's rows at once. -->
+						{#key follows}<CalListRows days={agenda} layout={1} today={todayKey} {look} {follows} {flipping} ahead={nothingAhead ? t('discover.calendarScroll.nothingFromToday') : ''} onfollow={flipFollow} />{/key}
 					{/if}
 				</div>
 			{/key}

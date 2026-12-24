@@ -61,6 +61,17 @@ export const fakeShows = [
 		episodes: [[1, 1, 'Points', '2018-03-04'], [1, 2, 'Signal Box', '2018-03-11']]
 	},
 	{
+		// Only change-match.spec.ts uses these two: one name, other episodes, the wrong one adopted first.
+		tmdb: 800721, tvdb: 810721, tvmaze: 820721, imdb: 'tt8007210', name: 'Amber Causeway', first: '1990-01-07', status: 'Ended', network: 'Lab Seven',
+		overview: 'The first road of amber across the bay.',
+		episodes: [[1, 1, 'Old Stone', '1990-01-07'], [1, 2, 'Old Tide', '1990-01-14']]
+	},
+	{
+		tmdb: 800722, tvdb: 810722, tvmaze: 820722, imdb: 'tt8007220', name: 'Amber Causeway', first: '2020-03-01', status: 'Ended', network: 'Lab Seven',
+		overview: 'The road of amber is laid once more.',
+		episodes: [[1, 1, 'New Stone', '2020-03-01'], [2, 1, 'Far Shore', '2021-03-07']]
+	},
+	{
 		// Only the Requests tests use it (decisions.spec.ts): an asked season switched off after approval.
 		tmdb: 800462, tvdb: 810462, tvmaze: 820462, imdb: 'tt8004620', name: 'Kittiwake Stair', first: '2019-05-05', status: 'Ended', network: 'Lab Six',
 		overview: 'Seabirds climb a cliff stair one step a summer.',

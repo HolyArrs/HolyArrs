@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Wafadhili"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: kurasa za simu zilizo nadhifu, kufungua kwa usalama zaidi.** Vitufe vya programu jalizi, vitufe vya kupanga, orodha ya muziki na trela ya Gundua vinatoshea simu vizuri zaidi, na vipakuliwa vinasubiri nafasi tupu kabla ya kufunguliwa. [Tazama mapya](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.13: maktaba kubwa zenye kasi zaidi, masasisho ndani ya programu yanayofanya kazi.** Nyumbani, Takwimu za Maktaba na masasisho huchukua muda mfupi zaidi kwenye maktaba kubwa, sasisho lililosakinishwa kutoka ndani ya programu hubaki limesakinishwa, na utafutaji huchagua matoleo bora zaidi. [Tazama mapya](https://holyarrs.com/whats-new/)
 
 > Kila posta, trela na alama katika HolyArrs yako hutoka kwenye seva ninayoiendesha na kuilipia mwenyewe, ili ibaki bure kwa kila mtu. Kama HolyArrs imefanya usiku wako wa filamu kuwa bora kidogo, ufadhili unaweka taa zikiwaka kwa ajili yetu sote 💛
 >

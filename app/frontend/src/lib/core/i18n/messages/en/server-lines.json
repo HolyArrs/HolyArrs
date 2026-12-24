@@ -2833,6 +2833,7 @@
 	"server.mediafiles.lost-to-on-order-found": "lost to {release} on order found",
 	"server.mediafiles.lost-to-on-points-vs": "lost to {release} on points ({n} vs {m})",
 	"server.mediafiles.lost-to-on-preferred-protocol": "lost to {release} on preferred protocol",
+	"server.mediafiles.lost-to-on-protocol-usenet-needs-no": "lost to {release} on protocol (Usenet needs no seeders)",
 	"server.mediafiles.lost-to-on-published-time": "lost to {release} on published time",
 	"server.mediafiles.lost-to-on-quality-vs": "lost to {release} on quality ({n} vs {m})",
 	"server.mediafiles.lost-to-on-release-policy-hold": "lost to {release} on release policy hold ({n} vs {m})",
@@ -2942,5 +2943,17 @@
 	"server.downloads.paused-the-old-torrent-after-confirming": "Paused the old torrent after confirming its replacement in {name}",
 	"server.downloads.this-earlier-torrent-is-still-paused": "this earlier torrent is still paused in qBittorrent. Resume it there and try again, or choose another Release",
 	"server.downloads.the-decision-for-this-has-changed": "the decision for this {noun} has changed",
-	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks"
+	"server.mediaservers.give-both-sides-of-the-path": "give both sides of the path map, or neither",
+	"server.mediaservers.keep-the-first-path-pair-or": "keep the first path pair or clear the extra path mappings too",
+	"server.mediaservers.use-each-holyarrs-path-only-once": "use each HolyArrs path only once",
+	"server.migrate.stop-looking-for-deleted-tracks": "Stop looking for deleted tracks",
+	"server.mediafiles.is-left-to-the-other-copy": "{step} is left to the other copy; this 4K copy waits for 2160p",
+	"server.downloads.the-release-was-turned-down-before": "the Release was turned down before it was sent",
+	"server.updates.an-update-is-being-installed-try": "an update is being installed; try again when it is done",
+	"server.updates.only-the-owner-can-put-back": "only the owner can put back the data from before the update",
+	"server.updates.the-backup-from-before-the-update": "the backup from before the update is not ready yet; try again in a few minutes, or see the log",
+	"server.updates.the-older-version-cannot-read-the": "the older version cannot read the data from before the update, so nothing was changed; see the log",
+	"server.library.changed-the-match-from-to": "Changed the match from {was} to {t}",
+	"server.core.not-found-on-the-server-if": "Not found on the server: {path}. If the path is different there, add a path pair in Settings > Media servers.",
+	"server.core.a-folder-was-not-found-on": "A folder was not found on the server. Its card in Settings > Media servers names it."
 }

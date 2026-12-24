@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: rendezettebb telefonos oldalak, biztonságosabb kicsomagolás.** A bővítmény- és rendezőgombok, a zenelista és a Felfedezés előzetese jobban elfér a telefonon, a letöltések pedig kicsomagolás előtt megvárják a szabad helyet. [Újdonságok](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.13: gyorsabb nagy médiatárak, működő frissítés az alkalmazásból.** A Kezdőlap, a Médiatár-statisztika és a frissítések sokkal kevesebb időt vesznek igénybe nagy médiatár esetén, az alkalmazásból telepített frissítés telepítve marad, a keresések pedig jobb release-eket választanak. [Újdonságok](https://holyarrs.com/whats-new/)
 
 > A HolyArrsodban minden poszter, trailer és értékelés egy általam üzemeltetett és fizetett szerverről jön, hogy mindenkinek ingyenes maradhasson. Ha a HolyArrs egy kicsit jobbá tette a filmes estédet, egy szponzoráció mindannyiunk számára életben tartja a projektet 💛
 >

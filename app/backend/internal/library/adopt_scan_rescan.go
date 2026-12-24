@@ -93,6 +93,9 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 			}
 			return err
 		}
+		if err := s.adoptFilledNotes(ctx, lf.ID, 0, by); err != nil {
+			return err
+		}
 		var err error
 		files, err = mediafiles.FolderRescanFiles(ctx, db, lf.ID)
 		if err != nil {
@@ -131,6 +134,10 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		replaced bool
 	}
 
+	originals, err := mediafiles.OriginalLanguages(ctx, s.Store.Read(), lf.ID)
+	if err != nil {
+		return err
+	}
 	knownPaths := make(map[string]bool, len(files))
 	hasUnlinkedFound := map[int64]bool{}
 	var changes []fileChange
@@ -148,7 +155,7 @@ func (s *Service) rescanFolderChunked(ctx context.Context, id int64, res *Rescan
 		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
-			info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill)
+			info, changed := InspectLibraryVideo(lf.Path, f.RelativePath, f.MediaInfo, backfill, originals[f.VersionID])
 			replaced := changed && fileReplacedInPlace(f, info) || info != nil && namesOtherResolution(f, info)
 			if changed || replaced {
 				seen := f
@@ -367,7 +374,7 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 					continue
 				}
 				release := strings.TrimSuffix(path.Base(vid.Path), path.Ext(vid.Path))
-				info, _ := InspectLibraryVideo(curLF.Path, vid.Path, nil, false)
+				info, _ := InspectLibraryVideo(curLF.Path, vid.Path, nil, false, mediafiles.OriginalLanguageOf(ctx, db, curV.ID))
 				if info == nil {
 					info = map[string]any{}
 				}
