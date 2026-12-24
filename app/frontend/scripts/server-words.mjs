@@ -48,6 +48,9 @@ const notWords = new Set(['dash', 'each', 'range', 'smart', 'remove', 'normal', 
 	'send {"allow": true} or {"allow": false}',
 	// plugins/page_access.go: a guard for a bad body, Settings only sends the places it offers.
 	'send {"pinned": true, "place": {"section": "activity", "after": "/downloads"}}',
+	// updates/install_routes.go: going back over the API; the page asks with its own words.
+	'send nothing, or {"data": true} to put back the data from before the update too',
+	'the update changed how the data is stored, so the data from before it has to go back too; send {"data": true} to agree',
 	// Audio tag names the importer reads from a file: names, never shown.
 	'ALBUM', 'ALBUMARTIST', 'ARTIST', 'DISCNUMBER', 'MUSICBRAINZ_TRACKID', 'TITLE', 'TRACKNUMBER', 'this AI action is not waiting any more; it was used, denied or timed out']);
 // Lines the scan cannot put together: a control's Event starts with the person's name (setup ControlEvent)
@@ -102,6 +105,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 	...Object.fromEntries(['no album of this artist fits this folder name; its files are left alone', 'the album folder matches no album', 'the album is left out by the album kinds',
 		'{name} is left out by the album kinds in Settings > Music, so its files are left alone', "the album's Pressings could not be read; the files are matched when adopted",
 		'not in an album folder; left alone'].map((l) => [l, 'library'])),
+	// downloads grab_turned_down.go: a Slot's reason kept in a const.
+	'the Release was turned down before it was sent': 'downloads',
 	// library versions.go: sent as err.Error(), so the scan cannot see them.
 	"this Version's file is on disk again; rescan the title first": 'library', 'the Library folder of this Version cannot be read or is empty; check that its drive is connected': 'library',
 	// suggest rows.go RowTitle/TabTitle, build.go and titles.go fixedSubtitle: the plain row titles and head-row subtitles,
@@ -214,7 +219,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'the group {group} is blocked in these Pick rules': 'mediafiles',
 	// mediafiles judge.go and judge_steps.go: a Release's step, points and good-enough reasons; a {step} gap holds a
 	// ladder step as the Pick rules page names it (StepWord), and server-words.ts shows it in the picked language.
-	'{step} is allowed': 'mediafiles', '{step} is not allowed in these Pick rules': 'mediafiles',
+	'{step} is allowed': 'mediafiles', '{step} is not allowed in these Pick rules': 'mediafiles', '{step} is left to the other copy; this 4K copy waits for 2160p': 'mediafiles',
 	"{step} is lower than the current file's {step2}": 'mediafiles', 'reaches good enough, which starts at {step}': 'mediafiles',
 	'below good enough, which starts at {step}': 'mediafiles', 'below good enough, which needs {n} points': 'mediafiles',
 	'{n} points': 'mediafiles', '{n} points (needs at least {min})': 'mediafiles', '{n} points, needs at least {min}': 'mediafiles',
@@ -234,7 +239,7 @@ const handLines = { 'Because you have {name}': 'suggest',
 		'That address answers, but not like Prowlarr. Check the address (and its URL base, if Prowlarr has one).', 'That address answers, but not like Prowlarr.', 'Prowlarr answered with status {n}.', "Prowlarr turned down the key. Copy it again from Prowlarr's Settings > General.", "This Prowlarr can't connect to {kind} apps.", 'Prowlarr refused it: {reason}', 'HolyArrs could not bring in {names}.'].map((l) => [l, 'sources'])),
 	// mediafiles judge_rank.go: a Release's place in its search, and what the better Release won on.
 	...Object.fromEntries(['ranked 1 of {n}', 'ranked 1 for what it holds ({n} of {m} overall)',
-		'lost to {release} on quality ({n} vs {m})', 'lost to {release} on points ({n} vs {m})', 'lost to {release} on season pack ({n} vs {m})', 'lost to {release} on language ({n} vs {m})', 'lost to {release} on release policy preference ({n} vs {m})', 'lost to {release} on release policy hold ({n} vs {m})', 'lost to {release} on wanted episodes covered ({n} vs {m})', 'lost to {release} on seeders ({n} vs {m})', 'lost to {release} on audio description (normal audio preferred)', 'lost to {release} on preferred protocol', 'lost to {release} on fix number', 'lost to {release} on Slots covered', 'lost to {release} on Source priority', 'lost to {release} on size', 'lost to {release} on published time', 'lost to {release} on order found', 'lost to {release} on season pack', 'lost to {release} on episodes held', 'lost to {release} on episode number'].map((l) => [l, 'mediafiles'])),
+		'lost to {release} on quality ({n} vs {m})', 'lost to {release} on points ({n} vs {m})', 'lost to {release} on season pack ({n} vs {m})', 'lost to {release} on language ({n} vs {m})', 'lost to {release} on release policy preference ({n} vs {m})', 'lost to {release} on release policy hold ({n} vs {m})', 'lost to {release} on wanted episodes covered ({n} vs {m})', 'lost to {release} on seeders ({n} vs {m})', 'lost to {release} on audio description (normal audio preferred)', 'lost to {release} on preferred protocol', 'lost to {release} on protocol (Usenet needs no seeders)', 'lost to {release} on fix number', 'lost to {release} on Slots covered', 'lost to {release} on Source priority', 'lost to {release} on size', 'lost to {release} on published time', 'lost to {release} on order found', 'lost to {release} on season pack', 'lost to {release} on episodes held', 'lost to {release} on episode number'].map((l) => [l, 'mediafiles'])),
 	// requests: the Quality row's refusals and the approver's note (qualities.go, approve.go CopyKept).
 	'a quality name can be at most 30 characters': 'requests', 'keep at least one quality shown for movies and one for shows': 'requests',
 	'give every quality you added a name': 'requests', 'movies and shows can have at most 8 qualities each': 'requests',
@@ -286,6 +291,8 @@ const handLines = { 'Because you have {name}': 'suggest',
 		"this is the image's own version; there is nothing to go back to", 'still busy with {what}; try again when it finishes', '{n} imports',
 		'the database could not be copied, so nothing was changed: {err}',
 		'this version changed the database and no copy from before it is kept, so going back is not safe',
+		'the backup from before the update is not ready yet; try again in a few minutes, or see the log', 'an update is being installed; try again when it is done',
+		'the older version cannot read the data from before the update, so nothing was changed; see the log',
 		'switching versions in place only works on Linux', 'HOLYARRS_UPDATES sets the update mode, so it cannot be changed here',
 		'the update mode is off, ask or auto', 'no newer version', 'this version was withdrawn', 'you went back from this version, so it is skipped',
 		'this version needs a new image: pull it to update', 'update to {version} first (pull that image), then this one',

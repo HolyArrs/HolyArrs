@@ -404,9 +404,17 @@ func (s *Service) updateFileInspection(ctx context.Context, fileID int64, info m
 		return err
 	}
 	return s.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec("UPDATE files SET media_info = json(?), languages = json(?), updated_at = ?, updated_by = json(?) WHERE id = ?",
-			string(raw), string(languages), database.FormatTime(s.now()), ActorText(by), fileID)
-		return err
+		var was mediafiles.File
+		if err := database.Get(ctx, tx, "files", fileID, &was); errors.Is(err, database.ErrNotFound) {
+			return nil
+		} else if err != nil {
+			return err
+		}
+		if _, err := tx.Exec("UPDATE files SET media_info = json(?), languages = json(?), updated_at = ?, updated_by = json(?) WHERE id = ?",
+			string(raw), string(languages), database.FormatTime(s.now()), ActorText(by), fileID); err != nil {
+			return err
+		}
+		return recheckAudioTx(ctx, tx, was, info, by)
 	})
 }
 

@@ -406,7 +406,7 @@ func (s *Service) AddShow(ctx context.Context, id string, opt ShowAddOptions, by
 		if opt.Adopt == nil {
 			return nil
 		}
-		if err := adoptEpisodesTx(ctx, tx, t.ID, v.ID, prID, keep, adoptFiles, opt.Adopt, now, by); err != nil || !opt.KeepHave || !keep {
+		if err := adoptEpisodesTx(ctx, tx, *v, keep, adoptFiles, opt.Adopt, now, by); err != nil || !opt.KeepHave || !keep {
 			return err
 		}
 		// The episodes a file was adopted for stay kept up to date, so they

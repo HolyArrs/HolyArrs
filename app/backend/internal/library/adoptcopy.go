@@ -168,7 +168,7 @@ func (s *Service) adoptMovieCopy(ctx context.Context, titleID, versionID int64, 
 		if err := database.Get(ctx, tx, "pick_rules", v.PickRulesID, &pr); err != nil {
 			return err
 		}
-		ge := mediafiles.OwnedReachesGoodEnoughFor(name, facts, t, pr.Body)
+		ge := mediafiles.OwnedFileReachesGoodEnough(f, name, v, t, pr.Body)
 		state, why := mediafiles.SlotInLibrary, "adopted an existing copy"
 		if !ge && t.KeepUpToDate && v.KeepUpToDate {
 			state, why = mediafiles.SlotBetterWanted, "adopted below good enough, so a better copy is sought"

@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: pagini mai ordonate pe telefon, dezarhivare mai sigură.** Butoanele pentru pluginuri, butoanele de sortare, lista de muzică și trailerul din Explorează se potrivesc mai bine pe telefon, iar descărcările așteaptă spațiu liber înainte de dezarhivare. [Vezi ce e nou](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.13: biblioteci mari mai rapide, actualizări în aplicație care funcționează.** Acasă, Statistici Bibliotecă și actualizările durează mult mai puțin la o bibliotecă mare, o actualizare instalată din aplicație rămâne instalată, iar căutările aleg lansări mai bune. [Vezi ce e nou](https://holyarrs.com/whats-new/)
 
 > Fiecare poster, trailer și scor din HolyArrs-ul tău vine de la un server pe care îl țin și îl plătesc eu, ca să rămână gratuit pentru toată lumea. Dacă HolyArrs ți-a făcut seara de film puțin mai frumoasă, un sponsor ține luminile aprinse pentru noi toți 💛
 >

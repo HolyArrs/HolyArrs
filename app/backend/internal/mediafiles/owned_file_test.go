@@ -30,13 +30,13 @@ func TestOwnedFileReadsStoredGroup(t *testing.T) {
 		{"the name's other group", "Show.S01E01.1080p.WEB.h264-NTb", &hone, 0},
 	} {
 		f := File{RelativePath: c.name + ".mkv", Group: c.group}
-		if got := ScoreOwnedFile(f, c.name, nil, Title{}, rules).Points; got != c.points {
+		if got := ScoreOwnedFile(f, c.name, Version{}, Title{}, rules).Points; got != c.points {
 			t.Errorf("%s: %d points, want %d", c.why, got, c.points)
 		}
-		if got := CurrentOfOwnedFile(f, c.name, nil, Title{}, rules).Points; got != c.points {
+		if got := CurrentOfOwnedFile(f, c.name, Version{}, Title{}, rules).Points; got != c.points {
 			t.Errorf("%s: current %d points, want %d", c.why, got, c.points)
 		}
-		if got := OwnedFileReachesGoodEnough(f, c.name, Title{}, rules); got != (c.points >= 100) {
+		if got := OwnedFileReachesGoodEnough(f, c.name, Version{}, Title{}, rules); got != (c.points >= 100) {
 			t.Errorf("%s: good enough %v", c.why, got)
 		}
 	}
