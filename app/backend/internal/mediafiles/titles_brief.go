@@ -1,7 +1,6 @@
 package mediafiles
 
 import (
-	"encoding/json"
 	"net/http"
 	"time"
 
@@ -30,41 +29,22 @@ type BriefSlot struct {
 	State string `json:"state"`
 }
 
-// ListTitlesBrief writes the brief titles list of ts; keep says whether a
-// title is shown (its part is on and it fits a Kid's limit), name gives the
-// name in the page's language. byID says ts are the few titles a page asked
-// for by id, so only their slots are read.
-func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Store, ts []Title, byID bool, keep func(Title) bool, name func(Title) string) {
+// ListTitlesBrief writes the brief titles list of ts and records its ETag
+// under key when non-empty; keep says whether a title is shown (its part is
+// on and it fits a Kid's limit), name gives the name in the page's language.
+// byID says ts are the few titles a page asked for by id, so only their slots
+// are read.
+func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Store, key string, ts []Title, byID bool, keep func(Title) bool, name func(Title) string) {
 	// Like the full list, only movies carry their slots (all of them, by id).
-	slots := map[int64][]BriefSlot{}
-	query, args := `SELECT i.title_id, s.state FROM slots s
-		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id WHERE t.kind = 'movie' ORDER BY s.id`, []any{}
+	var ids []int64
 	if byID {
-		ids := make([]int64, 0, len(ts))
+		ids = make([]int64, 0, len(ts))
 		for _, t := range ts {
 			ids = append(ids, t.ID)
 		}
-		raw, _ := json.Marshal(ids)
-		query, args = `SELECT i.title_id, s.state FROM slots s
-		JOIN items i ON i.id = s.item_id JOIN titles t ON t.id = i.title_id
-		WHERE t.kind = 'movie' AND t.id IN (SELECT value FROM json_each(?)) ORDER BY s.id`, []any{string(raw)}
 	}
-	rows, err := store.Read().QueryContext(r.Context(), query, args...)
+	slots, err := briefSlotStates(r.Context(), store, ids)
 	if err != nil {
-		webserver.Internal(w, "api", err)
-		return
-	}
-	defer rows.Close()
-	for rows.Next() {
-		var id int64
-		var st string
-		if err := rows.Scan(&id, &st); err != nil {
-			webserver.Internal(w, "api", err)
-			return
-		}
-		slots[id] = append(slots[id], BriefSlot{State: st})
-	}
-	if err := rows.Err(); err != nil {
 		webserver.Internal(w, "api", err)
 		return
 	}
@@ -80,5 +60,5 @@ func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Sto
 		}
 		out = append(out, b)
 	}
-	webserver.WriteTaggedJSON(w, r, map[string]any{"titles": out})
+	webserver.WriteKeyedJSON(w, r, key, map[string]any{"titles": out})
 }

@@ -280,7 +280,7 @@
 		void askLive.loadLive();
 		const readAgain = coalesce(() => void load(), 400);
 		const offs = [
-			live.on('ask', () => void load()),
+			live.on('ask', readAgain),
 			// A slot moving (a search found nothing, an import waits on a person) changes an ask's step.
 			live.on('slot', () => {
 				if (askLive.slotSoon) return;
@@ -298,6 +298,8 @@
 		return () => {
 			offs.forEach((off) => off());
 			readAgain.cancel();
+			clearTimeout(askLive.slotSoon);
+			askLive.slotSoon = undefined;
 		};
 	});
 
