@@ -58,6 +58,20 @@ func TestHomeRevisionTracksCommittedChanges(t *testing.T) {
 	if s.HomeTag() == before {
 		t.Fatal("triggered changes did not invalidate Home")
 	}
+	before = s.HomeTag()
+	mainBefore := s.MainTag()
+	if err := s.WriteCore(t.Context(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`INSERT INTO known_places(user_key, ip_key, last_at) VALUES ('name:test', 'ip:203.0.113.1', '2026-01-01T00:00:00Z')`)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if s.MainTag() == mainBefore {
+		t.Fatal("known_places write did not advance MainTag")
+	}
+	if got := s.HomeTag(); got != before {
+		t.Fatalf("known_places write invalidated HomeTag: got %q, want %q", got, before)
+	}
 }
 
 // A reader holding a rollback journal can delay Commit after the row changes

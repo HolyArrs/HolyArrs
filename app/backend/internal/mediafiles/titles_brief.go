@@ -29,11 +29,12 @@ type BriefSlot struct {
 	State string `json:"state"`
 }
 
-// ListTitlesBrief writes the brief titles list of ts; keep says whether a
-// title is shown (its part is on and it fits a Kid's limit), name gives the
-// name in the page's language. byID says ts are the few titles a page asked
-// for by id, so only their slots are read.
-func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Store, ts []Title, byID bool, keep func(Title) bool, name func(Title) string) {
+// ListTitlesBrief writes the brief titles list of ts and records its ETag
+// under key when non-empty; keep says whether a title is shown (its part is
+// on and it fits a Kid's limit), name gives the name in the page's language.
+// byID says ts are the few titles a page asked for by id, so only their slots
+// are read.
+func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Store, key string, ts []Title, byID bool, keep func(Title) bool, name func(Title) string) {
 	// Like the full list, only movies carry their slots (all of them, by id).
 	var ids []int64
 	if byID {
@@ -59,5 +60,5 @@ func ListTitlesBrief(w http.ResponseWriter, r *http.Request, store *database.Sto
 		}
 		out = append(out, b)
 	}
-	webserver.WriteTaggedJSON(w, r, map[string]any{"titles": out})
+	webserver.WriteKeyedJSON(w, r, key, map[string]any{"titles": out})
 }
