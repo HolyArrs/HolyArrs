@@ -41845,6 +41845,10 @@
                       },
                       "type": "array"
                     },
+                    "sync_found": {
+                      "description": "Whether the owner lets Sync fix change a subtitle another app saved.",
+                      "type": "boolean"
+                    },
                     "wishes": {
                       "items": {
                         "$ref": "#/components/schemas/SubtitleWish"
@@ -41854,7 +41858,8 @@
                   },
                   "required": [
                     "wishes",
-                    "files"
+                    "files",
+                    "sync_found"
                   ],
                   "type": "object"
                 }

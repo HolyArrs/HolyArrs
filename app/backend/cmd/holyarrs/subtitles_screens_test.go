@@ -162,3 +162,22 @@ func TestSubtitleMissingFiltersAndJobs(t *testing.T) {
 		t.Fatalf("%v", set)
 	}
 }
+
+// Someone who manages the Library without the Settings permission may sync, so
+// the title's subtitles tell them whether the owner allows other apps' ones.
+func TestSubtitleSyncFoundWithoutSettings(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	r.owner.call("PUT", "/api/v1/users/"+itoa(r.ana.id), `{"perms":["ask","manage_library"]}`, 200)
+	path := "/api/v1/titles/" + itoa(addTitleFor(t, r.st, "Quiet Orchard")) + "/subtitles"
+	r.ana.call("GET", "/api/v1/settings/subtitles", "", 403)
+	r.bo.call("GET", path, "", 403)
+	for _, on := range []string{"false", "true", "false"} {
+		r.owner.call("PUT", "/api/v1/settings/subtitles", `{"sync_found": `+on+`}`, 200)
+		var got map[string]any
+		decodeJSON(t, r.ana.call("GET", path, "", 200), &got)
+		if v, ok := got["sync_found"].(bool); !ok || v != (on == "true") {
+			t.Fatalf("setting %s, answer %v", on, got)
+		}
+	}
+}

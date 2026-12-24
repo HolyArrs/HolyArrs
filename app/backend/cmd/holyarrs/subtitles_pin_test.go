@@ -169,7 +169,7 @@ func TestSubPinTitleSubtitlesLargeShow(t *testing.T) {
 		keys = append(keys, k)
 	}
 	sort.Strings(keys)
-	if strings.Join(keys, ",") != "files,wishes" {
+	if strings.Join(keys, ",") != "files,sync_found,wishes" {
 		t.Fatalf("keys %v", keys)
 	}
 	var files []SubtitleFileView
