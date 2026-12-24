@@ -238,7 +238,7 @@
 {#if phone}
 	<Sheet bind:open={alertsPanel.open} title={t('alerts.panel.title')} size="sm">
 		<div class="sheet-body">
-			{#if alertsPanel.open && toasts.past.length}<div class="tools"><button type="button" class="clear" onclick={() => toasts.forgetAll()}>{t('alerts.panel.clearAll')}</button></div>{/if}
+			{#if alertsPanel.open && toasts.past.length}<div class="tools"><button type="button" class="clear" onclick={() => toasts.clearAll()}>{t('alerts.panel.clearAll')}</button></div>{/if}
 			<!-- Rows only while open, so a closed sheet adds no second copy of each alert's text. -->
 			{#if alertsPanel.open}{@render rows()}{/if}
 		</div>
@@ -247,7 +247,7 @@
 	<div class="panel" role="dialog" aria-label={t('alerts.panel.title')} tabindex="-1" style:left="{left}px" bind:this={box}>
 		<div class="head">
 			<strong>{t('alerts.panel.title')}</strong>
-			{#if toasts.past.length}<button type="button" class="clear" onclick={() => toasts.forgetAll()}>{t('alerts.panel.clearAll')}</button>{/if}
+			{#if toasts.past.length}<button type="button" class="clear" onclick={() => toasts.clearAll()}>{t('alerts.panel.clearAll')}</button>{/if}
 		</div>
 		<!-- One scroll area for Needs attention and Recent: many pinned rows would otherwise push the panel past its height and be cut off. -->
 		<div class="scroll">{@render rows()}</div>

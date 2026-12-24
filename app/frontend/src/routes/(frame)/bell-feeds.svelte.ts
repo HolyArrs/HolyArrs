@@ -10,7 +10,7 @@ import { to } from '#lib/core/paths.ts';
 import { pollVisible } from '#lib/core/loader.ts';
 import { inbox } from '#lib/core/inbox.svelte.ts';
 import { toasts } from '#lib/core/toasts.svelte.ts';
-import type { UpdateInfo } from '#lib/core/types.ts';
+import type { AppMessage, UpdateInfo } from '#lib/core/types.ts';
 import { t } from '#lib/core/i18n/i18n.svelte.ts';
 
 /** Pinned rows from these feeds (Settings warnings are added by the panel). */
@@ -33,29 +33,35 @@ export function decisionPins(): PinnedAlert[] {
 const known = new Set<number>();
 
 const TOLD = 'holyarrs.bell.told';
+// Messages cleared from the list. They stay unread on Requests, so without this the next sign-in would list them again.
+const CLEARED = 'holyarrs.bell.cleared';
+
+/** Request updates pop up once each, wherever you are, and stay in the list. Ones this browser already showed (kept in local storage) only go into the list after a reload, and ones cleared from the list stay out of it. */
+export function tellMessages(messages: AppMessage[]): void {
+	const told = readIds(TOLD);
+	const gone = readIds(CLEARED);
+	const unread = messages.filter((m) => !m.read_at && !known.has(m.id) && !gone.has(m.id));
+	for (const m of unread) {
+		known.add(m.id);
+		const w = messageWords(m);
+		const cleared = () => saveIds(CLEARED, readIds(CLEARED).add(m.id));
+		if (told.has(m.id)) toasts.record(w.title, w.tone, { body: w.body, cleared });
+		else {
+			// Ready: open the title. Anything else: the request itself on Requests.
+			const open = m.kind === 'ready' && m.title_id ? { label: t('frame.feeds.open'), path: `/library/${m.title_id}` } : { label: t('frame.feeds.requests'), path: m.ask_id ? `/requests?ask=${m.ask_id}` : '/requests' };
+			toasts.push(w.title, w.tone, { body: w.body, cleared, action: { label: open.label, run: () => void goto(to(open.path)) } });
+		}
+		told.add(m.id);
+	}
+	if (unread.length) saveIds(TOLD, told);
+}
 
 /** Runs while someone is signed in. `canManage` turns on the parts only staff see (failed downloads, a new version). Returns the stop function. */
 export function startBellFeeds(canManage: boolean): () => void {
 	const stops: (() => void)[] = [];
 
-	// Request updates pop up once each, wherever you are, and stay in the list. Ones this browser already showed (kept in local storage) only go into the list after a reload.
-	const told = readTold();
 	const stopInbox = $effect.root(() => {
-		$effect(() => {
-			const unread = inbox.messages.filter((m) => !m.read_at && !known.has(m.id));
-			for (const m of unread) {
-				known.add(m.id);
-				const w = messageWords(m);
-				if (told.has(m.id)) toasts.record(w.title, w.tone, { body: w.body });
-				else {
-					// Ready: open the title. Anything else: the request itself on Requests.
-					const open = m.kind === 'ready' && m.title_id ? { label: t('frame.feeds.open'), path: `/library/${m.title_id}` } : { label: t('frame.feeds.requests'), path: m.ask_id ? `/requests?ask=${m.ask_id}` : '/requests' };
-					toasts.push(w.title, w.tone, { body: w.body, action: { label: open.label, run: () => void goto(to(open.path)) } });
-				}
-				told.add(m.id);
-			}
-			if (unread.length) saveTold(told);
-		});
+		$effect(() => tellMessages(inbox.messages));
 	});
 	stops.push(stopInbox);
 
@@ -125,17 +131,17 @@ export function forgetFeeds(): void {
 	known.clear();
 }
 
-function readTold(): Set<number> {
+function readIds(key: string): Set<number> {
 	try {
-		return new Set((JSON.parse(localStorage.getItem(TOLD) ?? '[]') as number[]).slice(-200));
+		return new Set((JSON.parse(localStorage.getItem(key) ?? '[]') as number[]).slice(-200));
 	} catch {
 		return new Set();
 	}
 }
 
-function saveTold(ids: Set<number>) {
+function saveIds(key: string, ids: Set<number>) {
 	try {
-		localStorage.setItem(TOLD, JSON.stringify([...ids].slice(-200)));
+		localStorage.setItem(key, JSON.stringify([...ids].slice(-200)));
 	} catch {
 		// Private window: the next reload may show one again.
 	}
