@@ -402,7 +402,7 @@ func alertServer(set map[string]any, key string) (string, bool) {
 
 // alertMomentOf maps an old app's on-switch to a HolyArrs moment.
 var alertMomentOf = map[string]string{"onGrab": alerts.MomentGrab, "onDownload": alerts.MomentImport, "onUpgrade": alerts.MomentImport,
-	"onReleaseImport": alerts.MomentImport, "onRename": alerts.MomentRename, "onSeriesAdd": alerts.MomentAdd, "onMovieAdded": alerts.MomentAdd,
+	"onReleaseImport": alerts.MomentImport, "onImportComplete": alerts.MomentImport, "onRename": alerts.MomentRename, "onSeriesAdd": alerts.MomentAdd, "onMovieAdded": alerts.MomentAdd,
 	"onArtistAdd": alerts.MomentAdd, "onSeriesDelete": alerts.MomentDelete, "onMovieDelete": alerts.MomentDelete, "onArtistDelete": alerts.MomentDelete,
 	"onHealthIssue": alerts.MomentHealth, "onHealthRestored": alerts.MomentHealth, "onManualInteractionRequired": alerts.MomentDecision}
 
