@@ -530,7 +530,7 @@ func (b *builder) naming(s *Snapshot) {
 	}
 	sort.Strings(keys)
 	out := map[string]string{}
-	var froms []string
+	var froms, differ []string
 	for _, k := range keys {
 		v := s.Naming[k]
 		from := b.from("naming", -1) + "." + k
@@ -579,6 +579,15 @@ func (b *builder) naming(s *Snapshot) {
 				words = musicOurWords
 			}
 			pat, why, ok := translatePattern(str(v), words)
+			if !ok && s.Kind != Lidarr {
+				var apart []string
+				pat, apart, why, ok = keepAsWritten(ours, str(v), words)
+				for _, w := range apart {
+					if !slices.Contains(differ, w) {
+						differ = append(differ, w)
+					}
+				}
+			}
 			if !ok || pat == "" || strings.ContainsAny(pat, `/\`) {
 				if why == "" {
 					why = "it names more than one folder"
@@ -594,8 +603,40 @@ func (b *builder) naming(s *Snapshot) {
 		return
 	}
 	detail := fmt.Sprintf("%d settings: %s", len(out), strings.Join(froms, ", "))
+	why := "only settings with a HolyArrs match; nothing on disk is renamed"
+	if len(differ) > 0 {
+		why = fmt.Sprintf("only settings with a HolyArrs match; nothing on disk is renamed; these words stay empty or read differently here: %s", strings.Join(differ, ", "))
+	}
 	b.add(GroupNaming, Item{Key: fmt.Sprintf("naming:%s", s.Kind), Name: GroupLabels[GroupNaming] + " from " + string(s.Kind), From: b.from("naming", -1),
-		Detail: detail, Why: "only settings with a HolyArrs match; nothing on disk is renamed", Naming: out})
+		Detail: detail, Why: why, Naming: out})
+}
+
+// keptWord are their words with no exact one of ours that Settings > Naming
+// takes. Custom Formats stays empty here, VideoDynamicRange gives the HDR
+// type and AudioLanguagesAll is empty for English alone; 3D gives the same text.
+var keptWord = regexp.MustCompile(`(?i)\{[\[(\-._ ]*(Custom Formats|MediaInfo 3D|MediaInfo VideoDynamicRange|MediaInfo AudioLanguagesAll)(?::\d+)?[\]) \-._]*\}`)
+
+// keepAsWritten keeps their pattern p for the naming setting key when the
+// keptWord words are all that translatePattern cannot place and Settings >
+// Naming takes the rest. The words keep their brackets, so " {[MediaInfo 3D]}"
+// does not lose its space. apart are the words that give another text here.
+func keepAsWritten(key, p string, words map[string]bool) (pat string, apart []string, why string, ok bool) {
+	if _, why, ok = translatePattern(keptWord.ReplaceAllString(p, ""), words); !ok {
+		return "", nil, why, false
+	}
+	// The episode code as translatePattern writes it, for files of several episodes.
+	pat = strings.NewReplacer("S{season:00}E{episode:00}", "{episode}", "s{season:00}e{episode:00}", "{episode}").Replace(p)
+	n := mediafiles.NamingDefaults()
+	setNaming(&n, key, pat)
+	if err := n.Validate(); err != nil {
+		return "", nil, err.Error(), false
+	}
+	for _, m := range keptWord.FindAllStringSubmatch(p, -1) {
+		if !strings.EqualFold(m[1], "MediaInfo 3D") {
+			apart = append(apart, "{"+m[1]+"}")
+		}
+	}
+	return pat, apart, "", true
 }
 
 // names adds the owner's names choice for an app with files as its own
