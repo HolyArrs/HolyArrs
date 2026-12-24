@@ -281,7 +281,7 @@ func (s *OutsideLists) fetchTMDBDiscoverItems(ctx context.Context, rule Discover
 	if pages > maxPages {
 		pages = maxPages
 	}
-	out := make([]tmdbDiscoverItem, 0, limit)
+	var out []tmdbDiscoverItem
 	for page := 1; page <= pages && len(out) < limit; page++ {
 		q.Set("page", strconv.Itoa(page))
 		var body struct {
