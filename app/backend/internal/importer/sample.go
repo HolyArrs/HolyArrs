@@ -2,6 +2,7 @@ package importer
 
 import (
 	"path/filepath"
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -14,8 +15,12 @@ import (
 // IsSample says a file is a sample clip, not the full video.
 func IsSample(path string, p releasename.Result) bool { return isSample(path, p) }
 
-func isSample(path string, p releasename.Result) bool {
-	if p.Has("sample") {
+// isSample is IsSample for a file placed on a title: names are the title's
+// own and its episodes', and the word "sample" inside one of them, as in
+// "Free Sample", is no mark. A clip of it says the word once more.
+func isSample(path string, p releasename.Result, names ...string) bool {
+	named, more := sampleInName(path, names)
+	if more || p.Has("sample") && !named {
 		return true
 	}
 	for _, part := range strings.Split(filepath.ToSlash(strings.ToLower(path)), "/") {
@@ -23,13 +28,40 @@ func isSample(path string, p releasename.Result) bool {
 			return true
 		}
 	}
-	base := strings.ToLower(strings.TrimSuffix(filepath.Base(path), filepath.Ext(path)))
-	for _, w := range strings.FieldsFunc(base, func(r rune) bool { return !unicode.IsLetter(r) && !unicode.IsDigit(r) }) {
-		if w == "sample" {
-			return true
+	return false
+}
+
+// sampleInName says a file name holds one of names that has the word
+// "sample" in it, and whether the file name has the word outside those names
+// too. A name with no other word is skipped: it cannot be told from the mark.
+func sampleInName(path string, names []string) (named, more bool) {
+	// Release names leave an apostrophe out: "Grandmas.Sample".
+	words := func(s string) []string {
+		return strings.Fields(releasename.WholeName(strings.NewReplacer("'", "", "’", "").Replace(s)))
+	}
+	file := words(strings.TrimSuffix(filepath.Base(path), filepath.Ext(path)))
+	if !slices.Contains(file, "sample") {
+		return false, false
+	}
+	var known [][]string
+	for _, n := range names {
+		w := words(n)
+		other := func(s string) bool { return s != "sample" && strings.ContainsFunc(s, unicode.IsLetter) }
+		if slices.Contains(w, "sample") && slices.ContainsFunc(w, other) {
+			known = append(known, w)
 		}
 	}
-	return false
+	// The longest first, so "The Free Sample" is not read as "Free Sample".
+	slices.SortStableFunc(known, func(a, b []string) int { return len(b) - len(a) })
+	for _, w := range known {
+		for i := 0; i+len(w) <= len(file); i++ {
+			if slices.Equal(file[i:i+len(w)], w) {
+				file, named = slices.Replace(file, i, i+len(w), ""), true
+				break
+			}
+		}
+	}
+	return named, slices.Contains(file, "sample")
 }
 
 func sampleByLength(facts map[string]any, minutes int) bool {

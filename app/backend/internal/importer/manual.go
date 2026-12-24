@@ -92,6 +92,7 @@ type byHandTitle struct {
 	slots map[int64]mediafiles.Slot
 	refs  []mediafiles.EpisodeRef
 	movie int64
+	names []string // the title's and its episodes'
 }
 
 func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64]*byHandTitle, id int64) (*byHandTitle, error) {
@@ -102,6 +103,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 	if err := database.Get(ctx, db, "titles", id, &bt.t); err != nil {
 		return nil, err
 	}
+	bt.names = titleNames(bt.t)
 	_ = db.QueryRowContext(ctx, "SELECT id FROM versions WHERE title_id = ? ORDER BY is_main DESC, id LIMIT 1", id).Scan(&bt.main)
 	items, err := database.Select[mediafiles.Item](ctx, db, "items", "title_id = ? AND kind IN ('movie', 'episode') AND dropped_at IS NULL", id)
 	if err != nil {
@@ -112,7 +114,9 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 			bt.movie = it.ID
 			continue
 		}
-		bt.refs = append(bt.refs, episodeRef(it))
+		if bt.refs = append(bt.refs, episodeRef(it)); it.Name != nil {
+			bt.names = append(bt.names, *it.Name)
+		}
 	}
 	slots, err := database.Select[mediafiles.Slot](ctx, db, "slots", "version_id = ?", bt.main)
 	if err != nil {
@@ -251,12 +255,6 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		p = releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size})
 	}
 	f.Quality = mediafiles.StepFor(p)
-	if isSample(f.Path, p) {
-		f.Note = "a sample, not the full video"
-	}
-	if f.InLibrary {
-		f.Note = "already a file in the Library"
-	}
 	m := mediafiles.MatchTitle(p, refs)
 	if m.Title == nil {
 		if fp := releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size}); fp.Title.Value != "" {
@@ -266,12 +264,21 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 		}
 	}
 	f.Guess.Detail = m.Detail
+	bt := &byHandTitle{}
+	if m.Title != nil {
+		var err error
+		if bt, err = im.byHandTitle(ctx, db, cache, m.Title.ID); err != nil {
+			return err
+		}
+	}
+	if isSample(f.Path, p, bt.names...) {
+		f.Note = "a sample, not the full video"
+	}
+	if f.InLibrary {
+		f.Note = "already a file in the Library"
+	}
 	if m.Title == nil {
 		return nil
-	}
-	bt, err := im.byHandTitle(ctx, db, cache, m.Title.ID)
-	if err != nil {
-		return err
 	}
 	f.Guess.TitleID, f.Guess.TitleName, f.Guess.TitleKind, f.Guess.Year = bt.t.ID, bt.t.Name, bt.t.Kind, m.Title.Year
 	f.Guess.VersionID, f.Guess.Confidence = bt.main, confidence(m.Conf)
@@ -470,7 +477,7 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 	// file carries.
 	relName, oneVideo := "", false
 	if item.Kind != "track" {
-		relName, oneVideo = im.grabFor(ctx, db, src, it.fromDownload, sl.ID)
+		relName, oneVideo = im.grabFor(ctx, db, src, it.fromDownload, sl.ID, titleNames(ti)...)
 	}
 	release := releaseStem(src)
 	var target string
@@ -751,7 +758,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 // download HolyArrs sent whose own folder holds src (Import files by hand
 // on a download). Only a download grabbed for this slot counts: a file
 // taken from one movie's download into another keeps its own name.
-func (im *Importer) grabFor(ctx context.Context, db *sql.DB, src string, downloadID, slotID int64) (string, bool) {
+func (im *Importer) grabFor(ctx context.Context, db *sql.DB, src string, downloadID, slotID int64, names ...string) (string, bool) {
 	var ds []domain.Download
 	if downloadID > 0 {
 		var d domain.Download
@@ -782,7 +789,7 @@ func (im *Importer) grabFor(ctx context.Context, db *sql.DB, src string, downloa
 		one := false
 		if root, ok := domain.MapPath(d.SavePath, dr.PathMap); ok {
 			cands, _ := candidates(root, d.FilesSeen)
-			one = videoFiles(cands) == 1
+			one = videoFiles(cands, names...) == 1
 		}
 		return name, one
 	}

@@ -148,7 +148,7 @@ func (im *Importer) importable(ctx context.Context, downloadID int64, waiting []
 		if !side.On {
 			continue
 		}
-		for _, sf := range sidesOf(imp.FromPath, st, imp.Kind != "movie", side.Types, nil) {
+		for _, sf := range sidesOf(imp.FromPath, st, imp.Plan, imp.Kind != "movie", side.Types, nil) {
 			if !slices.Contains(files, sf.src) {
 				files = append(files, sf.src)
 			}

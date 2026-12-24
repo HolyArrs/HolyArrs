@@ -59,7 +59,7 @@ func TestSideFilesSingleVideoAndSubsFolder(t *testing.T) {
 			t.Fatal(err)
 		}
 	}
-	cands, real, all := sideCandidates(dir)
+	cands, real, all := sideCandidates(dir, nil)
 	if real != 1 || all != 1 {
 		t.Fatalf("videos %d of %d", real, all) // the Sample folder is not walked
 	}

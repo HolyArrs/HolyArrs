@@ -51,6 +51,9 @@ type Target struct {
 	Others []mediafiles.TitleRef
 }
 
+// names are the movie's own names.
+func (t Target) names() []string { return append([]string{t.TitleName}, t.Aliases...) }
+
 func (t Target) fileName(p releasename.Result, source string) string {
 	ns := mediafiles.NamingDefaults()
 	if t.Naming != nil {
@@ -277,7 +280,8 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 	ref := mediafiles.TitleRef{ID: t.TitleID, Name: t.TitleName, Aliases: t.Aliases, Year: t.Year}
 	var steps []mediafiles.PlanStep
 	var mains []int
-	videos := videoFiles(cands)
+	names := t.names()
+	videos := videoFiles(cands, names...)
 	t.oneVideo = videos == 1
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
@@ -291,7 +295,7 @@ func Plan(cands []Candidate, t Target) []mediafiles.PlanStep {
 			s.Method, s.Why = "refuse", []string{"a program file, not a video"}
 		case !videoExt[ext]:
 			s.Method, s.Why = "skip", []string{"not a video file (" + ext + ")"}
-		case isSample(c.Path, p):
+		case isSample(c.Path, p, names...):
 			s.Method, s.Why = "refuse", []string{"a sample, not the full video"}
 		default:
 			m := mediafiles.MatchTitle(p, []mediafiles.TitleRef{ref})

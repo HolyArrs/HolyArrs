@@ -181,7 +181,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if len(prior) == 1 && !dryRun {
 		restoreMoves(&prior[0])
 	}
-	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun)
+	unpacked, cleanup, unpackWhy := unpackRars(ctx, d.ID, root, cands, rules, dryRun, titleNames(ti)...)
 	defer cleanup()
 	cands = append(cands, unpacked...)
 	relName := ""
@@ -189,7 +189,8 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		_ = db.QueryRowContext(ctx, "SELECT name FROM releases WHERE id = ?", *d.ReleaseID).Scan(&relName)
 	}
 	t := Target{LibraryPath: lf.Path, FolderName: folder, TitleID: ti.ID, TitleName: ti.Name, Aliases: OtherNames(ti), Year: year, SlotIDs: d.SlotIDs, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition,
-		ReleaseName: relName, Protocol: dr.Protocol, oneVideo: videoFiles(cands) == 1}
+		ReleaseName: relName, Protocol: dr.Protocol}
+	t.oneVideo = videoFiles(cands, t.names()...) == 1
 	if relName != "" {
 		if t.Others, err = otherTitles(ctx, db, "movie", ti.ID); err != nil {
 			return nil, err

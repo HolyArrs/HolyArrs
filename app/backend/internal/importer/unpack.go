@@ -54,7 +54,7 @@ func diskFull(err error) bool {
 	return en == syscall.ENOSPC || (runtime.GOOS == "windows" && (en == 112 || en == 39))
 }
 
-func unpackRars(ctx context.Context, downloadID int64, root string, cands []Candidate, rules FileRules, dryRun bool) (extra []Candidate, cleanup func(), why string) {
+func unpackRars(ctx context.Context, downloadID int64, root string, cands []Candidate, rules FileRules, dryRun bool, names ...string) (extra []Candidate, cleanup func(), why string) {
 	noop := func() {}
 	keep := checkPlanFrom(ctx)
 	if dryRun && !keep {
@@ -67,7 +67,7 @@ func unpackRars(ctx context.Context, downloadID int64, root string, cands []Cand
 			if err != nil {
 				rel = filepath.Base(c.Path)
 			}
-			if !isSample(rel, releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size})) {
+			if !isSample(rel, releasename.Parse(filepath.Base(c.Path), releasename.Hints{Size: c.Size}), names...) {
 				return nil, noop, ""
 			}
 		}
