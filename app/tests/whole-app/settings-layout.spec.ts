@@ -59,7 +59,7 @@ test('frosted Glass pads each section', async () => {
 	const section = page.locator('section.ui-settings').first();
 	await expect(section).toBeVisible();
 	await page.evaluate(() => document.documentElement.setAttribute('data-frosted', ''));
-	await expect(section).toHaveCSS('padding-left', '18px');
+	await expect(section).toHaveCSS('padding-left', '22px');
 });
 
 // Stress: every width from a small phone to 200% zoom, and right to left. Nothing runs off the side,
@@ -83,7 +83,8 @@ for (const [label, width, rtl] of [['320px', 320, false], ['700px', 700, false],
 			});
 			expect(overlaps, `${path} at ${label}`).toEqual([]);
 			const s = await page.locator('section.ui-settings').first().evaluate((el) => getComputedStyle(el).paddingInlineStart);
-			expect(s, `${path} at ${label}`).toBe('18px');
+			// Every section is a card: 14px of room on a pane up to 600px wide, 22px on a wider one.
+			expect(s, `${path} at ${label}`).toBe(width <= 600 ? '14px' : '22px');
 		}
 		await page.goto('/settings/api');
 		const make = page.getByRole('button', { name: 'Make a key', exact: true }).first();
@@ -109,10 +110,10 @@ test('a session from an API key names its sign-in method in words', async ({ bro
 	await ctx.close();
 });
 
-// A particle band behind a section heading (#2224, follow-up from #2229): the words get their room above
-// them again, and the line under the heading runs straight to both ends. Frosted Glass has its
-// own sheet, so it draws no band and no round corners on the heading.
-for (const [label, attrs, band] of [
+// Particles never run through a section's words (#2224, follow-up from #2229): each section is a card with its
+// own fill, so the heading needs no band of its own, and the line under it runs straight to both ends.
+// Frosted Glass draws its fill on a layer under the card.
+for (const [label, attrs, filled] of [
 	['a particle theme', ['data-particles'], true],
 	['frosted Glass', ['data-frosted'], false],
 	['frosted Glass with particles', ['data-frosted', 'data-particles'], false]
@@ -129,13 +130,9 @@ for (const [label, attrs, band] of [
 		}, [...attrs]);
 		await expect(header).toHaveCSS('border-bottom-left-radius', '0px');
 		await expect(header).toHaveCSS('border-bottom-right-radius', '0px');
-		if (band) {
-			await expect(header).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-			await expect(header).toHaveCSS('padding-top', '6px');
-			await expect(header).toHaveCSS('padding-left', '0px');
-		} else {
-			await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
-			await expect(header).toHaveCSS('padding-top', '0px');
-		}
+		await expect(header).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+		await expect(header).toHaveCSS('padding-top', '0px');
+		await expect(header).toHaveCSS('padding-left', '0px');
+		if (filled) await expect(page.locator('section.ui-settings').first()).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
 	});
 }

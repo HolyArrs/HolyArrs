@@ -303,7 +303,7 @@
 	}
 	.calls-table th,
 	.calls-table td {
-		text-align: left;
+		text-align: start;
 		padding: var(--s-2) var(--s-2);
 		overflow-wrap: anywhere;
 		border-bottom: 1px solid var(--line);

@@ -265,7 +265,7 @@
 		{/if}
 	</SettingsCard>
 
-	<Sheet bind:open={editOpen} size="sm" title={editing ? t('settings.ai.editName', { name: editing.label }) : t('settings.ai.edit')} description={t('settings.ai.editDesc')}>
+	<Sheet bind:open={editOpen} placement="center" size="lg" title={editing ? t('settings.ai.editName', { name: editing.label }) : t('settings.ai.edit')} description={t('settings.ai.editDesc')}>
 		<form id="ai-key-edit" onsubmit={saveEdit}>
 			<fieldset class="groups" data-testid="ai-key-edit-form">
 				<legend>{t('settings.ai.groupsLegend')}</legend>
@@ -299,7 +299,7 @@
 <style>
 	.facts {
 		margin: var(--s-3) 0 0;
-		padding-left: 1.2em;
+		padding-inline-start: 1.2em;
 		display: grid;
 		gap: 4px;
 	}

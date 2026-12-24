@@ -499,7 +499,7 @@
 {/if}
 </div>
 
-<Sheet bind:open={importOpen} title={importFor ? t('settings.signIn.importFrom', { app: wayWord[importFor] }) : t('settings.signIn.importMembers')} size="md">
+<Sheet bind:open={importOpen} title={importFor ? t('settings.signIn.importFrom', { app: wayWord[importFor] }) : t('settings.signIn.importMembers')} placement="center" size="lg">
 	{#if importFor && importFor !== 'plex' && !candidates}
 		<form class="imp" onsubmit={preview}>
 			<p class="small muted">{t('settings.signIn.importIntro', { app: wayWord[importFor] })}</p>
@@ -571,7 +571,7 @@
 		gap: var(--s-3);
 	}
 	.imp-list .chip {
-		margin-left: 6px;
+		margin-inline-start: 6px;
 	}
 	.passwords fieldset {
 		border: 0;
@@ -620,15 +620,16 @@
 	/* Switches sit at the row's end, as on every other Settings page. */
 	.sign-in-page { display: contents; }
 	.sign-in-page :global(label.switch) { display: flex; flex-direction: row-reverse; justify-content: space-between; width: 100%; margin-top: 0 !important; }
-	.sign-in-page :global(label.switch input) { right: 0; }
+	.sign-in-page :global(label.switch input) { inset-inline-end: 0; }
 	/* How strong the shortest allowed password is: four bars, filled by length. */
-	.pw-meter { margin-top: 8px; }
-	.pw-ctl { display: flex; flex-direction: column; }
+	/* The meter starts on the field's start edge, like the help under every other field. */
+	.pw-meter { align-self: flex-start; width: min(100%, 240px); margin-top: 8px; text-align: start; }
+	.pw-ctl { display: flex; flex-direction: column; align-items: stretch; }
 	.pw-meter .bars { display: flex; gap: 4px; }
 	.pw-meter .bars i { flex: 1; height: 4px; border-radius: 2px; background: var(--surface-3); transition: background var(--dur) var(--ease-out); }
 	.pw-meter[data-lvl="1"] .on { background: var(--warn, #e0a92e); }
 	.pw-meter[data-lvl="2"] .on { background: var(--warn, #e0a92e); }
 	.pw-meter[data-lvl="3"] .on, .pw-meter[data-lvl="4"] .on { background: var(--ok, #3fb950); }
-	.meter-row { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 12px; margin: 6px 0 0; font: var(--t-footnote); color: var(--text-muted); }
+	.meter-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 2px 12px; margin: 6px 0 0; font: var(--t-footnote); color: var(--text-muted); }
 	.pw-meter[data-lvl="3"] b, .pw-meter[data-lvl="4"] b { color: var(--ok, #3fb950); }
 </style>

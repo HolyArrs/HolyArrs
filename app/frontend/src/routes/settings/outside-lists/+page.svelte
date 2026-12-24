@@ -9,6 +9,7 @@
 	import PageHeader from '#lib/ui/PageHeader.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import FormActions from '#lib/ui/FormActions.svelte';
+	import Sheet from '#lib/ui/Sheet.svelte';
 	import Words from '#lib/ui/Words.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
@@ -377,6 +378,7 @@
 	{/snippet}
 </PageHeader>
 
+<Sheet open={formOpen} title={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name })} placement="center" size="lg" onclose={() => (formOpen = false)}>
 {#if formOpen}
 	<form class="sc-form" use:editForm={editId} onsubmit={save} aria-label={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name })}>
 		<SettingsCard title={editId === null ? t('settings.outsideLists.add') : t('settings.outsideLists.change', { name })}>
@@ -482,6 +484,7 @@
 		</SettingsCard>
 	</form>
 {/if}
+</Sheet>
 
 {#if !loaded}
 	<SkSettings rows={2} />
@@ -492,9 +495,9 @@
 	{#if lists.length === 0 && !formOpen}
 		<EmptyState icon="inbox" title={t('settings.outsideLists.none')} text={t('settings.outsideLists.noneText')} action={{ label: t('settings.outsideLists.add'), onclick: () => openForm(), icon: 'plus' }} />
 	{:else if lists.length}
-		<ul class="card rows lists-card" aria-label={t('settings.outsideLists.title')}>
+		<ul class="rows lists-card item-cards" aria-label={t('settings.outsideLists.title')}>
 			{#each withoutEditing(lists, formOpen ? editId : null) as l (l.id)}
-				<li class="list" data-testid="outside-list" data-edit-row={l.id}>
+				<li class="list item-card" data-testid="outside-list" data-edit-row={l.id}>
 					<div class="grow">
 						<div class="row" style="gap: var(--s-2)">
 							<b>{l.name}</b>
@@ -515,7 +518,7 @@
 						{/if}
 						{#if l.last_error}<p class="small bad-text" role="status">{l.last_error}</p>{/if}
 					</div>
-					<div class="row acts">
+					<div class="row acts item-acts">
 						<Button icon="refresh" type="button" onclick={() => syncNow(l)} disabled={busyId === l.id || !l.enabled} aria-busy={busyId === l.id}>{t('settings.outsideLists.readNow')}</Button>
 						<Button type="button" data-edit-change onclick={() => openForm(l)}>{t('settings.outsideLists.changeButton')}</Button>
 						<Button type="button" onclick={() => remove(l)} disabled={busyId === l.id}>{t('settings.outsideLists.remove')}</Button>
