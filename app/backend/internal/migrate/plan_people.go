@@ -57,7 +57,7 @@ func (b *builder) people(s *Snapshot) {
 				pp.Perms = append(pp.Perms, p)
 			}
 		}
-		add("ask", has("REQUEST") || pp.Role != "member")
+		add("ask", has("REQUEST") || has("REQUEST_MOVIE") && has("REQUEST_TV") || pp.Role != "member")
 		add("ask_four_k", has("REQUEST_4K") || has("REQUEST_4K_MOVIE") && has("REQUEST_4K_TV"))
 		add("auto_approve", has("AUTO_APPROVE") || has("AUTO_APPROVE_MOVIE"))
 		add("auto_approve_shows", has("AUTO_APPROVE") || has("AUTO_APPROVE_TV"))
@@ -72,6 +72,11 @@ func (b *builder) people(s *Snapshot) {
 			switch p {
 			case "ADMIN", "REQUEST", "AUTO_APPROVE", "AUTO_APPROVE_MOVIE", "AUTO_APPROVE_TV", "MANAGE_REQUESTS", "MANAGE_SETTINGS", "AUTO_APPROVE_4K", "REQUEST_4K":
 				continue
+			case "REQUEST_MOVIE", "REQUEST_TV":
+				// Both halves together became the ask permission above.
+				if has("REQUEST") || has("REQUEST_MOVIE") && has("REQUEST_TV") {
+					continue
+				}
 			case "REQUEST_4K_MOVIE", "REQUEST_4K_TV":
 				// Both halves together became the ask-for-4K permission above.
 				if has("REQUEST_4K_MOVIE") && has("REQUEST_4K_TV") {
