@@ -772,11 +772,14 @@ func (s *Service) adoptAlbums(ctx context.Context, lf mediafiles.LibraryFolder, 
 	return nil
 }
 
-// recordFoundTracks records unknown audio files in an artist's folder as found Files.
+// recordFoundTracks records unknown audio files in an artist's folder as
+// found Files: shown, never renamed, moved or deleted, filling no Slot.
 func (s *Service) recordFoundTracks(ctx context.Context, lf mediafiles.LibraryFolder, v mediafiles.Version, known map[string]bool, by domain.Actor) (int, error) {
-	db, n, pending := s.Store.Read(), 0, []*mediafiles.File{}
+	db := s.Store.Read()
+	var found []*mediafiles.File
 	for _, f := range listAudio(lf.Path, v.FolderName, maxArtistFiles) {
-		if known[strings.ToLower(f.Path)] {
+		low := strings.ToLower(f.Path)
+		if known[low] {
 			continue
 		}
 		var exists int
@@ -785,15 +788,10 @@ func (s *Service) recordFoundTracks(ctx context.Context, lf mediafiles.LibraryFo
 		if exists > 0 {
 			continue
 		}
+		known[low] = true
 		release := strings.TrimSuffix(path.Base(f.Path), path.Ext(f.Path))
-		pending = append(pending, &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(), Languages: []string{}, MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"})
-		if len(pending) >= rescanBatch {
-			m, err := flushFoundTracks(ctx, s, lf.ID, pending, known, by)
-			if n, pending = n+m, pending[:0]; err != nil {
-				return n, err
-			}
-		}
+		found = append(found, &mediafiles.File{SlotIDs: []int64{}, VersionID: v.ID, RelativePath: f.Path, Size: f.Size, AddedAt: s.now(), Languages: []string{},
+			MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"})
 	}
-	m, err := flushFoundTracks(ctx, s, lf.ID, pending, known, by)
-	return n + m, err
+	return s.saveFoundTracks(ctx, lf.ID, found, by)
 }

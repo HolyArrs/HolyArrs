@@ -367,30 +367,6 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 			for _, cf := range curFiles {
 				verKnown[strings.ToLower(cf.RelativePath)] = true
 			}
-			var pending []*mediafiles.File
-			flush := func() error {
-				if len(pending) == 0 {
-					return nil
-				}
-				if err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-					for _, f := range pending {
-						if _, err := database.Insert(tx, "files", f, by); err != nil {
-							return err
-						}
-					}
-					return nil
-				}); err != nil {
-					return err
-				}
-				for _, f := range pending {
-					low := strings.ToLower(f.RelativePath)
-					n++
-					known[low] = true
-					verKnown[low] = true
-				}
-				pending = pending[:0]
-				return nil
-			}
 			for _, vid := range unknown {
 				low := strings.ToLower(vid.Path)
 				if known[low] || verKnown[low] {
@@ -411,15 +387,12 @@ func (s *Service) recordFoundChunked(ctx context.Context, lf mediafiles.LibraryF
 					Quality: mediafiles.OwnedQuality(release, info), Languages: []string{},
 					MediaInfo: info, ReleaseName: &release, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
 				f.Languages = InspectedLanguages(info)
-				pending = append(pending, f)
-				if len(pending) >= rescanBatch {
-					if err := flush(); err != nil {
-						return err
-					}
+				if err := s.Store.Write(ctx, func(tx *sql.Tx) error { _, err := database.Insert(tx, "files", f, by); return err }); err != nil {
+					return err
 				}
-			}
-			if err := flush(); err != nil {
-				return err
+				n++
+				known[low] = true
+				verKnown[low] = true
 			}
 			return s.linkFoundMovie(ctx, curLF, curV, by)
 		}); err != nil {

@@ -3,6 +3,7 @@ package library
 import (
 	"context"
 	"database/sql"
+	"slices"
 	"strings"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -23,23 +24,32 @@ func adoptedFormat(abs, ext string) string {
 	return word
 }
 
-func flushFoundTracks(ctx context.Context, s *Service, lfID int64, pending []*mediafiles.File, known map[string]bool, by domain.Actor) (int, error) {
-	if len(pending) == 0 {
-		return 0, nil
-	}
-	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		for _, file := range pending {
-			if _, err := mediafiles.InsertFoundTx(ctx, tx, lfID, file, by); err != nil {
-				return err
+// saveFoundTracks saves found files up to rescanBatch at a time and says how
+// many it saved. A batch that fails is saved again file by file, so one bad
+// file never takes the ones before it along.
+func (s *Service) saveFoundTracks(ctx context.Context, lfID int64, found []*mediafiles.File, by domain.Actor) (int, error) {
+	save := func(files []*mediafiles.File) error {
+		return s.Store.Write(ctx, func(tx *sql.Tx) error {
+			for _, f := range files {
+				if _, err := mediafiles.InsertFoundTx(ctx, tx, lfID, f, by); err != nil {
+					return err
+				}
 			}
+			return nil
+		})
+	}
+	n := 0
+	for batch := range slices.Chunk(found, rescanBatch) {
+		if save(batch) == nil {
+			n += len(batch)
+			continue
 		}
-		return nil
-	})
-	if err != nil {
-		return 0, err
+		for one := range slices.Chunk(batch, 1) {
+			if err := save(one); err != nil {
+				return n, err
+			}
+			n++
+		}
 	}
-	for _, file := range pending {
-		known[strings.ToLower(file.RelativePath)] = true
-	}
-	return len(pending), nil
+	return n, nil
 }
