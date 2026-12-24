@@ -251,6 +251,7 @@ func (s *Sabnzbd) Add(ctx context.Context, r AddRequest) (string, error) {
 			if why := s.refusal(ctx, name); why != "" {
 				err = fmt.Errorf("%w: %s", errSabNo, why)
 			}
+			return "", releaseRefused{err.Error()}
 		}
 	} else {
 		q.Set("name", r.URL)
@@ -260,6 +261,8 @@ func (s *Sabnzbd) Add(ctx context.Context, r AddRequest) (string, error) {
 			if r.File, err = readNZBFor(ctx, r); err == nil {
 				return s.Add(ctx, r)
 			}
+		} else if errors.Is(err, errSabNo) {
+			return "", releaseRefused{err.Error()}
 		}
 	}
 	if err != nil {
@@ -272,7 +275,7 @@ func (s *Sabnzbd) Add(ctx context.Context, r AddRequest) (string, error) {
 		return "", fmt.Errorf("sabnzbd addurl: %w", err)
 	}
 	if len(out.IDs) == 0 || out.IDs[0] == "" {
-		return "", errors.New("sabnzbd refused the NZB")
+		return "", releaseRefused{"sabnzbd refused the NZB"}
 	}
 	return out.IDs[0], nil
 }

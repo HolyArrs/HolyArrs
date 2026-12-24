@@ -290,6 +290,9 @@ func (q *Qbittorrent) Add(ctx context.Context, r AddRequest) (string, error) {
 		if errors.As(err, &op) && op.Op == "dial" {
 			refused = true
 		}
+		if code == http.StatusUnsupportedMediaType {
+			return "", releaseRefused{"qbittorrent refused the torrent: " + err.Error()}
+		}
 		if !releasename.ValidInfoHash(hash) || refused || errors.Is(err, ErrAuth) {
 			return "", err
 		}
