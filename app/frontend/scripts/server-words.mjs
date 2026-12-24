@@ -57,6 +57,37 @@ const handLines = { 'Because you have {name}': 'suggest',
 	'{d} HolyArrs tries again on its own.': 'sources', 'Source {name}: {d}': 'health',
 	// health.go: the update line as History shows it, without the version in use.
 	'HolyArrs {version} is out': 'health',
+	// health.go, clear_waiting.go, downloader_kinds.go, save_folder.go, ip_check.go, plugin_check.go and states.go: check messages put together from a name or a count.
+	...Object.fromEntries([
+		'Downloader {name} does not answer',
+		'Downloader {name} does not answer: {d}',
+		'Downloader {name} turned down the sign-in',
+		'Downloader {name} turned down the sign-in: {d}',
+		'Downloader {name} answers, but every download on it stopped at the same time. Check its internet connection (a VPN, for example). Their stall clocks wait until one moves',
+		'Library folder {name} cannot be reached (is the disk or share mounted?)',
+		'Library folder {name} is not a folder',
+		'HolyArrs cannot write to the Library folder {name}',
+		'Library folder {name} is on another disk or mount than the downloads, so imports are copied, not hardlinked (each file takes its space twice while it seeds); to hardlink, put the downloads and this folder on one disk and one mount',
+		"1 download waits because its Downloader can't use the files: is the share mounted? Once it is, recheck it in the Downloader (or use Check again on the Downloads page).",
+		"{n} downloads wait because their Downloader can't use the files: is the share mounted? Once it is, recheck them in the Downloader (or use Check again on the Downloads page).",
+		'/config is not mapped to a folder or named volume, so it lives in an anonymous volume and everything is lost when the container is removed or recreated. Stop the container, copy it out with docker cp, then map /config and copy it back in',
+		'/config is not mapped to a folder or named volume, so it lives in the container itself and everything is lost when the container is removed or recreated. Stop the container, copy it out with docker cp, then map /config and copy it back in',
+		'The backups folder cannot be read',
+		'The last scheduled backup failed: {d}',
+		'There is no backup yet',
+		'The newest backup is from {date}',
+		'1 imported download is still waiting to be cleared from its Downloader. HolyArrs tries again on its own',
+		'{n} imported downloads are still waiting to be cleared from their Downloader. HolyArrs tries again on its own',
+		'{d}; the last try said: {why}',
+		'Sources find Usenet downloads, but no Usenet Downloader is set up, so none can be sent',
+		'Sources find torrent downloads, but no torrent Downloader is set up, so none can be sent',
+		'Sources find {kind} downloads, but no {kind} Downloader is set up, so none can be sent',
+		"{name} has no save folder set, so HolyArrs can't import its finished downloads. Add a path pair in Settings > Downloaders, or set HOLYARRS_SAVE_PATH",
+		'{name} downloads from the same public address as HolyArrs, so no separate VPN is in front of it',
+		'could not check the last download ({d}); it went in unchecked, or waits in Review when you chose to hold',
+		'It does not answer; HolyArrs tries again on its own. The log has the details.',
+		'The last refresh failed. The log has the details.',
+	].map((l) => [l, 'health'])),
 	// music explore_trending_music.go, explore_lists.go and explore_today.go: New & Popular's row lines and the words on its cards.
 	...Object.fromEntries(['Albums and EPs out in the last 7 days: charting, or by artists many people listen to', 'The most played new songs right now; each one asks for its album',
 		'New songs on the chart from the last two months; each one asks for its album', 'Albums, EPs and singles from artists in your Library, out in the last 90 days',
@@ -596,6 +627,7 @@ for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t
 	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{"([^"]+)", \[\]string/gm)) say(m[1], 'sources');
 	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about, 'sources');
 	for (const m of read('sources/health.go').matchAll(/Text: "([^"]+)"[,}]/g)) say(m[1], 'sources');
+	for (const m of read('sources/bot_check.go').matchAll(/^\tBlock\w+:\s+"([^"]+)",/gm)) say(m[1], 'sources');
 	// Why a Source or a subtitle site rests (reasonText and siteReason).
 	for (const m of read('sources/health.go').matchAll(/^\tKind\w+:\s+"([^"]+\.)",/gm)) say(m[1], 'sources');
 	for (const m of read('health/states.go').matchAll(/^\t"\w+":\s+"([^"]+\.)",/gm)) say(m[1], 'health');

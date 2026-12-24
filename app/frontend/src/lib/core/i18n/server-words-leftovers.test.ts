@@ -49,6 +49,15 @@ describe('the lines of the second Spanish audit (#2220)', () => {
 		expect(serverWords('#1 Crush')).toBe('#1 Crush');
 	});
 
+	it('knows the health checks that name a Downloader, a folder or a count (#2637)', () => {
+		spanish();
+		expect(serverWords('Downloader qBittorrent does not answer')).toBe('es:Downloader qBittorrent does not answer');
+		expect(serverWords('Downloader NZBGet does not answer: No answer in time. Check the address, and that no firewall is in the way.')).toBe('es:Downloader NZBGet does not answer: es:No answer in time. Check the address, and that no firewall is in the way.');
+		for (const line of ['Library folder /tv cannot be reached (is the disk or share mounted?)', 'HolyArrs cannot write to the Library folder /tv', 'There is no backup yet', 'The newest backup is from 2026-12-01',
+			'3 imported downloads are still waiting to be cleared from their Downloader. HolyArrs tries again on its own; the last try said: refused', 'Sources find slsk downloads, but no slsk Downloader is set up, so none can be sent'])
+			expect(serverWords(line), line).toMatch(/^es:/);
+	});
+
 	it('reads the whole could-not-be-placed line, and the trailer reader time', () => {
 		spanish();
 		expect(serverWords('The file for S02E15 could not be placed: The Blacklist (2013) by clean name and year; holds S02E15; a sample, not the full video (it plays 3 minutes).'))

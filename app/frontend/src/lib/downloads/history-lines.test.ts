@@ -290,7 +290,7 @@ describe('another language (#2637)', () => {
 	it('keeps the name where English says "it"', () => {
 		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to it');
 		spanish();
-		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to Plex.');
+		expect(broken('media_server:1', 'Plex', 'HolyArrs could not connect to Plex.')).toBe('HolyArrs could not connect to Plex');
 	});
 
 	it('words your own add and ask as whole lines, and stands you alone as You', () => {
