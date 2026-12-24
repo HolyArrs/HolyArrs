@@ -173,11 +173,11 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	} else if vid != 0 {
 		missing := []int{}
 		if len(want) > 0 || len(eps) == 0 {
-			if missing, err = notKept(ctx, db, tid, want); err != nil {
+			if missing, err = notKept(ctx, db, tid, vid, want, s.now()); err != nil {
 				return Result{}, err
 			}
 		}
-		missingEps, err := episodesNotKept(ctx, db, tid, eps)
+		missingEps, err := episodesNotKept(ctx, db, tid, vid, eps, s.now())
 		if err != nil {
 			return Result{}, err
 		}
@@ -420,8 +420,13 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 
 // notKept lists which of the wanted seasons (empty: every season but
 // specials) a show in the Library does not keep up to date. A show whose
-// own switch is off keeps none.
-func notKept(ctx context.Context, db querier, titleID int64, want []int) ([]int, error) {
+// own switch is off keeps none, so an ask for it turns it on when approved.
+// In a show that follows new episodes, a season that has finished airing,
+// with a file in the ask's copy (versionID) for every episode, is held
+// already whatever its own switch says: a show added from disk follows
+// only new episodes at first. A season with episodes still to air, or
+// with no air date yet, is asked for, so they come.
+func notKept(ctx context.Context, db querier, titleID, versionID int64, want []int, now time.Time) ([]int, error) {
 	if len(want) == 0 {
 		var err error
 		if want, err = regularSeasons(ctx, db, titleID); err != nil {
@@ -445,11 +450,32 @@ func notKept(ctx context.Context, db querier, titleID int64, want []int) ([]int,
 		if err != nil {
 			return nil, err
 		}
-		if !keep || !showKeep {
-			out = append(out, n)
+		if showKeep {
+			if keep {
+				continue
+			}
+			held, err := seasonHeld(ctx, db, titleID, versionID, n, now)
+			if err != nil {
+				return nil, err
+			}
+			if held {
+				continue
+			}
 		}
+		out = append(out, n)
 	}
 	return out, nil
+}
+
+// seasonHeld says whether season n has finished airing (no episode still
+// to come or with no air date yet) and every episode has a file in the
+// Version versionID.
+func seasonHeld(ctx context.Context, db querier, titleID, versionID int64, n int, now time.Time) (bool, error) {
+	var airing int
+	if err := db.QueryRowContext(ctx, seasonAiringSQL, titleID, n, database.FormatTime(now)).Scan(&airing); err != nil || airing > 0 {
+		return false, err
+	}
+	return showReady(ctx, db, titleID, versionID, []int{n}, nil, now)
 }
 
 // showReady says whether every aired episode of the seasons (empty: every

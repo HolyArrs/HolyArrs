@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"slices"
 	"strings"
+	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
@@ -102,8 +103,10 @@ func widenParts(a *domain.Ask, want []int, wantEps []domain.AskEpisodes) {
 
 // episodesNotKept lists which single episodes a show in the Library does
 // not keep up to date yet (the show, its season and the episode must all
-// be kept). An episode the Library does not know yet is asked for.
-func episodesNotKept(ctx context.Context, db querier, titleID int64, eps []domain.AskEpisodes) ([]domain.AskEpisodes, error) {
+// be kept). In a show that follows new episodes, an aired one with a file
+// in the ask's copy (versionID) is left out too. An episode the Library
+// does not know yet is asked for.
+func episodesNotKept(ctx context.Context, db querier, titleID, versionID int64, eps []domain.AskEpisodes, now time.Time) ([]domain.AskEpisodes, error) {
 	var showKeep bool
 	if err := db.QueryRowContext(ctx, episodesNotKeptSQL, titleID).Scan(&showKeep); err != nil {
 		return nil, err
@@ -118,9 +121,20 @@ func episodesNotKept(ctx context.Context, db querier, titleID int64, eps []domai
 			if err != nil && !errors.Is(err, sql.ErrNoRows) {
 				return nil, err
 			}
-			if !keep || !showKeep {
-				missing = append(missing, n)
+			if showKeep {
+				if keep {
+					continue
+				}
+				// An aired episode with a file in the ask's copy is held already.
+				held, err := showReady(ctx, db, titleID, versionID, nil, []domain.AskEpisodes{{Season: e.Season, Episodes: []int{n}}}, now)
+				if err != nil {
+					return nil, err
+				}
+				if held {
+					continue
+				}
 			}
+			missing = append(missing, n)
 		}
 		if len(missing) > 0 {
 			out = append(out, domain.AskEpisodes{Season: e.Season, Episodes: missing})

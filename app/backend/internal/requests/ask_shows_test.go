@@ -4,6 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"errors"
+	"slices"
 	"strconv"
 	"strings"
 	"sync"
@@ -183,6 +184,126 @@ func TestShowAskForSeasonsNotKeptYet(t *testing.T) {
 	if k := seasonKeeps(t, r.st, tid); !k[1] || !k[2] || k[0] {
 		t.Fatalf("season switches %v", k)
 	}
+}
+
+// A show added from disk follows only new episodes, so its older seasons
+// are not kept up to date. A season that has finished airing, with a file
+// for every episode, is held all the same: a whole-show ask, as a Plex
+// watchlist makes, asks only for the rest. A single aired episode with a
+// file is held too. A season with one of its aired episodes missing is
+// still asked for, and so is a season with an episode still to air or with
+// no air date yet. Only files in the ask's own copy count. A show whose own
+// switch is off is asked for as before, so approval turns it on.
+func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
+	ctx := context.Background()
+	exec := func(t *testing.T, r *rig, q string, args ...any) int64 {
+		t.Helper()
+		var changed int64
+		err := r.st.Write(ctx, func(tx *sql.Tx) error {
+			res, err := tx.Exec(q, args...)
+			if err == nil {
+				changed, err = res.RowsAffected()
+			}
+			return err
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		return changed
+	}
+	onDisk := func(t *testing.T, eps ...[2]int) (*rig, int64) {
+		t.Helper()
+		r := showRig(t)
+		tid, _, err := shows.New(r.svc.Library).AddShow(ctx, "tmdb:100", shows.ShowAddOptions{Seasons: library.SeasonsFuture}, domain.System)
+		if err != nil {
+			t.Fatal(err)
+		}
+		exec(t, r, "UPDATE parts SET keep_up_to_date = 0 WHERE title_id = ?", tid)
+		for _, e := range eps {
+			if n := exec(t, r, `UPDATE slots SET state = 'in_library' WHERE item_id = (SELECT i.id FROM items i JOIN parts p ON p.id = i.part_id
+				WHERE p.title_id = ? AND p.number = ? AND json_extract(i.numbers, '$.episode') = ?)`, tid, e[0], e[1]); n != 1 {
+				t.Fatalf("S%02dE%02d in: %d rows", e[0], e[1], n)
+			}
+		}
+		return r, tid
+	}
+	asks := func(t *testing.T, r *rig, want ...int) {
+		t.Helper()
+		res, err := r.svc.AskShow(ctx, r.ana, "tmdb:100", nil)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !slices.Equal(res.Ask.Seasons, want) {
+			t.Fatalf("seasons asked %v, want %v", res.Ask.Seasons, want)
+		}
+	}
+	inLibrary := func(t *testing.T, r *rig, seasons []int, eps []domain.AskEpisodes) {
+		t.Helper()
+		var in *InLibraryError
+		if res, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", seasons, eps); !errors.As(err, &in) || !in.Ready {
+			t.Fatalf("%v %v: want in the Library and ready, got %v (asked %v %v)", seasons, eps, err, res.Ask.Seasons, res.Ask.Episodes)
+		}
+	}
+
+	t.Run("a finished season in", func(t *testing.T) {
+		r, _ := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		inLibrary(t, r, nil, []domain.AskEpisodes{{Season: 1, Episodes: []int{2}}})
+		inLibrary(t, r, []int{1}, nil)
+		asks(t, r, 2)
+	})
+	t.Run("one of two aired episodes in", func(t *testing.T) {
+		r, _ := onDisk(t, [2]int{1, 1})
+		asks(t, r, 1, 2)
+	})
+	t.Run("a season still airing", func(t *testing.T) {
+		// Season 2's aired episode is in, but its second airs later.
+		r, _ := onDisk(t, [2]int{1, 1}, [2]int{1, 2}, [2]int{2, 1})
+		asks(t, r, 2)
+	})
+	t.Run("an episode with no air date yet", func(t *testing.T) {
+		r, tid := onDisk(t, [2]int{1, 1})
+		if n := exec(t, r, `UPDATE items SET air_date = NULL, air_day = NULL WHERE title_id = ? AND part_id = (SELECT id FROM parts WHERE title_id = ? AND number = 1)
+			AND json_extract(numbers, '$.episode') = 2`, tid, tid); n != 1 {
+			t.Fatalf("S01E02 undated: %d rows", n)
+		}
+		asks(t, r, 1, 2)
+	})
+	t.Run("the show's own switch off", func(t *testing.T) {
+		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		exec(t, r, "UPDATE titles SET keep_up_to_date = 0 WHERE id = ?", tid)
+		asks(t, r, 1, 2)
+		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		exec(t, r, "UPDATE titles SET keep_up_to_date = 0 WHERE id = ?", tid)
+		if res, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", nil, []domain.AskEpisodes{{Season: 1, Episodes: []int{2}}}); err != nil || len(res.Ask.Episodes) != 1 {
+			t.Fatalf("episode 2 of season 1 on a show switched off: %v", err)
+		}
+	})
+	t.Run("every season in", func(t *testing.T) {
+		// Season 2's second episode has aired too.
+		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2}, [2]int{2, 1}, [2]int{2, 2})
+		day := r.clock.AddDate(0, 0, -1)
+		if n := exec(t, r, `UPDATE items SET air_date = ?, air_day = ? WHERE title_id = ? AND part_id = (SELECT id FROM parts WHERE title_id = ? AND number = 2)
+			AND json_extract(numbers, '$.episode') = 2`, database.FormatTime(day), day.Format("2006-01-02"), tid, tid); n != 1 {
+			t.Fatalf("S02E02 aired: %d rows", n)
+		}
+		inLibrary(t, r, nil, nil)
+	})
+	t.Run("files only in the other copy", func(t *testing.T) {
+		// Season 1 is in the plain copy; a 4K copy has none of it.
+		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		uhd, err := r.svc.AskShowFourK(ctx, r.bo, "tmdb:100", []int{2}, nil, false)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if _, err := r.svc.Approve(ctx, uhd.Ask.ID, r.luis, ApproveOptions{}); err != nil {
+			t.Fatal(err)
+		}
+		exec(t, r, "UPDATE parts SET keep_up_to_date = 0 WHERE title_id = ?", tid)
+		res, err := r.svc.AskShowFourK(ctx, r.ana, "tmdb:100", []int{1}, nil, false)
+		if err != nil || !slices.Equal(res.Ask.Seasons, []int{1}) {
+			t.Fatalf("4K season 1 with files only in the plain copy: %v", err)
+		}
+	})
 }
 
 func TestShowAskReadyWhenEveryAiredEpisodeIsIn(t *testing.T) {

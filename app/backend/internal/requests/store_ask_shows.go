@@ -19,3 +19,8 @@ const (
 		AND EXISTS (SELECT 1 FROM items i CROSS JOIN slots sl ON sl.item_id = i.id WHERE i.title_id = asks.title_id AND sl.state IN ('in_library', 'better_wanted'))
 		ORDER BY id`
 )
+
+// seasonAiringSQL counts the episodes of a season still to air, an episode
+// with no air date yet among them, as keeping a show up to date does.
+const seasonAiringSQL = `SELECT count(*) FROM items i JOIN parts p ON p.id = i.part_id
+	WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND p.number = ? AND (i.air_date IS NULL OR i.air_date > ?)`
