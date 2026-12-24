@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: 더 빨라진 대형 라이브러리, 제대로 작동하는 앱 내 업데이트.** 라이브러리가 커도 홈, 라이브러리 통계, 업데이트에 걸리는 시간이 훨씬 줄고, 앱에서 설치한 업데이트가 그대로 유지되며, 검색이 더 나은 릴리스를 고릅니다. [새로운 기능](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: 더 빨라진 대형 라이브러리, 더 많아진 내 언어 지원.** 다시 스캔, 가져오기, 설정에 걸리는 시간이 훨씬 줄고, 시즌 이름으로 시즌을 표시한 파일이 올바른 에피소드에 연결되며, 작품에 연결된 영화, 시리즈, 아티스트를 바꿀 수 있습니다. [새로운 기능](https://holyarrs.com/whats-new/)
 
 > HolyArrs의 모든 포스터, 예고편, 평점은 제가 직접 운영하고 비용을 내는 서버에서 와요. 그래서 모두에게 무료로 유지돼요. HolyArrs 덕분에 영화 보는 밤이 조금 더 즐거워졌다면, 후원으로 우리 모두의 불을 계속 밝혀 주세요 💛
 >

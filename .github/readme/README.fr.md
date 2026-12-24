@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: grandes bibliothèques plus rapides, mises à jour dans l'app qui fonctionnent.** Accueil, Statistiques de la bibliothèque et les mises à jour prennent bien moins de temps avec une grande bibliothèque, une mise à jour installée depuis l'app reste installée, et les recherches choisissent de meilleures releases. [Quoi de neuf](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: plus rapide avec les grandes bibliothèques, davantage de l'app dans votre langue.** Les analyses, les imports et les Paramètres prennent bien moins de temps, les fichiers qui désignent une saison par son nom arrivent sur le bon épisode, et vous pouvez changer le film, la série ou l'artiste auquel un titre est associé. [Quoi de neuf](https://holyarrs.com/whats-new/)
 
 > Chaque affiche, bande-annonce et note de ton HolyArrs vient d'un serveur que je fais tourner et que je paie moi-même, pour qu'il reste gratuit pour tout le monde. Si HolyArrs a rendu ta soirée film un peu meilleure, un sponsor garde la lumière allumée pour nous tous 💛
 >

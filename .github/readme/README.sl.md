@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponzorji"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: hitrejše velike knjižnice, delujoče posodobitve v aplikaciji.** Pri veliki knjižnici se Domov in Statistika knjižnice odpreta veliko hitreje, posodobitve pa trajajo veliko manj časa. Posodobitev, nameščena kar iz aplikacije, ostane nameščena, iskanja pa izberejo boljše izdaje. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: hitrejše velike knjižnice, več aplikacije v tvojem jeziku.** Ponovni pregledi, uvozi in Nastavitve potrebujejo veliko manj časa, datoteke, ki sezono imenujejo z njenim imenom, pristanejo na pravi epizodi, in lahko spremeniš, s katerim filmom, serijo ali izvajalcem se naslov ujema. [Poglej, kaj je novega](https://holyarrs.com/whats-new/)
 
 > Vsak plakat, napovednik in ocena v tvojem HolyArrsu prihaja s strežnika, ki ga sam vzdržujem in plačujem, da ostane brezplačen za vse. Če ti je HolyArrs vsaj malo polepšal filmski večer, sponzorstvo vsem nam prižge luči 💛
 >

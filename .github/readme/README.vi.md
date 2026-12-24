@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: thư viện lớn nhanh hơn, cập nhật trong ứng dụng hoạt động tốt.** Trang chủ, Thống kê Thư viện và việc cập nhật tốn ít thời gian hơn nhiều với thư viện lớn, bản cập nhật cài từ trong ứng dụng được giữ nguyên, và các lượt tìm chọn được bản phát hành tốt hơn. [Xem có gì mới](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: thư viện lớn nhanh hơn, thêm nhiều phần ứng dụng bằng ngôn ngữ của bạn.** Quét lại, nhập và Cài đặt tốn ít thời gian hơn nhiều, tệp gọi mùa bằng tên mùa sẽ vào đúng tập, và bạn có thể đổi phim lẻ, phim bộ hoặc nghệ sĩ mà một tựa được khớp. [Xem có gì mới](https://holyarrs.com/whats-new/)
 
 > Mọi poster, trailer và điểm đánh giá trong HolyArrs của bạn đều đến từ một máy chủ do chính tôi vận hành và trả tiền, để nó luôn miễn phí cho mọi người. Nếu HolyArrs làm buổi xem phim của bạn vui hơn một chút, một lượt tài trợ sẽ giúp giữ đèn sáng cho tất cả chúng ta 💛
 >
