@@ -6,14 +6,22 @@ import (
 )
 
 // SameShow reports whether two looked-up shows are the same show: they
-// share a TVDB or IMDb id (TVMaze lists both).
+// share a TVDB or IMDb id (TVMaze lists both), or a TMDB id that is not
+// a copied TVDB or TVMaze id on either side.
 func SameShow(a, b Show) bool {
 	for _, k := range []string{"tvdb", "imdb"} {
 		if a.IDs[k] != "" && a.IDs[k] == b.IDs[k] {
 			return true
 		}
 	}
+	if id := a.IDs["tmdb"]; id != "" && id == b.IDs["tmdb"] && !copiedTMDBID(a.IDs, id) && !copiedTMDBID(b.IDs, id) {
+		return true
+	}
 	return false
+}
+
+func copiedTMDBID(ids map[string]string, tmdb string) bool {
+	return tmdb != "" && (tmdb == ids["tvdb"] || tmdb == ids["tvmaze"])
 }
 
 // AddAirTimes gives the episodes of sh that only have an air day (TMDB and

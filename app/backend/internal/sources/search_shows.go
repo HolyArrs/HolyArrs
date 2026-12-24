@@ -209,12 +209,13 @@ func (set showSet) ref() mediafiles.TitleRef {
 // sourceIDRule marks a Release matched by the id its Source gave.
 const sourceIDRule = "source_id"
 
-// sameID says the ids a Source gives for a release are this show's (TVDB
-// or IMDb), so the release is the show's even when its name or year is not.
+// sameID says the ids a Source gives for a release are this show's (TVDB,
+// IMDb or TMDB), so the release is the show's even when its name or year is not.
 func (set showSet) sameID(it Item) bool {
 	tvdb, _ := strconv.Atoi(set.ti.SourceIDs["tvdb"])
+	tmdb, _ := strconv.Atoi(set.ti.SourceIDs["tmdb"])
 	imdb := strings.TrimLeft(strings.TrimPrefix(set.ti.SourceIDs["imdb"], "tt"), "0")
-	return it.TVDB > 0 && it.TVDB == tvdb || it.IMDb != "" && it.IMDb == imdb
+	return it.TVDB > 0 && it.TVDB == tvdb || it.IMDb != "" && it.IMDb == imdb || it.TMDb > 0 && it.TMDb == tmdb
 }
 
 // labels names each episode Slot, like S01E02.
