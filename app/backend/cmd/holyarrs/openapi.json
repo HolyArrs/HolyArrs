@@ -6925,6 +6925,10 @@
             "description": "Off stops subtitle search for every show, whatever its own wish says.",
             "type": "boolean"
           },
+          "sync_found": {
+            "description": "On lets a Sync fix change subtitles another app left beside the video. Off refuses them with a 409.",
+            "type": "boolean"
+          },
           "sync_from_fps": {
             "description": "The frame rate a Sync fix offers to change from first (25).",
             "maximum": 120,
@@ -38517,7 +38521,7 @@
                 }
               }
             },
-            "description": "Not a subtitle file beside the video, or a bad fix."
+            "description": "Not a subtitle file beside the video, another app's subtitle while sync_found is off, or a bad fix."
           }
         },
         "summary": "Fix subtitle timing",
@@ -38572,7 +38576,7 @@
                 }
               }
             },
-            "description": "Not a subtitle file beside the video, no Sync fix to undo, or the text from before is no longer in the holding folder."
+            "description": "Not a subtitle file beside the video, no Sync fix to undo, the text from before is no longer in the holding folder, or another app replaced its own subtitle after the fix."
           }
         },
         "summary": "Undo a subtitle timing fix",
