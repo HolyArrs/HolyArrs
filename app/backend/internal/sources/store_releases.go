@@ -494,6 +494,9 @@ func latestSearchJobs(ctx context.Context, db *sql.DB, titleID int64, filters []
 		}
 		jobIDs = append(jobIDs, id)
 	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	return jobIDs, nil
 }
 

@@ -15,8 +15,8 @@ type homeRevision struct {
 }
 
 // HomeTag preserves the revision for observed queue, sign-in or provider cache
-// writes that changed only jobs, schedules, sessions or lookup_cache. All other
-// commits invalidate it.
+// writes that changed only jobs, schedules, sessions, known_places or
+// lookup_cache. All other commits invalidate it.
 // An empty tag means a relevant commit is in progress.
 func (s *Store) HomeTag() string {
 	if s == nil || s.main == nil {
@@ -66,7 +66,7 @@ func (w *homeWrite) record(change sqlite.SQLitePreUpdateData) {
 		case "files", "versions", "slots", "titles":
 			w.library, w.other = true, true
 			return
-		case "jobs", "schedules", "sessions", "lookup_cache":
+		case "jobs", "schedules", "sessions", "known_places", "lookup_cache":
 			w.ignored = true
 			return
 		}

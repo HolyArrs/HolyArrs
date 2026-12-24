@@ -156,7 +156,7 @@ func stepLimits(rows []obj) map[string]mediafiles.SizeLimit {
 	}
 	for _, row := range rows {
 		q, _ := row["quality"].(obj)
-		step := library.QualityStep(cmpOr(strOf(q["name"]), strOf(row["title"])))
+		step := library.SizeStep(cmpOr(strOf(q["name"]), strOf(row["title"])))
 		if !ladder[step] {
 			continue
 		}
