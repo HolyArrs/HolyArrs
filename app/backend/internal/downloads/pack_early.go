@@ -107,14 +107,7 @@ func earlyPack(dr domain.Downloader, d domain.Download) bool {
 	return dr.Adapter == "qbittorrent" && dr.Protocol == "torrent" && d.PackFiles == nil && len(d.SlotIDs) > 1 && !domain.HasLinkPair(dr.PathMap)
 }
 
-// packEarly runs for a multi-episode torrent that is still downloading. It
-// puts the lowest unfinished episode files first in the Downloader, records
-// each file's progress on the Download, and asks for an Import when another
-// episode file has completed. The Import places only the episodes whose file
-// is complete (see importer.earlyReady) and leaves the others downloading.
-// A torrent kept in qBittorrent's folder for incomplete torrents is fetched
-// in order too, but imported only when it finishes (see inTempFolder).
-// It never fails the Download: any problem waits for the next pass.
+// keepEarlyMarks forgets the marks of downloads that are no longer active.
 func (m *Manager) keepEarlyMarks(dls []domain.Download) {
 	m.mu.Lock()
 	defer m.mu.Unlock()
@@ -136,6 +129,14 @@ func (m *Manager) keepEarlyMarks(dls []domain.Download) {
 	}
 }
 
+// packEarly runs for a multi-episode torrent that is still downloading. It
+// puts the lowest unfinished episode files first in the Downloader, records
+// each file's progress on the Download, and asks for an Import when another
+// episode file has completed. The Import places only the episodes whose file
+// is complete (see importer.earlyReady) and leaves the others downloading.
+// A torrent kept in qBittorrent's folder for incomplete torrents is fetched
+// in order too, but imported only when it finishes (see inTempFolder).
+// It never fails the Download: any problem waits for the next pass.
 func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain.Download, e Engine, st settings) {
 	if !st.earlyEpisodes || !earlyPack(dr, *d) || (st.failDangerous && len(d.FilesSeen) == 0) {
 		return

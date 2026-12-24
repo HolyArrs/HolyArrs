@@ -305,6 +305,7 @@ func (h *LiveHub) publishEvent(topic, key string, data any, aud LiveAudience, on
 		b, _ = json.Marshal(map[string]string{"error": err.Error()})
 	}
 	h.mu.Lock()
+	defer h.mu.Unlock()
 	h.next++
 	e := LiveEvent{ID: h.next, Topic: topic, Data: b, Key: key, aud: aud, only: only}
 	if h.tap != nil {
@@ -322,13 +323,12 @@ func (h *LiveHub) publishEvent(topic, key string, data any, aud LiveAudience, on
 			h.evicted = out.ID
 		}
 	}
-	var dlClients []*liveClient
 	for c := range h.clients {
 		if !e.visible(c.who) {
 			continue
 		}
 		if topic == LiveTopicDL {
-			dlClients = append(dlClients, c)
+			c.offer(e, h.opt.Merge)
 			continue
 		}
 		select {
@@ -337,10 +337,6 @@ func (h *LiveHub) publishEvent(topic, key string, data any, aud LiveAudience, on
 			delete(h.clients, c)
 			c.drop()
 		}
-	}
-	h.mu.Unlock()
-	for _, c := range dlClients {
-		c.offer(e, h.opt.Merge)
 	}
 	return e.ID
 }
