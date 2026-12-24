@@ -11,6 +11,7 @@
 	import Poster from '#lib/ui/Poster.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import PlayDays from './PlayDays.svelte';
+	import { qualityLine } from './playback-quality.ts';
 	import StreamDetails from './StreamDetails.svelte';
 	import type { PlayDay } from './play-days.ts';
 	import type { ComponentProps } from 'svelte';
@@ -143,10 +144,7 @@
 	}
 
 	function streamSummary(play: Play): string {
-		const source = play.details?.source_resolution?.toUpperCase() ?? '';
-		const output = play.details?.output_height ? play.details.output_height + 'p' : '';
-		const quality = [source, output].filter(Boolean).join(' → ');
-		return [methodLabel(play.method), quality, play.details?.hardware ? 'HW' : ''].filter(Boolean).join(' · ');
+		return [methodLabel(play.method), qualityLine(play.details), play.details?.hardware ? 'HW' : ''].filter(Boolean).join(' · ');
 	}
 
 	function positionOf(play: Play): number {
