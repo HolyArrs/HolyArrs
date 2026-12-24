@@ -341,24 +341,6 @@ func updateCountsTx(tx *sql.Tx, releaseID int64, seeders, peers *int) error {
 	return err
 }
 
-// updateFlagsTx keeps the indexer flags a stored Release was judged with, so
-// the File imported from it scores the same: a site can start or end a
-// freeleech between two reads of its feed.
-func updateFlagsTx(tx *sql.Tx, releaseID int64, it Item) error {
-	marks := map[string]any{mediafiles.SourceFlagsKey: nil, freeleechKey: nil, doubleUploadKey: nil}
-	if len(it.Flags) > 0 {
-		marks[mediafiles.SourceFlagsKey] = it.Flags
-	}
-	if it.Freeleech {
-		marks[freeleechKey] = true
-	}
-	if it.DoubleUpload {
-		marks[doubleUploadKey] = true
-	}
-	_, err := tx.Exec("UPDATE releases SET parsed = json_patch(parsed, json(?)) WHERE id = ?", jsonText(marks), releaseID)
-	return err
-}
-
 // insertReleaseTx stores a new Release and returns its id.
 func insertReleaseTx(tx *sql.Tx, rel *domain.Release, by domain.Actor) (int64, error) {
 	return database.Insert(tx, "releases", rel, by)
