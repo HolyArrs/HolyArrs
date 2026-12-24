@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: büyük kütüphaneler daha hızlı, uygulama içi güncellemeler çalışıyor.** Ana sayfa, Kütüphane istatistikleri ve güncellemeler büyük bir kütüphanede çok daha az zaman alıyor, uygulama içinden yüklenen güncelleme yüklü kalıyor ve aramalar daha iyi sürümler seçiyor. [Yenilikler](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: büyük kütüphaneler daha hızlı, uygulamanın daha fazlası senin dilinde.** Yeniden taramalar, içe aktarmalar ve Ayarlar çok daha az zaman alıyor, sezonu adıyla belirten dosyalar doğru bölüme yerleşiyor ve bir yapımın eşleştiği filmi, diziyi veya sanatçıyı değiştirebiliyorsun. [Yenilikler](https://holyarrs.com/whats-new/)
 
 > HolyArrs'ındaki her afiş, fragman ve puan, kendim çalıştırıp ödediğim bir sunucudan geliyor; böylece herkes için ücretsiz kalıyor. HolyArrs film gecene biraz güzellik kattıysa, sponsor olmak hepimiz için ışıkları açık tutar 💛
 >

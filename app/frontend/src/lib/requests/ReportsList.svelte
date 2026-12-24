@@ -96,7 +96,7 @@
 		if (ended.length === 1) {
 			const [e] = ended;
 			if (e.kind === 'none') toasts.push(t('requests.reports.noBetter', { name: e.name }), 'info', { body: t('requests.reports.nothingYet') });
-			else if (e.kind === 'failed') toasts.push(t('requests.reports.searchFailed', { name: e.name }), 'fail', e.error ? { body: e.error } : {});
+			else if (e.kind === 'failed') toasts.push(t('requests.reports.searchFailed', { name: e.name }), 'fail', e.error ? { body: serverWords(e.error) } : {});
 			else toasts.push(t('requests.reports.anotherFound', { name: e.name }), 'ok');
 		} else if (ended.length > 1) {
 			const found = ended.filter((e) => e.kind === 'found').length;

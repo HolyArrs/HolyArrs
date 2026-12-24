@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: snabbare stora bibliotek, fungerande uppdateringar i appen.** Hem, Biblioteksstatistik och uppdateringar tar mycket mindre tid med ett stort bibliotek, en uppdatering som installeras i appen förblir installerad, och sökningar väljer bättre releaser. [Se vad som är nytt](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: snabbare med stora bibliotek, mer av appen på ditt språk.** Omskanningar, importer och Inställningar tar mycket mindre tid, filer som anger en säsong med dess namn hamnar på rätt avsnitt, och du kan ändra vilken film, serie eller artist en titel är matchad mot. [Se vad som är nytt](https://holyarrs.com/whats-new/)
 
 > Varje affisch, trailer och betyg i ditt HolyArrs kommer från en server som jag driver och betalar själv, så att det förblir gratis för alla. Om HolyArrs har gjort filmkvällen lite bättre håller en sponsor lamporna tända för oss alla 💛
 >
