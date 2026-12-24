@@ -2949,5 +2949,9 @@
 	"server.updates.an-update-is-being-installed-try": "an update is being installed; try again when it is done",
 	"server.updates.only-the-owner-can-put-back": "only the owner can put back the data from before the update",
 	"server.updates.the-backup-from-before-the-update": "the backup from before the update is not ready yet; try again in a few minutes, or see the log",
-	"server.updates.the-older-version-cannot-read-the": "the older version cannot read the data from before the update, so nothing was changed; see the log"
+	"server.updates.the-older-version-cannot-read-the": "the older version cannot read the data from before the update, so nothing was changed; see the log",
+	"server.library.this-file-belongs-to-a-movie": "this file belongs to a movie that is in the Library now, so it stays with it",
+	"server.library.this-file-is-in-the-library": "this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this",
+	"server.library.the-folder-the-tidy-made-for": "the folder the tidy made for this file is not there; check that its drive is connected, then undo again",
+	"server.library.this-file-is-no-longer-where": "this file is no longer where the tidy put it, so there is nothing to put back"
 }

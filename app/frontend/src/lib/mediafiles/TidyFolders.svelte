@@ -107,6 +107,13 @@
 	}
 </script>
 
+{#snippet failures()}
+	<div class="tp-msg bad" role="alert" data-testid="tidy-failed">
+		<p>{t('library.tidy.failed', { n: n(failed.length) })}</p>
+		<ul>{#each failed as f (f.from)}<li class="small"><span class="mono"><Isolated text={ltr(f.from)} /></span>: {serverWords(f.why) ?? f.why}</li>{/each}</ul>
+	</div>
+{/snippet}
+
 {#if loose > 0 || looseTop > 0 || undoFiles > 0}
 	<div class="notice tidy" data-testid="tidy-notice">
 		{#if looseTop > 0}<p class="small" data-testid="tidy-flat-note">{suggestFlat ? t('library.tidy.suggestFlat') : t('library.tidy.looseTop', { n: n(looseTop) })} {t('library.tidy.optional')}</p>{/if}
@@ -117,6 +124,8 @@
 			{#if loose > 0 || looseTop > 0}<Button variant={looseTop > 0 ? 'secondary' : 'primary'} onclick={start} disabled={busy} data-testid="tidy-open">{t('library.tidy.open')}</Button>{/if}
 			{#if undoFiles > 0}<Button onclick={undo} disabled={busy} data-testid="tidy-undo">{t('library.tidy.undo')}</Button>{/if}
 		</div>
+		<!-- Undo runs from here, with the sheet closed. -->
+		{#if failed.length && !open}{@render failures()}{/if}
 	</div>
 {/if}
 
@@ -161,12 +170,7 @@
 						</ul>
 					</details>
 				{/if}
-				{#if failed.length}
-					<div class="tp-msg bad" role="alert">
-						<p>{t('library.tidy.failed', { n: n(failed.length) })}</p>
-						<ul>{#each failed as f (f.from)}<li class="small"><span class="mono"><Isolated text={ltr(f.from)} /></span>: {serverWords(f.why) ?? f.why}</li>{/each}</ul>
-					</div>
-				{/if}
+				{#if failed.length}{@render failures()}{/if}
 			{/if}
 		</div>
 		{#snippet footer()}
