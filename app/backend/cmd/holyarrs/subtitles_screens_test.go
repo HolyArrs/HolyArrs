@@ -154,6 +154,9 @@ func TestSubtitleMissingFiltersAndJobs(t *testing.T) {
 	}
 	do(t, "PUT", u+"/settings/subtitles", `{"sync_to_fps": 200}`, 400)
 	do(t, "PUT", u+"/settings/subtitles", `{"sync_step_ms": 5}`, 400)
+	if set["sync_found"] != false {
+		t.Fatalf("other apps' subtitles may be synced from the start: %v", set)
+	}
 	decodeJSON(t, do(t, "PUT", u+"/settings/subtitles", `{"sync_from_fps": 23.976, "sync_to_fps": 25, "sync_step_ms": 100}`, 200), &set)
 	if set["sync_from_fps"] != 23.976 || set["sync_to_fps"] != 25.0 || set["sync_step_ms"] != 100.0 {
 		t.Fatalf("%v", set)

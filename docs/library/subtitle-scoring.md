@@ -92,6 +92,7 @@ A better subtitle must score higher than the one it replaces.
 | **Count subtitles inside the video** | A language already inside the file counts as there. | On | |
 | **Leave out picture subtitles** | Picture tracks from discs do not count, since many players can't show them. | Off | |
 | Hearing-impaired file ending | Ending on saved files. | `.hi` | `.hi`, `.cc`, `.sdh` |
+| **Also sync subtitles from other apps** | **Sync fix**, and plugins allowed to change subtitles, may change the timing of subtitles HolyArrs didn't save. The original waits in the holding folder until its holding days are over. **Undo sync** puts it back until then, unless the other app replaced the file since. | Off | |
 | **Sync fix** starting step | Step the Sync fix dialog starts with. | 500 ms | 10 to 60000 ms |
 | **Sync fix** frame rates | Rates the dialog starts with. | 25 to 23.976 | 1 to 120 each |
 

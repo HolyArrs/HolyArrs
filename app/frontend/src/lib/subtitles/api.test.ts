@@ -21,6 +21,7 @@ import {
 	missingQuery,
 	missingWords,
 	offsetWords,
+	foundTimed,
 	ours,
 	passes,
 	present,
@@ -92,6 +93,12 @@ describe('present and missing subtitles', () => {
 		expect(ours(row({ origin: 'found' }))).toBe(false);
 		expect(ours(row({ place: 'built_in' }))).toBe(false);
 		expect(ours(row({ state: 'replaced' }))).toBe(false);
+		// Another app's subtitle can be synced in the formats Sync fix changes.
+		expect(foundTimed(row({ origin: 'found', relative_path: 'Movie.en.SRT' }))).toBe(true);
+		expect(foundTimed(row({ origin: 'found', relative_path: 'Movie.en.ass' }))).toBe(true);
+		expect(foundTimed(row({ origin: 'found', relative_path: 'Movie.en.sub' }))).toBe(false);
+		expect(foundTimed(row({ relative_path: 'Movie.en.srt' }))).toBe(false);
+		expect(foundTimed(row({ origin: 'found', place: 'built_in' }))).toBe(false);
 	});
 	it('splits present from missing', () => {
 		const rows = [row({ ID: 1, language: 'es' }), row({ ID: 2, place: 'built_in', language: 'fr' }), row({ ID: 3, place: 'wish', state: 'wanted' }), row({ ID: 4, state: 'replaced' })];

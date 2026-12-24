@@ -2376,6 +2376,7 @@ switch
 symlink
 sync
 sync_every_hours
+sync_found
 sync_from_fps
 sync_step_ms
 sync_to_fps

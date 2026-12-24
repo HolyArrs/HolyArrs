@@ -38,6 +38,8 @@ export interface SubtitleSettings {
 	sync_from_fps: number;
 	sync_to_fps: number;
 	sync_step_ms: number;
+	/** Sync fix may change subtitles other apps saved. */
+	sync_found: boolean;
 	// Cleanup steps per language; "*" is every other language.
 	clean: Record<string, CleanSteps>;
 }
@@ -445,6 +447,11 @@ export function ours(s: Pick<SubtitleRow, 'place' | 'origin' | 'state'>): boolea
 // An SRT another app left beside the video, such as Bazarr's: Clean works on it only when the owner asks.
 export function foundSrt(s: Pick<SubtitleRow, 'place' | 'origin' | 'state' | 'relative_path'>): boolean {
 	return s.place === 'beside' && s.state === 'present' && s.origin === 'found' && !!s.relative_path?.toLowerCase().endsWith('.srt');
+}
+
+// A subtitle another app left beside the video whose timing HolyArrs can change, once the owner allows it.
+export function foundTimed(s: Pick<SubtitleRow, 'place' | 'origin' | 'state' | 'relative_path'>): boolean {
+	return s.place === 'beside' && s.state === 'present' && s.origin === 'found' && /\.(srt|vtt|ass|ssa)$/i.test(s.relative_path ?? '');
 }
 
 export function present(rows: SubtitleRow[]): SubtitleRow[] {
