@@ -76,7 +76,7 @@ func TestHomeRevisionTracksCommittedChanges(t *testing.T) {
 	}
 }
 
-// LibraryTag moves on a commit that changes files, versions, slots or titles,
+// LibraryTag moves on a commit that changes files, versions, slots, titles, items or parts,
 // directly or through a trigger, and on no other.
 func TestLibraryTagTracksLibraryTables(t *testing.T) {
 	s, err := Open(t.TempDir(), Options{})
@@ -114,6 +114,18 @@ func TestLibraryTagTracksLibraryTables(t *testing.T) {
 		VALUES ('movie', 'A', 'a', 'active', 'local', 'by_hand', 'a', '{}', 'a', '{}')`)
 	if got := s.LibraryTag(); got == before || got == "" {
 		t.Fatal("a new title did not move LibraryTag")
+	}
+	before = s.LibraryTag()
+	write(`INSERT INTO parts (title_id, kind, name, keep_up_to_date, source_ids, pressings, created_at, created_by, updated_at, updated_by)
+		SELECT id, 'season', 'S', 1, '{}', '[]', 'a', '{}', 'a', '{}' FROM titles`)
+	if s.LibraryTag() == before {
+		t.Fatal("a new part did not move LibraryTag")
+	}
+	before = s.LibraryTag()
+	write(`INSERT INTO items (title_id, kind, keep_up_to_date, source_ids, created_at, created_by, updated_at, updated_by)
+		SELECT id, 'movie', 1, '{}', 'a', '{}', 'a', '{}' FROM titles`)
+	if s.LibraryTag() == before {
+		t.Fatal("a new item did not move LibraryTag")
 	}
 	write("CREATE TRIGGER library_test_title AFTER INSERT ON library_test_other BEGIN UPDATE titles SET name = 'B'; END")
 	before = s.LibraryTag()
