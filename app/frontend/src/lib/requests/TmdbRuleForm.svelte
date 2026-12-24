@@ -4,14 +4,14 @@
 	import { plainMessage as message } from '#lib/core/settings.ts';
 	import Field from '#lib/ui/Field.svelte';
 	import Button from '#lib/ui/Button.svelte';
-	import type { DiscoverRule } from './lists.ts';
+	import type { TmdbRule } from './lists.ts';
 
 	type Option = { id: number; name: string };
 	type PreviewItem = { tmdb_id: string; name: string; year?: number; poster?: string; status: 'would_add' | 'already' | 'requested' | 'never_add' };
 
 	let { titleKind = 'movie', value = $bindable('{}') }: { titleKind: 'movie' | 'show'; value: string } = $props();
 
-	let rule = $state<DiscoverRule>({ sort: 'popularity', max_items: 20, watch_region: 'US' });
+	let rule = $state<TmdbRule>({ sort: 'popularity', max_items: 20, watch_region: 'US' });
 	let genres = $state<Option[]>([]);
 	let providers = $state<Option[]>([]);
 	let optsError = $state('');
@@ -22,9 +22,9 @@
 
 	const monetizationChoices = ['flatrate', 'free', 'ads', 'rent', 'buy'];
 
-	function parseRule(raw: string): DiscoverRule {
+	function parseRule(raw: string): TmdbRule {
 		try {
-			const p = JSON.parse(raw || '{}') as DiscoverRule;
+			const p = JSON.parse(raw || '{}') as TmdbRule;
 			return {
 				watch_providers: Array.isArray(p.watch_providers) ? p.watch_providers : [],
 				watch_region: p.watch_region || 'US',
@@ -44,8 +44,8 @@
 		}
 	}
 
-	function serialize(r: DiscoverRule): string {
-		const out: DiscoverRule = { sort: r.sort || 'popularity', max_items: Math.min(100, Math.max(1, Number(r.max_items) || 20)) };
+	function serialize(r: TmdbRule): string {
+		const out: TmdbRule = { sort: r.sort || 'popularity', max_items: Math.min(100, Math.max(1, Number(r.max_items) || 20)) };
 		if (r.watch_providers?.length) out.watch_providers = [...r.watch_providers];
 		if (r.watch_region?.trim()) out.watch_region = r.watch_region.trim().toUpperCase();
 		if (r.monetization?.length) out.monetization = [...r.monetization];
@@ -104,7 +104,7 @@
 
 	function applyPreset(id: 'popular' | 'top' | 'scifi' | 'drama' | 'custom') {
 		const genreId = (match: string) => genres.find((g) => g.name.toLowerCase().includes(match))?.id;
-		const base: DiscoverRule = { watch_region: rule.watch_region || 'US', watch_providers: [], monetization: [], language: '', genres: [], without_genres: [], min_rating: 0, min_votes: 0, last_days: 0, include_upcoming: false, sort: 'popularity', max_items: 20 };
+		const base: TmdbRule = { watch_region: rule.watch_region || 'US', watch_providers: [], monetization: [], language: '', genres: [], without_genres: [], min_rating: 0, min_votes: 0, last_days: 0, include_upcoming: false, sort: 'popularity', max_items: 20 };
 		if (id === 'popular') {
 			base.monetization = ['flatrate'];
 			base.last_days = 90;

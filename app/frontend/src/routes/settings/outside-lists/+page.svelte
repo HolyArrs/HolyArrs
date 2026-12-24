@@ -13,7 +13,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { DiscoverRuleForm, discoverRuleSummary, every, listKindsWith, listLink, listSeasons, pluginListLabel, SimklKeyCard, titleKinds } from '#lib/requests/index.ts';
+	import { discoverRuleSummary, every, listKindsWith, listLink, listSeasons, pluginListLabel, SimklKeyCard, titleKinds, TmdbRuleForm } from '#lib/requests/index.ts';
 	import type { NeverAddEntry, OutsideList, PluginList } from '#lib/requests/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -401,7 +401,7 @@
 					</select>
 					{#if pluginLists.length === 0}<span class="hint">{t('settings.outsideLists.noPluginLists')}</span>{/if}
 				{:else if kind === 'tmdb_discover'}
-					<DiscoverRuleForm {titleKind} bind:value={ref} />
+					<TmdbRuleForm {titleKind} bind:value={ref} />
 				{:else}
 					<input id="ol-ref" class="input mono" bind:value={ref} required autocomplete="off" spellcheck="false" />
 				{/if}
