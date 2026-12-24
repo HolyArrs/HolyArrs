@@ -95,9 +95,10 @@ func InspectFacts(file, original string) map[string]any {
 // FactsVersion is bumped when the stored fact keys change or the reader
 // learns a new container (4: AVI and MPEG-TS/M2TS; 5: untagged Matroska
 // tracks read as eng; 6: a cover stored as a video track is skipped; 7: the Dolby
-// Vision profile; 8: the audio track list, and the codec and channels of the main track), so
+// Vision profile; 8: the audio track list, and the codec and channels of the main track;
+// 9: commentary audio tracks are skipped when other audio exists), so
 // old facts get read again.
-const FactsVersion = 8
+const FactsVersion = 9
 
 // HeaderFactKeys lists the fact keys that come from the file header.
 var HeaderFactKeys = []string{"resolution", "width", "height", "display_width", "runtime_seconds", "audio_channels", "audio_codec",

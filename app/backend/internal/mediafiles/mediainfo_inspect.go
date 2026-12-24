@@ -60,6 +60,7 @@ type Track struct {
 	Default         bool
 	Forced          bool
 	HearingImpaired bool
+	Commentary      bool
 
 	// Video.
 	Width, Height int
@@ -274,11 +275,20 @@ func (t Track) Picture() bool {
 	return false
 }
 
+// isCommentary says the track is a commentary stream, by container flag or name.
+func isCommentary(t Track) bool { return t.IsCommentary() }
+
+// IsCommentary says the track is a commentary stream, by container flag or name.
+func (t Track) IsCommentary() bool {
+	return t.Commentary || strings.Contains(strings.ToLower(t.Name), "commentary")
+}
+
 func buildInfo(h headers, size int64) Info {
 	info := Info{Container: h.container, Duration: h.duration, Tracks: h.tracks}
 	var videoCodecs []string
 	firstVideo := true
 	hasVideo := slices.ContainsFunc(h.tracks, func(t Track) bool { return t.Kind == "video" && !isPicture(t) })
+	hasAudio := slices.ContainsFunc(h.tracks, func(t Track) bool { return t.Kind == "audio" && !isCommentary(t) })
 	for _, t := range h.tracks {
 		switch t.Kind {
 		case "video":
@@ -292,6 +302,9 @@ func buildInfo(h headers, size int64) Info {
 				info.DisplayWidth, info.DVProfile = t.DisplayWidth, t.DVProfile
 			}
 		case "audio":
+			if hasAudio && isCommentary(t) {
+				continue // commentary track says nothing about the film's main audio
+			}
 			info.AudioTracks++
 			info.AudioChannels = append(info.AudioChannels, t.Channels)
 			if t.Format != "" {

@@ -130,8 +130,11 @@ var extraWords = []string{"commentary", "description", "descriptive", "kommentar
 	"deskription", "isolated score"}
 
 // ExtraAudio says an audio track is a commentary, a description for the
-// blind or the music alone, by its name: none is the film's own sound.
+// blind or the music alone, by its container flag or name: none is the film's own sound.
 func ExtraAudio(t Track) bool {
+	if t.Commentary {
+		return true
+	}
 	n := strings.ToLower(t.Name)
 	return slices.ContainsFunc(extraWords, func(w string) bool { return strings.Contains(n, w) })
 }
