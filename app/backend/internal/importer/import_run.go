@@ -631,6 +631,10 @@ func (im *Importer) importBackoff(ctx context.Context, downloadID int64) (bool, 
 	return time.Since(end) < wait, nil
 }
 
+// In the lists below "= +d.id" lets SQLite find the jobs of a download by
+// jobs_subject. Without the plus it reads every import job there ever was,
+// once for each finished download.
+
 // earlyLeftDownloads lists the finished downloads of several episodes with a
 // Slot still downloading for them after an import placed others, and no
 // import in progress or queued. The import asked for when the download
@@ -645,7 +649,7 @@ func earlyLeftDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
 		AND EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('done', 'partly_done'))
 		AND NOT EXISTS (SELECT 1 FROM imports x WHERE x.download_id = d.id AND x.state IN ('approved', 'placing', 'waiting_for_you'))
 		AND NOT EXISTS (SELECT 1 FROM jobs q WHERE q.kind = ? AND q.state IN ('queued', 'running')
-			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = d.id)
+			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = +d.id)
 		ORDER BY d.id`, KindImport)
 }
 
@@ -663,7 +667,7 @@ func importingDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
 	return idsOf(ctx, db, `SELECT DISTINCT d.id FROM downloads d, json_each(d.slot_ids) j JOIN slots s ON s.id = j.value
 		WHERE d.state IN ('finished', 'seeding') AND s.state = 'importing' AND (s.active_download_id IS NULL OR s.active_download_id = d.id)
 		AND NOT EXISTS (SELECT 1 FROM jobs q WHERE q.kind = ? AND q.state IN ('queued', 'running')
-			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = d.id)
+			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = +d.id)
 		ORDER BY d.id`, KindImport)
 }
 
@@ -685,7 +689,7 @@ func gaveUpDownloads(ctx context.Context, db *sql.DB) ([]int64, error) {
 		AND (s.active_download_id IS NULL OR s.active_download_id = d.id)
 		AND (SELECT x.state FROM imports x WHERE x.download_id = d.id ORDER BY x.id DESC LIMIT 1) = 'placing'
 		AND NOT EXISTS (SELECT 1 FROM jobs q WHERE q.kind = ? AND q.state IN ('queued', 'running')
-			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = d.id)
+			AND json_extract(q.subject, '$.type') = 'download' AND json_extract(q.subject, '$.id') = +d.id)
 		ORDER BY d.id`, gaveUpWhy, KindImport)
 }
 
