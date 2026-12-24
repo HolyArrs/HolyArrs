@@ -8,6 +8,7 @@ import (
 	"log"
 	"net/http"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -29,15 +30,22 @@ func pluginBearer(r *http.Request) string {
 	return v
 }
 
-// pluginRate is how many calls one plugin may make per minute.
+// pluginRate is how many write or costed calls one plugin may make per minute.
 const pluginRate = 600
 
+// pluginReadRate is how many plain GET/HEAD calls (with no pluginCost entry)
+// one plugin may make per minute. Local reads cannot trigger external indexer
+// bans, and concurrent open calls are already bounded by pluginInflightMax.
+const pluginReadRate = 2400
+
 type pluginToken struct {
-	id     string
-	token  string
-	scopes []string
-	window time.Time
-	calls  int
+	id         string
+	token      string
+	scopes     []string
+	window     time.Time
+	calls      int
+	readWindow time.Time
+	readCalls  int
 	// ctx ends when the token does; calls in flight end with it.
 	ctx    context.Context
 	cancel context.CancelFunc
@@ -157,9 +165,18 @@ const (
 	callRevoked
 )
 
-// pluginAllowCall counts a call of the given cost (1 when 0) against the
-// plugin's per-minute budget.
+// pluginAllowCall counts a write/costed call of the given cost (1 when 0)
+// against the plugin's per-minute budget.
 func pluginAllowCall(id string, cost int, now time.Time) int {
+	status, _ := pluginAllowCallAt(id, false, cost, now)
+	return status
+}
+
+// pluginAllowCallAt counts a call against the plugin's per-minute budget.
+// Plain GET/HEAD calls (isRead=true, cost=0) use pluginReadRate so local
+// library scans do not compete with writes or external fan-out routes.
+// When limited, the returned duration is the wait until the window resets.
+func pluginAllowCallAt(id string, isRead bool, cost int, now time.Time) (int, time.Duration) {
 	if cost < 1 {
 		cost = 1
 	}
@@ -167,16 +184,35 @@ func pluginAllowCall(id string, cost int, now time.Time) int {
 	defer pluginTokMu.Unlock()
 	t := pluginToks[id]
 	if t == nil {
-		return callRevoked
+		return callRevoked, 0
 	}
-	if now.Sub(t.window) >= time.Minute {
-		t.window, t.calls = now, 0
+	window, calls, limit := &t.window, &t.calls, pluginRate
+	if isRead && cost == 1 {
+		window, calls, limit = &t.readWindow, &t.readCalls, pluginReadRate
 	}
-	if t.calls+cost > pluginRate {
-		return callTooMany
+	if now.Sub(*window) >= time.Minute {
+		*window, *calls = now, 0
 	}
-	t.calls += cost
-	return callOK
+	if *calls+cost > limit {
+		wait := time.Minute - now.Sub(*window)
+		if wait < time.Second {
+			wait = time.Second
+		}
+		return callTooMany, wait
+	}
+	*calls += cost
+	return callOK, 0
+}
+
+func retryAfterSeconds(wait time.Duration) string {
+	secs := int(wait / time.Second)
+	if wait%time.Second != 0 {
+		secs++
+	}
+	if secs < 1 {
+		secs = 1
+	}
+	return strconv.Itoa(secs)
 }
 
 // gatePlugin lets a plugin through only on a route whose plugin scope it
@@ -230,18 +266,22 @@ func gatePlugin(w http.ResponseWriter, r *http.Request, who webserver.Caller, pa
 		fail(w, http.StatusForbidden, "hands-off mode is on, so plugins can't change media files")
 		return
 	}
-	switch pluginAllowCall(who.PluginID, pluginCost[pattern], time.Now()) {
+	cost := pluginCost[pattern]
+	isRead := cost == 0 && (r.Method == http.MethodGet || r.Method == http.MethodHead)
+	switch status, wait := pluginAllowCallAt(who.PluginID, isRead, cost, time.Now()); status {
 	case callRevoked:
 		fail(w, http.StatusUnauthorized, "plugin token not accepted")
 		return
 	case callTooMany:
 		outcome = "limited"
+		w.Header().Set("Retry-After", retryAfterSeconds(wait))
 		log.Printf("plugin %s: %s %s over its limit", who.PluginID, r.Method, r.URL.Path)
 		fail(w, http.StatusTooManyRequests, "this plugin is calling too often; try again in a minute")
 		return
 	}
 	if !enterPlugin(who.PluginID) {
 		outcome = "limited"
+		w.Header().Set("Retry-After", "1")
 		fail(w, http.StatusTooManyRequests, "this plugin has too many calls open; try again when one ends")
 		return
 	}
