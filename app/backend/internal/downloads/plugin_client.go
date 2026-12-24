@@ -24,6 +24,34 @@ func PluginID(raw string) (string, bool) {
 	return id, ok && pluginIDRe.MatchString(id)
 }
 
+// PluginConn is the Downloader a plugin serves in place of the built-in code:
+// the outside app's address and sign-in as the owner saved them, so one
+// plugin can serve several Downloaders of its kind.
+type PluginConn struct {
+	ID       int64  `json:"id"`
+	URL      string `json:"url"`
+	Username string `json:"username,omitempty"`
+	Secret   string `json:"secret,omitempty"`
+	Category string `json:"category,omitempty"`
+	// Categories are every category HolyArrs follows on the Downloader, the
+	// main one first, as the built-in code takes them.
+	Categories []string `json:"categories,omitempty"`
+}
+
+// ErrOtherCategory is the answer for a download that now sits in a category
+// HolyArrs does not follow: the owner moved it, so it is not gone.
+var ErrOtherCategory = errTransmissionForeign
+
+// pluginServable are the built-in kinds a plugin may serve. Each kind is
+// added once its official plugin answers what HolyArrs asks of that kind;
+// Transmission needs only the calls every plugin download client has.
+var pluginServable = map[string]bool{"transmission": true}
+
+// pluginServed says a plugin serves d in place of the built-in code.
+func (m *Manager) pluginServed(d domain.Downloader) bool {
+	return d.Plugin != "" && pluginServable[d.Adapter] && m.PluginServe != nil
+}
+
 // pluginKey says s can be a plugin client's key for one item: any short text
 // without control characters (slskd uses UUIDs).
 func pluginKey(s string) bool {

@@ -43,7 +43,9 @@ var (
 	ErrAfterImportCategory = errors.New("moving a torrent to another category after import works with qBittorrent only")
 	// ErrAfterImportSame means the category after import is one of the main categories.
 	ErrAfterImportSame = errors.New("the category after import must differ from the Downloader's own categories")
-	ErrBusy            = errors.New("this Downloader still has active downloads; pause it and let them finish first (its category and address cannot change, and it cannot be removed, while they run)")
+	// ErrPluginServe means the plugin named to serve a Downloader cannot.
+	ErrPluginServe = errors.New("only a Transmission Downloader can be served by a plugin for now, named by the plugin's id (lowercase letters, digits and dashes)")
+	ErrBusy        = errors.New("this Downloader still has active downloads; pause it and let them finish first (its category and address cannot change, and it cannot be removed, while they run)")
 )
 
 // Input holds the fields a caller sets when saving a Downloader.
@@ -80,6 +82,9 @@ type Input struct {
 	// Protocol is the download type of a "plugin" Downloader, one its
 	// plugin declares; other kinds ignore it.
 	Protocol string `json:"protocol"`
+	// Plugin: the id of a plugin that serves this Downloader in place of the
+	// built-in code; "" goes back to the built-in, left out keeps it.
+	Plugin *string `json:"plugin"`
 }
 
 // HealthView is the stored health of a Downloader as shown to users.
@@ -368,6 +373,13 @@ func fill(in Input, d *domain.Downloader, isNew bool) error {
 			return ErrAdapter
 		}
 		d.Adapter = in.Adapter
+	}
+	if in.Plugin != nil {
+		p := strings.TrimSpace(*in.Plugin)
+		if p != "" && (!pluginServable[d.Adapter] || !pluginIDRe.MatchString(p)) {
+			return ErrPluginServe
+		}
+		d.Plugin = p
 	}
 	if raw := strings.TrimSpace(in.URL); PluginAdapter(d.Adapter) && (raw != "" || isNew) {
 		if _, ok := PluginID(raw); !ok {

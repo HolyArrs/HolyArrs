@@ -305,7 +305,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 			return sources.Transport(cfg), nil
 		},
 		SourceHeader: sources.FileHeaders(vault),
-		FromVault:    vault.Get, PluginEngine: pluginDownloader(phooks)}
+		FromVault:    vault.Get, PluginEngine: pluginDownloader(phooks), PluginServe: pluginServed(phooks)}
 	// Background download reader: one reader per Downloader inside the
 	// "downloads" loop; the Manager and the Downloads view read its snapshots.
 	dls := &downloads.Sync{Store: &downloads.Store{}, DB: s, Manager: dm, Lines: downloads.TorrentLines}
