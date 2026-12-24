@@ -67,16 +67,24 @@ func (a *handlers) tv() *discover.ViewHandlers {
 func (a *handlers) publishTitle(r *http.Request, id int64) { a.tv().PublishTitle(r.Context(), id) }
 
 func (a *handlers) titlesTag(r *http.Request) string {
-	return webserver.TagFor(a.titleReadKey(r), strconv.FormatInt(time.Now().UTC().Truncate(time.Minute).Unix(), 10))
+	key := a.titleReadKey(r)
+	if key == "" {
+		return ""
+	}
+	return webserver.TagFor(key, strconv.FormatInt(time.Now().UTC().Truncate(time.Minute).Unix(), 10))
 }
 
 func (a *handlers) titleReadKey(r *http.Request) string {
+	rev := a.s.Store.HomeTag()
+	if rev == "" {
+		return ""
+	}
 	who, signed := webserver.From(r.Context())
 	kid := a.kidMax(r)
 	safeMode := a.s.Parts != nil && a.s.Parts.SafeMode
 	return webserver.TagFor(
 		"titles",
-		a.s.Store.MainTag(),
+		rev,
 		r.URL.RawQuery,
 		fmt.Sprintf("%t:%d:%s:%d:%t:%t:%s", signed, who.UserID, who.Role, who.KeyID, who.Has(webserver.PermManageLibrary), who.Has(webserver.PermApprove), strings.Join(who.HiddenParts, ",")),
 		kid.Max+":"+strings.Join(kid.Hidden, ","),
@@ -86,6 +94,10 @@ func (a *handlers) titleReadKey(r *http.Request) string {
 }
 
 func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
+	if r.URL.Query().Has("newest") {
+		a.listNewestTitles(w, r)
+		return
+	}
 	query := r.URL.Query().Get("q")
 	kind := strings.TrimSpace(r.URL.Query().Get("kind"))
 	if kind != "" && kind != "movie" && kind != "show" && kind != "artist" {
@@ -102,13 +114,10 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 			return
 		}
 	}
-	var tag string
-	if !wantBrief {
-		tag = a.titlesTag(r)
-		webserver.CacheHeaders(w, "", false)
-		if webserver.Unchanged(w, r, tag) {
-			return
-		}
+	tag := a.titlesTag(r)
+	webserver.CacheHeaders(w, "", false)
+	if tag != "" && webserver.Unchanged(w, r, tag) {
+		return
 	}
 	if kind != "" {
 		if p, ok := parts.ForTitleKind(kind); ok && !a.partIsOn(p) && !a.s.Parts.SafeMode {
@@ -136,7 +145,7 @@ func (a *handlers) listTitles(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	if wantBrief {
-		a.listTitlesBrief(w, r, ts, byID)
+		a.listTitlesBrief(w, r, tag, ts, byID)
 		return
 	}
 	if len(ts) == 0 {

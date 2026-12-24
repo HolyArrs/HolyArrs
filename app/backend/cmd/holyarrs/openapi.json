@@ -3182,6 +3182,13 @@
           "enabled": {
             "type": "boolean"
           },
+          "extra_path_mappings": {
+            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins. Left out when there are none.",
+            "items": {
+              "$ref": "#/components/schemas/MediaServerPath"
+            },
+            "type": "array"
+          },
           "id": {
             "type": "integer"
           },
@@ -3245,6 +3252,13 @@
           "enabled": {
             "type": "boolean"
           },
+          "extra_path_mappings": {
+            "description": "Additional pairs after path_from and path_to. Each HolyArrs path must be unique. The longest matching folder wins. On edit, omit this array to keep the extra pairs or send [] to clear them. Omit both primary fields to keep the first pair. To clear all mappings, send two empty strings and [].",
+            "items": {
+              "$ref": "#/components/schemas/MediaServerPath"
+            },
+            "type": "array"
+          },
           "kind": {
             "description": "Set when adding only.",
             "enum": [
@@ -3297,6 +3311,23 @@
             "type": "string"
           }
         },
+        "type": "object"
+      },
+      "MediaServerPath": {
+        "properties": {
+          "path_from": {
+            "minLength": 1,
+            "type": "string"
+          },
+          "path_to": {
+            "minLength": 1,
+            "type": "string"
+          }
+        },
+        "required": [
+          "path_from",
+          "path_to"
+        ],
         "type": "object"
       },
       "Message": {
@@ -20625,7 +20656,7 @@
     },
     "/api/v1/library-folders/{id}/disk-check": {
       "get": {
-        "description": "Compares the File records of one Library folder with the disk. gone lists files recorded as present that are not there, back lists files recorded as missing that are there, titles lists titles with no file on disk, no_files counts titles using the folder that have no file record. Each list holds at most 500 entries; the totals count all. reason is set, and nothing compared, when the folder cannot be read. empty and mostly_gone say the folder may be a drive or share that is not mounted (the rescan rule for a dropped mount). Nothing changes.",
+        "description": "Compares the File records of one Library folder with the disk. gone lists files recorded as present that are not there, back lists files recorded as missing that are there, titles lists titles with no file on disk, still_missing lists files marked missing earlier that are still gone and can be looked for again (kept up to date, not protected, nothing downloading), still_left counts the other files marked missing that are still gone, still_mostly_gone says most files are gone when those marked missing earlier count too, no_files counts titles using the folder that have no file record. Each list holds at most 500 entries; the totals count all. reason is set, and nothing compared, when the folder cannot be read. empty and mostly_gone say the folder may be a drive or share that is not mounted (the rescan rule for a dropped mount). Nothing changes.",
         "operationId": "checkDisk",
         "parameters": [
           {
@@ -20651,7 +20682,7 @@
         "x-holyarrs-scope": "read"
       },
       "post": {
-        "description": "Brings the named records in line with the disk, looking at each again first: missing and present mark files as a rescan does; remove takes titles out of the Library (files stay on disk, nothing joins the Never-add list) when none of their files is on disk and they use this folder. Anything that changed since the check is counted in skipped; titles kept whole (a protected copy) are named in not_removed. No file is touched.",
+        "description": "Brings the named records in line with the disk, looking at each again first: missing and present mark files as a rescan does; look_again makes the movie, episode or track of a file marked missing wanted again; remove takes titles out of the Library (files stay on disk, nothing joins the Never-add list) when none of their files is on disk and they use this folder. Anything that changed since the check is counted in skipped; titles kept whole (a protected copy) are named in not_removed. No file is touched.",
         "operationId": "fixDisk",
         "parameters": [
           {
@@ -20668,6 +20699,14 @@
             "application/json": {
               "schema": {
                 "properties": {
+                  "look_again": {
+                    "description": "Ids of files marked missing whose movie, episode or track is wanted again. A protected or changed file is skipped.",
+                    "items": {
+                      "format": "int64",
+                      "type": "integer"
+                    },
+                    "type": "array"
+                  },
                   "missing": {
                     "description": "File ids to mark missing.",
                     "items": {
@@ -20677,7 +20716,7 @@
                     "type": "array"
                   },
                   "mounted": {
-                    "description": "The owner checked the drive or share is mounted. Needed to mark files missing or remove titles when the folder is empty or most of its files are gone.",
+                    "description": "The owner checked the drive or share is mounted. Needed to mark files missing, look for them again or remove titles when the folder is empty or most of its files are gone.",
                     "type": "boolean"
                   },
                   "present": {
@@ -38911,6 +38950,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Lists only this many of the last movies and shows added that have a picture, newest first, each with just its id, kind and first picture. The other filters are not used with it.",
+            "in": "query",
+            "name": "newest",
+            "schema": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -38940,7 +38989,7 @@
                 }
               }
             },
-            "description": "The search has more than 256 characters or 16 words, or ids is not a list of up to 500 title ids with brief=1 and no q."
+            "description": "The search has more than 256 characters or 16 words, ids is not a list of up to 500 title ids with brief=1 and no q, or newest is not a number from 1 to 50."
           }
         },
         "summary": "List the Library",
@@ -40663,6 +40712,96 @@
           }
         },
         "summary": "Makes a leftover cut its own Version",
+        "x-holyarrs-part": "title",
+        "x-holyarrs-permission": "manage_library",
+        "x-holyarrs-scope": "write"
+      }
+    },
+    "/api/v1/titles/{id}/match": {
+      "post": {
+        "description": "Makes the title another movie, show or artist. Its files, Versions and choices stay, no file moves, and what belonged to the old match (names, scores, requests, watched marks, found Releases) goes. An artist's files are placed on the new albums by Jobs that follow.",
+        "operationId": "changeTitleMatch",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "properties": {
+                  "id": {
+                    "description": "The right one: tmdb:<number> or imdb:<id> for a movie, tmdb:, tvdb:, tvmaze: or imdb: for a show, mbid:<id> for an artist.",
+                    "example": "tmdb:603",
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id"
+                ],
+                "type": "object"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "properties": {
+                    "title": {
+                      "$ref": "#/components/schemas/TitleView"
+                    }
+                  },
+                  "type": "object"
+                }
+              }
+            },
+            "description": "The title as it is now."
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "Bad body or id."
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "No such title, or nothing has that id."
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "The title is already matched to it, another title in the Library is (title_id says which), it is on the Never-add list, or a search, download or import is under way."
+          }
+        },
+        "summary": "Change which movie, show or artist a title is",
+        "tags": [
+          "Library"
+        ],
         "x-holyarrs-part": "title",
         "x-holyarrs-permission": "manage_library",
         "x-holyarrs-scope": "write"

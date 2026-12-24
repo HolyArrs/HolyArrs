@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: 大型媒體庫更快，應用程式內更新正常可用。** 媒體庫很大時，首頁、媒體庫統計和更新所需的時間大幅縮短；在應用程式內安裝的更新會一直保留，搜尋也會選出更好的資源。 [查看新功能](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: 大型媒體庫更快，應用程式裡更多內容有你的語言。** 重新掃描、匯入和設定所需的時間大幅縮短，用季名稱標示季別的檔案能對上正確的單集，還可以更改作品比對到的電影、影集或藝人。 [查看新功能](https://holyarrs.com/whats-new/)
 
 > 你的 HolyArrs 裡每一張海報、每一支預告片和每一個評分，都來自我自己架設、自己付費的伺服器，所以它能對所有人保持免費。如果 HolyArrs 讓你的電影夜好過了一點，贊助能讓我們大家的燈一直亮著 💛
 >

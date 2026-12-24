@@ -149,6 +149,9 @@ func (s *Service) dueFiles(ctx context.Context, batch int) ([]int64, error) {
 		}
 	}
 	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	if len(out) >= batch {
 		return out, nil
 	}
@@ -191,6 +194,9 @@ func (s *Service) staleFiles(ctx context.Context, limit int, out []int64, seen m
 		}
 	}
 	rows.Close()
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
 	res := newWishResolver(ctx, db)
 	for _, c := range cs {
 		if len(out) >= limit {
@@ -281,6 +287,9 @@ func (s *Service) handleBetter(ctx context.Context, r *jobs.Run) error {
 		}
 	}
 	rows.Close()
+	if err := rows.Err(); err != nil {
+		return err
+	}
 	// Machine-made subtitles of any age get a look for a file made by a person
 	// once a week, in the room the batch has left.
 	if room := set.Batch - len(ids); room > 0 {

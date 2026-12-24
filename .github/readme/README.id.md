@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: pustaka besar lebih cepat, pembaruan di aplikasi berfungsi.** Beranda, Statistik Pustaka, dan pembaruan jauh lebih cepat pada pustaka besar, pembaruan yang dipasang dari dalam aplikasi tetap terpasang, dan pencarian memilih rilis yang lebih baik. [Lihat yang baru](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: pustaka besar lebih cepat, lebih banyak bagian aplikasi dalam bahasa Anda.** Pemindaian ulang, impor, dan Pengaturan jauh lebih cepat, file yang menyebut musim dengan namanya masuk ke episode yang tepat, dan Anda bisa mengubah film, serial, atau artis yang dicocokkan dengan sebuah judul. [Lihat yang baru](https://holyarrs.com/whats-new/)
 
 > Setiap poster, trailer, dan skor di HolyArrs kamu berasal dari server yang saya jalankan dan bayar sendiri, supaya tetap gratis untuk semua orang. Kalau HolyArrs membuat malam nonton kamu sedikit lebih menyenangkan, sponsor membantu menjaga semuanya tetap menyala untuk kita semua 💛
 >

@@ -10,8 +10,8 @@ import (
 // Title-only forms do, and also read the release group stored on the File
 // when its name names none. name is the name the File is judged by: its
 // release name, or its file name when it has none. A file the old app
-// renamed ("... English - HONE).mkv") names no group the parser reads, but
-// the group the old app recorded for it is kept on the File at import.
+// renamed can name no group the parser reads, but the group the old app
+// recorded for it is kept on the File at import.
 // v is the Version the File is in, which may ask for audio languages of its own.
 
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,

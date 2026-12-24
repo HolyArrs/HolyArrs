@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.13: bibliotecas grandes más rápidas, actualizaciones en la app que funcionan.** Inicio, Estadísticas de la biblioteca y las actualizaciones tardan mucho menos con una biblioteca grande, una actualización instalada desde la app se queda instalada, y las búsquedas eligen mejores lanzamientos. [Novedades](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.14: más rápido con bibliotecas grandes, más partes de la app en tu idioma.** Los reescaneos, las importaciones y Configuración tardan mucho menos, los archivos que nombran una temporada por su nombre caen en el episodio correcto, y puedes cambiar con qué película, serie o artista coincide un título. [Novedades](https://holyarrs.com/whats-new/)
 
 > Cada póster, tráiler y puntuación de tu HolyArrs viene de un servidor que mantengo y pago yo mismo, para que siga siendo gratis para todos. Si HolyArrs hizo tu noche de películas un poco mejor, patrocinarlo mantiene las luces encendidas para todos 💛
 >
