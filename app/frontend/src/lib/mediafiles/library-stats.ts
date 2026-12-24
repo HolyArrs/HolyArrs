@@ -10,6 +10,8 @@ export type WatchedPerson = {
 	linked: boolean;
 	user_id?: number;
 	user_name?: string;
+	/** The linked person's picture, when they have one. */
+	avatar?: string;
 	movies: number;
 	shows: number;
 	episodes: number;

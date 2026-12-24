@@ -160,9 +160,11 @@ type WatchedPerson struct {
 	// Name is the account's name on the media server.
 	Name string `json:"name"`
 	// Linked says the account belongs to a person here (UserID, UserName).
-	Linked        bool    `json:"linked"`
-	UserID        *int64  `json:"user_id,omitempty"`
-	UserName      string  `json:"user_name,omitempty"`
+	Linked   bool   `json:"linked"`
+	UserID   *int64 `json:"user_id,omitempty"`
+	UserName string `json:"user_name,omitempty"`
+	// Avatar is the address of that person's picture, when they have one.
+	Avatar        *string `json:"avatar,omitempty"`
 	Movies        int     `json:"movies"`
 	Shows         int     `json:"shows"`
 	Episodes      int     `json:"episodes"`
