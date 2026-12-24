@@ -270,6 +270,9 @@ func (s *OutsideLists) fetchTMDBDiscoverItems(ctx context.Context, rule Discover
 		path = "/discover/tv"
 	}
 	limit := rule.MaxItems
+	if limit <= 0 || limit > maxDiscoverMaxItems {
+		limit = defaultDiscoverMaxItems
+	}
 	if capItems > 0 && limit > capItems {
 		limit = capItems
 	}
