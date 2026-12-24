@@ -16,7 +16,7 @@
 	import { onMount, setContext, tick, type Snippet } from 'svelte';
 	import { navigating, page, updated } from '$app/state';
 	import { afterNavigate, beforeNavigate, goto, onNavigate, preloadCode } from '$app/navigation';
-	import { hideReconnecting, loaderReady, navEnded, navWatch, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
+	import { hideReconnecting, loaderReady, navEnded, navWatch, pollVisible, reconnectWatch, showReconnecting } from '#lib/core/loader.ts';
 	import ReconnectPill from './(frame)/ReconnectPill.svelte';
 	import Icon from '#lib/ui/Icon.svelte';
 	import Words from '#lib/ui/Words.svelte';
@@ -102,12 +102,10 @@
 		if (!settingsOn) return;
 		void refreshSettingsStatus();
 		const off = live.on('source', () => void refreshSettingsStatus());
-		const t = setInterval(() => {
-			if (document.visibilityState === 'visible') void refreshSettingsStatus();
-		}, 120_000);
+		const stop = pollVisible(refreshSettingsStatus, 120_000);
 		return () => {
 			off();
-			clearInterval(t);
+			stop();
 		};
 	});
 
@@ -500,10 +498,7 @@
 		void path;
 		if (session.s.state !== 'signed_in') return;
 		void refreshParts();
-		const t = setInterval(() => {
-			if (document.visibilityState === 'visible') void refreshParts();
-		}, 60_000);
-		return () => clearInterval(t);
+		return pollVisible(refreshParts, 60_000);
 	});
 
 	// Requests counts: asks waiting for people who approve, else unread messages. A derived flag, so the Parts answer arriving does not ask a second time.
@@ -512,10 +507,7 @@
 		void path;
 		if (!inboxOn) return;
 		void refreshInbox();
-		const t = setInterval(() => {
-			if (document.visibilityState === 'visible') void refreshInbox();
-		}, 60_000);
-		return () => clearInterval(t);
+		return pollVisible(refreshInbox, 60_000);
 	});
 
 	// Movies that need a decision (staff only), shown on Downloads.
@@ -525,12 +517,10 @@
 		if (!decisionsOn) return;
 		void refreshDecisions();
 		const off = live.on('slot', () => void refreshDecisions());
-		const t = setInterval(() => {
-			if (document.visibilityState === 'visible') void refreshDecisions();
-		}, 60_000);
+		const stop = pollVisible(refreshDecisions, 60_000);
 		return () => {
 			off();
-			clearInterval(t);
+			stop();
 		};
 	});
 
