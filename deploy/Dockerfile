@@ -50,7 +50,29 @@ RUN set -eu; \
 # itself leaves it 755 with some BuildKit versions.
 RUN mkdir -p /out/config /out/rootfs/tmp && chown 1000:1000 /out/config && chmod 1777 /out/rootfs/tmp
 
-# Final stage: an empty image with only HolyArrs, CA certificates and the
+# Tools stage: rclone for rclone folders (docs/library/folders.md), built from
+# pinned source with only the remote types and commands HolyArrs uses, so its
+# libraries can be patched here without waiting for an rclone release. The
+# counts fail the build if rclone renames one of them.
+FROM --platform=$BUILDPLATFORM golang:1.27.5@sha256:69a66737734b5ce5a8fd0d5f4a6f2cfa052d4c5771d9617947b0603680551deb AS tools
+ADD --keep-git-dir=false --checksum=90b51bb9bccc1df9ab0edb9524b30345315ab00b https://github.com/rclone/rclone.git#v1.76.1 /src/rclone
+WORKDIR /src/rclone
+# Before the target ARGs, so a multi-arch build trims and downloads once.
+RUN set -eu; \
+    sed -i -E '/_ "github.com\/rclone\/rclone\/backend\//{/\/(alias|combine|crypt|ftp|http|local|s3|sftp|smb|union|webdav)"/!d}' backend/all/all.go; \
+    sed -i -E '/_ "github.com\/rclone\/rclone\/cmd\//{/\/(cat|config|lsjson|version)"/!d}' cmd/all/all.go; \
+    test "$(grep -c 'rclone/backend/' backend/all/all.go)" -eq 11; \
+    test "$(grep -c 'rclone/cmd/' cmd/all/all.go)" -eq 4; \
+    go get golang.org/x/net@v0.64.0; \
+    go list -deps . >/dev/null
+ARG TARGETOS=linux
+ARG TARGETARCH
+ARG TARGETVARIANT
+RUN GOARM="${TARGETVARIANT#v}" CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH \
+    go build -trimpath -ldflags="-s -w -X github.com/rclone/rclone/fs.VersionSuffix=holyarrs" -o /out/rclone . && \
+    cp COPYING /out/LICENSE.rclone
+
+# Final stage: an empty image with only HolyArrs, rclone, CA certificates and the
 # licences. No shell and no system tools: HolyArrs is one static Go program
 # with its own time zone database, RAR/7z/zip reader and healthcheck.
 FROM scratch
@@ -61,6 +83,8 @@ LABEL org.opencontainers.image.title="HolyArrs" \
       org.opencontainers.image.version="$VERSION"
 COPY --from=build /etc/ssl/certs/ca-certificates.crt /etc/ssl/certs/ca-certificates.crt
 COPY --from=build /out/holyarrs /holyarrs
+# HolyArrs looks for rclone beside its own program first.
+COPY --from=tools /out/ /
 COPY --from=build /out/rootfs/ /
 COPY --from=build --chown=1000:1000 /out/config /config
 COPY LICENSE /LICENSE

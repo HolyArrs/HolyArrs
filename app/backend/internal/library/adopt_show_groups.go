@@ -94,7 +94,7 @@ func showGroupOf(dir, name string) ([]string, bool) {
 	if hasYearOrTag(name) || reSeasonFolder.MatchString(name) {
 		return nil, false
 	}
-	ents, err := os.ReadDir(dir)
+	ents, err := folderReadDir(dir)
 	if err != nil {
 		return nil, false
 	}
@@ -119,7 +119,7 @@ func showGroupOf(dir, name string) ([]string, bool) {
 	}
 	// Any other name groups shows only when a folder in it holds seasons.
 	for _, s := range subs {
-		inner, err := os.ReadDir(filepath.Join(dir, s))
+		inner, err := folderReadDir(filepath.Join(dir, s))
 		if err != nil {
 			continue
 		}

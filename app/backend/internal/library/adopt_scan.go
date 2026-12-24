@@ -228,7 +228,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	var goneFiles []mediafiles.File
 	for _, f := range files {
 		knownPaths[strings.ToLower(f.RelativePath)] = true
-		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
+		_, statErr := folderStat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
 			_, stored, err := s.inspectFile(ctx, lf, f, backfill, by)
@@ -335,11 +335,11 @@ func libraryFile(root, relative string) (string, os.FileInfo) {
 		return "", nil
 	}
 	full := filepath.Join(root, rel)
-	fi, err := os.Lstat(full)
+	fi, err := folderLstat(full)
 	if linked, ok := importer.LinkedFile(full); ok {
 		fi = linked
 	}
-	if err != nil || !fi.Mode().IsRegular() || !importer.InsideRealFile(root, full) {
+	if err != nil || !fi.Mode().IsRegular() || !folderInside(root, full, true) {
 		return "", nil
 	}
 	return full, fi
@@ -360,7 +360,17 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	if unchanged && !backfill {
 		return old, false
 	}
-	fresh := importer.InspectFacts(full)
+	var fresh map[string]any
+	if isRclone(full) {
+		r, size, err := openAt(full)
+		var i mediafiles.Info
+		if err == nil {
+			i, err = mediafiles.InspectReaderAt(r, size)
+		}
+		fresh = importer.FactsFrom(full, i, err, fi)
+	} else {
+		fresh = importer.InspectFacts(full)
+	}
 	if unchanged && fresh["inspection_status"] == "error" {
 		return old, false
 	}
@@ -431,7 +441,7 @@ func (s *Service) othersGone(ctx context.Context, lf mediafiles.LibraryFolder, t
 			return false, err
 		}
 		checked++
-		if _, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(rel))); !errors.Is(err, os.ErrNotExist) {
+		if _, err := folderStat(filepath.Join(lf.Path, filepath.FromSlash(rel))); !errors.Is(err, os.ErrNotExist) {
 			return false, nil
 		}
 	}
@@ -467,7 +477,7 @@ func replacedInPlace(lf mediafiles.LibraryFolder, goneFiles []mediafiles.File, k
 // unreachable says why a Library folder looks like a dropped mount: it is
 // gone, or empty while the database knows files in it.
 func unreachable(dir string, known int) string {
-	ents, err := os.ReadDir(dir)
+	ents, err := folderReadDir(dir)
 	if err != nil {
 		return "the folder is not there"
 	}

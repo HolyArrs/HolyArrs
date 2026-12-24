@@ -23,7 +23,7 @@ func (s *Service) followCaseRenames(ctx context.Context, lf mediafiles.LibraryFo
 		if err := ctx.Err(); err != nil {
 			return err
 		}
-		if _, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))); !errors.Is(err, os.ErrNotExist) {
+		if _, err := folderStat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))); !errors.Is(err, os.ErrNotExist) {
 			continue
 		}
 		to := caseMatch(lf.Path, f.RelativePath, dirs)
@@ -47,12 +47,12 @@ func (s *Service) followCaseRenames(ctx context.Context, lf mediafiles.LibraryFo
 // followCaseRename stores f's new path, unless another record has it. The
 // Version's folder follows when the old folder is no longer on disk.
 func (s *Service) followCaseRename(ctx context.Context, lf mediafiles.LibraryFolder, f mediafiles.File, to string, by domain.Actor) (mediafiles.File, error) {
-	fi, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(to)))
+	fi, err := folderStat(filepath.Join(lf.Path, filepath.FromSlash(to)))
 	if err != nil {
 		return f, nil // moved again meanwhile: the rescan sees the old path
 	}
 	return mediafiles.FollowCaseRename(ctx, s.Store, f, lf.ID, to, fi.Size(), database.FormatTime(s.now()), ActorText(by), func(old, renamed string) bool {
-		_, err := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(old)))
+		_, err := folderStat(filepath.Join(lf.Path, filepath.FromSlash(old)))
 		return renamed != old && strings.EqualFold(renamed, old) && errors.Is(err, os.ErrNotExist)
 	})
 }
@@ -66,10 +66,10 @@ func caseMatch(root, relative string, dirs map[string][]os.DirEntry) string {
 	dir := root
 	parts := strings.Split(relative, "/")
 	for i, part := range parts {
-		if _, err := os.Lstat(filepath.Join(dir, part)); errors.Is(err, os.ErrNotExist) {
+		if _, err := folderLstat(filepath.Join(dir, part)); errors.Is(err, os.ErrNotExist) {
 			ents, seen := dirs[dir]
 			if !seen {
-				if ents, err = os.ReadDir(dir); err != nil {
+				if ents, err = folderReadDir(dir); err != nil {
 					return ""
 				}
 				dirs[dir] = ents
@@ -90,7 +90,7 @@ func caseMatch(root, relative string, dirs map[string][]os.DirEntry) string {
 		}
 		dir = filepath.Join(dir, parts[i])
 	}
-	if fi, err := os.Stat(dir); err != nil || !fi.Mode().IsRegular() {
+	if fi, err := folderStat(dir); err != nil || !fi.Mode().IsRegular() {
 		return ""
 	}
 	return strings.Join(parts, "/")

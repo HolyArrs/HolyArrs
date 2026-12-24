@@ -7,7 +7,6 @@ import (
 	"errors"
 	"fmt"
 	"math"
-	"os"
 	"path"
 	"path/filepath"
 	"regexp"
@@ -202,7 +201,7 @@ func PlanShowAdoptFrom(ctx context.Context, db library.Reader, shows metadata.Sh
 	if err != nil {
 		return p, err
 	}
-	ents, err := os.ReadDir(lf.Path)
+	ents, err := library.ReadFolder(lf.Path)
 	if err != nil {
 		return p, fmt.Errorf("the Library folder cannot be read: %w", err)
 	}
@@ -480,7 +479,7 @@ func (s *Service) adoptShowOne(ctx context.Context, lf mediafiles.LibraryFolder,
 	if !showFolderOK(c.Folder) {
 		return r, errors.New("the folder must be a show folder in the Library folder, or in one folder there")
 	}
-	if fi, err := os.Lstat(filepath.Join(lf.Path, c.Folder)); err != nil || !fi.IsDir() {
+	if fi, err := library.LstatFolder(filepath.Join(lf.Path, c.Folder)); err != nil || !fi.IsDir() {
 		return r, errors.New("no such folder in the Library folder")
 	}
 	// A folder already in the Library (an import run again after a restart)

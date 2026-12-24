@@ -132,7 +132,7 @@ func movieCandidatesLoose(root string, ents []os.DirEntry, shared map[string]boo
 		if got, ok := cache[dir]; ok {
 			return got.entries, got.err
 		}
-		es, err := os.ReadDir(dir)
+		es, err := folderReadDir(dir)
 		cache[dir] = listing{es, err}
 		return es, err
 	}
@@ -213,7 +213,7 @@ func looseMovies(ents []os.DirEntry) int {
 // two or more holding their own videos. Disc, extras and bonus folders
 // never count, so a movie with its videos only in those stays whole.
 func groupOf(dir, name string, depth int) ([]os.DirEntry, bool) {
-	return groupOfRead(dir, name, depth, os.ReadDir)
+	return groupOfRead(dir, name, depth, folderReadDir)
 }
 
 // groupOfRead is groupOf reading folders with read. A letter folder ("A",
@@ -313,7 +313,7 @@ func hasYearOrTag(name string) bool {
 }
 
 func videoIn(dir string) bool {
-	ents, _ := os.ReadDir(dir)
+	ents, _ := folderReadDir(dir)
 	return entriesHaveVideo(ents)
 }
 

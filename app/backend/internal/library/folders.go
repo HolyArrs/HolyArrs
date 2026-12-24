@@ -40,8 +40,11 @@ func (h Health) Usable() bool { return h.State == "ok" || h.State == "no_hardlin
 // it only has to be there.
 func checkLookOnly(path string) Health {
 	h := Health{State: "ok", FreeSpace: -1}
-	if st, err := os.Stat(path); err != nil || !st.IsDir() {
+	if st, err := folderStat(path); err != nil || !st.IsDir() {
 		h.State, h.Reason = "missing", "the folder does not exist or is not a folder"
+		if why := RcloneProblem(path, err); why != "" {
+			h.Reason = "rclone could not read it: " + why
+		}
 		return h
 	}
 	h.FreeSpace = importer.FreeSpace(path)
@@ -335,12 +338,23 @@ func overlaps(a, b string) bool {
 // runs in the same transaction with the new id.
 func AddFolder(ctx context.Context, s *database.Store, in FolderInput, downloadPaths []string, by domain.Actor, then ...func(tx *sql.Tx, id int64) error) (mediafiles.LibraryFolder, error) {
 	var lf mediafiles.LibraryFolder
-	if in.Path == "" || !filepath.IsAbs(in.Path) {
-		return lf, ErrFolderPath
-	}
-	in.Path = filepath.Clean(in.Path)
-	if UnsafeFolder(in.Path, s.Dir()) {
-		return lf, ErrFolderPath
+	if rclone := isRclone(in.Path); rclone {
+		if !rcloneOn() {
+			return lf, ErrFolderPath
+		}
+		// rclone folders: movies and shows only, always look-only.
+		if in.Kind != "movie" && in.Kind != "show" {
+			return lf, fmt.Errorf("%w; an rclone folder holds movies or shows", ErrFolderKind)
+		}
+		in.LookOnly = true
+	} else {
+		if in.Path == "" || !filepath.IsAbs(in.Path) {
+			return lf, ErrFolderPath
+		}
+		in.Path = filepath.Clean(in.Path)
+		if UnsafeFolder(in.Path, s.Dir()) {
+			return lf, ErrFolderPath
+		}
 	}
 	if in.Kind != "movie" && in.Kind != "show" && in.Kind != "music" {
 		return lf, ErrFolderKind
@@ -352,6 +366,9 @@ func AddFolder(ctx context.Context, s *database.Store, in FolderInput, downloadP
 		h = CheckFolder(in.Path, LinkPaths(ctx, s.Read(), in.Path, downloadPaths, mediafiles.CleanTags(in.NewTitleTags)))
 	}
 	if h.State == "missing" {
+		if isRclone(in.Path) {
+			return lf, fmt.Errorf("%w; %s", ErrFolderAbsent, h.Reason)
+		}
 		return lf, ErrFolderAbsent
 	}
 	audio, err := folderAudio(in.Kind, in.NewTitleAudio)
@@ -530,6 +547,9 @@ func UpdateFolder(ctx context.Context, s *database.Store, id int64, c FolderChan
 			lf.NewTitleAudio = []string{}
 		}
 		if c.LookOnly != nil && *c.LookOnly != lf.LookOnly {
+			if isRclone(lf.Path) {
+				return mediafiles.ErrLookOnly // an rclone folder is only ever read
+			}
 			lf.LookOnly = *c.LookOnly
 			if lf.LookOnly {
 				// A folder that was found not writable is fine now: nothing is written there.

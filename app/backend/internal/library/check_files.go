@@ -89,7 +89,7 @@ func (s *Service) checkFile(ctx context.Context, id int64, by domain.Actor) (Che
 		return c, err
 	}
 	c.Title, c.Path = ti.Name, filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath))
-	if _, err := os.Stat(c.Path); errors.Is(err, os.ErrNotExist) {
+	if _, err := folderStat(c.Path); errors.Is(err, os.ErrNotExist) {
 		c.Result = "missing"
 		return c, nil
 	}
