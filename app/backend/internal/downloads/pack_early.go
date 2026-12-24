@@ -115,6 +115,27 @@ func earlyPack(dr domain.Downloader, d domain.Download) bool {
 // A torrent kept in qBittorrent's folder for incomplete torrents is fetched
 // in order too, but imported only when it finishes (see inTempFolder).
 // It never fails the Download: any problem waits for the next pass.
+func (m *Manager) keepEarlyMarks(dls []domain.Download) {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if len(m.early) == 0 {
+		return
+	}
+	if len(dls) == 0 {
+		m.early = nil
+		return
+	}
+	keep := make(map[int64]bool, len(dls))
+	for _, d := range dls {
+		keep[d.ID] = true
+	}
+	for id := range m.early {
+		if !keep[id] {
+			delete(m.early, id)
+		}
+	}
+}
+
 func (m *Manager) packEarly(ctx context.Context, dr domain.Downloader, d *domain.Download, e Engine, st settings) {
 	if !st.earlyEpisodes || !earlyPack(dr, *d) || (st.failDangerous && len(d.FilesSeen) == 0) {
 		return

@@ -272,6 +272,12 @@ func (a *Web) PublishDLHealth(ctx context.Context) {
 	if a.Live == nil || !a.syncOn() {
 		return
 	}
+	if !a.Live.HasManagers() {
+		a.dlHealth.mu.Lock()
+		a.dlHealth.last = nil
+		a.dlHealth.mu.Unlock()
+		return
+	}
 	boot := a.Live.Boot()
 	sab := a.DLSync.SABOutside(ctx)
 	a.dlHealth.mu.Lock()
@@ -280,7 +286,11 @@ func (a *Web) PublishDLHealth(ctx context.Context) {
 		a.dlHealth.last = map[int64]string{}
 	}
 	for _, d := range a.downloaderNames(ctx) {
-		if d.Removed || !(d.Protocol == "torrent" || sab && d.Protocol == "usenet") {
+		if d.Removed {
+			delete(a.dlHealth.last, d.ID)
+			continue
+		}
+		if !(d.Protocol == "torrent" || sab && d.Protocol == "usenet") {
 			continue
 		}
 		h := syncHealth(d, a.DLSync.Store.Meta(d.ID))
