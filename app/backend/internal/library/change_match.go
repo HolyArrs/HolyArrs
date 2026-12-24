@@ -200,6 +200,11 @@ func (s *Service) changeMovieMatch(ctx context.Context, titleID int64, id string
 		if err := database.Update(tx, "titles", &t, by); err != nil {
 			return err
 		}
+		if t.Original() != was.Original() {
+			if err := mediafiles.RepickMainAudioTx(ctx, tx, t, now, by); err != nil {
+				return err
+			}
+		}
 		if m.Runtime > 0 {
 			if err := mediafiles.SetMovieRuntimeTx(ctx, tx, titleID, m.Runtime); err != nil {
 				return err

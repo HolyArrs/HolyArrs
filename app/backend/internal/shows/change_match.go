@@ -87,6 +87,11 @@ func (s *Service) ChangeMatch(ctx context.Context, titleID int64, id string, by 
 		if err := database.Update(tx, "titles", &t, by); err != nil {
 			return err
 		}
+		if t.Original() != was.Original() {
+			if err := mediafiles.RepickMainAudioTx(ctx, tx, t, now, by); err != nil {
+				return err
+			}
+		}
 		// Seasons and episodes the old show did not have follow the choice
 		// the title was added with. Future seasons only, or no new seasons,
 		// is what a refresh goes by, which leaves the seasons here as they are.

@@ -211,7 +211,7 @@
 								<span class="cap">{cap}</span>
 								<div class="st">
 									<button type="button" aria-label={t(`discover.catalog.${year_}Earlier`)} onclick={() => step(w as 'from' | 'to', -1)}>−</button>
-									<input type="number" inputmode="numeric" min="1900" max={thisYear + 5} placeholder={t('discover.catalog.any')} aria-label={t(`discover.catalog.${year_}`)} value={yearOf(draft[w as 'from' | 'to'])} onchange={(e) => year(w as 'from' | 'to', e.currentTarget.value)} />
+									<input type="number" inputmode="numeric" min="1900" class:long={t('discover.catalog.any').length > 5} max={thisYear + 5} placeholder={t('discover.catalog.any')} aria-label={t(`discover.catalog.${year_}`)} value={yearOf(draft[w as 'from' | 'to'])} onchange={(e) => year(w as 'from' | 'to', e.currentTarget.value)} />
 									<button type="button" aria-label={t(`discover.catalog.${year_}Later`)} onclick={() => step(w as 'from' | 'to', 1)}>+</button>
 								</div>
 							</div>
@@ -333,6 +333,8 @@
 	.st { display: flex; align-items: center; height: 44px; border: 1px solid var(--line); border-radius: calc(12px * var(--radius-scale, 1)); background: var(--surface-2); overflow: hidden; }
 	.st button { flex: none; width: 40px; height: 100%; border: 0; background: color-mix(in srgb, var(--text) 4%, transparent); color: var(--text-2); font-size: 18px; cursor: pointer; }
 	.st input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; background: transparent; color: var(--text); text-align: center; font: 600 18px/1 var(--font-ui); font-variant-numeric: tabular-nums; -moz-appearance: textfield; appearance: textfield; }
+	.st input { text-overflow: ellipsis; }
+	.st input.long::placeholder { font-size: 12px; }
 	.st input::-webkit-outer-spin-button, .st input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 	.st input::placeholder { color: var(--text-muted); font-weight: 500; }
 	.st input:focus { outline: none; }
@@ -391,6 +393,8 @@
 	.rg:has(input:focus-visible) .th { box-shadow: var(--focus-ring); }
 	.tk { position: relative; height: 18px; margin: 0 26px 0 11px; font: 400 13px/1.2 var(--font-ui); color: var(--text-muted); }
 	.tk span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+	/* The first word may be long ("Cualquiera"): it starts under the thumb's edge instead of being cut off. */
+	.tk span:first-child { transform: translateX(max(-50%, -12px)); }
 	.tk .on { color: var(--text); font-weight: 600; }
 	.foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex: 1; }
 	/* A phone: the rail turns into a row of tabs above the section; the section scrolls, the footer stays. */

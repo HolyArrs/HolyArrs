@@ -596,6 +596,9 @@ for (const [t, mod] of Object.entries(handLines)) if (!found.has(t)) found.set(t
 	for (const m of read('sources/sites_facts.go').matchAll(/^\t"\w+":\s+\{"([^"]+)", \[\]string/gm)) say(m[1], 'sources');
 	for (const c of JSON.parse(read('sources/cards/cards.json')).cards) say(c.about, 'sources');
 	for (const m of read('sources/health.go').matchAll(/Text: "([^"]+)"[,}]/g)) say(m[1], 'sources');
+	// Why a Source or a subtitle site rests (reasonText and siteReason).
+	for (const m of read('sources/health.go').matchAll(/^\tKind\w+:\s+"([^"]+\.)",/gm)) say(m[1], 'sources');
+	for (const m of read('health/states.go').matchAll(/^\t"\w+":\s+"([^"]+\.)",/gm)) say(m[1], 'health');
 	for (const f of ['importer/upgrade.go', 'importer/shows_helpers.go'])
 		for (const m of read(f).matchAll(/return (?=(?:fmt\.Sprintf\()?"(?:file |the ))/g)) {
 			const t = template(expr(read(f), m.index + m[0].length));

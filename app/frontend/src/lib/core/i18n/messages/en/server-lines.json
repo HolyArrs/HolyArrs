@@ -3008,5 +3008,15 @@
 	"server.music.popular-now": "Popular now",
 	"server.music.still-huge": "Still huge",
 	"server.music.the-most-played-new-songs-right": "The most played new songs right now; each one asks for its album",
-	"server.music.up": "Up {k} · #{k2}"
+	"server.music.up": "Up {k} · #{k2}",
+	"server.health.holyarrs-could-not-reach-it-it": "HolyArrs could not reach it; it tries again on its own.",
+	"server.health.it-asked-holyarrs-to-slow-down": "It asked HolyArrs to slow down; it tries again on its own.",
+	"server.health.it-turned-down-the-sign-in": "It turned down the sign-in. Check the account, then test it.",
+	"server.health.it-turned-holyarrs-away-for-now": "It turned HolyArrs away for now; it tries again on its own.",
+	"server.health.its-address-is-on-the-local": "Its address is on the local network, which this site may not reach.",
+	"server.health.its-download-limit-for-today-is": "Its download limit for today is used up; it starts again tomorrow.",
+	"server.sources.holyarrs-could-not-reach-it": "HolyArrs could not reach it.",
+	"server.sources.it-answered-with-something-holyarrs-could": "It answered with something HolyArrs could not read.",
+	"server.sources.it-asked-holyarrs-to-slow-down": "It asked HolyArrs to slow down.",
+	"server.sources.its-address-is-on-the-local": "Its address is on the local network, which this Source may not reach."
 }

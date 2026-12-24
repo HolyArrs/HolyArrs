@@ -221,6 +221,10 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 	if err := s.followCaseRenames(ctx, lf, files, func(fn func() error) error { return fn() }, by); err != nil {
 		return err
 	}
+	originals, err := mediafiles.OriginalLanguages(ctx, db, lf.ID)
+	if err != nil {
+		return err
+	}
 	knownPaths := map[string]bool{}
 	type change struct {
 		f  mediafiles.File
@@ -234,7 +238,7 @@ func (s *Service) rescanFolder(ctx context.Context, lf mediafiles.LibraryFolder,
 		_, statErr := os.Stat(filepath.Join(lf.Path, filepath.FromSlash(f.RelativePath)))
 		if lf.Kind != "music" && f.Role == "main" && statErr == nil {
 			backfill := *backfillLeft > 0 && importer.NeedsFacts(f.MediaInfo)
-			_, stored, err := s.inspectFile(ctx, lf, f, backfill, by)
+			_, stored, err := s.inspectFile(ctx, lf, f, backfill, originals[f.VersionID], by)
 			if err != nil {
 				return err
 			}
@@ -353,7 +357,7 @@ func libraryFile(root, relative string) (string, os.FileInfo) {
 // confirmed edition, are retained. An unchanged file is read again only when
 // backfill is set, and a failed read of it (a network share timing out)
 // keeps the old facts so a later rescan tries again.
-func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool) (map[string]any, bool) {
+func InspectLibraryVideo(root, relative string, old map[string]any, backfill bool, original string) (map[string]any, bool) {
 	full, fi := libraryFile(root, relative)
 	if fi == nil {
 		return nil, false
@@ -363,7 +367,7 @@ func InspectLibraryVideo(root, relative string, old map[string]any, backfill boo
 	if unchanged && !backfill {
 		return old, false
 	}
-	fresh := importer.InspectFacts(full)
+	fresh := importer.InspectFacts(full, original)
 	if unchanged && fresh["inspection_status"] == "error" {
 		return old, false
 	}
@@ -606,7 +610,7 @@ func (s *Service) recordFound(ctx context.Context, lf mediafiles.LibraryFolder, 
 				continue
 			}
 			release := strings.TrimSuffix(path.Base(vid.Path), path.Ext(vid.Path))
-			info, _ := InspectLibraryVideo(lf.Path, vid.Path, nil, false)
+			info, _ := InspectLibraryVideo(lf.Path, vid.Path, nil, false, mediafiles.OriginalLanguageOf(ctx, s.Store.Read(), v.ID))
 			if info == nil {
 				info = map[string]any{}
 			}

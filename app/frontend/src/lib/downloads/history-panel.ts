@@ -158,7 +158,7 @@ const splitKinds = /^(health_broken|health_recovered|alert_failed|free_space_low
 export function sysSplit(row: HistoryRow, ctx: PanelContext): { name: string; line: string } | null {
 	const e = row.head;
 	if (e.title_name || row.steps.length || !splitKinds.test(e.Kind)) return null;
-	const name = subject(e);
+	const name = shownSubject(e);
 	if (!name) return null;
 	return { name, line: lineOf(row, ctx, '', '').line };
 }
@@ -173,7 +173,7 @@ export function panelView(row: HistoryRow, ctx: PanelContext): PanelView {
 	const d = e.Data ?? {};
 
 	// The title's name, else what a system Event is about, else its own line.
-	const own = e.title_name || (w.name !== 'HolyArrs' ? w.name : '') || subject(e);
+	const own = e.title_name || (w.name !== 'HolyArrs' ? w.name : '') || shownSubject(e);
 	const title = own || w.line;
 
 	// Episode bits, a season, an album, or Artist and Album apart.
@@ -258,6 +258,14 @@ function person(e: EventRecord, ctx: PanelContext): string {
 	const k = e.Kind;
 	const own = k === 'ask_made' ? named(d.asked_by) : k === 'ask_approved' ? named(d.approved_by) : k === 'ask_turned_down' ? named(d.turned_down_by) : k === 'report_made' ? named(d.made_by) : k === 'report_fixed' ? named(d.fixed_by) : k === 'report_reopened' ? named(d.reopened_by) : '';
 	return own || shownPerson(e.actor_name) || (id != null ? ctx.people?.get(id) : '') || '';
+}
+
+// A health row's subject starts with the server's word for its kind ("Source Nyaa"): other languages show their own.
+const kindWords: [string, string][] = [['Source ', 'health.link.source'], ['Downloader ', 'health.link.downloader']];
+function shownSubject(e: EventRecord): string {
+	const s = subject(e);
+	const w = lang.value !== 'en' && e.Kind === 'health_broken' ? kindWords.find(([word]) => s.startsWith(word)) : undefined;
+	return w ? `${say(w[1])} ${s.slice(w[0].length)}` : s;
 }
 
 /** The subject of an Event with no title: the folder, person or downloader it is about. */
