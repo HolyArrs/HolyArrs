@@ -111,7 +111,6 @@
 	onMount(() => {
 		pluginScope.on = true;
 		pluginScope.term = '';
-		pluginScope.placeholder = t('accounts.theme.hub.search');
 		void reload();
 		return () => {
 			barTools.snippet = null;
@@ -120,6 +119,10 @@
 			pluginScope.term = '';
 			pluginScope.placeholder = '';
 		};
+	});
+	// In an effect, so it follows the language: its words may arrive after the page.
+	$effect(() => {
+		pluginScope.placeholder = t('accounts.theme.hub.search');
 	});
 	$effect(() => {
 		barTools.snippet = vw >= 768 ? pageTools : null;

@@ -325,11 +325,13 @@ describe('another language (#2637)', () => {
 	});
 
 	it('names what a health row is about in the picked language, and leaves English and other names alone', () => {
-		const title = (subject: string, message: string) => panelView(one(ev('health_broken', { Summary: message, Actor: { kind: 'system' }, Data: { state: 'warning', subject, message } })), ctx).title;
+		const view = (subject: string, message: string) => panelView(one(ev('health_broken', { Summary: message, Actor: { kind: 'system' }, Data: { state: 'warning', subject, message } })), ctx);
+		const title = (subject: string, message: string) => view(subject, message).title;
 		const all = () => [title('Nyaa', 'Source Nyaa: HolyArrs could not reach it.'), title('NZBGet', 'Downloader NZBGet does not answer'), title('Trailer reader', 'YouTube asks to confirm')];
 		expect(all()).toEqual(['Source Nyaa', 'Downloader NZBGet', 'Trailer reader']);
 		lang.value = 'es';
-		lang.words = { 'health.link.source': 'Indexador', 'health.link.downloader': 'Gestor de descargas' };
-		expect(all()).toEqual(['Indexador Nyaa', 'Gestor de descargas NZBGet', 'Trailer reader']);
+		lang.words = { 'server.health.does-not-answer': 'no responde' };
+		expect(all()).toEqual(['Nyaa', 'NZBGet', 'Trailer reader']);
+		expect(view('NZBGet', 'Downloader NZBGet does not answer').line).toBe('No responde');
 	});
 });

@@ -3055,5 +3055,10 @@
 	"server.health.the-newest-backup-is-from": "The newest backup is from {date}",
 	"server.health.there-is-no-backup-yet": "There is no backup yet",
 	"server.sources.blocked-by-the-site-s-bot": "Blocked by the site's bot check. Reach this site through Jackett or Prowlarr.",
-	"server.sources.the-site-s-protection-refuses-holyarrs": "The site's protection refuses HolyArrs's address. Changing anything in HolyArrs does not help; the site has to allow it."
+	"server.sources.the-site-s-protection-refuses-holyarrs": "The site's protection refuses HolyArrs's address. Changing anything in HolyArrs does not help; the site has to allow it.",
+	"server.health.answers-but-every-download-on-it": "answers, but every download on it stopped at the same time. Check its internet connection (a VPN, for example). Their stall clocks wait until one moves",
+	"server.health.does-not-answer": "does not answer",
+	"server.health.does-not-answer-2": "does not answer: {d}",
+	"server.health.turned-down-the-sign-in": "turned down the sign-in",
+	"server.health.turned-down-the-sign-in-2": "turned down the sign-in: {d}"
 }
