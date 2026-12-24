@@ -173,7 +173,7 @@ func ownedReachesGoodEnough(name string, mediaInfo map[string]any, group string,
 	if !fileMeetsLanguage(judge, mediaInfo, v, t, rules) {
 		return false
 	}
-	if reachesGoodEnough(judge, group, t, rules) {
+	if reachesGoodEnough(judge, group, SourceFlags(mediaInfo), t, rules) {
 		return true
 	}
 	p := releasename.Parse(judge, hintsFor(rules))

@@ -17,12 +17,20 @@ import (
 // CurrentOfOwnedFile is CurrentOfTitleFile for File f (JudgeName of name,
 // its size, import time, audio tracks and stored group).
 func CurrentOfOwnedFile(f File, name string, v Version, t Title, rules PickRulesBody) Current {
-	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
+	cur := currentOfTitleFile(JudgeName(name, f.MediaInfo), storedGroup(f), SourceFlags(f.MediaInfo), f.Size, f.AddedAt, FileLanguages(f.MediaInfo, v.AudioLanguages), t, rules)
 	withAudio(cur.parse, f.MediaInfo, v)
 	cur.Download, _ = f.MediaInfo["torrent_name"].(string)
 	cur.Release = name
 	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
 	cur.Edition, _ = f.MediaInfo["edition"].(string)
+	return cur
+}
+
+// CurrentOfTrackFile is CurrentOf for a music File whose name gives no
+// format; name is its name with the format read from the file.
+func CurrentOfTrackFile(f File, name string, rules PickRulesBody) Current {
+	cur := currentOfTitleFile(name, "", SourceFlags(f.MediaInfo), f.Size, f.AddedAt, nil, Title{}, rules)
+	cur.Protocol, _ = f.MediaInfo["protocol"].(string)
 	return cur
 }
 
@@ -41,7 +49,7 @@ func OwnedFileReachesGoodEnough(f File, name string, v Version, t Title, rules P
 // tracks (facts) say the latter, not the languages its name claims.
 func ImportedFile(name string, facts map[string]any, v Version, t Title, rules PickRulesBody) (goodEnough, holdsAudio bool) {
 	holdsAudio = fileMeetsLanguage(name, facts, v, t, rules)
-	return holdsAudio && ReachesGoodEnoughFor(name, t, rules), holdsAudio
+	return holdsAudio && reachesGoodEnough(name, "", SourceFlags(facts), t, rules), holdsAudio
 }
 
 // fileMeetsLanguage is meetsLanguage for a file with this name and inspected

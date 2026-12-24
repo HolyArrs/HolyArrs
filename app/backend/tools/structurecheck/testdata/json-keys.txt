@@ -762,6 +762,7 @@ events
 every_minutes
 every_s
 everyone
+exceptLanguage
 exception
 exclusions
 exec_error
@@ -1006,10 +1007,10 @@ hero
 hh
 hi
 hi_suffix
-hide_only
 hidden
 hidden_for_you
 hidden_parts
+hide_only
 hides
 hint
 hints
@@ -1096,6 +1097,7 @@ installed
 installed_access
 installed_version
 instanceName
+internal
 interval
 ip
 ips
@@ -2284,6 +2286,7 @@ sourceType
 source_audio
 source_data
 source_file
+source_flags
 source_id
 source_languages
 source_name

@@ -65,6 +65,8 @@ type TrashSpec struct {
 		// Size tests give their ends in GB.
 		Min float64 `json:"min"`
 		Max float64 `json:"max"`
+		// ExceptLanguage turns a language test into any other language.
+		ExceptLanguage bool `json:"exceptLanguage"`
 	} `json:"fields"`
 }
 
@@ -264,18 +266,20 @@ type TrashPlan struct {
 	Skipped []TrashSkipped
 }
 
-// trashSkippedKinds names the test kinds HolyArrs skips, for the app and docs.
-var trashSkippedKinds = map[string]string{
-	"LanguageSpecification":    "language",
-	"IndexerFlagSpecification": "indexer flag",
-	"ReleaseTypeSpecification": "release type",
-	"YearSpecification":        "year",
-}
-
 // Sources the old apps number, mapped to HolyArrs sources.
 var (
 	trashSonarrSources = map[int]string{1: "tv", 2: "tv", 3: "web_dl", 4: "web_rip", 5: "dvd", 6: "bluray", 7: "remux,disc_image"}
 	trashRadarrSources = map[int]string{1: "cam", 2: "telesync", 3: "telecine", 4: "workprint", 5: "dvd", 6: "tv", 7: "web_dl", 8: "web_rip", 9: "bluray,remux,disc_image"}
+)
+
+// Indexer flags by each app's number. Radarr's 64 and 1024 (AHD internal and
+// user release) are left out: it no longer sets them, so a test for one fits
+// nothing.
+var (
+	sonarrFlags = map[int]string{1: mediafiles.FlagFreeleech, 2: mediafiles.FlagHalfleech, 4: mediafiles.FlagDoubleUpload, 8: mediafiles.FlagInternal,
+		16: mediafiles.FlagScene, 32: mediafiles.FlagFreeleech75, 64: mediafiles.FlagFreeleech25, 128: mediafiles.FlagNuked, 256: mediafiles.FlagSubtitles}
+	radarrFlags = map[int]string{1: mediafiles.FlagFreeleech, 2: mediafiles.FlagHalfleech, 4: mediafiles.FlagDoubleUpload, 8: mediafiles.FlagGolden,
+		16: mediafiles.FlagApproved, 32: mediafiles.FlagInternal, 128: mediafiles.FlagScene, 256: mediafiles.FlagFreeleech75, 512: mediafiles.FlagFreeleech25, 2048: mediafiles.FlagNuked}
 )
 
 // TrashMaxPoints is the Pick rules points bound; TRaSH scores past it are cut.
@@ -359,8 +363,12 @@ func trashConvert(app string, in []TrashSpec) ([]mediafiles.OwnSpec, []string) {
 		} else {
 			_ = json.Unmarshal(s.Fields.Value, &str)
 		}
-		specs = append(specs, FormatSpec{Name: s.Name, Implementation: s.Implementation, Negate: s.Negate, Required: s.Required,
-			Value: str, Min: s.Fields.Min, Max: s.Fields.Max})
+		fs := FormatSpec{Name: s.Name, Implementation: s.Implementation, Negate: s.Negate, Required: s.Required,
+			Value: str, Min: s.Fields.Min, Max: s.Fields.Max, Except: s.Fields.ExceptLanguage}
+		if s.Implementation == "LanguageSpecification" {
+			fs.Language = subtitleNames().OldAppLanguage(app, int64(num))
+		}
+		specs = append(specs, fs)
 	}
-	return ConvertFormat(app, specs, ConvertOptions{})
+	return ConvertFormat(app, specs)
 }

@@ -124,6 +124,7 @@ func dropStaleRelease(f *mediafiles.File, info map[string]any) {
 		dropped = true
 	}
 	if dropped {
+		delete(info, mediafiles.SourceFlagsKey)
 		f.Group = nil
 		if g := releasename.Parse(own, releasename.Hints{}).Group.Value; g != "" {
 			f.Group = &g

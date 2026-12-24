@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"fmt"
 	"log"
+	"maps"
 	"os"
 	"path/filepath"
 	"strconv"
@@ -599,9 +600,8 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 				Quality:   mediafiles.Quality{Resolution: p.Resolution.Value, Source: p.Source.Value, Codec: p.Codec.Value, HDR: p.HDR.Value},
 				Languages: p.Languages, MediaInfo: map[string]any{"step": mediafiles.StepFor(p), "torrent_name": t.ReleaseName, "protocol": t.Protocol}, ReleaseName: &name, Origin: "imported", PlacedBy: r.PlacedBy,
 				FellBack: r.FellBack, Role: "main", State: "present"}
-			for k, value := range inspected[step.SourceFile] {
-				f.MediaInfo[k] = value
-			}
+			maps.Copy(f.MediaInfo, inspected[step.SourceFile])
+			keepGrabFlags(ctx, tx, d.ID, f.MediaInfo)
 			if !music {
 				f.Languages = InspectedLanguages(inspected[step.SourceFile])
 			}

@@ -264,13 +264,14 @@ func ReachesGoodEnough(releaseName string, rules PickRulesBody) bool {
 // ReachesGoodEnoughFor is ReachesGoodEnough for a file of Title t: language
 // and year tests read t's original language and year (withTitle).
 func ReachesGoodEnoughFor(releaseName string, t Title, rules PickRulesBody) bool {
-	return reachesGoodEnough(releaseName, "", t, rules)
+	return reachesGoodEnough(releaseName, "", nil, t, rules)
 }
 
 // reachesGoodEnough is ReachesGoodEnoughFor with the group stored on the
-// File (withGroup).
-func reachesGoodEnough(releaseName, group string, t Title, rules PickRulesBody) bool {
+// File (withGroup) and the indexer flags of the Release it came from.
+func reachesGoodEnough(releaseName, group string, flags []string, t Title, rules PickRulesBody) bool {
 	p := releasename.Parse(releaseName, hintsFor(rules))
+	p.SourceFlags = flags
 	withTitle(&p, t)
 	withGroup(&p, group)
 	idx := rankStep(rules, stepIndex(rules, StepFor(p)))
@@ -297,15 +298,16 @@ func CurrentOfFile(releaseName string, size int64, importedAt time.Time, audio [
 // CurrentOfTitleFile is CurrentOfFile for a File of Title t: language and
 // year tests read t's original language and year (withTitle).
 func CurrentOfTitleFile(releaseName string, size int64, importedAt time.Time, audio []string, t Title, rules PickRulesBody) Current {
-	return currentOfTitleFile(releaseName, "", size, importedAt, audio, t, rules)
+	return currentOfTitleFile(releaseName, "", nil, size, importedAt, audio, t, rules)
 }
 
 // currentOfTitleFile is CurrentOfTitleFile with the group stored on the
-// File (withGroup).
-func currentOfTitleFile(releaseName, group string, size int64, importedAt time.Time, audio []string, t Title, rules PickRulesBody) Current {
+// File (withGroup) and the indexer flags of the Release it came from.
+func currentOfTitleFile(releaseName, group string, flags []string, size int64, importedAt time.Time, audio []string, t Title, rules PickRulesBody) Current {
 	p := releasename.Parse(releaseName, hintsFor(rules))
 	p.Size = size
 	p.AudioLanguages = audio
+	p.SourceFlags = flags
 	withTitle(&p, t)
 	withGroup(&p, group)
 	return Current{Step: StepFor(p), Points: sumPoints(p, rules), Group: p.Group.Value, Fix: p.Fix, ImportedAt: importedAt, parse: &p}
