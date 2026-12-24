@@ -265,9 +265,8 @@ func (im *Importer) guessByHand(ctx context.Context, db *sql.DB, cache map[int64
 	f.Quality = mediafiles.StepFor(p)
 	m, named := matchByHand(f, p, refs)
 	f.Guess.Detail = m.Detail
-	bt := &byHandTitle{}
+	bt, err := &byHandTitle{}, error(nil)
 	if m.Title != nil {
-		var err error
 		if bt, err = im.byHandTitle(ctx, db, cache, m.Title.ID); err != nil {
 			return err
 		}
