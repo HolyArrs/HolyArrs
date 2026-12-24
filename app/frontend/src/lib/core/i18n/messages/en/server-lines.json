@@ -3060,5 +3060,9 @@
 	"server.health.does-not-answer": "does not answer",
 	"server.health.does-not-answer-2": "does not answer: {d}",
 	"server.health.turned-down-the-sign-in": "turned down the sign-in",
-	"server.health.turned-down-the-sign-in-2": "turned down the sign-in: {d}"
+	"server.health.turned-down-the-sign-in-2": "turned down the sign-in: {d}",
+	"server.library.this-file-belongs-to-a-movie": "this file belongs to a movie that is in the Library now, so it stays with it",
+	"server.library.this-file-is-in-the-library": "this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this",
+	"server.library.the-folder-the-tidy-made-for": "the folder the tidy made for this file is not there; check that its drive is connected, then undo again",
+	"server.library.this-file-is-no-longer-where": "this file is no longer where the tidy put it, so there is nothing to put back"
 }

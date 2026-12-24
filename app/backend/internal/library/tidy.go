@@ -85,6 +85,8 @@ var ErrNothingToUndo = errors.New("there is no tidy to undo")
 // The undo of a tidy is kept with the other where-files-go settings.
 const tidyGroup, tidyKeyPrefix = "where_files_go", "tidy_undo_"
 
+// tidyMu lets one tidy or undo run at a time. Take it before the file lock,
+// never while holding that.
 var tidyMu sync.Mutex
 
 // LooseMovieCount counts the loose movies in the folders movieFoldersLoose
@@ -260,6 +262,12 @@ func tidyHash(moves []TidyMove) string {
 func ApplyTidy(ctx context.Context, st *database.Store, folderID int64, hash string, by database.Actor) (TidyResult, error) {
 	tidyMu.Lock()
 	defer tidyMu.Unlock()
+	// No adoption or import may take a file between the plan and its move.
+	unlock, err := st.LockFilesCtx(ctx)
+	if err != nil {
+		return TidyResult{}, err
+	}
+	defer unlock()
 	p, err := PlanTidy(ctx, st.Read(), folderID)
 	if err != nil {
 		return TidyResult{}, err
@@ -305,10 +313,17 @@ func ApplyTidy(ctx context.Context, st *database.Store, folderID int64, hash str
 
 // UndoTidy puts the files of the last tidy back where they were and
 // removes the folders it made once they are empty. A file whose old place
-// is taken stays and is listed; Undo can be tried again for it.
+// is taken stays and is listed, and so does one that is in the Library now,
+// with the files named after it; Undo can be tried again for them. A file that
+// is gone from its folder is listed once and then forgotten.
 func UndoTidy(ctx context.Context, st *database.Store, folderID int64, by database.Actor) (TidyResult, error) {
 	tidyMu.Lock()
 	defer tidyMu.Unlock()
+	unlock, err := st.LockFilesCtx(ctx)
+	if err != nil {
+		return TidyResult{}, err
+	}
+	defer unlock()
 	var lf mediafiles.LibraryFolder
 	if err := database.Get(ctx, st.Read(), "library_folders", folderID, &lf); err != nil {
 		return TidyResult{}, ErrNoFolder
@@ -320,6 +335,10 @@ func UndoTidy(ctx context.Context, st *database.Store, folderID int64, by databa
 	if !ok {
 		return TidyResult{}, ErrNothingToUndo
 	}
+	stays, err := tidyStays(ctx, st.Read(), lf, u.Moved)
+	if err != nil {
+		return TidyResult{}, err
+	}
 	abs := func(rel string) string { return filepath.Join(lf.Path, filepath.FromSlash(rel)) }
 	res := TidyResult{Failed: []TidyFailure{}}
 	left := TidyUndo{At: u.At, Moved: []TidyFile{}, Folders: u.Folders}
@@ -328,7 +347,24 @@ func UndoTidy(ctx context.Context, st *database.Store, folderID int64, by databa
 		if !tidyRelOK(f.From) || !tidyRelOK(f.To) {
 			continue
 		}
-		if _, err := os.Lstat(abs(f.From)); err == nil {
+		if why := stays[f.To]; why != "" {
+			res.Failed = append(res.Failed, TidyFailure{From: f.To, Why: why})
+			left.Moved = append([]TidyFile{f}, left.Moved...)
+			continue
+		}
+		_, fromErr := os.Lstat(abs(f.From))
+		if _, err := os.Lstat(abs(f.To)); errors.Is(err, os.ErrNotExist) {
+			// Its folder or its old place being there shows the drive is too, so
+			// the file itself is gone and no later Undo could find it.
+			if _, err := os.Stat(filepath.Dir(abs(f.To))); err == nil || fromErr == nil {
+				res.Failed = append(res.Failed, TidyFailure{From: f.To, Why: tidyGone})
+				continue
+			}
+			res.Failed = append(res.Failed, TidyFailure{From: f.To, Why: tidyNoFolder})
+			left.Moved = append([]TidyFile{f}, left.Moved...)
+			continue
+		}
+		if fromErr == nil {
 			res.Failed = append(res.Failed, TidyFailure{From: f.To, Why: f.From + " already exists; HolyArrs never replaces it"})
 			left.Moved = append([]TidyFile{f}, left.Moved...)
 			continue
@@ -350,6 +386,91 @@ func UndoTidy(ctx context.Context, st *database.Store, folderID int64, by databa
 		keep = &left
 	}
 	return res, writeTidyUndo(ctx, st, folderID, keep, by)
+}
+
+// Why Undo does not put a file back.
+const (
+	tidyInLibrary   = "this file is in the Library now, so it stays; remove the movie from the Library and keep its files to undo this"
+	tidyWithLibrary = "this file belongs to a movie that is in the Library now, so it stays with it"
+	tidyGone        = "this file is no longer where the tidy put it, so there is nothing to put back"
+	tidyNoFolder    = "the folder the tidy made for this file is not there; check that its drive is connected, then undo again"
+)
+
+// tidyStays names the moved files, by their new place, that Undo must leave:
+// the ones the Library has since taken in, which would go missing, and the
+// subtitles, .nfo and pictures that belong to them.
+func tidyStays(ctx context.Context, db Reader, lf mediafiles.LibraryFolder, moved []TidyFile) (map[string]string, error) {
+	fold := FoldsCase(lf.Path)
+	known, err := tidyKnown(ctx, db, lf.ID, fold)
+	if err != nil {
+		return nil, err
+	}
+	// The videos of each folder: the known ones and the ones the tidy moved that
+	// are still there. One that got a new name must not claim the files the
+	// renamed movie left behind.
+	videos, inLibrary := map[string][]string{}, map[string]bool{}
+	add := func(key string) {
+		if videoExt[strings.ToLower(path.Ext(key))] {
+			videos[path.Dir(key)] = append(videos[path.Dir(key)], path.Base(key))
+			inLibrary[path.Dir(key)] = inLibrary[path.Dir(key)] || known[key]
+		}
+	}
+	for key := range known {
+		add(key)
+	}
+	for _, f := range moved {
+		if key := FolderKey(f.To, fold); !known[key] && tidyRelOK(f.To) {
+			if _, err := os.Lstat(filepath.Join(lf.Path, filepath.FromSlash(f.To))); !errors.Is(err, os.ErrNotExist) {
+				add(key)
+			}
+		}
+	}
+	out := map[string]string{}
+	for _, f := range moved {
+		key := FolderKey(f.To, fold)
+		dir, name := path.Dir(key), path.Base(key)
+		if known[key] {
+			out[f.To] = tidyInLibrary
+			continue
+		}
+		if videoExt[strings.ToLower(path.Ext(key))] || !inLibrary[dir] {
+			continue
+		}
+		// A file named after no video there goes with the movie of the folder.
+		stay := true
+		for v := range companionsOf(videos[dir], []string{name}) {
+			stay = known[path.Join(dir, v)]
+		}
+		if stay {
+			out[f.To] = tidyWithLibrary
+		}
+	}
+	return out, nil
+}
+
+// tidyKnown is every path in a Library folder the Library keeps a record of, by
+// its folded path: Files, present or missing, and the subtitles beside them.
+func tidyKnown(ctx context.Context, db Reader, libraryFolderID int64, fold bool) (map[string]bool, error) {
+	rows, err := db.QueryContext(ctx, `SELECT f.relative_path FROM files f
+		JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
+		WHERE v.library_folder_id = ?1 AND t.state != 'removed' AND f.state IN ('present', 'missing')
+		UNION SELECT s.relative_path FROM subtitles s JOIN files f ON f.id = s.file_id
+		JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
+		WHERE v.library_folder_id = ?1 AND t.state != 'removed' AND f.state IN ('present', 'missing')
+		AND s.place = 'beside' AND s.state = 'present' AND s.relative_path IS NOT NULL`, libraryFolderID)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	out := map[string]bool{}
+	for rows.Next() {
+		var rel string
+		if err := rows.Scan(&rel); err != nil {
+			return nil, err
+		}
+		out[FolderKey(rel, fold)] = true
+	}
+	return out, rows.Err()
 }
 
 // tidyRelOK says a kept path stays inside the Library folder.
