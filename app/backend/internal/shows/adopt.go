@@ -355,33 +355,6 @@ type ShowAdoption struct {
 	Unknown  []string
 }
 
-// adoptFileInfo is the media info of one mapped file: the quality step its
-// name gives, and with read its header facts. It reads the disk, so it runs
-// before the write.
-func adoptFileInfo(root string, af library.AdoptEpisodeFile, read bool) map[string]any {
-	release := strings.TrimSuffix(path.Base(af.Path), path.Ext(af.Path))
-	p := releasename.Parse(release, releasename.Hints{Size: af.Size, Show: true})
-	info := map[string]any{"step": mediafiles.StepFor(p)}
-	if read {
-		if inspected, ok := library.InspectLibraryVideo(root, af.Path, info, false); ok {
-			info = inspected
-		}
-	}
-	return info
-}
-
-// inspectAdoptFiles reads the header facts of every mapped file with
-// episodes, outside the write.
-func inspectAdoptFiles(root string, files []library.AdoptEpisodeFile) map[string]map[string]any {
-	out := make(map[string]map[string]any, len(files))
-	for _, af := range files {
-		if len(af.Keys) > 0 {
-			out[af.Path] = adoptFileInfo(root, af, true)
-		}
-	}
-	return out
-}
-
 // adoptEpisodesTx records the mapped files of a show folder as adopted
 // Files of the new show's main Version: each file fills the Slots of the
 // episodes it holds (in the Library, or looking for a better copy when it
