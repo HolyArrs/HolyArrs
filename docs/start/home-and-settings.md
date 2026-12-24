@@ -62,7 +62,7 @@ You see only the pages your account may use.
 
 ## Settings
 
-Open **Settings** from the menu. You see only the screens your account may use, and only for parts that are on. The Settings home lists what needs attention, such as an indexer that does not answer or no recent backup, with a link to the fix.
+Open **Settings** from the menu. You see only the screens your account may use, and only for parts that are on. The Settings home lists what needs attention, such as an indexer that does not answer or no recent backup, with a link to the fix. A screen or section that needs attention lists the reasons under its heading.
 
 | Account | Sees |
 |---|---|

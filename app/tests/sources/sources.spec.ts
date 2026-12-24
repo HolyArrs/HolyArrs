@@ -241,14 +241,14 @@ test('Try now clears a recovered Indexer from Settings, its row and its Health p
 		const nav = page.locator('aside').getByRole('link', { name: /^Indexers/ });
 		await expect(nav).toHaveAccessibleName('Indexers, needs attention');
 		await expect(page.getByTestId('page-status')).toContainText(/needs attention/i);
-		await expect(page.getByTestId('source-warnings')).toContainText('The Source Retry feed is not answering');
+		await expect(page.getByTestId('settings-reasons')).toContainText('The Source Retry feed is not answering');
 		await expect(row.getByTestId('source-state')).not.toHaveText('Working');
 		const reason = 'Key or password refused';
 		await expect(row.getByTestId('source-text')).toContainText(reason);
 		await expect(row.getByTestId('source-text')).not.toHaveClass(/sr-only/);
 		await link.click();
 		await expect(page.getByTestId('health-state')).toBeVisible();
-		await expect(page.getByTestId('source-warnings')).toContainText('The Source Retry feed is not answering');
+		await expect(page.getByTestId('settings-reasons')).toContainText('The Source Retry feed is not answering');
 		await expect(page.getByTestId('source-text')).toContainText(reason);
 		await expect(page.getByTestId('source-text')).toBeVisible();
 
@@ -277,7 +277,7 @@ test('Try now clears a recovered Indexer from Settings, its row and its Health p
 		await expect(page.getByTestId('health-state')).toHaveText('Working');
 		await expect(page.getByTestId('page-status')).toHaveText('All set');
 		await expect(tried).toContainText('Connected');
-		await expect(page.getByTestId('source-warnings')).toHaveCount(0);
+		await expect(page.getByTestId('settings-reasons')).toHaveCount(0);
 		await expect(nav).toHaveAccessibleName('Indexers');
 		await nav.click();
 		await expect(row.getByTestId('source-state')).toHaveText('Working');
@@ -287,10 +287,10 @@ test('Try now clears a recovered Indexer from Settings, its row and its Health p
 		const other = page.getByTestId('source').filter({ hasText: 'Lab Torznab' });
 		await other.hover();
 		await other.getByRole('button', { name: 'Pause' }).click();
-		await expect(page.getByTestId('source-warnings')).toContainText('automatic search');
+		await expect(page.getByTestId('settings-reasons')).toContainText('automatic search');
 		await link.click();
 		await expect(page.getByTestId('health-state')).toHaveText('Working');
-		await expect(page.getByTestId('source-warnings')).toContainText('automatic search');
+		await expect(page.getByTestId('settings-reasons')).toContainText('automatic search');
 		await nav.click();
 		await other.hover();
 		await other.getByRole('button', { name: 'Resume' }).click();
@@ -298,5 +298,30 @@ test('Try now clears a recovered Indexer from Settings, its row and its Health p
 	} finally {
 		feed.close();
 		await page.request.delete(path, { headers });
+	}
+});
+
+// The server's answer is stubbed, so one page has a problem and its neighbours have none. The info
+// note checks that a note, which raises no flag, is not listed as a reason.
+test('a page that needs attention lists the reasons under its heading', async ({ page }) => {
+	await page.route('**/api/v1/settings/status', (route) => route.fulfill({ json: {
+		items: [
+			{ group: 'copies', page: '/settings/sources', text: 'The Source Lab is not answering', severity: 'error' },
+			{ group: 'general', page: '/settings/this-app', text: 'A newer HolyArrs is out', severity: 'info' }
+		],
+		unset: {}, known: ['/settings/sources', '/settings/downloaders', '/settings/this-app']
+	} }));
+	await signIn(page, owner());
+	const reasons = page.getByTestId('settings-reasons');
+
+	for (const path of ['/settings/sources', '/settings/downloads']) {
+		await page.goto(path);
+		await expect(reasons).toContainText('The Source Lab is not answering');
+		await expect(page.getByText('The Source Lab is not answering')).toHaveCount(1);
+	}
+	for (const path of ['/settings/downloaders', '/settings/this-app']) {
+		await page.goto(path);
+		await expect(page.getByTestId('page-status')).toHaveText('All set');
+		await expect(reasons).toHaveCount(0);
 	}
 });

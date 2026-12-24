@@ -15,7 +15,8 @@
 	import { backdrop } from '#lib/accounts/index.ts';
 	import { minimalLook } from '#lib/core/look.svelte.ts';
 	import { partsNow, offPartName, partOff } from '#lib/mediafiles/index.ts';
-	import { settingsNow, refreshSettingsStatus, pageState, stateWords } from '#lib/alerts/index.ts';
+	import { serverWords } from '#lib/core/i18n/server-words.ts';
+	import { settingsNow, refreshSettingsStatus, pageState, stateWords, alertFixes, alertItems, isProblem } from '#lib/alerts/index.ts';
 	import type { Snippet } from 'svelte';
 	import { onMount } from 'svelte';
 	import { page } from '$app/state';
@@ -57,6 +58,9 @@
 	let workspace = $state<HTMLElement>();
 	let capsRow = $state<HTMLElement>();
 	const status = $derived(settingsNow.answer && currentSection ? pageState(settingsNow.answer, currentSection.href) : null);
+	// The reasons behind a Needs attention flag, on the flagged page and its group's page. Info notes raise no flag, so they are not reasons.
+	const reasonHrefs = $derived(sectionPage ? sections.filter((s) => s.group === sectionPage.id).map((s) => s.href) : currentSection ? [currentSection.href] : []);
+	const reasons = $derived(alertFixes(alertItems(settingsNow.answer, session.can('settings')).filter((i) => isProblem(i) && reasonHrefs.includes(i.href)), all));
 	// Which way the next screen moves: into a group (zoom or push), back to the home (the home plays it), or along a group's capsules (a quiet fade).
 	onNavigate(({ from, to: next }) => {
 		if (!from || !next) return;
@@ -178,6 +182,19 @@
 	{:else if status && stateWords(status)}<span class="page-status" data-testid="page-status"><StatusPill kind={status.state === 'ok' ? 'in_library' : status.state === 'attention' ? 'failed' : 'missing'} label={stateWords(status)} /></span>{/if}
 {/snippet}
 
+{#snippet reasonList()}
+	<!-- What the Needs attention flag means: the server's own line for each item, with its fix on the page below. The status box stays when empty, so screen readers hear a reason that arrives later. -->
+	<div role="status">
+		{#if reasons.length}
+			<ul class="reasons" data-testid="settings-reasons">
+				{#each reasons as r (r.key)}
+					<li class="notice" class:bad={r.tone === 'fail'} class:warn={r.tone === 'warn'}><div><strong>{serverWords(r.title)}</strong>{#if r.body}<div>{serverWords(r.body)}</div>{/if}</div></li>
+				{/each}
+			</ul>
+		{/if}
+	</div>
+{/snippet}
+
 <!-- Background: this Library's posters, blurred and dimmed, still. -->
 {#if tiles.length && home && backdrop.value === 'posters' && !minimalLook()}
 	<div class="sx-wall" aria-hidden="true" data-poster-wall>
@@ -195,6 +212,7 @@
 		{#if sectionPage}
 			<div class="name-row"><h1 class="group-name" data-testid="settings-group-name">{sectionPage.label}</h1>{@render pill()}</div>
 			<p class="group-line">{sectionPage.line}</p>
+			{@render reasonList()}
 		{:else if currentGroup}
 			<div class="name-row"><p class="group-name" data-testid="settings-group-name">{currentGroup.group.label}</p>{@render pill()}</div>
 			{#if currentGroup.items.length > 1}
@@ -207,6 +225,7 @@
 					{/each}
 				</nav>
 			{/if}
+			{@render reasonList()}
 		{/if}
 	{/if}
 	<div class="settings-workspace" bind:this={workspace}>
@@ -262,6 +281,7 @@
 	.name-row { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; }
 	.back-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 	.group-line { margin: -8px 0 18px; color: var(--text-muted); font: var(--t-subhead); }
+	.reasons { margin: 0 0 18px; padding: 0; list-style: none; display: grid; gap: 8px; }
 	.back-home { max-width: 100%; display: inline-flex; align-items: center; gap: 2px; min-height: 44px; margin-left: -6px; padding: 0 12px 0 4px; border-radius: var(--r-btn); color: var(--accent-text); font: var(--t-callout); font-weight: 500; transition: background var(--dur-fast) var(--ease-out); }
 	.back-home:hover { background: color-mix(in srgb, var(--text) 6%, transparent); }
 	.back-home:focus-visible, .cap:focus-visible { outline: none; box-shadow: var(--focus-ring); }
