@@ -3,7 +3,6 @@ package migrate
 import (
 	"context"
 	"errors"
-	"math"
 	"net/http"
 	"net/url"
 	"sort"
@@ -209,7 +208,7 @@ func (r seerrReader) Read(ctx context.Context, src Source) (*Snapshot, error) {
 		}
 		completed := map[int]bool{}
 		for _, se := range list(m["seasons"]) {
-			n := seasonNumber(obj(se))
+			n := smallInt(num(obj(se)["seasonNumber"]))
 			rq.Seasons = append(rq.Seasons, n)
 			completed[n] = num(obj(se)["status"]) == 5
 		}
@@ -322,11 +321,6 @@ func seerrRequest(id, status int64, mediaType string, media map[string]any, by, 
 	return rq, true
 }
 
-// seasonNumber reads a season's number, kept in range on a 32-bit build too.
-func seasonNumber(m map[string]any) int {
-	return int(min(num(m["seasonNumber"]), math.MaxInt32))
-}
-
 // seasonsDone marks an approved show request finished when every season it
 // asked for is (season status 5, completed).
 func (rq *Request) seasonsDone(completed map[int]bool) {
@@ -417,7 +411,7 @@ func (r seerrReader) fromBackup(ctx context.Context, src Source) (*Snapshot, err
 	}
 	byReq, completed := map[int64][]int{}, map[int64]map[int]bool{}
 	for _, m := range seasons {
-		id, n := num(m["requestId"]), seasonNumber(m)
+		id, n := num(m["requestId"]), smallInt(num(m["seasonNumber"]))
 		byReq[id] = append(byReq[id], n)
 		if completed[id] == nil {
 			completed[id] = map[int]bool{}
