@@ -147,3 +147,43 @@ func mustUsage(t *testing.T, c LookupCache) []CacheUse {
 	}
 	return u
 }
+
+// Grouping the table itself copies every kept answer into the sort (#2397).
+func TestUsageWorksOutSizesBeforeGrouping(t *testing.T) {
+	c, s := usageCache(t)
+	ctx, now := context.Background(), time.Now()
+	for _, k := range []string{"details|1", "details|2|x", "wiki|é", "|none", "plain", "other|1"} {
+		if err := c.Put(ctx, k, []byte("12345"), now, now.Add(time.Hour)); err != nil {
+			t.Fatal(err)
+		}
+	}
+	want := map[string]CacheUse{
+		"details": {"details", 2, 30}, "wiki": {"wiki", 1, 11}, "": {"", 1, 10}, "other": {"other", 2, 22},
+	}
+	got := mustUsage(t, c)
+	if len(got) != len(want) {
+		t.Fatalf("usage = %+v", got)
+	}
+	for _, u := range got {
+		if u != want[u.Kind] {
+			t.Errorf("%q = %+v, want %+v", u.Kind, u, want[u.Kind])
+		}
+	}
+	rows, err := s.Read().QueryContext(ctx, "EXPLAIN QUERY PLAN "+lookupCacheUsageSQL)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer rows.Close()
+	var plan string
+	for rows.Next() {
+		var id, parent, unused int
+		var detail string
+		if err := rows.Scan(&id, &parent, &unused, &detail); err != nil {
+			t.Fatal(err)
+		}
+		plan += detail + "\n"
+	}
+	if err := rows.Err(); err != nil || !strings.Contains(plan, "MATERIALIZE") {
+		t.Fatalf("sizes are not worked out first (%v):\n%s", err, plan)
+	}
+}
