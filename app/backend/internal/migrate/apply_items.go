@@ -74,6 +74,9 @@ func (r *run) source(it Item) (string, string) {
 	prio := s.Priority
 	in := sources.Input{Name: it.Name, Format: s.Format, Protocol: s.Protocol, URL: s.URL, Kinds: s.Kinds, Categories: s.Categories,
 		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Priority: &prio, AllowLocal: &local}
+	if s.SeedGoal != nil {
+		in.Limits = &domain.SourceLimits{SeedGoal: s.SeedGoal}
+	}
 	if key := r.prowlarrKey(s.URL); key != "" {
 		in.APIKey = key
 		what += "; uses the key of the Prowlarr you imported from"

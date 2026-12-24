@@ -282,6 +282,11 @@
               ]
             },
             "min_seeders": 7,
+            "seed_goal": {
+              "ratio": 0,
+              "minutes": 0,
+              "pack_minutes": 0
+            },
             "multi_languages": [
               "s"
             ],

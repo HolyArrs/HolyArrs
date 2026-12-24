@@ -527,6 +527,7 @@ func provider(m map[string]any, labels func(any) []string) Provider {
 		set = fieldsToMap(f)
 	} else if o := obj(m["settings"]); o != nil {
 		set = o
+		flatSeedSettings(set)
 	}
 	enabled, seen := false, false
 	for k, v := range m {

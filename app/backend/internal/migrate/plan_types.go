@@ -428,6 +428,8 @@ type SourcePlan struct {
 	Kinds      []string         `json:"kinds"`
 	Categories map[string][]int `json:"categories,omitempty"`
 	MinSeeders *int             `json:"min_seeders,omitempty"`
+	// SeedGoal is the indexer's seeding goal; nil when it had none.
+	SeedGoal *domain.SourceSeedGoal `json:"seed_goal,omitempty"`
 	// MultiLanguages are the indexer's "Multi Languages": what MULTi means there.
 	MultiLanguages []string `json:"multi_languages,omitempty"`
 	Priority       int               `json:"priority"`

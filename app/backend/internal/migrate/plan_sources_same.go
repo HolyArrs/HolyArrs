@@ -162,7 +162,10 @@ func (b *builder) addSource(s *Snapshot, ix Provider, it Item, tagged bool) {
 			was := *have
 			it.LegacyKeys = appendNew(appendNew(it.LegacyKeys, was.Key), was.LegacyKeys...)
 			it.Source.SameAs = append([]SameIndexer{{App: appOf(was.From), Name: was.Name, URL: was.Source.URL}}, was.Source.SameAs...)
+			goal := it.Source.SeedGoal
 			foldSource(it.Source, was.Source)
+			b.ratioLeft(it.Source.SeedGoal, was.From, was.Name, was.Source.SeedGoal)
+			b.ratioLeft(it.Source.SeedGoal, it.From, it.Name, goal)
 			b.keys[it.Key] = true
 			*have = it
 			m.native = true
@@ -172,7 +175,10 @@ func (b *builder) addSource(s *Snapshot, ix Provider, it Item, tagged bool) {
 				b.dropNeeds(x.App, x.Name)
 			}
 		} else {
+			goal := have.Source.SeedGoal
 			foldSource(have.Source, it.Source)
+			b.ratioLeft(have.Source.SeedGoal, have.From, have.Name, goal)
+			b.ratioLeft(have.Source.SeedGoal, it.From, it.Name, it.Source.SeedGoal)
 			have.Source.SameAs = append(have.Source.SameAs, SameIndexer{App: string(s.Kind), Name: it.Name, URL: it.Source.URL})
 			if it.Key != have.Key {
 				have.LegacyKeys = appendNew(have.LegacyKeys, it.Key)
@@ -236,6 +242,9 @@ func foldSource(to, from *SourcePlan) {
 	if to.MinSeeders == nil && from.MinSeeders != nil && to.Protocol == "torrent" {
 		v := *from.MinSeeders
 		to.MinSeeders = &v
+	}
+	if to.Protocol == "torrent" {
+		to.SeedGoal = longerSeedGoal(to.SeedGoal, from.SeedGoal)
 	}
 	for _, k := range from.Kinds {
 		if !slices.Contains(to.Kinds, k) {
