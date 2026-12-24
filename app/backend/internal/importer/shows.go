@@ -36,6 +36,8 @@ type ShowTarget struct {
 	ReleaseName string
 	Protocol    string // the Downloader's protocol, stored on the File
 	Naming      *mediafiles.NamingSettings
+	// OriginalLanguage is the show's original language (see Target).
+	OriginalLanguage string
 	// ByOrder names files by the show's chosen episode order.
 	ByOrder bool
 	// oneVideo says the download holds a single video (episodeName).
@@ -64,7 +66,7 @@ func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episo
 		f.AddFrenchVersion(FrenchVersionOf(source))
 	}
 	if ns.RenameOnImport && f.NeedsMedia(ns.EpisodePattern, ns.DailyPattern, ns.AnimePattern) {
-		f.AddMedia(InspectFacts(source)) // as Rename files does later, so both agree
+		f.AddMedia(InspectFacts(source, t.OriginalLanguage)) // as Rename files does later, so both agree
 	}
 	season := ExistingSeasonFolder(filepath.Join(t.LibraryPath, filepath.FromSlash(t.FolderName)), f.Season, mediafiles.SeasonFolder(ns, f.NameFacts, f.Season))
 	if !ns.RenameOnImport {
