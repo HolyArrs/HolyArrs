@@ -191,15 +191,24 @@ type Part struct {
 	Disambiguation *string  `db:"disambiguation"`
 }
 
+// EpisodeAlias is another provider's season and episode number for one
+// canonical episode. TVDBID is Sonarr's stable episode identifier when known.
+type EpisodeAlias struct {
+	Season  int   `json:"season"`
+	Episode int   `json:"episode"`
+	TVDBID  int64 `json:"tvdb_id,omitempty"`
+}
+
 // Numbers locates an Item inside its Title.
 type Numbers struct {
-	Season     *int `json:"season,omitempty"`
-	Episode    *int `json:"episode,omitempty"`
-	Absolute   *int `json:"absolute,omitempty"`
-	AltSeason  *int `json:"alt_season,omitempty"`
-	AltEpisode *int `json:"alt_episode,omitempty"`
-	Disc       *int `json:"disc,omitempty"`
-	Track      *int `json:"track,omitempty"`
+	Season     *int           `json:"season,omitempty"`
+	Episode    *int           `json:"episode,omitempty"`
+	Absolute   *int           `json:"absolute,omitempty"`
+	AltSeason  *int           `json:"alt_season,omitempty"`
+	AltEpisode *int           `json:"alt_episode,omitempty"`
+	Aliases    []EpisodeAlias `json:"aliases,omitempty"`
+	Disc       *int           `json:"disc,omitempty"`
+	Track      *int           `json:"track,omitempty"`
 }
 
 // Item is the smallest wanted unit. A movie is its own single Item.

@@ -126,7 +126,7 @@ func (im *Importer) byHandTitle(ctx context.Context, db *sql.DB, cache map[int64
 }
 
 func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
-	r := mediafiles.EpisodeRef{ItemID: it.ID}
+	r := mediafiles.EpisodeRef{ItemID: it.ID, Aliases: it.Numbers.Aliases}
 	if it.Numbers.Season != nil {
 		r.Season = *it.Numbers.Season
 	}

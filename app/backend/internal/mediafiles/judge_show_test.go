@@ -22,6 +22,28 @@ var showLibrary = append(slices.Clone(library),
 	TitleRef{ID: 28, Name: "Wings of the Wind", Year: 2021, OriginalLanguage: "ja", Runtime: 24, Kind: "show", Aliases: []string{"Kaze no Tsubasa", "風の翼"}},
 )
 
+func TestEpisodeAliasesMatchSonarrNumbers(t *testing.T) {
+	office := EpisodeRef{Season: 4, Episode: 14, Aliases: []EpisodeAlias{{Season: 4, Episode: 15, TVDBID: 12345}}}
+	familyGuy := EpisodeRef{Season: 0, Episode: 19, Aliases: []EpisodeAlias{{Season: 8, Episode: 21, TVDBID: 67890}}}
+
+	for _, c := range []struct {
+		ref             EpisodeRef
+		season, episode int
+	}{
+		{office, 4, 14},
+		{office, 4, 15},
+		{familyGuy, 0, 19},
+		{familyGuy, 8, 21},
+	} {
+		if !c.ref.MatchesNumber(c.season, c.episode) {
+			t.Errorf("%s did not match S%02dE%02d", c.ref.Label(), c.season, c.episode)
+		}
+	}
+	if office.MatchesNumber(4, 16) || familyGuy.MatchesNumber(8, 20) {
+		t.Fatal("an unrelated episode number matched an alias")
+	}
+}
+
 // episodes builds a show's episodes: seasons x per season, absolute
 // numbers counted from 1, air days one a week from 1 January 2026.
 func episodes(seasons, per int) []EpisodeRef {

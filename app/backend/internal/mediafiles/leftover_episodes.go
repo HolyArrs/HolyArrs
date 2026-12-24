@@ -11,7 +11,7 @@ import (
 
 // RefOf gives an episode Item's numbers as an EpisodeRef.
 func RefOf(it Item) EpisodeRef {
-	r := EpisodeRef{ItemID: it.ID}
+	r := EpisodeRef{ItemID: it.ID, Aliases: it.Numbers.Aliases}
 	if it.Numbers.Season != nil {
 		r.Season = *it.Numbers.Season
 	}

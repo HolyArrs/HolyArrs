@@ -462,9 +462,13 @@ func recordedFile(lib, folder string, names []string) string {
 func (r *run) finishMovedTitle(id int64, key string, t *TitlePlan) string {
 	d := ""
 	if !r.dry {
+		// Files are placed before their quality is written: writing it
+		// marks a file as touched, and a touched file is not corrected.
+		placed := r.placeWaiting(id, t)
 		if n := r.recordQualities(id, t); n > 0 {
 			d = "; the quality or release of " + strconv.Itoa(n) + " files was updated"
 		}
+		d += placed
 	}
 	if t.FourK == nil {
 		return d

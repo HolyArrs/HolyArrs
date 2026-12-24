@@ -113,6 +113,7 @@ Episode *int `json:"episode,omitempty"`
 Absolute *int `json:"absolute,omitempty"`
 AltSeason *int `json:"alt_season,omitempty"`
 AltEpisode *int `json:"alt_episode,omitempty"`
+Aliases []EpisodeAlias `json:"aliases,omitempty"`
 Disc *int `json:"disc,omitempty"`
 Track *int `json:"track,omitempty"`
 == Item

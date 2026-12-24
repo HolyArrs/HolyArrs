@@ -213,7 +213,7 @@ func readShowSlots(ctx context.Context, db *sql.DB, d domain.Download) (map[int6
 func showEpisodes(items []mediafiles.Item, slotOf map[int64]int64, slots map[int64]*showSlot, dryRun bool) []Episode {
 	var out []Episode
 	for _, it := range items {
-		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: slotOf[it.ID]}
+		e := Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID, Aliases: it.Numbers.Aliases}, SlotID: slotOf[it.ID]}
 		if it.Numbers.Season != nil {
 			e.Ref.Season = *it.Numbers.Season
 		}

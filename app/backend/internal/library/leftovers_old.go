@@ -1,6 +1,7 @@
 package library
 
 import (
+	"cmp"
 	"context"
 	"database/sql"
 	"math"
@@ -16,12 +17,13 @@ import (
 )
 
 // OldEpisode is one episode as the old app lists it: its numbers there,
-// the day it aired and its name.
+// the day it aired and its name, and its TheTVDB id when it keeps one.
 type OldEpisode struct {
 	Season  int    `json:"season"`
 	Number  int    `json:"number"`
 	AirDate string `json:"air_date,omitempty"` // YYYY-MM-DD
 	Title   string `json:"title,omitempty"`
+	TVDBID  int64  `json:"tvdb_id,omitempty"`
 }
 
 // PlaceByOldEpisodes ties a show's files to the episodes the old app says
@@ -107,7 +109,7 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 	names := map[string]int{} // how many old episodes carry each name
 	for _, list := range old {
 		for _, o := range list {
-			names[plainName(o.Title)]++
+			names[episodeKey(o.Title)]++
 		}
 	}
 	byID := make(map[int64]mediafiles.Item, len(eps))
@@ -135,6 +137,31 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 		}
 	}
 	comparable := len(found)*2 > withOld
+	// Two files that claim one episode are halves of it when the old app
+	// lists each as a part of its own ("(1)", "(2)"): the first half takes
+	// the episode here, which holds one file, and the rest wait.
+	byFile := make(map[int64]mediafiles.File, len(files))
+	claimedBy := map[int64][]int64{}
+	for _, f := range files {
+		byFile[f.ID] = f
+		for _, e := range found[f.ID] {
+			claimedBy[e] = append(claimedBy[e], f.ID)
+		}
+	}
+	for item, ids := range claimedBy {
+		ids = slices.DeleteFunc(ids, func(id int64) bool { return found[id] == nil })
+		if len(ids) < 2 {
+			continue
+		}
+		if first, ok := firstPart(ids, byFile, old); ok {
+			for _, id := range ids {
+				if id != first {
+					delete(found, id)
+				}
+			}
+			claims[item] = 1
+		}
+	}
 	taken := map[int64]bool{}
 	for id, ids := range found {
 		if slices.ContainsFunc(ids, func(e int64) bool { return claims[e] > 1 }) {
@@ -171,6 +198,41 @@ func planOldEpisodes(files []mediafiles.File, old map[string][]OldEpisode, eps [
 	return want, free
 }
 
+// firstPart is the file that holds the first part of an episode, among files
+// that each hold only parts of it: every old episode of each is marked as a
+// part. It says no when a file holds a whole episode or two files start at
+// the same part, as two files of one name are no halves.
+func firstPart(ids []int64, byFile map[int64]mediafiles.File, old map[string][]OldEpisode) (int64, bool) {
+	type part struct {
+		id             int64
+		season, number int
+	}
+	var parts []part
+	for _, id := range ids {
+		list := old[path.Base(byFile[id].RelativePath)]
+		if len(list) == 0 {
+			return 0, false
+		}
+		p := part{id: id, season: list[0].Season, number: list[0].Number}
+		for _, o := range list {
+			if o.Number <= 0 || WithoutPartMark(o.Title) == strings.TrimSpace(o.Title) {
+				return 0, false
+			}
+			if o.Season < p.season || o.Season == p.season && o.Number < p.number {
+				p.season, p.number = o.Season, o.Number
+			}
+		}
+		parts = append(parts, p)
+	}
+	slices.SortFunc(parts, func(a, b part) int {
+		return cmp.Or(cmp.Compare(a.season, b.season), cmp.Compare(a.number, b.number))
+	})
+	if parts[0].season == parts[1].season && parts[0].number == parts[1].number {
+		return 0, false
+	}
+	return parts[0].id, true
+}
+
 // untouched says the file still sits where adopting put it: no hand match,
 // rescan or import has written it since.
 func untouched(f mediafiles.File) bool {
@@ -198,9 +260,9 @@ func anotherEpisode(e mediafiles.Item, old []OldEpisode, eps []mediafiles.Item) 
 	if len(old) == 0 || e.Name == nil {
 		return false
 	}
-	name, day := plainName(*e.Name), airDay(e)
+	name, day := episodeKey(*e.Name), airDay(e)
 	for _, o := range old {
-		n := plainName(o.Title)
+		n := episodeKey(o.Title)
 		if n == "" || name == "" || day == "" || o.AirDate == "" || n == name || o.AirDate == day {
 			return false
 		}
@@ -223,15 +285,18 @@ func daysApart(a, b string) int {
 }
 
 // sameEpisodes is the episode here for each old one, or nil when any has
-// none for certain.
+// none for certain. Old episodes that are one episode here (a double-length
+// file the old app lists as two) are that one episode.
 func sameEpisodes(old []OldEpisode, eps episodeIndex, names map[string]int) []int64 {
 	var ids []int64
 	for _, o := range old {
 		id := sameEpisode(o, eps, names)
-		if id == 0 || slices.Contains(ids, id) {
+		if id == 0 {
 			return nil
 		}
-		ids = append(ids, id)
+		if !slices.Contains(ids, id) {
+			ids = append(ids, id)
+		}
 	}
 	return ids
 }
@@ -248,7 +313,7 @@ func indexEpisodes(eps []mediafiles.Item) episodeIndex {
 	out := episodeIndex{name: make(map[string][]mediafiles.Item, len(eps)), number: make(map[[2]int]mediafiles.Item, len(eps)), day: map[string]int{}}
 	for _, e := range eps {
 		if e.Name != nil {
-			n := plainName(*e.Name)
+			n := episodeKey(*e.Name)
 			out.name[n] = append(out.name[n], e)
 		}
 		if e.Numbers.Season != nil && e.Numbers.Episode != nil {
@@ -274,7 +339,7 @@ var reCountingName = regexp.MustCompile(`^(episode|part|chapter|day|show|week)?\
 // old day (a show dated a day off by time zone, not a daily show numbered
 // one off). 0 means unknown.
 func sameEpisode(o OldEpisode, eps episodeIndex, names map[string]int) int64 {
-	name := plainName(o.Title)
+	name := episodeKey(o.Title)
 	if o.AirDate == "" || name == "" {
 		return 0
 	}
@@ -311,6 +376,22 @@ func airDay(e mediafiles.Item) string {
 		return e.AirDate.Format("2006-01-02")
 	}
 	return ""
+}
+
+// rePartMark is the "(Part 1)", "Part Two" or "(2)" a source adds to the name
+// of one half of an episode another source keeps whole.
+var rePartMark = regexp.MustCompile(`(?i)[\s:,\-\x{2013}]*(?:\((?:(?:part|pt\.?)\s*)?\d+\)|(?:part|pt\.?)\s*(?:\d+|one|two|three|four|five))\s*$`)
+
+// WithoutPartMark is the name with a trailing part mark cut off.
+func WithoutPartMark(n string) string { return rePartMark.ReplaceAllString(strings.TrimSpace(n), "") }
+
+// episodeKey is the name two sources are compared by: plainName, a part mark
+// aside (the whole name when the mark is all there is).
+func episodeKey(n string) string {
+	if p := plainName(WithoutPartMark(n)); p != "" {
+		return p
+	}
+	return plainName(n)
 }
 
 // plainName is a name with only its letters and digits, in lower case.

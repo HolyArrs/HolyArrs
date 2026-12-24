@@ -279,7 +279,7 @@ func fileEpisodes(ctx context.Context, db Reader, f mediafiles.File, slotItems m
 				return nil, err
 			}
 		}
-		e := importer.Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID}, SlotID: sid}
+		e := importer.Episode{Ref: mediafiles.EpisodeRef{ItemID: it.ID, Aliases: it.Numbers.Aliases}, SlotID: sid}
 		if it.Numbers.Season != nil {
 			e.Ref.Season = *it.Numbers.Season
 		}

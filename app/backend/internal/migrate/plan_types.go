@@ -279,10 +279,14 @@ type TitlePlan struct {
 	app, oldRoot string
 	// seasonsOn are the seasons the app lists as monitored (shows).
 	seasonsOn []int
-	Kind         string            `json:"kind"` // movie, show, artist
-	ID           string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
-	IDs          map[string]string `json:"ids"`
-	Year         int               `json:"year,omitempty"`
+	// numbering is a show's episode list as the app numbers it. It stays
+	// out of the plan's JSON: the plan is shown to people, and a long show
+	// lists thousands of episodes.
+	numbering []OldEpisode
+	Kind      string            `json:"kind"` // movie, show, artist
+	ID        string            `json:"id"`   // tmdb:603, tvdb:81189, mbid:<id>
+	IDs       map[string]string `json:"ids"`
+	Year      int               `json:"year,omitempty"`
 	// Library is the Library folder's path here; Folder its folder in it.
 	Library      string `json:"library"`
 	Folder       string `json:"folder"`
@@ -429,11 +433,11 @@ type SourcePlan struct {
 	Categories map[string][]int `json:"categories,omitempty"`
 	MinSeeders *int             `json:"min_seeders,omitempty"`
 	// MultiLanguages are the indexer's "Multi Languages": what MULTi means there.
-	MultiLanguages []string `json:"multi_languages,omitempty"`
+	MultiLanguages []string          `json:"multi_languages,omitempty"`
 	Priority       int               `json:"priority"`
 	UseFor         *domain.SourceUse `json:"use_for,omitempty"`
 	NeedsKey       bool              `json:"needs_key"`
-	On             bool     `json:"on"`
+	On             bool              `json:"on"`
 	// SameAs are the other old indexers that are this same Source (the
 	// same site through Prowlarr, or the same feed in another app); they
 	// come over as this one. Through are the Prowlarr per-site addresses

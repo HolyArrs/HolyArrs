@@ -161,7 +161,8 @@
             "episodes_off": [
               {
                 "season": 7,
-                "episode": 7
+                "episode": 7,
+                "tvdb_id": 7
               }
             ],
             "unresolved": "s",
@@ -420,7 +421,8 @@
             "episodes": [
               {
                 "season": 7,
-                "episode": 7
+                "episode": 7,
+                "tvdb_id": 7
               }
             ]
           }

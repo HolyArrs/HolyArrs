@@ -36,6 +36,9 @@ type TurnDownIn struct {
 type EpisodeNumber struct {
 	Season  int `json:"season"`
 	Episode int `json:"episode"`
+	// TVDBID is the old app's own episode id when it gave one. It tells
+	// two episodes apart that an alias number names alike.
+	TVDBID int64 `json:"tvdb_id,omitempty"`
 }
 
 // ImportTurnedDown puts the release on the Turned down list for the title's
@@ -116,8 +119,14 @@ func sourceToFile(ctx context.Context, tx *sql.Tx, indexer, protocol string) (in
 func matchNamedSlots(name string, exact []EpisodeNumber, all []mediafiles.NumberedSlot) []int64 {
 	var out []int64
 	if len(exact) > 0 {
+		keep := map[int64]bool{}
+		for _, e := range exact {
+			for _, id := range slotsOfEpisode(e, all) {
+				keep[id] = true
+			}
+		}
 		for _, sl := range all {
-			if slices.Contains(exact, EpisodeNumber{Season: sl.Season, Episode: sl.Episode}) {
+			if keep[sl.ID] {
 				out = append(out, sl.ID)
 			}
 		}
@@ -160,4 +169,44 @@ func matchNamedSlots(name string, exact []EpisodeNumber, all []mediafiles.Number
 		out = append(out, sl.ID)
 	}
 	return out
+}
+
+// slotsOfEpisode is the Slots one of the old app's episodes names. A number
+// is read as release names write it in the show's chosen order first, then as
+// the stored one, and an alias from another provider only when neither names
+// a Slot: an alias of one episode must not drag in the episode that has the
+// number as its own. When several Slots share an alias the old app's episode
+// id picks the one it means, and without it the first stands alone.
+func slotsOfEpisode(e EpisodeNumber, all []mediafiles.NumberedSlot) []int64 {
+	for _, tier := range []func(mediafiles.NumberedSlot) bool{
+		func(sl mediafiles.NumberedSlot) bool { return sl.NamedIs(e.Season, e.Episode) },
+		func(sl mediafiles.NumberedSlot) bool { return sl.StoredIs(e.Season, e.Episode) },
+	} {
+		var ids []int64
+		for _, sl := range all {
+			if tier(sl) {
+				ids = append(ids, sl.ID)
+			}
+		}
+		if len(ids) > 0 {
+			return ids
+		}
+	}
+	var aliased []mediafiles.NumberedSlot
+	for _, sl := range all {
+		if _, ok := sl.AliasOf(e.Season, e.Episode); ok {
+			aliased = append(aliased, sl)
+		}
+	}
+	if e.TVDBID != 0 {
+		for _, sl := range aliased {
+			if a, _ := sl.AliasOf(e.Season, e.Episode); a.TVDBID == e.TVDBID {
+				return []int64{sl.ID}
+			}
+		}
+	}
+	if len(aliased) > 0 {
+		return []int64{aliased[0].ID}
+	}
+	return nil
 }
