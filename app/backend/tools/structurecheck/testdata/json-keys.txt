@@ -759,6 +759,7 @@ event
 eventType
 event_kind
 events
+every_hours
 every_minutes
 every_s
 everyone
@@ -839,6 +840,7 @@ first_air_date
 first_aired
 first_last
 first_release_date
+first_season_only
 first_tried_at
 first_year
 fit
@@ -1005,10 +1007,10 @@ hero
 hh
 hi
 hi_suffix
-hide_only
 hidden
 hidden_for_you
 hidden_parts
+hide_only
 hides
 hint
 hints
@@ -1185,12 +1187,15 @@ last_job_error
 last_job_note
 last_job_s
 last_ok_at
+last_outcome
 last_pass
 last_picked
 last_played
 last_release
+last_requested
 last_result
 last_run
+last_run_at
 last_seen
 last_seen_at
 last_sent_at
@@ -1203,6 +1208,7 @@ last_tracking_planning_at
 last_tried_at
 last_updated
 last_used_at
+last_watch_at
 last_watched_at
 last_watched_days
 last_year
@@ -1323,6 +1329,7 @@ maxBytes
 max_age_days
 max_inactive_seeding_time
 max_inactive_seeding_time_enabled
+max_per_run
 max_rating
 max_ratio
 max_ratio_enabled
@@ -1387,6 +1394,7 @@ min_s
 min_score
 min_seeders
 min_upgrade_score
+min_votes
 mine
 minimumAvailability
 minimum_age_minutes
@@ -2000,6 +2008,7 @@ requested
 requestedAt
 requested_by
 requests
+require_new_watch
 require_two_factor_admins
 required
 reset_time_utc
