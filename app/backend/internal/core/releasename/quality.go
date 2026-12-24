@@ -203,7 +203,11 @@ func readQuality(r *Result, low []string, flags map[string]bool) {
 				r.Resolution = likely(480)
 			}
 		case "tv", "screener", "regional":
-			r.Resolution = likely(480)
+			if hasAny(low, "rawhd") {
+				r.Resolution = likely(1080)
+			} else {
+				r.Resolution = likely(480)
+			}
 		case "web_rip":
 			if hasAny(low, "hdrip") {
 				r.Resolution = likely(720)

@@ -57,11 +57,25 @@ func mainAudioTrack(tracks []audioTrackFact, original string) (audioTrackFact, b
 	}
 	best := tracks[0]
 	for _, t := range tracks[1:] {
-		if r, b := releasename.AudioRank(t.codec), releasename.AudioRank(best.codec); r > b || r == b && channelCount(t.channels) > channelCount(best.channels) {
+		if r, b := trackRank(t.codec), trackRank(best.codec); r > b || r == b && channelCount(t.channels) > channelCount(best.channels) {
 			best = t
 		}
 	}
 	return best, true
+}
+
+// trackRank is AudioRank for a codec read from a file. The header calls every
+// DTS kind "dts", so it ranks as DTS-HD MA: a stereo FLAC or PCM track next
+// to a 5.1 DTS-HD one is not the main track. Release names never list ALAC,
+// which is lossless like FLAC.
+func trackRank(codec string) int {
+	switch codec {
+	case "dts":
+		codec = "dts_hd_ma"
+	case "alac":
+		codec = "flac"
+	}
+	return releasename.AudioRank(codec)
 }
 
 // audioTrackFact is one entry of the stored audio track list.
@@ -96,15 +110,28 @@ func audioTrackFacts(v any) []audioTrackFact {
 	return out
 }
 
+// speakers counts the channels in words such as 5.1 (6) or 2.0 (2).
+func speakers(words string) int {
+	front, low, _ := strings.Cut(words, ".")
+	a, _ := strconv.Atoi(front)
+	b, _ := strconv.Atoi(low)
+	return a + b
+}
+
 // channelCount orders channel words such as 7.1 and 2.0; 0 when not known.
 func channelCount(words string) float64 {
 	n, _ := strconv.ParseFloat(words, 64)
 	return n
 }
 
-// ExtraAudio says an audio track is a commentary or a description for the
-// blind, by its name: neither is the film's own sound.
+// extraWords mark a commentary, a description for the blind or a music-only
+// track in a track's name.
+var extraWords = []string{"commentary", "description", "descriptive", "kommentar", "commentaire", "comentario", "commento",
+	"deskription", "isolated score"}
+
+// ExtraAudio says an audio track is a commentary, a description for the
+// blind or the music alone, by its name: none is the film's own sound.
 func ExtraAudio(t Track) bool {
 	n := strings.ToLower(t.Name)
-	return strings.Contains(n, "commentary") || strings.Contains(n, "description") || strings.Contains(n, "descriptive")
+	return slices.ContainsFunc(extraWords, func(w string) bool { return strings.Contains(n, w) })
 }

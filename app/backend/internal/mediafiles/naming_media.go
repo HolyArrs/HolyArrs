@@ -81,7 +81,9 @@ func (f *NameFacts) AddMedia(info map[string]any) {
 		_, known := audioLabels[strings.ToLower(strings.TrimSpace(codec))]
 		if f.Audio == "" || known && !sameAudio(f.Audio, label) {
 			f.Audio, f.Channels = label, channels
-		} else if known && channels != "" {
+		} else if _, read := info["audio_track_list"]; read && known && channels != "" && speakers(f.Channels) != speakers(channels) {
+			// Facts from before the track list describe the first track, and
+			// the header counts a 4.1 track as 5.0: the release name stays then.
 			f.Channels = channels
 		}
 	}

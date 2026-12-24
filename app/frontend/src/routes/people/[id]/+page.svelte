@@ -416,8 +416,8 @@
 		<div class="toolbar">
 			<h2 id="films-title">{t('discover.people.filmography')}</h2>
 			<div class="controls">
-				<SegmentedControl label={t('discover.people.creditRole')} value={role} options={[{ value: 'all', label: t('discover.people.all') }, { value: 'actor', label: t('discover.people.actor') }, { value: 'director', label: t('discover.people.director') }]} onchange={(v) => changeRole(v as PersonRole)} />
-				<SegmentedControl label={t('discover.people.sort')} value={sort} options={[{ value: 'oldest', label: t('discover.people.oldestFirst') }, { value: 'newest', label: t('discover.people.newestFirst') }, { value: 'popular', label: t('discover.people.popular') }]} onchange={(v) => changeSort(v as FilmSort)} />
+				<SegmentedControl fit label={t('discover.people.creditRole')} value={role} options={[{ value: 'all', label: t('discover.people.all') }, { value: 'actor', label: t('discover.people.actor') }, { value: 'director', label: t('discover.people.director') }]} onchange={(v) => changeRole(v as PersonRole)} />
+				<SegmentedControl fit label={t('discover.people.sort')} value={sort} options={[{ value: 'oldest', label: t('discover.people.oldestFirst') }, { value: 'newest', label: t('discover.people.newestFirst') }, { value: 'popular', label: t('discover.people.popular') }]} onchange={(v) => changeSort(v as FilmSort)} />
 			</div>
 		</div>
 		{#if !shownMovies.length && !busy}<EmptyState compact icon="film" title={t('discover.people.noMoviesMatchThis')} />{/if}
@@ -555,8 +555,8 @@
 		<div class="toolbar">
 			<h2 id="films-title">{t('discover.people.filmography')}</h2>
 			<div class="controls">
-				<SegmentedControl label={t('discover.people.creditRole')} value={role} options={[{ value: 'all', label: t('discover.people.all') }, { value: 'actor', label: t('discover.people.actor') }, { value: 'director', label: t('discover.people.director') }]} onchange={(v) => changeRole(v as PersonRole)} />
-				<SegmentedControl label={t('discover.people.sort')} value={sort} options={[{ value: 'oldest', label: t('discover.people.oldestFirst') }, { value: 'newest', label: t('discover.people.newestFirst') }, { value: 'popular', label: t('discover.people.popular') }]} onchange={(v) => changeSort(v as FilmSort)} />
+				<SegmentedControl fit label={t('discover.people.creditRole')} value={role} options={[{ value: 'all', label: t('discover.people.all') }, { value: 'actor', label: t('discover.people.actor') }, { value: 'director', label: t('discover.people.director') }]} onchange={(v) => changeRole(v as PersonRole)} />
+				<SegmentedControl fit label={t('discover.people.sort')} value={sort} options={[{ value: 'oldest', label: t('discover.people.oldestFirst') }, { value: 'newest', label: t('discover.people.newestFirst') }, { value: 'popular', label: t('discover.people.popular') }]} onchange={(v) => changeSort(v as FilmSort)} />
 			</div>
 		</div>
 		{#each decades as g (g.label)}

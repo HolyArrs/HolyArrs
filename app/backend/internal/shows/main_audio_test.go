@@ -48,4 +48,15 @@ func TestShowRefreshRepicksMainAudio(t *testing.T) {
 	if got := fileRow(t, s, f.ID).MediaInfo; got["audio_codec"] != "truehd" || got["audio_channels"] != "7.1" {
 		t.Errorf("after the refresh: %v %v", got["audio_codec"], got["audio_channels"])
 	}
+
+	// Change match to a show in another language does the same.
+	other := remake()
+	other.OriginalLanguage = "hu"
+	src.set(other, "tmdb:500")
+	if err := svc.Service.ChangeMatch(ctx, id, "tmdb:500", domain.System); err != nil {
+		t.Fatal(err)
+	}
+	if got := fileRow(t, s, f.ID).MediaInfo; got["audio_codec"] != "aac" || got["audio_channels"] != "2.0" {
+		t.Errorf("after Change match: %v %v", got["audio_codec"], got["audio_channels"])
+	}
 }
