@@ -38950,6 +38950,16 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "description": "Lists only this many of the last movies and shows added that have a picture, newest first, each with just its id, kind and first picture. The other filters are not used with it.",
+            "in": "query",
+            "name": "newest",
+            "schema": {
+              "maximum": 50,
+              "minimum": 1,
+              "type": "integer"
+            }
           }
         ],
         "responses": {
@@ -38979,7 +38989,7 @@
                 }
               }
             },
-            "description": "The search has more than 256 characters or 16 words, or ids is not a list of up to 500 title ids with brief=1 and no q."
+            "description": "The search has more than 256 characters or 16 words, ids is not a list of up to 500 title ids with brief=1 and no q, or newest is not a number from 1 to 50."
           }
         },
         "summary": "List the Library",
