@@ -28,10 +28,12 @@
 	const info = $derived(a.kind === 'show' ? ctx.info(a) : null);
 	const seasons = $derived(a.kind === 'show' && info ? askSeasons(a, info.seasons) : []);
 
+	// A live update hands over the same ask as a new object: only another id counts.
+	const askId = $derived(a.id);
 	// What the approver left out, by album row key or season number.
 	let left = $state<Set<string | number>>(new Set());
 	$effect(() => {
-		void a.id;
+		void askId;
 		left = new Set();
 	});
 	function toggle(k: string | number) {
@@ -68,7 +70,7 @@
 	let songTicks = $state<Record<string, string[]>>({});
 	let openAlbum = $state('');
 	$effect(() => {
-		void a.id;
+		void askId;
 		songTicks = {};
 	});
 	type AlbumPick = { row: (typeof rows)[number]; list: AlbumSong[] | null; ticked: string[]; tick: 'all' | 'some' | 'none' };
@@ -131,7 +133,7 @@
 	// The approver's episode ticks, by season (absent means as asked).
 	let ticks = $state<Record<number, number[]>>({});
 	$effect(() => {
-		void a.id;
+		void askId;
 		ticks = {};
 	});
 	// A season's episode list: asked when the list opens, or when the season count is missing.

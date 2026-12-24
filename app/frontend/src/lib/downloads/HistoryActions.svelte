@@ -28,8 +28,10 @@
 	let busy = $state(false);
 	let box = $state<HTMLDivElement>();
 	let opener = $state<HTMLDivElement>();
+	// A live update hands over the same row as a new object: only another key counts.
+	const rowKey = $derived(row.key);
 	$effect(() => {
-		void row.key;
+		void rowKey;
 		asking = false;
 		settled = false;
 	});

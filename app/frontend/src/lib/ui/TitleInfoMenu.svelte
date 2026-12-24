@@ -21,16 +21,21 @@
 	let busy = $state(false);
 	const canKeep = $derived(session.can('users'));
 
+	// A live update asks again for the same title: what shows stays until the answer is in.
+	let keepFor = 0;
+	let outcomeFor = 0;
 	$effect(() => {
 		const id = titleId;
 		let live = true;
-		info = null;
+		if (id !== keepFor) info = null;
+		keepFor = id;
 		void api.get<Keep>(`/titles/${id}/keep`).then((r) => live && (info = r), () => {});
 		return () => (live = false);
 	});
 	$effect(() => {
 		const id = titleId;
-		o = null;
+		if (!search || id !== outcomeFor) o = null;
+		outcomeFor = id;
 		if (!search || !id) return;
 		let live = true;
 		api.get<SearchOutcome>(`/titles/${id}/search-outcome`).then((r) => live && (o = r), () => {});

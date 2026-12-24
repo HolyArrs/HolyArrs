@@ -13,10 +13,13 @@
 	let busy = $state(false);
 	const canKeep = $derived(session.can('users'));
 
+	// A live update asks again for the same title: what shows stays until the answer is in.
+	let shownId = 0;
 	$effect(() => {
 		const id = titleId;
 		let live = true;
-		info = null;
+		if (id !== shownId) info = null;
+		shownId = id;
 		void api.get<{ keep: boolean; leaves_at: string | null }>(`/titles/${id}/keep`).then((r) => live && (info = r), () => {});
 		return () => (live = false);
 	});
