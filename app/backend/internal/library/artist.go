@@ -498,8 +498,8 @@ func (s *Service) artistPicture(ctx context.Context, t mediafiles.Title, by doma
 	if s.Artwork == nil || !metadata.ValidMBID(mbid) {
 		return
 	}
-	if name := s.artistPoster(ctx, t.ID, mbid); name != "" {
-		s.fillArt(ctx, t, name, by)
+	if name := s.artistPoster(ctx, titleID, mbid); name != "" {
+		s.fillArt(ctx, titleID, mbid, name, by)
 	}
 }
 
