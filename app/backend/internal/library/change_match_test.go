@@ -260,7 +260,7 @@ func TestRefreshNeverFillsAnotherArtistsAlbum(t *testing.T) {
 	if !errors.Is(err, ErrMatchChanged) {
 		t.Fatalf("written onto another album: %v", err)
 	}
-	if svc.fillArt(ctx, id, "90000000-0000-0000-0000-0000000000bb", "wrong.jpg", domain.System) {
+	if svc.fillArt(ctx, titleBy(t, s, id), "90000000-0000-0000-0000-0000000000bb", "wrong.jpg", domain.System) {
 		t.Fatal("kept another artist's photo")
 	}
 }
