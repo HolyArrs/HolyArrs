@@ -36,6 +36,8 @@ type OutsideListHandlers struct {
 	// Plugins lists what list plugins offer; nil while the plugin lists
 	// switch is off, which also refuses saving a plugin list.
 	Plugins ListSource
+	// Lists runs read-only TMDB discover previews and option lookups.
+	Lists *OutsideLists
 }
 
 // Routes registers the Outside list routes.
@@ -46,6 +48,8 @@ func (h *OutsideListHandlers) Routes(m *http.ServeMux) {
 	m.HandleFunc("DELETE /api/v1/outside-lists/{id}", h.deleteOutsideList)
 	m.HandleFunc("POST /api/v1/outside-lists/{id}/sync", h.syncOutsideList)
 	m.HandleFunc("GET /api/v1/outside-lists/plugin-lists", h.listPlugins)
+	m.HandleFunc("POST /api/v1/outside-lists/discover/preview", h.previewDiscover)
+	m.HandleFunc("GET /api/v1/outside-lists/discover/options", h.discoverOptions)
 }
 
 // TraktKeyRoutes registers the Trakt app key routes (needs Secrets).
@@ -108,7 +112,7 @@ func (h *OutsideListHandlers) listError(w http.ResponseWriter, err error) {
 	switch {
 	case errors.Is(err, ErrNameTaken), errors.Is(err, library.ErrNoShowFolder):
 		webserver.Fail(w, http.StatusConflict, err.Error())
-	case errors.Is(err, ErrName), errors.Is(err, ErrKind), errors.Is(err, ErrRef), errors.Is(err, ErrPluginRef), errors.Is(err, ErrEvery),
+	case errors.Is(err, ErrName), errors.Is(err, ErrKind), errors.Is(err, ErrRef), errors.Is(err, ErrPluginRef), errors.Is(err, ErrDiscoverRule), errors.Is(err, ErrEvery),
 		errors.Is(err, ErrTitleKind), errors.Is(err, ErrSeasons), errors.Is(err, ErrRulesKind), errors.Is(err, ErrFourKChoice):
 		webserver.Fail(w, http.StatusBadRequest, err.Error())
 	default:
@@ -135,7 +139,7 @@ func (h *OutsideListHandlers) listOutsideLists(w http.ResponseWriter, r *http.Re
 	webserver.WriteJSON(w, http.StatusOK, map[string]any{"outside_lists": out})
 }
 
-const listHelp = `send {"name": "...", "kind": "tmdb_list", "trakt_list", "mdblist_list", "simkl_list" or "plugin_list", "ref": "<TMDB list number, Trakt or MDBList user/list, a Simkl status, plugin://<id>/<list>, or a link>"} with optional title_kind ("movie" or "show"), library_folder_id, pick_rules_id, keep_up_to_date, search_on_add, make_requests (Requests instead of adding), four_k ("" follows the Movies and TV defaults, on, off) with four_k_library_folder_id and four_k_pick_rules_id, release_gate (movies), seasons and new_seasons (shows), enabled, sync_every_hours`
+const listHelp = `send {"name": "...", "kind": "tmdb_list", "trakt_list", "mdblist_list", "simkl_list", "plugin_list" or "tmdb_discover", "ref": "<TMDB list number, Trakt or MDBList user/list, a Simkl status, plugin://<id>/<list>, discover rule JSON, or a link>"} with optional title_kind ("movie" or "show"), library_folder_id, pick_rules_id, keep_up_to_date, search_on_add, make_requests (Requests instead of adding), four_k ("" follows the Movies and TV defaults, on, off) with four_k_library_folder_id and four_k_pick_rules_id, release_gate (movies), seasons and new_seasons (shows), enabled, sync_every_hours`
 
 func (h *OutsideListHandlers) addOutsideList(w http.ResponseWriter, r *http.Request) {
 	var in OutsideListInput
