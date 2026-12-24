@@ -16,7 +16,7 @@
 	import { dropAiTwins, partOf, rowExtra, rowStep } from './history-search.ts';
 	import { sysSplit } from './history-panel.ts';
 	import { rowText, type LineContext } from './history-lines.ts';
-	import { onMount, tick, untrack, type Snippet } from 'svelte';
+	import { tick, untrack, type Snippet } from 'svelte';
 	import { dateTime } from '../core/format.ts';
 	import type { EventRecord, TitleView } from '../core/types.ts';
 
