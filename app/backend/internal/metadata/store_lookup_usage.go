@@ -20,10 +20,17 @@ type CacheUse struct {
 // held for long.
 const clearBatch = 1000
 
+// lookupCacheUsageSQL works the sizes out first. Grouping the rows directly
+// makes SQLite copy every kept answer into its sort, which took 20 seconds
+// for 300 MB on a slow machine (#2397).
+const lookupCacheUsageSQL = `WITH sizes AS MATERIALIZED (
+		SELECT CASE WHEN instr(key,'|')>0 THEN substr(key,1,instr(key,'|')-1) ELSE 'other' END AS kind,
+			length(body)+length(key) AS n FROM lookup_cache)
+	SELECT kind, count(*), coalesce(sum(n),0) FROM sizes GROUP BY kind ORDER BY 3 DESC`
+
 // Usage lists what each kind of kept answer takes (stored bytes).
 func (c LookupCache) Usage(ctx context.Context) ([]CacheUse, error) {
-	rows, err := c.Store.Read().QueryContext(ctx, `SELECT CASE WHEN instr(key,'|')>0 THEN substr(key,1,instr(key,'|')-1) ELSE 'other' END AS kind,
-		count(*), coalesce(sum(length(body)+length(key)),0) FROM lookup_cache GROUP BY kind ORDER BY 3 DESC`)
+	rows, err := c.Store.Read().QueryContext(ctx, lookupCacheUsageSQL)
 	if err != nil {
 		return nil, err
 	}
