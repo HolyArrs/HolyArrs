@@ -118,6 +118,12 @@ export const fakeShows = [
 		tmdb: 800106, tvdb: 810106, tvmaze: 820106, imdb: 'tt8001060', name: 'Rookery Dial', first: '2019-09-01', status: 'Ended', network: 'Lab Eight',
 		overview: 'Crows keep the time on a sundial nobody else can read.',
 		episodes: [[1, 1, 'Noon', '2019-09-01'], [1, 2, 'Shadow', '2019-09-08'], [2, 1, 'Dusk', '2020-09-06']]
+	},
+	{
+		// Only the Library folder tests use it (library-folders.spec.ts): an episode file goes missing and is looked for again later.
+		tmdb: 800709, tvdb: 810709, tvmaze: 820709, imdb: 'tt8007090', name: 'Pewter Lagoon', first: '2019-05-05', status: 'Ended', network: 'Lab Seven',
+		overview: 'A grey lagoon gives back what it takes, but never on time.',
+		episodes: [[1, 1, 'Ebb', '2019-05-05'], [1, 2, 'Slack', '2019-05-12'], [1, 3, 'Flood', '2019-05-19']]
 	}
 ];
 

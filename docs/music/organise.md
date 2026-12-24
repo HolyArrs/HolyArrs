@@ -126,7 +126,7 @@ When files are imported, renamed or deleted, your media servers rescan that albu
 
 Once a day HolyArrs checks the Library on disk:
 
-- A track file that disappeared is marked missing. History names the artist, album and track.
+- A track file that disappeared is marked missing. History names the artist, album and track. By default its track is then wanted again; **Deleted tracks** under **Settings > Naming** changes that. Tracks already marked missing before you pick **Look for them again** stay as they are until you press the button of the same name in [Check files against disk](../library/folders.md).
 - A file that comes back is marked present again.
 - A new audio file in an artist's folder is noted as found. It never fills a track by itself, and is never renamed, moved or deleted.
 - If a whole Library folder is gone, or all its files vanish at once, HolyArrs warns you and marks nothing missing.
