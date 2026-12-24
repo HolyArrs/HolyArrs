@@ -44,6 +44,7 @@ var wordAliases = map[string]string{
 	"seriestitlewithoutyearthe": "sort_title", "seriescleantitlewithoutyearthe": "sort_title",
 	"movietitlefirstcharacter": "title_first", "seriestitlefirstcharacter": "title_first",
 	"movietitleyear": "title_year", "moviecleantitleyear": "title_year", "seriestitleyear": "title_year", "seriescleantitleyear": "title_year",
+	"seriestitletheyear": "sort_title_year", "seriescleantitletheyear": "sort_title_year",
 	"releaseyear": "year", "movieyear": "year", "seriesyear": "year",
 	"originaltitle": "release", "originalfilename": "release",
 	// Release facts.
@@ -167,6 +168,9 @@ func tokValue(t tok, vals map[string]string) string {
 		v = vals[keyAbsolute]
 	case t.word == "title_year" && t.clean:
 		v = strings.TrimSpace(vals["title"] + " " + vals["year"])
+	case t.word == "sort_title_year" && t.clean && reTitleOwnYear.MatchString(v):
+		// A name cut short may have lost its year, and gets none back here.
+		v = v[:len(v)-6] + v[len(v)-5:len(v)-1]
 	}
 	if v == "" {
 		return ""

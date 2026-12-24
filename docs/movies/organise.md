@@ -143,7 +143,7 @@ Fix: add it again. If you deleted its files, take them back from `.holyarrs-repl
 
 | Word | Gives | Example |
 | --- | --- | --- |
-| `{title}`, `{sort_title}`, `{year}` | The title, the title with "The" moved to the end, the year | `Heat`, `Matrix, The`, `1995` |
+| `{title}`, `{sort_title}`, `{sort_title_year}`, `{year}` | The title, the title with "The" moved to the end, the same with the year, the year | `Heat`, `Matrix, The`, `Matrix, The (1999)`, `1995` |
 | `{title_first}` | The first letter of the sorted title. `0-9` for a digit, `#` for anything else. Use it for A to Z folders, like `{title_first}/{title} ({year})` | `M` for The Matrix |
 | `{quality}`, `{resolution}`, `{source}` | Resolution and source, or one of them | `2160p WEB`, `2160p`, `WEB` |
 | `{audio}` | The audio codec. Read from the file when the release name has none or names a different codec. An Atmos or DDPA release label adds Atmos when it agrees with the audio codec. | `EAC3 Atmos`, `DTS-HD`, `TrueHD` |
