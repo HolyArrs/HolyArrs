@@ -168,6 +168,8 @@ export interface SubtitleFile {
 export interface TitleSubtitles {
 	wishes: WishRow[];
 	files: SubtitleFile[];
+	// Whether the owner lets Sync fix change another app's subtitle.
+	sync_found: boolean;
 }
 
 export interface Candidate {

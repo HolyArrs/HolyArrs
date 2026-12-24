@@ -203,7 +203,8 @@ func (a *Handlers) titleSubtitles(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
-	webserver.WriteJSON(w, http.StatusOK, map[string]any{"wishes": wishes, "files": files})
+	webserver.WriteJSON(w, http.StatusOK, map[string]any{"wishes": wishes, "files": files,
+		"sync_found": ReadSettings(ctx, db).SyncFound}) // whether Sync fix takes another app's subtitle
 }
 
 func (a *Handlers) putSubtitleWish(w http.ResponseWriter, r *http.Request) {
