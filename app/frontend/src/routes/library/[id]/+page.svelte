@@ -169,26 +169,41 @@
 	$effect(() => {
 		if (!Number.isFinite(id)) return;
 		void load();
+		let timer: ReturnType<typeof setTimeout> | undefined;
+		let full = false;
+		const soon = (which: 'all' | 'title' = 'all') => {
+			if (which === 'all') full = true;
+			if (timer) return;
+			timer = setTimeout(() => {
+				const w = full ? 'all' : 'title';
+				timer = undefined;
+				full = false;
+				void load(w);
+			}, 250);
+		};
 		const offs = [
-			live.on('title', () => load('title')),
-			live.on('slot', () => load('title')),
+			live.on('title', () => soon('title')),
+			live.on('slot', () => soon('title')),
 			live.on('download', (d) => {
 				const dl = d as { ID?: number; id?: number };
 				const dlID = dl?.ID ?? dl?.id;
-				if (dlID && title?.slots.some((s) => s.active_download_id === dlID)) void load('title');
+				if (dlID && title?.slots.some((s) => s.active_download_id === dlID)) soon('title');
 			}),
-			live.on('releases', () => load()),
+			live.on('releases', () => soon()),
 			live.on('event', (d) => {
 				const e = d as { TitleID?: number | null };
-				if (e?.TitleID === id) void load('title');
+				if (e?.TitleID === id) soon('title');
 			}),
 			live.on('job', (d) => {
 				const j = d as { id?: number; state?: string };
 				if (j?.id && running.includes(j.id) && j.state !== 'running' && j.state !== 'queued') void load('releases');
 			}),
-			live.on('resync', () => load())
+			live.on('resync', () => soon())
 		];
-		return () => offs.forEach((off) => off());
+		return () => {
+			clearTimeout(timer);
+			offs.forEach((off) => off());
+		};
 	});
 
 	// Rename and delete.
@@ -681,7 +696,7 @@
 				{#if removeFlow.delPlan.kept.length}
 					<p class="xs muted">{tr('library.title.staying')}</p>
 					<ul class="files">
-						{#each removeFlow.delPlan.kept as f (f.file_id)}<li class="xs"><span class="mono path">{f.path}</span> <span class="muted">({f.why})</span></li>{/each}
+						{#each removeFlow.delPlan.kept as f (f.file_id)}<li class="xs"><span class="mono path">{f.path}</span> <span class="muted">({serverWords(f.why)})</span></li>{/each}
 					</ul>
 				{/if}
 			{/if}

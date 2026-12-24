@@ -23,7 +23,7 @@
 <p align="center"><a href="https://holyarrs.com/sponsor"><img src="https://holyarrs.com/sponsors/banner.gif" alt="Sponsors"></a></p>
 
 > [!NOTE]
-> **HolyArrs 1.4.12: halaman telefon lebih kemas, pembongkaran lebih selamat.** Butang plugin, butang isih, senarai muzik dan treler Teroka muat lebih baik pada telefon, dan muat turun menunggu ruang kosong sebelum dibongkar. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
+> **HolyArrs 1.4.13: pustaka besar lebih pantas, kemas kini dalam aplikasi berfungsi.** Utama, Statistik Pustaka dan kemas kini mengambil masa yang jauh lebih singkat pada pustaka yang besar, kemas kini yang dipasang dari dalam aplikasi kekal terpasang, dan carian memilih keluaran yang lebih baik. [Lihat perkara baharu](https://holyarrs.com/whats-new/)
 
 > Setiap poster, treler dan skor dalam HolyArrs anda datang daripada pelayan yang saya jalankan dan bayar sendiri, supaya ia kekal percuma untuk semua orang. Jika HolyArrs menjadikan malam menonton filem anda sedikit lebih baik, seorang penaja membantu menghidupkan lampu untuk kita semua 💛
 >

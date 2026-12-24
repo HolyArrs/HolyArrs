@@ -77,9 +77,9 @@ func libraryFile(ctx context.Context, db *sql.DB, folders []mediafiles.LibraryFo
 		var n int
 		// A found note whose episodes are all still empty does not count: the import links it.
 		if db.QueryRowContext(ctx, `SELECT count(*) FROM files f JOIN versions v ON v.id = f.version_id
-			WHERE v.library_folder_id = ? AND f.relative_path = ? AND f.state = 'present' AND f.slot_ids != '[]'
+			WHERE v.library_folder_id = ? AND lower(f.relative_path) = lower(?) AND f.relative_path = ? AND f.state IN ('present', 'missing') AND f.state = 'present' AND f.slot_ids != '[]'
 			AND NOT (f.origin = 'found' AND NOT EXISTS (SELECT 1 FROM json_each(f.slot_ids) j JOIN slots s ON s.id = j.value WHERE s.file_id IS NOT NULL))`,
-			lf.ID, filepath.ToSlash(rel)).Scan(&n) == nil && n > 0 {
+			lf.ID, filepath.ToSlash(rel), filepath.ToSlash(rel)).Scan(&n) == nil && n > 0 {
 			return true
 		}
 	}
@@ -150,6 +150,10 @@ func episodeRef(it mediafiles.Item) mediafiles.EpisodeRef {
 
 // ScanByHand lists the importable files under root.
 func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, error) {
+	return im.scanByHand(ctx, root, nil)
+}
+
+func (im *Importer) scanByHand(ctx context.Context, root string, skip func(p string, fi os.FileInfo) bool) (ByHandScan, error) {
 	out := ByHandScan{Path: root, Files: []ByHandFile{}}
 	db := im.Store.Read()
 	out.DeleteAtOnce = DeletesAtOnce(ctx, db)
@@ -222,6 +226,9 @@ func (im *Importer) ScanByHand(ctx context.Context, root string) (ByHandScan, er
 			fi, err = linked, nil
 		}
 		if err != nil {
+			return nil
+		}
+		if skip != nil && skip(p, fi) {
 			return nil
 		}
 		f := ByHandFile{Path: p, Name: filepath.Base(p), Size: fi.Size(), Kind: kind}
@@ -481,14 +488,14 @@ func (im *Importer) importOneByHand(ctx context.Context, db *sql.DB, ns mediafil
 		}
 	case "movie":
 		folder = movieFolder(ns, ver, lf, ti.Name, year)
-		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, oneVideo: oneVideo}
+		t := Target{TitleName: ti.Name, Year: year, IDs: ti.SourceIDs, Naming: &ns, Edition: ver.Edition, ReleaseName: relName, OriginalLanguage: ti.Original(), oneVideo: oneVideo}
 		target = filepath.Join(lf.Path, folder, t.fileName(p, src))
 		release, p = t.movieName(src, p)
 	default:
 		folder = showFolder(ns, ver.FolderName, ti.Name, year, ti.SourceIDs)
 		showNaming := ns.ForShow(ti)
 		t := ShowTarget{LibraryPath: lf.Path, FolderName: folder, Show: mediafiles.TitleRef{ID: ti.ID, Name: ti.Name, Year: year, Kind: "show"}, IDs: ti.SourceIDs, Order: mediafiles.OrderAired, Naming: &showNaming,
-			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, oneVideo: oneVideo}
+			ByOrder: ti.EpisodeGroupID != nil && *ti.EpisodeGroupID != "", ReleaseName: relName, OriginalLanguage: ti.Original(), oneVideo: oneVideo}
 		if ti.EpisodeOrder != nil && *ti.EpisodeOrder != "" {
 			t.Order = *ti.EpisodeOrder
 		}
@@ -605,7 +612,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	if fi, err := os.Stat(target); err == nil {
 		size = fi.Size()
 	}
-	facts := InspectFacts(target)
+	facts := InspectFacts(target, ti.Original())
 	info := byHandInfo(ctx, im.Store.Read(), p, rec.download)
 	for k, v := range facts {
 		info[k] = v
@@ -626,7 +633,7 @@ func (im *Importer) recordByHand(ctx context.Context, r *ByHandResult, src, targ
 	var pr mediafiles.PickRules
 	ge := false
 	if database.Get(ctx, im.Store.Read(), "pick_rules", ver.PickRulesID, &pr) == nil {
-		ge = mediafiles.ReachesGoodEnoughFor(release, ti, pr.Body)
+		ge, _ = mediafiles.ImportedFile(release, info, ver, ti, pr.Body)
 	}
 	state, why := mediafiles.SlotInLibrary, "imported by hand"
 	if !ge && mediafiles.SlotKept(sl, item.KeepUpToDate, ver.KeepUpToDate) {

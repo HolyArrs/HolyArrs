@@ -116,6 +116,7 @@
 	"downloads.cm.matching": "Matching downloads",
 	"downloads.cm.none": "No title found for this name.",
 	"downloads.cm.notMedia": "Not media",
+	"downloads.cm.showMore": "Show more ({shown} of {total})",
 	"downloads.cm.skip": "Skip",
 	"downloads.cm.startFailed": "Couldn't start matching",
 	"downloads.cm.sure": "Sure matches link on their own",
@@ -1430,6 +1431,7 @@
 	"downloads.filePoints.stepBelow": "Quality is {have}; good enough starts at {need}",
 	"downloads.filePoints.pointsBelow": "{n} points short of good enough",
 	"downloads.filePoints.version": "Misses this version's edition or audio languages",
+	"downloads.filePoints.language": "Misses the Pick rules' wanted language",
 	"downloads.filePoints.noTraits": "No traits with points fit this file",
 	"downloads.filePoints.unknownStep": "not known",
 	"downloads.brought.hiddenKey": "{app} doesn't share this key. Paste it once: {where}.",
@@ -1572,5 +1574,9 @@
 	"downloads.hsum.request": "1 request",
 	"downloads.hsum.requests": "{n} requests",
 	"downloads.hsum.change": "1 change",
-	"downloads.hsum.changes": "{n} changes"
+	"downloads.hsum.changes": "{n} changes",
+	"downloads.hl.addedYou": "Added to the Library by you",
+	"downloads.hl.addedAskYou": "Added after an ask by you",
+	"downloads.hpage.view": "History view",
+	"downloads.hpage.groups": "From groups you follow"
 }

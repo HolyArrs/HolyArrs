@@ -118,6 +118,7 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		if err := library.StillMatchedTx(ctx, tx, &t); err != nil {
 			return err
 		}
+		original := t.Original()
 		applyShow(&t, sh)
 		t.MetadataSource = source
 		if was != source && source != "tmdb" {
@@ -127,6 +128,11 @@ func (s *Service) refreshShow(ctx context.Context, titleID int64, switchTo strin
 		t.RefreshedAt = &now
 		if err := database.Update(tx, "titles", &t, by); err != nil {
 			return err
+		}
+		if t.Original() != original {
+			if err := mediafiles.RepickMainAudioTx(ctx, tx, t, now, by); err != nil {
+				return err
+			}
 		}
 		var err error
 		out.ShowSync, err = syncShowTx(ctx, tx, t, sh, defs, "", now, by)

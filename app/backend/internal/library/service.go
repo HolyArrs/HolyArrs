@@ -97,6 +97,9 @@ type Service struct {
 	// movie, show or artist a title was matched to, before it becomes
 	// another one: found Releases, watch history, requests.
 	ForgetMatch func(ctx context.Context, tx *sql.Tx, titleID int64) error
+	// VideoReplaced hears that a rescan found a video replaced in place, so
+	// the subtitles inside it are listed again; nil tells no one.
+	VideoReplaced func(ctx context.Context)
 
 	// checkedPaths is the Downloader folder list of the last full folder
 	// check; a timed check with another list runs the full test again.
