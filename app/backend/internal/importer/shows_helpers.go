@@ -64,14 +64,19 @@ func jsonIDs(ids []int64) string {
 	return "[" + strings.Join(parts, ",") + "]"
 }
 
-// turnDownForTx turns the Release down for these Slots, keeping why as the reason it shows.
+// turnDownForTx turns the Release down for these Slots, keeping why as the reason
+// it shows. One already turned down whole stays so.
 func turnDownForTx(tx *sql.Tx, releaseID int64, slotIDs []int64, why string, by domain.Actor) error {
 	var cur sql.NullString
-	if err := tx.QueryRow("SELECT json_extract(verdict, '$.turned_down_slot_ids') FROM releases WHERE id = ?", releaseID).Scan(&cur); err != nil {
+	var state string
+	if err := tx.QueryRow("SELECT json_extract(verdict, '$.turned_down_slot_ids'), state FROM releases WHERE id = ?", releaseID).Scan(&cur, &state); err != nil {
 		if errors.Is(err, sql.ErrNoRows) {
 			return nil
 		}
 		return err
+	}
+	if state == "turned_down" && !cur.Valid {
+		return nil
 	}
 	ids := []int64{}
 	if cur.Valid {

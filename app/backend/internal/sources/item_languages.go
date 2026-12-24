@@ -101,6 +101,25 @@ func (it *Item) readStored(parsed map[string]any, src domain.Source) {
 	}
 }
 
+// asJudged gives a stored Release's name the audio track, languages and
+// indexer flags it was judged with, which its Source may have sent beside the
+// name.
+func asJudged(p releasename.Result, parsed map[string]any) releasename.Result {
+	p = withSourceAudio(p, Item{Audio: storedAudio(parsed)})
+	p.SourceFlags = mediafiles.SourceFlags(parsed)
+	var langs []string
+	raw, _ := parsed["languages"].([]any)
+	for _, v := range raw {
+		if s, ok := v.(string); ok && s != "" {
+			langs = append(langs, s)
+		}
+	}
+	if len(langs) > 0 {
+		p.Languages = langs
+	}
+	return p
+}
+
 // storedAudio takes back the audio track a Source's report named for a
 // stored Release; the zero value when it named none.
 func storedAudio(parsed map[string]any) releasename.Audio {

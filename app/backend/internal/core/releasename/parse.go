@@ -202,6 +202,10 @@ type Result struct {
 	// knows them; Parse leaves both unset.
 	OriginalLanguage string   `json:"-"`
 	AudioLanguages   []string `json:"-"`
+	// AudioUnlabelled says an audio track of a library file names no language,
+	// and VersionLanguages are those the Version it is in asks for.
+	AudioUnlabelled  bool     `json:"-"`
+	VersionLanguages []string `json:"-"`
 	// SourceLanguages are the audio languages the Source sent.
 	SourceLanguages []string `json:"source_languages,omitempty"`
 	// SourceAudio is the main audio track the Source's own report named;

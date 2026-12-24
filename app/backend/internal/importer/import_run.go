@@ -454,8 +454,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if up.old != nil {
 		oldRel = up.old.RelativePath
 	}
-	newName := ""
-	var newInfo map[string]any
+	newName, newFacts := "", map[string]any(nil)
 	now := time.Now().UTC()
 	stuckRel := ""
 	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -509,7 +508,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 				f.MediaInfo[k] = value
 			}
 			keepGrabFlags(ctx, tx, d.ID, f.MediaInfo)
-			newInfo = f.MediaInfo
+			newFacts = f.MediaInfo
 			if g := p.Group.Value; g != "" {
 				f.Group = &g
 			}
@@ -535,9 +534,15 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		}
 		ge := false
 		if fileID > 0 {
-			ge = mediafiles.ImportedReachesGoodEnoughFor(newName, newInfo, ti, up.rules)
+			var holdsAudio bool
+			ge, holdsAudio = mediafiles.ImportedFile(newName, newFacts, ver, ti, up.rules)
 			if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", fileID, ge, sl.ID); err != nil {
 				return err
+			}
+			if why := lessThanAsked(0, holdsAudio); why != "" && d.ReleaseID != nil {
+				if err := notAgainForTx(tx, *d.ReleaseID, []int64{sl.ID}, why); err != nil {
+					return err
+				}
 			}
 			slotTo, reason = mediafiles.SlotInLibrary, "placed by "+how
 			if up.old != nil {

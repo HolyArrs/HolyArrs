@@ -225,6 +225,7 @@ export interface MissingTitle {
 	name: string;
 	kind: string;
 	count: number;
+	year?: number;
 }
 
 export interface SiteForm {
@@ -305,6 +306,71 @@ export function langChoices(langs: Language[]): Language[] {
 /** Titles to filter by, by the names shown; English keeps the server's order. */
 export function titleChoices<T extends { name: string }>(titles: T[]): T[] {
 	return lang.value === 'en' ? titles : titles.toSorted((a, b) => a.name.localeCompare(b.name, appLocale()));
+}
+
+// The title filter lists at most this many matches, so a page never holds every title.
+export const TITLE_MATCHES = 50;
+
+// Case, accents and punctuation aside, with & read as "and": "paperkite" finds
+// Paper-Kite, "adas" finds Ada's Garden and "salt and stone" finds Salt & Stone.
+const fold = (s: string) =>
+	s
+		.normalize('NFD')
+		.replace(/\p{M}/gu, '')
+		.toLowerCase()
+		.replace(/&/g, ' and ')
+		.replace(/[\p{P}\p{S}]/gu, '');
+
+// The filter's titles in choice order, each with its folded name and year, as
+// the options show them. Built once per list or language, so a keystroke only
+// compares strings.
+export type TitleIndex<T> = { title: T; key: string }[];
+export function titleIndex<T extends { name: string; year?: number }>(titles: T[]): TitleIndex<T> {
+	return titleChoices(titles).map((title) => ({ title, key: fold(title.year ? `${title.name} ${title.year}` : title.name) }));
+}
+
+// Titles whose name or year holds every typed word, folded as above (so the
+// year's brackets do not count), in choice order; more says some were left out past max.
+export function matchTitles<T>(index: TitleIndex<T>, q: string, max = TITLE_MATCHES): { shown: T[]; more: boolean } {
+	const words = fold(q).split(/\s+/).filter(Boolean);
+	const shown: T[] = [];
+	for (const { title, key } of index) {
+		if (!words.every((w) => key.includes(w))) continue;
+		if (shown.length === max) return { shown, more: true };
+		shown.push(title);
+	}
+	return { shown, more: false };
+}
+
+// The filter's options are All of them (0) and then the matches. These keep
+// the arrow-key place inside them when the list changes under it.
+export function clampOption(active: number, matches: number): number {
+	return active > matches ? matches : active;
+}
+// soon runs run once, wait ms after the first call; calls while it waits join
+// that run instead of putting it off, so a steady stream of calls still gets a
+// run every wait.
+export function oncePer(run: () => void, wait: number): { soon: () => void; stop: () => void } {
+	let timer: ReturnType<typeof setTimeout> | undefined;
+	return {
+		soon() {
+			if (timer !== undefined) return;
+			timer = setTimeout(() => {
+				timer = undefined;
+				run();
+			}, wait);
+		},
+		stop() {
+			clearTimeout(timer);
+			timer = undefined;
+		}
+	};
+}
+
+// The title id at an option, 0 for All of them; undefined past the end.
+export function optionTitle(active: number, shown: { id: number }[]): number | undefined {
+	if (active < 0) return undefined;
+	return active === 0 ? 0 : shown[active - 1]?.id;
 }
 
 export function wantLabel(w: Want, langs: Language[]): string {

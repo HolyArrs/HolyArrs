@@ -153,7 +153,7 @@ func TestTrashResyncTakesMoreTests(t *testing.T) {
 	}
 	for want, info := range map[int]map[string]any{1825: {mediafiles.SourceFlagsKey: []any{"internal"}}, 1800: {}} {
 		f := mediafiles.File{RelativePath: "Film.2020.1080p.BluRay.x264-GRP.mkv", MediaInfo: info}
-		if got := mediafiles.ScoreOwnedFile(f, "Film.2020.1080p.BluRay.x264-GRP", nil, ti, res.PickRules.Body).Points; got != want {
+		if got := mediafiles.ScoreOwnedFile(f, "Film.2020.1080p.BluRay.x264-GRP", mediafiles.Version{}, ti, res.PickRules.Body).Points; got != want {
 			t.Errorf("file with %v: %d points, want %d", info, got, want)
 		}
 	}

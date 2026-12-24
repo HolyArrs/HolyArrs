@@ -42,8 +42,8 @@ func TestIndexerFlagTraits(t *testing.T) {
 			info[SourceFlagsKey] = c.flags
 		}
 		f := File{RelativePath: "Dune.mkv", MediaInfo: info}
-		cur := CurrentOfOwnedFile(f, name, nil, Title{}, rules)
-		if cur.Points != c.want || ScoreOwnedFile(f, name, nil, Title{}, rules).Points != c.want {
+		cur := CurrentOfOwnedFile(f, name, Version{}, Title{}, rules)
+		if cur.Points != c.want || ScoreOwnedFile(f, name, Version{}, Title{}, rules).Points != c.want {
 			t.Errorf("file with %v: %d points, want %d", c.flags, cur.Points, c.want)
 		}
 		if Gains(ReleaseFacts{Name: name, Parse: p}, rules, &cur) {
@@ -52,10 +52,10 @@ func TestIndexerFlagTraits(t *testing.T) {
 		min := 50
 		rules.GoodEnoughPoints = &min
 		want := c.want >= min
-		if got := ImportedReachesGoodEnoughFor(name, info, Title{}, rules); got != want {
+		if got, _ := ImportedFile(name, info, Version{}, Title{}, rules); got != want {
 			t.Errorf("import with %v: good enough %v, want %v", c.flags, got, want)
 		}
-		if got := OwnedFileReachesGoodEnough(f, name, Title{}, rules); got != want {
+		if got := OwnedFileReachesGoodEnough(f, name, Version{}, Title{}, rules); got != want {
 			t.Errorf("file with %v: good enough %v, want %v", c.flags, got, want)
 		}
 		rules.GoodEnoughPoints = nil
