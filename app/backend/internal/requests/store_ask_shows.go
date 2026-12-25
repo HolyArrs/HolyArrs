@@ -21,12 +21,13 @@ const (
 )
 
 // ownedSeasonSQL counts, in a season of a show, the episodes with a file
-// on disk in the Version, the aired ones without one, and the ones with no
-// air date (not out yet) without and with one. ownedEpisodeSQL does the
-// same for one episode of it.
+// on disk in the Version, the aired ones with and without one, and the
+// ones with no air date (not out yet) without and with one.
+// ownedEpisodeSQL does the same for one episode of it.
 const (
 	filePresentSQL = `EXISTS (SELECT 1 FROM files f WHERE f.id = s.file_id AND f.state = 'present')`
 	ownedSeasonSQL = `SELECT coalesce(sum(CASE WHEN ` + filePresentSQL + ` THEN 1 ELSE 0 END), 0),
+	coalesce(sum(CASE WHEN ` + filePresentSQL + ` AND i.air_date IS NOT NULL AND i.air_date <= ? THEN 1 ELSE 0 END), 0),
 	coalesce(sum(CASE WHEN NOT ` + filePresentSQL + ` AND i.air_date IS NOT NULL AND i.air_date <= ? THEN 1 ELSE 0 END), 0),
 	coalesce(sum(CASE WHEN NOT ` + filePresentSQL + ` AND i.air_date IS NULL THEN 1 ELSE 0 END), 0),
 	coalesce(sum(CASE WHEN ` + filePresentSQL + ` AND i.air_date IS NULL THEN 1 ELSE 0 END), 0)

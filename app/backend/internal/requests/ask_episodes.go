@@ -165,3 +165,16 @@ func partsWords(seasons []int, eps []domain.AskEpisodes) string {
 	}
 	return strings.Join(parts[:len(parts)-1], ", ") + " and " + parts[len(parts)-1]
 }
+
+// unionEpisodes is every episode in a or b, season by season.
+func unionEpisodes(a, b []domain.AskEpisodes) []domain.AskEpisodes {
+	out := slices.Clone(a)
+	for _, e := range b {
+		if i := slices.IndexFunc(out, func(o domain.AskEpisodes) bool { return o.Season == e.Season }); i >= 0 {
+			out[i].Episodes = widen(out[i].Episodes, e.Episodes)
+		} else {
+			out = append(out, e)
+		}
+	}
+	return out
+}

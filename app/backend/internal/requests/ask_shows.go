@@ -145,22 +145,27 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	// the whole show when the Library lacks something asked for).
 	narrowed := vid != 0 && !futureOnly
 	missing, missingEps := want, eps
+	var copies []int64
 	if narrowed {
-		// Someone who gets both copies brings the other copy too for all
-		// they ask, so files leave nothing out for them; Keep up to date
-		// still does, as before.
-		filesIn := vid
-		if s.getsBoth(ctx, p.UserID, "show") {
-			filesIn = 0
+		if copies, err = s.showCopies(ctx, db, p, tid, vid, q, domain.Ask{Kind: "show", Ref: id, SourceIDs: sh.IDs}); err != nil {
+			return Result{}, err
 		}
-		missing = []int{}
-		if len(want) > 0 || len(eps) == 0 {
-			if missing, err = notKept(ctx, db, tid, filesIn, want, s.now()); err != nil {
+		for i, c := range copies {
+			m := []int{}
+			if len(want) > 0 || len(eps) == 0 {
+				if m, err = notKept(ctx, db, tid, c, want, s.now()); err != nil {
+					return Result{}, err
+				}
+			}
+			e, err := episodesNotKept(ctx, db, tid, c, eps, s.now())
+			if err != nil {
 				return Result{}, err
 			}
-		}
-		if missingEps, err = episodesNotKept(ctx, db, tid, filesIn, eps, s.now()); err != nil {
-			return Result{}, err
+			if i == 0 {
+				missing, missingEps = m, e
+			} else {
+				missing, missingEps = widen(missing, m), unionEpisodes(missingEps, e)
+			}
 		}
 	}
 	held := narrowed && len(missing) == 0 && len(missingEps) == 0
@@ -184,7 +189,8 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		}
 	}
 	if held {
-		if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok {
+		// A 4K request only where a 4K copy can come (copies lists it).
+		if p4, l, ok := s.fourKInstead(ctx, p, tid, "show", q); ok && len(copies) > 1 {
 			return s.askShow(ctx, p4, id, seasons, asked, futureOnly, l, retried)
 		}
 		ready, err := showReady(ctx, db, tid, vid, want, eps, s.now())
@@ -443,10 +449,10 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 // hold on disk yet. A season held already has a file in the ask's copy
 // (versionID; 0 counts no file) for every aired episode, whatever Keep up
 // to date says (see onDiskCount.held): a show added from disk follows
-// only new episodes at first. In a look-only
-// folder, where nothing is ever fetched, a whole-show ask also leaves out
-// seasons with nothing aired once a season is on disk; elsewhere they are
-// asked for, so approving brings them when they air.
+// only new episodes at first. In a look-only folder, where nothing is ever
+// fetched, a whole-show ask also leaves out seasons with nothing aired
+// once a season is on disk; elsewhere they are asked for, so approving
+// brings them when they air.
 func notKept(ctx context.Context, db querier, titleID, versionID int64, want []int, now time.Time) ([]int, error) {
 	whole := len(want) == 0
 	if whole {
@@ -481,7 +487,7 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 			return nil, err
 		case c.held():
 			onDiskSeasons++
-		case whole && c.in == 0 && c.missing == 0:
+		case whole && c.notOut():
 			notOut = append(notOut, n)
 		default:
 			out = append(out, n)
@@ -497,21 +503,28 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 }
 
 // onDiskCount is what ownedSeasonSQL or ownedEpisodeSQL counts: episodes
-// with a file, aired ones without, and ones with no air date without and
-// with a file.
-type onDiskCount struct{ in, missing, undatedMissing, undatedIn int }
+// with a file, aired ones with and without one, and ones with no air date
+// without and with one.
+type onDiskCount struct{ in, airedIn, missing, undatedMissing, undatedIn int }
 
-// held: an episode has a file and no aired one lacks it. When the only
-// files are of episodes with no air date, all of those have one.
+// held: no aired episode lacks a file, and an aired one has one. With none
+// aired, the episodes with no air date have them all.
 func (c onDiskCount) held() bool {
-	return c.in > 0 && c.missing == 0 && (c.in > c.undatedIn || c.undatedMissing == 0)
+	return c.missing == 0 && (c.airedIn > 0 || c.undatedIn > 0 && c.undatedMissing == 0)
+}
+
+// notOut: nothing has aired, and no episode with no air date has a file. A
+// file of an episode that airs later does not count.
+func (c onDiskCount) notOut() bool {
+	return c.missing == 0 && c.airedIn == 0 && c.undatedIn == 0
 }
 
 // onDisk reads ownedSeasonSQL or ownedEpisodeSQL for the Version versionID
 // (0: no copy, so no files).
 func onDisk(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (onDiskCount, error) {
 	var c onDiskCount
-	err := db.QueryRowContext(ctx, q, append([]any{database.FormatTime(now), versionID}, where...)...).Scan(&c.in, &c.missing, &c.undatedMissing, &c.undatedIn)
+	at := database.FormatTime(now)
+	err := db.QueryRowContext(ctx, q, append([]any{at, at, versionID}, where...)...).Scan(&c.in, &c.airedIn, &c.missing, &c.undatedMissing, &c.undatedIn)
 	return c, err
 }
 
@@ -540,7 +553,7 @@ func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons
 			return false, err
 		case c.held():
 			held++
-		case whole && c.in == 0 && c.missing == 0:
+		case whole && c.notOut():
 			// Nothing of it is out or on disk yet.
 		default:
 			return false, nil

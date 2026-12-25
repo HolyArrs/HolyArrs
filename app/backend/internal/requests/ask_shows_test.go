@@ -212,6 +212,32 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		return changed
 	}
 	const episode = `SELECT i.id FROM items i JOIN parts p ON p.id = i.part_id WHERE p.title_id = ? AND p.number = ? AND json_extract(i.numbers, '$.episode') = ?`
+	// putFile puts a file on disk for an episode in the Version vid (0: the
+	// show's only one).
+	putFile := func(t *testing.T, r *rig, tid, vid int64, e [2]int) {
+		t.Helper()
+		err := r.st.Write(ctx, func(tx *sql.Tx) error {
+			q, args := "SELECT id, version_id FROM slots WHERE item_id = ("+episode+")", []any{tid, e[0], e[1]}
+			dir := "Lab Show/"
+			if vid != 0 {
+				q, args, dir = q+" AND version_id = ?", append(args, vid), "Lab Show 4K/"
+			}
+			var slot, ver int64
+			if err := tx.QueryRow(q, args...).Scan(&slot, &ver); err != nil {
+				return err
+			}
+			f := &mediafiles.File{SlotIDs: []int64{slot}, VersionID: ver, RelativePath: dir + strconv.Itoa(e[0]) + "x" + strconv.Itoa(e[1]) + ".mkv",
+				Size: 1 << 30, AddedAt: time.Now().UTC(), Languages: []string{}, MediaInfo: map[string]any{}, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
+			if _, err := database.Insert(tx, "files", f, domain.System); err != nil {
+				return err
+			}
+			_, err := tx.Exec("UPDATE slots SET state = 'in_library', file_id = ? WHERE id = ?", f.ID, slot)
+			return err
+		})
+		if err != nil {
+			t.Fatalf("S%02dE%02d in: %v", e[0], e[1], err)
+		}
+	}
 	onDisk := func(t *testing.T, eps ...[2]int) (*rig, int64) {
 		t.Helper()
 		r := showRig(t)
@@ -221,22 +247,7 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		}
 		exec(t, r, "UPDATE parts SET keep_up_to_date = 0 WHERE title_id = ?", tid)
 		for _, e := range eps {
-			err := r.st.Write(ctx, func(tx *sql.Tx) error {
-				var slot, ver int64
-				if err := tx.QueryRow("SELECT id, version_id FROM slots WHERE item_id = ("+episode+")", tid, e[0], e[1]).Scan(&slot, &ver); err != nil {
-					return err
-				}
-				f := &mediafiles.File{SlotIDs: []int64{slot}, VersionID: ver, RelativePath: "Lab Show/" + strconv.Itoa(e[0]) + "x" + strconv.Itoa(e[1]) + ".mkv",
-					Size: 1 << 30, AddedAt: time.Now().UTC(), Languages: []string{}, MediaInfo: map[string]any{}, Origin: "found", PlacedBy: "none", Role: "main", State: "present"}
-				if _, err := database.Insert(tx, "files", f, domain.System); err != nil {
-					return err
-				}
-				_, err := tx.Exec("UPDATE slots SET state = 'in_library', file_id = ? WHERE id = ?", f.ID, slot)
-				return err
-			})
-			if err != nil {
-				t.Fatalf("S%02dE%02d in: %v", e[0], e[1], err)
-			}
+			putFile(t, r, tid, 0, e)
 		}
 		return r, tid
 	}
@@ -414,15 +425,16 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		}
 	})
 	t.Run("someone who gets both copies", func(t *testing.T) {
-		// Their request brings the other copy too, so files leave nothing
-		// out: with no 4K copy yet, and with one that lacks season 1.
+		// Their request brings the other copy too, so a season is left out
+		// only when both copies hold it: not with no 4K copy yet, nor with
+		// one that lacks season 1.
 		r, _ := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
 		giveBoth(t, r, r.ana.UserID)
 		asks(t, r, r.ana, 1, 2)
-		fourKOfSeason2 := func(t *testing.T) *rig {
+		fourKOf := func(t *testing.T, seasons []int, eps ...[2]int) (*rig, int64) {
 			t.Helper()
-			r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
-			uhd, err := r.svc.AskShowFourK(ctx, r.bo, "tmdb:100", []int{2}, nil, false)
+			r, tid := onDisk(t, eps...)
+			uhd, err := r.svc.AskShowFourK(ctx, r.bo, "tmdb:100", seasons, nil, false)
 			if err != nil {
 				t.Fatal(err)
 			}
@@ -431,15 +443,66 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 			}
 			exec(t, r, "UPDATE parts SET keep_up_to_date = 0 WHERE title_id = ?", tid)
 			giveBoth(t, r, r.ana.UserID)
-			return r
+			return r, tid
 		}
-		r = fourKOfSeason2(t)
+		r, _ = fourKOf(t, []int{2}, [2]int{1, 1}, [2]int{1, 2})
 		if res, err := r.svc.AskShow(ctx, r.ana, "tmdb:100", []int{1}); err != nil || !slices.Equal(res.Ask.Seasons, []int{1}) {
 			t.Fatalf("season 1 with a 4K copy that lacks it: %+v %v", res.Ask.Seasons, err)
 		}
-		r = fourKOfSeason2(t)
+		r, _ = fourKOf(t, []int{2}, [2]int{1, 1}, [2]int{1, 2})
 		if res, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", nil, s1e2); err != nil || len(res.Ask.Episodes) != 1 {
 			t.Fatalf("S01E02 with a 4K copy that lacks it: %+v %v", res.Ask.Episodes, err)
+		}
+		// Both copies hold every aired episode.
+		all := [][2]int{{1, 1}, {1, 2}, {2, 1}}
+		r, tid := fourKOf(t, []int{1, 2}, all...)
+		uhd, err := askCopy(ctx, r.st.Read(), tid, "show", QualityFourK, false)
+		if err != nil || uhd == 0 {
+			t.Fatalf("4K copy %d %v", uhd, err)
+		}
+		for _, e := range all {
+			putFile(t, r, tid, uhd, e)
+		}
+		inLibrary(t, r, nil, nil)
+		// An anime show gets no 4K copy when the anime 4K rule is off, so
+		// the plain copy alone counts.
+		animeNoFourK := func(t *testing.T, r *rig) {
+			t.Helper()
+			r.svc.AnimeMap = (&mapCounter{known: map[string]bool{"tmdb_tv:100": true}}).read
+			set, err := ReadSettings(ctx, r.st.Read())
+			if err != nil {
+				t.Fatal(err)
+			}
+			set.ShowAnimeFourK = FourKOff
+			if err := SaveSettings(ctx, r.st, set, domain.System); err != nil {
+				t.Fatal(err)
+			}
+		}
+		r, _ = onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		giveBoth(t, r, r.ana.UserID)
+		animeNoFourK(t, r)
+		asks(t, r, r.ana, 2)
+		// Every season kept up to date and no 4K copy yet: their request is
+		// for the 4K copy, as before. An anime show gets none, so it is in
+		// the Library, and asking ends.
+		kept := func(t *testing.T) *rig {
+			t.Helper()
+			r, tid := onDisk(t)
+			exec(t, r, "UPDATE parts SET keep_up_to_date = 1 WHERE title_id = ?", tid)
+			giveBoth(t, r, r.ana.UserID)
+			return r
+		}
+		r = kept(t)
+		if res, err := r.svc.AskShow(ctx, r.ana, "tmdb:100", nil); err != nil || !res.Ask.FourK {
+			t.Fatalf("kept show with no 4K copy: %+v %v", res.Ask, err)
+		}
+		r = kept(t)
+		animeNoFourK(t, r)
+		soon, cancel := context.WithTimeout(ctx, 30*time.Second)
+		defer cancel()
+		var in *InLibraryError
+		if _, err := r.svc.AskShow(soon, r.ana, "tmdb:100", nil); !errors.As(err, &in) {
+			t.Fatalf("kept anime show: %v", err)
 		}
 	})
 	t.Run("the show's own switch off", func(t *testing.T) {
@@ -458,12 +521,20 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 	})
 	t.Run("a season not started", func(t *testing.T) {
 		// Nothing of season 2 has aired. Approving brings it when it airs,
-		// so it is asked for.
+		// so it is asked for, also with a file of it out early.
 		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
 		notStarted(t, r, tid, 2)
 		asks(t, r, r.ana, 2)
+		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2}, [2]int{2, 1})
+		notStarted(t, r, tid, 2)
+		asks(t, r, r.ana, 2)
 		// In a look-only folder nothing is fetched: the whole show is held,
-		// while seasons picked by hand still ask for season 2.
+		// with or without an early file, while seasons picked by hand still
+		// ask for season 2.
+		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2}, [2]int{2, 1})
+		notStarted(t, r, tid, 2)
+		lookOnly(t, r, tid)
+		inLibrary(t, r, nil, nil)
 		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2})
 		notStarted(t, r, tid, 2)
 		lookOnly(t, r, tid)
