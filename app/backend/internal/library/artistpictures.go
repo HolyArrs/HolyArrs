@@ -3,10 +3,12 @@ package library
 import (
 	"context"
 	"database/sql"
+	"encoding/json"
 	"errors"
 	"fmt"
 	"log"
 	"net/url"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
@@ -35,7 +37,8 @@ const emptyArtwork = "(artwork IS NULL OR artwork IN ('', '[]', 'null'))"
 // returns the source that filled the artwork ("" when none did or it was
 // already there). The metadata server supplies photos, backgrounds and logos.
 // In own keys mode Deezer supplies the linked artist photo. Missing pictures
-// are retried on the next pass. Artwork, backdrop or logo already set is never replaced.
+// are retried on the next pass. Artwork, backdrop or logo already set is never
+// replaced, unless its file is gone from the cache.
 func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by domain.Actor) (string, error) {
 	var t mediafiles.Title
 	if err := database.Get(ctx, s.Store.Read(), "titles", titleID, &t); err != nil {
@@ -57,6 +60,16 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 			return "", err
 		}
 	}
+	// A picture whose file is gone counts as missing. Its saved name goes only
+	// when a new picture takes its place, so a failed fetch is tried again.
+	was := t
+	t.Artwork = slices.DeleteFunc(slices.Clone(t.Artwork), s.Artwork.lost)
+	if s.Artwork.lost(t.Backdrop) {
+		t.Backdrop = ""
+	}
+	if s.Artwork.lost(t.Logo) {
+		t.Logo = ""
+	}
 	// A photo the server was just asked for is not asked for again in this run.
 	needArt := len(t.Artwork) == 0 && healed != StandInEmptied
 	own := s.OwnArt.On()
@@ -73,7 +86,7 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 			logo = s.serverLink(ctx, titleID, "logo", mbid, "1200.png")
 		}
 		if wide != "" || logo != "" {
-			s.fillWide(ctx, titleID, mbid, wide, logo, by)
+			s.fillWide(ctx, was, mbid, wide, logo, by)
 		}
 	}
 	filled := ""
@@ -81,7 +94,7 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 		filled = SourceServer
 	}
 	if needArt {
-		if name := s.artistPoster(ctx, titleID, mbid); name != "" && s.fillArt(ctx, titleID, mbid, name, by) {
+		if name := s.artistPoster(ctx, titleID, mbid); name != "" && s.fillArt(ctx, was, mbid, name, by) {
 			filled = SourceServer
 		}
 	}
@@ -89,6 +102,64 @@ func (s *Service) FillArtistPictures(ctx context.Context, titleID int64, by doma
 		filled = sourceDeezer
 	}
 	return filled, ctx.Err()
+}
+
+// artistPictureLost says a picture saved on an artist has no file any more.
+func (s *Service) artistPictureLost(t mediafiles.Title) bool {
+	return slices.ContainsFunc(t.Artwork, s.Artwork.lost) || s.Artwork.lost(t.Backdrop) || s.Artwork.lost(t.Logo)
+}
+
+// refreshArtistPictures is the picture part of an artist refresh: lost
+// pictures are fetched again, a missing photo is filled.
+func (s *Service) refreshArtistPictures(ctx context.Context, t mediafiles.Title, by domain.Actor) {
+	if s.artistPictureLost(t) {
+		if _, err := s.FillArtistPictures(ctx, t.ID, by); err != nil {
+			log.Printf("library: lost pictures of artist %d: %v", t.ID, err)
+		}
+	} else if len(t.Artwork) == 0 {
+		s.artistPicture(ctx, t, by)
+	} else if s.artworkHasStandIn(t.Artwork) {
+		// A stand-in saved earlier (a grey person, one flat colour) is swapped
+		// for the server's photo now, or removed when it has none.
+		if _, err := s.healArtistArt(ctx, t.ID, t.Name, t.SourceIDs["musicbrainz"], t.Artwork, by); err != nil {
+			log.Printf("library: stand-in picture for artist %d: %v", t.ID, err)
+		}
+	}
+}
+
+// RestoreArtistPicture is for a page that asks for a cache picture whose
+// file is gone: it fetches the pictures of the artist showing it again and
+// answers the picture's cache name now, which differs when the source's
+// address changed ("" when no artist shows it).
+func (s *Service) RestoreArtistPicture(ctx context.Context, name string) string {
+	var id int64
+	var kind string
+	err := s.Store.Read().QueryRowContext(ctx, `SELECT id, CASE ?2 WHEN backdrop THEN 'backdrop' WHEN logo THEN 'logo' ELSE 'poster' END
+		FROM titles WHERE kind = 'artist' AND state != 'removed' AND (artwork = ?1 OR backdrop = ?2 OR logo = ?2) LIMIT 1`,
+		`["poster:`+name+`"]`, artworkLink+name).Scan(&id, &kind)
+	if errors.Is(err, sql.ErrNoRows) {
+		return ""
+	}
+	var t mediafiles.Title
+	if err == nil {
+		_, err = s.FillArtistPictures(ctx, id, domain.System)
+	}
+	if err == nil {
+		err = database.Get(ctx, s.Store.Read(), "titles", id, &t)
+	}
+	if err != nil {
+		log.Printf("library: lost picture %s: %v", name, err)
+		return ""
+	}
+	switch {
+	case kind == "backdrop":
+		return strings.TrimPrefix(t.Backdrop, artworkLink)
+	case kind == "logo":
+		return strings.TrimPrefix(t.Logo, artworkLink)
+	case len(t.Artwork) > 0:
+		return strings.TrimPrefix(t.Artwork[0], "poster:")
+	}
+	return ""
 }
 
 func (s *Service) artistPoster(ctx context.Context, titleID int64, mbid string) string {
@@ -123,35 +194,37 @@ func (s *Service) serverLink(ctx context.Context, titleID int64, kind, mbid, fil
 }
 
 // fillArt keeps a stored picture (its cache name) as the artwork if the
-// artwork is still empty and the title still is the artist it shows; it says
-// whether the picture is now the artwork.
-func (s *Service) fillArt(ctx context.Context, titleID int64, mbid, name string, by domain.Actor) bool {
+// artwork is still empty or what was read, and the title still is the artist it
+// shows; it says whether the picture is now the artwork.
+func (s *Service) fillArt(ctx context.Context, was mediafiles.Title, mbid, name string, by domain.Actor) bool {
+	old, _ := json.Marshal(was.Artwork)
 	var n int64
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		res, err := tx.Exec("UPDATE titles SET artwork = ?, updated_at = ?, updated_by = ? WHERE id = ? AND json_extract(source_ids, '$.musicbrainz') = ? AND "+emptyArtwork,
-			`["poster:`+name+`"]`, database.FormatTime(s.now()), ActorText(by), titleID, mbid)
+		res, err := tx.Exec("UPDATE titles SET artwork = ?, updated_at = ?, updated_by = ? WHERE id = ? AND json_extract(source_ids, '$.musicbrainz') = ? AND (artwork = ? OR "+emptyArtwork+")",
+			`["poster:`+name+`"]`, database.FormatTime(s.now()), ActorText(by), was.ID, mbid, string(old))
 		if err == nil {
 			n, err = res.RowsAffected()
 		}
 		return err
 	})
 	if err != nil {
-		log.Printf("library: picture for artist %d: %v", titleID, err)
+		log.Printf("library: picture for artist %d: %v", was.ID, err)
 	}
 	return n > 0
 }
 
-// fillWide keeps a backdrop and logo where the artist has none yet.
-func (s *Service) fillWide(ctx context.Context, titleID int64, mbid, backdrop, logo string, by domain.Actor) {
+// fillWide keeps a backdrop and logo ("" changes nothing) where the artist
+// has none yet or still has what was read, and the title still is that artist.
+func (s *Service) fillWide(ctx context.Context, was mediafiles.Title, mbid, backdrop, logo string, by domain.Actor) {
 	err := s.Store.Write(ctx, func(tx *sql.Tx) error {
-		_, err := tx.Exec(`UPDATE titles SET backdrop = CASE WHEN backdrop = '' THEN ? ELSE backdrop END,
-			logo = CASE WHEN logo = '' THEN ? ELSE logo END, updated_at = ?, updated_by = ?
-			WHERE id = ? AND json_extract(source_ids, '$.musicbrainz') = ? AND ((backdrop = '' AND ? != '') OR (logo = '' AND ? != ''))`,
-			backdrop, logo, database.FormatTime(s.now()), ActorText(by), titleID, mbid, backdrop, logo)
+		_, err := tx.Exec(`UPDATE titles SET backdrop = CASE WHEN ?1 != '' AND backdrop IN ('', ?2) THEN ?1 ELSE backdrop END,
+			logo = CASE WHEN ?3 != '' AND logo IN ('', ?4) THEN ?3 ELSE logo END, updated_at = ?5, updated_by = ?6
+			WHERE id = ?7 AND json_extract(source_ids, '$.musicbrainz') = ?8 AND ((?1 != '' AND backdrop IN ('', ?2)) OR (?3 != '' AND logo IN ('', ?4)))`,
+			backdrop, was.Backdrop, logo, was.Logo, database.FormatTime(s.now()), ActorText(by), was.ID, mbid)
 		return err
 	})
 	if err != nil {
-		log.Printf("library: backdrop for artist %d: %v", titleID, err)
+		log.Printf("library: backdrop for artist %d: %v", was.ID, err)
 	}
 }
 

@@ -606,6 +606,21 @@ func (c *ArtworkCache) Path(name string) (string, bool) {
 	return p, true
 }
 
+// lost says a picture saved on a title ("poster:<cache name>" or its
+// /api/v1/artwork/ link) has no file any more: the size cap or a clean-up
+// dropped it.
+func (c *ArtworkCache) lost(saved string) bool {
+	name, ok := strings.CutPrefix(saved, "poster:")
+	if !ok {
+		name, ok = strings.CutPrefix(saved, artworkLink)
+	}
+	if !ok || c == nil || len(name) < 36 || strings.ContainsAny(name, `/\?`) {
+		return false
+	}
+	_, err := os.Stat(filepath.Join(c.Dir, name))
+	return errors.Is(err, os.ErrNotExist)
+}
+
 // trim counts the cache and, over its cap, drops the least recently used
 // pictures down to 90% of it (so the next downloads need no listing).
 func (c *ArtworkCache) trim() {
