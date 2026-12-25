@@ -34,6 +34,8 @@ type ArtistAddOptions struct {
 	ReleaseStatuses []string `json:"release_statuses"` // Pressing statuses that count
 	// WhyAdded records why the artist was added (by_hand when empty).
 	WhyAdded string `json:"-"`
+	// Tags route the title's grabs and searches next to the folder's tags.
+	Tags []string `json:"-"`
 	// Adopt keeps an artist folder found on disk as the artist's folder.
 	Adopt *MusicAdoption `json:"-"`
 	// SearchAfter searches all the artist still wants once the MusicBrainz
@@ -354,10 +356,14 @@ func (s *Service) AddArtist(ctx context.Context, id string, opt ArtistAddOptions
 		if lf.LookOnly {
 			keep = false // look-only: never searched
 		}
+		tags := TagsFromFolder(lf)
+		if len(opt.Tags) > 0 {
+			tags = TitleTags(lf, opt.Tags)
+		}
 		t = mediafiles.Title{Kind: "artist", Aliases: []string{}, SourceIDs: map[string]string{"musicbrainz": mbid}, MetadataSource: "musicbrainz", KeepUpToDate: keep,
 			NewPartsPolicy: policy, ReleaseGate: GateReleased, MusicTypes: opt.AlbumTypes, MusicSecondary: opt.SecondaryTypes,
 			MusicStatuses: opt.ReleaseStatuses, WhyAdded: opt.WhyAdded, Artwork: []string{}, State: "active", GateDriver: "none",
-			AlbumChoice: &choice, RefreshedAt: &now, Tags: TagsFromFolder(lf)}
+			AlbumChoice: &choice, RefreshedAt: &now, Tags: tags}
 		applyArtist(&t, a)
 		var old int64
 		if opt.WhyAdded == "import" {

@@ -163,6 +163,9 @@ func (b *builder) addSource(s *Snapshot, ix Provider, it Item, tagged bool) {
 			it.LegacyKeys = appendNew(appendNew(it.LegacyKeys, was.Key), was.LegacyKeys...)
 			it.Source.SameAs = append([]SameIndexer{{App: appOf(was.From), Name: was.Name, URL: was.Source.URL}}, was.Source.SameAs...)
 			foldSource(it.Source, was.Source)
+			if len(it.Source.Tags) > 0 && !strings.Contains(it.Detail, "only for titles tagged") {
+				it.Detail += "; only for titles tagged " + clip(strings.Join(it.Source.Tags, ", "), 100)
+			}
 			b.keys[it.Key] = true
 			*have = it
 			m.native = true
@@ -173,6 +176,9 @@ func (b *builder) addSource(s *Snapshot, ix Provider, it Item, tagged bool) {
 			}
 		} else {
 			foldSource(have.Source, it.Source)
+			if len(have.Source.Tags) > 0 && !strings.Contains(have.Detail, "only for titles tagged") {
+				have.Detail += "; only for titles tagged " + clip(strings.Join(have.Source.Tags, ", "), 100)
+			}
 			have.Source.SameAs = append(have.Source.SameAs, SameIndexer{App: string(s.Kind), Name: it.Name, URL: it.Source.URL})
 			if it.Key != have.Key {
 				have.LegacyKeys = appendNew(have.LegacyKeys, it.Key)
@@ -187,11 +193,13 @@ func (b *builder) addSource(s *Snapshot, ix Provider, it Item, tagged bool) {
 		return
 	}
 	before := len(g.Items)
-	if tagged {
-		b.addTagged(s.Kind, GroupSources, it, ix.Tags)
-	} else {
-		b.add(GroupSources, it)
+	if len(it.Source.Tags) > 0 {
+		it.Detail += "; only for titles tagged " + clip(strings.Join(it.Source.Tags, ", "), 100)
 	}
+	// tagged stays for callers that still pass the old flag. The tags
+	// themselves are on the plan, so a later fold keeps them.
+	_ = tagged
+	b.add(GroupSources, it)
 	if len(g.Items) > before {
 		b.srcs = append(b.srcs, srcSeen{at: before, ids: ids, native: native})
 	}
@@ -237,6 +245,11 @@ func foldSource(to, from *SourcePlan) {
 		v := *from.MinSeeders
 		to.MinSeeders = &v
 	}
+	for _, t := range from.Tags {
+		if !slices.Contains(to.Tags, t) {
+			to.Tags = append(to.Tags, t)
+		}
+	}
 	for _, k := range from.Kinds {
 		if !slices.Contains(to.Kinds, k) {
 			to.Kinds = append(to.Kinds, k)
@@ -269,4 +282,15 @@ func effectiveSourceUse(sp *SourcePlan) domain.SourceUse {
 func (b *builder) dropNeeds(app, name string) {
 	lead := app + ": indexer \"" + name + "\": "
 	b.p.NeedsInput = slices.DeleteFunc(b.p.NeedsInput, func(n string) bool { return strings.HasPrefix(n, lead) })
+}
+
+// unionTags keeps every tag from either list, in the first list's order.
+func unionTags(a, b []string) []string {
+	out := slices.Clone(a)
+	for _, t := range b {
+		if t != "" && !slices.Contains(out, t) {
+			out = append(out, t)
+		}
+	}
+	return out
 }

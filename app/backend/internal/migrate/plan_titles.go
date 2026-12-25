@@ -299,6 +299,7 @@ func (b *builder) mergeFourK(key string, tp *TitlePlan, from string, t Title, ga
 		// The 4K read came second: the planned title keeps its place.
 		fk := fourKPlanOf(it.Title, tp, from)
 		it.Title.FourK = fk
+		it.Title.Tags = unionTags(it.Title.Tags, tp.Tags)
 		b.p.Mapped = append(b.p.Mapped, from)
 		it.Detail += fourKNote(fk)
 		return true
@@ -310,6 +311,7 @@ func (b *builder) mergeFourK(key string, tp *TitlePlan, from string, t Title, ga
 	}
 	fk := fourKPlanOf(tp, it.Title, it.From)
 	tp.FourK = fk
+	tp.Tags = unionTags(tp.Tags, it.Title.Tags)
 	b.p.Mapped = append(b.p.Mapped, it.From)
 	name := clip(t.Name, maxName)
 	if t.Year > 0 {

@@ -160,6 +160,11 @@ func (b *builder) indexers(s *Snapshot) {
 			}
 		}
 		sp.NeedsKey = hasField(ix.NeedsReentry, "apiKey", "passkey", "cookie")
+		// Prowlarr tags pick apps and proxies, not titles. Sonarr, Radarr
+		// and Lidarr tags are the title scope of the indexer.
+		if mediaWord(s.Kind) != "" {
+			sp.Tags = mediafiles.CleanTags(ix.Tags)
+		}
 		it := Item{Key: "source:" + strings.ToLower(clip(ix.Name, 80)), Name: clip(ix.Name, 80), From: from, Source: sp,
 			Detail: format + " at " + u}
 		it.Detail += "; added paused: check it and resume it yourself"

@@ -108,7 +108,7 @@ func (r *run) title(it Item) (string, string) {
 					d += "; add its 4K copy on the title page"
 				}
 			}
-			return ResAlready, d
+			return ResAlready, d + r.mergeTitleTags(id, t.Tags)
 		}
 		if r.dry {
 			return ResChange, "keeps its imported artist and album choices"
@@ -439,16 +439,16 @@ func (r *run) addNoFiles(lfID int64, t *TitlePlan, seasonsDiffer bool) (int64, e
 			return 0, fmt.Errorf("TMDB %s: %w", tmdb, err)
 		}
 		id, _, err := r.m.Library.Add(r.ctx, m, library.AddOptions{MoreVersions: more, LibraryFolderID: lfID, WhyAdded: "import",
-			ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays, Adopt: &library.Adoption{FolderName: t.Folder}}, r.by)
+			ReleaseGate: t.ReleaseGate, GateDelayDays: t.GateDelayDays, Adopt: &library.Adoption{FolderName: t.Folder}, Tags: t.Tags}, r.by)
 		return id, err
 	case "show":
 		id, _, err := shows.New(r.m.Library).AddShow(r.ctx, t.ID, shows.ShowAddOptions{MoreVersions: more, LibraryFolderID: lfID, WhyAdded: "import", Source: r.importSource(t.ID, ""),
 			Adopt: &shows.ShowAdoption{FolderName: t.Folder, LibraryPath: filepath.FromSlash(t.Library)}, Seasons: library.SeasonsAll, SeasonsDiffer: seasonsDiffer,
-			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons, SeasonFolders: t.SeasonFolders}, r.by)
+			EpisodeOrder: t.EpisodeOrder, NewSeasons: t.NewSeasons, SeasonFolders: t.SeasonFolders, Tags: t.Tags}, r.by)
 		return id, err
 	case "artist":
 		id, _, err := r.m.Library.AddArtist(r.ctx, t.ID, library.ArtistAddOptions{LibraryFolderID: lfID, WhyAdded: "import",
-			Adopt: &library.MusicAdoption{FolderName: t.Folder}}, r.by)
+			Adopt: &library.MusicAdoption{FolderName: t.Folder}, Tags: t.Tags}, r.by)
 		if err != nil {
 			return 0, err
 		}

@@ -568,12 +568,24 @@ func TestPlanTagScope(t *testing.T) {
 			{ID: 1, EnableUsenet: true, PreferredProtocol: "usenet", TorrentDelay: 60, Order: 2147483647}},
 	}
 	p := BuildPlan([]Input{{1, s}}, Choices{})
-	for _, c := range []struct{ group, key, from string }{
-		{GroupSources, "source:nyaa", "radarr indexers[0]"},
-		{GroupDownloaders, "downloader:http://qbit:8080", "radarr download_clients[0]"},
-		{GroupAlerts, "alert:discord", "radarr notifications[0]"},
+	for _, c := range []struct {
+		group, key, from string
+		brought          bool
+	}{
+		{GroupSources, "source:nyaa", "radarr indexers[0]", true},
+		{GroupDownloaders, "downloader:http://qbit:8080", "radarr download_clients[0]", false},
+		{GroupAlerts, "alert:discord", "radarr notifications[0]", false},
 	} {
 		it := item(t, p, c.group, c.key)
+		if c.brought {
+			if it.Source == nil || !slices.Equal(it.Source.Tags, []string{"anime", "kids"}) || !strings.Contains(it.Detail, "only for titles tagged anime, kids") {
+				t.Errorf("%s tags %+v detail %q", c.key, it.Source, it.Detail)
+			}
+			if _, ok := notMoved(p, c.from+".tags"); ok {
+				t.Errorf("%s still listed as not moved", c.key)
+			}
+			continue
+		}
 		if !strings.Contains(it.Detail, "only for titles tagged ") || !strings.Contains(it.Detail, " there; here it serves every movie title") {
 			t.Errorf("%s detail %q", c.key, it.Detail)
 		}
@@ -585,7 +597,7 @@ func TestPlanTagScope(t *testing.T) {
 			t.Errorf("%s tag line %+v", c.key, n)
 		}
 	}
-	if d := item(t, p, GroupSources, "source:nyaa").Detail; !strings.Contains(d, "tagged kids, anime there") {
+	if d := item(t, p, GroupSources, "source:nyaa").Detail; !strings.Contains(d, "tagged anime, kids") {
 		t.Errorf("both tags named: %q", d)
 	}
 	for _, c := range []struct{ group, key, from string }{
@@ -618,8 +630,10 @@ func TestPlanTagScope(t *testing.T) {
 	if n, ok := notMoved(p, "radarr delay_profiles[0]"); ok || !slices.Contains(p.Mapped, "radarr delay_profiles[0]") {
 		t.Errorf("default delay %+v %v", n, p.Mapped)
 	}
-	if n, _ := notMoved(p, "radarr indexers[0].tags"); !strings.HasSuffix(n.What, " (tags: kids, anime)") {
-		t.Errorf("long name tag line %q", n.What)
+	long := strings.ToLower(strings.Repeat("N", 80))
+	it := item(t, p, GroupSources, "source:"+long)
+	if it.Source == nil || !slices.Equal(it.Source.Tags, []string{"anime", "kids"}) || !strings.Contains(it.Detail, "only for titles tagged anime, kids") {
+		t.Errorf("long name tags %+v detail %q", it.Source, it.Detail)
 	}
 }
 
@@ -1025,10 +1039,15 @@ func TestPlanTagsLeftBehindReason(t *testing.T) {
 	s := &Snapshot{Kind: Radarr, Tags: []Tag{{ID: 1, Label: "kids"}}, Folders: []Folder{{Path: "/movies"}},
 		Titles: []Title{{Kind: "movie", Name: "The Matrix", Year: 1999, IDs: map[string]string{"tmdb": "603"}, Path: "/movies/The Matrix (1999)", Folder: "/movies", Tags: []string{"kids"}}}}
 	p := BuildPlan([]Input{{ID: 1, Snap: s}}, Choices{})
-	for _, from := range []string{"radarr tags[0]", "radarr titles.tags"} {
-		if n, ok := notMoved(p, from); !ok || n.Why != "the import does not bring tags over" {
-			t.Errorf("%s: %+v %v", from, n, ok)
-		}
+	if n, ok := notMoved(p, "radarr tags[0]"); !ok || n.Why != "the import does not bring tags over" {
+		t.Fatalf("tag list: %+v", n)
+	}
+	if _, ok := notMoved(p, "radarr titles.tags"); ok {
+		t.Fatal("title tags were left behind")
+	}
+	it := item(t, p, GroupTitles, "title:movie:tmdb:603")
+	if it.Title == nil || !slices.Equal(it.Title.Tags, []string{"kids"}) {
+		t.Fatalf("title tags %+v", it.Title)
 	}
 }
 

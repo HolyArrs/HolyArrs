@@ -5,6 +5,7 @@ import (
 	"database/sql"
 	"encoding/json"
 	"reflect"
+	"slices"
 	"strconv"
 	"strings"
 	"time"
@@ -58,13 +59,15 @@ func (r *run) neverAdd(it Item) (string, string) {
 func (r *run) source(it Item) (string, string) {
 	s := it.Source
 	if r.id("SELECT id FROM sources WHERE name = ? COLLATE NOCASE", it.Name) != 0 {
-		return ResAlready, "a Source with this name is here"
+		return ResAlready, "a Source with this name is here" + r.mergeSourceTags(it.Name, s.Tags)
 	}
 	if r.sameSource(s) != "" {
-		return ResAlready, "a Source at this address is already there, kept"
+		note := r.mergeSourceTags(r.sameSource(s), s.Tags)
+		return ResAlready, "a Source at this address is already there, kept" + note
 	}
 	if name := r.sameIndexerHere(it); name != "" {
-		return ResAlready, "the same as " + name + ", a Source that is here"
+		note := r.mergeSourceTags(name, s.Tags)
+		return ResAlready, "the same as " + name + ", a Source that is here" + note
 	}
 	what := s.Format + " at " + s.URL + ", paused until you check and resume it"
 	if r.dry {
@@ -73,7 +76,7 @@ func (r *run) source(it Item) (string, string) {
 	local := false
 	prio := s.Priority
 	in := sources.Input{Name: it.Name, Format: s.Format, Protocol: s.Protocol, URL: s.URL, Kinds: s.Kinds, Categories: s.Categories,
-		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Priority: &prio, AllowLocal: &local}
+		MinSeeders: s.MinSeeders, MultiLanguages: s.MultiLanguages, UseFor: s.UseFor, Priority: &prio, AllowLocal: &local, Tags: s.Tags}
 	if key := r.prowlarrKey(s.URL); key != "" {
 		in.APIKey = key
 		what += "; uses the key of the Prowlarr you imported from"
@@ -750,4 +753,33 @@ func (r *run) downloaderKey(d *DownloaderPlan) (secretsfile.MoveCredential, stri
 		return c, c.Password
 	}
 	return c, strings.TrimSpace(c.APIKey)
+}
+
+// mergeSourceTags adds the imported indexer tags to a Source that is
+// already here, without dropping tags set on this server. Empty when
+// nothing changed.
+func (r *run) mergeSourceTags(name string, tags []string) string {
+	tags = mediafiles.CleanTags(tags)
+	if name == "" || len(tags) == 0 {
+		return ""
+	}
+	rows, err := database.Select[domain.Source](r.ctx, r.m.Store.Read(), "sources", "name = ? COLLATE NOCASE", name)
+	if err != nil || len(rows) == 0 {
+		return ""
+	}
+	src := rows[0]
+	merged := unionTags(mediafiles.CleanTags(src.Tags), tags)
+	if slices.Equal(merged, mediafiles.CleanTags(src.Tags)) {
+		return ""
+	}
+	if r.dry {
+		return "; tags would become " + strings.Join(merged, ", ")
+	}
+	src.Tags = merged
+	if err := r.m.Store.Write(r.ctx, func(tx *sql.Tx) error {
+		return database.Update(tx, "sources", &src, r.by)
+	}); err != nil {
+		return ""
+	}
+	return "; tags now " + strings.Join(merged, ", ")
 }
