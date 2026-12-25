@@ -26,7 +26,8 @@ type CleanupCandidate struct {
 	// AddedAt is when there was something to watch, never before the title was
 	// added: a movie's newest file (a better copy starts it again), or the
 	// oldest file a show's numbered episodes still have, so a show that keeps
-	// getting episodes does not look new for ever.
+	// getting episodes does not look new for ever. A trailer or another extra
+	// does not count.
 	AddedAt time.Time
 	// Folders are the Library folders its present files live in.
 	Folders []int64
@@ -41,7 +42,7 @@ var ErrNoTitle = errors.New("no such title in the Library")
 // files, biggest first, with what clean-up rules need to judge each.
 func CleanupCandidates(ctx context.Context, db database.Lister) ([]CleanupCandidate, error) {
 	rows, err := db.QueryContext(ctx, `SELECT t.id, t.kind, t.name, COALESCE(t.year, 0), t.rating, t.created_at,
-		COALESCE(MAX(CASE WHEN f.role = 'main' THEN f.added_at END), MAX(f.added_at)), t.keep,
+		COALESCE(MAX(CASE WHEN f.role = 'main' AND f.leftover_reason IS NOT 'extra' THEN f.added_at END), MAX(f.added_at)), t.keep,
 		SUM(f.size), MAX(f.protected), group_concat(DISTINCT v.library_folder_id)
 		FROM titles t JOIN versions v ON v.title_id = t.id JOIN files f ON f.version_id = v.id AND f.state = 'present'
 		WHERE t.kind IN ('movie', 'show') AND t.state != 'removed'

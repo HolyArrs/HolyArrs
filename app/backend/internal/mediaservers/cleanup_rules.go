@@ -28,7 +28,8 @@ import (
 // (Recently deleted), so a mistake can be undone. A rule never picks a
 // title marked Keep, one with a protected copy, one still downloading, one
 // somebody asked for that is not available yet, or one added today; and a
-// watch condition never matches a title nobody has watch data for.
+// watch condition never matches a title nobody has watch data for. A title
+// already on the list stays there when a new file comes, and waits again.
 
 // KindCleanupRules is the daily run of the clean-up rules.
 const KindCleanupRules = "cleanup_rules"
@@ -347,7 +348,8 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 		}
 		var picked []CleanupMatch
 		for _, m := range evaluate(r, snap, now) {
-			if m.Skip == "" {
+			// A listed title stays when a new file comes: people were shown its date.
+			if _, listed := marks[m.TitleID]; m.Skip == "" || listed && m.Skip == "added_today" {
 				picked = append(picked, m)
 			}
 		}
@@ -387,6 +389,9 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			old, had := marks[id]
 			mk := cleanupMark{TitleID: id, RuleID: r.ID, Why: m.Why, Bytes: m.Bytes, MarkedAt: now, LeavesAt: now.AddDate(0, 0, r.GraceDays)}
 			if had {
+				if m.Skip != "" { // a new file: the wait starts again, for a day at least
+					old.MarkedAt, r.GraceDays = now, max(r.GraceDays, 1)
+				}
 				mk.MarkedAt, mk.LeavesAt = old.MarkedAt, stillLeaves(old.MarkedAt, old.LeavesAt, r.GraceDays)
 			} else {
 				res.Marked++
