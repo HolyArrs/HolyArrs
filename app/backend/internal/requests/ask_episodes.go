@@ -124,7 +124,7 @@ func episodesNotKept(ctx context.Context, db querier, titleID, versionID int64, 
 			if showKeep && keep {
 				continue
 			}
-			owned, err := holds(ctx, db, ownedEpisodeSQL, versionID, now, titleID, e.Season, n)
+			owned, err := holdsEpisode(ctx, db, versionID, now, titleID, e.Season, n)
 			if err != nil {
 				return nil, err
 			}

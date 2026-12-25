@@ -528,10 +528,11 @@ func onDisk(ctx context.Context, db querier, q string, versionID int64, now time
 	return c, err
 }
 
-// holds says whether the Version versionID holds what q reads.
-func holds(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (bool, error) {
-	c, err := onDisk(ctx, db, q, versionID, now, where...)
-	return c.held(), err
+// holdsEpisode says whether the Version versionID has a file for an
+// episode of a show, whenever it airs.
+func holdsEpisode(ctx context.Context, db querier, versionID int64, now time.Time, titleID int64, season, episode int) (bool, error) {
+	c, err := onDisk(ctx, db, ownedEpisodeSQL, versionID, now, titleID, season, episode)
+	return c.in > 0, err
 }
 
 // holdsAll says whether the Version versionID holds every season and
@@ -561,7 +562,7 @@ func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons
 	}
 	for _, e := range eps {
 		for _, n := range e.Episodes {
-			if ok, err := holds(ctx, db, ownedEpisodeSQL, versionID, now, titleID, e.Season, n); err != nil || !ok {
+			if ok, err := holdsEpisode(ctx, db, versionID, now, titleID, e.Season, n); err != nil || !ok {
 				return false, err
 			}
 			held++

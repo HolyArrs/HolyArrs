@@ -402,6 +402,12 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		}
 		asks(t, r, r.ana, 2)
 	})
+	t.Run("an episode out early", func(t *testing.T) {
+		// S02E02 airs later, but its file is already on disk.
+		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2}, [2]int{2, 1})
+		putFile(t, r, tid, 0, [2]int{2, 2})
+		inLibrary(t, r, nil, []domain.AskEpisodes{{Season: 2, Episodes: []int{2}}})
+	})
 	t.Run("episodes with no air date", func(t *testing.T) {
 		r, tid := onDisk(t, [2]int{1, 1})
 		undated(t, r, tid, 1, 2)
