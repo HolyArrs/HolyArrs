@@ -44,7 +44,7 @@
 	const sizeOf = (r: LanguageRow) => (r.size ? t('plugins.languageSize', { n: Math.max(1, Math.round(r.size / 1024)) }) : '');
 	const stateOf = (r: LanguageRow) => t(r.state === 'built_in' ? 'plugins.languageBuiltIn' : r.state === 'installed' ? 'plugins.languageInstalled' : r.state === 'failed' ? 'plugins.languageFailed' : 'plugins.stateNotInstalled');
 	const items = $derived.by(() => {
-		const by = new Intl.Collator(lang.value);
+		const by = new Intl.Collator(appLocale());
 		const list = sortLanguageRows(rows).map((r) => ({ key: r.code, name: ownName(r.code), about: englishName(r.code), mark: r.code.split('-')[0].toUpperCase(), group: stateOf(r), fact: sizeOf(r), installed: r.state === 'built_in' || r.state === 'installed', lang: r.code, row: r, local: nameIn(r.code, appLocale() ?? 'en'), country: countryOf(r.code), region: regionOf(r.code) }));
 		const val = (i: (typeof list)[number]) => (sort.key === 'downloads' ? (i.row.downloads ?? -1) : sort.key === 'size' ? (i.row.size ?? 0) : sort.key === 'country' ? i.country : i.local);
 		return list.sort((a, b) => {
@@ -199,7 +199,7 @@
 				<li class="cols" data-testid="language-row" data-id={i.key}>					<span class="lead"><svg class="flag" viewBox="0 0 30 20" aria-hidden="true">{@html flagSvg(i.key)}</svg></span>
 					<span class="names" title={i.local}><span class="own">{i.local}</span>{#if i.name !== i.local}{' '}<bdi class="native" lang={i.lang}>({i.name})</bdi>{/if}</span>
 					<span class="c local">{i.country}</span>
-					<span class="n dl size">{i.row.downloads != null ? i.row.downloads.toLocaleString(lang.value) : '—'}</span>
+					<span class="n dl size">{i.row.downloads != null ? i.row.downloads.toLocaleString(appLocale()) : '—'}</span>
 					<span class="c n size">{i.fact}</span>
 					<span class="st">{@render action(i)}</span>
 				</li>

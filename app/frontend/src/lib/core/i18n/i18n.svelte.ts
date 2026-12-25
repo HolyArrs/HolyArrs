@@ -170,10 +170,13 @@ function bcp47(l: Locale): string {
 // The choice picked last in this visit; null until the app starts.
 let picked: LocaleChoice | null = null;
 
+// The browser's next language, shown while its first one has no pack here.
+let standIn: Locale | null = null;
+
 /** The language the app is shown in (or is loading): the server sends titles and synopses in it. */
 export function appLanguage(): Locale {
 	const c = picked ?? storedChoice();
-	return c === 'auto' ? browserLocale() : c;
+	return c === 'auto' ? (standIn ?? browserLocale()) : c;
 }
 
 /** Picks a language; 'auto' follows the browser. Saved in this browser so the first paint is right. */
@@ -195,25 +198,31 @@ export function startLang(): Promise<void> {
 }
 
 /** The closest supported language to what the browser asks for. */
-export function browserLocale(asked: readonly string[] = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language]): Locale {
-	for (const a of asked) {
-		const l = a.toLowerCase();
-		const exact = LOCALES.find((x) => x.code === l);
-		if (exact) return exact.code;
-		const [b, region = ''] = l.split('-');
-		// Spain keeps es; every other region's Spanish reads Latin American.
-		if (b === 'es') return ['', 'es', 'ea', 'ic', 'gq'].includes(region) ? 'es' : 'es-419';
-		if (b === 'pt') return ['br', ''].includes(region) ? 'pt-br' : 'pt-pt';
-		if (b === 'zh') return /^(tw|hk|mo|hant)/.test(l.slice(3)) ? 'zh-tw' : 'zh-cn';
-		if (b === 'no') return 'nb';
-		if (b === 'iw') return 'he';
-		if (b === 'in') return 'id';
-		if (b === 'tl') return 'fil';
-		if (b === 'sh') return 'sr';
-		const base = LOCALES.find((x) => x.code === l.split('-')[0]);
-		if (base) return base.code;
-	}
-	return 'en';
+export function browserLocale(asked?: readonly string[]): Locale {
+	return browserLocales(asked)[0] ?? 'en';
+}
+
+/** Every supported language the browser asks for, first one first. */
+function browserLocales(asked: readonly string[] = typeof navigator === 'undefined' ? [] : navigator.languages ?? [navigator.language]): Locale[] {
+	return [...new Set(asked.map(closest).filter((l) => l !== null))];
+}
+
+function closest(a: string): Locale | null {
+	const l = a.toLowerCase();
+	const exact = LOCALES.find((x) => x.code === l);
+	if (exact) return exact.code;
+	const [b, region = ''] = l.split('-');
+	// Spain keeps es; every other region's Spanish reads Latin American.
+	if (b === 'es') return ['', 'es', 'ea', 'ic', 'gq'].includes(region) ? 'es' : 'es-419';
+	if (b === 'pt') return ['br', ''].includes(region) ? 'pt-br' : 'pt-pt';
+	if (b === 'zh') return /^(tw|hk|mo|hant)/.test(l.slice(3)) ? 'zh-tw' : 'zh-cn';
+	if (b === 'no') return 'nb';
+	if (b === 'iw') return 'he';
+	if (b === 'in') return 'id';
+	if (b === 'tl') return 'fil';
+	if (b === 'sh') return 'sr';
+	const base = LOCALES.find((x) => x.code === l.split('-')[0]);
+	return base ? base.code : null;
 }
 
 export function isLocaleChoice(v: unknown): v is LocaleChoice {
@@ -226,8 +235,17 @@ let want: Locale = 'en';
 // A language close to one that existed before it: until its own pack is installed, its readers keep that one, not English.
 const NEAR: Partial<Record<Locale, Locale>> = { 'es-419': 'es', nn: 'nb' };
 
+// What to read when a language's own pack is missing: the one close to it, then what else the browser asks for, up to English.
+// A browser on Belarusian, then Russian keeps an installed Russian.
+function insteadOf(l: Locale): Locale[] {
+	const next = lang.choice === 'auto' ? browserLocales() : [];
+	const en = next.indexOf('en');
+	return [...(NEAR[l] ? [NEAR[l]] : []), ...(en < 0 ? next : next.slice(0, en)).filter((x) => x !== l && x !== NEAR[l])];
+}
+
 async function use(l: Locale): Promise<void> {
 	want = l;
+	let shown = l;
 	let words: Record<string, string> = en;
 	if (l !== 'en') {
 		let stale = false;
@@ -235,21 +253,25 @@ async function use(l: Locale): Promise<void> {
 		if (want !== l) return;
 		langPack.missing = got ? null : l;
 		langPack.stale = stale ? l : null;
-		if (!got && NEAR[l]) {
-			got = await readPack(to(`/api/v1/languages/${NEAR[l]}/pack`));
+		for (const next of got ? [] : insteadOf(l)) {
+			got = await readPack(to(`/api/v1/languages/${next}/pack`));
 			if (want !== l) return;
+			if (!got) continue;
+			if (next !== NEAR[l]) shown = next;
+			break;
 		}
 		if (got) words = got;
-		else l = 'en';
+		else shown = 'en';
 	} else {
 		langPack.missing = null;
 		langPack.stale = null;
 	}
-	lang.value = l;
+	standIn = shown === l || shown === 'en' ? null : shown;
+	lang.value = shown;
 	lang.words = words;
 	if (typeof document !== 'undefined') {
-		document.documentElement.lang = bcp47(l);
-		document.documentElement.dir = RTL.has(l) ? 'rtl' : 'ltr';
+		document.documentElement.lang = bcp47(shown);
+		document.documentElement.dir = RTL.has(shown) ? 'rtl' : 'ltr';
 	}
 }
 
@@ -281,6 +303,7 @@ export async function readPack(url: string | undefined, onStale?: () => void): P
 
 /** Shows the current choice again, after its pack was installed. */
 export function reloadLang(): Promise<void> {
+	standIn = null;
 	return use(appLanguage());
 }
 

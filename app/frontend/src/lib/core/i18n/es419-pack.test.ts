@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { lang, langPack, setLang } from './i18n.svelte.ts';
+import { appLanguage, lang, langPack, reloadLang, setLang } from './i18n.svelte.ts';
 
 const KEY = 'movies.versions.editionInvalid';
 
@@ -61,5 +61,35 @@ describe('nn before its pack is installed', () => {
 		await setLang('nb');
 		expect(lang.value).toBe('en');
 		expect(langPack.missing).toBe('nb');
+	});
+});
+
+// be, ga, lb and mt were skipped up to 1.4.14, so a browser on Belarusian, then Russian read the Russian pack.
+describe('a browser whose first language has no pack here', () => {
+	afterEach(() => vi.unstubAllGlobals());
+	const browser = (...languages: string[]) => vi.stubGlobal('navigator', { languages, language: languages[0] });
+
+	it('shows the next installed one it asks for, titles too, and still asks for the first', async () => {
+		installed({ ru: 'по-русски' });
+		browser('be-BY', 'be', 'pl', 'ru', 'en');
+		await setLang('auto');
+		expect([lang.value, lang.words[KEY], appLanguage(), langPack.missing]).toEqual(['ru', 'по-русски', 'ru', 'be']);
+		installed({ ru: 'по-русски', be: 'па-беларуску' });
+		await reloadLang();
+		expect([lang.value, lang.words[KEY], appLanguage(), langPack.missing]).toEqual(['be', 'па-беларуску', 'be', null]);
+	});
+
+	it('stops at English', async () => {
+		installed({ fr: 'en français' });
+		browser('lb', 'en', 'fr');
+		await setLang('auto');
+		expect([lang.value, appLanguage(), langPack.missing]).toEqual(['en', 'lb', 'lb']);
+	});
+
+	it('leaves a language picked by hand alone', async () => {
+		installed({ ru: 'по-русски' });
+		browser('ru');
+		await setLang('be');
+		expect([lang.value, appLanguage()]).toEqual(['en', 'be']);
 	});
 });
