@@ -79,7 +79,19 @@ describe('approver tabs', () => {
 		expect(approverTab(a(1, 'turned_down'))).toBe('done');
 	});
 	it('counts each tab and the failed ones', () => {
-		expect(approverCounts([a(1, 'asked'), a(2, 'approved'), a(3, 'approved', 1), a(4, 'turned_down')])).toEqual({ pending: 1, processing: 2, done: 1, failed: 1 });
+		expect(approverCounts([a(1, 'asked'), a(2, 'approved'), a(3, 'approved', 1), a(4, 'turned_down')])).toEqual({ pending: 1, upcoming: 0, processing: 2, done: 1, failed: 1 });
+	});
+	it('puts approved requests with nothing out yet in Upcoming, as the server step says', () => {
+		const notOut = { ...a(5, 'approved', 2), step: { kind: 'not_out' as const } };
+		const looking = { ...a(6, 'approved', 3), step: { kind: 'waiting' as const } };
+		expect(approverTab(notOut)).toBe('upcoming');
+		expect(approverTab(looking)).toBe('processing');
+		expect(approverCounts([notOut, looking, a(7, 'approved')])).toEqual({ pending: 0, upcoming: 1, processing: 2, done: 0, failed: 1 });
+	});
+	it('orders Upcoming soonest out first, those with no date last', () => {
+		const up = (id: number, out_at?: string) => ({ ...a(id, 'approved', id), step: { kind: 'not_out' as const, out_at } });
+		const list = [up(1), up(2, '2027-04-22T00:00:00Z'), up(3, '2027-01-10T00:00:00Z')];
+		expect(approverSort('upcoming', list).map((x) => x.id)).toEqual([3, 2, 1]);
 	});
 	it('puts failed first in Processing, then the newest approved', () => {
 		const list = [a(1, 'approved', 1, '2026-10-05T00:00:00Z'), a(2, 'approved', 1, '2026-10-09T00:00:00Z'), a(3, 'approved', undefined, '2026-10-01T00:00:00Z')];
@@ -123,7 +135,7 @@ describe('Alert moments', () => {
 });
 
 describe('totalCounts', () => {
-	const c = (pending: number, processing: number, done: number, failed: number) => ({ pending, processing, done, failed });
+	const c = (pending: number, processing: number, done: number, failed: number, upcoming = 0) => ({ pending, upcoming, processing, done, failed });
 	it('says the server totals when nothing on the page is changing', () => {
 		expect(totalCounts(c(5, 254, 250, 250), c(5, 195, 0, 195), c(5, 195, 0, 195))).toEqual(c(5, 254, 250, 250));
 	});
@@ -131,6 +143,10 @@ describe('totalCounts', () => {
 		// one waiting request is being approved right now: it counts in Processing already
 		expect(totalCounts(c(5, 254, 250, 250), c(4, 196, 0, 195), c(5, 195, 0, 195))).toEqual(c(4, 255, 250, 250));
 		expect(totalCounts(c(0, 0, 0, 0), c(0, 0, 0, 0), c(1, 1, 1, 1))).toEqual(c(0, 0, 0, 0));
+	});
+	it('reads an older server without upcoming as none', () => {
+		const { upcoming: _, ...old } = c(1, 2, 3, 0);
+		expect(totalCounts(old, c(1, 2, 3, 0), c(1, 2, 3, 0))).toEqual(c(1, 2, 3, 0));
 	});
 });
 
@@ -140,5 +156,10 @@ describe('statesToFill', () => {
 		expect(statesToFill('done', 250, listed)).toEqual(['available', 'turned_down']);
 		expect(statesToFill('done', 0, listed)).toEqual([]);
 		expect(statesToFill('processing', 254, listed)).toEqual([]);
+	});
+	it('reads approved requests for Upcoming when none listed is upcoming', () => {
+		const listed = [{ state: 'approved' as const, step: { kind: 'waiting' as const } }];
+		expect(statesToFill('upcoming', 3, listed)).toEqual(['approved']);
+		expect(statesToFill('upcoming', 3, [{ state: 'approved' as const, step: { kind: 'not_out' as const } }])).toEqual([]);
 	});
 });

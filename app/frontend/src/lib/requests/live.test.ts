@@ -135,6 +135,7 @@ describe('the server step when the page has no live detail (#139)', () => {
 		expect(lifecycle(approved, stepFacts({ kind: 'importing' })).label).toBe('Importing');
 		expect(lifecycle(approved, stepFacts({ kind: 'waiting_on_admin' })).label).toBe('Needs a decision');
 		expect(lifecycle(approved, stepFacts({ kind: 'not_out' })).label).toBe('Upcoming');
+		expect(lifecycle(approved, stepFacts({ kind: 'not_out', out_at: '2027-04-22T00:00:00Z' })).label).toMatch(/^Upcoming · Apr 22, 2027$/);
 		expect(lifecycle(approved, stepFacts(undefined)).label).toBe('Processing');
 	});
 	it('says the missing part is not kept up to date, instead of a Processing that never ends', () => {

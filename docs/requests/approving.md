@@ -46,6 +46,17 @@ Removing a request never touches the title or its files. History notes who remov
 | Music | Keeps only the asked albums up to date |
 | An album kind the artist normally leaves out, such as a single or live album | Turns that kind on for the artist |
 
+### The Requests tabs
+
+| Tab | Holds |
+|---|---|
+| **Waiting** | Requests nobody has decided yet |
+| **Upcoming** | Approved requests for titles that are not out yet: a movie before its release gate opens, or a show whose asked episodes have not aired. Each one says when it comes out, if the date is known. Soonest first |
+| **Processing** | Approved requests HolyArrs is getting now, and failed ones |
+| **Done** | Ready and declined requests |
+
+An upcoming request moves to **Processing** by itself once it comes out.
+
 ### Who asked
 
 The movie, show or artist page has a Requests card: who asked, for which seasons or albums, and who approved.

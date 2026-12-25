@@ -67,7 +67,7 @@
 	const viewed = $derived(ofKind.map(viewOf));
 	const shown = $derived(approver ? approverSort(apTab, viewed.filter((a) => approverTabOf(a) === apTab)) : viewed.filter((a) => askTab(a) === tab));
 	// The list holds only the newest requests; the server also sends the totals of every one the person may see. With no type or person filter on, the tab counts are those totals, moved by what is changing on this page right now (viewed against the list as read).
-	let served = $state<{ counts: { pending: number; processing: number; done: number; failed: number }; total: number } | null>(null);
+	let served = $state<{ counts: { pending: number; upcoming?: number; processing: number; done: number; failed: number }; total: number } | null>(null);
 	const totalsKnown = $derived(!!served && approver && kind === 'all' && !person);
 	const apCounts = $derived(totalsKnown && served ? totalCounts(served.counts, approverCountsOf(viewed), approverCountsOf(allAsks)) : approverCountsOf(viewed));
 	// Members see Failed only when one of their asks failed (else it would hide there unseen).
@@ -201,7 +201,7 @@
 	/** A tab the server counts requests in but the cut list has none of: read that tab's own requests, so its cards can be opened and removed. */
 	async function fillTab() {
 		const gen = ++fillGen;
-		const states = approver && served ? statesToFill(apTab, served.counts[apTab], asks) : [];
+		const states = approver && served ? statesToFill(apTab, served.counts[apTab] ?? 0, asks) : [];
 		if (!states.length) {
 			more = [];
 			return;

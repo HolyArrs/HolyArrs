@@ -192,13 +192,18 @@ func (h *AskHandlers) listAsks(w http.ResponseWriter, r *http.Request) {
 		webserver.Internal(w, "api", err)
 		return
 	}
+	// Upcoming is counted over every approved ask, so each needs its step,
+	// not only the ones on the page sent.
+	h.Svc.AddSteps(r.Context(), vs, mayApprove(r))
 	// The totals of everything the person may see, whatever the list cuts to.
-	counts := map[string]int{"pending": 0, "processing": 0, "done": 0, "failed": 0, "turned_down": 0}
+	counts := map[string]int{"pending": 0, "upcoming": 0, "processing": 0, "done": 0, "failed": 0, "turned_down": 0}
 	for _, v := range vs {
-		switch v.State {
-		case domain.AskAsked:
+		switch {
+		case v.State == domain.AskAsked:
 			counts["pending"]++
-		case domain.AskApproved:
+		case v.Upcoming():
+			counts["upcoming"]++
+		case v.State == domain.AskApproved:
 			counts["processing"]++
 		default:
 			counts["done"]++

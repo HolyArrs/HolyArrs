@@ -9547,7 +9547,7 @@
     },
     "/api/v1/asks": {
       "get": {
-        "description": "People who may approve see everyone's asks; others see only their own. Waiting asks first, then newest. The list holds at most limit asks (200 unless limit says more); counts (pending, processing, done, failed and turned_down; done includes turned_down) and total are of everything the person may see.",
+        "description": "People who may approve see everyone's asks; others see only their own. Waiting asks first, then newest. The list holds at most limit asks (200 unless limit says more); counts (pending, upcoming, processing, done, failed and turned_down; upcoming is approved asks with nothing out yet, their step not_out; done includes turned_down) and total are of everything the person may see.",
         "operationId": "listAsks",
         "parameters": [
           {

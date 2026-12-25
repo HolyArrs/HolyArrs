@@ -32,18 +32,22 @@ type Step struct {
 	// it is looked for again, but nothing has come yet.
 	Failed bool `json:"failed,omitempty"`
 	// OutAt is the first date something not out yet comes out (not_out only,
-	// when it is known).
+	// when it is known). For a movie it is when its release gate opens.
 	OutAt *time.Time `json:"out_at,omitempty"`
 }
 
+// StepNotOut is the step of an ask with nothing out yet to get.
+const StepNotOut = "not_out"
+
 // AddSteps fills Step on approved asks that are not in the Library yet.
-// staff keeps the search's own words for why an ask waits.
+// staff keeps the search's own words for why an ask waits. An ask that
+// already has its step keeps it.
 func (s *Service) AddSteps(ctx context.Context, vs []View, staff bool) {
 	r := &stepReader{db: s.Store.Read(), stmts: map[string]*sql.Stmt{}}
 	defer r.close()
 	for i := range vs {
 		v := &vs[i]
-		if v.State != domain.AskApproved || v.TitleID == nil {
+		if v.State != domain.AskApproved || v.TitleID == nil || v.Step != nil {
 			continue
 		}
 		if st, ok := r.step(ctx, *v); ok {
@@ -177,11 +181,11 @@ func (r *stepReader) step(ctx context.Context, v View) (Step, bool) {
 		}
 		return st, true
 	case seen[mediafiles.SlotNotOutYet]:
-		return Step{Kind: "not_out", OutAt: outAt}, true
+		return Step{Kind: StepNotOut, OutAt: outAt}, true
 	// Future seasons only, and no next episode listed yet: it waits for one,
 	// it is not being got.
 	case v.Kind == "show" && v.FutureOnly:
-		return Step{Kind: "not_out"}, true
+		return Step{Kind: StepNotOut}, true
 	}
 	// Nothing kept is left to get, but some of what was asked is missing
 	// and switched off: nobody looks for it, so it would never come.

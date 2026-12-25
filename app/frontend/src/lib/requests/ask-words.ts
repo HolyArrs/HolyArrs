@@ -8,8 +8,8 @@ import type { Ask } from '../core/types.ts';
 /** The Requests tabs. Failed is an approved ask that never reached the Library. */
 export type AskTab = 'waiting' | 'approved' | 'declined' | 'done' | 'failed';
 
-/** The approvers' tabs, simpler than the members' five: Pending waits for an answer, Processing is approved and not in the Library yet (failed ones too), Done is in the Library or declined. */
-export type ApproverTab = 'pending' | 'processing' | 'done';
+/** The approvers' tabs, simpler than the members' five: Pending waits for an answer, Upcoming is approved with nothing out yet, Processing is approved and not in the Library yet (failed ones too), Done is in the Library or declined. */
+export type ApproverTab = 'pending' | 'upcoming' | 'processing' | 'done';
 
 /** Joins people: "ana", "ana and bo", "ana, bo and cy". */
 export function names(list: string[]): string {
@@ -150,20 +150,21 @@ export function firstTab(asks: Pick<Ask, 'state' | 'title_id'>[]): AskTab {
 
 export const approverTabs: { tab: ApproverTab; label: string }[] = [
 	{ tab: 'pending', get label() { return t('requests.tab.approver.pending'); } },
+	{ tab: 'upcoming', get label() { return t('requests.tab.approver.upcoming'); } },
 	{ tab: 'processing', get label() { return t('requests.tab.approver.processing'); } },
 	{ tab: 'done', get label() { return t('requests.tab.approver.done'); } }
 ];
 
-/** Which approver tab an ask sits in. */
-export function approverTab(a: Pick<Ask, 'state'>): ApproverTab {
+/** Which approver tab an ask sits in. Upcoming follows the server's step, so the tab and the server's count agree. */
+export function approverTab(a: Pick<Ask, 'state' | 'step'>): ApproverTab {
 	if (a.state === 'asked') return 'pending';
-	if (a.state === 'approved') return 'processing';
+	if (a.state === 'approved') return a.step?.kind === 'not_out' ? 'upcoming' : 'processing';
 	return 'done';
 }
 
 /** Counts the asks in each approver tab, and the failed ones among Processing. */
-export function approverCounts(asks: Pick<Ask, 'state' | 'title_id'>[]): Record<ApproverTab, number> & { failed: number } {
-	const n = { pending: 0, processing: 0, done: 0, failed: 0 };
+export function approverCounts(asks: Pick<Ask, 'state' | 'title_id' | 'step'>[]): Record<ApproverTab, number> & { failed: number } {
+	const n = { pending: 0, upcoming: 0, processing: 0, done: 0, failed: 0 };
 	for (const a of asks) {
 		n[approverTab(a)]++;
 		if (askTab(a) === 'failed') n.failed++;
@@ -172,27 +173,29 @@ export function approverCounts(asks: Pick<Ask, 'state' | 'title_id'>[]): Record<
 }
 
 type Counts = Record<ApproverTab, number> & { failed: number };
+/** The server's totals; a server older than the Upcoming tab sends no upcoming. */
+type ServerCounts = Omit<Counts, 'upcoming'> & { upcoming?: number };
 
 /** The server's totals of every request, moved by what is changing on the page now: `viewed` counts against `listed` (the list as it was read). */
-export function totalCounts(server: Counts, viewed: Counts, listed: Counts): Counts {
-	const at = (k: keyof Counts) => Math.max(0, server[k] + viewed[k] - listed[k]);
-	return { pending: at('pending'), processing: at('processing'), done: at('done'), failed: at('failed') };
+export function totalCounts(server: ServerCounts, viewed: Counts, listed: Counts): Counts {
+	const at = (k: keyof Counts) => Math.max(0, (server[k] ?? 0) + viewed[k] - listed[k]);
+	return { pending: at('pending'), upcoming: at('upcoming'), processing: at('processing'), done: at('done'), failed: at('failed') };
 }
 
-const TAB_STATES: Record<ApproverTab, Ask['state'][]> = { pending: ['asked'], processing: ['approved'], done: ['available', 'turned_down'] };
+const TAB_STATES: Record<ApproverTab, Ask['state'][]> = { pending: ['asked'], upcoming: ['approved'], processing: ['approved'], done: ['available', 'turned_down'] };
 
 /** The request states to read for a tab that the server says holds requests (`total`) but none of which the list read carries; none when the tab already shows some. */
-export function statesToFill(tab: ApproverTab, total: number, listed: Pick<Ask, 'state'>[]): Ask['state'][] {
-	const states = TAB_STATES[tab];
-	return total > 0 && !listed.some((a) => states.includes(a.state)) ? states : [];
+export function statesToFill(tab: ApproverTab, total: number, listed: Pick<Ask, 'state' | 'step'>[]): Ask['state'][] {
+	return total > 0 && !listed.some((a) => approverTab(a) === tab) ? TAB_STATES[tab] : [];
 }
 
 const when = (iso?: string) => (iso ? Date.parse(iso) || 0 : 0);
 
-/** Orders one approver tab: Pending newest ask first; Processing failed first, then newest approved; Done newest decision first. */
-export function approverSort<T extends Pick<Ask, 'state' | 'title_id' | 'asked_at' | 'decided_at' | 'available_at'>>(tab: ApproverTab, list: T[]): T[] {
+/** Orders one approver tab: Pending newest ask first; Upcoming soonest out first, those with no date last; Processing failed first, then newest approved; Done newest decision first. */
+export function approverSort<T extends Pick<Ask, 'state' | 'title_id' | 'asked_at' | 'decided_at' | 'available_at' | 'step'>>(tab: ApproverTab, list: T[]): T[] {
 	const out = [...list];
 	if (tab === 'pending') return out.sort((x, y) => when(y.asked_at) - when(x.asked_at));
+	if (tab === 'upcoming') return out.sort((x, y) => (when(x.step?.out_at) || Infinity) - (when(y.step?.out_at) || Infinity) || when(y.asked_at) - when(x.asked_at));
 	const decidedAt = (a: T) => when(a.decided_at) || when(a.available_at) || when(a.asked_at);
 	if (tab === 'processing') return out.sort((x, y) => Number(askTab(y) === 'failed') - Number(askTab(x) === 'failed') || decidedAt(y) - decidedAt(x));
 	return out.sort((x, y) => decidedAt(y) - decidedAt(x));

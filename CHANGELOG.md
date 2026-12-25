@@ -3,6 +3,8 @@
 All notable changes to HolyArrs are listed here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
+### Added
+- Requests has an Upcoming tab for approved titles that are not out yet, with the date they come out. ([#2366](https://github.com/HolyArrs/HolyArrs/issues/2366)) [@ahatzz11]
 
 ## [1.4.15] - 2026-12-25
 ### Added

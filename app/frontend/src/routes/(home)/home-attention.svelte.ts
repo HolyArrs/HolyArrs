@@ -109,7 +109,7 @@ export function createHomeAttention(ctx: Pick<HomeContext, 'checks' | 'health' |
 	const showDisk = $derived(ctx.owner && libCards.length > 0);
 	const waiting = $derived(ctx.toApprove);
 	// The numbers are the server's totals: the rows are only a first page. A turned-down ask is not open.
-	const mineOpen = $derived((ctx.askCounts?.pending ?? 0) + (ctx.askCounts?.processing ?? 0));
+	const mineOpen = $derived((ctx.askCounts?.pending ?? 0) + (ctx.askCounts?.upcoming ?? 0) + (ctx.askCounts?.processing ?? 0));
 	const mineDeclined = $derived(ctx.askCounts?.turned_down ?? 0);
 	const mine = $derived(ctx.asks.filter((a) => a.mine && a.state !== 'available'));
 	const mineShown = $derived(mine.slice(0, 20));
@@ -117,7 +117,7 @@ export function createHomeAttention(ctx: Pick<HomeContext, 'checks' | 'health' |
 	return {
 		get mineOpen() { return mineOpen; },
 		get mineDeclined() { return mineDeclined; },
-		get mineApproved() { return ctx.askCounts?.processing ?? 0; },
+		get mineApproved() { return (ctx.askCounts?.upcoming ?? 0) + (ctx.askCounts?.processing ?? 0); },
 		get waitingCount() { return ctx.waitingTotal; },
 		get mineShown() { return mineShown; },
 		get libCards() { return libCards; },
