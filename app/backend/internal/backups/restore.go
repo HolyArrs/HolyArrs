@@ -501,7 +501,7 @@ func (m *Manager) stage(r io.Reader, reads func(dir string) error) (err error) {
 }
 
 func integrity(path string) error {
-	db, err := sql.Open("sqlite", "file:"+filepath.ToSlash(path)+"?mode=ro")
+	db, err := sql.Open("sqlite", database.FileURI(path)+"?mode=ro")
 	if err != nil {
 		return err
 	}
