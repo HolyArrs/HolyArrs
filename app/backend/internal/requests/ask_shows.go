@@ -467,7 +467,7 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 		if showKeep && keep {
 			continue
 		}
-		in, missing, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
+		in, missing, _, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
 		switch {
 		case err != nil:
 			return nil, err
@@ -491,53 +491,56 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 }
 
 // onDisk reads ownedSeasonSQL or ownedEpisodeSQL for the Version versionID:
-// how many episodes have a file there, and how many aired ones have none.
-func onDisk(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (in, missing int, err error) {
-	err = db.QueryRowContext(ctx, q, append([]any{database.FormatTime(now), versionID}, where...)...).Scan(&in, &missing)
-	return in, missing, err
+// how many episodes have a file there, how many aired ones have none, and
+// how many with no air date have none.
+func onDisk(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (in, missing, undated int, err error) {
+	err = db.QueryRowContext(ctx, q, append([]any{database.FormatTime(now), versionID}, where...)...).Scan(&in, &missing, &undated)
+	return in, missing, undated, err
 }
 
 // holds says whether the Version versionID holds what q reads: at least one
 // episode with a file, and no aired one without.
 func holds(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (bool, error) {
-	in, missing, err := onDisk(ctx, db, q, versionID, now, where...)
+	in, missing, _, err := onDisk(ctx, db, q, versionID, now, where...)
 	return in > 0 && missing == 0, err
 }
 
-// holdsAll says whether the Version versionID holds every season and
-// episode asked for (both empty: the whole show, where a season with
-// nothing aired and no file is passed over, so long as one is held).
+// holdsAll says whether every season and episode asked for has all its
+// files in the Version versionID, with no air date or not; only episodes
+// still to air may lack one. For the whole show (both empty) a season with
+// no file at all is passed over, so long as one season has files.
 func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons []int, eps []domain.AskEpisodes, now time.Time) (bool, error) {
-	if len(seasons) == 0 && len(eps) == 0 {
-		all, err := regularSeasons(ctx, db, titleID)
-		if err != nil {
+	whole := len(seasons) == 0 && len(eps) == 0
+	if whole {
+		var err error
+		if seasons, err = regularSeasons(ctx, db, titleID); err != nil {
 			return false, err
 		}
-		held := 0
-		for _, n := range all {
-			in, missing, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
-			if err != nil || missing > 0 {
-				return false, err
-			}
-			if in > 0 {
-				held++
-			}
-		}
-		return held > 0, nil
 	}
+	held := 0
 	for _, n := range seasons {
-		if ok, err := holds(ctx, db, ownedSeasonSQL, versionID, now, titleID, n); err != nil || !ok {
+		in, missing, undated, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
+		switch {
+		case err != nil:
 			return false, err
+		case in > 0 && missing == 0 && undated == 0:
+			held++
+		case in == 0 && missing == 0 && whole:
+			// Nothing of it is out or on disk yet.
+		default:
+			return false, nil
 		}
 	}
 	for _, e := range eps {
 		for _, n := range e.Episodes {
-			if ok, err := holds(ctx, db, ownedEpisodeSQL, versionID, now, titleID, e.Season, n); err != nil || !ok {
+			in, missing, undated, err := onDisk(ctx, db, ownedEpisodeSQL, versionID, now, titleID, e.Season, n)
+			if err != nil || in == 0 || missing > 0 || undated > 0 {
 				return false, err
 			}
+			held++
 		}
 	}
-	return true, nil
+	return held > 0, nil
 }
 
 // showReady says whether every aired episode of the seasons (empty: every

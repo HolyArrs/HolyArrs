@@ -405,6 +405,14 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		undated(t, r, tid, 1, 2)
 		inLibrary(t, r, nil, s1e2)
 		inLibrary(t, r, []int{1}, nil)
+		// With one of the two undated files, season 1 is held but not ready.
+		r, tid = onDisk(t, [2]int{1, 1})
+		undated(t, r, tid, 1, 1)
+		undated(t, r, tid, 1, 2)
+		var held *InLibraryError
+		if _, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", []int{1}, nil); !errors.As(err, &held) || held.Ready {
+			t.Fatalf("season 1 with one of two undated files: %v", err)
+		}
 	})
 	t.Run("the show's own switch off", func(t *testing.T) {
 		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
