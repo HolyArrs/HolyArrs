@@ -2,23 +2,54 @@ package importer
 
 import (
 	"path/filepath"
+	"regexp"
+	"strconv"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
+var trailingYearSpanRe = regexp.MustCompile(`\s+\(?((?:19|20)\d{2})(?:\s*[-–]\s*(?:19|20)\d{2})?\)?$`)
+
 // matchByHand finds the Title of a file read as p: by the file's name, else by
-// its folder's, else by a season's name in the file's name. named is that
-// season, 0 for the other two.
+// its folder's (and, inside a Season folder, the folder above it), else by a
+// season's name in the file's name. named is that season, 0 for the other two.
 func matchByHand(f *ByHandFile, p releasename.Result, refs []mediafiles.TitleRef) (m mediafiles.Match, named int) {
 	if m = mediafiles.MatchTitle(p, refs); m.Title != nil {
 		return m, 0
 	}
-	if fp := releasename.Parse(filepath.Base(filepath.Dir(f.Path)), releasename.Hints{Size: f.Size}); fp.Title.Value != "" {
-		if fm := mediafiles.MatchTitle(fp, refs); fm.Title != nil {
-			return fm, 0
+	dir := filepath.Dir(f.Path)
+	pastSeason := false
+	for range 2 {
+		base := filepath.Base(dir)
+		if base == "." || base == string(filepath.Separator) || base == "" {
+			break
 		}
+		if fp := releasename.Parse(base, releasename.Hints{Size: f.Size, Show: p.IsShow() || pastSeason}); fp.Title.Value != "" {
+			if fp.Show == nil && p.Show != nil {
+				fp.Show = p.Show
+			}
+			if fm := mediafiles.MatchTitle(fp, refs); fm.Title != nil {
+				return fm, 0
+			}
+			if fp.Year.Value == 0 {
+				if ym := trailingYearSpanRe.FindStringSubmatchIndex(fp.Title.Value); ym != nil {
+					y, _ := strconv.Atoi(fp.Title.Value[ym[2]:ym[3]])
+					fp.Title.Value = strings.TrimSpace(fp.Title.Value[:ym[0]])
+					fp.Year.Value = y
+					if fm := mediafiles.MatchTitle(fp, refs); fm.Title != nil {
+						return fm, 0
+					}
+				}
+			}
+		}
+		parent := filepath.Dir(dir)
+		if parent == dir || !seasonDirRe.MatchString(base) {
+			break
+		}
+		dir = parent
+		pastSeason = true
 	}
 	if sm, season := bySeasonName(f, refs); sm.Title != nil {
 		return sm, season

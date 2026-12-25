@@ -11,6 +11,7 @@ import (
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 )
 
@@ -159,6 +160,47 @@ func TestPlanEpisodesNumberingCountsFilesToCome(t *testing.T) {
 		if s.Method == "hardlink" {
 			t.Errorf("%s placed on %v", s.SourceFile, s.TargetSlotIDs)
 		}
+	}
+}
+
+// A file inside a Season folder matches its show from the folder above (#3021),
+// while a file inside a non-season folder does not walk further up.
+func TestMatchByHandReadsShowAboveSeasonFolder(t *testing.T) {
+	refs := []mediafiles.TitleRef{{ID: 7, Name: "Prison Break", Year: 2005, Kind: "show"}}
+	cases := []struct {
+		name   string
+		path   string
+		wantID int64
+	}{
+		{
+			name:   "season folder under show folder with year span",
+			path:   "/dl/Prison.Break.2005-2017.hdrip_[teko]/Season_01/s01e04_Cute.Poison.avi",
+			wantID: 7,
+		},
+		{
+			name:   "season folder under show folder with year",
+			path:   "/dl/Prison.Break.2005/Season 01/s01e04_Cute.Poison.avi",
+			wantID: 7,
+		},
+		{
+			name:   "non-season folder does not walk up",
+			path:   "/dl/Prison.Break.2005-2017.hdrip_[teko]/Extras/s01e04_Cute.Poison.avi",
+			wantID: 0,
+		},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			f := &ByHandFile{Path: filepath.FromSlash(tc.path), Size: 350 << 20}
+			p := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
+			m, _ := matchByHand(f, p, refs)
+			var gotID int64
+			if m.Title != nil {
+				gotID = m.Title.ID
+			}
+			if gotID != tc.wantID {
+				t.Fatalf("matchByHand(%q) title ID = %d, want %d", tc.path, gotID, tc.wantID)
+			}
+		})
 	}
 }
 
