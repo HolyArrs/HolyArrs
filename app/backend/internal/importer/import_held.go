@@ -14,9 +14,9 @@ import (
 // where the copy waits and why, for the caller to record as a stuck hold.
 //
 // A spot that is taken needs care, because the old copy's record names that
-// path either way. Only when the sizes tell the two files apart, the held one
-// being the old copy, is it stuck. Otherwise the file at the spot may be the
-// old copy itself, and both stay as they are.
+// path either way. A file there of the old copy's size, as the Library knows
+// it or as it waits, may be the old copy itself, and both stay as they are.
+// Any other file is not, so the held one is stuck.
 func putBackHeld(recorded, spot string, old mediafiles.File) (string, error) {
 	if recorded == "" {
 		return "", nil
@@ -25,7 +25,7 @@ func putBackHeld(recorded, spot string, old mediafiles.File) (string, error) {
 	if held == "" {
 		return "", nil // not there any more, or another file's place
 	}
-	at, err := os.Lstat(spot)
+	_, err := os.Lstat(spot)
 	switch {
 	case errors.Is(err, os.ErrNotExist):
 		if err := moveFile(held, spot); err != nil {
@@ -35,8 +35,11 @@ func putBackHeld(recorded, spot string, old mediafiles.File) (string, error) {
 	case err != nil:
 		return held, err
 	}
-	if fi, err := os.Lstat(held); err != nil || fi.Size() != old.Size || at.Size() == old.Size {
-		return "", nil
+	// Stat, not Lstat: a link counts with the size of its film, as in the Library.
+	if at, err := os.Stat(spot); err == nil {
+		if fi, err := os.Stat(held); at.Size() == old.Size || err == nil && at.Size() == fi.Size() {
+			return "", nil
+		}
 	}
 	return held, fmt.Errorf("its place %s is taken by another file", spot)
 }
