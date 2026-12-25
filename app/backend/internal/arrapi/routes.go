@@ -176,6 +176,7 @@ func Lidarr(d Deps) http.Handler {
 // common adds the routes both sides answer.
 func (h *handler) common(mux *http.ServeMux) {
 	mux.HandleFunc("GET /system/status", h.status)
+	mux.HandleFunc("GET /parse", h.parseTitle)
 	mux.HandleFunc("GET /health", h.systemHealth)
 	mux.HandleFunc("GET /qualityprofile", h.qualityProfiles)
 	mux.HandleFunc("GET /qualityprofile/schema", h.profileSchema)
