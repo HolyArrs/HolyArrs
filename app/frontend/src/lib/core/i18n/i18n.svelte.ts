@@ -170,13 +170,34 @@ function bcp47(l: Locale): string {
 // The choice picked last in this visit; null until the app starts.
 let picked: LocaleChoice | null = null;
 
-// The browser's next language, shown while its first one has no pack here.
-let standIn: Locale | null = null;
+// The browser's next language, shown while its first one has no pack here. Kept in this browser, because a page asks for
+// its titles before the packs were read; undefined until then.
+const STAND_IN = 'holyarrs-lang-stand-in';
+let standIn: Locale | null | undefined;
+
+function setStandIn(l: Locale | null): void {
+	standIn = l;
+	try {
+		if (l) localStorage.setItem(STAND_IN, l);
+		else localStorage.removeItem(STAND_IN);
+	} catch {
+		// Without storage the first titles come in the browser's first language.
+	}
+}
+
+function keptStandIn(): Locale | undefined {
+	try {
+		const kept = localStorage.getItem(STAND_IN);
+		return browserLocales().find((l) => l === kept);
+	} catch {
+		return undefined;
+	}
+}
 
 /** The language the app is shown in (or is loading): the server sends titles and synopses in it. */
 export function appLanguage(): Locale {
 	const c = picked ?? storedChoice();
-	return c === 'auto' ? (standIn ?? browserLocale()) : c;
+	return c === 'auto' ? ((standIn === undefined ? keptStandIn() : standIn) ?? browserLocale()) : c;
 }
 
 /** Picks a language; 'auto' follows the browser. Saved in this browser so the first paint is right. */
@@ -266,7 +287,7 @@ async function use(l: Locale): Promise<void> {
 		langPack.missing = null;
 		langPack.stale = null;
 	}
-	standIn = shown === l || shown === 'en' ? null : shown;
+	setStandIn(shown === l || shown === 'en' ? null : shown);
 	lang.value = shown;
 	lang.words = words;
 	if (typeof document !== 'undefined') {
