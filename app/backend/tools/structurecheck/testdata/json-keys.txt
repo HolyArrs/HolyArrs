@@ -1306,6 +1306,7 @@ magnet_name
 main
 maintainers
 major
+make_cap
 make_requests
 mal
 manifest_sha256

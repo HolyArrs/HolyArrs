@@ -52,6 +52,9 @@ type Settings struct {
 	BetterDays  int  `json:"better_days"`
 	// Batch caps the Files one scheduled run searches, to spread site load.
 	Batch int `json:"batch"`
+	// MakeCap is how many plugin makes the searches may have queued or running
+	// at once.
+	MakeCap int `json:"make_cap"`
 	// Adaptive drops a wish that keeps finding nothing to a weekly try after
 	// three weeks, to spare the sites.
 	Adaptive bool `json:"adaptive"`
@@ -69,7 +72,7 @@ type Settings struct {
 // DefaultSettings returns the settings in use before anyone changes them.
 func DefaultSettings() Settings {
 	return Settings{Languages: []Want{}, SearchMovies: true, SearchShows: true, PassMarkMovie: 70, PassMarkEpisode: 90, UseBuiltIn: true, HISuffix: "hi",
-		SearchHours: 6, Better: true, BetterHours: 12, BetterDays: 7, Batch: 100, Adaptive: true,
+		SearchHours: 6, Better: true, BetterHours: 12, BetterDays: 7, Batch: 100, MakeCap: 3, Adaptive: true,
 		SyncFromFPS: 25, SyncToFPS: 23.976, SyncStepMS: 500,
 		Clean: map[string]subtext.Tidy{EveryLanguage: {Ads: true}}}
 }
@@ -139,6 +142,8 @@ func (s *Settings) Validate() error {
 		return fmt.Errorf("better_days must be 0 to 30")
 	case s.Batch < 1 || s.Batch > 1000:
 		return fmt.Errorf("batch must be 1 to 1000")
+	case s.MakeCap < 1 || s.MakeCap > 1000:
+		return fmt.Errorf("make_cap must be 1 to 1000")
 	case s.SyncFromFPS < 1 || s.SyncFromFPS > 120 || s.SyncToFPS < 1 || s.SyncToFPS > 120:
 		return fmt.Errorf("sync_from_fps and sync_to_fps must be 1 to 120")
 	case s.SyncStepMS < 10 || s.SyncStepMS > 60000:
@@ -148,7 +153,7 @@ func (s *Settings) Validate() error {
 }
 
 var settingKeys = []string{"subtitle_languages", "subtitle_pass_mark_movie", "subtitle_pass_mark_episode", "subtitle_use_built_in",
-	"subtitle_ignore_picture_tracks", "subtitle_hi_suffix", "subtitle_better", "subtitle_better_days", "subtitle_batch", "subtitle_adaptive",
+	"subtitle_ignore_picture_tracks", "subtitle_hi_suffix", "subtitle_better", "subtitle_better_days", "subtitle_batch", "subtitle_make_cap", "subtitle_adaptive",
 	"subtitle_sync_from_fps", "subtitle_sync_to_fps", "subtitle_sync_step_ms", "subtitle_clean",
 	"subtitle_search_movies", "subtitle_search_shows", "subtitle_show_languages"}
 
@@ -228,6 +233,10 @@ func ReadSettings(ctx context.Context, db reader) Settings {
 				if nerr == nil && n >= 1 && n <= 1000 {
 					s.Batch = n
 				}
+			case "subtitle_make_cap":
+				if nerr == nil && n >= 1 && n <= 1000 {
+					s.MakeCap = n
+				}
 			case "subtitle_adaptive":
 				if berr == nil {
 					s.Adaptive = b
@@ -273,7 +282,7 @@ func SaveSettings(ctx context.Context, st *database.Store, s Settings, by domain
 		"subtitle_pass_mark_episode": strconv.Itoa(s.PassMarkEpisode), "subtitle_use_built_in": strconv.FormatBool(s.UseBuiltIn),
 		"subtitle_ignore_picture_tracks": strconv.FormatBool(s.IgnorePictureTracks), "subtitle_hi_suffix": s.HISuffix,
 		"subtitle_better": strconv.FormatBool(s.Better), "subtitle_better_days": strconv.Itoa(s.BetterDays),
-		"subtitle_batch": strconv.Itoa(s.Batch), "subtitle_adaptive": strconv.FormatBool(s.Adaptive),
+		"subtitle_batch": strconv.Itoa(s.Batch), "subtitle_make_cap": strconv.Itoa(s.MakeCap), "subtitle_adaptive": strconv.FormatBool(s.Adaptive),
 		"subtitle_sync_from_fps": strconv.FormatFloat(s.SyncFromFPS, 'f', -1, 64), "subtitle_sync_to_fps": strconv.FormatFloat(s.SyncToFPS, 'f', -1, 64),
 		"subtitle_sync_step_ms":  strconv.Itoa(s.SyncStepMS),
 		"subtitle_search_movies": strconv.FormatBool(s.SearchMovies), "subtitle_search_shows": strconv.FormatBool(s.SearchShows),

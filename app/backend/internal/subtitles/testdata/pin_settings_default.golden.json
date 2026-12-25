@@ -13,6 +13,7 @@
   "better_hours": 12,
   "better_days": 7,
   "batch": 100,
+  "make_cap": 3,
   "adaptive": true,
   "sync_from_fps": 25,
   "sync_to_fps": 23.976,

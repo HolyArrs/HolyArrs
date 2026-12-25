@@ -65,13 +65,10 @@ func makeRequest(w Want, c Scored, r SiteRow, byHand bool) MakeRequest {
 	return MakeRequest{Want: w, SiteID: r.ID, SiteKey: c.Key, SiteLanguage: c.Language, SiteHI: c.HearingImpaired, SiteForced: c.Forced, SiteFormat: c.Format, ByHand: byHand}
 }
 
-// makeCap is how many makes the searches may have queued or running at once.
-// One plugin usually has one GPU behind it, so a big backlog waits for the
+// errMakesFull is a search's make refused by the MakeCap setting. One plugin
+// usually has one GPU behind it, so by default a big backlog waits for the
 // next search instead of queueing in front of it. A person's pick is never
 // counted or held back.
-const makeCap = 3
-
-// errMakesFull is a search's make refused by makeCap.
 type errMakesFull struct{ live int }
 
 func (e *errMakesFull) Error() string {
@@ -80,7 +77,7 @@ func (e *errMakesFull) Error() string {
 
 // QueueMake asks for one plugin site subtitle. Each File and language has at
 // most one live make Job. A make a search asks for is refused with
-// errMakesFull while makeCap are live, unless this one is already live.
+// errMakesFull while MakeCap are live, unless this one is already live.
 func (s *Service) QueueMake(ctx context.Context, fileID int64, req MakeRequest) error {
 	if s.Enqueue == nil {
 		return errors.New("no job queue")
@@ -103,7 +100,7 @@ func (s *Service) QueueMake(ctx context.Context, fileID int64, req MakeRequest) 
 			n++
 		}
 	}
-	if !req.ByHand && n >= makeCap {
+	if !req.ByHand && n >= ReadSettings(ctx, s.Store.Read()).MakeCap {
 		return &errMakesFull{live: n}
 	}
 	return s.Enqueue(ctx, KindMake, &domain.Subject{Type: "file", ID: fileID}, makeParams(req), key)

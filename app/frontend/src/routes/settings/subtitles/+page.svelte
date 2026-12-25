@@ -132,7 +132,7 @@
 		setBusy = true;
 		try {
 			const body = { ...settings };
-			for (const k of ['pass_mark_movie', 'pass_mark_episode', 'search_hours', 'better_hours', 'better_days', 'batch', 'sync_from_fps', 'sync_to_fps', 'sync_step_ms'] as const) body[k] = Number(body[k]);
+			for (const k of ['pass_mark_movie', 'pass_mark_episode', 'search_hours', 'better_hours', 'better_days', 'batch', 'make_cap', 'sync_from_fps', 'sync_to_fps', 'sync_step_ms'] as const) body[k] = Number(body[k]);
 			settings = await api.put<SubtitleSettings>('/settings/subtitles', body);
 			saved = JSON.stringify(settings);
 			toasts.push(t('settings.subtitles.saved'), 'ok');
@@ -537,6 +537,9 @@
 				</Field>
 				<Field id="s-batch" label={t('settings.subtitles.batch')} hint={t('settings.subtitles.batchHint')}>
 					<input id="s-batch" form="subtitle-form" class="input narrow" type="number" min="1" max="1000" bind:value={settings!.batch} />
+				</Field>
+				<Field id="s-makes" label={t('settings.subtitles.makeCap')} hint={t('settings.subtitles.makeCapHint')}>
+					<input id="s-makes" form="subtitle-form" class="input narrow" type="number" min="1" max="1000" bind:value={settings!.make_cap} />
 				</Field>
 			</div>
 				<label class="checkline">
