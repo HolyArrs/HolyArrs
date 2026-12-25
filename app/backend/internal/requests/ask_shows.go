@@ -142,7 +142,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	// What the Library lacks of what was asked: only that joins or widens an
 	// open ask or makes a new one, so a second person's ask does not widen
 	// one back to seasons on disk (a waiting future-only ask still becomes
-	// the whole show).
+	// the whole show when the Library lacks something asked for).
 	narrowed := vid != 0 && !futureOnly
 	missing, missingEps := want, eps
 	if narrowed {
@@ -162,7 +162,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		return Result{}, err
 	}
 	for _, o := range open {
-		if fits(o, want, eps, futureOnly) || (narrowed && !held && fits(o, missing, missingEps, futureOnly)) {
+		if fits(o, want, eps, futureOnly) || fits(o, missing, missingEps, futureOnly) {
 			return s.join(ctx, p, o.ID)
 		}
 	}

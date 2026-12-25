@@ -354,6 +354,43 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 			t.Fatalf("whole show beside the approved season 2 ask: %+v %v", res.Ask, err)
 		}
 	})
+	t.Run("a waiting ask for future seasons", func(t *testing.T) {
+		// It becomes the whole show only when the Library lacks something
+		// asked for.
+		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		exec(t, r, "UPDATE titles SET keep_up_to_date = 0 WHERE id = ?", tid)
+		fut, err := r.svc.AskShowFutureOnly(ctx, r.ana, "tmdb:100")
+		if err != nil {
+			t.Fatal(err)
+		}
+		if res, err := r.svc.AskShow(ctx, r.bo, "tmdb:100", nil); err != nil || res.Ask.ID != fut.Ask.ID {
+			t.Fatalf("whole show beside future seasons with season 2 missing: %+v %v", res.Ask, err)
+		}
+		if a, _ := get(ctx, r.st.Read(), fut.Ask.ID); a.FutureOnly || len(a.Seasons) != 0 {
+			t.Fatalf("the future-seasons ask became %+v %v, want the whole show", a.Seasons, a.FutureOnly)
+		}
+		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2}, [2]int{2, 1})
+		exec(t, r, "UPDATE titles SET keep_up_to_date = 0 WHERE id = ?", tid)
+		fut, err = r.svc.AskShowFutureOnly(ctx, r.ana, "tmdb:100")
+		if err != nil {
+			t.Fatal(err)
+		}
+		var in *InLibraryError
+		if _, err := r.svc.AskShow(ctx, r.bo, "tmdb:100", nil); !errors.As(err, &in) || !in.Ready {
+			t.Fatalf("whole show beside future seasons with every aired episode in: %v", err)
+		}
+		if a, _ := get(ctx, r.st.Read(), fut.Ask.ID); !a.FutureOnly {
+			t.Fatalf("the future-seasons ask became %+v, want it unchanged", a.Seasons)
+		}
+	})
+	t.Run("a dropped episode", func(t *testing.T) {
+		// The source no longer lists S01E02, which has no file.
+		r, tid := onDisk(t, [2]int{1, 1})
+		if n := exec(t, r, "UPDATE items SET dropped_at = ? WHERE id = ("+episode+")", database.FormatTime(r.clock), tid, 1, 2); n != 1 {
+			t.Fatalf("dropped: %d rows", n)
+		}
+		asks(t, r, r.ana, 2)
+	})
 	t.Run("episodes with no air date", func(t *testing.T) {
 		r, tid := onDisk(t, [2]int{1, 1})
 		undated(t, r, tid, 1, 2)

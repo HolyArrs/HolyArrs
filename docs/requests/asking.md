@@ -22,7 +22,7 @@ You should see it on the Requests page as **Waiting for approval**.
 
 The whole show means every season except specials, plus seasons that come out later. If the show is already in the Library, you can tick only the seasons it does not keep yet.
 
-A request leaves out seasons that already have a file on disk for every aired episode in the copy you ask for, whatever **Keep up to date** says. In a **Look only** folder, where HolyArrs never downloads, a request for the whole show also leaves out seasons that haven't started yet once a season is on disk. This goes for requests by hand and from Plex watchlists.
+A request leaves out seasons that already have a file on disk for every aired episode in the copy you ask for, whatever **Keep up to date** says. In a **Look only** folder, where HolyArrs never downloads, a request for the whole show also leaves out seasons that haven't started yet once a season is on disk. This goes for requests by hand and from Plex watchlists. If a season is still airing and **Keep up to date** is off, its later episodes come only once an admin turns that on.
 
 ## Ask for music
 
