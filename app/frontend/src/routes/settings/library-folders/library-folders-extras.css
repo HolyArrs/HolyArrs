@@ -1,0 +1,33 @@
+/* Settings > Libraries > Folders: the settings for every folder, below the folder list. Every rule sits under the page's .lf-extras block, which is written twice so each selector keeps the weight it had as a scoped page style. */
+/* Both path boxes start at the same height, three lines, and grow with what is typed in them. */
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras textarea.input.input { height: auto !important; min-height: calc(3lh + 20px) !important; max-height: 18lh; field-sizing: content; resize: vertical; }
+/* The settings for every folder: framed cards with one rhythm. */
+.lf-extras.lf-extras { display: flex; flex-direction: column; gap: 16px; margin-top: 4px; padding-top: 28px; border-top: 1px solid var(--line); }
+.lf-extras.lf-extras .sc-form { margin: 0; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings {
+	padding: 18px 22px 20px; border: var(--sheet-edge, 1px solid var(--line)); border-radius: var(--sheet-r, calc(20px * var(--radius-scale, 1))); background: var(--sheet-bg, var(--surface-1));
+}
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings > header { margin-bottom: 4px; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .row { margin-top: 12px !important; }
+/* Inside these cards everything lines up on the start edge: a field's label sits above its box, and the box keeps a readable width. */
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .field:not(.ask *, .row-fields *, .pm *) { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: auto !important; align-content: start; row-gap: 6px; padding: 10px 0 !important; }
+/* Wide cards: fields that follow each other share a row in two columns (Picture quality beside Audio language, Folders beside Watched folders); switches, buttons and everything else keep the whole width. */
+@container settings (min-width: 700px) {
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings > .body { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; column-gap: 12px !important; row-gap: 0 !important; align-items: start; }
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings > .body > :not(.field) { grid-column: 1 / -1; }
+}
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > * { grid-column: 1 !important; grid-row: auto !important; justify-self: stretch !important; text-align: start !important; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > :first-child { justify-self: start !important; font-weight: 500 !important; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .field:not(.ask *, .row-fields *, .pm *) > :is(input, select, textarea) { width: 100% !important; max-width: 100% !important; }
+/* Switches read like Hands-off mode, without its frame: the name in bold with its help under it, the switch at the end of the line. */
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) { display: flex !important; flex-direction: row-reverse; justify-content: space-between; align-items: center; gap: 16px; padding: 12px 0 !important; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) + .checkline:not(.box) { border-top: 1px solid var(--line) !important; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span { display: flex !important; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span > br { display: none; }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span > :is(b, strong) { justify-self: auto !important; text-align: start !important; font: 600 14px/1.3 var(--font-ui) !important; color: var(--text); }
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings .checkline:not(.box):not(.ask *, .row-fields *, .pm *) > span > .hint { max-width: none !important; margin: 0 !important; font-size: 12px !important; line-height: 1.4 !important; color: var(--text-muted); text-align: start !important; }
+/* Save goes on the start edge too, under the fields it saves. */
+.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings :is(.row, .body > .hint:last-child) { padding-inline-start: 0 !important; }
+@container settings (max-width: 600px) {
+	.settings-shell.settings-shell .settings-content.settings-content.settings-content .lf-extras.lf-extras section.ui-settings { padding: 14px 14px 16px; }
+}

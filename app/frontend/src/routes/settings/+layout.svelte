@@ -198,7 +198,7 @@
 		{:else if currentGroup}
 			<div class="name-row"><p class="group-name" data-testid="settings-group-name">{currentGroup.group.label}</p>{@render pill()}</div>
 			{#if currentGroup.items.length > 1}
-				<nav class="caps" aria-label={t('settings.layout.sections')} data-testid="settings-nav" bind:this={capsRow}>
+				<nav class="caps" aria-label={t('settings.layout.sections')} data-testid="settings-nav" data-back={t('library.copies.previous')} data-on={t('library.copies.next')} bind:this={capsRow}>
 					{#each currentGroup.items as section (section.href)}
 						<a class="cap" href={to(section.href)} aria-current={currentSection?.href === section.href ? 'page' : undefined}>
 							{section.label}
@@ -282,8 +282,7 @@
 
 	@media (max-width: 767px) {
 		.group-name { margin-bottom: 10px; }
-		/* Phones: the sections wrap onto a second line; nothing sits past the screen edge. */
-		.caps { margin-bottom: 16px; flex-wrap: wrap; overflow-x: visible; }
+		.caps { margin-bottom: 16px; }
 		.back-home { margin-left: -10px; }
 	}
 
@@ -330,13 +329,45 @@
 	.settings-shell:not(.home) { max-width: 1120px; margin-inline: auto; }
 	.settings-shell:not(.home) .settings-workspace { max-width: none; }
 	.group-name { margin: 2px 0 14px; font: var(--t-large-title); letter-spacing: var(--t-large-title-track, -0.022em); }
-	/* Section tabs: the Status tab track (one pill, the open tab lifted in white). A row too long for the screen (a phone, or long words in de, hu, fi, ar) wraps onto more lines instead of hiding its last tabs past the edge; the corners stay round on one line and soften on two. */
-	.caps { display: inline-flex; flex-wrap: wrap; gap: 2px; max-width: 100%; margin: 0 0 20px; padding: 2px; border-radius: calc(18px * var(--radius-scale, 1)); background: var(--surface-2); overflow-x: visible; }
-	/* A single label wider than the screen (long words in bg, ca, nl) breaks onto a second line inside its tab. */
-	.cap { min-height: 32px; height: auto; max-width: 100%; padding: 6px 16px; white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
+	/* Section tabs: the Status tab track (one pill, the open tab lifted in white). */
+	/* One line, centred by its own width; a row wider than the screen scrolls sideways from its first tab (centring the content itself would push the first tab out of reach). Each tab's corners are the track's less its 2px inset, so the open tab fits inside the curve. */
+	.caps { --caps-r: calc(18px * var(--radius-scale, 1)); display: flex; justify-content: flex-start; flex-wrap: nowrap; gap: 2px; width: fit-content; max-width: 100%; margin: 0 auto 20px; padding: 2px; border-radius: var(--caps-r); background: var(--surface-2); overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; scroll-padding-inline: 24px; }
+	.caps::-webkit-scrollbar { display: none; }
+	.caps > .cap { flex: none; max-width: none; white-space: nowrap; }
+	/* The open tab starts in view, even when it is the last one. */
+	.caps > .cap[aria-current='page'] { scroll-initial-target: nearest; }
+	/* While the row scrolls, the side with more tabs fades out; a row that fits has no fade. */
+	@supports (animation-timeline: scroll()) {
+		.caps { mask-image: linear-gradient(to right, transparent, #000 var(--caps-fs), #000 calc(100% - var(--caps-fe)), transparent); animation: caps-edge linear both; animation-timeline: scroll(self inline); }
+		:global([dir='rtl']) .caps { mask-image: linear-gradient(to left, transparent, #000 var(--caps-fs), #000 calc(100% - var(--caps-fe)), transparent); }
+	}
+	@property --caps-fs { syntax: '<length>'; inherits: false; initial-value: 0px; }
+	@property --caps-fe { syntax: '<length>'; inherits: false; initial-value: 0px; }
+	@keyframes caps-edge { 0% { --caps-fs: 0px; --caps-fe: 28px; } 8% { --caps-fs: 28px; } 92% { --caps-fe: 28px; } 100% { --caps-fs: 28px; --caps-fe: 0px; } }
+	/* A mouse cannot drag the row, so where the browser can make them, an end cap on each side scrolls it, showing only while there are more tabs that way. The cap follows the track's curve and fades the tabs out under it, in place of the plain fade. The chevron is two short strokes in the text color, drawn for the start side and mirrored for the end. */
+	@supports selector(::scroll-button(*)) {
+		.caps { anchor-name: --caps; anchor-scope: --caps; scroll-behavior: smooth; }
+		.caps.caps { animation: none; mask-image: none; }
+		.caps::scroll-button(*) {
+			--caps-chev: var(--text-muted);
+			position: absolute; position-anchor: --caps; top: anchor(top); bottom: anchor(bottom); width: 46px; margin: 0; padding: 0; border: 0; cursor: pointer;
+			border-radius: var(--caps-r) 0 0 var(--caps-r);
+			background: linear-gradient(to bottom right, transparent calc(50% - 0.8px), var(--caps-chev) calc(50% - 0.8px) calc(50% + 0.8px), transparent calc(50% + 0.8px)) 16px calc(50% - 3px) / 6px 6px no-repeat, linear-gradient(to top right, transparent calc(50% - 0.8px), var(--caps-chev) calc(50% - 0.8px) calc(50% + 0.8px), transparent calc(50% + 0.8px)) 16px calc(50% + 3px) / 6px 6px no-repeat, linear-gradient(to left, transparent, var(--surface-2) 55%);
+			transition: opacity var(--dur-fast) var(--ease-out);
+		}
+		.caps::scroll-button(inline-start) { content: '' / attr(data-back); left: anchor(left); }
+		.caps::scroll-button(inline-end) { content: '' / attr(data-on); right: anchor(right); transform: scaleX(-1); }
+		/* Right to left, Chrome enables both buttons at the start and places them outside the track, so those languages keep the fade instead. */
+		:global([dir='rtl']) .caps::scroll-button(*) { content: none; }
+		:global([dir='rtl']) .caps.caps { mask-image: linear-gradient(to left, transparent, #000 var(--caps-fs), #000 calc(100% - var(--caps-fe)), transparent); animation: caps-edge linear both; animation-timeline: scroll(self inline); }
+		.caps::scroll-button(*):hover { --caps-chev: var(--text); }
+		.caps::scroll-button(*):focus-visible { outline: none; box-shadow: var(--focus-ring); }
+		.caps::scroll-button(*):disabled { opacity: 0; pointer-events: none; }
+	}
+	.cap { min-height: 32px; height: auto; max-width: 100%; padding: 6px 16px; border-radius: calc(var(--caps-r) - 2px); white-space: normal; background: none; box-shadow: none; color: color-mix(in srgb, var(--text) 76%, var(--bg)); font: var(--t-subhead); font-size: 14px; }
 	.cap:hover { background: none; color: var(--text); }
 	.cap[aria-current='page'] { background: var(--seg-thumb); color: var(--text); box-shadow: 0 0 0 1px var(--line-strong), 0 1px 2px color-mix(in srgb, var(--shade, #000) 12%, transparent); }
-	@media (pointer: coarse) { .caps { border-radius: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
+	@media (pointer: coarse) { .caps { --caps-r: calc(22px * var(--radius-scale, 1)); } .cap { min-height: 44px; } }
 	/* Desktop: one row. Tabs give up side padding and a little type size so every tab fits on the line; narrower screens wrap as before. */
 	/* From 768px the sidebar lists the same pages, so the pill tabs only show on phones. */
 	@media (min-width: 768px) { .caps, .group-top { display: none; } }

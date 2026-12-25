@@ -16,11 +16,13 @@ You need the **Change settings** permission. First-run setup adds one folder; ad
 ## Add a folder
 
 1. Open **Settings > Libraries > Folders**.
-2. Select **Add a folder**. The **Add a Library folder** card opens.
+2. Select **Add a folder**, above the folder groups. The **Add a Library folder** window opens.
 3. Under **Holds**, pick **Movies**, **Shows** or **Music**.
 4. Enter the full path as HolyArrs sees it under **Folder path**.
 5. Enter a **Name**, or leave it empty to use the last part of the path, such as `movies`.
-6. Select **Add**. You should see the folder in its group with free space and a health state.
+6. Select **Add**. You should see the folder's card in its group, with its free space, full path and health state. Select **Cancel**, or press Escape, to close the window without adding.
+
+Each folder is a card under **Movies**, **Shows** or **Music**. Select a card to open the folder's settings: its quality, tags and audio for new titles, the check, rename, change path and remove buttons, and **Look only**. Select a group's name to fold its cards away; HolyArrs remembers this in your browser.
 
 To manage which titles appear on **Leaving soon**, search Settings for **Leaving soon** and open **Clean-up rules**.
 
@@ -38,7 +40,7 @@ For instant moves, keep downloads and media under one shared parent folder on on
 
 ## What the check tells you
 
-The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. The refresh button on a row runs it again.
+The check confirms the folder exists, writes and removes a small test file, tries a hardlink from each active Downloader folder, and looks for at least 100 MB free. The refresh button in a folder's settings runs it again.
 
 A hardlink is a second name for the same file on the same disk. It is instant and uses no extra space.
 
@@ -54,10 +56,10 @@ Under 100 MB free adds a low space note. Imports work until the disk fills.
 
 New in 1.1.3. Each folder can start new titles with its own quality, such as 4K for a `/movies-4k` folder.
 
-1. On the folder's card in **Settings > Libraries > Folders**, select the **Quality** row.
+1. In **Settings > Libraries > Folders**, select the folder's card, then select the **Quality** row.
 2. Pick a quality, or **Default (name)** to follow the default for that kind of title. The defaults are the **Quality** choices in **Settings > Libraries > Defaults for new titles**.
 
-The row shows the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
+The row, and the folder's card, show the quality in use, with "default" next to it when the folder follows the default. Titles already in the folder keep theirs; change one on its title page.
 
 ## Give a quality its own folder
 
@@ -90,7 +92,7 @@ New in 1.1.0. Use it when the files already sit somewhere else: a new mount poin
 
 1. Move the folder on disk yourself, with everything inside it as it is.
 2. Make sure HolyArrs sees the new place. In Docker, mount it and recreate the container.
-3. On the folder's row in **Settings > Libraries > Folders**, select **Change path**.
+3. In **Settings > Libraries > Folders**, select the folder's card, then select **Change path**.
 4. Type the new path as HolyArrs sees it, such as `/data/media/movies`, and save.
 
 HolyArrs checks that every file it knows in this folder is at the new path, with the same size. If one is not, nothing changes and the message names the first file that is missing or different. When all are there, HolyArrs saves the new path and runs the folder check again. It moves and renames nothing on disk.

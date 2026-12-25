@@ -8,6 +8,7 @@
 	import Badge from '#lib/ui/Badge.svelte';
 	import Button from '#lib/ui/Button.svelte';
 	import Field from '#lib/ui/Field.svelte';
+	import Icon, { type IconName } from '#lib/ui/Icon.svelte';
 	import IconButton from '#lib/ui/IconButton.svelte';
 	import SegmentedControl from '#lib/ui/SegmentedControl.svelte';
 	import Sheet from '#lib/ui/Sheet.svelte';
@@ -15,7 +16,8 @@
 	import { draftOfGroup, emptyGroup, groupBody, moveId, moveWithin, openTab, kindTabs, otherGroupOf, strategies, strategyHint, strategyWord, type GroupDraft, type PlaceView, type StorageGroup, type StorageGroupList } from './storage-groups.ts';
 
 	type Folder = { id: number; kind: string; label: string; path: string; look_only?: boolean };
-	let { folders = [], canEdit = false }: { folders?: Folder[]; canEdit?: boolean } = $props();
+	// The page can ask for the editor in the middle of the screen; left out, the shared sheet decides as everywhere else.
+	let { folders = [], canEdit = false, placement = 'auto' }: { folders?: Folder[]; canEdit?: boolean; placement?: 'auto' | 'center' } = $props();
 
 	let groups = $state<StorageGroup[] | null>(null);
 	// Storage groups are turned on; off, only the switch shows.
@@ -42,6 +44,9 @@
 	const tab = $derived(openTab(kinds, draft.folders, kindOf, picked));
 	const tabFolders = $derived(choosable.filter((f) => f.kind === tab));
 	const tabOrder = $derived(draft.folders.filter((id) => kindOf(id) === tab));
+	// One mark per way of picking: the drive with the most room, the fullest gauge, taking turns, or a person choosing.
+	const strategyIcon = (s: string): IconName => (s === 'most_free_percent' ? 'gauge' : s === 'round_robin' ? 'replay' : s === 'manual' ? 'user' : 'drive');
+	const kindIcon = (k: string): IconName => (k === 'show' ? 'tv' : k === 'music' ? 'music' : 'film');
 	const folderName = (id: number) => { const f = byID.get(id); return f ? f.label || f.path : `#${id}`; };
 
 	onMount(() => void load());
@@ -169,67 +174,82 @@
 		</label>
 	{/if}
 	{#if groups && on}
+		<!-- Add sits above the groups, as Add a folder sits above the folders. -->
+		{#if canEdit}<div class="add"><Button icon="plus" onclick={openNew} data-testid="storage-add">{t('mediafiles.storage.add')}</Button></div>{/if}
 		{#if groups.length}
 			<ul class="list">
 				{#each groups as g, i (g.id)}
 					<li class="group" class:off={!g.enabled} data-testid="storage-group">
 						<div class="head">
+							<span class="si" aria-hidden="true"><Icon name={strategyIcon(g.strategy)} size={18} /></span>
 							<b class="name">{g.name}</b>
 							<div class="place">
+								<!-- The place in the order is a plain label; a turned-off group shows the status pill. -->
+								{#if g.enabled}<Badge label={t('mediafiles.storage.priority', { n: i + 1 })} />{:else}<span class="chip">{t('mediafiles.storage.off')}</span>{/if}
 								{#if canEdit && groups.length > 1}
 									<IconButton icon="chevronUp" size="sm" label={t('mediafiles.storage.up')} disabled={i === 0 || moving} onclick={() => move(g, -1)} data-testid="storage-group-up" />
 									<IconButton icon="chevronDown" size="sm" label={t('mediafiles.storage.down')} disabled={i === groups.length - 1 || moving} onclick={() => move(g, 1)} data-testid="storage-group-down" />
 								{/if}
-								<!-- The place in the order is a plain label; a turned-off group shows the status pill. -->
-								{#if g.enabled}<Badge label={t('mediafiles.storage.priority', { n: i + 1 })} />{:else}<span class="chip">{t('mediafiles.storage.off')}</span>{/if}
 							</div>
 						</div>
-						<p class="xs muted">{strategyWord(g.strategy)}{#if g.min_free_space > 0}{' · '}{t('mediafiles.storage.keeps', { size: bytes(g.min_free_space) })}{/if}</p>
+						<!-- How a folder is picked, on a line of its own so it never wraps beside the buttons. -->
+						<span class="how">{strategyWord(g.strategy)}{#if g.min_free_space > 0}{' · '}{t('mediafiles.storage.keeps', { size: bytes(g.min_free_space) })}{/if}</span>
+						<!-- The folders in their order, which round robin and ties follow. -->
 						{#if g.library_folder_ids.length}
 							<ol class="members">
-								{#each g.library_folder_ids as id (id)}<li class="xs" title={byID.get(id)?.path}>{folderName(id)}</li>{/each}
+								{#each g.library_folder_ids as id (id)}<li title={byID.get(id)?.path}><Icon name={kindIcon(kindOf(id))} size={14} /><span>{folderName(id)}</span></li>{/each}
 							</ol>
 						{:else}
-							<p class="xs muted">{t('mediafiles.storage.noFolders')}</p>
+							<p class="empty">{t('mediafiles.storage.noFolders')}</p>
 						{/if}
 						{#if canEdit}
 							<div class="acts">
 								<Button size="sm" icon="pencil" onclick={() => openEdit(g)}>{t('mediafiles.storage.edit')}</Button>
-								<Button size="sm" onclick={() => setOn(g, !g.enabled)}>{g.enabled ? t('mediafiles.cleanup.turnOff') : t('mediafiles.cleanup.turnOn')}</Button>
-								<Button size="sm" icon="trash" variant="destructive" onclick={() => remove(g)}>{t('mediafiles.storage.remove')}</Button>
+								<Button size="sm" variant="plain" onclick={() => setOn(g, !g.enabled)}>{g.enabled ? t('mediafiles.cleanup.turnOff') : t('mediafiles.cleanup.turnOn')}</Button>
+								<span class="end"><IconButton icon="trash" size="sm" label={t('mediafiles.storage.remove')} onclick={() => remove(g)} /></span>
 							</div>
 						{/if}
 					</li>
 				{/each}
 			</ul>
 			{#if kinds.some((k) => places[k])}
+				<!-- Where the next title of each kind lands: one line per kind, its name and icon on the start side. -->
 				<div class="places" data-testid="storage-places">
-					<b class="xs">{t('mediafiles.storage.placeTitle')}</b>
-					{#each kinds as k (k)}
-						{#if places[k]}
-							<p class="xs" data-testid="storage-place-{k}"><span class="muted">{kindWord(k)}:</span> {placeLine(places[k])}</p>
-						{/if}
-					{/each}
+					<b>{t('mediafiles.storage.placeTitle')}</b>
+					<dl>
+						{#each kinds as k (k)}
+							{#if places[k]}
+								<div class="pl" data-testid="storage-place-{k}"><dt><Icon name={kindIcon(k)} size={14} />{kindWord(k)}</dt><dd>{placeLine(places[k])}</dd></div>
+							{/if}
+						{/each}
+					</dl>
 				</div>
 			{/if}
 		{:else}
 			<p class="hint">{t('mediafiles.storage.none')}</p>
 		{/if}
-		{#if canEdit}<div><Button icon="plus" onclick={openNew} data-testid="storage-add">{t('mediafiles.storage.add')}</Button></div>{/if}
 	{/if}
 </div>
 
-<Sheet bind:open title={editing ? t('mediafiles.storage.edit') : t('mediafiles.storage.add')}>
+<!-- A wrapper with no box of its own: inside a Settings card the card's spacing rules would otherwise reach the dialog and pin it to the top. -->
+<div class="sheet-host">
+<Sheet bind:open {placement} size={placement === 'center' ? 'lg' : 'md'} title={editing ? t('mediafiles.storage.edit') : t('mediafiles.storage.add')}>
 	<form class="editor" onsubmit={(e) => { e.preventDefault(); void save(); }}>
 		<label class="row-f">{t('mediafiles.storage.name')}<input class="input" bind:value={draft.name} maxlength="100" required data-testid="storage-name" /></label>
 		<label class="row-f">{t('mediafiles.storage.strategyLabel')}
 			<select class="input" bind:value={draft.strategy} data-testid="storage-strategy">
 				{#each strategies as s (s)}<option value={s}>{strategyWord(s)}</option>{/each}
 			</select>
-			<span class="xs muted" data-testid="storage-strategy-hint">{strategyHint(draft.strategy)}</span>
+			<span class="xs muted shint" data-testid="storage-strategy-hint"><span class="si sm" aria-hidden="true"><Icon name={strategyIcon(draft.strategy)} size={16} /></span><span>{strategyHint(draft.strategy)}</span></span>
 		</label>
-		<Field id="storage-min-free" label={t('mediafiles.storage.minFree')} hint={t('mediafiles.storage.minFreeHint')} unit={t('health.unit.gb')}>
-			<input id="storage-min-free" class="input num" type="number" min="0" step="0.1" inputmode="decimal" bind:value={draft.minFreeGB} aria-describedby="storage-min-free-hint" data-testid="storage-min-free" />
+		<Field id="storage-min-free" label={t('mediafiles.storage.minFree')} hint={t('mediafiles.storage.minFreeHint')}>
+			<!-- The box is drawn by the wrapper, so the unit can follow the number inside it: 0 GB, 32 GB, 100 GB. -->
+			<!-- Nothing to keep shows as the 0 placeholder, so typing 20 gives 20, not 020. -->
+			<!-- svelte-ignore a11y_click_events_have_key_events, a11y_no_static_element_interactions -->
+			<span class="input numbox" onclick={(e) => e.currentTarget.querySelector('input')?.focus()}>
+				<input id="storage-min-free" class="num" type="number" min="0" step="0.1" inputmode="decimal" placeholder="0" bind:value={() => draft.minFreeGB || null, (v) => (draft.minFreeGB = v ?? 0)} aria-describedby="storage-min-free-unit storage-min-free-hint" data-testid="storage-min-free" />
+				<span class="numunit" id="storage-min-free-unit">{t('health.unit.gb')}</span>
+			</span>
 		</Field>
 		<label class="cond"><input type="checkbox" bind:checked={draft.enabled} /> {t('mediafiles.storage.enabled')}</label>
 		<fieldset>
@@ -263,20 +283,43 @@
 		</div>
 	</form>
 </Sheet>
+</div>
 
 <style>
 	/* Settings cards give their rows side padding only; the top line would touch the card's edge. */
 	.groups { display: grid; gap: var(--s-3); min-width: 0; padding-block: 14px; }
-	.list { margin: 0; padding: 0; list-style: none; display: grid; gap: var(--s-2); min-width: 0; }
-	.group { border: 1px solid var(--line); border-radius: var(--r-2, 10px); padding: var(--s-4); display: grid; gap: var(--s-3); min-width: 0; }
-	.group.off { opacity: 0.7; }
-	.head { display: flex; align-items: center; justify-content: space-between; gap: var(--s-2); min-width: 0; }
-	.name { overflow-wrap: anywhere; min-width: 0; }
-	.place { flex: none; display: flex; align-items: center; gap: var(--s-1); }
-	.members { margin: 0; padding-left: var(--s-4); display: grid; gap: 2px; min-width: 0; }
-	.members li { overflow-wrap: anywhere; }
-	.places { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; }
-	.acts { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+	.add { display: flex; }
+	.sheet-host { display: contents; }
+	/* Each group is a card in the Settings card look: the strategy's mark and the name lead, the folders follow as chips, the buttons sit quietly at the foot. */
+	.list { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr)); gap: 12px; min-width: 0; }
+	.group { display: flex; flex-direction: column; gap: 14px; min-width: 0; padding: 16px 18px; border: var(--sheet-edge, 1px solid var(--line)); border-radius: calc(16px * var(--radius-scale, 1)); background: var(--surface-1); }
+	.group.off { background: transparent; }
+	.group.off .si, .group.off .members { opacity: 0.6; }
+	.head { display: flex; align-items: center; gap: 12px; min-width: 0; }
+	/* A neutral tile: the app's accent is red, which would read as a warning here. */
+	.si { flex: none; width: 34px; height: 34px; display: grid; place-items: center; border-radius: calc(10px * var(--radius-scale, 1)); color: var(--text); background: var(--surface-2); }
+	.si.sm { width: 26px; height: 26px; border-radius: calc(8px * var(--radius-scale, 1)); }
+	.name { flex: 1; min-width: 0; font: 700 15px/1.3 var(--font-ui); overflow-wrap: anywhere; }
+	.how { margin-top: -6px; color: var(--text-muted); font: 400 13px/1.4 var(--font-ui); overflow-wrap: anywhere; }
+	.place { flex: none; display: flex; align-items: center; gap: 2px; }
+	.place :global(.badge), .place .chip { margin-inline-end: 4px; }
+	.members { margin: 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+	.members li { display: inline-flex; align-items: center; gap: 6px; max-width: 100%; min-width: 0; padding: 4px 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--text); font: 500 12px/1.3 var(--font-ui); }
+	.members li :global(svg) { flex: none; color: var(--text-muted); }
+	.members li span { min-width: 0; overflow-wrap: anywhere; }
+	.empty { margin: 0; color: var(--text-muted); font: 400 12px/1.4 var(--font-ui); }
+	.acts { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); }
+	.acts .end { margin-inline-start: auto; }
+	/* Where a new title goes: a quiet panel, kind on the start side and the answer beside it. */
+	.places { display: grid; gap: 8px; min-width: 0; padding: 14px 16px; border-radius: calc(14px * var(--radius-scale, 1)); background: var(--surface-2); }
+	.places > b { font: 600 13px/1.3 var(--font-ui); }
+	.places dl { margin: 0; display: grid; gap: 6px; }
+	.pl { display: grid; grid-template-columns: minmax(0, 140px) minmax(0, 1fr); gap: 12px; align-items: baseline; font: 400 13px/1.4 var(--font-ui); }
+	.pl dt { display: inline-flex; align-items: center; gap: 6px; color: var(--text-muted); }
+	.pl dd { margin: 0; overflow-wrap: anywhere; }
+	@container settings (max-width: 480px) { .pl { grid-template-columns: minmax(0, 1fr); gap: 2px; } }
+	.shint { display: flex; align-items: flex-start; gap: 8px; }
+	.shint > span:last-child { padding-top: 4px; }
 	.editor { display: grid; gap: var(--s-3); min-width: 0; }
 	.row-f { display: grid; gap: 4px; min-width: 0; }
 	fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: var(--s-2); min-width: 0; }
@@ -286,4 +329,11 @@
 	.order { margin: 0; padding-left: var(--s-4); display: grid; gap: 2px; min-width: 0; }
 	.order li { display: flex; align-items: center; gap: var(--s-1); min-width: 0; }
 	.what { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+	/* Same height and corners the shared Settings rules give a field's own input. */
+	.numbox { display: flex !important; align-items: center; gap: 0.3em; box-sizing: border-box; height: var(--c-h, auto); min-height: var(--c-h, var(--tap)); border-radius: 8px; cursor: text; }
+	.numbox:focus-within { border-color: var(--line-strong); box-shadow: 0 0 0 3px color-mix(in srgb, var(--text, #fff) 14%, transparent); }
+	.numbox input { field-sizing: content; min-width: 1ch; max-width: 100%; width: auto; padding: 0; border: 0; outline: 0; background: transparent; color: inherit; font: inherit; appearance: textfield; -moz-appearance: textfield; }
+	.numbox input::placeholder { color: inherit; opacity: 1; }
+	.numbox input::-webkit-inner-spin-button, .numbox input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+	.numunit { color: var(--text-muted); white-space: nowrap; }
 </style>
