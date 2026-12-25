@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
@@ -43,5 +44,51 @@ func TestMusicSourceClientFollowsAllowLocal(t *testing.T) {
 	e := musicSource(s, "t")
 	if got := e.BaseURL(ctx); got != "http://mirror.lan:5000" {
 		t.Fatalf("env base url %q", got)
+	}
+}
+
+// HOLYARRS_MUSICBRAINZ_INTERVAL only changes the spacing for a custom
+// MusicBrainz URL, and only a positive duration; the default limiter stays
+// in place otherwise.
+func TestMusicSourceLimiterInterval(t *testing.T) {
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer s.Close()
+	cases := []struct {
+		name      string
+		url       string
+		interval  string
+		wantEvery time.Duration
+	}{
+		{"custom URL unset ignores interval", "", "100ms", 0},
+		{"custom URL applies interval", "http://mirror.lan:5000", "100ms", 100 * time.Millisecond},
+		{"empty interval keeps default", "http://mirror.lan:5000", "", 0},
+		{"invalid interval keeps default", "http://mirror.lan:5000", "slow", 0},
+		{"zero interval keeps default", "http://mirror.lan:5000", "0s", 0},
+		{"negative interval keeps default", "http://mirror.lan:5000", "-100ms", 0},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			t.Setenv("HOLYARRS_MUSICBRAINZ_URL", c.url)
+			t.Setenv("HOLYARRS_MUSICBRAINZ_INTERVAL", c.interval)
+			m := musicSource(s, "t")
+			if c.wantEvery == 0 {
+				if m.Limiter != nil {
+					t.Fatalf("limiter %+v, want default", m.Limiter)
+				}
+				return
+			}
+			if m.Limiter == nil {
+				t.Fatal("limiter is nil, want custom interval")
+			}
+			if m.Limiter.Every != c.wantEvery {
+				t.Fatalf("Every = %s, want %s", m.Limiter.Every, c.wantEvery)
+			}
+			if m.Limiter.MemberEvery != 0 {
+				t.Fatalf("MemberEvery = %s, want default", m.Limiter.MemberEvery)
+			}
+		})
 	}
 }

@@ -78,9 +78,18 @@ func artistImages() *metadata.ArtistImages {
 // request; HOLYARRS_MUSICBRAINZ_URL points at a stand-in (tests) and wins.
 // Its own clients reach public addresses only, or the local network too
 // (never cloud metadata addresses) when the music settings allow it or
-// the stand-in is used.
+// the stand-in is used. HOLYARRS_MUSICBRAINZ_INTERVAL sets the spacing
+// only when HOLYARRS_MUSICBRAINZ_URL is set.
 func musicSource(s *database.Store, version string) *metadata.MusicBrainz {
 	env := os.Getenv("HOLYARRS_MUSICBRAINZ_URL")
+	var limiter *metadata.Limiter
+	if env != "" {
+		if raw := strings.TrimSpace(os.Getenv("HOLYARRS_MUSICBRAINZ_INTERVAL")); raw != "" {
+			if d, err := time.ParseDuration(raw); err == nil && d > 0 {
+				limiter = &metadata.Limiter{Every: d}
+			}
+		}
+	}
 	client := func(allow func(net.IP) bool) *http.Client {
 		t := http.DefaultTransport.(*http.Transport).Clone()
 		t.Proxy = nil // the policy must see the real address
@@ -110,6 +119,7 @@ func musicSource(s *database.Store, version string) *metadata.MusicBrainz {
 			return time.Duration(d.CacheHours) * time.Hour
 		},
 		UserAgent: metadata.UserAgentFor(version),
+		Limiter:   limiter,
 		Cache:     metadata.LookupCache{Store: s},
 	}
 }
