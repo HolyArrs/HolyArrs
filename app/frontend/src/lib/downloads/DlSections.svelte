@@ -550,21 +550,15 @@
 {#snippet header()}<DlHead {cols} {watch} {list} {picked} onall={() => (picked = new Set(list.map((r) => r.id)))} onclear={clearPicked} />{/snippet}
 {#snippet pills()}
 	{#each tally as c (c.key)}
-		{@const t = tabs.find((x) => x.key === c.key)}
-		{@const so = t ? withRest(subCounts(rows, t, byStage), t.subs, mo.extra) : []}
-		{@const open = on === c.key && so.length > 0}
-		<div class="pw" class:on={on === c.key} class:open class:leaf={on === c.key && !subOn} data-key={c.key}>
+		<div class="pw" class:on={on === c.key} class:leaf={on === c.key && !subOn} data-key={c.key}>
 			<button type="button" role="tab" class="tab" class:zero={c.count === 0} aria-selected={on === c.key} tabindex={on === c.key ? 0 : -1} data-nav data-testid="rail-item" data-key={c.key} data-count={c.count} onclick={() => choose(c.key)}><span class="lb">{c.label}</span>{#if !loading && c.count > 0}<b class="n">{c.count}</b>{/if}</button>
-			{#if so.length}
-				<div class="subwrap" inert={!open}>
-					<div class="subin" data-testid={open ? 'dl-subseg' : undefined}>
-						{#each so as x (x.key)}
-							<button type="button" role="tab" class="stab" class:on={open && subOn === x.key} aria-selected={open && subOn === x.key} tabindex="-1" data-nav onclick={() => { if (on !== c.key) choose(c.key); chooseSub(x.key); }} data-testid={open ? 'dl-subseg-item' : undefined} data-key={x.key} data-count={x.count}>{x.label}<b>{x.count}</b></button>
-						{/each}
-					</div>
-				</div>
-			{/if}
 		</div>
+	{/each}
+{/snippet}
+<!-- The picked tab's own steps come after every tab (on a phone, on their own line), so opening them never moves a tab. -->
+{#snippet steps()}
+	{#each subs as x (x.key)}
+		<button type="button" role="tab" class="stab" class:on={subOn === x.key} aria-selected={subOn === x.key} tabindex="-1" data-nav onclick={() => chooseSub(x.key)} data-testid="dl-subseg-item" data-key={x.key} data-count={x.count}>{x.label}<b>{x.count}</b></button>
 	{/each}
 {/snippet}
 <svelte:window onpointerdown={cols.outside} onkeydown={listKey} />
@@ -583,7 +577,8 @@
 <div class="body">
 <div class="col" bind:this={colEl}>
 <!-- svelte-ignore a11y_no_static_element_interactions -->
-<div class="tabrow" data-testid="dl-tabrow" onkeydown={navKey}><div class="tabs" role="tablist" aria-label={t('downloads.list.status')}>{@render pills()}</div>{#if !deskBar}{@render statusEl(false, false)}{/if}</div>
+<div class="tabrow" data-testid="dl-tabrow" onkeydown={navKey}><div class="tabs" role="tablist" aria-label={t('downloads.list.status')}>{@render pills()}{#if deskBar && subs.length}<div class="subin" role="presentation" data-testid="dl-subseg">{@render steps()}</div>{/if}</div>{#if !deskBar}{@render statusEl(false, false)}{/if}</div>
+{#if !deskBar && subs.length}<!-- svelte-ignore a11y_no_static_element_interactions --><div class="tabrow subrow" onkeydown={navKey}><div class="subin" role="tablist" aria-label={onTab?.label} data-testid="dl-subseg">{@render steps()}</div></div>{/if}
 {#if labelChips.length}<div class="lchips" role="group" aria-label={t('downloads.bar.filters')} data-testid="dl-label-chips">{#each labelChips as c (c.k + c.key)}<Chip label={c.label} selected onclick={() => dropLabel(c.k, c.key)} onremove={() => dropLabel(c.k, c.key)} />{/each}</div>{/if}
 <p class="qline" data-testid="dl-qline">{#if onlimit && !watch}<button type="button" class="qd qbtn" onclick={() => onlimit?.()} title={Number.isFinite(capNow) ? t('downloads.list.limitChange', { speed: `${bytes(capNow)}/s` }) : t('downloads.list.setLimit')} data-testid="dl-q-down"><span class="sr-only">{t('downloads.list.speedSr')} </span>↓ {bytes(sum.speed)}/s{#if Number.isFinite(capNow)}<span class="qcap"><Icon name="gauge" size={12} /><span class="sr-only">{t('downloads.list.limitSr')} </span>{bytes(capNow)}/s</span>{:else}<span class="sr-only">. {t('downloads.list.setLimit')}</span>{/if}</button>{:else}<span class="qd" data-testid="dl-q-down">↓ {bytes(sum.speed)}/s</span>{/if}{#if dls.freeAll.length}<span class="qs" aria-hidden="true">·</span><span class="qt" data-testid="dl-q-free">{t('downloads.list.free', { size: freeSize(Math.min(...dls.freeAll)) })}</span>{/if}{#if etaWords}<span class="qs" aria-hidden="true">·</span><span class="qt">{t('downloads.list.left', { time: etaWords })}</span>{/if}{#if reviewShown(watch, toReview)}<button type="button" class="qrv" onclick={openReview} data-testid="dl-q-review">{reviewWord(toReview)}</button>{/if}</p>
 <!-- svelte-ignore a11y_no_noninteractive_element_interactions -->
@@ -652,10 +647,9 @@
 	.tab:hover { color: var(--text); }
 	.pw.on .tab { color: var(--hl-fg); }
 	.tab:focus-visible, .stab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
-	.subwrap { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns 200ms var(--ease-out), opacity 200ms var(--ease-out); }
-	.pw.open .subwrap { grid-template-columns: 1fr; opacity: 1; }
-	.subin { display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; white-space: nowrap; }
-	.pw.open .subin { padding: 0 2px 0 6px; margin-right: 2px; border-left: 1px solid var(--hl-line); }
+	.subin { display: flex; align-items: center; gap: 2px; flex: none; white-space: nowrap; }
+	.tabs .subin { padding: 0 2px 0 6px; margin-left: 4px; border-left: 1px solid var(--hl-line); }
+	.subrow { --hl-fg: var(--text); --hl-sub: var(--text-muted); }
 	.stab { display: inline-flex; align-items: center; flex: none; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: calc(var(--r-btn) - 4px); background: none; color: var(--hl-sub); font: var(--t-footnote); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }
 	.stab b { color: inherit; font-weight: 600; font-variant-numeric: tabular-nums; }
 	.stab:hover { color: var(--hl-fg); }
@@ -668,7 +662,7 @@
 		:global(:root:not([data-theme='light'])) .tabs { --hl-sub-on-fg: color-mix(in srgb, var(--accent-text) 15%, var(--text)); }
 	}
 	@media (prefers-reduced-motion: reduce) {
-		.pw, .tab, .stab, .subwrap { transition: none; }
+		.pw, .tab, .stab { transition: none; }
 	}
 	.app { --r-poster: 4px; }
 	@keyframes rowin { from { opacity: 0; transform: translateY(-4px); } }
@@ -731,7 +725,6 @@
 	@media (max-width: 767px) and (pointer: coarse) {
 		.tab, .stab { position: relative; }
 		.tab::after, .stab::after { content: ''; position: absolute; inset: -10px 0; }
-		.subin { overflow: clip visible; }
 	}
 	@media (max-width: 640px) and (pointer: coarse) {
 		.tabrow { height: 45px; }

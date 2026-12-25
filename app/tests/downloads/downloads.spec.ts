@@ -55,9 +55,9 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 test('a progress update keeps the focused tab, and picking a tab moves nothing', async () => {
 	await page.goto('/downloads');
 	await expect(iron()).toBeVisible();
-	const tab = page.locator('[data-testid="rail-item"][data-key="active"]');
+	const tab = page.locator('[data-testid="rail-item"][data-key="progress"]');
 	const row = page.getByTestId('dl-tabrow');
-	const places = () => page.locator('[data-testid="dl-strip"] input, [data-testid="dl-strip"] button').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
+	const places = () => page.locator('[data-testid="dl-strip"] input, [data-testid="dl-strip"] button, [data-testid="rail-item"]').evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().x)));
 	const before = await places();
 	await tab.click();
 	await expect(tab).toHaveAttribute('aria-selected', 'true');
