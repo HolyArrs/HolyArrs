@@ -20,7 +20,9 @@ You should see it on the Requests page as **Waiting for approval**.
 2. Pick the whole show, or tick the seasons you want.
 3. If you see a **Quality** row, pick the copy you want.
 
-The whole show means every season except specials, plus seasons that come out later. If the show is already in the Library, you can tick only the seasons it does not keep yet. A request also leaves out seasons with a file on disk for every aired episode in the copy you ask for, whatever **Keep up to date** says. A request for the whole show leaves out seasons that haven't started yet too, once all the others are there. That goes for requests by hand and from Plex watchlists.
+The whole show means every season except specials, plus seasons that come out later. If the show is already in the Library, you can tick only the seasons it does not keep yet.
+
+A request leaves out seasons that already have a file on disk for every aired episode in the copy you ask for, whatever **Keep up to date** says. In a **Look only** folder, where HolyArrs never downloads, a request for the whole show also leaves out seasons that haven't started yet once the rest are on disk. This goes for requests by hand and from Plex watchlists.
 
 ## Ask for music
 

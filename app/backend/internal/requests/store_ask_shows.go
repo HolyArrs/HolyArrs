@@ -1,5 +1,7 @@
 package requests
 
+import "github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
+
 // Statements of ask_shows.go. The text is the exact SQL the server runs.
 const (
 	askShowSQL        = "SELECT keep_up_to_date, new_parts_policy, season_choice FROM titles WHERE id = ?"
@@ -32,4 +34,5 @@ const (
 	LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = ?
 	WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND p.number = ?`
 	ownedEpisodeSQL = ownedSeasonSQL + ` AND json_extract(i.numbers, '$.episode') = ?`
+	lookOnlyCopySQL = `SELECT ` + mediafiles.LookOnlySQL + ` FROM versions v WHERE v.id = ?`
 )

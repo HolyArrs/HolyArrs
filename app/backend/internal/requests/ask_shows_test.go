@@ -264,6 +264,24 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 			t.Fatalf("%v %v: want in the Library and ready, got %v (asked %v %v)", seasons, eps, err, res.Ask.Seasons, res.Ask.Episodes)
 		}
 	}
+	// Ticking Look only turns the show's own switch off.
+	lookOnly := func(t *testing.T, r *rig, tid int64) {
+		t.Helper()
+		var folder int64
+		if err := r.st.Read().QueryRowContext(ctx, "SELECT library_folder_id FROM versions WHERE title_id = ?", tid).Scan(&folder); err != nil {
+			t.Fatal(err)
+		}
+		on := true
+		if _, err := library.UpdateFolder(ctx, r.st, folder, library.FolderChange{LookOnly: &on}, domain.System); err != nil {
+			t.Fatal(err)
+		}
+	}
+	notStarted := func(t *testing.T, r *rig, tid int64, season int) {
+		t.Helper()
+		day := r.clock.AddDate(0, 0, 30)
+		exec(t, r, "UPDATE items SET air_date = ?, air_day = ? WHERE part_id = (SELECT id FROM parts WHERE title_id = ? AND number = ?)",
+			database.FormatTime(day), day.Format("2006-01-02"), tid, season)
+	}
 	s1e2 := []domain.AskEpisodes{{Season: 1, Episodes: []int{2}}}
 
 	t.Run("a finished season in", func(t *testing.T) {
@@ -298,6 +316,34 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		if a, _ := get(ctx, r.st.Read(), first.Ask.ID); !slices.Equal(a.Seasons, []int{2}) {
 			t.Fatalf("the joined ask asks for %v, want [2]", a.Seasons)
 		}
+		// Joining adds nothing, so it costs nothing from the weekly limit.
+		var counted int
+		if err := r.st.Read().QueryRowContext(ctx, "SELECT counted FROM ask_people WHERE ask_id = ? AND user_id = ?", first.Ask.ID, r.bo.UserID).Scan(&counted); err != nil || counted != 0 {
+			t.Fatalf("bo's join counted %d %v, want 0", counted, err)
+		}
+		// A waiting ask for one episode of season 2 grows to season 2, not
+		// to the whole show.
+		r, _ = onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		ep, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", nil, []domain.AskEpisodes{{Season: 2, Episodes: []int{1}}})
+		if err != nil {
+			t.Fatal(err)
+		}
+		asks(t, r, r.bo, 2)
+		if a, _ := get(ctx, r.st.Read(), ep.Ask.ID); !slices.Equal(a.Seasons, []int{2}) {
+			t.Fatalf("the widened ask asks for %v, want [2]", a.Seasons)
+		}
+	})
+	t.Run("an approved ask for what is left", func(t *testing.T) {
+		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		first := asks(t, r, r.ana, 2)
+		if _, err := r.svc.Approve(ctx, first.Ask.ID, r.luis, ApproveOptions{}); err != nil {
+			t.Fatal(err)
+		}
+		exec(t, r, "UPDATE titles SET keep_up_to_date = 0 WHERE id = ?", tid)
+		res, err := r.svc.AskShow(ctx, r.bo, "tmdb:100", nil)
+		if err != nil || res.Ask.ID != first.Ask.ID {
+			t.Fatalf("whole show beside the approved season 2 ask: %+v %v", res.Ask, err)
+		}
 	})
 	t.Run("episodes with no air date", func(t *testing.T) {
 		r, tid := onDisk(t, [2]int{1, 1})
@@ -321,18 +367,6 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		asks(t, r, r.ana, 2)
 	})
 	t.Run("a look-only folder", func(t *testing.T) {
-		// Ticking Look only turns the show's own switch off.
-		lookOnly := func(t *testing.T, r *rig, tid int64) {
-			t.Helper()
-			var folder int64
-			if err := r.st.Read().QueryRowContext(ctx, "SELECT library_folder_id FROM versions WHERE title_id = ?", tid).Scan(&folder); err != nil {
-				t.Fatal(err)
-			}
-			on := true
-			if _, err := library.UpdateFolder(ctx, r.st, folder, library.FolderChange{LookOnly: &on}, domain.System); err != nil {
-				t.Fatal(err)
-			}
-		}
 		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2}, [2]int{2, 1})
 		lookOnly(t, r, tid)
 		inLibrary(t, r, nil, nil)
@@ -341,22 +375,45 @@ func TestShowAskLeavesOutWhatIsOnDisk(t *testing.T) {
 		asks(t, r, r.ana, 2)
 	})
 	t.Run("a season not started", func(t *testing.T) {
-		// Nothing of season 2 has aired. The whole show is held; season 2
-		// picked by hand is still asked for.
+		// Nothing of season 2 has aired. Approving brings it when it airs,
+		// so it is asked for.
 		r, tid := onDisk(t, [2]int{1, 1}, [2]int{1, 2})
-		day := r.clock.AddDate(0, 0, 30)
-		exec(t, r, "UPDATE items SET air_date = ?, air_day = ? WHERE part_id = (SELECT id FROM parts WHERE title_id = ? AND number = 2)",
-			database.FormatTime(day), day.Format("2006-01-02"), tid)
+		notStarted(t, r, tid, 2)
+		asks(t, r, r.ana, 2)
+		// In a look-only folder nothing is fetched: the whole show is held,
+		// while season 2 picked by hand is still asked for.
+		r, tid = onDisk(t, [2]int{1, 1}, [2]int{1, 2})
+		notStarted(t, r, tid, 2)
+		lookOnly(t, r, tid)
 		inLibrary(t, r, nil, nil)
 		if res, err := r.svc.AskShowParts(ctx, r.ana, "tmdb:100", []int{2}, nil); err != nil || !slices.Equal(res.Ask.Seasons, []int{2}) {
 			t.Fatalf("season 2 picked: %+v %v", res.Ask.Seasons, err)
 		}
-		// With an aired episode of season 1 missing, the whole show still
-		// asks for season 2 beside it.
+		// With an aired episode of season 1 missing, season 2 is asked for
+		// beside it.
 		r, tid = onDisk(t, [2]int{1, 1})
-		exec(t, r, "UPDATE items SET air_date = ?, air_day = ? WHERE part_id = (SELECT id FROM parts WHERE title_id = ? AND number = 2)",
-			database.FormatTime(day), day.Format("2006-01-02"), tid)
+		notStarted(t, r, tid, 2)
+		lookOnly(t, r, tid)
 		asks(t, r, r.ana, 1, 2)
+	})
+	t.Run("nothing on disk", func(t *testing.T) {
+		// Nothing has aired.
+		r, tid := onDisk(t)
+		notStarted(t, r, tid, 1)
+		notStarted(t, r, tid, 2)
+		lookOnly(t, r, tid)
+		asks(t, r, r.ana, 1, 2)
+		// No episode has an air date.
+		r, tid = onDisk(t)
+		exec(t, r, "UPDATE items SET air_date = NULL, air_day = NULL WHERE title_id = ?", tid)
+		lookOnly(t, r, tid)
+		asks(t, r, r.ana, 1, 2)
+		// Season 1 is kept up to date with no files; season 2 has not
+		// started and is not kept.
+		r, tid = onDisk(t)
+		exec(t, r, "UPDATE parts SET keep_up_to_date = 1 WHERE title_id = ? AND number = 1", tid)
+		notStarted(t, r, tid, 2)
+		asks(t, r, r.ana, 2)
 	})
 	t.Run("files only in the other copy", func(t *testing.T) {
 		// Season 1 is in the plain copy; a 4K copy has none of it.

@@ -160,7 +160,7 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 		return Result{}, err
 	}
 	for _, o := range open {
-		if fits(o, want, eps, futureOnly) {
+		if fits(o, want, eps, futureOnly) || (narrowed && !held && fits(o, missing, missingEps, futureOnly)) {
 			return s.join(ctx, p, o.ID)
 		}
 	}
@@ -433,9 +433,10 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 // season but specials) a show in the Library does not keep up to date or
 // hold on disk yet. A season held already has a file in the ask's copy
 // (versionID) for every aired episode, whatever Keep up to date says: a
-// show added from disk follows only new episodes at first. For the whole
-// show, a season with nothing aired yet is left out too when every other
-// season is held, so a show held to date is not asked for again.
+// show added from disk follows only new episodes at first. In a look-only
+// folder, where nothing is ever fetched, a whole-show ask also leaves out
+// seasons with nothing aired once the others are on disk; elsewhere they
+// are asked for, so approving brings them when they air.
 func notKept(ctx context.Context, db querier, titleID, versionID int64, want []int, now time.Time) ([]int, error) {
 	whole := len(want) == 0
 	if whole {
@@ -448,7 +449,7 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 	if err := db.QueryRowContext(ctx, notKeptSQL, titleID).Scan(&showKeep); err != nil {
 		return nil, err
 	}
-	out, notOut := []int{}, []int{}
+	out, notOut, onDiskSeasons := []int{}, []int{}, 0
 	for _, n := range want {
 		var keep bool
 		err := db.QueryRowContext(ctx, notKeptSQL2, titleID, n).Scan(&keep)
@@ -471,17 +472,26 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 		case missing > 0:
 			out = append(out, n)
 		case in > 0:
-			// Held.
+			onDiskSeasons++
 		case whole:
 			notOut = append(notOut, n)
 		default:
 			out = append(out, n)
 		}
 	}
-	if len(out) > 0 {
-		out = widen(out, notOut)
+	if len(notOut) == 0 {
+		return out, nil
 	}
-	return out, nil
+	if len(out) == 0 && onDiskSeasons > 0 {
+		var lookOnly bool
+		if err := db.QueryRowContext(ctx, lookOnlyCopySQL, versionID).Scan(&lookOnly); err != nil {
+			return nil, err
+		}
+		if lookOnly {
+			return out, nil
+		}
+	}
+	return widen(out, notOut), nil
 }
 
 // onDisk reads ownedSeasonSQL or ownedEpisodeSQL for the Version versionID:
