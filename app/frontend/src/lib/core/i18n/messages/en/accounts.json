@@ -164,6 +164,8 @@
 	"accounts.sso.callbackSwitched": "Add this address at the provider, then save.",
 	"accounts.sso.copy": "Copy",
 	"accounts.sso.allowJoin": "New people the provider signs in may join, as Members who may ask for titles",
+	"accounts.sso.askEmail": "Ask for the email too",
+	"accounts.sso.askEmailHint": "Fills in the email in My account for people who have none. Allow the email scope for HolyArrs at your provider first: some providers turn down every single sign-on without it. Password sign-in keeps working.",
 	"accounts.sso.groupsClaimLabel": "Groups claim (optional)",
 	"accounts.sso.groupsClaimHint": "The claim your provider puts groups in, often groups. Leave it empty to set roles only in HolyArrs.",
 	"accounts.sso.groupRolesLabel": "Roles from groups",
