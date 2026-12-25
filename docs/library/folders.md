@@ -228,7 +228,7 @@ The check only looks. It lists files that are gone, files that are back, files m
 - **Look for them again** makes the movies, episodes or tracks of files marked missing earlier wanted again. Protected copies, and anything with **Keep up to date** off, are not listed; the check only counts them.
 - **Remove from Library** removes the titles you tick. No file on disk is deleted.
 
-If a drive or share is not mounted, mount it first and check again. A title that also has a file in another Library folder is listed for removal only when that folder can be read and is not empty, so a copy on a share that is not mounted keeps its title.
+If a drive or share is not mounted, mount it first and check again. A title that also has a file in another Library folder is listed for removal only when HolyArrs also finds a file it knows in that folder, so a copy on a share that is not mounted keeps its title. When it was the only title in both folders, remove it from its own page.
 
 </details>
 

@@ -22,6 +22,26 @@ func TitlesWithoutFiles(ctx context.Context, db database.Querier, folderID int64
 	return n, err
 }
 
+// FolderFilePaths are the paths of up to limit Files the Library knows in a
+// Library folder, those recorded present first.
+func FolderFilePaths(ctx context.Context, db database.Lister, folderID int64, limit int) ([]string, error) {
+	rows, err := db.QueryContext(ctx, `SELECT f.relative_path FROM files f JOIN versions v ON v.id = f.version_id JOIN titles t ON t.id = v.title_id
+		WHERE v.library_folder_id = ? AND t.state != 'removed' AND f.state IN ('present', 'missing') ORDER BY f.state = 'missing', f.id LIMIT ?`, folderID, limit)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	var out []string
+	for rows.Next() {
+		var p string
+		if err := rows.Scan(&p); err != nil {
+			return nil, err
+		}
+		out = append(out, p)
+	}
+	return out, rows.Err()
+}
+
 // FilePlace is where one File should be on disk.
 type FilePlace struct {
 	Title, Root, Path string

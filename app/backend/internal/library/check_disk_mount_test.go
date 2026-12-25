@@ -100,7 +100,7 @@ func TestDiskCheckKeepsTitleWithAVersionOnAnUnmountedShare(t *testing.T) {
 			if err := os.Remove(filepath.Join(other.Path, "Dune", "Dune 2160p.mkv")); err != nil {
 				t.Fatal(err)
 			}
-			writeFile(t, filepath.Join(other.Path, "Heat", "Heat.mkv"), "video")
+			knownFileIn(t, s, other, "Heat/Heat 2160p.mkv")
 			res, err := svc.FixDisk(ctx, lf.ID, DiskFix{Remove: []int64{id}}, domain.System)
 			if err != nil || res.Removed != 1 {
 				t.Fatalf("both copies gone: %+v %v", res, err)
