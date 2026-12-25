@@ -629,7 +629,7 @@ func (im *Importer) importShow(ctx context.Context, d domain.Download, dr domain
 			if r.FellBack {
 				how += " (hardlink not possible)"
 			}
-			ge, holdsAudio := mediafiles.ImportedFile(mediafiles.JudgeName(name, f.MediaInfo), f.MediaInfo, ver, ti, pr.Body)
+			ge, holdsAudio := mediafiles.ImportedFile(mediafiles.JudgeName(name, f.MediaInfo), p.Group.Value, f.MediaInfo, ver, ti, pr.Body)
 			if why := lessThanAsked(lower[i], holdsAudio); why != "" {
 				short, shortWhy = append(short, step.TargetSlotIDs...), why
 			}

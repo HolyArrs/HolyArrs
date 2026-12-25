@@ -454,7 +454,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 	if up.old != nil {
 		oldRel = up.old.RelativePath
 	}
-	newName, newFacts := "", map[string]any(nil)
+	newName, newGroup, newFacts := "", "", map[string]any(nil)
 	now := time.Now().UTC()
 	stuckRel := ""
 	err = im.Store.Write(ctx, func(tx *sql.Tx) error {
@@ -508,6 +508,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 				f.MediaInfo[k] = value
 			}
 			mediafiles.RecordReleaseQuality(f.MediaInfo, name, p)
+			newName, newGroup = mediafiles.RecordedName(name, f.MediaInfo), p.Group.Value
 			if g := p.Group.Value; g != "" {
 				f.Group = &g
 			}
@@ -534,7 +535,7 @@ func (im *Importer) Import(ctx context.Context, downloadID int64, dryRun bool, b
 		ge := false
 		if fileID > 0 {
 			var holdsAudio bool
-			ge, holdsAudio = mediafiles.ImportedFile(newName, newFacts, ver, ti, up.rules)
+			ge, holdsAudio = mediafiles.ImportedFile(newName, newGroup, newFacts, ver, ti, up.rules)
 			if _, err := tx.Exec("UPDATE slots SET file_id = ?, active_download_id = NULL, good_enough = ? WHERE id = ?", fileID, ge, sl.ID); err != nil {
 				return err
 			}
