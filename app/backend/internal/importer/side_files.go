@@ -217,8 +217,13 @@ func sideSuffix(tags string) string {
 }
 
 // sideCandidates lists the files beside a video and in Subs folders under its
-// folder, and how many real and sample videos that folder holds.
-func sideCandidates(dir string) (files []string, real, all int) {
+// folder, and how many real and sample videos that folder holds. A video
+// of plan is a real one whatever its name, unless it was refused as a sample.
+func sideCandidates(dir string, plan []mediafiles.PlanStep) (files []string, real, all int) {
+	kept := map[string]bool{}
+	for _, s := range plan {
+		kept[filepath.Clean(s.SourceFile)] = !slices.ContainsFunc(s.Why, func(w string) bool { return strings.HasPrefix(w, "a sample,") })
+	}
 	var walk func(d string, depth int, inSubs bool)
 	walk = func(d string, depth int, inSubs bool) {
 		ents, err := os.ReadDir(d)
@@ -236,7 +241,7 @@ func sideCandidates(dir string) (files []string, real, all int) {
 			case e.Type().IsRegular():
 				if IsVideo(candidateExt(p)) {
 					all++
-					if !isSample(p, releasename.Parse(e.Name(), releasename.Hints{})) {
+					if kept[p] || !isSample(p, releasename.Parse(e.Name(), releasename.Hints{})) {
 						real++
 					}
 					continue
@@ -272,18 +277,18 @@ func (im *Importer) placeSideFiles(ctx context.Context, from string, plan []medi
 		if i >= len(res) || res[i].Outcome != "placed" || s.TargetPath == "" {
 			continue
 		}
-		for _, sf := range sidesOf(from, s, show, cfg.Types, ready) {
+		for _, sf := range sidesOf(from, s, plan, show, cfg.Types, ready) {
 			placeSideFile(sf, ops)
 		}
 	}
 }
 
-// sidesOf lists the side files that go with one planned video. ready is as
+// sidesOf lists the side files that go with s, one video of plan. ready is as
 // for placeSideFiles.
-func sidesOf(from string, s mediafiles.PlanStep, show bool, types []string, ready func(string) bool) []sideFile {
+func sidesOf(from string, s mediafiles.PlanStep, plan []mediafiles.PlanStep, show bool, types []string, ready func(string) bool) []sideFile {
 	fi, err := os.Stat(from)
 	folder := err == nil && fi.IsDir()
-	cands, real, all := sideCandidates(filepath.Dir(s.SourceFile))
+	cands, real, all := sideCandidates(filepath.Dir(s.SourceFile), plan)
 	if ready != nil {
 		cands = slices.DeleteFunc(cands, func(p string) bool { return !ready(p) })
 	}

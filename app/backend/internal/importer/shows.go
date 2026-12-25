@@ -54,6 +54,15 @@ type ShowTarget struct {
 	Others []mediafiles.TitleRef
 }
 
+// names are the show's own names and its episodes'.
+func (t ShowTarget) names() []string {
+	out := append([]string{t.Show.Name}, t.Show.Aliases...)
+	for _, e := range t.Episodes {
+		out = append(out, e.Name)
+	}
+	return out
+}
+
 func (t ShowTarget) episodePath(p releasename.Result, source string, eps []Episode) string {
 	ns := mediafiles.NamingDefaults()
 	if t.Naming != nil {
@@ -267,15 +276,16 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 		refs[i] = e.Ref
 		byItem[e.Ref.ItemID] = e
 	}
-	videos := videoFiles(cands) + t.videosComing
+	names := t.names()
+	videos := videoFiles(cands, names...) + t.videosComing
 	t.oneVideo = videos == 1
-	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands)), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
+	t.numbering = mediafiles.NumberingOf(EpisodeFileNames(slices.Concat(t.seen, cands), names...), t.Show, t.Others, t.Order, refs, func(id int64) bool { return byItem[id].Wanted || byItem[id].asked })
 	var steps []mediafiles.PlanStep
 	for _, c := range cands {
 		ext := candidateExt(c.Path)
 		s := mediafiles.PlanStep{SourceFile: c.Path, TargetSlotIDs: []int64{}, Why: []string{}}
 		p := t.parse(filepath.Base(c.Path), c.Size, refs)
-		if videos == 1 && videoExt[ext] && !p.IsShow() && !isSample(c.Path, p) && !extraName(c.Path) {
+		if videos == 1 && videoExt[ext] && !p.IsShow() && !isSample(c.Path, p, names...) && !extraName(c.Path) {
 			// Usenet posts often hide the file name; the job folder or the
 			// grabbed release still names the episode, so read it from there.
 			for _, alt := range []string{t.ReleaseName, filepath.Base(filepath.Dir(c.Path))} {
@@ -290,7 +300,7 @@ func PlanEpisodes(cands []Candidate, t ShowTarget) []mediafiles.PlanStep {
 			s.Method, s.Why = "refuse", []string{"a program file, not a video"}
 		case !videoExt[ext]:
 			s.Method, s.Why = "skip", []string{"not a video file (" + ext + ")"}
-		case isSample(c.Path, p):
+		case isSample(c.Path, p, names...):
 			s.Method, s.Why = "refuse", []string{"a sample, not the full video"}
 		case !p.IsShow():
 			s.Method, s.Why = "skip", []string{"the file name gives no episode numbers; left alone"}
