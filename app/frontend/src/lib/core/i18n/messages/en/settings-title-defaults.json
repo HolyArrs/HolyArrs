@@ -12,6 +12,8 @@
 	"settings.titleDefaults.keep": "Keep up to date",
 	"settings.titleDefaults.keepHint": "Searches now and for better copies later",
 	"settings.titleDefaults.search": "Search when added",
+	"settings.titleDefaults.neverCleanUp": "Never clean up",
+	"settings.titleDefaults.neverCleanUpHint": "Clean-up rules leave new ones alone. What is already in the Library does not change",
 	"settings.titleDefaults.fourK": "Also keep a 4K copy",
 	"settings.titleDefaults.fourKHint": "A second Version for every new one, however it is added",
 	"settings.titleDefaults.fourKFolder": "4K Library folder",

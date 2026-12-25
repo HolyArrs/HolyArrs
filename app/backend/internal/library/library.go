@@ -376,6 +376,9 @@ func AddMovie(ctx context.Context, s *database.Store, m metadata.Movie, opt AddO
 		if _, err := database.Insert(tx, "titles", t, by); err != nil {
 			return err
 		}
+		if err := ApplyNeverCleanUp(ctx, tx, "movie", t.ID, by); err != nil {
+			return err
+		}
 		if opt.UpgradeOverServer {
 			if err := mediafiles.SetUpgradeOverServer(tx, t.ID); err != nil {
 				return err

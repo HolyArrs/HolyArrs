@@ -76,7 +76,7 @@ func (h *TitleDefaultsHandlers) putTitleDefaults(w http.ResponseWriter, r *http.
 		webserver.Internal(w, "requests", err)
 		return
 	}
-	const help = `send {"movie": {...}, "show": {...}} with any of library_folder_id, pick_rules_id, keep_up_to_date, search_on_add`
+	const help = `send {"movie": {...}, "show": {...}} with any of library_folder_id, pick_rules_id, keep_up_to_date, search_on_add, never_clean_up`
 	sent, ok := webserver.DecodeKeys(w, r, &d, help)
 	if !ok {
 		return

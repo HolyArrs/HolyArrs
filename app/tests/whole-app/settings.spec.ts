@@ -254,6 +254,8 @@ test('Movies and TV defaults: saved choices are where the add movie dialog start
 	await movies.getByLabel('Quality', { exact: true }).selectOption({ label: '4K' });
 	await movies.getByLabel('Keep up to date').uncheck();
 	await movies.getByLabel('Search when added').setChecked(false);
+	await expect(movies.getByLabel('Never clean up')).not.toBeChecked();
+	await movies.getByLabel('Never clean up').check();
 	const bar = page.getByTestId('savebar');
 	await bar.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('Movie and show defaults saved')).toBeVisible();
@@ -263,6 +265,8 @@ test('Movies and TV defaults: saved choices are where the add movie dialog start
 	await expect(movies.getByLabel('Quality', { exact: true }).locator('option:checked')).toHaveText('4K');
 	await expect(movies.getByLabel('Keep up to date')).not.toBeChecked();
 	await expect(movies.getByLabel('Search when added')).not.toBeChecked();
+	await expect(movies.getByLabel('Never clean up')).toBeChecked();
+	await expect(page.locator('#show-defaults').getByLabel('Never clean up')).not.toBeChecked();
 
 	// The add dialog starts from them (Salt Choir is never added by the earlier tests).
 	const dialog = await addFromSearch(page, 'salt choir', 'Salt Choir');
@@ -292,6 +296,7 @@ test('Movies and TV defaults: saved choices are where the add movie dialog start
 	await movies.getByLabel('Quality', { exact: true }).selectOption('0');
 	await movies.getByLabel('Keep up to date').check();
 	await movies.getByLabel('Search when added').check();
+	await movies.getByLabel('Never clean up').uncheck();
 	await bar.getByRole('button', { name: 'Save' }).click();
 	await expect(page.getByText('Movie and show defaults saved').first()).toBeVisible();
 	await expect(bar).toHaveCount(0);

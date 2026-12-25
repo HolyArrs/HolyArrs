@@ -175,6 +175,38 @@ func TestAddShowUsesSavedShowDefaults(t *testing.T) {
 	}
 }
 
+// The Never clean up default marks what is added after it is switched on, a
+// kind at a time, and leaves the titles already there as they are.
+func TestAddUsesTheNeverCleanUpDefault(t *testing.T) {
+	t.Parallel()
+	kept := func(st *database.Store, id int64) bool {
+		keep, err := mediafiles.TitleKeep(context.Background(), st.Read(), id)
+		if err != nil {
+			t.Fatal(err)
+		}
+		return keep
+	}
+	srv, st := rqLibSetup(t)
+	rqFolder(t, srv.URL, "movie")
+	path := srv.URL + "/api/v1/settings/title-defaults"
+	a := rqAddMovie(t, srv.URL, `{"id":"tmdb:693134"}`)
+	var d rqTitleDefaults
+	_ = json.Unmarshal(rqDo(t, "PUT", path, `{"movie":{"never_clean_up":true}}`, 200), &d)
+	if !d.Movie.NeverCleanUp || d.Show.NeverCleanUp {
+		t.Fatalf("saved %+v", d)
+	}
+	if kept(st, a.Title.ID) {
+		t.Fatal("the switch changed a movie that was already there")
+	}
+
+	shows, showStore := rqShowSetup(t)
+	rqDo(t, "PUT", shows.URL+"/api/v1/settings/title-defaults", `{"show":{"never_clean_up":true}}`, 200)
+	_ = json.Unmarshal(rqDo(t, "POST", shows.URL+"/api/v1/shows", `{"id":"tmdb:100"}`, 201), &a)
+	if !kept(showStore, a.Title.ID) {
+		t.Fatal("a new show did not follow the default")
+	}
+}
+
 func TestShowAddWithoutSearchOnAdd(t *testing.T) {
 	t.Parallel()
 	srv, st := rqShowSetup(t)
