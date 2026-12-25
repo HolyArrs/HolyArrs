@@ -12,6 +12,8 @@ export interface CleanupConditions {
 	in_collection?: string;
 	/** Episode rules: the show's newest this many episodes stay. */
 	keep_newest?: number;
+	/** Episode rules: the show's newest this many numbered seasons stay. */
+	keep_newest_seasons?: number;
 }
 
 /** One saved rule, from GET /library/cleanup-rules. */
@@ -88,6 +90,7 @@ export interface RuleDraft {
 	/** Kept as saved; the editor does not change them yet. */
 	appliesTo?: 'titles' | 'episodes';
 	keepNewest?: number;
+	keepNewestSeasons?: number;
 }
 
 export const emptyDraft = (): RuleDraft => ({
@@ -126,7 +129,8 @@ export function draftOf(r: CleanupRule): RuleDraft {
 		plexLabel: r.plex_label,
 		state: r.state,
 		appliesTo: r.applies_to,
-		keepNewest: c.keep_newest
+		keepNewest: c.keep_newest,
+		keepNewestSeasons: c.keep_newest_seasons
 	};
 }
 
@@ -139,6 +143,7 @@ export function ruleBody(d: RuleDraft) {
 	if (d.askedBy.length) conditions.asked_by = d.askedBy;
 	if (d.collection.trim()) conditions.in_collection = d.collection.trim();
 	if (d.keepNewest !== undefined) conditions.keep_newest = d.keepNewest;
+	if (d.keepNewestSeasons !== undefined) conditions.keep_newest_seasons = d.keepNewestSeasons;
 	return { name: d.name.trim(), kind: d.kind, ...(d.appliesTo ? { applies_to: d.appliesTo } : {}), library_folder_id: d.folder, conditions, grace_days: d.grace, never_add: d.neverAdd, plex_label: d.plexLabel, state: d.state };
 }
 

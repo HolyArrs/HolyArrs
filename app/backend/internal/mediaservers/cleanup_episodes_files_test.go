@@ -275,3 +275,73 @@ func TestCleanupEpisodeOversizeFileGoesWhole(t *testing.T) {
 		t.Fatalf("%+v %v, calls %+v", res, err, *calls)
 	}
 }
+
+// Keep the newest seasons checks bounds and rejects whole-title rules.
+func TestCleanupEpisodeKeepNewestSeasonsValidation(t *testing.T) {
+	cases := []struct {
+		name string
+		rule CleanupRule
+		ok   bool
+	}{
+		{"whole title rejected", CleanupRule{Name: "r", Kind: "show", AppliesTo: "titles", State: "preview", Conditions: CleanupConditions{KeepNewestSeasons: intp(1)}}, false},
+		{"zero rejected", CleanupRule{Name: "r", Kind: "show", AppliesTo: "episodes", State: "preview", Conditions: CleanupConditions{KeepNewestSeasons: intp(0)}}, false},
+		{"too large rejected", CleanupRule{Name: "r", Kind: "show", AppliesTo: "episodes", State: "preview", Conditions: CleanupConditions{KeepNewestSeasons: intp(maxKeepNewestSeasons + 1)}}, false},
+		{"valid keep 1", CleanupRule{Name: "r", Kind: "show", AppliesTo: "episodes", State: "preview", Conditions: CleanupConditions{KeepNewestSeasons: intp(1)}}, true},
+	}
+	for _, tc := range cases {
+		t.Run(tc.name, func(t *testing.T) {
+			err := CheckRule(tc.rule, false)
+			if (err == nil) != tc.ok {
+				t.Fatalf("CheckRule err = %v, want ok = %v", err, tc.ok)
+			}
+		})
+	}
+}
+
+// Keep the newest 1 season keeps only the highest numbered season with files,
+// ignores non-numbered seasons and does not trip the 25% safety cap.
+func TestCleanupEpisodeKeepNewestSeasons(t *testing.T) {
+	w, ids, c, dir := realEpisodes(t)
+	// Put ids[0], ids[1] in season 1; ids[2] in season 2; ids[3] in season 4.
+	execAll(t, w,
+		"INSERT INTO parts(created_at, created_by, updated_at, updated_by, title_id, kind, number, name, keep_up_to_date) SELECT created_at, created_by, updated_at, updated_by, title_id, 'season', 2, 'Season 2', 1 FROM parts LIMIT 1",
+		"INSERT INTO parts(created_at, created_by, updated_at, updated_by, title_id, kind, number, name, keep_up_to_date) SELECT created_at, created_by, updated_at, updated_by, title_id, 'season', 4, 'Season 4', 1 FROM parts LIMIT 1",
+		"UPDATE items SET part_id = (SELECT id FROM parts WHERE title_id = items.title_id AND number = 2), numbers = json_set(numbers, '$.season', 2) WHERE id = "+strconv.FormatInt(ids[2], 10),
+		"UPDATE items SET part_id = (SELECT id FROM parts WHERE title_id = items.title_id AND number = 4), numbers = json_set(numbers, '$.season', 4) WHERE id = "+strconv.FormatInt(ids[3], 10),
+	)
+	keepOne := CleanupRule{Name: "s1", Kind: "show", AppliesTo: "episodes", GraceDays: 3, Conditions: CleanupConditions{KeepNewestSeasons: intp(1)}}
+	out, err := c.Preview(context.Background(), keepOne)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if out.TooWide || len(out.Matches) != 3 {
+		t.Fatalf("keep 1 preview: tooWide=%v matches=%d (%+v)", out.TooWide, len(out.Matches), out.Matches)
+	}
+	for _, m := range out.Matches {
+		if m.Season == 4 || len(m.Why) != 1 || m.Why[0] != "keep_newest_seasons" {
+			t.Fatalf("unexpected match %+v", m)
+		}
+	}
+	// Keeping 2 seasons keeps seasons 2 and 4, pruning only season 1.
+	keepTwo := CleanupRule{Name: "s2", Kind: "show", AppliesTo: "episodes", GraceDays: 3, Conditions: CleanupConditions{KeepNewestSeasons: intp(2)}}
+	out2, err := c.Preview(context.Background(), keepTwo)
+	if err != nil || len(out2.Matches) != 2 {
+		t.Fatalf("keep 2 preview: err=%v matches=%+v", err, out2.Matches)
+	}
+	// Keeping 3 or more seasons leaves everything alone.
+	keepAll := CleanupRule{Name: "s3", Kind: "show", AppliesTo: "episodes", GraceDays: 3, Conditions: CleanupConditions{KeepNewestSeasons: intp(3)}}
+	out3, err := c.Preview(context.Background(), keepAll)
+	if err != nil || len(out3.Matches) != 0 {
+		t.Fatalf("keep 3 preview: err=%v matches=%+v", err, out3.Matches)
+	}
+	saveRule(t, w, keepOne)
+	runs := runDays(t, c)
+	if runs[0].Marked != 3 || runs[1].RemovedEpisodes != 3 || runs[2].Marked != 0 || onDisk(t, dir) != 1 {
+		t.Fatalf("runs %+v, %d files left", runs, onDisk(t, dir))
+	}
+	var keep int
+	_ = w.s.Read().QueryRow("SELECT keep_up_to_date FROM items WHERE id = ?", ids[0]).Scan(&keep)
+	if keep != 0 {
+		t.Fatal("a pruned season episode is still kept up to date")
+	}
+}

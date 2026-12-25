@@ -1136,6 +1136,7 @@ keep_audio
 keep_complete
 keep_edition
 keep_newest
+keep_newest_seasons
 keep_specials
 keep_up_to_date
 kept

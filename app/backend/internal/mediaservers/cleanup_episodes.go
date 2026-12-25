@@ -28,6 +28,9 @@ type RemoveEpisodesFunc func(ctx context.Context, titleID int64, sc library.Remo
 // thousand episodes at most.
 const maxKeepNewest = 1000
 
+// maxKeepNewestSeasons bounds Keep the newest seasons.
+const maxKeepNewestSeasons = 100
+
 // checkEpisodeRule refuses an episode rule that cannot be saved. Only the
 // conditions that make sense for one episode are taken; Leaving soon on a
 // media server and never adding again are for whole titles.
@@ -37,21 +40,44 @@ func checkEpisodeRule(r CleanupRule, watchOn bool) error {
 	case r.Kind != "show":
 		return ruleError("a rule that applies to episodes is for shows")
 	case k.LastWatchedDays != nil || k.AddedUnwatchedDays != nil || len(k.AskedBy) > 0 || k.InCollection != "":
-		return ruleError("a rule that applies to episodes takes Finished by and Keep the newest only")
+		return ruleError("a rule that applies to episodes takes Finished by, Keep the newest episodes and Keep the newest seasons only")
 	case r.NeverAdd:
 		return ruleError("never add again is for a rule that applies to whole titles")
 	case r.PlexLabel:
 		return ruleError("Leaving soon on media servers is for a rule that applies to whole titles")
-	case k.FinishedBy == nil && k.KeepNewest == nil:
+	case k.FinishedBy == nil && k.KeepNewest == nil && k.KeepNewestSeasons == nil:
 		return ruleError("a rule needs at least one condition")
 	case k.KeepNewest != nil && (*k.KeepNewest < 1 || *k.KeepNewest > maxKeepNewest):
 		return ruleError(fmt.Sprintf("keep the newest 1 to %d episodes", maxKeepNewest))
+	case k.KeepNewestSeasons != nil && (*k.KeepNewestSeasons < 1 || *k.KeepNewestSeasons > maxKeepNewestSeasons):
+		return ruleError(fmt.Sprintf("keep the newest 1 to %d seasons", maxKeepNewestSeasons))
 	case k.FinishedBy != nil && (k.FinishedBy.Days < 0 || k.FinishedBy.Days > 3650):
 		return ruleError("days are 0 to 3650")
 	case k.FinishedBy != nil && !watchOn:
 		return ruleError("turn on watch history first: watch conditions need it")
 	}
 	return nil
+}
+
+// newestSeasons returns the highest n numbered seasons (> 0) present in eps.
+func newestSeasons(eps []mediafiles.CleanupEpisode, n int) map[int]bool {
+	seen := map[int]bool{}
+	var seasons []int
+	for _, e := range eps {
+		if e.Season > 0 && !seen[e.Season] {
+			seen[e.Season] = true
+			seasons = append(seasons, e.Season)
+		}
+	}
+	sort.Ints(seasons)
+	if n >= len(seasons) {
+		return seen
+	}
+	kept := map[int]bool{}
+	for _, s := range seasons[len(seasons)-n:] {
+		kept[s] = true
+	}
+	return kept
 }
 
 // inScope says a rule looks at a title.
@@ -87,6 +113,16 @@ func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMat
 			return eps[i].Episode < eps[j].Episode
 		})
 		all := eps
+		if k.KeepNewestSeasons != nil {
+			kept := newestSeasons(all, *k.KeepNewestSeasons)
+			var older []mediafiles.CleanupEpisode
+			for _, e := range eps {
+				if e.Season > 0 && !kept[e.Season] {
+					older = append(older, e)
+				}
+			}
+			eps = older
+		}
 		if k.KeepNewest != nil {
 			eps = eps[:max(len(eps)-*k.KeepNewest, 0)]
 		}
@@ -122,6 +158,9 @@ func evaluateEpisodes(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMat
 			}
 			if k.KeepNewest != nil {
 				why = append(why, "keep_newest")
+			}
+			if k.KeepNewestSeasons != nil {
+				why = append(why, "keep_newest_seasons")
 			}
 			m := CleanupMatch{TitleID: t.ID, Kind: t.Kind, Name: t.Name, Year: t.Year, EpisodeID: e.ItemID, Season: e.Season, Episode: e.Episode,
 				Bytes: e.Bytes, Why: why, Skip: skip}

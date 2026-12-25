@@ -101,6 +101,9 @@ type CleanupConditions struct {
 	// KeepNewest (episode rules): the show's newest this many episodes with
 	// a file stay; the ones before them may go.
 	KeepNewest *int `json:"keep_newest,omitempty"`
+	// KeepNewestSeasons (episode rules): the show's newest this many numbered
+	// seasons with a file stay; older seasons may go.
+	KeepNewestSeasons *int `json:"keep_newest_seasons,omitempty"`
 }
 
 // FinishedBy names the people who must have finished a title. No people
@@ -242,6 +245,9 @@ func CheckRule(r CleanupRule, watchOn bool) error {
 	k := r.Conditions
 	if k.KeepNewest != nil {
 		return ruleError("keep the newest episodes is for a rule that applies to episodes")
+	}
+	if k.KeepNewestSeasons != nil {
+		return ruleError("keep the newest seasons is for a rule that applies to episodes")
 	}
 	if k.FinishedBy == nil && k.LastWatchedDays == nil && k.AddedUnwatchedDays == nil && len(k.AskedBy) == 0 && k.InCollection == "" {
 		return ruleError("a rule needs at least one condition")
@@ -598,7 +604,7 @@ func tooWide(n, total int) bool { return n > 0 && n*4 > total }
 // newest episodes, so it cannot empty a show, and on a Library of long shows
 // it picks most episodes by design; the run's limits still hold for it.
 func ruleTooWide(r CleanupRule, n, total int) bool {
-	if r.AppliesTo == "episodes" && r.Conditions.KeepNewest != nil {
+	if r.AppliesTo == "episodes" && (r.Conditions.KeepNewest != nil || r.Conditions.KeepNewestSeasons != nil) {
 		return false
 	}
 	return tooWide(n, total)

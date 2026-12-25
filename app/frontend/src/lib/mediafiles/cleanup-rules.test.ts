@@ -33,6 +33,12 @@ describe('ruleBody', () => {
 		const body = ruleBody({ ...draftOf(ep), state: 'off' });
 		expect(body).toMatchObject({ applies_to: 'episodes', conditions: { keep_newest: 5 }, state: 'off' });
 	});
+
+	it('round-trips keep_newest_seasons on an episode rule', () => {
+		const ep: CleanupRule = { ...saved, kind: 'show', applies_to: 'episodes', never_add: false, conditions: { keep_newest_seasons: 1 } };
+		const body = ruleBody({ ...draftOf(ep), state: 'off' });
+		expect(body).toMatchObject({ applies_to: 'episodes', conditions: { keep_newest_seasons: 1 }, state: 'off' });
+	});
 });
 
 describe('draftReady', () => {
