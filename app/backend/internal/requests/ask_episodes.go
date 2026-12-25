@@ -10,7 +10,6 @@ import (
 	"time"
 
 	domain "github.com/HolyArrs/holyarrs/app/backend/internal/core/model"
-	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 )
 
@@ -104,15 +103,14 @@ func widenParts(a *domain.Ask, want []int, wantEps []domain.AskEpisodes) {
 
 // episodesNotKept lists which single episodes a show in the Library does
 // not keep up to date yet (the show, its season and the episode must all
-// be kept). In a show that follows new episodes, or in a look-only copy,
-// one with a file in the ask's copy (versionID) is left out too. An
-// episode the Library does not know yet is asked for.
+// be kept). One with a file in the ask's copy (versionID) is left out too,
+// whatever Keep up to date says. An episode the Library does not know yet
+// is asked for.
 func episodesNotKept(ctx context.Context, db querier, titleID, versionID int64, eps []domain.AskEpisodes, now time.Time) ([]domain.AskEpisodes, error) {
 	var showKeep bool
 	if err := db.QueryRowContext(ctx, episodesNotKeptSQL, titleID).Scan(&showKeep); err != nil {
 		return nil, err
 	}
-	lookOnly := mediafiles.VersionLookOnly(ctx, db, versionID)
 	out := []domain.AskEpisodes{}
 	for _, e := range eps {
 		var missing []int
@@ -126,17 +124,13 @@ func episodesNotKept(ctx context.Context, db querier, titleID, versionID int64, 
 			if showKeep && keep {
 				continue
 			}
-			if showKeep || lookOnly {
-				// An episode with a file in the ask's copy is held already.
-				held, err := showReady(ctx, db, titleID, versionID, nil, []domain.AskEpisodes{{Season: e.Season, Episodes: []int{n}}}, now)
-				if err != nil {
-					return nil, err
-				}
-				if held {
-					continue
-				}
+			owned, err := holds(ctx, db, ownedEpisodeSQL, versionID, now, titleID, e.Season, n)
+			if err != nil {
+				return nil, err
 			}
-			missing = append(missing, n)
+			if !owned {
+				missing = append(missing, n)
+			}
 		}
 		if len(missing) > 0 {
 			out = append(out, domain.AskEpisodes{Season: e.Season, Episodes: missing})

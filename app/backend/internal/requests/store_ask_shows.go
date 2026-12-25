@@ -20,10 +20,14 @@ const (
 		ORDER BY id`
 )
 
-// seasonAiringSQL counts the episodes of a season still to air, and those
-// with no air date yet that have no file in the Version: either way the
-// season is not finished.
-const seasonAiringSQL = `SELECT count(*) FROM items i JOIN parts p ON p.id = i.part_id
+// ownedSeasonSQL counts, in a season of a show, the episodes with a file in
+// the Version, and the aired or undated ones without one. ownedEpisodeSQL
+// does the same for one episode of it.
+const (
+	ownedSeasonSQL = `SELECT coalesce(sum(CASE WHEN s.state IN ('in_library', 'better_wanted') THEN 1 ELSE 0 END), 0),
+	coalesce(sum(CASE WHEN coalesce(s.state, '') NOT IN ('in_library', 'better_wanted') AND (i.air_date IS NULL OR i.air_date <= ?) THEN 1 ELSE 0 END), 0)
+	FROM items i JOIN parts p ON p.id = i.part_id
 	LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = ?
-	WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND p.number = ?
-	AND (i.air_date > ? OR (i.air_date IS NULL AND coalesce(s.state, '') NOT IN ('in_library', 'better_wanted')))`
+	WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND p.number = ?`
+	ownedEpisodeSQL = ownedSeasonSQL + ` AND json_extract(i.numbers, '$.episode') = ?`
+)

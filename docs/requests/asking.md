@@ -20,7 +20,7 @@ You should see it on the Requests page as **Waiting for approval**.
 2. Pick the whole show, or tick the seasons you want.
 3. If you see a **Quality** row, pick the copy you want.
 
-The whole show means every season except specials, plus seasons that come out later. If the show is already in the Library, you can't tick seasons that are kept up to date or have every aired episode on disk. A request for the whole show, by hand or from a Plex watchlist, also leaves out seasons already on disk: when the show's **Keep up to date** is on, those that have finished airing with every episode on disk, and in a **Look only** folder, those with every aired episode on disk.
+The whole show means every season except specials, plus seasons that come out later. If the show is already in the Library, you can tick only the seasons it does not keep yet. A request also leaves out seasons with a file for every aired episode in the copy you ask for, whatever **Keep up to date** says. That goes for requests by hand and from Plex watchlists.
 
 ## Ask for music
 
