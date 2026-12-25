@@ -39,7 +39,7 @@ Stays behind: other subtitle sites and their accounts. HolyArrs reaches Addic7ed
 
 | From Prowlarr | In HolyArrs |
 | --- | --- |
-| Torznab, Newznab and RSS indexers | **Indexers**, added paused and blocked from your home network. |
+| Torznab, Newznab and RSS indexers | **Indexers**, added paused and blocked from your home network. A torrent indexer brings its **Seeding goal**. |
 | Download clients | **Downloaders**, added paused. |
 
 Stays behind: app links, sync profiles, indexer proxies and notification kinds HolyArrs does not have.
