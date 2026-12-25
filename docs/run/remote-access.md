@@ -7,7 +7,7 @@ sidebar: { order: 13 }
 
 Open HolyArrs away from home on your own devices, without opening a port on your router. It works through [Tailscale](https://tailscale.com), a private network between your devices.
 
-If you want to expose only requests to other users over the public internet with a reverse proxy, see [Reverse proxy hardening](reverse-proxy.md).
+Want family and friends to use it without Tailscale? See [Reverse proxy on the internet](reverse-proxy.md).
 
 ## Before you start
 
