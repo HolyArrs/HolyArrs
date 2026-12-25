@@ -255,7 +255,7 @@ type SubtitleLanguage struct {
 	// language among the audio tracks.
 	AudioExclude bool `json:"audio_exclude,omitempty"`
 	AudioOnly    bool `json:"audio_only_include,omitempty"`
-	HI       bool   `json:"hi"`
+	HI           bool `json:"hi"`
 }
 
 // Downloader is qBittorrent's or SABnzbd's own connection details: never

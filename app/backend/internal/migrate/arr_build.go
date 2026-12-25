@@ -476,7 +476,9 @@ func releaseWords(m map[string]any, labels func(any) []string) Named {
 	return Named{ID: num(m["id"]), Name: str(m["name"]), Settings: set}
 }
 
-// words reads a word list: a JSON list, or comma-separated text.
+// words reads a word list: a JSON list, or comma-separated text. It keeps
+// one word more than a trait holds (maxWordSpecs), so a longer list is seen
+// as too long and its profile stays behind, never brought with the rest cut.
 func words(v any) []any {
 	var raw []string
 	if l := list(v); l != nil {
@@ -488,7 +490,7 @@ func words(v any) []any {
 	}
 	out := []any{}
 	for _, w := range raw {
-		if w = clip(w, 100); w != "" && len(out) < 100 {
+		if w = clip(w, 1000); w != "" && len(out) <= maxWordSpecs {
 			out = append(out, w)
 		}
 	}

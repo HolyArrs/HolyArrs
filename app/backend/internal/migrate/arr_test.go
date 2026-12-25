@@ -517,7 +517,7 @@ func TestArrReleaseWords(t *testing.T) {
 	}
 	p = BuildPlan([]Input{{1, s}}, Choices{NoFormats: true})
 	n, ok := notMoved(p, "radarr release_profiles[0]")
-	if !ok || n.What != "release words: must contain x265, hevc / must not contain cam, ts (tags: kids)" || !strings.Contains(n.Why, "fixed list of traits, not free words") {
+	if !ok || n.What != "release words: must contain x265, hevc / must not contain cam, ts (tags: kids)" || !strings.Contains(n.Why, "left out of this import") {
 		t.Fatalf("radarr rule line %+v", n)
 	}
 	if n, ok := notMoved(p, "radarr custom_formats[0]"); !ok || n.Why != "format scoring rules are not imported; Pick rules score a fixed list of traits" {

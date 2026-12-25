@@ -350,7 +350,7 @@ func (r *run) importRules(it Item) (string, string) {
 		return ResCreate, what
 	}
 	res, err := library.ImportPickRules(r.ctx, r.m.Store, library.ImportRulesInput{App: rp.App, ProfileKey: rp.ProfileKey, Name: rp.Name,
-		Kinds: rp.Kinds, Body: *rp.Body, Traits: rp.Traits}, r.by)
+		Kinds: rp.Kinds, Body: *rp.Body, Traits: rp.Traits, Words: rp.Words}, r.by)
 	if err != nil {
 		return ResFailed, err.Error()
 	}
