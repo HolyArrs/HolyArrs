@@ -66,6 +66,7 @@ type RemoveFile struct {
 	// media server wrote are listed here too (addLeftovers).
 	Subtitles []SubtitleMove `json:"subtitles,omitempty"`
 	root      string
+	absent    bool // kept, but certainly not on disk any more
 }
 
 // Root is the Library folder path the file lives under.
@@ -426,7 +427,7 @@ func (s *Service) removeEmptyFolders(ctx context.Context, titleID int64, held []
 // holdFiles moves each held File of a plan to the holding folder, or deletes
 // it in place when DeleteAtOnce is set. Each row updates first: a stop between
 // the two leaves the file where it was, never lost. On a failure the rest stay
-// and are listed as kept.
+// and are listed as kept, so Held names only the files that really went.
 func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, by domain.Actor) error {
 	atOnce := p.DeleteAtOnce
 	for i, h := range p.Held {
@@ -447,8 +448,12 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 			return err
 		})
 		if err != nil {
+			p.Held, p.Kept = p.Held[:i], append(p.Kept, p.Held[i:]...)
 			return err
 		}
+		// From here this file is finished even when the request is cancelled,
+		// so its row always says where it really is.
+		ctx := context.WithoutCancel(ctx)
 		var diskErr error
 		if atOnce {
 			diskErr = deleteHeld(h.root, h.Path)
@@ -474,6 +479,7 @@ func (s *Service) holdFiles(ctx context.Context, p *RemovePlan, titleID int64, b
 				_, err := tx.Exec("UPDATE files SET protected = 0 WHERE id = ? AND state = 'gone' AND relative_path = ?", h.FileID, targetRel)
 				return err
 			}); err != nil {
+				p.Held, p.Kept = p.Held[:i+1], append(p.Kept, p.Held[i+1:]...)
 				return err
 			}
 		}

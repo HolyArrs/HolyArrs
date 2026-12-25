@@ -147,7 +147,9 @@ An old file that can't be removed, for example on a read-only drive, stays where
 
 The trash button removes the folder from HolyArrs and leaves every file in place. HolyArrs refuses while titles in the Library use the folder. Move those titles first. Titles you deleted from the Library don't count. They stay in History.
 
-When removing a title with **Delete files**, a file already deleted outside HolyArrs does not block removal if the Library folder is readable. That missing file is not added to **Recently deleted**; copies still on disk follow the usual holding rules.
+When removing a title with **Delete files**, a file already deleted outside HolyArrs does not block removal if the Library folder is readable. That missing file is not added to **Recently deleted**; copies still on disk follow the usual holding rules. The same goes for a season, episodes, an album or tracks, unless the Library folder is empty: that can be a share that is not mounted, so the delete stops and changes nothing.
+
+If deleting a season, episodes, an album or tracks stops part way, for example because a file cannot be moved, what was already deleted leaves the Library with **Keep up to date** off, so it is not downloaded again. The rest stays as it was. Fix the cause and delete again to finish.
 
 Deleting a show, season, episodes, movie or album with its files also takes the artwork and metadata a media server wrote for them, such as thumbnails, posters, covers and `.nfo` files. A folder's own artwork goes only once no video or track of it is left, and then the emptied folder is removed. Files loose in a Library folder keep their artwork. They go to **Recently deleted** with the video and come back with it. Files with other names stay.
 
