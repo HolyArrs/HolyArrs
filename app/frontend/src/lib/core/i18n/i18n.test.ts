@@ -3,7 +3,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { browserLocale, lang, langPack, LOCALES, readPack, setLang, tn } from './i18n.svelte.ts';
+import { appLocale, browserLocale, lang, langPack, LOCALES, readPack, setLang, tn } from './i18n.svelte.ts';
 
 const here = fileURLToPath(new URL('.', import.meta.url));
 const src = join(here, '..', '..', '..');
@@ -65,6 +65,24 @@ describe('tn', () => {
 		expect(tn('mediafiles.unit.file', 1)).toBe('1 file');
 		expect(tn('mediafiles.unit.file', 3)).toBe('3 files');
 		expect(tn('mediafiles.unit.file', 21)).toBe('21 file'); // Russian counts 21 as "one"; its own line fits that
+	});
+});
+
+describe('appLocale', () => {
+	afterEach(() => {
+		lang.value = 'en';
+		vi.restoreAllMocks();
+	});
+
+	it('uses the closest language for dates when the browser lacks nn or lb, as Chrome does', () => {
+		lang.value = 'nn';
+		expect(appLocale()).toBe('nn');
+		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockReturnValue([]);
+		expect(appLocale()).toBe('nb');
+		lang.value = 'lb';
+		expect(appLocale()).toBe('de');
+		lang.value = 'ga';
+		expect(appLocale()).toBe('ga');
 	});
 });
 
