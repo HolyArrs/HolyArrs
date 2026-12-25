@@ -146,13 +146,20 @@ func (s *Service) askShow(ctx context.Context, p Person, id string, seasons []in
 	narrowed := vid != 0 && !futureOnly
 	missing, missingEps := want, eps
 	if narrowed {
+		// Someone who gets both copies brings the 4K copy the Library
+		// lacks for all they ask, so files of this one leave nothing out
+		// (no copy has none); Keep up to date still does.
+		filesIn := vid
+		if s.fourKToo(ctx, p, tid, "show", q) {
+			filesIn = 0
+		}
 		missing = []int{}
 		if len(want) > 0 || len(eps) == 0 {
-			if missing, err = notKept(ctx, db, tid, vid, want, s.now()); err != nil {
+			if missing, err = notKept(ctx, db, tid, filesIn, want, s.now()); err != nil {
 				return Result{}, err
 			}
 		}
-		if missingEps, err = episodesNotKept(ctx, db, tid, vid, eps, s.now()); err != nil {
+		if missingEps, err = episodesNotKept(ctx, db, tid, filesIn, eps, s.now()); err != nil {
 			return Result{}, err
 		}
 	}
@@ -434,7 +441,8 @@ func regularSeasons(ctx context.Context, db querier, titleID int64) ([]int, erro
 // notKept lists which of the wanted seasons (empty: the whole show, every
 // season but specials) a show in the Library does not keep up to date or
 // hold on disk yet. A season held already has a file in the ask's copy
-// (versionID) for every aired episode, whatever Keep up to date says: a
+// (versionID; 0 counts no file) for every aired episode, whatever Keep up
+// to date says (see onDiskCount.held): a
 // show added from disk follows only new episodes at first. In a look-only
 // folder, where nothing is ever fetched, a whole-show ask also leaves out
 // seasons with nothing aired once a season is on disk; elsewhere they are
@@ -467,15 +475,13 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 		if showKeep && keep {
 			continue
 		}
-		in, missing, _, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
+		c, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
 		switch {
 		case err != nil:
 			return nil, err
-		case missing > 0:
-			out = append(out, n)
-		case in > 0:
+		case c.held():
 			onDiskSeasons++
-		case whole:
+		case whole && c.in == 0 && c.missing == 0:
 			notOut = append(notOut, n)
 		default:
 			out = append(out, n)
@@ -490,25 +496,34 @@ func notKept(ctx context.Context, db querier, titleID, versionID int64, want []i
 	return widen(out, notOut), nil
 }
 
-// onDisk reads ownedSeasonSQL or ownedEpisodeSQL for the Version versionID:
-// how many episodes have a file there, how many aired ones have none, and
-// how many with no air date have none.
-func onDisk(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (in, missing, undated int, err error) {
-	err = db.QueryRowContext(ctx, q, append([]any{database.FormatTime(now), versionID}, where...)...).Scan(&in, &missing, &undated)
-	return in, missing, undated, err
+// onDiskCount is what ownedSeasonSQL or ownedEpisodeSQL counts: episodes
+// with a file, aired ones without, and ones with no air date without and
+// with a file.
+type onDiskCount struct{ in, missing, undatedMissing, undatedIn int }
+
+// held: an episode has a file and no aired one lacks it. When the only
+// files are of episodes with no air date, all of those have one.
+func (c onDiskCount) held() bool {
+	return c.in > 0 && c.missing == 0 && (c.in > c.undatedIn || c.undatedMissing == 0)
 }
 
-// holds says whether the Version versionID holds what q reads: at least one
-// episode with a file, and no aired one without.
+// onDisk reads ownedSeasonSQL or ownedEpisodeSQL for the Version versionID
+// (0: no copy, so no files).
+func onDisk(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (onDiskCount, error) {
+	var c onDiskCount
+	err := db.QueryRowContext(ctx, q, append([]any{database.FormatTime(now), versionID}, where...)...).Scan(&c.in, &c.missing, &c.undatedMissing, &c.undatedIn)
+	return c, err
+}
+
+// holds says whether the Version versionID holds what q reads.
 func holds(ctx context.Context, db querier, q string, versionID int64, now time.Time, where ...any) (bool, error) {
-	in, missing, _, err := onDisk(ctx, db, q, versionID, now, where...)
-	return in > 0 && missing == 0, err
+	c, err := onDisk(ctx, db, q, versionID, now, where...)
+	return c.held(), err
 }
 
-// holdsAll says whether every season and episode asked for has all its
-// files in the Version versionID, with no air date or not; only episodes
-// still to air may lack one. For the whole show (both empty) a season with
-// no file at all is passed over, so long as one season has files.
+// holdsAll says whether the Version versionID holds every season and
+// episode asked for. For the whole show (both empty) a season with nothing
+// out or on disk yet is passed over, so long as one season is held.
 func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons []int, eps []domain.AskEpisodes, now time.Time) (bool, error) {
 	whole := len(seasons) == 0 && len(eps) == 0
 	if whole {
@@ -519,13 +534,13 @@ func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons
 	}
 	held := 0
 	for _, n := range seasons {
-		in, missing, undated, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
+		c, err := onDisk(ctx, db, ownedSeasonSQL, versionID, now, titleID, n)
 		switch {
 		case err != nil:
 			return false, err
-		case in > 0 && missing == 0 && undated == 0:
+		case c.held():
 			held++
-		case in == 0 && missing == 0 && whole:
+		case whole && c.in == 0 && c.missing == 0:
 			// Nothing of it is out or on disk yet.
 		default:
 			return false, nil
@@ -533,8 +548,7 @@ func holdsAll(ctx context.Context, db querier, titleID, versionID int64, seasons
 	}
 	for _, e := range eps {
 		for _, n := range e.Episodes {
-			in, missing, undated, err := onDisk(ctx, db, ownedEpisodeSQL, versionID, now, titleID, e.Season, n)
-			if err != nil || in == 0 || missing > 0 || undated > 0 {
+			if ok, err := holds(ctx, db, ownedEpisodeSQL, versionID, now, titleID, e.Season, n); err != nil || !ok {
 				return false, err
 			}
 			held++

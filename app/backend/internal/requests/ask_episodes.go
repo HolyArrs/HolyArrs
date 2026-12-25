@@ -103,8 +103,8 @@ func widenParts(a *domain.Ask, want []int, wantEps []domain.AskEpisodes) {
 
 // episodesNotKept lists which single episodes a show in the Library does
 // not keep up to date yet (the show, its season and the episode must all
-// be kept). One with a file in the ask's copy (versionID) is left out too,
-// whatever Keep up to date says. An episode the Library does not know yet
+// be kept). One with a file in the ask's copy (versionID; 0 counts no
+// file) is left out too, whatever Keep up to date says. An episode the Library does not know yet
 // is asked for.
 func episodesNotKept(ctx context.Context, db querier, titleID, versionID int64, eps []domain.AskEpisodes, now time.Time) ([]domain.AskEpisodes, error) {
 	var showKeep bool
