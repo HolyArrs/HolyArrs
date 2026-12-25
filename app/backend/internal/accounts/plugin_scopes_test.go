@@ -211,6 +211,59 @@ func TestPluginRateAndCost(t *testing.T) {
 	}
 }
 
+func TestPluginReadRateAndRetryAfter(t *testing.T) {
+	IssuePluginToken("readrate", []string{"library.read"})
+	t.Cleanup(func() { RevokePluginToken("readrate") })
+	now := time.Now()
+	// Plain GETs use pluginReadRate and do not drain the write/costed bucket.
+	for i := range pluginReadRate {
+		status, wait := pluginAllowCallAt("readrate", true, 0, now)
+		if status != callOK || wait != 0 {
+			t.Fatalf("read %d: status=%d wait=%v", i, status, wait)
+		}
+	}
+	status, wait := pluginAllowCallAt("readrate", true, 0, now.Add(15*time.Second))
+	if status != callTooMany {
+		t.Fatalf("over read limit: %d want %d", status, callTooMany)
+	}
+	if got := retryAfterSeconds(wait); got != "45" {
+		t.Fatalf("Retry-After = %q, want %q", got, "45")
+	}
+	// Write/costed bucket is untouched.
+	if status, _ := pluginAllowCallAt("readrate", false, 1, now); status != callOK {
+		t.Fatalf("write call after read limit: %d want %d", status, callOK)
+	}
+	// Reset after a minute.
+	if status, _ := pluginAllowCallAt("readrate", true, 0, now.Add(time.Minute)); status != callOK {
+		t.Fatalf("read after reset: %d want %d", status, callOK)
+	}
+}
+
+func TestPluginGateSendsRetryAfterOn429(t *testing.T) {
+	const route = "GET /api/v1/titles"
+	mux := http.NewServeMux()
+	mux.HandleFunc(route, func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusOK) })
+	IssuePluginToken("retryhdr", []string{"library.read"})
+	t.Cleanup(func() { RevokePluginToken("retryhdr") })
+	who := webserver.Caller{Via: "plugin", PluginID: "retryhdr", Scopes: []string{"library.read"}}
+	now := time.Now()
+	for range pluginReadRate {
+		if st, _ := pluginAllowCallAt("retryhdr", true, 0, now); st != callOK {
+			t.Fatalf("seeding read limit failed: %d", st)
+		}
+	}
+	r := httptest.NewRequest(http.MethodGet, "/api/v1/titles", nil)
+	r = r.WithContext(webserver.ContextWith(r.Context(), who))
+	w := httptest.NewRecorder()
+	Gate(mux).ServeHTTP(w, r)
+	if w.Code != http.StatusTooManyRequests {
+		t.Fatalf("status = %d, want 429", w.Code)
+	}
+	if got := w.Header().Get("Retry-After"); got == "" {
+		t.Fatalf("missing Retry-After header on 429")
+	}
+}
+
 func TestPluginHandsOffRefusesFileChanges(t *testing.T) {
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /api/v1/rename", func(w http.ResponseWriter, r *http.Request) { w.WriteHeader(http.StatusTeapot) })
