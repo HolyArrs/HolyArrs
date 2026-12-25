@@ -892,3 +892,19 @@ func TestDelugeLabelCaseDoesNotCount(t *testing.T) {
 		}
 	})
 }
+
+// TestDelugeRefusesALabelItCannotKeep: a name Deluge can't store is refused with
+// a clear reason before the torrent is sent, so none is left there unfollowed.
+func TestDelugeRefusesALabelItCannotKeep(t *testing.T) {
+	for _, c := range []string{"D\u0130Z\u0130", "movie\u017F", "4K Movies", "S\u00E9ries", "Movies+"} {
+		f := &fakeDeluge{connected: true, labels: map[string]bool{"movies": true}}
+		d := NewDeluge(startDeluge(t, f), f.password, nil)
+		_, err := d.Add(context.Background(), AddRequest{URL: "magnet:?xt=urn:btih:" + delugeHash, InfoHash: delugeHash, Category: c})
+		if !errors.Is(err, ErrDelugeLabel) || errors.Is(err, ErrUncertain) {
+			t.Errorf("Add(%q) error = %v, want ErrDelugeLabel", c, err)
+		}
+		if len(f.torrents) != 0 {
+			t.Errorf("Add(%q) left a torrent in Deluge", c)
+		}
+	}
+}

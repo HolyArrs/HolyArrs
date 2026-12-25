@@ -18,6 +18,7 @@ import (
 	"sync"
 	"sync/atomic"
 	"time"
+	"unicode"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/outbound"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -450,7 +451,15 @@ func (d *Deluge) ready(ctx context.Context) ([]string, error) {
 }
 
 func (d *Deluge) ensureLabel(ctx context.Context, labels []string, label string) error {
-	if label == "" || hasCategory(labels, label) {
+	if label == "" {
+		return nil
+	}
+	// Refused before the torrent is sent. Deluge has no letters outside a to z, and
+	// some of them turn into one in lower case.
+	if _, err := checkCategory(strings.ToLower(label), "deluge"); err != nil || strings.ContainsFunc(label, func(r rune) bool { return r > unicode.MaxASCII }) {
+		return ErrDelugeLabel
+	}
+	if hasCategory(labels, label) {
 		return nil
 	}
 	// Deluge keeps its labels in lower case.
