@@ -199,8 +199,10 @@ func cleanupWorld(t *testing.T, fillers int) (*world, int64, *Cleanup, *[]remove
 		addMovie(t, w, "Filler "+strconv.Itoa(i))
 	}
 	backdate(t, w)
+	now := time.Now().Add(time.Hour)
+	markWatchRead(t, w, now)
 	var calls []removeCall
-	c := &Cleanup{Store: w.s, Now: func() time.Time { return time.Now().Add(time.Hour) },
+	c := &Cleanup{Store: w.s, Now: func() time.Time { return now },
 		Remove: func(_ context.Context, id int64, ch library.RemoveChoice, apply bool, _ domain.Actor) (library.RemovePlan, error) {
 			calls = append(calls, removeCall{id, ch, apply})
 			if apply {
@@ -213,6 +215,25 @@ func cleanupWorld(t *testing.T, fillers int) (*world, int64, *Cleanup, *[]remove
 			return library.RemovePlan{TitleID: id}, nil
 		}}
 	return w, movie, c, &calls
+}
+
+func markWatchRead(t *testing.T, w *world, at time.Time) {
+	t.Helper()
+	err := w.s.Write(context.Background(), func(tx *sql.Tx) error {
+		ms, err := listServers(context.Background(), tx)
+		if err != nil {
+			return err
+		}
+		for _, m := range ms {
+			if err := database.PutSetting(tx, watchGroup, watchReadKey+strconv.FormatInt(m.ID, 10), database.FormatTime(at), domain.System, at); err != nil {
+				return err
+			}
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
 }
 
 func addMovie(t *testing.T, w *world, name string) int64 {
@@ -294,7 +315,9 @@ func TestCleanupRunMarksWaitsThenDeletes(t *testing.T) {
 	if res, _ = c.Run(ctx, domain.System); res.Marked != 0 || res.Removed != 0 {
 		t.Fatalf("second run: %+v", res)
 	}
-	c.Now = func() time.Time { return time.Now().AddDate(0, 0, 4) }
+	later := time.Now().AddDate(0, 0, 4)
+	markWatchRead(t, w, later)
+	c.Now = func() time.Time { return later }
 	if res, err = c.Run(ctx, domain.System); err != nil || res.Removed != 1 {
 		t.Fatalf("after the wait: %+v %v", res, err)
 	}
@@ -303,6 +326,48 @@ func TestCleanupRunMarksWaitsThenDeletes(t *testing.T) {
 	}
 	if marks, _ = listCleanupMarks(ctx, w.s.Read()); len(marks) != 0 {
 		t.Fatalf("marks left: %v", marks)
+	}
+}
+
+// #3011: when a media server's last good watch-history read is too old,
+// watch conditions pick nothing new and hold existing marks until it answers.
+func TestCleanupStaleWatchHoldsAndSkips(t *testing.T) {
+	w, movie, c, calls := cleanupWorld(t, 4)
+	ctx := context.Background()
+	rule := saveRule(t, w, CleanupRule{GraceDays: 3, Conditions: CleanupConditions{LastWatchedDays: intp(0)}})
+	now := c.now()
+	if err := w.s.Write(ctx, func(tx *sql.Tx) error {
+		return putCleanupMark(tx, cleanupMark{
+			TitleID: movie, RuleID: rule.ID, Why: []string{"last_watched"},
+			Bytes: 4096, MarkedAt: now.AddDate(0, 0, -4), LeavesAt: now.Add(-time.Hour),
+		})
+	}); err != nil {
+		t.Fatal(err)
+	}
+	// Last good read was 72 hours ago (past watchStale).
+	markWatchRead(t, w, now.Add(-72*time.Hour))
+	p, err := c.Preview(ctx, rule)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !p.Unread || len(p.Matches) != 0 {
+		t.Fatalf("stale preview: unread=%v matches=%+v, want unread=true and no matches", p.Unread, p.Matches)
+	}
+	res, err := c.Run(ctx, domain.System)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if res.Removed != 0 || res.Unmarked != 0 || len(*calls) != 0 {
+		t.Fatalf("stale run: %+v calls=%v, want held mark with no delete", res, *calls)
+	}
+	if marks, err := listCleanupMarks(ctx, w.s.Read()); err != nil || len(marks) != 1 {
+		t.Fatalf("marks = %v (%v), want mark kept", marks, err)
+	}
+	// Once the server answers again, the held mark proceeds.
+	markWatchRead(t, w, now)
+	res, err = c.Run(ctx, domain.System)
+	if err != nil || res.Removed != 1 {
+		t.Fatalf("fresh run: %+v %v", res, err)
 	}
 }
 

@@ -9,6 +9,7 @@ import (
 	"log"
 	"slices"
 	"sort"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -39,6 +40,10 @@ const (
 	cleanupMaxBytes    = int64(500) << 30
 	cleanupPreviewMax  = 200
 	cleanupPreviewKeep = 24 * time.Hour
+	// watchStale is how old a media server's last watch-history read may be
+	// before clean-up rules stop trusting it. Watch history is read daily,
+	// so 48 hours tolerates one missed read.
+	watchStale = 48 * time.Hour
 )
 
 // ErrNeedsPreview says a rule can only be turned on after a fresh preview.
@@ -177,7 +182,11 @@ type Cleanup struct {
 // cleanupSnap is everything a rule is judged on, read once per run.
 type cleanupSnap struct {
 	watchOn bool
-	titles  []mediafiles.CleanupCandidate
+	// watchUnread: a media server's last good watch-history read is missing
+	// or older than watchStale, so watch conditions pick nothing new and hold
+	// existing marks until it answers again (#3011).
+	watchUnread bool
+	titles      []mediafiles.CleanupCandidate
 	// episodes are each show's episodes with a file, read only for an
 	// episode rule.
 	episodes    map[int64][]mediafiles.CleanupEpisode
@@ -277,7 +286,7 @@ func (c *Cleanup) Preview(ctx context.Context, r CleanupRule) (CleanupPreview, e
 	}
 	all := evaluate(r, snap, c.now())
 	episodes := r.AppliesTo == "episodes"
-	out := CleanupPreview{Matches: []CleanupMatch{}, Skipped: []CleanupMatch{}, FolderTitles: snap.scopeCount(r), WatchHistory: snap.watchOn, Unread: snap.unread[collectionKey(r.Conditions.InCollection)]}
+	out := CleanupPreview{Matches: []CleanupMatch{}, Skipped: []CleanupMatch{}, FolderTitles: snap.scopeCount(r), WatchHistory: snap.watchOn, Unread: snap.unread[collectionKey(r.Conditions.InCollection)] || (usesWatch(r.Conditions) && snap.watchUnread)}
 	for _, m := range all {
 		if m.Skip != "" {
 			out.Skipped = append(out.Skipped, m)
@@ -361,11 +370,13 @@ func (c *Cleanup) Run(ctx context.Context, by domain.Actor) (CleanupRunResult, e
 			}
 		}
 	}
-	// A mark whose collection could not be read is held: it keeps its wait,
-	// and nothing is deleted for it until the server answers again.
+	// A mark whose collection or watch history could not be read is held: it
+	// keeps its wait, and nothing is deleted for it until the server answers.
 	held := map[int64]bool{}
 	for id, m := range marks {
-		if _, ok := want[id]; !ok && byID[m.RuleID].State == "on" && snap.unread[collectionKey(byID[m.RuleID].Conditions.InCollection)] && !slices.Contains(res.Stopped, byID[m.RuleID].Name) {
+		r := byID[m.RuleID]
+		if _, ok := want[id]; !ok && r.State == "on" && !slices.Contains(res.Stopped, r.Name) &&
+			(snap.unread[collectionKey(r.Conditions.InCollection)] || (usesWatch(r.Conditions) && snap.watchUnread)) {
 			held[id] = true
 		}
 	}
@@ -493,6 +504,10 @@ func (c *Cleanup) snapshot(ctx context.Context, rules ...CleanupRule) (*cleanupS
 		s.handsOff = parts.HandsOff(ctx, q)
 	}
 	if s.watchOn {
+		s.watchUnread, err = watchHistoryStale(ctx, q, c.now())
+		if err != nil {
+			return nil, err
+		}
 		people, err := cleanupPeople(ctx, q)
 		if err != nil {
 			return nil, err
@@ -555,6 +570,23 @@ func (c *Cleanup) snapshot(ctx context.Context, rules ...CleanupRule) (*cleanupS
 
 func collectionKey(name string) string { return strings.ToLower(strings.TrimSpace(name)) }
 
+// watchHistoryStale reports whether any configured media server lacks a
+// watch-history read newer than watchStale.
+func watchHistoryStale(ctx context.Context, q watchReader, now time.Time) (bool, error) {
+	ms, err := listServers(ctx, q)
+	if err != nil {
+		return false, err
+	}
+	for _, m := range ms {
+		raw := database.SettingOr(ctx, q, watchGroup, watchReadKey+strconv.FormatInt(m.ID, 10), "")
+		at, err := time.Parse(database.TimeLayout, raw)
+		if err != nil || now.Sub(at) > watchStale {
+			return true, nil
+		}
+	}
+	return false, nil
+}
+
 // scopeCount is how many titles a rule looks at.
 func (s *cleanupSnap) scopeCount(r CleanupRule) int {
 	if r.AppliesTo == "episodes" {
@@ -605,25 +637,28 @@ func evaluate(r CleanupRule, s *cleanupSnap, now time.Time) []CleanupMatch {
 	return out
 }
 
-// meets checks every set condition; unknown watch data never matches.
+// meets checks every set condition; unknown or stale watch data never matches.
 func meets(k CleanupConditions, t mediafiles.CleanupCandidate, s *cleanupSnap, now time.Time) ([]string, bool) {
 	var why []string
+	if usesWatch(k) && (!s.watchOn || s.watchUnread) {
+		return nil, false
+	}
 	if k.FinishedBy != nil {
-		if !s.watchOn || !finishedByAll(k.FinishedBy, t, s, now) {
+		if !finishedByAll(k.FinishedBy, t, s, now) {
 			return nil, false
 		}
 		why = append(why, "finished_by")
 	}
 	if k.LastWatchedDays != nil {
 		last, ok := s.lastSeen[t.ID]
-		if !s.watchOn || !ok || last.After(now.AddDate(0, 0, -*k.LastWatchedDays)) {
+		if !ok || last.After(now.AddDate(0, 0, -*k.LastWatchedDays)) {
 			return nil, false
 		}
 		why = append(why, "last_watched")
 	}
 	if k.AddedUnwatchedDays != nil {
 		_, watched := s.lastSeen[t.ID]
-		if !s.watchOn || watched || t.AddedAt.IsZero() || t.AddedAt.After(now.AddDate(0, 0, -*k.AddedUnwatchedDays)) {
+		if watched || t.AddedAt.IsZero() || t.AddedAt.After(now.AddDate(0, 0, -*k.AddedUnwatchedDays)) {
 			return nil, false
 		}
 		why = append(why, "added_unwatched")
