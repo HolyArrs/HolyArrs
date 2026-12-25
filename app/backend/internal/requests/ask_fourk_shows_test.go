@@ -199,9 +199,7 @@ func TestFourKShowAskOnNewShowAddsOnlyTheFourKCopy(t *testing.T) {
 		t.Fatalf("plain ask after the 4K copy %+v %v", plain, err)
 	}
 	// A later 4K ask for season 2 keeps it up to date on the 4K copy and adds
-	// no other copy. Season 2 is not on disk there yet.
-	pinExec(t, r, `UPDATE slots SET state = 'wanted' WHERE version_id = ? AND item_id IN (SELECT i.id FROM items i JOIN parts p ON p.id = i.part_id
-		WHERE p.title_id = ? AND p.number = 2)`, cs[0].id, *got.TitleID)
+	// no other copy.
 	more, err := r.svc.AskShowFourK(ctx, r.ana, "tmdb:100", []int{2}, nil, false)
 	if err != nil {
 		t.Fatal(err)

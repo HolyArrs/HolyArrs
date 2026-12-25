@@ -20,12 +20,14 @@ const (
 		ORDER BY id`
 )
 
-// ownedSeasonSQL counts, in a season of a show, the episodes with a file in
-// the Version, and the aired or undated ones without one. ownedEpisodeSQL
-// does the same for one episode of it.
+// ownedSeasonSQL counts, in a season of a show, the episodes with a file
+// on disk in the Version, and the aired ones without one; an episode with
+// no air date is not out yet. ownedEpisodeSQL does the same for one
+// episode of it.
 const (
-	ownedSeasonSQL = `SELECT coalesce(sum(CASE WHEN s.state IN ('in_library', 'better_wanted') THEN 1 ELSE 0 END), 0),
-	coalesce(sum(CASE WHEN coalesce(s.state, '') NOT IN ('in_library', 'better_wanted') AND (i.air_date IS NULL OR i.air_date <= ?) THEN 1 ELSE 0 END), 0)
+	filePresentSQL = `EXISTS (SELECT 1 FROM files f WHERE f.id = s.file_id AND f.state = 'present')`
+	ownedSeasonSQL = `SELECT coalesce(sum(CASE WHEN ` + filePresentSQL + ` THEN 1 ELSE 0 END), 0),
+	coalesce(sum(CASE WHEN NOT ` + filePresentSQL + ` AND i.air_date IS NOT NULL AND i.air_date <= ? THEN 1 ELSE 0 END), 0)
 	FROM items i JOIN parts p ON p.id = i.part_id
 	LEFT JOIN slots s ON s.item_id = i.id AND s.version_id = ?
 	WHERE i.title_id = ? AND i.kind = 'episode' AND i.dropped_at IS NULL AND p.number = ?`
