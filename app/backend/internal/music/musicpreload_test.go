@@ -2,6 +2,7 @@ package music
 
 import (
 	"context"
+	"database/sql"
 	"encoding/json"
 	"strings"
 	"sync"
@@ -188,5 +189,39 @@ func TestTplRowsPutStoredPicturesFirst(t *testing.T) {
 				t.Fatalf("%s: %s with a picture after one without", row.ID, c.Name)
 			}
 		}
+	}
+}
+
+// Background preload (startup / package sync) stays idle until a music
+// library folder exists or a music page has been opened (#3017).
+func TestShouldPreloadRequiresMusicLibraryOrVisit(t *testing.T) {
+	ctx := context.Background()
+	r := tplRig(t)
+	if err := r.api.Store.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, "DELETE FROM library_folders WHERE kind = 'music'")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if r.api.shouldPreload(ctx) {
+		t.Fatal("shouldPreload = true with no music folder and no music page opened")
+	}
+	r.api.musicPre.mu.Lock()
+	r.api.musicPre.asked = map[string]bool{"us": true}
+	r.api.musicPre.mu.Unlock()
+	if !r.api.shouldPreload(ctx) {
+		t.Fatal("shouldPreload = false after a music page region was asked")
+	}
+	r.api.musicPre.mu.Lock()
+	r.api.musicPre.asked = nil
+	r.api.musicPre.mu.Unlock()
+	if err := r.api.Store.Write(ctx, func(tx *sql.Tx) error {
+		_, err := tx.ExecContext(ctx, "INSERT INTO library_folders (created_at, created_by, updated_at, updated_by, path, kind, label, health, same_disk_as) VALUES ('2026-01-01T00:00:00Z', '{}', '2026-01-01T00:00:00Z', '{}', '/tmp/music-test', 'music', 'Music', 'ok', '[]')")
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	if !r.api.shouldPreload(ctx) {
+		t.Fatal("shouldPreload = false with a music library folder present")
 	}
 }

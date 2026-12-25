@@ -14,7 +14,7 @@ import (
 // first asked.
 func (h *Handlers) Start(ctx context.Context) {
 	h.startMusicSync(ctx)
-	if h.musicTplOn() {
+	if h.shouldPreload(ctx) {
 		go jobs.Guard("music-bundle-warm", func() {
 			h.tplPreload(h.musicBundle(ctx, time.Now().UTC()), "us")
 		})

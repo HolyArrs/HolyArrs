@@ -105,6 +105,26 @@ type musicPreloadStatus struct {
 	Finished time.Time `json:"finished,omitzero"`
 }
 
+// shouldPreload reports whether background cover preloading (startup and
+// package sync) should run: true once a music library folder exists or a
+// music page has already been opened in this process.
+func (h *Handlers) shouldPreload(ctx context.Context) bool {
+	if !h.musicTplOn() || !h.PartIsOn(parts.Music) {
+		return false
+	}
+	h.musicPre.mu.Lock()
+	asked := len(h.musicPre.asked) > 0
+	h.musicPre.mu.Unlock()
+	if asked {
+		return true
+	}
+	if h.Store == nil {
+		return false
+	}
+	var one int
+	return h.Store.Read().QueryRowContext(ctx, "SELECT 1 FROM library_folders WHERE kind = 'music' LIMIT 1").Scan(&one) == nil
+}
+
 // tplPreload asks for the covers of a region's pages for bundle b ("" asks
 // for none, only the bundle check): a new bundle version preloads every
 // region asked so far again; a region already done for b is skipped.

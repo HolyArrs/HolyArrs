@@ -29,7 +29,7 @@ func (h *Handlers) startMusicSync(ctx context.Context) {
 	}
 	if p.OnSynced == nil {
 		p.OnSynced = func(ctx context.Context) {
-			if h.musicTplOn() {
+			if h.shouldPreload(ctx) {
 				h.tplPreload(h.musicBundle(ctx, time.Now().UTC()), "us")
 			}
 		}
