@@ -170,4 +170,10 @@
 	.where :global(a) { color: var(--accent-text); font-weight: 600; }
 	.meta { display: block; }
 	.acts { display: flex; align-items: center; gap: 4px; flex: none; }
+	/* Phones: Ready-made goes under the name, so the name keeps the width. */
+	@media (max-width: 520px) {
+		.rows > li { display: grid; grid-template-columns: minmax(0, 1fr) auto; row-gap: 4px; }
+		.rows > li > .chip { grid-column: 1; justify-self: start; }
+		.rows > li > .acts { grid-column: 2; grid-row: 1 / span 2; }
+	}
 </style>
