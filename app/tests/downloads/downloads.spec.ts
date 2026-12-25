@@ -51,6 +51,41 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 	await expect(pane()).toBeHidden();
 });
 
+test('Source survives reload and navigation', async ({ page }) => {
+	await signIn(page, owner());
+	const download = (id: number, protocol: string, tracker?: string) => ({ id, protocol, tracker, phase: 'downloading', active: true, name: `Example ${id}`, progress: 0.4, size: id * 10000000, downloader: 'Lab' });
+	const downloads = [download(1, 'torrent', 'one.example'), download(2, 'torrent', 'two.example'), download(3, 'usenet')];
+	await page.route('**/api/v1/downloads/view?*', (route) => route.fulfill({ headers: { 'Cache-Control': 'no-store' }, json: { downloads } }));
+	await page.goto('/downloads');
+	const rows = page.getByTestId('dl-table-row');
+	await expect(rows).toHaveCount(3);
+
+	const filters = page.getByTestId('dl-more-filters');
+	const torrent = page.locator('[data-testid="dl-f-src"][data-key="torrent"]');
+	const tracker = page.locator('[data-testid="dl-f-trk"][data-key="host:one.example"]');
+	await filters.click();
+	await page.locator('#dlf-tab-src').click();
+	await torrent.click();
+	await tracker.click();
+	await page.getByTestId('dl-filters-done').click();
+	await expect(rows).toHaveCount(1);
+	await page.reload();
+	await expect(page.getByTestId('dl-bar-filters-count')).toHaveText('2');
+	await expect(rows).toHaveCount(1);
+	await page.goto('/');
+	await page.goto('/downloads');
+	await filters.click();
+	await page.locator('#dlf-tab-src').click();
+	await expect(torrent).toHaveAttribute('aria-pressed', 'true');
+	await expect(tracker).toHaveAttribute('aria-pressed', 'true');
+	await expect(rows).toHaveCount(1);
+	await page.getByTestId('dl-filters-clear').click();
+	await page.getByTestId('dl-filters-done').click();
+	await page.reload();
+	await expect(rows).toHaveCount(3);
+	await expect(page.getByTestId('dl-bar-filters-count')).toHaveCount(0);
+});
+
 // Held and Turned down open from next to the speeds on a wide screen; a phone has them in the All downloads menu.
 test('Held files opens from next to the speeds, with Turned down one tab over', async () => {
 	await page.goto('/downloads');
