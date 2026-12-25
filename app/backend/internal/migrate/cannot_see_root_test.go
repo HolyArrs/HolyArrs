@@ -128,3 +128,50 @@ func groupIndex(name string) int {
 	}
 	return -1
 }
+
+// A Lidarr artist whose music Library folder is added in the same import must
+// not be reported as "Don't bring them" by PreviewTitles or the dry run (#3013).
+func TestPreviewLidarrArtistUsesComingMusicFolder(t *testing.T) {
+	ctx := context.Background()
+	l := newMoveLab(t)
+	musicRoot := filepath.Join(t.TempDir(), "music")
+	artistDir := filepath.Join(musicRoot, "Boards of Canada")
+	if err := os.MkdirAll(artistDir, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	slashed := filepath.ToSlash(musicRoot)
+	want := "uses the folder " + filepath.ToSlash(artistDir) + " where it is"
+	p := &Plan{
+		Groups: []Group{
+			{
+				Name: GroupFolders,
+				Items: []Item{{
+					Key:    "folder:music:" + slashed,
+					Name:   slashed,
+					From:   string(Lidarr),
+					Folder: &FolderPlan{Path: slashed, OldPath: slashed, Kind: "music"},
+				}},
+			},
+			{
+				Name: GroupTitles,
+				Items: []Item{{
+					Key:    "title:artist:musicbrainz:69158f97-4c07-4c4e-baf8-4e4ab1ed666e",
+					Name:   "Boards of Canada",
+					From:   string(Lidarr),
+					Detail: want,
+					Title: &TitlePlan{
+						Kind:    "artist",
+						Library: slashed,
+						Folder:  "Boards of Canada",
+						IDs:     map[string]string{"musicbrainz": "69158f97-4c07-4c4e-baf8-4e4ab1ed666e"},
+					},
+				}},
+			},
+		},
+	}
+	l.mv.PreviewTitles(ctx, p)
+	got := p.Groups[1].Items[0].Detail
+	if strings.Contains(got, `Don't bring them`) || got != want {
+		t.Fatalf("PreviewTitles = %q, want %q", got, want)
+	}
+}
