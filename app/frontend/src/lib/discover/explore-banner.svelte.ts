@@ -127,14 +127,14 @@ export function createExploreBanner(ctx: {
 			() => {}
 		).finally(() => musicPicksFor === slug && (musicPicksPending = false));
 	});
-	const bannerOn = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !!favourite && (bannerPending || bannerPicks.length >= 5));
-	/** Until the Library answers, the banner's place is held when the last visit showed it, with that genre's name so it wraps the same. Remembered per browser, like the Music banner. */
+	/** The banner's place is held while its Library list and picks load, unless the last visit ended without one; the genre's name is kept so it wraps the same. Remembered per browser, like the Music banner. */
 	let bannerName = '';
 	try {
 		bannerName = localStorage.getItem('holyarrs-genre-banner') ?? '';
 	} catch {
 		/* Storage off: hold the place. */
 	}
+	const bannerOn = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !!favourite && ((bannerPending && bannerName !== '0') || bannerPicks.length >= 5));
 	const bannerHold = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !ctx.titlesLoaded && bannerName !== '0');
 	$effect(() => {
 		if (!ctx.titlesLoaded || !ctx.headLoaded || bannerPending || ctx.genreOn || ctx.type === 'music') return;

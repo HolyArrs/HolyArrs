@@ -11,6 +11,7 @@
 	import { feedAddress } from './calendar-link.ts';
 
 	let on = $state<boolean | null>(null);
+	let gone = $state(false);
 	let made = $state<{ path: string; key: string } | null>(null);
 	let mine = $state(false);
 	let busy = $state(false);
@@ -58,11 +59,13 @@
 		api
 			.get<{ on: boolean }>('/my/calendar-feed')
 			.then((r) => (on = r.on))
-			.catch((err) => (error = message(err)));
+			// No answer: the Calendar may be off for this person, so the card steps aside.
+			.catch(() => (gone = true));
 	});
 </script>
 
 <!-- The card holds its place while the link state loads, so the cards under it do not move. -->
+{#if !gone}
 <SettingsCard id="calendar-link" title={t('accounts.calendarLink.title')} description={t('accounts.calendarLink.desc')} icon="calendar">
 	<div class="srow buttons">
 		<div class="txt"><span class="label" data-testid="calendar-link-state" style:visibility={on === null ? 'hidden' : null}>{on ? t('accounts.calendarLink.on') : t('accounts.calendarLink.off')}</span></div>
@@ -89,6 +92,7 @@
 	{/if}
 	{#if error}<p class="form-error" role="alert">{error}</p>{/if}
 </SettingsCard>
+{/if}
 
 <style>
 	.ctl { flex-wrap: wrap; }
