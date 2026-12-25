@@ -69,6 +69,7 @@ type target struct {
 
 // Search looks on every usable site for the File's missing subtitles, plus
 // improvable ones when Better is set, and saves the best one over the pass mark.
+// With SaveBuiltIn on, a text track inside the video goes before the sites.
 func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, by domain.Actor) (SearchResult, error) {
 	res := SearchResult{FileID: fileID, Outcomes: []Outcome{}, Asked: []string{}}
 	fc, err := s.load(ctx, fileID)
@@ -83,8 +84,20 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 		return res, err
 	}
 	res.Status = st
+	set := ReadSettings(ctx, s.Store.Read())
+	turned := s.turnedDown(ctx, fileID)
 	var targets []target
 	for _, m := range st.Missing {
+		if set.savesInside() && !opt.Show {
+			out, ok := s.saveInside(ctx, fc, st, m, turned, set, by)
+			if ctx.Err() != nil {
+				return res, ctx.Err()
+			}
+			if ok {
+				res.Outcomes = append(res.Outcomes, out)
+				continue
+			}
+		}
 		targets = append(targets, target{want: m, beat: -1, isNew: true})
 	}
 	if opt.Better || opt.Show {
@@ -140,7 +153,6 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 	if len(targets) == 0 {
 		return res, nil
 	}
-	set := ReadSettings(ctx, s.Store.Read())
 	pass := set.PassMark(fc.item.Kind)
 	v := fc.videoFacts()
 	q := sites.Query{FileID: fc.file.ID, Kind: fc.item.Kind, Title: v.Title, Year: v.Year, Season: v.Season, Episode: v.Episode, ReleaseName: v.ReleaseName,
@@ -173,7 +185,6 @@ func (s *Service) Search(ctx context.Context, fileID int64, opt SearchOptions, b
 			}
 		}
 	}
-	turned := s.turnedDown(ctx, fileID)
 	sc.turned = turned
 
 	// Each usable site is asked once for all languages to keep traffic low.
