@@ -660,6 +660,8 @@
 	.tab:focus-visible, .stab:focus-visible { outline: none; box-shadow: var(--focus-ring); }
 	.subwrap { display: grid; grid-template-columns: 0fr; opacity: 0; transition: grid-template-columns 200ms var(--ease-out), opacity 200ms var(--ease-out); }
 	.pw.open .subwrap { grid-template-columns: 1fr; opacity: 1; }
+	/* Measure the final tab width immediately so the toolbar folds only once. */
+	.capt .subwrap { transition-property: opacity; }
 	.subin { display: flex; align-items: center; gap: 2px; min-width: 0; overflow: hidden; white-space: nowrap; }
 	.pw.open .subin { padding: 0 2px 0 6px; margin-right: 2px; border-left: 1px solid var(--hl-line); }
 	.stab { display: inline-flex; align-items: center; flex: none; gap: 6px; height: 26px; padding: 0 10px; border: 0; border-radius: calc(var(--r-btn) - 4px); background: none; color: var(--hl-sub); font: var(--t-footnote); white-space: nowrap; cursor: pointer; transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out); }

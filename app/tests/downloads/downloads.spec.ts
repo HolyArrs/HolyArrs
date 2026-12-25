@@ -51,6 +51,23 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 	await expect(pane()).toBeHidden();
 });
 
+test('In progress keeps keyboard focus when download progress updates', async ({ page }) => {
+	await signIn(page, owner());
+	const download = { id: 1, phase: 'downloading', protocol: 'torrent', active: true, name: 'Example', progress: 0.4, speed: 123456, size: 10000000, downloader: 'Lab' };
+	await page.route('**/api/v1/downloads/view?*', (route) => route.fulfill({ headers: { 'Cache-Control': 'no-store' }, json: { downloads: [download] } }));
+	await page.goto('/downloads');
+	const progress = page.getByTestId('dl-table-row').locator('[data-col="progress"]');
+	await expect(progress).toContainText('40%');
+	const inProgress = page.locator('[data-testid="rail-item"][data-key="progress"]');
+	await inProgress.click();
+	await expect(inProgress).toHaveAttribute('aria-selected', 'true');
+	await inProgress.focus();
+	download.progress = 0.7;
+	await page.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+	await expect(progress).toContainText('70%');
+	await expect(inProgress).toBeFocused();
+});
+
 // Held and Turned down open from next to the speeds on a wide screen; a phone has them in the All downloads menu.
 test('Held files opens from next to the speeds, with Turned down one tab over', async () => {
 	await page.goto('/downloads');
