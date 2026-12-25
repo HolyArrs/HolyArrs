@@ -2,6 +2,8 @@ package importer
 
 import (
 	"path/filepath"
+	"regexp"
+	"slices"
 	"strings"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/releasename"
@@ -9,9 +11,10 @@ import (
 )
 
 // matchByHand finds the Title of a file read as p: by the file's name, else by
-// its folder's, else by a season's name in the file's name. named is that
-// season, 0 for the other two.
-func matchByHand(f *ByHandFile, p releasename.Result, refs []mediafiles.TitleRef) (m mediafiles.Match, named int) {
+// its folder's, else by a season's name in the file's name, else by the show
+// folder further up, below roots. named is the season a name gave, 0 for the
+// others.
+func matchByHand(f *ByHandFile, p releasename.Result, refs []mediafiles.TitleRef, roots []string) (m mediafiles.Match, named int) {
 	if m = mediafiles.MatchTitle(p, refs); m.Title != nil {
 		return m, 0
 	}
@@ -23,7 +26,36 @@ func matchByHand(f *ByHandFile, p releasename.Result, refs []mediafiles.TitleRef
 	if sm, season := bySeasonName(f, refs); sm.Title != nil {
 		return sm, season
 	}
+	if sm := byShowFolder(f, refs, roots); sm.Title != nil {
+		return sm, 0
+	}
 	return m, 0
+}
+
+// reFolderYears is a year range with no parentheses around it, which would
+// otherwise stay in the show's name ("Show.2005-2017.HDRip").
+var reFolderYears = regexp.MustCompile(`([\s._]((?:19|20)\d\d))\s?[-–]\s?(?:19|20)\d\d\b`)
+
+// byShowFolder matches a file named by its numbers alone ("s01e04_Flood.avi")
+// to the show its folders name, past season folders ("Season_01"). The nearest
+// folder that gives a name decides, so a folder of another show is never
+// skipped. The import places themselves (roots) name no show.
+func byShowFolder(f *ByHandFile, refs []mediafiles.TitleRef, roots []string) mediafiles.Match {
+	own := releasename.Parse(filepath.Base(f.Path), releasename.Hints{Size: f.Size})
+	if own.Title.Value != "" || own.Show == nil || len(own.Show.Episodes) == 0 {
+		return mediafiles.Match{}
+	}
+	for dir := filepath.Dir(f.Path); dir != filepath.Dir(dir) && !slices.Contains(roots, dir); dir = filepath.Dir(dir) {
+		name := reFolderYears.ReplaceAllString(filepath.Base(dir), "$1")
+		if fp := releasename.Parse(name, releasename.Hints{Size: f.Size, Show: true}); fp.Title.Value != "" {
+			// The file is the episode, the folder only names its show: without
+			// a season the folder alone would read as a movie. A year in it must
+			// be the show's, as watched folders import this with nobody looking.
+			own.Title, own.Year = fp.Title, fp.Year
+			return mediafiles.MatchRelease(own, refs)
+		}
+	}
+	return mediafiles.Match{}
 }
 
 // bySeasonName matches a file that names its show with a season's name
