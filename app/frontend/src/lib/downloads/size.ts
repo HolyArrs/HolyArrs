@@ -33,14 +33,26 @@ export function freeSize(n: number | null | undefined): string {
 	return i < 3 ? `${Math.round(v)} ${UNITS[i]}` : `${(Math.round(v * 10) / 10).toFixed(1)} ${UNITS[i]}`;
 }
 
-/** A Downloader's protocol from what the row carries. */
-export function protocolOf(r: { protocol?: string; downloader_kind?: string }): 'torrent' | 'usenet' | '' {
+/** A Downloader's protocol from what the row carries; a plugin may bring its own, such as soulseek. */
+export function protocolOf(r: { protocol?: string; downloader_kind?: string }): string {
 	const p = (r.protocol || '').toLowerCase();
-	if (p === 'torrent' || p === 'usenet') return p;
+	if (p) return p;
 	const k = (r.downloader_kind || '').toLowerCase();
 	if (k === 'sabnzbd' || k === 'nzbget') return 'usenet';
 	if (k === 'qbittorrent' || k === 'transmission' || k === 'deluge' || k === 'rtorrent' || k === 'aria2') return 'torrent';
 	return '';
+}
+
+/** A protocol's name on screen; one a plugin brings shows as its own word. */
+export function protocolWord(p: string): string {
+	if (p === 'direct') return 'HTTP / HTTPS';
+	return p.charAt(0).toUpperCase() + p.slice(1);
+}
+
+/** The networks to filter by: Usenet and Torrent always, then each other one in use, by name. */
+export function networksOf(inUse: Iterable<string | undefined>): { key: string; label: string }[] {
+	const others = new Set([...inUse].map((p) => (p ?? '').toLowerCase()).filter((p) => p && p !== 'usenet' && p !== 'torrent'));
+	return ['usenet', 'torrent', ...[...others].sort()].map((key) => ({ key, label: protocolWord(key) }));
 }
 
 // Getters, so each word follows the language picked when it is read.
