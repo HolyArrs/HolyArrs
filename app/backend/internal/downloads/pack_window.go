@@ -31,10 +31,15 @@ var (
 )
 
 // packWindow is how many episodes ahead a Release is fetched when it is a
-// torrent season pack for a show that takes packs a few episodes at a time,
+// torrent season pack (or a single-season multi-episode range eligible for
+// selective fetching) for a show that takes packs a few episodes at a time,
 // else 0.
 func packWindow(ctx context.Context, db database.Querier, rel domain.Release, itemID int64) int {
-	if rel.Protocol != "torrent" || !mediafiles.IsPack(releasename.Parse(rel.Name, releasename.Hints{Show: true})) {
+	if rel.Protocol != "torrent" {
+		return 0
+	}
+	p := releasename.Parse(rel.Name, releasename.Hints{Show: true})
+	if !mediafiles.IsWindowPack(p) && !mediafiles.MultiRangeInLibrary(ctx, db, p, itemID) {
 		return 0
 	}
 	n, _ := titlePackWindow(ctx, db, itemID)
