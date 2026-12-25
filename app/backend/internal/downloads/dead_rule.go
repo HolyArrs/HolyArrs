@@ -97,9 +97,10 @@ func (m *Manager) deadReason(st settings, d domain.Download, j Job) string {
 	now := m.now()
 	if stuckOnMetadata(j) {
 		m.dropCrawlMark(d.ID)
-		// From the last start or resume, as the stall timer: paused time never counts.
+		// From the last start or resume, as the stall timer: paused time never counts,
+		// nor a break (sleep, a restart) the next read still has to take off.
 		since := lastMoved(d)
-		if st.deadMetadata > 0 && now.Sub(since) >= st.deadMetadata {
+		if st.deadMetadata > 0 && now.Sub(since) >= st.deadMetadata && !m.clockBehind(d.DownloaderID, now) {
 			return metadataTimeout + hours(now.Sub(since))
 		}
 		return ""
