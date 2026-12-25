@@ -50,6 +50,8 @@
 	"settings.sources.limits": "Limits",
 	"settings.sources.cap": "Most searches per window",
 	"settings.sources.capHint": "0 for no limit",
+	"settings.sources.grabCap": "Most picks per window",
+	"settings.sources.grabCapHint": "Releases HolyArrs takes from this Source in one window, over all its searches. 0 for no limit",
 	"settings.sources.window": "Window",
 	"settings.sources.gap": "Least time between calls",
 	"settings.sources.timeout": "Give up after",

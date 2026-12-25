@@ -366,6 +366,9 @@
 					<Field id="so-cap" label={t('settings.sources.cap')} hint={t('settings.sources.capHint')}>
 						<input id="so-cap" class="input" type="number" min="0" bind:value={form.searches_per_window} />
 					</Field>
+					<Field id="so-grab-cap" label={t('settings.sources.grabCap')} hint={t('settings.sources.grabCapHint')}>
+						<input id="so-grab-cap" class="input" type="number" min="0" max="10000" bind:value={form.grabs_per_window} aria-describedby="so-grab-cap-hint" data-testid="so-grab-cap" />
+					</Field>
 					<Field id="so-win" label={t('settings.sources.window')} unit={t('health.unit.hours')}>
 						<input id="so-win" class="input" type="number" min="0" step="0.5" bind:value={form.window_hours} />
 					</Field>

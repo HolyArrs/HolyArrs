@@ -24,7 +24,6 @@ export interface SourceForm {
 	freeleech_only: boolean;
 	priority: number;
 	searches_per_window: number;
-	// grabs_per_window is kept as it came: the form has no field for it, and saving must not clear it.
 	grabs_per_window: number;
 	window_hours: number;
 	gap_ms: number;
@@ -286,7 +285,7 @@ export function formBody(f: SourceForm): Record<string, unknown> {
 		priority: Number(f.priority) || 25,
 		limits: {
 			searches_per_window: Number(f.searches_per_window) || 0,
-			...(f.grabs_per_window > 0 ? { grabs_per_window: f.grabs_per_window } : {}),
+			grabs_per_window: Number(f.grabs_per_window) || 0,
 			window_seconds: Math.round((Number(f.window_hours) || 0) * 3600),
 			gap_ms: Number(f.gap_ms) || 0,
 			timeout_ms: Math.round((Number(f.timeout_s) || 0) * 1000),
