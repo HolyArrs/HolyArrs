@@ -155,9 +155,11 @@ export function appLocale(en?: string): string | undefined {
 	}
 	// Thai defaults to the Buddhist calendar (2026 shows as 2569); air dates and release years must match the rest of the app.
 	if (lang.value === 'th') return 'th-TH-u-ca-gregory';
-	const near = DATES_NEAR[lang.value];
-	if (near && !Intl.DateTimeFormat.supportedLocalesOf(lang.value).length) return near;
-	return bcp47(lang.value);
+	const tag = bcp47(lang.value);
+	const known = (l: string) => Intl.DateTimeFormat.supportedLocalesOf(l).length > 0;
+	if (known(tag)) return tag;
+	// Otherwise the browser uses the device's language. When it lacks that one too (a phone set to Irish), dates read "2026 M09 9": English then.
+	return DATES_NEAR[lang.value] ?? (known(new Intl.DateTimeFormat().resolvedOptions().locale) ? tag : 'en-GB');
 }
 
 function bcp47(l: Locale): string {

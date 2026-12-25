@@ -77,12 +77,20 @@ describe('appLocale', () => {
 	it('uses the closest language for dates when the browser lacks nn or lb, as Chrome does', () => {
 		lang.value = 'nn';
 		expect(appLocale()).toBe('nn');
-		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockReturnValue([]);
+		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockImplementation((l) => [l].flat().map(String).filter((x) => /^(en|de|nb)/.test(x)));
 		expect(appLocale()).toBe('nb');
 		lang.value = 'lb';
 		expect(appLocale()).toBe('de');
 		lang.value = 'ga';
 		expect(appLocale()).toBe('ga');
+	});
+
+	it('shows English dates when the browser knows neither the language nor the device language', () => {
+		vi.spyOn(Intl.DateTimeFormat, 'supportedLocalesOf').mockReturnValue([]);
+		lang.value = 'ga';
+		expect(appLocale()).toBe('en-GB');
+		lang.value = 'lb';
+		expect(appLocale()).toBe('de');
 	});
 });
 
