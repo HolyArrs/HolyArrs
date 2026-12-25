@@ -14,8 +14,9 @@ import (
 
 // pluginClient is a plugin download client as the Manager sees it.
 type pluginClient struct {
-	mu   sync.Mutex
-	adds []AddRequest
+	mu    sync.Mutex
+	adds  []AddRequest
+	onAdd func(AddRequest)
 }
 
 func (p *pluginClient) Health(context.Context) (Health, error) { return Health{Version: "stub"}, nil }
@@ -23,6 +24,9 @@ func (p *pluginClient) Add(_ context.Context, r AddRequest) (string, error) {
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.adds = append(p.adds, r)
+	if p.onAdd != nil {
+		p.onAdd(r)
+	}
 	return hash, nil
 }
 func (p *pluginClient) List(context.Context, string) ([]Job, error) { return nil, nil }

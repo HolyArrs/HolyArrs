@@ -25,6 +25,9 @@ func fakeClient(t *testing.T, b *Broker, got *[]AddJob) {
 			*got = append(*got, a)
 			jobs["j1"] = downloads.Job{ID: "j1", Name: a.Name, State: downloads.StateDownloading, Progress: 0.5}
 			out = map[string]string{"id": "j1"}
+			if len(a.Tracks) > 0 {
+				out = map[string]any{"id": "j1", "partial_tracks": true}
+			}
 		case "list":
 			var l []downloads.Job
 			for _, v := range jobs {
@@ -77,6 +80,17 @@ func TestPluginDownloaderTable(t *testing.T) {
 				t.Errorf("%s: plugin got %+v", c.name, a)
 			}
 		}
+	}
+	want := downloads.Track{Disc: 2, Number: 3, Title: "The Future"}
+	var partial bool
+	if _, err := e.Add(ctx, downloads.AddRequest{Name: "Dune", File: []byte("x"), Tracks: []downloads.Track{want}, PartialTracks: &partial}); err != nil {
+		t.Fatal(err)
+	}
+	if !partial {
+		t.Fatal("plugin confirmation lost")
+	}
+	if a := got[len(got)-1]; len(a.Tracks) != 1 || a.Tracks[0] != want || got[0].Tracks != nil {
+		t.Fatalf("tracks %+v, without any %+v", a.Tracks, got[0].Tracks)
 	}
 	if l, err := e.List(ctx, ""); err != nil || len(l) != 1 || l[0].Name != "Dune" {
 		t.Fatalf("list %v %v", l, err)

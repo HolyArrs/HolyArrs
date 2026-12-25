@@ -20,6 +20,8 @@ type AddJob struct {
 	Magnet   string `json:"magnet,omitempty"`
 	InfoHash string `json:"info_hash,omitempty"`
 	Stopped  bool   `json:"stopped,omitempty"`
+	// Tracks is the album tracks still needed; the plugin may fetch only those.
+	Tracks []downloads.Track `json:"tracks,omitempty"`
 }
 
 // PluginEngine is a download client served by a plugin through the Broker.
@@ -64,7 +66,7 @@ func (e *PluginEngine) Health(ctx context.Context) (downloads.Health, error) {
 
 // Add hands the plugin the release file or magnet.
 func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string, error) {
-	a := AddJob{Name: r.Name, Category: r.Category, InfoHash: r.InfoHash, Stopped: r.Stopped}
+	a := AddJob{Name: r.Name, Category: r.Category, InfoHash: r.InfoHash, Stopped: r.Stopped, Tracks: r.Tracks}
 	switch {
 	case len(r.File) > 0:
 		a.File = r.File
@@ -74,13 +76,17 @@ func (e *PluginEngine) Add(ctx context.Context, r downloads.AddRequest) (string,
 		return "", errors.New("a plugin download client takes the release file, and it could not be read")
 	}
 	var v struct {
-		ID string `json:"id"`
+		ID            string `json:"id"`
+		PartialTracks bool   `json:"partial_tracks"`
 	}
 	if err := e.call(ctx, "add", a, &v); err != nil {
 		return "", err
 	}
 	if v.ID == "" {
 		return "", errors.New("the plugin took the release but gave no id")
+	}
+	if r.PartialTracks != nil && len(r.Tracks) > 0 {
+		*r.PartialTracks = v.PartialTracks
 	}
 	return clip(v.ID, 200), nil
 }

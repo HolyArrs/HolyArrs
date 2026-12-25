@@ -306,6 +306,8 @@ type Download struct {
 	ProgressAt       *time.Time `db:"progress_at"` // last time progress went up; the stall timers count from here
 	CleanedAt        *time.Time `db:"cleaned_at"`  // when the row was marked cleaned up (removed)
 	ConfirmedEdition string     `db:"confirmed_edition"`
+	// PartialTracks means the plugin confirmed a subset, so the whole album's size does not apply.
+	PartialTracks bool `db:"partial_tracks" json:"-"`
 	// PackFiles is set (not nil) for a season pack fetched a few episodes at a
 	// time, in episode order; empty while its file list is not known yet.
 	PackFiles []PackFile `db:"pack_files,json"`

@@ -417,7 +417,7 @@ func InsideReal(root, p string) bool { return insideReal(root, p) }
 // originalsMatch says the download's own files are about the size its Release
 // claimed. When they are not, the originals are imported so they are refused.
 func (im *Importer) originalsMatch(ctx context.Context, db *sql.DB, d domain.Download) bool {
-	if d.ReleaseID == nil {
+	if d.ReleaseID == nil || d.PartialTracks {
 		return true
 	}
 	var claimed int64

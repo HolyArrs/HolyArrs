@@ -19,7 +19,7 @@ func TitleNameOfItem(ctx context.Context, db *sql.DB, itemID int64) string {
 // AlbumTracksOf is the album name of a track item and the live track items of
 // that album in disc and track order. ok is false when the item is unread;
 // tracksOK is false when the tracks could not be read.
-func AlbumTracksOf(ctx context.Context, db *sql.DB, itemID int64) (album string, tracks []Item, ok, tracksOK bool) {
+func AlbumTracksOf(ctx context.Context, db database.Reader, itemID int64) (album string, tracks []Item, ok, tracksOK bool) {
 	var partID int64
 	if db.QueryRowContext(ctx, "SELECT p.id, p.name FROM items i JOIN parts p ON p.id = i.part_id WHERE i.id = ?", itemID).Scan(&partID, &album) != nil {
 		return "", nil, false, false

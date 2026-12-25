@@ -17,7 +17,8 @@ import (
 
 // send hands a Release to one Downloader and returns its id there. own is false for a torrent
 // another app added (same info hash, not in HolyArrs's category), which HolyArrs never changes.
-func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Release, slotID int64, hash string, stopped bool) (ext string, own bool, err error) {
+func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Release, slotID int64, hash string, stopped bool, tracks *trackSelection) (ext string, own bool, err error) {
+	*tracks = trackSelection{}
 	settled := false
 	a, err := m.claimAttempt(ctx, d, rel.ID, slotID)
 	if err != nil {
@@ -280,6 +281,9 @@ func (m *Manager) send(ctx context.Context, d domain.Downloader, rel domain.Rele
 	req := AddRequest{URL: link, File: file, Name: rel.Name, Category: d.Category, SavePath: m.SavePath, InfoHash: hash, Skip: skip,
 		AllowLocal: allowLocal, SourceURL: src.URL, OperationKey: fmt.Sprintf("%d:%d:%d", d.ID, rel.ID, slotID), Stopped: stopped,
 		SeedGoal: goalOf(src.Limits.SeedGoal, releaseIsPack(rel))}
+	if PluginAdapter(d.Adapter) {
+		m.neededTracks(ctx, rel, slotID, &req, tracks)
+	}
 	if a != nil {
 		req.AttemptMarker, req.ReconcileOnly = a.marker, !a.created
 	}
