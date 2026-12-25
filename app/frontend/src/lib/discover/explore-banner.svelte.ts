@@ -18,6 +18,7 @@ export function createExploreBanner(ctx: {
 	who: ReturnType<typeof audienceOf>;
 	musicGenres: { key: string; name: string; href: string; art: string; images?: string[]; hue: number }[];
 	genreOn: boolean;
+	titlesLoaded: boolean;
 }) {
 	const bannerLayout: number = 2;
 	const bannerNorm = (n: string) => n.toLowerCase().replace(/\s*&\s*/g, ' & ');
@@ -50,6 +51,8 @@ export function createExploreBanner(ctx: {
 		return top && top.n >= 2 ? { ...top.best, count: top.n } : null;
 	});
 	let bannerCards = $state<ExploreCard[]>([]);
+	/** The picks are on their way: the banner shows at once with placeholders, so the rows below do not jump when they land. */
+	let bannerPending = $state(false);
 	let bannerFor = '';
 	$effect(() => {
 		const f = favourite;
@@ -58,6 +61,7 @@ export function createExploreBanner(ctx: {
 		if (bannerFor === key) return;
 		bannerFor = key;
 		bannerCards = [];
+		bannerPending = true;
 		// The app's own genre answer (the genre page's), never an outside call.
 		api.get<GenreAnswer>(genrePath(f.kind, f.id), ctx.gone.signal).then(
 			(a) => {
@@ -67,7 +71,7 @@ export function createExploreBanner(ctx: {
 				bannerCards = got.filter((c) => (seen.has(cardIdentity(c)) ? false : (seen.add(cardIdentity(c)), true)));
 			},
 			() => {}
-		);
+		).finally(() => bannerFor === key && (bannerPending = false));
 	});
 	const bannerPicks = $derived(bannerCards.map(ctx.live).filter((c) => (c.kind === 'movie' || c.kind === 'show') && c.image && !ownedMark(c, ownedTitle(c, ctx.owned), ctx.who) && c.titleId === undefined).slice(0, 7));
 	// Music: the household's top music genre (first of the genre tiles the music rows answer, built from the Library's artists) and its albums and artists not in the Library yet, from the app's own genre page answer.
@@ -123,7 +127,23 @@ export function createExploreBanner(ctx: {
 			() => {}
 		).finally(() => musicPicksFor === slug && (musicPicksPending = false));
 	});
-	const bannerOn = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !!favourite && bannerPicks.length >= 5);
+	const bannerOn = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !!favourite && (bannerPending || bannerPicks.length >= 5));
+	/** Until the Library answers, the banner's place is held when the last visit showed it, with that genre's name so it wraps the same. Remembered per browser, like the Music banner. */
+	let bannerName = '';
+	try {
+		bannerName = localStorage.getItem('holyarrs-genre-banner') ?? '';
+	} catch {
+		/* Storage off: hold the place. */
+	}
+	const bannerHold = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !ctx.titlesLoaded && bannerName !== '0');
+	$effect(() => {
+		if (!ctx.titlesLoaded || !ctx.headLoaded || bannerPending || ctx.genreOn || ctx.type === 'music') return;
+		try {
+			localStorage.setItem('holyarrs-genre-banner', bannerOn && favourite ? favourite.name : '0');
+		} catch {
+			/* Storage off. */
+		}
+	});
 
 	return {
 		get musicBannerHold() {
@@ -170,6 +190,15 @@ export function createExploreBanner(ctx: {
 		},
 		get bannerPicks() {
 			return bannerPicks;
+		},
+		get bannerPending() {
+			return bannerPending;
+		},
+		get bannerHold() {
+			return bannerHold;
+		},
+		get bannerName() {
+			return bannerName;
 		},
 	};
 }

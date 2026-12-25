@@ -371,7 +371,10 @@
 >
 	{#if loadError && !bridges}
 		<LoadError hasData={false} message={loadError} onretry={load} />
-	{:else if bridges}
+	{:else if !bridges}
+		<!-- Most people link none: the Link button holds that height while the list loads. -->
+		{#if mayEdit && !compact}<div><Button type="button" icon="plus" disabled>{t('sources.bridge.link')}</Button></div>{/if}
+	{:else}
 		{#if bridges.length}
 			<ul class="bridges" data-testid="bridges">
 				{#each bridges as b (b.id)}

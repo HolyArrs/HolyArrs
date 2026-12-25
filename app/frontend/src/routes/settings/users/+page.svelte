@@ -152,7 +152,8 @@
 
 	async function load() {
 		try {
-			const [u, i] = await Promise.all([api.get<{ users: User[]; perms: Perm[]; new_people?: NewPeople }>('/users'), api.get<{ invites: Invite[] }>('/users/invites')]);
+			// Limits load alongside, so each person's weekly line is there when the rows first show.
+			const [u, i] = await Promise.all([api.get<{ users: User[]; perms: Perm[]; new_people?: NewPeople }>('/users'), api.get<{ invites: Invite[] }>('/users/invites'), loadLimits()]);
 			users = u.users;
 			allPerms = u.perms;
 			if (u.new_people) {
@@ -161,7 +162,6 @@
 				if (role === 'member' && !inviteOpen && !link) perms = [...memberDefaults];
 			}
 			invites = i.invites;
-			loadLimits();
 			hasData = true;
 			error = '';
 		} catch (e) {
@@ -193,17 +193,19 @@
 	});
 
 	function loadLimits() {
-		api
+		if (session.can('settings')) api
+			.get<AskSettings>('/settings/asks')
+			.then((s) => (defaultsPerWeek = { movies: s.movies_per_week, shows: s.shows_per_week, music: s.music_per_week }))
+			.catch(() => {});
+		return api
 			.get<{ limits: LimitRow[]; lines?: { movie: QualityLine[]; show: QualityLine[] } }>('/ask-limits')
 			.then((r) => {
 				limits = Object.fromEntries(r.limits.map((l) => [l.user_id, l]));
 				qualityLines = r.lines ?? null;
 			})
-			.catch(() => (limits = {}));
-		if (session.can('settings')) api
-			.get<AskSettings>('/settings/asks')
-			.then((s) => (defaultsPerWeek = { movies: s.movies_per_week, shows: s.shows_per_week, music: s.music_per_week }))
-			.catch(() => {});
+			.catch(() => {
+				limits = {};
+			});
 	}
 
 	function pickRole(r: 'admin' | 'member') {

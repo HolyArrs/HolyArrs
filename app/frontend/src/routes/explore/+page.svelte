@@ -265,6 +265,9 @@
 		get genreOn() {
 			return genreView.genreOn;
 		},
+		get titlesLoaded() {
+			return loaded;
+		},
 	};
 	const bannerView = createExploreBanner(bannerViewCtx);
 	// Hero badges: why the featured title shows (New season, Picked for you).
@@ -596,6 +599,8 @@
 				<div class="hero-wait" data-testid="hero-placeholder" aria-hidden="true"><Skeleton shape="block" /></div>
 			{/if}
 			{#if bannerView.bannerOn && bannerView.favourite}
+				{@const waiting = bannerView.bannerPending && bannerView.bannerPicks.length === 0}
+				<div class="genre-banner" class:waiting>
 				<GenreBanner
 					layout={bannerView.bannerLayout === 2 ? 2 : 1}
 					name={t('discover.explore.yourName', { name: bannerView.favourite.name })}
@@ -606,6 +611,7 @@
 					art={bannerView.bannerPicks.map((c) => c.wide ?? c.image ?? '').filter(Boolean)}
 				>
 					{#snippet picks()}
+						{#if waiting}{#each Array.from({ length: 7 }, (_, i) => i) as i (i)}<div><SkCard /></div>{/each}{/if}
 						{#each bannerView.bannerPicks as c (c.key)}
 							{@const act = cardAction(c, { manage, ask: mayAsk })}
 							<PosterCard title={c.name} href={cardHref(c)} image={c.image} kind={c.kind} subtitle={c.subtitle} badges={c.badges} typed row="banner" fresh={c.fresh} actionOnHover vtName={undefined}
@@ -617,6 +623,13 @@
 						{/each}
 					{/snippet}
 				</GenreBanner>
+				</div>
+			{:else if bannerView.bannerHold}
+				<div class="genre-banner waiting hold" aria-hidden="true" inert data-testid="genre-banner-hold">
+					<GenreBanner layout={2} name={t('discover.explore.yourName', { name: bannerView.bannerName || t('discover.explore.movies') })} eyebrow={t('discover.explore.pickedFromYourLibrary')} line={t('discover.explore.librarySoFar', { have: 0, more: 0 })} href={to('/explore')} art={[]}>
+						{#snippet picks()}{#each Array.from({ length: 7 }, (_, i) => i) as i (i)}<div><SkCard /></div>{/each}{/snippet}
+					</GenreBanner>
+				</div>
 			{/if}
 			{#if !genreView.genreOn && stripView.strip.length}<CategoryStrip tiles={stripView.strip} {type} onopen={stripView.stripOpened} />{/if}
 			{#each rows as row, ri (row.id)}
@@ -724,6 +737,8 @@
 		.types :global(.ui-seg button span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 	}
 	.pick-sk { --poster-ratio: 1; }
+	/* The count of picks is unknown until they land; the line keeps its place. */
+	.genre-banner.waiting :global(.line), .genre-banner.hold :global(.name) { visibility: hidden; }
 	.genre-pick { pointer-events: auto; margin-left: 8px; display: flex; align-items: center; }
 	/* Genres matches the tab pill: same height, type and glass. */
 	.genre-pick :global(.trigger) { min-height: 36px; border-radius: var(--r-btn); padding: 0 14px; font: 600 14px/1 var(--font-ui); background: var(--surface-2); color: var(--text); }

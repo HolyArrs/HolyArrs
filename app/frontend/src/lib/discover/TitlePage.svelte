@@ -413,8 +413,8 @@
 	const makers = $derived((info?.crew ?? []).filter((p) => p.role === (kind === 'show' ? 'creator' : 'director')));
 	const madeBy = $derived(kind === 'show' ? t('discover.titlePage.createdBy') : t('discover.titlePage.directedBy'));
 	const stars = $derived((details?.cast ?? []).slice(0, 3).map((p) => ({ name: p.name, id: p.id })));
-	const heroFacts = (d: TitleDetails) =>
-		[d.year ? String(d.year) : '', d.kind === 'show' && regular ? t(regular === 1 ? 'home.season' : 'home.seasons', { n: regular }) : d.kind === 'movie' ? runtimeWords(d.runtime) : '', ...d.genres.slice(0, d.kind === 'show' ? 2 : 3).map((g) => serverWords(g))].filter(Boolean);
+	const heroFacts = (d: TitleDetails, n = regular || d.seasonCount) =>
+		[d.year ? String(d.year) : '', d.kind === 'show' && n ? t(n === 1 ? 'home.season' : 'home.seasons', { n }) : d.kind === 'movie' ? runtimeWords(d.runtime) : '', ...d.genres.slice(0, d.kind === 'show' ? 2 : 3).map((g) => serverWords(g))].filter(Boolean);
 	const lang = $derived(langName(info?.originalLanguage));
 	const countries = $derived((info?.originCountry ?? []).map(countryName));
 	const network = $derived(details ? networkOf(details) : '');
@@ -549,7 +549,7 @@
 			meta={heroFacts(d)}
 			showFacts={false}
 			ratings={false}
-			tagline={info?.tagline}
+			tagline={info?.tagline ?? d.tagline}
 			certification={cert || undefined}
 			score={rich?.score ?? scoreOf(d.rating)}
 			status={hiddenShown(d) ? 'turned_down' : ownedOn ? 'in_library' : d.neverAdd || d.ask ? heroPill(d).kind : undefined}

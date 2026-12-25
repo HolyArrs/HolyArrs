@@ -86,10 +86,13 @@
 		return pairsOf(withLead, 'with-lead').filter((p) => !seen.has(p.c.key.replace(/^with-lead-/, '')));
 	});
 
+	// Read as values: a parent that replaces its copy of the title would otherwise rerun the loads below and blank the details.
+	const sameKind = $derived(kind);
+	const sameTmdb = $derived(tmdb);
 	// Details load again whenever the title changes; the old request is cancelled.
 	$effect(() => {
-		const k = kind;
-		const t = tmdb;
+		const k = sameKind;
+		const t = sameTmdb;
 		info = null;
 		if (!t) return;
 		const ctl = new AbortController();
@@ -100,8 +103,8 @@
 		return () => ctl.abort();
 	});
 	$effect(() => {
-		const k = kind;
-		const t = tmdb;
+		const k = sameKind;
+		const t = sameTmdb;
 		moreFrom = null;
 		if (!t) return;
 		const ctl = new AbortController();

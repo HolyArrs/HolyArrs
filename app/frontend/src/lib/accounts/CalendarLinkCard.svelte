@@ -58,38 +58,37 @@
 		api
 			.get<{ on: boolean }>('/my/calendar-feed')
 			.then((r) => (on = r.on))
-			.catch(() => {});
+			.catch((err) => (error = message(err)));
 	});
 </script>
 
-{#if on !== null}
-	<SettingsCard id="calendar-link" title={t('accounts.calendarLink.title')} description={t('accounts.calendarLink.desc')} icon="calendar">
-		<div class="srow buttons">
-			<div class="txt"><span class="label" data-testid="calendar-link-state">{on ? t('accounts.calendarLink.on') : t('accounts.calendarLink.off')}</span></div>
+<!-- The card holds its place while the link state loads, so the cards under it do not move. -->
+<SettingsCard id="calendar-link" title={t('accounts.calendarLink.title')} description={t('accounts.calendarLink.desc')} icon="calendar">
+	<div class="srow buttons">
+		<div class="txt"><span class="label" data-testid="calendar-link-state" style:visibility={on === null ? 'hidden' : null}>{on ? t('accounts.calendarLink.on') : t('accounts.calendarLink.off')}</span></div>
+		<div class="ctl">
+			<Button variant={on ? 'secondary' : 'primary'} disabled={busy || on === null} onclick={make}>{on ? t('accounts.calendarLink.again') : t('accounts.calendarLink.make')}</Button>
+			{#if on}<Button variant="secondary" disabled={busy} onclick={remove}>{t('accounts.calendarLink.remove')}</Button>{/if}
+		</div>
+	</div>
+	{#if made}
+		<div class="srow">
+			<div class="txt"><label class="label" for="calendar-link-what">{t('accounts.calendarLink.what')}</label></div>
 			<div class="ctl">
-				<Button variant={on ? 'secondary' : 'primary'} disabled={busy} onclick={make}>{on ? t('accounts.calendarLink.again') : t('accounts.calendarLink.make')}</Button>
-				{#if on}<Button variant="secondary" disabled={busy} onclick={remove}>{t('accounts.calendarLink.remove')}</Button>{/if}
+				<select id="calendar-link-what" class="input" value={mine ? 'mine' : 'library'} onchange={(e) => (mine = e.currentTarget.value === 'mine')}>
+					<option value="library">{t('discover.calendar.wholeLibrary')}</option>
+					<option value="mine">{t('discover.calendar.myFollows')}</option>
+				</select>
 			</div>
 		</div>
-		{#if made}
-			<div class="srow">
-				<div class="txt"><label class="label" for="calendar-link-what">{t('accounts.calendarLink.what')}</label></div>
-				<div class="ctl">
-					<select id="calendar-link-what" class="input" value={mine ? 'mine' : 'library'} onchange={(e) => (mine = e.currentTarget.value === 'mine')}>
-						<option value="library">{t('discover.calendar.wholeLibrary')}</option>
-						<option value="mine">{t('discover.calendar.myFollows')}</option>
-					</select>
-				</div>
-			</div>
-			<div class="address">
-				<input class="input" readonly value={address} aria-label={t('accounts.calendarLink.title')} data-testid="calendar-link-address" onfocus={(e) => e.currentTarget.select()} />
-				<Button variant="primary" onclick={copy}>{t('settings.users.copy')}</Button>
-			</div>
-			<p class="hint" role="status">{t('settings.users.copyNow')} {t('accounts.calendarLink.cinema')}</p>
-		{/if}
-		{#if error}<p class="form-error" role="alert">{error}</p>{/if}
-	</SettingsCard>
-{/if}
+		<div class="address">
+			<input class="input" readonly value={address} aria-label={t('accounts.calendarLink.title')} data-testid="calendar-link-address" onfocus={(e) => e.currentTarget.select()} />
+			<Button variant="primary" onclick={copy}>{t('settings.users.copy')}</Button>
+		</div>
+		<p class="hint" role="status">{t('settings.users.copyNow')} {t('accounts.calendarLink.cinema')}</p>
+	{/if}
+	{#if error}<p class="form-error" role="alert">{error}</p>{/if}
+</SettingsCard>
 
 <style>
 	.ctl { flex-wrap: wrap; }
