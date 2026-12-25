@@ -1,6 +1,9 @@
 package mediafiles
 
-import "strings"
+import (
+	"regexp"
+	"strings"
+)
 
 func endsWithBracketedYear(title, year string) bool {
 	if year == "" || title == "" {
@@ -33,8 +36,32 @@ func repeatedTitleYear(before, inner string, vals map[string]string, wrapped boo
 		return false
 	}
 	pt := parseTok(trimmed[open+1 : len(trimmed)-1])
-	if pt.word != "title" && pt.word != "sort_title" && pt.word != "title_year" {
+	if pt.word != "title" && pt.word != "sort_title" && pt.word != "title_year" && pt.word != "sort_title_year" {
 		return false
 	}
 	return endsWithBracketedYear(tokValue(pt, vals), vals["year"])
+}
+
+// reTitleTail is what a title carries in brackets behind its name, such as
+// " (US)" or " (2005)", and reTitleOwnYear a year at its very end.
+var (
+	reTitleTail    = regexp.MustCompile(`(?: *[(\[][^()\[\]]+[)\]])+$`)
+	reTitleOwnYear = regexp.MustCompile(`[(\[]\d{4}[)\]]$`)
+)
+
+// sortTitleYear is the sort title with the year behind it, as Sonarr writes
+// it: the article goes in front of what the title has in brackets, so
+// "The Office (US)" becomes "Office, The (US) (2005)", and a title that
+// already ends with a year gets no second one.
+func sortTitleYear(f NameFacts, year string) string {
+	name := strings.TrimSpace(f.Title)
+	tail := reTitleTail.FindString(name)
+	if tail == name { // the brackets are the whole name
+		tail = ""
+	}
+	t := sortTitleIn(strings.TrimSuffix(name, tail), f.lang) + tail
+	if t == "" || year == "" || reTitleOwnYear.MatchString(t) {
+		return t
+	}
+	return t + " (" + year + ")"
 }
