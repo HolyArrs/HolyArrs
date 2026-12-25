@@ -152,7 +152,7 @@
 	.fit button:focus-visible { box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--text, #fff) 35%, transparent); }
 	/* Only the picked segment takes focus in a wrapping bar: it shows the ring over its own fill. */
 	.wrap button[aria-checked='true']:focus-visible { box-shadow: var(--focus-ring), 0 1px 2px rgb(0 0 0 / 12%); }
-	@media (pointer: coarse) { button { min-height: 38px; } .sm button { min-height: 34px; } .wrap button { min-width: 44px; } }
+	@media (pointer: coarse) { button { min-height: 38px; } .sm button { min-height: 34px; } :is(.wrap, .fit) button { min-width: 44px; } }
 	/* Larger invisible hit area for touch. */
 	@media (max-width: 767px) and (pointer: coarse) {
 		button { position: relative; }

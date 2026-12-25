@@ -683,6 +683,8 @@
 	.bfoot { display: flex; flex-wrap: nowrap; align-items: center; gap: var(--s-2); min-width: 0; }
 	.chips { flex: 1 1 auto; min-width: 0; display: flex; flex-wrap: nowrap; gap: 4px; height: 22px; overflow: hidden; }
 	.chips .chip { display: inline-flex; align-items: center; flex: none; background: var(--surface-2); color: var(--text-muted); white-space: nowrap; height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
+	/* A plain fact, not a status: no dot (app.css .chip draws one). */
+	.chips .chip::before { content: none; }
 	.chips .dshort, .chips:global(.sdate) .dlong { display: none; }
 	.chips:global(.sdate) .dshort { display: inline; }
 	.chips :global(.chip[hidden]) { display: none; }

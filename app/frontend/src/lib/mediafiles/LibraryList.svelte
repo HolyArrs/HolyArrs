@@ -76,8 +76,8 @@
 	const rowPool = $derived(kind === 'all' ? [columnsFor('movie')[0], ...factCols.filter((c) => c.id === 'score' && sort.key === 'score')] : chosenCols);
 	const rowFit = $derived.by(() => {
 		const room = listWidth - 10 - 52 - 190 - 26 - actsW - 12 * 3 - (selecting ? 28 + 12 : 0);
-		const fit = fitColumns(rowPool, room, rowW);
-		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW) : fit;
+		const fit = fitColumns(rowPool, room, rowW, 12, sort.key);
+		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW, 12, sort.key) : fit;
 	});
 	const rowCols = $derived(rowFit.shown);
 	const rowCut = $derived(rowFit.cut.length);
