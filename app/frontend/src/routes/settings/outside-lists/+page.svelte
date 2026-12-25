@@ -13,7 +13,7 @@
 	import Icon from '#lib/ui/Icon.svelte';
 	import EmptyState from '#lib/ui/EmptyState.svelte';
 	import LoadError from '#lib/ui/LoadError.svelte';
-	import { every, listKindsWith, listLink, listSeasons, pluginListLabel, SimklKeyCard, titleKinds } from '#lib/requests/index.ts';
+	import { discoverRuleSummary, every, listKindsWith, listLink, listSeasons, pluginListLabel, SimklKeyCard, titleKinds, TmdbRuleForm } from '#lib/requests/index.ts';
 	import type { NeverAddEntry, OutsideList, PluginList } from '#lib/requests/index.ts';
 	import { onDestroy, onMount } from 'svelte';
 	import { session } from '#lib/core/session.svelte.ts';
@@ -384,7 +384,7 @@
 				<input id="ol-name" class="input" bind:value={name} maxlength="80" required placeholder={t('settings.outsideLists.nameExample')} />
 			</Field>
 			<Field id="ol-kind" label={t('settings.outsideLists.kind')}>
-				<select id="ol-kind" class="input" bind:value={kind} onchange={() => (ref = '')}>
+				<select id="ol-kind" class="input" bind:value={kind} onchange={() => { ref = kind === 'tmdb_discover' ? '{"sort":"popularity","max_items":20}' : ''; if (kind === 'tmdb_discover' && editId === null) makeRequests = true; }}>
 					{#each formKinds as [k, label] (k)}<option value={k}>{label}</option>{/each}
 				</select>
 			</Field>
@@ -400,6 +400,8 @@
 						{#each pluginChoices as p (p.ref)}<option value={p.ref}>{p.plugin_name ? `${p.plugin_name}: ${p.name}` : p.name}</option>{/each}
 					</select>
 					{#if pluginLists.length === 0}<span class="hint">{t('settings.outsideLists.noPluginLists')}</span>{/if}
+				{:else if kind === 'tmdb_discover'}
+					<TmdbRuleForm {titleKind} bind:value={ref} />
 				{:else}
 					<input id="ol-ref" class="input mono" bind:value={ref} required autocomplete="off" spellcheck="false" />
 				{/if}
@@ -505,7 +507,7 @@
 							{#if l.last_error}<span class="chip fail">{t('settings.outsideLists.problem')}</span>{/if}
 						</div>
 						<div class="xs muted">
-							{#if listLink(l.kind, l.ref, l.title_kind)}<a class="ul" href={listLink(l.kind, l.ref, l.title_kind)} target="_blank" rel="noreferrer noopener">{l.ref}</a>{:else if l.kind === 'plugin_list'}{pluginListLabel(l.ref, pluginLists)}{:else}{l.ref}{/if}
+							{#if listLink(l.kind, l.ref, l.title_kind)}<a class="ul" href={listLink(l.kind, l.ref, l.title_kind)} target="_blank" rel="noreferrer noopener">{l.ref}</a>{:else if l.kind === 'plugin_list'}{pluginListLabel(l.ref, pluginLists)}{:else if l.kind === 'tmdb_discover'}{discoverRuleSummary(l.ref)}{:else}{l.ref}{/if}
 							· {t('settings.outsideLists.readEvery', { every: every(l.sync_every_hours) })}
 						</div>
 						{#if l.last_synced_at}
