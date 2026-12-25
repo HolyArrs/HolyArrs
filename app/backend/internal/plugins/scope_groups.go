@@ -31,6 +31,8 @@ func scopeWarning(scope string) string {
 		return "artwork"
 	case scope == "alerts.webhooks.send":
 		return "notify"
+	case scope == "alerts.email":
+		return "email"
 	case scope == "sources.import-replace":
 		// What lands in the Library can be the plugin's files, not the download's.
 		return "import-replace"

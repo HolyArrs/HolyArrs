@@ -44,6 +44,7 @@ func removePersonRow(ctx context.Context, q conn, id int64, now, by string) erro
 		"DELETE FROM invites WHERE created_by = ? AND used_at IS NULL",
 		"DELETE FROM compat_keys WHERE owner_user_id = ?",
 		"DELETE FROM user_ask_settings WHERE user_id = ?",
+		"DELETE FROM plugin_readers WHERE user_id = ?",
 		"UPDATE ask_people SET follow = 0 WHERE user_id = ?",
 		"DELETE FROM hidden WHERE user_id = ?",
 		"DELETE FROM user_views WHERE user_id = ?",
