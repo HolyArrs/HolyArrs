@@ -481,7 +481,8 @@
 </PageHeader></div>
 
 <section class="tools" aria-label={t('discover.calendar.calendarControls')}>
-		<div class="month-nav">{@render rangeNav(true, false)}</div>
+		<!-- Today comes and goes with the scroll: beside the arrows it takes free space, so the controls on the right never move. -->
+		<div class="month-nav">{@render rangeNav(true, false)}<span class="wide-only today-slot">{@render todayBtn('sm')}</span></div>
 		<div class="segs">{@render typeSeg(true)}</div>
 		<span class="wide-only" data-testid="cal-follows">{@render followsMenu()}</span>
 		<span class="wide-only">{@render monthBtn(true)}</span>
@@ -489,7 +490,6 @@
 		<span class="wide-only view-ico"><IconButton icon={view === 'cards' ? 'menu' : 'grid'} tipSide="below-end" label={view === 'cards' ? t('discover.calendar.showAsList') : t('discover.calendar.showAsCards')} variant="tinted" onclick={() => scroller.pickView(view === 'cards' ? 'list' : 'cards')} data-testid="cal-view-row" /></span>
 		<span class="phone-only">{@render followsPhone()}</span>
 		{@render searchMissingBtn(false)}
-		<span class="wide-only today-slot">{@render todayBtn('sm')}</span>
 </section>
 <span class="head-end" bind:this={headEnd} aria-hidden="true"></span>
 
@@ -568,7 +568,7 @@
 
 <style>
 	.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-bottom: 18px; }
-	.month-nav { margin-right: auto; }
+	.month-nav { display: flex; align-items: center; gap: 12px; margin-right: auto; }
 	/* Wide screens: one row; the week is the heading, "Calendar" stays for screen readers. */ @media (min-width: 768px) { .cal-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .tools { padding-top: 12px; } }
 	/* Up to 1440px Which dates keeps only its icon. */ .tools .view-ico { display: none; } @media (min-width: 768px) and (max-width: 1440px) { .tools { column-gap: 10px; } .tools [data-testid='cal-follows'] :global(.trigger > span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } }
 	@media (min-width: 900px) { .tools { flex-wrap: nowrap; column-gap: 12px; } .tools > * { flex: none; } .tools .segs :global(.ui-seg button) { padding-inline: 8px; } }
@@ -678,7 +678,7 @@
 
 	@media (max-width: 640px) {
 		.month-nav { width: 100%; margin-right: 0; }
-		.month-nav .range-nav { justify-content: space-between; }
+		.month-nav .range-nav { flex: 1; justify-content: space-between; }
 		.slim-wrap { top: calc(44px + env(safe-area-inset-top)); }
 		:global(html.bar-hidden) .slim-wrap { transform: none; }
 		.segs, .segs > :global(.ui-seg) { width: 100%; }

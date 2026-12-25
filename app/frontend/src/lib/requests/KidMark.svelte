@@ -8,5 +8,4 @@
 
 <style>
 	.kid { display: inline-flex; align-items: center; gap: 4px; background: color-mix(in srgb, var(--mark-ask) 24%, var(--surface-1)); color: color-mix(in srgb, var(--mark-ask) 45%, var(--text)); white-space: nowrap; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--mark-ask) 45%, transparent); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
-	.kid.sm { padding: 1px 6px; font-size: 11px; }
 </style>

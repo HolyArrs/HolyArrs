@@ -1,7 +1,7 @@
 <script lang="ts" module>
 	import { t } from '#lib/core/i18n/i18n.svelte.ts';
 	import type { IconName } from '#lib/ui/Icon.svelte';
-	export type Tab = { label: string; icon: IconName; href?: string; current?: boolean; badge?: number; dot?: boolean; onclick?: () => void };
+	export type Tab = { label: string; icon: IconName; href?: string; current?: boolean; badge?: number; dot?: boolean | 'bad'; onclick?: () => void };
 </script>
 
 <script lang="ts">
@@ -20,7 +20,7 @@
 			</a>
 		{:else}
 			<button class="tab" class:active={tab.current} type="button" aria-haspopup="dialog" aria-current={tab.current ? 'page' : undefined} onclick={tab.onclick} use:press={'round'}>
-				<span class="ic"><Icon name={tab.icon} size={22} />{#if tab.dot}<i class="dot" aria-hidden="true"></i>{/if}</span><span>{tab.label}</span>{#if tab.dot}<span class="sr-only">{t('frame.tabs.attention')}</span>{/if}
+				<span class="ic"><Icon name={tab.icon} size={22} />{#if tab.dot}<i class="dot" class:bad={tab.dot === 'bad'} aria-hidden="true"></i>{/if}</span><span>{tab.label}</span>{#if tab.dot}<span class="sr-only">{t('frame.tabs.attention')}</span>{/if}
 			</button>
 		{/if}
 	{/each}
@@ -43,4 +43,5 @@
 	.ic { position: relative; display: grid; place-items: center; }
 	.count { position: absolute; top: -4px; left: 14px; display: grid; place-items: center; background: var(--accent-fill); color: var(--text-on-red); min-width: var(--count-h); height: var(--count-h); padding: var(--count-pad); border-radius: var(--count-r); font: var(--count-font); }
 	.dot { position: absolute; top: -1px; right: -3px; width: 7px; height: 7px; border-radius: 50%; background: var(--wait); box-shadow: 0 0 0 2px var(--bg); }
+	.dot.bad { background: var(--fail); }
 </style>

@@ -732,7 +732,7 @@
 	:global(.ui-sheet:has(.wextra .thumb.big) .dhead > .pic) { display: none; }
 	:global(.ui-sheet.lg:has(.info.pv11)) { --w: 760px; }
 
-	/* Symmetry pass. Scale: 4 8 12 16 24 32. Radii: cards --r-modal, rows --r-card, thumbs = card radius − 16px padding, tags/pills --r-pill.
+	/* Symmetry pass. Scale: 4 8 12 16 24 32. Radii: cards --r-modal, rows --r-card, thumbs = card radius − 16px padding, tags --tag-r.
 	   Controls: 32 (Use, close), 36 (editor footer), 44 (touch). Tags 20. Icons in 32px buttons 16. */
 	.card.s3 { border-radius: var(--r-modal); }
 	.card.c9 .thumb { border-radius: max(4px, calc(var(--r-modal) - 16px)); }

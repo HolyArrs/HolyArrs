@@ -10,7 +10,6 @@
 .settings-content > section.ui-settings:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
 .settings-content > :not(.ui-settings),
 .settings-content .acct > :not(.ui-settings) { grid-column: 1 / -1; }
-.settings-content > .ui-settings + .ui-settings { margin-top: 0 !important; }
 
 .settings-content .ui-settings {
 	border-radius: calc(12px * var(--radius-scale, 1));

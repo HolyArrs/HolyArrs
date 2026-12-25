@@ -220,7 +220,6 @@
 	.pills :global(.ui-btn:not(.primary):hover:not(:disabled)) { background: var(--surface-2); }
 	/* Why a plugin is off: a small chip, not loose text. */
 	.schip { align-self: center; display: inline-flex; align-items: center; gap: 6px; background: color-mix(in srgb, var(--wait) 14%, var(--surface-1)); box-shadow: 0 0 0 1px color-mix(in srgb, var(--wait) 32%, var(--line)); color: var(--text); height: var(--pill-h); padding: var(--pill-pad); border-radius: var(--pill-r); font: var(--pill-font); }
-	.meta .schip { min-height: 22px; padding: 0 8px 0 7px; font-size: 11px; }
 	.schip > span { display: inline-block; }
 	.schip > span::first-letter { text-transform: uppercase; }
 	.schip :global(svg) { flex: none; color: var(--wait); }

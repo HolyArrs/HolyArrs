@@ -542,7 +542,6 @@
 		.bc { --top: 124px; --gap: 8px; }
 		.bc.ghost { height: 268px; }
 		.top { padding: 0 10px 8px; }
-		.tag { height: 22px; padding: 0 8px 0 7px; font-size: 11.5px; }
 		.ban-t { font-size: 17px; }
 		.ban-f { white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; }
 		.sheet-b { border-radius: var(--r-card); }

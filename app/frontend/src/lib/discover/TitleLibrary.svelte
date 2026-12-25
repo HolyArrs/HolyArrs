@@ -644,7 +644,6 @@
 	.vfile-top { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font: 700 16px/1.2 var(--font-ui); }
 	.vfile-top b { margin-inline-end: 4px; font-weight: 700; }
 	.vbadge, .vlang { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
-	.vlang { border-radius: calc(99px * var(--radius-scale, 1)); }
 	.vfile-meta { color: var(--text-muted); font: 500 13px/1.4 var(--font-ui); }
 	.vlangs { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font: 500 12px/1 var(--font-ui); }
 	.vlangs .muted:not(:first-child) { margin-inline-start: 8px; }

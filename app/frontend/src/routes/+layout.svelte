@@ -33,7 +33,7 @@
 	import { decisionPins, feedPins, startBellFeeds } from './(frame)/bell-feeds.svelte.ts';
 	import { inbox, refreshInbox } from '#lib/core/inbox.svelte.ts';
 	import { partsNow, refreshParts, offPartName } from '#lib/mediafiles/index.ts';
-	import { settingsNow, pageState, refreshSettingsStatus, needsAttention, dotReasons, DotList, alertFixes, alertItems, bellBadge, bellUrgent } from '#lib/alerts/index.ts';
+	import { settingsNow, isBroken, pageState, refreshSettingsStatus, needsAttention, dotReasons, DotList, alertFixes, alertItems, bellBadge, bellUrgent } from '#lib/alerts/index.ts';
 	import { playbackSources, forgetPlaybackSources, refreshPlaybackSources } from '#lib/mediaservers/index.ts';
 	import { navigateWithTransition } from '#lib/core/motion.ts';
 	import { loadUISettings } from '#lib/core/trailer/autoplay.svelte.ts';
@@ -97,7 +97,7 @@
 
 	// Settings attention (people who change settings only): a flag on the Settings row and the phone Manage tab.
 	const settingsOn = $derived(session.s.state === 'signed_in' && allowed('staff') && allowed('settings'));
-	const settingsAttention = $derived(settingsOn && needsAttention(settingsNow.answer));
+	const settingsAttention = $derived(settingsOn && needsAttention(settingsNow.answer) && (isBroken(settingsNow.answer) ? 'bad' : true));
 	$effect(() => {
 		if (!settingsOn) return;
 		void refreshSettingsStatus();
@@ -153,7 +153,7 @@
 		const inProfile = settingsSectionFor(open, path)?.group === 'profile' || path === settingsGroupPath('profile');
 		return settingsGrouped(open)
 			.filter((g) => (g.group.id === 'profile') === inProfile)
-			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, icon: g.group.icon, items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null, ...(settingsNow.answer && pageState(settingsNow.answer, s.href).state === 'attention' ? { dot: true } : {}) })) }));
+			.map((g) => ({ id: `settings-${g.group.id}` as const, label: g.group.label, icon: g.group.icon, items: g.items.map((s) => ({ href: s.href, label: s.label, icon: s.icon, need: null, ...(settingsNow.answer && pageState(settingsNow.answer, s.href).state === 'attention' ? { dot: isBroken(settingsNow.answer, [s.href]) ? 'bad' as const : true } : {}) })) }));
 	});
 	const menu = $derived(inSettings ? settingsMenu : sections);
 	const allItems = $derived(sections.flatMap((s) => s.items));
@@ -355,7 +355,7 @@
 		}
 		const tabbed = ['/', '/explore', '/library', '/search', '/requests'];
 		const elsewhere = !tabbed.some((h) => (h === '/' ? path === '/' : path === h || path.startsWith(h + '/')));
-		list.push({ label: manager ? t('frame.nav.manage') : t('frame.layout.more'), icon: manager ? 'inbox' : 'more', current: elsewhere, dot: tabReasons.length > 0, onclick: () => (moreOpen = true) });
+		list.push({ label: manager ? t('frame.nav.manage') : t('frame.layout.more'), icon: manager ? 'inbox' : 'more', current: elsewhere, dot: tabReasons.length > 0 && (settingsAttention || true), onclick: () => (moreOpen = true) });
 		return list;
 	});
 

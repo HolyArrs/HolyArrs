@@ -51,7 +51,7 @@ test('the Downloads screen shows progress, speed and time left, and follows it l
 	await expect(pane()).toBeHidden();
 });
 
-// #2803: a live update used to rebuild the tab row, which dropped the focus and made the toolbar flicker.
+// A live update used to rebuild the tab row, which dropped the focus and made the toolbar flicker.
 test('a progress update keeps the focused tab, and picking a tab moves nothing', async () => {
 	await page.goto('/downloads');
 	await expect(iron()).toBeVisible();

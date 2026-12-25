@@ -96,7 +96,7 @@
 	   `left` on a relative box, not a transform: a transform would make every fixed bar inside the page (save bar, panes) jump to
 	   the page box for the length of the glide. The page's far edge is clipped meanwhile, so no sideways scrollbar flashes. */
 	/* While the page glides in from the left (opening), its far edge is short of the screen edge; the top bar's tint and line run on
-	   past it (clipped at the screen edge), so the frosted strip above the page never shows a bare gap. */
+	   past it (clipped at the screen edge), so the strip above the page never shows a bare gap. */
 	.content > :global(.ui-topbar.glide-tail)::after { content: ''; position: absolute; top: 0; bottom: -1px; inset-inline-start: 100%; width: 100vw; background: inherit; border-bottom: inherit; pointer-events: none; }
 	/* The fold's own pace: never quicker than 240ms (a quick theme speed made the 188px move land in three frames, which read as a
 	   jump), on a curve that eases out evenly instead of covering half the way in the first frame. Sidebar and page share it. */

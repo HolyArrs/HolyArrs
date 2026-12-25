@@ -297,7 +297,6 @@
 	.es-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
 	.es-badges b { margin-right: 4px; font: 700 15px/1.2 var(--font-ui); }
 	.es-badge, .es-lang { display: inline-flex; align-items: center; border: 1px solid color-mix(in srgb, var(--text) 30%, transparent); color: var(--text-muted); height: var(--tag-h); padding: var(--tag-pad); border-radius: var(--tag-r); font: var(--tag-font); }
-	.es-lang { border-radius: calc(99px * var(--radius-scale, 1)); }
 	.es-q { font: 600 14px/1 var(--font-ui); }
 	.es-meta { color: var(--text-muted); font: 500 13px/1.3 var(--font-ui); }
 	.es-details { margin: 0; font: 500 12.5px/1.4 var(--font-ui); }
