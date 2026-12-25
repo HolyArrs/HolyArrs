@@ -259,14 +259,17 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 		return
 	}
 	filesOf, mates := map[int64][]int64{}, map[int64][]int64{}
+	foldersOf := map[int64][]int64{}
 	for _, eps := range snap.episodes {
 		for _, e := range eps {
 			filesOf[e.ItemID] = e.FileIDs
+			foldersOf[e.ItemID] = e.Folders
 			for _, f := range e.FileIDs {
 				mates[f] = append(mates[f], e.ItemID)
 			}
 		}
 	}
+	okFolder := c.foldersThere(ctx, snap)
 	type show struct {
 		id    int64
 		first time.Time
@@ -330,6 +333,14 @@ func (c *Cleanup) removeDueEpisodes(ctx context.Context, by domain.Actor, marks 
 				b += marks[id].Bytes
 			}
 			sh.ids, sh.bytes = fit, b
+		}
+		// Check that every Library folder of these episodes is mounted (#3009).
+		var shFolders []int64
+		for _, id := range sh.ids {
+			shFolders = append(shFolders, foldersOf[id]...)
+		}
+		if !okFolder(shFolders) {
+			continue
 		}
 		// Check the plan first: an episode whose files would stay (hands-off
 		// or a look-only folder turned on since, a file protected since)
