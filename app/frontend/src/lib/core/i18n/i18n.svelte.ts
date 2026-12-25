@@ -6,7 +6,8 @@ export type Locale =
 	| 'en' | 'es' | 'es-419' | 'pt-br' | 'pt-pt' | 'fr' | 'de' | 'it' | 'nl' | 'sv' | 'nb' | 'da' | 'fi' | 'ru' | 'uk' | 'pl' | 'cs' | 'hu' | 'ro' | 'el'
 	| 'sk' | 'bg' | 'sr' | 'hr' | 'bs' | 'sl' | 'ca' | 'eu' | 'lt' | 'lv' | 'et' | 'is'
 	| 'zh-cn' | 'zh-tw' | 'ja' | 'ko' | 'hi' | 'bn' | 'ta' | 'te' | 'ml' | 'id' | 'ms' | 'fil' | 'vi' | 'th' | 'tr' | 'he' | 'fa' | 'ar'
-	| 'ur' | 'ps' | 'mr' | 'gu' | 'kn' | 'pa' | 'ne' | 'si' | 'my' | 'km' | 'am' | 'sw' | 'zu' | 'af' | 'uz' | 'kk' | 'az' | 'ka' | 'hy' | 'mn' | 'sq' | 'mk' | 'gl' | 'cy' | 'fr-ca';
+	| 'ur' | 'ps' | 'mr' | 'gu' | 'kn' | 'pa' | 'ne' | 'si' | 'my' | 'km' | 'am' | 'sw' | 'zu' | 'af' | 'uz' | 'kk' | 'az' | 'ka' | 'hy' | 'mn' | 'sq' | 'mk' | 'gl' | 'cy' | 'fr-ca'
+	| 'be' | 'ga' | 'lb' | 'mt' | 'nn';
 export type LocaleChoice = Locale | 'auto';
 
 /** Each language named in itself, in the same order as holyarrs.com. */
@@ -85,7 +86,12 @@ export const LOCALES: { code: Locale; name: string }[] = [
 	{ code: 'mk', name: 'Македонски' },
 	{ code: 'gl', name: 'Galego' },
 	{ code: 'cy', name: 'Cymraeg' },
-	{ code: 'fr-ca', name: 'Français (Canada)' }
+	{ code: 'fr-ca', name: 'Français (Canada)' },
+	{ code: 'be', name: 'Беларуская' },
+	{ code: 'ga', name: 'Gaeilge' },
+	{ code: 'lb', name: 'Lëtzebuergesch' },
+	{ code: 'mt', name: 'Malti' },
+	{ code: 'nn', name: 'Norsk nynorsk' }
 ];
 
 const KEY = 'holyarrs-lang';
@@ -126,9 +132,10 @@ export function pluralOr(base: string, n: number, old: string, vars?: Record<str
 	return t(lang.value !== 'en' && lang.words[k] === en[k] && lang.words[old] !== undefined && lang.words[old] !== en[old] ? old : k, vars);
 }
 
-/** A counted line with the right plural form for the app's language. */
+/** A counted line with the right plural form for the app's language; a form English doesn't list reads as `other`. */
 export function tn(base: string, n: number): string {
-	return t(pluralKey(base, n), { n });
+	const k = pluralKey(base, n);
+	return t(k in en ? k : `${base}.other`, { n });
 }
 
 /** A path or other left-to-right text kept in its own order inside a right-to-left line (Arabic, Hebrew, Persian); unchanged elsewhere. */
@@ -191,7 +198,7 @@ export function browserLocale(asked: readonly string[] = typeof navigator === 'u
 		if (b === 'es') return ['', 'es', 'ea', 'ic', 'gq'].includes(region) ? 'es' : 'es-419';
 		if (b === 'pt') return ['br', ''].includes(region) ? 'pt-br' : 'pt-pt';
 		if (b === 'zh') return /^(tw|hk|mo|hant)/.test(l.slice(3)) ? 'zh-tw' : 'zh-cn';
-		if (b === 'no' || b === 'nn') return 'nb';
+		if (b === 'no') return 'nb';
 		if (b === 'iw') return 'he';
 		if (b === 'in') return 'id';
 		if (b === 'tl') return 'fil';
@@ -209,6 +216,9 @@ export function isLocaleChoice(v: unknown): v is LocaleChoice {
 // The language asked for last; a slower earlier load never overwrites it.
 let want: Locale = 'en';
 
+// A language close to one that existed before it: until its own pack is installed, its readers keep that one, not English.
+const NEAR: Partial<Record<Locale, Locale>> = { 'es-419': 'es', nn: 'nb' };
+
 async function use(l: Locale): Promise<void> {
 	want = l;
 	let words: Record<string, string> = en;
@@ -218,9 +228,8 @@ async function use(l: Locale): Promise<void> {
 		if (want !== l) return;
 		langPack.missing = got ? null : l;
 		langPack.stale = stale ? l : null;
-		// Until the Latin American pack is installed, Spanish readers keep Spanish, not English.
-		if (!got && l === 'es-419') {
-			got = await readPack(to('/api/v1/languages/es/pack'));
+		if (!got && NEAR[l]) {
+			got = await readPack(to(`/api/v1/languages/${NEAR[l]}/pack`));
 			if (want !== l) return;
 		}
 		if (got) words = got;
