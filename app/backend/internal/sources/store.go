@@ -164,12 +164,25 @@ func (f missingFilter) args(shows, music bool) []any {
 // askedTitle is a Title with an approved ask and how many Slots a search of it can queue.
 type askedTitle struct{ id, slots int64 }
 
+// notHeld leaves the held Slots out of a missing search's rows: their own
+// search would skip them.
+func notHeld(held []int64) string {
+	if len(held) == 0 {
+		return ""
+	}
+	ids := make([]string, len(held))
+	for i, id := range held {
+		ids[i] = strconv.FormatInt(id, 10)
+	}
+	return ` AND s.id NOT IN (` + strings.Join(ids, ", ") + `)`
+}
+
 // approvedAskTitles lists the Titles with an approved ask and something never
-// searched, oldest approval first, up to max. A Title is left out while its
-// one-title search is queued or approval's own scan is still to run, and after
-// a one-title search was queued since the approval.
-func approvedAskTitles(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, max int) ([]askedTitle, error) {
-	from := f.from()
+// searched (held Slots aside), oldest approval first, up to max. A Title is
+// left out while its one-title search is queued or approval's own scan is
+// still to run, and after a one-title search was queued since the approval.
+func approvedAskTitles(ctx context.Context, db *sql.DB, f missingFilter, held []int64, shows, music bool, max int) ([]askedTitle, error) {
+	from := f.from() + notHeld(held)
 	cq := `WITH c AS (SELECT a.title_id AS id, MIN(a.decided_at) AS d FROM asks a WHERE a.state = 'approved' AND a.title_id IS NOT NULL GROUP BY a.title_id),
 			w AS (SELECT dedupe_key AS k, MAX(created_at) AS m FROM jobs WHERE dedupe_key LIKE 'search_wanted:%' GROUP BY dedupe_key)
 			SELECT c.id, (SELECT count(*)` + from + ` AND t.id = c.id) FROM c LEFT JOIN w ON w.k = 'search_wanted:' || c.id
@@ -202,14 +215,16 @@ type missingSlot struct {
 
 // missingSlots lists the Slots to search, least recently searched first, up
 // to limit (a negative limit lists all), leaving out the Titles in skipTitles
-// (given as id text) because their own search covers them.
-func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, skipTitles []string, limit int) ([]missingSlot, error) {
+// (given as id text) because their own search covers them, and the Slots in
+// held, which their own search would skip.
+func missingSlots(ctx context.Context, db *sql.DB, f missingFilter, shows, music bool, skipTitles []string, held []int64, limit int) ([]missingSlot, error) {
 	q := `SELECT s.id, t.kind, COALESCE(i.part_id, 0), s.version_id` + f.from()
 	if len(skipTitles) > 0 {
 
 		// Their own search covers them, so the cap goes to the rest.
 		q += ` AND t.id NOT IN (` + strings.Join(skipTitles, ", ") + `)`
 	}
+	q += notHeld(held)
 	q += ` ORDER BY i.last_searched_at IS NOT NULL, i.last_searched_at, s.id`
 	if limit >= 0 {
 		q += " LIMIT " + strconv.Itoa(limit)

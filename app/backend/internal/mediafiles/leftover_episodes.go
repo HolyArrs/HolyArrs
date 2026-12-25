@@ -33,6 +33,10 @@ func RefOf(it Item) EpisodeRef {
 	return r
 }
 
+// LeftoverFilesSQL picks the files that may be leftovers (the ones that fill
+// no Slot among them): found on disk, there, the main file, not dismissed.
+const LeftoverFilesSQL = "origin = 'found' AND state = 'present' AND role = 'main' AND leftover_dismissed = 0"
+
 // LeftoverEpisodes is the episodes (by Item id) the names of a Version's
 // leftover files point at: videos found in its folder that fill no
 // episode and that nobody dismissed. Such a file may well be that episode
@@ -45,8 +49,7 @@ func RefOf(it Item) EpisodeRef {
 // refsOf gives the show's episodes; it is called only when a leftover
 // needs them, so a folder with none costs one query.
 func LeftoverEpisodes(ctx context.Context, q database.Lister, versionID int64, order string, refsOf func() ([]EpisodeRef, error)) (map[int64]bool, error) {
-	fs, err := database.Select[File](ctx, q, "files", `version_id = ? AND origin = 'found' AND state = 'present'
-		AND role = 'main' AND leftover_dismissed = 0`, versionID)
+	fs, err := database.Select[File](ctx, q, "files", "version_id = ? AND "+LeftoverFilesSQL, versionID)
 	if err != nil {
 		return nil, err
 	}
