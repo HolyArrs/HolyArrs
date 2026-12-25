@@ -146,6 +146,7 @@ func (r arrReader) sets() []arrSet {
 		{name: "clients", api: []string{"/downloadclient"}, table: "DownloadClients"},
 		{name: "remotepaths", api: []string{"/remotepathmapping"}, table: "RemotePathMappings"},
 		{name: "lists", api: []string{"/importlist"}, table: "ImportLists"},
+		{name: "collections", api: []string{"/collection"}, table: "Collections", only: []Kind{Radarr}, soft: true},
 		{name: "notifications", api: []string{"/notification", "/connection"}, table: "Notifications"},
 		{name: "metadata", api: []string{"/metadata"}, table: "Metadata"},
 		{name: "metaprofiles", api: []string{"/metadataprofile"}, table: "MetadataProfiles", only: []Kind{Lidarr}},

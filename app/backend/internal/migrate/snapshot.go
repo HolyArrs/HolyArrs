@@ -50,8 +50,10 @@ type Snapshot struct {
 	Indexers        []Provider `json:"indexers,omitempty"`
 	DownloadClients []Provider `json:"download_clients,omitempty"`
 	ImportLists     []Provider `json:"import_lists,omitempty"`
-	Notifications   []Provider `json:"notifications,omitempty"`
-	Metadata        []Provider `json:"metadata,omitempty"`
+	// Collections names the movie collections Radarr monitors.
+	Collections   []string   `json:"collections,omitempty"`
+	Notifications []Provider `json:"notifications,omitempty"`
+	Metadata      []Provider `json:"metadata,omitempty"`
 	// AppLinks are Prowlarr's links to the apps it fills.
 	AppLinks []Provider `json:"app_links,omitempty"`
 	// IndexerProxies are Prowlarr's proxies, each used by the indexers
@@ -255,7 +257,7 @@ type SubtitleLanguage struct {
 	// language among the audio tracks.
 	AudioExclude bool `json:"audio_exclude,omitempty"`
 	AudioOnly    bool `json:"audio_only_include,omitempty"`
-	HI       bool   `json:"hi"`
+	HI           bool `json:"hi"`
 }
 
 // Downloader is qBittorrent's or SABnzbd's own connection details: never
