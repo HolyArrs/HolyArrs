@@ -90,3 +90,11 @@ func TestLang_MeetsUsesRegion(t *testing.T) {
 		t.Error("pt-br wish met by a plain pt file")
 	}
 }
+
+func TestLang_MoldavianMapsToRomanian(t *testing.T) {
+	for _, in := range []string{"mo", "MO", "mo-MD", "mol", "Moldavian", "moldovan"} {
+		if got := NormLanguage(in); got != "ro" {
+			t.Errorf("NormLanguage(%q) = %q, want ro", in, got)
+		}
+	}
+}
