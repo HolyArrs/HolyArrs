@@ -1,3 +1,4 @@
+import { session } from '../core/session.svelte.ts';
 // Explore's banner: the favourite genre pick, and the Music banner.
 import { discoverCard, ownedMark, ownedTitle, cardIdentity, type ExploreCard, type ownedIndex } from '#lib/ui/title-cards.ts';
 import { serverRow } from './explore-server.ts';
@@ -127,19 +128,21 @@ export function createExploreBanner(ctx: {
 			() => {}
 		).finally(() => musicPicksFor === slug && (musicPicksPending = false));
 	});
-	/** The banner's place is held while its Library list and picks load, unless the last visit ended without one; the genre's name is kept so it wraps the same. Remembered per browser, like the Music banner. */
-	let bannerName = '';
-	try {
-		bannerName = localStorage.getItem('holyarrs-genre-banner') ?? '';
-	} catch {
-		/* Storage off: hold the place. */
-	}
+	/** The banner's place is held while its Library list and picks load, unless the last visit ended without one; the genre's name is kept so it wraps the same. Remembered per person and type. */
+	const bannerKey = $derived(`holyarrs-genre-banner:${session.s.id ?? ''}:${ctx.type}`);
+	const bannerName = $derived.by(() => {
+		try {
+			return localStorage.getItem(bannerKey) ?? '';
+		} catch {
+			return ''; // Storage off: hold the place.
+		}
+	});
 	const bannerOn = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !!favourite && ((bannerPending && bannerName !== '0') || bannerPicks.length >= 5));
 	const bannerHold = $derived(bannerLayout > 0 && !ctx.genreOn && ctx.type !== 'music' && !ctx.titlesLoaded && bannerName !== '0');
 	$effect(() => {
 		if (!ctx.titlesLoaded || !ctx.headLoaded || bannerPending || ctx.genreOn || ctx.type === 'music') return;
 		try {
-			localStorage.setItem('holyarrs-genre-banner', bannerOn && favourite ? favourite.name : '0');
+			localStorage.setItem(bannerKey, bannerOn && favourite ? favourite.name : '0');
 		} catch {
 			/* Storage off. */
 		}

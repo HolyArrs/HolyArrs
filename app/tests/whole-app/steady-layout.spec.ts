@@ -7,11 +7,11 @@ const places = (page: Page, sel: string) => page.locator(sel).evaluateAll((els) 
 test('the Library toolbar stays put when the view changes', async ({ page }) => {
 	await signIn(page, owner());
 	await page.goto('/library?kind=movie');
-	const parts = '[data-testid="library-view"] button[role="radio"], #library-find, [data-testid="library-find"]';
+	const parts = '.toolbar.topbar :is(button, a, input)';
 	const views = page.getByRole('radiogroup', { name: 'View' });
 	await views.getByRole('radio', { name: 'Rows' }).click();
 	const before = await places(page, parts);
-	expect(before.length).toBeGreaterThan(4);
+	expect(before.length).toBeGreaterThan(8);
 	for (const name of ['Banners', 'Posters', 'Overview', 'Rows']) {
 		await views.getByRole('radio', { name }).click();
 		await expect.poll(() => places(page, parts), { message: name }).toEqual(before);

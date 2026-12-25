@@ -97,7 +97,9 @@
 		for (const k of kind === 'artist' ? (['artist'] as const) : (['all', 'movie', 'show'] as const)) savedViews.set(`library.view.${k}`, v);
 	}
 
-	let listWidth = $state(startWidth(dlTop.collapsed));
+	// Sorted by name, the letter rail takes its strip beside the list from the first frame.
+	const railAtStart = untrack(() => sort.key === 'name' && !groupSets);
+	let listWidth = $state(startWidth(dlTop.collapsed) - (railAtStart ? 38 : 0));
 	let columns = $state<Column[]>(columnsFor('movie'));
 	let cutIds = $state<string[]>([]);
 	$effect(() => {

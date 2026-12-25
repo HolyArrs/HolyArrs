@@ -14,6 +14,7 @@
 	import { untrack, type Snippet } from 'svelte';
 	import { to } from '../core/paths.ts';
 	import { api } from '../core/api.ts';
+	import { session } from '../core/session.svelte.ts';
 
 	// "Top on your services": one row with one chip per streaming service, one picked at a time. Every service's list comes in one answer, so switching chips never waits on the network.
 	let {
@@ -48,8 +49,8 @@
 	let genreAnswer = $state<TopAnswer | null>(null);
 	let loading = $state(true);
 	// Some regions have no list. After one empty answer the row stops holding a place it would only give up again.
-	// Kept per list: another region or media type may well have one.
-	const emptyKey = $derived(`holyarrs.top-services-empty:${serviceTopPath(type, region)}`);
+	// Kept per person and list: another person, region or media type may well have one.
+	const emptyKey = $derived(`holyarrs.top-services-empty:${session.s.id ?? ''}:${serviceTopPath(type, region)}`);
 	const hold = $derived.by(() => { try { return localStorage.getItem(emptyKey) !== '1'; } catch { return true; } });
 	const chips = $derived(serviceChips(answer?.services ?? [], used));
 	const row = $derived<ServiceTopRow | undefined>(chips.find((c) => c.service === picked) ?? chips[0]);

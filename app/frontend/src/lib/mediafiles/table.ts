@@ -187,7 +187,10 @@ export function fitColumns(cols: Column[], room: number, widthOf: (c: Column) =>
 	if (kept) {
 		const all = fitColumns(cols, room, widthOf, gap);
 		if (all.shown.includes(kept)) return all;
-		const rest = fitColumns(cols.filter((c) => c !== kept), room - widthOf(kept) - gap, widthOf, gap).shown;
+		const left = room - widthOf(kept) - gap;
+		const others = cols.filter((c) => c !== kept);
+		// With no room for both, the sorted column shows alone.
+		const rest = others.length && left >= widthOf(others[0]) + gap ? fitColumns(others, left, widthOf, gap).shown : [];
 		return { shown: cols.filter((c) => c === kept || rest.includes(c)), cut: cols.filter((c) => c !== kept && !rest.includes(c)) };
 	}
 	let i = 0;

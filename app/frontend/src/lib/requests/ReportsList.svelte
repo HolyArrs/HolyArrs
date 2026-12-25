@@ -265,7 +265,7 @@
 					<button type="button" class="open" aria-label={t('requests.reports.openReport', { title: titleLine(r) })} aria-haspopup="dialog" onclick={() => show(r)}></button>
 					<a class="cl-go" href={to(reportHref(r))} aria-label={t('requests.reports.pageFor', { name: r.title_name })} title={t('requests.reports.openTitle')}><Icon name="arrowUpRight" size={16} /></a>
 					<div class="ban" class:noart={!wide && !r.poster}>
-						{#if wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{:else if r.poster}<span class="ban-img" class:soft={r.title_kind !== 'artist'} aria-hidden="true" style:background-image={`url("${poster(r)}")`}></span>{/if}
+						{#if wide}{#key wide}<img class="ban-img" src={wide} alt="" loading="lazy" decoding="async" onerror={(e) => ((e.currentTarget as HTMLImageElement).hidden = true)} />{/key}{:else if r.poster}<span class="ban-img" class:soft={r.title_kind !== 'artist'} aria-hidden="true" style:background-image={`url("${poster(r)}")`}></span>{/if}
 					</div>
 					<div class="top">
 						<div class="ban-cap">

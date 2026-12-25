@@ -21,7 +21,11 @@
 	});
 	onMount(() => {
 		untrack(reload);
-		return feed.watch(reload);
+		const stop = feed.watch(reload);
+		return () => {
+			stop();
+			ready = false;
+		};
 	});
 
 	// Why a row failed, in a few plain groups.

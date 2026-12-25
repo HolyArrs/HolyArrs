@@ -355,7 +355,7 @@
 		}
 		const tabbed = ['/', '/explore', '/library', '/search', '/requests'];
 		const elsewhere = !tabbed.some((h) => (h === '/' ? path === '/' : path === h || path.startsWith(h + '/')));
-		list.push({ label: manager ? t('frame.nav.manage') : t('frame.layout.more'), icon: manager ? 'inbox' : 'more', current: elsewhere, dot: tabReasons.length > 0 && (settingsAttention || true), onclick: () => (moreOpen = true) });
+		list.push({ label: manager ? t('frame.nav.manage') : t('frame.layout.more'), icon: manager ? 'inbox' : 'more', current: elsewhere, dot: tabReasons.some((r) => r.tone === 'fail') ? 'bad' : tabReasons.length > 0, onclick: () => (moreOpen = true) });
 		return list;
 	});
 

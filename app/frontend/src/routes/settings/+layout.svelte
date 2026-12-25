@@ -343,7 +343,7 @@
 	/* Every section is the Library folders pattern: a heading, then one sheet of rows. */
 	.settings-content { grid-template-columns: minmax(0, 1fr) !important; gap: 22px !important; }
 	/* The gap is the only space between cards: a card's own outer margin would add to it and make the rhythm uneven. */
-	.settings-content > :global(*:not(.ui-head, .sr-only, .sx-home, dialog)) { margin-block: 0 !important; }
+	.settings-content > :global(*:not(.ui-head, .sr-only, .sx-home, .sites-link-row, .every, dialog)) { margin-block: 0 !important; }
 	.settings-content :global(section.ui-settings) { padding: 0; border: 0; border-radius: 0; background: none; -webkit-backdrop-filter: none; backdrop-filter: none; box-shadow: none; }
 	.settings-content :global(section.ui-settings > header) { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 10px; padding: 0 6px 8px; border: 0; }
 	.settings-content :global(section.ui-settings > header > div) { display: contents; }

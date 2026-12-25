@@ -131,6 +131,14 @@
 		ro.observe(rowEl);
 		return () => ro.disconnect();
 	});
+	// The speeds come and go with the transfers: the row is fitted again only when it no longer holds them.
+	let stsEl = $state<HTMLElement>();
+	$effect(() => {
+		if (!stsEl) return;
+		const ro = new ResizeObserver(() => rowEl && rowEl.scrollWidth > rowEl.clientWidth + 1 && fit());
+		ro.observe(stsEl);
+		return () => ro.disconnect();
+	});
 	let findOpen = $state(false);
 	let fw = $state<HTMLElement>();
 	function openFind() {
@@ -242,7 +250,7 @@
 		{#if ov >= 1}<div class="cap tail"><span class="tw2" use:tip={t('downloads.dp.more')}><button type="button" class="it side" class:on={fCount > 0} bind:this={ovBtn} aria-haspopup="menu" aria-label={t('downloads.dp.more')} onclick={() => ovBtn && ovMenu?.show(ovBtn)} data-testid="dl-overflow-btn"><span class="ic"><Icon name="more" size={20} /></span></button></span><TopMenu bare bind:this={ovMenu} label={t('downloads.dp.more')} items={ovItems} /></div>{:else}<div class="cap tail" class:io={ioT}>{#if matchBar.count}<span class="tw2" use:tip={matchBar.words}><button type="button" class="it stk mt" aria-label={matchBar.words} onclick={() => matchBar.open?.()} data-testid="dl-match-open"><span class="ic cn"><Icon name="tag" size={20} /><b class="fq" data-testid="dl-match-count">{matchBar.count}</b></span><span class="lb"><span class="tx">{t('downloads.cm.match')}</span></span></button></span>{/if}<button type="button" class="it fl stk more" class:on={fCount > 0} title={ioT ? t('downloads.bar.filters') : undefined} aria-haspopup="dialog" aria-label={fCount ? t('downloads.bar.filtersOn', { count: fCount }) : t('downloads.bar.filters')} onclick={() => (fOpen = true)} data-testid="dl-more-filters">
 				<span class="ic" class:cn={fCount > 0}><Icon name="sliders" size={20} />{#if fCount}<b class="fq" data-testid="dl-bar-filters-count">{fCount}</b>{/if}</span><span class="lb">{t('downloads.bar.filters')}</span>
 			</button></div>{/if}
-		{#if tabsOn && statusSnip}<div class="cap sts">{@render statusSnip(hs)}</div>{/if}
+		{#if tabsOn && statusSnip}<div class="cap sts" bind:this={stsEl}>{@render statusSnip(hs)}</div>{/if}
 	</div>
 	<div class="pbar" data-testid="dl-phonebar">
 		{#if addAct && !watch}<button type="button" class="pbn add" onclick={() => addAct.run?.()} aria-label={actionName(addAct)} data-testid="dl-phone-add"><Icon name="plus" size={18} /><span>{t('downloads.bar.add')}</span></button>{/if}

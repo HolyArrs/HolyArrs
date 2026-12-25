@@ -31,6 +31,7 @@
 	.filter-seg { position: relative; display: flex; align-items: center; flex: none; padding-block: 3px; padding-inline: 6px 3px; margin-inline-start: 2px; }
 	/* Filters fit movies and shows only: elsewhere the button dims in place, so the tabs never slide. */
 	.filter-seg.off { opacity: .35; }
+	.filter-seg.off :global(.cnt) { visibility: hidden; }
 	.filter-seg::before { content: ''; position: absolute; inset-inline-start: 0; top: 50%; width: 1px; height: 18px; transform: translateY(-50%); background: color-mix(in srgb, var(--text) 18%, transparent); }
 	.pillbox > .filter-seg:first-child { margin-inline-start: 0; padding: 3px; } .pillbox > .filter-seg:first-child::before { display: none; }
 	@media (max-width: 767px) { .pillbox { flex: 1 1 auto; } .types :global(.ui-seg) { display: flex; width: 100%; } .types :global(.ui-seg button) { padding: 4px 8px; gap: 5px; } }

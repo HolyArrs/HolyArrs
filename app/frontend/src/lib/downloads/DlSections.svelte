@@ -397,7 +397,7 @@
 		if (e.key === 'Escape' && subOn) {
 			e.preventDefault();
 			chooseSub(subOn);
-			(e.currentTarget as HTMLElement).querySelector<HTMLElement>('.pw.on .tab')?.focus();
+			colEl?.querySelector<HTMLElement>('.pw.on .tab')?.focus();
 			return;
 		}
 		if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
@@ -557,8 +557,8 @@
 {/snippet}
 <!-- The picked tab's own steps come after every tab (on a phone, on their own line), so opening them never moves a tab. -->
 {#snippet steps()}
-	{#each subs as x (x.key)}
-		<button type="button" role="tab" class="stab" class:on={subOn === x.key} aria-selected={subOn === x.key} tabindex="-1" data-nav onclick={() => chooseSub(x.key)} data-testid="dl-subseg-item" data-key={x.key} data-count={x.count}>{x.label}<b>{x.count}</b></button>
+	{#each subs as x, i (x.key)}
+		<button type="button" role="tab" class="stab" class:on={subOn === x.key} aria-selected={subOn === x.key} tabindex={!deskBar && (subOn ? subOn === x.key : i === 0) ? 0 : -1} data-nav onclick={() => chooseSub(x.key)} data-testid="dl-subseg-item" data-key={x.key} data-count={x.count}>{x.label}<b>{x.count}</b></button>
 	{/each}
 {/snippet}
 <svelte:window onpointerdown={cols.outside} onkeydown={listKey} />

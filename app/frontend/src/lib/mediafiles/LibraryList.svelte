@@ -74,10 +74,11 @@
 	const rowW = (c: Column) => colPx(c);
 	// All mixes kinds, so its rows show the status, and the score only while sorted by it.
 	const rowPool = $derived(kind === 'all' ? [columnsFor('movie')[0], ...factCols.filter((c) => c.id === 'score' && sort.key === 'score')] : chosenCols);
+	const sortedCol = $derived(rowPool.find((c) => columnSort[c.id] === sort.key)?.id);
 	const rowFit = $derived.by(() => {
 		const room = listWidth - 10 - 52 - 190 - 26 - actsW - 12 * 3 - (selecting ? 28 + 12 : 0);
-		const fit = fitColumns(rowPool, room, rowW, 12, sort.key);
-		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW, 12, sort.key) : fit;
+		const fit = fitColumns(rowPool, room, rowW, 12, sortedCol);
+		return fit.cut.length ? fitColumns(rowPool, room - 28 - 12, rowW, 12, sortedCol) : fit;
 	});
 	const rowCols = $derived(rowFit.shown);
 	const rowCut = $derived(rowFit.cut.length);
