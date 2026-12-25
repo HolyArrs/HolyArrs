@@ -64,6 +64,13 @@ func folderKindOf(kind string) (string, error) {
 	return "movie", ErrNotMovieFolder
 }
 
+// FolderKind is the Library folder kind a Title kind lives in: an artist's
+// is a music folder.
+func FolderKind(titleKind string) string {
+	kind, _ := folderKindOf(titleKind)
+	return kind
+}
+
 // PlanMove works out moving a Title's main Version into another Library
 // folder (other Versions keep their own folders). Nothing on disk changes.
 func PlanMove(ctx context.Context, db database.Querier, lister database.Lister, titleID, folderID int64) ([]MovePlan, error) {

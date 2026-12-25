@@ -126,7 +126,7 @@ func (r *run) title(it Item) (string, string) {
 	// says the same.
 	lfID := r.id("SELECT id FROM library_folders WHERE path = ?", filepath.Clean(lib))
 	if lfID == 0 && isDir(lib) {
-		if r.dry && !r.foldersOff && slices.Contains(r.coming[t.Kind], filepath.Clean(lib)) {
+		if r.dry && !r.foldersOff && slices.Contains(r.coming[library.FolderKind(t.Kind)], filepath.Clean(lib)) {
 			lfID = -1 // the folder itself comes over in this same run
 		} else {
 			r.attn, r.attnFolder = AttnUnchecked, filepath.ToSlash(filepath.Clean(lib))
