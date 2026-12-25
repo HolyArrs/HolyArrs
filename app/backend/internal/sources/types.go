@@ -37,6 +37,9 @@ type OldApps interface {
 	CanMakeKeys() bool
 	// KeySides says which sides (sonarr, radarr) already have a key.
 	KeySides(ctx context.Context) (map[string]bool, error)
+	// FileKeySides says which sides have a key from the config file, which
+	// a new key would remove and so stop the next start.
+	FileKeySides(ctx context.Context) (map[string]bool, error)
 	MakeKey(r *http.Request, side string) (string, error)
 	DeleteKey(r *http.Request, side string) error
 	On(ctx context.Context) bool

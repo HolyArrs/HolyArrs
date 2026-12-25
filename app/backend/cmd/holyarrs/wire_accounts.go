@@ -3,6 +3,7 @@ package main
 import (
 	"context"
 	"errors"
+	"log"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
@@ -35,7 +36,26 @@ func startAuth(ctx context.Context, s *database.Store, vault *secrets.Vault, c c
 		au.Close()
 		return nil, nil, err
 	}
+	if err := applyFileArrKeys(ctx, au, file, c.SafeMode); err != nil {
+		au.Close()
+		return nil, nil, err
+	}
 	return au, file, nil
+}
+
+// applyFileArrKeys sets the file's old-app keys. They are set here, not with
+// the rest of the file, as a key a person removed must stop the start with
+// the same page as a bad owner variable. Safe mode leaves them, as it leaves
+// the rest of the file, so a refused key never blocks the way back in.
+func applyFileArrKeys(ctx context.Context, au *accounts.Auth, file *setupmod.ConfigFile, safe bool) error {
+	if file == nil || file.OldAppKeys() == nil {
+		return nil
+	}
+	if safe {
+		log.Printf("config file: old_app_keys not applied in safe mode")
+		return nil
+	}
+	return au.ApplyFileArrKeys(ctx, file.OldAppKeys())
 }
 
 // authRefused holds the plain failure page for an owner or API key variable a

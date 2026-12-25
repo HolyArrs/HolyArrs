@@ -190,6 +190,39 @@ test('the Connect card fits a phone and passes the accessibility check', async (
 	await page.setViewportSize({ width: 1280, height: 720 });
 });
 
+// A key from the config file is never replaced by connecting Prowlarr: the
+// card asks for that key and offers no new one. Another existing key still
+// offers one. Prowlarr's answers stand in, as no Prowlarr runs here.
+test('connecting Prowlarr asks for a key from the config file and offers no new one', async () => {
+	let fromFile = true;
+	await page.route('**/api/v1/bridges', (r) =>
+		r.request().method() !== 'POST'
+			? r.fallback()
+			: r.fulfill({ status: 409, json: fromFile
+				? { error: "HolyArrs's config file sets the arr key for this, and a new one would stop HolyArrs at its next start. Type the key from the file.", need: 'keys', sides: ['sonarr'], from_file: true }
+				: { error: 'HolyArrs already has an arr key for this.', need: 'keys', sides: ['sonarr'] } }));
+	try {
+		for (const file of [true, false]) {
+			fromFile = file;
+			await page.goto('/settings/sources');
+			const card = page.locator('#connect-bridge');
+			await card.getByTestId('bridge-start').click();
+			await card.getByText('Prowlarr', { exact: true }).click();
+			await card.locator('#br-url').fill('http://192.168.1.10:9696');
+			await card.locator('#br-key:visible').fill('0123456789abcdef0123456789abcdef');
+			const callback = card.getByLabel('HolyArrs address');
+			if (await callback.isVisible()) await callback.fill('http://192.168.1.5:6262');
+			await card.getByTestId('bridge-connect').click();
+			await expect(card.getByTestId('bridge-keys')).toBeVisible();
+			await expect(card.locator('#br-key-sonarr')).toBeVisible();
+			await expect(card.getByTestId('bridge-new-keys')).toHaveCount(file ? 0 : 1);
+			if (file) await expect(card.getByTestId('bridge-result')).toContainText('Type the key from the file');
+		}
+	} finally {
+		await page.unroute('**/api/v1/bridges');
+	}
+});
+
 // A Source tied to a Downloader that was later removed goes back to any
 // Downloader, and its settings say so.
 test('a Source whose chosen Downloader is gone says so and goes back to any', async () => {

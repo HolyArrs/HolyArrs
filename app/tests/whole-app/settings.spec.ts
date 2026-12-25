@@ -385,3 +385,31 @@ test('Requests from Seerr and Overseerr: switch on, make a key shown once, remov
 	await card.getByTestId('seerr-on').uncheck();
 	await expect(card.getByTestId('seerr-side-sonarr')).toHaveCount(0);
 });
+
+test('Requests from Seerr and Overseerr: a key from the config file says so, and its removal warns', async () => {
+	// A key from old_app_keys needs a restart with a config file, so the
+	// answer is given one; the card only reads from_file.
+	await page.route('**/api/v1/settings/old-app-api', async (r) => {
+		if (r.request().method() !== 'GET') return r.fallback();
+		const res = await r.fetch();
+		const body = await res.json();
+		body.enabled = true;
+		for (const s of body.sides) if (s.side === 'sonarr') s.key = { side: 'sonarr', hint: '…9c1e', owner: 'owner', owner_active: true, created_at: '2026-01-01T00:00:00Z', from_file: true };
+		await r.fulfill({ response: res, json: body });
+	});
+	try {
+		await page.goto('/settings/api');
+		const card = page.locator('#seerr-card');
+		await expect(card.getByTestId('seerr-from-file-sonarr')).toContainText('Set by the config file');
+		await expect(card.getByTestId('seerr-from-file-radarr')).toHaveCount(0);
+		await card.getByTestId('seerr-side-sonarr').getByRole('button', { name: 'Remove key' }).click();
+		await expect(page.getByTestId('ask-text')).toContainText('will not start again until you put a new key in the file');
+		await page.getByTestId('ask-no').click();
+		await card.getByTestId('seerr-side-sonarr').getByRole('button', { name: 'New key' }).click();
+		await expect(page.getByTestId('ask-text')).toContainText('will not start again until you put a new key in the file');
+		await page.getByTestId('ask-no').click();
+		await expect(card.getByTestId('seerr-fresh')).toHaveCount(0);
+	} finally {
+		await page.unroute('**/api/v1/settings/old-app-api');
+	}
+});

@@ -87,6 +87,23 @@ func (o oldApps) KeySides(ctx context.Context) (map[string]bool, error) {
 	return out, nil
 }
 
+func (o oldApps) FileKeySides(ctx context.Context) (map[string]bool, error) {
+	out := map[string]bool{}
+	if o.a.s.Auth == nil {
+		return out, nil
+	}
+	ks, err := o.a.s.Auth.ArrKeys(ctx)
+	if err != nil {
+		return nil, err
+	}
+	for _, k := range ks {
+		if k.FromFile {
+			out[k.Side] = true
+		}
+	}
+	return out, nil
+}
+
 func (o oldApps) MakeKey(r *http.Request, side string) (string, error) {
 	return o.a.s.Auth.MakeArrKey(r, side)
 }

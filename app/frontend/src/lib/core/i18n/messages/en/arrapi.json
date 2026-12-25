@@ -21,6 +21,8 @@
 	"arrapi.seerr.urlBase": "URL base <code>{path}</code>, with HolyArrs's address and port.",
 	"arrapi.seerr.keyUsed": "Key ending in {hint}, made by {owner}, last used {ago}.",
 	"arrapi.seerr.keyNew": "Key ending in {hint}, made by {owner}, not used yet.",
+	"arrapi.seerr.fromFile": "Set by the config file. Change it there: a key removed or replaced here stops HolyArrs at its next start until the file names a new one.",
+	"arrapi.seerr.fileConfirm": "This key is set by the config file. HolyArrs will not start again until you put a new key in the file. Go on?",
 	"arrapi.seerr.ownerOff": "{owner}'s account is off or may no longer manage the Library, so this key is refused. Make a new one.",
 	"arrapi.seerr.noKey": "No key",
 	"arrapi.seerr.urlCopied": "URL base copied",

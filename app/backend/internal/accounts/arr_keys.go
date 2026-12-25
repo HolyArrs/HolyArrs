@@ -105,6 +105,9 @@ type ArrKeyView struct {
 	OwnerOK    bool    `json:"owner_active"` // false: the maker's account is off, so the key is refused
 	CreatedAt  string  `json:"created_at"`
 	LastUsedAt *string `json:"last_used_at,omitempty"`
+	// FromFile: the key came from the config file's old_app_keys. Removing
+	// or replacing it stops the next start until the file names a new one.
+	FromFile bool `json:"from_file"`
 }
 
 // ArrKeys lists the sides that have a key.
