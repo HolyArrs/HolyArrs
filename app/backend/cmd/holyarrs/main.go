@@ -637,6 +637,7 @@ func serve(ctx context.Context, c config, o runOpts) error {
 		return nil
 	}
 	sender := &alerts.Sender{Store: s, Vault: vault, Lang: func(ctx context.Context) string { return accounts.OwnerLanguage(ctx, s.Read()) },
+		People:   func(ctx context.Context) ([]alerts.ReaderPerson, error) { return requests.ReaderPeople(ctx, s.Read()) },
 		Pictures: hosted.Service.Base() + "/metadata/v1/img"}
 	sender.Tap = func(m alerts.Message) { tellPlugins(pluginEvents.Load(), m) }
 	sender.Watch(ctx)

@@ -732,3 +732,66 @@ func TestPersonQualitiesOverHTTP(t *testing.T) {
 	}
 	r.ana.call("POST", "/api/v1/asks", `{"id":"tmdb:693134","quality":"4k"}`, 400)
 }
+
+// The owner turns somebody on for emails from plugins; they see the switch in
+// My account from then on, and nobody but the owner sees the list.
+//
+// route: GET /api/v1/plugin-readers
+// route: PUT /api/v1/plugin-readers
+// route: DELETE /api/v1/plugin-readers/{id}
+func TestPluginReadersOverHTTP(t *testing.T) {
+	t.Parallel()
+	r := newAskRig(t)
+	const list, mine = "/api/v1/plugin-readers", "/api/v1/my/alerts"
+	mail := `{"email":"ana@example.test","discord_id":""`
+	r.ana.call("GET", list, "", 403)
+	r.ana.call("PUT", list, `{"address":"x@example.test"}`, 403)
+	if b := r.ana.call("PUT", mine, mail+`,"plugin_email":true}`, 200); strings.Contains(string(b), "plugin_email") {
+		t.Fatalf("a person sees the switch before the owner turned it on: %s", b)
+	}
+	var v struct{ Readers []alerts.Reader }
+	ana := func(b []byte) alerts.Reader {
+		t.Helper()
+		if err := json.Unmarshal(b, &v); err != nil {
+			t.Fatal(err)
+		}
+		for _, x := range v.Readers {
+			if x.Address == "ana@example.test" {
+				return x
+			}
+		}
+		t.Fatalf("not in the list: %s", b)
+		return alerts.Reader{}
+	}
+	x := ana(r.owner.call("GET", list, "", 200))
+	if x.On || x.UserID == 0 {
+		t.Fatalf("%+v", x)
+	}
+	r.owner.call("PUT", list, `{"user_id":`+itoa(x.UserID)+`,"on":true}`, 200)
+	if b := r.ana.call("GET", mine, "", 200); !strings.Contains(string(b), `"plugin_email":true`) {
+		t.Fatalf("%s", b)
+	}
+	// Saving something else, as an older app does, keeps the switch.
+	r.ana.call("PUT", mine, mail+`}`, 200)
+	if !ana(r.owner.call("GET", list, "", 200)).On {
+		t.Error("saving without the switch turned it off")
+	}
+	r.ana.call("PUT", mine, mail+`,"plugin_email":false}`, 200)
+	if x := ana(r.owner.call("GET", list, "", 200)); x.On || x.LeftAt == nil {
+		t.Errorf("left: %+v", x)
+	}
+	r.owner.call("PUT", list, `{"address":"cy@example.test"}`, 200)
+	b := r.owner.call("PUT", list, `{"address":"CY@example.test"}`, 409)
+	_ = ana(r.owner.call("GET", list, "", 200))
+	last := v.Readers[len(v.Readers)-1]
+	if last.Address != "cy@example.test" || last.On {
+		t.Fatalf("%+v, %s", last, b)
+	}
+	r.owner.call("DELETE", list+"/"+itoa(last.ID), "", 200)
+	r.owner.call("DELETE", list+"/"+itoa(last.ID), "", 404)
+	// Somebody whose account is off isn't in the list, so gets nothing.
+	r.owner.call("PUT", "/api/v1/users/"+itoa(x.UserID), `{"state":"disabled"}`, 200)
+	if b := r.owner.call("GET", list, "", 200); strings.Contains(string(b), "ana@example.test") {
+		t.Errorf("a person who is turned off is still in the list: %s", b)
+	}
+}

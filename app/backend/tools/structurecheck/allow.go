@@ -183,6 +183,8 @@ var tableOwner = map[string]string{
 	"ask_parts":             "requests",
 	"ask_people":            "requests",
 	"user_ask_settings":     "requests",
+	"plugin_email_sent":     "alerts",
+	"plugin_readers":        "alerts",
 	"messages":              "requests",
 	"reports":               "requests",
 	"follows":               "requests",

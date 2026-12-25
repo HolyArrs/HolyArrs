@@ -408,7 +408,7 @@ var alertMomentOf = map[string]string{"onGrab": alerts.MomentGrab, "onDownload":
 
 // alertMoments are the moments the old app's on-switches turn on, in the
 // order screens show them; nil when the read has none of the switches or
-// all are off (the Alert then speaks for every moment, as before).
+// all are off (the Alert then starts with a new Alert's moments).
 func alertMoments(set map[string]any) []string {
 	on := map[string]bool{}
 	for k, m := range alertMomentOf {

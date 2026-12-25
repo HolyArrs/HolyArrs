@@ -3,20 +3,15 @@ package alerts
 import (
 	"bytes"
 	"context"
-	"crypto/rand"
-	"crypto/tls"
 	"database/sql"
-	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
 	"io"
 	"log"
 	"mime"
-	"net"
 	"net/http"
 	"net/mail"
-	"net/smtp"
 	"net/url"
 	"slices"
 	"strconv"
@@ -73,9 +68,13 @@ const MomentPlugin = "plugin_message"
 // the staff; an Alert carries it only when the owner ticks it.
 const MomentSummary = "daily_summary"
 
+// MomentPluginEmail is an email a plugin wrote itself (alerts.email). It goes
+// one by one to the readers the owner turned on, never to the staff addresses.
+const MomentPluginEmail = "plugin_email"
+
 // Moments lists the moments in the order screens show them.
 var Moments = []string{MomentWaiting, MomentApproved, MomentTurnedDown, MomentReady, MomentNewEpisodes, MomentNewAlbums,
-	MomentReported, MomentFixed, MomentGrab, MomentDownloaded, MomentDownloadFailed, MomentImport, MomentRename, MomentAdd, MomentDelete, MomentArtwork, MomentHealth, MomentDecision, MomentSubtitle, MomentPlugin, MomentSummary}
+	MomentReported, MomentFixed, MomentGrab, MomentDownloaded, MomentDownloadFailed, MomentImport, MomentRename, MomentAdd, MomentDelete, MomentArtwork, MomentHealth, MomentDecision, MomentSubtitle, MomentPlugin, MomentSummary, MomentPluginEmail}
 
 // Person is someone a message is about, with where Alerts reach them.
 type Person struct {
@@ -242,7 +241,12 @@ type Sender struct {
 	// ({server}/metadata/v1/img) for album covers and artist photos; "" sends none.
 	Pictures string
 
+	// People lists who has an account and isn't turned off, by name.
+	People func(ctx context.Context) ([]ReaderPerson, error)
+
 	wg sync.WaitGroup
+	// keyMu guards making the key of the ids plugins get.
+	keyMu sync.Mutex
 }
 
 // dialer connects only to public addresses unless the Alert may reach the
@@ -696,95 +700,8 @@ func (s *Sender) email(ctx context.Context, a domain.Alert, m Message) error {
 }
 
 func (s *Sender) emailTo(ctx context.Context, a domain.Alert, m Message, to []string) error {
-	if a.SMTPHost == "" || a.SMTPPort < 1 || a.SMTPPort > 65535 || !CheckAddress(a.SMTPFrom) {
-		return ErrSMTP
-	}
-	pass, err := s.secret(ctx, a.PasswordSecretID)
-	if err != nil {
-		return err
-	}
-	addr := net.JoinHostPort(a.SMTPHost, strconv.Itoa(a.SMTPPort))
-	d := dialer(a)
-	var conn net.Conn
-	tc := &tls.Config{ServerName: a.SMTPHost, MinVersion: tls.VersionTLS12}
-	if a.SMTPSecurity == "tls" {
-		conn, err = d.DialContext(ctx, "tcp", addr)
-		if err == nil {
-			tconn := tls.Client(conn, tc)
-			if err = tconn.HandshakeContext(ctx); err != nil {
-				conn.Close()
-			}
-			conn = tconn
-		}
-	} else {
-		conn, err = d.DialContext(ctx, "tcp", addr)
-	}
-	if err != nil {
-		if errors.Is(err, outbound.ErrMetadataRefused) {
-			return fail("the address is a cloud metadata address, which HolyArrs never connects to", err)
-		}
-		if errors.Is(err, outbound.ErrAddressRefused) {
-			return fail("mail server is on the local network, which this Alert may not reach", err)
-		}
-		return again("mail server did not answer", err)
-	}
-	deadline := time.Now().Add(30 * time.Second)
-	if d, ok := ctx.Deadline(); ok && d.Before(deadline) {
-		deadline = d
-	}
-	_ = conn.SetDeadline(deadline)
-	stopCancel := context.AfterFunc(ctx, func() { _ = conn.Close() })
-	defer stopCancel()
-	c, err := smtp.NewClient(conn, a.SMTPHost)
-	if err != nil {
-		conn.Close()
-		return again("mail server did not greet", err)
-	}
-	defer c.Close()
-	if a.SMTPSecurity == "starttls" {
-		if err := c.StartTLS(tc); err != nil {
-			return fail("mail server refused a secure link", err)
-		}
-	}
-	if a.SMTPUser != "" {
-		if err := c.Auth(smtp.PlainAuth("", a.SMTPUser, pass, a.SMTPHost)); err != nil {
-			return fail("mail server refused the sign-in", err)
-		}
-	}
-	if err := c.Mail(a.SMTPFrom); err != nil {
-		return fail("mail server refused the From address", err)
-	}
-	for _, x := range to {
-		if err := c.Rcpt(x); err != nil {
-			return fail("mail server refused a recipient", err)
-		}
-	}
-	w, err := c.Data()
-	if err != nil {
-		return fail("mail server refused the message", err)
-	}
-	id := make([]byte, 12)
-	_, _ = rand.Read(id)
-	var b strings.Builder
-	fmt.Fprintf(&b, "From: HolyArrs <%s>\r\n", a.SMTPFrom)
-	fmt.Fprintf(&b, "To: %s\r\n", strings.Join(to, ", "))
-	// An episode name can hold anything (subjectHeader).
-	fmt.Fprintf(&b, "Subject: %s\r\n", subjectHeader(m.Subject))
-	fmt.Fprintf(&b, "Date: %s\r\n", time.Now().UTC().Format(time.RFC1123Z))
-	fmt.Fprintf(&b, "Message-ID: <%s@holyarrs>\r\n", hex.EncodeToString(id))
-	b.WriteString("MIME-Version: 1.0\r\nContent-Type: text/plain; charset=utf-8\r\nContent-Transfer-Encoding: 8bit\r\n\r\n")
-	// The DATA writer doubles leading dots and ends lines with CRLF.
-	b.WriteString(strings.ReplaceAll(m.Text, "\r", "") + "\n")
-	if _, err := io.WriteString(w, b.String()); err != nil {
-		return fail("mail server refused the message", err)
-	}
-	if err := w.Close(); err != nil {
-		return fail("mail server refused the message", err)
-	}
-	if err := c.Quit(); err != nil {
-		return fail("mail server did not say goodbye", err)
-	}
-	return nil
+	_, err := s.deliver(ctx, a, to, 30*time.Second, func() string { return plainMail(a, m, to) })
+	return err
 }
 
 func (s *Sender) lang(ctx context.Context) string {

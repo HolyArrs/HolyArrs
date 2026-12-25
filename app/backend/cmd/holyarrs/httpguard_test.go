@@ -9,6 +9,7 @@ import (
 	"testing"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/accounts"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/alerts"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/plugins"
 )
 
@@ -66,8 +67,8 @@ func TestStallGuardPassesFlushAndHijack(t *testing.T) {
 	}
 }
 
-// A picture between the app-wide limit and the picture limit reaches the
-// picture handler instead of being refused early.
+// A picture, or an email from a plugin, between the app-wide limit and its own
+// limit reaches its handler instead of being refused early.
 func TestLimitBodiesLetsLargerAvatarThrough(t *testing.T) {
 	var got int64
 	h := limitBodies(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
@@ -75,14 +76,16 @@ func TestLimitBodiesLetsLargerAvatarThrough(t *testing.T) {
 		got = n
 	}))
 	size := int64(3 << 20)
-	req := httptest.NewRequest(http.MethodPut, accounts.AvatarUploadPath, bytes.NewReader(make([]byte, size)))
-	rec := httptest.NewRecorder()
-	h.ServeHTTP(rec, req)
-	if rec.Code != http.StatusOK || got != size {
-		t.Fatalf("avatar of %d bytes: status %d, read %d", size, rec.Code, got)
+	for method, path := range map[string]string{http.MethodPut: accounts.AvatarUploadPath, http.MethodPost: alerts.PluginEmailPath} {
+		got = 0
+		rec := httptest.NewRecorder()
+		h.ServeHTTP(rec, httptest.NewRequest(method, path, bytes.NewReader(make([]byte, size))))
+		if rec.Code != http.StatusOK || got != size {
+			t.Fatalf("%s with %d bytes: status %d, read %d", path, size, rec.Code, got)
+		}
 	}
-	req = httptest.NewRequest(http.MethodPost, "/api/v1/other", bytes.NewReader(make([]byte, size)))
-	rec = httptest.NewRecorder()
+	req := httptest.NewRequest(http.MethodPost, "/api/v1/other", bytes.NewReader(make([]byte, size)))
+	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, req)
 	if rec.Code != http.StatusRequestEntityTooLarge {
 		t.Fatalf("other path: status %d, want 413", rec.Code)

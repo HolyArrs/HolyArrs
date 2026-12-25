@@ -338,6 +338,8 @@
 	"accounts.account.pushoverHint": "At the top of your pushover.net dashboard.",
 	"accounts.account.newEpisodes": "New episodes",
 	"accounts.account.newEpisodesHint": "Shows you requested, at most hourly",
+	"accounts.account.pluginEmail": "Emails from plugins",
+	"accounts.account.pluginEmailHint": "Such as a newsletter from the owner of this server",
 	"accounts.account.newEpisodesSr": "New episodes of shows I requested",
 	"accounts.account.following": "Following",
 	"accounts.account.followingHint": "Follow from a title page.",

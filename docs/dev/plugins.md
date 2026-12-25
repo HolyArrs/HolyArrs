@@ -485,6 +485,45 @@ A [plugin page](#plugin-pages) can't get the link. It asks HolyArrs to play inst
 
 `alerts.webhooks.send`. `POST /api/v1/plugin-hooks/notify` with `{"subject": "...", "text": "..."}` sends a message through every Alert that has plugin messages ticked, with your plugin named in the subject. `subject` is needed, up to 100 characters; `text` up to 1000; no `<` or `>`. It answers `204`, `429` after 20 messages in an hour, or `502` if sending failed.
 
+### Email
+
+`alerts.email`. Sends an email your plugin wrote, with HTML and pictures, through the owner's email Alert. The owner ticks **Emails from plugins** on an email Alert, which sends them, and turns on the people who get them. Your plugin gets an id for each. It doesn't get the addresses, the mail server or the password from this permission. (`alerts.read` is another matter: it reads the Alerts with their mail server and staff addresses, without the password. Ask for it only if you need it.) All plugins with this permission write to the same people.
+
+`GET /api/v1/plugin-hooks/email` says whether you can send:
+
+```json
+{"ready": true, "why": "", "recipients": ["5f0c2a91d7be4438"], "owner": "5f0c2a91d7be4438", "left_out": 0, "left_today": 97, "max_bytes": 5242880}
+```
+
+`why` is `no_alert` (no Alert that is on has it ticked) or `no_recipients` (the owner has turned on nobody). An id belongs to your plugin and stays the same for a person, also when their address changes. `owner` is the id whose address is the owner's own (**My account**), or `""` when it isn't one of the recipients: send a test or a preview to nobody else. `left_out` is how many came after the first 50. People can leave at any time, so ask for the list before each round. An address two people share is in it once: when the first of them leaves, it comes back with the id of the other one, and can get the same email twice.
+
+`POST /api/v1/plugin-hooks/email` sends one email to one recipient. The answer can take 2 minutes with a slow mail server, so give the call that long:
+
+```json
+{
+  "send_id": "2026-w52",
+  "to": "5f0c2a91d7be4438",
+  "from_name": "What's new",
+  "subject": "New this week",
+  "text": "Two new movies ...",
+  "html": "<p>Two new movies</p><img src=\"cid:p1\" alt=\"\">",
+  "pictures": [{"id": "p1", "type": "image/jpeg", "data": "<base64>"}]
+}
+```
+
+| `result` | What happened | What to do |
+| --- | --- | --- |
+| `sent` | The mail server took it | Go on |
+| `refused` | It said no; `why` is `address`, `from`, `sign_in`, `security`, `local_network` or `message` | Don't repeat it until something changed. After anything but `address`, stop: the others will go the same way |
+| `again` | No answer, or it asked to try later. Nothing went out | Ask again later with the same `send_id` |
+| `unclear` | HolyArrs can't tell: the connection broke after the whole email was handed over, or HolyArrs stopped or couldn't save the result meanwhile. It may have arrived | Go on. It isn't sent again |
+
+- Asking again with the same `send_id` and recipient never sends twice: `sent` and `unclear` answer the same as before, also after a restart. HolyArrs remembers this for 40 days. When the owner removes an address and adds it again, its id changes and that protection starts again. A restored backup also forgets the emails sent after it was made.
+- `text` is needed, up to 100 KB; `html` up to 500 KB. `subject` is up to 200 characters, `from_name` up to 60, without `@`, `<` or `>`. Neither may hold `=?`.
+- Up to 50 pictures, PNG or JPEG, up to 500 KB each. Show one with `cid:` and its id. A request may be up to 5 MB.
+- HolyArrs sets the other headers, among them `List-Unsubscribe` to the Alert's From address and `X-HolyArrs-Plugin` with your plugin's id. It sends your HTML as it is.
+- `429` means that another email is on its way (one goes out at a time for all plugins), or that your plugin reached 100 emails in 24 hours; `Retry-After` says how long to wait. `404` means the recipient is gone: ask for the list again. `413` means too large. While another email is on its way, a large request may also end in a broken connection instead of `429`: ask again a little later.
+
 ## Plugin pages
 
 A plugin with the `pages.add` scope can add its own pages; each opens in a sandboxed frame. The frame fills the whole area under the top bar, edge to edge, and on phones it runs down to the tab bar. HolyArrs adds no padding around it, so give your page its own padding, and let the page itself scroll when its content is taller than the window.

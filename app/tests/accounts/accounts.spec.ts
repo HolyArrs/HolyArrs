@@ -1,6 +1,7 @@
 import { expect, test, type Browser, type Locator, type Page } from '@playwright/test';
 import { createHmac } from 'node:crypto';
-import { openAdvanced, owner, plainForm, signIn, signOut } from '../helpers/helpers.ts';
+import { api } from '../helpers/api.ts';
+import { noSidewaysScroll, openAdvanced, owner, plainForm, signIn, signOut } from '../helpers/helpers.ts';
 import { embyUser, jellyfinPort, mediaUser } from '../fakes/index.mjs';
 
 test.describe.configure({ mode: 'serial' });
@@ -173,6 +174,73 @@ test('a member sees Home, the Library, Search, Requests and My account only', as
 	await ana.goto('/search?q=Dune');
 	await expect(ana.getByRole('heading', { level: 2 }).first()).toBeVisible();
 	await expect(ana.getByRole('button', { name: 'Add' })).toHaveCount(0);
+});
+
+// Emails from plugins: everybody starts off, the owner turns people on, and they can leave by themselves.
+test('the owner picks who gets emails from plugins, and a member leaves', async () => {
+	const call = await api(own);
+	const made = await call('POST', '/alerts', { name: 'House mail', kind: 'email', smtp_host: 'mail.example.org', smtp_port: 587, smtp_security: 'starttls', smtp_from: 'house@example.org', staff_to: 'staff@example.org', moments: ['plugin_email'] });
+	expect(made.ok()).toBe(true);
+	await own.goto('/settings/email');
+	const card = own.getByTestId('plugin-readers');
+	const on = (who: string) => card.getByRole('checkbox', { name: `Emails from plugins for ${who}` });
+	await expect(on('ana')).not.toBeChecked();
+	await expect(on('ana')).toBeDisabled(); // no email yet
+	await expect(on('staff@example.org')).toHaveCount(0);
+
+	await expect(card).toContainText('No email yet');
+	await expect(card.getByRole('link', { name: 'No email yet' }).first()).toHaveAttribute('href', /\/settings\/users$/);
+	const hers = await api(ana);
+	expect((await hers('PUT', '/my/alerts', { email: 'ana@example.org', discord_id: '' })).ok()).toBe(true);
+	await own.reload();
+	await expect(on('ana')).toBeEnabled();
+	await expect(on('ana')).not.toBeChecked();
+	await on('ana').check();
+	await expect(on('ana')).toBeEnabled();
+	await expect(on('ana')).toBeChecked();
+
+	// A refused change puts the switch back to what is stored.
+	await own.route('**/api/v1/plugin-readers', (r) => (r.request().method() === 'PUT' ? r.fulfill({ status: 500, json: { error: 'not now' } }) : r.fallback()));
+	await on('ana').click();
+	await expect(card.getByRole('alert')).toBeVisible();
+	await expect(on('ana')).toBeChecked();
+	await own.unroute('**/api/v1/plugin-readers');
+
+	await card.getByLabel('Another address').fill('no address');
+	await card.getByRole('button', { name: 'Add' }).click();
+	await expect(card.getByRole('alert')).toBeVisible();
+	await card.getByLabel('Another address').fill('friend@example.org');
+	await card.getByRole('button', { name: 'Add' }).click();
+	await expect(on('friend@example.org')).not.toBeChecked();
+	await expect(card.getByRole('alert')).toHaveCount(0);
+	await own.setViewportSize({ width: 390, height: 844 });
+	await noSidewaysScroll(own);
+	await card.screenshot({ path: test.info().outputPath('plugin-readers-phone.png') });
+	await own.setViewportSize({ width: 1280, height: 720 });
+
+	await ana.goto('/settings/my-alerts');
+	await openAdvanced(ana);
+	await expect(ana.getByTestId('plugin-email')).toBeChecked();
+	// She leaves somewhere else meanwhile: saving another field here doesn't bring her back.
+	expect((await hers('PUT', '/my/alerts', { email: 'ana@example.org', discord_id: '', plugin_email: false })).ok()).toBe(true);
+	await ana.locator('#tg-pushover').fill('b'.repeat(30));
+	await ana.locator('#tg-pushover').press('Enter');
+	await expect(ana.getByTestId('plugin-email')).not.toBeChecked();
+	await expect(ana.getByTestId('savebar')).toHaveCount(0);
+	await ana.getByTestId('plugin-email').check();
+	await ana.getByRole('button', { name: 'Save' }).click();
+	await expect(ana.getByTestId('savebar')).toHaveCount(0);
+	await ana.getByTestId('plugin-email').uncheck();
+	await ana.getByRole('button', { name: 'Save' }).click();
+	await expect(ana.getByTestId('savebar')).toHaveCount(0);
+	await own.reload();
+	await expect(card).toContainText('Left by themselves on');
+	await expect(on('ana')).not.toBeChecked();
+
+	await card.getByRole('button', { name: 'Remove' }).click();
+	await expect(on('friend@example.org')).toHaveCount(0);
+	const { id } = await made.json();
+	expect((await call('DELETE', `/alerts/${id}`)).ok()).toBe(true);
 });
 
 test('a member turns on two-factor sign-in and needs a code to sign in', async () => {

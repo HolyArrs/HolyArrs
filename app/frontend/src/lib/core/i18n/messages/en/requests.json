@@ -1,4 +1,6 @@
 {
+	"requests.moment.plugin_email.title": "Emails from plugins",
+	"requests.moment.plugin_email.body": "A plugin you allowed sends an email it wrote itself to the people you turn on under Notifications, Email. Not to the staff.",
 	"requests.moment.plugin_message.title": "Plugin messages",
 	"requests.moment.plugin_message.body": "A plugin you allowed sends a message.",
 	"requests.moment.daily_summary.title": "Daily summary",
