@@ -173,6 +173,7 @@ func (h *AddHandlers) lookupShows(w http.ResponseWriter, r *http.Request) {
 	if source == "tmdb" {
 		res["attribution"] = metadata.Attribution
 	}
+	webserver.CacheHeaders(w, "", false)
 	webserver.WriteJSON(w, http.StatusOK, res)
 }
 

@@ -65,6 +65,21 @@ func applyTitleText(v *TitleView, x metadata.TitleText) {
 	}
 }
 
+// ApplyLibraryCardArt puts a picked card logo and textless backdrop on a
+// Library title view. A titled backdrop is skipped so the logo does not
+// repeat the title text, and a custom-named title keeps its own logo choice.
+func ApplyLibraryCardArt(v *TitleView, p metadata.CardArt) {
+	if v == nil || (v.Kind != "movie" && v.Kind != "show") {
+		return
+	}
+	if p.Logo != "" && !v.CustomName {
+		v.Logo = p.Logo
+	}
+	if p.Art != "" && !p.HasTitle {
+		v.Backdrop = p.Art
+	}
+}
+
 // FillTitleView puts a Library title's name and synopsis in the asking
 // page's language, like FillText for Explore cards. tmdbID is the title's
 // trusted TMDB id; without one, or without kept text, the English record

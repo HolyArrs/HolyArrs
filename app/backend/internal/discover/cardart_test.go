@@ -2,12 +2,17 @@ package discover
 
 import (
 	"context"
+	"database/sql"
+	"net/http"
 	"net/http/httptest"
+	"slices"
+	"sync"
 	"sync/atomic"
 	"testing"
 	"time"
 
 	"github.com/HolyArrs/holyarrs/app/backend/internal/core/database"
+	"github.com/HolyArrs/holyarrs/app/backend/internal/mediafiles"
 	"github.com/HolyArrs/holyarrs/app/backend/internal/metadata"
 	engine "github.com/HolyArrs/holyarrs/app/backend/internal/suggest"
 )
@@ -64,5 +69,119 @@ func TestCardArtCached(t *testing.T) {
 	// The fake lists no images: the pick keeps the known backdrop (name variant).
 	if items[0].Art != "b.jpg" || items[0].Logo != "" || items[0].HasTitle {
 		t.Fatalf("pick: %+v", items[0].CardArt)
+	}
+}
+
+type langImages struct {
+	*metadata.Static
+	mu    sync.Mutex
+	langs []string
+}
+
+func (l *langImages) CardImages(_ context.Context, _, _, lang string) (metadata.CardImages, error) {
+	l.mu.Lock()
+	l.langs = append(l.langs, lang)
+	l.mu.Unlock()
+	en, zh := "en", "zh"
+	cn := "CN"
+	return metadata.CardImages{
+		Backdrops: []metadata.CardImage{{Path: "https://image.tmdb.org/t/p/w780/clean.jpg"}},
+		Logos: []metadata.CardImage{
+			{Path: "https://image.tmdb.org/t/p/w500/en.png", Lang: &en, Vote: 5},
+			{Path: "https://image.tmdb.org/t/p/w500/zh.png", Lang: &zh, Country: &cn, Vote: 3},
+		},
+	}, nil
+}
+
+// Library and Lookup must still queue the requested language when only the
+// English fallback row exists in card_art.
+func TestCardArtQueuesMissingLanguageWhenEnglishCached(t *testing.T) {
+	t.Parallel()
+	s, err := database.Open(t.TempDir(), database.Options{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Cleanup(func() { _ = s.Close() })
+	f := &langImages{Static: metadata.Lab()}
+	c := &CardArt{Store: func() *database.Store { return s }, Metadata: func() metadata.Provider { return f }, Gap: time.Millisecond}
+	wait := func() {
+		for i := 0; i < 500; i++ {
+			if !c.Running() {
+				return
+			}
+			time.Sleep(5 * time.Millisecond)
+		}
+		t.Fatal("card art filler did not finish")
+	}
+
+	// Pre-populate English picks for movie 7 (Library) and movie 8 (Lookup).
+	enReq := httptest.NewRequest(http.MethodGet, "/", nil)
+	c.Lookup(enReq, "movie", map[string]string{"7": "b7.jpg", "8": "b8.jpg"})
+	wait()
+
+	zhReq := httptest.NewRequest(http.MethodGet, "/", nil)
+	zhReq.Header.Set("X-HolyArrs-Language", "zh-cn")
+
+	// Library serves the English fallback immediately and queues zh-cn.
+	titles := []mediafiles.Title{{Kind: "movie", SourceIDs: map[string]string{"tmdb": "7"}, Backdrop: "b7.jpg"}}
+	firstLib := c.Library(zhReq, titles)
+	if firstLib["movie:7"].Logo != "https://image.tmdb.org/t/p/w500/en.png" {
+		t.Fatalf("first Library pick %+v, want English fallback", firstLib["movie:7"])
+	}
+	wait()
+	secondLib := c.Library(zhReq, titles)
+	if secondLib["movie:7"].Logo != "https://image.tmdb.org/t/p/w500/zh.png" {
+		t.Fatalf("second Library pick %+v, want zh-cn logo", secondLib["movie:7"])
+	}
+
+	// Lookup also queues zh-cn when only English is cached.
+	firstLookup := c.Lookup(zhReq, "movie", map[string]string{"8": "b8.jpg"})
+	if firstLookup["8"].Logo != "https://image.tmdb.org/t/p/w500/en.png" {
+		t.Fatalf("first Lookup pick %+v, want English fallback", firstLookup["8"])
+	}
+	wait()
+	secondLookup := c.Lookup(zhReq, "movie", map[string]string{"8": "b8.jpg"})
+	if secondLookup["8"].Logo != "https://image.tmdb.org/t/p/w500/zh.png" {
+		t.Fatalf("second Lookup pick %+v, want zh-cn logo", secondLookup["8"])
+	}
+	f.mu.Lock()
+	askedZh := slices.Contains(f.langs, "zh-cn")
+	f.mu.Unlock()
+	if !askedZh {
+		t.Fatalf("CardImages never asked for zh-cn: %v", f.langs)
+	}
+
+	// Expired picks for the requested language are re-queued while still serving the stored row.
+	staleAt := database.FormatTime(time.Now().UTC().Add(-(CardArtTTL + time.Hour)))
+	if err := s.Write(context.Background(), func(tx *sql.Tx) error {
+		_, err := tx.Exec(`UPDATE card_art SET logo = 'https://image.tmdb.org/t/p/w500/old.png', fetched_at = ? WHERE kind = 'movie' AND tmdb_id = '7' AND lang = 'zh-cn'`, staleAt)
+		return err
+	}); err != nil {
+		t.Fatal(err)
+	}
+	staleLib := c.Library(zhReq, titles)
+	if staleLib["movie:7"].Logo != "https://image.tmdb.org/t/p/w500/old.png" {
+		t.Fatalf("stale Library pick %+v, want old logo before refresh", staleLib["movie:7"])
+	}
+	wait()
+	refreshedLib := c.Library(zhReq, titles)
+	if refreshedLib["movie:7"].Logo != "https://image.tmdb.org/t/p/w500/zh.png" {
+		t.Fatalf("refreshed Library pick %+v, want zh-cn logo after stale requeue", refreshedLib["movie:7"])
+	}
+}
+
+func TestApplyLibraryCardArtEdgeCases(t *testing.T) {
+	t.Parallel()
+	// A titled backdrop is skipped so the logo does not repeat the title text.
+	v := TitleView{Kind: "movie", Backdrop: "keep-bg.jpg", Logo: "old-logo.png"}
+	ApplyLibraryCardArt(&v, metadata.CardArt{Art: "titled-bg.jpg", Logo: "zh-logo.png", HasTitle: true})
+	if v.Backdrop != "keep-bg.jpg" || v.Logo != "zh-logo.png" {
+		t.Fatalf("HasTitle pick: %+v", v)
+	}
+	// A custom-named title keeps its own logo choice while still getting a clean backdrop.
+	custom := TitleView{Kind: "movie", CustomName: true, Backdrop: "old-bg.jpg", Logo: "keep-logo.png"}
+	ApplyLibraryCardArt(&custom, metadata.CardArt{Art: "clean-bg.jpg", Logo: "zh-logo.png"})
+	if custom.Backdrop != "clean-bg.jpg" || custom.Logo != "keep-logo.png" {
+		t.Fatalf("CustomName pick: %+v", custom)
 	}
 }

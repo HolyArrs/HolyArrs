@@ -458,9 +458,16 @@ func (h *Handlers) metadataDetails(w http.ResponseWriter, r *http.Request) {
 // titles without a pick for the paced filler.
 func (h *Handlers) rowCardArt(r *http.Request, items []ItemView) {
 	h.FillCardArt(r, items)
+	lang := metadata.TextLanguage(r)
 	var missing []engine.Item
 	for _, v := range items {
-		if v.CardArt.Logo == "" && v.CardArt.Art == "" {
+		// For non-English requests, FillCardArt may have served an English fallback;
+		// QueueCardItems skips rows that already have a fresh pick in lang.
+		if lang != "en" {
+			if (v.Kind == "movie" || v.Kind == "show") && v.TMDBID != "" {
+				missing = append(missing, engine.Item{Kind: v.Kind, TMDBID: v.TMDBID, Backdrop: v.Backdrop})
+			}
+		} else if v.CardArt.Logo == "" && v.CardArt.Art == "" {
 			missing = append(missing, engine.Item{Kind: v.Kind, TMDBID: v.TMDBID, Backdrop: v.Backdrop})
 		}
 	}

@@ -492,7 +492,7 @@
 				{#if plainAns.titles.length}
 					<Shelf title={t('discover.search.inYourLibrary')} item="var(--title-item)" placeholder="wide" lines={1}>
 						{#each plainAns.titles as t (t.id)}
-							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop} poster={t.artwork[0]} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
+							<WideCard cover title={t.name} href={to(`/library/${t.id}`)} image={t.backdrop} poster={t.artwork[0]} logo={t.kind === 'artist' ? undefined : t.logo} kind={t.kind === 'artist' ? 'artist' : t.kind === 'show' ? 'show' : 'movie'} subtitle={t.year ? String(t.year) : undefined} owned={inLibrary} />
 						{/each}
 					</Shelf>
 				{/if}
