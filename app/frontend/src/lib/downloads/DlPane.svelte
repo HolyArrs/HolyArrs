@@ -63,8 +63,10 @@
 	let grabY: number | null = null;
 	let paneEl = $state<HTMLElement>();
 	// On a phone the whole sheet scrolls: another download opens at its top, not where the last one was left.
+	// A live update hands over the same download as a new object: only another id counts.
+	const rowId = $derived(r.id);
 	$effect(() => {
-		void r.id;
+		void rowId;
 		if (paneEl) paneEl.scrollTop = 0;
 	});
 	// The X closes the pane fully; clicking a row opens it again. Focus goes back to that row.

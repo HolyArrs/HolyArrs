@@ -48,8 +48,14 @@
 			live = false;
 		};
 	});
+	// The plugin list is read again while this form is open: only another saved answer refills it, so choices not saved yet stay.
+	const stored = $derived(JSON.stringify([p.id, folders.map((f) => [f.name, p.grants?.[f.name]?.path]), p.owner_hosts, p.import_check_hold, p.owner_limits, library]));
 	// With the Library's folders in hand the owner picks one, and a grant already saved shows as the path it is; without them every box stays free text.
 	$effect(() => {
+		void stored;
+		untrack(fill);
+	});
+	function fill() {
 		const next: Record<string, string> = {};
 		const boxes: Record<string, string> = {};
 		for (const f of folders) {
@@ -62,8 +68,8 @@
 		hosts = (p.owner_hosts ?? []).join(', ');
 		hold = !!p.import_check_hold;
 		limits = Object.fromEntries(limitKeys.map(([k]) => [k, String(p.owner_limits?.[k] ?? '')]));
-		saved = untrack(snapshot);
-	});
+		saved = snapshot();
+	}
 	const value = (name: string) => (picks[name] === other ? (typed[name] ?? '') : (picks[name] ?? ''));
 	const snapshot = () => approveSnapshot(folders.map((f) => value(f.name)), ownHosts ? hosts : '', checksImports && hold, limitKeys.map(([k]) => limits[k] ?? ''));
 	const dirty = $derived(saved !== '' && snapshot() !== saved);

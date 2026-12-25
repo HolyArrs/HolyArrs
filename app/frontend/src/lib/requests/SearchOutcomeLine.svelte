@@ -9,9 +9,12 @@
 	let { titleId }: { titleId: number } = $props();
 	let o = $state<SearchOutcome | null>(null);
 
+	// A live update asks again for the same title: what shows stays until the answer is in.
+	let shownId = 0;
 	$effect(() => {
 		const id = titleId;
-		o = null;
+		if (id !== shownId) o = null;
+		shownId = id;
 		if (!id) return;
 		let live = true;
 		api.get<SearchOutcome>(`/titles/${id}/search-outcome`).then((r) => live && (o = r), () => {});
