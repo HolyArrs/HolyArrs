@@ -413,7 +413,7 @@
 			{#if overview.showSystem && overview.showOverview && loaded && !(failed && !home)}
 				<SegmentedControl options={[{ value: 'home', label: t('home.home'), icon: 'home' }, { value: 'system', label: t('home.system'), icon: 'gauge' }]} bind:value={overview.board} label={t('home.showOnHome')} testid="home-switch" announce={(l) => t('home.showing', { name: l })} />
 			{/if}
-			<p class="note" class:pending={!settled} class:hold={overview.showSystem && overview.showOverview}>
+			<p class="note" class:pending={!settled && overview.shown === 'system'} class:hold={overview.showSystem && overview.showOverview}>
 				{#if failed && !home}{:else if overview.shown === 'system'}{#if disk.sysNote}<span class="dot {attentionView.worst}" aria-hidden="true"></span>{disk.sysNote}{/if}{/if}
 			</p>
 			<div class="acts">
