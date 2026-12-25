@@ -143,6 +143,7 @@ GET /api/v1/downloads/{id}/piece-order auth=manage_library scope=admin assurance
 GET /api/v1/downloads/{id}/swarm auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/downloads/{id}/usenet auth=manage_library scope=admin assurance=false part=core
 GET /api/v1/events auth=manage_library scope=read assurance=false part=core
+GET /api/v1/explore/auto-picks auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/browse auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/browse/category auth=signed_in scope=read assurance=false part=media
 GET /api/v1/explore/browse/section auth=signed_in scope=read assurance=false part=media
@@ -580,6 +581,7 @@ POST /api/v1/downloads/{id}/recheck auth=manage_library scope=write assurance=fa
 POST /api/v1/downloads/{id}/remove auth=manage_library scope=write assurance=false part=core
 POST /api/v1/downloads/{id}/resume auth=manage_library scope=write assurance=false part=core
 POST /api/v1/downloads/{id}/top auth=manage_library scope=write assurance=false part=core
+POST /api/v1/explore/auto-picks/run auth=signed_in scope=write assurance=false part=media
 POST /api/v1/explore/counts auth=signed_in scope=write assurance=false part=media
 POST /api/v1/explore/strip/counts auth=signed_in scope=write assurance=false part=media
 POST /api/v1/files/{id}/subtitles/choices auth=manage_library scope=write assurance=false part=subtitles
@@ -798,6 +800,7 @@ PUT /api/v1/downloads/{id}/edition auth=manage_library scope=write assurance=fal
 PUT /api/v1/downloads/{id}/files auth=manage_library scope=admin assurance=false part=core
 PUT /api/v1/downloads/{id}/piece-order auth=manage_library scope=admin assurance=false part=core
 PUT /api/v1/episodes/{id} auth=manage_library scope=write assurance=false part=shows
+PUT /api/v1/explore/auto-picks auth=signed_in scope=write assurance=false part=media
 PUT /api/v1/followed-groups/{id} auth=settings scope=write assurance=false part=core
 PUT /api/v1/library-folders/{id} auth=settings scope=write assurance=false part=core
 PUT /api/v1/library-folders/{id}/path auth=settings scope=write assurance=false part=core
