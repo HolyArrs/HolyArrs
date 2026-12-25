@@ -288,9 +288,10 @@ type LeftoverShow struct {
 	Order              string
 }
 
-// ShowsWithLeftovers lists the kept show Versions that have a leftover file
-// and a Slot with no file in one of states: the only ones whose episodes a
-// leftover can hold back from a search. A titleID or folder other than 0
+// ShowsWithLeftovers lists the kept, active show Versions outside look-only
+// folders that have a leftover file and a Slot with no file in one of
+// states: the only ones whose episodes a leftover can hold back from a
+// search. A titleID or folder other than 0
 // narrows it to that Title or Library folder.
 func ShowsWithLeftovers(ctx context.Context, q database.Lister, states []string, titleID, folder int64) ([]LeftoverShow, error) {
 	args := []any{titleID, titleID, folder, folder}
@@ -298,7 +299,8 @@ func ShowsWithLeftovers(ctx context.Context, q database.Lister, states []string,
 		args = append(args, st)
 	}
 	rows, err := q.QueryContext(ctx, `SELECT v.id, v.title_id, COALESCE(t.episode_order, 'aired') FROM versions v JOIN titles t ON t.id = v.title_id
-		WHERE t.kind = 'show' AND t.keep_up_to_date = 1 AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?)
+		WHERE t.kind = 'show' AND t.keep_up_to_date = 1 AND t.state = 'active' AND NOT `+LookOnlySQL+`
+		AND (? = 0 OR t.id = ?) AND (? = 0 OR v.library_folder_id = ?)
 		AND EXISTS (SELECT 1 FROM slots s WHERE s.version_id = v.id AND s.file_id IS NULL AND s.state IN (`+strings.TrimSuffix(strings.Repeat("?, ", len(states)), ", ")+`))
 		AND EXISTS (SELECT 1 FROM files f WHERE f.version_id = v.id AND `+LeftoverFilesSQL+` AND json_array_length(f.slot_ids) = 0)
 		ORDER BY v.id`, args...)

@@ -3,6 +3,7 @@ package sources
 import (
 	"context"
 	"database/sql"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -266,6 +267,37 @@ func TestApprovedAskSkipsShowHeldByLeftovers(t *testing.T) {
 	}
 	if n, _ := j.Result["asks"].(float64); n != 0 || wantedJobs(t, f.fixture, f.titleID) != 0 {
 		t.Fatalf("the held show took an approved-request place: %+v", j.Result)
+	}
+}
+
+// A leftover file named like an episode that already has a file holds it
+// back from nothing: the scheduled run still looks for a better copy of it.
+func TestLeftoverLeavesEpisodeWithAFileToTheBetterSearch(t *testing.T) {
+	f := seedShow(t, "http://127.0.0.1:1/api", nil)
+	seasonOneLeftovers(t, f)
+	exec(t, f.fixture, "UPDATE settings SET value = '10' WHERE grp = 'what_to_pick' AND key = 'missing_search_count'")
+	exec(t, f.fixture, "DELETE FROM settings WHERE grp = 'what_to_pick' AND key = 'missing_search_better'")
+	exec(t, f.fixture, `INSERT INTO settings (grp, key, value, created_at, created_by, updated_at, updated_by)
+		VALUES ('what_to_pick', 'missing_search_better', 'true', '2026-01-01T00:00:00Z', '{}', '2026-01-01T00:00:00Z', '{}')`)
+	release := "Copper Valley - S01E02 1080p"
+	err := f.s.Write(context.Background(), func(tx *sql.Tx) error {
+		file := &mediafiles.File{SlotIDs: []int64{f.slots["S01E02"]}, VersionID: f.verID, RelativePath: "Copper Valley/Season 01/" + release + ".mkv",
+			Size: 1 << 30, AddedAt: time.Now().UTC(), Languages: []string{}, MediaInfo: map[string]any{}, ReleaseName: &release, Origin: "found",
+			PlacedBy: "none", Role: "main", State: "present"}
+		if _, err := database.Insert(tx, "files", file, domain.System); err != nil {
+			return err
+		}
+		_, err := tx.Exec("UPDATE slots SET file_id = ?, state = ? WHERE id = ?", file.ID, mediafiles.SlotBetterWanted, f.slots["S01E02"])
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if j := runKind(t, f.fixture, &Searcher{Store: f.s}, jobs.KindSearchMissing, nil, map[string]any{"scheduled": true}); j.State != "done" {
+		t.Fatalf("job %s %v", j.State, j.Error)
+	}
+	if got := queuedSearches(t, f.fixture); !slices.Contains(got, f.slots["S01E02"]) {
+		t.Fatalf("queued %v, want S01E02 %d for a better copy", got, f.slots["S01E02"])
 	}
 }
 
